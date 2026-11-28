@@ -76,13 +76,12 @@ object MusicLibrary {
 
     fun perform(c: Context, query: String, play: Boolean): Boolean {
         if (source(c) == "spotify" && Spotify.connected(c)) {
-            val results = Spotify.search(c, query)
-            val id = results.optJSONObject(0)?.optString("id")
-            if (play && !id.isNullOrEmpty()) {
+            if (play && runCatching {
+                val id = Spotify.search(c, query).optJSONObject(0)?.optString("id") ?: return@runCatching false
                 Spotify.control(c, "play", id)
                 MusicService.send(c, "stop")
-                return true
-            }
+                true
+            }.getOrDefault(false)) return true
             PageActivity.open(c, "music", query)
             return true
         }
@@ -105,6 +104,7 @@ object MusicLibrary {
     }
 
     fun command(c: Context, action: String): Boolean {
+        if (!MusicService.now().optBoolean("playing") && CapriNotifications.instance?.controlMusicService(action) == true) return true
         if (source(c) == "spotify" && Spotify.connected(c) && action in setOf("play", "pause", "toggle", "next", "previous", "rewind")) {
             Spotify.control(c, action)
             return true

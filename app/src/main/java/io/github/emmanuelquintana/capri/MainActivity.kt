@@ -2032,6 +2032,7 @@ class MainActivity : Activity() {
     }
 
     private fun settingsPage() = page {
+        addView(ui.label(getString(R.string.tab_settings)))
         val query = ui.field(getString(R.string.settings_search)).apply {
             isSingleLine = true
             inputType = android.text.InputType.TYPE_CLASS_TEXT
@@ -2055,6 +2056,7 @@ class MainActivity : Activity() {
                     openSub(result.page)
                     val scroll = result.page as? ScrollView ?: return@button
                     scroll.post {
+                        if (!result.target.isAttachedToWindow) return@post
                         val bounds = android.graphics.Rect()
                         result.target.getDrawingRect(bounds)
                         if (result.target !== scroll) scroll.offsetDescendantRectToMyCoords(result.target, bounds)
@@ -2065,14 +2067,12 @@ class MainActivity : Activity() {
             override fun afterTextChanged(s: android.text.Editable?) {}
         })
         mainEntries.apply {
-
-        addView(ui.label(getString(R.string.tab_settings)))
-        // (1.11.0, Emma: "en ajustes debe ser otro menú donde estén los ajustes agrupados en pantallas, clicables"):
-        // only the menu here; each group is its own screen, with its way back
-        addView(ui.text(getString(R.string.settings_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
-        addView(profileCard().also { entries["personal"] = it }, ui.block(14))
-        for (g in groups) if (g.key != "personal") addView(entry(g.icon, g.color, g.title, g.how) { openSub(g.page) }.also { entries[g.key] = it }, ui.block(10))
+            // (1.11.0, Emma: "en ajustes debe ser otro menú donde estén los ajustes agrupados en pantallas, clicables"):
+            // only the menu here; each group is its own screen, with its way back
+            addView(ui.text(getString(R.string.settings_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
+            addView(profileCard().also { entries["personal"] = it }, ui.block(14))
+            for (g in groups) if (g.key != "personal") addView(entry(g.icon, g.color, g.title, g.how) { openSub(g.page) }.also { entries[g.key] = it }, ui.block(10))
         }
     }
 

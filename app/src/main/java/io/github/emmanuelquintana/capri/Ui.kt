@@ -377,6 +377,18 @@ class Ui(private val a: Activity) {
                     p.style = Paint.Style.FILL
                     c.drawCircle(cx, cy, s * 0.12f, p)
                 }
+                "music" -> {
+                    p.style = Paint.Style.STROKE
+                    p.strokeWidth = s * 0.08f
+                    path.moveTo(cx - s * 0.18f, cy + s * 0.28f)
+                    path.lineTo(cx - s * 0.18f, cy - s * 0.30f)
+                    path.lineTo(cx + s * 0.32f, cy - s * 0.41f)
+                    path.lineTo(cx + s * 0.32f, cy + s * 0.16f)
+                    c.drawPath(path, p)
+                    p.style = Paint.Style.FILL
+                    c.drawOval(cx - s * 0.38f, cy + s * 0.20f, cx - s * 0.14f, cy + s * 0.39f, p)
+                    c.drawOval(cx + s * 0.13f, cy + s * 0.08f, cx + s * 0.36f, cy + s * 0.27f, p)
+                }
                 "phone" -> { // (1.11.0) performance and your phone: a phone
                     p.style = Paint.Style.STROKE
                     p.strokeWidth = s * 0.08f

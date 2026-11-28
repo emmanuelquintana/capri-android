@@ -88,6 +88,12 @@ class CapriNotifications : NotificationListenerService() {
     /** What the page has now (it asks when it starts). */
     fun media(): JSONObject = JSONObject(lastMedia.ifEmpty { "{}" })
 
+    fun controlMusicService(action: String): Boolean {
+        val c = current() ?: return false
+        if (c.packageName !in setOf("com.aspiro.tidal", "deezer.android.app")) return false
+        return control(action)
+    }
+
     fun control(action: String): Boolean {
         val t = current()?.transportControls ?: return false
         when (action) {
@@ -96,7 +102,11 @@ class CapriNotifications : NotificationListenerService() {
             "toggle" -> if (current()?.playbackState?.state == PlaybackState.STATE_PLAYING) t.pause() else t.play()
             "next" -> t.skipToNext()
             "previous" -> t.skipToPrevious()
-            "rewind" -> t.seekTo(((current()?.playbackState?.position ?: 0) - 10_000).coerceAtLeast(0))
+            "rewind" -> {
+                val state = current()?.playbackState ?: return false
+                if ((state.actions and PlaybackState.ACTION_SEEK_TO) == 0L) return false
+                t.seekTo((state.position - 10_000).coerceAtLeast(0))
+            }
             else -> return false
         }
         return true
