@@ -22,7 +22,7 @@ instala encima con un toque, sin desinstalar. Qué cambia en cada versión está
 ## Qué hace en el teléfono
 
 - **Su IA, sin terminal:** gratis y sin cuenta con un toque, con una clave de Groq o Gemini (también gratis),
-  o con el Ollama de tu PC por Wi-Fi. Todo desde su panel o desde la app (*Elegir su IA*).
+  o con el Ollama de tu PC por HTTPS. Todo desde su panel o desde la app (*Elegir su IA*).
 - **Tu música:** cuando algo suena, aparece su tarjeta «sonando ahora» con los botones ⏮ ⏯ ⏭ y Capri se
   sienta encima, como en las ventanas del PC.
 - **Tus notificaciones:** cuando llega algo, sale una tarjeta con la app y el título (nunca el texto) y ella
@@ -38,15 +38,12 @@ con dos dedos.
 ### Conectarla a Claude Code, Codex o Antigravity
 
 Es lo único que necesita una terminal, porque esas IAs corren en una. En el teléfono, con
-[Termux](https://termux.dev): pulsa **Conectarme** en su bienvenida (o *Instalar hooks* en su menú), el comando
-queda copiado y se abre Termux; pégalo y pulsa Enter:
-
-```sh
-curl -fsS http://127.0.0.1:47823/install.sh | sh
-```
+[Termux](https://termux.dev), pulsa **Conectarme** en su bienvenida o **Instalar hooks** en su menú.
+Capri copia el comando de emparejamiento y abre Termux. Pégalo y pulsa Enter dentro de cinco minutos.
+Si ya tenías hooks instalados, vuelve a emparejarlos una vez tras actualizar.
 
 Instala sus hooks en `~/.capri` y los añade a `~/.claude/settings.json` (con copia de seguridad).
-Para Codex o Antigravity: `| sh -s -- codex` o `| sh -s -- agy`. Para quitarlos: `| sh -s -- --uninstall`.
+En el menú de Capri puedes escoger Claude Code, Codex o Antigravity y quitar sus hooks.
 
 ## Desarrollo
 

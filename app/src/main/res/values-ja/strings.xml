@@ -64,7 +64,7 @@
     <string name="ai_key_title">キーを使う</string>
     <string name="ai_key_how">Groq、Gemini、NVIDIAは無料：ページを開いてキーを作り、コピーしてここに貼り付けて。</string>
     <string name="ai_pc_title">PCのOllama</string>
-    <string name="ai_pc_how">Wi-Fi経由でPCが彼女の頭脳に。Ollamaで「Expose Ollama to the network」をオンにして、PCのIPをここに入力。</string>
+    <string name="ai_pc_how">Ollama が別の端末で動作している場合は HTTPS アドレスを入力してください。このスマートフォンで動作している場合は 127.0.0.1 を入力してください。</string>
     <string name="ai_key_hint">キーを貼り付け(複数ならカンマ区切り)</string>
     <string name="ai_paste">キーを貼り付け</string>
     <string name="ai_paste_none">何もコピーされていません。</string>

@@ -270,9 +270,23 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
             VoiceId.MODEL to "vosk-model-spk-0.4", // (1.12.0) voiceprints, for "only my voice"
         )
 
+        // SHA-256 of the official Alpha Cephei archives for these exact versions.
+        private val SHA256 = mapOf(
+            "vosk-model-small-de-0.15" to "b7e53c90b1f0a38456f4cd62b366ecd58803cd97cd42b06438e2c131713d5e43",
+            "vosk-model-small-en-us-0.15" to "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+            "vosk-model-small-es-0.42" to "09b239888f633ef2f0b4e09736e3d9936acfd810bc65d53fad45261762c6511f",
+            "vosk-model-small-fr-0.22" to "cabf6180e177eb9b3a9a9d43a437bd5e549f3a7d09525e5d69a3fed787be12ad",
+            "vosk-model-small-it-0.22" to "9ec65e75861d1c6c2e457cccd932705340dcdf233f5b239f00733b4de0bf3267",
+            "vosk-model-small-ja-0.22" to "efa092d280153a77615e9e0c7d7283e93e600de3d19d3bec686c57ef19d52eac",
+            "vosk-model-small-pt-0.3" to "6e1ce909032e1afa7a88e68a3d628ecafff302bdf195befab308826c395e93b7",
+            "vosk-model-small-ru-0.22" to "961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4",
+            "vosk-model-small-vn-0.4" to "efe5c8494212110471a79befc48c79da679e5b1fc52a4ffb500222ff86d622e5",
+            "vosk-model-spk-0.4" to "a74d8f51144484813e16af689bb0f916b7a111e2347f467c4933c1166097b5a7",
+        )
+
         fun dir(context: Context, lang: String) = File(context.filesDir, "ears/$lang")
         fun installed(context: Context, lang: String) =
-            File(dir(context, lang), ".ok").readTextOrNull()?.trim() == NAMES[lang]
+            SHA256[NAMES[lang]]?.let { File(dir(context, lang), ".ok").readTextOrNull()?.trim() == it } == true
 
         @Volatile var busy = ""      // the language being downloaded
             private set
@@ -282,9 +296,11 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
             private set
 
         /** Downloaded now if it isn't here, on Wi-Fi (or any network when [anyNetwork], you asked). */
+        @Synchronized
         fun fetch(context: Context, lang: String, anyNetwork: Boolean = false, done: (String?) -> Unit = {}) {
             val app = context.applicationContext
             val name = NAMES[lang] ?: return done("lang")
+            val sha256 = SHA256.getValue(name)
             if (installed(app, lang)) return done(null)
             if (busy.isNotEmpty()) return done("busy")
             val cm = app.getSystemService(ConnectivityManager::class.java)
@@ -301,15 +317,29 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
                         readTimeout = 30_000
                         instanceFollowRedirects = true
                     }
-                    check(conn.responseCode in 200..299) { "HTTP ${conn.responseCode}" }
-                    val total = conn.contentLengthLong.takeIf { it > 0 } ?: 50_000_000L
-                    var read = 0L
-                    val counting = object : java.io.FilterInputStream(conn.inputStream) {
-                        override fun read(b: ByteArray, off: Int, len: Int): Int = super.read(b, off, len).also {
-                            if (it > 0) { read += it; progress = (read * 100 / total).toInt().coerceIn(0, 99) }
+                    val archive = File(tmp, "archive.zip")
+                    try {
+                        check(conn.responseCode == 200) { "HTTP ${conn.responseCode}" }
+                        val limit = 100_000_000L
+                        val total = conn.contentLengthLong.takeIf { it > 0 } ?: 50_000_000L
+                        check(total <= limit) { "model size" }
+                        conn.inputStream.use { input ->
+                            archive.outputStream().use { out ->
+                                val buf = ByteArray(64 * 1024)
+                                var read = 0L
+                                while (true) {
+                                    val count = input.read(buf)
+                                    if (count < 0) break
+                                    read += count
+                                    check(read <= limit) { "model size" }
+                                    out.write(buf, 0, count)
+                                    progress = (read * 100 / total).toInt().coerceIn(0, 99)
+                                }
+                            }
                         }
-                    }
-                    ZipInputStream(counting.buffered()).use { zip ->
+                    } finally { conn.disconnect() }
+                    check(Updater.sha256(archive) == sha256) { "model SHA-256 mismatch" }
+                    ZipInputStream(archive.inputStream().buffered()).use { zip ->
                         val root = tmp.canonicalPath + File.separator
                         while (true) {
                             val e = zip.nextEntry ?: break
@@ -322,7 +352,8 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
                         }
                     }
                     check(File(tmp, "am").isDirectory || File(tmp, "am/final.mdl").isFile || File(tmp, "conf").isDirectory || File(tmp, "mfcc.conf").isFile) { "model" }
-                    File(tmp, ".ok").writeText(name)
+                    check(archive.delete()) { "archive cleanup" }
+                    File(tmp, ".ok").writeText(sha256)
                     dir.deleteRecursively()
                     dir.parentFile?.mkdirs()
                     check(tmp.renameTo(dir)) { "rename" }

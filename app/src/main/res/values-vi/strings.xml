@@ -64,7 +64,7 @@
     <string name="ai_key_title">Dùng khóa</string>
     <string name="ai_key_how">Groq, Gemini và NVIDIA miễn phí: mở trang của họ, tạo khóa, sao chép và dán vào đây.</string>
     <string name="ai_pc_title">Ollama trên PC của bạn</string>
-    <string name="ai_pc_how">PC của bạn là bộ não của cô ấy qua Wi-Fi. Trong Ollama bật “Expose Ollama to the network” và nhập IP của PC vào đây.</string>
+    <string name="ai_pc_how">Nếu Ollama chạy trên thiết bị khác, hãy nhập địa chỉ HTTPS của nó. Nếu chạy trên điện thoại này, hãy nhập 127.0.0.1.</string>
     <string name="ai_key_hint">Dán khóa của bạn (hoặc nhiều khóa, cách nhau bằng dấu phẩy)</string>
     <string name="ai_paste">Dán khóa</string>
     <string name="ai_paste_none">Chưa sao chép gì.</string>

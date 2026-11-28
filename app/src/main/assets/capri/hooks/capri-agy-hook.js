@@ -285,6 +285,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function postEvent(evt) {
   return new Promise((resolve) => {
+    const token = require("./capri-hook").pairingToken();
+    if (!token) return resolve();
     const body = JSON.stringify(evt);
     const req = http.request(
       {
@@ -293,6 +295,7 @@ function postEvent(evt) {
         path: "/event",
         method: "POST",
         headers: {
+          authorization: `Bearer ${token}`,
           "content-type": "application/json",
           "content-length": Buffer.byteLength(body),
         },

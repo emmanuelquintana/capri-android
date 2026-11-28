@@ -255,25 +255,18 @@ function forgetChats() {
   sendCommand('forget');
 }
 
-// ---------- her hooks: Claude Code in Termux, or on a PC on your network ----------
-
-// Termux can't be written to from here: the command that plugs her in goes on your clipboard, and
-// Termux opens if it's there. It fetches her own hook (the desktop's, unchanged) from her server.
-function hooksCommand() {
-  const flag = { claude: '', codex: ' codex', agy: ' agy' }[activeAssistant().id];
-  return `curl -fsS http://127.0.0.1:${PORT}/install.sh | sh -s --${flag}`;
-}
+// ---------- pairing coding assistants in Termux ----------
 function hooksStatus() {
   return { installed: Boolean(cfg.linked || cfg.hooksCopied), file: '~/.claude/settings.json (Termux)' };
 }
 async function runHooks(action, { quiet = false } = {}) {
   let outcome;
   if (action === 'install') {
-    const res = await call('hooks:copy', { command: hooksCommand() }).catch((err) => ({ ok: false, error: err.message }));
+    const res = await call('hooks:copy', { assistant: activeAssistant().id }).catch((err) => ({ ok: false, error: err.message }));
     outcome = res?.ok === false ? { action, ok: false, error: res.error } : { action, ok: true, file: hooksStatus().file };
     if (outcome.ok) updateConfig({ hooksCopied: true });
   } else {
-    await call('hooks:copy', { command: `curl -fsS http://127.0.0.1:${PORT}/install.sh | sh -s -- --uninstall` }).catch(noop);
+    await call('hooks:copy', { assistant: activeAssistant().id, uninstall: true }).catch(noop);
     updateConfig({ hooksCopied: false, linked: false });
     outcome = { action, ok: true, file: hooksStatus().file };
   }
@@ -1679,8 +1672,9 @@ window.host = {
   }),
   // your PC's Ollama, by its IP (setup.js on Android): kept only if it answers there
   setOllamaHost: after(async (address) => {
-    let host = String(address || '').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
-    if (host && !/:\d+$/.test(host)) host += ':11434';
+    const value = String(address || '').trim();
+    const host = /^https?:\/\//i.test(value) || !value || /:\d+$/.test(value)
+      ? value.replace(/\/+$/, '') : `${value}:11434`;
     const before = cfg.ollamaHost;
     updateConfig({ ollamaHost: host });
     const models = await ollama.models().catch(() => null);
@@ -1719,7 +1713,7 @@ window.host = {
     const patch = { provider };
     if (key) patch.apiKeys = { ...before.apiKeys, [provider]: await call('keys:seal', { value: String(key).trim() }) };
     // an address for Ollama is where Ollama is (your PC on your network); for the others, the server
-    if (url && provider === 'ollama') patch.ollamaHost = String(url).trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+    if (url && provider === 'ollama') patch.ollamaHost = String(url).trim().replace(/\/+$/, '');
     else if (url) patch.customUrl = String(url).trim();
     updateConfig(patch);
     const models = await refreshModels({ fresh: true });

@@ -173,7 +173,7 @@ class CapriService : Service() {
         // (1.12.0) a shake of the phone: she reacts (shake.js)
         shake = Shake(this) { overlay?.emit("phone:shaken", "{}") }.also { it.set(true) }
         games = GameWatch(this).also { it.start() }
-        hooks = HookServer(assets) { evt -> overlay?.emit("claude:event", evt) }.also { it.start() }
+        hooks = HookServer(this) { evt -> overlay?.emit("claude:event", evt) }.also { it.start() }
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_SCREEN_ON)

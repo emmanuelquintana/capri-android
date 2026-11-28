@@ -6,6 +6,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 
 - **✨ Novidades**
 - **Loja de skins da comunidade:** no Guarda-roupa dela, um botão novo abre skins feitas pela comunidade. Cada uma mostra quem desenhou e se foi feita com IA ou à mão, e você pode dar seu coração. Ordene por mais votadas ou mais recentes. Só aparece uma prévia leve: a skin completa é baixada quando você a adiciona, e aí fica nas roupas dela para vestir quando quiser.
+- Verificação reforçada de atualizações e modelos de voz. Pareie os hooks do Termux novamente uma vez. As estatísticas são opcionais e o Ollama em outro dispositivo usa HTTPS.
 
 ## 1.12.4
 

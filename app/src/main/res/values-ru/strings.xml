@@ -64,7 +64,7 @@
     <string name="ai_key_title">С ключом</string>
     <string name="ai_key_how">Groq, Gemini и NVIDIA бесплатны: открой их страницу, создай ключ, скопируй и вставь сюда.</string>
     <string name="ai_pc_title">Ollama твоего ПК</string>
-    <string name="ai_pc_how">Твой ПК становится её мозгом по Wi-Fi. В Ollama включи «Expose Ollama to the network» и впиши сюда IP ПК.</string>
+    <string name="ai_pc_how">Для Ollama на другом устройстве введи его адрес HTTPS. Для Ollama на этом телефоне введи 127.0.0.1.</string>
     <string name="ai_key_hint">Вставь ключ (или несколько, через запятую)</string>
     <string name="ai_paste">Вставить ключ</string>
     <string name="ai_paste_none">Ничего не скопировано.</string>

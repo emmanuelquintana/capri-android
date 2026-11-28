@@ -106,7 +106,13 @@ object FishVoice {
         }.getOrElse { Diag.add("W", "voice $ID: key check: $it"); return it.message ?: "offline" }
         if (code != 200) Diag.add("W", "voice $ID: key check HTTP $code")
         return when (code) {
-            200 -> { prefs(c).edit().putString("key", Store(c).seal(k)).putBoolean("on", true).apply(); restUntil = 0L; Diag.add("I", "voice $ID: key saved"); null }
+            200 -> {
+                val sealed = runCatching { Store(c).seal(k) }.getOrElse { return it.message ?: "Keystore" }
+                prefs(c).edit().putString("key", sealed).putBoolean("on", true).apply()
+                restUntil = 0L
+                Diag.add("I", "voice $ID: key saved")
+                null
+            }
             401, 403 -> "badkey"
             402 -> "credit"
             else -> "HTTP $code"

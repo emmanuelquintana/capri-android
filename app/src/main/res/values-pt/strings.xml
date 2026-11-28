@@ -64,7 +64,7 @@
     <string name="ai_key_title">Com uma chave</string>
     <string name="ai_key_how">Groq, Gemini e NVIDIA são grátis: abra a página deles, crie uma chave, copie e cole aqui.</string>
     <string name="ai_pc_title">O Ollama do seu PC</string>
-    <string name="ai_pc_how">Seu PC vira o cérebro dela pelo Wi-Fi. No Ollama, ative “Expose Ollama to the network” e escreva o IP do PC aqui.</string>
+    <string name="ai_pc_how">Se o Ollama estiver em outro dispositivo, digite o endereço HTTPS dele. Neste celular, digite 127.0.0.1.</string>
     <string name="ai_key_hint">Cole sua chave (ou várias, separadas por vírgulas)</string>
     <string name="ai_paste">Colar chave</string>
     <string name="ai_paste_none">Nada copiado.</string>

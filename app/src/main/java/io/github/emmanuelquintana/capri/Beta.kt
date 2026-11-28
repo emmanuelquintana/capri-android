@@ -86,7 +86,7 @@ object Beta {
             if (m.optInt("code") < BuildConfig.VERSION_CODE) return null
             val v = m.getString("version")
             Updater.Release("v$v", BASE + m.getString("apk"), m.optLong("size"), "https://github.com/${Updater.REPO}/commit/" + m.optString("commit"),
-                m.optString("notes"), beta = true)
+                m.optString("notes"), beta = true, sha256 = m.optString("sha256").ifEmpty { null })
         } catch (e: Exception) {
             Diag.add("W", "beta: ${e.message}")
             null

@@ -7,6 +7,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 
 - **✨ Novedades**
 - **Tienda comunitaria de skins:** en su Vestuario, un botón nuevo abre skins hechas por la comunidad. Cada una dice quién la diseñó y si se hizo con IA o se dibujó a mano, y puedes darle tu corazón. Ordénalas por más votadas o más recientes. Solo se ve una vista previa ligera: la skin completa se descarga cuando la añades, y entonces queda en sus conjuntos para ponérsela cuando quieras.
+- Mayor seguridad al actualizar y al descargar modelos de voz. Vuelve a emparejar tus hooks de Termux una vez. Las estadísticas requieren tu permiso y Ollama en otro equipo usa HTTPS.
 
 ## 1.12.4
 

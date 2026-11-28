@@ -109,9 +109,13 @@ class Actions(private val context: Context, private val store: Store) {
      * Her hooks can't be written into Termux from here: the command goes on your clipboard, and
      * Termux opens to paste it in. ("Install Claude Code hooks" in her menu, "Plug me in" in her guide.)
      */
-    fun copyHooksCommand(command: String): JSONObject {
+    fun copyHooksCommand(assistant: String, uninstall: Boolean): JSONObject {
         val clip = context.getSystemService(ClipboardManager::class.java)!!
-        clip.setPrimaryClip(ClipData.newPlainText("Capri", command))
+        val data = ClipData.newPlainText("Capri", HookServer.installCommand(context, assistant, uninstall))
+        data.description.extras = android.os.PersistableBundle().apply {
+            putBoolean("android.content.extra.IS_SENSITIVE", true)
+        }
+        clip.setPrimaryClip(data)
         toast(context.getString(R.string.hooks_copied))
         context.packageManager.getLaunchIntentForPackage(TERMUX)?.let {
             context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

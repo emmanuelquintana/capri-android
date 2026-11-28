@@ -98,7 +98,7 @@ jobs:
           mkdir -p "$OUT"
           python3 tools/beta/seal.py app/build/outputs/apk/github/release/app-github-release.apk "$OUT/a.bin"
           python3 - "$base" "$code" "$RUN" "$OUT" <<'PY'
-          import json, os, re, subprocess, sys
+          import hashlib, json, os, re, subprocess, sys
           base, code, run, out = sys.argv[1:]
           sha = os.environ["GITHUB_SHA"]
           log = subprocess.run(["git", "log", "-5", "--format=%s"], capture_output=True, text=True).stdout.splitlines()
@@ -112,7 +112,9 @@ jobs:
           notes = [f"Beta {run} · {sha[:7]}"] + ["• " + clean(l) for l in log[:5]]
           if any(l.strip() for l in sec):
               notes += ["", f"Lo de la {base}:"] + [re.sub(r"^- ", "• ", clean(l)) for l in sec if l.strip()]
-          m = {"version": f"{base}-beta.{run}", "code": int(code), "apk": "a.bin",
+          with open(f"{out}/a.bin", "rb") as sealed:
+              digest = hashlib.file_digest(sealed, "sha256").hexdigest()
+          m = {"sha256": digest, "version": f"{base}-beta.{run}", "code": int(code), "apk": "a.bin",
                "size": os.path.getsize(f"{out}/a.bin"), "commit": sha, "notes": "\n".join(notes)[:4000]}
           json.dump(m, open(f"{out}/m.json", "w"), ensure_ascii=False)
           print(m["version"], m["size"])

@@ -107,7 +107,7 @@ object CapriSettings {
             "pollinations" -> Unit
             "ollama" -> {
                 val host = ollama(address) ?: return "?"
-                val ok = runCatching { get("http://$host/api/tags", null) }.getOrElse { return it.message ?: "offline" }
+                val ok = runCatching { get("$host/api/tags", null) }.getOrElse { return it.message ?: "offline" }
                 if (ok !in 200..299) return "HTTP $ok"
                 apply(context, JSONObject().put("provider", "ollama").put("url", host)) { it.put("provider", "ollama").put("ollamaHost", host) }
                 return null
@@ -136,7 +136,7 @@ object CapriSettings {
                     if (saved.isEmpty()) emptyList() else store.open(saved).split(Regex("[\\s,;]+")).filter { it.isNotBlank() }
                 }.getOrDefault(emptyList())
                 val k = (good + before).distinct().take(8).joinToString(",")
-                val sealed = store.seal(k)
+                val sealed = runCatching { store.seal(k) }.getOrElse { return it.message ?: "Keystore" }
                 apply(context, JSONObject().put("provider", provider).put("key", k)) { cfg ->
                     val keys = cfg.optJSONObject("apiKeys") ?: JSONObject()
                     cfg.put("provider", provider).put("apiKeys", keys.put(provider, sealed))
@@ -204,11 +204,15 @@ object CapriSettings {
         return true
     }
 
-    /** "192.168.1.20" → "192.168.1.20:11434" (Ollama's port when none is given). */
+    /** Local HTTP keeps Ollama's default port. A remote Ollama needs an HTTPS endpoint. */
     fun ollama(address: String): String? {
-        val host = address.trim().removePrefix("http://").removePrefix("https://").substringBefore('/')
-        if (host.isEmpty()) return null
-        return if (Regex(":\\d+$").containsMatchIn(host)) host else "$host:11434"
+        val value = address.trim()
+        val hasScheme = "://" in value
+        val url = runCatching { URL(if (hasScheme) value else "http://$value") }.getOrNull() ?: return null
+        if (url.protocol != "https" && url.protocol != "http") return null
+        if (url.host.isEmpty() || url.userInfo != null || url.query != null || url.ref != null || url.path.trim('/').isNotEmpty()) return null
+        val port = if (!hasScheme && url.port == -1) ":11434" else if (url.port != -1) ":${url.port}" else ""
+        return "${url.protocol}://${url.host}$port"
     }
 
     /**

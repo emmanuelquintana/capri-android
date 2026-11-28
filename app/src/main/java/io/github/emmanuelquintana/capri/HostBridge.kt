@@ -138,7 +138,7 @@ class HostBridge(private val service: CapriService) {
         "look:changed" -> service.eyes.changed()
 
         // her hooks, her sounds, links
-        "hooks:copy" -> actions.copyHooksCommand(obj(args).optString("command"))
+        "hooks:copy" -> obj(args).let { actions.copyHooksCommand(it.optString("assistant"), it.optBoolean("uninstall")) }
         "sounds:list" -> actions.sounds()
         "sounds:open" -> actions.toast(store.soundsDir.absolutePath)
         "open:url" -> actions.openUrl(obj(args).optString("url"))

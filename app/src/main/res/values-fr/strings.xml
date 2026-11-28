@@ -64,7 +64,7 @@
     <string name="ai_key_title">Avec une clé</string>
     <string name="ai_key_how">Groq, Gemini et NVIDIA sont gratuits : ouvre leur page, crée une clé, copie-la et colle-la ici.</string>
     <string name="ai_pc_title">L’Ollama de ton PC</string>
-    <string name="ai_pc_how">Ton PC devient son cerveau par Wi-Fi. Dans Ollama, active « Expose Ollama to the network » et écris l’IP du PC ici.</string>
+    <string name="ai_pc_how">Si Ollama est sur un autre appareil, saisis son adresse HTTPS. Sur ce téléphone, saisis 127.0.0.1.</string>
     <string name="ai_key_hint">Colle ta clé (ou plusieurs, séparées par des virgules)</string>
     <string name="ai_paste">Coller la clé</string>
     <string name="ai_paste_none">Rien de copié.</string>
