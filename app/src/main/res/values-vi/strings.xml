@@ -833,4 +833,13 @@
     <string name="store_title">Cửa hàng cộng đồng</string>
     <string name="store_how">Skin do cộng đồng làm, ghi tên người vẽ. Chỉ tải skin bạn thêm.</string>
     <string name="store_open">Mở cửa hàng</string>
+    <string name="tab_music">Nhạc</string>
+    <string name="music_open">Mở trình phát</string>
+    <string name="music_previous">Bài trước</string>
+    <string name="music_pause">Tạm dừng</string>
+    <string name="music_resume">Tiếp tục</string>
+    <string name="music_next">Bài sau</string>
+    <string name="music_stop">Dừng</string>
+    <string name="settings_search">Tìm cài đặt</string>
+    <string name="settings_no_results">Không tìm thấy cài đặt phù hợp.</string>
 </resources>

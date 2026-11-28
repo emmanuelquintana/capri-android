@@ -848,4 +848,13 @@
     <string name="store_title">Loja da comunidade</string>
     <string name="store_how">Skins feitas pela comunidade, com o nome de quem desenhou. Só a que você adiciona é baixada.</string>
     <string name="store_open">Abrir a loja</string>
+    <string name="tab_music">Música</string>
+    <string name="music_open">Abrir player</string>
+    <string name="music_previous">Anterior</string>
+    <string name="music_pause">Pausar</string>
+    <string name="music_resume">Continuar</string>
+    <string name="music_next">Próxima</string>
+    <string name="music_stop">Parar</string>
+    <string name="settings_search">Buscar nos ajustes</string>
+    <string name="settings_no_results">Nenhum ajuste encontrado.</string>
 </resources>

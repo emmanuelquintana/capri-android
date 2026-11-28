@@ -837,4 +837,13 @@
     <string name="store_title">Community-Shop</string>
     <string name="store_how">Skins aus der Community, mit dem Namen der Zeichner. Nur der, den du hinzufügst, wird geladen.</string>
     <string name="store_open">Shop öffnen</string>
+    <string name="tab_music">Musik</string>
+    <string name="music_open">Player öffnen</string>
+    <string name="music_previous">Zurück</string>
+    <string name="music_pause">Pause</string>
+    <string name="music_resume">Fortsetzen</string>
+    <string name="music_next">Weiter</string>
+    <string name="music_stop">Stopp</string>
+    <string name="settings_search">Einstellungen suchen</string>
+    <string name="settings_no_results">Keine passenden Einstellungen.</string>
 </resources>

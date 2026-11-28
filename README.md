@@ -69,3 +69,20 @@ cambiarlo y compartirlo **gratis**. No se puede vender ni cobrar por él de ning
 Capri / Project Capricorn, Cyberpunk y Cyberpunk: Edgerunners pertenecen a CD PROJEKT RED, Studio Trigger y
 Netflix. Es un proyecto de fans, sin afiliación. Las imágenes de `assets/capri/` **no** están cubiertas
 por la licencia del código. Fuentes: Chakra Petch y JetBrains Mono (SIL Open Font License).
+
+
+## Música
+
+En **Música** puedes añadir archivos de audio y controlarlos desde Capri. También puedes buscar en
+TIDAL y Deezer desde sus páginas, y usar los controles multimedia cuando el reproductor publica una
+sesión en el sistema. En Linux, estos controles usan MPRIS.
+
+Para probar **Spotify Connect**, crea una app Web API en el panel de Spotify for Developers y
+registra `http://127.0.0.1/capri/spotify` como URI de redirección. Capri elige el puerto local al
+conectar. Pega el **Client ID** en Música › Spotify y autoriza en el navegador. La reproducción
+requiere Spotify Premium y un dispositivo activo en Spotify Connect. En modo de desarrollo, da
+acceso a la cuenta con la que harás la prueba desde el panel de Spotify.
+
+Prueba «reproduce [título]», «busca la canción [título]», «pausa», «continúa», «siguiente» y
+«retrocede». Los archivos locales se buscan por su nombre. **Ajustes** permite buscar por el nombre
+de una opción y abrirla en su sección.

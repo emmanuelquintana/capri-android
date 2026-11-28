@@ -848,4 +848,13 @@
     <string name="store_title">Boutique communautaire</string>
     <string name="store_how">Des skins faites par la communauté, avec le nom de leur auteur. Seule celle que tu ajoutes est téléchargée.</string>
     <string name="store_open">Ouvrir la boutique</string>
+    <string name="tab_music">Musique</string>
+    <string name="music_open">Ouvrir le lecteur</string>
+    <string name="music_previous">Précédent</string>
+    <string name="music_pause">Pause</string>
+    <string name="music_resume">Reprendre</string>
+    <string name="music_next">Suivant</string>
+    <string name="music_stop">Arrêter</string>
+    <string name="settings_search">Rechercher dans les réglages</string>
+    <string name="settings_no_results">Aucun réglage correspondant.</string>
 </resources>

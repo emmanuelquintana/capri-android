@@ -837,4 +837,13 @@
     <string name="store_title">Negozio della community</string>
     <string name="store_how">Skin fatte dalla community, con il nome di chi le ha disegnate. Si scarica solo quella che aggiungi.</string>
     <string name="store_open">Apri il negozio</string>
+    <string name="tab_music">Musica</string>
+    <string name="music_open">Apri lettore</string>
+    <string name="music_previous">Precedente</string>
+    <string name="music_pause">Pausa</string>
+    <string name="music_resume">Riprendi</string>
+    <string name="music_next">Successivo</string>
+    <string name="music_stop">Ferma</string>
+    <string name="settings_search">Cerca nelle impostazioni</string>
+    <string name="settings_no_results">Nessuna impostazione corrispondente.</string>
 </resources>

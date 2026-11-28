@@ -1,0 +1,254 @@
+package io.github.emmanuelquintana.capri
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.media.MediaMetadata
+import android.media.MediaPlayer
+import android.media.session.MediaSession
+import android.media.session.PlaybackState
+import android.net.Uri
+import android.os.Build
+import android.os.IBinder
+import android.os.SystemClock
+import org.json.JSONObject
+
+/** One player for the panel, voice commands and Android's media controls. */
+class MusicService : Service() {
+    private var player: MediaPlayer? = null
+    private var track: MusicLibrary.Track? = null
+    private var prepared = false
+    private var resumeOnFocus = false
+    private var playing = false
+    private var error = ""
+    private lateinit var session: MediaSession
+    private val audio by lazy { getSystemService(AudioManager::class.java)!! }
+    private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
+    private val focus by lazy {
+        AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(attributes)
+            .setOnAudioFocusChangeListener { change ->
+                when (change) {
+                    AudioManager.AUDIOFOCUS_GAIN -> if (resumeOnFocus) { resumeOnFocus = false; resume() }
+                    AudioManager.AUDIOFOCUS_LOSS_TRANSIENT, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
+                        resumeOnFocus = playing
+                        pause(keepFocus = true)
+                    }
+                    AudioManager.AUDIOFOCUS_LOSS -> pause()
+                }
+            }.build()
+    }
+    private val noisy = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) pause()
+        }
+    }
+    private val ticker = android.os.Handler(android.os.Looper.getMainLooper())
+    private val progress = object : Runnable {
+        override fun run() {
+            snapshot()
+            if (playing) ticker.postDelayed(this, 1000)
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        live = this
+        val manager = getSystemService(NotificationManager::class.java)!!
+        manager.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.tab_music), NotificationManager.IMPORTANCE_LOW))
+        session = MediaSession(this, "Capri").apply {
+            setSessionActivity(open())
+            setCallback(object : MediaSession.Callback() {
+                override fun onPlay() = resume()
+                override fun onPause() = pause()
+                override fun onSkipToNext() = skip(1)
+                override fun onSkipToPrevious() = skip(-1)
+                override fun onSeekTo(pos: Long) = seek(pos)
+                override fun onStop() = stopSelf()
+            })
+            isActive = true
+        }
+        val filter = IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(noisy, filter, RECEIVER_NOT_EXPORTED)
+        else @Suppress("DEPRECATION") registerReceiver(noisy, filter)
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        startForeground(NOTIFICATION, notification())
+        when (intent?.action) {
+            "play" -> intent.getStringExtra("id")?.let { id ->
+                MusicLibrary.tracks(this).firstOrNull { it.id == id }?.let { load(it) } ?: stopSelf()
+            } ?: resume()
+            "pause" -> pause()
+            "toggle" -> if (playing) pause() else resume()
+            "next" -> skip(1)
+            "previous" -> skip(-1)
+            "rewind" -> seek((snapshot.optLong("position") - 10_000).coerceAtLeast(0))
+            "seek" -> seek(intent.getLongExtra("ms", 0))
+            "stop" -> stopSelf()
+            else -> if (track == null) stopSelf()
+        }
+        return START_NOT_STICKY
+    }
+
+    private fun load(next: MusicLibrary.Track) {
+        player?.release()
+        playing = false
+        prepared = false
+        error = ""
+        track = next
+        resumeOnFocus = false
+        val p = MediaPlayer()
+        player = p
+        runCatching {
+            p.setAudioAttributes(attributes)
+            p.setDataSource(this, Uri.parse(next.uri))
+            p.setOnPreparedListener { ready ->
+                if (player === ready) {
+                    prepared = true
+                    resume()
+                }
+            }
+            p.setOnCompletionListener { if (player === it) skip(1, stopAtEnd = true) }
+            p.setOnErrorListener { failed, _, _ ->
+                if (player === failed) fail()
+                true
+            }
+            p.prepareAsync()
+            update()
+        }.onFailure { fail() }
+    }
+
+    private fun fail() {
+        prepared = false
+        playing = false
+        error = "audio"
+        player?.release()
+        player = null
+        audio.abandonAudioFocusRequest(focus)
+        update()
+    }
+
+    private fun resume() {
+        val p = player
+        if (p == null) {
+            track?.let { load(it) } ?: stopSelf()
+            return
+        }
+        if (!prepared || playing) return
+        if (audio.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+            error = "focus"
+            return update()
+        }
+        runCatching { p.start(); playing = true; error = ""; update() }.onFailure { fail() }
+    }
+
+    private fun pause(keepFocus: Boolean = false) {
+        if (playing && prepared) runCatching { player?.pause() }
+        playing = false
+        if (!keepFocus) {
+            resumeOnFocus = false
+            audio.abandonAudioFocusRequest(focus)
+        }
+        update()
+    }
+
+    private fun skip(step: Int, stopAtEnd: Boolean = false) {
+        if (step < 0 && snapshot.optLong("position") > 3000) return seek(0)
+        val library = MusicLibrary.tracks(this)
+        val at = library.indexOfFirst { it.id == track?.id }
+        val next = library.getOrNull(at + step)
+        if (next == null && stopAtEnd) return pause()
+        if (next != null) load(next) else if (step < 0) seek(0)
+    }
+
+    private fun seek(ms: Long) {
+        if (!prepared) return
+        val p = player ?: return
+        runCatching { p.seekTo(ms.coerceIn(0, p.duration.toLong()), MediaPlayer.SEEK_CLOSEST) }
+        snapshot()
+    }
+
+    private fun snapshot() {
+        val p = player
+        snapshot = JSONObject().put("app", "Capri")
+            .put("id", track?.id.orEmpty()).put("title", track?.title.orEmpty())
+            .put("playing", playing).put("error", error).put("loading", track != null && !prepared && error.isEmpty())
+            .put("position", if (prepared) runCatching { p?.currentPosition }.getOrNull() ?: 0 else 0)
+            .put("duration", if (prepared) runCatching { p?.duration }.getOrNull() ?: 0 else 0)
+    }
+
+    private fun update() {
+        snapshot()
+        ticker.removeCallbacks(progress)
+        if (playing) ticker.postDelayed(progress, 1000)
+        val state = if (playing) PlaybackState.STATE_PLAYING else if (!prepared && error.isEmpty()) PlaybackState.STATE_BUFFERING else PlaybackState.STATE_PAUSED
+        session.setPlaybackState(PlaybackState.Builder()
+            .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or
+                PlaybackState.ACTION_SKIP_TO_NEXT or PlaybackState.ACTION_SKIP_TO_PREVIOUS or PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_STOP)
+            .setState(state, snapshot.optLong("position"), if (playing) 1f else 0f, SystemClock.elapsedRealtime()).build())
+        session.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, track?.title.orEmpty())
+            .putLong(MediaMetadata.METADATA_KEY_DURATION, snapshot.optLong("duration")).build())
+        getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION, notification())
+        CapriService.current?.overlay?.emit("media:update", snapshot.toString())
+    }
+
+    private fun open() = PendingIntent.getActivity(this, 47, Intent(this, PageActivity::class.java)
+        .putExtra(PageActivity.EXTRA_PAGE, "music"), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+
+    private fun action(name: String, title: Int, code: Int) =
+        Notification.Action.Builder(null, getString(title), PendingIntent.getService(this, code,
+            Intent(this, MusicService::class.java).setAction(name), PendingIntent.FLAG_IMMUTABLE)).build()
+
+    private fun notification() = Notification.Builder(this, CHANNEL)
+        .setContentTitle(track?.title ?: getString(R.string.tab_music))
+        .setSmallIcon(R.drawable.ic_notify).setContentIntent(open()).setOnlyAlertOnce(true)
+        .setOngoing(playing).setVisibility(Notification.VISIBILITY_PUBLIC)
+        .addAction(action("previous", R.string.music_previous, 48))
+        .addAction(action("toggle", if (playing) R.string.music_pause else R.string.music_resume, 49))
+        .addAction(action("next", R.string.music_next, 50))
+        .addAction(action("stop", R.string.music_stop, 51))
+        .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(0, 1, 2))
+        .build()
+
+    override fun onDestroy() {
+        ticker.removeCallbacksAndMessages(null)
+        unregisterReceiver(noisy)
+        player?.release()
+        audio.abandonAudioFocusRequest(focus)
+        session.release()
+        snapshot = JSONObject()
+        if (live === this) live = null
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        CapriService.current?.overlay?.emit("media:update", "{}")
+        super.onDestroy()
+    }
+
+    companion object {
+        private const val CHANNEL = "capri_music"
+        private const val NOTIFICATION = 47
+        @Volatile private var live: MusicService? = null
+        @Volatile private var snapshot = JSONObject()
+
+        fun now() = snapshot
+
+        fun send(c: Context, action: String, id: String? = null, ms: Long = 0): Boolean {
+            if (action !in setOf("play", "pause", "toggle", "next", "previous", "rewind", "seek", "stop")) return false
+            if (id == null && live == null) return false
+            return runCatching {
+                c.startForegroundService(Intent(c, MusicService::class.java).setAction(action).putExtra("id", id).putExtra("ms", ms))
+            }.isSuccess
+        }
+    }
+}

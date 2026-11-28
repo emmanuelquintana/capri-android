@@ -40,7 +40,8 @@ const MEDIA_ASK = [
   ['pause', /\b(pause|pausa|pausar)\b|stop (the )?music|arrête la musique|пауз/i],
   ['next', /\b(next|skip|suivante?|siguiente|próxima|proxima)\b|passe (à )?la suivante|salta|pula|следующ/i],
   ['previous', /\b(previous|précédente?|anterior)\b|предыдущ/i],
-  ['play', /\b(resume|reprends|reanuda|retoma)\b|relance la musique|remets la musique|продолж/i],
+  ['rewind', /\b(rewind|retrocede|retroceder|rebobina|recule|zurückspulen|indietro|tua lại)\b|перемотай|巻き戻/i],
+  ['play', /\b(resume|reprends|reanuda|retoma|contin[uú]a)\b|relance la musique|remets la musique|продолж/i],
   ['volup', /\b(louder|plus fort)\b|monte le son|turn (it )?up|sube el volumen|aumenta o volume|громче/i],
   ['voldown', /\b(quieter|moins fort)\b|baisse le son|turn (it )?down|baja el volumen|abaixa o volume|тише/i],
   ['mute', /\bmute\b|coupe le son|silencia|sem som|выключи звук/i],
@@ -48,11 +49,13 @@ const MEDIA_ASK = [
 const MUSIC_WORD = /musi|chanson|song|track|titre|morceau|spotify|canci|faixa|песн|музык|трек/i;
 // "put X on Spotify", "mets X sur Spotify", "pon X en Spotify", "coloca X no Spotify", "включи X в Spotify"
 const SPOTIFY_ASK = /(?:play|put on|put|mets|joue|lance|écoute|pon|toca|reproduce|coloca|toque|включи|поставь)\s+(?:moi\s+|me\s+)?(.+?)\s+(?:on|sur|en|no|na|в)\s+spotify/i;
+const MUSIC_SERVICE = /^(?:capri,?\s+)?(?:busca(?:r|me)?|play|search(?: for)?|pon(?:me)?|toca|reproduce|mets|cherche|procura|bota)\s+(.+?)\s+(?:en|on|sur|no|na)\s+(tidal|deezer)[.!?]*$/iu;
+const LIBRARY_SEARCH = /^(?:capri,?\s+)?(?:busca(?:r|me)?|search(?: for)?|find|cherche|procura|such(?:e)?|cerca)\s+(?:(?:la|una|a|the|une|uma)\s+)?(?:canci[oó]n|song|track|chanson|musik|m[uú]sica|brano)\s+(.+?)[.!?]*$/iu;
 const MEDIA_ACTIONS = new Set(MEDIA_ASK.map(([action]) => action));
 // "mets Bohemian Rhapsody sur YouTube", "play Daft Punk on youtube"
 const YOUTUBE_ASK = /(?:play|put on|put|mets|met|joue|lance|écoute|pon|toca|reproduce|coloca|bota|toque|включи|поставь)(?:[- ]moi|[- ]me|me)?\s+(.+?)\s+(?:on|sur|en|no|na|в)\s+youtube/i;
 // "mets Bohemian Rhapsody", "joue-moi du Daft Punk", "play some Queen": a song, or a game to play
-const PLAY_ASK = /^(?:capri,?\s+)?(?:mets|met|joue|play|put on|pon|toca|coloca|bota|toque|включи|поставь)(?:[- ]moi|[- ]me|me)?\s+(.{2,100})$/iu;
+const PLAY_ASK = /^(?:capri,?\s+)?(?:mets|met|joue|play|put on|pon|toca|reproduce|coloca|bota|toque|включи|поставь)(?:[- ]moi|[- ]me|me)?\s+(.{2,100})$/iu;
 // "joue à Brawlhalla", "play the game…": a game, not a song
 const GAME_ASK = /^(?:capri,?\s+)?(?:joue|play)\s+(?:à|au|aux|a|the game)\s/i;
 // "du Daft Punk", "some Queen": who to play, without the "some"
@@ -508,6 +511,10 @@ export class Chat {
       const then = THEN_FOLDER.test(text) ? 'folder' : THEN_OPEN.test(text) ? 'open' : null;
       if (query || exts.length) return { kind: 'files', query, exts, then };
     }
+    const service = MUSIC_SERVICE.exec(text.trim());
+    if (service) return { kind: 'music-search', song: songOf(service[1]), service: service[2].toLowerCase() };
+    const library = LIBRARY_SEARCH.exec(text.trim());
+    if (library) return { kind: 'music-search', song: songOf(library[1]) };
     const media = MEDIA_ASK.find(([, re]) => re.test(text))?.[0];
     if (media && (count <= 5 || MUSIC_WORD.test(text))) return { kind: 'media', action: media };
     const song = SPOTIFY_ASK.exec(text)?.[1];
@@ -753,6 +760,11 @@ export class Chat {
       this.voice.play('tick');
       return shot ? { line: fmt(t.shot, { name: shot.name }), face: 'smug', files: [shot] } : null;
     }
+    if (asked.kind === 'music-search') {
+      const ok = asked.service ? await this.host.musicExternal?.(asked.service, asked.song) :
+        await this.host.musicRequest?.(asked.song, false);
+      return ok ? { line: asked.service ? `${asked.service === 'tidal' ? 'TIDAL' : 'Deezer'} · ${asked.song}` : asked.song, face: 'laugh' } : null;
+    }
     if (asked.kind === 'play') {
       // what came before an "and" first ("ouvre discord et…"), unless it's YouTube, where the song goes anyway
       const first = asked.before && OPEN_ASK.test(asked.before) && !/youtube/i.test(asked.before)
@@ -760,8 +772,10 @@ export class Chat {
       // "joue à Brawlhalla" is a game, "lance spotify" an app; anything else, a song
       const game = await this.host.findLaunch(asked.song);
       const spotify = this.host.musicApp?.() === 'spotify'; // (1.10.0, Android: your songs in Spotify if you chose it)
-      const then = game && ['steam', 'epic', 'app', 'file'].includes(game.kind) && !game.risky ? await this.openNow(game)
-        : spotify ? await this.doNow({ kind: 'music', song: asked.song }) : await this.youtube(asked.song);
+      let then;
+      if (game && ['steam', 'epic', 'app', 'file'].includes(game.kind) && !game.risky) then = await this.openNow(game);
+      else if (await this.host.musicRequest?.(asked.song, true)) then = { line: asked.song, face: 'laugh' };
+      else then = spotify ? await this.doNow({ kind: 'music', song: asked.song }) : await this.youtube(asked.song);
       if (!first?.line) return then;
       return { line: [first.line, then?.line].filter(Boolean).join('\n'), face: then?.face || first.face };
     }
@@ -890,6 +904,7 @@ export class Chat {
   }
 
   async playOn(song, answer) {
+    if (await this.host.musicRequest?.(song, true)) return this.addLine(answer, song, 'laugh');
     const done = await this.youtube(song);
     if (done) this.addLine(answer, done.line, done.face);
   }
@@ -898,7 +913,7 @@ export class Chat {
   async media(action, answer) {
     this.capri.pulse();
     const ok = await this.host.media(action);
-    if (ok) this.addLine(answer, this.t.media[action], 'smug');
+    if (ok) this.addLine(answer, this.t.media[action] || this.t.media.previous, 'smug');
   }
 
   // A Spotify search, in the app if it's there.

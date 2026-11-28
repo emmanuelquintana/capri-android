@@ -855,4 +855,13 @@
     <string name="store_title">Магазин сообщества</string>
     <string name="store_how">Скины от сообщества с именем автора. Скачивается только тот, что ты добавишь.</string>
     <string name="store_open">Открыть магазин</string>
+    <string name="tab_music">Музыка</string>
+    <string name="music_open">Открыть плеер</string>
+    <string name="music_previous">Предыдущий</string>
+    <string name="music_pause">Пауза</string>
+    <string name="music_resume">Продолжить</string>
+    <string name="music_next">Следующий</string>
+    <string name="music_stop">Стоп</string>
+    <string name="settings_search">Поиск в настройках</string>
+    <string name="settings_no_results">Настройки не найдены.</string>
 </resources>

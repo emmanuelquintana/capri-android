@@ -242,7 +242,7 @@ class MainActivity : Activity() {
         groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, modesPage())
         groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, phonePage())
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, reportPage())
-        val pages = listOf(chat.build(), newsPage(), communityPage(), gamesPage(), funcsPage(), stylePage(), settingsPage())
+        val pages = listOf(chat.build(), newsPage(), communityPage(), gamesPage(), funcsPage(), stylePage(), settingsPage(), musicPage())
         val bar = ui.row().apply {
             background = Ui.Pill(Hud.INK, Hud.MANE, ui.dp(1.5f))
             setPadding(ui.dpi(6), ui.dpi(6), ui.dpi(6), ui.dpi(6))
@@ -251,13 +251,13 @@ class MainActivity : Activity() {
         // (1.12.0, Emma: "elimina lo de comunidad y deja esa pantalla solo a los comandos, cambia el icono"; "modo sueño,
         // tus clases y te cuida deben ser funciones… pon una pantalla nueva en el menú de píldora")
         val labels = listOf(R.string.tab_chat to "chat", R.string.tab_news to "spark", R.string.tab_cmds to "terminal", R.string.tab_games to "pad",
-            R.string.tab_funcs to "moon", R.string.tab_style to "hanger", R.string.tab_settings to "sliders")
+            R.string.tab_funcs to "moon", R.string.tab_style to "hanger", R.string.tab_settings to "sliders", R.string.tab_music to "music")
         for ((i, pair) in labels.withIndex()) {
             val (label, kind) = pair
             val icon = Ui.Icon(kind, Hud.PAPER_2)
             val btn = ui.row().apply {
                 gravity = Gravity.CENTER
-                setPadding(ui.dpi(9), ui.dpi(10), ui.dpi(9), ui.dpi(10)) // (seven tabs: they fit a 360 dp phone)
+                setPadding(ui.dpi(6), ui.dpi(10), ui.dpi(6), ui.dpi(10))
                 isClickable = true
                 contentDescription = getString(label)
                 setOnClickListener { show(i) }
@@ -2026,7 +2026,46 @@ class MainActivity : Activity() {
 
     // ---------- Settings: what's general about her (1.9.0: you and her looks have their own tabs) ----------
 
+    private fun musicPage() = page {
+        addView(ui.label(getString(R.string.tab_music)))
+        addView(ui.button(getString(R.string.music_open), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "music") }, ui.block(14))
+    }
+
     private fun settingsPage() = page {
+        val query = ui.field(getString(R.string.settings_search)).apply {
+            isSingleLine = true
+            inputType = android.text.InputType.TYPE_CLASS_TEXT
+        }
+        val results = ui.col()
+        addView(query, ui.block(10))
+        addView(results)
+        val mainEntries = ui.col()
+        addView(mainEntries)
+        val index = lazy { settingsIndex() }
+        query.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val terms = settingsKey(s?.toString().orEmpty()).split(' ').filter { it.isNotBlank() }
+                mainEntries.visibility = if (terms.isEmpty()) View.VISIBLE else View.GONE
+                results.removeAllViews()
+                if (terms.isEmpty()) return
+                val matches = index.value.filter { result -> terms.all { it in result.key } }.take(24)
+                if (matches.isEmpty()) results.addView(ui.text(getString(R.string.settings_no_results), 13f, Hud.PAPER_2, ui.body), ui.block(10))
+                for (result in matches) results.addView(ui.button("${result.label}  ›", Ui.Kind.LINE) {
+                    openSub(result.page)
+                    val scroll = result.page as? ScrollView ?: return@button
+                    scroll.post {
+                        val bounds = android.graphics.Rect()
+                        result.target.getDrawingRect(bounds)
+                        if (result.target !== scroll) scroll.offsetDescendantRectToMyCoords(result.target, bounds)
+                        scroll.smoothScrollTo(0, (bounds.top - ui.dpi(16)).coerceAtLeast(0))
+                    }
+                }, ui.block(8))
+            }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+        mainEntries.apply {
+
         addView(ui.label(getString(R.string.tab_settings)))
         // (1.11.0, Emma: "en ajustes debe ser otro menú donde estén los ajustes agrupados en pantallas, clicables"):
         // only the menu here; each group is its own screen, with its way back
@@ -2034,7 +2073,34 @@ class MainActivity : Activity() {
         // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
         addView(profileCard().also { entries["personal"] = it }, ui.block(14))
         for (g in groups) if (g.key != "personal") addView(entry(g.icon, g.color, g.title, g.how) { openSub(g.page) }.also { entries[g.key] = it }, ui.block(10))
+        }
     }
+
+    private data class SettingHit(val page: View, val target: View, val label: String, val key: String)
+
+    private fun settingsKey(text: String): String = java.text.Normalizer.normalize(text.lowercase(), java.text.Normalizer.Form.NFD)
+        .replace(Regex("\\p{M}+"), "").replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+
+    private fun settingsIndex(): List<SettingHit> = buildList {
+        fun walk(page: View, view: View, context: String) {
+            if (view.visibility == View.GONE && view !== page) return
+            if (view is TextView && view !is android.widget.EditText &&
+                (view.typeface == ui.head || view.typeface == ui.mono || view.isClickable)) {
+                val title = view.text.toString().trim()
+                if (title.length in 4..100 && title !in listOf(getString(R.string.on), getString(R.string.off))) {
+                    add(SettingHit(page, view, title, settingsKey("$title $context")))
+                }
+            } else if (view is android.view.ViewGroup) {
+                for (i in 0 until view.childCount) walk(page, view.getChildAt(i), context)
+            }
+        }
+        for (group in groups) {
+            val title = getString(group.title)
+            add(SettingHit(group.page, group.page, title, settingsKey("$title ${getString(group.how)}")))
+            walk(group.page, group.page, title)
+            for ((page, parent) in parentOf) if (parent === group.page) walk(page, page, title)
+        }
+    }.distinctBy { it.page to it.label }
 
     // you: your picture (or her icon) and your name, at the top of Ajustes; a tap opens Ajustes personales
     private val avatars = ArrayList<Profile.Avatar>()
@@ -2763,7 +2829,7 @@ class MainActivity : Activity() {
         const val TAB_CMDS = 2 // (1.12.0: the tab is only her commands now)
         const val TAB_FUNCS = 4 // (1.12.0) Funciones: her sleep mode, your classes, her care
         const val TAB_SETTINGS = 6
-        private const val TABS = 7
+        private const val TABS = 8
         const val EXTRA_SUB = "sub"
         private const val TIKTOK = "https://www.tiktok.com/@emma180516_"
         private const val X = "https://x.com/kiritor23"

@@ -142,7 +142,19 @@ class HostBridge(private val service: CapriService) {
         "sounds:list" -> actions.sounds()
         "sounds:open" -> actions.toast(store.soundsDir.absolutePath)
         "open:url" -> actions.openUrl(obj(args).optString("url"))
-        "music:play" -> actions.playSong(obj(args).optString("query"))
+        "music:explicit-spotify" -> obj(args).optString("query").let { query ->
+            if (Spotify.connected(service)) {
+                val id = Spotify.search(service, query).optJSONObject(0)?.optString("id")
+                if (id.isNullOrEmpty()) false else {
+                    Spotify.control(service, "play", id)
+                    MusicService.send(service, "stop")
+                    MusicLibrary.setSource(service, "spotify")
+                    true
+                }
+            } else actions.playSong(query)
+        }
+        "music:request" -> obj(args).let { MusicLibrary.perform(service, it.optString("query"), it.optBoolean("play")) }
+        "music:external" -> obj(args).let { MusicLibrary.call(service, "open", it); true }
         "app:open" -> actions.openApp()
 
         // the phone itself
@@ -150,12 +162,16 @@ class HostBridge(private val service: CapriService) {
         "pc:do" -> actions.pcDo(obj(args))
         "apps:launchables" -> actions.launchables()
         "apps:launch" -> actions.launch(obj(args))
-        "apps:media" -> actions.media(args as? String ?: "")
+        "apps:media" -> (args as? String ?: "").let {
+            MusicLibrary.command(service, it) || CapriNotifications.instance?.control(it) == true || actions.media(it)
+        }
         // your notifications and your music (CapriNotifications.kt), once you allow it
         "notes:allowed" -> CapriNotifications.allowed(service)
         "notes:settings" -> actions.notificationAccess()
-        "media:now" -> CapriNotifications.instance?.media() ?: JSONObject()
-        "media:control" -> CapriNotifications.instance?.control(obj(args).optString("action")) ?: actions.media(obj(args).optString("action").let { if (it == "toggle") "play" else it })
+        "media:now" -> MusicService.now().takeIf { it.optBoolean("playing") } ?: CapriNotifications.instance?.media() ?: JSONObject()
+        "media:control" -> obj(args).optString("action").let {
+            MusicLibrary.command(service, it) || CapriNotifications.instance?.control(it) == true || actions.media(it)
+        }
         "media:open" -> CapriNotifications.instance?.openPlayer() ?: false
         "note:open" -> CapriNotifications.instance?.open(obj(args).optString("key")) ?: false
         "note:reply" -> obj(args).let { a -> CapriNotifications.instance?.reply(a.optString("who"), a.optString("text").take(1000)) } ?: JSONObject.NULL // (1.12.0)

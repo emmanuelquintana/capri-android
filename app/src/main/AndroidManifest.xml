@@ -10,6 +10,7 @@
     <!-- on top of your apps, as she is on top of your windows on the desktop -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- "Capri, …": only if you turn it on in Settings, and only with the screen on (Ears.kt) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -113,6 +114,11 @@
             android:name=".OnboardingActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name=".MusicService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <service
             android:name=".CapriService"

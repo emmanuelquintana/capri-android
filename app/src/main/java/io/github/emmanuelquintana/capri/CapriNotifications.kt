@@ -96,6 +96,7 @@ class CapriNotifications : NotificationListenerService() {
             "toggle" -> if (current()?.playbackState?.state == PlaybackState.STATE_PLAYING) t.pause() else t.play()
             "next" -> t.skipToNext()
             "previous" -> t.skipToPrevious()
+            "rewind" -> t.seekTo(((current()?.playbackState?.position ?: 0) - 10_000).coerceAtLeast(0))
             else -> return false
         }
         return true

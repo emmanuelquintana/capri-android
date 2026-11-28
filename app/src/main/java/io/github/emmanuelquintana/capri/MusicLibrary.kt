@@ -1,0 +1,148 @@
+package io.github.emmanuelquintana.capri
+
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.OpenableColumns
+import org.json.JSONArray
+import org.json.JSONObject
+import java.text.Normalizer
+import java.util.UUID
+
+object MusicLibrary {
+    data class Track(val id: String, val title: String, val uri: String) {
+        fun json() = JSONObject().put("id", id).put("title", title)
+    }
+
+    private const val LIMIT = 500
+    private fun prefs(c: Context) = c.getSharedPreferences("music", Context.MODE_PRIVATE)
+
+    fun tracks(c: Context): List<Track> {
+        val items = runCatching { JSONArray(prefs(c).getString("library", "[]")) }.getOrDefault(JSONArray())
+        return (0 until items.length()).mapNotNull { index ->
+            val item = items.optJSONObject(index) ?: return@mapNotNull null
+            Track(item.optString("id"), item.optString("title"), item.optString("uri"))
+                .takeIf { it.id.isNotEmpty() && it.uri.isNotEmpty() }
+        }
+    }
+
+    private fun save(c: Context, tracks: List<Track>) {
+        val items = JSONArray()
+        tracks.forEach { items.put(it.json().put("uri", it.uri)) }
+        prefs(c).edit().putString("library", items.toString()).apply()
+    }
+
+    @Synchronized
+    fun add(c: Context, uris: List<Uri>): Int {
+        val tracks = tracks(c).toMutableList()
+        val before = tracks.size
+        val resolver = c.contentResolver
+        val seen = tracks.map { it.uri }.toMutableSet()
+        for (uri in uris.take((LIMIT - before).coerceAtLeast(0))) {
+            if (uri.scheme != "content" || !seen.add(uri.toString())) continue
+            runCatching {
+                val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+                    if (it.moveToFirst()) it.getString(0) else null
+                } ?: return@runCatching
+                if (resolver.getType(uri)?.startsWith("audio/") != true &&
+                    !name.matches(Regex("(?i).+\\.(mp3|m4a|aac|wav|ogg|opus|flac)"))) return@runCatching
+                resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                tracks += Track(UUID.randomUUID().toString(), name.substringBeforeLast('.').take(180), uri.toString())
+            }
+        }
+        save(c, tracks)
+        if (tracks.size > before) setSource(c, "local")
+        return tracks.size - before
+    }
+
+    @Synchronized
+    private fun remove(c: Context, id: String) {
+        val tracks = tracks(c)
+        val track = tracks.firstOrNull { it.id == id } ?: return
+        if (MusicService.now().optString("id") == id) MusicService.send(c, "stop")
+        save(c, tracks.filterNot { it.id == id })
+        runCatching {
+            c.contentResolver.releasePersistableUriPermission(Uri.parse(track.uri), Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+    }
+
+    fun source(c: Context) = prefs(c).getString("source", null)
+    fun setSource(c: Context, source: String) {
+        if (source in setOf("local", "spotify")) prefs(c).edit().putString("source", source).apply()
+    }
+
+    private fun key(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
+        .replace(Regex("\\p{M}+"), "").replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+
+    fun perform(c: Context, query: String, play: Boolean): Boolean {
+        if (source(c) == "spotify" && Spotify.connected(c)) {
+            val results = Spotify.search(c, query)
+            val id = results.optJSONObject(0)?.optString("id")
+            if (play && !id.isNullOrEmpty()) {
+                Spotify.control(c, "play", id)
+                MusicService.send(c, "stop")
+                return true
+            }
+            PageActivity.open(c, "music", query)
+            return true
+        }
+        if (source(c) != "local") {
+            if (play) return false
+            PageActivity.open(c, "music", query)
+            return true
+        }
+        val term = key(query)
+        if (term.isEmpty()) return false
+        val list = tracks(c)
+        val exact = list.filter { key(it.title) == term }
+        val found = if (exact.isNotEmpty()) exact else list.filter {
+            val title = key(it.title)
+            term.split(' ').all { word -> title.split(' ').any { it.startsWith(word) } }
+        }
+        if (play && found.size == 1 && MusicService.send(c, "play", found.single().id)) return true
+        PageActivity.open(c, "music", query)
+        return true
+    }
+
+    fun command(c: Context, action: String): Boolean {
+        if (source(c) == "spotify" && Spotify.connected(c) && action in setOf("play", "pause", "toggle", "next", "previous", "rewind")) {
+            Spotify.control(c, action)
+            return true
+        }
+        if (MusicService.now().optString("id").isEmpty()) return false
+        return MusicService.send(c, action)
+    }
+
+    fun call(c: Context, op: String, args: JSONObject): Any = when (op) {
+        "source" -> {
+            setSource(c, args.optString("source"))
+            JSONObject().put("source", source(c) ?: "local")
+        }
+        "list" -> JSONArray(tracks(c).map { it.json() })
+        "state" -> MusicService.now()
+        "play" -> {
+            require(tracks(c).any { it.id == args.optString("id") })
+            setSource(c, "local")
+            check(MusicService.send(c, "play", args.optString("id")))
+        }
+        "control" -> check(MusicService.send(c, args.optString("action"), ms = args.optLong("ms")))
+        "remove" -> remove(c, args.optString("id"))
+        "spotify-status" -> Spotify.status(c)
+        "spotify-connect" -> Spotify.connect(c, args.optString("client"))
+        "spotify-disconnect" -> Spotify.disconnect(c)
+        "spotify-search" -> Spotify.search(c, args.optString("query"))
+        "spotify-state" -> Spotify.state(c)
+        "spotify-play" -> {
+            Spotify.control(c, "play", args.optString("id"))
+            MusicService.send(c, "stop")
+            setSource(c, "spotify")
+        }
+        "spotify-control" -> Spotify.control(c, args.optString("action"), ms = args.optLong("ms"))
+        "open" -> {
+            val url = Uri.parse(args.optString("url"))
+            require(url.scheme == "https" && url.host in setOf("listen.tidal.com", "tidal.com", "www.deezer.com", "open.spotify.com"))
+            Actions(c, Store(c)).openUrl(url.toString())
+        }
+        else -> error("unsupported music command")
+    }
+}
