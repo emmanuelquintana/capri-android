@@ -25,7 +25,7 @@ import java.util.zip.ZipInputStream
  * after it goes on as before (Ears.kt). Without the model (not downloaded yet, or a phone it can't run on) her
  * ears work the old way.
  */
-class WakeWord(private val context: Context, private val onHeard: (String) -> Unit) {
+class WakeWord(private val context: Context, private val isAwake: () -> Boolean, private val onHeard: (String) -> Unit) {
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var running = false
     @Volatile private var gen = 0
@@ -128,16 +128,35 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
             check(mic.state == AudioRecord.STATE_INITIALIZED) { "mic" }
             mic.startRecording()
             val buf = ShortArray(RATE / 10) // 100 ms
-            var named = 0L // her name in what's being said: the end of it is waited for (what comes after it)
+            val endPause = when (Store(context).configString("voicePace")) {
+                "slow" -> 24
+                "fast" -> 13
+                else -> 18
+            }
+            val fragments = StringBuilder()
+            var start = 0L
+            var recognizedName = false
             var reads = 0
-            var lastPartial = ""
-            var changedAt = 0L
+            fun collect(said: JSONObject) {
+                val text = withName(said, spot)
+                if (text.isBlank() || !mine(text, said)) return
+                if (fragments.isNotEmpty()) fragments.append(' ')
+                fragments.append(text)
+            }
+            fun deliver() {
+                val text = fragments.toString()
+                fragments.setLength(0)
+                recognizedName = false
+                start = 0L
+                if (text.isNotBlank()) main.post { if (running && mine == gen) onHeard(text) }
+            }
             var silent = 0
             var silencedSaid = false
             // (1.12.0, Emma: "mi cpu estaba al 85") her two listeners only get sound worth hearing: while the room is
             // quiet (under its own noise floor) they rest; the last 300 ms before a sound are handed over with it
-            var floor = 400.0
-            var hush = HANGOVER
+            var floor = 65.0
+            var hush = HANGOVER + 1
+            var feeding = false
             val before = ArrayDeque<ShortArray>()
             while (running && mine == gen) {
                 val n = mic.read(buf, 0, buf.size)
@@ -159,42 +178,39 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
                     Diag.add("W", "ears: the mic gives only silence (another app has it, or open the app once so Android lets her service use it)")
                     Ears.status = "silenced"
                 }
-                var peak = 0
-                for (i in 0 until n) { val v = kotlin.math.abs(buf[i].toInt()); if (v > peak) peak = v }
-                val sound = peak > maxOf(floor * 2.2, MIN_PEAK)
-                floor += (peak - floor) * if (sound) 0.002 else 0.05 // (a TV left on: slowly its level too)
+                var sum = 0
+                for (i in 0 until n) sum += kotlin.math.abs(buf[i].toInt())
+                val level = sum.toDouble() / n
+                val sound = level > maxOf(floor * 1.8, 70.0)
+                floor += (level - floor) * if (sound) 0.001 else 0.04
                 hush = if (sound) 0 else hush + 1
-                if (hush > HANGOVER && named == 0L) {
-                    // quiet: kept for a moment, in case it's the start of a word
+                val now = android.os.SystemClock.elapsedRealtime()
+                if (hush > endPause || (start > 0 && now - start > 18_000)) {
+                    if (feeding) collect(JSONObject(rec.finalResult))
+                    feeding = false
+                    deliver()
                     before.addLast(buf.copyOf(n))
                     if (before.size > 3) before.removeFirst()
                     continue
                 }
+                if (!feeding && hush > HANGOVER) {
+                    before.addLast(buf.copyOf(n))
+                    if (before.size > 3) before.removeFirst()
+                    continue
+                }
+                if (start == 0L) start = now
                 while (before.isNotEmpty()) {
                     val b = before.removeFirst()
                     spot?.let { sp -> if (sp.acceptWaveForm(b, b.size)) spotted(JSONObject(sp.result)) }
                     rec.acceptWaveForm(b, b.size)
                 }
+                feeding = true
                 spot?.let { sp -> if (sp.acceptWaveForm(buf, n)) spotted(JSONObject(sp.result)) }
                 if (rec.acceptWaveForm(buf, n)) {
-                    val said = JSONObject(rec.result)
-                    val text = withName(said, spot)
-                    named = 0L
-                    if (text.isNotEmpty() && running && mine(text, said)) main.post { onHeard(text) }
-                } else {
-                    val partial = JSONObject(rec.partialResult).optString("partial")
-                    // her name, and then nothing new for a moment: that's it (no need to wait for the model's own end).
-                    // (1.12.0) counted from the last new word, not from her name: "Oye Capri, ¿qué hora es?" said
-                    // slowly was cut after "qué"
-                    val now = System.currentTimeMillis()
-                    if (partial != lastPartial) { lastPartial = partial; changedAt = now }
-                    if (named == 0L && Ears.namedIn(partial)) named = now
-                    if (named > 0L && partial.isNotBlank() && (now - changedAt > 1200 || now - named > 9000)) {
-                        val said = JSONObject(rec.finalResult)
-                        val text = withName(said, spot)
-                        named = 0L
-                        if (text.isNotEmpty() && running && mine(text, said)) main.post { onHeard(text) }
-                    }
+                    collect(JSONObject(rec.result))
+                    // Keep a command together across short decoder segments, including a pause after «Capri».
+                    recognizedName = recognizedName || Ears.namedIn(fragments.toString())
+                    if (!recognizedName && !isAwake()) deliver()
                 }
             }
         } catch (t: Throwable) {
@@ -378,7 +394,6 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
     companion object {
         private const val SPOT_CONF = 0.9
         private const val HANGOVER = 12 // reads (1.2 s) of quiet after a sound still heard: her endpoint needs them
-        private const val MIN_PEAK = 400.0
         // the name listener's words: only those its model knows (vi and ja have no "capri", they keep the first way)
         private val SPOT = mapOf(
             "es" to "[\"oye capri\", \"hey capri\", \"capri\", \"[unk]\"]",

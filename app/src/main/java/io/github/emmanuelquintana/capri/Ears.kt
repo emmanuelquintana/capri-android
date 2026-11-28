@@ -74,7 +74,7 @@ class Ears(private val service: CapriService) {
 
     // (1.12.0) her passive ears (WakeWord.kt): a small offline model listening for her name, steady, no beeps.
     // The phone's recognizer is now only opened for what you say right after her name.
-    private val passive = WakeWord(service) { text -> passiveHeard(text) }
+    private val passive = WakeWord(service, { System.currentTimeMillis() < awakeUntil }) { text -> passiveHeard(text) }
 
     private fun passiveHeard(text: String) {
         // (it stopped working: the old way from now on)
