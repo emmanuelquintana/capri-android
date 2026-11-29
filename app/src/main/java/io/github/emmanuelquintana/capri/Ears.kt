@@ -257,11 +257,13 @@ class Ears(private val service: CapriService) {
 
     fun update() = main.post {
         val pm = service.getSystemService(PowerManager::class.java)!!
-        val should = enabled(service) && allowed(service) && pm.isInteractive && SpeechRecognizer.isRecognitionAvailable(service) && !CapriService.gamer && !CapriService.saving && !held
+        val platformRecognizer = SpeechRecognizer.isRecognitionAvailable(service)
+        val offlineRecognizer = !passive.broken && WakeWord.Models.installed(service, language().substringBefore('-'))
+        val should = enabled(service) && allowed(service) && pm.isInteractive && (platformRecognizer || offlineRecognizer) && !CapriService.gamer && !CapriService.saving && !held
         status = when {
             !enabled(service) -> ""
             !allowed(service) -> "nomic"
-            !SpeechRecognizer.isRecognitionAvailable(service) -> "norecognizer"
+            !platformRecognizer && !offlineRecognizer -> "norecognizer"
             !pm.isInteractive -> "screenoff"
             CapriService.gamer -> "gamer"
             CapriService.saving -> "saver"
@@ -324,6 +326,10 @@ class Ears(private val service: CapriService) {
         // (1.12.0) and on any network when the phone's own recognizer keeps failing here: her passive ears are the sure way
         if (!passive.broken) WakeWord.Models.fetch(service, base, anyNetwork = failures >= 3) { if (it == null && wanted && !speaking && !listening) { passive.stop(); next(500) } }
         if (!passive.idle()) return next(150) // (the recognizer only once her passive ears let go of the mic: else "error 5")
+        if (!SpeechRecognizer.isRecognitionAvailable(service)) {
+            status = "norecognizer"
+            return next(30_000)
+        }
         // a video or music playing: the recognizer takes the sound from it each time it starts (the
         // video pauses, the song stops), so she waits for it to end
         if (audio.isMusicActive) {

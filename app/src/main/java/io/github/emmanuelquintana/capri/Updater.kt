@@ -30,7 +30,7 @@ object Updater {
     const val CHECK_EVERY = 3 * 3600 * 1000L
 
     /** [beta]: one of Emma's early builds (Beta.kt), sealed: download() opens it before installing. */
-    data class Release(val tag: String, val apk: String, val size: Long, val page: String, val notes: String, val beta: Boolean = false, val sha256: String? = null) {
+    data class Release(val tag: String, val apk: String, val size: Long, val page: String, val notes: String, val beta: Boolean = false, val sha256: String? = null, val branchSwitch: Boolean = false) {
         val version get() = tag.removePrefix("v")
     }
 

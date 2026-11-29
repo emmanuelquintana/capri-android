@@ -1,3 +1,4 @@
+import { bothArms } from './arms.js';
 // (1.13.0) The community store of her skins, in her Vestuario screen (closet.html): outfits people
 // drew for her, approved by Emma, from the website (/api/skins). The list only shows small previews,
 // loaded as you scroll to them; a skin's whole picture is downloaded only when you add it (by the
@@ -234,6 +235,20 @@ export function store({ bridge, closet, lang }) {
     pic.height = 210;
     pic.loading = 'lazy'; // (only the ones you scroll to)
     pic.decoding = 'async';
+    pic.crossOrigin = 'anonymous';
+    pic.addEventListener('error', () => {
+      if (pic.crossOrigin) { const original = pic.src; pic.removeAttribute('crossorigin'); pic.src = original; }
+    });
+    pic.addEventListener('load', () => {
+      if (pic.dataset.complete === '1') return;
+      try {
+        const image = bothArms(pic);
+        if (image !== pic && image.toDataURL) {
+          pic.dataset.complete = '1';
+          pic.src = image.toDataURL('image/png');
+        }
+      } catch { /* Keep the original preview if its server does not allow canvas access. */ }
+    });
     pic.src = s.preview;
     const frame = document.createElement('div');
     frame.className = 'store__frame';
@@ -270,6 +285,20 @@ export function store({ bridge, closet, lang }) {
     const pic = document.createElement('img');
     pic.className = 'store__big';
     pic.alt = '';
+    pic.crossOrigin = 'anonymous';
+    pic.addEventListener('error', () => {
+      if (pic.crossOrigin) { const original = pic.src; pic.removeAttribute('crossorigin'); pic.src = original; }
+    });
+    pic.addEventListener('load', () => {
+      if (pic.dataset.complete === '1') return;
+      try {
+        const image = bothArms(pic);
+        if (image !== pic && image.toDataURL) {
+          pic.dataset.complete = '1';
+          pic.src = image.toDataURL('image/png');
+        }
+      } catch { /* Keep the original preview if its server does not allow canvas access. */ }
+    });
     pic.src = s.preview;
     const info = document.createElement('div');
     info.className = 'store__info';

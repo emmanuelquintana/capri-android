@@ -78,6 +78,19 @@ const clock = (ms) => {
 export function mountMusic(root, { call, lang, source: initial = 'local', query = '' }) {
   let source = initial === 'spotify' ? initial : 'local';
   let items = [];
+  let collections = { favorites: [], playlists: [] };
+  let selectedList = '';
+  const collectionText = {
+    es: ['Me gusta', 'Todas', 'Nueva lista', 'Nombre de la lista', 'Renombrar', 'Eliminar lista', 'Añadir a lista', 'Quitar de lista'],
+    en: ['Liked', 'All', 'New playlist', 'Playlist name', 'Rename', 'Delete playlist', 'Add to playlist', 'Remove from playlist'],
+    fr: ['Favoris', 'Tout', 'Nouvelle liste', 'Nom de la liste', 'Renommer', 'Supprimer la liste', 'Ajouter à la liste', 'Retirer de la liste'],
+    pt: ['Curtidas', 'Todas', 'Nova playlist', 'Nome da playlist', 'Renomear', 'Excluir playlist', 'Adicionar à playlist', 'Remover da playlist'],
+    de: ['Gefällt mir', 'Alle', 'Neue Playlist', 'Name der Playlist', 'Umbenennen', 'Playlist löschen', 'Zur Playlist hinzufügen', 'Aus Playlist entfernen'],
+    it: ['Preferiti', 'Tutti', 'Nuova playlist', 'Nome della playlist', 'Rinomina', 'Elimina playlist', 'Aggiungi alla playlist', 'Rimuovi dalla playlist'],
+    ru: ['Нравится', 'Все', 'Новый плейлист', 'Название плейлиста', 'Переименовать', 'Удалить плейлист', 'Добавить в плейлист', 'Убрать из плейлиста'],
+    vi: ['Yêu thích', 'Tất cả', 'Danh sách mới', 'Tên danh sách', 'Đổi tên', 'Xóa danh sách', 'Thêm vào danh sách', 'Xóa khỏi danh sách'],
+    ja: ['お気に入り', 'すべて', '新しいプレイリスト', 'プレイリスト名', '名前を変更', 'リストを削除', 'リストに追加', 'リストから削除'],
+  }[lang] || ['Liked', 'All', 'New playlist', 'Playlist name', 'Rename', 'Delete playlist', 'Add to playlist', 'Remove from playlist'];
   let spotify = { connected: false };
   let state = {};
   let ask = 0;
@@ -109,6 +122,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const status = create('p', '', 'music-status');
   status.setAttribute('role', 'status');
   const list = create('ul', '', 'music-tracks');
+  const collectionsBar = create('div', '', 'music-row music-collections');
   const now = create('div', '', 'music-card');
   const current = create('strong');
   const timeline = create('input');
@@ -185,20 +199,43 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const loginRow = create('div', '', 'music-row');
   loginRow.append(client, login, logout);
   const guideText = GUIDE[lang] || GUIDE.en;
-  const guide = document.createElement('details');
-  guide.className = 'spotify-guide';
-  const summary = create('summary', guideText[0]);
-  const steps = document.createElement('ol');
+  const guide = button(guideText[0], () => { overlay.hidden = false; closeGuide.focus(); });
+  const overlay = create('div', '', 'spotify-modal');
+  overlay.hidden = true;
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', guideText[0]);
+  const card = create('div', '', 'spotify-modal-card');
+  const closeGuide = button('✕', () => { overlay.hidden = true; guide.focus(); });
+  closeGuide.setAttribute('aria-label', 'Close');
+  const heading = create('div', '', 'music-row');
+  heading.append(create('h2', guideText[0]), closeGuide);
   const redirect = create('code', 'http://127.0.0.1/capri/spotify', 'spotify-redirect');
   const copy = button(guideText[5], () => run(async () => {
     await call('copy');
     copy.textContent = guideText[6];
     setTimeout(() => { copy.textContent = guideText[5]; }, 2000);
   }));
-  for (const text of guideText.slice(1, 4)) steps.append(create('li', text));
-  steps.children[1].append(redirect, copy);
+  const diagrams = [
+    ['Spotify for Developers', 'Dashboard', '+ Create app'],
+    ['Settings', 'Redirect URIs', 'http://127.0.0.1/capri/spotify', 'Save'],
+    ['Settings', 'Client ID', '••••••••••••••••', 'Copy → Capri'],
+  ];
+  const steps = create('div', '', 'spotify-steps');
+  diagrams.forEach((lines, i) => {
+    const step = create('section', '', 'spotify-step');
+    const mock = create('div', '', 'spotify-mock');
+    mock.setAttribute('aria-hidden', 'true');
+    lines.forEach((line, n) => mock.append(create(n === 0 ? 'strong' : 'div', line)));
+    step.append(mock, create('p', guideText[i + 1]));
+    if (i === 1) step.append(redirect, copy);
+    steps.append(step);
+  });
   const dashboard = button(guideText[4], () => run(() => call('open', { url: 'https://developer.spotify.com/dashboard' })));
-  guide.append(summary, steps, dashboard, create('p', guideText[7]));
+  card.append(heading, steps, dashboard, create('p', guideText[7]));
+  overlay.append(card);
+  overlay.addEventListener('click', (event) => { if (event.target === overlay) { overlay.hidden = true; guide.focus(); } });
+  overlay.addEventListener('keydown', (event) => { if (event.key === 'Escape') { overlay.hidden = true; guide.focus(); } });
   connectBox.append(spotifyNote, guide, loginRow);
 
   const controls = [
@@ -215,7 +252,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   now.append(current, timeline, times, controlBox);
   external.append(create('span', t.other), ...['tidal', 'deezer'].map((service) =>
     button(service === 'tidal' ? 'TIDAL' : 'Deezer', () => run(() => call('open', { url: musicLink(service, field.value) })))));
-  panel.append(header, modes, connectBox, now, form, status, list, external);
+  panel.append(header, modes, connectBox, now, form, status, collectionsBar, list, external, overlay);
   root.replaceChildren(panel);
 
   function renderNow() {
@@ -233,9 +270,55 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     if (state.error) notify(state.error);
   }
 
+  async function saveCollections(next) {
+    await call('collections-save', next);
+    collections = next;
+    drawCollections();
+    renderList();
+  }
+
+  function drawCollections() {
+    collectionsBar.hidden = source !== 'local';
+    collectionsBar.replaceChildren();
+    const names = collectionText;
+    const all = button(names[1], () => { selectedList = ''; drawCollections(); renderList(); });
+    all.setAttribute('aria-pressed', String(!selectedList));
+    const likes = button('♥ ' + names[0], () => { selectedList = 'favorites'; drawCollections(); renderList(); });
+    likes.setAttribute('aria-pressed', String(selectedList === 'favorites'));
+    collectionsBar.append(all, likes);
+    for (const playlist of collections.playlists) {
+      const tab = button(playlist.name, () => { selectedList = playlist.id; drawCollections(); renderList(); });
+      tab.setAttribute('aria-pressed', String(selectedList === playlist.id));
+      collectionsBar.append(tab);
+    }
+    collectionsBar.append(button('+ ' + names[2], () => run(async () => {
+      const name = window.prompt(names[3])?.trim().slice(0, 50);
+      if (!name) return;
+      const playlist = { id: String(Date.now()) + Math.random().toString(36).slice(2), name, tracks: [] };
+      await saveCollections({ ...collections, playlists: [...collections.playlists, playlist] });
+      selectedList = playlist.id;
+      drawCollections(); renderList();
+    })));
+    const selected = collections.playlists.find((item) => item.id === selectedList);
+    if (selected) {
+      collectionsBar.append(button(names[4], () => run(async () => {
+        const name = window.prompt(names[3], selected.name)?.trim().slice(0, 50);
+        if (name) await saveCollections({ ...collections, playlists: collections.playlists.map((item) => item.id === selected.id ? { ...item, name } : item) });
+      })));
+      collectionsBar.append(button(names[5], () => run(async () => {
+        if (!window.confirm(names[5] + ': ' + selected.name + '?')) return;
+        selectedList = '';
+        await saveCollections({ ...collections, playlists: collections.playlists.filter((item) => item.id !== selected.id) });
+      })));
+    }
+  }
+
   function renderList() {
     const terms = source === 'local' ? searchKey(field.value).split(' ').filter(Boolean) : [];
+    const selected = collections.playlists.find((list) => list.id === selectedList);
     const matches = items.filter((item) => {
+      if (source === 'local' && selectedList === 'favorites' && !collections.favorites.includes(item.id)) return false;
+      if (source === 'local' && selected && !selected.tracks.includes(item.id)) return false;
       const text = searchKey(`${item.title} ${item.artist || ''}`);
       return terms.every((term) => text.includes(term));
     });
@@ -253,6 +336,33 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       }), 'music-track');
       row.append(play);
       if (source === 'local') {
+        const favorite = button(collections.favorites.includes(item.id) ? '♥' : '♡', () => run(async () => {
+          const favorites = collections.favorites.includes(item.id)
+            ? collections.favorites.filter((id) => id !== item.id) : [...collections.favorites, item.id];
+          await saveCollections({ ...collections, favorites });
+        }));
+        favorite.setAttribute('aria-label', collectionText[0] + ': ' + label);
+        favorite.setAttribute('aria-pressed', String(collections.favorites.includes(item.id)));
+        row.append(favorite);
+        if (collections.playlists.length) {
+          const select = document.createElement('select');
+          select.setAttribute('aria-label', collectionText[6] + ': ' + label);
+          select.append(new Option(collectionText[6], ''));
+          for (const playlist of collections.playlists) select.append(new Option(
+            (playlist.tracks.includes(item.id) ? '✓ ' : '') + playlist.name, playlist.id));
+          select.addEventListener('change', () => run(async () => {
+            const id = select.value;
+            if (!id) return;
+            const playlists = collections.playlists.map((playlist) => {
+              if (playlist.id !== id) return playlist;
+              const tracks = playlist.tracks.includes(item.id)
+                ? playlist.tracks.filter((track) => track !== item.id) : [...playlist.tracks, item.id];
+              return { ...playlist, tracks };
+            });
+            await saveCollections({ ...collections, playlists });
+          }));
+          row.append(select);
+        }
         const remove = button('×', () => run(async () => { await call('remove', { id: item.id }); await refreshLibrary(); await refreshState(true); }));
         remove.setAttribute('aria-label', `${t.remove}: ${label}`);
         row.append(remove);
@@ -298,7 +408,16 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     picker.hidden = !isLocal;
     searchButton.hidden = isLocal;
     connectBox.hidden = isLocal;
-    if (isLocal) await refreshLibrary();
+    collectionsBar.hidden = !isLocal;
+    if (isLocal) {
+      const data = await call('collections-load').catch(() => ({}));
+      collections = {
+        favorites: Array.isArray(data?.favorites) ? data.favorites : [],
+        playlists: Array.isArray(data?.playlists) ? data.playlists.filter((p) => p && Array.isArray(p.tracks)) : [],
+      };
+      drawCollections();
+      await refreshLibrary();
+    }
     else {
       spotify = await call('spotify-status');
       if (spotify.client && !client.value) client.value = spotify.client;
