@@ -260,7 +260,7 @@ class MainActivity : Activity() {
                 setPadding(ui.dpi(6), ui.dpi(10), ui.dpi(6), ui.dpi(10))
                 isClickable = true
                 contentDescription = getString(label)
-                setOnClickListener { show(i) }
+                setOnClickListener { if (i == 7) PageActivity.open(this@MainActivity, "music") else show(i) }
             }
             btn.addView(View(this).apply { background = icon }, LinearLayout.LayoutParams(ui.dpi(20), ui.dpi(20)))
             val text = ui.text(getString(label), 13f, Hud.PAPER_2, ui.head).apply { setPadding(ui.dpi(8), 0, 0, 0) }
@@ -2035,8 +2035,20 @@ class MainActivity : Activity() {
         addView(ui.label(getString(R.string.tab_settings)))
         val query = ui.field(getString(R.string.settings_search)).apply {
             isSingleLine = true
+            visibility = View.GONE
             inputType = android.text.InputType.TYPE_CLASS_TEXT
         }
+        val searchButton = ui.button("⌕", Ui.Kind.LINE) {
+            query.visibility = if (query.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+            if (query.visibility == View.VISIBLE) {
+                query.requestFocus()
+                (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(query, InputMethodManager.SHOW_IMPLICIT)
+            } else {
+                query.setText("")
+                hideKeyboard()
+            }
+        }.apply { contentDescription = getString(R.string.settings_search) }
+        addView(searchButton, LinearLayout.LayoutParams(ui.dpi(52), ui.dpi(48)).apply { gravity = Gravity.END })
         val results = ui.col()
         addView(query, ui.block(10))
         addView(results)

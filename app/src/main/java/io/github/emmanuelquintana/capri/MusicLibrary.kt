@@ -138,9 +138,14 @@ object MusicLibrary {
             setSource(c, "spotify")
         }
         "spotify-control" -> Spotify.control(c, args.optString("action"), ms = args.optLong("ms"))
+        "copy" -> {
+            val clipboard = c.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Spotify redirect URI", "http://127.0.0.1/capri/spotify"))
+            true
+        }
         "open" -> {
             val url = Uri.parse(args.optString("url"))
-            require(url.scheme == "https" && url.host in setOf("listen.tidal.com", "tidal.com", "www.deezer.com", "open.spotify.com"))
+            require(url.scheme == "https" && url.host in setOf("listen.tidal.com", "tidal.com", "www.deezer.com", "open.spotify.com", "developer.spotify.com"))
             Actions(c, Store(c)).openUrl(url.toString())
         }
         else -> error("unsupported music command")

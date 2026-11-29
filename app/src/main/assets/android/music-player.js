@@ -1,5 +1,16 @@
 import { musicLink } from './music-link.js';
 // Shared by Android's music page and the desktop panel. The host owns the library and playback.
+const GUIDE = {
+  es: ['Cómo conectar Spotify', '1. Entra al panel de Spotify for Developers y crea una app.', '2. En Redirect URIs agrega esta dirección y guarda los cambios.', '3. Copia el Client ID de tu app, pégalo abajo y autoriza a Capri.', 'Abrir panel de Spotify', 'Copiar dirección', 'Copiada', 'Tu cuenta necesita Spotify Premium. En modo de desarrollo, agrega las cuentas de prueba en Users and Access. Abre Spotify en el dispositivo donde quieres escuchar.'],
+  en: ['How to connect Spotify', '1. Open the Spotify for Developers dashboard and create an app.', '2. Add this address under Redirect URIs and save.', '3. Copy your app’s Client ID, paste it below and authorize Capri.', 'Open Spotify dashboard', 'Copy address', 'Copied', 'You need Spotify Premium. In development mode, add test accounts under Users and Access. Open Spotify on your playback device.'],
+  fr: ['Connecter Spotify', '1. Crée une application dans le tableau de bord Spotify for Developers.', '2. Ajoute cette adresse dans Redirect URIs et enregistre.', '3. Copie le Client ID, colle-le ci-dessous et autorise Capri.', 'Ouvrir le tableau de bord', 'Copier l’adresse', 'Copiée', 'Il faut Spotify Premium. En mode développement, ajoute les comptes de test dans Users and Access. Ouvre Spotify sur ton appareil.'],
+  pt: ['Como conectar o Spotify', '1. Abra o painel Spotify for Developers e crie um app.', '2. Adicione este endereço em Redirect URIs e salve.', '3. Copie o Client ID do app, cole abaixo e autorize a Capri.', 'Abrir painel do Spotify', 'Copiar endereço', 'Copiado', 'É necessário Spotify Premium. No modo de desenvolvimento, adicione as contas de teste em Users and Access. Abra o Spotify no dispositivo de reprodução.'],
+  ru: ['Как подключить Spotify', '1. Открой панель Spotify for Developers и создай приложение.', '2. Добавь этот адрес в Redirect URIs и сохрани.', '3. Скопируй Client ID, вставь ниже и разреши доступ Capri.', 'Открыть панель Spotify', 'Копировать адрес', 'Скопировано', 'Нужен Spotify Premium. В режиме разработки добавь тестовые аккаунты в Users and Access. Открой Spotify на устройстве воспроизведения.'],
+  vi: ['Kết nối Spotify', '1. Mở bảng Spotify for Developers và tạo ứng dụng.', '2. Thêm địa chỉ này vào Redirect URIs và lưu.', '3. Sao chép Client ID, dán bên dưới và cấp quyền cho Capri.', 'Mở bảng Spotify', 'Sao chép địa chỉ', 'Đã sao chép', 'Cần Spotify Premium. Trong chế độ phát triển, thêm tài khoản thử nghiệm ở Users and Access. Mở Spotify trên thiết bị phát.'],
+  ja: ['Spotify の接続方法', '1. Spotify for Developers のダッシュボードでアプリを作成します。', '2. Redirect URIs にこのアドレスを追加して保存します。', '3. Client ID をコピーして下に貼り付け、Capri を認証します。', 'Spotify ダッシュボードを開く', 'アドレスをコピー', 'コピーしました', 'Spotify Premium が必要です。開発モードでは Users and Access にテスト用アカウントを追加し、再生デバイスで Spotify を開いてください。'],
+  de: ['Spotify verbinden', '1. Öffne das Spotify-for-Developers-Dashboard und erstelle eine App.', '2. Füge diese Adresse unter Redirect URIs hinzu und speichere.', '3. Kopiere die Client-ID, füge sie unten ein und autorisiere Capri.', 'Spotify-Dashboard öffnen', 'Adresse kopieren', 'Kopiert', 'Spotify Premium ist erforderlich. Füge im Entwicklungsmodus Testkonten unter Users and Access hinzu. Öffne Spotify auf dem Wiedergabegerät.'],
+  it: ['Come collegare Spotify', '1. Apri la dashboard Spotify for Developers e crea un’app.', '2. Aggiungi questo indirizzo in Redirect URIs e salva.', '3. Copia il Client ID, incollalo qui sotto e autorizza Capri.', 'Apri dashboard Spotify', 'Copia indirizzo', 'Copiato', 'Serve Spotify Premium. In modalità sviluppo aggiungi gli account di prova in Users and Access. Apri Spotify sul dispositivo di riproduzione.'],
+};
 const KEYS = ['title', 'local', 'add', 'find', 'search', 'previous', 'rewind', 'pause', 'resume', 'next', 'stop',
   'remove', 'empty', 'none', 'connect', 'disconnect', 'client', 'authorize', 'spotifyHow', 'other', 'settings', 'noSettings',
   'playing', 'error', 'premium', 'device', 'rate', 'external'];
@@ -76,10 +87,19 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   let lastSpotifyState = 0;
   const t = musicWords(lang);
   const panel = create('div', '', 'music-pane');
+  const header = create('div', '', 'music-header');
   const title = create('h2', t.title, 'title');
+  const searchToggle = create('button', '⌕', 'music-search-toggle');
+  searchToggle.type = 'button';
+  searchToggle.setAttribute('aria-label', t.search);
+  searchToggle.setAttribute('aria-expanded', 'false');
+  searchToggle.setAttribute('aria-controls', 'music-search-form');
+  header.append(title, searchToggle);
   const modes = create('div', '', 'music-row');
   const connectBox = create('div', '', 'music-card');
   const form = create('form', '', 'music-row music-search');
+  form.id = 'music-search-form';
+  form.hidden = !query;
   const field = create('input');
   field.type = 'search';
   field.maxLength = 200;
@@ -129,6 +149,13 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const local = button(t.local, () => choose('local'));
   const stream = button('Spotify', () => choose('spotify'));
   const picker = button(t.add, () => run(async () => { await call('pick'); await refreshLibrary(); }), 'music-primary');
+  searchToggle.setAttribute('aria-expanded', String(!form.hidden));
+  searchToggle.addEventListener('click', () => {
+    form.hidden = !form.hidden;
+    searchToggle.setAttribute('aria-expanded', String(!form.hidden));
+    if (!form.hidden) field.focus();
+    else { field.value = ''; if (source === 'local') renderList(); }
+  });
   const searchButton = button(t.search, () => {});
   searchButton.type = 'submit';
   modes.append(local, stream, picker);
@@ -157,7 +184,22 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const spotifyNote = create('p', t.spotifyHow);
   const loginRow = create('div', '', 'music-row');
   loginRow.append(client, login, logout);
-  connectBox.append(spotifyNote, loginRow);
+  const guideText = GUIDE[lang] || GUIDE.en;
+  const guide = document.createElement('details');
+  guide.className = 'spotify-guide';
+  const summary = create('summary', guideText[0]);
+  const steps = document.createElement('ol');
+  const redirect = create('code', 'http://127.0.0.1/capri/spotify', 'spotify-redirect');
+  const copy = button(guideText[5], () => run(async () => {
+    await call('copy');
+    copy.textContent = guideText[6];
+    setTimeout(() => { copy.textContent = guideText[5]; }, 2000);
+  }));
+  for (const text of guideText.slice(1, 4)) steps.append(create('li', text));
+  steps.children[1].append(redirect, copy);
+  const dashboard = button(guideText[4], () => run(() => call('open', { url: 'https://developer.spotify.com/dashboard' })));
+  guide.append(summary, steps, dashboard, create('p', guideText[7]));
+  connectBox.append(spotifyNote, guide, loginRow);
 
   const controls = [
     ['previous', '⏮', t.previous], ['rewind', t.rewind, t.rewind], ['pause', '⏸', t.pause],
@@ -173,7 +215,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   now.append(current, timeline, times, controlBox);
   external.append(create('span', t.other), ...['tidal', 'deezer'].map((service) =>
     button(service === 'tidal' ? 'TIDAL' : 'Deezer', () => run(() => call('open', { url: musicLink(service, field.value) })))));
-  panel.append(title, modes, connectBox, now, form, status, list, external);
+  panel.append(header, modes, connectBox, now, form, status, list, external);
   root.replaceChildren(panel);
 
   function renderNow() {
@@ -203,7 +245,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     }
     // The index stays small and tracks are created only for the visible results.
     for (const item of matches.slice(0, 60)) {
-      const row = create('li', '', 'music-row');
+      const row = create('li', '', 'music-tile');
       const label = [item.title, item.artist].filter(Boolean).join(' · ');
       const play = button(`▶ ${label}`, () => run(async () => {
         await call(source === 'local' ? 'play' : 'spotify-play', { id: item.id });
@@ -290,6 +332,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     importDone: () => refreshLibrary().catch(notify),
     find: (value) => {
       field.value = value || '';
+      if (field.value) { form.hidden = false; searchToggle.setAttribute('aria-expanded', 'true'); }
       if (source === 'spotify') run(search);
       else renderList();
     },
