@@ -321,6 +321,17 @@ class MainActivity : Activity() {
     // a tab to open on ("tab", 0..4): the emulator's screenshots ask for one
     private fun tabAsked(intent: Intent?) = intent?.getIntExtra(EXTRA_TAB, -1)?.takeIf { it in 0 until TABS }
 
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        if (event.action == android.view.KeyEvent.ACTION_DOWN && event.isCtrlPressed && !event.isAltPressed &&
+            !event.isShiftPressed && event.keyCode in android.view.KeyEvent.KEYCODE_1..android.view.KeyEvent.KEYCODE_8 &&
+            packageManager.hasSystemFeature("org.chromium.arc")) {
+            val index = event.keyCode - android.view.KeyEvent.KEYCODE_1
+            if (index == 7) PageActivity.open(this, "music") else show(index)
+            return true
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt("tab", current)

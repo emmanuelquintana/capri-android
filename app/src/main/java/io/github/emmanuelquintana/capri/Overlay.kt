@@ -68,7 +68,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
     fun show() {
         if (webView != null) return
         closed = false
-        zoom = if (dex(context)) DEX_ZOOM else 1.0
+        zoom = if (desktop(context)) DEX_ZOOM else 1.0
         val web = WebView(context)
         webView = web
         web.setBackgroundColor(Color.TRANSPARENT)
@@ -166,7 +166,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
     fun turned() = main.post {
         val web = webView ?: return@post
         // (1.12.2) into DeX or out of it: a fresh page at the right size
-        if ((if (dex(context)) DEX_ZOOM else 1.0) != zoom) { reload(); return@post }
+        if ((if (desktop(context)) DEX_ZOOM else 1.0) != zoom) { reload(); return@post }
         val p = params ?: return@post
         try { wm.updateViewLayout(web, p) } catch (_: Exception) {}
     }
@@ -557,6 +557,9 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
     companion object {
         /** (1.12.2) her page's scale on a DeX monitor (her own Tamaño setting still applies on top). */
         private const val DEX_ZOOM = 0.6
+
+        private fun desktop(context: Context) =
+            context.packageManager.hasSystemFeature("org.chromium.arc") || dex(context)
 
         /** Samsung DeX on: its desktop on a monitor (or the phone's own screen in DeX mode). */
         fun dex(context: Context): Boolean = runCatching {

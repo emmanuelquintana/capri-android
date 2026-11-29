@@ -33,6 +33,15 @@
     <!-- Termux's RUN_COMMAND, to plug her hooks in from her own button -->
     <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
 
+    <!-- ChromeOS devices can use a mouse and hardware keyboard, and may lack a camera or microphone. -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.faketouch" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
     <queries>
         <package android:name="com.termux" />
         <intent>
@@ -54,6 +63,7 @@
 
     <application
         android:allowBackup="false"
+        android:resizeableActivity="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
