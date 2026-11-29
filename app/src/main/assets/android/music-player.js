@@ -95,7 +95,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   searchToggle.setAttribute('aria-expanded', 'false');
   searchToggle.setAttribute('aria-controls', 'music-search-form');
   header.append(title, searchToggle);
-  const modes = create('div', '', 'music-row');
+  const modes = create('div', '', 'music-row music-modes');
   const connectBox = create('div', '', 'music-card');
   const form = create('form', '', 'music-row music-search');
   form.id = 'music-search-form';
@@ -118,7 +118,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   timeline.setAttribute('aria-label', t.playing);
   const times = create('span');
   const controlBox = create('div', '', 'music-row');
-  const external = create('div', '', 'music-row');
+  const external = create('div', '', 'music-row music-external');
   const button = (label, action, cls = '') => {
     const el = create('button', label, `music-btn ${cls}`.trim());
     el.type = 'button';
@@ -202,8 +202,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   connectBox.append(spotifyNote, guide, loginRow);
 
   const controls = [
-    ['previous', '⏮', t.previous], ['rewind', t.rewind, t.rewind], ['pause', '⏸', t.pause],
-    ['play', '▶', t.resume], ['next', '⏭', t.next], ['stop', '■', t.stop],
+    ['previous', '⏮︎', t.previous], ['rewind', t.rewind, t.rewind], ['pause', '⏸︎', t.pause],
+    ['play', '▶', t.resume], ['next', '⏭︎', t.next], ['stop', '■', t.stop],
   ].map(([action, label, description]) => {
     const el = button(label, () => command(action));
     el.title = description;
