@@ -532,6 +532,21 @@ class MainActivity : Activity() {
                 visibility = View.GONE
                 addView(betaText)
                 addView(betaBtn, ui.block(8))
+                addView(ui.button("Elegir rama de la beta", Ui.Kind.LINE) {
+                    val labels = arrayOf("next", "Música y ajustes", "Chromebook")
+                    val branches = arrayOf("next", "codex", "chromebook")
+                    val selected = branches.indexOf(Beta.branch(this@MainActivity)).coerceAtLeast(0)
+                    android.app.AlertDialog.Builder(this@MainActivity)
+                        .setTitle("Rama de la beta")
+                        .setSingleChoiceItems(labels, selected) { dialog, which ->
+                            Beta.setBranch(this@MainActivity, branches[which])
+                            release = null
+                            dialog.dismiss()
+                            checkUpdate()
+                        }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
+                }, ui.block(8))
                 // (1.12.0, Emma: "en las actualizaciones beta … tenga acceso al registro del teléfono para enviártelo
                 // y detectar fallos") only where the beta code was sent
                 addView(ui.button("Guardar registro del teléfono", Ui.Kind.GREEN) { saveLog() }, ui.block(8))
@@ -2787,7 +2802,7 @@ class MainActivity : Activity() {
         betaBox.visibility = if (unlocked) View.VISIBLE else View.GONE
         if (!unlocked) return
         val on = Beta.on(this)
-        betaText.text = if (on) "Canal beta: ACTIVO. Te llegan las compilaciones de next antes de publicarlas (y la versión de todos en cuanto salga)."
+        betaText.text = if (on) "Canal beta: ACTIVO · rama ${Beta.branch(this)}. Recibirás esa beta cuando exista una versión más reciente."
             else "Canal beta: apagado. Solo la versión de todos."
         betaBtn.text = (if (on) "Volver a la versión de todos" else "Recibir betas").uppercase()
     }
@@ -2804,7 +2819,7 @@ class MainActivity : Activity() {
 
     private fun showUpdate(r: Updater.Release?) {
         if (downloading) return
-        release = r?.takeIf { Updater.isNewer(it.tag) }
+        release = r?.takeIf { it.branchSwitch || Updater.isNewer(it.tag) }
         val mine = Beta.shown(this)
         updateText.text = when {
             r == null -> getString(R.string.update_offline, mine)

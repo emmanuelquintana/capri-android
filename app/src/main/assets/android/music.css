@@ -38,3 +38,16 @@
 .music-page { margin:0; padding:18px; background:#101417; color:#edf2ed; }
 .music-back { margin-bottom:14px; color:#42e8ee; background:#172328; border:1px solid #42e8ee; }
 @media (min-width:700px) { .music-tracks { grid-template-columns:repeat(3,minmax(0,1fr)); } .music-modes { grid-template-columns:repeat(3,minmax(0,1fr)); } .music-modes .music-primary { grid-column:auto; } }
+
+.music-collections { flex-wrap:wrap; gap:8px; }
+.music-tile select { max-width:100%; background:#172429; color:#fff; padding:8px; }
+.spotify-modal[hidden] { display:none; }
+.spotify-modal { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; background:#000c; padding:16px; }
+.spotify-modal-card { width:min(100%, 780px); max-height:90vh; overflow:auto; background:#111d20; color:#f5f5ee; border:1px solid #55e5bc; border-radius:16px; padding:20px; }
+.spotify-modal-card h2 { flex:1; font-size:20px; }
+.spotify-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+.spotify-step { min-width:0; background:#1c2a2d; border-radius:10px; padding:12px; font-size:14px; }
+.spotify-mock { min-height:110px; border-radius:8px; background:#252b30; overflow:hidden; color:#e8edf0; font:12px sans-serif; }
+.spotify-mock strong { display:block; background:#087f58; padding:8px; }
+.spotify-mock div { padding:6px 8px; overflow-wrap:anywhere; }
+.spotify-redirect { display:block; overflow-wrap:anywhere; color:#63eeb9; }

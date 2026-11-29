@@ -18,6 +18,8 @@ android {
         // Emma's beta channel (.github/workflows/beta.yml, Beta.kt): -PcapriBeta=N makes "<version>-beta.N",
         // same versionCode, so the release of that version later installs over it
         (project.findProperty("capriBeta") as String?)?.let { versionName += "-beta.$it" }
+        val betaBranch = (project.findProperty("capriBetaBranch") as? String)?.takeIf { it in setOf("next", "codex", "chromebook") } ?: "next"
+        buildConfigField("String", "BETA_BRANCH", "\"$betaBranch\"")
         // her service is only reachable from outside (adb, CI's screenshots) in debug builds
         manifestPlaceholders["serviceExported"] = "false"
     }

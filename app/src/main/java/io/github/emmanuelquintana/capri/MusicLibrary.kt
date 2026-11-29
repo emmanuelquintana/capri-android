@@ -120,6 +120,13 @@ object MusicLibrary {
         }
         "list" -> JSONArray(tracks(c).map { it.json() })
         "state" -> MusicService.now()
+        "collections-load" -> runCatching { JSONObject(prefs(c).getString("collections", "{}") ?: "{}") }.getOrDefault(JSONObject())
+        "collections-save" -> {
+            val json = args.toString()
+            require(json.length <= 100_000)
+            check(prefs(c).edit().putString("collections", json).commit())
+            true
+        }
         "play" -> {
             require(tracks(c).any { it.id == args.optString("id") })
             setSource(c, "local")
