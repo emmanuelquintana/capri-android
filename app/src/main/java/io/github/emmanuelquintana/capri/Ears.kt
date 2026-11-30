@@ -195,8 +195,10 @@ class Ears(private val service: CapriService) {
 
     private var watchingDevices = false
     private var inputDevices = emptySet<Int>()
+    private var routeRestartAt = 0L
     private val routeChanged = Runnable {
         if (!wanted || speaking || held) return@Runnable
+        routeRestartAt = android.os.SystemClock.elapsedRealtime()
         awakeUntil = 0L
         passive.stop()
         recognizer?.let { runCatching { it.cancel() }; runCatching { it.destroy() } }
@@ -212,6 +214,9 @@ class Ears(private val service: CapriService) {
             val now = audio.getDevices(AudioManager.GET_DEVICES_INPUTS).map { it.id }.toSet()
             if (now == inputDevices) return
             inputDevices = now
+            // A headset profile can briefly disappear while AudioRecord is reopening. Do not let
+            // those self-induced callbacks turn a single connection into a restart loop.
+            if (android.os.SystemClock.elapsedRealtime() - routeRestartAt < 3000) return
             main.removeCallbacks(routeChanged)
             main.postDelayed(routeChanged, 350)
         }
