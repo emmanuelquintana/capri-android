@@ -133,6 +133,7 @@ class MainActivity : Activity() {
     }
 
     private lateinit var chat: ChatTab
+    private lateinit var music: MusicTab
 
     private class Tab(val icon: Ui.Icon, val label: TextView, val button: LinearLayout, val page: View)
 
@@ -266,6 +267,7 @@ class MainActivity : Activity() {
         groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, modesPage())
         groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, phonePage())
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, reportPage())
+        music = MusicTab(this)
         val pages = listOf(chat.build(), newsPage(), communityPage(), gamesPage(), funcsPage(), stylePage(), settingsPage(), musicPage())
         val bar = ui.row().apply {
             background = Ui.Pill(Hud.INK, Hud.MANE, ui.dp(1.5f))
@@ -284,7 +286,7 @@ class MainActivity : Activity() {
                 setPadding(ui.dpi(6), ui.dpi(10), ui.dpi(6), ui.dpi(10))
                 isClickable = true
                 contentDescription = getString(label)
-                setOnClickListener { if (i == 7) PageActivity.open(this@MainActivity, "music") else show(i) }
+                setOnClickListener { show(i) }
             }
             btn.addView(View(this).apply { background = icon }, LinearLayout.LayoutParams(ui.dpi(20), ui.dpi(20)))
             val text = ui.text(getString(label), 13f, Hud.PAPER_2, ui.head).apply { setPadding(ui.dpi(8), 0, 0, 0) }
@@ -336,6 +338,7 @@ class MainActivity : Activity() {
             if (typing) chat.setBottom(ui.dpi(8)) else roomUnderChat()
         }
         setContentView(root)
+        intent?.getStringExtra(EXTRA_MUSIC_QUERY)?.let { music.find(it) }
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
         if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
@@ -350,7 +353,7 @@ class MainActivity : Activity() {
             !event.isShiftPressed && event.keyCode in android.view.KeyEvent.KEYCODE_1..android.view.KeyEvent.KEYCODE_8 &&
             packageManager.hasSystemFeature("org.chromium.arc")) {
             val index = event.keyCode - android.view.KeyEvent.KEYCODE_1
-            if (index == 7) PageActivity.open(this, "music") else show(index)
+            show(index)
             return true
         }
         return super.dispatchKeyEvent(event)
@@ -364,6 +367,7 @@ class MainActivity : Activity() {
     /** One tab on: its icon and label in ink on a yellow capsule, the others quiet. */
     private fun show(i: Int, animate: Boolean = true) {
         while (closeSub(animate = false)) Unit
+        if (current == TAB_MUSIC && i != TAB_MUSIC) music.onHide()
         current = i
         hideKeyboard()
         for ((j, t) in tabs.withIndex()) {
@@ -380,6 +384,7 @@ class MainActivity : Activity() {
         // the page brought up to date once it's in, not in the middle of it
         if (i == TAB_SETTINGS) (tabs[i].page as? ScrollView)?.scrollTo(0, 0)
         if (i == TAB_CHAT) chat.onShow()
+        if (i == TAB_MUSIC) music.onShow()
         if (animate) {
             ui.slideIn(tabs[i].page)
             content.removeCallbacks(refreshLater)
@@ -433,6 +438,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        if (::music.isInitialized) music.destroy()
         AppChat.listener = null
         super.onDestroy()
     }
@@ -455,6 +461,8 @@ class MainActivity : Activity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        // (1.13.0) "pon música" / a song to look for: the music tab, with it already searched
+        intent.getStringExtra(EXTRA_MUSIC_QUERY)?.let { if (::music.isInitialized) music.find(it) }
         if (intent.getBooleanExtra(EXTRA_UPDATE, false)) {
             wantsUpdate = true
             if (::ui.isInitialized) show(TAB_NEWS)
@@ -1825,6 +1833,7 @@ class MainActivity : Activity() {
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode != RESULT_OK) return
+        if (requestCode == PageActivity.PICK_MUSIC) { data?.let { music.picked(it) }; return }
         val uri = data?.data ?: return
         when (requestCode) {
             PICK_VOICE -> voiceJob { CapriVoice.installFrom(this, uri, it) }
@@ -2111,10 +2120,8 @@ class MainActivity : Activity() {
 
     // ---------- Settings: what's general about her (1.9.0: you and her looks have their own tabs) ----------
 
-    private fun musicPage() = page {
-        addView(ui.label(getString(R.string.tab_music)))
-        addView(ui.button(getString(R.string.music_open), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "music") }, ui.block(14))
-    }
+    // (1.13.0, Emma: "la música abre como en otra ventana, que sea una pestaña como las demás") her music page lives in the tab
+    private fun musicPage() = music.build()
 
     private fun settingsPage() = page {
         addView(ui.label(getString(R.string.tab_settings)))
@@ -2926,6 +2933,15 @@ class MainActivity : Activity() {
         const val TAB_CMDS = 2 // (1.12.0: the tab is only her commands now)
         const val TAB_FUNCS = 4 // (1.12.0) Funciones: her sleep mode, your classes, her care
         const val TAB_SETTINGS = 6
+        const val TAB_MUSIC = 7 // (1.13.0)
+        const val EXTRA_MUSIC_QUERY = "musicQuery"
+
+        /** Her music tab, with a song or artist already in its search (when she can't just play it). */
+        fun openMusic(c: Context, query: String = "") {
+            c.startActivity(Intent(c, MainActivity::class.java).putExtra(EXTRA_TAB, TAB_MUSIC)
+                .apply { if (query.isNotBlank()) putExtra(EXTRA_MUSIC_QUERY, query) }
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
         private const val TABS = 8
         const val EXTRA_SUB = "sub"
         private const val TIKTOK = "https://www.tiktok.com/@emma180516_"

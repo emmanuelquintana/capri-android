@@ -82,12 +82,12 @@ object MusicLibrary {
                 MusicService.send(c, "stop")
                 true
             }.getOrDefault(false)) return true
-            PageActivity.open(c, "music", query)
+            MainActivity.openMusic(c, query)
             return true
         }
         if (source(c) != "local") {
             if (play) return false
-            PageActivity.open(c, "music", query)
+            MainActivity.openMusic(c, query)
             return true
         }
         val term = key(query)
@@ -99,7 +99,7 @@ object MusicLibrary {
             term.split(' ').all { word -> title.split(' ').any { it.startsWith(word) } }
         }
         if (play && found.size == 1 && MusicService.send(c, "play", found.single().id)) return true
-        PageActivity.open(c, "music", query)
+        MainActivity.openMusic(c, query)
         return true
     }
 

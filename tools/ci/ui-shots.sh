@@ -185,8 +185,8 @@ sleep 2
 # 1.13.0: the music tab
 tap "música"
 shot 14n-music-tab 5
-adb shell input keyevent KEYCODE_BACK
-sleep 2
+tap "spotify"
+shot 14n2-music-spotify 3
 tap "chat"
 shot 14b-chat-tab 2
 tap "¿qué le puedo pedir?"

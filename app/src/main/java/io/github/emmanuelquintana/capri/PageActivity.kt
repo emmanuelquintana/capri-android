@@ -25,7 +25,6 @@ import org.json.JSONObject
 class PageActivity : Activity() {
     private var web: WebView? = null
     private var page = ""
-    private val musicWorker by lazy { java.util.concurrent.Executors.newSingleThreadExecutor(Threads.factory) }
 
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Lang.wrap(newBase))
 
@@ -86,7 +85,6 @@ class PageActivity : Activity() {
     }
 
     override fun onDestroy() {
-        if (page == "music") musicWorker.shutdownNow()
         web?.destroy()
         web = null
         super.onDestroy()
@@ -102,37 +100,7 @@ class PageActivity : Activity() {
         }
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (page != "music" || requestCode != PICK_MUSIC || resultCode != RESULT_OK || data == null) return
-        val uris = data.clipData?.let { clip -> (0 until clip.itemCount).mapNotNull { clip.getItemAt(it).uri } }
-            ?: listOfNotNull(data.data)
-        musicWorker.execute {
-            val n = MusicLibrary.add(applicationContext, uris)
-            runOnUiThread { web?.evaluateJavascript("window.capriMusicImported?.($n)", null) }
-        }
-    }
-
-    private fun serve(path: String): WebResourceResponse = try {
-        val rel = path.removePrefix("/")
-        if (rel.contains("..") || !(rel.startsWith("capri/") || rel.startsWith("android/"))) throw SecurityException(rel)
-        val type = when (rel.substringAfterLast('.', "").lowercase()) {
-            "html" -> "text/html"
-            "js", "mjs" -> "text/javascript"
-            "css" -> "text/css"
-            "json" -> "application/json"
-            "png" -> "image/png"
-            "webp" -> "image/webp"
-            "woff2" -> "font/woff2"
-            else -> "application/octet-stream"
-        }
-        WebResourceResponse(type, if (type.startsWith("text/")) "utf-8" else null, assets.open(rel)).apply {
-            responseHeaders = mapOf("Cache-Control" to "no-cache")
-        }
-    } catch (e: Exception) {
-        WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), "".byteInputStream())
-    }
+    private fun serve(path: String) = serveAsset(assets, path)
 
     private inner class Bridge {
         /** The app's language and what she calls you. */
@@ -141,35 +109,7 @@ class PageActivity : Activity() {
             .put("lang", Lang.current(this@PageActivity))
             .put("name", CapriSettings.name(this@PageActivity))
             .put("game", intent.getStringExtra(EXTRA_GAME) ?: "")
-            .put("source", if (page == "music") MusicLibrary.source(this@PageActivity) ?: "local" else "") // (1.11.0) straight into one, from the Juegos tab
             .toString()
-
-        @JavascriptInterface
-        fun music(id: Int, op: String, input: String) {
-            if (page != "music") return
-            if (op == "pick") {
-                runOnUiThread {
-                    val result = runCatching {
-                        @Suppress("DEPRECATION")
-                        startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("audio/*")
-                            .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true), PICK_MUSIC)
-                    }
-                    musicReply(id, result.map { true })
-                }
-                return
-            }
-            musicWorker.execute {
-                val result = runCatching { MusicLibrary.call(this@PageActivity, op, JSONObject(input)) }
-                runOnUiThread { musicReply(id, result) }
-            }
-        }
-
-        private fun musicReply(id: Int, result: Result<Any>) {
-            val json = JSONObject().put("ok", result.isSuccess)
-            result.onSuccess { json.put("value", JSONObject.wrap(it)) }
-                .onFailure { json.put("error", it.message.orEmpty()) }
-            web?.evaluateJavascript("window.capriMusicReply?.($id,${JSONObject.quote(json.toString())})", null)
-        }
 
         /** Your chat history, oldest first. */
         @JavascriptInterface
@@ -222,11 +162,33 @@ class PageActivity : Activity() {
     }
 
     companion object {
-        private const val HOST = "appassets.androidplatform.net"
+        const val HOST = "appassets.androidplatform.net"
         const val EXTRA_PAGE = "page"
         const val EXTRA_GAME = "game"
-        private const val PICK_MUSIC = 407
-        private val PAGES = setOf("chatlog", "games", "neuro", "music")
+        const val PICK_MUSIC = 407 // (the music tab, MainActivity)
+        private val PAGES = setOf("chatlog", "games", "neuro")
+
+        /** Only her own files (assets/capri and assets/android) are served to her pages; nothing goes on the internet. */
+        fun serveAsset(assets: android.content.res.AssetManager, path: String): WebResourceResponse = try {
+            val rel = path.removePrefix("/")
+            if (rel.contains("..") || !(rel.startsWith("capri/") || rel.startsWith("android/"))) throw SecurityException(rel)
+            val type = when (rel.substringAfterLast('.', "").lowercase()) {
+                "html" -> "text/html"
+                "js", "mjs" -> "text/javascript"
+                "css" -> "text/css"
+                "json" -> "application/json"
+                "png" -> "image/png"
+                "webp" -> "image/webp"
+                "woff2" -> "font/woff2"
+                "ttf" -> "font/ttf"
+                else -> "application/octet-stream"
+            }
+            WebResourceResponse(type, if (type.startsWith("text/")) "utf-8" else null, assets.open(rel)).apply {
+                responseHeaders = mapOf("Cache-Control" to "no-cache")
+            }
+        } catch (e: Exception) {
+            WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), "".byteInputStream())
+        }
 
         fun open(context: Context, page: String, game: String? = null) {
             context.startActivity(Intent(context, PageActivity::class.java).putExtra(EXTRA_PAGE, page).putExtra(EXTRA_GAME, game)

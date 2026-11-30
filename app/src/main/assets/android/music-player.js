@@ -61,6 +61,10 @@ const WORDS = {
     'Cerca nelle impostazioni', 'Nessuna impostazione corrispondente.', 'In riproduzione', 'Impossibile completare l’azione.', 'Spotify richiede Premium e un account autorizzato per questa app.',
     'Apri Spotify e avvia la riproduzione sul dispositivo che vuoi controllare.', 'Spotify ha limitato le richieste. Riprova tra poco.', 'Apri'],
 };
+const BUTTONS = {
+  es: ['Aceptar', 'Cancelar'], en: ['OK', 'Cancel'], fr: ['OK', 'Annuler'], pt: ['OK', 'Cancelar'], ru: ['ОК', 'Отмена'],
+  vi: ['OK', 'Hủy'], ja: ['OK', 'キャンセル'], de: ['OK', 'Abbrechen'], it: ['OK', 'Annulla'],
+};
 export const musicWords = (lang) => Object.fromEntries(KEYS.map((key, i) => [key, (WORDS[lang] || WORDS.en)[i]]));
 export const searchKey = (text) => String(text || '').normalize('NFD').toLowerCase()
   .replace(/\p{M}+/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -99,6 +103,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   let alive = true;
   let lastSpotifyState = 0;
   const t = musicWords(lang);
+  const [okText, cancelText] = BUTTONS[lang] || BUTTONS.en;
   const panel = create('div', '', 'music-pane');
   const header = create('div', '', 'music-header');
   const title = create('h2', t.title, 'title');
@@ -123,7 +128,9 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   status.setAttribute('role', 'status');
   const list = create('ul', '', 'music-tracks');
   const collectionsBar = create('div', '', 'music-row music-collections');
-  const now = create('div', '', 'music-card');
+  const nowWrap = create('div', '', 'music-echo');
+  const now = create('div', '', 'music-card music-now');
+  nowWrap.append(now);
   const current = create('strong');
   const timeline = create('input');
   timeline.type = 'range';
@@ -172,7 +179,9 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   });
   const searchButton = button(t.search, () => {});
   searchButton.type = 'submit';
-  modes.append(local, stream, picker);
+  const pickWrap = create('div', '', 'music-echo music-echo-red');
+  pickWrap.append(picker);
+  modes.append(local, stream, pickWrap);
   form.append(field, searchButton);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -238,6 +247,32 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   overlay.addEventListener('keydown', (event) => { if (event.key === 'Escape') { overlay.hidden = true; guide.focus(); } });
   connectBox.append(spotifyNote, guide, loginRow);
 
+  // A question in her own style (the browser's prompt and confirm don't open inside the app's page).
+  // With `value` it asks for a line of text; without, it asks yes or no.
+  const ask = (message, value = null) => new Promise((resolve) => {
+    const dialog = create('div', '', 'spotify-modal');
+    const box = create('div', '', 'spotify-modal-card music-ask');
+    const input = create('input');
+    input.maxLength = 50;
+    input.setAttribute('aria-label', message);
+    input.value = value || '';
+    const done = (result) => { dialog.remove(); resolve(result); };
+    const yes = button(okText, () => done(value === null ? true : input.value.trim().slice(0, 50)), 'music-primary');
+    const no = button(cancelText, () => done(value === null ? false : ''));
+    const actions = create('div', '', 'music-row');
+    actions.append(yes, no);
+    box.append(create('p', message, 'music-ask-text'));
+    if (value !== null) box.append(input);
+    box.append(actions);
+    dialog.append(box);
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) no.click(); });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') no.click();
+      if (event.key === 'Enter' && value !== null) yes.click();
+    });
+    panel.append(dialog);
+    (value !== null ? input : yes).focus();
+  });
   const controls = [
     ['previous', '⏮︎', t.previous], ['rewind', t.rewind, t.rewind], ['pause', '⏸︎', t.pause],
     ['play', '▶', t.resume], ['next', '⏭︎', t.next], ['stop', '■', t.stop],
@@ -252,12 +287,13 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   now.append(current, timeline, times, controlBox);
   external.append(create('span', t.other), ...['tidal', 'deezer'].map((service) =>
     button(service === 'tidal' ? 'TIDAL' : 'Deezer', () => run(() => call('open', { url: musicLink(service, field.value) })))));
-  panel.append(header, modes, connectBox, now, form, status, collectionsBar, list, external, overlay);
+  panel.append(header, modes, connectBox, nowWrap, form, status, collectionsBar, list, external, overlay);
   root.replaceChildren(panel);
 
   function renderNow() {
     const valid = Boolean(state.id);
-    now.hidden = !valid;
+    nowWrap.hidden = !valid;
+    for (const row of list.children) row.classList.toggle('is-on', valid && row.dataset.id === String(state.id));
     current.textContent = [state.title, state.artist].filter(Boolean).join(' · ');
     timeline.disabled = !state.duration;
     timeline.max = String(state.duration || 0);
@@ -292,7 +328,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       collectionsBar.append(tab);
     }
     collectionsBar.append(button('+ ' + names[2], () => run(async () => {
-      const name = window.prompt(names[3])?.trim().slice(0, 50);
+      const name = await ask(names[3], '');
       if (!name) return;
       const playlist = { id: String(Date.now()) + Math.random().toString(36).slice(2), name, tracks: [] };
       await saveCollections({ ...collections, playlists: [...collections.playlists, playlist] });
@@ -302,11 +338,11 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const selected = collections.playlists.find((item) => item.id === selectedList);
     if (selected) {
       collectionsBar.append(button(names[4], () => run(async () => {
-        const name = window.prompt(names[3], selected.name)?.trim().slice(0, 50);
+        const name = await ask(names[3], selected.name);
         if (name) await saveCollections({ ...collections, playlists: collections.playlists.map((item) => item.id === selected.id ? { ...item, name } : item) });
       })));
       collectionsBar.append(button(names[5], () => run(async () => {
-        if (!window.confirm(names[5] + ': ' + selected.name + '?')) return;
+        if (!await ask(names[5] + ': ' + selected.name + '?')) return;
         selectedList = '';
         await saveCollections({ ...collections, playlists: collections.playlists.filter((item) => item.id !== selected.id) });
       })));
@@ -329,6 +365,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     // The index stays small and tracks are created only for the visible results.
     for (const item of matches.slice(0, 60)) {
       const row = create('li', '', 'music-tile');
+      row.dataset.id = item.id;
       const label = [item.title, item.artist].filter(Boolean).join(' · ');
       const play = button(`▶ ${label}`, () => run(async () => {
         const ids = selectedList === 'favorites' ? collections.favorites : selected?.tracks;
@@ -337,6 +374,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
         await refreshState(true);
       }), 'music-track');
       row.append(play);
+      if (state.id && String(state.id) === String(item.id)) row.classList.add('is-on');
       if (source === 'local') {
         const favorite = button(collections.favorites.includes(item.id) ? '♥' : '♡', () => run(async () => {
           const favorites = collections.favorites.includes(item.id)
@@ -407,7 +445,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const isLocal = source === 'local';
     local.setAttribute('aria-pressed', String(isLocal));
     stream.setAttribute('aria-pressed', String(!isLocal));
-    picker.hidden = !isLocal;
+    pickWrap.hidden = !isLocal;
     searchButton.hidden = isLocal;
     connectBox.hidden = isLocal;
     collectionsBar.hidden = !isLocal;
@@ -450,6 +488,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     if (source === 'spotify' && query) await search();
   });
   return {
+    show: () => run(refresh),
     importDone: () => refreshLibrary().catch(notify),
     find: (value) => {
       field.value = value || '';

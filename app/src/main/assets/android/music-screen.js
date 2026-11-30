@@ -18,5 +18,10 @@ const call = (op, value = {}) => new Promise((resolve, reject) => {
 });
 const player = mountMusic(document.querySelector('#music'), { call, lang: info.lang, source: info.source, query: info.game });
 window.capriMusicImported = () => player.importDone();
+// inside the app's music tab (?embed): no screen of its own to go back from
+const embedded = new URLSearchParams(location.search).has('embed');
+document.body.classList.toggle('music-embedded', embedded);
 document.querySelector('#musicBack').addEventListener('click', () => window.CapriPage.done());
+window.capriMusicShown = () => player.show();
+window.capriMusicFind = (text) => player.find(text);
 window.addEventListener('pagehide', () => player.close(), { once: true });

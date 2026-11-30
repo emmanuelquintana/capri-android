@@ -205,8 +205,8 @@ class MusicService : Service() {
         CapriService.current?.overlay?.emit("media:update", snapshot.toString())
     }
 
-    private fun open() = PendingIntent.getActivity(this, 47, Intent(this, PageActivity::class.java)
-        .putExtra(PageActivity.EXTRA_PAGE, "music"), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    private fun open() = PendingIntent.getActivity(this, 47, Intent(this, MainActivity::class.java)
+        .putExtra(MainActivity.EXTRA_TAB, MainActivity.TAB_MUSIC), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
     private fun action(name: String, title: Int, code: Int) =
         Notification.Action.Builder(null, getString(title), PendingIntent.getService(this, code,
