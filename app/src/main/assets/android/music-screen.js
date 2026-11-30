@@ -18,5 +18,6 @@ const call = (op, value = {}) => new Promise((resolve, reject) => {
 });
 const player = mountMusic(document.querySelector('#music'), { call, lang: info.lang, source: info.source, query: info.game });
 window.capriMusicImported = () => player.importDone();
+window.capriMusicImportFailed = () => player.importFailed();
 document.querySelector('#musicBack').addEventListener('click', () => window.CapriPage.done());
 window.addEventListener('pagehide', () => player.close(), { once: true });

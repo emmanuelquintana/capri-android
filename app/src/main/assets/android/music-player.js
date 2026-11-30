@@ -64,6 +64,11 @@ const WORDS = {
 export const musicWords = (lang) => Object.fromEntries(KEYS.map((key, i) => [key, (WORDS[lang] || WORDS.en)[i]]));
 export const searchKey = (text) => String(text || '').normalize('NFD').toLowerCase()
   .replace(/\p{M}+/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export const searchTerms = (text) => {
+  const words = searchKey(text).split(' ').filter(Boolean);
+  const meaningful = words.filter((word) => !['de', 'by', 'por', 'par', 'von', 'di', 'cua'].includes(word));
+  return meaningful.length ? meaningful : words;
+};
 const create = (tag, text = '', cls = '') => {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -163,6 +168,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const local = button(t.local, () => choose('local'));
   const stream = button('Spotify', () => choose('spotify'));
   const picker = button(t.add, () => run(async () => { await call('pick'); await refreshLibrary(); }), 'music-primary');
+  const scanLabel = ({ es: 'Importar música del dispositivo', en: 'Import music from device', fr: 'Importer la musique de l’appareil', pt: 'Importar música do dispositivo', ru: 'Импорт музыки с устройства', vi: 'Nhập nhạc từ thiết bị', ja: '端末の音楽を取り込む', de: 'Musik vom Gerät importieren', it: 'Importa musica dal dispositivo' })[lang] || 'Import music from device';
+  const scanner = button(scanLabel, () => run(async () => { await call('scan'); await refreshLibrary(); }));
   searchToggle.setAttribute('aria-expanded', String(!form.hidden));
   searchToggle.addEventListener('click', () => {
     form.hidden = !form.hidden;
@@ -172,7 +179,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   });
   const searchButton = button(t.search, () => {});
   searchButton.type = 'submit';
-  modes.append(local, stream, picker);
+  modes.append(local, stream, picker, scanner);
   form.append(field, searchButton);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -314,7 +321,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   }
 
   function renderList() {
-    const terms = source === 'local' ? searchKey(field.value).split(' ').filter(Boolean) : [];
+    const terms = source === 'local' ? searchTerms(field.value) : [];
     const selected = collections.playlists.find((list) => list.id === selectedList);
     const matches = items.filter((item) => {
       if (source === 'local' && selectedList === 'favorites' && !collections.favorites.includes(item.id)) return false;
@@ -408,6 +415,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     local.setAttribute('aria-pressed', String(isLocal));
     stream.setAttribute('aria-pressed', String(!isLocal));
     picker.hidden = !isLocal;
+    scanner.hidden = !isLocal;
     searchButton.hidden = isLocal;
     connectBox.hidden = isLocal;
     collectionsBar.hidden = !isLocal;
@@ -451,6 +459,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   });
   return {
     importDone: () => refreshLibrary().catch(notify),
+    importFailed: () => notify('error'),
     find: (value) => {
       field.value = value || '';
       if (field.value) { form.hidden = false; searchToggle.setAttribute('aria-expanded', 'true'); }

@@ -114,6 +114,24 @@ class PageActivity : Activity() {
         }
     }
 
+    private fun importMusicFromDevice() {
+        musicWorker.execute {
+            val result = runCatching { MusicLibrary.importDownloads(applicationContext) }
+            runOnUiThread {
+                result.onSuccess { web?.evaluateJavascript("window.capriMusicImported?.($it)", null) }
+                    .onFailure { web?.evaluateJavascript("window.capriMusicImportFailed?.()", null) }
+            }
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != MUSIC_PERMISSION || page != "music") return
+        if (grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED) importMusicFromDevice()
+        else web?.evaluateJavascript("window.capriMusicImportFailed?.()", null)
+    }
+
     private fun serve(path: String): WebResourceResponse = try {
         val rel = path.removePrefix("/")
         if (rel.contains("..") || !(rel.startsWith("capri/") || rel.startsWith("android/"))) throw SecurityException(rel)
@@ -147,6 +165,16 @@ class PageActivity : Activity() {
         @JavascriptInterface
         fun music(id: Int, op: String, input: String) {
             if (page != "music") return
+            if (op == "scan") {
+                runOnUiThread {
+                    val permission = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO
+                        else android.Manifest.permission.READ_EXTERNAL_STORAGE
+                    if (checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED) importMusicFromDevice()
+                    else requestPermissions(arrayOf(permission), MUSIC_PERMISSION)
+                    musicReply(id, Result.success(true))
+                }
+                return
+            }
             if (op == "pick") {
                 runOnUiThread {
                     val result = runCatching {
@@ -226,6 +254,7 @@ class PageActivity : Activity() {
         const val EXTRA_PAGE = "page"
         const val EXTRA_GAME = "game"
         private const val PICK_MUSIC = 407
+        private const val MUSIC_PERMISSION = 408
         private val PAGES = setOf("chatlog", "games", "neuro", "music")
 
         fun open(context: Context, page: String, game: String? = null) {
