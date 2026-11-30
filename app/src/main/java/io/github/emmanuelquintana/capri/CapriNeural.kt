@@ -377,14 +377,18 @@ object CapriNeural {
                         if (ticket != generation.get()) break
                         val sentence = sentences[n]
                         val s0 = SystemClock.elapsedRealtime()
-                        val hit = cacheGet(app, lang, sentence)
+                        val cachedAudio = cacheGet(app, lang, sentence)
+                        val hit = cachedAudio?.takeIf { VoiceAudioGuard.safe(it) }
+                        if (cachedAudio != null && hit == null) cacheFile(app, lang, sentence).delete()
                         val pcm = hit ?: synth(app, sentence, lang) { count -> pct(count, n) }
+                        require(VoiceAudioGuard.safe(pcm)) { "invalid voice audio" }
                         if (hit != null) cached++ else cachePut(app, lang, sentence, pcm)
                         genMs += SystemClock.elapsedRealtime() - s0
                         made += expected[n]
                         peak = maxOf(peak, Debug.getPss() * 1024L)
                         if (ticket != generation.get()) break
                         val out = if (fx != null) dspOnce(fx, pcm) else pcm
+                        require(VoiceAudioGuard.safe(out)) { "invalid voice audio" }
                         if (n == 0) {
                             firstAudio = SystemClock.elapsedRealtime() - started
                             lastPct = maxOf(lastPct, pctOf(made))
@@ -498,7 +502,7 @@ object CapriNeural {
 
     private fun cacheGet(app: Context, lang: String, text: String): FloatArray? = runCatching {
         val f = cacheFile(app, lang, text)
-        if (!f.isFile || f.length() < 4 || f.length() % 4 != 0L) return null
+        if (!f.isFile || f.length() < 4 || f.length() > 24_000L * 30 * 4 || f.length() % 4 != 0L) return null
         val b = ByteBuffer.wrap(f.readBytes()).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer()
         FloatArray(b.remaining()).also { b.get(it); f.setLastModified(System.currentTimeMillis()) }
     }.getOrNull()
