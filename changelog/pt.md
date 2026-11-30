@@ -23,6 +23,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **🛠️ Correções**
 - A voz local descarta amostras inválidas e áudio muito saturado antes da reprodução.
 
+- O Fish verifica cada frase antes de reproduzir e descarta áudio corrompido ou muito saturado.
+
 ## 1.12.4
 
 - **🛠️ Erros corrigidos**

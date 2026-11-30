@@ -24,6 +24,8 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **🛠️ Errores corregidos**
 - La voz local descarta muestras inválidas y audio gravemente saturado antes de reproducirlo.
 
+- Fish valida cada frase antes de reproducirla y descarta audio corrupto o muy saturado.
+
 ## 1.12.4
 
 - **🛠️ Errores corregidos**

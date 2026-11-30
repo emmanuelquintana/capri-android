@@ -23,6 +23,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **🛠️ Bug fixes**
 - Local voice rejects invalid samples and severely clipped audio before playback.
 
+- Fish checks each sentence before playback and rejects corrupt or severely clipped audio.
+
 ## 1.12.4
 
 - **🛠️ Bugs fixed**

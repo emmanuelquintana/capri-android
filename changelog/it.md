@@ -23,6 +23,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **🛠️ Errori corretti**
 - La voce locale scarta campioni non validi e audio molto distorto prima della riproduzione.
 
+- Fish verifica ogni frase prima della riproduzione e scarta audio danneggiato o molto distorto.
+
 ## 1.12.4
 
 - **🛠️ Bug corretti**

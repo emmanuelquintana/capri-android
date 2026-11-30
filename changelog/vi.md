@@ -23,6 +23,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **🛠️ Sửa lỗi**
 - Giọng cục bộ loại bỏ mẫu không hợp lệ và âm thanh méo nặng trước khi phát.
 
+- Fish kiểm tra từng câu trước khi phát và loại bỏ âm thanh hỏng hoặc méo nặng.
+
 ## 1.12.4
 
 - **🛠️ Lỗi đã sửa**

@@ -23,6 +23,8 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **🛠️ Fehler behoben**
 - Die lokale Stimme verwirft ungültige Samples und stark übersteuertes Audio vor der Wiedergabe.
 
+- Fish prüft jeden Satz vor der Wiedergabe und verwirft beschädigtes oder stark übersteuertes Audio.
+
 ## 1.12.4
 
 - **🛠️ Behobene Fehler**

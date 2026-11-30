@@ -23,6 +23,8 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **🛠️ Corrections**
 - La voix locale rejette les échantillons invalides et les sons fortement saturés avant lecture.
 
+- Fish vérifie chaque phrase avant lecture et rejette les sons corrompus ou très saturés.
+
 ## 1.12.4
 
 - **🛠️ Bugs corrigés**
