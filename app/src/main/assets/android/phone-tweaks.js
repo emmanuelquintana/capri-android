@@ -3,6 +3,7 @@
 // talks when she chats, and her look at your screen.
 
 import { call } from './native.js';
+import { lookInterval } from './look-interval.js';
 import { GAMER_ASK, ICON_ASK, OFF_ASK, iconOff } from './listen.js';
 
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -192,19 +193,16 @@ export function tweak({ cfg, onConfig }) {
   // ---------- her look at your screen, live ----------
   if (look) {
     look.active = () => 0; // a phone's screen is on: you're there
-    const LIVE_EVERY = 5 * 60 * 1000; // a look this often while live…
-    const SOONEST = 90 * 1000;        // …or sooner when the screen changed a lot (a new video), but not more often
     // (free keys run out after a few dozen looks a day: when they all have, she waits till they're back)
     look.tick = function tick() {
-      if (!this.auto || !this.asked || this.looking || !this.free()) return;
+      if (!this.auto || !this.asked || this.looking || cfg().streaming || !this.free()) return;
       if (window.host.lookResting?.() > Date.now()) return;
       const since = Date.now() - this.lastAt;
-      if (since < SOONEST) return;
-      if (since > LIVE_EVERY) return this.now();
-      call('look:changed').then((d) => { if (d > 0.18) this.now(); }, () => {});
+      if (since >= lookInterval(cfg().lookIntervalSec, cfg().provider)) this.now();
     };
+    clearInterval(look.tickTimer);
     clearInterval(look.liveTimer);
-    look.liveTimer = setInterval(() => look.tick(), 15000);
+    look.liveTimer = setInterval(() => look.tick(), 3000);
   }
 
   // ---------- gamer mode: now and then a word of support from her corner ----------

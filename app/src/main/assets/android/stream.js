@@ -9,10 +9,10 @@
 // On: Ajustes, or "Capri, modo streaming" (typed or said); off the same way ("quita el modo streaming").
 
 import { send } from './native.js';
+import { lookInterval } from './look-interval.js';
 import { OFF_ASK } from './listen.js';
 
 export const STREAM_ASK = /modo (?:streaming|stream|directo|en vivo|live)|streaming mode|stream mode|live mode|mode (?:stream|live|direct)|modo (?:transmiss[ãa]o|ao vivo)|режим (?:стрима|трансляции|эфира)/iu;
-const EVERY = 20000;
 const LOCALES = { es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU', vi: 'vi-VN', ja: 'ja-JP', de: 'de-DE', it: 'it-IT' };
 const LINES = {
   es: { on: '¡Modo streaming! Leo los comentarios de tu live y les contesto. Saluden, chooms 👋', off: 'Se acabó el stream. ¡Buen live!', blind: 'Para leer tu chat necesito ver tu pantalla: acepta compartirla.' },
@@ -38,7 +38,8 @@ export function streaming({ cfg, setConfig }) {
   function set(on) {
     setConfig({ streaming: on, ...(on && { watchScreen: true }) }); // (her live look: Android asks to share the screen)
     say(LINES[lang()][on ? 'on' : 'off'], on ? 'laugh' : 'smug');
-    next = Date.now() + 6000;
+    const settings = cfg();
+    next = Date.now() + lookInterval(settings.streamIntervalSec, settings.provider, 45);
     seen.length = 0;
   }
 
@@ -60,14 +61,16 @@ export function streaming({ cfg, setConfig }) {
 
   async function tick() {
     const c = cfg();
-    if (!c.streaming || busy || document.hidden || Date.now() < next || chat.open) return;
+    if (!c.streaming || busy || look?.looking || document.hidden || Date.now() < next || chat.open) return;
+    if (look && c.provider === 'pollinations' && Date.now() - look.lastAt < 45000) return;
     if (look) look.nextAt = Date.now() + 60000; // (her usual comments on your screen wait meanwhile)
     if (!c.watchScreen) return;
     busy = true;
-    next = Date.now() + EVERY;
+    next = Date.now() + lookInterval(c.streamIntervalSec, c.provider, 45);
     try {
       const snap = await window.host.lookSnap();
       if (!snap?.ok || snap.id === 'blind') return;
+      if (look) look.lastAt = Date.now();
       const res = await window.host.lookSay({
         id: snap.id,
         persona: chat.lookPersona(),

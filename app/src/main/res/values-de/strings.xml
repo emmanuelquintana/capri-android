@@ -874,4 +874,7 @@
     <string name="settings_pref_music">Musik-App</string>
     <string name="settings_pref_video">Video-App</string>
     <string name="settings_pref_default">Systemstandard</string>
+    <string name="screen_interval">Bildschirmintervall</string>
+    <string name="stream_interval">Streamintervall</string>
+    <string name="interval_free">Bei der kostenlosen KI werden Intervalle unter 45 s auf 45 s erhöht.</string>
 </resources>

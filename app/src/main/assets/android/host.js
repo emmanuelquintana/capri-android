@@ -1815,6 +1815,10 @@ function gamerMode(on) {
 }
 
 on('settings:apply', async (p = {}) => {
+  for (const key of ['lookIntervalSec', 'streamIntervalSec']) {
+    const value = Number(p[key]);
+    if (Number.isFinite(value) && value >= 10 && value <= 600) updateConfig({ [key]: value });
+  }
   // (1.12.0) the model picked under each AI's key ("" = she chooses)
   if (p.models && typeof p.models === 'object') updateConfig({ models: { ...(cfg.models || {}), ...p.models } });
   if ('userName' in p) updateConfig({ userName: String(p.userName || '').trim().slice(0, 24) });

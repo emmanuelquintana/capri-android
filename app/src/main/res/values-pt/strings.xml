@@ -885,4 +885,7 @@
     <string name="settings_pref_music">App de música</string>
     <string name="settings_pref_video">App de vídeo</string>
     <string name="settings_pref_default">Padrão do sistema</string>
+    <string name="screen_interval">Intervalo da tela</string>
+    <string name="stream_interval">Intervalo da live</string>
+    <string name="interval_free">Com a IA grátis, intervalos abaixo de 45 s passam a 45 s.</string>
 </resources>

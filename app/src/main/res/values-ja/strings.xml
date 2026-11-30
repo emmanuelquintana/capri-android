@@ -870,4 +870,7 @@
     <string name="settings_pref_music">音楽アプリ</string>
     <string name="settings_pref_video">動画アプリ</string>
     <string name="settings_pref_default">システムの標準</string>
+    <string name="screen_interval">画面の確認間隔</string>
+    <string name="stream_interval">配信の確認間隔</string>
+    <string name="interval_free">無料AIでは45秒未満の間隔を45秒にします。</string>
 </resources>

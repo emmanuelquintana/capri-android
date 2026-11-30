@@ -886,4 +886,7 @@
     <string name="settings_pref_music">Music app</string>
     <string name="settings_pref_video">Video app</string>
     <string name="settings_pref_default">System default</string>
+    <string name="screen_interval">Screen interval</string>
+    <string name="stream_interval">Stream interval</string>
+    <string name="interval_free">With the free AI, intervals below 45 s are raised to 45 s.</string>
 </resources>
