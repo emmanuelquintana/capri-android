@@ -13,6 +13,8 @@ import android.hardware.camera2.CameraManager
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
+import android.media.AudioDeviceCallback
+import android.media.AudioDeviceInfo
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -191,6 +193,43 @@ class Ears(private val service: CapriService) {
         runCatching { if (on) audio.registerAudioPlaybackCallback(players, main) else audio.unregisterAudioPlaybackCallback(players) }
     }
 
+    private var watchingDevices = false
+    private var inputDevices = emptySet<Int>()
+    private val routeChanged = Runnable {
+        if (!wanted || speaking || held) return@Runnable
+        awakeUntil = 0L
+        passive.stop()
+        recognizer?.let { runCatching { it.cancel() }; runCatching { it.destroy() } }
+        recognizer = null
+        listening = false
+        next(500)
+    }
+    private val devices = object : AudioDeviceCallback() {
+        override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) = changed()
+        override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) = changed()
+        private fun changed() {
+            val audio = service.getSystemService(AudioManager::class.java) ?: return
+            val now = audio.getDevices(AudioManager.GET_DEVICES_INPUTS).map { it.id }.toSet()
+            if (now == inputDevices) return
+            inputDevices = now
+            main.removeCallbacks(routeChanged)
+            main.postDelayed(routeChanged, 350)
+        }
+    }
+
+    private fun watchDevices(on: Boolean) {
+        if (watchingDevices == on) return
+        val audio = service.getSystemService(AudioManager::class.java) ?: return
+        if (on) {
+            inputDevices = audio.getDevices(AudioManager.GET_DEVICES_INPUTS).map { it.id }.toSet()
+            watchingDevices = runCatching { audio.registerAudioDeviceCallback(devices, main); true }.getOrDefault(false)
+        } else {
+            main.removeCallbacks(routeChanged)
+            runCatching { audio.unregisterAudioDeviceCallback(devices) }
+            watchingDevices = false
+        }
+    }
+
     private var sensing = false
     private fun sense(on: Boolean) {
         if (on == sensing) return
@@ -219,6 +258,7 @@ class Ears(private val service: CapriService) {
             val mic = android.media.AudioRecord(android.media.MediaRecorder.AudioSource.MIC, rate, android.media.AudioFormat.CHANNEL_IN_MONO,
                 android.media.AudioFormat.ENCODING_PCM_16BIT, maxOf(min, rate))
             if (mic.state != android.media.AudioRecord.STATE_INITIALIZED) { mic.release(); return null }
+            AudioRoutes.preferHeadset(service, mic)
             val pcm = java.io.ByteArrayOutputStream()
             val buf = ByteArray(rate / 5)
             mic.startRecording()
@@ -273,6 +313,7 @@ class Ears(private val service: CapriService) {
         wanted = should
         sense(should)
         watchPlayers(should)
+        watchDevices(should)
         if (should) {
             failures = 0
             Diag.add("I", "listening for her name")
@@ -292,6 +333,7 @@ class Ears(private val service: CapriService) {
     fun destroy() {
         sense(false)
         watchPlayers(false)
+        watchDevices(false)
         wanted = false
         stop()
         stopVoice()

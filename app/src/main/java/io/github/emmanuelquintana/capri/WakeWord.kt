@@ -126,6 +126,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             mic = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
                 AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE / 5 * 2) * 2)
             check(mic.state == AudioRecord.STATE_INITIALIZED) { "mic" }
+            AudioRoutes.preferHeadset(context, mic)
             mic.startRecording()
             val buf = ShortArray(RATE / 10) // 100 ms
             val endPause = when (Store(context).configString("voicePace")) {
