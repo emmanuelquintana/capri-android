@@ -885,4 +885,12 @@
     <string name="settings_pref_music">Appli de musique</string>
     <string name="settings_pref_video">Appli de vidéo</string>
     <string name="settings_pref_default">Par défaut du système</string>
+    <string name="notice_settings">Alertes de notifications</string>
+    <string name="notice_settings_how">Autorise d’abord l’accès aux notifications. Choisis les applis que Capri peut annoncer. Ne pas déranger la rend silencieuse ; les commandes musicales restent actives. La liste comprend les applis lançables et récemment vues.</string>
+    <string name="notice_permission">Accès aux notifications</string>
+    <string name="notice_quiet">Ne pas déranger</string>
+    <string name="notice_scope">Annoncer les notifications de</string>
+    <string name="notice_all">Toutes les applis</string>
+    <string name="notice_selected">Applis choisies</string>
+    <string name="notice_choose_apps">Choisir les applis…</string>
 </resources>

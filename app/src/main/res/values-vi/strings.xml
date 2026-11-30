@@ -870,4 +870,12 @@
     <string name="settings_pref_music">Ứng dụng nhạc</string>
     <string name="settings_pref_video">Ứng dụng video</string>
     <string name="settings_pref_default">Mặc định của hệ thống</string>
+    <string name="notice_settings">Thông báo của Capri</string>
+    <string name="notice_settings_how">Trước tiên hãy cấp quyền truy cập thông báo. Chọn ứng dụng Capri được thông báo. Chế độ Không làm phiền giữ cô ấy im lặng; điều khiển nhạc vẫn hoạt động. Danh sách gồm ứng dụng có biểu tượng và ứng dụng mới thấy gần đây.</string>
+    <string name="notice_permission">Quyền truy cập thông báo</string>
+    <string name="notice_quiet">Không làm phiền</string>
+    <string name="notice_scope">Thông báo từ</string>
+    <string name="notice_all">Mọi ứng dụng</string>
+    <string name="notice_selected">Ứng dụng đã chọn</string>
+    <string name="notice_choose_apps">Chọn ứng dụng…</string>
 </resources>

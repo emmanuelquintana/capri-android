@@ -892,4 +892,12 @@
     <string name="settings_pref_music">Музыкальное приложение</string>
     <string name="settings_pref_video">Видеоприложение</string>
     <string name="settings_pref_default">Системное по умолчанию</string>
+    <string name="notice_settings">Оповещения об уведомлениях</string>
+    <string name="notice_settings_how">Сначала разреши доступ к уведомлениям. Выбери приложения, о которых Capri может сообщать. В режиме «Не беспокоить» она молчит, а управление музыкой работает. В списке есть запускаемые и недавно замеченные приложения.</string>
+    <string name="notice_permission">Доступ к уведомлениям</string>
+    <string name="notice_quiet">Не беспокоить</string>
+    <string name="notice_scope">Сообщать об уведомлениях</string>
+    <string name="notice_all">Все приложения</string>
+    <string name="notice_selected">Выбранные приложения</string>
+    <string name="notice_choose_apps">Выбрать приложения…</string>
 </resources>

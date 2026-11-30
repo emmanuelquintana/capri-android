@@ -874,4 +874,12 @@
     <string name="settings_pref_music">Musik-App</string>
     <string name="settings_pref_video">Video-App</string>
     <string name="settings_pref_default">Systemstandard</string>
+    <string name="notice_settings">Benachrichtigungshinweise</string>
+    <string name="notice_settings_how">Erlaube zuerst den Zugriff auf Benachrichtigungen. Wähle die Apps, die Capri ankündigen darf. Bei Nicht stören bleibt sie ruhig; die Musiksteuerung funktioniert weiter. Die Liste enthält startbare und kürzlich erkannte Apps.</string>
+    <string name="notice_permission">Benachrichtigungszugriff</string>
+    <string name="notice_quiet">Nicht stören</string>
+    <string name="notice_scope">Benachrichtigungen ankündigen von</string>
+    <string name="notice_all">Allen Apps</string>
+    <string name="notice_selected">Gewählten Apps</string>
+    <string name="notice_choose_apps">Apps wählen…</string>
 </resources>

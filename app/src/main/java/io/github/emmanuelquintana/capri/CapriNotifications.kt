@@ -134,6 +134,9 @@ class CapriNotifications : NotificationListenerService() {
         if (seen.size > 200) seen.remove(seen.first())
         posted[sbn.key] = sbn
         if (posted.size > 100) posted.remove(posted.keys.first())
+        // Do not forward the title or trigger a spoken line for filtered notifications.
+        // Retaining the notification above keeps an explicitly requested reply working.
+        if (!NoticePolicy(this).permits(sbn.packageName)) return
         val title = n.extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) ?: n.extras.getCharSequence(Notification.EXTRA_TITLE)
         val json = JSONObject()
             .put("key", sbn.key)
@@ -177,6 +180,9 @@ class CapriNotifications : NotificationListenerService() {
         }
         return null
     }
+
+    /** Recently observed apps, including notification senders without a launcher activity. */
+    fun noticeApps(): List<Pair<String, String>> = posted.values.map { it.packageName }.distinct().map { it to label(it) }
 
     /** A notice tapped on her card: what tapping it in the shade would do. */
     fun open(key: String): Boolean {

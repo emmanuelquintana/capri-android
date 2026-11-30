@@ -95,6 +95,26 @@ class MainActivity : Activity() {
         return btn
     }
 
+    /** Select which apps may prompt Capri to show or speak an announcement. */
+    private fun noticeAppsChoice(): View {
+        val btn = ui.button(getString(R.string.notice_choose_apps), Ui.Kind.LINE) {}
+        btn.setOnClickListener {
+            val pm = packageManager
+            val launchers = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+                .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+            val apps = (launchers + (CapriNotifications.instance?.noticeApps() ?: emptyList()))
+                .filter { it.first != packageName }.distinctBy { it.first }.sortedBy { it.second.lowercase() }
+            val chosen = NoticePolicy(this).selected.toMutableSet()
+            val checked = apps.map { it.first in chosen }.toBooleanArray()
+            android.app.AlertDialog.Builder(this).setTitle(R.string.notice_choose_apps)
+                .setMultiChoiceItems(apps.map { it.second }.toTypedArray(), checked) { _, i, on ->
+                    if (on) chosen.add(apps[i].first) else chosen.remove(apps[i].first)
+                }.setPositiveButton(android.R.string.ok) { _, _ -> NoticePolicy(this).selected = chosen }
+                .setNegativeButton(android.R.string.cancel, null).show()
+        }
+        return btn
+    }
+
     /** The same, with its labels as they are (a language's own name). */
     private fun <T> choiceText(options: List<Pair<String, T>>, current: () -> T, same: (T, T) -> Boolean, pick: (T) -> Unit): LinearLayout {
         val row = ui.row()
@@ -1271,6 +1291,22 @@ class MainActivity : Activity() {
                 CapriSettings.set(this@MainActivity, "musicCard", it != "off")
                 if (it != "off") CapriSettings.set(this@MainActivity, "musicStay", it)
             }, ui.block(6))
+        }, ui.block(16))
+
+        // Optional notifications use Android's access permission; quiet mode only mutes Capri's announcements.
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.label(getString(R.string.notice_settings), Hud.CYAN))
+            addView(ui.text(getString(R.string.notice_settings_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.button(getString(R.string.notice_permission), Ui.Kind.LINE) {
+                runCatching { startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
+            }, ui.block(8))
+            addView(ui.text(getString(R.string.notice_quiet), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { NoticePolicy(this@MainActivity).quiet }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).quiet = it }, ui.block(6))
+            addView(ui.text(getString(R.string.notice_scope), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(choice(listOf(R.string.notice_all to false, R.string.notice_selected to true),
+                { NoticePolicy(this@MainActivity).selectedOnly }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).selectedOnly = it }, ui.block(6))
+            addView(noticeAppsChoice(), ui.block(8))
         }, ui.block(16))
 
         // peeking in your notification panel (1.9.0, PeekService.kt): only with Android's Accessibility,

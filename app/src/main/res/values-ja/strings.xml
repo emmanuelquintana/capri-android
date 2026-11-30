@@ -870,4 +870,12 @@
     <string name="settings_pref_music">音楽アプリ</string>
     <string name="settings_pref_video">動画アプリ</string>
     <string name="settings_pref_default">システムの標準</string>
+    <string name="notice_settings">通知のお知らせ</string>
+    <string name="notice_settings_how">最初に通知へのアクセスを許可してください。Capriがお知らせするアプリを選べます。おやすみモード中は静かになり、音楽操作は使えます。一覧には起動できるアプリと最近検出したアプリが表示されます。</string>
+    <string name="notice_permission">通知へのアクセス</string>
+    <string name="notice_quiet">おやすみモード</string>
+    <string name="notice_scope">通知を知らせる対象</string>
+    <string name="notice_all">すべてのアプリ</string>
+    <string name="notice_selected">選んだアプリ</string>
+    <string name="notice_choose_apps">アプリを選ぶ…</string>
 </resources>
