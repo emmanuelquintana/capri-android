@@ -182,6 +182,11 @@ tap "conecta 4"
 shot 14a2-connect4 4
 adb shell input keyevent KEYCODE_BACK
 sleep 2
+# 1.13.0: the music tab
+tap "música"
+shot 14n-music-tab 5
+adb shell input keyevent KEYCODE_BACK
+sleep 2
 tap "chat"
 shot 14b-chat-tab 2
 tap "¿qué le puedo pedir?"
