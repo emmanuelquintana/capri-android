@@ -71,6 +71,30 @@ class MainActivity : Activity() {
     private fun <T> choice(options: List<Pair<Int, T>>, current: () -> T, same: (T, T) -> Boolean, pick: (T) -> Unit): LinearLayout =
         choiceText(options.map { (label, value) -> getString(label) to value }, current, same, pick)
 
+    /** (1.13.0) A button showing the app you chose for [key] (a package in config.json) and a list to change it. */
+    private fun appChoice(key: String, title: Int): View {
+        val btn = ui.button("", Ui.Kind.LINE) {}
+        fun draw() {
+            val pkg = Store(this).configString(key)
+            val label = pkg?.let { runCatching { packageManager.getApplicationLabel(packageManager.getApplicationInfo(it, 0)).toString() }.getOrNull() }
+            btn.text = (getString(title) + ": " + (label ?: getString(R.string.settings_pref_default))).uppercase()
+        }
+        btn.setOnClickListener {
+            val pm = packageManager
+            val apps = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+                .filter { it.activityInfo.packageName != packageName }
+                .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+                .distinctBy { it.first }.sortedBy { it.second.lowercase() }
+            val names = (listOf(getString(R.string.settings_pref_default)) + apps.map { it.second }).toTypedArray()
+            android.app.AlertDialog.Builder(this).setTitle(title).setItems(names) { _, i ->
+                CapriSettings.set(this, key, if (i == 0) "" else apps[i - 1].first)
+                btn.postDelayed({ draw() }, 300)
+            }.show()
+        }
+        draw()
+        return btn
+    }
+
     /** The same, with its labels as they are (a language's own name). */
     private fun <T> choiceText(options: List<Pair<String, T>>, current: () -> T, same: (T, T) -> Boolean, pick: (T) -> Unit): LinearLayout {
         val row = ui.row()
@@ -770,6 +794,35 @@ class MainActivity : Activity() {
         }, ui.block(16))
         }
         val birthday = kid { addView(birthdayCard(), ui.block(4)) }
+        // (1.13.0, community suggestions) how she talks about you, her personality, a double tap, missing you
+        val treat = kid {
+            val store = Store(this@MainActivity)
+            fun on(key: String, default: Boolean, title: Int, how: Int) {
+                addView(ui.card(Hud.MANE).apply {
+                    addView(ui.label(getString(title)))
+                    addView(ui.text(getString(how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+                    addView(choice(listOf(R.string.off to false, R.string.on to true),
+                        { store.configFlag(key, default) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, key, it) }, ui.block(8))
+                }, ui.block(12))
+            }
+            addView(ui.card(Hud.CYAN).apply {
+                addView(ui.label(getString(R.string.pron_title)))
+                addView(ui.text(getString(R.string.pron_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+                addView(choiceText(listOf(getString(R.string.pron_auto) to "auto", getString(R.string.pron_she) to "she", getString(R.string.pron_he) to "he",
+                    getString(R.string.pron_they) to "they", getString(R.string.pron_none) to "none"),
+                    { store.configString("userPronouns") ?: "auto" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "userPronouns", it) }, ui.block(8))
+            }, ui.block(12))
+            addView(ui.card(Hud.MANE).apply {
+                addView(ui.label(getString(R.string.pers_title)))
+                addView(ui.text(getString(R.string.pers_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+                addView(choiceText(listOf(getString(R.string.pers_default) to "default", getString(R.string.pers_tender) to "tender", getString(R.string.pers_tsundere) to "tsundere",
+                    getString(R.string.pers_calm) to "calm", getString(R.string.pers_playful) to "playful"),
+                    { store.configString("personality") ?: "default" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "personality", it) }, ui.block(8))
+            }, ui.block(12))
+            on("petDouble", true, R.string.pet_title, R.string.pet_how)
+            on("awayJealous", true, R.string.away_title, R.string.away_how)
+            on("lore", true, R.string.lore_title, R.string.lore_how)
+        }
         funcsCare = {
         // she looks after you: the battery (charged, low) and a break now and then (phone-care.js)
         addView(ui.card(Hud.YELLOW).apply {
@@ -824,6 +877,7 @@ class MainActivity : Activity() {
             addView(entry("chat", Hud.GREEN, R.string.you_chatlog_title, R.string.p_chatlog_how) { PageActivity.open(this@MainActivity, "chatlog") }, ui.block(10))
             addView(entry("spark", Hud.MANE, R.string.neuro_title, R.string.p_neuro_how) { openSub(neuroPage) }, ui.block(10))
             addView(entry("spark", Hud.RED, R.string.you_birthday, R.string.p_birthday_how) { openSub(birthday) }, ui.block(10))
+            addView(entry("person", Hud.CYAN, R.string.treat_title, R.string.p_treat_how) { openSub(treat) }, ui.block(10))
         }
     }
 
@@ -1197,6 +1251,11 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.settings_musicapp_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choiceText(listOf("YouTube" to "youtube", "Spotify" to "spotify"),
                 { Store(this@MainActivity).configString("musicApp") ?: "youtube" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "musicApp", it) }, ui.block(6))
+            // (1.13.0, community) the app for music and the app for videos, instead of the phone's default
+            addView(ui.text(getString(R.string.settings_pref_apps), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(ui.text(getString(R.string.settings_pref_apps_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(appChoice("musicPkg", R.string.settings_pref_music), ui.block(6))
+            addView(appChoice("videoPkg", R.string.settings_pref_video), ui.block(6))
             // icon mode: only her mask, wherever you put it, still talking
             addView(ui.text(getString(R.string.settings_icon), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_icon_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
@@ -2294,7 +2353,7 @@ class MainActivity : Activity() {
             // de la pantalla y el escaneo se toma de inmediato") a wait before she takes the picture (look, translate)
             addView(ui.text(getString(R.string.settings_snap_delay), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_snap_delay_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choiceText(listOf("0 s" to 0.0, "2 s" to 2.0, "4 s" to 4.0, "6 s" to 6.0),
+            addView(choiceText(listOf("0 s" to 0.0, "1 s" to 1.0, "2 s" to 2.0, "3 s" to 3.0, "5 s" to 5.0, "7 s" to 7.0, "10 s" to 10.0),
                 { Store(this@MainActivity).configNumber("snapDelay", 0.0) }, { a, b -> Math.abs(a - b) < 0.5 }) { CapriSettings.set(this@MainActivity, "snapDelay", it) }, ui.block(6))
             // (1.12.0) you shake the phone: she gets dizzy (shake.js)
             addView(ui.text(getString(R.string.settings_shake), 14f, Hud.PAPER, ui.head), ui.block(14))

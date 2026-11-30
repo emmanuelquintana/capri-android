@@ -8,6 +8,17 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Community skin store:** in her Wardrobe, a new button opens skins made by the community. Each one shows who designed it and whether it was made with AI or drawn by hand, and you can give it your heart. Sort them by most loved or newest. Only a light preview is shown: the full skin is downloaded when you add it, and then it stays in her outfits to put on whenever you like.
 - Stronger verification for updates and voice models. Pair your Termux hooks again once. Statistics are opt-in and Ollama on another device uses HTTPS.
 - **Music, ears and settings.** Add local audio or link Spotify Connect. Search TIDAL and Deezer. Capri waits longer through pauses, and you can search Settings.
+- **How she treats you:** in You › How she treats you, pick your pronouns (she, he, they, name only, or don't assume) and her personality: tender, sarcastic, shy or energetic. She also knows a little Cyberpunk: Edgerunners, but only brings it up if you do.
+- **Claude (Anthropic)** is now an AI you can connect with your key.
+- **Double tap to pet her** and **Pause** in her quick menu: she leaves for 5, 15, 30 min or 1 h and comes back on her own.
+- **Look at my screen** under the chat's text field, and the wait before the picture goes up to 10 s. What she says about your screen stays in the chat so you can answer her.
+- **Your apps:** pick the music app and the video app instead of the defaults. "Set an alarm for 7" makes the reminder. If you go days without talking to her, she's a little jealous when you're back (off in You › How she treats you).
+
+- **🛠️ Bugs fixed**
+- You can tap "Accept" on the screen capture permission again: Capri steps aside while it shows.
+- The icon of an uninstalled app no longer stays floating on screen.
+- "Report a bug" no longer says "not possible right now" when the counter fails.
+- The app closes on its own less: if Android refuses its start, it tries another way and leaves the reason in the log.
 
 ## 1.12.4
 

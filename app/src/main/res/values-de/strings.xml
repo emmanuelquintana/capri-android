@@ -846,4 +846,32 @@
     <string name="music_stop">Stopp</string>
     <string name="settings_search">Einstellungen suchen</string>
     <string name="settings_no_results">Keine passenden Einstellungen.</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">Wie sie dich behandelt</string>
+    <string name="p_treat_how">Deine Pronomen, ihre Persönlichkeit und ein paar Kleinigkeiten</string>
+    <string name="pron_title">Deine Pronomen</string>
+    <string name="pron_how">Wie sie über dich spricht. „Nicht annehmen“ vermeidet Raten nach Name oder Stimme.</string>
+    <string name="pron_auto">Nicht annehmen</string>
+    <string name="pron_she">Sie</string>
+    <string name="pron_he">Er</string>
+    <string name="pron_they">Dey / neutral</string>
+    <string name="pron_none">Nur mein Name</string>
+    <string name="pers_title">Ihre Persönlichkeit</string>
+    <string name="pers_how">Wie sie sich dir gegenüber verhält. Kommt zu dem hinzu, was sie schon ist.</string>
+    <string name="pers_default">Normal</string>
+    <string name="pers_tender">Zärtlich</string>
+    <string name="pers_tsundere">Tsundere</string>
+    <string name="pers_calm">Ruhig und schüchtern</string>
+    <string name="pers_playful">Energiegeladen</string>
+    <string name="pet_title">Doppeltippen zum Streicheln</string>
+    <string name="pet_how">Tipp sie zweimal schnell an und sie schmiegt sich in deine Hand.</string>
+    <string name="away_title">Vermisst dich</string>
+    <string name="away_how">Wenn du Tage nicht mit ihr sprichst, ist sie bei deiner Rückkehr ein bisschen eifersüchtig.</string>
+    <string name="lore_title">Edgerunners-Lore</string>
+    <string name="lore_how">Sie kennt die Serie und ihre Figuren und erwähnt sie nur, wenn du es tust.</string>
+    <string name="settings_pref_apps">Apps für Musik und Video</string>
+    <string name="settings_pref_apps_how">Wähle die App, die deine Songs und Videos öffnet, statt der Standard-App des Telefons.</string>
+    <string name="settings_pref_music">Musik-App</string>
+    <string name="settings_pref_video">Video-App</string>
+    <string name="settings_pref_default">Systemstandard</string>
 </resources>

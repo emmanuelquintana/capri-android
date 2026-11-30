@@ -8,6 +8,17 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Loja de skins da comunidade:** no Guarda-roupa dela, um botão novo abre skins feitas pela comunidade. Cada uma mostra quem desenhou e se foi feita com IA ou à mão, e você pode dar seu coração. Ordene por mais votadas ou mais recentes. Só aparece uma prévia leve: a skin completa é baixada quando você a adiciona, e aí fica nas roupas dela para vestir quando quiser.
 - Verificação reforçada de atualizações e modelos de voz. Pareie os hooks do Termux novamente uma vez. As estatísticas são opcionais e o Ollama em outro dispositivo usa HTTPS.
 - **Música, escuta e ajustes.** Adicione arquivos locais ou conecte o Spotify Connect. Busque no TIDAL e no Deezer. A Capri espera melhor as pausas e você pode buscar ajustes.
+- **Como ela te trata:** em Você › Como ela te trata, escolha seus pronomes (ela, ele, elu, só o nome, ou não supor) e a personalidade dela: carinhosa, sarcástica, tímida ou animada. Ela também conhece um pouco de Cyberpunk: Edgerunners, mas só fala disso se você falar.
+- **Claude (Anthropic)** agora é uma IA que você pode conectar com a sua chave.
+- **Toque duplo para fazer carinho** e **Pausa** no menu rápido: ela sai por 5, 15, 30 min ou 1 h e volta sozinha.
+- **Olhar minha tela** abaixo do campo de texto do chat, e a espera antes da captura vai até 10 s. O que ela diz sobre sua tela fica no chat para você responder.
+- **Seus apps:** escolha o app de música e o de vídeo em vez dos padrão. «Põe um alarme às 7» cria o aviso. Se você passa dias sem falar com ela, ela fica com um pouco de ciúmes ao voltar (desliga em Você › Como ela te trata).
+
+- **🛠️ Erros corrigidos**
+- Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.
+- O ícone de um app desinstalado não fica mais flutuando na tela.
+- «Reportar uma falha» não diz mais «não é possível agora» quando o contador falha.
+- O app fecha menos sozinho: se o Android recusa a inicialização, ele tenta de outro jeito e deixa o motivo no registro.
 
 ## 1.12.4
 

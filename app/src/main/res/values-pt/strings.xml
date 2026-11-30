@@ -857,4 +857,32 @@
     <string name="music_stop">Parar</string>
     <string name="settings_search">Buscar nos ajustes</string>
     <string name="settings_no_results">Nenhum ajuste encontrado.</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">Como ela te trata</string>
+    <string name="p_treat_how">Seus pronomes, a personalidade dela e alguns detalhes</string>
+    <string name="pron_title">Seus pronomes</string>
+    <string name="pron_how">Como ela se refere a você. «Não supor» evita adivinhar pelo seu nome ou voz.</string>
+    <string name="pron_auto">Não supor</string>
+    <string name="pron_she">Ela</string>
+    <string name="pron_he">Ele</string>
+    <string name="pron_they">Elu</string>
+    <string name="pron_none">Só o meu nome</string>
+    <string name="pers_title">Personalidade dela</string>
+    <string name="pers_how">Como ela age com você. Soma-se ao que ela já é.</string>
+    <string name="pers_default">Normal</string>
+    <string name="pers_tender">Carinhosa</string>
+    <string name="pers_tsundere">Tsundere</string>
+    <string name="pers_calm">Calma e tímida</string>
+    <string name="pers_playful">Animada</string>
+    <string name="pet_title">Toque duplo para fazer carinho</string>
+    <string name="pet_how">Toque nela duas vezes rápido e ela se encosta na sua mão.</string>
+    <string name="away_title">Sente sua falta</string>
+    <string name="away_how">Se você passa dias sem falar com ela, ela fica um pouco com ciúmes quando volta.</string>
+    <string name="lore_title">Lore de Edgerunners</string>
+    <string name="lore_how">Ela conhece a série e os personagens, e só fala deles se você falar.</string>
+    <string name="settings_pref_apps">Apps de música e de vídeo</string>
+    <string name="settings_pref_apps_how">Escolha o app que abre suas músicas e vídeos, em vez do padrão do telefone.</string>
+    <string name="settings_pref_music">App de música</string>
+    <string name="settings_pref_video">App de vídeo</string>
+    <string name="settings_pref_default">Padrão do sistema</string>
 </resources>

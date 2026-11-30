@@ -9,6 +9,17 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Tienda comunitaria de skins:** en su Vestuario, un botón nuevo abre skins hechas por la comunidad. Cada una dice quién la diseñó y si se hizo con IA o se dibujó a mano, y puedes darle tu corazón. Ordénalas por más votadas o más recientes. Solo se ve una vista previa ligera: la skin completa se descarga cuando la añades, y entonces queda en sus conjuntos para ponérsela cuando quieras.
 - Mayor seguridad al actualizar y al descargar modelos de voz. Vuelve a emparejar tus hooks de Termux una vez. Las estadísticas requieren tu permiso y Ollama en otro equipo usa HTTPS.
 - **Música, oídos y ajustes.** Añade audio local o conecta Spotify Connect. Busca canciones en TIDAL y Deezer. Capri espera mejor tus pausas y ahora puedes buscar opciones en Ajustes.
+- **Cómo te trata:** en Tú › Cómo te trata eliges tus pronombres (ella, él, elle, solo tu nombre o que no suponga) y su personalidad: cariñosa, sarcástica, tímida o enérgica. También sabe un poco de Cyberpunk: Edgerunners, pero solo lo saca si tú lo mencionas.
+- **Claude (Anthropic)** ya es una IA que puedes conectar con tu clave.
+- **Doble toque para acariciarla** y **Pausa** en su menú rápido: se va 5 min, 15 min, 30 min o 1 h y vuelve sola.
+- **Ver mi pantalla** bajo el campo de texto del chat, y la espera antes de la captura llega hasta 10 s. Lo que dice sobre tu pantalla se queda en el chat para que puedas responderle.
+- **Tus apps:** elige la app de música y la de vídeo en lugar de las predeterminadas. «Ponme una alarma a las 7» crea el aviso. Si pasas días sin hablarle, se pone un poco celosa al volver (se apaga en Tú › Cómo te trata).
+
+- **🛠️ Errores corregidos**
+- Ya se puede tocar «Aceptar» en el permiso de captura de pantalla: Capri se aparta mientras sale.
+- El icono de una app desinstalada ya no se queda flotando en la pantalla.
+- «Reportar un fallo» ya no dice «no es posible ahora» cuando el contador falla.
+- La app se cierra menos sola: si Android rechaza su arranque, lo intenta de otra forma y deja el motivo en el registro.
 
 ## 1.12.4
 

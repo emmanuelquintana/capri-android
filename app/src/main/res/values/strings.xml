@@ -858,4 +858,32 @@
     <string name="music_stop">Stop</string>
     <string name="settings_search">Search settings</string>
     <string name="settings_no_results">No matching settings.</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">How she treats you</string>
+    <string name="p_treat_how">Your pronouns, her personality and a few little things</string>
+    <string name="pron_title">Your pronouns</string>
+    <string name="pron_how">How she refers to you. "Don\'t assume" avoids guessing from your name or voice.</string>
+    <string name="pron_auto">Don\'t assume</string>
+    <string name="pron_she">She / her</string>
+    <string name="pron_he">He / him</string>
+    <string name="pron_they">They / elle</string>
+    <string name="pron_none">Name only</string>
+    <string name="pers_title">Her personality</string>
+    <string name="pers_how">How she acts with you. It adds to who she already is.</string>
+    <string name="pers_default">Default</string>
+    <string name="pers_tender">Tender</string>
+    <string name="pers_tsundere">Tsundere</string>
+    <string name="pers_calm">Calm and shy</string>
+    <string name="pers_playful">Playful</string>
+    <string name="pet_title">Double tap to pet her</string>
+    <string name="pet_how">Tap her twice quickly and she leans into your hand.</string>
+    <string name="away_title">Missing you</string>
+    <string name="away_how">If you spend days without talking to her, she gets a bit jealous when you come back.</string>
+    <string name="lore_title">Edgerunners lore</string>
+    <string name="lore_how">She knows the series and its characters, and only brings them up if you do.</string>
+    <string name="settings_pref_apps">Apps for music and video</string>
+    <string name="settings_pref_apps_how">Pick the app that opens your songs and your videos, instead of the phone\'s default.</string>
+    <string name="settings_pref_music">Music app</string>
+    <string name="settings_pref_video">Video app</string>
+    <string name="settings_pref_default">System default</string>
 </resources>

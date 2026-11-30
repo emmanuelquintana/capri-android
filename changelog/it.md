@@ -8,6 +8,17 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Negozio di skin della community:** nel suo Guardaroba un nuovo pulsante apre le skin fatte dalla community. Ognuna dice chi l’ha disegnata e se è fatta con l’IA o a mano, e puoi darle il tuo cuore. Ordinale per più votate o più recenti. Si vede solo un’anteprima leggera: la skin completa si scarica quando la aggiungi, e poi resta tra i suoi outfit da mettere quando vuoi.
 - Verifica più rigorosa di aggiornamenti e modelli vocali. Associa di nuovo gli hook di Termux una volta. Le statistiche sono facoltative e Ollama su un altro dispositivo usa HTTPS.
 - **Musica, riconoscimento e impostazioni.** Aggiungi file locali o collega Spotify Connect. Cerca su TIDAL e Deezer. Capri aspetta meglio le pause e puoi cercare nelle impostazioni.
+- **Come ti tratta:** in Tu › Come ti tratta scegli i tuoi pronomi (lei, lui, loro, solo il nome o non supporre) e la sua personalità: dolce, sarcastica, timida o energica. Conosce anche un po' di Cyberpunk: Edgerunners, ma ne parla solo se lo fai tu.
+- **Claude (Anthropic)** è ora un'IA che puoi collegare con la tua chiave.
+- **Doppio tocco per coccolarla** e **Pausa** nel menu rapido: se ne va 5, 15, 30 min o 1 h e torna da sola.
+- **Guarda il mio schermo** sotto il campo di testo della chat, e l'attesa prima dello scatto arriva a 10 s. Quello che dice sul tuo schermo resta nella chat così puoi risponderle.
+- **Le tue app:** scegli l'app per la musica e quella per i video al posto di quelle predefinite. «Metti una sveglia alle 7» crea il promemoria. Se passi giorni senza parlarle, è un po' gelosa quando torni (si disattiva in Tu › Come ti tratta).
+
+- **🛠️ Errori corretti**
+- Si può di nuovo toccare «Consenti» nel permesso di acquisizione dello schermo: Capri si sposta mentre appare.
+- L'icona di un'app disinstallata non resta più a galleggiare sullo schermo.
+- «Segnala un errore» non dice più «non è possibile ora» quando il contatore fallisce.
+- L'app si chiude meno da sola: se Android rifiuta l'avvio, riprova in un altro modo e lascia il motivo nel registro.
 
 ## 1.12.4
 

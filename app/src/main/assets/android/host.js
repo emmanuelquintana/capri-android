@@ -46,6 +46,7 @@ import { coaching } from './coach.js';
 import { streaming } from './stream.js';
 import { birthday } from './birthday.js';
 import { reading } from './reading.js';
+import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
 import { keepAsking } from './away.js';
 import { chatLog } from './chatlog.js';
 import { shaking } from './shake.js';
@@ -69,6 +70,7 @@ const llm = load('llm');
 // NVIDIA's (build.nvidia.com): a free key and many models to choose from. The desktop doesn't have
 // it, so it's added here (llm.js talks to any OpenAI-style server the same way).
 llm.PROVIDERS.nvidia ??= { label: 'NVIDIA', url: 'https://integrate.api.nvidia.com/v1', env: 'NVIDIA_API_KEY' };
+llm.PROVIDERS.anthropic ??= { label: 'Claude (Anthropic)', url: 'https://api.anthropic.com/v1', env: 'ANTHROPIC_API_KEY' }; // (1.13.0) Claude's own API: its OpenAI-style endpoint
 const ollama = load('ollama');
 const { TRAY, LANGS } = load('labels');
 const demoSteps = load('demo-sequence');
@@ -104,6 +106,13 @@ const DEFAULTS = {
   float: false,                  // without gravity: she stays where you put her (float.js)
   floatAt: null,                 // where that was, { x, y } as parts of the screen
   longMemory: true,              // she notes down what matters about you after a chat (memory.js)
+  // (1.13.0) community.js, the same keys as the PC app
+  userPronouns: 'auto',          // 'auto' | 'she' | 'he' | 'they' | 'none': how she talks about you
+  personality: 'default',        // 'default' | 'tender' | 'tsundere' | 'calm' | 'playful'
+  petDouble: true,               // double tap her to pet her
+  awayJealous: true,             // days without talking to her: she's a bit jealous for a while
+  lore: true,                    // her Edgerunners easter egg
+  pausedUntil: 0,                // she's away until then (epoch ms)
 };
 
 // setup.js's
@@ -119,6 +128,7 @@ const KEY_PAGES = {
   mistral: 'https://console.mistral.ai/api-keys',
   deepseek: 'https://platform.deepseek.com/api_keys',
   nvidia: 'https://build.nvidia.com/settings/api-keys',
+  anthropic: 'https://console.anthropic.com/settings/keys',
 };
 const ASSISTANTS = {
   claude: { name: 'Claude Code', help: 'https://code.claude.com/docs/en/quickstart' },
@@ -288,7 +298,7 @@ const chats = new Map();
 // first, out of sight: she'd look frozen for a long while), and the quick, good ones first.
 const NOT_CHAT = /whisper|tts|speech|audio|transcri|guard|embed|moderation|image|imagen|dall|vision-only|search|roblox|evil|uncensored|bidara|midijourney|rtist|compound|orpheus|playai|allam|prompt-guard|safeguard/i;
 const SLOW = /reason|think|r1\b|-r1|o1|o3|o4|qwq|deepseek-r|gpt-oss-120|large|405b|pro\b|opus/i;
-const QUICK = [/^openai-fast$/, /^openai$/, /llama-3\.3-70b/, /llama-3\.1-8b-instant/, /gemini-[\d.]+-flash(?!-lite)/, /gemini.*flash/, /gpt-4o-mini|gpt-4\.1-mini|gpt-4\.1-nano/, /mistral-small|mistral$/, /deepseek-chat|deepseek-v3/, /llama/i];
+const QUICK = [/claude-haiku/, /claude-sonnet/, /^openai-fast$/, /^openai$/, /llama-3\.3-70b/, /llama-3\.1-8b-instant/, /gemini-[\d.]+-flash(?!-lite)/, /gemini.*flash/, /gpt-4o-mini|gpt-4\.1-mini|gpt-4\.1-nano/, /mistral-small|mistral$/, /deepseek-chat|deepseek-v3/, /llama/i];
 // NVIDIA lists 80-odd models, most of them not to chat with (search, safety filters, code, pictures,
 // translating…): only the ones to chat with stay, and the ones that see pictures (to look with).
 // Its quick, good ones for chatting first.
@@ -868,7 +878,7 @@ function markBlind(model) {
   updateConfig({ blindModels: [...new Set([...(cfg.blindModels || []), model])].slice(-40) });
 }
 // the services that have models that see (her look picks one of them): 👁 in her menu
-const SERVICE_SEES = new Set(['gemini', 'openai', 'groq', 'openrouter', 'mistral', 'nvidia', 'ollama']);
+const SERVICE_SEES = new Set(['gemini', 'openai', 'groq', 'openrouter', 'mistral', 'nvidia', 'anthropic', 'ollama']);
 // can this model (of her service) see pictures? for her menu and the app's list: true, false or null (can't tell)
 function modelSees(model, provider = cfg.provider) {
   if (!model) return null;
@@ -1047,7 +1057,7 @@ async function sayAboutSnap({ id, persona, prompt, history = [] }) {
 }
 
 // Another service of yours (a key you gave her) whose models see: one of them looks instead.
-const LOOK_SERVICES = ['gemini', 'openrouter', 'groq', 'openai', 'mistral', 'nvidia'];
+const LOOK_SERVICES = ['gemini', 'openrouter', 'groq', 'openai', 'mistral', 'nvidia', 'anthropic'];
 async function lookElsewhere(persona, before, prompt, image) {
   const conf = await llmConfig();
   const others = LOOK_SERVICES.filter((id) => id !== cfg.provider && conf.apiKeys?.[id] && llm.PROVIDERS[id]?.url);
@@ -1477,6 +1487,7 @@ const quick = new QuickMenu({
   command: (name, payload) => sendCommand(name, payload),
   perform: (name) => window.dev?.capri?.perform(name, window.dev.capri.towardCenter?.() || 1),
   toggleVisible: () => toggleVisible(),
+  pause: (m) => window.dev?.community?.pause(m), // (1.13.0)
   full: (at) => menu.open(menuTemplate, at),
   openApp: () => send('app:open'),
   blur: () => setTimeout(blur, 0),
@@ -1640,6 +1651,7 @@ window.host = {
       return { ok: false, error: friendly(err.message) };
     }
   }),
+  chatLogAdd: (m) => send('chatlog:add', m), // (1.13.0) community.js: what she said about your screen
   lookSay: after((request) => sayAboutSnap(request || {})),
   hearSay: after((request) => hearSound(request || {})), // (1.12.0) a song or a sound, to Gemini
   hearRecord: (seconds) => call('audio:record', { seconds: Math.min(15, Math.max(3, Number(seconds) || 10)) }).catch(() => null),
@@ -1815,6 +1827,12 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.lang === 'string') updateConfig({ lang: p.lang }); // Ajustes › Idioma (Lang.kt)
   if ('float' in p) updateConfig({ float: Boolean(p.float) });
   if ('longMemory' in p) updateConfig({ longMemory: Boolean(p.longMemory) });
+  // (1.13.0) community.js
+  for (const key of ['musicPkg', 'videoPkg']) if (typeof p[key] === 'string' && /^[\w.]{0,200}$/.test(p[key])) updateConfig({ [key]: p[key] }); // the apps you chose for music and video (Actions.kt)
+  if (['auto', 'she', 'he', 'they', 'none'].includes(p.userPronouns)) updateConfig({ userPronouns: p.userPronouns });
+  if (['default', 'tender', 'tsundere', 'calm', 'playful'].includes(p.personality)) updateConfig({ personality: p.personality });
+  for (const key of ['petDouble', 'awayJealous', 'lore']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
+  if (typeof p.pauseMinutes === 'number') window.dev?.community?.pause(Math.min(240, Math.max(1, Math.round(p.pauseMinutes))));
   // her battery alerts and breaks (the app's Settings)
   for (const key of ['batteryAlerts', 'breaks']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
   // (1.10.0) she dresses herself, and how often
@@ -1954,6 +1972,7 @@ ready.then(() => {
     shaking({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.12.0) you shake the phone: she reacts
     window.dev.chatVoice = chatVoice({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.11.7) her chat answers out loud
     window.dev.reading = reading(window.dev); // (1.12.0) the book you're reading: recaps without spoilers
+    window.dev.community = community({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), setVisible: (v) => toggleVisible(v) }); // (1.13.0)
     chatAsks({ lang: () => resolveLang(cfg.lang) }); // games, history, a message by WhatsApp: done, not asked to her AI
     laser({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // an app uninstalled: her beam
     window.dev.autoDress = autoDress({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she dresses herself

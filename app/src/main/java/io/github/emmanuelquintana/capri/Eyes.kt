@@ -88,8 +88,17 @@ class Eyes(private val service: CapriService) {
             granted = data
             latch.countDown()
         }
-        service.startActivity(Intent(service, LookActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        if (!latch.await(90, TimeUnit.SECONDS) || code != Activity.RESULT_OK || granted == null) {
+        // (1.13.0, community: "no puedo tocar Aceptar en el permiso de captura") Android ignores the touches on its
+        // permission dialog while another app's window is over it, even an invisible one: hers goes away (her window
+        // and her touch pads) while the dialog is up, and comes back when you've answered
+        service.overlay?.shy(true, "capture")
+        val answered = try {
+            service.startActivity(Intent(service, LookActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            latch.await(90, TimeUnit.SECONDS)
+        } finally {
+            service.overlay?.shy(false, "capture")
+        }
+        if (!answered || code != Activity.RESULT_OK || granted == null) {
             pending = null
             return false
         }

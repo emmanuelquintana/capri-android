@@ -846,4 +846,32 @@
     <string name="music_stop">Ferma</string>
     <string name="settings_search">Cerca nelle impostazioni</string>
     <string name="settings_no_results">Nessuna impostazione corrispondente.</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">Come ti tratta</string>
+    <string name="p_treat_how">I tuoi pronomi, la sua personalità e qualche dettaglio</string>
+    <string name="pron_title">I tuoi pronomi</string>
+    <string name="pron_how">Come si rivolge a te. «Non supporre» evita di indovinare dal tuo nome o dalla voce.</string>
+    <string name="pron_auto">Non supporre</string>
+    <string name="pron_she">Lei</string>
+    <string name="pron_he">Lui</string>
+    <string name="pron_they">Loro / neutro</string>
+    <string name="pron_none">Solo il mio nome</string>
+    <string name="pers_title">La sua personalità</string>
+    <string name="pers_how">Come si comporta con te. Si aggiunge a come è già.</string>
+    <string name="pers_default">Normale</string>
+    <string name="pers_tender">Dolce</string>
+    <string name="pers_tsundere">Tsundere</string>
+    <string name="pers_calm">Calma e timida</string>
+    <string name="pers_playful">Energica</string>
+    <string name="pet_title">Doppio tocco per coccolarla</string>
+    <string name="pet_how">Toccala due volte veloce e si appoggia alla tua mano.</string>
+    <string name="away_title">Le manchi</string>
+    <string name="away_how">Se passi giorni senza parlarle, quando torni è un po\' gelosa.</string>
+    <string name="lore_title">Lore di Edgerunners</string>
+    <string name="lore_how">Conosce la serie e i personaggi, e ne parla solo se lo fai tu.</string>
+    <string name="settings_pref_apps">App per musica e video</string>
+    <string name="settings_pref_apps_how">Scegli l\'app che apre le tue canzoni e i tuoi video, al posto di quella predefinita del telefono.</string>
+    <string name="settings_pref_music">App musica</string>
+    <string name="settings_pref_video">App video</string>
+    <string name="settings_pref_default">Predefinita del sistema</string>
 </resources>

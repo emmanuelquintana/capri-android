@@ -842,4 +842,32 @@
     <string name="music_stop">Dừng</string>
     <string name="settings_search">Tìm cài đặt</string>
     <string name="settings_no_results">Không tìm thấy cài đặt phù hợp.</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">Cách cô ấy đối xử với bạn</string>
+    <string name="p_treat_how">Đại từ của bạn, tính cách của cô ấy và vài chi tiết nhỏ</string>
+    <string name="pron_title">Đại từ của bạn</string>
+    <string name="pron_how">Cách cô ấy gọi bạn. «Không đoán» tránh đoán theo tên hay giọng của bạn.</string>
+    <string name="pron_auto">Không đoán</string>
+    <string name="pron_she">Cô ấy</string>
+    <string name="pron_he">Anh ấy</string>
+    <string name="pron_they">Họ / trung tính</string>
+    <string name="pron_none">Chỉ tên</string>
+    <string name="pers_title">Tính cách của cô ấy</string>
+    <string name="pers_how">Cách cô ấy cư xử với bạn. Cộng thêm vào con người vốn có của cô ấy.</string>
+    <string name="pers_default">Mặc định</string>
+    <string name="pers_tender">Dịu dàng</string>
+    <string name="pers_tsundere">Tsundere</string>
+    <string name="pers_calm">Điềm tĩnh và nhút nhát</string>
+    <string name="pers_playful">Năng động</string>
+    <string name="pet_title">Chạm hai lần để vuốt ve</string>
+    <string name="pet_how">Chạm hai lần nhanh và cô ấy sẽ dựa vào tay bạn.</string>
+    <string name="away_title">Nhớ bạn</string>
+    <string name="away_how">Nếu bạn nhiều ngày không nói chuyện, cô ấy sẽ hơi ghen khi bạn quay lại.</string>
+    <string name="lore_title">Lore Edgerunners</string>
+    <string name="lore_how">Cô ấy biết bộ phim và các nhân vật, chỉ nhắc đến khi bạn nhắc trước.</string>
+    <string name="settings_pref_apps">Ứng dụng nhạc và video</string>
+    <string name="settings_pref_apps_how">Chọn ứng dụng mở nhạc và video của bạn thay cho mặc định của điện thoại.</string>
+    <string name="settings_pref_music">Ứng dụng nhạc</string>
+    <string name="settings_pref_video">Ứng dụng video</string>
+    <string name="settings_pref_default">Mặc định của hệ thống</string>
 </resources>

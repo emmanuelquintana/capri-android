@@ -857,4 +857,32 @@
     <string name="music_stop">Arrêter</string>
     <string name="settings_search">Rechercher dans les réglages</string>
     <string name="settings_no_results">Aucun réglage correspondant.</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">Comment elle te traite</string>
+    <string name="p_treat_how">Tes pronoms, sa personnalité et quelques petits détails</string>
+    <string name="pron_title">Tes pronoms</string>
+    <string name="pron_how">Comment elle parle de toi. « Ne pas supposer » évite de deviner d\'après ton prénom ou ta voix.</string>
+    <string name="pron_auto">Ne pas supposer</string>
+    <string name="pron_she">Elle</string>
+    <string name="pron_he">Il</string>
+    <string name="pron_they">Iel</string>
+    <string name="pron_none">Prénom seulement</string>
+    <string name="pers_title">Sa personnalité</string>
+    <string name="pers_how">Comment elle se comporte avec toi. S\'ajoute à ce qu\'elle est déjà.</string>
+    <string name="pers_default">Normale</string>
+    <string name="pers_tender">Tendre</string>
+    <string name="pers_tsundere">Tsundere</string>
+    <string name="pers_calm">Calme et timide</string>
+    <string name="pers_playful">Enjouée</string>
+    <string name="pet_title">Double toucher pour la caresser</string>
+    <string name="pet_how">Touche-la deux fois vite et elle se blottit dans ta main.</string>
+    <string name="away_title">Tu lui manques</string>
+    <string name="away_how">Si tu passes des jours sans lui parler, elle est un peu jalouse à ton retour.</string>
+    <string name="lore_title">Lore d\'Edgerunners</string>
+    <string name="lore_how">Elle connaît la série et ses personnages, et n\'en parle que si tu le fais.</string>
+    <string name="settings_pref_apps">Applis de musique et de vidéo</string>
+    <string name="settings_pref_apps_how">Choisis l\'appli qui ouvre tes chansons et tes vidéos, au lieu de celle par défaut du téléphone.</string>
+    <string name="settings_pref_music">Appli de musique</string>
+    <string name="settings_pref_video">Appli de vidéo</string>
+    <string name="settings_pref_default">Par défaut du système</string>
 </resources>

@@ -21,11 +21,12 @@ object CapriSettings {
         Provider("openrouter", "OpenRouter", "https://openrouter.ai/api/v1", "https://openrouter.ai/keys"),
         Provider("openai", "OpenAI", "https://api.openai.com/v1", "https://platform.openai.com/api-keys"),
         Provider("mistral", "Mistral", "https://api.mistral.ai/v1", "https://console.mistral.ai/api-keys"),
+        Provider("anthropic", "Claude (Anthropic)", "https://api.anthropic.com/v1", "https://console.anthropic.com/settings/keys"),
         Provider("deepseek", "DeepSeek", "https://api.deepseek.com/v1", "https://platform.deepseek.com/api_keys"),
     )
 
     /** The services with models that see pictures (her look at your screen picks one of those). */
-    val SEES = setOf("gemini", "openai", "groq", "openrouter", "mistral", "nvidia")
+    val SEES = setOf("gemini", "openai", "groq", "openrouter", "mistral", "nvidia", "anthropic")
 
     fun name(context: Context): String = Store(context).configString("userName") ?: ""
     fun provider(context: Context): String = Store(context).configString("provider") ?: "pollinations"
@@ -81,6 +82,7 @@ object CapriSettings {
         c.readTimeout = 12000
         c.setRequestProperty("User-Agent", "Capri-Android")
         c.setRequestProperty("Authorization", "Bearer $key")
+        if (p.id == "anthropic") { c.setRequestProperty("x-api-key", key); c.setRequestProperty("anthropic-version", "2023-06-01") }
         val text = try { if (c.responseCode !in 200..299) return null; c.inputStream.bufferedReader().readText() } finally { c.disconnect() }
         val o = JSONObject(text)
         val arr = o.optJSONArray("data") ?: o.optJSONArray("models") ?: return null
@@ -255,7 +257,11 @@ object CapriSettings {
         c.connectTimeout = 8000
         c.readTimeout = 10000
         c.setRequestProperty("User-Agent", "Capri-Android")
-        if (key != null) c.setRequestProperty("Authorization", "Bearer $key")
+        if (key != null) {
+            c.setRequestProperty("Authorization", "Bearer $key")
+            // (1.13.0) Claude's API (Anthropic) asks for its own key header and version
+            if (url.startsWith("https://api.anthropic.com/")) { c.setRequestProperty("x-api-key", key); c.setRequestProperty("anthropic-version", "2023-06-01") }
+        }
         return try { c.responseCode } finally { c.disconnect() }
     }
 

@@ -63,7 +63,22 @@ class Actions(private val context: Context, private val store: Store) {
         if (uri.scheme.isNullOrEmpty() || uri.scheme == "javascript" || uri.scheme == "file" || uri.scheme == "content") {
             throw IllegalArgumentException("not a link")
         }
+        // (1.13.0, community: "elegir la app de música y de vídeo, no la predeterminada") the app you chose, if it takes it
+        preferred(uri)?.let { pkg ->
+            if (runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri).setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return
+        }
         context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    /** The video app (links to YouTube) or the music app (Spotify, YouTube Music, Deezer, TIDAL) you picked in Ajustes, if any. */
+    private fun preferred(uri: Uri): String? {
+        val host = (uri.host ?: "").lowercase()
+        val key = when {
+            host == "music.youtube.com" || host.endsWith("spotify.com") || uri.scheme == "spotify" || host.endsWith("deezer.com") || host.endsWith("tidal.com") -> "musicPkg"
+            host.endsWith("youtube.com") || host == "youtu.be" -> "videoPkg"
+            else -> return null
+        }
+        return store.configString(key)?.takeIf { installed(it) }
     }
 
     /**
@@ -75,7 +90,7 @@ class Actions(private val context: Context, private val store: Store) {
         val q = query.trim().take(200)
         if (q.isEmpty()) return false
         val intent = Intent(android.provider.MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH)
-            .setPackage(SPOTIFY)
+            .setPackage(store.configString("musicPkg")?.takeIf { installed(it) } ?: SPOTIFY)
             .putExtra(android.app.SearchManager.QUERY, q)
             .putExtra(android.provider.MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/*")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

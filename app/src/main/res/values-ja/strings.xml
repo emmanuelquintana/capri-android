@@ -842,4 +842,32 @@
     <string name="music_stop">停止</string>
     <string name="settings_search">設定を検索</string>
     <string name="settings_no_results">一致する設定がありません。</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">彼女の接し方</string>
+    <string name="p_treat_how">あなたの代名詞、彼女の性格、ちょっとした設定</string>
+    <string name="pron_title">あなたの代名詞</string>
+    <string name="pron_how">彼女があなたをどう呼ぶか。「決めつけない」は名前や声から推測しません。</string>
+    <string name="pron_auto">決めつけない</string>
+    <string name="pron_she">彼女 / she</string>
+    <string name="pron_he">彼 / he</string>
+    <string name="pron_they">ノンバイナリー / they</string>
+    <string name="pron_none">名前だけ</string>
+    <string name="pers_title">彼女の性格</string>
+    <string name="pers_how">あなたへの接し方。もともとの性格に上乗せされます。</string>
+    <string name="pers_default">ふつう</string>
+    <string name="pers_tender">やさしい</string>
+    <string name="pers_tsundere">ツンデレ</string>
+    <string name="pers_calm">おだやかで内気</string>
+    <string name="pers_playful">元気いっぱい</string>
+    <string name="pet_title">ダブルタップでなでる</string>
+    <string name="pet_how">すばやく2回タップすると、手に身をあずけます。</string>
+    <string name="away_title">さみしがり</string>
+    <string name="away_how">何日も話しかけないと、戻ったときに少しやきもちを焼きます。</string>
+    <string name="lore_title">エッジランナーズの設定</string>
+    <string name="lore_how">作品とキャラを知っていて、あなたが話したときだけ触れます。</string>
+    <string name="settings_pref_apps">音楽と動画のアプリ</string>
+    <string name="settings_pref_apps_how">曲や動画を開くアプリを、端末の標準ではなくここで選べます。</string>
+    <string name="settings_pref_music">音楽アプリ</string>
+    <string name="settings_pref_video">動画アプリ</string>
+    <string name="settings_pref_default">システムの標準</string>
 </resources>

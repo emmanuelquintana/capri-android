@@ -857,4 +857,32 @@
     <string name="music_stop">Detener</string>
     <string name="settings_search">Buscar en ajustes</string>
     <string name="settings_no_results">No hay ajustes que coincidan.</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">Cómo te trata</string>
+    <string name="p_treat_how">Tus pronombres, su personalidad y algunos detalles</string>
+    <string name="pron_title">Tus pronombres</string>
+    <string name="pron_how">Cómo se refiere a ti. «No suponer» evita adivinar por tu nombre o tu voz.</string>
+    <string name="pron_auto">No suponer</string>
+    <string name="pron_she">Ella</string>
+    <string name="pron_he">Él</string>
+    <string name="pron_they">Elle</string>
+    <string name="pron_none">Solo mi nombre</string>
+    <string name="pers_title">Su personalidad</string>
+    <string name="pers_how">Cómo se porta contigo. Se suma a como ya es.</string>
+    <string name="pers_default">Normal</string>
+    <string name="pers_tender">Cariñosa</string>
+    <string name="pers_tsundere">Sarcástica</string>
+    <string name="pers_calm">Tímida y tranquila</string>
+    <string name="pers_playful">Enérgica</string>
+    <string name="pet_title">Doble toque para acariciarla</string>
+    <string name="pet_how">Tócala dos veces rápido y se recarga en tu mano.</string>
+    <string name="away_title">Te extraña</string>
+    <string name="away_how">Si pasas días sin hablarle, se pone un poco celosa cuando vuelves.</string>
+    <string name="lore_title">Lore de Edgerunners</string>
+    <string name="lore_how">Conoce la serie y sus personajes, y solo los menciona si tú lo haces.</string>
+    <string name="settings_pref_apps">Apps de música y de vídeo</string>
+    <string name="settings_pref_apps_how">Elige la app que abre tus canciones y tus vídeos, en lugar de la predeterminada del teléfono.</string>
+    <string name="settings_pref_music">App de música</string>
+    <string name="settings_pref_video">App de vídeo</string>
+    <string name="settings_pref_default">Predeterminada del sistema</string>
 </resources>

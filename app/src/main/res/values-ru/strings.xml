@@ -864,4 +864,32 @@
     <string name="music_stop">Стоп</string>
     <string name="settings_search">Поиск в настройках</string>
     <string name="settings_no_results">Настройки не найдены.</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">Как она к тебе относится</string>
+    <string name="p_treat_how">Твои местоимения, её характер и мелочи</string>
+    <string name="pron_title">Твои местоимения</string>
+    <string name="pron_how">Как она говорит о тебе. «Не предполагать» — не гадать по имени или голосу.</string>
+    <string name="pron_auto">Не предполагать</string>
+    <string name="pron_she">Она</string>
+    <string name="pron_he">Он</string>
+    <string name="pron_they">Они / нейтрально</string>
+    <string name="pron_none">Только имя</string>
+    <string name="pers_title">Её характер</string>
+    <string name="pers_how">Как она ведёт себя с тобой. Добавляется к тому, какая она уже есть.</string>
+    <string name="pers_default">Обычный</string>
+    <string name="pers_tender">Нежная</string>
+    <string name="pers_tsundere">Цундере</string>
+    <string name="pers_calm">Спокойная и застенчивая</string>
+    <string name="pers_playful">Энергичная</string>
+    <string name="pet_title">Двойное касание — погладить</string>
+    <string name="pet_how">Коснись её дважды быстро, и она прильнёт к твоей руке.</string>
+    <string name="away_title">Скучает по тебе</string>
+    <string name="away_how">Если ты не говоришь с ней несколько дней, при возвращении она слегка ревнует.</string>
+    <string name="lore_title">Лор «Бегущих по краю»</string>
+    <string name="lore_how">Она знает сериал и героев, но упоминает их, только если ты начнёшь.</string>
+    <string name="settings_pref_apps">Приложения для музыки и видео</string>
+    <string name="settings_pref_apps_how">Выбери приложение для песен и видео вместо стандартного на телефоне.</string>
+    <string name="settings_pref_music">Музыкальное приложение</string>
+    <string name="settings_pref_video">Видеоприложение</string>
+    <string name="settings_pref_default">Системное по умолчанию</string>
 </resources>
