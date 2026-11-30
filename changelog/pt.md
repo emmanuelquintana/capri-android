@@ -20,6 +20,9 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - «Reportar uma falha» não diz mais «não é possível agora» quando o contador falha.
 - O app fecha menos sozinho: se o Android recusa a inicialização, ele tenta de outro jeito e deixa o motivo no registro.
 
+- **✨ Novidades**
+- Defina o intervalo para olhar a tela e a live; a IA grátis usa no mínimo 45 segundos.
+
 ## 1.12.4
 
 - **🛠️ Erros corrigidos**

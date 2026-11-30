@@ -20,6 +20,9 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - „Fehler melden“ sagt nicht mehr „gerade nicht möglich“, wenn der Zähler ausfällt.
 - Die App schließt sich seltener von selbst: Lehnt Android den Start ab, versucht sie es anders und schreibt den Grund ins Protokoll.
 
+- **✨ Neu**
+- Lege die Abstände für Bildschirm und Stream fest; die kostenlose KI nutzt mindestens 45 Sekunden.
+
 ## 1.12.4
 
 - **🛠️ Behobene Fehler**

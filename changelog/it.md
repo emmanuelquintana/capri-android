@@ -20,6 +20,9 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - «Segnala un errore» non dice più «non è possibile ora» quando il contatore fallisce.
 - L'app si chiude meno da sola: se Android rifiuta l'avvio, riprova in un altro modo e lascia il motivo nel registro.
 
+- **✨ Novità**
+- Imposta gli intervalli di controllo di schermo e stream; l’IA gratuita usa almeno 45 secondi.
+
 ## 1.12.4
 
 - **🛠️ Bug corretti**

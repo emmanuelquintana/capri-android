@@ -20,6 +20,9 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - « Signaler un bug » ne dit plus « pas possible maintenant » quand le compteur échoue.
 - L'appli se ferme moins toute seule : si Android refuse son démarrage, elle essaie autrement et laisse la raison dans le journal.
 
+- **✨ Nouveautés**
+- Choisis la fréquence de lecture de l’écran et du stream ; l’IA gratuite respecte un minimum de 45 secondes.
+
 ## 1.12.4
 
 - **🛠️ Bugs corrigés**

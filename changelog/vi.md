@@ -20,6 +20,9 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - «Báo lỗi» không còn nói «hiện không thể» khi bộ đếm lỗi.
 - Ứng dụng ít tự đóng hơn: nếu Android từ chối khởi động, nó thử cách khác và ghi lý do vào nhật ký.
 
+- **✨ Có gì mới**
+- Chọn khoảng xem màn hình và livestream; AI miễn phí có khoảng tối thiểu 45 giây.
+
 ## 1.12.4
 
 - **🛠️ Lỗi đã sửa**
