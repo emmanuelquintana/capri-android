@@ -120,7 +120,7 @@ export class Look {
   }
 
   async now({ manual = false } = {}) {
-    if (this.looking || (!manual && this.provider === 'pollinations' && Date.now() - this.lastAt < 45000)) return;
+    if (this.looking || (!manual && (this.streaming || (this.provider === 'pollinations' && Date.now() - this.lastAt < 45000)))) return;
     this.looking = true;
     const t = this.t;
     try {

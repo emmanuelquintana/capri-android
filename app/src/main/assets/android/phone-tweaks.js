@@ -195,10 +195,14 @@ export function tweak({ cfg, onConfig }) {
     look.active = () => 0; // a phone's screen is on: you're there
     // (free keys run out after a few dozen looks a day: when they all have, she waits till they're back)
     look.tick = function tick() {
-      if (!this.auto || !this.asked || this.looking || cfg().streaming || !this.free()) return;
+      if (!this.auto || !this.asked || this.looking || cfg().streaming || Date.now() < this.nextAt || !this.free()) return;
       if (window.host.lookResting?.() > Date.now()) return;
       const since = Date.now() - this.lastAt;
-      if (since >= lookInterval(cfg().lookIntervalSec, cfg().provider)) this.now();
+      const interval = lookInterval(cfg().lookIntervalSec, cfg().provider);
+      if (since >= interval) {
+        this.nextAt = Date.now() + interval;
+        this.now();
+      }
     };
     clearInterval(look.tickTimer);
     clearInterval(look.liveTimer);
