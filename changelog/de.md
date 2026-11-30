@@ -20,6 +20,9 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - „Fehler melden“ sagt nicht mehr „gerade nicht möglich“, wenn der Zähler ausfällt.
 - Die App schließt sich seltener von selbst: Lehnt Android den Start ab, versucht sie es anders und schreibt den Grund ins Protokoll.
 
+- **🛠️ Fehler behoben**
+- Die lokale Stimme verwirft ungültige Samples und stark übersteuertes Audio vor der Wiedergabe.
+
 ## 1.12.4
 
 - **🛠️ Behobene Fehler**

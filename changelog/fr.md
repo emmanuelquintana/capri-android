@@ -20,6 +20,9 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - « Signaler un bug » ne dit plus « pas possible maintenant » quand le compteur échoue.
 - L'appli se ferme moins toute seule : si Android refuse son démarrage, elle essaie autrement et laisse la raison dans le journal.
 
+- **🛠️ Corrections**
+- La voix locale rejette les échantillons invalides et les sons fortement saturés avant lecture.
+
 ## 1.12.4
 
 - **🛠️ Bugs corrigés**

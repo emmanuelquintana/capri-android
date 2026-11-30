@@ -21,6 +21,9 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - «Reportar un fallo» ya no dice «no es posible ahora» cuando el contador falla.
 - La app se cierra menos sola: si Android rechaza su arranque, lo intenta de otra forma y deja el motivo en el registro.
 
+- **🛠️ Errores corregidos**
+- La voz local descarta muestras inválidas y audio gravemente saturado antes de reproducirlo.
+
 ## 1.12.4
 
 - **🛠️ Errores corregidos**

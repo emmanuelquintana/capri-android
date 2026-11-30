@@ -20,6 +20,9 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - «Reportar uma falha» não diz mais «não é possível agora» quando o contador falha.
 - O app fecha menos sozinho: se o Android recusa a inicialização, ele tenta de outro jeito e deixa o motivo no registro.
 
+- **🛠️ Correções**
+- A voz local descarta amostras inválidas e áudio muito saturado antes da reprodução.
+
 ## 1.12.4
 
 - **🛠️ Erros corrigidos**
