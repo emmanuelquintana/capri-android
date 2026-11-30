@@ -331,7 +331,9 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       const row = create('li', '', 'music-tile');
       const label = [item.title, item.artist].filter(Boolean).join(' · ');
       const play = button(`▶ ${label}`, () => run(async () => {
-        await call(source === 'local' ? 'play' : 'spotify-play', { id: item.id });
+        const ids = selectedList === 'favorites' ? collections.favorites : selected?.tracks;
+        const queue = ids ? ids.filter((id) => items.some((track) => track.id === id)) : items.map((track) => track.id);
+        await call(source === 'local' ? 'play' : 'spotify-play', { id: item.id, ...(source === 'local' ? { queue } : {}) });
         await refreshState(true);
       }), 'music-track');
       row.append(play);
