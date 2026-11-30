@@ -8,6 +8,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Negozio di skin della community:** nel suo Guardaroba un nuovo pulsante apre le skin fatte dalla community. Ognuna dice chi l’ha disegnata e se è fatta con l’IA o a mano, e puoi darle il tuo cuore. Ordinale per più votate o più recenti. Si vede solo un’anteprima leggera: la skin completa si scarica quando la aggiungi, e poi resta tra i suoi outfit da mettere quando vuoi.
 - Verifica più rigorosa di aggiornamenti e modelli vocali. Associa di nuovo gli hook di Termux una volta. Le statistiche sono facoltative e Ollama su un altro dispositivo usa HTTPS.
 - **Musica, riconoscimento e impostazioni.** Aggiungi file locali o collega Spotify Connect. Cerca su TIDAL e Deezer. Capri aspetta meglio le pause e puoi cercare nelle impostazioni.
+- **La musica ora è una scheda** dell'app, come Chat o Giochi, nello stile di Capri: piastre con l'angolo tagliato, pulsanti gialli, il brano in riproduzione in una cornice ciano e in verde nella lista. Creare o eliminare una playlist non apre più una finestra di sistema.
 - **Come ti tratta:** in Tu › Come ti tratta scegli i tuoi pronomi (lei, lui, loro, solo il nome o non supporre) e la sua personalità: dolce, sarcastica, timida o energica. Conosce anche un po' di Cyberpunk: Edgerunners, ma ne parla solo se lo fai tu.
 - **Claude (Anthropic)** è ora un'IA che puoi collegare con la tua chiave.
 - **Doppio tocco per coccolarla** e **Pausa** nel menu rapido: se ne va 5, 15, 30 min o 1 h e torna da sola.
