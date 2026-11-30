@@ -241,34 +241,26 @@ object FishVoice {
                             lastError = why
                             Diag.add("W", "voice $ID: $why (HTTP $code: ${said(h)})")
                             rest(why)
-                            if (!started) return@execute emit("VOICE_UNAVAILABLE", JSONObject().put("why", why))
+                            if (!started) { stopTrack(); return@execute emit("VOICE_UNAVAILABLE", JSONObject().put("why", why)) }
                             break
                         }
                         h.inputStream.use { input ->
-                            val buf = ByteArray(4096)
-                            var odd: Int = -1 // (a sample split between two reads)
-                            while (live()) {
-                                val r = input.read(buf)
-                                if (r < 0) break
-                                if (r == 0) continue
-                                var bytes = buf.copyOf(r)
-                                if (odd >= 0) { bytes = byteArrayOf(odd.toByte()) + bytes; odd = -1 }
-                                if (bytes.size % 2 == 1) { odd = bytes.last().toInt() and 0xff; bytes = bytes.copyOf(bytes.size - 1) }
-                                if (bytes.isEmpty()) continue
-                                if (!started) {
-                                    started = true
-                                    emit("VOICE_READY", JSONObject().put("pct", 0))
-                                    t.play()
-                                    watch(t, ticket, emit)
-                                }
-                                var off = 0
-                                while (off < bytes.size && live()) {
-                                    val w = t.write(bytes, off, bytes.size - off, AudioTrack.WRITE_BLOCKING)
-                                    if (w <= 0) break
-                                    off += w
-                                }
-                                frames += bytes.size / 2
+                            // Fish returns raw 24 kHz PCM16. Buffer one sentence so malformed or
+                            // clipped audio can be rejected before it is heard, including odd tails.
+                            val bytes = VoiceAudioGuard.readPcm16(input, RATE * 2 * 60, live) ?: return@use
+                            if (!started) {
+                                started = true
+                                emit("VOICE_READY", JSONObject().put("pct", 0))
+                                t.play()
+                                watch(t, ticket, emit)
                             }
+                            var off = 0
+                            while (off < bytes.size && live()) {
+                                val w = t.write(bytes, off, bytes.size - off, AudioTrack.WRITE_BLOCKING)
+                                check(w > 0 && w % 2 == 0) { "fish:write" }
+                                off += w
+                            }
+                            frames += off / 2
                         }
                     } finally {
                         h.disconnect()
@@ -280,7 +272,7 @@ object FishVoice {
                     }
                 }
                 if (!live()) return@execute
-                if (!started) return@execute emit("VOICE_UNAVAILABLE", JSONObject().put("why", "fish:noaudio"))
+                if (!started) { stopTrack(); return@execute emit("VOICE_UNAVAILABLE", JSONObject().put("why", "fish:noaudio")) }
                 // the end: a little silence, so the last word isn't clipped
                 val pad = ShortArray(RATE * 3 / 10)
                 t.write(pad, 0, pad.size, AudioTrack.WRITE_BLOCKING)
@@ -289,10 +281,11 @@ object FishVoice {
                 done(t, ticket, frames, emit)
             } catch (e: Throwable) {
                 if (!live()) return@execute
-                lastError = "fish:net (${e.message ?: e.javaClass.simpleName})"
+                val why = if (e is IllegalArgumentException) "fish:audio" else "fish:net"
+                lastError = "$why (${e.message ?: e.javaClass.simpleName})"
                 Diag.add("W", "voice $ID: $lastError")
-                rest("fish:net")
-                if (!started) emit("VOICE_UNAVAILABLE", JSONObject().put("why", "fish:net"))
+                rest(why)
+                if (!started) { stopTrack(); emit("VOICE_UNAVAILABLE", JSONObject().put("why", why)) }
                 else { stopTrack(); emit("VOICE_ERROR", JSONObject().put("error", lastError)) }
             }
         }
