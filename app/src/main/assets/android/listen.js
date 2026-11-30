@@ -5,6 +5,7 @@
 // her AI. She shows her answer in her panel and says it out loud.
 
 import { extraAsk } from './asks.js';
+import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
 // (1.12.0) answering a chat from its notification, without opening the app
 const REPLY_ASK = /^(?:resp[oó]nde(?:le)?|contesta(?:le)?|reply|answer|r[ée]ponds|responda|responde|ответь|trả lời|返信して|antworte|rispondi)\s+(?:a |à |to |para |an |ae? )?(.{1,40}?)\s*(?:que |that |qu['’]|:|,)\s*(.+)$/iu;
@@ -488,6 +489,10 @@ async function handle(text, { toggleVisible, visible }) {
   if (move) return moveFor(move, { capri, answer, t });
 
   // the phone's own things, said plainly
+  if (PICK_ASK.test(text)) {
+    const track = await window.host.musicPick?.(dev.bond).catch(() => null);
+    return answer(track ? `${t.play} ${track.title}.` : t.cant, track ? 'laugh' : 'aside');
+  }
   if (PLAY_SOMETHING.test(text)) {
     const ok = await window.host.media('play').catch(() => false);
     return answer(ok ? t.play : t.cant, ok ? 'laugh' : 'aside');

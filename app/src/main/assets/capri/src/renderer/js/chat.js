@@ -6,6 +6,7 @@
 // right away; anything only the model asked for, a website, and closing an app behind a button.
 
 import { pick, fmt } from './util.js';
+import { PICK_ASK } from './music-choice.js';
 import { ASSISTANT_NAMES } from './lines.js';
 import { parseReminder, parseWhen, clock } from './reminders.js';
 
@@ -511,6 +512,7 @@ export class Chat {
       const then = THEN_FOLDER.test(text) ? 'folder' : THEN_OPEN.test(text) ? 'open' : null;
       if (query || exts.length) return { kind: 'files', query, exts, then };
     }
+    if (PICK_ASK.test(text.trim())) return { kind: 'music-pick' };
     const service = MUSIC_SERVICE.exec(text.trim());
     if (service) return { kind: 'music-search', song: songOf(service[1]), service: service[2].toLowerCase() };
     const library = LIBRARY_SEARCH.exec(text.trim());
@@ -721,6 +723,10 @@ export class Chat {
     if (asked.kind === 'media') {
       this.capri.pulse();
       return (await this.host.media(asked.action)) ? { line: t.media[asked.action], face: 'smug' } : null;
+    }
+    if (asked.kind === 'music-pick') {
+      const track = await this.host.musicPick?.(this.bond).catch(() => null);
+      return track ? { line: fmt(t.music, { song: track.title }), face: 'laugh' } : null;
     }
     if (asked.kind === 'music') {
       this.zap();

@@ -153,6 +153,14 @@ class HostBridge(private val service: CapriService) {
                 }
             } else actions.playSong(query)
         }
+        "music:choice" -> obj(args).let { request ->
+            when (request.optString("op")) {
+                "data" -> JSONObject().put("items", MusicLibrary.call(service, "list", JSONObject()))
+                    .put("collections", MusicLibrary.call(service, "collections-load", JSONObject()))
+                "play" -> MusicLibrary.call(service, "play", request.optJSONObject("data") ?: JSONObject())
+                else -> error("music choice")
+            }
+        }
         "music:request" -> obj(args).let { MusicLibrary.perform(service, it.optString("query"), it.optBoolean("play")) }
         "music:external" -> obj(args).let { MusicLibrary.call(service, "open", it); true }
         "app:open" -> actions.openApp()

@@ -130,6 +130,7 @@ androidComponents {
 // (1.12.0) her passive ears (WakeWord.kt): Vosk, a small offline speech model that listens for her name all the
 // time without the recognizer's beeps. Its models are downloaded by the app (one per language), not bundled.
 dependencies {
+    testImplementation("junit:junit:4.13.2")
     implementation("com.alphacephei:vosk-android:0.3.75@aar")
     implementation("net.java.dev.jna:jna:5.18.1@aar")
     // (1.12.0) "Entrar con Google" for her account (Account.kt): Android's account picker

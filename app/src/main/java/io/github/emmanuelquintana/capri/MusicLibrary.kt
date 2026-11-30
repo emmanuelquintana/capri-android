@@ -130,7 +130,12 @@ object MusicLibrary {
         "play" -> {
             require(tracks(c).any { it.id == args.optString("id") })
             setSource(c, "local")
-            check(MusicService.send(c, "play", args.optString("id")))
+            val available = tracks(c).map { it.id }.toSet()
+            val requested = args.optJSONArray("queue")
+            val queue = requested?.let { a -> (0 until minOf(a.length(), LIMIT)).mapNotNull { i ->
+                a.optString(i).takeIf { it in available }
+            }.distinct() }?.takeIf { args.optString("id") in it }
+            check(MusicService.send(c, "play", args.optString("id"), queue = queue))
         }
         "control" -> check(MusicService.send(c, args.optString("action"), ms = args.optLong("ms")))
         "remove" -> remove(c, args.optString("id"))
