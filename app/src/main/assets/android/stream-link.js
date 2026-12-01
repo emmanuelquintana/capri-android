@@ -43,3 +43,45 @@ export function youtubeChat({ fetchJson, key }) {
     },
   };
 }
+
+// Twitch chat (1.13.0, Emma: "usa principalmente Twitch"): no key needed. The channel name is read from the link and the
+// last messages come from the public recent-messages service (robotty), which listens to the channel's IRC chat.
+export function twitchChannel(value) {
+  try {
+    const u = new URL(String(value || '').trim());
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+    const host = u.hostname.toLowerCase();
+    if (!['twitch.tv', 'www.twitch.tv', 'm.twitch.tv'].includes(host)) return null;
+    const name = u.pathname.split('/').filter(Boolean)[0] || '';
+    return /^[A-Za-z0-9_]{3,25}$/.test(name) ? name.toLowerCase() : null;
+  } catch { return null; }
+}
+
+const unescapeTag = (v) => String(v || '').replace(/\\s/g, ' ').replace(/\\:/g, ';').replace(/\\\\/g, '\\');
+
+export function twitchChat({ fetchJson }) {
+  const seen = new Set();
+  let primed = false;
+  return {
+    async read(channel) {
+      if (!/^[a-z0-9_]{3,25}$/.test(channel)) throw new Error('link');
+      const data = await fetchJson(`https://recent-messages.robotty.de/api/v2/recent-messages/${encodeURIComponent(channel)}?limit=40&hide_moderation_messages=true`, { accept: 'application/json' });
+      const lines = Array.isArray(data?.messages) ? data.messages : [];
+      const items = [];
+      for (const raw of lines.slice(-40)) {
+        const line = String(raw).slice(0, 1200);
+        const m = /^@(\S+) :([^!\s]+)![^ ]* PRIVMSG #\S+ :(.*)$/.exec(line);
+        if (!m) continue;
+        const tags = Object.fromEntries(m[1].split(';').map((kv) => { const i = kv.indexOf('='); return [kv.slice(0, i), kv.slice(i + 1)]; }));
+        const id = tags.id || `${tags['tmi-sent-ts']}:${m[2]}`;
+        if (seen.has(id)) continue;
+        seen.add(id);
+        items.push({ user: unescapeTag(tags['display-name'] || m[2]).slice(0, 40), text: String(m[3]).replace(/^\u0001ACTION /, '').replace(/\u0001$/, '').slice(0, 180) });
+      }
+      if (seen.size > 400) [...seen].slice(0, 200).forEach((k) => seen.delete(k));
+      const fresh = primed ? items.filter((it) => it.user && it.text).slice(-20) : []; // not the backlog when joining
+      primed = true;
+      return { comments: fresh, wait: 20000 };
+    },
+  };
+}

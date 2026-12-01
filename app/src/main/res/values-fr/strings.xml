@@ -903,8 +903,8 @@
     <string name="voice_auto_space_how">Capri choisit un modèle de 4 Go maximum selon la mémoire et l’espace libre, avec une réserve. Le choix manuel reste possible.</string>
     <string name="voice_auto_space_none">Aucun modèle ne tient dans la mémoire et l’espace disponibles.</string>
     <string name="voice_auto_space_confirm">Modèle conseillé : %1$s (%2$s). Les profils manquants seront aussi téléchargés.</string>
-    <string name="live_link_how">Lien et clé YouTube Live. Active YouTube Data API dans Google Cloud. Vide le lien pour lire l’écran ; utilise l’écran pour Twitch et TikTok. Les commentaires sont envoyés à ton IA configurée.</string>
-    <string name="live_link_url">Lien YouTube Live</string>
+    <string name="live_link_how">Lien Twitch (sans clé) ou YouTube Live (avec une clé YouTube Data API). Capri lit le chat du direct depuis le lien. Efface le lien pour revenir à la lecture de l\'écran ; TikTok utilise l\'écran. Les commentaires vont à ton IA configurée.</string>
+    <string name="live_link_url">Lien Twitch ou YouTube Live</string>
     <string name="live_link_key">Clé YouTube Data API</string>
     <string name="live_link_save">Enregistrer</string>
     <string name="live_link_forget">Retirer la clé</string>

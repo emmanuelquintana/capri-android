@@ -10,7 +10,7 @@
 
 import { call, send } from './native.js';
 import { nativeFetch } from './fetch.js';
-import { youtubeVideoId, youtubeChat } from './stream-link.js';
+import { youtubeVideoId, youtubeChat, twitchChannel, twitchChat } from './stream-link.js';
 import { lookInterval } from './look-interval.js';
 import { OFF_ASK } from './listen.js';
 
@@ -76,18 +76,22 @@ export function streaming({ cfg, setConfig }) {
   };
 
   async function linkTick(c) {
-    const id = youtubeVideoId(c.streamUrl);
-    if (!id || !c.streamYoutubeKey) throw new Error('config');
-    const identity = `${id}:${c.streamYoutubeKey}`;
+    const channel = twitchChannel(c.streamUrl);
+    const id = channel || youtubeVideoId(c.streamUrl);
+    if (!id || (!channel && !c.streamYoutubeKey)) throw new Error('config');
+    const identity = channel ? `twitch:${channel}` : `${id}:${c.streamYoutubeKey}`;
     if (!linkClient || identity !== linkIdentity) {
-      const key = await call('keys:open', { value: c.streamYoutubeKey });
-      if (!key || key === c.streamYoutubeKey) throw new Error('key');
       const fetchJson = async (url, headers) => {
         const response = await nativeFetch(url, { headers, signal: AbortSignal.timeout(15000) });
-        if (!response.ok) throw new Error('youtube');
+        if (!response.ok) throw new Error('chat');
         return response.json();
       };
-      linkClient = youtubeChat({ fetchJson, key });
+      if (channel) linkClient = twitchChat({ fetchJson });
+      else {
+        const key = await call('keys:open', { value: c.streamYoutubeKey });
+        if (!key || key === c.streamYoutubeKey) throw new Error('key');
+        linkClient = youtubeChat({ fetchJson, key });
+      }
       linkIdentity = identity;
     }
     const result = await linkClient.read(id);

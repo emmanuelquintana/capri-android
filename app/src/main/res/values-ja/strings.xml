@@ -888,8 +888,8 @@
     <string name="voice_auto_space_how">空き容量とメモリに合わせて4 GB以下のモデルを選び、予備容量を確保します。手動選択もできます。</string>
     <string name="voice_auto_space_none">空き容量とメモリに合うモデルがありません。</string>
     <string name="voice_auto_space_confirm">おすすめのモデル：%1$s（%2$s）。不足しているプロファイルもダウンロードします。</string>
-    <string name="live_link_how">YouTube Liveのリンクとキー。Google CloudでYouTube Data APIを有効にしてください。画面を読むにはリンクを空にします。TwitchとTikTokは画面を使います。 コメントは設定したAIに送信されます。</string>
-    <string name="live_link_url">YouTube Liveリンク</string>
+    <string name="live_link_how">Twitch(キー不要)またはYouTube Live(YouTube Data APIキー)のリンク。Capriがリンクからライブのチャットを読みます。リンクを消すと画面読み取りに戻ります。TikTokは画面を使います。コメントは設定したAIに送られます。</string>
+    <string name="live_link_url">TwitchまたはYouTube Liveのリンク</string>
     <string name="live_link_key">YouTube Data APIキー</string>
     <string name="live_link_save">保存</string>
     <string name="live_link_forget">キーを削除</string>

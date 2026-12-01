@@ -910,8 +910,8 @@
     <string name="voice_auto_space_how">Capri выберет модель до 4 ГБ по доступной памяти и месту, оставив запас. Ручной выбор тоже доступен.</string>
     <string name="voice_auto_space_none">Для доступной памяти и места подходящей модели нет.</string>
     <string name="voice_auto_space_confirm">Рекомендуемая модель: %1$s (%2$s). Недостающие профили тоже загрузятся.</string>
-    <string name="live_link_how">Ссылка и ключ YouTube Live. Включи YouTube Data API в Google Cloud. Очисти ссылку для чтения экрана; для Twitch и TikTok используй экран. Сообщения отправляются выбранной ИИ.</string>
-    <string name="live_link_url">Ссылка YouTube Live</string>
+    <string name="live_link_how">Ссылка Twitch (без ключа) или YouTube Live (с ключом YouTube Data API). Capri читает чат эфира по ссылке. Очисти ссылку, чтобы вернуться к чтению экрана; TikTok использует экран. Комментарии уходят в твой ИИ.</string>
+    <string name="live_link_url">Ссылка Twitch или YouTube Live</string>
     <string name="live_link_key">Ключ YouTube Data API</string>
     <string name="live_link_save">Сохранить</string>
     <string name="live_link_forget">Удалить ключ</string>

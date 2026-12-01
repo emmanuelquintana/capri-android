@@ -16,6 +16,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Musica, riconoscimento e impostazioni.** Aggiungi file locali o collega Spotify Connect. Cerca su TIDAL e Deezer. Capri aspetta meglio le pause e puoi cercare nelle impostazioni.
 - **Spotify ora si collega davvero:** l'indirizzo di ritorno ora è `capri://spotify-callback` (Spotify rifiutava il vecchio come «non sicuro») e torna da solo a Capri. La guida alla connessione è stata ridisegnata e la barra delle schede non la copre più.
 - **Lettore rinnovato:** la scheda Musica è solo il lettore (con il volto di Capri), carica le tue playlist e i brani preferiti di Spotify, e i controlli rispondono subito. Chiavi, connessione e guida sono in Impostazioni › Lettore.
+- **Twitch in modalità diretta:** incolla il link del tuo canale Twitch (senza chiave) e Capri legge la chat. Anche YouTube Live, con la tua chiave.
+- **Musica:** la barra di riproduzione può essere compatta e trascinata (la posizione si salva). Nuova opzione: YouTube Music, apre il brano già in riproduzione.
 - **La musica ora è una scheda** dell'app, come Chat o Giochi, nello stile di Capri: piastre con l'angolo tagliato, pulsanti gialli, il brano in riproduzione in una cornice ciano e in verde nella lista. Creare o eliminare una playlist non apre più una finestra di sistema.
 - **Come ti tratta:** in Tu › Come ti tratta scegli i tuoi pronomi (lei, lui, loro, solo il nome o non supporre) e la sua personalità: dolce, sarcastica, timida o energica. Conosce anche un po' di Cyberpunk: Edgerunners, ma ne parla solo se lo fai tu.
 - **Claude (Anthropic)** è ora un'IA che puoi collegare con la tua chiave.
