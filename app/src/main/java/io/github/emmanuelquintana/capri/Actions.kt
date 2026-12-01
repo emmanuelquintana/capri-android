@@ -58,6 +58,38 @@ class Actions(private val context: Context, private val store: Store) {
         context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
     }
 
+    /**
+     * (1.14.0, "ponme una alarma a las 7" / "temporizador de 5 minutos") The phone's own clock app sets it, silently
+     * (no screen unless the clock app insists): { kind: "alarm", hour, minute } or { kind: "timer", seconds }.
+     */
+    fun setClock(req: JSONObject): Boolean {
+        val intent = when (req.optString("kind")) {
+            "alarm" -> {
+                val h = req.optInt("hour", -1)
+                val m = req.optInt("minute", -1)
+                if (h !in 0..23 || m !in 0..59) return false
+                Intent(android.provider.AlarmClock.ACTION_SET_ALARM)
+                    .putExtra(android.provider.AlarmClock.EXTRA_HOUR, h)
+                    .putExtra(android.provider.AlarmClock.EXTRA_MINUTES, m)
+                    .putExtra(android.provider.AlarmClock.EXTRA_MESSAGE, "Capri")
+            }
+            "timer" -> {
+                val sec = req.optInt("seconds", 0)
+                if (sec !in 1..86400) return false
+                Intent(android.provider.AlarmClock.ACTION_SET_TIMER)
+                    .putExtra(android.provider.AlarmClock.EXTRA_LENGTH, sec)
+                    .putExtra(android.provider.AlarmClock.EXTRA_MESSAGE, "Capri")
+            }
+            else -> return false
+        }
+        intent.putExtra(android.provider.AlarmClock.EXTRA_SKIP_UI, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return runCatching { context.startActivity(intent) }.recoverCatching {
+            // a clock app that wants its own screen: show it (the alarm is already filled in)
+            intent.removeExtra(android.provider.AlarmClock.EXTRA_SKIP_UI)
+            context.startActivity(intent)
+        }.isSuccess
+    }
+
     fun openUrl(url: String) {
         val uri = Uri.parse(url)
         if (uri.scheme.isNullOrEmpty() || uri.scheme == "javascript" || uri.scheme == "file" || uri.scheme == "content") {

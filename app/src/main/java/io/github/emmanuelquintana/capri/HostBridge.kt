@@ -150,6 +150,7 @@ class HostBridge(private val service: CapriService) {
         "contacts:status" -> Contacts.allowed(service)
         "contacts:list" -> Contacts.list(service)
         "contacts:ask" -> Contacts.ask(service).let { true }
+        "clock:set" -> actions.setClock(obj(args)) // (1.14.0) an alarm or a timer, in the phone's clock app
         "call:dial" -> Contacts.dial(service, obj(args).optString("number"))
 
         // her hooks, her sounds, links

@@ -19,6 +19,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Twitch trong chế độ phát trực tiếp:** dán liên kết kênh Twitch (không cần khóa) và Capri đọc chat. YouTube Live cũng được, với khóa của bạn.
 - **Capri, trợ lý của bạn:** «tắt đèn», «bật quạt phòng khách», «đặt máy lạnh 22 độ», «mở rèm». Kết nối Home Assistant trong Cài đặt › Nhà thông minh (Alexa, Google Home, Hue, IKEA, Tuya và nhiều hơn nữa kết nối qua Home Assistant; không có đường mở nào khác). Token của bạn được niêm phong trên điện thoại.
 - **Gọi bằng giọng nói:** «gọi cho mẹ», «gọi cho Ana», «gọi 555…». Cô ấy tìm tên trong danh bạ (nếu bạn cho phép ở Bạn › Danh bạ), bỏ qua lỗi nhận dạng và mở điện thoại với số đã nhập sẵn; bạn chỉ cần bấm gọi.
+- **Báo thức và hẹn giờ bằng giọng nói:** «đặt báo thức lúc 7 giờ», «gọi tôi dậy lúc 6 giờ 30», «hẹn giờ 5 phút». Được đặt trong ứng dụng Đồng hồ của điện thoại, bằng 9 ngôn ngữ; gõ trong chat cũng được.
 - **Thời tiết, nói thành lời:** «thời tiết thế nào?», «mai có mưa không?» (Open-Meteo, không cần tài khoản); hãy nói «thành phố của tôi là…».
 - **Hiểu bạn hơn:** bỏ qua «làm ơn», «bạn có thể…?», «này» và sửa tên bị nhận dạng sai (spoti fai, wasap, you tube…). Tiếng ồn không phải giọng nói sẽ không kích hoạt gì nữa.
 - **Twitch không cần dịch vụ ngoài:** Capri kết nối ẩn danh, chỉ đọc, vào chat kênh của bạn.
