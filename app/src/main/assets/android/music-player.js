@@ -66,6 +66,9 @@ const BUTTONS = {
   vi: ['OK', 'Hủy'], ja: ['OK', 'キャンセル'], de: ['OK', 'Abbrechen'], it: ['OK', 'Annulla'],
 };
 const EXTRA = {
+ "devicesTitle": {"es": "Reproducir en…", "en": "Play on…", "fr": "Lire sur…", "pt": "Reproduzir em…", "ru": "Играть на…", "vi": "Phát trên…", "ja": "再生するデバイス", "de": "Abspielen auf …", "it": "Riproduci su…"},
+ "thisDevice": {"es": "Este dispositivo", "en": "This device", "fr": "Cet appareil", "pt": "Este aparelho", "ru": "Это устройство", "vi": "Thiết bị này", "ja": "この端末", "de": "Dieses Gerät", "it": "Questo dispositivo"},
+ "noDevices": {"es": "No veo dispositivos. Abre Spotify en uno y vuelve a intentar.", "en": "No devices found. Open Spotify on one and try again.", "fr": "Aucun appareil. Ouvre Spotify sur l’un d’eux et réessaie.", "pt": "Nenhum aparelho. Abra o Spotify em um e tente de novo.", "ru": "Устройств нет. Открой Spotify на одном и попробуй снова.", "vi": "Không thấy thiết bị. Mở Spotify trên một thiết bị rồi thử lại.", "ja": "デバイスが見つかりません。Spotifyを開いてもう一度お試しください。", "de": "Keine Geräte gefunden. Öffne Spotify auf einem und versuche es erneut.", "it": "Nessun dispositivo. Apri Spotify su uno e riprova."},
  "playAll": {"es": "Reproducir", "en": "Play", "fr": "Lire", "pt": "Reproduzir", "ru": "Играть", "vi": "Phát", "ja": "再生", "de": "Abspielen", "it": "Riproduci"},
  "back": {"es": "Volver", "en": "Back", "fr": "Retour", "pt": "Voltar", "ru": "Назад", "vi": "Quay lại", "ja": "戻る", "de": "Zurück", "it": "Indietro"},
  "songs": {"es": "canciones", "en": "songs", "fr": "titres", "pt": "músicas", "ru": "треков", "vi": "bài", "ja": "曲", "de": "Titel", "it": "brani"},
@@ -227,6 +230,10 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   let view = 'home'; // home: the grid of lists · list: one list's songs · now: the big player
   const modes = create('div', '', 'music-row music-modes');
   const grid = create('div', '', 'music-grid');
+  const deviceBtn = create('button', '', 'music-device');
+  deviceBtn.type = 'button';
+  deviceBtn.hidden = true;
+  let deviceName = '';
   const listHead = create('div', '', 'music-listhead');
   listHead.hidden = true;
   const setup = create('div', '', 'music-card music-setup');
@@ -263,7 +270,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   };
   const notify = (error) => {
     const detail = typeof error === 'string' ? error : error?.message;
-    status.textContent = error ? (t[detail] || t.error) : '';
+    status.textContent = error ? (t[detail] || (detail && String(detail).length < 40 ? `${t.error} (${detail})` : t.error)) : '';
   };
   const run = async (fn) => {
     if (busy) return;
@@ -354,7 +361,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   reset.title = reset.ariaLabel = BAR_TEXT[2];
   grip.append(handle, squeeze, reset);
   now.prepend(grip);
-  if (barSaved.compact !== false) now.classList.add('is-compact'); // compact unless you opened it up
+  now.classList.add('is-compact'); // always the slim bar: the big player is its own page
   let drag = null;
   handle.addEventListener('pointerdown', (event) => {
     drag = { x: event.clientX - barX, y: event.clientY - barY };
@@ -373,6 +380,48 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   handle.addEventListener('pointercancel', barDone);
   barPlace();
 
+
+
+  // ---------- Spotify Connect: which device it plays on ----------
+  const drawDevice = () => {
+    deviceBtn.hidden = !(source === 'spotify' && spotify.connected) || view === 'now';
+    deviceBtn.textContent = '◉ ' + (deviceName || t.thisDevice) + '  ▾';
+    if (typeof deviceFull !== 'undefined') deviceFull.textContent = '◉ ' + (deviceName || t.thisDevice) + '  ▾';
+  };
+  const loadDevices = async () => {
+    const rows = await call('spotify-devices').catch(() => []);
+    const list = Array.isArray(rows) ? rows : [];
+    const now = list.find((d) => d.chosen) || list.find((d) => d.active);
+    deviceName = now ? now.name : '';
+    drawDevice();
+    return list;
+  };
+  const openDevices = () => run(async () => {
+    const rows = await loadDevices();
+    const dialog = create('div', '', 'spotify-modal');
+    const box = create('div', '', 'spotify-modal-card music-ask');
+    box.append(create('p', t.devicesTitle, 'music-ask-text'));
+    if (!rows.length) box.append(create('p', t.noDevices));
+    for (const d of rows) {
+      const row = button(`${d.chosen ? '✓ ' : ''}${d.mine ? t.thisDevice + ' · ' : ''}${d.name}${d.active ? '  ●' : ''}`, () => run(async () => {
+        dialog.remove();
+        await call('spotify-transfer', { id: d.mine ? '' : d.id });
+        deviceName = d.name;
+        drawDevice();
+        setTimeout(() => refreshState(true).catch(() => {}), 700);
+      }));
+      row.classList.add('music-device-row');
+      box.append(row);
+    }
+    box.append(button(cancelText, () => dialog.remove()));
+    dialog.append(box);
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.remove(); });
+    panel.append(dialog);
+  });
+  deviceBtn.addEventListener('click', openDevices);
+  const deviceFull = create('button', '', 'music-device');
+  deviceFull.type = 'button';
+  deviceFull.addEventListener('click', openDevices);
 
   // ---------- the big player: cover, controls, and her next to it ----------
   const full = create('div', '', 'music-full');
@@ -403,7 +452,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   herFace.append(herImg);
   const herLine = create('p', '', 'music-her-line');
   herBox.append(herFace, herLine);
-  full.append(fullTop, fullArt, fullTitle, fullArtist, fullLine, fullTimes, fullControls, herBox);
+  full.append(fullTop, fullArt, fullTitle, fullArtist, fullLine, fullTimes, fullControls, deviceFull, herBox);
   let prevView = 'home';
   let herFor = '';
   const herSay = () => {
@@ -441,7 +490,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     (value !== null ? input : yes).focus();
   });
 
-  panel.append(header, modes, setup, form, status, grid, listHead, list, nowWrap, full);
+  panel.append(header, modes, deviceBtn, setup, form, status, grid, listHead, list, nowWrap, full);
   root.replaceChildren(panel);
 
   function renderNow() {
@@ -501,9 +550,11 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     } else {
       let h = 0;
       for (const ch of String(seed || '♪')) h = (h * 31 + ch.codePointAt(0)) % 360;
+      const glyph = { library: '♥', fav: '♥', new: '+', files: '+' }[seed] || '♪';
+      if (glyph === '♥') h = 300; // her mane's pink: the liked songs have a cover of their own
       box.classList.add('is-plain');
       box.style.setProperty('--hue', String(h));
-      box.append(create('span', '♪'));
+      box.append(create('span', glyph));
     }
     return box;
   };
@@ -526,6 +577,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     header.hidden = view === 'now';
     full.hidden = view !== 'now';
     panel.classList.toggle('is-full', view === 'now');
+    drawDevice();
+    deviceFull.hidden = source !== 'spotify';
     renderNow();
     if (view === 'now') root.scrollTop = 0;
   };
@@ -764,6 +817,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       }
       drawCollections();
       renderList();
+      if (spotify.connected) loadDevices();
     }
     showView(view);
     await refreshState(true);

@@ -290,6 +290,8 @@
     <string name="accent_ca">ケベック</string>
     <string name="settings_game_tips">プレイ中のヒント</string>
     <string name="settings_game_tips_how">ゲーマーモードでライブ視聴がオンのとき（画面を見ているとき）、数分ごとにプレイ中のゲームのヒントをくれます。いつでも頼めます：「カプリ、ヒントちょうだい」「ここどうすればいい？」。AIが画像を見られる必要があります。</string>
+    <string name="settings_daily_news">今日のニュース</string>
+    <string name="settings_daily_news_how">ときどき自分から、今日の見出しを声で教えてくれます（あなたの言語のGoogleニュース。あなたの情報は送られません）。オフなら、いつものひとことだけ。</string>
     <string name="settings_streaming">配信モード</string>
     <string name="settings_streaming_how">ライブ配信中用（TikTok、Twitch、YouTube、Kick…）：画面から視聴者のコメントを読んで、共同ホストとして声で答えます。ログインもアプリとの連携も不要：見るのは画面だけ（Androidが共有の確認をします）。AIが画像を見られる必要があります。「カプリ、配信モード」でも。もう一度タップするか再起動でオフ。</string>
     <string name="settings_streaming_start">先にカプリを起動してください。</string>

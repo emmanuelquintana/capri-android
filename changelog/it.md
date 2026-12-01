@@ -21,6 +21,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Capri, la tua assistente:** «spegni le luci», «accendi il ventilatore del salotto», «metti il condizionatore a 22 gradi», «apri le tapparelle». Collega Home Assistant in Impostazioni › Casa intelligente (Alexa, Google Home, Hue, IKEA, Tuya e altri si collegano a Home Assistant; non c’è un’altra via aperta). Il tuo token resta sigillato sul telefono.
 - **Chiamate con la voce:** «chiama mamma», «fai una chiamata ad Ana», «chiama il 555…». Cerca il nome nei tuoi contatti (se lo permetti in Tu › I tuoi contatti), perdona gli errori del riconoscimento e apre il telefono con il numero pronto; tu tocchi chiama.
 - **Sveglie e timer a voce:** «metti una sveglia alle 7», «svegliami alle 6:30», «timer di 5 minuti». Vengono impostati nell’app Orologio del telefono, in 9 lingue; anche scrivendo nella chat.
+- **Notizie del giorno da sola:** ogni tanto, al posto di un commento a caso, Capri ti racconta a voce un titolo del giorno (Google News nella tua lingua, senza account). Si spegne in Impostazioni › Notizie del giorno.
 - **Il meteo, detto a voce:** «che tempo fa?», «domani piove?» (Open-Meteo, senza account); dille «la mia città è…».
 - **Ti capisce meglio:** ignora «per favore», «puoi…?», «ehi» e corregge i nomi scritti male dal riconoscimento (spoti fai, wasap, you tube…). I rumori che non sono voce non attivano più nulla.
 - **Twitch senza servizi esterni:** Capri si collega alla chat del tuo canale in modo anonimo e in sola lettura.
