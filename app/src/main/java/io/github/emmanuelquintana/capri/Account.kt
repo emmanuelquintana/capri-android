@@ -160,7 +160,7 @@ object Account {
             runCatching {
                 val cfg = JSONObject(text)
                 // your keys (and which AI they are for) stay on this phone only: sealed to its Keystore
-                cfg.keys().asSequence().toList().forEach { k -> if (k == "apiKeys" || k == "provider" || cfg.opt(k).toString().contains("enc:") || local(k)) cfg.remove(k) }
+                cfg.keys().asSequence().toList().forEach { k -> if (k == "apiKeys" || k == "provider" || sealed(cfg.opt(k)) || local(k)) cfg.remove(k) }
                 out.put("config", cfg)
             }
         }
@@ -179,6 +179,13 @@ object Account {
             out.put("chatlog", JSONArray().apply { for (i in from until all.length()) put(all.get(i)) })
         }
         // her neurodanzas too (1.12.0)
+        for ((name, keys) in EXTRA) {
+            val all = c.getSharedPreferences(name, Context.MODE_PRIVATE).all.filterKeys { it in keys }
+            if (all.isEmpty()) continue
+            val o = JSONObject()
+            all.forEach { (k, v) -> if (v is String || v is Number || v is Boolean) o.put(k, JSONArray().put(type(v)).put(v)) }
+            out.put("prefs.$name", o)
+        }
         for (name in listOf("agenda", "games", "sleep", "neuro")) {
             val all = c.getSharedPreferences(name, Context.MODE_PRIVATE).all
             if (all.isEmpty()) continue
@@ -202,8 +209,23 @@ object Account {
         "ollamaHost", "customUrl", "claudeCwd", "startOnBoot", "lan", "gamer", "watchScreen", "ghost", "ghostCards", "icon",
         "visible", "streaming", "saver", "voiceEngine", "voiceMode", "voiceNeuralModel", "voiceThreads", "voiceUnloadMin",
         "voiceDsp", "voiceFallback", "welcomed", "hooksCopied", "models",
+        // (1.13.0) per device too: the apps you picked for music and video (another phone may not have them), her pause
+        // timer, her next self-dressing, and your YouTube stream key (sealed to this phone)
+        "musicPkg", "videoPkg", "pausedUntil", "autoDressAt", "streamYoutubeKey",
     )
     private fun local(key: String) = key in LOCAL || key.startsWith("phoneVoice_")
+
+    /** A secret sealed to this phone (or, on the PC, to its Windows account): never leaves it. */
+    private fun sealed(v: Any?) = v != null && Regex("(^|[\\\"\\s])(enc|dp|vault):").containsMatchIn(v.toString())
+
+    /** (1.13.0, Emma: "añade todas las nuevas configuraciones a la cuenta") what lives outside config.json but is still
+     *  a setting of yours, and goes with your account: the Now Bar pill, the voice service you chose (never its key, sealed
+     *  to this phone), the music player. Home Assistant, Spotify and stats stay on each phone: tokens, networks, consent. */
+    private val EXTRA = mapOf(
+        "app" to setOf("liveBar"),
+        "fish" to setOf("provider", "on", "model", "voice", "elevenVoice"),
+        "music" to setOf("source"),
+    )
 
     private fun type(v: Any) = when (v) { is String -> "s"; is Int -> "i"; is Long -> "l"; is Float -> "f"; is Boolean -> "b"; else -> "s" }
 
@@ -233,6 +255,8 @@ object Account {
             }
             e.commit()
         }
+        // (1.13.0) Christmas mode came with the account: not asked about again on this phone
+        if (snap.optJSONObject("config")?.has("xmas") == true) c.getSharedPreferences("app", Context.MODE_PRIVATE).edit().putBoolean("xmasAsked", true).apply()
         snap.optJSONObject("profile")?.let { Profile.import(c, it) }
         snap.optJSONArray("skins")?.let { Skins.restore(c, it) }
         runCatching { Agenda.plan(c) }

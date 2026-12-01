@@ -58,13 +58,13 @@ object FishVoice {
     private const val ELEVEN_MODEL = "eleven_flash_v2_5"
     @Volatile private var providerNow = "fish"
     fun provider(c: Context): String = (if (prefs(c).getString("provider", null) == ELEVEN) ELEVEN else "fish").also { providerNow = it }
-    fun setProvider(c: Context, p: String) { prefs(c).edit().putString("provider", if (p == ELEVEN) ELEVEN else "fish").apply(); providerNow = if (p == ELEVEN) ELEVEN else "fish"; restUntil = 0L }
+    fun setProvider(c: Context, p: String) { prefs(c).edit().putString("provider", if (p == ELEVEN) ELEVEN else "fish").apply(); Account.changed(c); providerNow = if (p == ELEVEN) ELEVEN else "fish"; restUntil = 0L }
     private fun keyName(c: Context) = if (provider(c) == ELEVEN) "elevenKey" else "key"
 
     fun key(c: Context): String = prefs(c).getString(keyName(c), null)?.let { Store(c).open(it) }.orEmpty()
     fun hasKey(c: Context) = !prefs(c).getString(keyName(c), null).isNullOrEmpty()
     fun on(c: Context) = hasKey(c) && prefs(c).getBoolean("on", true)
-    fun setOn(c: Context, on: Boolean) = prefs(c).edit().putBoolean("on", on).apply()
+    fun setOn(c: Context, on: Boolean) { prefs(c).edit().putBoolean("on", on).apply(); Account.changed(c) }
     /** Your key (and voice) of the service in use; the other service's stay. */
     fun forget(c: Context) {
         val e = provider(c) == ELEVEN
@@ -77,11 +77,11 @@ object FishVoice {
     val MODELS = listOf(FREE, "s2.1-pro")
     @Volatile private var modelNow = FREE
     fun model(c: Context): String = (prefs(c).getString("model", null)?.takeIf { it in MODELS } ?: FREE).also { modelNow = it }
-    fun setModel(c: Context, m: String) { prefs(c).edit().putString("model", m).apply(); modelNow = m }
+    fun setModel(c: Context, m: String) { prefs(c).edit().putString("model", m).apply(); Account.changed(c); modelNow = m }
 
     private fun voiceName(c: Context) = if (provider(c) == ELEVEN) "elevenVoice" else "voice"
     fun customVoice(c: Context) = prefs(c).getString(voiceName(c), null).orEmpty()
-    fun setCustomVoice(c: Context, id: String) = prefs(c).edit().putString(voiceName(c), id.trim()).apply()
+    fun setCustomVoice(c: Context, id: String) { prefs(c).edit().putString(voiceName(c), id.trim()).apply(); Account.changed(c) }
     fun voiceFor(c: Context, lang: String): String =
         customVoice(c).ifEmpty { if (provider(c) == ELEVEN) "" else CAPRI[lang.substringBefore('-')].orEmpty().ifEmpty { CAPRI["en"].orEmpty().ifEmpty { CAPRI["es"].orEmpty() } } }
     fun hasCapri(lang: String) = CAPRI[lang.substringBefore('-')].orEmpty().isNotEmpty()

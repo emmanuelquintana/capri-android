@@ -11,6 +11,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Inviare la tua skin è un modulo sul web:** il pulsante nello store e in «Crea la tua Capri» apre la pagina per mandare il disegno con i tuoi crediti; Emma deve solo approvarlo.
 - **Il tuo account salva di più:** le skin della community che hai aggiunto tornano da sole su un telefono nuovo, insieme a guardaroba ed effetti.
 - **✨ Novità**
+- Le nuove impostazioni ora viaggiano con il tuo account: modalità Natale, pronomi e personalità, notizie del giorno, app musicale e player, voce nel cloud (servizio, modello e voce, mai le tue chiavi) e la Now Bar. Ciò che dipende da ogni telefono (app scelte, Home Assistant, chiavi, prestazioni) resta su di esso.
 - La sua voce parla più veloce: la connessione a Fish Audio ed ElevenLabs si apre mentre la sua IA scrive, e la frase successiva viene richiesta mentre quella attuale suona, senza pause tra l'una e l'altra.
 - Scegli le app che Capri può annunciare e attiva Non disturbare quando vuoi silenzio.
 - Importa la musica scaricata e chiedi brani per titolo e artista; se un brano manca, Capri prova il servizio scelto.

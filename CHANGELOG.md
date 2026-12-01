@@ -12,6 +12,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Conjuntos que se veían mal:** la Cazadora de demonios (y otros) ya no quedan con la falda cortada en un rectángulo ni con un trozo suelto al lado; las miniaturas se ven nítidas.
 - **Subir tu skin es un formulario en la web:** el botón de la tienda y de «Crea tu propia Capri» abre la página para mandar tu diseño con tus créditos; Emma solo lo aprueba.
 - **Tu cuenta guarda más:** las skins de la comunidad que añadiste vuelven solas en un celular nuevo, junto con tu vestuario y efectos.
+- Los ajustes nuevos viajan con tu cuenta: modo Navidad, pronombres y personalidad, noticias del día, app de música y reproductor, voz en la nube (proveedor, modelo y voz, nunca tus claves) y Barra ahora. Lo que depende de cada teléfono (apps elegidas, Home Assistant, claves, rendimiento) se queda en él.
 - Su voz habla más rápido: la conexión con Fish Audio y ElevenLabs se abre mientras su IA escribe, y la frase siguiente se pide mientras suena la actual, sin pausas entre una y otra.
 - Elige de qué apps te avisa Capri y activa No molestar cuando quieras silencio.
 - Importa tu música descargada para pedir canciones por título y artista; si no está en tu biblioteca, Capri intenta el servicio elegido.

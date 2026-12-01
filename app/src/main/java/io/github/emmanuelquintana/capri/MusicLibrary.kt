@@ -93,7 +93,7 @@ object MusicLibrary {
 
     fun source(c: Context) = prefs(c).getString("source", null)
     fun setSource(c: Context, source: String) {
-        if (source in setOf("local", "spotify")) prefs(c).edit().putString("source", source).apply()
+        if (source in setOf("local", "spotify")) { prefs(c).edit().putString("source", source).apply(); Account.changed(c) }
     }
 
     private fun key(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
