@@ -885,4 +885,8 @@
     <string name="settings_pref_music">Appli de musique</string>
     <string name="settings_pref_video">Appli de vidéo</string>
     <string name="settings_pref_default">Par défaut du système</string>
+    <string name="voice_auto_space">Choisir automatiquement</string>
+    <string name="voice_auto_space_how">Capri choisit un modèle de 4 Go maximum selon la mémoire et l’espace libre, avec une réserve. Le choix manuel reste possible.</string>
+    <string name="voice_auto_space_none">Aucun modèle ne tient dans la mémoire et l’espace disponibles.</string>
+    <string name="voice_auto_space_confirm">Modèle conseillé : %1$s (%2$s). Les profils manquants seront aussi téléchargés.</string>
 </resources>

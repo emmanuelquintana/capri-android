@@ -870,4 +870,8 @@
     <string name="settings_pref_music">音楽アプリ</string>
     <string name="settings_pref_video">動画アプリ</string>
     <string name="settings_pref_default">システムの標準</string>
+    <string name="voice_auto_space">モデルを自動選択</string>
+    <string name="voice_auto_space_how">空き容量とメモリに合わせて4 GB以下のモデルを選び、予備容量を確保します。手動選択もできます。</string>
+    <string name="voice_auto_space_none">空き容量とメモリに合うモデルがありません。</string>
+    <string name="voice_auto_space_confirm">おすすめのモデル：%1$s（%2$s）。不足しているプロファイルもダウンロードします。</string>
 </resources>
