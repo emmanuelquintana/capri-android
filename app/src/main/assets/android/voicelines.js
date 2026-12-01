@@ -212,7 +212,31 @@ export function voiceLines({ cfg, lang }) {
     if (shown !== false) speak(clip);
     return shown !== false;
   };
-  on('xmas:set', ({ on: is } = {}) => { xmasSay(is ? 'on' : 'off', is ? 'happy' : 'look'); });
+  // (1.14.0, Emma: "que te diga feliz navidad choom por primera vez cuando activas el modo Navidad") the first time she
+  // appears with the mode on: her greeting, always (recorded phrase or not), once
+  const HELLO = {
+    es: '¡Feliz Navidad, {name}!', en: 'Merry Christmas, {name}!', fr: 'Joyeux Noël, {name} !', pt: 'Feliz Natal, {name}!', ru: 'С Рождеством, {name}!',
+    vi: 'Giáng sinh vui vẻ, {name}!', ja: 'メリークリスマス、{name}！', de: 'Frohe Weihnachten, {name}!', it: 'Buon Natale, {name}!',
+  };
+  const greeted = () => { try { return localStorage.getItem('capri.xmas.hello') === '1'; } catch { return true; } };
+  let helloTries = 0;
+  const xmasHello = () => {
+    if (!cfg().xmas || greeted() || helloTries++ > 40) return;
+    const dev = window.dev;
+    const c = dev?.capri;
+    if (!c || c.hidden || c.stowed || c.dormant || c.busy || dev.panel?.current || dev.chat?.open) return void setTimeout(xmasHello, 4000);
+    try { localStorage.setItem('capri.xmas.hello', '1'); } catch { /* storage blocked: she greets once per run */ }
+    const line = (HELLO[lang()] || HELLO.en).replace('{name}', cfg().userName || 'choom');
+    last.xmas = lastAny = Date.now();
+    panel.say({ kind: 'info', face: 'happy', line, hold: 6000 });
+    send('voice:say', { text: line, lang: locale() || 'es-MX' });
+  };
+  on('xmas:set', ({ on: is } = {}) => {
+    if (is && !greeted()) return void setTimeout(xmasHello, 600); // her greeting comes first
+    xmasSay(is ? 'on' : 'off', is ? 'happy' : 'look');
+  });
+  setTimeout(xmasHello, 5000); // already on (from the question at the update) and she's just appeared
+
   const dayKey = () => new Date().toISOString().slice(0, 10);
   const todayKind = () => {
     const d = new Date(); const m = d.getMonth() + 1; const day = d.getDate();

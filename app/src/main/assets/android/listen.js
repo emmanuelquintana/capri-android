@@ -7,7 +7,7 @@
 import { extraAsk } from './asks.js';
 import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
-import { tidy } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
+import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { parseCall, decide } from './call-core.js';
 import { parseClock, timeLabel, durationLabel } from './clock-core.js'; // (1.14.0) alarms and timers // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
@@ -459,7 +459,7 @@ export function listen({ toggleVisible, visible }) {
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
     window.dev.voicelines?.stop(); // (1.11.0) whatever she was still saying: you're talking now
     window.dev.chatVoice?.warm?.(); // (1.11.8) her voice starts loading while she works out her answer
-    handle(tidy(String(heard?.text || '').replace(NAME, '').trim()), { toggleVisible, visible })
+    handle(pickHeard(heard), { toggleVisible, visible })
       .catch((err) => console.error('[capri] voice', err))
       .finally(() => { busy = 0; });
   });
@@ -518,6 +518,32 @@ export function callFromText(text, lang) {
   const calling = parseCall(text);
   if (!calling) return null;
   return placeCall(calling, WORDS[WORDS[lang] ? lang : 'en']);
+}
+
+/**
+ * (1.14.0, Emma: "mejora totalmente el reconocimiento de voz") The recognizer gives several guesses; the first isn't always the
+ * one that is a command ("desde produce dulce soledad" vs "reproduce dulce soledad"). Each guess is cleaned and repaired,
+ * and the first one that one of her local commands understands wins; otherwise the first guess, as before.
+ */
+function pickHeard(heard) {
+  const main = String(heard?.text || '');
+  const guesses = [main, ...(Array.isArray(heard?.alts) ? heard.alts.map(String) : [])].filter((g, i, all) => g && all.indexOf(g) === i).slice(0, 6);
+  const cleaned = guesses.map((g) => tidy(g.replace(NAME, '').trim()));
+  if (cleaned.length < 2) return cleaned[0] ?? '';
+  const dev = window.dev;
+  const score = (t) => {
+    if (!t) return 0;
+    try {
+      if (parseClock(t) || parseCall(t) || dev?.home?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
+      return repair(t).verb ? 1 : 0;
+    } catch { return 0; }
+  };
+  let best = 0, bestScore = score(cleaned[0]);
+  for (let i = 1; i < cleaned.length && bestScore < 3; i++) {
+    const sc = score(cleaned[i]);
+    if (sc > bestScore) { best = i; bestScore = sc; }
+  }
+  return cleaned[best];
 }
 
 async function handle(text, { toggleVisible, visible }) {

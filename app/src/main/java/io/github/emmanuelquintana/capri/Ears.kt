@@ -704,7 +704,9 @@ class Ears(private val service: CapriService) {
         val rest = if (named != null) named.substring(NAME.find(named)!!.range.last + 1).trim(' ', ',', '.', '!', '?', '、', '。', '！', '？') else text
         // just her name: what you say in the next few seconds is for her too
         awakeUntil = if (rest.isEmpty() && named != null) now + 10_000 else 0L
-        service.overlay?.emit("capri:heard", JSONObject().put("text", text).toString())
+        // (1.14.0) all the recognizer's guesses, not only the first: her page picks the one that is a command
+        val guesses = org.json.JSONArray().apply { options.take(5).forEach { put(it) } }
+        service.overlay?.emit("capri:heard", JSONObject().put("text", text).put("alts", guesses).toString())
     }
 
     // (1.11.0) Capri Voice V8 (CapriVoice.kt): one voice at a time, her recorded phrase when there's one for

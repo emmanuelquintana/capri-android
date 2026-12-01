@@ -22,6 +22,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Voice calls:** “call Mom”, “give Ana a call”, “call 555…”. It looks the name up in your contacts (if you allow it in You › Your contacts), forgives recognizer mistakes and opens the phone with the number ready; you press call.
 - **Alarms and timers by voice:** “set an alarm for 7”, “wake me up at 6:30”, “timer for 5 minutes”. They’re set in your phone’s clock app, in all 9 languages; typing it in the chat works too.
 - **Daily headlines on her own:** now and then, instead of a random remark, Capri tells you a headline of the day out loud (Google News in your language, no account). Turn it off in Settings › Daily headlines.
+- **Understands your commands much better:** if the recognizer writes “produce sweet solitude” or adds a stray word first, Capri still hears the verb you meant. It tries every version the recognizer heard and keeps the one that is a command; commands are handled on the phone, without the AI. The first time you turn on Christmas mode she says “Merry Christmas, choom!”.
 - **The weather, said out loud:** “what’s the weather like?”, “will it rain tomorrow?” (Open-Meteo, no account); tell her “my city is…”.
 - **Understands you better:** it ignores “please”, “can you…?”, “hey” and fixes names the recognizer misspells (spoti fai, wasap, you tube…). Noises that aren’t a voice no longer trigger anything.
 - **Twitch with no outside service:** Capri connects to your channel’s chat anonymously and read-only.
