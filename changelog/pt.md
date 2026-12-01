@@ -34,6 +34,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Modo Natal (opcional):** neve caindo, luzinhas e frases de Natal dela. Depois de atualizar, ela pergunta se você quer; muda em Ajustes › Ela.
 - **100 frases novas com a voz dela** (30 de Natal, que só tocam com o modo ligado), em espanhol e inglês. A Capri baixa sozinha ao abrir o app.
 - **3 minijogos novos:** Pegue os presentes, Fusão e Corrida de dados.
+- **4 roupas de Natal** no guarda-roupa dela: suéter com gorro, rena, Papai Noel e quebra-nozes.
 
 - **🛠️ Erros corrigidos**
 - Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.

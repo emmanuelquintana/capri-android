@@ -34,6 +34,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Weihnachtsmodus (optional):** fallender Schnee, Lichterkette und ihre Weihnachtssprüche. Nach dem Update fragt sie, ob du ihn willst; änderbar unter Einstellungen › Sie.
 - **100 neue Sätze mit ihrer Stimme** (30 weihnachtliche, die nur bei eingeschaltetem Modus erklingen), auf Spanisch und Englisch. Capri lädt sie beim Öffnen der App selbst herunter.
 - **3 neue Minispiele:** Geschenke fangen, Verschmelzen und Würfelrennen.
+- **4 Weihnachts-Outfits** in ihrem Kleiderschrank: Pullover mit Mütze, Rentier, Weihnachtsmann und Nussknacker.
 
 - **🛠️ Behobene Fehler**
 - „Zulassen“ bei der Bildschirmaufnahme-Berechtigung lässt sich wieder antippen: Capri weicht aus, solange sie erscheint.

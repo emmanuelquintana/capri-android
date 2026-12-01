@@ -35,6 +35,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Modo Navidad (opcional):** copos de nieve, lucecitas y frases navideñas suyas. Al actualizar te pregunta si lo quieres; se cambia en Ajustes › Ella.
 - **100 frases nuevas con su voz** (30 de Navidad, que solo suenan con el modo encendido), en español e inglés. Capri las baja sola al abrir la app.
 - **3 minijuegos nuevos:** Atrapa regalos, Fusión y Carrera de dados.
+- **4 trajes navideños** en su vestuario: suéter con gorro, reno, Santa y cascanueces.
 
 - **🛠️ Errores corregidos**
 - Ya se puede tocar «Aceptar» en el permiso de captura de pantalla: Capri se aparta mientras sale.

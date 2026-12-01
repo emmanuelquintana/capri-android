@@ -34,6 +34,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Mode Noël (optionnel) :** neige qui tombe, guirlande lumineuse et ses phrases de Noël. Après la mise à jour, elle te demande si tu le veux ; à changer dans Réglages › Elle.
 - **100 nouvelles phrases avec sa voix** (30 de Noël, jouées seulement avec le mode activé), en espagnol et en anglais. Capri les télécharge toute seule à l'ouverture de l'app.
 - **3 nouveaux mini-jeux :** Attrape les cadeaux, Fusion et Course de dés.
+- **4 tenues de Noël** dans sa garde-robe : pull avec bonnet, renne, Père Noël et casse-noisette.
 
 - **🛠️ Bugs corrigés**
 - On peut de nouveau toucher « Accepter » sur l'autorisation de capture d'écran : Capri s'écarte pendant qu'elle s'affiche.

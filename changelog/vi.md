@@ -34,6 +34,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Chế độ Giáng sinh (tùy chọn):** tuyết rơi, dây đèn và những câu nói Giáng sinh của cô ấy. Sau khi cập nhật cô ấy sẽ hỏi bạn có muốn bật không; đổi trong Cài đặt › Cô ấy.
 - **100 câu nói mới bằng giọng của cô ấy** (30 câu Giáng sinh, chỉ phát khi bật chế độ), bằng tiếng Tây Ban Nha và tiếng Anh. Capri tự tải khi bạn mở ứng dụng.
 - **3 trò chơi nhỏ mới:** Hứng quà, Gộp số và Đua xúc xắc.
+- **4 trang phục Giáng sinh** trong tủ đồ của cô ấy: áo len có mũ, tuần lộc, ông già Noel và kẹp hạt dẻ.
 
 - **🛠️ Đã sửa lỗi**
 - Lại chạm được «Chấp nhận» ở quyền chụp màn hình: Capri tránh sang bên khi nó hiện ra.

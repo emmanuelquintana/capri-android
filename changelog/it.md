@@ -34,6 +34,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Modalità Natale (opzionale):** neve che cade, lucine e le sue frasi di Natale. Dopo l'aggiornamento ti chiede se la vuoi; si cambia in Impostazioni › Lei.
 - **100 nuove frasi con la sua voce** (30 di Natale, che suonano solo con la modalità attiva), in spagnolo e inglese. Capri le scarica da sola quando apri l'app.
 - **3 nuovi minigiochi:** Prendi i regali, Fusione e Corsa di dadi.
+- **4 outfit natalizi** nel suo guardaroba: maglione con cappello, renna, Babbo Natale e schiaccianoci.
 
 - **🛠️ Errori corretti**
 - Si può di nuovo toccare «Consenti» nel permesso di acquisizione dello schermo: Capri si sposta mentre appare.
