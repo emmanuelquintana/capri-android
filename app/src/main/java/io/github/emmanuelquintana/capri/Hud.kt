@@ -23,8 +23,8 @@ object Hud {
         val frame = android.widget.FrameLayout(activity).apply {
             setBackgroundColor(INK)
             addView(page, android.widget.FrameLayout.LayoutParams(-1, -1))
-            // (1.13.0, Emma: "decoración en todas las pantallas") Christmas mode's snow and lights on her other screens too
-            if (Store(activity).configFlag("xmas", false)) addView(XmasView(activity).apply { enable(true) }, android.widget.FrameLayout.LayoutParams(-1, -1))
+            // (1.13.0, Emma: "la decoración en todas las pantallas") Christmas mode's snow and lights on every full-screen page
+            if (Store(activity).configFlag("xmas", false)) addView(XmasView(activity).also { it.enable(true) }, android.widget.FrameLayout.LayoutParams(-1, -1))
         }
         frame.setOnApplyWindowInsetsListener { v, insets ->
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
