@@ -895,4 +895,10 @@
     <string name="talk_title">Trò chuyện liên tục (thử nghiệm)</string>
     <string name="talk_how">Khi bật, Capri nghe mà không cần gọi tên. Nếu thiết bị có khử tiếng vang, cô ấy sẽ thử cho phép ngắt lời; nếu không, cô ấy nghe sau khi nói. Giọng cô ấy hoặc tiếng ồn có thể kích hoạt nhầm. Hãy tắt khi xong.</string>
     <string name="talk_need">Hãy mở Capri và bật tai với quyền micrô trước.</string>
+    <string name="still_motion">Hoạt ảnh</string>
+    <string name="still_motion_how">Tắt giữ Capri đứng yên và ẩn hiệu ứng; hộp thoại và điều khiển vẫn dùng được.</string>
+    <string name="still_auto">Hệ thống</string>
+    <string name="still_full">Đầy đủ</string>
+    <string name="still_reduced">Giảm</string>
+    <string name="still_off">Tắt</string>
 </resources>

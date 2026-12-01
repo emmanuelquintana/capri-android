@@ -1,3 +1,4 @@
+import { applyPageMotion } from './motion-page.js';
 // Games with her (1.10.0, games.html in the app: PageActivity "games"). "Que puedas jugar juegos
 // con ella (no juegos que exijan mucho) sino clásicos como ajedrez, buscaminas, cartas…".
 // Six, all here on the phone, no internet: chess, minesweeper, 21 (blackjack, she deals),
@@ -6,6 +7,8 @@
 
 import { rival, record } from './brain.js';
 
+applyPageMotion();
+const stillMotion = () => document.documentElement.dataset.motion === 'off';
 const bridge = window.CapriPage;
 const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch { return {}; } })();
 const LANGS = ['es', 'en', 'fr', 'pt', 'ru', 'vi', 'ja', 'de', 'it'];
@@ -457,6 +460,7 @@ function say(key, mood = 'look') {
   face.classList.add('is-new');
   line.textContent = '';
   clearInterval(lineTimer);
+  if (stillMotion()) { line.textContent = text; return; }
   const chars = [...text];
   let i = 0;
   lineTimer = setInterval(() => {
@@ -507,7 +511,7 @@ function act(id, ms = 0) {
   if (id === nowAct) return;
   nowAct = id;
   const [own, everyday, still] = ACTS[id] || ACTS.watch;
-  const name = animMeta?.[own] ? own : animMeta?.[everyday] ? everyday : null;
+  const name = stillMotion() ? null : animMeta?.[own] ? own : animMeta?.[everyday] ? everyday : null;
   body.getAnimations?.().forEach((a) => a.cancel());
   if (name) {
     const m = animMeta[name];

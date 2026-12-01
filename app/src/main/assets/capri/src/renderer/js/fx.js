@@ -5,7 +5,7 @@
 // the cut-ins (real frames of her from the show).
 // Drawn on whole frames (24 fps) and only while something is alive.
 
-import { rand, pick, clamp } from './util.js';
+import { rand, pick, clamp, reducedMotion } from './util.js';
 
 export const COLORS = {
   red: '#ff2152',
@@ -306,6 +306,13 @@ export class FxLayer {
   }
 
   add(item) {
+    if (reducedMotion.still) {
+      if (item.done || item.type === 'intro') Promise.resolve().then(() => {
+        item.done?.();
+        if (item.type === 'intro') this.releaseIntro();
+      });
+      return item;
+    }
     item.born = performance.now();
     this.items.push(item);
     // its screen-sized canvas, let go while nothing was on it (Android), is back
@@ -554,6 +561,7 @@ export class FxLayer {
   clear() {
     for (const it of this.items) it.done?.();
     this.items = [];
+    this.releaseIntro();
   }
 
   // ---------- thrown around ----------

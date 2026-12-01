@@ -911,4 +911,10 @@
     <string name="talk_title">Continuous conversation (experimental)</string>
     <string name="talk_how">While enabled, Capri listens without waiting for her name. If the device offers echo cancellation she attempts interruptions; otherwise she listens after speaking. Her own voice or noise may trigger her. Turn it off when finished.</string>
     <string name="talk_need">Start Capri and enable her ears with microphone permission first.</string>
+    <string name="still_motion">Animations</string>
+    <string name="still_motion_how">Off keeps Capri still and hides visual effects; her dialogue and controls remain available.</string>
+    <string name="still_auto">System</string>
+    <string name="still_full">Full</string>
+    <string name="still_reduced">Reduced</string>
+    <string name="still_off">Off</string>
 </resources>
