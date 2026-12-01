@@ -474,6 +474,11 @@ class MainActivity : Activity() {
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        // the audio library just allowed from the music tab: her import goes on
+        if (requestCode == 408 && ::music.isInitialized) {
+            music.permissionAnswered(grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED)
+            return
+        }
         // the microphone just allowed from "Turn on": her ears go on with it
         if (requestCode == Permissions.MIC && wantVoice && Ears.allowed(this)) Ears.setEnabled(this, true)
         wantVoice = false
