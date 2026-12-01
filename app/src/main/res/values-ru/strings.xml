@@ -952,4 +952,25 @@
     <string name="xmas_ask_how">Снежинки, огоньки и праздничные фразы от неё. Можно изменить в любой момент: Настройки › Она.</string>
     <string name="xmas_yes">Да, включить</string>
     <string name="xmas_no">Нет, спасибо</string>
+    <!-- (1.13.0) Ajustes › Reproductor -->
+    <string name="g_player">Плеер</string>
+    <string name="g_player_how">Подключи Spotify и выбери, как играет музыка.</string>
+    <string name="player_off">Не подключено</string>
+    <string name="player_on">Подключено</string>
+    <string name="player_wait">Ждём Spotify…</string>
+    <string name="player_relink">Подключи Spotify заново в Настройки › Плеер, чтобы увидеть плейлисты.</string>
+    <string name="player_client">Client ID Spotify</string>
+    <string name="player_connect">Подключить Spotify</string>
+    <string name="player_disconnect">Отключить</string>
+    <string name="player_guide">Как подключить Spotify</string>
+    <string name="player_step1">1. Открой панель Spotify for Developers и создай приложение.</string>
+    <string name="player_step2">2. Добавь этот адрес в Redirect URIs и сохрани.</string>
+    <string name="player_step3">3. Скопируй Client ID, вставь ниже и разреши доступ Capri.</string>
+    <string name="player_dashboard">Открыть панель Spotify</string>
+    <string name="player_copy">Копировать адрес</string>
+    <string name="player_copied">Скопировано</string>
+    <string name="player_note">Нужен Spotify Premium. В режиме разработки добавь тестовые аккаунты в Users and Access. Открой Spotify на устройстве воспроизведения.</string>
+    <string name="player_redirect">Адрес возврата (Redirect URI)</string>
+    <string name="player_services">Другие сервисы</string>
+    <string name="player_err">Не удалось выполнить действие.</string>
 </resources>

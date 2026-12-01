@@ -930,4 +930,25 @@
     <string name="xmas_ask_how">雪、ライト、クリスマスのセリフ。設定 › 彼女 でいつでも変えられるよ。</string>
     <string name="xmas_yes">はい、オンにする</string>
     <string name="xmas_no">いいえ</string>
+    <!-- (1.13.0) Ajustes › Reproductor -->
+    <string name="g_player">プレーヤー</string>
+    <string name="g_player_how">Spotify を接続して、音楽の再生方法を選びます。</string>
+    <string name="player_off">未接続</string>
+    <string name="player_on">接続済み</string>
+    <string name="player_wait">Spotify を待っています…</string>
+    <string name="player_relink">設定 › プレーヤーで Spotify を再接続すると、プレイリストが表示されます。</string>
+    <string name="player_client">Spotify Client ID</string>
+    <string name="player_connect">Spotify に接続</string>
+    <string name="player_disconnect">接続を解除</string>
+    <string name="player_guide">Spotify の接続方法</string>
+    <string name="player_step1">1. Spotify for Developers のダッシュボードでアプリを作成します。</string>
+    <string name="player_step2">2. Redirect URIs にこのアドレスを追加して保存します。</string>
+    <string name="player_step3">3. Client ID をコピーして下に貼り付け、Capri を認証します。</string>
+    <string name="player_dashboard">Spotify ダッシュボードを開く</string>
+    <string name="player_copy">アドレスをコピー</string>
+    <string name="player_copied">コピーしました</string>
+    <string name="player_note">Spotify Premium が必要です。開発モードでは Users and Access にテスト用アカウントを追加し、再生デバイスで Spotify を開いてください。</string>
+    <string name="player_redirect">リダイレクト URI</string>
+    <string name="player_services">他のサービス</string>
+    <string name="player_err">操作を完了できませんでした。</string>
 </resources>

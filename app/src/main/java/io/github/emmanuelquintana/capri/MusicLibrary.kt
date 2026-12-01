@@ -187,10 +187,14 @@ object MusicLibrary {
         "spotify-search" -> Spotify.search(c, args.optString("query"))
         "spotify-state" -> Spotify.state(c)
         "spotify-play" -> {
-            Spotify.control(c, "play", args.optString("id"))
+            Spotify.playTrack(c, args.optString("id"), args.optString("list"))
             MusicService.send(c, "stop")
             setSource(c, "spotify")
         }
+        "spotify-playlists" -> Spotify.playlists(c)
+        "spotify-tracks" -> Spotify.listTracks(c, args.optString("list"))
+        // (1.13.0) the music tab has only the player: its setup is in Ajustes › Reproductor
+        "settings" -> { MainActivity.openPlayerSettings(c); true }
         "spotify-control" -> Spotify.control(c, args.optString("action"), ms = args.optLong("ms"))
         "copy" -> {
             val clipboard = c.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager

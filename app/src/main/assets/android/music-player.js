@@ -1,6 +1,6 @@
 import { musicLink } from './music-link.js';
 // Shared by Android's music page and the desktop panel. The host owns the library and playback.
-const GUIDE = {
+export const GUIDE = {
   es: ['Cómo conectar Spotify', '1. Entra al panel de Spotify for Developers y crea una app.', '2. En Redirect URIs agrega esta dirección y guarda los cambios.', '3. Copia el Client ID de tu app, pégalo abajo y autoriza a Capri.', 'Abrir panel de Spotify', 'Copiar dirección', 'Copiada', 'Tu cuenta necesita Spotify Premium. En modo de desarrollo, agrega las cuentas de prueba en Users and Access. Abre Spotify en el dispositivo donde quieres escuchar.'],
   en: ['How to connect Spotify', '1. Open the Spotify for Developers dashboard and create an app.', '2. Add this address under Redirect URIs and save.', '3. Copy your app’s Client ID, paste it below and authorize Capri.', 'Open Spotify dashboard', 'Copy address', 'Copied', 'You need Spotify Premium. In development mode, add test accounts under Users and Access. Open Spotify on your playback device.'],
   fr: ['Connecter Spotify', '1. Crée une application dans le tableau de bord Spotify for Developers.', '2. Ajoute cette adresse dans Redirect URIs et enregistre.', '3. Copie le Client ID, colle-le ci-dessous et autorise Capri.', 'Ouvrir le tableau de bord', 'Copier l’adresse', 'Copiée', 'Il faut Spotify Premium. En mode développement, ajoute les comptes de test dans Users and Access. Ouvre Spotify sur ton appareil.'],
@@ -65,7 +65,89 @@ const BUTTONS = {
   es: ['Aceptar', 'Cancelar'], en: ['OK', 'Cancel'], fr: ['OK', 'Annuler'], pt: ['OK', 'Cancelar'], ru: ['ОК', 'Отмена'],
   vi: ['OK', 'Hủy'], ja: ['OK', 'キャンセル'], de: ['OK', 'Abbrechen'], it: ['OK', 'Annulla'],
 };
-export const musicWords = (lang) => Object.fromEntries(KEYS.map((key, i) => [key, (WORDS[lang] || WORDS.en)[i]]));
+const EXTRA = {
+ "setup": {
+  "es": "Configurar Spotify",
+  "en": "Set up Spotify",
+  "fr": "Configurer Spotify",
+  "pt": "Configurar o Spotify",
+  "ru": "Настроить Spotify",
+  "vi": "Thiết lập Spotify",
+  "ja": "Spotify を設定",
+  "de": "Spotify einrichten",
+  "it": "Configura Spotify"
+ },
+ "setupHow": {
+  "es": "Conecta tu cuenta en Ajustes › Reproductor para ver tus listas y tus canciones.",
+  "en": "Connect your account in Settings › Player to see your playlists and songs.",
+  "fr": "Connecte ton compte dans Réglages › Lecteur pour voir tes listes et tes morceaux.",
+  "pt": "Conecte sua conta em Ajustes › Player para ver suas playlists e músicas.",
+  "ru": "Подключи аккаунт в Настройки › Плеер, чтобы увидеть плейлисты и треки.",
+  "vi": "Kết nối tài khoản trong Cài đặt › Trình phát để xem danh sách và bài hát.",
+  "ja": "設定 › プレーヤーでアカウントを接続すると、プレイリストと曲が表示されます。",
+  "de": "Verbinde dein Konto unter Einstellungen › Player, um Playlists und Titel zu sehen.",
+  "it": "Collega il tuo account in Impostazioni › Lettore per vedere playlist e brani."
+ },
+ "lists": {
+  "es": "Tus listas",
+  "en": "Your playlists",
+  "fr": "Tes listes",
+  "pt": "Suas playlists",
+  "ru": "Твои плейлисты",
+  "vi": "Danh sách của bạn",
+  "ja": "プレイリスト",
+  "de": "Deine Playlists",
+  "it": "Le tue playlist"
+ },
+ "library": {
+  "es": "Tus canciones",
+  "en": "Your songs",
+  "fr": "Tes morceaux",
+  "pt": "Suas músicas",
+  "ru": "Твои треки",
+  "vi": "Bài hát của bạn",
+  "ja": "お気に入りの曲",
+  "de": "Deine Titel",
+  "it": "I tuoi brani"
+ },
+ "relink": {
+  "es": "Vuelve a conectar Spotify en Ajustes › Reproductor para ver tus listas.",
+  "en": "Reconnect Spotify in Settings › Player to see your playlists.",
+  "fr": "Reconnecte Spotify dans Réglages › Lecteur pour voir tes listes.",
+  "pt": "Reconecte o Spotify em Ajustes › Player para ver suas playlists.",
+  "ru": "Подключи Spotify заново в Настройки › Плеер, чтобы увидеть плейлисты.",
+  "vi": "Kết nối lại Spotify trong Cài đặt › Trình phát để xem danh sách.",
+  "ja": "設定 › プレーヤーで Spotify を再接続すると、プレイリストが表示されます。",
+  "de": "Verbinde Spotify unter Einstellungen › Player erneut, um Playlists zu sehen.",
+  "it": "Ricollega Spotify in Impostazioni › Lettore per vedere le playlist."
+ },
+ "noLists": {
+  "es": "No hay listas todavía.",
+  "en": "No playlists yet.",
+  "fr": "Pas encore de listes.",
+  "pt": "Ainda não há playlists.",
+  "ru": "Плейлистов пока нет.",
+  "vi": "Chưa có danh sách.",
+  "ja": "プレイリストはまだありません。",
+  "de": "Noch keine Playlists.",
+  "it": "Nessuna playlist per ora."
+ },
+ "scope": {
+  "es": "Spotify necesita un permiso nuevo: vuelve a conectar en Ajustes › Reproductor.",
+  "en": "Spotify needs a new permission: reconnect in Settings › Player.",
+  "fr": "Spotify demande une nouvelle autorisation : reconnecte-toi dans Réglages › Lecteur.",
+  "pt": "O Spotify precisa de uma nova permissão: reconecte em Ajustes › Player.",
+  "ru": "Spotify нужно новое разрешение: подключись заново в Настройки › Плеер.",
+  "vi": "Spotify cần quyền mới: kết nối lại trong Cài đặt › Trình phát.",
+  "ja": "Spotify に新しい権限が必要です。設定 › プレーヤーで再接続してください。",
+  "de": "Spotify braucht eine neue Berechtigung: verbinde dich unter Einstellungen › Player neu.",
+  "it": "Spotify richiede un nuovo permesso: ricollega in Impostazioni › Lettore."
+ }
+};
+export const musicWords = (lang) => ({
+  ...Object.fromEntries(KEYS.map((key, i) => [key, (WORDS[lang] || WORDS.en)[i]])),
+  ...Object.fromEntries(Object.entries(EXTRA).map(([key, text]) => [key, text[lang] || text.en])),
+});
 export const searchKey = (text) => String(text || '').normalize('NFD').toLowerCase()
   .replace(/\p{M}+/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 export const searchTerms = (text) => {
@@ -84,11 +166,13 @@ const clock = (ms) => {
   return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 };
 
-export function mountMusic(root, { call, lang, source: initial = 'local', query = '' }) {
+export function mountMusic(root, { call, lang, source: initial = 'local', query = '', onSettings }) {
   let source = initial === 'spotify' ? initial : 'local';
   let items = [];
   let collections = { favorites: [], playlists: [] };
   let selectedList = '';
+  let spotifyLists = [];
+  let spotifyList = '';
   const collectionText = {
     es: ['Me gusta', 'Todas', 'Nueva lista', 'Nombre de la lista', 'Renombrar', 'Eliminar lista', 'Añadir a lista', 'Quitar de lista'],
     en: ['Liked', 'All', 'New playlist', 'Playlist name', 'Rename', 'Delete playlist', 'Add to playlist', 'Remove from playlist'],
@@ -102,24 +186,39 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   }[lang] || ['Liked', 'All', 'New playlist', 'Playlist name', 'Rename', 'Delete playlist', 'Add to playlist', 'Remove from playlist'];
   let spotify = { connected: false };
   let state = {};
+  let stamp = 0; // when `state.position` was true, to keep the line moving between answers
   let ask = 0;
   let busy = false;
   let hasSearched = false;
   let alive = true;
-  let lastSpotifyState = 0;
+  let polling = false;
   const t = musicWords(lang);
   const [okText, cancelText] = BUTTONS[lang] || BUTTONS.en;
   const panel = create('div', '', 'music-pane');
+
+  // ---------- her, up top: her face in a neon frame, the label, and what's going on ----------
   const header = create('div', '', 'music-header');
+  const face = create('div', '', 'music-face');
+  const faceImg = create('img');
+  faceImg.alt = '';
+  faceImg.src = new URL('../capri/assets/capri/capri-face.png', import.meta.url).href;
+  face.append(faceImg);
+  const bars = create('div', '', 'music-bars');
+  bars.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 4; i += 1) bars.append(create('i'));
+  const heading = create('div', '', 'music-heading');
   const title = create('h2', t.title, 'title');
+  const live = create('p', '', 'music-live');
+  heading.append(title, live);
   const searchToggle = create('button', '⌕', 'music-search-toggle');
   searchToggle.type = 'button';
   searchToggle.setAttribute('aria-label', t.search);
   searchToggle.setAttribute('aria-expanded', 'false');
   searchToggle.setAttribute('aria-controls', 'music-search-form');
-  header.append(title, searchToggle);
+  header.append(face, heading, bars, searchToggle);
+
   const modes = create('div', '', 'music-row music-modes');
-  const connectBox = create('div', '', 'music-card');
+  const setup = create('div', '', 'music-card music-setup');
   const form = create('form', '', 'music-row music-search');
   form.id = 'music-search-form';
   form.hidden = !query;
@@ -134,9 +233,9 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const list = create('ul', '', 'music-tracks');
   const collectionsBar = create('div', '', 'music-row music-collections');
   const nowWrap = create('div', '', 'music-echo');
+  nowWrap.hidden = true;
   const now = create('div', '', 'music-card music-now');
   nowWrap.append(now);
-  nowWrap.hidden = true;
   const current = create('strong');
   const timeline = create('input');
   timeline.type = 'range';
@@ -145,7 +244,6 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   timeline.setAttribute('aria-label', t.playing);
   const times = create('span');
   const controlBox = create('div', '', 'music-row');
-  const external = create('div', '', 'music-row music-external');
   const button = (label, action, cls = '') => {
     const el = create('button', label, `music-btn ${cls}`.trim());
     el.type = 'button';
@@ -169,93 +267,50 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     state = {};
     items = [];
     hasSearched = false;
+    spotifyList = '';
     await call('source', { source });
     await refresh();
     if (field.value && source === 'spotify' && spotify.connected) await search();
   });
   const local = button(t.local, () => choose('local'));
   const stream = button('Spotify', () => choose('spotify'));
-  const picker = button(t.add, () => run(async () => { await call('pick'); await refreshLibrary(); }), 'music-primary');
-  const scanLabel = ({ es: 'Importar música del dispositivo', en: 'Import music from device', fr: 'Importer la musique de l’appareil', pt: 'Importar música do dispositivo', ru: 'Импорт музыки с устройства', vi: 'Nhập nhạc từ thiết bị', ja: '端末の音楽を取り込む', de: 'Musik vom Gerät importieren', it: 'Importa musica dal dispositivo' })[lang] || 'Import music from device';
-  const scanner = button(scanLabel, () => run(async () => { await call('scan'); await refreshLibrary(); }));
+  const picker = button('+ ' + t.add, () => run(async () => { await call('pick'); await refreshLibrary(); }));
+  picker.classList.add('music-add');
   searchToggle.setAttribute('aria-expanded', String(!form.hidden));
   searchToggle.addEventListener('click', () => {
     form.hidden = !form.hidden;
     searchToggle.setAttribute('aria-expanded', String(!form.hidden));
     if (!form.hidden) field.focus();
-    else { field.value = ''; if (source === 'local') renderList(); }
+    else { field.value = ''; if (source === 'local') renderList(); else if (spotifyList) loadSpotifyList(spotifyList); else { items = []; renderList(); } }
   });
   const searchButton = button(t.search, () => {});
   searchButton.type = 'submit';
-  const pickWrap = create('div', '', 'music-echo music-echo-red');
-  pickWrap.append(picker);
-  modes.append(local, stream, pickWrap, scanner);
+  modes.append(local, stream);
   form.append(field, searchButton);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (source === 'spotify') run(search);
+    if (source === 'spotify') run(async () => { spotifyList = ''; drawCollections(); await search(); });
   });
   field.addEventListener('input', () => { if (source === 'local') renderList(); });
 
-  const client = create('input');
-  client.placeholder = t.client;
-  client.setAttribute('aria-label', t.client);
-  client.maxLength = 32;
-  client.autocomplete = 'off';
-  const login = button(t.connect, () => run(async () => {
-    await call('spotify-connect', { client: client.value.trim() });
-    await refresh();
-  }), 'music-primary');
-  const logout = button(t.disconnect, () => run(async () => {
-    await call('spotify-disconnect');
-    items = [];
-    state = {};
-    await refresh();
-  }));
-  const spotifyNote = create('p', t.spotifyHow);
-  const loginRow = create('div', '', 'music-row');
-  loginRow.append(client, login, logout);
-  const guideText = GUIDE[lang] || GUIDE.en;
-  const guide = button(guideText[0], () => { overlay.hidden = false; closeGuide.focus(); });
-  const overlay = create('div', '', 'spotify-modal');
-  overlay.hidden = true;
-  overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-label', guideText[0]);
-  const card = create('div', '', 'spotify-modal-card');
-  const closeGuide = button('✕', () => { overlay.hidden = true; guide.focus(); });
-  closeGuide.setAttribute('aria-label', 'Close');
-  const heading = create('div', '', 'music-row');
-  heading.append(create('h2', guideText[0]), closeGuide);
-  const redirect = create('code', '', 'spotify-redirect');
-  const redirectMock = create('div');
-  const showRedirect = (uri) => { redirect.textContent = uri || ''; redirectMock.textContent = uri || ''; };
-  const copy = button(guideText[5], () => run(async () => {
-    await call('copy');
-    copy.textContent = guideText[6];
-    setTimeout(() => { copy.textContent = guideText[5]; }, 2000);
-  }));
-  const diagrams = [
-    ['Spotify for Developers', 'Dashboard', '+ Create app'],
-    ['Settings', 'Redirect URIs', null, 'Save'],
-    ['Settings', 'Client ID', '••••••••••••••••', 'Copy → Capri'],
-  ];
-  const steps = create('div', '', 'spotify-steps');
-  diagrams.forEach((lines, i) => {
-    const step = create('section', '', 'spotify-step');
-    const mock = create('div', '', 'spotify-mock');
-    mock.setAttribute('aria-hidden', 'true');
-    lines.forEach((line, n) => mock.append(line === null ? redirectMock : create(n === 0 ? 'strong' : 'div', line)));
-    step.append(mock, create('p', guideText[i + 1]));
-    if (i === 1) step.append(redirect, copy);
-    steps.append(step);
+  // not set up yet: the way to Ajustes › Reproductor (the setup isn't here: this screen is only the player)
+  const setupText = create('p', t.setupHow);
+  const openSettings = () => { if (onSettings) onSettings(); else call('settings').catch(() => {}); };
+  setup.append(setupText, button(t.setup, openSettings, 'music-primary'));
+
+  // ---------- the player: time, then the controls ----------
+  const controls = [
+    ['previous', '⏮︎', t.previous], ['rewind', t.rewind, t.rewind], ['pause', '❙❙', t.pause],
+    ['play', '▶', t.resume], ['next', '⏭︎', t.next], ['stop', '■', t.stop],
+  ].map(([action, label, description]) => {
+    const el = button(label, () => command(action));
+    el.title = description;
+    el.setAttribute('aria-label', description);
+    controlBox.append(el);
+    return { action, el };
   });
-  const dashboard = button(guideText[4], () => run(() => call('open', { url: 'https://developer.spotify.com/dashboard' })));
-  card.append(heading, steps, dashboard, create('p', guideText[7]));
-  overlay.append(card);
-  overlay.addEventListener('click', (event) => { if (event.target === overlay) { overlay.hidden = true; guide.focus(); } });
-  overlay.addEventListener('keydown', (event) => { if (event.key === 'Escape') { overlay.hidden = true; guide.focus(); } });
-  connectBox.append(spotifyNote, guide, loginRow);
+  timeline.addEventListener('change', () => command('seek', Number(timeline.value)));
+  now.append(current, timeline, times, controlBox);
 
   // A question in her own style (the browser's prompt and confirm don't open inside the app's page).
   // With `value` it asks for a line of text; without, it asks yes or no.
@@ -283,36 +338,25 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     panel.append(dialog);
     (value !== null ? input : yes).focus();
   });
-  const controls = [
-    ['previous', '⏮︎', t.previous], ['rewind', t.rewind, t.rewind], ['pause', '❙❙', t.pause],
-    ['play', '▶', t.resume], ['next', '⏭︎', t.next], ['stop', '■', t.stop],
-  ].map(([action, label, description]) => {
-    const el = button(label, () => command(action));
-    el.title = description;
-    el.setAttribute('aria-label', description);
-    controlBox.append(el);
-    return { action, el };
-  });
-  timeline.addEventListener('change', () => command('seek', Number(timeline.value)));
-  now.append(current, timeline, times, controlBox);
-  external.append(create('span', t.other), ...['tidal', 'deezer'].map((service) =>
-    button(service === 'tidal' ? 'TIDAL' : 'Deezer', () => run(() => call('open', { url: musicLink(service, field.value) })))));
-  panel.append(header, modes, connectBox, nowWrap, form, status, collectionsBar, list, external, overlay);
+
+  panel.append(header, modes, setup, nowWrap, form, status, collectionsBar, list);
   root.replaceChildren(panel);
 
   function renderNow() {
     const valid = Boolean(state.id);
     nowWrap.hidden = !valid;
-    for (const row of list.children) row.classList.toggle('is-on', valid && row.dataset.id === String(state.id));
     current.textContent = [state.title, state.artist].filter(Boolean).join(' · ');
     timeline.disabled = !state.duration;
     timeline.max = String(state.duration || 0);
     if (document.activeElement !== timeline) timeline.value = String(state.position || 0);
     times.textContent = `${clock(state.position)} / ${clock(state.duration)}`;
     for (const { action, el } of controls) {
-      el.hidden = (action === 'stop' && source === 'spotify') || (action === 'pause' && !state.playing) || (action === 'play' && state.playing);
-      el.disabled = !valid || state.loading;
+      el.hidden = (action === 'stop' && source === 'spotify') || (action === 'rewind' && source === 'spotify' && !state.duration) || (action === 'pause' && !state.playing) || (action === 'play' && state.playing);
+      el.disabled = !valid;
     }
+    panel.classList.toggle('is-playing', Boolean(valid && state.playing));
+    live.textContent = valid && state.playing ? '● ' + t.playing : '○';
+    for (const row of list.children) row.classList.toggle('is-on', valid && row.dataset.id === String(state.id));
     if (state.error) notify(state.error);
   }
 
@@ -323,13 +367,28 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     renderList();
   }
 
+  // the row of lists: yours on the phone, or your Spotify playlists (a row you slide sideways)
   function drawCollections() {
-    collectionsBar.hidden = source !== 'local';
+    const spotifyReady = source === 'spotify' && spotify.connected && spotify.lists !== false;
+    collectionsBar.hidden = !(source === 'local' || spotifyReady);
     collectionsBar.replaceChildren();
+    if (source === 'spotify') {
+      if (!spotifyReady) return;
+      const mine = button('♥︎ ' + t.library, () => loadSpotifyList('library'));
+      mine.setAttribute('aria-pressed', String(spotifyList === 'library'));
+      collectionsBar.append(mine);
+      for (const playlist of spotifyLists) {
+        const tab = button(playlist.name, () => loadSpotifyList(playlist.id));
+        tab.setAttribute('aria-pressed', String(spotifyList === playlist.id));
+        collectionsBar.append(tab);
+      }
+      return;
+    }
     const names = collectionText;
+    collectionsBar.append(picker);
     const all = button(names[1], () => { selectedList = ''; drawCollections(); renderList(); });
     all.setAttribute('aria-pressed', String(!selectedList));
-    const likes = button('♥\uFE0E ' + names[0], () => { selectedList = 'favorites'; drawCollections(); renderList(); });
+    const likes = button('♥︎ ' + names[0], () => { selectedList = 'favorites'; drawCollections(); renderList(); });
     likes.setAttribute('aria-pressed', String(selectedList === 'favorites'));
     collectionsBar.append(all, likes);
     for (const playlist of collections.playlists) {
@@ -359,9 +418,22 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     }
   }
 
+  // she answers at once: what you pressed shows now, and what Spotify or the phone say confirms it
+  const playItem = (item, queue) => {
+    state = { id: item.id, title: item.title, artist: item.artist, duration: item.duration || 0, position: 0, playing: true };
+    stamp = Date.now();
+    renderNow();
+    notify();
+    const done = source === 'local'
+      ? call('play', { id: item.id, queue })
+      : call('spotify-play', { id: item.id, list: spotifyList && spotifyList !== 'library' ? spotifyList : '' });
+    done.then(() => settle()).catch((e) => { notify(e || 'error'); settle(); });
+  };
+  const settle = () => { setTimeout(() => refreshState(true).catch(notify), 350); setTimeout(() => refreshState(true).catch(() => {}), 1400); };
+
   function renderList() {
     const terms = source === 'local' ? searchTerms(field.value) : [];
-    const selected = collections.playlists.find((list) => list.id === selectedList);
+    const selected = collections.playlists.find((entry) => entry.id === selectedList);
     const matches = items.filter((item) => {
       if (source === 'local' && selectedList === 'favorites' && !collections.favorites.includes(item.id)) return false;
       if (source === 'local' && selected && !selected.tracks.includes(item.id)) return false;
@@ -369,24 +441,25 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       return terms.every((term) => text.includes(term));
     });
     list.replaceChildren();
-    if (!matches.length && (source === 'local' || hasSearched)) {
-      list.append(create('li', items.length || hasSearched ? t.none : t.empty, 'music-status'));
+    const needSetup = source === 'spotify' && !spotify.connected;
+    setup.hidden = !needSetup;
+    if (!matches.length && !needSetup && (source === 'local' || hasSearched || spotifyList)) {
+      list.append(create('li', items.length || hasSearched ? t.none : (source === 'local' ? t.empty : t.noLists), 'music-status'));
     }
     // The index stays small and tracks are created only for the visible results.
     for (const item of matches.slice(0, 60)) {
       const row = create('li', '', 'music-tile');
       row.dataset.id = item.id;
       const label = [item.title, item.artist].filter(Boolean).join(' · ');
-      const play = button(`▶ ${label}`, () => run(async () => {
+      const play = button(`▶ ${label}`, () => {
         const ids = selectedList === 'favorites' ? collections.favorites : selected?.tracks;
         const queue = ids ? ids.filter((id) => items.some((track) => track.id === id)) : items.map((track) => track.id);
-        await call(source === 'local' ? 'play' : 'spotify-play', { id: item.id, ...(source === 'local' ? { queue } : {}) });
-        await refreshState(true);
-      }), 'music-track');
+        playItem(item, queue);
+      }, 'music-track');
       row.append(play);
       if (state.id && String(state.id) === String(item.id)) row.classList.add('is-on');
       if (source === 'local') {
-        const favorite = button(collections.favorites.includes(item.id) ? '♥\uFE0E' : '♡\uFE0E', () => run(async () => {
+        const favorite = button(collections.favorites.includes(item.id) ? '♥︎' : '♡︎', () => run(async () => {
           const favorites = collections.favorites.includes(item.id)
             ? collections.favorites.filter((id) => id !== item.id) : [...collections.favorites, item.id];
           await saveCollections({ ...collections, favorites });
@@ -416,7 +489,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
         const remove = button('×', () => run(async () => { await call('remove', { id: item.id }); await refreshLibrary(); await refreshState(true); }));
         remove.setAttribute('aria-label', `${t.remove}: ${label}`);
         row.append(remove);
-      } else if (item.url) row.append(button(t.external, () => run(() => call('open', { url: item.url }))));
+      }
       list.append(row);
     }
     if (matches.length > 60) list.append(create('li', `60 / ${matches.length}`, 'music-status'));
@@ -439,28 +512,42 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     hasSearched = true;
     renderList();
   }
+
+  // one of your Spotify lists ("library" = your liked songs)
+  function loadSpotifyList(id) {
+    spotifyList = id;
+    hasSearched = false;
+    drawCollections();
+    return run(async () => {
+      const serial = ++ask;
+      const result = await call('spotify-tracks', { list: id });
+      if (!alive || serial !== ask || source !== 'spotify') return;
+      items = Array.isArray(result) ? result : [];
+      renderList();
+    });
+  }
+
   async function refreshState(force = false) {
     const target = source;
-    if (source === 'spotify') {
-      if (!spotify.connected || (!force && Date.now() - lastSpotifyState < 15000)) return;
-      lastSpotifyState = Date.now();
-    }
-    const result = await call(target === 'local' ? 'state' : 'spotify-state');
-    if (!alive || source !== target) return;
-    state = result || {};
-    renderNow();
+    if (target === 'spotify' && !spotify.connected) return;
+    if (polling && !force) return;
+    polling = true;
+    try {
+      const result = await call(target === 'local' ? 'state' : 'spotify-state');
+      if (!alive || source !== target) return;
+      state = result || {};
+      stamp = Date.now();
+      renderNow();
+    } finally { polling = false; }
   }
+
   async function refresh() {
     if (!alive) return;
     const isLocal = source === 'local';
     local.setAttribute('aria-pressed', String(isLocal));
     stream.setAttribute('aria-pressed', String(!isLocal));
-    pickWrap.hidden = !isLocal;
-    scanner.hidden = !isLocal;
-    searchButton.hidden = isLocal;
-    connectBox.hidden = isLocal;
-    collectionsBar.hidden = !isLocal;
     if (isLocal) {
+      setup.hidden = true;
       const data = await call('collections-load').catch(() => ({}));
       collections = {
         favorites: Array.isArray(data?.favorites) ? data.favorites : [],
@@ -468,33 +555,61 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       };
       drawCollections();
       await refreshLibrary();
-    }
-    else {
+    } else {
       spotify = await call('spotify-status');
-      if (spotify.client && !client.value) client.value = spotify.client;
-      showRedirect(spotify.redirect);
-      login.hidden = spotify.connected || spotify.pending;
-      logout.hidden = !spotify.connected && !spotify.pending;
-      client.hidden = spotify.connected || spotify.pending;
-      spotifyNote.textContent = spotify.pending ? t.authorize : t.spotifyHow;
+      setup.hidden = spotify.connected;
+      searchButton.hidden = false;
       if (spotify.error) notify(spotify.error);
+      else if (spotify.connected && spotify.lists === false) status.textContent = t.relink;
+      if (spotify.connected && spotify.lists !== false && !spotifyLists.length) {
+        spotifyLists = await call('spotify-playlists').catch((e) => { notify(e); return []; });
+        if (!Array.isArray(spotifyLists)) spotifyLists = [];
+      }
+      drawCollections();
+      if (spotify.connected && spotify.lists !== false && !spotifyList && !hasSearched && !items.length) {
+        spotifyList = 'library';
+        drawCollections();
+        const result = await call('spotify-tracks', { list: 'library' }).catch((e) => { notify(e); return []; });
+        items = Array.isArray(result) ? result : [];
+      }
       renderList();
     }
     await refreshState(true);
     renderNow();
   }
+
   function command(action, ms = 0) {
-    return run(async () => {
-      await call(source === 'local' ? 'control' : 'spotify-control', { action, ms });
-      if (source === 'spotify') await new Promise((done) => setTimeout(done, 250));
-      await refreshState(true);
-    });
+    // what you pressed shows at once; the answer confirms it a moment later
+    if (action === 'pause') state = { ...state, playing: false, position: livePosition() };
+    if (action === 'play') state = { ...state, playing: true };
+    if (action === 'seek') state = { ...state, position: ms };
+    stamp = Date.now();
+    renderNow();
+    notify();
+    return call(source === 'local' ? 'control' : 'spotify-control', { action, ms })
+      .then(() => (source === 'spotify' ? new Promise((done) => setTimeout(done, action === 'next' || action === 'previous' ? 450 : 200)) : null))
+      .then(() => refreshState(true))
+      .catch((e) => { notify(e || 'error'); return refreshState(true).catch(() => {}); });
   }
-  const timer = setInterval(() => {
-    if (!alive || document.hidden || busy || root.closest('[hidden]') || root.classList.contains('page') && !root.classList.contains('is-on')) return;
+  const livePosition = () => Math.min(state.duration || Infinity, (state.position || 0) + (state.playing ? Date.now() - stamp : 0));
+
+  // the line of time keeps moving between answers; the phone/Spotify are asked again every second or two
+  let slow = 0;
+  const tick = setInterval(() => {
+    if (!alive || document.hidden || root.closest('[hidden]') || (root.classList.contains('page') && !root.classList.contains('is-on'))) return;
+    if (state.playing && state.duration && document.activeElement !== timeline) {
+      const at = livePosition();
+      timeline.value = String(at);
+      times.textContent = `${clock(at)} / ${clock(state.duration)}`;
+    }
+    slow += 250;
+    if (slow < (source === 'spotify' ? 2500 : 1000)) return;
+    slow = 0;
+    if (busy) return;
     if (source === 'spotify' && spotify.pending) refresh().catch(notify);
     else refreshState().catch(notify);
-  }, 1500);
+  }, 250);
+
   run(async () => {
     await refresh();
     if (source === 'spotify' && query) await search();
@@ -502,13 +617,12 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   return {
     show: () => run(refresh),
     importDone: () => refreshLibrary().catch(notify),
-    importFailed: () => notify('error'),
     find: (value) => {
       field.value = value || '';
       if (field.value) { form.hidden = false; searchToggle.setAttribute('aria-expanded', 'true'); }
       if (source === 'spotify') run(search);
       else renderList();
     },
-    close: () => { alive = false; clearInterval(timer); },
+    close: () => { alive = false; clearInterval(tick); },
   };
 }

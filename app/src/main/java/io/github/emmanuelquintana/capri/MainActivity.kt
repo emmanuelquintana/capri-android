@@ -14,6 +14,7 @@ import android.text.TextPaint
 import android.text.style.MetricAffectingSpan
 import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.inputmethod.InputMethodManager
@@ -280,6 +281,8 @@ class MainActivity : Activity() {
         for (k in personalKids) child(k, personal)
         groups += Group("personal", "person", Hud.YELLOW, R.string.settings_personal, R.string.settings_personal_how, personal)
         groups += Group("voice", "mic", Hud.MANE, R.string.settings_voice_screen, R.string.settings_voice_screen_how, voice)
+        groups += Group("player", "music", Hud.CYAN, R.string.g_player, R.string.g_player_how, playerPage())
+        child(spotifyGuide, groups.last().page)
         groups += Group("perms", "shield", Hud.GREEN, R.string.g_perms, R.string.g_perms_how, permsPage())
         groups += Group("ai", "globe", Hud.CYAN, R.string.g_ai, R.string.g_ai_how, aiLangPage())
         groups += Group("her", "spark", Hud.MANE, R.string.settings_her, R.string.g_her_how, herPage())
@@ -2315,6 +2318,107 @@ class MainActivity : Activity() {
     // (1.13.0, Emma: "la música abre como en otra ventana, que sea una pestaña como las demás") her music page lives in the tab
     private fun musicPage() = music.build()
 
+
+    // ---------- (1.13.0, Emma: "en esa pantalla solo debe estar el reproductor, los ajustes van en ajustes") Ajustes › Reproductor ----------
+
+    private var playerDraw: () -> Unit = {}
+    private lateinit var spotifyGuide: View
+
+    private fun playerPage(): View {
+        spotifyGuide = spotifyGuidePage()
+        return page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.g_player)))
+        addView(ui.text(getString(R.string.g_player_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        addView(spotifyCard(), ui.block(16))
+        // the services without a connection: they open in their own app or site
+        addView(ui.card(Hud.YELLOW).apply {
+            addView(ui.label(getString(R.string.player_services), Hud.YELLOW))
+            val row = ui.row()
+            row.addView(ui.button("TIDAL ↗", Ui.Kind.LINE) { runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl("https://listen.tidal.com/") } },
+                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(8) })
+            row.addView(ui.button("DEEZER ↗", Ui.Kind.LINE) { runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl("https://www.deezer.com/") } },
+                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(row, ui.block(10))
+        }, ui.block(14))
+        }
+    }
+
+    private fun spotifyCard(): LinearLayout = ui.card(Hud.GREEN).apply {
+        addView(ui.label("Spotify"))
+        val state = ui.text("", 13f, Hud.PAPER_2, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        addView(state, ui.block(8))
+        val client = ui.field(getString(R.string.player_client)).apply { filters = arrayOf(android.text.InputFilter.LengthFilter(32)) }
+        val box = ui.col()
+        addView(box, ui.block(4))
+        fun draw() {
+            val st = Spotify.status(this@MainActivity)
+            val connected = st.optBoolean("connected")
+            val wait = st.optBoolean("pending")
+            state.text = when {
+                connected && !st.optBoolean("lists") -> getString(R.string.player_on) + " · " + getString(R.string.player_relink)
+                connected -> getString(R.string.player_on)
+                wait -> getString(R.string.player_wait)
+                else -> getString(R.string.player_off)
+            }
+            state.setTextColor(if (connected) Hud.GREEN else Hud.PAPER_2)
+            box.removeAllViews()
+            if (!connected) {
+                (client.parent as? ViewGroup)?.removeView(client)
+                val saved = st.optString("client")
+                if (client.text.isNullOrEmpty() && saved.isNotEmpty()) client.setText(saved)
+                box.addView(ui.withPaste(client), ui.block(4))
+            }
+            // to connect (or to give the lists' permission again): the same button
+            box.addView(ui.button(getString(R.string.player_connect) + " ›", Ui.Kind.GREEN) {
+                hideKeyboard()
+                val id = if (connected) st.optString("client") else client.text.toString()
+                Threads.make {
+                    val why = runCatching { Spotify.connect(this@MainActivity, id) }.exceptionOrNull()
+                    runOnUiThread {
+                        if (why != null) Toast.makeText(this@MainActivity, R.string.player_err, Toast.LENGTH_LONG).show()
+                        draw()
+                    }
+                }.start()
+            }, ui.block(10))
+            if (connected) box.addView(ui.button(getString(R.string.player_disconnect), Ui.Kind.LINE) { Spotify.disconnect(this@MainActivity); draw() }, ui.block(8))
+            // the address to register in Spotify's dashboard, and how to
+            box.addView(ui.text(getString(R.string.player_redirect), 13f, Hud.PAPER, ui.head), ui.block(16))
+            box.addView(ui.text(Spotify.REDIRECT, 13f, Hud.CYAN, ui.mono), ui.block(4))
+            val copy = ui.button(getString(R.string.player_copy), Ui.Kind.LINE) {
+                (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Spotify redirect URI", Spotify.REDIRECT))
+                Toast.makeText(this@MainActivity, R.string.player_copied, Toast.LENGTH_SHORT).show()
+            }
+            box.addView(copy, ui.block(8))
+            box.addView(ui.button(getString(R.string.player_guide) + " ›", Ui.Kind.LINE) { openSub(spotifyGuide) }, ui.block(8))
+        }
+        playerDraw = { if (!client.hasFocus()) draw() }
+        draw()
+    }
+
+    /** The steps to connect Spotify, as one of her screens (Ajustes › Reproductor › Cómo conectar Spotify). */
+    private fun spotifyGuidePage() = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.player_guide)))
+        val steps = listOf(R.string.player_step1, R.string.player_step2, R.string.player_step3)
+        for ((i, step) in steps.withIndex()) {
+            addView(ui.card(if (i == 1) Hud.CYAN else Hud.LINE_STRONG).apply {
+                addView(ui.text(getString(step), 15f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.18f) })
+                if (i == 0) addView(ui.button(getString(R.string.player_dashboard) + " ↗", Ui.Kind.LINE) {
+                    runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl("https://developer.spotify.com/dashboard") }
+                }, ui.block(10))
+                if (i == 1) {
+                    addView(ui.text(Spotify.REDIRECT, 14f, Hud.CYAN, ui.mono), ui.block(8))
+                    addView(ui.button(getString(R.string.player_copy), Ui.Kind.LINE) {
+                        (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Spotify redirect URI", Spotify.REDIRECT))
+                        Toast.makeText(this@MainActivity, R.string.player_copied, Toast.LENGTH_SHORT).show()
+                    }, ui.block(10))
+                }
+            }, ui.block(12))
+        }
+        addView(ui.text(getString(R.string.player_note), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(14))
+    }
+
     private fun settingsPage() = page {
         addView(ui.label(getString(R.string.tab_settings)))
         val query = ui.field(getString(R.string.settings_search)).apply {
@@ -2937,6 +3041,7 @@ class MainActivity : Activity() {
         chat.status()
         sleepDraw()
         neuroDraw()
+        playerDraw()
         val running = CapriService.running
         statusDot.background = Hud.Plate(if (running) Hud.GREEN else Hud.RED, 0, cut = 0f, stroke = 0f, offset = 0f)
         statusWord.text = getString(if (running) R.string.main_status_on else R.string.main_status_off)
@@ -3162,6 +3267,12 @@ class MainActivity : Activity() {
         const val TAB_SETTINGS = 6
         const val TAB_MUSIC = 7 // (1.13.0)
         const val EXTRA_MUSIC_QUERY = "musicQuery"
+
+        /** Ajustes › Reproductor (Spotify's setup lives there, not in the music tab). */
+        fun openPlayerSettings(c: android.content.Context) {
+            c.startActivity(Intent(c, MainActivity::class.java).putExtra(EXTRA_TAB, TAB_SETTINGS).putExtra(EXTRA_SUB, "player")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
 
         /** Her music tab, with a song or artist already in its search (when she can't just play it). */
         fun openMusic(c: android.content.Context, query: String = "") {

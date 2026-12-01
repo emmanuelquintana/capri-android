@@ -930,4 +930,25 @@
     <string name="xmas_ask_how">Tuyết, đèn và những câu nói Giáng sinh của cô ấy. Bạn có thể đổi bất cứ lúc nào trong Cài đặt › Cô ấy.</string>
     <string name="xmas_yes">Có, bật lên</string>
     <string name="xmas_no">Không, cảm ơn</string>
+    <!-- (1.13.0) Ajustes › Reproductor -->
+    <string name="g_player">Trình phát</string>
+    <string name="g_player_how">Kết nối Spotify và chọn cách phát nhạc.</string>
+    <string name="player_off">Chưa kết nối</string>
+    <string name="player_on">Đã kết nối</string>
+    <string name="player_wait">Đang chờ Spotify…</string>
+    <string name="player_relink">Kết nối lại Spotify trong Cài đặt › Trình phát để xem danh sách.</string>
+    <string name="player_client">Client ID Spotify</string>
+    <string name="player_connect">Kết nối Spotify</string>
+    <string name="player_disconnect">Ngắt kết nối</string>
+    <string name="player_guide">Kết nối Spotify</string>
+    <string name="player_step1">1. Mở bảng Spotify for Developers và tạo ứng dụng.</string>
+    <string name="player_step2">2. Thêm địa chỉ này vào Redirect URIs và lưu.</string>
+    <string name="player_step3">3. Sao chép Client ID, dán bên dưới và cấp quyền cho Capri.</string>
+    <string name="player_dashboard">Mở bảng Spotify</string>
+    <string name="player_copy">Sao chép địa chỉ</string>
+    <string name="player_copied">Đã sao chép</string>
+    <string name="player_note">Cần Spotify Premium. Trong chế độ phát triển, thêm tài khoản thử nghiệm ở Users and Access. Mở Spotify trên thiết bị phát.</string>
+    <string name="player_redirect">Địa chỉ chuyển hướng (Redirect URI)</string>
+    <string name="player_services">Dịch vụ khác</string>
+    <string name="player_err">Không thể hoàn tất thao tác.</string>
 </resources>

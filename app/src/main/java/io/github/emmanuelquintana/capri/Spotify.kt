@@ -15,7 +15,8 @@ import java.security.SecureRandom
 object Spotify {
     private const val ACCOUNT = "https://accounts.spotify.com"
     private const val API = "https://api.spotify.com/v1"
-        private const val SCOPE = "user-read-playback-state user-modify-playback-state"
+        private const val SCOPE = "user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative user-library-read"
+    private val NEED = SCOPE.split(" ")
     private data class Token(val access: String, val expires: Long)
     private var token: Token? = null
         private var issue = ""
@@ -28,6 +29,7 @@ object Spotify {
     @Synchronized
     fun status(c: Context) = JSONObject().put("connected", connected(c)).put("pending", exchanging || waiting?.let { it.until > SystemClock.elapsedRealtime() } == true)
         .put("client", prefs(c).getString("client", "").orEmpty()).put("error", issue).put("redirect", REDIRECT)
+        .put("lists", connected(c) && (prefs(c).getString("scope", "") ?: "").split(" ").containsAll(NEED))
 
     private fun encode(bytes: ByteArray) = Base64.encodeToString(bytes, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
     private fun randomKey() = encode(ByteArray(32).also { random.nextBytes(it) })
@@ -107,6 +109,7 @@ object Spotify {
         require(refresh.isNotBlank() && access.isNotBlank()) { "account" }
         if (!connected(c) || refresh != previous) prefs(c).edit().putString("client", client)
             .putString("refresh", Store(c).seal(refresh)).apply()
+        reply.optString("scope").takeIf { it.isNotBlank() }?.let { prefs(c).edit().putString("scope", it).apply() }
         token = Token(access, SystemClock.elapsedRealtime() + (reply.optLong("expires_in", 3600) - 45).coerceAtLeast(30) * 1000)
     }
 
@@ -138,8 +141,8 @@ object Spotify {
             return when (val code = conn.responseCode) {
                 204 -> JSONObject()
                 in 200..299 -> conn.inputStream.bufferedReader().use { JSONObject(it.readText()) }
-                400, 401 -> error("account")
-                403 -> error("premium")
+                401 -> error("account")
+                403 -> error(if (conn.errorStream?.bufferedReader()?.use { it.readText() }?.contains("scope", true) == true) "scope" else "premium")
                 404 -> error("device")
                 429 -> error("rate")
                 else -> error("HTTP $code")
@@ -170,6 +173,67 @@ object Spotify {
         .put("duration", item.optLong("duration_ms"))
         .put("url", "https://open.spotify.com/track/${item.optString("id")}")
 
+    fun playlists(c: Context): JSONArray {
+        val result = JSONArray()
+        var path: String? = "/me/playlists?limit=50"
+        var pages = 0
+        while (path != null && pages++ < 4) {
+            val page = api(c, path)
+            val items = page.optJSONArray("items")
+            for (n in 0 until (items?.length() ?: 0)) {
+                val p = items?.optJSONObject(n) ?: continue
+                result.put(JSONObject().put("id", p.optString("id")).put("name", p.optString("name"))
+                    .put("total", p.optJSONObject("tracks")?.optInt("total") ?: p.optJSONObject("items")?.optInt("total") ?: 0))
+            }
+            path = page.optString("next").takeIf { it.startsWith("$API/") }?.removePrefix(API)
+        }
+        return result
+    }
+
+    /** "library" = your liked songs; otherwise a playlist's id. */
+    fun listTracks(c: Context, list: String): JSONArray {
+        val result = JSONArray()
+        if (list == "library") {
+            val items = api(c, "/me/tracks?limit=50").optJSONArray("items")
+            for (n in 0 until (items?.length() ?: 0)) items?.optJSONObject(n)?.optJSONObject("track")?.let { if (it.optString("id").isNotBlank()) result.put(track(it)) }
+            return result
+        }
+        require(list.matches(Regex("[a-zA-Z0-9]{22}"))) { "track" }
+        val page = runCatching { api(c, "/playlists/$list/tracks?limit=100") }.getOrElse { api(c, "/playlists/$list/items?limit=100") }
+        val items = page.optJSONArray("items")
+        for (n in 0 until (items?.length() ?: 0)) {
+            val row = items?.optJSONObject(n) ?: continue
+            val t = row.optJSONObject("track") ?: row.optJSONObject("item") ?: continue
+            if (t.optString("id").isNotBlank() && !t.optBoolean("is_local")) result.put(track(t))
+        }
+        return result
+    }
+
+    /** Play a song (inside its list when you chose it from one), moving playback to this phone when nothing is active. */
+    fun playTrack(c: Context, id: String, list: String = "") {
+        require(id.matches(Regex("[a-zA-Z0-9]{22}"))) { "track" }
+        val body = JSONObject().apply {
+            if (list.matches(Regex("[a-zA-Z0-9]{22}"))) {
+                put("context_uri", "spotify:playlist:$list")
+                put("offset", JSONObject().put("uri", "spotify:track:$id"))
+            } else put("uris", JSONArray(listOf("spotify:track:$id")))
+        }.toString()
+        withDevice(c) { api(c, "/me/player/play", "PUT", body) }
+    }
+
+    /** Runs [call]; with no active device (404) it picks one (this phone first) and tries again. */
+    private fun withDevice(c: Context, call: () -> Unit) {
+        try { call() } catch (e: IllegalStateException) {
+            if (e.message != "device") throw e
+            val list = api(c, "/me/player/devices").optJSONArray("devices") ?: throw e
+            val devices = (0 until list.length()).mapNotNull { list.optJSONObject(it) }.filter { !it.optBoolean("is_restricted") }
+            val pick = devices.firstOrNull { it.optBoolean("is_active") } ?: devices.firstOrNull { it.optString("type") == "Smartphone" } ?: devices.firstOrNull() ?: throw e
+            api(c, "/me/player", "PUT", JSONObject().put("device_ids", JSONArray(listOf(pick.optString("id")))).put("play", false).toString())
+            Thread.sleep(500)
+            call()
+        }
+    }
+
     fun state(c: Context): JSONObject {
         val player = api(c, "/me/player")
         val item = player.optJSONObject("item") ?: return JSONObject()
@@ -178,14 +242,9 @@ object Spotify {
 
     fun control(c: Context, action: String, id: String = "", ms: Long = 0) {
         when (action) {
-            "play" -> {
-                require(id.isEmpty() || id.matches(Regex("[a-zA-Z0-9]{22}"))) { "track" }
-                api(c, "/me/player/play", "PUT", id.takeIf { it.isNotEmpty() }?.let {
-                    JSONObject().put("uris", JSONArray(listOf("spotify:track:$it"))).toString()
-                })
-            }
-            "pause" -> api(c, "/me/player/pause", "PUT")
-            "next", "previous" -> api(c, "/me/player/$action", "POST")
+            "play" -> if (id.isNotEmpty()) playTrack(c, id) else withDevice(c) { api(c, "/me/player/play", "PUT") }
+            "pause" -> withDevice(c) { api(c, "/me/player/pause", "PUT") }
+            "next", "previous" -> withDevice(c) { api(c, "/me/player/$action", "POST") }
             "seek" -> api(c, "/me/player/seek?position_ms=${ms.coerceAtLeast(0)}", "PUT")
             "rewind" -> control(c, "seek", ms = (state(c).optLong("position") - 10_000).coerceAtLeast(0))
             "toggle" -> control(c, if (state(c).optBoolean("playing")) "pause" else "play")

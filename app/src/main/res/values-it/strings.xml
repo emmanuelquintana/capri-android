@@ -934,4 +934,25 @@
     <string name="xmas_ask_how">Fiocchi di neve, lucine e frasi di Natale da parte sua. Puoi cambiarla quando vuoi in Impostazioni › Lei.</string>
     <string name="xmas_yes">Sì, attiva</string>
     <string name="xmas_no">No, grazie</string>
+    <!-- (1.13.0) Ajustes › Reproductor -->
+    <string name="g_player">Lettore</string>
+    <string name="g_player_how">Collega Spotify e scegli come suona la musica.</string>
+    <string name="player_off">Non collegato</string>
+    <string name="player_on">Collegato</string>
+    <string name="player_wait">In attesa di Spotify…</string>
+    <string name="player_relink">Ricollega Spotify in Impostazioni › Lettore per vedere le playlist.</string>
+    <string name="player_client">ID client Spotify</string>
+    <string name="player_connect">Collega Spotify</string>
+    <string name="player_disconnect">Scollega</string>
+    <string name="player_guide">Come collegare Spotify</string>
+    <string name="player_step1">1. Apri la dashboard Spotify for Developers e crea un’app.</string>
+    <string name="player_step2">2. Aggiungi questo indirizzo in Redirect URIs e salva.</string>
+    <string name="player_step3">3. Copia il Client ID, incollalo qui sotto e autorizza Capri.</string>
+    <string name="player_dashboard">Apri dashboard Spotify</string>
+    <string name="player_copy">Copia indirizzo</string>
+    <string name="player_copied">Copiato</string>
+    <string name="player_note">Serve Spotify Premium. In modalità sviluppo aggiungi gli account di prova in Users and Access. Apri Spotify sul dispositivo di riproduzione.</string>
+    <string name="player_redirect">Indirizzo di ritorno (Redirect URI)</string>
+    <string name="player_services">Altri servizi</string>
+    <string name="player_err">Impossibile completare l’azione.</string>
 </resources>
