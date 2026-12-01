@@ -1336,6 +1336,11 @@ class MainActivity : Activity() {
             addView(choice(listOf(R.string.notice_all to false, R.string.notice_selected to true),
                 { NoticePolicy(this@MainActivity).selectedOnly }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).selectedOnly = it }, ui.block(6))
             addView(noticeAppsChoice(), ui.block(8))
+            // (1.13.0) she reads them out: only who it is from, or the message too (off unless you choose)
+            addView(ui.text(getString(R.string.notice_read), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.notice_read_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to "off", R.string.notice_read_whoopt to "who", R.string.notice_read_fullopt to "full"),
+                { NoticePolicy(this@MainActivity).read }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).read = it }, ui.block(6))
         }, ui.block(16))
 
         // peeking in your notification panel (1.9.0, PeekService.kt): only with Android's Accessibility,

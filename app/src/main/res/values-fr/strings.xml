@@ -928,4 +928,11 @@
     <string name="cast_stop">Arrêter la projection</string>
     <string name="cast_none">Je ne trouve pas d’autre écran. Branche-en un par HDMI, USB-C ou sans fil et réessaie.</string>
     <string name="cast_need_capri">Allume d’abord Capri (Démarrer Capri).</string>
+    <string name="notice_read">Lire à voix haute</string>
+    <string name="notice_read_how">Capri te dit de qui vient la notification ; avec « Complet » elle lit aussi le message (à éviter s’il y a du monde). Au plus une toutes les 6 secondes, sans lire celles qui masquent leur contenu.</string>
+    <string name="notice_read_whoopt">Qui</string>
+    <string name="notice_read_fullopt">Complet</string>
+    <string name="notice_read_app">Tu as une notification de %1$s.</string>
+    <string name="notice_read_who">%1$s : %2$s t’a écrit.</string>
+    <string name="notice_read_full">%1$s : %2$s dit : %3$s</string>
 </resources>

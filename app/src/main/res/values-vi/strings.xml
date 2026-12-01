@@ -913,4 +913,11 @@
     <string name="cast_stop">Dừng chiếu</string>
     <string name="cast_none">Không tìm thấy màn hình khác. Hãy kết nối qua HDMI, USB-C hoặc không dây rồi thử lại.</string>
     <string name="cast_need_capri">Hãy bật Capri trước.</string>
+    <string name="notice_read">Đọc to</string>
+    <string name="notice_read_how">Capri nói thông báo từ ai; với «Đầy đủ» cô ấy đọc cả tin nhắn (đừng dùng khi có người xung quanh). Tối đa 6 giây một lần, không đọc thông báo ẩn nội dung.</string>
+    <string name="notice_read_whoopt">Ai gửi</string>
+    <string name="notice_read_fullopt">Đầy đủ</string>
+    <string name="notice_read_app">Bạn có thông báo từ %1$s.</string>
+    <string name="notice_read_who">%1$s: %2$s nhắn cho bạn.</string>
+    <string name="notice_read_full">%1$s: %2$s nói: %3$s</string>
 </resources>

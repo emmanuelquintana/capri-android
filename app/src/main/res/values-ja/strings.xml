@@ -913,4 +913,11 @@
     <string name="cast_stop">映すのをやめる</string>
     <string name="cast_none">別の画面が見つかりません。HDMI、USB-C、ワイヤレスで接続してもう一度お試しください。</string>
     <string name="cast_need_capri">先にCapriを起動してください。</string>
+    <string name="notice_read">読み上げ</string>
+    <string name="notice_read_how">通知の送り主を声で教えます。「全文」ではメッセージも読み上げます（周りに人がいるときは避けてください）。6秒に1回まで、内容を隠す通知は読みません。</string>
+    <string name="notice_read_whoopt">送り主</string>
+    <string name="notice_read_fullopt">全文</string>
+    <string name="notice_read_app">%1$sから通知です。</string>
+    <string name="notice_read_who">%1$s：%2$sからです。</string>
+    <string name="notice_read_full">%1$s：%2$sより「%3$s」</string>
 </resources>

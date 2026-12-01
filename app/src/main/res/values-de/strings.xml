@@ -917,4 +917,11 @@
     <string name="cast_stop">Projektion beenden</string>
     <string name="cast_none">Ich finde keinen zweiten Bildschirm. Verbinde einen per HDMI, USB-C oder Wireless Display und versuche es erneut.</string>
     <string name="cast_need_capri">Schalte zuerst Capri ein.</string>
+    <string name="notice_read">Vorlesen</string>
+    <string name="notice_read_how">Capri sagt dir, von wem die Meldung ist; bei „Vollständig“ liest sie auch die Nachricht vor (nicht bei Leuten in der Nähe). Höchstens eine alle 6 Sekunden, nie Meldungen mit verborgenem Inhalt.</string>
+    <string name="notice_read_whoopt">Absender</string>
+    <string name="notice_read_fullopt">Vollständig</string>
+    <string name="notice_read_app">Du hast eine Meldung von %1$s.</string>
+    <string name="notice_read_who">%1$s: %2$s hat dir geschrieben.</string>
+    <string name="notice_read_full">%1$s: %2$s schreibt: %3$s</string>
 </resources>

@@ -929,4 +929,11 @@
     <string name="cast_stop">Stop casting</string>
     <string name="cast_none">I can’t find another screen. Connect one by HDMI, USB-C or wireless display and try again.</string>
     <string name="cast_need_capri">Turn Capri on first (Start Capri).</string>
+    <string name="notice_read">Read aloud</string>
+    <string name="notice_read_how">Capri tells you who the notice is from; with “Full” she also reads the message (don’t use it with people around). At most one every 6 seconds, and never notices that hide their content.</string>
+    <string name="notice_read_whoopt">Who</string>
+    <string name="notice_read_fullopt">Full</string>
+    <string name="notice_read_app">You have a notice from %1$s.</string>
+    <string name="notice_read_who">%1$s: %2$s wrote to you.</string>
+    <string name="notice_read_full">%1$s: %2$s says: %3$s</string>
 </resources>
