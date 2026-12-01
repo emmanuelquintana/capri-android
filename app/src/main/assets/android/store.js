@@ -159,11 +159,14 @@ export function store({ bridge, closet, lang }) {
       b.type = 'button';
       b.className = 'store__chip';
       b.classList.toggle('is-on', category === c.id);
-      b.textContent = `${c.name} · ${c.count}`;
+      b.textContent = c.name;
+      const n = document.createElement('small');
+      n.textContent = c.count;
+      b.append(n);
       b.addEventListener('click', () => { category = c.id; render(); list.scrollTop = 0; });
       return b;
     }));
-    catsEl.hidden = !cats.length;
+    catsEl.hidden = cats.length < 2; // (one category alone is no filter)
     if (!skins.length) return list.replaceChildren(message(w.empty));
     const items = shown();
     if (!items.length) return list.replaceChildren(message(w.noneHere));
@@ -278,7 +281,10 @@ export function store({ bridge, closet, lang }) {
     const foot = document.createElement('div');
     foot.className = 'store__foot';
     foot.append(how, heartButton(s));
-    el.append(frame, name, by, foot, actions(s, added, worn));
+    const kind = document.createElement('p');
+    kind.className = 'store__kind';
+    kind.textContent = catName(s);
+    el.append(frame, name, by, ...(kind.textContent ? [kind] : []), foot, actions(s, added, worn));
     el.addEventListener('click', (ev) => { if (!ev.target.closest('button')) showDetail(s); });
     return el;
   }
