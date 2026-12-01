@@ -31,6 +31,9 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Conversación continua más sólida:** usa la entrada de «llamada» del teléfono con cancelación de eco y de ruido, y se apaga sola tras 3 minutos de silencio.
 - «Ponte en vibración» y «sonido normal»: Capri cambia el timbre del teléfono por voz.
 - **Tienda comunitaria:** ahora tiene un buscador por nombre o autor.
+- **Modo Navidad (opcional):** copos de nieve, lucecitas y frases navideñas suyas. Al actualizar te pregunta si lo quieres; se cambia en Ajustes › Ella.
+- **100 frases nuevas con su voz** (30 de Navidad, que solo suenan con el modo encendido), en español e inglés. Capri las baja sola al abrir la app.
+- **3 minijuegos nuevos:** Atrapa regalos, Fusión y Carrera de dados.
 
 - **🛠️ Errores corregidos**
 - Ya se puede tocar «Aceptar» en el permiso de captura de pantalla: Capri se aparta mientras sale.

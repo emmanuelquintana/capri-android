@@ -441,6 +441,9 @@
         <item>Phản xạ</item>
         <item>Đoán số</item>
         <item>Lớn hay nhỏ</item>
+        <item>Hứng quà</item>
+        <item>Gộp số</item>
+        <item>Đua xúc xắc</item>
     </string-array>
     <string name="huawei_title">Huawei / Honor của bạn</string>
     <string name="huawei_how">Những điện thoại này đóng ứng dụng chạy nền và một số không có dịch vụ của Google. Ba bước để Capri hoạt động đầy đủ:</string>
@@ -920,4 +923,11 @@
     <string name="notice_read_app">Bạn có thông báo từ %1$s.</string>
     <string name="notice_read_who">%1$s: %2$s nhắn cho bạn.</string>
     <string name="notice_read_full">%1$s: %2$s nói: %3$s</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">Chế độ Giáng sinh</string>
+    <string name="xmas_how">Tuyết rơi, dây đèn nhấp nháy và những câu nói Giáng sinh của cô ấy. Tùy chọn: tắt cho đến khi bạn bật. Đứng yên nếu bạn đã tắt hoạt ảnh của cô ấy hoặc bật tiết kiệm pin.</string>
+    <string name="xmas_ask_title">Bạn muốn bật chế độ Giáng sinh không?</string>
+    <string name="xmas_ask_how">Tuyết, đèn và những câu nói Giáng sinh của cô ấy. Bạn có thể đổi bất cứ lúc nào trong Cài đặt › Cô ấy.</string>
+    <string name="xmas_yes">Có, bật lên</string>
+    <string name="xmas_no">Không, cảm ơn</string>
 </resources>

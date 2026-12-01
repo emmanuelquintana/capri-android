@@ -30,6 +30,9 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **More solid continuous conversation:** it uses the phone’s “call” input with echo and noise cancellation, and ends by itself after 3 minutes of silence.
 - “Put it on vibrate” and “normal sound”: Capri changes the phone’s ringer by voice.
 - **Community store:** now with a search box by name or author.
+- **Christmas mode (optional):** falling snow, string lights and her Christmas phrases. After updating she asks if you want it; change it in Settings › Her.
+- **100 new phrases in her voice** (30 Christmas ones, played only with the mode on), in Spanish and English. Capri downloads them by herself when you open the app.
+- **3 new mini-games:** Catch the gifts, Merge and Dice race.
 
 - **🛠️ Bugs fixed**
 - You can tap "Accept" on the screen capture permission again: Capri steps aside while it shows.

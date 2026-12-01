@@ -320,6 +320,9 @@ class MainActivity : Activity() {
             bottomMargin = ui.dpi(16)
         }
         root.addView(bar, barParams)
+        // (1.13.0) Christmas mode's snow and lights, over everything, never taking a tap
+        root.addView(xmasView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        xmasView.enable(Store(this).configFlag("xmas", false))
         shell = root
         pill = bar
         // Android 15 draws the app under the status and navigation bars: her pages start below the
@@ -346,6 +349,7 @@ class MainActivity : Activity() {
             if (typing) chat.setBottom(ui.dpi(8)) else roomUnderChat()
         }
         ui.underSystemBars(root) { top, bottom ->
+            xmasView.inset = top
             content.setPadding(0, top, 0, 0)
             // (1.11.0) the keyboard up (writing to her): the pill bar steps aside, her chat sits right on it
             val typing = bottom > ui.dpi(160)
@@ -361,7 +365,7 @@ class MainActivity : Activity() {
         intent?.getStringExtra(EXTRA_MUSIC_QUERY)?.let { music.find(it) }
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
-        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce()) inviteOnce() }, 1500)
+        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
     }
@@ -1269,6 +1273,13 @@ class MainActivity : Activity() {
         addView(backRow())
         addView(ui.label(getString(R.string.settings_her)))
         addView(ui.text(getString(R.string.g_her_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        // (1.13.0, Emma) Christmas mode: snow, lights and her Christmas phrases; off until you turn it on
+        addView(ui.card(Hud.GREEN, Hud.RED).apply {
+            addView(ui.label(getString(R.string.xmas_title), Hud.GREEN))
+            addView(ui.text(getString(R.string.xmas_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("xmas", false) }, { a, b -> a == b }) { setXmas(it) }, ui.block(8))
+        }, ui.block(10))
         // her on your screen: size, how lively, ghost mode
         addView(ui.card(Hud.YELLOW).apply {
             addView(ui.text(getString(R.string.settings_size), 14f, Hud.PAPER, ui.head), ui.block(10))
@@ -2118,13 +2129,74 @@ class MainActivity : Activity() {
      * siguiente vez en la actualización"): once, the first time the app opens with this version, if her
      * voice isn't here yet. Nothing is downloaded without a yes. True if it asked.
      */
+    // ---------- (1.13.0, Emma) Christmas mode: optional, off until you say yes ----------
+
+    private val xmasView by lazy { XmasView(this) }
+
+    /** Turn the mode on or off: the snow and lights here, her page's flag, and her phrase about it (voicelines.js). */
+    private fun setXmas(on: Boolean) {
+        CapriSettings.set(this, "xmas", on)
+        xmasView.enable(on)
+        // her page, if she's on, says her phrase for it (voicelines.js); if she's off, it's said from here
+        val live = CapriService.current?.takeIf { it.pageReady }?.overlay
+        if (live != null) live.emit("xmas:set", org.json.JSONObject().put("on", on).toString()) else xmasSay(if (on) "on" else "off")
+    }
+
+    /** One of her Christmas phrases out loud from here (the mode's question, with her pack installed). */
+    private fun xmasSay(kind: String) {
+        val lang = CapriVoice.voiceLang(Lang.current(this)) ?: return
+        val lib = CapriVoice.installed(lang) ?: return
+        if (!CapriVoice.clipsOn(this) || !Store(this).configFlag("speak", true)) return
+        val clip = lib.listClips().filter { it.eventId.startsWith("xmas.$kind.") }.randomOrNull() ?: return
+        val ears = CapriService.current?.ears
+        if (ears != null) {
+            ears.say(clip.text, lang, org.json.JSONObject().put("id", "xmas").put("clip", clip.id).put("kind", "event"))
+            return
+        }
+        preview?.let { runCatching { it.stop() } }
+        val store = Store(this)
+        val player = io.github.emmanuelquintana.voice.CapriVoiceClipPlayer(lib)
+        preview = player
+        runCatching {
+            player.playEvent("xmas", clip.eventId, clip.language, clip.emotion,
+                volume = store.configNumber("voiceClipVolume", 1.0).toFloat().coerceIn(0f, 1f),
+                speed = store.configNumber("voiceClipSpeed", 1.0).toFloat().coerceIn(0.75f, 1.25f)) { ev ->
+                if (ev.state.name in setOf("VOICE_FINISHED", "VOICE_CANCELLED", "VOICE_ERROR") && preview === player) preview = null
+            }
+        }
+    }
+
+    /** Once, after updating to this version: "¿Quieres activar el modo Navidad?" (snow shows behind while she asks). */
+    private fun xmasAskOnce(): Boolean {
+        val prefs = getSharedPreferences("app", MODE_PRIVATE)
+        if (wantsUpdate || prefs.getBoolean("xmasAsked", false)) return false
+        prefs.edit().putBoolean("xmasAsked", true).apply()
+        if (Store(this).configFlag("xmas", false)) return false
+        val dialog = android.app.Dialog(this)
+        val card = ui.card(Hud.GREEN, Hud.RED).apply {
+            addView(ui.label(getString(R.string.xmas_ask_title), Hud.GREEN))
+            addView(ui.text(getString(R.string.xmas_ask_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+            addView(ui.button(getString(R.string.xmas_yes), Ui.Kind.MAIN) { dialog.dismiss(); setXmas(true) }, ui.block(12))
+            addView(ui.button(getString(R.string.xmas_no), Ui.Kind.LINE) { dialog.dismiss() }, ui.block(8))
+        }
+        val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(pad)
+        dialog.setCancelable(false)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
+        dialog.show()
+        xmasSay("ask")
+        return true
+    }
+
     /** (1.11.0) Once per tour (its id in tour.json), after an update: "¿Quieres conocer lo nuevo?", then her tour. */
     private fun tourOnce(force: Boolean = false): Boolean {
         val prefs = getSharedPreferences("app", MODE_PRIVATE)
         val (id, steps) = Tour.load(this) ?: return false
         if (!force && (wantsUpdate || prefs.getString("tourSeen", null) == id)) return false
         prefs.edit().putString("tourSeen", id).apply()
-        val after = { if (!isFinishing) offerVoiceOnce() }
+        val after = { if (!isFinishing && !offerVoiceOnce()) xmasAskOnce() }
         val dialog = android.app.Dialog(this)
         val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
             addView(ui.label(getString(R.string.tour_ask_title)))
@@ -2905,9 +2977,9 @@ class MainActivity : Activity() {
         addView(ui.text(getString(R.string.you_games_how), 14f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.18f) }, ui.block(8))
         addView(ui.button(getString(R.string.games_open), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "games") }, ui.block(16))
         // each game, straight in
-        val games = listOf("chess" to "♞", "mines" to "✹", "cards" to "♠", "ttt" to "✕", "pong" to "◐", "rps" to "✊", "c4" to "◉", "memo" to "▣", "simon" to "◈", "react" to "⚡", "guess" to "#", "hilo" to "⇅")
+        val games = listOf("chess" to "♞", "mines" to "✹", "cards" to "♠", "ttt" to "✕", "pong" to "◐", "rps" to "✊", "c4" to "◉", "memo" to "▣", "simon" to "◈", "react" to "⚡", "guess" to "#", "hilo" to "⇅", "gifts" to "✦", "merge" to "▦", "dice" to "⚄")
         val names = resources.getStringArray(R.array.game_names)
-        val fresh = setOf("react", "guess", "hilo") // (1.12.0)
+        val fresh = setOf("gifts", "merge", "dice") // (1.13.0)
         var row: LinearLayout? = null
         for ((i, g) in games.withIndex()) {
             if (i % 3 == 0) row = ui.row().also { addView(it, ui.block(10)) }

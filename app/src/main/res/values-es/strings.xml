@@ -448,6 +448,9 @@
         <item>Reflejos</item>
         <item>Adivina el número</item>
         <item>Mayor o menor</item>
+        <item>Atrapa regalos</item>
+        <item>Fusión</item>
+        <item>Carrera de dados</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Tu Huawei / Honor</string>
@@ -935,4 +938,11 @@
     <string name="notice_read_app">Tienes un aviso de %1$s.</string>
     <string name="notice_read_who">%1$s: te escribe %2$s.</string>
     <string name="notice_read_full">%1$s: %2$s dice: %3$s</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">Modo Navidad</string>
+    <string name="xmas_how">Copos de nieve cayendo, lucecitas y sus frases navideñas. Es opcional: apagado hasta que lo enciendas. Se queda quieto si apagaste sus animaciones o tienes el ahorro de batería.</string>
+    <string name="xmas_ask_title">¿Quieres activar el modo Navidad?</string>
+    <string name="xmas_ask_how">Copos de nieve, lucecitas y frases navideñas de ella. Lo puedes cambiar cuando quieras en Ajustes › Ella.</string>
+    <string name="xmas_yes">Sí, activar</string>
+    <string name="xmas_no">No, gracias</string>
 </resources>

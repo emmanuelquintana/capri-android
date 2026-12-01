@@ -1873,6 +1873,7 @@ on('settings:apply', async (p = {}) => {
   // YouTube; and the voice's precision you picked, the one before)
   if (['youtube', 'spotify'].includes(p.musicApp)) updateConfig({ musicApp: p.musicApp });
   if (typeof p.voiceNeuralModel === 'string' && /^[\w.-]{1,40}$/.test(p.voiceNeuralModel)) updateConfig({ voiceNeuralModel: p.voiceNeuralModel });
+  if ('xmas' in p) updateConfig({ xmas: Boolean(p.xmas) }); // (1.13.0) Christmas mode (XmasView.kt, voicelines.js)
   if ('speak' in p) updateConfig({ speak: Boolean(p.speak) }); // (1.10.0) her voice on or off (Ears.kt reads it)
   // (1.12.0) «Olvidar claves» in the app: that service's saved keys gone (and not her AI anymore if it was)
   if (typeof p.forgetKey === 'string' && cfg.apiKeys?.[p.forgetKey]) {

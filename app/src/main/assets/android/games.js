@@ -560,6 +560,9 @@ const GAMES = [
   { id: 'react', icon: '⚡', how: 'reactHow', run: reflexes },
   { id: 'guess', icon: '#', how: 'guessHow', run: guessNumber },
   { id: 'hilo', icon: '⇅', how: 'hiloHow', run: higherLower },
+  { id: 'gifts', icon: '✦', how: 'giftsHow', run: giftCatch },
+  { id: 'merge', icon: '▦', how: 'mergeHow', run: mergeGame },
+  { id: 'dice', icon: '⚄', how: 'diceHow', run: diceRace },
 ];
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
 let current = null;
@@ -1991,6 +1994,306 @@ function higherLower(box) {
   up.addEventListener('click', () => choose(true));
   down.addEventListener('click', () => choose(false));
   say(W.hiloHow, 'grin');
+}
+
+// ---------- (1.13.0, Emma: "añade 3 minijuegos más") Atrapa regalos, Fusión, Carrera de dados ----------
+const W_113 = {
+  es: { gifts: 'Atrapa regalos', giftsHow: 'Mueve la cesta con el dedo. Regalos suman, carbón resta. 30 segundos.', merge: 'Fusión', mergeHow: 'Desliza para juntar números iguales y llega a la meta.', dice: 'Carrera de dados', diceHow: 'Tira y suma. Un 1 pierde el turno. Plántate para guardar tus puntos.',
+    goalTile: 'Meta {n}', score: 'Puntos', best: 'Récord', roll: 'Tirar', turnPts: 'Turno',
+    giftsGo: ['¡A atrapar!', 'Que no caiga ninguno.', 'Cesta lista.'], giftStar: ['¡Una estrella!', 'Brillante.'], giftCoal: ['Uy, carbón.', 'Eso no era regalo.', 'Portaste mal.'],
+    mergeBig: ['Eso crece rápido.', 'Mira esos números.', 'Vas muy bien.'], mergeStuck: ['Sin movimientos… llegaste a {n}.', 'Se llenó. Tu mejor ficha: {n}.'],
+    diceOne: ['¡Un 1! Pierdes el turno.', 'Uno. Qué mala suerte.'], diceHerOne: ['Un 1… no digas nada.', 'Ugh, un uno.'], diceHerHold: ['Me planto con {n}.', 'Guardo {n}. Suficiente.'] },
+  en: { gifts: 'Catch the gifts', giftsHow: 'Move the basket with your finger. Gifts add, coal subtracts. 30 seconds.', merge: 'Merge', mergeHow: 'Swipe to join equal numbers and reach the goal.', dice: 'Dice race', diceHow: 'Roll and add up. A 1 loses the turn. Hold to bank your points.',
+    goalTile: 'Goal {n}', score: 'Score', best: 'Best', roll: 'Roll', turnPts: 'Turn',
+    giftsGo: ['Catch them!', 'Don\'t drop a single one.', 'Basket ready.'], giftStar: ['A star!', 'Shiny.'], giftCoal: ['Ew, coal.', 'That wasn\'t a gift.', 'Naughty list.'],
+    mergeBig: ['That\'s growing fast.', 'Look at those numbers.', 'You\'re doing great.'], mergeStuck: ['No moves left… you got to {n}.', 'The board\'s full. Your best tile: {n}.'],
+    diceOne: ['A 1! Turn lost.', 'One. Bad luck.'], diceHerOne: ['A 1… say nothing.', 'Ugh, a one.'], diceHerHold: ['I\'ll hold at {n}.', 'Banking {n}. Enough.'] },
+  fr: { gifts: 'Attrape les cadeaux', giftsHow: 'Bouge le panier avec ton doigt. Les cadeaux ajoutent, le charbon retire. 30 secondes.', merge: 'Fusion', mergeHow: 'Glisse pour joindre les nombres égaux et atteindre l\'objectif.', dice: 'Course de dés', diceHow: 'Lance et additionne. Un 1 perd le tour. Garde pour mettre tes points à l\'abri.',
+    goalTile: 'Objectif {n}', score: 'Score', best: 'Record', roll: 'Lancer', turnPts: 'Tour',
+    giftsGo: ['Attrape-les !', 'N\'en laisse tomber aucun.', 'Panier prêt.'], giftStar: ['Une étoile !', 'Brillant.'], giftCoal: ['Beurk, du charbon.', 'Ce n\'était pas un cadeau.', 'Liste des vilains.'],
+    mergeBig: ['Ça monte vite.', 'Regarde ces nombres.', 'Tu gères.'], mergeStuck: ['Plus de coups… tu as atteint {n}.', 'Grille pleine. Ta meilleure tuile : {n}.'],
+    diceOne: ['Un 1 ! Tour perdu.', 'Un. Pas de chance.'], diceHerOne: ['Un 1… ne dis rien.', 'Ugh, un un.'], diceHerHold: ['Je garde {n}.', 'Je mets {n} de côté. Assez.'] },
+  pt: { gifts: 'Pegue os presentes', giftsHow: 'Mova a cesta com o dedo. Presentes somam, carvão tira. 30 segundos.', merge: 'Fusão', mergeHow: 'Deslize para juntar números iguais e chegar à meta.', dice: 'Corrida de dados', diceHow: 'Jogue e some. Um 1 perde a vez. Pare para guardar seus pontos.',
+    goalTile: 'Meta {n}', score: 'Pontos', best: 'Recorde', roll: 'Jogar', turnPts: 'Vez',
+    giftsGo: ['Pega pega!', 'Não deixe cair nenhum.', 'Cesta pronta.'], giftStar: ['Uma estrela!', 'Brilhante.'], giftCoal: ['Eca, carvão.', 'Isso não era presente.', 'Lista dos travessos.'],
+    mergeBig: ['Isso cresce rápido.', 'Olha esses números.', 'Você está indo bem.'], mergeStuck: ['Sem jogadas… você chegou a {n}.', 'Encheu. Sua melhor peça: {n}.'],
+    diceOne: ['Um 1! Perdeu a vez.', 'Um. Azar.'], diceHerOne: ['Um 1… não diga nada.', 'Ugh, um um.'], diceHerHold: ['Paro em {n}.', 'Guardo {n}. Chega.'] },
+  ru: { gifts: 'Лови подарки', giftsHow: 'Двигай корзину пальцем. Подарки прибавляют, уголь отнимает. 30 секунд.', merge: 'Слияние', mergeHow: 'Свайпай, чтобы соединять одинаковые числа и дойти до цели.', dice: 'Гонка костей', diceHow: 'Бросай и суммируй. Единица сжигает ход. Остановись, чтобы сохранить очки.',
+    goalTile: 'Цель {n}', score: 'Очки', best: 'Рекорд', roll: 'Бросить', turnPts: 'Ход',
+    giftsGo: ['Лови!', 'Ни одного не упусти.', 'Корзина готова.'], giftStar: ['Звезда!', 'Блестяще.'], giftCoal: ['Фу, уголь.', 'Это не подарок.', 'Список шалунов.'],
+    mergeBig: ['Быстро растёт.', 'Смотри, какие числа.', 'У тебя отлично выходит.'], mergeStuck: ['Ходов нет… ты дошёл до {n}.', 'Поле заполнено. Лучшая плитка: {n}.'],
+    diceOne: ['Единица! Ход потерян.', 'Один. Не повезло.'], diceHerOne: ['Единица… молчи.', 'Ох, единица.'], diceHerHold: ['Останавливаюсь на {n}.', 'Сохраняю {n}. Хватит.'] },
+  vi: { gifts: 'Hứng quà', giftsHow: 'Kéo giỏ bằng ngón tay. Quà thì cộng, than thì trừ. 30 giây.', merge: 'Gộp số', mergeHow: 'Vuốt để gộp các số giống nhau và đạt mục tiêu.', dice: 'Đua xúc xắc', diceHow: 'Tung và cộng dồn. Ra số 1 là mất lượt. Dừng lại để giữ điểm.',
+    goalTile: 'Mục tiêu {n}', score: 'Điểm', best: 'Kỷ lục', roll: 'Tung', turnPts: 'Lượt',
+    giftsGo: ['Hứng nào!', 'Đừng để rơi cái nào.', 'Giỏ sẵn sàng.'], giftStar: ['Một ngôi sao!', 'Lấp lánh.'], giftCoal: ['Ôi, than.', 'Đó đâu phải quà.', 'Danh sách hư.'],
+    mergeBig: ['Lớn nhanh quá.', 'Nhìn mấy con số kìa.', 'Bạn chơi tốt đó.'], mergeStuck: ['Hết nước đi… bạn đạt {n}.', 'Đầy bảng rồi. Ô lớn nhất: {n}.'],
+    diceOne: ['Số 1! Mất lượt.', 'Một. Xui ghê.'], diceHerOne: ['Số 1… đừng nói gì.', 'Ugh, số một.'], diceHerHold: ['Mình dừng ở {n}.', 'Giữ {n}. Đủ rồi.'] },
+  ja: { gifts: 'プレゼントキャッチ', giftsHow: '指でカゴを動かして。プレゼントは加点、石炭は減点。30秒。', merge: 'マージ', mergeHow: 'スワイプして同じ数字を合体、目標を目指そう。', dice: 'ダイスレース', diceHow: '振って足していく。1が出たらターン終了。止めると得点を確保。',
+    goalTile: '目標 {n}', score: 'スコア', best: 'ベスト', roll: '振る', turnPts: 'ターン',
+    giftsGo: ['キャッチして！', '1個も落とさないでね。', 'カゴ準備OK。'], giftStar: ['星だ！', 'ピカピカ。'], giftCoal: ['うわ、石炭。', 'それはプレゼントじゃないよ。', 'わる子リスト行き。'],
+    mergeBig: ['どんどん育つね。', 'すごい数字。', 'いい調子だよ。'], mergeStuck: ['もう動けない…{n}まで行ったね。', '盤面がいっぱい。最大タイルは{n}。'],
+    diceOne: ['1！ターン終了。', '1か。ついてないね。'], diceHerOne: ['1…何も言わないで。', 'うっ、1。'], diceHerHold: ['{n}でストップ。', '{n}を確保。十分。'] },
+  de: { gifts: 'Geschenke fangen', giftsHow: 'Bewege den Korb mit dem Finger. Geschenke zählen, Kohle zieht ab. 30 Sekunden.', merge: 'Verschmelzen', mergeHow: 'Wische, um gleiche Zahlen zu verbinden und das Ziel zu erreichen.', dice: 'Würfelrennen', diceHow: 'Würfle und addiere. Eine 1 verliert den Zug. Halte, um deine Punkte zu sichern.',
+    goalTile: 'Ziel {n}', score: 'Punkte', best: 'Rekord', roll: 'Würfeln', turnPts: 'Zug',
+    giftsGo: ['Fang sie!', 'Lass keins fallen.', 'Korb bereit.'], giftStar: ['Ein Stern!', 'Glänzend.'], giftCoal: ['Bäh, Kohle.', 'Das war kein Geschenk.', 'Liste der Unartigen.'],
+    mergeBig: ['Das wächst schnell.', 'Schau dir die Zahlen an.', 'Läuft bei dir.'], mergeStuck: ['Keine Züge mehr… du kamst auf {n}.', 'Brett voll. Dein bester Stein: {n}.'],
+    diceOne: ['Eine 1! Zug verloren.', 'Eins. Pech.'], diceHerOne: ['Eine 1… sag nichts.', 'Uff, eine Eins.'], diceHerHold: ['Ich halte bei {n}.', 'Sichere {n}. Reicht.'] },
+  it: { gifts: 'Prendi i regali', giftsHow: 'Muovi il cesto col dito. I regali sommano, il carbone toglie. 30 secondi.', merge: 'Fusione', mergeHow: 'Scorri per unire i numeri uguali e raggiungere l\'obiettivo.', dice: 'Corsa di dadi', diceHow: 'Lancia e somma. Un 1 perde il turno. Fermati per tenere i punti.',
+    goalTile: 'Obiettivo {n}', score: 'Punti', best: 'Record', roll: 'Lancia', turnPts: 'Turno',
+    giftsGo: ['Prendili!', 'Non farne cadere nessuno.', 'Cesto pronto.'], giftStar: ['Una stella!', 'Brillante.'], giftCoal: ['Bleah, carbone.', 'Quello non era un regalo.', 'Lista dei cattivi.'],
+    mergeBig: ['Cresce in fretta.', 'Guarda che numeri.', 'Stai andando bene.'], mergeStuck: ['Nessuna mossa… sei arrivato a {n}.', 'Griglia piena. La tua tessera migliore: {n}.'],
+    diceOne: ['Un 1! Turno perso.', 'Uno. Sfortuna.'], diceHerOne: ['Un 1… non dire niente.', 'Uff, un uno.'], diceHerHold: ['Mi fermo a {n}.', 'Tengo {n}. Basta.'] },
+};
+Object.assign(W, W_113[lang] || W_113.es);
+
+// Atrapa regalos: gifts, stars and coal fall; move the basket. More points than her mark wins.
+function giftCatch(box) {
+  const goal = { easy: 12, normal: 20, hard: 28 }[level] || 20;
+  const speed0 = { easy: 0.34, normal: 0.46, hard: 0.58 }[level] || 0.46;
+  const info = el('div', 'mines__info');
+  const timeS = el('span', '', `${W.time} 30`);
+  const ptsS = el('span', '', `${W.points} 0 · ${fillN(W.goalN, goal)}`);
+  info.append(timeS, ptsS);
+  const cv = el('canvas', 'pong');
+  box.append(info, cv);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.min(box.clientWidth || 340, 460);
+  const h = Math.round(Math.min(w * 1.25, Math.max(300, window.innerHeight - cv.getBoundingClientRect().top - 110)));
+  cv.width = w * dpr; cv.height = h * dpr;
+  cv.style.width = `${w}px`; cv.style.height = `${h}px`;
+  const g = cv.getContext('2d');
+  g.scale(dpr, dpr);
+  const pw = w * 0.28, by = h - 26;
+  const st = { x: w / 2, items: [], points: 0, left: 30, over: false, spawn: 0.4, since: 0, coals: 0 };
+  const flakes = Array.from({ length: stillMotion() ? 0 : 22 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 1.6, v: 8 + Math.random() * 16 }));
+  const COLORS = ['#ff2052', '#36ff7a', '#00f0ff', '#fcee0a'];
+  const follow = (e) => {
+    const t = e.touches?.[0] || e;
+    const rect = cv.getBoundingClientRect();
+    st.x = Math.max(pw / 2, Math.min(w - pw / 2, t.clientX - rect.left));
+    if (e.cancelable) e.preventDefault();
+  };
+  cv.addEventListener('touchstart', follow, { passive: false });
+  cv.addEventListener('touchmove', follow, { passive: false });
+  cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') follow(e); });
+  const star = (x, y, r) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5; const rr = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fill(); };
+  const score = (d) => {
+    st.points = Math.max(0, st.points + d);
+    ptsS.textContent = `${W.points} ${st.points} · ${fillN(W.goalN, goal)}`;
+  };
+  let last = performance.now();
+  let raf = 0, tick = 0;
+  const frame = (now) => {
+    const dt = Math.min(0.033, (now - last) / 1000);
+    last = now;
+    if (!st.over) {
+      st.since += dt;
+      if (st.since >= st.spawn) {
+        st.since = 0;
+        st.spawn = Math.max(0.28, 0.75 - (30 - st.left) * 0.014) * (0.7 + Math.random() * 0.6);
+        const r = Math.random();
+        st.items.push({ x: 16 + Math.random() * (w - 32), y: -16, v: h * speed0 * (0.8 + Math.random() * 0.5) * (1 + (30 - st.left) * 0.012), k: r < 0.13 ? 'star' : r < 0.36 ? 'coal' : 'gift', c: pick(COLORS), a: Math.random() * 6 });
+      }
+      for (const it of st.items) it.y += it.v * dt;
+      st.items = st.items.filter((it) => {
+        if (it.y + 12 >= by && it.y - 12 <= by + 14 && Math.abs(it.x - st.x) <= pw / 2 + 8) {
+          buzz();
+          if (it.k === 'coal') { score(-2); st.coals += 1; if (st.coals % 2 === 1) say('giftCoal', 'smug'); }
+          else if (it.k === 'star') { score(3); if (Math.random() < 0.6) say('giftStar', 'surprised'); }
+          else score(1);
+          return false;
+        }
+        return it.y < h + 20;
+      });
+    }
+    g.fillStyle = '#0b0a10';
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(255,255,255,0.55)';
+    for (const f of flakes) { f.y += f.v * dt; if (f.y > h) { f.y = -4; f.x = Math.random() * w; } g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.3); g.fill(); }
+    for (const it of st.items) {
+      if (it.k === 'star') { g.fillStyle = '#fcee0a'; g.shadowColor = '#fcee0a'; g.shadowBlur = 12; star(it.x, it.y, 13); g.shadowBlur = 0; }
+      else if (it.k === 'coal') { g.fillStyle = '#3a3945'; g.strokeStyle = '#8b8a99'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(it.x - 11, it.y + 4); g.lineTo(it.x - 6, it.y - 9); g.lineTo(it.x + 5, it.y - 10); g.lineTo(it.x + 12, it.y + 2); g.lineTo(it.x + 3, it.y + 11); g.closePath(); g.fill(); g.stroke(); }
+      else {
+        g.fillStyle = it.c; g.fillRect(it.x - 11, it.y - 10, 22, 20);
+        g.fillStyle = '#0b0a10'; g.fillRect(it.x - 2, it.y - 10, 4, 20); g.fillRect(it.x - 11, it.y - 2, 22, 4);
+        g.fillStyle = '#fffef4'; g.fillRect(it.x - 2, it.y - 13, 4, 4);
+      }
+    }
+    g.shadowBlur = 14; g.shadowColor = '#fcee0a'; g.fillStyle = '#fcee0a';
+    g.beginPath(); g.moveTo(st.x - pw / 2, by); g.lineTo(st.x + pw / 2, by); g.lineTo(st.x + pw / 2 - 10, by + 16); g.lineTo(st.x - pw / 2 + 10, by + 16); g.closePath(); g.fill();
+    g.shadowBlur = 0;
+    raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+  say('giftsGo', 'grin');
+  act('zone');
+  tick = setInterval(() => {
+    st.left -= 1;
+    timeS.textContent = `${W.time} ${st.left}`;
+    if (st.left > 0) return;
+    st.over = true;
+    stopGame();
+    if (st.points > goal) { say('youWin', 'surprised'); }
+    else if (st.points < goal) say('herWin', 'smug');
+    played('gifts', st.points > goal ? 'you' : st.points === goal ? 'draw' : 'her');
+  }, 1000);
+  stopGame = () => { cancelAnimationFrame(raf); clearInterval(tick); };
+}
+
+// Fusión (2048): swipe to join equal numbers; reach the goal tile before the board fills up.
+function mergeGame(box) {
+  const target = { easy: 256, normal: 512, hard: 1024 }[level] || 512;
+  const N = 4;
+  let board = Array.from({ length: N * N }, () => 0);
+  let pts = 0, over = false, biggest = 0;
+  const key = 'capri.merge.best';
+  let best = 0;
+  try { best = Number(localStorage.getItem(key)) || 0; } catch {}
+  const info = el('div', 'mines__info');
+  const ptsS = el('span', '', `${W.score} 0`);
+  const goalS = el('span', '', `${fillN(W.goalTile, target)} · ${W.best} ${best}`);
+  info.append(ptsS, goalS);
+  const grid = el('div', 'merge');
+  const cells = Array.from({ length: N * N }, () => grid.appendChild(el('div', 'merge__cell')));
+  box.append(info, grid);
+  const addTile = () => {
+    const free = board.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
+    if (free.length) board[pick(free)] = Math.random() < 0.9 ? 2 : 4;
+  };
+  const draw = () => cells.forEach((c, i) => {
+    const v = board[i];
+    c.textContent = v || '';
+    c.className = `merge__cell${v ? ` is-v is-${Math.min(11, Math.log2(v))}` : ''}`;
+  });
+  // slide one line toward its start; returns [line, gained]
+  const slide = (line) => {
+    const t = line.filter(Boolean);
+    let gain = 0;
+    for (let i = 0; i < t.length - 1; i++) if (t[i] === t[i + 1]) { t[i] *= 2; gain += t[i]; biggest = Math.max(biggest, t[i]); t.splice(i + 1, 1); }
+    while (t.length < N) t.push(0);
+    return [t, gain];
+  };
+  const idx = { left: (r, c) => r * N + c, right: (r, c) => r * N + (N - 1 - c), up: (r, c) => c * N + r, down: (r, c) => (N - 1 - c) * N + r };
+  const can = () => board.some((v, i) => !v || (i % N < N - 1 && v === board[i + 1]) || (i + N < N * N && v === board[i + N]));
+  function move(dir) {
+    if (over) return;
+    let moved = false, gained = 0;
+    const before = board.slice();
+    for (let r = 0; r < N; r++) {
+      const line = Array.from({ length: N }, (_, c) => board[idx[dir](r, c)]);
+      const [t, gain] = slide(line);
+      gained += gain;
+      t.forEach((v, c) => { board[idx[dir](r, c)] = v; });
+    }
+    moved = board.some((v, i) => v !== before[i]);
+    if (!moved) return;
+    buzz();
+    pts += gained;
+    addTile();
+    draw();
+    ptsS.textContent = `${W.score} ${pts}`;
+    if (pts > best) { best = pts; try { localStorage.setItem(key, String(best)); } catch {} goalS.textContent = `${fillN(W.goalTile, target)} · ${W.best} ${best}`; }
+    if (biggest >= target) { over = true; say('youWin', 'surprised'); return played('merge', 'you'); }
+    if (gained && biggest >= 128 && Math.random() < 0.35) say('mergeBig', 'look');
+    if (!can()) { over = true; say(fillN(pickOne(W.mergeStuck), biggest || Math.max(...board)), 'smug'); played('merge', 'her'); }
+  }
+  let sx = 0, sy = 0, down = false;
+  grid.style.touchAction = 'none';
+  grid.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; down = true; });
+  const end = (e) => {
+    if (!down) return;
+    down = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+  };
+  grid.addEventListener('pointerup', end);
+  grid.addEventListener('pointercancel', () => { down = false; });
+  const onKey = (e) => { const d = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }[e.key]; if (d) { e.preventDefault(); move(d); } };
+  window.addEventListener('keydown', onKey);
+  stopGame = () => window.removeEventListener('keydown', onKey);
+  addTile(); addTile(); draw();
+  say(W.mergeHow, 'grin');
+}
+
+// Carrera de dados (Pig): roll and add; a 1 loses the turn's points; hold to bank. First to the target wins.
+function diceRace(box) {
+  const target = { easy: 40, normal: 50, hard: 60 }[level] || 50;
+  const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+  const sc = { you: 0, her: 0 };
+  let turn = 0, mine = true, over = false, busy = false;
+  const timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  stopGame = () => { over = true; timers.forEach(clearTimeout); };
+  const info = el('div', 'mines__info');
+  const youS = el('span', '', `${W.you} 0`);
+  const herS = el('span', '', `${W.her} 0`);
+  info.append(youS, herS);
+  const goalL = el('div', 'dice__goal', fillN(W.goalTile, target));
+  const big = el('div', 'rps__show');
+  const die = el('span', 'rps__hand', '🎲');
+  big.append(die);
+  const turnS = el('div', 'dice__turn', `${W.turnPts} 0`);
+  const acts = el('div', 'cards__acts');
+  const rollB = el('button', 'pill pill--big', `⚄ ${W.roll}`);
+  const holdB = el('button', 'pill pill--big', W.stand);
+  acts.append(rollB, holdB);
+  box.append(info, goalL, big, turnS, acts);
+  const refresh = () => {
+    youS.textContent = `${W.you} ${sc.you}`; herS.textContent = `${W.her} ${sc.her}`;
+    turnS.textContent = `${mine ? W.you : W.her} · ${W.turnPts} ${turn}`;
+    rollB.disabled = !mine || busy || over; holdB.disabled = !mine || busy || over || turn === 0;
+  };
+  const show = (d) => { die.textContent = FACES[d - 1]; die.classList.remove('is-pop'); void die.offsetWidth; die.classList.add('is-pop'); };
+  const finish = (who) => {
+    over = true; refresh();
+    if (who === 'you') { say('youWin', 'surprised'); played('dice', 'you'); } else { say('herWin', 'smug'); played('dice', 'her'); }
+  };
+  const give = (toMine) => { turn = 0; mine = toMine; busy = false; refresh(); if (!mine) later(herRoll, 900); };
+  function bank() {
+    const who = mine ? 'you' : 'her';
+    sc[who] += turn;
+    if (sc[who] >= target) { refresh(); return finish(who); }
+    give(!mine);
+  }
+  function roll() {
+    if (over || busy) return;
+    busy = true; refresh(); buzz();
+    let n = 0;
+    const spin = () => {
+      if (over) return;
+      show(1 + Math.floor(Math.random() * 6));
+      if (++n < 5) return later(spin, 70);
+      const d = 1 + Math.floor(Math.random() * 6);
+      show(d);
+      if (d === 1) {
+        say(mine ? pickOne(W.diceOne) : pickOne(W.diceHerOne), mine ? 'smug' : 'surprised');
+        return later(() => give(!mine), 1100);
+      }
+      turn += d; busy = false; refresh();
+      if (!mine) later(herDecide, 800);
+    };
+    spin();
+  }
+  // her: a rule of thumb that gets bolder when you're ahead and more careful when she is
+  function herDecide() {
+    if (over) return;
+    const base = { easy: 14, normal: 20, hard: 22 }[level] || 20;
+    let limit = base;
+    if (sc.you >= target - 14) limit += 9;          // you're about to win: she risks more
+    if (sc.her - sc.you >= 18) limit -= 6;          // she's ahead: she plays safe
+    if (level === 'easy') limit += Math.round((Math.random() - 0.5) * 8);
+    if (sc.her + turn >= target || turn >= limit) {
+      say(fillN(pickOne(W.diceHerHold), turn), 'look');
+      return later(bank, 900);
+    }
+    herRoll();
+  }
+  function herRoll() { if (!over && !mine) roll(); }
+  rollB.addEventListener('click', () => { if (mine) roll(); });
+  holdB.addEventListener('click', () => { if (mine && turn > 0 && !busy) bank(); });
+  refresh();
+  say(W.diceHow, 'grin');
 }
 
 // (1.11.0) opened from the app's Juegos tab: straight into that game

@@ -442,6 +442,9 @@
         <item>Reflexe</item>
         <item>Zahl raten</item>
         <item>Höher oder tiefer</item>
+        <item>Geschenke fangen</item>
+        <item>Verschmelzen</item>
+        <item>Würfelrennen</item>
     </string-array>
     <string name="huawei_title">Dein Huawei / Honor</string>
     <string name="huawei_how">Diese Handys schließen Apps im Hintergrund, und manche haben keine Google-Dienste. Drei Schritte, damit Capri voll funktioniert:</string>
@@ -924,4 +927,11 @@
     <string name="notice_read_app">Du hast eine Meldung von %1$s.</string>
     <string name="notice_read_who">%1$s: %2$s hat dir geschrieben.</string>
     <string name="notice_read_full">%1$s: %2$s schreibt: %3$s</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">Weihnachtsmodus</string>
+    <string name="xmas_how">Fallender Schnee, Lichterkette und ihre Weihnachtssprüche. Optional: aus, bis du ihn einschaltest. Steht still, wenn du ihre Animationen ausgeschaltet hast oder der Energiesparmodus an ist.</string>
+    <string name="xmas_ask_title">Willst du den Weihnachtsmodus aktivieren?</string>
+    <string name="xmas_ask_how">Schneeflocken, Lichter und Weihnachtssprüche von ihr. Du kannst es jederzeit unter Einstellungen › Sie ändern.</string>
+    <string name="xmas_yes">Ja, aktivieren</string>
+    <string name="xmas_no">Nein, danke</string>
 </resources>

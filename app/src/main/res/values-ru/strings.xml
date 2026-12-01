@@ -449,6 +449,9 @@
         <item>Реакция</item>
         <item>Угадай число</item>
         <item>Больше или меньше</item>
+        <item>Лови подарки</item>
+        <item>Слияние</item>
+        <item>Гонка костей</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Твой Huawei / Honor</string>
@@ -942,4 +945,11 @@
     <string name="notice_read_app">У тебя уведомление от %1$s.</string>
     <string name="notice_read_who">%1$s: тебе написал(а) %2$s.</string>
     <string name="notice_read_full">%1$s: %2$s пишет: %3$s</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">Новогодний режим</string>
+    <string name="xmas_how">Падающий снег, гирлянда и её праздничные фразы. По желанию: выключен, пока не включишь. Замирает, если отключены её анимации или включена экономия заряда.</string>
+    <string name="xmas_ask_title">Включить новогодний режим?</string>
+    <string name="xmas_ask_how">Снежинки, огоньки и праздничные фразы от неё. Можно изменить в любой момент: Настройки › Она.</string>
+    <string name="xmas_yes">Да, включить</string>
+    <string name="xmas_no">Нет, спасибо</string>
 </resources>

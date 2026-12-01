@@ -448,6 +448,9 @@
         <item>Réflexes</item>
         <item>Devine le nombre</item>
         <item>Plus ou moins</item>
+        <item>Attrape les cadeaux</item>
+        <item>Fusion</item>
+        <item>Course de dés</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Ton Huawei / Honor</string>
@@ -935,4 +938,11 @@
     <string name="notice_read_app">Tu as une notification de %1$s.</string>
     <string name="notice_read_who">%1$s : %2$s t’a écrit.</string>
     <string name="notice_read_full">%1$s : %2$s dit : %3$s</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">Mode Noël</string>
+    <string name="xmas_how">Flocons qui tombent, guirlande lumineuse et ses phrases de Noël. Optionnel : désactivé tant que tu ne l\'actives pas. Tout reste immobile si tu as coupé ses animations ou activé l\'économie de batterie.</string>
+    <string name="xmas_ask_title">Tu veux activer le mode Noël ?</string>
+    <string name="xmas_ask_how">Des flocons, des lumières et des phrases de Noël. Tu peux le changer quand tu veux dans Réglages › Elle.</string>
+    <string name="xmas_yes">Oui, l\'activer</string>
+    <string name="xmas_no">Non merci</string>
 </resources>

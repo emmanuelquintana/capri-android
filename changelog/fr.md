@@ -30,6 +30,9 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Conversation continue plus solide :** elle utilise l’entrée « appel » du téléphone avec annulation d’écho et de bruit, et s’arrête seule après 3 minutes de silence.
 - « Mets en vibreur » et « son normal » : Capri change la sonnerie du téléphone à la voix.
 - **Boutique communautaire :** avec une recherche par nom ou auteur.
+- **Mode Noël (optionnel) :** neige qui tombe, guirlande lumineuse et ses phrases de Noël. Après la mise à jour, elle te demande si tu le veux ; à changer dans Réglages › Elle.
+- **100 nouvelles phrases avec sa voix** (30 de Noël, jouées seulement avec le mode activé), en espagnol et en anglais. Capri les télécharge toute seule à l'ouverture de l'app.
+- **3 nouveaux mini-jeux :** Attrape les cadeaux, Fusion et Course de dés.
 
 - **🛠️ Bugs corrigés**
 - On peut de nouveau toucher « Accepter » sur l'autorisation de capture d'écran : Capri s'écarte pendant qu'elle s'affiche.

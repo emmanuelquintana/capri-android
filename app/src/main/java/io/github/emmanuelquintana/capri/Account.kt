@@ -195,7 +195,7 @@ object Account {
      *  travels with your account: its language (Ajustes › Idioma), her size and place on this screen, its voice engine,
      *  its performance and its modes. A copy from the PC (or another phone) brought those over and changed this one. */
     private val LOCAL = setOf(
-        "lang", "scale", "displayId", "iconAt", "floatAt", "float", "perfMode", "render", "motion", "motionAsked",
+        "lang", "scale", "displayId", "iconAt", "floatAt", "float", "perfMode", "render", "motion", "motionAsked", "xmas",
         "ollamaHost", "customUrl", "claudeCwd", "startOnBoot", "lan", "gamer", "watchScreen", "ghost", "ghostCards", "icon",
         "visible", "streaming", "saver", "voiceEngine", "voiceMode", "voiceNeuralModel", "voiceThreads", "voiceUnloadMin",
         "voiceDsp", "voiceFallback", "welcomed", "hooksCopied", "models",

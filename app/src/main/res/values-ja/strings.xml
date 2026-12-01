@@ -441,6 +441,9 @@
         <item>反射神経</item>
         <item>数当て</item>
         <item>ハイ＆ロー</item>
+        <item>プレゼントキャッチ</item>
+        <item>マージ</item>
+        <item>ダイスレース</item>
     </string-array>
     <string name="huawei_title">あなたのHuawei / Honor</string>
     <string name="huawei_how">これらのスマホはバックグラウンドのアプリを閉じ、Googleのサービスがない機種もあります。カプリを完全に動かす3ステップ：</string>
@@ -920,4 +923,11 @@
     <string name="notice_read_app">%1$sから通知です。</string>
     <string name="notice_read_who">%1$s：%2$sからです。</string>
     <string name="notice_read_full">%1$s：%2$sより「%3$s」</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">クリスマスモード</string>
+    <string name="xmas_how">降る雪、イルミネーション、彼女のクリスマスのセリフ。任意で、オンにするまでオフです。アニメーションをオフにしている場合や省電力中は動きません。</string>
+    <string name="xmas_ask_title">クリスマスモードをオンにする？</string>
+    <string name="xmas_ask_how">雪、ライト、クリスマスのセリフ。設定 › 彼女 でいつでも変えられるよ。</string>
+    <string name="xmas_yes">はい、オンにする</string>
+    <string name="xmas_no">いいえ</string>
 </resources>

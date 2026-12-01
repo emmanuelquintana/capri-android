@@ -449,6 +449,9 @@
         <item>Reflexes</item>
         <item>Guess the number</item>
         <item>Higher or lower</item>
+        <item>Catch the gifts</item>
+        <item>Merge</item>
+        <item>Dice race</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Your Huawei / Honor</string>
@@ -936,4 +939,11 @@
     <string name="notice_read_app">You have a notice from %1$s.</string>
     <string name="notice_read_who">%1$s: %2$s wrote to you.</string>
     <string name="notice_read_full">%1$s: %2$s says: %3$s</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">Christmas mode</string>
+    <string name="xmas_how">Snowflakes falling, string lights and her Christmas phrases. Optional: off until you turn it on. It stands still if you turned her animations off or your battery saver is on.</string>
+    <string name="xmas_ask_title">Want to turn on Christmas mode?</string>
+    <string name="xmas_ask_how">Snowflakes, lights and Christmas phrases from her. You can change it any time in Settings › Her.</string>
+    <string name="xmas_yes">Yes, turn it on</string>
+    <string name="xmas_no">No, thanks</string>
 </resources>

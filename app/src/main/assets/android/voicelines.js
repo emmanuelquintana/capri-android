@@ -37,7 +37,7 @@ const MOMENTS = {
   offline: { events: ['offline.offline', 'offline.original-01'], chance: 1, every: 10 * 60e3 },
   game: { events: ['game.focus'], chance: 1, every: 10 * 60e3 },
   gameBack: { events: ['game.return'], chance: 1, every: 10 * 60e3 },
-  reminder: { events: ['reminder.original-01'], chance: 1, every: 10 * 60e3 },
+  reminder: { events: ['reminder.original-01', 'reminder.n113-01', 'reminder.n113-02'], chance: 1, every: 10 * 60e3 },
   done: { events: ['task.done'], chance: 0.8, every: 5 * 60e3 },
   // (1.12.0) called by her name while she dozed: she wakes up ("¿Ya es hora de levantarse?")
   wake: { events: ['wake'], chance: 1, every: 60e3 },
@@ -96,7 +96,9 @@ export function voiceLines({ cfg, lang }) {
     const now = Date.now();
     const firstTime = rule.first && !last[moment];
     if (!force && !firstTime && (now - lastAny < GAP || now - (last[moment] || 0) < rule.every || Math.random() > rule.chance)) return null;
-    const fits = list.filter((c) => rule.events.some((e) => c.eventId === e || c.eventId.startsWith(`${e}.`)));
+    // (1.13.0) with Christmas mode on, now and then a pat gets her Christmas one
+    const events = moment === 'pet' && cfg().xmas && Math.random() < 0.4 ? ['xmas.pet'] : rule.events;
+    const fits = list.filter((c) => events.some((e) => c.eventId === e || c.eventId.startsWith(`${e}.`)));
     const fresh = fits.filter((c) => c.id !== lastClip[moment]);
     const pool = fresh.length ? fresh : fits;
     if (!pool.length) return null;
@@ -182,6 +184,60 @@ export function voiceLines({ cfg, lang }) {
       dev.voiceTalking = false;
     }
   });
+
+  // (1.13.0, Emma: "modo Navidad") with the mode on she says her Christmas phrases now and then (xmas.* in her pack:
+  // idle, snow, gift, and on the day itself the eve, Christmas, New Year), turning it on or off has its own, and
+  // without a pack for this language a few lines of text
+  const XMAS_TEXT = {
+    es: ['Hace frío en la pantalla… ¿ya tienes chocolate caliente?', 'Me encantan las lucecitas. Brillan casi como yo.', 'Mira cómo cae la nieve. Qué tranquilidad.'],
+    en: ['It\'s cold on the screen… got any hot chocolate?', 'I love the little lights. They glow almost like me.', 'Look how the snow falls. So peaceful.'],
+    fr: ['Il fait froid sur l\'écran… un chocolat chaud ?', 'J\'adore les petites lumières. Elles brillent presque comme moi.', 'Regarde la neige tomber. Quelle paix.'],
+    pt: ['Está frio na tela… já tem chocolate quente?', 'Adoro as luzinhas. Brilham quase como eu.', 'Olha a neve caindo. Que calma.'],
+    ru: ['На экране холодно… у тебя есть горячий шоколад?', 'Обожаю огоньки. Светятся почти как я.', 'Смотри, как падает снег. Так спокойно.'],
+    vi: ['Màn hình lạnh quá… bạn có sô-cô-la nóng chưa?', 'Mình thích mấy bóng đèn nhỏ. Chúng sáng gần như mình.', 'Nhìn tuyết rơi kìa. Yên bình ghê.'],
+    ja: ['画面が寒いね…ホットチョコある？', 'ちいさなライト、好き。私みたいに光ってる。', '雪が降ってるよ。静かだね。'],
+    de: ['Auf dem Bildschirm ist es kalt… hast du heiße Schokolade?', 'Ich liebe die kleinen Lichter. Sie leuchten fast wie ich.', 'Sieh, wie der Schnee fällt. So friedlich.'],
+    it: ['Fa freddo sullo schermo… hai la cioccolata calda?', 'Adoro le lucine. Brillano quasi come me.', 'Guarda la neve che cade. Che pace.'],
+  };
+  const xmasClip = (kind) => {
+    const loc = locale();
+    const list = (loc && catalog[loc] || []).filter((c) => c.eventId.startsWith(`xmas.${kind}.`));
+    return list.length ? list[Math.floor(Math.random() * list.length)] : null;
+  };
+  const xmasSay = (kind, face = 'happy') => {
+    const clip = allowed(true, true) && xmasClip(kind);
+    if (!clip) return false;
+    last.xmas = lastAny = Date.now();
+    const shown = panel.say({ kind: 'info', face, line: clip.text, hold: clip.ms + 1500 });
+    if (shown !== false) speak(clip);
+    return shown !== false;
+  };
+  on('xmas:set', ({ on: is } = {}) => { xmasSay(is ? 'on' : 'off', is ? 'happy' : 'look'); });
+  const dayKey = () => new Date().toISOString().slice(0, 10);
+  const todayKind = () => {
+    const d = new Date(); const m = d.getMonth() + 1; const day = d.getDate();
+    if (m === 12 && day === 24) return 'eve';
+    if (m === 12 && day === 25) return 'day';
+    if ((m === 12 && day === 31) || (m === 1 && day === 1)) return 'newyear';
+    return null;
+  };
+  const xmasTick = () => {
+    setTimeout(xmasTick, (8 + Math.random() * 8) * 60e3);
+    const c = cfg();
+    if (!c.xmas || c.speak === false || !allowed(false, false) || Date.now() - lastAny < GAP) return;
+    const special = todayKind();
+    let kind = null;
+    if (special) {
+      try { if (localStorage.getItem(`capri.xmas.${special}`) !== dayKey()) { localStorage.setItem(`capri.xmas.${special}`, dayKey()); kind = special; } } catch {}
+    }
+    if (!kind) { const r = Math.random(); kind = r < 0.7 ? 'idle' : r < 0.85 ? 'snow' : 'gift'; }
+    if (xmasSay(kind)) return;
+    if (!locale() || !catalog[locale()]?.length) {
+      const lines = XMAS_TEXT[lang()] || XMAS_TEXT.es;
+      panel.say({ kind: 'info', face: 'happy', line: lines[Math.floor(Math.random() * lines.length)], hold: 6000 });
+    }
+  };
+  setTimeout(xmasTick, (6 + Math.random() * 6) * 60e3);
 
   return {
     /** A spoken moment of hers (listen.js: a goodbye, she's back): her phrase for it, or the usual line.

@@ -442,6 +442,9 @@
         <item>Riflessi</item>
         <item>Indovina il numero</item>
         <item>Più alto o più basso</item>
+        <item>Prendi i regali</item>
+        <item>Fusione</item>
+        <item>Corsa di dadi</item>
     </string-array>
     <string name="huawei_title">Il tuo Huawei / Honor</string>
     <string name="huawei_how">Questi telefoni chiudono le app in background e alcuni non hanno i servizi Google. Tre passaggi perché Capri funzioni del tutto:</string>
@@ -924,4 +927,11 @@
     <string name="notice_read_app">Hai una notifica da %1$s.</string>
     <string name="notice_read_who">%1$s: ti ha scritto %2$s.</string>
     <string name="notice_read_full">%1$s: %2$s dice: %3$s</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">Modalità Natale</string>
+    <string name="xmas_how">Fiocchi di neve che cadono, lucine e le sue frasi di Natale. Opzionale: spenta finché non la attivi. Resta ferma se hai spento le sue animazioni o hai il risparmio batteria.</string>
+    <string name="xmas_ask_title">Vuoi attivare la modalità Natale?</string>
+    <string name="xmas_ask_how">Fiocchi di neve, lucine e frasi di Natale da parte sua. Puoi cambiarla quando vuoi in Impostazioni › Lei.</string>
+    <string name="xmas_yes">Sì, attiva</string>
+    <string name="xmas_no">No, grazie</string>
 </resources>
