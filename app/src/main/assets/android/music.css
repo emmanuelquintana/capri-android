@@ -230,15 +230,21 @@
 .music-tile select {
   --m-cut: 0px;
   clip-path: none;
-  max-width: 108px;
-  min-height: 34px;
-  margin: 0 4px;
-  padding: 4px 6px;
-  color: var(--m-paper-2);
-  background: var(--m-ink);
-  border: 1px solid var(--m-line-strong);
-  font: 400 11px/1.2 var(--m-mono);
+  -webkit-appearance: none;
+  appearance: none;
+  width: 40px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  color: var(--m-yellow);
+  background: transparent;
+  text-align: center;
+  text-align-last: center;
+  font: 600 22px/1 var(--m-head);
+  border: 0;
+  cursor: pointer;
 }
+.music-tile select option { color: #13120d; background: #f2f1e8; }
 .music-tracks > .music-status { grid-column: 1 / -1; padding: 6px 2px; }
 
 .music-external { border-top: 1px solid var(--m-line); padding-top: 14px; }

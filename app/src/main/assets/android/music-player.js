@@ -249,7 +249,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
 
   // A question in her own style (the browser's prompt and confirm don't open inside the app's page).
   // With `value` it asks for a line of text; without, it asks yes or no.
-  const ask = (message, value = null) => new Promise((resolve) => {
+  const askUser = (message, value = null) => new Promise((resolve) => {
     const dialog = create('div', '', 'spotify-modal');
     const box = create('div', '', 'spotify-modal-card music-ask');
     const input = create('input');
@@ -328,7 +328,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       collectionsBar.append(tab);
     }
     collectionsBar.append(button('+ ' + names[2], () => run(async () => {
-      const name = await ask(names[3], '');
+      const name = await askUser(names[3], '');
       if (!name) return;
       const playlist = { id: String(Date.now()) + Math.random().toString(36).slice(2), name, tracks: [] };
       await saveCollections({ ...collections, playlists: [...collections.playlists, playlist] });
@@ -338,11 +338,11 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const selected = collections.playlists.find((item) => item.id === selectedList);
     if (selected) {
       collectionsBar.append(button(names[4], () => run(async () => {
-        const name = await ask(names[3], selected.name);
+        const name = await askUser(names[3], selected.name);
         if (name) await saveCollections({ ...collections, playlists: collections.playlists.map((item) => item.id === selected.id ? { ...item, name } : item) });
       })));
       collectionsBar.append(button(names[5], () => run(async () => {
-        if (!await ask(names[5] + ': ' + selected.name + '?')) return;
+        if (!await askUser(names[5] + ': ' + selected.name + '?')) return;
         selectedList = '';
         await saveCollections({ ...collections, playlists: collections.playlists.filter((item) => item.id !== selected.id) });
       })));
@@ -387,7 +387,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
         if (collections.playlists.length) {
           const select = document.createElement('select');
           select.setAttribute('aria-label', collectionText[6] + ': ' + label);
-          select.append(new Option(collectionText[6], ''));
+          select.append(new Option('+', ''));
           for (const playlist of collections.playlists) select.append(new Option(
             (playlist.tracks.includes(item.id) ? '✓ ' : '') + playlist.name, playlist.id));
           select.addEventListener('change', () => run(async () => {
