@@ -413,3 +413,8 @@ html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='
 .music-full-title::before { content: none !important; }
 .music-tracks { padding-bottom: 150px; }
 .music-grip { margin: 0; }
+
+.music-device { justify-self: start; max-width: 100%; padding: 8px 12px; background: transparent; color: var(--m-cyan); border: 1px solid rgba(2, 240, 255, 0.45);
+  font: 600 12px/1 var(--m-mono); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+.music-device-row { text-align: left; justify-content: flex-start; width: 100%; }

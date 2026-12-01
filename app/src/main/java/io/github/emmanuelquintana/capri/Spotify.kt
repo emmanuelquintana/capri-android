@@ -238,6 +238,13 @@ object Spotify {
      */
     private fun target(c: Context): String {
         mine?.let { if (SystemClock.elapsedRealtime() - it.second < 60_000) return it.first }
+        // (1.13.0) a device she picked in the player's device list (Spotify Connect), while it still shows up
+        prefs(c).getString("device", null)?.let { chosen ->
+            val list = api(c, "/me/player/devices").optJSONArray("devices")
+            val found = (0 until (list?.length() ?: 0)).any { list?.optJSONObject(it)?.optString("id") == chosen }
+            if (found) { mine = chosen to SystemClock.elapsedRealtime(); return chosen }
+            prefs(c).edit().remove("device").apply()
+        }
         var opened = false
         repeat(8) { attempt ->
             val list = api(c, "/me/player/devices").optJSONArray("devices")
@@ -261,6 +268,33 @@ object Spotify {
             if (attempt < 7) Thread.sleep(1000)
         }
         error("device")
+    }
+
+    /** The devices of her account, this phone first: { id, name, type, active, mine }. */
+    fun devices(c: Context): JSONArray {
+        val list = api(c, "/me/player/devices").optJSONArray("devices")
+        val names = listOfNotNull(
+            runCatching { android.provider.Settings.Global.getString(c.contentResolver, "device_name") }.getOrNull(),
+            android.os.Build.MODEL, android.os.Build.DEVICE,
+        ).map { it.lowercase() }.filter { it.length > 2 }
+        val chosen = prefs(c).getString("device", null)
+        val rows = (0 until (list?.length() ?: 0)).mapNotNull { list?.optJSONObject(it) }.filter { !it.optBoolean("is_restricted") }.map { d ->
+            val name = d.optString("name")
+            val phone = d.optString("type") in setOf("Smartphone", "Tablet") && names.any { name.lowercase().contains(it) || it.contains(name.lowercase()) }
+            JSONObject().put("id", d.optString("id")).put("name", name).put("type", d.optString("type"))
+                .put("active", d.optBoolean("is_active")).put("mine", phone).put("chosen", chosen == d.optString("id") || (chosen == null && phone))
+        }.sortedByDescending { it.optBoolean("mine") }
+        return JSONArray(rows)
+    }
+
+    /** Moves playback to [id] (or back to this phone with ""), and remembers it. */
+    fun transfer(c: Context, id: String) {
+        mine = null
+        if (id.isEmpty()) { prefs(c).edit().remove("device").apply(); return }
+        require(id.matches(Regex("[a-zA-Z0-9]{10,60}"))) { "device" }
+        prefs(c).edit().putString("device", id).apply()
+        api(c, "/me/player", "PUT", JSONObject().put("device_ids", JSONArray(listOf(id))).put("play", true).toString())
+        mine = id to SystemClock.elapsedRealtime()
     }
 
     /** Runs [call] with this phone's device id; a 404 (the id went stale) looks it up again once. */
