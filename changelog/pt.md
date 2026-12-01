@@ -24,6 +24,12 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - Defina o intervalo para olhar a tela e a live; a IA grátis usa no mínimo 45 segundos.
 - Diga «escuta esse vídeo» e a Capri ouve o que está tocando no celular (YouTube, TikTok…) e conta o que dizem. Precisa de Android 10 ou mais novo, permissão do microfone, captura de tela e uma chave do Gemini; alguns apps bloqueiam a gravação do som.
 - Diga «Capri, canta» e ela canta uma musiquinha dela para te animar.
+- **ElevenLabs:** em Ajustes › Voz dela na nuvem você escolhe Fish Audio ou ElevenLabs; cole sua chave e o ID de uma voz da sua conta e ela fala com ela em tempo real. A chave fica no seu celular.
+- **Projetar em outra tela:** conecte uma TV ou monitor e o rosto dela ocupa a tela toda, mexe quando ela fala e mostra o que diz (Ajustes › Projetar em outra tela).
+- **Ler notificações em voz alta:** nos ajustes a Capri pode dizer de quem é cada aviso, ou ler também a mensagem. Desligado até você ativar, com seus filtros de apps e Não perturbe.
+- **Conversa contínua mais sólida:** usa a entrada de «chamada» do celular com cancelamento de eco e ruído, e termina sozinha após 3 minutos de silêncio.
+- «Põe em vibração» e «som normal»: a Capri muda o toque do celular por voz.
+- **Loja da comunidade:** agora com busca por nome ou autor.
 
 - **🛠️ Erros corrigidos**
 - Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.

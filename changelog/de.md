@@ -24,6 +24,12 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Lege die Abstände für Bildschirm und Stream fest; die kostenlose KI nutzt mindestens 45 Sekunden.
 - Sag „hör dir das Video an“ und Capri hört, was auf deinem Handy läuft (YouTube, TikTok …), und erzählt, was gesagt wird. Nötig sind Android 10 oder neuer, Mikrofonerlaubnis, Bildschirmaufnahme und ein Gemini-Schlüssel; manche Apps verbieten die Aufnahme ihres Tons.
 - Sag „Capri, sing“ und sie singt dir ein kleines eigenes Lied zur Aufmunterung.
+- **ElevenLabs:** In Einstellungen › Ihre Cloud-Stimme wählst du Fish Audio oder ElevenLabs; füge deinen Schlüssel und die ID einer Stimme aus deinem Konto ein, und sie spricht damit in Echtzeit. Der Schlüssel bleibt auf deinem Handy.
+- **Auf anderen Bildschirm projizieren:** Verbinde Fernseher oder Monitor, und ihr Gesicht füllt den Bildschirm, bewegt sich beim Sprechen und zeigt, was sie sagt (Einstellungen › Auf anderen Bildschirm projizieren).
+- **Benachrichtigungen vorlesen:** In den Einstellungen kann Capri sagen, von wem eine Meldung ist, oder auch die Nachricht vorlesen. Aus, bis du es einschaltest; mit deinen App-Filtern und Nicht stören.
+- **Stabilere Dauerunterhaltung:** nutzt den „Anruf“-Eingang des Handys mit Echo- und Rauschunterdrückung und endet nach 3 Minuten Stille von selbst.
+- „Auf Vibration“ und „normaler Ton“: Capri stellt den Klingelmodus per Sprache um.
+- **Community-Shop:** jetzt mit Suche nach Name oder Autor.
 
 - **🛠️ Behobene Fehler**
 - „Zulassen“ bei der Bildschirmaufnahme-Berechtigung lässt sich wieder antippen: Capri weicht aus, solange sie erscheint.

@@ -24,6 +24,12 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Chọn khoảng xem màn hình và livestream; AI miễn phí có khoảng tối thiểu 45 giây.
 - Nói «nghe video này» và Capri sẽ nghe âm thanh đang phát trên điện thoại (YouTube, TikTok…) rồi kể lại nội dung. Cần Android 10 trở lên, quyền micro, quay màn hình và khóa Gemini; một số ứng dụng chặn việc ghi âm thanh của chúng.
 - Nói «Capri, hát đi» và cô ấy sẽ hát một bài nhỏ của riêng mình để cổ vũ bạn.
+- **ElevenLabs:** trong Cài đặt › Giọng đám mây, chọn Fish Audio hoặc ElevenLabs; dán khóa và ID một giọng trong tài khoản, cô ấy sẽ nói bằng giọng đó theo thời gian thực. Khóa ở lại trên điện thoại.
+- **Chiếu sang màn hình khác:** kết nối TV hoặc màn hình, khuôn mặt cô ấy hiện toàn màn hình, cử động khi nói và hiển thị lời nói (Cài đặt › Chiếu sang màn hình khác).
+- **Đọc thông báo thành tiếng:** trong cài đặt, Capri có thể nói thông báo từ ai hoặc đọc cả tin nhắn. Tắt cho đến khi bạn bật, theo bộ lọc ứng dụng và Không làm phiền.
+- **Trò chuyện liên tục vững hơn:** dùng đầu vào «cuộc gọi» của điện thoại với khử vang và khử ồn, và tự kết thúc sau 3 phút im lặng.
+- «Chuyển sang rung» và «âm thanh bình thường»: Capri đổi chuông điện thoại bằng giọng nói.
+- **Cửa hàng cộng đồng:** có thêm ô tìm theo tên hoặc tác giả.
 
 - **🛠️ Đã sửa lỗi**
 - Lại chạm được «Chấp nhận» ở quyền chụp màn hình: Capri tránh sang bên khi nó hiện ra.
