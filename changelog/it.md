@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.13.0
 
 - **✨ Novità**
+- Le nuove impostazioni ora viaggiano con il tuo account: modalità Natale, pronomi e personalità, notizie del giorno, app musicale e player, voce nel cloud (servizio, modello e voce, mai le tue chiavi) e la Now Bar. Ciò che dipende da ogni telefono (app scelte, Home Assistant, chiavi, prestazioni) resta su di esso.
 - La sua voce parla più veloce: la connessione a Fish Audio ed ElevenLabs si apre mentre la sua IA scrive, e la frase successiva viene richiesta mentre quella attuale suona, senza pause tra l'una e l'altra.
 - Scegli le app che Capri può annunciare e attiva Non disturbare quando vuoi silenzio.
 - Importa la musica scaricata e chiedi brani per titolo e artista; se un brano manca, Capri prova il servizio scelto.

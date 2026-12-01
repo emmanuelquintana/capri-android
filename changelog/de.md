@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.13.0
 
 - **✨ Neu**
+- Die neuen Einstellungen wandern jetzt mit deinem Konto: Weihnachtsmodus, Pronomen und Persönlichkeit, Nachrichten des Tages, Musik-App und Player, Cloud-Stimme (Dienst, Modell und Stimme, nie deine Schlüssel) und die Now Bar. Was vom jeweiligen Handy abhängt (gewählte Apps, Home Assistant, Schlüssel, Leistung), bleibt auf ihm.
 - Ihre Stimme spricht schneller: Die Verbindung zu Fish Audio und ElevenLabs wird geöffnet, während ihre KI schreibt, und der nächste Satz wird angefordert, während der aktuelle läuft – ohne Pausen dazwischen.
 - Wähle Apps für Capris Hinweise und schalte Nicht stören ein, wenn du Ruhe möchtest.
 - Importiere heruntergeladene Musik und frage nach Titel und Interpret. Fehlt ein Lied in der Bibliothek, versucht Capri den gewählten Dienst.

@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.13.0
 
 - **✨ What's new**
+- The new settings now travel with your account: Christmas mode, pronouns and personality, daily news, music app and player, cloud voice (service, model and voice, never your keys) and the Now Bar. What depends on each phone (chosen apps, Home Assistant, keys, performance) stays on it.
 - Her voice speaks faster: the connection to Fish Audio and ElevenLabs opens while her AI is writing, and the next sentence is requested while the current one plays, with no pauses in between.
 - Choose which apps Capri may announce and turn on Do not disturb when you want quiet.
 - Import downloaded music to request songs by title and artist; when a song is not in your library, Capri tries your chosen service.
