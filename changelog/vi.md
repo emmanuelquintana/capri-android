@@ -16,6 +16,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Nhạc, nhận dạng giọng nói và cài đặt.** Thêm nhạc cục bộ hoặc kết nối Spotify Connect. Tìm trên TIDAL và Deezer. Capri chờ lâu hơn khi bạn ngắt lời và hỗ trợ tìm cài đặt.
 - **Spotify kết nối được thật sự:** địa chỉ chuyển hướng giờ là `capri://spotify-callback` (Spotify từ chối địa chỉ cũ vì «không an toàn») và tự quay lại Capri. Hướng dẫn kết nối đã được thiết kế lại và thanh tab không còn che nữa.
 - **Trình phát mới:** tab Nhạc giờ chỉ là trình phát (có khuôn mặt Capri), tải danh sách phát và bài đã thích của Spotify, điều khiển phản hồi tức thì. Khóa, kết nối và hướng dẫn nằm trong Cài đặt › Trình phát.
+- **Twitch trong chế độ phát trực tiếp:** dán liên kết kênh Twitch (không cần khóa) và Capri đọc chat. YouTube Live cũng được, với khóa của bạn.
+- **Nhạc:** thanh đang phát có thể thu gọn và kéo đi (được ghi nhớ). Tùy chọn mới: YouTube Music, mở bài hát và phát ngay.
 - **Nhạc giờ là một tab** của ứng dụng, như Chat hay Trò chơi, theo phong cách Capri: các tấm vát góc, nút vàng, bài đang phát trong khung cyan và sáng màu xanh lá trong danh sách. Tạo hoặc xóa danh sách không còn mở hộp thoại của hệ thống.
 - **Cách cô ấy đối xử với bạn:** trong Bạn › Cách cô ấy đối xử với bạn, chọn đại từ (cô ấy, anh ấy, trung tính, chỉ tên hoặc không đoán) và tính cách: dịu dàng, mỉa mai, nhút nhát hay năng động. Cô ấy cũng biết chút về Cyberpunk: Edgerunners, nhưng chỉ nhắc khi bạn nhắc trước.
 - **Claude (Anthropic)** giờ là một AI bạn có thể kết nối bằng khóa của mình.

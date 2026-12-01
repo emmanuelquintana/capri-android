@@ -1763,7 +1763,7 @@ window.host = {
   musicExternal: (service, query) => call('music:external', { url: musicLink(service, query) }).then(Boolean, () => false),
   // (1.10.1) "en Spotify solo la busca y ya": Spotify plays it (Android's play-from-search); the search, if not
   music: (query) => call('music:explicit-spotify', { query: String(query || '') }).then((ok) => ok || launch.music(query), () => launch.music(query)).catch(() => false),
-  youtube: (query) => launch.youtube(query).catch(() => null),
+  youtube: (query, opts) => launch.youtube(query, opts).catch(() => null),
   musicApp: () => cfg.musicApp || 'youtube', // (1.10.0) where a song you ask for plays (the app's Settings)
   roblox: (query) => launch.roblox(query).catch(() => null),
   searchFiles: ask('files:search', []),
@@ -1872,7 +1872,7 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.snapDelay === 'number') updateConfig({ snapDelay: Math.min(10, Math.max(0, Math.round(p.snapDelay))) });
   // (1.12.0) "no me deja cambiarlo a Spotify": with her on, these two from the app's Settings never got here (she kept
   // YouTube; and the voice's precision you picked, the one before)
-  if (['youtube', 'spotify'].includes(p.musicApp)) updateConfig({ musicApp: p.musicApp });
+  if (['youtube', 'ytmusic', 'spotify'].includes(p.musicApp)) updateConfig({ musicApp: p.musicApp });
   if (typeof p.voiceNeuralModel === 'string' && /^[\w.-]{1,40}$/.test(p.voiceNeuralModel)) updateConfig({ voiceNeuralModel: p.voiceNeuralModel });
   if ('xmas' in p) updateConfig({ xmas: Boolean(p.xmas) }); // (1.13.0) Christmas mode (XmasView.kt, voicelines.js)
   if ('speak' in p) updateConfig({ speak: Boolean(p.speak) }); // (1.10.0) her voice on or off (Ears.kt reads it)

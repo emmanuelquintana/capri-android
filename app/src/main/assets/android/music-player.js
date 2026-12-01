@@ -312,6 +312,52 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   timeline.addEventListener('change', () => command('seek', Number(timeline.value)));
   now.append(current, timeline, times, controlBox);
 
+  // (1.13.0, Emma: la barra más pequeña y que se pueda mover) a handle: drag it to move the bar, ⇕ makes it compact.
+  const BAR_TEXT = {
+    es: ['Mover la barra', 'Barra compacta', 'Volver a su sitio'], en: ['Move the bar', 'Compact bar', 'Back to its place'],
+    fr: ['Déplacer la barre', 'Barre compacte', 'Remettre à sa place'], pt: ['Mover a barra', 'Barra compacta', 'Voltar ao lugar'],
+    ru: ['Переместить панель', 'Компактная панель', 'На место'], vi: ['Di chuyển thanh', 'Thanh gọn', 'Về chỗ cũ'],
+    ja: ['バーを動かす', 'コンパクト表示', '元の位置に戻す'], de: ['Leiste verschieben', 'Kompakte Leiste', 'Zurück an den Platz'],
+    it: ['Sposta la barra', 'Barra compatta', 'Rimetti al suo posto'],
+  }[lang] || ['Move the bar', 'Compact bar', 'Back to its place'];
+  let barSaved = {};
+  try { barSaved = JSON.parse(localStorage.getItem('capri-music-bar') || '{}') || {}; } catch { barSaved = {}; }
+  let barX = Number(barSaved.x) || 0;
+  let barY = Number(barSaved.y) || 0;
+  const barSave = () => { try { localStorage.setItem('capri-music-bar', JSON.stringify({ x: barX, y: barY, compact: now.classList.contains('is-compact') })); } catch { /* no storage */ } };
+  const barPlace = () => {
+    nowWrap.style.transform = barX || barY ? `translate(${barX}px, ${barY}px)` : '';
+    reset.hidden = !(barX || barY);
+  };
+  const grip = create('div', '', 'music-grip');
+  const handle = create('button', '⠿', 'music-btn music-handle');
+  handle.type = 'button';
+  handle.title = handle.ariaLabel = BAR_TEXT[0];
+  const squeeze = button('⇕', () => { now.classList.toggle('is-compact'); barSave(); }, 'music-squeeze');
+  squeeze.title = squeeze.ariaLabel = BAR_TEXT[1];
+  const reset = button('⌖', () => { barX = 0; barY = 0; barPlace(); barSave(); }, 'music-squeeze');
+  reset.title = reset.ariaLabel = BAR_TEXT[2];
+  grip.append(handle, squeeze, reset);
+  now.prepend(grip);
+  if (barSaved.compact) now.classList.add('is-compact');
+  let drag = null;
+  handle.addEventListener('pointerdown', (event) => {
+    drag = { x: event.clientX - barX, y: event.clientY - barY };
+    handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    const room = nowWrap.getBoundingClientRect();
+    const dx = Math.max(-room.left + barX, Math.min(innerWidth - room.right + barX, event.clientX - drag.x));
+    const dy = Math.max(-room.top + barY, Math.min(innerHeight - room.bottom + barY, event.clientY - drag.y));
+    barX = Math.round(dx); barY = Math.round(dy);
+    barPlace();
+  });
+  const barDone = () => { if (drag) { drag = null; barSave(); } };
+  handle.addEventListener('pointerup', barDone);
+  handle.addEventListener('pointercancel', barDone);
+  barPlace();
+
   // A question in her own style (the browser's prompt and confirm don't open inside the app's page).
   // With `value` it asks for a line of text; without, it asks yes or no.
   const askUser = (message, value = null) => new Promise((resolve) => {

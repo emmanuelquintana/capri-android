@@ -327,3 +327,14 @@ body.music-page {
 }
 
 html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='off'] *::after { animation: none !important; transition: none !important; }
+
+/* (1.13.0) the bar: a handle to move it, compact to shrink it */
+.music-echo { position: relative; z-index: 5; touch-action: none; }
+.music-grip { display: flex; justify-content: flex-end; gap: 6px; margin: -4px -4px 4px 0; }
+.music-grip .music-btn { min-width: 36px; padding: 4px 8px; font-size: 14px; line-height: 1; }
+.music-handle { touch-action: none; cursor: grab; margin-right: auto; }
+.music-now.is-compact { padding-top: 8px; padding-bottom: 8px; }
+.music-now.is-compact > input[type='range'], .music-now.is-compact > span { display: none; }
+.music-now.is-compact > .music-row .music-btn[title='-10 s'], .music-now.is-compact > .music-row .music-btn[title='−10 s'],
+.music-now.is-compact > .music-row .music-btn:last-child { display: none; }
+.music-now.is-compact > strong { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }

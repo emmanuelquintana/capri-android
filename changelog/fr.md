@@ -16,6 +16,8 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Musique, écoute et réglages.** Ajoute tes fichiers ou connecte Spotify Connect. Recherche dans TIDAL et Deezer. Capri attend mieux les pauses et tu peux chercher dans les réglages.
 - **Spotify se connecte pour de bon :** l'adresse de retour est maintenant `capri://spotify-callback` (Spotify refusait l'ancienne comme « non sécurisée ») et revient seule dans Capri. Le guide de connexion a été refait et la barre d'onglets ne le cache plus.
 - **Lecteur repensé :** l'onglet Musique n'est plus que le lecteur (avec le visage de Capri), charge vos playlists et titres likés Spotify, et les commandes répondent instantanément. Clés, connexion et guide sont dans Réglages › Lecteur.
+- **Twitch en mode direct :** colle le lien de ta chaîne Twitch (sans clé) et Capri lit le chat. YouTube Live aussi, avec ta clé.
+- **Musique :** la barre de lecture peut être compacte et déplacée (position gardée). Nouvelle option : YouTube Music, qui ouvre le morceau déjà en lecture.
 - **La musique est maintenant un onglet** de l'app, comme Chat ou Jeux, au style de Capri : plaques au coin coupé, boutons jaunes, le morceau en cours dans un cadre cyan et en vert dans la liste. Créer ou supprimer une liste n'ouvre plus de boîte système.
 - **Comment elle te traite :** dans Toi › Comment elle te traite, choisis tes pronoms (elle, il, iel, prénom seulement, ou ne pas supposer) et sa personnalité : tendre, sarcastique, timide ou énergique. Elle connaît aussi un peu Cyberpunk : Edgerunners, mais n'en parle que si tu le fais.
 - **Claude (Anthropic)** est maintenant une IA que tu peux connecter avec ta clé.

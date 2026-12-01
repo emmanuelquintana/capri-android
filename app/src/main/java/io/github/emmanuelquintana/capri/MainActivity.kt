@@ -1331,7 +1331,7 @@ class MainActivity : Activity() {
             // (1.10.0) "quería decirle que abra una canción y la abra en Spotify": where a song you ask for plays
             addView(ui.text(getString(R.string.settings_musicapp), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_musicapp_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choiceText(listOf("YouTube" to "youtube", "Spotify" to "spotify"),
+            addView(choiceText(listOf("YouTube" to "youtube", "YouTube Music" to "ytmusic", "Spotify" to "spotify"),
                 { Store(this@MainActivity).configString("musicApp") ?: "youtube" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "musicApp", it) }, ui.block(6))
             // (1.13.0, community) the app for music and the app for videos, instead of the phone's default
             addView(ui.text(getString(R.string.settings_pref_apps), 14f, Hud.PAPER, ui.head), ui.block(14))
