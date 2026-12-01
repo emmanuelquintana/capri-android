@@ -180,6 +180,11 @@ tap "juegos"
 shot 14a-games-tab 2
 tap "conecta 4"
 shot 14a2-connect4 4
+adb root >/dev/null 2>&1; sleep 3
+adb shell am start -n $PKG/.PageActivity --es page music >/dev/null
+shot 14n-music-before 6
+adb shell am start -n $PKG/.MainActivity --ei tab 7 >/dev/null
+shot 14n3-music-tab-before 3
 adb shell input keyevent KEYCODE_BACK
 sleep 2
 tap "chat"
