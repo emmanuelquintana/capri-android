@@ -22,6 +22,9 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - "Report a bug" no longer says "not possible right now" when the counter fails.
 - The app closes on its own less: if Android refuses its start, it tries another way and leaves the reason in the log.
 
+- **🛠️ Bug fixes**
+- Capri attempts to use a connected headset microphone and refreshes listening when input devices change.
+
 ## 1.12.4
 
 - **🛠️ Bugs fixed**

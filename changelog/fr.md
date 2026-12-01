@@ -22,6 +22,9 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - « Signaler un bug » ne dit plus « pas possible maintenant » quand le compteur échoue.
 - L'appli se ferme moins toute seule : si Android refuse son démarrage, elle essaie autrement et laisse la raison dans le journal.
 
+- **🛠️ Corrections**
+- Capri essaie d’utiliser le micro du casque et actualise l’écoute quand les périphériques d’entrée changent.
+
 ## 1.12.4
 
 - **🛠️ Bugs corrigés**

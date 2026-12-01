@@ -22,6 +22,9 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - «Báo lỗi» không còn nói «hiện không thể» khi bộ đếm lỗi.
 - Ứng dụng ít tự đóng hơn: nếu Android từ chối khởi động, nó thử cách khác và ghi lý do vào nhật ký.
 
+- **🛠️ Sửa lỗi**
+- Capri thử dùng micrô tai nghe được kết nối và cập nhật chế độ nghe khi thiết bị đầu vào thay đổi.
+
 ## 1.12.4
 
 - **🛠️ Lỗi đã sửa**
