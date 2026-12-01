@@ -1901,7 +1901,7 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.voiceClipSpeed === 'number') updateConfig({ voiceClipSpeed: Math.min(1.25, Math.max(0.75, p.voiceClipSpeed)) });
   if ('gameTips' in p) updateConfig({ gameTips: Boolean(p.gameTips) });
   // the app (1.9.0): Ajustes › Rendimiento, and your birthday from the «Tú» tab ({ m, d }, or none)
-  if (['auto', 'lite', 'full'].includes(p.perfMode)) updateConfig({ perfMode: p.perfMode });
+  if (['auto', 'lite', 'full', 'ultra'].includes(p.perfMode)) updateConfig({ perfMode: p.perfMode });
   if ('birthday' in p) {
     const b = p.birthday;
     const m = Math.round(Number(b?.m));

@@ -995,4 +995,5 @@
     <string name="cv_update_state">Installierte Sätze: %1$s (neueste: %2$s)</string>
     <string name="cv_uptodate">Deine Stimme ist schon aktuell (%1$s)</string>
     <string name="perf_ultra_hint">Ultraleicht-Modus (sehr schwache Handys): Leicht + Animationen aus. Capri bleibt still und spricht über Dialoge.</string>
+    <string name="perf_ultra">Ultraleicht</string>
 </resources>

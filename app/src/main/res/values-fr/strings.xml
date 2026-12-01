@@ -1006,4 +1006,5 @@
     <string name="cv_update_state">Phrases installées : %1$s (la plus récente : %2$s)</string>
     <string name="cv_uptodate">Ta voix est déjà à jour (%1$s)</string>
     <string name="perf_ultra_hint">Mode ultra léger (téléphones très modestes) : Léger + Animations désactivées. Capri reste immobile et parle par dialogues.</string>
+    <string name="perf_ultra">Ultra léger</string>
 </resources>

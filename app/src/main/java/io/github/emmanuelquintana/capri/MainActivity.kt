@@ -2888,10 +2888,14 @@ class MainActivity : Activity() {
                 now.text = getString(R.string.settings_perf_now, getString(if (Perf.lite(this@MainActivity)) R.string.perf_is_lite else R.string.perf_is_full))
             }
             showNow()
-            addView(choice(listOf(R.string.perf_auto to "auto", R.string.perf_lite to "lite", R.string.perf_full to "full"),
+            addView(choice(listOf(R.string.perf_auto to "auto", R.string.perf_lite to "lite", R.string.perf_full to "full", R.string.perf_ultra to "ultra"),
                 { Perf.mode(this@MainActivity) }, { a, b -> a == b }) {
                 val was = Perf.lite(this@MainActivity)
+                val wasUltra = Perf.mode(this@MainActivity) == "ultra"
                 CapriSettings.set(this@MainActivity, "perfMode", it)
+                // ultra ligero = ligero + animaciones desactivadas; al salir de él, las animaciones vuelven
+                if (it == "ultra") CapriSettings.set(this@MainActivity, "motion", "off")
+                else if (wasUltra) CapriSettings.set(this@MainActivity, "motion", "auto")
                 // her picture's pixels are set as her page starts: a fresh one, if it changes anything
                 // (once her page has saved it: it's what the new one reads)
                 if (Perf.lite(this@MainActivity, it) != was) now.postDelayed({ CapriService.current?.overlay?.reload() }, 800)

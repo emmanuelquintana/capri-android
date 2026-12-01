@@ -991,4 +991,5 @@
     <string name="cv_update_state">Câu nói đã cài: %1$s (mới nhất: %2$s)</string>
     <string name="cv_uptodate">Giọng nói của bạn đã mới nhất (%1$s)</string>
     <string name="perf_ultra_hint">Chế độ siêu nhẹ (điện thoại rất yếu): Nhẹ + tắt hoạt ảnh. Capri đứng yên và nói chuyện qua hộp thoại.</string>
+    <string name="perf_ultra">Siêu nhẹ</string>
 </resources>

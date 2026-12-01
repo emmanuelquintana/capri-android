@@ -995,4 +995,5 @@
     <string name="cv_update_state">Frasi installate: %1$s (la più recente: %2$s)</string>
     <string name="cv_uptodate">La tua voce è già aggiornata (%1$s)</string>
     <string name="perf_ultra_hint">Modalità ultra leggera (telefoni molto modesti): Leggera + Animazioni disattivate. Capri resta ferma e parla con i dialoghi.</string>
+    <string name="perf_ultra">Ultra leggero</string>
 </resources>

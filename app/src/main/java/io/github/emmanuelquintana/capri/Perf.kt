@@ -16,11 +16,11 @@ object Perf {
     const val MIN_WEBVIEW = 85
     private const val LOW_RAM = 3_300_000_000L // ~3 GB phones and less
 
-    /** "auto" (default), "lite" or "full". */
+    /** "auto" (default), "lite", "full" or "ultra" (lite + animations off, 1.13.0). */
     fun mode(context: Context): String = Store(context).configString("perfMode") ?: "auto"
 
     fun lite(context: Context, mode: String = mode(context)): Boolean = when (mode) {
-        "lite" -> true
+        "lite", "ultra" -> true
         "full" -> false
         else -> modest(context)
     }

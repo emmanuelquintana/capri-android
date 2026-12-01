@@ -1013,4 +1013,5 @@
     <string name="cv_update_state">Установленные фразы: %1$s (последняя: %2$s)</string>
     <string name="cv_uptodate">Голос уже последней версии (%1$s)</string>
     <string name="perf_ultra_hint">Ультралёгкий режим (очень слабые телефоны): «Лёгкий» + анимации выключены. Capri стоит неподвижно и общается диалогами.</string>
+    <string name="perf_ultra">Ультралёгкий</string>
 </resources>
