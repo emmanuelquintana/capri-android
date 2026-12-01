@@ -220,7 +220,9 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   closeGuide.setAttribute('aria-label', 'Close');
   const heading = create('div', '', 'music-row');
   heading.append(create('h2', guideText[0]), closeGuide);
-  const redirect = create('code', 'http://127.0.0.1/capri/spotify', 'spotify-redirect');
+  const redirect = create('code', '', 'spotify-redirect');
+  const redirectMock = create('div');
+  const showRedirect = (uri) => { redirect.textContent = uri || ''; redirectMock.textContent = uri || ''; };
   const copy = button(guideText[5], () => run(async () => {
     await call('copy');
     copy.textContent = guideText[6];
@@ -228,7 +230,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   }));
   const diagrams = [
     ['Spotify for Developers', 'Dashboard', '+ Create app'],
-    ['Settings', 'Redirect URIs', 'http://127.0.0.1/capri/spotify', 'Save'],
+    ['Settings', 'Redirect URIs', null, 'Save'],
     ['Settings', 'Client ID', '••••••••••••••••', 'Copy → Capri'],
   ];
   const steps = create('div', '', 'spotify-steps');
@@ -236,7 +238,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const step = create('section', '', 'spotify-step');
     const mock = create('div', '', 'spotify-mock');
     mock.setAttribute('aria-hidden', 'true');
-    lines.forEach((line, n) => mock.append(create(n === 0 ? 'strong' : 'div', line)));
+    lines.forEach((line, n) => mock.append(line === null ? redirectMock : create(n === 0 ? 'strong' : 'div', line)));
     step.append(mock, create('p', guideText[i + 1]));
     if (i === 1) step.append(redirect, copy);
     steps.append(step);
@@ -462,6 +464,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     else {
       spotify = await call('spotify-status');
       if (spotify.client && !client.value) client.value = spotify.client;
+      showRedirect(spotify.redirect);
       login.hidden = spotify.connected || spotify.pending;
       logout.hidden = !spotify.connected && !spotify.pending;
       client.hidden = spotify.connected || spotify.pending;

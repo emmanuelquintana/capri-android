@@ -8,6 +8,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Cửa hàng skin cộng đồng:** trong Tủ đồ của cô ấy, một nút mới mở các skin do cộng đồng làm. Mỗi skin ghi ai thiết kế và làm bằng AI hay vẽ tay, và bạn có thể thả tim. Sắp xếp theo được yêu thích nhất hoặc mới nhất. Chỉ hiện ảnh xem trước nhẹ: skin đầy đủ chỉ được tải khi bạn thêm, rồi nằm trong trang phục của cô ấy để mặc bất cứ lúc nào.
 - Tăng cường xác minh bản cập nhật và mô hình giọng nói. Hãy ghép nối lại hook Termux một lần. Thống kê là tùy chọn và Ollama trên thiết bị khác dùng HTTPS.
 - **Nhạc, nhận dạng giọng nói và cài đặt.** Thêm nhạc cục bộ hoặc kết nối Spotify Connect. Tìm trên TIDAL và Deezer. Capri chờ lâu hơn khi bạn ngắt lời và hỗ trợ tìm cài đặt.
+- **Spotify kết nối được thật sự:** địa chỉ chuyển hướng giờ là `capri://spotify-callback` (Spotify từ chối địa chỉ cũ vì «không an toàn») và tự quay lại Capri. Hướng dẫn kết nối đã được thiết kế lại và thanh tab không còn che nữa.
 - **Nhạc giờ là một tab** của ứng dụng, như Chat hay Trò chơi, theo phong cách Capri: các tấm vát góc, nút vàng, bài đang phát trong khung cyan và sáng màu xanh lá trong danh sách. Tạo hoặc xóa danh sách không còn mở hộp thoại của hệ thống.
 - **Cách cô ấy đối xử với bạn:** trong Bạn › Cách cô ấy đối xử với bạn, chọn đại từ (cô ấy, anh ấy, trung tính, chỉ tên hoặc không đoán) và tính cách: dịu dàng, mỉa mai, nhút nhát hay năng động. Cô ấy cũng biết chút về Cyberpunk: Edgerunners, nhưng chỉ nhắc khi bạn nhắc trước.
 - **Claude (Anthropic)** giờ là một AI bạn có thể kết nối bằng khóa của mình.

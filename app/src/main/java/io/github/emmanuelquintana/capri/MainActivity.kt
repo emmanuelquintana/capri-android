@@ -339,10 +339,20 @@ class MainActivity : Activity() {
         }
         setContentView(root)
         intent?.getStringExtra(EXTRA_MUSIC_QUERY)?.let { music.find(it) }
-        show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
+        val fromSpotify = intent?.let { spotifyBack(it) } == true
+        show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
         if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
+    }
+
+    /** Spotify's page sent you back here with its code: hand it on (the tab then shows it connecting). */
+    private fun spotifyBack(intent: Intent): Boolean {
+        val uri = intent.data ?: return false
+        if (uri.scheme != "capri" || uri.host != "spotify-callback") return false
+        intent.data = null // not again if the screen is made anew
+        Spotify.callback(this, uri)
+        return true
     }
 
     // a tab to open on ("tab", 0..4): the emulator's screenshots ask for one
@@ -463,6 +473,8 @@ class MainActivity : Activity() {
         super.onNewIntent(intent)
         // (1.13.0) "pon música" / a song to look for: the music tab, with it already searched
         intent.getStringExtra(EXTRA_MUSIC_QUERY)?.let { if (::music.isInitialized) music.find(it) }
+        // (1.13.0) back from Spotify's authorization (capri://spotify-callback): the music tab, connecting
+        if (spotifyBack(intent) && ::ui.isInitialized) show(TAB_MUSIC)
         if (intent.getBooleanExtra(EXTRA_UPDATE, false)) {
             wantsUpdate = true
             if (::ui.isInitialized) show(TAB_NEWS)

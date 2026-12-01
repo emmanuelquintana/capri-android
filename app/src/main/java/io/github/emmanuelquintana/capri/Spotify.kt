@@ -7,9 +7,6 @@ import android.util.Base64
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
-import java.net.InetAddress
-import java.net.ServerSocket
-import java.net.SocketTimeoutException
 import java.net.URL
 import java.security.MessageDigest
 import java.security.SecureRandom
@@ -18,12 +15,10 @@ import java.security.SecureRandom
 object Spotify {
     private const val ACCOUNT = "https://accounts.spotify.com"
     private const val API = "https://api.spotify.com/v1"
-    private const val PATH = "/capri/spotify"
-    private const val SCOPE = "user-read-playback-state user-modify-playback-state"
+        private const val SCOPE = "user-read-playback-state user-modify-playback-state"
     private data class Token(val access: String, val expires: Long)
     private var token: Token? = null
-    private var pending: ServerSocket? = null
-    private var issue = ""
+        private var issue = ""
     private val random = SecureRandom()
 
     private fun prefs(c: Context) = c.getSharedPreferences("spotify", Context.MODE_PRIVATE)
@@ -31,96 +26,71 @@ object Spotify {
     fun connected(c: Context) = prefs(c).contains("refresh")
 
     @Synchronized
-    fun status(c: Context) = JSONObject().put("connected", connected(c)).put("pending", pending != null)
-        .put("client", prefs(c).getString("client", "").orEmpty()).put("error", issue)
+    fun status(c: Context) = JSONObject().put("connected", connected(c)).put("pending", exchanging || waiting?.let { it.until > SystemClock.elapsedRealtime() } == true)
+        .put("client", prefs(c).getString("client", "").orEmpty()).put("error", issue).put("redirect", REDIRECT)
 
     private fun encode(bytes: ByteArray) = Base64.encodeToString(bytes, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
     private fun randomKey() = encode(ByteArray(32).also { random.nextBytes(it) })
+
+    /** The address to register in Spotify's dashboard: an own scheme, which Spotify accepts and Android hands back to Capri. */
+    const val REDIRECT = "capri://spotify-callback"
+    private class Wait(val client: String, val state: String, val verifier: String, val until: Long)
+    private var waiting: Wait? = null
 
     @Synchronized
     fun connect(c: Context, id: String) {
         val client = id.trim()
         require(client.matches(Regex("[a-fA-F0-9]{32}"))) { "client" }
-        val app = c.applicationContext
-        pending?.close()
         issue = ""
-        val server = ServerSocket(0, 8, InetAddress.getByName("127.0.0.1")).apply { soTimeout = 500 }
-        pending = server
-        val redirect = "http://127.0.0.1:${server.localPort}$PATH"
         val state = randomKey()
         val verifier = randomKey()
         val challenge = encode(MessageDigest.getInstance("SHA-256").digest(verifier.toByteArray()))
         val url = Uri.parse("$ACCOUNT/authorize").buildUpon()
             .appendQueryParameter("client_id", client).appendQueryParameter("response_type", "code")
-            .appendQueryParameter("redirect_uri", redirect).appendQueryParameter("scope", SCOPE)
+            .appendQueryParameter("redirect_uri", REDIRECT).appendQueryParameter("scope", SCOPE)
             .appendQueryParameter("state", state).appendQueryParameter("code_challenge_method", "S256")
             .appendQueryParameter("code_challenge", challenge).build()
+        waiting = Wait(client, state, verifier, SystemClock.elapsedRealtime() + 180_000)
         try {
             Actions(c, Store(c)).openUrl(url.toString())
         } catch (e: Exception) {
-            server.close()
-            pending = null
+            waiting = null
             throw e
         }
+    }
+
+    /** Spotify sent you back to capri://spotify-callback?code=…&state=… (MainActivity): finish the connection. */
+    fun callback(c: Context, uri: Uri) {
+        val app = c.applicationContext
+        val wait: Wait
+        synchronized(this) {
+            wait = waiting ?: return
+            if (uri.getQueryParameter("state") != wait.state) return
+            waiting = null
+            if (SystemClock.elapsedRealtime() > wait.until) { issue = "timeout"; return }
+        }
+        val code = uri.getQueryParameter("code")
+        if (code == null) { synchronized(this) { issue = "denied" }; return }
+        synchronized(this) { exchanging = true }
         Threads.make {
-            var error = "timeout"
+            var error = "connection"
             try {
-                val code = callback(server, state)
-                if (code != null) {
-                    val reply = exchange(mapOf("grant_type" to "authorization_code", "code" to code,
-                        "redirect_uri" to redirect, "client_id" to client, "code_verifier" to verifier))
-                    synchronized(this) {
-                        if (pending === server) keep(app, client, reply, "")
-                    }
-                    error = ""
-                }
+                val reply = exchange(mapOf("grant_type" to "authorization_code", "code" to code,
+                    "redirect_uri" to REDIRECT, "client_id" to wait.client, "code_verifier" to wait.verifier))
+                synchronized(this) { keep(app, wait.client, reply, "") }
+                error = ""
             } catch (e: Exception) {
                 error = e.message.takeIf { it in setOf("denied", "rate", "account") }.orEmpty().ifEmpty { "connection" }
             } finally {
-                runCatching { server.close() }
-                synchronized(this) {
-                    if (pending === server) {
-                        pending = null
-                        issue = error
-                    }
-                }
+                synchronized(this) { exchanging = false; issue = error }
             }
         }.start()
     }
-
-    private fun callback(server: ServerSocket, state: String): String? {
-        val until = SystemClock.elapsedRealtime() + 180_000
-        while (!server.isClosed && SystemClock.elapsedRealtime() < until) {
-            val socket = try { server.accept() } catch (_: SocketTimeoutException) { continue }
-            socket.use {
-                it.soTimeout = 1000
-                val request = runCatching {
-                    val input = it.getInputStream().buffered()
-                    val line = StringBuilder()
-                    while (line.length < 8192) {
-                        val b = input.read()
-                        if (b < 0 || b == 10) break
-                        line.append(b.toChar())
-                    }
-                    line.toString()
-                }.getOrDefault("")
-                val match = Regex("^GET (/[^ ]+) HTTP/1\\.[01]\\s*$").matchEntire(request)
-                val url = match?.groupValues?.get(1)?.let { target -> Uri.parse("http://127.0.0.1$target") }
-                val valid = url?.path == PATH && url.getQueryParameter("state") == state
-                val code = if (valid) url?.getQueryParameter("code") else null
-                val reply = if (valid) "200 OK" else "400 Bad Request"
-                val text = if (code != null) "Vuelve a Capri / Return to Capri" else "Spotify"
-                runCatching { it.getOutputStream().write("HTTP/1.1 $reply\r\nContent-Type: text/plain; charset=utf-8\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n$text".toByteArray()) }
-                if (valid) return code ?: error("denied")
-            }
-        }
-        return null
-    }
+    private var exchanging = false
 
     @Synchronized
     fun disconnect(c: Context) {
-        pending?.close()
-        pending = null
+        waiting = null
         issue = ""
         token = null
         prefs(c).edit().clear().apply()

@@ -152,7 +152,7 @@ object MusicLibrary {
         "spotify-control" -> Spotify.control(c, args.optString("action"), ms = args.optLong("ms"))
         "copy" -> {
             val clipboard = c.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Spotify redirect URI", "http://127.0.0.1/capri/spotify"))
+            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Spotify redirect URI", Spotify.REDIRECT))
             true
         }
         "open" -> {
