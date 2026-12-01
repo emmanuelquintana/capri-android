@@ -785,7 +785,7 @@ export class Chat {
       let then;
       if (game && ['steam', 'epic', 'app', 'file'].includes(game.kind) && !game.risky) then = await this.openNow(game);
       else if (await this.host.musicRequest?.(asked.song, true)) then = { line: asked.song, face: 'laugh' };
-      else then = spotify ? await this.doNow({ kind: 'music', song: asked.song }) : await this.youtube(asked.song);
+      else then = spotify ? await this.doNow({ kind: 'music', song: asked.song }) : await this.youtube(asked.song, this.host.musicApp?.() === 'ytmusic');
       if (!first?.line) return then;
       return { line: [first.line, then?.line].filter(Boolean).join('\n'), face: then?.face || first.face };
     }
@@ -814,9 +814,9 @@ export class Chat {
   }
 
   // The song itself on YouTube (the right video, not a search), in your browser.
-  async youtube(song) {
+  async youtube(song, music = false) {
     this.zap();
-    const res = await this.host.youtube(song);
+    const res = await this.host.youtube(song, music ? { music: true } : undefined);
     if (!res) return null;
     return { line: res.title ? fmt(this.t.youtube, { title: res.title }) : fmt(this.t.youtubeSearch, { song }), face: 'laugh' };
   }
@@ -918,7 +918,7 @@ export class Chat {
 
   async playOn(song, answer) {
     if (await this.host.musicRequest?.(song, true)) return this.addLine(answer, song, 'laugh');
-    const done = await this.youtube(song);
+    const done = await this.youtube(song, this.host.musicApp?.() === 'ytmusic');
     if (done) this.addLine(answer, done.line, done.face);
   }
 
