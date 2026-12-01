@@ -449,6 +449,41 @@ export function listen({ toggleVisible, visible }) {
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const fill = (line, vars) => line.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
+/** (1.14.0) "llama a mamá", spoken or typed: a number goes to the dialer; a name is found in your contacts first. { line, face } */
+export async function placeCall(calling, t) {
+  if (calling.number) {
+    const ok = await call('call:dial', { number: calling.number }).catch(() => null);
+    if (ok === null) return { line: t.cant, face: 'aside' }; // a PC has no phone
+    if (!ok) send('open:url', { url: `tel:${calling.number}` });
+    return { line: fill(t.callTo, { who: calling.number }), face: 'smug' };
+  }
+  if (!calling.who) {
+    send('open:url', { url: 'tel:' });
+    return { line: fill(t.call, { who: '' }), face: 'smug' };
+  }
+  const allowed = await call('contacts:status').catch(() => null);
+  if (allowed === null) return { line: t.cant, face: 'aside' };
+  if (!allowed) {
+    void call('contacts:ask').catch(() => {});
+    return { line: t.callPerm, face: 'aside' };
+  }
+  const found = decide(calling, await call('contacts:list').catch(() => []));
+  if (found.status === 'one') {
+    const ok = await call('call:dial', { number: found.number }).catch(() => false);
+    if (!ok) send('open:url', { url: `tel:${found.number}` });
+    return { line: fill(t.callTo, { who: found.name }), face: 'smug' };
+  }
+  if (found.status === 'many') return { line: fill(t.callMany, { opts: found.options.join(', ') }), face: 'aside' };
+  return { line: fill(t.callNone, { who: calling.whoRaw || calling.who }), face: 'aside' };
+}
+
+/** For her chat: what you typed as a call (or null when it isn't one), already placed. */
+export function callFromText(text, lang) {
+  const calling = parseCall(text);
+  if (!calling) return null;
+  return placeCall(calling, WORDS[WORDS[lang] ? lang : 'en']);
+}
+
 async function handle(text, { toggleVisible, visible }) {
   const dev = window.dev;
   const { capri, panel, chat, brain } = dev;
@@ -612,32 +647,8 @@ async function handle(text, { toggleVisible, visible }) {
   }
   const calling = words <= 10 && parseCall(text);
   if (calling) {
-    // (1.14.0, Emma: "le pedí llamar por teléfono y no jalo") a number: the dialer with it; a name: found in your contacts
-    // (call-core.js decides who, forgiving the recognizer), then the dialer with that number (you press call)
-    if (calling.number) {
-      const ok = await call('call:dial', { number: calling.number }).catch(() => null);
-      if (ok === null) return answer(t.cant, 'aside'); // a PC has no phone
-      if (!ok) send('open:url', { url: `tel:${calling.number}` });
-      return answer(fill(t.callTo, { who: calling.number }), 'smug');
-    }
-    if (!calling.who) {
-      send('open:url', { url: 'tel:' });
-      return answer(fill(t.call, { who: '' }), 'smug');
-    }
-    const allowed = await call('contacts:status').catch(() => null);
-    if (allowed === null) return answer(t.cant, 'aside');
-    if (!allowed) {
-      void call('contacts:ask').catch(() => {});
-      return answer(t.callPerm, 'aside');
-    }
-    const found = decide(calling, await call('contacts:list').catch(() => []));
-    if (found.status === 'one') {
-      const ok = await call('call:dial', { number: found.number }).catch(() => false);
-      if (!ok) send('open:url', { url: `tel:${found.number}` });
-      return answer(fill(t.callTo, { who: found.name }), 'smug');
-    }
-    if (found.status === 'many') return answer(fill(t.callMany, { opts: found.options.join(', ') }), 'aside');
-    return answer(fill(t.callNone, { who: calling.whoRaw || calling.who }), 'aside');
+    const done = await placeCall(calling, t);
+    return answer(done.line, done.face);
   }
   // gamer mode: she says so herself (host.js gamerMode), and her ears rest until it's off
   if (GAMER_ASK.test(text)) return window.host.setConfig({ gamer: true });
