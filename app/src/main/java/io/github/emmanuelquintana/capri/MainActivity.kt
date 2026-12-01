@@ -2747,6 +2747,13 @@ class MainActivity : Activity() {
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { Store(this@MainActivity).configFlag("gameTips", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "gameTips", it) }, ui.block(6))
             // streaming mode: she reads your live's comments off your screen and answers them (1.9.0: stream.js)
+            // (1.14.0, Emma: "que Capri siempre tenga noticias del día que dar con voz") her spontaneous remarks include the day's headlines
+            addView(ui.text(getString(R.string.settings_daily_news), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(ui.text(getString(R.string.settings_daily_news_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("dailyNews", true) }, { a, b -> a == b }) {
+                CapriSettings.set(this@MainActivity, "dailyNews", it)
+            }, ui.block(6))
             addView(ui.text(getString(R.string.settings_streaming), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_streaming_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),

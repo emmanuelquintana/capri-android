@@ -294,6 +294,8 @@
     <string name="accent_ca">Québec</string>
     <string name="settings_game_tips">Tips while you play</string>
     <string name="settings_game_tips_how">In gamer mode, with her live look on (she’s watching your screen), every few minutes she gives you a tip for the game you’re playing. You can also ask her any time: “Capri, give me a tip”, “what do I do here?”. Her AI has to see pictures.</string>
+    <string name="settings_daily_news">Daily headlines</string>
+    <string name="settings_daily_news_how">Now and then, on her own, she tells you a headline of the day, out loud (Google News in your language; nothing of yours is sent). Off: she keeps to her usual remarks.</string>
     <string name="settings_streaming">Streaming mode</string>
     <string name="settings_streaming_how">For when you’re live (TikTok, Twitch, YouTube, Kick…): she reads your viewers’ comments off your screen and answers them out loud, as your co-host. No login and no connection to those apps: she only sees your screen (Android asks you to share it). Her AI has to see pictures. Also “Capri, streaming mode”. Off when you tap it again or restart her.</string>
     <string name="settings_streaming_start">Start Capri first.</string>
