@@ -6,6 +6,7 @@
 // right away; anything only the model asked for, a website, and closing an app behind a button.
 
 import { parseCall } from '../../../../android/call-core.js';
+import { parseClock } from '../../../../android/clock-core.js';
 import { tidy } from './speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { pick, fmt } from './util.js';
 import { PICK_ASK } from './music-choice.js';
@@ -503,6 +504,8 @@ export class Chat {
     if (house) return house;
     // (1.14.0) "llama a mamá", typed: the same as said (listen.js placeCall)
     if (window.dev?.callFromText && count <= 10 && parseCall(text)) return { kind: 'call', text };
+    // (1.14.0) an alarm or a timer, typed: the phone's clock app (listen.js placeClock)
+    if (window.dev?.clockFromText && count <= 16 && parseClock(text)) return { kind: 'clock', text };
     const name = NAME_ASK.exec(text)?.[1];
     if (name) return { kind: 'name', name };
     const memo = MEMO_ASK.exec(text)?.[1]?.trim();
@@ -708,6 +711,7 @@ export class Chat {
     if (asked.kind === 'pc') return this.pcNow(asked);
     if (asked.kind === 'home') return window.dev.home.run(asked);
     if (asked.kind === 'call') return window.dev.callFromText(asked.text, this.brain.lang);
+    if (asked.kind === 'clock') return window.dev.clockFromText(asked.text, this.brain.lang);
     const { t } = this;
     const custom = this.brain.custom;
     if (asked.kind === 'remind') {

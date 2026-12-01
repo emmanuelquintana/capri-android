@@ -19,6 +19,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Twitch im Live-Modus:** Füge den Link deines Twitch-Kanals ein (ohne Schlüssel) und Capri liest den Chat. YouTube Live geht auch, mit deinem Schlüssel.
 - **Capri, deine Assistentin:** „Mach das Licht aus“, „schalte den Ventilator im Wohnzimmer ein“, „stell die Klimaanlage auf 22 Grad“, „öffne die Jalousien“. Verbinde Home Assistant unter Einstellungen › Smart Home (Alexa, Google Home, Hue, IKEA, Tuya und mehr hängen an Home Assistant; einen anderen offenen Weg gibt es nicht). Dein Token bleibt versiegelt auf deinem Handy.
 - **Anrufe per Sprache:** „Ruf Mama an“, „ruf Ana an“, „ruf 555… an“. Sie sucht den Namen in deinen Kontakten (wenn du es unter Du › Deine Kontakte erlaubst), verzeiht Erkennungsfehler und öffnet das Telefon mit fertiger Nummer; du tippst nur auf Anrufen.
+- **Wecker und Timer per Sprache:** „Stell einen Wecker auf 7 Uhr“, „weck mich um 6:30“, „Timer 5 Minuten“. Sie werden in der Uhr-App deines Handys gestellt, in 9 Sprachen; im Chat tippen geht auch.
 - **Das Wetter, gesprochen:** „Wie ist das Wetter?“, „Regnet es morgen?“ (Open-Meteo, ohne Konto); sag ihr „meine Stadt ist …“.
 - **Versteht dich besser:** Sie ignoriert „bitte“, „kannst du …?“, „hey“ und korrigiert Namen, die die Erkennung falsch schreibt (spoti fai, wasap, you tube …). Geräusche, die keine Stimme sind, lösen nichts mehr aus.
 - **Twitch ohne externen Dienst:** Capri verbindet sich anonym und nur lesend mit dem Chat deines Kanals.

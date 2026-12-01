@@ -19,6 +19,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Twitch no modo live:** cole o link do seu canal da Twitch (sem chave) e a Capri lê o chat. YouTube Live também, com sua chave.
 - **Capri, sua assistente:** «apaga as luzes», «liga o ventilador da sala», «coloca o ar em 22 graus», «abre as persianas». Conecte seu Home Assistant em Ajustes › Casa inteligente (Alexa, Google Home, Hue, IKEA, Tuya e outros se conectam ao Home Assistant; não há outra via aberta). Seu token fica selado no seu celular.
 - **Ligações por voz:** «liga para a mãe», «faz uma ligação para a Ana», «liga para o 555…». Ela procura o nome nos seus contatos (se você permitir em Você › Seus contatos), perdoa erros do reconhecedor e abre o telefone com o número pronto; você só toca em ligar.
+- **Alarmes e temporizadores por voz:** «coloca um alarme às 7», «me acorda às 6 e meia», «temporizador de 5 minutos». Ficam no app de relógio do celular, nos 9 idiomas; escrevendo no chat também funciona.
 - **O clima, dito em voz alta:** «como está o tempo?», «vai chover amanhã?» (Open-Meteo, sem conta); diga «minha cidade é…».
 - **Entende você melhor:** ignora «por favor», «você pode…?», «ei» e corrige nomes que o reconhecedor escreve errado (spoti fai, wasap, you tube…). Ruídos que não são voz não ativam mais nada.
 - **Twitch sem serviço externo:** a Capri se conecta ao chat do seu canal de forma anônima e somente leitura.

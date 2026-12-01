@@ -19,6 +19,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Twitch in live mode:** paste your Twitch channel link (no key) and Capri reads your live chat. YouTube Live works too, with your key.
 - **Capri, your assistant:** “turn off the lights”, “turn on the living room fan”, “set the AC to 22 degrees”, “open the blinds”. Connect your Home Assistant in Settings › Smart home (Alexa, Google Home, Hue, IKEA, Tuya and more connect to Home Assistant; there is no other open route). Your token stays sealed on your phone.
 - **Voice calls:** “call Mom”, “give Ana a call”, “call 555…”. It looks the name up in your contacts (if you allow it in You › Your contacts), forgives recognizer mistakes and opens the phone with the number ready; you press call.
+- **Alarms and timers by voice:** “set an alarm for 7”, “wake me up at 6:30”, “timer for 5 minutes”. They’re set in your phone’s clock app, in all 9 languages; typing it in the chat works too.
 - **The weather, said out loud:** “what’s the weather like?”, “will it rain tomorrow?” (Open-Meteo, no account); tell her “my city is…”.
 - **Understands you better:** it ignores “please”, “can you…?”, “hey” and fixes names the recognizer misspells (spoti fai, wasap, you tube…). Noises that aren’t a voice no longer trigger anything.
 - **Twitch with no outside service:** Capri connects to your channel’s chat anonymously and read-only.

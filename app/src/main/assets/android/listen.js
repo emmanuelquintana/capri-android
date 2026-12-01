@@ -8,7 +8,8 @@ import { extraAsk } from './asks.js';
 import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
 import { tidy } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
-import { parseCall, decide } from './call-core.js'; // (1.14.0) "llama a mamá": who, out of your contacts
+import { parseCall, decide } from './call-core.js';
+import { parseClock, timeLabel, durationLabel } from './clock-core.js'; // (1.14.0) alarms and timers // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
 // (1.12.0) answering a chat from its notification, without opening the app
 const REPLY_ASK = /^(?:resp[oó]nde(?:le)?|contesta(?:le)?|reply|answer|r[ée]ponds|responda|responde|ответь|trả lời|返信して|antworte|rispondi)\s+(?:a |à |to |para |an |ae? )?(.{1,40}?)\s*(?:que |that |qu['’]|:|,)\s*(.+)$/iu;
@@ -84,6 +85,8 @@ const WORDS = {
     callPerm: 'Para llamar por nombre necesito ver tus contactos. Te pedí el permiso en la app; dilo otra vez cuando lo des.',
     callNone: 'No encontré a «{who}» en tus contactos.',
     callMany: '¿A cuál? Tengo {opts}. Dime el nombre completo.',
+    alarmSet: 'Listo, te pongo una alarma a las {time}.',
+    timerSet: 'Listo, temporizador de {dur}.',
     cant: "Eso no lo pude hacer en tu teléfono.",
     help: "Puedo decirte la hora, poner música, abrir apps, poner temporizadores y recordatorios, mirar tu pantalla, bailar… La lista completa está en la app, pestaña Comunidad.",
     nameFirst: 'Di mi nombre primero, «Capri, …», y lo hago.', // (1.12.0) a request heard without her name
@@ -119,6 +122,8 @@ const WORDS = {
     callPerm: 'To call by name I need to see your contacts. I asked for the permission in the app; say it again once you allow it.',
     callNone: 'I couldn’t find “{who}” in your contacts.',
     callMany: 'Which one? I have {opts}. Tell me the full name.',
+    alarmSet: 'Done, alarm set for {time}.',
+    timerSet: 'Done, timer set for {dur}.',
     cant: "I couldn't do that on your phone.",
     help: "I can tell you the time, play music, open apps, set timers and reminders, look at your screen, dance… The full list is in the app, Community tab.",
     nameFirst: 'Say my name first, “Capri, …”, and I\'ll do it.', // (1.12.0) a request heard without her name
@@ -154,6 +159,8 @@ const WORDS = {
     callPerm: 'Pour appeler par nom, j’ai besoin de voir tes contacts. Je t’ai demandé l’autorisation dans l’appli ; redis-le une fois accordée.',
     callNone: 'Je n’ai pas trouvé « {who} » dans tes contacts.',
     callMany: 'Lequel ? J’ai {opts}. Dis-moi le nom complet.',
+    alarmSet: 'C’est fait, réveil réglé à {time}.',
+    timerSet: 'C’est fait, minuteur de {dur}.',
     cant: "Je n’ai pas pu le faire sur ton téléphone.",
     help: "Je peux te dire l’heure, mettre de la musique, ouvrir des applis, lancer des minuteurs et des rappels, regarder ton écran, danser… La liste complète est dans l’appli, onglet Communauté.",
     nameFirst: 'Dis mon nom d’abord, « Capri, … », et je le fais.', // (1.12.0) a request heard without her name
@@ -189,6 +196,8 @@ const WORDS = {
     callPerm: 'Para ligar pelo nome preciso ver seus contatos. Pedi a permissão no app; diga de novo quando liberar.',
     callNone: 'Não achei «{who}» nos seus contatos.',
     callMany: 'Qual deles? Tenho {opts}. Me diga o nome completo.',
+    alarmSet: 'Pronto, alarme para as {time}.',
+    timerSet: 'Pronto, temporizador de {dur}.',
     cant: "Não consegui fazer isso no seu celular.",
     help: "Posso dizer as horas, tocar música, abrir apps, pôr timers e lembretes, olhar sua tela, dançar… A lista completa está no app, aba Comunidade.",
     nameFirst: 'Diz meu nome primeiro, “Capri, …”, e eu faço.', // (1.12.0) a request heard without her name
@@ -224,6 +233,8 @@ const WORDS = {
     callPerm: 'Чтобы звонить по имени, мне нужны твои контакты. Я запросила разрешение в приложении; скажи ещё раз, когда разрешишь.',
     callNone: 'Не нашла «{who}» в контактах.',
     callMany: 'Кого именно? Есть {opts}. Назови полное имя.',
+    alarmSet: 'Готово, будильник на {time}.',
+    timerSet: 'Готово, таймер на {dur}.',
     cant: "Не получилось сделать это на телефоне.",
     help: "Могу сказать время, включить музыку, открыть приложения, поставить таймер и напоминание, посмотреть на экран, потанцевать… Полный список в приложении, вкладка «Сообщество».",
     nameFirst: 'Сначала скажи моё имя: «Капри, …», и я сделаю.', // (1.12.0) a request heard without her name
@@ -259,6 +270,8 @@ const WORDS = {
     callPerm: 'Để gọi theo tên, mình cần xem danh bạ. Mình đã xin quyền trong ứng dụng; bạn nói lại sau khi cho phép nhé.',
     callNone: 'Mình không thấy «{who}» trong danh bạ.',
     callMany: 'Người nào? Mình có {opts}. Bạn nói tên đầy đủ nhé.',
+    alarmSet: 'Xong, đã đặt báo thức lúc {time}.',
+    timerSet: 'Xong, đã đặt hẹn giờ {dur}.',
     cant: 'Mình không làm được việc đó trên điện thoại của bạn.',
     help: 'Mình có thể nói giờ, phát nhạc, mở ứng dụng, đặt hẹn giờ và nhắc nhở, nhìn màn hình, nhảy… Danh sách đầy đủ ở trong ứng dụng, tab Cộng đồng.',
     nameFirst: 'Gọi tên mình trước, “Capri, …”, rồi mình làm ngay.', // (1.12.0) a request heard without her name
@@ -294,6 +307,8 @@ const WORDS = {
     callPerm: '名前で電話するには連絡先が必要。アプリで許可をお願いしたから、許可したらもう一度言ってね。',
     callNone: '連絡先に「{who}」は見つからなかったよ。',
     callMany: 'どの人？{opts}がいるよ。フルネームで言ってね。',
+    alarmSet: '了解、{time}にアラームをセットしたよ。',
+    timerSet: '了解、{dur}のタイマーをセットしたよ。',
     cant: 'あなたのスマホではそれができなかった。',
     help: '時間を教えたり、音楽をかけたり、アプリを開いたり、タイマーやリマインダーをセットしたり、画面を見たり、踊ったりできるよ…全部のリストはアプリの「コミュニティ」タブにあるよ。',
     nameFirst: '先にわたしの名前を呼んで。「カプリ、…」ってね。そしたらやるよ。', // (1.12.0) a request heard without her name
@@ -329,6 +344,8 @@ const WORDS = {
     callPerm: 'Um nach Namen anzurufen, muss ich deine Kontakte sehen. Ich habe die Berechtigung in der App angefragt; sag es nochmal, sobald du sie erteilt hast.',
     callNone: 'Ich habe „{who}“ in deinen Kontakten nicht gefunden.',
     callMany: 'Welche? Ich habe {opts}. Sag mir den vollen Namen.',
+    alarmSet: 'Erledigt, Wecker auf {time} gestellt.',
+    timerSet: 'Erledigt, Timer auf {dur} gestellt.',
     cant: 'Das konnte ich auf deinem Handy nicht machen.',
     help: 'Ich kann dir die Uhrzeit sagen, Musik spielen, Apps öffnen, Timer und Erinnerungen stellen, auf deinen Bildschirm schauen, tanzen… Die ganze Liste ist in der App, Tab Community.',
     nameFirst: 'Sag zuerst meinen Namen, „Capri, …“, dann mach ich’s.', // (1.12.0) a request heard without her name
@@ -364,6 +381,8 @@ const WORDS = {
     callPerm: 'Per chiamare per nome devo vedere i tuoi contatti. Ho chiesto il permesso nell’app; ridillo quando lo dai.',
     callNone: 'Non ho trovato «{who}» nei tuoi contatti.',
     callMany: 'Quale? Ho {opts}. Dimmi il nome completo.',
+    alarmSet: 'Fatto, sveglia alle {time}.',
+    timerSet: 'Fatto, timer di {dur}.',
     cant: 'Non sono riuscita a farlo sul tuo telefono.',
     help: 'Posso dirti l’ora, mettere musica, aprire app, impostare timer e promemoria, guardare il tuo schermo, ballare… La lista completa è nell’app, scheda Community.',
     nameFirst: 'Prima di’ il mio nome, «Capri, …», e lo faccio.', // (1.12.0) a request heard without her name
@@ -475,6 +494,23 @@ export async function placeCall(calling, t) {
   }
   if (found.status === 'many') return { line: fill(t.callMany, { opts: found.options.join(', ') }), face: 'aside' };
   return { line: fill(t.callNone, { who: calling.whoRaw || calling.who }), face: 'aside' };
+}
+
+/** (1.14.0) "ponme una alarma a las 7" / "temporizador de 5 minutos", spoken or typed: the phone's clock app sets it. { line, face } */
+export async function placeClock(clock, t, locale) {
+  const ok = await call('clock:set', clock).catch(() => null);
+  if (!ok) return { line: t.cant, face: 'aside' };
+  return clock.kind === 'alarm'
+    ? { line: fill(t.alarmSet, { time: timeLabel(clock.hour, clock.minute, locale) }), face: 'smug' }
+    : { line: fill(t.timerSet, { dur: durationLabel(clock.seconds) }), face: 'smug' };
+}
+
+/** For her chat: what you typed as an alarm or a timer, already set (null when it isn't one). */
+export function clockFromText(text, lang) {
+  const clock = parseClock(text);
+  if (!clock) return null;
+  const l = WORDS[lang] ? lang : 'en';
+  return placeClock(clock, WORDS[l], LOCALES[l]);
 }
 
 /** For her chat: what you typed as a call (or null when it isn't one), already placed. */
@@ -644,6 +680,12 @@ async function handle(text, { toggleVisible, visible }) {
     const page = RADIO_PAGE.find(([, re]) => re.test(text))[0];
     const ok = await call('pc:do', { action: 'settings', page }).catch(() => false);
     return answer(ok ? (ON.test(text) || OFF.test(text) ? t.radio : t.settings) : t.cant, 'smug');
+  }
+  // (1.14.0) an alarm or a timer, in the phone's clock app (before reminders and the rest take "avísame…")
+  const clock = words <= 16 && parseClock(text);
+  if (clock) {
+    const done = await placeClock(clock, t, locale);
+    return answer(done.line, done.face);
   }
   const calling = words <= 10 && parseCall(text);
   if (calling) {
