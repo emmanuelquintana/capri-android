@@ -17,6 +17,11 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **O Spotify conecta de verdade:** o endereço de retorno agora é `capri://spotify-callback` (o Spotify rejeitava o antigo como «não seguro») e volta sozinho para a Capri. O guia de conexão foi redesenhado e a barra de abas não o cobre mais.
 - **Reprodutor renovado:** a aba Música agora é só o reprodutor (com o rosto da Capri), carrega suas playlists e curtidas do Spotify, e os controles respondem na hora. Chaves, conexão e guia ficam em Ajustes › Reprodutor.
 - **Twitch no modo live:** cole o link do seu canal da Twitch (sem chave) e a Capri lê o chat. YouTube Live também, com sua chave.
+- **Capri, sua assistente:** «apaga as luzes», «liga o ventilador da sala», «coloca o ar em 22 graus», «abre as persianas». Conecte seu Home Assistant em Ajustes › Casa inteligente (Alexa, Google Home, Hue, IKEA, Tuya e outros se conectam ao Home Assistant; não há outra via aberta). Seu token fica selado no seu celular.
+- **Ligações por voz:** «liga para a mãe», «faz uma ligação para a Ana», «liga para o 555…». Ela procura o nome nos seus contatos (se você permitir em Você › Seus contatos), perdoa erros do reconhecedor e abre o telefone com o número pronto; você só toca em ligar.
+- **O clima, dito em voz alta:** «como está o tempo?», «vai chover amanhã?» (Open-Meteo, sem conta); diga «minha cidade é…».
+- **Entende você melhor:** ignora «por favor», «você pode…?», «ei» e corrige nomes que o reconhecedor escreve errado (spoti fai, wasap, you tube…). Ruídos que não são voz não ativam mais nada.
+- **Twitch sem serviço externo:** a Capri se conecta ao chat do seu canal de forma anônima e somente leitura.
 - **Música:** a barra do que toca pode ficar compacta e ser arrastada (a posição fica salva). Nova opção: YouTube Music, que abre a música já tocando.
 - **A música agora é uma aba** do app, como Chat ou Jogos, no estilo da Capri: placas com o canto cortado, botões amarelos, o que toca num quadro ciano e a música atual em verde. Criar ou apagar uma playlist não abre mais uma caixa do sistema.
 - **Como ela te trata:** em Você › Como ela te trata, escolha seus pronomes (ela, ele, elu, só o nome, ou não supor) e a personalidade dela: carinhosa, sarcástica, tímida ou animada. Ela também conhece um pouco de Cyberpunk: Edgerunners, mas só fala disso se você falar.

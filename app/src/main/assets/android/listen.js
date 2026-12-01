@@ -7,6 +7,7 @@
 import { extraAsk } from './asks.js';
 import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
+import { tidy } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { parseCall, decide } from './call-core.js'; // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
 // (1.12.0) answering a chat from its notification, without opening the app
@@ -439,7 +440,7 @@ export function listen({ toggleVisible, visible }) {
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
     window.dev.voicelines?.stop(); // (1.11.0) whatever she was still saying: you're talking now
     window.dev.chatVoice?.warm?.(); // (1.11.8) her voice starts loading while she works out her answer
-    handle(String(heard?.text || '').replace(NAME, '').trim(), { toggleVisible, visible })
+    handle(tidy(String(heard?.text || '').replace(NAME, '').trim()), { toggleVisible, visible })
       .catch((err) => console.error('[capri] voice', err))
       .finally(() => { busy = 0; });
   });

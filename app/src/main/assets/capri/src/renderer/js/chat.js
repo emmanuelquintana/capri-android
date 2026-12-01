@@ -5,6 +5,7 @@
 // or the model asks for it with a tag in its answer. Music right away; an app you named yourself
 // right away; anything only the model asked for, a website, and closing an app behind a button.
 
+import { tidy } from './speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { pick, fmt } from './util.js';
 import { PICK_ASK } from './music-choice.js';
 import { ASSISTANT_NAMES } from './lines.js';
@@ -486,6 +487,7 @@ export class Chat {
   // What you asked plainly, read off your message (a small model doesn't always write its tag right):
   // { kind: 'media', action } | { kind: 'music', song } | { kind: 'close', name } | { kind: 'open', text }
   asked(text) {
+    text = tidy(text);
     const count = text.trim().split(/\s+/).length;
     if (this.reminders) {
       const remind = parseReminder(text);

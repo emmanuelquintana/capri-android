@@ -17,6 +17,11 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Spotify kết nối được thật sự:** địa chỉ chuyển hướng giờ là `capri://spotify-callback` (Spotify từ chối địa chỉ cũ vì «không an toàn») và tự quay lại Capri. Hướng dẫn kết nối đã được thiết kế lại và thanh tab không còn che nữa.
 - **Trình phát mới:** tab Nhạc giờ chỉ là trình phát (có khuôn mặt Capri), tải danh sách phát và bài đã thích của Spotify, điều khiển phản hồi tức thì. Khóa, kết nối và hướng dẫn nằm trong Cài đặt › Trình phát.
 - **Twitch trong chế độ phát trực tiếp:** dán liên kết kênh Twitch (không cần khóa) và Capri đọc chat. YouTube Live cũng được, với khóa của bạn.
+- **Capri, trợ lý của bạn:** «tắt đèn», «bật quạt phòng khách», «đặt máy lạnh 22 độ», «mở rèm». Kết nối Home Assistant trong Cài đặt › Nhà thông minh (Alexa, Google Home, Hue, IKEA, Tuya và nhiều hơn nữa kết nối qua Home Assistant; không có đường mở nào khác). Token của bạn được niêm phong trên điện thoại.
+- **Gọi bằng giọng nói:** «gọi cho mẹ», «gọi cho Ana», «gọi 555…». Cô ấy tìm tên trong danh bạ (nếu bạn cho phép ở Bạn › Danh bạ), bỏ qua lỗi nhận dạng và mở điện thoại với số đã nhập sẵn; bạn chỉ cần bấm gọi.
+- **Thời tiết, nói thành lời:** «thời tiết thế nào?», «mai có mưa không?» (Open-Meteo, không cần tài khoản); hãy nói «thành phố của tôi là…».
+- **Hiểu bạn hơn:** bỏ qua «làm ơn», «bạn có thể…?», «này» và sửa tên bị nhận dạng sai (spoti fai, wasap, you tube…). Tiếng ồn không phải giọng nói sẽ không kích hoạt gì nữa.
+- **Twitch không cần dịch vụ ngoài:** Capri kết nối ẩn danh, chỉ đọc, vào chat kênh của bạn.
 - **Nhạc:** thanh đang phát có thể thu gọn và kéo đi (được ghi nhớ). Tùy chọn mới: YouTube Music, mở bài hát và phát ngay.
 - **Nhạc giờ là một tab** của ứng dụng, như Chat hay Trò chơi, theo phong cách Capri: các tấm vát góc, nút vàng, bài đang phát trong khung cyan và sáng màu xanh lá trong danh sách. Tạo hoặc xóa danh sách không còn mở hộp thoại của hệ thống.
 - **Cách cô ấy đối xử với bạn:** trong Bạn › Cách cô ấy đối xử với bạn, chọn đại từ (cô ấy, anh ấy, trung tính, chỉ tên hoặc không đoán) và tính cách: dịu dàng, mỉa mai, nhút nhát hay năng động. Cô ấy cũng biết chút về Cyberpunk: Edgerunners, nhưng chỉ nhắc khi bạn nhắc trước.

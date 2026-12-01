@@ -17,6 +17,11 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Spotify now connects for real:** the redirect address is now `capri://spotify-callback` (Spotify rejected the old one as "not secure") and it returns to Capri by itself. The connection guide was redesigned and the tab bar no longer covers it.
 - **Revamped player:** the Music tab is now just the player (with Capri's face), loads your Spotify playlists and liked songs, and controls respond instantly. Keys, connection and the guide live in Settings › Player.
 - **Twitch in live mode:** paste your Twitch channel link (no key) and Capri reads your live chat. YouTube Live works too, with your key.
+- **Capri, your assistant:** “turn off the lights”, “turn on the living room fan”, “set the AC to 22 degrees”, “open the blinds”. Connect your Home Assistant in Settings › Smart home (Alexa, Google Home, Hue, IKEA, Tuya and more connect to Home Assistant; there is no other open route). Your token stays sealed on your phone.
+- **Voice calls:** “call Mom”, “give Ana a call”, “call 555…”. It looks the name up in your contacts (if you allow it in You › Your contacts), forgives recognizer mistakes and opens the phone with the number ready; you press call.
+- **The weather, said out loud:** “what’s the weather like?”, “will it rain tomorrow?” (Open-Meteo, no account); tell her “my city is…”.
+- **Understands you better:** it ignores “please”, “can you…?”, “hey” and fixes names the recognizer misspells (spoti fai, wasap, you tube…). Noises that aren’t a voice no longer trigger anything.
+- **Twitch with no outside service:** Capri connects to your channel’s chat anonymously and read-only.
 - **Music:** the now-playing bar can be made compact and dragged around (it's remembered). New music app option: YouTube Music, which opens the song already playing.
 - **Music is now a tab** of the app, like Chat or Games, in Capri's own style: plates with a cut corner, yellow buttons, what's playing in a cyan frame and the current song lit in green. Creating or deleting a playlist no longer opens a system box.
 - **How she treats you:** in You › How she treats you, pick your pronouns (she, he, they, name only, or don't assume) and her personality: tender, sarcastic, shy or energetic. She also knows a little Cyberpunk: Edgerunners, but only brings it up if you do.
