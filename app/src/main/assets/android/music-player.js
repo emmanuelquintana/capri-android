@@ -131,6 +131,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const nowWrap = create('div', '', 'music-echo');
   const now = create('div', '', 'music-card music-now');
   nowWrap.append(now);
+  nowWrap.hidden = true;
   const current = create('strong');
   const timeline = create('input');
   timeline.type = 'range';
@@ -274,7 +275,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     (value !== null ? input : yes).focus();
   });
   const controls = [
-    ['previous', '⏮︎', t.previous], ['rewind', t.rewind, t.rewind], ['pause', '⏸︎', t.pause],
+    ['previous', '⏮︎', t.previous], ['rewind', t.rewind, t.rewind], ['pause', '❙❙', t.pause],
     ['play', '▶', t.resume], ['next', '⏭︎', t.next], ['stop', '■', t.stop],
   ].map(([action, label, description]) => {
     const el = button(label, () => command(action));
@@ -319,7 +320,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const names = collectionText;
     const all = button(names[1], () => { selectedList = ''; drawCollections(); renderList(); });
     all.setAttribute('aria-pressed', String(!selectedList));
-    const likes = button('♥ ' + names[0], () => { selectedList = 'favorites'; drawCollections(); renderList(); });
+    const likes = button('♥\uFE0E ' + names[0], () => { selectedList = 'favorites'; drawCollections(); renderList(); });
     likes.setAttribute('aria-pressed', String(selectedList === 'favorites'));
     collectionsBar.append(all, likes);
     for (const playlist of collections.playlists) {
@@ -376,7 +377,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       row.append(play);
       if (state.id && String(state.id) === String(item.id)) row.classList.add('is-on');
       if (source === 'local') {
-        const favorite = button(collections.favorites.includes(item.id) ? '♥' : '♡', () => run(async () => {
+        const favorite = button(collections.favorites.includes(item.id) ? '♥\uFE0E' : '♡\uFE0E', () => run(async () => {
           const favorites = collections.favorites.includes(item.id)
             ? collections.favorites.filter((id) => id !== item.id) : [...collections.favorites, item.id];
           await saveCollections({ ...collections, favorites });
