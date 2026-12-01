@@ -892,4 +892,11 @@
     <string name="settings_pref_music">Музыкальное приложение</string>
     <string name="settings_pref_video">Видеоприложение</string>
     <string name="settings_pref_default">Системное по умолчанию</string>
+    <string name="live_link_how">Ссылка и ключ YouTube Live. Включи YouTube Data API в Google Cloud. Очисти ссылку для чтения экрана; для Twitch и TikTok используй экран. Сообщения отправляются выбранной ИИ.</string>
+    <string name="live_link_url">Ссылка YouTube Live</string>
+    <string name="live_link_key">Ключ YouTube Data API</string>
+    <string name="live_link_save">Сохранить</string>
+    <string name="live_link_forget">Удалить ключ</string>
+    <string name="live_link_saved">Сохранено.</string>
+    <string name="live_link_error">Не удалось защитить ключ.</string>
 </resources>

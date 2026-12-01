@@ -870,4 +870,11 @@
     <string name="settings_pref_music">Ứng dụng nhạc</string>
     <string name="settings_pref_video">Ứng dụng video</string>
     <string name="settings_pref_default">Mặc định của hệ thống</string>
+    <string name="live_link_how">Liên kết và khóa YouTube Live. Bật YouTube Data API trong Google Cloud. Xóa liên kết để đọc màn hình; Twitch và TikTok dùng màn hình. Bình luận được gửi tới AI đã cấu hình.</string>
+    <string name="live_link_url">Liên kết YouTube Live</string>
+    <string name="live_link_key">Khóa YouTube Data API</string>
+    <string name="live_link_save">Lưu</string>
+    <string name="live_link_forget">Xóa khóa</string>
+    <string name="live_link_saved">Đã lưu.</string>
+    <string name="live_link_error">Không thể bảo vệ khóa.</string>
 </resources>

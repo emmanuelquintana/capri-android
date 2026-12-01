@@ -874,4 +874,11 @@
     <string name="settings_pref_music">App musica</string>
     <string name="settings_pref_video">App video</string>
     <string name="settings_pref_default">Predefinita del sistema</string>
+    <string name="live_link_how">Link e chiave YouTube Live. Attiva YouTube Data API in Google Cloud. Svuota il link per leggere lo schermo; per Twitch e TikTok usa lo schermo. I commenti vengono inviati alla tua IA configurata.</string>
+    <string name="live_link_url">Link YouTube Live</string>
+    <string name="live_link_key">Chiave YouTube Data API</string>
+    <string name="live_link_save">Salva</string>
+    <string name="live_link_forget">Rimuovi chiave</string>
+    <string name="live_link_saved">Salvato.</string>
+    <string name="live_link_error">Impossibile proteggere la chiave.</string>
 </resources>

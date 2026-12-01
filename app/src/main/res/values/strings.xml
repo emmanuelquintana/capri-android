@@ -886,4 +886,11 @@
     <string name="settings_pref_music">Music app</string>
     <string name="settings_pref_video">Video app</string>
     <string name="settings_pref_default">System default</string>
+    <string name="live_link_how">YouTube Live link and key. Enable YouTube Data API in Google Cloud and use your key. Clear the link for screen reading; use the screen for Twitch and TikTok. Comments are sent to your configured AI.</string>
+    <string name="live_link_url">YouTube Live link</string>
+    <string name="live_link_key">YouTube Data API key</string>
+    <string name="live_link_save">Save</string>
+    <string name="live_link_forget">Remove key</string>
+    <string name="live_link_saved">Saved.</string>
+    <string name="live_link_error">Could not save the key securely.</string>
 </resources>

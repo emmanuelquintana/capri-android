@@ -2411,6 +2411,31 @@ class MainActivity : Activity() {
                 if (!CapriService.running) Toast.makeText(this@MainActivity, R.string.settings_streaming_start, Toast.LENGTH_LONG).show()
                 else CapriSettings.set(this@MainActivity, "streaming", it)
             }, ui.block(6))
+            addView(ui.text(getString(R.string.live_link_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
+            val streamUrl = ui.field(getString(R.string.live_link_url)).apply {
+                setText(Store(this@MainActivity).configString("streamUrl") ?: "")
+                filters = arrayOf(android.text.InputFilter.LengthFilter(500))
+            }
+            val streamKey = ui.field(getString(R.string.live_link_key), secret = true).apply {
+                filters = arrayOf(android.text.InputFilter.LengthFilter(300))
+            }
+            addView(streamUrl, ui.block(6)); addView(streamKey, ui.block(6))
+            addView(ui.button(getString(R.string.live_link_save), Ui.Kind.LINE) {
+                val input = streamKey.text.toString().trim()
+                val sealed = if (input.isEmpty()) null else runCatching { Store(this@MainActivity).seal(input) }.getOrNull()
+                if (input.isNotEmpty() && sealed == null) Toast.makeText(this@MainActivity, R.string.live_link_error, Toast.LENGTH_LONG).show()
+                else {
+                    if (sealed != null) CapriSettings.set(this@MainActivity, "streamYoutubeKey", sealed)
+                    CapriSettings.set(this@MainActivity, "streamUrl", streamUrl.text.toString().trim())
+                    streamKey.setText("")
+                    Toast.makeText(this@MainActivity, R.string.live_link_saved, Toast.LENGTH_SHORT).show()
+                }
+            }, ui.block(8))
+            addView(ui.button(getString(R.string.live_link_forget), Ui.Kind.LINE) {
+                CapriSettings.set(this@MainActivity, "streamYoutubeKey", "")
+                streamKey.setText("")
+                Toast.makeText(this@MainActivity, R.string.live_link_saved, Toast.LENGTH_SHORT).show()
+            }, ui.block(6))
         }, ui.block(16))
 
     }

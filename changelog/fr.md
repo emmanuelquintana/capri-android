@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.13.0
 
 - **✨ Nouveautés**
+- Connecte un direct YouTube avec ta clé pour lire son chat ; Twitch et TikTok utilisent encore l’écran.
 - **Boutique communautaire de skins:** dans sa Garde-robe, un nouveau bouton ouvre des skins faites par la communauté. Chacune indique qui l’a créée et si elle a été faite avec l’IA ou dessinée à la main, et tu peux lui donner ton cœur. Trie-les par les plus aimées ou les plus récentes. Seul un aperçu léger s’affiche : la skin complète se télécharge quand tu l’ajoutes, puis elle reste dans ses tenues pour la lui mettre quand tu veux.
 - Vérification renforcée des mises à jour et des modèles vocaux. Réassocie tes hooks Termux une fois. Les statistiques sont facultatives et Ollama sur un autre appareil utilise HTTPS.
 - **Musique, écoute et réglages.** Ajoute tes fichiers ou connecte Spotify Connect. Recherche dans TIDAL et Deezer. Capri attend mieux les pauses et tu peux chercher dans les réglages.

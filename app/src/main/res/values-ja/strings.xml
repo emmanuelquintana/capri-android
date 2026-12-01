@@ -870,4 +870,11 @@
     <string name="settings_pref_music">音楽アプリ</string>
     <string name="settings_pref_video">動画アプリ</string>
     <string name="settings_pref_default">システムの標準</string>
+    <string name="live_link_how">YouTube Liveのリンクとキー。Google CloudでYouTube Data APIを有効にしてください。画面を読むにはリンクを空にします。TwitchとTikTokは画面を使います。 コメントは設定したAIに送信されます。</string>
+    <string name="live_link_url">YouTube Liveリンク</string>
+    <string name="live_link_key">YouTube Data APIキー</string>
+    <string name="live_link_save">保存</string>
+    <string name="live_link_forget">キーを削除</string>
+    <string name="live_link_saved">保存しました。</string>
+    <string name="live_link_error">キーを安全に保存できませんでした。</string>
 </resources>
