@@ -361,7 +361,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   reset.title = reset.ariaLabel = BAR_TEXT[2];
   grip.append(handle, squeeze, reset);
   now.prepend(grip);
-  if (barSaved.compact !== false) now.classList.add('is-compact'); // compact unless you opened it up
+  now.classList.add('is-compact'); // always the slim bar: the big player is its own page
   let drag = null;
   handle.addEventListener('pointerdown', (event) => {
     drag = { x: event.clientX - barX, y: event.clientY - barY };
@@ -550,9 +550,11 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     } else {
       let h = 0;
       for (const ch of String(seed || '♪')) h = (h * 31 + ch.codePointAt(0)) % 360;
+      const glyph = { library: '♥', fav: '♥', new: '+', files: '+' }[seed] || '♪';
+      if (glyph === '♥') h = 300; // her mane's pink: the liked songs have a cover of their own
       box.classList.add('is-plain');
       box.style.setProperty('--hue', String(h));
-      box.append(create('span', '♪'));
+      box.append(create('span', glyph));
     }
     return box;
   };

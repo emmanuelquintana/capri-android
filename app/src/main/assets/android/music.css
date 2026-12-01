@@ -418,3 +418,17 @@ html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='
   font: 600 12px/1 var(--m-mono); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
 .music-device-row { text-align: left; justify-content: flex-start; width: 100%; }
+
+/* the slim bar: fixed above the tab bar, never over the cards; the big player is its own page */
+.music-echo { position: fixed !important; left: 16px; right: 16px; bottom: 96px; z-index: 30; margin: 0; filter: drop-shadow(3px 3px 0 rgba(2, 240, 255, 0.5)); }
+.music-pane { padding-bottom: 190px; }
+.music-pane.is-full { padding-bottom: 0; }
+.music-now.is-compact { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+.music-now.is-compact > .music-grip { order: 0; margin: 0; gap: 4px; }
+.music-now.is-compact > .music-grip .music-squeeze { display: none; }
+.music-now.is-compact > .music-grip .music-handle { margin: 0; min-width: 28px; padding: 4px 6px; }
+.music-now.is-compact > strong { order: 1; flex: 1; min-width: 0; font-size: 13px; }
+.music-now.is-compact > .music-row { order: 2; display: flex; gap: 4px; flex: none; }
+.music-now.is-compact > .music-row .music-btn { min-width: 40px; padding: 6px 8px; }
+.music-now.is-compact > .music-row .music-btn:first-child, .music-now.is-compact > .music-row .music-btn[title='Rewind'] { display: none; }
+.music-tracks { padding-bottom: 20px; }
