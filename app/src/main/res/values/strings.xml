@@ -901,4 +901,11 @@
     <string name="voice_auto_space_how">Capri chooses a model up to 4 GB based on memory and free storage, keeping a reserve. You can still choose one manually.</string>
     <string name="voice_auto_space_none">No model fits the available memory and storage.</string>
     <string name="voice_auto_space_confirm">Recommended model: %1$s (%2$s). Missing profiles will also be downloaded.</string>
+    <string name="live_link_how">YouTube Live link and key. Enable YouTube Data API in Google Cloud and use your key. Clear the link for screen reading; use the screen for Twitch and TikTok. Comments are sent to your configured AI.</string>
+    <string name="live_link_url">YouTube Live link</string>
+    <string name="live_link_key">YouTube Data API key</string>
+    <string name="live_link_save">Save</string>
+    <string name="live_link_forget">Remove key</string>
+    <string name="live_link_saved">Saved.</string>
+    <string name="live_link_error">Could not save the key securely.</string>
 </resources>

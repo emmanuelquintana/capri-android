@@ -8,6 +8,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - Choose which apps Capri may announce and turn on Do not disturb when you want quiet.
 - Import downloaded music to request songs by title and artist; when a song is not in your library, Capri tries your chosen service.
 - Capri can choose a local model based on available memory and storage.
+- Connect a YouTube live stream with your key to read its chat; Twitch and TikTok still use the screen.
 - **Community skin store:** in her Wardrobe, a new button opens skins made by the community. Each one shows who designed it and whether it was made with AI or drawn by hand, and you can give it your heart. Sort them by most loved or newest. Only a light preview is shown: the full skin is downloaded when you add it, and then it stays in her outfits to put on whenever you like.
 - Stronger verification for updates and voice models. Pair your Termux hooks again once. Statistics are opt-in and Ollama on another device uses HTTPS.
 - **Music, ears and settings.** Add local audio or link Spotify Connect. Search TIDAL and Deezer. Capri waits longer through pauses, and you can search Settings.

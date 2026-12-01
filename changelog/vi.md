@@ -8,6 +8,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Chọn ứng dụng Capri được thông báo và bật Không làm phiền khi bạn muốn yên tĩnh.
 - Nhập nhạc đã tải để yêu cầu bài hát theo tên và nghệ sĩ; nếu không có trong thư viện, Capri thử dịch vụ đã chọn.
 - Capri có thể chọn mô hình cục bộ theo RAM và dung lượng còn trống.
+- Kết nối YouTube Live bằng khóa của bạn để đọc chat; Twitch và TikTok vẫn dùng màn hình.
 - **Cửa hàng skin cộng đồng:** trong Tủ đồ của cô ấy, một nút mới mở các skin do cộng đồng làm. Mỗi skin ghi ai thiết kế và làm bằng AI hay vẽ tay, và bạn có thể thả tim. Sắp xếp theo được yêu thích nhất hoặc mới nhất. Chỉ hiện ảnh xem trước nhẹ: skin đầy đủ chỉ được tải khi bạn thêm, rồi nằm trong trang phục của cô ấy để mặc bất cứ lúc nào.
 - Tăng cường xác minh bản cập nhật và mô hình giọng nói. Hãy ghép nối lại hook Termux một lần. Thống kê là tùy chọn và Ollama trên thiết bị khác dùng HTTPS.
 - **Nhạc, nhận dạng giọng nói và cài đặt.** Thêm nhạc cục bộ hoặc kết nối Spotify Connect. Tìm trên TIDAL và Deezer. Capri chờ lâu hơn khi bạn ngắt lời và hỗ trợ tìm cài đặt.
