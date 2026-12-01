@@ -232,6 +232,12 @@ class Actions(private val context: Context, private val store: Store) {
             if (req.has("level") && !req.isNull("level")) req.optInt("level") else null,
             if (req.has("mute") && !req.isNull("mute")) req.optBoolean("mute") else null,
         )
+        // (1.13.0) "ponte en vibración" / "sonido normal": the ringer, which Android lets any app set to vibrate or normal
+        "ringer" -> runCatching {
+            val audio = context.getSystemService(AudioManager::class.java)!!
+            audio.ringerMode = if (req.optString("mode") == "vibrate") AudioManager.RINGER_MODE_VIBRATE else AudioManager.RINGER_MODE_NORMAL
+            true
+        }.getOrDefault(false)
         // no snipping tool, no windows to sweep aside or arrange, no theme or power switch for an app
         "snip", "tidy", "theme", "power" -> false
         "arrange" -> JSONObject().put("found", false)

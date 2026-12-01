@@ -24,6 +24,12 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Choisis la fréquence de lecture de l’écran et du stream ; l’IA gratuite respecte un minimum de 45 secondes.
 - Dis « écoute cette vidéo » et Capri entend ce qui joue sur ton téléphone (YouTube, TikTok…) et te dit ce qu’on y dit. Il faut Android 10 ou plus, l’autorisation du micro, la capture d’écran et une clé Gemini ; certaines applis bloquent l’enregistrement de leur son.
 - Dis « Capri, chante » et elle te chante une petite chanson à elle pour te remonter le moral.
+- **ElevenLabs :** dans Réglages › Sa voix dans le cloud tu choisis Fish Audio ou ElevenLabs ; colle ta clé et l’ID d’une voix de ton compte et elle parle avec en temps réel. La clé reste sur ton téléphone.
+- **Projeter sur un autre écran :** branche une télé ou un écran et son visage remplit tout l’écran, bouge quand elle parle et affiche ce qu’elle dit (Réglages › Projeter sur un autre écran).
+- **Lire les notifications à voix haute :** dans les réglages, Capri peut dire de qui vient chaque notification, ou lire aussi le message. Désactivé tant que tu ne l’actives pas, avec tes filtres d’applis et Ne pas déranger.
+- **Conversation continue plus solide :** elle utilise l’entrée « appel » du téléphone avec annulation d’écho et de bruit, et s’arrête seule après 3 minutes de silence.
+- « Mets en vibreur » et « son normal » : Capri change la sonnerie du téléphone à la voix.
+- **Boutique communautaire :** avec une recherche par nom ou auteur.
 
 - **🛠️ Bugs corrigés**
 - On peut de nouveau toucher « Accepter » sur l'autorisation de capture d'écran : Capri s'écarte pendant qu'elle s'affiche.

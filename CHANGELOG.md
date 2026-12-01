@@ -25,6 +25,12 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - Configura cada cuánto mira la pantalla y revisa el stream; con la IA gratis se respeta un mínimo de 45 segundos.
 - Di «escucha este video» y Capri oye lo que suena en tu teléfono (YouTube, TikTok…) y te cuenta qué dice. Necesita Android 10 o más, el permiso del micrófono, la captura de pantalla y una clave de Gemini; algunas apps bloquean que se grabe su sonido.
 - Dile «Capri, canta» y te canta una cancioncita suya para animarte.
+- **ElevenLabs:** en Ajustes › Su voz en la nube eliges entre Fish Audio y ElevenLabs; pegas tu clave y el ID de una voz de tu cuenta y habla con ella en tiempo real. La clave se queda en tu teléfono.
+- **Proyectar a otra pantalla:** conecta una tele o monitor y su cara aparece en toda la pantalla, se mueve al hablar y muestra lo que dice (Ajustes › Proyectar a otra pantalla).
+- **Leer notificaciones en voz alta:** en Ajustes puedes pedir que Capri te diga de quién es cada aviso, o que lea también el mensaje. Apagado hasta que lo actives, con tus filtros de apps y No molestar.
+- **Conversación continua más sólida:** usa la entrada de «llamada» del teléfono con cancelación de eco y de ruido, y se apaga sola tras 3 minutos de silencio.
+- «Ponte en vibración» y «sonido normal»: Capri cambia el timbre del teléfono por voz.
+- **Tienda comunitaria:** ahora tiene un buscador por nombre o autor.
 
 - **🛠️ Errores corregidos**
 - Ya se puede tocar «Aceptar» en el permiso de captura de pantalla: Capri se aparta mientras sale.

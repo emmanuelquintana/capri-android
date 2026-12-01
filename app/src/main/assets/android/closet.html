@@ -153,6 +153,7 @@
     .store__cats { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px; scrollbar-width: none; flex: 0 0 auto; }
     .store__cats::-webkit-scrollbar { display: none; }
     .store__cats[hidden] { display: none; }
+    .store__search { margin: 8px 0 0; padding: 9px 12px; background: var(--ink-2, #15121c); color: var(--paper, #fff4f6); border: 1px solid var(--line, #3a3646); font: inherit; font-size: 14px; border-radius: 0; box-sizing: border-box; width: 100%; }
     .store__chip {
       flex: 0 0 auto;
       min-height: 36px;
@@ -165,9 +166,6 @@
       white-space: nowrap;
     }
     .store__chip small { margin-left: 6px; font: 600 10.5px/1 var(--font-mono); opacity: 0.6; }
-    .store__search { flex: 0 0 auto; min-height: 40px; margin: 10px 0 0; padding: 0 12px; border: 1px solid var(--line, #3a3646); background: var(--ink-2, #15121c); color: var(--paper); font: 400 14px/1 var(--font-display); }
-    .store__search[hidden] { display: none; }
-    .store__search:focus { outline: none; border-color: var(--cyan); }
     .store__kind { margin: -2px 0 0; color: var(--cyan); font: 600 10.5px/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
     .store__chip.is-on { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
     .store__list {

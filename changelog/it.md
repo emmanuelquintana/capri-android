@@ -24,6 +24,12 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - Imposta gli intervalli di controllo di schermo e stream; l’IA gratuita usa almeno 45 secondi.
 - Di’ «ascolta questo video» e Capri sente ciò che suona sul telefono (YouTube, TikTok…) e ti racconta cosa dicono. Servono Android 10 o successivo, permesso del microfono, cattura dello schermo e una chiave Gemini; alcune app bloccano la registrazione del loro audio.
 - Di’ «Capri, canta» e ti canta una sua canzoncina per tirarti su.
+- **ElevenLabs:** in Impostazioni › La sua voce nel cloud scegli Fish Audio o ElevenLabs; incolla la tua chiave e l’ID di una voce del tuo account e parla con quella in tempo reale. La chiave resta sul telefono.
+- **Proietta su un altro schermo:** collega una TV o un monitor e il suo viso riempie lo schermo, si muove quando parla e mostra ciò che dice (Impostazioni › Proietta su un altro schermo).
+- **Leggere le notifiche ad alta voce:** nelle impostazioni Capri può dirti da chi è ogni notifica, o leggere anche il messaggio. Spento finché non lo attivi, con i tuoi filtri e Non disturbare.
+- **Conversazione continua più solida:** usa l’ingresso «chiamata» del telefono con cancellazione di eco e rumore e finisce da sola dopo 3 minuti di silenzio.
+- «Metti in vibrazione» e «suoneria normale»: Capri cambia la suoneria a voce.
+- **Negozio della community:** ora con ricerca per nome o autore.
 
 - **🛠️ Errori corretti**
 - Si può di nuovo toccare «Consenti» nel permesso di acquisizione dello schermo: Capri si sposta mentre appare.

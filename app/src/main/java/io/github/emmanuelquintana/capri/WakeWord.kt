@@ -101,6 +101,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         var spot: org.vosk.Recognizer? = null
         var mic: AudioRecord? = null
         var echo: android.media.audiofx.AcousticEchoCanceler? = null
+        var noise: android.media.audiofx.NoiseSuppressor? = null
         try {
             rec = synchronized(this) {
                 if (model == null || modelLang != lang) {
@@ -126,7 +127,9 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 }
             }
             val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-            mic = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
+            // (1.13.0) in a conversation the "communication" source: the phone treats it as a call, with its own echo
+            // and noise cleaning tuned for hearing you while her voice plays
+            mic = AudioRecord(if (Ears.conversation) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
                 AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE / 5 * 2) * 2)
             check(mic.state == AudioRecord.STATE_INITIALIZED) { "mic" }
             AudioRoutes.preferHeadset(context, mic)
@@ -135,6 +138,9 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             if (Ears.conversation && android.media.audiofx.AcousticEchoCanceler.isAvailable()) {
                 echo = runCatching { android.media.audiofx.AcousticEchoCanceler.create(mic.audioSessionId) }.getOrNull()
                 echoCancellation = runCatching { echo?.enabled = true; echo?.enabled == true }.getOrDefault(false)
+            }
+            if (Ears.conversation && android.media.audiofx.NoiseSuppressor.isAvailable()) {
+                noise = runCatching { android.media.audiofx.NoiseSuppressor.create(mic.audioSessionId)?.also { it.enabled = true } }.getOrNull()
             }
             mic.startRecording()
             val buf = ShortArray(RATE / 10) // 100 ms
@@ -234,6 +240,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         } finally {
             echoCancellation = false
             runCatching { echo?.release() }
+            runCatching { noise?.release() }
             runCatching { mic?.stop() }
             runCatching { mic?.release() }
             runCatching { rec?.close() }
