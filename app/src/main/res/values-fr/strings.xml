@@ -885,4 +885,7 @@
     <string name="settings_pref_music">Appli de musique</string>
     <string name="settings_pref_video">Appli de vidéo</string>
     <string name="settings_pref_default">Par défaut du système</string>
+    <string name="talk_title">Conversation continue (expérimental)</string>
+    <string name="talk_how">Capri écoute sans attendre son nom. Si l’appareil propose l’annulation d’écho, elle tente les interruptions ; sinon elle écoute après avoir parlé. Sa voix ou le bruit peuvent la déclencher. Désactive après usage.</string>
+    <string name="talk_need">Démarre Capri et active ses oreilles avec le micro.</string>
 </resources>

@@ -1424,6 +1424,14 @@ class MainActivity : Activity() {
             }, ui.block(8))
             showOnly()
             choices.add(showOnly)
+            addView(ui.text(getString(R.string.talk_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.talk_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Ears.conversation }, { a, b -> a == b }) { on ->
+                Ears.setConversation(this@MainActivity, on)
+                if (on && !Ears.conversation) Toast.makeText(this@MainActivity, R.string.talk_need, Toast.LENGTH_LONG).show()
+            }, ui.block(6))
+
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)
             addView(ui.text(getString(R.string.voice_filter), 14f, Hud.PAPER, ui.head), ui.block(16))

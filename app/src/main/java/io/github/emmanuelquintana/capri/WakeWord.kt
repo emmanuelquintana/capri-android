@@ -38,6 +38,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
     @Volatile var broken = false
         private set
 
+    @Volatile var echoCancellation = false
+        private set
     val on get() = running
 
     /** Listening, in [lang] ("es", "en"…), if its model is here. False: the old way. */
@@ -98,6 +100,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         var rec: org.vosk.Recognizer? = null
         var spot: org.vosk.Recognizer? = null
         var mic: AudioRecord? = null
+        var echo: android.media.audiofx.AcousticEchoCanceler? = null
         try {
             rec = synchronized(this) {
                 if (model == null || modelLang != lang) {
@@ -126,6 +129,12 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             mic = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
                 AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE / 5 * 2) * 2)
             check(mic.state == AudioRecord.STATE_INITIALIZED) { "mic" }
+            // Optional system echo cancellation for a user-started conversation. A device may
+            // advertise an effect but provide poor cancellation, so it is never treated as proof.
+            if (Ears.conversation && android.media.audiofx.AcousticEchoCanceler.isAvailable()) {
+                echo = runCatching { android.media.audiofx.AcousticEchoCanceler.create(mic.audioSessionId) }.getOrNull()
+                echoCancellation = runCatching { echo?.enabled = true; echo?.enabled == true }.getOrDefault(false)
+            }
             mic.startRecording()
             val buf = ShortArray(RATE / 10) // 100 ms
             val endPause = when (Store(context).configString("voicePace")) {
@@ -222,6 +231,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 main.post { onHeard("") }
             } // (her ears go on the old way)
         } finally {
+            echoCancellation = false
+            runCatching { echo?.release() }
             runCatching { mic?.stop() }
             runCatching { mic?.release() }
             runCatching { rec?.close() }
@@ -267,8 +278,9 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         return if (rest.isBlank()) "Capri" else "Capri, $rest"
     }
 
-    /** (1.12.0) Her name in your voice, when "only my voice" is on (VoiceId.kt); anything without her name goes on. */
-    private fun mine(text: String, said: JSONObject): Boolean = !Ears.namedIn(text) || VoiceId.accept(context, said.optJSONArray("spk"))
+    /** Check the enrolled speaker for named commands and every continuous-conversation turn. */
+    private fun mine(text: String, said: JSONObject): Boolean =
+        (!Ears.namedIn(text) && !Ears.conversation) || VoiceId.accept(context, said.optJSONArray("spk"))
 
     /** The small speech models, one per language, from Vosk's own site (Apache 2.0). */
     object Models {

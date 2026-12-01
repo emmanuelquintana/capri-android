@@ -870,4 +870,7 @@
     <string name="settings_pref_music">音楽アプリ</string>
     <string name="settings_pref_video">動画アプリ</string>
     <string name="settings_pref_default">システムの標準</string>
+    <string name="talk_title">連続会話（試験機能）</string>
+    <string name="talk_how">オンの間は名前を呼ばなくても聞きます。端末にエコーキャンセルがあれば割り込みを試み、なければ発話後に聞きます。自分の声や雑音で誤作動する場合があります。終了時にオフにしてください。</string>
+    <string name="talk_need">先にCapriを起動し、マイクを許可して耳をオンにしてください。</string>
 </resources>

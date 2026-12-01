@@ -870,4 +870,7 @@
     <string name="settings_pref_music">Ứng dụng nhạc</string>
     <string name="settings_pref_video">Ứng dụng video</string>
     <string name="settings_pref_default">Mặc định của hệ thống</string>
+    <string name="talk_title">Trò chuyện liên tục (thử nghiệm)</string>
+    <string name="talk_how">Khi bật, Capri nghe mà không cần gọi tên. Nếu thiết bị có khử tiếng vang, cô ấy sẽ thử cho phép ngắt lời; nếu không, cô ấy nghe sau khi nói. Giọng cô ấy hoặc tiếng ồn có thể kích hoạt nhầm. Hãy tắt khi xong.</string>
+    <string name="talk_need">Hãy mở Capri và bật tai với quyền micrô trước.</string>
 </resources>

@@ -874,4 +874,7 @@
     <string name="settings_pref_music">App musica</string>
     <string name="settings_pref_video">App video</string>
     <string name="settings_pref_default">Predefinita del sistema</string>
+    <string name="talk_title">Conversazione continua (sperimentale)</string>
+    <string name="talk_how">Capri ascolta senza aspettare il suo nome. Se il dispositivo offre cancellazione dell’eco prova a consentire interruzioni; altrimenti ascolta dopo aver parlato. La sua voce o rumori possono attivarla. Spegnila quando hai finito.</string>
+    <string name="talk_need">Avvia Capri e attiva le orecchie con il permesso del microfono.</string>
 </resources>

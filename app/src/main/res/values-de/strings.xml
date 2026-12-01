@@ -874,4 +874,7 @@
     <string name="settings_pref_music">Musik-App</string>
     <string name="settings_pref_video">Video-App</string>
     <string name="settings_pref_default">Systemstandard</string>
+    <string name="talk_title">Fortlaufendes Gespräch (experimentell)</string>
+    <string name="talk_how">Capri hört ohne Namen zu. Mit Echo-Unterdrückung des Geräts versucht sie Unterbrechungen zuzulassen; sonst hört sie nach ihrer Antwort. Eigene Stimme oder Lärm können sie auslösen. Danach ausschalten.</string>
+    <string name="talk_need">Starte Capri und aktiviere ihre Ohren mit Mikrofonzugriff.</string>
 </resources>

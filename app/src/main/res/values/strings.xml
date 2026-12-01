@@ -886,4 +886,7 @@
     <string name="settings_pref_music">Music app</string>
     <string name="settings_pref_video">Video app</string>
     <string name="settings_pref_default">System default</string>
+    <string name="talk_title">Continuous conversation (experimental)</string>
+    <string name="talk_how">While enabled, Capri listens without waiting for her name. If the device offers echo cancellation she attempts interruptions; otherwise she listens after speaking. Her own voice or noise may trigger her. Turn it off when finished.</string>
+    <string name="talk_need">Start Capri and enable her ears with microphone permission first.</string>
 </resources>
