@@ -901,4 +901,16 @@
     <string name="still_full">すべて</string>
     <string name="still_reduced">控えめ</string>
     <string name="still_off">オフ</string>
+    <string name="cloud_service">サービス</string>
+    <string name="eleven_how">ElevenLabsのキーとアカウント内の声のIDを入れると、返事のたびにその声でリアルタイムに話します。ネット接続が必要で、失敗やクレジット切れの場合は端末の声に戻ります。キーはこの端末にだけ保存されます。</string>
+    <string name="eleven_state_novoice">ElevenLabsアカウントの声のIDがありません（下のボタン）。</string>
+    <string name="eleven_key_hint">ElevenLabsのAPIキー</string>
+    <string name="eleven_voice">ElevenLabsの声</string>
+    <string name="eleven_voice_how">ElevenLabsアカウントの声のIDを貼り付けてください（ボイスライブラリの「ID」）。</string>
+    <string name="cast_title">別の画面に映す</string>
+    <string name="cast_how">テレビやモニター（HDMI、USB-C、ワイヤレスディスプレイ）をつなぐと、その画面いっぱいに顔が表示され、話すと動いて言葉も出ます。Capriをオンにしておいてください。</string>
+    <string name="cast_start">顔を映す</string>
+    <string name="cast_stop">映すのをやめる</string>
+    <string name="cast_none">別の画面が見つかりません。HDMI、USB-C、ワイヤレスで接続してもう一度お試しください。</string>
+    <string name="cast_need_capri">先にCapriを起動してください。</string>
 </resources>

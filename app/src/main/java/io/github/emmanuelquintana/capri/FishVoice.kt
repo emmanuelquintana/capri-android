@@ -46,11 +46,27 @@ object FishVoice {
 
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    fun key(c: Context): String = prefs(c).getString("key", null)?.let { Store(c).open(it) }.orEmpty()
-    fun hasKey(c: Context) = !prefs(c).getString("key", null).isNullOrEmpty()
+    /**
+     * (1.13.0, Emma: "implementa lo de ElevenLabs") the cloud service behind this voice: Fish Audio (hers, with Capri's own
+     * voice) or ElevenLabs (your own key and the ID of a voice from your account). Same events, same wiring: both are "fish".
+     */
+    const val ELEVEN = "eleven"
+    private const val ELEVEN_API = "https://api.elevenlabs.io/v1"
+    private const val ELEVEN_MODEL = "eleven_flash_v2_5"
+    @Volatile private var providerNow = "fish"
+    fun provider(c: Context): String = (if (prefs(c).getString("provider", null) == ELEVEN) ELEVEN else "fish").also { providerNow = it }
+    fun setProvider(c: Context, p: String) { prefs(c).edit().putString("provider", if (p == ELEVEN) ELEVEN else "fish").apply(); providerNow = if (p == ELEVEN) ELEVEN else "fish"; restUntil = 0L }
+    private fun keyName(c: Context) = if (provider(c) == ELEVEN) "elevenKey" else "key"
+
+    fun key(c: Context): String = prefs(c).getString(keyName(c), null)?.let { Store(c).open(it) }.orEmpty()
+    fun hasKey(c: Context) = !prefs(c).getString(keyName(c), null).isNullOrEmpty()
     fun on(c: Context) = hasKey(c) && prefs(c).getBoolean("on", true)
     fun setOn(c: Context, on: Boolean) = prefs(c).edit().putBoolean("on", on).apply()
-    fun forget(c: Context) = prefs(c).edit().clear().apply()
+    /** Your key (and voice) of the service in use; the other service's stay. */
+    fun forget(c: Context) {
+        val e = provider(c) == ELEVEN
+        prefs(c).edit().remove(if (e) "elevenKey" else "key").also { if (e) it.remove("elevenVoice") else it.remove("voice") }.apply()
+    }
 
     /** The voice you pasted (any Fish Audio voice), else hers. */
     /** (1.12.0, Emma) which of Fish's models she speaks with: the free one unless you pick another. */
@@ -60,15 +76,16 @@ object FishVoice {
     fun model(c: Context): String = (prefs(c).getString("model", null)?.takeIf { it in MODELS } ?: FREE).also { modelNow = it }
     fun setModel(c: Context, m: String) { prefs(c).edit().putString("model", m).apply(); modelNow = m }
 
-    fun customVoice(c: Context) = prefs(c).getString("voice", null).orEmpty()
-    fun setCustomVoice(c: Context, id: String) = prefs(c).edit().putString("voice", id.trim()).apply()
+    private fun voiceName(c: Context) = if (provider(c) == ELEVEN) "elevenVoice" else "voice"
+    fun customVoice(c: Context) = prefs(c).getString(voiceName(c), null).orEmpty()
+    fun setCustomVoice(c: Context, id: String) = prefs(c).edit().putString(voiceName(c), id.trim()).apply()
     fun voiceFor(c: Context, lang: String): String =
-        customVoice(c).ifEmpty { CAPRI[lang.substringBefore('-')].orEmpty().ifEmpty { CAPRI["en"].orEmpty().ifEmpty { CAPRI["es"].orEmpty() } } }
+        customVoice(c).ifEmpty { if (provider(c) == ELEVEN) "" else CAPRI[lang.substringBefore('-')].orEmpty().ifEmpty { CAPRI["en"].orEmpty().ifEmpty { CAPRI["es"].orEmpty() } } }
     fun hasCapri(lang: String) = CAPRI[lang.substringBefore('-')].orEmpty().isNotEmpty()
 
     /** Ready to answer in [lang] now: a key, a voice, switched on, and internet (and it didn't just fail). */
     fun usable(c: Context, lang: String): Boolean =
-        model(c).isNotEmpty() && on(c) && voiceFor(c, lang).isNotEmpty() && android.os.SystemClock.elapsedRealtime() >= restUntil && online(c)
+        provider(c).isNotEmpty() && model(c).isNotEmpty() && on(c) && voiceFor(c, lang).isNotEmpty() && android.os.SystemClock.elapsedRealtime() >= restUntil && online(c)
 
     /** After a failure her other voice answers a while: 10 minutes for a key or credit problem, 1 for the network. */
     @Volatile private var restUntil = 0L
@@ -99,6 +116,7 @@ object FishVoice {
     fun setKey(c: Context, key: String): String? {
         val k = key.trim()
         model(c)
+        if (provider(c) == ELEVEN) return setElevenKey(c, k)
         if (k.length < 16) return "badkey"
         val code = runCatching {
             val h = open(k, JSONObject().put("text", "Hola.").put("format", "pcm").put("sample_rate", RATE))
@@ -119,21 +137,42 @@ object FishVoice {
         }
     }
 
+    /** ElevenLabs: the key is checked asking who it is (a key without that permission still counts when it says so). */
+    private fun setElevenKey(c: Context, k: String): String? {
+        if (k.length < 16) return "badkey"
+        val (code, body) = runCatching {
+            val h = URL("$ELEVEN_API/user").openConnection() as HttpURLConnection
+            h.connectTimeout = 10_000; h.readTimeout = 15_000
+            h.setRequestProperty("xi-api-key", k)
+            h.setRequestProperty("User-Agent", "Capri-Android")
+            try { h.responseCode to (if (h.responseCode == 200) "" else h.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()) } finally { h.disconnect() }
+        }.getOrElse { Diag.add("W", "voice $ID: key check: $it"); return it.message ?: "offline" }
+        if (code != 200) Diag.add("W", "voice $ID: eleven key check HTTP $code")
+        val ok = code == 200 || (code == 401 && body.contains("missing_permissions"))
+        if (!ok) return if (code == 401 || code == 403) "badkey" else "HTTP $code"
+        val sealed = runCatching { Store(c).seal(k) }.getOrElse { return it.message ?: "Keystore" }
+        prefs(c).edit().putString("elevenKey", sealed).putBoolean("on", true).apply()
+        restUntil = 0L
+        Diag.add("I", "voice $ID: eleven key saved")
+        return null
+    }
+
     /** What Fish said with an error ({"message": …, "status": …}), short, for her log. */
     private fun said(h: HttpURLConnection): String = runCatching {
         val t = h.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
         runCatching { JSONObject(t).optString("message") }.getOrNull()?.ifEmpty { null } ?: t.take(160).ifEmpty { "no reason given" }
     }.getOrDefault("no reason given")
 
-    private fun open(key: String, body: JSONObject): HttpURLConnection {
-        val h = URL(API).openConnection() as HttpURLConnection
+    private fun open(key: String, body: JSONObject, eleven: String = ""): HttpURLConnection {
+        val h = URL(if (eleven.isNotEmpty()) "$ELEVEN_API/text-to-speech/${java.net.URLEncoder.encode(eleven, "UTF-8")}/stream?output_format=pcm_24000" else API)
+            .openConnection() as HttpURLConnection
         h.requestMethod = "POST"
         h.doOutput = true
         h.connectTimeout = 10_000
         h.readTimeout = 20_000
-        h.setRequestProperty("Authorization", "Bearer $key")
+        if (eleven.isNotEmpty()) h.setRequestProperty("xi-api-key", key) else h.setRequestProperty("Authorization", "Bearer $key")
         h.setRequestProperty("Content-Type", "application/json")
-        h.setRequestProperty("model", modelNow)
+        if (eleven.isEmpty()) h.setRequestProperty("model", modelNow)
         h.setRequestProperty("User-Agent", "Capri-Android")
         h.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
         return h
@@ -178,6 +217,7 @@ object FishVoice {
             if (!live()) return@execute
             val key = key(app)
             val voice = voiceFor(app, lang)
+            val eleven = provider(app) == ELEVEN
             if (key.isEmpty() || voice.isEmpty()) return@execute emit("VOICE_UNAVAILABLE", JSONObject().put("why", "fish:key"))
             emit("VOICE_PREPARING", JSONObject().put("pct", 0))
             val store = Store(app)
@@ -218,20 +258,23 @@ object FishVoice {
                     n++
                     if (n > sentences.lastIndex && !more()) break
                     if (!live()) break
-                    val body = JSONObject().put("text", sentences[n]).put("reference_id", voice).put("format", "pcm")
+                    val body = if (eleven) JSONObject().put("text", sentences[n]).put("model_id", ELEVEN_MODEL)
+                        .put("voice_settings", JSONObject().put("speed", speed.coerceIn(0.7, 1.2)))
+                    else JSONObject().put("text", sentences[n]).put("reference_id", voice).put("format", "pcm")
                         .put("sample_rate", RATE).put("latency", "balanced").put("normalize", true)
                         .put("language", if (lang.startsWith("es")) "es-MX" else lang)
                         .put("prosody", JSONObject().put("speed", speed))
+                    val voiceId = if (eleven) voice else ""
                     // (1.12.0, Emma: "¿por qué falló Fish?") Fish says to retry 429 (too many at once on your account)
                     // and 5xx (its servers busy) with a growing wait: twice, 1 s then 2 s, before her other voice
-                    var h = open(key, body)
+                    var h = open(key, body, voiceId)
                     var tries = 0
                     while (live() && tries < 2 && h.responseCode.let { it == 429 || it >= 500 }) {
                         Diag.add("W", "voice $ID: HTTP ${h.responseCode} (${said(h)}), again in ${1 shl tries} s")
                         h.disconnect()
                         Thread.sleep(1000L shl tries)
                         tries++
-                        h = open(key, body)
+                        h = open(key, body, voiceId)
                     }
                     conn = h
                     try {

@@ -905,4 +905,16 @@
     <string name="still_full">Alle</string>
     <string name="still_reduced">Weniger</string>
     <string name="still_off">Aus</string>
+    <string name="cloud_service">Dienst</string>
+    <string name="eleven_how">Mit deinem eigenen ElevenLabs-Schlüssel und der ID einer Stimme aus deinem Konto spricht sie jede Antwort in Echtzeit mit dieser Stimme. Internet nötig; bei Fehlern oder leerem Guthaben nimmt sie wieder die Handystimme. Dein Schlüssel bleibt auf diesem Handy.</string>
+    <string name="eleven_state_novoice">Es fehlt die ID einer Stimme aus deinem ElevenLabs-Konto (Knopf unten).</string>
+    <string name="eleven_key_hint">Dein ElevenLabs-API-Schlüssel</string>
+    <string name="eleven_voice">ElevenLabs-Stimme</string>
+    <string name="eleven_voice_how">Füge die ID einer Stimme aus deinem ElevenLabs-Konto ein (in deiner Stimmenbibliothek, „ID“).</string>
+    <string name="cast_title">Auf anderen Bildschirm projizieren</string>
+    <string name="cast_how">Verbinde einen Fernseher oder Monitor (HDMI, USB-C oder Wireless Display) und ihr Gesicht füllt diesen Bildschirm: Es bewegt sich beim Sprechen und zeigt, was sie sagt. Capri muss an sein.</string>
+    <string name="cast_start">Ihr Gesicht projizieren</string>
+    <string name="cast_stop">Projektion beenden</string>
+    <string name="cast_none">Ich finde keinen zweiten Bildschirm. Verbinde einen per HDMI, USB-C oder Wireless Display und versuche es erneut.</string>
+    <string name="cast_need_capri">Schalte zuerst Capri ein.</string>
 </resources>

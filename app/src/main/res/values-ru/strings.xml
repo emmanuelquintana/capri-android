@@ -923,4 +923,16 @@
     <string name="still_full">Все</string>
     <string name="still_reduced">Меньше</string>
     <string name="still_off">Выключены</string>
+    <string name="cloud_service">Сервис</string>
+    <string name="eleven_how">С твоим ключом ElevenLabs и ID голоса из твоего аккаунта она отвечает этим голосом в реальном времени. Нужен интернет; при сбое или конце кредита вернётся голос телефона. Ключ хранится только на этом телефоне.</string>
+    <string name="eleven_state_novoice">Не хватает ID голоса из аккаунта ElevenLabs (кнопка ниже).</string>
+    <string name="eleven_key_hint">Твой API-ключ ElevenLabs</string>
+    <string name="eleven_voice">Голос ElevenLabs</string>
+    <string name="eleven_voice_how">Вставь ID голоса из аккаунта ElevenLabs (в библиотеке голосов, «ID»).</string>
+    <string name="cast_title">Вывести на другой экран</string>
+    <string name="cast_how">Подключи телевизор или монитор (HDMI, USB-C или беспроводной дисплей), и её лицо займёт весь экран: оно двигается, когда она говорит, и показывает её слова. Capri должна быть включена.</string>
+    <string name="cast_start">Вывести её лицо</string>
+    <string name="cast_stop">Остановить вывод</string>
+    <string name="cast_none">Другой экран не найден. Подключи его по HDMI, USB-C или беспроводно и попробуй снова.</string>
+    <string name="cast_need_capri">Сначала включи Capri.</string>
 </resources>

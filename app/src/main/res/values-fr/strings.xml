@@ -916,4 +916,16 @@
     <string name="still_full">Complètes</string>
     <string name="still_reduced">Réduites</string>
     <string name="still_off">Désactivées</string>
+    <string name="cloud_service">Service</string>
+    <string name="eleven_how">Avec ta propre clé ElevenLabs et l’ID d’une voix de ton compte, elle parle avec cette voix en temps réel à chaque réponse. Il faut internet ; en cas d’échec ou de crédit épuisé, elle revient à la voix du téléphone. Ta clé reste sur ce téléphone.</string>
+    <string name="eleven_state_novoice">Il manque l’ID d’une voix de ton compte ElevenLabs (bouton ci-dessous).</string>
+    <string name="eleven_key_hint">Ta clé API ElevenLabs</string>
+    <string name="eleven_voice">Voix ElevenLabs</string>
+    <string name="eleven_voice_how">Colle l’ID d’une voix de ton compte ElevenLabs (dans ta bibliothèque de voix, « ID »).</string>
+    <string name="cast_title">Projeter sur un autre écran</string>
+    <string name="cast_how">Branche une télé ou un écran (HDMI, USB-C ou affichage sans fil) et son visage remplit cet écran : il bouge quand elle parle et affiche ce qu’elle dit. Capri doit être allumée.</string>
+    <string name="cast_start">Projeter son visage</string>
+    <string name="cast_stop">Arrêter la projection</string>
+    <string name="cast_none">Je ne trouve pas d’autre écran. Branche-en un par HDMI, USB-C ou sans fil et réessaie.</string>
+    <string name="cast_need_capri">Allume d’abord Capri (Démarrer Capri).</string>
 </resources>

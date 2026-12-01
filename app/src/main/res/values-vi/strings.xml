@@ -901,4 +901,16 @@
     <string name="still_full">Đầy đủ</string>
     <string name="still_reduced">Giảm</string>
     <string name="still_off">Tắt</string>
+    <string name="cloud_service">Dịch vụ</string>
+    <string name="eleven_how">Với khóa ElevenLabs của bạn và ID một giọng trong tài khoản, cô ấy nói bằng giọng đó theo thời gian thực ở mỗi câu trả lời. Cần internet; nếu lỗi hoặc hết tín dụng, cô ấy quay về giọng của điện thoại. Khóa chỉ nằm trên điện thoại này.</string>
+    <string name="eleven_state_novoice">Thiếu ID giọng trong tài khoản ElevenLabs (nút bên dưới).</string>
+    <string name="eleven_key_hint">Khóa API ElevenLabs của bạn</string>
+    <string name="eleven_voice">Giọng ElevenLabs</string>
+    <string name="eleven_voice_how">Dán ID một giọng trong tài khoản ElevenLabs (trong thư viện giọng, «ID»).</string>
+    <string name="cast_title">Chiếu sang màn hình khác</string>
+    <string name="cast_how">Kết nối TV hoặc màn hình (HDMI, USB-C hoặc màn hình không dây), khuôn mặt cô ấy sẽ hiện toàn màn hình đó: cử động khi nói và hiển thị lời cô ấy nói. Capri phải đang bật.</string>
+    <string name="cast_start">Chiếu khuôn mặt cô ấy</string>
+    <string name="cast_stop">Dừng chiếu</string>
+    <string name="cast_none">Không tìm thấy màn hình khác. Hãy kết nối qua HDMI, USB-C hoặc không dây rồi thử lại.</string>
+    <string name="cast_need_capri">Hãy bật Capri trước.</string>
 </resources>

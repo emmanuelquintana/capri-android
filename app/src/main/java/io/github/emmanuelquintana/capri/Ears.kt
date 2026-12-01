@@ -704,6 +704,7 @@ class Ears(private val service: CapriService) {
         val ev = JSONObject().put("id", id).put("state", state).apply(extra)
         if (BuildConfig.DEBUG && state != "VOICE_PROGRESS") android.util.Log.i("CapriVoiceEvent", ev.toString()) // (VoiceSelfTest reads these)
         service.overlay?.emit("voice:event", ev.toString())
+        if (CastScreen.active && state != "VOICE_PROGRESS") CastScreen.voice(state, spokenText) // (1.13.0) her face on a second screen
         // (1.11.8) the app's Chat tab shows how her voice for each answer goes (its percentage)
         runCatching { voiceListener?.invoke(ev) }
     }
