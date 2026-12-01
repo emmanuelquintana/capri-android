@@ -42,7 +42,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - «Chuyển sang rung» và «âm thanh bình thường»: Capri đổi chuông điện thoại bằng giọng nói.
 - **Cửa hàng cộng đồng:** có thêm ô tìm theo tên hoặc tác giả.
 - **Chế độ Giáng sinh (tùy chọn):** tuyết rơi, dây đèn và những câu nói Giáng sinh của cô ấy. Sau khi cập nhật cô ấy sẽ hỏi bạn có muốn bật không; đổi trong Cài đặt › Cô ấy.
-- **100 câu nói mới bằng giọng của cô ấy** (30 câu Giáng sinh, chỉ phát khi bật chế độ), bằng tiếng Tây Ban Nha và tiếng Anh. Capri tự tải khi bạn mở ứng dụng.
+- **200 câu nói mới bằng giọng của cô ấy** (55 câu Giáng sinh, chỉ phát khi bật chế độ), bằng tiếng Tây Ban Nha và tiếng Anh. Capri tự tải khi bạn mở ứng dụng.
 - **3 trò chơi nhỏ mới:** Hứng quà, Gộp số và Đua xúc xắc.
 - **4 trang phục Giáng sinh** trong tủ đồ của cô ấy: áo len có mũ, tuần lộc, ông già Noel và kẹp hạt dẻ.
 

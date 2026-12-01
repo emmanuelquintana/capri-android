@@ -42,7 +42,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - «Põe em vibração» e «som normal»: a Capri muda o toque do celular por voz.
 - **Loja da comunidade:** agora com busca por nome ou autor.
 - **Modo Natal (opcional):** neve caindo, luzinhas e frases de Natal dela. Depois de atualizar, ela pergunta se você quer; muda em Ajustes › Ela.
-- **100 frases novas com a voz dela** (30 de Natal, que só tocam com o modo ligado), em espanhol e inglês. A Capri baixa sozinha ao abrir o app.
+- **200 frases novas com a voz dela** (55 de Natal, que só tocam com o modo ligado), em espanhol e inglês. A Capri baixa sozinha ao abrir o app.
 - **3 minijogos novos:** Pegue os presentes, Fusão e Corrida de dados.
 - **4 roupas de Natal** no guarda-roupa dela: suéter com gorro, rena, Papai Noel e quebra-nozes.
 

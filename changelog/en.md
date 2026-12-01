@@ -42,7 +42,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - “Put it on vibrate” and “normal sound”: Capri changes the phone’s ringer by voice.
 - **Community store:** now with a search box by name or author.
 - **Christmas mode (optional):** falling snow, string lights and her Christmas phrases. After updating she asks if you want it; change it in Settings › Her.
-- **100 new phrases in her voice** (30 Christmas ones, played only with the mode on), in Spanish and English. Capri downloads them by herself when you open the app.
+- **200 new phrases in her voice** (55 Christmas ones, played only with the mode on), in Spanish and English. Capri downloads them by herself when you open the app.
 - **3 new mini-games:** Catch the gifts, Merge and Dice race.
 - **4 Christmas outfits** in her wardrobe: sweater with hat, reindeer, Santa and nutcracker.
 
