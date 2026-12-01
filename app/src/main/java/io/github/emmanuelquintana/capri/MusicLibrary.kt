@@ -192,6 +192,8 @@ object MusicLibrary {
             MusicService.send(c, "stop")
             setSource(c, "spotify")
         }
+        "spotify-devices" -> Spotify.devices(c)
+        "spotify-transfer" -> { Spotify.transfer(c, args.optString("id")); true }
         "spotify-playlists" -> Spotify.playlists(c)
         "spotify-tracks" -> Spotify.listTracks(c, args.optString("list"))
         // (1.13.0) the music tab has only the player: its setup is in Ajustes › Reproductor
