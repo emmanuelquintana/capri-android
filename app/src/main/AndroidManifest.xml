@@ -34,6 +34,10 @@
     <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
 
     <!-- ChromeOS devices can use a mouse and hardware keyboard, and may lack a camera or microphone. -->
+    <!-- Only requested when the user chooses to import their downloaded audio. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.faketouch" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />

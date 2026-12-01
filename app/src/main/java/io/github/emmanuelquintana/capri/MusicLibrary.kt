@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
+import android.provider.MediaStore.Audio.Media
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.Normalizer
@@ -55,6 +56,30 @@ object MusicLibrary {
         return tracks.size - before
     }
 
+    /** User-authorized import; MediaStore URIs remain valid while the audio permission is granted. */
+    @Synchronized
+    fun importDownloads(c: Context): Int {
+        val existing = tracks(c).toMutableList()
+        val seen = existing.map { it.uri }.toMutableSet()
+        val before = existing.size
+        val projection = arrayOf(Media._ID, Media.TITLE, Media.ARTIST, Media.DISPLAY_NAME)
+        c.contentResolver.query(Media.EXTERNAL_CONTENT_URI, projection, "${Media.IS_MUSIC} != 0", null,
+            "${Media.DATE_ADDED} DESC")?.use { cursor ->
+            while (existing.size < LIMIT && cursor.moveToNext()) {
+                val uri = android.content.ContentUris.withAppendedId(Media.EXTERNAL_CONTENT_URI, cursor.getLong(0)).toString()
+                if (!seen.add(uri)) continue
+                val title = cursor.getString(1)?.trim().orEmpty().ifEmpty { cursor.getString(3)?.substringBeforeLast('.') ?: "" }
+                if (title.isBlank()) continue
+                val artist = cursor.getString(2)?.trim().orEmpty().takeUnless { it.equals("<unknown>", true) }.orEmpty()
+                val name = if (artist.isBlank()) title else "$artist - $title"
+                existing += Track(UUID.randomUUID().toString(), name.take(180), uri)
+            }
+        }
+        save(c, existing)
+        if (existing.size > before) setSource(c, "local")
+        return existing.size - before
+    }
+
     @Synchronized
     private fun remove(c: Context, id: String) {
         val tracks = tracks(c)
@@ -74,7 +99,36 @@ object MusicLibrary {
     private fun key(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
         .replace(Regex("\\p{M}+"), "").replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
 
+    internal fun matches(title: String, query: String): Boolean {
+        val term = key(query)
+        if (term.isEmpty()) return false
+        val words = term.split(' ')
+        val filtered = words.filterNot { it in setOf("de", "by", "por", "par", "von", "di", "cua") }
+        val wanted = filtered.ifEmpty { words }
+        val parts = key(title).split(' ')
+        return wanted.all { word -> parts.any { it.startsWith(word) } }
+    }
+
     fun perform(c: Context, query: String, play: Boolean): Boolean {
+        val term = key(query)
+        if (term.isEmpty()) return false
+        if (play) {
+            val list = tracks(c)
+            val candidates = list.filter { matches(it.title, query) }.filter { track ->
+                // A removed file or revoked permission must not block the external fallback.
+                runCatching { c.contentResolver.openFileDescriptor(Uri.parse(track.uri), "r")?.use { true } ?: false }.getOrDefault(false)
+            }
+            val exact = candidates.filter { key(it.title) == term }
+            val found = exact.ifEmpty { candidates }
+            if (found.size == 1) {
+                if (source(c) == "spotify" && Spotify.connected(c)) runCatching { Spotify.control(c, "pause") }
+                if (MusicService.send(c, "play", found.single().id)) {
+                    setSource(c, "local")
+                    return true
+                }
+            }
+            if (found.size > 1) { setSource(c, "local"); MainActivity.openMusic(c, query); return true }
+        }
         if (source(c) == "spotify" && Spotify.connected(c)) {
             if (play && runCatching {
                 val id = Spotify.search(c, query).optJSONObject(0)?.optString("id") ?: return@runCatching false
@@ -82,23 +136,11 @@ object MusicLibrary {
                 MusicService.send(c, "stop")
                 true
             }.getOrDefault(false)) return true
-            MainActivity.openMusic(c, query)
-            return true
-        }
-        if (source(c) != "local") {
             if (play) return false
             MainActivity.openMusic(c, query)
             return true
         }
-        val term = key(query)
-        if (term.isEmpty()) return false
-        val list = tracks(c)
-        val exact = list.filter { key(it.title) == term }
-        val found = if (exact.isNotEmpty()) exact else list.filter {
-            val title = key(it.title)
-            term.split(' ').all { word -> title.split(' ').any { it.startsWith(word) } }
-        }
-        if (play && found.size == 1 && MusicService.send(c, "play", found.single().id)) return true
+        if (play) return false // allow the caller to try the selected external service
         MainActivity.openMusic(c, query)
         return true
     }
