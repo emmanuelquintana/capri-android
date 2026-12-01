@@ -2101,6 +2101,7 @@ class MainActivity : Activity() {
             val msg = when (err) {
                 null -> getString(R.string.cv_ok)
                 "busy" -> getString(R.string.cv_wait)
+                "uptodate" -> getString(R.string.cv_uptodate, CapriVoice.PACKS.first().version)
                 "notV8" -> getString(R.string.cv_err_notv8)
                 "needFile" -> getString(R.string.cv_err_needfile)
                 "nochannel" -> getString(R.string.cv_nochannel)
@@ -2125,12 +2126,29 @@ class MainActivity : Activity() {
         next(0)
     }
 
+    /** (1.13.0, Emma: "la función para actualizar la voz") her phrases brought up to the newest pack this app knows,
+     *  one language after another; "uptodate" when every one is already that version. */
+    private fun updateVoice(done: (String?) -> Unit) {
+        val steps = CapriVoice.PACKS.filter { p -> CapriVoice.installed(p.lang)?.version != p.version }
+            .map { p -> { d: (String?) -> Unit -> CapriVoice.download(this, p.lang, d) } }
+        if (steps.isEmpty()) return done("uptodate")
+        fun next(i: Int) {
+            if (i >= steps.size) return done(null)
+            steps[i] { err -> if (err != null) done(err) else next(i + 1) }
+        }
+        next(0)
+    }
+
     private fun voiceGetCard() = ui.card(Hud.YELLOW, Hud.MANE).apply {
         addView(ui.label(getString(R.string.cv_get_title)))
         val state = ui.text("", 13f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.2f) }
         addView(state, ui.block(6))
         val btn = ui.button(getString(R.string.cv_get), Ui.Kind.MAIN) { voiceJob(getString(R.string.dl_voice)) { getVoice(it) } }
         addView(btn, ui.block(10))
+        // (1.13.0) always there: the versions she has, and a button to bring them up to date
+        val versions = ui.text("", 12f, Hud.PAPER_2, ui.mono)
+        addView(versions, ui.block(4))
+        addView(ui.button(getString(R.string.cv_update), Ui.Kind.LINE) { voiceJob(getString(R.string.dl_voice)) { updateVoice(it) } }, ui.block(8))
         addView(ui.text("", 13f, Hud.YELLOW, ui.mono).apply { visibility = View.GONE; dlViews += this }, ui.block(6))
         addView(ui.text(getString(R.string.cv_get_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
         val show = {
@@ -2141,6 +2159,8 @@ class MainActivity : Activity() {
                 getString(if (profiles) R.string.cv_get_yes else R.string.cv_get_no),
                 v?.let { getString(when (it.id) { "q4" -> R.string.cv_var_q4; "q8" -> R.string.cv_var_q8; else -> R.string.cv_var_bf16 }) } ?: getString(R.string.cv_get_noengine))
             btn.visibility = if (phrases == CapriVoice.PACKS.size && profiles) View.GONE else View.VISIBLE
+            versions.text = getString(R.string.cv_update_state, CapriVoice.PACKS.joinToString(" · ") { p ->
+                "${p.lang.take(2)} ${CapriVoice.installed(p.lang)?.version ?: "—"}" }, CapriVoice.PACKS.first().version)
         }
         show()
         choices.add(show)

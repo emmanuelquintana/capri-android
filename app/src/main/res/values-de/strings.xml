@@ -991,4 +991,7 @@
     <string name="home_alexa_how">Amazon und Google lassen andere Apps ihre Geräte nicht direkt steuern. Was funktioniert: Deine Lampen, Steckdosen, Klimaanlagen und Fernseher (egal welche) kommen in Home Assistant, das mit fast jeder Marke spricht, und ich steuere sie von dort. Wenn du schon Alexa oder Google Home hast, lassen sich deine Geräte meist auch in Home Assistant einbinden (Einstellungen › Geräte &amp; Dienste).</string>
     <string name="home_say_title">Was du sagen kannst</string>
     <string name="home_say" formatted="false">• „Capri, mach das Licht aus“ / „schalte das Licht im Wohnzimmer an“\n• „Licht auf 40 Prozent“ / „mach es rot“ / „heller“\n• „stell die Klimaanlage auf 22 Grad“\n• „schalte den Fernseher aus“ / „öffne die Rollläden“\n• „aktiviere die Szene Kino“\n• „ist das Licht im Schlafzimmer an?“\nDie Raumnamen sind die aus deinem Home Assistant.</string>
+    <string name="cv_update">Stimme aktualisieren</string>
+    <string name="cv_update_state">Installierte Sätze: %1$s (neueste: %2$s)</string>
+    <string name="cv_uptodate">Deine Stimme ist schon aktuell (%1$s)</string>
 </resources>

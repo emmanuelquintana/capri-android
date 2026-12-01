@@ -991,4 +991,7 @@
     <string name="home_alexa_how">Amazon e Google non lasciano che altre app controllino direttamente i loro dispositivi. Quello che funziona: lampadine, prese, climatizzatori e TV (quali che siano) si aggiungono a Home Assistant, che parla con quasi tutte le marche, e io li controllo da lì. Se hai già Alexa o Google Home, i tuoi dispositivi di solito si possono aggiungere anche a Home Assistant (Impostazioni › Dispositivi e servizi).</string>
     <string name="home_say_title">Cosa puoi dire</string>
     <string name="home_say" formatted="false">• «Capri, spegni le luci» / «accendi la luce del soggiorno»\n• «metti la luce al 40%» / «mettila rossa» / «più luce»\n• «metti il clima a 22 gradi»\n• «spegni la tv» / «apri le tapparelle»\n• «attiva la scena cinema»\n• «la luce della camera è accesa?»\nI nomi delle stanze sono quelli del tuo Home Assistant.</string>
+    <string name="cv_update">Aggiorna voce</string>
+    <string name="cv_update_state">Frasi installate: %1$s (la più recente: %2$s)</string>
+    <string name="cv_uptodate">La tua voce è già aggiornata (%1$s)</string>
 </resources>

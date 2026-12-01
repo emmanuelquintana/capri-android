@@ -1002,4 +1002,7 @@
     <string name="home_alexa_how">Amazon y Google no dejan que otras apps controlen sus aparatos directamente. Lo que sí funciona: tus focos, enchufes, aires y teles (los que sean) se agregan a Home Assistant, que habla con casi todas las marcas, y desde ahí yo los controlo. Si ya tienes Alexa o Google Home, tus aparatos suelen poder agregarse también en Home Assistant (Ajustes › Dispositivos y servicios).</string>
     <string name="home_say_title">Qué le puedes decir</string>
     <string name="home_say" formatted="false">• «Capri, apaga las luces» / «enciende la luz de la sala»\n• «pon la luz al 40 %» / «ponla roja» / «más luz»\n• «pon el aire a 22 grados»\n• «apaga la tele» / «abre las persianas»\n• «activa la escena cine»\n• «¿está prendida la luz del cuarto?»\nLos nombres de los cuartos son los que tienes en Home Assistant.</string>
+    <string name="cv_update">Actualizar voz</string>
+    <string name="cv_update_state">Frases instaladas: %1$s (la más reciente: %2$s)</string>
+    <string name="cv_uptodate">Ya tienes la voz más reciente (%1$s)</string>
 </resources>

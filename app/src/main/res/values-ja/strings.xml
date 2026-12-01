@@ -987,4 +987,7 @@
     <string name="home_alexa_how">AmazonとGoogleは、他のアプリが機器を直接操作するのを許していないよ。使える方法：電球、コンセント、エアコン、テレビ（何でも）をHome Assistantに追加すると、ほとんどのメーカーと話せるから、そこから私が操作するよ。すでにAlexaやGoogle Homeがあるなら、機器はたいていHome Assistantにも追加できるよ（設定 › デバイスとサービス）。</string>
     <string name="home_say_title">話しかけ方</string>
     <string name="home_say" formatted="false">• 「カプリ、電気を消して」「リビングの電気をつけて」\n• 「電気を40％にして」「赤にして」「もっと明るく」\n• 「エアコンを22度にして」\n• 「テレビを消して」「カーテンを開けて」\n• 「シネマのシーンにして」\n• 「寝室の電気ついてる？」\n部屋の名前はHome Assistantにあるものだよ。</string>
+    <string name="cv_update">音声を更新</string>
+    <string name="cv_update_state">インストール済みのセリフ：%1$s（最新：%2$s）</string>
+    <string name="cv_uptodate">音声はすでに最新です（%1$s）</string>
 </resources>

@@ -987,4 +987,7 @@
     <string name="home_alexa_how">Amazon và Google không cho ứng dụng khác điều khiển thiết bị của họ trực tiếp. Cách chạy được: đèn, ổ cắm, điều hòa và tivi của bạn (loại nào cũng được) thêm vào Home Assistant, nơi làm việc với hầu hết thương hiệu, và mình điều khiển từ đó. Nếu bạn đã có Alexa hay Google Home, thiết bị thường cũng thêm được vào Home Assistant (Cài đặt › Thiết bị &amp; dịch vụ).</string>
     <string name="home_say_title">Bạn có thể nói</string>
     <string name="home_say" formatted="false">• «Capri, tắt đèn» / «bật đèn phòng khách»\n• «đặt đèn 40%» / «đổi sang màu đỏ» / «sáng hơn»\n• «đặt điều hòa 22 độ»\n• «tắt tivi» / «mở rèm»\n• «bật cảnh xem phim»\n• «đèn phòng ngủ có bật không?»\nTên phòng là tên bạn đặt trong Home Assistant.</string>
+    <string name="cv_update">Cập nhật giọng nói</string>
+    <string name="cv_update_state">Câu nói đã cài: %1$s (mới nhất: %2$s)</string>
+    <string name="cv_uptodate">Giọng nói của bạn đã mới nhất (%1$s)</string>
 </resources>

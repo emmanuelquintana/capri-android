@@ -1003,4 +1003,7 @@
     <string name="home_alexa_how">Amazon and Google don’t let other apps control their devices directly. What does work: your bulbs, plugs, ACs and TVs (whatever they are) get added to Home Assistant, which talks to almost every brand, and I control them from there. If you already have Alexa or Google Home, your devices can usually be added to Home Assistant too (Settings › Devices &amp; services).</string>
     <string name="home_say_title">What you can say</string>
     <string name="home_say" formatted="false">• “Capri, turn off the lights” / “turn on the living room light”\n• “set the light to 40%” / “make it red” / “brighter”\n• “set the AC to 22 degrees”\n• “turn off the TV” / “open the blinds”\n• “activate the movie scene”\n• “is the bedroom light on?”\nRoom names are the ones you have in Home Assistant.</string>
+    <string name="cv_update">Update voice</string>
+    <string name="cv_update_state">Installed phrases: %1$s (latest: %2$s)</string>
+    <string name="cv_uptodate">Your voice is already the latest (%1$s)</string>
 </resources>

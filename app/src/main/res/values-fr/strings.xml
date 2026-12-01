@@ -1002,4 +1002,7 @@
     <string name="home_alexa_how">Amazon et Google ne laissent pas d’autres applis contrôler directement leurs appareils. Ce qui marche : tes ampoules, prises, clims et télés (quels qu’ils soient) s’ajoutent à Home Assistant, qui parle à presque toutes les marques, et je les contrôle de là. Si tu as déjà Alexa ou Google Home, tes appareils peuvent souvent aussi s’ajouter à Home Assistant (Paramètres › Appareils et services).</string>
     <string name="home_say_title">Ce que tu peux dire</string>
     <string name="home_say" formatted="false">• « Capri, éteins les lumières » / « allume la lumière du salon »\n• « mets la lumière à 40 % » / « mets-la en rouge » / « plus de lumière »\n• « mets la clim à 22 degrés »\n• « éteins la télé » / « ouvre les volets »\n• « active la scène cinéma »\n• « la lumière de la chambre est allumée ? »\nLes noms des pièces sont ceux de ton Home Assistant.</string>
+    <string name="cv_update">Mettre à jour la voix</string>
+    <string name="cv_update_state">Phrases installées : %1$s (la plus récente : %2$s)</string>
+    <string name="cv_uptodate">Ta voix est déjà à jour (%1$s)</string>
 </resources>

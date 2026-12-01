@@ -1002,4 +1002,7 @@
     <string name="home_alexa_how">Amazon e Google não deixam outros apps controlarem seus aparelhos direto. O que funciona: suas lâmpadas, tomadas, ares e TVs (sejam quais forem) são adicionados ao Home Assistant, que fala com quase todas as marcas, e eu controlo de lá. Se você já tem Alexa ou Google Home, seus aparelhos geralmente também podem ser adicionados ao Home Assistant (Configurações › Dispositivos e serviços).</string>
     <string name="home_say_title">O que você pode dizer</string>
     <string name="home_say" formatted="false">• «Capri, apaga as luzes» / «liga a luz da sala»\n• «põe a luz em 40%» / «deixa vermelha» / «mais luz»\n• «põe o ar em 22 graus»\n• «desliga a tv» / «abre as persianas»\n• «ativa a cena cinema»\n• «a luz do quarto está ligada?»\nOs nomes dos cômodos são os do seu Home Assistant.</string>
+    <string name="cv_update">Atualizar voz</string>
+    <string name="cv_update_state">Frases instaladas: %1$s (a mais recente: %2$s)</string>
+    <string name="cv_uptodate">Sua voz já é a mais recente (%1$s)</string>
 </resources>
