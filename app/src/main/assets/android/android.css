@@ -912,3 +912,58 @@ body.is-dressing .fx { z-index: 41; }
   font: 400 9.5px/1.2 var(--font-mono);
   overflow-wrap: anywhere;
 }
+
+/* (1.13.0) wardrobe: category chips, «new» marks, the effects around her (wardrobe-fx.js) */
+.wardrobe__chips {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.wardrobe__chips::-webkit-scrollbar { display: none; }
+.wardrobe__chip {
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  color: var(--paper-2, var(--paper));
+  font: 600 11.5px/1 var(--font-display);
+  letter-spacing: 0.04em;
+}
+.wardrobe__chip.is-on { background: var(--frame); border-color: var(--frame); color: var(--ink); }
+.wardrobe__new {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  padding: 2px 5px;
+  background: var(--green, #08f467);
+  color: var(--ink);
+  font: 700 8.5px/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.capri__fx { position: absolute; pointer-events: none; z-index: 3; }
+.is-glitch { animation: capri-glitch 1.7s steps(1, end) infinite; }
+@keyframes capri-glitch {
+  0%, 100% { translate: 0 0; }
+  22% { translate: -3px 0; }
+  24% { translate: 4px 1px; }
+  26% { translate: 0 0; }
+  61% { translate: 3px -1px; }
+  63% { translate: -5px 0; }
+  65% { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .is-glitch { animation: none; } }
+.store__submit {
+  display: block;
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--yellow);
+  background: transparent;
+  color: var(--yellow);
+  font: 700 12px/1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

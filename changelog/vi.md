@@ -4,6 +4,12 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 ## 1.13.0
 
+- **Tủ đồ được làm mới:** bốn trang phục Giáng sinh mới (Áo len Giáng sinh, Tuần lộc, Ông già Noel và Kẹp hạt dẻ) và bộ lọc theo danh mục (Thường ngày, Anime, Giả tưởng, Game thủ, Cyberpunk, Giáng sinh). Món mới có nhãn «Mới», và thẻ Cá nhân hóa tự đếm và hiển thị trang phục, phụ kiện, nên mọi thứ thêm vào tủ đồ đều xuất hiện ở đó.
+- **Phụ kiện Giáng sinh đeo được với mọi trang phục:** sừng tuần lộc có đèn, mũ kẹp hạt dẻ, vương miện tuyết, mũ len có bông, dây đèn Giáng sinh, kẹo gậy và hộp quà.
+- **Hiệu ứng chuyển động mới:** tuyết, đèn Giáng sinh, ngôi sao, trái tim, cánh hoa, mưa mã và glitch. Hào quang giờ hiện đủ trong ảnh nhỏ (trước đây bị cắt) và mỗi cái đều có tên.
+- **Trang phục bị cắt sai:** Thợ săn quỷ (và vài bộ khác) không còn bị cắt váy thành hình chữ nhật hay có mảnh rời bên cạnh; ảnh nhỏ sắc nét.
+- **Gửi skin của bạn là một biểu mẫu trên web:** nút trong cửa hàng và trong «Tạo Capri của riêng bạn» mở trang để gửi bản vẽ kèm tên bạn; Emma chỉ cần duyệt.
+- **Tài khoản lưu nhiều hơn:** các skin cộng đồng bạn đã thêm tự quay lại trên điện thoại mới, cùng tủ đồ và hiệu ứng.
 - **✨ Tính năng mới**
 - Giọng của cô ấy nói nhanh hơn: kết nối tới Fish Audio và ElevenLabs được mở khi AI đang viết, và câu tiếp theo được yêu cầu trong lúc câu hiện tại đang phát, không bị ngắt quãng.
 - Chọn ứng dụng Capri được thông báo và bật Không làm phiền khi bạn muốn yên tĩnh.

@@ -261,12 +261,12 @@
     <string name="voice_slower">Langsamer</string>
     <string name="voice_faster">Schneller</string>
     <string name="closet_tag">Kleiderschrank</string>
-    <string name="closet_new">NEU IN 1.8</string>
+    <string name="closet_new">NEU IN %s</string>
     <string name="closet_title">Zieh sie an, wie du willst</string>
     <string name="closet_outfits">Outfits</string>
     <string name="closet_things">Accessoires</string>
     <string name="closet_anims">Animationen</string>
-    <string name="closet_how">Alltagsoutfits und welche aus Cyberpunk: Edgerunners (David, Lucy, Rebecca, Kiwi, Talia…), Accessoires, Auren und das Sandevistan, und wie durchsichtig sie ist. Während du sie anziehst, klettert sie aufs Panel, damit du jede Änderung an ihr siehst.</string>
+    <string name="closet_how">Outfits für jede Laune: Alltag, Cyberpunk: Edgerunners, Weihnachten und von der Community. Accessoires, die zu jedem Outfit passen, Auren und bewegte Effekte (Schnee, Lichter, Sterne…) und Filter nach Kategorie. Während du sie anziehst, klettert sie aufs Panel, damit du jede Änderung an ihr siehst.</string>
     <string name="closet_alive">Und jetzt bewegt sie sich Bild für Bild wie im Anime: Sie tanzt, schläft zusammengerollt, schaut dir beim Spielen zu, hört mit dir Musik, wird schwindlig, wenn du sie wirfst…</string>
     <string name="closet_where">Jederzeit öffnen: Halte sie gedrückt und tipp auf „Zieh sie an“, oder sag „Capri, zieh dich um“.</string>
     <string name="closet_open">Ihren Kleiderschrank öffnen</string>

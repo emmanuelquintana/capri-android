@@ -1270,7 +1270,7 @@ class MainActivity : Activity() {
             addView(ui.label(getString(R.string.skin_title), Hud.MANE))
             addView(ui.text(getString(R.string.skin_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(ui.button(getString(R.string.skin_get) + " ›", Ui.Kind.GREEN) { skinSteps() }, ui.block(10))
-            addView(ui.button(getString(R.string.skin_send) + " ›", Ui.Kind.LINE) { pickSkin() }, ui.block(8))
+            addView(ui.button(getString(R.string.skin_send) + " ↗", Ui.Kind.LINE) { openSkinForm() }, ui.block(8))
             addView(ui.text(getString(R.string.skin_approval), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
         }, ui.block(16))
         // (1.10.0) she dresses herself now and then (autodress.js): her clothes, so it stays here
@@ -3053,6 +3053,13 @@ class MainActivity : Activity() {
             .putExtra(Intent.EXTRA_TITLE, "plantilla-capri.png"), SAVE_TEMPLATE)
     }
 
+    /** (1.13.0, Emma) sending a skin is a form on her website now (name, credits, the PNG); it reaches Emma's panel and
+     *  she only approves it. In the app's language where the form has it (es/en/pt/fr), English otherwise. */
+    private fun openSkinForm() {
+        val lang = Lang.current(this).takeIf { it in listOf("es", "en", "pt", "fr") } ?: "en"
+        openLink("https://capri-web-sdkn.vercel.app/skins/subir?lang=$lang")
+    }
+
     private fun pickSkin() = runCatching {
         @Suppress("DEPRECATION")
         startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/png"), PICK_SKIN)
@@ -3472,12 +3479,52 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    // 1.8: her wardrobe, shown off. Her looks one after another on a little stage (assets/android/showcase,
+    // 1.8: her wardrobe, shown off. Her outfits one after another on a little stage (the wardrobe folder itself,
     // drawn by her own shader), what's in it, how to open it, and a button that opens it on her.
+    // 1.13.0 (Emma: que el recuento sea real y lo nuevo salga solo): everything the card shows comes from the
+    // wardrobe itself: assets/capri/assets/capri/wardrobe/catalog.json (each row: id, cat, since, secret) and the
+    // drawings that are really in that folder; the animations from anims.json. Nothing is typed in here.
+    private class ClosetFacts(val outfits: List<String>, val newest: List<String>, val things: Int, val anims: Int, val since: String)
+
+    private fun closetFacts(): ClosetFacts {
+        val dir = "capri/assets/capri/"
+        fun ver(v: String) = v.split('.').fold(0L) { n, p -> n * 1000 + (p.toIntOrNull() ?: 0) }
+        val files = runCatching { assets.list(dir + "wardrobe")?.toSet() }.getOrNull().orEmpty()
+        val cat = runCatching { assets.open(dir + "wardrobe/catalog.json").use { org.json.JSONObject(it.bufferedReader().readText()) } }.getOrNull()
+        class Row(val id: String, val since: String)
+        val outfits = ArrayList<Row>()
+        val things = ArrayList<Row>()
+        fun read(arr: org.json.JSONArray?, into: MutableList<Row>, prefix: String, vector: Boolean) {
+            for (i in 0 until (arr?.length() ?: 0)) {
+                val o = arr!!.optJSONObject(i) ?: continue
+                val id = o.optString("id")
+                if (o.optBoolean("secret")) continue
+                if (id.isEmpty() || (id != "default" && !vector && "$prefix$id.png" !in files)) continue
+                into.add(Row(id, o.optString("since", "1.8.0")))
+            }
+        }
+        read(cat?.optJSONArray("outfits"), outfits, "outfit-", false)
+        // a thing without its own picture is drawn by wardrobe.js, so it counts as well
+        read(cat?.optJSONArray("accessories"), things, "acc-", true)
+        // a drawing in the folder nobody wrote a row for is still hers (the page shows it too)
+        for (f in files) if (f.startsWith("outfit-") && f.endsWith(".png") && !f.startsWith("outfit-c-")) {
+            val id = f.removePrefix("outfit-").removeSuffix(".png")
+            if (outfits.none { it.id == id }) outfits.add(Row(id, "9999"))
+        }
+        val since = (outfits + things).map { it.since }.filter { it != "9999" }.maxWithOrNull(compareBy<String> { ver(it) }) ?: ""
+        val latest = if (outfits.any { it.since == "9999" }) "9999" else since
+        val anims = runCatching { assets.open(dir + "anims/anims.json").use { org.json.JSONObject(it.bufferedReader().readText()).length() } }.getOrDefault(0)
+        // her own first, then the newest ones, so what just came is what you see first
+        val shown = outfits.sortedWith(compareByDescending<Row> { ver(it.since) }).map { it.id }
+        val fresh = outfits.filter { it.since == latest }.map { it.id }
+        return ClosetFacts(shown, fresh, things.size, anims, since.split('.').take(2).joinToString("."))
+    }
+
     private fun wardrobeCard() = ui.card(Hud.YELLOW, Hud.MANE).apply {
+        val facts = closetFacts()
         val top = ui.row()
         top.addView(ui.label(getString(R.string.closet_tag), Hud.YELLOW), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        top.addView(ui.text(getString(R.string.closet_new), 10f, Hud.INK, ui.mono).apply {
+        top.addView(ui.text(getString(R.string.closet_new, facts.since), 10f, Hud.INK, ui.mono).apply {
             letterSpacing = 0.12f
             background = Hud.Plate(Hud.GREEN, Hud.GREEN, cut = ui.dp(5f), stroke = 0f, offset = 0f)
             setPadding(ui.dpi(8), ui.dpi(4), ui.dpi(10), ui.dpi(4))
@@ -3486,7 +3533,7 @@ class MainActivity : Activity() {
         addView(ui.text(getString(R.string.closet_title), 26f, Hud.PAPER, ui.head).apply { includeFontPadding = false }, ui.block(10))
 
         // the stage: one look after another, each coming in with her glitch
-        val looks = runCatching { assets.list("android/showcase")?.filter { it.endsWith(".webp") }?.sorted() }.getOrNull().orEmpty()
+        val looks = facts.outfits
         if (looks.isNotEmpty()) {
             val stage = FrameLayout(this@MainActivity).apply {
                 background = Hud.Plate(Hud.INK, Hud.LINE_STRONG, cut = ui.dp(12f), stroke = ui.dp(1f), offset = 0f)
@@ -3500,7 +3547,7 @@ class MainActivity : Activity() {
             })
             var i = 0
             fun show() {
-                val bmp = runCatching { assets.open("android/showcase/" + looks[i]).use { BitmapFactory.decodeStream(it) } }.getOrNull()
+                val bmp = runCatching { assets.open(if (looks[i] == "default") "capri/assets/capri/capri-full.png" else "capri/assets/capri/wardrobe/outfit-" + looks[i] + ".png").use { BitmapFactory.decodeStream(it) } }.getOrNull()
                 if (bmp != null) pic.setImageBitmap(bmp)
                 count.text = String.format("%02d / %02d", i + 1, looks.size)
                 ui.glitchIn(pic)
@@ -3524,7 +3571,7 @@ class MainActivity : Activity() {
 
         // what's in it, in three numbers
         val stats = ui.row()
-        for ((n, word) in listOf("32" to R.string.closet_outfits, "25" to R.string.closet_things, "30" to R.string.closet_anims)) {
+        for ((n, word) in listOf(facts.outfits.size.toString() to R.string.closet_outfits, facts.things.toString() to R.string.closet_things, facts.anims.toString() to R.string.closet_anims)) {
             stats.addView(ui.col().apply {
                 gravity = Gravity.CENTER_HORIZONTAL
                 background = Hud.Plate(Hud.INK_2, Hud.LINE_STRONG, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)

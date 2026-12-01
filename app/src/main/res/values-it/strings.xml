@@ -261,12 +261,12 @@
     <string name="voice_slower">Più lenta</string>
     <string name="voice_faster">Più veloce</string>
     <string name="closet_tag">Guardaroba</string>
-    <string name="closet_new">NOVITÀ 1.8</string>
+    <string name="closet_new">NOVITÀ %s</string>
     <string name="closet_title">Vestila come vuoi</string>
     <string name="closet_outfits">outfit</string>
     <string name="closet_things">accessori</string>
     <string name="closet_anims">animazioni</string>
-    <string name="closet_how">Outfit di tutti i giorni e di Cyberpunk: Edgerunners (David, Lucy, Rebecca, Kiwi, Talia…), accessori, aure e il Sandevistan, e quanto è trasparente. Mentre la vesti sale sopra il pannello, così vedi ogni cambiamento su di lei.</string>
+    <string name="closet_how">Outfit per ogni umore: di tutti i giorni, Cyberpunk: Edgerunners, di Natale e della community. Accessori da mettere su qualsiasi outfit, aure ed effetti in movimento (neve, luci, stelle…) e filtri per categoria. Mentre la vesti sale sopra il pannello, così vedi ogni cambiamento su di lei.</string>
     <string name="closet_alive">E ora si muove fotogramma per fotogramma, come nell’anime: balla, dorme raggomitolata, ti guarda giocare, ascolta la musica con te, le gira la testa se la lanci…</string>
     <string name="closet_where">Aprilo quando vuoi: tienila premuta e tocca “Vestila”, oppure di’ “Capri, vestiti”.</string>
     <string name="closet_open">Apri il suo guardaroba</string>

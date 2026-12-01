@@ -6,6 +6,12 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.13.0
 
 - **✨ Novedades**
+- **Vestuario renovado:** cuatro conjuntos navideños nuevos (Suéter navideño, Reno, Santa y Cascanueces) y filtros por categoría (Diario, Anime, Fantasía, Gamer, Cyberpunk, Navidad). Lo nuevo lleva una marca «Nuevo», y la tarjeta de Personalizar cuenta y muestra sus conjuntos y accesorios por sí sola, así que todo lo que se añada al vestuario aparece ahí.
+- **Accesorios de Navidad para cualquier conjunto:** astas de reno con luces, sombrero de cascanueces, corona de nieve, gorrito con pompón, luces navideñas, bastón de caramelo y regalo.
+- **Efectos nuevos con movimiento:** nieve, luces navideñas, estrellas, corazones, pétalos, lluvia de código y glitch. Las auras ahora se ven completas en su miniatura (antes salían cortadas) y cada una tiene nombre.
+- **Conjuntos que se veían mal:** la Cazadora de demonios (y otros) ya no quedan con la falda cortada en un rectángulo ni con un trozo suelto al lado; las miniaturas se ven nítidas.
+- **Subir tu skin es un formulario en la web:** el botón de la tienda y de «Crea tu propia Capri» abre la página para mandar tu diseño con tus créditos; Emma solo lo aprueba.
+- **Tu cuenta guarda más:** las skins de la comunidad que añadiste vuelven solas en un celular nuevo, junto con tu vestuario y efectos.
 - Su voz habla más rápido: la conexión con Fish Audio y ElevenLabs se abre mientras su IA escribe, y la frase siguiente se pide mientras suena la actual, sin pausas entre una y otra.
 - Elige de qué apps te avisa Capri y activa No molestar cuando quieras silencio.
 - Importa tu música descargada para pedir canciones por título y artista; si no está en tu biblioteca, Capri intenta el servicio elegido.

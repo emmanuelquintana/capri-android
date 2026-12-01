@@ -4,6 +4,12 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 
 ## 1.13.0
 
+- **Wardrobe renewed:** four new Christmas outfits (Christmas sweater, Reindeer, Santa and Nutcracker) and filters by category (Everyday, Anime, Fantasy, Gamer, Cyberpunk, Christmas). New ones carry a “New” tag, and the Personalizar card counts and shows her outfits and accessories by itself, so whatever is added to the wardrobe shows up there.
+- **Christmas accessories for any outfit:** reindeer antlers with lights, nutcracker hat, snow crown, pom-pom beanie, Christmas lights, candy cane and a gift.
+- **New moving effects:** snow, Christmas lights, stars, hearts, petals, code rain and glitch. Auras now show in full in their thumbnail (they were cut off) and each has a name.
+- **Outfits that looked wrong:** the Demon Hunter (and others) no longer end up with the skirt cut in a rectangle or a loose piece beside her; the thumbnails are sharp.
+- **Submitting your skin is a web form:** the button in the store and in “Create your own Capri” opens the page to send your design with your credits; Emma only approves it.
+- **Your account saves more:** the community skins you added come back by themselves on a new phone, along with your wardrobe and effects.
 - **✨ What's new**
 - Her voice speaks faster: the connection to Fish Audio and ElevenLabs opens while her AI is writing, and the next sentence is requested while the current one plays, with no pauses in between.
 - Choose which apps Capri may announce and turn on Do not disturb when you want quiet.

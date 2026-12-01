@@ -4,6 +4,12 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 
 ## 1.13.0
 
+- **Guarda-roupa renovado:** quatro roupas de Natal novas (Suéter de Natal, Rena, Papai Noel e Quebra-nozes) e filtros por categoria (Dia a dia, Anime, Fantasia, Gamer, Cyberpunk, Natal). As novidades têm uma etiqueta «Novo», e o cartão de Personalizar conta e mostra sozinho as roupas e acessórios, então tudo que entrar no guarda-roupa aparece ali.
+- **Acessórios de Natal para qualquer roupa:** chifres de rena com luzes, chapéu de quebra-nozes, coroa de neve, gorro com pompom, luzes de Natal, bengala doce e presente.
+- **Novos efeitos em movimento:** neve, luzes de Natal, estrelas, corações, pétalas, chuva de código e glitch. As auras agora aparecem inteiras na miniatura (saíam cortadas) e cada uma tem nome.
+- **Roupas que apareciam erradas:** a Caçadora de demônios (e outras) não ficam mais com a saia cortada em um retângulo nem com um pedaço solto ao lado; as miniaturas ficam nítidas.
+- **Enviar sua skin é um formulário na web:** o botão da loja e de «Crie sua própria Capri» abre a página para mandar seu desenho com seus créditos; a Emma só aprova.
+- **Sua conta guarda mais:** as skins da comunidade que você adicionou voltam sozinhas em um celular novo, junto com seu guarda-roupa e efeitos.
 - **✨ Novidades**
 - A voz dela fala mais rápido: a conexão com Fish Audio e ElevenLabs abre enquanto a IA escreve, e a próxima frase é pedida enquanto a atual toca, sem pausas entre elas.
 - Escolha os apps que Capri pode anunciar e ative Não perturbe quando quiser silêncio.

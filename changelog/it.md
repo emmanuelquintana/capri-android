@@ -4,6 +4,12 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 
 ## 1.13.0
 
+- **Guardaroba rinnovato:** quattro nuovi outfit natalizi (Maglione natalizio, Renna, Babbo Natale e Schiaccianoci) e filtri per categoria (Quotidiano, Anime, Fantasy, Gamer, Cyberpunk, Natale). Le novità hanno l’etichetta «Nuovo» e la scheda di Personalizza conta e mostra da sola outfit e accessori: tutto ciò che entra nel guardaroba compare lì.
+- **Accessori di Natale per qualsiasi outfit:** corna di renna con luci, cappello da schiaccianoci, corona di neve, berretto con pompon, luci di Natale, bastoncino di zucchero e regalo.
+- **Nuovi effetti in movimento:** neve, luci di Natale, stelle, cuori, petali, pioggia di codice e glitch. Le aure ora si vedono intere nella miniatura (prima erano tagliate) e hanno un nome.
+- **Outfit che si vedevano male:** la Cacciatrice di demoni (e altri) non ha più la gonna tagliata a rettangolo né un pezzo staccato accanto; le miniature sono nitide.
+- **Inviare la tua skin è un modulo sul web:** il pulsante nello store e in «Crea la tua Capri» apre la pagina per mandare il disegno con i tuoi crediti; Emma deve solo approvarlo.
+- **Il tuo account salva di più:** le skin della community che hai aggiunto tornano da sole su un telefono nuovo, insieme a guardaroba ed effetti.
 - **✨ Novità**
 - La sua voce parla più veloce: la connessione a Fish Audio ed ElevenLabs si apre mentre la sua IA scrive, e la frase successiva viene richiesta mentre quella attuale suona, senza pause tra l'una e l'altra.
 - Scegli le app che Capri può annunciare e attiva Non disturbare quando vuoi silenzio.

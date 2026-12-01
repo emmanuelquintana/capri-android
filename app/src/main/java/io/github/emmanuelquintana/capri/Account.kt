@@ -188,6 +188,9 @@ object Account {
         }
         // (1.12.0, Emma) your picture or icon goes with you to another phone
         out.put("profile", Profile.export(c))
+        // (1.13.0, Emma: «todas las nuevas configuraciones a la cuenta») the community skins you added (their credits; the
+        // pictures come from the store again on the new phone), next to the wardrobe look and the rest of config
+        out.put("skins", Skins.list(c))
         return out
     }
 
@@ -231,6 +234,7 @@ object Account {
             e.commit()
         }
         snap.optJSONObject("profile")?.let { Profile.import(c, it) }
+        snap.optJSONArray("skins")?.let { Skins.restore(c, it) }
         runCatching { Agenda.plan(c) }
         prefs(c).edit().putLong("up", maxOf(lastSaved(c), snap.optLong("at"))).apply() // (not offered again)
         Diag.add("I", "account: restored from ${snap.optString("app")}")

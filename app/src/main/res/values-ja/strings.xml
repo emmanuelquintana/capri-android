@@ -260,12 +260,12 @@
     <string name="voice_slower">ゆっくり</string>
     <string name="voice_faster">速く</string>
     <string name="closet_tag">ワードローブ</string>
-    <string name="closet_new">1.8の新機能</string>
+    <string name="closet_new">%sの新機能</string>
     <string name="closet_title">好きなように着せ替え</string>
     <string name="closet_outfits">衣装</string>
     <string name="closet_things">アクセサリー</string>
     <string name="closet_anims">アニメーション</string>
-    <string name="closet_how">普段着と『サイバーパンク エッジランナーズ』の衣装（デイビッド、ルーシー、レベッカ、キーウィ、タリア…）、アクセサリー、オーラ、サンデヴィスタン、そして透明度。着せ替え中はパネルの上に乗るので、変化がすべて見えます。</string>
+    <string name="closet_how">普段着、『サイバーパンク エッジランナーズ』、クリスマス、コミュニティの衣装まで、気分に合わせて。どの衣装にも重ねられるアクセサリー、オーラと動くエフェクト（雪、ライト、星…）、カテゴリーで絞り込み。着せ替え中はパネルの上に乗るので、変化がすべて見えます。</string>
     <string name="closet_alive">そして今はアニメみたいにコマ送りで動きます：踊って、丸まって寝て、プレイを見守って、一緒に音楽を聴いて、投げられると目を回して…</string>
     <string name="closet_where">いつでも開けます：長押しして「着せ替え」をタップ、または「カプリ、着替えて」と言って。</string>
     <string name="closet_open">ワードローブを開く</string>

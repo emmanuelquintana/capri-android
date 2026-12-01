@@ -260,12 +260,12 @@
     <string name="voice_slower">Chậm hơn</string>
     <string name="voice_faster">Nhanh hơn</string>
     <string name="closet_tag">Tủ đồ</string>
-    <string name="closet_new">MỚI TRONG 1.8</string>
+    <string name="closet_new">MỚI TRONG %s</string>
     <string name="closet_title">Mặc đồ cho cô ấy theo cách của bạn</string>
     <string name="closet_outfits">bộ đồ</string>
     <string name="closet_things">phụ kiện</string>
     <string name="closet_anims">hoạt ảnh</string>
-    <string name="closet_how">Đồ hằng ngày và đồ Cyberpunk: Edgerunners (David, Lucy, Rebecca, Kiwi, Talia…), phụ kiện, hào quang và Sandevistan, và độ trong suốt của cô ấy. Khi bạn mặc đồ cho cô ấy, cô ấy trèo lên trên bảng để bạn thấy mọi thay đổi.</string>
+    <string name="closet_how">Trang phục cho mọi tâm trạng: thường ngày, Cyberpunk: Edgerunners, Giáng sinh và của cộng đồng. Phụ kiện đeo được với mọi trang phục, hào quang và hiệu ứng chuyển động (tuyết, đèn, ngôi sao…), cùng bộ lọc theo danh mục. Khi bạn mặc đồ cho cô ấy, cô ấy trèo lên trên bảng để bạn thấy mọi thay đổi.</string>
     <string name="closet_alive">Và giờ cô ấy chuyển động từng khung hình, như trong anime: cô ấy nhảy, ngủ cuộn tròn, xem bạn chơi, nghe nhạc cùng bạn, chóng mặt nếu bạn ném cô ấy…</string>
     <string name="closet_where">Mở bất cứ lúc nào: giữ cô ấy và chạm “Mặc đồ”, hoặc nói “Capri, thay đồ đi”.</string>
     <string name="closet_open">Mở tủ đồ của cô ấy</string>

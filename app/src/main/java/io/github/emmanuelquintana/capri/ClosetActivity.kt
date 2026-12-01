@@ -177,6 +177,14 @@ class ClosetActivity : Activity() {
         @JavascriptInterface
         fun device(): String = Skins.device(this@ClosetActivity)
 
+        /** (1.13.0) Capri's website opened in the browser (the form to send your skin). Only her own site. */
+        @JavascriptInterface
+        fun openUrl(url: String) = runOnUiThread {
+            if (url.startsWith("https://capri-web-sdkn.vercel.app/")) {
+                runCatching { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
+            }
+        }
+
         /** A beta: the store also shows its test skins. */
         @JavascriptInterface
         fun test(): Boolean = Beta.running || Beta.unlocked(this@ClosetActivity)

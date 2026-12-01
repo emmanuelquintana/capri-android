@@ -4,6 +4,12 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 
 ## 1.13.0
 
+- **Kleiderschrank erneuert:** vier neue Weihnachts-Outfits (Weihnachtspullover, Rentier, Weihnachtsmann und Nussknacker) und Filter nach Kategorie (Alltag, Anime, Fantasy, Gamer, Cyberpunk, Weihnachten). Neues trägt ein «Neu»-Label, und die Personalisieren-Karte zählt und zeigt Outfits und Accessoires von selbst, alles Neue im Kleiderschrank erscheint dort.
+- **Weihnachts-Accessoires für jedes Outfit:** Rentiergeweih mit Lichtern, Nussknacker-Hut, Schneekrone, Bommelmütze, Lichterkette, Zuckerstange und Geschenk.
+- **Neue bewegte Effekte:** Schnee, Lichterkette, Sterne, Herzen, Blütenblätter, Code-Regen und Glitch. Auren sind jetzt komplett in der Vorschau zu sehen (vorher abgeschnitten) und haben je einen Namen.
+- **Outfits, die falsch aussahen:** Bei der Dämonenjägerin (und anderen) ist der Rock nicht mehr rechteckig abgeschnitten und es hängt kein loses Stück daneben; die Vorschaubilder sind scharf.
+- **Deinen Skin einsenden geht per Web-Formular:** Der Button im Store und bei «Erschaffe deine eigene Capri» öffnet die Seite, um deinen Entwurf mit deinen Credits zu schicken; Emma muss ihn nur freigeben.
+- **Dein Konto speichert mehr:** Die Community-Skins, die du hinzugefügt hast, kommen auf einem neuen Handy von selbst zurück, samt Kleiderschrank und Effekten.
 - **✨ Neu**
 - Ihre Stimme spricht schneller: Die Verbindung zu Fish Audio und ElevenLabs wird geöffnet, während ihre KI schreibt, und der nächste Satz wird angefordert, während der aktuelle läuft – ohne Pausen dazwischen.
 - Wähle Apps für Capris Hinweise und schalte Nicht stören ein, wenn du Ruhe möchtest.

@@ -111,6 +111,27 @@ object Skins {
         return null
     }
 
+    /**
+     * (1.13.0) The skins your account had (Account.restore): the ones not on this phone are asked from the store
+     * again, in the background, and added. Whatever the store no longer lists stays out.
+     */
+    fun restore(c: Context, wanted: JSONArray) {
+        val have = (0 until list(c).length()).mapNotNull { list(c).optJSONObject(it)?.optString("id") }.toSet()
+        val ids = (0 until wanted.length()).mapNotNull { wanted.optJSONObject(it)?.optString("id") }.filter { ID.matches(it) && it !in have }.toSet()
+        if (ids.isEmpty()) return
+        Threads.make {
+            runCatching {
+                val conn = (URL("$SITE/api/skins?sort=new&lang=en").openConnection() as HttpURLConnection).apply { connectTimeout = 15_000; readTimeout = 30_000 }
+                val body = try { conn.inputStream.use { it.readBytes().toString(Charsets.UTF_8) } } finally { conn.disconnect() }
+                val all = JSONObject(body).optJSONArray("skins") ?: return@runCatching
+                for (i in 0 until all.length()) {
+                    val meta = all.optJSONObject(i) ?: continue
+                    if (meta.optString("id") in ids) add(c, meta)
+                }
+            }
+        }.start()
+    }
+
     /** Takes a skin off this phone (if she's wearing it, she goes back to her own suit). */
     fun drop(c: Context, id: String) {
         if (!ID.matches(id)) return
