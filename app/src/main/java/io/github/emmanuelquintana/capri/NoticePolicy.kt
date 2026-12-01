@@ -19,5 +19,9 @@ internal class NoticePolicy(context: Context) {
     var selected: Set<String>
         get() = prefs.getStringSet("apps", emptySet())?.toSet() ?: emptySet()
         set(value) { prefs.edit().putStringSet("apps", value.toSet()).apply() }
+    /** (1.13.0, Emma: "leer notificaciones") "off", "who" (the app and who writes) or "full" (and the message too). Off unless you choose. */
+    var read: String
+        get() = prefs.getString("read", "off") ?: "off"
+        set(value) { prefs.edit().putString("read", if (value == "who" || value == "full") value else "off").apply() }
     fun permits(pkg: String) = NoticeFilter.permits(pkg, quiet, selectedOnly, selected)
 }

@@ -917,4 +917,23 @@
     <string name="still_full">Full</string>
     <string name="still_reduced">Reduced</string>
     <string name="still_off">Off</string>
+    <string name="cloud_service">Service</string>
+    <string name="eleven_how">With your own ElevenLabs key and the ID of a voice from your account, she speaks with that voice in real time in every answer. It needs internet; if it fails or your credit runs out, she goes back to her phone voice. Your key stays on this phone.</string>
+    <string name="eleven_state_novoice">The ID of a voice from your ElevenLabs account is missing (button below).</string>
+    <string name="eleven_key_hint">Your ElevenLabs API key</string>
+    <string name="eleven_voice">ElevenLabs voice</string>
+    <string name="eleven_voice_how">Paste the ID of a voice from your ElevenLabs account (in your voice library, “ID”).</string>
+    <string name="cast_title">Cast to another screen</string>
+    <string name="cast_how">Connect a TV or monitor (HDMI, USB-C or wireless display) and her face fills that screen: it moves when she talks and shows what she says. Capri has to be on.</string>
+    <string name="cast_start">Cast her face</string>
+    <string name="cast_stop">Stop casting</string>
+    <string name="cast_none">I can’t find another screen. Connect one by HDMI, USB-C or wireless display and try again.</string>
+    <string name="cast_need_capri">Turn Capri on first (Start Capri).</string>
+    <string name="notice_read">Read aloud</string>
+    <string name="notice_read_how">Capri tells you who the notice is from; with “Full” she also reads the message (don’t use it with people around). At most one every 6 seconds, and never notices that hide their content.</string>
+    <string name="notice_read_whoopt">Who</string>
+    <string name="notice_read_fullopt">Full</string>
+    <string name="notice_read_app">You have a notice from %1$s.</string>
+    <string name="notice_read_who">%1$s: %2$s wrote to you.</string>
+    <string name="notice_read_full">%1$s: %2$s says: %3$s</string>
 </resources>

@@ -24,6 +24,12 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - Set how often she checks the screen and stream; free AI uses a minimum of 45 seconds.
 - Say "listen to this video" and Capri hears what is playing on your phone (YouTube, TikTok…) and tells you what it says. It needs Android 10 or newer, the microphone permission, screen capture and a Gemini key; some apps block recording their sound.
 - Say "Capri, sing" and she sings you a little song of hers to cheer you up.
+- **ElevenLabs:** in Settings › Her cloud voice you pick Fish Audio or ElevenLabs; paste your key and the ID of a voice from your account and she speaks with it in real time. The key stays on your phone.
+- **Cast to another screen:** connect a TV or monitor and her face fills the screen, moves while she talks and shows what she says (Settings › Cast to another screen).
+- **Read notifications aloud:** in Settings you can have Capri tell you who each notice is from, or read the message too. Off until you turn it on, with your app filters and Do not disturb.
+- **More solid continuous conversation:** it uses the phone’s “call” input with echo and noise cancellation, and ends by itself after 3 minutes of silence.
+- “Put it on vibrate” and “normal sound”: Capri changes the phone’s ringer by voice.
+- **Community store:** now with a search box by name or author.
 
 - **🛠️ Bugs fixed**
 - You can tap "Accept" on the screen capture permission again: Capri steps aside while it shows.

@@ -1336,6 +1336,11 @@ class MainActivity : Activity() {
             addView(choice(listOf(R.string.notice_all to false, R.string.notice_selected to true),
                 { NoticePolicy(this@MainActivity).selectedOnly }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).selectedOnly = it }, ui.block(6))
             addView(noticeAppsChoice(), ui.block(8))
+            // (1.13.0) she reads them out: only who it is from, or the message too (off unless you choose)
+            addView(ui.text(getString(R.string.notice_read), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.notice_read_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to "off", R.string.notice_read_whoopt to "who", R.string.notice_read_fullopt to "full"),
+                { NoticePolicy(this@MainActivity).read }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).read = it }, ui.block(6))
         }, ui.block(16))
 
         // peeking in your notification panel (1.9.0, PeekService.kt): only with Android's Accessibility,
@@ -1496,6 +1501,20 @@ class MainActivity : Activity() {
                 Ears.setConversation(this@MainActivity, on)
                 if (on && !Ears.conversation) Toast.makeText(this@MainActivity, R.string.talk_need, Toast.LENGTH_LONG).show()
             }, ui.block(6))
+            // (1.13.0, Emma: "proyectar Capri a otra pantalla") her face, big, on a TV or monitor
+            addView(ui.text(getString(R.string.cast_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.cast_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            lateinit var castBtn: android.widget.TextView
+            fun castLabel() = getString(if (CastScreen.active) R.string.cast_stop else R.string.cast_start).uppercase()
+            castBtn = ui.button(getString(R.string.cast_start), Ui.Kind.LINE) {
+                val svc = CapriService.current
+                when {
+                    svc == null -> Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
+                    !CastScreen.toggle(svc) -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+                }
+                castBtn.postDelayed({ castBtn.text = castLabel() }, 300)
+            }
+            addView(castBtn, ui.block(6))
 
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)
@@ -1790,47 +1809,58 @@ class MainActivity : Activity() {
     // (1.12.0) Fish Audio: her voice in the cloud (FishVoice.kt). Your key stays on this phone, sealed.
     private fun fishCard(): LinearLayout = ui.card(Hud.MANE).apply {
         addView(ui.label(getString(R.string.fish_title)))
-        addView(ui.text(getString(R.string.fish_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val how = ui.text("", 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+        addView(how, ui.block(4))
+        // (1.13.0, Emma: "lo de ElevenLabs") which cloud service: Fish Audio (her own voice) or ElevenLabs (a voice of your account)
+        addView(ui.text(getString(R.string.cloud_service), 14f, Hud.PAPER, ui.head), ui.block(8))
         val state = ui.text("", 12f, Hud.PAPER_2, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        lateinit var redraw: () -> Unit
+        addView(choiceText(listOf("Fish Audio" to "fish", "ElevenLabs" to FishVoice.ELEVEN),
+            { FishVoice.provider(this@MainActivity) }, { a, b -> a == b }) { FishVoice.setProvider(this@MainActivity, it); redraw() }, ui.block(4))
         addView(state, ui.block(8))
         val buttons = ui.col()
         addView(buttons, ui.block(4))
         fun draw() {
             val lang = Lang.current(this@MainActivity)
+            val eleven = FishVoice.provider(this@MainActivity) == FishVoice.ELEVEN
+            how.text = getString(if (eleven) R.string.eleven_how else R.string.fish_how)
             state.text = when {
                 !FishVoice.hasKey(this@MainActivity) -> getString(R.string.fish_state_none)
                 !FishVoice.on(this@MainActivity) -> getString(R.string.fish_state_off)
-                FishVoice.voiceFor(this@MainActivity, lang).isEmpty() -> getString(R.string.fish_state_novoice)
+                FishVoice.voiceFor(this@MainActivity, lang).isEmpty() -> getString(if (eleven) R.string.eleven_state_novoice else R.string.fish_state_novoice)
                 else -> getString(R.string.fish_state_on) + if (FishVoice.customVoice(this@MainActivity).isNotEmpty()) " · " + getString(R.string.fish_custom_on)
-                    else if (!FishVoice.hasCapri(lang)) " · " + getString(R.string.fish_other_lang) else ""
+                    else if (!eleven && !FishVoice.hasCapri(lang)) " · " + getString(R.string.fish_other_lang) else ""
             }
             buttons.removeAllViews()
             if (!FishVoice.hasKey(this@MainActivity)) {
                 buttons.addView(ui.button(getString(R.string.fish_key), Ui.Kind.GREEN) { fishKeyDialog { draw() } }, ui.block(4))
                 buttons.addView(ui.button(getString(R.string.fish_get_key) + " ↗", Ui.Kind.LINE) {
-                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://fish.audio/app/api-keys/"))) }
+                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(if (eleven) "https://elevenlabs.io/app/settings/api-keys" else "https://fish.audio/app/api-keys/"))) }
                 }, ui.block(8))
                 return
             }
             buttons.addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { FishVoice.on(this@MainActivity) }, { a, b -> a == b }) { FishVoice.setOn(this@MainActivity, it); draw() }, ui.block(4))
-            // (1.12.0, Emma: "que deje seleccionar con cuál modelo") the free one, or Pro with your credit
-            buttons.addView(ui.text(getString(R.string.fish_model), 14f, Hud.PAPER, ui.head), ui.block(10))
-            buttons.addView(choice(listOf(R.string.fish_model_free to FishVoice.FREE, R.string.fish_model_pro to "s2.1-pro"),
-                { FishVoice.model(this@MainActivity) }, { a, b -> a == b }) { FishVoice.setModel(this@MainActivity, it); draw() }, ui.block(4))
+            // (1.12.0, Emma: "que deje seleccionar con cuál modelo") the free one, or Pro with your credit (Fish only)
+            if (!eleven) {
+                buttons.addView(ui.text(getString(R.string.fish_model), 14f, Hud.PAPER, ui.head), ui.block(10))
+                buttons.addView(choice(listOf(R.string.fish_model_free to FishVoice.FREE, R.string.fish_model_pro to "s2.1-pro"),
+                    { FishVoice.model(this@MainActivity) }, { a, b -> a == b }) { FishVoice.setModel(this@MainActivity, it); draw() }, ui.block(4))
+            }
             buttons.addView(ui.button(getString(R.string.fish_test) + " ▶", Ui.Kind.GREEN) {
                 val ears = CapriService.current?.ears ?: return@button Toast.makeText(this@MainActivity, R.string.fish_test_off, Toast.LENGTH_LONG).show()
                 ears.say(getString(R.string.voice_phone_sample), Lang.current(this@MainActivity), org.json.JSONObject().put("id", "fish-test").put("kind", "test").put("engine", FishVoice.ID))
             }, ui.block(8))
-            buttons.addView(ui.button(getString(R.string.fish_voice) + " ›", Ui.Kind.LINE) { fishVoiceDialog { draw() } }, ui.block(8))
+            buttons.addView(ui.button(getString(if (eleven) R.string.eleven_voice else R.string.fish_voice) + " ›", Ui.Kind.LINE) { fishVoiceDialog { draw() } }, ui.block(8))
             buttons.addView(ui.button(getString(R.string.fish_forget), Ui.Kind.LINE) { FishVoice.forget(this@MainActivity); draw() }, ui.block(8))
         }
+        redraw = { draw() }
         draw()
     }
 
     private fun fishKeyDialog(done: () -> Unit) {
         val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
-        val key = ui.field(getString(R.string.fish_key_hint), secret = true)
+        val key = ui.field(getString(if (FishVoice.provider(this) == FishVoice.ELEVEN) R.string.eleven_key_hint else R.string.fish_key_hint), secret = true)
         box.addView(ui.withPaste(key), ui.block(4))
         android.app.AlertDialog.Builder(this).setTitle(R.string.fish_key).setView(box)
             .setPositiveButton(android.R.string.ok) { _, _ ->
@@ -1855,7 +1885,7 @@ class MainActivity : Activity() {
 
     private fun fishVoiceDialog(done: () -> Unit) {
         val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
-        box.addView(ui.text(getString(R.string.fish_voice_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        box.addView(ui.text(getString(if (FishVoice.provider(this) == FishVoice.ELEVEN) R.string.eleven_voice_how else R.string.fish_voice_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
         val id = ui.field(getString(R.string.fish_voice_hint)).apply { setText(FishVoice.customVoice(this@MainActivity)) }
         box.addView(ui.withPaste(id), ui.block(8))
         android.app.AlertDialog.Builder(this).setTitle(R.string.fish_voice).setView(box)
@@ -1865,8 +1895,9 @@ class MainActivity : Activity() {
                 FishVoice.setCustomVoice(this, if (Regex("^[A-Za-z0-9_-]{6,64}$").matches(v)) v else "")
                 done()
             }
-            .setNeutralButton(R.string.fish_voice_hers) { _, _ -> FishVoice.setCustomVoice(this, ""); done() }
-            .setNegativeButton(android.R.string.cancel, null).show()
+            .setNegativeButton(android.R.string.cancel, null).apply {
+                if (FishVoice.provider(this@MainActivity) != FishVoice.ELEVEN) setNeutralButton(R.string.fish_voice_hers) { _, _ -> FishVoice.setCustomVoice(this@MainActivity, ""); done() }
+            }.show()
     }
 
     // (1.12.0) the phone's voices for the app's language, to hear and pick (Ears.voice uses the one saved)

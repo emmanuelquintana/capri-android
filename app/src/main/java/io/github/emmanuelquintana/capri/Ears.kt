@@ -81,6 +81,7 @@ class Ears(private val service: CapriService) {
     private val passive = WakeWord(service, { conversation || System.currentTimeMillis() < awakeUntil }) { text -> passiveHeard(text) }
 
     private fun passiveHeard(text: String) {
+        if (conversation && text.isNotEmpty()) conversationAt = android.os.SystemClock.elapsedRealtime()
         // (it stopped working: the old way from now on)
         if (text.isEmpty()) { if (wanted && !speaking) next(300); return }
         if (!wanted) return
@@ -356,7 +357,24 @@ class Ears(private val service: CapriService) {
         tts = null
     }
 
+    // (1.13.0) a conversation that nobody takes part in for 3 minutes ends by itself (battery, privacy)
+    private var conversationAt = 0L
+    private val conversationIdle = object : Runnable {
+        override fun run() {
+            if (!conversation) return
+            if (!speaking && android.os.SystemClock.elapsedRealtime() - conversationAt > 180_000) {
+                Diag.add("I", "ears: conversation ended after 3 minutes of silence")
+                setConversation(service, false)
+                return
+            }
+            main.postDelayed(this, 20_000)
+        }
+    }
+
     private fun conversationChanged() = main.post {
+        conversationAt = android.os.SystemClock.elapsedRealtime()
+        main.removeCallbacks(conversationIdle)
+        if (conversation) main.postDelayed(conversationIdle, 20_000)
         passive.stop()
         if (wanted && !speaking) next(300)
     }
@@ -704,6 +722,7 @@ class Ears(private val service: CapriService) {
         val ev = JSONObject().put("id", id).put("state", state).apply(extra)
         if (BuildConfig.DEBUG && state != "VOICE_PROGRESS") android.util.Log.i("CapriVoiceEvent", ev.toString()) // (VoiceSelfTest reads these)
         service.overlay?.emit("voice:event", ev.toString())
+        if (CastScreen.active && state != "VOICE_PROGRESS") CastScreen.voice(state, spokenText) // (1.13.0) her face on a second screen
         // (1.11.8) the app's Chat tab shows how her voice for each answer goes (its percentage)
         runCatching { voiceListener?.invoke(ev) }
     }
@@ -907,6 +926,7 @@ class Ears(private val service: CapriService) {
             if (state == "VOICE_READY" && !speaking) {
                 speaking = true
                 voiceStartedAt = android.os.SystemClock.elapsedRealtime()
+                conversationAt = voiceStartedAt
                 if (!conversation || !passive.echoCancellation) passive.stop() // half duplex when the effect is unavailable
                 recognizer?.let { runCatching { it.cancel() } }
                 listening = false
