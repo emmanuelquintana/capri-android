@@ -7,6 +7,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **✨ Novità**
 - Scegli le app che Capri può annunciare e attiva Non disturbare quando vuoi silenzio.
 - Importa la musica scaricata e chiedi brani per titolo e artista; se un brano manca, Capri prova il servizio scelto.
+- Capri può scegliere un modello locale in base alla memoria e allo spazio disponibili.
 - **Negozio di skin della community:** nel suo Guardaroba un nuovo pulsante apre le skin fatte dalla community. Ognuna dice chi l’ha disegnata e se è fatta con l’IA o a mano, e puoi darle il tuo cuore. Ordinale per più votate o più recenti. Si vede solo un’anteprima leggera: la skin completa si scarica quando la aggiungi, e poi resta tra i suoi outfit da mettere quando vuoi.
 - Verifica più rigorosa di aggiornamenti e modelli vocali. Associa di nuovo gli hook di Termux una volta. Le statistiche sono facoltative e Ollama su un altro dispositivo usa HTTPS.
 - **Musica, riconoscimento e impostazioni.** Aggiungi file locali o collega Spotify Connect. Cerca su TIDAL e Deezer. Capri aspetta meglio le pause e puoi cercare nelle impostazioni.

@@ -7,6 +7,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **✨ Novidades**
 - Escolha os apps que Capri pode anunciar e ative Não perturbe quando quiser silêncio.
 - Importe suas músicas baixadas para pedir faixas por título e artista; se não estiverem na biblioteca, Capri tenta o serviço escolhido.
+- Capri pode escolher um modelo local conforme a memória e o espaço disponíveis.
 - **Loja de skins da comunidade:** no Guarda-roupa dela, um botão novo abre skins feitas pela comunidade. Cada uma mostra quem desenhou e se foi feita com IA ou à mão, e você pode dar seu coração. Ordene por mais votadas ou mais recentes. Só aparece uma prévia leve: a skin completa é baixada quando você a adiciona, e aí fica nas roupas dela para vestir quando quiser.
 - Verificação reforçada de atualizações e modelos de voz. Pareie os hooks do Termux novamente uma vez. As estatísticas são opcionais e o Ollama em outro dispositivo usa HTTPS.
 - **Música, escuta e ajustes.** Adicione arquivos locais ou conecte o Spotify Connect. Busque no TIDAL e no Deezer. A Capri espera melhor as pausas e você pode buscar ajustes.

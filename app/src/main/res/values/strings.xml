@@ -897,4 +897,8 @@
     <string name="notice_all">All apps</string>
     <string name="notice_selected">Selected apps</string>
     <string name="notice_choose_apps">Choose apps…</string>
+    <string name="voice_auto_space">Choose a model automatically</string>
+    <string name="voice_auto_space_how">Capri chooses a model up to 4 GB based on memory and free storage, keeping a reserve. You can still choose one manually.</string>
+    <string name="voice_auto_space_none">No model fits the available memory and storage.</string>
+    <string name="voice_auto_space_confirm">Recommended model: %1$s (%2$s). Missing profiles will also be downloaded.</string>
 </resources>

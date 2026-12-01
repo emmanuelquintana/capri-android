@@ -903,4 +903,8 @@
     <string name="notice_all">Все приложения</string>
     <string name="notice_selected">Выбранные приложения</string>
     <string name="notice_choose_apps">Выбрать приложения…</string>
+    <string name="voice_auto_space">Выбрать модель автоматически</string>
+    <string name="voice_auto_space_how">Capri выберет модель до 4 ГБ по доступной памяти и месту, оставив запас. Ручной выбор тоже доступен.</string>
+    <string name="voice_auto_space_none">Для доступной памяти и места подходящей модели нет.</string>
+    <string name="voice_auto_space_confirm">Рекомендуемая модель: %1$s (%2$s). Недостающие профили тоже загрузятся.</string>
 </resources>

@@ -881,4 +881,8 @@
     <string name="notice_all">Mọi ứng dụng</string>
     <string name="notice_selected">Ứng dụng đã chọn</string>
     <string name="notice_choose_apps">Chọn ứng dụng…</string>
+    <string name="voice_auto_space">Tự chọn mô hình</string>
+    <string name="voice_auto_space_how">Capri chọn mô hình tối đa 4 GB theo RAM và dung lượng trống, giữ lại một phần dự phòng. Bạn vẫn có thể chọn thủ công.</string>
+    <string name="voice_auto_space_none">Không có mô hình phù hợp với RAM và dung lượng còn trống.</string>
+    <string name="voice_auto_space_confirm">Mô hình đề xuất: %1$s (%2$s). Hồ sơ còn thiếu cũng sẽ được tải.</string>
 </resources>

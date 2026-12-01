@@ -192,6 +192,13 @@ object CapriNeural {
         return picked
     }
 
+    /** A verified existing model first; otherwise the best precision fitting RAM and free space. */
+    fun recommended(context: Context): Variant? {
+        val free = root(context).apply { mkdirs() }.usableSpace
+        val options = VARIANTS.map { VoiceSpace.Option(it.id, it.bytes, fits(context, it), installed(context, it)) }
+        return VoiceSpace.choose(options, free)?.let { picked -> VARIANTS.firstOrNull { it.id == picked.id } }
+    }
+
     // ---- (1.12.0) how fast each precision really is on this phone: seconds of work per second of voice ----
     private fun speedPrefs(context: Context) = context.applicationContext.getSharedPreferences("voice-speed", Context.MODE_PRIVATE)
     fun rtf(context: Context, v: Variant): Float = speedPrefs(context).getFloat(v.id, 0f)

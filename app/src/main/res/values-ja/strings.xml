@@ -881,4 +881,8 @@
     <string name="notice_all">すべてのアプリ</string>
     <string name="notice_selected">選んだアプリ</string>
     <string name="notice_choose_apps">アプリを選ぶ…</string>
+    <string name="voice_auto_space">モデルを自動選択</string>
+    <string name="voice_auto_space_how">空き容量とメモリに合わせて4 GB以下のモデルを選び、予備容量を確保します。手動選択もできます。</string>
+    <string name="voice_auto_space_none">空き容量とメモリに合うモデルがありません。</string>
+    <string name="voice_auto_space_confirm">おすすめのモデル：%1$s（%2$s）。不足しているプロファイルもダウンロードします。</string>
 </resources>

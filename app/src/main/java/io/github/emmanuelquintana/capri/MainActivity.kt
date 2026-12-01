@@ -1548,6 +1548,30 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.cv_engines), 14f, Hud.PAPER, ui.head).also { voiceSpots["engines"] = it }, ui.block(16))
             addView(ui.text(getString(R.string.cv_engines_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(ui.text("", 13f, Hud.YELLOW, ui.mono).apply { visibility = View.GONE; dlViews += this }, ui.block(6))
+            addView(ui.text(getString(R.string.voice_auto_space_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            addView(ui.button(getString(R.string.voice_auto_space), Ui.Kind.LINE) {
+                val selected = if (CapriNeural.unsupported() == null) CapriNeural.recommended(this@MainActivity) else null
+                if (selected == null) Toast.makeText(this@MainActivity, getString(R.string.voice_auto_space_none), Toast.LENGTH_LONG).show()
+                else {
+                    val label = getString(when (selected.id) { "q4" -> R.string.cv_var_q4; "q8" -> R.string.cv_var_q8; else -> R.string.cv_var_bf16 })
+                    android.app.AlertDialog.Builder(this@MainActivity)
+                        .setMessage(getString(R.string.voice_auto_space_confirm, label, android.text.format.Formatter.formatFileSize(this@MainActivity, selected.bytes)))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .setPositiveButton(android.R.string.ok) { _, _ ->
+                            fun select() { CapriSettings.set(this@MainActivity, "voiceNeuralModel", selected.id); CapriNeural.release("variant"); choices.forEach { it() } }
+                            voiceJob(getString(R.string.dl_engine, label)) { done ->
+                                fun finishModel(err: String?) {
+                                    if (err != null) done(err)
+                                    else if (!CapriNeural.profileInstalled(this@MainActivity, "es-MX") || !CapriNeural.profileInstalled(this@MainActivity, "en-US"))
+                                        CapriNeural.downloadProfiles(this@MainActivity) { profileErr -> if (profileErr == null) select(); done(profileErr) }
+                                    else { select(); done(null) }
+                                }
+                                if (CapriNeural.installed(this@MainActivity, selected)) finishModel(null)
+                                else CapriNeural.download(this@MainActivity, selected, ::finishModel)
+                            }
+                        }.show()
+                }
+            }, ui.block(8))
             for (v in CapriNeural.VARIANTS) {
                 val line = ui.text("", 14f, Hud.PAPER, ui.head)
                 val note = ui.text("", 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }

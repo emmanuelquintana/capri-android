@@ -8,6 +8,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **✨ Novedades**
 - Elige de qué apps te avisa Capri y activa No molestar cuando quieras silencio.
 - Importa tu música descargada para pedir canciones por título y artista; si no está en tu biblioteca, Capri intenta el servicio elegido.
+- Capri puede elegir un modelo local según la memoria y el espacio disponibles.
 - **Tienda comunitaria de skins:** en su Vestuario, un botón nuevo abre skins hechas por la comunidad. Cada una dice quién la diseñó y si se hizo con IA o se dibujó a mano, y puedes darle tu corazón. Ordénalas por más votadas o más recientes. Solo se ve una vista previa ligera: la skin completa se descarga cuando la añades, y entonces queda en sus conjuntos para ponérsela cuando quieras.
 - Mayor seguridad al actualizar y al descargar modelos de voz. Vuelve a emparejar tus hooks de Termux una vez. Las estadísticas requieren tu permiso y Ollama en otro equipo usa HTTPS.
 - **Música, oídos y ajustes.** Añade audio local o conecta Spotify Connect. Busca canciones en TIDAL y Deezer. Capri espera mejor tus pausas y ahora puedes buscar opciones en Ajustes.
