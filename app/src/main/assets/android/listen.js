@@ -372,7 +372,6 @@ const SHOT_VOICE = /captura(?: de pantalla)?|pantallazo|screenshot|capture d['�
 const RADIO_ASK = /(?:wi-?fi|wifi|bluetooth|datos(?: m[oó]viles)?|mobile data|donn[ée]es mobiles|dados m[oó]veis|modo avi[oó]n|airplane mode|mode avion|modo avi[aã]o|ubicaci[oó]n|location|localisation|localiza[çc][ãa]o|gps|nfc|вай-?фай|блютуз|мобильн\p{L}* данн\p{L}*|режим полёта|геолокаци\p{L}*)/iu;
 const RADIO_PAGE = [['bluetooth', /bluetooth|блютуз/i], ['data', /datos|data|donn[ée]es|dados|данн/i], ['airplane', /avi[oó]n|airplane|avion|avi[aã]o|полёт/i], ['location', /ubicaci|location|localis|localiza|gps|геолок/i], ['nfc', /nfc/i], ['wifi', /./]];
 const RADIO_VERB = /prende|enciende|activa|apaga|desactiva|quita|pon|turn|switch|enable|disable|allume|[ée]teins|active|d[ée]sactive|liga|desliga|ativa|desativa|включи|выключи|ajustes|settings|r[ée]glages|configura|настройк/iu;
-const CALL_ASK = /^(?:llama(?:le)? a|marca(?:le)? a|call|phone|appelle|liga(?: para| pra)?|позвони)\s*(.*)$/iu;
 const WARDROBE_ASK = /(?:vest[ií]te|v[ií]stete|c[aá]mbiate de ropa|(?:abre|muestra|ens[eé][ñn]a(?:me)?) (?:tu|el) (?:vestuario|ropa|armario|closet)|tu vestuario|change (?:your )?clothes|get dressed|(?:open|show)(?: me)? your (?:wardrobe|closet|clothes)|your wardrobe|habille[- ]toi|change de v[eê]tements|(?:ouvre|montre)(?:[- ]moi)? ta garde[- ]robe|ta garde[- ]robe|troca de roupa|se veste|(?:abre|mostra)(?: o)? (?:teu|seu) guarda[- ]roupa|guarda[- ]roupa|переоденься|оденься|(?:открой|покажи) (?:свой )?гардероб|гардероб)/iu;
 const HELP_ASK = /^(?:qu[ée] (?:puedes|sabes) hacer|ayuda|comandos|what can you do|help|commands|qu['’]est-ce que tu sais faire|aide|commandes|o que voc[êe] (?:pode|sabe) fazer|ajuda|comandos|что ты умеешь|помощь|команды|bạn làm được gì|trợ giúp|lệnh|何ができる|ヘルプ|コマンド|was kannst du|hilfe|befehle|cosa sai fare|aiuto|comandi)(?![\p{L}])/iu;
 
@@ -573,14 +572,9 @@ async function handle(text, { toggleVisible, visible }) {
     const ok = await call('pc:do', { action: 'settings', page }).catch(() => false);
     return answer(ok ? (ON.test(text) || OFF.test(text) ? t.radio : t.settings) : t.cant, 'smug');
   }
-  const calling = words <= 6 && CALL_ASK.exec(text);
-  if (calling) {
-    const who = calling[1].replace(/[.!?]+$/, '').trim();
-    // (1.14.0) "llama al 555 123 4567": the dialer with that number written (you press call); a name alone, the dialer
-    const digits = who.replace(/[^\d+]/g, '');
-    send('open:url', { url: digits.length >= 3 ? `tel:${digits}` : 'tel:' });
-    return answer(fill(t.call, { who: who ? ` (${who})` : '' }), 'smug');
-  }
+  // (1.13.0) "llama a mamá" / "llama al 555…": the phone with the number written, from your contacts or said (phone.js)
+  const dialing = dev.phone?.asked(text);
+  if (dialing) { const done = await dev.phone.run(dialing); return answer(done.line, done.face); }
   // gamer mode: she says so herself (host.js gamerMode), and her ears rest until it's off
   if (GAMER_ASK.test(text)) return window.host.setConfig({ gamer: true });
   // streaming mode: her co-hosting your live (stream.js), on or off

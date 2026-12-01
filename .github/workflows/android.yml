@@ -34,6 +34,9 @@ jobs:
       # her house, said out loud: what home-core.js understands in her 9 languages (120+ sentences) and which device it picks
       - name: Check her house commands
         run: node --test tools/tests/home-core.test.mjs
+      # "llama a mamá": what phone-core.js reads as a call in her 9 languages, and what it leaves alone
+      - name: Check her phone calls
+        run: node --test tools/tests/phone-core.test.mjs
       # older Android WebViews drop oklch() colors (her panels lose their background): plain sRGB only
       - name: Check her colors work on older phones
         run: |

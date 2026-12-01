@@ -16,6 +16,8 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- your calendar (1.9.0): optional, read only, asked only if you turn it on in «Tú» (Agenda.kt) -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- (1.13.0) optional, only if you turn it on in Ajustes: "llama a mamá" finds her number (Contacts.kt); read only -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <!-- "Capri, mira mi pantalla": Android's screen capture, asked each time (Eyes.kt) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />

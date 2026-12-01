@@ -151,6 +151,7 @@
         <item>“Capri, apri youtube.com”</item>
         <item>#Il tuo telefono</item>
         <item>“Capri, accendi la torcia” · “spegni la torcia”</item>
+        <item>“Capri, chiama mamma” · “chiama il 06 1234 5678” (apre il telefono; tu tocchi chiama)</item>
         <item>“Capri, quanta batteria ho?”</item>
         <item>“Capri, quanto spazio libero resta?”</item>
         <item>“Capri, apri le impostazioni del Wi-Fi” (o bluetooth, suono, schermo…)</item>
@@ -355,6 +356,9 @@
     <string name="you_calendar">Il tuo calendario</string>
     <string name="you_calendar_how">Se vuoi, leggo il tuo calendario per ricordarti cosa arriva: la sera prima e un’ora prima. Lo leggo soltanto, non cambio mai niente, e niente esce dal telefono.</string>
     <string name="you_calendar_denied">Senza il permesso del calendario non posso vederlo. Puoi darlo nelle impostazioni di Android.</string>
+    <string name="you_contacts">I tuoi contatti</string>
+    <string name="you_contacts_how">Se vuoi, cerco il numero nei tuoi contatti quando dici «Capri, chiama mamma» e apro il telefono con il numero scritto: tu tocchi chiama, io non chiamo mai da sola. Leggo soltanto; niente esce dal telefono e i tuoi contatti non vanno mai alla mia IA.</string>
+    <string name="you_contacts_denied">Senza il permesso dei contatti non posso cercare numeri. Puoi darlo nelle impostazioni di Android.</string>
     <string name="agenda_channel">Lezioni e appuntamenti</string>
     <string name="agenda_channel_how">Capri ti ricorda le lezioni e cosa arriva nel calendario.</string>
     <string name="agenda_class_default">La tua lezione</string>

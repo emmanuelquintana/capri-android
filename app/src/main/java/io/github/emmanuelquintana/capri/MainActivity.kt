@@ -495,6 +495,11 @@ class MainActivity : Activity() {
             Agenda.setCalendar(this, Agenda.calendarAllowed(this))
             if (!Agenda.calendarAllowed(this)) Toast.makeText(this, R.string.you_calendar_denied, Toast.LENGTH_LONG).show()
         }
+        // your contacts just allowed from «Tú»: "llama a mamá" finds her number
+        if (requestCode == Permissions.CONTACTS) {
+            Contacts.setOn(this, Contacts.allowed(this))
+            if (!Contacts.allowed(this)) Toast.makeText(this, R.string.you_contacts_denied, Toast.LENGTH_LONG).show()
+        }
         CapriService.current?.voiceChanged()
         refresh()
     }
@@ -1202,6 +1207,14 @@ class MainActivity : Activity() {
         addView(choice(listOf(R.string.off to false, R.string.on to true), { Agenda.calendarOn(this@MainActivity) }, { a, b -> a == b }) { on ->
             if (on && !Agenda.calendarAllowed(this@MainActivity)) requestPermissions(arrayOf(android.Manifest.permission.READ_CALENDAR), Permissions.CALENDAR)
             else Agenda.setCalendar(this@MainActivity, on)
+        }, ui.block(6))
+
+        // your contacts: off until you turn it on (then Android asks); only so "llama a mamá" can find her number
+        addView(ui.text(getString(R.string.you_contacts), 14f, Hud.PAPER, ui.head), ui.block(18))
+        addView(ui.text(getString(R.string.you_contacts_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        addView(choice(listOf(R.string.off to false, R.string.on to true), { Contacts.on(this@MainActivity) }, { a, b -> a == b }) { on ->
+            if (on && !Contacts.allowed(this@MainActivity)) requestPermissions(arrayOf(android.Manifest.permission.READ_CONTACTS), Permissions.CONTACTS)
+            else Contacts.setOn(this@MainActivity, on)
         }, ui.block(6))
     }
 

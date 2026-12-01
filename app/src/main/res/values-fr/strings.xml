@@ -151,6 +151,7 @@
         <item>« Capri, ouvre youtube.com »</item>
         <item>#Ton téléphone</item>
         <item>« Capri, allume la lampe » · « éteins la lampe »</item>
+        <item>« Capri, appelle maman » · « appelle le 01 23 45 67 89 » (j’ouvre le téléphone ; tu touches appeler)</item>
         <item>« Capri, combien de batterie il me reste ? »</item>
         <item>« Capri, combien d’espace libre il reste ? »</item>
         <item>« Capri, ouvre les réglages wifi » (ou bluetooth, son, affichage…)</item>
@@ -358,6 +359,9 @@
     <string name="you_calendar">Ton agenda</string>
     <string name="you_calendar_how">Si tu veux, je lis ton agenda pour te rappeler ce qui approche : la veille au soir et une heure avant. Je le lis seulement, je ne change jamais rien, et rien ne sort de ton téléphone.</string>
     <string name="you_calendar_denied">Sans l’autorisation de l’agenda, je ne peux pas le voir. Tu peux la donner dans les réglages d’Android.</string>
+    <string name="you_contacts">Tes contacts</string>
+    <string name="you_contacts_how">Si tu veux, je cherche le numéro dans tes contacts quand tu dis « Capri, appelle maman » et j’ouvre le téléphone avec le numéro écrit : tu touches appeler, je n’appelle jamais seule. Je ne fais que lire ; rien ne quitte ton téléphone et tes contacts ne vont jamais à mon IA.</string>
+    <string name="you_contacts_denied">Sans l’autorisation des contacts, je ne peux pas chercher de numéros. Tu peux la donner dans les réglages d’Android.</string>
     <string name="agenda_channel">Cours et dates</string>
     <string name="agenda_channel_how">Capri te rappelle tes cours et ce qui approche dans ton agenda.</string>
     <string name="agenda_class_default">Ton cours</string>

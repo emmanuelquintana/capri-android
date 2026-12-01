@@ -151,6 +151,7 @@
         <item>「カプリ、youtube.comを開いて」</item>
         <item>#スマホ</item>
         <item>「カプリ、ライトをつけて」·「ライトを消して」</item>
+        <item>「カプリ、ママに電話して」·「0120-123-456に電話して」（電話アプリを開くよ。発信はあなたがタップ）</item>
         <item>「カプリ、バッテリーどれくらい？」</item>
         <item>「カプリ、空き容量はどれくらい？」</item>
         <item>「カプリ、Wi-Fiの設定を開いて」（Bluetooth、サウンド、画面なども）</item>
@@ -354,6 +355,9 @@
     <string name="you_calendar">あなたのカレンダー</string>
     <string name="you_calendar_how">よければカレンダーを読んで、予定を前日の夜と1時間前に知らせるよ。読むだけで何も変えないし、何もスマホの外に出ません。</string>
     <string name="you_calendar_denied">カレンダーの権限がないと見られません。Androidの設定で許可できます。</string>
+    <string name="you_contacts">連絡先</string>
+    <string name="you_contacts_how">「カプリ、ママに電話して」と言ったとき、連絡先から番号を探して、番号を入力した状態で電話アプリを開くよ。かけるのはあなた、私が勝手にかけることはないよ。読むだけで、何もスマホの外には出ないし、連絡先がAIに送られることもないよ。</string>
+    <string name="you_contacts_denied">連絡先の権限がないと番号を探せないよ。Androidの設定で許可できるよ。</string>
     <string name="agenda_channel">授業と予定</string>
     <string name="agenda_channel_how">カプリが授業とカレンダーの予定を知らせます。</string>
     <string name="agenda_class_default">授業</string>

@@ -498,6 +498,9 @@ export class Chat {
     // (after a reminder: "recuérdame apagar la luz" is that) (1.14.0) her house, said plainly: the lights, the fan, the AC, the TV, the blinds (home.js)
     const house = window.dev?.home?.asked?.(text);
     if (house) return house;
+    // (1.13.0) "llama a mamá", "hazme una llamada a Juan": the phone opens with the number (phone.js)
+    const dialing = window.dev?.phone?.asked?.(text);
+    if (dialing) return dialing;
     const name = NAME_ASK.exec(text)?.[1];
     if (name) return { kind: 'name', name };
     const memo = MEMO_ASK.exec(text)?.[1]?.trim();
@@ -702,6 +705,7 @@ export class Chat {
   async doNow(asked) {
     if (asked.kind === 'pc') return this.pcNow(asked);
     if (asked.kind === 'home') return window.dev.home.run(asked);
+    if (asked.kind === 'call') return window.dev.phone.run(asked);
     const { t } = this;
     const custom = this.brain.custom;
     if (asked.kind === 'remind') {

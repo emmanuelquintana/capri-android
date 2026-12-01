@@ -151,6 +151,7 @@
         <item>“Capri, mở youtube.com”</item>
         <item>#Điện thoại của bạn</item>
         <item>“Capri, bật đèn pin” · “tắt đèn pin”</item>
+        <item>“Capri, gọi cho mẹ” · “gọi 0912 345 678” (mở điện thoại; bạn bấm gọi)</item>
         <item>“Capri, mình còn bao nhiêu pin?”</item>
         <item>“Capri, còn bao nhiêu dung lượng trống?”</item>
         <item>“Capri, mở cài đặt wifi” (hoặc bluetooth, âm thanh, màn hình…)</item>
@@ -354,6 +355,9 @@
     <string name="you_calendar">Lịch của bạn</string>
     <string name="you_calendar_how">Nếu bạn muốn, mình đọc lịch để nhắc bạn những gì sắp tới: tối hôm trước và một tiếng trước. Mình chỉ đọc, không bao giờ thay đổi gì, và không có gì rời khỏi điện thoại.</string>
     <string name="you_calendar_denied">Không có quyền lịch thì mình không xem được. Bạn có thể cấp trong cài đặt Android.</string>
+    <string name="you_contacts">Danh bạ của bạn</string>
+    <string name="you_contacts_how">Nếu bạn muốn, mình tìm số trong danh bạ khi bạn nói “Capri, gọi cho mẹ” và mở ứng dụng điện thoại với số đã điền sẵn: bạn bấm gọi, mình không bao giờ tự gọi. Mình chỉ đọc; không có gì rời khỏi điện thoại và danh bạ không bao giờ gửi cho AI của mình.</string>
+    <string name="you_contacts_denied">Không có quyền danh bạ mình không tìm được số. Bạn có thể cấp trong cài đặt Android.</string>
     <string name="agenda_channel">Lớp học và ngày hẹn</string>
     <string name="agenda_channel_how">Capri nhắc bạn các lớp học và những gì sắp tới trong lịch.</string>
     <string name="agenda_class_default">Lớp của bạn</string>

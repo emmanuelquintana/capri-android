@@ -153,6 +153,7 @@
         <item>“Capri, open youtube.com”</item>
         <item>#Your phone</item>
         <item>“Capri, turn on the flashlight” · “turn off the flashlight”</item>
+        <item>“Capri, call Mom” · “call 555 123 4567” (opens the phone; you tap call)</item>
         <item>“Capri, how much battery do I have?”</item>
         <item>“Capri, how much free space is left?”</item>
         <item>“Capri, open wifi settings” (or bluetooth, sound, display…)</item>
@@ -359,6 +360,9 @@
     <string name="you_calendar">Your calendar</string>
     <string name="you_calendar_how">If you want, I read your calendar to remind you of what’s coming: the evening before and an hour before. I only read it, I never change anything, and nothing leaves your phone.</string>
     <string name="you_calendar_denied">Without the calendar permission I can’t see it. You can grant it in Android’s settings.</string>
+    <string name="you_contacts">Your contacts</string>
+    <string name="you_contacts_how">If you want, I find a number in your contacts when you say “Capri, call Mom”, and open the phone with it written: you press call, I never call by myself. I only read; nothing leaves your phone and your contacts never go to my AI.</string>
+    <string name="you_contacts_denied">Without the contacts permission I can’t look up numbers. You can give it in Android’s settings.</string>
     <string name="agenda_channel">Classes and dates</string>
     <string name="agenda_channel_how">Capri reminds you of your classes and what’s coming in your calendar.</string>
     <string name="agenda_class_default">Your class</string>

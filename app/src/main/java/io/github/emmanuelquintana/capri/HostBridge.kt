@@ -151,6 +151,8 @@ class HostBridge(private val service: CapriService) {
         "sounds:list" -> actions.sounds()
         "sounds:open" -> actions.toast(store.soundsDir.absolutePath)
         "open:url" -> actions.openUrl(obj(args).optString("url"))
+        // (1.13.0) "llama a mamá": the number from your contacts, if you turned them on (Contacts.kt)
+        "contacts:find" -> obj(args).optJSONArray("names").let { a -> Contacts.find(service, (0 until (a?.length() ?: 0)).map { a!!.optString(it) }) }
         "music:explicit-spotify" -> obj(args).optString("query").let { query ->
             if (Spotify.connected(service)) {
                 val id = Spotify.search(service, query).optJSONObject(0)?.optString("id")

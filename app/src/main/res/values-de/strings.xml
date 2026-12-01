@@ -151,6 +151,7 @@
         <item>„Capri, öffne youtube.com“</item>
         <item>#Dein Handy</item>
         <item>„Capri, Taschenlampe an“ · „Taschenlampe aus“</item>
+        <item>„Capri, ruf Mama an“ · „ruf 030 123456 an“ (öffnet das Telefon; du tippst auf Anrufen)</item>
         <item>„Capri, wie viel Akku hab ich?“</item>
         <item>„Capri, wie viel Speicher ist noch frei?“</item>
         <item>„Capri, öffne die WLAN-Einstellungen“ (oder Bluetooth, Ton, Display…)</item>
@@ -355,6 +356,9 @@
     <string name="you_calendar">Dein Kalender</string>
     <string name="you_calendar_how">Wenn du willst, lese ich deinen Kalender, um dich an Kommendes zu erinnern: am Abend vorher und eine Stunde vorher. Ich lese nur, ändere nie etwas, und nichts verlässt dein Handy.</string>
     <string name="you_calendar_denied">Ohne Kalender-Berechtigung kann ich ihn nicht sehen. Du kannst sie in den Android-Einstellungen erteilen.</string>
+    <string name="you_contacts">Deine Kontakte</string>
+    <string name="you_contacts_how">Wenn du willst, suche ich die Nummer in deinen Kontakten, wenn du „Capri, ruf Mama an“ sagst, und öffne das Telefon mit der Nummer: Du tippst auf Anrufen, ich rufe nie von allein an. Ich lese nur; nichts verlässt dein Handy und deine Kontakte gehen nie an meine KI.</string>
+    <string name="you_contacts_denied">Ohne die Kontakte-Berechtigung kann ich keine Nummern suchen. Du kannst sie in den Android-Einstellungen geben.</string>
     <string name="agenda_channel">Unterricht und Termine</string>
     <string name="agenda_channel_how">Capri erinnert dich an deinen Unterricht und an Kommendes in deinem Kalender.</string>
     <string name="agenda_class_default">Dein Unterricht</string>
