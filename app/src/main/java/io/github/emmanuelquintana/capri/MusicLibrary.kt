@@ -114,8 +114,12 @@ object MusicLibrary {
         if (term.isEmpty()) return false
         if (play) {
             val list = tracks(c)
-            val exact = list.filter { key(it.title) == term }
-            val found = exact.ifEmpty { list.filter { matches(it.title, query) } }
+            val candidates = list.filter { matches(it.title, query) }.filter { track ->
+                // A removed file or revoked permission must not block the external fallback.
+                runCatching { c.contentResolver.openFileDescriptor(Uri.parse(track.uri), "r")?.use { true } ?: false }.getOrDefault(false)
+            }
+            val exact = candidates.filter { key(it.title) == term }
+            val found = exact.ifEmpty { candidates }
             if (found.size == 1) {
                 if (source(c) == "spotify" && Spotify.connected(c)) runCatching { Spotify.control(c, "pause") }
                 if (MusicService.send(c, "play", found.single().id)) {
