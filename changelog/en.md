@@ -15,6 +15,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - Stronger verification for updates and voice models. Pair your Termux hooks again once. Statistics are opt-in and Ollama on another device uses HTTPS.
 - **Music, ears and settings.** Add local audio or link Spotify Connect. Search TIDAL and Deezer. Capri waits longer through pauses, and you can search Settings.
 - **Spotify now connects for real:** the redirect address is now `capri://spotify-callback` (Spotify rejected the old one as "not secure") and it returns to Capri by itself. The connection guide was redesigned and the tab bar no longer covers it.
+- **Revamped player:** the Music tab is now just the player (with Capri's face), loads your Spotify playlists and liked songs, and controls respond instantly. Keys, connection and the guide live in Settings › Player.
 - **Music is now a tab** of the app, like Chat or Games, in Capri's own style: plates with a cut corner, yellow buttons, what's playing in a cyan frame and the current song lit in green. Creating or deleting a playlist no longer opens a system box.
 - **How she treats you:** in You › How she treats you, pick your pronouns (she, he, they, name only, or don't assume) and her personality: tender, sarcastic, shy or energetic. She also knows a little Cyberpunk: Edgerunners, but only brings it up if you do.
 - **Claude (Anthropic)** is now an AI you can connect with your key.

@@ -16,6 +16,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - Mayor seguridad al actualizar y al descargar modelos de voz. Vuelve a emparejar tus hooks de Termux una vez. Las estadísticas requieren tu permiso y Ollama en otro equipo usa HTTPS.
 - **Música, oídos y ajustes.** Añade audio local o conecta Spotify Connect. Busca canciones en TIDAL y Deezer. Capri espera mejor tus pausas y ahora puedes buscar opciones en Ajustes.
 - **Spotify se conecta de verdad:** la dirección de retorno ahora es `capri://spotify-callback` (la de antes la rechazaba Spotify como «no segura») y vuelve sola a Capri. La guía de conexión se rediseñó y ya no la tapa la barra de pestañas.
+- **Reproductor renovado:** la pestaña Música es solo el reproductor (con la cara de Capri), carga tus listas y tus «Me gusta» de Spotify, y los controles responden al instante. Todo lo de claves, conexión y guía está en Ajustes › Reproductor.
 - **La música ahora es una pestaña** de la app, como Chat o Juegos, y con la estética de Capri: placas con la esquina cortada, botones amarillos, lo que suena en un marco cian y la canción actual resaltada en verde. Crear o borrar una lista ya no abre un cuadro del sistema.
 - **Cómo te trata:** en Tú › Cómo te trata eliges tus pronombres (ella, él, elle, solo tu nombre o que no suponga) y su personalidad: cariñosa, sarcástica, tímida o enérgica. También sabe un poco de Cyberpunk: Edgerunners, pero solo lo saca si tú lo mencionas.
 - **Claude (Anthropic)** ya es una IA que puedes conectar con tu clave.
