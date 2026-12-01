@@ -21,6 +21,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Schau auf meinen Bildschirm** unter dem Textfeld des Chats, und die Wartezeit vor dem Bild geht bis 10 s. Was sie zu deinem Bildschirm sagt, bleibt im Chat, damit du antworten kannst.
 - **Deine Apps:** Wähle die Musik- und die Video-App statt der Standard-Apps. „Stell einen Wecker auf 7“ legt die Erinnerung an. Wenn du Tage nicht mit ihr sprichst, ist sie bei deiner Rückkehr ein bisschen eifersüchtig (abschaltbar unter Du › Wie sie dich behandelt).
 - Lege die Abstände für Bildschirm und Stream fest; die kostenlose KI nutzt mindestens 45 Sekunden.
+- Sag „hör dir das Video an“ und Capri hört, was auf deinem Handy läuft (YouTube, TikTok …), und erzählt, was gesagt wird. Nötig sind Android 10 oder neuer, Mikrofonerlaubnis, Bildschirmaufnahme und ein Gemini-Schlüssel; manche Apps verbieten die Aufnahme ihres Tons.
 
 - **🛠️ Behobene Fehler**
 - „Zulassen“ bei der Bildschirmaufnahme-Berechtigung lässt sich wieder antippen: Capri weicht aus, solange sie erscheint.

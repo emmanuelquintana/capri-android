@@ -21,6 +21,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Look at my screen** under the chat's text field, and the wait before the picture goes up to 10 s. What she says about your screen stays in the chat so you can answer her.
 - **Your apps:** pick the music app and the video app instead of the defaults. "Set an alarm for 7" makes the reminder. If you go days without talking to her, she's a little jealous when you're back (off in You › How she treats you).
 - Set how often she checks the screen and stream; free AI uses a minimum of 45 seconds.
+- Say "listen to this video" and Capri hears what is playing on your phone (YouTube, TikTok…) and tells you what it says. It needs Android 10 or newer, the microphone permission, screen capture and a Gemini key; some apps block recording their sound.
 
 - **🛠️ Bugs fixed**
 - You can tap "Accept" on the screen capture permission again: Capri steps aside while it shows.

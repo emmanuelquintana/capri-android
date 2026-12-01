@@ -21,6 +21,8 @@ const REPLIED = {
   it: { ok: 'Fatto, ho risposto a {who}.', no: 'Non trovo quella chat nelle notifiche. Il messaggio deve essere ancora lì.' },
 };
 // (1.12.0) a song playing near you
+// (1.13.0, community: "que escuche el audio de los videos") "escucha este video": she hears what's playing on the phone
+const VIDEO_ASK = /(?:escucha|oye|qu[ée] (?:dice|dicen)(?: en)?) (?:este|ese|el) v[ií]deo|listen to (?:this|that|the) video|what(?:'s| is| are) (?:they|he|she) saying in (?:this|that|the) video|[ée]coute (?:cette|la) vid[ée]o|(?:escuta|ouve) (?:esse|este|o) v[ií]deo|послушай (?:это )?видео|nghe (?:video|clip) (?:này|đó)|この動画(?:を)?(?:聞いて|聴いて)|h[öo]r (?:dir )?(?:das|dieses) video an|ascolta (?:questo|il) video/iu;
 const SONG_ASK = /qu[ée] canci[oó]n (?:es|suena)|c[oó]mo se llama (?:esta|la) canci[oó]n|what song is (?:this|that|playing)|name (?:this|that) song|quelle (?:est cette )?chanson|que m[uú]sica [ée] essa|qual [ée] essa m[uú]sica|что (?:это )?за песня|bài (?:hát )?gì đây|この曲(?:は)?何|was ist das für ein (?:lied|song)|welches lied|che canzone [èe]/iu;
 import { on, send, call } from './native.js';
 import { clean, mood } from '../capri/src/renderer/js/chat.js';
@@ -506,6 +508,7 @@ async function handle(text, { toggleVisible, visible }) {
     return answer(to ? fill(REPLIED[lang].ok, { who: to }) : REPLIED[lang].no, to ? 'smug' : 'aside');
   }
   // (1.12.0) "¿qué canción es esta?": she listens for a few seconds and tells you (share.js, with Gemini)
+  if (VIDEO_ASK.test(text) && words <= 10 && dev.share?.video) return dev.share.video(text);
   if (SONG_ASK.test(text) && words <= 10 && dev.share?.song) return dev.share.song(text);
   // (1.12.0) the day's news, said by her (news.js)
   if (NEWS_ASK.test(text) && words <= 10) {

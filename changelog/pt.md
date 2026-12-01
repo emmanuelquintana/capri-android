@@ -21,6 +21,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Olhar minha tela** abaixo do campo de texto do chat, e a espera antes da captura vai até 10 s. O que ela diz sobre sua tela fica no chat para você responder.
 - **Seus apps:** escolha o app de música e o de vídeo em vez dos padrão. «Põe um alarme às 7» cria o aviso. Se você passa dias sem falar com ela, ela fica com um pouco de ciúmes ao voltar (desliga em Você › Como ela te trata).
 - Defina o intervalo para olhar a tela e a live; a IA grátis usa no mínimo 45 segundos.
+- Diga «escuta esse vídeo» e a Capri ouve o que está tocando no celular (YouTube, TikTok…) e conta o que dizem. Precisa de Android 10 ou mais novo, permissão do microfone, captura de tela e uma chave do Gemini; alguns apps bloqueiam a gravação do som.
 
 - **🛠️ Erros corrigidos**
 - Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.

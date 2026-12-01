@@ -21,6 +21,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Guarda il mio schermo** sotto il campo di testo della chat, e l'attesa prima dello scatto arriva a 10 s. Quello che dice sul tuo schermo resta nella chat così puoi risponderle.
 - **Le tue app:** scegli l'app per la musica e quella per i video al posto di quelle predefinite. «Metti una sveglia alle 7» crea il promemoria. Se passi giorni senza parlarle, è un po' gelosa quando torni (si disattiva in Tu › Come ti tratta).
 - Imposta gli intervalli di controllo di schermo e stream; l’IA gratuita usa almeno 45 secondi.
+- Di’ «ascolta questo video» e Capri sente ciò che suona sul telefono (YouTube, TikTok…) e ti racconta cosa dicono. Servono Android 10 o successivo, permesso del microfono, cattura dello schermo e una chiave Gemini; alcune app bloccano la registrazione del loro audio.
 
 - **🛠️ Errori corretti**
 - Si può di nuovo toccare «Consenti» nel permesso di acquisizione dello schermo: Capri si sposta mentre appare.

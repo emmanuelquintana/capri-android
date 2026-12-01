@@ -1654,7 +1654,7 @@ window.host = {
   chatLogAdd: (m) => send('chatlog:add', m), // (1.13.0) community.js: what she said about your screen
   lookSay: after((request) => sayAboutSnap(request || {})),
   hearSay: after((request) => hearSound(request || {})), // (1.12.0) a song or a sound, to Gemini
-  hearRecord: (seconds) => call('audio:record', { seconds: Math.min(15, Math.max(3, Number(seconds) || 10)) }).catch(() => null),
+  hearRecord: (seconds, source = 'mic') => call('audio:record', { seconds: Math.min(15, Math.max(3, Number(seconds) || 10)), source }).catch(() => null),
   // until when every model she looks with is resting (ran out): her live looks wait till then
   lookResting: () => aiResting(lookModels()),
   lookWhere: after(() => {
