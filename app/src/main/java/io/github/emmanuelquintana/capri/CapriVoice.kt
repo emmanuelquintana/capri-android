@@ -42,14 +42,15 @@ object CapriVoice {
         // (1.12.1, "No se pudo: size": the 9.0.0 files were recorded again after 1.12.0 and no longer matched)
         // 9.0.1, its own channel that never changes: a short breath before each phrase (some phones ate the
         // first syllable) and the 13 that sounded wrong recorded again, checked word by word
-        Pack("es-MX", "capri-clips-es-MX-private-production", "capri-clips-es-MX.zip", 1_538_884,
-            "9f38643cac6041ba7161677f1615dd2193e41749fe5451821bfaf679ba3f184c", 100, "9.0.1"),
-        Pack("en-US", "capri-clips-en-US-private-production", "capri-clips-en-US.zip", 1_445_132,
-            "37d37b54e9445cb7be3caebac0873103de6d1a2a79536d9cbeb4c76c0b65683a", 102, "9.0.1"),
+        // 9.1.0 (1.13.0): the same phrases plus 100 new ones per language, 30 of them Christmas (xmas.*)
+        Pack("es-MX", "capri-clips-es-MX-private-production", "capri-clips-es-MX.zip", 3_348_874,
+            "f3e683a0699ac2c08593017519c5d9a4c47b0817ce0ceb82dba25ab9423d5367", 200, "9.1.0"),
+        Pack("en-US", "capri-clips-en-US-private-production", "capri-clips-en-US.zip", 3_117_289,
+            "ff6cce1bf87092983195e54fd1d129e425f69128ca7d921dd17de0912e4f2257", 202, "9.1.0"),
     )
 
     /** Where her packs and profiles are downloaded from (`<CHANNEL>/<file>`): a public GitHub pre-release. */
-    const val CHANNEL = "https://github.com/emmanuelquintana/capri-android/releases/download/capri-voz-9.0.1"
+    const val CHANNEL = "https://github.com/emmanuelquintana/capri-android/releases/download/capri-voz-9.1.0"
 
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
