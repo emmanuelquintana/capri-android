@@ -187,6 +187,10 @@ adb shell am start -n $PKG/.MainActivity --ei tab 7 >/dev/null
 shot 14n-music-tab 5
 tap "spotify"
 shot 14n2-music-spotify 3
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub player >/dev/null
+shot 14n4-player-settings 3
+tap "guía"
+shot 14n5-player-guide 3
 tap "chat"
 shot 14b-chat-tab 2
 tap "¿qué le puedo pedir?"
