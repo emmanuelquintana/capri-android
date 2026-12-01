@@ -896,4 +896,7 @@
     <string name="live_link_forget">Schlüssel entfernen</string>
     <string name="live_link_saved">Gespeichert.</string>
     <string name="live_link_error">Der Schlüssel konnte nicht sicher gespeichert werden.</string>
+    <string name="talk_title">Fortlaufendes Gespräch (experimentell)</string>
+    <string name="talk_how">Capri hört ohne Namen zu. Mit Echo-Unterdrückung des Geräts versucht sie Unterbrechungen zuzulassen; sonst hört sie nach ihrer Antwort. Eigene Stimme oder Lärm können sie auslösen. Danach ausschalten.</string>
+    <string name="talk_need">Starte Capri und aktiviere ihre Ohren mit Mikrofonzugriff.</string>
 </resources>

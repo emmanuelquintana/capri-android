@@ -914,4 +914,7 @@
     <string name="live_link_forget">Удалить ключ</string>
     <string name="live_link_saved">Сохранено.</string>
     <string name="live_link_error">Не удалось защитить ключ.</string>
+    <string name="talk_title">Непрерывный разговор (эксперимент)</string>
+    <string name="talk_how">Capri слушает без имени. При наличии эхоподавления она попытается принимать перебивания; иначе слушает после ответа. Её голос или шум могут вызвать срабатывание. Выключи режим после разговора.</string>
+    <string name="talk_need">Сначала запусти Capri и включи слух с разрешением микрофона.</string>
 </resources>

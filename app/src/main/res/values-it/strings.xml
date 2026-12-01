@@ -896,4 +896,7 @@
     <string name="live_link_forget">Rimuovi chiave</string>
     <string name="live_link_saved">Salvato.</string>
     <string name="live_link_error">Impossibile proteggere la chiave.</string>
+    <string name="talk_title">Conversazione continua (sperimentale)</string>
+    <string name="talk_how">Capri ascolta senza aspettare il suo nome. Se il dispositivo offre cancellazione dell’eco prova a consentire interruzioni; altrimenti ascolta dopo aver parlato. La sua voce o rumori possono attivarla. Spegnila quando hai finito.</string>
+    <string name="talk_need">Avvia Capri e attiva le orecchie con il permesso del microfono.</string>
 </resources>

@@ -907,4 +907,7 @@
     <string name="live_link_forget">Quitar clave</string>
     <string name="live_link_saved">Guardado.</string>
     <string name="live_link_error">No se pudo guardar la clave de forma segura.</string>
+    <string name="talk_title">Conversación continua (experimental)</string>
+    <string name="talk_how">Mientras esté activa, Capri escucha sin esperar su nombre. Si el dispositivo ofrece cancelación de eco intentará permitir interrupciones; si no, escucha al terminar de hablar. Puede haber activaciones por su propia voz o por ruido. Apágala cuando termines.</string>
+    <string name="talk_need">Enciende Capri y sus oídos con permiso de micrófono primero.</string>
 </resources>

@@ -907,4 +907,7 @@
     <string name="live_link_forget">Retirer la clé</string>
     <string name="live_link_saved">Enregistré.</string>
     <string name="live_link_error">Impossible de protéger la clé.</string>
+    <string name="talk_title">Conversation continue (expérimental)</string>
+    <string name="talk_how">Capri écoute sans attendre son nom. Si l’appareil propose l’annulation d’écho, elle tente les interruptions ; sinon elle écoute après avoir parlé. Sa voix ou le bruit peuvent la déclencher. Désactive après usage.</string>
+    <string name="talk_need">Démarre Capri et active ses oreilles avec le micro.</string>
 </resources>

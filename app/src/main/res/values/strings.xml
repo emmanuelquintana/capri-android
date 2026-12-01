@@ -908,4 +908,7 @@
     <string name="live_link_forget">Remove key</string>
     <string name="live_link_saved">Saved.</string>
     <string name="live_link_error">Could not save the key securely.</string>
+    <string name="talk_title">Continuous conversation (experimental)</string>
+    <string name="talk_how">While enabled, Capri listens without waiting for her name. If the device offers echo cancellation she attempts interruptions; otherwise she listens after speaking. Her own voice or noise may trigger her. Turn it off when finished.</string>
+    <string name="talk_need">Start Capri and enable her ears with microphone permission first.</string>
 </resources>

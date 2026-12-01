@@ -892,4 +892,7 @@
     <string name="live_link_forget">Xóa khóa</string>
     <string name="live_link_saved">Đã lưu.</string>
     <string name="live_link_error">Không thể bảo vệ khóa.</string>
+    <string name="talk_title">Trò chuyện liên tục (thử nghiệm)</string>
+    <string name="talk_how">Khi bật, Capri nghe mà không cần gọi tên. Nếu thiết bị có khử tiếng vang, cô ấy sẽ thử cho phép ngắt lời; nếu không, cô ấy nghe sau khi nói. Giọng cô ấy hoặc tiếng ồn có thể kích hoạt nhầm. Hãy tắt khi xong.</string>
+    <string name="talk_need">Hãy mở Capri và bật tai với quyền micrô trước.</string>
 </resources>
