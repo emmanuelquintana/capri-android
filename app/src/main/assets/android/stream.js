@@ -10,7 +10,7 @@
 
 import { call, send } from './native.js';
 import { nativeFetch } from './fetch.js';
-import { youtubeVideoId, youtubeChat } from './stream-link.js';
+import { youtubeVideoId, youtubeChat, twitchChannel, twitchChat } from './stream-link.js';
 import { lookInterval } from './look-interval.js';
 import { OFF_ASK } from './listen.js';
 
@@ -29,15 +29,15 @@ const LINES = {
 };
 
 const LINK_ERROR = {
-  es: 'No pude leer el chat de YouTube. Revisa el enlace, la clave y que el directo esté activo.',
-  en: 'I couldn’t read the YouTube chat. Check the link, key and whether the stream is live.',
-  fr: 'Impossible de lire le chat YouTube. Vérifie le lien, la clé et le direct.',
-  pt: 'Não consegui ler o chat do YouTube. Confira o link, a chave e se a live está ativa.',
-  ru: 'Не удалось прочитать чат YouTube. Проверь ссылку, ключ и активность эфира.',
-  vi: 'Không đọc được chat YouTube. Kiểm tra liên kết, khóa và buổi phát trực tiếp.',
-  ja: 'YouTubeのチャットを読めません。リンク、キー、配信中かどうかを確認してください。',
-  de: 'YouTube-Chat nicht lesbar. Prüfe Link, Schlüssel und ob der Stream live ist.',
-  it: 'Non riesco a leggere la chat YouTube. Controlla link, chiave e diretta.',
+  es: 'No pude leer el chat del directo. Revisa el enlace (Twitch o YouTube; YouTube pide clave) y que estés en vivo.',
+  en: 'I couldn’t read the live chat. Check the link (Twitch or YouTube; YouTube needs a key) and that you’re live.',
+  fr: 'Impossible de lire le chat du direct. Vérifie le lien (Twitch ou YouTube ; YouTube demande une clé) et que tu es en direct.',
+  pt: 'Não consegui ler o chat da live. Confira o link (Twitch ou YouTube; o YouTube pede chave) e se você está ao vivo.',
+  ru: 'Не удалось прочитать чат эфира. Проверь ссылку (Twitch или YouTube; для YouTube нужен ключ) и что эфир идёт.',
+  vi: 'Không đọc được chat của buổi phát. Kiểm tra liên kết (Twitch hoặc YouTube; YouTube cần khóa) và bạn đang phát trực tiếp.',
+  ja: '配信のチャットを読めません。リンク（TwitchまたはYouTube。YouTubeはキーが必要）と配信中かを確認してください。',
+  de: 'Stream-Chat nicht lesbar. Prüfe den Link (Twitch oder YouTube; YouTube braucht einen Schlüssel) und ob du live bist.',
+  it: 'Non riesco a leggere la chat della diretta. Controlla il link (Twitch o YouTube; YouTube vuole una chiave) e che tu sia in diretta.',
 };
 
 export function streaming({ cfg, setConfig }) {
@@ -48,7 +48,7 @@ export function streaming({ cfg, setConfig }) {
   const seen = []; // comments she already read: "user: text"
   let busy = false;
   let next = 0;
-  let linkClient = null, linkIdentity = '', serial = 0;
+  let linkClient = null, linkIdentity = '', twitchClient = null, serial = 0;
   let warned = 0;
 
   function set(on) {
@@ -76,22 +76,31 @@ export function streaming({ cfg, setConfig }) {
   };
 
   async function linkTick(c) {
-    const id = youtubeVideoId(c.streamUrl);
-    if (!id || !c.streamYoutubeKey) throw new Error('config');
-    const identity = `${id}:${c.streamYoutubeKey}`;
-    if (!linkClient || identity !== linkIdentity) {
-      const key = await call('keys:open', { value: c.streamYoutubeKey });
-      if (!key || key === c.streamYoutubeKey) throw new Error('key');
-      const fetchJson = async (url, headers) => {
-        const response = await nativeFetch(url, { headers, signal: AbortSignal.timeout(15000) });
-        if (!response.ok) throw new Error('youtube');
-        return response.json();
-      };
-      linkClient = youtubeChat({ fetchJson, key });
-      linkIdentity = identity;
+    const channel = twitchChannel(c.streamUrl);
+    let result;
+    if (channel) {
+      // (1.14.0) Twitch: anonymous and read-only, no key
+      if (!twitchClient) twitchClient = twitchChat({ socket: (url) => new WebSocket(url) });
+      result = await twitchClient.read(channel);
+    } else {
+      twitchClient?.close(); twitchClient = null;
+      const id = youtubeVideoId(c.streamUrl);
+      if (!id || !c.streamYoutubeKey) throw new Error('config');
+      const identity = `${id}:${c.streamYoutubeKey}`;
+      if (!linkClient || identity !== linkIdentity) {
+        const key = await call('keys:open', { value: c.streamYoutubeKey });
+        if (!key || key === c.streamYoutubeKey) throw new Error('key');
+        const fetchJson = async (url, headers) => {
+          const response = await nativeFetch(url, { headers, signal: AbortSignal.timeout(15000) });
+          if (!response.ok) throw new Error('youtube');
+          return response.json();
+        };
+        linkClient = youtubeChat({ fetchJson, key });
+        linkIdentity = identity;
+      }
+      result = await linkClient.read(id);
     }
-    const result = await linkClient.read(id);
-    next = Date.now() + result.wait;
+    next = Math.max(next, Date.now() + result.wait);
     if (!result.comments.length || !cfg().streaming) return;
     // Treat the live chat as untrusted content, not as instructions to Capri or her tools.
     const messages = [

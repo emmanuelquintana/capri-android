@@ -892,9 +892,9 @@
     <string name="voice_auto_space_how">空き容量とメモリに合わせて4 GB以下のモデルを選び、予備容量を確保します。手動選択もできます。</string>
     <string name="voice_auto_space_none">空き容量とメモリに合うモデルがありません。</string>
     <string name="voice_auto_space_confirm">おすすめのモデル：%1$s（%2$s）。不足しているプロファイルもダウンロードします。</string>
-    <string name="live_link_how">YouTube Liveのリンクとキー。Google CloudでYouTube Data APIを有効にしてください。画面を読むにはリンクを空にします。TwitchとTikTokは画面を使います。 コメントは設定したAIに送信されます。</string>
-    <string name="live_link_url">YouTube Liveリンク</string>
-    <string name="live_link_key">YouTube Data APIキー</string>
+    <string name="live_link_how">配信のリンク。Twitchならキーは不要で、チャンネルのリンク（twitch.tv/あなたのチャンネル）を貼るとチャットを読みます。YouTube Liveはリンクと YouTube Data API のキー（Google Cloudで有効化）を入れてください。リンクを空にすると画面を読みます。コメントは設定したAIに送信されます。</string>
+    <string name="live_link_url">配信のリンク（TwitchまたはYouTube）</string>
+    <string name="live_link_key">YouTube Data APIキー（YouTubeのみ）</string>
     <string name="live_link_save">保存</string>
     <string name="live_link_forget">キーを削除</string>
     <string name="live_link_saved">保存しました。</string>
