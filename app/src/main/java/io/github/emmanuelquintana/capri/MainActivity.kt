@@ -2181,15 +2181,15 @@ class MainActivity : Activity() {
     }
 
     /** One of her Christmas phrases out loud from here (the mode's question, with her pack installed). */
-    private fun xmasSay(kind: String) {
-        val lang = CapriVoice.voiceLang(Lang.current(this)) ?: return
-        val lib = CapriVoice.installed(lang) ?: return
-        if (!CapriVoice.clipsOn(this) || !Store(this).configFlag("speak", true)) return
-        val clip = lib.listClips().filter { it.eventId.startsWith("xmas.$kind.") }.randomOrNull() ?: return
+    private fun xmasSay(kind: String, variant: String = ""): Long {
+        val lang = CapriVoice.voiceLang(Lang.current(this)) ?: return 0
+        val lib = CapriVoice.installed(lang) ?: return 0
+        if (!CapriVoice.clipsOn(this) || !Store(this).configFlag("speak", true)) return 0
+        val clip = lib.listClips().filter { it.eventId.startsWith("xmas.$kind.$variant") }.randomOrNull() ?: return 0
         val ears = CapriService.current?.ears
         if (ears != null) {
             ears.say(clip.text, lang, org.json.JSONObject().put("id", "xmas").put("clip", clip.id).put("kind", "event"))
-            return
+            return clip.durationMs.toLong()
         }
         preview?.let { runCatching { it.stop() } }
         val store = Store(this)
@@ -2202,6 +2202,7 @@ class MainActivity : Activity() {
                 if (ev.state.name in setOf("VOICE_FINISHED", "VOICE_CANCELLED", "VOICE_ERROR") && preview === player) preview = null
             }
         }
+        return clip.durationMs.toLong()
     }
 
     /** Once, after updating to this version: "¿Quieres activar el modo Navidad?" (snow shows behind while she asks). */
@@ -2224,7 +2225,9 @@ class MainActivity : Activity() {
         dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
-        xmasSay("ask")
+        // (Emma) first she greets, «¡Feliz Navidad, chum!», then she asks (her pack's Christmas greeting, then the question)
+        val hello = xmasSay("day", "n01")
+        if (hello > 0) shell.postDelayed({ xmasSay("ask") }, hello + 400) else xmasSay("ask")
         return true
     }
 
