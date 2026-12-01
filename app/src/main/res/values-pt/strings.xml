@@ -945,4 +945,34 @@
     <string name="xmas_ask_how">Flocos de neve, luzinhas e frases de Natal dela. Você pode mudar quando quiser em Ajustes › Ela.</string>
     <string name="xmas_yes">Sim, ativar</string>
     <string name="xmas_no">Não, obrigado</string>
+
+    <!-- (1.14.0) Casa inteligente: Home Assistant -->
+    <string name="g_home">Casa inteligente</string>
+    <string name="g_home_short">Luzes, ar, TV e mais por voz (Home Assistant, Alexa, Google Home)</string>
+    <string name="g_home_how">Conecte sua casa e diga «Capri, apaga as luzes», «põe o ar em 22 graus» ou «abre as persianas», falando ou no chat dela. Funciona com o Home Assistant, e a ele você pode ligar Alexa, Google Home, Hue, IKEA, Tuya, Xiaomi e quase tudo mais.</string>
+    <string name="home_card">Home Assistant</string>
+    <string name="home_url">Endereço do seu Home Assistant</string>
+    <string name="home_url_hint">http://homeassistant.local:8123</string>
+    <string name="home_token">Token de acesso</string>
+    <string name="home_token_hint">Cole aqui seu token de longa duração</string>
+    <string name="home_state_none">Ainda não está conectada.</string>
+    <string name="home_state_on">Conectada a %1$s.</string>
+    <string name="home_connect">Conectar</string>
+    <string name="home_reconnect">Salvar de novo</string>
+    <string name="home_test">Testar</string>
+    <string name="home_test_ok">Tudo certo: achei %1$d dispositivos que posso controlar.</string>
+    <string name="home_forget">Esquecer minha casa</string>
+    <string name="home_saved">Pronto, minha casa está conectada.</string>
+    <string name="home_err_badurl">Esse endereço não serve. Exemplo: http://192.168.1.20:8123</string>
+    <string name="home_err_badtoken">Falta o token, ou o Home Assistant não o aceitou.</string>
+    <string name="home_err_offline">Não consegui chegar ao Home Assistant. Você está no mesmo Wi-Fi e ele está ligado?</string>
+    <string name="home_err_notha">Esse endereço responde, mas não parece um Home Assistant.</string>
+    <string name="home_err_other">Não funcionou: %1$s</string>
+    <string name="home_how_title">Como conectar</string>
+    <string name="home_how_steps">1. Abra o Home Assistant (no navegador ou no app).\n2. Toque no seu nome embaixo à esquerda › Segurança › Tokens de acesso de longa duração › Criar token.\n3. Copie, volte aqui, cole acima junto com o endereço e toque em Conectar.\nNo seu Wi-Fi use o endereço da sua rede (http://192.168.x.x:8123 ou http://homeassistant.local:8123). Fora de casa é preciso um endereço https (Nabu Casa, por exemplo). Um endereço http só é aceito dentro da sua própria rede.</string>
+    <string name="home_get">Instalar o Home Assistant</string>
+    <string name="home_alexa_title">E a Alexa ou o Google Home?</string>
+    <string name="home_alexa_how">Amazon e Google não deixam outros apps controlarem seus aparelhos direto. O que funciona: suas lâmpadas, tomadas, ares e TVs (sejam quais forem) são adicionados ao Home Assistant, que fala com quase todas as marcas, e eu controlo de lá. Se você já tem Alexa ou Google Home, seus aparelhos geralmente também podem ser adicionados ao Home Assistant (Configurações › Dispositivos e serviços).</string>
+    <string name="home_say_title">O que você pode dizer</string>
+    <string name="home_say" formatted="false">• «Capri, apaga as luzes» / «liga a luz da sala»\n• «põe a luz em 40%» / «deixa vermelha» / «mais luz»\n• «põe o ar em 22 graus»\n• «desliga a tv» / «abre as persianas»\n• «ativa a cena cinema»\n• «a luz do quarto está ligada?»\nOs nomes dos cômodos são os do seu Home Assistant.</string>
 </resources>

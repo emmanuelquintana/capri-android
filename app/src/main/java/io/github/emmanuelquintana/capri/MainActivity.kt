@@ -286,6 +286,7 @@ class MainActivity : Activity() {
         groups += Group("screen", "eye", Hud.GREEN, R.string.g_screen, R.string.g_screen_how, screenPage())
         groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, modesPage())
         groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, phonePage())
+        groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, homePage()) // (1.14.0) Home Assistant: her house, by voice
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, reportPage())
         music = MusicTab(this)
         val pages = listOf(chat.build(), newsPage(), communityPage(), gamesPage(), funcsPage(), stylePage(), settingsPage(), musicPage())
@@ -2647,6 +2648,93 @@ class MainActivity : Activity() {
             }, ui.block(6))
         }, ui.block(16))
 
+    }
+
+    // (1.14.0, Emma: "apaga las luces… conexión a Alexa o Google Home") Home Assistant: the lights, the AC, the TV… by
+    // voice or in her chat (HomeAssistant.kt keeps the address and the token; home.js decides what to ask for)
+    private fun homePage() = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.g_home)))
+        addView(ui.text(getString(R.string.g_home_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val state = ui.text("", 12f, Hud.CYAN, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        val url = ui.field(getString(R.string.home_url_hint)).apply {
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
+            setText(HomeAssistant.url(this@MainActivity))
+        }
+        val token = ui.field(getString(R.string.home_token_hint), secret = true)
+        val buttons = ui.col()
+        fun message(why: String?) = when (why) {
+            null -> getString(R.string.home_saved)
+            "badurl" -> getString(R.string.home_err_badurl)
+            "badtoken" -> getString(R.string.home_err_badtoken)
+            "offline" -> getString(R.string.home_err_offline)
+            "notha" -> getString(R.string.home_err_notha)
+            else -> getString(R.string.home_err_other, why)
+        }
+        lateinit var draw: () -> Unit
+        draw = {
+            val on = HomeAssistant.configured(this@MainActivity)
+            state.text = if (on) getString(R.string.home_state_on, runCatching { java.net.URL(HomeAssistant.url(this@MainActivity)).host }.getOrDefault("")) else getString(R.string.home_state_none)
+            buttons.removeAllViews()
+            buttons.addView(ui.button(getString(if (on) R.string.home_reconnect else R.string.home_connect), Ui.Kind.GREEN) {
+                val typedUrl = url.text.toString()
+                val typedToken = token.text.toString()
+                if (typedToken.isBlank() && on) return@button Toast.makeText(this@MainActivity, R.string.home_err_badtoken, Toast.LENGTH_LONG).show()
+                Toast.makeText(this@MainActivity, R.string.account_working, Toast.LENGTH_SHORT).show()
+                Threads.make {
+                    val why = HomeAssistant.save(this@MainActivity, typedUrl, typedToken)
+                    runOnUiThread {
+                        if (isFinishing) return@runOnUiThread
+                        Toast.makeText(this@MainActivity, message(why), Toast.LENGTH_LONG).show()
+                        if (why == null) { token.setText(""); CapriService.current?.overlay?.emit("home:changed", "{}") }
+                        draw()
+                    }
+                }.start()
+            }, ui.block(6))
+            if (on) {
+                buttons.addView(ui.button(getString(R.string.home_test) + " ▶", Ui.Kind.LINE) {
+                    Threads.make {
+                        val res = HomeAssistant.request(this@MainActivity, "GET", "/api/states", null)
+                        val count = runCatching {
+                            val all = org.json.JSONArray(res.optString("body"))
+                            (0 until all.length()).count { i -> all.getJSONObject(i).optString("entity_id").substringBefore('.') in setOf("light", "switch", "fan", "climate", "cover", "media_player", "scene", "script") }
+                        }.getOrDefault(-1)
+                        runOnUiThread {
+                            if (isFinishing) return@runOnUiThread
+                            Toast.makeText(this@MainActivity, if (count >= 0) getString(R.string.home_test_ok, count) else getString(R.string.home_err_offline), Toast.LENGTH_LONG).show()
+                            if (count >= 0) CapriService.current?.overlay?.emit("home:changed", "{}")
+                        }
+                    }.start()
+                }, ui.block(8))
+                buttons.addView(ui.button(getString(R.string.home_forget), Ui.Kind.LINE) { HomeAssistant.forget(this@MainActivity); CapriService.current?.overlay?.emit("home:changed", "{}"); draw() }, ui.block(8))
+            }
+        }
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.label(getString(R.string.home_card)))
+            addView(state, ui.block(6))
+            addView(ui.text(getString(R.string.home_url), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.withPaste(url), ui.block(2))
+            addView(ui.text(getString(R.string.home_token), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.withPaste(token), ui.block(2))
+            addView(buttons, ui.block(4))
+            draw()
+            choices.add(draw)
+        }, ui.block(16))
+        addView(ui.card().apply {
+            addView(ui.label(getString(R.string.home_how_title)))
+            addView(ui.text(getString(R.string.home_how_steps), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.button(getString(R.string.home_get) + " ↗", Ui.Kind.LINE) {
+                runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.home-assistant.io/installation/"))) }
+            }, ui.block(10))
+        }, ui.block(16))
+        addView(ui.card(Hud.YELLOW).apply {
+            addView(ui.label(getString(R.string.home_alexa_title)))
+            addView(ui.text(getString(R.string.home_alexa_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        }, ui.block(16))
+        addView(ui.card(Hud.GREEN).apply {
+            addView(ui.label(getString(R.string.home_say_title)))
+            addView(ui.text(getString(R.string.home_say), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+        }, ui.block(16))
     }
 
     private fun phonePage() = page {

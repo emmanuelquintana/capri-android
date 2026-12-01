@@ -952,4 +952,34 @@
     <string name="xmas_ask_how">Снежинки, огоньки и праздничные фразы от неё. Можно изменить в любой момент: Настройки › Она.</string>
     <string name="xmas_yes">Да, включить</string>
     <string name="xmas_no">Нет, спасибо</string>
+
+    <!-- (1.14.0) Casa inteligente: Home Assistant -->
+    <string name="g_home">Умный дом</string>
+    <string name="g_home_short">Свет, кондиционер, телевизор и не только голосом (Home Assistant, Alexa, Google Home)</string>
+    <string name="g_home_how">Подключи дом и скажи «Капри, выключи свет», «поставь кондиционер на 22 градуса» или «открой шторы», вслух или в её чате. Работает через Home Assistant, к которому можно подключить Alexa, Google Home, Hue, IKEA, Tuya, Xiaomi и почти всё остальное.</string>
+    <string name="home_card">Home Assistant</string>
+    <string name="home_url">Адрес твоего Home Assistant</string>
+    <string name="home_url_hint">http://homeassistant.local:8123</string>
+    <string name="home_token">Токен доступа</string>
+    <string name="home_token_hint">Вставь сюда долгосрочный токен</string>
+    <string name="home_state_none">Пока не подключено.</string>
+    <string name="home_state_on">Подключено к %1$s.</string>
+    <string name="home_connect">Подключить</string>
+    <string name="home_reconnect">Сохранить заново</string>
+    <string name="home_test">Проверить</string>
+    <string name="home_test_ok">Всё хорошо: нашла устройств, которыми могу управлять: %1$d.</string>
+    <string name="home_forget">Забыть мой дом</string>
+    <string name="home_saved">Готово, дом подключён.</string>
+    <string name="home_err_badurl">Такой адрес не подходит. Пример: http://192.168.1.20:8123</string>
+    <string name="home_err_badtoken">Нет токена, или Home Assistant его не принял.</string>
+    <string name="home_err_offline">Не смогла достучаться до Home Assistant. Ты в той же сети Wi-Fi, и он включён?</string>
+    <string name="home_err_notha">Адрес отвечает, но это не похоже на Home Assistant.</string>
+    <string name="home_err_other">Не получилось: %1$s</string>
+    <string name="home_how_title">Как подключить</string>
+    <string name="home_how_steps">1. Открой Home Assistant (в браузере или в приложении).\n2. Нажми своё имя внизу слева › Безопасность › Долгосрочные токены доступа › Создать токен.\n3. Скопируй его, вернись сюда, вставь выше вместе с адресом и нажми «Подключить».\nВ своём Wi-Fi используй адрес сети (http://192.168.x.x:8123 или http://homeassistant.local:8123). Вне дома нужен адрес https (например, Nabu Casa). Адрес http принимается только внутри твоей сети.</string>
+    <string name="home_get">Установить Home Assistant</string>
+    <string name="home_alexa_title">А Alexa или Google Home?</string>
+    <string name="home_alexa_how">Amazon и Google не дают другим приложениям управлять их устройствами напрямую. Что работает: твои лампы, розетки, кондиционеры и телевизоры (любые) добавляются в Home Assistant, который работает почти со всеми брендами, и я управляю ими оттуда. Если у тебя уже есть Alexa или Google Home, устройства обычно можно добавить и в Home Assistant (Настройки › Устройства и службы).</string>
+    <string name="home_say_title">Что можно сказать</string>
+    <string name="home_say" formatted="false">• «Капри, выключи свет» / «включи свет в гостиной»\n• «поставь свет на 40 %» / «сделай красным» / «ярче»\n• «поставь кондиционер на 22 градуса»\n• «выключи телевизор» / «открой шторы»\n• «включи сцену кино»\n• «свет в спальне включён?»\nНазвания комнат — те, что в твоём Home Assistant.</string>
 </resources>

@@ -946,4 +946,34 @@
     <string name="xmas_ask_how">Snowflakes, lights and Christmas phrases from her. You can change it any time in Settings › Her.</string>
     <string name="xmas_yes">Yes, turn it on</string>
     <string name="xmas_no">No, thanks</string>
+
+    <!-- (1.14.0) Casa inteligente: Home Assistant -->
+    <string name="g_home">Smart home</string>
+    <string name="g_home_short">Lights, AC, TV and more by voice (Home Assistant, Alexa, Google Home)</string>
+    <string name="g_home_how">Connect your home and tell her “Capri, turn off the lights”, “set the AC to 22 degrees” or “open the blinds”, out loud or in her chat. It works with Home Assistant, and you can connect Alexa, Google Home, Hue, IKEA, Tuya, Xiaomi and almost everything else to it.</string>
+    <string name="home_card">Home Assistant</string>
+    <string name="home_url">Your Home Assistant address</string>
+    <string name="home_url_hint">http://homeassistant.local:8123</string>
+    <string name="home_token">Access token</string>
+    <string name="home_token_hint">Paste your long-lived token here</string>
+    <string name="home_state_none">Not connected yet.</string>
+    <string name="home_state_on">Connected to %1$s.</string>
+    <string name="home_connect">Connect</string>
+    <string name="home_reconnect">Save again</string>
+    <string name="home_test">Test</string>
+    <string name="home_test_ok">All good: I found %1$d devices I can control.</string>
+    <string name="home_forget">Forget my home</string>
+    <string name="home_saved">Done, my home is connected.</string>
+    <string name="home_err_badurl">That address doesn’t work. Example: http://192.168.1.20:8123</string>
+    <string name="home_err_badtoken">The token is missing, or Home Assistant didn’t accept it.</string>
+    <string name="home_err_offline">I couldn’t reach Home Assistant. Are you on the same Wi-Fi, and is it on?</string>
+    <string name="home_err_notha">That address answers, but it doesn’t look like a Home Assistant.</string>
+    <string name="home_err_other">It didn’t work: %1$s</string>
+    <string name="home_how_title">How to connect it</string>
+    <string name="home_how_steps">1. Open Home Assistant (in your browser or its app).\n2. Tap your name at the bottom left › Security › Long-lived access tokens › Create token.\n3. Copy it, come back here, paste it above with the address and tap Connect.\nOn your Wi-Fi use your network address (http://192.168.x.x:8123 or http://homeassistant.local:8123). To use it away from home you need an https address (Nabu Casa, for example). A plain http address is only accepted inside your own network.</string>
+    <string name="home_get">Install Home Assistant</string>
+    <string name="home_alexa_title">What about Alexa or Google Home?</string>
+    <string name="home_alexa_how">Amazon and Google don’t let other apps control their devices directly. What does work: your bulbs, plugs, ACs and TVs (whatever they are) get added to Home Assistant, which talks to almost every brand, and I control them from there. If you already have Alexa or Google Home, your devices can usually be added to Home Assistant too (Settings › Devices &amp; services).</string>
+    <string name="home_say_title">What you can say</string>
+    <string name="home_say" formatted="false">• “Capri, turn off the lights” / “turn on the living room light”\n• “set the light to 40%” / “make it red” / “brighter”\n• “set the AC to 22 degrees”\n• “turn off the TV” / “open the blinds”\n• “activate the movie scene”\n• “is the bedroom light on?”\nRoom names are the ones you have in Home Assistant.</string>
 </resources>

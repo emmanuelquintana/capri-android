@@ -930,4 +930,34 @@
     <string name="xmas_ask_how">雪、ライト、クリスマスのセリフ。設定 › 彼女 でいつでも変えられるよ。</string>
     <string name="xmas_yes">はい、オンにする</string>
     <string name="xmas_no">いいえ</string>
+
+    <!-- (1.14.0) Casa inteligente: Home Assistant -->
+    <string name="g_home">スマートホーム</string>
+    <string name="g_home_short">照明・エアコン・テレビなどを声で操作（Home Assistant、Alexa、Google Home）</string>
+    <string name="g_home_how">家をつないで、「カプリ、電気を消して」「エアコンを22度にして」「カーテンを開けて」と声かチャットで頼んでね。Home Assistantで動いて、Alexa、Google Home、Hue、IKEA、Tuya、Xiaomiなどほとんど何でもつなげられるよ。</string>
+    <string name="home_card">Home Assistant</string>
+    <string name="home_url">Home Assistantのアドレス</string>
+    <string name="home_url_hint">http://homeassistant.local:8123</string>
+    <string name="home_token">アクセストークン</string>
+    <string name="home_token_hint">長期アクセストークンをここに貼り付け</string>
+    <string name="home_state_none">まだつながってないよ。</string>
+    <string name="home_state_on">%1$sにつながってるよ。</string>
+    <string name="home_connect">つなぐ</string>
+    <string name="home_reconnect">もう一度保存</string>
+    <string name="home_test">テスト</string>
+    <string name="home_test_ok">バッチリ：操作できる機器が%1$d個見つかったよ。</string>
+    <string name="home_forget">家を忘れる</string>
+    <string name="home_saved">できたよ、家がつながったよ。</string>
+    <string name="home_err_badurl">そのアドレスは使えないよ。例：http://192.168.1.20:8123</string>
+    <string name="home_err_badtoken">トークンがないか、Home Assistantが受け付けなかったよ。</string>
+    <string name="home_err_offline">Home Assistantに届かなかったよ。同じWi-Fiで、電源は入ってる？</string>
+    <string name="home_err_notha">そのアドレスは応答するけど、Home Assistantじゃないみたい。</string>
+    <string name="home_err_other">うまくいかなかった：%1$s</string>
+    <string name="home_how_title">つなぎ方</string>
+    <string name="home_how_steps">1. Home Assistantを開く（ブラウザかアプリ）。\n2. 左下の名前をタップ › セキュリティ › 長期アクセストークン › トークンを作成。\n3. コピーしてここに戻り、アドレスと一緒に上に貼り付けて「つなぐ」をタップ。\n家のWi-Fiではネットワークのアドレス（http://192.168.x.x:8123 または http://homeassistant.local:8123）を使ってね。外出先ではhttpsのアドレス（たとえばNabu Casa）が必要。httpのアドレスは自分のネットワーク内だけ使えるよ。</string>
+    <string name="home_get">Home Assistantを入れる</string>
+    <string name="home_alexa_title">AlexaやGoogle Homeは？</string>
+    <string name="home_alexa_how">AmazonとGoogleは、他のアプリが機器を直接操作するのを許していないよ。使える方法：電球、コンセント、エアコン、テレビ（何でも）をHome Assistantに追加すると、ほとんどのメーカーと話せるから、そこから私が操作するよ。すでにAlexaやGoogle Homeがあるなら、機器はたいていHome Assistantにも追加できるよ（設定 › デバイスとサービス）。</string>
+    <string name="home_say_title">話しかけ方</string>
+    <string name="home_say" formatted="false">• 「カプリ、電気を消して」「リビングの電気をつけて」\n• 「電気を40％にして」「赤にして」「もっと明るく」\n• 「エアコンを22度にして」\n• 「テレビを消して」「カーテンを開けて」\n• 「シネマのシーンにして」\n• 「寝室の電気ついてる？」\n部屋の名前はHome Assistantにあるものだよ。</string>
 </resources>
