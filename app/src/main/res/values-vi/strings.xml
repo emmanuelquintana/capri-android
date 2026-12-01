@@ -870,4 +870,7 @@
     <string name="settings_pref_music">Ứng dụng nhạc</string>
     <string name="settings_pref_video">Ứng dụng video</string>
     <string name="settings_pref_default">Mặc định của hệ thống</string>
+    <string name="screen_interval">Khoảng cách xem màn hình</string>
+    <string name="stream_interval">Khoảng cách livestream</string>
+    <string name="interval_free">Với AI miễn phí, khoảng dưới 45 giây được nâng lên 45 giây.</string>
 </resources>

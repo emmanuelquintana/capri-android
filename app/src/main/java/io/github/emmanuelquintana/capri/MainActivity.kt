@@ -2368,6 +2368,11 @@ class MainActivity : Activity() {
                 lookBtn.postDelayed({ refresh() }, 1500)
             }
             addView(lookBtn, ui.block(8))
+            addView(ui.text(getString(R.string.screen_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
+            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "45 s" to 45.0), listOf("1 min" to 60.0, "5 min" to 300.0, "10 min" to 600.0))) {
+                addView(choiceText(row, { Store(this@MainActivity).configNumber("lookIntervalSec", 300.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "lookIntervalSec", it) }, ui.block(4))
+            }
             // (1.12.0, community: "una opción para aumentar el delay… el teclado y el globo de Capri se quedan en medio
             // de la pantalla y el escaneo se toma de inmediato") a wait before she takes the picture (look, translate)
             addView(ui.text(getString(R.string.settings_snap_delay), 14f, Hud.PAPER, ui.head), ui.block(14))
@@ -2430,6 +2435,11 @@ class MainActivity : Activity() {
                 if (!CapriService.running) Toast.makeText(this@MainActivity, R.string.settings_streaming_start, Toast.LENGTH_LONG).show()
                 else CapriSettings.set(this@MainActivity, "streaming", it)
             }, ui.block(6))
+            addView(ui.text(getString(R.string.stream_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
+            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "45 s" to 45.0), listOf("1 min" to 60.0, "5 min" to 300.0, "10 min" to 600.0))) {
+                addView(choiceText(row, { Store(this@MainActivity).configNumber("streamIntervalSec", 45.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "streamIntervalSec", it) }, ui.block(4))
+            }
         }, ui.block(16))
 
     }

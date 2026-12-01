@@ -27,6 +27,8 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - La voix locale rejette les échantillons invalides et les sons fortement saturés avant lecture.
 
 - Fish vérifie chaque phrase avant lecture et rejette les sons corrompus ou très saturés.
+- **✨ Nouveautés**
+- Choisis la fréquence de lecture de l’écran et du stream ; l’IA gratuite respecte un minimum de 45 secondes.
 
 ## 1.12.4
 

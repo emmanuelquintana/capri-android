@@ -27,6 +27,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Giọng cục bộ loại bỏ mẫu không hợp lệ và âm thanh méo nặng trước khi phát.
 
 - Fish kiểm tra từng câu trước khi phát và loại bỏ âm thanh hỏng hoặc méo nặng.
+- **✨ Có gì mới**
+- Chọn khoảng xem màn hình và livestream; AI miễn phí có khoảng tối thiểu 45 giây.
 
 ## 1.12.4
 

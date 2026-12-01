@@ -27,6 +27,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - A voz local descarta amostras inválidas e áudio muito saturado antes da reprodução.
 
 - O Fish verifica cada frase antes de reproduzir e descarta áudio corrompido ou muito saturado.
+- **✨ Novidades**
+- Defina o intervalo para olhar a tela e a live; a IA grátis usa no mínimo 45 segundos.
 
 ## 1.12.4
 

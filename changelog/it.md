@@ -27,6 +27,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - La voce locale scarta campioni non validi e audio molto distorto prima della riproduzione.
 
 - Fish verifica ogni frase prima della riproduzione e scarta audio danneggiato o molto distorto.
+- **✨ Novità**
+- Imposta gli intervalli di controllo di schermo e stream; l’IA gratuita usa almeno 45 secondi.
 
 ## 1.12.4
 

@@ -27,6 +27,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - Local voice rejects invalid samples and severely clipped audio before playback.
 
 - Fish checks each sentence before playback and rejects corrupt or severely clipped audio.
+- **✨ What’s new**
+- Set how often she checks the screen and stream; free AI uses a minimum of 45 seconds.
 
 ## 1.12.4
 

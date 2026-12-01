@@ -28,6 +28,8 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - La voz local descarta muestras inválidas y audio gravemente saturado antes de reproducirlo.
 
 - Fish valida cada frase antes de reproducirla y descarta audio corrupto o muy saturado.
+- **✨ Novedades**
+- Configura cada cuánto mira la pantalla y revisa el stream; con la IA gratis se respeta un mínimo de 45 segundos.
 
 ## 1.12.4
 

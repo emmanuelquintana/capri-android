@@ -892,4 +892,7 @@
     <string name="settings_pref_music">Музыкальное приложение</string>
     <string name="settings_pref_video">Видеоприложение</string>
     <string name="settings_pref_default">Системное по умолчанию</string>
+    <string name="screen_interval">Интервал экрана</string>
+    <string name="stream_interval">Интервал стрима</string>
+    <string name="interval_free">Для бесплатного ИИ интервалы меньше 45 с увеличиваются до 45 с.</string>
 </resources>

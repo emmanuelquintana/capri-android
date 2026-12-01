@@ -27,6 +27,8 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Die lokale Stimme verwirft ungültige Samples und stark übersteuertes Audio vor der Wiedergabe.
 
 - Fish prüft jeden Satz vor der Wiedergabe und verwirft beschädigtes oder stark übersteuertes Audio.
+- **✨ Neu**
+- Lege die Abstände für Bildschirm und Stream fest; die kostenlose KI nutzt mindestens 45 Sekunden.
 
 ## 1.12.4
 
