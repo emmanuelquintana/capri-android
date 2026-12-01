@@ -895,4 +895,12 @@
     <string name="screen_interval">Интервал экрана</string>
     <string name="stream_interval">Интервал стрима</string>
     <string name="interval_free">Для бесплатного ИИ интервалы меньше 45 с увеличиваются до 45 с.</string>
+    <string name="notice_settings">Оповещения об уведомлениях</string>
+    <string name="notice_settings_how">Сначала разреши доступ к уведомлениям. Выбери приложения, о которых Capri может сообщать. В режиме «Не беспокоить» она молчит, а управление музыкой работает. В списке есть запускаемые и недавно замеченные приложения.</string>
+    <string name="notice_permission">Доступ к уведомлениям</string>
+    <string name="notice_quiet">Не беспокоить</string>
+    <string name="notice_scope">Сообщать об уведомлениях</string>
+    <string name="notice_all">Все приложения</string>
+    <string name="notice_selected">Выбранные приложения</string>
+    <string name="notice_choose_apps">Выбрать приложения…</string>
 </resources>

@@ -889,4 +889,12 @@
     <string name="screen_interval">Screen interval</string>
     <string name="stream_interval">Stream interval</string>
     <string name="interval_free">With the free AI, intervals below 45 s are raised to 45 s.</string>
+    <string name="notice_settings">Notification announcements</string>
+    <string name="notice_settings_how">Allow notification access first. Choose which apps Capri can announce. In Do not disturb she stays quiet; music controls still work. The app list includes launchable and recently observed apps.</string>
+    <string name="notice_permission">Notification access</string>
+    <string name="notice_quiet">Do not disturb</string>
+    <string name="notice_scope">Announce notifications from</string>
+    <string name="notice_all">All apps</string>
+    <string name="notice_selected">Selected apps</string>
+    <string name="notice_choose_apps">Choose apps…</string>
 </resources>

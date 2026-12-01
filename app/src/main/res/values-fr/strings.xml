@@ -888,4 +888,12 @@
     <string name="screen_interval">Intervalle de capture</string>
     <string name="stream_interval">Intervalle du stream</string>
     <string name="interval_free">Avec l’IA gratuite, les intervalles inférieurs à 45 s passent à 45 s.</string>
+    <string name="notice_settings">Alertes de notifications</string>
+    <string name="notice_settings_how">Autorise d’abord l’accès aux notifications. Choisis les applis que Capri peut annoncer. Ne pas déranger la rend silencieuse ; les commandes musicales restent actives. La liste comprend les applis lançables et récemment vues.</string>
+    <string name="notice_permission">Accès aux notifications</string>
+    <string name="notice_quiet">Ne pas déranger</string>
+    <string name="notice_scope">Annoncer les notifications de</string>
+    <string name="notice_all">Toutes les applis</string>
+    <string name="notice_selected">Applis choisies</string>
+    <string name="notice_choose_apps">Choisir les applis…</string>
 </resources>

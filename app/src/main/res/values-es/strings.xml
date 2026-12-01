@@ -888,4 +888,12 @@
     <string name="screen_interval">Intervalo de pantalla</string>
     <string name="stream_interval">Intervalo del stream</string>
     <string name="interval_free">Con la IA gratis, los intervalos menores de 45 s se ajustan a 45 s.</string>
+    <string name="notice_settings">Avisos de notificaciones</string>
+    <string name="notice_settings_how">Primero permite el acceso a las notificaciones. Elige qué apps puede anunciar Capri. Con No molestar guarda silencio; los controles de música siguen funcionando. La lista incluye apps con icono y apps vistas recientemente.</string>
+    <string name="notice_permission">Acceso a notificaciones</string>
+    <string name="notice_quiet">No molestar</string>
+    <string name="notice_scope">Anunciar notificaciones de</string>
+    <string name="notice_all">Todas las apps</string>
+    <string name="notice_selected">Apps elegidas</string>
+    <string name="notice_choose_apps">Elegir apps…</string>
 </resources>
