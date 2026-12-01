@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.13.0
 
 - **✨ Novità**
+- La sua voce parla più veloce: la connessione a Fish Audio ed ElevenLabs si apre mentre la sua IA scrive, e la frase successiva viene richiesta mentre quella attuale suona, senza pause tra l'una e l'altra.
 - Scegli le app che Capri può annunciare e attiva Non disturbare quando vuoi silenzio.
 - Importa la musica scaricata e chiedi brani per titolo e artista; se un brano manca, Capri prova il servizio scelto.
 - Capri può scegliere un modello locale in base alla memoria e allo spazio disponibili.

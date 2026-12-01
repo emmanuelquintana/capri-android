@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.13.0
 
 - **✨ Novidades**
+- A voz dela fala mais rápido: a conexão com Fish Audio e ElevenLabs abre enquanto a IA escreve, e a próxima frase é pedida enquanto a atual toca, sem pausas entre elas.
 - Escolha os apps que Capri pode anunciar e ative Não perturbe quando quiser silêncio.
 - Importe suas músicas baixadas para pedir faixas por título e artista; se não estiverem na biblioteca, Capri tenta o serviço escolhido.
 - Capri pode escolher um modelo local conforme a memória e o espaço disponíveis.

@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.13.0
 
 - **✨ Tính năng mới**
+- Giọng của cô ấy nói nhanh hơn: kết nối tới Fish Audio và ElevenLabs được mở khi AI đang viết, và câu tiếp theo được yêu cầu trong lúc câu hiện tại đang phát, không bị ngắt quãng.
 - Chọn ứng dụng Capri được thông báo và bật Không làm phiền khi bạn muốn yên tĩnh.
 - Nhập nhạc đã tải để yêu cầu bài hát theo tên và nghệ sĩ; nếu không có trong thư viện, Capri thử dịch vụ đã chọn.
 - Capri có thể chọn mô hình cục bộ theo RAM và dung lượng còn trống.

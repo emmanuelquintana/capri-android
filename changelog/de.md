@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.13.0
 
 - **✨ Neu**
+- Ihre Stimme spricht schneller: Die Verbindung zu Fish Audio und ElevenLabs wird geöffnet, während ihre KI schreibt, und der nächste Satz wird angefordert, während der aktuelle läuft – ohne Pausen dazwischen.
 - Wähle Apps für Capris Hinweise und schalte Nicht stören ein, wenn du Ruhe möchtest.
 - Importiere heruntergeladene Musik und frage nach Titel und Interpret. Fehlt ein Lied in der Bibliothek, versucht Capri den gewählten Dienst.
 - Capri kann ein lokales Modell nach RAM und freiem Speicher auswählen.
