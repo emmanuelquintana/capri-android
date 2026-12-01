@@ -148,15 +148,15 @@ export function sharing() {
     done(app, answer, !!res?.ok);
   }
   // "Capri, ¿qué canción es esta?": she listens for 10 s (Ears.kt: her ears step aside meanwhile), then hears it
-  async function song(quote) {
+  async function song(quote, source = 'mic') {
     const { chat } = dev;
     await chat.start();
     if (!chat.open) return;
     for (let i = 0; i < 60 && chat.turn; i++) await new Promise((r) => setTimeout(r, 500));
     dev.panel.chatTurn({ quote: `🎧 ${quote}`, face: 'focus' });
-    const rec = await window.host.hearRecord(10);
+    const rec = await window.host.hearRecord(10, source);
     if (!rec?.audio) return dev.panel.stream((SAID2[dev.brain?.lang] || SAID2.en).nomic || '…', { done: true });
     return hear({ audio: rec.audio, format: 'wav', quote: `🎧 ${quote}`, text: quote });
   }
-  return { hear, song };
+  return { hear, song, video: (quote) => song(quote, 'system') };
 }

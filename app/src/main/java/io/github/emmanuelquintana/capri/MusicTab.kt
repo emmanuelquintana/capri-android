@@ -66,6 +66,29 @@ class MusicTab(private val activity: Activity) {
         }
     }
 
+    /** Import the phone's downloaded music (asks Android's audio permission the first time). */
+    fun scan() {
+        val permission = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO
+            else android.Manifest.permission.READ_EXTERNAL_STORAGE
+        if (activity.checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED) importDevice()
+        else activity.requestPermissions(arrayOf(permission), MUSIC_PERMISSION)
+    }
+
+    /** The answer to that permission (MainActivity.onRequestPermissionsResult). */
+    fun permissionAnswered(granted: Boolean) {
+        if (granted) importDevice() else web?.evaluateJavascript("window.capriMusicImportFailed?.()", null)
+    }
+
+    private fun importDevice() {
+        worker.execute {
+            val result = runCatching { MusicLibrary.importDownloads(activity.applicationContext) }
+            activity.runOnUiThread {
+                result.onSuccess { web?.evaluateJavascript("window.capriMusicImported?.($it)", null) }
+                    .onFailure { web?.evaluateJavascript("window.capriMusicImportFailed?.()", null) }
+            }
+        }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     private fun make() {
         val view = WebView(activity).apply {
@@ -109,6 +132,7 @@ class MusicTab(private val activity: Activity) {
         @JavascriptInterface
         fun info(): String = JSONObject()
             .put("lang", Lang.current(activity))
+            .put("motion", Store(activity).configString("motion") ?: "auto")
             .put("name", CapriSettings.name(activity))
             .put("game", query)
             .put("source", MusicLibrary.source(activity) ?: "local")
@@ -116,6 +140,10 @@ class MusicTab(private val activity: Activity) {
 
         @JavascriptInterface
         fun music(id: Int, op: String, input: String) {
+            if (op == "scan") {
+                activity.runOnUiThread { scan(); reply(id, Result.success(true)) }
+                return
+            }
             if (op == "pick") {
                 activity.runOnUiThread {
                     val result = runCatching {
@@ -148,3 +176,5 @@ class MusicTab(private val activity: Activity) {
         fun done() {}
     }
 }
+
+private const val MUSIC_PERMISSION = 408

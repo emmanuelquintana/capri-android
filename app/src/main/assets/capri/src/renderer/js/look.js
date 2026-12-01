@@ -5,13 +5,11 @@
 // disk), her eyes on the window in front while a scanline sweeps it, and one or two sentences from
 // her AI, in character. Her chat remembers what she said, for a while.
 
-import { fmt, rand } from './util.js';
+import { fmt } from './util.js';
+import { lookInterval } from '../../../../android/look-interval.js';
 import { clean, mood } from './chat.js';
 
-const FIRST_AFTER = 2 * 60 * 1000; // turned on: her first look a couple of minutes later
-const EVERY = [8, 15];             // then every 8 to 15 minutes…
 const ACTIVE_MS = 90 * 1000;       // …if you're at your PC (the pointer moved lately)…
-const SAME_WINDOW_MS = 25 * 60 * 1000; // …and on another window than last time (or a good while later)
 // what her AI is asked about the picture
 const PROMPT = 'This is a picture of the user\'s screen right now. If you see a small figure with a big red mane, that\'s you: leave it out. Name one concrete thing you really see on it (the app or website, a title, a picture, a word), then react to it in character: curious, playful or teasing. One or two short sentences, talking to them.';
 
@@ -32,16 +30,23 @@ export class Look {
     this.nextAt = 0;
     this.lastFg = null;
     this.lastAt = 0;
-    setInterval(() => this.tick(), 30000);
+    this.intervalMs = 300000;
+    this.streaming = false;
+    this.tickTimer = setInterval(() => this.tick(), 3000);
   }
 
   get t() {
     return this.brain.t.look;
   }
 
-  configure({ watchScreen, lookAsked }) {
+  configure({ watchScreen, lookAsked, lookIntervalSec, provider, streaming }) {
     const on = Boolean(watchScreen);
-    if (on && !this.auto) this.nextAt = Date.now() + FIRST_AFTER;
+    const oldInterval = this.intervalMs;
+    this.intervalMs = lookInterval(lookIntervalSec, provider);
+    this.provider = provider;
+    this.streaming = Boolean(streaming);
+    if (on && !this.auto) this.nextAt = Date.now() + this.intervalMs;
+    else if (on && oldInterval !== this.intervalMs) this.nextAt = Math.max(Date.now(), this.lastAt + this.intervalMs);
     this.auto = on;
     this.asked = Boolean(lookAsked);
   }
@@ -86,13 +91,11 @@ export class Look {
     this.now({ manual: true });
   }
 
-  // On her own: now and then, when you're there, on another window than last time, and she's free.
+  // On her own: at the selected interval, when you are there and she is free.
   tick() {
-    if (!this.auto || !this.asked || this.looking || Date.now() < this.nextAt) return;
+    if (!this.auto || !this.asked || this.looking || this.streaming || Date.now() < this.nextAt || Date.now() - this.lastAt < this.intervalMs) return;
     if (this.active() > ACTIVE_MS || !this.free()) return;
-    const fg = this.capri.windows.fg;
-    if (fg === this.lastFg && Date.now() - this.lastAt < SAME_WINDOW_MS) return;
-    this.nextAt = Date.now() + rand(EVERY[0], EVERY[1]) * 60 * 1000;
+    this.nextAt = Date.now() + this.intervalMs;
     this.now();
   }
 
@@ -117,7 +120,7 @@ export class Look {
   }
 
   async now({ manual = false } = {}) {
-    if (this.looking) return;
+    if (this.looking || (!manual && (this.streaming || (this.provider === 'pollinations' && Date.now() - this.lastAt < 45000)))) return;
     this.looking = true;
     const t = this.t;
     try {

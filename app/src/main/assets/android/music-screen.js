@@ -21,6 +21,7 @@ window.capriMusicImported = () => player.importDone();
 // inside the app's music tab (?embed): no screen of its own to go back from
 const embedded = new URLSearchParams(location.search).has('embed');
 document.body.classList.toggle('music-embedded', embedded);
+window.capriMusicImportFailed = () => player.importFailed();
 document.querySelector('#musicBack').addEventListener('click', () => window.CapriPage.done());
 window.capriMusicShown = () => player.show();
 window.capriMusicFind = (text) => player.find(text);

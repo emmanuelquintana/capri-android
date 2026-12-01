@@ -52,6 +52,61 @@ class Eyes(private val service: CapriService) {
         return Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
     }
 
+    /**
+     * (1.13.0, community: "que escuche el audio de los videos") what is playing on the phone for [seconds] seconds, as a
+     * base64 WAV, taken from the system's own sound (Android 10+, with the same capture permission as her eyes).
+     * Apps that forbid being captured come out silent. Null if it can't (old Android, no mic permission, you said no).
+     * Blocking: never on the main thread.
+     */
+    @android.annotation.SuppressLint("MissingPermission")
+    fun playbackAudio(seconds: Int): String? {
+        if (android.os.Build.VERSION.SDK_INT < 29 || !Ears.allowed(service)) return null
+        if (projection == null && !start()) return null
+        val p = projection ?: return null
+        var rec: android.media.AudioRecord? = null
+        try {
+            val rate = 16_000
+            val config = android.media.AudioPlaybackCaptureConfiguration.Builder(p)
+                .addMatchingUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                .addMatchingUsage(android.media.AudioAttributes.USAGE_GAME)
+                .addMatchingUsage(android.media.AudioAttributes.USAGE_UNKNOWN).build()
+            val min = android.media.AudioRecord.getMinBufferSize(rate, android.media.AudioFormat.CHANNEL_IN_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT)
+            rec = android.media.AudioRecord.Builder()
+                .setAudioPlaybackCaptureConfig(config)
+                .setAudioFormat(android.media.AudioFormat.Builder().setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT)
+                    .setSampleRate(rate).setChannelMask(android.media.AudioFormat.CHANNEL_IN_MONO).build())
+                .setBufferSizeInBytes(maxOf(min, rate)).build()
+            if (rec.state != android.media.AudioRecord.STATE_INITIALIZED) return null
+            val pcm = ByteArrayOutputStream()
+            val buf = ByteArray(rate / 5)
+            rec.startRecording()
+            val end = System.currentTimeMillis() + seconds * 1000L
+            while (System.currentTimeMillis() < end) {
+                val n = rec.read(buf, 0, buf.size)
+                if (n < 0) break
+                pcm.write(buf, 0, n)
+            }
+            val data = pcm.toByteArray()
+            // nothing but silence (a protected app, or nothing playing): not worth sending
+            var peak = 0
+            for (i in 0 until data.size - 1 step 2) peak = maxOf(peak, kotlin.math.abs(((data[i].toInt() and 0xff) or (data[i + 1].toInt() shl 8)).toShort().toInt()))
+            if (peak < 200) return null
+            val head = java.nio.ByteBuffer.allocate(44).order(java.nio.ByteOrder.LITTLE_ENDIAN).apply {
+                put("RIFF".toByteArray()); putInt(36 + data.size); put("WAVE".toByteArray())
+                put("fmt ".toByteArray()); putInt(16); putShort(1); putShort(1); putInt(rate); putInt(rate * 2); putShort(2); putShort(16)
+                put("data".toByteArray()); putInt(data.size)
+            }.array()
+            return Base64.encodeToString(head + data, Base64.NO_WRAP)
+        } catch (e: Exception) {
+            Diag.add("W", "eyes: playback audio ${e.message}")
+            return null
+        } finally {
+            runCatching { rec?.stop() }
+            runCatching { rec?.release() }
+            if (!live) stop()
+        }
+    }
+
     /** Live on: asks you now (Android's dialog), keeps seeing until off. False if you said no. */
     fun startLive(): Boolean {
         live = true

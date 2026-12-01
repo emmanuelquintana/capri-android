@@ -5,6 +5,11 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.13.0
 
 - **✨ Nouveautés**
+- Choisis les applis que Capri peut annoncer et active Ne pas déranger pour retrouver le silence.
+- Importe ta musique téléchargée pour demander des titres par nom et artiste ; si un titre manque, Capri essaie le service choisi.
+- Capri peut choisir un modèle local selon la mémoire et l’espace disponibles.
+- Connecte un direct YouTube avec ta clé pour lire son chat ; Twitch et TikTok utilisent encore l’écran.
+- Essaie la conversation continue sur Android ; l’interruption dépend de l’annulation d’écho de l’appareil.
 - **Boutique communautaire de skins:** dans sa Garde-robe, un nouveau bouton ouvre des skins faites par la communauté. Chacune indique qui l’a créée et si elle a été faite avec l’IA ou dessinée à la main, et tu peux lui donner ton cœur. Trie-les par les plus aimées ou les plus récentes. Seul un aperçu léger s’affiche : la skin complète se télécharge quand tu l’ajoutes, puis elle reste dans ses tenues pour la lui mettre quand tu veux.
 - Vérification renforcée des mises à jour et des modèles vocaux. Réassocie tes hooks Termux une fois. Les statistiques sont facultatives et Ollama sur un autre appareil utilise HTTPS.
 - **Musique, écoute et réglages.** Ajoute tes fichiers ou connecte Spotify Connect. Recherche dans TIDAL et Deezer. Capri attend mieux les pauses et tu peux chercher dans les réglages.
@@ -15,12 +20,18 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Double toucher pour la caresser** et **Pause** dans son menu rapide : elle part 5, 15, 30 min ou 1 h et revient toute seule.
 - **Regarde mon écran** sous le champ de texte du chat, et l'attente avant la capture va jusqu'à 10 s. Ce qu'elle dit de ton écran reste dans le chat pour que tu puisses lui répondre.
 - **Tes applis :** choisis l'appli de musique et celle de vidéo au lieu de celles par défaut. « Mets une alarme à 7 h » crée le rappel. Si tu passes des jours sans lui parler, elle est un peu jalouse à ton retour (désactivable dans Toi › Comment elle te traite).
+- Choisis la fréquence de lecture de l’écran et du stream ; l’IA gratuite respecte un minimum de 45 secondes.
+- Dis « écoute cette vidéo » et Capri entend ce qui joue sur ton téléphone (YouTube, TikTok…) et te dit ce qu’on y dit. Il faut Android 10 ou plus, l’autorisation du micro, la capture d’écran et une clé Gemini ; certaines applis bloquent l’enregistrement de leur son.
+- Dis « Capri, chante » et elle te chante une petite chanson à elle pour te remonter le moral.
 
 - **🛠️ Bugs corrigés**
 - On peut de nouveau toucher « Accepter » sur l'autorisation de capture d'écran : Capri s'écarte pendant qu'elle s'affiche.
 - L'icône d'une appli désinstallée ne reste plus flottante à l'écran.
 - « Signaler un bug » ne dit plus « pas possible maintenant » quand le compteur échoue.
 - L'appli se ferme moins toute seule : si Android refuse son démarrage, elle essaie autrement et laisse la raison dans le journal.
+- Capri essaie d’utiliser le micro du casque et actualise l’écoute quand les périphériques d’entrée changent.
+- La voix locale rejette les échantillons invalides et les sons fortement saturés avant lecture.
+- Fish vérifie chaque phrase avant lecture et rejette les sons corrompus ou très saturés.
 
 ## 1.12.4
 

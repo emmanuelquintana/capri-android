@@ -1654,7 +1654,7 @@ window.host = {
   chatLogAdd: (m) => send('chatlog:add', m), // (1.13.0) community.js: what she said about your screen
   lookSay: after((request) => sayAboutSnap(request || {})),
   hearSay: after((request) => hearSound(request || {})), // (1.12.0) a song or a sound, to Gemini
-  hearRecord: (seconds) => call('audio:record', { seconds: Math.min(15, Math.max(3, Number(seconds) || 10)) }).catch(() => null),
+  hearRecord: (seconds, source = 'mic') => call('audio:record', { seconds: Math.min(15, Math.max(3, Number(seconds) || 10)), source }).catch(() => null),
   // until when every model she looks with is resting (ran out): her live looks wait till then
   lookResting: () => aiResting(lookModels()),
   lookWhere: after(() => {
@@ -1815,6 +1815,10 @@ function gamerMode(on) {
 }
 
 on('settings:apply', async (p = {}) => {
+  for (const key of ['lookIntervalSec', 'streamIntervalSec']) {
+    const value = Number(p[key]);
+    if (Number.isFinite(value) && value >= 10 && value <= 600) updateConfig({ [key]: value });
+  }
   // (1.12.0) the model picked under each AI's key ("" = she chooses)
   if (p.models && typeof p.models === 'object') updateConfig({ models: { ...(cfg.models || {}), ...p.models } });
   if ('userName' in p) updateConfig({ userName: String(p.userName || '').trim().slice(0, 24) });
@@ -1901,6 +1905,8 @@ on('settings:apply', async (p = {}) => {
     const d = Math.round(Number(b?.d));
     updateConfig({ birthday: m >= 1 && m <= 12 && d >= 1 && d <= 31 ? { m, d } : null });
   }
+  if (typeof p.streamUrl === 'string' && p.streamUrl.length <= 500) updateConfig({ streamUrl: p.streamUrl.trim() });
+  if (typeof p.streamYoutubeKey === 'string' && (p.streamYoutubeKey === '' || /^(?:enc|dp|vault):[A-Za-z0-9+/=]+$/.test(p.streamYoutubeKey))) updateConfig({ streamYoutubeKey: p.streamYoutubeKey });
   if ('streaming' in p) window.dev?.stream?.set(Boolean(p.streaming));
   if (p.musicStay) updateConfig({ musicStay: String(p.musicStay) });
   if (('musicCard' in p || p.musicStay) && notes) notes.refreshMusic(); // shown or hidden now

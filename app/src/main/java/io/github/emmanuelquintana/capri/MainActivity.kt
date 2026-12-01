@@ -95,6 +95,26 @@ class MainActivity : Activity() {
         return btn
     }
 
+    /** Select which apps may prompt Capri to show or speak an announcement. */
+    private fun noticeAppsChoice(): View {
+        val btn = ui.button(getString(R.string.notice_choose_apps), Ui.Kind.LINE) {}
+        btn.setOnClickListener {
+            val pm = packageManager
+            val launchers = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+                .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+            val apps = (launchers + (CapriNotifications.instance?.noticeApps() ?: emptyList()))
+                .filter { it.first != packageName }.distinctBy { it.first }.sortedBy { it.second.lowercase() }
+            val chosen = NoticePolicy(this).selected.toMutableSet()
+            val checked = apps.map { it.first in chosen }.toBooleanArray()
+            android.app.AlertDialog.Builder(this).setTitle(R.string.notice_choose_apps)
+                .setMultiChoiceItems(apps.map { it.second }.toTypedArray(), checked) { _, i, on ->
+                    if (on) chosen.add(apps[i].first) else chosen.remove(apps[i].first)
+                }.setPositiveButton(android.R.string.ok) { _, _ -> NoticePolicy(this).selected = chosen }
+                .setNegativeButton(android.R.string.cancel, null).show()
+        }
+        return btn
+    }
+
     /** The same, with its labels as they are (a language's own name). */
     private fun <T> choiceText(options: List<Pair<String, T>>, current: () -> T, same: (T, T) -> Boolean, pick: (T) -> Unit): LinearLayout {
         val row = ui.row()
@@ -454,6 +474,11 @@ class MainActivity : Activity() {
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        // the audio library just allowed from the music tab: her import goes on
+        if (requestCode == 408 && ::music.isInitialized) {
+            music.permissionAnswered(grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED)
+            return
+        }
         // the microphone just allowed from "Turn on": her ears go on with it
         if (requestCode == Permissions.MIC && wantVoice && Ears.allowed(this)) Ears.setEnabled(this, true)
         wantVoice = false
@@ -1293,6 +1318,22 @@ class MainActivity : Activity() {
             }, ui.block(6))
         }, ui.block(16))
 
+        // Optional notifications use Android's access permission; quiet mode only mutes Capri's announcements.
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.label(getString(R.string.notice_settings), Hud.CYAN))
+            addView(ui.text(getString(R.string.notice_settings_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.button(getString(R.string.notice_permission), Ui.Kind.LINE) {
+                runCatching { startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
+            }, ui.block(8))
+            addView(ui.text(getString(R.string.notice_quiet), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { NoticePolicy(this@MainActivity).quiet }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).quiet = it }, ui.block(6))
+            addView(ui.text(getString(R.string.notice_scope), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(choice(listOf(R.string.notice_all to false, R.string.notice_selected to true),
+                { NoticePolicy(this@MainActivity).selectedOnly }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).selectedOnly = it }, ui.block(6))
+            addView(noticeAppsChoice(), ui.block(8))
+        }, ui.block(16))
+
         // peeking in your notification panel (1.9.0, PeekService.kt): only with Android's Accessibility,
         // off unless you turn it on there (not in the Play version)
         if (BuildConfig.PEEK) addView(ui.card(Hud.RED).apply {
@@ -1444,6 +1485,14 @@ class MainActivity : Activity() {
             }, ui.block(8))
             showOnly()
             choices.add(showOnly)
+            addView(ui.text(getString(R.string.talk_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.talk_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Ears.conversation }, { a, b -> a == b }) { on ->
+                Ears.setConversation(this@MainActivity, on)
+                if (on && !Ears.conversation) Toast.makeText(this@MainActivity, R.string.talk_need, Toast.LENGTH_LONG).show()
+            }, ui.block(6))
+
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)
             addView(ui.text(getString(R.string.voice_filter), 14f, Hud.PAPER, ui.head), ui.block(16))
@@ -1507,6 +1556,30 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.cv_engines), 14f, Hud.PAPER, ui.head).also { voiceSpots["engines"] = it }, ui.block(16))
             addView(ui.text(getString(R.string.cv_engines_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(ui.text("", 13f, Hud.YELLOW, ui.mono).apply { visibility = View.GONE; dlViews += this }, ui.block(6))
+            addView(ui.text(getString(R.string.voice_auto_space_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            addView(ui.button(getString(R.string.voice_auto_space), Ui.Kind.LINE) {
+                val selected = if (CapriNeural.unsupported() == null) CapriNeural.recommended(this@MainActivity) else null
+                if (selected == null) Toast.makeText(this@MainActivity, getString(R.string.voice_auto_space_none), Toast.LENGTH_LONG).show()
+                else {
+                    val label = getString(when (selected.id) { "q4" -> R.string.cv_var_q4; "q8" -> R.string.cv_var_q8; else -> R.string.cv_var_bf16 })
+                    android.app.AlertDialog.Builder(this@MainActivity)
+                        .setMessage(getString(R.string.voice_auto_space_confirm, label, android.text.format.Formatter.formatFileSize(this@MainActivity, selected.bytes)))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .setPositiveButton(android.R.string.ok) { _, _ ->
+                            fun select() { CapriSettings.set(this@MainActivity, "voiceNeuralModel", selected.id); CapriNeural.release("variant"); choices.forEach { it() } }
+                            voiceJob(getString(R.string.dl_engine, label)) { done ->
+                                fun finishModel(err: String?) {
+                                    if (err != null) done(err)
+                                    else if (!CapriNeural.profileInstalled(this@MainActivity, "es-MX") || !CapriNeural.profileInstalled(this@MainActivity, "en-US"))
+                                        CapriNeural.downloadProfiles(this@MainActivity) { profileErr -> if (profileErr == null) select(); done(profileErr) }
+                                    else { select(); done(null) }
+                                }
+                                if (CapriNeural.installed(this@MainActivity, selected)) finishModel(null)
+                                else CapriNeural.download(this@MainActivity, selected, ::finishModel)
+                            }
+                        }.show()
+                }
+            }, ui.block(8))
             for (v in CapriNeural.VARIANTS) {
                 val line = ui.text("", 14f, Hud.PAPER, ui.head)
                 val note = ui.text("", 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
@@ -2368,6 +2441,11 @@ class MainActivity : Activity() {
                 lookBtn.postDelayed({ refresh() }, 1500)
             }
             addView(lookBtn, ui.block(8))
+            addView(ui.text(getString(R.string.screen_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
+            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "45 s" to 45.0), listOf("1 min" to 60.0, "5 min" to 300.0, "10 min" to 600.0))) {
+                addView(choiceText(row, { Store(this@MainActivity).configNumber("lookIntervalSec", 300.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "lookIntervalSec", it) }, ui.block(4))
+            }
             // (1.12.0, community: "una opción para aumentar el delay… el teclado y el globo de Capri se quedan en medio
             // de la pantalla y el escaneo se toma de inmediato") a wait before she takes the picture (look, translate)
             addView(ui.text(getString(R.string.settings_snap_delay), 14f, Hud.PAPER, ui.head), ui.block(14))
@@ -2429,6 +2507,36 @@ class MainActivity : Activity() {
                 { CapriService.running && Store(this@MainActivity).configFlag("streaming", false) }, { a, b -> a == b }) {
                 if (!CapriService.running) Toast.makeText(this@MainActivity, R.string.settings_streaming_start, Toast.LENGTH_LONG).show()
                 else CapriSettings.set(this@MainActivity, "streaming", it)
+            }, ui.block(6))
+            addView(ui.text(getString(R.string.stream_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
+            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "45 s" to 45.0), listOf("1 min" to 60.0, "5 min" to 300.0, "10 min" to 600.0))) {
+                addView(choiceText(row, { Store(this@MainActivity).configNumber("streamIntervalSec", 45.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "streamIntervalSec", it) }, ui.block(4))
+            }
+            addView(ui.text(getString(R.string.live_link_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
+            val streamUrl = ui.field(getString(R.string.live_link_url)).apply {
+                setText(Store(this@MainActivity).configString("streamUrl") ?: "")
+                filters = arrayOf(android.text.InputFilter.LengthFilter(500))
+            }
+            val streamKey = ui.field(getString(R.string.live_link_key), secret = true).apply {
+                filters = arrayOf(android.text.InputFilter.LengthFilter(300))
+            }
+            addView(streamUrl, ui.block(6)); addView(streamKey, ui.block(6))
+            addView(ui.button(getString(R.string.live_link_save), Ui.Kind.LINE) {
+                val input = streamKey.text.toString().trim()
+                val sealed = if (input.isEmpty()) null else runCatching { Store(this@MainActivity).seal(input) }.getOrNull()
+                if (input.isNotEmpty() && sealed == null) Toast.makeText(this@MainActivity, R.string.live_link_error, Toast.LENGTH_LONG).show()
+                else {
+                    if (sealed != null) CapriSettings.set(this@MainActivity, "streamYoutubeKey", sealed)
+                    CapriSettings.set(this@MainActivity, "streamUrl", streamUrl.text.toString().trim())
+                    streamKey.setText("")
+                    Toast.makeText(this@MainActivity, R.string.live_link_saved, Toast.LENGTH_SHORT).show()
+                }
+            }, ui.block(8))
+            addView(ui.button(getString(R.string.live_link_forget), Ui.Kind.LINE) {
+                CapriSettings.set(this@MainActivity, "streamYoutubeKey", "")
+                streamKey.setText("")
+                Toast.makeText(this@MainActivity, R.string.live_link_saved, Toast.LENGTH_SHORT).show()
             }, ui.block(6))
         }, ui.block(16))
 
