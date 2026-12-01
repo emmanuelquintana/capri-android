@@ -196,6 +196,8 @@ data class VoicePlaybackEvent(
 enum class ClipPlaybackResult { QUEUED, NEEDS_TTS, BUSY }
 
 /** Main-thread player. A pack and player can be used without constructing QwenVoice. */
+private const val LEAD_SKIP_MS = 150
+
 class CapriVoiceClipPlayer(private val library: VoiceClipLibrary) : AutoCloseable {
     private val main = Handler(Looper.getMainLooper())
     private var active: MediaPlayer? = null
@@ -239,7 +241,9 @@ class CapriVoiceClipPlayer(private val library: VoiceClipLibrary) : AutoCloseabl
             player.setOnCompletionListener {
                 if (active === it) terminal?.invoke(VoicePlaybackState.VOICE_FINISHED, clip.durationMs, null)
             }
-            player.setOnPreparedListener {
+            // (1.13.0, Emma: "tarda en empezar a hablar") every recorded phrase starts with 180 to 330 ms of silence
+            // (measured on the 9.2.0 packs, es and en): playback starts 150 ms in, so her first word is heard sooner
+            val begin = { it: MediaPlayer ->
                 if (active === it) {
                     try {
                         it.setVolume(volume, volume)
@@ -247,17 +251,26 @@ class CapriVoiceClipPlayer(private val library: VoiceClipLibrary) : AutoCloseabl
                         it.start()
                     } catch (error: RuntimeException) {
                         terminal?.invoke(VoicePlaybackState.VOICE_ERROR, 0, error.message)
-                        return@setOnPreparedListener
                     }
-                    progress = object : Runnable {
-                        override fun run() {
-                            if (active !== it) return
-                            emit(VoicePlaybackState.VOICE_PROGRESS, it.currentPosition)
-                            if (active === it) main.postDelayed(this, 100)
+                    if (active === it) {
+                        progress = object : Runnable {
+                            override fun run() {
+                                if (active !== it) return
+                                emit(VoicePlaybackState.VOICE_PROGRESS, it.currentPosition)
+                                if (active === it) main.postDelayed(this, 100)
+                            }
                         }
+                        emit(VoicePlaybackState.VOICE_STARTED)
+                        if (active === it) progress?.let { tick -> main.postDelayed(tick, 100) }
                     }
-                    emit(VoicePlaybackState.VOICE_STARTED)
-                    if (active === it) progress?.let { tick -> main.postDelayed(tick, 100) }
+                }
+            }
+            player.setOnSeekCompleteListener { begin(it) }
+            player.setOnPreparedListener {
+                if (active === it) {
+                    if (it.duration > LEAD_SKIP_MS + 600) {
+                        runCatching { it.seekTo(LEAD_SKIP_MS.toLong(), MediaPlayer.SEEK_CLOSEST) }.onFailure { _ -> begin(it) }
+                    } else begin(it)
                 }
             }
             player.prepareAsync()

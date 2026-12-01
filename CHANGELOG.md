@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.13.0
 
 - **✨ Novedades**
+- Su voz habla más rápido: la conexión con Fish Audio y ElevenLabs se abre mientras su IA escribe, y la frase siguiente se pide mientras suena la actual, sin pausas entre una y otra.
 - Elige de qué apps te avisa Capri y activa No molestar cuando quieras silencio.
 - Importa tu música descargada para pedir canciones por título y artista; si no está en tu biblioteca, Capri intenta el servicio elegido.
 - Capri puede elegir un modelo local según la memoria y el espacio disponibles.
