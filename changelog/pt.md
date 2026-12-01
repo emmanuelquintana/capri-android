@@ -20,20 +20,16 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Toque duplo para fazer carinho** e **Pausa** no menu rápido: ela sai por 5, 15, 30 min ou 1 h e volta sozinha.
 - **Olhar minha tela** abaixo do campo de texto do chat, e a espera antes da captura vai até 10 s. O que ela diz sobre sua tela fica no chat para você responder.
 - **Seus apps:** escolha o app de música e o de vídeo em vez dos padrão. «Põe um alarme às 7» cria o aviso. Se você passa dias sem falar com ela, ela fica com um pouco de ciúmes ao voltar (desliga em Você › Como ela te trata).
+- Defina o intervalo para olhar a tela e a live; a IA grátis usa no mínimo 45 segundos.
 
 - **🛠️ Erros corrigidos**
 - Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.
 - O ícone de um app desinstalado não fica mais flutuando na tela.
 - «Reportar uma falha» não diz mais «não é possível agora» quando o contador falha.
 - O app fecha menos sozinho: se o Android recusa a inicialização, ele tenta de outro jeito e deixa o motivo no registro.
-
-- **🛠️ Correções**
 - Capri tenta usar o microfone do fone conectado e atualiza a escuta quando os dispositivos de entrada mudam.
 - A voz local descarta amostras inválidas e áudio muito saturado antes da reprodução.
-
 - O Fish verifica cada frase antes de reproduzir e descarta áudio corrompido ou muito saturado.
-- **✨ Novidades**
-- Defina o intervalo para olhar a tela e a live; a IA grátis usa no mínimo 45 segundos.
 
 ## 1.12.4
 

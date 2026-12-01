@@ -20,20 +20,16 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Chạm hai lần để vuốt ve** và **Tạm nghỉ** trong menu nhanh: cô ấy đi 5, 15, 30 phút hoặc 1 giờ rồi tự quay lại.
 - **Nhìn màn hình** dưới ô nhập chat, và thời gian chờ trước khi chụp lên tới 10 giây. Những gì cô ấy nói về màn hình của bạn nằm lại trong chat để bạn trả lời.
 - **Ứng dụng của bạn:** chọn ứng dụng nhạc và video thay cho mặc định. «Đặt báo thức lúc 7 giờ» tạo lời nhắc. Nếu bạn nhiều ngày không nói chuyện, cô ấy hơi ghen khi bạn quay lại (tắt trong Bạn › Cách cô ấy đối xử với bạn).
+- Chọn khoảng xem màn hình và livestream; AI miễn phí có khoảng tối thiểu 45 giây.
 
 - **🛠️ Đã sửa lỗi**
 - Lại chạm được «Chấp nhận» ở quyền chụp màn hình: Capri tránh sang bên khi nó hiện ra.
 - Biểu tượng của ứng dụng đã gỡ không còn lơ lửng trên màn hình.
 - «Báo lỗi» không còn nói «hiện không thể» khi bộ đếm lỗi.
 - Ứng dụng ít tự đóng hơn: nếu Android từ chối khởi động, nó thử cách khác và ghi lý do vào nhật ký.
-
-- **🛠️ Sửa lỗi**
 - Capri thử dùng micrô tai nghe được kết nối và cập nhật chế độ nghe khi thiết bị đầu vào thay đổi.
 - Giọng cục bộ loại bỏ mẫu không hợp lệ và âm thanh méo nặng trước khi phát.
-
 - Fish kiểm tra từng câu trước khi phát và loại bỏ âm thanh hỏng hoặc méo nặng.
-- **✨ Có gì mới**
-- Chọn khoảng xem màn hình và livestream; AI miễn phí có khoảng tối thiểu 45 giây.
 
 ## 1.12.4
 

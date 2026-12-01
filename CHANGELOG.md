@@ -21,20 +21,16 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Doble toque para acariciarla** y **Pausa** en su menú rápido: se va 5 min, 15 min, 30 min o 1 h y vuelve sola.
 - **Ver mi pantalla** bajo el campo de texto del chat, y la espera antes de la captura llega hasta 10 s. Lo que dice sobre tu pantalla se queda en el chat para que puedas responderle.
 - **Tus apps:** elige la app de música y la de vídeo en lugar de las predeterminadas. «Ponme una alarma a las 7» crea el aviso. Si pasas días sin hablarle, se pone un poco celosa al volver (se apaga en Tú › Cómo te trata).
+- Configura cada cuánto mira la pantalla y revisa el stream; con la IA gratis se respeta un mínimo de 45 segundos.
 
 - **🛠️ Errores corregidos**
 - Ya se puede tocar «Aceptar» en el permiso de captura de pantalla: Capri se aparta mientras sale.
 - El icono de una app desinstalada ya no se queda flotando en la pantalla.
 - «Reportar un fallo» ya no dice «no es posible ahora» cuando el contador falla.
 - La app se cierra menos sola: si Android rechaza su arranque, lo intenta de otra forma y deja el motivo en el registro.
-
-- **🛠️ Errores corregidos**
 - Capri intenta usar el micrófono de los audífonos conectados y actualiza la escucha al cambiar los dispositivos de entrada.
 - La voz local descarta muestras inválidas y audio gravemente saturado antes de reproducirlo.
-
 - Fish valida cada frase antes de reproducirla y descarta audio corrupto o muy saturado.
-- **✨ Novedades**
-- Configura cada cuánto mira la pantalla y revisa el stream; con la IA gratis se respeta un mínimo de 45 segundos.
 
 ## 1.12.4
 

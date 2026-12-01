@@ -20,20 +20,16 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Double toucher pour la caresser** et **Pause** dans son menu rapide : elle part 5, 15, 30 min ou 1 h et revient toute seule.
 - **Regarde mon écran** sous le champ de texte du chat, et l'attente avant la capture va jusqu'à 10 s. Ce qu'elle dit de ton écran reste dans le chat pour que tu puisses lui répondre.
 - **Tes applis :** choisis l'appli de musique et celle de vidéo au lieu de celles par défaut. « Mets une alarme à 7 h » crée le rappel. Si tu passes des jours sans lui parler, elle est un peu jalouse à ton retour (désactivable dans Toi › Comment elle te traite).
+- Choisis la fréquence de lecture de l’écran et du stream ; l’IA gratuite respecte un minimum de 45 secondes.
 
 - **🛠️ Bugs corrigés**
 - On peut de nouveau toucher « Accepter » sur l'autorisation de capture d'écran : Capri s'écarte pendant qu'elle s'affiche.
 - L'icône d'une appli désinstallée ne reste plus flottante à l'écran.
 - « Signaler un bug » ne dit plus « pas possible maintenant » quand le compteur échoue.
 - L'appli se ferme moins toute seule : si Android refuse son démarrage, elle essaie autrement et laisse la raison dans le journal.
-
-- **🛠️ Corrections**
 - Capri essaie d’utiliser le micro du casque et actualise l’écoute quand les périphériques d’entrée changent.
 - La voix locale rejette les échantillons invalides et les sons fortement saturés avant lecture.
-
 - Fish vérifie chaque phrase avant lecture et rejette les sons corrompus ou très saturés.
-- **✨ Nouveautés**
-- Choisis la fréquence de lecture de l’écran et du stream ; l’IA gratuite respecte un minimum de 45 secondes.
 
 ## 1.12.4
 

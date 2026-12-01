@@ -20,20 +20,16 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Doppeltippen zum Streicheln** und **Pause** im Schnellmenü: Sie geht für 5, 15, 30 Min. oder 1 Std. und kommt von selbst zurück.
 - **Schau auf meinen Bildschirm** unter dem Textfeld des Chats, und die Wartezeit vor dem Bild geht bis 10 s. Was sie zu deinem Bildschirm sagt, bleibt im Chat, damit du antworten kannst.
 - **Deine Apps:** Wähle die Musik- und die Video-App statt der Standard-Apps. „Stell einen Wecker auf 7“ legt die Erinnerung an. Wenn du Tage nicht mit ihr sprichst, ist sie bei deiner Rückkehr ein bisschen eifersüchtig (abschaltbar unter Du › Wie sie dich behandelt).
+- Lege die Abstände für Bildschirm und Stream fest; die kostenlose KI nutzt mindestens 45 Sekunden.
 
 - **🛠️ Behobene Fehler**
 - „Zulassen“ bei der Bildschirmaufnahme-Berechtigung lässt sich wieder antippen: Capri weicht aus, solange sie erscheint.
 - Das Symbol einer deinstallierten App bleibt nicht mehr auf dem Bildschirm hängen.
 - „Fehler melden“ sagt nicht mehr „gerade nicht möglich“, wenn der Zähler ausfällt.
 - Die App schließt sich seltener von selbst: Lehnt Android den Start ab, versucht sie es anders und schreibt den Grund ins Protokoll.
-
-- **🛠️ Fehler behoben**
 - Capri versucht das Mikrofon eines verbundenen Headsets zu verwenden und aktualisiert das Zuhören bei geänderten Eingabegeräten.
 - Die lokale Stimme verwirft ungültige Samples und stark übersteuertes Audio vor der Wiedergabe.
-
 - Fish prüft jeden Satz vor der Wiedergabe und verwirft beschädigtes oder stark übersteuertes Audio.
-- **✨ Neu**
-- Lege die Abstände für Bildschirm und Stream fest; die kostenlose KI nutzt mindestens 45 Sekunden.
 
 ## 1.12.4
 

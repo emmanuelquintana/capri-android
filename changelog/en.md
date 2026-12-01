@@ -20,20 +20,16 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Double tap to pet her** and **Pause** in her quick menu: she leaves for 5, 15, 30 min or 1 h and comes back on her own.
 - **Look at my screen** under the chat's text field, and the wait before the picture goes up to 10 s. What she says about your screen stays in the chat so you can answer her.
 - **Your apps:** pick the music app and the video app instead of the defaults. "Set an alarm for 7" makes the reminder. If you go days without talking to her, she's a little jealous when you're back (off in You › How she treats you).
+- Set how often she checks the screen and stream; free AI uses a minimum of 45 seconds.
 
 - **🛠️ Bugs fixed**
 - You can tap "Accept" on the screen capture permission again: Capri steps aside while it shows.
 - The icon of an uninstalled app no longer stays floating on screen.
 - "Report a bug" no longer says "not possible right now" when the counter fails.
 - The app closes on its own less: if Android refuses its start, it tries another way and leaves the reason in the log.
-
-- **🛠️ Bug fixes**
 - Capri attempts to use a connected headset microphone and refreshes listening when input devices change.
 - Local voice rejects invalid samples and severely clipped audio before playback.
-
 - Fish checks each sentence before playback and rejects corrupt or severely clipped audio.
-- **✨ What’s new**
-- Set how often she checks the screen and stream; free AI uses a minimum of 45 seconds.
 
 ## 1.12.4
 
