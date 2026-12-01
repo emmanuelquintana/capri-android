@@ -129,7 +129,8 @@ object MusicLibrary {
             }
             if (found.size > 1) { setSource(c, "local"); MainActivity.openMusic(c, query); return true }
         }
-        if (source(c) == "spotify" && Spotify.connected(c)) {
+        // (1.13.0) a song that isn't downloaded goes to Spotify when it's connected, whichever source was last on
+        if (Spotify.connected(c) && (source(c) == "spotify" || play)) {
             if (play && runCatching {
                 val id = Spotify.search(c, query).optJSONObject(0)?.optString("id") ?: return@runCatching false
                 Spotify.control(c, "play", id)

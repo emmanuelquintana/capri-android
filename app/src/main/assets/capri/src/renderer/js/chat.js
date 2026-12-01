@@ -9,7 +9,7 @@ import { parseCall } from '../../../../android/call-core.js';
 import { parseClock } from '../../../../android/clock-core.js';
 import { tidy } from './speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { pick, fmt } from './util.js';
-import { PICK_ASK } from './music-choice.js';
+import { PICK_ASK, changeSong } from './music-choice.js';
 import { ASSISTANT_NAMES } from './lines.js';
 import { parseReminder, parseWhen, clock } from './reminders.js';
 
@@ -537,6 +537,8 @@ export class Chat {
     const app = this.askedToClose(text);
     if (app) return { kind: 'close', name: app };
     if (GAME_ASK.test(text) && count <= 8) return { kind: 'open', text };
+    const changed = changeSong(text);
+    if (changed && !HER_PICK.test(changed)) return { kind: 'play', song: songOf(changed) };
     const start = MUSIC_START.exec(text.trim())?.[1];
     if (start && !HER_PICK.test(start)) return { kind: 'play', song: songOf(start.replace(/[\s.!?]+$/, '')) };
     const both = PLAY_AFTER.exec(text.trim());

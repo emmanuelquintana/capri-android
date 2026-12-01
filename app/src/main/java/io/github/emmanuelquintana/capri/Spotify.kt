@@ -166,11 +166,19 @@ object Spotify {
         return result
     }
 
+    /** A mid-size cover from Spotify's own image servers (https only), or "". */
+    private fun cover(images: JSONArray?): String {
+        val list = images ?: return ""
+        val pick = list.optJSONObject(if (list.length() > 1) 1 else 0) ?: return ""
+        return pick.optString("url").takeIf { it.startsWith("https://") }.orEmpty()
+    }
+
     private fun track(item: JSONObject) = JSONObject().put("id", item.optString("id")).put("title", item.optString("name"))
         .put("artist", item.optJSONArray("artists")?.let { list ->
             (0 until list.length()).mapNotNull { list.optJSONObject(it)?.optString("name") }.joinToString(", ")
         }.orEmpty())
         .put("duration", item.optLong("duration_ms"))
+        .put("image", cover(item.optJSONObject("album")?.optJSONArray("images")))
         .put("url", "https://open.spotify.com/track/${item.optString("id")}")
 
     fun playlists(c: Context): JSONArray {
@@ -182,7 +190,7 @@ object Spotify {
             val items = page.optJSONArray("items")
             for (n in 0 until (items?.length() ?: 0)) {
                 val p = items?.optJSONObject(n) ?: continue
-                result.put(JSONObject().put("id", p.optString("id")).put("name", p.optString("name"))
+                result.put(JSONObject().put("id", p.optString("id")).put("name", p.optString("name")).put("image", cover(p.optJSONArray("images")))
                     .put("total", p.optJSONObject("tracks")?.optInt("total") ?: p.optJSONObject("items")?.optInt("total") ?: 0))
             }
             path = page.optString("next").takeIf { it.startsWith("$API/") }?.removePrefix(API)
@@ -218,19 +226,49 @@ object Spotify {
                 put("offset", JSONObject().put("uri", "spotify:track:$id"))
             } else put("uris", JSONArray(listOf("spotify:track:$id")))
         }.toString()
-        withDevice(c) { api(c, "/me/player/play", "PUT", body) }
+        withDevice(c) { d -> api(c, "/me/player/play?device_id=$d", "PUT", body) }
     }
 
-    /** Runs [call]; with no active device (404) it picks one (this phone first) and tries again. */
-    private fun withDevice(c: Context, call: () -> Unit) {
-        try { call() } catch (e: IllegalStateException) {
+    private var mine: Pair<String, Long>? = null
+
+    /**
+     * (1.13.0, Emma: "empezó a reproducir en otro dispositivo con la misma cuenta") the Spotify device that is THIS phone:
+     * its name is the phone's own (Settings' device name or its model). Never "whichever was active": that was her other
+     * device. With the Spotify app closed the phone isn't listed, so the app is opened and the list asked again.
+     */
+    private fun target(c: Context): String {
+        mine?.let { if (SystemClock.elapsedRealtime() - it.second < 60_000) return it.first }
+        var opened = false
+        repeat(8) { attempt ->
+            val list = api(c, "/me/player/devices").optJSONArray("devices")
+            val devices = (0 until (list?.length() ?: 0)).mapNotNull { list?.optJSONObject(it) }.filter { !it.optBoolean("is_restricted") }
+            val names = listOfNotNull(
+                runCatching { android.provider.Settings.Global.getString(c.contentResolver, "device_name") }.getOrNull(),
+                android.os.Build.MODEL, android.os.Build.DEVICE,
+            ).map { it.lowercase() }.filter { it.length > 2 }
+            val phones = devices.filter { it.optString("type") in setOf("Smartphone", "Tablet") }
+            val pick = phones.firstOrNull { d -> names.any { d.optString("name").lowercase().contains(it) || it.contains(d.optString("name").lowercase()) } }
+                ?: phones.singleOrNull()
+            if (pick != null) { mine = pick.optString("id") to SystemClock.elapsedRealtime(); return pick.optString("id") }
+            if (!opened) {
+                opened = true
+                runCatching {
+                    c.packageManager.getLaunchIntentForPackage("com.spotify.music")?.let {
+                        c.startActivity(it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }
+                }
+            }
+            if (attempt < 7) Thread.sleep(1000)
+        }
+        error("device")
+    }
+
+    /** Runs [call] with this phone's device id; a 404 (the id went stale) looks it up again once. */
+    private fun withDevice(c: Context, call: (String) -> Unit) {
+        try { call(target(c)) } catch (e: IllegalStateException) {
             if (e.message != "device") throw e
-            val list = api(c, "/me/player/devices").optJSONArray("devices") ?: throw e
-            val devices = (0 until list.length()).mapNotNull { list.optJSONObject(it) }.filter { !it.optBoolean("is_restricted") }
-            val pick = devices.firstOrNull { it.optBoolean("is_active") } ?: devices.firstOrNull { it.optString("type") == "Smartphone" } ?: devices.firstOrNull() ?: throw e
-            api(c, "/me/player", "PUT", JSONObject().put("device_ids", JSONArray(listOf(pick.optString("id")))).put("play", false).toString())
-            Thread.sleep(500)
-            call()
+            mine = null
+            call(target(c))
         }
     }
 
@@ -242,9 +280,9 @@ object Spotify {
 
     fun control(c: Context, action: String, id: String = "", ms: Long = 0) {
         when (action) {
-            "play" -> if (id.isNotEmpty()) playTrack(c, id) else withDevice(c) { api(c, "/me/player/play", "PUT") }
-            "pause" -> withDevice(c) { api(c, "/me/player/pause", "PUT") }
-            "next", "previous" -> withDevice(c) { api(c, "/me/player/$action", "POST") }
+            "play" -> if (id.isNotEmpty()) playTrack(c, id) else withDevice(c) { d -> api(c, "/me/player/play?device_id=$d", "PUT") }
+            "pause" -> withDevice(c) { d -> api(c, "/me/player/pause?device_id=$d", "PUT") }
+            "next", "previous" -> withDevice(c) { d -> api(c, "/me/player/$action?device_id=$d", "POST") }
             "seek" -> api(c, "/me/player/seek?position_ms=${ms.coerceAtLeast(0)}", "PUT")
             "rewind" -> control(c, "seek", ms = (state(c).optLong("position") - 10_000).coerceAtLeast(0))
             "toggle" -> control(c, if (state(c).optBoolean("playing")) "pause" else "play")
