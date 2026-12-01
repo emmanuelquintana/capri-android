@@ -951,4 +951,34 @@
     <string name="player_redirect">Địa chỉ chuyển hướng (Redirect URI)</string>
     <string name="player_services">Dịch vụ khác</string>
     <string name="player_err">Không thể hoàn tất thao tác.</string>
+
+    <!-- (1.14.0) Casa inteligente: Home Assistant -->
+    <string name="g_home">Nhà thông minh</string>
+    <string name="g_home_short">Đèn, điều hòa, tivi và hơn nữa bằng giọng nói (Home Assistant, Alexa, Google Home)</string>
+    <string name="g_home_how">Kết nối ngôi nhà rồi nói «Capri, tắt đèn», «đặt điều hòa 22 độ» hay «mở rèm», bằng giọng nói hoặc trong chat của mình. Hoạt động qua Home Assistant, nơi bạn có thể nối Alexa, Google Home, Hue, IKEA, Tuya, Xiaomi và hầu hết thiết bị khác.</string>
+    <string name="home_card">Home Assistant</string>
+    <string name="home_url">Địa chỉ Home Assistant của bạn</string>
+    <string name="home_url_hint">http://homeassistant.local:8123</string>
+    <string name="home_token">Mã truy cập</string>
+    <string name="home_token_hint">Dán mã truy cập dài hạn của bạn vào đây</string>
+    <string name="home_state_none">Chưa kết nối.</string>
+    <string name="home_state_on">Đã kết nối với %1$s.</string>
+    <string name="home_connect">Kết nối</string>
+    <string name="home_reconnect">Lưu lại</string>
+    <string name="home_test">Kiểm tra</string>
+    <string name="home_test_ok">Ổn rồi: mình tìm thấy %1$d thiết bị có thể điều khiển.</string>
+    <string name="home_forget">Quên ngôi nhà</string>
+    <string name="home_saved">Xong, nhà đã được kết nối.</string>
+    <string name="home_err_badurl">Địa chỉ này không dùng được. Ví dụ: http://192.168.1.20:8123</string>
+    <string name="home_err_badtoken">Thiếu mã, hoặc Home Assistant không chấp nhận.</string>
+    <string name="home_err_offline">Mình không liên lạc được với Home Assistant. Bạn có cùng mạng Wi-Fi và nó đang bật không?</string>
+    <string name="home_err_notha">Địa chỉ có phản hồi nhưng không giống Home Assistant.</string>
+    <string name="home_err_other">Không được: %1$s</string>
+    <string name="home_how_title">Cách kết nối</string>
+    <string name="home_how_steps">1. Mở Home Assistant (trên trình duyệt hoặc ứng dụng).\n2. Chạm tên bạn ở góc dưới bên trái › Bảo mật › Mã truy cập dài hạn › Tạo mã.\n3. Sao chép, quay lại đây, dán vào ô trên cùng địa chỉ rồi chạm Kết nối.\nTrong Wi-Fi nhà, dùng địa chỉ mạng (http://192.168.x.x:8123 hoặc http://homeassistant.local:8123). Khi ở ngoài cần địa chỉ https (ví dụ Nabu Casa). Địa chỉ http chỉ được chấp nhận trong mạng của bạn.</string>
+    <string name="home_get">Cài Home Assistant</string>
+    <string name="home_alexa_title">Còn Alexa hay Google Home?</string>
+    <string name="home_alexa_how">Amazon và Google không cho ứng dụng khác điều khiển thiết bị của họ trực tiếp. Cách chạy được: đèn, ổ cắm, điều hòa và tivi của bạn (loại nào cũng được) thêm vào Home Assistant, nơi làm việc với hầu hết thương hiệu, và mình điều khiển từ đó. Nếu bạn đã có Alexa hay Google Home, thiết bị thường cũng thêm được vào Home Assistant (Cài đặt › Thiết bị &amp; dịch vụ).</string>
+    <string name="home_say_title">Bạn có thể nói</string>
+    <string name="home_say" formatted="false">• «Capri, tắt đèn» / «bật đèn phòng khách»\n• «đặt đèn 40%» / «đổi sang màu đỏ» / «sáng hơn»\n• «đặt điều hòa 22 độ»\n• «tắt tivi» / «mở rèm»\n• «bật cảnh xem phim»\n• «đèn phòng ngủ có bật không?»\nTên phòng là tên bạn đặt trong Home Assistant.</string>
 </resources>

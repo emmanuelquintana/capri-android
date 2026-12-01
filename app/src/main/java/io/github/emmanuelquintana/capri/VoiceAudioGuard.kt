@@ -29,20 +29,50 @@ internal object VoiceAudioGuard {
         val headers = listOf("RIFF", "OggS", "ID3", "{\"")
         if (headers.any { magic -> pcm.size >= magic.length && magic.indices.all { pcm[it] == magic[it].code.toByte() } }) return false
         var clipped = 0
+        var crossings = 0
+        var previous = 0
+        var sum = 0.0
+        var energy = 0.0
         for (i in pcm.indices step 2) {
             val sample = ((pcm[i].toInt() and 0xff) or (pcm[i + 1].toInt() shl 8)).toShort().toInt()
             if (abs(sample) >= 32735) clipped++
+            if ((sample < 0) != (previous < 0) && sample != 0) crossings++
+            if (sample != 0) previous = sample
+            sum += sample
+            energy += sample.toDouble() * sample
         }
-        return clipped.toLong() * 10 <= pcm.size / 2
+        val n = pcm.size / 2
+        return clipped.toLong() * 10 <= n && !noiseLike(n, crossings, sum / 32768.0, energy / (32768.0 * 32768.0))
+    }
+
+    /**
+     * (1.14.0, Emma: "ruidos raros que hacía aleatoriamente") audio that is neither clipped nor broken but isn't a
+     * voice either: static, a buzz, a wrong-format stream read as samples. A sentence of speech crosses zero in about
+     * 5 to 20 % of its samples; noise does so in a third or more, loudly, or sits far off the middle.
+     */
+    private fun noiseLike(count: Int, crossings: Int, sum: Double, energy: Double): Boolean {
+        if (count < 2400) return false // too short to say (a tenth of a second)
+        val rms = kotlin.math.sqrt(energy / count)
+        val mean = sum / count
+        if (abs(mean) > 0.25) return true
+        return rms >= 0.02 && crossings.toDouble() / count >= 0.35
     }
 
     fun safe(samples: FloatArray): Boolean {
         if (samples.isEmpty()) return false
         var clipped = 0
+        var crossings = 0
+        var previous = 0f
+        var sum = 0.0
+        var energy = 0.0
         for (sample in samples) {
             if (!sample.isFinite() || abs(sample) > 1.2f) return false
             if (abs(sample) >= 0.999f) clipped++
+            if ((sample < 0f) != (previous < 0f) && sample != 0f) crossings++
+            if (sample != 0f) previous = sample
+            sum += sample
+            energy += sample.toDouble() * sample
         }
-        return clipped.toLong() * 10 <= samples.size
+        return clipped.toLong() * 10 <= samples.size && !noiseLike(samples.size, crossings, sum, energy)
     }
 }

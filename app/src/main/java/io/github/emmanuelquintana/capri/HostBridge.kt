@@ -142,6 +142,10 @@ class HostBridge(private val service: CapriService) {
         "look:live" -> if (obj(args).optBoolean("on")) service.eyes.startLive() else service.eyes.stopLive().let { false }
         "look:changed" -> service.eyes.changed()
 
+        // (1.14.0) her house: Home Assistant's address and token are set in Ajustes › Casa inteligente (HomeAssistant.kt)
+        "home:status" -> HomeAssistant.status(service)
+        "home:request" -> obj(args).let { a -> HomeAssistant.request(service, a.optString("method", "GET"), a.optString("path"), a.optString("body").takeIf { b -> b.isNotEmpty() && b != "null" }) }
+
         // her hooks, her sounds, links
         "hooks:copy" -> obj(args).let { actions.copyHooksCommand(it.optString("assistant"), it.optBoolean("uninstall")) }
         "sounds:list" -> actions.sounds()

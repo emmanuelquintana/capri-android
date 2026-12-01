@@ -7,6 +7,7 @@
 import { extraAsk } from './asks.js';
 import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
+import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
 // (1.12.0) answering a chat from its notification, without opening the app
 const REPLY_ASK = /^(?:resp[oó]nde(?:le)?|contesta(?:le)?|reply|answer|r[ée]ponds|responda|responde|ответь|trả lời|返信して|antworte|rispondi)\s+(?:a |à |to |para |an |ae? )?(.{1,40}?)\s*(?:que |that |qu['’]|:|,)\s*(.+)$/iu;
 const REPLIED = {
@@ -490,6 +491,15 @@ async function handle(text, { toggleVisible, visible }) {
     const date = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     return answer(fill(t.date, { date }), 'look');
   }
+  // (1.14.0, Emma: "apaga las luces") her house: the lights, the fan, the AC, the TV, the blinds (home.js, Home Assistant).
+  // Before the flashlight: "la lámpara" / "ライト" are a lamp of the house here, unless you said flashlight outright.
+  if (!/linterna|flashlight|torche|lanterna|фонар|đèn pin|懐中電灯|taschenlampe|torcia/iu.test(text)) {
+    const house = dev.home?.asked?.(text);
+    if (house) {
+      const done = await dev.home.run(house).catch(() => null);
+      if (done?.line) return answer(done.line, done.face);
+    }
+  }
   if (TORCH.test(text)) {
     const want = OFF.test(text) ? false : ON.test(text) ? true : null;
     const res = await Promise.race([call('voice:torch', { on: want }), new Promise((r) => setTimeout(() => r(null), 4000))]).catch(() => null);
@@ -544,7 +554,16 @@ async function handle(text, { toggleVisible, visible }) {
     const news = await newsLine(lang);
     return answer(news.line.replace(/\n/g, ' '), news.ok ? 'smug' : 'aside');
   }
+  // (1.14.0) "mi ciudad es Guadalajara": where her weather is from
+  if (words <= 8) {
+    const city = await setCity(text, lang);
+    if (city) return answer(city.line, city.ok ? 'smug' : 'aside');
+  }
+  // (1.14.0) the weather, said by her (weather.js); her web search only when she can't get it
   if (WEATHER_ASK.test(text) && words <= 10) {
+    answer(t.wait[0], 'aside', text, false);
+    const sky = await weatherLine(text, lang);
+    if (sky.ok) return answer(sky.line, 'smug');
     send('open:url', { url: `https://www.google.com/search?q=${encodeURIComponent(WEATHER_SEARCH[lang])}` });
     return answer(t.weather, 'smug');
   }
@@ -557,7 +576,9 @@ async function handle(text, { toggleVisible, visible }) {
   const calling = words <= 6 && CALL_ASK.exec(text);
   if (calling) {
     const who = calling[1].replace(/[.!?]+$/, '').trim();
-    send('open:url', { url: 'tel:' });
+    // (1.14.0) "llama al 555 123 4567": the dialer with that number written (you press call); a name alone, the dialer
+    const digits = who.replace(/[^\d+]/g, '');
+    send('open:url', { url: digits.length >= 3 ? `tel:${digits}` : 'tel:' });
     return answer(fill(t.call, { who: who ? ` (${who})` : '' }), 'smug');
   }
   // gamer mode: she says so herself (host.js gamerMode), and her ears rest until it's off
@@ -594,7 +615,8 @@ async function handle(text, { toggleVisible, visible }) {
   if (!status.ok) return chat.start(); // nothing to talk with yet: her setup
   panel.say({ kind: 'info', face: 'aside', line: t.thinking, quote: text, hold: null });
   const id = Date.now();
-  const note = `(Note for you, never repeat it: this was said out loud and your answer will be read out loud, so answer in one to three short sentences, plain words, no lists. ${chat.languageNote()})`;
+  const house = dev.home?.brainText || ''; // (1.14.0) her house, when it's connected: her AI may end with a [[home: …]] tag
+  const note = `(Note for you, never repeat it: this was said out loud and your answer will be read out loud, so answer in one to three short sentences, plain words, no lists. ${chat.languageNote()}${house ? ` ${house}` : ''})`;
   const messages = [
     { role: 'system', content: chat.persona() },
     ...chat.history.slice(-20),
@@ -605,6 +627,9 @@ async function handle(text, { toggleVisible, visible }) {
   const res = await window.host.chatSend({ id, messages }).catch((err) => ({ ok: false, error: err.message }))
     .finally(() => waits.forEach(clearTimeout));
   if (!res?.ok) return answer(t.failed, 'wide');
+  // (1.14.0) what her AI turned on or off at home with its tag: done (clean() drops the tag from what's said)
+  const acted = house ? await dev.home.fromAnswer(res.text).catch(() => null) : null;
+  if (acted?.line) return answer(acted.line, acted.face);
   const said = clean(res.text) || '…';
   chat.history.push({ role: 'user', content: text });
   window.dev.chatVoiceSkip = true; // (said by answer(), not again by chatvoice.js)

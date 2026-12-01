@@ -966,4 +966,34 @@
     <string name="player_redirect">Adresse de retour (Redirect URI)</string>
     <string name="player_services">Autres services</string>
     <string name="player_err">Action impossible.</string>
+
+    <!-- (1.14.0) Casa inteligente: Home Assistant -->
+    <string name="g_home">Maison connectée</string>
+    <string name="g_home_short">Lumières, clim, télé et plus à la voix (Home Assistant, Alexa, Google Home)</string>
+    <string name="g_home_how">Connecte ta maison et dis-lui « Capri, éteins les lumières », « mets la clim à 22 degrés » ou « ouvre les volets », à voix haute ou dans son chat. Ça marche avec Home Assistant, auquel tu peux relier Alexa, Google Home, Hue, IKEA, Tuya, Xiaomi et presque tout le reste.</string>
+    <string name="home_card">Home Assistant</string>
+    <string name="home_url">Adresse de ton Home Assistant</string>
+    <string name="home_url_hint">http://homeassistant.local:8123</string>
+    <string name="home_token">Jeton d’accès</string>
+    <string name="home_token_hint">Colle ici ton jeton longue durée</string>
+    <string name="home_state_none">Pas encore connectée.</string>
+    <string name="home_state_on">Connectée à %1$s.</string>
+    <string name="home_connect">Connecter</string>
+    <string name="home_reconnect">Enregistrer à nouveau</string>
+    <string name="home_test">Tester</string>
+    <string name="home_test_ok">Tout va bien : j’ai trouvé %1$d appareils que je peux contrôler.</string>
+    <string name="home_forget">Oublier ma maison</string>
+    <string name="home_saved">C’est fait, ma maison est connectée.</string>
+    <string name="home_err_badurl">Cette adresse ne marche pas. Exemple : http://192.168.1.20:8123</string>
+    <string name="home_err_badtoken">Il manque le jeton, ou Home Assistant ne l’a pas accepté.</string>
+    <string name="home_err_offline">Je n’ai pas pu joindre Home Assistant. Es-tu sur le même Wi-Fi, et est-il allumé ?</string>
+    <string name="home_err_notha">Cette adresse répond, mais ça ne ressemble pas à un Home Assistant.</string>
+    <string name="home_err_other">Ça n’a pas marché : %1$s</string>
+    <string name="home_how_title">Comment la connecter</string>
+    <string name="home_how_steps">1. Ouvre Home Assistant (dans ton navigateur ou son appli).\n2. Touche ton nom en bas à gauche › Sécurité › Jetons d’accès longue durée › Créer un jeton.\n3. Copie-le, reviens ici, colle-le plus haut avec l’adresse et touche Connecter.\nSur ton Wi-Fi, utilise l’adresse de ton réseau (http://192.168.x.x:8123 ou http://homeassistant.local:8123). Hors de chez toi, il faut une adresse https (Nabu Casa par exemple). Une adresse http n’est acceptée qu’à l’intérieur de ton réseau.</string>
+    <string name="home_get">Installer Home Assistant</string>
+    <string name="home_alexa_title">Et Alexa ou Google Home ?</string>
+    <string name="home_alexa_how">Amazon et Google ne laissent pas d’autres applis contrôler directement leurs appareils. Ce qui marche : tes ampoules, prises, clims et télés (quels qu’ils soient) s’ajoutent à Home Assistant, qui parle à presque toutes les marques, et je les contrôle de là. Si tu as déjà Alexa ou Google Home, tes appareils peuvent souvent aussi s’ajouter à Home Assistant (Paramètres › Appareils et services).</string>
+    <string name="home_say_title">Ce que tu peux dire</string>
+    <string name="home_say" formatted="false">• « Capri, éteins les lumières » / « allume la lumière du salon »\n• « mets la lumière à 40 % » / « mets-la en rouge » / « plus de lumière »\n• « mets la clim à 22 degrés »\n• « éteins la télé » / « ouvre les volets »\n• « active la scène cinéma »\n• « la lumière de la chambre est allumée ? »\nLes noms des pièces sont ceux de ton Home Assistant.</string>
 </resources>

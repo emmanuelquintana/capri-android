@@ -495,6 +495,9 @@ export class Chat {
       const when = w && Date.now() < w.until && count <= 6 && parseWhen(text);
       if (when && when.at > Date.now()) return { kind: 'remind', at: when.at, text: w.text };
     }
+    // (after a reminder: "recuérdame apagar la luz" is that) (1.14.0) her house, said plainly: the lights, the fan, the AC, the TV, the blinds (home.js)
+    const house = window.dev?.home?.asked?.(text);
+    if (house) return house;
     const name = NAME_ASK.exec(text)?.[1];
     if (name) return { kind: 'name', name };
     const memo = MEMO_ASK.exec(text)?.[1]?.trim();
@@ -698,6 +701,7 @@ export class Chat {
   // Doing it now. Resolves with her line about it ({ line, face }), or null if there was nothing to do.
   async doNow(asked) {
     if (asked.kind === 'pc') return this.pcNow(asked);
+    if (asked.kind === 'home') return window.dev.home.run(asked);
     const { t } = this;
     const custom = this.brain.custom;
     if (asked.kind === 'remind') {
@@ -862,6 +866,9 @@ export class Chat {
     if (asked?.kind === 'remind') return undefined; // no time said: her answer asks when
     if (asked?.kind === 'close') return this.offerClose(asked.name, answer);
     if (asked && asked.kind !== 'open') return undefined; // music that didn't work out: nothing more to offer
+    // (1.14.0) her AI turned something on or off at home: a call to Home Assistant, only if it's one she may make
+    const house = window.dev?.home && /\[\[\s*home\s*:/i.test(raw) ? await window.dev.home.fromAnswer(raw) : null;
+    if (house?.tag) return house.line ? this.addLine(answer, house.line, house.face) : undefined;
     const closeTag = tagged(raw);
     if (closeTag) return wanted('close', text) ? this.offerClose(closeTag, answer) : undefined;
     const tag = TAG.exec(raw);
@@ -1017,6 +1024,8 @@ export class Chat {
       const soon = this.reminders.upcoming.slice(0, 6);
       if (soon.length) lines.push(`Reminders you're keeping for them: ${soon.map((r) => `${clock(r.at, this.brain.lang)}${r.text ? ` (${r.text})` : ''}`).join('; ')}.`);
     }
+    const house = window.dev?.home?.brainText;
+    if (house) lines.push(house);
     lines.push('Your system also searches the user\'s files when they ask you to find one, searches the web when they ask, takes screenshots, and starts Roblox games by name: what it did shows under your answer, so never make up file names or results.');
     lines.push('Apart from that, you can\'t see the user\'s screen or files, and you can\'t touch anything else on their PC (settings, files): if asked, say plainly that you can\'t, in character, and don\'t pretend to.');
     return lines;
@@ -1114,6 +1123,7 @@ export class Chat {
 export function clean(text) {
   return String(text)
     .replace(/<think>[\s\S]*?(<\/think>|$)/g, '')
+    .replace(/\[\[\s*home\s*:[\s\S]*?(\}\s*\]\]|$)/gi, '') // (1.14.0) her house tag holds JSON, which may hold "]"
     .replace(/\[\[[^\]]*(\]\]|$)/g, '') // her tags (read from the raw answer, never shown)
     .replace(/[*_`#]+/g, '')
     .replace(/[ \t]+\n/g, '\n')
