@@ -24,6 +24,15 @@ const REPLIED = {
 // (1.13.0, community: "que escuche el audio de los videos") "escucha este video": she hears what's playing on the phone
 const VIDEO_ASK = /(?:escucha|oye|qu[ée] (?:dice|dicen)(?: en)?) (?:este|ese|el) v[ií]deo|listen to (?:this|that|the) video|what(?:'s| is| are) (?:they|he|she) saying in (?:this|that|the) video|[ée]coute (?:cette|la) vid[ée]o|(?:escuta|ouve) (?:esse|este|o) v[ií]deo|послушай (?:это )?видео|nghe (?:video|clip) (?:này|đó)|この動画(?:を)?(?:聞いて|聴いて)|h[öo]r (?:dir )?(?:das|dieses) video an|ascolta (?:questo|il) video/iu;
 // (1.13.0, community: "Capri, canta") a few little songs of her own, for cheering you up (original lines, no one's lyrics)
+// (1.13.0, Emma: "más control del teléfono") the ringer by voice: vibrate or normal sound (Android lets any app do these two)
+const RINGER_VIBRATE = /(?:pon(?:te|lo)?|activa|cambia) (?:el (?:tel[ée]fono|celular|m[oó]vil) )?(?:en |a )?(?:modo )?vibraci[oó]n|(?:put|set|switch) (?:the |my )?(?:phone )?(?:to |on )?vibrate|mets? (?:le t[ée]l[ée]phone )?en (?:mode )?vibreur|(?:p[oô]e|coloca) (?:o celular )?(?:no |em )?(?:modo )?vibra[cç][aã]o|поставь на вибрацию|chuyển sang rung|バイブにして|auf vibration|in vibrazione/iu;
+const RINGER_NORMAL = /(?:quita(?:r)? la vibraci[oó]n|sonido normal|activa el sonido|pon(?:te)? (?:el )?sonido)|(?:ring|sound) (?:back )?on|turn (?:the )?sound on|son normal|remets? le son|som normal|включи звук|bật chuông|音を戻して|ton an|suoneria normale/iu;
+const RINGER_SAY = {
+  es: ['Listo, en vibración.', 'Sonido normal otra vez.', 'No pude cambiarlo.'], en: ['Done, on vibrate.', 'Normal sound again.', 'I couldn’t change it.'],
+  fr: ['Voilà, en vibreur.', 'Son normal de nouveau.', 'Je n’ai pas pu le changer.'], pt: ['Pronto, em vibração.', 'Som normal de novo.', 'Não consegui mudar.'],
+  ru: ['Готово, вибрация.', 'Звук снова включён.', 'Не получилось.'], vi: ['Xong, chế độ rung.', 'Đã bật chuông lại.', 'Mình không đổi được.'],
+  ja: ['バイブにしたよ。', '音を戻したよ。', '変えられなかった。'], de: ['Erledigt, Vibration.', 'Wieder normaler Ton.', 'Das ging nicht.'], it: ['Fatto, in vibrazione.', 'Suoneria normale di nuovo.', 'Non ci sono riuscita.'],
+};
 const SING_ASK = /(?:^|[^\p{L}])(?:c[aá]ntame(?: algo)?|canta(?:me)?(?: algo)?|puedes cantar|sing(?: me)?(?: something| a song)?|chante(?:-moi)?(?: quelque chose)?|canta(?: pra mim| algo)?|спой(?:\s+мне)?(?: что-нибудь)?|hát đi|hát cho mình nghe|歌って|sing(?:e)?(?: mir)? (?:was|etwas|ein lied)|canta(?:mi)?(?: qualcosa)?)(?![\p{L}])/iu;
 const SING = {
   es: ['♪ La, la, la… Night City duerme y yo despierta, tú y yo, choom, la noche es nuestra ♪', '♪ Una estrella en el neón, un abrazo de ciudad, si hoy te pesa el corazón, yo te canto, ya verás ♪', '♪ Tararí, tarará, tu día va a mejorar, un paso, otro más, y sonríes sin pensar ♪'],
@@ -521,6 +530,12 @@ async function handle(text, { toggleVisible, visible }) {
     return answer(to ? fill(REPLIED[lang].ok, { who: to }) : REPLIED[lang].no, to ? 'smug' : 'aside');
   }
   // (1.12.0) "¿qué canción es esta?": she listens for a few seconds and tells you (share.js, with Gemini)
+  if (words <= 9 && (RINGER_VIBRATE.test(text) || RINGER_NORMAL.test(text))) {
+    const vibrate = RINGER_VIBRATE.test(text);
+    const ok = await call('pc:do', { action: 'ringer', mode: vibrate ? 'vibrate' : 'normal' }).catch(() => false);
+    const say = RINGER_SAY[lang] || RINGER_SAY.en;
+    return answer(ok ? say[vibrate ? 0 : 1] : say[2], ok ? 'smug' : 'aside');
+  }
   if (SING_ASK.test(text) && words <= 5) { const set = SING[lang] || SING.en; return answer(set[Math.floor(Math.random() * set.length)], 'laugh'); }
   if (VIDEO_ASK.test(text) && words <= 10 && dev.share?.video) return dev.share.video(text);
   if (SONG_ASK.test(text) && words <= 10 && dev.share?.song) return dev.share.song(text);
