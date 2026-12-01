@@ -359,6 +359,10 @@
     <string name="you_calendar">Your calendar</string>
     <string name="you_calendar_how">If you want, I read your calendar to remind you of what’s coming: the evening before and an hour before. I only read it, I never change anything, and nothing leaves your phone.</string>
     <string name="you_calendar_denied">Without the calendar permission I can’t see it. You can grant it in Android’s settings.</string>
+    <string name="you_contacts">Your contacts</string>
+    <string name="you_contacts_how">If you want, when you say “Capri, call Mom” I look for that name in your contacts and open the phone with the number ready, and you press call. I only read names and numbers, and nothing leaves your phone.</string>
+    <string name="you_contacts_denied">Without the contacts permission I can’t look for names. You can grant it in Android’s settings.</string>
+    <string name="you_contacts_off">To turn it off, remove the Contacts permission in Android’s settings.</string>
     <string name="agenda_channel">Classes and dates</string>
     <string name="agenda_channel_how">Capri reminds you of your classes and what’s coming in your calendar.</string>
     <string name="agenda_class_default">Your class</string>

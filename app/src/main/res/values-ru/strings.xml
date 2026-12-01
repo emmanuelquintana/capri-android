@@ -359,6 +359,10 @@
     <string name="you_calendar">Твой календарь</string>
     <string name="you_calendar_how">Если хочешь, я буду читать твой календарь и напоминать о том, что скоро: накануне вечером и за час. Я только читаю, ничего не меняю, и ничего не уходит с телефона.</string>
     <string name="you_calendar_denied">Без доступа к календарю я его не вижу. Его можно дать в настройках Android.</string>
+    <string name="you_contacts">Твои контакты</string>
+    <string name="you_contacts_how">Если хочешь, когда ты скажешь «Капри, позвони маме», я найду это имя в контактах и открою телефон с готовым номером, а тебе останется нажать вызов. Я читаю только имена и номера, и ничего не покидает телефон.</string>
+    <string name="you_contacts_denied">Без разрешения на контакты я не могу искать имена. Его можно выдать в настройках Android.</string>
+    <string name="you_contacts_off">Чтобы выключить, убери разрешение «Контакты» в настройках Android.</string>
     <string name="agenda_channel">Занятия и даты</string>
     <string name="agenda_channel_how">Капри напоминает о занятиях и о том, что скоро в твоём календаре.</string>
     <string name="agenda_class_default">Занятие</string>

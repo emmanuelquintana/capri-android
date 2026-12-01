@@ -358,6 +358,10 @@
     <string name="you_calendar">Ton agenda</string>
     <string name="you_calendar_how">Si tu veux, je lis ton agenda pour te rappeler ce qui approche : la veille au soir et une heure avant. Je le lis seulement, je ne change jamais rien, et rien ne sort de ton téléphone.</string>
     <string name="you_calendar_denied">Sans l’autorisation de l’agenda, je ne peux pas le voir. Tu peux la donner dans les réglages d’Android.</string>
+    <string name="you_contacts">Tes contacts</string>
+    <string name="you_contacts_how">Si tu veux, quand tu dis « Capri, appelle maman », je cherche ce nom dans tes contacts et j’ouvre le téléphone avec le numéro prêt ; tu n’as qu’à appeler. Je lis seulement des noms et des numéros, et rien ne quitte ton téléphone.</string>
+    <string name="you_contacts_denied">Sans l’autorisation des contacts, je ne peux pas chercher les noms. Tu peux l’accorder dans les réglages d’Android.</string>
+    <string name="you_contacts_off">Pour le désactiver, retire l’autorisation Contacts dans les réglages d’Android.</string>
     <string name="agenda_channel">Cours et dates</string>
     <string name="agenda_channel_how">Capri te rappelle tes cours et ce qui approche dans ton agenda.</string>
     <string name="agenda_class_default">Ton cours</string>

@@ -354,6 +354,10 @@
     <string name="you_calendar">Lịch của bạn</string>
     <string name="you_calendar_how">Nếu bạn muốn, mình đọc lịch để nhắc bạn những gì sắp tới: tối hôm trước và một tiếng trước. Mình chỉ đọc, không bao giờ thay đổi gì, và không có gì rời khỏi điện thoại.</string>
     <string name="you_calendar_denied">Không có quyền lịch thì mình không xem được. Bạn có thể cấp trong cài đặt Android.</string>
+    <string name="you_contacts">Danh bạ của bạn</string>
+    <string name="you_contacts_how">Nếu bạn muốn, khi bạn nói «Capri, gọi cho mẹ», mình sẽ tìm tên đó trong danh bạ và mở điện thoại với số đã nhập sẵn, bạn chỉ cần bấm gọi. Mình chỉ đọc tên và số, và không có gì rời khỏi điện thoại của bạn.</string>
+    <string name="you_contacts_denied">Không có quyền danh bạ thì mình không tìm được tên. Bạn có thể cấp quyền trong cài đặt Android.</string>
+    <string name="you_contacts_off">Để tắt, hãy gỡ quyền Danh bạ trong cài đặt Android.</string>
     <string name="agenda_channel">Lớp học và ngày hẹn</string>
     <string name="agenda_channel_how">Capri nhắc bạn các lớp học và những gì sắp tới trong lịch.</string>
     <string name="agenda_class_default">Lớp của bạn</string>

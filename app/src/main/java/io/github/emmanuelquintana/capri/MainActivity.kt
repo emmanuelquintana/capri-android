@@ -367,6 +367,7 @@ class MainActivity : Activity() {
         }
         setContentView(root)
         intent?.getStringExtra(EXTRA_MUSIC_QUERY)?.let { music.find(it) }
+        askContactsIfWanted(intent)
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
         if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce()) inviteOnce() }, 1500)
@@ -495,17 +496,26 @@ class MainActivity : Activity() {
             Agenda.setCalendar(this, Agenda.calendarAllowed(this))
             if (!Agenda.calendarAllowed(this)) Toast.makeText(this, R.string.you_calendar_denied, Toast.LENGTH_LONG).show()
         }
+        if (requestCode == Permissions.CONTACTS && !Contacts.allowed(this)) Toast.makeText(this, R.string.you_contacts_denied, Toast.LENGTH_LONG).show()
         CapriService.current?.voiceChanged()
         refresh()
     }
 
     private var wantVoice = false
+    /** (1.14.0) She wanted to call someone by name and can't see your contacts yet: Android's prompt, here. */
+    private fun askContactsIfWanted(i: Intent?) {
+        if (i?.getBooleanExtra(EXTRA_ASK_CONTACTS, false) != true) return
+        i.removeExtra(EXTRA_ASK_CONTACTS)
+        if (!Contacts.allowed(this)) requestPermissions(arrayOf(android.Manifest.permission.READ_CONTACTS), Permissions.CONTACTS)
+    }
+
     private var wantsUpdate = false // opened from the "new version" notification: straight into it
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         // (1.13.0) "pon música" / a song to look for: the music tab, with it already searched
         intent.getStringExtra(EXTRA_MUSIC_QUERY)?.let { if (::music.isInitialized) music.find(it) }
+        askContactsIfWanted(intent)
         // (1.13.0) back from Spotify's authorization (capri://spotify-callback): the music tab, connecting
         if (spotifyBack(intent) && ::ui.isInitialized) show(TAB_MUSIC)
         if (intent.getBooleanExtra(EXTRA_UPDATE, false)) {
@@ -1202,6 +1212,14 @@ class MainActivity : Activity() {
         addView(choice(listOf(R.string.off to false, R.string.on to true), { Agenda.calendarOn(this@MainActivity) }, { a, b -> a == b }) { on ->
             if (on && !Agenda.calendarAllowed(this@MainActivity)) requestPermissions(arrayOf(android.Manifest.permission.READ_CALENDAR), Permissions.CALENDAR)
             else Agenda.setCalendar(this@MainActivity, on)
+        }, ui.block(6))
+
+        // (1.14.0) your contacts, for "Capri, llama a mamá": off until you turn it on (then Android asks)
+        addView(ui.text(getString(R.string.you_contacts), 14f, Hud.PAPER, ui.head), ui.block(18))
+        addView(ui.text(getString(R.string.you_contacts_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        addView(choice(listOf(R.string.off to false, R.string.on to true), { Contacts.allowed(this@MainActivity) }, { a, b -> a == b }) { on ->
+            if (on && !Contacts.allowed(this@MainActivity)) requestPermissions(arrayOf(android.Manifest.permission.READ_CONTACTS), Permissions.CONTACTS)
+            else if (!on && Contacts.allowed(this@MainActivity)) Toast.makeText(this@MainActivity, R.string.you_contacts_off, Toast.LENGTH_LONG).show()
         }, ui.block(6))
     }
 
@@ -3355,6 +3373,7 @@ class MainActivity : Activity() {
         const val TAB_SETTINGS = 6
         const val TAB_MUSIC = 7 // (1.13.0)
         const val EXTRA_MUSIC_QUERY = "musicQuery"
+        const val EXTRA_ASK_CONTACTS = "askContacts" // (1.14.0) "llama a mamá" without the permission: Android asks here
 
         /** Ajustes › Reproductor (Spotify's setup lives there, not in the music tab). */
         fun openPlayerSettings(c: android.content.Context) {

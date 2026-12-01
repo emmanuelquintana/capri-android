@@ -358,6 +358,10 @@
     <string name="you_calendar">Sua agenda</string>
     <string name="you_calendar_how">Se quiser, eu leio sua agenda pra te lembrar do que está chegando: na noite anterior e uma hora antes. Eu só leio, nunca mudo nada, e nada sai do seu celular.</string>
     <string name="you_calendar_denied">Sem a permissão da agenda eu não consigo vê-la. Você pode dar nas configurações do Android.</string>
+    <string name="you_contacts">Seus contatos</string>
+    <string name="you_contacts_how">Se quiser, quando você disser «Capri, liga para a mãe» eu procuro esse nome nos seus contatos e abro o telefone com o número pronto, e você só toca em ligar. Só leio nomes e números, e nada sai do seu celular.</string>
+    <string name="you_contacts_denied">Sem a permissão de contatos não consigo procurar nomes. Você pode dar nas configurações do Android.</string>
+    <string name="you_contacts_off">Para desligar, tire a permissão de Contatos nas configurações do Android.</string>
     <string name="agenda_channel">Aulas e datas</string>
     <string name="agenda_channel_how">Capri te lembra das suas aulas e do que está chegando na sua agenda.</string>
     <string name="agenda_class_default">Sua aula</string>

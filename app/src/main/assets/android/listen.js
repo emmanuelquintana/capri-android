@@ -7,6 +7,7 @@
 import { extraAsk } from './asks.js';
 import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
+import { parseCall, decide } from './call-core.js'; // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
 // (1.12.0) answering a chat from its notification, without opening the app
 const REPLY_ASK = /^(?:resp[oó]nde(?:le)?|contesta(?:le)?|reply|answer|r[ée]ponds|responda|responde|ответь|trả lời|返信して|antworte|rispondi)\s+(?:a |à |to |para |an |ae? )?(.{1,40}?)\s*(?:que |that |qu['’]|:|,)\s*(.+)$/iu;
@@ -78,6 +79,10 @@ const WORDS = {
     settings: "Te abro los ajustes.",
     closet: "Te abro mi vestuario. ¿Qué me pongo?",
     call: "Te abro el teléfono{who}.",
+    callTo: 'Llamo a {who}: te abro el teléfono con el número listo.',
+    callPerm: 'Para llamar por nombre necesito ver tus contactos. Te pedí el permiso en la app; dilo otra vez cuando lo des.',
+    callNone: 'No encontré a «{who}» en tus contactos.',
+    callMany: '¿A cuál? Tengo {opts}. Dime el nombre completo.',
     cant: "Eso no lo pude hacer en tu teléfono.",
     help: "Puedo decirte la hora, poner música, abrir apps, poner temporizadores y recordatorios, mirar tu pantalla, bailar… La lista completa está en la app, pestaña Comunidad.",
     nameFirst: 'Di mi nombre primero, «Capri, …», y lo hago.', // (1.12.0) a request heard without her name
@@ -109,6 +114,10 @@ const WORDS = {
     settings: "Opening the settings.",
     closet: "Here's my wardrobe. What should I wear?",
     call: "Opening your phone app{who}.",
+    callTo: 'Calling {who}: opening your phone with the number ready.',
+    callPerm: 'To call by name I need to see your contacts. I asked for the permission in the app; say it again once you allow it.',
+    callNone: 'I couldn’t find “{who}” in your contacts.',
+    callMany: 'Which one? I have {opts}. Tell me the full name.',
     cant: "I couldn't do that on your phone.",
     help: "I can tell you the time, play music, open apps, set timers and reminders, look at your screen, dance… The full list is in the app, Community tab.",
     nameFirst: 'Say my name first, “Capri, …”, and I\'ll do it.', // (1.12.0) a request heard without her name
@@ -140,6 +149,10 @@ const WORDS = {
     settings: "Je t’ouvre les réglages.",
     closet: "Voilà ma garde-robe. Je mets quoi ?",
     call: "Je t’ouvre le téléphone{who}.",
+    callTo: 'J’appelle {who} : j’ouvre le téléphone avec le numéro prêt.',
+    callPerm: 'Pour appeler par nom, j’ai besoin de voir tes contacts. Je t’ai demandé l’autorisation dans l’appli ; redis-le une fois accordée.',
+    callNone: 'Je n’ai pas trouvé « {who} » dans tes contacts.',
+    callMany: 'Lequel ? J’ai {opts}. Dis-moi le nom complet.',
     cant: "Je n’ai pas pu le faire sur ton téléphone.",
     help: "Je peux te dire l’heure, mettre de la musique, ouvrir des applis, lancer des minuteurs et des rappels, regarder ton écran, danser… La liste complète est dans l’appli, onglet Communauté.",
     nameFirst: 'Dis mon nom d’abord, « Capri, … », et je le fais.', // (1.12.0) a request heard without her name
@@ -171,6 +184,10 @@ const WORDS = {
     settings: "Abrindo os ajustes.",
     closet: "Abri meu guarda-roupa. O que eu visto?",
     call: "Abrindo o telefone{who}.",
+    callTo: 'Ligando para {who}: abro o telefone com o número pronto.',
+    callPerm: 'Para ligar pelo nome preciso ver seus contatos. Pedi a permissão no app; diga de novo quando liberar.',
+    callNone: 'Não achei «{who}» nos seus contatos.',
+    callMany: 'Qual deles? Tenho {opts}. Me diga o nome completo.',
     cant: "Não consegui fazer isso no seu celular.",
     help: "Posso dizer as horas, tocar música, abrir apps, pôr timers e lembretes, olhar sua tela, dançar… A lista completa está no app, aba Comunidade.",
     nameFirst: 'Diz meu nome primeiro, “Capri, …”, e eu faço.', // (1.12.0) a request heard without her name
@@ -202,6 +219,10 @@ const WORDS = {
     settings: "Открываю настройки.",
     closet: "Открываю гардероб. Что мне надеть?",
     call: "Открываю звонилку{who}.",
+    callTo: 'Звоню: {who}. Открываю звонилку с готовым номером.',
+    callPerm: 'Чтобы звонить по имени, мне нужны твои контакты. Я запросила разрешение в приложении; скажи ещё раз, когда разрешишь.',
+    callNone: 'Не нашла «{who}» в контактах.',
+    callMany: 'Кого именно? Есть {opts}. Назови полное имя.',
     cant: "Не получилось сделать это на телефоне.",
     help: "Могу сказать время, включить музыку, открыть приложения, поставить таймер и напоминание, посмотреть на экран, потанцевать… Полный список в приложении, вкладка «Сообщество».",
     nameFirst: 'Сначала скажи моё имя: «Капри, …», и я сделаю.', // (1.12.0) a request heard without her name
@@ -233,6 +254,10 @@ const WORDS = {
     settings: 'Mở cài đặt.',
     closet: 'Đây là tủ đồ của mình. Mình nên mặc gì?',
     call: 'Mở ứng dụng điện thoại{who}.',
+    callTo: 'Gọi {who}: mình mở điện thoại với số đã nhập sẵn.',
+    callPerm: 'Để gọi theo tên, mình cần xem danh bạ. Mình đã xin quyền trong ứng dụng; bạn nói lại sau khi cho phép nhé.',
+    callNone: 'Mình không thấy «{who}» trong danh bạ.',
+    callMany: 'Người nào? Mình có {opts}. Bạn nói tên đầy đủ nhé.',
     cant: 'Mình không làm được việc đó trên điện thoại của bạn.',
     help: 'Mình có thể nói giờ, phát nhạc, mở ứng dụng, đặt hẹn giờ và nhắc nhở, nhìn màn hình, nhảy… Danh sách đầy đủ ở trong ứng dụng, tab Cộng đồng.',
     nameFirst: 'Gọi tên mình trước, “Capri, …”, rồi mình làm ngay.', // (1.12.0) a request heard without her name
@@ -264,6 +289,10 @@ const WORDS = {
     settings: '設定を開くね。',
     closet: 'わたしのワードローブだよ。何を着ようか？',
     call: '電話アプリを開くね{who}。',
+    callTo: '{who}に電話するね。番号を入れて電話アプリを開くよ。',
+    callPerm: '名前で電話するには連絡先が必要。アプリで許可をお願いしたから、許可したらもう一度言ってね。',
+    callNone: '連絡先に「{who}」は見つからなかったよ。',
+    callMany: 'どの人？{opts}がいるよ。フルネームで言ってね。',
     cant: 'あなたのスマホではそれができなかった。',
     help: '時間を教えたり、音楽をかけたり、アプリを開いたり、タイマーやリマインダーをセットしたり、画面を見たり、踊ったりできるよ…全部のリストはアプリの「コミュニティ」タブにあるよ。',
     nameFirst: '先にわたしの名前を呼んで。「カプリ、…」ってね。そしたらやるよ。', // (1.12.0) a request heard without her name
@@ -295,6 +324,10 @@ const WORDS = {
     settings: 'Ich öffne die Einstellungen.',
     closet: 'Hier ist mein Kleiderschrank. Was soll ich anziehen?',
     call: 'Ich öffne deine Telefon-App{who}.',
+    callTo: 'Ich rufe {who} an: Ich öffne das Telefon mit fertiger Nummer.',
+    callPerm: 'Um nach Namen anzurufen, muss ich deine Kontakte sehen. Ich habe die Berechtigung in der App angefragt; sag es nochmal, sobald du sie erteilt hast.',
+    callNone: 'Ich habe „{who}“ in deinen Kontakten nicht gefunden.',
+    callMany: 'Welche? Ich habe {opts}. Sag mir den vollen Namen.',
     cant: 'Das konnte ich auf deinem Handy nicht machen.',
     help: 'Ich kann dir die Uhrzeit sagen, Musik spielen, Apps öffnen, Timer und Erinnerungen stellen, auf deinen Bildschirm schauen, tanzen… Die ganze Liste ist in der App, Tab Community.',
     nameFirst: 'Sag zuerst meinen Namen, „Capri, …“, dann mach ich’s.', // (1.12.0) a request heard without her name
@@ -326,6 +359,10 @@ const WORDS = {
     settings: 'Apro le impostazioni.',
     closet: 'Ecco il mio guardaroba. Cosa metto?',
     call: 'Apro l’app Telefono{who}.',
+    callTo: 'Chiamo {who}: apro il telefono con il numero pronto.',
+    callPerm: 'Per chiamare per nome devo vedere i tuoi contatti. Ho chiesto il permesso nell’app; ridillo quando lo dai.',
+    callNone: 'Non ho trovato «{who}» nei tuoi contatti.',
+    callMany: 'Quale? Ho {opts}. Dimmi il nome completo.',
     cant: 'Non sono riuscita a farlo sul tuo telefono.',
     help: 'Posso dirti l’ora, mettere musica, aprire app, impostare timer e promemoria, guardare il tuo schermo, ballare… La lista completa è nell’app, scheda Community.',
     nameFirst: 'Prima di’ il mio nome, «Capri, …», e lo faccio.', // (1.12.0) a request heard without her name
@@ -372,7 +409,6 @@ const SHOT_VOICE = /captura(?: de pantalla)?|pantallazo|screenshot|capture d['�
 const RADIO_ASK = /(?:wi-?fi|wifi|bluetooth|datos(?: m[oó]viles)?|mobile data|donn[ée]es mobiles|dados m[oó]veis|modo avi[oó]n|airplane mode|mode avion|modo avi[aã]o|ubicaci[oó]n|location|localisation|localiza[çc][ãa]o|gps|nfc|вай-?фай|блютуз|мобильн\p{L}* данн\p{L}*|режим полёта|геолокаци\p{L}*)/iu;
 const RADIO_PAGE = [['bluetooth', /bluetooth|блютуз/i], ['data', /datos|data|donn[ée]es|dados|данн/i], ['airplane', /avi[oó]n|airplane|avion|avi[aã]o|полёт/i], ['location', /ubicaci|location|localis|localiza|gps|геолок/i], ['nfc', /nfc/i], ['wifi', /./]];
 const RADIO_VERB = /prende|enciende|activa|apaga|desactiva|quita|pon|turn|switch|enable|disable|allume|[ée]teins|active|d[ée]sactive|liga|desliga|ativa|desativa|включи|выключи|ajustes|settings|r[ée]glages|configura|настройк/iu;
-const CALL_ASK = /^(?:llama(?:le)? a|marca(?:le)? a|call|phone|appelle|liga(?: para| pra)?|позвони)\s*(.*)$/iu;
 const WARDROBE_ASK = /(?:vest[ií]te|v[ií]stete|c[aá]mbiate de ropa|(?:abre|muestra|ens[eé][ñn]a(?:me)?) (?:tu|el) (?:vestuario|ropa|armario|closet)|tu vestuario|change (?:your )?clothes|get dressed|(?:open|show)(?: me)? your (?:wardrobe|closet|clothes)|your wardrobe|habille[- ]toi|change de v[eê]tements|(?:ouvre|montre)(?:[- ]moi)? ta garde[- ]robe|ta garde[- ]robe|troca de roupa|se veste|(?:abre|mostra)(?: o)? (?:teu|seu) guarda[- ]roupa|guarda[- ]roupa|переоденься|оденься|(?:открой|покажи) (?:свой )?гардероб|гардероб)/iu;
 const HELP_ASK = /^(?:qu[ée] (?:puedes|sabes) hacer|ayuda|comandos|what can you do|help|commands|qu['’]est-ce que tu sais faire|aide|commandes|o que voc[êe] (?:pode|sabe) fazer|ajuda|comandos|что ты умеешь|помощь|команды|bạn làm được gì|trợ giúp|lệnh|何ができる|ヘルプ|コマンド|was kannst du|hilfe|befehle|cosa sai fare|aiuto|comandi)(?![\p{L}])/iu;
 
@@ -573,13 +609,34 @@ async function handle(text, { toggleVisible, visible }) {
     const ok = await call('pc:do', { action: 'settings', page }).catch(() => false);
     return answer(ok ? (ON.test(text) || OFF.test(text) ? t.radio : t.settings) : t.cant, 'smug');
   }
-  const calling = words <= 6 && CALL_ASK.exec(text);
+  const calling = words <= 10 && parseCall(text);
   if (calling) {
-    const who = calling[1].replace(/[.!?]+$/, '').trim();
-    // (1.14.0) "llama al 555 123 4567": the dialer with that number written (you press call); a name alone, the dialer
-    const digits = who.replace(/[^\d+]/g, '');
-    send('open:url', { url: digits.length >= 3 ? `tel:${digits}` : 'tel:' });
-    return answer(fill(t.call, { who: who ? ` (${who})` : '' }), 'smug');
+    // (1.14.0, Emma: "le pedí llamar por teléfono y no jalo") a number: the dialer with it; a name: found in your contacts
+    // (call-core.js decides who, forgiving the recognizer), then the dialer with that number (you press call)
+    if (calling.number) {
+      const ok = await call('call:dial', { number: calling.number }).catch(() => null);
+      if (ok === null) return answer(t.cant, 'aside'); // a PC has no phone
+      if (!ok) send('open:url', { url: `tel:${calling.number}` });
+      return answer(fill(t.callTo, { who: calling.number }), 'smug');
+    }
+    if (!calling.who) {
+      send('open:url', { url: 'tel:' });
+      return answer(fill(t.call, { who: '' }), 'smug');
+    }
+    const allowed = await call('contacts:status').catch(() => null);
+    if (allowed === null) return answer(t.cant, 'aside');
+    if (!allowed) {
+      void call('contacts:ask').catch(() => {});
+      return answer(t.callPerm, 'aside');
+    }
+    const found = decide(calling, await call('contacts:list').catch(() => []));
+    if (found.status === 'one') {
+      const ok = await call('call:dial', { number: found.number }).catch(() => false);
+      if (!ok) send('open:url', { url: `tel:${found.number}` });
+      return answer(fill(t.callTo, { who: found.name }), 'smug');
+    }
+    if (found.status === 'many') return answer(fill(t.callMany, { opts: found.options.join(', ') }), 'aside');
+    return answer(fill(t.callNone, { who: calling.whoRaw || calling.who }), 'aside');
   }
   // gamer mode: she says so herself (host.js gamerMode), and her ears rest until it's off
   if (GAMER_ASK.test(text)) return window.host.setConfig({ gamer: true });

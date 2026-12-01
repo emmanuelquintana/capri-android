@@ -146,6 +146,12 @@ class HostBridge(private val service: CapriService) {
         "home:status" -> HomeAssistant.status(service)
         "home:request" -> obj(args).let { a -> HomeAssistant.request(service, a.optString("method", "GET"), a.optString("path"), a.optString("body").takeIf { b -> b.isNotEmpty() && b != "null" }) }
 
+        // (1.14.0) "llama a mamá": the contacts (read here, decided in call-core.js) and the dialer (Contacts.kt)
+        "contacts:status" -> Contacts.allowed(service)
+        "contacts:list" -> Contacts.list(service)
+        "contacts:ask" -> Contacts.ask(service).let { true }
+        "call:dial" -> Contacts.dial(service, obj(args).optString("number"))
+
         // her hooks, her sounds, links
         "hooks:copy" -> obj(args).let { actions.copyHooksCommand(it.optString("assistant"), it.optBoolean("uninstall")) }
         "sounds:list" -> actions.sounds()
