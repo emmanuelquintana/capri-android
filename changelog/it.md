@@ -22,6 +22,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Le tue app:** scegli l'app per la musica e quella per i video al posto di quelle predefinite. «Metti una sveglia alle 7» crea il promemoria. Se passi giorni senza parlarle, è un po' gelosa quando torni (si disattiva in Tu › Come ti tratta).
 - Imposta gli intervalli di controllo di schermo e stream; l’IA gratuita usa almeno 45 secondi.
 - Di’ «ascolta questo video» e Capri sente ciò che suona sul telefono (YouTube, TikTok…) e ti racconta cosa dicono. Servono Android 10 o successivo, permesso del microfono, cattura dello schermo e una chiave Gemini; alcune app bloccano la registrazione del loro audio.
+- Di’ «Capri, canta» e ti canta una sua canzoncina per tirarti su.
 
 - **🛠️ Errori corretti**
 - Si può di nuovo toccare «Consenti» nel permesso di acquisizione dello schermo: Capri si sposta mentre appare.

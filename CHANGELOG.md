@@ -23,6 +23,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Tus apps:** elige la app de música y la de vídeo en lugar de las predeterminadas. «Ponme una alarma a las 7» crea el aviso. Si pasas días sin hablarle, se pone un poco celosa al volver (se apaga en Tú › Cómo te trata).
 - Configura cada cuánto mira la pantalla y revisa el stream; con la IA gratis se respeta un mínimo de 45 segundos.
 - Di «escucha este video» y Capri oye lo que suena en tu teléfono (YouTube, TikTok…) y te cuenta qué dice. Necesita Android 10 o más, el permiso del micrófono, la captura de pantalla y una clave de Gemini; algunas apps bloquean que se grabe su sonido.
+- Dile «Capri, canta» y te canta una cancioncita suya para animarte.
 
 - **🛠️ Errores corregidos**
 - Ya se puede tocar «Aceptar» en el permiso de captura de pantalla: Capri se aparta mientras sale.

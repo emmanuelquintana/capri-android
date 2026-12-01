@@ -22,6 +22,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Seus apps:** escolha o app de música e o de vídeo em vez dos padrão. «Põe um alarme às 7» cria o aviso. Se você passa dias sem falar com ela, ela fica com um pouco de ciúmes ao voltar (desliga em Você › Como ela te trata).
 - Defina o intervalo para olhar a tela e a live; a IA grátis usa no mínimo 45 segundos.
 - Diga «escuta esse vídeo» e a Capri ouve o que está tocando no celular (YouTube, TikTok…) e conta o que dizem. Precisa de Android 10 ou mais novo, permissão do microfone, captura de tela e uma chave do Gemini; alguns apps bloqueiam a gravação do som.
+- Diga «Capri, canta» e ela canta uma musiquinha dela para te animar.
 
 - **🛠️ Erros corrigidos**
 - Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.

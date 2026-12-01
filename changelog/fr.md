@@ -22,6 +22,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Tes applis :** choisis l'appli de musique et celle de vidéo au lieu de celles par défaut. « Mets une alarme à 7 h » crée le rappel. Si tu passes des jours sans lui parler, elle est un peu jalouse à ton retour (désactivable dans Toi › Comment elle te traite).
 - Choisis la fréquence de lecture de l’écran et du stream ; l’IA gratuite respecte un minimum de 45 secondes.
 - Dis « écoute cette vidéo » et Capri entend ce qui joue sur ton téléphone (YouTube, TikTok…) et te dit ce qu’on y dit. Il faut Android 10 ou plus, l’autorisation du micro, la capture d’écran et une clé Gemini ; certaines applis bloquent l’enregistrement de leur son.
+- Dis « Capri, chante » et elle te chante une petite chanson à elle pour te remonter le moral.
 
 - **🛠️ Bugs corrigés**
 - On peut de nouveau toucher « Accepter » sur l'autorisation de capture d'écran : Capri s'écarte pendant qu'elle s'affiche.

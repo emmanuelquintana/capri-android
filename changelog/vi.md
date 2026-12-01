@@ -22,6 +22,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Ứng dụng của bạn:** chọn ứng dụng nhạc và video thay cho mặc định. «Đặt báo thức lúc 7 giờ» tạo lời nhắc. Nếu bạn nhiều ngày không nói chuyện, cô ấy hơi ghen khi bạn quay lại (tắt trong Bạn › Cách cô ấy đối xử với bạn).
 - Chọn khoảng xem màn hình và livestream; AI miễn phí có khoảng tối thiểu 45 giây.
 - Nói «nghe video này» và Capri sẽ nghe âm thanh đang phát trên điện thoại (YouTube, TikTok…) rồi kể lại nội dung. Cần Android 10 trở lên, quyền micro, quay màn hình và khóa Gemini; một số ứng dụng chặn việc ghi âm thanh của chúng.
+- Nói «Capri, hát đi» và cô ấy sẽ hát một bài nhỏ của riêng mình để cổ vũ bạn.
 
 - **🛠️ Đã sửa lỗi**
 - Lại chạm được «Chấp nhận» ở quyền chụp màn hình: Capri tránh sang bên khi nó hiện ra.

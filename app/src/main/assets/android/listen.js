@@ -23,6 +23,19 @@ const REPLIED = {
 // (1.12.0) a song playing near you
 // (1.13.0, community: "que escuche el audio de los videos") "escucha este video": she hears what's playing on the phone
 const VIDEO_ASK = /(?:escucha|oye|qu[ée] (?:dice|dicen)(?: en)?) (?:este|ese|el) v[ií]deo|listen to (?:this|that|the) video|what(?:'s| is| are) (?:they|he|she) saying in (?:this|that|the) video|[ée]coute (?:cette|la) vid[ée]o|(?:escuta|ouve) (?:esse|este|o) v[ií]deo|послушай (?:это )?видео|nghe (?:video|clip) (?:này|đó)|この動画(?:を)?(?:聞いて|聴いて)|h[öo]r (?:dir )?(?:das|dieses) video an|ascolta (?:questo|il) video/iu;
+// (1.13.0, community: "Capri, canta") a few little songs of her own, for cheering you up (original lines, no one's lyrics)
+const SING_ASK = /(?:^|[^\p{L}])(?:c[aá]ntame(?: algo)?|canta(?:me)?(?: algo)?|puedes cantar|sing(?: me)?(?: something| a song)?|chante(?:-moi)?(?: quelque chose)?|canta(?: pra mim| algo)?|спой(?:\s+мне)?(?: что-нибудь)?|hát đi|hát cho mình nghe|歌って|sing(?:e)?(?: mir)? (?:was|etwas|ein lied)|canta(?:mi)?(?: qualcosa)?)(?![\p{L}])/iu;
+const SING = {
+  es: ['♪ La, la, la… Night City duerme y yo despierta, tú y yo, choom, la noche es nuestra ♪', '♪ Una estrella en el neón, un abrazo de ciudad, si hoy te pesa el corazón, yo te canto, ya verás ♪', '♪ Tararí, tarará, tu día va a mejorar, un paso, otro más, y sonríes sin pensar ♪'],
+  en: ['♪ La, la, la… Night City sleeps and I stay up, you and me, choom, the night is ours ♪', '♪ A star in the neon, a hug from the town, if your heart feels heavy, I’ll sing it down ♪', '♪ Tra-la-la, tra-la-la, your day will get better, one step, then another, and you’ll smile without noticing ♪'],
+  fr: ['♪ La, la, la… Night City dort et moi je veille, toi et moi, choom, la nuit est à nous ♪', '♪ Une étoile dans le néon, un câlin de la ville, si ton cœur est lourd, je chante pour lui ♪', '♪ Tra-la-la, tra-la-la, ta journée ira mieux, un pas, un autre pas, et tu souris sans y penser ♪'],
+  pt: ['♪ Lá, lá, lá… Night City dorme e eu fico acordada, você e eu, choom, a noite é nossa ♪', '♪ Uma estrela no neon, um abraço da cidade, se o coração pesar, eu canto pra você ♪', '♪ Trá-lá-lá, trá-lá-lá, seu dia vai melhorar, um passo, mais um passo, e você sorri sem notar ♪'],
+  ru: ['♪ Ла-ла-ла… Найт-Сити спит, а я не сплю, ты и я, чум, эта ночь наша ♪', '♪ Звезда в неоне, объятия города, если на сердце тяжело — я спою тебе ♪', '♪ Тра-ла-ла, тра-ла-ла, день станет лучше, шаг, ещё шаг, и ты улыбнёшься ♪'],
+  vi: ['♪ La, la, la… Night City ngủ rồi, mình thức, bạn và mình, choom, đêm nay là của ta ♪', '♪ Một vì sao trong ánh neon, một cái ôm của thành phố, nếu lòng bạn nặng trĩu, mình hát cho bạn nghe ♪', '♪ Tra-la-la, tra-la-la, ngày của bạn sẽ khá hơn, một bước, thêm một bước, rồi bạn mỉm cười ♪'],
+  ja: ['♪ ラ・ラ・ラ… ナイトシティは眠って、私は起きてる。あなたと私、チューム、夜は私たちのもの ♪', '♪ ネオンの星、街の抱擁、心が重い日は、私が歌ってあげる ♪', '♪ トラ・ラ・ラ、今日はきっと良くなる。一歩、また一歩、気づけば笑顔 ♪'],
+  de: ['♪ La, la, la… Night City schläft und ich bin wach, du und ich, Choom, die Nacht gehört uns ♪', '♪ Ein Stern im Neon, eine Umarmung der Stadt, wenn dein Herz schwer ist, sing ich es leicht ♪', '♪ Tra-la-la, tra-la-la, dein Tag wird besser, ein Schritt, noch ein Schritt, und du lächelst ohne es zu merken ♪'],
+  it: ['♪ La, la, la… Night City dorme e io veglio, io e te, choom, la notte è nostra ♪', '♪ Una stella nel neon, un abbraccio della città, se il cuore pesa, canto io per te ♪', '♪ Tra-la-la, tra-la-la, la tua giornata andrà meglio, un passo, un altro passo, e sorridi senza accorgertene ♪'],
+};
 const SONG_ASK = /qu[ée] canci[oó]n (?:es|suena)|c[oó]mo se llama (?:esta|la) canci[oó]n|what song is (?:this|that|playing)|name (?:this|that) song|quelle (?:est cette )?chanson|que m[uú]sica [ée] essa|qual [ée] essa m[uú]sica|что (?:это )?за песня|bài (?:hát )?gì đây|この曲(?:は)?何|was ist das für ein (?:lied|song)|welches lied|che canzone [èe]/iu;
 import { on, send, call } from './native.js';
 import { clean, mood } from '../capri/src/renderer/js/chat.js';
@@ -508,6 +521,7 @@ async function handle(text, { toggleVisible, visible }) {
     return answer(to ? fill(REPLIED[lang].ok, { who: to }) : REPLIED[lang].no, to ? 'smug' : 'aside');
   }
   // (1.12.0) "¿qué canción es esta?": she listens for a few seconds and tells you (share.js, with Gemini)
+  if (SING_ASK.test(text) && words <= 5) { const set = SING[lang] || SING.en; return answer(set[Math.floor(Math.random() * set.length)], 'laugh'); }
   if (VIDEO_ASK.test(text) && words <= 10 && dev.share?.video) return dev.share.video(text);
   if (SONG_ASK.test(text) && words <= 10 && dev.share?.song) return dev.share.song(text);
   // (1.12.0) the day's news, said by her (news.js)
