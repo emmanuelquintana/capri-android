@@ -24,6 +24,9 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 
 - **🛠️ Errori corretti**
 - Capri prova a usare il microfono delle cuffie collegate e aggiorna l’ascolto quando cambiano i dispositivi di ingresso.
+- La voce locale scarta campioni non validi e audio molto distorto prima della riproduzione.
+
+- Fish verifica ogni frase prima della riproduzione e scarta audio danneggiato o molto distorto.
 
 ## 1.12.4
 

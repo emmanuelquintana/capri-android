@@ -24,6 +24,9 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 - **🛠️ Sửa lỗi**
 - Capri thử dùng micrô tai nghe được kết nối và cập nhật chế độ nghe khi thiết bị đầu vào thay đổi.
+- Giọng cục bộ loại bỏ mẫu không hợp lệ và âm thanh méo nặng trước khi phát.
+
+- Fish kiểm tra từng câu trước khi phát và loại bỏ âm thanh hỏng hoặc méo nặng.
 
 ## 1.12.4
 

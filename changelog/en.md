@@ -24,6 +24,9 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 
 - **🛠️ Bug fixes**
 - Capri attempts to use a connected headset microphone and refreshes listening when input devices change.
+- Local voice rejects invalid samples and severely clipped audio before playback.
+
+- Fish checks each sentence before playback and rejects corrupt or severely clipped audio.
 
 ## 1.12.4
 
