@@ -183,7 +183,7 @@ shot 14a2-connect4 4
 adb shell input keyevent KEYCODE_BACK
 sleep 2
 # 1.13.0: the music tab
-tap "música"
+adb shell am start -n $PKG/.MainActivity --ei tab 7 >/dev/null
 shot 14n-music-tab 5
 tap "spotify"
 shot 14n2-music-spotify 3

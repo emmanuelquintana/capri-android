@@ -2937,7 +2937,7 @@ class MainActivity : Activity() {
         const val EXTRA_MUSIC_QUERY = "musicQuery"
 
         /** Her music tab, with a song or artist already in its search (when she can't just play it). */
-        fun openMusic(c: Context, query: String = "") {
+        fun openMusic(c: android.content.Context, query: String = "") {
             c.startActivity(Intent(c, MainActivity::class.java).putExtra(EXTRA_TAB, TAB_MUSIC)
                 .apply { if (query.isNotBlank()) putExtra(EXTRA_MUSIC_QUERY, query) }
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
