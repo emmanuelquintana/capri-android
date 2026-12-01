@@ -23,6 +23,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Báo thức và hẹn giờ bằng giọng nói:** «đặt báo thức lúc 7 giờ», «gọi tôi dậy lúc 6 giờ 30», «hẹn giờ 5 phút». Được đặt trong ứng dụng Đồng hồ của điện thoại, bằng 9 ngôn ngữ; gõ trong chat cũng được.
 - **Tin trong ngày do cô ấy tự kể:** thỉnh thoảng, thay cho một câu nói ngẫu nhiên, Capri đọc to một tiêu đề trong ngày (Google News bằng ngôn ngữ của bạn, không cần tài khoản). Tắt trong Cài đặt › Tin tức trong ngày.
 - **Hiểu lệnh của bạn tốt hơn nhiều:** nếu bộ nhận dạng viết sai động từ hoặc thêm một từ thừa ở đầu, Capri vẫn hiểu đúng ý. Cô ấy thử mọi phiên bản đã nghe và chọn bản là một lệnh; lệnh được xử lý ngay trên điện thoại, không qua AI. Lần đầu bật chế độ Giáng sinh, cô ấy nói «Giáng sinh vui vẻ, choom!».
+- **Nhiều cách yêu cầu hơn:** tạm dừng, bài tiếp, âm lượng, tin tức và phát nhạc giờ cũng hiểu bằng tiếng Đức, Ý, Nhật, Việt và với «tôi muốn nghe…». Capri đưa cho bộ nhận dạng các từ lệnh của mình để nghe đúng hơn (chỉ từ cố định, không có gì của bạn).
 - **Thời tiết, nói thành lời:** «thời tiết thế nào?», «mai có mưa không?» (Open-Meteo, không cần tài khoản); hãy nói «thành phố của tôi là…».
 - **Hiểu bạn hơn:** bỏ qua «làm ơn», «bạn có thể…?», «này» và sửa tên bị nhận dạng sai (spoti fai, wasap, you tube…). Tiếng ồn không phải giọng nói sẽ không kích hoạt gì nữa.
 - **Twitch không cần dịch vụ ngoài:** Capri kết nối ẩn danh, chỉ đọc, vào chat kênh của bạn.

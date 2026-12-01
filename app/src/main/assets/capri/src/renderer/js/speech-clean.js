@@ -154,7 +154,7 @@ export function verbOf(word) {
   const exact = FORM.get(w);
   if (exact) return exact;
   if (NOT_VERB.has(w)) return null;
-  if (w.length < 5) return null; // short words only count when they are exactly a known form
+  if (w.length < 6) return null; // shorter words only count when they are exactly a known form ("passe" is not "pause")
   let best = null, bestD = 99;
   for (const [form, canon] of FORMS_BY_LEN) {
     const f = plainWord(form);

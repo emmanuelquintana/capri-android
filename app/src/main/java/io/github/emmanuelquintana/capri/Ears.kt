@@ -423,7 +423,7 @@ class Ears(private val service: CapriService) {
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .apply { if (langStep < 3) putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (langStep >= 2) lang.substringBefore('-') else lang) }
-            .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
+            .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
             .putExtra(RecognizerIntent.EXTRA_CONFIDENCE_SCORES, true)
             // a short pause after "Capri" doesn't end what you're saying
             .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, pause)
@@ -435,7 +435,7 @@ class Ears(private val service: CapriService) {
         // "Capri" (1.9.0: "muevo el celular sin decir nada y se activa")
         if (Build.VERSION.SDK_INT >= 33 && langStep < 1 && (Store(service).configString("voiceFilter") ?: "normal") == "normal") {
             intent.putExtra(RecognizerIntent.EXTRA_ENABLE_BIASING_DEVICE_CONTEXT, true)
-                .putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, arrayListOf("Capri", "Kapri", "Капри", "カプリ"))
+                .putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, biasing(lang))
         }
         // one long session (Android 13+) when this phone's recognizer keeps it open
         longNow = Build.VERSION.SDK_INT >= 33 && segmented != false
@@ -646,6 +646,27 @@ class Ears(private val service: CapriService) {
                 next(minOf(60_000L, 1000L * failures * failures))
             }
         }
+    }
+
+    /**
+     * (1.14.0, Emma: "mejora totalmente el reconocimiento de voz") Her name and the words of her commands, so the recognizer
+     * leans to "reproduce" and not "produce". Only fixed words (verbs, famous app names): nothing of yours (no contacts,
+     * no songs, no installed apps) is handed to the recognizer.
+     */
+    private fun biasing(lang: String): ArrayList<String> {
+        val words = when (lang.substringBefore('-')) {
+            "es" -> listOf("reproduce", "pon", "ponme", "abre", "llama a", "apaga", "enciende", "prende", "busca", "alarma", "temporizador", "despiértame", "pausa", "siguiente canción", "sube el volumen", "baja el volumen", "Spotify", "WhatsApp", "YouTube", "linterna", "las luces", "qué hora es", "noticias", "clima")
+            "en" -> listOf("play", "open", "call", "turn on", "turn off", "set an alarm", "set a timer", "wake me up", "pause", "next song", "volume up", "volume down", "Spotify", "WhatsApp", "YouTube", "flashlight", "the lights", "what time is it", "news", "weather")
+            "fr" -> listOf("joue", "mets", "ouvre", "appelle", "éteins", "allume", "réveille-moi", "minuteur", "pause", "chanson suivante", "Spotify", "WhatsApp", "YouTube", "lampe torche", "les lumières", "quelle heure est-il")
+            "pt" -> listOf("toca", "coloca", "abre", "liga para", "desliga", "alarme", "temporizador", "me acorda", "pausa", "próxima música", "Spotify", "WhatsApp", "YouTube", "lanterna", "as luzes", "que horas são")
+            "de" -> listOf("spiel", "öffne", "ruf an", "schalte ein", "schalte aus", "Wecker", "Timer", "Pause", "nächstes Lied", "Spotify", "WhatsApp", "YouTube", "Taschenlampe", "das Licht", "wie spät ist es")
+            "it" -> listOf("metti", "suona", "apri", "chiama", "accendi", "spegni", "sveglia", "timer", "pausa", "brano successivo", "Spotify", "WhatsApp", "YouTube", "torcia", "le luci", "che ore sono")
+            "ru" -> listOf("включи", "поставь", "открой", "позвони", "выключи", "будильник", "таймер", "пауза", "следующая песня", "Spotify", "WhatsApp", "YouTube", "фонарик", "который час")
+            "vi" -> listOf("mở", "bật", "tắt", "gọi cho", "đặt báo thức", "hẹn giờ", "tạm dừng", "bài tiếp theo", "Spotify", "WhatsApp", "YouTube", "đèn pin", "mấy giờ")
+            "ja" -> listOf("開いて", "つけて", "消して", "電話して", "アラーム", "タイマー", "一時停止", "次の曲", "Spotify", "YouTube", "懐中電灯", "今何時")
+            else -> emptyList()
+        }
+        return ArrayList(listOf("Capri", "Kapri", "Капри", "カプリ") + words)
     }
 
     private fun heard(options: List<String>, scores: FloatArray? = null) {

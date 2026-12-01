@@ -23,6 +23,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Sveglie e timer a voce:** «metti una sveglia alle 7», «svegliami alle 6:30», «timer di 5 minuti». Vengono impostati nell’app Orologio del telefono, in 9 lingue; anche scrivendo nella chat.
 - **Notizie del giorno da sola:** ogni tanto, al posto di un commento a caso, Capri ti racconta a voce un titolo del giorno (Google News nella tua lingua, senza account). Si spegne in Impostazioni › Notizie del giorno.
 - **Capisce molto meglio i tuoi comandi:** se il riconoscimento scrive male il verbo o aggiunge una parola in più davanti, Capri capisce comunque cosa intendevi. Prova tutte le versioni sentite e tiene quella che è un comando; i comandi si risolvono sul telefono, senza IA. La prima volta che attivi la modalità Natale dice «Buon Natale, choom!».
+- **Più modi di chiedere ogni cosa:** pausa, successivo, volume, notizie e riproduzione ora si capiscono anche in tedesco, italiano, giapponese e vietnamita, e con «voglio ascoltare…». Capri dà al riconoscimento le parole dei suoi comandi per sbagliare meno (solo parole fisse, niente di tuo).
 - **Il meteo, detto a voce:** «che tempo fa?», «domani piove?» (Open-Meteo, senza account); dille «la mia città è…».
 - **Ti capisce meglio:** ignora «per favore», «puoi…?», «ehi» e corregge i nomi scritti male dal riconoscimento (spoti fai, wasap, you tube…). I rumori che non sono voce non attivano più nulla.
 - **Twitch senza servizi esterni:** Capri si collega alla chat del tuo canale in modo anonimo e in sola lettura.

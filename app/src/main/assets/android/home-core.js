@@ -49,10 +49,14 @@ function distance(a, b, max) {
   return prev[b.length];
 }
 
+// words that are one letter from a device word and are never meant as it
+const NEVER_FUZZY = new Set(['right', 'night', 'might', 'fight', 'sight', 'tight', 'eight', 'fine', 'line', 'time', 'tune', 'pause', 'passe', 'later', 'water', 'filter', 'center', 'centre', 'mail', 'wake', 'make', 'take', 'cake', 'lake', 'bake']);
+
 /** One word of a list against one word you said: "apag*" is a start, anything else is the word (give or take a letter). */
 function sameWord(entry, word) {
   if (entry.endsWith('*')) return word.startsWith(entry.slice(0, -1));
   if (entry === word) return true;
+  if (NEVER_FUZZY.has(word)) return false; // real words next to a device word ("right" is not "light")
   const max = entry.length >= 9 ? 2 : entry.length >= 5 ? 1 : 0;
   return max > 0 && distance(entry, word, max) <= max;
 }

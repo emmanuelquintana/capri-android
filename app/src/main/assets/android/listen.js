@@ -424,7 +424,7 @@ const MOVES = [
   ['wake', /^(?:despierta|desp[ií]ertate|wake up|r[ée]veille-toi|acorda|просыпайся|проснись|dậy đi|thức dậy|起きて|wach auf|aufwachen|svegliati)(?![\p{L}])/iu],
 ];
 const PLAY_SOMETHING = /^(?:pon|ponme|reproduce|play|put on|mets|joue|coloca|toca|bota|включи|поставь)\s+(?:(?:algo de|some|de la|un peu de|uma|um pouco de|alguma)\s+)?(?:m[uú]sica|music|musique|музыку|una canci[oó]n|a song|une chanson|uma m[uú]sica)(?:\s+(?:por favor|please|s'il te pla[iî]t|пожалуйста))?[.!]?$/iu;
-const WEATHER_ASK = /qu[ée] tiempo hace|el clima|va a llover|how'?s the weather|what'?s the weather|weather|will it rain|quel temps|la m[ée]t[ée]o|va-t-il pleuvoir|como est[aá] o tempo|previs[ãa]o do tempo|vai chover|какая погода|погод[аы]|будет дождь|thời tiết|trời có mưa|天気|wie ist das wetter|wetter|regnet es|che tempo fa|meteo|pioverà/iu;
+const WEATHER_ASK = /qu[ée] (?:tiempo|clima) hace|(?:el|c[oó]mo (?:est[aá]|va) el) (?:clima|tiempo)|el clima|va a llover|how'?s the weather|what'?s the weather|weather|will it rain|quel temps|la m[ée]t[ée]o|va-t-il pleuvoir|como est[aá] o tempo|previs[ãa]o do tempo|vai chover|какая погода|погод[аы]|будет дождь|thời tiết|trời có mưa|天気|wie ist das wetter|wetter|regnet es|che tempo fa|meteo|pioverà/iu;
 const SHOT_VOICE = /captura(?: de pantalla)?|pantallazo|screenshot|capture d['’]?[ée]cran|print(?: da tela)?|скриншот|снимок экрана|chụp màn hình|スクショ|スクリーンショット|bildschirmfoto|screenshot|cattura (?:lo )?schermo/iu;
 const RADIO_ASK = /(?:wi-?fi|wifi|bluetooth|datos(?: m[oó]viles)?|mobile data|donn[ée]es mobiles|dados m[oó]veis|modo avi[oó]n|airplane mode|mode avion|modo avi[aã]o|ubicaci[oó]n|location|localisation|localiza[çc][ãa]o|gps|nfc|вай-?фай|блютуз|мобильн\p{L}* данн\p{L}*|режим полёта|геолокаци\p{L}*)/iu;
 const RADIO_PAGE = [['bluetooth', /bluetooth|блютуз/i], ['data', /datos|data|donn[ée]es|dados|данн/i], ['airplane', /avi[oó]n|airplane|avion|avi[aã]o|полёт/i], ['location', /ubicaci|location|localis|localiza|gps|геолок/i], ['nfc', /nfc/i], ['wifi', /./]];
@@ -627,7 +627,10 @@ async function handle(text, { toggleVisible, visible }) {
   }
   // (1.14.0, Emma: "apaga las luces") her house: the lights, the fan, the AC, the TV, the blinds (home.js, Home Assistant).
   // Before the flashlight: "la lámpara" / "ライト" are a lamp of the house here, unless you said flashlight outright.
-  if (!/linterna|flashlight|torche|lanterna|фонар|đèn pin|懐中電灯|taschenlampe|torcia/iu.test(text)) {
+  // ("el clima" as a question is the weather; "la lámpara del celular" is the flashlight)
+  const WEATHER_Q = WEATHER_ASK.test(text) && !/(?:enciende|prende|apaga|pon\b|turn|switch|allume|[ée]teins|liga|desliga|включи|выключи|bật|tắt|つけ|消し|einschalten|ausschalten|accendi|spegni)/iu.test(text);
+  const ON_PHONE = /(?:celular|tel[eé]fono|m[oó]vil|phone|handy|portable|telefon|cellulare|телефон|điện thoại|スマホ|携帯)/iu.test(text) && TORCH.test(text);
+  if (!WEATHER_Q && !ON_PHONE && !/linterna|flashlight|torche|lanterna|фонар|đèn pin|懐中電灯|taschenlampe|torcia/iu.test(text)) {
     const house = dev.home?.asked?.(text);
     if (house) {
       const done = await dev.home.run(house).catch(() => null);

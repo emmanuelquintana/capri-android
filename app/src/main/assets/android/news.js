@@ -4,7 +4,7 @@
 
 import { nativeFetch } from './fetch.js';
 
-export const NEWS_ASK = /(?:^|[^\p{L}])(?:noticias|las noticias|qu[ée] (?:hay de )?nuevo en el mundo|news|headlines|what'?s happening|nouvelles|actualit[ée]s|infos du jour|not[ií]cias|новости|tin tức|ニュース|nachrichten|neuigkeiten|notizie)(?![\p{L}])/iu;
+export const NEWS_ASK = /(?:^|[^\p{L}])(?:noticias|las noticias|qu[ée] (?:hay de )?nuevo en el mundo|news|headlines|what'?s happening|nouvelles|actualit[ée]s|infos du jour|not[ií]cias|новости|tin tức|nachrichten|neuigkeiten|was gibt(?:['’]s| es) neues|notizie)(?![\p{L}])|ニュース/iu;
 
 const FEEDS = {
   es: 'hl=es-419&gl=MX&ceid=MX:es-419', en: 'hl=en-US&gl=US&ceid=US:en', fr: 'hl=fr&gl=FR&ceid=FR:fr', pt: 'hl=pt-BR&gl=BR&ceid=BR:pt-419',

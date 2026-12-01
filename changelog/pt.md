@@ -23,6 +23,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Alarmes e temporizadores por voz:** «coloca um alarme às 7», «me acorda às 6 e meia», «temporizador de 5 minutos». Ficam no app de relógio do celular, nos 9 idiomas; escrevendo no chat também funciona.
 - **Notícias do dia por conta própria:** de vez em quando, em vez de um comentário qualquer, a Capri conta em voz alta uma manchete do dia (Google Notícias no seu idioma, sem conta). Desligue em Ajustes › Notícias do dia.
 - **Entende muito melhor seus comandos:** se o reconhecedor escrever «produce…» ou colocar uma palavra a mais na frente, a Capri ainda entende o verbo que você quis. Ela testa todas as versões ouvidas e fica com a que é um comando; os comandos são resolvidos no celular, sem a IA. Na primeira vez que ativar o modo Natal, ela diz «Feliz Natal, choom!».
+- **Mais formas de pedir cada coisa:** pausar, próxima, volume, notícias e tocar agora também são entendidos em alemão, italiano, japonês e vietnamita, e com «quero ouvir…». A Capri dá ao reconhecedor as palavras dos seus comandos para acertar mais (só palavras fixas, nada seu).
 - **O clima, dito em voz alta:** «como está o tempo?», «vai chover amanhã?» (Open-Meteo, sem conta); diga «minha cidade é…».
 - **Entende você melhor:** ignora «por favor», «você pode…?», «ei» e corrige nomes que o reconhecedor escreve errado (spoti fai, wasap, you tube…). Ruídos que não são voz não ativam mais nada.
 - **Twitch sem serviço externo:** a Capri se conecta ao chat do seu canal de forma anônima e somente leitura.
