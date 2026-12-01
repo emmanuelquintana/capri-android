@@ -1,5 +1,8 @@
+import { applyPageMotion } from './motion-page.js';
 // Her neurodanzas, played back (1.11.0, neuro.html). See neuro.js for how she records them.
 
+applyPageMotion();
+const stillMotion = () => document.documentElement.dataset.motion === 'off';
 const bridge = window.CapriPage;
 const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch { return {}; } })();
 const LANGS = ['es', 'en', 'fr', 'pt', 'ru', 'vi', 'ja', 'de', 'it'];
@@ -95,8 +98,8 @@ function show(i) {
   const cap = $('caption');
   const text = String(s.text || '');
   let k = 0;
-  cap.textContent = '';
-  typing = setInterval(() => { k += 2; cap.textContent = text.slice(0, k); if (k >= text.length) clearInterval(typing); }, 30);
+  cap.textContent = stillMotion() ? text : '';
+  if (!stillMotion()) typing = setInterval(() => { k += 2; cap.textContent = text.slice(0, k); if (k >= text.length) clearInterval(typing); }, 30);
   $('clue').dataset.label = W.clue;
   $('clue').textContent = s.hidden || '';
   $('clue').classList.toggle('has', Boolean(s.hidden));
@@ -207,7 +210,7 @@ function act(name) {
   const w = Math.round(m.w * k);
   body.getAnimations?.().forEach((a) => a.cancel());
   Object.assign(body.style, { width: `${w}px`, height: `${tall}px`, backgroundImage: `url(${ANIMS}${id}.png)`, backgroundSize: `${w * m.n}px ${tall}px`, backgroundPosition: '0 0' });
-  body.animate?.([{ backgroundPosition: '0 0' }, { backgroundPosition: `-${w * m.n}px 0` }], { duration: (m.n / (m.fps || 6)) * 1000, iterations: Infinity, easing: `steps(${m.n})` });
+  if (!stillMotion()) body.animate?.([{ backgroundPosition: '0 0' }, { backgroundPosition: `-${w * m.n}px 0` }], { duration: (m.n / (m.fps || 6)) * 1000, iterations: Infinity, easing: `steps(${m.n})` });
   body.classList.remove('is-new'); void body.offsetWidth; body.classList.add('is-new');
 }
 

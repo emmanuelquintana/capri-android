@@ -1,3 +1,4 @@
+import { applyPageMotion } from './motion-page.js';
 import './compat.js'; // (first: what an old WebView lacks)
 import { bothArms } from './arms.js';
 // The app's own Vestuario screen (ClosetActivity, closet.html): the same wardrobe sheet as over
@@ -8,6 +9,7 @@ import { bothArms } from './arms.js';
 // Kotlin (ClosetActivity) gives `window.CapriCloset`: config() her saved settings plus the app's
 // language, save(look) what you picked, onScreen() her wardrobe over your screen instead, done(),
 // and (1.13.0) what the community store needs (store.js).
+applyPageMotion();
 const bridge = window.CapriCloset;
 // anything that goes wrong here, in the app's log (ClosetActivity)
 const report = (what) => { try { bridge?.log(String(what)); } catch {} };

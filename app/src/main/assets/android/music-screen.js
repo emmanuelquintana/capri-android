@@ -1,5 +1,7 @@
+import { applyPageMotion } from './motion-page.js';
 import { mountMusic } from './music-player.js';
 
+applyPageMotion();
 const info = JSON.parse(window.CapriPage.info());
 document.documentElement.lang = info.lang;
 let id = 0;

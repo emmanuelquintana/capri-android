@@ -139,6 +139,7 @@ class PageActivity : Activity() {
         @JavascriptInterface
         fun info(): String = JSONObject()
             .put("lang", Lang.current(this@PageActivity))
+            .put("motion", Store(this@PageActivity).configString("motion") ?: "auto")
             .put("name", CapriSettings.name(this@PageActivity))
             .put("game", intent.getStringExtra(EXTRA_GAME) ?: "")
             .put("source", if (page == "music") MusicLibrary.source(this@PageActivity) ?: "local" else "") // (1.11.0) straight into one, from the Juegos tab

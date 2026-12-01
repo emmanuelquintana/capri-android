@@ -116,6 +116,7 @@ class ClosetActivity : Activity() {
         fun config(): String {
             val cfg = runCatching { JSONObject(Store(this@ClosetActivity).read(Store.CONFIG) ?: "{}") }.getOrElse { JSONObject() }
             val out = JSONObject().put("appLang", Lang.current(this@ClosetActivity))
+                .put("motion", cfg.optString("motion", "auto"))
             cfg.optJSONObject("look")?.let { out.put("look", it) }
             cfg.optJSONArray("unlocked")?.let { out.put("unlocked", it) }
             return out.toString()
