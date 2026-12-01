@@ -78,6 +78,7 @@
     const t = T[lang];
     const locale = { es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU', vi: 'vi-VN', ja: 'ja-JP', de: 'de-DE', it: 'it-IT' }[lang];
     document.documentElement.lang = lang;
+    document.documentElement.dataset.motion = info.motion === 'off' ? 'off' : '';
     let all = [];
     try { all = JSON.parse(bridge?.chatlog?.() || '[]'); } catch {}
     const $ = (id) => document.getElementById(id);

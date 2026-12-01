@@ -10,6 +10,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Capri kann ein lokales Modell nach RAM und freiem Speicher auswählen.
 - Verbinde YouTube Live mit deinem Schlüssel für den Chat; Twitch und TikTok nutzen weiterhin den Bildschirm.
 - Teste fortlaufende Gespräche auf Android; Unterbrechung hängt von der Echo-Unterdrückung des Geräts ab.
+- Schalte Animationen aus, damit Capri still bleibt und Dialoge und Bedienelemente verfügbar sind.
 - **Community-Shop für Skins:** in ihrem Kleiderschrank öffnet ein neuer Knopf Skins aus der Community. Bei jedem steht, wer ihn entworfen hat und ob mit KI oder von Hand gezeichnet, und du kannst ihm dein Herz geben. Sortiere nach beliebtesten oder neuesten. Gezeigt wird nur eine leichte Vorschau: Der ganze Skin wird erst geladen, wenn du ihn hinzufügst, und bleibt dann bei ihren Outfits.
 - Updates und Sprachmodelle werden strenger geprüft. Kopple deine Termux-Hooks einmal neu. Statistiken sind optional und Ollama auf anderen Geräten nutzt HTTPS.
 - **Musik, Spracherkennung und Einstellungen.** Füge lokale Dateien hinzu oder verbinde Spotify Connect. Suche in TIDAL und Deezer. Capri wartet bei Sprechpausen länger. Einstellungen sind durchsuchbar.

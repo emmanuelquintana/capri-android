@@ -895,4 +895,10 @@
     <string name="talk_title">連続会話（試験機能）</string>
     <string name="talk_how">オンの間は名前を呼ばなくても聞きます。端末にエコーキャンセルがあれば割り込みを試み、なければ発話後に聞きます。自分の声や雑音で誤作動する場合があります。終了時にオフにしてください。</string>
     <string name="talk_need">先にCapriを起動し、マイクを許可して耳をオンにしてください。</string>
+    <string name="still_motion">アニメーション</string>
+    <string name="still_motion_how">オフにするとCapriは動かず視覚効果も非表示になります。会話と操作は使えます。</string>
+    <string name="still_auto">システム</string>
+    <string name="still_full">すべて</string>
+    <string name="still_reduced">控えめ</string>
+    <string name="still_off">オフ</string>
 </resources>

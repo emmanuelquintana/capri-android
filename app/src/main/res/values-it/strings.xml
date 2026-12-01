@@ -899,4 +899,10 @@
     <string name="talk_title">Conversazione continua (sperimentale)</string>
     <string name="talk_how">Capri ascolta senza aspettare il suo nome. Se il dispositivo offre cancellazione dell’eco prova a consentire interruzioni; altrimenti ascolta dopo aver parlato. La sua voce o rumori possono attivarla. Spegnila quando hai finito.</string>
     <string name="talk_need">Avvia Capri e attiva le orecchie con il permesso del microfono.</string>
+    <string name="still_motion">Animazioni</string>
+    <string name="still_motion_how">Disattivate mantiene Capri ferma e nasconde gli effetti visivi; dialoghi e controlli restano disponibili.</string>
+    <string name="still_auto">Sistema</string>
+    <string name="still_full">Complete</string>
+    <string name="still_reduced">Ridotte</string>
+    <string name="still_off">Disattivate</string>
 </resources>

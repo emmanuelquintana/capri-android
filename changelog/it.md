@@ -10,6 +10,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - Capri può scegliere un modello locale in base alla memoria e allo spazio disponibili.
 - Collega una diretta YouTube con la tua chiave per leggere la chat; Twitch e TikTok usano ancora lo schermo.
 - Prova la conversazione continua su Android; l’interruzione dipende dalla cancellazione dell’eco del dispositivo.
+- Disattiva le animazioni per tenere Capri ferma con dialoghi e controlli disponibili.
 - **Negozio di skin della community:** nel suo Guardaroba un nuovo pulsante apre le skin fatte dalla community. Ognuna dice chi l’ha disegnata e se è fatta con l’IA o a mano, e puoi darle il tuo cuore. Ordinale per più votate o più recenti. Si vede solo un’anteprima leggera: la skin completa si scarica quando la aggiungi, e poi resta tra i suoi outfit da mettere quando vuoi.
 - Verifica più rigorosa di aggiornamenti e modelli vocali. Associa di nuovo gli hook di Termux una volta. Le statistiche sono facoltative e Ollama su un altro dispositivo usa HTTPS.
 - **Musica, riconoscimento e impostazioni.** Aggiungi file locali o collega Spotify Connect. Cerca su TIDAL e Deezer. Capri aspetta meglio le pause e puoi cercare nelle impostazioni.

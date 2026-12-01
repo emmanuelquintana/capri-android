@@ -910,4 +910,10 @@
     <string name="talk_title">Conversación continua (experimental)</string>
     <string name="talk_how">Mientras esté activa, Capri escucha sin esperar su nombre. Si el dispositivo ofrece cancelación de eco intentará permitir interrupciones; si no, escucha al terminar de hablar. Puede haber activaciones por su propia voz o por ruido. Apágala cuando termines.</string>
     <string name="talk_need">Enciende Capri y sus oídos con permiso de micrófono primero.</string>
+    <string name="still_motion">Animaciones</string>
+    <string name="still_motion_how">Desactivadas mantiene a Capri quieta y oculta los efectos visuales; sus diálogos y controles siguen disponibles.</string>
+    <string name="still_auto">Sistema</string>
+    <string name="still_full">Completas</string>
+    <string name="still_reduced">Reducidas</string>
+    <string name="still_off">Desactivadas</string>
 </resources>

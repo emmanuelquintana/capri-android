@@ -899,4 +899,10 @@
     <string name="talk_title">Fortlaufendes Gespräch (experimentell)</string>
     <string name="talk_how">Capri hört ohne Namen zu. Mit Echo-Unterdrückung des Geräts versucht sie Unterbrechungen zuzulassen; sonst hört sie nach ihrer Antwort. Eigene Stimme oder Lärm können sie auslösen. Danach ausschalten.</string>
     <string name="talk_need">Starte Capri und aktiviere ihre Ohren mit Mikrofonzugriff.</string>
+    <string name="still_motion">Animationen</string>
+    <string name="still_motion_how">Aus hält Capri still und blendet Effekte aus; Dialoge und Bedienelemente bleiben verfügbar.</string>
+    <string name="still_auto">System</string>
+    <string name="still_full">Alle</string>
+    <string name="still_reduced">Weniger</string>
+    <string name="still_off">Aus</string>
 </resources>
