@@ -112,6 +112,8 @@
     <string name="dev_off">Modalità sviluppatore disattivata.</string>
     <string name="perm_mic_title">Sentirti dire “Capri”</string>
     <string name="perm_mic_why">Solo se attivi “Parlale” nelle Impostazioni, e solo con lo schermo acceso. Il riconoscimento vocale del tuo telefono trasforma in parole quello che dici; io tengo solo ciò che viene dopo il mio nome e non registro mai audio. Android mostra il puntino del microfono mentre ascolto. Attenzione: alcune app bancarie e antivirus diffidano delle app con il microfono; se la tua si lamenta, spegnilo.</string>
+    <string name="perm_contacts_title">I tuoi contatti</string>
+    <string name="perm_contacts_why">Solo se vuoi dire «Capri, chiama mamma»: cerco quel nome nei tuoi contatti e apro il telefono con il numero pronto, e tu tocchi chiama. Leggo solo nomi e numeri, niente lascia il telefono e non faccio mai la chiamata da sola.</string>
     <string name="settings_voice">Parlale</string>
     <string name="settings_voice_how">Di’ “Capri” e poi quello che vuoi: “Capri, che ore sono?”, “Capri, apri Spotify”, “Capri, prossima canzone”, “Capri, accendi la torcia”, “Capri, timer di 10 minuti”, “Capri, nasconditi”. Tutto il resto va alla sua IA, e risponde ad alta voce. Solo con lo schermo acceso.</string>
     <string name="settings_voice_on">Attivo: aspetta il suo nome.</string>

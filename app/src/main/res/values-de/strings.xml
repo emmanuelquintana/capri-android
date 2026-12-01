@@ -112,6 +112,8 @@
     <string name="dev_off">Entwicklermodus aus.</string>
     <string name="perm_mic_title">Hören, wenn du „Capri“ sagst</string>
     <string name="perm_mic_why">Nur wenn du in den Einstellungen „Mit ihr reden“ einschaltest, und nur bei eingeschaltetem Bildschirm. Die Spracherkennung deines Handys macht aus dem Gesagten Wörter; ich behalte nur, was nach meinem Namen kommt, und nehme nie Audio auf. Android zeigt den Mikrofonpunkt, solange ich zuhöre. Achtung: Manche Banking- und Antiviren-Apps sind bei Apps mit Mikrofon misstrauisch; wenn deine meckert, schalte es aus.</string>
+    <string name="perm_contacts_title">Deine Kontakte</string>
+    <string name="perm_contacts_why">Nur wenn du „Capri, ruf Mama an“ sagen willst: Ich suche den Namen in deinen Kontakten und öffne das Telefon mit fertiger Nummer, du tippst auf Anrufen. Ich lese nur Namen und Nummern, nichts verlässt dein Handy, und ich rufe nie von selbst an.</string>
     <string name="settings_voice">Mit ihr reden</string>
     <string name="settings_voice_how">Sag „Capri“ und dann, was du willst: „Capri, wie spät ist es?“, „Capri, öffne Spotify“, „Capri, nächstes Lied“, „Capri, Taschenlampe an“, „Capri, stell einen Timer auf 10 Minuten“, „Capri, versteck dich“. Alles andere geht an ihre KI, und sie antwortet laut. Nur bei eingeschaltetem Bildschirm.</string>
     <string name="settings_voice_on">An: Sie wartet auf ihren Namen.</string>

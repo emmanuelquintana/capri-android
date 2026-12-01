@@ -114,6 +114,8 @@
     <string name="dev_off">Developer mode off.</string>
     <string name="perm_mic_title">Hear you say “Capri”</string>
     <string name="perm_mic_why">Only if you turn on “Talk to her” in Settings, and only with the screen on. Your phone\'s own speech recognizer turns what you say into words; I only keep what comes after my name, and I never record audio. Android shows the microphone dot while I\'m listening. Heads-up: some banking apps and antivirus apps get wary of apps with the microphone; if yours complains, turn it off.</string>
+    <string name="perm_contacts_title">Your contacts</string>
+    <string name="perm_contacts_why">Only if you want to say “Capri, call Mom”: I look for that name in your contacts and open the phone with the number ready, and you press call. I only read names and numbers, nothing leaves your phone, and I never place the call myself.</string>
     <string name="settings_voice">Talk to her</string>
     <string name="settings_voice_how">Say “Capri” and then what you want: “Capri, what time is it?”, “Capri, open Spotify”, “Capri, next song”, “Capri, turn on the flashlight”, “Capri, set a 10 minute timer”, “Capri, hide”. Anything else goes to her AI, and she answers out loud. Only with the screen on.</string>
     <string name="settings_voice_on">On: she\'s listening for her name.</string>

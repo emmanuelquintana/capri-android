@@ -112,6 +112,8 @@
     <string name="dev_off">Modo desenvolvedor desligado.</string>
     <string name="perm_mic_title">Te ouvir dizer “Capri”</string>
     <string name="perm_mic_why">Só se você ligar “Fale com ela” em Ajustes, e só com a tela ligada. O reconhecimento de voz do seu celular transforma o que você diz em palavras; eu só guardo o que vem depois do meu nome e nunca gravo áudio. O Android mostra o pontinho do microfone enquanto eu escuto. Atenção: alguns apps de banco e antivírus desconfiam de apps com microfone; se o seu reclamar, desligue.</string>
+    <string name="perm_contacts_title">Seus contatos</string>
+    <string name="perm_contacts_why">Só se você quiser dizer «Capri, liga para a mãe»: procuro esse nome nos seus contatos e abro o telefone com o número pronto, e você toca em ligar. Só leio nomes e números, nada sai do seu celular e eu nunca faço a ligação sozinha.</string>
     <string name="settings_voice">Fale com ela</string>
     <string name="settings_voice_how">Diga “Capri” e depois o que quiser: “Capri, que horas são?”, “Capri, abre o Spotify”, “Capri, próxima música”, “Capri, liga a lanterna”, “Capri, põe um timer de 10 minutos”, “Capri, se esconde”. O resto vai para a IA dela, e ela responde em voz alta. Só com a tela ligada.</string>
     <string name="settings_voice_on">Ligado: ela está esperando o nome dela.</string>

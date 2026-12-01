@@ -112,6 +112,8 @@
     <string name="dev_off">Mode développeur désactivé.</string>
     <string name="perm_mic_title">T’entendre dire « Capri »</string>
     <string name="perm_mic_why">Seulement si tu actives « Lui parler » dans Réglages, et seulement écran allumé. La reconnaissance vocale de ton téléphone transforme ce que tu dis en mots ; je ne garde que ce qui vient après mon nom et je n’enregistre jamais d’audio. Android affiche le point du micro pendant que j’écoute. Attention : certaines applis bancaires et antivirus se méfient des applis qui ont le micro ; si la tienne se plaint, désactive-le.</string>
+    <string name="perm_contacts_title">Tes contacts</string>
+    <string name="perm_contacts_why">Seulement si tu veux dire « Capri, appelle maman » : je cherche ce nom dans tes contacts et j’ouvre le téléphone avec le numéro prêt ; tu n’as qu’à appeler. Je lis seulement noms et numéros, rien ne quitte ton téléphone et je ne lance jamais l’appel moi-même.</string>
     <string name="settings_voice">Lui parler</string>
     <string name="settings_voice_how">Dis « Capri » puis ce que tu veux : « Capri, quelle heure est-il ? », « Capri, ouvre Spotify », « Capri, chanson suivante », « Capri, allume la lampe », « Capri, mets un minuteur de 10 minutes », « Capri, cache-toi ». Le reste va à son IA, et elle te répond à voix haute. Seulement écran allumé.</string>
     <string name="settings_voice_on">Activé : elle guette son nom.</string>

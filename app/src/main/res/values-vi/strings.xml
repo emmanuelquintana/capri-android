@@ -112,6 +112,8 @@
     <string name="dev_off">Đã tắt chế độ nhà phát triển.</string>
     <string name="perm_mic_title">Nghe bạn nói “Capri”</string>
     <string name="perm_mic_why">Chỉ khi bạn bật “Nói chuyện với cô ấy” trong Cài đặt, và chỉ khi màn hình bật. Bộ nhận dạng giọng nói của điện thoại biến lời bạn nói thành chữ; mình chỉ giữ phần sau tên mình, và không bao giờ ghi âm. Android hiện chấm micro khi mình đang nghe. Lưu ý: một số ứng dụng ngân hàng và phần mềm diệt virus dè chừng các ứng dụng dùng micro; nếu của bạn phàn nàn, hãy tắt nó.</string>
+    <string name="perm_contacts_title">Danh bạ của bạn</string>
+    <string name="perm_contacts_why">Chỉ khi bạn muốn nói «Capri, gọi cho mẹ»: mình tìm tên trong danh bạ và mở điện thoại với số đã nhập sẵn, bạn bấm gọi. Mình chỉ đọc tên và số, không có gì rời khỏi điện thoại và mình không bao giờ tự gọi.</string>
     <string name="settings_voice">Nói chuyện với cô ấy</string>
     <string name="settings_voice_how">Nói “Capri” rồi điều bạn muốn: “Capri, mấy giờ rồi?”, “Capri, mở Spotify”, “Capri, bài tiếp theo”, “Capri, bật đèn pin”, “Capri, hẹn giờ 10 phút”, “Capri, trốn đi”. Mọi thứ khác sẽ đến AI của cô ấy, và cô ấy trả lời thành tiếng. Chỉ khi màn hình bật.</string>
     <string name="settings_voice_on">Bật: cô ấy đang nghe tên mình.</string>

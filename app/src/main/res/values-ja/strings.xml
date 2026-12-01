@@ -112,6 +112,8 @@
     <string name="dev_off">開発者モードをオフにしました。</string>
     <string name="perm_mic_title">「カプリ」と呼ぶ声を聞く</string>
     <string name="perm_mic_why">設定で「彼女と話す」をオンにしたときだけ、画面がついているときだけ。言ったことはスマホ自身の音声認識が文字にします。わたしが残すのは名前のあとの言葉だけで、音声は録音しません。聞いている間はAndroidがマイクのマークを表示します。注意：一部の銀行アプリやウイルス対策アプリはマイクを使うアプリを警戒します。文句を言われたらオフにしてね。</string>
+    <string name="perm_contacts_title">連絡先</string>
+    <string name="perm_contacts_why">「Capri、お母さんに電話して」と言いたいときだけ：連絡先から名前を探し、番号を入れた電話アプリを開きます。発信はあなたが押し、私が勝手にかけることはありません。読むのは名前と番号だけで、スマホの外には出ません。</string>
     <string name="settings_voice">彼女と話す</string>
     <string name="settings_voice_how">「カプリ」と言ってから用件を：「カプリ、今何時？」「カプリ、Spotifyを開いて」「カプリ、次の曲」「カプリ、ライトをつけて」「カプリ、10分のタイマー」「カプリ、隠れて」。それ以外はAIに届いて、声で答えます。画面がついているときだけ。</string>
     <string name="settings_voice_on">オン：名前を待っています。</string>
