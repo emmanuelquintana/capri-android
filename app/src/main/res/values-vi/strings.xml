@@ -290,6 +290,8 @@
     <string name="accent_ca">Québec</string>
     <string name="settings_game_tips">Mẹo khi chơi</string>
     <string name="settings_game_tips_how">Ở chế độ chơi game, khi cô ấy đang xem trực tiếp màn hình, cứ vài phút cô ấy cho bạn một mẹo cho trò bạn đang chơi. Bạn cũng có thể hỏi bất cứ lúc nào: “Capri, cho mình một mẹo”, “ở đây làm gì?”. AI của cô ấy phải nhìn được hình.</string>
+    <string name="settings_daily_news">Tin tức trong ngày</string>
+    <string name="settings_daily_news_how">Thỉnh thoảng cô ấy tự đọc to một tiêu đề trong ngày (Google News bằng ngôn ngữ của bạn; không gửi gì của bạn). Tắt: chỉ những câu quen thuộc.</string>
     <string name="settings_streaming">Chế độ phát trực tiếp</string>
     <string name="settings_streaming_how">Cho lúc bạn đang live (TikTok, Twitch, YouTube, Kick…): cô ấy đọc bình luận của người xem trên màn hình và trả lời thành tiếng, như người dẫn cùng bạn. Không cần đăng nhập hay kết nối với các ứng dụng đó: cô ấy chỉ nhìn màn hình (Android hỏi bạn chia sẻ). AI của cô ấy phải nhìn được hình. Cũng có thể nói “Capri, chế độ phát trực tiếp”. Tắt khi bạn chạm lại hoặc khởi động lại cô ấy.</string>
     <string name="settings_streaming_start">Bật Capri trước.</string>

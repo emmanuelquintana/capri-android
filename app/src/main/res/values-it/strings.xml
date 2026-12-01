@@ -291,6 +291,8 @@
     <string name="accent_ca">Québec</string>
     <string name="settings_game_tips">Consigli mentre giochi</string>
     <string name="settings_game_tips_how">In modalità gamer, con lo sguardo dal vivo attivo (sta guardando il tuo schermo), ogni pochi minuti ti dà un consiglio per il gioco a cui stai giocando. Puoi anche chiederglielo quando vuoi: “Capri, dammi un consiglio”, “cosa faccio qui?”. La sua IA deve vedere le immagini.</string>
+    <string name="settings_daily_news">Notizie del giorno</string>
+    <string name="settings_daily_news_how">Ogni tanto, da sola, ti racconta un titolo del giorno a voce (Google News nella tua lingua; non viene inviato nulla di tuo). Spento: solo i soliti commenti.</string>
     <string name="settings_streaming">Modalità streaming</string>
     <string name="settings_streaming_how">Per quando sei in live (TikTok, Twitch, YouTube, Kick…): legge i commenti dei tuoi spettatori dallo schermo e risponde ad alta voce, come tua co-conduttrice. Nessun login e nessun collegamento a quelle app: vede solo il tuo schermo (Android ti chiede di condividerlo). La sua IA deve vedere le immagini. Anche “Capri, modalità streaming”. Si spegne se la tocchi di nuovo o la riavvii.</string>
     <string name="settings_streaming_start">Prima avvia Capri.</string>

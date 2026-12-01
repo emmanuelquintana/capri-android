@@ -291,6 +291,8 @@
     <string name="accent_ca">Québec</string>
     <string name="settings_game_tips">Tipps beim Spielen</string>
     <string name="settings_game_tips_how">Im Gamer-Modus mit eingeschaltetem Live-Zuschauen (sie sieht deinen Bildschirm) gibt sie dir alle paar Minuten einen Tipp für dein Spiel. Du kannst sie auch jederzeit fragen: „Capri, gib mir einen Tipp“, „was mach ich hier?“. Ihre KI muss Bilder sehen können.</string>
+    <string name="settings_daily_news">Nachrichten des Tages</string>
+    <string name="settings_daily_news_how">Ab und zu erzählt sie von sich aus eine Schlagzeile des Tages laut (Google News in deiner Sprache; nichts von dir wird gesendet). Aus: nur ihre üblichen Bemerkungen.</string>
     <string name="settings_streaming">Streaming-Modus</string>
     <string name="settings_streaming_how">Wenn du live bist (TikTok, Twitch, YouTube, Kick…): Sie liest die Kommentare deiner Zuschauer von deinem Bildschirm und beantwortet sie laut, als deine Co-Moderatorin. Kein Login und keine Verbindung zu diesen Apps: Sie sieht nur deinen Bildschirm (Android fragt dich, ob du ihn teilst). Ihre KI muss Bilder sehen können. Auch „Capri, Streaming-Modus“. Aus, wenn du nochmal tippst oder sie neu startest.</string>
     <string name="settings_streaming_start">Starte zuerst Capri.</string>

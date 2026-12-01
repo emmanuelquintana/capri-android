@@ -22,6 +22,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Capri, tu asistente:** «apaga las luces», «prende el ventilador de la sala», «pon el aire a 22 grados», «abre las persianas». Conecta tu Home Assistant en Ajustes › Casa inteligente (Alexa, Google Home, Hue, IKEA, Tuya y más se conectan a Home Assistant; no hay otra vía abierta). Tu clave se guarda sellada en tu celular.
 - **Llamadas por voz:** «llama a mamá», «hazle una llamada a Ana», «llama al 555…». Busca el nombre en tus contactos (si lo permites en Tú › Tus contactos), perdona errores del reconocedor y abre el teléfono con el número listo; tú le das a llamar.
 - **Alarmas y temporizadores por voz:** «ponme una alarma a las 7», «despiértame a las 6 y media», «temporizador de 5 minutos». Los pone en el reloj de tu teléfono, en los 9 idiomas; también si lo escribes en el chat.
+- **Noticias del día por su cuenta:** de vez en cuando, en lugar de un comentario cualquiera, Capri te cuenta con voz un titular del día (Google News en tu idioma, sin cuenta). Se apaga en Ajustes › Noticias del día.
 - **El clima, dicho:** «¿qué clima hace?», «¿va a llover mañana?» (Open-Meteo, sin cuenta); dile «mi ciudad es…».
 - **Te entiende mejor:** ignora los «por favor», «¿puedes…?», «oye» y reconoce nombres mal escritos por el reconocedor (spoti fai, guasap, you tube…). Ruidos que no son voz ya no activan nada.
 - **Twitch sin servicios externos:** Capri se conecta al chat de tu canal de forma anónima y solo de lectura.

@@ -42,3 +42,31 @@ export async function newsLine(lang) {
     return { ok: false, line: s.none };
   }
 }
+
+// (1.14.0, Emma: "que Capri siempre tenga noticias del día que dar con voz") one headline of the day for her spontaneous
+// remarks (moods.js): the list is kept 30 minutes, and each headline is told once.
+const DAILY = {
+  es: 'Noticia del día: {h}', en: 'News of the day: {h}', fr: 'L’info du jour : {h}', pt: 'Notícia do dia: {h}', ru: 'Новость дня: {h}',
+  vi: 'Tin trong ngày: {h}', ja: '今日のニュース：{h}', de: 'Nachricht des Tages: {h}', it: 'Notizia del giorno: {h}',
+};
+const cache = { lang: '', at: 0, list: [] };
+const told = new Set();
+
+/** One untold headline of the day as her line, or null (offline, nothing new). */
+export async function dailyHeadline(lang) {
+  try {
+    if (cache.lang !== lang || Date.now() - cache.at > 30 * 60000 || !cache.list.length) {
+      cache.list = await headlines(lang, 10);
+      cache.lang = lang;
+      cache.at = Date.now();
+    }
+    const fresh = cache.list.filter((h) => !told.has(h));
+    if (!fresh.length) return null;
+    const h = fresh[Math.floor(Math.random() * Math.min(fresh.length, 5))];
+    told.add(h);
+    if (told.size > 200) told.clear();
+    return (DAILY[lang] || DAILY.en).replace('{h}', h.length > 180 ? `${h.slice(0, 177)}…` : h);
+  } catch {
+    return null;
+  }
+}
