@@ -990,4 +990,5 @@
     <string name="cv_update">音声を更新</string>
     <string name="cv_update_state">インストール済みのセリフ：%1$s（最新：%2$s）</string>
     <string name="cv_uptodate">音声はすでに最新です（%1$s）</string>
+    <string name="perf_ultra_hint">ウルトラ軽量モード（かなり非力なスマホ向け）：軽量＋アニメーションをオフ。Capriは動かず、ダイアログで話します。</string>
 </resources>

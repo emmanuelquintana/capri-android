@@ -1006,4 +1006,5 @@
     <string name="cv_update">Update voice</string>
     <string name="cv_update_state">Installed phrases: %1$s (latest: %2$s)</string>
     <string name="cv_uptodate">Your voice is already the latest (%1$s)</string>
+    <string name="perf_ultra_hint">Ultra light mode (very modest phones): Light + Animations Off. She stays still and talks through dialogs.</string>
 </resources>

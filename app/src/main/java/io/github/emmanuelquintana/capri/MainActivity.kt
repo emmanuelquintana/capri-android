@@ -1310,10 +1310,6 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.settings_lively), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(choice(listOf(R.string.lively_calm to "calm", R.string.lively_normal to "normal", R.string.lively_restless to "restless"),
                 { Store(this@MainActivity).configString("lively") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "lively", it) }, ui.block(6))
-            addView(ui.text(getString(R.string.still_motion), 14f, Hud.PAPER, ui.head), ui.block(14))
-            addView(ui.text(getString(R.string.still_motion_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choice(listOf(R.string.still_auto to "auto", R.string.still_full to "full", R.string.still_reduced to "reduced", R.string.still_off to "off"),
-                { Store(this@MainActivity).configString("motion") ?: "auto" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "motion", it) }, ui.block(6))
             addView(ui.text(getString(R.string.settings_ghost), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_ghost_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
@@ -2902,6 +2898,11 @@ class MainActivity : Activity() {
                 now.postDelayed({ showNow() }, 400)
             }, ui.block(8))
             addView(now, ui.block(8))
+            addView(ui.text(getString(R.string.still_motion), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.still_motion_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.still_auto to "auto", R.string.still_full to "full", R.string.still_reduced to "reduced", R.string.still_off to "off"),
+                { Store(this@MainActivity).configString("motion") ?: "auto" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "motion", it) }, ui.block(6))
+            addView(ui.text(getString(R.string.perf_ultra_hint), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
         }, ui.block(16))
 
         // (1.11.0) on a Huawei or Honor: what those phones need for her to work well (Vendor.kt)
