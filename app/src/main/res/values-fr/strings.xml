@@ -885,4 +885,10 @@
     <string name="settings_pref_music">Appli de musique</string>
     <string name="settings_pref_video">Appli de vidéo</string>
     <string name="settings_pref_default">Par défaut du système</string>
+    <string name="still_motion">Animations</string>
+    <string name="still_motion_how">Désactivées garde Capri immobile et masque les effets visuels ; ses dialogues et commandes restent accessibles.</string>
+    <string name="still_auto">Système</string>
+    <string name="still_full">Complètes</string>
+    <string name="still_reduced">Réduites</string>
+    <string name="still_off">Désactivées</string>
 </resources>

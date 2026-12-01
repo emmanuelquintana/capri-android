@@ -874,4 +874,10 @@
     <string name="settings_pref_music">Musik-App</string>
     <string name="settings_pref_video">Video-App</string>
     <string name="settings_pref_default">Systemstandard</string>
+    <string name="still_motion">Animationen</string>
+    <string name="still_motion_how">Aus hält Capri still und blendet Effekte aus; Dialoge und Bedienelemente bleiben verfügbar.</string>
+    <string name="still_auto">System</string>
+    <string name="still_full">Alle</string>
+    <string name="still_reduced">Weniger</string>
+    <string name="still_off">Aus</string>
 </resources>

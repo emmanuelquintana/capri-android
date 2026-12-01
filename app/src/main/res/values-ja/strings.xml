@@ -870,4 +870,10 @@
     <string name="settings_pref_music">音楽アプリ</string>
     <string name="settings_pref_video">動画アプリ</string>
     <string name="settings_pref_default">システムの標準</string>
+    <string name="still_motion">アニメーション</string>
+    <string name="still_motion_how">オフにするとCapriは動かず視覚効果も非表示になります。会話と操作は使えます。</string>
+    <string name="still_auto">システム</string>
+    <string name="still_full">すべて</string>
+    <string name="still_reduced">控えめ</string>
+    <string name="still_off">オフ</string>
 </resources>

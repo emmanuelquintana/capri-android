@@ -1384,7 +1384,7 @@ function menuTemplate() {
     },
     {
       label: t.motion,
-      submenu: [['auto', t.motionAuto], ['full', t.motionFull], ['reduced', t.motionReduced]].map(([motion, label]) => ({
+      submenu: [['auto', t.motionAuto], ['full', t.motionFull], ['reduced', t.motionReduced], ['off', t.motionOff]].map(([motion, label]) => ({
         label, type: 'radio', checked: cfg.motion === motion, click: () => updateConfig({ motion, motionAsked: true }),
       })),
     },
@@ -1823,6 +1823,7 @@ on('settings:apply', async (p = {}) => {
   if ('ghost' in p) updateConfig({ ghost: Boolean(p.ghost) });
   if ('ghostCards' in p) updateConfig({ ghostCards: Boolean(p.ghostCards) }); // her cards too (notifications, music)
   if (p.lively) updateConfig({ lively: String(p.lively) });
+  if (['auto', 'full', 'reduced', 'off'].includes(p.motion)) updateConfig({ motion: p.motion, motionAsked: true });
   if ('gamer' in p) updateConfig({ gamer: Boolean(p.gamer) });
   if (typeof p.lang === 'string') updateConfig({ lang: p.lang }); // Ajustes › Idioma (Lang.kt)
   if ('float' in p) updateConfig({ float: Boolean(p.float) });

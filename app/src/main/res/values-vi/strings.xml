@@ -870,4 +870,10 @@
     <string name="settings_pref_music">Ứng dụng nhạc</string>
     <string name="settings_pref_video">Ứng dụng video</string>
     <string name="settings_pref_default">Mặc định của hệ thống</string>
+    <string name="still_motion">Hoạt ảnh</string>
+    <string name="still_motion_how">Tắt giữ Capri đứng yên và ẩn hiệu ứng; hộp thoại và điều khiển vẫn dùng được.</string>
+    <string name="still_auto">Hệ thống</string>
+    <string name="still_full">Đầy đủ</string>
+    <string name="still_reduced">Giảm</string>
+    <string name="still_off">Tắt</string>
 </resources>

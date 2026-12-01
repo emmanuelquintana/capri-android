@@ -886,4 +886,10 @@
     <string name="settings_pref_music">Music app</string>
     <string name="settings_pref_video">Video app</string>
     <string name="settings_pref_default">System default</string>
+    <string name="still_motion">Animations</string>
+    <string name="still_motion_how">Off keeps Capri still and hides visual effects; her dialogue and controls remain available.</string>
+    <string name="still_auto">System</string>
+    <string name="still_full">Full</string>
+    <string name="still_reduced">Reduced</string>
+    <string name="still_off">Off</string>
 </resources>

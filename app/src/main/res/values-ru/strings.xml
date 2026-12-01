@@ -892,4 +892,10 @@
     <string name="settings_pref_music">Музыкальное приложение</string>
     <string name="settings_pref_video">Видеоприложение</string>
     <string name="settings_pref_default">Системное по умолчанию</string>
+    <string name="still_motion">Анимация</string>
+    <string name="still_motion_how">Режим «Выключены» оставляет Capri неподвижной и скрывает эффекты; диалоги и управление доступны.</string>
+    <string name="still_auto">Система</string>
+    <string name="still_full">Все</string>
+    <string name="still_reduced">Меньше</string>
+    <string name="still_off">Выключены</string>
 </resources>
