@@ -943,8 +943,8 @@
     <string name="voice_auto_space_how">Capri choisit un modèle de 4 Go maximum selon la mémoire et l’espace libre, avec une réserve. Le choix manuel reste possible.</string>
     <string name="voice_auto_space_none">Aucun modèle ne tient dans la mémoire et l’espace disponibles.</string>
     <string name="voice_auto_space_confirm">Modèle conseillé : %1$s (%2$s). Les profils manquants seront aussi téléchargés.</string>
-    <string name="live_link_how">Lien de ton direct. Avec Twitch, pas de clé : colle le lien de ta chaîne (twitch.tv/ta_chaine) et je lis le chat. Pour YouTube Live, colle le lien et ta clé YouTube Data API (à activer dans Google Cloud). Vide le lien pour lire l’écran. Les commentaires sont envoyés à ton IA configurée.</string>
-    <string name="live_link_url">Lien de ton direct (Twitch ou YouTube)</string>
+    <string name="live_link_how">Lien de ton direct. Avec Twitch, Kick et TikTok, pas de clé : colle le lien de ta chaîne (twitch.tv/ta_chaine, kick.com/ta_chaine) ou ton @pseudo TikTok et je lis le chat. Pour YouTube Live, colle le lien et ta clé YouTube Data API (à activer dans Google Cloud). Vide le lien pour lire l’écran. Les commentaires sont envoyés à ton IA configurée.</string>
+    <string name="live_link_url">Lien de ton direct (Twitch, Kick, TikTok ou YouTube)</string>
     <string name="live_link_key">Clé YouTube Data API (YouTube seulement)</string>
     <string name="live_link_save">Enregistrer</string>
     <string name="live_link_forget">Retirer la clé</string>
