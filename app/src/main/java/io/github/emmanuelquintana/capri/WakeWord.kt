@@ -160,6 +160,9 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 "fast" -> 13
                 else -> 18
             }
+            // (1.14.0, Emma: "los comandos tardan") a request that already has her name and three words or more is complete enough
+            // that the end is called sooner than for a name alone or a half sentence (the phone's/cloud's second pass fixes the words)
+            val quickPause = when (Store(context).configString("voicePace")) { "slow" -> 18; "fast" -> 8; else -> 11 }
             val fragments = StringBuilder()
             var start = 0L
             var recognizedName = false
@@ -226,7 +229,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 floor += (level - floor) * if (sound) 0.001 else 0.04
                 hush = if (sound) 0 else hush + 1
                 val now = android.os.SystemClock.elapsedRealtime()
-                if (hush > endPause || (start > 0 && now - start > 18_000)) {
+                val complete = fragments.isNotEmpty() && Ears.namedIn(fragments.toString()) && fragments.trim().split(Regex("\\s+")).size >= 4
+                if (hush > (if (complete) quickPause else endPause) || (start > 0 && now - start > 18_000)) {
                     if (feeding) collect(JSONObject(rec.finalResult))
                     feeding = false
                     deliver()
