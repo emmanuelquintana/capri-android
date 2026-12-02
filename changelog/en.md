@@ -4,6 +4,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 
 ## 1.13.0
 
+- **Understands what you say much better:** what her passive ears (a small offline model) hear is transcribed again by the phone's own, far more accurate speech recognizer, with the language fixed and your commands as hints; the mic raises quiet voices on its own. If your phone can't do it, it works as before.
 - **Wardrobe renewed:** four new Christmas outfits (Christmas sweater, Reindeer, Santa and Nutcracker) and filters by category (Everyday, Anime, Fantasy, Gamer, Cyberpunk, Christmas). New ones carry a “New” tag, and the Personalizar card counts and shows her outfits and accessories by itself, so whatever is added to the wardrobe shows up there.
 - **Christmas accessories for any outfit:** reindeer antlers with lights, nutcracker hat, snow crown, pom-pom beanie, Christmas lights, candy cane and a gift.
 - **New moving effects:** snow, Christmas lights, stars, hearts, petals, code rain and glitch. Auras now show in full in their thumbnail (they were cut off) and each has a name.

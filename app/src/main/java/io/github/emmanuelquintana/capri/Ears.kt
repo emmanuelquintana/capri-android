@@ -80,7 +80,14 @@ class Ears(private val service: CapriService) {
     // The phone's recognizer is now only opened for what you say right after her name.
     private val passive = WakeWord(service, { conversation || System.currentTimeMillis() < awakeUntil }) { text -> passiveHeard(text) }
 
-    private fun passiveHeard(text: String) {
+    init {
+        passive.second = SecondOpinion(service, { language() }, { biasing(it) })
+        passive.onAlts = { alts -> passiveHeard(alts.first(), alts) }
+    }
+
+    private fun passiveHeard(text: String) = passiveHeard(text, listOf(text))
+
+    private fun passiveHeard(text: String, alts: List<String>) {
         if (conversation && text.isNotEmpty()) conversationAt = android.os.SystemClock.elapsedRealtime()
         // (it stopped working: the old way from now on)
         if (text.isEmpty()) { if (wanted && !speaking) next(300); return }
@@ -94,7 +101,7 @@ class Ears(private val service: CapriService) {
         }
         val awake = conversation || System.currentTimeMillis() < awakeUntil
         if (awake || namedIn(text)) Diag.add("I", "ears: heard «${text.take(80)}»${if (awake) " (after her name)" else ""}")
-        heard(listOf(text))
+        heard(alts)
         // (1.12.0, Emma: "le dije oye Capri y luego le pregunté qué hora es y no escuchó nada") her name alone: her
         // passive ears go on listening for what you say next (it counts for the next 10 s). Before, the phone's
         // recognizer took over here, and on her phone it failed ("error 5"): what you said was lost.
@@ -653,7 +660,7 @@ class Ears(private val service: CapriService) {
      * leans to "reproduce" and not "produce". Only fixed words (verbs, famous app names): nothing of yours (no contacts,
      * no songs, no installed apps) is handed to the recognizer.
      */
-    private fun biasing(lang: String): ArrayList<String> {
+    fun biasing(lang: String): ArrayList<String> {
         val words = when (lang.substringBefore('-')) {
             "es" -> listOf("reproduce", "pon", "ponme", "abre", "llama a", "apaga", "enciende", "prende", "busca", "alarma", "temporizador", "despiértame", "pausa", "siguiente canción", "sube el volumen", "baja el volumen", "Spotify", "WhatsApp", "YouTube", "linterna", "las luces", "qué hora es", "noticias", "clima")
             "en" -> listOf("play", "open", "call", "turn on", "turn off", "set an alarm", "set a timer", "wake me up", "pause", "next song", "volume up", "volume down", "Spotify", "WhatsApp", "YouTube", "flashlight", "the lights", "what time is it", "news", "weather")

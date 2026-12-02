@@ -4,6 +4,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 ## 1.13.0
 
+- **Hiểu bạn nói chính xác hơn nhiều:** những gì tai thụ động của cô ấy (mô hình nhỏ ngoại tuyến) nghe được sẽ được bộ nhận dạng giọng nói của điện thoại, chính xác hơn nhiều, chuyển lại với ngôn ngữ cố định và lệnh của bạn làm gợi ý; micro tự tăng âm lượng giọng nhỏ. Nếu điện thoại không hỗ trợ, mọi thứ hoạt động như trước.
 - **Tủ đồ được làm mới:** bốn trang phục Giáng sinh mới (Áo len Giáng sinh, Tuần lộc, Ông già Noel và Kẹp hạt dẻ) và bộ lọc theo danh mục (Thường ngày, Anime, Giả tưởng, Game thủ, Cyberpunk, Giáng sinh). Món mới có nhãn «Mới», và thẻ Cá nhân hóa tự đếm và hiển thị trang phục, phụ kiện, nên mọi thứ thêm vào tủ đồ đều xuất hiện ở đó.
 - **Phụ kiện Giáng sinh đeo được với mọi trang phục:** sừng tuần lộc có đèn, mũ kẹp hạt dẻ, vương miện tuyết, mũ len có bông, dây đèn Giáng sinh, kẹo gậy và hộp quà.
 - **Hiệu ứng chuyển động mới:** tuyết, đèn Giáng sinh, ngôi sao, trái tim, cánh hoa, mưa mã và glitch. Hào quang giờ hiện đủ trong ảnh nhỏ (trước đây bị cắt) và mỗi cái đều có tên.

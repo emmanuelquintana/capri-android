@@ -4,6 +4,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 
 ## 1.13.0
 
+- **Comprend bien mieux ce que tu dis :** ce qu'entendent ses oreilles passives (petit modèle hors ligne) est retranscrit par la reconnaissance vocale du téléphone, bien plus précise, avec la langue fixée et tes commandes comme indice ; le micro amplifie seul les voix faibles. Si ton téléphone ne le permet pas, tout marche comme avant.
 - **Garde-robe renouvelée :** quatre nouvelles tenues de Noël (Pull de Noël, Renne, Père Noël et Casse-noisette) et des filtres par catégorie (Quotidien, Anime, Fantaisie, Gamer, Cyberpunk, Noël). Les nouveautés portent une étiquette « Nouveau », et la carte Personnaliser compte et montre toute seule ses tenues et accessoires : tout ce qui s’ajoute à la garde-robe y apparaît.
 - **Accessoires de Noël pour toutes les tenues :** bois de renne lumineux, shako de casse-noisette, couronne de neige, bonnet à pompon, guirlande lumineuse, sucre d’orge et cadeau.
 - **Nouveaux effets animés :** neige, lumières de Noël, étoiles, cœurs, pétales, pluie de code et glitch. Les auras s’affichent maintenant en entier dans leur miniature (elles étaient coupées) et ont chacune un nom.

@@ -1,0 +1,63 @@
+// Runs the Android page in Chromium at a phone's size, with a stand-in for the Kotlin side, and
+// takes screenshots: her intro, a Claude session (the desktop's demo), her menu, a drag.
+//
+//   node tools/preview/run.mjs [out dir]
+//
+// Served from https://appassets.androidplatform.net like the app serves it (HostBridge.kt), so paths match.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+// playwright from the project, or from wherever node finds it (NODE_PATH)
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const ASSETS = path.resolve(here, '..', '..', 'app', 'src', 'main', 'assets');
+const OUT = path.resolve(process.argv[2] || path.join(here, 'out'));
+fs.mkdirSync(OUT, { recursive: true });
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json' };
+
+const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+const context = await browser.newContext({
+  viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, isMobile: false, hasTouch: true, locale: 'es-ES',
+});
+await context.route('https://appassets.androidplatform.net/**', (route) => {
+  const rel = decodeURIComponent(new URL(route.request().url()).pathname);
+  const file = path.join(ASSETS, rel);
+  if (!file.startsWith(ASSETS) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: 'not found' });
+  route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
+});
+await context.addInitScript({ path: path.join(here, 'mock-native.js') });
+
+const page = await context.newPage();
+const errors = [];
+page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+page.on('console', (msg) => {
+  if (['error', 'warning'].includes(msg.type())) errors.push(`${msg.type()}: ${msg.text()}`);
+});
+// a phone's wallpaper behind her, as the overlay sits over your apps
+await page.goto('https://appassets.androidplatform.net/capri/src/renderer/index.html');
+await page.evaluate(() => { document.documentElement.style.background = 'linear-gradient(160deg, #2b3a55, #13131c)'; });
+
+const shot = async (name, wait = 0) => {
+  if (wait) await page.waitForTimeout(wait);
+  await page.screenshot({ path: path.join(OUT, `${name}.png`) });
+  console.log('shot', name);
+};
+
+
+await page.waitForTimeout(14000);
+await page.evaluate(() => window.__capri.emit('config:changed', '{}'));
+const names = (process.argv[3] || 'sirvienta').split(',');
+for (const n of names) {
+  await page.evaluate((n) => { const w = window.dev.wardrobe; w.wear({ outfit: n }); }, n);
+  await page.waitForTimeout(2500);
+  const box = await page.locator('#sprite').boundingBox();
+  await page.screenshot({ path: path.join(OUT, `real-${n}.png`), clip: { x: Math.max(0, box.x - 60), y: Math.max(0, box.y), width: box.width + 120, height: box.height } });
+  console.log('shot', n, JSON.stringify(box));
+}
+console.log(errors.join('\n'));
+await browser.close();
