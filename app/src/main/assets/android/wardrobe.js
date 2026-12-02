@@ -643,6 +643,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
   // ---------- her sheet ----------
   let el = null, shade = null, tab = 'outfits';
   const filt = { outfits: 'all', things: 'all' }; // (the category chips)
+  let shownKey = ''; // (which tab and filter were drawn last: a redraw of the same one keeps its scroll)
   let from = null; // where she was before she came up onto the sheet
   function open() {
     if (!el) build();
@@ -709,6 +710,9 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     const w = t();
     const l = look();
     const open = unlocked();
+    // (1.13.0, Emma: «te regresa al inicio») a tap redraws the tiles: stay where the list was (same tab and filter)
+    const was = el.querySelector('.wardrobe__body');
+    const keep = was && shownKey === `${tab}|${filt[tab] || ''}` ? { top: was.scrollTop, chips: was.querySelector('.wardrobe__chips')?.scrollLeft || 0 } : null;
     el.replaceChildren();
     const head = document.createElement('header');
     head.className = 'wardrobe__head';
@@ -894,6 +898,12 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       body.append(reset);
     }
     el.append(body);
+    shownKey = `${tab}|${filt[tab] || ''}`;
+    if (keep) {
+      body.scrollTop = keep.top;
+      const bar = body.querySelector('.wardrobe__chips');
+      if (bar) bar.scrollLeft = keep.chips;
+    }
   }
   // her in what she wears now, as see-through as `a`
   function ghost(a) {
