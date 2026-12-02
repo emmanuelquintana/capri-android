@@ -887,6 +887,11 @@
     <string name="store_title">Community store</string>
     <string name="store_how">Skins made by the community, with who drew them. Only the one you add is downloaded.</string>
     <string name="store_open">Open the store</string>
+    <string name="search_hint">Search anything in Capri</string>
+    <string name="search_none">Nothing found. Try another word.</string>
+    <string name="news_cmds_how">Everything you can ask her, out loud or in her chat.</string>
+    <string name="news_cmds_open">See all commands</string>
+    <string name="store_new">NEW</string>
     <string name="tab_music">Music</string>
     <string name="music_open">Open player</string>
     <string name="music_previous">Previous</string>

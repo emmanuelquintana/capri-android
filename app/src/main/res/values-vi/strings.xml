@@ -871,6 +871,11 @@
     <string name="store_title">Cửa hàng cộng đồng</string>
     <string name="store_how">Skin do cộng đồng làm, ghi tên người vẽ. Chỉ tải skin bạn thêm.</string>
     <string name="store_open">Mở cửa hàng</string>
+    <string name="search_hint">Tìm bất cứ thứ gì trong Capri</string>
+    <string name="search_none">Không tìm thấy gì. Thử từ khác nhé.</string>
+    <string name="news_cmds_how">Mọi thứ bạn có thể nhờ cô ấy, bằng giọng nói hoặc trong khung chat.</string>
+    <string name="news_cmds_open">Xem tất cả lệnh</string>
+    <string name="store_new">MỚI</string>
     <string name="tab_music">Nhạc</string>
     <string name="music_open">Mở trình phát</string>
     <string name="music_previous">Bài trước</string>
