@@ -23,9 +23,9 @@ voice = {'es': 'es-419', 'en': 'en-us'}[lang]
 model = Model(model_dir)
 # (1.12.0) the spotter: a second listener that only knows her name (a grammar), fed the same sound
 SPOT = json.dumps({'es': ['oye capri', 'capri', '[unk]'], 'en': ['hey capri', 'capri', '[unk]']}[lang])
-def spot(path):
+def spot(path, grammar=None):
     w = wave.open(path, 'rb')
-    r = KaldiRecognizer(model, 16000, SPOT)
+    r = KaldiRecognizer(model, 16000, grammar or SPOT)
     r.SetWords(True)
     best = 0.0
     def take(res):
@@ -136,3 +136,29 @@ s = minute()
 for gate in (False, True):
     cpu, fed, total, heard = run(s, gate)
     print(f"GATE {lang} {'on ' if gate else 'off'}: {cpu:.1f} s of CPU for {total / 10:.0f} s of sound, fed {fed}/{total}, heard {heard}")
+
+# (1.14.0) the same name listener with her command verbs added to its grammar: does her name stay as sure, and are the verbs heard?
+VERBS = {'es': ['abre', 'reproduce', 'pon', 'ponme', 'llama', 'apaga', 'enciende', 'busca', 'pausa', 'sube', 'baja'], 'en': ['open', 'play', 'call', 'turn', 'pause', 'set']}[lang]
+SPOT2 = json.dumps({'es': ['oye capri', 'capri'], 'en': ['hey capri', 'capri']}[lang] + VERBS + ['[unk]'])
+def verbs_in(path):
+    w = wave.open(path, 'rb'); r = KaldiRecognizer(model, 16000, SPOT2); r.SetWords(True); got = []
+    def take(res): got.extend(x['word'] for x in res.get('result', []) if x.get('conf', 0) >= 0.9)
+    while True:
+        d = w.readframes(1600)
+        if not d: break
+        if r.AcceptWaveform(d): take(json.loads(r.Result()))
+    take(json.loads(r.FinalResult()))
+    return got
+n2 = f2 = v_ok = v_all = 0
+for p in phrases:
+    for speed in (130, 175):
+        subprocess.run(['espeak-ng', '-v', voice, '-s', str(speed), '-w', '/tmp/p.wav', p], check=True)
+        subprocess.run(['sox', '/tmp/p.wav', '-r', '16000', '-c', '1', '-b', '16', '/tmp/p16.wav'], check=True)
+        got = verbs_in('/tmp/p16.wav'); want = 'capri' in p.lower()
+        has = any(g in ('capri',) for g in got)
+        n2 += (has and want); f2 += (has and not want)
+        said_verbs = [v for v in VERBS if re.search(r'(?<![a-z])' + v + r'(?![a-z])', plain(p))]
+        for v in said_verbs:
+            v_all += 1; v_ok += v in got
+        print(f"  verbs [{lang} {speed}] «{p}» -> {got}")
+print(f"RESULT verbs grammar {lang}: her name {n2}/{named} (false {f2}/{quiet}); command verbs heard {v_ok}/{v_all}")
