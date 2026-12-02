@@ -1022,4 +1022,6 @@
     <string name="gl_state_ready">Pronta. Premi il pulsante per parlare.</string>
     <string name="gl_state_none">Ancora nessuna chiave.</string>
     <string name="gl_no_service">Capri non è ancora in esecuzione. Aprila prima.</string>
+    <string name="ears_sync">Ricorda la mia voce sugli altri telefoni</string>
+    <string name="ears_sync_how">La tua impronta vocale (solo un elenco di numeri, mai registrazioni) viene salvata con il tuo account così un altro telefono ti riconosce subito. Disattivato di default; se lo spegni, la prossima copia dell\'account non la contiene più.</string>
 </resources>

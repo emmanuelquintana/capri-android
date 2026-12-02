@@ -1033,4 +1033,6 @@
     <string name="gl_state_ready">Pronta. Toque no botão para falar.</string>
     <string name="gl_state_none">Ainda sem chave.</string>
     <string name="gl_no_service">A Capri ainda não está em execução. Abra-a primeiro.</string>
+    <string name="ears_sync">Lembrar minha voz nos meus outros telefones</string>
+    <string name="ears_sync_how">Sua impressão de voz (só uma lista de números, nunca gravações) é guardada com sua conta para outro telefone reconhecer você na hora. Desligado por padrão; se desligar, a próxima cópia da conta não a leva mais.</string>
 </resources>

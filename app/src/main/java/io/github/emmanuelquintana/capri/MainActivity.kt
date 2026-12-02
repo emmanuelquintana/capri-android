@@ -1526,6 +1526,11 @@ class MainActivity : Activity() {
             }, ui.block(8))
             showOnly()
             choices.add(showOnly)
+            // (1.13.0) the same voiceprint on your other phones, through your account (off unless you turn it on)
+            addView(ui.text(getString(R.string.ears_sync), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.ears_sync_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choiceText(listOf(getString(R.string.on) to true, getString(R.string.off) to false),
+                { VoiceId.sync(this@MainActivity) }, { a, b -> a == b }) { VoiceId.setSync(this@MainActivity, it) }, ui.block(6))
             // (1.13.0) which microphone her ears use: automatic, the phone's, or the headset's
             addView(ui.text(getString(R.string.ears_route), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.ears_route_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))

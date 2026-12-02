@@ -8,7 +8,7 @@ import kotlin.math.sqrt
  * (1.12.0, community: "que el reconocimiento de voz solo reconozca a una sola persona e ignore los demás") Only your
  * voice. Her passive ears (WakeWord.kt) also get a voiceprint of what they hear from Vosk's small speaker model
  * (about 13 MB, downloaded once). The first times you call her after turning it on, she learns yours; after that,
- * her name in someone else's voice (the TV, someone next to you) is ignored. Nothing leaves the phone: the voiceprint
+ * her name in someone else's voice (the TV, someone next to you) is ignored. Nothing leaves the phone unless you turn on «Recordar mi voz» (syncPrint): the voiceprint
  * is a list of numbers kept in her settings here.
  */
 object VoiceId {
@@ -26,6 +26,28 @@ object VoiceId {
     fun setEnabled(c: Context, on: Boolean) {
         prefs(c).edit().putBoolean("onlyMe", on).apply()
         if (on) WakeWord.Models.fetch(c, MODEL, anyNetwork = true) { CapriService.current?.ears?.update() }
+        CapriService.current?.ears?.restartPassive()
+    }
+
+    /** (1.13.0, Emma: "que recuerde mi voz en otro teléfono") opt-in, off by default: the voiceprint (only a list of numbers,
+     *  never audio) travels with your account so another phone knows your voice at once. Turning it off removes it from
+     *  the next copy of your account. */
+    fun sync(c: Context) = prefs(c).getBoolean("syncPrint", false)
+    fun setSync(c: Context, on: Boolean) { prefs(c).edit().putBoolean("syncPrint", on).apply(); Account.changed(c) }
+    fun export(c: Context): org.json.JSONObject? {
+        val p = prefs(c)
+        if (!sync(c) || p.getInt("samples", 0) < 1) return null
+        val v = p.getString("print", null) ?: return null
+        return org.json.JSONObject().put("print", JSONArray(v)).put("samples", p.getInt("samples", 0)).put("onlyMe", p.getBoolean("onlyMe", false))
+    }
+    /** From your account: only fills a phone that doesn't know your voice yet (never replaces what this one learned). */
+    fun import(c: Context, o: org.json.JSONObject) {
+        val p = prefs(c)
+        if (p.getInt("samples", 0) >= o.optInt("samples", 0)) return
+        val print = o.optJSONArray("print") ?: return
+        p.edit().putString("print", print.toString()).putInt("samples", o.optInt("samples", 0)).putBoolean("syncPrint", true)
+            .putBoolean("onlyMe", o.optBoolean("onlyMe", false) || p.getBoolean("onlyMe", false)).apply()
+        if (enabled(c)) WakeWord.Models.fetch(c, MODEL, anyNetwork = true) { CapriService.current?.ears?.update() }
         CapriService.current?.ears?.restartPassive()
     }
 

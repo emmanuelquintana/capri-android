@@ -1022,4 +1022,6 @@
     <string name="gl_state_ready">Bereit. Drück die Taste zum Sprechen.</string>
     <string name="gl_state_none">Noch kein Schlüssel.</string>
     <string name="gl_no_service">Capri läuft noch nicht. Öffne sie zuerst.</string>
+    <string name="ears_sync">Meine Stimme auf meinen anderen Handys merken</string>
+    <string name="ears_sync_how">Dein Stimmabdruck (nur eine Zahlenliste, nie Aufnahmen) wird mit deinem Konto gespeichert, damit ein anderes Handy dich sofort erkennt. Standardmäßig aus; schaltest du es aus, enthält die nächste Kopie deines Kontos ihn nicht mehr.</string>
 </resources>

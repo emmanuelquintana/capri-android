@@ -65,6 +65,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Capri sitting in the chat:** she sits on the bar where you write, in the Chat tab.
 
 - **🎙️ GPT Live (real-time voice, with your key)**: in Settings > Voice > “GPT Live” add your OpenAI key and talk to Capri out loud in real time, cutting in whenever you like (or say “Capri, talk live”). It only starts when you ask; the key is stored sealed on your phone. ElevenLabs and Fish Audio are now named in “Voice in the cloud”.
+- **🗣️ Your voice on all your phones (optional):** in Settings > Ears you can turn on “Remember my voice on my other phones”: your voiceprint (numbers only, never recordings) travels with your account and another phone knows you at once. It comes off. And “Capri, help me play” now asks her for tips about what she sees on your screen (she advises, she never taps for you).
 - **🛠️ Bugs fixed**
 - You can tap "Accept" on the screen capture permission again: Capri steps aside while it shows.
 - The icon of an uninstalled app no longer stays floating on screen.

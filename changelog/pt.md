@@ -65,6 +65,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Capri sentada no chat:** ela senta na barra onde você escreve, na aba Chat.
 
 - **🎙️ GPT Live (voz em tempo real, com sua chave)**: em Ajustes > Voz > “GPT Live” coloque sua chave da OpenAI e fale com a Capri em voz alta, em tempo real, interrompendo quando quiser (ou diga “Capri, fale ao vivo”). Só começa quando você pede; a chave fica guardada cifrada no telefone. ElevenLabs e Fish Audio agora aparecem pelo nome em “Voz na nuvem”.
+- **🗣️ Sua voz em todos os seus telefones (opcional):** em Ajustes > Ouvidos você pode ativar “Lembrar minha voz nos meus outros telefones”: sua impressão de voz (só números, nunca gravações) viaja com sua conta e outro telefone reconhece você na hora. Vem desligado. E “Capri, me ajuda a jogar” agora pede dicas sobre o que ela vê na sua tela (ela aconselha, não toca em nada).
 - **🛠️ Erros corrigidos**
 - Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.
 - O ícone de um app desinstalado não fica mais flutuando na tela.

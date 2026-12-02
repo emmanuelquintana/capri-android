@@ -65,6 +65,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Capri assise dans le chat :** elle s’assoit sur la barre où tu écris, dans l’onglet Chat.
 
 - **🎙️ GPT Live (voix en temps réel, avec ta clé)** : dans Réglages > Voix > « GPT Live », ajoute ta clé OpenAI et parle à Capri à voix haute en temps réel, en la coupant quand tu veux (ou dis « Capri, parle en direct »). Ça ne démarre que sur ta demande ; la clé est stockée chiffrée sur ton téléphone. ElevenLabs et Fish Audio apparaissent désormais par leur nom dans « Voix dans le cloud ».
+- **🗣️ Ta voix sur tous tes téléphones (optionnel) :** dans Réglages > Oreilles, active « Retenir ma voix sur mes autres téléphones » : ton empreinte vocale (que des nombres, jamais d'enregistrements) voyage avec ton compte et un autre téléphone te reconnaît aussitôt. Désactivé par défaut. Et « Capri, aide-moi à jouer » lui demande maintenant des conseils sur ce qu'elle voit à l'écran (elle conseille, elle ne touche à rien).
 - **🛠️ Bugs corrigés**
 - On peut de nouveau toucher « Accepter » sur l'autorisation de capture d'écran : Capri s'écarte pendant qu'elle s'affiche.
 - L'icône d'une appli désinstallée ne reste plus flottante à l'écran.

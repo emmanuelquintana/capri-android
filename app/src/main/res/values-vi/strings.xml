@@ -1018,4 +1018,6 @@
     <string name="gl_state_ready">Sẵn sàng. Bấm nút để nói.</string>
     <string name="gl_state_none">Chưa có khóa.</string>
     <string name="gl_no_service">Capri chưa chạy. Hãy mở cô ấy trước.</string>
+    <string name="ears_sync">Nhớ giọng tôi trên các điện thoại khác</string>
+    <string name="ears_sync_how">Dấu giọng nói của bạn (chỉ là một dãy số, không bao giờ là bản ghi âm) được lưu cùng tài khoản để điện thoại khác nhận ra bạn ngay. Mặc định tắt; tắt đi thì bản sao tài khoản tiếp theo sẽ không còn nó.</string>
 </resources>

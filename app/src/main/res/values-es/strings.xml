@@ -1033,4 +1033,6 @@
     <string name="gl_state_ready">Lista. Pulsa el botón para hablar.</string>
     <string name="gl_state_none">Aún sin clave.</string>
     <string name="gl_no_service">Capri aún no está en marcha. Ábrela primero.</string>
+    <string name="ears_sync">Recordar mi voz en mis otros teléfonos</string>
+    <string name="ears_sync_how">Tu huella de voz (solo una lista de números, nunca grabaciones) se guarda con tu cuenta para que otro teléfono te reconozca al instante. Apagado por defecto; si lo apagas, la próxima copia de tu cuenta ya no la lleva.</string>
 </resources>

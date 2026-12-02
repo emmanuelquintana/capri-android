@@ -1018,4 +1018,6 @@
     <string name="gl_state_ready">準備OK。ボタンを押して話してください。</string>
     <string name="gl_state_none">キーがまだありません。</string>
     <string name="gl_no_service">Capriがまだ起動していません。先に開いてください。</string>
+    <string name="ears_sync">他のスマホでも私の声を覚える</string>
+    <string name="ears_sync_how">声紋（数字の並びだけで、録音は一切ありません）をアカウントと一緒に保存し、別のスマホでもすぐあなたの声を認識します。初期設定はオフ。オフにすると次のアカウントのコピーから消えます。</string>
 </resources>

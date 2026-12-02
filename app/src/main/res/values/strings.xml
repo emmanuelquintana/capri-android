@@ -1034,4 +1034,6 @@
     <string name="gl_state_ready">Ready. Press the button to talk.</string>
     <string name="gl_state_none">No key yet.</string>
     <string name="gl_no_service">Capri isn\'t running yet. Open her first.</string>
+    <string name="ears_sync">Remember my voice on my other phones</string>
+    <string name="ears_sync_how">Your voiceprint (just a list of numbers, never recordings) is saved with your account so another phone knows your voice at once. Off by default; turn it off and the next copy of your account no longer has it.</string>
 </resources>

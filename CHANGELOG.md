@@ -68,6 +68,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Capri sentada en el chat:** se sienta sobre la barra donde escribes, en la pestaña Chat.
 
 - **🎙️ GPT Live (voz en tiempo real, con tu clave)**: en Ajustes > Voz > «GPT Live» pones tu clave de OpenAI y hablas con Capri en voz alta, en tiempo real, interrumpiéndola cuando quieras (también con «Capri, habla en vivo»). Solo empieza cuando tú lo pides; la clave se guarda cifrada en tu teléfono. Además, ElevenLabs y Fish Audio ahora se ven con su nombre en «Voz en la nube».
+- **🗣️ Tu voz en todos tus teléfonos (opcional):** en Ajustes > Oídos puedes activar «Recordar mi voz en mis otros teléfonos»: tu huella de voz (solo números, nunca grabaciones) viaja con tu cuenta y otro teléfono te reconoce al instante. Viene apagado. Y «Capri, ayúdame a jugar» ahora le pide consejos sobre lo que ve en tu pantalla (ella aconseja, no toca nada por ti).
 - **🛠️ Errores corregidos**
 - Ya se puede tocar «Aceptar» en el permiso de captura de pantalla: Capri se aparta mientras sale.
 - El icono de una app desinstalada ya no se queda flotando en la pantalla.

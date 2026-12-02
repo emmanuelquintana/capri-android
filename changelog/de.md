@@ -65,6 +65,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Capri sitzt im Chat:** sie sitzt auf der Leiste, in der du schreibst, im Chat-Tab.
 
 - **🎙️ GPT Live (Stimme in Echtzeit, mit deinem Schlüssel)**: Unter Einstellungen > Stimme > „GPT Live“ trägst du deinen OpenAI-Schlüssel ein und sprichst in Echtzeit laut mit Capri, du kannst jederzeit unterbrechen (oder sag „Capri, sprich live“). Es startet nur auf deinen Wunsch; der Schlüssel wird verschlüsselt auf dem Handy gespeichert. ElevenLabs und Fish Audio stehen jetzt mit Namen unter „Stimme in der Cloud“.
+- **🗣️ Deine Stimme auf allen Handys (optional):** Unter Einstellungen > Ohren kannst du „Meine Stimme auf meinen anderen Handys merken“ einschalten: dein Stimmabdruck (nur Zahlen, nie Aufnahmen) reist mit deinem Konto und ein anderes Handy erkennt dich sofort. Standardmäßig aus. Und „Capri, hilf mir beim Spielen“ holt jetzt Tipps zu dem, was sie auf deinem Bildschirm sieht (sie rät, sie tippt nie für dich).
 - **🛠️ Behobene Fehler**
 - „Zulassen“ bei der Bildschirmaufnahme-Berechtigung lässt sich wieder antippen: Capri weicht aus, solange sie erscheint.
 - Das Symbol einer deinstallierten App bleibt nicht mehr auf dem Bildschirm hängen.

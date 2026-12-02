@@ -65,6 +65,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Capri ngồi trong chat:** cô ấy ngồi trên thanh bạn gõ chữ, ở tab Chat.
 
 - **🎙️ GPT Live (giọng nói thời gian thực, dùng khóa của bạn)**: ở Cài đặt > Giọng > “GPT Live” thêm khóa OpenAI và nói chuyện với Capri bằng giọng nói theo thời gian thực, ngắt lời bất cứ lúc nào (hoặc nói “Capri, nói chuyện trực tiếp”). Chỉ bắt đầu khi bạn yêu cầu; khóa được lưu mã hóa trên điện thoại. ElevenLabs và Fish Audio giờ hiện rõ tên trong “Giọng trên đám mây”.
+- **🗣️ Giọng bạn trên mọi điện thoại (tùy chọn):** ở Cài đặt > Đôi tai bật “Nhớ giọng tôi trên các điện thoại khác”: dấu giọng nói (chỉ là số, không bao giờ là bản ghi âm) đi cùng tài khoản và điện thoại khác nhận ra bạn ngay. Mặc định tắt. Và “Capri, giúp mình chơi” giờ sẽ xin lời khuyên về thứ cô ấy thấy trên màn hình (cô ấy chỉ khuyên, không chạm thay bạn).
 - **🛠️ Đã sửa lỗi**
 - Lại chạm được «Chấp nhận» ở quyền chụp màn hình: Capri tránh sang bên khi nó hiện ra.
 - Biểu tượng của ứng dụng đã gỡ không còn lơ lửng trên màn hình.
