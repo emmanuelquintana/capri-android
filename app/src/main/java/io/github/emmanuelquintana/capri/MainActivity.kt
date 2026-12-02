@@ -3520,6 +3520,29 @@ class MainActivity : Activity() {
         return ClosetFacts(shown, fresh, things.size, anims, since.split('.').take(2).joinToString("."))
     }
 
+    /** (1.13.0) Her pictures have only the arm that reaches out; her shader draws the other as it mirrored. Here, the same:
+     *  the arm's band (as in wardrobe.js / arms.js), mirrored around x = 117, behind her. Without it the card's preview
+     *  showed her with one hand. */
+    private fun withBothArms(src: android.graphics.Bitmap): android.graphics.Bitmap {
+        val kx = src.width / 240f
+        val ky = src.height / 420f
+        val out = android.graphics.Bitmap.createBitmap(src.width, src.height, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(out)
+        val band = android.graphics.Path()
+        listOf(0f to 208f, 101f to 157.5f, 101f to 176.1f, 50f to 207.8f, 50f to 234f, 0f to 234f).forEachIndexed { n, (x, y) ->
+            if (n == 0) band.moveTo(x * kx, y * ky) else band.lineTo(x * kx, y * ky)
+        }
+        band.close()
+        c.save()
+        c.translate(234f * kx, 0f)
+        c.scale(-1f, 1f)
+        c.clipPath(band)
+        c.drawBitmap(src, 0f, 0f, null)
+        c.restore()
+        c.drawBitmap(src, 0f, 0f, null)
+        return out
+    }
+
     private fun wardrobeCard() = ui.card(Hud.YELLOW, Hud.MANE).apply {
         val facts = closetFacts()
         val top = ui.row()
@@ -3548,7 +3571,7 @@ class MainActivity : Activity() {
             var i = 0
             fun show() {
                 val bmp = runCatching { assets.open(if (looks[i] == "default") "capri/assets/capri/capri-full.png" else "capri/assets/capri/wardrobe/outfit-" + looks[i] + ".png").use { BitmapFactory.decodeStream(it) } }.getOrNull()
-                if (bmp != null) pic.setImageBitmap(bmp)
+                if (bmp != null) pic.setImageBitmap(withBothArms(bmp))
                 count.text = String.format("%02d / %02d", i + 1, looks.size)
                 ui.glitchIn(pic)
             }
