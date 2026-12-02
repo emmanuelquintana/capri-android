@@ -43,6 +43,7 @@ class PeekService : AccessibilityService() {
         val said = event.text.joinToString(" ") { it?.toString().orEmpty() }.trim()
         if (said.isNotEmpty() && !Regex("shade|panel|notification|notificaci|quick settings|ajustes r", RegexOption.IGNORE_CASE).containsMatchIn(said)) return
         if (!CapriService.running) return
+        if (CapriService.current?.onScreen != false) return // (1.13.0, Emma: a second Capri next to the real one; she only peeks in when she is hidden)
         if (getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true) return // (not on the lock screen)
         // 1.9.1 (Samsung, Android 16: "aparece siempre"): some phones' system UI sends these all the
         // time, and each one kept her there longer. Now: one visit, then a rest before the next.

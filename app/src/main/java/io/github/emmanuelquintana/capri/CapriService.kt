@@ -28,6 +28,8 @@ class CapriService : Service() {
     private lateinit var bridge: HostBridge
     private var hooks: HookServer? = null
     private var visible = true
+    /** Her drawing is on screen (not hidden from the notification): the peek stays away then (1.13.0). */
+    val onScreen get() = visible
     var ears: Ears? = null
         private set
     private var games: GameWatch? = null // gamer mode on its own, when you open a game (GameWatch.kt)
