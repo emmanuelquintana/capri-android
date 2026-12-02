@@ -797,6 +797,7 @@ export class Chat {
       let then;
       if (game && ['steam', 'epic', 'app', 'file'].includes(game.kind) && !game.risky) then = await this.openNow(game);
       else if (await this.host.musicRequest?.(asked.song, true)) then = { line: asked.song, face: 'laugh' };
+      else if (spotify && await this.host.musicRequest?.(asked.song, false)) then = { line: asked.song, face: 'laugh' }; // stays in Capri's player
       else then = spotify ? await this.doNow({ kind: 'music', song: asked.song }) : await this.youtube(asked.song, this.host.musicApp?.() === 'ytmusic');
       if (!first?.line) return then;
       return { line: [first.line, then?.line].filter(Boolean).join('\n'), face: then?.face || first.face };
