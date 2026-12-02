@@ -142,6 +142,14 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             setOnClickListener { send() }
         }
         input.addView(sendBtn, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(46)).apply { leftMargin = ui.dpi(8) })
+        // (1.13.0, community: "el png de Capri sentada en lateral sobre la barra de texto") she sits on the line to write in
+        root.addView(ImageView(a).apply {
+            setImageResource(R.drawable.capri_sit)
+            adjustViewBounds = true
+            scaleType = ImageView.ScaleType.FIT_END
+            contentDescription = null
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(WRAP_CONTENT, ui.dpi(84)).apply { gravity = Gravity.END; rightMargin = ui.dpi(18); bottomMargin = -ui.dpi(7) })
         root.addView(input)
         return root
     }

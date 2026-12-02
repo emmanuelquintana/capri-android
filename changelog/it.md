@@ -61,6 +61,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Controlla le mie app:** di’ «Capri, controlla le mie app» e ti dice quali chiedono più autorizzazioni delicate (e quali non vengono da uno store) per dargli un’altra occhiata. Non è un antivirus e non cancella nulla: decidi tu nelle Impostazioni di Android.
 - **Foto nella chat:** un pulsante 📷 nella scheda Chat scatta una foto subito e la manda a Capri: ti dice cos’è, traduce il testo o ti aiuta con ciò che mostri.
 - **Cerchia per cercare (come Google Lens):** di’ «Capri, cerchia per cercare» o tocca ◯ sotto la chat: lo schermo si congela, cerchi qualcosa col dito e Capri ti dice cos’è (o traduce il testo) oppure lo manda a Google Lens.
+- **Capri seduta nella chat:** si siede sulla barra dove scrivi, nella scheda Chat.
 
 - **🛠️ Errori corretti**
 - Si può di nuovo toccare «Consenti» nel permesso di acquisizione dello schermo: Capri si sposta mentre appare.

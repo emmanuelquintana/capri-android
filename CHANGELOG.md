@@ -64,6 +64,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Revisa mis apps:** dile «Capri, revisa mis apps» y te cuenta cuáles piden más permisos delicados (y cuáles no vienen de una tienda) para que les eches un segundo vistazo. No es un antivirus y no borra nada: tú decides en Ajustes de Android.
 - **Foto en el chat:** un botón 📷 en la pestaña Chat toma una foto en el momento y se la manda a Capri: te dice qué es, traduce lo que dice o te ayuda con lo que enseñas.
 - **Círculo para buscar (como Google Lens):** dile «Capri, círculo para buscar» o toca ◯ bajo el chat: se congela tu pantalla, encierras algo con el dedo y Capri te dice qué es (o traduce lo que dice) o lo manda a Google Lens.
+- **Capri sentada en el chat:** se sienta sobre la barra donde escribes, en la pestaña Chat.
 
 - **🛠️ Errores corregidos**
 - Ya se puede tocar «Aceptar» en el permiso de captura de pantalla: Capri se aparta mientras sale.

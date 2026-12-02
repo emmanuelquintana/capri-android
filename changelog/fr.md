@@ -61,6 +61,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Vérifie mes apps :** dis « Capri, vérifie mes apps » et elle te dit lesquelles demandent le plus d’autorisations sensibles (et lesquelles ne viennent pas d’un store) pour que tu y jettes un second coup d’œil. Ce n’est pas un antivirus et elle ne supprime rien : tu décides dans les Réglages d’Android.
 - **Photo dans le chat :** un bouton 📷 dans l’onglet Chat prend une photo tout de suite et l’envoie à Capri : elle te dit ce que c’est, traduit ce qui est écrit ou t’aide avec ce que tu montres.
 - **Cercle pour chercher (comme Google Lens) :** dis « Capri, cercle pour chercher » ou touche ◯ sous le chat : ton écran se fige, tu entoures quelque chose du doigt et Capri te dit ce que c’est (ou traduit ce qui est écrit) ou l’envoie à Google Lens.
+- **Capri assise dans le chat :** elle s’assoit sur la barre où tu écris, dans l’onglet Chat.
 
 - **🛠️ Bugs corrigés**
 - On peut de nouveau toucher « Accepter » sur l'autorisation de capture d'écran : Capri s'écarte pendant qu'elle s'affiche.
