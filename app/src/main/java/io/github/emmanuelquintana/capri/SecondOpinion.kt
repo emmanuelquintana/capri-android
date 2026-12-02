@@ -27,6 +27,34 @@ class SecondOpinion(private val context: Context, private val language: () -> St
 
     /** Gives [done] the guesses, best first: always called once, on the main thread. */
     fun ask(pcm: ByteArray, offline: String, done: (List<String>) -> Unit) {
+        // (1.14.0) your own Whisper key first, when you turned it on: the most accurate, on any Android; Google's way is the fallback
+        if (pcm.size >= SAMPLE && CloudEar.ready(context)) {
+            val lang = language()
+            var answered = false
+            val give = { list: List<String> -> if (!answered) { answered = true; main.removeCallbacksAndMessages(this); done(list) } }
+            CloudEar.transcribe(context, pcm, lang, hints(lang)) { text ->
+                main.post {
+                    if (answered) return@post
+                    if (text == null || !plausible(text, offline)) { answered = true; askPhone(pcm, offline, done) } else {
+                        val named = Ears.namedIn(offline)
+                        give((listOf(if (named && !Ears.namedIn(text)) "Capri, $text" else text, offline)).distinct())
+                    }
+                }
+            }
+            main.postAtTime({ if (!answered) { answered = true; askPhone(pcm, offline, done) } }, this, android.os.SystemClock.uptimeMillis() + CLOUD_WAIT_MS)
+            return
+        }
+        askPhone(pcm, offline, done)
+    }
+
+    /** A cloud text that has nothing to do with what the offline model heard (3x as many words, say) is not trusted. */
+    private fun plausible(text: String, offline: String): Boolean {
+        val a = text.trim().split(Regex("\\s+")).size
+        val b = offline.trim().split(Regex("\\s+")).size
+        return a <= b * 3 + 4
+    }
+
+    private fun askPhone(pcm: ByteArray, offline: String, done: (List<String>) -> Unit) {
         if (Build.VERSION.SDK_INT < 33 || busy || broken >= 3 || pcm.size < SAMPLE * 2 / 2 || !SpeechRecognizer.isRecognitionAvailable(context)) {
             return done(listOf(offline))
         }
@@ -107,5 +135,6 @@ class SecondOpinion(private val context: Context, private val language: () -> St
     private companion object {
         const val SAMPLE = 16000
         const val WAIT_MS = 3500L
+        const val CLOUD_WAIT_MS = 5000L
     }
 }

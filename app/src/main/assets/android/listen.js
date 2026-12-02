@@ -8,6 +8,7 @@ import { extraAsk } from './asks.js';
 import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
+import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
 import { parseCall, decide } from './call-core.js';
 import { parseClock, timeLabel, durationLabel } from './clock-core.js'; // (1.14.0) alarms and timers // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
@@ -529,15 +530,21 @@ function pickHeard(heard) {
   const main = String(heard?.text || '');
   const guesses = [main, ...(Array.isArray(heard?.alts) ? heard.alts.map(String) : [])].filter((g, i, all) => g && all.indexOf(g) === i).slice(0, 6);
   const cleaned = guesses.map((g) => tidy(g.replace(NAME, '').trim()));
-  if (cleaned.length < 2) return cleaned[0] ?? '';
   const dev = window.dev;
+  const lang = WORDS[dev?.brain?.lang] ? dev.brain.lang : 'en';
+  // (1.14.0) each guess also comes as the closed command it nearly is ("maja el volumen" → "baja el volumen"), after all the
+  // guesses as written: a guess that is understood as it is always wins over a suggestion
+  const near = cleaned.map((g) => { try { return snap(g, lang); } catch { return null; } });
+  for (const n of near) if (n && !cleaned.includes(n)) cleaned.push(n);
   const score = (t) => {
     if (!t) return 0;
     try {
       if (parseClock(t) || parseCall(t) || dev?.home?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
+      if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t)) return 3; // (1.14.0) her own quick answers
       return repair(t).verb ? 1 : 0;
     } catch { return 0; }
   };
+  if (cleaned.length < 2) return cleaned[0] ?? '';
   let best = 0, bestScore = score(cleaned[0]);
   for (let i = 1; i < cleaned.length && bestScore < 3; i++) {
     const sc = score(cleaned[i]);

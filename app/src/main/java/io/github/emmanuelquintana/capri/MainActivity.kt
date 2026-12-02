@@ -1574,6 +1574,14 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.voice_pace), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(choice(listOf(R.string.voice_pace_fast to "fast", R.string.voice_pace_normal to "normal", R.string.voice_pace_slow to "slow"),
                 { store.configString("voicePace") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voicePace", it) }, ui.block(6))
+            // (1.14.0) the request after her name, written by Whisper in the cloud with your own key (CloudEar.kt)
+            addView(ui.text(getString(R.string.cloud_ears), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.cloud_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { CloudEar.enabled(this@MainActivity) }, { a, b -> a == b }) { on ->
+                CapriSettings.set(this@MainActivity, "cloudEars", on)
+                if (on && CloudEar.service(this@MainActivity).isEmpty()) Toast.makeText(this@MainActivity, R.string.cloud_ears_nokey, Toast.LENGTH_LONG).show()
+            }, ui.block(6))
         }, ui.block(16))
 
         }

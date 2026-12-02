@@ -5,6 +5,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.13.0
 
 - **Hiểu bạn nói chính xác hơn nhiều:** những gì tai thụ động của cô ấy (mô hình nhỏ ngoại tuyến) nghe được sẽ được bộ nhận dạng giọng nói của điện thoại, chính xác hơn nhiều, chuyển lại với ngôn ngữ cố định và lệnh của bạn làm gợi ý; micro tự tăng âm lượng giọng nhỏ. Nếu điện thoại không hỗ trợ, mọi thứ hoạt động như trước.
+- **Nghe rõ hơn, với khóa của bạn (tùy chọn):** trong Cài đặt giọng nói, bạn có thể bật để điều bạn nhờ sau khi gọi tên cô ấy được một mô hình Whisper trên đám mây ghi lại, bằng khóa Groq (miễn phí) hoặc OpenAI của bạn. Chỉ âm thanh của yêu cầu đó rời khỏi điện thoại, không bao giờ là việc nghe thụ động, và dùng được trên mọi Android. Nếu lỗi, mọi thứ vẫn như trước.
+- **Lệnh nghe sai vẫn được hiểu:** nếu bộ nhận dạng ghi «maja el volumen» hoặc «alo whatsapp», Capri đưa nó về lệnh giống nhất (giờ, ngày, nhạc, âm lượng, đèn pin, thời tiết, mở ứng dụng) khi văn bản gốc không được hiểu, không đụng đến những gì dành cho AI của cô ấy.
 - **Tủ đồ được làm mới:** bốn trang phục Giáng sinh mới (Áo len Giáng sinh, Tuần lộc, Ông già Noel và Kẹp hạt dẻ) và bộ lọc theo danh mục (Thường ngày, Anime, Giả tưởng, Game thủ, Cyberpunk, Giáng sinh). Món mới có nhãn «Mới», và thẻ Cá nhân hóa tự đếm và hiển thị trang phục, phụ kiện, nên mọi thứ thêm vào tủ đồ đều xuất hiện ở đó.
 - **Phụ kiện Giáng sinh đeo được với mọi trang phục:** sừng tuần lộc có đèn, mũ kẹp hạt dẻ, vương miện tuyết, mũ len có bông, dây đèn Giáng sinh, kẹo gậy và hộp quà.
 - **Hiệu ứng chuyển động mới:** tuyết, đèn Giáng sinh, ngôi sao, trái tim, cánh hoa, mưa mã và glitch. Hào quang giờ hiện đủ trong ảnh nhỏ (trước đây bị cắt) và mỗi cái đều có tên.

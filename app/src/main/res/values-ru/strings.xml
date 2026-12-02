@@ -269,6 +269,9 @@
     <string name="voice_pace_fast">Быстро</string>
     <string name="voice_pace_normal">Обычно</string>
     <string name="voice_pace_slow">Медленно</string>
+    <string name="cloud_ears">Более точный слух с твоим ключом</string>
+    <string name="cloud_ears_how">После её имени то, что ты просишь, записывает модель Whisper в облаке, гораздо точнее маленькой модели на телефоне. Используется твой ключ Groq (бесплатный) или OpenAI, сохранённый в настройке её ИИ. Отправляется только звук этого запроса и только после имени; пассивное прослушивание никогда не покидает телефон. Выключено: всё остаётся на телефоне (или в распознавателе самого телефона).</string>
+    <string name="cloud_ears_nokey">Сначала сохрани ключ Groq или OpenAI в настройке её ИИ.</string>
     <string name="voice_pitch">Её голос</string>
     <string name="voice_low">Ниже</string>
     <string name="voice_high">Выше</string>

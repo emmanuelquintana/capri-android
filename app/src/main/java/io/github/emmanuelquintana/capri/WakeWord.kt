@@ -160,12 +160,15 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 "fast" -> 13
                 else -> 18
             }
+            // (1.14.0, Emma: "los comandos tardan") a request that already has her name and three words or more is complete enough
+            // that the end is called sooner than for a name alone or a half sentence (the phone's/cloud's second pass fixes the words)
+            val quickPause = when (Store(context).configString("voicePace")) { "slow" -> 18; "fast" -> 8; else -> 11 }
             val fragments = StringBuilder()
             var start = 0L
             var recognizedName = false
             var reads = 0
             fun collect(said: JSONObject) {
-                val text = withName(said, spot)
+                val text = withVerb(withName(said, spot), said)
                 if (text.isBlank() || !mine(text, said)) return
                 if (fragments.isNotEmpty()) fragments.append(' ')
                 fragments.append(text)
@@ -226,7 +229,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 floor += (level - floor) * if (sound) 0.001 else 0.04
                 hush = if (sound) 0 else hush + 1
                 val now = android.os.SystemClock.elapsedRealtime()
-                if (hush > endPause || (start > 0 && now - start > 18_000)) {
+                val complete = fragments.isNotEmpty() && Ears.namedIn(fragments.toString()) && fragments.trim().split(Regex("\\s+")).size >= 4
+                if (hush > (if (complete) quickPause else endPause) || (start > 0 && now - start > 18_000)) {
                     if (feeding) collect(JSONObject(rec.finalResult))
                     feeding = false
                     deliver()
@@ -280,10 +284,18 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
     /** When the name listener last heard her name: its start and end in the sound (s), and when. */
     @Volatile private var nameAt: Triple<Double, Double, Long>? = null
 
+    /** The last command verb the name listener heard, with its time in the sound (start, end) and when. */
+    @Volatile private var verbAt: Triple<String, Pair<Double, Double>, Long>? = null
+
     private fun spotted(res: JSONObject) {
         val words = res.optJSONArray("result") ?: return
         for (i in 0 until words.length()) {
             val w = words.optJSONObject(i) ?: continue
+            val word = w.optString("word")
+            // only the first verb after her name counts (a second one is just as likely a stray)
+            if (Ears.namedIn(word)) verbAt = null
+            else if (verbAt == null && VERBS.values.any { word in it } && w.optDouble("conf", 0.0) >= SPOT_CONF)
+                verbAt = Triple(word, w.optDouble("start") to w.optDouble("end"), System.currentTimeMillis())
             if (Ears.namedIn(w.optString("word")) && w.optDouble("conf", 0.0) >= SPOT_CONF)
                 nameAt = Triple(w.optDouble("start"), w.optDouble("end"), System.currentTimeMillis())
         }
@@ -312,6 +324,29 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         }.joinToString(" ")
         Diag.add("I", "ears: her name heard by the name listener (\"$text\")")
         return if (rest.isBlank()) "Capri" else "Capri, $rest"
+    }
+
+    /**
+     * (1.14.0) The first thing said after her name, when the name listener heard a command verb right there and the big
+     * model wrote something else over it ("Capri, maja el volumen" with "baja" heard): the words over the verb's moment
+     * become the verb. Only within a second of her name, so a verb in the middle of a sentence changes nothing.
+     */
+    private fun withVerb(text: String, said: JSONObject): String {
+        val v = verbAt?.takeIf { System.currentTimeMillis() - it.third < 15_000 } ?: return text
+        val words = said.optJSONArray("result") ?: return text
+        if (!Ears.namedIn(text)) return text
+        var nameIdx = -1
+        for (i in 0 until words.length()) if (Ears.namedIn(words.optJSONObject(i)?.optString("word").orEmpty())) { nameIdx = i; break }
+        val next = words.optJSONObject(nameIdx + 1) ?: return text
+        if (nameIdx < 0) return text
+        val (verb, span) = v.first to v.second
+        // the word right after her name, in the very moment of the verb
+        val mid = (next.optDouble("start") + next.optDouble("end")) / 2
+        if (next.optString("word") == verb || mid < span.first - 0.15 || mid > span.second + 0.15) return text
+        verbAt = null
+        val out = (0 until words.length()).mapNotNull { i -> words.optJSONObject(i)?.optString("word")?.let { if (i == nameIdx + 1) verb else it } }
+        Diag.add("I", "ears: command verb \"$verb\" heard by the name listener over \"${next.optString("word")}\"")
+        return out.joinToString(" ")
     }
 
     /** Check the enrolled speaker for named commands and every continuous-conversation turn. */
@@ -442,10 +477,17 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
     companion object {
         private const val SPOT_CONF = 0.9
         private const val HANGOVER = 12 // reads (1.2 s) of quiet after a sound still heard: her endpoint needs them
+        // (1.14.0) her command verbs join her name in the name listener's grammar (tools/ci/wake_test.py: her name stays 12 of 12 and the
+        // verbs are heard 4 of 4). A verb in a sentence without a command can also show up, so one only counts right after her name.
+        private val VERBS = mapOf(
+            "es" to listOf("abre", "reproduce", "pon", "ponme", "llama", "apaga", "enciende", "prende", "busca", "pausa", "sube", "baja"),
+            "en" to listOf("open", "play", "call", "turn", "pause", "search"),
+        )
+        private fun verbs(lang: String) = VERBS[lang].orEmpty().joinToString(", ") { "\"$it\"" }
         // the name listener's words: only those its model knows (vi and ja have no "capri", they keep the first way)
         private val SPOT = mapOf(
-            "es" to "[\"oye capri\", \"hey capri\", \"capri\", \"[unk]\"]",
-            "en" to "[\"hey capri\", \"capri\", \"[unk]\"]",
+            "es" to "[\"oye capri\", \"hey capri\", \"capri\", ${verbs("es")}, \"[unk]\"]",
+            "en" to "[\"hey capri\", \"capri\", ${verbs("en")}, \"[unk]\"]",
             "fr" to "[\"capri\", \"[unk]\"]",
             "pt" to "[\"capri\", \"[unk]\"]",
             "de" to "[\"capri\", \"[unk]\"]",
@@ -453,5 +495,6 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             "ru" to "[\"капри\", \"[unk]\"]",
         )
         private const val RATE = 16_000
+
     }
 }
