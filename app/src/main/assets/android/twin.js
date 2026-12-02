@@ -262,6 +262,8 @@ export function twins({ lang, cfg }) {
     bindTouch(el);
     draw();
     place();
+    // (1.13.0, Emma: «dos Capri grandes a la vez»): the twin is a game, not a second life: she goes home by herself after a minute
+    twin.homeTimer = setTimeout(() => merge(true), 60000);
     capri.flash?.([[0.21, 1, 0.48], [0.08, 0.06, 0.11]]);
     send('overlay:haptic');
     lastT = 0;
@@ -276,6 +278,7 @@ export function twins({ lang, cfg }) {
     if (!twin) return false;
     const { el, say } = twin;
     clearTimeout(twin.sayTimer);
+    clearTimeout(twin.homeTimer);
     twin = null;
     say.remove();
     el.classList.add('is-out');
