@@ -29,7 +29,8 @@ await context.addInitScript(() => {
   };
 });
 const page = await context.newPage();
-page.on('pageerror', (e) => console.log('pageerror', e.message));
+page.on('pageerror', (e) => console.log('pageerror', e.message, (e.stack||'')));
+page.on('response', (r) => { if (r.status() >= 400) console.log('HTTP', r.status(), r.url()); });
 page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
 await page.goto('https://appassets.androidplatform.net/android/closet.html');
 await page.waitForFunction(() => window.__closet, null, { timeout: 20000 });
@@ -37,7 +38,7 @@ await page.waitForTimeout(1500);
 if (TAB !== 'outfits') await page.evaluate((t) => window.__closet.tab?.(t), TAB);
 if (process.env.WEAR) { await page.evaluate((w) => window.__closet.wear(JSON.parse(w)), process.env.WEAR); await page.waitForTimeout(1200); }
 if (process.env.SCROLL) await page.evaluate((y) => { document.querySelector('.wardrobe__body').scrollTop = Number(y); }, process.env.SCROLL);
-if (process.env.CLICK) { await page.getByText(process.env.CLICK, { exact: true }).first().click(); await page.waitForTimeout(500); }
+if (process.env.CLICK) { await (process.env.CLICK.startsWith('#') ? page.locator(process.env.CLICK) : page.getByText(process.env.CLICK, { exact: true })).first().click(); await page.waitForTimeout(500); }
 await page.screenshot({ path: path.join(OUT, `closet-${TAB}${process.env.TAG || ''}.png`) });
 for (const id of ONLY) {
   await page.evaluate((o) => window.__closet.wear({ outfit: o }), id);

@@ -456,7 +456,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
   // shader mirrors onto her right side. Pieces of an outfit that fall inside that band without being her arm (a
   // haori's hem, a cape's corner, a belt end) were mirrored too and floated beside her. Here, inside the band,
   // only what is joined to her hand (far left) or to her shoulder (its right edge) stays.
-  const ARM_BAND = [[0, 208], [101, 157.5], [101, 176.1], [50, 207.8], [50, 234], [0, 234]];
+  const ARM_BAND = [[0, 208], [101, 157.5], [101, 176.1], [50, 215.8], [50, 238], [0, 238]];
   function pruneArm(d, w, h, kx, ky) {
     const m = document.createElement('canvas');
     m.width = w;
@@ -489,6 +489,35 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
         }
       }
       if (!keep) for (const p of cells) d[p * 4 + 3] = 0;
+    }
+  }
+  // (1.13.0, Emma: «sigue el brazo derecho cortado: la mano suelta y falta el antebrazo») after clearing the band, what is
+  // left of an outfit's own second arm (its hand, its cuff) floats alone on her right: pieces out there that aren't joined
+  // to anything of her own go too.
+  function dropIslands(d, w, h, kx, ky) {
+    const seen = new Uint8Array(w * h);
+    const stack = [];
+    for (let s = 0; s < w * h; s++) {
+      if (seen[s] || d[s * 4 + 3] <= 24) continue;
+      const cells = [];
+      let minX = w, minY = h, maxY = 0;
+      seen[s] = 1;
+      stack.push(s);
+      while (stack.length) {
+        const p = stack.pop();
+        cells.push(p);
+        const x = p % w, y = (p - x) / w;
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy;
+          if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx;
+          if (!seen[q] && d[q * 4 + 3] > 24) { seen[q] = 1; stack.push(q); }
+        }
+      }
+      if (minX >= 128 * kx && minY >= 130 * ky && maxY <= 270 * ky) for (const p of cells) d[p * 4 + 3] = 0;
     }
   }
   const fittedOutfits = new WeakMap();
@@ -540,6 +569,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
         }
       }
       pruneArm(d, w, h, kx, ky);
+      dropIslands(d, w, h, kx, ky);
       g.putImageData(px, 0, 0);
       out = c;
     } catch {}
