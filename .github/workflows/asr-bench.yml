@@ -2,6 +2,9 @@ name: Banco de reconocimiento de voz
 # (1.14.0) Mide qué escribe cada motor (Vosk pequeño, Vosk con gramática, Whisper tiny/base/small) para sus peticiones, limpio,
 # con ruido de cuarto y con música debajo, y si sus comandos locales lo entienden. A mano: tarda unos 20 minutos.
 on:
+  push:
+    branches-ignore: [main]
+    paths: ['tools/ci/asr_bench.py', '.github/workflows/asr-bench.yml']
   workflow_dispatch:
     inputs:
       engines:
@@ -22,7 +25,7 @@ jobs:
           for m in vosk-model-small-es-0.42 vosk-model-small-en-us-0.15; do
             curl -sSL -o $m.zip https://alphacephei.com/vosk/models/$m.zip && unzip -q $m.zip
           done
-      - run: python tools/ci/asr_bench.py --engines "${{ inputs.engines }}" --vosk es=vosk-model-small-es-0.42,en=vosk-model-small-en-us-0.15 --out bench.json
+      - run: python tools/ci/asr_bench.py --engines "${{ inputs.engines || 'whisper-base' }}" --vosk es=vosk-model-small-es-0.42,en=vosk-model-small-en-us-0.15 --out bench.json
       - uses: actions/upload-artifact@v4
         with:
           name: asr-bench
