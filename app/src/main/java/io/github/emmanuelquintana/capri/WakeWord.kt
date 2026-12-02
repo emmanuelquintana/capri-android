@@ -96,12 +96,17 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
     }
 
     @SuppressLint("MissingPermission")
+    /** (1.14.0) the phone's own recognizer, for a second, better writing of what was heard (see SecondOpinion). */
+    @Volatile var second: SecondOpinion? = null
+    @Volatile var onAlts: ((List<String>) -> Unit)? = null
+
     private fun loop(lang: String, mine: Int) {
         var rec: org.vosk.Recognizer? = null
         var spot: org.vosk.Recognizer? = null
         var mic: AudioRecord? = null
         var echo: android.media.audiofx.AcousticEchoCanceler? = null
         var noise: android.media.audiofx.NoiseSuppressor? = null
+        var gain: android.media.audiofx.AutomaticGainControl? = null
         try {
             rec = synchronized(this) {
                 if (model == null || modelLang != lang) {
@@ -146,6 +151,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             if (cleaning && android.media.audiofx.NoiseSuppressor.isAvailable()) {
                 noise = runCatching { android.media.audiofx.NoiseSuppressor.create(mic.audioSessionId)?.also { it.enabled = true } }.getOrNull()
             }
+            // (1.14.0) quiet voices from across the table: the phone's automatic gain brings them up before they are heard
+            if (android.media.audiofx.AutomaticGainControl.isAvailable()) runCatching { gain = android.media.audiofx.AutomaticGainControl.create(mic.audioSessionId)?.also { it.enabled = true } }
             mic.startRecording()
             val buf = ShortArray(RATE / 10) // 100 ms
             val endPause = when (Store(context).configString("voicePace")) {
@@ -163,12 +170,26 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 if (fragments.isNotEmpty()) fragments.append(' ')
                 fragments.append(text)
             }
+            val utt = java.io.ByteArrayOutputStream()
+            fun addPcm(b: ShortArray, n: Int) {
+                if (utt.size() > RATE * 2 * 20) return // (20 s at most)
+                val bytes = ByteArray(n * 2)
+                java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(b, 0, n)
+                utt.write(bytes)
+            }
             fun deliver() {
                 val text = fragments.toString()
                 fragments.setLength(0)
                 recognizedName = false
                 start = 0L
-                if (text.isNotBlank()) main.post { if (running && mine == gen) onHeard(text) }
+                val pcm = utt.toByteArray()
+                utt.reset()
+                if (text.isBlank()) return
+                val second = second
+                // (1.14.0) the sound goes a second time to the phone's own recognizer: what it writes goes first
+                if (second != null && onAlts != null) main.post {
+                    if (running && mine == gen) second.ask(pcm, text) { alts -> if (running && mine == gen) onAlts?.invoke(alts) }
+                } else main.post { if (running && mine == gen) onHeard(text) }
             }
             var silent = 0
             var silencedSaid = false
@@ -221,10 +242,12 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 if (start == 0L) start = now
                 while (before.isNotEmpty()) {
                     val b = before.removeFirst()
+                    addPcm(b, b.size)
                     spot?.let { sp -> if (sp.acceptWaveForm(b, b.size)) spotted(JSONObject(sp.result)) }
                     rec.acceptWaveForm(b, b.size)
                 }
                 feeding = true
+                addPcm(buf, n)
                 spot?.let { sp -> if (sp.acceptWaveForm(buf, n)) spotted(JSONObject(sp.result)) }
                 if (rec.acceptWaveForm(buf, n)) {
                     collect(JSONObject(rec.result))
@@ -245,6 +268,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             echoCancellation = false
             runCatching { echo?.release() }
             runCatching { noise?.release() }
+            runCatching { gain?.release() }
             runCatching { mic?.stop() }
             runCatching { mic?.release() }
             runCatching { rec?.close() }

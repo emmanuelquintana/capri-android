@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.13.0
 
 - **✨ Novedades**
+- **Entiende mucho mejor lo que dices:** lo que oyen sus oídos pasivos (modelo pequeño sin conexión) se vuelve a transcribir con el reconocedor de voz del teléfono, mucho más preciso, con el idioma fijado y tus órdenes como pista; el micrófono sube solo el volumen de las voces bajas. Si tu teléfono no lo permite, funciona como antes.
 - **Vestuario renovado:** cuatro conjuntos navideños nuevos (Suéter navideño, Reno, Santa y Cascanueces) y filtros por categoría (Diario, Anime, Fantasía, Gamer, Cyberpunk, Navidad). Lo nuevo lleva una marca «Nuevo», y la tarjeta de Personalizar cuenta y muestra sus conjuntos y accesorios por sí sola, así que todo lo que se añada al vestuario aparece ahí.
 - **Accesorios de Navidad para cualquier conjunto:** astas de reno con luces, sombrero de cascanueces, corona de nieve, gorrito con pompón, luces navideñas, bastón de caramelo y regalo.
 - **Efectos nuevos con movimiento:** nieve, luces navideñas, estrellas, corazones, pétalos, lluvia de código y glitch. Las auras ahora se ven completas en su miniatura (antes salían cortadas) y cada una tiene nombre.

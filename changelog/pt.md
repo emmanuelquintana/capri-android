@@ -4,6 +4,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 
 ## 1.13.0
 
+- **Entende muito melhor o que você diz:** o que seus ouvidos passivos (modelo pequeno offline) captam é transcrito de novo pelo reconhecedor de voz do celular, bem mais preciso, com o idioma fixo e seus comandos como dica; o microfone aumenta sozinho vozes baixas. Se o seu celular não permitir, funciona como antes.
 - **Guarda-roupa renovado:** quatro roupas de Natal novas (Suéter de Natal, Rena, Papai Noel e Quebra-nozes) e filtros por categoria (Dia a dia, Anime, Fantasia, Gamer, Cyberpunk, Natal). As novidades têm uma etiqueta «Novo», e o cartão de Personalizar conta e mostra sozinho as roupas e acessórios, então tudo que entrar no guarda-roupa aparece ali.
 - **Acessórios de Natal para qualquer roupa:** chifres de rena com luzes, chapéu de quebra-nozes, coroa de neve, gorro com pompom, luzes de Natal, bengala doce e presente.
 - **Novos efeitos em movimento:** neve, luzes de Natal, estrelas, corações, pétalas, chuva de código e glitch. As auras agora aparecem inteiras na miniatura (saíam cortadas) e cada uma tem nome.
