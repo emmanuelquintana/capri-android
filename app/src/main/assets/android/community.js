@@ -201,6 +201,20 @@ export function community({ cfg, setConfig, lang, setVisible }) {
     new MutationObserver(() => { btn.hidden = form.hidden; label(); }).observe(form, { attributes: true, attributeFilter: ['hidden'] });
     btn.addEventListener('click', (e) => { e.stopPropagation(); dev.look.once(); });
     form.after(btn);
+    // (1.13.0, Android) the «círculo para buscar»: her look frozen, you circle something, she says what it is or it goes to Google Lens
+    if (!window.capriDesktop) {
+      const LENS = { es: 'Círculo para buscar', en: 'Circle to search', fr: 'Cercle pour chercher', pt: 'Círculo para pesquisar', ru: 'Обведи и найди', vi: 'Khoanh để tìm', ja: '丸で囲んで検索', de: 'Kreis zum Suchen', it: 'Cerchia per cercare' };
+      const lens = document.createElement('button');
+      lens.type = 'button';
+      lens.className = 'panel__action panel__eye';
+      lens.style.cssText = 'margin-top:6px;width:100%';
+      lens.hidden = form.hidden;
+      const lensLabel = () => { lens.textContent = `◯ ${LENS[window.dev?.brain?.lang] || LENS.en}`; };
+      lensLabel();
+      new MutationObserver(() => { lens.hidden = form.hidden; lensLabel(); }).observe(form, { attributes: true, attributeFilter: ['hidden'] });
+      lens.addEventListener('click', (e) => { e.stopPropagation(); window.dev?.circle?.(); });
+      btn.after(lens);
+    }
   }
 
   // ---------- pause ----------

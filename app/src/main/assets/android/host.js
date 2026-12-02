@@ -1971,6 +1971,7 @@ ready.then(() => {
     reactions({ cfg: () => cfg }); // her reactions to your music, videos, games (react.js)
     window.dev.hearing = hearing(); // she's listening: her sign while you talk to her
     window.dev.agenda = agenda(); // your classes and your calendar: she says her reminder too (Agenda.kt)
+    window.dev.circle = () => call('look:circle').catch(() => null); // (1.13.0) «círculo para buscar»: community.js's button
     window.dev.share = sharing(); // pictures, videos, documents and sounds shared with her from other apps (share.js)
     window.dev.translate = translating(); // "tradúceme esto": your screen, in the language you want
     window.dev.coach = coaching({ cfg: () => cfg }); // "dame un consejo": tips for your game

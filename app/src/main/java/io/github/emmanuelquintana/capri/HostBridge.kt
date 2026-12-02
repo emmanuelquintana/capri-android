@@ -77,6 +77,9 @@ class HostBridge(private val service: CapriService) {
         "memory:load" -> store.memory()
         "memory:save" -> store.write(Store.MEMORY, obj(args).toString())
         // (1.10.0) your chat history, on this phone only (ChatLog.kt, shown in the app)
+        // (1.13.0, community: "cortocircuito") she hops through a few of your apps and comes back (Actions.shortCircuit)
+        "apps:review" -> actions.appReview()
+        "short:circuit" -> actions.shortCircuit().let { true }
         "msg:share" -> obj(args).let { actions.shareMessage(it.optString("app"), it.optString("pkg").takeIf { p -> p.isNotEmpty() && p != "null" }, it.optString("text")) }
         "saver:set" -> service.setSaving(obj(args).optBoolean("on"))
         // (1.10.0) she uses your phone for you, if you turned it on (ControlService.kt)
@@ -132,6 +135,18 @@ class HostBridge(private val service: CapriService) {
         "voice:sound" -> service.ears?.sound()
 
         // her look at your screen (Eyes.kt): one picture, live on or off, how much it changed
+        // (1.13.0, community: "círculo para buscar") the screen frozen (she steps aside first) and a page to circle something on
+        "look:circle" -> {
+            service.overlay?.shy(true, "circle")
+            try {
+                Thread.sleep(350)
+                PageActivity.shot = service.eyes.snap()
+                PageActivity.open(service, "circle")
+                true
+            } finally {
+                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ service.overlay?.shy(false, "circle") }, 1200)
+            }
+        }
         "look:snap" -> JSONObject().put("image", service.eyes.snap())
         "audio:record" -> obj(args).let { a ->
             val seconds = a.optInt("seconds", 10).coerceIn(3, 15)

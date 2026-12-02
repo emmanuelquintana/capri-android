@@ -56,6 +56,12 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **200 new phrases in her voice** (55 Christmas ones, played only with the mode on), in Spanish and English. Capri downloads them by herself when you open the app.
 - **3 new mini-games:** Catch the gifts, Merge and Dice race.
 - **4 Christmas outfits** in her wardrobe: sweater with hat, reindeer, Santa and nutcracker.
+- **Short circuit:** say “Capri, short circuit” and the screen shakes while she hops through four of your apps (never banks or wallets) and leaves you on the home screen.
+- **Install and understand files:** share (or pick with the chat’s 📎) an APK and Capri tells you what app it is, whether it’s new or old and whether any permission looks odd; Android’s installer opens for you to confirm, she never installs on her own. With any other file (a zip, an installer…) she tells you what it looks like and whether it’s safe.
+- **Pick your microphone:** in Settings › Voice › Ears you choose whether her ears use the automatic microphone, the phone’s or the headset’s (wired, USB or Bluetooth).
+- **Check my apps:** say “Capri, check my apps” and she tells you which ones ask for the most delicate permissions (and which didn’t come from a store) so you can take a second look. She’s not an antivirus and deletes nothing: you decide in Android’s Settings.
+- **Photo in the chat:** a 📷 button in the Chat tab takes a picture right now and sends it to Capri: she tells you what it is, translates what it says or helps with what you show her.
+- **Circle to search (like Google Lens):** say “Capri, circle to search” or tap ◯ under the chat: your screen freezes, you circle something with your finger and Capri tells you what it is (or translates what it says) or sends it to Google Lens.
 
 - **🛠️ Bugs fixed**
 - You can tap "Accept" on the screen capture permission again: Capri steps aside while it shows.

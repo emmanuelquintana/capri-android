@@ -56,6 +56,12 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **200 frases novas com a voz dela** (55 de Natal, que só tocam com o modo ligado), em espanhol e inglês. A Capri baixa sozinha ao abrir o app.
 - **3 minijogos novos:** Pegue os presentes, Fusão e Corrida de dados.
 - **4 roupas de Natal** no guarda-roupa dela: suéter com gorro, rena, Papai Noel e quebra-nozes.
+- **Curto-circuito:** diga «Capri, curto-circuito» e a tela treme enquanto ela pula por quatro dos seus apps (nunca bancos nem carteiras) e te deixa na tela inicial.
+- **Instalar e entender arquivos:** compartilhe (ou escolha com o 📎 do chat) um APK e a Capri diz que app é, se é novo ou antigo e se alguma permissão parece estranha; o instalador do Android abre para você confirmar, ela nunca instala sozinha. Com qualquer outro arquivo (um zip, um instalador…) ela diz o que parece e se é seguro.
+- **Escolha seu microfone:** em Ajustes › Voz › Ouvidos você escolhe se os ouvidos dela usam o microfone automático, o do telefone ou o dos fones (com fio, USB ou Bluetooth).
+- **Revisar meus apps:** diga «Capri, revisa meus apps» e ela conta quais pedem mais permissões delicadas (e quais não vêm de uma loja) para você dar uma segunda olhada. Não é antivírus e não apaga nada: você decide nos Ajustes do Android.
+- **Foto no chat:** um botão 📷 na aba Chat tira uma foto na hora e manda para a Capri: ela diz o que é, traduz o que está escrito ou ajuda com o que você mostra.
+- **Círculo para pesquisar (como o Google Lens):** diga «Capri, círculo para pesquisar» ou toque em ◯ sob o chat: sua tela congela, você circula algo com o dedo e a Capri diz o que é (ou traduz o que está escrito) ou manda para o Google Lens.
 
 - **🛠️ Erros corrigidos**
 - Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.
