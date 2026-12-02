@@ -1523,6 +1523,11 @@ class MainActivity : Activity() {
             }, ui.block(8))
             showOnly()
             choices.add(showOnly)
+            // (1.13.0) which microphone her ears use: automatic, the phone's, or the headset's
+            addView(ui.text(getString(R.string.ears_route), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.ears_route_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choiceText(listOf(getString(R.string.ears_route_auto) to "auto", getString(R.string.ears_route_phone) to "phone", getString(R.string.ears_route_headset) to "headset"),
+                { AudioRoutes.route(this@MainActivity) }, { a, b -> a == b }) { AudioRoutes.setRoute(this@MainActivity, it); CapriService.current?.ears?.update() }, ui.block(6))
             addView(ui.text(getString(R.string.talk_title), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.talk_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
@@ -1983,6 +1988,15 @@ class MainActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode != RESULT_OK) return
         if (requestCode == PageActivity.PICK_MUSIC) { data?.let { music.picked(it) }; return }
+        if (requestCode == PICK_PHOTO) {
+            // (1.13.0) the picture just taken, for her
+            val photo = ApkProvider.photo(this)
+            val id = chat.attached("📷 " + getString(R.string.chat_camera))
+            startActivity(Intent(this, ShareActivity::class.java).setAction(Intent.ACTION_SEND).setType("image/jpeg")
+                .putExtra(ShareActivity.EXTRA_APP_CHAT, id)
+                .putExtra(Intent.EXTRA_STREAM, photo).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+            return
+        }
         val uri = data?.data ?: return
         when (requestCode) {
             PICK_VOICE -> voiceJob { CapriVoice.installFrom(this, uri, it) }
@@ -2020,6 +2034,20 @@ class MainActivity : Activity() {
 
     /** (1.12.0) The Chat tab's 📎: a file to give her. */
     fun pickForHer() = pickFile(PICK_FOR_HER)
+
+    /** (1.13.0) The Chat tab's 📷: the phone's camera app takes a picture into our own private provider. */
+    fun takeForHer() {
+        runCatching {
+            val uri = ApkProvider.photo(this)
+            java.io.File(java.io.File(cacheDir, "inbox"), "photo.jpg").delete()
+            val shot = Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)
+                .putExtra(android.provider.MediaStore.EXTRA_OUTPUT, uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            shot.clipData = android.content.ClipData.newRawUri("", uri)
+            @Suppress("DEPRECATION")
+            startActivityForResult(shot, PICK_PHOTO)
+        }.onFailure { Toast.makeText(this, R.string.share_failed, Toast.LENGTH_LONG).show() }
+    }
 
     private fun pickFile(code: Int) = runCatching {
         @Suppress("DEPRECATION")
@@ -3406,6 +3434,7 @@ class MainActivity : Activity() {
         private const val SAVE_LOG = 4717 // (1.12.0) her beta phones' log, saved where you choose
         private const val SAVE_TEMPLATE = 4716 // (1.12.0) her skin template, saved where you choose
         private const val PICK_SKIN = 4715 // (1.12.0) a community skin, to Emma
+        private const val PICK_PHOTO = 4715 // (1.13.0) a picture taken for her, from the Chat tab
         private const val PICK_FOR_HER = 4714 // (1.12.0) a file for her, from the Chat tab
         const val TAB_NEWS = 1
         const val TAB_COMMUNITY = 2

@@ -277,6 +277,12 @@
     <string name="share_target">Show to Capri</string>
     <string name="share_sending">Sending it to Capri…</string>
     <string name="share_failed">Capri couldn’t open that</string>
+    <string name="chat_camera">Take a picture for her</string>
+    <string name="ears_route">Microphone</string>
+    <string name="ears_route_how">Which microphone her ears use. Automatic takes the headset if one is connected; the headset option waits for one. Her recognizer after her name is Android’s own and follows the system route.</string>
+    <string name="ears_route_auto">Automatic</string>
+    <string name="ears_route_phone">Phone</string>
+    <string name="ears_route_headset">Headset</string>
     <string name="share_apk_title">Install %1$s?</string>
     <string name="share_apk_body">Version %1$s · %2$d permissions · %3$s</string>
     <string name="share_apk_install">Install</string>

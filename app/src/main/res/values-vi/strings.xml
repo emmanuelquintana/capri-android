@@ -273,6 +273,12 @@
     <string name="share_target">Cho Capri xem</string>
     <string name="share_sending">Đang gửi cho Capri…</string>
     <string name="share_failed">Capri không mở được cái đó</string>
+    <string name="chat_camera">Chụp ảnh cho cô ấy</string>
+    <string name="ears_route">Micro</string>
+    <string name="ears_route_how">Tai của cô ấy dùng micro nào. Tự động dùng tai nghe nếu có kết nối; «Tai nghe» chỉ dùng tai nghe. Bộ nhận dạng sau khi gọi tên là của Android và theo đường âm thanh của hệ thống.</string>
+    <string name="ears_route_auto">Tự động</string>
+    <string name="ears_route_phone">Điện thoại</string>
+    <string name="ears_route_headset">Tai nghe</string>
     <string name="share_apk_title">Cài đặt %1$s?</string>
     <string name="share_apk_body">Phiên bản %1$s · %2$d quyền · %3$s</string>
     <string name="share_apk_install">Cài đặt</string>

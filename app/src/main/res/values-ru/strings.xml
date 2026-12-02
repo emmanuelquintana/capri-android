@@ -277,6 +277,12 @@
     <string name="share_target">Показать Капри</string>
     <string name="share_sending">Отправляю Капри…</string>
     <string name="share_failed">Капри не смогла это открыть</string>
+    <string name="chat_camera">Сфотографировать для неё</string>
+    <string name="ears_route">Микрофон</string>
+    <string name="ears_route_how">Какой микрофон используют её уши. Авто берёт гарнитуру, если она подключена; «Гарнитура» — только её. Распознаватель после имени — системный Android, он следует маршруту системы.</string>
+    <string name="ears_route_auto">Авто</string>
+    <string name="ears_route_phone">Телефон</string>
+    <string name="ears_route_headset">Гарнитура</string>
     <string name="share_apk_title">Установить %1$s?</string>
     <string name="share_apk_body">Версия %1$s · разрешений: %2$d · %3$s</string>
     <string name="share_apk_install">Установить</string>

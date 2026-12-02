@@ -14,11 +14,23 @@ internal object AudioRoutes {
         else -> 0
     }
 
+    // (1.13.0, community: "que se pueda conectar a dispositivos y cambiar entre ellos") her ears' microphone by hand:
+    // auto (a headset if one is on), the phone's own, or the headset only
+    private fun prefs(c: Context) = c.getSharedPreferences("capri_audio", Context.MODE_PRIVATE)
+    fun route(c: Context): String = prefs(c).getString("micRoute", "auto") ?: "auto"
+    fun setRoute(c: Context, value: String) { prefs(c).edit().putString("micRoute", value).apply() }
+
     fun preferHeadset(context: Context, mic: AudioRecord) {
         val audio = context.getSystemService(AudioManager::class.java) ?: return
+        val way = route(context)
         runCatching {
-            val input = audio.getDevices(AudioManager.GET_DEVICES_INPUTS)
-                .filter { it.isSource && priority(it.type) > 0 }
+            val inputs = audio.getDevices(AudioManager.GET_DEVICES_INPUTS).filter { it.isSource }
+            if (way == "phone") {
+                val own = inputs.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_MIC } ?: return
+                if (!mic.setPreferredDevice(own)) Diag.add("W", "ears: phone microphone unavailable; using system route")
+                return
+            }
+            val input = inputs.filter { priority(it.type) > 0 }
                 .maxByOrNull { priority(it.type) } ?: return
             if (!mic.setPreferredDevice(input)) Diag.add("W", "ears: headset input unavailable; using system route")
         }.onFailure { Diag.add("W", "ears: headset route ${it.javaClass.simpleName}") }

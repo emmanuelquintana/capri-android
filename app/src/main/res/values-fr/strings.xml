@@ -276,6 +276,12 @@
     <string name="share_target">Montrer à Capri</string>
     <string name="share_sending">Je l’envoie à Capri…</string>
     <string name="share_failed">Capri n’a pas pu ouvrir ça</string>
+    <string name="chat_camera">Prendre une photo pour elle</string>
+    <string name="ears_route">Microphone</string>
+    <string name="ears_route_how">Quel micro utilisent ses oreilles. Automatique prend le casque s’il est branché ; « Casque » n’utilise que lui. Son recognizer après son nom est celui d’Android et suit la route du système.</string>
+    <string name="ears_route_auto">Automatique</string>
+    <string name="ears_route_phone">Téléphone</string>
+    <string name="ears_route_headset">Casque</string>
     <string name="share_apk_title">Installer %1$s ?</string>
     <string name="share_apk_body">Version %1$s · %2$d autorisations · %3$s</string>
     <string name="share_apk_install">Installer</string>

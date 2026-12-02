@@ -7,7 +7,7 @@
 // - "ve atrás", "ve al inicio", "baja", "toca Ajustes", "escribe aquí hola": she uses your phone, if you
 //   turned it on in Accessibility (control.js, ControlService.kt).
 
-import { send } from './native.js';
+import { send, call } from './native.js';
 import { SPLIT_ASK, MERGE_ASK } from './twin.js';
 import { controlAsk, wire as wireControl } from './control.js';
 
@@ -84,6 +84,30 @@ function shortCircuit() {
   }
 }
 
+// (1.13.0, community: "que Capri pueda analizar apps y detectar virus") the safe version, Android only: «revisa mis apps» lists the
+// apps with the most delicate permissions (and which didn't come from a store) and she tells you; she deletes nothing.
+const REVIEW_ASK = /(?:revisa|analiza|escanea|checa)(?:r)? (?:mis )?(?:apps|aplicaciones)|(?:review|scan|check) my apps|virus|(?:v[ée]rifie|analyse) mes apps|(?:revisa|analisa) meus apps|проверь (?:мои )?приложения|kiểm tra ứng dụng|アプリを(?:チェック|確認)|(?:pr[üu]fe|scanne) meine apps|controlla le mie app/iu;
+const REVIEW_SAY = {
+  es: ['Reviso tus apps…', 'No encontré apps raras. Ojo: no soy un antivirus, solo miro permisos.'],
+  en: ['Checking your apps…', 'I found nothing odd. Careful: I’m not an antivirus, I only look at permissions.'],
+  fr: ['Je regarde tes apps…', 'Rien d’étrange. Attention : je ne suis pas un antivirus, je regarde seulement les autorisations.'],
+  pt: ['Vendo seus apps…', 'Não achei nada estranho. Atenção: não sou antivírus, só olho permissões.'],
+  ru: ['Проверяю твои приложения…', 'Ничего странного. Я не антивирус, смотрю только разрешения.'],
+  vi: ['Đang xem các ứng dụng của bạn…', 'Mình không thấy gì lạ. Lưu ý: mình không phải phần mềm diệt virus, chỉ xem quyền.'],
+  ja: ['アプリを確認するね…', '変なアプリは見つからなかったよ。ウイルス対策ではなく、権限を見ているだけ。'],
+  de: ['Ich sehe mir deine Apps an…', 'Nichts Auffälliges. Achtung: Ich bin kein Virenscanner, ich sehe nur Berechtigungen.'],
+  it: ['Controllo le tue app…', 'Non ho trovato nulla di strano. Attenzione: non sono un antivirus, guardo solo i permessi.'],
+};
+async function reviewApps(lang) {
+  const list = await call('apps:review').catch(() => null);
+  const chat = window.dev?.chat;
+  if (!chat) return;
+  const none = (REVIEW_SAY[lang] || REVIEW_SAY.en)[1];
+  if (!Array.isArray(list) || !list.length) return chat.panel?.stream?.(none, { done: true });
+  const facts = list.map((a) => `${a.name} (${a.pkg}): ${a.store ? 'from a store' : 'NOT from a store'}; asks for ${a.perms.join(', ')}`).join('\n');
+  chat.send(`(Note for you, never repeat it: these are installed apps with the most delicate permissions. In a few short lines and as yourself, tell the person which ones are worth a second look and why, in plain words; be clear you are not an antivirus and cannot know if an app is malicious, and that they can remove one from Android's Settings › Apps. Never say anything is certainly a virus. The list:\n"""\n${facts}\n""")`);
+}
+
 const NAMES = { whatsapp: 'WhatsApp', telegram: 'Telegram', messenger: 'Messenger', instagram: 'Instagram', signal: 'Signal', sms: 'SMS' };
 
 /** What she does for this, or null: { line, face }. */
@@ -125,6 +149,10 @@ export function extraAsk(text, lang) {
   // (1.10.0) "ve atrás", "baja", "toca Ajustes", "escribe aquí hola": she uses your phone (control.js)
   const acted = controlAsk(said, lang);
   if (acted) return acted;
+  if (!window.capriDesktop && REVIEW_ASK.test(said) && words <= 8) {
+    reviewApps(lang);
+    return { line: (REVIEW_SAY[lang] || REVIEW_SAY.en)[0], face: 'look' };
+  }
   if (SHORT_ASK.test(said) && words <= 5) {
     shortCircuit();
     const say = SHORT_SAY[lang] || SHORT_SAY.en;

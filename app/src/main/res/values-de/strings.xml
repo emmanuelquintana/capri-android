@@ -274,6 +274,12 @@
     <string name="share_target">Capri zeigen</string>
     <string name="share_sending">Wird an Capri geschickt…</string>
     <string name="share_failed">Capri konnte das nicht öffnen</string>
+    <string name="chat_camera">Foto für sie aufnehmen</string>
+    <string name="ears_route">Mikrofon</string>
+    <string name="ears_route_how">Welches Mikrofon ihre Ohren nutzen. Automatisch nimmt das Headset, wenn eines verbunden ist; „Headset“ nutzt nur dieses. Die Erkennung nach ihrem Namen ist die von Android und folgt der Systemroute.</string>
+    <string name="ears_route_auto">Automatisch</string>
+    <string name="ears_route_phone">Telefon</string>
+    <string name="ears_route_headset">Headset</string>
     <string name="share_apk_title">%1$s installieren?</string>
     <string name="share_apk_body">Version %1$s · %2$d Berechtigungen · %3$s</string>
     <string name="share_apk_install">Installieren</string>

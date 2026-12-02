@@ -57,6 +57,9 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **4 roupas de Natal** no guarda-roupa dela: suéter com gorro, rena, Papai Noel e quebra-nozes.
 - **Curto-circuito:** diga «Capri, curto-circuito» e a tela treme enquanto ela pula por quatro dos seus apps (nunca bancos nem carteiras) e te deixa na tela inicial.
 - **Instalar e entender arquivos:** compartilhe (ou escolha com o 📎 do chat) um APK e a Capri diz que app é, se é novo ou antigo e se alguma permissão parece estranha; o instalador do Android abre para você confirmar, ela nunca instala sozinha. Com qualquer outro arquivo (um zip, um instalador…) ela diz o que parece e se é seguro.
+- **Escolha seu microfone:** em Ajustes › Voz › Ouvidos você escolhe se os ouvidos dela usam o microfone automático, o do telefone ou o dos fones (com fio, USB ou Bluetooth).
+- **Revisar meus apps:** diga «Capri, revisa meus apps» e ela conta quais pedem mais permissões delicadas (e quais não vêm de uma loja) para você dar uma segunda olhada. Não é antivírus e não apaga nada: você decide nos Ajustes do Android.
+- **Foto no chat:** um botão 📷 na aba Chat tira uma foto na hora e manda para a Capri: ela diz o que é, traduz o que está escrito ou ajuda com o que você mostra.
 
 - **🛠️ Erros corrigidos**
 - Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.

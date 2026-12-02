@@ -253,6 +253,41 @@ class Actions(private val context: Context, private val store: Store) {
         }, 900L + pool.size * 1300L)
     }
 
+    /**
+     * (1.13.0, community: "que Capri pueda analizar apps y detectar virus") the safe version: she never deletes anything and
+     * can't tell a virus from an app; she lists the apps with the most delicate permissions, noting which didn't come from
+     * a store, so you decide (and uninstall from Android's own screen).
+     */
+    fun appReview(): JSONArray {
+        val pm = context.packageManager
+        val delicate = mapOf(
+            "READ_SMS" to "reads texts", "RECEIVE_SMS" to "receives texts", "SEND_SMS" to "sends texts", "READ_CONTACTS" to "reads contacts",
+            "READ_CALL_LOG" to "reads call log", "RECORD_AUDIO" to "microphone", "CAMERA" to "camera", "ACCESS_FINE_LOCATION" to "exact location",
+            "SYSTEM_ALERT_WINDOW" to "draws over apps", "REQUEST_INSTALL_PACKAGES" to "installs apps", "MANAGE_EXTERNAL_STORAGE" to "all files",
+        )
+        val out = ArrayList<Triple<Int, String, JSONObject>>()
+        val launchers = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0).map { it.activityInfo.packageName }.distinct()
+        for (pkg in launchers) {
+            if (pkg == context.packageName) continue
+            runCatching {
+                val info = pm.getPackageInfo(pkg, android.content.pm.PackageManager.GET_PERMISSIONS)
+                val ai = info.applicationInfo ?: return@runCatching
+                if (ai.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0) return@runCatching
+                val installer = runCatching {
+                    if (Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo(pkg).installingPackageName else @Suppress("DEPRECATION") pm.getInstallerPackageName(pkg)
+                }.getOrNull()
+                val store = installer != null && (installer == "com.android.vending" || installer.contains("samsung") || installer.contains("huawei") || installer.contains("xiaomi") || installer.contains("amazon"))
+                val perms = info.requestedPermissions?.toList().orEmpty()
+                val flagged = delicate.filterKeys { k -> perms.any { it.endsWith(".$k") } }.values.toList()
+                val score = flagged.size + if (!store) 2 else 0
+                if ((!store && flagged.size >= 2) || flagged.size >= 5) {
+                    out.add(Triple(score, pkg, JSONObject().put("name", ai.loadLabel(pm).toString()).put("pkg", pkg).put("store", store).put("perms", JSONArray(flagged))))
+                }
+            }
+        }
+        return JSONArray().also { arr -> out.sortedByDescending { it.first }.take(8).forEach { arr.put(it.third) } }
+    }
+
     /** The system page where Capri gets notification access. */
     fun notificationAccess() {
         Vendor.notificationAccess(context)

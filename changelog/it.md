@@ -57,6 +57,9 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **4 outfit natalizi** nel suo guardaroba: maglione con cappello, renna, Babbo Natale e schiaccianoci.
 - **Cortocircuito:** di’ «Capri, cortocircuito» e lo schermo trema mentre lei salta tra quattro delle tue app (mai banche o portafogli) e ti lascia nella home.
 - **Installare e capire i file:** condividi (o scegli con la 📎 della chat) un APK e Capri ti dice che app è, se è nuova o vecchia e se qualche autorizzazione sembra strana; si apre l’installer di Android perché confermi tu, lei non installa mai da sola. Con qualsiasi altro file (uno zip, un installer…) ti dice cosa sembra e se è sicuro.
+- **Scegli il microfono:** in Impostazioni › Voce › Orecchie scegli se le sue orecchie usano il microfono automatico, quello del telefono o quello delle cuffie (cavo, USB o Bluetooth).
+- **Controlla le mie app:** di’ «Capri, controlla le mie app» e ti dice quali chiedono più autorizzazioni delicate (e quali non vengono da uno store) per dargli un’altra occhiata. Non è un antivirus e non cancella nulla: decidi tu nelle Impostazioni di Android.
+- **Foto nella chat:** un pulsante 📷 nella scheda Chat scatta una foto subito e la manda a Capri: ti dice cos’è, traduce il testo o ti aiuta con ciò che mostri.
 
 - **🛠️ Errori corretti**
 - Si può di nuovo toccare «Consenti» nel permesso di acquisizione dello schermo: Capri si sposta mentre appare.

@@ -51,6 +51,9 @@
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
 
     <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
         <package android:name="com.termux" />
         <intent>
             <action android:name="android.intent.action.MAIN" />

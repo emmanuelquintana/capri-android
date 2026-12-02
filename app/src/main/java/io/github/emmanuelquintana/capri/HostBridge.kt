@@ -78,6 +78,7 @@ class HostBridge(private val service: CapriService) {
         "memory:save" -> store.write(Store.MEMORY, obj(args).toString())
         // (1.10.0) your chat history, on this phone only (ChatLog.kt, shown in the app)
         // (1.13.0, community: "cortocircuito") she hops through a few of your apps and comes back (Actions.shortCircuit)
+        "apps:review" -> actions.appReview()
         "short:circuit" -> actions.shortCircuit().let { true }
         "msg:share" -> obj(args).let { actions.shareMessage(it.optString("app"), it.optString("pkg").takeIf { p -> p.isNotEmpty() && p != "null" }, it.optString("text")) }
         "saver:set" -> service.setSaving(obj(args).optBoolean("on"))

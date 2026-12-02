@@ -276,6 +276,12 @@
     <string name="share_target">Mostrar pra Capri</string>
     <string name="share_sending">Mandando pra Capri…</string>
     <string name="share_failed">A Capri não conseguiu abrir isso</string>
+    <string name="chat_camera">Tirar uma foto para ela</string>
+    <string name="ears_route">Microfone</string>
+    <string name="ears_route_how">Qual microfone os ouvidos dela usam. Automático usa o fone se houver um conectado; em «Fones» usa só o fone. O reconhecedor depois do nome é o do Android e segue a rota do sistema.</string>
+    <string name="ears_route_auto">Automático</string>
+    <string name="ears_route_phone">Telefone</string>
+    <string name="ears_route_headset">Fones</string>
     <string name="share_apk_title">Instalar %1$s?</string>
     <string name="share_apk_body">Versão %1$s · %2$d permissões · %3$s</string>
     <string name="share_apk_install">Instalar</string>
