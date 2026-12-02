@@ -27,6 +27,7 @@ uniform float uHead;
 uniform float uMane;
 uniform float uArmL;
 uniform float uArmR;
+uniform float uOwn; // 1: the drawing already has its second arm (an artist's own), so none is mirrored over it
 uniform float uLongL;
 uniform float uLongR;
 uniform float uSit;
@@ -161,7 +162,7 @@ float armL(vec2 s) {
 }
 
 // the mirrored arm skips the first strip of the shoulder: an outfit's collar frill sits there and floated loose on her right
-float armR(vec2 s) { return s.x > 94.0 ? 0.0 : armL(s); }
+float armR(vec2 s) { return (uOwn > 0.5 || s.x > 94.0) ? 0.0 : armL(s); }
 vec2 mirrorArm(vec2 s) { return vec2(MIRROR - s.x, s.y); }
 
 // An arm drawn longer than it is (anime exaggeration, so a reach reads past the mane):
@@ -328,7 +329,7 @@ void main() {
 }`;
 
 const UNIFORMS = [
-  'uView', 'uPad', 'uTex', 'uSize', 'uSeed', 'uBoil', 'uHair', 'uHead', 'uMane', 'uArmL', 'uArmR', 'uLongL', 'uLongR',
+  'uView', 'uPad', 'uTex', 'uSize', 'uSeed', 'uBoil', 'uHair', 'uHead', 'uMane', 'uArmL', 'uArmR', 'uOwn', 'uLongL', 'uLongR',
   'uSit', 'uBend', 'uKickL', 'uKickR',
   'uSmear', 'uEcho', 'uGlitch', 'uGlitchSeed',
   'uSplit', 'uCollapse', 'uDissolve', 'uSparkle', 'uGrade', 'uSil', 'uMisreg', 'uRim', 'uAlpha', 'uPx',
@@ -350,6 +351,38 @@ export const SPRITE = {
     return y >= top && y <= bot;
   },
 };
+
+const ownMemo = new WeakMap();
+/**
+ * (1.13.1) Does the drawing already carry its second arm (a community artist drew both)? Then nobody mirrors the first
+ * one over it. Looks where the mirrored arm would land (x 184..234, y 170..264) against where the reaching one is (0..50).
+ * A picture the page can't read (another site) counts as one arm, like every outfit before.
+ */
+export function ownSecondArm(img) {
+  if (!img) return false;
+  if (ownMemo.has(img)) return ownMemo.get(img);
+  let own = false;
+  try {
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    if (w && h) {
+      const c = document.createElement('canvas');
+      c.width = 240; c.height = 420;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(img, 0, 0, 240, 420);
+      const d = g.getImageData(0, 0, 240, 420).data;
+      const count = (x0, x1) => {
+        let n = 0;
+        for (let y = 170; y < 264; y++) for (let x = x0; x < x1; x++) if (d[(y * 240 + x) * 4 + 3] > 128) n++;
+        return n;
+      };
+      const other = count(184, 234);
+      own = other >= 80 && other >= count(0, 50) * 0.35;
+    }
+  } catch { /* a picture from another site can't be read */ }
+  ownMemo.set(img, own);
+  return own;
+}
 
 export class SpriteRenderer {
   constructor(canvas, image) {
@@ -403,6 +436,7 @@ export class SpriteRenderer {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
     gl.uniform1i(this.u.uTex, 0);
+    gl.uniform1f(this.u.uOwn, ownSecondArm(this.image) ? 1 : 0);
     gl.uniform2f(this.u.uSize, SPRITE.width, SPRITE.height);
     gl.uniform1f(this.u.uPad, SPRITE.pad);
     gl.uniform2f(this.u.uView, SPRITE.width + SPRITE.pad * 2, SPRITE.height + SPRITE.pad * 2);

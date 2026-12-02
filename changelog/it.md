@@ -6,6 +6,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 
 - **🛠 Errori corretti**
 - **Negozio della community:** le skin con un solo braccio, come Ichigo, ora si vedono nel negozio con entrambe le braccia.
+- **Skin con entrambe le braccia:** se chi l’ha disegnata ha già fatto entrambe le mani, Capri tiene le sue e non ne aggiunge una in più (nel negozio e quando la indossi).
 
 ## 1.13.0
 

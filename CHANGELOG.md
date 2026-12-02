@@ -7,6 +7,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 
 - **🛠 Errores corregidos**
 - **Tienda comunitaria:** las skins que traen un solo brazo, como Ichigo, ya se ven con los dos brazos en la tienda.
+- **Skins con los dos brazos:** si quien la dibujó ya puso las dos manos, Capri respeta las suyas y no le añade una de más (en la tienda y al usarla).
 
 ## 1.13.0
 

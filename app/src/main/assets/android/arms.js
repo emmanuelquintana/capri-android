@@ -3,7 +3,7 @@
 // every outfit) has only the arm that reaches out; her shader draws the other one as it mirrored
 // (sprite.js). Drawn in 2D, she had one arm. Here that same arm, mirrored, as the shader does.
 
-import { SPRITE } from '../capri/src/renderer/js/sprite.js';
+import { SPRITE, ownSecondArm } from '../capri/src/renderer/js/sprite.js';
 
 // the reaching arm's outline (SPRITE.armL), in her picture's pixels
 const ARM = [[0, 208], [80, 168], [94, 151.7], [94, 189.2], [90, 192.3], [70, 200], [50, 215.8], [50, 264], [0, 264]];
@@ -15,6 +15,7 @@ export function bothArms(img) {
   if (!img) return img;
   const hit = made.get(img);
   if (hit) return hit;
+  if (ownSecondArm(img)) return img; // (1.13.1) the artist drew both arms: nothing to mirror
   const w = img.naturalWidth || img.width;
   const h = img.naturalHeight || img.height;
   if (!w || !h) return img;

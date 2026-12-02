@@ -283,7 +283,7 @@ export function store({ bridge, closet, lang }) {
           pic.dataset.complete = '1';
           pic.src = image.toDataURL('image/png');
         }
-      } catch { otherArm(pic); }
+      } catch { if (!s.own2) otherArm(pic); }
     });
     pic.src = s.preview;
     const frame = document.createElement('div');
@@ -336,7 +336,7 @@ export function store({ bridge, closet, lang }) {
           pic.dataset.complete = '1';
           pic.src = image.toDataURL('image/png');
         }
-      } catch { otherArm(pic); }
+      } catch { if (!s.own2) otherArm(pic); }
     });
     pic.src = s.preview;
     const info = document.createElement('div');

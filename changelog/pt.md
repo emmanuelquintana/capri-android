@@ -6,6 +6,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 
 - **🛠 Erros corrigidos**
 - **Loja da comunidade:** as skins que vêm com um só braço, como a Ichigo, agora aparecem com os dois braços na loja.
+- **Skins com os dois braços:** se quem desenhou já fez as duas mãos, a Capri respeita as dela e não acrescenta uma a mais (na loja e ao usar).
 
 ## 1.13.0
 
