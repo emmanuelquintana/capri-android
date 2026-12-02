@@ -1,0 +1,134 @@
+[
+ {
+  "id": "v113-es-01-intro",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Choom, llegó la uno punto trece. Navidad, una tienda de skins hecha por ti, y mucho más."
+ },
+ {
+  "id": "v113-es-02-navidad",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Activa el modo Navidad y me cae nieve y luces en tu pantalla. Tengo cuatro trajes navideños nuevos, y accesorios para ponerme encima de cualquier conjunto."
+ },
+ {
+  "id": "v113-es-03-skins",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Y lo mejor: la tienda de skins de la comunidad. Mira diseños de otras personas, dales tu corazón y añade los que quieras. ¿Dibujaste uno? Súbelo desde el formulario de nuestra web, la dirección sale aquí abajo."
+ },
+ {
+  "id": "v113-es-04-juegos",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Tres minijuegos nuevos para jugar conmigo: atrapa regalos, fusión y carrera de dados."
+ },
+ {
+  "id": "v113-es-05-escaner",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Un escáner de seguridad revisa tus apps y archivos sin pedirte permisos peligrosos. Tú decides qué hacer con lo que encuentre."
+ },
+ {
+  "id": "v113-es-06-buscador",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Y arriba hay un buscador: escribe lo que quieras y te llevo directo a esa opción, comando o traje."
+ },
+ {
+  "id": "v113-es-07-voz",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Te entiendo mucho mejor, incluso con ruido, y puedes hablarme en vivo, como en una llamada."
+ },
+ {
+  "id": "v113-es-08-casa",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Apaga las luces de tu casa, pon alarmas, llama a mamá, o pídeme las noticias del día. Todo por voz."
+ },
+ {
+  "id": "v113-es-09-pc",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "¿Y en tu compu? Llegó la uno punto catorce, con la tienda de skins, el escáner, el buscador, el círculo para buscar y voz en tiempo real."
+ },
+ {
+  "id": "v113-es-10-cta",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Es gratis. Actualiza ya, o descárgame desde la web."
+ },
+ {
+  "id": "v113-es-11-follow",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Y sígueme, que lo que viene está todavía mejor."
+ },
+ {
+  "id": "v113-en-01-intro",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Choom, one point thirteen is here. Christmas, a skin store made by you, and a lot more."
+ },
+ {
+  "id": "v113-en-02-navidad",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Turn on Christmas mode and snow and lights fall on your screen. I have four new Christmas outfits, and accessories to wear over any look."
+ },
+ {
+  "id": "v113-en-03-skins",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "And the best part: the community skin store. Browse other people’s designs, give them your heart, and add the ones you like. Drew one? Upload it from the form on our website, the address is down here."
+ },
+ {
+  "id": "v113-en-04-juegos",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Three new minigames to play with me: catch the gifts, merge, and dice race."
+ },
+ {
+  "id": "v113-en-05-escaner",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "A security scanner checks your apps and files without asking for dangerous permissions. You decide what to do with what it finds."
+ },
+ {
+  "id": "v113-en-06-buscador",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "And at the top there’s a search bar: type anything and I take you straight to that option, command or outfit."
+ },
+ {
+  "id": "v113-en-07-voz",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "I understand you much better, even with noise, and you can talk to me live, like on a call."
+ },
+ {
+  "id": "v113-en-08-casa",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Turn off your home lights, set alarms, call mom, or ask me for today’s news. All by voice."
+ },
+ {
+  "id": "v113-en-09-pc",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "And on your computer? One point fourteen is here, with the skin store, the scanner, search, circle to search and real-time voice."
+ },
+ {
+  "id": "v113-en-10-cta",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "It’s free. Update now, or download me from the website."
+ },
+ {
+  "id": "v113-en-11-follow",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "And follow me, because what’s coming next is even better."
+ }
+]
