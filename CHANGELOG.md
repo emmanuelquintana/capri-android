@@ -71,6 +71,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Ultra ligero solo:** en teléfonos muy modestos, «Automático» elige Ultra ligero por sí mismo la primera vez (se cambia en Ajustes › Rendimiento).
 - **Comandos al día:** la lista de lo que le puedes pedir trae las órdenes nuevas (círculo para buscar, escucha este video, clima, noticias, alarmas, casa, cortocircuito…).
 - **Recorrido de las novedades de la 1.13:** al actualizar te enseña dónde está lo nuevo.
+- **Cada cuánto mira tu pantalla, a tu medida:** ahora puedes elegir entre 10 s, 20 s, 30 s, 45 s, 1, 2, 3, 5, 10, 15 o 30 min y 1 h (con la IA gratis, mínimo 45 s).
 
 - **🎙️ GPT Live (voz en tiempo real, con tu clave)**: en Ajustes > Voz > «GPT Live» pones tu clave de OpenAI y hablas con Capri en voz alta, en tiempo real, interrumpiéndola cuando quieras (también con «Capri, habla en vivo»). Solo empieza cuando tú lo pides; la clave se guarda cifrada en tu teléfono. Además, ElevenLabs y Fish Audio ahora se ven con su nombre en «Voz en la nube».
 - **🗣️ Tu voz en todos tus teléfonos (opcional):** en Ajustes > Oídos puedes activar «Recordar mi voz en mis otros teléfonos»: tu huella de voz (solo números, nunca grabaciones) viaja con tu cuenta y otro teléfono te reconoce al instante. Viene apagado. Y «Capri, ayúdame a jugar» ahora le pide consejos sobre lo que ve en tu pantalla (ella aconseja, no toca nada por ti).

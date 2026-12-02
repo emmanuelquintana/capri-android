@@ -70,6 +70,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Tự chọn Siêu nhẹ:** trên điện thoại rất yếu, “Tự động” sẽ tự chọn Siêu nhẹ lần đầu (đổi trong Cài đặt › Hiệu năng).
 - **Lệnh luôn cập nhật:** danh sách những gì bạn có thể nhờ cô ấy giờ có các lệnh mới (khoanh để tìm, nghe video này, thời tiết, tin tức, báo thức, nhà, chập mạch…).
 - **Hướng dẫn bản 1.13:** sau khi cập nhật, nó chỉ cho bạn nơi có điều mới.
+- **Tần suất cô ấy xem màn hình, tùy bạn:** giờ bạn chọn được 10 giây, 20 giây, 30 giây, 45 giây, 1, 2, 3, 5, 10, 15 hoặc 30 phút hoặc 1 giờ (với AI miễn phí, tối thiểu 45 giây).
 
 - **🎙️ GPT Live (giọng nói thời gian thực, dùng khóa của bạn)**: ở Cài đặt > Giọng > “GPT Live” thêm khóa OpenAI và nói chuyện với Capri bằng giọng nói theo thời gian thực, ngắt lời bất cứ lúc nào (hoặc nói “Capri, nói chuyện trực tiếp”). Chỉ bắt đầu khi bạn yêu cầu; khóa được lưu mã hóa trên điện thoại. ElevenLabs và Fish Audio giờ hiện rõ tên trong “Giọng trên đám mây”.
 - **🗣️ Giọng bạn trên mọi điện thoại (tùy chọn):** ở Cài đặt > Đôi tai bật “Nhớ giọng tôi trên các điện thoại khác”: dấu giọng nói (chỉ là số, không bao giờ là bản ghi âm) đi cùng tài khoản và điện thoại khác nhận ra bạn ngay. Mặc định tắt. Và “Capri, giúp mình chơi” giờ sẽ xin lời khuyên về thứ cô ấy thấy trên màn hình (cô ấy chỉ khuyên, không chạm thay bạn).

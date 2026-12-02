@@ -70,6 +70,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Ultra leggero da solo:** sui telefoni molto modesti, «Automatico» sceglie Ultra leggero da solo la prima volta (si cambia in Impostazioni › Prestazioni).
 - **Comandi aggiornati:** l’elenco di ciò che puoi chiederle ora include i nuovi (cerchia per cercare, ascolta questo video, meteo, notizie, sveglie, casa, cortocircuito…).
 - **Tour della 1.13:** dopo l’aggiornamento ti mostra dove sono le novità.
+- **Ogni quanto guarda il tuo schermo, a modo tuo:** ora puoi scegliere 10 s, 20 s, 30 s, 45 s, 1, 2, 3, 5, 10, 15 o 30 min o 1 h (con l’IA gratuita, minimo 45 s).
 
 - **🎙️ GPT Live (voce in tempo reale, con la tua chiave)**: in Impostazioni > Voce > «GPT Live» aggiungi la tua chiave OpenAI e parla a Capri ad alta voce in tempo reale, interrompendola quando vuoi (o di' «Capri, parla dal vivo»). Parte solo quando lo chiedi; la chiave è salvata cifrata sul telefono. ElevenLabs e Fish Audio ora compaiono con il loro nome in «Voce nel cloud».
 - **🗣️ La tua voce su tutti i telefoni (opzionale):** in Impostazioni > Orecchie puoi attivare «Ricorda la mia voce sugli altri telefoni»: la tua impronta vocale (solo numeri, mai registrazioni) viaggia con l'account e un altro telefono ti riconosce subito. Disattivato di default. E «Capri, aiutami a giocare» ora chiede consigli su ciò che vede sul tuo schermo (consiglia, non tocca nulla al posto tuo).

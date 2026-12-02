@@ -70,6 +70,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Ultra léger tout seul :** sur les téléphones très modestes, « Automatique » choisit Ultra léger lui-même la première fois (à changer dans Réglages › Performance).
 - **Commandes à jour :** la liste de ce que tu peux lui demander contient les nouvelles (cercle pour chercher, écoute cette vidéo, météo, infos, alarmes, maison, court-circuit…).
 - **Visite de la 1.13 :** après la mise à jour, elle te montre où se trouve le nouveau.
+- **À quelle fréquence elle regarde ton écran, à ta façon :** tu peux choisir 10 s, 20 s, 30 s, 45 s, 1, 2, 3, 5, 10, 15 ou 30 min ou 1 h (avec l’IA gratuite, 45 s minimum).
 
 - **🎙️ GPT Live (voix en temps réel, avec ta clé)** : dans Réglages > Voix > « GPT Live », ajoute ta clé OpenAI et parle à Capri à voix haute en temps réel, en la coupant quand tu veux (ou dis « Capri, parle en direct »). Ça ne démarre que sur ta demande ; la clé est stockée chiffrée sur ton téléphone. ElevenLabs et Fish Audio apparaissent désormais par leur nom dans « Voix dans le cloud ».
 - **🗣️ Ta voix sur tous tes téléphones (optionnel) :** dans Réglages > Oreilles, active « Retenir ma voix sur mes autres téléphones » : ton empreinte vocale (que des nombres, jamais d'enregistrements) voyage avec ton compte et un autre téléphone te reconnaît aussitôt. Désactivé par défaut. Et « Capri, aide-moi à jouer » lui demande maintenant des conseils sur ce qu'elle voit à l'écran (elle conseille, elle ne touche à rien).

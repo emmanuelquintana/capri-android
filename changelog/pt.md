@@ -70,6 +70,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Ultra leve sozinho:** em celulares muito modestos, o “Automático” escolhe o Ultra leve sozinho na primeira vez (mude em Ajustes › Desempenho).
 - **Comandos em dia:** a lista do que você pode pedir traz os novos (círculo para pesquisar, escuta este vídeo, clima, notícias, alarmes, casa, curto-circuito…).
 - **Tour da 1.13:** ao atualizar, ele mostra onde estão as novidades.
+- **Com que frequência ela olha sua tela, do seu jeito:** agora você escolhe 10 s, 20 s, 30 s, 45 s, 1, 2, 3, 5, 10, 15 ou 30 min ou 1 h (com a IA grátis, mínimo de 45 s).
 
 - **🎙️ GPT Live (voz em tempo real, com sua chave)**: em Ajustes > Voz > “GPT Live” coloque sua chave da OpenAI e fale com a Capri em voz alta, em tempo real, interrompendo quando quiser (ou diga “Capri, fale ao vivo”). Só começa quando você pede; a chave fica guardada cifrada no telefone. ElevenLabs e Fish Audio agora aparecem pelo nome em “Voz na nuvem”.
 - **🗣️ Sua voz em todos os seus telefones (opcional):** em Ajustes > Ouvidos você pode ativar “Lembrar minha voz nos meus outros telefones”: sua impressão de voz (só números, nunca gravações) viaja com sua conta e outro telefone reconhece você na hora. Vem desligado. E “Capri, me ajuda a jogar” agora pede dicas sobre o que ela vê na sua tela (ela aconselha, não toca em nada).

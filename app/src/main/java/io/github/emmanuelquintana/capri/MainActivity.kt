@@ -2795,7 +2795,7 @@ class MainActivity : Activity() {
             addView(lookBtn, ui.block(8))
             addView(ui.text(getString(R.string.screen_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
-            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "45 s" to 45.0), listOf("1 min" to 60.0, "5 min" to 300.0, "10 min" to 600.0))) {
+            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "30 s" to 30.0, "45 s" to 45.0), listOf("1 min" to 60.0, "2 min" to 120.0, "3 min" to 180.0, "5 min" to 300.0), listOf("10 min" to 600.0, "15 min" to 900.0, "30 min" to 1800.0, "1 h" to 3600.0))) {
                 addView(choiceText(row, { Store(this@MainActivity).configNumber("lookIntervalSec", 300.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "lookIntervalSec", it) }, ui.block(4))
             }
             // (1.12.0, community: "una opción para aumentar el delay… el teclado y el globo de Capri se quedan en medio
@@ -2869,7 +2869,7 @@ class MainActivity : Activity() {
             }, ui.block(6))
             addView(ui.text(getString(R.string.stream_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
-            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "45 s" to 45.0), listOf("1 min" to 60.0, "5 min" to 300.0, "10 min" to 600.0))) {
+            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "30 s" to 30.0, "45 s" to 45.0), listOf("1 min" to 60.0, "2 min" to 120.0, "3 min" to 180.0, "5 min" to 300.0), listOf("10 min" to 600.0, "15 min" to 900.0, "30 min" to 1800.0, "1 h" to 3600.0))) {
                 addView(choiceText(row, { Store(this@MainActivity).configNumber("streamIntervalSec", 45.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "streamIntervalSec", it) }, ui.block(4))
             }
             addView(ui.text(getString(R.string.live_link_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))

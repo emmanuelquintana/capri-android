@@ -70,6 +70,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Ultra light on its own:** on very modest phones, “Automatic” picks Ultra light by itself the first time (change it in Settings › Performance).
 - **Up-to-date commands:** the list of what you can ask her now has the new ones (circle to search, listen to this video, weather, news, alarms, home, short circuit…).
 - **1.13 tour:** after updating, it shows you where the new things are.
+- **How often she looks at your screen, your way:** now you can pick 10 s, 20 s, 30 s, 45 s, 1, 2, 3, 5, 10, 15 or 30 min or 1 h (with the free AI, 45 s minimum).
 
 - **🎙️ GPT Live (real-time voice, with your key)**: in Settings > Voice > “GPT Live” add your OpenAI key and talk to Capri out loud in real time, cutting in whenever you like (or say “Capri, talk live”). It only starts when you ask; the key is stored sealed on your phone. ElevenLabs and Fish Audio are now named in “Voice in the cloud”.
 - **🗣️ Your voice on all your phones (optional):** in Settings > Ears you can turn on “Remember my voice on my other phones”: your voiceprint (numbers only, never recordings) travels with your account and another phone knows you at once. It comes off. And “Capri, help me play” now asks her for tips about what she sees on your screen (she advises, she never taps for you).

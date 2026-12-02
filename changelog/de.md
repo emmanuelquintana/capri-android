@@ -70,6 +70,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Ultra leicht von selbst:** Auf sehr schwachen Handys wählt „Automatisch“ beim ersten Mal von selbst Ultra leicht (änderbar unter Einstellungen › Leistung).
 - **Befehle auf dem neuesten Stand:** Die Liste, was du sie fragen kannst, enthält jetzt die neuen (Kreis zum Suchen, hör dir dieses Video an, Wetter, Nachrichten, Wecker, Zuhause, Kurzschluss…).
 - **Rundgang zur 1.13:** Nach dem Update zeigt er dir, wo das Neue ist.
+- **Wie oft sie deinen Bildschirm ansieht, wie du willst:** Du kannst jetzt 10 s, 20 s, 30 s, 45 s, 1, 2, 3, 5, 10, 15 oder 30 Min. oder 1 Std. wählen (mit der kostenlosen KI mindestens 45 s).
 
 - **🎙️ GPT Live (Stimme in Echtzeit, mit deinem Schlüssel)**: Unter Einstellungen > Stimme > „GPT Live“ trägst du deinen OpenAI-Schlüssel ein und sprichst in Echtzeit laut mit Capri, du kannst jederzeit unterbrechen (oder sag „Capri, sprich live“). Es startet nur auf deinen Wunsch; der Schlüssel wird verschlüsselt auf dem Handy gespeichert. ElevenLabs und Fish Audio stehen jetzt mit Namen unter „Stimme in der Cloud“.
 - **🗣️ Deine Stimme auf allen Handys (optional):** Unter Einstellungen > Ohren kannst du „Meine Stimme auf meinen anderen Handys merken“ einschalten: dein Stimmabdruck (nur Zahlen, nie Aufnahmen) reist mit deinem Konto und ein anderes Handy erkennt dich sofort. Standardmäßig aus. Und „Capri, hilf mir beim Spielen“ holt jetzt Tipps zu dem, was sie auf deinem Bildschirm sieht (sie rät, sie tippt nie für dich).
