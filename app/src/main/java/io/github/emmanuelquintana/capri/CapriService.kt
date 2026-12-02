@@ -149,6 +149,7 @@ class CapriService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        AudioRoutes.loadOut(this)
         Diag.init(this)
         running = true
         current = this

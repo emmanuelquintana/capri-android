@@ -17,7 +17,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Choisis les applis que Capri peut annoncer et active Ne pas déranger pour retrouver le silence.
 - Importe ta musique téléchargée pour demander des titres par nom et artiste ; si un titre manque, Capri essaie le service choisi.
 - Capri peut choisir un modèle local selon la mémoire et l’espace disponibles.
-- Connecte un direct YouTube avec ta clé pour lire son chat ; Twitch et TikTok utilisent encore l’écran.
+- Connecte un direct YouTube avec ta clé pour lire son chat ; Twitch se lit en collant simplement son lien, sans clé ; TikTok utilise encore l’écran.
 - Essaie la conversation continue sur Android ; l’interruption dépend de l’annulation d’écho de l’appareil.
 - Désactive les animations pour garder Capri immobile avec ses dialogues et commandes.
 - **Boutique communautaire de skins:** dans sa Garde-robe, un nouveau bouton ouvre des skins faites par la communauté. Chacune indique qui l’a créée et si elle a été faite avec l’IA ou dessinée à la main, et tu peux lui donner ton cœur. Trie-les par les plus aimées ou les plus récentes. Seul un aperçu léger s’affiche : la skin complète se télécharge quand tu l’ajoutes, puis elle reste dans ses tenues pour la lui mettre quand tu veux.
@@ -63,6 +63,11 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Photo dans le chat :** un bouton 📷 dans l’onglet Chat prend une photo tout de suite et l’envoie à Capri : elle te dit ce que c’est, traduit ce qui est écrit ou t’aide avec ce que tu montres.
 - **Cercle pour chercher (comme Google Lens) :** dis « Capri, cercle pour chercher » ou touche ◯ sous le chat : ton écran se fige, tu entoures quelque chose du doigt et Capri te dit ce que c’est (ou traduit ce qui est écrit) ou l’envoie à Google Lens.
 - **Capri assise dans le chat :** elle s’assoit sur la barre où tu écris, dans l’onglet Chat.
+- **Parler en direct d’une touche :** le bouton 🎙 du Chat te laisse parler avec Capri comme lors d’un appel : elle t’écoute sans son nom, répond à voix haute en phrases courtes, et tu peux l’interrompre.
+- **Sa voix où tu veux :** dans Réglages › Voix, tu choisis si sa voix sort en automatique, par le haut-parleur du téléphone ou par tes écouteurs.
+- **Ultra léger tout seul :** sur les téléphones très modestes, « Automatique » choisit Ultra léger lui-même la première fois (à changer dans Réglages › Performance).
+- **Commandes à jour :** la liste de ce que tu peux lui demander contient les nouvelles (cercle pour chercher, écoute cette vidéo, météo, infos, alarmes, maison, court-circuit…).
+- **Visite de la 1.13 :** après la mise à jour, elle te montre où se trouve le nouveau.
 
 - **🎙️ GPT Live (voix en temps réel, avec ta clé)** : dans Réglages > Voix > « GPT Live », ajoute ta clé OpenAI et parle à Capri à voix haute en temps réel, en la coupant quand tu veux (ou dis « Capri, parle en direct »). Ça ne démarre que sur ta demande ; la clé est stockée chiffrée sur ton téléphone. ElevenLabs et Fish Audio apparaissent désormais par leur nom dans « Voix dans le cloud ».
 - **🗣️ Ta voix sur tous tes téléphones (optionnel) :** dans Réglages > Oreilles, active « Retenir ma voix sur mes autres téléphones » : ton empreinte vocale (que des nombres, jamais d'enregistrements) voyage avec ton compte et un autre téléphone te reconnaît aussitôt. Désactivé par défaut. Et « Capri, aide-moi à jouer » lui demande maintenant des conseils sur ce qu'elle voit à l'écran (elle conseille, elle ne touche à rien).

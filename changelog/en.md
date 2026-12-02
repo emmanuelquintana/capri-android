@@ -17,7 +17,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - Choose which apps Capri may announce and turn on Do not disturb when you want quiet.
 - Import downloaded music to request songs by title and artist; when a song is not in your library, Capri tries your chosen service.
 - Capri can choose a local model based on available memory and storage.
-- Connect a YouTube live stream with your key to read its chat; Twitch and TikTok still use the screen.
+- Connect a YouTube live stream with your key to read its chat; Twitch is read by just pasting its link, no key; TikTok still uses the screen.
 - Try continuous conversation on Android; interruption depends on the device’s echo cancellation.
 - Turn animations off to keep Capri still while her dialogue and controls remain available.
 - **Community skin store:** in her Wardrobe, a new button opens skins made by the community. Each one shows who designed it and whether it was made with AI or drawn by hand, and you can give it your heart. Sort them by most loved or newest. Only a light preview is shown: the full skin is downloaded when you add it, and then it stays in her outfits to put on whenever you like.
@@ -63,6 +63,11 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Photo in the chat:** a 📷 button in the Chat tab takes a picture right now and sends it to Capri: she tells you what it is, translates what it says or helps with what you show her.
 - **Circle to search (like Google Lens):** say “Capri, circle to search” or tap ◯ under the chat: your screen freezes, you circle something with your finger and Capri tells you what it is (or translates what it says) or sends it to Google Lens.
 - **Capri sitting in the chat:** she sits on the bar where you write, in the Chat tab.
+- **Talk live with one tap:** the 🎙 button in Chat lets you talk with Capri like on a call: she listens without her name, answers out loud in short sentences, and you can interrupt her.
+- **Her voice where you want it:** in Settings › Voice you choose whether her voice comes out automatically, from the phone’s speaker or from your headphones.
+- **Ultra light on its own:** on very modest phones, “Automatic” picks Ultra light by itself the first time (change it in Settings › Performance).
+- **Up-to-date commands:** the list of what you can ask her now has the new ones (circle to search, listen to this video, weather, news, alarms, home, short circuit…).
+- **1.13 tour:** after updating, it shows you where the new things are.
 
 - **🎙️ GPT Live (real-time voice, with your key)**: in Settings > Voice > “GPT Live” add your OpenAI key and talk to Capri out loud in real time, cutting in whenever you like (or say “Capri, talk live”). It only starts when you ask; the key is stored sealed on your phone. ElevenLabs and Fish Audio are now named in “Voice in the cloud”.
 - **🗣️ Your voice on all your phones (optional):** in Settings > Ears you can turn on “Remember my voice on my other phones”: your voiceprint (numbers only, never recordings) travels with your account and another phone knows you at once. It comes off. And “Capri, help me play” now asks her for tips about what she sees on your screen (she advises, she never taps for you).

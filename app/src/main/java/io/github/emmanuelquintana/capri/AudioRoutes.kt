@@ -4,6 +4,9 @@ import android.content.Context
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.media.AudioRecord
+import android.media.AudioTrack
+import android.media.MediaPlayer
+import android.os.Build
 
 /** Prefer an attached headset microphone when Android exposes one; otherwise keep its default. */
 internal object AudioRoutes {
@@ -34,5 +37,35 @@ internal object AudioRoutes {
                 .maxByOrNull { priority(it.type) } ?: return
             if (!mic.setPreferredDevice(input)) Diag.add("W", "ears: headset input unavailable; using system route")
         }.onFailure { Diag.add("W", "ears: headset route ${it.javaClass.simpleName}") }
+    }
+
+    // (1.13.0, Emma: "la salida también") where her voice comes out: auto (what Android decides), the phone's speaker, or the headphones
+    @Volatile private var out = "auto"
+    @Volatile private var audio: AudioManager? = null
+    fun outRoute(c: Context): String = prefs(c).getString("outRoute", "auto") ?: "auto"
+    fun setOutRoute(c: Context, value: String) { prefs(c).edit().putString("outRoute", value).apply(); loadOut(c) }
+    fun loadOut(c: Context) { audio = c.applicationContext.getSystemService(AudioManager::class.java); out = outRoute(c) }
+
+    private fun outputDevice(): AudioDeviceInfo? {
+        val a = audio ?: return null
+        val outs = a.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+        return when (out) {
+            "phone" -> outs.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
+            "headset" -> outs.filter { it.type in HEADPHONES }.maxByOrNull { if (it.type == AudioDeviceInfo.TYPE_WIRED_HEADSET || it.type == AudioDeviceInfo.TYPE_WIRED_HEADPHONES) 2 else 1 }
+            else -> null
+        }
+    }
+    private val HEADPHONES = setOf(AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_USB_HEADSET,
+        AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, AudioDeviceInfo.TYPE_BLUETOOTH_SCO, AudioDeviceInfo.TYPE_BLE_HEADSET)
+
+    /** Her streamed voice (Fish, ElevenLabs, local neural) goes where it was asked to; "auto" leaves it to Android. */
+    fun preferOutput(track: AudioTrack) {
+        val d = runCatching { outputDevice() }.getOrNull() ?: return
+        if (!runCatching { track.setPreferredDevice(d) }.getOrDefault(false)) Diag.add("W", "voice: output device unavailable; using system route")
+    }
+    fun preferOutput(player: MediaPlayer) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
+        val d = runCatching { outputDevice() }.getOrNull() ?: return
+        runCatching { player.setPreferredDevice(d) }
     }
 }

@@ -181,6 +181,17 @@
         <item>「カプリ、分身して」（または2本指で広げる）·「元に戻って」</item>
         <item>#その他</item>
         <item>それ以外はAIに届いて、声で答えます：「カプリ、ジョーク言って」「カプリ、猫ってスペイン語で何？」</item>
+            <item>#ほかにお願いできること</item>
+        <item>「Capri、囲んで検索」（画面で囲んだものが何か教えてくれます）</item>
+        <item>「Capri、この動画を聞いて」（流れている音を聞いて内容を教えてくれます）</item>
+        <item>「Capri、天気は？」・「明日は雨？」</item>
+        <item>「Capri、ニュースを教えて」</item>
+        <item>「Capri、お母さんに電話して」・「Capri、7時にアラームをセットして」</item>
+        <item>「Capri、電気を消して」（Home Assistant と連携）</item>
+        <item>「Capri、音楽を…に変えて」（ダウンロードした曲も）</item>
+        <item>「Capri、バイブにして」・「通常の音に戻して」</item>
+        <item>「Capri、アプリをチェックして」・「Capri、歌って」・「Capri、ショート」</item>
+        <item>チャットの 🎙 をタップすると、通話のようにリアルタイムで話せます。</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="other">%d件の変更 · タップで表示</item>
@@ -1005,6 +1016,10 @@
     <string name="cv_uptodate">音声はすでに最新です（%1$s）</string>
     <string name="perf_ultra_hint">ウルトラ軽量モード（かなり非力なスマホ向け）：軽量＋アニメーションをオフ。Capriは動かず、ダイアログで話します。</string>
     <string name="perf_ultra">ウルトラ軽量</string>
+    <string name="chat_live">ライブで話す</string>
+    <string name="chat_live_stop">ライブ会話を止める</string>
+    <string name="out_route">声の出力先</string>
+    <string name="out_route_how">声の出る場所：自動（Androidが決定）、スマホのスピーカー、またはイヤホン。</string>
     <string name="gl_title">GPT Live（リアルタイム音声）</string>
     <string name="gl_short">自分のキーでOpenAIとリアルタイムに話す。</string>
     <string name="gl_how">OpenAIのRealtime APIで、声でリアルタイムに会話できます。いつでも割り込めます。あなた自身のOpenAIキー（この端末に暗号化して保存）を使い、ボタンを押したときだけ始まります。OpenAIのクレジットを消費します。実行中は通常の耳は休みます。</string>

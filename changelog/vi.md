@@ -17,7 +17,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Chọn ứng dụng Capri được thông báo và bật Không làm phiền khi bạn muốn yên tĩnh.
 - Nhập nhạc đã tải để yêu cầu bài hát theo tên và nghệ sĩ; nếu không có trong thư viện, Capri thử dịch vụ đã chọn.
 - Capri có thể chọn mô hình cục bộ theo RAM và dung lượng còn trống.
-- Kết nối YouTube Live bằng khóa của bạn để đọc chat; Twitch và TikTok vẫn dùng màn hình.
+- Kết nối YouTube Live bằng khóa của bạn để đọc chat; Twitch chỉ cần dán liên kết, không cần khóa; TikTok vẫn dùng màn hình.
 - Thử trò chuyện liên tục trên Android; ngắt lời phụ thuộc tính năng khử tiếng vang của thiết bị.
 - Tắt hoạt ảnh để Capri đứng yên mà vẫn dùng được hộp thoại và điều khiển.
 - **Cửa hàng skin cộng đồng:** trong Tủ đồ của cô ấy, một nút mới mở các skin do cộng đồng làm. Mỗi skin ghi ai thiết kế và làm bằng AI hay vẽ tay, và bạn có thể thả tim. Sắp xếp theo được yêu thích nhất hoặc mới nhất. Chỉ hiện ảnh xem trước nhẹ: skin đầy đủ chỉ được tải khi bạn thêm, rồi nằm trong trang phục của cô ấy để mặc bất cứ lúc nào.
@@ -63,6 +63,11 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Ảnh trong chat:** nút 📷 ở tab Chat chụp một tấm ảnh ngay và gửi cho Capri: cô ấy cho bạn biết đó là gì, dịch chữ trên ảnh hoặc giúp với thứ bạn đưa cho cô ấy xem.
 - **Khoanh để tìm (như Google Lens):** nói «Capri, khoanh để tìm» hoặc chạm ◯ dưới khung chat: màn hình đóng băng, bạn khoanh một thứ bằng ngón tay và Capri cho biết đó là gì (hoặc dịch chữ trên đó) hay gửi sang Google Lens.
 - **Capri ngồi trong chat:** cô ấy ngồi trên thanh bạn gõ chữ, ở tab Chat.
+- **Nói chuyện trực tiếp chỉ với một chạm:** nút 🎙 trong Chat cho phép bạn nói chuyện với Capri như đang gọi điện: cô ấy nghe mà không cần gọi tên, trả lời bằng giọng nói với câu ngắn, và bạn có thể ngắt lời.
+- **Giọng cô ấy phát ở nơi bạn muốn:** trong Cài đặt › Giọng nói, chọn giọng phát tự động, qua loa điện thoại hoặc qua tai nghe.
+- **Tự chọn Siêu nhẹ:** trên điện thoại rất yếu, “Tự động” sẽ tự chọn Siêu nhẹ lần đầu (đổi trong Cài đặt › Hiệu năng).
+- **Lệnh luôn cập nhật:** danh sách những gì bạn có thể nhờ cô ấy giờ có các lệnh mới (khoanh để tìm, nghe video này, thời tiết, tin tức, báo thức, nhà, chập mạch…).
+- **Hướng dẫn bản 1.13:** sau khi cập nhật, nó chỉ cho bạn nơi có điều mới.
 
 - **🎙️ GPT Live (giọng nói thời gian thực, dùng khóa của bạn)**: ở Cài đặt > Giọng > “GPT Live” thêm khóa OpenAI và nói chuyện với Capri bằng giọng nói theo thời gian thực, ngắt lời bất cứ lúc nào (hoặc nói “Capri, nói chuyện trực tiếp”). Chỉ bắt đầu khi bạn yêu cầu; khóa được lưu mã hóa trên điện thoại. ElevenLabs và Fish Audio giờ hiện rõ tên trong “Giọng trên đám mây”.
 - **🗣️ Giọng bạn trên mọi điện thoại (tùy chọn):** ở Cài đặt > Đôi tai bật “Nhớ giọng tôi trên các điện thoại khác”: dấu giọng nói (chỉ là số, không bao giờ là bản ghi âm) đi cùng tài khoản và điện thoại khác nhận ra bạn ngay. Mặc định tắt. Và “Capri, giúp mình chơi” giờ sẽ xin lời khuyên về thứ cô ấy thấy trên màn hình (cô ấy chỉ khuyên, không chạm thay bạn).

@@ -181,6 +181,17 @@
         <item>„Capri, teil dich“ (oder spreiz zwei Finger auf ihr) · „kommt wieder zusammen“</item>
         <item>#Alles andere</item>
         <item>Alles andere geht an ihre KI und sie antwortet laut: „Capri, erzähl mir einen Witz“, „Capri, was heißt Katze auf Japanisch?“</item>
+            <item>#Weitere Dinge, die du sie fragen kannst</item>
+        <item>„Capri, Kreis zum Suchen“ (umkreise etwas auf dem Bildschirm, und sie sagt dir, was es ist)</item>
+        <item>„Capri, hör dir dieses Video an“ (sie hört, was läuft, und erzählt es dir)</item>
+        <item>„Capri, wie ist das Wetter?“ · „regnet es morgen?“</item>
+        <item>„Capri, sag mir die Nachrichten“</item>
+        <item>„Capri, ruf Mama an“ · „Capri, stell einen Wecker auf 7“</item>
+        <item>„Capri, mach das Licht aus“ (mit deinem Home Assistant)</item>
+        <item>„Capri, wechsle die Musik zu…“ (auch deine heruntergeladenen Lieder)</item>
+        <item>„Capri, stell auf Vibration“ · „normaler Ton“</item>
+        <item>„Capri, prüfe meine Apps“ · „Capri, sing“ · „Capri, Kurzschluss“</item>
+        <item>Tippe in ihrem Chat auf 🎙, um live mit ihr zu sprechen, wie bei einem Anruf.</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="one">%d Änderung · tippen zum Ansehen</item>
@@ -1009,6 +1020,10 @@
     <string name="cv_uptodate">Deine Stimme ist schon aktuell (%1$s)</string>
     <string name="perf_ultra_hint">Ultraleicht-Modus (sehr schwache Handys): Leicht + Animationen aus. Capri bleibt still und spricht über Dialoge.</string>
     <string name="perf_ultra">Ultraleicht</string>
+    <string name="chat_live">Live sprechen</string>
+    <string name="chat_live_stop">Live-Gespräch beenden</string>
+    <string name="out_route">Ausgabe ihrer Stimme</string>
+    <string name="out_route_how">Wo ihre Stimme zu hören ist: automatisch (Android entscheidet), Lautsprecher des Handys oder Kopfhörer.</string>
     <string name="gl_title">GPT Live (Stimme in Echtzeit)</string>
     <string name="gl_short">Sprich in Echtzeit mit OpenAI, mit deinem eigenen Schlüssel.</string>
     <string name="gl_how">Sprich laut und in Echtzeit mit ihr (OpenAI Realtime API) und unterbrich sie, wann du willst. Es nutzt deinen eigenen OpenAI-Schlüssel, verschlüsselt auf diesem Handy gespeichert, und startet nur, wenn du die Taste drückst. Verbraucht OpenAI-Guthaben. Ihre normalen Ohren ruhen währenddessen.</string>

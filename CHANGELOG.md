@@ -18,7 +18,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - Elige de qué apps te avisa Capri y activa No molestar cuando quieras silencio.
 - Importa tu música descargada para pedir canciones por título y artista; si no está en tu biblioteca, Capri intenta el servicio elegido.
 - Capri puede elegir un modelo local según la memoria y el espacio disponibles.
-- Conecta un directo de YouTube con tu clave para leer su chat; Twitch y TikTok siguen usando la pantalla.
+- Conecta un directo de YouTube con tu clave para leer su chat; Twitch se lee con solo pegar su enlace, sin clave; TikTok sigue usando la pantalla.
 - Prueba la conversación continua en Android; la interrupción depende de la cancelación de eco del dispositivo.
 - Desactiva las animaciones para que Capri permanezca quieta y siga mostrando sus diálogos y controles.
 - **Tienda comunitaria de skins:** en su Vestuario, un botón nuevo abre skins hechas por la comunidad. Cada una dice quién la diseñó y si se hizo con IA o se dibujó a mano, y puedes darle tu corazón. Ordénalas por más votadas o más recientes. Solo se ve una vista previa ligera: la skin completa se descarga cuando la añades, y entonces queda en sus conjuntos para ponérsela cuando quieras.
@@ -59,13 +59,16 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **4 trajes navideños** en su vestuario: suéter con gorro, reno, Santa y cascanueces.
 - **Cortocircuito:** dile «Capri, cortocircuito» y la pantalla tiembla mientras ella salta por cuatro de tus apps (nunca bancos ni billeteras) y te deja en el inicio.
 - **Instalar y entender archivos:** comparte (o elige con el 📎 del chat) un APK y Capri te cuenta qué app es, si es nueva o vieja y si algún permiso se ve raro; el instalador de Android sale para que tú confirmes, ella nunca instala sola. Con cualquier otro archivo (un zip, un instalador…) te dice qué parece y si es seguro.
-- **Cortocircuito:** dile «Capri, cortocircuito» y la pantalla tiembla mientras ella salta por cuatro de tus apps (nunca bancos ni billeteras) y te deja en el inicio.
-- **Instalar y entender archivos:** comparte (o elige con el 📎 del chat) un APK y Capri te cuenta qué app es, si es nueva o vieja y si algún permiso se ve raro; el instalador de Android sale para que tú confirmes, ella nunca instala sola. Con cualquier otro archivo (un zip, un instalador…) te dice qué parece y si es seguro.
 - **Micrófono a tu elección:** en Ajustes › Voz › Oídos eliges si sus oídos usan el micrófono automático, el del teléfono o el de los audífonos (con cable, USB o Bluetooth).
 - **Revisa mis apps:** dile «Capri, revisa mis apps» y te cuenta cuáles piden más permisos delicados (y cuáles no vienen de una tienda) para que les eches un segundo vistazo. No es un antivirus y no borra nada: tú decides en Ajustes de Android.
 - **Foto en el chat:** un botón 📷 en la pestaña Chat toma una foto en el momento y se la manda a Capri: te dice qué es, traduce lo que dice o te ayuda con lo que enseñas.
 - **Círculo para buscar (como Google Lens):** dile «Capri, círculo para buscar» o toca ◯ bajo el chat: se congela tu pantalla, encierras algo con el dedo y Capri te dice qué es (o traduce lo que dice) o lo manda a Google Lens.
 - **Capri sentada en el chat:** se sienta sobre la barra donde escribes, en la pestaña Chat.
+- **Hablar en vivo con un toque:** el botón 🎙 del Chat te deja hablar con Capri como en una llamada: te escucha sin decir su nombre, contesta en voz y con frases cortas, y puedes interrumpirla.
+- **Su voz por donde quieras:** en Ajustes › Voz eliges si su voz sale en automático, por la bocina del teléfono o por los audífonos.
+- **Ultra ligero solo:** en teléfonos muy modestos, «Automático» elige Ultra ligero por sí mismo la primera vez (se cambia en Ajustes › Rendimiento).
+- **Comandos al día:** la lista de lo que le puedes pedir trae las órdenes nuevas (círculo para buscar, escucha este video, clima, noticias, alarmas, casa, cortocircuito…).
+- **Recorrido de las novedades de la 1.13:** al actualizar te enseña dónde está lo nuevo.
 
 - **🎙️ GPT Live (voz en tiempo real, con tu clave)**: en Ajustes > Voz > «GPT Live» pones tu clave de OpenAI y hablas con Capri en voz alta, en tiempo real, interrumpiéndola cuando quieras (también con «Capri, habla en vivo»). Solo empieza cuando tú lo pides; la clave se guarda cifrada en tu teléfono. Además, ElevenLabs y Fish Audio ahora se ven con su nombre en «Voz en la nube».
 - **🗣️ Tu voz en todos tus teléfonos (opcional):** en Ajustes > Oídos puedes activar «Recordar mi voz en mis otros teléfonos»: tu huella de voz (solo números, nunca grabaciones) viaja con tu cuenta y otro teléfono te reconoce al instante. Viene apagado. Y «Capri, ayúdame a jugar» ahora le pide consejos sobre lo que ve en tu pantalla (ella aconseja, no toca nada por ti).

@@ -36,6 +36,28 @@ object Perf {
     }
     @Volatile private var modest: Boolean? = null
 
+    /** (1.13.0, Emma: "Automático lo elige en teléfonos muy modestos") much less than "modest": under ~2.2 GB, a low-RAM device, or a 32-bit-only phone with 4 cores or fewer. */
+    fun veryModest(context: Context): Boolean {
+        val am = context.getSystemService(ActivityManager::class.java)
+        val mem = ActivityManager.MemoryInfo().also { am?.getMemoryInfo(it) }
+        return am?.isLowRamDevice == true || (mem.totalMem in 1 until 2_200_000_000L) ||
+            (Build.SUPPORTED_64_BIT_ABIS.isEmpty() && Runtime.getRuntime().availableProcessors() <= 4)
+    }
+
+    /**
+     * Once, on a very modest phone left on "Automático": it becomes "Ultra ligero" (lite + animations off), and the choice shows
+     * so in Ajustes › Rendimiento. Whoever picks something else afterwards is never changed again.
+     */
+    fun autoUltraOnce(context: Context) {
+        val store = Store(context)
+        if (store.configString("perfAutoUltra") != null) return
+        CapriSettings.set(context, "perfAutoUltra", "1")
+        if (mode(context) != "auto" || !veryModest(context)) return
+        CapriSettings.set(context, "perfMode", "ultra")
+        CapriSettings.set(context, "motion", "off")
+        Diag.add("I", "perf: very modest phone, Ultra ligero chosen by itself")
+    }
+
     // ---------- her picture without WebGL (1.9.1) ----------
     // Community reports on 1.9.0 (Redmi Note 11, Honor 8X, realme…): her WebGL picture lost, then the
     // whole app closing or the screen going white, again and again. On those phones the GPU driver

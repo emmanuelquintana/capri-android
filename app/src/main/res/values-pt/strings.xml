@@ -181,6 +181,17 @@
         <item>“Capri, se divide” (ou abra dois dedos sobre ela) · “juntem-se”</item>
         <item>#Todo o resto</item>
         <item>Todo o resto vai para a IA dela e ela responde em voz alta: “Capri, me conta uma piada”, “Capri, como se diz gato em japonês?”</item>
+            <item>#Mais coisas que você pode pedir a ela</item>
+        <item>“Capri, círculo para pesquisar” (circule algo na tela e ela diz o que é)</item>
+        <item>“Capri, escuta este vídeo” (ela ouve o que está tocando e conta)</item>
+        <item>“Capri, como está o clima?” · “vai chover amanhã?”</item>
+        <item>“Capri, me diz as notícias”</item>
+        <item>“Capri, liga para a mamãe” · “Capri, coloca um alarme às 7”</item>
+        <item>“Capri, apaga as luzes” (com seu Home Assistant)</item>
+        <item>“Capri, muda a música para…” (suas músicas baixadas também)</item>
+        <item>“Capri, coloca no vibrar” · “som normal”</item>
+        <item>“Capri, verifica meus apps” · “Capri, canta” · “Capri, curto-circuito”</item>
+        <item>Toque em 🎙 no chat dela para conversar ao vivo, como numa ligação.</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="one">%d mudança · toque para ver</item>
@@ -1020,6 +1031,10 @@
     <string name="cv_uptodate">Sua voz já é a mais recente (%1$s)</string>
     <string name="perf_ultra_hint">Modo ultraleve (celulares muito modestos): Leve + Animações desativadas. A Capri fica parada e fala por diálogos.</string>
     <string name="perf_ultra">Ultraleve</string>
+    <string name="chat_live">Falar ao vivo</string>
+    <string name="chat_live_stop">Parar de falar ao vivo</string>
+    <string name="out_route">Saída da voz dela</string>
+    <string name="out_route_how">Por onde sai a voz dela: automático (o Android decide), o alto-falante do celular ou os fones.</string>
     <string name="gl_title">GPT Live (voz em tempo real)</string>
     <string name="gl_short">Fale em tempo real com a OpenAI, com a sua própria chave.</string>
     <string name="gl_how">Fale com ela em voz alta e em tempo real (API Realtime da OpenAI) e interrompa quando quiser. Usa a sua própria chave da OpenAI, guardada cifrada neste telefone, e só começa quando você toca no botão. Gasta crédito da OpenAI. Os ouvidos normais dela descansam enquanto isso.</string>

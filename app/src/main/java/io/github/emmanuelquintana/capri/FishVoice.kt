@@ -252,6 +252,7 @@ object FishVoice {
                 .setBufferSizeInBytes(maxOf(minBuffer, RATE)) // (half a second)
                 .build()
             t.setVolume(store.configNumber("voiceClipVolume", 1.0).toFloat().coerceIn(0f, 1f))
+            AudioRoutes.preferOutput(t)
             if (!live()) { t.release(); return@execute }
             track = t
             var frames = 0L

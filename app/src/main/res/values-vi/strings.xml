@@ -181,6 +181,17 @@
         <item>“Capri, tách ra” (hoặc dang hai ngón tay trên cô ấy) · “nhập lại”</item>
         <item>#Mọi thứ khác</item>
         <item>Mọi thứ khác đến AI của cô ấy và cô ấy trả lời thành tiếng: “Capri, kể chuyện cười đi”, “Capri, con mèo tiếng Nhật nói thế nào?”</item>
+            <item>#Những điều khác bạn có thể nhờ cô ấy</item>
+        <item>“Capri, khoanh để tìm kiếm” (khoanh một thứ trên màn hình và cô ấy cho biết đó là gì)</item>
+        <item>“Capri, nghe video này” (cô ấy nghe thứ đang phát và kể lại)</item>
+        <item>“Capri, thời tiết thế nào?” · “mai có mưa không?”</item>
+        <item>“Capri, đọc tin tức cho tôi”</item>
+        <item>“Capri, gọi cho mẹ” · “Capri, đặt báo thức lúc 7 giờ”</item>
+        <item>“Capri, tắt đèn” (với Home Assistant của bạn)</item>
+        <item>“Capri, đổi nhạc sang…” (cả bài đã tải xuống)</item>
+        <item>“Capri, chuyển sang rung” · “âm thanh bình thường”</item>
+        <item>“Capri, kiểm tra ứng dụng của tôi” · “Capri, hát đi” · “Capri, chập mạch”</item>
+        <item>Chạm 🎙 trong khung chat của cô ấy để nói chuyện trực tiếp, như một cuộc gọi.</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="other">%d thay đổi · chạm để xem</item>
@@ -1005,6 +1016,10 @@
     <string name="cv_uptodate">Giọng nói của bạn đã mới nhất (%1$s)</string>
     <string name="perf_ultra_hint">Chế độ siêu nhẹ (điện thoại rất yếu): Nhẹ + tắt hoạt ảnh. Capri đứng yên và nói chuyện qua hộp thoại.</string>
     <string name="perf_ultra">Siêu nhẹ</string>
+    <string name="chat_live">Nói chuyện trực tiếp</string>
+    <string name="chat_live_stop">Dừng nói chuyện trực tiếp</string>
+    <string name="out_route">Nơi giọng cô ấy phát ra</string>
+    <string name="out_route_how">Giọng cô ấy phát ra từ đâu: tự động (Android quyết định), loa điện thoại hoặc tai nghe.</string>
     <string name="gl_title">GPT Live (giọng nói thời gian thực)</string>
     <string name="gl_short">Nói chuyện thời gian thực với OpenAI bằng khóa của bạn.</string>
     <string name="gl_how">Nói chuyện với cô ấy bằng giọng nói theo thời gian thực (OpenAI Realtime API) và ngắt lời bất cứ lúc nào. Dùng khóa OpenAI của riêng bạn, được mã hóa trên điện thoại này, và chỉ bắt đầu khi bạn bấm nút. Tốn tín dụng OpenAI. Đôi tai thường của cô ấy nghỉ trong lúc này.</string>

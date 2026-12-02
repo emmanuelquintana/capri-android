@@ -13,6 +13,8 @@ export function appChat({ lang }) {
   // waits its turn and gets its own answer, instead of "give me a second" and nothing
   let line = Promise.resolve();
   let waiting = 0;
+  // (1.13.0) the live voice conversation (the Chat tab's call button) is on or off: her answers get short and spoken
+  on('live:call', (msg = {}) => { window.capriLiveCall = Boolean(msg.on); });
   on('app:chat', (msg = {}) => {
     if (waiting >= 3) {
       send('appchat:reply', { id: msg.id || '', text: WAIT[lang()] || WAIT.en, face: 'aside', ok: false });

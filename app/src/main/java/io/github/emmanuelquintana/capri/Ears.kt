@@ -381,6 +381,8 @@ class Ears(private val service: CapriService) {
     }
 
     private fun conversationChanged() = main.post {
+        // (1.13.0) her page is told: while the live conversation is on, her answers are short and spoken
+        service.overlay?.emit("live:call", """{"on":$conversation}""")
         conversationAt = android.os.SystemClock.elapsedRealtime()
         main.removeCallbacks(conversationIdle)
         if (conversation) main.postDelayed(conversationIdle, 20_000)

@@ -183,6 +183,17 @@
         <item>“Capri, split” (or spread two fingers on her) · “come back together”</item>
         <item>#Anything else</item>
         <item>Anything else goes to her AI and she answers out loud: “Capri, tell me a joke”, “Capri, how do you say cat in Japanese?”</item>
+            <item>#More things you can ask her</item>
+        <item>“Capri, circle to search” (circle something on your screen and she tells you what it is)</item>
+        <item>“Capri, listen to this video” (she hears what is playing and tells you)</item>
+        <item>“Capri, what’s the weather?” · “will it rain tomorrow?”</item>
+        <item>“Capri, tell me the news”</item>
+        <item>“Capri, call mom” · “Capri, set an alarm for 7”</item>
+        <item>“Capri, turn off the lights” (with your Home Assistant)</item>
+        <item>“Capri, change the music to…” (your downloaded songs too)</item>
+        <item>“Capri, put it on vibrate” · “normal sound”</item>
+        <item>“Capri, check my apps” · “Capri, sing” · “Capri, short circuit”</item>
+        <item>Tap 🎙 in her chat to talk with her live, like a call.</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="one">%d change · tap to see it</item>
@@ -1021,6 +1032,10 @@
     <string name="cv_uptodate">Your voice is already the latest (%1$s)</string>
     <string name="perf_ultra_hint">Ultra light mode (very modest phones): Light + Animations Off. She stays still and talks through dialogs.</string>
     <string name="perf_ultra">Ultra light</string>
+    <string name="chat_live">Talk live</string>
+    <string name="chat_live_stop">Stop live talk</string>
+    <string name="out_route">Where her voice plays</string>
+    <string name="out_route_how">Where her voice comes out: automatic (Android decides), the phone’s speaker or your headphones.</string>
     <string name="gl_title">GPT Live (real-time voice)</string>
     <string name="gl_short">Talk in real time with OpenAI, using your own key.</string>
     <string name="gl_how">Talk with her out loud in real time (OpenAI Realtime API) and cut in whenever you like. It uses your own OpenAI key, kept sealed on this phone, and only starts when you press the button. It uses OpenAI credit. Her normal ears rest while it runs.</string>

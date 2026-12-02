@@ -306,6 +306,7 @@ object CapriNeural {
                     .setBufferSizeInBytes(bufferBytes)
                     .build()
                 t.setVolume(store.configNumber("voiceClipVolume", 1.0).toFloat().coerceIn(0f, 1f))
+                AudioRoutes.preferOutput(t)
                 if (ticket != generation.get()) { t.release(); return@execute }
                 track = t
                 // how much voice each sentence should take (12 audio tokens a second), for her percentage
