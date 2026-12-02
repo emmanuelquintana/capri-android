@@ -4,89 +4,27 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 
 ## 1.13.0
 
-- **Chromebook:** a Capri se adapta às janelas e ao teclado do Chromebook.
-- **Kick e TikTok no modo live, sem chave:** cole o link do seu canal da Kick ou seu @usuário do TikTok e a Capri lê o chat da sua live, como com a Twitch. Se o TikTok não responder, ela volta a ler os comentários na sua tela.
-- **Menus reorganizados e busca:** no topo do app há uma busca que encontra qualquer coisa (ajustes, funções, comandos, trajes…) e leva você direto, com o cartão aberto. Os cartões de Funções e das telas longas de Ajustes agora começam recolhidos, com o nome e uma linha, para ver tudo de relance. Comandos saiu do menu de baixo (há um botão em destaque em Novidades), o player fica logo antes de Ajustes e Ajustes é sempre o último. A loja da comunidade vem primeiro em Personalizar e também em Novidades, e o tour das novidades agora mostra o scanner de segurança e a loja.
-- **Scanner de segurança (Funções):** verifica seus apps e qualquer arquivo que você escolher sem pedir permissões perigosas (os bancos continuam confiando na Capri). Lê os sinais de alerta de cada app (não veio de uma loja, serviço de acessibilidade, administrador do dispositivo, lê SMS…) e, se você colar sua própria chave grátis do VirusTotal, pergunta se scanners conhecidos marcam o app ou arquivo: só a impressão digital (SHA-256) é enviada, nunca o arquivo. Não apaga nem bloqueia nada; você decide nas Configurações do Android. Não é um antivírus completo.
-- Correção: escolher um arquivo para o chat e enviar uma skin usavam o mesmo código interno e podiam se confundir.
-- **Entende muito melhor o que você diz:** o que seus ouvidos passivos (modelo pequeno offline) captam é transcrito de novo pelo reconhecedor de voz do celular, bem mais preciso, com o idioma fixo e seus comandos como dica; o microfone aumenta sozinho vozes baixas. Se o seu celular não permitir, funciona como antes.
-- **Audição mais fina, com sua chave (opcional):** em Ajustes de voz você pode ligar para que o que você pede depois do nome dela seja escrito por um modelo Whisper na nuvem, com sua própria chave do Groq (grátis) ou da OpenAI. Só sai do celular o som desse pedido, nunca a escuta passiva, e funciona em qualquer Android. Se falhar, tudo segue como antes.
-- **Comandos mal ouvidos, perdoados:** se o reconhecedor escrever «maja el volumen» ou «alo whatsapp», a Capri aproxima do comando mais parecido (hora, data, música, volume, lanterna, clima, abrir apps) quando o texto como veio não é entendido, sem mexer no que é para a IA dela.
-- **Guarda-roupa renovado:** quatro roupas de Natal novas (Suéter de Natal, Rena, Papai Noel e Quebra-nozes) e filtros por categoria (Dia a dia, Anime, Fantasia, Gamer, Cyberpunk, Natal). As novidades têm uma etiqueta «Novo», e o cartão de Personalizar conta e mostra sozinho as roupas e acessórios, então tudo que entrar no guarda-roupa aparece ali.
-- **Acessórios de Natal para qualquer roupa:** chifres de rena com luzes, chapéu de quebra-nozes, coroa de neve, gorro com pompom, luzes de Natal, bengala doce e presente.
-- **Novos efeitos em movimento:** neve, luzes de Natal, estrelas, corações, pétalas, chuva de código e glitch. As auras agora aparecem inteiras na miniatura (saíam cortadas) e cada uma tem nome.
-- **Roupas que apareciam erradas:** a Caçadora de demônios (e outras) não ficam mais com a saia cortada em um retângulo nem com um pedaço solto ao lado; as miniaturas ficam nítidas.
-- **Enviar sua skin é um formulário na web:** o botão da loja e de «Crie sua própria Capri» abre a página para mandar seu desenho com seus créditos; a Emma só aprova.
-- **Sua conta guarda mais:** as skins da comunidade que você adicionou voltam sozinhas em um celular novo, junto com seu guarda-roupa e efeitos.
 - **✨ Novidades**
-- As novas configurações agora viajam com a sua conta: modo Natal, pronomes e personalidade, notícias do dia, app de música e player, voz na nuvem (serviço, modelo e voz, nunca suas chaves) e a Now Bar. O que depende de cada celular (apps escolhidos, Home Assistant, chaves, desempenho) fica nele.
-- A voz dela fala mais rápido: a conexão com Fish Audio e ElevenLabs abre enquanto a IA escreve, e a próxima frase é pedida enquanto a atual toca, sem pausas entre elas.
-- Escolha os apps que Capri pode anunciar e ative Não perturbe quando quiser silêncio.
-- Importe suas músicas baixadas para pedir faixas por título e artista; se não estiverem na biblioteca, Capri tenta o serviço escolhido.
-- Capri pode escolher um modelo local conforme a memória e o espaço disponíveis.
-- Conecte uma live do YouTube com sua chave para ler o chat; o Twitch é lido só colando o link, sem chave; o TikTok ainda usa a tela.
-- Experimente conversa contínua no Android; a interrupção depende do cancelamento de eco do dispositivo.
-- Desative as animações para manter Capri parada com diálogos e controles disponíveis.
-- **Loja de skins da comunidade:** no Guarda-roupa dela, um botão novo abre skins feitas pela comunidade. Cada uma mostra quem desenhou e se foi feita com IA ou à mão, e você pode dar seu coração. Ordene por mais votadas ou mais recentes. Só aparece uma prévia leve: a skin completa é baixada quando você a adiciona, e aí fica nas roupas dela para vestir quando quiser.
-- Verificação reforçada de atualizações e modelos de voz. Pareie os hooks do Termux novamente uma vez. As estatísticas são opcionais e o Ollama em outro dispositivo usa HTTPS.
-- **Música, escuta e ajustes.** Adicione arquivos locais ou conecte o Spotify Connect. Busque no TIDAL e no Deezer. A Capri espera melhor as pausas e você pode buscar ajustes.
-- **O Spotify conecta de verdade:** o endereço de retorno agora é `capri://spotify-callback` (o Spotify rejeitava o antigo como «não seguro») e volta sozinho para a Capri. O guia de conexão foi redesenhado e a barra de abas não o cobre mais.
-- **Reprodutor renovado:** a aba Música agora é só o reprodutor (com o rosto da Capri), carrega suas playlists e curtidas do Spotify, e os controles respondem na hora. Chaves, conexão e guia ficam em Ajustes › Reprodutor.
-- **Música no estilo Spotify, com a Capri:** suas playlists são cartões grandes com capa, ao abrir uma você vê as músicas e ao tocar numa abre o player grande com ela ao lado. «Troca a música para…» agora funciona por voz e chat, e o Spotify sempre toca neste aparelho, não em outro da sua conta.
-- **Twitch no modo live:** cole o link do seu canal da Twitch (sem chave) e a Capri lê o chat. YouTube Live também, com sua chave.
-- **Capri, sua assistente:** «apaga as luzes», «liga o ventilador da sala», «coloca o ar em 22 graus», «abre as persianas». Conecte seu Home Assistant em Ajustes › Casa inteligente (Alexa, Google Home, Hue, IKEA, Tuya e outros se conectam ao Home Assistant; não há outra via aberta). Seu token fica selado no seu celular.
-- **Ligações por voz:** «liga para a mãe», «faz uma ligação para a Ana», «liga para o 555…». Ela procura o nome nos seus contatos (se você permitir em Você › Seus contatos), perdoa erros do reconhecedor e abre o telefone com o número pronto; você só toca em ligar.
-- **Alarmes e temporizadores por voz:** «coloca um alarme às 7», «me acorda às 6 e meia», «temporizador de 5 minutos». Ficam no app de relógio do celular, nos 9 idiomas; escrevendo no chat também funciona.
-- **Notícias do dia por conta própria:** de vez em quando, em vez de um comentário qualquer, a Capri conta em voz alta uma manchete do dia (Google Notícias no seu idioma, sem conta). Desligue em Ajustes › Notícias do dia.
-- **Entende muito melhor seus comandos:** se o reconhecedor escrever «produce…» ou colocar uma palavra a mais na frente, a Capri ainda entende o verbo que você quis. Ela testa todas as versões ouvidas e fica com a que é um comando; os comandos são resolvidos no celular, sem a IA. Na primeira vez que ativar o modo Natal, ela diz «Feliz Natal, choom!».
-- **Mais formas de pedir cada coisa:** pausar, próxima, volume, notícias e tocar agora também são entendidos em alemão, italiano, japonês e vietnamita, e com «quero ouvir…». A Capri dá ao reconhecedor as palavras dos seus comandos para acertar mais (só palavras fixas, nada seu).
-- **O clima, dito em voz alta:** «como está o tempo?», «vai chover amanhã?» (Open-Meteo, sem conta); diga «minha cidade é…».
-- **Entende você melhor:** ignora «por favor», «você pode…?», «ei» e corrige nomes que o reconhecedor escreve errado (spoti fai, wasap, you tube…). Ruídos que não são voz não ativam mais nada.
-- **Twitch sem serviço externo:** a Capri se conecta ao chat do seu canal de forma anônima e somente leitura.
-- **Música:** a barra do que toca pode ficar compacta e ser arrastada (a posição fica salva). Nova opção: YouTube Music, que abre a música já tocando.
-- **A música agora é uma aba** do app, como Chat ou Jogos, no estilo da Capri: placas com o canto cortado, botões amarelos, o que toca num quadro ciano e a música atual em verde. Criar ou apagar uma playlist não abre mais uma caixa do sistema.
-- **Como ela te trata:** em Você › Como ela te trata, escolha seus pronomes (ela, ele, elu, só o nome, ou não supor) e a personalidade dela: carinhosa, sarcástica, tímida ou animada. Ela também conhece um pouco de Cyberpunk: Edgerunners, mas só fala disso se você falar.
-- **Claude (Anthropic)** agora é uma IA que você pode conectar com a sua chave.
-- **Toque duplo para fazer carinho** e **Pausa** no menu rápido: ela sai por 5, 15, 30 min ou 1 h e volta sozinha.
-- **Olhar minha tela** abaixo do campo de texto do chat, e a espera antes da captura vai até 10 s. O que ela diz sobre sua tela fica no chat para você responder.
-- **Seus apps:** escolha o app de música e o de vídeo em vez dos padrão. «Põe um alarme às 7» cria o aviso. Se você passa dias sem falar com ela, ela fica com um pouco de ciúmes ao voltar (desliga em Você › Como ela te trata).
-- Defina o intervalo para olhar a tela e a live; a IA grátis usa no mínimo 45 segundos.
-- Diga «escuta esse vídeo» e a Capri ouve o que está tocando no celular (YouTube, TikTok…) e conta o que dizem. Precisa de Android 10 ou mais novo, permissão do microfone, captura de tela e uma chave do Gemini; alguns apps bloqueiam a gravação do som.
-- Diga «Capri, canta» e ela canta uma musiquinha dela para te animar.
-- **ElevenLabs:** em Ajustes › Voz dela na nuvem você escolhe Fish Audio ou ElevenLabs; cole sua chave e o ID de uma voz da sua conta e ela fala com ela em tempo real. A chave fica no seu celular.
-- **Projetar em outra tela:** conecte uma TV ou monitor e o rosto dela ocupa a tela toda, mexe quando ela fala e mostra o que diz (Ajustes › Projetar em outra tela).
-- **Ler notificações em voz alta:** nos ajustes a Capri pode dizer de quem é cada aviso, ou ler também a mensagem. Desligado até você ativar, com seus filtros de apps e Não perturbe.
-- **Conversa contínua mais sólida:** usa a entrada de «chamada» do celular com cancelamento de eco e ruído, e termina sozinha após 3 minutos de silêncio.
-- «Põe em vibração» e «som normal»: a Capri muda o toque do celular por voz.
-- **Loja da comunidade:** agora com busca por nome ou autor.
-- **Modo Natal (opcional):** neve caindo, luzinhas e frases de Natal dela. Depois de atualizar, ela pergunta se você quer; muda em Ajustes › Ela.
-- **200 frases novas com a voz dela** (55 de Natal, que só tocam com o modo ligado), em espanhol e inglês. A Capri baixa sozinha ao abrir o app.
+- **Loja de skins da comunidade:** em Personalizar há skins feitas pela comunidade. Cada uma mostra quem a desenhou e se foi feita à mão ou com IA; dê seu coração, ordene por mais votadas ou mais recentes, busque pelo nome e adicione a que quiser (só ela é baixada). Desenhou uma? Envie pelo formulário da web, que abre a partir da loja.
+- **Modo Natal (opcional):** neve, luzinhas e frases natalinas com a voz dela. Ao atualizar, ela pergunta se você quer.
+- **Guarda-roupa renovado:** quatro novos trajes natalinos (suéter, rena, Papai Noel e quebra-nozes), acessórios de Natal para qualquer conjunto, efeitos animados (neve, luzes, estrelas, corações, pétalas, chuva de código e glitch), filtros por categoria e selo «Novo».
 - **3 minijogos novos:** Pegue os presentes, Fusão e Corrida de dados.
-- **4 roupas de Natal** no guarda-roupa dela: suéter com gorro, rena, Papai Noel e quebra-nozes.
-- **Curto-circuito:** diga «Capri, curto-circuito» e a tela treme enquanto ela pula por quatro dos seus apps (nunca bancos nem carteiras) e te deixa na tela inicial.
-- **Instalar e entender arquivos:** compartilhe (ou escolha com o 📎 do chat) um APK e a Capri diz que app é, se é novo ou antigo e se alguma permissão parece estranha; o instalador do Android abre para você confirmar, ela nunca instala sozinha. Com qualquer outro arquivo (um zip, um instalador…) ela diz o que parece e se é seguro.
-- **Escolha seu microfone:** em Ajustes › Voz › Ouvidos você escolhe se os ouvidos dela usam o microfone automático, o do telefone ou o dos fones (com fio, USB ou Bluetooth).
-- **Revisar meus apps:** diga «Capri, revisa meus apps» e ela conta quais pedem mais permissões delicadas (e quais não vêm de uma loja) para você dar uma segunda olhada. Não é antivírus e não apaga nada: você decide nos Ajustes do Android.
-- **Foto no chat:** um botão 📷 na aba Chat tira uma foto na hora e manda para a Capri: ela diz o que é, traduz o que está escrito ou ajuda com o que você mostra.
-- **Círculo para pesquisar (como o Google Lens):** diga «Capri, círculo para pesquisar» ou toque em ◯ sob o chat: sua tela congela, você circula algo com o dedo e a Capri diz o que é (ou traduz o que está escrito) ou manda para o Google Lens.
-- **Capri sentada no chat:** ela senta na barra onde você escreve, na aba Chat.
-- **Falar ao vivo com um toque:** o botão 🎙 do Chat deixa você falar com a Capri como numa ligação: ela escuta sem dizer o nome dela, responde em voz alta com frases curtas e você pode interrompê-la.
-- **A voz dela por onde você quiser:** em Ajustes › Voz você escolhe se a voz sai no automático, pelo alto-falante do celular ou pelos fones.
-- **Ultra leve sozinho:** em celulares muito modestos, o “Automático” escolhe o Ultra leve sozinho na primeira vez (mude em Ajustes › Desempenho).
-- **Comandos em dia:** a lista do que você pode pedir traz os novos (círculo para pesquisar, escuta este vídeo, clima, notícias, alarmes, casa, curto-circuito…).
-- **Tour da 1.13:** ao atualizar, ele mostra onde estão as novidades.
-- **Com que frequência ela olha sua tela, do seu jeito:** agora você escolhe 10 s, 20 s, 30 s, 45 s, 1, 2, 3, 5, 10, 15 ou 30 min ou 1 h (com a IA grátis, mínimo de 45 s).
-
-- **🎙️ GPT Live (voz em tempo real, com sua chave)**: em Ajustes > Voz > “GPT Live” coloque sua chave da OpenAI e fale com a Capri em voz alta, em tempo real, interrompendo quando quiser (ou diga “Capri, fale ao vivo”). Só começa quando você pede; a chave fica guardada cifrada no telefone. ElevenLabs e Fish Audio agora aparecem pelo nome em “Voz na nuvem”.
-- **🗣️ Sua voz em todos os seus telefones (opcional):** em Ajustes > Ouvidos você pode ativar “Lembrar minha voz nos meus outros telefones”: sua impressão de voz (só números, nunca gravações) viaja com sua conta e outro telefone reconhece você na hora. Vem desligado. E “Capri, me ajuda a jogar” agora pede dicas sobre o que ela vê na sua tela (ela aconselha, não toca em nada).
+- **Scanner de segurança (Funções):** verifica seus apps e os arquivos que escolher sem pedir permissões perigosas. Avisa sobre sinais de alerta e, com sua chave grátis do VirusTotal, consulta se scanners conhecidos os marcam (só a impressão digital é enviada, nunca o arquivo). Nunca apaga nem bloqueia nada e não é um antivírus completo.
+- **Busca e menus mais organizados:** no topo há uma busca que encontra qualquer ajuste, função, comando ou traje e leva você direto. As telas longas começam recolhidas e «Comandos» fica em Novidades.
+- **Ela te entende muito melhor:** corrige comandos mal ouvidos («maja el volumen»), entende mais formas de pedir cada coisa e lida melhor com ruído. Opcional: um modelo Whisper na nuvem (com sua própria chave do Groq ou da OpenAI) para o que você pede depois de dizer o nome dela.
+- **Falar ao vivo:** o botão 🎙 do Chat deixa você conversar com a Capri como numa chamada, e você pode interrompê-la. Escolha o microfone e por onde sai a voz dela (alto-falante ou fones).
+- **Voz mais rápida e 200 frases novas com a voz dela** (55 de Natal), em espanhol e inglês; elas são baixadas sozinhas ao abrir o app.
+- **Tudo por voz:** casa inteligente com Home Assistant («apague as luzes»), alarmes e temporizadores, ligações, notícias do dia e clima.
+- **Modo ao vivo sem chave:** cole o link do seu canal da Twitch ou Kick, ou seu @usuário do TikTok, e a Capri lê o chat da sua live. YouTube Live, com sua chave.
+- **Círculo para pesquisar e foto no chat:** circule algo na tela ou envie uma foto e a Capri diz o que é, traduz ou manda para o Google Lens.
+- **Sua conta guarda mais:** as skins da comunidade, o modo Natal e seus ajustes acompanham você em outro dispositivo.
+- **Música:** player renovado com suas listas do Spotify e áudio local; busque músicas no TIDAL e no Deezer.
+- **GPT Live (voz em tempo real, com sua chave da OpenAI):** você fala com a Capri em voz alta, em tempo real, e pode interrompê-la quando quiser. Só começa quando você pede.
+- **E mais:** suporte a Chromebook, como ela se dirige a você (pronomes e personalidade), pausa rápida, notificações lidas em voz alta, projetar em outra tela, voz do ElevenLabs e Ultra leve automático em celulares modestos.
 - **🛠️ Erros corrigidos**
-- Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.
+- O app fecha menos sozinho e agora dá para aceitar a permissão de captura de tela.
 - O ícone de um app desinstalado não fica mais flutuando na tela.
-- «Reportar uma falha» não diz mais «não é possível agora» quando o contador falha.
-- O app fecha menos sozinho: se o Android recusa a inicialização, ele tenta de outro jeito e deixa o motivo no registro.
-- Capri tenta usar o microfone do fone conectado e atualiza a escuta quando os dispositivos de entrada mudam.
-- A voz local descarta amostras inválidas e áudio muito saturado antes da reprodução.
-- O Fish verifica cada frase antes de reproduzir e descarta áudio corrompido ou muito saturado.
+- A voz descarta áudio danificado antes de reproduzi-lo.
 
 ## 1.12.4
 
