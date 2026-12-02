@@ -404,7 +404,7 @@ class Ears(private val service: CapriService) {
         }
         // (its model downloaded on Wi-Fi, once: until then, the old way)
         // (1.12.0) and on any network when the phone's own recognizer keeps failing here: her passive ears are the sure way
-        if (!passive.broken) WakeWord.Models.fetch(service, base, anyNetwork = failures >= 3) { if (it == null && wanted && !speaking && !listening) { passive.stop(); next(500) } }
+        if (!passive.broken) WakeWord.Models.fetch(service, base, anyNetwork = failures >= 3 || service.getSystemService(AudioManager::class.java)?.isMusicActive == true) { if (it == null && wanted && !speaking && !listening) { passive.stop(); next(500) } }
         if (!passive.idle()) return next(150) // (the recognizer only once her passive ears let go of the mic: else "error 5")
         if (!SpeechRecognizer.isRecognitionAvailable(service)) {
             status = "norecognizer"

@@ -129,17 +129,21 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
             // (1.13.0) in a conversation the "communication" source: the phone treats it as a call, with its own echo
             // and noise cleaning tuned for hearing you while her voice plays
-            mic = AudioRecord(if (Ears.conversation) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
+            // (1.14.0, Emma: "sigue funcionando mal el Oye Capri si estoy reproduciendo música") the same while music plays:
+            // the song coming out of the phone's speaker is what the echo canceller removes before her name is listened for
+            val music = context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true
+            val cleaning = Ears.conversation || music
+            mic = AudioRecord(if (cleaning) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
                 AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE / 5 * 2) * 2)
             check(mic.state == AudioRecord.STATE_INITIALIZED) { "mic" }
             AudioRoutes.preferHeadset(context, mic)
             // Optional system echo cancellation for a user-started conversation. A device may
             // advertise an effect but provide poor cancellation, so it is never treated as proof.
-            if (Ears.conversation && android.media.audiofx.AcousticEchoCanceler.isAvailable()) {
+            if (cleaning && android.media.audiofx.AcousticEchoCanceler.isAvailable()) {
                 echo = runCatching { android.media.audiofx.AcousticEchoCanceler.create(mic.audioSessionId) }.getOrNull()
                 echoCancellation = runCatching { echo?.enabled = true; echo?.enabled == true }.getOrDefault(false)
             }
-            if (Ears.conversation && android.media.audiofx.NoiseSuppressor.isAvailable()) {
+            if (cleaning && android.media.audiofx.NoiseSuppressor.isAvailable()) {
                 noise = runCatching { android.media.audiofx.NoiseSuppressor.create(mic.audioSessionId)?.also { it.enabled = true } }.getOrNull()
             }
             mic.startRecording()

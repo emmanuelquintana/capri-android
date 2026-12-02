@@ -201,7 +201,11 @@ class Actions(private val context: Context, private val store: Store) {
     // ---------- apps (launch.js) ----------
 
     /** The phone's apps, as launch.js lists the Start menu's: [{ name, kind: 'app', id }]. */
+    // (1.14.0, "tarda mucho en ejecutar las acciones") the apps list takes a few hundred ms to build: kept for a minute
+    private var launchCache: Pair<Long, JSONArray>? = null
+
     fun launchables(): JSONArray {
+        launchCache?.let { if (android.os.SystemClock.elapsedRealtime() - it.first < 60_000) return it.second }
         val pm = context.packageManager
         val main = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         val out = JSONArray()
@@ -211,6 +215,7 @@ class Actions(private val context: Context, private val store: Store) {
             if (pkg == context.packageName || !seen.add(pkg)) continue
             out.put(JSONObject().put("name", ri.loadLabel(pm).toString()).put("kind", "app").put("id", pkg))
         }
+        launchCache = android.os.SystemClock.elapsedRealtime() to out
         return out
     }
 
