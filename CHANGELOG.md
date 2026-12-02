@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.13.2
+
+- **🛠 Errores corregidos**
+- **Vestuario:** el vestido gótico ya se ve completo del lado derecho; antes le faltaba parte de la falda.
+- **Skins de 1 mano:** al ponerte una skin como Ichigo, la manga del segundo brazo ya es igual de ancha que la del primero.
+
 ## 1.13.1
 
 - **🛠 Errores corregidos**

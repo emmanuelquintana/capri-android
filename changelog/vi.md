@@ -2,6 +2,12 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.2
+
+- **🛠 Đã sửa lỗi**
+- **Tủ đồ:** váy gothic giờ hiển thị đầy đủ ở bên phải; trước đây thiếu một phần chân váy.
+- **Skin một tay:** khi mặc skin như Ichigo, tay áo của cánh tay thứ hai giờ rộng bằng tay áo cánh tay đầu.
+
 ## 1.13.1
 
 - **🛠 Đã sửa lỗi**

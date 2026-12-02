@@ -2,6 +2,12 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.13.2
+
+- **🛠 Erros corrigidos**
+- **Guarda-roupa:** o vestido gótico agora aparece inteiro do lado direito; faltava uma parte da saia.
+- **Skins de 1 mão:** ao usar uma skin como a Ichigo, a manga do segundo braço agora é tão larga quanto a do primeiro.
+
 ## 1.13.1
 
 - **🛠 Erros corrigidos**

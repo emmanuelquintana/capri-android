@@ -2,6 +2,12 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.2
+
+- **🛠 Bugs corrigés**
+- **Garde-robe :** la robe gothique s'affiche maintenant en entier côté droit ; une partie de la jupe manquait.
+- **Skins à 1 main :** quand tu portes un skin comme Ichigo, la manche du second bras est maintenant aussi large que celle du premier.
+
 ## 1.13.1
 
 - **🛠 Bugs corrigés**
