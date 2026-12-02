@@ -194,6 +194,8 @@
         <item>“Capri, put it on vibrate” · “normal sound”</item>
         <item>“Capri, check my apps” · “Capri, sing” · “Capri, short circuit”</item>
         <item>Tap 🎙 in her chat to talk with her live, like a call.</item>
+            <item>“Capri, help me play” (she advises you on what she sees on your screen; she touches nothing for you)</item>
+        <item>In Settings › Ears you can turn on “Remember my voice on my other phones” (off by default).</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="one">%d change · tap to see it</item>

@@ -192,6 +192,8 @@
         <item>“Capri, chuyển sang rung” · “âm thanh bình thường”</item>
         <item>“Capri, kiểm tra ứng dụng của tôi” · “Capri, hát đi” · “Capri, chập mạch”</item>
         <item>Chạm 🎙 trong khung chat của cô ấy để nói chuyện trực tiếp, như một cuộc gọi.</item>
+            <item>“Capri, giúp tôi chơi” (cô ấy khuyên dựa trên những gì thấy trên màn hình; không chạm gì thay bạn)</item>
+        <item>Trong Cài đặt › Đôi tai bạn có thể bật “Nhớ giọng tôi trên các điện thoại khác” (mặc định tắt).</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="other">%d thay đổi · chạm để xem</item>

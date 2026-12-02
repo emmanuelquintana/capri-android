@@ -192,6 +192,8 @@
         <item>„Capri, stell auf Vibration“ · „normaler Ton“</item>
         <item>„Capri, prüfe meine Apps“ · „Capri, sing“ · „Capri, Kurzschluss“</item>
         <item>Tippe in ihrem Chat auf 🎙, um live mit ihr zu sprechen, wie bei einem Anruf.</item>
+            <item>„Capri, hilf mir beim Spielen“ (sie berät dich zu dem, was sie auf dem Bildschirm sieht; sie berührt nichts für dich)</item>
+        <item>Unter Einstellungen › Ohren kannst du „Meine Stimme auf meinen anderen Handys merken“ einschalten (standardmäßig aus).</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="one">%d Änderung · tippen zum Ansehen</item>

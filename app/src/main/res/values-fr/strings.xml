@@ -192,6 +192,8 @@
         <item>« Capri, mets en vibreur » · « son normal »</item>
         <item>« Capri, vérifie mes apps » · « Capri, chante » · « Capri, court-circuit »</item>
         <item>Touche 🎙 dans son chat pour lui parler en direct, comme un appel.</item>
+            <item>« Capri, aide-moi à jouer » (elle te conseille sur ce qu’elle voit à l’écran ; elle ne touche à rien)</item>
+        <item>Dans Réglages › Oreilles tu peux activer « Retenir ma voix sur mes autres téléphones » (désactivé par défaut).</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="one">%d changement · touche pour le voir</item>

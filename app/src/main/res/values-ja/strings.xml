@@ -192,6 +192,8 @@
         <item>「Capri、バイブにして」・「通常の音に戻して」</item>
         <item>「Capri、アプリをチェックして」・「Capri、歌って」・「Capri、ショート」</item>
         <item>チャットの 🎙 をタップすると、通話のようにリアルタイムで話せます。</item>
+            <item>「Capri、ゲームを手伝って」（画面に見えるものからアドバイスします。操作は代わりにしません）</item>
+        <item>設定 › 耳で「他のスマホでも私の声を覚える」をオンにできます（初期はオフ）。</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="other">%d件の変更 · タップで表示</item>

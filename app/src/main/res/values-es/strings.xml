@@ -192,6 +192,8 @@
         <item>«Capri, ponte en vibración» · «sonido normal»</item>
         <item>«Capri, revisa mis apps» · «Capri, canta» · «Capri, cortocircuito»</item>
         <item>Toca 🎙 en su chat para hablar en vivo con ella, como en una llamada.</item>
+            <item>«Capri, ayúdame a jugar» (te aconseja sobre lo que ve en tu pantalla; no toca nada por ti)</item>
+        <item>En Ajustes › Oídos puedes activar «Recordar mi voz en mis otros teléfonos» (viene apagado).</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="one">%d cambio · toca para verlo</item>

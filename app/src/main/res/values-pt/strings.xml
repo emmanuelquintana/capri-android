@@ -192,6 +192,8 @@
         <item>“Capri, coloca no vibrar” · “som normal”</item>
         <item>“Capri, verifica meus apps” · “Capri, canta” · “Capri, curto-circuito”</item>
         <item>Toque em 🎙 no chat dela para conversar ao vivo, como numa ligação.</item>
+            <item>“Capri, me ajuda a jogar” (ela aconselha sobre o que vê na tela; não toca em nada por você)</item>
+        <item>Em Ajustes › Ouvidos você pode ativar “Lembrar minha voz nos meus outros celulares” (vem desligado).</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="one">%d mudança · toque para ver</item>
