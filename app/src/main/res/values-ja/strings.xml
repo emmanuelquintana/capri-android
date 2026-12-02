@@ -773,7 +773,7 @@
     <string name="voice_phone_saved">OK：この声を使います。</string>
     <string name="voice_phone_none">この言語の声がスマホにありません。</string>
     <!-- 1.12.0: Fish Audio -->
-    <string name="fish_title">クラウドの声（Fish Audio）</string>
+    <string name="fish_title">クラウドの声（Fish Audio / ElevenLabs）</string>
     <string name="fish_how">自分のFish Audioキーを使うと、毎回の返事を彼女の声でリアルタイムに話します。AIが書いている間に、0.5秒ほどで話し始めます。インターネットが必要です。つながらないときやキーの残高がないときは、スマホの声を使います。キーはこのスマホだけに暗号化して保存されます。Fish Audioの料金は100万文字で約15ドル（返事1回で1セント未満）。</string>
     <string name="fish_state_none">キーなし：使うには自分のキーを入れてください。</string>
     <string name="fish_state_off">オフ：スマホの声を使います。</string>
@@ -798,8 +798,8 @@
     <!-- (1.12.0) Ajustes de voz in screens -->
     <string name="vs_get">声をダウンロード</string>
     <string name="vs_get_how">録音フレーズと端末上の声。一度だけダウンロード。</string>
-    <string name="vs_cloud">クラウドの声（APIキー）</string>
-    <string name="vs_cloud_how">あなたのFish Audioキー：返事ごとにリアルタイムで話す声。</string>
+    <string name="vs_cloud">クラウドの声：ElevenLabs または Fish Audio（APIキー）</string>
+    <string name="vs_cloud_how">ElevenLabs または Fish Audio のキーで、返事ごとに自然な声に。</string>
     <string name="vs_sound">声の感じ</string>
     <string name="vs_sound_how">高さ、速さ、なまり、端末の声。</string>
     <string name="vs_ears">彼女の耳</string>
@@ -1020,4 +1020,17 @@
     <string name="chat_live_stop">ライブ会話を止める</string>
     <string name="out_route">声の出力先</string>
     <string name="out_route_how">声の出る場所：自動（Androidが決定）、スマホのスピーカー、またはイヤホン。</string>
+    <string name="gl_title">GPT Live（リアルタイム音声）</string>
+    <string name="gl_short">自分のキーでOpenAIとリアルタイムに話す。</string>
+    <string name="gl_how">OpenAIのRealtime APIで、声でリアルタイムに会話できます。いつでも割り込めます。あなた自身のOpenAIキー（この端末に暗号化して保存）を使い、ボタンを押したときだけ始まります。OpenAIのクレジットを消費します。実行中は通常の耳は休みます。</string>
+    <string name="gl_key">OpenAIキーを追加</string>
+    <string name="gl_key_ok">キーを保存しました。</string>
+    <string name="gl_key_bad">OpenAIのキーではないようです（sk-で始まります）。</string>
+    <string name="gl_start">ライブで話す</string>
+    <string name="gl_stop">ライブ会話を終了</string>
+    <string name="gl_voice">声</string>
+    <string name="gl_state_on">オン：ライブ会話中。</string>
+    <string name="gl_state_ready">準備OK。ボタンを押して話してください。</string>
+    <string name="gl_state_none">キーがまだありません。</string>
+    <string name="gl_no_service">Capriがまだ起動していません。先に開いてください。</string>
 </resources>

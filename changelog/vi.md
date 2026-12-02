@@ -69,6 +69,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Lệnh luôn cập nhật:** danh sách những gì bạn có thể nhờ cô ấy giờ có các lệnh mới (khoanh để tìm, nghe video này, thời tiết, tin tức, báo thức, nhà, chập mạch…).
 - **Hướng dẫn bản 1.13:** sau khi cập nhật, nó chỉ cho bạn nơi có điều mới.
 
+- **🎙️ GPT Live (giọng nói thời gian thực, dùng khóa của bạn)**: ở Cài đặt > Giọng > “GPT Live” thêm khóa OpenAI và nói chuyện với Capri bằng giọng nói theo thời gian thực, ngắt lời bất cứ lúc nào (hoặc nói “Capri, nói chuyện trực tiếp”). Chỉ bắt đầu khi bạn yêu cầu; khóa được lưu mã hóa trên điện thoại. ElevenLabs và Fish Audio giờ hiện rõ tên trong “Giọng trên đám mây”.
 - **🛠️ Đã sửa lỗi**
 - Lại chạm được «Chấp nhận» ở quyền chụp màn hình: Capri tránh sang bên khi nó hiện ra.
 - Biểu tượng của ứng dụng đã gỡ không còn lơ lửng trên màn hình.

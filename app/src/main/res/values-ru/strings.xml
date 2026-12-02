@@ -795,7 +795,7 @@
     <string name="voice_phone_saved">Готово: она будет говорить этим голосом.</string>
     <string name="voice_phone_none">На телефоне нет голосов для этого языка.</string>
     <!-- 1.12.0: Fish Audio -->
-    <string name="fish_title">Её голос в облаке (Fish Audio)</string>
+    <string name="fish_title">Её голос в облаке (Fish Audio / ElevenLabs)</string>
     <string name="fish_how">С твоим ключом Fish Audio она говорит своим голосом в реальном времени в каждом ответе: звук начинается через полсекунды, пока её ИИ ещё пишет. Нужен интернет; без него или если на ключе закончились деньги, она говорит голосом телефона. Ключ хранится только на этом телефоне, в зашифрованном виде. Fish Audio берёт около 15 долларов за миллион букв (ответ стоит меньше цента).</string>
     <string name="fish_state_none">Нет ключа: добавь свой.</string>
     <string name="fish_state_off">Выключено: она говорит голосом телефона.</string>
@@ -820,8 +820,8 @@
     <!-- (1.12.0) Ajustes de voz in screens -->
     <string name="vs_get">Скачать её голос</string>
     <string name="vs_get_how">Её записанные фразы и голос на телефоне, скачиваются один раз.</string>
-    <string name="vs_cloud">Голос в облаке (ключ API)</string>
-    <string name="vs_cloud_how">Твой ключ Fish Audio: её голос в реальном времени в каждом ответе.</string>
+    <string name="vs_cloud">Голос в облаке: ElevenLabs или Fish Audio (ключ API)</string>
+    <string name="vs_cloud_how">Твой ключ ElevenLabs или Fish Audio: естественный голос в каждом ответе.</string>
     <string name="vs_sound">Как она звучит</string>
     <string name="vs_sound_how">Тон, скорость, акцент и голос телефона.</string>
     <string name="vs_ears">Её уши</string>
@@ -1042,4 +1042,17 @@
     <string name="chat_live_stop">Закончить разговор</string>
     <string name="out_route">Где звучит её голос</string>
     <string name="out_route_how">Откуда звучит её голос: автоматически (решает Android), динамик телефона или наушники.</string>
+    <string name="gl_title">GPT Live (голос в реальном времени)</string>
+    <string name="gl_short">Говори в реальном времени с OpenAI по своему ключу.</string>
+    <string name="gl_how">Говори с ней вслух в реальном времени (Realtime API OpenAI) и перебивай, когда хочешь. Нужен твой ключ OpenAI, он хранится зашифрованным на этом телефоне, а разговор начинается только по кнопке. Расходует кредит OpenAI. Обычные «уши» на это время отдыхают.</string>
+    <string name="gl_key">Добавить мой ключ OpenAI</string>
+    <string name="gl_key_ok">Ключ сохранён.</string>
+    <string name="gl_key_bad">Это не похоже на ключ OpenAI (он начинается с sk-).</string>
+    <string name="gl_start">Начать живой разговор</string>
+    <string name="gl_stop">Закончить живой разговор</string>
+    <string name="gl_voice">Голос</string>
+    <string name="gl_state_on">Включено: идёт живой разговор.</string>
+    <string name="gl_state_ready">Готово. Нажми кнопку, чтобы говорить.</string>
+    <string name="gl_state_none">Ключа пока нет.</string>
+    <string name="gl_no_service">Capri ещё не запущена. Сначала открой её.</string>
 </resources>

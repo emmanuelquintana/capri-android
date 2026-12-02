@@ -69,6 +69,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Befehle auf dem neuesten Stand:** Die Liste, was du sie fragen kannst, enthält jetzt die neuen (Kreis zum Suchen, hör dir dieses Video an, Wetter, Nachrichten, Wecker, Zuhause, Kurzschluss…).
 - **Rundgang zur 1.13:** Nach dem Update zeigt er dir, wo das Neue ist.
 
+- **🎙️ GPT Live (Stimme in Echtzeit, mit deinem Schlüssel)**: Unter Einstellungen > Stimme > „GPT Live“ trägst du deinen OpenAI-Schlüssel ein und sprichst in Echtzeit laut mit Capri, du kannst jederzeit unterbrechen (oder sag „Capri, sprich live“). Es startet nur auf deinen Wunsch; der Schlüssel wird verschlüsselt auf dem Handy gespeichert. ElevenLabs und Fish Audio stehen jetzt mit Namen unter „Stimme in der Cloud“.
 - **🛠️ Behobene Fehler**
 - „Zulassen“ bei der Bildschirmaufnahme-Berechtigung lässt sich wieder antippen: Capri weicht aus, solange sie erscheint.
 - Das Symbol einer deinstallierten App bleibt nicht mehr auf dem Bildschirm hängen.

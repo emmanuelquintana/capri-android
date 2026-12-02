@@ -788,7 +788,7 @@
     <string name="voice_phone_saved">C\'est fait : elle utilisera cette voix.</string>
     <string name="voice_phone_none">Ton téléphone n\'a pas de voix pour cette langue.</string>
     <!-- 1.12.0: Fish Audio -->
-    <string name="fish_title">Sa voix dans le cloud (Fish Audio)</string>
+    <string name="fish_title">Sa voix dans le cloud (Fish Audio / ElevenLabs)</string>
     <string name="fish_how">Avec ta propre clé Fish Audio, elle parle avec sa voix en temps réel à chaque réponse : le son démarre en une demi-seconde, pendant que son IA écrit encore. Il faut internet ; sans lui, ou si ta clé n\'a plus de crédit, elle utilise la voix du téléphone. Ta clé reste uniquement sur ce téléphone, chiffrée. Fish Audio facture environ 15 dollars par million de lettres (une réponse coûte moins d\'un centime).</string>
     <string name="fish_state_none">Pas de clé : ajoute la tienne pour l\'utiliser.</string>
     <string name="fish_state_off">Désactivée : elle utilise la voix du téléphone.</string>
@@ -813,8 +813,8 @@
     <!-- (1.12.0) Ajustes de voz in screens -->
     <string name="vs_get">Télécharger sa voix</string>
     <string name="vs_get_how">Ses phrases enregistrées et sa voix sur le téléphone, téléchargées une fois.</string>
-    <string name="vs_cloud">Voix dans le cloud (clé API)</string>
-    <string name="vs_cloud_how">Ta clé Fish Audio : sa voix en temps réel à chaque réponse.</string>
+    <string name="vs_cloud">Voix dans le cloud : ElevenLabs ou Fish Audio (clé API)</string>
+    <string name="vs_cloud_how">Ta clé ElevenLabs ou Fish Audio : une voix naturelle à chaque réponse.</string>
     <string name="vs_sound">Comment elle sonne</string>
     <string name="vs_sound_how">Hauteur, vitesse, accent et la voix du téléphone.</string>
     <string name="vs_ears">Ses oreilles</string>
@@ -1035,4 +1035,17 @@
     <string name="chat_live_stop">Arrêter le direct</string>
     <string name="out_route">Sortie de sa voix</string>
     <string name="out_route_how">Par où sort sa voix : automatique (Android décide), le haut-parleur du téléphone ou tes écouteurs.</string>
+    <string name="gl_title">GPT Live (voix en temps réel)</string>
+    <string name="gl_short">Parle en temps réel avec OpenAI, avec ta propre clé.</string>
+    <string name="gl_how">Parle-lui à voix haute en temps réel (API Realtime d\'OpenAI) et coupe-la quand tu veux. Utilise ta propre clé OpenAI, chiffrée sur ce téléphone, et ne démarre que quand tu appuies sur le bouton. Consomme du crédit OpenAI. Ses oreilles normales se reposent pendant ce temps.</string>
+    <string name="gl_key">Ajouter ma clé OpenAI</string>
+    <string name="gl_key_ok">Clé enregistrée.</string>
+    <string name="gl_key_bad">Ce n\'est pas une clé OpenAI (elle commence par sk-).</string>
+    <string name="gl_start">Parler en direct</string>
+    <string name="gl_stop">Arrêter le direct</string>
+    <string name="gl_voice">Voix</string>
+    <string name="gl_state_on">Actif : conversation en direct.</string>
+    <string name="gl_state_ready">Prête. Appuie sur le bouton pour parler.</string>
+    <string name="gl_state_none">Pas encore de clé.</string>
+    <string name="gl_no_service">Capri n\'est pas encore lancée. Ouvre-la d\'abord.</string>
 </resources>

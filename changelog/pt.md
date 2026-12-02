@@ -69,6 +69,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Comandos em dia:** a lista do que você pode pedir traz os novos (círculo para pesquisar, escuta este vídeo, clima, notícias, alarmes, casa, curto-circuito…).
 - **Tour da 1.13:** ao atualizar, ele mostra onde estão as novidades.
 
+- **🎙️ GPT Live (voz em tempo real, com sua chave)**: em Ajustes > Voz > “GPT Live” coloque sua chave da OpenAI e fale com a Capri em voz alta, em tempo real, interrompendo quando quiser (ou diga “Capri, fale ao vivo”). Só começa quando você pede; a chave fica guardada cifrada no telefone. ElevenLabs e Fish Audio agora aparecem pelo nome em “Voz na nuvem”.
 - **🛠️ Erros corrigidos**
 - Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.
 - O ícone de um app desinstalado não fica mais flutuando na tela.

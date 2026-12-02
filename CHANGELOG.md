@@ -70,6 +70,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Comandos al día:** la lista de lo que le puedes pedir trae las órdenes nuevas (círculo para buscar, escucha este video, clima, noticias, alarmas, casa, cortocircuito…).
 - **Recorrido de las novedades de la 1.13:** al actualizar te enseña dónde está lo nuevo.
 
+- **🎙️ GPT Live (voz en tiempo real, con tu clave)**: en Ajustes > Voz > «GPT Live» pones tu clave de OpenAI y hablas con Capri en voz alta, en tiempo real, interrumpiéndola cuando quieras (también con «Capri, habla en vivo»). Solo empieza cuando tú lo pides; la clave se guarda cifrada en tu teléfono. Además, ElevenLabs y Fish Audio ahora se ven con su nombre en «Voz en la nube».
 - **🛠️ Errores corregidos**
 - Ya se puede tocar «Aceptar» en el permiso de captura de pantalla: Capri se aparta mientras sale.
 - El icono de una app desinstalada ya no se queda flotando en la pantalla.

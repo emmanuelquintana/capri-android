@@ -1457,6 +1457,9 @@ class MainActivity : Activity() {
         val cloudPage = kid(R.string.vs_cloud, R.string.vs_cloud_how) {
             addView(fishCard(), ui.block(14))
         }
+        val livePage = kid(R.string.gl_title, R.string.gl_how) {
+            addView(liveCard(), ui.block(14))
+        }
         val soundPage = kid(R.string.vs_sound, R.string.vs_sound_how) {
             val inner = this
         inner.addView(ui.card(Hud.MANE).apply {
@@ -1816,6 +1819,7 @@ class MainActivity : Activity() {
         }, ui.block(16))
             addView(entry("spark", Hud.YELLOW, R.string.vs_get, R.string.vs_get_how) { openSub(getPage) }, ui.block(10))
             addView(entry("globe", Hud.CYAN, R.string.vs_cloud, R.string.vs_cloud_how) { openSub(cloudPage) }, ui.block(10))
+            addView(entry("mic", Hud.YELLOW, R.string.gl_title, R.string.gl_short) { openSub(livePage) }, ui.block(10))
             addView(entry("mic", Hud.MANE, R.string.vs_sound, R.string.vs_sound_how) { openSub(soundPage) }, ui.block(10))
             addView(entry("person", Hud.GREEN, R.string.vs_ears, R.string.vs_ears_how) { openSub(earsPage) }, ui.block(10))
             // the switch before the advanced screen: her answers in the cloud (Fish, your key) or here on the phone
@@ -1896,6 +1900,57 @@ class MainActivity : Activity() {
             buttons.addView(ui.button(getString(R.string.fish_forget), Ui.Kind.LINE) { FishVoice.forget(this@MainActivity); draw() }, ui.block(8))
         }
         redraw = { draw() }
+        draw()
+    }
+
+    // (1.13.0) GPT Live: talk in real time with OpenAI's Realtime API and your own key (GptLive.kt)
+    private fun liveCard(): LinearLayout = ui.card(Hud.MANE).apply {
+        addView(ui.label(getString(R.string.gl_title)))
+        addView(ui.text(getString(R.string.gl_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val state = ui.text("", 12f, Hud.PAPER_2, ui.mono)
+        addView(state, ui.block(8))
+        val buttons = ui.col()
+        addView(buttons, ui.block(4))
+        fun draw() {
+            state.text = getString(when {
+                GptLive.running -> R.string.gl_state_on
+                GptLive.hasKey(this@MainActivity) -> R.string.gl_state_ready
+                else -> R.string.gl_state_none
+            })
+            buttons.removeAllViews()
+            if (!GptLive.hasKey(this@MainActivity)) {
+                buttons.addView(ui.button(getString(R.string.gl_key), Ui.Kind.GREEN) {
+                    val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+                    val key = ui.field("sk-…", secret = true)
+                    box.addView(ui.withPaste(key), ui.block(4))
+                    android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.gl_key).setView(box)
+                        .setPositiveButton(android.R.string.ok) { _, _ ->
+                            val why = GptLive.setKey(this@MainActivity, key.text.toString())
+                            Toast.makeText(this@MainActivity, if (why == null) R.string.gl_key_ok else R.string.gl_key_bad, Toast.LENGTH_LONG).show()
+                            draw()
+                        }.setNegativeButton(android.R.string.cancel, null).show()
+                }, ui.block(4))
+                buttons.addView(ui.button(getString(R.string.fish_get_key) + " ↗", Ui.Kind.LINE) {
+                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://platform.openai.com/api-keys"))) }
+                }, ui.block(8))
+                return
+            }
+            buttons.addView(ui.button(getString(if (GptLive.running) R.string.gl_stop else R.string.gl_start), Ui.Kind.GREEN) {
+                val svc = CapriService.current
+                if (svc == null) { Toast.makeText(this@MainActivity, R.string.gl_no_service, Toast.LENGTH_LONG).show(); return@button }
+                if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 4716)
+                    return@button
+                }
+                GptLive.toggle(svc)
+                window.decorView.postDelayed({ draw() }, 700)
+            }, ui.block(4))
+            buttons.addView(ui.text(getString(R.string.gl_voice), 14f, Hud.PAPER, ui.head), ui.block(10))
+            for (row in GptLive.VOICES.chunked(3))
+                buttons.addView(choiceText(row.map { it.replaceFirstChar { c -> c.uppercase() } to it },
+                    { GptLive.voice(this@MainActivity) }, { a, b -> a == b }) { GptLive.setVoice(this@MainActivity, it) }, ui.block(4))
+            buttons.addView(ui.button(getString(R.string.fish_forget), Ui.Kind.LINE) { GptLive.forget(this@MainActivity); draw() }, ui.block(8))
+        }
         draw()
     }
 
