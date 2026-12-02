@@ -836,7 +836,7 @@ body.is-dressing .fx { z-index: 41; }
 }
 @media (prefers-reduced-motion: reduce) { .capri-doomed.is-hit { animation: none; opacity: 0; } }
 
-/* (1.10.0) her twin (twin.js): a plain drawing of her beside her */
+/* (1.10.0) her twin (twin.js): her copy beside her, with her aura and effect */
 .capri-twin {
   position: fixed;
   left: 0;
@@ -846,7 +846,6 @@ body.is-dressing .fx { z-index: 41; }
   touch-action: none;
   will-change: transform;
 }
-.capri-twin.is-in { animation: twin-in 420ms steps(6, end); }
 .capri-twin.is-out { animation: twin-out 240ms steps(4, end) forwards; }
 @keyframes twin-in {
   0% { opacity: 0; filter: drop-shadow(-6px 0 0 #00f05a) drop-shadow(6px 0 0 #ff2052); }
@@ -868,8 +867,21 @@ body.is-dressing .fx { z-index: 41; }
   font: 600 13px/1.3 var(--font-body, sans-serif);
   pointer-events: none;
 }
+.twin-bolt { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 40; pointer-events: none; }
+/* (1.13.0) the screen shakes when her twin leaves her or comes back */
+body.is-quake { animation: capri-quake 420ms linear; }
+@keyframes capri-quake {
+  0%, 100% { translate: 0 0; }
+  10% { translate: -9px 4px; }
+  22% { translate: 8px -5px; }
+  36% { translate: -6px -3px; }
+  50% { translate: 5px 4px; }
+  66% { translate: -3px 2px; }
+  82% { translate: 2px -1px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .capri-twin.is-in, .capri-twin.is-out { animation: none; }
+  .capri-twin.is-out { animation: none; }
+  body.is-quake { animation: none; }
 }
 
 /* (1.11.8) under her chat answer: how much of its voice is made, then that she's speaking (chatvoice.js) */
@@ -904,4 +916,66 @@ body.is-dressing .fx { z-index: 41; }
   width: 3%;
   background: var(--vc, #929188);
   transition: width 0.3s ease-out;
+}
+
+/* (1.13.0) a community skin: who drew it and how */
+.wardrobe__credit {
+  color: var(--paper-3);
+  font: 400 9.5px/1.2 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* (1.13.0) wardrobe: category chips, «new» marks, the effects around her (wardrobe-fx.js) */
+.wardrobe__chips {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.wardrobe__chips::-webkit-scrollbar { display: none; }
+.wardrobe__chip {
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  color: var(--paper-2, var(--paper));
+  font: 600 11.5px/1 var(--font-display);
+  letter-spacing: 0.04em;
+}
+.wardrobe__chip.is-on { background: var(--frame); border-color: var(--frame); color: var(--ink); }
+.wardrobe__new {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  padding: 2px 5px;
+  background: var(--green, #08f467);
+  color: var(--ink);
+  font: 700 8.5px/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.capri__fx { position: absolute; pointer-events: none; z-index: 3; }
+.is-glitch { animation: capri-glitch 1.7s steps(1, end) infinite; }
+@keyframes capri-glitch {
+  0%, 100% { translate: 0 0; }
+  22% { translate: -3px 0; }
+  24% { translate: 4px 1px; }
+  26% { translate: 0 0; }
+  61% { translate: 3px -1px; }
+  63% { translate: -5px 0; }
+  65% { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .is-glitch { animation: none; } }
+.store__submit {
+  display: block;
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--yellow);
+  background: transparent;
+  color: var(--yellow);
+  font: 700 12px/1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }

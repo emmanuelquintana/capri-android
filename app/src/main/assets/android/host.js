@@ -1,3 +1,5 @@
+import { musicLink } from './music-link.js';
+import { chooseMusic } from '../capri/src/renderer/js/music-choice.js';
 // window.host for Android: what preload.js + main.js give her renderer on the desktop, here.
 //
 // The renderer (src/renderer, copied unchanged) only ever talks to `window.host`. On the desktop
@@ -25,7 +27,7 @@ import './setup.js'; // her setup without a terminal (before app.js builds it)
 import { Notes } from './notes.js';
 import './wink.js'; // what she says, also in her notification
 import { followTurns } from './turn.js';
-import { listen } from './listen.js';
+import { listen, callFromText, clockFromText } from './listen.js';
 import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
@@ -44,6 +46,8 @@ import { coaching } from './coach.js';
 import { streaming } from './stream.js';
 import { birthday } from './birthday.js';
 import { reading } from './reading.js';
+import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… by voice (Home Assistant)
+import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
 import { keepAsking } from './away.js';
 import { chatLog } from './chatlog.js';
 import { shaking } from './shake.js';
@@ -67,6 +71,7 @@ const llm = load('llm');
 // NVIDIA's (build.nvidia.com): a free key and many models to choose from. The desktop doesn't have
 // it, so it's added here (llm.js talks to any OpenAI-style server the same way).
 llm.PROVIDERS.nvidia ??= { label: 'NVIDIA', url: 'https://integrate.api.nvidia.com/v1', env: 'NVIDIA_API_KEY' };
+llm.PROVIDERS.anthropic ??= { label: 'Claude (Anthropic)', url: 'https://api.anthropic.com/v1', env: 'ANTHROPIC_API_KEY' }; // (1.13.0) Claude's own API: its OpenAI-style endpoint
 const ollama = load('ollama');
 const { TRAY, LANGS } = load('labels');
 const demoSteps = load('demo-sequence');
@@ -102,6 +107,13 @@ const DEFAULTS = {
   float: false,                  // without gravity: she stays where you put her (float.js)
   floatAt: null,                 // where that was, { x, y } as parts of the screen
   longMemory: true,              // she notes down what matters about you after a chat (memory.js)
+  // (1.13.0) community.js, the same keys as the PC app
+  userPronouns: 'auto',          // 'auto' | 'she' | 'he' | 'they' | 'none': how she talks about you
+  personality: 'default',        // 'default' | 'tender' | 'tsundere' | 'calm' | 'playful'
+  petDouble: true,               // double tap her to pet her
+  awayJealous: true,             // days without talking to her: she's a bit jealous for a while
+  lore: true,                    // her Edgerunners easter egg
+  pausedUntil: 0,                // she's away until then (epoch ms)
 };
 
 // setup.js's
@@ -117,6 +129,7 @@ const KEY_PAGES = {
   mistral: 'https://console.mistral.ai/api-keys',
   deepseek: 'https://platform.deepseek.com/api_keys',
   nvidia: 'https://build.nvidia.com/settings/api-keys',
+  anthropic: 'https://console.anthropic.com/settings/keys',
 };
 const ASSISTANTS = {
   claude: { name: 'Claude Code', help: 'https://code.claude.com/docs/en/quickstart' },
@@ -255,25 +268,18 @@ function forgetChats() {
   sendCommand('forget');
 }
 
-// ---------- her hooks: Claude Code in Termux, or on a PC on your network ----------
-
-// Termux can't be written to from here: the command that plugs her in goes on your clipboard, and
-// Termux opens if it's there. It fetches her own hook (the desktop's, unchanged) from her server.
-function hooksCommand() {
-  const flag = { claude: '', codex: ' codex', agy: ' agy' }[activeAssistant().id];
-  return `curl -fsS http://127.0.0.1:${PORT}/install.sh | sh -s --${flag}`;
-}
+// ---------- pairing coding assistants in Termux ----------
 function hooksStatus() {
   return { installed: Boolean(cfg.linked || cfg.hooksCopied), file: '~/.claude/settings.json (Termux)' };
 }
 async function runHooks(action, { quiet = false } = {}) {
   let outcome;
   if (action === 'install') {
-    const res = await call('hooks:copy', { command: hooksCommand() }).catch((err) => ({ ok: false, error: err.message }));
+    const res = await call('hooks:copy', { assistant: activeAssistant().id }).catch((err) => ({ ok: false, error: err.message }));
     outcome = res?.ok === false ? { action, ok: false, error: res.error } : { action, ok: true, file: hooksStatus().file };
     if (outcome.ok) updateConfig({ hooksCopied: true });
   } else {
-    await call('hooks:copy', { command: `curl -fsS http://127.0.0.1:${PORT}/install.sh | sh -s -- --uninstall` }).catch(noop);
+    await call('hooks:copy', { assistant: activeAssistant().id, uninstall: true }).catch(noop);
     updateConfig({ hooksCopied: false, linked: false });
     outcome = { action, ok: true, file: hooksStatus().file };
   }
@@ -293,7 +299,7 @@ const chats = new Map();
 // first, out of sight: she'd look frozen for a long while), and the quick, good ones first.
 const NOT_CHAT = /whisper|tts|speech|audio|transcri|guard|embed|moderation|image|imagen|dall|vision-only|search|roblox|evil|uncensored|bidara|midijourney|rtist|compound|orpheus|playai|allam|prompt-guard|safeguard/i;
 const SLOW = /reason|think|r1\b|-r1|o1|o3|o4|qwq|deepseek-r|gpt-oss-120|large|405b|pro\b|opus/i;
-const QUICK = [/^openai-fast$/, /^openai$/, /llama-3\.3-70b/, /llama-3\.1-8b-instant/, /gemini-[\d.]+-flash(?!-lite)/, /gemini.*flash/, /gpt-4o-mini|gpt-4\.1-mini|gpt-4\.1-nano/, /mistral-small|mistral$/, /deepseek-chat|deepseek-v3/, /llama/i];
+const QUICK = [/claude-haiku/, /claude-sonnet/, /^openai-fast$/, /^openai$/, /llama-3\.3-70b/, /llama-3\.1-8b-instant/, /gemini-[\d.]+-flash(?!-lite)/, /gemini.*flash/, /gpt-4o-mini|gpt-4\.1-mini|gpt-4\.1-nano/, /mistral-small|mistral$/, /deepseek-chat|deepseek-v3/, /llama/i];
 // NVIDIA lists 80-odd models, most of them not to chat with (search, safety filters, code, pictures,
 // translating…): only the ones to chat with stay, and the ones that see pictures (to look with).
 // Its quick, good ones for chatting first.
@@ -873,7 +879,7 @@ function markBlind(model) {
   updateConfig({ blindModels: [...new Set([...(cfg.blindModels || []), model])].slice(-40) });
 }
 // the services that have models that see (her look picks one of them): 👁 in her menu
-const SERVICE_SEES = new Set(['gemini', 'openai', 'groq', 'openrouter', 'mistral', 'nvidia', 'ollama']);
+const SERVICE_SEES = new Set(['gemini', 'openai', 'groq', 'openrouter', 'mistral', 'nvidia', 'anthropic', 'ollama']);
 // can this model (of her service) see pictures? for her menu and the app's list: true, false or null (can't tell)
 function modelSees(model, provider = cfg.provider) {
   if (!model) return null;
@@ -1052,7 +1058,7 @@ async function sayAboutSnap({ id, persona, prompt, history = [] }) {
 }
 
 // Another service of yours (a key you gave her) whose models see: one of them looks instead.
-const LOOK_SERVICES = ['gemini', 'openrouter', 'groq', 'openai', 'mistral', 'nvidia'];
+const LOOK_SERVICES = ['gemini', 'openrouter', 'groq', 'openai', 'mistral', 'nvidia', 'anthropic'];
 async function lookElsewhere(persona, before, prompt, image) {
   const conf = await llmConfig();
   const others = LOOK_SERVICES.filter((id) => id !== cfg.provider && conf.apiKeys?.[id] && llm.PROVIDERS[id]?.url);
@@ -1379,7 +1385,7 @@ function menuTemplate() {
     },
     {
       label: t.motion,
-      submenu: [['auto', t.motionAuto], ['full', t.motionFull], ['reduced', t.motionReduced]].map(([motion, label]) => ({
+      submenu: [['auto', t.motionAuto], ['full', t.motionFull], ['reduced', t.motionReduced], ['off', t.motionOff]].map(([motion, label]) => ({
         label, type: 'radio', checked: cfg.motion === motion, click: () => updateConfig({ motion, motionAsked: true }),
       })),
     },
@@ -1482,6 +1488,7 @@ const quick = new QuickMenu({
   command: (name, payload) => sendCommand(name, payload),
   perform: (name) => window.dev?.capri?.perform(name, window.dev.capri.towardCenter?.() || 1),
   toggleVisible: () => toggleVisible(),
+  pause: (m) => window.dev?.community?.pause(m), // (1.13.0)
   full: (at) => menu.open(menuTemplate, at),
   openApp: () => send('app:open'),
   blur: () => setTimeout(blur, 0),
@@ -1645,9 +1652,10 @@ window.host = {
       return { ok: false, error: friendly(err.message) };
     }
   }),
+  chatLogAdd: (m) => send('chatlog:add', m), // (1.13.0) community.js: what she said about your screen
   lookSay: after((request) => sayAboutSnap(request || {})),
   hearSay: after((request) => hearSound(request || {})), // (1.12.0) a song or a sound, to Gemini
-  hearRecord: (seconds) => call('audio:record', { seconds: Math.min(15, Math.max(3, Number(seconds) || 10)) }).catch(() => null),
+  hearRecord: (seconds, source = 'mic') => call('audio:record', { seconds: Math.min(15, Math.max(3, Number(seconds) || 10)), source }).catch(() => null),
   // until when every model she looks with is resting (ran out): her live looks wait till then
   lookResting: () => aiResting(lookModels()),
   lookWhere: after(() => {
@@ -1679,8 +1687,9 @@ window.host = {
   }),
   // your PC's Ollama, by its IP (setup.js on Android): kept only if it answers there
   setOllamaHost: after(async (address) => {
-    let host = String(address || '').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
-    if (host && !/:\d+$/.test(host)) host += ':11434';
+    const value = String(address || '').trim();
+    const host = /^https?:\/\//i.test(value) || !value || /:\d+$/.test(value)
+      ? value.replace(/\/+$/, '') : `${value}:11434`;
     const before = cfg.ollamaHost;
     updateConfig({ ollamaHost: host });
     const models = await ollama.models().catch(() => null);
@@ -1719,7 +1728,7 @@ window.host = {
     const patch = { provider };
     if (key) patch.apiKeys = { ...before.apiKeys, [provider]: await call('keys:seal', { value: String(key).trim() }) };
     // an address for Ollama is where Ollama is (your PC on your network); for the others, the server
-    if (url && provider === 'ollama') patch.ollamaHost = String(url).trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+    if (url && provider === 'ollama') patch.ollamaHost = String(url).trim().replace(/\/+$/, '');
     else if (url) patch.customUrl = String(url).trim();
     updateConfig(patch);
     const models = await refreshModels({ fresh: true });
@@ -1749,9 +1758,12 @@ window.host = {
   },
   launch: (item) => hack() && call('apps:launch', item).then(() => ({ ok: true }), (err) => ({ ok: false, error: err.message })),
   media: ask('apps:media', false),
+  musicPick: (bond) => chooseMusic((op, data) => call('music:choice', { op, data }), bond),
+  musicRequest: (query, play) => call('music:request', { query, play }).catch(() => false),
+  musicExternal: (service, query) => call('music:external', { url: musicLink(service, query) }).then(Boolean, () => false),
   // (1.10.1) "en Spotify solo la busca y ya": Spotify plays it (Android's play-from-search); the search, if not
-  music: (query) => call('music:play', { query: String(query || '') }).then((ok) => ok || launch.music(query), () => launch.music(query)).catch(() => false),
-  youtube: (query) => launch.youtube(query).catch(() => null),
+  music: (query) => call('music:explicit-spotify', { query: String(query || '') }).then((ok) => ok || launch.music(query), () => launch.music(query)).catch(() => false),
+  youtube: (query, opts) => launch.youtube(query, opts).catch(() => null),
   musicApp: () => cfg.musicApp || 'youtube', // (1.10.0) where a song you ask for plays (the app's Settings)
   roblox: (query) => launch.roblox(query).catch(() => null),
   searchFiles: ask('files:search', []),
@@ -1804,6 +1816,10 @@ function gamerMode(on) {
 }
 
 on('settings:apply', async (p = {}) => {
+  for (const key of ['lookIntervalSec', 'streamIntervalSec']) {
+    const value = Number(p[key]);
+    if (Number.isFinite(value) && value >= 10 && value <= 3600) updateConfig({ [key]: value });
+  }
   // (1.12.0) the model picked under each AI's key ("" = she chooses)
   if (p.models && typeof p.models === 'object') updateConfig({ models: { ...(cfg.models || {}), ...p.models } });
   if ('userName' in p) updateConfig({ userName: String(p.userName || '').trim().slice(0, 24) });
@@ -1812,10 +1828,17 @@ on('settings:apply', async (p = {}) => {
   if ('ghost' in p) updateConfig({ ghost: Boolean(p.ghost) });
   if ('ghostCards' in p) updateConfig({ ghostCards: Boolean(p.ghostCards) }); // her cards too (notifications, music)
   if (p.lively) updateConfig({ lively: String(p.lively) });
+  if (['auto', 'full', 'reduced', 'off'].includes(p.motion)) updateConfig({ motion: p.motion, motionAsked: true });
   if ('gamer' in p) updateConfig({ gamer: Boolean(p.gamer) });
   if (typeof p.lang === 'string') updateConfig({ lang: p.lang }); // Ajustes › Idioma (Lang.kt)
   if ('float' in p) updateConfig({ float: Boolean(p.float) });
   if ('longMemory' in p) updateConfig({ longMemory: Boolean(p.longMemory) });
+  // (1.13.0) community.js
+  for (const key of ['musicPkg', 'videoPkg']) if (typeof p[key] === 'string' && /^[\w.]{0,200}$/.test(p[key])) updateConfig({ [key]: p[key] }); // the apps you chose for music and video (Actions.kt)
+  if (['auto', 'she', 'he', 'they', 'none'].includes(p.userPronouns)) updateConfig({ userPronouns: p.userPronouns });
+  if (['default', 'tender', 'tsundere', 'calm', 'playful'].includes(p.personality)) updateConfig({ personality: p.personality });
+  for (const key of ['petDouble', 'awayJealous', 'lore']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
+  if (typeof p.pauseMinutes === 'number') window.dev?.community?.pause(Math.min(240, Math.max(1, Math.round(p.pauseMinutes))));
   // her battery alerts and breaks (the app's Settings)
   for (const key of ['batteryAlerts', 'breaks']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
   // (1.10.0) she dresses herself, and how often
@@ -1839,6 +1862,7 @@ on('settings:apply', async (p = {}) => {
   if (p.wardrobeLook && typeof p.wardrobeLook === 'object') { updateConfig({ look: { ...p.wardrobeLook, mane: 'default', mask: 'default' } }); closet?.apply(); }
   // her voice and ears (the app's Settings › Talk to her; Ears.kt reads them from config.json each time)
   for (const key of ['voiceFilter', 'voicePace']) if (typeof p[key] === 'string') updateConfig({ [key]: p[key] });
+  if ('cloudEars' in p) updateConfig({ cloudEars: Boolean(p.cloudEars) }); // (1.14.0) Whisper in the cloud with your own key (CloudEar.kt)
   // her accent in each language (Ears.kt: the voice and the ears for it)
   for (const [key, value] of Object.entries(p)) if (/^phoneVoice_[a-z]{2}$/.test(key) && typeof value === 'string' && value.length < 200) updateConfig({ [key]: value }); // (1.12.0)
   for (const [key, value] of Object.entries(p)) if (/^voiceAccent_(es|en|fr|pt)$/.test(key) && /^[a-z]{2}-[A-Z]{2}$/.test(String(value))) updateConfig({ [key]: value });
@@ -1849,8 +1873,9 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.snapDelay === 'number') updateConfig({ snapDelay: Math.min(10, Math.max(0, Math.round(p.snapDelay))) });
   // (1.12.0) "no me deja cambiarlo a Spotify": with her on, these two from the app's Settings never got here (she kept
   // YouTube; and the voice's precision you picked, the one before)
-  if (['youtube', 'spotify'].includes(p.musicApp)) updateConfig({ musicApp: p.musicApp });
+  if (['youtube', 'ytmusic', 'spotify'].includes(p.musicApp)) updateConfig({ musicApp: p.musicApp });
   if (typeof p.voiceNeuralModel === 'string' && /^[\w.-]{1,40}$/.test(p.voiceNeuralModel)) updateConfig({ voiceNeuralModel: p.voiceNeuralModel });
+  if ('xmas' in p) updateConfig({ xmas: Boolean(p.xmas) }); // (1.13.0) Christmas mode (XmasView.kt, voicelines.js)
   if ('speak' in p) updateConfig({ speak: Boolean(p.speak) }); // (1.10.0) her voice on or off (Ears.kt reads it)
   // (1.12.0) «Olvidar claves» in the app: that service's saved keys gone (and not her AI anymore if it was)
   if (typeof p.forgetKey === 'string' && cfg.apiKeys?.[p.forgetKey]) {
@@ -1877,13 +1902,16 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.voiceClipSpeed === 'number') updateConfig({ voiceClipSpeed: Math.min(1.25, Math.max(0.75, p.voiceClipSpeed)) });
   if ('gameTips' in p) updateConfig({ gameTips: Boolean(p.gameTips) });
   // the app (1.9.0): Ajustes › Rendimiento, and your birthday from the «Tú» tab ({ m, d }, or none)
-  if (['auto', 'lite', 'full'].includes(p.perfMode)) updateConfig({ perfMode: p.perfMode });
+  if (['auto', 'lite', 'full', 'ultra'].includes(p.perfMode)) updateConfig({ perfMode: p.perfMode });
   if ('birthday' in p) {
     const b = p.birthday;
     const m = Math.round(Number(b?.m));
     const d = Math.round(Number(b?.d));
     updateConfig({ birthday: m >= 1 && m <= 12 && d >= 1 && d <= 31 ? { m, d } : null });
   }
+  if (typeof p.dailyNews === 'boolean') updateConfig({ dailyNews: p.dailyNews }); // (1.14.0) the day's headlines among her spontaneous remarks
+  if (typeof p.streamUrl === 'string' && p.streamUrl.length <= 500) updateConfig({ streamUrl: p.streamUrl.trim() });
+  if (typeof p.streamYoutubeKey === 'string' && (p.streamYoutubeKey === '' || /^(?:enc|dp|vault):[A-Za-z0-9+/=]+$/.test(p.streamYoutubeKey))) updateConfig({ streamYoutubeKey: p.streamYoutubeKey });
   if ('streaming' in p) window.dev?.stream?.set(Boolean(p.streaming));
   if (p.musicStay) updateConfig({ musicStay: String(p.musicStay) });
   if (('musicCard' in p || p.musicStay) && notes) notes.refreshMusic(); // shown or hidden now
@@ -1944,6 +1972,7 @@ ready.then(() => {
     reactions({ cfg: () => cfg }); // her reactions to your music, videos, games (react.js)
     window.dev.hearing = hearing(); // she's listening: her sign while you talk to her
     window.dev.agenda = agenda(); // your classes and your calendar: she says her reminder too (Agenda.kt)
+    window.dev.circle = () => call('look:circle').catch(() => null); // (1.13.0) «círculo para buscar»: community.js's button
     window.dev.share = sharing(); // pictures, videos, documents and sounds shared with her from other apps (share.js)
     window.dev.translate = translating(); // "tradúceme esto": your screen, in the language you want
     window.dev.coach = coaching({ cfg: () => cfg }); // "dame un consejo": tips for your game
@@ -1955,6 +1984,10 @@ ready.then(() => {
     shaking({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.12.0) you shake the phone: she reacts
     window.dev.chatVoice = chatVoice({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.11.7) her chat answers out loud
     window.dev.reading = reading(window.dev); // (1.12.0) the book you're reading: recaps without spoilers
+    window.dev.home = home(window.dev); // (1.14.0) "apaga las luces": Home Assistant, so Alexa, Google Home, Hue… too
+    window.dev.clockFromText = clockFromText; // (1.14.0) an alarm or a timer typed in her chat
+    window.dev.callFromText = callFromText; // (1.14.0) "llama a mamá" typed in her chat
+    window.dev.community = community({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), setVisible: (v) => toggleVisible(v) }); // (1.13.0)
     chatAsks({ lang: () => resolveLang(cfg.lang) }); // games, history, a message by WhatsApp: done, not asked to her AI
     laser({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // an app uninstalled: her beam
     window.dev.autoDress = autoDress({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she dresses herself

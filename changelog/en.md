@@ -2,6 +2,30 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.0
+
+- **✨ What's new**
+- **Community skin store:** Customize now has skins made by the community. Each one shows who designed it and whether it was hand-drawn or made with AI; give it your heart, sort by most voted or newest, search by name and add the one you like (only that one is downloaded). Drew one? Upload it from the web form, which opens from the store.
+- **Christmas mode (optional):** snow, little lights and Christmas phrases in her voice. After updating she asks if you want it.
+- **Revamped wardrobe:** four new Christmas outfits (sweater, reindeer, Santa and nutcracker), Christmas accessories for any outfit, animated effects (snow, lights, stars, hearts, petals, code rain and glitch), category filters and a “New” tag.
+- **3 new minigames:** Catch the gifts, Merge and Dice race.
+- **Security scanner (Features):** checks your apps and any file you choose without asking for dangerous permissions. It flags warning signs and, with your free VirusTotal key, asks whether known scanners flag them (only the fingerprint is sent, never the file). It never deletes or blocks anything and is not a full antivirus.
+- **Search and tidier menus:** at the top there is a search bar that finds any setting, feature, command or outfit and takes you straight to it. Long screens start folded and “Commands” is in What’s new.
+- **She understands you much better:** she fixes misheard commands (“maja el volumen”), understands more ways to ask for things and copes better with noise. Optional: a cloud Whisper model (with your own Groq or OpenAI key) for what you ask after saying her name.
+- **Talk live:** the 🎙 button in Chat lets you talk with Capri like on a call, and you can interrupt her. Pick the microphone and where her voice comes out (speaker or headphones).
+- **Faster voice and 200 new phrases in her voice** (55 of them Christmas), in Spanish and English; they download by themselves when you open the app.
+- **Everything by voice:** smart home with Home Assistant (“turn off the lights”), alarms and timers, calls, daily news and weather.
+- **Live mode, no key:** paste your Twitch or Kick channel link, or your TikTok @username, and Capri reads your stream chat. YouTube Live works with your key.
+- **Circle to search and photo in chat:** circle something on your screen or send a photo and Capri tells you what it is, translates it or sends it to Google Lens.
+- **Your account saves more:** community skins, Christmas mode and your settings follow you to another device.
+- **Music:** revamped player with your Spotify playlists and local audio; search songs on TIDAL and Deezer.
+- **GPT Live (real-time voice, with your OpenAI key):** you talk with Capri out loud, in real time, and can interrupt her whenever you like. It only starts when you ask.
+- **And more:** Chromebook support, how she addresses you (pronouns and personality), quick pause, notifications read aloud, projecting to another screen, ElevenLabs voice and automatic Ultra light on modest phones.
+- **🛠️ Bugs fixed**
+- The app closes by itself less often and the screen-capture permission can now be accepted.
+- The icon of an uninstalled app no longer stays floating on the screen.
+- Her voice discards damaged audio before playing it.
+
 ## 1.12.4
 
 - **🛠️ Bugs fixed**

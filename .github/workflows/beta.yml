@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: beta
+  group: beta-${{ github.ref_name }}
   cancel-in-progress: true
 
 permissions:
@@ -73,13 +73,22 @@ jobs:
 
       - name: Compilar
         if: steps.code.outputs.ok == 'true'
-        run: ./gradlew --no-daemon assembleRelease -PcapriBeta=${{ github.run_number }}
+        env:
+          REF: ${{ github.ref_name }}
+        run: |
+          case "$REF" in
+            next) CHANNEL=next ;;
+            codex/voz-musica-ajustes) CHANNEL=codex ;;
+            codex/chromebook-voz-musica) CHANNEL=chromebook ;;
+            *) exit 1 ;;
+          esac
+          ./gradlew --no-daemon assembleGithubRelease -PcapriBeta=${{ github.run_number }} -PcapriBetaBranch="$CHANNEL"
 
       # signed with the release key, or it would never install over her Capri
       - name: Comprobar la firma
         if: steps.code.outputs.ok == 'true'
         run: |
-          APK=app/build/outputs/apk/release/app-release.apk
+          APK=app/build/outputs/apk/github/release/app-github-release.apk
           SIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
           "$SIGNER" verify --print-certs "$APK" | tee "$RUNNER_TEMP/certs.txt"
           grep -qi "SHA-256 digest: c37cc7ba099d709d278f644631bf001ca0b9c45d0f76dc8d9dfff134d17c7a51" "$RUNNER_TEMP/certs.txt" \
@@ -90,15 +99,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.run_number }}
+          REF: ${{ github.ref_name }}
         run: |
+          case "$REF" in
+            next) TAG=beta ;;
+            codex/voz-musica-ajustes) TAG=beta-codex ;;
+            codex/chromebook-voz-musica) TAG=beta-chromebook ;;
+            *) echo "::error::Rama sin canal beta"; exit 1 ;;
+          esac
+          export TAG
           pip install --quiet cryptography
           base=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | cut -d'"' -f2)
           code=$(grep -o 'versionCode = [0-9]*' app/build.gradle.kts | grep -o '[0-9]*')
           OUT="$RUNNER_TEMP/beta"
           mkdir -p "$OUT"
-          python3 tools/beta/seal.py app/build/outputs/apk/release/app-release.apk "$OUT/a.bin"
+          python3 tools/beta/seal.py app/build/outputs/apk/github/release/app-github-release.apk "$OUT/a.bin"
           python3 - "$base" "$code" "$RUN" "$OUT" <<'PY'
-          import json, os, re, subprocess, sys
+          import hashlib, json, os, re, subprocess, sys
           base, code, run, out = sys.argv[1:]
           sha = os.environ["GITHUB_SHA"]
           log = subprocess.run(["git", "log", "-5", "--format=%s"], capture_output=True, text=True).stdout.splitlines()
@@ -112,20 +129,22 @@ jobs:
           notes = [f"Beta {run} · {sha[:7]}"] + ["• " + clean(l) for l in log[:5]]
           if any(l.strip() for l in sec):
               notes += ["", f"Lo de la {base}:"] + [re.sub(r"^- ", "• ", clean(l)) for l in sec if l.strip()]
-          m = {"version": f"{base}-beta.{run}", "code": int(code), "apk": "a.bin",
+          with open(f"{out}/a.bin", "rb") as sealed:
+              digest = hashlib.file_digest(sealed, "sha256").hexdigest()
+          m = {"sha256": digest, "version": f"{base}-beta.{run}", "code": int(code), "apk": "a.bin",
                "size": os.path.getsize(f"{out}/a.bin"), "commit": sha, "notes": "\n".join(notes)[:4000]}
           json.dump(m, open(f"{out}/m.json", "w"), ensure_ascii=False)
           print(m["version"], m["size"])
           PY
           python3 tools/beta/seal.py "$OUT/m.json" "$OUT/m.bin"
           # check both open again with the same code before they go up
-          python3 tools/beta/seal.py --open "$OUT/a.bin" "$OUT/check.apk" && cmp "$OUT/check.apk" app/build/outputs/apk/release/app-release.apk
+          python3 tools/beta/seal.py --open "$OUT/a.bin" "$OUT/check.apk" && cmp "$OUT/check.apk" app/build/outputs/apk/github/release/app-github-release.apk
           rm -f "$OUT/m.json" "$OUT/check.apk"
-          if ! gh release view beta >/dev/null 2>&1; then
-            gh release create beta --prerelease --latest=false --title "beta" --target "$GITHUB_SHA" \
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --prerelease --latest=false --title "$TAG" --target "$GITHUB_SHA" \
               --notes "Compilación interna de pruebas. No es una versión: las versiones de Capri están más abajo."
           fi
           # the APK first, then the manifest that points at it
-          gh release upload beta "$OUT/a.bin" --clobber
-          gh release upload beta "$OUT/m.bin" --clobber
+          gh release upload "$TAG" "$OUT/a.bin" --clobber
+          gh release upload "$TAG" "$OUT/m.bin" --clobber
           echo "### Beta $base-beta.$RUN subida" >> "$GITHUB_STEP_SUMMARY"

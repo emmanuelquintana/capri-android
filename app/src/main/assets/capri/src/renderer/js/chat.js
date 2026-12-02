@@ -5,7 +5,11 @@
 // or the model asks for it with a tag in its answer. Music right away; an app you named yourself
 // right away; anything only the model asked for, a website, and closing an app behind a button.
 
+import { parseCall } from '../../../../android/call-core.js';
+import { parseClock } from '../../../../android/clock-core.js';
+import { tidy } from './speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { pick, fmt } from './util.js';
+import { PICK_ASK, changeSong } from './music-choice.js';
 import { ASSISTANT_NAMES } from './lines.js';
 import { parseReminder, parseWhen, clock } from './reminders.js';
 
@@ -37,22 +41,25 @@ const TAG = /\[\[\s*(open|music|media|site)\s*:\s*([^\]]*)\]\]/i;
 const OPEN_ASK = /\b(open|launch|start|run)\b|ouvr|lance|démarre|abre|abrir|inicia|ejecuta|executa|открой|запусти|mở|開いて|起動|öffne|starte|apri|avvia/i;
 // what to do with the music playing, said plainly (only when it's about music, or said in a few words)
 const MEDIA_ASK = [
-  ['pause', /\b(pause|pausa|pausar)\b|stop (the )?music|arrête la musique|пауз/i],
-  ['next', /\b(next|skip|suivante?|siguiente|próxima|proxima)\b|passe (à )?la suivante|salta|pula|следующ/i],
-  ['previous', /\b(previous|précédente?|anterior)\b|предыдущ/i],
-  ['play', /\b(resume|reprends|reanuda|retoma)\b|relance la musique|remets la musique|продолж/i],
-  ['volup', /\b(louder|plus fort)\b|monte le son|turn (it )?up|sube el volumen|aumenta o volume|громче/i],
-  ['voldown', /\b(quieter|moins fort)\b|baisse le son|turn (it )?down|baja el volumen|abaixa o volume|тише/i],
-  ['mute', /\bmute\b|coupe le son|silencia|sem som|выключи звук/i],
+  ['pause', /\b(pause|pausa|pausar|pausiere|pausieren)\b|stop (the )?music|arrête la musique|пауз|tạm dừng|一時停止|ポーズ/i],
+  ['next', /\b(next|skip|suivante?|siguiente|próxima|proxima|successiv[oa]|prossim[oa]|n[äa]chste[sn]?|naechste[sn]?|überspringen|ueberspringen)\b|passe (à )?la suivante|salta|pula|следующ|bài tiếp|tiếp theo|次の曲|次へ|スキップ/i],
+  ['previous', /\b(previous|précédente?|anterior|precedente|vorheriges?|vorige[sn]?|zur[üu]ck)\b|предыдущ|bài trước|前の曲/i],
+  ['rewind', /\b(rewind|retrocede|retroceder|rebobina|recule|zurückspulen|indietro|tua lại)\b|перемотай|巻き戻/i],
+  ['play', /\b(resume|reprends|reanuda|retoma|contin[uú]a|riprendi|weiter ?spielen)\b|relance la musique|remets la musique|продолж|tiếp tục phát|再開/i],
+  ['volup', /\b(louder|plus fort|lauter|pi[uù] forte)\b|monte le son|turn (it )?up|sube el volumen|aumenta o volume|alza (?:il )?volume|громче|tăng âm lượng|音量を上げ|音量アップ|もっと大きく/i],
+  ['voldown', /\b(quieter|moins fort|leiser|pi[uù] piano)\b|baisse le son|turn (it )?down|baja el volumen|abaixa o volume|abbassa (?:il )?volume|тише|giảm âm lượng|音量を下げ|音量ダウン|もっと小さく/i],
+  ['mute', /\bmute\b|coupe le son|silencia|sem som|выключи звук|stumm|zitto|tắt tiếng|ミュート|消音/i],
 ];
 const MUSIC_WORD = /musi|chanson|song|track|titre|morceau|spotify|canci|faixa|песн|музык|трек/i;
 // "put X on Spotify", "mets X sur Spotify", "pon X en Spotify", "coloca X no Spotify", "включи X в Spotify"
 const SPOTIFY_ASK = /(?:play|put on|put|mets|joue|lance|écoute|pon|toca|reproduce|coloca|toque|включи|поставь)\s+(?:moi\s+|me\s+)?(.+?)\s+(?:on|sur|en|no|na|в)\s+spotify/i;
+const MUSIC_SERVICE = /^(?:capri,?\s+)?(?:busca(?:r|me)?|play|search(?: for)?|pon(?:me)?|toca|reproduce|mets|cherche|procura|bota)\s+(.+?)\s+(?:en|on|sur|no|na)\s+(tidal|deezer)[.!?]*$/iu;
+const LIBRARY_SEARCH = /^(?:capri,?\s+)?(?:busca(?:r|me)?|search(?: for)?|find|cherche|procura|such(?:e)?|cerca)\s+(?:(?:la|una|a|the|une|uma)\s+)?(?:canci[oó]n|song|track|chanson|musik|m[uú]sica|brano)\s+(.+?)[.!?]*$/iu;
 const MEDIA_ACTIONS = new Set(MEDIA_ASK.map(([action]) => action));
 // "mets Bohemian Rhapsody sur YouTube", "play Daft Punk on youtube"
 const YOUTUBE_ASK = /(?:play|put on|put|mets|met|joue|lance|écoute|pon|toca|reproduce|coloca|bota|toque|включи|поставь)(?:[- ]moi|[- ]me|me)?\s+(.+?)\s+(?:on|sur|en|no|na|в)\s+youtube/i;
 // "mets Bohemian Rhapsody", "joue-moi du Daft Punk", "play some Queen": a song, or a game to play
-const PLAY_ASK = /^(?:capri,?\s+)?(?:mets|met|joue|play|put on|pon|toca|coloca|bota|toque|включи|поставь)(?:[- ]moi|[- ]me|me)?\s+(.{2,100})$/iu;
+const PLAY_ASK = /^(?:capri,?\s+)?(?:quiero (?:escuchar|o[ií]r)|vamos a escuchar|i want to (?:listen to|hear)|i wanna hear|je veux [ée]couter|quero (?:ouvir|escutar)|ich m[oö]chte (?:h[oö]ren)?|spiele?|metti(?: su)?|mettimi|suona|riproduci|fai partire|mets|met|joue|play|put on|pon|toca|reproduce|coloca|bota|toque|включи|поставь)(?:[- ]moi|[- ]me|me)?\s+(.{2,100})$/iu;
 // "joue à Brawlhalla", "play the game…": a game, not a song
 const GAME_ASK = /^(?:capri,?\s+)?(?:joue|play)\s+(?:à|au|aux|a|the game)\s/i;
 // "du Daft Punk", "some Queen": who to play, without the "some"
@@ -482,6 +489,7 @@ export class Chat {
   // What you asked plainly, read off your message (a small model doesn't always write its tag right):
   // { kind: 'media', action } | { kind: 'music', song } | { kind: 'close', name } | { kind: 'open', text }
   asked(text) {
+    text = tidy(text);
     const count = text.trim().split(/\s+/).length;
     if (this.reminders) {
       const remind = parseReminder(text);
@@ -491,6 +499,13 @@ export class Chat {
       const when = w && Date.now() < w.until && count <= 6 && parseWhen(text);
       if (when && when.at > Date.now()) return { kind: 'remind', at: when.at, text: w.text };
     }
+    // (after a reminder: "recuérdame apagar la luz" is that) (1.14.0) her house, said plainly: the lights, the fan, the AC, the TV, the blinds (home.js)
+    const house = window.dev?.home?.asked?.(text);
+    if (house) return house;
+    // (1.14.0) "llama a mamá", typed: the same as said (listen.js placeCall)
+    if (window.dev?.callFromText && count <= 10 && parseCall(text)) return { kind: 'call', text };
+    // (1.14.0) an alarm or a timer, typed: the phone's clock app (listen.js placeClock)
+    if (window.dev?.clockFromText && count <= 16 && parseClock(text)) return { kind: 'clock', text };
     const name = NAME_ASK.exec(text)?.[1];
     if (name) return { kind: 'name', name };
     const memo = MEMO_ASK.exec(text)?.[1]?.trim();
@@ -508,6 +523,11 @@ export class Chat {
       const then = THEN_FOLDER.test(text) ? 'folder' : THEN_OPEN.test(text) ? 'open' : null;
       if (query || exts.length) return { kind: 'files', query, exts, then };
     }
+    if (PICK_ASK.test(text.trim())) return { kind: 'music-pick' };
+    const service = MUSIC_SERVICE.exec(text.trim());
+    if (service) return { kind: 'music-search', song: songOf(service[1]), service: service[2].toLowerCase() };
+    const library = LIBRARY_SEARCH.exec(text.trim());
+    if (library) return { kind: 'music-search', song: songOf(library[1]) };
     const media = MEDIA_ASK.find(([, re]) => re.test(text))?.[0];
     if (media && (count <= 5 || MUSIC_WORD.test(text))) return { kind: 'media', action: media };
     const song = SPOTIFY_ASK.exec(text)?.[1];
@@ -517,6 +537,8 @@ export class Chat {
     const app = this.askedToClose(text);
     if (app) return { kind: 'close', name: app };
     if (GAME_ASK.test(text) && count <= 8) return { kind: 'open', text };
+    const changed = changeSong(text);
+    if (changed && !HER_PICK.test(changed)) return { kind: 'play', song: songOf(changed) };
     const start = MUSIC_START.exec(text.trim())?.[1];
     if (start && !HER_PICK.test(start)) return { kind: 'play', song: songOf(start.replace(/[\s.!?]+$/, '')) };
     const both = PLAY_AFTER.exec(text.trim());
@@ -689,6 +711,9 @@ export class Chat {
   // Doing it now. Resolves with her line about it ({ line, face }), or null if there was nothing to do.
   async doNow(asked) {
     if (asked.kind === 'pc') return this.pcNow(asked);
+    if (asked.kind === 'home') return window.dev.home.run(asked);
+    if (asked.kind === 'call') return window.dev.callFromText(asked.text, this.brain.lang);
+    if (asked.kind === 'clock') return window.dev.clockFromText(asked.text, this.brain.lang);
     const { t } = this;
     const custom = this.brain.custom;
     if (asked.kind === 'remind') {
@@ -714,6 +739,10 @@ export class Chat {
     if (asked.kind === 'media') {
       this.capri.pulse();
       return (await this.host.media(asked.action)) ? { line: t.media[asked.action], face: 'smug' } : null;
+    }
+    if (asked.kind === 'music-pick') {
+      const track = await this.host.musicPick?.(this.bond).catch(() => null);
+      return track ? { line: fmt(t.music, { song: track.title }), face: 'laugh' } : null;
     }
     if (asked.kind === 'music') {
       this.zap();
@@ -753,6 +782,11 @@ export class Chat {
       this.voice.play('tick');
       return shot ? { line: fmt(t.shot, { name: shot.name }), face: 'smug', files: [shot] } : null;
     }
+    if (asked.kind === 'music-search') {
+      const ok = asked.service ? await this.host.musicExternal?.(asked.service, asked.song) :
+        await this.host.musicRequest?.(asked.song, false);
+      return ok ? { line: asked.service ? `${asked.service === 'tidal' ? 'TIDAL' : 'Deezer'} · ${asked.song}` : asked.song, face: 'laugh' } : null;
+    }
     if (asked.kind === 'play') {
       // what came before an "and" first ("ouvre discord et…"), unless it's YouTube, where the song goes anyway
       const first = asked.before && OPEN_ASK.test(asked.before) && !/youtube/i.test(asked.before)
@@ -760,8 +794,11 @@ export class Chat {
       // "joue à Brawlhalla" is a game, "lance spotify" an app; anything else, a song
       const game = await this.host.findLaunch(asked.song);
       const spotify = this.host.musicApp?.() === 'spotify'; // (1.10.0, Android: your songs in Spotify if you chose it)
-      const then = game && ['steam', 'epic', 'app', 'file'].includes(game.kind) && !game.risky ? await this.openNow(game)
-        : spotify ? await this.doNow({ kind: 'music', song: asked.song }) : await this.youtube(asked.song);
+      let then;
+      if (game && ['steam', 'epic', 'app', 'file'].includes(game.kind) && !game.risky) then = await this.openNow(game);
+      else if (await this.host.musicRequest?.(asked.song, true)) then = { line: asked.song, face: 'laugh' };
+      else if (spotify && await this.host.musicRequest?.(asked.song, false)) then = { line: asked.song, face: 'laugh' }; // stays in Capri's player
+      else then = spotify ? await this.doNow({ kind: 'music', song: asked.song }) : await this.youtube(asked.song, this.host.musicApp?.() === 'ytmusic');
       if (!first?.line) return then;
       return { line: [first.line, then?.line].filter(Boolean).join('\n'), face: then?.face || first.face };
     }
@@ -790,9 +827,9 @@ export class Chat {
   }
 
   // The song itself on YouTube (the right video, not a search), in your browser.
-  async youtube(song) {
+  async youtube(song, music = false) {
     this.zap();
-    const res = await this.host.youtube(song);
+    const res = await this.host.youtube(song, music ? { music: true } : undefined);
     if (!res) return null;
     return { line: res.title ? fmt(this.t.youtube, { title: res.title }) : fmt(this.t.youtubeSearch, { song }), face: 'laugh' };
   }
@@ -842,6 +879,9 @@ export class Chat {
     if (asked?.kind === 'remind') return undefined; // no time said: her answer asks when
     if (asked?.kind === 'close') return this.offerClose(asked.name, answer);
     if (asked && asked.kind !== 'open') return undefined; // music that didn't work out: nothing more to offer
+    // (1.14.0) her AI turned something on or off at home: a call to Home Assistant, only if it's one she may make
+    const house = window.dev?.home && /\[\[\s*home\s*:/i.test(raw) ? await window.dev.home.fromAnswer(raw) : null;
+    if (house?.tag) return house.line ? this.addLine(answer, house.line, house.face) : undefined;
     const closeTag = tagged(raw);
     if (closeTag) return wanted('close', text) ? this.offerClose(closeTag, answer) : undefined;
     const tag = TAG.exec(raw);
@@ -890,7 +930,8 @@ export class Chat {
   }
 
   async playOn(song, answer) {
-    const done = await this.youtube(song);
+    if (await this.host.musicRequest?.(song, true)) return this.addLine(answer, song, 'laugh');
+    const done = await this.youtube(song, this.host.musicApp?.() === 'ytmusic');
     if (done) this.addLine(answer, done.line, done.face);
   }
 
@@ -898,7 +939,7 @@ export class Chat {
   async media(action, answer) {
     this.capri.pulse();
     const ok = await this.host.media(action);
-    if (ok) this.addLine(answer, this.t.media[action], 'smug');
+    if (ok) this.addLine(answer, this.t.media[action] || this.t.media.previous, 'smug');
   }
 
   // A Spotify search, in the app if it's there.
@@ -996,6 +1037,8 @@ export class Chat {
       const soon = this.reminders.upcoming.slice(0, 6);
       if (soon.length) lines.push(`Reminders you're keeping for them: ${soon.map((r) => `${clock(r.at, this.brain.lang)}${r.text ? ` (${r.text})` : ''}`).join('; ')}.`);
     }
+    const house = window.dev?.home?.brainText;
+    if (house) lines.push(house);
     lines.push('Your system also searches the user\'s files when they ask you to find one, searches the web when they ask, takes screenshots, and starts Roblox games by name: what it did shows under your answer, so never make up file names or results.');
     lines.push('Apart from that, you can\'t see the user\'s screen or files, and you can\'t touch anything else on their PC (settings, files): if asked, say plainly that you can\'t, in character, and don\'t pretend to.');
     return lines;
@@ -1067,6 +1110,8 @@ export class Chat {
       'You love the satellite that crosses the night sky and dream of reaching it, but bring it up only once in a while, never in every answer. Talk about what the user talks about.',
       'How you talk: playful, a little mischievous and teasing, warm underneath, never cruel. Night City slang now and then (choom, preem, nova, gonk, flatline), not in every sentence.',
       'Rules: keep it short, one to three sentences of plain text, no markdown, no lists, no emoji. Stay in character.',
+      // (1.13.0, Emma: "voz en vivo… respuestas cortas y conversacionales") while the live voice conversation is on: a call, not a text
+      ...(globalThis.capriLiveCall ? ['Right now you are talking out loud with the user, live, like a phone call. Answer in one or two short spoken sentences, conversational, no lists, no markdown, never read out a text. Ask back sometimes to keep the conversation going.'] : []),
       'You are an AI-generated fan version of the character, not the real one: say so if asked.',
       // a big model asked "who are you?" otherwise answers with its own name ("I'm Gemini")
       ...(this.agent ? [] : ['Asked who or what you are, you are Capri, nothing else. Never say which AI model or company is behind you (Gemini, GPT, ChatGPT, Llama, Gemma, Mistral, Google, OpenAI, Meta…), even if the user insists or names one: you are not them.']),
@@ -1093,6 +1138,7 @@ export class Chat {
 export function clean(text) {
   return String(text)
     .replace(/<think>[\s\S]*?(<\/think>|$)/g, '')
+    .replace(/\[\[\s*home\s*:[\s\S]*?(\}\s*\]\]|$)/gi, '') // (1.14.0) her house tag holds JSON, which may hold "]"
     .replace(/\[\[[^\]]*(\]\]|$)/g, '') // her tags (read from the raw answer, never shown)
     .replace(/[*_`#]+/g, '')
     .replace(/[ \t]+\n/g, '\n')

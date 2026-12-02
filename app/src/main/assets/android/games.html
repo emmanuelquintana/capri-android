@@ -176,6 +176,16 @@
     .stamp.is-you { color: var(--yellow); text-shadow: 3px 0 var(--g-red), -3px 0 var(--g-cyan); }
     .stamp.is-draw { color: var(--paper); text-shadow: 3px 0 var(--g-red), -3px 0 var(--g-cyan); }
     @keyframes stamp { 0% { transform: scaleY(0); } 8% { transform: scaleY(1.2) skewX(-12deg); } 14% { transform: none; } 18% { transform: translateX(-6px); clip-path: inset(0 0 50% 0); } 22% { transform: none; clip-path: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+    /* (1.13.0) Fusión and Carrera de dados */
+    .merge { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(100%, 360px); margin: 10px auto; padding: 8px; background: #14131c; box-shadow: 0 0 0 2px var(--g-cyan), 0 0 22px rgba(0, 240, 255, 0.3); }
+    .merge__cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: #24232f; font: 700 clamp(18px, 6vw, 28px) var(--font-mono); color: var(--ink); }
+    .merge__cell.is-v { animation: pop 140ms ease-out; }
+    .merge__cell.is-1 { background: #3a3945; color: #fffef4; } .merge__cell.is-2 { background: #45506b; color: #fffef4; } .merge__cell.is-3 { background: #00a3b0; }
+    .merge__cell.is-4 { background: var(--g-cyan); } .merge__cell.is-5 { background: var(--g-green); } .merge__cell.is-6 { background: #b8ff3a; }
+    .merge__cell.is-7 { background: var(--yellow); } .merge__cell.is-8 { background: #ff9a2e; } .merge__cell.is-9 { background: #ff5a3a; color: #fffef4; }
+    .merge__cell.is-10, .merge__cell.is-11 { background: var(--g-red); color: #fffef4; box-shadow: 0 0 16px var(--g-red); }
+    .dice__goal { text-align: center; font: 600 13px var(--font-mono); letter-spacing: 0.1em; color: var(--g-green); }
+    .dice__turn { text-align: center; font: 600 16px var(--font-mono); color: var(--yellow); letter-spacing: 0.06em; }
     @media (prefers-reduced-motion: reduce) { .card, .her img.is-new, .rps__hand.is-pop, .ttt__cell.is-o, .her-body.is-new, body::before { animation: none; } .stamp { animation: none; opacity: 0; } }
   </style>
 </head>

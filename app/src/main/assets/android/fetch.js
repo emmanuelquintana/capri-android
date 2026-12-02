@@ -40,6 +40,10 @@ function variants(url, body) {
     json = { ...json, max_tokens: 1500 };
     return [JSON.stringify(json)];
   }
+  // Claude's API (1.13.0): its OpenAI-style endpoint wants a limit on the answer
+  if (/api\.anthropic\.com\/v1\/chat\/completions/.test(url) && json.max_tokens == null && json.max_completion_tokens == null) {
+    return [JSON.stringify({ ...json, max_tokens: 1500 })];
+  }
   if (json.reasoning_effort) return [plain];
   let efforts = [];
   if (/text\.pollinations\.ai\/openai\/chat\/completions/.test(url)) efforts = ['low'];
@@ -65,6 +69,11 @@ function rawFetch(url, init = {}) {
   if (signal?.aborted) return Promise.reject(abortError());
   const headers = {};
   if (init.headers) for (const [k, v] of Object.entries(init.headers)) headers[k.toLowerCase()] = String(v);
+  // (1.13.0) Claude's API (Anthropic) takes the key in its own header, and a version
+  if (/^https:\/\/api\.anthropic\.com\//.test(String(url)) && headers.authorization && !headers['x-api-key']) {
+    headers['x-api-key'] = headers.authorization.replace(/^Bearer\s+/i, '');
+    headers['anthropic-version'] = '2023-06-01';
+  }
 
   return new Promise((resolve, reject) => {
     const chunks = [];

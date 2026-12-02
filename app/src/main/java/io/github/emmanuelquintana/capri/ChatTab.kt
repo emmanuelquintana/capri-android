@@ -63,6 +63,15 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         // (1.12.0, community: "subir archivos tipo PDF, Word…") a file for her: a PDF, a Word file, a picture, a video,
         // a song; she opens her chat over your screen and answers about it
+        // (1.13.0, community: "una opción tipo Google Lens para el chat… tomar fotos, traducir") the camera: a picture taken now goes to her
+        // like any other, and she answers about it (what it is, a translation of what it says, how to solve it)
+        head.addView(ui.text("📷", 18f, Hud.YELLOW, ui.head).apply {
+            gravity = Gravity.CENTER
+            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+            contentDescription = a.getString(R.string.chat_camera)
+            isClickable = true
+            setOnClickListener { (a as? MainActivity)?.takeForHer() }
+        }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         head.addView(ui.text("📎", 18f, Hud.YELLOW, ui.head).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
@@ -132,7 +141,29 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             isClickable = true
             setOnClickListener { send() }
         }
+        // (1.13.0, Emma: "un botón para hablar con Capri en vivo, como una llamada") one tap and she listens without her name and
+        // answers out loud in short sentences; you can talk over her; it stops with a second tap (or by itself after 3 minutes of silence)
+        liveBtn = ui.text("🎙", 20f, Hud.YELLOW, ui.head).apply {
+            gravity = Gravity.CENTER
+            contentDescription = a.getString(R.string.chat_live)
+            isClickable = true
+            setOnClickListener {
+                Ears.setConversation(a, !Ears.conversation)
+                if (!Ears.conversation && !wasLive) android.widget.Toast.makeText(a, R.string.talk_need, android.widget.Toast.LENGTH_LONG).show()
+                paintLive()
+            }
+        }
+        paintLive()
+        input.addView(liveBtn, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(46)).apply { leftMargin = ui.dpi(8) })
         input.addView(sendBtn, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(46)).apply { leftMargin = ui.dpi(8) })
+        // (1.13.0, community: "el png de Capri sentada en lateral sobre la barra de texto") she sits on the line to write in
+        root.addView(ImageView(a).apply {
+            setImageResource(R.drawable.capri_sit)
+            adjustViewBounds = true
+            scaleType = ImageView.ScaleType.FIT_END
+            contentDescription = null
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(WRAP_CONTENT, ui.dpi(84)).apply { gravity = Gravity.END; rightMargin = ui.dpi(18); bottomMargin = -ui.dpi(7) })
         root.addView(input)
         return root
     }
@@ -140,7 +171,19 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     /** Room under the line to write in: the pill bar, or the keyboard (then the bar is hidden). */
     fun setBottom(px: Int) = input.setPadding(ui.dpi(12), ui.dpi(8), ui.dpi(12), px)
 
+    private lateinit var liveBtn: TextView
+    private var wasLive = false
+    private val liveTick = object : Runnable { override fun run() { paintLive(); liveBtn.postDelayed(this, 1500) } }
+    private fun paintLive() {
+        wasLive = Ears.conversation
+        liveBtn.background = if (wasLive) Hud.Plate(Hud.GREEN, Hud.MANE, Hud.MANE, cut = ui.dp(8f), stroke = 0f, offset = ui.dp(3f))
+            else Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(8f), stroke = ui.dp(1f), offset = 0f)
+        liveBtn.setTextColor(if (wasLive) Hud.INK else Hud.YELLOW)
+        liveBtn.contentDescription = a.getString(if (wasLive) R.string.chat_live_stop else R.string.chat_live)
+    }
+
     fun onShow() {
+        liveBtn.removeCallbacks(liveTick); liveBtn.post(liveTick)
         if (waiting == null) load()
         AppChat.listener = { answered(it) }
         AppChat.partialListener = { id, text -> partial(id, text) }

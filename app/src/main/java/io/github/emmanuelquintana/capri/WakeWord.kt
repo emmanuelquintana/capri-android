@@ -25,7 +25,7 @@ import java.util.zip.ZipInputStream
  * after it goes on as before (Ears.kt). Without the model (not downloaded yet, or a phone it can't run on) her
  * ears work the old way.
  */
-class WakeWord(private val context: Context, private val onHeard: (String) -> Unit) {
+class WakeWord(private val context: Context, private val isAwake: () -> Boolean, private val onHeard: (String) -> Unit) {
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var running = false
     @Volatile private var gen = 0
@@ -38,6 +38,8 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
     @Volatile var broken = false
         private set
 
+    @Volatile var echoCancellation = false
+        private set
     val on get() = running
 
     /** Listening, in [lang] ("es", "en"…), if its model is here. False: the old way. */
@@ -94,10 +96,17 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
     }
 
     @SuppressLint("MissingPermission")
+    /** (1.14.0) the phone's own recognizer, for a second, better writing of what was heard (see SecondOpinion). */
+    @Volatile var second: SecondOpinion? = null
+    @Volatile var onAlts: ((List<String>) -> Unit)? = null
+
     private fun loop(lang: String, mine: Int) {
         var rec: org.vosk.Recognizer? = null
         var spot: org.vosk.Recognizer? = null
         var mic: AudioRecord? = null
+        var echo: android.media.audiofx.AcousticEchoCanceler? = null
+        var noise: android.media.audiofx.NoiseSuppressor? = null
+        var gain: android.media.audiofx.AutomaticGainControl? = null
         try {
             rec = synchronized(this) {
                 if (model == null || modelLang != lang) {
@@ -123,21 +132,75 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
                 }
             }
             val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-            mic = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
+            // (1.13.0) in a conversation the "communication" source: the phone treats it as a call, with its own echo
+            // and noise cleaning tuned for hearing you while her voice plays
+            // (1.14.0, Emma: "sigue funcionando mal el Oye Capri si estoy reproduciendo música") the same while music plays:
+            // the song coming out of the phone's speaker is what the echo canceller removes before her name is listened for
+            val music = context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true
+            val cleaning = Ears.conversation || music
+            mic = AudioRecord(if (cleaning) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
                 AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE / 5 * 2) * 2)
             check(mic.state == AudioRecord.STATE_INITIALIZED) { "mic" }
+            AudioRoutes.preferHeadset(context, mic)
+            // Optional system echo cancellation for a user-started conversation. A device may
+            // advertise an effect but provide poor cancellation, so it is never treated as proof.
+            if (cleaning && android.media.audiofx.AcousticEchoCanceler.isAvailable()) {
+                echo = runCatching { android.media.audiofx.AcousticEchoCanceler.create(mic.audioSessionId) }.getOrNull()
+                echoCancellation = runCatching { echo?.enabled = true; echo?.enabled == true }.getOrDefault(false)
+            }
+            if (cleaning && android.media.audiofx.NoiseSuppressor.isAvailable()) {
+                noise = runCatching { android.media.audiofx.NoiseSuppressor.create(mic.audioSessionId)?.also { it.enabled = true } }.getOrNull()
+            }
+            // (1.14.0) quiet voices from across the table: the phone's automatic gain brings them up before they are heard
+            if (android.media.audiofx.AutomaticGainControl.isAvailable()) runCatching { gain = android.media.audiofx.AutomaticGainControl.create(mic.audioSessionId)?.also { it.enabled = true } }
             mic.startRecording()
             val buf = ShortArray(RATE / 10) // 100 ms
-            var named = 0L // her name in what's being said: the end of it is waited for (what comes after it)
+            val endPause = when (Store(context).configString("voicePace")) {
+                "slow" -> 24
+                "fast" -> 13
+                else -> 18
+            }
+            // (1.14.0, Emma: "los comandos tardan") a request that already has her name and three words or more is complete enough
+            // that the end is called sooner than for a name alone or a half sentence (the phone's/cloud's second pass fixes the words)
+            val quickPause = when (Store(context).configString("voicePace")) { "slow" -> 18; "fast" -> 8; else -> 11 }
+            val fragments = StringBuilder()
+            var start = 0L
+            var recognizedName = false
             var reads = 0
-            var lastPartial = ""
-            var changedAt = 0L
+            fun collect(said: JSONObject) {
+                val text = withVerb(withName(said, spot), said)
+                if (text.isBlank() || !mine(text, said)) return
+                if (fragments.isNotEmpty()) fragments.append(' ')
+                fragments.append(text)
+            }
+            val utt = java.io.ByteArrayOutputStream()
+            fun addPcm(b: ShortArray, n: Int) {
+                if (utt.size() > RATE * 2 * 20) return // (20 s at most)
+                val bytes = ByteArray(n * 2)
+                java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(b, 0, n)
+                utt.write(bytes)
+            }
+            fun deliver() {
+                val text = fragments.toString()
+                fragments.setLength(0)
+                recognizedName = false
+                start = 0L
+                val pcm = utt.toByteArray()
+                utt.reset()
+                if (text.isBlank()) return
+                val second = second
+                // (1.14.0) the sound goes a second time to the phone's own recognizer: what it writes goes first
+                if (second != null && onAlts != null) main.post {
+                    if (running && mine == gen) second.ask(pcm, text) { alts -> if (running && mine == gen) onAlts?.invoke(alts) }
+                } else main.post { if (running && mine == gen) onHeard(text) }
+            }
             var silent = 0
             var silencedSaid = false
             // (1.12.0, Emma: "mi cpu estaba al 85") her two listeners only get sound worth hearing: while the room is
             // quiet (under its own noise floor) they rest; the last 300 ms before a sound are handed over with it
-            var floor = 400.0
-            var hush = HANGOVER
+            var floor = 65.0
+            var hush = HANGOVER + 1
+            var feeding = false
             val before = ArrayDeque<ShortArray>()
             while (running && mine == gen) {
                 val n = mic.read(buf, 0, buf.size)
@@ -159,42 +222,42 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
                     Diag.add("W", "ears: the mic gives only silence (another app has it, or open the app once so Android lets her service use it)")
                     Ears.status = "silenced"
                 }
-                var peak = 0
-                for (i in 0 until n) { val v = kotlin.math.abs(buf[i].toInt()); if (v > peak) peak = v }
-                val sound = peak > maxOf(floor * 2.2, MIN_PEAK)
-                floor += (peak - floor) * if (sound) 0.002 else 0.05 // (a TV left on: slowly its level too)
+                var sum = 0
+                for (i in 0 until n) sum += kotlin.math.abs(buf[i].toInt())
+                val level = sum.toDouble() / n
+                val sound = level > maxOf(floor * 1.8, 70.0)
+                floor += (level - floor) * if (sound) 0.001 else 0.04
                 hush = if (sound) 0 else hush + 1
-                if (hush > HANGOVER && named == 0L) {
-                    // quiet: kept for a moment, in case it's the start of a word
+                val now = android.os.SystemClock.elapsedRealtime()
+                val complete = fragments.isNotEmpty() && Ears.namedIn(fragments.toString()) && fragments.trim().split(Regex("\\s+")).size >= 4
+                if (hush > (if (complete) quickPause else endPause) || (start > 0 && now - start > 18_000)) {
+                    if (feeding) collect(JSONObject(rec.finalResult))
+                    feeding = false
+                    deliver()
                     before.addLast(buf.copyOf(n))
                     if (before.size > 3) before.removeFirst()
                     continue
                 }
+                if (!feeding && hush > HANGOVER) {
+                    before.addLast(buf.copyOf(n))
+                    if (before.size > 3) before.removeFirst()
+                    continue
+                }
+                if (start == 0L) start = now
                 while (before.isNotEmpty()) {
                     val b = before.removeFirst()
+                    addPcm(b, b.size)
                     spot?.let { sp -> if (sp.acceptWaveForm(b, b.size)) spotted(JSONObject(sp.result)) }
                     rec.acceptWaveForm(b, b.size)
                 }
+                feeding = true
+                addPcm(buf, n)
                 spot?.let { sp -> if (sp.acceptWaveForm(buf, n)) spotted(JSONObject(sp.result)) }
                 if (rec.acceptWaveForm(buf, n)) {
-                    val said = JSONObject(rec.result)
-                    val text = withName(said, spot)
-                    named = 0L
-                    if (text.isNotEmpty() && running && mine(text, said)) main.post { onHeard(text) }
-                } else {
-                    val partial = JSONObject(rec.partialResult).optString("partial")
-                    // her name, and then nothing new for a moment: that's it (no need to wait for the model's own end).
-                    // (1.12.0) counted from the last new word, not from her name: "Oye Capri, ¿qué hora es?" said
-                    // slowly was cut after "qué"
-                    val now = System.currentTimeMillis()
-                    if (partial != lastPartial) { lastPartial = partial; changedAt = now }
-                    if (named == 0L && Ears.namedIn(partial)) named = now
-                    if (named > 0L && partial.isNotBlank() && (now - changedAt > 1200 || now - named > 9000)) {
-                        val said = JSONObject(rec.finalResult)
-                        val text = withName(said, spot)
-                        named = 0L
-                        if (text.isNotEmpty() && running && mine(text, said)) main.post { onHeard(text) }
-                    }
+                    collect(JSONObject(rec.result))
+                    // Keep a command together across short decoder segments, including a pause after «Capri».
+                    recognizedName = recognizedName || Ears.namedIn(fragments.toString())
+                    if (!recognizedName && !isAwake()) deliver()
                 }
             }
         } catch (t: Throwable) {
@@ -206,6 +269,10 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
                 main.post { onHeard("") }
             } // (her ears go on the old way)
         } finally {
+            echoCancellation = false
+            runCatching { echo?.release() }
+            runCatching { noise?.release() }
+            runCatching { gain?.release() }
             runCatching { mic?.stop() }
             runCatching { mic?.release() }
             runCatching { rec?.close() }
@@ -217,11 +284,19 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
     /** When the name listener last heard her name: its start and end in the sound (s), and when. */
     @Volatile private var nameAt: Triple<Double, Double, Long>? = null
 
+    /** The last command verb the name listener heard, with its time in the sound (start, end) and when. */
+    @Volatile private var verbAt: Triple<String, Pair<Double, Double>, Long>? = null
+
     private fun spotted(res: JSONObject) {
         val words = res.optJSONArray("result") ?: return
         for (i in 0 until words.length()) {
             val w = words.optJSONObject(i) ?: continue
-            if (Ears.namedIn(w.optString("word")) && w.optDouble("conf", 0.0) >= SPOT_CONF)
+            val word = w.optString("word")
+            // only the first verb after her name counts (a second one is just as likely a stray)
+            if (Ears.namedIn(word)) verbAt = null
+            else if (verbAt == null && VERBS.values.any { word in it } && w.optDouble("conf", 0.0) >= SPOT_CONF)
+                verbAt = Triple(word, w.optDouble("start") to w.optDouble("end"), System.currentTimeMillis())
+            if (Ears.namedIn(w.optString("word")) && w.optDouble("conf", 0.0) >= SPOT_NAME_CONF)
                 nameAt = Triple(w.optDouble("start"), w.optDouble("end"), System.currentTimeMillis())
         }
     }
@@ -251,8 +326,32 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
         return if (rest.isBlank()) "Capri" else "Capri, $rest"
     }
 
-    /** (1.12.0) Her name in your voice, when "only my voice" is on (VoiceId.kt); anything without her name goes on. */
-    private fun mine(text: String, said: JSONObject): Boolean = !Ears.namedIn(text) || VoiceId.accept(context, said.optJSONArray("spk"))
+    /**
+     * (1.14.0) The first thing said after her name, when the name listener heard a command verb right there and the big
+     * model wrote something else over it ("Capri, maja el volumen" with "baja" heard): the words over the verb's moment
+     * become the verb. Only within a second of her name, so a verb in the middle of a sentence changes nothing.
+     */
+    private fun withVerb(text: String, said: JSONObject): String {
+        val v = verbAt?.takeIf { System.currentTimeMillis() - it.third < 15_000 } ?: return text
+        val words = said.optJSONArray("result") ?: return text
+        if (!Ears.namedIn(text)) return text
+        var nameIdx = -1
+        for (i in 0 until words.length()) if (Ears.namedIn(words.optJSONObject(i)?.optString("word").orEmpty())) { nameIdx = i; break }
+        val next = words.optJSONObject(nameIdx + 1) ?: return text
+        if (nameIdx < 0) return text
+        val (verb, span) = v.first to v.second
+        // the word right after her name, in the very moment of the verb
+        val mid = (next.optDouble("start") + next.optDouble("end")) / 2
+        if (next.optString("word") == verb || mid < span.first - 0.15 || mid > span.second + 0.15) return text
+        verbAt = null
+        val out = (0 until words.length()).mapNotNull { i -> words.optJSONObject(i)?.optString("word")?.let { if (i == nameIdx + 1) verb else it } }
+        Diag.add("I", "ears: command verb \"$verb\" heard by the name listener over \"${next.optString("word")}\"")
+        return out.joinToString(" ")
+    }
+
+    /** Check the enrolled speaker for named commands and every continuous-conversation turn. */
+    private fun mine(text: String, said: JSONObject): Boolean =
+        (!Ears.namedIn(text) && !Ears.conversation) || VoiceId.accept(context, said.optJSONArray("spk"))
 
     /** The small speech models, one per language, from Vosk's own site (Apache 2.0). */
     object Models {
@@ -270,9 +369,23 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
             VoiceId.MODEL to "vosk-model-spk-0.4", // (1.12.0) voiceprints, for "only my voice"
         )
 
+        // SHA-256 of the official Alpha Cephei archives for these exact versions.
+        private val SHA256 = mapOf(
+            "vosk-model-small-de-0.15" to "b7e53c90b1f0a38456f4cd62b366ecd58803cd97cd42b06438e2c131713d5e43",
+            "vosk-model-small-en-us-0.15" to "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+            "vosk-model-small-es-0.42" to "09b239888f633ef2f0b4e09736e3d9936acfd810bc65d53fad45261762c6511f",
+            "vosk-model-small-fr-0.22" to "cabf6180e177eb9b3a9a9d43a437bd5e549f3a7d09525e5d69a3fed787be12ad",
+            "vosk-model-small-it-0.22" to "9ec65e75861d1c6c2e457cccd932705340dcdf233f5b239f00733b4de0bf3267",
+            "vosk-model-small-ja-0.22" to "efa092d280153a77615e9e0c7d7283e93e600de3d19d3bec686c57ef19d52eac",
+            "vosk-model-small-pt-0.3" to "6e1ce909032e1afa7a88e68a3d628ecafff302bdf195befab308826c395e93b7",
+            "vosk-model-small-ru-0.22" to "961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4",
+            "vosk-model-small-vn-0.4" to "efe5c8494212110471a79befc48c79da679e5b1fc52a4ffb500222ff86d622e5",
+            "vosk-model-spk-0.4" to "a74d8f51144484813e16af689bb0f916b7a111e2347f467c4933c1166097b5a7",
+        )
+
         fun dir(context: Context, lang: String) = File(context.filesDir, "ears/$lang")
         fun installed(context: Context, lang: String) =
-            File(dir(context, lang), ".ok").readTextOrNull()?.trim() == NAMES[lang]
+            SHA256[NAMES[lang]]?.let { File(dir(context, lang), ".ok").readTextOrNull()?.trim() == it } == true
 
         @Volatile var busy = ""      // the language being downloaded
             private set
@@ -282,9 +395,11 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
             private set
 
         /** Downloaded now if it isn't here, on Wi-Fi (or any network when [anyNetwork], you asked). */
+        @Synchronized
         fun fetch(context: Context, lang: String, anyNetwork: Boolean = false, done: (String?) -> Unit = {}) {
             val app = context.applicationContext
             val name = NAMES[lang] ?: return done("lang")
+            val sha256 = SHA256.getValue(name)
             if (installed(app, lang)) return done(null)
             if (busy.isNotEmpty()) return done("busy")
             val cm = app.getSystemService(ConnectivityManager::class.java)
@@ -301,15 +416,29 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
                         readTimeout = 30_000
                         instanceFollowRedirects = true
                     }
-                    check(conn.responseCode in 200..299) { "HTTP ${conn.responseCode}" }
-                    val total = conn.contentLengthLong.takeIf { it > 0 } ?: 50_000_000L
-                    var read = 0L
-                    val counting = object : java.io.FilterInputStream(conn.inputStream) {
-                        override fun read(b: ByteArray, off: Int, len: Int): Int = super.read(b, off, len).also {
-                            if (it > 0) { read += it; progress = (read * 100 / total).toInt().coerceIn(0, 99) }
+                    val archive = File(tmp, "archive.zip")
+                    try {
+                        check(conn.responseCode == 200) { "HTTP ${conn.responseCode}" }
+                        val limit = 100_000_000L
+                        val total = conn.contentLengthLong.takeIf { it > 0 } ?: 50_000_000L
+                        check(total <= limit) { "model size" }
+                        conn.inputStream.use { input ->
+                            archive.outputStream().use { out ->
+                                val buf = ByteArray(64 * 1024)
+                                var read = 0L
+                                while (true) {
+                                    val count = input.read(buf)
+                                    if (count < 0) break
+                                    read += count
+                                    check(read <= limit) { "model size" }
+                                    out.write(buf, 0, count)
+                                    progress = (read * 100 / total).toInt().coerceIn(0, 99)
+                                }
+                            }
                         }
-                    }
-                    ZipInputStream(counting.buffered()).use { zip ->
+                    } finally { conn.disconnect() }
+                    check(Updater.sha256(archive) == sha256) { "model SHA-256 mismatch" }
+                    ZipInputStream(archive.inputStream().buffered()).use { zip ->
                         val root = tmp.canonicalPath + File.separator
                         while (true) {
                             val e = zip.nextEntry ?: break
@@ -322,7 +451,8 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
                         }
                     }
                     check(File(tmp, "am").isDirectory || File(tmp, "am/final.mdl").isFile || File(tmp, "conf").isDirectory || File(tmp, "mfcc.conf").isFile) { "model" }
-                    File(tmp, ".ok").writeText(name)
+                    check(archive.delete()) { "archive cleanup" }
+                    File(tmp, ".ok").writeText(sha256)
                     dir.deleteRecursively()
                     dir.parentFile?.mkdirs()
                     check(tmp.renameTo(dir)) { "rename" }
@@ -346,12 +476,20 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
 
     companion object {
         private const val SPOT_CONF = 0.9
+        // Medido con ruido: a 0.9 el nombre se oye 4/12; a 0.8, 7/12 (con música 12/12 en ambos)
+        private const val SPOT_NAME_CONF = 0.8
         private const val HANGOVER = 12 // reads (1.2 s) of quiet after a sound still heard: her endpoint needs them
-        private const val MIN_PEAK = 400.0
+        // (1.14.0) her command verbs join her name in the name listener's grammar (tools/ci/wake_test.py: her name stays 12 of 12 and the
+        // verbs are heard 4 of 4). A verb in a sentence without a command can also show up, so one only counts right after her name.
+        private val VERBS = mapOf(
+            "es" to listOf("abre", "reproduce", "pon", "ponme", "llama", "apaga", "enciende", "prende", "busca", "pausa", "sube", "baja"),
+            "en" to listOf("open", "play", "call", "turn", "pause", "search"),
+        )
+        private fun verbs(lang: String) = VERBS[lang].orEmpty().joinToString(", ") { "\"$it\"" }
         // the name listener's words: only those its model knows (vi and ja have no "capri", they keep the first way)
         private val SPOT = mapOf(
-            "es" to "[\"oye capri\", \"hey capri\", \"capri\", \"[unk]\"]",
-            "en" to "[\"hey capri\", \"capri\", \"[unk]\"]",
+            "es" to "[\"oye capri\", \"hey capri\", \"capri\", ${verbs("es")}, \"[unk]\"]",
+            "en" to "[\"hey capri\", \"capri\", ${verbs("en")}, \"[unk]\"]",
             "fr" to "[\"capri\", \"[unk]\"]",
             "pt" to "[\"capri\", \"[unk]\"]",
             "de" to "[\"capri\", \"[unk]\"]",
@@ -359,5 +497,6 @@ class WakeWord(private val context: Context, private val onHeard: (String) -> Un
             "ru" to "[\"капри\", \"[unk]\"]",
         )
         private const val RATE = 16_000
+
     }
 }

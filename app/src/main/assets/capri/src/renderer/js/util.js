@@ -15,10 +15,11 @@ export const ease = {
 // her menu says otherwise (Animations: like Windows, full, reduced). Read live: `.matches`.
 const systemReduced = matchMedia('(prefers-reduced-motion: reduce)');
 export const reducedMotion = {
-  setting: 'auto', // 'auto' (like Windows), 'full' or 'reduced'
+  setting: 'auto', // 'auto', 'full', 'reduced' or 'off'
   get matches() {
-    return this.setting === 'reduced' || (this.setting === 'auto' && systemReduced.matches);
+    return this.setting === 'off' || this.setting === 'reduced' || (this.setting === 'auto' && systemReduced.matches);
   },
+  get still() { return this.setting === 'off'; },
   get system() {
     return systemReduced.matches;
   },
@@ -55,12 +56,13 @@ export function tween(target, to, ms, easing = ease.out) {
   for (const k of Object.keys(to)) from[k] = target[k];
   const start = performance.now();
   return new Promise((resolve) => {
-    if (ms <= 0) {
+    if (ms <= 0 || reducedMotion.still) {
       Object.assign(target, to);
       resolve();
       return;
     }
     const tick = () => {
+      if (reducedMotion.still) { Object.assign(target, to); resolve(); return; }
       const t = Math.min(1, (performance.now() - start) / ms);
       const e = easing(t);
       for (const k of Object.keys(to)) target[k] = lerp(from[k], to[k], e);

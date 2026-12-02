@@ -13,11 +13,13 @@ android {
         targetSdk = 35
         // Capri Android's own numbering (MAJOR.MINOR.PATCH), not the desktop's;
         // versionCode = MAJOR*10000 + MINOR*100 + PATCH, always above the old 5xx builds
-        versionCode = 11204
-        versionName = "1.12.4"
+        versionCode = 11300
+        versionName = "1.13.0"
         // Emma's beta channel (.github/workflows/beta.yml, Beta.kt): -PcapriBeta=N makes "<version>-beta.N",
         // same versionCode, so the release of that version later installs over it
         (project.findProperty("capriBeta") as String?)?.let { versionName += "-beta.$it" }
+        val betaBranch = (project.findProperty("capriBetaBranch") as? String)?.takeIf { it in setOf("next", "codex", "chromebook") } ?: "next"
+        buildConfigField("String", "BETA_BRANCH", "\"$betaBranch\"")
         // her service is only reachable from outside (adb, CI's screenshots) in debug builds
         manifestPlaceholders["serviceExported"] = "false"
     }
@@ -128,8 +130,10 @@ androidComponents {
 // (1.12.0) her passive ears (WakeWord.kt): Vosk, a small offline speech model that listens for her name all the
 // time without the recognizer's beeps. Its models are downloaded by the app (one per language), not bundled.
 dependencies {
+    testImplementation("junit:junit:4.13.2")
     implementation("com.alphacephei:vosk-android:0.3.75@aar")
     implementation("net.java.dev.jna:jna:5.18.1@aar")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0") // GPT Live (GptLive.kt): the Realtime API speaks WebSocket
     // (1.12.0) "Entrar con Google" for her account (Account.kt): Android's account picker
     implementation("androidx.credentials:credentials:1.3.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")

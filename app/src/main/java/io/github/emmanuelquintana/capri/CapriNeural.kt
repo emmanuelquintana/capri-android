@@ -192,6 +192,13 @@ object CapriNeural {
         return picked
     }
 
+    /** A verified existing model first; otherwise the best precision fitting RAM and free space. */
+    fun recommended(context: Context): Variant? {
+        val free = root(context).apply { mkdirs() }.usableSpace
+        val options = VARIANTS.map { VoiceSpace.Option(it.id, it.bytes, fits(context, it), installed(context, it)) }
+        return VoiceSpace.choose(options, free)?.let { picked -> VARIANTS.firstOrNull { it.id == picked.id } }
+    }
+
     // ---- (1.12.0) how fast each precision really is on this phone: seconds of work per second of voice ----
     private fun speedPrefs(context: Context) = context.applicationContext.getSharedPreferences("voice-speed", Context.MODE_PRIVATE)
     fun rtf(context: Context, v: Variant): Float = speedPrefs(context).getFloat(v.id, 0f)
@@ -299,6 +306,7 @@ object CapriNeural {
                     .setBufferSizeInBytes(bufferBytes)
                     .build()
                 t.setVolume(store.configNumber("voiceClipVolume", 1.0).toFloat().coerceIn(0f, 1f))
+                AudioRoutes.preferOutput(t)
                 if (ticket != generation.get()) { t.release(); return@execute }
                 track = t
                 // how much voice each sentence should take (12 audio tokens a second), for her percentage
@@ -377,14 +385,18 @@ object CapriNeural {
                         if (ticket != generation.get()) break
                         val sentence = sentences[n]
                         val s0 = SystemClock.elapsedRealtime()
-                        val hit = cacheGet(app, lang, sentence)
+                        val cachedAudio = cacheGet(app, lang, sentence)
+                        val hit = cachedAudio?.takeIf { VoiceAudioGuard.safe(it) }
+                        if (cachedAudio != null && hit == null) cacheFile(app, lang, sentence).delete()
                         val pcm = hit ?: synth(app, sentence, lang) { count -> pct(count, n) }
+                        require(VoiceAudioGuard.safe(pcm)) { "invalid voice audio" }
                         if (hit != null) cached++ else cachePut(app, lang, sentence, pcm)
                         genMs += SystemClock.elapsedRealtime() - s0
                         made += expected[n]
                         peak = maxOf(peak, Debug.getPss() * 1024L)
                         if (ticket != generation.get()) break
                         val out = if (fx != null) dspOnce(fx, pcm) else pcm
+                        require(VoiceAudioGuard.safe(out)) { "invalid voice audio" }
                         if (n == 0) {
                             firstAudio = SystemClock.elapsedRealtime() - started
                             lastPct = maxOf(lastPct, pctOf(made))
@@ -498,7 +510,7 @@ object CapriNeural {
 
     private fun cacheGet(app: Context, lang: String, text: String): FloatArray? = runCatching {
         val f = cacheFile(app, lang, text)
-        if (!f.isFile || f.length() < 4 || f.length() % 4 != 0L) return null
+        if (!f.isFile || f.length() < 4 || f.length() > 24_000L * 30 * 4 || f.length() % 4 != 0L) return null
         val b = ByteBuffer.wrap(f.readBytes()).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer()
         FloatArray(b.remaining()).also { b.get(it); f.setLastModified(System.currentTimeMillis()) }
     }.getOrNull()

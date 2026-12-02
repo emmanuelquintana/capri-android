@@ -20,7 +20,7 @@ import org.json.JSONObject
  *
  * Reusable: the steps live in assets/android/tour.json, one list per version. For a new version, change its
  * "id" (shown once per id) and its steps; this code stays. Each step names what to light up by a key the app
- * knows (MainActivity.tourTarget): "bar", "tab:<chat|news|community|games|style|cmds|settings>",
+ * knows (MainActivity.tourTarget): "bar", "tab:<chat|news|games|funcs|style|music|settings>", "news:<cmds|store>", "funcs:scan", "style:store", "search",
  * "settings:<group key>" (an entry of Ajustes), "voice:<get|test|engines|answers>" (on Ajustes de voz), and its words in es/en/fr/pt/ru (Spanish if one is missing).
  * Everything but that is dimmed; a tap on the dim does nothing (Siguiente or Saltar move on).
  */

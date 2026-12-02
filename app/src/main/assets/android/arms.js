@@ -6,7 +6,7 @@
 import { SPRITE } from '../capri/src/renderer/js/sprite.js';
 
 // the reaching arm's outline (SPRITE.armL), in her picture's pixels
-const ARM = [[0, 208], [101, 157.5], [101, 176.1], [50, 207.8], [50, 234], [0, 234]];
+const ARM = [[0, 208], [80, 168], [94, 151.7], [94, 189.2], [90, 192.3], [70, 200], [50, 215.8], [50, 264], [0, 264]];
 
 const made = new WeakMap();
 

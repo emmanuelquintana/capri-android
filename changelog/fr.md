@@ -2,6 +2,30 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.0
+
+- **✨ Nouveautés**
+- **Boutique de skins de la communauté :** Personnaliser propose des skins créées par la communauté. Chacune indique qui l’a dessinée et si elle est faite à la main ou avec l’IA ; donne-lui ton cœur, trie par les plus votées ou les plus récentes, cherche par nom et ajoute celle que tu veux (seule celle-là est téléchargée). Tu en as dessiné une ? Envoie-la depuis le formulaire web, accessible depuis la boutique.
+- **Mode Noël (facultatif) :** neige, petites lumières et phrases de Noël avec sa voix. Après la mise à jour, elle te demande si tu le veux.
+- **Garde-robe renouvelée :** quatre nouvelles tenues de Noël (pull, renne, Père Noël et casse-noisette), accessoires de Noël pour toutes les tenues, effets animés (neige, lumières, étoiles, cœurs, pétales, pluie de code et glitch), filtres par catégorie et étiquette « Nouveau ».
+- **3 nouveaux mini-jeux :** Attrape les cadeaux, Fusion et Course de dés.
+- **Scanner de sécurité (Fonctions) :** vérifie tes applis et les fichiers que tu choisis sans demander de permissions dangereuses. Il signale les points d’alerte et, avec ta clé VirusTotal gratuite, demande si des scanners connus les signalent (seule l’empreinte est envoyée, jamais le fichier). Il ne supprime ni ne bloque rien et n’est pas un antivirus complet.
+- **Recherche et menus mieux rangés :** en haut, une barre de recherche trouve n’importe quel réglage, fonction, commande ou tenue et t’y emmène directement. Les longs écrans démarrent repliés et « Commandes » est dans Nouveautés.
+- **Elle te comprend bien mieux :** elle corrige les ordres mal entendus (« maja el volumen »), comprend plus de façons de demander et gère mieux le bruit. Facultatif : un modèle Whisper dans le cloud (avec ta propre clé Groq ou OpenAI) pour ce que tu demandes après avoir dit son nom.
+- **Parler en direct :** le bouton 🎙 du Chat te permet de parler avec Capri comme lors d’un appel, et tu peux l’interrompre. Choisis le micro et la sortie de sa voix (haut-parleur ou casque).
+- **Voix plus rapide et 200 nouvelles phrases avec sa voix** (dont 55 de Noël), en espagnol et en anglais ; elles se téléchargent toutes seules à l’ouverture de l’appli.
+- **Tout à la voix :** maison connectée avec Home Assistant (« éteins les lumières »), alarmes et minuteurs, appels, actualités du jour et météo.
+- **Mode direct sans clé :** colle le lien de ta chaîne Twitch ou Kick, ou ton @pseudo TikTok, et Capri lit le chat de ton direct. YouTube Live, avec ta clé.
+- **Cercle pour chercher et photo dans le chat :** entoure quelque chose à l’écran ou envoie une photo et Capri te dit ce que c’est, le traduit ou l’envoie à Google Lens.
+- **Ton compte garde plus de choses :** les skins de la communauté, le mode Noël et tes réglages te suivent sur un autre appareil.
+- **Musique :** lecteur renouvelé avec tes listes Spotify et l’audio local ; cherche des morceaux sur TIDAL et Deezer.
+- **GPT Live (voix en temps réel, avec ta clé OpenAI) :** tu parles à voix haute avec Capri, en temps réel, et tu peux l’interrompre quand tu veux. Il ne démarre que si tu le demandes.
+- **Et aussi :** prise en charge des Chromebook, comment elle s’adresse à toi (pronoms et personnalité), pause rapide, notifications lues à voix haute, projection sur un autre écran, voix ElevenLabs et Ultra léger automatique sur les téléphones modestes.
+- **🛠️ Bugs corrigés**
+- L’appli se ferme moins toute seule et la permission de capture d’écran peut maintenant être acceptée.
+- L’icône d’une appli désinstallée ne reste plus flottante à l’écran.
+- La voix écarte l’audio endommagé avant de le lire.
+
 ## 1.12.4
 
 - **🛠️ Bugs corrigés**

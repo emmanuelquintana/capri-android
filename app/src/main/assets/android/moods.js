@@ -9,7 +9,8 @@
 
 import { FACES } from '../capri/src/renderer/js/panel.js';
 import { LINES } from '../capri/src/renderer/js/lines.js';
-import { on } from './native.js';
+import { on, send } from './native.js';
+import { dailyHeadline } from './news.js'; // (1.14.0) the day's headlines among her thoughts
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -303,7 +304,19 @@ export function moods({ cfg }) {
 
   // ---------- a thought of her own, now and then ----------
   let nextThought = Date.now() + rand(...THOUGHT_EVERY) * 60000;
-  function think() {
+  async function think() {
+    // (1.14.0, Emma: "que Capri siempre tenga noticias del día que dar con voz") often, her thought is a headline of today, out loud
+    if (cfg().dailyNews !== false && navigator.onLine !== false && Math.random() < 0.6) {
+      const lang = dev.brain?.lang || 'en';
+      const news = await dailyHeadline(lang);
+      if (news && free()) {
+        capri.perform?.(pick(['look', 'curious', 'gaze']), capri.towardCenter?.() || 1);
+        panel.say({ kind: 'info', face: 'look', line: news, hold: Math.min(14000, 6500 + news.length * 60) });
+        send('voice:say', { text: news.replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, ''), lang: { es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU', vi: 'vi-VN', ja: 'ja-JP', de: 'de-DE', it: 'it-IT' }[lang] || 'en-US' });
+        return;
+      }
+      if (!free()) return;
+    }
     const w = words();
     const h = new Date().getHours();
     const pool = h >= 6 && h < 10 ? [...w.thoughts, ...w.morning] : h >= 23 || h < 4 ? [...w.thoughts, ...w.night] : w.thoughts;

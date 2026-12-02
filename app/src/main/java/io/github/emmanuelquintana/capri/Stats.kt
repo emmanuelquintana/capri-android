@@ -12,13 +12,13 @@ import java.util.UUID
  * Capri", so she knows how many people use it. What goes: a random id made up here the first time
  * (never the phone's ANDROID_ID, an account or anything of the phone's), the app's version, its
  * language and Android's version. The website only counts it (it keeps neither the id nor the IP).
- * Off in Ajustes › Estadísticas anónimas. Errors are let go: tomorrow is another day.
+ * Only when enabled in Ajustes › Estadísticas anónimas. Errors are let go: tomorrow is another day.
  */
 object Stats {
     private const val URL_PING = "https://capri-web-sdkn.vercel.app/api/ping"
     private const val PREFS = "app"
 
-    fun enabled(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("stats", true)
+    fun enabled(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("stats", false)
 
     fun setEnabled(context: Context, on: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("stats", on).apply()
@@ -40,6 +40,7 @@ object Stats {
             .put("sdk", Build.VERSION.SDK_INT)
             .toString()
         Threads.make {
+            if (!enabled(context)) return@make
             runCatching {
                 val conn = (URL(URL_PING).openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"

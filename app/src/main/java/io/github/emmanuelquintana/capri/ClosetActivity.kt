@@ -41,7 +41,8 @@ class ClosetActivity : Activity() {
             webViewClient = object : WebViewClient() {
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                     if (request.url.host != HOST) return null
-                    return serve(request.url.path ?: "/")
+                    val path = request.url.path ?: "/"
+                    return Skins.serve(this@ClosetActivity, path) ?: serve(path)
                 }
 
                 // nothing but her own page here
@@ -68,10 +69,21 @@ class ClosetActivity : Activity() {
         }
         web = view
         setContentView(Hud.clearOfBars(this, view))
-        view.loadUrl("https://$HOST/android/closet.html")
+        view.loadUrl("https://$HOST/android/closet.html" + if (intent.getBooleanExtra(EXTRA_STORE, false)) "?store=1" else "")
     }
 
-    override fun onDestroy() {
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        val w = web ?: return super.onBackPressed()
+        w.evaluateJavascript("window.__closetBack ? window.__closetBack() : false") { closed ->
+            if (closed != "true" && !isFinishing) {
+                @Suppress("DEPRECATION")
+                super.onBackPressed()
+            }
+        }
+    }
+
+        override fun onDestroy() {
         web?.destroy()
         web = null
         super.onDestroy()
@@ -104,6 +116,7 @@ class ClosetActivity : Activity() {
         fun config(): String {
             val cfg = runCatching { JSONObject(Store(this@ClosetActivity).read(Store.CONFIG) ?: "{}") }.getOrElse { JSONObject() }
             val out = JSONObject().put("appLang", Lang.current(this@ClosetActivity))
+                .put("motion", cfg.optString("motion", "auto"))
             cfg.optJSONObject("look")?.let { out.put("look", it) }
             cfg.optJSONArray("unlocked")?.let { out.put("unlocked", it) }
             return out.toString()
@@ -137,9 +150,48 @@ class ClosetActivity : Activity() {
 
         @JavascriptInterface
         fun done() = runOnUiThread { finish() }
+
+        // ---- (1.13.0) the community store (store.js, Skins.kt) ----
+
+        /** The community skins on this phone, with their credits. */
+        @JavascriptInterface
+        fun skins(): String = Skins.list(this@ClosetActivity).toString()
+
+        /** Downloads one the store listed; answers window.__capriSkinDone(id, error). */
+        @JavascriptInterface
+        fun skinAdd(entry: String) {
+            val meta = runCatching { JSONObject(entry) }.getOrNull() ?: return
+            val id = meta.optString("id")
+            Threads.make {
+                val error = runCatching { Skins.add(this@ClosetActivity, meta) }.getOrElse { "error" }
+                runOnUiThread {
+                    web?.evaluateJavascript("window.__capriSkinDone && window.__capriSkinDone(${JSONObject.quote(id)}, ${if (error == null) "null" else JSONObject.quote(error)})", null)
+                }
+            }.start()
+        }
+
+        @JavascriptInterface
+        fun skinDrop(id: String) = Skins.drop(this@ClosetActivity, id)
+
+        /** The installation's id for the hearts (not the phone's). */
+        @JavascriptInterface
+        fun device(): String = Skins.device(this@ClosetActivity)
+
+        /** (1.13.0) Capri's website opened in the browser (the form to send your skin). Only her own site. */
+        @JavascriptInterface
+        fun openUrl(url: String) = runOnUiThread {
+            if (url.startsWith("https://capri-web-sdkn.vercel.app/")) {
+                runCatching { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
+            }
+        }
+
+        /** A beta: the store also shows its test skins. */
+        @JavascriptInterface
+        fun test(): Boolean = Beta.running || Beta.unlocked(this@ClosetActivity)
     }
 
     companion object {
         private const val HOST = "appassets.androidplatform.net"
+        const val EXTRA_STORE = "store"
     }
 }

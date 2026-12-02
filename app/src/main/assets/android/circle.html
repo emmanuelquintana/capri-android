@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Capri · Círculo para buscar</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0b10;color:#f5f5f0;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none}
+  #stage{position:fixed;inset:0}
+  canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+  #hint{position:fixed;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));padding:10px 14px;background:#0b0b10e6;border:1px solid #fcee0a;color:#fcee0a;font:700 15px system-ui;text-align:center;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+  #bar{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));display:none;gap:8px}
+  #bar button{flex:1;padding:14px 6px;border:0;font:800 15px system-ui;color:#0b0b10;background:#fcee0a;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+  #bar button.lens{background:#00f0ff}
+  #bar button.ghost{background:#3a3a46;color:#f5f5f0}
+</style></head>
+<body>
+<div id="stage"><canvas id="c"></canvas></div>
+<div id="hint"></div>
+<div id="bar"><button id="ask"></button><button id="lens" class="lens">Google Lens</button><button id="again" class="ghost"></button></div>
+<script>
+const T={
+ es:{hint:'Encierra con el dedo lo que quieras buscar',ask:'¿Qué es?',again:'Repetir',none:'No pude ver tu pantalla.'},
+ en:{hint:'Circle what you want to search with your finger',ask:'What is it?',again:'Redo',none:'I couldn’t see your screen.'},
+ fr:{hint:'Entoure du doigt ce que tu veux chercher',ask:'C’est quoi ?',again:'Refaire',none:'Je n’ai pas pu voir ton écran.'},
+ pt:{hint:'Circule com o dedo o que quer pesquisar',ask:'O que é?',again:'Refazer',none:'Não consegui ver sua tela.'},
+ ru:{hint:'Обведи пальцем то, что хочешь найти',ask:'Что это?',again:'Заново',none:'Не удалось увидеть экран.'},
+ vi:{hint:'Khoanh tròn thứ bạn muốn tìm bằng ngón tay',ask:'Đó là gì?',again:'Làm lại',none:'Mình không xem được màn hình.'},
+ ja:{hint:'調べたいものを指で囲んでね',ask:'これは何？',again:'やり直す',none:'画面を見られなかった。'},
+ de:{hint:'Umkreise mit dem Finger, was du suchen willst',ask:'Was ist das?',again:'Nochmal',none:'Ich konnte deinen Bildschirm nicht sehen.'},
+ it:{hint:'Cerchia col dito ciò che vuoi cercare',ask:'Cos’è?',again:'Rifai',none:'Non sono riuscita a vedere lo schermo.'}};
+let lang='en';try{lang=JSON.parse(CapriPage.info()).lang||'en'}catch(e){}
+const t=T[lang]||T.en;
+const $=id=>document.getElementById(id);
+$('hint').textContent=t.hint;$('ask').textContent=t.ask;$('again').textContent=t.again;
+const cv=$('c'),g=cv.getContext('2d');
+const img=new Image();let box={x:0,y:0,w:0,h:0},k=1,pts=[],drawing=false;
+function fit(){
+  const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;g.setTransform(r,0,0,r,0,0);
+  k=Math.min(innerWidth/img.width,innerHeight/img.height);
+  box={w:img.width*k,h:img.height*k};box.x=(innerWidth-box.w)/2;box.y=(innerHeight-box.h)/2;draw();
+}
+function draw(){
+  g.clearRect(0,0,innerWidth,innerHeight);
+  g.drawImage(img,box.x,box.y,box.w,box.h);
+  if(pts.length){
+    g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,innerWidth,innerHeight);
+    g.save();g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();g.clip();
+    g.drawImage(img,box.x,box.y,box.w,box.h);g.restore();
+    g.lineJoin='round';g.lineCap='round';g.lineWidth=5;g.strokeStyle='#fcee0a';g.shadowColor='#fcee0a';g.shadowBlur=14;
+    g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));if(!drawing)g.closePath();g.stroke();g.shadowBlur=0;
+  }
+}
+function pos(e){return{x:e.clientX,y:e.clientY}}
+cv.addEventListener('pointerdown',e=>{if($('bar').style.display==='flex')return;drawing=true;pts=[pos(e)];cv.setPointerCapture(e.pointerId);$('hint').style.display='none';draw()});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;pts.push(pos(e));draw()});
+cv.addEventListener('pointerup',()=>{
+  if(!drawing)return;drawing=false;
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+  if(pts.length<8||Math.max(...xs)-Math.min(...xs)<30||Math.max(...ys)-Math.min(...ys)<30){pts=[];$('hint').style.display='';draw();return}
+  draw();$('bar').style.display='flex';
+});
+function crop(){
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+  const pad=14;
+  let x0=Math.max(box.x,Math.min(...xs)-pad),y0=Math.max(box.y,Math.min(...ys)-pad);
+  let x1=Math.min(box.x+box.w,Math.max(...xs)+pad),y1=Math.min(box.y+box.h,Math.max(...ys)+pad);
+  const sx=(x0-box.x)/k,sy=(y0-box.y)/k,sw=(x1-x0)/k,sh=(y1-y0)/k;
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw));c.height=Math.max(1,Math.round(sh));
+  c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.9).split(',')[1];
+}
+const finish=a=>{try{CapriPage.circleDone(a,crop())}catch(e){CapriPage.done()}};
+$('ask').onclick=()=>finish('ask');$('lens').onclick=()=>finish('lens');
+$('again').onclick=()=>{pts=[];$('bar').style.display='none';$('hint').style.display='';draw()};
+window.capriBack=()=>{if(pts.length){$('again').onclick();return true}return false};
+const shot=CapriPage.shot();
+if(!shot){$('hint').textContent=t.none;setTimeout(()=>CapriPage.done(),1800)}
+else{img.onload=fit;img.src='data:image/jpeg;base64,'+shot;addEventListener('resize',fit)}
+</script></body></html>

@@ -2,6 +2,30 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.0
+
+- **✨ Tính năng mới**
+- **Cửa hàng skin của cộng đồng:** Cá nhân hóa giờ có các skin do cộng đồng làm. Mỗi skin cho biết ai thiết kế và vẽ tay hay làm bằng AI; thả tim, sắp theo được bình chọn nhiều nhất hoặc mới nhất, tìm theo tên và thêm skin bạn thích (chỉ tải skin đó). Bạn đã vẽ một skin? Gửi qua biểu mẫu trên web, mở từ cửa hàng.
+- **Chế độ Giáng sinh (tùy chọn):** tuyết, đèn nhấp nháy và những câu chúc Giáng sinh bằng giọng của cô ấy. Sau khi cập nhật, cô ấy sẽ hỏi bạn có muốn bật không.
+- **Tủ đồ được làm mới:** bốn bộ đồ Giáng sinh mới (áo len, tuần lộc, ông già Noel và kẹp hạt dẻ), phụ kiện Giáng sinh cho mọi bộ, hiệu ứng chuyển động (tuyết, đèn, sao, trái tim, cánh hoa, mưa mã và glitch), bộ lọc theo danh mục và nhãn «Mới».
+- **3 trò chơi nhỏ mới:** Bắt quà, Gộp số và Đua xúc xắc.
+- **Trình quét bảo mật (Chức năng):** kiểm tra ứng dụng và tệp bạn chọn mà không cần quyền nguy hiểm. Cảnh báo các dấu hiệu đáng ngờ và, với khóa VirusTotal miễn phí của bạn, hỏi xem các trình quét quen thuộc có gắn cờ không (chỉ gửi dấu vân tay, không bao giờ gửi tệp). Không xóa hay chặn gì và không phải phần mềm diệt virus đầy đủ.
+- **Tìm kiếm và menu gọn gàng hơn:** ở trên cùng có thanh tìm kiếm tìm bất kỳ cài đặt, chức năng, lệnh hay bộ đồ nào và đưa bạn đến thẳng đó. Các màn hình dài mặc định thu gọn và «Lệnh» nằm trong Có gì mới.
+- **Cô ấy hiểu bạn tốt hơn nhiều:** sửa các lệnh nghe nhầm («maja el volumen»), hiểu nhiều cách nói hơn và xử lý tiếng ồn tốt hơn. Tùy chọn: mô hình Whisper trên đám mây (dùng khóa Groq hoặc OpenAI của bạn) cho những gì bạn nhờ sau khi gọi tên cô ấy.
+- **Nói chuyện trực tiếp:** nút 🎙 trong Chat cho phép bạn trò chuyện với Capri như đang gọi điện, và bạn có thể ngắt lời cô ấy. Chọn micro và nơi phát giọng nói (loa hoặc tai nghe).
+- **Giọng nói nhanh hơn và 200 câu mới bằng giọng của cô ấy** (55 câu Giáng sinh), bằng tiếng Tây Ban Nha và tiếng Anh; tự tải khi bạn mở ứng dụng.
+- **Mọi thứ bằng giọng nói:** nhà thông minh với Home Assistant («tắt đèn đi»), báo thức và hẹn giờ, cuộc gọi, tin tức trong ngày và thời tiết.
+- **Chế độ phát trực tiếp không cần khóa:** dán liên kết kênh Twitch hoặc Kick, hay @tên người dùng TikTok, và Capri đọc khung chat buổi phát. YouTube Live dùng khóa của bạn.
+- **Khoanh vùng để tìm kiếm và ảnh trong chat:** khoanh một thứ trên màn hình hoặc gửi ảnh, Capri sẽ cho biết đó là gì, dịch hoặc gửi sang Google Lens.
+- **Tài khoản lưu nhiều hơn:** skin cộng đồng, chế độ Giáng sinh và cài đặt của bạn đi theo sang thiết bị khác.
+- **Âm nhạc:** trình phát được làm mới với danh sách Spotify và âm thanh trong máy; tìm bài hát trên TIDAL và Deezer.
+- **GPT Live (giọng nói thời gian thực, dùng khóa OpenAI của bạn):** bạn nói chuyện thành tiếng với Capri theo thời gian thực và có thể ngắt lời bất cứ lúc nào. Chỉ bắt đầu khi bạn yêu cầu.
+- **Và nhiều hơn nữa:** hỗ trợ Chromebook, cách cô ấy xưng hô với bạn (đại từ và tính cách), tạm dừng nhanh, đọc thông báo thành tiếng, chiếu sang màn hình khác, giọng ElevenLabs và chế độ Siêu nhẹ tự động trên điện thoại yếu.
+- **🛠️ Đã sửa lỗi**
+- Ứng dụng ít tự đóng hơn và đã có thể chấp nhận quyền ghi màn hình.
+- Biểu tượng của ứng dụng đã gỡ không còn lơ lửng trên màn hình.
+- Giọng nói loại bỏ âm thanh bị hỏng trước khi phát.
+
 ## 1.12.4
 
 - **🛠️ Lỗi đã sửa**
