@@ -2,6 +2,14 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.13.3
+
+- **🛠 Errori corretti**
+- **Canzoni e audio nella chat:** ora puoi mandarle qualsiasi canzone (MP3, M4A, FLAC, OGG…), di qualsiasi dimensione, e lei l'ascolta; prima diceva di non poter leggere quel tipo di file.
+- **Guarda il mio schermo:** il pulsante della chat funziona di nuovo; prima diventava blu e non succedeva nulla.
+- **Scheda Musica:** aggiungendo canzoni, il selettore di file mostra anche quelle che il telefono salva con un altro tipo di audio.
+- **Libreria completa:** si vedono tutte le tue canzoni, non solo le prime 60; un pulsante in fondo ne mostra altre.
+
 ## 1.13.2
 
 - **🛠 Errori corretti**

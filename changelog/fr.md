@@ -2,6 +2,14 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.3
+
+- **🛠 Bugs corrigés**
+- **Chansons et audios dans le chat :** tu peux maintenant lui envoyer n'importe quelle chanson (MP3, M4A, FLAC, OGG…), de toute taille, et elle l'écoute ; avant, elle disait ne pas pouvoir lire ce type de fichier.
+- **Regarde mon écran :** le bouton du chat refonctionne ; avant, il devenait bleu et rien ne se passait.
+- **Onglet Musique :** en ajoutant des chansons, le sélecteur de fichiers montre aussi celles que ton téléphone range sous un autre type d'audio.
+- **Bibliothèque complète :** toutes tes chansons s'affichent, pas seulement les 60 premières ; un bouton en bas en montre plus.
+
 ## 1.13.2
 
 - **🛠 Bugs corrigés**
