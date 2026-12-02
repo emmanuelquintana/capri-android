@@ -2,6 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.2
+
+- **🛠 Bugs fixed**
+- **Wardrobe:** the gothic dress now shows whole on its right side; part of the skirt was missing.
+- **1-hand skins:** when you wear a skin like Ichigo, the second arm's sleeve is now as wide as the first one's.
+
 ## 1.13.1
 
 - **🛠 Bugs fixed**

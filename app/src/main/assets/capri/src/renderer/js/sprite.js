@@ -163,7 +163,8 @@ float armL(vec2 s) {
 }
 
 // the mirrored arm skips the first strip of the shoulder: an outfit's collar frill sits there and floated loose on her right
-float armR(vec2 s) { return (uOwn > 0.5 || s.x > 94.0) ? 0.0 : armL(s); }
+// (1.13.2) a community skin (uRaise > 0) draws its sleeve to the shoulder: the mirrored one was narrower than the left
+float armR(vec2 s) { return (uOwn > 0.5 || s.x > (uRaise > 0.0 ? 101.0 : 94.0)) ? 0.0 : armL(s); }
 vec2 mirrorArm(vec2 s) { return vec2(MIRROR - s.x, s.y); }
 
 // An arm drawn longer than it is (anime exaggeration, so a reach reads past the mane):

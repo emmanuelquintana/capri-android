@@ -2,6 +2,12 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.13.2
+
+- **🛠 Behobene Fehler**
+- **Kleiderschrank:** Das Gothic-Kleid ist rechts jetzt vollständig zu sehen; ein Teil des Rocks fehlte.
+- **Ein-Hand-Skins:** Trägt man einen Skin wie Ichigo, ist der Ärmel des zweiten Arms jetzt so breit wie der des ersten.
+
 ## 1.13.1
 
 - **🛠 Behobene Fehler**

@@ -2,6 +2,12 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.13.2
+
+- **🛠 Errori corretti**
+- **Guardaroba:** l'abito gotico ora si vede intero sul lato destro; mancava una parte della gonna.
+- **Skin a una mano:** indossando una skin come Ichigo, la manica del secondo braccio è ora larga quanto quella del primo.
+
 ## 1.13.1
 
 - **🛠 Errori corretti**
