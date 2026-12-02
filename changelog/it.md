@@ -4,6 +4,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 
 ## 1.13.0
 
+- **Scanner di sicurezza (Funzioni):** controlla le tue app e qualsiasi file scelto senza chiedere permessi pericolosi (le banche si fidano ancora di Capri). Legge i segnali d'allarme di ogni app (non da uno store, servizio di accessibilità, amministratore del dispositivo, legge gli SMS…) e, se incolli la tua chiave VirusTotal gratuita, chiede se scanner noti segnalano l'app o il file: viene inviata solo l'impronta (SHA-256), mai il file. Non cancella né blocca nulla; decidi tu nelle Impostazioni di Android. Non è un antivirus completo.
+- Correzione: scegliere un file per la chat e caricare una skin usavano lo stesso codice interno e potevano confondersi.
 - **Capisce molto meglio ciò che dici:** ciò che sentono le sue orecchie passive (piccolo modello offline) viene trascritto di nuovo dal riconoscimento vocale del telefono, molto più preciso, con la lingua fissata e i tuoi comandi come suggerimento; il microfono alza da solo le voci basse. Se il telefono non lo permette, funziona come prima.
 - **Udito più fine, con la tua chiave (facoltativo):** nelle impostazioni vocali puoi attivare che ciò che chiedi dopo il suo nome sia scritto da un modello Whisper nel cloud, con la tua chiave Groq (gratuita) o OpenAI. Dal telefono esce solo l'audio di quella richiesta, mai l'ascolto passivo, e funziona su qualsiasi Android. Se fallisce, tutto va avanti come prima.
 - **Comandi sentiti male, perdonati:** se il riconoscitore scrive «maja el volumen» o «alo whatsapp», Capri lo porta al comando più simile (ora, data, musica, volume, torcia, meteo, aprire app) quando il testo così com'è non viene capito, senza toccare ciò che è per la sua IA.
