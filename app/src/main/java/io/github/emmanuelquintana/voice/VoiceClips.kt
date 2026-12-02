@@ -214,6 +214,7 @@ class CapriVoiceClipPlayer(private val library: VoiceClipLibrary) : AutoCloseabl
         val clip = library.findClip(eventId, language, emotion, allowedVariants) ?: return ClipPlaybackResult.NEEDS_TTS
         if (active != null) return ClipPlaybackResult.BUSY
         val player = MediaPlayer()
+        io.github.emmanuelquintana.capri.AudioRoutes.preferOutput(player)
         active = player
         fun emit(state: VoicePlaybackState, position: Int = 0, error: String? = null) {
             onEvent(VoicePlaybackEvent(requestId, state, clip, position, error = error))

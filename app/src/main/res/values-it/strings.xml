@@ -181,6 +181,17 @@
         <item>“Capri, sdoppiati” (o allarga due dita su di lei) · “tornate insieme”</item>
         <item>#Tutto il resto</item>
         <item>Tutto il resto va alla sua IA e risponde ad alta voce: “Capri, raccontami una barzelletta”, “Capri, come si dice gatto in giapponese?”</item>
+            <item>#Altre cose che puoi chiederle</item>
+        <item>«Capri, cerchia per cercare» (cerchia qualcosa sullo schermo e ti dice cos’è)</item>
+        <item>«Capri, ascolta questo video» (sente cosa sta suonando e te lo racconta)</item>
+        <item>«Capri, che tempo fa?» · «domani piove?»</item>
+        <item>«Capri, dimmi le notizie»</item>
+        <item>«Capri, chiama mamma» · «Capri, metti una sveglia alle 7»</item>
+        <item>«Capri, spegni le luci» (con il tuo Home Assistant)</item>
+        <item>«Capri, cambia la musica in…» (anche le tue canzoni scaricate)</item>
+        <item>«Capri, metti in vibrazione» · «suono normale»</item>
+        <item>«Capri, controlla le mie app» · «Capri, canta» · «Capri, cortocircuito»</item>
+        <item>Tocca 🎙 nella sua chat per parlarle dal vivo, come in una chiamata.</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="one">%d modifica · tocca per vederla</item>
@@ -1009,4 +1020,8 @@
     <string name="cv_uptodate">La tua voce è già aggiornata (%1$s)</string>
     <string name="perf_ultra_hint">Modalità ultra leggera (telefoni molto modesti): Leggera + Animazioni disattivate. Capri resta ferma e parla con i dialoghi.</string>
     <string name="perf_ultra">Ultra leggero</string>
+    <string name="chat_live">Parla dal vivo</string>
+    <string name="chat_live_stop">Smetti di parlare dal vivo</string>
+    <string name="out_route">Uscita della sua voce</string>
+    <string name="out_route_how">Da dove esce la sua voce: automatico (decide Android), altoparlante del telefono o cuffie.</string>
 </resources>

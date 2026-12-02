@@ -141,6 +141,20 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             isClickable = true
             setOnClickListener { send() }
         }
+        // (1.13.0, Emma: "un botón para hablar con Capri en vivo, como una llamada") one tap and she listens without her name and
+        // answers out loud in short sentences; you can talk over her; it stops with a second tap (or by itself after 3 minutes of silence)
+        liveBtn = ui.text("🎙", 20f, Hud.YELLOW, ui.head).apply {
+            gravity = Gravity.CENTER
+            contentDescription = a.getString(R.string.chat_live)
+            isClickable = true
+            setOnClickListener {
+                Ears.setConversation(a, !Ears.conversation)
+                if (!Ears.conversation && !wasLive) android.widget.Toast.makeText(a, R.string.talk_need, android.widget.Toast.LENGTH_LONG).show()
+                paintLive()
+            }
+        }
+        paintLive()
+        input.addView(liveBtn, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(46)).apply { leftMargin = ui.dpi(8) })
         input.addView(sendBtn, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(46)).apply { leftMargin = ui.dpi(8) })
         // (1.13.0, community: "el png de Capri sentada en lateral sobre la barra de texto") she sits on the line to write in
         root.addView(ImageView(a).apply {
@@ -157,7 +171,19 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     /** Room under the line to write in: the pill bar, or the keyboard (then the bar is hidden). */
     fun setBottom(px: Int) = input.setPadding(ui.dpi(12), ui.dpi(8), ui.dpi(12), px)
 
+    private lateinit var liveBtn: TextView
+    private var wasLive = false
+    private val liveTick = object : Runnable { override fun run() { paintLive(); liveBtn.postDelayed(this, 1500) } }
+    private fun paintLive() {
+        wasLive = Ears.conversation
+        liveBtn.background = if (wasLive) Hud.Plate(Hud.GREEN, Hud.MANE, Hud.MANE, cut = ui.dp(8f), stroke = 0f, offset = ui.dp(3f))
+            else Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(8f), stroke = ui.dp(1f), offset = 0f)
+        liveBtn.setTextColor(if (wasLive) Hud.INK else Hud.YELLOW)
+        liveBtn.contentDescription = a.getString(if (wasLive) R.string.chat_live_stop else R.string.chat_live)
+    }
+
     fun onShow() {
+        liveBtn.removeCallbacks(liveTick); liveBtn.post(liveTick)
         if (waiting == null) load()
         AppChat.listener = { answered(it) }
         AppChat.partialListener = { id, text -> partial(id, text) }

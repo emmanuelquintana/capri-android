@@ -1,155 +1,205 @@
 {
   "_como": "Vista guiada de lo nuevo (Tour.kt). Para una versión nueva: cambia el id (se muestra una vez por id) y los pasos. target: bar | tab:<chat|news|community|games|funcs|style|cmds|settings> | settings:<personal|voice|perms|ai|modes|phone|report>. Textos en los 9 idiomas (es/en/fr/pt/ru/vi/ja/de/it) (si falta uno, va en español).",
-  "id": "1.12.0",
+  "id": "1.13.0",
   "steps": [
     {
       "target": "tab:chat",
       "title": {
-        "es": "Mira qué voz habla",
-        "en": "See which voice talks",
-        "fr": "Vois quelle voix parle",
-        "pt": "Veja qual voz fala",
-        "ru": "Смотри, какой голос говорит",
-        "vi": "Xem giọng nào đang nói",
-        "ja": "どの声が話しているか",
-        "de": "Sieh, welche Stimme spricht",
-        "it": "Guarda quale voce parla"
+        "es": "Háblale en vivo, mándale fotos",
+        "en": "Talk live, send her photos",
+        "fr": "Parle-lui en direct, envoie-lui des photos",
+        "pt": "Fale ao vivo, mande fotos",
+        "ru": "Говори вживую, шли фото",
+        "vi": "Nói trực tiếp, gửi ảnh",
+        "ja": "ライブで話す・写真を送る",
+        "de": "Sprich live, schick Fotos",
+        "it": "Parlale dal vivo, mandale foto"
       },
       "text": {
-        "es": "Debajo de cada respuesta, un color te dice con qué voz habla: azul la nube (Fish), verde su voz del teléfono, amarillo sus frases grabadas y gris la voz de tu teléfono.",
-        "en": "Under each answer, a color tells you which voice she's using: blue the cloud (Fish), green her voice on the phone, yellow her recorded phrases and gray your phone's voice.",
-        "fr": "Sous chaque réponse, une couleur te dit quelle voix elle utilise : bleu le cloud (Fish), vert sa voix sur le téléphone, jaune ses phrases enregistrées et gris la voix de ton téléphone.",
-        "pt": "Embaixo de cada resposta, uma cor mostra qual voz ela usa: azul a nuvem (Fish), verde a voz dela no celular, amarelo as frases gravadas e cinza a voz do seu celular.",
-        "ru": "Под каждым ответом цвет показывает, каким голосом она говорит: синий — облако (Fish), зелёный — её голос в телефоне, жёлтый — записанные фразы, серый — голос телефона.",
-        "vi": "Dưới mỗi câu trả lời, màu sắc cho biết cô ấy dùng giọng nào: xanh dương là đám mây (Fish), xanh lá là giọng trên điện thoại, vàng là câu thu sẵn, xám là giọng điện thoại của bạn.",
-        "ja": "各返信の下の色で、どの声か分かります。青はクラウド（Fish）、緑は端末内の彼女の声、黄色は録音フレーズ、灰色はあなたの端末の声。",
-        "de": "Unter jeder Antwort zeigt eine Farbe, welche Stimme sie nutzt: Blau die Cloud (Fish), Grün ihre Stimme auf dem Handy, Gelb ihre aufgenommenen Sätze und Grau die Stimme deines Handys.",
-        "it": "Sotto ogni risposta un colore ti dice che voce usa: blu il cloud (Fish), verde la sua voce sul telefono, giallo le frasi registrate e grigio la voce del tuo telefono."
-      }
-    },
-    {
-      "target": "settings:voice",
-      "title": {
-        "es": "Su voz real y «Oye Capri»",
-        "en": "Her real voice and \"Hey Capri\"",
-        "fr": "Sa vraie voix et « Dis Capri »",
-        "pt": "A voz real dela e «Ei Capri»",
-        "ru": "Её настоящий голос и «Эй, Капри»",
-        "vi": "Giọng thật và «Này Capri»",
-        "ja": "本物の声と「ねえカプリ」",
-        "de": "Ihre echte Stimme und „Hey Capri“",
-        "it": "La sua vera voce e «Ehi Capri»"
-      },
-      "text": {
-        "es": "Aquí pegas tu clave de Fish Audio para su voz en la nube (el modelo gratis basta) y enciendes «Oye Capri», que escucha su nombre sin pitidos y sin internet.",
-        "en": "Paste your Fish Audio key here for her cloud voice (the free model is enough) and turn on \"Hey Capri\", which listens for her name with no beeps and no internet.",
-        "fr": "Colle ici ta clé Fish Audio pour sa voix cloud (le modèle gratuit suffit) et active « Dis Capri », qui écoute son nom sans bips et sans internet.",
-        "pt": "Cole aqui sua chave da Fish Audio para a voz na nuvem (o modelo grátis basta) e ative «Ei Capri», que escuta o nome dela sem bipes e sem internet.",
-        "ru": "Вставь сюда ключ Fish Audio для облачного голоса (хватит бесплатной модели) и включи «Эй, Капри» — она слышит своё имя без писков и без интернета.",
-        "vi": "Dán khóa Fish Audio ở đây cho giọng trên mây (mô hình miễn phí là đủ) và bật «Này Capri», nghe tên cô ấy không tiếng bíp và không cần mạng.",
-        "ja": "ここに Fish Audio のキーを貼るとクラウドの声に（無料モデルで十分）。「ねえカプリ」をオンにすると、ビープ音もネットもなしで名前を聞き取ります。",
-        "de": "Füg hier deinen Fish-Audio-Schlüssel für ihre Cloud-Stimme ein (das kostenlose Modell reicht) und schalte „Hey Capri“ ein: sie hört ihren Namen ohne Pieptöne und ohne Internet.",
-        "it": "Incolla qui la tua chiave Fish Audio per la voce cloud (basta il modello gratuito) e attiva «Ehi Capri», che sente il suo nome senza bip e senza internet."
-      }
-    },
-    {
-      "target": "settings:ai",
-      "title": {
-        "es": "Tu IA y su modelo",
-        "en": "Your AI and its model",
-        "fr": "Ton IA et son modèle",
-        "pt": "Sua IA e o modelo",
-        "ru": "Твой ИИ и модель",
-        "vi": "AI và mô hình",
-        "ja": "AI とモデル",
-        "de": "Deine KI und ihr Modell",
-        "it": "La tua IA e il modello"
-      },
-      "text": {
-        "es": "Guarda varias claves y elige el modelo de cada una. Si una IA está llena, pasa sola a otra.",
-        "en": "Save several keys and pick the model for each. If one AI is full, she moves to another on her own.",
-        "fr": "Garde plusieurs clés et choisis le modèle de chacune. Si une IA est pleine, elle passe seule à une autre.",
-        "pt": "Salve várias chaves e escolha o modelo de cada uma. Se uma IA estiver cheia, ela passa para outra sozinha.",
-        "ru": "Сохрани несколько ключей и выбери модель для каждого. Если ИИ перегружен, она сама переходит на другой.",
-        "vi": "Lưu nhiều khóa và chọn mô hình cho từng khóa. Nếu một AI bị đầy, cô ấy tự chuyển sang AI khác.",
-        "ja": "キーを複数保存して、それぞれのモデルを選べます。混んでいたら自動で別の AI へ。",
-        "de": "Speichere mehrere Schlüssel und wähle für jeden das Modell. Ist eine KI voll, wechselt sie von selbst.",
-        "it": "Salva più chiavi e scegli il modello di ognuna. Se un'IA è piena, passa da sola a un'altra."
-      }
-    },
-    {
-      "target": "tab:funcs",
-      "title": {
-        "es": "Funciones",
-        "en": "Features",
-        "fr": "Fonctions",
-        "pt": "Funções",
-        "ru": "Функции",
-        "vi": "Chức năng",
-        "ja": "機能",
-        "de": "Funktionen",
-        "it": "Funzioni"
-      },
-      "text": {
-        "es": "Modo sueño, tus clases y lo que te cuida, todo en una pestaña nueva.",
-        "en": "Sleep mode, your classes and what looks after you, all in a new tab.",
-        "fr": "Mode sommeil, tes cours et ce qui prend soin de toi, dans un nouvel onglet.",
-        "pt": "Modo sono, suas aulas e o que cuida de você, tudo numa aba nova.",
-        "ru": "Режим сна, твои занятия и забота о тебе — всё в новой вкладке.",
-        "vi": "Chế độ ngủ, lịch học và những gì chăm sóc bạn, tất cả trong một tab mới.",
-        "ja": "スリープモード、授業、あなたを気づかう機能を新しいタブにまとめました。",
-        "de": "Schlafmodus, deine Kurse und was auf dich aufpasst, alles in einem neuen Tab.",
-        "it": "Modalità sonno, le tue lezioni e ciò che si prende cura di te, in una nuova scheda."
-      }
-    },
-    {
-      "target": "settings:personal",
-      "title": {
-        "es": "Tu cuenta y tu perfil",
-        "en": "Your account and profile",
-        "fr": "Ton compte et ton profil",
-        "pt": "Sua conta e seu perfil",
-        "ru": "Аккаунт и профиль",
-        "vi": "Tài khoản và hồ sơ",
-        "ja": "アカウントとプロフィール",
-        "de": "Konto und Profil",
-        "it": "Account e profilo"
-      },
-      "text": {
-        "es": "Entra con Google o tu correo: tu chat, su memoria y tus ajustes se guardan solos. Pon tu foto y tu nombre, también en el chat.",
-        "en": "Sign in with Google or your email: your chat, her memory and your settings save themselves. Add your photo and name, also in the chat.",
-        "fr": "Connecte-toi avec Google ou ton e-mail : ton chat, sa mémoire et tes réglages s'enregistrent seuls. Mets ta photo et ton nom, aussi dans le chat.",
-        "pt": "Entre com Google ou seu e-mail: seu chat, a memória dela e seus ajustes são salvos sozinhos. Coloque sua foto e seu nome, também no chat.",
-        "ru": "Войди через Google или почту: чат, её память и настройки сохраняются сами. Добавь фото и имя — они видны и в чате.",
-        "vi": "Đăng nhập bằng Google hoặc email: chat, trí nhớ của cô ấy và cài đặt tự được lưu. Thêm ảnh và tên của bạn, cả trong chat.",
-        "ja": "Google かメールでログインすると、チャット・記憶・設定が自動保存。写真と名前はチャットにも表示されます。",
-        "de": "Melde dich mit Google oder E-Mail an: Chat, ihr Gedächtnis und deine Einstellungen speichern sich selbst. Füg dein Foto und deinen Namen hinzu, auch im Chat.",
-        "it": "Entra con Google o la tua email: chat, la sua memoria e le impostazioni si salvano da sole. Metti la tua foto e il tuo nome, anche nella chat."
+        "es": "El botón 🎙 abre una conversación en vivo, como una llamada. Con 📷 le mandas una foto y con ◯ encierras algo de tu pantalla para que te diga qué es o lo mande a Google Lens.",
+        "en": "The 🎙 button starts a live conversation, like a call. With 📷 you send her a photo, and with ◯ you circle something on your screen so she tells you what it is or sends it to Google Lens.",
+        "fr": "Le bouton 🎙 lance une conversation en direct, comme un appel. Avec 📷 tu lui envoies une photo, et avec ◯ tu entoures quelque chose à l’écran pour qu’elle te dise ce que c’est ou l’envoie à Google Lens.",
+        "pt": "O botão 🎙 inicia uma conversa ao vivo, como uma ligação. Com 📷 você manda uma foto e com ◯ circula algo na tela para ela dizer o que é ou enviar ao Google Lens.",
+        "ru": "Кнопка 🎙 запускает разговор вживую, как звонок. 📷 — отправить ей фото, ◯ — обвести что-то на экране, чтобы она сказала, что это, или отправила в Google Lens.",
+        "vi": "Nút 🎙 bắt đầu cuộc trò chuyện trực tiếp như một cuộc gọi. 📷 để gửi ảnh, ◯ để khoanh một thứ trên màn hình cho cô ấy cho biết đó là gì hoặc gửi tới Google Lens.",
+        "ja": "🎙 ボタンで通話のようなライブ会話が始まります。📷 で写真を送り、◯ で画面のものを囲むと、何かを教えてくれたりGoogle Lensに送れます。",
+        "de": "Der 🎙-Knopf startet ein Live-Gespräch wie einen Anruf. Mit 📷 schickst du ein Foto, mit ◯ umkreist du etwas auf dem Bildschirm, damit sie sagt, was es ist, oder es an Google Lens schickt.",
+        "it": "Il pulsante 🎙 avvia una conversazione dal vivo, come una chiamata. Con 📷 le mandi una foto e con ◯ cerchi qualcosa sullo schermo perché ti dica cos’è o lo mandi a Google Lens."
       }
     },
     {
       "target": "tab:style",
       "title": {
-        "es": "Crea tu propia Capri",
-        "en": "Make your own Capri",
-        "fr": "Crée ta propre Capri",
-        "pt": "Crie sua própria Capri",
-        "ru": "Создай свою Капри",
-        "vi": "Tạo Capri của riêng bạn",
-        "ja": "自分だけのカプリ",
-        "de": "Erstelle deine eigene Capri",
-        "it": "Crea la tua Capri"
+        "es": "Trajes de Navidad y tienda",
+        "en": "Christmas outfits and store",
+        "fr": "Tenues de Noël et boutique",
+        "pt": "Trajes de Natal e loja",
+        "ru": "Новогодние наряды и магазин",
+        "vi": "Trang phục Giáng sinh và cửa hàng",
+        "ja": "クリスマス衣装とストア",
+        "de": "Weihnachtsoutfits und Shop",
+        "it": "Abiti di Natale e negozio"
       },
       "text": {
-        "es": "Baja su diseño, dibújale un traje y mándalo desde aquí.",
-        "en": "Download her design, draw her an outfit and send it from here.",
-        "fr": "Télécharge son design, dessine-lui une tenue et envoie-la d'ici.",
-        "pt": "Baixe o design dela, desenhe uma roupa e envie daqui.",
-        "ru": "Скачай её дизайн, нарисуй наряд и отправь отсюда.",
-        "vi": "Tải thiết kế của cô ấy, vẽ trang phục và gửi từ đây.",
-        "ja": "デザインをダウンロードして衣装を描き、ここから送れます。",
-        "de": "Lade ihr Design herunter, zeichne ihr ein Outfit und schick es von hier.",
-        "it": "Scarica il suo design, disegnale un vestito e mandalo da qui."
+        "es": "Cuatro trajes navideños, accesorios y efectos nuevos, y la tienda con skins hechas por la comunidad.",
+        "en": "Four Christmas outfits, new accessories and effects, and the store with community-made skins.",
+        "fr": "Quatre tenues de Noël, de nouveaux accessoires et effets, et la boutique de skins de la communauté.",
+        "pt": "Quatro trajes de Natal, acessórios e efeitos novos, e a loja com skins feitas pela comunidade.",
+        "ru": "Четыре новогодних наряда, новые аксессуары и эффекты и магазин скинов от сообщества.",
+        "vi": "Bốn trang phục Giáng sinh, phụ kiện và hiệu ứng mới, cùng cửa hàng skin do cộng đồng tạo.",
+        "ja": "クリスマス衣装4着、新しいアクセサリーとエフェクト、コミュニティ作のスキンストア。",
+        "de": "Vier Weihnachtsoutfits, neue Accessoires und Effekte und der Shop mit Skins der Community.",
+        "it": "Quattro abiti natalizi, nuovi accessori ed effetti e il negozio con le skin della community."
+      }
+    },
+    {
+      "target": "tab:games",
+      "title": {
+        "es": "3 minijuegos nuevos",
+        "en": "3 new minigames",
+        "fr": "3 nouveaux mini-jeux",
+        "pt": "3 minijogos novos",
+        "ru": "3 новые мини-игры",
+        "vi": "3 minigame mới",
+        "ja": "新ミニゲーム3つ",
+        "de": "3 neue Minispiele",
+        "it": "3 nuovi minigiochi"
+      },
+      "text": {
+        "es": "Atrapa regalos, Fusión y Carrera de dados.",
+        "en": "Catch Gifts, Fusion and Dice Race.",
+        "fr": "Attrape-cadeaux, Fusion et Course de dés.",
+        "pt": "Pegue presentes, Fusão e Corrida de dados.",
+        "ru": "Лови подарки, Слияние и Гонка кубиков.",
+        "vi": "Bắt quà, Hợp nhất và Đua xúc xắc.",
+        "ja": "プレゼントキャッチ、フュージョン、ダイスレース。",
+        "de": "Geschenke fangen, Fusion und Würfelrennen.",
+        "it": "Prendi i regali, Fusione e Corsa di dadi."
+      }
+    },
+    {
+      "target": "settings:voice",
+      "title": {
+        "es": "Su voz y tus audífonos",
+        "en": "Her voice and your headphones",
+        "fr": "Sa voix et tes écouteurs",
+        "pt": "A voz dela e seus fones",
+        "ru": "Её голос и твои наушники",
+        "vi": "Giọng cô ấy và tai nghe của bạn",
+        "ja": "声とイヤホン",
+        "de": "Ihre Stimme und deine Kopfhörer",
+        "it": "La sua voce e le tue cuffie"
+      },
+      "text": {
+        "es": "Aquí eliges el micrófono y por dónde sale su voz (teléfono o audífonos), la voz en la nube (Fish o ElevenLabs) y la conversación continua.",
+        "en": "Here you pick the microphone and where her voice comes out (phone or headphones), the cloud voice (Fish or ElevenLabs) and continuous conversation.",
+        "fr": "Ici tu choisis le micro et par où sort sa voix (téléphone ou écouteurs), la voix cloud (Fish ou ElevenLabs) et la conversation continue.",
+        "pt": "Aqui você escolhe o microfone e por onde sai a voz dela (celular ou fones), a voz na nuvem (Fish ou ElevenLabs) e a conversa contínua.",
+        "ru": "Здесь выбираются микрофон и вывод её голоса (телефон или наушники), облачный голос (Fish или ElevenLabs) и непрерывный разговор.",
+        "vi": "Ở đây bạn chọn micro và nơi giọng cô ấy phát ra (điện thoại hoặc tai nghe), giọng đám mây (Fish hoặc ElevenLabs) và trò chuyện liên tục.",
+        "ja": "ここでマイク、声の出力先（スマホかイヤホン）、クラウド音声（FishかElevenLabs）、連続会話を選べます。",
+        "de": "Hier wählst du das Mikrofon und wo ihre Stimme herauskommt (Handy oder Kopfhörer), die Cloud-Stimme (Fish oder ElevenLabs) und das fortlaufende Gespräch.",
+        "it": "Qui scegli il microfono e da dove esce la sua voce (telefono o cuffie), la voce cloud (Fish o ElevenLabs) e la conversazione continua."
+      }
+    },
+    {
+      "target": "settings:her",
+      "title": {
+        "es": "Avisos de notificaciones",
+        "en": "Notification alerts",
+        "fr": "Alertes de notifications",
+        "pt": "Avisos de notificações",
+        "ru": "Уведомления голосом",
+        "vi": "Thông báo bằng giọng nói",
+        "ja": "通知の読み上げ",
+        "de": "Benachrichtigungen",
+        "it": "Avvisi delle notifiche"
+      },
+      "text": {
+        "es": "Baja en «Capri en tu pantalla» y elige qué apps puede anunciar, o activa No molestar. Viene apagado.",
+        "en": "Scroll down in “Capri on your screen” and pick which apps she can announce, or turn on Do not disturb. It comes off.",
+        "fr": "Descends dans « Capri sur ton écran » et choisis quelles apps elle peut annoncer, ou active Ne pas déranger. C’est désactivé par défaut.",
+        "pt": "Role em “Capri na sua tela” e escolha quais apps ela pode anunciar, ou ative Não perturbe. Vem desligado.",
+        "ru": "Прокрути вниз в «Capri на экране» и выбери, какие приложения она озвучивает, или включи «Не беспокоить». По умолчанию выключено.",
+        "vi": "Cuộn xuống trong “Capri trên màn hình” và chọn ứng dụng cô ấy được đọc, hoặc bật Không làm phiền. Mặc định đang tắt.",
+        "ja": "「画面のCapri」を下にスクロールして、読み上げるアプリを選ぶか、おやすみモードをオンにします。初期はオフです。",
+        "de": "Scrolle in „Capri auf deinem Bildschirm“ nach unten und wähle, welche Apps sie ansagen darf, oder schalte Nicht stören ein. Standardmäßig aus.",
+        "it": "Scorri in «Capri sullo schermo» e scegli quali app può annunciare, o attiva Non disturbare. È spento di default."
+      }
+    },
+    {
+      "target": "settings:phone",
+      "title": {
+        "es": "Ultra ligero para teléfonos modestos",
+        "en": "Ultra light for modest phones",
+        "fr": "Ultra léger pour téléphones modestes",
+        "pt": "Ultra leve para celulares modestos",
+        "ru": "Ультра-лёгкий режим для слабых телефонов",
+        "vi": "Siêu nhẹ cho điện thoại yếu",
+        "ja": "低スペック向けの超軽量",
+        "de": "Ultra leicht für schwache Handys",
+        "it": "Ultra leggero per telefoni modesti"
+      },
+      "text": {
+        "es": "En Rendimiento está Ultra ligero: Capri se queda quieta y habla por diálogos. «Automático» lo elige solo en teléfonos muy modestos.",
+        "en": "Performance has Ultra light: Capri stays still and talks through dialogs. “Automatic” picks it by itself on very modest phones.",
+        "fr": "Dans Performance il y a Ultra léger : Capri reste immobile et parle par dialogues. « Automatique » le choisit seul sur les téléphones très modestes.",
+        "pt": "Em Desempenho há o Ultra leve: a Capri fica parada e fala por diálogos. O “Automático” o escolhe sozinho em celulares muito modestos.",
+        "ru": "В «Производительности» есть Ультра-лёгкий режим: Capri неподвижна и говорит диалогами. «Авто» включает его сам на очень слабых телефонах.",
+        "vi": "Trong Hiệu năng có chế độ Siêu nhẹ: Capri đứng yên và nói qua hộp thoại. “Tự động” tự chọn nó trên điện thoại rất yếu.",
+        "ja": "パフォーマンスに超軽量があります。Capriは動かず会話で話します。非力なスマホでは「自動」が自分で選びます。",
+        "de": "Unter Leistung gibt es Ultra leicht: Capri bleibt still und spricht über Dialoge. „Automatisch“ wählt es auf sehr schwachen Handys selbst.",
+        "it": "In Prestazioni c’è Ultra leggero: Capri sta ferma e parla con i dialoghi. «Automatico» lo sceglie da solo sui telefoni molto modesti."
+      }
+    },
+    {
+      "target": "settings:home",
+      "title": {
+        "es": "Tu casa por voz",
+        "en": "Your home by voice",
+        "fr": "Ta maison à la voix",
+        "pt": "Sua casa por voz",
+        "ru": "Дом голосом",
+        "vi": "Nhà bạn bằng giọng nói",
+        "ja": "声で家を操作",
+        "de": "Dein Zuhause per Stimme",
+        "it": "La tua casa a voce"
+      },
+      "text": {
+        "es": "Conecta Home Assistant y dile «Capri, apaga las luces». También el clima, noticias, alarmas y llamadas.",
+        "en": "Connect Home Assistant and say “Capri, turn off the lights”. Also weather, news, alarms and calls.",
+        "fr": "Connecte Home Assistant et dis « Capri, éteins les lumières ». Aussi la météo, les infos, les alarmes et les appels.",
+        "pt": "Conecte o Home Assistant e diga “Capri, apaga as luzes”. Também clima, notícias, alarmes e ligações.",
+        "ru": "Подключи Home Assistant и скажи «Capri, выключи свет». А ещё погода, новости, будильники и звонки.",
+        "vi": "Kết nối Home Assistant và nói “Capri, tắt đèn”. Còn có thời tiết, tin tức, báo thức và cuộc gọi.",
+        "ja": "Home Assistantを接続して「Capri、電気を消して」と言えます。天気、ニュース、アラーム、電話も。",
+        "de": "Verbinde Home Assistant und sag „Capri, mach das Licht aus“. Auch Wetter, Nachrichten, Wecker und Anrufe.",
+        "it": "Collega Home Assistant e dì «Capri, spegni le luci». Anche meteo, notizie, sveglie e chiamate."
+      }
+    },
+    {
+      "target": "tab:cmds",
+      "title": {
+        "es": "Todo lo que le puedes pedir",
+        "en": "Everything you can ask her",
+        "fr": "Tout ce que tu peux lui demander",
+        "pt": "Tudo que você pode pedir",
+        "ru": "Всё, что можно попросить",
+        "vi": "Mọi điều bạn có thể nhờ",
+        "ja": "お願いできること全部",
+        "de": "Alles, was du sie fragen kannst",
+        "it": "Tutto ciò che puoi chiederle"
+      },
+      "text": {
+        "es": "La lista de comandos ya trae lo nuevo: círculo para buscar, escucha este video, cortocircuito, clima, noticias y más.",
+        "en": "The command list now has the new things: circle to search, listen to this video, short circuit, weather, news and more.",
+        "fr": "La liste des commandes inclut le nouveau : cercle pour chercher, écoute cette vidéo, court-circuit, météo, infos et plus.",
+        "pt": "A lista de comandos agora traz as novidades: círculo para pesquisar, escuta este vídeo, curto-circuito, clima, notícias e mais.",
+        "ru": "В списке команд теперь есть новое: круг для поиска, послушай видео, короткое замыкание, погода, новости и другое.",
+        "vi": "Danh sách lệnh giờ có cả điều mới: khoanh để tìm, nghe video này, chập mạch, thời tiết, tin tức và hơn thế nữa.",
+        "ja": "コマンド一覧に、囲んで検索、この動画を聞いて、ショート、天気、ニュースなどが加わりました。",
+        "de": "Die Befehlsliste enthält jetzt das Neue: Kreis zum Suchen, hör dir dieses Video an, Kurzschluss, Wetter, Nachrichten und mehr.",
+        "it": "L’elenco dei comandi ora include le novità: cerchia per cercare, ascolta questo video, cortocircuito, meteo, notizie e altro."
       }
     }
   ]
