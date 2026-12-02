@@ -456,7 +456,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
   // shader mirrors onto her right side. Pieces of an outfit that fall inside that band without being her arm (a
   // haori's hem, a cape's corner, a belt end) were mirrored too and floated beside her. Here, inside the band,
   // only what is joined to her hand (far left) or to her shoulder (its right edge) stays.
-  const ARM_BAND = [[0, 208], [101, 157.5], [101, 176.1], [50, 215.8], [50, 264], [0, 264]];
+  const ARM_BAND = [[0, 208], [80, 168], [101, 145.8], [101, 184.1], [90, 192.3], [70, 200], [50, 215.8], [50, 264], [0, 264]];
   function pruneArm(d, w, h, kx, ky) {
     const m = document.createElement('canvas');
     m.width = w;
