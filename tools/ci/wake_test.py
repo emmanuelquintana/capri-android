@@ -162,3 +162,23 @@ for p in phrases:
             v_all += 1; v_ok += v in got
         print(f"  verbs [{lang} {speed}] «{p}» -> {got}")
 print(f"RESULT verbs grammar {lang}: her name {n2}/{named} (false {f2}/{quiet}); command verbs heard {v_ok}/{v_all}")
+
+# (1.14.0) her name with a noisy room and with music underneath (the cases that fail most for Emma): the name listener with the verbs grammar,
+# at several confidence thresholds, so the threshold in WakeWord.kt (SPOT_CONF) is chosen with numbers
+def mixed(cond, base='/tmp/p16.wav', out='/tmp/pm.wav'):
+    n = float(subprocess.check_output(['soxi', '-D', base]))
+    if cond == 'noise':
+        subprocess.run(['sox', '-n', '-r', '16000', '-c', '1', '-b', '16', '/tmp/n.wav', 'synth', str(n + 1), 'brownnoise', 'vol', '0.35'], check=True)
+    else:
+        subprocess.run(['sox', '-n', '-r', '16000', '-c', '1', '-b', '16', '/tmp/n.wav', 'synth', str(n + 1), 'sin', '220', 'sin', '277', 'sin', '330', 'tremolo', '3', '60', 'vol', '0.3'], check=True)
+    subprocess.run(['sox', '-m', base, '/tmp/n.wav', '-b', '16', out, 'trim', '0', str(n + 0.5)], check=True)
+    return out
+for cond in ('noise', 'music'):
+    confs = []
+    for p in phrases:
+        for speed in (130, 175):
+            subprocess.run(['espeak-ng', '-v', voice, '-s', str(speed), '-w', '/tmp/p.wav', p], check=True)
+            subprocess.run(['sox', '/tmp/p.wav', '-r', '16000', '-c', '1', '-b', '16', '/tmp/p16.wav'], check=True)
+            confs.append((spot(mixed(cond), SPOT2), 'capri' in p.lower()))
+    for t in (0.5, 0.7, 0.8, 0.9):
+        print(f"  {cond} threshold {t}: name {sum(1 for c, w in confs if w and c >= t)}/{sum(1 for c, w in confs if w)}, false {sum(1 for c, w in confs if not w and c >= t)}/{sum(1 for c, w in confs if not w)}")
