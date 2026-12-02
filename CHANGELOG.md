@@ -5,6 +5,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 
 ## 1.13.0
 
+- **Chromebook:** Capri se adapta a las ventanas y al teclado de los Chromebook.
 - **Menús reorganizados y buscador:** arriba de la app hay un buscador que encuentra cualquier cosa (ajustes, funciones, comandos, trajes…) y te lleva directo, con la tarjeta abierta. Las tarjetas de Funciones y de las pantallas largas de Ajustes aparecen plegadas, con su nombre y una línea, para ver todo de un vistazo. Comandos salió del menú de abajo (hay un botón destacado en Novedades), el reproductor queda justo antes de Ajustes y Ajustes siempre va al final. La tienda comunitaria va primero en Personalizar y también en Novedades, y el recorrido de lo nuevo ahora enseña el escáner de seguridad y la tienda.
 - **Escáner de seguridad (Funciones):** revisa tus apps y cualquier archivo que elijas sin pedir ningún permiso peligroso (así los bancos siguen confiando en Capri). Lee las señales de alerta de cada app (no vino de una tienda, servicio de accesibilidad, administrador del dispositivo, lee SMS…) y, si pegas tu propia clave gratis de VirusTotal, pregunta si escáneres conocidos marcan la app o el archivo: solo se envía su huella (SHA-256), nunca el archivo. No borra ni bloquea nada; tú decides en Ajustes de Android. No es un antivirus completo.
 - Arreglo: elegir un archivo para el chat y subir una skin usaban el mismo código interno y podían confundirse.

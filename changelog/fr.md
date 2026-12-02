@@ -4,6 +4,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 
 ## 1.13.0
 
+- **Chromebook :** Capri s’adapte aux fenêtres et au clavier des Chromebook.
 - **Menus réorganisés et recherche :** en haut de l’appli, une barre de recherche trouve n’importe quoi (réglages, fonctions, commandes, tenues…) et t’y emmène directement, carte ouverte. Les cartes de Fonctions et des longs écrans de Réglages sont maintenant repliées, avec leur nom et une ligne, pour tout voir d’un coup d’œil. Les commandes ont quitté le menu du bas (un bouton bien visible est dans Nouveautés), le lecteur se place juste avant Réglages et Réglages reste toujours en dernier. La boutique communautaire passe en premier dans Personnaliser et aussi dans Nouveautés, et le tour des nouveautés montre maintenant le scanner de sécurité et la boutique.
 - **Scanner de sécurité (Fonctions) :** vérifie tes applis et tout fichier que tu choisis sans demander de permission dangereuse (les banques continuent de faire confiance à Capri). Il lit les signes d'alerte de chaque appli (ne vient pas d'une boutique, service d'accessibilité, administrateur de l'appareil, lit les SMS…) et, si tu colles ta propre clé VirusTotal gratuite, demande si des scanners connus signalent l'appli ou le fichier : seule son empreinte (SHA-256) est envoyée, jamais le fichier. Il ne supprime ni ne bloque rien ; tu décides dans les Paramètres d'Android. Ce n'est pas un antivirus complet.
 - Correction : choisir un fichier pour le chat et envoyer une skin utilisaient le même code interne et pouvaient se confondre.
