@@ -135,6 +135,18 @@ class HostBridge(private val service: CapriService) {
         "voice:sound" -> service.ears?.sound()
 
         // her look at your screen (Eyes.kt): one picture, live on or off, how much it changed
+        // (1.13.0, community: "círculo para buscar") the screen frozen (she steps aside first) and a page to circle something on
+        "look:circle" -> {
+            service.overlay?.shy(true, "circle")
+            try {
+                Thread.sleep(350)
+                PageActivity.shot = service.eyes.snap()
+                PageActivity.open(service, "circle")
+                true
+            } finally {
+                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ service.overlay?.shy(false, "circle") }, 1200)
+            }
+        }
         "look:snap" -> JSONObject().put("image", service.eyes.snap())
         "audio:record" -> obj(args).let { a ->
             val seconds = a.optInt("seconds", 10).coerceIn(3, 15)

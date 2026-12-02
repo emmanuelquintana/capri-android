@@ -85,6 +85,7 @@ class PageActivity : Activity() {
     }
 
     override fun onDestroy() {
+        if (page == "circle") shot = null
         web?.destroy()
         web = null
         super.onDestroy()
@@ -158,6 +159,40 @@ class PageActivity : Activity() {
         @JavascriptInterface
         fun haptic() = runOnUiThread { web?.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP) }
 
+        /** (1.13.0, community: "tipo Google Lens… círculo para buscar") the frozen screen, as a base64 JPEG. */
+        @JavascriptInterface
+        fun shot(): String = PageActivity.shot.orEmpty()
+
+        /** What you circled (a base64 JPEG): to her ("ask", she says what it is) or to Google Lens ("lens"). */
+        @JavascriptInterface
+        fun circleDone(action: String, jpeg: String) {
+            val ok = runCatching {
+                val f = java.io.File(java.io.File(cacheDir, "inbox").apply { mkdirs() }, "photo.jpg")
+                f.writeBytes(android.util.Base64.decode(jpeg, android.util.Base64.DEFAULT))
+                true
+            }.getOrDefault(false)
+            runOnUiThread {
+                if (ok) runCatching {
+                    val uri = ApkProvider.photo(this@PageActivity)
+                    if (action == "lens") {
+                        val send = Intent(Intent.ACTION_SEND).setType("image/jpeg").putExtra(Intent.EXTRA_STREAM, uri)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        send.clipData = android.content.ClipData.newRawUri("", uri)
+                        try {
+                            startActivity(Intent(send).setPackage("com.google.android.googlequicksearchbox"))
+                        } catch (e: Exception) {
+                            startActivity(Intent.createChooser(send, null))
+                        }
+                    } else {
+                        startActivity(Intent(this@PageActivity, ShareActivity::class.java).setAction(Intent.ACTION_SEND).setType("image/jpeg")
+                            .putExtra(Intent.EXTRA_TEXT, "What is this? Tell me what it is and, if there is text in it, translate it.")
+                            .putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                    }
+                }.onFailure { Diag.add("W", "circle: ${it.message}") }
+                finish()
+            }
+        }
+
         @JavascriptInterface
         fun done() = runOnUiThread { finish() }
     }
@@ -167,7 +202,10 @@ class PageActivity : Activity() {
         const val EXTRA_PAGE = "page"
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
-        private val PAGES = setOf("chatlog", "games", "neuro")
+        private val PAGES = setOf("chatlog", "games", "neuro", "circle")
+
+        /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
+        @Volatile var shot: String? = null
 
         /** Only her own files (assets/capri and assets/android) are served to her pages; nothing goes on the internet. */
         fun serveAsset(assets: android.content.res.AssetManager, path: String): WebResourceResponse = try {

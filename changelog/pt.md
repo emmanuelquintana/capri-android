@@ -60,6 +60,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Escolha seu microfone:** em Ajustes › Voz › Ouvidos você escolhe se os ouvidos dela usam o microfone automático, o do telefone ou o dos fones (com fio, USB ou Bluetooth).
 - **Revisar meus apps:** diga «Capri, revisa meus apps» e ela conta quais pedem mais permissões delicadas (e quais não vêm de uma loja) para você dar uma segunda olhada. Não é antivírus e não apaga nada: você decide nos Ajustes do Android.
 - **Foto no chat:** um botão 📷 na aba Chat tira uma foto na hora e manda para a Capri: ela diz o que é, traduz o que está escrito ou ajuda com o que você mostra.
+- **Círculo para pesquisar (como o Google Lens):** diga «Capri, círculo para pesquisar» ou toque em ◯ sob o chat: sua tela congela, você circula algo com o dedo e a Capri diz o que é (ou traduz o que está escrito) ou manda para o Google Lens.
 
 - **🛠️ Erros corrigidos**
 - Dá para tocar em «Aceitar» na permissão de captura de tela de novo: a Capri sai da frente enquanto ela aparece.

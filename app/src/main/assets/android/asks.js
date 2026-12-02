@@ -108,6 +108,22 @@ async function reviewApps(lang) {
   chat.send(`(Note for you, never repeat it: these are installed apps with the most delicate permissions. In a few short lines and as yourself, tell the person which ones are worth a second look and why, in plain words; be clear you are not an antivirus and cannot know if an app is malicious, and that they can remove one from Android's Settings › Apps. Never say anything is certainly a virus. The list:\n"""\n${facts}\n""")`);
 }
 
+// (1.13.0, community: "tipo Google Lens / círculo para buscar", Android) her look freezes your screen: you circle something with your
+// finger, she says what it is, or it goes to Google Lens. On PC it's Ctrl+Alt+S.
+const CIRCLE_ASK = /c[ií]rculo (?:para|de) b[uú]squeda|encierra (?:algo|esto)|circle to search|google lens|cercle pour (?:chercher|rechercher)|c[ií]rculo para (?:pesquisar|buscar)|обведи и найди|khoanh (?:để|vùng) tìm|丸で囲んで検索|kreis(?:e)? zum suchen|cerchia per cercare/iu;
+const CIRCLE_SAY = {
+  es: 'Congelo tu pantalla: encierra con el dedo lo que quieras buscar.',
+  en: 'Freezing your screen: circle what you want to search with your finger.',
+  fr: 'Je fige ton écran : entoure du doigt ce que tu veux chercher.',
+  pt: 'Congelo sua tela: circule com o dedo o que quer pesquisar.',
+  ru: 'Замораживаю экран: обведи пальцем то, что хочешь найти.',
+  vi: 'Mình đóng băng màn hình: khoanh thứ bạn muốn tìm bằng ngón tay.',
+  ja: '画面を止めるね。調べたいものを指で囲んで。',
+  de: 'Ich friere deinen Bildschirm ein: Umkreise mit dem Finger, was du suchen willst.',
+  it: 'Congelo lo schermo: cerchia col dito ciò che vuoi cercare.',
+};
+export function circleSearch() { return call('look:circle').catch(() => null); }
+
 const NAMES = { whatsapp: 'WhatsApp', telegram: 'Telegram', messenger: 'Messenger', instagram: 'Instagram', signal: 'Signal', sms: 'SMS' };
 
 /** What she does for this, or null: { line, face }. */
@@ -149,6 +165,10 @@ export function extraAsk(text, lang) {
   // (1.10.0) "ve atrás", "baja", "toca Ajustes", "escribe aquí hola": she uses your phone (control.js)
   const acted = controlAsk(said, lang);
   if (acted) return acted;
+  if (!window.capriDesktop && CIRCLE_ASK.test(said) && words <= 8) {
+    circleSearch();
+    return { line: CIRCLE_SAY[lang] || CIRCLE_SAY.en, face: 'look' };
+  }
   if (!window.capriDesktop && REVIEW_ASK.test(said) && words <= 8) {
     reviewApps(lang);
     return { line: (REVIEW_SAY[lang] || REVIEW_SAY.en)[0], face: 'look' };

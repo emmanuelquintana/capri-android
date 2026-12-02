@@ -60,6 +60,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Chọn micro của bạn:** trong Cài đặt › Giọng nói › Đôi tai, bạn chọn tai cô ấy dùng micro tự động, micro điện thoại hay micro tai nghe (có dây, USB hoặc Bluetooth).
 - **Kiểm tra ứng dụng:** nói «Capri, kiểm tra ứng dụng của mình» và cô ấy cho biết ứng dụng nào xin nhiều quyền nhạy cảm nhất (và cái nào không đến từ cửa hàng) để bạn xem lại. Cô ấy không phải phần mềm diệt virus và không xóa gì: bạn quyết định trong Cài đặt Android.
 - **Ảnh trong chat:** nút 📷 ở tab Chat chụp một tấm ảnh ngay và gửi cho Capri: cô ấy cho bạn biết đó là gì, dịch chữ trên ảnh hoặc giúp với thứ bạn đưa cho cô ấy xem.
+- **Khoanh để tìm (như Google Lens):** nói «Capri, khoanh để tìm» hoặc chạm ◯ dưới khung chat: màn hình đóng băng, bạn khoanh một thứ bằng ngón tay và Capri cho biết đó là gì (hoặc dịch chữ trên đó) hay gửi sang Google Lens.
 
 - **🛠️ Đã sửa lỗi**
 - Lại chạm được «Chấp nhận» ở quyền chụp màn hình: Capri tránh sang bên khi nó hiện ra.

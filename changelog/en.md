@@ -60,6 +60,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Pick your microphone:** in Settings › Voice › Ears you choose whether her ears use the automatic microphone, the phone’s or the headset’s (wired, USB or Bluetooth).
 - **Check my apps:** say “Capri, check my apps” and she tells you which ones ask for the most delicate permissions (and which didn’t come from a store) so you can take a second look. She’s not an antivirus and deletes nothing: you decide in Android’s Settings.
 - **Photo in the chat:** a 📷 button in the Chat tab takes a picture right now and sends it to Capri: she tells you what it is, translates what it says or helps with what you show her.
+- **Circle to search (like Google Lens):** say “Capri, circle to search” or tap ◯ under the chat: your screen freezes, you circle something with your finger and Capri tells you what it is (or translates what it says) or sends it to Google Lens.
 
 - **🛠️ Bugs fixed**
 - You can tap "Accept" on the screen capture permission again: Capri steps aside while it shows.
