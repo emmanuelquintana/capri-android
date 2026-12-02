@@ -91,15 +91,15 @@
         "it": "La sua voce e le tue cuffie"
       },
       "text": {
-        "es": "Aquí eliges el micrófono y por dónde sale su voz (teléfono o audífonos), la voz en la nube (Fish o ElevenLabs) y la conversación continua.",
-        "en": "Here you pick the microphone and where her voice comes out (phone or headphones), the cloud voice (Fish or ElevenLabs) and continuous conversation.",
-        "fr": "Ici tu choisis le micro et par où sort sa voix (téléphone ou écouteurs), la voix cloud (Fish ou ElevenLabs) et la conversation continue.",
-        "pt": "Aqui você escolhe o microfone e por onde sai a voz dela (celular ou fones), a voz na nuvem (Fish ou ElevenLabs) e a conversa contínua.",
-        "ru": "Здесь выбираются микрофон и вывод её голоса (телефон или наушники), облачный голос (Fish или ElevenLabs) и непрерывный разговор.",
-        "vi": "Ở đây bạn chọn micro và nơi giọng cô ấy phát ra (điện thoại hoặc tai nghe), giọng đám mây (Fish hoặc ElevenLabs) và trò chuyện liên tục.",
+        "es": "Aquí eliges el micrófono y por dónde sale su voz (teléfono o audífonos), la voz en la nube (Fish o ElevenLabs) · GPT Live y la conversación continua.",
+        "en": "Here you pick the microphone and where her voice comes out (phone or headphones), the cloud voice (Fish or ElevenLabs) · GPT Live and continuous conversation.",
+        "fr": "Ici tu choisis le micro et par où sort sa voix (téléphone ou écouteurs), la voix cloud (Fish ou ElevenLabs) · GPT Live et la conversation continue.",
+        "pt": "Aqui você escolhe o microfone e por onde sai a voz dela (celular ou fones), a voz na nuvem (Fish ou ElevenLabs) · GPT Live e a conversa contínua.",
+        "ru": "Здесь выбираются микрофон и вывод её голоса (телефон или наушники), облачный голос (Fish или ElevenLabs) · GPT Live и непрерывный разговор.",
+        "vi": "Ở đây bạn chọn micro và nơi giọng cô ấy phát ra (điện thoại hoặc tai nghe), giọng đám mây (Fish hoặc ElevenLabs) · GPT Live và trò chuyện liên tục.",
         "ja": "ここでマイク、声の出力先（スマホかイヤホン）、クラウド音声（FishかElevenLabs）、連続会話を選べます。",
-        "de": "Hier wählst du das Mikrofon und wo ihre Stimme herauskommt (Handy oder Kopfhörer), die Cloud-Stimme (Fish oder ElevenLabs) und das fortlaufende Gespräch.",
-        "it": "Qui scegli il microfono e da dove esce la sua voce (telefono o cuffie), la voce cloud (Fish o ElevenLabs) e la conversazione continua."
+        "de": "Hier wählst du das Mikrofon und wo ihre Stimme herauskommt (Handy oder Kopfhörer), die Cloud-Stimme (Fish oder ElevenLabs) · GPT Live und das fortlaufende Gespräch.",
+        "it": "Qui scegli il microfono e da dove esce la sua voce (telefono o cuffie), la voce cloud (Fish o ElevenLabs) · GPT Live e la conversazione continua."
       }
     },
     {
