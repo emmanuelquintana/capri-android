@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.1
+
+- **🛠 Đã sửa lỗi**
+- **Cửa hàng cộng đồng:** các skin chỉ có một cánh tay, như Ichigo, giờ hiển thị đủ hai tay trong cửa hàng.
+
 ## 1.13.0
 
 - **✨ Tính năng mới**

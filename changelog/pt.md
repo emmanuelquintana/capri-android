@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.13.1
+
+- **🛠 Erros corrigidos**
+- **Loja da comunidade:** as skins que vêm com um só braço, como a Ichigo, agora aparecem com os dois braços na loja.
+
 ## 1.13.0
 
 - **✨ Novidades**

@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.1
+
+- **🛠 Bugs corrigés**
+- **Boutique de la communauté :** les skins qui n'ont qu'un bras, comme Ichigo, s'affichent maintenant avec les deux bras dans la boutique.
+
 ## 1.13.0
 
 - **✨ Nouveautés**

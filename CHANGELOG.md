@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.13.1
+
+- **🛠 Errores corregidos**
+- **Tienda comunitaria:** las skins que traen un solo brazo, como Ichigo, ya se ven con los dos brazos en la tienda.
+
 ## 1.13.0
 
 - **✨ Novedades**

@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.13.1
+
+- **🛠 Behobene Fehler**
+- **Community-Shop:** Skins mit nur einem Arm, wie Ichigo, werden im Shop jetzt mit beiden Armen angezeigt.
+
 ## 1.13.0
 
 - **✨ Neu**

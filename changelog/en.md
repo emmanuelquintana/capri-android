@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.1
+
+- **🛠 Bugs fixed**
+- **Community store:** skins that come with a single arm, like Ichigo, now show both arms in the store.
+
 ## 1.13.0
 
 - **✨ What's new**
