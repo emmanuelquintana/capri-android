@@ -10,7 +10,7 @@
 
 import { call, send } from './native.js';
 import { nativeFetch } from './fetch.js';
-import { youtubeVideoId, youtubeChat, twitchChannel, twitchChat } from './stream-link.js';
+import { youtubeVideoId, youtubeChat, twitchChannel, twitchChat, kickChannel, kickChat, tiktokUser, tiktokChat } from './stream-link.js';
 import { lookInterval } from './look-interval.js';
 import { OFF_ASK } from './listen.js';
 
@@ -29,15 +29,27 @@ const LINES = {
 };
 
 const LINK_ERROR = {
-  es: 'No pude leer el chat del directo. Revisa el enlace (Twitch o YouTube; YouTube pide clave) y que estés en vivo.',
-  en: 'I couldn’t read the live chat. Check the link (Twitch or YouTube; YouTube needs a key) and that you’re live.',
-  fr: 'Impossible de lire le chat du direct. Vérifie le lien (Twitch ou YouTube ; YouTube demande une clé) et que tu es en direct.',
-  pt: 'Não consegui ler o chat da live. Confira o link (Twitch ou YouTube; o YouTube pede chave) e se você está ao vivo.',
-  ru: 'Не удалось прочитать чат эфира. Проверь ссылку (Twitch или YouTube; для YouTube нужен ключ) и что эфир идёт.',
-  vi: 'Không đọc được chat của buổi phát. Kiểm tra liên kết (Twitch hoặc YouTube; YouTube cần khóa) và bạn đang phát trực tiếp.',
-  ja: '配信のチャットを読めません。リンク（TwitchまたはYouTube。YouTubeはキーが必要）と配信中かを確認してください。',
-  de: 'Stream-Chat nicht lesbar. Prüfe den Link (Twitch oder YouTube; YouTube braucht einen Schlüssel) und ob du live bist.',
-  it: 'Non riesco a leggere la chat della diretta. Controlla il link (Twitch o YouTube; YouTube vuole una chiave) e che tu sia in diretta.',
+  es: 'No pude leer el chat del directo. Revisa el enlace (Twitch, Kick, TikTok o YouTube; solo YouTube pide clave) y que estés en vivo.',
+  en: 'I couldn’t read the live chat. Check the link (Twitch, Kick, TikTok or YouTube; only YouTube needs a key) and that you’re live.',
+  fr: 'Impossible de lire le chat du direct. Vérifie le lien (Twitch, Kick, TikTok ou YouTube ; seul YouTube demande une clé) et que tu es en direct.',
+  pt: 'Não consegui ler o chat da live. Confira o link (Twitch, Kick, TikTok ou YouTube; só o YouTube pede chave) e se você está ao vivo.',
+  ru: 'Не удалось прочитать чат эфира. Проверь ссылку (Twitch, Kick, TikTok или YouTube; ключ нужен только для YouTube) и что эфир идёт.',
+  vi: 'Không đọc được chat của buổi phát. Kiểm tra liên kết (Twitch, Kick, TikTok hoặc YouTube; chỉ YouTube cần khóa) và bạn đang phát trực tiếp.',
+  ja: '配信のチャットを読めません。リンク（Twitch・Kick・TikTok・YouTube。キーが必要なのはYouTubeだけ）と配信中かを確認してください。',
+  de: 'Stream-Chat nicht lesbar. Prüfe den Link (Twitch, Kick, TikTok oder YouTube; nur YouTube braucht einen Schlüssel) und ob du live bist.',
+  it: 'Non riesco a leggere la chat della diretta. Controlla il link (Twitch, Kick, TikTok o YouTube; solo YouTube vuole una chiave) e che tu sia in diretta.',
+};
+
+const TIKTOK_SCREEN = {
+  es: 'No pude conectarme al chat de TikTok. Sigo leyendo los comentarios en tu pantalla.',
+  en: 'I couldn’t connect to the TikTok chat. I’ll keep reading the comments on your screen.',
+  fr: 'Impossible de me connecter au chat TikTok. Je continue de lire les commentaires sur ton écran.',
+  pt: 'Não consegui conectar ao chat do TikTok. Vou continuar lendo os comentários na sua tela.',
+  ru: 'Не удалось подключиться к чату TikTok. Продолжаю читать комментарии на твоём экране.',
+  vi: 'Mình không kết nối được chat TikTok. Mình sẽ tiếp tục đọc bình luận trên màn hình của bạn.',
+  ja: 'TikTokのチャットに接続できませんでした。画面のコメントを読み続けるね。',
+  de: 'Ich konnte mich nicht mit dem TikTok-Chat verbinden. Ich lese die Kommentare weiter auf deinem Bildschirm.',
+  it: 'Non sono riuscita a collegarmi alla chat di TikTok. Continuo a leggere i commenti sul tuo schermo.',
 };
 
 export function streaming({ cfg, setConfig }) {
@@ -48,7 +60,7 @@ export function streaming({ cfg, setConfig }) {
   const seen = []; // comments she already read: "user: text"
   let busy = false;
   let next = 0;
-  let linkClient = null, linkIdentity = '', twitchClient = null, serial = 0;
+  let linkClient = null, linkIdentity = '', twitchClient = null, kickClient = null, tiktokClient = null, serial = 0, tiktokFails = 0;
   let warned = 0;
 
   function set(on) {
@@ -77,13 +89,31 @@ export function streaming({ cfg, setConfig }) {
 
   async function linkTick(c) {
     const channel = twitchChannel(c.streamUrl);
+    const kick = kickChannel(c.streamUrl);
+    const tiktok = tiktokUser(c.streamUrl);
     let result;
+    // (1.14.0) Twitch, Kick and TikTok: read-only, no key; only YouTube asks for one
+    if (!kick) { kickClient?.close(); kickClient = null; }
+    if (!tiktok) { tiktokClient?.close(); tiktokClient = null; }
+    if (!channel) { twitchClient?.close(); twitchClient = null; }
     if (channel) {
-      // (1.14.0) Twitch: anonymous and read-only, no key
       if (!twitchClient) twitchClient = twitchChat({ socket: (url) => new WebSocket(url) });
       result = await twitchClient.read(channel);
+    } else if (kick) {
+      if (!kickClient) {
+        const fetchJson = async (url, headers) => {
+          const response = await nativeFetch(url, { headers, signal: AbortSignal.timeout(15000) });
+          if (!response.ok) throw new Error('kick');
+          return response.json();
+        };
+        kickClient = kickChat({ socket: (url) => new WebSocket(url), fetchJson });
+      }
+      result = await kickClient.read(kick);
+    } else if (tiktok) {
+      if (!tiktokClient) tiktokClient = tiktokChat({ socket: (url) => new WebSocket(url) });
+      result = await tiktokClient.read(tiktok);
+      tiktokFails = 0;
     } else {
-      twitchClient?.close(); twitchClient = null;
       const id = youtubeVideoId(c.streamUrl);
       if (!id || !c.streamYoutubeKey) throw new Error('config');
       const identity = `${id}:${c.streamYoutubeKey}`;
@@ -117,13 +147,23 @@ export function streaming({ cfg, setConfig }) {
     const c = cfg();
     if (!c.streaming || busy || look?.looking || document.hidden || Date.now() < next || chat.open) return;
     if (look && c.provider === 'pollinations' && Date.now() - look.lastAt < 45000) return;
-    if (c.streamUrl) {
+    if (c.streamUrl && !(tiktokUser(c.streamUrl) && tiktokFails >= 3)) {
       if (look) look.nextAt = Date.now() + 60000;
       busy = true;
       next = Date.now() + lookInterval(c.streamIntervalSec, c.provider, 45);
       try { await linkTick(c); }
       catch {
         linkClient = null; linkIdentity = '';
+        if (tiktokUser(c.streamUrl)) {
+          tiktokFails++;
+          if (tiktokFails >= 3) { // (TikTok's relay didn't answer: she goes back to reading the chat off your screen)
+            tiktokClient?.close(); tiktokClient = null;
+            next = Date.now();
+            setConfig({ watchScreen: true });
+            say(TIKTOK_SCREEN[lang()] || TIKTOK_SCREEN.en, 'aside');
+            return;
+          }
+        }
         next = Date.now() + 90000;
         if (Date.now() - warned > 90000) { warned = Date.now(); say(LINK_ERROR[lang()] || LINK_ERROR.en, 'aside'); }
       } finally { busy = false; }
