@@ -119,3 +119,150 @@ export function twitchChat({ socket }) {
     close,
   };
 }
+
+// ---- Kick (1.14.0, Emma): like Twitch, read-only and with no account or key.
+// Kick's chat travels over a public Pusher socket; the one thing to ask first is the channel's chat-room number,
+// which Kick's public channel page answers (`fetchJson` is the app's native fetch, with no CORS). Only text comes
+// back: nothing in it is ever run.
+export const KICK_CHAT_URL = 'wss://ws-us2.pusher.com/app/32cbd69e4b950bf97679?protocol=7&client=js&version=8.4.0&flash=false';
+
+/** "https://kick.com/somebody" (or "kick.com/somebody", "@somebody") → "somebody" | null. */
+export function kickChannel(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return null;
+  let name = null;
+  try {
+    const u = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+    if (!['kick.com', 'www.kick.com'].includes(u.hostname.toLowerCase())) return null;
+    const parts = u.pathname.split('/').filter(Boolean);
+    name = (['popout', 'embed'].includes(parts[0]) ? parts[1] : parts[0]) || null;
+  } catch { return null; }
+  name = String(name || '').toLowerCase();
+  return /^[a-z0-9_-]{3,25}$/.test(name) && !['categories', 'category', 'browse', 'search', 'dashboard', 'following', 'api', 'video', 'videos', 'clips'].includes(name) ? name : null;
+}
+
+/** One Pusher frame → { user, text } for a chat message, else null. Emotes "[emote:123:KEKW]" become their name. */
+export function kickFrame(raw) {
+  try {
+    const frame = JSON.parse(String(raw));
+    if (frame?.event !== 'App\\Events\\ChatMessageEvent') return null;
+    const data = typeof frame.data === 'string' ? JSON.parse(frame.data) : frame.data;
+    const user = String(data?.sender?.username || '').slice(0, 40);
+    const text = String(data?.content || '').replace(/\[emote:\d+:([^\]]*)\]/g, '$1').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 180); // eslint-disable-line no-control-regex
+    return user && text ? { user, text } : null;
+  } catch { return null; }
+}
+
+/** `socket(url)` makes a WebSocket; `fetchJson(url, headers)` reads a JSON page. read() → { comments, wait: 0 }. */
+export function kickChat({ socket, fetchJson }) {
+  let ws = null, channel = '', room = 0, buf = [], openedAt = 0, up = false;
+  const close = () => { try { ws?.close(); } catch { /* already closed */ } ws = null; up = false; };
+  async function roomOf(name) {
+    const headers = { accept: 'application/json' };
+    for (const url of [`https://kick.com/api/v2/channels/${name}`, `https://kick.com/api/v1/channels/${name}`]) {
+      try {
+        const id = Number((await fetchJson(url, headers))?.chatroom?.id);
+        if (Number.isInteger(id) && id > 0) return id;
+      } catch { /* the next address */ }
+    }
+    throw new Error('offline');
+  }
+  const join = (name, id) => {
+    close();
+    channel = name; room = id; buf = []; openedAt = Date.now();
+    ws = socket(KICK_CHAT_URL);
+    ws.onmessage = (ev) => {
+      let frame = null;
+      try { frame = JSON.parse(String(ev.data)); } catch { return; }
+      if (frame?.event === 'pusher:connection_established') {
+        up = true;
+        ws.send(JSON.stringify({ event: 'pusher:subscribe', data: { auth: '', channel: `chatrooms.${id}.v2` } }));
+      } else if (frame?.event === 'pusher:ping') {
+        try { ws.send(JSON.stringify({ event: 'pusher:pong', data: {} })); } catch { /* reconnects on the next read */ }
+      } else {
+        const c = kickFrame(ev.data);
+        if (c) { buf.push(c); if (buf.length > 60) buf.shift(); }
+      }
+    };
+    ws.onclose = () => { up = false; };
+    ws.onerror = () => { up = false; };
+  };
+  return {
+    async read(name) {
+      if (!kickChannel(`kick.com/${name}`)) throw new Error('link');
+      if (channel !== name) { room = 0; close(); }
+      if (!room) room = await roomOf(name);
+      if (!ws || (!up && Date.now() - openedAt > 10000)) join(name, room);
+      if (!up && Date.now() - openedAt < 10000) await new Promise((r) => setTimeout(r, 2500));
+      if (!up && Date.now() - openedAt > 10000) throw new Error('offline');
+      return { comments: buf.splice(0).slice(-20), wait: 0 };
+    },
+    close,
+  };
+}
+
+// ---- TikTok Live (1.14.0, Emma: "como TikFinity, que no pide clave"): only the @username, no key, no login.
+// TikTok signs its live connection, so (as TikFinity and the open "TikTok-Live-Connector" do) the connection goes
+// through a relay that does that signing and hands the chat back as JSON. Read-only: it is text for her to react to.
+export const TIKTOK_CHAT_URL = 'wss://ws.eulerstream.com';
+
+/** "@user", "tiktok.com/@user/live", "https://www.tiktok.com/@user" → "user" | null. */
+export function tiktokUser(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return null;
+  let name = null;
+  if (/^@[A-Za-z0-9_.]{2,24}$/.test(raw)) name = raw.slice(1);
+  else {
+    try {
+      const u = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+      if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+      if (!['tiktok.com', 'www.tiktok.com', 'm.tiktok.com', 'vm.tiktok.com'].includes(u.hostname.toLowerCase())) return null;
+      const first = u.pathname.split('/').filter(Boolean)[0] || '';
+      if (first.startsWith('@')) name = first.slice(1);
+    } catch { return null; }
+  }
+  name = String(name || '').toLowerCase();
+  return /^[a-z0-9_.]{2,24}$/.test(name) && !/^\.|\.$/.test(name) ? name : null;
+}
+
+/** One relay message → [{ user, text }]: the chat comments in it (it may hold several events, or be one). */
+export function tiktokMessages(raw) {
+  let data = null;
+  try { data = JSON.parse(String(raw)); } catch { return []; }
+  const list = Array.isArray(data?.messages) ? data.messages : [data];
+  const out = [];
+  for (const m of list) {
+    const type = String(m?.type || m?.event || '');
+    if (!/chat/i.test(type)) continue;
+    const d = m?.data ?? m;
+    const text = String(d?.comment ?? d?.text ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 180); // eslint-disable-line no-control-regex
+    const user = String(d?.user?.uniqueId || d?.user?.nickname || d?.uniqueId || d?.nickname || '').slice(0, 40);
+    if (user && text) out.push({ user, text });
+  }
+  return out;
+}
+
+export function tiktokChat({ socket }) {
+  let ws = null, user = '', buf = [], openedAt = 0, up = false;
+  const close = () => { try { ws?.close(); } catch { /* already closed */ } ws = null; up = false; };
+  const join = (name) => {
+    close();
+    user = name; buf = []; openedAt = Date.now();
+    ws = socket(`${TIKTOK_CHAT_URL}?uniqueId=${encodeURIComponent(name)}`);
+    ws.onopen = () => { up = true; };
+    ws.onmessage = (ev) => { for (const c of tiktokMessages(ev.data)) { buf.push(c); if (buf.length > 60) buf.shift(); } };
+    ws.onclose = () => { up = false; };
+    ws.onerror = () => { up = false; };
+  };
+  return {
+    async read(name) {
+      if (!tiktokUser(`@${name}`)) throw new Error('link');
+      if (!ws || user !== name || (!up && Date.now() - openedAt > 10000)) join(name);
+      if (!up && Date.now() - openedAt < 10000) await new Promise((r) => setTimeout(r, 2500));
+      if (!up && Date.now() - openedAt > 10000) throw new Error('offline');
+      return { comments: buf.splice(0).slice(-20), wait: 0 };
+    },
+    close,
+  };
+}

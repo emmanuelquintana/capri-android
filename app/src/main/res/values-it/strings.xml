@@ -927,8 +927,8 @@
     <string name="voice_auto_space_how">Capri sceglie un modello fino a 4 GB in base a memoria e spazio libero, mantenendo una riserva. Puoi scegliere anche manualmente.</string>
     <string name="voice_auto_space_none">Nessun modello è adatto alla memoria e allo spazio disponibili.</string>
     <string name="voice_auto_space_confirm">Modello consigliato: %1$s (%2$s). Verranno scaricati anche i profili mancanti.</string>
-    <string name="live_link_how">Link della tua diretta. Con Twitch non serve la chiave: incolla il link del tuo canale (twitch.tv/tuo_canale) e leggo la chat. Per YouTube Live incolla il link e la tua chiave YouTube Data API (da attivare in Google Cloud). Svuota il link per leggere lo schermo. I commenti vanno alla tua IA configurata.</string>
-    <string name="live_link_url">Link della diretta (Twitch o YouTube)</string>
+    <string name="live_link_how">Link della tua diretta. Con Twitch, Kick e TikTok non serve la chiave: incolla il link del tuo canale (twitch.tv/tuo_canale, kick.com/tuo_canale) o il tuo @utente di TikTok e leggo la chat. Per YouTube Live incolla il link e la tua chiave YouTube Data API (da attivare in Google Cloud). Svuota il link per leggere lo schermo. I commenti vanno alla tua IA configurata.</string>
+    <string name="live_link_url">Link della diretta (Twitch, Kick, TikTok o YouTube)</string>
     <string name="live_link_key">Chiave YouTube Data API (solo YouTube)</string>
     <string name="live_link_save">Salva</string>
     <string name="live_link_forget">Rimuovi chiave</string>

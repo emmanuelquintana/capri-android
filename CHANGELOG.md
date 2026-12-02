@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.13.0
 
 - **✨ Novedades**
+- **Kick y TikTok en el modo directo, sin clave:** pega el enlace de tu canal de Kick o tu @usuario de TikTok y Capri lee el chat de tu directo, igual que con Twitch. Si TikTok no responde, vuelve a leer los comentarios en tu pantalla.
 - **Entiende mucho mejor lo que dices:** lo que oyen sus oídos pasivos (modelo pequeño sin conexión) se vuelve a transcribir con el reconocedor de voz del teléfono, mucho más preciso, con el idioma fijado y tus órdenes como pista; el micrófono sube solo el volumen de las voces bajas. Si tu teléfono no lo permite, funciona como antes.
 - **Oído más fino, con tu clave (opcional):** en Ajustes de voz puedes encender que lo que le pides después de decir su nombre lo escriba un modelo Whisper en la nube con tu propia clave de Groq (gratis) o de OpenAI. Solo sale el sonido de esa petición, nunca su escucha pasiva, y sirve en cualquier Android. Si falla, todo sigue como antes.
 - **Órdenes mal oídas, tolerantes a errores:** si el reconocedor escribe «maja el volumen» o «alo whatsapp», Capri lo acerca al comando que más se parece (hora, fecha, música, volumen, linterna, clima, abrir apps) cuando el texto tal cual no se entiende, sin tocar lo que es para su IA.

@@ -4,6 +4,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 
 ## 1.13.0
 
+- **Kick e TikTok in modalità diretta, senza chiave:** incolla il link del tuo canale Kick o il tuo @utente di TikTok e Capri legge la chat della tua diretta, come con Twitch. Se TikTok non risponde, torna a leggere i commenti sul tuo schermo.
 - **Capisce molto meglio ciò che dici:** ciò che sentono le sue orecchie passive (piccolo modello offline) viene trascritto di nuovo dal riconoscimento vocale del telefono, molto più preciso, con la lingua fissata e i tuoi comandi come suggerimento; il microfono alza da solo le voci basse. Se il telefono non lo permette, funziona come prima.
 - **Udito più fine, con la tua chiave (facoltativo):** nelle impostazioni vocali puoi attivare che ciò che chiedi dopo il suo nome sia scritto da un modello Whisper nel cloud, con la tua chiave Groq (gratuita) o OpenAI. Dal telefono esce solo l'audio di quella richiesta, mai l'ascolto passivo, e funziona su qualsiasi Android. Se fallisce, tutto va avanti come prima.
 - **Comandi sentiti male, perdonati:** se il riconoscitore scrive «maja el volumen» o «alo whatsapp», Capri lo porta al comando più simile (ora, data, musica, volume, torcia, meteo, aprire app) quando il testo così com'è non viene capito, senza toccare ciò che è per la sua IA.

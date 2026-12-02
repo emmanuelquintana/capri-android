@@ -4,6 +4,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 ## 1.13.0
 
+- **Kick và TikTok trong chế độ live, không cần khóa:** dán liên kết kênh Kick hoặc @tên TikTok của bạn và Capri đọc chat buổi live, giống như với Twitch. Nếu TikTok không phản hồi, cô ấy quay lại đọc bình luận trên màn hình của bạn.
 - **Hiểu bạn nói chính xác hơn nhiều:** những gì tai thụ động của cô ấy (mô hình nhỏ ngoại tuyến) nghe được sẽ được bộ nhận dạng giọng nói của điện thoại, chính xác hơn nhiều, chuyển lại với ngôn ngữ cố định và lệnh của bạn làm gợi ý; micro tự tăng âm lượng giọng nhỏ. Nếu điện thoại không hỗ trợ, mọi thứ hoạt động như trước.
 - **Nghe rõ hơn, với khóa của bạn (tùy chọn):** trong Cài đặt giọng nói, bạn có thể bật để điều bạn nhờ sau khi gọi tên cô ấy được một mô hình Whisper trên đám mây ghi lại, bằng khóa Groq (miễn phí) hoặc OpenAI của bạn. Chỉ âm thanh của yêu cầu đó rời khỏi điện thoại, không bao giờ là việc nghe thụ động, và dùng được trên mọi Android. Nếu lỗi, mọi thứ vẫn như trước.
 - **Lệnh nghe sai vẫn được hiểu:** nếu bộ nhận dạng ghi «maja el volumen» hoặc «alo whatsapp», Capri đưa nó về lệnh giống nhất (giờ, ngày, nhạc, âm lượng, đèn pin, thời tiết, mở ứng dụng) khi văn bản gốc không được hiểu, không đụng đến những gì dành cho AI của cô ấy.

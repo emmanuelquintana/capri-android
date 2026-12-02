@@ -945,8 +945,8 @@
     <string name="voice_auto_space_how">Capri выберет модель до 4 ГБ по доступной памяти и месту, оставив запас. Ручной выбор тоже доступен.</string>
     <string name="voice_auto_space_none">Для доступной памяти и места подходящей модели нет.</string>
     <string name="voice_auto_space_confirm">Рекомендуемая модель: %1$s (%2$s). Недостающие профили тоже загрузятся.</string>
-    <string name="live_link_how">Ссылка на твой эфир. Для Twitch ключ не нужен: вставь ссылку на канал (twitch.tv/твой_канал), и я читаю чат. Для YouTube Live вставь ссылку и ключ YouTube Data API (включается в Google Cloud). Очисти ссылку, чтобы читать экран. Сообщения отправляются выбранной ИИ.</string>
-    <string name="live_link_url">Ссылка на эфир (Twitch или YouTube)</string>
+    <string name="live_link_how">Ссылка на твой эфир. Для Twitch, Kick и TikTok ключ не нужен: вставь ссылку на канал (twitch.tv/твой_канал, kick.com/твой_канал) или свой @ник в TikTok, и я читаю чат. Для YouTube Live вставь ссылку и ключ YouTube Data API (включается в Google Cloud). Очисти ссылку, чтобы читать экран. Сообщения отправляются выбранной ИИ.</string>
+    <string name="live_link_url">Ссылка на эфир (Twitch, Kick, TikTok или YouTube)</string>
     <string name="live_link_key">Ключ YouTube Data API (только YouTube)</string>
     <string name="live_link_save">Сохранить</string>
     <string name="live_link_forget">Удалить ключ</string>

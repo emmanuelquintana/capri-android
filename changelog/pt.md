@@ -4,6 +4,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 
 ## 1.13.0
 
+- **Kick e TikTok no modo live, sem chave:** cole o link do seu canal da Kick ou seu @usuário do TikTok e a Capri lê o chat da sua live, como com a Twitch. Se o TikTok não responder, ela volta a ler os comentários na sua tela.
 - **Entende muito melhor o que você diz:** o que seus ouvidos passivos (modelo pequeno offline) captam é transcrito de novo pelo reconhecedor de voz do celular, bem mais preciso, com o idioma fixo e seus comandos como dica; o microfone aumenta sozinho vozes baixas. Se o seu celular não permitir, funciona como antes.
 - **Audição mais fina, com sua chave (opcional):** em Ajustes de voz você pode ligar para que o que você pede depois do nome dela seja escrito por um modelo Whisper na nuvem, com sua própria chave do Groq (grátis) ou da OpenAI. Só sai do celular o som desse pedido, nunca a escuta passiva, e funciona em qualquer Android. Se falhar, tudo segue como antes.
 - **Comandos mal ouvidos, perdoados:** se o reconhecedor escrever «maja el volumen» ou «alo whatsapp», a Capri aproxima do comando mais parecido (hora, data, música, volume, lanterna, clima, abrir apps) quando o texto como veio não é entendido, sem mexer no que é para a IA dela.

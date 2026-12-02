@@ -4,6 +4,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 
 ## 1.13.0
 
+- **Kick and TikTok in live mode, no key:** paste your Kick channel link or your TikTok @username and Capri reads your live chat, just like with Twitch. If TikTok doesn't answer, she goes back to reading the comments on your screen.
 - **Understands what you say much better:** what her passive ears (a small offline model) hear is transcribed again by the phone's own, far more accurate speech recognizer, with the language fixed and your commands as hints; the mic raises quiet voices on its own. If your phone can't do it, it works as before.
 - **Sharper hearing, with your key (optional):** in Voice settings you can turn on that what you ask right after her name is written by a Whisper model in the cloud, with your own Groq (free) or OpenAI key. Only the sound of that request leaves the phone, never her passive listening, and it works on any Android. If it fails, everything goes on as before.
 - **Badly heard commands, forgiven:** if the recognizer writes "maja el volumen" or "alo whatsapp", Capri brings it to the command it most resembles (time, date, music, volume, flashlight, weather, opening apps) when the text as written isn't understood, without touching what is meant for her AI.
