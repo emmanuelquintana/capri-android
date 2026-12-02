@@ -4,6 +4,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 
 ## 1.13.0
 
+- **Security scanner (Functions):** checks your apps and any file you choose without asking for any dangerous permission (so banks keep trusting Capri). It reads each app's warning signs (not from a store, accessibility service, device administrator, reads texts…) and, if you paste your own free VirusTotal key, asks whether known scanners flag the app or file: only its fingerprint (SHA-256) is sent, never the file. It never deletes or blocks anything; you decide in Android's Settings. It's not a full antivirus.
+- Fix: picking a file for the chat and uploading a skin used the same internal code and could be mixed up.
 - **Understands what you say much better:** what her passive ears (a small offline model) hear is transcribed again by the phone's own, far more accurate speech recognizer, with the language fixed and your commands as hints; the mic raises quiet voices on its own. If your phone can't do it, it works as before.
 - **Sharper hearing, with your key (optional):** in Voice settings you can turn on that what you ask right after her name is written by a Whisper model in the cloud, with your own Groq (free) or OpenAI key. Only the sound of that request leaves the phone, never her passive listening, and it works on any Android. If it fails, everything goes on as before.
 - **Badly heard commands, forgiven:** if the recognizer writes "maja el volumen" or "alo whatsapp", Capri brings it to the command it most resembles (time, date, music, volume, flashlight, weather, opening apps) when the text as written isn't understood, without touching what is meant for her AI.

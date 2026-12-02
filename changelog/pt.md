@@ -4,6 +4,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 
 ## 1.13.0
 
+- **Scanner de segurança (Funções):** verifica seus apps e qualquer arquivo que você escolher sem pedir permissões perigosas (os bancos continuam confiando na Capri). Lê os sinais de alerta de cada app (não veio de uma loja, serviço de acessibilidade, administrador do dispositivo, lê SMS…) e, se você colar sua própria chave grátis do VirusTotal, pergunta se scanners conhecidos marcam o app ou arquivo: só a impressão digital (SHA-256) é enviada, nunca o arquivo. Não apaga nem bloqueia nada; você decide nas Configurações do Android. Não é um antivírus completo.
+- Correção: escolher um arquivo para o chat e enviar uma skin usavam o mesmo código interno e podiam se confundir.
 - **Entende muito melhor o que você diz:** o que seus ouvidos passivos (modelo pequeno offline) captam é transcrito de novo pelo reconhecedor de voz do celular, bem mais preciso, com o idioma fixo e seus comandos como dica; o microfone aumenta sozinho vozes baixas. Se o seu celular não permitir, funciona como antes.
 - **Audição mais fina, com sua chave (opcional):** em Ajustes de voz você pode ligar para que o que você pede depois do nome dela seja escrito por um modelo Whisper na nuvem, com sua própria chave do Groq (grátis) ou da OpenAI. Só sai do celular o som desse pedido, nunca a escuta passiva, e funciona em qualquer Android. Se falhar, tudo segue como antes.
 - **Comandos mal ouvidos, perdoados:** se o reconhecedor escrever «maja el volumen» ou «alo whatsapp», a Capri aproxima do comando mais parecido (hora, data, música, volume, lanterna, clima, abrir apps) quando o texto como veio não é entendido, sem mexer no que é para a IA dela.

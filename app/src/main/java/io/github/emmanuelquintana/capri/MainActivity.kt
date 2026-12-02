@@ -947,6 +947,123 @@ class MainActivity : Activity() {
     }
 
     // your birthday: a date (no year: only the day matters to her), or none
+
+    // ---------- Escáner de seguridad (1.13.0, Scanner.kt) ----------
+
+    private fun reasonText(code: String, item: Scanner.Item): String = getString(when (code) {
+        "sideload" -> R.string.scan_r_sideload
+        "sms" -> R.string.scan_r_sms
+        "overlay" -> R.string.scan_r_overlay
+        "installs" -> R.string.scan_r_installs
+        "allfiles" -> R.string.scan_r_allfiles
+        "calls" -> R.string.scan_r_calls
+        "access" -> R.string.scan_r_access
+        "notifs" -> R.string.scan_r_notifs
+        "admin" -> R.string.scan_r_admin
+        "vt_bad" -> return getString(R.string.scan_r_vt_bad, item.vtBad, item.vtTotal)
+        "vt_few" -> return getString(R.string.scan_r_vt_few, item.vtBad, item.vtTotal)
+        "vt_clean" -> R.string.scan_r_vt_clean
+        "vt_unknown" -> R.string.scan_r_vt_unknown
+        "vt_badkey" -> R.string.scan_r_vt_badkey
+        "vt_quota" -> R.string.scan_r_vt_quota
+        "type_runs" -> R.string.scan_r_type_runs
+        "type_disguised" -> R.string.scan_r_type_disguised
+        else -> R.string.scan_r_vt_error
+    })
+
+    private fun levelText(level: Int) = getString(when (level) { Scanner.BAD -> R.string.scan_lvl_bad; Scanner.LOOK -> R.string.scan_lvl_look; else -> R.string.scan_lvl_ok })
+
+    private fun scanCard(): LinearLayout = ui.card(Hud.GREEN).apply {
+        addView(ui.label(getString(R.string.scan_title)))
+        addView(ui.text(getString(R.string.scan_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val state = ui.text("", 12f, Hud.PAPER_2, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        val buttons = ui.col()
+        fun draw() {
+            state.text = getString(if (Scanner.hasKey(this@MainActivity)) R.string.scan_vt_on else R.string.scan_vt_off)
+            buttons.removeAllViews()
+            buttons.addView(ui.button(getString(R.string.scan_apps), Ui.Kind.GREEN) { scanApps(state) { draw() } }, ui.block(4))
+            buttons.addView(ui.button(getString(R.string.scan_file) + " ›", Ui.Kind.LINE) { pickFile(PICK_SCAN) }, ui.block(8))
+            if (Scanner.hasKey(this@MainActivity)) {
+                buttons.addView(ui.button(getString(R.string.scan_key_forget), Ui.Kind.LINE) { Scanner.forgetKey(this@MainActivity); draw() }, ui.block(8))
+            } else {
+                buttons.addView(ui.button(getString(R.string.scan_key) + " ›", Ui.Kind.LINE) { scanKeyDialog { draw() } }, ui.block(8))
+                buttons.addView(ui.text(getString(R.string.scan_key_how), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+                buttons.addView(ui.button(getString(R.string.scan_get_key) + " ↗", Ui.Kind.LINE) { openLink("https://www.virustotal.com/gui/my-apikey") }, ui.block(8))
+            }
+        }
+        addView(state, ui.block(8))
+        addView(buttons, ui.block(4))
+        draw()
+    }
+
+    private fun scanKeyDialog(done: () -> Unit) {
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        val key = ui.field(getString(R.string.scan_key_hint), secret = true)
+        box.addView(ui.withPaste(key), ui.block(4))
+        android.app.AlertDialog.Builder(this).setTitle(R.string.scan_key).setView(box)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                val ok = runCatching { Scanner.setKey(this, key.text.toString()) }.getOrDefault(false)
+                Toast.makeText(this, if (ok) R.string.scan_key_ok else R.string.scan_key_bad, Toast.LENGTH_LONG).show()
+                done()
+            }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    private var scanning = false
+
+    private fun scanApps(state: TextView, done: () -> Unit) {
+        if (scanning) { Scanner.cancelled = true; return }
+        scanning = true
+        Threads.make {
+            val report = runCatching { Scanner.scanApps(this) { i, n, name ->
+                runOnUiThread { if (name.isNotEmpty()) state.text = getString(R.string.scan_progress, name, i + 1, n) }
+            } }
+            runOnUiThread {
+                scanning = false
+                done()
+                if (isFinishing) return@runOnUiThread
+                val r = report.getOrNull() ?: return@runOnUiThread Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show()
+                val msg = StringBuilder()
+                msg.append(getString(if (r.items.isEmpty()) R.string.scan_done_clean else R.string.scan_done, r.checked, r.items.size)).append("\n")
+                when (r.stopped) {
+                    "quota" -> msg.append("\n").append(getString(R.string.scan_stop_quota)).append("\n")
+                    "badkey" -> msg.append("\n").append(getString(R.string.scan_stop_badkey)).append("\n")
+                    "cancelled" -> msg.append("\n").append(getString(R.string.scan_cancelled)).append("\n")
+                }
+                r.items.forEach { it2 ->
+                    msg.append("\n").append(levelText(it2.level)).append(" · ").append(it2.name).append("\n")
+                    it2.reasons.forEach { c -> msg.append("  · ").append(reasonText(c, it2)).append("\n") }
+                }
+                msg.append("\n").append(getString(R.string.scan_note))
+                val dlg = android.app.AlertDialog.Builder(this).setTitle(R.string.scan_title).setMessage(msg.toString())
+                    .setPositiveButton(android.R.string.ok, null)
+                r.items.firstOrNull()?.pkg?.let { pkg ->
+                    dlg.setNeutralButton(getString(R.string.scan_open_app, r.items.first().name)) { _, _ ->
+                        runCatching { startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pkg"))) }
+                    }
+                }
+                dlg.show()
+            }
+        }.start()
+        state.text = getString(R.string.scan_progress, "…", 0, 0)
+    }
+
+    private fun scanPicked(uri: Uri) {
+        Toast.makeText(this, R.string.account_working, Toast.LENGTH_SHORT).show()
+        Threads.make {
+            val r = runCatching { Scanner.scanFile(this, uri) }
+            runOnUiThread {
+                if (isFinishing) return@runOnUiThread
+                val item = r.getOrNull() ?: return@runOnUiThread Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show()
+                val msg = StringBuilder(levelText(item.level)).append(" · ").append(item.name).append("\n\nSHA-256:\n").append(item.sha).append("\n")
+                item.reasons.forEach { c -> msg.append("\n· ").append(reasonText(c, item)) }
+                msg.append("\n\n").append(getString(R.string.scan_note))
+                android.app.AlertDialog.Builder(this).setTitle(R.string.scan_title).setMessage(msg.toString())
+                    .setPositiveButton(android.R.string.ok, null).show()
+            }
+        }.start()
+    }
+
     // ---------- Modo sueño (1.11.0) ----------
 
     private var sleepAlarm = -1 // minutes after midnight for her alarm; -1 none
@@ -2074,6 +2191,7 @@ class MainActivity : Activity() {
         }
         val uri = data?.data ?: return
         when (requestCode) {
+            PICK_SCAN -> scanPicked(uri)
             PICK_VOICE -> voiceJob { CapriVoice.installFrom(this, uri, it) }
             PICK_MODEL -> voiceJob { CapriNeural.importModel(this, uri, it) }
             PICK_PROFILE -> voiceJob { CapriNeural.importProfiles(this, uri, it) }
@@ -3374,6 +3492,7 @@ class MainActivity : Activity() {
         addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
         addView(sleepCard(), ui.block(14))
         addView(agendaCard(), ui.block(16))
+        addView(scanCard(), ui.block(16))
         funcsCare()
     }
 
@@ -3509,7 +3628,8 @@ class MainActivity : Activity() {
         private const val SAVE_LOG = 4717 // (1.12.0) her beta phones' log, saved where you choose
         private const val SAVE_TEMPLATE = 4716 // (1.12.0) her skin template, saved where you choose
         private const val PICK_SKIN = 4715 // (1.12.0) a community skin, to Emma
-        private const val PICK_PHOTO = 4715 // (1.13.0) a picture taken for her, from the Chat tab
+        private const val PICK_PHOTO = 4719 // (a picture taken for her; it was 4715, the same as PICK_SKIN)
+        private const val PICK_SCAN = 4720 // (1.13.0) a file for the scanner
         private const val PICK_FOR_HER = 4714 // (1.12.0) a file for her, from the Chat tab
         const val TAB_NEWS = 1
         const val TAB_COMMUNITY = 2
