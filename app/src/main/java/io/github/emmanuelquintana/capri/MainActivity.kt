@@ -3529,7 +3529,7 @@ class MainActivity : Activity() {
         val out = android.graphics.Bitmap.createBitmap(src.width, src.height, android.graphics.Bitmap.Config.ARGB_8888)
         val c = android.graphics.Canvas(out)
         val band = android.graphics.Path()
-        listOf(0f to 208f, 101f to 157.5f, 101f to 176.1f, 50f to 207.8f, 50f to 234f, 0f to 234f).forEachIndexed { n, (x, y) ->
+        listOf(0f to 208f, 94f to 161f, 94f to 181.5f, 50f to 215.8f, 50f to 264f, 0f to 264f).forEachIndexed { n, (x, y) ->
             if (n == 0) band.moveTo(x * kx, y * ky) else band.lineTo(x * kx, y * ky)
         }
         band.close()

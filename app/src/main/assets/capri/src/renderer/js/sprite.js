@@ -152,13 +152,15 @@ vec2 unsit(vec2 q) {
 // The reaching arm, on the left of the cut-out, between the hair spike above it and the hip
 // below. The right arm is this same drawing mirrored (the original hanging one was removed).
 float armL(vec2 s) {
-  if (s.x > 101.0 || s.y > 238.0) return 0.0;
+  if (s.x > 101.0 || s.y > 264.0) return 0.0;
   float top = 159.0 + (98.0 - s.x) * 0.5;
   // (1.13.0) 8 px more room below toward the hand: outfits draw their sleeves a little lower than her own arm, and the mirrored arm came out cut
-  float bot = s.x < 50.0 ? 238.0 : 178.0 + (98.0 - s.x) * 0.62 + 8.0 * clamp((98.0 - s.x) / 48.0, 0.0, 1.0);
+  float bot = s.x < 50.0 ? 264.0 : 178.0 + (98.0 - s.x) * 0.62 + 8.0 * clamp((98.0 - s.x) / 48.0, 0.0, 1.0);
   return step(top, s.y) * step(s.y, bot);
 }
 
+// the mirrored arm skips the first strip of the shoulder: an outfit's collar frill sits there and floated loose on her right
+float armR(vec2 s) { return s.x > 94.0 ? 0.0 : armL(s); }
 vec2 mirrorArm(vec2 s) { return vec2(MIRROR - s.x, s.y); }
 
 // An arm drawn longer than it is (anime exaggeration, so a reach reads past the mane):
@@ -203,7 +205,7 @@ vec4 torso(vec2 q) {
 float armAlpha(vec2 q) {
   vec2 qL = armLeft(q);
   vec2 qR = armRight(q);
-  return max(armL(qL) * tex(qL).a, armL(qR) * tex(qR).a);
+  return max(armL(qL) * tex(qL).a, armR(qR) * tex(qR).a);
 }
 
 // The head and mane acting, on the body only: an arm raised up into the mane stays straight.
@@ -232,7 +234,7 @@ vec4 rig(vec2 q) {
   vec2 qL = armLeft(q);
   vec2 qR = armRight(q);
   vec4 l = armL(qL) > 0.0 ? cel(qL) : vec4(0.0);
-  vec4 r = armL(qR) > 0.0 ? cel(qR) : vec4(0.0);
+  vec4 r = armR(qR) > 0.0 ? cel(qR) : vec4(0.0);
   vec4 arms = l + r * (1.0 - l.a);
   vec4 b = torso(bend(q));
   bool joint = distance(q, SHOULDER_L) < 18.0 || distance(q, SHOULDER_R) < 18.0;
@@ -341,9 +343,9 @@ export const SPRITE = {
   hand: { x: 24, y: 212 },
   mirror: 234,
   armL(x, y) {
-    if (x > 101 || y > 238) return false;
+    if (x > 101 || y > 264) return false;
     const top = 159 + (98 - x) * 0.5;
-    const bot = x < 50 ? 238 : 178 + (98 - x) * 0.62 + 8 * Math.min(1, Math.max(0, (98 - x) / 48));
+    const bot = x < 50 ? 264 : 178 + (98 - x) * 0.62 + 8 * Math.min(1, Math.max(0, (98 - x) / 48));
     return y >= top && y <= bot;
   },
 };
