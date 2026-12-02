@@ -3,6 +3,14 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.13.3
+
+- **🛠 Errores corregidos**
+- **Audios y canciones en el chat:** ahora puedes mandarle cualquier canción (MP3, M4A, FLAC, OGG…), de cualquier tamaño, y la escucha; antes decía que no podía leer ese tipo de archivo.
+- **Ver mi pantalla:** el botón del chat vuelve a funcionar; antes se ponía azul y no pasaba nada.
+- **Pestaña Música:** al añadir canciones, el selector de archivos muestra también las que el teléfono guarda con otro tipo de audio.
+- **Biblioteca completa:** ya se ven todas tus canciones, no solo las primeras 60; abajo hay un botón para ver más.
+
 ## 1.13.2
 
 - **🛠 Errores corregidos**

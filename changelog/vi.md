@@ -2,6 +2,14 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.3
+
+- **🛠 Đã sửa lỗi**
+- **Bài hát và âm thanh trong chat:** giờ bạn có thể gửi cho cô ấy bất kỳ bài hát nào (MP3, M4A, FLAC, OGG…), dung lượng nào cũng được, và cô ấy sẽ nghe; trước đây cô ấy báo không đọc được loại tệp đó.
+- **Nhìn màn hình của mình:** nút trong chat hoạt động trở lại; trước đây nó chuyển sang màu xanh và không có gì xảy ra.
+- **Tab Nhạc:** khi thêm bài hát, bộ chọn tệp giờ cũng hiện những bài mà điện thoại lưu dưới loại âm thanh khác.
+- **Toàn bộ thư viện:** tất cả bài hát đều hiện ra, không chỉ 60 bài đầu; có nút ở dưới để xem thêm.
+
 ## 1.13.2
 
 - **🛠 Đã sửa lỗi**

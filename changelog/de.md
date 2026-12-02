@@ -2,6 +2,14 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.13.3
+
+- **🛠 Behobene Fehler**
+- **Lieder und Audio im Chat:** Du kannst ihr jetzt jedes Lied (MP3, M4A, FLAC, OGG…) in jeder Größe schicken, und sie hört es sich an; vorher sagte sie, sie könne diese Dateiart nicht lesen.
+- **Schau auf meinen Bildschirm:** Der Button im Chat funktioniert wieder; vorher wurde er blau und es passierte nichts.
+- **Tab Musik:** Beim Hinzufügen von Liedern zeigt die Dateiauswahl jetzt auch die, die dein Handy unter einem anderen Audiotyp ablegt.
+- **Ganze Bibliothek:** Alle deine Lieder werden angezeigt, nicht nur die ersten 60; ein Button unten zeigt mehr.
+
 ## 1.13.2
 
 - **🛠 Behobene Fehler**

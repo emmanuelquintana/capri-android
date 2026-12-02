@@ -2,6 +2,14 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.3
+
+- **🛠 Bugs fixed**
+- **Songs and audio in the chat:** you can now send her any song (MP3, M4A, FLAC, OGG…), of any size, and she listens to it; before, she said she couldn't read that kind of file.
+- **Look at my screen:** the chat button works again; before, it turned blue and nothing happened.
+- **Music tab:** when adding songs, the file picker now also shows the ones your phone files under another audio type.
+- **Whole library:** all your songs show now, not just the first 60; a button at the bottom shows more.
+
 ## 1.13.2
 
 - **🛠 Bugs fixed**

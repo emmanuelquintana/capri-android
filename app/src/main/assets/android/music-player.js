@@ -200,6 +200,9 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   let ask = 0;
   let busy = false;
   let hasSearched = false;
+  const PAGE = 60; // (1.13.3) the songs drawn at a time; «+» draws 60 more (before, only the first 60 of a big library showed)
+  let shown = PAGE;
+  let shownKey = '';
   let alive = true;
   let polling = false;
   const t = musicWords(lang);
@@ -683,6 +686,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   function renderList() {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
     const matches = visibleItems();
+    const key = `${source}|${selectedList}|${field.value}`;
+    if (key !== shownKey) { shownKey = key; shown = PAGE; }
     list.replaceChildren();
     const needSetup = source === 'spotify' && !spotify.connected;
     setup.hidden = !needSetup;
@@ -690,7 +695,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       list.append(create('li', items.length || hasSearched ? t.none : (source === 'local' ? t.empty : t.noLists), 'music-status'));
     }
     // The index stays small and tracks are created only for the visible results.
-    for (const item of matches.slice(0, 60)) {
+    for (const item of matches.slice(0, shown)) {
       const row = create('li', '', 'music-tile');
       row.dataset.id = item.id;
       const label = [item.title, item.artist].filter(Boolean).join(' · ');
@@ -735,7 +740,11 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       }
       list.append(row);
     }
-    if (matches.length > 60) list.append(create('li', `60 / ${matches.length}`, 'music-status'));
+    if (matches.length > shown) {
+      const more = create('li', '', 'music-status');
+      more.append(button(`${shown} / ${matches.length} · +`, () => { shown += PAGE; renderList(); }));
+      list.append(more);
+    }
   }
 
   async function refreshLibrary() {
