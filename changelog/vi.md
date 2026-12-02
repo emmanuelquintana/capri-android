@@ -2,6 +2,13 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.1
+
+- **🛠 Đã sửa lỗi**
+- **Cửa hàng cộng đồng:** các skin chỉ có một cánh tay, như Ichigo, giờ hiển thị đủ hai tay trong cửa hàng.
+- **Skin có đủ hai tay:** nếu người vẽ đã vẽ cả hai bàn tay, Capri giữ nguyên và không thêm một bàn tay thừa (trong cửa hàng và khi mặc).
+- **Làm mới cửa hàng:** kéo xuống trong cửa hàng cộng đồng để tải lại danh sách.
+
 ## 1.13.0
 
 - **✨ Tính năng mới**

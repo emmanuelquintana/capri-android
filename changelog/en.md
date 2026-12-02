@@ -2,6 +2,13 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.1
+
+- **🛠 Bugs fixed**
+- **Community store:** skins that come with a single arm, like Ichigo, now show both arms in the store.
+- **Skins with both arms:** if the artist already drew both hands, Capri keeps theirs and doesn’t add an extra one (in the store and when wearing it).
+- **Refresh the store:** pull down in the community store to reload the list.
+
 ## 1.13.0
 
 - **✨ What's new**

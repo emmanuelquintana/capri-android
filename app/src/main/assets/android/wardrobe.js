@@ -380,7 +380,13 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     // a community skin added since (from the store, while she was on): its list again
     if (keys.some((k) => k.startsWith('outfit-c-') && !listed.has(k))) await community.load();
     await Promise.all(keys.filter((k) => listed.has(k) && !have[k]).map((k) =>
-      src(k).then((u) => (u ? loadImage(u) : null)).catch(() => null).then((img) => { if (img) have[k] = img; else listed.delete(k); })));
+      src(k).then((u) => (u ? loadImage(u) : null)).catch(() => null).then((img) => {
+        if (img) {
+          // (1.13.1) a skin Emma marked «2 manos»: her own two arms stay as drawn
+          if (k.startsWith('outfit-c-') && community.list.find((e) => e.id === k.slice(9))?.own2 === true) img.own2 = true;
+          have[k] = img;
+        } else listed.delete(k);
+      })));
   };
   // (1.13.0) her community skins on this phone: [{id, name, author, method, …}]
   const community = {
@@ -391,7 +397,10 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
         for (const k of [...listed]) if (k.startsWith('outfit-c-')) listed.delete(k);
         community.list = (Array.isArray(arr) ? arr : []).filter((e) => e && /^[a-z0-9][a-z0-9-]{1,40}$/.test(e.id));
         for (const e of community.list) listed.add(`outfit-c-${e.id}`);
-        for (const k of Object.keys(have)) if (k.startsWith('outfit-c-') && !listed.has(k)) delete have[k];
+        for (const k of Object.keys(have)) {
+          if (k.startsWith('outfit-c-') && !listed.has(k)) delete have[k];
+          else if (k.startsWith('outfit-c-')) have[k].own2 = community.list.find((e) => e.id === k.slice(9))?.own2 === true; // (re-marked since)
+        }
       }),
   };
   const worn = (l = look()) => [`outfit-${l.outfit}`, ...l.things.map((id) => `acc-${id}`)];
@@ -433,7 +442,8 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       c.height = h;
       const g = c.getContext('2d', { willReadFrequently: true });
       g.drawImage(base, 0, 0, w, h);
-      if (base !== original) g.clearRect(220, 0, w - 220, h); // (nothing of an outfit past her cut-out)
+      const own = !!base.own2;
+      if (base !== original && !own) g.clearRect(220, 0, w - 220, h); // (nothing of an outfit past her cut-out)
       // behind her face first (veil), then the rest
       const order = ['veil', ...catalog.accessories.map((a) => a.id).filter((id) => id !== 'veil')];
       for (const id of order) {
@@ -442,6 +452,8 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
         if (pic) drawPicture(g, id, pic);
         else DRAW[id]?.(g);
       }
+      c.own2 = own;
+      c.raise = !own && l.outfit.startsWith('c-') ? 28 : 0; // (1.13.1) a community skin's arm may be drawn higher than hers
       upload(c);
       style();
     }).catch((err) => console.warn('[capri] wardrobe', err));
@@ -522,6 +534,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
   }
   const fittedOutfits = new WeakMap();
   function fitted(img) {
+    if (img.own2) return img;
     const hit = fittedOutfits.get(img);
     if (hit) return hit;
     let out = img;
@@ -594,6 +607,8 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
   function upload(canvas) {
     const r = capri.sprite;
     const gl = r.gl;
+    r.own = canvas.own2 === true;
+    r.raise = canvas.raise || 0;
     r.image = canvas; // (after a GPU reset, this is the picture that goes back)
     if (!gl) return r.onPicture?.(canvas); // the app's own Vestuario screen (closet.js): no shader, a plain canvas
     const tex = gl.getParameter(gl.TEXTURE_BINDING_2D);

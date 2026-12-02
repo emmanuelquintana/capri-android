@@ -2,6 +2,13 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.1
+
+- **🛠 Bugs corrigés**
+- **Boutique de la communauté :** les skins qui n'ont qu'un bras, comme Ichigo, s'affichent maintenant avec les deux bras dans la boutique.
+- **Skins avec les deux bras :** si l’artiste a déjà dessiné les deux mains, Capri garde les siennes et n’en ajoute pas une de trop (dans la boutique et une fois portée).
+- **Actualiser la boutique :** tire vers le bas dans la boutique de la communauté pour recharger la liste.
+
 ## 1.13.0
 
 - **✨ Nouveautés**
