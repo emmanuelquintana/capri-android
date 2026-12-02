@@ -1,5 +1,5 @@
 {
-  "_como": "Vista guiada de lo nuevo (Tour.kt). Para una versión nueva: cambia el id (se muestra una vez por id) y los pasos. target: bar | tab:<chat|news|community|games|funcs|style|cmds|settings> | settings:<personal|voice|perms|ai|modes|phone|report>. Textos en los 9 idiomas (es/en/fr/pt/ru/vi/ja/de/it) (si falta uno, va en español).",
+  "_como": "Vista guiada de lo nuevo (Tour.kt). Para una versión nueva: cambia el id (se muestra una vez por id) y los pasos. target: bar | tab:<chat|news|games|funcs|style|music|settings> | news:<cmds|store> | funcs:scan | style:store | search | settings:<personal|voice|perms|ai|modes|phone|report>. Textos en los 9 idiomas (es/en/fr/pt/ru/vi/ja/de/it) (si falta uno, va en español).",
   "id": "1.13.0",
   "steps": [
     {
@@ -75,6 +75,81 @@
         "ja": "プレゼントキャッチ、フュージョン、ダイスレース。",
         "de": "Geschenke fangen, Fusion und Würfelrennen.",
         "it": "Prendi i regali, Fusione e Corsa di dadi."
+      }
+    },
+    {
+      "target": "funcs:scan",
+      "title": {
+        "es": "Escáner de seguridad",
+        "en": "Security scanner",
+        "fr": "Scanner de sécurité",
+        "pt": "Scanner de segurança",
+        "ru": "Сканер безопасности",
+        "vi": "Trình quét bảo mật",
+        "ja": "セキュリティスキャナー",
+        "de": "Sicherheits-Scanner",
+        "it": "Scanner di sicurezza"
+      },
+      "text": {
+        "es": "En Funciones: revisa tus apps y los archivos que elijas buscando señales de peligro (permisos raros, accesibilidad, apps que no vienen de una tienda…) y, con tu clave gratis de VirusTotal, consulta si los antivirus conocidos los marcan. No borra nada: tú decides.",
+        "en": "In Functions: it checks your apps and any file you choose for warning signs (odd permissions, accessibility, apps not from a store…) and, with your free VirusTotal key, asks whether known antiviruses flag them. It deletes nothing: you decide.",
+        "fr": "Dans Fonctions : il vérifie tes apps et les fichiers de ton choix à la recherche de signaux d’alerte (permissions étranges, accessibilité, apps hors boutique…) et, avec ta clé VirusTotal gratuite, demande si des antivirus connus les signalent. Il ne supprime rien : tu décides.",
+        "pt": "Em Funções: verifica seus apps e os arquivos que você escolher atrás de sinais de perigo (permissões estranhas, acessibilidade, apps que não vieram de uma loja…) e, com sua chave grátis do VirusTotal, pergunta se antivírus conhecidos os marcam. Não apaga nada: você decide.",
+        "ru": "В «Функциях»: проверяет твои приложения и выбранные файлы на признаки опасности (странные разрешения, спецвозможности, приложения не из магазина…) и, с твоим бесплатным ключом VirusTotal, спрашивает, помечают ли их известные антивирусы. Ничего не удаляет: решаешь ты.",
+        "vi": "Trong Chức năng: kiểm tra ứng dụng và tệp bạn chọn để tìm dấu hiệu nguy hiểm (quyền lạ, trợ năng, ứng dụng không từ cửa hàng…) và, với khóa VirusTotal miễn phí của bạn, hỏi xem các phần mềm diệt virus có đánh dấu chúng không. Không xóa gì cả: bạn quyết định.",
+        "ja": "「機能」タブ：アプリや選んだファイルの危険サインをチェックします（不審な権限、ユーザー補助、ストア外のアプリなど）。無料のVirusTotalキーがあれば、有名なウイルス対策が検知しているかも確認。何も削除せず、決めるのはあなた。",
+        "de": "Unter Funktionen: prüft deine Apps und gewählte Dateien auf Warnzeichen (seltsame Berechtigungen, Bedienungshilfen, Apps nicht aus einem Store …) und fragt mit deinem kostenlosen VirusTotal-Schlüssel, ob bekannte Virenscanner sie melden. Er löscht nichts: du entscheidest.",
+        "it": "In Funzioni: controlla le tue app e i file che scegli cercando segnali di pericolo (permessi strani, accessibilità, app non da uno store…) e, con la tua chiave VirusTotal gratuita, chiede se antivirus noti li segnalano. Non cancella nulla: decidi tu."
+      }
+    },
+    {
+      "target": "style:store",
+      "title": {
+        "es": "Tienda de skins de la comunidad",
+        "en": "Community skin store",
+        "fr": "Boutique de skins de la communauté",
+        "pt": "Loja de skins da comunidade",
+        "ru": "Магазин скинов сообщества",
+        "vi": "Cửa hàng skin cộng đồng",
+        "ja": "コミュニティのスキンストア",
+        "de": "Skin-Shop der Community",
+        "it": "Negozio di skin della community"
+      },
+      "text": {
+        "es": "Ahora va primero en Personalizar (y también en Novedades): skins hechas por la comunidad, con el nombre de quien las diseñó. Dale tu corazón a las que te gusten y añade la que quieras.",
+        "en": "It now comes first in Customize (and in What’s new too): skins made by the community, crediting who designed them. Give a heart to the ones you like and add whichever you want.",
+        "fr": "Elle passe en premier dans Personnaliser (et aussi dans Nouveautés) : des skins faites par la communauté, avec le nom de leur créateur. Donne ton cœur à celles que tu aimes et ajoute celle que tu veux.",
+        "pt": "Agora vem primeiro em Personalizar (e também em Novidades): skins feitas pela comunidade, com o nome de quem desenhou. Dê seu coração às que você gosta e adicione a que quiser.",
+        "ru": "Теперь он первый в «Облике» (и в «Новом»): скины от сообщества с именем автора. Ставь сердечко понравившимся и добавляй любые.",
+        "vi": "Giờ nó nằm đầu trong Tùy chỉnh (và cả trong Có gì mới): skin do cộng đồng tạo, ghi tên người thiết kế. Thả tim cho skin bạn thích và thêm bất kỳ skin nào bạn muốn.",
+        "ja": "カスタマイズの一番上（新着にも）に移動しました。コミュニティ作のスキンを、作者名つきで掲載。気に入ったらハートを送って、好きなものを追加しよう。",
+        "de": "Er steht jetzt ganz oben unter Anpassen (und auch unter Neues): Skins der Community mit dem Namen der Gestalter. Gib den Skins, die dir gefallen, ein Herz und füge hinzu, welche du willst.",
+        "it": "Ora è il primo in Personalizza (e anche in Novità): skin fatte dalla community, con il nome di chi le ha disegnate. Dai un cuore a quelle che ti piacciono e aggiungi quella che vuoi."
+      }
+    },
+    {
+      "target": "search",
+      "title": {
+        "es": "Busca lo que sea",
+        "en": "Search for anything",
+        "fr": "Cherche n’importe quoi",
+        "pt": "Busque qualquer coisa",
+        "ru": "Ищи что угодно",
+        "vi": "Tìm bất cứ thứ gì",
+        "ja": "何でも検索",
+        "de": "Such, was du willst",
+        "it": "Cerca qualsiasi cosa"
+      },
+      "text": {
+        "es": "El buscador de arriba encuentra cualquier cosa de la app: ajustes, funciones, comandos, trajes… Escribe una palabra, toca el resultado y te lleva directo, con la tarjeta abierta.",
+        "en": "The search bar at the top finds anything in the app: settings, functions, commands, outfits… Type a word, tap the result and it takes you straight there, with the card open.",
+        "fr": "La barre de recherche en haut trouve tout dans l’app : réglages, fonctions, commandes, tenues… Tape un mot, touche le résultat et elle t’y emmène directement, carte ouverte.",
+        "pt": "A busca no topo encontra tudo no app: ajustes, funções, comandos, trajes… Digite uma palavra, toque no resultado e ela leva você direto, com o cartão aberto.",
+        "ru": "Поиск сверху находит всё в приложении: настройки, функции, команды, наряды… Введи слово, нажми на результат — и ты сразу там, с раскрытой карточкой.",
+        "vi": "Thanh tìm kiếm ở trên cùng tìm được mọi thứ trong ứng dụng: cài đặt, chức năng, lệnh, trang phục… Gõ một từ, chạm vào kết quả là đến thẳng nơi đó, thẻ đã mở sẵn.",
+        "ja": "上の検索バーでアプリ内の設定、機能、コマンド、衣装など何でも見つかります。言葉を入力して結果をタップすると、カードを開いた状態でそこへ直行します。",
+        "de": "Die Suchleiste oben findet alles in der App: Einstellungen, Funktionen, Befehle, Outfits … Gib ein Wort ein, tippe auf das Ergebnis und du landest direkt dort, mit geöffneter Karte.",
+        "it": "La barra di ricerca in alto trova tutto nell’app: impostazioni, funzioni, comandi, abiti… Scrivi una parola, tocca il risultato e ti porta subito lì, con la scheda aperta."
       }
     },
     {
@@ -178,7 +253,7 @@
       }
     },
     {
-      "target": "tab:cmds",
+      "target": "news:cmds",
       "title": {
         "es": "Todo lo que le puedes pedir",
         "en": "Everything you can ask her",
@@ -191,15 +266,15 @@
         "it": "Tutto ciò che puoi chiederle"
       },
       "text": {
-        "es": "La lista de comandos ya trae lo nuevo: círculo para buscar, escucha este video, cortocircuito, clima, noticias y más.",
-        "en": "The command list now has the new things: circle to search, listen to this video, short circuit, weather, news and more.",
-        "fr": "La liste des commandes inclut le nouveau : cercle pour chercher, écoute cette vidéo, court-circuit, météo, infos et plus.",
-        "pt": "A lista de comandos agora traz as novidades: círculo para pesquisar, escuta este vídeo, curto-circuito, clima, notícias e mais.",
-        "ru": "В списке команд теперь есть новое: круг для поиска, послушай видео, короткое замыкание, погода, новости и другое.",
-        "vi": "Danh sách lệnh giờ có cả điều mới: khoanh để tìm, nghe video này, chập mạch, thời tiết, tin tức và hơn thế nữa.",
-        "ja": "コマンド一覧に、囲んで検索、この動画を聞いて、ショート、天気、ニュースなどが加わりました。",
-        "de": "Die Befehlsliste enthält jetzt das Neue: Kreis zum Suchen, hör dir dieses Video an, Kurzschluss, Wetter, Nachrichten und mehr.",
-        "it": "L’elenco dei comandi ora include le novità: cerchia per cercare, ascolta questo video, cortocircuito, meteo, notizie e altro."
+        "es": "Los comandos ya no están en el menú de abajo: en Novedades tienes el botón «Ver todos los comandos», con círculo para buscar, escucha este video, clima, noticias y más.",
+        "en": "Commands left the bottom menu: What’s new has a «See all commands» button, with circle to search, listen to this video, weather, news and more.",
+        "fr": "Les commandes ne sont plus dans le menu du bas : Nouveautés a un bouton « Voir toutes les commandes », avec cercle pour chercher, écoute cette vidéo, météo, infos et plus.",
+        "pt": "Os comandos saíram do menu de baixo: em Novidades há o botão «Ver todos os comandos», com círculo para pesquisar, escuta este vídeo, clima, notícias e mais.",
+        "ru": "Команды ушли из нижнего меню: в «Новом» есть кнопка «Все команды» — круг для поиска, послушай видео, погода, новости и другое.",
+        "vi": "Lệnh không còn ở menu dưới: trong Có gì mới có nút «Xem tất cả lệnh», gồm khoanh để tìm, nghe video này, thời tiết, tin tức và hơn thế nữa.",
+        "ja": "コマンドは下のメニューから移動しました。新着の「すべてのコマンドを見る」ボタンから、囲んで検索、この動画を聞いて、天気、ニュースなどを確認できます。",
+        "de": "Die Befehle sind nicht mehr im unteren Menü: Unter Neues gibt es den Knopf „Alle Befehle ansehen“ – mit Kreis zum Suchen, hör dir dieses Video an, Wetter, Nachrichten und mehr.",
+        "it": "I comandi non sono più nel menu in basso: in Novità c’è il pulsante «Vedi tutti i comandi», con cerchia per cercare, ascolta questo video, meteo, notizie e altro."
       }
     }
   ]

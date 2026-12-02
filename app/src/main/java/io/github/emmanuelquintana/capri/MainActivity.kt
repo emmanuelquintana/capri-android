@@ -18,6 +18,7 @@ import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -216,7 +217,9 @@ class MainActivity : Activity() {
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         tour?.let { it.skip(); return }
+        if (searchField.text.isNotEmpty()) { closeSearch(); return }
         if (closeSub()) return
+        if (current == TAB_CMDS) { show(TAB_NEWS); return }
         @Suppress("DEPRECATION")
         super.onBackPressed()
     }
@@ -266,7 +269,15 @@ class MainActivity : Activity() {
 
         val root = FrameLayout(this).apply { background = Hud.Backdrop(ui.dp(3f)) }
         content = FrameLayout(this)
-        root.addView(content, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        // (1.13.0, Emma: "añade hasta arriba un buscador que pueda buscar cualquier cosa de la app") the search sits
+        // above every screen; its results replace the screen while you type
+        buildSearch()
+        mainCol = ui.col().apply {
+            addView(searchBar, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(content, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+            addView(searchPanel, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+        }
+        root.addView(mainCol, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
 
         // 1.9.0 (Emma: "necesitamos organizar mejor la UI"): you, her looks and the general settings
         // each in its own tab; the permissions moved into Ajustes.
@@ -286,15 +297,15 @@ class MainActivity : Activity() {
         groups += Group("player", "music", Hud.CYAN, R.string.g_player, R.string.g_player_how, playerPage())
         child(spotifyGuide, groups.last().page)
         groups += Group("perms", "shield", Hud.GREEN, R.string.g_perms, R.string.g_perms_how, permsPage())
-        groups += Group("ai", "globe", Hud.CYAN, R.string.g_ai, R.string.g_ai_how, aiLangPage())
-        groups += Group("her", "spark", Hud.MANE, R.string.settings_her, R.string.g_her_how, herPage())
-        groups += Group("screen", "eye", Hud.GREEN, R.string.g_screen, R.string.g_screen_how, screenPage())
-        groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, modesPage())
-        groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, phonePage())
-        groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, homePage()) // (1.14.0) Home Assistant: her house, by voice
+        groups += Group("ai", "globe", Hud.CYAN, R.string.g_ai, R.string.g_ai_how, foldAll(aiLangPage()))
+        groups += Group("her", "spark", Hud.MANE, R.string.settings_her, R.string.g_her_how, foldAll(herPage()))
+        groups += Group("screen", "eye", Hud.GREEN, R.string.g_screen, R.string.g_screen_how, foldAll(screenPage()))
+        groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, foldAll(modesPage()))
+        groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, foldAll(phonePage()))
+        groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, foldAll(homePage())) // (1.14.0) Home Assistant: her house, by voice
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, reportPage())
         music = MusicTab(this)
-        val pages = listOf(chat.build(), newsPage(), communityPage(), gamesPage(), funcsPage(), stylePage(), settingsPage(), musicPage())
+        val pages = listOf(chat.build(), newsPage(), gamesPage(), funcsPage(), stylePage(), musicPage(), settingsPage(), communityPage())
         val bar = ui.row().apply {
             background = Ui.Pill(Hud.INK, Hud.MANE, ui.dp(1.5f))
             setPadding(ui.dpi(6), ui.dpi(6), ui.dpi(6), ui.dpi(6))
@@ -302,8 +313,11 @@ class MainActivity : Activity() {
         }
         // (1.12.0, Emma: "elimina lo de comunidad y deja esa pantalla solo a los comandos, cambia el icono"; "modo sueño,
         // tus clases y te cuida deben ser funciones… pon una pantalla nueva en el menú de píldora")
-        val labels = listOf(R.string.tab_chat to "chat", R.string.tab_news to "spark", R.string.tab_cmds to "terminal", R.string.tab_games to "pad",
-            R.string.tab_funcs to "moon", R.string.tab_style to "hanger", R.string.tab_settings to "sliders", R.string.tab_music to "music")
+        // (1.13.0, Emma: "elimina del menú comandos… el reproductor ponlo antes de ajustes, ajustes debe estar al final siempre")
+        // Comandos left the bar (a button in Novedades opens it); the player sits right before Ajustes
+        val labels = listOf(R.string.tab_chat to "chat", R.string.tab_news to "spark", R.string.tab_games to "pad",
+            R.string.tab_funcs to "moon", R.string.tab_style to "hanger", R.string.tab_music to "music", R.string.tab_settings to "sliders",
+            R.string.tab_cmds to "terminal")
         for ((i, pair) in labels.withIndex()) {
             val (label, kind) = pair
             val icon = Ui.Icon(kind, Hud.PAPER_2)
@@ -317,7 +331,7 @@ class MainActivity : Activity() {
             btn.addView(View(this).apply { background = icon }, LinearLayout.LayoutParams(ui.dpi(20), ui.dpi(20)))
             val text = ui.text(getString(label), 13f, Hud.PAPER_2, ui.head).apply { setPadding(ui.dpi(8), 0, 0, 0) }
             btn.addView(text)
-            bar.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            if (i != TAB_CMDS) bar.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
             content.addView(pages[i], FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
             tabs.add(Tab(icon, text, btn, pages[i]))
         }
@@ -356,7 +370,7 @@ class MainActivity : Activity() {
         }
         ui.underSystemBars(root) { top, bottom ->
             xmasView.inset = top
-            content.setPadding(0, top, 0, 0)
+            mainCol.setPadding(0, top, 0, 0)
             // (1.11.0) the keyboard up (writing to her): the pill bar steps aside, her chat sits right on it
             val typing = bottom > ui.dpi(160)
             if (top > 0 || bottom > 0) insetsSeen = true
@@ -364,7 +378,7 @@ class MainActivity : Activity() {
             bar.visibility = if (typing) View.GONE else View.VISIBLE
             barParams.bottomMargin = ui.dpi(16) + bottom
             bar.layoutParams = barParams
-            content.setPadding(0, top, 0, if (typing) bottom else 0)
+            mainCol.setPadding(0, top, 0, if (typing) bottom else 0)
             if (typing) chat.setBottom(ui.dpi(8)) else roomUnderChat()
         }
         setContentView(root)
@@ -391,7 +405,7 @@ class MainActivity : Activity() {
 
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
         if (event.action == android.view.KeyEvent.ACTION_DOWN && event.isCtrlPressed && !event.isAltPressed &&
-            !event.isShiftPressed && event.keyCode in android.view.KeyEvent.KEYCODE_1..android.view.KeyEvent.KEYCODE_8 &&
+            !event.isShiftPressed && event.keyCode in android.view.KeyEvent.KEYCODE_1..android.view.KeyEvent.KEYCODE_7 &&
             packageManager.hasSystemFeature("org.chromium.arc")) {
             val index = event.keyCode - android.view.KeyEvent.KEYCODE_1
             show(index)
@@ -408,8 +422,10 @@ class MainActivity : Activity() {
     /** One tab on: its icon and label in ink on a yellow capsule, the others quiet. */
     private fun show(i: Int, animate: Boolean = true) {
         while (closeSub(animate = false)) Unit
+        if (searchField.text.isNotEmpty()) searchField.setText("")
         if (current == TAB_MUSIC && i != TAB_MUSIC) music.onHide()
         current = i
+        searchBar.visibility = if (i == TAB_CHAT || i == TAB_MUSIC) View.GONE else View.VISIBLE // (her chat and the player need the room)
         hideKeyboard()
         for ((j, t) in tabs.withIndex()) {
             val on = i == j
@@ -602,6 +618,14 @@ class MainActivity : Activity() {
             startBtn.postDelayed({ refresh() }, 700)
         }
         addView(startBtn, ui.block(14))
+        // (1.13.0, Emma: "elimina del menú comandos y añade un botón que destaque en novedades que abra la pantalla de comandos")
+        addView(ui.card(Hud.GREEN, Hud.MANE).apply {
+            addView(ui.label(getString(R.string.tab_cmds), Hud.GREEN))
+            addView(ui.text(getString(R.string.news_cmds_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.button(getString(R.string.news_cmds_open) + " ›", Ui.Kind.GREEN) { show(TAB_CMDS) }, ui.block(10))
+        }.also { spots["news:cmds"] = it }, ui.block(14))
+        // (1.13.0, Emma: "haz más notorio lo de la tienda comunitaria") the store, here too
+        addView(storeCard(big = true).also { spots["news:store"] = it }, ui.block(14))
         // her Discord, right under her button (1.9.0, the community asked); TikTok with it (1.11.0: the
         // Comunidad tab went here) and DONAR (1.11.0, Emma: "debajo del botón de iniciar Capri y Discord que
         // diga DONAR y abra el popup con el link de donar")
@@ -773,7 +797,14 @@ class MainActivity : Activity() {
     // her voice commands live in the Comunidad tab now, under the community card (the «?» of her chat jumps there)
     private var cmdsTop: View? = null
     private fun cmdsInto(box: LinearLayout) = box.run {
-        addView(ui.label(getString(R.string.tab_cmds)).also { cmdsTop = it }, ui.block(26))
+        // (1.13.0) not in the bar anymore: a way back to Novedades, where its button is
+        addView(ui.text("‹ " + getString(R.string.tab_news).uppercase(), 13f, Hud.YELLOW, ui.mono).apply {
+            letterSpacing = 0.1f
+            isClickable = true
+            setPadding(0, ui.dpi(4), ui.dpi(16), ui.dpi(14))
+            setOnClickListener { show(TAB_NEWS) }
+        })
+        addView(ui.label(getString(R.string.tab_cmds)).also { cmdsTop = it }, ui.block(4))
         addView(ui.text(getString(R.string.cmds_intro), 15f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(8))
         // (1.11.0) her ears and her voice are one tap away: Ajustes › Ajustes de voz
         addView(entry("mic", Hud.MANE, R.string.settings_voice_screen, R.string.cmds_voice_how) { openSub(voice) }, ui.block(14))
@@ -786,6 +817,7 @@ class MainActivity : Activity() {
                 val shell = ui.card(colors[n++ % colors.size])
                 val body = ui.col().apply { visibility = View.GONE }
                 val arrow = ui.text("▸", 16f, Hud.YELLOW, ui.mono)
+                body.tag = Fold { body.visibility = View.VISIBLE; arrow.text = "▾" }
                 shell.addView(ui.row().apply {
                     gravity = Gravity.CENTER_VERTICAL
                     addView(ui.label(item.removePrefix("#")), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
@@ -889,12 +921,13 @@ class MainActivity : Activity() {
             on("lore", true, R.string.lore_title, R.string.lore_how)
         }
         funcsCare = {
-        // she looks after you: the battery (charged, low) and a break now and then (phone-care.js)
-        addView(ui.card(Hud.YELLOW).apply {
-            val store = Store(this@MainActivity)
+        // she looks after you: the battery (charged, low), the battery saver and a break now and then (phone-care.js)
+        // (1.13.0) three cards, each folded
+        val store = Store(this@MainActivity)
+        addView(fold(ui.card(Hud.YELLOW).apply {
             addView(ui.label(getString(R.string.settings_care)))
+            addView(ui.text(getString(R.string.settings_battery_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(ui.text(getString(R.string.settings_battery), 14f, Hud.PAPER, ui.head), ui.block(10))
-            addView(ui.text(getString(R.string.settings_battery_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { store.configFlag("batteryAlerts", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "batteryAlerts", it) }, ui.block(6))
             addView(ui.text(getString(R.string.settings_battery_full), 13f, Hud.PAPER_2, ui.mono), ui.block(10))
@@ -903,22 +936,26 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.settings_battery_low), 13f, Hud.PAPER_2, ui.mono), ui.block(10))
             addView(choiceText(listOf(5, 10, 15, 20, 30).map { "$it%" to it.toDouble() },
                 { store.configNumber("batteryLow", 15.0) }, { a, b -> Math.abs(a - b) < 0.5 }) { CapriSettings.set(this@MainActivity, "batteryLow", it) }, ui.block(6))
-            // (1.10.0) battery saver: below your %, what costs the most battery rests (saver.js)
-            addView(ui.text(getString(R.string.settings_saver), 14f, Hud.PAPER, ui.head), ui.block(16))
-            addView(ui.text(getString(R.string.settings_saver_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        }), ui.block(16))
+        // (1.10.0) battery saver: below your %, what costs the most battery rests (saver.js)
+        addView(fold(ui.card(Hud.YELLOW).apply {
+            addView(ui.label(getString(R.string.settings_saver)))
+            addView(ui.text(getString(R.string.settings_saver_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(choiceText(listOf(getString(R.string.off) to 0.0, "15%" to 15.0, "20%" to 20.0, "30%" to 30.0),
                 { if (!store.configFlag("saver", false)) 0.0 else store.configNumber("saverAt", 20.0) }, { a, b -> Math.abs(a - b) < 0.5 }) {
                 CapriSettings.set(this@MainActivity, "saver", it > 0)
                 if (it > 0) CapriSettings.set(this@MainActivity, "saverAt", it.toInt())
             }, ui.block(6))
-            addView(ui.text(getString(R.string.settings_breaks), 14f, Hud.PAPER, ui.head), ui.block(16))
-            addView(ui.text(getString(R.string.settings_breaks_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        }), ui.block(16))
+        addView(fold(ui.card(Hud.YELLOW).apply {
+            addView(ui.label(getString(R.string.settings_breaks)))
+            addView(ui.text(getString(R.string.settings_breaks_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(choiceText(listOf(getString(R.string.off) to 0.0, "1 h" to 1.0, "2 h" to 2.0, "3 h" to 3.0),
                 { if (!store.configFlag("breaks", true)) 0.0 else store.configNumber("breakHours", 2.0) }, { a, b -> Math.abs(a - b) < 0.1 }) {
                 CapriSettings.set(this@MainActivity, "breaks", it > 0)
                 if (it > 0) CapriSettings.set(this@MainActivity, "breakHours", it)
             }, ui.block(6))
-        }, ui.block(16))
+        }), ui.block(16))
         }
         return page {
             addView(backRow())
@@ -947,6 +984,125 @@ class MainActivity : Activity() {
     }
 
     // your birthday: a date (no year: only the day matters to her), or none
+
+    // ---------- Escáner de seguridad (1.13.0, Scanner.kt) ----------
+
+    private fun reasonText(code: String, item: Scanner.Item): String {
+        return getString(when (code) {
+        "sideload" -> R.string.scan_r_sideload
+        "sms" -> R.string.scan_r_sms
+        "overlay" -> R.string.scan_r_overlay
+        "installs" -> R.string.scan_r_installs
+        "allfiles" -> R.string.scan_r_allfiles
+        "calls" -> R.string.scan_r_calls
+        "access" -> R.string.scan_r_access
+        "notifs" -> R.string.scan_r_notifs
+        "admin" -> R.string.scan_r_admin
+        "vt_bad" -> return getString(R.string.scan_r_vt_bad, item.vtBad, item.vtTotal)
+        "vt_few" -> return getString(R.string.scan_r_vt_few, item.vtBad, item.vtTotal)
+        "vt_clean" -> R.string.scan_r_vt_clean
+        "vt_unknown" -> R.string.scan_r_vt_unknown
+        "vt_badkey" -> R.string.scan_r_vt_badkey
+        "vt_quota" -> R.string.scan_r_vt_quota
+        "type_runs" -> R.string.scan_r_type_runs
+        "type_disguised" -> R.string.scan_r_type_disguised
+        else -> R.string.scan_r_vt_error
+        })
+    }
+
+    private fun levelText(level: Int) = getString(when (level) { Scanner.BAD -> R.string.scan_lvl_bad; Scanner.LOOK -> R.string.scan_lvl_look; else -> R.string.scan_lvl_ok })
+
+    private fun scanCard(): LinearLayout = ui.card(Hud.GREEN).apply {
+        addView(ui.label(getString(R.string.scan_title)))
+        addView(ui.text(getString(R.string.scan_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val state = ui.text("", 12f, Hud.PAPER_2, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        val buttons = ui.col()
+        fun draw() {
+            state.text = getString(if (Scanner.hasKey(this@MainActivity)) R.string.scan_vt_on else R.string.scan_vt_off)
+            buttons.removeAllViews()
+            buttons.addView(ui.button(getString(R.string.scan_apps), Ui.Kind.GREEN) { scanApps(state) { draw() } }, ui.block(4))
+            buttons.addView(ui.button(getString(R.string.scan_file) + " ›", Ui.Kind.LINE) { pickFile(PICK_SCAN) }, ui.block(8))
+            if (Scanner.hasKey(this@MainActivity)) {
+                buttons.addView(ui.button(getString(R.string.scan_key_forget), Ui.Kind.LINE) { Scanner.forgetKey(this@MainActivity); draw() }, ui.block(8))
+            } else {
+                buttons.addView(ui.button(getString(R.string.scan_key) + " ›", Ui.Kind.LINE) { scanKeyDialog { draw() } }, ui.block(8))
+                buttons.addView(ui.text(getString(R.string.scan_key_how), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+                buttons.addView(ui.button(getString(R.string.scan_get_key) + " ↗", Ui.Kind.LINE) { openLink("https://www.virustotal.com/gui/my-apikey") }, ui.block(8))
+            }
+        }
+        addView(state, ui.block(8))
+        addView(buttons, ui.block(4))
+        draw()
+    }
+
+    private fun scanKeyDialog(done: () -> Unit) {
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        val key = ui.field(getString(R.string.scan_key_hint), secret = true)
+        box.addView(ui.withPaste(key), ui.block(4))
+        android.app.AlertDialog.Builder(this).setTitle(R.string.scan_key).setView(box)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                val ok = runCatching { Scanner.setKey(this, key.text.toString()) }.getOrDefault(false)
+                Toast.makeText(this, if (ok) R.string.scan_key_ok else R.string.scan_key_bad, Toast.LENGTH_LONG).show()
+                done()
+            }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    private var scanning = false
+
+    private fun scanApps(state: TextView, done: () -> Unit) {
+        if (scanning) { Scanner.cancelled = true; return }
+        scanning = true
+        Threads.make {
+            val report = runCatching { Scanner.scanApps(this) { i, n, name ->
+                runOnUiThread { if (name.isNotEmpty()) state.text = getString(R.string.scan_progress, name, i + 1, n) }
+            } }
+            runOnUiThread {
+                scanning = false
+                done()
+                if (isFinishing) return@runOnUiThread
+                val r = report.getOrNull() ?: return@runOnUiThread Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show()
+                val msg = StringBuilder()
+                msg.append(getString(if (r.items.isEmpty()) R.string.scan_done_clean else R.string.scan_done, r.checked, r.items.size)).append("\n")
+                when (r.stopped) {
+                    "quota" -> msg.append("\n").append(getString(R.string.scan_stop_quota)).append("\n")
+                    "badkey" -> msg.append("\n").append(getString(R.string.scan_stop_badkey)).append("\n")
+                    "cancelled" -> msg.append("\n").append(getString(R.string.scan_cancelled)).append("\n")
+                }
+                r.items.forEach { it2 ->
+                    msg.append("\n").append(levelText(it2.level)).append(" · ").append(it2.name).append("\n")
+                    it2.reasons.forEach { c -> msg.append("  · ").append(reasonText(c, it2)).append("\n") }
+                }
+                msg.append("\n").append(getString(R.string.scan_note))
+                val dlg = android.app.AlertDialog.Builder(this).setTitle(R.string.scan_title).setMessage(msg.toString())
+                    .setPositiveButton(android.R.string.ok, null)
+                r.items.firstOrNull()?.pkg?.let { pkg ->
+                    dlg.setNeutralButton(getString(R.string.scan_open_app, r.items.first().name)) { _, _ ->
+                        runCatching { startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pkg"))) }
+                    }
+                }
+                dlg.show()
+            }
+        }.start()
+        state.text = getString(R.string.scan_progress, "…", 0, 0)
+    }
+
+    private fun scanPicked(uri: Uri) {
+        Toast.makeText(this, R.string.account_working, Toast.LENGTH_SHORT).show()
+        Threads.make {
+            val r = runCatching { Scanner.scanFile(this, uri) }
+            runOnUiThread {
+                if (isFinishing) return@runOnUiThread
+                val item = r.getOrNull() ?: return@runOnUiThread Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show()
+                val msg = StringBuilder(levelText(item.level)).append(" · ").append(item.name).append("\n\nSHA-256:\n").append(item.sha).append("\n")
+                item.reasons.forEach { c -> msg.append("\n· ").append(reasonText(c, item)) }
+                msg.append("\n\n").append(getString(R.string.scan_note))
+                android.app.AlertDialog.Builder(this).setTitle(R.string.scan_title).setMessage(msg.toString())
+                    .setPositiveButton(android.R.string.ok, null).show()
+            }
+        }.start()
+    }
+
     // ---------- Modo sueño (1.11.0) ----------
 
     private var sleepAlarm = -1 // minutes after midnight for her alarm; -1 none
@@ -1262,10 +1418,10 @@ class MainActivity : Activity() {
     private fun stylePage() = page {
         addView(ui.label(getString(R.string.tab_style)))
         addView(ui.text(getString(R.string.style_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        // new in 1.8: her wardrobe, shown off first
+        // (1.13.0, Emma: "haz más notorio lo de la tienda comunitaria") the community store of her skins (store.js in the
+        // Vestuario screen) goes first, big and marked new; her wardrobe right under it
+        addView(storeCard(big = true).also { spots["style:store"] = it }, ui.block(16))
         addView(wardrobeCard(), ui.block(16))
-        // (1.13.0) the community store of her skins (store.js in the Vestuario screen)
-        addView(storeCard(), ui.block(16))
         // (1.12.0, community + Emma: "otra pantalla que diga crea tu propia Capri") her template to draw on, and your
         // drawing sent to Emma's channel: it only comes to the app if Emma and the Discord server approve it
         addView(ui.card(Hud.MANE, Hud.CYAN).apply {
@@ -1274,7 +1430,7 @@ class MainActivity : Activity() {
             addView(ui.button(getString(R.string.skin_get) + " ›", Ui.Kind.GREEN) { skinSteps() }, ui.block(10))
             addView(ui.button(getString(R.string.skin_send) + " ↗", Ui.Kind.LINE) { openSkinForm() }, ui.block(8))
             addView(ui.text(getString(R.string.skin_approval), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
-        }, ui.block(16))
+        }.let { fold(it) }, ui.block(16))
         // (1.10.0) she dresses herself now and then (autodress.js): her clothes, so it stays here
         addView(ui.card(Hud.YELLOW).apply {
             addView(ui.label(getString(R.string.settings_autodress)))
@@ -1288,7 +1444,7 @@ class MainActivity : Activity() {
                 if (it > 0) CapriSettings.set(this@MainActivity, "autoDressHours", it.toInt())
                 CapriSettings.set(this@MainActivity, "autoDress", it > 0)
             }, ui.block(6))
-        }, ui.block(16))
+        }.let { fold(it) }, ui.block(16))
     }
 
     // (1.13.0, Emma: "todo lo que no es lo de las skins no debe ir ahí si no en ajustes… Capri en tu pantalla, se asoma en
@@ -1420,11 +1576,19 @@ class MainActivity : Activity() {
 
     }
 
-    // (1.13.0) the community store's door in Personalizar: straight into the store of her Vestuario screen
-    private fun storeCard() = ui.card(Hud.CYAN, Hud.MANE).apply {
-        addView(ui.label(getString(R.string.store_title), Hud.CYAN))
-        addView(ui.text(getString(R.string.store_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        addView(ui.button(getString(R.string.store_open) + " ›", Ui.Kind.GREEN) {
+    // (1.13.0) the community store's door: straight into the store of her Vestuario screen. big = the one at the top of
+    // Personalizar (and in Novedades): a frame in yellow, a «NUEVO» tag and a bigger button, so it's hard to miss
+    private fun storeCard(big: Boolean = false) = ui.card(if (big) Hud.YELLOW else Hud.CYAN, Hud.MANE).apply {
+        val head = ui.row()
+        head.addView(ui.label(getString(R.string.store_title), Hud.CYAN), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        if (big) head.addView(ui.text(getString(R.string.store_new), 11f, Hud.INK, ui.mono).apply {
+            letterSpacing = 0.12f
+            background = ui.plate(Hud.GREEN, Hud.GREEN)
+            setPadding(ui.dpi(8), ui.dpi(3), ui.dpi(8), ui.dpi(3))
+        })
+        addView(head)
+        addView(ui.text(getString(R.string.store_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        addView(ui.button(getString(R.string.store_open) + " ›", if (big) Ui.Kind.MAIN else Ui.Kind.GREEN) {
             startActivity(android.content.Intent(this@MainActivity, ClosetActivity::class.java).putExtra(ClosetActivity.EXTRA_STORE, true))
         }, ui.block(10))
     }
@@ -2074,6 +2238,7 @@ class MainActivity : Activity() {
         }
         val uri = data?.data ?: return
         when (requestCode) {
+            PICK_SCAN -> scanPicked(uri)
             PICK_VOICE -> voiceJob { CapriVoice.installFrom(this, uri, it) }
             PICK_MODEL -> voiceJob { CapriNeural.importModel(this, uri, it) }
             PICK_PROFILE -> voiceJob { CapriNeural.importProfiles(this, uri, it) }
@@ -2376,10 +2541,13 @@ class MainActivity : Activity() {
     /** What a tour step lights up (its "target" in tour.json), with its tab on screen first. */
     private fun tourTarget(key: String): View? {
         val (kind, name) = key.split(":", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
-        val tab = listOf("chat", "news", "community", "games", "funcs", "style", "settings")
+        val tab = listOf("chat", "news", "games", "funcs", "style", "music", "settings")
         return when (kind) {
             "bar" -> pill
-            "tab" -> tab.indexOf(if (name == "cmds") "community" else name).takeIf { it >= 0 }?.let { show(it, animate = false); tabs[it].button }
+            "tab" -> tab.indexOf(name).takeIf { it >= 0 }?.let { show(it, animate = false); tabs[it].button }
+            // (1.13.0) a card or button of a tab: news:cmds, news:store, funcs:scan, style:store, search
+            "news", "funcs", "style" -> { show(tab.indexOf(kind), animate = false); spots[key] }
+            "search" -> { show(TAB_NEWS, animate = false); searchBar }
             "settings" -> { show(TAB_SETTINGS, animate = false); entries[name] }
             "voice" -> { val pg = spotPage[name] ?: voice; if (sub !== pg) openSub(pg, animate = false); voiceSpots[name] }
             else -> null
@@ -2562,86 +2730,198 @@ class MainActivity : Activity() {
 
     private fun settingsPage() = page {
         addView(ui.label(getString(R.string.tab_settings)))
-        val query = ui.field(getString(R.string.settings_search)).apply {
-            isSingleLine = true
-            visibility = View.GONE
-            inputType = android.text.InputType.TYPE_CLASS_TEXT
-        }
-        val searchButton = ui.button("⌕", Ui.Kind.LINE) {
-            query.visibility = if (query.visibility == View.VISIBLE) View.GONE else View.VISIBLE
-            if (query.visibility == View.VISIBLE) {
-                query.requestFocus()
-                (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(query, InputMethodManager.SHOW_IMPLICIT)
-            } else {
-                query.setText("")
-                hideKeyboard()
-            }
-        }.apply { contentDescription = getString(R.string.settings_search) }
-        addView(searchButton, LinearLayout.LayoutParams(ui.dpi(52), ui.dpi(48)).apply { gravity = Gravity.END })
-        val results = ui.col()
-        addView(query, ui.block(10))
-        addView(results)
-        val mainEntries = ui.col()
-        addView(mainEntries)
-        val index = lazy { settingsIndex() }
-        query.addTextChangedListener(object : android.text.TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                val terms = settingsKey(s?.toString().orEmpty()).split(' ').filter { it.isNotBlank() }
-                mainEntries.visibility = if (terms.isEmpty()) View.VISIBLE else View.GONE
-                results.removeAllViews()
-                if (terms.isEmpty()) return
-                val matches = index.value.filter { result -> terms.all { it in result.key } }.take(24)
-                if (matches.isEmpty()) results.addView(ui.text(getString(R.string.settings_no_results), 13f, Hud.PAPER_2, ui.body), ui.block(10))
-                for (result in matches) results.addView(ui.button("${result.label}  ›", Ui.Kind.LINE) {
-                    openSub(result.page)
-                    val scroll = result.page as? ScrollView ?: return@button
-                    scroll.post {
-                        if (!result.target.isAttachedToWindow) return@post
-                        val bounds = android.graphics.Rect()
-                        result.target.getDrawingRect(bounds)
-                        if (result.target !== scroll) scroll.offsetDescendantRectToMyCoords(result.target, bounds)
-                        scroll.smoothScrollTo(0, (bounds.top - ui.dpi(16)).coerceAtLeast(0))
-                    }
-                }, ui.block(8))
-            }
-            override fun afterTextChanged(s: android.text.Editable?) {}
-        })
-        mainEntries.apply {
-            // (1.11.0, Emma: "en ajustes debe ser otro menú donde estén los ajustes agrupados en pantallas, clicables"):
-            // only the menu here; each group is its own screen, with its way back
-            addView(ui.text(getString(R.string.settings_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
-            addView(profileCard().also { entries["personal"] = it }, ui.block(14))
-            for (g in groups) if (g.key != "personal") addView(entry(g.icon, g.color, g.title, g.how) { openSub(g.page) }.also { entries[g.key] = it }, ui.block(10))
-        }
+        // (1.11.0, Emma: "en ajustes debe ser otro menú donde estén los ajustes agrupados en pantallas, clicables"):
+        // only the menu here; each group is its own screen, with its way back. (1.13.0: the search moved to the top
+        // of the whole app.)
+        addView(ui.text(getString(R.string.settings_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
+        addView(profileCard().also { entries["personal"] = it }, ui.block(14))
+        for (g in groups) if (g.key != "personal") addView(entry(g.icon, g.color, g.title, g.how) { openSub(g.page) }.also { entries[g.key] = it }, ui.block(10))
     }
 
-    private data class SettingHit(val page: View, val target: View, val label: String, val key: String)
+    // ---------- Search (1.13.0): anything in the app, from the top ----------
+
+    private lateinit var mainCol: LinearLayout
+    private lateinit var searchBar: LinearLayout
+    private lateinit var searchField: EditText
+    private lateinit var searchPanel: ScrollView
+    private lateinit var searchList: LinearLayout
+    private var searchIndex: List<Hit>? = null
+    /** The cards and buttons the guided tour lights up ("news:cmds", "funcs:scan"...). */
+    private val spots = HashMap<String, View>()
+
+    /** A thing the search can take you to: its screen (a tab, or a screen of Ajustes), the view to scroll to, and the words it's found by. */
+    private class Hit(val tab: Int, val sub: View?, val target: View, val label: String, val place: String, val key: String)
+
+    /** A tag on the body of a folded card: opens it (so a search result inside it can be shown). */
+    private class Fold(val open: () -> Unit)
 
     private fun settingsKey(text: String): String = java.text.Normalizer.normalize(text.lowercase(), java.text.Normalizer.Form.NFD)
         .replace(Regex("\\p{M}+"), "").replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
 
-    private fun settingsIndex(): List<SettingHit> = buildList {
-        fun walk(page: View, view: View, context: String) {
-            if (view.visibility == View.GONE && view !== page) return
-            if (view is TextView && view !is android.widget.EditText &&
-                (view.typeface == ui.head || view.typeface == ui.mono || view.isClickable)) {
-                val title = view.text.toString().trim()
-                if (title.length in 4..100 && title !in listOf(getString(R.string.on), getString(R.string.off))) {
-                    add(SettingHit(page, view, title, settingsKey("$title $context")))
-                }
-            } else if (view is android.view.ViewGroup) {
-                for (i in 0 until view.childCount) walk(page, view.getChildAt(i), context)
+    private fun buildSearch() {
+        searchField = ui.field(getString(R.string.search_hint)).apply {
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+            inputType = android.text.InputType.TYPE_CLASS_TEXT
+            contentDescription = getString(R.string.search_hint)
+            setOnFocusChangeListener { _, focus -> if (focus) searchIndex = null } // (dynamic cards: indexed afresh each time)
+        }
+        val clear = ui.text("✕", 16f, Hud.PAPER_2, ui.mono).apply {
+            visibility = View.GONE
+            setPadding(ui.dpi(12), ui.dpi(6), ui.dpi(4), ui.dpi(6))
+            contentDescription = getString(android.R.string.cancel)
+            setOnClickListener { closeSearch() }
+        }
+        searchBar = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(16), ui.dpi(4)) }
+        searchBar.addView(ui.text("⌕", 22f, Hud.YELLOW, ui.head).apply { setPadding(0, 0, ui.dpi(10), 0) })
+        searchBar.addView(searchField, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        searchBar.addView(clear)
+        searchList = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(10), ui.dpi(20), ui.dpi(110)) }
+        searchPanel = ScrollView(this).apply { visibility = View.GONE; isFillViewport = true; addView(searchList) }
+        searchField.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val terms = settingsKey(s?.toString().orEmpty()).split(' ').filter { it.isNotBlank() }
+                clear.visibility = if (s.isNullOrEmpty()) View.GONE else View.VISIBLE
+                content.visibility = if (terms.isEmpty()) View.VISIBLE else View.GONE
+                searchPanel.visibility = if (terms.isEmpty()) View.GONE else View.VISIBLE
+                searchList.removeAllViews()
+                if (terms.isEmpty()) return
+                val all = searchIndex ?: searchHits().also { searchIndex = it }
+                val found = all.filter { hit -> terms.all { it in hit.key } }
+                    .sortedBy { hit -> if (terms.all { it in settingsKey(hit.label) }) 0 else 1 } // the ones named like that first
+                    .take(40)
+                if (found.isEmpty()) searchList.addView(ui.text(getString(R.string.search_none), 14f, Hud.PAPER_2, ui.body), ui.block(10))
+                for (hit in found) searchList.addView(ui.card(Hud.LINE_STRONG).apply {
+                    val row = ui.row()
+                    val texts = ui.col()
+                    texts.addView(ui.text(hit.label, 15f, Hud.PAPER, ui.head))
+                    if (hit.place.isNotEmpty()) texts.addView(ui.text(hit.place.uppercase(), 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }, ui.block(2))
+                    row.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    row.addView(ui.text("›", 22f, Hud.YELLOW, ui.head).apply { setPadding(ui.dpi(10), 0, 0, 0) })
+                    addView(row)
+                    isClickable = true
+                    setOnClickListener { searchGo(hit) }
+                }, ui.block(8))
             }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+    }
+
+    private fun closeSearch() {
+        searchField.setText("")
+        searchField.clearFocus()
+        hideKeyboard()
+    }
+
+    /** Takes you to what a result is: its screen, its folded card opened, scrolled to. */
+    private fun searchGo(hit: Hit) {
+        closeSearch()
+        if (hit.sub != null) openSub(hit.sub, animate = false) else show(hit.tab, animate = false)
+        var up: android.view.ViewParent? = hit.target.parent
+        while (up != null) { ((up as? View)?.tag as? Fold)?.open?.invoke(); up = up.parent }
+        val scroll = hit.sub as? ScrollView ?: tabs[hit.tab].page as? ScrollView ?: return
+        if (hit.target === scroll) return
+        scroll.postDelayed({
+            if (!hit.target.isAttachedToWindow) return@postDelayed
+            val bounds = android.graphics.Rect()
+            hit.target.getDrawingRect(bounds)
+            scroll.offsetDescendantRectToMyCoords(hit.target, bounds)
+            scroll.smoothScrollTo(0, (bounds.top - ui.dpi(16)).coerceAtLeast(0))
+        }, 150)
+    }
+
+    /** Everything that can be found: the tabs, the screens of Ajustes and each titled thing inside them (folded or not). */
+    private fun searchHits(): List<Hit> = buildList {
+        val skip = setOf(getString(R.string.on).lowercase(), getString(R.string.off).lowercase())
+        fun textOf(v: View): String = when (v) {
+            is EditText -> ""
+            is TextView -> v.text.toString()
+            is ViewGroup -> (0 until v.childCount).joinToString(" ") { textOf(v.getChildAt(it)) }
+            else -> ""
+        }
+        fun walk(view: View, tab: Int, sub: View?, place: String) {
+            if (view is TextView) {
+                if (view is EditText) return
+                val raw = view.text.toString().trim()
+                val title = raw.removePrefix("// ").trim()
+                val titled = view.typeface == ui.head || view.typeface == ui.mono || view.isClickable
+                if (titled && title.length in 4..100 && title.lowercase() !in skip && !title.startsWith("‹") && !Regex("^v\\d").containsMatchIn(title)) {
+                    // a card's title is found by everything its card says, too
+                    val about = if (raw.startsWith("// ")) textOf(view.parent as? View ?: view) else place
+                    add(Hit(tab, sub, view, title, place, settingsKey("$title $about")))
+                }
+            } else if (view is ViewGroup) {
+                for (i in 0 until view.childCount) walk(view.getChildAt(i), tab, sub, place)
+            }
+        }
+        val names = listOf(R.string.tab_chat, R.string.tab_news, R.string.tab_games, R.string.tab_funcs, R.string.tab_style, R.string.tab_music, R.string.tab_settings, R.string.tab_cmds)
+        for ((i, n) in names.withIndex()) {
+            val name = getString(n)
+            add(Hit(i, null, tabs[i].page, name, "", settingsKey(name + if (i == TAB_CMDS) " " + getString(R.string.cmds_intro) else "")))
+            if (i in listOf(TAB_NEWS, TAB_GAMES, TAB_FUNCS, TAB_STYLE, TAB_CMDS)) walk(tabs[i].page, i, null, name)
+        }
+        fun rootOf(page: View): Group? {
+            var p = page
+            while (true) p = parentOf[p] ?: break
+            return groups.firstOrNull { it.page === p }
         }
         for (group in groups) {
             val title = getString(group.title)
-            add(SettingHit(group.page, group.page, title, settingsKey("$title ${getString(group.how)}")))
-            walk(group.page, group.page, title)
-            for ((page, parent) in parentOf) if (parent === group.page) walk(page, page, title)
+            add(Hit(TAB_SETTINGS, group.page, group.page, title, getString(R.string.tab_settings), settingsKey("$title ${getString(group.how)}")))
+            walk(group.page, TAB_SETTINGS, group.page, title)
         }
-    }.distinctBy { it.page to it.label }
+        for ((page, _) in parentOf) {
+            val root = rootOf(page) ?: continue
+            walk(page, TAB_SETTINGS, page, getString(root.title))
+        }
+    }.distinctBy { (it.sub ?: it.target) to it.label }
+
+    // ---------- Folded cards (1.13.0, Emma: "colapsa todos para que la gente pueda tener visualización de lo que tenemos") ----------
+
+    /**
+     * Folds a card: its title (and its first line of text, cut short) stay, everything else opens with a tap on the
+     * title. A card that is already one line or two stays as it is.
+     */
+    private fun fold(card: LinearLayout, open: Boolean = false): LinearLayout {
+        if (card.childCount < 3) return card
+        val title = card.getChildAt(0) as? TextView ?: return card
+        val rest = (1 until card.childCount).map { card.getChildAt(it) }
+        val line = rest.first() as? TextView
+        card.removeAllViews()
+        val head = ui.col().apply { addView(title) }
+        if (line != null) head.addView(line, ui.block(6))
+        val body = ui.col()
+        for (v in rest) if (v !== line) body.addView(v, v.layoutParams)
+        val arrow = ui.text(if (open) "▾" else "▸", 16f, Hud.YELLOW, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) }
+        val row = ui.row().apply {
+            isClickable = true
+            minimumHeight = ui.dpi(40)
+            addView(head, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(arrow)
+        }
+        fun set(on: Boolean) {
+            body.visibility = if (on) View.VISIBLE else View.GONE
+            arrow.text = if (on) "▾" else "▸"
+            line?.maxLines = if (on) Int.MAX_VALUE else 2
+            line?.ellipsize = if (on) null else android.text.TextUtils.TruncateAt.END
+        }
+        set(open)
+        body.tag = Fold { set(true) }
+        row.setOnClickListener { set(body.visibility != View.VISIBLE) }
+        card.addView(row)
+        card.addView(body, ui.block(8))
+        return card
+    }
+
+    /** A screen of Ajustes whose cards are long: each one folded (unless there are only a couple). */
+    private fun foldAll(page: View): View {
+        val col = (page as? ScrollView)?.getChildAt(0) as? LinearLayout ?: return page
+        val cards = (0 until col.childCount).map { col.getChildAt(it) }.filterIsInstance<LinearLayout>()
+            .filter { it.childCount >= 3 && it.getChildAt(0) is TextView && it.background is Hud.Plate }
+        if (cards.size >= 3) for (c in cards) fold(c)
+        return page
+    }
 
     // you: your picture (or her icon) and your name, at the top of Ajustes; a tap opens Ajustes personales
     private val avatars = ArrayList<Profile.Avatar>()
@@ -2795,7 +3075,7 @@ class MainActivity : Activity() {
             addView(lookBtn, ui.block(8))
             addView(ui.text(getString(R.string.screen_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
-            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "45 s" to 45.0), listOf("1 min" to 60.0, "5 min" to 300.0, "10 min" to 600.0))) {
+            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "30 s" to 30.0, "45 s" to 45.0), listOf("1 min" to 60.0, "2 min" to 120.0, "3 min" to 180.0, "5 min" to 300.0), listOf("10 min" to 600.0, "15 min" to 900.0, "30 min" to 1800.0, "1 h" to 3600.0))) {
                 addView(choiceText(row, { Store(this@MainActivity).configNumber("lookIntervalSec", 300.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "lookIntervalSec", it) }, ui.block(4))
             }
             // (1.12.0, community: "una opción para aumentar el delay… el teclado y el globo de Capri se quedan en medio
@@ -2869,7 +3149,7 @@ class MainActivity : Activity() {
             }, ui.block(6))
             addView(ui.text(getString(R.string.stream_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
-            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "45 s" to 45.0), listOf("1 min" to 60.0, "5 min" to 300.0, "10 min" to 600.0))) {
+            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "30 s" to 30.0, "45 s" to 45.0), listOf("1 min" to 60.0, "2 min" to 120.0, "3 min" to 180.0, "5 min" to 300.0), listOf("10 min" to 600.0, "15 min" to 900.0, "30 min" to 1800.0, "1 h" to 3600.0))) {
                 addView(choiceText(row, { Store(this@MainActivity).configNumber("streamIntervalSec", 45.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "streamIntervalSec", it) }, ui.block(4))
             }
             addView(ui.text(getString(R.string.live_link_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
@@ -3372,8 +3652,11 @@ class MainActivity : Activity() {
     private fun funcsPage() = page {
         addView(ui.label(getString(R.string.tab_funcs)))
         addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        addView(sleepCard(), ui.block(14))
-        addView(agendaCard(), ui.block(16))
+        // (1.13.0, Emma: "colapsa todos para que la gente pueda tener visualización de lo que tenemos aquí") each card
+        // folded: its name and a line of what it does; a tap opens it
+        addView(fold(sleepCard()), ui.block(14))
+        addView(fold(agendaCard()), ui.block(16))
+        addView(fold(scanCard()).also { spots["funcs:scan"] = it }, ui.block(16))
         funcsCare()
     }
 
@@ -3509,15 +3792,16 @@ class MainActivity : Activity() {
         private const val SAVE_LOG = 4717 // (1.12.0) her beta phones' log, saved where you choose
         private const val SAVE_TEMPLATE = 4716 // (1.12.0) her skin template, saved where you choose
         private const val PICK_SKIN = 4715 // (1.12.0) a community skin, to Emma
-        private const val PICK_PHOTO = 4715 // (1.13.0) a picture taken for her, from the Chat tab
+        private const val PICK_PHOTO = 4719 // (a picture taken for her; it was 4715, the same as PICK_SKIN)
+        private const val PICK_SCAN = 4720 // (1.13.0) a file for the scanner
         private const val PICK_FOR_HER = 4714 // (1.12.0) a file for her, from the Chat tab
         const val TAB_NEWS = 1
-        const val TAB_COMMUNITY = 2
-        const val TAB_GAMES = 3
-        const val TAB_CMDS = 2 // (1.12.0: the tab is only her commands now)
-        const val TAB_FUNCS = 4 // (1.12.0) Funciones: her sleep mode, your classes, her care
-        const val TAB_SETTINGS = 6
-        const val TAB_MUSIC = 7 // (1.13.0)
+        const val TAB_GAMES = 2
+        const val TAB_FUNCS = 3 // (1.12.0) Funciones: her sleep mode, your classes, her care
+        const val TAB_STYLE = 4
+        const val TAB_MUSIC = 5 // (1.13.0) right before Ajustes
+        const val TAB_SETTINGS = 6 // always the last one in the bar
+        const val TAB_CMDS = 7 // (1.13.0) not in the bar: Novedades has the button
         const val EXTRA_MUSIC_QUERY = "musicQuery"
         const val EXTRA_ASK_CONTACTS = "askContacts" // (1.14.0) "llama a mamá" without the permission: Android asks here
 
