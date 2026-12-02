@@ -886,6 +886,11 @@
     <string name="store_title">Boutique communautaire</string>
     <string name="store_how">Des skins faites par la communauté, avec le nom de leur auteur. Seule celle que tu ajoutes est téléchargée.</string>
     <string name="store_open">Ouvrir la boutique</string>
+    <string name="search_hint">Cherche n’importe quoi dans Capri</string>
+    <string name="search_none">Rien trouvé. Essaie un autre mot.</string>
+    <string name="news_cmds_how">Tout ce que tu peux lui demander, à voix haute ou dans son chat.</string>
+    <string name="news_cmds_open">Voir toutes les commandes</string>
+    <string name="store_new">NOUVEAU</string>
     <string name="tab_music">Musique</string>
     <string name="music_open">Ouvrir le lecteur</string>
     <string name="music_previous">Précédent</string>

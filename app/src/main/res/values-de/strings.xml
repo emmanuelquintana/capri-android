@@ -875,6 +875,11 @@
     <string name="store_title">Community-Shop</string>
     <string name="store_how">Skins aus der Community, mit dem Namen der Zeichner. Nur der, den du hinzufügst, wird geladen.</string>
     <string name="store_open">Shop öffnen</string>
+    <string name="search_hint">Suche alles in Capri</string>
+    <string name="search_none">Nichts gefunden. Versuch ein anderes Wort.</string>
+    <string name="news_cmds_how">Alles, worum du sie bitten kannst, per Sprache oder im Chat.</string>
+    <string name="news_cmds_open">Alle Befehle ansehen</string>
+    <string name="store_new">NEU</string>
     <string name="tab_music">Musik</string>
     <string name="music_open">Player öffnen</string>
     <string name="music_previous">Zurück</string>

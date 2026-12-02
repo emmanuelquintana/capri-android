@@ -871,6 +871,11 @@
     <string name="store_title">コミュニティストア</string>
     <string name="store_how">コミュニティが作ったスキン（作者名つき）。追加したものだけダウンロードされます。</string>
     <string name="store_open">ストアを開く</string>
+    <string name="search_hint">Capri内を何でも検索</string>
+    <string name="search_none">見つかりませんでした。別の言葉で試してね。</string>
+    <string name="news_cmds_how">声でもチャットでも、彼女にお願いできることの一覧。</string>
+    <string name="news_cmds_open">すべてのコマンドを見る</string>
+    <string name="store_new">NEW</string>
     <string name="tab_music">音楽</string>
     <string name="music_open">プレーヤーを開く</string>
     <string name="music_previous">前へ</string>
