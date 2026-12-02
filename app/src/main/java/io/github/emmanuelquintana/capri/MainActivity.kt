@@ -950,7 +950,8 @@ class MainActivity : Activity() {
 
     // ---------- Escáner de seguridad (1.13.0, Scanner.kt) ----------
 
-    private fun reasonText(code: String, item: Scanner.Item): String = getString(when (code) {
+    private fun reasonText(code: String, item: Scanner.Item): String {
+        return getString(when (code) {
         "sideload" -> R.string.scan_r_sideload
         "sms" -> R.string.scan_r_sms
         "overlay" -> R.string.scan_r_overlay
@@ -969,7 +970,8 @@ class MainActivity : Activity() {
         "type_runs" -> R.string.scan_r_type_runs
         "type_disguised" -> R.string.scan_r_type_disguised
         else -> R.string.scan_r_vt_error
-    })
+        })
+    }
 
     private fun levelText(level: Int) = getString(when (level) { Scanner.BAD -> R.string.scan_lvl_bad; Scanner.LOOK -> R.string.scan_lvl_look; else -> R.string.scan_lvl_ok })
 
