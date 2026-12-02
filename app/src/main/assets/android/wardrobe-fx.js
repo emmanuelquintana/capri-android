@@ -236,8 +236,8 @@ export function fxLayer(host, { paused = () => false } = {}) {
     const hw = host.getBoundingClientRect();
     const bw = Math.max(1, Math.round(r?.width || hw.width || 120));
     const bh = Math.max(1, Math.round(r?.height || hw.height || 200));
-    // a box 1.6 × as wide and 1.16 × as tall as she is, in the middle of her
-    const w = Math.round(bw * 1.6), h = Math.round(bh * 1.16);
+    // a box 1.2 × as wide and 1.04 × as tall (1.13.0, Emma: they got in the way, so close to her) as she is, in the middle of her
+    const w = Math.round(bw * 1.2), h = Math.round(bh * 1.04);
     const k = Math.min(2, window.devicePixelRatio || 1);
     if (cw !== w || ch !== h) {
       cw = w; ch = h;

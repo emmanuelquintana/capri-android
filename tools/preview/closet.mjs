@@ -39,6 +39,7 @@ if (TAB !== 'outfits') await page.evaluate((t) => window.__closet.tab?.(t), TAB)
 if (process.env.WEAR) { await page.evaluate((w) => window.__closet.wear(JSON.parse(w)), process.env.WEAR); await page.waitForTimeout(1200); }
 if (process.env.SCROLL) await page.evaluate((y) => { document.querySelector('.wardrobe__body').scrollTop = Number(y); }, process.env.SCROLL);
 if (process.env.CLICK) { await (process.env.CLICK.startsWith('#') ? page.locator(process.env.CLICK) : page.getByText(process.env.CLICK, { exact: true })).first().click(); await page.waitForTimeout(500); }
+console.log("scrollTop", await page.evaluate(() => document.querySelector(".wardrobe__body").scrollTop));
 await page.screenshot({ path: path.join(OUT, `closet-${TAB}${process.env.TAG || ''}.png`) });
 for (const id of ONLY) {
   await page.evaluate((o) => window.__closet.wear({ outfit: o }), id);
