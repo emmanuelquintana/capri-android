@@ -64,6 +64,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Khoanh để tìm (như Google Lens):** nói «Capri, khoanh để tìm» hoặc chạm ◯ dưới khung chat: màn hình đóng băng, bạn khoanh một thứ bằng ngón tay và Capri cho biết đó là gì (hoặc dịch chữ trên đó) hay gửi sang Google Lens.
 - **Capri ngồi trong chat:** cô ấy ngồi trên thanh bạn gõ chữ, ở tab Chat.
 
+- **🎙️ GPT Live (giọng nói thời gian thực, dùng khóa của bạn)**: ở Cài đặt > Giọng > “GPT Live” thêm khóa OpenAI và nói chuyện với Capri bằng giọng nói theo thời gian thực, ngắt lời bất cứ lúc nào (hoặc nói “Capri, nói chuyện trực tiếp”). Chỉ bắt đầu khi bạn yêu cầu; khóa được lưu mã hóa trên điện thoại. ElevenLabs và Fish Audio giờ hiện rõ tên trong “Giọng trên đám mây”.
 - **🛠️ Đã sửa lỗi**
 - Lại chạm được «Chấp nhận» ở quyền chụp màn hình: Capri tránh sang bên khi nó hiện ra.
 - Biểu tượng của ứng dụng đã gỡ không còn lơ lửng trên màn hình.

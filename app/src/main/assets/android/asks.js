@@ -124,6 +124,40 @@ const CIRCLE_SAY = {
 };
 export function circleSearch() { return call('look:circle').catch(() => null); }
 
+// (1.13.0, Emma: "GPT Live con clave") "habla en vivo": a real-time voice chat with OpenAI's Realtime API and the user's own key.
+const LIVE_ASK = /habla(?:me|mos)? en vivo|charla en vivo|modo en vivo|gpt live|talk (?:to me )?live|live (?:chat|voice|mode)|parle(?:-moi)? en direct|mode direct|fale (?:comigo )?ao vivo|modo ao vivo|говори (?:со мной )?вживую|живой режим|nói chuyện trực tiếp|ライブで話|ライブモード|sprich live|live-modus|parla dal vivo|modalit[aà] live/iu;
+const LIVE_SAY = {
+  es: 'Vale, hablemos en vivo. Interrúmpeme cuando quieras.',
+  en: "Okay, let's talk live. Cut in whenever you like.",
+  fr: "D'accord, parlons en direct. Coupe-moi quand tu veux.",
+  pt: 'Certo, vamos falar ao vivo. Me interrompa quando quiser.',
+  ru: 'Хорошо, говорим вживую. Перебивай, когда захочешь.',
+  vi: 'Được, mình nói chuyện trực tiếp nhé. Cứ ngắt lời mình bất cứ lúc nào.',
+  ja: 'いいよ、ライブで話そう。いつでも割り込んでね。',
+  de: 'Okay, sprechen wir live. Unterbrich mich, wann du willst.',
+  it: 'Va bene, parliamo dal vivo. Interrompimi quando vuoi.',
+};
+const LIVE_NOKEY = {
+  es: 'Para hablar en vivo necesito tu clave de OpenAI: ponla en Ajustes > Voz > GPT Live.',
+  en: 'To talk live I need your OpenAI key: add it in Settings > Voice > GPT Live.',
+  fr: "Pour parler en direct, il me faut ta clé OpenAI : ajoute-la dans Réglages > Voix > GPT Live.",
+  pt: 'Para falar ao vivo preciso da sua chave da OpenAI: coloque em Ajustes > Voz > GPT Live.',
+  ru: 'Для живого разговора нужен твой ключ OpenAI: добавь его в Настройки > Голос > GPT Live.',
+  vi: 'Để nói chuyện trực tiếp mình cần khóa OpenAI của bạn: thêm ở Cài đặt > Giọng > GPT Live.',
+  ja: 'ライブで話すにはOpenAIのキーが必要です。設定 > 声 > GPT Live で追加してね。',
+  de: 'Zum Live-Sprechen brauche ich deinen OpenAI-Schlüssel: Einstellungen > Stimme > GPT Live.',
+  it: 'Per parlare dal vivo mi serve la tua chiave OpenAI: aggiungila in Impostazioni > Voce > GPT Live.',
+};
+/** Starts (or ends) the live chat: Android through its bridge, the PC through its own page (gptlive.js). */
+export async function liveToggle() {
+  if (window.capriDesktop) return window.gptLive ? window.gptLive.toggle() : 'nokey';
+  return call('live:toggle', {}).catch(() => 'nokey');
+}
+// whether a key is saved, known beforehand (extraAsk answers at once): asked again each time she is asked
+let liveKey = false;
+const liveCheck = () => (window.capriDesktop ? Promise.resolve(!!window.gptLive?.hasKey()) : call('live:status').then(r => !!r?.hasKey)).then(k => { liveKey = k; }).catch(() => {});
+liveCheck();
+
 const NAMES = { whatsapp: 'WhatsApp', telegram: 'Telegram', messenger: 'Messenger', instagram: 'Instagram', signal: 'Signal', sms: 'SMS' };
 
 /** What she does for this, or null: { line, face }. */
@@ -165,6 +199,11 @@ export function extraAsk(text, lang) {
   // (1.10.0) "ve atrás", "baja", "toca Ajustes", "escribe aquí hola": she uses your phone (control.js)
   const acted = controlAsk(said, lang);
   if (acted) return acted;
+  if (LIVE_ASK.test(said) && words <= 8) {
+    if (!liveKey) { liveCheck(); return { line: LIVE_NOKEY[lang] || LIVE_NOKEY.en, face: 'aside' }; }
+    liveToggle().then(liveCheck);
+    return { line: LIVE_SAY[lang] || LIVE_SAY.en, face: 'smug' };
+  }
   if (!window.capriDesktop && CIRCLE_ASK.test(said) && words <= 8) {
     circleSearch();
     return { line: CIRCLE_SAY[lang] || CIRCLE_SAY.en, face: 'look' };

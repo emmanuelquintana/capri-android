@@ -778,7 +778,7 @@
     <string name="voice_phone_saved">Saved: she\'ll use this voice.</string>
     <string name="voice_phone_none">Your phone has no voices for this language.</string>
     <!-- 1.12.0: Fish Audio -->
-    <string name="fish_title">Her voice in the cloud (Fish Audio)</string>
+    <string name="fish_title">Her voice in the cloud (Fish Audio / ElevenLabs)</string>
     <string name="fish_how">With your own Fish Audio key, she speaks in her voice in real time on every answer: it starts in half a second, while her AI is still writing. It needs internet; without it, or if your key runs out of credit, she uses her phone voice. Your key is kept only on this phone, encrypted. Fish Audio charges your account about 15 dollars per million letters (an answer costs less than a cent).</string>
     <string name="fish_state_none">No key: add yours to use it.</string>
     <string name="fish_state_off">Off: she uses her phone voice.</string>
@@ -803,8 +803,8 @@
     <!-- (1.12.0) Ajustes de voz in screens -->
     <string name="vs_get">Get her voice</string>
     <string name="vs_get_how">Her recorded phrases and her voice on the phone, downloaded once.</string>
-    <string name="vs_cloud">Voice in the cloud (API key)</string>
-    <string name="vs_cloud_how">Your Fish Audio key: her voice in real time on each answer.</string>
+    <string name="vs_cloud">Voice in the cloud: ElevenLabs or Fish Audio (API key)</string>
+    <string name="vs_cloud_how">Your ElevenLabs or Fish Audio key: a natural voice on every answer.</string>
     <string name="vs_sound">How she sounds</string>
     <string name="vs_sound_how">Pitch, speed, accent and the phone\'s voice.</string>
     <string name="vs_ears">Her ears</string>
@@ -1021,4 +1021,17 @@
     <string name="cv_uptodate">Your voice is already the latest (%1$s)</string>
     <string name="perf_ultra_hint">Ultra light mode (very modest phones): Light + Animations Off. She stays still and talks through dialogs.</string>
     <string name="perf_ultra">Ultra light</string>
+    <string name="gl_title">GPT Live (real-time voice)</string>
+    <string name="gl_short">Talk in real time with OpenAI, using your own key.</string>
+    <string name="gl_how">Talk with her out loud in real time (OpenAI Realtime API) and cut in whenever you like. It uses your own OpenAI key, kept sealed on this phone, and only starts when you press the button. It uses OpenAI credit. Her normal ears rest while it runs.</string>
+    <string name="gl_key">Add my OpenAI key</string>
+    <string name="gl_key_ok">Key saved.</string>
+    <string name="gl_key_bad">That doesn\'t look like an OpenAI key (it starts with sk-).</string>
+    <string name="gl_start">Start talking live</string>
+    <string name="gl_stop">Stop live chat</string>
+    <string name="gl_voice">Voice</string>
+    <string name="gl_state_on">On: talking live now.</string>
+    <string name="gl_state_ready">Ready. Press the button to talk.</string>
+    <string name="gl_state_none">No key yet.</string>
+    <string name="gl_no_service">Capri isn\'t running yet. Open her first.</string>
 </resources>

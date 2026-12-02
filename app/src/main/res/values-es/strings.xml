@@ -777,7 +777,7 @@
     <string name="voice_phone_saved">Listo: usará esta voz.</string>
     <string name="voice_phone_none">Tu teléfono no tiene voces para este idioma.</string>
     <!-- 1.12.0: Fish Audio -->
-    <string name="fish_title">Su voz en la nube (Fish Audio)</string>
+    <string name="fish_title">Su voz en la nube (Fish Audio / ElevenLabs)</string>
     <string name="fish_how">Con tu propia clave de Fish Audio, habla con su voz en tiempo real en cada respuesta: empieza a sonar en medio segundo, mientras su IA todavía escribe. Necesita internet; sin él, o si tu clave se queda sin saldo, usa su voz del teléfono. Tu clave se guarda solo en este teléfono, cifrada. Fish Audio cobra a tu cuenta unos 15 dólares por millón de letras (una respuesta cuesta menos de un centavo).</string>
     <string name="fish_state_none">Sin clave: pon la tuya para usarla.</string>
     <string name="fish_state_off">Apagada: usa su voz del teléfono.</string>
@@ -802,8 +802,8 @@
     <!-- (1.12.0) Ajustes de voz in screens -->
     <string name="vs_get">Bajar su voz</string>
     <string name="vs_get_how">Sus frases grabadas y su voz en el teléfono, se bajan una vez.</string>
-    <string name="vs_cloud">Voz en la nube (clave API)</string>
-    <string name="vs_cloud_how">Tu clave de Fish Audio: su voz en tiempo real en cada respuesta.</string>
+    <string name="vs_cloud">Voz en la nube: ElevenLabs o Fish Audio (clave API)</string>
+    <string name="vs_cloud_how">Tu clave de ElevenLabs o Fish Audio: una voz natural en cada respuesta.</string>
     <string name="vs_sound">Cómo suena</string>
     <string name="vs_sound_how">Tono, velocidad, acento y la voz del teléfono.</string>
     <string name="vs_ears">Sus oídos</string>
@@ -1020,4 +1020,17 @@
     <string name="cv_uptodate">Ya tienes la voz más reciente (%1$s)</string>
     <string name="perf_ultra_hint">Modo ultra ligero (teléfonos muy modestos): Ligero + Animaciones desactivadas. Capri se queda quieta y habla por diálogos.</string>
     <string name="perf_ultra">Ultra ligero</string>
+    <string name="gl_title">GPT Live (voz en tiempo real)</string>
+    <string name="gl_short">Habla en tiempo real con OpenAI, con tu propia clave.</string>
+    <string name="gl_how">Habla con ella en voz alta y en tiempo real (API Realtime de OpenAI) y interrúmpela cuando quieras. Usa tu propia clave de OpenAI, guardada cifrada en este teléfono, y solo empieza cuando pulsas el botón. Gasta crédito de OpenAI. Sus oídos normales descansan mientras dura.</string>
+    <string name="gl_key">Añadir mi clave de OpenAI</string>
+    <string name="gl_key_ok">Clave guardada.</string>
+    <string name="gl_key_bad">Eso no parece una clave de OpenAI (empieza por sk-).</string>
+    <string name="gl_start">Empezar a hablar en vivo</string>
+    <string name="gl_stop">Terminar charla en vivo</string>
+    <string name="gl_voice">Voz</string>
+    <string name="gl_state_on">Activo: hablando en vivo.</string>
+    <string name="gl_state_ready">Lista. Pulsa el botón para hablar.</string>
+    <string name="gl_state_none">Aún sin clave.</string>
+    <string name="gl_no_service">Capri aún no está en marcha. Ábrela primero.</string>
 </resources>

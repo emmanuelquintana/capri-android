@@ -64,6 +64,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Circle to search (like Google Lens):** say “Capri, circle to search” or tap ◯ under the chat: your screen freezes, you circle something with your finger and Capri tells you what it is (or translates what it says) or sends it to Google Lens.
 - **Capri sitting in the chat:** she sits on the bar where you write, in the Chat tab.
 
+- **🎙️ GPT Live (real-time voice, with your key)**: in Settings > Voice > “GPT Live” add your OpenAI key and talk to Capri out loud in real time, cutting in whenever you like (or say “Capri, talk live”). It only starts when you ask; the key is stored sealed on your phone. ElevenLabs and Fish Audio are now named in “Voice in the cloud”.
 - **🛠️ Bugs fixed**
 - You can tap "Accept" on the screen capture permission again: Capri steps aside while it shows.
 - The icon of an uninstalled app no longer stays floating on screen.

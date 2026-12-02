@@ -64,6 +64,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Cerchia per cercare (come Google Lens):** di’ «Capri, cerchia per cercare» o tocca ◯ sotto la chat: lo schermo si congela, cerchi qualcosa col dito e Capri ti dice cos’è (o traduce il testo) oppure lo manda a Google Lens.
 - **Capri seduta nella chat:** si siede sulla barra dove scrivi, nella scheda Chat.
 
+- **🎙️ GPT Live (voce in tempo reale, con la tua chiave)**: in Impostazioni > Voce > «GPT Live» aggiungi la tua chiave OpenAI e parla a Capri ad alta voce in tempo reale, interrompendola quando vuoi (o di' «Capri, parla dal vivo»). Parte solo quando lo chiedi; la chiave è salvata cifrata sul telefono. ElevenLabs e Fish Audio ora compaiono con il loro nome in «Voce nel cloud».
 - **🛠️ Errori corretti**
 - Si può di nuovo toccare «Consenti» nel permesso di acquisizione dello schermo: Capri si sposta mentre appare.
 - L'icona di un'app disinstallata non resta più a galleggiare sullo schermo.

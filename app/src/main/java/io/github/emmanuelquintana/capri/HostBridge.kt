@@ -147,6 +147,9 @@ class HostBridge(private val service: CapriService) {
                 android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ service.overlay?.shy(false, "circle") }, 1200)
             }
         }
+        // (1.13.0) GPT Live: a real-time voice chat with your own OpenAI key (GptLive.kt); only when asked
+        "live:toggle" -> GptLive.toggle(service, obj(args).optString("instructions"))
+        "live:status" -> JSONObject().put("running", GptLive.running).put("status", GptLive.status).put("hasKey", GptLive.hasKey(service))
         "look:snap" -> JSONObject().put("image", service.eyes.snap())
         "audio:record" -> obj(args).let { a ->
             val seconds = a.optInt("seconds", 10).coerceIn(3, 15)

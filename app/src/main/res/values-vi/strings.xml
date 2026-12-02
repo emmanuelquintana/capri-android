@@ -762,7 +762,7 @@
     <string name="voice_phone_saved">Xong: cô ấy sẽ dùng giọng này.</string>
     <string name="voice_phone_none">Điện thoại không có giọng cho ngôn ngữ này.</string>
     <!-- 1.12.0: Fish Audio -->
-    <string name="fish_title">Giọng cô ấy trên đám mây (Fish Audio)</string>
+    <string name="fish_title">Giọng cô ấy trên đám mây (Fish Audio / ElevenLabs)</string>
     <string name="fish_how">Với khóa Fish Audio của bạn, cô ấy nói bằng giọng của mình theo thời gian thực ở mỗi câu trả lời: âm thanh bắt đầu sau nửa giây, trong lúc AI vẫn đang viết. Cần internet; không có mạng, hoặc khóa hết tiền, cô ấy dùng giọng điện thoại. Khóa của bạn chỉ lưu trên điện thoại này, đã mã hóa. Fish Audio tính khoảng 15 đô la cho mỗi triệu chữ (một câu trả lời chưa tới một xu).</string>
     <string name="fish_state_none">Chưa có khóa: thêm khóa của bạn để dùng.</string>
     <string name="fish_state_off">Tắt: cô ấy dùng giọng điện thoại.</string>
@@ -787,8 +787,8 @@
     <!-- (1.12.0) Ajustes de voz in screens -->
     <string name="vs_get">Tải giọng cô ấy</string>
     <string name="vs_get_how">Các câu đã ghi âm và giọng cô ấy trên điện thoại, tải một lần.</string>
-    <string name="vs_cloud">Giọng trên đám mây (khóa API)</string>
-    <string name="vs_cloud_how">Khóa Fish Audio của bạn: giọng cô ấy theo thời gian thực mỗi câu trả lời.</string>
+    <string name="vs_cloud">Giọng trên đám mây: ElevenLabs hoặc Fish Audio (khóa API)</string>
+    <string name="vs_cloud_how">Khóa ElevenLabs hoặc Fish Audio của bạn: giọng tự nhiên cho mỗi câu trả lời.</string>
     <string name="vs_sound">Giọng cô ấy nghe thế nào</string>
     <string name="vs_sound_how">Cao độ, tốc độ, giọng vùng và giọng của điện thoại.</string>
     <string name="vs_ears">Đôi tai của cô ấy</string>
@@ -1005,4 +1005,17 @@
     <string name="cv_uptodate">Giọng nói của bạn đã mới nhất (%1$s)</string>
     <string name="perf_ultra_hint">Chế độ siêu nhẹ (điện thoại rất yếu): Nhẹ + tắt hoạt ảnh. Capri đứng yên và nói chuyện qua hộp thoại.</string>
     <string name="perf_ultra">Siêu nhẹ</string>
+    <string name="gl_title">GPT Live (giọng nói thời gian thực)</string>
+    <string name="gl_short">Nói chuyện thời gian thực với OpenAI bằng khóa của bạn.</string>
+    <string name="gl_how">Nói chuyện với cô ấy bằng giọng nói theo thời gian thực (OpenAI Realtime API) và ngắt lời bất cứ lúc nào. Dùng khóa OpenAI của riêng bạn, được mã hóa trên điện thoại này, và chỉ bắt đầu khi bạn bấm nút. Tốn tín dụng OpenAI. Đôi tai thường của cô ấy nghỉ trong lúc này.</string>
+    <string name="gl_key">Thêm khóa OpenAI của tôi</string>
+    <string name="gl_key_ok">Đã lưu khóa.</string>
+    <string name="gl_key_bad">Đây không giống khóa OpenAI (bắt đầu bằng sk-).</string>
+    <string name="gl_start">Bắt đầu nói chuyện trực tiếp</string>
+    <string name="gl_stop">Kết thúc trò chuyện trực tiếp</string>
+    <string name="gl_voice">Giọng</string>
+    <string name="gl_state_on">Đang bật: đang nói chuyện trực tiếp.</string>
+    <string name="gl_state_ready">Sẵn sàng. Bấm nút để nói.</string>
+    <string name="gl_state_none">Chưa có khóa.</string>
+    <string name="gl_no_service">Capri chưa chạy. Hãy mở cô ấy trước.</string>
 </resources>

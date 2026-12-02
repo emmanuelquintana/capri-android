@@ -263,6 +263,8 @@ class Ears(private val service: CapriService) {
 
     /** (1.12.0) The mic lent to something else for a moment (a song she listens to): her ears step aside. */
     @Volatile var held = false
+    /** (1.13.0) GPT Live uses the mic: her ears rest until it ends. */
+    fun hold(on: Boolean) { held = on; update() }
 
     /**
      * (1.12.0) "¿Qué canción es esta?": [seconds] of what the mic hears, as a WAV (16 kHz mono) in base64, her ears
