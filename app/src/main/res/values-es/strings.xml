@@ -255,6 +255,9 @@
     <string name="voice_pace_fast">Rápido</string>
     <string name="voice_pace_normal">Normal</string>
     <string name="voice_pace_slow">Pausado</string>
+    <string name="cloud_ears">Oído más fino con tu propia clave</string>
+    <string name="cloud_ears_how">Después de decir su nombre, lo que le pides lo escribe un modelo Whisper en la nube, mucho más preciso que el pequeño del teléfono. Usa tu clave de Groq (gratis) o de OpenAI, guardada en la IA de Capri. Solo se envía el sonido de esa petición, y solo después de su nombre; su escucha pasiva nunca sale del teléfono. Apagado: todo se queda en el teléfono (o en el reconocedor del propio teléfono).</string>
+    <string name="cloud_ears_nokey">Primero guarda una clave de Groq o de OpenAI en la IA de Capri.</string>
     <string name="voice_pitch">Su voz</string>
     <string name="voice_low">Más grave</string>
     <string name="voice_high">Más aguda</string>

@@ -254,6 +254,9 @@
     <string name="voice_pace_fast">Schnell</string>
     <string name="voice_pace_normal">Normal</string>
     <string name="voice_pace_slow">Langsam</string>
+    <string name="cloud_ears">Schärferes Gehör mit deinem eigenen Schlüssel</string>
+    <string name="cloud_ears_how">Nach ihrem Namen schreibt ein Whisper-Modell in der Cloud auf, was du sagst – viel genauer als das kleine Modell im Handy. Es nutzt deinen Groq-Schlüssel (kostenlos) oder deinen OpenAI-Schlüssel aus ihrer KI-Einrichtung. Nur der Ton dieser einen Bitte wird gesendet, und nur nach ihrem Namen; das passive Zuhören verlässt nie das Handy. Aus: alles bleibt auf dem Handy (oder beim Erkenner des Handys).</string>
+    <string name="cloud_ears_nokey">Speichere zuerst einen Groq- oder OpenAI-Schlüssel in ihrer KI-Einrichtung.</string>
     <string name="voice_pitch">Ihre Stimme</string>
     <string name="voice_low">Tiefer</string>
     <string name="voice_high">Höher</string>

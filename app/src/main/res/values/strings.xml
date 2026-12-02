@@ -256,6 +256,9 @@
     <string name="voice_pace_fast">Fast</string>
     <string name="voice_pace_normal">Normal</string>
     <string name="voice_pace_slow">Slow</string>
+    <string name="cloud_ears">Sharper hearing with your own key</string>
+    <string name="cloud_ears_how">After her name, what you ask is written by a Whisper model in the cloud, far more accurate than the small one on the phone. It uses your Groq key (free) or your OpenAI key, saved in her AI setup. Only the sound of that request is sent, and only after her name; her passive listening never leaves the phone. Off: all stays on the phone (or the phone\'s own recognizer).</string>
+    <string name="cloud_ears_nokey">Save a Groq or OpenAI key in her AI setup first.</string>
     <string name="voice_pitch">Her voice</string>
     <string name="voice_low">Lower</string>
     <string name="voice_high">Higher</string>

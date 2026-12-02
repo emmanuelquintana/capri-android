@@ -253,6 +253,9 @@
     <string name="voice_pace_fast">Nhanh</string>
     <string name="voice_pace_normal">Bình thường</string>
     <string name="voice_pace_slow">Chậm</string>
+    <string name="cloud_ears">Nghe rõ hơn với khóa của bạn</string>
+    <string name="cloud_ears_how">Sau khi gọi tên cô ấy, điều bạn nhờ được một mô hình Whisper trên đám mây ghi lại, chính xác hơn nhiều so với mô hình nhỏ trên điện thoại. Dùng khóa Groq (miễn phí) hoặc OpenAI của bạn, đã lưu trong phần AI của cô ấy. Chỉ âm thanh của yêu cầu đó được gửi đi, và chỉ sau khi gọi tên; việc nghe thụ động không bao giờ rời khỏi điện thoại. Tắt: mọi thứ ở lại trên điện thoại (hoặc trình nhận dạng của điện thoại).</string>
+    <string name="cloud_ears_nokey">Hãy lưu khóa Groq hoặc OpenAI trong phần AI của cô ấy trước.</string>
     <string name="voice_pitch">Giọng của cô ấy</string>
     <string name="voice_low">Trầm hơn</string>
     <string name="voice_high">Cao hơn</string>

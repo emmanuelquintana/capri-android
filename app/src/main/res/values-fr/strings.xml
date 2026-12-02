@@ -255,6 +255,9 @@
     <string name="voice_pace_fast">Rapide</string>
     <string name="voice_pace_normal">Normal</string>
     <string name="voice_pace_slow">Posée</string>
+    <string name="cloud_ears">Une ouïe plus fine avec ta propre clé</string>
+    <string name="cloud_ears_how">Après son nom, ce que tu demandes est écrit par un modèle Whisper dans le cloud, bien plus précis que le petit modèle du téléphone. Il utilise ta clé Groq (gratuite) ou OpenAI, enregistrée dans la configuration de son IA. Seul le son de cette demande est envoyé, et seulement après son nom ; l’écoute passive ne quitte jamais le téléphone. Désactivé : tout reste sur le téléphone (ou le reconnaisseur du téléphone).</string>
+    <string name="cloud_ears_nokey">Enregistre d’abord une clé Groq ou OpenAI dans la configuration de son IA.</string>
     <string name="voice_pitch">Sa voix</string>
     <string name="voice_low">Plus grave</string>
     <string name="voice_high">Plus aiguë</string>

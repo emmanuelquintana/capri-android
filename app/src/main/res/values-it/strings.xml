@@ -254,6 +254,9 @@
     <string name="voice_pace_fast">Veloce</string>
     <string name="voice_pace_normal">Normale</string>
     <string name="voice_pace_slow">Lento</string>
+    <string name="cloud_ears">Udito più fine con la tua chiave</string>
+    <string name="cloud_ears_how">Dopo il suo nome, ciò che chiedi viene scritto da un modello Whisper nel cloud, molto più preciso di quello piccolo del telefono. Usa la tua chiave Groq (gratuita) o OpenAI, salvata nella configurazione della sua IA. Viene inviato solo l’audio di quella richiesta, e solo dopo il suo nome; l’ascolto passivo non lascia mai il telefono. Spento: tutto resta sul telefono (o nel riconoscitore del telefono).</string>
+    <string name="cloud_ears_nokey">Prima salva una chiave Groq o OpenAI nella configurazione della sua IA.</string>
     <string name="voice_pitch">La sua voce</string>
     <string name="voice_low">Più bassa</string>
     <string name="voice_high">Più alta</string>

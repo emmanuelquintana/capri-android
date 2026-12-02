@@ -5,6 +5,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.13.0
 
 - **Entende muito melhor o que você diz:** o que seus ouvidos passivos (modelo pequeno offline) captam é transcrito de novo pelo reconhecedor de voz do celular, bem mais preciso, com o idioma fixo e seus comandos como dica; o microfone aumenta sozinho vozes baixas. Se o seu celular não permitir, funciona como antes.
+- **Audição mais fina, com sua chave (opcional):** em Ajustes de voz você pode ligar para que o que você pede depois do nome dela seja escrito por um modelo Whisper na nuvem, com sua própria chave do Groq (grátis) ou da OpenAI. Só sai do celular o som desse pedido, nunca a escuta passiva, e funciona em qualquer Android. Se falhar, tudo segue como antes.
+- **Comandos mal ouvidos, perdoados:** se o reconhecedor escrever «maja el volumen» ou «alo whatsapp», a Capri aproxima do comando mais parecido (hora, data, música, volume, lanterna, clima, abrir apps) quando o texto como veio não é entendido, sem mexer no que é para a IA dela.
 - **Guarda-roupa renovado:** quatro roupas de Natal novas (Suéter de Natal, Rena, Papai Noel e Quebra-nozes) e filtros por categoria (Dia a dia, Anime, Fantasia, Gamer, Cyberpunk, Natal). As novidades têm uma etiqueta «Novo», e o cartão de Personalizar conta e mostra sozinho as roupas e acessórios, então tudo que entrar no guarda-roupa aparece ali.
 - **Acessórios de Natal para qualquer roupa:** chifres de rena com luzes, chapéu de quebra-nozes, coroa de neve, gorro com pompom, luzes de Natal, bengala doce e presente.
 - **Novos efeitos em movimento:** neve, luzes de Natal, estrelas, corações, pétalas, chuva de código e glitch. As auras agora aparecem inteiras na miniatura (saíam cortadas) e cada uma tem nome.
