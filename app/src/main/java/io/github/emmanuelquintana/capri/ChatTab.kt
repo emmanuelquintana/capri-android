@@ -63,6 +63,15 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         // (1.12.0, community: "subir archivos tipo PDF, Word…") a file for her: a PDF, a Word file, a picture, a video,
         // a song; she opens her chat over your screen and answers about it
+        // (1.13.0, community: "una opción tipo Google Lens para el chat… tomar fotos, traducir") the camera: a picture taken now goes to her
+        // like any other, and she answers about it (what it is, a translation of what it says, how to solve it)
+        head.addView(ui.text("📷", 18f, Hud.YELLOW, ui.head).apply {
+            gravity = Gravity.CENTER
+            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+            contentDescription = a.getString(R.string.chat_camera)
+            isClickable = true
+            setOnClickListener { (a as? MainActivity)?.takeForHer() }
+        }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         head.addView(ui.text("📎", 18f, Hud.YELLOW, ui.head).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)

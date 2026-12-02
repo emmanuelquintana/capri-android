@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.13.0
 
 - **✨ Novedades**
+- **Entiende mucho mejor lo que dices:** lo que oyen sus oídos pasivos (modelo pequeño sin conexión) se vuelve a transcribir con el reconocedor de voz del teléfono, mucho más preciso, con el idioma fijado y tus órdenes como pista; el micrófono sube solo el volumen de las voces bajas. Si tu teléfono no lo permite, funciona como antes.
 - **Vestuario renovado:** cuatro conjuntos navideños nuevos (Suéter navideño, Reno, Santa y Cascanueces) y filtros por categoría (Diario, Anime, Fantasía, Gamer, Cyberpunk, Navidad). Lo nuevo lleva una marca «Nuevo», y la tarjeta de Personalizar cuenta y muestra sus conjuntos y accesorios por sí sola, así que todo lo que se añada al vestuario aparece ahí.
 - **Accesorios de Navidad para cualquier conjunto:** astas de reno con luces, sombrero de cascanueces, corona de nieve, gorrito con pompón, luces navideñas, bastón de caramelo y regalo.
 - **Efectos nuevos con movimiento:** nieve, luces navideñas, estrellas, corazones, pétalos, lluvia de código y glitch. Las auras ahora se ven completas en su miniatura (antes salían cortadas) y cada una tiene nombre.
@@ -56,6 +57,14 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **200 frases nuevas con su voz** (55 de Navidad, que solo suenan con el modo encendido), en español e inglés. Capri las baja sola al abrir la app.
 - **3 minijuegos nuevos:** Atrapa regalos, Fusión y Carrera de dados.
 - **4 trajes navideños** en su vestuario: suéter con gorro, reno, Santa y cascanueces.
+- **Cortocircuito:** dile «Capri, cortocircuito» y la pantalla tiembla mientras ella salta por cuatro de tus apps (nunca bancos ni billeteras) y te deja en el inicio.
+- **Instalar y entender archivos:** comparte (o elige con el 📎 del chat) un APK y Capri te cuenta qué app es, si es nueva o vieja y si algún permiso se ve raro; el instalador de Android sale para que tú confirmes, ella nunca instala sola. Con cualquier otro archivo (un zip, un instalador…) te dice qué parece y si es seguro.
+- **Cortocircuito:** dile «Capri, cortocircuito» y la pantalla tiembla mientras ella salta por cuatro de tus apps (nunca bancos ni billeteras) y te deja en el inicio.
+- **Instalar y entender archivos:** comparte (o elige con el 📎 del chat) un APK y Capri te cuenta qué app es, si es nueva o vieja y si algún permiso se ve raro; el instalador de Android sale para que tú confirmes, ella nunca instala sola. Con cualquier otro archivo (un zip, un instalador…) te dice qué parece y si es seguro.
+- **Micrófono a tu elección:** en Ajustes › Voz › Oídos eliges si sus oídos usan el micrófono automático, el del teléfono o el de los audífonos (con cable, USB o Bluetooth).
+- **Revisa mis apps:** dile «Capri, revisa mis apps» y te cuenta cuáles piden más permisos delicados (y cuáles no vienen de una tienda) para que les eches un segundo vistazo. No es un antivirus y no borra nada: tú decides en Ajustes de Android.
+- **Foto en el chat:** un botón 📷 en la pestaña Chat toma una foto en el momento y se la manda a Capri: te dice qué es, traduce lo que dice o te ayuda con lo que enseñas.
+- **Círculo para buscar (como Google Lens):** dile «Capri, círculo para buscar» o toca ◯ bajo el chat: se congela tu pantalla, encierras algo con el dedo y Capri te dice qué es (o traduce lo que dice) o lo manda a Google Lens.
 
 - **🛠️ Errores corregidos**
 - Ya se puede tocar «Aceptar» en el permiso de captura de pantalla: Capri se aparta mientras sale.

@@ -4,6 +4,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 ## 1.13.0
 
+- **Hiểu bạn nói chính xác hơn nhiều:** những gì tai thụ động của cô ấy (mô hình nhỏ ngoại tuyến) nghe được sẽ được bộ nhận dạng giọng nói của điện thoại, chính xác hơn nhiều, chuyển lại với ngôn ngữ cố định và lệnh của bạn làm gợi ý; micro tự tăng âm lượng giọng nhỏ. Nếu điện thoại không hỗ trợ, mọi thứ hoạt động như trước.
 - **Tủ đồ được làm mới:** bốn trang phục Giáng sinh mới (Áo len Giáng sinh, Tuần lộc, Ông già Noel và Kẹp hạt dẻ) và bộ lọc theo danh mục (Thường ngày, Anime, Giả tưởng, Game thủ, Cyberpunk, Giáng sinh). Món mới có nhãn «Mới», và thẻ Cá nhân hóa tự đếm và hiển thị trang phục, phụ kiện, nên mọi thứ thêm vào tủ đồ đều xuất hiện ở đó.
 - **Phụ kiện Giáng sinh đeo được với mọi trang phục:** sừng tuần lộc có đèn, mũ kẹp hạt dẻ, vương miện tuyết, mũ len có bông, dây đèn Giáng sinh, kẹo gậy và hộp quà.
 - **Hiệu ứng chuyển động mới:** tuyết, đèn Giáng sinh, ngôi sao, trái tim, cánh hoa, mưa mã và glitch. Hào quang giờ hiện đủ trong ảnh nhỏ (trước đây bị cắt) và mỗi cái đều có tên.
@@ -55,6 +56,12 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **200 câu nói mới bằng giọng của cô ấy** (55 câu Giáng sinh, chỉ phát khi bật chế độ), bằng tiếng Tây Ban Nha và tiếng Anh. Capri tự tải khi bạn mở ứng dụng.
 - **3 trò chơi nhỏ mới:** Hứng quà, Gộp số và Đua xúc xắc.
 - **4 trang phục Giáng sinh** trong tủ đồ của cô ấy: áo len có mũ, tuần lộc, ông già Noel và kẹp hạt dẻ.
+- **Chập mạch:** nói «Capri, chập mạch» và màn hình rung lên khi cô ấy nhảy qua bốn ứng dụng của bạn (không bao giờ là ngân hàng hay ví) rồi đưa bạn về màn hình chính.
+- **Cài đặt và hiểu tệp:** chia sẻ (hoặc chọn bằng 📎 trong chat) một tệp APK và Capri cho bạn biết đó là ứng dụng gì, mới hay cũ và có quyền nào trông lạ không; trình cài đặt của Android mở ra để bạn xác nhận, cô ấy không bao giờ tự cài. Với tệp khác (zip, bộ cài…) cô ấy nói nó trông như gì và có an toàn không.
+- **Chọn micro của bạn:** trong Cài đặt › Giọng nói › Đôi tai, bạn chọn tai cô ấy dùng micro tự động, micro điện thoại hay micro tai nghe (có dây, USB hoặc Bluetooth).
+- **Kiểm tra ứng dụng:** nói «Capri, kiểm tra ứng dụng của mình» và cô ấy cho biết ứng dụng nào xin nhiều quyền nhạy cảm nhất (và cái nào không đến từ cửa hàng) để bạn xem lại. Cô ấy không phải phần mềm diệt virus và không xóa gì: bạn quyết định trong Cài đặt Android.
+- **Ảnh trong chat:** nút 📷 ở tab Chat chụp một tấm ảnh ngay và gửi cho Capri: cô ấy cho bạn biết đó là gì, dịch chữ trên ảnh hoặc giúp với thứ bạn đưa cho cô ấy xem.
+- **Khoanh để tìm (như Google Lens):** nói «Capri, khoanh để tìm» hoặc chạm ◯ dưới khung chat: màn hình đóng băng, bạn khoanh một thứ bằng ngón tay và Capri cho biết đó là gì (hoặc dịch chữ trên đó) hay gửi sang Google Lens.
 
 - **🛠️ Đã sửa lỗi**
 - Lại chạm được «Chấp nhận» ở quyền chụp màn hình: Capri tránh sang bên khi nó hiện ra.

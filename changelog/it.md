@@ -4,6 +4,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 
 ## 1.13.0
 
+- **Capisce molto meglio ciò che dici:** ciò che sentono le sue orecchie passive (piccolo modello offline) viene trascritto di nuovo dal riconoscimento vocale del telefono, molto più preciso, con la lingua fissata e i tuoi comandi come suggerimento; il microfono alza da solo le voci basse. Se il telefono non lo permette, funziona come prima.
 - **Guardaroba rinnovato:** quattro nuovi outfit natalizi (Maglione natalizio, Renna, Babbo Natale e Schiaccianoci) e filtri per categoria (Quotidiano, Anime, Fantasy, Gamer, Cyberpunk, Natale). Le novità hanno l’etichetta «Nuovo» e la scheda di Personalizza conta e mostra da sola outfit e accessori: tutto ciò che entra nel guardaroba compare lì.
 - **Accessori di Natale per qualsiasi outfit:** corna di renna con luci, cappello da schiaccianoci, corona di neve, berretto con pompon, luci di Natale, bastoncino di zucchero e regalo.
 - **Nuovi effetti in movimento:** neve, luci di Natale, stelle, cuori, petali, pioggia di codice e glitch. Le aure ora si vedono intere nella miniatura (prima erano tagliate) e hanno un nome.
@@ -55,6 +56,12 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **200 nuove frasi con la sua voce** (55 di Natale, che suonano solo con la modalità attiva), in spagnolo e inglese. Capri le scarica da sola quando apri l'app.
 - **3 nuovi minigiochi:** Prendi i regali, Fusione e Corsa di dadi.
 - **4 outfit natalizi** nel suo guardaroba: maglione con cappello, renna, Babbo Natale e schiaccianoci.
+- **Cortocircuito:** di’ «Capri, cortocircuito» e lo schermo trema mentre lei salta tra quattro delle tue app (mai banche o portafogli) e ti lascia nella home.
+- **Installare e capire i file:** condividi (o scegli con la 📎 della chat) un APK e Capri ti dice che app è, se è nuova o vecchia e se qualche autorizzazione sembra strana; si apre l’installer di Android perché confermi tu, lei non installa mai da sola. Con qualsiasi altro file (uno zip, un installer…) ti dice cosa sembra e se è sicuro.
+- **Scegli il microfono:** in Impostazioni › Voce › Orecchie scegli se le sue orecchie usano il microfono automatico, quello del telefono o quello delle cuffie (cavo, USB o Bluetooth).
+- **Controlla le mie app:** di’ «Capri, controlla le mie app» e ti dice quali chiedono più autorizzazioni delicate (e quali non vengono da uno store) per dargli un’altra occhiata. Non è un antivirus e non cancella nulla: decidi tu nelle Impostazioni di Android.
+- **Foto nella chat:** un pulsante 📷 nella scheda Chat scatta una foto subito e la manda a Capri: ti dice cos’è, traduce il testo o ti aiuta con ciò che mostri.
+- **Cerchia per cercare (come Google Lens):** di’ «Capri, cerchia per cercare» o tocca ◯ sotto la chat: lo schermo si congela, cerchi qualcosa col dito e Capri ti dice cos’è (o traduce il testo) oppure lo manda a Google Lens.
 
 - **🛠️ Errori corretti**
 - Si può di nuovo toccare «Consenti» nel permesso di acquisizione dello schermo: Capri si sposta mentre appare.

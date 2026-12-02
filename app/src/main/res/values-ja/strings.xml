@@ -273,6 +273,17 @@
     <string name="share_target">カプリに見せる</string>
     <string name="share_sending">カプリに送っています…</string>
     <string name="share_failed">カプリはそれを開けませんでした</string>
+    <string name="chat_camera">写真を撮って見せる</string>
+    <string name="ears_route">マイク</string>
+    <string name="ears_route_how">彼女の耳が使うマイク。自動はヘッドセットがあればそれを使い、「ヘッドセット」はそれだけを使います。名前の後の認識はAndroid標準で、システムの経路に従います。</string>
+    <string name="ears_route_auto">自動</string>
+    <string name="ears_route_phone">本体</string>
+    <string name="ears_route_headset">ヘッドセット</string>
+    <string name="share_apk_title">%1$sをインストールしますか？</string>
+    <string name="share_apk_body">バージョン %1$s · 権限 %2$d 件 · %3$s</string>
+    <string name="share_apk_install">インストール</string>
+    <string name="share_apk_allow">インストールするには、カプリにアプリのインストールを許可してから、もう一度ファイルを選んでください。</string>
+    <string name="share_apk_bad">このAPKを読み込めませんでした。ダウンロードが途中かもしれません。</string>
     <string name="voice_accent">アクセント</string>
     <string name="voice_accent_how">この言語での話し方を、地域ごとの話し方に合わせます（聞き取りにも役立ちます）。スマホにその声がない場合は、その言語の通常の声を使います。Googleの音声エンジンにはほとんどあります。</string>
     <string name="accent_mx">メキシコ</string>

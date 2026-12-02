@@ -246,7 +246,7 @@ object Spotify {
             prefs(c).edit().remove("device").apply()
         }
         var opened = false
-        repeat(8) { attempt ->
+        repeat(20) { attempt ->
             val list = api(c, "/me/player/devices").optJSONArray("devices")
             val devices = (0 until (list?.length() ?: 0)).mapNotNull { list?.optJSONObject(it) }.filter { !it.optBoolean("is_restricted") }
             val names = listOfNotNull(
@@ -256,7 +256,13 @@ object Spotify {
             val phones = devices.filter { it.optString("type") in setOf("Smartphone", "Tablet") }
             val pick = phones.firstOrNull { d -> names.any { d.optString("name").lowercase().contains(it) || it.contains(d.optString("name").lowercase()) } }
                 ?: phones.singleOrNull()
-            if (pick != null) { mine = pick.optString("id") to SystemClock.elapsedRealtime(); return pick.optString("id") }
+            if (pick != null) {
+                mine = pick.optString("id") to SystemClock.elapsedRealtime()
+                // (1.14.0, Emma: "me abrió Spotify, debe sonar en su reproductor") Spotify had to be opened to be a device:
+                // her player comes back to the front, and the song plays from there
+                if (opened) runCatching { MainActivity.openMusic(c) }
+                return pick.optString("id")
+            }
             if (!opened) {
                 opened = true
                 runCatching {
@@ -265,7 +271,7 @@ object Spotify {
                     }
                 }
             }
-            if (attempt < 7) Thread.sleep(1000)
+            if (attempt < 19) Thread.sleep(700)
         }
         error("device")
     }

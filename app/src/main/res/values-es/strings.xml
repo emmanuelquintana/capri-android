@@ -276,6 +276,17 @@
     <string name="share_target">Enseñárselo a Capri</string>
     <string name="share_sending">Se lo paso a Capri…</string>
     <string name="share_failed">Capri no pudo abrir eso</string>
+    <string name="chat_camera">Tomarle una foto</string>
+    <string name="ears_route">Micrófono</string>
+    <string name="ears_route_how">Qué micrófono usan sus oídos. Automático usa los audífonos si hay unos conectados; en «Audífonos» solo usa los audífonos. Su reconocedor tras decir su nombre es el de Android y sigue la ruta del sistema.</string>
+    <string name="ears_route_auto">Automático</string>
+    <string name="ears_route_phone">Teléfono</string>
+    <string name="ears_route_headset">Audífonos</string>
+    <string name="share_apk_title">¿Instalar %1$s?</string>
+    <string name="share_apk_body">Versión %1$s · %2$d permisos · %3$s</string>
+    <string name="share_apk_install">Instalar</string>
+    <string name="share_apk_allow">Para instalarla, permite a Capri instalar apps y vuelve a elegir el archivo.</string>
+    <string name="share_apk_bad">No pude leer ese APK. Puede estar incompleto.</string>
     <string name="voice_accent">Su acento</string>
     <string name="voice_accent_how">Cómo suena en este idioma, como se habla en cada lugar (también le ayuda a entenderte). Si tu teléfono no tiene voz para alguno, usa la de siempre de ese idioma; el motor de voz de Google tiene casi todos.</string>
     <string name="accent_mx">México</string>

@@ -274,6 +274,17 @@
     <string name="share_target">Mostra a Capri</string>
     <string name="share_sending">La mando a Capri…</string>
     <string name="share_failed">Capri non è riuscita ad aprirlo</string>
+    <string name="chat_camera">Scatta una foto per lei</string>
+    <string name="ears_route">Microfono</string>
+    <string name="ears_route_how">Quale microfono usano le sue orecchie. Automatico usa le cuffie se collegate; «Cuffie» usa solo quelle. Il riconoscimento dopo il suo nome è quello di Android e segue la rotta del sistema.</string>
+    <string name="ears_route_auto">Automatico</string>
+    <string name="ears_route_phone">Telefono</string>
+    <string name="ears_route_headset">Cuffie</string>
+    <string name="share_apk_title">Installare %1$s?</string>
+    <string name="share_apk_body">Versione %1$s · %2$d autorizzazioni · %3$s</string>
+    <string name="share_apk_install">Installa</string>
+    <string name="share_apk_allow">Per installarla, consenti a Capri di installare app e scegli di nuovo il file.</string>
+    <string name="share_apk_bad">Non sono riuscita a leggere questo APK. Potrebbe essere incompleto.</string>
     <string name="voice_accent">Il suo accento</string>
     <string name="voice_accent_how">Come suona in questa lingua, come si parla in ogni posto (la aiuta anche a capirti). Se il tuo telefono non ha una voce per uno, usa quella abituale della lingua; il motore vocale di Google le ha quasi tutte.</string>
     <string name="accent_mx">Messico</string>
