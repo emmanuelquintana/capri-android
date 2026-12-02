@@ -130,6 +130,7 @@ export function store({ bridge, closet, lang }) {
       votes = body.votes !== false;
       if (category && !cats.some((c) => c.id === category)) category = '';
       render();
+      resync();
     } catch (e) {
       if (n !== asked) return;
       bridge?.log?.(`store: ${e}`);
@@ -138,6 +139,22 @@ export function store({ bridge, closet, lang }) {
       m.append(document.createElement('br'), button(w.retry, load));
       list.replaceChildren(m);
     }
+  }
+  // (1.13.1) a skin she already has whose «1 mano / 2 manos» was changed since: its entry is saved again (quietly)
+  function resync() {
+    for (const e of mine()) {
+      const s = skins?.find((x) => x.id === e.id);
+      if (s && (s.own2 === true) !== (e.own2 === true)) { try { bridge.skinAdd(JSON.stringify(s)); } catch {} }
+    }
+  }
+  // (1.13.1) pull down at the top of the list: it loads again
+  {
+    let y0 = -1;
+    list.addEventListener('touchstart', (ev) => { y0 = list.scrollTop <= 0 ? ev.touches[0].clientY : -1; }, { passive: true });
+    list.addEventListener('touchend', (ev) => {
+      if (y0 >= 0 && ev.changedTouches[0].clientY - y0 > 90 && list.scrollTop <= 0) { skins = null; load(); }
+      y0 = -1;
+    }, { passive: true });
   }
   function message(text) {
     const p = document.createElement('p');

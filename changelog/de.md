@@ -7,6 +7,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **🛠 Behobene Fehler**
 - **Community-Shop:** Skins mit nur einem Arm, wie Ichigo, werden im Shop jetzt mit beiden Armen angezeigt.
 - **Skins mit zwei Armen:** Hat der/die Zeichner/in schon beide Hände gemalt, behält Capri sie und fügt keine zusätzliche hinzu (im Shop und beim Tragen).
+- **Shop aktualisieren:** Zieh im Community-Shop nach unten, um die Liste neu zu laden.
 
 ## 1.13.0
 
