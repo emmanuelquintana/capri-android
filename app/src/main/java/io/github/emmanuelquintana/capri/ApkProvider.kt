@@ -14,18 +14,21 @@ import java.io.File
  * exported, only a granted read of this one file). Like a browser handing over its download.
  */
 class ApkProvider : ContentProvider() {
-    private fun file(): File = File(File(context!!.cacheDir, "updates"), "capri.apk")
+    // the update (capri.apk) or, since 1.13.0, an APK you handed her to install (in.apk, ShareActivity)
+    private fun file(uri: Uri): File =
+        if (uri.lastPathSegment == "in.apk") File(File(context!!.cacheDir, "inbox"), "in.apk")
+        else File(File(context!!.cacheDir, "updates"), "capri.apk")
 
     override fun onCreate() = true
 
     override fun getType(uri: Uri) = "application/vnd.android.package-archive"
 
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor =
-        ParcelFileDescriptor.open(file(), ParcelFileDescriptor.MODE_READ_ONLY)
+        ParcelFileDescriptor.open(file(uri), ParcelFileDescriptor.MODE_READ_ONLY)
 
     override fun query(uri: Uri, projection: Array<out String>?, selection: String?, args: Array<out String>?, sort: String?): Cursor {
-        val f = file()
-        return MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)).apply { addRow(arrayOf<Any>("Capri.apk", f.length())) }
+        val f = file(uri)
+        return MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)).apply { addRow(arrayOf<Any>(if (f.name == "in.apk") "App.apk" else "Capri.apk", f.length())) }
     }
 
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null
@@ -34,5 +37,6 @@ class ApkProvider : ContentProvider() {
 
     companion object {
         fun uri(context: android.content.Context): Uri = Uri.parse("content://${context.packageName}.apk/capri.apk")
+        fun inbox(context: android.content.Context): Uri = Uri.parse("content://${context.packageName}.apk/in.apk")
     }
 }

@@ -55,6 +55,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **200 nuove frasi con la sua voce** (55 di Natale, che suonano solo con la modalità attiva), in spagnolo e inglese. Capri le scarica da sola quando apri l'app.
 - **3 nuovi minigiochi:** Prendi i regali, Fusione e Corsa di dadi.
 - **4 outfit natalizi** nel suo guardaroba: maglione con cappello, renna, Babbo Natale e schiaccianoci.
+- **Cortocircuito:** di’ «Capri, cortocircuito» e lo schermo trema mentre lei salta tra quattro delle tue app (mai banche o portafogli) e ti lascia nella home.
+- **Installare e capire i file:** condividi (o scegli con la 📎 della chat) un APK e Capri ti dice che app è, se è nuova o vecchia e se qualche autorizzazione sembra strana; si apre l’installer di Android perché confermi tu, lei non installa mai da sola. Con qualsiasi altro file (uno zip, un installer…) ti dice cosa sembra e se è sicuro.
 
 - **🛠️ Errori corretti**
 - Si può di nuovo toccare «Consenti» nel permesso di acquisizione dello schermo: Capri si sposta mentre appare.

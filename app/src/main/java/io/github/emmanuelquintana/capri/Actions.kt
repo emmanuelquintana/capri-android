@@ -221,6 +221,33 @@ class Actions(private val context: Context, private val store: Store) {
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
+    /**
+     * (1.13.0, community: "cortocircuito") when you ask for it: she hops through up to four of your apps, a moment each,
+     * and brings you back to the home screen. Never banks or wallets; only apps with a launcher icon.
+     */
+    fun shortCircuit() {
+        val pm = context.packageManager
+        val skip = Regex("bank|banco|wallet|pay|nubank|bbva|santander|paypal|finance|\\.authenticator|settings", RegexOption.IGNORE_CASE)
+        val pool = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+            .map { it.activityInfo.packageName }.distinct()
+            .filter { it != context.packageName && !skip.containsMatchIn(it) }
+            .shuffled().take(4)
+        if (pool.isEmpty()) return
+        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        pool.forEachIndexed { i, pkg ->
+            handler.postDelayed({
+                runCatching {
+                    pm.getLaunchIntentForPackage(pkg)?.let { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                }
+            }, 900L + i * 1300L)
+        }
+        handler.postDelayed({
+            runCatching {
+                context.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+        }, 900L + pool.size * 1300L)
+    }
+
     /** The system page where Capri gets notification access. */
     fun notificationAccess() {
         Vendor.notificationAccess(context)

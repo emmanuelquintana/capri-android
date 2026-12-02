@@ -56,6 +56,10 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **200 frases nuevas con su voz** (55 de Navidad, que solo suenan con el modo encendido), en español e inglés. Capri las baja sola al abrir la app.
 - **3 minijuegos nuevos:** Atrapa regalos, Fusión y Carrera de dados.
 - **4 trajes navideños** en su vestuario: suéter con gorro, reno, Santa y cascanueces.
+- **Cortocircuito:** dile «Capri, cortocircuito» y la pantalla tiembla mientras ella salta por cuatro de tus apps (nunca bancos ni billeteras) y te deja en el inicio.
+- **Instalar y entender archivos:** comparte (o elige con el 📎 del chat) un APK y Capri te cuenta qué app es, si es nueva o vieja y si algún permiso se ve raro; el instalador de Android sale para que tú confirmes, ella nunca instala sola. Con cualquier otro archivo (un zip, un instalador…) te dice qué parece y si es seguro.
+- **Cortocircuito:** dile «Capri, cortocircuito» y la pantalla tiembla mientras ella salta por cuatro de tus apps (nunca bancos ni billeteras) y te deja en el inicio.
+- **Instalar y entender archivos:** comparte (o elige con el 📎 del chat) un APK y Capri te cuenta qué app es, si es nueva o vieja y si algún permiso se ve raro; el instalador de Android sale para que tú confirmes, ella nunca instala sola. Con cualquier otro archivo (un zip, un instalador…) te dice qué parece y si es seguro.
 
 - **🛠️ Errores corregidos**
 - Ya se puede tocar «Aceptar» en el permiso de captura de pantalla: Capri se aparta mientras sale.

@@ -276,6 +276,11 @@
     <string name="share_target">Montrer à Capri</string>
     <string name="share_sending">Je l’envoie à Capri…</string>
     <string name="share_failed">Capri n’a pas pu ouvrir ça</string>
+    <string name="share_apk_title">Installer %1$s ?</string>
+    <string name="share_apk_body">Version %1$s · %2$d autorisations · %3$s</string>
+    <string name="share_apk_install">Installer</string>
+    <string name="share_apk_allow">Pour l’installer, autorise Capri à installer des apps, puis choisis de nouveau le fichier.</string>
+    <string name="share_apk_bad">Je n’ai pas pu lire cet APK. Il est peut-être incomplet.</string>
     <string name="voice_accent">Son accent</string>
     <string name="voice_accent_how">Comment elle parle dans cette langue, comme on parle à chaque endroit (ça l’aide aussi à te comprendre). Si ton téléphone n’a pas de voix pour l’un d’eux, elle garde celle de la langue ; le moteur vocal de Google les a presque tous.</string>
     <string name="accent_mx">Mexique</string>

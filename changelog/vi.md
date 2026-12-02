@@ -55,6 +55,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **200 câu nói mới bằng giọng của cô ấy** (55 câu Giáng sinh, chỉ phát khi bật chế độ), bằng tiếng Tây Ban Nha và tiếng Anh. Capri tự tải khi bạn mở ứng dụng.
 - **3 trò chơi nhỏ mới:** Hứng quà, Gộp số và Đua xúc xắc.
 - **4 trang phục Giáng sinh** trong tủ đồ của cô ấy: áo len có mũ, tuần lộc, ông già Noel và kẹp hạt dẻ.
+- **Chập mạch:** nói «Capri, chập mạch» và màn hình rung lên khi cô ấy nhảy qua bốn ứng dụng của bạn (không bao giờ là ngân hàng hay ví) rồi đưa bạn về màn hình chính.
+- **Cài đặt và hiểu tệp:** chia sẻ (hoặc chọn bằng 📎 trong chat) một tệp APK và Capri cho bạn biết đó là ứng dụng gì, mới hay cũ và có quyền nào trông lạ không; trình cài đặt của Android mở ra để bạn xác nhận, cô ấy không bao giờ tự cài. Với tệp khác (zip, bộ cài…) cô ấy nói nó trông như gì và có an toàn không.
 
 - **🛠️ Đã sửa lỗi**
 - Lại chạm được «Chấp nhận» ở quyền chụp màn hình: Capri tránh sang bên khi nó hiện ra.

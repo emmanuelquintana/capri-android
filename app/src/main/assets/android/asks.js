@@ -38,6 +38,52 @@ const T = {
   de: { games: 'Okay! Such dir ein Spiel aus.', history: 'Hier ist alles, worüber wir geredet haben.', msg: 'Erledigt: Ich habe {app} mit der Nachricht geöffnet. Wähl {to}und tipp auf Senden.', msgNoText: 'Ich habe {app} geöffnet. Schreib, was du sagen willst: Ich schicke nie etwas ohne dich.', anyone: '' },
   it: { games: 'Va bene! Scegli un gioco.', history: 'Ecco tutto quello che ci siamo detti.', msg: 'Fatto: ho aperto {app} con il messaggio. Scegli {to}e tocca invia.', msgNoText: 'Ho aperto {app}. Scrivi quello che vuoi dire: non invio mai niente senza di te.', anyone: '' },
 };
+// (1.13.0, community: "cortocircuito") say it and she short-circuits: the screen shakes and she hops from app to app
+// (Android) or from screen to screen (PC) until she's back where she started. Only when you ask.
+const SHORT_ASK = /cortocircuito|corto circuito|short[- ]?circuit|court[- ]?circuit|curto[- ]?circuito|короткое замыкание|đoản mạch|ショート|kurzschluss/iu;
+const SHORT_SAY = {
+  es: ['¡Cortocircuito! Agárrate, choom.', 'Y ya volví.'],
+  en: ['Short circuit! Hold on, choom.', 'And I’m back.'],
+  fr: ['Court-circuit ! Accroche-toi, choom.', 'Et me revoilà.'],
+  pt: ['Curto-circuito! Segura firme, choom.', 'E voltei.'],
+  ru: ['Короткое замыкание! Держись, чум.', 'И я вернулась.'],
+  vi: ['Chập mạch! Giữ chặt nhé, choom.', 'Và mình quay lại rồi.'],
+  ja: ['ショート！つかまってて、チューム。', 'はい、戻ったよ。'],
+  de: ['Kurzschluss! Halt dich fest, Choom.', 'Und ich bin zurück.'],
+  it: ['Cortocircuito! Tieniti forte, choom.', 'Ed eccomi di nuovo.'],
+};
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || window.capriLite;
+function shortCircuit() {
+  if (!still()) {
+    const b = document.body;
+    for (let i = 0; i < 4; i++) setTimeout(() => {
+      b.classList.remove('is-quake');
+      void b.offsetWidth;
+      b.classList.add('is-quake');
+      setTimeout(() => b.classList.remove('is-quake'), 460);
+    }, i * 800);
+  }
+  const host = window.host;
+  if (window.capriDesktop) {
+    // PC: she hops through your screens and comes back to the first one
+    (async () => {
+      try {
+        const info = (await host?.screens?.()) || {};
+        const ids = (info.list || []).map((s) => s.id);
+        if (ids.length < 2) return;
+        const home = info.current ?? ids[0];
+        const order = [...ids.filter((id) => id !== home), home];
+        for (const id of order) {
+          await new Promise((r) => setTimeout(r, 1100));
+          await host.moveScreen?.(id);
+        }
+      } catch { /* a single screen: only the shake */ }
+    })();
+  } else {
+    send('short:circuit', {});
+  }
+}
+
 const NAMES = { whatsapp: 'WhatsApp', telegram: 'Telegram', messenger: 'Messenger', instagram: 'Instagram', signal: 'Signal', sms: 'SMS' };
 
 /** What she does for this, or null: { line, face }. */
@@ -79,6 +125,11 @@ export function extraAsk(text, lang) {
   // (1.10.0) "ve atrás", "baja", "toca Ajustes", "escribe aquí hola": she uses your phone (control.js)
   const acted = controlAsk(said, lang);
   if (acted) return acted;
+  if (SHORT_ASK.test(said) && words <= 5) {
+    shortCircuit();
+    const say = SHORT_SAY[lang] || SHORT_SAY.en;
+    return { line: say[0], face: 'laugh' };
+  }
   if (GAMES_ASK.test(said) && words <= 10) {
     send('page:open', { page: 'games' });
     return { line: t.games, face: 'laugh' };

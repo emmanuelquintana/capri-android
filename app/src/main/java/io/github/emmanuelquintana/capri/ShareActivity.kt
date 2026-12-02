@@ -55,6 +55,10 @@ class ShareActivity : Activity() {
                 uri != null && (type.startsWith("text/") && type != "text/plain" || name.matches(Regex(".*\\.(txt|md|csv|json|srt)$", RegexOption.IGNORE_CASE))) -> "doc"
                 // (1.12.0, community: "que Capri pueda escuchar canciones y reconocer sus títulos") a song or a voice note
                 uri != null && type.startsWith("audio/") -> "audio"
+                // (1.13.0, community: "que Capri te ayude a instalar apks y archivos… un resumen de cada archivo") an APK:
+                // what it is, and Android's installer if you want it; any other file: what it seems to be
+                uri != null && (type == "application/vnd.android.package-archive" || name.endsWith(".apk", true)) -> "apk"
+                uri != null && !type.startsWith("text/") -> "file"
                 else -> "text"
             }
             var words = ""
@@ -66,19 +70,28 @@ class ShareActivity : Activity() {
                     "pdf" -> pages(uri!!)
                     "doc" -> { words = if (name.endsWith(".docx", true) || type.contains("wordprocessingml")) docx(uri!!) else plain(uri!!); null }
                     "audio" -> { audio = sound(uri!!, type, name); null }
+                    "apk" -> { words = apkFacts(uri!!, name); null }
+                    "file" -> { words = fileFacts(uri!!, name, type); null }
                     else -> null
                 }
             }.onFailure { Diag.add("W", "share: ${it.message}") }.getOrNull()
-            if (kind == "doc" && words.isNotBlank() || kind == "audio" && audio != null) {
+            if ((kind == "doc" || kind == "apk" || kind == "file") && words.isNotBlank() || kind == "audio" && audio != null) {
                 pending = JSONObject().put("kind", kind).put("text", text).put("name", name).apply {
                     if (app != null) put("app", app)
-                    if (kind == "doc") put("doc", words)
+                    if (kind == "doc" || kind == "apk" || kind == "file") put("doc", words)
                     audio?.let { put("audio", it.first).put("format", it.second) }
                 }
                 Diag.add("I", "share: a $kind (${name.takeLast(40)})")
                 runOnUiThread {
                     if (CapriService.running) CapriService.send(this, CapriService.ACTION_SHARE)
                     else CapriService.start(this, CapriService.ACTION_SHARE)
+                    if (kind == "apk") askInstall() else finish()
+                }
+                return@make
+            }
+            if (kind == "apk") {
+                runOnUiThread {
+                    Toast.makeText(this, R.string.share_apk_bad, Toast.LENGTH_LONG).show()
                     finish()
                 }
                 return@make
@@ -190,6 +203,87 @@ class ShareActivity : Activity() {
     }
 
     private fun plain(uri: Uri): String = contentResolver.openInputStream(uri)?.use { it.readBytes().take(DOC * 3).toByteArray().toString(Charsets.UTF_8) }?.trim()?.take(DOC) ?: ""
+
+    // ---- (1.13.0) an APK, and files she doesn't open ----
+
+    private var apkInfo: android.content.pm.PackageInfo? = null
+    private var apkLabel = ""
+    private var apkSize = 0L
+
+    /** The facts of an APK (read from the file, never run), for her AI to explain; the copy waits for Android's installer. */
+    private fun apkFacts(uri: Uri, name: String): String {
+        val dir = java.io.File(cacheDir, "inbox").apply { mkdirs() }
+        val f = java.io.File(dir, "in.apk")
+        contentResolver.openInputStream(uri)?.use { i -> f.outputStream().use { o -> i.copyTo(o) } } ?: return ""
+        apkSize = f.length()
+        val pm = packageManager
+        val info = pm.getPackageArchiveInfo(f.path, android.content.pm.PackageManager.GET_PERMISSIONS) ?: return ""
+        info.applicationInfo?.let { it.sourceDir = f.path; it.publicSourceDir = f.path }
+        apkInfo = info
+        apkLabel = info.applicationInfo?.loadLabel(pm)?.toString()?.takeIf { it.isNotBlank() } ?: info.packageName
+        val perms = info.requestedPermissions?.toList().orEmpty()
+        val notable = mapOf(
+            "READ_SMS" to "reads your texts", "SEND_SMS" to "sends texts", "RECEIVE_SMS" to "receives texts",
+            "READ_CONTACTS" to "reads your contacts", "READ_CALL_LOG" to "reads your call log", "RECORD_AUDIO" to "uses the microphone",
+            "CAMERA" to "uses the camera", "ACCESS_FINE_LOCATION" to "knows your exact location", "BIND_ACCESSIBILITY_SERVICE" to "controls the screen (accessibility)",
+            "SYSTEM_ALERT_WINDOW" to "draws over other apps", "BIND_DEVICE_ADMIN" to "device administrator", "REQUEST_INSTALL_PACKAGES" to "installs other apps",
+            "BIND_NOTIFICATION_LISTENER_SERVICE" to "reads your notifications", "MANAGE_EXTERNAL_STORAGE" to "all your files",
+        )
+        val flagged = notable.filterKeys { k -> perms.any { it.endsWith(".$k") || it == k } }.values
+        val installed = runCatching { pm.getPackageInfo(info.packageName, 0).versionName }.getOrNull()
+        return buildString {
+            append("An APK file: $name (${android.text.format.Formatter.formatShortFileSize(this@ShareActivity, apkSize)}).\n")
+            append("App name: $apkLabel. Package: ${info.packageName}. Version: ${info.versionName ?: "?"}.\n")
+            append(if (installed != null) "It is already installed on this phone (version $installed): this would update it.\n" else "It is not installed on this phone yet.\n")
+            append("It asks for ${perms.size} permissions")
+            if (flagged.isNotEmpty()) append(", among them: ${flagged.joinToString("; ")}") else append(", none of the delicate ones")
+            append(".\nAndroid's installer screen is about to open for the person to confirm; she cannot install anything on her own.")
+        }
+    }
+
+    /** What a file she doesn't read looks like: its name, type, size and, for a zip, what's inside. */
+    private fun fileFacts(uri: Uri, name: String, type: String): String {
+        val size = contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.SIZE), null, null, null)?.use { c -> if (c.moveToFirst() && !c.isNull(0)) c.getLong(0) else null }
+        val inside = if (type == "application/zip" || name.endsWith(".zip", true)) runCatching {
+            contentResolver.openInputStream(uri)?.use { raw ->
+                java.util.zip.ZipInputStream(raw).use { z ->
+                    val names = ArrayList<String>()
+                    var n = 0
+                    while (names.size < 40) { val e = z.nextEntry ?: break; n++; names.add(e.name) }
+                    names.joinToString(", ")
+                }
+            }
+        }.getOrNull().orEmpty() else ""
+        return buildString {
+            append("A file: $name. Type: ${type.ifBlank { "unknown" }}.")
+            if (size != null) append(" Size: ${android.text.format.Formatter.formatShortFileSize(this@ShareActivity, size)}.")
+            if (inside.isNotBlank()) append("\nInside it (first entries): $inside.")
+        }
+    }
+
+    /** Android's installer for the APK just read, if the phone lets Capri hand it over; the person always taps the final yes. */
+    private fun askInstall() {
+        val v = apkInfo?.versionName ?: "?"
+        val n = apkInfo?.requestedPermissions?.size ?: 0
+        android.app.AlertDialog.Builder(this)
+            .setTitle(getString(R.string.share_apk_title, apkLabel))
+            .setMessage(getString(R.string.share_apk_body, v, n, android.text.format.Formatter.formatShortFileSize(this, apkSize)))
+            .setPositiveButton(R.string.share_apk_install) { _, _ ->
+                if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
+                    Toast.makeText(this, R.string.share_apk_allow, Toast.LENGTH_LONG).show()
+                    runCatching { startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))) }
+                } else {
+                    runCatching {
+                        startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(ApkProvider.inbox(this), "application/vnd.android.package-archive")
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                    }.onFailure { Diag.add("W", "apk installer: ${it.message}") }
+                }
+                finish()
+            }
+            .setNegativeButton(android.R.string.cancel) { _, _ -> finish() }
+            .setOnCancelListener { finish() }
+            .show()
+    }
 
     /** (1.12.0) A sound file as it is (base64) and its format for her AI, if it isn't too big. */
     private fun sound(uri: Uri, type: String, name: String): Pair<String, String>? {

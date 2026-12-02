@@ -30,6 +30,18 @@ const SAID2 = {
   de: { pdf: '📄 Hab dir ein PDF geschickt', doc: '📝 Hab dir ein Dokument geschickt', audio: '🎵 Hab dir ein Audio geschickt', nomic: 'Ich konnte das Mikro nicht benutzen. Hast du es erlaubt?', noear: 'Um Audio zu hören, brauche ich Gemini: gib mir einen kostenlosen Gemini-Schlüssel unter Einstellungen › KI.' },
   it: { pdf: '📄 Ti ho mandato un PDF', doc: '📝 Ti ho mandato un documento', audio: '🎵 Ti ho mandato un audio', nomic: 'Non sono riuscita a usare il microfono. Mi hai dato il permesso?', noear: 'Per ascoltare un audio mi serve Gemini: dammi una chiave Gemini gratis in Impostazioni › IA.' },
 };
+// (1.13.0, community: "que te ayude a instalar apks y archivos… un resumen de cada archivo") an APK or any other file
+const SAID3 = {
+  es: { apk: '📦 Te mandé un APK', file: '📁 Te mandé un archivo' },
+  en: { apk: '📦 Sent you an APK', file: '📁 Sent you a file' },
+  fr: { apk: '📦 Je t’ai envoyé un APK', file: '📁 Je t’ai envoyé un fichier' },
+  pt: { apk: '📦 Te mandei um APK', file: '📁 Te mandei um arquivo' },
+  ru: { apk: '📦 APK для тебя', file: '📁 Файл для тебя' },
+  vi: { apk: '📦 Gửi bạn một tệp APK', file: '📁 Gửi bạn một tệp' },
+  ja: { apk: '📦 APKを送ったよ', file: '📁 ファイルを送ったよ' },
+  de: { apk: '📦 Hab dir eine APK geschickt', file: '📁 Hab dir eine Datei geschickt' },
+  it: { apk: '📦 Ti ho mandato un APK', file: '📁 Ti ho mandato un file' },
+};
 const fmt = (line, vars) => String(line || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
 export function sharing() {
@@ -52,6 +64,16 @@ export function sharing() {
     const text = String(got.text || '').trim();
     const said2 = SAID2[brain?.lang] || SAID2.en;
     const say = (line) => (app ? window.capriAppAnswer?.({ id: app, text: line }) : chat.send(line));
+    // (1.13.0) an APK or a file she doesn't read: the facts go in, she explains them like a friend who knows phones
+    if ((got.kind === 'apk' || got.kind === 'file') && got.doc) {
+      const said3 = SAID3[brain?.lang] || SAID3.en;
+      const name = got.name ? ` (${got.name})` : '';
+      const how = got.kind === 'apk'
+        ? 'what this app is and who makes it if you know, whether the version is new or old, and whether any permission looks odd for what it is. Say that Android is about to show its installer so they decide, and that you will never install anything by yourself. If it looks suspicious, say so plainly.'
+        : 'what kind of file this is, what usually opens it, what it might contain (guess only from the name, type, size and the entries listed) and whether it is safe to open. You cannot open it yourself: say so if they ask for its contents.';
+      say(`${said3[got.kind]}${name}${text ? `: ${text}` : ''}\n\n(Note for you, never repeat it: these are the facts of the file. Tell them, in a few short lines and as yourself, ${how} The facts:\n"""\n${String(got.doc).slice(0, 4000)}\n""")`);
+      return;
+    }
     // (1.12.0) a Word or text file: its words go in with your message, and she works on them like a friend who reads it
     if (got.kind === 'doc' && got.doc) {
       const name = got.name ? ` (${got.name})` : '';

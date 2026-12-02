@@ -55,6 +55,8 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **200 neue Sätze mit ihrer Stimme** (55 weihnachtliche, die nur bei eingeschaltetem Modus erklingen), auf Spanisch und Englisch. Capri lädt sie beim Öffnen der App selbst herunter.
 - **3 neue Minispiele:** Geschenke fangen, Verschmelzen und Würfelrennen.
 - **4 Weihnachts-Outfits** in ihrem Kleiderschrank: Pullover mit Mütze, Rentier, Weihnachtsmann und Nussknacker.
+- **Kurzschluss:** sag „Capri, Kurzschluss“ und der Bildschirm wackelt, während sie durch vier deiner Apps springt (nie Banken oder Wallets) und dich auf dem Startbildschirm absetzt.
+- **Dateien installieren und verstehen:** teile (oder wähle mit dem 📎 im Chat) eine APK und Capri sagt dir, welche App das ist, ob sie neu oder alt ist und ob eine Berechtigung seltsam aussieht; Androids Installer öffnet sich zur Bestätigung, sie installiert nie von allein. Bei jeder anderen Datei (ein Zip, ein Installer…) sagt sie dir, was es zu sein scheint und ob es sicher ist.
 
 - **🛠️ Behobene Fehler**
 - „Zulassen“ bei der Bildschirmaufnahme-Berechtigung lässt sich wieder antippen: Capri weicht aus, solange sie erscheint.

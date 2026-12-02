@@ -273,6 +273,11 @@
     <string name="share_target">Cho Capri xem</string>
     <string name="share_sending">Đang gửi cho Capri…</string>
     <string name="share_failed">Capri không mở được cái đó</string>
+    <string name="share_apk_title">Cài đặt %1$s?</string>
+    <string name="share_apk_body">Phiên bản %1$s · %2$d quyền · %3$s</string>
+    <string name="share_apk_install">Cài đặt</string>
+    <string name="share_apk_allow">Để cài, hãy cho phép Capri cài ứng dụng rồi chọn lại tệp.</string>
+    <string name="share_apk_bad">Mình không đọc được APK này. Có thể nó chưa tải đủ.</string>
     <string name="voice_accent">Giọng địa phương của cô ấy</string>
     <string name="voice_accent_how">Cô ấy nói ngôn ngữ này nghe như thế nào, theo cách người ở mỗi nơi nói (cũng giúp cô ấy hiểu bạn). Nếu điện thoại không có giọng đó, cô ấy dùng giọng thường của ngôn ngữ; công cụ giọng nói của Google có hầu hết.</string>
     <string name="accent_mx">Mexico</string>

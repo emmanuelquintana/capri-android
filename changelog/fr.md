@@ -55,6 +55,8 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **200 nouvelles phrases avec sa voix** (55 de Noël, jouées seulement avec le mode activé), en espagnol et en anglais. Capri les télécharge toute seule à l'ouverture de l'app.
 - **3 nouveaux mini-jeux :** Attrape les cadeaux, Fusion et Course de dés.
 - **4 tenues de Noël** dans sa garde-robe : pull avec bonnet, renne, Père Noël et casse-noisette.
+- **Court-circuit :** dis « Capri, court-circuit » et l’écran tremble pendant qu’elle saute dans quatre de tes apps (jamais banques ni portefeuilles) avant de te laisser sur l’accueil.
+- **Installer et comprendre les fichiers :** partage (ou choisis avec le 📎 du chat) un APK et Capri te dit quelle app c’est, si elle est récente ou ancienne et si une autorisation paraît étrange ; l’installeur d’Android s’ouvre pour que tu confirmes, elle n’installe jamais seule. Pour tout autre fichier (un zip, un installeur…), elle te dit ce que c’est et s’il est sûr.
 
 - **🛠️ Bugs corrigés**
 - On peut de nouveau toucher « Accepter » sur l'autorisation de capture d'écran : Capri s'écarte pendant qu'elle s'affiche.

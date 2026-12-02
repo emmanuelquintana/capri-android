@@ -55,6 +55,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **200 new phrases in her voice** (55 Christmas ones, played only with the mode on), in Spanish and English. Capri downloads them by herself when you open the app.
 - **3 new mini-games:** Catch the gifts, Merge and Dice race.
 - **4 Christmas outfits** in her wardrobe: sweater with hat, reindeer, Santa and nutcracker.
+- **Short circuit:** say “Capri, short circuit” and the screen shakes while she hops through four of your apps (never banks or wallets) and leaves you on the home screen.
+- **Install and understand files:** share (or pick with the chat’s 📎) an APK and Capri tells you what app it is, whether it’s new or old and whether any permission looks odd; Android’s installer opens for you to confirm, she never installs on her own. With any other file (a zip, an installer…) she tells you what it looks like and whether it’s safe.
 
 - **🛠️ Bugs fixed**
 - You can tap "Accept" on the screen capture permission again: Capri steps aside while it shows.
