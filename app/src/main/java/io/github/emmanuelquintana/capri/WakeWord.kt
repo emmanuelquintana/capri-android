@@ -296,7 +296,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             if (Ears.namedIn(word)) verbAt = null
             else if (verbAt == null && VERBS.values.any { word in it } && w.optDouble("conf", 0.0) >= SPOT_CONF)
                 verbAt = Triple(word, w.optDouble("start") to w.optDouble("end"), System.currentTimeMillis())
-            if (Ears.namedIn(w.optString("word")) && w.optDouble("conf", 0.0) >= SPOT_CONF)
+            if (Ears.namedIn(w.optString("word")) && w.optDouble("conf", 0.0) >= SPOT_NAME_CONF)
                 nameAt = Triple(w.optDouble("start"), w.optDouble("end"), System.currentTimeMillis())
         }
     }
@@ -476,6 +476,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
 
     companion object {
         private const val SPOT_CONF = 0.9
+        // Medido con ruido: a 0.9 el nombre se oye 4/12; a 0.8, 7/12 (con música 12/12 en ambos)
+        private const val SPOT_NAME_CONF = 0.8
         private const val HANGOVER = 12 // reads (1.2 s) of quiet after a sound still heard: her endpoint needs them
         // (1.14.0) her command verbs join her name in the name listener's grammar (tools/ci/wake_test.py: her name stays 12 of 12 and the
         // verbs are heard 4 of 4). A verb in a sentence without a command can also show up, so one only counts right after her name.
