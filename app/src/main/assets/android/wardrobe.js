@@ -453,6 +453,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
         else DRAW[id]?.(g);
       }
       c.own2 = own;
+      c.raise = !own && l.outfit.startsWith('c-') ? 28 : 0; // (1.13.1) a community skin's arm may be drawn higher than hers
       upload(c);
       style();
     }).catch((err) => console.warn('[capri] wardrobe', err));
@@ -607,6 +608,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     const r = capri.sprite;
     const gl = r.gl;
     r.own = canvas.own2 === true;
+    r.raise = canvas.raise || 0;
     r.image = canvas; // (after a GPU reset, this is the picture that goes back)
     if (!gl) return r.onPicture?.(canvas); // the app's own Vestuario screen (closet.js): no shader, a plain canvas
     const tex = gl.getParameter(gl.TEXTURE_BINDING_2D);

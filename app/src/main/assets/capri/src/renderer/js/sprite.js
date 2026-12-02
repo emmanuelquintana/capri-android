@@ -27,6 +27,7 @@ uniform float uHead;
 uniform float uMane;
 uniform float uArmL;
 uniform float uArmR;
+uniform float uRaise; // community skins: the band her reaching arm is taken from starts this many px higher (a hand drawn raised, like Ichigo's)
 uniform float uOwn; // 1: the drawing already has its second arm (an artist's own), so none is mirrored over it
 uniform float uLongL;
 uniform float uLongR;
@@ -155,7 +156,7 @@ vec2 unsit(vec2 q) {
 float armL(vec2 s) {
   if (s.x > 101.0 || s.y > 264.0) return 0.0;
   // (1.13.0) the new puffed sleeves sit higher at the shoulder: the band rises 10 px over the last 18 and drops 8 px below there
-  float top = 159.0 + (98.0 - s.x) * 0.5 - 10.0 * clamp((s.x - 80.0) / 18.0, 0.0, 1.0);
+  float top = 159.0 - uRaise + (98.0 - s.x) * 0.5 - 10.0 * clamp((s.x - 80.0) / 18.0, 0.0, 1.0);
   // (1.13.0) 8 px more room below toward the hand: outfits draw their sleeves a little lower than her own arm, and the mirrored arm came out cut
   float bot = s.x < 50.0 ? 264.0 : 178.0 + (98.0 - s.x) * 0.62 + 8.0 * clamp((98.0 - s.x) / 48.0, 0.0, 1.0) + 8.0 * clamp((s.x - 70.0) / 20.0, 0.0, 1.0);
   return step(top, s.y) * step(s.y, bot);
@@ -329,7 +330,7 @@ void main() {
 }`;
 
 const UNIFORMS = [
-  'uView', 'uPad', 'uTex', 'uSize', 'uSeed', 'uBoil', 'uHair', 'uHead', 'uMane', 'uArmL', 'uArmR', 'uOwn', 'uLongL', 'uLongR',
+  'uView', 'uPad', 'uTex', 'uSize', 'uSeed', 'uBoil', 'uHair', 'uHead', 'uMane', 'uArmL', 'uArmR', 'uOwn', 'uRaise', 'uLongL', 'uLongR',
   'uSit', 'uBend', 'uKickL', 'uKickR',
   'uSmear', 'uEcho', 'uGlitch', 'uGlitchSeed',
   'uSplit', 'uCollapse', 'uDissolve', 'uSparkle', 'uGrade', 'uSil', 'uMisreg', 'uRim', 'uAlpha', 'uPx',
@@ -448,7 +449,8 @@ export class SpriteRenderer {
     gl.uniform1f(u.uMane, s.mane);
     gl.uniform1f(u.uArmL, s.armL);
     gl.uniform1f(u.uArmR, s.armR);
-    gl.uniform1f(u.uOwn, this.own ? 1 : 0); // (1.13.1) a skin with its own two arms: nothing mirrored
+    gl.uniform1f(u.uOwn, this.own ? 1 : 0);
+    gl.uniform1f(u.uRaise, this.raise || 0); // (1.13.1) a skin with its own two arms: nothing mirrored
     gl.uniform1f(u.uLongL, s.longL);
     gl.uniform1f(u.uLongR, s.longR);
     gl.uniform1f(u.uSit, s.sit);
