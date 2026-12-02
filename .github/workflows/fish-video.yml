@@ -3,6 +3,7 @@ name: Voz de Fish para videos
 # Solo en esta rama: genera frases con la voz de Fish de Capri (tools/fishvid/lines.json) y toma capturas de una
 # corrida de «Capturas de la app» (tools/fishvid/shots.txt: id de la corrida). Lo deja en la rama (fishvid-out/).
 on:
+  workflow_dispatch:
   push:
     branches: [claude/project-thread-dpleb1]
     paths: ['tools/fishvid/**', '.github/workflows/fish-video.yml']
