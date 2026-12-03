@@ -941,12 +941,12 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     if (img) {
       g.imageSmoothingQuality = 'high';
       g.filter = 'brightness(1.3) saturate(1.2)'; // (as bright as her shader shows it on her)
-      g.drawImage(bothArms(img), 0, 0, img.naturalWidth || img.width, img.naturalHeight || img.height, 2, 0, 56, 96); // (1.10.0: both arms)
+      g.drawImage(bothArms(img), 0, 0, img.naturalWidth || img.width, img.naturalHeight || img.height, 5, 5, 50, 88); // (1.10.0: both arms; 1.13.10: a margin all round, her mane reaches the picture's edge and the tile cut it)
       g.filter = 'none';
     }
     else {
       g.globalAlpha = 0.25;
-      g.drawImage(original, 2, 0, 56, 96);
+      g.drawImage(original, 5, 5, 50, 88);
       g.globalCompositeOperation = 'source-in';
       g.fillStyle = '#9a96a8';
       g.fillRect(0, 0, 60, 96);

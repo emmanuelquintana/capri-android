@@ -2,6 +2,12 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.10
+
+- **🛠 Bugs corrigés**
+- **Skins :** dans les miniatures du vestiaire et de la boutique, les cheveux et le chapeau ne sont plus coupés en haut ni sur les côtés.
+- **Lecteur :** il n'affiche plus « 0 titre » alors que tu as de la musique ; le nombre se met à jour au chargement de ta liste.
+
 ## 1.13.9
 
 - **🛠 Bugs corrigés**

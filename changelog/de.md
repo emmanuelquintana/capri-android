@@ -2,6 +2,12 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.13.10
+
+- **🛠 Behobene Fehler**
+- **Skins:** In den Vorschaubildern von Kleiderschrank und Shop werden Haare und Hut oben und an den Seiten nicht mehr abgeschnitten.
+- **Player:** Er zeigt nicht mehr „0 Titel“, obwohl Musik da ist; die Zahl aktualisiert sich nach dem Laden der Liste.
+
 ## 1.13.9
 
 - **🛠 Behobene Fehler**

@@ -2,6 +2,12 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.13.10
+
+- **🛠 Erros corrigidos**
+- **Skins:** nas miniaturas do guarda-roupa e da loja, o cabelo e o chapéu já não são cortados em cima nem nos lados.
+- **Player:** já não diz «0 músicas» quando você tem músicas; o número atualiza quando a lista carrega.
+
 ## 1.13.9
 
 - **🛠 Erros corrigidos**
