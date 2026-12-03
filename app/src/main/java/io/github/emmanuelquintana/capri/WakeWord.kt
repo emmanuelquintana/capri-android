@@ -346,7 +346,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 add(w.optString("word"))
             }
         }.joinToString(" ")
-        Diag.add("I", "ears: her name heard by the name listener (\"$text\")")
+        Diag.add("I", "ears: name heard by the name listener")
         return if (rest.isBlank()) "Capri" else "Capri, $rest"
     }
 
@@ -369,7 +369,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         if (next.optString("word") == verb || mid < span.first - 0.15 || mid > span.second + 0.15) return text
         verbAt = null
         val out = (0 until words.length()).mapNotNull { i -> words.optJSONObject(i)?.optString("word")?.let { if (i == nameIdx + 1) verb else it } }
-        Diag.add("I", "ears: command verb \"$verb\" heard by the name listener over \"${next.optString("word")}\"")
+        Diag.add("I", "ears: command verb corrected by the name listener")
         return out.joinToString(" ")
     }
 

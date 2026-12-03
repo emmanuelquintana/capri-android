@@ -1265,9 +1265,7 @@ class Ears(private val service: CapriService) {
 
         /** A name without a command should open the follow-up without a second inference. */
         fun onlyName(s: String): Boolean {
-            val normalized = plain(s)
-            val name = NAME.find(normalized) ?: return false
-            return normalized.substring(name.range.last + 1).trim(' ', ',', '.', '!', '?', '、', '。', '！', '？').isEmpty()
+            return RecognitionGate.isNameOnly(plain(s), NAME)
         }
 
         private fun plain(s: String) = java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")

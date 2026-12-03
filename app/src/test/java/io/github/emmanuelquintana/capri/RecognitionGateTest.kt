@@ -31,4 +31,12 @@ class RecognitionGateTest {
         assertNull(gate.begin(named = false, activeSession = false))
         assertTrue(gate.isCurrent(token))
     }
+
+    @Test fun wakePhraseMustNotContainACommandOnEitherSide() {
+        val name = Regex("\\bcapri\\b")
+        for (phrase in listOf("capri", "oye capri", "hey, capri!", "hola capri"))
+            assertTrue(phrase, RecognitionGate.isNameOnly(phrase, name))
+        for (phrase in listOf("apaga la luz, capri", "capri apaga la luz", "hey capri pon musica", "no es capri"))
+            assertFalse(phrase, RecognitionGate.isNameOnly(phrase, name))
+    }
 }
