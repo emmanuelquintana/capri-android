@@ -103,7 +103,7 @@ object FishVoice {
         else -> "ok"
     }
     fun rest(why: String) {
-        restUntil = android.os.SystemClock.elapsedRealtime() + if (why == "fish:key" || why == "fish:credit") 600_000L else 60_000L
+        restUntil = android.os.SystemClock.elapsedRealtime() + if (why == "fish:key" || why == "fish:credit") 600_000L else 15_000L // (1.13.7: was 60 s of the phone's voice after one blip)
     }
 
     private fun online(c: Context): Boolean = runCatching {
@@ -283,39 +283,52 @@ object FishVoice {
                         val voiceId = if (eleven) voice else ""
                         // (1.12.0, Emma: "¿por qué falló Fish?") Fish says to retry 429 (too many at once on your account)
                         // and 5xx (its servers busy) with a growing wait: twice, 1 s then 2 s, before her other voice
+                        // (1.13.7, community: "se corta", "por un momento se le cambió la voz") a dropped connection on ONE sentence
+                        // (a timeout, a reset) is tried again twice before the answer is given up; before, it ended the whole answer
+                        // and her cloud voice rested, so the next answers came in the phone's voice
+                        var attempt = 0
+                        while (true) {
+                            try {
                         var h = open(key, body, voiceId)
-                        active.add(h)
-                        var tries = 0
-                        while (live() && tries < 2 && h.responseCode.let { it == 429 || it >= 500 }) {
-                            Diag.add("W", "voice $ID: HTTP ${h.responseCode} (${said(h)}), again in ${1 shl tries} s")
-                            active.remove(h); h.disconnect()
-                            Thread.sleep(1000L shl tries)
-                            tries++
-                            h = open(key, body, voiceId)
                             active.add(h)
-                        }
-                        var ok = false
-                        try {
-                            val code = h.responseCode
-                            if (code != 200) {
-                                val why = when (code) { 401, 403 -> "fish:key"; 402 -> "fish:credit"; 429 -> "fish:busy"; in 500..599 -> "fish:down"; else -> "fish:HTTP $code" }
-                                lastError = why
-                                Diag.add("W", "voice $ID: $why (HTTP $code: ${said(h)})")
-                                rest(why)
-                                ready.put(Failed(why, null))
-                                return@execute
+                            var tries = 0
+                            while (live() && tries < 2 && h.responseCode.let { it == 429 || it >= 500 }) {
+                                Diag.add("W", "voice $ID: HTTP ${h.responseCode} (${said(h)}), again in ${1 shl tries} s")
+                                active.remove(h); h.disconnect()
+                                Thread.sleep(1000L shl tries)
+                                tries++
+                                h = open(key, body, voiceId)
+                                active.add(h)
                             }
-                            // Fish returns raw 24 kHz PCM16. Buffer one sentence so malformed or clipped audio can
-                            // be rejected before it is heard, including odd tails.
-                            val bytes = h.inputStream.use { VoiceAudioGuard.readPcm16(it, RATE * 2 * 60, live) }
-                            ok = bytes != null // (read to its end: the connection goes back to the pool, no new handshake)
-                            if (bytes == null) return@execute
-                            if (n == 0) Diag.add("I", "voice $ID: first sentence ready in ${android.os.SystemClock.elapsedRealtime() - askedAt} ms (${sentence.length} letters)")
-                            total.set(sentences.size + if (ended) 0 else 1)
-                            ready.put(bytes)
-                        } finally {
-                            active.remove(h)
-                            if (!ok) h.disconnect()
+                            var ok = false
+                            try {
+                                val code = h.responseCode
+                                if (code != 200) {
+                                    val why = when (code) { 401, 403 -> "fish:key"; 402 -> "fish:credit"; 429 -> "fish:busy"; in 500..599 -> "fish:down"; else -> "fish:HTTP $code" }
+                                    lastError = why
+                                    Diag.add("W", "voice $ID: $why (HTTP $code: ${said(h)})")
+                                    rest(why)
+                                    ready.put(Failed(why, null))
+                                    return@execute
+                                }
+                                // Fish returns raw 24 kHz PCM16. Buffer one sentence so malformed or clipped audio can
+                                // be rejected before it is heard, including odd tails.
+                                val bytes = h.inputStream.use { VoiceAudioGuard.readPcm16(it, RATE * 2 * 60, live) }
+                                ok = bytes != null // (read to its end: the connection goes back to the pool, no new handshake)
+                                if (bytes == null) return@execute
+                                if (n == 0) Diag.add("I", "voice $ID: first sentence ready in ${android.os.SystemClock.elapsedRealtime() - askedAt} ms (${sentence.length} letters)")
+                                total.set(sentences.size + if (ended) 0 else 1)
+                                ready.put(bytes)
+                            } finally {
+                                active.remove(h)
+                                if (!ok) h.disconnect()
+                            }
+                                    break
+                            } catch (e: java.io.IOException) {
+                                if (!live() || ++attempt > 2) throw e
+                                Diag.add("W", "voice $ID: sentence ${n + 1} again (${e.message ?: e.javaClass.simpleName})")
+                                Thread.sleep(600L * attempt)
+                            }
                         }
                     }
                     ready.put(Finished)

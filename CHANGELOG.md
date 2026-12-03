@@ -3,6 +3,14 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.13.7
+
+- **🛠 Errores corregidos**
+- **Mensajes largos:** Capri ahora lee completos los mensajes largos del chat (antes se quedaba en las primeras frases).
+- **Números:** las cifras como 1.234 o 3,5 se leen como un solo número y ya no se parten a la mitad.
+- **Voz de Capri:** si la conexión falla un instante, reintenta en vez de cortar la respuesta o cambiar un rato a la voz del teléfono.
+- **Micrófono:** Capri entiende mejor las voces bajas o lejanas.
+
 ## 1.13.6
 
 - **🛠 Errores corregidos**

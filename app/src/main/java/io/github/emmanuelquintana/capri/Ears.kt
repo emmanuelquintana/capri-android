@@ -836,7 +836,8 @@ class Ears(private val service: CapriService) {
     private var streamFish = false // (1.12.0) the voice being fed is her cloud one (FishVoice)
     private val streamText = StringBuilder()
 
-    private fun sayPart(text: String, lang: String, opts: JSONObject, last: Boolean) {
+    private fun sayPart(raw: String, lang: String, opts: JSONObject, last: Boolean) {
+        val text = SpeechText.numbers(raw, lang)
         val id = opts.optString("id")
         val whole = JSONObject(opts.toString()).apply { remove("part") }
         if (id.isNotEmpty() && id == streamId) {
@@ -866,7 +867,8 @@ class Ears(private val service: CapriService) {
         if (streamNeural || last) sayNow(text, lang, whole, streaming = streamNeural && !last)
     }
 
-    private fun sayNow(text: String, lang: String, opts: JSONObject, streaming: Boolean = false) = run sayNow@{
+    private fun sayNow(raw: String, lang: String, opts: JSONObject, streaming: Boolean = false) = run sayNow@{
+        val text = SpeechText.numbers(raw, lang)
         val id = opts.optString("id").ifEmpty { "say-${++said}" }
         val kind = opts.optString("kind", "answer")
         val audio = service.getSystemService(AudioManager::class.java)!!
@@ -1114,7 +1116,7 @@ class Ears(private val service: CapriService) {
             voiceEvent(id, "VOICE_PREPARING") { put("source", "system") }
             // (1.12.0, community: "el sonido se corta a la mitad") the whole answer: it was cut at 600 characters. In
             // pieces of whole sentences, one after another; only the last one carries the answer's id (its end)
-            val whole = text.take(4000)
+            val whole = text.take(8000) // (1.13.7: was 4000)
             val pieces = CapriNeural.split(whole, shortFirst = false).fold(mutableListOf<String>()) { acc, p ->
                 if (acc.isNotEmpty() && acc.last().length + p.length < 480) acc[acc.lastIndex] = acc.last() + " " + p else acc += p
                 acc

@@ -137,7 +137,7 @@ object CloudEar {
             level[f] = sum / frame
         }
         val floor = level.sorted()[n / 5] // the quietest fifth is the room
-        val limit = maxOf(floor * 2.5, 110.0)
+        val limit = maxOf(floor * 2.0, 80.0) // (1.13.7: quiet voices count too; it was 2.5 and 110)
         var voiced = 0
         var run = 0
         var bestRun = 0
