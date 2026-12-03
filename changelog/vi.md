@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.13.11
 
 - **🛠 Lỗi đã sửa**
+- **Gõ trong ứng dụng khác:** Capri không còn che ô nhập văn bản khi bạn gõ; cô ấy gần như trong suốt cho đến khi đóng bàn phím.
 - **Skin cộng đồng:** skin một tay không còn để thừa mảnh vai bên cạnh cánh tay sao chép.
 
 ## 1.13.10

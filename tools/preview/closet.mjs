@@ -18,7 +18,7 @@ const context = await browser.newContext({ viewport: { width: 412, height: 915 }
 const SKIN_IDS = SKD ? fs.readdirSync(SKD).filter((f) => f.endsWith('.png')).map((f) => f.slice(0, -4)) : [];
 await context.route('https://appassets.androidplatform.net/**', (route) => {
   const rel = decodeURIComponent(new URL(route.request().url()).pathname);
-  if (SKD && rel === '/skins/index.json') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(SKIN_IDS.map((id) => ({ id, name: { es: id }, author: 'x', method: 'mano', own2: false, category: 'anime', added: '2026-11-27T00:00:00Z' }))) });
+  if (SKD && rel === '/skins/index.json') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(SKIN_IDS.map((id) => ({ id, name: { es: id }, author: 'x', method: 'mano', own2: id !== 'ichigo', category: 'anime', added: '2026-11-27T00:00:00Z' }))) });
   const sk = SKD && rel.match(/^\/skins\/([a-z0-9-]+)\.png$/);
   if (sk && fs.existsSync(path.join(SKD, sk[1] + '.png'))) return route.fulfill({ status: 200, contentType: 'image/png', body: fs.readFileSync(path.join(SKD, sk[1] + '.png')) });
   const file = path.join(ASSETS, rel);

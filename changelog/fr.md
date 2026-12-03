@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.13.11
 
 - **🛠 Bugs corrigés**
+- **Écrire dans d'autres apps :** Capri ne cache plus le champ de texte pendant que tu écris ; elle devient presque transparente jusqu'à la fermeture du clavier.
 - **Skins de la communauté :** les skins à une main ne laissent plus un morceau d'épaule en trop à côté du bras copié.
 
 ## 1.13.10

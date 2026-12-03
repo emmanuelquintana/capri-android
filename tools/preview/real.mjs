@@ -28,7 +28,7 @@ const SKD = process.env.SKINS_DIR; // folder with <id>.png community skins (tool
 const SKIN_IDS = SKD ? fs.readdirSync(SKD).filter((f) => f.endsWith('.png')).map((f) => f.slice(0, -4)) : [];
 await context.route('https://appassets.androidplatform.net/**', (route) => {
   const rel = decodeURIComponent(new URL(route.request().url()).pathname);
-  if (SKD && rel === '/skins/index.json') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(SKIN_IDS.map((id) => ({ id, name: { es: id }, author: 'x', method: 'mano', own2: false, category: 'anime', added: '2026-11-27T00:00:00Z' }))) });
+  if (SKD && rel === '/skins/index.json') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(SKIN_IDS.map((id) => ({ id, name: { es: id }, author: 'x', method: 'mano', own2: id !== 'ichigo', category: 'anime', added: '2026-11-27T00:00:00Z' }))) });
   const sk = SKD && rel.match(/^\/skins\/([a-z0-9-]+)\.png$/);
   if (sk && fs.existsSync(path.join(SKD, sk[1] + '.png'))) return route.fulfill({ status: 200, contentType: 'image/png', body: fs.readFileSync(path.join(SKD, sk[1] + '.png')) });
   const file = path.join(ASSETS, rel);
@@ -56,12 +56,25 @@ const shot = async (name, wait = 0) => {
 
 await page.waitForTimeout(14000);
 await page.evaluate(() => window.__capri.emit('config:changed', '{}'));
+if (process.env.KB) {
+  const st = () => page.evaluate(() => { const e = document.getElementById('sprite'); return [e.style.getPropertyValue('opacity'), e.style.getPropertyValue('visibility'), getComputedStyle(e).opacity]; });
+  console.log('KB before', await st());
+  await page.evaluate(() => window.__capri.emit('ime:change', JSON.stringify({ height: 600 })));
+  await page.waitForTimeout(300);
+  console.log('KB up 0.3s', await st());
+  await page.waitForTimeout(2500);
+  console.log('KB up 2.8s', await st());
+  await page.evaluate(() => window.__capri.emit('ime:change', JSON.stringify({ height: 0 })));
+  await page.waitForTimeout(1000);
+  console.log('KB down', await st()); await page.waitForTimeout(3000); console.log('KB down+3s', await st());
+}
 const names = (process.argv[3] || 'sirvienta').split(',');
 for (const n of names) {
   await page.evaluate((n) => { const w = window.dev.wardrobe; w.wear({ outfit: n }); }, n);
   await page.waitForTimeout(2500);
   const box = await page.locator('#sprite').boundingBox();
-  await page.screenshot({ path: path.join(OUT, `real-${n}.png`), clip: { x: Math.max(0, box.x - 60), y: Math.max(0, box.y), width: box.width + 120, height: box.height } });
+  await page.evaluate(() => { document.querySelectorAll('.bubble, #bubble, .capri__bubble').forEach((e) => { e.style.visibility = 'hidden'; }); });
+  await page.locator('#sprite').screenshot({ path: path.join(OUT, `real-${n}.png`), omitBackground: true });
   console.log('shot', n, JSON.stringify(box));
 }
 console.log(errors.join('\n'));

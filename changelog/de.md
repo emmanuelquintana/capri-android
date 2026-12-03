@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.13.11
 
 - **🛠 Behobene Fehler**
+- **Tippen in anderen Apps:** Capri verdeckt das Textfeld beim Tippen nicht mehr; sie wird fast durchsichtig, bis die Tastatur schließt.
 - **Community-Skins:** Einhand-Skins lassen neben dem gespiegelten Arm kein überzähliges Schulterstück mehr zurück.
 
 ## 1.13.10

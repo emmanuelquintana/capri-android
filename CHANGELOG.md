@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.13.11
 
 - **🛠 Errores corregidos**
+- **Escribir en otras apps:** Capri ya no tapa el campo de texto mientras escribes; se vuelve casi transparente hasta que se cierra el teclado.
 - **Skins de la comunidad:** las skins de una sola mano ya no dejan un trozo de hombro de más al lado del brazo copiado.
 
 ## 1.13.10
