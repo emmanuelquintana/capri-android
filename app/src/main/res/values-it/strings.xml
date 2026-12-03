@@ -763,11 +763,11 @@
     <string name="skin_bad">Deve essere un\'immagine PNG.</string>
     <string name="skin_ok">Inviata! Emma la guarderà.</string>
     <string name="ears_onlyme">Solo la mia voce</string>
-    <string name="ears_onlyme_how">Impara la tua voce le prime 3 volte che la chiami, poi ignora il suo nome detto da altre voci (la TV, le persone intorno). Funziona con le orecchie passive; scarica una volta un piccolo modello da 13 MB. Resta sul tuo telefono.</string>
-    <string name="ears_onlyme_learning">Imparo la tua voce: %1$d di %2$d. Chiamala: «Capri, ciao».</string>
+    <string name="ears_onlyme_how">Quando lo attivi impara la tua voce: di\' «Capri, ciao» 3 volte, vicino al telefono e senza TV o video in riproduzione. Non impara mai da altre voci né mentre suona altro audio. Finché non ti conosce, ignora tutti. Funziona con le orecchie passive; scarica una volta un piccolo modello da 13 MB. Resta sul tuo telefono.</string>
+    <string name="ears_onlyme_learning">Imparo la tua voce: %1$d di %2$d. Dillo vicino al telefono senza niente in riproduzione: «Capri, ciao».</string>
     <string name="ears_onlyme_ready">Conosce la tua voce.</string>
     <string name="ears_onlyme_forget">Dimentica la mia voce</string>
-    <string name="ears_onlyme_forgot">Fatto: imparerà di nuovo la tua voce le prossime 3 volte.</string>
+    <string name="ears_onlyme_forgot">Fatto: imparerà di nuovo la tua voce alle prossime 3 chiamate (senza niente in riproduzione).</string>
     <string name="skin_title">Crea la tua Capri</string>
     <string name="skin_how">Disegnale un vestito: scarica il suo design in buona qualità, disegna il tuo vestito su di lei e invia il PNG.</string>
     <string name="skin_rules">1. Scarica il suo design (un PNG in buona qualità).\n2. Disegna il tuo vestito su di lei con qualsiasi app di disegno. Solo vestiti: capelli, occhi e pelle restano come sono.\n3. Invia il PNG del tuo vestito con «Invia il mio design».\n\nEmma lo rifinisce e lo prepara per l\'app. Se viene approvato, arriva in un aggiornamento con il tuo nome.</string>
@@ -955,10 +955,10 @@
     <string name="eleven_voice">Voce ElevenLabs</string>
     <string name="eleven_voice_how">Incolla l’ID di una voce del tuo account ElevenLabs (nella libreria delle voci, «ID»).</string>
     <string name="cast_title">Proietta su un altro schermo</string>
-    <string name="cast_how">Collega una TV o un monitor (HDMI, USB-C o display wireless) e il suo viso riempie quello schermo: si muove quando parla e mostra ciò che dice. Capri deve essere accesa.</string>
+    <string name="cast_how">Il suo viso, grande: con cavo HDMI/USB-C o schermo wireless va su quello schermo; se la tua TV duplica solo il telefono (Smart View, Chromecast), riempie lo schermo del telefono e la TV lo mostra. Capri deve essere accesa.</string>
     <string name="cast_start">Proietta il suo viso</string>
     <string name="cast_stop">Interrompi la proiezione</string>
-    <string name="cast_none">Non trovo un altro schermo. Collegane uno via HDMI, USB-C o wireless e riprova.</string>
+    <string name="cast_none">Non sono riuscita ad avviarlo. Collega una TV («Collega a una TV») e riprova.</string>
     <string name="cast_need_capri">Accendi prima Capri.</string>
     <string name="notice_read">Leggi ad alta voce</string>
     <string name="notice_read_how">Capri ti dice da chi è la notifica; con «Completo» legge anche il messaggio (non usarlo con gente intorno). Al massimo una ogni 6 secondi, senza leggere quelle che nascondono il contenuto.</string>
@@ -1093,4 +1093,7 @@
     <string name="scan_r_vt_error">Non sono riuscita a chiedere a VirusTotal</string>
     <string name="scan_r_type_runs">È un programma: aprilo solo se ti fidi della fonte</string>
     <string name="scan_r_type_disguised">Il nome finge di essere un altro tipo di file</string>
+    <string name="music_search_unsupported">Ho aperto %1$s, ma da qui non sa cercare canzoni. Cerca «%2$s» lì.</string>
+    <string name="cast_mirror">Il suo viso ora riempie questo schermo. Una TV che duplica il telefono (Smart View, Chromecast…) lo mostra anche: usa «Collega a una TV».</string>
+    <string name="cast_connect">Collega a una TV</string>
 </resources>

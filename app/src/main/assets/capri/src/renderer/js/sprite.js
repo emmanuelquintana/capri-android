@@ -445,9 +445,12 @@ export class SpriteRenderer {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(u.uSeed, s.seed);
     gl.uniform1f(u.uBoil, s.boil);
-    gl.uniform1f(u.uHair, s.hair);
+    // (1.13.4, community: Ichigo's hair was a red mass full of white dots, his face tiny) the red recoloring, the white
+    // speckles and the mane's movement are made for HER drawing: a community skin is shown as it was drawn
+    const own = this.community ? 0 : 1;
+    gl.uniform1f(u.uHair, s.hair * own);
     gl.uniform1f(u.uHead, s.head);
-    gl.uniform1f(u.uMane, s.mane);
+    gl.uniform1f(u.uMane, s.mane * own);
     gl.uniform1f(u.uArmL, s.armL);
     gl.uniform1f(u.uArmR, s.armR);
     gl.uniform1f(u.uOwn, this.own ? 1 : 0);
@@ -465,8 +468,8 @@ export class SpriteRenderer {
     gl.uniform1f(u.uSplit, s.split);
     gl.uniform1f(u.uCollapse, s.collapse);
     gl.uniform1f(u.uDissolve, s.dissolve);
-    gl.uniform1f(u.uSparkle, s.sparkle);
-    gl.uniform1f(u.uGrade, s.grade);
+    gl.uniform1f(u.uSparkle, s.sparkle * own);
+    gl.uniform1f(u.uGrade, s.grade * own);
     gl.uniform4f(u.uSil, s.sil[0], s.sil[1], s.sil[2], s.silAmount);
     gl.uniform2f(u.uMisreg, s.misreg[0], s.misreg[1]);
     gl.uniform3f(u.uRim, 0.48, 0.24, 1.0);

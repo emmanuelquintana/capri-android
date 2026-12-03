@@ -83,6 +83,21 @@ class Ears(private val service: CapriService) {
     init {
         passive.second = SecondOpinion(service, { language() }, { biasing(it) })
         passive.onAlts = { alts -> passiveHeard(alts.first(), alts) }
+        // (1.13.4, community: calls and Android Auto) a call starting lets go of the mic at once, not at the next check;
+        // when it ends she comes back by herself a moment later (MicGuard.kt)
+        if (android.os.Build.VERSION.SDK_INT >= 31) runCatching {
+            service.getSystemService(AudioManager::class.java)?.addOnModeChangedListener({ it.run() }) { mode ->
+                main.post {
+                    if (MicGuard.blockingMode(mode)) {
+                        Diag.add("I", "ears: a call started, the mic is let go")
+                        passive.stop()
+                        recognizer?.let { r -> runCatching { r.cancel() } }
+                        listening = false
+                        if (wanted) status = "busy"
+                    } else if (wanted && !speaking) next(1500)
+                }
+            }
+        }
     }
 
     private fun passiveHeard(text: String) = passiveHeard(text, listOf(text))
@@ -401,7 +416,7 @@ class Ears(private val service: CapriService) {
         if (!wanted || speaking || listening) return
         // a call, a voice note, another app recording: the mic is theirs
         val audio = service.getSystemService(AudioManager::class.java)!!
-        if (audio.mode != AudioManager.MODE_NORMAL || (!passive.on && passive.othersNeedMic())) {
+        if (audio.mode != AudioManager.MODE_NORMAL || MicGuard.busy(service) || (!passive.on && passive.othersNeedMic())) {
             status = "busy"
             passive.stop()
             return next(5000)
@@ -764,6 +779,7 @@ class Ears(private val service: CapriService) {
     /** Sound for her voice: others lower theirs a moment (a call or another app taking it stops her). */
     private fun takeFocus(): Boolean {
         val audio = service.getSystemService(AudioManager::class.java) ?: return true
+        dropFocus() // (1.13.4) never leave an earlier request hanging: others would stay lowered
         val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
             .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)/* (1.12.0, Emma: "en las grabaciones no se escucha") the assistant usage is left out of screen recordings */
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())

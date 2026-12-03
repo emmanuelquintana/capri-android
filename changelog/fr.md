@@ -2,6 +2,18 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.4
+
+- **🛠 Bugs corrigés**
+- **« Oye Capri » n’invente plus d’ordres:** avec du bruit ou des vidéos en fond, elle n’écrit plus des choses comme « alarme alarme alarme » et ne fait plus rien sans que tu le demandes.
+- **« Seulement ma voix »:** tu lui apprends maintenant ta voix exprès (dis « Capri, salut » 3 fois, sans télé ni vidéos) et elle n’apprend plus la voix d’une vidéo ; tant qu’elle ne te connaît pas, elle ignore tout le monde. Si tu l’avais activé, tu lui réapprends ta voix une fois.
+- **Phrases complètes quand tu lui parles:** une courte pause au milieu d’une phrase ne coupe plus la suite.
+- **Les autres applis avec Capri allumée:** le son des autres applis et les stickers sonores de WhatsApp s’entendent de nouveau.
+- **Appels et Android Auto:** Capri libère le micro tout de suite quand un appel arrive ou que tu en passes un, et quand la voiture est connectée ; plus de son en double ni d’écho pour ton interlocuteur.
+- **Musique:** « ouvre mon appli de musique » marche, et « mets de la musique de… » utilise l’appli de musique que tu as choisie au lieu d’ouvrir YouTube. C’est un seul réglage maintenant.
+- **Skins de la communauté:** les skins aux cheveux rouges, comme Ichigo, ne se remplissent plus de points blancs et ne changent plus de couleur ; elles s’affichent comme dessinées.
+- **Projeter sur une télé:** ça marche avec n’importe quelle télé, même si elle ne fait que dupliquer l’écran du téléphone (Smart View, Chromecast) : son visage remplit l’écran, et il y a un bouton « Connecter à une télé ».
+
 ## 1.13.3
 
 - **🛠 Bugs corrigés**

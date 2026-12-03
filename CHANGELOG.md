@@ -3,6 +3,18 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.13.4
+
+- **🛠 Errores corregidos**
+- **«Oye Capri» ya no inventa órdenes:** con ruido o videos de fondo ya no escribe cosas como «alarma alarma alarma» ni hace cosas sin que se lo pidas.
+- **«Solo mi voz»:** ahora aprendes tu voz a propósito (di «Capri, hola» 3 veces, sin tele ni videos sonando) y ya no aprende de la voz de un video; hasta que te conozca ignora a todos. Quien la tenía activada vuelve a enseñarle su voz una vez.
+- **Frases completas al hablarle:** una pausa breve a mitad de frase ya no te corta lo que sigue.
+- **Otras apps con Capri encendida:** ya se oyen los audios de otras apps y los stickers con sonido de WhatsApp.
+- **Llamadas y Android Auto:** Capri suelta el micrófono al instante cuando entra o haces una llamada y cuando el coche está conectado; ya no se oye doble ni la otra persona escucha su propia voz.
+- **Música:** «abre mi app de música» ya funciona, y «pon música de…» usa la app de música que elegiste en vez de abrir YouTube. Ahora es un solo ajuste.
+- **Skins de la comunidad:** las skins con pelo rojo, como Ichigo, ya no se llenan de puntitos blancos ni cambian de color; se ven como las dibujaron.
+- **Proyectar a una tele:** ya funciona con cualquier tele aunque solo duplique la pantalla del teléfono (Smart View, Chromecast): su cara ocupa la pantalla y hay un botón «Conectar a una tele».
+
 ## 1.13.3
 
 - **🛠 Errores corregidos**

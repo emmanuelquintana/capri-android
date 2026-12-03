@@ -774,11 +774,11 @@
     <string name="skin_bad">Tem que ser uma imagem PNG.</string>
     <string name="skin_ok">Enviada! A Emma vai olhar.</string>
     <string name="ears_onlyme">Só minha voz</string>
-    <string name="ears_onlyme_how">Ela aprende sua voz nas 3 primeiras vezes que você a chama e depois ignora o nome dela em outras vozes (a TV, gente por perto). Funciona com os ouvidos passivos; baixa uma vez um modelo pequeno de 13 MB. Fica no seu celular.</string>
-    <string name="ears_onlyme_learning">Aprendendo sua voz: %1$d de %2$d. Chame: «Capri, oi».</string>
+    <string name="ears_onlyme_how">Ao ativar, ela aprende sua voz: diga “Capri, oi” 3 vezes, perto do celular e sem TV ou vídeos tocando. Ela nunca aprende de outras vozes nem enquanto outro som toca. Enquanto não te conhecer, ignora todo mundo. Funciona com os ouvidos passivos; baixa uma vez um modelo pequeno de 13 MB. Fica no seu celular.</string>
+    <string name="ears_onlyme_learning">Aprendendo sua voz: %1$d de %2$d. Diga perto do celular e sem nada tocando: “Capri, oi”.</string>
     <string name="ears_onlyme_ready">Ela já conhece sua voz.</string>
     <string name="ears_onlyme_forget">Esquecer minha voz</string>
-    <string name="ears_onlyme_forgot">Pronto: ela vai aprender sua voz de novo nas próximas 3 vezes.</string>
+    <string name="ears_onlyme_forgot">Pronto: ela vai aprender sua voz de novo nas próximas 3 chamadas (sem nada tocando).</string>
     <string name="skin_title">Crie sua própria Capri</string>
     <string name="skin_how">Crie uma roupa para ela: baixe o design dela em boa qualidade, desenhe sua roupa sobre ela e envie o PNG.</string>
     <string name="skin_rules">1. Baixe o design dela (um PNG em boa qualidade).\n2. Desenhe sua roupa sobre ela em qualquer app de desenho. Só roupa: cabelo, olhos e pele ficam como estão.\n3. Envie o PNG da sua roupa em «Enviar meu design».\n\nA Emma refina e faz para o app. Se for aprovada, chega numa atualização com seu nome.</string>
@@ -966,10 +966,10 @@
     <string name="eleven_voice">Voz do ElevenLabs</string>
     <string name="eleven_voice_how">Cole o ID de uma voz da sua conta do ElevenLabs (na biblioteca de vozes, «ID»).</string>
     <string name="cast_title">Projetar em outra tela</string>
-    <string name="cast_how">Conecte uma TV ou monitor (HDMI, USB-C ou tela sem fio) e o rosto dela ocupa toda a tela: mexe quando ela fala e mostra o que diz. A Capri precisa estar ligada.</string>
+    <string name="cast_how">O rosto dela, grande: com cabo HDMI/USB-C ou tela sem fio vai para essa tela; se sua TV só espelha o celular (Smart View, Chromecast), ocupa a tela do celular e a TV mostra. A Capri precisa estar ligada.</string>
     <string name="cast_start">Projetar o rosto dela</string>
     <string name="cast_stop">Parar de projetar</string>
-    <string name="cast_none">Não encontro outra tela. Conecte uma por HDMI, USB-C ou tela sem fio e tente de novo.</string>
+    <string name="cast_none">Não consegui iniciar. Conecte uma TV (“Conectar a uma TV”) e tente de novo.</string>
     <string name="cast_need_capri">Ligue a Capri primeiro (Iniciar Capri).</string>
     <string name="notice_read">Ler em voz alta</string>
     <string name="notice_read_how">A Capri diz de quem é o aviso; com «Completo» também lê a mensagem (não use com gente por perto). No máximo um a cada 6 segundos, sem ler avisos que escondem o conteúdo.</string>
@@ -1104,4 +1104,7 @@
     <string name="scan_r_vt_error">Não consegui consultar o VirusTotal</string>
     <string name="scan_r_type_runs">É um programa: só abra se confiar na origem</string>
     <string name="scan_r_type_disguised">O nome finge ser outro tipo de arquivo</string>
+    <string name="music_search_unsupported">Abri %1$s, mas ele não sabe buscar músicas daqui. Procure “%2$s” lá.</string>
+    <string name="cast_mirror">O rosto dela agora ocupa esta tela. Uma TV que espelha seu celular (Smart View, Chromecast…) também mostra: use “Conectar a uma TV”.</string>
+    <string name="cast_connect">Conectar a uma TV</string>
 </resources>

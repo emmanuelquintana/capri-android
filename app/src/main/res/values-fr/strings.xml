@@ -774,11 +774,11 @@
     <string name="skin_bad">Ça doit être une image PNG.</string>
     <string name="skin_ok">Envoyé ! Emma va le regarder.</string>
     <string name="ears_onlyme">Seulement ma voix</string>
-    <string name="ears_onlyme_how">Elle apprend ta voix les 3 premières fois que tu l\'appelles, puis ignore son nom dit par d\'autres voix (la télé, les gens autour). Marche avec ses oreilles passives ; télécharge une fois un petit modèle de 13 Mo. Reste sur ton téléphone.</string>
-    <string name="ears_onlyme_learning">J\'apprends ta voix : %1$d sur %2$d. Appelle-la : « Capri, salut ».</string>
+    <string name="ears_onlyme_how">En l\'activant, elle apprend ta voix : dis « Capri, salut » 3 fois, près du téléphone, sans télé ni vidéos. Elle n\'apprend jamais d\'autres voix ni pendant qu\'un son joue. Tant qu\'elle ne te connaît pas, elle ignore tout le monde. Marche avec ses oreilles passives ; télécharge une fois un petit modèle de 13 Mo. Reste sur ton téléphone.</string>
+    <string name="ears_onlyme_learning">J\'apprends ta voix : %1$d sur %2$d. Dis-le près du téléphone, sans rien qui joue : « Capri, salut ».</string>
     <string name="ears_onlyme_ready">Elle connaît ta voix.</string>
     <string name="ears_onlyme_forget">Oublier ma voix</string>
-    <string name="ears_onlyme_forgot">C\'est fait : elle réapprendra ta voix les 3 prochaines fois.</string>
+    <string name="ears_onlyme_forgot">C\'est fait : elle réapprendra ta voix aux 3 prochains appels (sans rien qui joue).</string>
     <string name="skin_title">Crée ta propre Capri</string>
     <string name="skin_how">Crée-lui une tenue : télécharge son design en bonne qualité, dessine ta tenue sur elle et envoie le PNG.</string>
     <string name="skin_rules">1. Télécharge son design (un PNG en bonne qualité).\n2. Dessine ta tenue sur elle dans n\'importe quelle app de dessin. Seulement des vêtements : ses cheveux, ses yeux et sa peau restent tels quels.\n3. Envoie le PNG de ta tenue avec « Envoyer mon design ».\n\nEmma l\'affine et l\'adapte à l\'app. Si elle est approuvée, elle arrive dans une mise à jour avec ton nom.</string>
@@ -966,10 +966,10 @@
     <string name="eleven_voice">Voix ElevenLabs</string>
     <string name="eleven_voice_how">Colle l’ID d’une voix de ton compte ElevenLabs (dans ta bibliothèque de voix, « ID »).</string>
     <string name="cast_title">Projeter sur un autre écran</string>
-    <string name="cast_how">Branche une télé ou un écran (HDMI, USB-C ou affichage sans fil) et son visage remplit cet écran : il bouge quand elle parle et affiche ce qu’elle dit. Capri doit être allumée.</string>
+    <string name="cast_how">Son visage en grand : avec un câble HDMI/USB-C ou un écran sans fil il va sur cet écran ; si ta télé ne fait que dupliquer le téléphone (Smart View, Chromecast), il remplit l\'écran du téléphone et la télé l\'affiche. Capri doit être allumée.</string>
     <string name="cast_start">Projeter son visage</string>
     <string name="cast_stop">Arrêter la projection</string>
-    <string name="cast_none">Je ne trouve pas d’autre écran. Branche-en un par HDMI, USB-C ou sans fil et réessaie.</string>
+    <string name="cast_none">Je n\'ai pas pu le lancer. Connecte une télé (« Connecter à une télé ») et réessaie.</string>
     <string name="cast_need_capri">Allume d’abord Capri (Démarrer Capri).</string>
     <string name="notice_read">Lire à voix haute</string>
     <string name="notice_read_how">Capri te dit de qui vient la notification ; avec « Complet » elle lit aussi le message (à éviter s’il y a du monde). Au plus une toutes les 6 secondes, sans lire celles qui masquent leur contenu.</string>
@@ -1104,4 +1104,7 @@
     <string name="scan_r_vt_error">Impossible d\'interroger VirusTotal</string>
     <string name="scan_r_type_runs">C\'est un programme : ouvre-le seulement si tu fais confiance à sa source</string>
     <string name="scan_r_type_disguised">Son nom se fait passer pour un autre type de fichier</string>
+    <string name="music_search_unsupported">J\'ai ouvert %1$s, mais elle ne sait pas chercher des chansons d\'ici. Cherche « %2$s » là-bas.</string>
+    <string name="cast_mirror">Son visage remplit maintenant cet écran. Une télé qui duplique ton téléphone (Smart View, Chromecast…) l\'affiche aussi : utilise « Connecter à une télé ».</string>
+    <string name="cast_connect">Connecter à une télé</string>
 </resources>

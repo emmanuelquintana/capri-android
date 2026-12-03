@@ -177,7 +177,9 @@ class HostBridge(private val service: CapriService) {
         "sounds:open" -> actions.toast(store.soundsDir.absolutePath)
         "open:url" -> actions.openUrl(obj(args).optString("url"))
         "music:explicit-spotify" -> obj(args).optString("query").let { query ->
-            if (Spotify.connected(service)) {
+            // (1.13.4) with another music app chosen, Spotify's account is not used behind its back
+            val other = store.configString("musicPkg")?.takeIf { it.isNotEmpty() && it != Actions.SPOTIFY }
+            if (other == null && Spotify.connected(service)) {
                 val id = Spotify.search(service, query).optJSONObject(0)?.optString("id")
                 if (id.isNullOrEmpty()) false else {
                     Spotify.control(service, "play", id)
@@ -203,6 +205,7 @@ class HostBridge(private val service: CapriService) {
         "pc:cpu" -> actions.cpu()
         "pc:do" -> actions.pcDo(obj(args))
         "apps:launchables" -> actions.launchables()
+        "apps:music-default" -> actions.defaultMusicPkg() ?: ""
         "apps:launch" -> actions.launch(obj(args))
         "apps:media" -> (args as? String ?: "").let {
             MusicLibrary.command(service, it) || CapriNotifications.instance?.control(it) == true || actions.media(it)

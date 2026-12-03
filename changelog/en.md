@@ -2,6 +2,18 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.4
+
+- **🛠 Bugs fixed**
+- **“Hey Capri” no longer makes up commands:** with noise or videos in the background she no longer writes things like “alarm alarm alarm” or does things you never asked for.
+- **“Only my voice”:** you now teach her your voice on purpose (say “Capri, hello” 3 times, with no TV or videos playing) and she no longer learns from a video’s voice; until she knows you she ignores everyone. If you had it on, you teach her your voice once again.
+- **Whole sentences when you talk to her:** a short pause in the middle of a sentence no longer cuts off the rest.
+- **Other apps while Capri is on:** the sound of other apps and WhatsApp’s sound stickers play again.
+- **Calls and Android Auto:** Capri lets go of the microphone at once when a call comes in or you make one, and when the car is connected; no more doubled sound or the other person hearing themselves.
+- **Music:** “open my music app” works now, and “play music by…” uses the music app you chose instead of opening YouTube. It is a single setting now.
+- **Community skins:** skins with red hair, like Ichigo, no longer fill with white dots or change color; they look the way they were drawn.
+- **Casting to a TV:** it now works with any TV, even one that only mirrors the phone screen (Smart View, Chromecast): her face fills the screen, and there is a “Connect to a TV” button.
+
 ## 1.13.3
 
 - **🛠 Bugs fixed**
