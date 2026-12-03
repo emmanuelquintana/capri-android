@@ -9,6 +9,8 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Skins de Noël :** le pull et les bottes marron du Renne (et d'autres vêtements marron) ne deviennent plus rouges et scintillants.
 - **Skins de la communauté :** si une skin change dans la boutique, ton téléphone télécharge la nouvelle au lieu de garder l'ancienne.
 - **Skins de la communauté :** les skins à une main ne laissent plus un morceau d'épaule en trop à côté du bras copié.
+- **Bras copié :** sur toutes les tenues, le bras rejoint le corps, sans trou à l’épaule (garde-robe et Capri flottante).
+- **Skins :** un bouton « Actualiser mes skins » dans la boutique ; après chaque mise à jour, l’app retélécharge tes skins et vide ce qu’elle avait gardé.
 
 ## 1.13.10
 

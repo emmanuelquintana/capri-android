@@ -44,7 +44,9 @@ class ClosetActivity : Activity() {
         super.onCreate(savedInstanceState)
         window.statusBarColor = Hud.INK
         window.navigationBarColor = Hud.INK
+        val fresh = Skins.newBuild(this, "closet", true)
         val view = WebView(this).apply {
+            if (fresh) clearCache(true) // (1.13.11) a new build: no old page or drawing kept from the last one
             setBackgroundColor(Hud.INK)
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
@@ -180,6 +182,14 @@ class ClosetActivity : Activity() {
                     web?.evaluateJavascript("window.__capriSkinDone && window.__capriSkinDone(${JSONObject.quote(id)}, ${if (error == null) "null" else JSONObject.quote(error)})", null)
                 }
             }.start()
+        }
+
+        /** (1.13.11) «Actualizar mis skins»: every skin on this phone is downloaded again; answers window.__capriSkinsRefreshed(n). */
+        @JavascriptInterface
+        fun skinsRefresh() {
+            Skins.refreshAll(this@ClosetActivity) { n ->
+                runOnUiThread { web?.evaluateJavascript("window.__capriSkinsRefreshed && window.__capriSkinsRefreshed($n)", null) }
+            }
         }
 
         @JavascriptInterface

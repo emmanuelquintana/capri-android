@@ -10,6 +10,8 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Skins de Navidad:** el suéter y las botas marrones del Reno (y otras ropas marrones) ya no se ven rojos ni con destellos.
 - **Skins de la comunidad:** si una skin se cambia en la tienda, tu teléfono baja la nueva en vez de quedarse con la vieja.
 - **Skins de la comunidad:** las skins de una sola mano ya no dejan un trozo de hombro de más al lado del brazo copiado.
+- **Brazo copiado:** en todos los trajes el brazo llega hasta el cuerpo, sin hueco en el hombro (vestuario y Capri flotante).
+- **Skins:** botón «Actualizar mis skins» en la tienda, y tras cada actualización la app vuelve a bajar tus skins y limpia lo guardado.
 
 ## 1.13.10
 

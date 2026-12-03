@@ -132,6 +132,37 @@ object Skins {
         }.start()
     }
 
+    /**
+     * (1.13.11) Her phone could keep an old drawing or an old page after an update: every installed skin is downloaded
+     * again from the store (the same checks as [add]), in the background. [done] gets how many were renewed.
+     */
+    fun refreshAll(c: Context, done: ((Int) -> Unit)? = null) {
+        Threads.make {
+            var n = 0
+            runCatching {
+                val ids = (0 until list(c).length()).mapNotNull { list(c).optJSONObject(it)?.optString("id") }.toSet()
+                if (ids.isEmpty()) return@runCatching
+                val conn = (URL("$SITE/api/skins?sort=new&lang=en").openConnection() as HttpURLConnection).apply { connectTimeout = 15_000; readTimeout = 30_000 }
+                val body = try { conn.inputStream.use { it.readBytes().toString(Charsets.UTF_8) } } finally { conn.disconnect() }
+                val all = JSONObject(body).optJSONArray("skins") ?: return@runCatching
+                for (i in 0 until all.length()) {
+                    val meta = all.optJSONObject(i) ?: continue
+                    if (meta.optString("id") in ids && add(c, meta) == null) n++
+                }
+            }
+            done?.invoke(n)
+        }.start()
+    }
+
+    /** (1.13.11) true the first time a build runs (every beta number counts): her pages' cache is cleared and her skins renewed. */
+    fun newBuild(c: Context, who: String, refresh: Boolean): Boolean {
+        val prefs = c.getSharedPreferences("app", Context.MODE_PRIVATE)
+        if (prefs.getString("skinsBuild_$who", null) == BuildConfig.VERSION_NAME) return false
+        prefs.edit().putString("skinsBuild_$who", BuildConfig.VERSION_NAME).apply()
+        if (refresh) refreshAll(c)
+        return true
+    }
+
     /** Takes a skin off this phone (if she's wearing it, she goes back to her own suit). */
     fun drop(c: Context, id: String) {
         if (!ID.matches(id)) return

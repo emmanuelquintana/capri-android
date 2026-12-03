@@ -9,6 +9,8 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Weihnachts-Skins:** Der braune Pullover und die Stiefel des Rentier-Outfits (und andere braune Kleidung) werden nicht mehr rot und glitzernd.
 - **Community-Skins:** Wird ein Skin im Shop geändert, lädt dein Handy den neuen herunter, statt den alten zu behalten.
 - **Community-Skins:** Einhand-Skins lassen neben dem gespiegelten Arm kein überzähliges Schulterstück mehr zurück.
+- **Gespiegelter Arm:** bei allen Outfits reicht der Arm jetzt bis zum Körper, ohne Lücke an der Schulter (Kleiderschrank und schwebende Capri).
+- **Skins:** Knopf «Meine Skins aktualisieren» im Shop; nach jedem Update lädt die App deine Skins neu und leert, was sie gespeichert hatte.
 
 ## 1.13.10
 

@@ -9,6 +9,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Christmas skins:** the Reindeer outfit's brown sweater and boots (and other brown clothes) no longer turn red and sparkly.
 - **Community skins:** if a skin is changed in the store, your phone downloads the new one instead of keeping the old one.
 - **Community skins:** one-hand skins no longer leave a spare piece of shoulder next to the mirrored arm.
+- **Mirrored arm:** in every outfit the arm now reaches the body, with no gap at the shoulder (wardrobe and floating Capri).
+- **Skins:** a «Refresh my skins» button in the store, and after every update the app downloads your skins again and clears what it had kept.
 
 ## 1.13.10
 

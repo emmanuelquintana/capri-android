@@ -9,6 +9,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Skin di Natale:** il maglione e gli stivali marroni della Renna (e altri vestiti marroni) non diventano più rossi e luccicanti.
 - **Skin della community:** se una skin cambia nel negozio, il telefono scarica quella nuova invece di tenere la vecchia.
 - **Skin della community:** le skin a una mano non lasciano più un pezzo di spalla in più accanto al braccio copiato.
+- **Braccio copiato:** in tutti i vestiti il braccio arriva al corpo, senza vuoto alla spalla (guardaroba e Capri fluttuante).
+- **Skin:** pulsante «Aggiorna le mie skin» nel negozio; dopo ogni aggiornamento l’app riscarica le tue skin e svuota ciò che aveva salvato.
 
 ## 1.13.10
 
