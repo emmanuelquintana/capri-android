@@ -2,6 +2,12 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.13.6
+
+- **🛠 Behobene Fehler**
+- **Schau jetzt auf meinen Bildschirm:** sie fotografiert jetzt den Bildschirm, auf dem du warst, und nicht Capris Menü; die gewählte Wartezeit zählt nach der Aufnahmeerlaubnis, und Capri wartet kurz, bis die Abfrage geschlossen ist.
+- **Ton anderer Apps:** Ton-Sticker von WhatsApp und andere kurze Töne werden nicht mehr stummgeschaltet, wenn Capri das Mikrofon öffnet.
+
 ## 1.13.5
 
 - **🛠 Behobene Fehler**

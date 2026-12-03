@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.13.6
+
+- **🛠 Errores corregidos**
+- **Mira mi pantalla ahora:** ya toma la foto de la pantalla donde estabas y no del menú de Capri; el tiempo de espera que eliges ahora cuenta después del permiso de captura, y Capri espera un momento a que se cierre el aviso antes de capturar.
+- **Sonido de otras apps:** los stickers con sonido de WhatsApp y otros audios cortos ya no se silencian cuando Capri abre el micrófono.
+
 ## 1.13.5
 
 - **🛠 Errores corregidos**

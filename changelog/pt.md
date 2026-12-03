@@ -2,6 +2,12 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.13.6
+
+- **🛠 Erros corrigidos**
+- **Olha minha tela agora:** agora tira a foto da tela em que você estava, e não do menu da Capri; a espera que você escolhe conta depois da permissão de captura, e a Capri espera um instante o aviso fechar antes de capturar.
+- **Som de outros apps:** os stickers com som do WhatsApp e outros sons curtos não ficam mais mudos quando a Capri abre o microfone.
+
 ## 1.13.5
 
 - **🛠 Erros corrigidos**

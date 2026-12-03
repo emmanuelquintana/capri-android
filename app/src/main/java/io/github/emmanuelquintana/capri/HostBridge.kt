@@ -157,7 +157,7 @@ class HostBridge(private val service: CapriService) {
         // (1.13.0) GPT Live: a real-time voice chat with your own OpenAI key (GptLive.kt); only when asked
         "live:toggle" -> GptLive.toggle(service, obj(args).optString("instructions"))
         "live:status" -> JSONObject().put("running", GptLive.running).put("status", GptLive.status).put("hasKey", GptLive.hasKey(service))
-        "look:snap" -> JSONObject().put("image", service.eyes.snap())
+        "look:snap" -> JSONObject().put("image", service.eyes.snap(obj(args).optLong("wait", 0).coerceIn(0, 10) * 1000))
         "audio:record" -> obj(args).let { a ->
             val seconds = a.optInt("seconds", 10).coerceIn(3, 15)
             // (1.13.0) "source": "system" = what's playing on the phone (a video), else the microphone

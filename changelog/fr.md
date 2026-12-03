@@ -2,6 +2,12 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.6
+
+- **🛠 Bugs corrigés**
+- **Regarde mon écran maintenant:** elle prend maintenant la photo de l’écran où tu étais, et non du menu de Capri ; l’attente que tu choisis compte après l’autorisation de capture, et Capri attend un instant que la fenêtre se ferme avant de capturer.
+- **Son des autres applis:** les stickers sonores de WhatsApp et les autres sons courts ne sont plus coupés quand Capri ouvre le micro.
+
 ## 1.13.5
 
 - **🛠 Bugs corrigés**
