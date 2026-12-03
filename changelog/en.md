@@ -2,6 +2,19 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.11
+
+- **🛠 Bugs fixed**
+- **Wardrobe and store:** the floating Capri no longer draws over them (see-through and mixed with the skins) while they are open.
+- **Christmas skins:** the Reindeer outfit's brown sweater and boots (and other brown clothes) no longer turn red and sparkly.
+- **Community skins:** if a skin is changed in the store, your phone downloads the new one instead of keeping the old one.
+- **Community skins:** one-hand skins no longer leave a spare piece of shoulder next to the mirrored arm.
+- **Mirrored arm:** in every outfit the arm now reaches the body, with no gap at the shoulder (wardrobe and floating Capri).
+- **Skins:** a «Refresh my skins» button in the store, and after every update the app downloads your skins again and clears what it had kept.
+- **Community skins:** if a skin has its eyes but a hole under them (like Pegasus), it is now filled with Capri's dark face base instead of looking see-through.
+- **Customize:** the wardrobe carousel shows outfits with the arm attached to the body and with the usual brightness (the Christmas one looked dull).
+- **Satellite:** Capri raises her hand to the satellite again, also with two-hand skins.
+
 ## 1.13.10
 
 - **🛠 Bugs fixed**

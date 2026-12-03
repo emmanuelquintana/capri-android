@@ -77,7 +77,7 @@ jobs:
           REF: ${{ github.ref_name }}
         run: |
           case "$REF" in
-            next) CHANNEL=next ;;
+            next|claude/project-thread-vjzuc9) CHANNEL=next ;;
             codex/voz-musica-ajustes) CHANNEL=codex ;;
             codex/chromebook-voz-musica) CHANNEL=chromebook ;;
             *) exit 1 ;;
@@ -102,7 +102,7 @@ jobs:
           REF: ${{ github.ref_name }}
         run: |
           case "$REF" in
-            next) TAG=beta ;;
+            next|claude/project-thread-vjzuc9) TAG=beta ;;
             codex/voz-musica-ajustes) TAG=beta-codex ;;
             codex/chromebook-voz-musica) TAG=beta-chromebook ;;
             *) echo "::error::Rama sin canal beta"; exit 1 ;;
@@ -131,7 +131,7 @@ jobs:
               notes += ["", f"Lo de la {base}:"] + [re.sub(r"^- ", "• ", clean(l)) for l in sec if l.strip()]
           with open(f"{out}/a.bin", "rb") as sealed:
               digest = hashlib.file_digest(sealed, "sha256").hexdigest()
-          m = {"sha256": digest, "version": f"{base}-beta.{run}", "code": int(code), "apk": "a.bin",
+          m = {"sha256": digest, "version": f"{base}-beta.{run}", "code": int(code), "apk": f"a{run}.bin",
                "size": os.path.getsize(f"{out}/a.bin"), "commit": sha, "notes": "\n".join(notes)[:4000]}
           json.dump(m, open(f"{out}/m.json", "w"), ensure_ascii=False)
           print(m["version"], m["size"])
@@ -145,6 +145,12 @@ jobs:
               --notes "Compilación interna de pruebas. No es una versión: las versiones de Capri están más abajo."
           fi
           # the APK first, then the manifest that points at it
-          gh release upload "$TAG" "$OUT/a.bin" --clobber
+          # (the APK has a name per build: a phone that reads the old manifest while the new APK goes up
+          # still gets the APK that manifest names, whole, and not one its digest rejects)
+          mv "$OUT/a.bin" "$OUT/a$RUN.bin"
+          gh release upload "$TAG" "$OUT/a$RUN.bin" --clobber
           gh release upload "$TAG" "$OUT/m.bin" --clobber
+          for old in $(gh release view "$TAG" --json assets --jq '.assets[].name' | grep -E '^a[0-9]*\.bin$' | grep -v "^a$RUN.bin$"); do
+            gh release delete-asset "$TAG" "$old" --yes || true
+          done
           echo "### Beta $base-beta.$RUN subida" >> "$GITHUB_STEP_SUMMARY"

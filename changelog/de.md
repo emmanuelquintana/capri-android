@@ -2,6 +2,19 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.13.11
+
+- **🛠 Behobene Fehler**
+- **Kleiderschrank und Shop:** Die schwebende Capri wird nicht mehr darüber gezeichnet (durchsichtig und mit den Skins vermischt), solange sie offen sind.
+- **Weihnachts-Skins:** Der braune Pullover und die Stiefel des Rentier-Outfits (und andere braune Kleidung) werden nicht mehr rot und glitzernd.
+- **Community-Skins:** Wird ein Skin im Shop geändert, lädt dein Handy den neuen herunter, statt den alten zu behalten.
+- **Community-Skins:** Einhand-Skins lassen neben dem gespiegelten Arm kein überzähliges Schulterstück mehr zurück.
+- **Gespiegelter Arm:** bei allen Outfits reicht der Arm jetzt bis zum Körper, ohne Lücke an der Schulter (Kleiderschrank und schwebende Capri).
+- **Skins:** Knopf «Meine Skins aktualisieren» im Shop; nach jedem Update lädt die App deine Skins neu und leert, was sie gespeichert hatte.
+- **Community-Skins:** Hat ein Skin Augen, aber darunter ein Loch (wie Pegasus), wird es jetzt mit Capris dunkler Gesichtsbasis gefüllt statt durchsichtig zu sein.
+- **Anpassen:** Das Kleiderschrank-Karussell zeigt die Outfits mit am Körper anliegendem Arm und gewohnter Helligkeit (das weihnachtliche wirkte matt).
+- **Satellit:** Capri hebt die Hand zum Satelliten wieder, auch mit Zwei-Hand-Skins.
+
 ## 1.13.10
 
 - **🛠 Behobene Fehler**

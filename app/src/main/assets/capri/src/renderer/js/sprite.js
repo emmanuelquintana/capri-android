@@ -107,7 +107,7 @@ vec3 grade(vec3 c, out float red) {
   vec3 h = rgb2hsv(c);
   float hx = h.x < 0.5 ? h.x + 1.0 : h.x;               // unwrap around red
   float lit = smoothstep(0.1, 0.3, h.z);
-  red = smoothstep(0.78, 0.85, hx) * (1.0 - smoothstep(1.06, 1.1, hx)) * lit * smoothstep(0.06, 0.2, h.y);
+  red = smoothstep(0.78, 0.85, hx) * (1.0 - smoothstep(0.99, 1.03, hx)) * lit * smoothstep(0.06, 0.2, h.y);
   float green = smoothstep(0.22, 0.27, h.x) * (1.0 - smoothstep(0.47, 0.52, h.x)) * lit * smoothstep(0.15, 0.3, h.y);
   hx = mix(hx, 0.968, red * 0.6 * uGrade);
   h.x = fract(hx);
@@ -164,7 +164,8 @@ float armL(vec2 s) {
 
 // the mirrored arm skips the first strip of the shoulder: an outfit's collar frill sits there and floated loose on her right
 // (1.13.2) a community skin (uRaise > 0) draws its sleeve to the shoulder: the mirrored one was narrower than the left
-float armR(vec2 s) { return (uOwn > 0.5 || s.x > (uRaise > 0.0 ? 101.0 : 94.0)) ? 0.0 : armL(s); }
+// (1.13.11) every outfit up to the arm's own edge (SPRITE.armRoot, the same one arms.js uses): the torso of most outfits ends 5-15 px short of where 94 put the arm, a gap by her neck
+float armR(vec2 s) { return (uOwn > 0.5 || s.x > 108.0) ? 0.0 : armL(vec2(min(s.x, 101.0), s.y)); }
 vec2 mirrorArm(vec2 s) { return vec2(MIRROR - s.x, s.y); }
 
 // An arm drawn longer than it is (anime exaggeration, so a reach reads past the mane):
@@ -346,6 +347,7 @@ export const SPRITE = {
   shoulder: { x: 98, y: 168 },
   hand: { x: 24, y: 212 },
   mirror: 234,
+  armRoot: 108, // the mirrored arm reaches this far toward the body, in the shader (armR) and in 2D (arms.js)
   armL(x, y) {
     if (x > 101 || y > 264) return false;
     const top = 159 + (98 - x) * 0.5 - 10 * Math.min(1, Math.max(0, (x - 80) / 18));
@@ -453,13 +455,16 @@ export class SpriteRenderer {
     gl.uniform1f(u.uMane, s.mane * own);
     // (1.13.5, Emma: «unas con 3 brazos») a skin that brings both arms is drawn as it was: its arms don't swing on her
     // shoulders (the band her left arm turns in cut a drawing's arm in two, one half still, one half moving = a third arm)
+    // (1.13.11) ...but a gesture on purpose (the satellite, pointing, zapping: arm up past 0.3) must still lift her arm
     const rigid = this.own === true;
-    gl.uniform1f(u.uArmL, rigid ? 0 : s.armL);
-    gl.uniform1f(u.uArmR, rigid ? 0 : s.armR);
+    const swing = (a) => (rigid && Math.abs(a) < 0.3 ? 0 : a);
+    const stretch = (a, k) => (rigid && Math.abs(a) < 0.3 ? 1 : k);
+    gl.uniform1f(u.uArmL, swing(s.armL));
+    gl.uniform1f(u.uArmR, swing(s.armR));
     gl.uniform1f(u.uOwn, this.own ? 1 : 0);
     gl.uniform1f(u.uRaise, this.raise || 0); // (1.13.1) a skin with its own two arms: nothing mirrored
-    gl.uniform1f(u.uLongL, rigid ? 1 : s.longL);
-    gl.uniform1f(u.uLongR, rigid ? 1 : s.longR);
+    gl.uniform1f(u.uLongL, stretch(s.armL, s.longL));
+    gl.uniform1f(u.uLongR, stretch(s.armR, s.longR));
     gl.uniform1f(u.uSit, s.sit);
     gl.uniform1f(u.uBend, s.bend);
     gl.uniform1f(u.uKickL, s.kickL);

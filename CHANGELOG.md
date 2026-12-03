@@ -3,6 +3,19 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.13.11
+
+- **🛠 Errores corregidos**
+- **Vestuario y tienda:** la Capri flotante ya no se dibuja encima (casi transparente y mezclada con las skins) mientras los tienes abiertos.
+- **Skins de Navidad:** el suéter y las botas marrones del Reno (y otras ropas marrones) ya no se ven rojos ni con destellos.
+- **Skins de la comunidad:** si una skin se cambia en la tienda, tu teléfono baja la nueva en vez de quedarse con la vieja.
+- **Skins de la comunidad:** las skins de una sola mano ya no dejan un trozo de hombro de más al lado del brazo copiado.
+- **Brazo copiado:** en todos los trajes el brazo llega hasta el cuerpo, sin hueco en el hombro (vestuario y Capri flotante).
+- **Skins:** botón «Actualizar mis skins» en la tienda, y tras cada actualización la app vuelve a bajar tus skins y limpia lo guardado.
+- **Skins de la comunidad:** si una skin tiene los ojos pero un hueco bajo ellos (como Pegasus), ahora se rellena con la base oscura de la cara de Capri y ya no se ve transparente.
+- **Personalizar:** el carrusel del vestuario muestra los conjuntos con el brazo pegado al cuerpo y con el brillo de siempre (el navideño se veía apagado).
+- **Satélite:** Capri vuelve a alzar la mano hacia el satélite también con skins de dos manos.
+
 ## 1.13.10
 
 - **🛠 Errores corregidos**

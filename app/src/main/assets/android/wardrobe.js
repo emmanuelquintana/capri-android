@@ -378,12 +378,15 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     : host?.picture ? await host.picture(k.slice(9)) : `${SKINS}${k.slice(9)}.png`);
   const need = async (keys) => {
     // a community skin added since (from the store, while she was on): its list again
-    if (keys.some((k) => k.startsWith('outfit-c-') && !listed.has(k))) await community.load();
+    // (1.13.11) and one changed since (its drawing replaced in the store: the phone's list says so by its digest): the list, and the new picture
+    if (keys.some((k) => k.startsWith('outfit-c-'))) await community.load();
     await Promise.all(keys.filter((k) => listed.has(k) && !have[k]).map((k) =>
       src(k).then((u) => (u ? loadImage(u) : null)).catch(() => null).then((img) => {
         if (img) {
           // (1.13.1) a skin Emma marked «2 manos»: her own two arms stay as drawn
           if (k.startsWith('outfit-c-') && community.list.find((e) => e.id === k.slice(9))?.own2 === true) img.own2 = true;
+          if (k.startsWith('outfit-c-')) img.comm = true; // (1.13.11) the stump rule in fitted() is for their drawings: her own outfits keep what they had
+          if (k.startsWith('outfit-c-')) img.sha = community.list.find((e) => e.id === k.slice(9))?.sha256 || '';
           have[k] = img;
         } else listed.delete(k);
       })));
@@ -399,7 +402,11 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
         for (const e of community.list) listed.add(`outfit-c-${e.id}`);
         for (const k of Object.keys(have)) {
           if (k.startsWith('outfit-c-') && !listed.has(k)) delete have[k];
-          else if (k.startsWith('outfit-c-')) have[k].own2 = community.list.find((e) => e.id === k.slice(9))?.own2 === true; // (re-marked since)
+          else if (k.startsWith('outfit-c-')) {
+            const e = community.list.find((x) => x.id === k.slice(9));
+            if (e?.sha256 && have[k].sha !== e.sha256) { delete have[k]; continue; } // (1.13.11) its drawing was replaced: the new one is loaded
+            have[k].own2 = e?.own2 === true; // (re-marked since)
+          }
         }
       }),
   };
@@ -430,6 +437,30 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
 
   // her picture with all of it, sent to her shader
   let composing = Promise.resolve();
+  // (1.13.11, Emma: «Pegasus sin cara… los ojos sí, pero la base de la cara se ve transparente») a community skin whose
+  // face has its eyes but a hole under them (the helmet's chin) gets Capri's own dark face base there, so the stage
+  // and the sky don't show through. Only when the eyes are drawn (opaque above) and the hole is really empty.
+  function faceBase(g, w, h) {
+    const kx = w / 240, ky = h / 420;
+    const cx = 127 * kx, cy = 145 * ky, rx = 10 * kx, ry = 5.5 * ky;
+    const x0 = Math.floor(cx - rx), y0 = Math.floor(cy - ry), bw = Math.ceil(rx * 2) + 1, bh = Math.ceil(ry * 2) + 1;
+    const eyes = g.getImageData(Math.round(128 * kx), Math.round(136 * ky), 1, 1).data;
+    if (eyes[3] < 200) return; // no face drawn above: not a face with a hole
+    const d = g.getImageData(x0, y0, bw, bh);
+    let empty = 0, total = 0;
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+      if (((x + x0 - cx) / rx) ** 2 + ((y + y0 - cy) / ry) ** 2 > 1) continue;
+      total++;
+      if (d.data[(y * bw + x) * 4 + 3] < 128) empty++;
+    }
+    if (!total || empty < total * 0.3) return;
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+      if (((x + x0 - cx) / rx) ** 2 + ((y + y0 - cy) / ry) ** 2 > 1) continue;
+      const i = (y * bw + x) * 4;
+      if (d.data[i + 3] < 128) { d.data[i] = 20; d.data[i + 1] = 18; d.data[i + 2] = 28; d.data[i + 3] = 255; }
+    }
+    g.putImageData(d, x0, y0);
+  }
   function apply() {
     composing = composing.then(async () => {
       await probing;
@@ -442,6 +473,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       c.height = h;
       const g = c.getContext('2d', { willReadFrequently: true });
       g.drawImage(base, 0, 0, w, h);
+      if (l.outfit.startsWith('c-')) faceBase(g, w, h);
       const own = !!base.own2;
       if (base !== original && !own) g.clearRect(220, 0, w - 220, h); // (nothing of an outfit past her cut-out)
       // behind her face first (veil), then the rest
@@ -578,7 +610,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       for (let y = Math.round(140 * ky); y < Math.round(250 * ky); y++) {
         for (let x = Math.round(132 * kx); x < w; x++) {
           const i = (y * w + x) * 4;
-          if (d[i + 3] < 8 || inZone[i + 3] < 100 || near(x, y)) continue;
+          if (d[i + 3] < 8 || inZone[i + 3] < 100 || ((!img.comm || x < 140 * kx) && near(x, y))) continue; // (1.13.11) past her shoulder nothing stays for being near HER mane: a skin's stump of a second shoulder doubled the mirrored arm
           d[i + 3] = 0;
         }
       }

@@ -2,6 +2,19 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.13.11
+
+- **🛠 Erros corrigidos**
+- **Guarda-roupa e loja:** a Capri flutuante já não é desenhada por cima (quase transparente e misturada com as skins) enquanto estão abertos.
+- **Skins de Natal:** o suéter e as botas marrons da Rena (e outras roupas marrons) já não ficam vermelhos e brilhantes.
+- **Skins da comunidade:** se uma skin muda na loja, o seu telefone baixa a nova em vez de manter a antiga.
+- **Skins da comunidade:** as skins de uma mão já não deixam um pedaço de ombro a mais ao lado do braço copiado.
+- **Braço copiado:** em todas as roupas o braço chega ao corpo, sem vão no ombro (guarda-roupa e Capri flutuante).
+- **Skins:** botão «Atualizar minhas skins» na loja, e após cada atualização o app baixa suas skins de novo e limpa o que tinha guardado.
+- **Skins da comunidade:** se uma skin tem os olhos mas um buraco embaixo deles (como a Pegasus), agora ele é preenchido com a base escura do rosto da Capri em vez de ficar transparente.
+- **Personalizar:** o carrossel do guarda-roupa mostra as roupas com o braço colado ao corpo e com o brilho de sempre (a de Natal parecia apagada).
+- **Satélite:** a Capri volta a levantar a mão para o satélite, também com skins de duas mãos.
+
 ## 1.13.10
 
 - **🛠 Erros corrigidos**

@@ -2,6 +2,19 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.11
+
+- **🛠 Lỗi đã sửa**
+- **Tủ đồ và cửa hàng:** Capri nổi không còn vẽ đè lên (gần như trong suốt và lẫn với skin) khi chúng đang mở.
+- **Skin Giáng sinh:** áo len và ủng màu nâu của bộ Tuần lộc (và đồ nâu khác) không còn bị đổi thành đỏ lấp lánh.
+- **Skin cộng đồng:** nếu skin được đổi trong cửa hàng, điện thoại sẽ tải bản mới thay vì giữ bản cũ.
+- **Skin cộng đồng:** skin một tay không còn để thừa mảnh vai bên cạnh cánh tay sao chép.
+- **Cánh tay sao chép:** ở mọi trang phục, cánh tay nay chạm tới thân người, không còn khe hở ở vai (tủ đồ và Capri nổi).
+- **Skin:** nút «Làm mới skin của tôi» trong cửa hàng; sau mỗi lần cập nhật, ứng dụng tải lại skin của bạn và xóa dữ liệu đã lưu.
+- **Skin cộng đồng:** nếu skin có mắt nhưng có lỗ bên dưới (như Pegasus), giờ nó được lấp bằng nền tối khuôn mặt của Capri thay vì trong suốt.
+- **Tùy chỉnh:** vòng quay tủ đồ hiển thị trang phục với cánh tay liền thân và độ sáng như thường lệ (bộ Giáng sinh trước đó trông tối).
+- **Vệ tinh:** Capri lại giơ tay lên vệ tinh, kể cả với skin hai tay.
+
 ## 1.13.10
 
 - **🛠 Lỗi đã sửa**
