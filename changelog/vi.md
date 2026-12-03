@@ -7,6 +7,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **🛠 Đã sửa lỗi**
 - **Nhìn màn hình ngay:** giờ chụp đúng màn hình bạn đang ở, không phải menu của Capri; thời gian chờ bạn chọn tính sau khi cấp quyền chụp, và Capri đợi hộp thoại đóng lại rồi mới chụp.
 - **Âm thanh của ứng dụng khác:** sticker có tiếng của WhatsApp và các âm thanh ngắn khác không còn bị tắt tiếng khi Capri mở micrô.
+- **“Chỉ giọng của tôi”:** khi Capri chưa biết giọng bạn, cô ấy trả lời mọi người bình thường (không còn im lặng) và hướng dẫn bạn một lần cách dạy giọng.
 
 ## 1.13.5
 

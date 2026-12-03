@@ -7,6 +7,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **🛠 Errori corretti**
 - **Guarda ora lo schermo:** ora scatta lo schermo in cui eri, non il menu di Capri; l’attesa scelta conta dopo il permesso di cattura, e Capri aspetta un momento che l’avviso si chiuda prima di catturare.
 - **Suono delle altre app:** gli sticker sonori di WhatsApp e altri suoni brevi non vengono più silenziati quando Capri apre il microfono.
+- **«Solo la mia voce»:** finché Capri non conosce la tua voce risponde normalmente a tutti (non resta più muta) e ti spiega una volta come insegnargliela.
 
 ## 1.13.5
 
