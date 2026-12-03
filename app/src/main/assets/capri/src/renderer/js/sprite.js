@@ -164,8 +164,8 @@ float armL(vec2 s) {
 
 // the mirrored arm skips the first strip of the shoulder: an outfit's collar frill sits there and floated loose on her right
 // (1.13.2) a community skin (uRaise > 0) draws its sleeve to the shoulder: the mirrored one was narrower than the left
-// (1.13.11) every outfit up to the arm's own edge (SPRITE.armRoot, the same one arms.js uses): 94 left a gap by her neck
-float armR(vec2 s) { return (uOwn > 0.5 || s.x > 101.0) ? 0.0 : armL(s); }
+// (1.13.11) every outfit up to the arm's own edge (SPRITE.armRoot, the same one arms.js uses): the torso of most outfits ends 5-15 px short of where 94 put the arm, a gap by her neck
+float armR(vec2 s) { return (uOwn > 0.5 || s.x > 108.0) ? 0.0 : armL(vec2(min(s.x, 101.0), s.y)); }
 vec2 mirrorArm(vec2 s) { return vec2(MIRROR - s.x, s.y); }
 
 // An arm drawn longer than it is (anime exaggeration, so a reach reads past the mane):
@@ -347,7 +347,7 @@ export const SPRITE = {
   shoulder: { x: 98, y: 168 },
   hand: { x: 24, y: 212 },
   mirror: 234,
-  armRoot: 101, // the mirrored arm reaches this far toward the body, in the shader (armR) and in 2D (arms.js)
+  armRoot: 108, // the mirrored arm reaches this far toward the body, in the shader (armR) and in 2D (arms.js)
   armL(x, y) {
     if (x > 101 || y > 264) return false;
     const top = 159 + (98 - x) * 0.5 - 10 * Math.min(1, Math.max(0, (x - 80) / 18));
