@@ -378,12 +378,14 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     : host?.picture ? await host.picture(k.slice(9)) : `${SKINS}${k.slice(9)}.png`);
   const need = async (keys) => {
     // a community skin added since (from the store, while she was on): its list again
-    if (keys.some((k) => k.startsWith('outfit-c-') && !listed.has(k))) await community.load();
+    // (1.13.11) and one changed since (its drawing replaced in the store: the phone's list says so by its digest): the list, and the new picture
+    if (keys.some((k) => k.startsWith('outfit-c-'))) await community.load();
     await Promise.all(keys.filter((k) => listed.has(k) && !have[k]).map((k) =>
       src(k).then((u) => (u ? loadImage(u) : null)).catch(() => null).then((img) => {
         if (img) {
           // (1.13.1) a skin Emma marked «2 manos»: her own two arms stay as drawn
           if (k.startsWith('outfit-c-') && community.list.find((e) => e.id === k.slice(9))?.own2 === true) img.own2 = true;
+          if (k.startsWith('outfit-c-')) img.sha = community.list.find((e) => e.id === k.slice(9))?.sha256 || '';
           have[k] = img;
         } else listed.delete(k);
       })));
@@ -399,7 +401,11 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
         for (const e of community.list) listed.add(`outfit-c-${e.id}`);
         for (const k of Object.keys(have)) {
           if (k.startsWith('outfit-c-') && !listed.has(k)) delete have[k];
-          else if (k.startsWith('outfit-c-')) have[k].own2 = community.list.find((e) => e.id === k.slice(9))?.own2 === true; // (re-marked since)
+          else if (k.startsWith('outfit-c-')) {
+            const e = community.list.find((x) => x.id === k.slice(9));
+            if (e?.sha256 && have[k].sha !== e.sha256) { delete have[k]; continue; } // (1.13.11) its drawing was replaced: the new one is loaded
+            have[k].own2 = e?.own2 === true; // (re-marked since)
+          }
         }
       }),
   };

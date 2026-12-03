@@ -144,7 +144,8 @@ export function store({ bridge, closet, lang }) {
   function resync() {
     for (const e of mine()) {
       const s = skins?.find((x) => x.id === e.id);
-      if (s && (s.own2 === true) !== (e.own2 === true)) { try { bridge.skinAdd(JSON.stringify(s)); } catch {} }
+      if (s && ((s.own2 === true) !== (e.own2 === true) || (s.sha256 && s.sha256 !== e.sha256))) { // (1.13.11) or its drawing was replaced since (the digest is kept now)
+         try { bridge.skinAdd(JSON.stringify(s)); } catch {} }
     }
   }
   // (1.13.1) pull down at the top of the list: it loads again

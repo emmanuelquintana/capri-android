@@ -98,7 +98,7 @@ object Skins {
             tmp.writeBytes(bytes)
             if (!tmp.renameTo(File(dir(c), "$id.png"))) return "disk"
             val keep = JSONObject()
-            for (k in listOf("id", "name", "author", "authorUrl", "method", "added", "desc", "own2")) {
+            for (k in listOf("id", "name", "author", "authorUrl", "method", "added", "desc", "own2", "sha256")) {
                 if (meta.has(k) && !meta.isNull(k)) keep.put(k, meta.get(k))
             }
             val arr = list(c)

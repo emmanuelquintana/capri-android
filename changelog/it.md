@@ -5,7 +5,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.13.11
 
 - **🛠 Errori corretti**
-- **Scrivere in altre app:** Capri non copre più il campo di testo mentre scrivi; diventa quasi trasparente finché la tastiera non si chiude.
+- **Skin di Natale:** il maglione e gli stivali marroni della Renna (e altri vestiti marroni) non diventano più rossi e luccicanti.
+- **Skin della community:** se una skin cambia nel negozio, il telefono scarica quella nuova invece di tenere la vecchia.
 - **Skin della community:** le skin a una mano non lasciano più un pezzo di spalla in più accanto al braccio copiato.
 
 ## 1.13.10

@@ -5,7 +5,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.13.11
 
 - **🛠 Erros corrigidos**
-- **Digitar em outros apps:** a Capri já não tapa o campo de texto enquanto você digita; ela fica quase transparente até o teclado fechar.
+- **Skins de Natal:** o suéter e as botas marrons da Rena (e outras roupas marrons) já não ficam vermelhos e brilhantes.
+- **Skins da comunidade:** se uma skin muda na loja, o seu telefone baixa a nova em vez de manter a antiga.
 - **Skins da comunidade:** as skins de uma mão já não deixam um pedaço de ombro a mais ao lado do braço copiado.
 
 ## 1.13.10

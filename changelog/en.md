@@ -5,7 +5,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.13.11
 
 - **🛠 Bugs fixed**
-- **Typing in other apps:** Capri no longer covers the text field while you type; she turns almost transparent until the keyboard closes.
+- **Christmas skins:** the Reindeer outfit's brown sweater and boots (and other brown clothes) no longer turn red and sparkly.
+- **Community skins:** if a skin is changed in the store, your phone downloads the new one instead of keeping the old one.
 - **Community skins:** one-hand skins no longer leave a spare piece of shoulder next to the mirrored arm.
 
 ## 1.13.10

@@ -5,7 +5,8 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.13.11
 
 - **🛠 Behobene Fehler**
-- **Tippen in anderen Apps:** Capri verdeckt das Textfeld beim Tippen nicht mehr; sie wird fast durchsichtig, bis die Tastatur schließt.
+- **Weihnachts-Skins:** Der braune Pullover und die Stiefel des Rentier-Outfits (und andere braune Kleidung) werden nicht mehr rot und glitzernd.
+- **Community-Skins:** Wird ein Skin im Shop geändert, lädt dein Handy den neuen herunter, statt den alten zu behalten.
 - **Community-Skins:** Einhand-Skins lassen neben dem gespiegelten Arm kein überzähliges Schulterstück mehr zurück.
 
 ## 1.13.10
