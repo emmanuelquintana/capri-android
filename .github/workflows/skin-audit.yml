@@ -17,10 +17,10 @@ jobs:
         run: |
           git config user.name "emmanuelquintana"
           git config user.email "106701046+emmanuelquintana@users.noreply.github.com"
-          git fetch origin skin-audit || true
+          git fetch origin claude/skin-audit-sheet || true
           git checkout --orphan skin-audit-tmp
           git rm -rf . >/dev/null 2>&1 || true
           cp out/* . 2>/dev/null || true
           git add sheet.png report.md
           git commit -m "Revisión de skins" || true
-          git push -f origin skin-audit-tmp:skin-audit
+          git push -f origin skin-audit-tmp:claude/skin-audit-sheet
