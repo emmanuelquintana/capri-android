@@ -11,6 +11,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Community skins:** one-hand skins no longer leave a spare piece of shoulder next to the mirrored arm.
 - **Mirrored arm:** in every outfit the arm now reaches the body, with no gap at the shoulder (wardrobe and floating Capri).
 - **Skins:** a «Refresh my skins» button in the store, and after every update the app downloads your skins again and clears what it had kept.
+- **Community skins:** if a skin has its eyes but a hole under them (like Pegasus), it is now filled with Capri's dark face base instead of looking see-through.
 
 ## 1.13.10
 

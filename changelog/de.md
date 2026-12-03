@@ -11,6 +11,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Community-Skins:** Einhand-Skins lassen neben dem gespiegelten Arm kein überzähliges Schulterstück mehr zurück.
 - **Gespiegelter Arm:** bei allen Outfits reicht der Arm jetzt bis zum Körper, ohne Lücke an der Schulter (Kleiderschrank und schwebende Capri).
 - **Skins:** Knopf «Meine Skins aktualisieren» im Shop; nach jedem Update lädt die App deine Skins neu und leert, was sie gespeichert hatte.
+- **Community-Skins:** Hat ein Skin Augen, aber darunter ein Loch (wie Pegasus), wird es jetzt mit Capris dunkler Gesichtsbasis gefüllt statt durchsichtig zu sein.
 
 ## 1.13.10
 

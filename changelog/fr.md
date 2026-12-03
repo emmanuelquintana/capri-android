@@ -11,6 +11,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Skins de la communauté :** les skins à une main ne laissent plus un morceau d'épaule en trop à côté du bras copié.
 - **Bras copié :** sur toutes les tenues, le bras rejoint le corps, sans trou à l’épaule (garde-robe et Capri flottante).
 - **Skins :** un bouton « Actualiser mes skins » dans la boutique ; après chaque mise à jour, l’app retélécharge tes skins et vide ce qu’elle avait gardé.
+- **Skins de la communauté :** si une skin a ses yeux mais un trou en dessous (comme Pegasus), il est comblé avec la base sombre du visage de Capri au lieu d’être transparent.
 
 ## 1.13.10
 

@@ -437,6 +437,30 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
 
   // her picture with all of it, sent to her shader
   let composing = Promise.resolve();
+  // (1.13.11, Emma: «Pegasus sin cara… los ojos sí, pero la base de la cara se ve transparente») a community skin whose
+  // face has its eyes but a hole under them (the helmet's chin) gets Capri's own dark face base there, so the stage
+  // and the sky don't show through. Only when the eyes are drawn (opaque above) and the hole is really empty.
+  function faceBase(g, w, h) {
+    const kx = w / 240, ky = h / 420;
+    const cx = 127 * kx, cy = 145 * ky, rx = 10 * kx, ry = 5.5 * ky;
+    const x0 = Math.floor(cx - rx), y0 = Math.floor(cy - ry), bw = Math.ceil(rx * 2) + 1, bh = Math.ceil(ry * 2) + 1;
+    const eyes = g.getImageData(Math.round(128 * kx), Math.round(136 * ky), 1, 1).data;
+    if (eyes[3] < 200) return; // no face drawn above: not a face with a hole
+    const d = g.getImageData(x0, y0, bw, bh);
+    let empty = 0, total = 0;
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+      if (((x + x0 - cx) / rx) ** 2 + ((y + y0 - cy) / ry) ** 2 > 1) continue;
+      total++;
+      if (d.data[(y * bw + x) * 4 + 3] < 128) empty++;
+    }
+    if (!total || empty < total * 0.3) return;
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+      if (((x + x0 - cx) / rx) ** 2 + ((y + y0 - cy) / ry) ** 2 > 1) continue;
+      const i = (y * bw + x) * 4;
+      if (d.data[i + 3] < 128) { d.data[i] = 20; d.data[i + 1] = 18; d.data[i + 2] = 28; d.data[i + 3] = 255; }
+    }
+    g.putImageData(d, x0, y0);
+  }
   function apply() {
     composing = composing.then(async () => {
       await probing;
@@ -449,6 +473,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       c.height = h;
       const g = c.getContext('2d', { willReadFrequently: true });
       g.drawImage(base, 0, 0, w, h);
+      if (l.outfit.startsWith('c-')) faceBase(g, w, h);
       const own = !!base.own2;
       if (base !== original && !own) g.clearRect(220, 0, w - 220, h); // (nothing of an outfit past her cut-out)
       // behind her face first (veil), then the rest

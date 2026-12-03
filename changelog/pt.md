@@ -11,6 +11,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Skins da comunidade:** as skins de uma mão já não deixam um pedaço de ombro a mais ao lado do braço copiado.
 - **Braço copiado:** em todas as roupas o braço chega ao corpo, sem vão no ombro (guarda-roupa e Capri flutuante).
 - **Skins:** botão «Atualizar minhas skins» na loja, e após cada atualização o app baixa suas skins de novo e limpa o que tinha guardado.
+- **Skins da comunidade:** se uma skin tem os olhos mas um buraco embaixo deles (como a Pegasus), agora ele é preenchido com a base escura do rosto da Capri em vez de ficar transparente.
 
 ## 1.13.10
 

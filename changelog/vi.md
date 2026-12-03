@@ -11,6 +11,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Skin cộng đồng:** skin một tay không còn để thừa mảnh vai bên cạnh cánh tay sao chép.
 - **Cánh tay sao chép:** ở mọi trang phục, cánh tay nay chạm tới thân người, không còn khe hở ở vai (tủ đồ và Capri nổi).
 - **Skin:** nút «Làm mới skin của tôi» trong cửa hàng; sau mỗi lần cập nhật, ứng dụng tải lại skin của bạn và xóa dữ liệu đã lưu.
+- **Skin cộng đồng:** nếu skin có mắt nhưng có lỗ bên dưới (như Pegasus), giờ nó được lấp bằng nền tối khuôn mặt của Capri thay vì trong suốt.
 
 ## 1.13.10
 
