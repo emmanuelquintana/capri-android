@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.13.9
+
+- **🛠 Errori corretti**
+- **Solo la mia voce:** dopo «Dimentica la mia voce», Capri impara di nuovo la tua voce con qualsiasi frase lunga, mostra a che punto è (1 di 3…) e quando ha finito.
+
 ## 1.13.8
 
 - **✨ Novità**

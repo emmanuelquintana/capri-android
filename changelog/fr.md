@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.9
+
+- **🛠 Bugs corrigés**
+- **Ma voix seulement :** après « Oublier ma voix », Capri réapprend ta voix avec n'importe quelle longue phrase, t'indique l'avancement (1 sur 3…) et quand c'est terminé.
+
 ## 1.13.8
 
 - **✨ Nouveautés**

@@ -776,7 +776,7 @@
     <string name="skin_ok">Sent! Emma will look at it.</string>
     <string name="ears_onlyme">Only my voice</string>
     <string name="ears_onlyme_how">When you turn it on she learns your voice: say “Capri, hello” 3 times, close to the phone, with no TV or videos playing. She never learns from other voices or while sound plays. Until she knows you she ignores everyone. Works with her passive ears; downloads a small 13 MB model once. Stays on your phone.</string>
-    <string name="ears_onlyme_learning">Learning your voice: %1$d of %2$d. Say it near the phone with nothing playing: “Capri, hello”.</string>
+    <string name="ears_onlyme_learning">Learned: %1$d of %2$d. Say another long sentence, like “Capri, I want you to learn my voice”.</string>
     <string name="ears_onlyme_ready">She knows your voice.</string>
     <string name="ears_onlyme_forget">Forget my voice</string>
     <string name="ears_onlyme_forgot">Done: she\'ll learn your voice again from the next 3 calls (nothing playing).</string>
@@ -1118,4 +1118,7 @@
     <string name="cast_connect">Connect to a TV</string>
     <string name="circle_failed">I couldn\'t freeze the screen. Allow Capri to see your screen (accept the system prompt) and try again.</string>
     <string name="ears_onlyme_teach">“Only my voice” is on but she doesn\'t know your voice yet. Say “Capri, hello” 3 times near the phone with nothing playing; until then she answers everyone.</string>
+    <string name="ears_onlyme_quiet">Something else is playing: wait for silence and say it again.</string>
+    <string name="ears_onlyme_longer">Too short: say a longer sentence (2 seconds), like “Capri, I want you to learn my voice”.</string>
+    <string name="ears_onlyme_nomodel">Downloading the voice model (13 MB)… say it again in a minute.</string>
 </resources>

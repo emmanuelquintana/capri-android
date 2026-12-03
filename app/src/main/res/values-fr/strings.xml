@@ -775,7 +775,7 @@
     <string name="skin_ok">Envoyé ! Emma va le regarder.</string>
     <string name="ears_onlyme">Seulement ma voix</string>
     <string name="ears_onlyme_how">En l\'activant, elle apprend ta voix : dis « Capri, salut » 3 fois, près du téléphone, sans télé ni vidéos. Elle n\'apprend jamais d\'autres voix ni pendant qu\'un son joue. Tant qu\'elle ne te connaît pas, elle ignore tout le monde. Marche avec ses oreilles passives ; télécharge une fois un petit modèle de 13 Mo. Reste sur ton téléphone.</string>
-    <string name="ears_onlyme_learning">J\'apprends ta voix : %1$d sur %2$d. Dis-le près du téléphone, sans rien qui joue : « Capri, salut ».</string>
+    <string name="ears_onlyme_learning">Appris : %1$d sur %2$d. Dis une autre phrase longue, comme « Capri, je veux que tu apprennes ma voix ».</string>
     <string name="ears_onlyme_ready">Elle connaît ta voix.</string>
     <string name="ears_onlyme_forget">Oublier ma voix</string>
     <string name="ears_onlyme_forgot">C\'est fait : elle réapprendra ta voix aux 3 prochains appels (sans rien qui joue).</string>
@@ -1117,4 +1117,7 @@
     <string name="cast_connect">Connecter à une télé</string>
     <string name="circle_failed">Je n\'ai pas pu figer l\'écran. Autorise Capri à voir ton écran (accepte la demande du système) et réessaie.</string>
     <string name="ears_onlyme_teach">« Seulement ma voix » est activé mais elle ne connaît pas encore ta voix. Dis « Capri, salut » 3 fois près du téléphone sans rien qui joue ; d\'ici là, elle répond à tout le monde.</string>
+    <string name="ears_onlyme_quiet">Quelque chose d\'autre joue : attends le silence et redis-le.</string>
+    <string name="ears_onlyme_longer">Trop court : dis une phrase plus longue (2 secondes), comme « Capri, je veux que tu apprennes ma voix ».</string>
+    <string name="ears_onlyme_nomodel">Téléchargement du modèle de voix (13 Mo)… redis-le dans une minute.</string>
 </resources>

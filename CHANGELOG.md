@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.13.9
+
+- **🛠 Errores corregidos**
+- **Solo mi voz:** después de «Olvidar mi voz», Capri vuelve a aprender tu voz con cualquier frase larga, te avisa cuánto lleva (1 de 3…) y cuándo ya terminó.
+
 ## 1.13.8
 
 - **✨ Novedades**

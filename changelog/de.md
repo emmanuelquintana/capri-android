@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.13.9
+
+- **🛠 Behobene Fehler**
+- **Nur meine Stimme:** Nach „Meine Stimme vergessen“ lernt Capri deine Stimme mit jedem langen Satz neu, zeigt den Fortschritt (1 von 3…) und meldet, wann sie fertig ist.
+
 ## 1.13.8
 
 - **✨ Neu**
