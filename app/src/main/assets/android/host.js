@@ -1645,9 +1645,10 @@ window.host = {
       if (await cantSee()) return { ok: true, id: 'blind' }; // she says why when she'd comment (lookSay)
       // (1.12.0) the wait you set (the app's Settings › Modes): your keyboard and her bubble out of the way first
       const wait = Math.min(10, Math.max(0, Number(cfg.snapDelay) || 0));
-      if (wait) { window.dev?.panel?.close?.(); await new Promise((r) => setTimeout(r, wait * 1000)); }
+      // (1.13.6) the wait now happens in the phone AFTER the capture permission dialog, right before the picture
+      if (wait) window.dev?.panel?.close?.();
       const self = touch.selfRects(); // where she is right as it's taken
-      const res = await call('look:snap');
+      const res = await call('look:snap', { wait });
       const id = crypto.randomUUID();
       snaps.set(id, { image: res.image, self });
       setTimeout(() => snaps.delete(id), 120000);

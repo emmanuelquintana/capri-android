@@ -1108,4 +1108,5 @@
     <string name="cast_mirror">O rosto dela agora ocupa esta tela. Uma TV que espelha seu celular (Smart View, Chromecast…) também mostra: use “Conectar a uma TV”.</string>
     <string name="cast_connect">Conectar a uma TV</string>
     <string name="circle_failed">Não consegui congelar a tela. Permita que a Capri veja sua tela (aceite o aviso do sistema) e tente de novo.</string>
+    <string name="ears_onlyme_teach">«Só a minha voz» está ativo, mas ela ainda não conhece sua voz. Diga «Capri, oi» 3 vezes perto do celular, sem nada tocando; até lá, ela responde a todos.</string>
 </resources>

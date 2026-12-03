@@ -1240,7 +1240,8 @@ class Ears(private val service: CapriService) {
         private const val MOVED = 2.2 // m/s² off gravity: the phone moved in your hand, not just held
         private const val SHAKEN_MS = 4000L
         private const val SESSION_MS = 60_000L // a long session's length (then a new one)
-        private const val MEDIA_EVERY = 700L
+        // (1.13.6, community: WhatsApp sound stickers stay silent) another app's sound is noticed in 0.6 s (was 1.4 s) and her beep mute lifts then
+        private const val MEDIA_EVERY = 300L
         private val HUSH = intArrayOf(AudioManager.STREAM_MUSIC) // (not the system sounds: on phones they are the ringtone)
         private const val HUSH_PREF = "voiceHushed"
         private const val SEG_PREF = "voiceLong"

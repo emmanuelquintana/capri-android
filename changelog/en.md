@@ -2,6 +2,13 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.6
+
+- **🛠 Bugs fixed**
+- **Look at my screen now:** it now takes the picture of the screen you were on, not of Capri’s menu; the wait you choose now counts after the capture permission, and Capri waits a moment for the prompt to close before capturing.
+- **Sound from other apps:** WhatsApp sound stickers and other short sounds are no longer muted when Capri opens the microphone.
+- **“Only my voice”:** while Capri doesn’t know your voice yet she answers everyone normally (she no longer goes silent) and tells you once how to teach her.
+
 ## 1.13.5
 
 - **🛠 Bugs fixed**
