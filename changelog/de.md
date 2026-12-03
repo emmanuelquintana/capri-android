@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.13.5
+
+- **🛠 Behobene Fehler**
+- **Community-Skins:** Skins mit beiden Armen zeigen keinen dritten Arm mehr; sie sehen aus, wie sie gezeichnet wurden.
+
 ## 1.13.4
 
 - **🛠 Behobene Fehler**

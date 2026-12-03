@@ -451,12 +451,15 @@ export class SpriteRenderer {
     gl.uniform1f(u.uHair, s.hair * own);
     gl.uniform1f(u.uHead, s.head);
     gl.uniform1f(u.uMane, s.mane * own);
-    gl.uniform1f(u.uArmL, s.armL);
-    gl.uniform1f(u.uArmR, s.armR);
+    // (1.13.5, Emma: «unas con 3 brazos») a skin that brings both arms is drawn as it was: its arms don't swing on her
+    // shoulders (the band her left arm turns in cut a drawing's arm in two, one half still, one half moving = a third arm)
+    const rigid = this.own === true;
+    gl.uniform1f(u.uArmL, rigid ? 0 : s.armL);
+    gl.uniform1f(u.uArmR, rigid ? 0 : s.armR);
     gl.uniform1f(u.uOwn, this.own ? 1 : 0);
     gl.uniform1f(u.uRaise, this.raise || 0); // (1.13.1) a skin with its own two arms: nothing mirrored
-    gl.uniform1f(u.uLongL, s.longL);
-    gl.uniform1f(u.uLongR, s.longR);
+    gl.uniform1f(u.uLongL, rigid ? 1 : s.longL);
+    gl.uniform1f(u.uLongR, rigid ? 1 : s.longR);
     gl.uniform1f(u.uSit, s.sit);
     gl.uniform1f(u.uBend, s.bend);
     gl.uniform1f(u.uKickL, s.kickL);

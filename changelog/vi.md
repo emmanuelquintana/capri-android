@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.5
+
+- **🛠 Đã sửa lỗi**
+- **Skin cộng đồng:** các skin đã có đủ hai tay không còn bị thêm cánh tay thứ ba; chúng hiển thị đúng như đã vẽ.
+
 ## 1.13.4
 
 - **🛠 Đã sửa lỗi**

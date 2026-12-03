@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.5
+
+- **🛠 Bugs fixed**
+- **Community skins:** skins that come with both arms no longer show a third arm; they look just as they were drawn.
+
 ## 1.13.4
 
 - **🛠 Bugs fixed**
