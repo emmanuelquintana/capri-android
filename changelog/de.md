@@ -2,6 +2,15 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.13.6
+
+- **✨ Neu**
+- **Live-Modus: Verbindung prüfen:** Ein Knopf in den Einstellungen, damit Capri dir laut sagt, ob der Chat deines Lives verbunden ist – oder warum nicht.
+- **Live-Modus: nur, was du willst:** Wähle ein Präfix (z. B. `#`), damit sie nur auf Kommentare antwortet, die damit beginnen, und wem sie zuhört: allen, Moderatoren, Abonnenten oder Followern (bei Twitch, Kick und YouTube).
+- **Kick im Live-Modus:** Füge den Link deines Kick-Kanals ein, ohne Schlüssel, und Capri liest den Chat.
+- **🛠 Behobene Fehler**
+- **TikTok im Live-Modus:** TikTok erlaubt das Lesen seines Chats nicht ohne Schlüssel, also liest Capri die Kommentare auf deinem Bildschirm. Vorher las sie nichts und sagte, du seist nicht live.
+
 ## 1.13.5
 
 - **🛠 Behobene Fehler**
@@ -55,7 +64,6 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Live sprechen:** Mit der 🎙-Taste im Chat unterhältst du dich mit Capri wie in einem Anruf und kannst sie unterbrechen. Wähle das Mikrofon und wo ihre Stimme ausgegeben wird (Lautsprecher oder Kopfhörer).
 - **Schnellere Stimme und 200 neue Sätze mit ihrer Stimme** (55 davon weihnachtlich), auf Spanisch und Englisch; sie werden beim Öffnen der App automatisch geladen.
 - **Alles per Sprache:** Smart Home mit Home Assistant („mach das Licht aus“), Wecker und Timer, Anrufe, Nachrichten des Tages und Wetter.
-- **Live-Modus ohne Schlüssel:** füge den Link deines Twitch- oder Kick-Kanals oder deinen TikTok-@Namen ein, und Capri liest den Chat deines Streams. YouTube Live mit deinem Schlüssel.
 - **Kreis zum Suchen und Foto im Chat:** kreise etwas auf dem Bildschirm ein oder sende ein Foto, und Capri sagt dir, was es ist, übersetzt es oder schickt es an Google Lens.
 - **Dein Konto speichert mehr:** Community-Skins, Weihnachtsmodus und deine Einstellungen folgen dir auf ein anderes Gerät.
 - **Musik:** überarbeiteter Player mit deinen Spotify-Listen und lokalem Audio; Songs auf TIDAL und Deezer suchen.

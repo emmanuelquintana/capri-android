@@ -2,6 +2,15 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.13.6
+
+- **✨ Novità**
+- **Modalità diretta: verifica la connessione:** un pulsante nelle impostazioni perché Capri ti dica a voce se la chat della tua diretta si collega, o perché no.
+- **Modalità diretta: solo ciò che vuoi:** scegli un prefisso (ad esempio `#`) perché risponda solo ai commenti che iniziano con esso, e chi ascolta: tutti, moderatori, iscritti o follower (su Twitch, Kick e YouTube).
+- **Kick in modalità diretta:** incolla il link del tuo canale Kick, senza chiave, e Capri legge la chat.
+- **🛠 Errori corretti**
+- **TikTok in modalità diretta:** TikTok non permette di leggere la sua chat senza chiave, quindi Capri legge i commenti che si vedono sul tuo schermo. Prima non leggeva nulla e diceva che non eri in diretta.
+
 ## 1.13.5
 
 - **🛠 Errori corretti**
@@ -55,7 +64,6 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Parla dal vivo:** il pulsante 🎙 della Chat ti fa parlare con Capri come in una chiamata e puoi interromperla. Scegli il microfono e da dove esce la sua voce (altoparlante o cuffie).
 - **Voce più veloce e 200 nuove frasi con la sua voce** (55 natalizie), in spagnolo e inglese; si scaricano da sole all’apertura dell’app.
 - **Tutto a voce:** casa intelligente con Home Assistant («spegni le luci»), sveglie e timer, chiamate, notizie del giorno e meteo.
-- **Modalità diretta senza chiave:** incolla il link del tuo canale Twitch o Kick, o il tuo @utente TikTok, e Capri legge la chat della tua diretta. YouTube Live, con la tua chiave.
 - **Cerchia per cercare e foto in chat:** cerchia qualcosa sullo schermo o manda una foto e Capri ti dice cos’è, lo traduce o lo manda a Google Lens.
 - **Il tuo account salva di più:** le skin della community, la modalità Natale e le tue impostazioni ti seguono su un altro dispositivo.
 - **Musica:** lettore rinnovato con le tue liste Spotify e l’audio locale; cerca brani su TIDAL e Deezer.
