@@ -1,0 +1,10 @@
+- **capri-of-capricorn** (2 manos): ok · brazo der. 1071px · brazo izq. fuera 1225px
+- **capri-of-pegasus-a142** (2 manos): ok · brazo der. 1507px · brazo izq. fuera 834px
+- **maomao-capri** (2 manos): ok · brazo der. 996px · brazo izq. fuera 513px
+- **malware-ssj** (2 manos): ok · brazo der. 860px · brazo izq. fuera 1083px
+- **vanity** (2 manos): ok · brazo der. 2075px · brazo izq. fuera 730px
+- **capri-takeba** (2 manos): ok · brazo der. 2001px · brazo izq. fuera 819px
+- **capri-conejita** (2 manos): ok · brazo der. 1161px · brazo izq. fuera 1024px
+- **capri-morgan** (2 manos): ok · brazo der. 615px · brazo izq. fuera 1088px
+- **ichigo** (1 mano): ok · brazo der. 800px · brazo izq. fuera 784px
+- **uniforme-azul** (2 manos): ok · brazo der. 809px · brazo izq. fuera 1446px
