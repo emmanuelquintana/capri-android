@@ -13,6 +13,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Skins:** Knopf «Meine Skins aktualisieren» im Shop; nach jedem Update lädt die App deine Skins neu und leert, was sie gespeichert hatte.
 - **Community-Skins:** Hat ein Skin Augen, aber darunter ein Loch (wie Pegasus), wird es jetzt mit Capris dunkler Gesichtsbasis gefüllt statt durchsichtig zu sein.
 - **Anpassen:** Das Kleiderschrank-Karussell zeigt die Outfits mit am Körper anliegendem Arm und gewohnter Helligkeit (das weihnachtliche wirkte matt).
+- **Satellit:** Capri hebt die Hand zum Satelliten wieder, auch mit Zwei-Hand-Skins.
 
 ## 1.13.10
 

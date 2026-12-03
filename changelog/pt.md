@@ -13,6 +13,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Skins:** botão «Atualizar minhas skins» na loja, e após cada atualização o app baixa suas skins de novo e limpa o que tinha guardado.
 - **Skins da comunidade:** se uma skin tem os olhos mas um buraco embaixo deles (como a Pegasus), agora ele é preenchido com a base escura do rosto da Capri em vez de ficar transparente.
 - **Personalizar:** o carrossel do guarda-roupa mostra as roupas com o braço colado ao corpo e com o brilho de sempre (a de Natal parecia apagada).
+- **Satélite:** a Capri volta a levantar a mão para o satélite, também com skins de duas mãos.
 
 ## 1.13.10
 

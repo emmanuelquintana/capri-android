@@ -13,6 +13,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Skins:** a «Refresh my skins» button in the store, and after every update the app downloads your skins again and clears what it had kept.
 - **Community skins:** if a skin has its eyes but a hole under them (like Pegasus), it is now filled with Capri's dark face base instead of looking see-through.
 - **Customize:** the wardrobe carousel shows outfits with the arm attached to the body and with the usual brightness (the Christmas one looked dull).
+- **Satellite:** Capri raises her hand to the satellite again, also with two-hand skins.
 
 ## 1.13.10
 
