@@ -13,6 +13,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Musica:** «apri la mia app di musica» funziona, e «metti musica di…» usa l’app di musica che hai scelto invece di aprire YouTube. Ora è una sola impostazione.
 - **Skin della community:** le skin con i capelli rossi, come Ichigo, non si riempiono più di puntini bianchi né cambiano colore; si vedono come sono state disegnate.
 - **Proiettare su una TV:** funziona con qualsiasi TV, anche se duplica soltanto lo schermo del telefono (Smart View, Chromecast): il suo viso riempie lo schermo, e c’è un pulsante «Collega a una TV».
+- **IA occupata:** il messaggio quando l’IA gratuita è intasata ora spiega cosa è successo e cosa fare (aspettare qualche secondo o collegare la tua chiave gratuita).
+- **Cerchia per cercare:** se Capri non riesce ancora a vedere lo schermo, ora te lo dice e chiede il permesso invece di non fare nulla.
 
 ## 1.13.3
 

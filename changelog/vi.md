@@ -13,6 +13,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Âm nhạc:** “mở ứng dụng nhạc của tôi” đã dùng được, và “phát nhạc của…” dùng ứng dụng nhạc bạn đã chọn thay vì mở YouTube. Giờ chỉ còn một cài đặt.
 - **Skin của cộng đồng:** skin tóc đỏ như Ichigo không còn đầy chấm trắng hay đổi màu; trông đúng như được vẽ.
 - **Chiếu lên TV:** dùng được với mọi TV, kể cả TV chỉ phản chiếu màn hình điện thoại (Smart View, Chromecast): khuôn mặt cô ấy chiếm cả màn hình, và có nút “Kết nối với TV”.
+- **AI bận:** thông báo khi AI miễn phí quá tải giờ giải thích chuyện gì xảy ra và nên làm gì (đợi vài giây hoặc kết nối khóa miễn phí của riêng bạn).
+- **Khoanh để tìm:** nếu Capri chưa nhìn được màn hình, giờ cô ấy báo cho bạn và xin quyền thay vì không làm gì.
 
 ## 1.13.3
 

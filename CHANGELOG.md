@@ -14,6 +14,8 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Música:** «abre mi app de música» ya funciona, y «pon música de…» usa la app de música que elegiste en vez de abrir YouTube. Ahora es un solo ajuste.
 - **Skins de la comunidad:** las skins con pelo rojo, como Ichigo, ya no se llenan de puntitos blancos ni cambian de color; se ven como las dibujaron.
 - **Proyectar a una tele:** ya funciona con cualquier tele aunque solo duplique la pantalla del teléfono (Smart View, Chromecast): su cara ocupa la pantalla y hay un botón «Conectar a una tele».
+- **IA ocupada:** el aviso cuando la IA gratuita está saturada ahora explica qué pasó y qué hacer (esperar unos segundos o conectar tu propia clave gratis).
+- **Círculo para buscar:** si Capri aún no puede ver tu pantalla, ahora te lo dice y te pide el permiso en vez de no hacer nada.
 
 ## 1.13.3
 

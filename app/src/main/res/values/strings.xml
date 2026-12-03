@@ -1108,4 +1108,5 @@
     <string name="music_search_unsupported">I opened %1$s, but it can\'t search songs from here. Search “%2$s” there.</string>
     <string name="cast_mirror">Her face now fills this screen. A TV that mirrors your phone (Smart View, Chromecast…) shows it too: use “Connect to a TV”.</string>
     <string name="cast_connect">Connect to a TV</string>
+    <string name="circle_failed">I couldn\'t freeze the screen. Allow Capri to see your screen (accept the system prompt) and try again.</string>
 </resources>

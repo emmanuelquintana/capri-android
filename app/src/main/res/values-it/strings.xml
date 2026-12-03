@@ -1096,4 +1096,5 @@
     <string name="music_search_unsupported">Ho aperto %1$s, ma da qui non sa cercare canzoni. Cerca «%2$s» lì.</string>
     <string name="cast_mirror">Il suo viso ora riempie questo schermo. Una TV che duplica il telefono (Smart View, Chromecast…) lo mostra anche: usa «Collega a una TV».</string>
     <string name="cast_connect">Collega a una TV</string>
+    <string name="circle_failed">Non sono riuscita a congelare lo schermo. Consenti a Capri di vedere lo schermo (accetta l\'avviso del sistema) e riprova.</string>
 </resources>

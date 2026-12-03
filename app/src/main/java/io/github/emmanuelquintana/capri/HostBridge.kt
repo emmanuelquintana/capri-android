@@ -140,9 +140,16 @@ class HostBridge(private val service: CapriService) {
             service.overlay?.shy(true, "circle")
             try {
                 Thread.sleep(350)
-                PageActivity.shot = service.eyes.snap()
-                PageActivity.open(service, "circle")
-                true
+                // (1.13.4) it used to end in silence when she couldn't see the screen yet (not allowed, screen off): now she says so
+                val picture = runCatching { service.eyes.snap() }.onFailure { Diag.add("W", "circle: ${it.message}") }.getOrNull()
+                if (picture == null) {
+                    actions.toast(service.getString(R.string.circle_failed))
+                    false
+                } else {
+                    PageActivity.shot = picture
+                    PageActivity.open(service, "circle")
+                    true
+                }
             } finally {
                 android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ service.overlay?.shy(false, "circle") }, 1200)
             }

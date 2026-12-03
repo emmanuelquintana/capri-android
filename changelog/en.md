@@ -13,6 +13,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Music:** “open my music app” works now, and “play music by…” uses the music app you chose instead of opening YouTube. It is a single setting now.
 - **Community skins:** skins with red hair, like Ichigo, no longer fill with white dots or change color; they look the way they were drawn.
 - **Casting to a TV:** it now works with any TV, even one that only mirrors the phone screen (Smart View, Chromecast): her face fills the screen, and there is a “Connect to a TV” button.
+- **Busy AI:** the message shown when the free AI is swamped now explains what happened and what to do (wait a few seconds or connect your own free key).
+- **Circle to search:** if Capri can't see your screen yet, it now tells you and asks for permission instead of doing nothing.
 
 ## 1.13.3
 

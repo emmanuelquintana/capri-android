@@ -1092,4 +1092,5 @@
     <string name="music_search_unsupported">Mình đã mở %1$s, nhưng từ đây cô ấy không tìm bài hát được. Hãy tìm “%2$s” trong đó.</string>
     <string name="cast_mirror">Khuôn mặt cô ấy giờ chiếm cả màn hình này. TV phản chiếu điện thoại (Smart View, Chromecast…) cũng sẽ hiển thị: dùng “Kết nối với TV”.</string>
     <string name="cast_connect">Kết nối với TV</string>
+    <string name="circle_failed">Mình không đóng băng được màn hình. Hãy cho phép Capri nhìn màn hình (chấp nhận thông báo của hệ thống) rồi thử lại.</string>
 </resources>

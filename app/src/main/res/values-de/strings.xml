@@ -1096,4 +1096,5 @@
     <string name="music_search_unsupported">Ich habe %1$s geöffnet, aber von hier kann sie keine Lieder suchen. Such dort nach „%2$s“.</string>
     <string name="cast_mirror">Ihr Gesicht füllt jetzt diesen Bildschirm. Ein Fernseher, der dein Handy spiegelt (Smart View, Chromecast …), zeigt es auch: nutze „Mit einem Fernseher verbinden“.</string>
     <string name="cast_connect">Mit einem Fernseher verbinden</string>
+    <string name="circle_failed">Ich konnte den Bildschirm nicht einfrieren. Erlaube Capri, deinen Bildschirm zu sehen (Systemabfrage bestätigen), und versuch es erneut.</string>
 </resources>

@@ -1114,4 +1114,5 @@
     <string name="music_search_unsupported">Я открыла %1$s, но оттуда она не умеет искать песни. Найди «%2$s» в нём.</string>
     <string name="cast_mirror">Её лицо теперь на весь этот экран. Телевизор, который дублирует телефон (Smart View, Chromecast…), тоже его покажет: нажми «Подключить к ТВ».</string>
     <string name="cast_connect">Подключить к ТВ</string>
+    <string name="circle_failed">Не удалось заморозить экран. Разреши Капри видеть экран (прими запрос системы) и попробуй снова.</string>
 </resources>

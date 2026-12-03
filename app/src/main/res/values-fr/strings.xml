@@ -1107,4 +1107,5 @@
     <string name="music_search_unsupported">J\'ai ouvert %1$s, mais elle ne sait pas chercher des chansons d\'ici. Cherche « %2$s » là-bas.</string>
     <string name="cast_mirror">Son visage remplit maintenant cet écran. Une télé qui duplique ton téléphone (Smart View, Chromecast…) l\'affiche aussi : utilise « Connecter à une télé ».</string>
     <string name="cast_connect">Connecter à une télé</string>
+    <string name="circle_failed">Je n\'ai pas pu figer l\'écran. Autorise Capri à voir ton écran (accepte la demande du système) et réessaie.</string>
 </resources>

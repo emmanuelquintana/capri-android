@@ -1092,4 +1092,5 @@
     <string name="music_search_unsupported">%1$sを開きましたが、ここからは曲を検索できません。そちらで「%2$s」を探してね。</string>
     <string name="cast_mirror">彼女の顔がこの画面いっぱいに表示されます。スマホをミラーリングしているテレビ（Smart View、Chromecast など）にも映ります。「テレビに接続」を使ってね。</string>
     <string name="cast_connect">テレビに接続</string>
+    <string name="circle_failed">画面を止められませんでした。Capriに画面の表示を許可して（システムの確認を承認）、もう一度お試しください。</string>
 </resources>

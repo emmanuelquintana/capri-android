@@ -13,6 +13,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Música:** «abre meu app de música» funciona, e «toca música de…» usa o app de música que você escolheu em vez de abrir o YouTube. Agora é uma configuração só.
 - **Skins da comunidade:** skins com cabelo vermelho, como a do Ichigo, não se enchem mais de pontinhos brancos nem mudam de cor; ficam como foram desenhadas.
 - **Transmitir para a TV:** funciona com qualquer TV, mesmo que só espelhe a tela do celular (Smart View, Chromecast): o rosto dela ocupa a tela, e há um botão «Conectar a uma TV».
+- **IA ocupada:** o aviso quando a IA gratuita está lotada agora explica o que houve e o que fazer (esperar alguns segundos ou conectar sua própria chave grátis).
+- **Círculo para pesquisar:** se a Capri ainda não consegue ver sua tela, agora ela avisa e pede a permissão em vez de não fazer nada.
 
 ## 1.13.3
 

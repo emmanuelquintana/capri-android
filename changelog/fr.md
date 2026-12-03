@@ -13,6 +13,8 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Musique:** « ouvre mon appli de musique » marche, et « mets de la musique de… » utilise l’appli de musique que tu as choisie au lieu d’ouvrir YouTube. C’est un seul réglage maintenant.
 - **Skins de la communauté:** les skins aux cheveux rouges, comme Ichigo, ne se remplissent plus de points blancs et ne changent plus de couleur ; elles s’affichent comme dessinées.
 - **Projeter sur une télé:** ça marche avec n’importe quelle télé, même si elle ne fait que dupliquer l’écran du téléphone (Smart View, Chromecast) : son visage remplit l’écran, et il y a un bouton « Connecter à une télé ».
+- **IA occupée:** le message quand l’IA gratuite est saturée explique maintenant ce qui s’est passé et quoi faire (attendre quelques secondes ou connecter ta propre clé gratuite).
+- **Cercle pour chercher:** si Capri ne peut pas encore voir ton écran, elle te le dit et demande l’autorisation au lieu de ne rien faire.
 
 ## 1.13.3
 
