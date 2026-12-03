@@ -29,6 +29,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var running = false
     @Volatile private var gen = 0
+    private val recognitionGate = RecognitionGate()
     @Volatile private var failedAt = 0L
     private var thread: Thread? = null
     @Volatile private var model: org.vosk.Model? = null
@@ -60,6 +61,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
 
     fun stop() {
         running = false
+        recognitionGate.cancel()
     }
 
     /** Its thread is gone: the mic is free for the phone's recognizer (else "error 5", the mic still held). */
@@ -199,16 +201,25 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 prints.clear()
                 if (text.isBlank()) return
                 if (!mine(text, voiceprints, pcm.size / 2 * 1000L / RATE)) return
+                // Never send ambient speech to a second recognizer: an on-device name or an
+                // explicitly active conversation/follow-up must have opened this session first.
+                val token = recognitionGate.begin(Ears.namedIn(text), isAwake()) ?: return
                 val second = second
-                // (1.14.0) the sound goes a second time to the phone's own recognizer: what it writes goes first
+                // A wake word on its own opens the follow-up immediately; do not wait for another engine.
+                if (Ears.onlyName(text)) {
+                    main.post { if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(text) }
+                    return
+                }
                 if (second != null && onAlts != null) main.post {
-                    if (running && mine == gen) second.ask(pcm, text) { alts -> if (running && mine == gen) onAlts?.invoke(alts) }
-                } else main.post { if (running && mine == gen) onHeard(text) }
+                    if (running && mine == gen && recognitionGate.isCurrent(token)) second.ask(pcm, text) { alts ->
+                        if (running && mine == gen && recognitionGate.isCurrent(token)) onAlts?.invoke(alts)
+                    }
+                } else main.post { if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(text) }
             }
             var silent = 0
             var silencedSaid = false
             // (1.12.0, Emma: "mi cpu estaba al 85") her two listeners only get sound worth hearing: while the room is
-            // quiet (under its own noise floor) they rest; the last 300 ms before a sound are handed over with it
+            // quiet (under its own noise floor) they rest; the last second before a sound is handed over with it
             var floor = 65.0
             var hush = HANGOVER + 1
             var feeding = false
@@ -248,12 +259,12 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                     feeding = false
                     deliver()
                     before.addLast(buf.copyOf(n))
-                    if (before.size > 3) before.removeFirst()
+                    if (before.size > 10) before.removeFirst()
                     continue
                 }
                 if (!feeding && hush > HANGOVER) {
                     before.addLast(buf.copyOf(n))
-                    if (before.size > 3) before.removeFirst()
+                    if (before.size > 10) before.removeFirst()
                     continue
                 }
                 if (start == 0L) start = now

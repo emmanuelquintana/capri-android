@@ -30,8 +30,9 @@ class SecondOpinion(private val context: Context, private val language: () -> St
         // (1.14.0) your own Whisper key first, when you turned it on: the most accurate, on any Android; Google's way is the fallback
         if (pcm.size >= SAMPLE && CloudEar.ready(context)) {
             val lang = language()
+            val timer = Any()
             var answered = false
-            val give = { list: List<String> -> if (!answered) { answered = true; main.removeCallbacksAndMessages(this); done(list) } }
+            val give = { list: List<String> -> if (!answered) { answered = true; main.removeCallbacksAndMessages(timer); done(list) } }
             CloudEar.transcribe(context, pcm, lang, hints(lang)) { text ->
                 main.post {
                     if (answered) return@post
@@ -41,7 +42,7 @@ class SecondOpinion(private val context: Context, private val language: () -> St
                     }
                 }
             }
-            main.postAtTime({ if (!answered) { answered = true; askPhone(pcm, offline, done) } }, this, android.os.SystemClock.uptimeMillis() + CLOUD_WAIT_MS)
+            main.postAtTime({ if (!answered) { answered = true; askPhone(pcm, offline, done) } }, timer, android.os.SystemClock.uptimeMillis() + CLOUD_WAIT_MS)
             return
         }
         askPhone(pcm, offline, done)
@@ -55,10 +56,12 @@ class SecondOpinion(private val context: Context, private val language: () -> St
     }
 
     private fun askPhone(pcm: ByteArray, offline: String, done: (List<String>) -> Unit) {
-        if (Build.VERSION.SDK_INT < 33 || busy || broken >= 3 || pcm.size < SAMPLE * 2 / 2 || !SpeechRecognizer.isRecognitionAvailable(context)) {
+        if (Build.VERSION.SDK_INT < 33 || busy || broken >= 3 || pcm.size < SAMPLE * 2 / 2 ||
+            !runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)) {
             return done(listOf(offline))
         }
         busy = true
+        val timer = Any()
         var finished = false
         var rec: SpeechRecognizer? = null
         var pipe: Array<ParcelFileDescriptor>? = null
@@ -67,7 +70,7 @@ class SecondOpinion(private val context: Context, private val language: () -> St
             finished = true
             busy = false
             broken = if (ok) 0 else broken + 1
-            main.removeCallbacksAndMessages(this)
+            main.removeCallbacksAndMessages(timer)
             runCatching { rec?.destroy() }
             runCatching { pipe?.forEach { it.close() } }
             done(list)
@@ -85,12 +88,8 @@ class SecondOpinion(private val context: Context, private val language: () -> St
                         }
                     }
                 }.start()
-                val google = runCatching {
-                    context.packageManager.queryIntentServices(Intent(android.speech.RecognitionService.SERVICE_INTERFACE), 0)
-                        .firstOrNull { it.serviceInfo.packageName == "com.google.android.googlequicksearchbox" }
-                        ?.let { android.content.ComponentName(it.serviceInfo.packageName, it.serviceInfo.name) }
-                }.getOrNull()
-                val r = if (google != null) SpeechRecognizer.createSpeechRecognizer(context, google) else SpeechRecognizer.createSpeechRecognizer(context)
+                // Cloud recognition is only CloudEar's explicit opt-in; the platform fallback is local.
+                val r = SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
                 rec = r
                 val lang = language()
                 r.setRecognitionListener(object : RecognitionListener {
@@ -129,7 +128,7 @@ class SecondOpinion(private val context: Context, private val language: () -> St
             }
         }
         // the offline text, if the better one takes too long
-        main.postAtTime({ finish(listOf(offline), false) }, this, android.os.SystemClock.uptimeMillis() + WAIT_MS)
+        main.postAtTime({ finish(listOf(offline), false) }, timer, android.os.SystemClock.uptimeMillis() + WAIT_MS)
     }
 
     private companion object {

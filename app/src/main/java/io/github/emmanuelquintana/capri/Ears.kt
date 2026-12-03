@@ -1,6 +1,7 @@
 package io.github.emmanuelquintana.capri
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -49,7 +50,7 @@ class Ears(private val service: CapriService) {
     private var speaking = false
     private var voiceStartedAt = 0L
     private var spokenText = ""
-    private var awakeUntil = 0L     // just her name: what comes next is for her, even without it
+    @Volatile private var awakeUntil = 0L     // just her name: what comes next is for her, even without it
     private var failures = 0
     private var torch = false
     private var movedAt = 0L        // when the phone last moved in your hand (the rustle it makes isn't you talking)
@@ -115,7 +116,7 @@ class Ears(private val service: CapriService) {
             spoke()
         }
         val awake = conversation || System.currentTimeMillis() < awakeUntil
-        if (awake || namedIn(text)) Diag.add("I", "ears: heard «${text.take(80)}»${if (awake) " (after her name)" else ""}")
+        if (awake || namedIn(text)) Diag.add("I", "ears: speech recognized${if (awake) " (active session)" else " (wake word)"}")
         heard(alts)
         // (1.12.0, Emma: "le dije oye Capri y luego le pregunté qué hora es y no escuchó nada") her name alone: her
         // passive ears go on listening for what you say next (it counts for the next 10 s). Before, the phone's
@@ -336,9 +337,11 @@ class Ears(private val service: CapriService) {
 
     fun update() = main.post {
         val pm = service.getSystemService(PowerManager::class.java)!!
-        val platformRecognizer = SpeechRecognizer.isRecognitionAvailable(service)
+        // The always-listening fallback must never send environmental audio to a network provider.
+        val platformRecognizer = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(service) }.getOrDefault(false)
         val offlineRecognizer = !passive.broken && WakeWord.Models.installed(service, language().substringBefore('-'))
-        val should = enabled(service) && allowed(service) && pm.isInteractive && (platformRecognizer || offlineRecognizer) && !CapriService.gamer && !CapriService.saving && !held
+        val should = enabled(service) && allowed(service) && pm.isInteractive && (platformRecognizer || offlineRecognizer || !passive.broken) && !CapriService.gamer && !CapriService.saving && !held
         status = when {
             !enabled(service) -> ""
             !allowed(service) -> "nomic"
@@ -432,7 +435,7 @@ class Ears(private val service: CapriService) {
         // (1.12.0) and on any network when the phone's own recognizer keeps failing here: her passive ears are the sure way
         if (!passive.broken) WakeWord.Models.fetch(service, base, anyNetwork = failures >= 3 || service.getSystemService(AudioManager::class.java)?.isMusicActive == true) { if (it == null && wanted && !speaking && !listening) { passive.stop(); next(500) } }
         if (!passive.idle()) return next(150) // (the recognizer only once her passive ears let go of the mic: else "error 5")
-        if (!SpeechRecognizer.isRecognitionAvailable(service)) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(service) }.getOrDefault(false)) {
             status = "norecognizer"
             return next(30_000)
         }
@@ -526,21 +529,11 @@ class Ears(private val service: CapriService) {
     }
 
     // on the phone itself when it can (Android 12+, its speech pack installed): nothing goes out
+    @SuppressLint("NewApi") // start() only calls this after checking API 31 and on-device availability.
     private fun create(): SpeechRecognizer {
-        // Google's when it's there (some phones default to their own, which won't listen from a service),
-        // else the phone's default; the on-device one only when those keep failing
-        val google = runCatching {
-            service.packageManager.queryIntentServices(Intent(android.speech.RecognitionService.SERVICE_INTERFACE), 0)
-                .firstOrNull { it.serviceInfo.packageName == GOOGLE }
-                ?.let { android.content.ComponentName(it.serviceInfo.packageName, it.serviceInfo.name) }
-        }.getOrNull()
-        val local = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && failures >= 4 && failures % 2 == 0 &&
-            runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(service) }.getOrDefault(false)
-        val r = when {
-            local -> SpeechRecognizer.createOnDeviceSpeechRecognizer(service)
-            google != null && langStep < 3 && failures % 3 != 2 && permMiss % 2 == 0 -> SpeechRecognizer.createSpeechRecognizer(service, google)
-            else -> SpeechRecognizer.createSpeechRecognizer(service)
-        }
+        // start() checks availability before this method. No generic recognizer is used here:
+        // it could upload audio before any wake word was detected.
+        val r = SpeechRecognizer.createOnDeviceSpeechRecognizer(service)
         r.setRecognitionListener(object : RecognitionListener {
             override fun onResults(results: Bundle?) {
                 listening = false
@@ -1238,7 +1231,6 @@ class Ears(private val service: CapriService) {
         // the start of a request, in her languages (lower case, no accents)
         private val REQUEST = Regex("^(?:abre|pon|ponme|reproduce|enciende|prende|apaga|llama|busca|baila|dime|open|play|turn|call|search|dance|tell me|ouvre|mets|joue|allume|appelle|cherche|abra|toca|liga|desliga|procura|открой|включи|выключи|позвони|найди|mo |bat |tat |goi |tim |offne|spiel|mach|ruf|such|apri|metti|accendi|spegni|chiama|cerca)(?![a-z])")
         private val NAME = Regex("(?<![a-zа-я])(?:[ck]a ?[pb]r[iy]s?|[ck]a[pb]i|ка[пб]р[иы]|ка[пб]и|カプリ|かぷり)(?![a-zа-я])")
-        private const val GOOGLE = "com.google.android.googlequicksearchbox"
         private const val MOVED = 2.2 // m/s² off gravity: the phone moved in your hand, not just held
         private const val SHAKEN_MS = 4000L
         private const val SESSION_MS = 60_000L // a long session's length (then a new one)
@@ -1270,6 +1262,13 @@ class Ears(private val service: CapriService) {
         // lower case, no accents: "Caprí" is "capri"
         /** (1.12.0) Her name in that (WakeWord.kt, as its model writes it). */
         fun namedIn(s: String) = s.isNotBlank() && NAME.containsMatchIn(plain(s))
+
+        /** A name without a command should open the follow-up without a second inference. */
+        fun onlyName(s: String): Boolean {
+            val normalized = plain(s)
+            val name = NAME.find(normalized) ?: return false
+            return normalized.substring(name.range.last + 1).trim(' ', ',', '.', '!', '?', '、', '。', '！', '？').isEmpty()
+        }
 
         private fun plain(s: String) = java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
         /** Session-only: never restored automatically after the service ends. */
