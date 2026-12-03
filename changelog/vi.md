@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.13.11
 
 - **🛠 Lỗi đã sửa**
+- **Tủ đồ và cửa hàng:** Capri nổi không còn vẽ đè lên (gần như trong suốt và lẫn với skin) khi chúng đang mở.
 - **Skin Giáng sinh:** áo len và ủng màu nâu của bộ Tuần lộc (và đồ nâu khác) không còn bị đổi thành đỏ lấp lánh.
 - **Skin cộng đồng:** nếu skin được đổi trong cửa hàng, điện thoại sẽ tải bản mới thay vì giữ bản cũ.
 - **Skin cộng đồng:** skin một tay không còn để thừa mảnh vai bên cạnh cánh tay sao chép.

@@ -27,6 +27,18 @@ class ClosetActivity : Activity() {
 
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Lang.wrap(newBase))
 
+    // (1.13.11, Emma: «la Capri flotante sale desplazada y mezclada» over the wardrobe and the store) the closet has her
+    // on its own stage: her floating self (see-through, over the cards) steps aside while it's in front
+    override fun onResume() {
+        super.onResume()
+        CapriService.current?.overlay?.shy(true, "closet")
+    }
+
+    override fun onPause() {
+        super.onPause()
+        CapriService.current?.overlay?.shy(false, "closet")
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

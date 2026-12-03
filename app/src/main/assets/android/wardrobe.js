@@ -385,6 +385,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
         if (img) {
           // (1.13.1) a skin Emma marked «2 manos»: her own two arms stay as drawn
           if (k.startsWith('outfit-c-') && community.list.find((e) => e.id === k.slice(9))?.own2 === true) img.own2 = true;
+          if (k.startsWith('outfit-c-')) img.comm = true; // (1.13.11) the stump rule in fitted() is for their drawings: her own outfits keep what they had
           if (k.startsWith('outfit-c-')) img.sha = community.list.find((e) => e.id === k.slice(9))?.sha256 || '';
           have[k] = img;
         } else listed.delete(k);
@@ -584,7 +585,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       for (let y = Math.round(140 * ky); y < Math.round(250 * ky); y++) {
         for (let x = Math.round(132 * kx); x < w; x++) {
           const i = (y * w + x) * 4;
-          if (d[i + 3] < 8 || inZone[i + 3] < 100 || (x < 140 * kx && near(x, y))) continue; // (1.13.11) past her shoulder nothing stays for being near HER mane: a skin's stump of a second shoulder doubled the mirrored arm
+          if (d[i + 3] < 8 || inZone[i + 3] < 100 || ((!img.comm || x < 140 * kx) && near(x, y))) continue; // (1.13.11) past her shoulder nothing stays for being near HER mane: a skin's stump of a second shoulder doubled the mirrored arm
           d[i + 3] = 0;
         }
       }

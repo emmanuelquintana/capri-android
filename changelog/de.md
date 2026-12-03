@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.13.11
 
 - **🛠 Behobene Fehler**
+- **Kleiderschrank und Shop:** Die schwebende Capri wird nicht mehr darüber gezeichnet (durchsichtig und mit den Skins vermischt), solange sie offen sind.
 - **Weihnachts-Skins:** Der braune Pullover und die Stiefel des Rentier-Outfits (und andere braune Kleidung) werden nicht mehr rot und glitzernd.
 - **Community-Skins:** Wird ein Skin im Shop geändert, lädt dein Handy den neuen herunter, statt den alten zu behalten.
 - **Community-Skins:** Einhand-Skins lassen neben dem gespiegelten Arm kein überzähliges Schulterstück mehr zurück.

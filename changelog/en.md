@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.13.11
 
 - **🛠 Bugs fixed**
+- **Wardrobe and store:** the floating Capri no longer draws over them (see-through and mixed with the skins) while they are open.
 - **Christmas skins:** the Reindeer outfit's brown sweater and boots (and other brown clothes) no longer turn red and sparkly.
 - **Community skins:** if a skin is changed in the store, your phone downloads the new one instead of keeping the old one.
 - **Community skins:** one-hand skins no longer leave a spare piece of shoulder next to the mirrored arm.

@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.13.11
 
 - **🛠 Bugs corrigés**
+- **Vestiaire et boutique :** la Capri flottante ne se dessine plus par-dessus (presque transparente et mélangée aux skins) pendant qu'ils sont ouverts.
 - **Skins de Noël :** le pull et les bottes marron du Renne (et d'autres vêtements marron) ne deviennent plus rouges et scintillants.
 - **Skins de la communauté :** si une skin change dans la boutique, ton téléphone télécharge la nouvelle au lieu de garder l'ancienne.
 - **Skins de la communauté :** les skins à une main ne laissent plus un morceau d'épaule en trop à côté du bras copié.

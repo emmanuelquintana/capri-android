@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.13.11
 
 - **🛠 Errores corregidos**
+- **Vestuario y tienda:** la Capri flotante ya no se dibuja encima (casi transparente y mezclada con las skins) mientras los tienes abiertos.
 - **Skins de Navidad:** el suéter y las botas marrones del Reno (y otras ropas marrones) ya no se ven rojos ni con destellos.
 - **Skins de la comunidad:** si una skin se cambia en la tienda, tu teléfono baja la nueva en vez de quedarse con la vieja.
 - **Skins de la comunidad:** las skins de una sola mano ya no dejan un trozo de hombro de más al lado del brazo copiado.
