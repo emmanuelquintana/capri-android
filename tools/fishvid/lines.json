@@ -1,92 +1,74 @@
 [
  {
-  "id": "vtp-es-01-hola",
+  "id": "vsp-es-01-hola",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Choom, necesito tu ayuda."
+  "text": "Choom, ¿no te sale conectar Spotify conmigo? Tranquilo, te lo explico paso a paso."
  },
  {
-  "id": "vtp-es-02-play",
+  "id": "vsp-es-02-clave",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Voy a llegar a Google Play, pero antes necesito doce testers durante catorce días."
+  "text": "Spotify te pide una llave gratis, tu cláient ID. La creas una sola vez, en dos minutos. Eso sí, necesitas una cuenta Premium."
  },
  {
-  "id": "vtp-es-03-req",
+  "id": "vsp-es-03-musica",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Solo necesitas un teléfono Android y una cuenta de Gmail."
+  "text": "Primero, abre la pestaña Música, toca Spotify y luego Configurar Spotify."
  },
  {
-  "id": "vtp-es-04-como",
+  "id": "vsp-es-04-guia",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Escríbenos por el Discord de Capri o por mensaje en TikTok, y mándanos tu correo de Gmail para agregarte a la prueba."
+  "text": "Ya en Ajustes, Reproductor, toca Cómo conectar Spotify, y después Abrir panel de Spotify."
  },
  {
-  "id": "vtp-es-05-fin",
+  "id": "vsp-es-05-crear",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Instálame, quédate conmigo dos semanas… y ayúdame a llegar a Play. ¡Te espero!"
+  "text": "Inicia sesión y toca Crear app. Ponle el nombre que quieras, por ejemplo Capri."
  },
  {
-  "id": "vtp-en-01-hola",
-  "lang": "en",
-  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "Choom, I need your help."
+  "id": "vsp-es-06-url",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "En la dirección de retorno, pega la que te da Capri. Toca Copiar dirección para no equivocarte. Dale Agregar, marca Web API y guarda."
  },
  {
-  "id": "vtp-en-02-play",
-  "lang": "en",
-  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "I'm coming to Google Play, but first I need twelve testers for fourteen days."
+  "id": "vsp-es-07-id",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Ahora entra a los ajustes de tu app y copia el cláient ID."
  },
  {
-  "id": "vtp-en-03-req",
-  "lang": "en",
-  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "All you need is an Android phone and a Gmail account."
+  "id": "vsp-es-08-conectar",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Vuelve a Capri, toca Pegar y luego Conectar Spotify. Acepta el permiso en el navegador y regresa a Capri."
  },
  {
-  "id": "vtp-en-04-como",
-  "lang": "en",
-  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "Write to us on the Capri Discord or send a message on TikTok, and send us your Gmail address so we can add you to the test."
+  "id": "vsp-es-09-listo",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Cuando diga Conectado, ya están tus listas. Abre Spotify en tu teléfono, dale play a algo, y yo lo controlo."
  },
  {
-  "id": "vtp-en-05-fin",
-  "lang": "en",
-  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "Install me, stay with me for two weeks… and help me get to Play. I'll be waiting!"
+  "id": "vsp-es-10-tips",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Si algo falla, revisa tres cosas: que tengas Premium, que Spotify esté abierto en tu teléfono, y que tu cuenta esté agregada en Users and Access de tu app."
  },
  {
-  "id": "vtp-pt-01-hola",
-  "lang": "pt",
-  "voice": "ef34c7a806b943a8bca49860c4549b4e",
-  "text": "Choom, preciso da sua ajuda."
+  "id": "vsp-es-11-pc",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "¿Y en PC? Ahí no necesitas nada de esto. Yo puedo pausar y cambiar la canción de lo que suene en Spotify, directo."
  },
  {
-  "id": "vtp-pt-02-play",
-  "lang": "pt",
-  "voice": "ef34c7a806b943a8bca49860c4549b4e",
-  "text": "Vou chegar no Google Play, mas antes preciso de doze testers durante catorze dias."
- },
- {
-  "id": "vtp-pt-03-req",
-  "lang": "pt",
-  "voice": "ef34c7a806b943a8bca49860c4549b4e",
-  "text": "Você só precisa de um celular Android e de uma conta do Gmail."
- },
- {
-  "id": "vtp-pt-04-como",
-  "lang": "pt",
-  "voice": "ef34c7a806b943a8bca49860c4549b4e",
-  "text": "Fale com a gente no Discord da Capri ou por mensagem no TikTok, e mande seu e-mail do Gmail pra gente te adicionar ao teste."
- },
- {
-  "id": "vtp-pt-05-fin",
-  "lang": "pt",
-  "voice": "ef34c7a806b943a8bca49860c4549b4e",
-  "text": "Me instala, fica comigo por duas semanas… e me ajuda a chegar no Play. Tô te esperando!"
+  "id": "vsp-es-12-fin",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "¿Dudas? Escríbeme en el Discord de Capri. ¡Disfruta tu música, choom!"
  }
 ]
