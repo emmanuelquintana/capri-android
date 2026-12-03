@@ -65,6 +65,7 @@ object VoiceId {
     fun forget(c: Context) {
         // (1.13.4) forgetting also starts a fresh, explicit learning: only what you say, with nothing else playing
         prefs(c).edit().remove("print").putInt("samples", 0).putBoolean("enrolling", enabled(c)).apply()
+        CapriService.current?.ears?.restartPassive() // (1.13.8) her ears start again, with the voiceprint model ready
     }
 
     /**
@@ -91,17 +92,29 @@ object VoiceId {
         val mine = runCatching { JSONArray(p.getString("print", "[]")).let { a -> DoubleArray(a.length()) { a.optDouble(it) } } }.getOrNull()
         if (n < LEARN || mine == null || (v != null && mine.size != v.size)) {
             // (1.13.6, community: "a veces responde y a veces no, mayormente no") until she knows your voice she answers
-            // normally; she never goes deaf. Only clear calls of yours (a second or more, nothing else playing) teach her,
-            // and she tells you once how to do it.
-            if (!p.getBoolean("enrolling", false) || v == null || ms < MIN_LEARN_MS || others) {
+            // normally; she never goes deaf. (1.13.8, "hice olvidar mi voz y no pasa nada") while you are teaching her, every
+            // sample says what happened: learned (n of 3), too short, or something else playing.
+            if (!p.getBoolean("enrolling", false)) {
                 Diag.add("I", "ears: she doesn't know your voice yet, answered anyway")
                 teach(c)
                 return true
             }
+            if (others) { note(c, R.string.ears_onlyme_quiet); return true }
+            if (v == null && !WakeWord.Models.installed(c, MODEL)) {
+                WakeWord.Models.fetch(c, MODEL, anyNetwork = true) { CapriService.current?.ears?.restartPassive() }
+                note(c, R.string.ears_onlyme_nomodel)
+                return true
+            }
+            if (v == null || ms < MIN_LEARN_MS) {
+                Diag.add("I", "ears: voice sample too short for a voiceprint (${ms} ms, ${if (v == null) "no print" else "print"})")
+                note(c, R.string.ears_onlyme_longer)
+                return true
+            }
             val base = mine?.takeIf { it.size == v.size }
             save(c, mean(base, if (n == 0) 0 else n, v), n + 1)
-            if (n + 1 >= LEARN) p.edit().putBoolean("enrolling", false).apply()
             Diag.add("I", "ears: learning your voice (${n + 1}/$LEARN)")
+            if (n + 1 >= LEARN) { p.edit().putBoolean("enrolling", false).apply(); note(c, R.string.ears_onlyme_ready) }
+            else note(c, R.string.ears_onlyme_learning, n + 1, LEARN)
             return true
         }
         // a voiceprint too short to tell: let it through only when nothing else is playing
@@ -117,6 +130,18 @@ object VoiceId {
         }
         Diag.add("I", "ears: not your voice (${"%.2f".format(sim)}), ignored")
         return false
+    }
+
+    @Volatile private var noteAt = 0L
+
+    /** What happened with a sample while teaching her, on the screen (not more than one every 4 s). */
+    private fun note(c: Context, res: Int, vararg args: Any) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (res != R.string.ears_onlyme_ready && now - noteAt < 4000L) return
+        noteAt = now
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            runCatching { android.widget.Toast.makeText(c.applicationContext, c.applicationContext.getString(res, *args), android.widget.Toast.LENGTH_LONG).show() }
+        }
     }
 
     @Volatile private var taughtAt = 0L

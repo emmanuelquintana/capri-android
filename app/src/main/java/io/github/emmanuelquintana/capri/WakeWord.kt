@@ -364,7 +364,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
 
     /** Check the enrolled speaker for named commands and every continuous-conversation turn. */
     private fun mine(text: String, prints: List<DoubleArray>, ms: Long): Boolean {
-        if (!Ears.namedIn(text) && !Ears.conversation) return true
+        // (1.13.8) while you teach her your voice, whatever you say counts (any sentence, her name isn't needed)
+        if (!Ears.namedIn(text) && !Ears.conversation && !VoiceId.enrolling(context)) return true
         val mean = prints.takeIf { it.isNotEmpty() }?.let { all -> DoubleArray(all[0].size) { i -> all.filter { it.size == all[0].size }.map { it[i] }.average() } }
         return VoiceId.accept(context, mean?.let { m -> org.json.JSONArray().also { a -> m.forEach { a.put(it) } } }, ms, othersPlaying)
     }

@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.9
+
+- **🛠 Lỗi đã sửa**
+- **Chỉ giọng của tôi:** sau khi «Quên giọng của tôi», Capri học lại giọng bạn bằng bất kỳ câu dài nào, báo đã học được bao nhiêu (1/3…) và khi nào xong.
+
 ## 1.13.8
 
 - **✨ Tính năng mới**

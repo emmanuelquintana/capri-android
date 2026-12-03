@@ -775,7 +775,7 @@
     <string name="skin_ok">Enviada! A Emma vai olhar.</string>
     <string name="ears_onlyme">Só minha voz</string>
     <string name="ears_onlyme_how">Ao ativar, ela aprende sua voz: diga “Capri, oi” 3 vezes, perto do celular e sem TV ou vídeos tocando. Ela nunca aprende de outras vozes nem enquanto outro som toca. Enquanto não te conhecer, ignora todo mundo. Funciona com os ouvidos passivos; baixa uma vez um modelo pequeno de 13 MB. Fica no seu celular.</string>
-    <string name="ears_onlyme_learning">Aprendendo sua voz: %1$d de %2$d. Diga perto do celular e sem nada tocando: “Capri, oi”.</string>
+    <string name="ears_onlyme_learning">Aprendido: %1$d de %2$d. Diga outra frase longa, como «Capri, quero que você aprenda minha voz».</string>
     <string name="ears_onlyme_ready">Ela já conhece sua voz.</string>
     <string name="ears_onlyme_forget">Esquecer minha voz</string>
     <string name="ears_onlyme_forgot">Pronto: ela vai aprender sua voz de novo nas próximas 3 chamadas (sem nada tocando).</string>
@@ -1117,4 +1117,7 @@
     <string name="cast_connect">Conectar a uma TV</string>
     <string name="circle_failed">Não consegui congelar a tela. Permita que a Capri veja sua tela (aceite o aviso do sistema) e tente de novo.</string>
     <string name="ears_onlyme_teach">«Só a minha voz» está ativo, mas ela ainda não conhece sua voz. Diga «Capri, oi» 3 vezes perto do celular, sem nada tocando; até lá, ela responde a todos.</string>
+    <string name="ears_onlyme_quiet">Está tocando outra coisa: espere o silêncio e diga de novo.</string>
+    <string name="ears_onlyme_longer">Curto demais: diga uma frase mais longa (2 segundos), como «Capri, quero que você aprenda minha voz».</string>
+    <string name="ears_onlyme_nomodel">Baixando o modelo de voz (13 MB)… diga de novo em um minuto.</string>
 </resources>

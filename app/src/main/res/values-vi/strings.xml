@@ -760,7 +760,7 @@
     <string name="skin_ok">Đã gửi! Emma sẽ xem.</string>
     <string name="ears_onlyme">Chỉ giọng của tôi</string>
     <string name="ears_onlyme_how">Khi bật, cô ấy học giọng của bạn: nói “Capri, xin chào” 3 lần, gần điện thoại, khi không có TV hay video đang phát. Cô ấy không bao giờ học từ giọng khác hay khi có âm thanh khác. Khi chưa biết bạn, cô ấy bỏ qua mọi người. Hoạt động với tai thụ động; tải một lần mô hình nhỏ 13 MB. Ở lại trên điện thoại của bạn.</string>
-    <string name="ears_onlyme_learning">Đang học giọng của bạn: %1$d / %2$d. Nói gần điện thoại khi không có gì phát: “Capri, xin chào”.</string>
+    <string name="ears_onlyme_learning">Đã học: %1$d / %2$d. Hãy nói thêm một câu dài, ví dụ “Capri, mình muốn bạn học giọng của mình”.</string>
     <string name="ears_onlyme_ready">Cô ấy đã biết giọng bạn.</string>
     <string name="ears_onlyme_forget">Quên giọng tôi</string>
     <string name="ears_onlyme_forgot">Xong: cô ấy sẽ học lại giọng bạn ở 3 lần gọi tới (khi không có gì phát).</string>
@@ -1102,4 +1102,7 @@
     <string name="cast_connect">Kết nối với TV</string>
     <string name="circle_failed">Mình không đóng băng được màn hình. Hãy cho phép Capri nhìn màn hình (chấp nhận thông báo của hệ thống) rồi thử lại.</string>
     <string name="ears_onlyme_teach">“Chỉ giọng của tôi” đang bật nhưng cô ấy chưa biết giọng bạn. Hãy nói “Capri, xin chào” 3 lần gần điện thoại khi không có gì phát; trong lúc đó cô ấy trả lời mọi người.</string>
+    <string name="ears_onlyme_quiet">Đang có âm thanh khác phát: đợi yên lặng rồi nói lại.</string>
+    <string name="ears_onlyme_longer">Quá ngắn: hãy nói câu dài hơn (2 giây), ví dụ “Capri, mình muốn bạn học giọng của mình”.</string>
+    <string name="ears_onlyme_nomodel">Đang tải mô hình giọng nói (13 MB)… hãy nói lại sau một phút.</string>
 </resources>

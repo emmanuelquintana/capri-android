@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.9
+
+- **🛠 Bugs fixed**
+- **Only my voice:** after «Forget my voice», Capri learns your voice again from any long sentence, tells you how far along it is (1 of 3…) and when it's done.
+
 ## 1.13.8
 
 - **✨ What's new**

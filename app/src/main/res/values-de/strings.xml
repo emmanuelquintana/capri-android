@@ -764,7 +764,7 @@
     <string name="skin_ok">Gesendet! Emma schaut es sich an.</string>
     <string name="ears_onlyme">Nur meine Stimme</string>
     <string name="ears_onlyme_how">Beim Einschalten lernt sie deine Stimme: Sag 3-mal „Capri, hallo“, nah am Handy und ohne laufenden Fernseher oder Videos. Sie lernt nie von anderen Stimmen oder während anderer Ton läuft. Solange sie dich nicht kennt, ignoriert sie alle. Funktioniert mit ihren passiven Ohren; lädt einmal ein kleines 13-MB-Modell. Bleibt auf deinem Handy.</string>
-    <string name="ears_onlyme_learning">Lerne deine Stimme: %1$d von %2$d. Sag es nah am Handy, ohne dass etwas läuft: „Capri, hallo“.</string>
+    <string name="ears_onlyme_learning">Gelernt: %1$d von %2$d. Sag noch einen langen Satz, z. B. „Capri, ich möchte, dass du meine Stimme lernst“.</string>
     <string name="ears_onlyme_ready">Sie kennt deine Stimme.</string>
     <string name="ears_onlyme_forget">Meine Stimme vergessen</string>
     <string name="ears_onlyme_forgot">Fertig: Sie lernt deine Stimme bei den nächsten 3 Rufen neu (ohne laufenden Ton).</string>
@@ -1106,4 +1106,7 @@
     <string name="cast_connect">Mit einem Fernseher verbinden</string>
     <string name="circle_failed">Ich konnte den Bildschirm nicht einfrieren. Erlaube Capri, deinen Bildschirm zu sehen (Systemabfrage bestätigen), und versuch es erneut.</string>
     <string name="ears_onlyme_teach">„Nur meine Stimme“ ist an, aber sie kennt deine Stimme noch nicht. Sag 3-mal „Capri, hallo“ nah am Handy, ohne dass etwas läuft; bis dahin antwortet sie allen.</string>
+    <string name="ears_onlyme_quiet">Es läuft noch etwas: warte auf Stille und sag es nochmal.</string>
+    <string name="ears_onlyme_longer">Zu kurz: sag einen längeren Satz (2 Sekunden), z. B. „Capri, ich möchte, dass du meine Stimme lernst“.</string>
+    <string name="ears_onlyme_nomodel">Stimmmodell (13 MB) wird geladen … sag es in einer Minute nochmal.</string>
 </resources>

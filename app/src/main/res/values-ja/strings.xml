@@ -760,7 +760,7 @@
     <string name="skin_ok">送ったよ！Emmaが見てくれます。</string>
     <string name="ears_onlyme">自分の声だけ</string>
     <string name="ears_onlyme_how">オンにすると声を覚えます。スマホの近くで、テレビや動画が流れていない状態で「カプリ、こんにちは」と3回言ってね。他の人の声や他の音が鳴っている間は覚えません。覚えるまでは誰の声も無視します。パッシブリスニングで動作し、13MBの小さなモデルを一度だけダウンロードします。データはスマホの中だけ。</string>
-    <string name="ears_onlyme_learning">声を覚えています：%1$d / %2$d。何も流れていない状態でスマホの近くで：「カプリ、こんにちは」</string>
+    <string name="ears_onlyme_learning">覚えました：%1$d / %2$d。もう一度、長めの文で言ってね。例：「カプリ、私の声を覚えてほしいな」</string>
     <string name="ears_onlyme_ready">あなたの声を覚えました。</string>
     <string name="ears_onlyme_forget">声を忘れる</string>
     <string name="ears_onlyme_forgot">OK：次の3回の呼びかけで、また声を覚えます（何も流れていない状態で）。</string>
@@ -1102,4 +1102,7 @@
     <string name="cast_connect">テレビに接続</string>
     <string name="circle_failed">画面を止められませんでした。Capriに画面の表示を許可して（システムの確認を承認）、もう一度お試しください。</string>
     <string name="ears_onlyme_teach">「自分の声だけ」はオンですが、まだあなたの声を知りません。何も流れていない状態でスマホの近くで「カプリ、こんにちは」と3回言ってね。それまでは誰にでも返事します。</string>
+    <string name="ears_onlyme_quiet">他の音が鳴っています。静かになってからもう一度言ってね。</string>
+    <string name="ears_onlyme_longer">短すぎます。2秒ほどの長めの文で言ってね。例：「カプリ、私の声を覚えてほしいな」</string>
+    <string name="ears_onlyme_nomodel">声のモデル（13MB）をダウンロード中…1分後にもう一度言ってね。</string>
 </resources>
