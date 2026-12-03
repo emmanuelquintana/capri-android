@@ -12,6 +12,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Braccio copiato:** in tutti i vestiti il braccio arriva al corpo, senza vuoto alla spalla (guardaroba e Capri fluttuante).
 - **Skin:** pulsante «Aggiorna le mie skin» nel negozio; dopo ogni aggiornamento l’app riscarica le tue skin e svuota ciò che aveva salvato.
 - **Skin della community:** se una skin ha gli occhi ma un buco sotto (come Pegasus), ora viene riempito con la base scura del viso di Capri invece di essere trasparente.
+- **Personalizza:** il carosello del guardaroba mostra i vestiti con il braccio attaccato al corpo e con la luminosità di sempre (quello natalizio sembrava spento).
 
 ## 1.13.10
 

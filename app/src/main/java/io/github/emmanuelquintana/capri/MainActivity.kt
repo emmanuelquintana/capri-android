@@ -3933,7 +3933,7 @@ class MainActivity : Activity() {
     }
 
     /** (1.13.0) Her pictures have only the arm that reaches out; her shader draws the other as it mirrored. Here, the same:
-     *  the arm's band (as in wardrobe.js / arms.js), mirrored around x = 117, behind her. Without it the card's preview
+     *  the arm's band (as in wardrobe.js / arms.js; 1.13.11: up to x = 108, as SPRITE.armRoot, so no gap at the shoulder), mirrored around x = 117, behind her. Without it the card's preview
      *  showed her with one hand. */
     private fun withBothArms(src: android.graphics.Bitmap): android.graphics.Bitmap {
         val kx = src.width / 240f
@@ -3941,7 +3941,7 @@ class MainActivity : Activity() {
         val out = android.graphics.Bitmap.createBitmap(src.width, src.height, android.graphics.Bitmap.Config.ARGB_8888)
         val c = android.graphics.Canvas(out)
         val band = android.graphics.Path()
-        listOf(0f to 208f, 80f to 168f, 94f to 151.7f, 94f to 189.2f, 90f to 192.3f, 70f to 200f, 50f to 215.8f, 50f to 264f, 0f to 264f).forEachIndexed { n, (x, y) ->
+        listOf(0f to 208f, 80f to 168f, 108f to 151.7f, 108f to 189.2f, 90f to 192.3f, 70f to 200f, 50f to 215.8f, 50f to 264f, 0f to 264f).forEachIndexed { n, (x, y) ->
             if (n == 0) band.moveTo(x * kx, y * ky) else band.lineTo(x * kx, y * ky)
         }
         band.close()
@@ -3974,7 +3974,14 @@ class MainActivity : Activity() {
                 background = Hud.Plate(Hud.INK, Hud.LINE_STRONG, cut = ui.dp(12f), stroke = ui.dp(1f), offset = 0f)
                 setPadding(ui.dpi(6), ui.dpi(10), ui.dpi(6), ui.dpi(6))
             }
-            val pic = ImageView(this@MainActivity).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+            val pic = ImageView(this@MainActivity).apply {
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                // (1.13.11, Emma: «el traje navideño sale oscuro») as bright as her shader shows her (wardrobe.js: brightness 1.3, saturate 1.2)
+                colorFilter = android.graphics.ColorMatrixColorFilter(android.graphics.ColorMatrix().apply {
+                    setSaturation(1.2f)
+                    postConcat(android.graphics.ColorMatrix(floatArrayOf(1.3f, 0f, 0f, 0f, 0f, 0f, 1.3f, 0f, 0f, 0f, 0f, 0f, 1.3f, 0f, 0f, 0f, 0f, 0f, 1f, 0f)))
+                })
+            }
             stage.addView(pic, FrameLayout.LayoutParams(MATCH_PARENT, ui.dpi(250)))
             val count = ui.text("", 10f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.12f }
             stage.addView(count, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.END).apply {

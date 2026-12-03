@@ -13,6 +13,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Brazo copiado:** en todos los trajes el brazo llega hasta el cuerpo, sin hueco en el hombro (vestuario y Capri flotante).
 - **Skins:** botón «Actualizar mis skins» en la tienda, y tras cada actualización la app vuelve a bajar tus skins y limpia lo guardado.
 - **Skins de la comunidad:** si una skin tiene los ojos pero un hueco bajo ellos (como Pegasus), ahora se rellena con la base oscura de la cara de Capri y ya no se ve transparente.
+- **Personalizar:** el carrusel del vestuario muestra los conjuntos con el brazo pegado al cuerpo y con el brillo de siempre (el navideño se veía apagado).
 
 ## 1.13.10
 
