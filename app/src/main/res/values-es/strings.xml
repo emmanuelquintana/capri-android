@@ -1116,4 +1116,5 @@
     <string name="cast_mirror">Su cara ocupa ahora esta pantalla. Una tele que duplica tu teléfono (Smart View, Chromecast…) también la muestra: usa «Conectar a una tele».</string>
     <string name="cast_connect">Conectar a una tele</string>
     <string name="circle_failed">No pude congelar la pantalla. Permite que Capri vea tu pantalla (acepta el aviso del sistema) e inténtalo de nuevo.</string>
+    <string name="ears_onlyme_teach">«Solo mi voz» está activo pero aún no conoce tu voz. Dile «Capri, hola» 3 veces cerca del teléfono y sin nada sonando; mientras tanto responde a todos.</string>
 </resources>

@@ -1116,4 +1116,5 @@
     <string name="cast_mirror">Son visage remplit maintenant cet écran. Une télé qui duplique ton téléphone (Smart View, Chromecast…) l\'affiche aussi : utilise « Connecter à une télé ».</string>
     <string name="cast_connect">Connecter à une télé</string>
     <string name="circle_failed">Je n\'ai pas pu figer l\'écran. Autorise Capri à voir ton écran (accepte la demande du système) et réessaie.</string>
+    <string name="ears_onlyme_teach">« Seulement ma voix » est activé mais elle ne connaît pas encore ta voix. Dis « Capri, salut » 3 fois près du téléphone sans rien qui joue ; d\'ici là, elle répond à tout le monde.</string>
 </resources>

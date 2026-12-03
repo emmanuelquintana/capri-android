@@ -2,7 +2,7 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
-## 1.13.6
+## 1.13.8
 
 - **✨ Novità**
 - **Modalità diretta: verifica la connessione:** un pulsante nelle impostazioni perché Capri ti dica a voce se la chat della tua diretta si collega, o perché no.
@@ -10,6 +10,21 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Kick in modalità diretta:** incolla il link del tuo canale Kick, senza chiave, e Capri legge la chat.
 - **🛠 Errori corretti**
 - **TikTok in modalità diretta:** TikTok non permette di leggere la sua chat senza chiave, quindi Capri legge i commenti che si vedono sul tuo schermo. Prima non leggeva nulla e diceva che non eri in diretta.
+
+## 1.13.7
+
+- **🛠 Errori corretti**
+- **Messaggi lunghi:** Capri ora legge per intero i messaggi lunghi della chat (prima si fermava alle prime frasi).
+- **Numeri:** cifre come 1.234 o 3,5 vengono lette come un unico numero e non si spezzano più a metà.
+- **Voce di Capri:** se la connessione cade un attimo, riprova invece di tagliare la risposta o passare per un po’ alla voce del telefono.
+- **Microfono:** Capri capisce meglio le voci basse o lontane.
+
+## 1.13.6
+
+- **🛠 Errori corretti**
+- **Guarda ora lo schermo:** ora scatta lo schermo in cui eri, non il menu di Capri; l’attesa scelta conta dopo il permesso di cattura, e Capri aspetta un momento che l’avviso si chiuda prima di catturare.
+- **Suono delle altre app:** gli sticker sonori di WhatsApp e altri suoni brevi non vengono più silenziati quando Capri apre il microfono.
+- **«Solo la mia voce»:** finché Capri non conosce la tua voce risponde normalmente a tutti (non resta più muta) e ti spiega una volta come insegnargliela.
 
 ## 1.13.5
 

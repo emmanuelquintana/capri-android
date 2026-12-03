@@ -1101,4 +1101,5 @@
     <string name="cast_mirror">Khuôn mặt cô ấy giờ chiếm cả màn hình này. TV phản chiếu điện thoại (Smart View, Chromecast…) cũng sẽ hiển thị: dùng “Kết nối với TV”.</string>
     <string name="cast_connect">Kết nối với TV</string>
     <string name="circle_failed">Mình không đóng băng được màn hình. Hãy cho phép Capri nhìn màn hình (chấp nhận thông báo của hệ thống) rồi thử lại.</string>
+    <string name="ears_onlyme_teach">“Chỉ giọng của tôi” đang bật nhưng cô ấy chưa biết giọng bạn. Hãy nói “Capri, xin chào” 3 lần gần điện thoại khi không có gì phát; trong lúc đó cô ấy trả lời mọi người.</string>
 </resources>

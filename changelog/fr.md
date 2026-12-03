@@ -2,7 +2,7 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
-## 1.13.6
+## 1.13.8
 
 - **✨ Nouveautés**
 - **Mode direct : vérifier la connexion :** un bouton dans les réglages pour que Capri te dise à voix haute si le chat de ton direct se connecte, ou pourquoi pas.
@@ -10,6 +10,21 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Kick en mode direct :** colle le lien de ta chaîne Kick, sans clé, et Capri lit son chat.
 - **🛠 Bugs corrigés**
 - **TikTok en mode direct :** TikTok ne permet pas de lire son chat sans clé, donc Capri lit les commentaires affichés sur ton écran. Avant, elle ne lisait rien et disait que tu n'étais pas en direct.
+
+## 1.13.7
+
+- **🛠 Bugs corrigés**
+- **Messages longs:** Capri lit maintenant en entier les longs messages du chat (avant, elle s’arrêtait aux premières phrases).
+- **Nombres:** les chiffres comme 1 234 ou 3,5 sont lus comme un seul nombre et ne sont plus coupés en deux.
+- **Voix de Capri:** si la connexion saute un instant, elle réessaie au lieu de couper la réponse ou de passer un moment à la voix du téléphone.
+- **Micro:** Capri comprend mieux les voix faibles ou lointaines.
+
+## 1.13.6
+
+- **🛠 Bugs corrigés**
+- **Regarde mon écran maintenant:** elle prend maintenant la photo de l’écran où tu étais, et non du menu de Capri ; l’attente que tu choisis compte après l’autorisation de capture, et Capri attend un instant que la fenêtre se ferme avant de capturer.
+- **Son des autres applis:** les stickers sonores de WhatsApp et les autres sons courts ne sont plus coupés quand Capri ouvre le micro.
+- **« Seulement ma voix »:** tant que Capri ne connaît pas ta voix, elle répond normalement à tout le monde (elle ne reste plus muette) et t’explique une fois comment la lui apprendre.
 
 ## 1.13.5
 

@@ -2,7 +2,7 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
-## 1.13.6
+## 1.13.8
 
 - **✨ What's new**
 - **Live mode: check the connection:** a button in Settings so Capri tells you out loud whether your live's chat connects, or why not.
@@ -10,6 +10,21 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Kick in live mode:** paste your Kick channel link, no key, and Capri reads its chat.
 - **🛠 Bugs fixed**
 - **TikTok in live mode:** TikTok doesn't allow reading its chat without a key, so Capri reads the comments shown on your screen. Before, she read nothing and said you weren't live.
+
+## 1.13.7
+
+- **🛠 Bugs fixed**
+- **Long messages:** Capri now reads long chat messages in full (before, she stopped after the first sentences).
+- **Numbers:** figures like 1,234 or 3.5 are read as one number and are no longer split in half.
+- **Capri’s voice:** if the connection drops for a moment she tries again instead of cutting the answer or switching to the phone’s voice for a while.
+- **Microphone:** Capri understands quiet or distant voices better.
+
+## 1.13.6
+
+- **🛠 Bugs fixed**
+- **Look at my screen now:** it now takes the picture of the screen you were on, not of Capri’s menu; the wait you choose now counts after the capture permission, and Capri waits a moment for the prompt to close before capturing.
+- **Sound from other apps:** WhatsApp sound stickers and other short sounds are no longer muted when Capri opens the microphone.
+- **“Only my voice”:** while Capri doesn’t know your voice yet she answers everyone normally (she no longer goes silent) and tells you once how to teach her.
 
 ## 1.13.5
 

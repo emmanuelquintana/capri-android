@@ -2,7 +2,7 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
-## 1.13.6
+## 1.13.8
 
 - **✨ Neu**
 - **Live-Modus: Verbindung prüfen:** Ein Knopf in den Einstellungen, damit Capri dir laut sagt, ob der Chat deines Lives verbunden ist – oder warum nicht.
@@ -10,6 +10,21 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Kick im Live-Modus:** Füge den Link deines Kick-Kanals ein, ohne Schlüssel, und Capri liest den Chat.
 - **🛠 Behobene Fehler**
 - **TikTok im Live-Modus:** TikTok erlaubt das Lesen seines Chats nicht ohne Schlüssel, also liest Capri die Kommentare auf deinem Bildschirm. Vorher las sie nichts und sagte, du seist nicht live.
+
+## 1.13.7
+
+- **🛠 Behobene Fehler**
+- **Lange Nachrichten:** Capri liest lange Chat-Nachrichten jetzt vollständig vor (vorher hörte sie nach den ersten Sätzen auf).
+- **Zahlen:** Zahlen wie 1.234 oder 3,5 werden als eine Zahl gelesen und nicht mehr in der Mitte geteilt.
+- **Capris Stimme:** bricht die Verbindung kurz ab, versucht sie es erneut, statt die Antwort abzuschneiden oder eine Weile auf die Handystimme zu wechseln.
+- **Mikrofon:** Capri versteht leise oder entfernte Stimmen besser.
+
+## 1.13.6
+
+- **🛠 Behobene Fehler**
+- **Schau jetzt auf meinen Bildschirm:** sie fotografiert jetzt den Bildschirm, auf dem du warst, und nicht Capris Menü; die gewählte Wartezeit zählt nach der Aufnahmeerlaubnis, und Capri wartet kurz, bis die Abfrage geschlossen ist.
+- **Ton anderer Apps:** Ton-Sticker von WhatsApp und andere kurze Töne werden nicht mehr stummgeschaltet, wenn Capri das Mikrofon öffnet.
+- **„Nur meine Stimme“:** solange Capri deine Stimme noch nicht kennt, antwortet sie allen normal (sie bleibt nicht mehr stumm) und erklärt dir einmal, wie du sie ihr beibringst.
 
 ## 1.13.5
 

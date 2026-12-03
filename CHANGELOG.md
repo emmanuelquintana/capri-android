@@ -3,7 +3,7 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
-## 1.13.6
+## 1.13.8
 
 - **✨ Novedades**
 - **Modo directo: verificar conexión:** un botón en Ajustes para que Capri te diga en voz alta si el chat de tu directo conecta, o por qué no.
@@ -11,6 +11,21 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Kick en el modo directo:** pega el enlace de tu canal de Kick, sin clave, y Capri lee su chat.
 - **🛠 Errores corregidos**
 - **TikTok en el modo directo:** TikTok no permite leer su chat sin clave, así que Capri lee los comentarios que se ven en tu pantalla. Antes se quedaba sin leer y decía que no estabas en vivo.
+
+## 1.13.7
+
+- **🛠 Errores corregidos**
+- **Mensajes largos:** Capri ahora lee completos los mensajes largos del chat (antes se quedaba en las primeras frases).
+- **Números:** las cifras como 1.234 o 3,5 se leen como un solo número y ya no se parten a la mitad.
+- **Voz de Capri:** si la conexión falla un instante, reintenta en vez de cortar la respuesta o cambiar un rato a la voz del teléfono.
+- **Micrófono:** Capri entiende mejor las voces bajas o lejanas.
+
+## 1.13.6
+
+- **🛠 Errores corregidos**
+- **Mira mi pantalla ahora:** ya toma la foto de la pantalla donde estabas y no del menú de Capri; el tiempo de espera que eliges ahora cuenta después del permiso de captura, y Capri espera un momento a que se cierre el aviso antes de capturar.
+- **Sonido de otras apps:** los stickers con sonido de WhatsApp y otros audios cortos ya no se silencian cuando Capri abre el micrófono.
+- **«Solo mi voz»:** mientras Capri aún no conoce tu voz responde a todos con normalidad (ya no se queda sin responder) y te explica una vez cómo enseñársela.
 
 ## 1.13.5
 

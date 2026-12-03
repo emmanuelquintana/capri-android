@@ -1105,4 +1105,5 @@
     <string name="cast_mirror">Il suo viso ora riempie questo schermo. Una TV che duplica il telefono (Smart View, Chromecast…) lo mostra anche: usa «Collega a una TV».</string>
     <string name="cast_connect">Collega a una TV</string>
     <string name="circle_failed">Non sono riuscita a congelare lo schermo. Consenti a Capri di vedere lo schermo (accetta l\'avviso del sistema) e riprova.</string>
+    <string name="ears_onlyme_teach">«Solo la mia voce» è attivo ma non conosce ancora la tua voce. Di’ «Capri, ciao» 3 volte vicino al telefono senza niente in riproduzione; nel frattempo risponde a tutti.</string>
 </resources>

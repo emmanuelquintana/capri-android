@@ -1117,4 +1117,5 @@
     <string name="cast_mirror">Her face now fills this screen. A TV that mirrors your phone (Smart View, Chromecast…) shows it too: use “Connect to a TV”.</string>
     <string name="cast_connect">Connect to a TV</string>
     <string name="circle_failed">I couldn\'t freeze the screen. Allow Capri to see your screen (accept the system prompt) and try again.</string>
+    <string name="ears_onlyme_teach">“Only my voice” is on but she doesn\'t know your voice yet. Say “Capri, hello” 3 times near the phone with nothing playing; until then she answers everyone.</string>
 </resources>

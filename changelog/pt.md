@@ -2,7 +2,7 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
-## 1.13.6
+## 1.13.8
 
 - **✨ Novidades**
 - **Modo live: verificar a conexão:** um botão nos Ajustes para a Capri te dizer em voz alta se o chat da sua live conecta, ou por que não.
@@ -10,6 +10,21 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Kick no modo live:** cole o link do seu canal da Kick, sem chave, e a Capri lê o chat.
 - **🛠 Erros corrigidos**
 - **TikTok no modo live:** o TikTok não permite ler o chat sem chave, então a Capri lê os comentários que aparecem na sua tela. Antes ela não lia nada e dizia que você não estava ao vivo.
+
+## 1.13.7
+
+- **🛠 Erros corrigidos**
+- **Mensagens longas:** a Capri agora lê as mensagens longas do chat por inteiro (antes parava nas primeiras frases).
+- **Números:** valores como 1.234 ou 3,5 são lidos como um número só e não são mais cortados ao meio.
+- **Voz da Capri:** se a conexão cai por um instante, ela tenta de novo em vez de cortar a resposta ou trocar um tempo para a voz do celular.
+- **Microfone:** a Capri entende melhor vozes baixas ou distantes.
+
+## 1.13.6
+
+- **🛠 Erros corrigidos**
+- **Olha minha tela agora:** agora tira a foto da tela em que você estava, e não do menu da Capri; a espera que você escolhe conta depois da permissão de captura, e a Capri espera um instante o aviso fechar antes de capturar.
+- **Som de outros apps:** os stickers com som do WhatsApp e outros sons curtos não ficam mais mudos quando a Capri abre o microfone.
+- **«Só a minha voz»:** enquanto a Capri ainda não conhece sua voz, ela responde a todos normalmente (não fica mais sem responder) e explica uma vez como ensiná-la.
 
 ## 1.13.5
 

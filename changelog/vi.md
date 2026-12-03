@@ -2,7 +2,7 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
-## 1.13.6
+## 1.13.8
 
 - **✨ Tính năng mới**
 - **Chế độ live: kiểm tra kết nối:** một nút trong Cài đặt để Capri nói to xem chat buổi live của bạn có kết nối không, hoặc vì sao không.
@@ -10,6 +10,21 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Kick trong chế độ live:** dán liên kết kênh Kick, không cần khóa, và Capri đọc chat của nó.
 - **🛠 Đã sửa lỗi**
 - **TikTok trong chế độ live:** TikTok không cho đọc chat nếu không có khóa, nên Capri đọc bình luận hiện trên màn hình của bạn. Trước đây cô ấy không đọc gì và nói bạn không phát trực tiếp.
+
+## 1.13.7
+
+- **🛠 Đã sửa lỗi**
+- **Tin nhắn dài:** Capri giờ đọc trọn các tin nhắn dài trong chat (trước đây cô ấy dừng sau vài câu đầu).
+- **Số:** các số như 1.234 hay 3,5 được đọc thành một số và không còn bị cắt đôi.
+- **Giọng Capri:** nếu kết nối chập chờn một lúc, cô ấy thử lại thay vì cắt câu trả lời hay tạm đổi sang giọng điện thoại.
+- **Micrô:** Capri nghe rõ hơn giọng nhỏ hoặc ở xa.
+
+## 1.13.6
+
+- **🛠 Đã sửa lỗi**
+- **Nhìn màn hình ngay:** giờ chụp đúng màn hình bạn đang ở, không phải menu của Capri; thời gian chờ bạn chọn tính sau khi cấp quyền chụp, và Capri đợi hộp thoại đóng lại rồi mới chụp.
+- **Âm thanh của ứng dụng khác:** sticker có tiếng của WhatsApp và các âm thanh ngắn khác không còn bị tắt tiếng khi Capri mở micrô.
+- **“Chỉ giọng của tôi”:** khi Capri chưa biết giọng bạn, cô ấy trả lời mọi người bình thường (không còn im lặng) và hướng dẫn bạn một lần cách dạy giọng.
 
 ## 1.13.5
 
