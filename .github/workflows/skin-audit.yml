@@ -1,6 +1,8 @@
 name: Revisar skins
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/audit-compare]
   schedule:
     - cron: '17 9 * * *'
 jobs:

@@ -24,7 +24,13 @@ SPRITE = open(os.path.join(os.path.dirname(__file__), '../../app/src/main/assets
 for needle in ['159 + (98 - x) * 0.5 - 10 * Math.min(1, Math.max(0, (x - 80) / 18))', 'uRaise > 0.0 ? 101.0 : 94.0', 'rigid = this.own === true']:
     if needle not in SPRITE:
         print('sprite.js cambió, y la web (skins-admin.ts armBand) y este revisor copian su franja:', needle); sys.exit(2)
-BAND_RAISED = np.vectorize(lambda x, y: band(x + .5, y + .5) if False else (x + .5 <= 101 and y + .5 <= 264 and (159 - 28 + (98 - x - .5) * .5 - 10 * min(1, max(0, (x + .5 - 80) / 18))) <= y + .5 <= (264 if x + .5 < 50 else 178 + (98 - x - .5) * .62 + 8 * min(1, max(0, (98 - x - .5) / 48)) + 8 * min(1, max(0, (x + .5 - 70) / 20)))))(xx, yy)
+def band_raised(x, y):
+    x += .5; y += .5
+    if x > 101 or y > 264: return False
+    top = 159 - 28 + (98 - x) * .5 - 10 * min(1, max(0, (x - 80) / 18))
+    bot = 264 if x < 50 else 178 + (98 - x) * .62 + 8 * min(1, max(0, (98 - x) / 48)) + 8 * min(1, max(0, (x - 70) / 20))
+    return top <= y <= bot
+BAND_RAISED = np.vectorize(band_raised)(xx, yy)
 rows, report, fails = [], [], 0
 for s in skins:
     problems = []
@@ -51,7 +57,7 @@ for s in skins:
         if not own2:
             arm = np.where(BAND_RAISED, mine, 0)
             mir = np.zeros_like(arm)
-            mir[:, 1:235] = arm[:, 0:234][:, ::-1][:, :234] if False else arm[:, ::-1][:, 5:240]
+            mir[:, :235] = arm[:, ::-1][:, 5:240]  # x -> 234 - x, como lo hace la web
             want = np.maximum(mine, mir)
         diff = float((np.abs(pv - want) > 100).mean())
         if diff > 0.02: problems.append(f'la vista previa no coincide con la skin puesta ({diff:.1%} de la imagen)')
