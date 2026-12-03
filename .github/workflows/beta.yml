@@ -77,7 +77,7 @@ jobs:
           REF: ${{ github.ref_name }}
         run: |
           case "$REF" in
-            next) CHANNEL=next ;;
+            next|claude/project-thread-vjzuc9) CHANNEL=next ;;
             codex/voz-musica-ajustes) CHANNEL=codex ;;
             codex/chromebook-voz-musica) CHANNEL=chromebook ;;
             *) exit 1 ;;
@@ -102,7 +102,7 @@ jobs:
           REF: ${{ github.ref_name }}
         run: |
           case "$REF" in
-            next) TAG=beta ;;
+            next|claude/project-thread-vjzuc9) TAG=beta ;;
             codex/voz-musica-ajustes) TAG=beta-codex ;;
             codex/chromebook-voz-musica) TAG=beta-chromebook ;;
             *) echo "::error::Rama sin canal beta"; exit 1 ;;
