@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.13.5
+
+- **🛠 Erros corrigidos**
+- **Skins da comunidade:** as skins que já vêm com os dois braços não mostram mais um terceiro braço; aparecem como foram desenhadas.
+
 ## 1.13.4
 
 - **🛠 Erros corrigidos**
