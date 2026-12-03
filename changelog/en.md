@@ -2,6 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.10
+
+- **🛠 Bugs fixed**
+- **Skins:** in the wardrobe and store thumbnails, the hair and hat are no longer cut off at the top or sides.
+- **Player:** it no longer says «0 songs» when you do have music; the count updates once your list loads.
+
 ## 1.13.9
 
 - **🛠 Bugs fixed**

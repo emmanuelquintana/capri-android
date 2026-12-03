@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.13.10
+
+- **🛠 Errores corregidos**
+- **Skins:** en las miniaturas del vestuario y de la tienda, el pelo y el gorro ya no se recortan por arriba ni por los lados.
+- **Reproductor:** ya no dice «0 canciones» cuando sí tienes música; el número se actualiza al cargar tu lista.
+
 ## 1.13.9
 
 - **🛠 Errores corregidos**

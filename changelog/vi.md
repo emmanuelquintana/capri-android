@@ -2,6 +2,12 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.10
+
+- **🛠 Lỗi đã sửa**
+- **Skin:** ở ảnh thu nhỏ trong tủ đồ và cửa hàng, tóc và mũ không còn bị cắt ở trên hay hai bên.
+- **Trình phát:** không còn báo «0 bài» khi bạn đã có nhạc; số bài cập nhật khi danh sách tải xong.
+
 ## 1.13.9
 
 - **🛠 Lỗi đã sửa**

@@ -752,6 +752,12 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const result = await call('list');
     if (!alive || source !== 'local') return;
     items = Array.isArray(result) ? result : [];
+    drawCollections(); // (1.13.10) the home's counts were drawn before the songs arrived and kept saying "0 canciones"
+    if (view === 'list') {
+      const count = selectedList === 'favorites' ? collections.favorites.length : collections.playlists.find((entry) => entry.id === selectedList)?.tracks.length ?? items.length;
+      const info = listHead.querySelector('.music-listinfo p');
+      if (info) info.textContent = `${count} ${t.songs}`;
+    }
     renderList();
   }
 
