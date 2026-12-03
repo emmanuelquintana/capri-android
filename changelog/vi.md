@@ -2,6 +2,14 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.7
+
+- **🛠 Đã sửa lỗi**
+- **Tin nhắn dài:** Capri giờ đọc trọn các tin nhắn dài trong chat (trước đây cô ấy dừng sau vài câu đầu).
+- **Số:** các số như 1.234 hay 3,5 được đọc thành một số và không còn bị cắt đôi.
+- **Giọng Capri:** nếu kết nối chập chờn một lúc, cô ấy thử lại thay vì cắt câu trả lời hay tạm đổi sang giọng điện thoại.
+- **Micrô:** Capri nghe rõ hơn giọng nhỏ hoặc ở xa.
+
 ## 1.13.6
 
 - **🛠 Đã sửa lỗi**

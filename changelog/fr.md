@@ -2,6 +2,14 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.7
+
+- **🛠 Bugs corrigés**
+- **Messages longs:** Capri lit maintenant en entier les longs messages du chat (avant, elle s’arrêtait aux premières phrases).
+- **Nombres:** les chiffres comme 1 234 ou 3,5 sont lus comme un seul nombre et ne sont plus coupés en deux.
+- **Voix de Capri:** si la connexion saute un instant, elle réessaie au lieu de couper la réponse ou de passer un moment à la voix du téléphone.
+- **Micro:** Capri comprend mieux les voix faibles ou lointaines.
+
 ## 1.13.6
 
 - **🛠 Bugs corrigés**

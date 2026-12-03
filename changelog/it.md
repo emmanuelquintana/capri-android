@@ -2,6 +2,14 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.13.7
+
+- **🛠 Errori corretti**
+- **Messaggi lunghi:** Capri ora legge per intero i messaggi lunghi della chat (prima si fermava alle prime frasi).
+- **Numeri:** cifre come 1.234 o 3,5 vengono lette come un unico numero e non si spezzano più a metà.
+- **Voce di Capri:** se la connessione cade un attimo, riprova invece di tagliare la risposta o passare per un po’ alla voce del telefono.
+- **Microfono:** Capri capisce meglio le voci basse o lontane.
+
 ## 1.13.6
 
 - **🛠 Errori corretti**

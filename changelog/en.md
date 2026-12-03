@@ -2,6 +2,14 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.7
+
+- **🛠 Bugs fixed**
+- **Long messages:** Capri now reads long chat messages in full (before, she stopped after the first sentences).
+- **Numbers:** figures like 1,234 or 3.5 are read as one number and are no longer split in half.
+- **Capri’s voice:** if the connection drops for a moment she tries again instead of cutting the answer or switching to the phone’s voice for a while.
+- **Microphone:** Capri understands quiet or distant voices better.
+
 ## 1.13.6
 
 - **🛠 Bugs fixed**
