@@ -2,6 +2,20 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.13.4
+
+- **🛠 Behobene Fehler**
+- **„Oye Capri“ erfindet keine Befehle mehr:** bei Lärm oder Videos im Hintergrund schreibt sie nicht mehr Dinge wie „Wecker Wecker Wecker“ und tut nichts, worum du nicht gebeten hast.
+- **„Nur meine Stimme“:** du bringst ihr deine Stimme jetzt gezielt bei (sag 3-mal „Capri, hallo“, ohne laufenden Fernseher oder Videos) und sie lernt nicht mehr die Stimme eines Videos; solange sie dich nicht kennt, ignoriert sie alle. Wer es an hatte, bringt ihr die Stimme einmal neu bei.
+- **Ganze Sätze beim Sprechen:** eine kurze Pause mitten im Satz schneidet den Rest nicht mehr ab.
+- **Andere Apps bei eingeschalteter Capri:** der Ton anderer Apps und die Ton-Sticker von WhatsApp sind wieder zu hören.
+- **Anrufe und Android Auto:** Capri gibt das Mikrofon sofort frei, wenn ein Anruf kommt oder du anrufst und wenn das Auto verbunden ist; kein doppelter Ton und kein Echo mehr für den Gesprächspartner.
+- **Musik:** „öffne meine Musik-App“ funktioniert jetzt, und „spiel Musik von …“ nutzt die gewählte Musik-App statt YouTube zu öffnen. Es ist jetzt eine einzige Einstellung.
+- **Community-Skins:** Skins mit roten Haaren, wie Ichigo, füllen sich nicht mehr mit weißen Punkten und ändern die Farbe nicht mehr; sie sehen aus, wie sie gezeichnet wurden.
+- **Auf den Fernseher übertragen:** funktioniert mit jedem Fernseher, auch wenn er nur den Handybildschirm spiegelt (Smart View, Chromecast): ihr Gesicht füllt den Bildschirm, und es gibt eine Schaltfläche „Mit einem Fernseher verbinden“.
+- **KI ausgelastet:** die Meldung, wenn die kostenlose KI überlastet ist, erklärt jetzt, was passiert ist und was zu tun ist (ein paar Sekunden warten oder den eigenen kostenlosen Schlüssel verbinden).
+- **Kreis zum Suchen:** wenn Capri deinen Bildschirm noch nicht sehen kann, sagt sie es jetzt und fragt nach der Erlaubnis, statt nichts zu tun.
+
 ## 1.13.3
 
 - **🛠 Behobene Fehler**

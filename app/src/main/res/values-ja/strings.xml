@@ -759,11 +759,11 @@
     <string name="skin_bad">PNG 画像にしてね。</string>
     <string name="skin_ok">送ったよ！Emmaが見てくれます。</string>
     <string name="ears_onlyme">自分の声だけ</string>
-    <string name="ears_onlyme_how">最初の3回呼ぶとあなたの声を覚え、その後は他の声（テレビや周りの人）で呼ばれても反応しません。パッシブリスニングで動作し、13MBの小さなモデルを一度だけダウンロードします。データはスマホの中だけ。</string>
-    <string name="ears_onlyme_learning">声を覚えています：%1$d / %2$d。呼んでみて：「カプリ、こんにちは」</string>
+    <string name="ears_onlyme_how">オンにすると声を覚えます。スマホの近くで、テレビや動画が流れていない状態で「カプリ、こんにちは」と3回言ってね。他の人の声や他の音が鳴っている間は覚えません。覚えるまでは誰の声も無視します。パッシブリスニングで動作し、13MBの小さなモデルを一度だけダウンロードします。データはスマホの中だけ。</string>
+    <string name="ears_onlyme_learning">声を覚えています：%1$d / %2$d。何も流れていない状態でスマホの近くで：「カプリ、こんにちは」</string>
     <string name="ears_onlyme_ready">あなたの声を覚えました。</string>
     <string name="ears_onlyme_forget">声を忘れる</string>
-    <string name="ears_onlyme_forgot">OK：次の3回でまた声を覚えます。</string>
+    <string name="ears_onlyme_forgot">OK：次の3回の呼びかけで、また声を覚えます（何も流れていない状態で）。</string>
     <string name="skin_title">自分だけのCapriを作ろう</string>
     <string name="skin_how">彼女の衣装をデザインしよう: 高画質のデザインをダウンロードして、その上に衣装を描いて PNG を送ってね。</string>
     <string name="skin_rules">1. 彼女のデザイン(高画質の PNG)をダウンロード。\n2. 好きなお絵かきアプリで彼女に衣装を描く。服だけ: 髪・目・肌はそのまま。\n3. 「デザインを送る」から衣装の PNG を送る。\n\nEmma が仕上げてアプリ用に作ります。採用されたら、あなたの名前入りでアップデートに登場します。</string>
@@ -951,10 +951,10 @@
     <string name="eleven_voice">ElevenLabsの声</string>
     <string name="eleven_voice_how">ElevenLabsアカウントの声のIDを貼り付けてください（ボイスライブラリの「ID」）。</string>
     <string name="cast_title">別の画面に映す</string>
-    <string name="cast_how">テレビやモニター（HDMI、USB-C、ワイヤレスディスプレイ）をつなぐと、その画面いっぱいに顔が表示され、話すと動いて言葉も出ます。Capriをオンにしておいてください。</string>
+    <string name="cast_how">彼女の顔を大きく表示します。HDMI/USB-C ケーブルやワイヤレスディスプレイならその画面に、テレビがスマホをミラーリングするだけの場合（Smart View、Chromecast）はスマホ画面いっぱいに表示され、テレビにも映ります。Capriが起動している必要があります。</string>
     <string name="cast_start">顔を映す</string>
     <string name="cast_stop">映すのをやめる</string>
-    <string name="cast_none">別の画面が見つかりません。HDMI、USB-C、ワイヤレスで接続してもう一度お試しください。</string>
+    <string name="cast_none">開始できませんでした。テレビに接続（「テレビに接続」）してからもう一度お試しください。</string>
     <string name="cast_need_capri">先にCapriを起動してください。</string>
     <string name="notice_read">読み上げ</string>
     <string name="notice_read_how">通知の送り主を声で教えます。「全文」ではメッセージも読み上げます（周りに人がいるときは避けてください）。6秒に1回まで、内容を隠す通知は読みません。</string>
@@ -1089,4 +1089,8 @@
     <string name="scan_r_vt_error">VirusTotalに問い合わせできませんでした</string>
     <string name="scan_r_type_runs">これはプログラムです。入手元を信頼できる場合だけ開いてください</string>
     <string name="scan_r_type_disguised">名前が別の種類のファイルを装っています</string>
+    <string name="music_search_unsupported">%1$sを開きましたが、ここからは曲を検索できません。そちらで「%2$s」を探してね。</string>
+    <string name="cast_mirror">彼女の顔がこの画面いっぱいに表示されます。スマホをミラーリングしているテレビ（Smart View、Chromecast など）にも映ります。「テレビに接続」を使ってね。</string>
+    <string name="cast_connect">テレビに接続</string>
+    <string name="circle_failed">画面を止められませんでした。Capriに画面の表示を許可して（システムの確認を承認）、もう一度お試しください。</string>
 </resources>

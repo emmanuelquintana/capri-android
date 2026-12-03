@@ -90,6 +90,9 @@ class MainActivity : Activity() {
             val names = (listOf(getString(R.string.settings_pref_default)) + apps.map { it.second }).toTypedArray()
             android.app.AlertDialog.Builder(this).setTitle(title).setItems(names) { _, i ->
                 CapriSettings.set(this, key, if (i == 0) "" else apps[i - 1].first)
+                // (1.13.4) the music app is also where the songs you ask for play: one setting, not two that disagree
+                if (key == "musicPkg") CapriSettings.set(this, "musicApp", when (val pk = if (i == 0) "" else apps[i - 1].first) {
+                    "" -> "youtube"; "com.spotify.music" -> "spotify"; "com.google.android.apps.youtube.music" -> "ytmusic"; "com.google.android.youtube" -> "youtube"; else -> "app" })
                 btn.postDelayed({ draw() }, 300)
             }.show()
         }
@@ -1721,13 +1724,18 @@ class MainActivity : Activity() {
             fun castLabel() = getString(if (CastScreen.active) R.string.cast_stop else R.string.cast_start).uppercase()
             castBtn = ui.button(getString(R.string.cast_start), Ui.Kind.LINE) {
                 val svc = CapriService.current
-                when {
-                    svc == null -> Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
-                    !CastScreen.toggle(svc) -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+                if (svc == null) Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
+                else when (CastScreen.toggle(svc, this@MainActivity)) {
+                    "mirror" -> Toast.makeText(this@MainActivity, R.string.cast_mirror, Toast.LENGTH_LONG).show() // her face fills this screen (and a mirroring TV)
+                    "fail" -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
                 }
                 castBtn.postDelayed({ castBtn.text = castLabel() }, 300)
             }
             addView(castBtn, ui.block(6))
+            // (1.13.4) the system's own screen to connect a TV (Smart View, Chromecast…)
+            addView(ui.button(getString(R.string.cast_connect), Ui.Kind.LINE) {
+                if (!CastScreen.openConnect(this@MainActivity)) Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+            }, ui.block(6))
 
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)

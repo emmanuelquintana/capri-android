@@ -454,6 +454,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       }
       c.own2 = own;
       c.raise = !own && l.outfit.startsWith('c-') ? 28 : 0; // (1.13.1) a community skin's arm may be drawn higher than hers
+      c.community = l.outfit.startsWith('c-'); // (1.13.4) her red-hair look and mane movement are for HER drawing, not for theirs
       upload(c);
       style();
     }).catch((err) => console.warn('[capri] wardrobe', err));
@@ -609,6 +610,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     const gl = r.gl;
     r.own = canvas.own2 === true;
     r.raise = canvas.raise || 0;
+    r.community = canvas.community === true;
     r.image = canvas; // (after a GPU reset, this is the picture that goes back)
     if (!gl) return r.onPicture?.(canvas); // the app's own Vestuario screen (closet.js): no shader, a plain canvas
     const tex = gl.getParameter(gl.TEXTURE_BINDING_2D);

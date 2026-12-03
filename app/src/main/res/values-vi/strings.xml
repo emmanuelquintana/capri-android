@@ -759,11 +759,11 @@
     <string name="skin_bad">Phải là ảnh PNG.</string>
     <string name="skin_ok">Đã gửi! Emma sẽ xem.</string>
     <string name="ears_onlyme">Chỉ giọng của tôi</string>
-    <string name="ears_onlyme_how">Cô ấy học giọng bạn 3 lần đầu bạn gọi, sau đó bỏ qua tên mình nói bằng giọng khác (TV, người xung quanh). Dùng với tai thụ động; tải một lần mô hình nhỏ 13 MB. Mọi thứ ở trên điện thoại.</string>
-    <string name="ears_onlyme_learning">Đang học giọng bạn: %1$d / %2$d. Gọi: «Capri, chào».</string>
+    <string name="ears_onlyme_how">Khi bật, cô ấy học giọng của bạn: nói “Capri, xin chào” 3 lần, gần điện thoại, khi không có TV hay video đang phát. Cô ấy không bao giờ học từ giọng khác hay khi có âm thanh khác. Khi chưa biết bạn, cô ấy bỏ qua mọi người. Hoạt động với tai thụ động; tải một lần mô hình nhỏ 13 MB. Ở lại trên điện thoại của bạn.</string>
+    <string name="ears_onlyme_learning">Đang học giọng của bạn: %1$d / %2$d. Nói gần điện thoại khi không có gì phát: “Capri, xin chào”.</string>
     <string name="ears_onlyme_ready">Cô ấy đã biết giọng bạn.</string>
     <string name="ears_onlyme_forget">Quên giọng tôi</string>
-    <string name="ears_onlyme_forgot">Xong: cô ấy sẽ học lại giọng bạn 3 lần gọi tới.</string>
+    <string name="ears_onlyme_forgot">Xong: cô ấy sẽ học lại giọng bạn ở 3 lần gọi tới (khi không có gì phát).</string>
     <string name="skin_title">Tạo Capri của riêng bạn</string>
     <string name="skin_how">Thiết kế trang phục cho cô ấy: tải bản thiết kế chất lượng cao, vẽ trang phục lên cô ấy và gửi PNG.</string>
     <string name="skin_rules">1. Tải bản thiết kế của cô ấy (PNG chất lượng cao).\n2. Vẽ trang phục lên cô ấy bằng bất kỳ app vẽ nào. Chỉ quần áo: tóc, mắt và da giữ nguyên.\n3. Gửi PNG trang phục bằng «Gửi thiết kế của tôi».\n\nEmma sẽ chỉnh sửa và làm nó cho app. Nếu được duyệt, nó sẽ có trong bản cập nhật kèm tên bạn.</string>
@@ -951,10 +951,10 @@
     <string name="eleven_voice">Giọng ElevenLabs</string>
     <string name="eleven_voice_how">Dán ID một giọng trong tài khoản ElevenLabs (trong thư viện giọng, «ID»).</string>
     <string name="cast_title">Chiếu sang màn hình khác</string>
-    <string name="cast_how">Kết nối TV hoặc màn hình (HDMI, USB-C hoặc màn hình không dây), khuôn mặt cô ấy sẽ hiện toàn màn hình đó: cử động khi nói và hiển thị lời cô ấy nói. Capri phải đang bật.</string>
+    <string name="cast_how">Khuôn mặt cô ấy thật lớn: qua cáp HDMI/USB-C hoặc màn hình không dây thì lên màn hình đó; nếu TV chỉ phản chiếu điện thoại (Smart View, Chromecast), nó chiếm màn hình điện thoại và TV hiển thị lại. Capri phải đang bật.</string>
     <string name="cast_start">Chiếu khuôn mặt cô ấy</string>
     <string name="cast_stop">Dừng chiếu</string>
-    <string name="cast_none">Không tìm thấy màn hình khác. Hãy kết nối qua HDMI, USB-C hoặc không dây rồi thử lại.</string>
+    <string name="cast_none">Mình không khởi động được. Hãy kết nối TV (“Kết nối với TV”) rồi thử lại.</string>
     <string name="cast_need_capri">Hãy bật Capri trước.</string>
     <string name="notice_read">Đọc to</string>
     <string name="notice_read_how">Capri nói thông báo từ ai; với «Đầy đủ» cô ấy đọc cả tin nhắn (đừng dùng khi có người xung quanh). Tối đa 6 giây một lần, không đọc thông báo ẩn nội dung.</string>
@@ -1089,4 +1089,8 @@
     <string name="scan_r_vt_error">Không hỏi được VirusTotal</string>
     <string name="scan_r_type_runs">Đây là chương trình: chỉ mở nếu bạn tin nguồn gốc</string>
     <string name="scan_r_type_disguised">Tên giả làm một loại tệp khác</string>
+    <string name="music_search_unsupported">Mình đã mở %1$s, nhưng từ đây cô ấy không tìm bài hát được. Hãy tìm “%2$s” trong đó.</string>
+    <string name="cast_mirror">Khuôn mặt cô ấy giờ chiếm cả màn hình này. TV phản chiếu điện thoại (Smart View, Chromecast…) cũng sẽ hiển thị: dùng “Kết nối với TV”.</string>
+    <string name="cast_connect">Kết nối với TV</string>
+    <string name="circle_failed">Mình không đóng băng được màn hình. Hãy cho phép Capri nhìn màn hình (chấp nhận thông báo của hệ thống) rồi thử lại.</string>
 </resources>

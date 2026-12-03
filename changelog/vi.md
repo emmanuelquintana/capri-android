@@ -2,6 +2,20 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.4
+
+- **🛠 Đã sửa lỗi**
+- **“Oye Capri” không còn tự bịa lệnh:** khi có tiếng ồn hay video chạy nền, cô ấy không còn viết ra những thứ như “báo thức báo thức báo thức” hay làm điều bạn không yêu cầu.
+- **“Chỉ giọng của tôi”:** giờ bạn dạy cô ấy giọng của mình có chủ đích (nói “Capri, xin chào” 3 lần, khi không có TV hay video phát) và cô ấy không còn học giọng trong video; khi chưa biết bạn, cô ấy bỏ qua mọi người. Ai đã bật thì dạy lại giọng một lần.
+- **Câu nói trọn vẹn:** ngừng một chút giữa câu không còn làm mất phần phía sau.
+- **Ứng dụng khác khi Capri đang bật:** âm thanh của ứng dụng khác và sticker có tiếng của WhatsApp nghe được trở lại.
+- **Cuộc gọi và Android Auto:** Capri nhả micrô ngay khi có cuộc gọi đến hoặc bạn gọi đi, và khi xe được kết nối; không còn tiếng bị đôi hay người kia nghe lại giọng mình.
+- **Âm nhạc:** “mở ứng dụng nhạc của tôi” đã dùng được, và “phát nhạc của…” dùng ứng dụng nhạc bạn đã chọn thay vì mở YouTube. Giờ chỉ còn một cài đặt.
+- **Skin của cộng đồng:** skin tóc đỏ như Ichigo không còn đầy chấm trắng hay đổi màu; trông đúng như được vẽ.
+- **Chiếu lên TV:** dùng được với mọi TV, kể cả TV chỉ phản chiếu màn hình điện thoại (Smart View, Chromecast): khuôn mặt cô ấy chiếm cả màn hình, và có nút “Kết nối với TV”.
+- **AI bận:** thông báo khi AI miễn phí quá tải giờ giải thích chuyện gì xảy ra và nên làm gì (đợi vài giây hoặc kết nối khóa miễn phí của riêng bạn).
+- **Khoanh để tìm:** nếu Capri chưa nhìn được màn hình, giờ cô ấy báo cho bạn và xin quyền thay vì không làm gì.
+
 ## 1.13.3
 
 - **🛠 Đã sửa lỗi**

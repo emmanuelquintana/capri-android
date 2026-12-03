@@ -774,11 +774,11 @@
     <string name="skin_bad">Tiene que ser una imagen PNG.</string>
     <string name="skin_ok">¡Enviada! Emma la va a revisar.</string>
     <string name="ears_onlyme">Solo mi voz</string>
-    <string name="ears_onlyme_how">Aprende tu voz las primeras 3 veces que la llamas y después ignora su nombre en otras voces (la tele, la gente a tu alrededor). Funciona con sus oídos pasivos; baja una vez un modelo pequeño de 13 MB. Se queda en tu teléfono.</string>
-    <string name="ears_onlyme_learning">Aprendiendo tu voz: %1$d de %2$d. Llámala: «Capri, hola».</string>
+    <string name="ears_onlyme_how">Al activarlo aprende tu voz: dile «Capri, hola» 3 veces, cerca del teléfono y sin tele ni videos sonando. Nunca aprende de otras voces ni mientras suena otro audio. Mientras no te conozca, ignora a todos. Funciona con sus oídos pasivos; baja una vez un modelo pequeño de 13 MB. Se queda en tu teléfono.</string>
+    <string name="ears_onlyme_learning">Aprendiendo tu voz: %1$d de %2$d. Dila cerca del teléfono y sin nada sonando: «Capri, hola».</string>
     <string name="ears_onlyme_ready">Ya conoce tu voz.</string>
     <string name="ears_onlyme_forget">Olvidar mi voz</string>
-    <string name="ears_onlyme_forgot">Listo: volverá a aprender tu voz las próximas 3 veces que la llames.</string>
+    <string name="ears_onlyme_forgot">Listo: volverá a aprender tu voz en las próximas 3 llamadas (sin nada sonando).</string>
     <string name="skin_title">Crea tu propia Capri</string>
     <string name="skin_how">Diséñale un atuendo: baja su diseño en buena calidad, dibuja tu traje sobre ella y envía el PNG.</string>
     <string name="skin_rules">1. Descarga su diseño (un PNG en buena calidad).\n2. Dibuja tu traje sobre ella en cualquier app de dibujo. Solo ropa: su pelo, ojos y piel se quedan como están.\n3. Envía el PNG de tu traje con «Enviar mi diseño».\n\nEmma lo refina y lo hace para la app. Si se aprueba, sale en una actualización con tu nombre.</string>
@@ -966,10 +966,10 @@
     <string name="eleven_voice">Voz de ElevenLabs</string>
     <string name="eleven_voice_how">Pega el ID de una voz de tu cuenta de ElevenLabs (en tu biblioteca de voces, «ID»).</string>
     <string name="cast_title">Proyectar a otra pantalla</string>
-    <string name="cast_how">Conecta una tele o un monitor (HDMI, USB-C o pantalla inalámbrica) y su cara aparece en toda esa pantalla: se mueve cuando habla y muestra lo que dice. Capri tiene que estar encendida.</string>
+    <string name="cast_how">Su cara, en grande: con cable HDMI/USB-C o pantalla inalámbrica va a esa pantalla; si tu tele solo duplica el teléfono (Smart View, Chromecast), ocupa la pantalla del teléfono y la tele la muestra. Capri tiene que estar encendida.</string>
     <string name="cast_start">Proyectar su cara</string>
     <string name="cast_stop">Dejar de proyectar</string>
-    <string name="cast_none">No encuentro otra pantalla. Conecta una por HDMI, USB-C o pantalla inalámbrica e inténtalo de nuevo.</string>
+    <string name="cast_none">No pude iniciarlo. Conecta una tele («Conectar a una tele») e inténtalo de nuevo.</string>
     <string name="cast_need_capri">Enciende a Capri primero (Iniciar Capri).</string>
     <string name="notice_read">Leer en voz alta</string>
     <string name="notice_read_how">Capri te dice de quién es el aviso; con «Completo» también lee el mensaje (no lo uses si hay gente cerca). Como mucho uno cada 6 segundos, y sin leer los avisos que ocultan su contenido.</string>
@@ -1104,4 +1104,8 @@
     <string name="scan_r_vt_error">No pude preguntar a VirusTotal</string>
     <string name="scan_r_type_runs">Es un programa: ábrelo solo si confías en de dónde viene</string>
     <string name="scan_r_type_disguised">Su nombre finge ser otro tipo de archivo</string>
+    <string name="music_search_unsupported">Abrí %1$s, pero no sabe buscar canciones desde aquí. Busca «%2$s» ahí.</string>
+    <string name="cast_mirror">Su cara ocupa ahora esta pantalla. Una tele que duplica tu teléfono (Smart View, Chromecast…) también la muestra: usa «Conectar a una tele».</string>
+    <string name="cast_connect">Conectar a una tele</string>
+    <string name="circle_failed">No pude congelar la pantalla. Permite que Capri vea tu pantalla (acepta el aviso del sistema) e inténtalo de nuevo.</string>
 </resources>
