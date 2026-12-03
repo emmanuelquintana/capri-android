@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.11
+
+- **🛠 Bugs corrigés**
+- **Skins de la communauté :** les skins à une main ne laissent plus un morceau d'épaule en trop à côté du bras copié.
+
 ## 1.13.10
 
 - **🛠 Bugs corrigés**

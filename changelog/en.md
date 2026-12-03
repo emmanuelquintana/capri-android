@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.11
+
+- **🛠 Bugs fixed**
+- **Community skins:** one-hand skins no longer leave a spare piece of shoulder next to the mirrored arm.
+
 ## 1.13.10
 
 - **🛠 Bugs fixed**

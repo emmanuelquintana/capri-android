@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.11
+
+- **🛠 Lỗi đã sửa**
+- **Skin cộng đồng:** skin một tay không còn để thừa mảnh vai bên cạnh cánh tay sao chép.
+
 ## 1.13.10
 
 - **🛠 Lỗi đã sửa**

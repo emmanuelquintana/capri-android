@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.13.11
+
+- **🛠 Errori corretti**
+- **Skin della community:** le skin a una mano non lasciano più un pezzo di spalla in più accanto al braccio copiato.
+
 ## 1.13.10
 
 - **🛠 Errori corretti**
