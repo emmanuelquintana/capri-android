@@ -1924,6 +1924,9 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.dailyNews === 'boolean') updateConfig({ dailyNews: p.dailyNews }); // (1.14.0) the day's headlines among her spontaneous remarks
   if (typeof p.streamUrl === 'string' && p.streamUrl.length <= 500) updateConfig({ streamUrl: p.streamUrl.trim() });
   if (typeof p.streamYoutubeKey === 'string' && (p.streamYoutubeKey === '' || /^(?:enc|dp|vault):[A-Za-z0-9+/=]+$/.test(p.streamYoutubeKey))) updateConfig({ streamYoutubeKey: p.streamYoutubeKey });
+  if (typeof p.streamPrefix === 'string') updateConfig({ streamPrefix: p.streamPrefix.trim().slice(0, 12) }); // (1.14.x) only comments that start with it
+  if (['all', 'mods', 'subs', 'followers'].includes(p.streamAudience)) updateConfig({ streamAudience: p.streamAudience });
+  if (p.streamCheck) window.dev?.stream?.check?.(); // «Verificar conexión»
   if ('streaming' in p) window.dev?.stream?.set(Boolean(p.streaming));
   if (p.musicStay) updateConfig({ musicStay: String(p.musicStay) });
   if (('musicCard' in p || p.musicStay) && notes) notes.refreshMusic(); // shown or hidden now

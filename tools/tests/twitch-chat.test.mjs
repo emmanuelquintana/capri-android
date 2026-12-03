@@ -15,7 +15,10 @@ for (const bad of ['', 'https://www.twitch.tv/', 'https://www.twitch.tv/videos/1
 
 test('líneas de chat', () => {
   assert.deepEqual(twitchLine(':ana!ana@ana.tmi.twitch.tv PRIVMSG #emma :hola Capri!\r'), { user: 'ana', text: 'hola Capri!' });
-  assert.deepEqual(twitchLine('@badge-info=;color=#FF0000 :bob!bob@bob.tmi.twitch.tv PRIVMSG #emma :\u0001ACTION se ríe'), { user: 'bob', text: 'se ríe' });
+  assert.deepEqual(twitchLine('@badge-info=;color=#FF0000 :bob!bob@bob.tmi.twitch.tv PRIVMSG #emma :\u0001ACTION se ríe'), { user: 'bob', text: 'se ríe', role: { mod: false, sub: false } });
+  assert.deepEqual(twitchLine('@badges=moderator/1,subscriber/6;mod=1;subscriber=1 :ana!ana@ana.tmi.twitch.tv PRIVMSG #emma :hola').role, { mod: true, sub: true });
+  assert.deepEqual(twitchLine('@badges=broadcaster/1 :emma!emma@emma.tmi.twitch.tv PRIVMSG #emma :hola').role, { mod: true, sub: false });
+  assert.deepEqual(twitchLine('@badges=vip/1,subscriber/0 :v!v@v.tmi.twitch.tv PRIVMSG #emma :hola').role, { mod: false, sub: true });
   assert.equal(twitchLine(':tmi.twitch.tv 001 justinfan1 :Welcome, GLHF!'), null);
   assert.equal(twitchLine('PING :tmi.twitch.tv'), null);
   assert.equal(twitchLine(':ana!ana@ana.tmi.twitch.tv PRIVMSG #emma :   '), null);
@@ -33,7 +36,8 @@ test('se une de forma anónima y entrega solo lo nuevo', async () => {
   assert.equal(FakeSocket.last.url, TWITCH_CHAT_URL);
   assert.equal(FakeSocket.last.sent[0], 'PASS SCHMOOZE');
   assert.match(FakeSocket.last.sent[1], /^NICK justinfan\d+$/);
-  assert.equal(FakeSocket.last.sent[2], 'JOIN #emma');
+  assert.equal(FakeSocket.last.sent[2], 'CAP REQ :twitch.tv/tags');
+  assert.equal(FakeSocket.last.sent[3], 'JOIN #emma');
   assert.deepEqual(first.comments, []);
   FakeSocket.last.onmessage({ data: ':a!a@a.tmi.twitch.tv PRIVMSG #emma :uno\r\n:b!b@b.tmi.twitch.tv PRIVMSG #emma :dos\r\nPING :tmi.twitch.tv\r\n' });
   assert.ok(FakeSocket.last.sent.includes('PONG :tmi.twitch.tv'));
