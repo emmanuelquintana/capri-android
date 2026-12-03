@@ -793,7 +793,8 @@ export class Chat {
         ? await this.doNow({ kind: 'open', text: asked.before }) : null;
       // "joue à Brawlhalla" is a game, "lance spotify" an app; anything else, a song
       const game = await this.host.findLaunch(asked.song);
-      const spotify = this.host.musicApp?.() === 'spotify'; // (1.10.0, Android: your songs in Spotify if you chose it)
+      // (1.10.0, Android: your songs in Spotify if you chose it) (1.13.4: or in any other music app you chose: 'app')
+      const spotify = ['spotify', 'app'].includes(this.host.musicApp?.());
       let then;
       if (game && ['steam', 'epic', 'app', 'file'].includes(game.kind) && !game.risky) then = await this.openNow(game);
       else if (await this.host.musicRequest?.(asked.song, true)) then = { line: asked.song, face: 'laugh' };
@@ -931,6 +932,8 @@ export class Chat {
 
   async playOn(song, answer) {
     if (await this.host.musicRequest?.(song, true)) return this.addLine(answer, song, 'laugh');
+    // (1.13.4) the music app you chose is never skipped for YouTube
+    if (this.host.musicApp?.() === 'app' && await this.host.music?.(song)) return this.addLine(answer, song, 'laugh');
     const done = await this.youtube(song, this.host.musicApp?.() === 'ytmusic');
     if (done) this.addLine(answer, done.line, done.face);
   }

@@ -83,6 +83,21 @@ class Ears(private val service: CapriService) {
     init {
         passive.second = SecondOpinion(service, { language() }, { biasing(it) })
         passive.onAlts = { alts -> passiveHeard(alts.first(), alts) }
+        // (1.13.4, community: calls and Android Auto) a call starting lets go of the mic at once, not at the next check;
+        // when it ends she comes back by herself a moment later (MicGuard.kt)
+        if (android.os.Build.VERSION.SDK_INT >= 31) runCatching {
+            service.getSystemService(AudioManager::class.java)?.addOnModeChangedListener({ it.run() }) { mode ->
+                main.post {
+                    if (MicGuard.blockingMode(mode)) {
+                        Diag.add("I", "ears: a call started, the mic is let go")
+                        passive.stop()
+                        recognizer?.let { r -> runCatching { r.cancel() } }
+                        listening = false
+                        if (wanted) status = "busy"
+                    } else if (wanted && !speaking) next(1500)
+                }
+            }
+        }
     }
 
     private fun passiveHeard(text: String) = passiveHeard(text, listOf(text))
@@ -401,7 +416,7 @@ class Ears(private val service: CapriService) {
         if (!wanted || speaking || listening) return
         // a call, a voice note, another app recording: the mic is theirs
         val audio = service.getSystemService(AudioManager::class.java)!!
-        if (audio.mode != AudioManager.MODE_NORMAL || (!passive.on && passive.othersNeedMic())) {
+        if (audio.mode != AudioManager.MODE_NORMAL || MicGuard.busy(service) || (!passive.on && passive.othersNeedMic())) {
             status = "busy"
             passive.stop()
             return next(5000)
@@ -764,6 +779,7 @@ class Ears(private val service: CapriService) {
     /** Sound for her voice: others lower theirs a moment (a call or another app taking it stops her). */
     private fun takeFocus(): Boolean {
         val audio = service.getSystemService(AudioManager::class.java) ?: return true
+        dropFocus() // (1.13.4) never leave an earlier request hanging: others would stay lowered
         val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
             .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)/* (1.12.0, Emma: "en las grabaciones no se escucha") the assistant usage is left out of screen recordings */
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
@@ -820,7 +836,8 @@ class Ears(private val service: CapriService) {
     private var streamFish = false // (1.12.0) the voice being fed is her cloud one (FishVoice)
     private val streamText = StringBuilder()
 
-    private fun sayPart(text: String, lang: String, opts: JSONObject, last: Boolean) {
+    private fun sayPart(raw: String, lang: String, opts: JSONObject, last: Boolean) {
+        val text = SpeechText.numbers(raw, lang)
         val id = opts.optString("id")
         val whole = JSONObject(opts.toString()).apply { remove("part") }
         if (id.isNotEmpty() && id == streamId) {
@@ -850,7 +867,8 @@ class Ears(private val service: CapriService) {
         if (streamNeural || last) sayNow(text, lang, whole, streaming = streamNeural && !last)
     }
 
-    private fun sayNow(text: String, lang: String, opts: JSONObject, streaming: Boolean = false) = run sayNow@{
+    private fun sayNow(raw: String, lang: String, opts: JSONObject, streaming: Boolean = false) = run sayNow@{
+        val text = SpeechText.numbers(raw, lang)
         val id = opts.optString("id").ifEmpty { "say-${++said}" }
         val kind = opts.optString("kind", "answer")
         val audio = service.getSystemService(AudioManager::class.java)!!
@@ -1098,7 +1116,7 @@ class Ears(private val service: CapriService) {
             voiceEvent(id, "VOICE_PREPARING") { put("source", "system") }
             // (1.12.0, community: "el sonido se corta a la mitad") the whole answer: it was cut at 600 characters. In
             // pieces of whole sentences, one after another; only the last one carries the answer's id (its end)
-            val whole = text.take(4000)
+            val whole = text.take(8000) // (1.13.7: was 4000)
             val pieces = CapriNeural.split(whole, shortFirst = false).fold(mutableListOf<String>()) { acc, p ->
                 if (acc.isNotEmpty() && acc.last().length + p.length < 480) acc[acc.lastIndex] = acc.last() + " " + p else acc += p
                 acc
@@ -1224,7 +1242,8 @@ class Ears(private val service: CapriService) {
         private const val MOVED = 2.2 // m/s² off gravity: the phone moved in your hand, not just held
         private const val SHAKEN_MS = 4000L
         private const val SESSION_MS = 60_000L // a long session's length (then a new one)
-        private const val MEDIA_EVERY = 700L
+        // (1.13.6, community: WhatsApp sound stickers stay silent) another app's sound is noticed in 0.6 s (was 1.4 s) and her beep mute lifts then
+        private const val MEDIA_EVERY = 300L
         private val HUSH = intArrayOf(AudioManager.STREAM_MUSIC) // (not the system sounds: on phones they are the ringtone)
         private const val HUSH_PREF = "voiceHushed"
         private const val SEG_PREF = "voiceLong"

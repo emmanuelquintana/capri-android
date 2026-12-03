@@ -71,6 +71,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         zoom = if (desktop(context)) DEX_ZOOM else 1.0
         val web = WebView(context)
         webView = web
+        if (Skins.newBuild(context, "overlay", false)) web.clearCache(true) // (1.13.11) a new build: no old page kept from the last one
         web.setBackgroundColor(Color.TRANSPARENT)
         // (1.9.0) no layer of its own: on a screen-sized window that was a whole extra copy of the screen
         // in the GPU's memory, redrawn at every frame of hers. Short of that memory, some phones stopped

@@ -1518,6 +1518,10 @@ const ready = loadConfig().then(async () => {
   llm.restoreClaude(memory.claude);
   refreshModels().catch(noop);
 });
+// (1.13.4) «mi app de música», «my music app», «mon appli de musique»…: not the name of an app, the one you chose for music
+const MUSIC_APP_ALIAS = /(app|aplicaci[oó]n|aplicativo|appli(cation)?|anwendung|applicazione|programa|reproductor|reprodutor|lecteur|player|lettore|musikplayer)\s+(de\s+|d[eu']\s*|of\s+|di\s+|da\s+|für\s+)?(m[uú]sic[ao]?|musique|music|musik)|music\s+app|musik-?app|app\s+musicale|reproductor\s+de\s+m[uú]sica|музыкальн[а-яё]+\s+(приложени|плеер)|приложени[а-яё]+\s+(для\s+)?музык|ứng dụng (nghe )?nhạc|trình phát nhạc|音楽アプリ|ミュージックアプリ|音楽プレーヤー/i;
+const musicAppOf = (pkg) => !pkg ? '' : pkg === 'com.spotify.music' ? 'spotify' : pkg === 'com.google.android.apps.youtube.music' ? 'ytmusic' : pkg === 'com.google.android.youtube' ? 'youtube' : 'app';
+
 const after = (fn) => (...args) => ready.then(() => fn(...args));
 
 on('claude:event', (evt) => {
@@ -1641,9 +1645,10 @@ window.host = {
       if (await cantSee()) return { ok: true, id: 'blind' }; // she says why when she'd comment (lookSay)
       // (1.12.0) the wait you set (the app's Settings › Modes): your keyboard and her bubble out of the way first
       const wait = Math.min(10, Math.max(0, Number(cfg.snapDelay) || 0));
-      if (wait) { window.dev?.panel?.close?.(); await new Promise((r) => setTimeout(r, wait * 1000)); }
+      // (1.13.6) the wait now happens in the phone AFTER the capture permission dialog, right before the picture
+      if (wait) window.dev?.panel?.close?.();
       const self = touch.selfRects(); // where she is right as it's taken
-      const res = await call('look:snap');
+      const res = await call('look:snap', { wait });
       const id = crypto.randomUUID();
       snaps.set(id, { image: res.image, self });
       setTimeout(() => snaps.delete(id), 120000);
@@ -1753,6 +1758,12 @@ window.host = {
   // the phone's apps by name, matched the desktop's way (launch.js match())
   findLaunch: async (text) => {
     const items = await call('apps:launchables').catch(() => []);
+    // (1.13.4, community: "abre mi app de música") your music app by that name: the one you chose, else the phone's own
+    if (MUSIC_APP_ALIAS.test(String(text || ''))) {
+      const pkg = (cfg.musicPkg && items.some((i) => i.id === cfg.musicPkg) && cfg.musicPkg) || await call('apps:music-default').catch(() => '');
+      const mine = pkg && items.find((i) => i.id === pkg);
+      if (mine) return { ...mine, risky: false };
+    }
     const item = launch.match(items, String(text || ''));
     return item && { ...item, risky: false };
   },
@@ -1764,7 +1775,9 @@ window.host = {
   // (1.10.1) "en Spotify solo la busca y ya": Spotify plays it (Android's play-from-search); the search, if not
   music: (query) => call('music:explicit-spotify', { query: String(query || '') }).then((ok) => ok || launch.music(query), () => launch.music(query)).catch(() => false),
   youtube: (query, opts) => launch.youtube(query, opts).catch(() => null),
-  musicApp: () => cfg.musicApp || 'youtube', // (1.10.0) where a song you ask for plays (the app's Settings)
+  // (1.10.0) where a song you ask for plays (the app's Settings). (1.13.4) The app you chose for music (musicPkg) and this are one
+  // setting now: with only the app chosen, this is derived from it ('app' = some other music app), never silently YouTube.
+  musicApp: () => cfg.musicApp || musicAppOf(cfg.musicPkg) || 'youtube',
   roblox: (query) => launch.roblox(query).catch(() => null),
   searchFiles: ask('files:search', []),
   openFile: (file, reveal) => call('files:open', { file: String(file), reveal: Boolean(reveal) }).then(() => true, () => false),
@@ -1873,7 +1886,7 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.snapDelay === 'number') updateConfig({ snapDelay: Math.min(10, Math.max(0, Math.round(p.snapDelay))) });
   // (1.12.0) "no me deja cambiarlo a Spotify": with her on, these two from the app's Settings never got here (she kept
   // YouTube; and the voice's precision you picked, the one before)
-  if (['youtube', 'ytmusic', 'spotify'].includes(p.musicApp)) updateConfig({ musicApp: p.musicApp });
+  if (['youtube', 'ytmusic', 'spotify', 'app'].includes(p.musicApp)) updateConfig({ musicApp: p.musicApp });
   if (typeof p.voiceNeuralModel === 'string' && /^[\w.-]{1,40}$/.test(p.voiceNeuralModel)) updateConfig({ voiceNeuralModel: p.voiceNeuralModel });
   if ('xmas' in p) updateConfig({ xmas: Boolean(p.xmas) }); // (1.13.0) Christmas mode (XmasView.kt, voicelines.js)
   if ('speak' in p) updateConfig({ speak: Boolean(p.speak) }); // (1.10.0) her voice on or off (Ears.kt reads it)
@@ -1912,6 +1925,9 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.dailyNews === 'boolean') updateConfig({ dailyNews: p.dailyNews }); // (1.14.0) the day's headlines among her spontaneous remarks
   if (typeof p.streamUrl === 'string' && p.streamUrl.length <= 500) updateConfig({ streamUrl: p.streamUrl.trim() });
   if (typeof p.streamYoutubeKey === 'string' && (p.streamYoutubeKey === '' || /^(?:enc|dp|vault):[A-Za-z0-9+/=]+$/.test(p.streamYoutubeKey))) updateConfig({ streamYoutubeKey: p.streamYoutubeKey });
+  if (typeof p.streamPrefix === 'string') updateConfig({ streamPrefix: p.streamPrefix.trim().slice(0, 12) }); // (1.14.x) only comments that start with it
+  if (['all', 'mods', 'subs', 'followers'].includes(p.streamAudience)) updateConfig({ streamAudience: p.streamAudience });
+  if (p.streamCheck) window.dev?.stream?.check?.(); // «Verificar conexión»
   if ('streaming' in p) window.dev?.stream?.set(Boolean(p.streaming));
   if (p.musicStay) updateConfig({ musicStay: String(p.musicStay) });
   if (('musicCard' in p || p.musicStay) && notes) notes.refreshMusic(); // shown or hidden now

@@ -54,7 +54,7 @@ class ShareActivity : Activity() {
                 uri != null && (type.contains("wordprocessingml") || name.endsWith(".docx", true)) -> "doc"
                 uri != null && (type.startsWith("text/") && type != "text/plain" || name.matches(Regex(".*\\.(txt|md|csv|json|srt)$", RegexOption.IGNORE_CASE))) -> "doc"
                 // (1.12.0, community: "que Capri pueda escuchar canciones y reconocer sus títulos") a song or a voice note
-                uri != null && type.startsWith("audio/") -> "audio"
+                uri != null && (type.startsWith("audio/") || name.matches(Regex(".*\\.(mp3|m4a|m4b|aac|wav|ogg|oga|opus|flac|wma|amr|3gp|mka|weba)$", RegexOption.IGNORE_CASE))) -> "audio"
                 // (1.13.0, community: "que Capri te ayude a instalar apks y archivos… un resumen de cada archivo") an APK:
                 // what it is, and Android's installer if you want it; any other file: what it seems to be
                 uri != null && (type == "application/vnd.android.package-archive" || name.endsWith(".apk", true)) -> "apk"
@@ -285,20 +285,102 @@ class ShareActivity : Activity() {
             .show()
     }
 
-    /** (1.12.0) A sound file as it is (base64) and its format for her AI, if it isn't too big. */
+    /**
+     * (1.12.0) A sound file for her AI (base64 + format). (1.13.3) Only a small MP3 or WAV goes as it is; any other song
+     * (M4A, FLAC, OGG, a long MP3) is decoded here and goes as a short WAV of its middle, so every format and size works.
+     */
     private fun sound(uri: Uri, type: String, name: String): Pair<String, String>? {
-        val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return null
-        if (bytes.size > SOUND) return null
         val ext = name.substringAfterLast('.', "").lowercase()
-        val format = when {
-            type.contains("mpeg") || ext == "mp3" -> "mp3"
-            type.contains("wav") || ext == "wav" -> "wav"
-            type.contains("ogg") || type.contains("opus") || ext == "ogg" || ext == "opus" -> "ogg"
-            type.contains("flac") || ext == "flac" -> "flac"
-            type.contains("aiff") || ext == "aiff" -> "aiff"
-            else -> "aac" // (m4a, aac, 3gp voice notes)
+        val size = runCatching { contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1L
+        val plain = ext == "mp3" || ext == "wav" || type.contains("mpeg") || type.contains("wav")
+        if (plain && size in 1..SOUND.toLong()) {
+            val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
+            if (bytes != null && bytes.size <= SOUND) {
+                return Base64.encodeToString(bytes, Base64.NO_WRAP) to (if (type.contains("wav") || ext == "wav") "wav" else "mp3")
+            }
         }
-        return Base64.encodeToString(bytes, Base64.NO_WRAP) to format
+        val wav = runCatching { wavOf(uri) }.onFailure { Diag.add("W", "share: sound ${it.message}") }.getOrNull()
+        return wav?.let { Base64.encodeToString(it, Base64.NO_WRAP) to "wav" }
+    }
+
+    /** A song decoded to 16 kHz mono 16-bit WAV: up to 75 s, from its middle when it is long. Null if Android can't read it. */
+    private fun wavOf(uri: Uri): ByteArray? {
+        val extractor = android.media.MediaExtractor()
+        var codec: android.media.MediaCodec? = null
+        try {
+            extractor.setDataSource(this, uri, null)
+            val track = (0 until extractor.trackCount).firstOrNull {
+                extractor.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME)?.startsWith("audio/") == true
+            } ?: return null
+            extractor.selectTrack(track)
+            val format = extractor.getTrackFormat(track)
+            val mime = format.getString(android.media.MediaFormat.KEY_MIME) ?: return null
+            val micros = if (format.containsKey(android.media.MediaFormat.KEY_DURATION)) format.getLong(android.media.MediaFormat.KEY_DURATION) else 0L
+            if (micros > 110_000_000L) extractor.seekTo(minOf(micros / 2 - 37_500_000L, micros - 80_000_000L).coerceAtLeast(0), android.media.MediaExtractor.SEEK_TO_CLOSEST_SYNC)
+            codec = android.media.MediaCodec.createDecoderByType(mime)
+            codec.configure(format, null, null, 0)
+            codec.start()
+            var rate = format.getInteger(android.media.MediaFormat.KEY_SAMPLE_RATE)
+            var channels = format.getInteger(android.media.MediaFormat.KEY_CHANNEL_COUNT).coerceAtLeast(1)
+            var mono = ShortArray(rate * 75)
+            var count = 0
+            val info = android.media.MediaCodec.BufferInfo()
+            var inputDone = false
+            var outputDone = false
+            val end = System.currentTimeMillis() + 60_000
+            while (!outputDone && count < mono.size && System.currentTimeMillis() < end) {
+                if (!inputDone) {
+                    val i = codec.dequeueInputBuffer(10_000)
+                    if (i >= 0) {
+                        val buf = codec.getInputBuffer(i)!!
+                        val n = extractor.readSampleData(buf, 0)
+                        if (n < 0) { codec.queueInputBuffer(i, 0, 0, 0, android.media.MediaCodec.BUFFER_FLAG_END_OF_STREAM); inputDone = true }
+                        else { codec.queueInputBuffer(i, 0, n, extractor.sampleTime, 0); extractor.advance() }
+                    }
+                }
+                val o = codec.dequeueOutputBuffer(info, 10_000)
+                if (o == android.media.MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    val f = codec.outputFormat
+                    if (f.containsKey(android.media.MediaFormat.KEY_SAMPLE_RATE)) rate = f.getInteger(android.media.MediaFormat.KEY_SAMPLE_RATE)
+                    if (f.containsKey(android.media.MediaFormat.KEY_CHANNEL_COUNT)) channels = f.getInteger(android.media.MediaFormat.KEY_CHANNEL_COUNT).coerceAtLeast(1)
+                    if (mono.size < rate * 75) mono = mono.copyOf(rate * 75)
+                } else if (o >= 0) {
+                    val raw = codec.getOutputBuffer(o)!!
+                    raw.position(info.offset)
+                    val out = raw.order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+                    val frames = info.size / 2 / channels
+                    var f = 0
+                    while (f < frames && count < mono.size) {
+                        var sum = 0
+                        for (c in 0 until channels) sum += out.get(f * channels + c).toInt()
+                        mono[count++] = (sum / channels).toShort()
+                        f++
+                    }
+                    if (info.flags and android.media.MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) outputDone = true
+                    codec.releaseOutputBuffer(o, false)
+                }
+            }
+            if (count < rate) return null
+            // down to 16 kHz: each new sample is the average of the old ones it covers
+            val target = 16_000
+            val n = (count.toLong() * target / rate).toInt()
+            val pcm = java.nio.ByteBuffer.allocate(44 + n * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+            pcm.put("RIFF".toByteArray()).putInt(36 + n * 2).put("WAVE".toByteArray())
+                .put("fmt ".toByteArray()).putInt(16).putShort(1).putShort(1).putInt(target).putInt(target * 2).putShort(2).putShort(16)
+                .put("data".toByteArray()).putInt(n * 2)
+            for (k in 0 until n) {
+                val from = (k.toLong() * rate / target).toInt()
+                val to = ((k + 1).toLong() * rate / target).toInt().coerceIn(from + 1, count)
+                var sum = 0L
+                for (m in from until to) sum += mono[m]
+                pcm.putShort((sum / (to - from)).toShort())
+            }
+            return pcm.array()
+        } finally {
+            runCatching { codec?.stop() }
+            runCatching { codec?.release() }
+            runCatching { extractor.release() }
+        }
     }
 
     private fun fit(bmp: Bitmap, max: Int): Bitmap {

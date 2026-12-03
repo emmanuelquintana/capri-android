@@ -46,7 +46,7 @@ object MusicLibrary {
                     if (it.moveToFirst()) it.getString(0) else null
                 } ?: return@runCatching
                 if (resolver.getType(uri)?.startsWith("audio/") != true &&
-                    !name.matches(Regex("(?i).+\\.(mp3|m4a|aac|wav|ogg|opus|flac)"))) return@runCatching
+                    !name.matches(Regex("(?i).+\\.(mp3|m4a|m4b|aac|wav|ogg|oga|opus|flac|wma|amr|3gp|mka|weba)"))) return@runCatching
                 resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 tracks += Track(UUID.randomUUID().toString(), name.substringBeforeLast('.').take(180), uri.toString())
             }

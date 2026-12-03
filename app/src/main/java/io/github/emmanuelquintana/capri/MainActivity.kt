@@ -90,6 +90,9 @@ class MainActivity : Activity() {
             val names = (listOf(getString(R.string.settings_pref_default)) + apps.map { it.second }).toTypedArray()
             android.app.AlertDialog.Builder(this).setTitle(title).setItems(names) { _, i ->
                 CapriSettings.set(this, key, if (i == 0) "" else apps[i - 1].first)
+                // (1.13.4) the music app is also where the songs you ask for play: one setting, not two that disagree
+                if (key == "musicPkg") CapriSettings.set(this, "musicApp", when (val pk = if (i == 0) "" else apps[i - 1].first) {
+                    "" -> "youtube"; "com.spotify.music" -> "spotify"; "com.google.android.apps.youtube.music" -> "ytmusic"; "com.google.android.youtube" -> "youtube"; else -> "app" })
                 btn.postDelayed({ draw() }, 300)
             }.show()
         }
@@ -1721,13 +1724,18 @@ class MainActivity : Activity() {
             fun castLabel() = getString(if (CastScreen.active) R.string.cast_stop else R.string.cast_start).uppercase()
             castBtn = ui.button(getString(R.string.cast_start), Ui.Kind.LINE) {
                 val svc = CapriService.current
-                when {
-                    svc == null -> Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
-                    !CastScreen.toggle(svc) -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+                if (svc == null) Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
+                else when (CastScreen.toggle(svc, this@MainActivity)) {
+                    "mirror" -> Toast.makeText(this@MainActivity, R.string.cast_mirror, Toast.LENGTH_LONG).show() // her face fills this screen (and a mirroring TV)
+                    "fail" -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
                 }
                 castBtn.postDelayed({ castBtn.text = castLabel() }, 300)
             }
             addView(castBtn, ui.block(6))
+            // (1.13.4) the system's own screen to connect a TV (Smart View, Chromecast…)
+            addView(ui.button(getString(R.string.cast_connect), Ui.Kind.LINE) {
+                if (!CastScreen.openConnect(this@MainActivity)) Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+            }, ui.block(6))
 
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)
@@ -3160,7 +3168,11 @@ class MainActivity : Activity() {
             val streamKey = ui.field(getString(R.string.live_link_key), secret = true).apply {
                 filters = arrayOf(android.text.InputFilter.LengthFilter(300))
             }
-            addView(streamUrl, ui.block(6)); addView(streamKey, ui.block(6))
+            val streamPrefix = ui.field(getString(R.string.live_prefix_hint)).apply {
+                setText(Store(this@MainActivity).configString("streamPrefix") ?: "")
+                filters = arrayOf(android.text.InputFilter.LengthFilter(12))
+            }
+            addView(streamUrl, ui.block(6)); addView(streamKey, ui.block(6)); addView(streamPrefix, ui.block(6))
             addView(ui.button(getString(R.string.live_link_save), Ui.Kind.LINE) {
                 val input = streamKey.text.toString().trim()
                 val sealed = if (input.isEmpty()) null else runCatching { Store(this@MainActivity).seal(input) }.getOrNull()
@@ -3168,6 +3180,7 @@ class MainActivity : Activity() {
                 else {
                     if (sealed != null) CapriSettings.set(this@MainActivity, "streamYoutubeKey", sealed)
                     CapriSettings.set(this@MainActivity, "streamUrl", streamUrl.text.toString().trim())
+                    CapriSettings.set(this@MainActivity, "streamPrefix", streamPrefix.text.toString().trim())
                     streamKey.setText("")
                     Toast.makeText(this@MainActivity, R.string.live_link_saved, Toast.LENGTH_SHORT).show()
                 }
@@ -3177,6 +3190,17 @@ class MainActivity : Activity() {
                 streamKey.setText("")
                 Toast.makeText(this@MainActivity, R.string.live_link_saved, Toast.LENGTH_SHORT).show()
             }, ui.block(6))
+            // (1.14.x, the community) who she answers: everyone, moderators, subscribers or followers; and a check of the connection
+            addView(ui.text(getString(R.string.live_audience), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(choice(listOf(R.string.live_aud_all to "all", R.string.live_aud_mods to "mods", R.string.live_aud_subs to "subs", R.string.live_aud_followers to "followers"),
+                { Store(this@MainActivity).configString("streamAudience") ?: "all" }, { a, b -> a == b }) {
+                CapriSettings.set(this@MainActivity, "streamAudience", it)
+            }, ui.block(4))
+            addView(ui.text(getString(R.string.live_audience_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.button(getString(R.string.live_check), Ui.Kind.LINE) {
+                if (!CapriService.running) Toast.makeText(this@MainActivity, R.string.settings_streaming_start, Toast.LENGTH_LONG).show()
+                else CapriSettings.set(this@MainActivity, "streamCheck", System.currentTimeMillis())
+            }, ui.block(8))
         }, ui.block(16))
 
     }
@@ -3909,7 +3933,7 @@ class MainActivity : Activity() {
     }
 
     /** (1.13.0) Her pictures have only the arm that reaches out; her shader draws the other as it mirrored. Here, the same:
-     *  the arm's band (as in wardrobe.js / arms.js), mirrored around x = 117, behind her. Without it the card's preview
+     *  the arm's band (as in wardrobe.js / arms.js; 1.13.11: up to x = 108, as SPRITE.armRoot, so no gap at the shoulder), mirrored around x = 117, behind her. Without it the card's preview
      *  showed her with one hand. */
     private fun withBothArms(src: android.graphics.Bitmap): android.graphics.Bitmap {
         val kx = src.width / 240f
@@ -3917,7 +3941,7 @@ class MainActivity : Activity() {
         val out = android.graphics.Bitmap.createBitmap(src.width, src.height, android.graphics.Bitmap.Config.ARGB_8888)
         val c = android.graphics.Canvas(out)
         val band = android.graphics.Path()
-        listOf(0f to 208f, 80f to 168f, 94f to 151.7f, 94f to 189.2f, 90f to 192.3f, 70f to 200f, 50f to 215.8f, 50f to 264f, 0f to 264f).forEachIndexed { n, (x, y) ->
+        listOf(0f to 208f, 80f to 168f, 108f to 151.7f, 108f to 189.2f, 90f to 192.3f, 70f to 200f, 50f to 215.8f, 50f to 264f, 0f to 264f).forEachIndexed { n, (x, y) ->
             if (n == 0) band.moveTo(x * kx, y * ky) else band.lineTo(x * kx, y * ky)
         }
         band.close()
@@ -3950,7 +3974,14 @@ class MainActivity : Activity() {
                 background = Hud.Plate(Hud.INK, Hud.LINE_STRONG, cut = ui.dp(12f), stroke = ui.dp(1f), offset = 0f)
                 setPadding(ui.dpi(6), ui.dpi(10), ui.dpi(6), ui.dpi(6))
             }
-            val pic = ImageView(this@MainActivity).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+            val pic = ImageView(this@MainActivity).apply {
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                // (1.13.11, Emma: «el traje navideño sale oscuro») as bright as her shader shows her (wardrobe.js: brightness 1.3, saturate 1.2)
+                colorFilter = android.graphics.ColorMatrixColorFilter(android.graphics.ColorMatrix().apply {
+                    setSaturation(1.2f)
+                    postConcat(android.graphics.ColorMatrix(floatArrayOf(1.3f, 0f, 0f, 0f, 0f, 0f, 1.3f, 0f, 0f, 0f, 0f, 0f, 1.3f, 0f, 0f, 0f, 0f, 0f, 1f, 0f)))
+                })
+            }
             stage.addView(pic, FrameLayout.LayoutParams(MATCH_PARENT, ui.dpi(250)))
             val count = ui.text("", 10f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.12f }
             stage.addView(count, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.END).apply {

@@ -40,9 +40,15 @@ class Eyes(private val service: CapriService) {
     val seeing get() = projection != null
 
     /** One picture now, as base64 JPEG. Asks you first if she can't see yet. Blocking: never on the main thread. */
-    fun snap(): String {
+    fun snap(waitMs: Long = 0): String {
         if (!service.getSystemService(PowerManager::class.java)!!.isInteractive) throw IllegalStateException("screen off")
-        if (projection == null && !start()) throw IllegalStateException("not allowed")
+        var fresh = false
+        if (projection == null) { if (!start()) throw IllegalStateException("not allowed"); fresh = true }
+        // (1.13.6, community: "me manda al menú y toma la foto de ahí" / "se corta demasiado rápido") the wait you set counts from
+        // AFTER Android's permission dialog (it used to run before it, and the picture came right as the dialog closed), and a
+        // capture that was just opened settles first: the dialog and her own page must be gone from the screen
+        val settle = maxOf(waitMs, if (fresh) 1200L else 0L)
+        if (settle > 0) Thread.sleep(settle)
         val bmp = frame() ?: throw IllegalStateException("no picture")
         lastPrint = print(bmp)
         val out = ByteArrayOutputStream()

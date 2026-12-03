@@ -66,6 +66,7 @@ object GptLive {
         if (running) return "ok"
         if (!hasKey(s)) return "nokey"
         if (s.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return "nomic"
+        if (MicGuard.busy(s)) return "busy" // (1.13.4) a call or the car has the mic: no audio mode of her own on top of it
         service = s
         running = true
         status = "connecting"

@@ -807,8 +807,9 @@ object CapriNeural {
 
     /** Sentences of at most ~220 characters (a sentence is ~25 s of audio at most for the engine's limit). */
     fun split(text: String, shortFirst: Boolean = true): List<String> {
-        val clean = text.replace(Regex("[*_`#>]+"), " ").replace(Regex("\\s+"), " ").trim().take(3000) // (1.12.0: was 1200, a long answer went quiet halfway)
-        val parts = Regex("[^.!?¡¿…\\n]*[.!?…]+|[^.!?…]+$").findAll(clean).map { it.value.trim() }.filter { it.isNotEmpty() }.toMutableList()
+        // (1.13.7, community: "problemas para leer textos largos") up to 8000 letters (it was 3000: a long message went quiet halfway)
+        val clean = text.replace(Regex("[*_`#>]+"), " ").replace(Regex("\\s+"), " ").trim().take(8000)
+        val parts = SpeechText.sentences(clean).toMutableList()
         val out = mutableListOf<String>()
         for (p in parts) {
             if (p.length <= 220) { out += p; continue }
