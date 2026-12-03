@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.13.5
+
+- **🛠 Errores corregidos**
+- **Skins de la comunidad:** las skins que traen sus dos brazos ya no se ven con un tercer brazo; se muestran tal cual las dibujaron.
+
 ## 1.13.4
 
 - **🛠 Errores corregidos**

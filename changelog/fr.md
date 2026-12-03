@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.5
+
+- **🛠 Bugs corrigés**
+- **Skins de la communauté :** les skins qui ont leurs deux bras n'affichent plus un troisième bras ; elles s'affichent comme elles ont été dessinées.
+
 ## 1.13.4
 
 - **🛠 Bugs corrigés**
