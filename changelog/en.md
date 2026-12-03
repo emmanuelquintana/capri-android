@@ -2,6 +2,15 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.13.8
+
+- **✨ What's new**
+- **Live mode: check the connection:** a button in Settings so Capri tells you out loud whether your live's chat connects, or why not.
+- **Live mode: only what you want:** pick a prefix (for example `#`) so she only answers comments that start with it, and who she listens to: everyone, moderators, subscribers or followers (on Twitch, Kick and YouTube).
+- **Kick in live mode:** paste your Kick channel link, no key, and Capri reads its chat.
+- **🛠 Bugs fixed**
+- **TikTok in live mode:** TikTok doesn't allow reading its chat without a key, so Capri reads the comments shown on your screen. Before, she read nothing and said you weren't live.
+
 ## 1.13.7
 
 - **🛠 Bugs fixed**
@@ -70,7 +79,6 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Talk live:** the 🎙 button in Chat lets you talk with Capri like on a call, and you can interrupt her. Pick the microphone and where her voice comes out (speaker or headphones).
 - **Faster voice and 200 new phrases in her voice** (55 of them Christmas), in Spanish and English; they download by themselves when you open the app.
 - **Everything by voice:** smart home with Home Assistant (“turn off the lights”), alarms and timers, calls, daily news and weather.
-- **Live mode, no key:** paste your Twitch or Kick channel link, or your TikTok @username, and Capri reads your stream chat. YouTube Live works with your key.
 - **Circle to search and photo in chat:** circle something on your screen or send a photo and Capri tells you what it is, translates it or sends it to Google Lens.
 - **Your account saves more:** community skins, Christmas mode and your settings follow you to another device.
 - **Music:** revamped player with your Spotify playlists and local audio; search songs on TIDAL and Deezer.

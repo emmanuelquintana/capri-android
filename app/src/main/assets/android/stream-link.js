@@ -36,6 +36,7 @@ export function youtubeChat({ fetchJson, key }) {
       const items = (Array.isArray(data.items) ? data.items : []).slice(-20).map((it) => ({
         user: String(it?.authorDetails?.displayName || '').slice(0, 40),
         text: String(it?.snippet?.displayMessage || '').slice(0, 180),
+        role: { mod: Boolean(it?.authorDetails?.isChatModerator || it?.authorDetails?.isChatOwner), sub: Boolean(it?.authorDetails?.isChatSponsor) },
       })).filter((it) => it.user && it.text);
       const fresh = primed ? items : []; // do not react to a backlog when joining
       primed = true;
@@ -67,13 +68,23 @@ export function twitchChannel(value) {
   return /^[a-z0-9_]{3,25}$/.test(name) && !['videos', 'directory', 'settings', 'downloads', 'jobs', 'store', 'turbo'].includes(name) ? name : null;
 }
 
-/** One IRC line → { user, text } for a chat message, else null. */
+/** One IRC line → { user, text, role? } for a chat message, else null. `role` comes from the line's tags (badges). */
 export function twitchLine(line) {
-  const m = /^(?:@\S+ )?:([A-Za-z0-9_]{1,25})![^ ]+ PRIVMSG #[a-z0-9_]{3,25} :(.*)$/.exec(String(line).replace(/\r$/, ''));
+  const m = /^(?:@(\S+) )?:([A-Za-z0-9_]{1,25})![^ ]+ PRIVMSG #[a-z0-9_]{3,25} :(.*)$/.exec(String(line).replace(/\r$/, ''));
   if (!m) return null;
   // eslint-disable-next-line no-control-regex
-  const text = m[2].replace(/^\u0001ACTION /, '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 180);
-  return text ? { user: m[1].slice(0, 40), text } : null;
+  const text = m[3].replace(/^\u0001ACTION /, '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 180);
+  if (!text) return null;
+  const out = { user: m[2].slice(0, 40), text };
+  if (m[1]) {
+    const tags = Object.fromEntries(m[1].split(';').map((t) => { const i = t.indexOf('='); return [t.slice(0, i), t.slice(i + 1)]; }));
+    const badges = String(tags.badges || '');
+    out.role = {
+      mod: tags.mod === '1' || /(?:^|,)(?:broadcaster|moderator)\//.test(badges),
+      sub: tags.subscriber === '1' || /(?:^|,)(?:subscriber|founder)\//.test(badges),
+    };
+  }
+  return out;
 }
 
 /**
@@ -94,6 +105,7 @@ export function twitchChat({ socket }) {
       up = true;
       ws.send('PASS SCHMOOZE');
       ws.send(`NICK justinfan${Math.floor(10000 + Math.random() * 89999)}`);
+      ws.send('CAP REQ :twitch.tv/tags'); // (their badges: moderator / subscriber)
       ws.send(`JOIN #${name}`);
     };
     ws.onmessage = (ev) => {
@@ -142,7 +154,7 @@ export function kickChannel(value) {
   return /^[a-z0-9_-]{3,25}$/.test(name) && !['categories', 'category', 'browse', 'search', 'dashboard', 'following', 'api', 'video', 'videos', 'clips'].includes(name) ? name : null;
 }
 
-/** One Pusher frame → { user, text } for a chat message, else null. Emotes "[emote:123:KEKW]" become their name. */
+/** One Pusher frame → { user, text, role } for a chat message, else null. Emotes "[emote:123:KEKW]" become their name. */
 export function kickFrame(raw) {
   try {
     const frame = JSON.parse(String(raw));
@@ -150,7 +162,9 @@ export function kickFrame(raw) {
     const data = typeof frame.data === 'string' ? JSON.parse(frame.data) : frame.data;
     const user = String(data?.sender?.username || '').slice(0, 40);
     const text = String(data?.content || '').replace(/\[emote:\d+:([^\]]*)\]/g, '$1').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 180); // eslint-disable-line no-control-regex
-    return user && text ? { user, text } : null;
+    const badges = (Array.isArray(data?.sender?.identity?.badges) ? data.sender.identity.badges : []).map((b) => String(b?.type || ''));
+    const role = { mod: badges.some((b) => b === 'broadcaster' || b === 'moderator' || b === 'super_moderator'), sub: badges.some((b) => b === 'subscriber' || b === 'founder' || b === 'og') };
+    return user && text ? { user, text, role } : null;
   } catch { return null; }
 }
 
@@ -202,11 +216,9 @@ export function kickChat({ socket, fetchJson }) {
   };
 }
 
-// ---- TikTok Live (1.14.0, Emma: "como TikFinity, que no pide clave"): only the @username, no key, no login.
-// TikTok signs its live connection, so (as TikFinity and the open "TikTok-Live-Connector" do) the connection goes
-// through a relay that does that signing and hands the chat back as JSON. Read-only: it is text for her to react to.
-export const TIKTOK_CHAT_URL = 'wss://ws.eulerstream.com';
-
+// ---- TikTok Live: TikTok signs its live connection and only hands the chat to registered services (TikFinity runs
+// its own server for that), so there is no key-less way to read it from the phone. She reads TikTok's chat off your
+// screen instead (her live look, as in 1.9.0); this only tells a TikTok link or @username apart.
 /** "@user", "tiktok.com/@user/live", "https://www.tiktok.com/@user" → "user" | null. */
 export function tiktokUser(value) {
   const raw = String(value || '').trim();
@@ -226,43 +238,31 @@ export function tiktokUser(value) {
   return /^[a-z0-9_.]{2,24}$/.test(name) && !/^\.|\.$/.test(name) ? name : null;
 }
 
-/** One relay message → [{ user, text }]: the chat comments in it (it may hold several events, or be one). */
-export function tiktokMessages(raw) {
-  let data = null;
-  try { data = JSON.parse(String(raw)); } catch { return []; }
-  const list = Array.isArray(data?.messages) ? data.messages : [data];
-  const out = [];
-  for (const m of list) {
-    const type = String(m?.type || m?.event || '');
-    if (!/chat/i.test(type)) continue;
-    const d = m?.data ?? m;
-    const text = String(d?.comment ?? d?.text ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 180); // eslint-disable-line no-control-regex
-    const user = String(d?.user?.uniqueId || d?.user?.nickname || d?.uniqueId || d?.nickname || '').slice(0, 40);
-    if (user && text) out.push({ user, text });
-  }
-  return out;
-}
+// ---- What she answers (1.14.x, the community): only comments that start with a prefix (e.g. "#"), and only from
+// moderators, subscribers or followers. Roles come with each comment where the platform exposes them (Twitch badges,
+// Kick badges, YouTube moderator/member; TikTok is read off the screen, so only the prefix applies there).
+export const AUDIENCES = ['all', 'mods', 'subs', 'followers'];
 
-export function tiktokChat({ socket }) {
-  let ws = null, user = '', buf = [], openedAt = 0, up = false;
-  const close = () => { try { ws?.close(); } catch { /* already closed */ } ws = null; up = false; };
-  const join = (name) => {
-    close();
-    user = name; buf = []; openedAt = Date.now();
-    ws = socket(`${TIKTOK_CHAT_URL}?uniqueId=${encodeURIComponent(name)}`);
-    ws.onopen = () => { up = true; };
-    ws.onmessage = (ev) => { for (const c of tiktokMessages(ev.data)) { buf.push(c); if (buf.length > 60) buf.shift(); } };
-    ws.onclose = () => { up = false; };
-    ws.onerror = () => { up = false; };
-  };
-  return {
-    async read(name) {
-      if (!tiktokUser(`@${name}`)) throw new Error('link');
-      if (!ws || user !== name || (!up && Date.now() - openedAt > 10000)) join(name);
-      if (!up && Date.now() - openedAt < 10000) await new Promise((r) => setTimeout(r, 2500));
-      if (!up && Date.now() - openedAt > 10000) throw new Error('offline');
-      return { comments: buf.splice(0).slice(-20), wait: 0 };
-    },
-    close,
-  };
+/** Her prefix as saved ("#", "!cap"…): up to 12 characters, no spaces at the ends; "" = every comment. */
+export function cleanPrefix(value) { return String(value ?? '').trim().slice(0, 12); }
+
+/**
+ * comments → the ones she answers. With a prefix: only those that start with it (it is removed, a lone prefix is
+ * dropped). Audience "mods" = moderators and the streamer; "subs" = subscribers or members and up; "followers" = anyone
+ * the platform knows follows, subscribers and moderators (platforms that don't say who follows let everyone through).
+ */
+export function filterComments(comments, { prefix = '', audience = 'all' } = {}) {
+  const pre = cleanPrefix(prefix).toLowerCase();
+  const list = Array.isArray(comments) ? comments : [];
+  return list.flatMap((c) => {
+    const r = c?.role;
+    if (audience === 'mods' && !r?.mod) return [];
+    if (audience === 'subs' && !(r?.mod || r?.sub)) return [];
+    if (audience === 'followers' && r && r.follower === false && !(r.mod || r.sub)) return [];
+    if (!pre) return [c];
+    const text = String(c?.text || '');
+    if (!text.toLowerCase().startsWith(pre)) return [];
+    const rest = text.slice(pre.length).trim();
+    return rest ? [{ ...c, text: rest }] : [];
+  });
 }

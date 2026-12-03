@@ -3,6 +3,15 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.13.8
+
+- **✨ Novedades**
+- **Modo directo: verificar conexión:** un botón en Ajustes para que Capri te diga en voz alta si el chat de tu directo conecta, o por qué no.
+- **Modo directo: solo lo que quieras:** elige un prefijo (por ejemplo `#`) para que solo conteste los comentarios que empiecen con él, y a quién escucha: todos, moderadores, suscriptores o seguidores (en Twitch, Kick y YouTube).
+- **Kick en el modo directo:** pega el enlace de tu canal de Kick, sin clave, y Capri lee su chat.
+- **🛠 Errores corregidos**
+- **TikTok en el modo directo:** TikTok no permite leer su chat sin clave, así que Capri lee los comentarios que se ven en tu pantalla. Antes se quedaba sin leer y decía que no estabas en vivo.
+
 ## 1.13.7
 
 - **🛠 Errores corregidos**
@@ -71,7 +80,6 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Hablar en vivo:** el botón 🎙 del Chat te deja conversar con Capri como en una llamada, y puedes interrumpirla. Elige el micrófono y por dónde sale su voz (bocina o audífonos).
 - **Voz más rápida y 200 frases nuevas con su voz** (55 de Navidad), en español e inglés; se bajan solas al abrir la app.
 - **Todo por voz:** casa inteligente con Home Assistant («apaga las luces»), alarmas y temporizadores, llamadas, noticias del día y clima.
-- **Modo directo sin clave:** pega el enlace de tu canal de Twitch o Kick, o tu @usuario de TikTok, y Capri lee el chat de tu directo. YouTube Live, con tu clave.
 - **Círculo para buscar y foto en el chat:** encierra algo de tu pantalla o manda una foto y Capri te dice qué es, lo traduce o lo manda a Google Lens.
 - **Tu cuenta guarda más:** las skins de la comunidad, el modo Navidad y tus ajustes viajan contigo a otro dispositivo.
 - **Música:** reproductor renovado con tus listas de Spotify y audio local; busca canciones en TIDAL y Deezer.

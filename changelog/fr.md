@@ -2,6 +2,15 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.13.8
+
+- **✨ Nouveautés**
+- **Mode direct : vérifier la connexion :** un bouton dans les réglages pour que Capri te dise à voix haute si le chat de ton direct se connecte, ou pourquoi pas.
+- **Mode direct : seulement ce que tu veux :** choisis un préfixe (par exemple `#`) pour qu'elle ne réponde qu'aux commentaires qui commencent par lui, et à qui elle écoute : tout le monde, modérateurs, abonnés ou followers (sur Twitch, Kick et YouTube).
+- **Kick en mode direct :** colle le lien de ta chaîne Kick, sans clé, et Capri lit son chat.
+- **🛠 Bugs corrigés**
+- **TikTok en mode direct :** TikTok ne permet pas de lire son chat sans clé, donc Capri lit les commentaires affichés sur ton écran. Avant, elle ne lisait rien et disait que tu n'étais pas en direct.
+
 ## 1.13.7
 
 - **🛠 Bugs corrigés**
@@ -70,7 +79,6 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Parler en direct :** le bouton 🎙 du Chat te permet de parler avec Capri comme lors d’un appel, et tu peux l’interrompre. Choisis le micro et la sortie de sa voix (haut-parleur ou casque).
 - **Voix plus rapide et 200 nouvelles phrases avec sa voix** (dont 55 de Noël), en espagnol et en anglais ; elles se téléchargent toutes seules à l’ouverture de l’appli.
 - **Tout à la voix :** maison connectée avec Home Assistant (« éteins les lumières »), alarmes et minuteurs, appels, actualités du jour et météo.
-- **Mode direct sans clé :** colle le lien de ta chaîne Twitch ou Kick, ou ton @pseudo TikTok, et Capri lit le chat de ton direct. YouTube Live, avec ta clé.
 - **Cercle pour chercher et photo dans le chat :** entoure quelque chose à l’écran ou envoie une photo et Capri te dit ce que c’est, le traduit ou l’envoie à Google Lens.
 - **Ton compte garde plus de choses :** les skins de la communauté, le mode Noël et tes réglages te suivent sur un autre appareil.
 - **Musique :** lecteur renouvelé avec tes listes Spotify et l’audio local ; cherche des morceaux sur TIDAL et Deezer.

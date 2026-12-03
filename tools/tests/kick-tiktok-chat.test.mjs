@@ -1,7 +1,7 @@
 // node --test tools/tests/   (the live chat by link: Kick and TikTok, read-only and with no key)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { kickChannel, kickFrame, kickChat, KICK_CHAT_URL, tiktokUser, tiktokMessages, tiktokChat } from '../../app/src/main/assets/android/stream-link.js';
+import { kickChannel, kickFrame, kickChat, KICK_CHAT_URL, tiktokUser, filterComments, cleanPrefix } from '../../app/src/main/assets/android/stream-link.js';
 
 for (const [link, name] of [['https://kick.com/Emma_Live', 'emma_live'], ['kick.com/abc-def', 'abc-def'], ['https://www.kick.com/streamer1?x=1', 'streamer1'], ['https://kick.com/popout/streamer1/chat', 'streamer1']])
   test(`canal de Kick: ${link}`, () => assert.equal(kickChannel(link), name));
@@ -15,7 +15,7 @@ for (const bad of ['', '@', 'emma', 'https://www.tiktok.com/', 'https://tiktok.c
 
 const frame = (content, name = 'ana') => JSON.stringify({ event: 'App\\Events\\ChatMessageEvent', channel: 'chatrooms.9.v2', data: JSON.stringify({ content, sender: { username: name } }) });
 test('mensajes de Kick', () => {
-  assert.deepEqual(kickFrame(frame('hola [emote:37226:KEKW] Capri')), { user: 'ana', text: 'hola KEKW Capri' });
+  assert.deepEqual(kickFrame(frame('hola [emote:37226:KEKW] Capri')), { user: 'ana', text: 'hola KEKW Capri', role: { mod: false, sub: false } });
   assert.equal(kickFrame(JSON.stringify({ event: 'pusher:ping', data: '{}' })), null);
   assert.equal(kickFrame('no json'), null);
   assert.equal(kickFrame(frame('   ')), null);
@@ -27,6 +27,7 @@ class FakeSocket {
   send(t) { this.sent.push(t); }
   close() { this.closed = true; }
 }
+const R = { mod: false, sub: false };
 test('Kick: pide la sala, se suscribe y entrega solo lo nuevo', async () => {
   const urls = [];
   const fetchJson = async (u) => { urls.push(u); return { chatroom: { id: 4242 } }; };
@@ -42,7 +43,7 @@ test('Kick: pide la sala, se suscribe y entrega solo lo nuevo', async () => {
   assert.equal(JSON.parse(FakeSocket.last.sent[1]).event, 'pusher:pong');
   FakeSocket.last.onmessage({ data: frame('uno') });
   FakeSocket.last.onmessage({ data: frame('dos', 'bob') });
-  assert.deepEqual((await chat.read('emma')).comments, [{ user: 'ana', text: 'uno' }, { user: 'bob', text: 'dos' }]);
+  assert.deepEqual((await chat.read('emma')).comments, [{ user: 'ana', text: 'uno', role: R }, { user: 'bob', text: 'dos', role: R }]);
   assert.deepEqual((await chat.read('emma')).comments, []);
   assert.equal(urls.length, 1);
   chat.close();
@@ -59,18 +60,28 @@ test('Kick: prueba la segunda dirección y falla si ninguna responde', async () 
   await assert.rejects(bad.read('../x'), /link/);
 });
 
-test('comentarios de TikTok', () => {
-  assert.deepEqual(tiktokMessages(JSON.stringify({ messages: [{ type: 'WebcastChatMessage', data: { comment: 'hola', user: { uniqueId: 'ana' } } }, { type: 'WebcastLikeMessage', data: { likeCount: 3 } }] })), [{ user: 'ana', text: 'hola' }]);
-  assert.deepEqual(tiktokMessages(JSON.stringify({ event: 'chat', data: { comment: 'hey', nickname: 'Bob' } })), [{ user: 'Bob', text: 'hey' }]);
-  assert.deepEqual(tiktokMessages('basura'), []);
-  assert.deepEqual(tiktokMessages(JSON.stringify({ type: 'WebcastChatMessage', data: { comment: ' ', user: { uniqueId: 'a' } } })), []);
+test('roles de Kick', () => {
+  const f = JSON.stringify({ event: 'App\\Events\\ChatMessageEvent', data: JSON.stringify({ content: 'hola', sender: { username: 'ana', identity: { badges: [{ type: 'moderator' }, { type: 'subscriber' }] } } }) });
+  assert.deepEqual(kickFrame(f).role, { mod: true, sub: true });
+  assert.deepEqual(kickFrame(frame('x')).role, { mod: false, sub: false });
 });
-test('TikTok: se conecta con el usuario y entrega solo lo nuevo', async () => {
-  const chat = tiktokChat({ socket: (u) => new FakeSocket(u) });
-  assert.deepEqual((await chat.read('emma')).comments, []);
-  assert.match(FakeSocket.last.url, /\?uniqueId=emma$/);
-  FakeSocket.last.onmessage({ data: JSON.stringify({ messages: [{ type: 'WebcastChatMessage', data: { comment: 'uno', user: { uniqueId: 'ana' } } }] }) });
-  assert.deepEqual((await chat.read('emma')).comments, [{ user: 'ana', text: 'uno' }]);
-  await assert.rejects(tiktokChat({ socket: () => { throw new Error('x'); } }).read('a b'), /link/);
-  chat.close();
+
+const mod = { user: 'm', text: '#hola', role: { mod: true, sub: false } };
+const sub = { user: 's', text: '#qué tal', role: { mod: false, sub: true } };
+const fan = { user: 'f', text: 'sin prefijo', role: { mod: false, sub: false, follower: true } };
+const nobody = { user: 'n', text: '#yo', role: { mod: false, sub: false, follower: false } };
+test('filtro: prefijo', () => {
+  assert.deepEqual(filterComments([mod, sub, fan], { prefix: '#' }).map((c) => c.text), ['hola', 'qué tal']);
+  assert.deepEqual(filterComments([{ user: 'a', text: '#' }, { user: 'a', text: '!CAP hola' }], { prefix: '!cap' }).map((c) => c.text), ['hola']);
+  assert.equal(filterComments([mod, fan], {}).length, 2);
+  assert.equal(cleanPrefix('  #abcdefghijklmnop '), '#abcdefghijk');
+});
+test('filtro: audiencia', () => {
+  assert.deepEqual(filterComments([mod, sub, fan, nobody], { audience: 'mods' }).map((c) => c.user), ['m']);
+  assert.deepEqual(filterComments([mod, sub, fan, nobody], { audience: 'subs' }).map((c) => c.user), ['m', 's']);
+  assert.deepEqual(filterComments([mod, sub, fan, nobody], { audience: 'followers' }).map((c) => c.user), ['m', 's', 'f']);
+  // Twitch/Kick no dicen quién sigue: seguidores deja pasar a todos
+  assert.equal(filterComments([{ user: 'x', text: 'a', role: { mod: false, sub: false } }], { audience: 'followers' }).length, 1);
+  assert.deepEqual(filterComments([mod, fan, nobody], { audience: 'mods', prefix: '#' }).map((c) => c.text), ['hola']);
+  assert.equal(filterComments([{ user: 'x', text: 'a' }], { audience: 'mods' }).length, 0);
 });

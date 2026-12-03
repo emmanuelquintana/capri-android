@@ -3168,7 +3168,11 @@ class MainActivity : Activity() {
             val streamKey = ui.field(getString(R.string.live_link_key), secret = true).apply {
                 filters = arrayOf(android.text.InputFilter.LengthFilter(300))
             }
-            addView(streamUrl, ui.block(6)); addView(streamKey, ui.block(6))
+            val streamPrefix = ui.field(getString(R.string.live_prefix_hint)).apply {
+                setText(Store(this@MainActivity).configString("streamPrefix") ?: "")
+                filters = arrayOf(android.text.InputFilter.LengthFilter(12))
+            }
+            addView(streamUrl, ui.block(6)); addView(streamKey, ui.block(6)); addView(streamPrefix, ui.block(6))
             addView(ui.button(getString(R.string.live_link_save), Ui.Kind.LINE) {
                 val input = streamKey.text.toString().trim()
                 val sealed = if (input.isEmpty()) null else runCatching { Store(this@MainActivity).seal(input) }.getOrNull()
@@ -3176,6 +3180,7 @@ class MainActivity : Activity() {
                 else {
                     if (sealed != null) CapriSettings.set(this@MainActivity, "streamYoutubeKey", sealed)
                     CapriSettings.set(this@MainActivity, "streamUrl", streamUrl.text.toString().trim())
+                    CapriSettings.set(this@MainActivity, "streamPrefix", streamPrefix.text.toString().trim())
                     streamKey.setText("")
                     Toast.makeText(this@MainActivity, R.string.live_link_saved, Toast.LENGTH_SHORT).show()
                 }
@@ -3185,6 +3190,17 @@ class MainActivity : Activity() {
                 streamKey.setText("")
                 Toast.makeText(this@MainActivity, R.string.live_link_saved, Toast.LENGTH_SHORT).show()
             }, ui.block(6))
+            // (1.14.x, the community) who she answers: everyone, moderators, subscribers or followers; and a check of the connection
+            addView(ui.text(getString(R.string.live_audience), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(choice(listOf(R.string.live_aud_all to "all", R.string.live_aud_mods to "mods", R.string.live_aud_subs to "subs", R.string.live_aud_followers to "followers"),
+                { Store(this@MainActivity).configString("streamAudience") ?: "all" }, { a, b -> a == b }) {
+                CapriSettings.set(this@MainActivity, "streamAudience", it)
+            }, ui.block(4))
+            addView(ui.text(getString(R.string.live_audience_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.button(getString(R.string.live_check), Ui.Kind.LINE) {
+                if (!CapriService.running) Toast.makeText(this@MainActivity, R.string.settings_streaming_start, Toast.LENGTH_LONG).show()
+                else CapriSettings.set(this@MainActivity, "streamCheck", System.currentTimeMillis())
+            }, ui.block(8))
         }, ui.block(16))
 
     }

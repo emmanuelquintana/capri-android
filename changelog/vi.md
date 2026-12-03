@@ -2,6 +2,15 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.13.8
+
+- **✨ Tính năng mới**
+- **Chế độ live: kiểm tra kết nối:** một nút trong Cài đặt để Capri nói to xem chat buổi live của bạn có kết nối không, hoặc vì sao không.
+- **Chế độ live: chỉ những gì bạn muốn:** chọn một tiền tố (ví dụ `#`) để cô ấy chỉ trả lời bình luận bắt đầu bằng nó, và nghe ai: mọi người, người điều hành, người đăng ký hoặc người theo dõi (trên Twitch, Kick và YouTube).
+- **Kick trong chế độ live:** dán liên kết kênh Kick, không cần khóa, và Capri đọc chat của nó.
+- **🛠 Đã sửa lỗi**
+- **TikTok trong chế độ live:** TikTok không cho đọc chat nếu không có khóa, nên Capri đọc bình luận hiện trên màn hình của bạn. Trước đây cô ấy không đọc gì và nói bạn không phát trực tiếp.
+
 ## 1.13.7
 
 - **🛠 Đã sửa lỗi**
@@ -70,7 +79,6 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Nói chuyện trực tiếp:** nút 🎙 trong Chat cho phép bạn trò chuyện với Capri như đang gọi điện, và bạn có thể ngắt lời cô ấy. Chọn micro và nơi phát giọng nói (loa hoặc tai nghe).
 - **Giọng nói nhanh hơn và 200 câu mới bằng giọng của cô ấy** (55 câu Giáng sinh), bằng tiếng Tây Ban Nha và tiếng Anh; tự tải khi bạn mở ứng dụng.
 - **Mọi thứ bằng giọng nói:** nhà thông minh với Home Assistant («tắt đèn đi»), báo thức và hẹn giờ, cuộc gọi, tin tức trong ngày và thời tiết.
-- **Chế độ phát trực tiếp không cần khóa:** dán liên kết kênh Twitch hoặc Kick, hay @tên người dùng TikTok, và Capri đọc khung chat buổi phát. YouTube Live dùng khóa của bạn.
 - **Khoanh vùng để tìm kiếm và ảnh trong chat:** khoanh một thứ trên màn hình hoặc gửi ảnh, Capri sẽ cho biết đó là gì, dịch hoặc gửi sang Google Lens.
 - **Tài khoản lưu nhiều hơn:** skin cộng đồng, chế độ Giáng sinh và cài đặt của bạn đi theo sang thiết bị khác.
 - **Âm nhạc:** trình phát được làm mới với danh sách Spotify và âm thanh trong máy; tìm bài hát trên TIDAL và Deezer.

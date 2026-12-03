@@ -2,6 +2,15 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.13.8
+
+- **✨ Novidades**
+- **Modo live: verificar a conexão:** um botão nos Ajustes para a Capri te dizer em voz alta se o chat da sua live conecta, ou por que não.
+- **Modo live: só o que você quiser:** escolha um prefixo (por exemplo `#`) para ela responder só aos comentários que começam com ele, e quem ela escuta: todos, moderadores, inscritos ou seguidores (na Twitch, Kick e YouTube).
+- **Kick no modo live:** cole o link do seu canal da Kick, sem chave, e a Capri lê o chat.
+- **🛠 Erros corrigidos**
+- **TikTok no modo live:** o TikTok não permite ler o chat sem chave, então a Capri lê os comentários que aparecem na sua tela. Antes ela não lia nada e dizia que você não estava ao vivo.
+
 ## 1.13.7
 
 - **🛠 Erros corrigidos**
@@ -70,7 +79,6 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Falar ao vivo:** o botão 🎙 do Chat deixa você conversar com a Capri como numa chamada, e você pode interrompê-la. Escolha o microfone e por onde sai a voz dela (alto-falante ou fones).
 - **Voz mais rápida e 200 frases novas com a voz dela** (55 de Natal), em espanhol e inglês; elas são baixadas sozinhas ao abrir o app.
 - **Tudo por voz:** casa inteligente com Home Assistant («apague as luzes»), alarmes e temporizadores, ligações, notícias do dia e clima.
-- **Modo ao vivo sem chave:** cole o link do seu canal da Twitch ou Kick, ou seu @usuário do TikTok, e a Capri lê o chat da sua live. YouTube Live, com sua chave.
 - **Círculo para pesquisar e foto no chat:** circule algo na tela ou envie uma foto e a Capri diz o que é, traduz ou manda para o Google Lens.
 - **Sua conta guarda mais:** as skins da comunidade, o modo Natal e seus ajustes acompanham você em outro dispositivo.
 - **Música:** player renovado com suas listas do Spotify e áudio local; busque músicas no TIDAL e no Deezer.
