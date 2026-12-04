@@ -132,7 +132,8 @@
     <string name="voice_nomic">No microphone permission: give it in Permissions.</string>
     <string name="voice_recmic">I have the microphone, but your phone\'s speech app doesn\'t. Give it microphone permission: Settings › Apps › Google (or Huawei\'s voice service).</string>
     <string name="voice_screenoff">Resting: the screen is off.</string>
-    <string name="voice_norecognizer">This phone has no speech recognizer (install or update the Google app).</string>
+    <string name="voice_norecognizer">Local speech recognition is unavailable on this phone.</string>
+    <string name="voice_needmodel">Connect to Wi-Fi to download the local listening model, or tap the download button below to use your current connection.</string>
     <string name="voice_error">The speech recognizer failed (error %1$s). Trying again…</string>
     <string name="voice_starting">Starting… (is Capri on?)</string>
     <string name="tab_cmds">Commands</string>

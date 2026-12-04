@@ -130,7 +130,8 @@
     <string name="voice_nomic">Nessun permesso per il microfono: daglielo in Permessi.</string>
     <string name="voice_recmic">Io ho il microfono, ma l’app vocale del tuo telefono no. Dalle il permesso del microfono: Impostazioni › App › Google (o il servizio vocale di Huawei).</string>
     <string name="voice_screenoff">Riposa: lo schermo è spento.</string>
-    <string name="voice_norecognizer">Questo telefono non ha un riconoscimento vocale (installa o aggiorna l’app Google).</string>
+    <string name="voice_norecognizer">Il riconoscimento vocale locale non è disponibile su questo telefono.</string>
+    <string name="voice_needmodel">Connettiti al Wi-Fi per scaricare il modello locale oppure usa il pulsante qui sotto con la connessione attuale.</string>
     <string name="voice_error">Il riconoscimento vocale ha fallito (errore %1$s). Riprovo…</string>
     <string name="voice_starting">Avvio… (Capri è accesa?)</string>
     <string name="tab_cmds">Comandi</string>

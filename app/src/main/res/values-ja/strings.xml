@@ -130,7 +130,8 @@
     <string name="voice_nomic">マイクの権限がありません：「権限」で許可してください。</string>
     <string name="voice_recmic">わたしにはマイクがあるけど、スマホの音声アプリにはないみたい。マイクの権限をあげて：設定 › アプリ › Google（またはHuaweiの音声サービス）。</string>
     <string name="voice_screenoff">休憩中：画面がオフです。</string>
-    <string name="voice_norecognizer">このスマホには音声認識がありません（Googleアプリをインストールまたは更新してください）。</string>
+    <string name="voice_norecognizer">このスマホではローカル音声認識を利用できません。</string>
+    <string name="voice_needmodel">Wi-Fiに接続してローカルの音声モデルをダウンロードするか、下のボタンで現在の接続を使ってください。</string>
     <string name="voice_error">音声認識でエラー（エラー %1$s）。もう一度試しています…</string>
     <string name="voice_starting">起動中…（カプリはオン？）</string>
     <string name="tab_cmds">コマンド</string>

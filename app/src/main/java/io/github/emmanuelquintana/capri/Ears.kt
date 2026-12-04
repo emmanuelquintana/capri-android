@@ -345,7 +345,7 @@ class Ears(private val service: CapriService) {
         status = when {
             !enabled(service) -> ""
             !allowed(service) -> "nomic"
-            !platformRecognizer && !offlineRecognizer -> "norecognizer"
+            !platformRecognizer && !offlineRecognizer -> if (passive.broken) "norecognizer" else "needmodel"
             !pm.isInteractive -> "screenoff"
             CapriService.gamer -> "gamer"
             CapriService.saving -> "saver"
@@ -436,7 +436,7 @@ class Ears(private val service: CapriService) {
         if (!passive.broken) WakeWord.Models.fetch(service, base, anyNetwork = failures >= 3 || service.getSystemService(AudioManager::class.java)?.isMusicActive == true) { if (it == null && wanted && !speaking && !listening) { passive.stop(); next(500) } }
         if (!passive.idle()) return next(150) // (the recognizer only once her passive ears let go of the mic: else "error 5")
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(service) }.getOrDefault(false)) {
-            status = "norecognizer"
+            status = if (passive.broken) "norecognizer" else "needmodel"
             return next(30_000)
         }
         // a video or music playing: the recognizer takes the sound from it each time it starts (the

@@ -130,7 +130,8 @@
     <string name="voice_nomic">Keine Mikrofon-Berechtigung: Erteile sie unter Berechtigungen.</string>
     <string name="voice_recmic">Ich habe das Mikrofon, aber die Sprach-App deines Handys nicht. Gib ihr die Mikrofon-Berechtigung: Einstellungen › Apps › Google (oder der Sprachdienst von Huawei).</string>
     <string name="voice_screenoff">Ruht: Der Bildschirm ist aus.</string>
-    <string name="voice_norecognizer">Dieses Handy hat keine Spracherkennung (installiere oder aktualisiere die Google-App).</string>
+    <string name="voice_norecognizer">Die lokale Spracherkennung ist auf diesem Handy nicht verfügbar.</string>
+    <string name="voice_needmodel">Verbinde dich mit WLAN, um das lokale Hörmodell zu laden, oder nutze unten die Download-Schaltfläche mit deiner aktuellen Verbindung.</string>
     <string name="voice_error">Die Spracherkennung ist fehlgeschlagen (Fehler %1$s). Versuche es erneut…</string>
     <string name="voice_starting">Startet… (ist Capri an?)</string>
     <string name="tab_cmds">Befehle</string>

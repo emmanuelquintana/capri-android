@@ -130,7 +130,8 @@
     <string name="voice_nomic">Sem permissão de microfone: dê em Permissões.</string>
     <string name="voice_recmic">Eu já tenho o microfone, mas o app de voz do seu celular não. Dê permissão de microfone em Configurações › Apps › Google (ou o serviço de voz da Huawei).</string>
     <string name="voice_screenoff">Descansando: a tela está desligada.</string>
-    <string name="voice_norecognizer">Este celular não tem reconhecimento de voz (instale ou atualize o app do Google).</string>
+    <string name="voice_norecognizer">O reconhecimento de voz local não está disponível neste celular.</string>
+    <string name="voice_needmodel">Conecte-se ao Wi-Fi para baixar o modelo local ou use o botão abaixo com sua conexão atual.</string>
     <string name="voice_error">O reconhecimento de voz falhou (erro %1$s). Tentando de novo…</string>
     <string name="voice_starting">Iniciando… (a Capri está ligada?)</string>
     <string name="tab_cmds">Comandos</string>

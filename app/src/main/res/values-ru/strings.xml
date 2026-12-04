@@ -130,7 +130,8 @@
     <string name="voice_nomic">Нет разрешения на микрофон: дай его в «Разрешениях».</string>
     <string name="voice_recmic">Микрофон у меня есть, а у голосового приложения телефона — нет. Дай ему доступ к микрофону: Настройки › Приложения › Google (или голосовой сервис Huawei).</string>
     <string name="voice_screenoff">Отдыхает: экран выключен.</string>
-    <string name="voice_norecognizer">На этом телефоне нет распознавания речи (установи или обнови приложение Google).</string>
+    <string name="voice_norecognizer">Локальное распознавание речи недоступно на этом телефоне.</string>
+    <string name="voice_needmodel">Подключись к Wi-Fi, чтобы скачать локальную модель, или нажми кнопку ниже и используй текущее подключение.</string>
     <string name="voice_error">Распознавание речи не сработало (ошибка %1$s). Пробую ещё раз…</string>
     <string name="voice_starting">Запуск… (Капри включена?)</string>
     <string name="tab_cmds">Команды</string>
