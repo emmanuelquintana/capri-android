@@ -29,6 +29,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var running = false
     @Volatile private var gen = 0
+    private val recognitionGate = RecognitionGate()
     @Volatile private var failedAt = 0L
     private var thread: Thread? = null
     @Volatile private var model: org.vosk.Model? = null
@@ -60,6 +61,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
 
     fun stop() {
         running = false
+        recognitionGate.cancel()
+        second?.cancel()
     }
 
     /** Its thread is gone: the mic is free for the phone's recognizer (else "error 5", the mic still held). */
@@ -69,7 +72,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
      *  note, another app recording. Below Android 10 two apps can't record at once (theirs would fail), so hers lets go. */
     fun othersNeedMic(): Boolean {
         val audio = context.getSystemService(android.media.AudioManager::class.java) ?: return false
-        if (audio.mode != android.media.AudioManager.MODE_NORMAL) return true
+        if (audio.mode != android.media.AudioManager.MODE_NORMAL || MicGuard.busy(context)) return true
         if (android.os.Build.VERSION.SDK_INT < 29) {
             val mine = if (thread?.isAlive == true) 1 else 0
             return runCatching { audio.activeRecordingConfigurations.size > mine }.getOrDefault(false)
@@ -108,6 +111,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         var noise: android.media.audiofx.NoiseSuppressor? = null
         var gain: android.media.audiofx.AutomaticGainControl? = null
         try {
+            VoiceId.migrate(context)
             rec = synchronized(this) {
                 if (model == null || modelLang != lang) {
                     runCatching { model?.close() }
@@ -133,11 +137,11 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             }
             val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
             // (1.13.0) in a conversation the "communication" source: the phone treats it as a call, with its own echo
-            // and noise cleaning tuned for hearing you while her voice plays
-            // (1.14.0, Emma: "sigue funcionando mal el Oye Capri si estoy reproduciendo música") the same while music plays:
-            // the song coming out of the phone's speaker is what the echo canceller removes before her name is listened for
-            val music = context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true
-            val cleaning = Ears.conversation || music
+            // and noise cleaning tuned for hearing you while her voice plays.
+            // (1.13.4, community: "con Capri activa no se oyen otras apps ni los stickers de WhatsApp") ONLY then. It used to
+            // switch to it whenever any app played sound, and on many phones a communication capture lowers or mutes what
+            // other apps play. Other apps' sound is handled by her name + your voiceprint, not by changing the audio mode.
+            val cleaning = Ears.conversation
             mic = AudioRecord(if (cleaning) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
                 AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE / 5 * 2) * 2)
             check(mic.state == AudioRecord.STATE_INITIALIZED) { "mic" }
@@ -154,6 +158,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             // (1.14.0) quiet voices from across the table: the phone's automatic gain brings them up before they are heard
             if (android.media.audiofx.AutomaticGainControl.isAvailable()) runCatching { gain = android.media.audiofx.AutomaticGainControl.create(mic.audioSessionId)?.also { it.enabled = true } }
             mic.startRecording()
+            othersPlaying = context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true
             val buf = ShortArray(RATE / 10) // 100 ms
             val endPause = when (Store(context).configString("voicePace")) {
                 "slow" -> 24
@@ -162,14 +167,20 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             }
             // (1.14.0, Emma: "los comandos tardan") a request that already has her name and three words or more is complete enough
             // that the end is called sooner than for a name alone or a half sentence (the phone's/cloud's second pass fixes the words)
-            val quickPause = when (Store(context).configString("voicePace")) { "slow" -> 18; "fast" -> 8; else -> 11 }
+            // (1.13.4, community: "se come media frase") not so quick any more: somebody thinking in the middle of a request
+            // (1.2 s of quiet) must not lose the rest of it
+            val quickPause = when (Store(context).configString("voicePace")) { "slow" -> 20; "fast" -> 14; else -> 16 }
             val fragments = StringBuilder()
             var start = 0L
             var recognizedName = false
             var reads = 0
+            // (1.13.4) whose voice it is is decided ONCE, for the whole utterance, from every part's voiceprint: a part that
+            // fails on its own (short, noisy) used to be dropped and the request came out cut in the middle
+            val prints = ArrayList<DoubleArray>()
             fun collect(said: JSONObject) {
                 val text = withVerb(withName(said, spot), said)
-                if (text.isBlank() || !mine(text, said)) return
+                if (text.isBlank()) return
+                said.optJSONArray("spk")?.let { a -> if (a.length() >= 32) prints.add(DoubleArray(a.length()) { a.optDouble(it) }) }
                 if (fragments.isNotEmpty()) fragments.append(' ')
                 fragments.append(text)
             }
@@ -187,17 +198,31 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 start = 0L
                 val pcm = utt.toByteArray()
                 utt.reset()
+                val voiceprints = ArrayList(prints)
+                prints.clear()
                 if (text.isBlank()) return
+                if (!mine(text, voiceprints, pcm.size / 2 * 1000L / RATE)) return
+                // Never send ambient speech to a second recognizer: an on-device name or an
+                // explicitly active conversation/follow-up must have opened this session first.
+                val token = recognitionGate.begin(Ears.namedIn(text), isAwake()) ?: return
                 val second = second
-                // (1.14.0) the sound goes a second time to the phone's own recognizer: what it writes goes first
+                // Stop the previous turn even when the new one consists only of her name.
+                second?.cancel()
+                // A wake word on its own opens the follow-up immediately; do not wait for another engine.
+                if (Ears.onlyName(text)) {
+                    main.post { if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(text) }
+                    return
+                }
                 if (second != null && onAlts != null) main.post {
-                    if (running && mine == gen) second.ask(pcm, text) { alts -> if (running && mine == gen) onAlts?.invoke(alts) }
-                } else main.post { if (running && mine == gen) onHeard(text) }
+                    if (running && mine == gen && recognitionGate.isCurrent(token)) second.ask(pcm, text) { alts ->
+                        if (running && mine == gen && recognitionGate.isCurrent(token)) onAlts?.invoke(alts)
+                    }
+                } else main.post { if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(text) }
             }
             var silent = 0
             var silencedSaid = false
             // (1.12.0, Emma: "mi cpu estaba al 85") her two listeners only get sound worth hearing: while the room is
-            // quiet (under its own noise floor) they rest; the last 300 ms before a sound are handed over with it
+            // quiet (under its own noise floor) they rest; the last second before a sound is handed over with it
             var floor = 65.0
             var hush = HANGOVER + 1
             var feeding = false
@@ -207,7 +232,9 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 if (n < 0) error("mic $n")
                 if (n == 0) continue
                 // every 2 s: a call or another app recording, and she lets go of the mic (back when it's free)
-                if (++reads % 20 == 0 && othersNeedMic()) {
+                // (1.13.4, calls and Android Auto) looked at every 300 ms (was 2 s), and a call that starts also stops her at once (Ears.kt)
+                if (++reads % 20 == 0) othersPlaying = context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true
+                if (reads % 3 == 0 && othersNeedMic()) {
                     Diag.add("I", "ears: the mic is needed elsewhere (a call or another app), passive ears pause")
                     if (mine == gen) { running = false; main.post { onHeard("") } }
                     break
@@ -235,12 +262,12 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                     feeding = false
                     deliver()
                     before.addLast(buf.copyOf(n))
-                    if (before.size > 3) before.removeFirst()
+                    if (before.size > 10) before.removeFirst()
                     continue
                 }
                 if (!feeding && hush > HANGOVER) {
                     before.addLast(buf.copyOf(n))
-                    if (before.size > 3) before.removeFirst()
+                    if (before.size > 10) before.removeFirst()
                     continue
                 }
                 if (start == 0L) start = now
@@ -296,7 +323,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             if (Ears.namedIn(word)) verbAt = null
             else if (verbAt == null && VERBS.values.any { word in it } && w.optDouble("conf", 0.0) >= SPOT_CONF)
                 verbAt = Triple(word, w.optDouble("start") to w.optDouble("end"), System.currentTimeMillis())
-            if (Ears.namedIn(w.optString("word")) && w.optDouble("conf", 0.0) >= SPOT_NAME_CONF)
+            if (Ears.namedIn(w.optString("word")) && w.optDouble("conf", 0.0) >= (if (othersPlaying) SPOT_NAME_CONF_LOUD else SPOT_NAME_CONF))
                 nameAt = Triple(w.optDouble("start"), w.optDouble("end"), System.currentTimeMillis())
         }
     }
@@ -322,7 +349,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 add(w.optString("word"))
             }
         }.joinToString(" ")
-        Diag.add("I", "ears: her name heard by the name listener (\"$text\")")
+        Diag.add("I", "ears: name heard by the name listener")
         return if (rest.isBlank()) "Capri" else "Capri, $rest"
     }
 
@@ -345,13 +372,20 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         if (next.optString("word") == verb || mid < span.first - 0.15 || mid > span.second + 0.15) return text
         verbAt = null
         val out = (0 until words.length()).mapNotNull { i -> words.optJSONObject(i)?.optString("word")?.let { if (i == nameIdx + 1) verb else it } }
-        Diag.add("I", "ears: command verb \"$verb\" heard by the name listener over \"${next.optString("word")}\"")
+        Diag.add("I", "ears: command verb corrected by the name listener")
         return out.joinToString(" ")
     }
 
     /** Check the enrolled speaker for named commands and every continuous-conversation turn. */
-    private fun mine(text: String, said: JSONObject): Boolean =
-        (!Ears.namedIn(text) && !Ears.conversation) || VoiceId.accept(context, said.optJSONArray("spk"))
+    private fun mine(text: String, prints: List<DoubleArray>, ms: Long): Boolean {
+        // (1.13.8) while you teach her your voice, whatever you say counts (any sentence, her name isn't needed)
+        if (!Ears.namedIn(text) && !Ears.conversation && !VoiceId.enrolling(context)) return true
+        val mean = prints.takeIf { it.isNotEmpty() }?.let { all -> DoubleArray(all[0].size) { i -> all.filter { it.size == all[0].size }.map { it[i] }.average() } }
+        return VoiceId.accept(context, mean?.let { m -> org.json.JSONArray().also { a -> m.forEach { a.put(it) } } }, ms, othersPlaying)
+    }
+
+    /** Another app is playing sound (a video, a song): her name must then be heard with more confidence. */
+    @Volatile private var othersPlaying = false
 
     /** The small speech models, one per language, from Vosk's own site (Apache 2.0). */
     object Models {
@@ -478,6 +512,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         private const val SPOT_CONF = 0.9
         // Medido con ruido: a 0.9 el nombre se oye 4/12; a 0.8, 7/12 (con música 12/12 en ambos)
         private const val SPOT_NAME_CONF = 0.8
+        // (1.13.4) with a video or a song playing, a voice in it that sounds like her name must be sure of it
+        private const val SPOT_NAME_CONF_LOUD = 0.93
         private const val HANGOVER = 12 // reads (1.2 s) of quiet after a sound still heard: her endpoint needs them
         // (1.14.0) her command verbs join her name in the name listener's grammar (tools/ci/wake_test.py: her name stays 12 of 12 and the
         // verbs are heard 4 of 4). A verb in a sentence without a command can also show up, so one only counts right after her name.

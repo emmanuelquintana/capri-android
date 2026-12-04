@@ -121,13 +121,35 @@ class Actions(private val context: Context, private val store: Store) {
     fun playSong(query: String): Boolean {
         val q = query.trim().take(200)
         if (q.isEmpty()) return false
-        val intent = Intent(android.provider.MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH)
-            .setPackage(store.configString("musicPkg")?.takeIf { installed(it) } ?: SPOTIFY)
+        fun intent(pkg: String?) = Intent(android.provider.MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH)
+            .apply { if (pkg != null) setPackage(pkg) }
             .putExtra(android.app.SearchManager.QUERY, q)
             .putExtra(android.provider.MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/*")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        return runCatching { context.startActivity(intent) }.isSuccess
+        val chosen = store.configString("musicPkg")?.takeIf { installed(it) }
+        // (1.13.4, community: "le pido música de un artista y solo abre YouTube") the app you chose first, whichever it is
+        // (any music app that takes "play from search"), then the phone's own music app; never YouTube from here
+        val tries = listOfNotNull(chosen ?: SPOTIFY.takeIf { installed(it) }, defaultMusicPkg()).distinct()
+        for (pkg in tries) if (runCatching { context.startActivity(intent(pkg)) }.isSuccess) return true
+        // it won't search from here: its app opens and she says so (never a silent nothing)
+        val open = chosen ?: defaultMusicPkg()
+        if (open != null) {
+            val launch = context.packageManager.getLaunchIntentForPackage(open)
+            if (launch != null && runCatching { context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) {
+                val name = runCatching { context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(open, 0)).toString() }.getOrDefault(open)
+                toast(context.getString(R.string.music_search_unsupported, name, q))
+                return true
+            }
+        }
+        return false
     }
+
+    /** (1.13.4) The phone's own music app (the one Android opens for "music"), if it has one: its package. */
+    fun defaultMusicPkg(): String? = runCatching {
+        val main = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MUSIC)
+        context.packageManager.resolveActivity(main, 0)?.activityInfo?.packageName
+            ?.takeIf { it != "android" && !it.contains("resolver", true) && it != context.packageName }
+    }.getOrNull()
 
     /**
      * (1.10.0) "Mándale a Ana por WhatsApp que ya voy" (asks.js): that app opens with the message

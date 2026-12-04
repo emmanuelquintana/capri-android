@@ -61,6 +61,10 @@
         </intent>
         <!-- the phone's own speech recognizer and voice, for "Capri, …" -->
         <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_MUSIC" />
+        </intent>
+        <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
         <intent>
@@ -102,8 +106,16 @@
         </activity>
 
         <activity
+            android:name=".CastActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+
+        <activity
             android:name=".LookActivity"
             android:exported="false"
+            android:taskAffinity=""
             android:excludeFromRecents="true"
             android:noHistory="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />

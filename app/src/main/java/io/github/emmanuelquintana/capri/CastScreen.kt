@@ -3,6 +3,7 @@ package io.github.emmanuelquintana.capri
 import android.annotation.SuppressLint
 import android.app.Presentation
 import android.content.Context
+import android.content.Intent
 import android.hardware.display.DisplayManager
 import android.os.Bundle
 import android.view.Display
@@ -23,18 +24,74 @@ object CastScreen {
     private var shown: Presentation? = null
     private var web: WebView? = null
     @Volatile private var ready = false
+    /** (1.13.4) Her face full screen on THIS screen: what a TV in "mirror" mode (Smart View, Chromecast, Miracast) shows. */
+    private var mirror: CastActivity? = null
+    private var watcher: DisplayManager.DisplayListener? = null
 
-    val active get() = shown != null
+    val active get() = shown != null || mirror != null
 
-    /** The second screens Android offers apps for presentations now. */
-    fun displays(c: Context): List<Display> =
-        c.getSystemService(DisplayManager::class.java)?.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION)?.toList().orEmpty()
+    /** The second screens Android offers apps for presentations now: by category, and the route the system selected. */
+    fun displays(c: Context): List<Display> {
+        val dm = c.getSystemService(DisplayManager::class.java) ?: return emptyList()
+        val found = dm.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION).toMutableList()
+        runCatching {
+            @Suppress("DEPRECATION")
+            val route = c.getSystemService(android.media.MediaRouter::class.java)?.getSelectedRoute(android.media.MediaRouter.ROUTE_TYPE_LIVE_VIDEO)
+            route?.presentationDisplay?.let { d -> if (found.none { it.displayId == d.displayId }) found.add(d) }
+        }
+        return found
+    }
 
-    /** Starts on the first second screen, or stops if it is on. Returns false when there is no second screen. */
-    fun toggle(service: Context): Boolean {
-        if (shown != null) { stop(); return true }
-        val display = displays(service).firstOrNull() ?: return false
-        return runCatching { start(service, display); true }.getOrElse { Diag.add("W", "cast: ${it.message}"); false }
+    /**
+     * Starts on the first second screen, or stops if it is on. (1.13.4, community: "ya conecté mi Smart TV y solo se ve mi
+     * pantalla") A TV connected by Smart View, Chromecast or Miracast only duplicates the phone: Android lists no second
+     * screen for apps, so the face used to go nowhere. Now it fills THIS screen (and so the TV that mirrors it), and moves to
+     * the second screen by itself if one shows up. [from] is a screen of hers (to start the page from).
+     * Returns "off", "screen" (a second screen), "mirror" or "fail".
+     */
+    fun toggle(service: Context, from: Context = service): String {
+        if (active) { stop(); return "off" }
+        val display = displays(service).firstOrNull()
+        if (display != null) return runCatching { start(service, display); "screen" }.getOrElse { Diag.add("W", "cast: ${it.message}"); "fail" }
+        return runCatching { startMirror(service, from); "mirror" }.getOrElse { Diag.add("W", "cast: mirror ${it.message}"); "fail" }
+    }
+
+    private fun startMirror(service: Context, from: Context) {
+        from.startActivity(Intent(from, CastActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        // the TV connected after pressing: its screen shows up, and the face moves there on its own
+        val dm = service.getSystemService(DisplayManager::class.java) ?: return
+        val l = object : DisplayManager.DisplayListener {
+            override fun onDisplayAdded(displayId: Int) {
+                val d = displays(service).firstOrNull() ?: return
+                Diag.add("I", "cast: a second screen appeared, the face goes there")
+                mirror?.finish()
+                unwatch(service)
+                runCatching { start(service, d) }.onFailure { Diag.add("W", "cast: ${it.message}") }
+            }
+            override fun onDisplayRemoved(displayId: Int) {}
+            override fun onDisplayChanged(displayId: Int) {}
+        }
+        watcher = l
+        dm.registerDisplayListener(l, android.os.Handler(android.os.Looper.getMainLooper()))
+    }
+
+    /** The mirror page (CastActivity) is up / gone, with its web view. */
+    fun mirrorUp(a: CastActivity, view: WebView) { mirror = a; web = view; ready = false; Diag.add("I", "cast: her face on this screen (mirror)") }
+    fun mirrorDown(a: CastActivity) { if (mirror === a) { mirror = null; if (shown == null) { web = null; ready = false; unwatch() } } }
+    fun pageReady() { ready = true }
+
+    private fun unwatch(c: Context? = null) {
+        val l = watcher ?: return
+        watcher = null
+        val ctx = c ?: CapriService.current ?: return
+        runCatching { ctx.getSystemService(DisplayManager::class.java)?.unregisterDisplayListener(l) }
+    }
+
+    /** The system's own screen to connect a TV (Smart View, Cast…), with fallbacks. */
+    fun openConnect(c: Context): Boolean {
+        for (action in listOf(android.provider.Settings.ACTION_CAST_SETTINGS, "android.settings.WIFI_DISPLAY_SETTINGS", android.provider.Settings.ACTION_DISPLAY_SETTINGS))
+            if (runCatching { c.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return true
+        return false
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -71,6 +128,9 @@ object CastScreen {
 
     fun stop() {
         shown?.let { runCatching { it.dismiss() } }
+        mirror?.let { runCatching { it.finish() } }
+        mirror = null
+        unwatch()
         stopQuiet()
     }
 

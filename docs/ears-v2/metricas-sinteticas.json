@@ -1,0 +1,2869 @@
+{
+  "schema": "capri-ears-metrics-v1",
+  "normalization": "NFKC, casefold, Unicode alphanumeric tokens; CER includes inter-word spaces",
+  "percentiles": "linear interpolation; durations in milliseconds",
+  "groups": [
+    {
+      "engine": "vosk-small",
+      "language": "en",
+      "condition": "clean",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 0.36363636363636365,
+        "word_errors": 32,
+        "reference_words": 88,
+        "cer": 0.20495495495495494,
+        "character_errors": 91,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.7,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.28899287171854693,
+          "p95": 0.39247495673155164,
+          "p99": 0.3983635741397842
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 625.2850595000154,
+            "p95": 898.4367999999591,
+            "p99": 954.8888703999755
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "vosk-small",
+      "language": "en",
+      "condition": "music",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 0.6022727272727273,
+        "word_errors": 53,
+        "reference_words": 88,
+        "cer": 0.40765765765765766,
+        "character_errors": 181,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.4,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.2762229319690849,
+          "p95": 0.3383358100107875,
+          "p99": 0.34101987482878654
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 725.328303000083,
+            "p95": 983.6953978001361,
+            "p99": 985.1528011600726
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "vosk-small",
+      "language": "en",
+      "condition": "noise",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 0.7954545454545454,
+        "word_errors": 70,
+        "reference_words": 88,
+        "cer": 0.4594594594594595,
+        "character_errors": 204,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.45,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.27509470635391986,
+          "p95": 0.3514727729112079,
+          "p99": 0.3585775490333732
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 742.3886529999777,
+            "p95": 937.8575347000094,
+            "p99": 967.73355574005
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "vosk-small",
+      "language": "es",
+      "condition": "clean",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.36538461538461536,
+        "word_errors": 76,
+        "reference_words": 208,
+        "cer": 0.19912280701754387,
+        "character_errors": 227,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.6739130434782609,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.20128684653232246,
+          "p95": 0.27768491960381736,
+          "p99": 0.29755428569645676
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 443.19702449999454,
+            "p95": 646.6205102500027,
+            "p99": 690.0648313000003
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "vosk-small",
+      "language": "es",
+      "condition": "music",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.6057692307692307,
+        "word_errors": 126,
+        "reference_words": 208,
+        "cer": 0.4280701754385965,
+        "character_errors": 488,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.4782608695652174,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.21024305132183863,
+          "p95": 0.25876188516766163,
+          "p99": 0.2896537087374991
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 567.1677589999717,
+            "p95": 809.4758505000073,
+            "p99": 862.6222276999498
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "vosk-small",
+      "language": "es",
+      "condition": "noise",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.6875,
+        "word_errors": 143,
+        "reference_words": 208,
+        "cer": 0.5201754385964912,
+        "character_errors": 593,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.2826086956521739,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.20336534796781647,
+          "p95": 0.26930895677067623,
+          "p99": 0.28631946326344065
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 557.8628225000557,
+            "p95": 835.7872294999993,
+            "p99": 854.8676861500438
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "vosk-small+grammar",
+      "language": "es",
+      "condition": "clean",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.5192307692307693,
+        "word_errors": 108,
+        "reference_words": 208,
+        "cer": 0.41842105263157897,
+        "character_errors": 477,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.5652173913043478,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.023746931718240383,
+          "p95": 0.025177959427811144,
+          "p99": 0.02626402354335145
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 57.90104400001894,
+            "p95": 76.67066649999654,
+            "p99": 79.88046444999384
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "vosk-small+grammar",
+      "language": "es",
+      "condition": "music",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.5240384615384616,
+        "word_errors": 109,
+        "reference_words": 208,
+        "cer": 0.42543859649122806,
+        "character_errors": 485,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.5652173913043478,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.023811969819927864,
+          "p95": 0.025574213653918963,
+          "p99": 0.026447049432041906
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 70.20537900007184,
+            "p95": 90.10774524998055,
+            "p99": 91.19268205002982
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "vosk-small+grammar",
+      "language": "es",
+      "condition": "noise",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.6730769230769231,
+        "word_errors": 140,
+        "reference_words": 208,
+        "cer": 0.6201754385964913,
+        "character_errors": 707,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.4782608695652174,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.02442319009449649,
+          "p95": 0.02781823265573778,
+          "p99": 0.028617166254024842
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 70.50891950001414,
+            "p95": 94.4140652499641,
+            "p99": 109.86758950005533
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base",
+      "language": "en",
+      "condition": "clean",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 0.23863636363636365,
+        "word_errors": 21,
+        "reference_words": 88,
+        "cer": 0.12162162162162163,
+        "character_errors": 54,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.7,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.3343156303633713,
+          "p95": 0.4515884960357619,
+          "p99": 0.8991431206224468
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 707.2878900000319,
+            "p95": 1154.7278469000398,
+            "p99": 2191.133978179974
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base",
+      "language": "en",
+      "condition": "music",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 0.26136363636363635,
+        "word_errors": 23,
+        "reference_words": 88,
+        "cer": 0.11711711711711711,
+        "character_errors": 52,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.75,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.278987371280081,
+          "p95": 0.6578559036427725,
+          "p99": 0.7863885103676874
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 699.4687540000086,
+            "p95": 2363.266928800033,
+            "p99": 2387.0118489600122
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base",
+      "language": "en",
+      "condition": "noise",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 0.8522727272727273,
+        "word_errors": 75,
+        "reference_words": 88,
+        "cer": 0.49324324324324326,
+        "character_errors": 219,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.4,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.7326783513902517,
+          "p95": 0.9092721740176425,
+          "p99": 1.0436623066300543
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 1924.3794234999996,
+            "p95": 2735.520793049938,
+            "p99": 3488.077384209996
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base",
+      "language": "es",
+      "condition": "clean",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.8269230769230769,
+        "word_errors": 172,
+        "reference_words": 208,
+        "cer": 0.3087719298245614,
+        "character_errors": 352,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.2608695652173913,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.596270842579353,
+          "p95": 1.7844401439008095,
+          "p99": 1.9309012574151736
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 1198.4540079999988,
+            "p95": 3890.546186750008,
+            "p99": 4759.204065599994
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base",
+      "language": "es",
+      "condition": "music",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 1.0096153846153846,
+        "word_errors": 210,
+        "reference_words": 208,
+        "cer": 0.42894736842105263,
+        "character_errors": 489,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.2391304347826087,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.879546303213132,
+          "p95": 2.1256441479406143,
+          "p99": 2.2576399343436493
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 2511.2513445000104,
+            "p95": 5057.857447500027,
+            "p99": 5764.181334999989
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base",
+      "language": "es",
+      "condition": "noise",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 1.2788461538461537,
+        "word_errors": 266,
+        "reference_words": 208,
+        "cer": 0.6745614035087719,
+        "character_errors": 769,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.15217391304347827,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 1.0010272817894088,
+          "p95": 2.5767565873490383,
+          "p99": 3.8036131457654205
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 2802.0881154999984,
+            "p95": 8193.41764125001,
+            "p99": 9065.850311100048
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+hints",
+      "language": "en",
+      "condition": "clean",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 0.13636363636363635,
+        "word_errors": 12,
+        "reference_words": 88,
+        "cer": 0.08108108108108109,
+        "character_errors": 36,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.95,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.3234021319868503,
+          "p95": 0.4208029251645697,
+          "p99": 0.4321922800618798
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 721.6648004999797,
+            "p95": 747.3773241000259,
+            "p99": 757.5037632200457
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+hints",
+      "language": "en",
+      "condition": "music",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 0.18181818181818182,
+        "word_errors": 16,
+        "reference_words": 88,
+        "cer": 0.11036036036036036,
+        "character_errors": 49,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.9,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.26207594031677894,
+          "p95": 0.32261677615502066,
+          "p99": 0.3348034135623858
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 718.3846110000331,
+            "p95": 749.3155263499716,
+            "p99": 773.2075756699282
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+hints",
+      "language": "en",
+      "condition": "noise",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 2.227272727272727,
+        "word_errors": 196,
+        "reference_words": 88,
+        "cer": 1.8626126126126126,
+        "character_errors": 827,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.8,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.29613087910599917,
+          "p95": 4.668277388095666,
+          "p99": 4.960117965719766
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 722.5556914999629,
+            "p95": 13827.201092200043,
+            "p99": 17408.67767203998
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+hints",
+      "language": "es",
+      "condition": "clean",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.4519230769230769,
+        "word_errors": 94,
+        "reference_words": 208,
+        "cer": 0.17982456140350878,
+        "character_errors": 205,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.5869565217391305,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.2991888662849149,
+          "p95": 0.4168427737502414,
+          "p99": 0.44015127410499777
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 723.3810350000169,
+            "p95": 758.6280369999976,
+            "p99": 771.7021788500048
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+hints",
+      "language": "es",
+      "condition": "music",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.4951923076923077,
+        "word_errors": 103,
+        "reference_words": 208,
+        "cer": 0.24473684210526317,
+        "character_errors": 279,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.5217391304347826,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.25706397472183007,
+          "p95": 0.3438458069142639,
+          "p99": 0.8181500306487012
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 732.3015055000042,
+            "p95": 822.9530247500065,
+            "p99": 2922.594195699993
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+hints",
+      "language": "es",
+      "condition": "noise",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.6298076923076923,
+        "word_errors": 131,
+        "reference_words": 208,
+        "cer": 0.3017543859649123,
+        "character_errors": 344,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.34782608695652173,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.2731579241126338,
+          "p95": 1.0517163972394785,
+          "p99": 2.2914780196021267
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 737.0963595000148,
+            "p95": 3986.1964167499764,
+            "p99": 7769.9943509000095
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+sent",
+      "language": "en",
+      "condition": "clean",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 1.4886363636363635,
+        "word_errors": 131,
+        "reference_words": 88,
+        "cer": 1.2072072072072073,
+        "character_errors": 536,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.95,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.31722272260110845,
+          "p95": 5.139793224820261,
+          "p99": 9.676898307961821
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 716.5619605000018,
+            "p95": 10759.887074250006,
+            "p99": 17219.51142524999
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+sent",
+      "language": "en",
+      "condition": "music",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 2.772727272727273,
+        "word_errors": 244,
+        "reference_words": 88,
+        "cer": 2.490990990990991,
+        "character_errors": 1106,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.85,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.27724678851372464,
+          "p95": 6.13180025336635,
+          "p99": 7.181700306546586
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 713.6890809999841,
+            "p95": 16692.35896849996,
+            "p99": 16716.48713690005
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+sent",
+      "language": "en",
+      "condition": "noise",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 20,
+        "transcripts": 20,
+        "wer": 0.42045454545454547,
+        "word_errors": 37,
+        "reference_words": 88,
+        "cer": 0.26576576576576577,
+        "character_errors": 118,
+        "reference_characters": 444,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.55,
+        "command_observations": 20,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 20,
+          "p50": 0.27472292204543963,
+          "p95": 2.891713445651333,
+          "p99": 4.828248387888522
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 20,
+            "p50": 709.8829354999907,
+            "p95": 10283.092488700036,
+            "p99": 13778.920891339967
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+sent",
+      "language": "es",
+      "condition": "clean",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.40384615384615385,
+        "word_errors": 84,
+        "reference_words": 208,
+        "cer": 0.17105263157894737,
+        "character_errors": 195,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.6739130434782609,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.2976860423514205,
+          "p95": 0.43584950238402287,
+          "p99": 2.363358567542662
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 717.5690394999918,
+            "p95": 749.20762899999,
+            "p99": 4764.036950699983
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+sent",
+      "language": "es",
+      "condition": "music",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 0.46153846153846156,
+        "word_errors": 96,
+        "reference_words": 208,
+        "cer": 0.19298245614035087,
+        "character_errors": 220,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.5869565217391305,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.25096179274696073,
+          "p95": 0.33920652895033465,
+          "p99": 1.037237391503632
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 725.0378200000114,
+            "p95": 757.927178000017,
+            "p99": 3098.900939749968
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    },
+    {
+      "engine": "whisper-base+sent",
+      "language": "es",
+      "condition": "noise",
+      "dataset": "synthetic-espeak",
+      "metrics": {
+        "samples": 46,
+        "transcripts": 46,
+        "wer": 1.0625,
+        "word_errors": 221,
+        "reference_words": 208,
+        "cer": 0.7859649122807018,
+        "character_errors": 896,
+        "reference_characters": 1140,
+        "nonempty_on_empty_reference": 0,
+        "command_accuracy": 0.34782608695652173,
+        "command_observations": 46,
+        "slot_accuracy": null,
+        "slot_observations": 0,
+        "wake_recall": null,
+        "wake_false_reject_rate": null,
+        "wake_false_accept_rate": null,
+        "wake_positive_samples": 0,
+        "wake_negative_samples": 0,
+        "false_wakes_per_hour": null,
+        "negative_audio_seconds": null,
+        "sessions_with_duplicate_actions": null,
+        "action_count_observations": 0,
+        "real_time_factor": {
+          "n": 46,
+          "p50": 0.2606558413021133,
+          "p95": 5.342789774984228,
+          "p99": 7.535286243661748
+        },
+        "latency_ms": {
+          "wake_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "partial_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "transcription_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "inference_ms": {
+            "n": 46,
+            "p50": 729.1736769999488,
+            "p95": 15462.85550624995,
+            "p99": 16734.27610340001
+          },
+          "action_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "resources": {
+          "peak_ram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "peak_vram_mb": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "cpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "gpu_percent": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "temperature_c": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "battery_percent_used": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      }
+    }
+  ]
+}

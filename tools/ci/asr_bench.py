@@ -49,7 +49,12 @@ def make(tmp, i, text, lang, speed, cond):
     return out
 
 def read_pcm(path):
-    w = wave.open(path, 'rb'); return w.readframes(w.getnframes())
+    with wave.open(path, 'rb') as w:
+        return w.readframes(w.getnframes())
+
+def audio_seconds(path):
+    with wave.open(path, 'rb') as w:
+        return w.getnframes() / w.getframerate()
 
 HINTS = {'es': 'Capri, reproduce, pon, abre, llama a, apaga, enciende, busca, alarma, temporizador, pausa, siguiente canción, sube el volumen, baja el volumen, Spotify, WhatsApp, YouTube, linterna, qué hora es, clima.',
          'en': 'Capri, play, open, call, turn on, turn off, set an alarm, set a timer, pause, next song, volume up, volume down, Spotify, WhatsApp, YouTube, flashlight, what time is it, weather.'}
@@ -96,6 +101,7 @@ def main():
     ap.add_argument('--conds', default='clean,noise,music')
     ap.add_argument('--langs', default='es,en')
     ap.add_argument('--out', default='')
+    ap.add_argument('--summary', default='', help='Write shared metrics JSON; this corpus is synthetic, not device results')
     a = ap.parse_args()
     vosk = dict(x.split('=') for x in a.vosk.split(',') if x)
     eng = engines([e for e in a.engines.split(',') if e], vosk)
@@ -109,7 +115,8 @@ def main():
                     for name, fn in eng.items():
                         t0 = time.perf_counter(); got = fn(path, lang); dt = time.perf_counter() - t0
                         if got is None: continue
-                        rows.append(dict(engine=name, cond=cond, lang=lang, said=said, got=got, want=want, secs=dt))
+                        rows.append(dict(engine=name, cond=cond, lang=lang, said=said, got=got, want=want, secs=dt,
+                                         audio_seconds=audio_seconds(path), dataset='synthetic-espeak'))
     p = subprocess.run(['node', os.path.join(os.path.dirname(__file__), '../tests/route-cli.mjs')], input='\n'.join(json.dumps(dict(lang=r['lang'], text=re.sub(r'^.*?(?<![a-z])(?:[ck]a ?[pb]r[iy]s?)[\s,.]*', '', plain(r['got'])))) for r in rows),
                        capture_output=True, text=True, check=True)
     for r, line in zip(rows, p.stdout.strip().split('\n')): r['route'] = json.loads(line)['route']
@@ -121,5 +128,11 @@ def main():
             cmd = [r for r in rs if r['want'] != 'ai']
             print(f"{eng_name:22} {cond:6} {len(rs):3} {sum(wer(r['said'], r['got']) for r in rs) / len(rs):6.2f} "
                   f"{sum(bool(NAME.search(plain(r['got']))) for r in rs) / len(rs):6.0%} {sum(r['route'] == r['want'] for r in rs) / len(rs):7.0%} {sum(r['secs'] for r in rs) / len(rs):7.2f}")
-    if a.out: json.dump(rows, open(a.out, 'w'), ensure_ascii=False, indent=1)
-main()
+    if a.out:
+        with open(a.out, 'w', encoding='utf-8') as f: json.dump(rows, f, ensure_ascii=False, indent=1)
+    if a.summary:
+        from ears_metrics import report
+        with open(a.summary, 'w', encoding='utf-8') as f: json.dump(report(rows), f, ensure_ascii=False, indent=2, allow_nan=False)
+
+if __name__ == '__main__':
+    main()

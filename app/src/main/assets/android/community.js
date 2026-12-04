@@ -199,7 +199,13 @@ export function community({ cfg, setConfig, lang, setVisible }) {
     const label = () => { btn.textContent = `👁 ${t().eye}`; };
     label();
     new MutationObserver(() => { btn.hidden = form.hidden; label(); }).observe(form, { attributes: true, attributeFilter: ['hidden'] });
-    btn.addEventListener('click', (e) => { e.stopPropagation(); dev.look.once(); });
+    // (1.13.3) with her chat open nothing else may take her bubble (panel.say), so her question and her answer never showed:
+    // the chat steps aside first, then she looks
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      try { dev.panel?.hide?.(); } catch {}
+      setTimeout(() => { Promise.resolve(dev.look.once()).catch(() => {}); }, 250);
+    });
     form.after(btn);
     // (1.13.0, Android) the «círculo para buscar»: her look frozen, you circle something, she says what it is or it goes to Google Lens
     if (!window.capriDesktop) {

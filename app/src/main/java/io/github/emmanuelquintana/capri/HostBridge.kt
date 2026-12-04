@@ -140,9 +140,16 @@ class HostBridge(private val service: CapriService) {
             service.overlay?.shy(true, "circle")
             try {
                 Thread.sleep(350)
-                PageActivity.shot = service.eyes.snap()
-                PageActivity.open(service, "circle")
-                true
+                // (1.13.4) it used to end in silence when she couldn't see the screen yet (not allowed, screen off): now she says so
+                val picture = runCatching { service.eyes.snap() }.onFailure { Diag.add("W", "circle: ${it.message}") }.getOrNull()
+                if (picture == null) {
+                    actions.toast(service.getString(R.string.circle_failed))
+                    false
+                } else {
+                    PageActivity.shot = picture
+                    PageActivity.open(service, "circle")
+                    true
+                }
             } finally {
                 android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ service.overlay?.shy(false, "circle") }, 1200)
             }
@@ -150,7 +157,7 @@ class HostBridge(private val service: CapriService) {
         // (1.13.0) GPT Live: a real-time voice chat with your own OpenAI key (GptLive.kt); only when asked
         "live:toggle" -> GptLive.toggle(service, obj(args).optString("instructions"))
         "live:status" -> JSONObject().put("running", GptLive.running).put("status", GptLive.status).put("hasKey", GptLive.hasKey(service))
-        "look:snap" -> JSONObject().put("image", service.eyes.snap())
+        "look:snap" -> JSONObject().put("image", service.eyes.snap(obj(args).optLong("wait", 0).coerceIn(0, 10) * 1000))
         "audio:record" -> obj(args).let { a ->
             val seconds = a.optInt("seconds", 10).coerceIn(3, 15)
             // (1.13.0) "source": "system" = what's playing on the phone (a video), else the microphone
@@ -177,7 +184,9 @@ class HostBridge(private val service: CapriService) {
         "sounds:open" -> actions.toast(store.soundsDir.absolutePath)
         "open:url" -> actions.openUrl(obj(args).optString("url"))
         "music:explicit-spotify" -> obj(args).optString("query").let { query ->
-            if (Spotify.connected(service)) {
+            // (1.13.4) with another music app chosen, Spotify's account is not used behind its back
+            val other = store.configString("musicPkg")?.takeIf { it.isNotEmpty() && it != Actions.SPOTIFY }
+            if (other == null && Spotify.connected(service)) {
                 val id = Spotify.search(service, query).optJSONObject(0)?.optString("id")
                 if (id.isNullOrEmpty()) false else {
                     Spotify.control(service, "play", id)
@@ -203,6 +212,7 @@ class HostBridge(private val service: CapriService) {
         "pc:cpu" -> actions.cpu()
         "pc:do" -> actions.pcDo(obj(args))
         "apps:launchables" -> actions.launchables()
+        "apps:music-default" -> actions.defaultMusicPkg() ?: ""
         "apps:launch" -> actions.launch(obj(args))
         "apps:media" -> (args as? String ?: "").let {
             MusicLibrary.command(service, it) || CapriNotifications.instance?.control(it) == true || actions.media(it)
