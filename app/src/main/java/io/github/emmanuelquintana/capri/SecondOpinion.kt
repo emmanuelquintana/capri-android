@@ -24,28 +24,69 @@ class SecondOpinion(private val context: Context, private val language: () -> St
     private val main = Handler(Looper.getMainLooper())
     private var busy = false
     private var broken = 0
+    private class Turn {
+        val timer = Any()
+        @Volatile var cloud: CloudEar.Request? = null
+        var cloudPending = false
+        var closePhone: (() -> Unit)? = null
+    }
+    @Volatile private var active: Turn? = null
 
-    /** Gives [done] the guesses, best first: always called once, on the main thread. */
+    private fun cancelTurn(turn: Turn) {
+        if (active !== turn) return
+        active = null
+        main.removeCallbacksAndMessages(turn.timer)
+        turn.cloud?.cancel()
+        turn.closePhone?.invoke()
+        turn.closePhone = null
+    }
+
+    /** Stop the old request; a newer request opened before the UI handles this stays intact. */
+    fun cancel() {
+        val turn = active ?: return
+        turn.cloud?.cancel()
+        if (Looper.myLooper() == Looper.getMainLooper()) cancelTurn(turn)
+        else main.post { cancelTurn(turn) }
+    }
+
+    private fun finish(turn: Turn, list: List<String>, done: (List<String>) -> Unit) {
+        if (active !== turn) return
+        cancelTurn(turn)
+        done(list)
+    }
+
+    /** Gives [done] the guesses once on the main thread, unless this turn is cancelled or superseded. */
     fun ask(pcm: ByteArray, offline: String, done: (List<String>) -> Unit) {
+        active?.let { cancelTurn(it) }
+        val turn = Turn()
+        active = turn
         // (1.14.0) your own Whisper key first, when you turned it on: the most accurate, on any Android; Google's way is the fallback
         if (pcm.size >= SAMPLE && CloudEar.ready(context)) {
             val lang = language()
-            val timer = Any()
-            var answered = false
-            val give = { list: List<String> -> if (!answered) { answered = true; main.removeCallbacksAndMessages(timer); done(list) } }
-            CloudEar.transcribe(context, pcm, lang, hints(lang)) { text ->
+            turn.cloudPending = true
+            turn.cloud = CloudEar.transcribe(context, pcm, lang, hints(lang)) { text ->
                 main.post {
-                    if (answered) return@post
-                    if (text == null || !plausible(text, offline)) { answered = true; askPhone(pcm, offline, done) } else {
+                    if (active !== turn || !turn.cloudPending) return@post
+                    turn.cloudPending = false
+                    main.removeCallbacksAndMessages(turn.timer)
+                    turn.cloud = null
+                    if (text == null || !plausible(text, offline)) { askPhone(turn, pcm, offline, done) } else {
                         val named = Ears.namedIn(offline)
-                        give((listOf(if (named && !Ears.namedIn(text)) "Capri, $text" else text, offline)).distinct())
+                        finish(turn, (listOf(if (named && !Ears.namedIn(text)) "Capri, $text" else text, offline)).distinct(), done)
                     }
                 }
             }
-            main.postAtTime({ if (!answered) { answered = true; askPhone(pcm, offline, done) } }, timer, android.os.SystemClock.uptimeMillis() + CLOUD_WAIT_MS)
+            main.postAtTime({
+                if (active === turn) {
+                    turn.cloudPending = false
+                    turn.cloud?.cancel()
+                    turn.cloud = null
+                    askPhone(turn, pcm, offline, done)
+                }
+            }, turn.timer, android.os.SystemClock.uptimeMillis() + CLOUD_WAIT_MS)
             return
         }
-        askPhone(pcm, offline, done)
+        askPhone(turn, pcm, offline, done)
     }
 
     /** A cloud text that has nothing to do with what the offline model heard (3x as many words, say) is not trusted. */
@@ -55,27 +96,30 @@ class SecondOpinion(private val context: Context, private val language: () -> St
         return a <= b * 3 + 4
     }
 
-    private fun askPhone(pcm: ByteArray, offline: String, done: (List<String>) -> Unit) {
+    private fun askPhone(turn: Turn, pcm: ByteArray, offline: String, done: (List<String>) -> Unit) {
+        if (active !== turn) return
         if (Build.VERSION.SDK_INT < 33 || busy || broken >= 3 || pcm.size < SAMPLE * 2 / 2 ||
             !runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)) {
-            return done(listOf(offline))
+            return finish(turn, listOf(offline), done)
         }
         busy = true
-        val timer = Any()
         var finished = false
         var rec: SpeechRecognizer? = null
         var pipe: Array<ParcelFileDescriptor>? = null
-        fun finish(list: List<String>, ok: Boolean) {
-            if (finished) return
-            finished = true
+        turn.closePhone = {
             busy = false
-            broken = if (ok) 0 else broken + 1
-            main.removeCallbacksAndMessages(timer)
+            runCatching { rec?.cancel() }
             runCatching { rec?.destroy() }
             runCatching { pipe?.forEach { it.close() } }
-            done(list)
+        }
+        fun finishPhone(list: List<String>, ok: Boolean) {
+            if (finished || active !== turn) return
+            finished = true
+            broken = if (ok) 0 else broken + 1
+            finish(turn, list, done)
         }
         main.post {
+            if (active !== turn) return@post
             try {
                 pipe = ParcelFileDescriptor.createPipe()
                 val read = pipe!![0]
@@ -95,13 +139,13 @@ class SecondOpinion(private val context: Context, private val language: () -> St
                 r.setRecognitionListener(object : RecognitionListener {
                     override fun onResults(results: Bundle?) {
                         val words = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty().filter { it.isNotBlank() }
-                        if (words.isEmpty()) return finish(listOf(offline), false)
+                        if (words.isEmpty()) return finishPhone(listOf(offline), false)
                         val named = Ears.namedIn(offline)
                         // her name from the offline listener stays when the better one wrote something else over it
                         val better = words.map { if (named && !Ears.namedIn(it)) "Capri, $it" else it }
-                        finish((better + offline).distinct(), true)
+                        finishPhone((better + offline).distinct(), true)
                     }
-                    override fun onError(error: Int) { finish(listOf(offline), error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) }
+                    override fun onError(error: Int) { finishPhone(listOf(offline), error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) }
                     override fun onReadyForSpeech(params: Bundle?) {}
                     override fun onBeginningOfSpeech() {}
                     override fun onRmsChanged(rmsdB: Float) {}
@@ -124,11 +168,11 @@ class SecondOpinion(private val context: Context, private val language: () -> St
                     .putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, hints(lang))
                 r.startListening(intent)
             } catch (t: Throwable) {
-                finish(listOf(offline), false)
+                finishPhone(listOf(offline), false)
             }
         }
         // the offline text, if the better one takes too long
-        main.postAtTime({ finish(listOf(offline), false) }, timer, android.os.SystemClock.uptimeMillis() + WAIT_MS)
+        main.postAtTime({ finishPhone(listOf(offline), false) }, turn.timer, android.os.SystemClock.uptimeMillis() + WAIT_MS)
     }
 
     private companion object {

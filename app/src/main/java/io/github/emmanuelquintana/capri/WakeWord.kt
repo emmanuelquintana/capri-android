@@ -62,6 +62,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
     fun stop() {
         running = false
         recognitionGate.cancel()
+        second?.cancel()
     }
 
     /** Its thread is gone: the mic is free for the phone's recognizer (else "error 5", the mic still held). */
@@ -205,6 +206,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 // explicitly active conversation/follow-up must have opened this session first.
                 val token = recognitionGate.begin(Ears.namedIn(text), isAwake()) ?: return
                 val second = second
+                // Stop the previous turn even when the new one consists only of her name.
+                second?.cancel()
                 // A wake word on its own opens the follow-up immediately; do not wait for another engine.
                 if (Ears.onlyName(text)) {
                     main.post { if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(text) }
