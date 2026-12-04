@@ -26,3 +26,25 @@ internal class RecognitionGate {
         }
     }
 }
+
+/** A single platform recognizer session; terminal callbacks consume its token once. */
+internal class RecognitionEpoch {
+    private var generation = 0L
+    private var active = 0L
+
+    @Synchronized fun begin(): Long {
+        generation++
+        active = generation
+        return active
+    }
+
+    @Synchronized fun isCurrent(token: Long): Boolean = token != 0L && active == token
+
+    @Synchronized fun finish(token: Long): Boolean {
+        if (!isCurrent(token)) return false
+        active = 0L
+        return true
+    }
+
+    @Synchronized fun cancel() { active = 0L }
+}

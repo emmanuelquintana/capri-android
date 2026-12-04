@@ -43,6 +43,7 @@ import java.util.Locale
 class Ears(private val service: CapriService) {
     private val main = Handler(Looper.getMainLooper())
     private var recognizer: SpeechRecognizer? = null
+    private val recognizerEpoch = RecognitionEpoch()
     private var tts: TextToSpeech? = null
     private var ttsReady = false
     private var listening = false   // the recognizer is on right now
@@ -92,6 +93,7 @@ class Ears(private val service: CapriService) {
                     if (MicGuard.blockingMode(mode)) {
                         Diag.add("I", "ears: a call started, the mic is let go")
                         passive.stop()
+                        recognizerEpoch.cancel()
                         recognizer?.let { r -> runCatching { r.cancel() } }
                         listening = false
                         if (wanted) status = "busy"
@@ -234,6 +236,7 @@ class Ears(private val service: CapriService) {
         routeRestartAt = android.os.SystemClock.elapsedRealtime()
         awakeUntil = 0L
         passive.stop()
+        recognizerEpoch.cancel()
         recognizer?.let { runCatching { it.cancel() }; runCatching { it.destroy() } }
         recognizer = null
         listening = false
@@ -367,6 +370,7 @@ class Ears(private val service: CapriService) {
         main.removeCallbacksAndMessages(null)
         passive.release()
         listening = false
+        recognizerEpoch.cancel()
         recognizer?.let { runCatching { it.cancel() }; runCatching { it.destroy() } }
         recognizer = null
         unhush()
@@ -405,6 +409,10 @@ class Ears(private val service: CapriService) {
         main.removeCallbacks(conversationIdle)
         if (conversation) main.postDelayed(conversationIdle, 20_000)
         passive.stop()
+        // Speech from the previous mode must not be interpreted under the new mode.
+        recognizerEpoch.cancel()
+        recognizer?.let { runCatching { it.cancel() } }
+        listening = false
         if (wanted && !speaking) next(300)
     }
 
@@ -483,7 +491,14 @@ class Ears(private val service: CapriService) {
         hush(if (longNow) 2500L else 12_000L)
         main.removeCallbacks(hushEnd)
         if (longNow) main.postDelayed(hushEnd, SESSION_MS - 1500L)
-        runCatching { r.startListening(intent) }.onFailure {
+        val token = recognizerEpoch.begin()
+        runCatching {
+            // Android keeps the previous listener for its unfinished commands. Give each
+            // start its own token so late results cannot be attributed to the new session.
+            r.setRecognitionListener(listener(token))
+            r.startListening(intent)
+        }.onFailure {
+            recognizerEpoch.cancel()
             listening = false
             failed(SpeechRecognizer.ERROR_CLIENT)
         }
@@ -500,6 +515,7 @@ class Ears(private val service: CapriService) {
             if (!listening) return
             playing = if (service.getSystemService(AudioManager::class.java)?.isMusicActive == true) playing + 1 else 0
             if (playing >= 2) {
+                recognizerEpoch.cancel()
                 recognizer?.let { runCatching { it.cancel() } }
                 listening = false
                 main.removeCallbacks(hushEnd)
@@ -533,9 +549,15 @@ class Ears(private val service: CapriService) {
     private fun create(): SpeechRecognizer {
         // start() checks availability before this method. No generic recognizer is used here:
         // it could upload audio before any wake word was detected.
-        val r = SpeechRecognizer.createOnDeviceSpeechRecognizer(service)
-        r.setRecognitionListener(object : RecognitionListener {
+        return SpeechRecognizer.createOnDeviceSpeechRecognizer(service)
+    }
+
+    private fun listener(token: Long): RecognitionListener {
+        fun valid() = recognizerEpoch.isCurrent(token) && wanted && !speaking && listening
+        fun terminal() = valid() && recognizerEpoch.finish(token)
+        return object : RecognitionListener {
             override fun onResults(results: Bundle?) {
+                if (!terminal()) return
                 listening = false
                 failures = 0
                 permMiss = 0
@@ -548,6 +570,7 @@ class Ears(private val service: CapriService) {
             }
             // a long session: each thing said, as it ends, and she keeps listening
             override fun onSegmentResults(segmentResults: Bundle) {
+                if (!valid()) return
                 segments++
                 failures = 0
                 val words = segmentResults.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty()
@@ -556,33 +579,35 @@ class Ears(private val service: CapriService) {
                 if (status != "heard" && status != "moved" && status != "other" && status != "far") status = "listening"
             }
             override fun onEndOfSegmentedSession() {
+                if (!terminal()) return
                 listening = false
                 hush(800)
                 ended(true)
                 next(150)
             }
             override fun onError(error: Int) {
+                if (!terminal()) return
                 listening = false
                 hush(800)
                 failed(error)
             }
             override fun onReadyForSpeech(params: Bundle?) {
+                if (!valid()) return
                 status = "listening"
                 // the mic is open, its beep played: a long session gives your sounds back now
                 if (longNow) hush(400)
             }
             // you started or stopped talking: her sign that she's listening (hearing.js), only
             // shown right after her name
-            override fun onBeginningOfSpeech() = speech(true)
+            override fun onBeginningOfSpeech() { if (valid()) speech(true) }
             override fun onRmsChanged(rmsdB: Float) {
-                if (rmsdB > peak) peak = rmsdB
+                if (valid() && rmsdB > peak) peak = rmsdB
             }
             override fun onBufferReceived(buffer: ByteArray?) {}
-            override fun onEndOfSpeech() = speech(false)
+            override fun onEndOfSpeech() { if (valid()) speech(false) }
             override fun onPartialResults(partialResults: Bundle?) {}
             override fun onEvent(eventType: Int, params: Bundle?) {}
-        })
-        return r
+        }
     }
 
     private fun speech(on: Boolean) {
@@ -973,6 +998,7 @@ class Ears(private val service: CapriService) {
                 voiceStartedAt = android.os.SystemClock.elapsedRealtime()
                 conversationAt = voiceStartedAt
                 if (!conversation || !passive.echoCancellation) passive.stop() // half duplex when the effect is unavailable
+                recognizerEpoch.cancel()
                 recognizer?.let { runCatching { it.cancel() } }
                 listening = false
                 takeFocus()
@@ -1057,6 +1083,7 @@ class Ears(private val service: CapriService) {
         speaking = true
         voiceStartedAt = android.os.SystemClock.elapsedRealtime()
         if (!conversation || !passive.echoCancellation) passive.stop() // half duplex when the effect is unavailable
+        recognizerEpoch.cancel()
         recognizer?.let { runCatching { it.cancel() } }
         listening = false
         takeFocus()
@@ -1104,6 +1131,7 @@ class Ears(private val service: CapriService) {
             speaking = true
             voiceStartedAt = android.os.SystemClock.elapsedRealtime()
             if (!conversation || !passive.echoCancellation) passive.stop() // half duplex when the effect is unavailable
+            recognizerEpoch.cancel()
             recognizer?.let { runCatching { it.cancel() } }
             listening = false
             voiceEvent(id, "VOICE_PREPARING") { put("source", "system") }

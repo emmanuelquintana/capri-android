@@ -4,6 +4,30 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class RecognitionGateTest {
+    @Test fun platformResultsCannotCrossSessionsOrFinishTwice() {
+        val session = RecognitionEpoch()
+        val old = session.begin()
+        val next = session.begin()
+        assertFalse(session.isCurrent(old))
+        assertFalse(session.finish(old))
+        assertTrue(session.isCurrent(next))
+        assertTrue(session.finish(next))
+        assertFalse(session.isCurrent(next))
+        assertFalse(session.finish(next))
+    }
+
+    @Test fun platformCancellationRejectsResultsFromEarlierModes() {
+        val session = RecognitionEpoch()
+        val call = session.begin()
+        session.cancel()
+        assertFalse(session.isCurrent(call))
+        assertFalse(session.finish(call))
+        val afterCall = session.begin()
+        assertTrue(session.isCurrent(afterCall))
+        assertFalse(session.finish(call))
+        assertTrue(session.isCurrent(afterCall))
+    }
+
     @Test fun ambientSpeechDoesNotStartASession() {
         val gate = RecognitionGate()
         assertNull(gate.begin(named = false, activeSession = false))
