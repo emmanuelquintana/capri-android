@@ -10,16 +10,18 @@ internal class AudioFrameQueue(capacity: Int) {
 
     private val queue = ArrayBlockingQueue<Frame>(capacity)
     private val sequence = AtomicLong()
+    private val lost = AtomicLong()
 
     /** The caller transfers ownership of the array; it must not be reused after this call. */
     fun offer(samples: ShortArray) {
         val frame = Frame(sequence.incrementAndGet(), samples)
         if (!queue.offer(frame)) {
             // Keep current audio rather than letting an overloaded decoder run permanently behind.
-            queue.poll()
+            if (queue.poll() != null) lost.incrementAndGet()
             queue.offer(frame)
         }
     }
 
     fun poll(timeoutMs: Long): Frame? = queue.poll(timeoutMs, TimeUnit.MILLISECONDS)
+    fun dropped(): Long = lost.get()
 }

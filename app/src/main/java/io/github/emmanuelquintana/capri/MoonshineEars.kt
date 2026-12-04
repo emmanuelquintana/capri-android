@@ -11,6 +11,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 
 /** Optional Spanish recognition after local activation. Never opens a microphone or uploads audio. */
 object MoonshineEars {
@@ -92,49 +93,83 @@ object MoonshineEars {
         }, "capri-ears-model").start()
     }
 
-    /** Processes already-captured 16 kHz PCM only; one bounded worker, 2 s timeout and one callback. */
-    fun ask(context: Context, language: String, pcm: ByteArray, done: (String?) -> Unit): Boolean {
-        val c = context.applicationContext
-        if (language.substringBefore('-') != "es" || !Store(c).configFlag("moonshineEars", false) ||
-            !supported(c) || !present(c) || pcm.size < 16000 || !working.compareAndSet(false, true)) return false
-        val answered = AtomicBoolean(false)
-        fun give(value: String?) { if (answered.compareAndSet(false, true)) main.post { done(value) } }
-        main.postDelayed({ give(null) }, 2000)
-        Thread({
-            var text: String? = null
+    /** A local session fed by Capri's existing capture. Never opens a second microphone. */
+    class Stream internal constructor() {
+        private val frames = NeuralFrameBuffer(30)
+        private val latest = AtomicReference<String?>(null)
+
+        fun offer(samples: ShortArray) {
+            // If neural inference cannot keep up, discard its whole hypothesis. Vosk continues.
+            frames.offer(samples)
+        }
+
+        fun cancel() = frames.cancel()
+        fun finish(): String? {
+            frames.finish()
+            return if (frames.isCancelled()) null else latest.get()
+        }
+
+        internal fun run(dir: File) {
             try {
                 synchronized(fileLock) {
-                    check(valid(active(c))) { "integrity" }
+                    if (frames.isCancelled()) return
+                    check(valid(dir)) { "integrity" }
                     val t = Transcriber()
                     try {
-                        t.loadFromFiles(active(c).absolutePath, JNI.MOONSHINE_MODEL_ARCH_TINY_STREAMING)
+                        t.loadFromFiles(dir.absolutePath, JNI.MOONSHINE_MODEL_ARCH_TINY_STREAMING)
                         t.setUpdateInterval(0.5)
                         val lines = linkedMapOf<Long, String>()
-                        t.addListener { e ->
-                            when (e) {
-                                is TranscriptEvent.LineCompleted -> lines[e.line.id] = e.line.text
-                                is TranscriptEvent.LineUpdated -> lines[e.line.id] = e.line.text
+                        t.addListener { event ->
+                            when (event) {
+                                is TranscriptEvent.LineCompleted -> lines[event.line.id] = event.line.text
+                                is TranscriptEvent.LineUpdated -> lines[event.line.id] = event.line.text
                             }
+                            if (!frames.isCancelled()) latest.set(lines.values.joinToString(" ").trim().takeIf { it.isNotBlank() })
                         }
+                        if (frames.isCancelled()) return
                         t.start()
-                        val frame = 3200 // 100 ms of little-endian PCM16
-                        var pos = 0
-                        while (pos + 1 < pcm.size && !answered.get()) {
-                            val bytes = minOf(frame, pcm.size - pos) and -2
-                            val floats = FloatArray(bytes / 2) { i ->
-                                val lo = pcm[pos + i * 2].toInt() and 255
-                                val hi = pcm[pos + i * 2 + 1].toInt()
-                                ((hi shl 8) or lo).toShort() / 32768f
+                        while (!frames.isCancelled()) {
+                            val samples = frames.poll(200)
+                            if (samples == null) {
+                                if (frames.shouldStop()) break
+                                continue
                             }
-                            t.addAudio(floats, 16000); pos += bytes
+                            val floats = FloatArray(samples.size) { samples[it] / 32768f }
+                            t.addAudio(floats, 16000)
                         }
-                        if (!answered.get()) { t.stop(); text = lines.values.joinToString(" ").trim().takeIf { it.isNotBlank() } }
+                        if (!frames.isCancelled()) t.stop()
                     } finally { t.close() }
                 }
-            } catch (_: Throwable) { /* legacy fallback below */ }
+            } catch (_: Throwable) {
+                cancel()
+            } finally {
+                working.set(false)
+            }
+        }
+    }
+
+    /** Starts on a local wake candidate or explicit follow-up; inference happens off capture. */
+    fun startStream(context: Context, language: String, prefix: ByteArray): Stream? {
+        val c = context.applicationContext
+        if (language.substringBefore('-') != "es" || !Store(c).configFlag("moonshineEars", false) ||
+            !supported(c) || !present(c) || !working.compareAndSet(false, true)) return null
+        val stream = Stream()
+        // Retain at most two seconds of pre-roll, converting little-endian PCM16 once.
+        val start = (prefix.size - 64000).coerceAtLeast(0) and -2
+        if (start < prefix.size - 1) {
+            val samples = ShortArray((prefix.size - start) / 2) { i ->
+                val offset = start + i * 2
+                (((prefix[offset + 1].toInt()) shl 8) or (prefix[offset].toInt() and 255)).toShort()
+            }
+            stream.offer(samples)
+        }
+        try {
+            Thread({ stream.run(active(c)) }, "capri-ears-moonshine").start()
+        } catch (_: Throwable) {
             working.set(false)
-            give(text)
-        }, "capri-ears-moonshine").start()
-        return true
+            stream.cancel()
+            return null
+        }
+        return stream
     }
 }

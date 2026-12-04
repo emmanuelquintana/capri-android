@@ -108,6 +108,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         var spot: org.vosk.Recognizer? = null
         var mic: AudioRecord? = null
         var captureThread: Thread? = null
+        var neural: MoonshineEars.Stream? = null
         var echo: android.media.audiofx.AcousticEchoCanceler? = null
         var noise: android.media.audiofx.NoiseSuppressor? = null
         var gain: android.media.audiofx.AutomaticGainControl? = null
@@ -203,6 +204,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 fragments.append(text)
             }
             val utt = java.io.ByteArrayOutputStream()
+            var acknowledgedDrops = 0L
             fun addPcm(b: ShortArray, n: Int) {
                 if (utt.size() > RATE * 2 * 20) return // (20 s at most)
                 val bytes = ByteArray(n * 2)
@@ -210,6 +212,9 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 utt.write(bytes)
             }
             fun deliver() {
+                val deliveryDrops = queue?.dropped() ?: 0L
+                val stream = neural
+                neural = null
                 val text = fragments.toString()
                 fragments.setLength(0)
                 recognizedName = false
@@ -218,21 +223,29 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 utt.reset()
                 val voiceprints = ArrayList(prints)
                 prints.clear()
-                if (text.isBlank()) return
-                if (!mine(text, voiceprints, pcm.size / 2 * 1000L / RATE)) return
+                // Capture may overrun while the decoder is processing the current frame.
+                // Do not pass a truncated turn to any recognizer or command router.
+                if (deliveryDrops != acknowledgedDrops) { stream?.cancel(); recognitionGate.cancel(); return }
+                fun stillCurrentAudio() = queue == null || queue.dropped() == deliveryDrops
+                if (text.isBlank()) { stream?.cancel(); return }
+                if (!mine(text, voiceprints, pcm.size / 2 * 1000L / RATE)) { stream?.cancel(); return }
                 // Never send ambient speech to a second recognizer: an on-device name or an
                 // explicitly active conversation/follow-up must have opened this session first.
-                val token = recognitionGate.begin(Ears.namedIn(text), isAwake()) ?: return
+                val token = recognitionGate.begin(Ears.namedIn(text), isAwake()) ?: run { stream?.cancel(); return }
                 val second = second
                 // Stop the previous turn even when the new one consists only of her name.
                 second?.cancel()
                 // A wake word on its own opens the follow-up immediately; do not wait for another engine.
                 if (Ears.onlyName(text)) {
-                    main.post { if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(text) }
+                    stream?.cancel()
+                    main.post { if (running && mine == gen && recognitionGate.isCurrent(token) && stillCurrentAudio()) onHeard(text) }
                     return
                 }
+                // Never wait for neural inference: use a ready hypothesis only if it agrees
+                // with the locally validated Vosk transcript. Otherwise keep the old route.
+                val neuralText = stream?.finish()
                 if (second != null && onAlts != null) main.post {
-                    if (running && mine == gen && recognitionGate.isCurrent(token)) {
+                    if (running && mine == gen && recognitionGate.isCurrent(token) && stillCurrentAudio()) {
                         // The opt-in neural model uses the same captured audio only after local activation.
                         // Until model-specific intent validation is measured, do not execute a new
                         // command that exists only in its hypothesis; disagreements fall back to Vosk.
@@ -240,17 +253,13 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                             onAlts?.invoke(listOf(text))
                             return@post
                         }
-                        val started = MoonshineEars.ask(context, lang, pcm) { neural ->
-                            if (running && mine == gen && recognitionGate.isCurrent(token)) {
-                                val same = neural != null && NeuralAgreement.same(neural, text)
-                                onAlts?.invoke(if (same) listOf(neural!!, text).distinct() else listOf(text))
-                            }
-                        }
-                        if (!started) second.ask(pcm, text) { alts ->
-                            if (running && mine == gen && recognitionGate.isCurrent(token)) onAlts?.invoke(alts)
+                        if (neuralText != null && NeuralAgreement.same(neuralText, text)) {
+                            onAlts?.invoke(listOf(neuralText, text).distinct())
+                        } else second.ask(pcm, text) { alts ->
+                            if (running && mine == gen && recognitionGate.isCurrent(token) && stillCurrentAudio()) onAlts?.invoke(alts)
                         }
                     }
-                } else main.post { if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(text) }
+                } else main.post { if (running && mine == gen && recognitionGate.isCurrent(token) && stillCurrentAudio()) onHeard(text) }
             }
             var silent = 0
             var silencedSaid = false
@@ -272,9 +281,12 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 if (n < 0) error("mic $n")
                 if (n == 0) continue
                 if (frame != null) {
-                    if (frame.sequence != lastSequence + 1) {
+                    val dropped = queue!!.dropped()
+                    if (frame.sequence != lastSequence + 1 || dropped != acknowledgedDrops) {
                         // A discontinuous utterance must never become an invented command.
                         recognitionGate.cancel()
+                        neural?.cancel()
+                        neural = null
                         rec.reset()
                         spot?.reset()
                         fragments.setLength(0)
@@ -288,6 +300,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                         nameAt = null
                         verbAt = null
                     }
+                    acknowledgedDrops = dropped
                     lastSequence = frame.sequence
                 }
                 // every 2 s: a call or another app recording, and she lets go of the mic (back when it's free)
@@ -338,8 +351,25 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 }
                 feeding = true
                 addPcm(buf, n)
-                spot?.let { sp -> if (sp.acceptWaveForm(buf, n)) spotted(JSONObject(sp.result)) }
-                if (rec.acceptWaveForm(buf, n)) {
+                var spotText = ""
+                spot?.let { sp ->
+                    if (sp.acceptWaveForm(buf, n)) {
+                        val result = JSONObject(sp.result)
+                        spotted(result)
+                        spotText = result.optString("text")
+                    } else spotText = JSONObject(sp.partialResult).optString("partial")
+                }
+                val completed = rec.acceptWaveForm(buf, n)
+                val partialText = if (completed) "" else JSONObject(rec.partialResult).optString("partial")
+                // Keep the utterance together when either local listener saw a partial name.
+                recognizedName = recognizedName || Ears.namedIn(spotText) || Ears.namedIn(partialText)
+                val activeNeural = neural
+                if (activeNeural != null) activeNeural.offer(buf.copyOf(n))
+                else if (queue != null && (isAwake() || Ears.namedIn(spotText) || Ears.namedIn(partialText))) {
+                    // Prefix includes this frame: later frames are offered once, in order.
+                    neural = MoonshineEars.startStream(context, lang, utt.toByteArray())
+                }
+                if (completed) {
                     collect(JSONObject(rec.result))
                     // Keep a command together across short decoder segments, including a pause after «Capri».
                     recognizedName = recognizedName || Ears.namedIn(fragments.toString())
@@ -355,6 +385,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 main.post { onHeard("") }
             } // (her ears go on the old way)
         } finally {
+            neural?.cancel()
             echoCancellation = false
             runCatching { echo?.release() }
             runCatching { noise?.release() }

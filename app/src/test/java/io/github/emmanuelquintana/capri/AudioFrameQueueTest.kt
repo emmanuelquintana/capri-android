@@ -18,6 +18,7 @@ class AudioFrameQueueTest {
         queue.offer(shortArrayOf(1))
         queue.offer(shortArrayOf(2))
         queue.offer(shortArrayOf(3))
+        assertEquals(1L, queue.dropped())
         assertEquals(2L, queue.poll(0)!!.sequence)
         assertEquals(3L, queue.poll(0)!!.sequence)
     }
@@ -28,6 +29,7 @@ class AudioFrameQueueTest {
         val producer = java.util.concurrent.Executors.newSingleThreadExecutor()
         try {
             producer.submit { queue.offer(shortArrayOf(2)) }.get(1, java.util.concurrent.TimeUnit.SECONDS)
+            assertEquals(1L, queue.dropped())
             assertEquals(2L, queue.poll(0)!!.sequence)
         } finally {
             producer.shutdownNow()
