@@ -107,6 +107,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         var rec: org.vosk.Recognizer? = null
         var spot: org.vosk.Recognizer? = null
         var mic: AudioRecord? = null
+        var captureThread: Thread? = null
         var echo: android.media.audiofx.AcousticEchoCanceler? = null
         var noise: android.media.audiofx.NoiseSuppressor? = null
         var gain: android.media.audiofx.AutomaticGainControl? = null
@@ -159,7 +160,24 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             if (android.media.audiofx.AutomaticGainControl.isAvailable()) runCatching { gain = android.media.audiofx.AutomaticGainControl.create(mic.audioSessionId)?.also { it.enabled = true } }
             mic.startRecording()
             othersPlaying = context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true
-            val buf = ShortArray(RATE / 10) // 100 ms
+            val directBuf = ShortArray(RATE / 10) // 100 ms
+            // The experimental path has one reader and a bounded handoff. Vosk must not
+            // make AudioRecord wait while it decodes; an overloaded decoder drops old frames.
+            val queue = if (Store(context).configFlag("moonshineEars", false) && MoonshineEars.supported(context)) AudioFrameQueue(8) else null
+            val captureError = java.util.concurrent.atomic.AtomicInteger()
+            if (queue != null) {
+                val source = requireNotNull(mic)
+                captureThread = Thread({
+                    try {
+                        while (running && mine == gen) {
+                            val samples = ShortArray(RATE / 10)
+                            val n = source.read(samples, 0, samples.size)
+                            if (n < 0) { captureError.set(n); break }
+                            if (n > 0) queue.offer(if (n == samples.size) samples else samples.copyOf(n))
+                        }
+                    } catch (_: Throwable) { captureError.set(-1) }
+                }, "capri-ears-capture").apply { start() }
+            }
             val endPause = when (Store(context).configString("voicePace")) {
                 "slow" -> 24
                 "fast" -> 13
@@ -242,10 +260,36 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             var hush = HANGOVER + 1
             var feeding = false
             val before = ArrayDeque<ShortArray>()
+            var lastSequence = 0L
             while (running && mine == gen) {
-                val n = mic.read(buf, 0, buf.size)
+                val frame = queue?.poll(200)
+                if (queue != null && frame == null) {
+                    if (captureError.get() != 0) error("mic ${captureError.get()}")
+                    continue
+                }
+                val buf = frame?.samples ?: directBuf
+                val n = if (frame != null) buf.size else mic.read(buf, 0, buf.size)
                 if (n < 0) error("mic $n")
                 if (n == 0) continue
+                if (frame != null) {
+                    if (frame.sequence != lastSequence + 1) {
+                        // A discontinuous utterance must never become an invented command.
+                        recognitionGate.cancel()
+                        rec.reset()
+                        spot?.reset()
+                        fragments.setLength(0)
+                        prints.clear()
+                        utt.reset()
+                        before.clear()
+                        start = 0L
+                        recognizedName = false
+                        feeding = false
+                        hush = HANGOVER + 1
+                        nameAt = null
+                        verbAt = null
+                    }
+                    lastSequence = frame.sequence
+                }
                 // every 2 s: a call or another app recording, and she lets go of the mic (back when it's free)
                 // (1.13.4, calls and Android Auto) looked at every 300 ms (was 2 s), and a call that starts also stops her at once (Ears.kt)
                 if (++reads % 20 == 0) othersPlaying = context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true
@@ -316,6 +360,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             runCatching { noise?.release() }
             runCatching { gain?.release() }
             runCatching { mic?.stop() }
+            runCatching { captureThread?.join(1000) }
             runCatching { mic?.release() }
             runCatching { rec?.close() }
             runCatching { spot?.close() }
