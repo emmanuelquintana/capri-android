@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="moonshine_ears_title">Moonshine Spanish (experimental)</string>
+    <string name="moonshine_ears_help">Optional local second opinion after activation. Download about 32 MB first. Vosk remains available; other languages keep their current recognizer.</string>
+    <string name="moonshine_ears_download">Download Spanish model</string>
+    <string name="moonshine_ears_downloading">Downloading and verifying the model…</string>
+    <string name="moonshine_ears_ready">Model verified and installed. Enable it above to try it.</string>
+    <string name="moonshine_ears_failed">Could not install the model. Check space, connection and device compatibility.</string>
     <string name="app_name" translatable="false">Capri</string>
     <string name="channel_name">Capri on your screen</string>
     <string name="channel_desc">Keeps Capri running and holds her menu.</string>
