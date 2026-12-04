@@ -1,0 +1,25 @@
+package io.github.emmanuelquintana.capri
+
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicLong
+
+/** A single producer keeps capture nonblocking; missing sequence numbers mark a discontinuity. */
+internal class AudioFrameQueue(capacity: Int) {
+    data class Frame(val sequence: Long, val samples: ShortArray)
+
+    private val queue = ArrayBlockingQueue<Frame>(capacity)
+    private val sequence = AtomicLong()
+
+    /** The caller transfers ownership of the array; it must not be reused after this call. */
+    fun offer(samples: ShortArray) {
+        val frame = Frame(sequence.incrementAndGet(), samples)
+        if (!queue.offer(frame)) {
+            // Keep current audio rather than letting an overloaded decoder run permanently behind.
+            queue.poll()
+            queue.offer(frame)
+        }
+    }
+
+    fun poll(timeoutMs: Long): Frame? = queue.poll(timeoutMs, TimeUnit.MILLISECONDS)
+}
