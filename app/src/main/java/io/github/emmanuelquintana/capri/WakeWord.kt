@@ -25,11 +25,12 @@ import java.util.zip.ZipInputStream
  * after it goes on as before (Ears.kt). Without the model (not downloaded yet, or a phone it can't run on) her
  * ears work the old way.
  */
-class WakeWord(private val context: Context, private val isAwake: () -> Boolean, private val onHeard: (String) -> Unit) {
+class WakeWord(private val context: Context, private val isAwake: () -> Boolean, private val neuralAllowed: () -> Boolean = { true }, private val onHeard: (String) -> Unit) {
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var running = false
     @Volatile private var gen = 0
     private val recognitionGate = RecognitionGate()
+    @Volatile private var neuralCurrent: MoonshineEars.Stream? = null
     @Volatile private var failedAt = 0L
     private var thread: Thread? = null
     @Volatile private var model: org.vosk.Model? = null
@@ -62,8 +63,12 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
     fun stop() {
         running = false
         recognitionGate.cancel()
+        pauseNeural()
         second?.cancel()
     }
+
+    /** Avoid analyzing Capri's own voice; native work already in flight may finish before it exits. */
+    fun pauseNeural() { neuralCurrent?.cancel() }
 
     /** Its thread is gone: the mic is free for the phone's recognizer (else "error 5", the mic still held). */
     fun idle() = thread?.isAlive != true
@@ -164,7 +169,11 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             val directBuf = ShortArray(RATE / 10) // 100 ms
             // The experimental path has one reader and a bounded handoff. Vosk must not
             // make AudioRecord wait while it decodes; an overloaded decoder drops old frames.
-            val queue = if (Store(context).configFlag("moonshineEars", false) && MoonshineEars.supported(context)) AudioFrameQueue(8) else null
+            val queue = if (Store(context).configFlag("moonshineEars", false) && MoonshineEars.supported(context)) AudioFrameQueue(8) {
+                // Atomic invalidation is immediate; closing the old recognizer/network runs on main.
+                recognitionGate.cancel()
+                second?.cancelDeferred()
+            } else null
             val captureError = java.util.concurrent.atomic.AtomicInteger()
             if (queue != null) {
                 val source = requireNotNull(mic)
@@ -215,6 +224,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 val deliveryDrops = queue?.dropped() ?: 0L
                 val stream = neural
                 neural = null
+                if (neuralCurrent === stream) neuralCurrent = null
                 val text = fragments.toString()
                 fragments.setLength(0)
                 recognizedName = false
@@ -225,7 +235,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 prints.clear()
                 // Capture may overrun while the decoder is processing the current frame.
                 // Do not pass a truncated turn to any recognizer or command router.
-                if (deliveryDrops != acknowledgedDrops) { stream?.cancel(); recognitionGate.cancel(); return }
+                if (deliveryDrops != acknowledgedDrops) { stream?.cancel(); recognitionGate.cancel(); second?.cancel(); return }
                 fun stillCurrentAudio() = queue == null || queue.dropped() == deliveryDrops
                 if (text.isBlank()) { stream?.cancel(); return }
                 if (!mine(text, voiceprints, pcm.size / 2 * 1000L / RATE)) { stream?.cancel(); return }
@@ -285,7 +295,9 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                     if (frame.sequence != lastSequence + 1 || dropped != acknowledgedDrops) {
                         // A discontinuous utterance must never become an invented command.
                         recognitionGate.cancel()
+                        second?.cancel()
                         neural?.cancel()
+                        if (neuralCurrent === neural) neuralCurrent = null
                         neural = null
                         rec.reset()
                         spot?.reset()
@@ -363,11 +375,20 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 val partialText = if (completed) "" else JSONObject(rec.partialResult).optString("partial")
                 // Keep the utterance together when either local listener saw a partial name.
                 recognizedName = recognizedName || Ears.namedIn(spotText) || Ears.namedIn(partialText)
+                if (!neuralAllowed()) {
+                    neural?.cancel()
+                    if (neuralCurrent === neural) neuralCurrent = null
+                    neural = null
+                }
                 val activeNeural = neural
                 if (activeNeural != null) activeNeural.offer(buf.copyOf(n))
                 else if (queue != null && (isAwake() || Ears.namedIn(spotText) || Ears.namedIn(partialText))) {
                     // Prefix includes this frame: later frames are offered once, in order.
-                    neural = MoonshineEars.startStream(context, lang, utt.toByteArray())
+                    if (running && mine == gen && neuralAllowed()) {
+                        neural = MoonshineEars.startStream(context, lang, utt.toByteArray())
+                        neuralCurrent = neural
+                        if (!running || mine != gen || !neuralAllowed()) { neural?.cancel(); neuralCurrent = null; neural = null }
+                    }
                 }
                 if (completed) {
                     collect(JSONObject(rec.result))
@@ -386,6 +407,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             } // (her ears go on the old way)
         } finally {
             neural?.cancel()
+            if (neuralCurrent === neural) neuralCurrent = null
             echoCancellation = false
             runCatching { echo?.release() }
             runCatching { noise?.release() }

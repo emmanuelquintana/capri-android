@@ -49,6 +49,12 @@ class SecondOpinion(private val context: Context, private val language: () -> St
         else main.post { cancelTurn(turn) }
     }
 
+    /** Audio capture uses this nonblocking form; it cancels only the turn observed now. */
+    fun cancelDeferred() {
+        val turn = active ?: return
+        main.post { cancelTurn(turn) }
+    }
+
     private fun finish(turn: Turn, list: List<String>, done: (List<String>) -> Unit) {
         if (active !== turn) return
         cancelTurn(turn)

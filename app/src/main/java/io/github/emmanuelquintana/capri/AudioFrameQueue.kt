@@ -5,7 +5,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 
 /** A single producer keeps capture nonblocking; missing sequence numbers mark a discontinuity. */
-internal class AudioFrameQueue(capacity: Int) {
+internal class AudioFrameQueue(capacity: Int, private val onDrop: () -> Unit = {}) {
     data class Frame(val sequence: Long, val samples: ShortArray)
 
     private val queue = ArrayBlockingQueue<Frame>(capacity)
@@ -17,7 +17,9 @@ internal class AudioFrameQueue(capacity: Int) {
         val frame = Frame(sequence.incrementAndGet(), samples)
         if (!queue.offer(frame)) {
             // Keep current audio rather than letting an overloaded decoder run permanently behind.
-            if (queue.poll() != null) lost.incrementAndGet()
+            lost.incrementAndGet()
+            onDrop()
+            queue.poll()
             queue.offer(frame)
         }
     }

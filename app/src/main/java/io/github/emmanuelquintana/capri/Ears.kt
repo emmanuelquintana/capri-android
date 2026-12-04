@@ -47,7 +47,7 @@ class Ears(private val service: CapriService) {
     private var ttsReady = false
     private var listening = false   // the recognizer is on right now
     private var wanted = false      // it should be (on, allowed, screen on, not talking)
-    private var speaking = false
+    @Volatile private var speaking = false
     private var voiceStartedAt = 0L
     private var spokenText = ""
     @Volatile private var awakeUntil = 0L     // just her name: what comes next is for her, even without it
@@ -79,7 +79,7 @@ class Ears(private val service: CapriService) {
 
     // (1.12.0) her passive ears (WakeWord.kt): a small offline model listening for her name, steady, no beeps.
     // The phone's recognizer is now only opened for what you say right after her name.
-    private val passive = WakeWord(service, { conversation || System.currentTimeMillis() < awakeUntil }) { text -> passiveHeard(text) }
+    private val passive = WakeWord(service, { conversation || System.currentTimeMillis() < awakeUntil }, { !speaking }) { text -> passiveHeard(text) }
 
     init {
         passive.second = SecondOpinion(service, { language() }, { biasing(it) })
@@ -970,6 +970,7 @@ class Ears(private val service: CapriService) {
             }
             if (state == "VOICE_READY" && !speaking) {
                 speaking = true
+                passive.pauseNeural()
                 voiceStartedAt = android.os.SystemClock.elapsedRealtime()
                 conversationAt = voiceStartedAt
                 if (!conversation || !passive.echoCancellation) passive.stop() // half duplex when the effect is unavailable
@@ -1055,6 +1056,7 @@ class Ears(private val service: CapriService) {
         val player = CapriVoiceClipPlayer(lib)
         clipPlayer = player
         speaking = true
+        passive.pauseNeural()
         voiceStartedAt = android.os.SystemClock.elapsedRealtime()
         if (!conversation || !passive.echoCancellation) passive.stop() // half duplex when the effect is unavailable
         recognizer?.let { runCatching { it.cancel() } }
@@ -1102,6 +1104,7 @@ class Ears(private val service: CapriService) {
             tts?.setPitch(store.configNumber("voicePitch", 1.0).toFloat().coerceIn(0.5f, 2f))
             tts?.setSpeechRate(store.configNumber("voiceRate", 1.0).toFloat().coerceIn(0.5f, 2f))
             speaking = true
+            passive.pauseNeural()
             voiceStartedAt = android.os.SystemClock.elapsedRealtime()
             if (!conversation || !passive.echoCancellation) passive.stop() // half duplex when the effect is unavailable
             recognizer?.let { runCatching { it.cancel() } }

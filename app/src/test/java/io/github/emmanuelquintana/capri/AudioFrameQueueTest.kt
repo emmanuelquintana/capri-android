@@ -14,11 +14,13 @@ class AudioFrameQueueTest {
     }
 
     @Test fun overflowKeepsRecentAudioAndMakesLossVisible() {
-        val queue = AudioFrameQueue(2)
+        var invalidated = 0
+        val queue = AudioFrameQueue(2) { invalidated++ }
         queue.offer(shortArrayOf(1))
         queue.offer(shortArrayOf(2))
         queue.offer(shortArrayOf(3))
         assertEquals(1L, queue.dropped())
+        assertEquals(1, invalidated)
         assertEquals(2L, queue.poll(0)!!.sequence)
         assertEquals(3L, queue.poll(0)!!.sequence)
     }
