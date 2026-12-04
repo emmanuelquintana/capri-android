@@ -214,8 +214,23 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                     return
                 }
                 if (second != null && onAlts != null) main.post {
-                    if (running && mine == gen && recognitionGate.isCurrent(token)) second.ask(pcm, text) { alts ->
-                        if (running && mine == gen && recognitionGate.isCurrent(token)) onAlts?.invoke(alts)
+                    if (running && mine == gen && recognitionGate.isCurrent(token)) {
+                        // The opt-in neural model uses the same captured audio only after local activation.
+                        // Until model-specific intent validation is measured, do not execute a new
+                        // command that exists only in its hypothesis; disagreements fall back to Vosk.
+                        if (Store(context).configFlag("moonshineEars", false) && NeuralAgreement.fast(text)) {
+                            onAlts?.invoke(listOf(text))
+                            return@post
+                        }
+                        val started = MoonshineEars.ask(context, lang, pcm) { neural ->
+                            if (running && mine == gen && recognitionGate.isCurrent(token)) {
+                                val same = neural != null && NeuralAgreement.same(neural, text)
+                                onAlts?.invoke(if (same) listOf(neural!!, text).distinct() else listOf(text))
+                            }
+                        }
+                        if (!started) second.ask(pcm, text) { alts ->
+                            if (running && mine == gen && recognitionGate.isCurrent(token)) onAlts?.invoke(alts)
+                        }
                     }
                 } else main.post { if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(text) }
             }

@@ -16,6 +16,13 @@
 -keep class com.sun.jna.** { *; }
 -keep class * implements com.sun.jna.** { *; }
 -keep class org.vosk.** { *; }
+# Moonshine's JNI constructs transcript/event objects and resolves their fields by name.
+-keep class ai.moonshine.voice.JNI { *; }
+-keep class ai.moonshine.voice.Transcriber { *; }
+-keep class ai.moonshine.voice.TranscriberOption { *; }
+-keep class ai.moonshine.voice.Transcript** { *; }
+-keep class ai.moonshine.voice.SpeakerSpan { *; }
+-keep class ai.moonshine.voice.WordTiming { *; }
 -dontwarn java.awt.**
 -dontwarn com.sun.jna.**
 

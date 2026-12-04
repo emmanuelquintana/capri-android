@@ -1677,6 +1677,19 @@ class MainActivity : Activity() {
                 showVoice()
             }
             addView(passiveBtn, ui.block(8))
+            // Optional Spanish neural second pass; the download happens only on the button tap.
+            addView(ui.text(getString(R.string.moonshine_ears_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.moonshine_ears_help), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("moonshineEars", false) }, { a, b -> a == b }) { on ->
+                CapriSettings.set(this@MainActivity, "moonshineEars", on)
+            }, ui.block(6))
+            addView(ui.button(getString(R.string.moonshine_ears_download), Ui.Kind.LINE) {
+                Toast.makeText(this@MainActivity, R.string.moonshine_ears_downloading, Toast.LENGTH_LONG).show()
+                MoonshineEars.install(this@MainActivity) { ok ->
+                    Toast.makeText(this@MainActivity, if (ok) R.string.moonshine_ears_ready else R.string.moonshine_ears_failed, Toast.LENGTH_LONG).show()
+                }
+            }, ui.block(8))
             // (1.12.0) only your voice: her name in someone else's voice is ignored (VoiceId.kt, with her passive ears)
             addView(ui.text(getString(R.string.ears_onlyme), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.ears_onlyme_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
