@@ -273,6 +273,15 @@
     <string name="cloud_ears">Более точный слух с твоим ключом</string>
     <string name="cloud_ears_how">После её имени то, что ты просишь, записывает модель Whisper в облаке, гораздо точнее маленькой модели на телефоне. Используется твой ключ Groq (бесплатный) или OpenAI, сохранённый в настройке её ИИ. Отправляется только звук этого запроса и только после имени; пассивное прослушивание никогда не покидает телефон. Выключено: всё остаётся на телефоне (или в распознавателе самого телефона).</string>
     <string name="cloud_ears_nokey">Сначала сохрани ключ Groq или OpenAI в настройке её ИИ.</string>
+    <string name="neural_ears_title">Нейронный слух (необязательно)</string>
+    <string name="neural_ears_how">Более точный слух, который работает на твоём телефоне. Это необязательная загрузка примерно на 670 МБ, которой НЕТ в приложении: ты выбираешь её здесь, и она скачивается только по Wi-Fi, если не нажать кнопку. Слух слушает и понимает на телефоне, ничего не отправляется наружу. Пока только испанский.</string>
+    <string name="neural_ears_ready">Установлено: она слышит нейронным слухом.</string>
+    <string name="neural_ears_busy">Загрузка… %1$d %%</string>
+    <string name="neural_ears_failed">Не удалось загрузить (%1$s). Попробуй ещё раз.</string>
+    <string name="neural_ears_wifi">Ждём Wi-Fi для загрузки (около %1$d МБ).</string>
+    <string name="neural_ears_size_toast">Около %1$d МБ. Загружается по Wi-Fi, в фоне.</string>
+    <string name="neural_ears_download_now">Загрузить сейчас (любая сеть)</string>
+    <string name="neural_ears_delete">Удалить модели</string>
     <string name="voice_pitch">Её голос</string>
     <string name="voice_low">Ниже</string>
     <string name="voice_high">Выше</string>

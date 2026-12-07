@@ -70,6 +70,14 @@ object ModelPacks {
 
     fun path(context: Context, id: Id, savedAs: String): String = File(dir(context, id), savedAs).absolutePath
 
+    /** Borra el paquete del teléfono (lo que se bajó; la app no lo trae de serie). */
+    fun delete(context: Context, id: Id) {
+        dir(context, id).deleteRecursively()
+    }
+
+    /** Bytes que ocupan en total los paquetes [ids] una vez bajados. */
+    fun totalBytes(ids: List<Id>): Long = ids.sumOf { id -> items(id).sumOf { it.bytes } }
+
     /** Hay sitio en el almacenamiento interno para el paquete completo, con 30 % de margen. */
     fun freeBytesOk(context: Context, id: Id): Boolean {
         val total = items(id).sumOf { it.bytes }
