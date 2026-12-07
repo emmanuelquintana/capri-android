@@ -71,6 +71,9 @@ jobs:
           keytool -list -v -storetype PKCS12 -keystore "$KS" -storepass:env PASSPHRASE -alias capri \
             | grep -E "SHA1:|SHA256:" | sed 's/^[[:space:]]*/    /' | tee -a "$GITHUB_STEP_SUMMARY" || true
 
+      - name: Motores neuronales (sherpa-onnx)
+        run: bash tools/ears2/fetch-sherpa-libs.sh
+
       - name: Compilar
         if: steps.code.outputs.ok == 'true'
         env:

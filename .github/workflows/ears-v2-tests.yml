@@ -18,6 +18,9 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Motores neuronales (sherpa-onnx)
+        run: bash tools/ears2/fetch-sherpa-libs.sh
+
       - name: Pruebas unitarias Android
         run: ./gradlew --no-daemon testGithubDebugUnitTest
       - name: Métricas compartidas
