@@ -5,16 +5,16 @@ final class LaunchTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    // En iPhone la barra está abajo (tabBars); en iPad (iOS 18+) flota arriba y no siempre cuenta como tabBar:
-    // por eso se buscan las cuatro pestañas como botones en cualquier parte de la pantalla.
+    // Las pestañas son una píldora propia (PillTabBar) con cada botón etiquetado por su título;
+    // se buscan como botones en cualquier parte de la pantalla.
     @MainActor
-    func testLaunchShowsFourTabs() throws {
+    func testLaunchShowsFiveTabs() throws {
         let app = XCUIApplication()
         app.launch()
 
-        let first = app.buttons["Inicio"].firstMatch
-        XCTAssertTrue(first.waitForExistence(timeout: 20), "No aparece la pestaña Inicio")
-        for title in ["Chat", "Trajes", "Ajustes"] {
+        let first = app.buttons["Novedades"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 20), "No aparece la pestaña Novedades")
+        for title in ["Capri", "Chat", "Trajes", "Ajustes"] {
             XCTAssertTrue(app.buttons[title].firstMatch.exists, "Falta la pestaña \(title)")
         }
     }

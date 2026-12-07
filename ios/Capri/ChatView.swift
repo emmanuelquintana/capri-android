@@ -7,27 +7,21 @@ struct ChatView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            header
             transcript
-            Divider()
+            rule
             if vm.isListening, !vm.partialSpeech.isEmpty {
                 Text(vm.partialSpeech)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .font(HudFont.mono(12))
+                    .foregroundStyle(Hud.cyan)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)
                     .padding(.top, 6)
             }
             inputBar
         }
-        .navigationTitle("Chat")
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("Borrar", role: .destructive) {
-                    vm.clearHistory()
-                }
-                .disabled(vm.messages.isEmpty || vm.isStreaming)
-            }
-        }
+        .background(Hud.ink.ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             let app = model
             vm.attach(history: app.history, secrets: app.secrets, settings: { app.settings })
@@ -37,13 +31,44 @@ struct ChatView: View {
         }
     }
 
+    // MARK: - Cabecera
+
+    private var header: some View {
+        HStack(alignment: .center) {
+            Text("/// CAPRI · CHAT")
+                .font(HudFont.mono(12))
+                .tracking(1.2)
+                .foregroundStyle(Hud.cyan)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Spacer()
+            Button("Borrar") {
+                vm.clearHistory()
+            }
+            .buttonStyle(HudButtonStyle(.line))
+            .disabled(vm.messages.isEmpty || vm.isStreaming)
+        }
+        .padding(.horizontal)
+        .padding(.top, 8)
+        .padding(.bottom, 10)
+    }
+
+    private var rule: some View {
+        Rectangle()
+            .fill(Hud.line)
+            .frame(height: 1)
+    }
+
+    // MARK: - Transcripción
+
     private var transcript: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 10) {
+                LazyVStack(alignment: .leading, spacing: 12) {
                     if vm.messages.isEmpty {
                         Text("Pregúntale algo a Capri.")
-                            .foregroundStyle(.secondary)
+                            .font(HudFont.mono(13))
+                            .foregroundStyle(Hud.paper3)
                             .frame(maxWidth: .infinity)
                             .padding(.top, 40)
                     }
@@ -52,8 +77,8 @@ struct ChatView: View {
                     }
                     if let error = vm.errorText {
                         Text(error)
-                            .font(.footnote)
-                            .foregroundStyle(.red)
+                            .font(HudFont.mono(12))
+                            .foregroundStyle(Hud.red)
                     }
                     Color.clear
                         .frame(height: 1)
@@ -70,45 +95,64 @@ struct ChatView: View {
         }
     }
 
+    // MARK: - Barra de entrada
+
+    private var canSend: Bool {
+        !vm.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     private var inputBar: some View {
-        HStack(alignment: .bottom, spacing: 8) {
+        HStack(alignment: .bottom, spacing: 10) {
             if model.settings.micConsent {
                 Button {
                     vm.toggleDictation(language: model.settings.language)
                 } label: {
                     Image(systemName: vm.isListening ? "mic.fill" : "mic")
-                        .font(.title3)
-                        .foregroundStyle(vm.isListening ? Color.red : Color.accentColor)
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundStyle(vm.isListening ? Hud.red : Hud.yellow)
+                        .frame(width: 36, height: 36)
                 }
+                .buttonStyle(.plain)
                 .accessibilityLabel(vm.isListening ? "Detener dictado" : "Dictar")
             }
 
-            TextField("Escribe a Capri", text: $vm.draft, axis: .vertical)
-                .lineLimit(1...4)
-                .textFieldStyle(.roundedBorder)
+            VStack(spacing: 0) {
+                TextField("Escribe a Capri", text: $vm.draft, axis: .vertical)
+                    .font(HudFont.body(17))
+                    .foregroundStyle(Hud.paper)
+                    .tint(Hud.yellow)
+                    .lineLimit(1...4)
+                    .padding(.vertical, 6)
+                Rectangle()
+                    .fill(Hud.yellow)
+                    .frame(height: 2)
+            }
 
             if vm.isStreaming {
                 Button {
                     vm.cancelStreaming()
                 } label: {
-                    Image(systemName: "stop.circle.fill")
-                        .font(.title2)
+                    Text("CANCELAR")
                 }
+                .buttonStyle(HudButtonStyle(.line))
                 .accessibilityLabel("Cancelar respuesta")
             } else {
                 Button {
                     vm.send()
                 } label: {
-                    Image(systemName: "arrow.up.circle.fill")
-                        .font(.title2)
+                    Text("ENVIAR")
                 }
-                .disabled(vm.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .buttonStyle(HudButtonStyle(.main))
+                .disabled(!canSend)
+                .opacity(canSend ? 1 : 0.4)
                 .accessibilityLabel("Enviar")
             }
         }
         .padding()
     }
 }
+
+// MARK: - Mensajes
 
 private struct MessageBubble: View {
     let message: ChatMessage
@@ -117,15 +161,23 @@ private struct MessageBubble: View {
         message.role == "user"
     }
 
+    private var shown: String {
+        message.content.isEmpty ? "…" : message.content
+    }
+
     var body: some View {
         HStack {
             if isUser { Spacer(minLength: 40) }
-            Text(message.content.isEmpty ? "…" : message.content)
+            Text(shown)
+                .font(HudFont.body(16))
+                .foregroundStyle(Hud.paper)
                 .textSelection(.enabled)
                 .padding(12)
-                .background(
-                    isUser ? Color.accentColor.opacity(0.2) : Color(.secondarySystemBackground),
-                    in: RoundedRectangle(cornerRadius: 14))
+                .hudPlate(
+                    frame: isUser ? Hud.yellow : Hud.cyan,
+                    fill: Hud.ink2,
+                    echo: isUser ? Hud.cyan : Hud.red)
+                .accessibilityLabel(isUser ? "Tú: \(shown)" : "Capri: \(shown)")
             if !isUser { Spacer(minLength: 40) }
         }
     }

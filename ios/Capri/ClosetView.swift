@@ -1,38 +1,117 @@
 import SwiftUI
 import UIKit
 
-/// Rejilla de trajes de wardrobe/catalog.json. Nombres en el idioma elegido (fallback español).
+/// Vestuario: rejilla de trajes de wardrobe/catalog.json, con filtros por campo `cat`.
+/// Nombres en el idioma elegido (fallback español). Estética HUD: placas, marco amarillo y copia roja en el activo.
 struct ClosetView: View {
     @EnvironmentObject private var model: AppModel
     @State private var outfits: [OutfitEntry] = []
     @State private var loadError: String?
+    /// nil = todos los trajes.
+    @State private var category: String?
 
-    private let columns = [GridItem(.adaptive(minimum: 130), spacing: 12)]
+    private let columns = [GridItem(.adaptive(minimum: 140), spacing: 14)]
+
+    /// Orden fijo de las categorías conocidas del catálogo; las desconocidas van al final, en orden alfabético.
+    private static let knownOrder = ["casual", "anime", "cyberpunk", "fantasia", "navidad"]
+
+    /// Etiquetas de los filtros (la app es en español; si llega una categoría nueva, se muestra su id).
+    private static let labels: [String: String] = [
+        "casual": "Diario",
+        "anime": "Anime",
+        "cyberpunk": "Cyberpunk",
+        "fantasia": "Fantasía",
+        "navidad": "Navidad",
+        "gamer": "Gamer",
+    ]
+
+    private var categories: [String] {
+        let present = Set(outfits.map(\.cat))
+        let known = Self.knownOrder.filter { present.contains($0) }
+        let extra = present.subtracting(Self.knownOrder).sorted()
+        return known + extra
+    }
+
+    private var visibleOutfits: [OutfitEntry] {
+        guard let category else { return outfits }
+        return outfits.filter { $0.cat == category }
+    }
 
     var body: some View {
-        ScrollView {
-            if let loadError {
-                Text(loadError)
-                    .foregroundStyle(.secondary)
-                    .padding()
-            }
-            LazyVGrid(columns: columns, spacing: 12) {
-                ForEach(outfits) { outfit in
-                    OutfitCell(
-                        outfit: outfit,
-                        language: model.settings.language,
-                        isSelected: model.settings.outfit == outfit.id
-                    ) {
-                        select(outfit)
+        HudScreen {
+            VStack(alignment: .leading, spacing: 14) {
+                HudLabel("VESTUARIO")
+                    .padding(.horizontal)
+                    .padding(.top, 12)
+
+                if let loadError {
+                    Text(loadError)
+                        .font(HudFont.body(14))
+                        .foregroundStyle(Hud.red)
+                        .padding(.horizontal)
+                }
+
+                filterBar
+
+                ScrollView {
+                    LazyVGrid(columns: columns, spacing: 14) {
+                        ForEach(visibleOutfits) { outfit in
+                            OutfitCell(
+                                outfit: outfit,
+                                language: model.settings.language,
+                                isSelected: model.settings.outfit == outfit.id
+                            ) {
+                                select(outfit)
+                            }
+                        }
                     }
+                    .padding(.horizontal)
+                    .padding(.top, 4)
+                    // Espacio para la barra de pestañas flotante.
+                    .padding(.bottom, 100)
                 }
             }
-            .padding()
         }
-        .navigationTitle("Trajes")
         .onAppear {
             load()
         }
+    }
+
+    private var filterBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                filterChip("Todos", active: category == nil) {
+                    category = nil
+                }
+                ForEach(categories, id: \.self) { cat in
+                    filterChip(Self.labels[cat] ?? cat.uppercased(), active: category == cat) {
+                        category = cat
+                    }
+                }
+            }
+            .padding(.horizontal)
+        }
+    }
+
+    private func filterChip(_ title: String, active: Bool, action: @escaping () -> Void) -> some View {
+        Button {
+            Haptics.selection()
+            action()
+        } label: {
+            Text(title.uppercased())
+                .font(HudFont.mono(12))
+                .foregroundStyle(active ? Hud.ink : Hud.paper2)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+        }
+        .buttonStyle(.plain)
+        .hudPlate(
+            frame: active ? Hud.yellow : Hud.lineStrong,
+            fill: active ? Hud.yellow : Hud.ink2,
+            cut: 6)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
 
     private func load() {
@@ -58,26 +137,27 @@ private struct OutfitCell: View {
 
     var body: some View {
         Button(action: onTap) {
-            VStack(spacing: 6) {
+            VStack(spacing: 8) {
                 thumbnail
                     .frame(height: 150)
                 Text(outfit.name(for: language))
-                    .font(.footnote)
+                    .font(HudFont.body(13))
+                    .foregroundStyle(isSelected ? Hud.yellow : Hud.paper)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
-                    .foregroundStyle(.primary)
+                    .minimumScaleFactor(0.8)
+                    .frame(maxWidth: .infinity, minHeight: 36, alignment: .top)
             }
-            .padding(8)
+            .padding(10)
             .frame(maxWidth: .infinity)
-            .background(
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(isSelected ? Color.accentColor.opacity(0.18) : Color(.secondarySystemBackground)))
-            .overlay(
-                RoundedRectangle(cornerRadius: 14)
-                    .stroke(isSelected ? Color.accentColor : Color.clear, lineWidth: 2))
+            .hudPlate(
+                frame: isSelected ? Hud.yellow : Hud.lineStrong,
+                fill: Hud.ink2,
+                echo: isSelected ? Hud.red : nil)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(outfit.name(for: language))
+        .accessibilityAddTraits(.isButton)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
@@ -91,7 +171,7 @@ private struct OutfitCell: View {
         } else {
             Image(systemName: "person.crop.square")
                 .font(.largeTitle)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Hud.paper3)
         }
     }
 }
