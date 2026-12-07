@@ -13,7 +13,7 @@ contraseña de Apple: solo la escribes dentro de Sideloadly (o SideStore), nunca
    (Opcional: comprueba que el SHA-256 del .ipa coincide con el del archivo .sha256.)
 
 ## Paso 2: preparar el iPhone
-1. Ajustes → Privacidad y seguridad → **Modo de desarrollador** → actívalo y reinicia el iPhone (iOS 16 o superior).
+1. El **Modo de desarrollador** no aparece al principio: iOS lo esconde hasta que le llega una app instalada desde el ordenador. Por eso se activa **después** del primer intento del Paso 3 (ver el Paso 3, punto 6).
 2. Conecta el iPhone a la computadora con el cable y pulsa «Confiar en este equipo».
 3. En Windows instala iTunes y iCloud **desde el sitio de Apple** (no de la Microsoft Store), si Sideloadly lo pide.
 
@@ -22,7 +22,8 @@ contraseña de Apple: solo la escribes dentro de Sideloadly (o SideStore), nunca
 2. Ábrelo: tu iPhone aparece arriba. Si no, desconecta y vuelve a conectar el cable.
 3. Arrastra `Capri-iOS-Sideload.ipa` a la ventana de Sideloadly.
 4. Escribe tu **Apple ID** (te recomiendo uno solo para esto) y pulsa **Start**; te pedirá la contraseña y, si la tienes, el código de verificación. Todo eso se queda entre tú y Apple.
-5. Espera a que diga «Done».
+5. La primera vez Sideloadly puede decir que falta el Modo de desarrollador: es normal.
+6. En el iPhone: Ajustes → Privacidad y seguridad → baja hasta el final → **Modo de desarrollador** (ya aparece) → actívalo y reinicia el iPhone; al volver a encender, confirma «Activar». Luego repite el Start en Sideloadly y espera a que diga «Done».
 
 ## Paso 4: confiar en la app
 1. En el iPhone: Ajustes → General → **VPN y gestión de dispositivos**.
