@@ -47,6 +47,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.emmanuelquintana.capri.ios
         PRODUCT_NAME: Capri
+        # el ejecutable no puede llamarse «Capri»: chocaría con la carpeta de recursos «capri» (sistema de archivos sin distinción de mayúsculas)
+        EXECUTABLE_NAME: CapriApp
         MARKETING_VERSION: 0.1.0
         CURRENT_PROJECT_VERSION: 1
         INFOPLIST_FILE: Capri/Info.plist
