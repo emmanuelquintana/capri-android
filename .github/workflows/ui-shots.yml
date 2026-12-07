@@ -6,6 +6,7 @@ name: Capturas de la app
 on:
   push:
     branches-ignore: [main]
+    paths-ignore: ['ios/**', 'docs/ios/**', 'scripts/ios/**', 'distribution/**', '.github/workflows/ios-*.yml']
   workflow_dispatch:
     inputs:
       api:

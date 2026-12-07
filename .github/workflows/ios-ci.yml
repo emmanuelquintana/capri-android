@@ -1,0 +1,104 @@
+name: iOS CI
+
+on:
+  pull_request:
+    paths:
+      - 'ios/**'
+      - 'scripts/ios/**'
+      - 'app/src/main/assets/capri/assets/**'
+      - '.github/workflows/ios-ci.yml'
+  push:
+    branches: [main, next]
+    paths:
+      - 'ios/**'
+      - 'scripts/ios/**'
+      - 'app/src/main/assets/capri/assets/**'
+      - '.github/workflows/ios-ci.yml'
+  workflow_dispatch:
+
+# una sola compilación por rama: un empuje nuevo cancela la anterior
+concurrency:
+  group: ios-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # SwiftPM: dependencias descargadas (ZIPFoundation, swift-crypto) y resueltas
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/org.swift.swiftpm
+            ~/Library/org.swift.swiftpm
+            ios/CapriCore/.build
+          key: swiftpm-${{ runner.os }}-${{ hashFiles('ios/CapriCore/Package.swift', 'ios/CapriCore/Package.resolved', 'ios/project.yml') }}
+          restore-keys: |
+            swiftpm-${{ runner.os }}-
+
+      - name: Pruebas de CapriCore (Swift Package)
+        run: swift test --package-path ios/CapriCore
+
+      - name: Instalar xcodegen
+        run: brew install xcodegen
+
+      - name: Generar el proyecto de Xcode
+        working-directory: ios
+        run: xcodegen generate
+
+      # las pruebas de la app en el simulador de iPhone (sin firma: el simulador no la necesita)
+      - name: Pruebas de la app en el simulador
+        working-directory: ios
+        run: |
+          xcodebuild test \
+            -project Capri.xcodeproj \
+            -scheme Capri-Sideload \
+            -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+
+      # archivo para dispositivo sin firmar: el IPA lo firma SideStore/AltStore con el Apple ID del usuario
+      - name: Archivar para iOS (sin firma)
+        working-directory: ios
+        run: |
+          xcodebuild archive \
+            -project Capri.xcodeproj \
+            -scheme Capri-Sideload \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Capri.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+
+      - name: Empaquetar el IPA
+        run: scripts/ios/build_ipa.sh "$RUNNER_TEMP/Capri.xcarchive" build/ios
+
+      - name: Validar el IPA
+        run: |
+          python3 scripts/ios/validate_ipa.py build/ios/Capri-iOS-Sideload.ipa > build/ios/validation.json
+          python3 scripts/ios/validate_ipa.py build/ios/Capri-iOS-Sideload.ipa --markdown >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Informe del IPA
+        run: |
+          {
+            echo "### Capri para iPhone y iPad (compilación sin firmar)"
+            echo
+            echo "- Tamaño: $(( $(stat -f%z build/ios/Capri-iOS-Sideload.ipa) / 1048576 )) MB"
+            echo "- SHA-256: \`$(cut -d' ' -f1 build/ios/Capri-iOS-Sideload.ipa.sha256)\`"
+            echo
+            echo "Esta compilación no está probada en dispositivo: hace falta firmarla e instalarla."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Capri-iOS-Sideload
+          path: |
+            build/ios/Capri-iOS-Sideload.ipa
+            build/ios/Capri-iOS-Sideload.ipa.sha256
+            build/ios/validation.json
+          if-no-files-found: error
+          retention-days: 14

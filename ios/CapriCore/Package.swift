@@ -14,6 +14,6 @@ let package = Package(
             .product(name: "ZIPFoundation", package: "ZIPFoundation"),
             .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux])),
         ]),
-        .testTarget(name: "CapriCoreTests", dependencies: ["CapriCore"]),
+        .testTarget(name: "CapriCoreTests", dependencies: ["CapriCore", .product(name: "ZIPFoundation", package: "ZIPFoundation")]),
     ]
 )
