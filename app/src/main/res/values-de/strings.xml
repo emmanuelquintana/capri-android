@@ -275,6 +275,8 @@
     <string name="neural_ears_how">Ein genaueres Gehör, das auf deinem Telefon läuft. Es ist ein optionaler Download von etwa 670 MB, der NICHT in der App enthalten ist: Du wählst ihn hier, und er wird nur über WLAN geladen, außer du drückst den Knopf. Es hört und versteht auf dem Telefon; nichts wird nach außen geschickt. Vorerst nur Spanisch.</string>
     <string name="neural_ears_ready">Installiert: sie hört mit dem neuronalen Gehör.</string>
     <string name="neural_ears_busy">Lade herunter… %1$d %%</string>
+    <string name="neural_ears_on_busy">An: lade herunter… %1$d %%</string>
+    <string name="neural_ears_off_busy">Aus: der bereits laufende Download läuft bis zum Ende weiter.</string>
     <string name="neural_ears_failed">Konnte nicht geladen werden (%1$s). Versuch es noch einmal.</string>
     <string name="neural_ears_wifi">Warte auf WLAN zum Herunterladen (ca. %1$d MB).</string>
     <string name="neural_ears_size_toast">Ca. %1$d MB. Laden nur über WLAN, im Hintergrund.</string>

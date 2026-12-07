@@ -1763,6 +1763,7 @@ class MainActivity : Activity() {
             // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
             addView(ui.text(getString(R.string.neural_ears_title), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            // (on when the flag is on, or while a download runs: it's on for as long as the models are coming)
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { Store(this@MainActivity).configFlag("ears2", false) }, { a, b -> a == b }) { on ->
                 CapriSettings.set(this@MainActivity, "ears2", on)
@@ -1776,13 +1777,18 @@ class MainActivity : Activity() {
             neuralState = ui.text("", 12f, Hud.YELLOW, ui.mono).apply { setLineSpacing(0f, 1.15f) }
             addView(neuralState, ui.block(6))
             neuralBtn = ui.button(getString(R.string.neural_ears_download_now), Ui.Kind.GREEN) {
+                // pressing it is the opt-in: the switch turns on with it
+                CapriSettings.set(this@MainActivity, "ears2", true)
+                CapriService.current?.ears?.restartPassive()
                 Ears2.download(this@MainActivity, anyNetwork = true) { CapriService.current?.ears?.restartPassive(); showNeural() }
+                choices.forEach { it() }
                 showNeural()
             }
             addView(neuralBtn, ui.block(8))
             neuralDelete = ui.button(getString(R.string.neural_ears_delete), Ui.Kind.LINE) {
                 ModelPacks.Id.values().forEach { ModelPacks.delete(this@MainActivity, it) }
                 CapriService.current?.ears?.restartPassive()
+                choices.forEach { it() }
                 showNeural()
             }
             addView(neuralDelete, ui.block(8))
@@ -3584,7 +3590,8 @@ class MainActivity : Activity() {
         val on = Store(this).configFlag("ears2", false)
         neuralState.text = when {
             installed -> getString(R.string.neural_ears_ready)
-            busy -> getString(R.string.neural_ears_busy, maxOf(0, ModelPacks.progress))
+            busy && on -> getString(R.string.neural_ears_on_busy, maxOf(0, ModelPacks.progress))
+            busy -> getString(R.string.neural_ears_off_busy)
             ModelPacks.lastError.isNotEmpty() -> getString(R.string.neural_ears_failed, ModelPacks.lastError)
             on -> getString(R.string.neural_ears_wifi, Ears2.sizeMb())
             else -> ""

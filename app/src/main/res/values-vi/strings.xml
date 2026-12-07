@@ -274,6 +274,8 @@
     <string name="neural_ears_how">Một bộ thính giác chính xác hơn, chạy ngay trên điện thoại. Đây là bản tải thêm tùy chọn khoảng 670 MB, KHÔNG có sẵn trong ứng dụng: bạn chọn ở đây, và chỉ tải qua Wi-Fi trừ khi bạn bấm nút. Việc nghe và hiểu diễn ra trên điện thoại; không có gì được gửi ra ngoài. Hiện chỉ hỗ trợ tiếng Tây Ban Nha.</string>
     <string name="neural_ears_ready">Đã cài: cô ấy nghe bằng thính giác thần kinh.</string>
     <string name="neural_ears_busy">Đang tải… %1$d %%</string>
+    <string name="neural_ears_on_busy">Đang bật: đang tải… %1$d %%</string>
+    <string name="neural_ears_off_busy">Đã tắt: lượt tải đang chạy sẽ tiếp tục đến khi xong.</string>
     <string name="neural_ears_failed">Không tải được (%1$s). Hãy thử lại.</string>
     <string name="neural_ears_wifi">Đang chờ Wi-Fi để tải (khoảng %1$d MB).</string>
     <string name="neural_ears_size_toast">Khoảng %1$d MB. Tải qua Wi-Fi, chạy nền.</string>

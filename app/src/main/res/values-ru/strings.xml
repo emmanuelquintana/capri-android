@@ -277,6 +277,8 @@
     <string name="neural_ears_how">Более точный слух, который работает на твоём телефоне. Это необязательная загрузка примерно на 670 МБ, которой НЕТ в приложении: ты выбираешь её здесь, и она скачивается только по Wi-Fi, если не нажать кнопку. Слух слушает и понимает на телефоне, ничего не отправляется наружу. Пока только испанский.</string>
     <string name="neural_ears_ready">Установлено: она слышит нейронным слухом.</string>
     <string name="neural_ears_busy">Загрузка… %1$d %%</string>
+    <string name="neural_ears_on_busy">Включено: загрузка… %1$d %%</string>
+    <string name="neural_ears_off_busy">Выключено: уже начатая загрузка идёт до конца.</string>
     <string name="neural_ears_failed">Не удалось загрузить (%1$s). Попробуй ещё раз.</string>
     <string name="neural_ears_wifi">Ждём Wi-Fi для загрузки (около %1$d МБ).</string>
     <string name="neural_ears_size_toast">Около %1$d МБ. Загружается по Wi-Fi, в фоне.</string>

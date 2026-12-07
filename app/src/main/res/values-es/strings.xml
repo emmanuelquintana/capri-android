@@ -276,6 +276,8 @@
     <string name="neural_ears_how">Un oído más preciso que funciona en tu teléfono. Es una descarga opcional de unos 670 MB que NO viene en la app: la eliges aquí, y solo se baja por Wi-Fi salvo que pulses el botón. Escucha y entiende en el teléfono; no se envía nada fuera. De momento solo en español.</string>
     <string name="neural_ears_ready">Instalado: ella oye con el oído neuronal.</string>
     <string name="neural_ears_busy">Descargando… %1$d %%</string>
+    <string name="neural_ears_on_busy">Activado: descargando… %1$d %%</string>
+    <string name="neural_ears_off_busy">Desactivado: la descarga que ya empezó sigue hasta terminar.</string>
     <string name="neural_ears_failed">No se pudo descargar (%1$s). Inténtalo de nuevo.</string>
     <string name="neural_ears_wifi">Esperando Wi-Fi para bajarlo (unos %1$d MB).</string>
     <string name="neural_ears_size_toast">Unos %1$d MB. Se bajan por Wi-Fi, en segundo plano.</string>
