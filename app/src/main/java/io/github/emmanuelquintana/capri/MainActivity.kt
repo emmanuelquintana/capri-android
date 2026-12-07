@@ -92,7 +92,7 @@ class MainActivity : Activity() {
                 CapriSettings.set(this, key, if (i == 0) "" else apps[i - 1].first)
                 // (1.13.4) the music app is also where the songs you ask for play: one setting, not two that disagree
                 if (key == "musicPkg") CapriSettings.set(this, "musicApp", when (val pk = if (i == 0) "" else apps[i - 1].first) {
-                    "" -> "youtube"; "com.spotify.music" -> "spotify"; "com.google.android.apps.youtube.music" -> "ytmusic"; "com.google.android.youtube" -> "youtube"; else -> "app" })
+                    "" -> "youtube"; "com.spotify.music" -> "spotify"; "com.google.android.apps.youtube.music" -> "ytmusic"; "com.apple.android.music" -> "applemusic"; "com.google.android.youtube" -> "youtube"; else -> "app" })
                 btn.postDelayed({ draw() }, 300)
             }.show()
         }
@@ -1488,7 +1488,7 @@ class MainActivity : Activity() {
             // (1.10.0) "quería decirle que abra una canción y la abra en Spotify": where a song you ask for plays
             addView(ui.text(getString(R.string.settings_musicapp), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_musicapp_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choiceText(listOf("YouTube" to "youtube", "YouTube Music" to "ytmusic", "Spotify" to "spotify"),
+            addView(choiceText(listOf("YouTube" to "youtube", "YouTube Music" to "ytmusic", "Apple Music" to "applemusic", "Spotify" to "spotify"),
                 { Store(this@MainActivity).configString("musicApp") ?: "youtube" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "musicApp", it) }, ui.block(6))
             // (1.13.0, community) the app for music and the app for videos, instead of the phone's default
             addView(ui.text(getString(R.string.settings_pref_apps), 14f, Hud.PAPER, ui.head), ui.block(14))

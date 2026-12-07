@@ -429,7 +429,7 @@
     <string name="voice_speak_chat">チャットの返事を声で読む</string>
     <string name="voice_speak_chat_how">チャット（吹き出しとチャットタブ）での返事も声で話します。話しかけたときだけではありません。長い返事は最初の数文。</string>
     <string name="settings_musicapp">リクエストした曲</string>
-    <string name="settings_musicapp_how">曲を頼んだら、ここで再生されます（Spotifyはインストールされている場合のみ。なければWebで開きます）。</string>
+    <string name="settings_musicapp_how">曲を頼んだら、ここで再生されます。Spotify・YouTube Music・Apple Musicも使えます（インストールされている場合のみ。なければWebで開きます）。</string>
     <string name="control_title">スマホを代わりに操作</string>
     <string name="control_how">「カプリ、戻って」「ホームへ」「通知を開いて」「下にスクロール」「設定をタップ」「ここにこんにちはって入力」と、声かチャットで頼んで。Androidではユーザー補助経由でしかできないので、そこでオンにします：ユーザー補助 › Capriがスマホを操作。頼まれたときだけ動き、そのときだけ画面を読んで名前の付いたものを探し、何も保存しません。銀行や支払いアプリの中では絶対に操作せず、パスワード欄には入力せず、ロック画面では何もしません。おまけ：これをオンにすると、Androidのユーザー補助ボタン（またはフローティングボタン）で、動画やゲームを含むどのアプリの上にもパッと現れ、また隠れます。</string>
     <string name="control_bank">注意：一部の銀行アプリ（Nuなど）は、ユーザー補助がオンのアプリがあると開きません。文句を言われたら、開く前にこれをオフにして。</string>
@@ -1099,6 +1099,7 @@
     <string name="scan_r_type_runs">これはプログラムです。入手元を信頼できる場合だけ開いてください</string>
     <string name="scan_r_type_disguised">名前が別の種類のファイルを装っています</string>
     <string name="music_search_unsupported">%1$sを開きましたが、ここからは曲を検索できません。そちらで「%2$s」を探してね。</string>
+    <string name="music_not_installed">%1$sはインストールされていないので、Webで開きました。</string>
     <string name="cast_mirror">彼女の顔がこの画面いっぱいに表示されます。スマホをミラーリングしているテレビ（Smart View、Chromecast など）にも映ります。「テレビに接続」を使ってね。</string>
     <string name="cast_connect">テレビに接続</string>
     <string name="circle_failed">画面を止められませんでした。Capriに画面の表示を許可して（システムの確認を承認）、もう一度お試しください。</string>

@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.14.0
+
+- **✨ Novidades**
+- **Música:** agora você pode pedir músicas à Capri no **YouTube Music** e no **Apple Music** ("toca X no Apple Music", "toca X no YouTube Music"), e escolher qual app toca suas músicas nos Ajustes. Funciona com os apps instalados; se não tiver, abre na web.
+
 ## 1.13.11
 
 - **🛠 Erros corrigidos**

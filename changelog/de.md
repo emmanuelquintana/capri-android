@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.14.0
+
+- **✨ Neu**
+- **Musik:** Du kannst Capri jetzt Lieder auf **YouTube Music** und **Apple Music** wünschen („Spiel X auf Apple Music“, „Spiel X auf YouTube Music“) und in den Einstellungen als App auswählen, in der deine Songs laufen. Funktioniert mit den installierten Apps; wenn du sie nicht hast, öffnet es sich im Web.
+
 ## 1.13.11
 
 - **🛠 Behobene Fehler**

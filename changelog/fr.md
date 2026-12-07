@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.14.0
+
+- **✨ Nouveautés**
+- **Musique :** tu peux maintenant demander des chansons à Capri sur **YouTube Music** et **Apple Music** (« mets X sur Apple Music », « mets X sur YouTube Music »), et les choisir comme l’appli où jouent tes chansons dans Réglages. Ça marche avec les applis installées ; si tu ne l’as pas, ça s’ouvre sur le web.
+
 ## 1.13.11
 
 - **🛠 Bugs corrigés**

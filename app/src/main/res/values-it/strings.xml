@@ -430,7 +430,7 @@
     <string name="voice_speak_chat">Leggi ad alta voce le risposte in chat</string>
     <string name="voice_speak_chat_how">Quello che ti risponde nella sua chat (il suo fumetto e la scheda Chat) lo dice anche ad alta voce, non solo quando le parli. Risposte lunghe: le prime frasi.</string>
     <string name="settings_musicapp">Canzoni che chiedi</string>
-    <string name="settings_musicapp_how">Quando le chiedi una canzone, suona qui (Spotify solo se è installato; altrimenti si apre sul web).</string>
+    <string name="settings_musicapp_how">Quando le chiedi una canzone, suona qui. Funzionano anche Spotify, YouTube Music e Apple Music (se installati; altrimenti si apre sul web).</string>
     <string name="control_title">Usa il telefono al posto tuo</string>
     <string name="control_how">Chiedile “Capri, torna indietro”, “vai alla home”, “apri le notifiche”, “scorri giù”, “tocca Impostazioni” o “scrivi qui ciao”, ad alta voce o in chat. Android lo permette solo tramite l’Accessibilità, quindi lo attivi lì: Accessibilità › Capri usa il tuo telefono. Agisce solo quando glielo chiedi, legge lo schermo solo in quel momento per trovare ciò che hai nominato e non tiene niente. Non agisce mai dentro app bancarie o di pagamento, non scrive mai nelle password e non fa niente sulla schermata di blocco. Bonus: con questo attivo, il pulsante Accessibilità di Android (o il suo pulsante fluttuante) la fa comparire dal nulla sopra qualsiasi app, anche video o giochi, e la nasconde di nuovo.</string>
     <string name="control_bank">Attenzione: alcune app bancarie (come Nu) non si aprono finché un’app ha l’Accessibilità attiva. Se la tua si lamenta, spegni questo prima di aprirla.</string>
@@ -1103,6 +1103,7 @@
     <string name="scan_r_type_runs">È un programma: aprilo solo se ti fidi della fonte</string>
     <string name="scan_r_type_disguised">Il nome finge di essere un altro tipo di file</string>
     <string name="music_search_unsupported">Ho aperto %1$s, ma da qui non sa cercare canzoni. Cerca «%2$s» lì.</string>
+    <string name="music_not_installed">%1$s non è installato, quindi l’ho aperto sul web.</string>
     <string name="cast_mirror">Il suo viso ora riempie questo schermo. Una TV che duplica il telefono (Smart View, Chromecast…) lo mostra anche: usa «Collega a una TV».</string>
     <string name="cast_connect">Collega a una TV</string>
     <string name="circle_failed">Non sono riuscita a congelare lo schermo. Consenti a Capri di vedere lo schermo (accetta l\'avviso del sistema) e riprova.</string>

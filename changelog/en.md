@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.14.0
+
+- **✨ What's new**
+- **Music:** you can now ask Capri for songs on **YouTube Music** and **Apple Music** ("play X on Apple Music", "play X on YouTube Music"), and pick them as the app where your songs play in Settings. Works with the apps installed; if you don't have one, it opens on the web.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

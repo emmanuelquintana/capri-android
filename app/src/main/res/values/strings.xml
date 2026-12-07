@@ -436,7 +436,7 @@
     <string name="voice_speak_chat">Read her chat answers out loud</string>
     <string name="voice_speak_chat_how">What she answers you in her chat (her bubble and the Chat tab) is also said out loud, not only when you talk to her. Long answers: their first sentences.</string>
     <string name="settings_musicapp">Songs you ask for</string>
-    <string name="settings_musicapp_how">When you ask her for a song, it plays here (Spotify only if it’s installed; if not, it opens on the web).</string>
+    <string name="settings_musicapp_how">When you ask her for a song, it plays here. Spotify, YouTube Music and Apple Music also work (when installed; if not, it opens on the web).</string>
     <string name="control_title">She uses your phone for you</string>
     <string name="control_how">Ask her “Capri, go back”, “go home”, “open notifications”, “scroll down”, “tap Settings” or “type here hello”, out loud or in her chat. Android only allows this through Accessibility, so you turn it on there: Accessibility › Capri uses your phone. She only acts when you ask, reads the screen only at that moment to find what you named, and keeps nothing. She never acts inside banking or payment apps, never types into passwords and does nothing on the lock screen. Bonus: with this on, Android’s accessibility button (or its floating button) makes her appear out of nowhere over any app, even videos or games, and hides her again.</string>
     <string name="control_bank">Heads up: some banking apps (like Nu) refuse to open while any app has Accessibility on. If yours complains, turn this off before opening it.</string>
@@ -1115,6 +1115,7 @@
     <string name="scan_r_type_runs">It\'s a program: only open it if you trust where it came from</string>
     <string name="scan_r_type_disguised">Its name pretends to be another kind of file</string>
     <string name="music_search_unsupported">I opened %1$s, but it can\'t search songs from here. Search “%2$s” there.</string>
+    <string name="music_not_installed">%1$s isn’t installed, so I opened it on the web.</string>
     <string name="cast_mirror">Her face now fills this screen. A TV that mirrors your phone (Smart View, Chromecast…) shows it too: use “Connect to a TV”.</string>
     <string name="cast_connect">Connect to a TV</string>
     <string name="circle_failed">I couldn\'t freeze the screen. Allow Capri to see your screen (accept the system prompt) and try again.</string>

@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.14.0
+
+- **✨ Novedades**
+- **Música:** ahora puedes pedirle a Capri canciones en **YouTube Music** y en **Apple Music** ("pon X en Apple Music", "pon X en YouTube Music"), y elegirlas como la app donde suenan tus canciones en Ajustes. Funciona con las apps instaladas; si no la tienes, se abre en la web.
+
 ## 1.13.11
 
 - **🛠 Errores corregidos**
