@@ -1,3 +1,4 @@
+import CapriCore
 import SwiftUI
 
 struct ChatView: View {
