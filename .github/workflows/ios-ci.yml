@@ -56,10 +56,13 @@ jobs:
       - name: Pruebas de la app en el simulador
         working-directory: ios
         run: |
+          # el primer simulador disponible (iPhone si lo hay, si no iPad): los nombres cambian con cada imagen del runner
+          SIM=$(xcrun simctl list devices available | grep -E 'iPhone|iPad' | tail -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')
+          echo "Simulador: $SIM"
           xcodebuild test \
             -project Capri.xcodeproj \
             -scheme Capri-Sideload \
-            -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' \
+            -destination "platform=iOS Simulator,id=$SIM" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
 
       # archivo para dispositivo sin firmar: el IPA lo firma SideStore/AltStore con el Apple ID del usuario
