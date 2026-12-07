@@ -22,6 +22,7 @@ import io.github.emmanuelquintana.capri.RecognitionGate
 import io.github.emmanuelquintana.capri.SecondOpinion
 import io.github.emmanuelquintana.capri.Store
 import io.github.emmanuelquintana.capri.VoiceId
+import io.github.emmanuelquintana.capri.WakeWord
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.TimeUnit
 
@@ -48,7 +49,7 @@ class WakeWordV2(
     private val recognitionGate = RecognitionGate()
     @Volatile private var failedAt = 0L
     @Volatile private var lastKickAt = 0L
-    @Volatile private var voiceNoted = false
+    @Volatile private var voiceKickAt = 0L
     @Volatile private var capThread: Thread? = null
     @Volatile private var brainThread: Thread? = null
     /** Sesiones de la pasada en curso, para cancelarlas desde [stop] sin esperar al hilo. */
@@ -73,12 +74,9 @@ class WakeWordV2(
         if (lang != "es" || broken) return false
         // (acaba de fallar, el micrófono ocupado en otro lado: el v1 un rato, sin bucle de reinicios)
         if (System.currentTimeMillis() - failedAt < FAILED_BACKOFF_MS) return false
-        // la voz personal (VoiceId) aún vive en el oído v1
-        if (VoiceId.enabled(context)) {
-            if (!voiceNoted) {
-                voiceNoted = true
-                Diag.add("I", "ears2: only-my-voice is still on the old way")
-            }
+        // la voz personal (VoiceId) necesita sus dos paquetes (español y huella de voz): sin ellos, el v1 toma el relevo
+        if (VoiceId.enabled(context) && !Voiceprint(context).isReady()) {
+            kickVoiceModels()
             return false
         }
         if (!Ears2.ready(context)) {
@@ -150,6 +148,18 @@ class WakeWordV2(
         }
         Diag.add("I", "ears2: downloading the models (${wanted.joinToString { it.name }})")
         fetchFrom(wanted, 0)
+    }
+
+    /** Los paquetes de la voz personal que faltan, como mucho una vez cada 10 minutos, solo en Wi-Fi (o red no medida). */
+    private fun kickVoiceModels() {
+        val now = System.currentTimeMillis()
+        if (now - voiceKickAt < PACK_RETRY_MS) return
+        voiceKickAt = now
+        Diag.add("I", "ears2: downloading the voice models (only my voice)")
+        // (uno detrás de otro: Models.fetch solo baja uno a la vez)
+        WakeWord.Models.fetch(context, "es", anyNetwork = false) { why ->
+            if (why == null) WakeWord.Models.fetch(context, VoiceId.MODEL, anyNetwork = false)
+        }
     }
 
     /** Baja el paquete i y, si sale bien, sigue con el siguiente. Un fallo para la cadena hasta el próximo intento. */
@@ -251,12 +261,14 @@ class WakeWordV2(
         var spotter: SherpaNameSpotter? = null
         var parakeet: ParakeetEngine? = null
         var vosk: VoskEngine? = null
+        var voiceprint: Voiceprint? = null
         var sess: SessionManager? = null
         try {
             val v = SherpaVad(context).also { vad = it }
             val spot = SherpaNameSpotter(context).also { spotter = it }
             val pk = ParakeetEngine(context).also { parakeet = it }
             val vs = VoskEngine(context).also { vosk = it }
+            val vp = Voiceprint(context).also { voiceprint = it }
             val s = SessionManager(listOf(pk, vs)).also { sess = it; sessions = it }
             val tracker = UtteranceTracker(frameMs = FRAME_MS)
             tracker.setEndSilenceMs(endSilenceMs())
@@ -273,7 +285,7 @@ class WakeWordV2(
                 wasAwake = awake
                 val keyword = if (awake) null else spot.accept(samples)
                 val cmd = tracker.feed(v.speaking, keyword, awake)
-                if (cmd is UtteranceTracker.Cmd.Capture) ask(s, cmd, frames, buffer, mine, lang)
+                if (cmd is UtteranceTracker.Cmd.Capture) ask(s, cmd, frames, buffer, mine, lang, vp)
             }
         } catch (t: Throwable) {
             fail(mine, t)
@@ -284,6 +296,7 @@ class WakeWordV2(
             runCatching { spotter?.release() }
             runCatching { parakeet?.release() }
             runCatching { vosk?.release() }
+            runCatching { voiceprint?.release() }
             frames.clear()
         }
     }
@@ -296,6 +309,7 @@ class WakeWordV2(
         buffer: CircularAudioBuffer,
         mine: Int,
         lang: String,
+        voiceprint: Voiceprint,
     ) {
         // Los fotogramas de la cola ya están en el buffer pero aún no se procesaron: son el audio más nuevo.
         // El último procesado es el fotograma actual, y "framesAgo" cuenta desde él, así que se suma 1.
@@ -306,14 +320,22 @@ class WakeWordV2(
         if (pcm.isEmpty()) return
         val keyword = cmd.keyword
         val id = sess.begin()
-        sess.recognize(id, pcm, RATE, lang) { sid, result -> answered(sess, sid, mine, result, keyword) }
+        sess.recognize(id, pcm, RATE, lang) { sid, result -> answered(sess, sid, mine, result, keyword, pcm, voiceprint) }
     }
 
     /**
      * Resultado de un motor (hilo del pool). Sin texto no se avisa nada: "" significa que el oído se rompió.
      * Nunca se registra lo transcrito.
      */
-    private fun answered(sess: SessionManager, sid: Long, mine: Int, result: AsrResult?, keyword: String?) {
+    private fun answered(
+        sess: SessionManager,
+        sid: Long,
+        mine: Int,
+        result: AsrResult?,
+        keyword: String?,
+        pcm: ShortArray,
+        voiceprint: Voiceprint,
+    ) {
         val text = result?.text?.trim().orEmpty()
         if (text.isEmpty()) {
             Diag.add("I", "ears2: nothing understood")
@@ -330,6 +352,17 @@ class WakeWordV2(
             }
         }
         if (!running || mine != gen || !sess.isCurrent(sid)) return
+        // (solo mi voz, VoiceId.kt) la misma regla que WakeWord.mine(): sin su nombre, ni conversación, ni enseñanza, todo pasa;
+        // si no, la huella de esta petición tiene que ser la mía
+        if (VoiceId.enabled(context) && (Ears.namedIn(heard) || Ears.conversation || VoiceId.enrolling(context))) {
+            val othersPlaying = context.getSystemService(AudioManager::class.java)?.isMusicActive == true
+            val ms = pcm.size * 1000L / RATE
+            val isMyVoice = VoiceId.accept(context, voiceprint.of(pcm, RATE), ms, othersPlaying)
+            if (!isMyVoice) {
+                Diag.add("I", "ears2: not my voice, dropped")
+                return
+            }
+        }
         val token = recognitionGate.begin(named || keyword != null, isAwake()) ?: return
         main.post {
             if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(heard)
