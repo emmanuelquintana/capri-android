@@ -14,7 +14,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import io.github.emmanuelquintana.capri.AudioRoutes
-import io.github.emmanuelquintana.capri.Beta
+import io.github.emmanuelquintana.capri.CapriService
 import io.github.emmanuelquintana.capri.Diag
 import io.github.emmanuelquintana.capri.Ears
 import io.github.emmanuelquintana.capri.MicGuard
@@ -70,6 +70,8 @@ class WakeWordV2(
 
     /** Escuchando, en [lang], si los paquetes están listos. False: lo hace el oído v1. */
     override fun start(lang: String): Boolean {
+        // (1.14) el oído neuronal es opcional: sin activarlo en Ajustes, el v1 escucha (sin descargar nada)
+        if (!Ears2.wanted(context)) return false
         if (running) return true
         if (lang != "es" || broken) return false
         // (acaba de fallar, el micrófono ocupado en otro lado: el v1 un rato, sin bucle de reinicios)
@@ -133,21 +135,17 @@ class WakeWordV2(
         }.start()
     }
 
-    /** Descarga los paquetes que faltan, como mucho una vez cada 10 minutos, solo en Wi-Fi (o red no medida). */
+    /**
+     * Descarga los paquetes que faltan, como mucho una vez cada 10 minutos, solo en Wi-Fi (o red no medida).
+     * Solo se llama con el oído activado (start() lo comprueba antes).
+     */
     private fun kickPacks() {
         val now = System.currentTimeMillis()
         if (now - lastKickAt < PACK_RETRY_MS) return
         lastKickAt = now
-        val wanted = buildList {
-            add(ModelPacks.Id.SILERO)
-            add(ModelPacks.Id.KWS_ES)
-            // (el motor grande solo en el nivel máximo y si cabe con margen)
-            if (Ears2.tier(context) == EngineTier.MAX && ModelPacks.freeBytesOk(context, ModelPacks.Id.PARAKEET)) {
-                add(ModelPacks.Id.PARAKEET)
-            }
-        }
-        Diag.add("I", "ears2: downloading the models (${wanted.joinToString { it.name }})")
-        fetchFrom(wanted, 0)
+        Diag.add("I", "ears2: downloading the models (SILERO, KWS_ES, PARAKEET)")
+        // al terminar (bien o mal) se reinicia el oído: si ya están todos, pasa al v2
+        Ears2.download(context, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
     }
 
     /** Los paquetes de la voz personal que faltan, como mucho una vez cada 10 minutos, solo en Wi-Fi (o red no medida). */
@@ -159,16 +157,6 @@ class WakeWordV2(
         // (uno detrás de otro: Models.fetch solo baja uno a la vez)
         WakeWord.Models.fetch(context, "es", anyNetwork = false) { why ->
             if (why == null) WakeWord.Models.fetch(context, VoiceId.MODEL, anyNetwork = false)
-        }
-    }
-
-    /** Baja el paquete i y, si sale bien, sigue con el siguiente. Un fallo para la cadena hasta el próximo intento. */
-    private fun fetchFrom(list: List<ModelPacks.Id>, i: Int) {
-        if (i >= list.size) return
-        val id = list[i]
-        ModelPacks.fetch(context, id, anyNetwork = false) { why ->
-            Diag.add(if (why == null) "I" else "W", "ears2: ${id.name} ${why ?: "ready"}")
-            if (why == null) fetchFrom(list, i + 1)
         }
     }
 
@@ -397,21 +385,26 @@ class WakeWordV2(
         private const val FAILED_BACKOFF_MS = 30_000L
         private const val PACK_RETRY_MS = 600_000L
 
-        /** Un oído v2 si el teléfono y la configuración lo quieren; null si no, y entonces solo hay v1. */
+        /**
+         * Un oído v2 si el teléfono lo soporta (la activación se mira en [start], así que cambiarla en Ajustes
+         * no obliga a reiniciar el servicio); null si el teléfono no puede, y entonces solo hay v1.
+         */
         fun create(context: Context, isAwake: () -> Boolean, onHeard: (String) -> Unit): PassiveEars? =
-            if (Ears2.wanted(context)) WakeWordV2(context, isAwake, onHeard) else null
+            if (Ears2.supported()) WakeWordV2(context, isAwake, onHeard) else null
     }
 }
 
 /** Si el oído v2 se usa en este teléfono, y con qué nivel de motor. */
 object Ears2 {
 
-    /** Se quiere y el teléfono puede: Android 8 o superior, y una arquitectura con motores (no x86 de 32 bits). */
-    fun wanted(context: Context): Boolean {
+    /** El teléfono puede: Android 8 o superior, y una arquitectura con motores (no x86 de 32 bits). */
+    fun supported(): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
-        val abi = Build.SUPPORTED_ABIS.any { it == "arm64-v8a" || it == "armeabi-v7a" || it == "x86_64" }
-        return abi && Store(context).configFlag("ears2", Beta.running)
+        return Build.SUPPORTED_ABIS.any { it == "arm64-v8a" || it == "armeabi-v7a" || it == "x86_64" }
     }
+
+    /** Se quiere (Ajustes › Oído neuronal, desactivado por defecto también en beta) y el teléfono puede. */
+    fun wanted(context: Context): Boolean = supported() && Store(context).configFlag("ears2", false)
 
     /** El nivel de motor: la configuración "ears2Tier" si la hay, si no según memoria y arquitectura. */
     fun tier(context: Context): EngineTier {
@@ -432,4 +425,33 @@ object Ears2 {
         ModelPacks.installed(context, ModelPacks.Id.SILERO) &&
             ModelPacks.installed(context, ModelPacks.Id.KWS_ES) &&
             ModelPacks.installed(context, ModelPacks.Id.PARAKEET)
+
+    /** Los tres paquetes instalados (lo mismo que [ready]; nombre para Ajustes). */
+    fun installedAll(context: Context): Boolean = ready(context)
+
+    /** Hay una descarga en curso (de cualquier paquete). */
+    fun busy(): Boolean = ModelPacks.busy.isNotEmpty()
+
+    /** Lo que ocupan los tres paquetes, en MB (para avisar antes de bajarlos). */
+    fun sizeMb(): Int = (ModelPacks.totalBytes(ALL) / 1_000_000L).toInt()
+
+    private val ALL = listOf(ModelPacks.Id.SILERO, ModelPacks.Id.KWS_ES, ModelPacks.Id.PARAKEET)
+
+    /**
+     * Baja, uno detrás de otro, los tres paquetes que falten (los que ya están se saltan). Por defecto solo en
+     * Wi-Fi o red no medida; con [anyNetwork] en cualquier red (el botón de Ajustes). Si un paquete falla, la
+     * cadena para ahí. [done] se llama al terminar, bien o mal.
+     */
+    fun download(context: Context, anyNetwork: Boolean, done: () -> Unit = {}) {
+        val list = ALL
+        fun step(i: Int) {
+            if (i >= list.size) return done()
+            val id = list[i]
+            ModelPacks.fetch(context, id, anyNetwork) { why ->
+                Diag.add(if (why == null) "I" else "W", "ears2: ${id.name} ${why ?: "ready"}")
+                if (why == null) step(i + 1) else done()
+            }
+        }
+        step(0)
+    }
 }

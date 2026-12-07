@@ -25,6 +25,8 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import io.github.emmanuelquintana.capri.ears2.Ears2
+import io.github.emmanuelquintana.capri.ears2.ModelPacks
 
 /**
  * The app's screen, dressed as her HUD, with a pill bar at the bottom: What's new (her status,
@@ -66,6 +68,10 @@ class MainActivity : Activity() {
     private lateinit var voiceState: TextView
     private lateinit var passiveState: TextView
     private lateinit var passiveBtn: TextView
+    // (1.14) the optional neural ears (ears2/): their state and buttons, refreshed by showNeural()
+    private lateinit var neuralState: TextView
+    private lateinit var neuralBtn: TextView
+    private lateinit var neuralDelete: TextView
     private lateinit var lookBtn: TextView
     private val choices = mutableListOf<() -> Unit>()
 
@@ -1754,6 +1760,32 @@ class MainActivity : Activity() {
                 CapriSettings.set(this@MainActivity, "cloudEars", on)
                 if (on && CloudEar.service(this@MainActivity).isEmpty()) Toast.makeText(this@MainActivity, R.string.cloud_ears_nokey, Toast.LENGTH_LONG).show()
             }, ui.block(6))
+            // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
+            addView(ui.text(getString(R.string.neural_ears_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("ears2", false) }, { a, b -> a == b }) { on ->
+                CapriSettings.set(this@MainActivity, "ears2", on)
+                CapriService.current?.ears?.restartPassive()
+                if (on && !Ears2.installedAll(this@MainActivity)) {
+                    Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, Ears2.sizeMb()), Toast.LENGTH_LONG).show()
+                    Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
+                }
+                showNeural()
+            }, ui.block(6))
+            neuralState = ui.text("", 12f, Hud.YELLOW, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+            addView(neuralState, ui.block(6))
+            neuralBtn = ui.button(getString(R.string.neural_ears_download_now), Ui.Kind.GREEN) {
+                Ears2.download(this@MainActivity, anyNetwork = true) { CapriService.current?.ears?.restartPassive(); showNeural() }
+                showNeural()
+            }
+            addView(neuralBtn, ui.block(8))
+            neuralDelete = ui.button(getString(R.string.neural_ears_delete), Ui.Kind.LINE) {
+                ModelPacks.Id.values().forEach { ModelPacks.delete(this@MainActivity, it) }
+                CapriService.current?.ears?.restartPassive()
+                showNeural()
+            }
+            addView(neuralDelete, ui.block(8))
         }, ui.block(16))
 
         }
@@ -3541,6 +3573,26 @@ class MainActivity : Activity() {
             passiveState.visibility = if (passiveState.text.isEmpty()) View.GONE else View.VISIBLE
             passiveBtn.visibility = if (ready || m.busy.isNotEmpty()) View.GONE else View.VISIBLE
         }
+        showNeural()
+    }
+
+    /** (1.14) El estado del oído neuronal (opcional, ears2/) en Ajustes. Lo llama showVoice() cada 1,5 s. */
+    private fun showNeural() {
+        if (!::neuralState.isInitialized) return
+        val installed = Ears2.installedAll(this)
+        val busy = Ears2.busy()
+        val on = Store(this).configFlag("ears2", false)
+        neuralState.text = when {
+            installed -> getString(R.string.neural_ears_ready)
+            busy -> getString(R.string.neural_ears_busy, maxOf(0, ModelPacks.progress))
+            ModelPacks.lastError.isNotEmpty() -> getString(R.string.neural_ears_failed, ModelPacks.lastError)
+            on -> getString(R.string.neural_ears_wifi, Ears2.sizeMb())
+            else -> ""
+        }
+        neuralState.visibility = if (neuralState.text.isEmpty()) View.GONE else View.VISIBLE
+        neuralBtn.visibility = if (installed || busy) View.GONE else View.VISIBLE
+        val anyInstalled = ModelPacks.Id.values().any { ModelPacks.installed(this, it) }
+        neuralDelete.visibility = if (anyInstalled) View.VISIBLE else View.GONE
     }
 
 

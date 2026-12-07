@@ -271,6 +271,15 @@
     <string name="cloud_ears">Udito più fine con la tua chiave</string>
     <string name="cloud_ears_how">Dopo il suo nome, ciò che chiedi viene scritto da un modello Whisper nel cloud, molto più preciso di quello piccolo del telefono. Usa la tua chiave Groq (gratuita) o OpenAI, salvata nella configurazione della sua IA. Viene inviato solo l’audio di quella richiesta, e solo dopo il suo nome; l’ascolto passivo non lascia mai il telefono. Spento: tutto resta sul telefono (o nel riconoscitore del telefono).</string>
     <string name="cloud_ears_nokey">Prima salva una chiave Groq o OpenAI nella configurazione della sua IA.</string>
+    <string name="neural_ears_title">Udito neurale (facoltativo)</string>
+    <string name="neural_ears_how">Un orecchio più preciso che gira sul telefono. È un download facoltativo di circa 670 MB che NON è nell\'app: lo scegli qui, e si scarica solo con il Wi-Fi, a meno che non premi il pulsante. Ascolta e capisce sul telefono; non si invia niente all\'esterno. Per ora solo spagnolo.</string>
+    <string name="neural_ears_ready">Installato: lei sente con l\'udito neurale.</string>
+    <string name="neural_ears_busy">Download in corso… %1$d %%</string>
+    <string name="neural_ears_failed">Impossibile scaricarlo (%1$s). Riprova.</string>
+    <string name="neural_ears_wifi">In attesa del Wi-Fi per scaricarlo (circa %1$d MB).</string>
+    <string name="neural_ears_size_toast">Circa %1$d MB. Si scaricano con il Wi-Fi, in background.</string>
+    <string name="neural_ears_download_now">Scarica ora (qualsiasi rete)</string>
+    <string name="neural_ears_delete">Elimina i modelli</string>
     <string name="voice_pitch">La sua voce</string>
     <string name="voice_low">Più bassa</string>
     <string name="voice_high">Più alta</string>
