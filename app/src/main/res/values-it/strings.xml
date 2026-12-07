@@ -275,6 +275,8 @@
     <string name="neural_ears_how">Un orecchio più preciso che gira sul telefono. È un download facoltativo di circa 670 MB che NON è nell\'app: lo scegli qui, e si scarica solo con il Wi-Fi, a meno che non premi il pulsante. Ascolta e capisce sul telefono; non si invia niente all\'esterno. Per ora solo spagnolo.</string>
     <string name="neural_ears_ready">Installato: lei sente con l\'udito neurale.</string>
     <string name="neural_ears_busy">Download in corso… %1$d %%</string>
+    <string name="neural_ears_on_busy">Attivo: download in corso… %1$d %%</string>
+    <string name="neural_ears_off_busy">Disattivato: il download già avviato continua fino alla fine.</string>
     <string name="neural_ears_failed">Impossibile scaricarlo (%1$s). Riprova.</string>
     <string name="neural_ears_wifi">In attesa del Wi-Fi per scaricarlo (circa %1$d MB).</string>
     <string name="neural_ears_size_toast">Circa %1$d MB. Si scaricano con il Wi-Fi, in background.</string>

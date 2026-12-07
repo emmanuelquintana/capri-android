@@ -277,6 +277,8 @@
     <string name="neural_ears_how">A more accurate ear that runs on your phone. It is an optional download of about 670 MB that is NOT in the app: you choose it here, and it downloads only on Wi-Fi unless you press the button. It listens and understands on the phone; nothing is sent out. Spanish only for now.</string>
     <string name="neural_ears_ready">Installed: she hears with the neural ears.</string>
     <string name="neural_ears_busy">Downloading… %1$d %%</string>
+    <string name="neural_ears_on_busy">On: downloading… %1$d %%</string>
+    <string name="neural_ears_off_busy">Off: the download that already started goes on until it ends.</string>
     <string name="neural_ears_failed">Couldn\'t download it (%1$s). Try again.</string>
     <string name="neural_ears_wifi">Waiting for Wi-Fi to download it (about %1$d MB).</string>
     <string name="neural_ears_size_toast">About %1$d MB. Downloads on Wi-Fi, in the background.</string>

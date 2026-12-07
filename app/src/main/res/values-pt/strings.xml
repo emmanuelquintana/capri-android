@@ -276,6 +276,8 @@
     <string name="neural_ears_how">Uma audição mais precisa que roda no seu celular. É um download opcional de uns 670 MB que NÃO vem no app: você escolhe aqui, e só baixa pelo Wi-Fi, a menos que toque no botão. Ela escuta e entende no celular; nada é enviado para fora. Por enquanto, só espanhol.</string>
     <string name="neural_ears_ready">Instalada: ela ouve com a audição neural.</string>
     <string name="neural_ears_busy">Baixando… %1$d %%</string>
+    <string name="neural_ears_on_busy">Ativado: baixando… %1$d %%</string>
+    <string name="neural_ears_off_busy">Desativado: o download que já começou continua até terminar.</string>
     <string name="neural_ears_failed">Não foi possível baixar (%1$s). Tente de novo.</string>
     <string name="neural_ears_wifi">Esperando o Wi-Fi para baixar (uns %1$d MB).</string>
     <string name="neural_ears_size_toast">Uns %1$d MB. Baixa pelo Wi-Fi, em segundo plano.</string>
