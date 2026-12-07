@@ -7,7 +7,7 @@ Necesitas: tu iPhone, un cable USB, una computadora (Windows o Mac) y un Apple I
 contraseña de Apple: solo la escribes dentro de Sideloadly (o SideStore), nunca en Capri.
 
 ## Paso 1: bajar el archivo de Capri
-1. Entra a https://github.com/emmanuelquintana/capri-android/actions/runs/47926141375 con tu cuenta de GitHub.
+1. Entra a https://github.com/emmanuelquintana/capri-android/actions/runs/47945100659 con tu cuenta de GitHub.
 2. Abajo, en **Artifacts**, descarga **Capri-iOS-Sideload** (es un .zip).
 3. Descomprímelo: dentro están `Capri-iOS-Sideload.ipa` y `Capri-iOS-Sideload.ipa.sha256`.
    (Opcional: comprueba que el SHA-256 del .ipa coincide con el del archivo .sha256.)
