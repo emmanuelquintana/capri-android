@@ -1,0 +1,190 @@
+package io.github.emmanuelquintana.capri.ears2
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.os.Handler
+import android.os.Looper
+import io.github.emmanuelquintana.capri.Diag
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
+
+/**
+ * Paquetes de modelos neuronales para el oído v2 (VAD, palabra clave en español y ASR Parakeet).
+ * Cada archivo se baja a "<dir>/<savedAs>.part", se verifica (tamaño y SHA-256) y solo entonces
+ * se renombra. ".ok" se escribe al final, cuando todos los archivos están verificados.
+ */
+object ModelPacks {
+
+    enum class Id { SILERO, KWS_ES, PARAKEET }
+
+    class Item(val savedAs: String, val url: String, val sha256: String, val bytes: Long)
+
+    // Bases y revisiones fijadas: no cambiar sin cambiar también los hashes.
+    private const val SILERO_BASE = "https://huggingface.co/onnx-community/silero-vad/resolve/e71cae966052b992a7eca6b17738916ce0eca4ec/"
+    private const val KWS_BASE = "https://huggingface.co/jguerrisi/sherpa-onnx-kws-zipformer-es-3M-2026-08-08/resolve/b55eae785857eba4af1e24b200104354be23a975/"
+    private const val PARAKEET_BASE = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/ed5d745623472f97cfc2e6c2916ee248798fc5a8/"
+
+    private val PACKS: Map<Id, List<Item>> = mapOf(
+        Id.SILERO to listOf(
+            Item("silero_vad.onnx", SILERO_BASE + "onnx/model.onnx",
+                "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808", 2243022L),
+        ),
+        Id.KWS_ES to listOf(
+            Item("encoder.int8.onnx", KWS_BASE + "encoder-epoch-20-avg-2-chunk-16-left-64.int8.onnx",
+                "9be6dc2de54bd741abd53b45c0563ad27b8facfc375b6f5ff016a8528ee28595", 4609401L),
+            Item("decoder.int8.onnx", KWS_BASE + "decoder-epoch-20-avg-2-chunk-16-left-64.int8.onnx",
+                "aa27b702297feeb211d961d1e020955715a8f7a6aa6c0ce572cfd14094b5c3ad", 271266L),
+            Item("joiner.int8.onnx", KWS_BASE + "joiner-epoch-20-avg-2-chunk-16-left-64.int8.onnx",
+                "fe70980bbc5a9e7b40a24b1e3f8fee5400683b88fcd9eec09e69d5be28ac6777", 163417L),
+            Item("tokens.txt", KWS_BASE + "tokens.txt",
+                "556298e4c8e3173076a285f9b9191e2aceb8d476aed02dcb87f25f9db2ac1142", 5018L),
+        ),
+        Id.PARAKEET to listOf(
+            Item("encoder.int8.onnx", PARAKEET_BASE + "encoder.int8.onnx",
+                "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479", 652282294L),
+            Item("decoder.int8.onnx", PARAKEET_BASE + "decoder.int8.onnx",
+                "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5", 11845274L),
+            Item("joiner.int8.onnx", PARAKEET_BASE + "joiner.int8.onnx",
+                "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98", 6355277L),
+            Item("tokens.txt", PARAKEET_BASE + "tokens.txt",
+                "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d", 93939L),
+        ),
+    )
+
+    fun items(id: Id): List<Item> = PACKS.getValue(id)
+
+    fun dir(context: Context, id: Id): File = File(context.filesDir, "ears2/${id.name.lowercase()}")
+
+    /** Hash de la lista de hashes de los archivos del paquete: lo que guarda ".ok" para dar por bueno el paquete. */
+    private fun packHash(id: Id): String =
+        hexOf(MessageDigest.getInstance("SHA-256").digest(items(id).joinToString("\n") { it.sha256 }.toByteArray()))
+
+    fun installed(context: Context, id: Id): Boolean {
+        val d = dir(context, id)
+        if (items(id).any { val f = File(d, it.savedAs); !f.isFile || f.length() != it.bytes }) return false
+        val ok = runCatching { File(d, ".ok").readText() }.getOrNull() ?: return false
+        return ok.lineSequence().firstOrNull()?.trim() == packHash(id)
+    }
+
+    fun path(context: Context, id: Id, savedAs: String): String = File(dir(context, id), savedAs).absolutePath
+
+    /** Hay sitio en el almacenamiento interno para el paquete completo, con 30 % de margen. */
+    fun freeBytesOk(context: Context, id: Id): Boolean {
+        val total = items(id).sumOf { it.bytes }
+        return context.filesDir.usableSpace >= total * 13 / 10
+    }
+
+    @Volatile var busy: String = ""      // el paquete que se descarga ("" si ninguno)
+        private set
+    @Volatile var progress: Int = -1     // su porcentaje total (bytes), -1 si no hay descarga
+        private set
+    @Volatile var lastError: String = ""
+        private set
+
+    /**
+     * Baja el paquete si no está. Por defecto solo en Wi-Fi (o red no medida); con [anyNetwork] en cualquier red.
+     * [done] recibe null si quedó bien, o el motivo: "busy", "metered", "space", "HTTP 404", "sha", ...
+     */
+    @Synchronized
+    fun fetch(context: Context, id: Id, anyNetwork: Boolean = false, done: (String?) -> Unit = {}) {
+        val app = context.applicationContext
+        if (installed(app, id)) return done(null)
+        if (busy.isNotEmpty()) return done("busy")
+        val cm = app.getSystemService(ConnectivityManager::class.java)
+        if (!anyNetwork && (cm == null || cm.isActiveNetworkMetered)) return done("metered")
+        if (!freeBytesOk(app, id)) return done("space")
+        busy = id.name
+        progress = 0
+        Thread({
+            val why = runCatching { download(app, id) }.exceptionOrNull()?.let { it.message ?: it.javaClass.simpleName }
+            if (why == null) {
+                Diag.add("I", "ears2: model pack ${id.name} ready")
+            } else {
+                Diag.add("W", "ears2: model pack ${id.name} not downloaded: $why")
+            }
+            lastError = why ?: ""
+            busy = ""
+            progress = -1
+            Handler(Looper.getMainLooper()).post { done(why) }
+        }, "capri-ears2-model").start()
+    }
+
+    private fun download(app: Context, id: Id) {
+        val d = dir(app, id)
+        d.mkdirs()
+        File(d, ".ok").delete() // hasta verificar todo, el paquete no cuenta como instalado
+        val total = items(id).sumOf { it.bytes }
+        var done = 0L // bytes de los archivos ya listos
+        try {
+            for (item in items(id)) {
+                val final = File(d, item.savedAs)
+                val part = File(d, item.savedAs + ".part")
+                if (final.isFile && final.length() == item.bytes && sha256Hex(final) == item.sha256) {
+                    done += item.bytes // ya estaba bien de una descarga anterior
+                    progress = (done * 100 / total).toInt().coerceIn(0, 99)
+                    continue
+                }
+                part.delete()
+                try {
+                    fetchItem(item, part) { read -> progress = ((done + read) * 100 / total).toInt().coerceIn(0, 99) }
+                    check(part.length() == item.bytes) { "size" }
+                    check(sha256Hex(part) == item.sha256) { "sha" }
+                    final.delete()
+                    check(part.renameTo(final)) { "rename" }
+                } finally {
+                    part.delete() // nunca queda un archivo a medias o corrupto
+                }
+                done += item.bytes
+            }
+            File(d, ".ok").writeText(packHash(id) + "\n")
+        } catch (e: Throwable) {
+            items(id).forEach { File(d, it.savedAs + ".part").delete() }
+            throw e
+        }
+    }
+
+    private fun fetchItem(item: Item, part: File, onRead: (Long) -> Unit) {
+        val conn = (URL(item.url).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 15_000
+            readTimeout = 30_000
+            instanceFollowRedirects = true
+        }
+        try {
+            check(conn.responseCode == 200) { "HTTP ${conn.responseCode}" }
+            conn.inputStream.use { input ->
+                part.outputStream().use { out ->
+                    val buf = ByteArray(64 * 1024)
+                    var read = 0L
+                    while (true) {
+                        val count = input.read(buf)
+                        if (count < 0) break
+                        read += count
+                        check(read <= item.bytes) { "size" }
+                        out.write(buf, 0, count)
+                        onRead(read)
+                    }
+                }
+            }
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    private fun hexOf(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(it) }
+}
+
+/** SHA-256 de un archivo en hexadecimal minúsculas, leído por bloques de 64 KB. */
+internal fun sha256Hex(file: File): String {
+    val digest = MessageDigest.getInstance("SHA-256")
+    file.inputStream().use { input ->
+        val buffer = ByteArray(64 * 1024)
+        while (true) {
+            val count = input.read(buffer)
+            if (count < 0) break
+            digest.update(buffer, 0, count)
+        }
+    }
+    return digest.digest().joinToString("") { "%02x".format(it) }
+}
