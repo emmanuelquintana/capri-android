@@ -46,8 +46,7 @@ struct ChatView: View {
         .background(Hud.ink.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
-            let app = model
-            vm.attach(history: app.history)
+            vm.attach()
         }
         .onDisappear {
             vm.stopListening()

@@ -1,7 +1,8 @@
 import CapriCore
 import Foundation
 
-/// Estado del chat: streaming desde el proveedor, cancelación, historial y dictado.
+/// Estado del chat de la pestaña Chat. Como AppChat.kt de Android, la respuesta la da el cerebro web (la página
+/// de la renderer, "app:chat"); aquí solo se muestra. El historial es chatlog.json: lo escribe la página, no la app.
 @MainActor
 final class ChatViewModel: ObservableObject {
     @Published private(set) var messages: [ChatMessage] = []
@@ -13,24 +14,39 @@ final class ChatViewModel: ObservableObject {
     /// Aviso local de una línea (p. ej. el canal beta activado). No se guarda en el historial.
     @Published var notice: String?
 
-    private var history: ChatHistory?
-    private var streamTask: Task<Void, Never>?
+    /// Lo que se muestra si no llega respuesta en este tiempo.
+    private static let timeoutSeconds: UInt64 = 90
+    private static let connectionLostLine = "Se me enredó la conexión. Prueba otra vez."
+    /// Cuántos pares pregunta/respuesta del registro se muestran.
+    private static let maxPairs = 60
+
     private var noticeTask: Task<Void, Never>?
     private var listenTask: Task<Void, Never>?
     private var recognizer: AppleSpeechRecognizer?
-    /// Sube en cada «borrar»: las respuestas de turnos anteriores se descartan.
-    private var generation = 0
+    /// La petición en curso: el id que va con "app:chat", y la posición de su globo de respuesta.
+    /// Mientras haya una, el historial no se recarga (las posiciones deben seguir valiendo).
+    private var pendingId: String?
+    private var placeholderIndex: Int?
+    private var timeoutTask: Task<Void, Never>?
 
-    /// Se llama una vez al aparecer la vista; enlaza el historial. La IA sale de la configuración unificada (UnifiedAI).
-    func attach(history: ChatHistory) {
-        guard self.history == nil else { return }
-        self.history = history
-        messages = history.messages
+    /// Se llama al aparecer la vista (cada vez): enlaza los oyentes de AppChatCenter y, si no hay una petición en
+    /// curso, carga los mensajes desde chatlog.json.
+    func attach() {
+        let center = AppChatCenter.shared
+        center.onPartial = { [weak self] id, text in
+            self?.receivePartial(id: id, text: text)
+        }
+        center.onReply = { [weak self] id, text, ok in
+            self?.receiveReply(id: id, text: text, ok: ok)
+        }
+        if pendingId == nil {
+            messages = Self.messagesFromLog()
+        }
     }
 
     func send() {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, !isStreaming, let history else { return }
+        guard !text.isEmpty, !isStreaming else { return }
 
         // El código de beta: se comprueba en silencio; ni va a la IA ni al historial.
         if Beta.looksLikeCode(text) {
@@ -49,38 +65,23 @@ final class ChatViewModel: ObservableObject {
         }
 
         notice = nil
-        let user = ChatMessage(role: "user", content: text)
+        // Una respuesta anterior que se canceló y aún no llegó: su globo vacío se quita (si llega, el historial la trae).
+        dropStalePlaceholder()
         draft = ""
         errorText = nil
-        messages.append(user)
-        try? history.append(user)
-
-        let request = messages
+        messages.append(ChatMessage(role: "user", content: text))
         messages.append(ChatMessage(role: "assistant", content: ""))
-        let index = messages.count - 1
-        let turn = generation
-        let provider = OpenAICompatibleProvider(config: UnifiedAI.chatProvider(), secrets: UnifiedAI.secrets, session: .shared)
-
+        let id = UUID().uuidString
+        pendingId = id
+        placeholderIndex = messages.count - 1
         isStreaming = true
-        streamTask = Task { [weak self] in
-            var reply = ""
-            do {
-                for try await piece in provider.stream(request) {
-                    reply += piece
-                    self?.updateAssistant(reply, index: index, turn: turn)
-                }
-            } catch {
-                if !Task.isCancelled {
-                    self?.errorText = error.localizedDescription
-                }
-            }
-            self?.finishTurn(reply: reply, index: index, turn: turn)
-        }
+        armTimeout(id)
+        AppChatCenter.shared.ask(id: id, text: text)
     }
 
-    /// Cancela la respuesta en curso; lo recibido hasta ahora se conserva.
+    /// Solo para el botón de parar: quita el indicador de escritura. Si la respuesta llega después, aún se muestra.
     func cancelStreaming() {
-        streamTask?.cancel()
+        isStreaming = false
     }
 
     /// Muestra un aviso local unos segundos.
@@ -94,14 +95,15 @@ final class ChatViewModel: ObservableObject {
         }
     }
 
+    /// Borra la conversación en pantalla y chatlog.json (BridgeStorage.clearChat).
     func clearHistory() {
-        streamTask?.cancel()
-        streamTask = nil
-        generation += 1
+        cancelTimeout()
+        pendingId = nil
+        placeholderIndex = nil
         isStreaming = false
         messages = []
         errorText = nil
-        try? history?.clear()
+        try? BridgeStorage.clearChat()
     }
 
     // MARK: - Dictado
@@ -156,25 +158,81 @@ final class ChatViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Turnos
+    // MARK: - Respuestas de la página
 
-    private func updateAssistant(_ text: String, index: Int, turn: Int) {
-        guard turn == generation, index < messages.count else { return }
+    /// Lo que va escribiendo ella: el globo de la petición se actualiza y el plazo vuelve a contar.
+    private func receivePartial(id: String, text: String) {
+        guard id == pendingId, let index = placeholderIndex, index < messages.count else { return }
         messages[index] = ChatMessage(role: "assistant", content: text)
+        armTimeout(id)
     }
 
-    private func finishTurn(reply: String, index: Int, turn: Int) {
-        guard turn == generation else { return }
+    /// Su respuesta final. Con ok false, el texto ya es una línea amable (localizada por la página) y se muestra tal cual.
+    /// Con ok true, el historial ya tiene el par: se recarga; si aún no está, se queda lo que hay en memoria.
+    private func receiveReply(id: String, text: String, ok: Bool) {
+        guard id == pendingId, let index = placeholderIndex, index < messages.count else { return }
+        cancelTimeout()
+        pendingId = nil
+        placeholderIndex = nil
         isStreaming = false
-        streamTask = nil
-        guard index < messages.count else { return }
-        if reply.isEmpty {
-            // Sin texto (error o cancelación inmediata): quitar el globo vacío.
-            messages.remove(at: index)
-        } else {
-            let answer = ChatMessage(role: "assistant", content: reply)
-            messages[index] = answer
-            try? history?.append(answer)
+        let shown = text.isEmpty ? "…" : text
+        messages[index] = ChatMessage(role: "assistant", content: shown)
+        guard ok else { return }
+        let fresh = Self.messagesFromLog()
+        if fresh.last == ChatMessage(role: "assistant", content: shown) {
+            messages = fresh
         }
+    }
+
+    /// Si no llega respuesta a tiempo, el globo se cambia por la línea de error y se deja de escribir.
+    private func timedOut(id: String) {
+        guard id == pendingId, let index = placeholderIndex, index < messages.count else { return }
+        messages[index] = ChatMessage(role: "assistant", content: Self.connectionLostLine)
+        timeoutTask = nil
+        pendingId = nil
+        placeholderIndex = nil
+        isStreaming = false
+    }
+
+    private func armTimeout(_ id: String) {
+        timeoutTask?.cancel()
+        timeoutTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: Self.timeoutSeconds * 1_000_000_000)
+            guard !Task.isCancelled else { return }
+            self?.timedOut(id: id)
+        }
+    }
+
+    private func cancelTimeout() {
+        timeoutTask?.cancel()
+        timeoutTask = nil
+    }
+
+    /// Quita el globo vacío de una petición anterior que ya no se espera (tras cancelar).
+    private func dropStalePlaceholder() {
+        if let index = placeholderIndex, index < messages.count, messages[index].content.isEmpty {
+            messages.remove(at: index)
+        }
+        cancelTimeout()
+        pendingId = nil
+        placeholderIndex = nil
+    }
+
+    // MARK: - Historial
+
+    /// Los últimos pares de chatlog.json como mensajes: la pregunta y luego la respuesta de cada par.
+    private static func messagesFromLog() -> [ChatMessage] {
+        var out: [ChatMessage] = []
+        for entry in BridgeStorage.chatLog().suffix(maxPairs) {
+            let question = entry["q"] as? String ?? ""
+            let answer = entry["a"] as? String ?? ""
+            if !question.isEmpty {
+                out.append(ChatMessage(role: "user", content: question))
+            }
+            if !answer.isEmpty {
+                out.append(ChatMessage(role: "assistant", content: answer))
+            }
+        }
+        return out
     }
 }

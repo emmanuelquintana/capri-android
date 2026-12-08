@@ -32,8 +32,6 @@ enum UnsupportedHandlers {
     private static let table: [String: Empty] = [
         "app:open": .bool(false),
         "app:quit": .null,
-        "appchat:partial": .null,
-        "appchat:reply": .null,
         "apps:close": .dict(["error": "iOS does not let apps close other apps"]),
         "apps:launch": .fails("iOS does not open other apps"),
         "apps:launchables": .list,

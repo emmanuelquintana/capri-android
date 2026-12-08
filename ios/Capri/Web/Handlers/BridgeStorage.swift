@@ -122,6 +122,11 @@ enum BridgeStorage {
         return readChatUnlocked()
     }
 
+    /// Vacía chatlog.json (el «Borrar» de la pestaña Chat y el vaciado de la página chatlog).
+    static func clearChat() throws {
+        try writeData(Data("[]".utf8), chatLogFile)
+    }
+
     /// Llamar solo con fileLock tomado.
     private static func readChatUnlocked() -> [[String: Any]] {
         guard let data = try? Data(contentsOf: url(chatLogFile)),

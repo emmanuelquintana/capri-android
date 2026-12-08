@@ -56,6 +56,7 @@ struct RootView: View {
     @ObservedObject private var navigator = AppNavigator.shared
     /// Vestuario nativo (la pantalla de antes). Por defecto, la página de Vestuario de Android (closet.html).
     @AppStorage("capri.nativeCloset") private var nativeCloset = false
+    @AppStorage("capri.nativeStage") private var nativeStage = false
 
     private var tabs: [PillTab] {
         AppTab.allCases.map { PillTab(id: $0.rawValue, icon: $0.icon, title: $0.title) }
@@ -70,6 +71,12 @@ struct RootView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
+            // El cerebro y el personaje de Android viven aquí siempre (el chat y la voz dependen de él);
+            // la pestaña Capri solo lo deja a la vista, las demás lo tapan.
+            if !nativeStage {
+                CapriWebView(page: .renderer, bridge: CapriBridge.shared)
+                    .ignoresSafeArea(edges: .top)
+            }
             currentTab
             PillTabBar(tabs: tabs, selection: selectionIndex)
         }
@@ -127,9 +134,13 @@ struct RootView: View {
                 .padding(.bottom, 90)
             }
         case .capri:
-            HudScreen {
-                HomeView()
-                    .padding(.bottom, 90)
+            if nativeStage {
+                HudScreen {
+                    HomeView()
+                        .padding(.bottom, 90)
+                }
+            } else {
+                Color.clear.allowsHitTesting(false)
             }
         case .chat:
             HudScreen {
