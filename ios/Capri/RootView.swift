@@ -57,6 +57,8 @@ struct RootView: View {
     /// Vestuario nativo (la pantalla de antes). Por defecto, la página de Vestuario de Android (closet.html).
     @AppStorage("capri.nativeCloset") private var nativeCloset = false
     @AppStorage("capri.nativeStage") private var nativeStage = false
+    /// La bienvenida de la primera vez (como OnboardingActivity en Android).
+    @State private var showWelcome = OnboardingView.shouldShow
 
     private var tabs: [PillTab] {
         AppTab.allCases.map { PillTab(id: $0.rawValue, icon: $0.icon, title: $0.title) }
@@ -84,6 +86,11 @@ struct RootView: View {
             guard let tab else { return }
             selection = tab
             navigator.requestedTab = nil
+        }
+        .fullScreenCover(isPresented: $showWelcome) {
+            OnboardingView(
+                onFinish: { showWelcome = false },
+                onOpenAISettings: { navigator.requestedTab = .settings })
         }
         .sheet(item: $navigator.sheet) { sheet in
             sheetContent(sheet)
