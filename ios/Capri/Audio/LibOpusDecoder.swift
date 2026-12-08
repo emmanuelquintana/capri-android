@@ -1,5 +1,5 @@
 import Foundation
-import YbridOpus
+import Copus
 
 // Decodificador Opus real: libopus 1.3.1 enlazado por el paquete SPM YbridOpus (xcframework, MIT).
 // Usa la API C estándar (opus.h). Sin @_silgen_name: el módulo debe exponer las cabeceras C.
