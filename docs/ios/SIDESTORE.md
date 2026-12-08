@@ -60,6 +60,40 @@ variante `Sideload` de Capri está pensada para la cuenta gratuita y no depende 
 - No se puede instalar ni renovar sin el VPN local activo y con Wi-Fi.
 - No se necesita el ordenador después de la instalación inicial; sí para la primera vez.
 
+## Actualizaciones
+
+iOS no permite que una app se reinstale a sí misma. Capri usa dos piezas:
+
+1. **Catálogo (fuente) de SideStore.** Un archivo JSON publicado en el repositorio, en la rama `ios-source`:
+   `https://raw.githubusercontent.com/emmanuelquintana/capri-android/ios-source/ios-source.json`.
+   Lo genera el flujo de release (`scripts/ios/make_source.py`) y lista las versiones con su enlace de descarga y su
+   SHA-256. SideStore lo lee y muestra las actualizaciones; con un toque se instala la versión nueva.
+2. **Aviso dentro de la app.** Capri consulta las releases de GitHub como mucho cada 3 horas al abrirse. Si hay una
+   versión nueva, muestra una tarjeta «NUEVA VERSIÓN» con dos botones: **Actualizar en SideStore** (abre el catálogo
+   en SideStore o, si no está, en AltStore) y **Ver novedades** (abre la página de la release). «Más tarde» oculta el
+   aviso hasta el próximo arranque. El botón «Buscar actualización» de Novedades fuerza una consulta.
+
+**La renovación de la firma.** Con la cuenta gratuita, cada app caduca a los 7 días. SideStore la renueva en segundo
+plano mientras se cumplan sus requisitos (VPN local activo, Wi-Fi, SideStore abierta de vez en cuando; ver
+«Requisitos de SideStore» más arriba). Esa renovación no cambia la versión: solo extiende la firma. Una versión nueva
+sí hay que instalarla desde el catálogo o con el IPA.
+
+**Añadir el catálogo a SideStore (una vez):**
+
+1. Abre SideStore y ve a **Browse** (Explorar).
+2. Entra en **Sources** (Fuentes) y pulsa **+**.
+3. Pega la URL del catálogo de arriba y confirma.
+4. Capri aparecerá en la lista de apps; las actualizaciones se verán en la pestaña de actualizaciones de SideStore.
+
+Los nombres de las pantallas siguen la interfaz de SideStore en el momento de escribir esto; **no verificado en dispositivo**.
+
+**Cuándo aparece una versión en el catálogo.** La release de GitHub se crea como borrador y el catálogo solo se publica
+cuando el mantenedor la revisa y la publica. Hasta entonces, ni el IPA ni el catálogo están disponibles y el aviso
+dentro de la app no muestra nada nuevo.
+
+**Límites.** El aviso y el catálogo no cambian los límites de la cuenta gratuita (3 apps activas, incluida SideStore;
+App IDs; 7 días). Cómo cuenta una actualización frente a esos límites **no verificado**.
+
 ## Pendiente de verificar
 
 - Diferencias técnicas entre SideStore, AltStore Classic y AltStore PAL (límites y requisitos de cada una).

@@ -5,6 +5,7 @@ import OSLog
 enum AppSheet: Identifiable, Equatable {
     case page(WebPage)
     case voice
+    case sleep
 
     var id: String { String(describing: self) }
 }

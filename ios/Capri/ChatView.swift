@@ -1,13 +1,28 @@
 import CapriCore
 import SwiftUI
+import UIKit
 
+/// Chat (pestaña 2), como ChatTab.kt de Android: cabecera con la cara, «CAPRI» y el estado, cuatro botones,
+/// el chip de la IA, la transcripción en burbujas y la barra de entrada.
 struct ChatView: View {
     @EnvironmentObject private var model: AppModel
     @StateObject private var vm = ChatViewModel()
+    /// Para que el chip se actualice si cambia el proveedor en Ajustes.
+    @ObservedObject private var config = AppConfig.shared
+    @State private var showCommands = false
+    @State private var showPronto = false
+    /// Cámara, adjuntos y búsqueda aún no existen en iOS: se llama a este cierre (y sale la alerta «Pronto»).
+    private let onUnavailable: (() -> Void)?
+
+    init(onUnavailable: (() -> Void)? = nil) {
+        self.onUnavailable = onUnavailable
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             header
+            providerChip
+            rule
             transcript
             rule
             if vm.isListening, !vm.partialSpeech.isEmpty {
@@ -29,28 +44,132 @@ struct ChatView: View {
         .onDisappear {
             vm.stopListening()
         }
+        .sheet(isPresented: $showCommands) {
+            CommandsSheet()
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
+        .alert("Pronto", isPresented: $showPronto) {
+            Button("Aceptar", role: .cancel) {}
+        }
     }
 
     // MARK: - Cabecera
 
     private var header: some View {
-        HStack(alignment: .center) {
-            Text("/// CAPRI · CHAT")
-                .font(HudFont.mono(12))
-                .tracking(1.2)
-                .foregroundStyle(Hud.cyan)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            Spacer()
-            Button("Borrar") {
-                vm.clearHistory()
+        HStack(alignment: .top, spacing: 12) {
+            faceAvatar
+            VStack(alignment: .leading, spacing: 4) {
+                Text("CAPRI")
+                    .font(HudFont.head(44))
+                    .foregroundStyle(Hud.yellow)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                Text("EN LÍNEA · ESCRÍBELE")
+                    .font(HudFont.mono(11))
+                    .tracking(1)
+                    .foregroundStyle(Hud.paper3)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .buttonStyle(HudButtonStyle(.line))
-            .disabled(vm.messages.isEmpty || vm.isStreaming)
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            HStack(spacing: 6) {
+                Button {
+                    unavailable()
+                } label: {
+                    squareBox(Image(systemName: "camera.fill")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Hud.yellow))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Cámara")
+
+                Button {
+                    unavailable()
+                } label: {
+                    squareBox(Image(systemName: "paperclip")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Hud.yellow))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Adjuntar")
+
+                Button {
+                    unavailable()
+                } label: {
+                    squareBox(Image(systemName: "magnifyingglass")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Hud.yellow))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Buscar en el chat")
+
+                Button {
+                    showCommands = true
+                } label: {
+                    squareBox(Text("?")
+                        .font(HudFont.head(19))
+                        .foregroundStyle(Hud.yellow))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Comandos")
+            }
         }
-        .padding(.horizontal)
+        .padding(.horizontal, 16)
         .padding(.top, 8)
         .padding(.bottom, 10)
+    }
+
+    private var faceAvatar: some View {
+        Group {
+            if let face = ChatAssets.capriFace {
+                face
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                Hud.ink2
+            }
+        }
+        .frame(width: 56, height: 56)
+        .clipped()
+        .padding(4)
+        .hudPlate(frame: Hud.yellow, fill: Hud.ink2, echo: Hud.mane, cut: 8, stroke: 2)
+        .accessibilityHidden(true)
+    }
+
+    /// Botón cuadrado de contorno amarillo con esquina cortada (como los de ChatTab.kt).
+    private func squareBox<Content: View>(_ content: Content, size: CGFloat = 38) -> some View {
+        content
+            .frame(width: size, height: size)
+            .hudPlate(frame: Hud.yellow, fill: Hud.ink, echo: nil, cut: 8, stroke: 1.5)
+    }
+
+    private func unavailable() {
+        onUnavailable?()
+        showPronto = true
+    }
+
+    /// «IA · GEMINI ▾». Por ahora solo muestra el proveedor; tocarlo no abre nada.
+    private var providerChip: some View {
+        Text("IA · \(providerLabel) ▾")
+            .font(HudFont.mono(13))
+            .tracking(1.2)
+            .foregroundStyle(Hud.yellow)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .hudPlate(frame: Hud.yellow, fill: Hud.ink, echo: nil, cut: 8, stroke: 1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
+            .padding(.bottom, 10)
+    }
+
+    /// Nombre del proveedor elegido en Ajustes (UnifiedAI.provider); «pollinations» es la IA automática.
+    private var providerLabel: String {
+        let id = UnifiedAI.provider
+        if id == "pollinations" {
+            return "AUTOMÁTICA"
+        }
+        return (UnifiedAI.service(id)?.name ?? id).uppercased()
     }
 
     private var rule: some View {
@@ -71,6 +190,12 @@ struct ChatView: View {
                             .foregroundStyle(Hud.paper3)
                             .frame(maxWidth: .infinity)
                             .padding(.top, 40)
+                    } else {
+                        Text(ChatDate.todayLabel)
+                            .font(HudFont.mono(11))
+                            .tracking(1.2)
+                            .foregroundStyle(Hud.paper3)
+                            .frame(maxWidth: .infinity)
                     }
                     ForEach(vm.messages.indices, id: \.self) { index in
                         MessageBubble(message: vm.messages[index])
@@ -107,48 +232,79 @@ struct ChatView: View {
                 Button {
                     vm.toggleDictation(language: model.settings.language)
                 } label: {
-                    Image(systemName: vm.isListening ? "mic.fill" : "mic")
-                        .font(.system(size: 20, weight: .semibold))
-                        .foregroundStyle(vm.isListening ? Hud.red : Hud.yellow)
-                        .frame(width: 36, height: 36)
+                    squareBox(Image(systemName: vm.isListening ? "mic.fill" : "mic")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(vm.isListening ? Hud.red : Hud.yellow), size: 52)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(vm.isListening ? "Detener dictado" : "Dictar")
             }
 
-            VStack(spacing: 0) {
-                TextField("Escribe a Capri", text: $vm.draft, axis: .vertical)
-                    .font(HudFont.body(17))
-                    .foregroundStyle(Hud.paper)
-                    .tint(Hud.yellow)
-                    .lineLimit(1...4)
-                    .padding(.vertical, 6)
-                Rectangle()
-                    .fill(Hud.yellow)
-                    .frame(height: 2)
-            }
+            TextField("Escríbele…", text: $vm.draft, axis: .vertical)
+                .font(HudFont.body(16))
+                .foregroundStyle(Hud.paper)
+                .tint(Hud.yellow)
+                .lineLimit(1...4)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .hudPlate(frame: Hud.paper3, fill: Hud.ink2, echo: nil, cut: 10, stroke: 1)
 
             if vm.isStreaming {
                 Button {
                     vm.cancelStreaming()
                 } label: {
-                    Text("CANCELAR")
+                    squareBox(Image(systemName: "stop.fill")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(Hud.red), size: 52)
                 }
-                .buttonStyle(HudButtonStyle(.line))
+                .buttonStyle(.plain)
                 .accessibilityLabel("Cancelar respuesta")
             } else {
                 Button {
                     vm.send()
                 } label: {
-                    Text("ENVIAR")
+                    Image(systemName: "paperplane.fill")
+                        .font(.system(size: 20, weight: .bold))
+                        .foregroundStyle(Hud.ink)
+                        .frame(width: 56, height: 52)
+                        .hudPlate(frame: Hud.yellow, fill: Hud.yellow, echo: Hud.mane, cut: 10, stroke: 0)
                 }
-                .buttonStyle(HudButtonStyle(.main))
+                .buttonStyle(.plain)
                 .disabled(!canSend)
                 .opacity(canSend ? 1 : 0.4)
                 .accessibilityLabel("Enviar")
             }
         }
-        .padding()
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+    }
+}
+
+// MARK: - Recursos y fechas
+
+/// La cara de Capri del bundle (la misma que Novedades).
+private enum ChatAssets {
+    static var capriFace: Image? {
+        guard let url = AssetStore.shared.url(for: "capri-face.png"),
+              let image = UIImage(contentsOfFile: url.path) else {
+            return nil
+        }
+        return Image(uiImage: image)
+    }
+}
+
+private enum ChatDate {
+    static let formatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "es_MX")
+        formatter.dateFormat = "d MMM yyyy"
+        return formatter
+    }()
+
+    /// «// 5 DIC 2026», como el separador de ChatTab.kt. Los mensajes no guardan fecha: se usa la de hoy.
+    static var todayLabel: String {
+        "// " + formatter.string(from: Date()).uppercased()
     }
 }
 
@@ -166,19 +322,76 @@ private struct MessageBubble: View {
     }
 
     var body: some View {
-        HStack {
-            if isUser { Spacer(minLength: 40) }
-            Text(shown)
-                .font(HudFont.body(16))
-                .foregroundStyle(Hud.paper)
-                .textSelection(.enabled)
-                .padding(12)
-                .hudPlate(
-                    frame: isUser ? Hud.yellow : Hud.cyan,
-                    fill: Hud.ink2,
-                    echo: isUser ? Hud.cyan : Hud.red)
-                .accessibilityLabel(isUser ? "Tú: \(shown)" : "Capri: \(shown)")
-            if !isUser { Spacer(minLength: 40) }
+        if isUser {
+            HStack(alignment: .top, spacing: 10) {
+                Spacer(minLength: 40)
+                bubble
+                UserAvatar()
+            }
+        } else {
+            HStack(alignment: .top, spacing: 10) {
+                CapriAvatar()
+                bubble
+                Spacer(minLength: 40)
+            }
         }
+    }
+
+    /// Capri: placa ink2 con marco rojo; el usuario: amarillo sólido, texto negro y esquina cortada arriba a la derecha.
+    private var bubble: some View {
+        Text(shown)
+            .font(HudFont.body(16))
+            .foregroundStyle(isUser ? Hud.ink : Hud.paper)
+            .textSelection(.enabled)
+            .padding(12)
+            .hudPlate(
+                frame: isUser ? Hud.yellow : Hud.red,
+                fill: isUser ? Hud.yellow : Hud.ink2,
+                echo: nil,
+                cut: 10,
+                stroke: isUser ? 0 : 1.5)
+            .accessibilityLabel(isUser ? "Tú: \(shown)" : "Capri: \(shown)")
+    }
+}
+
+private struct CapriAvatar: View {
+    var body: some View {
+        Group {
+            if let face = ChatAssets.capriFace {
+                face
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                Hud.ink2
+            }
+        }
+        .frame(width: 30, height: 30)
+        .clipped()
+        .accessibilityHidden(true)
+    }
+}
+
+/// Círculo naranja con aro amarillo y la inicial del nombre (no hay foto del usuario en iOS).
+private struct UserAvatar: View {
+    private var initial: String {
+        let name = AppConfig.shared.string("userName") ?? ""
+        guard let first = name.first else {
+            return "Tú"
+        }
+        return String(first).uppercased()
+    }
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(Color.orange)
+            Circle()
+                .stroke(Hud.yellow, lineWidth: 2)
+            Text(initial)
+                .font(HudFont.head(13))
+                .foregroundStyle(Hud.ink)
+        }
+        .frame(width: 30, height: 30)
+        .accessibilityHidden(true)
     }
 }

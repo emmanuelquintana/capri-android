@@ -185,7 +185,17 @@ struct VoiceSettingsView: View {
             HudLabel("Ajustes de voz")
             VoiceHow("Su voz: bajarla, sus motores para respuestas nuevas, sus frases, sus oídos y la voz del teléfono.")
 
+            // Igual que el botón «¿CÓMO LE PONGO SU VOZ?» de Android: lleva a la pantalla de bajar su voz.
+            Button {
+                page = .get
+            } label: {
+                Text("¿Cómo le pongo su voz?")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(HudButtonStyle(.line))
+
             VoiceCard {
+                HudLabel("Su voz")
                 VoiceTitle("Su voz")
                 VoiceHow("Apagada: te sigue escuchando y respondiendo, pero solo por escrito.")
                 VoiceChoice(options: VoiceOptions.onOff, selected: vm.bool("speak", true)) { value in

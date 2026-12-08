@@ -33,6 +33,15 @@ struct HerSettingsView: View {
                         .font(HudFont.body(13))
                         .foregroundStyle(Hud.paper2)
 
+                    // Primera tarjeta, como en Android: el modo Navidad (la misma clave capri.xmas que la pantalla principal).
+                    HudSettingsSection("MODO NAVIDAD", color: Hud.green, echo: Hud.mane) {
+                        Text("Copos de nieve cayendo, lucecitas y sus frases navideñas. Es opcional: apagado hasta que lo enciendas. Se queda quieto si apagaste sus animaciones o tienes el ahorro de batería.")
+                            .font(HudFont.body(13))
+                            .foregroundStyle(Hud.paper2)
+                            .fixedSize(horizontal: false, vertical: true)
+                        HudSettingsToggle("Activado", isOn: $xmas)
+                    }
+
                     HudSettingsSection("TAMAÑO Y MOVIMIENTO", color: Hud.yellow, echo: nil) {
                         HudSettingsHeading("Tamaño")
                         HudSettingsChoice(Self.sizes, selected: cfg.double("scale", 0.6)) { value in
@@ -73,13 +82,6 @@ struct HerSettingsView: View {
                         HudSettingsChoice(Self.musicBar, selected: musicBarValue) { value in
                             setMusicBar(value)
                         }
-                    }
-
-                    HudSettingsSection("MODO NAVIDAD", color: Hud.green) {
-                        HudSettingsHeading(
-                            "Modo Navidad",
-                            how: "Copos de nieve cayendo, lucecitas y sus frases navideñas. Es opcional: apagado hasta que lo enciendas. Se queda quieto si apagaste sus animaciones o tienes el ahorro de batería.")
-                        HudSettingsToggle("Activado", isOn: $xmas)
                     }
                 }
                 .padding(.horizontal)

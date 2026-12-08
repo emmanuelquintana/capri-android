@@ -148,9 +148,22 @@ struct HudLabel: View {
     }
 }
 
+private struct XmasPresentKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// Verdadero dentro de un HudScreen que ya dibuja la Navidad: los HudScreen anidados no la repiten.
+    var xmasPresent: Bool {
+        get { self[XmasPresentKey.self] }
+        set { self[XmasPresentKey.self] = newValue }
+    }
+}
+
 /// Fondo ink a pantalla completa, el contenido y, si está activada, la Navidad (`capri.xmas`, por defecto apagada).
 struct HudScreen<Content: View>: View {
     @AppStorage("capri.xmas") private var xmas = false
+    @Environment(\.xmasPresent) private var xmasPresent
     private let content: Content
 
     init(@ViewBuilder _ content: () -> Content) {
@@ -160,8 +173,8 @@ struct HudScreen<Content: View>: View {
     var body: some View {
         ZStack {
             Hud.ink.ignoresSafeArea()
-            content
-            if xmas {
+            content.environment(\.xmasPresent, xmasPresent || xmas)
+            if xmas && !xmasPresent {
                 XmasOverlay()
             }
         }

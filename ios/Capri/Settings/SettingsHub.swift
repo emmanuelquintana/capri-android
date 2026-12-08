@@ -1,15 +1,14 @@
 import SwiftUI
 
-// Ajustes (Android: settingsPage() y los grupos de MainActivity.kt). El menú sigue el mismo orden que Android: primero
-// «Ajustes personales» (la tarjeta de tu nombre), luego cada grupo como su propia pantalla. El idioma de la app, el
-// Modo Navidad y el diagnóstico se quedan en esta pantalla.
+// Ajustes (Android: settingsPage() de MainActivity.kt). El menú sigue el mismo orden que Android: primero la tarjeta de
+// tu nombre y luego cada grupo como su propia pantalla, en el orden de la app de Android. El idioma de la app y el Modo
+// Navidad viven ahora en «Idioma y su IA» y «Capri en tu pantalla». Aquí quedan «Comunidad» y el diagnóstico.
 //
 // Piezas compartidas de estilo HUD (las usan todas las pantallas de Ajustes): HudSettingsSection, HudSettingsHeading,
-// HudSettingsToggle, HudSettingsChoice, HudSettingsEntry, HudAppLanguagePicker y el modificador hudUnderline().
+// HudSettingsToggle (DESACTIVADO | ACTIVADO), HudSettingsChoice, HudSettingsEntry, HudAppLanguagePicker y el modificador hudUnderline().
 
 struct SettingsView: View {
     @ObservedObject private var cfg = AppConfig.shared
-    @AppStorage("capri.xmas") private var xmas = false
 
     var body: some View {
         HudScreen {
@@ -22,20 +21,16 @@ struct SettingsView: View {
                         .font(HudFont.body(13))
                         .foregroundStyle(Hud.paper2)
 
-                    HudSettingsSection("IDIOMA DE LA APP") {
-                        HudAppLanguagePicker()
-                    }
-
-                    HudSettingsSection("NAVIDAD", footer: "Guirnalda de bombillas y nieve sobre todas las pantallas.") {
-                        HudSettingsToggle("Modo Navidad", isOn: $xmas)
-                    }
-
                     profileCard
 
+                    // Mismo orden que el menú de Ajustes de Android.
                     VStack(spacing: 10) {
                         link("Ajustes de voz",
                              how: "Su voz: bajarla, sus motores para respuestas nuevas (cada uno se añade o se quita, más o menos fiel), sus frases, sus oídos y la voz del teléfono.",
                              icon: "mic.fill", color: Hud.mane, to: VoiceSettingsView())
+                        link("Reproductor",
+                             how: "Conecta Spotify y elige cómo suena la música.",
+                             icon: "music.note", color: Hud.cyan, to: PlayerSettingsView())
                         link("Permisos",
                              how: "Lo que puede hacer en tu teléfono, y qué hacer si una app de banco se queja.",
                              icon: "checkmark.shield.fill", color: Hud.green, to: PermissionsSettingsView())
@@ -62,21 +57,10 @@ struct SettingsView: View {
                              icon: "exclamationmark.triangle.fill", color: Hud.red, to: ReportSettingsView())
                     }
 
-                    // Pantallas que en Android son pestañas de la barra, no de Ajustes; se enlazan también desde aquí.
-                    VStack(spacing: 10) {
-                        link("Personalizar",
-                             how: nil,
-                             icon: "tshirt.fill", color: Hud.yellow, to: StyleSettingsView())
-                        link("Juegos",
-                             how: nil,
-                             icon: "gamecontroller", color: Hud.cyan, to: GamesSettingsView())
-                        link("Funciones",
-                             how: "Lo que hace por ti cada día: duerme contigo, te recuerda tus clases y te cuida.",
-                             icon: "moon.fill", color: Hud.mane, to: FunctionsSettingsView())
-                        link("Comunidad",
-                             how: "Novedades de Capri antes que nadie, ideas, bugs y gente que también la tiene en su teléfono. Ven al Discord y sígueme en TikTok.",
-                             icon: "person.3.fill", color: Hud.red, to: CommunitySettingsView())
-                    }
+                    // Extra de iOS: la comunidad sigue enlazada al final.
+                    link("Comunidad",
+                         how: "Novedades de Capri antes que nadie, ideas, bugs y gente que también la tiene en su teléfono. Ven al Discord y sígueme en TikTok.",
+                         icon: "person.3.fill", color: Hud.red, to: CommunitySettingsView())
 
                     DiagnosticsSection()
 
@@ -210,7 +194,8 @@ struct HudSettingsHeading: View {
     }
 }
 
-/// Interruptor en verde HUD.
+/// Interruptor como en Android: dos botones «DESACTIVADO | ACTIVADO», el activo en verde. Si el título es «Activado»
+/// (el que llevan las tarjetas que ya tienen su título encima), no se repite.
 struct HudSettingsToggle: View {
     let title: String
     let isOn: Binding<Bool>
@@ -221,12 +206,47 @@ struct HudSettingsToggle: View {
     }
 
     var body: some View {
-        Toggle(isOn: isOn) {
-            Text(title)
-                .font(HudFont.body(16))
-                .foregroundStyle(Hud.paper)
+        VStack(alignment: .leading, spacing: 10) {
+            if title != "Activado" {
+                Text(title)
+                    .font(HudFont.body(16))
+                    .foregroundStyle(Hud.paper)
+            }
+            HStack(spacing: 8) {
+                HudOnOffButton(label: "DESACTIVADO", selected: !isOn.wrappedValue) {
+                    isOn.wrappedValue = false
+                }
+                HudOnOffButton(label: "ACTIVADO", selected: isOn.wrappedValue) {
+                    isOn.wrappedValue = true
+                }
+            }
         }
-        .tint(Hud.green)
+    }
+}
+
+/// Una mitad del par DESACTIVADO | ACTIVADO: placa con esquina cortada, verde cuando está elegida.
+private struct HudOnOffButton: View {
+    let label: String
+    let selected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(label)
+                .font(HudFont.mono(13))
+                .tracking(1.0)
+                .foregroundStyle(selected ? Hud.ink : Hud.paper2)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .hudPlate(
+                    frame: selected ? Hud.green : Hud.lineStrong,
+                    fill: selected ? Hud.green : Hud.ink,
+                    cut: 8,
+                    stroke: 1
+                )
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
     }
 }
 

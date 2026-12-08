@@ -40,6 +40,8 @@ targets:
         excludes:
           - Info.plist
           - PrivacyInfo.xcprivacy
+      - path: ../CHANGELOG.md
+        buildPhase: resources
       - path: Capri/PrivacyInfo.xcprivacy
         buildPhase: resources
       # Todo app/src/main/assets como carpeta «assets» del bundle (Capri.app/assets/…).

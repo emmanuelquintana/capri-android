@@ -149,6 +149,64 @@ jobs:
             --out distribution/ios/source.json
           gh release upload "$TAG" distribution/ios/source.json
 
+      # catálogo de actualizaciones para SideStore/AltStore (la app lo lee desde la rama ios-source).
+      # El historial sale del catálogo ya publicado; si no existe (primera vez), se empieza de cero.
+      - name: Generar ios-source.json (catálogo de actualizaciones)
+        env:
+          FULL: ${{ steps.ver.outputs.full }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+          RAW_SOURCE="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/ios-source/ios-source.json"
+          IPA_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Capri-iOS-Sideload.ipa"
+          PREV="$RUNNER_TEMP/ios-source-prev.json"
+          # si no hay catálogo previo, curl falla y se borra el archivo: make_source.py lo trata como vacío
+          curl -fsSL --retry 2 "$RAW_SOURCE" -o "$PREV" || rm -f "$PREV"
+          python3 scripts/ios/make_source.py \
+            --ipa build/ios/Capri-iOS-Sideload.ipa \
+            --url "$IPA_URL" \
+            --version "$FULL" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --existing "$PREV" \
+            --source-url "$RAW_SOURCE" \
+            --icon-url "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/app/src/main/assets/capri/assets/icons/capri.png" \
+            --website "https://github.com/$GITHUB_REPOSITORY" \
+            --out build/ios/ios-source.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-source-${{ steps.ver.outputs.full }}
+          path: build/ios/ios-source.json
+          if-no-files-found: error
+          retention-days: 30
+
+      # DESACTIVADO: publicar ios-source.json en la rama ios-source.
+      # Activar solo cuando Emma publique la release (no antes): el catálogo enlaza al IPA de esa release,
+      # y hasta publicarla esos enlaces no descargan nada. Para activarlo, quitar el «# » de estas líneas.
+      # Requiere git 2.42 o superior (worktree --orphan).
+      # - name: Publicar ios-source.json en la rama ios-source
+      #   env:
+      #     FULL: ${{ steps.ver.outputs.full }}
+      #   run: |
+      #     set -euo pipefail
+      #     git config user.name "github-actions[bot]"
+      #     git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      #     WT="$RUNNER_TEMP/ios-source"
+      #     git fetch origin +refs/heads/ios-source:refs/remotes/origin/ios-source || true
+      #     if git show-ref --verify --quiet refs/remotes/origin/ios-source; then
+      #       git worktree add -B ios-source "$WT" origin/ios-source
+      #     else
+      #       git worktree add --orphan -b ios-source "$WT"
+      #     fi
+      #     cp build/ios/ios-source.json "$WT/ios-source.json"
+      #     git -C "$WT" add ios-source.json
+      #     if git -C "$WT" diff --cached --quiet; then
+      #       echo "ios-source sin cambios"
+      #     else
+      #       git -C "$WT" commit -m "ios-source: Capri $FULL"
+      #       git -C "$WT" push origin HEAD:ios-source
+      #     fi
+
       - name: Resumen
         env:
           TAG: ${{ steps.ver.outputs.tag }}
