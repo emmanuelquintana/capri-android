@@ -7,11 +7,10 @@ import UIKit
 /// Lo que comparten las pantallas de Ajustes de iOS (portadas de MainActivity.kt): abrir pantallas de la capa web,
 /// enlaces, bindings numéricos sobre AppConfig y las piezas visuales (cabecera, placas, elección en píldoras, notas).
 enum SettingsKit {
-    /// Pide a la capa web que abra una pantalla (lo que en Android eran los Intent). Canal "ui:open".
+    /// Pide a la app que abra una pantalla (lo que en Android eran los Intent): AppNavigator cambia de pestaña o
+    /// presenta la hoja (ver Navigation.swift).
     static func open(_ screen: String, _ extra: [String: String] = [:]) {
-        var payload = extra
-        payload["screen"] = screen
-        CapriBridge.shared.emit("ui:open", payload)
+        AppNavigator.shared.open(screen, extra: extra)
     }
 
     static func openLink(_ text: String) {

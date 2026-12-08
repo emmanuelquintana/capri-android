@@ -13,6 +13,8 @@ final class PageSession: ObservableObject {
     let bridge = CapriBridge()
     /// Lo que hace `done()` de la página: cerrar la pantalla, si la hay.
     var onClose: (() -> Void)?
+    /// Objetos que viven mientras dura la sesión (p. ej. el oyente de voz de la cara de Cast).
+    var lifetime: [AnyObject] = []
 
     /// Valores de retorno de texto, tal cual los lee la página (JSON o texto plano).
     private var texts: [String: String] = [:]
@@ -118,10 +120,12 @@ final class PageSession: ObservableObject {
         switch page {
         case .renderer:
             break
+        case .cast:
+            CastPage.setUp(session)
         case .closet:
             ClosetPage.setUp(session)
-        case .games:
-            GamesPage.setUp(session)
+        case .games(let game):
+            GamesPage.setUp(session, game: game)
         case .chatlog:
             ChatlogPage.setUp(session)
         case .neuro:

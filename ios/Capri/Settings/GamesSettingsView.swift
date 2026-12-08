@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Ajustes › Juegos (gamesPage de MainActivity.kt): la sala de juegos, cada juego a un toque y si Capri flotante se
-/// aparta mientras juegas (clave hideCapri). Los juegos se abren en la capa web con «ui:open».
+/// aparta mientras juegas (clave hideCapri). Los juegos se abren en su hoja (AppNavigator, Navigation.swift).
 struct GamesSettingsView: View {
     /// Cada juego: id (el de games.html), icono y si es nuevo (1.13.0).
     private static let games: [(id: String, icon: String, fresh: Bool)] = [

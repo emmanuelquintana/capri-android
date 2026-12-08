@@ -46,7 +46,7 @@ final class LibOpusPacketDecoder: OpusPacketDecoding {
                     decoder,
                     input.baseAddress,
                     Int32(input.count),
-                    out.baseAddress,
+                    out.baseAddress!,
                     Int32(Self.maxFrameSize),
                     0
                 )

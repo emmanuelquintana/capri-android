@@ -6,19 +6,22 @@ enum WebPage: Equatable {
     case renderer
     /// Vestuario (closet.html) y su tienda comunitaria (?store=1). Objeto: window.CapriCloset.
     case closet(store: Bool)
-    /// Juegos (games.html). Objeto: window.CapriPage.
-    case games
+    /// Juegos (games.html). Objeto: window.CapriPage. `game` es el juego que se abre directo (vacío: la sala).
+    case games(game: String)
     /// Chat registrado (chatlog.html). Objeto: window.CapriPage.
     case chatlog
     /// Neurodanzas (neuro.html). Objeto: window.CapriPage.
     case neuro
     /// Música (music.html?embed=1, la pestaña). Objeto: window.CapriPage (music, done, haptic, info).
     case music
+    /// Su cara en otra pantalla (cast.html, CastActivity/CastScreen de Android). Sin objeto: la app le pasa la voz
+    /// con window.capriCast.voice(estado, texto).
+    case cast
 
-    /// Nombre del objeto puente que la página espera en window; nil si no tiene (el personaje).
+    /// Nombre del objeto puente que la página espera en window; nil si no tiene (el personaje y la cara de Cast).
     var bridgeGlobal: String? {
         switch self {
-        case .renderer:
+        case .renderer, .cast:
             return nil
         case .closet:
             return "CapriCloset"
@@ -42,6 +45,8 @@ enum WebPage: Equatable {
             path = "android/neuro.html"
         case .music:
             path = "android/music.html?embed=1"
+        case .cast:
+            path = "android/cast.html"
         }
         return URL(string: "\(AssetSchemeHandler.scheme)://assets/\(path)")!
     }

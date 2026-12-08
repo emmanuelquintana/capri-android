@@ -5,9 +5,10 @@ struct PageScreen: View {
     let page: WebPage
     @StateObject private var session: PageSession
 
-    init(page: WebPage) {
+    /// `onClose` es lo que hace `done()` de la página (cerrar la hoja, si la pantalla es una).
+    init(page: WebPage, onClose: (() -> Void)? = nil) {
         self.page = page
-        _session = StateObject(wrappedValue: PageSession.make(page))
+        _session = StateObject(wrappedValue: PageSession.make(page, onClose: onClose))
     }
 
     var body: some View {

@@ -12,6 +12,11 @@ struct NewsView: View {
 
     private let storeURL = URL(string: "https://capri-web-sdkn.vercel.app/")!
     private let donateURL = URL(string: "https://paypal.me/Joseemmanuelq")!
+    // Los mismos enlaces que la pestaña de novedades de Android (MainActivity.kt: DISCORD, TIKTOK, X).
+    private let discordURL = URL(string: "https://discord.gg/hmh783tfn")!
+    private let tiktokURL = URL(string: "https://www.tiktok.com/@emma180516_")!
+    private let xURL = URL(string: "https://x.com/kiritor23")!
+    private let releasesURL = URL(string: "https://github.com/emmanuelquintana/capri-android/releases")!
 
     init(go: @escaping (Int) -> Void) {
         self.go = go
@@ -30,9 +35,12 @@ struct NewsView: View {
                     .buttonStyle(HudButtonStyle(.main))
                     .frame(maxWidth: .infinity)
 
+                    communityCard
                     commandsCard
+                    memoriesCard
                     storeCard
                     #if !STORE
+                    versionCard
                     donateCard
                     #endif
                 }
@@ -181,6 +189,78 @@ struct NewsView: View {
                 showCommands = true
             }
             .buttonStyle(HudButtonStyle(.green))
+            .frame(maxWidth: .infinity)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .hudPlate()
+    }
+
+    /// Discord, TikTok y X (los textos de Android en español: community_discord, community_tiktok, community_x).
+    private var communityCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HudLabel("COMUNIDAD")
+            Button("Entrar al Discord ↗") {
+                UIApplication.shared.open(discordURL)
+            }
+            .buttonStyle(HudButtonStyle(.line))
+            .frame(maxWidth: .infinity)
+            Button("Seguir en TikTok ↗") {
+                UIApplication.shared.open(tiktokURL)
+            }
+            .buttonStyle(HudButtonStyle(.line))
+            .frame(maxWidth: .infinity)
+            Button("Seguir en X (Twitter) ↗") {
+                UIApplication.shared.open(xURL)
+            }
+            .buttonStyle(HudButtonStyle(.line))
+            .frame(maxWidth: .infinity)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .hudPlate()
+    }
+
+    /// Su historial de chat y sus neurodanzas (textos de values-es: p_chatlog_how, p_neuro_how).
+    private var memoriesCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HudLabel("HISTORIAL Y NEURODANZAS")
+            Text("Todas tus pláticas con ella.")
+                .font(HudFont.body(15))
+                .foregroundStyle(Hud.paper2)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("HISTORIAL ›") {
+                AppNavigator.shared.open("chatlog", extra: [:])
+            }
+            .buttonStyle(HudButtonStyle(.line))
+            .frame(maxWidth: .infinity)
+            Text("Las neurodanzas que graba para ti.")
+                .font(HudFont.body(15))
+                .foregroundStyle(Hud.paper2)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("NEURODANZAS ›") {
+                AppNavigator.shared.open("neuro", extra: [:])
+            }
+            .buttonStyle(HudButtonStyle(.green))
+            .frame(maxWidth: .infinity)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .hudPlate()
+    }
+
+    /// Versión y búsqueda de actualización. Solo fuera de la versión de la App Store: ahí la actualiza la tienda.
+    private var versionCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HudLabel("ACTUALIZACIONES")
+            Text("Versión \(appVersion). Las versiones nuevas están en las releases del proyecto.")
+                .font(HudFont.body(15))
+                .foregroundStyle(Hud.paper2)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("BUSCAR ACTUALIZACIÓN ›") {
+                UIApplication.shared.open(releasesURL)
+            }
+            .buttonStyle(HudButtonStyle(.line))
             .frame(maxWidth: .infinity)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

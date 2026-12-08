@@ -52,6 +52,8 @@ enum AppTab: Int, CaseIterable {
 
 struct RootView: View {
     @State private var selection: AppTab = .news
+    /// Pestañas y hojas pedidas desde los ajustes o Novedades (Navigation.swift).
+    @ObservedObject private var navigator = AppNavigator.shared
     /// Vestuario nativo (la pantalla de antes). Por defecto, la página de Vestuario de Android (closet.html).
     @AppStorage("capri.nativeCloset") private var nativeCloset = false
 
@@ -70,6 +72,30 @@ struct RootView: View {
         ZStack(alignment: .bottom) {
             currentTab
             PillTabBar(tabs: tabs, selection: selectionIndex)
+        }
+        .onChange(of: navigator.requestedTab) { _, tab in
+            guard let tab else { return }
+            selection = tab
+            navigator.requestedTab = nil
+        }
+        .sheet(item: $navigator.sheet) { sheet in
+            sheetContent(sheet)
+        }
+    }
+
+    /// La hoja pedida: una página de la capa web (Historial, Neurodanzas, Cast, la tienda o un juego) o Ajustes › Voz.
+    @ViewBuilder
+    private func sheetContent(_ sheet: AppSheet) -> some View {
+        switch sheet {
+        case .page(let page):
+            HudScreen {
+                PageScreen(page: page, onClose: { AppNavigator.shared.sheet = nil })
+            }
+        case .voice:
+            NavigationStack {
+                VoiceSettingsView()
+            }
+            .hudNavigationChrome()
         }
     }
 
@@ -97,7 +123,7 @@ struct RootView: View {
             }
         case .games:
             HudScreen {
-                PageScreen(page: .games)
+                PageScreen(page: .games(game: ""))
                     .padding(.bottom, 90)
             }
         case .sleep:

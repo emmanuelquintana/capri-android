@@ -209,6 +209,8 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         payload["id"] = id
         payload["state"] = state
         bridge?.emit("voice:event", payload)
+        // La cara de Cast (CastPage) también sigue la voz, como CastScreen.voice en Android.
+        NotificationCenter.default.post(name: CastPage.voiceEvent, object: nil, userInfo: ["state": state])
     }
 
     private func begin(_ id: String, source: String, kind: String, info: [String: Any]) {
