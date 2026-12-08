@@ -68,36 +68,37 @@ final class CapriBridge: NSObject, WKScriptMessageHandler {
         let id = body["id"] as? String ?? ""
         let method = body["method"] as? String ?? ""
         let rawArgs = body["args"]
+        let origin = message.webView
         Task { @MainActor in
-            await self.dispatch(id: id, method: method, rawArgs: rawArgs)
+            await self.dispatch(id: id, method: method, rawArgs: rawArgs, origin: origin)
         }
     }
 
     @MainActor
-    private func dispatch(id: String, method: String, rawArgs: Any?) async {
+    private func dispatch(id: String, method: String, rawArgs: Any?, origin: WKWebView?) async {
         guard let handler = handlers[method] else {
             log.notice("método sin soporte: \(method, privacy: .public)")
-            respond(id: id, ok: false, json: Self.errorJSON("unsupported", code: "unsupported"))
+            respond(id: id, ok: false, json: Self.errorJSON("unsupported", code: "unsupported"), to: origin)
             return
         }
         do {
             let args = try Self.decodeArgs(rawArgs)
             let value = try await handler(args)
-            respond(id: id, ok: true, json: try Self.jsonText(value))
+            respond(id: id, ok: true, json: try Self.jsonText(value), to: origin)
         } catch let error as CapriBridgeError {
             log.error("\(method, privacy: .public) falló: \(error.message, privacy: .public)")
-            respond(id: id, ok: false, json: Self.errorJSON(error.message, code: error.code))
+            respond(id: id, ok: false, json: Self.errorJSON(error.message, code: error.code), to: origin)
         } catch {
             log.error("\(method, privacy: .public) falló: \(error.localizedDescription, privacy: .public)")
-            respond(id: id, ok: false, json: Self.errorJSON(error.localizedDescription, code: "error"))
+            respond(id: id, ok: false, json: Self.errorJSON(error.localizedDescription, code: "error"), to: origin)
         }
     }
 
     @MainActor
-    private func respond(id: String, ok: Bool, json: String) {
+    private func respond(id: String, ok: Bool, json: String, to origin: WKWebView?) {
         guard !id.isEmpty else { return }
         let js = "window.__capri&&window.__capri.reply(\(Self.jsString(id)),\(ok),\(Self.jsString(json)))"
-        webView?.evaluateJavaScript(js, completionHandler: nil)
+        (origin ?? webView)?.evaluateJavaScript(js, completionHandler: nil)
     }
 
     // MARK: - Serialización

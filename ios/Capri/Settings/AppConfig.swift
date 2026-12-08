@@ -39,9 +39,10 @@ final class AppConfig: ObservableObject {
 
     /// Cambia una clave (nil la quita), guarda config.json de forma atómica, avisa a SwiftUI y a la página.
     func set(_ key: String, _ value: Any?) {
-        guard let config = update(key, value) else { return }
+        guard update(key, value) != nil else { return }
         notifyObservers()
-        CapriBridge.shared.emit("settings:apply", config)
+        // solo el cambio (como CapriSettings.kt): la página no recibe ni reaplica todo config.json
+        CapriBridge.shared.emit("settings:apply", [key: value ?? NSNull()])
     }
 
     /// Lo que la página necesita: texto sellado (BridgeStorage.seal/open, como las claves de API). nil si no hay o no se puede abrir.
