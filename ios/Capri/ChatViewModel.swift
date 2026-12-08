@@ -1,6 +1,7 @@
 import CapriCore
 import Foundation
 import PhotosUI
+import SwiftUI
 import UIKit
 
 /// Estado del chat de la pestaña Chat. Como AppChat.kt de Android, la respuesta la da el cerebro web (la página
