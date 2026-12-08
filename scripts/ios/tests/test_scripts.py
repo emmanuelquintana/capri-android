@@ -26,7 +26,7 @@ URL = "https://github.com/example/capri/releases/download/ios-v1.0.0-alpha.1/Cap
 
 
 def make_ipa(path, exe_bytes=ARM64_HEADER, entries=None, extra=None, plist_overrides=None):
-    """Crea un IPA mínimo: Payload/Capri.app con Info.plist, ejecutable y capri/anims/anims.json."""
+    """Crea un IPA mínimo: Payload/Capri.app con Info.plist, ejecutable y los recursos requeridos."""
     info = {
         "CFBundleIdentifier": "io.github.emmanuelquintana.capri",
         "CFBundleShortVersionString": "1.0.0",
@@ -38,7 +38,9 @@ def make_ipa(path, exe_bytes=ARM64_HEADER, entries=None, extra=None, plist_overr
     files = {
         "Payload/Capri.app/Info.plist": plistlib.dumps(info),
         "Payload/Capri.app/Capri": exe_bytes,
-        "Payload/Capri.app/capri/anims/anims.json": b'{"idle": {"n": 4, "w": 64, "h": 64}}',
+        "Payload/Capri.app/assets/capri/assets/capri/anims/anims.json": b'{"idle": {"n": 4, "w": 64, "h": 64}}',
+        "Payload/Capri.app/assets/capri/src/renderer/index.html": b"<!DOCTYPE html>",
+        "Payload/Capri.app/assets/android/host.js": b"// host",
     }
     if entries is not None:
         files.update(entries)
@@ -91,7 +93,18 @@ class ValidateIpaTests(unittest.TestCase):
             zf.writestr("Payload/Capri.app/Capri", ARM64_HEADER)
         proc = run([VALIDATE, ipa])
         self.assertNotEqual(proc.returncode, 0)
-        self.assertIn("capri/anims/anims.json", proc.stdout)
+        self.assertIn("assets/capri/assets/capri/anims/anims.json", proc.stdout)
+
+    def test_falla_sin_pagina_del_renderer(self):
+        ipa = make_ipa(os.path.join(self.tmp, "sin_renderer.ipa"))
+        with zipfile.ZipFile(ipa) as src:
+            kept = {n: src.read(n) for n in src.namelist() if not n.endswith("renderer/index.html")}
+        with zipfile.ZipFile(ipa, "w", zipfile.ZIP_DEFLATED) as zf:
+            for name, data in kept.items():
+                zf.writestr(name, data)
+        proc = run([VALIDATE, ipa])
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("assets/capri/src/renderer/index.html", proc.stdout)
 
     def test_falla_con_ruta_con_punto_punto(self):
         ipa = make_ipa(os.path.join(self.tmp, "trav.ipa"),
@@ -208,14 +221,20 @@ class BuildIpaTests(unittest.TestCase):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp, True)
         app = os.path.join(tmp, "Capri.xcarchive", "Products", "Applications", "Capri.app")
-        os.makedirs(os.path.join(app, "capri", "anims"))
+        for sub in (("assets", "capri", "assets", "capri", "anims"),
+                    ("assets", "capri", "src", "renderer"), ("assets", "android")):
+            os.makedirs(os.path.join(app, *sub))
+        with open(os.path.join(app, "assets", "capri", "src", "renderer", "index.html"), "w") as fh:
+            fh.write("<!DOCTYPE html>")
+        with open(os.path.join(app, "assets", "android", "host.js"), "w") as fh:
+            fh.write("// host")
         with open(os.path.join(app, "Capri"), "wb") as fh:
             fh.write(ARM64_HEADER)
         with open(os.path.join(app, "Info.plist"), "wb") as fh:
             fh.write(plistlib.dumps({"CFBundleIdentifier": "x.y", "CFBundleShortVersionString": "1.0.0",
                                      "CFBundleVersion": "1", "MinimumOSVersion": "17.0",
                                      "CFBundleExecutable": "Capri"}))
-        with open(os.path.join(app, "capri", "anims", "anims.json"), "w") as fh:
+        with open(os.path.join(app, "assets", "capri", "assets", "capri", "anims", "anims.json"), "w") as fh:
             fh.write("{}")
         out = os.path.join(tmp, "out")
         proc = subprocess.run(["bash", BUILD_IPA, os.path.join(tmp, "Capri.xcarchive"), out],

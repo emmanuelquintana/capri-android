@@ -4,13 +4,29 @@ import XCTest
 @testable import Capri
 
 final class AssetStoreTests: XCTestCase {
+    /// El bundle trae todo app/src/main/assets como «assets»; la raíz del personaje está dentro.
+    func testBundleAssetsRootContainsCharacterRoot() {
+        let root = AssetStore.bundleAssetsRoot()
+        XCTAssertEqual(root.lastPathComponent, "assets")
+        let anims = root.appendingPathComponent("capri/assets/capri/anims/anims.json").path
+        XCTAssertTrue(FileManager.default.fileExists(atPath: anims), "Falta \(anims) en el bundle")
+    }
+
+    /// Las rutas del personaje (url(for:)) resuelven dentro de assets/capri/assets/capri.
+    func testUrlForResolvesUnderCharacterRoot() throws {
+        let store = AssetStore(bundle: .main)
+        let url = try XCTUnwrap(store.url(for: "anims/anims.json"))
+        XCTAssertTrue(url.path.hasSuffix("/assets/capri/assets/capri/anims/anims.json"), url.path)
+        XCTAssertTrue(url.path.hasPrefix(AssetStore.bundleAssetsRoot().path), url.path)
+    }
+
     func testAnimCatalogIsReadableFromBundle() throws {
         let store = AssetStore(bundle: .main)
         let specs = try store.animSpecs()
         XCTAssertFalse(specs.isEmpty)
     }
 
-    /// Cada animación tiene su hoja en capri/anims y su ancho es n * w.
+    /// Cada animación tiene su hoja en assets/capri/assets/capri/anims y su ancho es n * w.
     func testEveryAnimationHasSheetWithExpectedWidth() throws {
         let store = AssetStore(bundle: .main)
         let specs = try store.animSpecs()

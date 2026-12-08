@@ -37,9 +37,14 @@ targets:
           - PrivacyInfo.xcprivacy
       - path: Capri/PrivacyInfo.xcprivacy
         buildPhase: resources
-      - path: ../app/src/main/assets/capri/assets/capri
+      # Todo app/src/main/assets como carpeta «assets» del bundle (Capri.app/assets/…).
+      # adi-registration.properties no es del bundle iOS. node_modules se queda entero: solo
+      # contiene @fontsource (6 woff2 que usa capri.css, más LICENSE) y no se puede excluir «salvo @fontsource».
+      - path: ../app/src/main/assets
         type: folder
         buildPhase: resources
+        excludes:
+          - adi-registration.properties
     dependencies:
       - package: CapriCore
         product: CapriCore
@@ -71,6 +76,10 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: CapriTests
+        excludes:
+          - bridge-methods.txt
+      - path: CapriTests/bridge-methods.txt
+        buildPhase: resources
     dependencies:
       - target: Capri
       - package: CapriCore

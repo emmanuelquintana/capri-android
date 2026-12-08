@@ -45,9 +45,12 @@ enum CapriLines {
     ]
 }
 
+/// Pestaña «Capri»: la capa web de Android (el personaje y sus páginas) sobre el mismo fondo.
+/// El escenario SpriteKit y su placa-burbuja se conservan detrás de `capri.nativeStage` (por defecto, apagado).
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("capri.nativeStage") private var nativeStage = false
     @StateObject private var holder = SceneHolder()
     @State private var greeted = false
     /// Frase completa de la burbuja y lo ya escrito (escribe letra a letra).
@@ -59,6 +62,31 @@ struct HomeView: View {
     var body: some View {
         ZStack(alignment: .top) {
             Hud.ink.ignoresSafeArea()
+            if nativeStage {
+                nativeScene
+            } else {
+                CapriWebView(page: .renderer, bridge: CapriBridge.shared)
+                    .ignoresSafeArea(edges: .top)
+            }
+        }
+        .onAppear { if nativeStage { setup() } }
+        .onChange(of: nativeStage) { _, on in
+            if on { setup() }
+        }
+        .onChange(of: model.settings.outfit) { _, newValue in
+            holder.scene.outfitID = newValue
+        }
+        .onChange(of: model.settings.lowPower) { _, _ in
+            applySceneSettings()
+        }
+        .onChange(of: reduceMotion) { _, _ in
+            applySceneSettings()
+        }
+    }
+
+    /// El escenario SpriteKit con su placa-burbuja (modo anterior, sin la capa web).
+    private var nativeScene: some View {
+        ZStack(alignment: .top) {
             SpriteView(
                 scene: holder.scene,
                 preferredFramesPerSecond: frameRate,
@@ -68,16 +96,6 @@ struct HomeView: View {
             bubble
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
-        }
-        .onAppear { setup() }
-        .onChange(of: model.settings.outfit) { _, newValue in
-            holder.scene.outfitID = newValue
-        }
-        .onChange(of: model.settings.lowPower) { _, _ in
-            applySceneSettings()
-        }
-        .onChange(of: reduceMotion) { _, _ in
-            applySceneSettings()
         }
     }
 

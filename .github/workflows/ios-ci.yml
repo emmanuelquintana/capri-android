@@ -6,6 +6,8 @@ on:
       - 'ios/**'
       - 'scripts/ios/**'
       - 'app/src/main/assets/capri/assets/**'
+      - 'app/src/main/assets/**'
+      - 'docs/ios/**'
       - '.github/workflows/ios-ci.yml'
   push:
     branches: [main, next]
@@ -13,6 +15,8 @@ on:
       - 'ios/**'
       - 'scripts/ios/**'
       - 'app/src/main/assets/capri/assets/**'
+      - 'app/src/main/assets/**'
+      - 'docs/ios/**'
       - '.github/workflows/ios-ci.yml'
   workflow_dispatch:
 

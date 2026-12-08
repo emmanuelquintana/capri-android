@@ -137,7 +137,7 @@ struct NewsView: View {
         .accessibilityHidden(true)
     }
 
-    /// La cara viene del bundle (carpeta capri/ del proyecto compartido con Android).
+    /// La cara viene del bundle (assets/capri/assets/capri, del proyecto compartido con Android).
     private var faceImage: Image? {
         guard let url = AssetStore.shared.url(for: "capri-face.png"),
               let image = UIImage(contentsOfFile: url.path) else {

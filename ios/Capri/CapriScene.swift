@@ -3,7 +3,7 @@ import SpriteKit
 import UIKit
 
 /// Escena del personaje. Toque = evento pet, arrastre = evento drag (con háptica).
-/// Las hojas de animación se leen del bundle (carpeta capri/anims) y se recortan
+/// Las hojas de animación se leen del bundle (assets/capri/assets/capri/anims) y se recortan
 /// con SKTexture(rect:in:); el origen de SpriteKit es abajo-izquierda.
 @MainActor
 final class CapriScene: SKScene {

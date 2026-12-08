@@ -33,11 +33,18 @@ enum AssetError: LocalizedError {
     }
 }
 
-/// Acceso a los recursos compartidos (carpeta capri/ del bundle, folder reference).
+/// Acceso a los recursos compartidos. El bundle incluye todo app/src/main/assets como carpeta «assets»
+/// (folder reference); la parte de personaje vive en assets/capri/assets/capri.
 /// Nunca copia PNG: lee del bundle y cachea texturas de SpriteKit.
 /// No es de MainActor para poder usarse desde pruebas; la app lo usa desde el hilo principal.
 final class AssetStore {
     static let shared = AssetStore()
+
+    /// Raíz de todo app/src/main/assets dentro del bundle principal: Bundle.resourceURL/assets.
+    static func bundleAssetsRoot() -> URL {
+        (Bundle.main.resourceURL ?? Bundle.main.bundleURL)
+            .appendingPathComponent("assets", isDirectory: true)
+    }
 
     private let bundle: Bundle
     private var imageCache: [String: SKTexture] = [:]
@@ -48,10 +55,14 @@ final class AssetStore {
         self.bundle = bundle
     }
 
-    /// URL de un recurso relativo a capri/, por ejemplo "anims/love.png". Nil si no existe.
+    /// URL de un recurso relativo a la raíz del personaje (assets/capri/assets/capri),
+    /// por ejemplo "anims/love.png". Nil si no existe.
     func url(for relativePath: String) -> URL? {
-        guard let root = bundle.resourceURL else { return nil }
-        let url = root
+        guard let resources = bundle.resourceURL else { return nil }
+        let url = resources
+            .appendingPathComponent("assets", isDirectory: true)
+            .appendingPathComponent("capri", isDirectory: true)
+            .appendingPathComponent("assets", isDirectory: true)
             .appendingPathComponent("capri", isDirectory: true)
             .appendingPathComponent(relativePath)
         return FileManager.default.fileExists(atPath: url.path) ? url : nil

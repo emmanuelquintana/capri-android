@@ -21,8 +21,12 @@ import zipfile
 PAYLOAD = "Payload/"
 APP_DIR = "Payload/Capri.app/"
 INFO_PLIST = APP_DIR + "Info.plist"
-# Recursos compartidos (folder reference app/src/main/assets/capri/assets/capri/**): en el bundle quedan en capri/
-REQUIRED_RESOURCES = ["capri/anims/anims.json"]
+# Recursos compartidos: el bundle incluye todo app/src/main/assets como carpeta «assets» (folder reference)
+REQUIRED_RESOURCES = [
+    "assets/capri/assets/capri/anims/anims.json",
+    "assets/capri/src/renderer/index.html",
+    "assets/android/host.js",
+]
 REQUIRED_KEYS = [
     "CFBundleIdentifier",
     "CFBundleShortVersionString",
@@ -146,6 +150,8 @@ def inspect(path: str) -> dict:
             checks[key] = full in names
             if not checks[key]:
                 problems.append("falta el recurso %s" % full)
+                continue
+            if not res.endswith(".json"):
                 continue
             try:
                 parsed = json.loads(zf.read(full).decode("utf-8"))
