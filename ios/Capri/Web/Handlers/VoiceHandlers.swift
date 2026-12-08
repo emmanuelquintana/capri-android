@@ -65,6 +65,10 @@ func registerVoiceHandlers(_ bridge: CapriBridge) {
     // Sin el oído nativo, no hay micro que soltar.
     bridge.register("voice:off") { _ in NSNull() }
 
+    // Consultas de la página sin equivalente en iOS: respuesta vacía en vez de un aviso «unsupported» en el log.
+    bridge.register("sounds:list") { _ in [Any]() }
+    bridge.register("pc:cpu") { _ in NSNull() }
+
     bridge.register("voice:torch") { args in
         let on = BridgeArgs.object(args)["on"] as? Bool
         let state: Bool? = await MainActor.run { VoiceHandlers.speaker.torch(on) }
@@ -208,6 +212,8 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         var payload = extra
         payload["id"] = id
         payload["state"] = state
+        let detail = (extra["why"] ?? extra["error"]).map { " \($0)" } ?? ""
+        DiagLog.append(level: state.contains("ERROR") || state.contains("UNAVAILABLE") ? "W" : "I", text: "voz \(state) \(id)\(detail)")
         bridge?.emit("voice:event", payload)
         // La cara de Cast (CastPage) también sigue la voz, como CastScreen.voice en Android.
         NotificationCenter.default.post(name: CastPage.voiceEvent, object: nil, userInfo: ["state": state])
@@ -290,6 +296,8 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
     /// Por qué no se dice ahora (vacío, silencio, apagada, o una respuesta ocupando la voz).
     private func refusal(for text: String, kind: String) -> String? {
         if text.isEmpty { return "empty" }
+        // outputVolume vale 0 hasta que la sesión de audio está activa: se activa antes de mirar.
+        try? session.begin()
         if AVAudioSession.sharedInstance().outputVolume == 0 { return "muted" }
         if !cfgFlag("speak", true) { return "off" }
         if kind == "event", !currentId.isEmpty, currentKind != "event" { return "busy" }
