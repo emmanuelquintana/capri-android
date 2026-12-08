@@ -30,7 +30,16 @@ struct NewsView: View {
         HudScreen {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    searchField
+                    header
+                    commandsCard
+                    storeCard
+                    communityCard
+                    #if !STORE
+                    donateCard
+                    versionCard
+                    #endif
+                    memoriesCard
+
                     Button("VER LO NUEVO (RECORRIDO)") {
                         showNewest()
                     }
@@ -45,14 +54,6 @@ struct NewsView: View {
 
                     releasesSection
 
-                    communityCard
-                    commandsCard
-                    memoriesCard
-                    storeCard
-                    #if !STORE
-                    versionCard
-                    donateCard
-                    #endif
                     licenseLink
                 }
                 .padding(.horizontal, 20)
@@ -76,31 +77,30 @@ struct NewsView: View {
         }
     }
 
-    // MARK: - Búsqueda
+    // MARK: - Cabecera
 
-    private var searchField: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass")
-                .foregroundStyle(Hud.yellow)
-                .accessibilityHidden(true)
-            TextField("", text: $query, prompt: Text("Busca cualquier cosa en Capri").foregroundColor(Hud.paper3))
-                .font(HudFont.body(16))
-                .foregroundStyle(Hud.paper)
-                .tint(Hud.yellow)
-                .focused($searchFocused)
-                .submitLabel(.search)
-                .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
-                .accessibilityLabel("Buscar en Capri")
-                .onChange(of: query) { _, text in
-                    route(text)
+    private var header: some View {
+        HStack(spacing: 14) {
+            Group {
+                if let url = AssetStore.shared.url(for: "capri-face.png"),
+                   let image = UIImage(contentsOfFile: url.path) {
+                    Image(uiImage: image).resizable().scaledToFill()
+                } else {
+                    Hud.ink2
                 }
-        }
-        .padding(.vertical, 8)
-        .overlay(alignment: .bottom) {
-            Rectangle()
-                .fill(Hud.yellow)
-                .frame(height: 2)
+            }
+            .frame(width: 84, height: 84)
+            .clipped()
+            .overlay(Rectangle().stroke(Hud.yellow, lineWidth: 2))
+            .background(Hud.mane.offset(x: 5, y: 5))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: "/// PROJECT CAPRICORN")
+                    .font(HudFont.mono(12)).tracking(1.4).foregroundStyle(Hud.mane)
+                Text(verbatim: "CAPRI")
+                    .font(HudFont.head(46)).foregroundStyle(Hud.yellow)
+                Text(verbatim: "IOS // v\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?")")
+                    .font(HudFont.mono(12)).foregroundStyle(Hud.paper3)
+            }
         }
     }
 

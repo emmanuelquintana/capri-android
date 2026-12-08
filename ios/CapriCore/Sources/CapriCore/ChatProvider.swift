@@ -23,6 +23,22 @@ public enum ChatError: Error, Equatable, Sendable {
     case cancelled
 }
 
+extension ChatError: LocalizedError {
+    public var errorDescription: String? {
+        switch self {
+        case .http(let status):
+            switch status {
+            case 400, 401, 403: return "La IA rechazó la clave (error \(status)). Revisa tu clave en Ajustes › Idioma y su IA."
+            case 429: return "La IA está saturada o llegaste a su límite (error 429). Prueba en un rato."
+            default: return "La IA respondió con error \(status)."
+            }
+        case .transport(let why): return "No hubo conexión con la IA: \(why)"
+        case .malformedResponse: return "La IA respondió algo que no entiendo."
+        case .cancelled: return "Respuesta cancelada."
+        }
+    }
+}
+
 /// Cabecera de respuesta relevante para el cliente.
 public struct ChatHTTPResponse: Equatable, Sendable {
     public var statusCode: Int
