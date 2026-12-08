@@ -8,6 +8,9 @@ enum FetchHandler {
     /// Métodos que registra este archivo (se restan de UnsupportedHandlers.names).
     static let handled: Set<String> = ["fetch:start", "fetch:abort"]
 
+    /// Igual que el connectTimeout de NativeFetch.kt: hasta que llegan las cabeceras. Sin esto, un PC apagado
+    /// o una IP que no responde dejaba la petición colgada hasta el tope por defecto de URLSession (180 s).
+    static let connectTimeout: TimeInterval = 15
     /// Igual que el readTimeout de NativeFetch.kt: un modelo local puede tardar en empezar a escribir.
     static let idleTimeout: TimeInterval = 180
     /// Tope total de una petición (Android no pone tope total; esto evita conexiones colgadas para siempre).
@@ -125,7 +128,7 @@ private func runFetch(_ bridge: CapriBridge, id: String, urlText: String, method
     guard let url = URL(string: urlText),
           let scheme = url.scheme?.lowercased(),
           isAllowed(url, scheme: scheme) else {
-        emit(bridge, "fetch:error", ["id": id, "error": "only http(s)"])
+        emit(bridge, "fetch:error", ["id": id, "error": "only https (http only inside your own network)"])
         return
     }
 
@@ -140,7 +143,7 @@ private func runFetch(_ bridge: CapriBridge, id: String, urlText: String, method
     }
 
     do {
-        let (bytes, response) = try await FetchHandler.session.bytes(for: request)
+        let (bytes, response) = try await firstResponse(request)
         guard let http = response as? HTTPURLResponse else {
             throw CapriBridgeError(message: "sin respuesta HTTP", code: "network")
         }
@@ -171,8 +174,51 @@ private func runFetch(_ bridge: CapriBridge, id: String, urlText: String, method
     } catch {
         // Cancelada por fetch:abort: silencio, como en Android (la página ya rechazó su promesa).
         if Task.isCancelled { return }
-        emit(bridge, "fetch:error", ["id": id, "error": error.localizedDescription])
+        emit(bridge, "fetch:error", ["id": id, "error": networkFailureText(error)])
     }
+}
+
+/// Espera las cabeceras como mucho `connectTimeout` segundos; si no llegan, la petición se cancela.
+private func firstResponse(_ request: URLRequest) async throws -> (URLSession.AsyncBytes, URLResponse) {
+    try await withThrowingTaskGroup(of: (URLSession.AsyncBytes, URLResponse).self) { group in
+        group.addTask {
+            try await FetchHandler.session.bytes(for: request)
+        }
+        group.addTask {
+            try await Task.sleep(nanoseconds: UInt64(FetchHandler.connectTimeout * 1_000_000_000))
+            throw CapriBridgeError(message: "el servidor no responde (\(Int(FetchHandler.connectTimeout)) s)", code: "timeout")
+        }
+        guard let first = try await group.next() else {
+            throw CapriBridgeError(message: "sin respuesta", code: "network")
+        }
+        group.cancelAll()
+        return first
+    }
+}
+
+/// Texto de un fallo de red para el usuario (el registro lo muestra tal cual). Las causas típicas en iPhone:
+/// ATS bloquea http fuera de la red local, o iOS no ha dado permiso de «Red local» (Ollama de tu PC por Wi-Fi).
+func networkFailureText(_ error: Error) -> String {
+    if let bridgeError = error as? CapriBridgeError {
+        return bridgeError.message
+    }
+    if let urlError = error as? URLError {
+        switch urlError.code {
+        case .timedOut:
+            return "tiempo de espera agotado"
+        case .appTransportSecurityRequiresSecureConnection:
+            return "iOS bloquea http fuera de tu red (usa https)"
+        case .cannotConnectToHost, .cannotFindHost:
+            return "no se puede conectar (si es tu PC: revisa el permiso «Red local» de Capri en Ajustes)"
+        case .networkConnectionLost:
+            return "se cortó la conexión"
+        case .notConnectedToInternet:
+            return "sin conexión a internet"
+        default:
+            break
+        }
+    }
+    return error.localizedDescription
 }
 
 private func emitChunk(_ bridge: CapriBridge, id: String, _ data: Data) {

@@ -2,12 +2,17 @@ import SwiftUI
 import WebKit
 
 /// La capa web de Android (personaje y páginas) dentro de un WKWebView, con el puente CapriBridge.
+/// Con `session` (páginas: Juegos, Vestuario, Música…) la página recibe su objeto `window.CapriPage` o `window.CapriCloset`
+/// y el puente es el de esa sesión; sin ella (el personaje) es el puente compartido `CapriNative`.
 struct CapriWebView: UIViewRepresentable {
     let page: WebPage
     let bridge: CapriBridge
+    /// La sesión de la página (su objeto de puente y sus handlers). Nil para el personaje.
+    var session: PageSession? = nil
 
     /// Se inyecta al inicio del documento principal: window.CapriNative, con las llamadas que usan
-    /// native.js (invoke), fetch.js (fetchStart, fetchAbort) y compat.js (lite, flat).
+    /// native.js (invoke), fetch.js (fetchStart, fetchAbort) y compat.js (lite, flat). Lo usan también las páginas,
+    /// porque su fetch pasa por el puente.
     static let bootstrapJS = #"""
     (function () {
       const post = (msg) => window.webkit.messageHandlers.capri.postMessage(msg);
@@ -29,11 +34,17 @@ struct CapriWebView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
-        configuration.setURLSchemeHandler(context.coordinator.schemeHandler, forURLScheme: AssetSchemeHandler.scheme)
-        configuration.userContentController.add(bridge, name: "capri")
-        configuration.userContentController.addUserScript(
+        let controller = configuration.userContentController
+        // La consola de la página llega al registro de la app (ConsoleCapture), antes de cualquier script de la página.
+        controller.addUserScript(ConsoleCapture.userScript)
+        controller.addUserScript(
             WKUserScript(source: Self.bootstrapJS, injectionTime: .atDocumentStart, forMainFrameOnly: true)
         )
+        if let script = session?.userScript() {
+            controller.addUserScript(script)
+        }
+        configuration.setURLSchemeHandler(context.coordinator.schemeHandler, forURLScheme: AssetSchemeHandler.scheme)
+        controller.add(bridge, name: "capri")
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
 

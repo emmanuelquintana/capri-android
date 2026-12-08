@@ -24,7 +24,7 @@ struct ChatView: View {
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             let app = model
-            vm.attach(history: app.history, secrets: app.secrets, settings: { app.settings })
+            vm.attach(history: app.history)
         }
         .onDisappear {
             vm.stopListening()

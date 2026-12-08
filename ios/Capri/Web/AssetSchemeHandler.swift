@@ -73,6 +73,15 @@ final class AssetSchemeHandler: NSObject, WKURLSchemeHandler {
         let relative = String(path.drop(while: { $0 == "/" }))
         guard !relative.isEmpty else { return .notFound }
 
+        // Skins de la comunidad: skins/<nombre> sale de SkinStore (index.json o <id>.png), nunca de otra carpeta.
+        if relative.hasPrefix("skins/") {
+            let name = String(relative.dropFirst("skins/".count))
+            guard let file = SkinStore.servedFile(name),
+                  let data = try? Data(contentsOf: file, options: .mappedIfSafe)
+            else { return .notFound }
+            return Reply(status: 200, mime: mime(for: file.pathExtension.lowercased()), data: data)
+        }
+
         let file = root.appendingPathComponent(relative)
         let base = root.standardizedFileURL.path + "/"
         guard file.standardizedFileURL.path.hasPrefix(base) else { return .notFound }

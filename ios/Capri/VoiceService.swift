@@ -52,7 +52,7 @@ final class VoiceService: ObservableObject {
         "greeting": 30,
     ]
 
-    init(root: URL, decoder: AudioClipDecoder = UnsupportedOpusDecoder(), session: URLSession = .shared) {
+    init(root: URL, decoder: AudioClipDecoder = OggOpusDecoder(), session: URLSession = .shared) {
         self.root = root
         self.manager = VoicePackManager(root: root)
         self.decoder = decoder
@@ -99,6 +99,7 @@ final class VoiceService: ObservableObject {
                 try manager.install(archive: tempURL, expectedSha256: expected)
             }.value
             libraries[library.id] = library
+            VoiceHandlers.speaker.refreshPacks()
         } catch {
             lastError = error.localizedDescription
         }
@@ -108,6 +109,7 @@ final class VoiceService: ObservableObject {
         do {
             try manager.uninstall(id: id)
             libraries[id] = nil
+            VoiceHandlers.speaker.refreshPacks()
         } catch {
             lastError = error.localizedDescription
         }

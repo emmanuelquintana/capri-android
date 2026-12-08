@@ -1,0 +1,89 @@
+import SwiftUI
+
+/// Ajustes › Juegos (gamesPage de MainActivity.kt): la sala de juegos, cada juego a un toque y si Capri flotante se
+/// aparta mientras juegas (clave hideCapri). Los juegos se abren en la capa web con «ui:open».
+struct GamesSettingsView: View {
+    /// Cada juego: id (el de games.html), icono y si es nuevo (1.13.0).
+    private static let games: [(id: String, icon: String, fresh: Bool)] = [
+        (id: "chess", icon: "♞", fresh: false),
+        (id: "mines", icon: "✹", fresh: false),
+        (id: "cards", icon: "♠", fresh: false),
+        (id: "ttt", icon: "✕", fresh: false),
+        (id: "pong", icon: "◐", fresh: false),
+        (id: "rps", icon: "✊", fresh: false),
+        (id: "c4", icon: "◉", fresh: false),
+        (id: "memo", icon: "▣", fresh: false),
+        (id: "simon", icon: "◈", fresh: false),
+        (id: "react", icon: "⚡", fresh: false),
+        (id: "guess", icon: "#", fresh: false),
+        (id: "hilo", icon: "⇅", fresh: false),
+        (id: "gifts", icon: "✦", fresh: true),
+        (id: "merge", icon: "▦", fresh: true),
+        (id: "dice", icon: "⚄", fresh: true),
+    ]
+
+    /// Los nombres en el orden de los juegos (string-array game_names).
+    private static let names = [
+        "Ajedrez", "Buscaminas", "21", "Tres en raya", "Ping pong", "Piedra, papel o tijera", "Conecta 4",
+        "Memorama", "Secuencia neural", "Reflejos", "Adivina el número", "Mayor o menor", "Atrapa regalos",
+        "Fusión", "Carrera de dados",
+    ]
+
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 3)
+
+    var body: some View {
+        SettingsScreen(title: "Juegos", intro: "Ajedrez, buscaminas, 21, tres en raya, ping pong, piedra papel o tijera, Conecta 4, memorama y la secuencia neural, aquí en tu teléfono y sin internet. Ella juega contra ti y te dice lo que piensa.") {
+            Button("Abrir la sala de juegos ›") {
+                SettingsKit.open("games")
+            }
+            .buttonStyle(HudButtonStyle(.main))
+
+            LazyVGrid(columns: columns, spacing: 8) {
+                ForEach(Self.games.indices, id: \.self) { index in
+                    gameCell(index)
+                }
+            }
+
+            SettingsCard(frame: Hud.cyan) {
+                SettingsTitle(text: "Capri flotante mientras juegas", color: Hud.cyan)
+                SettingsBody(text: "Mientras juegas aquí, la Capri que flota sobre tu pantalla puede apartarse para no tapar el juego. Igual te mira desde la esquina del juego.")
+                SettingsChoice(
+                    options: [(label: "Ocultarla", value: true), (label: "Dejarla", value: false)],
+                    selection: AppConfig.shared.binding("hideCapri", default: true)
+                )
+            }
+        }
+    }
+
+    private func gameCell(_ index: Int) -> some View {
+        let game = Self.games[index]
+        let name = index < Self.names.count ? Self.names[index] : game.id
+        let accent = game.fresh ? Hud.green : Hud.yellow
+        return Button {
+            SettingsKit.open("games", ["game": game.id])
+        } label: {
+            VStack(spacing: 6) {
+                Text(game.icon)
+                    .font(HudFont.head(26))
+                    .foregroundStyle(accent)
+                Text(name.uppercased())
+                    .font(HudFont.mono(11))
+                    .foregroundStyle(Hud.paper)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                if game.fresh {
+                    Text("NUEVO")
+                        .font(HudFont.mono(9))
+                        .tracking(1.2)
+                        .foregroundStyle(Hud.green)
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 96)
+            .padding(.vertical, 8)
+            .padding(.horizontal, 4)
+            .overlay(Rectangle().stroke(game.fresh ? Hud.green : Hud.lineStrong, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(name)
+    }
+}

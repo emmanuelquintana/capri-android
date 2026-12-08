@@ -1,7 +1,9 @@
 import Foundation
 
-/// Métodos de Android que iOS aún no implementa (apps instaladas, llamadas, contactos, control del teléfono,
-/// overlay, Spotify, Home Assistant…). Cada uno responde con el valor vacío que la página espera, nunca en silencio.
+/// Métodos de Android que iOS no implementa (apps instaladas, llamadas, contactos, control del teléfono, overlay,
+/// notificaciones de otras apps, y lo que aún falta portar: Spotify, Ollama local, cámara, GPT Live…). Cada uno
+/// responde con el valor vacío que la página espera, nunca en silencio. Lo que sí existe en iOS está en CoreHandlers,
+/// FetchHandler, VoiceHandlers y MoreHandlers, y se resta de esta tabla.
 enum UnsupportedHandlers {
     /// Lo que devuelve cada método sin soporte.
     enum Empty {
@@ -118,9 +120,12 @@ enum UnsupportedHandlers {
         "volume_up": .bool(false),
     ]
 
-    /// Los nombres que registra este archivo: la tabla menos lo que ya registran CoreHandlers y FetchHandler.
+    /// Los nombres que registra este archivo: la tabla menos lo que ya registran Core, Fetch, Voice y More.
     static let names: [String: Empty] = table.filter { entry in
-        !CoreHandlers.handled.contains(entry.key) && !FetchHandler.handled.contains(entry.key)
+        !CoreHandlers.handled.contains(entry.key)
+            && !FetchHandler.handled.contains(entry.key)
+            && !VoiceHandlers.handled.contains(entry.key)
+            && !MoreHandlers.handled.contains(entry.key)
     }
 }
 

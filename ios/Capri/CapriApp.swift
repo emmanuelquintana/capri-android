@@ -36,7 +36,7 @@ final class AppModel: ObservableObject {
         let root = support.appendingPathComponent("Capri", isDirectory: true)
         try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         history = ChatHistory(fileURL: root.appendingPathComponent("chat-history.json"))
-        voice = VoiceService(root: root.appendingPathComponent("voice", isDirectory: true))
+        voice = VoiceService(root: VoiceHandlers.packRoot)
     }
 
     /// Cambia un ajuste y lo guarda en disco.

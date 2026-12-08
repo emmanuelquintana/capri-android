@@ -12,29 +12,23 @@ final class ChatViewModel: ObservableObject {
     @Published private(set) var partialSpeech = ""
 
     private var history: ChatHistory?
-    private var secrets: SecretStore?
-    private var settingsProvider: (() -> CapriSettings)?
     private var streamTask: Task<Void, Never>?
     private var listenTask: Task<Void, Never>?
     private var recognizer: AppleSpeechRecognizer?
     /// Sube en cada «borrar»: las respuestas de turnos anteriores se descartan.
     private var generation = 0
 
-    /// Se llama una vez al aparecer la vista; enlaza historial, secretos y ajustes.
-    func attach(history: ChatHistory, secrets: SecretStore, settings: @escaping () -> CapriSettings) {
+    /// Se llama una vez al aparecer la vista; enlaza el historial. La IA sale de la configuración unificada (UnifiedAI).
+    func attach(history: ChatHistory) {
         guard self.history == nil else { return }
         self.history = history
-        self.secrets = secrets
-        self.settingsProvider = settings
         messages = history.messages
     }
 
     func send() {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, !isStreaming,
-              let history, let secrets, let settingsProvider else { return }
+        guard !text.isEmpty, !isStreaming, let history else { return }
 
-        let settings = settingsProvider()
         let user = ChatMessage(role: "user", content: text)
         draft = ""
         errorText = nil
@@ -45,7 +39,7 @@ final class ChatViewModel: ObservableObject {
         messages.append(ChatMessage(role: "assistant", content: ""))
         let index = messages.count - 1
         let turn = generation
-        let provider = OpenAICompatibleProvider(config: settings.provider, secrets: secrets, session: .shared)
+        let provider = OpenAICompatibleProvider(config: UnifiedAI.chatProvider(), secrets: UnifiedAI.secrets, session: .shared)
 
         isStreaming = true
         streamTask = Task { [weak self] in

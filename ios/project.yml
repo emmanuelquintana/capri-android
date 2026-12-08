@@ -24,6 +24,10 @@ configs:
 packages:
   CapriCore:
     path: CapriCore
+  # libopus 1.3.1 como xcframework (MIT). Decodifica los clips .ogg de Capri Voice V8 (LibOpusDecoder.swift).
+  YbridOpus:
+    url: https://github.com/ybrid/opus-swift.git
+    from: "0.8.0"
 
 targets:
   Capri:
@@ -48,6 +52,8 @@ targets:
     dependencies:
       - package: CapriCore
         product: CapriCore
+      - package: YbridOpus
+        product: YbridOpus
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.emmanuelquintana.capri.ios

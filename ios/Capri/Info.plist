@@ -24,11 +24,30 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Capri lee tu biblioteca de música para poder ponerte tus canciones.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Capri lee tu calendario para recordarte tus clases y eventos.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Capri se conecta a Ollama en tu PC o a tu casa inteligente (Home Assistant) por tu Wi-Fi, solo para hablar contigo y controlar lo que le pidas.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Capri usa el micrófono solo mientras mantienes pulsado el botón de dictado del chat.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Capri convierte tu voz en texto para escribir en el chat. Si el dispositivo lo permite, el reconocimiento se hace en el propio iPhone o iPad.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>chakrapetch_bold.ttf</string>
 		<string>chakrapetch_semibold.ttf</string>
 		<string>jetbrains_mono.ttf</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
@@ -45,9 +64,5 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Capri usa el micrófono solo mientras mantienes pulsado el botón de dictado del chat.</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Capri convierte tu voz en texto para escribir en el chat. Si el dispositivo lo permite, el reconocimiento se hace en el propio iPhone o iPad.</string>
 </dict>
 </plist>

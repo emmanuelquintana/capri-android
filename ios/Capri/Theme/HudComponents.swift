@@ -181,23 +181,25 @@ struct PillTabBar: View {
     @Binding var selection: Int
 
     var body: some View {
-        HStack(spacing: 4) {
+        // Con ocho pestañas (Chat … Ajustes) cabe: solo la activa lleva título, y este es más pequeño que antes.
+        HStack(spacing: 2) {
             ForEach(tabs) { tab in
                 let active = tab.id == selection
                 Button {
                     selection = tab.id
                 } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: 5) {
                         Image(systemName: tab.icon)
+                            .font(.system(size: 16, weight: .semibold))
                         if active {
                             Text(verbatim: tab.title)
-                                .font(HudFont.head(15))
+                                .font(HudFont.head(13))
                                 .lineLimit(1)
-                                .minimumScaleFactor(0.7)
+                                .minimumScaleFactor(0.6)
                         }
                     }
                     .foregroundStyle(active ? Hud.ink : Hud.paper2)
-                    .padding(.horizontal, active ? 14 : 12)
+                    .padding(.horizontal, active ? 11 : 8)
                     .frame(minHeight: 44)
                     .background {
                         if active {

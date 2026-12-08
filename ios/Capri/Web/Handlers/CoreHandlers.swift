@@ -17,10 +17,62 @@ enum CoreHandlers {
         "open:url",
         "overlay:haptic", "overlay:ready", "overlay:alive",
         "saver:set",
-        "sleep:state",
         "chatlog:add",
         "notes:allowed",
+        "diag:read", "diag:clear",
     ]
+}
+
+/// Registro de diagnóstico: las últimas 500 líneas que escriben la página (ConsoleCapture) y el puente, en
+/// Application Support/capri/diag.log. Lo lee DiagnosticView (Ajustes › Diagnóstico) y se puede copiar o compartir.
+enum DiagLog {
+    static let maxLines = 500
+    static let fileName = "diag.log"
+    private static let lock = NSLock()
+    private static let stamps: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "HH:mm:ss.SSS"
+        return f
+    }()
+
+    /// Añade una línea «hora nivel texto» (nivel I, W o E, como en Android). Los saltos de línea se aplanan.
+    static func append(level: String, text: String) {
+        let flat = text.replacingOccurrences(of: "\n", with: " / ").prefix(2000)
+        let tag = level.isEmpty ? "E" : level
+        lock.lock()
+        defer { lock.unlock() }
+        var all = readUnlocked()
+        all.append("\(stamps.string(from: Date())) \(tag) \(flat)")
+        if all.count > maxLines {
+            all.removeFirst(all.count - maxLines)
+        }
+        try? writeUnlocked(all)
+    }
+
+    static func lines() -> [String] {
+        lock.lock()
+        defer { lock.unlock() }
+        return readUnlocked()
+    }
+
+    static func clear() {
+        lock.lock()
+        defer { lock.unlock() }
+        try? FileManager.default.removeItem(at: BridgeStorage.url(fileName))
+    }
+
+    /// Llamar solo con `lock` tomado.
+    private static func readUnlocked() -> [String] {
+        guard let text = try? String(contentsOf: BridgeStorage.url(fileName), encoding: .utf8) else { return [] }
+        return text.split(separator: "\n", omittingEmptySubsequences: true).map(String.init)
+    }
+
+    /// Llamar solo con `lock` tomado.
+    private static func writeUnlocked(_ lines: [String]) throws {
+        let text = lines.joined(separator: "\n") + "\n"
+        try text.write(to: BridgeStorage.url(fileName), atomically: true, encoding: .utf8)
+    }
 }
 
 /// Lectura tolerante de los args (llegan como objeto JSON; un valor ausente es nil o vacío).
@@ -97,6 +149,7 @@ func registerCoreHandlers(_ bridge: CapriBridge) {
     bridge.register("log") { args in
         let level = BridgeArgs.string(args, "level")
         let text = BridgeArgs.string(args, "text")
+        DiagLog.append(level: level, text: text)
         switch level {
         case "W": coreLogger.warning("\(text, privacy: .private)")
         case "I": coreLogger.info("\(text, privacy: .private)")
@@ -228,14 +281,14 @@ func registerCoreHandlers(_ bridge: CapriBridge) {
     // El ahorro de batería de Android no tiene equivalente que la app pueda activar en iOS: se acepta y no hace nada.
     bridge.register("saver:set") { _ in NSNull() }
 
-    // Sueño (Sleep.kt) aún no existe en iOS: siempre apagado.
-    bridge.register("sleep:state") { _ in
-        [
-            "on": false,
-            "start": 0,
-            "alarm": 0,
-            "times": 0,
-        ] as [String: Any]
+    // El registro de diagnóstico (DiagLog): lo lee DiagnosticView y la página puede pedirlo.
+    bridge.register("diag:read") { _ in
+        DiagLog.lines()
+    }
+
+    bridge.register("diag:clear") { _ in
+        DiagLog.clear()
+        return NSNull()
     }
 
     bridge.register("chatlog:add") { args in
