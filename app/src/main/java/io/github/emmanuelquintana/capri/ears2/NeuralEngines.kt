@@ -225,6 +225,21 @@ class ParakeetEngine(private val context: Context) : AsrEngine {
         return done(text)
     }
 
+    /**
+     * Crea el reconocedor por adelantado (lo que más tarda) si el paquete está instalado. Los errores se anotan
+     * en Diag y no se propagan: si falla, la primera petición lo intentará de nuevo.
+     */
+    fun warm() {
+        if (!isReady()) return
+        synchronized(lock) {
+            try {
+                recognizerLocked()
+            } catch (e: Throwable) {
+                Diag.add("W", "Parakeet warm: ${e.javaClass.simpleName}")
+            }
+        }
+    }
+
     fun release() {
         synchronized(lock) {
             recognizer?.release()

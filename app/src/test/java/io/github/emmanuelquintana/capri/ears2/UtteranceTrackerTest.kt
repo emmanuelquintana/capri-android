@@ -94,6 +94,21 @@ class UtteranceTrackerTest {
     }
 
     @Test
+    fun maxUtteranceCutsAt6SecondsWhenSetForMusic() {
+        val tracker = UtteranceTracker()
+        tracker.setMaxUtteranceMs(6000)
+        val feeder = Feeder(tracker)
+        // voz continua con la palabra al principio (música sonando): corta a los 6 s (188 fotogramas, 6016 ms)
+        feeder.feed(frames = 500, speech = true, keywordAt = 0)
+
+        assertEquals(1, feeder.captures.size)
+        val (at, cmd) = feeder.captures.single()
+        assertEquals(188, at)
+        assertEquals(188, cmd.framesAgo)
+        assertEquals("capri", cmd.keyword)
+    }
+
+    @Test
     fun resetClearsArmedKeyword() {
         val tracker = UtteranceTracker()
         val feeder = Feeder(tracker)

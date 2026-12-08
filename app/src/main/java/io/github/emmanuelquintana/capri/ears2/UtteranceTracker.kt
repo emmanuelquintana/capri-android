@@ -19,7 +19,7 @@ class UtteranceTracker(
     private val frameMs: Int = 32,
     private val preRollMs: Int = 1500,
     private val minSpeechMs: Int = 200,
-    private val maxUtteranceMs: Int = 14000,
+    private var maxUtteranceMs: Int = 14000,
     endSilenceMs: Int = 700,
 ) {
     sealed class Cmd {
@@ -70,6 +70,14 @@ class UtteranceTracker(
     /** Cambia el silencio que termina una petición (p. ej. según lo que diga el usuario). */
     fun setEndSilenceMs(ms: Int) {
         endSilence = ms
+    }
+
+    /**
+     * Cambia el tope de duración de una captura (14 s por defecto). Con música sonando el VAD oye "voz" sin parar,
+     * así que el oído lo baja (p. ej. a 6 s) para que la petición no se quede esperando hasta el tope.
+     */
+    fun setMaxUtteranceMs(ms: Int) {
+        maxUtteranceMs = ms
     }
 
     /**

@@ -13,6 +13,7 @@ import android.media.audiofx.NoiseSuppressor
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import io.github.emmanuelquintana.capri.AudioRoutes
 import io.github.emmanuelquintana.capri.CapriService
 import io.github.emmanuelquintana.capri.Diag
@@ -53,7 +54,9 @@ class WakeWordV2(
     @Volatile private var capThread: Thread? = null
     @Volatile private var brainThread: Thread? = null
     /** Sesiones de la pasada en curso, para cancelarlas desde [stop] sin esperar al hilo. */
-    @Volatile private var sessions: SessionManager? = null
+    @Volatile private var sessions: Requests? = null
+    /** El hilo que suelta los motores tras [release]: la pasada siguiente espera a que acabe antes de usarlos. */
+    @Volatile private var releaser: Thread? = null
 
     /** Se rompió una librería nativa aquí: este oído ya no se intenta más. */
     @Volatile override var broken = false
@@ -88,6 +91,7 @@ class WakeWordV2(
         running = true
         val beforeCap = capThread
         val beforeBrain = brainThread
+        val beforeRelease = releaser
         val mine = ++gen
         val frames = ArrayBlockingQueue<ShortArray>(QUEUE_FRAMES)
         val buffer = CircularAudioBuffer(RATE * BUFFER_SECONDS)
@@ -97,8 +101,11 @@ class WakeWordV2(
         }, "capri-ears2-cap").apply { start() }
         brainThread = Thread({
             runCatching { beforeBrain?.join(1500) }
+            runCatching { beforeRelease?.join(4000) } // (un release en curso suelta los motores: que acabe antes)
             if (mine == gen) brainLoop(mine, frames, buffer, lang)
         }, "capri-ears2-brain").apply { start() }
+        // (los motores tardan en cargarse: se calientan ya, en paralelo a que el oído empiece a oír)
+        EngineCache.warm(context)
         return true
     }
 
@@ -123,16 +130,19 @@ class WakeWordV2(
     }
 
     /**
-     * Libera el oído: para los hilos y espera a que terminen. Los modelos y motores los suelta el propio
-     * hilo del cerebro al acabar (su finally), que es quien los usa.
+     * Libera el oído por completo (pantalla apagada, etc.): para los hilos, espera a que terminen y entonces suelta
+     * también los motores compartidos ([EngineCache]). [stop] no los suelta: entre pasadas se reutilizan.
      */
     override fun release() {
         stop()
         val threads = listOfNotNull(capThread, brainThread)
-        Thread {
+        val t = Thread {
             val end = System.currentTimeMillis() + 3000
-            threads.forEach { t -> runCatching { t.join(maxOf(1L, end - System.currentTimeMillis())) } }
-        }.start()
+            threads.forEach { th -> runCatching { th.join(maxOf(1L, end - System.currentTimeMillis())) } }
+            EngineCache.releaseAll()
+        }
+        releaser = t
+        t.start()
     }
 
     /**
@@ -242,29 +252,39 @@ class WakeWordV2(
 
     /**
      * Hilo del cerebro: toma fotogramas, alimenta el VAD y (en reposo) el spotter, y decide cuándo hay una
-     * petición completa. Los motores y sus recursos se cierran aquí, al terminar.
+     * petición completa. El VAD y el spotter se cierran aquí, al terminar; los motores son de [EngineCache] y se
+     * reutilizan entre pasadas.
      */
     private fun brainLoop(mine: Int, frames: ArrayBlockingQueue<ShortArray>, buffer: CircularAudioBuffer, lang: String) {
         var vad: SherpaVad? = null
         var spotter: SherpaNameSpotter? = null
-        var parakeet: ParakeetEngine? = null
-        var vosk: VoskEngine? = null
-        var voiceprint: Voiceprint? = null
-        var sess: SessionManager? = null
+        var req: Requests? = null
         try {
             val v = SherpaVad(context).also { vad = it }
             val spot = SherpaNameSpotter(context).also { spotter = it }
-            val pk = ParakeetEngine(context).also { parakeet = it }
-            val vs = VoskEngine(context).also { vosk = it }
-            val vp = Voiceprint(context).also { voiceprint = it }
-            val s = SessionManager(listOf(pk, vs)).also { sess = it; sessions = it }
+            val r = buildRequests().also { req = it; sessions = it }
+            val audio = context.getSystemService(AudioManager::class.java)
             val tracker = UtteranceTracker(frameMs = FRAME_MS)
             tracker.setEndSilenceMs(endSilenceMs())
             var frameNo = 0L
             var wasAwake = false
+            var othersPlaying = false
+            var lastHitAt = 0L
             while (running && mine == gen) {
                 val frame = frames.poll(200, TimeUnit.MILLISECONDS) ?: continue
-                if (frameNo++ % 320 == 0L) tracker.setEndSilenceMs(endSilenceMs()) // cada ~10 s, por si cambió el ritmo
+                val tick = frameNo++
+                if (tick % 320 == 0L) {
+                    tracker.setEndSilenceMs(endSilenceMs()) // cada ~10 s, por si cambió el ritmo
+                    EngineCache.touch() // (el oído sigue en uso: los motores no se sueltan por inactividad)
+                }
+                // cada ~640 ms: con música sonando el VAD oye "voz" sin parar, así que la captura corta antes
+                if (tick % 20 == 0L) {
+                    val music = audio?.isMusicActive == true
+                    if (music != othersPlaying) {
+                        othersPlaying = music
+                        tracker.setMaxUtteranceMs(if (music) MUSIC_MAX_UTTERANCE_MS else MAX_UTTERANCE_MS)
+                    }
+                }
                 val samples = FloatArray(frame.size) { frame[it] / 32768f }
                 v.accept(samples)
                 val awake = isAwake()
@@ -272,33 +292,53 @@ class WakeWordV2(
                 if (!awake && wasAwake) spot.reset()
                 wasAwake = awake
                 val keyword = if (awake) null else spot.accept(samples)
+                if (keyword != null) {
+                    val now = SystemClock.elapsedRealtime()
+                    if (now - lastHitAt >= HIT_LOG_MS) {
+                        lastHitAt = now
+                        Diag.add("I", "ears2: wake hit $keyword")
+                    }
+                }
                 val cmd = tracker.feed(v.speaking, keyword, awake)
-                if (cmd is UtteranceTracker.Cmd.Capture) ask(s, cmd, frames, buffer, mine, lang, vp)
+                if (cmd is UtteranceTracker.Cmd.Capture) ask(r, cmd, frames, buffer, mine, lang, othersPlaying)
             }
         } catch (t: Throwable) {
             fail(mine, t)
         } finally {
-            sess?.cancel()
-            if (sessions === sess) sessions = null
+            // (los motores no se sueltan aquí: cargarlos de nuevo cuesta segundos cada vez que Capri habla)
+            req?.cancel()
+            if (sessions === req) sessions = null
             runCatching { vad?.release() }
             runCatching { spotter?.release() }
-            runCatching { parakeet?.release() }
-            runCatching { vosk?.release() }
-            runCatching { voiceprint?.release() }
             frames.clear()
+        }
+    }
+
+    /**
+     * Las sesiones de una pasada. La principal es Parakeet si está instalado, si no Vosk. El respaldo es Vosk, y solo
+     * existe si la principal es Parakeet y Vosk está listo: se usa cuando Parakeet no da texto.
+     */
+    private fun buildRequests(): Requests {
+        val pk = EngineCache.parakeet(context)
+        val vs = EngineCache.vosk(context)
+        return if (pk.isReady()) {
+            Requests(SessionManager(listOf(pk)), if (vs.isReady()) SessionManager(listOf(vs)) else null)
+        } else {
+            Requests(SessionManager(listOf(vs)), null)
         }
     }
 
     /** Pide el reconocimiento del audio que empieza [cmd].framesAgo fotogramas antes del último procesado. */
     private fun ask(
-        sess: SessionManager,
+        req: Requests,
         cmd: UtteranceTracker.Cmd.Capture,
         frames: ArrayBlockingQueue<ShortArray>,
         buffer: CircularAudioBuffer,
         mine: Int,
         lang: String,
-        voiceprint: Voiceprint,
+        othersPlaying: Boolean,
     ) {
+        val captureAt = SystemClock.elapsedRealtime()
         // Los fotogramas de la cola ya están en el buffer pero aún no se procesaron: son el audio más nuevo.
         // El último procesado es el fotograma actual, y "framesAgo" cuenta desde él, así que se suma 1.
         val backlog = frames.size.toLong()
@@ -307,8 +347,23 @@ class WakeWordV2(
         val pcm = buffer.readRange(from, total)
         if (pcm.isEmpty()) return
         val keyword = cmd.keyword
-        val id = sess.begin()
-        sess.recognize(id, pcm, RATE, lang) { sid, result -> answered(sess, sid, mine, result, keyword, pcm, voiceprint) }
+        Diag.add("I", "ears2: capture ${pcm.size * 1000L / RATE} ms keyword=${keyword ?: "-"} music=$othersPlaying")
+        val primary = req.primary
+        // una petición nueva deja sin efecto la de respaldo que pudiera seguir corriendo
+        req.fallback?.cancel()
+        val id = primary.begin()
+        primary.recognize(id, pcm, RATE, lang) { sid, result ->
+            val fallback = req.fallback
+            if (result?.usable == true || fallback == null || !primary.isCurrent(sid)) {
+                answered(primary, sid, mine, result, keyword, pcm, captureAt)
+            } else {
+                // la principal no dio texto: Vosk lo intenta. Su resultado se controla por la sesión de la principal.
+                val fid = fallback.begin()
+                fallback.recognize(fid, pcm, RATE, lang) { _, fresult ->
+                    answered(primary, sid, mine, fresult, keyword, pcm, captureAt)
+                }
+            }
+        }
     }
 
     /**
@@ -322,13 +377,18 @@ class WakeWordV2(
         result: AsrResult?,
         keyword: String?,
         pcm: ShortArray,
-        voiceprint: Voiceprint,
+        captureAt: Long,
     ) {
-        val text = result?.text?.trim().orEmpty()
-        if (text.isEmpty()) {
+        if (result == null || !result.usable) {
             Diag.add("I", "ears2: nothing understood")
             return
         }
+        val text = result.text.trim()
+        Diag.add(
+            "I",
+            "ears2: understood by ${result.engineId} decode ${result.elapsedMs} ms, " +
+                "${SystemClock.elapsedRealtime() - captureAt} ms since the end of speech",
+        )
         val named = Ears.namedIn(text)
         val heard = when {
             keyword == null || named -> text
@@ -345,7 +405,8 @@ class WakeWordV2(
         if (VoiceId.enabled(context) && (Ears.namedIn(heard) || Ears.conversation || VoiceId.enrolling(context))) {
             val othersPlaying = context.getSystemService(AudioManager::class.java)?.isMusicActive == true
             val ms = pcm.size * 1000L / RATE
-            val isMyVoice = VoiceId.accept(context, voiceprint.of(pcm, RATE), ms, othersPlaying)
+            val print = EngineCache.voiceprint(context).of(pcm, RATE)
+            val isMyVoice = VoiceId.accept(context, print, ms, othersPlaying)
             if (!isMyVoice) {
                 Diag.add("I", "ears2: not my voice, dropped")
                 return
@@ -375,6 +436,14 @@ class WakeWordV2(
         else -> 750
     }
 
+    /** Sesiones de una pasada: la principal, y el respaldo de Vosk si lo hay. [cancel] anula ambas. */
+    private class Requests(val primary: SessionManager, val fallback: SessionManager?) {
+        fun cancel() {
+            primary.cancel()
+            fallback?.cancel()
+        }
+    }
+
     companion object {
         private const val RATE = 16_000
         private const val FRAME = 512          // muestras por fotograma
@@ -384,6 +453,9 @@ class WakeWordV2(
         private const val SILENT_FRAMES = 250  // 8 s de ceros
         private const val FAILED_BACKOFF_MS = 30_000L
         private const val PACK_RETRY_MS = 600_000L
+        private const val MAX_UTTERANCE_MS = 14_000   // tope de una petición (sin música)
+        private const val MUSIC_MAX_UTTERANCE_MS = 6_000 // tope con música sonando
+        private const val HIT_LOG_MS = 2_000L         // como mucho un aviso de palabra clave cada 2 s
 
         /**
          * Un oído v2 si el teléfono lo soporta (la activación se mira en [start], así que cambiarla en Ajustes
