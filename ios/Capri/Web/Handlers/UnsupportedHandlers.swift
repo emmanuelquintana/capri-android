@@ -91,7 +91,6 @@ enum UnsupportedHandlers {
         "set_percentage": .bool(false),
         "set_temperature": .bool(false),
         "settings": .null,
-        "share:take": .null,
         "short:circuit": .null,
         "sleep:start": .null,
         "sleep:stop": .null,

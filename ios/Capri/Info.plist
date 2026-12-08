@@ -33,6 +33,8 @@
 	<string>Capri lee tu biblioteca de música para poder ponerte tus canciones.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Capri lee tu calendario para recordarte tus clases y eventos.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Para sacarle una foto a algo y mandársela a Capri.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Capri se conecta a Ollama en tu PC o a tu casa inteligente (Home Assistant) por tu Wi-Fi, solo para hablar contigo y controlar lo que le pidas.</string>
 	<key>NSMicrophoneUsageDescription</key>

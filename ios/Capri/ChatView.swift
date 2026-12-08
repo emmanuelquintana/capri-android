@@ -1,4 +1,5 @@
 import CapriCore
+import PhotosUI
 import SwiftUI
 import UIKit
 
@@ -10,19 +11,25 @@ struct ChatView: View {
     /// Para que el chip se actualice si cambia el proveedor en Ajustes.
     @ObservedObject private var config = AppConfig.shared
     @State private var showCommands = false
-    @State private var showPronto = false
-    /// Cámara, adjuntos y búsqueda aún no existen en iOS: se llama a este cierre (y sale la alerta «Pronto»).
-    private let onUnavailable: (() -> Void)?
-
-    init(onUnavailable: (() -> Void)? = nil) {
-        self.onUnavailable = onUnavailable
-    }
+    /// 📷: la hoja «Cámara» / «Fotos»; luego la cámara, Fotos o el selector de archivos (📎).
+    @State private var showSource = false
+    @State private var showCamera = false
+    @State private var showPhotos = false
+    @State private var photoItem: PhotosPickerItem?
+    @State private var showFiles = false
+    /// 🔍: la barra de búsqueda sobre la transcripción (cerrarla borra la búsqueda).
+    @State private var showSearch = false
+    @State private var search = ""
+    @FocusState private var searchFocused: Bool
 
     var body: some View {
         VStack(spacing: 0) {
             header
             providerChip
             rule
+            if showSearch {
+                searchBar
+            }
             transcript
             rule
             if vm.isListening, !vm.partialSpeech.isEmpty {
@@ -56,8 +63,38 @@ struct ChatView: View {
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
-        .alert("Pronto", isPresented: $showPronto) {
-            Button("Aceptar", role: .cancel) {}
+        .confirmationDialog("Darle una foto a Capri", isPresented: $showSource, titleVisibility: .hidden) {
+            Button("Cámara") {
+                openCamera()
+            }
+            Button("Fotos") {
+                openAfterDialog { showPhotos = true }
+            }
+            Button("Cancelar", role: .cancel) {}
+        }
+        .photosPicker(isPresented: $showPhotos, selection: $photoItem, matching: .images)
+        .onChange(of: photoItem) { _, item in
+            guard let item else { return }
+            photoItem = nil
+            Task { await vm.givePhoto(item) }
+        }
+        .fullScreenCover(isPresented: $showCamera) {
+            CameraPicker(
+                onImage: { image in vm.giveResult(Attachments.image(image)) },
+                onDone: { showCamera = false }
+            )
+            .ignoresSafeArea()
+        }
+        .sheet(isPresented: $showFiles) {
+            DocumentPicker { url in
+                showFiles = false
+                Task { await vm.giveFile(url) }
+            }
+        }
+        .onChange(of: showSearch) { _, open in
+            if open {
+                searchFocused = true
+            }
         }
     }
 
@@ -82,7 +119,7 @@ struct ChatView: View {
 
             HStack(spacing: 6) {
                 Button {
-                    unavailable()
+                    showSource = true
                 } label: {
                     squareBox(Image(systemName: "camera.fill")
                         .font(.system(size: 15, weight: .semibold))
@@ -92,7 +129,7 @@ struct ChatView: View {
                 .accessibilityLabel("Cámara")
 
                 Button {
-                    unavailable()
+                    showFiles = true
                 } label: {
                     squareBox(Image(systemName: "paperclip")
                         .font(.system(size: 15, weight: .semibold))
@@ -102,7 +139,7 @@ struct ChatView: View {
                 .accessibilityLabel("Adjuntar")
 
                 Button {
-                    unavailable()
+                    toggleSearch()
                 } label: {
                     squareBox(Image(systemName: "magnifyingglass")
                         .font(.system(size: 15, weight: .semibold))
@@ -151,9 +188,83 @@ struct ChatView: View {
             .hudPlate(frame: Hud.yellow, fill: Hud.ink, echo: nil, cut: 8, stroke: 1.5)
     }
 
-    private func unavailable() {
-        onUnavailable?()
-        showPronto = true
+    /// La cámara, si el aparato la tiene (el simulador no).
+    private func openCamera() {
+        guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
+            vm.showNotice("Este aparato no tiene cámara.")
+            return
+        }
+        openAfterDialog { showCamera = true }
+    }
+
+    /// La hoja de la cámara o de Fotos se abre cuando la hoja de opciones ya se ha cerrado (SwiftUI no presenta dos a la vez).
+    private func openAfterDialog(_ open: @escaping () -> Void) {
+        Task {
+            try? await Task.sleep(nanoseconds: 350_000_000)
+            open()
+        }
+    }
+
+    private func toggleSearch() {
+        if showSearch {
+            closeSearch()
+        } else {
+            showSearch = true
+        }
+    }
+
+    private func closeSearch() {
+        showSearch = false
+        searchFocused = false
+        search = ""
+    }
+
+    /// Lo que se busca ahora (vacío si la barra está cerrada).
+    private var searchQuery: String {
+        showSearch ? search.trimmingCharacters(in: .whitespacesAndNewlines) : ""
+    }
+
+    /// Los mensajes que se muestran: todos, o los que contienen la búsqueda (sin distinguir mayúsculas ni acentos).
+    private var visibleMessages: [ChatMessage] {
+        let query = searchQuery
+        guard !query.isEmpty else {
+            return vm.messages
+        }
+        return vm.messages.filter { message in
+            message.content.range(of: query, options: [.caseInsensitive, .diacriticInsensitive], locale: .current) != nil
+        }
+    }
+
+    /// La barra de búsqueda sobre la transcripción (como el buscador del historial de Android).
+    private var searchBar: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Hud.paper3)
+                .accessibilityHidden(true)
+            TextField("Buscar en el chat", text: $search)
+                .font(HudFont.body(15))
+                .foregroundStyle(Hud.paper)
+                .tint(Hud.yellow)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .focused($searchFocused)
+            Button {
+                closeSearch()
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(Hud.paper3)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Cerrar búsqueda")
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .hudPlate(frame: Hud.paper3, fill: Hud.ink2, echo: nil, cut: 10, stroke: 1)
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .padding(.bottom, 4)
     }
 
     /// «IA · GEMINI ▾». Por ahora solo muestra el proveedor; tocarlo no abre nada.
@@ -204,8 +315,15 @@ struct ChatView: View {
                             .foregroundStyle(Hud.paper3)
                             .frame(maxWidth: .infinity)
                     }
-                    ForEach(vm.messages.indices, id: \.self) { index in
-                        MessageBubble(message: vm.messages[index])
+                    if !searchQuery.isEmpty, visibleMessages.isEmpty {
+                        Text(verbatim: "Nada con «\(searchQuery)».")
+                            .font(HudFont.mono(13))
+                            .foregroundStyle(Hud.paper3)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 24)
+                    }
+                    ForEach(visibleMessages.indices, id: \.self) { index in
+                        MessageBubble(message: visibleMessages[index])
                     }
                     if let error = vm.errorText {
                         Text(error)

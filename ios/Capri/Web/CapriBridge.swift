@@ -35,6 +35,7 @@ final class CapriBridge: NSObject, WKScriptMessageHandler {
         registerVoiceHandlers(bridge)
         registerMoreHandlers(bridge)
         registerAppChatHandlers(bridge)
+        registerShareHandlers(bridge)
         registerUnsupportedHandlers(bridge)
         return bridge
     }

@@ -1,5 +1,7 @@
 import CapriCore
 import Foundation
+import PhotosUI
+import UIKit
 
 /// Estado del chat de la pestaña Chat. Como AppChat.kt de Android, la respuesta la da el cerebro web (la página
 /// de la renderer, "app:chat"); aquí solo se muestra. El historial es chatlog.json: lo escribe la página, no la app.
@@ -85,7 +87,7 @@ final class ChatViewModel: ObservableObject {
     }
 
     /// Muestra un aviso local unos segundos.
-    private func showNotice(_ text: String) {
+    func showNotice(_ text: String) {
         notice = text
         noticeTask?.cancel()
         noticeTask = Task { [weak self] in
@@ -104,6 +106,57 @@ final class ChatViewModel: ObservableObject {
         messages = []
         errorText = nil
         try? BridgeStorage.clearChat()
+    }
+
+    // MARK: - Archivos y fotos (📷 y 📎)
+
+    /// Una foto de Fotos (📷): se lee y se da como una foto de la cámara.
+    func givePhoto(_ item: PhotosPickerItem) async {
+        guard !isStreaming else { return }
+        guard let data = try? await item.loadTransferable(type: Data.self),
+              let photo = UIImage(data: data) else {
+            showNotice("No pude leer esa foto.")
+            return
+        }
+        giveResult(Attachments.image(photo))
+    }
+
+    /// Un archivo del 📎 (una copia en la app).
+    func giveFile(_ url: URL) async {
+        guard !isStreaming else { return }
+        giveResult(await Attachments.file(at: url))
+    }
+
+    func giveResult(_ result: AttachmentResult) {
+        switch result {
+        case .item(let item):
+            give(item)
+        case .ignored:
+            break
+        case .failed:
+            showNotice("No pude leer ese archivo.")
+        }
+    }
+
+    /// Como ChatTab.attached() y send() de Android: tu globo (la etiqueta, y lo que tenías escrito), su globo vacío
+    /// que se irá llenando, y el archivo en SharePending. Luego se avisa a la página (share:in): toma el archivo con
+    /// share:take y responde con este id (appchat:reply), que aquí llega a receiveReply como cualquier respuesta.
+    private func give(_ item: SharedItem) {
+        guard !isStreaming else { return }
+        notice = nil
+        dropStalePlaceholder()
+        let note = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        draft = ""
+        errorText = nil
+        messages.append(ChatMessage(role: "user", content: note.isEmpty ? item.label : "\(item.label)\n\(note)"))
+        messages.append(ChatMessage(role: "assistant", content: ""))
+        let id = UUID().uuidString
+        pendingId = id
+        placeholderIndex = messages.count - 1
+        isStreaming = true
+        armTimeout(id)
+        SharePending.shared.put(item.payload(text: note, app: id))
+        CapriBridge.shared.emit("share:in", [:])
     }
 
     // MARK: - Dictado

@@ -29,6 +29,10 @@ packages:
   Opus:
     url: https://github.com/alta/swift-opus.git
     branch: main
+  # ZIPFoundation: ya la usa CapriCore; aquí se declara también para el target Capri (leer el .docx y los zips del 📎, Attachments.swift).
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation.git
+    from: "0.9.19"
 
 targets:
   Capri:
@@ -57,6 +61,8 @@ targets:
         product: CapriCore
       - package: Opus
         product: Copus
+      - package: ZIPFoundation
+        product: ZIPFoundation
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.emmanuelquintana.capri.ios
