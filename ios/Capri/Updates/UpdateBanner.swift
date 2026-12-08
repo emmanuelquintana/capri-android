@@ -8,8 +8,16 @@ struct UpdateBanner: View {
 
     var body: some View {
         Group {
-            if let release = checker.available, !checker.dismissed {
-                card(for: release)
+            VStack(alignment: .leading, spacing: 12) {
+                if let release = checker.available, !checker.dismissed {
+                    card(for: release)
+                }
+                if let beta = checker.beta {
+                    BetaCard(release: beta)
+                }
+                if Beta.unlocked {
+                    BetaControls()
+                }
             }
         }
         .task { await checker.check() }
@@ -88,6 +96,10 @@ struct UpdateCheckButton: View {
             Text(verbatim: checker.status())
                 .font(HudFont.mono(12))
                 .foregroundStyle(checker.available == nil ? Hud.green : Hud.yellow)
+
+            if Beta.unlocked {
+                BetaControls()
+            }
         }
     }
 }

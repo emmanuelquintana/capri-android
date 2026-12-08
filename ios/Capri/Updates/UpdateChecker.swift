@@ -44,6 +44,8 @@ final class UpdateChecker: ObservableObject {
     @Published private(set) var lastError: String?
     /// «Más tarde»: oculta el aviso hasta el próximo arranque (no se guarda en disco).
     @Published private(set) var dismissed = false
+    /// La beta más nueva (canal de Emma), o nil si el canal está bloqueado, apagado o al día.
+    @Published private(set) var beta: BetaRelease?
 
     private let defaults: UserDefaults
     private let session: URLSession
@@ -56,13 +58,15 @@ final class UpdateChecker: ObservableObject {
     /// Consulta GitHub. Sin `force`, no vuelve a consultar antes de 3 horas desde la última consulta correcta.
     func check(force: Bool = false) async {
         if checking { return }
+        checking = true
+        defer { checking = false }
+        // La beta no se limita por las 3 horas: el manifiesto es pequeño y solo existe si Emma desbloqueó el canal.
+        await refreshBeta()
         if !force,
            let last = defaults.object(forKey: UpdateChecker.lastCheckKey) as? Date,
            Date().timeIntervalSince(last) < UpdateChecker.minInterval {
             return
         }
-        checking = true
-        defer { checking = false }
         do {
             var request = URLRequest(url: UpdateChecker.releasesAPI)
             request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
@@ -85,6 +89,11 @@ final class UpdateChecker: ObservableObject {
     /// «Más tarde»: el aviso no vuelve a mostrarse hasta el próximo arranque.
     func dismissForLaunch() {
         dismissed = true
+    }
+
+    /// Vuelve a mirar la beta (al desbloquear, al cambiar el interruptor o al olvidar el código).
+    func refreshBeta() async {
+        beta = await Beta.latest()
     }
 
     /// Texto de estado para la pantalla de Novedades, p. ej. «Versión 0.1.0 · al día».

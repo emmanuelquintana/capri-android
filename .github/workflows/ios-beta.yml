@@ -1,0 +1,137 @@
+name: iOS beta (solo Emma)
+
+# Compilación de pruebas de Capri para iPhone/iPad, sellada con el código de Emma (secreto
+# CAPRI_BETA_CODE, tools/beta/seal.py), igual que beta.yml de Android. Se publica en el pre-release
+# rodante «ios-beta». Solo sus dispositivos, con el código, la ven.
+#
+# Importante: el tag «ios-beta» NO empieza por «ios-v». El actualizador público de la app solo lee
+# los tags «ios-v*» (ios-release.yml); un pre-release con ese prefijo podría llegar a todos.
+#
+# CFBundleVersion = número de ejecución de Actions (CURRENT_PROJECT_VERSION en la línea de xcodebuild),
+# y CFBundleShortVersionString = MARKETING_VERSION de ios/project.yml.
+
+on:
+  push:
+    branches: [claude/project-thread-9rtfpl]
+    paths:
+      - 'ios/**'
+      - 'app/src/main/assets/**'
+      - 'scripts/ios/**'
+      - '.github/workflows/ios-beta.yml'
+      - 'CHANGELOG.md'
+  workflow_dispatch:
+
+concurrency:
+  group: ios-beta
+  cancel-in-progress: true
+
+permissions:
+  contents: write # el pre-release «ios-beta» y sus dos archivos sellados
+
+jobs:
+  beta:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      CAPRI_BETA_CODE: ${{ secrets.CAPRI_BETA_CODE }}
+    steps:
+      - name: ¿Hay código de beta?
+        id: code
+        run: |
+          if [ -z "$CAPRI_BETA_CODE" ]; then
+            echo "::warning::Falta el secreto CAPRI_BETA_CODE: no hay beta de iOS."
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.code.outputs.ok == 'true'
+        with:
+          fetch-depth: 20
+
+      - uses: actions/setup-python@v5
+        if: steps.code.outputs.ok == 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Instalar xcodegen
+        if: steps.code.outputs.ok == 'true'
+        run: brew install xcodegen
+
+      - name: Generar el proyecto de Xcode
+        if: steps.code.outputs.ok == 'true'
+        working-directory: ios
+        run: xcodegen generate
+
+      # archivo para dispositivo sin firmar (como ios-ci.yml): el IPA lo firma SideStore/AltStore
+      # con el Apple ID del usuario. El simulador no interviene: el archivo es para «generic/platform=iOS».
+      - name: Archivar para iOS (sin firma)
+        if: steps.code.outputs.ok == 'true'
+        working-directory: ios
+        run: |
+          xcodebuild archive \
+            -project Capri.xcodeproj \
+            -scheme Capri-Sideload \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Capri.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }}
+
+      - name: Empaquetar el IPA
+        if: steps.code.outputs.ok == 'true'
+        run: scripts/ios/build_ipa.sh "$RUNNER_TEMP/Capri.xcarchive" build/ios
+
+      # sellar, comprobar que se abre con el mismo código, y subir: el IPA primero, luego el manifiesto
+      - name: Sellar y subir
+        if: steps.code.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.run_number }}
+        run: |
+          TAG=ios-beta
+          IPA=build/ios/Capri-iOS-Sideload.ipa
+          [ -f "$IPA" ] || { echo "::error::no hay IPA"; exit 1; }
+          # entorno propio para cryptography (el Python del runner puede estar gestionado)
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet cryptography
+          PY="$RUNNER_TEMP/venv/bin/python3"
+          base=$(sed -n 's/.*MARKETING_VERSION: *\([^ ]*\).*/\1/p' ios/project.yml | head -1)
+          [ -n "$base" ] || { echo "::error::no encuentro MARKETING_VERSION en ios/project.yml"; exit 1; }
+          OUT="$RUNNER_TEMP/beta"
+          mkdir -p "$OUT"
+          "$PY" tools/beta/seal.py "$IPA" "$OUT/i.bin"
+          "$PY" - "$base" "$RUN" "$OUT" <<'PY'
+          import hashlib, json, os, re, subprocess, sys
+          base, run, out = sys.argv[1:]
+          sha = os.environ["GITHUB_SHA"]
+          log = subprocess.run(["git", "log", "-5", "--format=%s"], capture_output=True, text=True).stdout.splitlines()
+          clean = lambda s: re.sub(r"\*\*|`|\*", "", s).strip()
+          notes = [f"Beta {run} · {sha[:7]}"] + ["• " + clean(l) for l in log[:5]]
+          sealed = f"{out}/i.bin"
+          with open(sealed, "rb") as f:
+              digest = hashlib.file_digest(f, "sha256").hexdigest()
+          m = {"sha256": digest, "version": f"{base}-beta.{run}", "build": int(run), "ipa": f"i{run}.bin",
+               "size": os.path.getsize(sealed), "commit": sha, "notes": "\n".join(notes)[:4000]}
+          with open(f"{out}/m.json", "w", encoding="utf-8") as f:
+              json.dump(m, f, ensure_ascii=False)
+          print(m["version"], m["size"])
+          PY
+          "$PY" tools/beta/seal.py "$OUT/m.json" "$OUT/m.bin"
+          # los dos deben abrirse otra vez con el mismo código antes de subir
+          "$PY" tools/beta/seal.py --open "$OUT/i.bin" "$OUT/check.ipa" && cmp "$OUT/check.ipa" "$IPA"
+          "$PY" tools/beta/seal.py --open "$OUT/m.bin" "$OUT/check.json" && cmp "$OUT/check.json" "$OUT/m.json"
+          rm -f "$OUT/m.json" "$OUT/check.ipa" "$OUT/check.json"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --prerelease --latest=false --title "$TAG" --target "$GITHUB_SHA" \
+              --notes "Compilación interna de pruebas."
+          fi
+          # el IPA tiene nombre por compilación: un teléfono que lea el manifiesto antiguo mientras sube
+          # el nuevo sigue recibiendo el IPA que ese manifiesto nombra, entero
+          mv "$OUT/i.bin" "$OUT/i$RUN.bin"
+          gh release upload "$TAG" "$OUT/i$RUN.bin" --clobber
+          gh release upload "$TAG" "$OUT/m.bin" --clobber
+          for old in $(gh release view "$TAG" --json assets --jq '.assets[].name' | grep -E '^i[0-9]*\.bin$' | grep -vx "i$RUN.bin" || true); do
+            gh release delete-asset "$TAG" "$old" --yes || true
+          done
+          echo "### Beta iOS $base-beta.$RUN subida" >> "$GITHUB_STEP_SUMMARY"

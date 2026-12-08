@@ -33,6 +33,14 @@ struct ChatView: View {
                     .padding(.horizontal)
                     .padding(.top, 6)
             }
+            if let notice = vm.notice {
+                Text(verbatim: notice)
+                    .font(HudFont.mono(12))
+                    .foregroundStyle(Hud.cyan)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal)
+                    .padding(.top, 6)
+            }
             inputBar
         }
         .background(Hud.ink.ignoresSafeArea())

@@ -10,9 +10,12 @@ final class ChatViewModel: ObservableObject {
     @Published var errorText: String?
     @Published private(set) var isListening = false
     @Published private(set) var partialSpeech = ""
+    /// Aviso local de una línea (p. ej. el canal beta activado). No se guarda en el historial.
+    @Published var notice: String?
 
     private var history: ChatHistory?
     private var streamTask: Task<Void, Never>?
+    private var noticeTask: Task<Void, Never>?
     private var listenTask: Task<Void, Never>?
     private var recognizer: AppleSpeechRecognizer?
     /// Sube en cada «borrar»: las respuestas de turnos anteriores se descartan.
@@ -29,6 +32,23 @@ final class ChatViewModel: ObservableObject {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isStreaming, let history else { return }
 
+        // El código de beta: se comprueba en silencio; ni va a la IA ni al historial.
+        if Beta.looksLikeCode(text) {
+            draft = ""
+            Task { [weak self] in
+                let why = await Beta.unlock(text)
+                guard let self else { return }
+                if why == nil {
+                    await UpdateChecker.shared.refreshBeta()
+                    self.showNotice("Canal beta activado. Míralo en Actualizaciones.")
+                } else {
+                    self.showNotice(why ?? "Código no válido")
+                }
+            }
+            return
+        }
+
+        notice = nil
         let user = ChatMessage(role: "user", content: text)
         draft = ""
         errorText = nil
@@ -61,6 +81,17 @@ final class ChatViewModel: ObservableObject {
     /// Cancela la respuesta en curso; lo recibido hasta ahora se conserva.
     func cancelStreaming() {
         streamTask?.cancel()
+    }
+
+    /// Muestra un aviso local unos segundos.
+    private func showNotice(_ text: String) {
+        notice = text
+        noticeTask?.cancel()
+        noticeTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 6_000_000_000)
+            guard !Task.isCancelled else { return }
+            self?.notice = nil
+        }
     }
 
     func clearHistory() {
