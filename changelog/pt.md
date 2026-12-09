@@ -425,3 +425,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - Aviso do sistema quando tem versão nova.
 - **Novidades fechadas:** cada versão aparece fechada, com quantas mudanças traz; toque para ler.
 - “Fale com ela” mais fluido.
+## 1.14.0
+
+- **✨ Novidade:** ordene a música por nome, data ou artista, inverta a ordem, embaralhe a lista e repita uma faixa ou a lista inteira.
+

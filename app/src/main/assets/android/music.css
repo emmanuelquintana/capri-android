@@ -432,3 +432,7 @@ html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='
 .music-now.is-compact > .music-row .music-btn { min-width: 40px; padding: 6px 8px; }
 .music-now.is-compact > .music-row .music-btn:first-child, .music-now.is-compact > .music-row .music-btn[title='Rewind'] { display: none; }
 .music-tracks { padding-bottom: 20px; }
+.music-order { align-items: center; justify-content: flex-end; gap: 6px; margin: 6px 0; }
+.music-order select { max-width: 10rem; min-height: 34px; padding: 6px 8px; background: var(--m-ink-2); color: var(--m-paper); border: 1px solid var(--m-line-strong); font: 600 11px/1 var(--m-mono); }
+.music-order .music-btn { min-width: 34px; min-height: 34px; padding: 5px 8px; }
+.music-order .music-btn.is-on { color: var(--m-green); border-color: var(--m-green); }

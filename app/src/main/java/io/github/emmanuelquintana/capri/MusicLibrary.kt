@@ -178,7 +178,7 @@ object MusicLibrary {
             val queue = requested?.let { a -> (0 until minOf(a.length(), LIMIT)).mapNotNull { i ->
                 a.optString(i).takeIf { it in available }
             }.distinct() }?.takeIf { args.optString("id") in it }
-            check(MusicService.send(c, "play", args.optString("id"), queue = queue))
+            check(MusicService.send(c, "play", args.optString("id"), queue = queue, repeat = args.optString("repeat").takeIf { it in setOf("none", "one", "all") }))
         }
         "control" -> check(MusicService.send(c, args.optString("action"), ms = args.optLong("ms")))
         "remove" -> remove(c, args.optString("id"))
