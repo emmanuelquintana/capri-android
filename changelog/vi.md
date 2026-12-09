@@ -163,4 +163,5 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.14.0
 
 - **✨ Mới:** chọn cả thư mục, nhập tối đa 2.000 bài hát và tự cập nhật thư viện khi có tệp mới.
+- **Mới:** thêm video tương thích và nghe ở chế độ chỉ âm thanh ngay cả khi tắt màn hình.
 

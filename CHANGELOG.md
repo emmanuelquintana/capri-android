@@ -7,6 +7,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 
 - **✨ Novedades**
 - **Música local:** elige una carpeta completa, importa hasta 2.000 canciones y actualiza la biblioteca cuando aparecen archivos nuevos.
+- **Reproductor:** añade vídeos compatibles y escúchalos en modo solo audio, incluso con la pantalla apagada.
 
 ## 1.13.11
 

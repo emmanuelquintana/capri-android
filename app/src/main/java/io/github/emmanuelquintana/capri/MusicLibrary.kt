@@ -12,8 +12,8 @@ import java.text.Normalizer
 import java.util.UUID
 
 object MusicLibrary {
-    data class Track(val id: String, val title: String, val uri: String) {
-        fun json() = JSONObject().put("id", id).put("title", title)
+    data class Track(val id: String, val title: String, val uri: String, val video: Boolean = false) {
+        fun json() = JSONObject().put("id", id).put("title", title).put("video", video)
     }
 
     private const val LIMIT = 2000
@@ -23,7 +23,7 @@ object MusicLibrary {
         val items = runCatching { JSONArray(prefs(c).getString("library", "[]")) }.getOrDefault(JSONArray())
         return (0 until items.length()).mapNotNull { index ->
             val item = items.optJSONObject(index) ?: return@mapNotNull null
-            Track(item.optString("id"), item.optString("title"), item.optString("uri"))
+            Track(item.optString("id"), item.optString("title"), item.optString("uri"), item.optBoolean("video", false))
                 .takeIf { it.id.isNotEmpty() && it.uri.isNotEmpty() }
         }
     }
@@ -46,10 +46,11 @@ object MusicLibrary {
                 val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
                     if (it.moveToFirst()) it.getString(0) else null
                 } ?: return@runCatching
-                if (resolver.getType(uri)?.startsWith("audio/") != true &&
-                    !name.matches(Regex("(?i).+\\.(mp3|m4a|m4b|aac|wav|ogg|oga|opus|flac|wma|amr|3gp|mka|weba)"))) return@runCatching
+                val mime = resolver.getType(uri).orEmpty()
+                val video = mime.startsWith("video/") || name.matches(Regex("(?i).+\\.(mp4|webm|mkv|avi|3gp|mov|m4v)"))
+                if (!mime.startsWith("audio/") && !video && !name.matches(Regex("(?i).+\\.(mp3|m4a|m4b|aac|wav|ogg|oga|opus|flac|wma|amr|mka|weba)"))) return@runCatching
                 resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                tracks += Track(UUID.randomUUID().toString(), name.substringBeforeLast('.').take(180), uri.toString())
+                tracks += Track(UUID.randomUUID().toString(), name.substringBeforeLast('.').take(180), uri.toString(), video)
             }
         }
         save(c, tracks)
@@ -76,7 +77,7 @@ object MusicLibrary {
                     val mime = cursor.getString(mimeCol).orEmpty()
                     val child = DocumentsContract.buildDocumentUriUsingTree(tree, childId)
                     if (mime == DocumentsContract.Document.MIME_TYPE_DIR) walk(child)
-                    else if (mime.startsWith("audio/") || mime == "application/octet-stream") found += child
+                    else if (mime.startsWith("audio/") || mime.startsWith("video/") || mime == "application/octet-stream") found += child
                 }
             }
         }

@@ -171,7 +171,7 @@ class MusicTab(private val activity: Activity) {
                         @Suppress("DEPRECATION")
                         activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*")
                             // (1.13.3) some phones file their songs as «octet-stream» or «ogg»: with only audio/* those came out grey
-                            .putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("audio/*", "application/ogg", "application/x-flac", "application/octet-stream"))
+                            .putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("audio/*", "video/*", "application/ogg", "application/x-flac", "application/octet-stream"))
                             .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true), PageActivity.PICK_MUSIC)
                     }
                     reply(id, result.map { true })

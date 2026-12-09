@@ -411,4 +411,5 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.14.0
 
 - **✨ Nouveauté :** choisis un dossier entier, importe jusqu’à 2 000 titres et actualise la bibliothèque quand de nouveaux fichiers arrivent.
+- **Nouveauté :** ajoute des vidéos compatibles et écoute-les en mode audio seul, même écran éteint.
 

@@ -411,4 +411,5 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.14.0
 
 - **✨ Novidade:** escolha uma pasta inteira, importe até 2.000 músicas e atualize a biblioteca quando surgirem arquivos novos.
+- **Novidade:** adicione vídeos compatíveis e ouça-os no modo somente áudio, mesmo com a tela apagada.
 
