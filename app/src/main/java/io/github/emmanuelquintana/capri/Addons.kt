@@ -48,10 +48,9 @@ object Addons {
         val file = clean(name) ?: return false
         if (!File(dir(service), file).isFile) return false
         val uri = ApkProvider.addon(service, file)
-        val view = Intent(Intent.ACTION_VIEW)
-            .setDataAndType(uri, "application/octet-stream")
-            .setClipData(ClipData.newRawUri("", uri))
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        val view = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/octet-stream")
+        view.clipData = ClipData.newRawUri("", uri)
+        view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
         if (runCatching { service.startActivity(Intent(view).setPackage(MINECRAFT)) }.isSuccess) return true
         return runCatching { service.startActivity(Intent.createChooser(view, file).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
     }
