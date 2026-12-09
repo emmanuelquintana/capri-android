@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.14.0
+
+- **✨ Novedades**
+- **Estados de ánimo:** Capri ahora tiene ánimo propio (feliz, enojada, triste o aburrida) según cómo la trates y cuánto juegues con ella; cambia su forma de hablar y su color, y puedes apagarlo en Ajustes.
+
 ## 1.13.11
 
 - **🛠 Errores corregidos**

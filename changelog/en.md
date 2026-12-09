@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.14.0
+
+- **✨ What's new**
+- **Moods:** Capri now has moods of her own (happy, angry, sad or bored) depending on how you treat her and how much you play with her; it changes how she talks and her colour, and you can turn it off in Settings.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**
