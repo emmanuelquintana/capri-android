@@ -1141,4 +1141,5 @@
     <string name="ears_onlyme_quiet">Something else is playing: wait for silence and say it again.</string>
     <string name="ears_onlyme_longer">Too short: say a longer sentence (2 seconds), like “Capri, I want you to learn my voice”.</string>
     <string name="ears_onlyme_nomodel">Downloading the voice model (13 MB)… say it again in a minute.</string>
+    <string name="chat_generated_image">Generated image. Tap to save or share.</string>
 </resources>

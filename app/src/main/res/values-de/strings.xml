@@ -1129,4 +1129,5 @@
     <string name="ears_onlyme_quiet">Es läuft noch etwas: warte auf Stille und sag es nochmal.</string>
     <string name="ears_onlyme_longer">Zu kurz: sag einen längeren Satz (2 Sekunden), z. B. „Capri, ich möchte, dass du meine Stimme lernst“.</string>
     <string name="ears_onlyme_nomodel">Stimmmodell (13 MB) wird geladen … sag es in einer Minute nochmal.</string>
+    <string name="chat_generated_image">Erstelltes Bild. Tippen zum Speichern oder Teilen.</string>
 </resources>

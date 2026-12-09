@@ -1140,4 +1140,5 @@
     <string name="ears_onlyme_quiet">Quelque chose d\'autre joue : attends le silence et redis-le.</string>
     <string name="ears_onlyme_longer">Trop court : dis une phrase plus longue (2 secondes), comme « Capri, je veux que tu apprennes ma voix ».</string>
     <string name="ears_onlyme_nomodel">Téléchargement du modèle de voix (13 Mo)… redis-le dans une minute.</string>
+    <string name="chat_generated_image">Image créée. Touchez pour enregistrer ou partager.</string>
 </resources>

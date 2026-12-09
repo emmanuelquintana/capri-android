@@ -356,3 +356,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - Aviso do sistema quando tem versão nova.
 - **Novidades fechadas:** cada versão aparece fechada, com quantas mudanças traz; toque para ler.
 - “Fale com ela” mais fluido.
+## 1.14.0
+
+- **✨ Novidades**
+- **Imagens com IA:** peça uma imagem à Capri; ela aparece no chat e pode ser salva ou compartilhada.

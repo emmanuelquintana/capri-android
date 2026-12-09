@@ -13,6 +13,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Ajustes de voz más claros:** ahora te avisamos que «Muy estricto» y «Solo mi voz» pueden no reconocerte con otro tono, distancia, audífonos o ruido, y puedes volver a lo recomendado con un toque.
 - **Ajedrez:** ahora puedes elegir seis niveles de dificultad. Capri piensa con una profundidad distinta en cada nivel y corta la búsqueda a tiempo para que la partida siga respondiendo.
 - **Modo gamer:** ahora tienes un optimizador honesto para aligerar Capri y un bloc de notas rápido que se guarda en el teléfono.
+- **Imágenes con IA:** pídele a Capri que cree una imagen; aparece en el chat y puedes abrirla para guardarla o compartirla.
 
 ## 1.13.11
 

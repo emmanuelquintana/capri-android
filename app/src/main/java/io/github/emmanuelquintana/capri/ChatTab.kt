@@ -1,6 +1,9 @@
 package io.github.emmanuelquintana.capri
 
 import android.app.Activity
+import android.content.Intent
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.provider.Settings
 import android.text.InputType
 import android.view.Gravity
@@ -417,6 +420,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             tb.text = r.text
             ((tb.parent as? LinearLayout)?.getChildAt(0) as? ImageView)?.let { img -> ui.face(r.face)?.let { img.setImageBitmap(it) } }
             ui.glitchIn(tb)
+            if (r.image.isNotBlank()) showGeneratedImage(r.image, tb.parent as? LinearLayout)
             // (1.11.8) her voice's line under it (hidden until her voice says how it goes)
             val row = tb.parent as? View
             if (r.ok && row != null) {
@@ -436,5 +440,24 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         ui.face(r.face)?.let { headFace.setImageBitmap(it) }
         status()
         scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+    }
+
+    /** Pollinations/custom image results are downloaded off the UI thread. Tapping opens the
+     * system viewer, which provides the standard save/share actions without extra permissions. */
+    private fun showGeneratedImage(url: String, row: LinearLayout?) {
+        if (row == null || !url.startsWith("https://", true)) return
+        val image = ImageView(a).apply {
+            adjustViewBounds = true
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            contentDescription = a.getString(R.string.chat_generated_image)
+            setPadding(ui.dpi(6), ui.dpi(6), ui.dpi(6), ui.dpi(6))
+            setOnClickListener { runCatching { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } }
+        }
+        row.addView(image, 0, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(260)))
+        Threads.make {
+            runCatching { java.net.URL(url).openStream().use { BitmapFactory.decodeStream(it) } }.getOrNull()?.let { bitmap ->
+                a.runOnUiThread { image.setImageBitmap(bitmap) }
+            }
+        }.start()
     }
 }

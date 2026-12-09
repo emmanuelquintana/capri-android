@@ -1125,4 +1125,5 @@
     <string name="ears_onlyme_quiet">他の音が鳴っています。静かになってからもう一度言ってね。</string>
     <string name="ears_onlyme_longer">短すぎます。2秒ほどの長めの文で言ってね。例：「カプリ、私の声を覚えてほしいな」</string>
     <string name="ears_onlyme_nomodel">声のモデル（13MB）をダウンロード中…1分後にもう一度言ってね。</string>
+    <string name="chat_generated_image">生成画像。タップして保存または共有。</string>
 </resources>

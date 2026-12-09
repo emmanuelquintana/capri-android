@@ -1129,4 +1129,5 @@
     <string name="ears_onlyme_quiet">Sta suonando altro: aspetta il silenzio e dillo di nuovo.</string>
     <string name="ears_onlyme_longer">Troppo breve: di\' una frase più lunga (2 secondi), come «Capri, voglio che impari la mia voce».</string>
     <string name="ears_onlyme_nomodel">Scarico il modello vocale (13 MB)… dillo di nuovo fra un minuto.</string>
+    <string name="chat_generated_image">Immagine generata. Tocca per salvare o condividere.</string>
 </resources>

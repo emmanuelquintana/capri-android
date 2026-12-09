@@ -14,6 +14,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Chess:** choose from six difficulty levels. Capri searches deeper as the level rises while keeping each move responsive.
 - **✨ New**
 - **Gamer mode:** use an honest optimizer to lighten Capri and a quick notepad saved on your phone.
+- **✨ New**
+- **AI images:** ask Capri to create a picture; it appears in chat and you can open it to save or share.
 
 ## 1.13.11
 
