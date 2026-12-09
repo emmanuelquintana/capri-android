@@ -114,3 +114,4 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 - **✨ Tính năng mới**
 - **Ảnh AI:** nhờ Capri tạo ảnh; ảnh hiện trong chat để bạn lưu hoặc chia sẻ.
+- **Giọng nói cục bộ:** kết nối máy chủ tương thích OpenAI trong Cài đặt › Giọng nói và kiểm tra; khóa chỉ ở thiết bị.

@@ -110,3 +110,4 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 
 - **✨ Neu**
 - **KI-Bilder:** Bitte Capri um ein Bild; es erscheint im Chat und kann gespeichert oder geteilt werden.
+- **Lokale Stimme:** Verbinde in Einstellungen › Stimme einen OpenAI-kompatiblen Server und teste ihn; der Schlüssel bleibt auf dem Gerät.

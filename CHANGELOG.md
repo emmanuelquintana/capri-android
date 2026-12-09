@@ -14,6 +14,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Ajedrez:** ahora puedes elegir seis niveles de dificultad. Capri piensa con una profundidad distinta en cada nivel y corta la búsqueda a tiempo para que la partida siga respondiendo.
 - **Modo gamer:** ahora tienes un optimizador honesto para aligerar Capri y un bloc de notas rápido que se guarda en el teléfono.
 - **Imágenes con IA:** pídele a Capri que cree una imagen; aparece en el chat y puedes abrirla para guardarla o compartirla.
+- **Voz local:** conecta un servidor compatible con OpenAI desde Ajustes › Voz y prueba la conexión; la clave queda en tu dispositivo.
 
 ## 1.13.11
 

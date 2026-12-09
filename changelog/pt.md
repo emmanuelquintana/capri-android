@@ -360,3 +360,4 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 
 - **✨ Novidades**
 - **Imagens com IA:** peça uma imagem à Capri; ela aparece no chat e pode ser salva ou compartilhada.
+- **Voz local:** conecte um servidor compatível com OpenAI em Ajustes › Voz e teste; a chave fica no dispositivo.

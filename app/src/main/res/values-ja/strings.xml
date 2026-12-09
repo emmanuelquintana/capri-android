@@ -1126,4 +1126,5 @@
     <string name="ears_onlyme_longer">短すぎます。2秒ほどの長めの文で言ってね。例：「カプリ、私の声を覚えてほしいな」</string>
     <string name="ears_onlyme_nomodel">声のモデル（13MB）をダウンロード中…1分後にもう一度言ってね。</string>
     <string name="chat_generated_image">生成画像。タップして保存または共有。</string>
+    <string name="local_voice_api">ローカル／自分の音声サーバー</string><string name="local_voice_api_how">任意のOpenAI互換音声サーバー。HTTPはこの端末（127.0.0.1）のみ、他の端末はHTTPSを使います。キーは端末内だけに保存します。</string><string name="local_voice_url_hint">サーバーURL</string><string name="local_voice_model_hint">モデル（任意）</string><string name="local_voice_key_hint">キー（任意）</string><string name="local_voice_save">この端末に保存</string><string name="local_voice_test">接続をテスト</string><string name="local_voice_saved">この端末に保存しました。</string><string name="local_voice_bad_url">HTTPSまたはhttp://127.0.0.1（パスなし）を使ってください。</string><string name="local_voice_ok">接続できます。</string>
 </resources>

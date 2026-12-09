@@ -1141,4 +1141,14 @@
     <string name="ears_onlyme_longer">Muy corto: di una frase más larga (2 segundos), como «Capri, quiero que aprendas mi voz».</string>
     <string name="ears_onlyme_nomodel">Descargando el modelo de voz (13 MB)… dilo otra vez en un minuto.</string>
     <string name="chat_generated_image">Imagen generada. Toca para guardar o compartir.</string>
+    <string name="local_voice_api">Servidor de voz local o propio</string>
+    <string name="local_voice_api_how">Servidor opcional compatible con OpenAI para reconocer y sintetizar voz. HTTP solo se permite en este teléfono (127.0.0.1); usa HTTPS en otro dispositivo. La clave se queda aquí.</string>
+    <string name="local_voice_url_hint">URL del servidor (por ejemplo https://voz.ejemplo)</string>
+    <string name="local_voice_model_hint">Modelo (opcional)</string>
+    <string name="local_voice_key_hint">Clave (opcional)</string>
+    <string name="local_voice_save">Guardar en este dispositivo</string>
+    <string name="local_voice_test">Probar conexión</string>
+    <string name="local_voice_saved">Guardado en este dispositivo.</string>
+    <string name="local_voice_bad_url">Usa HTTPS o http://127.0.0.1 (sin ruta).</string>
+    <string name="local_voice_ok">La conexión funciona.</string>
 </resources>

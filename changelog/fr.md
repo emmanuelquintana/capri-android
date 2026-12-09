@@ -360,3 +360,4 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 
 - **✨ Nouveautés**
 - **Images IA :** demande une image à Capri ; elle apparaît dans le chat et peut être enregistrée ou partagée.
+- **Voix locale :** connectez un serveur compatible OpenAI dans Réglages › Voix et testez-le ; la clé reste sur l’appareil.
