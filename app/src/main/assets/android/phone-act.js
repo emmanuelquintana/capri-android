@@ -230,13 +230,12 @@ export function confirmAsk(said, lang) {
   return { line: t.sent, face: 'laugh' };
 }
 
-/** "busca zapatos en Amazon" → her line now; the search opens on the phone (search:do). null on the PC (normal chat). */
+/** "busca zapatos en Amazon" → her line now; the search opens on the phone (search:do). Same on the PC (opens in the browser). */
 export function searchAsk(said, lang) {
-  if (window.capriDesktop) return null;
   const q = searchParse(said);
   if (!q) return null;
   const t = tr(lang);
-  call('search:do', { engine: q.engine, query: q.query })
+  call('search:do', { engine: q.engine, query: q.query, lang })
     .then((ok) => { if (!ok) deliver(t.searchFail, 'aside'); })
     .catch(() => deliver(t.searchFail, 'aside'));
   return {
