@@ -14,6 +14,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Scacchi:** sei livelli di difficoltà. Capri calcola più in profondità senza rallentare la partita.
 - **Modalità gamer:** un ottimizzatore trasparente alleggerisce Capri e un blocco note rapido viene salvato sul telefono.
 - **Immagini IA:** chiedi a Capri di creare un’immagine; appare nella chat e puoi salvarla o condividerla.
+- **Addon di Minecraft:** chiedi a Capri «fammi un addon di Minecraft con una spada di fuoco»; lo crea con la tua IA, controlla che sia fatto bene, lo salva in Download e lo apre in Minecraft per importarlo.
 - **Voce locale:** collega un server compatibile OpenAI in Impostazioni › Voce e testalo; la chiave resta sul dispositivo.
 - **Lettore:** ordina la musica per nome, data o artista, inverti l’ordine, mescola la lista e ripeti un brano o tutta la lista.
 - **Musica locale:** scegli una cartella intera, importa fino a 2.000 brani e aggiorna la libreria quando arrivano nuovi file.

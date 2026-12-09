@@ -14,6 +14,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Xadrez:** seis níveis de dificuldade. Capri procura mais fundo em cada nível sem deixar a jogada travar.
 - **Modo gamer:** um otimizador honesto deixa a Capri mais leve e um bloco de notas rápido fica salvo no celular.
 - **Imagens com IA:** peça uma imagem à Capri; ela aparece no chat e pode ser salva ou compartilhada.
+- **Addons de Minecraft:** peça à Capri “faz um addon de Minecraft com uma espada de fogo”; ela cria com a sua IA, confere se está bem feito, salva em Downloads e abre no Minecraft para importar.
 - **Voz local:** conecte um servidor compatível com OpenAI em Ajustes › Voz e teste; a chave fica no dispositivo.
 - **Reprodutor:** ordene a música por nome, data ou artista, inverta a ordem, embaralhe a lista e repita uma faixa ou a lista inteira.
 - **Música local:** escolha uma pasta inteira, importe até 2.000 músicas e atualize a biblioteca quando surgirem arquivos novos.

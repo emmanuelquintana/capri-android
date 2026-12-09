@@ -14,6 +14,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Schach:** sechs Schwierigkeitsstufen. Capri sucht auf höheren Stufen tiefer, bleibt aber reaktionsschnell.
 - **Gamer-Modus:** Ein ehrlicher Optimierer macht Capri leichter, und ein Notizblock wird auf dem Handy gespeichert.
 - **KI-Bilder:** Bitte Capri um ein Bild; es erscheint im Chat und kann gespeichert oder geteilt werden.
+- **Minecraft-Addons:** Bitte Capri um „Mach mir ein Minecraft-Addon mit einem Feuerschwert“; sie baut es mit deiner KI, prüft, ob es richtig gemacht ist, speichert es in Downloads und öffnet es in Minecraft zum Importieren.
 - **Lokale Stimme:** Verbinde in Einstellungen › Stimme einen OpenAI-kompatiblen Server und teste ihn; der Schlüssel bleibt auf dem Gerät.
 - **Player:** Musik nach Name, Datum oder Interpret sortieren, die Richtung ändern, die Liste mischen und einen Titel oder die ganze Liste wiederholen.
 - **Lokale Musik:** einen ganzen Ordner auswählen, bis zu 2.000 Titel importieren und die Bibliothek bei neuen Dateien aktualisieren.

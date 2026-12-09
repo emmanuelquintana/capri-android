@@ -171,6 +171,10 @@ class HostBridge(private val service: CapriService) {
         "home:status" -> HomeAssistant.status(service)
         "home:request" -> obj(args).let { a -> HomeAssistant.request(service, a.optString("method", "GET"), a.optString("path"), a.optString("body").takeIf { b -> b.isNotEmpty() && b != "null" }) }
 
+        // (1.14.0) a Minecraft addon Capri made from your chat (minecraft.js): saved to Downloads and opened (Addons.kt)
+        "addon:save" -> obj(args).let { a -> Addons.save(service, a.optString("name"), a.optString("b64")) }
+        "addon:open" -> obj(args).let { a -> Addons.open(service, a.optString("name")) }
+
         // (1.14.0) "llama a mamá": the contacts (read here, decided in call-core.js) and the dialer (Contacts.kt)
         "contacts:status" -> Contacts.allowed(service)
         "contacts:list" -> Contacts.list(service)

@@ -15,6 +15,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Ajedrez:** ahora puedes elegir seis niveles de dificultad. Capri piensa con una profundidad distinta en cada nivel y corta la búsqueda a tiempo para que la partida siga respondiendo.
 - **Modo gamer:** ahora tienes un optimizador honesto para aligerar Capri y un bloc de notas rápido que se guarda en el teléfono.
 - **Imágenes con IA:** pídele a Capri que cree una imagen; aparece en el chat y puedes abrirla para guardarla o compartirla.
+- **Addons de Minecraft:** pídele a Capri «hazme un addon de Minecraft con una espada de fuego»; ella lo crea con tu IA, comprueba que esté bien hecho, lo guarda en Descargas y lo abre en Minecraft para importarlo.
 - **Voz local:** conecta un servidor compatible con OpenAI desde Ajustes › Voz y prueba la conexión; la clave queda en tu dispositivo.
 - **Reproductor:** ordena tus canciones por nombre, fecha o artista, cambia el sentido, mezcla la lista y repite una canción o toda la lista.
 - **Música local:** elige una carpeta completa, importa hasta 2.000 canciones y actualiza la biblioteca cuando aparecen archivos nuevos.
