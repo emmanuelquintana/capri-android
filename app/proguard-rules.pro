@@ -23,3 +23,7 @@
 -if class androidx.credentials.CredentialManager
 -keep class androidx.credentials.playservices.** { *; }
 -keep class com.google.android.libraries.identity.googleid.** { *; }
+
+# (1.14.0) sherpa-onnx (neural ears): its native library reads every field and constructor of these classes by name,
+# including the ones Kotlin never uses (shrinking removed `maxSpeechDuration` and the voice detector failed to start)
+-keep class com.k2fsa.sherpa.onnx.** { *; }

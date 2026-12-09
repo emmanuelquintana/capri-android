@@ -48,7 +48,7 @@ async function boot() {
     startConfig,
     loadImage('../../assets/capri/capri-full.png'),
     // Android: only when she starts with it (not when she starts put away); let go once it's played
-    startConfig.then((cfg) => (cfg.visible === false ? null : loadIntro())),
+    startConfig.then((cfg) => (cfg.visible === false || cfg.motion === 'off' ? null : loadIntro())),
     ...CUTINS.map((name) => loadImage(`../../assets/capri/cutin-${name}.png`)),
     document.fonts.load('600 16px "Chakra Petch"'),
     document.fonts.load('400 11px "JetBrains Mono"'),
@@ -57,7 +57,11 @@ async function boot() {
   // her animations: like Windows, full or reduced (her menu)
   const applyMotion = (setting) => {
     reducedMotion.setting = setting || 'auto';
-    document.documentElement.dataset.motion = reducedMotion.matches ? 'reduced' : 'full';
+    document.documentElement.dataset.motion = reducedMotion.still ? 'off' : reducedMotion.matches ? 'reduced' : 'full';
+    if (reducedMotion.still) {
+      window.dev?.poses?.end?.();
+      window.dev?.fx?.clear?.();
+    }
   };
   applyMotion(config.motion);
   reducedMotion.onSystemChange(() => applyMotion(reducedMotion.setting));

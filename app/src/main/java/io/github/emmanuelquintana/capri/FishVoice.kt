@@ -13,7 +13,9 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
 import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.Semaphore
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -38,7 +40,8 @@ object FishVoice {
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
     private val generation = AtomicLong(0)
     @Volatile private var track: AudioTrack? = null
-    @Volatile private var conn: HttpURLConnection? = null
+    private val active = java.util.concurrent.ConcurrentHashMap.newKeySet<HttpURLConnection>()
+    private val fetcher = Executors.newCachedThreadPool(Threads.factory)
     @Volatile private var feedQueue: LinkedBlockingQueue<String>? = null
     @Volatile private var feedTicket = 0L
     private const val END_OF_ANSWER = "\u0000end"
@@ -46,11 +49,27 @@ object FishVoice {
 
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    fun key(c: Context): String = prefs(c).getString("key", null)?.let { Store(c).open(it) }.orEmpty()
-    fun hasKey(c: Context) = !prefs(c).getString("key", null).isNullOrEmpty()
+    /**
+     * (1.13.0, Emma: "implementa lo de ElevenLabs") the cloud service behind this voice: Fish Audio (hers, with Capri's own
+     * voice) or ElevenLabs (your own key and the ID of a voice from your account). Same events, same wiring: both are "fish".
+     */
+    const val ELEVEN = "eleven"
+    private const val ELEVEN_API = "https://api.elevenlabs.io/v1"
+    private const val ELEVEN_MODEL = "eleven_flash_v2_5"
+    @Volatile private var providerNow = "fish"
+    fun provider(c: Context): String = (if (prefs(c).getString("provider", null) == ELEVEN) ELEVEN else "fish").also { providerNow = it }
+    fun setProvider(c: Context, p: String) { prefs(c).edit().putString("provider", if (p == ELEVEN) ELEVEN else "fish").apply(); Account.changed(c); providerNow = if (p == ELEVEN) ELEVEN else "fish"; restUntil = 0L }
+    private fun keyName(c: Context) = if (provider(c) == ELEVEN) "elevenKey" else "key"
+
+    fun key(c: Context): String = prefs(c).getString(keyName(c), null)?.let { Store(c).open(it) }.orEmpty()
+    fun hasKey(c: Context) = !prefs(c).getString(keyName(c), null).isNullOrEmpty()
     fun on(c: Context) = hasKey(c) && prefs(c).getBoolean("on", true)
-    fun setOn(c: Context, on: Boolean) = prefs(c).edit().putBoolean("on", on).apply()
-    fun forget(c: Context) = prefs(c).edit().clear().apply()
+    fun setOn(c: Context, on: Boolean) { prefs(c).edit().putBoolean("on", on).apply(); Account.changed(c) }
+    /** Your key (and voice) of the service in use; the other service's stay. */
+    fun forget(c: Context) {
+        val e = provider(c) == ELEVEN
+        prefs(c).edit().remove(if (e) "elevenKey" else "key").also { if (e) it.remove("elevenVoice") else it.remove("voice") }.apply()
+    }
 
     /** The voice you pasted (any Fish Audio voice), else hers. */
     /** (1.12.0, Emma) which of Fish's models she speaks with: the free one unless you pick another. */
@@ -58,17 +77,18 @@ object FishVoice {
     val MODELS = listOf(FREE, "s2.1-pro")
     @Volatile private var modelNow = FREE
     fun model(c: Context): String = (prefs(c).getString("model", null)?.takeIf { it in MODELS } ?: FREE).also { modelNow = it }
-    fun setModel(c: Context, m: String) { prefs(c).edit().putString("model", m).apply(); modelNow = m }
+    fun setModel(c: Context, m: String) { prefs(c).edit().putString("model", m).apply(); Account.changed(c); modelNow = m }
 
-    fun customVoice(c: Context) = prefs(c).getString("voice", null).orEmpty()
-    fun setCustomVoice(c: Context, id: String) = prefs(c).edit().putString("voice", id.trim()).apply()
+    private fun voiceName(c: Context) = if (provider(c) == ELEVEN) "elevenVoice" else "voice"
+    fun customVoice(c: Context) = prefs(c).getString(voiceName(c), null).orEmpty()
+    fun setCustomVoice(c: Context, id: String) { prefs(c).edit().putString(voiceName(c), id.trim()).apply(); Account.changed(c) }
     fun voiceFor(c: Context, lang: String): String =
-        customVoice(c).ifEmpty { CAPRI[lang.substringBefore('-')].orEmpty().ifEmpty { CAPRI["en"].orEmpty().ifEmpty { CAPRI["es"].orEmpty() } } }
+        customVoice(c).ifEmpty { if (provider(c) == ELEVEN) "" else CAPRI[lang.substringBefore('-')].orEmpty().ifEmpty { CAPRI["en"].orEmpty().ifEmpty { CAPRI["es"].orEmpty() } } }
     fun hasCapri(lang: String) = CAPRI[lang.substringBefore('-')].orEmpty().isNotEmpty()
 
     /** Ready to answer in [lang] now: a key, a voice, switched on, and internet (and it didn't just fail). */
     fun usable(c: Context, lang: String): Boolean =
-        model(c).isNotEmpty() && on(c) && voiceFor(c, lang).isNotEmpty() && android.os.SystemClock.elapsedRealtime() >= restUntil && online(c)
+        provider(c).isNotEmpty() && model(c).isNotEmpty() && on(c) && voiceFor(c, lang).isNotEmpty() && android.os.SystemClock.elapsedRealtime() >= restUntil && online(c)
 
     /** After a failure her other voice answers a while: 10 minutes for a key or credit problem, 1 for the network. */
     @Volatile private var restUntil = 0L
@@ -83,7 +103,7 @@ object FishVoice {
         else -> "ok"
     }
     fun rest(why: String) {
-        restUntil = android.os.SystemClock.elapsedRealtime() + if (why == "fish:key" || why == "fish:credit") 600_000L else 60_000L
+        restUntil = android.os.SystemClock.elapsedRealtime() + if (why == "fish:key" || why == "fish:credit") 600_000L else 15_000L // (1.13.7: was 60 s of the phone's voice after one blip)
     }
 
     private fun online(c: Context): Boolean = runCatching {
@@ -99,6 +119,7 @@ object FishVoice {
     fun setKey(c: Context, key: String): String? {
         val k = key.trim()
         model(c)
+        if (provider(c) == ELEVEN) return setElevenKey(c, k)
         if (k.length < 16) return "badkey"
         val code = runCatching {
             val h = open(k, JSONObject().put("text", "Hola.").put("format", "pcm").put("sample_rate", RATE))
@@ -106,11 +127,37 @@ object FishVoice {
         }.getOrElse { Diag.add("W", "voice $ID: key check: $it"); return it.message ?: "offline" }
         if (code != 200) Diag.add("W", "voice $ID: key check HTTP $code")
         return when (code) {
-            200 -> { prefs(c).edit().putString("key", Store(c).seal(k)).putBoolean("on", true).apply(); restUntil = 0L; Diag.add("I", "voice $ID: key saved"); null }
+            200 -> {
+                val sealed = runCatching { Store(c).seal(k) }.getOrElse { return it.message ?: "Keystore" }
+                prefs(c).edit().putString("key", sealed).putBoolean("on", true).apply()
+                restUntil = 0L
+                Diag.add("I", "voice $ID: key saved")
+                null
+            }
             401, 403 -> "badkey"
             402 -> "credit"
             else -> "HTTP $code"
         }
+    }
+
+    /** ElevenLabs: the key is checked asking who it is (a key without that permission still counts when it says so). */
+    private fun setElevenKey(c: Context, k: String): String? {
+        if (k.length < 16) return "badkey"
+        val (code, body) = runCatching {
+            val h = URL("$ELEVEN_API/user").openConnection() as HttpURLConnection
+            h.connectTimeout = 10_000; h.readTimeout = 15_000
+            h.setRequestProperty("xi-api-key", k)
+            h.setRequestProperty("User-Agent", "Capri-Android")
+            try { h.responseCode to (if (h.responseCode == 200) "" else h.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()) } finally { h.disconnect() }
+        }.getOrElse { Diag.add("W", "voice $ID: key check: $it"); return it.message ?: "offline" }
+        if (code != 200) Diag.add("W", "voice $ID: eleven key check HTTP $code")
+        val ok = code == 200 || (code == 401 && body.contains("missing_permissions"))
+        if (!ok) return if (code == 401 || code == 403) "badkey" else "HTTP $code"
+        val sealed = runCatching { Store(c).seal(k) }.getOrElse { return it.message ?: "Keystore" }
+        prefs(c).edit().putString("elevenKey", sealed).putBoolean("on", true).apply()
+        restUntil = 0L
+        Diag.add("I", "voice $ID: eleven key saved")
+        return null
     }
 
     /** What Fish said with an error ({"message": …, "status": …}), short, for her log. */
@@ -119,15 +166,16 @@ object FishVoice {
         runCatching { JSONObject(t).optString("message") }.getOrNull()?.ifEmpty { null } ?: t.take(160).ifEmpty { "no reason given" }
     }.getOrDefault("no reason given")
 
-    private fun open(key: String, body: JSONObject): HttpURLConnection {
-        val h = URL(API).openConnection() as HttpURLConnection
+    private fun open(key: String, body: JSONObject, eleven: String = ""): HttpURLConnection {
+        val h = URL(if (eleven.isNotEmpty()) "$ELEVEN_API/text-to-speech/${java.net.URLEncoder.encode(eleven, "UTF-8")}/stream?output_format=pcm_24000" else API)
+            .openConnection() as HttpURLConnection
         h.requestMethod = "POST"
         h.doOutput = true
         h.connectTimeout = 10_000
         h.readTimeout = 20_000
-        h.setRequestProperty("Authorization", "Bearer $key")
+        if (eleven.isNotEmpty()) h.setRequestProperty("xi-api-key", key) else h.setRequestProperty("Authorization", "Bearer $key")
         h.setRequestProperty("Content-Type", "application/json")
-        h.setRequestProperty("model", modelNow)
+        if (eleven.isEmpty()) h.setRequestProperty("model", modelNow)
         h.setRequestProperty("User-Agent", "Capri-Android")
         h.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
         return h
@@ -144,7 +192,8 @@ object FishVoice {
 
     fun cancel() {
         generation.incrementAndGet()
-        runCatching { conn?.disconnect() }
+        active.forEach { runCatching { it.disconnect() } }
+        active.clear()
         stopTrack()
     }
 
@@ -172,11 +221,12 @@ object FishVoice {
             if (!live()) return@execute
             val key = key(app)
             val voice = voiceFor(app, lang)
+            val eleven = provider(app) == ELEVEN
             if (key.isEmpty() || voice.isEmpty()) return@execute emit("VOICE_UNAVAILABLE", JSONObject().put("why", "fish:key"))
             emit("VOICE_PREPARING", JSONObject().put("pct", 0))
             val store = Store(app)
             val speed = store.configNumber("voiceRate", 1.0).coerceIn(0.5, 2.0)
-            val sentences = CapriNeural.split(text).toMutableList()
+            val sentences = java.util.concurrent.CopyOnWriteArrayList(CapriNeural.split(text))
             var ended = !streaming
             val more: () -> Boolean = more@{
                 var waited = 0
@@ -202,79 +252,125 @@ object FishVoice {
                 .setBufferSizeInBytes(maxOf(minBuffer, RATE)) // (half a second)
                 .build()
             t.setVolume(store.configNumber("voiceClipVolume", 1.0).toFloat().coerceIn(0f, 1f))
+            AudioRoutes.preferOutput(t)
             if (!live()) { t.release(); return@execute }
             track = t
             var frames = 0L
             var started = false
-            var n = -1
-            try {
-                while (true) {
-                    n++
-                    if (n > sentences.lastIndex && !more()) break
-                    if (!live()) break
-                    val body = JSONObject().put("text", sentences[n]).put("reference_id", voice).put("format", "pcm")
-                        .put("sample_rate", RATE).put("latency", "balanced").put("normalize", true)
-                        .put("language", if (lang.startsWith("es")) "es-MX" else lang)
-                        .put("prosody", JSONObject().put("speed", speed))
-                    // (1.12.0, Emma: "¿por qué falló Fish?") Fish says to retry 429 (too many at once on your account)
-                    // and 5xx (its servers busy) with a growing wait: twice, 1 s then 2 s, before her other voice
-                    var h = open(key, body)
-                    var tries = 0
-                    while (live() && tries < 2 && h.responseCode.let { it == 429 || it >= 500 }) {
-                        Diag.add("W", "voice $ID: HTTP ${h.responseCode} (${said(h)}), again in ${1 shl tries} s")
-                        h.disconnect()
-                        Thread.sleep(1000L shl tries)
-                        tries++
-                        h = open(key, body)
-                    }
-                    conn = h
-                    try {
-                        val code = h.responseCode
-                        if (code != 200) {
-                            val why = when (code) { 401, 403 -> "fish:key"; 402 -> "fish:credit"; 429 -> "fish:busy"; in 500..599 -> "fish:down"; else -> "fish:HTTP $code" }
-                            lastError = why
-                            Diag.add("W", "voice $ID: $why (HTTP $code: ${said(h)})")
-                            rest(why)
-                            if (!started) return@execute emit("VOICE_UNAVAILABLE", JSONObject().put("why", why))
-                            break
-                        }
-                        h.inputStream.use { input ->
-                            val buf = ByteArray(4096)
-                            var odd: Int = -1 // (a sample split between two reads)
-                            while (live()) {
-                                val r = input.read(buf)
-                                if (r < 0) break
-                                if (r == 0) continue
-                                var bytes = buf.copyOf(r)
-                                if (odd >= 0) { bytes = byteArrayOf(odd.toByte()) + bytes; odd = -1 }
-                                if (bytes.size % 2 == 1) { odd = bytes.last().toInt() and 0xff; bytes = bytes.copyOf(bytes.size - 1) }
-                                if (bytes.isEmpty()) continue
-                                if (!started) {
-                                    started = true
-                                    emit("VOICE_READY", JSONObject().put("pct", 0))
-                                    t.play()
-                                    watch(t, ticket, emit)
+            // (1.13.0, Emma: "tarda en decir la siguiente frase") the next sentences are asked for while the
+            // current one is still sounding: a second thread makes the requests (up to two ahead, on a kept-alive
+            // connection) and this one only plays what is ready, so there is no wait between one sentence and the next.
+            val ready = LinkedBlockingQueue<Any>()
+            val ahead = Semaphore(2)
+            val total = AtomicInteger(0)
+            val askedAt = android.os.SystemClock.elapsedRealtime()
+            fetcher.execute {
+                var n = -1
+                try {
+                    while (live()) {
+                        n++
+                        if (n > sentences.lastIndex && !more()) break
+                        if (!live()) break
+                        while (live() && !ahead.tryAcquire(200, TimeUnit.MILLISECONDS)) { /* the player is behind */ }
+                        if (!live()) break
+                        val sentence = sentences[n]
+                        val body = if (eleven) JSONObject().put("text", sentence).put("model_id", ELEVEN_MODEL)
+                            .put("voice_settings", JSONObject().put("speed", speed.coerceIn(0.7, 1.2)))
+                        else JSONObject().put("text", sentence).put("reference_id", voice).put("format", "pcm")
+                            .put("sample_rate", RATE).put("latency", "balanced").put("normalize", true)
+                            .put("language", if (lang.startsWith("es")) "es-MX" else lang)
+                            .put("prosody", JSONObject().put("speed", speed))
+                        val voiceId = if (eleven) voice else ""
+                        // (1.12.0, Emma: "¿por qué falló Fish?") Fish says to retry 429 (too many at once on your account)
+                        // and 5xx (its servers busy) with a growing wait: twice, 1 s then 2 s, before her other voice
+                        // (1.13.7, community: "se corta", "por un momento se le cambió la voz") a dropped connection on ONE sentence
+                        // (a timeout, a reset) is tried again twice before the answer is given up; before, it ended the whole answer
+                        // and her cloud voice rested, so the next answers came in the phone's voice
+                        var attempt = 0
+                        while (true) {
+                            try {
+                        var h = open(key, body, voiceId)
+                            active.add(h)
+                            var tries = 0
+                            while (live() && tries < 2 && h.responseCode.let { it == 429 || it >= 500 }) {
+                                Diag.add("W", "voice $ID: HTTP ${h.responseCode} (${said(h)}), again in ${1 shl tries} s")
+                                active.remove(h); h.disconnect()
+                                Thread.sleep(1000L shl tries)
+                                tries++
+                                h = open(key, body, voiceId)
+                                active.add(h)
+                            }
+                            var ok = false
+                            try {
+                                val code = h.responseCode
+                                if (code != 200) {
+                                    val why = when (code) { 401, 403 -> "fish:key"; 402 -> "fish:credit"; 429 -> "fish:busy"; in 500..599 -> "fish:down"; else -> "fish:HTTP $code" }
+                                    lastError = why
+                                    Diag.add("W", "voice $ID: $why (HTTP $code: ${said(h)})")
+                                    rest(why)
+                                    ready.put(Failed(why, null))
+                                    return@execute
                                 }
-                                var off = 0
-                                while (off < bytes.size && live()) {
-                                    val w = t.write(bytes, off, bytes.size - off, AudioTrack.WRITE_BLOCKING)
-                                    if (w <= 0) break
-                                    off += w
-                                }
-                                frames += bytes.size / 2
+                                // Fish returns raw 24 kHz PCM16. Buffer one sentence so malformed or clipped audio can
+                                // be rejected before it is heard, including odd tails.
+                                val bytes = h.inputStream.use { VoiceAudioGuard.readPcm16(it, RATE * 2 * 60, live) }
+                                ok = bytes != null // (read to its end: the connection goes back to the pool, no new handshake)
+                                if (bytes == null) return@execute
+                                if (n == 0) Diag.add("I", "voice $ID: first sentence ready in ${android.os.SystemClock.elapsedRealtime() - askedAt} ms (${sentence.length} letters)")
+                                total.set(sentences.size + if (ended) 0 else 1)
+                                ready.put(bytes)
+                            } finally {
+                                active.remove(h)
+                                if (!ok) h.disconnect()
+                            }
+                                    break
+                            } catch (e: java.io.IOException) {
+                                if (!live() || ++attempt > 2) throw e
+                                Diag.add("W", "voice $ID: sentence ${n + 1} again (${e.message ?: e.javaClass.simpleName})")
+                                Thread.sleep(600L * attempt)
                             }
                         }
-                    } finally {
-                        h.disconnect()
-                        conn = null
                     }
-                    if (started && (n < sentences.lastIndex || !ended)) {
-                        val pct = ((n + 1) * 100 / (sentences.size + if (ended) 0 else 1)).coerceIn(0, 99)
-                        emit("VOICE_PROGRESS", JSONObject().put("generating", true).put("pct", pct))
+                    ready.put(Finished)
+                } catch (e: Throwable) {
+                    if (live()) ready.put(Failed(if (e is IllegalArgumentException) "fish:audio" else "fish:net", e))
+                }
+            }
+            try {
+                var played = 0
+                while (true) {
+                    val item = ready.poll(250, TimeUnit.MILLISECONDS)
+                    if (!live()) break
+                    if (item == null) continue
+                    if (item === Finished) break
+                    if (item is Failed) {
+                        if (item.error == null) {
+                            if (!started) { stopTrack(); return@execute emit("VOICE_UNAVAILABLE", JSONObject().put("why", item.why)) }
+                            break
+                        }
+                        throw item.error
                     }
+                    val bytes = item as ByteArray
+                    ahead.release()
+                    if (!started) {
+                        started = true
+                        emit("VOICE_READY", JSONObject().put("pct", 0))
+                        t.play()
+                        watch(t, ticket, emit)
+                    }
+                    var off = 0
+                    while (off < bytes.size && live()) {
+                        val w = t.write(bytes, off, bytes.size - off, AudioTrack.WRITE_BLOCKING)
+                        check(w > 0 && w % 2 == 0) { "fish:write" }
+                        off += w
+                    }
+                    frames += off / 2
+                    played++
+                    val size = maxOf(total.get(), played + 1)
+                    emit("VOICE_PROGRESS", JSONObject().put("generating", true).put("pct", (played * 100 / size).coerceIn(0, 99)))
                 }
                 if (!live()) return@execute
-                if (!started) return@execute emit("VOICE_UNAVAILABLE", JSONObject().put("why", "fish:noaudio"))
+                if (!started) { stopTrack(); return@execute emit("VOICE_UNAVAILABLE", JSONObject().put("why", "fish:noaudio")) }
                 // the end: a little silence, so the last word isn't clipped
                 val pad = ShortArray(RATE * 3 / 10)
                 t.write(pad, 0, pad.size, AudioTrack.WRITE_BLOCKING)
@@ -283,14 +379,40 @@ object FishVoice {
                 done(t, ticket, frames, emit)
             } catch (e: Throwable) {
                 if (!live()) return@execute
-                lastError = "fish:net (${e.message ?: e.javaClass.simpleName})"
+                val why = if (e is IllegalArgumentException) "fish:audio" else "fish:net"
+                lastError = "$why (${e.message ?: e.javaClass.simpleName})"
                 Diag.add("W", "voice $ID: $lastError")
-                rest("fish:net")
-                if (!started) emit("VOICE_UNAVAILABLE", JSONObject().put("why", "fish:net"))
+                rest(why)
+                if (!started) { stopTrack(); emit("VOICE_UNAVAILABLE", JSONObject().put("why", why)) }
                 else { stopTrack(); emit("VOICE_ERROR", JSONObject().put("error", lastError)) }
             }
         }
     }
+
+    private class Failed(val why: String, val error: Throwable?)
+    private object Finished
+
+    /**
+     * (1.13.0) The connection to the voice service opened ahead (as soon as you send her a message), so the first
+     * sentence doesn't pay the secure handshake (a few hundred milliseconds). Read to its end, it stays in the pool.
+     */
+    fun warm(c: Context) {
+        val app = c.applicationContext
+        if (!on(app) || android.os.SystemClock.elapsedRealtime() < restUntil) return
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - warmedAt < 20_000) return
+        warmedAt = now
+        val eleven = provider(app) == ELEVEN
+        fetcher.execute {
+            runCatching {
+                val h = URL(if (eleven) "$ELEVEN_API/models" else "https://api.fish.audio/").openConnection() as HttpURLConnection
+                h.connectTimeout = 5_000; h.readTimeout = 5_000
+                h.setRequestProperty("User-Agent", "Capri-Android")
+                try { h.responseCode; (h.errorStream ?: h.inputStream)?.use { s -> val b = ByteArray(2048); while (s.read(b) >= 0) { } } } finally { /* no disconnect: it stays pooled */ }
+            }
+        }
+    }
+    @Volatile private var warmedAt = 0L
 
     private fun watch(t: AudioTrack, ticket: Long, emit: (String, JSONObject) -> Unit) {
         var started = false

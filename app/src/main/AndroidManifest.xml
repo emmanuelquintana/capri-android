@@ -10,11 +10,16 @@
     <!-- on top of your apps, as she is on top of your windows on the desktop -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- "Capri, …": only if you turn it on in Settings, and only with the screen on (Ears.kt) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- your calendar (1.9.0): optional, read only, asked only if you turn it on in «Tú» (Agenda.kt) -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- (1.14.0) only if you allow it: «Capri, llama a mamá» looks for the name in your contacts and opens the dialer -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- (1.14.0) «ponme una alarma a las 7»: the phone's own clock app sets it (a normal permission, no prompt) -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <!-- "Capri, mira mi pantalla": Android's screen capture, asked each time (Eyes.kt) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
@@ -32,13 +37,33 @@
     <!-- Termux's RUN_COMMAND, to plug her hooks in from her own button -->
     <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
 
+    <!-- ChromeOS devices can use a mouse and hardware keyboard, and may lack a camera or microphone. -->
+    <!-- Only requested when the user chooses to import their downloaded audio. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.faketouch" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
     <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
         <package android:name="com.termux" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
         <!-- the phone's own speech recognizer and voice, for "Capri, …" -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_MUSIC" />
+        </intent>
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
@@ -53,10 +78,12 @@
 
     <application
         android:allowBackup="false"
+        android:resizeableActivity="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="false"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
 
         <activity
@@ -68,11 +95,27 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!-- (1.13.0) Spotify's authorization comes back to capri://spotify-callback -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="capri" android:host="spotify-callback" />
+            </intent-filter>
         </activity>
+
+        <activity
+            android:name=".CastActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
 
         <activity
             android:name=".LookActivity"
             android:exported="false"
+            android:taskAffinity=""
             android:excludeFromRecents="true"
             android:noHistory="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
@@ -96,6 +139,9 @@
                 <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
                 <data android:mimeType="text/*" />
                 <data android:mimeType="audio/*" />
+                <!-- (1.13.0) an APK to install, a zip to look into -->
+                <data android:mimeType="application/vnd.android.package-archive" />
+                <data android:mimeType="application/zip" />
             </intent-filter>
         </activity>
 
@@ -112,6 +158,11 @@
             android:name=".OnboardingActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name=".MusicService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <service
             android:name=".CapriService"
@@ -252,7 +303,7 @@
 
         <receiver
             android:name=".BootReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />

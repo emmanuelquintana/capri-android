@@ -77,6 +77,9 @@ class HostBridge(private val service: CapriService) {
         "memory:load" -> store.memory()
         "memory:save" -> store.write(Store.MEMORY, obj(args).toString())
         // (1.10.0) your chat history, on this phone only (ChatLog.kt, shown in the app)
+        // (1.13.0, community: "cortocircuito") she hops through a few of your apps and comes back (Actions.shortCircuit)
+        "apps:review" -> actions.appReview()
+        "short:circuit" -> actions.shortCircuit().let { true }
         "msg:share" -> obj(args).let { actions.shareMessage(it.optString("app"), it.optString("pkg").takeIf { p -> p.isNotEmpty() && p != "null" }, it.optString("text")) }
         "saver:set" -> service.setSaving(obj(args).optBoolean("on"))
         // (1.10.0) she uses your phone for you, if you turned it on (ControlService.kt)
@@ -125,37 +128,102 @@ class HostBridge(private val service: CapriService) {
         // (1.11.0) Capri Voice V8: stop what she says, and her recorded phrases (CapriVoice.kt, voicelines.js)
         "voice:stop" -> service.ears?.hushVoice(obj(args).optString("id"))
         // (1.11.8) her neural voice loaded ahead, while her AI writes the answer
-        "voice:warm" -> CapriNeural.warm(service, obj(args).optString("lang", "es-MX"))
+        "voice:warm" -> { CapriNeural.warm(service, obj(args).optString("lang", "es-MX")); FishVoice.warm(service) }
         "voice:packs" -> CapriVoice.catalog(service)
         "voice:torch" -> service.ears?.torch(if (obj(args).isNull("on")) null else obj(args).optBoolean("on")) ?: JSONObject.NULL
         "voice:off" -> Ears.setEnabled(service, false)
         "voice:sound" -> service.ears?.sound()
 
         // her look at your screen (Eyes.kt): one picture, live on or off, how much it changed
-        "look:snap" -> JSONObject().put("image", service.eyes.snap())
-        "audio:record" -> service.ears?.record(obj(args).optInt("seconds", 10).coerceIn(3, 15))?.let { JSONObject().put("audio", it) } ?: JSONObject.NULL // (1.12.0) a song near you
+        // (1.13.0, community: "círculo para buscar") the screen frozen (she steps aside first) and a page to circle something on
+        "look:circle" -> {
+            service.overlay?.shy(true, "circle")
+            try {
+                Thread.sleep(350)
+                // (1.13.4) it used to end in silence when she couldn't see the screen yet (not allowed, screen off): now she says so
+                val picture = runCatching { service.eyes.snap() }.onFailure { Diag.add("W", "circle: ${it.message}") }.getOrNull()
+                if (picture == null) {
+                    actions.toast(service.getString(R.string.circle_failed))
+                    false
+                } else {
+                    PageActivity.shot = picture
+                    PageActivity.open(service, "circle")
+                    true
+                }
+            } finally {
+                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ service.overlay?.shy(false, "circle") }, 1200)
+            }
+        }
+        // (1.13.0) GPT Live: a real-time voice chat with your own OpenAI key (GptLive.kt); only when asked
+        "live:toggle" -> GptLive.toggle(service, obj(args).optString("instructions"))
+        "live:status" -> JSONObject().put("running", GptLive.running).put("status", GptLive.status).put("hasKey", GptLive.hasKey(service))
+        "look:snap" -> JSONObject().put("image", service.eyes.snap(obj(args).optLong("wait", 0).coerceIn(0, 10) * 1000))
+        "audio:record" -> obj(args).let { a ->
+            val seconds = a.optInt("seconds", 10).coerceIn(3, 15)
+            // (1.13.0) "source": "system" = what's playing on the phone (a video), else the microphone
+            (if (a.optString("source") == "system") service.eyes.playbackAudio(seconds) else service.ears?.record(seconds))
+                ?.let { JSONObject().put("audio", it) } ?: JSONObject.NULL
+        } // (1.12.0) a song near you
         "look:live" -> if (obj(args).optBoolean("on")) service.eyes.startLive() else service.eyes.stopLive().let { false }
         "look:changed" -> service.eyes.changed()
 
+        // (1.14.0) her house: Home Assistant's address and token are set in Ajustes › Casa inteligente (HomeAssistant.kt)
+        "home:status" -> HomeAssistant.status(service)
+        "home:request" -> obj(args).let { a -> HomeAssistant.request(service, a.optString("method", "GET"), a.optString("path"), a.optString("body").takeIf { b -> b.isNotEmpty() && b != "null" }) }
+
+        // (1.14.0) "llama a mamá": the contacts (read here, decided in call-core.js) and the dialer (Contacts.kt)
+        "contacts:status" -> Contacts.allowed(service)
+        "contacts:list" -> Contacts.list(service)
+        "contacts:ask" -> Contacts.ask(service).let { true }
+        "clock:set" -> actions.setClock(obj(args)) // (1.14.0) an alarm or a timer, in the phone's clock app
+        "call:dial" -> Contacts.dial(service, obj(args).optString("number"))
+
         // her hooks, her sounds, links
-        "hooks:copy" -> actions.copyHooksCommand(obj(args).optString("command"))
+        "hooks:copy" -> obj(args).let { actions.copyHooksCommand(it.optString("assistant"), it.optBoolean("uninstall")) }
         "sounds:list" -> actions.sounds()
         "sounds:open" -> actions.toast(store.soundsDir.absolutePath)
         "open:url" -> actions.openUrl(obj(args).optString("url"))
-        "music:play" -> actions.playSong(obj(args).optString("query"))
+        "music:explicit-spotify" -> obj(args).optString("query").let { query ->
+            // (1.13.4) with another music app chosen, Spotify's account is not used behind its back
+            val other = store.configString("musicPkg")?.takeIf { it.isNotEmpty() && it != Actions.SPOTIFY }
+            if (other == null && Spotify.connected(service)) {
+                val id = Spotify.search(service, query).optJSONObject(0)?.optString("id")
+                if (id.isNullOrEmpty()) false else {
+                    Spotify.control(service, "play", id)
+                    MusicService.send(service, "stop")
+                    MusicLibrary.setSource(service, "spotify")
+                    true
+                }
+            } else actions.playSong(query)
+        }
+        "music:choice" -> obj(args).let { request ->
+            when (request.optString("op")) {
+                "data" -> JSONObject().put("items", MusicLibrary.call(service, "list", JSONObject()))
+                    .put("collections", MusicLibrary.call(service, "collections-load", JSONObject()))
+                "play" -> MusicLibrary.call(service, "play", request.optJSONObject("data") ?: JSONObject())
+                else -> error("music choice")
+            }
+        }
+        "music:request" -> obj(args).let { MusicLibrary.perform(service, it.optString("query"), it.optBoolean("play")) }
+        "music:external" -> obj(args).let { MusicLibrary.call(service, "open", it); true }
         "app:open" -> actions.openApp()
 
         // the phone itself
         "pc:cpu" -> actions.cpu()
         "pc:do" -> actions.pcDo(obj(args))
         "apps:launchables" -> actions.launchables()
+        "apps:music-default" -> actions.defaultMusicPkg() ?: ""
         "apps:launch" -> actions.launch(obj(args))
-        "apps:media" -> actions.media(args as? String ?: "")
+        "apps:media" -> (args as? String ?: "").let {
+            MusicLibrary.command(service, it) || CapriNotifications.instance?.control(it) == true || actions.media(it)
+        }
         // your notifications and your music (CapriNotifications.kt), once you allow it
         "notes:allowed" -> CapriNotifications.allowed(service)
         "notes:settings" -> actions.notificationAccess()
-        "media:now" -> CapriNotifications.instance?.media() ?: JSONObject()
-        "media:control" -> CapriNotifications.instance?.control(obj(args).optString("action")) ?: actions.media(obj(args).optString("action").let { if (it == "toggle") "play" else it })
+        "media:now" -> MusicService.now().takeIf { it.optBoolean("playing") } ?: CapriNotifications.instance?.media() ?: JSONObject()
+        "media:control" -> obj(args).optString("action").let {
+            MusicLibrary.command(service, it) || CapriNotifications.instance?.control(it) == true || actions.media(it)
+        }
         "media:open" -> CapriNotifications.instance?.openPlayer() ?: false
         "note:open" -> CapriNotifications.instance?.open(obj(args).optString("key")) ?: false
         "note:reply" -> obj(args).let { a -> CapriNotifications.instance?.reply(a.optString("who"), a.optString("text").take(1000)) } ?: JSONObject.NULL // (1.12.0)

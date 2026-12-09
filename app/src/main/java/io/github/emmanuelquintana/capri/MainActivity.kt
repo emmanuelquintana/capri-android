@@ -14,15 +14,19 @@ import android.text.TextPaint
 import android.text.style.MetricAffectingSpan
 import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import io.github.emmanuelquintana.capri.ears2.Ears2
+import io.github.emmanuelquintana.capri.ears2.ModelPacks
 
 /**
  * The app's screen, dressed as her HUD, with a pill bar at the bottom: What's new (her status,
@@ -64,12 +68,63 @@ class MainActivity : Activity() {
     private lateinit var voiceState: TextView
     private lateinit var passiveState: TextView
     private lateinit var passiveBtn: TextView
+    // (1.14) the optional neural ears (ears2/): their state and buttons, refreshed by showNeural()
+    private lateinit var neuralState: TextView
+    private lateinit var neuralBtn: TextView
+    private lateinit var neuralDelete: TextView
     private lateinit var lookBtn: TextView
     private val choices = mutableListOf<() -> Unit>()
 
     /** A row of options, the chosen one in her green; a tap picks it (and saves it). */
     private fun <T> choice(options: List<Pair<Int, T>>, current: () -> T, same: (T, T) -> Boolean, pick: (T) -> Unit): LinearLayout =
         choiceText(options.map { (label, value) -> getString(label) to value }, current, same, pick)
+
+    /** (1.13.0) A button showing the app you chose for [key] (a package in config.json) and a list to change it. */
+    private fun appChoice(key: String, title: Int): View {
+        val btn = ui.button("", Ui.Kind.LINE) {}
+        fun draw() {
+            val pkg = Store(this).configString(key)
+            val label = pkg?.let { runCatching { packageManager.getApplicationLabel(packageManager.getApplicationInfo(it, 0)).toString() }.getOrNull() }
+            btn.text = (getString(title) + ": " + (label ?: getString(R.string.settings_pref_default))).uppercase()
+        }
+        btn.setOnClickListener {
+            val pm = packageManager
+            val apps = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+                .filter { it.activityInfo.packageName != packageName }
+                .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+                .distinctBy { it.first }.sortedBy { it.second.lowercase() }
+            val names = (listOf(getString(R.string.settings_pref_default)) + apps.map { it.second }).toTypedArray()
+            android.app.AlertDialog.Builder(this).setTitle(title).setItems(names) { _, i ->
+                CapriSettings.set(this, key, if (i == 0) "" else apps[i - 1].first)
+                // (1.13.4) the music app is also where the songs you ask for play: one setting, not two that disagree
+                if (key == "musicPkg") CapriSettings.set(this, "musicApp", when (val pk = if (i == 0) "" else apps[i - 1].first) {
+                    "" -> "youtube"; "com.spotify.music" -> "spotify"; "com.google.android.apps.youtube.music" -> "ytmusic"; "com.google.android.youtube" -> "youtube"; else -> "app" })
+                btn.postDelayed({ draw() }, 300)
+            }.show()
+        }
+        draw()
+        return btn
+    }
+
+    /** Select which apps may prompt Capri to show or speak an announcement. */
+    private fun noticeAppsChoice(): View {
+        val btn = ui.button(getString(R.string.notice_choose_apps), Ui.Kind.LINE) {}
+        btn.setOnClickListener {
+            val pm = packageManager
+            val launchers = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+                .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+            val apps = (launchers + (CapriNotifications.instance?.noticeApps() ?: emptyList()))
+                .filter { it.first != packageName }.distinctBy { it.first }.sortedBy { it.second.lowercase() }
+            val chosen = NoticePolicy(this).selected.toMutableSet()
+            val checked = apps.map { it.first in chosen }.toBooleanArray()
+            android.app.AlertDialog.Builder(this).setTitle(R.string.notice_choose_apps)
+                .setMultiChoiceItems(apps.map { it.second }.toTypedArray(), checked) { _, i, on ->
+                    if (on) chosen.add(apps[i].first) else chosen.remove(apps[i].first)
+                }.setPositiveButton(android.R.string.ok) { _, _ -> NoticePolicy(this).selected = chosen }
+                .setNegativeButton(android.R.string.cancel, null).show()
+        }
+        return btn
+    }
 
     /** The same, with its labels as they are (a language's own name). */
     private fun <T> choiceText(options: List<Pair<String, T>>, current: () -> T, same: (T, T) -> Boolean, pick: (T) -> Unit): LinearLayout {
@@ -109,6 +164,7 @@ class MainActivity : Activity() {
     }
 
     private lateinit var chat: ChatTab
+    private lateinit var music: MusicTab
 
     private class Tab(val icon: Ui.Icon, val label: TextView, val button: LinearLayout, val page: View)
 
@@ -170,7 +226,9 @@ class MainActivity : Activity() {
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         tour?.let { it.skip(); return }
+        if (searchField.text.isNotEmpty()) { closeSearch(); return }
         if (closeSub()) return
+        if (current == TAB_CMDS) { show(TAB_NEWS); return }
         @Suppress("DEPRECATION")
         super.onBackPressed()
     }
@@ -204,6 +262,8 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         madeIn = Lang.get(this)
         Diag.init(this)
+        Perf.autoUltraOnce(this)
+        AudioRoutes.loadOut(this)
         if (OnboardingActivity.needed(this)) {
             startActivity(Intent(this, OnboardingActivity::class.java))
             finish()
@@ -218,7 +278,15 @@ class MainActivity : Activity() {
 
         val root = FrameLayout(this).apply { background = Hud.Backdrop(ui.dp(3f)) }
         content = FrameLayout(this)
-        root.addView(content, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        // (1.13.0, Emma: "añade hasta arriba un buscador que pueda buscar cualquier cosa de la app") the search sits
+        // above every screen; its results replace the screen while you type
+        buildSearch()
+        mainCol = ui.col().apply {
+            addView(searchBar, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(content, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+            addView(searchPanel, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+        }
+        root.addView(mainCol, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
 
         // 1.9.0 (Emma: "necesitamos organizar mejor la UI"): you, her looks and the general settings
         // each in its own tab; the permissions moved into Ajustes.
@@ -235,14 +303,18 @@ class MainActivity : Activity() {
         for (k in personalKids) child(k, personal)
         groups += Group("personal", "person", Hud.YELLOW, R.string.settings_personal, R.string.settings_personal_how, personal)
         groups += Group("voice", "mic", Hud.MANE, R.string.settings_voice_screen, R.string.settings_voice_screen_how, voice)
+        groups += Group("player", "music", Hud.CYAN, R.string.g_player, R.string.g_player_how, playerPage())
+        child(spotifyGuide, groups.last().page)
         groups += Group("perms", "shield", Hud.GREEN, R.string.g_perms, R.string.g_perms_how, permsPage())
-        groups += Group("ai", "globe", Hud.CYAN, R.string.g_ai, R.string.g_ai_how, aiLangPage())
-        groups += Group("her", "spark", Hud.MANE, R.string.settings_her, R.string.g_her_how, herPage())
-        groups += Group("screen", "eye", Hud.GREEN, R.string.g_screen, R.string.g_screen_how, screenPage())
-        groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, modesPage())
-        groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, phonePage())
+        groups += Group("ai", "globe", Hud.CYAN, R.string.g_ai, R.string.g_ai_how, foldAll(aiLangPage()))
+        groups += Group("her", "spark", Hud.MANE, R.string.settings_her, R.string.g_her_how, foldAll(herPage()))
+        groups += Group("screen", "eye", Hud.GREEN, R.string.g_screen, R.string.g_screen_how, foldAll(screenPage()))
+        groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, foldAll(modesPage()))
+        groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, foldAll(phonePage()))
+        groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, foldAll(homePage())) // (1.14.0) Home Assistant: her house, by voice
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, reportPage())
-        val pages = listOf(chat.build(), newsPage(), communityPage(), gamesPage(), funcsPage(), stylePage(), settingsPage())
+        music = MusicTab(this)
+        val pages = listOf(chat.build(), newsPage(), gamesPage(), funcsPage(), stylePage(), musicPage(), settingsPage(), communityPage())
         val bar = ui.row().apply {
             background = Ui.Pill(Hud.INK, Hud.MANE, ui.dp(1.5f))
             setPadding(ui.dpi(6), ui.dpi(6), ui.dpi(6), ui.dpi(6))
@@ -250,14 +322,17 @@ class MainActivity : Activity() {
         }
         // (1.12.0, Emma: "elimina lo de comunidad y deja esa pantalla solo a los comandos, cambia el icono"; "modo sueño,
         // tus clases y te cuida deben ser funciones… pon una pantalla nueva en el menú de píldora")
-        val labels = listOf(R.string.tab_chat to "chat", R.string.tab_news to "spark", R.string.tab_cmds to "terminal", R.string.tab_games to "pad",
-            R.string.tab_funcs to "moon", R.string.tab_style to "hanger", R.string.tab_settings to "sliders")
+        // (1.13.0, Emma: "elimina del menú comandos… el reproductor ponlo antes de ajustes, ajustes debe estar al final siempre")
+        // Comandos left the bar (a button in Novedades opens it); the player sits right before Ajustes
+        val labels = listOf(R.string.tab_chat to "chat", R.string.tab_news to "spark", R.string.tab_games to "pad",
+            R.string.tab_funcs to "moon", R.string.tab_style to "hanger", R.string.tab_music to "music", R.string.tab_settings to "sliders",
+            R.string.tab_cmds to "terminal")
         for ((i, pair) in labels.withIndex()) {
             val (label, kind) = pair
             val icon = Ui.Icon(kind, Hud.PAPER_2)
             val btn = ui.row().apply {
                 gravity = Gravity.CENTER
-                setPadding(ui.dpi(9), ui.dpi(10), ui.dpi(9), ui.dpi(10)) // (seven tabs: they fit a 360 dp phone)
+                setPadding(ui.dpi(6), ui.dpi(10), ui.dpi(6), ui.dpi(10))
                 isClickable = true
                 contentDescription = getString(label)
                 setOnClickListener { show(i) }
@@ -265,7 +340,7 @@ class MainActivity : Activity() {
             btn.addView(View(this).apply { background = icon }, LinearLayout.LayoutParams(ui.dpi(20), ui.dpi(20)))
             val text = ui.text(getString(label), 13f, Hud.PAPER_2, ui.head).apply { setPadding(ui.dpi(8), 0, 0, 0) }
             btn.addView(text)
-            bar.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            if (i != TAB_CMDS) bar.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
             content.addView(pages[i], FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
             tabs.add(Tab(icon, text, btn, pages[i]))
         }
@@ -274,6 +349,9 @@ class MainActivity : Activity() {
             bottomMargin = ui.dpi(16)
         }
         root.addView(bar, barParams)
+        // (1.13.0) Christmas mode's snow and lights, over everything, never taking a tap
+        root.addView(xmasView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        xmasView.enable(Store(this).configFlag("xmas", false))
         shell = root
         pill = bar
         // Android 15 draws the app under the status and navigation bars: her pages start below the
@@ -300,7 +378,8 @@ class MainActivity : Activity() {
             if (typing) chat.setBottom(ui.dpi(8)) else roomUnderChat()
         }
         ui.underSystemBars(root) { top, bottom ->
-            content.setPadding(0, top, 0, 0)
+            xmasView.inset = top
+            mainCol.setPadding(0, top, 0, 0)
             // (1.11.0) the keyboard up (writing to her): the pill bar steps aside, her chat sits right on it
             val typing = bottom > ui.dpi(160)
             if (top > 0 || bottom > 0) insetsSeen = true
@@ -308,18 +387,41 @@ class MainActivity : Activity() {
             bar.visibility = if (typing) View.GONE else View.VISIBLE
             barParams.bottomMargin = ui.dpi(16) + bottom
             bar.layoutParams = barParams
-            content.setPadding(0, top, 0, if (typing) bottom else 0)
+            mainCol.setPadding(0, top, 0, if (typing) bottom else 0)
             if (typing) chat.setBottom(ui.dpi(8)) else roomUnderChat()
         }
         setContentView(root)
-        show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
-        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce()) inviteOnce() }, 1500)
+        intent?.getStringExtra(EXTRA_MUSIC_QUERY)?.let { music.find(it) }
+        askContactsIfWanted(intent)
+        val fromSpotify = intent?.let { spotifyBack(it) } == true
+        show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
+        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
     }
 
+    /** Spotify's page sent you back here with its code: hand it on (the tab then shows it connecting). */
+    private fun spotifyBack(intent: Intent): Boolean {
+        val uri = intent.data ?: return false
+        if (uri.scheme != "capri" || uri.host != "spotify-callback") return false
+        intent.data = null // not again if the screen is made anew
+        Spotify.callback(this, uri)
+        return true
+    }
+
     // a tab to open on ("tab", 0..4): the emulator's screenshots ask for one
     private fun tabAsked(intent: Intent?) = intent?.getIntExtra(EXTRA_TAB, -1)?.takeIf { it in 0 until TABS }
+
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        if (event.action == android.view.KeyEvent.ACTION_DOWN && event.isCtrlPressed && !event.isAltPressed &&
+            !event.isShiftPressed && event.keyCode in android.view.KeyEvent.KEYCODE_1..android.view.KeyEvent.KEYCODE_7 &&
+            packageManager.hasSystemFeature("org.chromium.arc")) {
+            val index = event.keyCode - android.view.KeyEvent.KEYCODE_1
+            show(index)
+            return true
+        }
+        return super.dispatchKeyEvent(event)
+    }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
@@ -329,7 +431,10 @@ class MainActivity : Activity() {
     /** One tab on: its icon and label in ink on a yellow capsule, the others quiet. */
     private fun show(i: Int, animate: Boolean = true) {
         while (closeSub(animate = false)) Unit
+        if (searchField.text.isNotEmpty()) searchField.setText("")
+        if (current == TAB_MUSIC && i != TAB_MUSIC) music.onHide()
         current = i
+        searchBar.visibility = if (i == TAB_CHAT || i == TAB_MUSIC) View.GONE else View.VISIBLE // (her chat and the player need the room)
         hideKeyboard()
         for ((j, t) in tabs.withIndex()) {
             val on = i == j
@@ -345,6 +450,7 @@ class MainActivity : Activity() {
         // the page brought up to date once it's in, not in the middle of it
         if (i == TAB_SETTINGS) (tabs[i].page as? ScrollView)?.scrollTo(0, 0)
         if (i == TAB_CHAT) chat.onShow()
+        if (i == TAB_MUSIC) music.onShow()
         if (animate) {
             ui.slideIn(tabs[i].page)
             content.removeCallbacks(refreshLater)
@@ -398,11 +504,17 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        if (::music.isInitialized) music.destroy()
         AppChat.listener = null
         super.onDestroy()
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        // the audio library just allowed from the music tab: her import goes on
+        if (requestCode == 408 && ::music.isInitialized) {
+            music.permissionAnswered(grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED)
+            return
+        }
         // the microphone just allowed from "Turn on": her ears go on with it
         if (requestCode == Permissions.MIC && wantVoice && Ears.allowed(this)) Ears.setEnabled(this, true)
         wantVoice = false
@@ -411,15 +523,28 @@ class MainActivity : Activity() {
             Agenda.setCalendar(this, Agenda.calendarAllowed(this))
             if (!Agenda.calendarAllowed(this)) Toast.makeText(this, R.string.you_calendar_denied, Toast.LENGTH_LONG).show()
         }
+        if (requestCode == Permissions.CONTACTS && !Contacts.allowed(this)) Toast.makeText(this, R.string.you_contacts_denied, Toast.LENGTH_LONG).show()
         CapriService.current?.voiceChanged()
         refresh()
     }
 
     private var wantVoice = false
+    /** (1.14.0) She wanted to call someone by name and can't see your contacts yet: Android's prompt, here. */
+    private fun askContactsIfWanted(i: Intent?) {
+        if (i?.getBooleanExtra(EXTRA_ASK_CONTACTS, false) != true) return
+        i.removeExtra(EXTRA_ASK_CONTACTS)
+        if (!Contacts.allowed(this)) requestPermissions(arrayOf(android.Manifest.permission.READ_CONTACTS), Permissions.CONTACTS)
+    }
+
     private var wantsUpdate = false // opened from the "new version" notification: straight into it
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        // (1.13.0) "pon música" / a song to look for: the music tab, with it already searched
+        intent.getStringExtra(EXTRA_MUSIC_QUERY)?.let { if (::music.isInitialized) music.find(it) }
+        askContactsIfWanted(intent)
+        // (1.13.0) back from Spotify's authorization (capri://spotify-callback): the music tab, connecting
+        if (spotifyBack(intent) && ::ui.isInitialized) show(TAB_MUSIC)
         if (intent.getBooleanExtra(EXTRA_UPDATE, false)) {
             wantsUpdate = true
             if (::ui.isInitialized) show(TAB_NEWS)
@@ -502,6 +627,14 @@ class MainActivity : Activity() {
             startBtn.postDelayed({ refresh() }, 700)
         }
         addView(startBtn, ui.block(14))
+        // (1.13.0, Emma: "elimina del menú comandos y añade un botón que destaque en novedades que abra la pantalla de comandos")
+        addView(ui.card(Hud.GREEN, Hud.MANE).apply {
+            addView(ui.label(getString(R.string.tab_cmds), Hud.GREEN))
+            addView(ui.text(getString(R.string.news_cmds_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.button(getString(R.string.news_cmds_open) + " ›", Ui.Kind.GREEN) { show(TAB_CMDS) }, ui.block(10))
+        }.also { spots["news:cmds"] = it }, ui.block(14))
+        // (1.13.0, Emma: "haz más notorio lo de la tienda comunitaria") the store, here too
+        addView(storeCard(big = true).also { spots["news:store"] = it }, ui.block(14))
         // her Discord, right under her button (1.9.0, the community asked); TikTok with it (1.11.0: the
         // Comunidad tab went here) and DONAR (1.11.0, Emma: "debajo del botón de iniciar Capri y Discord que
         // diga DONAR y abra el popup con el link de donar")
@@ -532,6 +665,21 @@ class MainActivity : Activity() {
                 visibility = View.GONE
                 addView(betaText)
                 addView(betaBtn, ui.block(8))
+                addView(ui.button("Elegir rama de la beta", Ui.Kind.LINE) {
+                    val labels = arrayOf("next", "Música y ajustes", "Chromebook")
+                    val branches = arrayOf("next", "codex", "chromebook")
+                    val selected = branches.indexOf(Beta.branch(this@MainActivity)).coerceAtLeast(0)
+                    android.app.AlertDialog.Builder(this@MainActivity)
+                        .setTitle("Rama de la beta")
+                        .setSingleChoiceItems(labels, selected) { dialog, which ->
+                            Beta.setBranch(this@MainActivity, branches[which])
+                            release = null
+                            dialog.dismiss()
+                            checkUpdate()
+                        }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
+                }, ui.block(8))
                 // (1.12.0, Emma: "en las actualizaciones beta … tenga acceso al registro del teléfono para enviártelo
                 // y detectar fallos") only where the beta code was sent
                 addView(ui.button("Guardar registro del teléfono", Ui.Kind.GREEN) { saveLog() }, ui.block(8))
@@ -658,7 +806,14 @@ class MainActivity : Activity() {
     // her voice commands live in the Comunidad tab now, under the community card (the «?» of her chat jumps there)
     private var cmdsTop: View? = null
     private fun cmdsInto(box: LinearLayout) = box.run {
-        addView(ui.label(getString(R.string.tab_cmds)).also { cmdsTop = it }, ui.block(26))
+        // (1.13.0) not in the bar anymore: a way back to Novedades, where its button is
+        addView(ui.text("‹ " + getString(R.string.tab_news).uppercase(), 13f, Hud.YELLOW, ui.mono).apply {
+            letterSpacing = 0.1f
+            isClickable = true
+            setPadding(0, ui.dpi(4), ui.dpi(16), ui.dpi(14))
+            setOnClickListener { show(TAB_NEWS) }
+        })
+        addView(ui.label(getString(R.string.tab_cmds)).also { cmdsTop = it }, ui.block(4))
         addView(ui.text(getString(R.string.cmds_intro), 15f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(8))
         // (1.11.0) her ears and her voice are one tap away: Ajustes › Ajustes de voz
         addView(entry("mic", Hud.MANE, R.string.settings_voice_screen, R.string.cmds_voice_how) { openSub(voice) }, ui.block(14))
@@ -671,6 +826,7 @@ class MainActivity : Activity() {
                 val shell = ui.card(colors[n++ % colors.size])
                 val body = ui.col().apply { visibility = View.GONE }
                 val arrow = ui.text("▸", 16f, Hud.YELLOW, ui.mono)
+                body.tag = Fold { body.visibility = View.VISIBLE; arrow.text = "▾" }
                 shell.addView(ui.row().apply {
                     gravity = Gravity.CENTER_VERTICAL
                     addView(ui.label(item.removePrefix("#")), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
@@ -744,13 +900,43 @@ class MainActivity : Activity() {
         }, ui.block(16))
         }
         val birthday = kid { addView(birthdayCard(), ui.block(4)) }
-        funcsCare = {
-        // she looks after you: the battery (charged, low) and a break now and then (phone-care.js)
-        addView(ui.card(Hud.YELLOW).apply {
+        // (1.13.0, community suggestions) how she talks about you, her personality, a double tap, missing you
+        val treat = kid {
             val store = Store(this@MainActivity)
+            fun on(key: String, default: Boolean, title: Int, how: Int) {
+                addView(ui.card(Hud.MANE).apply {
+                    addView(ui.label(getString(title)))
+                    addView(ui.text(getString(how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+                    addView(choice(listOf(R.string.off to false, R.string.on to true),
+                        { store.configFlag(key, default) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, key, it) }, ui.block(8))
+                }, ui.block(12))
+            }
+            addView(ui.card(Hud.CYAN).apply {
+                addView(ui.label(getString(R.string.pron_title)))
+                addView(ui.text(getString(R.string.pron_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+                addView(choiceText(listOf(getString(R.string.pron_auto) to "auto", getString(R.string.pron_she) to "she", getString(R.string.pron_he) to "he",
+                    getString(R.string.pron_they) to "they", getString(R.string.pron_none) to "none"),
+                    { store.configString("userPronouns") ?: "auto" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "userPronouns", it) }, ui.block(8))
+            }, ui.block(12))
+            addView(ui.card(Hud.MANE).apply {
+                addView(ui.label(getString(R.string.pers_title)))
+                addView(ui.text(getString(R.string.pers_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+                addView(choiceText(listOf(getString(R.string.pers_default) to "default", getString(R.string.pers_tender) to "tender", getString(R.string.pers_tsundere) to "tsundere",
+                    getString(R.string.pers_calm) to "calm", getString(R.string.pers_playful) to "playful"),
+                    { store.configString("personality") ?: "default" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "personality", it) }, ui.block(8))
+            }, ui.block(12))
+            on("petDouble", true, R.string.pet_title, R.string.pet_how)
+            on("awayJealous", true, R.string.away_title, R.string.away_how)
+            on("lore", true, R.string.lore_title, R.string.lore_how)
+        }
+        funcsCare = {
+        // she looks after you: the battery (charged, low), the battery saver and a break now and then (phone-care.js)
+        // (1.13.0) three cards, each folded
+        val store = Store(this@MainActivity)
+        addView(fold(ui.card(Hud.YELLOW).apply {
             addView(ui.label(getString(R.string.settings_care)))
+            addView(ui.text(getString(R.string.settings_battery_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(ui.text(getString(R.string.settings_battery), 14f, Hud.PAPER, ui.head), ui.block(10))
-            addView(ui.text(getString(R.string.settings_battery_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { store.configFlag("batteryAlerts", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "batteryAlerts", it) }, ui.block(6))
             addView(ui.text(getString(R.string.settings_battery_full), 13f, Hud.PAPER_2, ui.mono), ui.block(10))
@@ -759,22 +945,26 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.settings_battery_low), 13f, Hud.PAPER_2, ui.mono), ui.block(10))
             addView(choiceText(listOf(5, 10, 15, 20, 30).map { "$it%" to it.toDouble() },
                 { store.configNumber("batteryLow", 15.0) }, { a, b -> Math.abs(a - b) < 0.5 }) { CapriSettings.set(this@MainActivity, "batteryLow", it) }, ui.block(6))
-            // (1.10.0) battery saver: below your %, what costs the most battery rests (saver.js)
-            addView(ui.text(getString(R.string.settings_saver), 14f, Hud.PAPER, ui.head), ui.block(16))
-            addView(ui.text(getString(R.string.settings_saver_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        }), ui.block(16))
+        // (1.10.0) battery saver: below your %, what costs the most battery rests (saver.js)
+        addView(fold(ui.card(Hud.YELLOW).apply {
+            addView(ui.label(getString(R.string.settings_saver)))
+            addView(ui.text(getString(R.string.settings_saver_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(choiceText(listOf(getString(R.string.off) to 0.0, "15%" to 15.0, "20%" to 20.0, "30%" to 30.0),
                 { if (!store.configFlag("saver", false)) 0.0 else store.configNumber("saverAt", 20.0) }, { a, b -> Math.abs(a - b) < 0.5 }) {
                 CapriSettings.set(this@MainActivity, "saver", it > 0)
                 if (it > 0) CapriSettings.set(this@MainActivity, "saverAt", it.toInt())
             }, ui.block(6))
-            addView(ui.text(getString(R.string.settings_breaks), 14f, Hud.PAPER, ui.head), ui.block(16))
-            addView(ui.text(getString(R.string.settings_breaks_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        }), ui.block(16))
+        addView(fold(ui.card(Hud.YELLOW).apply {
+            addView(ui.label(getString(R.string.settings_breaks)))
+            addView(ui.text(getString(R.string.settings_breaks_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(choiceText(listOf(getString(R.string.off) to 0.0, "1 h" to 1.0, "2 h" to 2.0, "3 h" to 3.0),
                 { if (!store.configFlag("breaks", true)) 0.0 else store.configNumber("breakHours", 2.0) }, { a, b -> Math.abs(a - b) < 0.1 }) {
                 CapriSettings.set(this@MainActivity, "breaks", it > 0)
                 if (it > 0) CapriSettings.set(this@MainActivity, "breakHours", it)
             }, ui.block(6))
-        }, ui.block(16))
+        }), ui.block(16))
         }
         return page {
             addView(backRow())
@@ -798,10 +988,130 @@ class MainActivity : Activity() {
             addView(entry("chat", Hud.GREEN, R.string.you_chatlog_title, R.string.p_chatlog_how) { PageActivity.open(this@MainActivity, "chatlog") }, ui.block(10))
             addView(entry("spark", Hud.MANE, R.string.neuro_title, R.string.p_neuro_how) { openSub(neuroPage) }, ui.block(10))
             addView(entry("spark", Hud.RED, R.string.you_birthday, R.string.p_birthday_how) { openSub(birthday) }, ui.block(10))
+            addView(entry("person", Hud.CYAN, R.string.treat_title, R.string.p_treat_how) { openSub(treat) }, ui.block(10))
         }
     }
 
     // your birthday: a date (no year: only the day matters to her), or none
+
+    // ---------- Escáner de seguridad (1.13.0, Scanner.kt) ----------
+
+    private fun reasonText(code: String, item: Scanner.Item): String {
+        return getString(when (code) {
+        "sideload" -> R.string.scan_r_sideload
+        "sms" -> R.string.scan_r_sms
+        "overlay" -> R.string.scan_r_overlay
+        "installs" -> R.string.scan_r_installs
+        "allfiles" -> R.string.scan_r_allfiles
+        "calls" -> R.string.scan_r_calls
+        "access" -> R.string.scan_r_access
+        "notifs" -> R.string.scan_r_notifs
+        "admin" -> R.string.scan_r_admin
+        "vt_bad" -> return getString(R.string.scan_r_vt_bad, item.vtBad, item.vtTotal)
+        "vt_few" -> return getString(R.string.scan_r_vt_few, item.vtBad, item.vtTotal)
+        "vt_clean" -> R.string.scan_r_vt_clean
+        "vt_unknown" -> R.string.scan_r_vt_unknown
+        "vt_badkey" -> R.string.scan_r_vt_badkey
+        "vt_quota" -> R.string.scan_r_vt_quota
+        "type_runs" -> R.string.scan_r_type_runs
+        "type_disguised" -> R.string.scan_r_type_disguised
+        else -> R.string.scan_r_vt_error
+        })
+    }
+
+    private fun levelText(level: Int) = getString(when (level) { Scanner.BAD -> R.string.scan_lvl_bad; Scanner.LOOK -> R.string.scan_lvl_look; else -> R.string.scan_lvl_ok })
+
+    private fun scanCard(): LinearLayout = ui.card(Hud.GREEN).apply {
+        addView(ui.label(getString(R.string.scan_title)))
+        addView(ui.text(getString(R.string.scan_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val state = ui.text("", 12f, Hud.PAPER_2, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        val buttons = ui.col()
+        fun draw() {
+            state.text = getString(if (Scanner.hasKey(this@MainActivity)) R.string.scan_vt_on else R.string.scan_vt_off)
+            buttons.removeAllViews()
+            buttons.addView(ui.button(getString(R.string.scan_apps), Ui.Kind.GREEN) { scanApps(state) { draw() } }, ui.block(4))
+            buttons.addView(ui.button(getString(R.string.scan_file) + " ›", Ui.Kind.LINE) { pickFile(PICK_SCAN) }, ui.block(8))
+            if (Scanner.hasKey(this@MainActivity)) {
+                buttons.addView(ui.button(getString(R.string.scan_key_forget), Ui.Kind.LINE) { Scanner.forgetKey(this@MainActivity); draw() }, ui.block(8))
+            } else {
+                buttons.addView(ui.button(getString(R.string.scan_key) + " ›", Ui.Kind.LINE) { scanKeyDialog { draw() } }, ui.block(8))
+                buttons.addView(ui.text(getString(R.string.scan_key_how), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+                buttons.addView(ui.button(getString(R.string.scan_get_key) + " ↗", Ui.Kind.LINE) { openLink("https://www.virustotal.com/gui/my-apikey") }, ui.block(8))
+            }
+        }
+        addView(state, ui.block(8))
+        addView(buttons, ui.block(4))
+        draw()
+    }
+
+    private fun scanKeyDialog(done: () -> Unit) {
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        val key = ui.field(getString(R.string.scan_key_hint), secret = true)
+        box.addView(ui.withPaste(key), ui.block(4))
+        android.app.AlertDialog.Builder(this).setTitle(R.string.scan_key).setView(box)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                val ok = runCatching { Scanner.setKey(this, key.text.toString()) }.getOrDefault(false)
+                Toast.makeText(this, if (ok) R.string.scan_key_ok else R.string.scan_key_bad, Toast.LENGTH_LONG).show()
+                done()
+            }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    private var scanning = false
+
+    private fun scanApps(state: TextView, done: () -> Unit) {
+        if (scanning) { Scanner.cancelled = true; return }
+        scanning = true
+        Threads.make {
+            val report = runCatching { Scanner.scanApps(this) { i, n, name ->
+                runOnUiThread { if (name.isNotEmpty()) state.text = getString(R.string.scan_progress, name, i + 1, n) }
+            } }
+            runOnUiThread {
+                scanning = false
+                done()
+                if (isFinishing) return@runOnUiThread
+                val r = report.getOrNull() ?: return@runOnUiThread Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show()
+                val msg = StringBuilder()
+                msg.append(getString(if (r.items.isEmpty()) R.string.scan_done_clean else R.string.scan_done, r.checked, r.items.size)).append("\n")
+                when (r.stopped) {
+                    "quota" -> msg.append("\n").append(getString(R.string.scan_stop_quota)).append("\n")
+                    "badkey" -> msg.append("\n").append(getString(R.string.scan_stop_badkey)).append("\n")
+                    "cancelled" -> msg.append("\n").append(getString(R.string.scan_cancelled)).append("\n")
+                }
+                r.items.forEach { it2 ->
+                    msg.append("\n").append(levelText(it2.level)).append(" · ").append(it2.name).append("\n")
+                    it2.reasons.forEach { c -> msg.append("  · ").append(reasonText(c, it2)).append("\n") }
+                }
+                msg.append("\n").append(getString(R.string.scan_note))
+                val dlg = android.app.AlertDialog.Builder(this).setTitle(R.string.scan_title).setMessage(msg.toString())
+                    .setPositiveButton(android.R.string.ok, null)
+                r.items.firstOrNull()?.pkg?.let { pkg ->
+                    dlg.setNeutralButton(getString(R.string.scan_open_app, r.items.first().name)) { _, _ ->
+                        runCatching { startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pkg"))) }
+                    }
+                }
+                dlg.show()
+            }
+        }.start()
+        state.text = getString(R.string.scan_progress, "…", 0, 0)
+    }
+
+    private fun scanPicked(uri: Uri) {
+        Toast.makeText(this, R.string.account_working, Toast.LENGTH_SHORT).show()
+        Threads.make {
+            val r = runCatching { Scanner.scanFile(this, uri) }
+            runOnUiThread {
+                if (isFinishing) return@runOnUiThread
+                val item = r.getOrNull() ?: return@runOnUiThread Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show()
+                val msg = StringBuilder(levelText(item.level)).append(" · ").append(item.name).append("\n\nSHA-256:\n").append(item.sha).append("\n")
+                item.reasons.forEach { c -> msg.append("\n· ").append(reasonText(c, item)) }
+                msg.append("\n\n").append(getString(R.string.scan_note))
+                android.app.AlertDialog.Builder(this).setTitle(R.string.scan_title).setMessage(msg.toString())
+                    .setPositiveButton(android.R.string.ok, null).show()
+            }
+        }.start()
+    }
+
     // ---------- Modo sueño (1.11.0) ----------
 
     private var sleepAlarm = -1 // minutes after midnight for her alarm; -1 none
@@ -1070,6 +1380,14 @@ class MainActivity : Activity() {
             if (on && !Agenda.calendarAllowed(this@MainActivity)) requestPermissions(arrayOf(android.Manifest.permission.READ_CALENDAR), Permissions.CALENDAR)
             else Agenda.setCalendar(this@MainActivity, on)
         }, ui.block(6))
+
+        // (1.14.0) your contacts, for "Capri, llama a mamá": off until you turn it on (then Android asks)
+        addView(ui.text(getString(R.string.you_contacts), 14f, Hud.PAPER, ui.head), ui.block(18))
+        addView(ui.text(getString(R.string.you_contacts_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        addView(choice(listOf(R.string.off to false, R.string.on to true), { Contacts.allowed(this@MainActivity) }, { a, b -> a == b }) { on ->
+            if (on && !Contacts.allowed(this@MainActivity)) requestPermissions(arrayOf(android.Manifest.permission.READ_CONTACTS), Permissions.CONTACTS)
+            else if (!on && Contacts.allowed(this@MainActivity)) Toast.makeText(this@MainActivity, R.string.you_contacts_off, Toast.LENGTH_LONG).show()
+        }, ui.block(6))
     }
 
     /** A new class: what (optional), which days, what time. With [editing], that one, changed in its place. */
@@ -1109,19 +1427,19 @@ class MainActivity : Activity() {
     private fun stylePage() = page {
         addView(ui.label(getString(R.string.tab_style)))
         addView(ui.text(getString(R.string.style_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        // new in 1.8: her wardrobe, shown off first
+        // (1.13.0, Emma: "haz más notorio lo de la tienda comunitaria") the community store of her skins (store.js in the
+        // Vestuario screen) goes first, big and marked new; her wardrobe right under it
+        addView(storeCard(big = true).also { spots["style:store"] = it }, ui.block(16))
         addView(wardrobeCard(), ui.block(16))
-        // (1.13.0) the community store of her skins (store.js in the Vestuario screen)
-        addView(storeCard(), ui.block(16))
         // (1.12.0, community + Emma: "otra pantalla que diga crea tu propia Capri") her template to draw on, and your
         // drawing sent to Emma's channel: it only comes to the app if Emma and the Discord server approve it
         addView(ui.card(Hud.MANE, Hud.CYAN).apply {
             addView(ui.label(getString(R.string.skin_title), Hud.MANE))
             addView(ui.text(getString(R.string.skin_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(ui.button(getString(R.string.skin_get) + " ›", Ui.Kind.GREEN) { skinSteps() }, ui.block(10))
-            addView(ui.button(getString(R.string.skin_send) + " ›", Ui.Kind.LINE) { pickSkin() }, ui.block(8))
+            addView(ui.button(getString(R.string.skin_send) + " ↗", Ui.Kind.LINE) { openSkinForm() }, ui.block(8))
             addView(ui.text(getString(R.string.skin_approval), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
-        }, ui.block(16))
+        }.let { fold(it) }, ui.block(16))
         // (1.10.0) she dresses herself now and then (autodress.js): her clothes, so it stays here
         addView(ui.card(Hud.YELLOW).apply {
             addView(ui.label(getString(R.string.settings_autodress)))
@@ -1135,7 +1453,7 @@ class MainActivity : Activity() {
                 if (it > 0) CapriSettings.set(this@MainActivity, "autoDressHours", it.toInt())
                 CapriSettings.set(this@MainActivity, "autoDress", it > 0)
             }, ui.block(6))
-        }, ui.block(16))
+        }.let { fold(it) }, ui.block(16))
     }
 
     // (1.13.0, Emma: "todo lo que no es lo de las skins no debe ir ahí si no en ajustes… Capri en tu pantalla, se asoma en
@@ -1144,6 +1462,13 @@ class MainActivity : Activity() {
         addView(backRow())
         addView(ui.label(getString(R.string.settings_her)))
         addView(ui.text(getString(R.string.g_her_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        // (1.13.0, Emma) Christmas mode: snow, lights and her Christmas phrases; off until you turn it on
+        addView(ui.card(Hud.GREEN, Hud.RED).apply {
+            addView(ui.label(getString(R.string.xmas_title), Hud.GREEN))
+            addView(ui.text(getString(R.string.xmas_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("xmas", false) }, { a, b -> a == b }) { setXmas(it) }, ui.block(8))
+        }, ui.block(10))
         // her on your screen: size, how lively, ghost mode
         addView(ui.card(Hud.YELLOW).apply {
             addView(ui.text(getString(R.string.settings_size), 14f, Hud.PAPER, ui.head), ui.block(10))
@@ -1169,8 +1494,13 @@ class MainActivity : Activity() {
             // (1.10.0) "quería decirle que abra una canción y la abra en Spotify": where a song you ask for plays
             addView(ui.text(getString(R.string.settings_musicapp), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_musicapp_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choiceText(listOf("YouTube" to "youtube", "Spotify" to "spotify"),
+            addView(choiceText(listOf("YouTube" to "youtube", "YouTube Music" to "ytmusic", "Spotify" to "spotify"),
                 { Store(this@MainActivity).configString("musicApp") ?: "youtube" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "musicApp", it) }, ui.block(6))
+            // (1.13.0, community) the app for music and the app for videos, instead of the phone's default
+            addView(ui.text(getString(R.string.settings_pref_apps), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(ui.text(getString(R.string.settings_pref_apps_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(appChoice("musicPkg", R.string.settings_pref_music), ui.block(6))
+            addView(appChoice("videoPkg", R.string.settings_pref_video), ui.block(6))
             // icon mode: only her mask, wherever you put it, still talking
             addView(ui.text(getString(R.string.settings_icon), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_icon_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
@@ -1186,6 +1516,27 @@ class MainActivity : Activity() {
                 CapriSettings.set(this@MainActivity, "musicCard", it != "off")
                 if (it != "off") CapriSettings.set(this@MainActivity, "musicStay", it)
             }, ui.block(6))
+        }, ui.block(16))
+
+        // Optional notifications use Android's access permission; quiet mode only mutes Capri's announcements.
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.label(getString(R.string.notice_settings), Hud.CYAN))
+            addView(ui.text(getString(R.string.notice_settings_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.button(getString(R.string.notice_permission), Ui.Kind.LINE) {
+                runCatching { startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
+            }, ui.block(8))
+            addView(ui.text(getString(R.string.notice_quiet), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { NoticePolicy(this@MainActivity).quiet }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).quiet = it }, ui.block(6))
+            addView(ui.text(getString(R.string.notice_scope), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(choice(listOf(R.string.notice_all to false, R.string.notice_selected to true),
+                { NoticePolicy(this@MainActivity).selectedOnly }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).selectedOnly = it }, ui.block(6))
+            addView(noticeAppsChoice(), ui.block(8))
+            // (1.13.0) she reads them out: only who it is from, or the message too (off unless you choose)
+            addView(ui.text(getString(R.string.notice_read), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.notice_read_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to "off", R.string.notice_read_whoopt to "who", R.string.notice_read_fullopt to "full"),
+                { NoticePolicy(this@MainActivity).read }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).read = it }, ui.block(6))
         }, ui.block(16))
 
         // peeking in your notification panel (1.9.0, PeekService.kt): only with Android's Accessibility,
@@ -1234,11 +1585,19 @@ class MainActivity : Activity() {
 
     }
 
-    // (1.13.0) the community store's door in Personalizar: straight into the store of her Vestuario screen
-    private fun storeCard() = ui.card(Hud.CYAN, Hud.MANE).apply {
-        addView(ui.label(getString(R.string.store_title), Hud.CYAN))
-        addView(ui.text(getString(R.string.store_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        addView(ui.button(getString(R.string.store_open) + " ›", Ui.Kind.GREEN) {
+    // (1.13.0) the community store's door: straight into the store of her Vestuario screen. big = the one at the top of
+    // Personalizar (and in Novedades): a frame in yellow, a «NUEVO» tag and a bigger button, so it's hard to miss
+    private fun storeCard(big: Boolean = false) = ui.card(if (big) Hud.YELLOW else Hud.CYAN, Hud.MANE).apply {
+        val head = ui.row()
+        head.addView(ui.label(getString(R.string.store_title), Hud.CYAN), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        if (big) head.addView(ui.text(getString(R.string.store_new), 11f, Hud.INK, ui.mono).apply {
+            letterSpacing = 0.12f
+            background = ui.plate(Hud.GREEN, Hud.GREEN)
+            setPadding(ui.dpi(8), ui.dpi(3), ui.dpi(8), ui.dpi(3))
+        })
+        addView(head)
+        addView(ui.text(getString(R.string.store_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        addView(ui.button(getString(R.string.store_open) + " ›", if (big) Ui.Kind.MAIN else Ui.Kind.GREEN) {
             startActivity(android.content.Intent(this@MainActivity, ClosetActivity::class.java).putExtra(ClosetActivity.EXTRA_STORE, true))
         }, ui.block(10))
     }
@@ -1270,6 +1629,9 @@ class MainActivity : Activity() {
         }
         val cloudPage = kid(R.string.vs_cloud, R.string.vs_cloud_how) {
             addView(fishCard(), ui.block(14))
+        }
+        val livePage = kid(R.string.gl_title, R.string.gl_how) {
+            addView(liveCard(), ui.block(14))
         }
         val soundPage = kid(R.string.vs_sound, R.string.vs_sound_how) {
             val inner = this
@@ -1339,6 +1701,48 @@ class MainActivity : Activity() {
             }, ui.block(8))
             showOnly()
             choices.add(showOnly)
+            // (1.13.0) the same voiceprint on your other phones, through your account (off unless you turn it on)
+            addView(ui.text(getString(R.string.ears_sync), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.ears_sync_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choiceText(listOf(getString(R.string.on) to true, getString(R.string.off) to false),
+                { VoiceId.sync(this@MainActivity) }, { a, b -> a == b }) { VoiceId.setSync(this@MainActivity, it) }, ui.block(6))
+            // (1.13.0) which microphone her ears use: automatic, the phone's, or the headset's
+            addView(ui.text(getString(R.string.ears_route), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.ears_route_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choiceText(listOf(getString(R.string.ears_route_auto) to "auto", getString(R.string.ears_route_phone) to "phone", getString(R.string.ears_route_headset) to "headset"),
+                { AudioRoutes.route(this@MainActivity) }, { a, b -> a == b }) { AudioRoutes.setRoute(this@MainActivity, it); CapriService.current?.ears?.update() }, ui.block(6))
+            // (1.13.0, Emma: "la salida también") where her voice comes out: automatic, the phone's speaker, or the headphones
+            addView(ui.text(getString(R.string.out_route), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.out_route_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choiceText(listOf(getString(R.string.ears_route_auto) to "auto", getString(R.string.ears_route_phone) to "phone", getString(R.string.ears_route_headset) to "headset"),
+                { AudioRoutes.outRoute(this@MainActivity) }, { a, b -> a == b }) { AudioRoutes.setOutRoute(this@MainActivity, it) }, ui.block(6))
+            addView(ui.text(getString(R.string.talk_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.talk_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Ears.conversation }, { a, b -> a == b }) { on ->
+                Ears.setConversation(this@MainActivity, on)
+                if (on && !Ears.conversation) Toast.makeText(this@MainActivity, R.string.talk_need, Toast.LENGTH_LONG).show()
+            }, ui.block(6))
+            // (1.13.0, Emma: "proyectar Capri a otra pantalla") her face, big, on a TV or monitor
+            addView(ui.text(getString(R.string.cast_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.cast_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            lateinit var castBtn: android.widget.TextView
+            fun castLabel() = getString(if (CastScreen.active) R.string.cast_stop else R.string.cast_start).uppercase()
+            castBtn = ui.button(getString(R.string.cast_start), Ui.Kind.LINE) {
+                val svc = CapriService.current
+                if (svc == null) Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
+                else when (CastScreen.toggle(svc, this@MainActivity)) {
+                    "mirror" -> Toast.makeText(this@MainActivity, R.string.cast_mirror, Toast.LENGTH_LONG).show() // her face fills this screen (and a mirroring TV)
+                    "fail" -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+                }
+                castBtn.postDelayed({ castBtn.text = castLabel() }, 300)
+            }
+            addView(castBtn, ui.block(6))
+            // (1.13.4) the system's own screen to connect a TV (Smart View, Chromecast…)
+            addView(ui.button(getString(R.string.cast_connect), Ui.Kind.LINE) {
+                if (!CastScreen.openConnect(this@MainActivity)) Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+            }, ui.block(6))
+
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)
             addView(ui.text(getString(R.string.voice_filter), 14f, Hud.PAPER, ui.head), ui.block(16))
@@ -1348,6 +1752,46 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.voice_pace), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(choice(listOf(R.string.voice_pace_fast to "fast", R.string.voice_pace_normal to "normal", R.string.voice_pace_slow to "slow"),
                 { store.configString("voicePace") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voicePace", it) }, ui.block(6))
+            // (1.14.0) the request after her name, written by Whisper in the cloud with your own key (CloudEar.kt)
+            addView(ui.text(getString(R.string.cloud_ears), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.cloud_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { CloudEar.enabled(this@MainActivity) }, { a, b -> a == b }) { on ->
+                CapriSettings.set(this@MainActivity, "cloudEars", on)
+                if (on && CloudEar.service(this@MainActivity).isEmpty()) Toast.makeText(this@MainActivity, R.string.cloud_ears_nokey, Toast.LENGTH_LONG).show()
+            }, ui.block(6))
+            // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
+            addView(ui.text(getString(R.string.neural_ears_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            // (on when the flag is on, or while a download runs: it's on for as long as the models are coming)
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("ears2", false) }, { a, b -> a == b }) { on ->
+                CapriSettings.set(this@MainActivity, "ears2", on)
+                CapriService.current?.ears?.restartPassive()
+                if (on && !Ears2.installedAll(this@MainActivity)) {
+                    Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, Ears2.sizeMb()), Toast.LENGTH_LONG).show()
+                    Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
+                }
+                showNeural()
+            }, ui.block(6))
+            neuralState = ui.text("", 12f, Hud.YELLOW, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+            addView(neuralState, ui.block(6))
+            neuralBtn = ui.button(getString(R.string.neural_ears_download_now), Ui.Kind.GREEN) {
+                // pressing it is the opt-in: the switch turns on with it
+                CapriSettings.set(this@MainActivity, "ears2", true)
+                CapriService.current?.ears?.restartPassive()
+                Ears2.download(this@MainActivity, anyNetwork = true) { CapriService.current?.ears?.restartPassive(); showNeural() }
+                choices.forEach { it() }
+                showNeural()
+            }
+            addView(neuralBtn, ui.block(8))
+            neuralDelete = ui.button(getString(R.string.neural_ears_delete), Ui.Kind.LINE) {
+                ModelPacks.Id.values().forEach { ModelPacks.delete(this@MainActivity, it) }
+                CapriService.current?.ears?.restartPassive()
+                choices.forEach { it() }
+                showNeural()
+            }
+            addView(neuralDelete, ui.block(8))
         }, ui.block(16))
 
         }
@@ -1402,6 +1846,30 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.cv_engines), 14f, Hud.PAPER, ui.head).also { voiceSpots["engines"] = it }, ui.block(16))
             addView(ui.text(getString(R.string.cv_engines_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(ui.text("", 13f, Hud.YELLOW, ui.mono).apply { visibility = View.GONE; dlViews += this }, ui.block(6))
+            addView(ui.text(getString(R.string.voice_auto_space_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            addView(ui.button(getString(R.string.voice_auto_space), Ui.Kind.LINE) {
+                val selected = if (CapriNeural.unsupported() == null) CapriNeural.recommended(this@MainActivity) else null
+                if (selected == null) Toast.makeText(this@MainActivity, getString(R.string.voice_auto_space_none), Toast.LENGTH_LONG).show()
+                else {
+                    val label = getString(when (selected.id) { "q4" -> R.string.cv_var_q4; "q8" -> R.string.cv_var_q8; else -> R.string.cv_var_bf16 })
+                    android.app.AlertDialog.Builder(this@MainActivity)
+                        .setMessage(getString(R.string.voice_auto_space_confirm, label, android.text.format.Formatter.formatFileSize(this@MainActivity, selected.bytes)))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .setPositiveButton(android.R.string.ok) { _, _ ->
+                            fun select() { CapriSettings.set(this@MainActivity, "voiceNeuralModel", selected.id); CapriNeural.release("variant"); choices.forEach { it() } }
+                            voiceJob(getString(R.string.dl_engine, label)) { done ->
+                                fun finishModel(err: String?) {
+                                    if (err != null) done(err)
+                                    else if (!CapriNeural.profileInstalled(this@MainActivity, "es-MX") || !CapriNeural.profileInstalled(this@MainActivity, "en-US"))
+                                        CapriNeural.downloadProfiles(this@MainActivity) { profileErr -> if (profileErr == null) select(); done(profileErr) }
+                                    else { select(); done(null) }
+                                }
+                                if (CapriNeural.installed(this@MainActivity, selected)) finishModel(null)
+                                else CapriNeural.download(this@MainActivity, selected, ::finishModel)
+                            }
+                        }.show()
+                }
+            }, ui.block(8))
             for (v in CapriNeural.VARIANTS) {
                 val line = ui.text("", 14f, Hud.PAPER, ui.head)
                 val note = ui.text("", 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
@@ -1574,6 +2042,7 @@ class MainActivity : Activity() {
         }, ui.block(16))
             addView(entry("spark", Hud.YELLOW, R.string.vs_get, R.string.vs_get_how) { openSub(getPage) }, ui.block(10))
             addView(entry("globe", Hud.CYAN, R.string.vs_cloud, R.string.vs_cloud_how) { openSub(cloudPage) }, ui.block(10))
+            addView(entry("mic", Hud.YELLOW, R.string.gl_title, R.string.gl_short) { openSub(livePage) }, ui.block(10))
             addView(entry("mic", Hud.MANE, R.string.vs_sound, R.string.vs_sound_how) { openSub(soundPage) }, ui.block(10))
             addView(entry("person", Hud.GREEN, R.string.vs_ears, R.string.vs_ears_how) { openSub(earsPage) }, ui.block(10))
             // the switch before the advanced screen: her answers in the cloud (Fish, your key) or here on the phone
@@ -1608,47 +2077,109 @@ class MainActivity : Activity() {
     // (1.12.0) Fish Audio: her voice in the cloud (FishVoice.kt). Your key stays on this phone, sealed.
     private fun fishCard(): LinearLayout = ui.card(Hud.MANE).apply {
         addView(ui.label(getString(R.string.fish_title)))
-        addView(ui.text(getString(R.string.fish_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val how = ui.text("", 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+        addView(how, ui.block(4))
+        // (1.13.0, Emma: "lo de ElevenLabs") which cloud service: Fish Audio (her own voice) or ElevenLabs (a voice of your account)
+        addView(ui.text(getString(R.string.cloud_service), 14f, Hud.PAPER, ui.head), ui.block(8))
         val state = ui.text("", 12f, Hud.PAPER_2, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        lateinit var redraw: () -> Unit
+        addView(choiceText(listOf("Fish Audio" to "fish", "ElevenLabs" to FishVoice.ELEVEN),
+            { FishVoice.provider(this@MainActivity) }, { a, b -> a == b }) { FishVoice.setProvider(this@MainActivity, it); redraw() }, ui.block(4))
         addView(state, ui.block(8))
         val buttons = ui.col()
         addView(buttons, ui.block(4))
         fun draw() {
             val lang = Lang.current(this@MainActivity)
+            val eleven = FishVoice.provider(this@MainActivity) == FishVoice.ELEVEN
+            how.text = getString(if (eleven) R.string.eleven_how else R.string.fish_how)
             state.text = when {
                 !FishVoice.hasKey(this@MainActivity) -> getString(R.string.fish_state_none)
                 !FishVoice.on(this@MainActivity) -> getString(R.string.fish_state_off)
-                FishVoice.voiceFor(this@MainActivity, lang).isEmpty() -> getString(R.string.fish_state_novoice)
+                FishVoice.voiceFor(this@MainActivity, lang).isEmpty() -> getString(if (eleven) R.string.eleven_state_novoice else R.string.fish_state_novoice)
                 else -> getString(R.string.fish_state_on) + if (FishVoice.customVoice(this@MainActivity).isNotEmpty()) " · " + getString(R.string.fish_custom_on)
-                    else if (!FishVoice.hasCapri(lang)) " · " + getString(R.string.fish_other_lang) else ""
+                    else if (!eleven && !FishVoice.hasCapri(lang)) " · " + getString(R.string.fish_other_lang) else ""
             }
             buttons.removeAllViews()
             if (!FishVoice.hasKey(this@MainActivity)) {
                 buttons.addView(ui.button(getString(R.string.fish_key), Ui.Kind.GREEN) { fishKeyDialog { draw() } }, ui.block(4))
                 buttons.addView(ui.button(getString(R.string.fish_get_key) + " ↗", Ui.Kind.LINE) {
-                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://fish.audio/app/api-keys/"))) }
+                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(if (eleven) "https://elevenlabs.io/app/settings/api-keys" else "https://fish.audio/app/api-keys/"))) }
                 }, ui.block(8))
                 return
             }
             buttons.addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { FishVoice.on(this@MainActivity) }, { a, b -> a == b }) { FishVoice.setOn(this@MainActivity, it); draw() }, ui.block(4))
-            // (1.12.0, Emma: "que deje seleccionar con cuál modelo") the free one, or Pro with your credit
-            buttons.addView(ui.text(getString(R.string.fish_model), 14f, Hud.PAPER, ui.head), ui.block(10))
-            buttons.addView(choice(listOf(R.string.fish_model_free to FishVoice.FREE, R.string.fish_model_pro to "s2.1-pro"),
-                { FishVoice.model(this@MainActivity) }, { a, b -> a == b }) { FishVoice.setModel(this@MainActivity, it); draw() }, ui.block(4))
+            // (1.12.0, Emma: "que deje seleccionar con cuál modelo") the free one, or Pro with your credit (Fish only)
+            if (!eleven) {
+                buttons.addView(ui.text(getString(R.string.fish_model), 14f, Hud.PAPER, ui.head), ui.block(10))
+                buttons.addView(choice(listOf(R.string.fish_model_free to FishVoice.FREE, R.string.fish_model_pro to "s2.1-pro"),
+                    { FishVoice.model(this@MainActivity) }, { a, b -> a == b }) { FishVoice.setModel(this@MainActivity, it); draw() }, ui.block(4))
+            }
             buttons.addView(ui.button(getString(R.string.fish_test) + " ▶", Ui.Kind.GREEN) {
                 val ears = CapriService.current?.ears ?: return@button Toast.makeText(this@MainActivity, R.string.fish_test_off, Toast.LENGTH_LONG).show()
                 ears.say(getString(R.string.voice_phone_sample), Lang.current(this@MainActivity), org.json.JSONObject().put("id", "fish-test").put("kind", "test").put("engine", FishVoice.ID))
             }, ui.block(8))
-            buttons.addView(ui.button(getString(R.string.fish_voice) + " ›", Ui.Kind.LINE) { fishVoiceDialog { draw() } }, ui.block(8))
+            buttons.addView(ui.button(getString(if (eleven) R.string.eleven_voice else R.string.fish_voice) + " ›", Ui.Kind.LINE) { fishVoiceDialog { draw() } }, ui.block(8))
             buttons.addView(ui.button(getString(R.string.fish_forget), Ui.Kind.LINE) { FishVoice.forget(this@MainActivity); draw() }, ui.block(8))
+        }
+        redraw = { draw() }
+        draw()
+    }
+
+    // (1.13.0) GPT Live: talk in real time with OpenAI's Realtime API and your own key (GptLive.kt)
+    private fun liveCard(): LinearLayout = ui.card(Hud.MANE).apply {
+        addView(ui.label(getString(R.string.gl_title)))
+        addView(ui.text(getString(R.string.gl_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val state = ui.text("", 12f, Hud.PAPER_2, ui.mono)
+        addView(state, ui.block(8))
+        val buttons = ui.col()
+        addView(buttons, ui.block(4))
+        fun draw() {
+            state.text = getString(when {
+                GptLive.running -> R.string.gl_state_on
+                GptLive.hasKey(this@MainActivity) -> R.string.gl_state_ready
+                else -> R.string.gl_state_none
+            })
+            buttons.removeAllViews()
+            if (!GptLive.hasKey(this@MainActivity)) {
+                buttons.addView(ui.button(getString(R.string.gl_key), Ui.Kind.GREEN) {
+                    val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+                    val key = ui.field("sk-…", secret = true)
+                    box.addView(ui.withPaste(key), ui.block(4))
+                    android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.gl_key).setView(box)
+                        .setPositiveButton(android.R.string.ok) { _, _ ->
+                            val why = GptLive.setKey(this@MainActivity, key.text.toString())
+                            Toast.makeText(this@MainActivity, if (why == null) R.string.gl_key_ok else R.string.gl_key_bad, Toast.LENGTH_LONG).show()
+                            draw()
+                        }.setNegativeButton(android.R.string.cancel, null).show()
+                }, ui.block(4))
+                buttons.addView(ui.button(getString(R.string.fish_get_key) + " ↗", Ui.Kind.LINE) {
+                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://platform.openai.com/api-keys"))) }
+                }, ui.block(8))
+                return
+            }
+            buttons.addView(ui.button(getString(if (GptLive.running) R.string.gl_stop else R.string.gl_start), Ui.Kind.GREEN) {
+                val svc = CapriService.current
+                if (svc == null) { Toast.makeText(this@MainActivity, R.string.gl_no_service, Toast.LENGTH_LONG).show(); return@button }
+                if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 4716)
+                    return@button
+                }
+                GptLive.toggle(svc)
+                window.decorView.postDelayed({ draw() }, 700)
+            }, ui.block(4))
+            buttons.addView(ui.text(getString(R.string.gl_voice), 14f, Hud.PAPER, ui.head), ui.block(10))
+            for (row in GptLive.VOICES.chunked(3))
+                buttons.addView(choiceText(row.map { it.replaceFirstChar { c -> c.uppercase() } to it },
+                    { GptLive.voice(this@MainActivity) }, { a, b -> a == b }) { GptLive.setVoice(this@MainActivity, it) }, ui.block(4))
+            buttons.addView(ui.button(getString(R.string.fish_forget), Ui.Kind.LINE) { GptLive.forget(this@MainActivity); draw() }, ui.block(8))
         }
         draw()
     }
 
     private fun fishKeyDialog(done: () -> Unit) {
         val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
-        val key = ui.field(getString(R.string.fish_key_hint), secret = true)
+        val key = ui.field(getString(if (FishVoice.provider(this) == FishVoice.ELEVEN) R.string.eleven_key_hint else R.string.fish_key_hint), secret = true)
         box.addView(ui.withPaste(key), ui.block(4))
         android.app.AlertDialog.Builder(this).setTitle(R.string.fish_key).setView(box)
             .setPositiveButton(android.R.string.ok) { _, _ ->
@@ -1673,7 +2204,7 @@ class MainActivity : Activity() {
 
     private fun fishVoiceDialog(done: () -> Unit) {
         val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
-        box.addView(ui.text(getString(R.string.fish_voice_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        box.addView(ui.text(getString(if (FishVoice.provider(this) == FishVoice.ELEVEN) R.string.eleven_voice_how else R.string.fish_voice_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
         val id = ui.field(getString(R.string.fish_voice_hint)).apply { setText(FishVoice.customVoice(this@MainActivity)) }
         box.addView(ui.withPaste(id), ui.block(8))
         android.app.AlertDialog.Builder(this).setTitle(R.string.fish_voice).setView(box)
@@ -1683,8 +2214,9 @@ class MainActivity : Activity() {
                 FishVoice.setCustomVoice(this, if (Regex("^[A-Za-z0-9_-]{6,64}$").matches(v)) v else "")
                 done()
             }
-            .setNeutralButton(R.string.fish_voice_hers) { _, _ -> FishVoice.setCustomVoice(this, ""); done() }
-            .setNegativeButton(android.R.string.cancel, null).show()
+            .setNegativeButton(android.R.string.cancel, null).apply {
+                if (FishVoice.provider(this@MainActivity) != FishVoice.ELEVEN) setNeutralButton(R.string.fish_voice_hers) { _, _ -> FishVoice.setCustomVoice(this@MainActivity, ""); done() }
+            }.show()
     }
 
     // (1.12.0) the phone's voices for the app's language, to hear and pick (Ears.voice uses the one saved)
@@ -1740,8 +2272,19 @@ class MainActivity : Activity() {
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode != RESULT_OK) return
+        if (requestCode == PageActivity.PICK_MUSIC) { data?.let { music.picked(it) }; return }
+        if (requestCode == PICK_PHOTO) {
+            // (1.13.0) the picture just taken, for her
+            val photo = ApkProvider.photo(this)
+            val id = chat.attached("📷 " + getString(R.string.chat_camera))
+            startActivity(Intent(this, ShareActivity::class.java).setAction(Intent.ACTION_SEND).setType("image/jpeg")
+                .putExtra(ShareActivity.EXTRA_APP_CHAT, id)
+                .putExtra(Intent.EXTRA_STREAM, photo).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+            return
+        }
         val uri = data?.data ?: return
         when (requestCode) {
+            PICK_SCAN -> scanPicked(uri)
             PICK_VOICE -> voiceJob { CapriVoice.installFrom(this, uri, it) }
             PICK_MODEL -> voiceJob { CapriNeural.importModel(this, uri, it) }
             PICK_PROFILE -> voiceJob { CapriNeural.importProfiles(this, uri, it) }
@@ -1777,6 +2320,20 @@ class MainActivity : Activity() {
 
     /** (1.12.0) The Chat tab's 📎: a file to give her. */
     fun pickForHer() = pickFile(PICK_FOR_HER)
+
+    /** (1.13.0) The Chat tab's 📷: the phone's camera app takes a picture into our own private provider. */
+    fun takeForHer() {
+        runCatching {
+            val uri = ApkProvider.photo(this)
+            java.io.File(java.io.File(cacheDir, "inbox"), "photo.jpg").delete()
+            val shot = Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)
+                .putExtra(android.provider.MediaStore.EXTRA_OUTPUT, uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            shot.clipData = android.content.ClipData.newRawUri("", uri)
+            @Suppress("DEPRECATION")
+            startActivityForResult(shot, PICK_PHOTO)
+        }.onFailure { Toast.makeText(this, R.string.share_failed, Toast.LENGTH_LONG).show() }
+    }
 
     private fun pickFile(code: Int) = runCatching {
         @Suppress("DEPRECATION")
@@ -1854,6 +2411,7 @@ class MainActivity : Activity() {
             val msg = when (err) {
                 null -> getString(R.string.cv_ok)
                 "busy" -> getString(R.string.cv_wait)
+                "uptodate" -> getString(R.string.cv_uptodate, CapriVoice.PACKS.first().version)
                 "notV8" -> getString(R.string.cv_err_notv8)
                 "needFile" -> getString(R.string.cv_err_needfile)
                 "nochannel" -> getString(R.string.cv_nochannel)
@@ -1878,12 +2436,29 @@ class MainActivity : Activity() {
         next(0)
     }
 
+    /** (1.13.0, Emma: "la función para actualizar la voz") her phrases brought up to the newest pack this app knows,
+     *  one language after another; "uptodate" when every one is already that version. */
+    private fun updateVoice(done: (String?) -> Unit) {
+        val steps = CapriVoice.PACKS.filter { p -> CapriVoice.installed(p.lang)?.version != p.version }
+            .map { p -> { d: (String?) -> Unit -> CapriVoice.download(this, p.lang, d) } }
+        if (steps.isEmpty()) return done("uptodate")
+        fun next(i: Int) {
+            if (i >= steps.size) return done(null)
+            steps[i] { err -> if (err != null) done(err) else next(i + 1) }
+        }
+        next(0)
+    }
+
     private fun voiceGetCard() = ui.card(Hud.YELLOW, Hud.MANE).apply {
         addView(ui.label(getString(R.string.cv_get_title)))
         val state = ui.text("", 13f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.2f) }
         addView(state, ui.block(6))
         val btn = ui.button(getString(R.string.cv_get), Ui.Kind.MAIN) { voiceJob(getString(R.string.dl_voice)) { getVoice(it) } }
         addView(btn, ui.block(10))
+        // (1.13.0) always there: the versions she has, and a button to bring them up to date
+        val versions = ui.text("", 12f, Hud.PAPER_2, ui.mono)
+        addView(versions, ui.block(4))
+        addView(ui.button(getString(R.string.cv_update), Ui.Kind.LINE) { voiceJob(getString(R.string.dl_voice)) { updateVoice(it) } }, ui.block(8))
         addView(ui.text("", 13f, Hud.YELLOW, ui.mono).apply { visibility = View.GONE; dlViews += this }, ui.block(6))
         addView(ui.text(getString(R.string.cv_get_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
         val show = {
@@ -1894,6 +2469,8 @@ class MainActivity : Activity() {
                 getString(if (profiles) R.string.cv_get_yes else R.string.cv_get_no),
                 v?.let { getString(when (it.id) { "q4" -> R.string.cv_var_q4; "q8" -> R.string.cv_var_q8; else -> R.string.cv_var_bf16 }) } ?: getString(R.string.cv_get_noengine))
             btn.visibility = if (phrases == CapriVoice.PACKS.size && profiles) View.GONE else View.VISIBLE
+            versions.text = getString(R.string.cv_update_state, CapriVoice.PACKS.joinToString(" · ") { p ->
+                "${p.lang.take(2)} ${CapriVoice.installed(p.lang)?.version ?: "—"}" }, CapriVoice.PACKS.first().version)
         }
         show()
         choices.add(show)
@@ -1904,13 +2481,77 @@ class MainActivity : Activity() {
      * siguiente vez en la actualización"): once, the first time the app opens with this version, if her
      * voice isn't here yet. Nothing is downloaded without a yes. True if it asked.
      */
+    // ---------- (1.13.0, Emma) Christmas mode: optional, off until you say yes ----------
+
+    private val xmasView by lazy { XmasView(this) }
+
+    /** Turn the mode on or off: the snow and lights here, her page's flag, and her phrase about it (voicelines.js). */
+    private fun setXmas(on: Boolean) {
+        CapriSettings.set(this, "xmas", on)
+        xmasView.enable(on)
+        // her page, if she's on, says her phrase for it (voicelines.js); if she's off, it's said from here
+        val live = CapriService.current?.takeIf { it.pageReady }?.overlay
+        if (live != null) live.emit("xmas:set", org.json.JSONObject().put("on", on).toString()) else xmasSay(if (on) "on" else "off")
+    }
+
+    /** One of her Christmas phrases out loud from here (the mode's question, with her pack installed). */
+    private fun xmasSay(kind: String, variant: String = ""): Long {
+        val lang = CapriVoice.voiceLang(Lang.current(this)) ?: return 0
+        val lib = CapriVoice.installed(lang) ?: return 0
+        if (!CapriVoice.clipsOn(this) || !Store(this).configFlag("speak", true)) return 0
+        val clip = lib.listClips().filter { it.eventId.startsWith("xmas.$kind.$variant") }.randomOrNull() ?: return 0
+        val ears = CapriService.current?.ears
+        if (ears != null) {
+            ears.say(clip.text, lang, org.json.JSONObject().put("id", "xmas").put("clip", clip.id).put("kind", "event"))
+            return clip.durationMs.toLong()
+        }
+        preview?.let { runCatching { it.stop() } }
+        val store = Store(this)
+        val player = io.github.emmanuelquintana.voice.CapriVoiceClipPlayer(lib)
+        preview = player
+        runCatching {
+            player.playEvent("xmas", clip.eventId, clip.language, clip.emotion,
+                volume = store.configNumber("voiceClipVolume", 1.0).toFloat().coerceIn(0f, 1f),
+                speed = store.configNumber("voiceClipSpeed", 1.0).toFloat().coerceIn(0.75f, 1.25f)) { ev ->
+                if (ev.state.name in setOf("VOICE_FINISHED", "VOICE_CANCELLED", "VOICE_ERROR") && preview === player) preview = null
+            }
+        }
+        return clip.durationMs.toLong()
+    }
+
+    /** Once, after updating to this version: "¿Quieres activar el modo Navidad?" (snow shows behind while she asks). */
+    private fun xmasAskOnce(): Boolean {
+        val prefs = getSharedPreferences("app", MODE_PRIVATE)
+        if (wantsUpdate || prefs.getBoolean("xmasAsked", false)) return false
+        prefs.edit().putBoolean("xmasAsked", true).apply()
+        if (Store(this).configFlag("xmas", false)) return false
+        val dialog = android.app.Dialog(this)
+        val card = ui.card(Hud.GREEN, Hud.RED).apply {
+            addView(ui.label(getString(R.string.xmas_ask_title), Hud.GREEN))
+            addView(ui.text(getString(R.string.xmas_ask_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+            addView(ui.button(getString(R.string.xmas_yes), Ui.Kind.MAIN) { dialog.dismiss(); setXmas(true) }, ui.block(12))
+            addView(ui.button(getString(R.string.xmas_no), Ui.Kind.LINE) { dialog.dismiss() }, ui.block(8))
+        }
+        val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(pad)
+        dialog.setCancelable(false)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
+        dialog.show()
+        // (Emma) first she greets, «¡Feliz Navidad, chum!», then she asks (her pack's Christmas greeting, then the question)
+        val hello = xmasSay("day", "n01")
+        if (hello > 0) shell.postDelayed({ xmasSay("ask") }, hello + 400) else xmasSay("ask")
+        return true
+    }
+
     /** (1.11.0) Once per tour (its id in tour.json), after an update: "¿Quieres conocer lo nuevo?", then her tour. */
     private fun tourOnce(force: Boolean = false): Boolean {
         val prefs = getSharedPreferences("app", MODE_PRIVATE)
         val (id, steps) = Tour.load(this) ?: return false
         if (!force && (wantsUpdate || prefs.getString("tourSeen", null) == id)) return false
         prefs.edit().putString("tourSeen", id).apply()
-        val after = { if (!isFinishing) offerVoiceOnce() }
+        val after = { if (!isFinishing && !offerVoiceOnce()) xmasAskOnce() }
         val dialog = android.app.Dialog(this)
         val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
             addView(ui.label(getString(R.string.tour_ask_title)))
@@ -1946,10 +2587,13 @@ class MainActivity : Activity() {
     /** What a tour step lights up (its "target" in tour.json), with its tab on screen first. */
     private fun tourTarget(key: String): View? {
         val (kind, name) = key.split(":", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
-        val tab = listOf("chat", "news", "community", "games", "funcs", "style", "settings")
+        val tab = listOf("chat", "news", "games", "funcs", "style", "music", "settings")
         return when (kind) {
             "bar" -> pill
-            "tab" -> tab.indexOf(if (name == "cmds") "community" else name).takeIf { it >= 0 }?.let { show(it, animate = false); tabs[it].button }
+            "tab" -> tab.indexOf(name).takeIf { it >= 0 }?.let { show(it, animate = false); tabs[it].button }
+            // (1.13.0) a card or button of a tab: news:cmds, news:store, funcs:scan, style:store, search
+            "news", "funcs", "style" -> { show(tab.indexOf(kind), animate = false); spots[key] }
+            "search" -> { show(TAB_NEWS, animate = false); searchBar }
             "settings" -> { show(TAB_SETTINGS, animate = false); entries[name] }
             "voice" -> { val pg = spotPage[name] ?: voice; if (sub !== pg) openSub(pg, animate = false); voiceSpots[name] }
             else -> null
@@ -2026,14 +2670,303 @@ class MainActivity : Activity() {
 
     // ---------- Settings: what's general about her (1.9.0: you and her looks have their own tabs) ----------
 
+    // (1.13.0, Emma: "la música abre como en otra ventana, que sea una pestaña como las demás") her music page lives in the tab
+    private fun musicPage() = music.build()
+
+
+    // ---------- (1.13.0, Emma: "en esa pantalla solo debe estar el reproductor, los ajustes van en ajustes") Ajustes › Reproductor ----------
+
+    private var playerDraw: () -> Unit = {}
+    private lateinit var spotifyGuide: View
+
+    private fun playerPage(): View {
+        spotifyGuide = spotifyGuidePage()
+        return page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.g_player)))
+        addView(ui.text(getString(R.string.g_player_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        addView(spotifyCard(), ui.block(16))
+        // the services without a connection: they open in their own app or site
+        addView(ui.card(Hud.YELLOW).apply {
+            addView(ui.label(getString(R.string.player_services), Hud.YELLOW))
+            val row = ui.row()
+            row.addView(ui.button("TIDAL ↗", Ui.Kind.LINE) { runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl("https://listen.tidal.com/") } },
+                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(8) })
+            row.addView(ui.button("DEEZER ↗", Ui.Kind.LINE) { runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl("https://www.deezer.com/") } },
+                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(row, ui.block(10))
+        }, ui.block(14))
+        }
+    }
+
+    private fun spotifyCard(): LinearLayout = ui.card(Hud.GREEN).apply {
+        addView(ui.label("Spotify"))
+        val state = ui.text("", 13f, Hud.PAPER_2, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        addView(state, ui.block(8))
+        val client = ui.field(getString(R.string.player_client)).apply { filters = arrayOf(android.text.InputFilter.LengthFilter(32)) }
+        val box = ui.col()
+        addView(box, ui.block(4))
+        fun draw() {
+            val st = Spotify.status(this@MainActivity)
+            val connected = st.optBoolean("connected")
+            val wait = st.optBoolean("pending")
+            state.text = when {
+                connected && !st.optBoolean("lists") -> getString(R.string.player_on) + " · " + getString(R.string.player_relink)
+                connected -> getString(R.string.player_on)
+                wait -> getString(R.string.player_wait)
+                else -> getString(R.string.player_off)
+            }
+            state.setTextColor(if (connected) Hud.GREEN else Hud.PAPER_2)
+            box.removeAllViews()
+            if (!connected) {
+                (client.parent as? ViewGroup)?.removeView(client)
+                val saved = st.optString("client")
+                if (client.text.isNullOrEmpty() && saved.isNotEmpty()) client.setText(saved)
+                box.addView(ui.withPaste(client), ui.block(4))
+            }
+            // to connect (or to give the lists' permission again): the same button
+            box.addView(ui.button(getString(R.string.player_connect) + " ›", Ui.Kind.GREEN) {
+                hideKeyboard()
+                val id = if (connected) st.optString("client") else client.text.toString()
+                Threads.make {
+                    val why = runCatching { Spotify.connect(this@MainActivity, id) }.exceptionOrNull()
+                    runOnUiThread {
+                        if (why != null) Toast.makeText(this@MainActivity, R.string.player_err, Toast.LENGTH_LONG).show()
+                        draw()
+                    }
+                }.start()
+            }, ui.block(10))
+            if (connected) box.addView(ui.button(getString(R.string.player_disconnect), Ui.Kind.LINE) { Spotify.disconnect(this@MainActivity); draw() }, ui.block(8))
+            // the address to register in Spotify's dashboard, and how to
+            box.addView(ui.text(getString(R.string.player_redirect), 13f, Hud.PAPER, ui.head), ui.block(16))
+            box.addView(ui.text(Spotify.REDIRECT, 13f, Hud.CYAN, ui.mono), ui.block(4))
+            val copy = ui.button(getString(R.string.player_copy), Ui.Kind.LINE) {
+                (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Spotify redirect URI", Spotify.REDIRECT))
+                Toast.makeText(this@MainActivity, R.string.player_copied, Toast.LENGTH_SHORT).show()
+            }
+            box.addView(copy, ui.block(8))
+            box.addView(ui.button(getString(R.string.player_guide) + " ›", Ui.Kind.LINE) { openSub(spotifyGuide) }, ui.block(8))
+        }
+        playerDraw = { if (!client.hasFocus()) draw() }
+        draw()
+    }
+
+    /** The steps to connect Spotify, as one of her screens (Ajustes › Reproductor › Cómo conectar Spotify). */
+    private fun spotifyGuidePage() = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.player_guide)))
+        val steps = listOf(R.string.player_step1, R.string.player_step2, R.string.player_step3)
+        for ((i, step) in steps.withIndex()) {
+            addView(ui.card(if (i == 1) Hud.CYAN else Hud.LINE_STRONG).apply {
+                addView(ui.text(getString(step), 15f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.18f) })
+                if (i == 0) addView(ui.button(getString(R.string.player_dashboard) + " ↗", Ui.Kind.LINE) {
+                    runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl("https://developer.spotify.com/dashboard") }
+                }, ui.block(10))
+                if (i == 1) {
+                    addView(ui.text(Spotify.REDIRECT, 14f, Hud.CYAN, ui.mono), ui.block(8))
+                    addView(ui.button(getString(R.string.player_copy), Ui.Kind.LINE) {
+                        (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Spotify redirect URI", Spotify.REDIRECT))
+                        Toast.makeText(this@MainActivity, R.string.player_copied, Toast.LENGTH_SHORT).show()
+                    }, ui.block(10))
+                }
+            }, ui.block(12))
+        }
+        addView(ui.text(getString(R.string.player_note), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(14))
+    }
+
     private fun settingsPage() = page {
         addView(ui.label(getString(R.string.tab_settings)))
         // (1.11.0, Emma: "en ajustes debe ser otro menú donde estén los ajustes agrupados en pantallas, clicables"):
-        // only the menu here; each group is its own screen, with its way back
+        // only the menu here; each group is its own screen, with its way back. (1.13.0: the search moved to the top
+        // of the whole app.)
         addView(ui.text(getString(R.string.settings_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
         // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
         addView(profileCard().also { entries["personal"] = it }, ui.block(14))
         for (g in groups) if (g.key != "personal") addView(entry(g.icon, g.color, g.title, g.how) { openSub(g.page) }.also { entries[g.key] = it }, ui.block(10))
+    }
+
+    // ---------- Search (1.13.0): anything in the app, from the top ----------
+
+    private lateinit var mainCol: LinearLayout
+    private lateinit var searchBar: LinearLayout
+    private lateinit var searchField: EditText
+    private lateinit var searchPanel: ScrollView
+    private lateinit var searchList: LinearLayout
+    private var searchIndex: List<Hit>? = null
+    /** The cards and buttons the guided tour lights up ("news:cmds", "funcs:scan"...). */
+    private val spots = HashMap<String, View>()
+
+    /** A thing the search can take you to: its screen (a tab, or a screen of Ajustes), the view to scroll to, and the words it's found by. */
+    private class Hit(val tab: Int, val sub: View?, val target: View, val label: String, val place: String, val key: String)
+
+    /** A tag on the body of a folded card: opens it (so a search result inside it can be shown). */
+    private class Fold(val open: () -> Unit)
+
+    private fun settingsKey(text: String): String = java.text.Normalizer.normalize(text.lowercase(), java.text.Normalizer.Form.NFD)
+        .replace(Regex("\\p{M}+"), "").replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+
+    private fun buildSearch() {
+        searchField = ui.field(getString(R.string.search_hint)).apply {
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+            inputType = android.text.InputType.TYPE_CLASS_TEXT
+            contentDescription = getString(R.string.search_hint)
+            setOnFocusChangeListener { _, focus -> if (focus) searchIndex = null } // (dynamic cards: indexed afresh each time)
+        }
+        val clear = ui.text("✕", 16f, Hud.PAPER_2, ui.mono).apply {
+            visibility = View.GONE
+            setPadding(ui.dpi(12), ui.dpi(6), ui.dpi(4), ui.dpi(6))
+            contentDescription = getString(android.R.string.cancel)
+            setOnClickListener { closeSearch() }
+        }
+        searchBar = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(16), ui.dpi(4)) }
+        searchBar.addView(ui.text("⌕", 22f, Hud.YELLOW, ui.head).apply { setPadding(0, 0, ui.dpi(10), 0) })
+        searchBar.addView(searchField, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        searchBar.addView(clear)
+        searchList = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(10), ui.dpi(20), ui.dpi(110)) }
+        searchPanel = ScrollView(this).apply { visibility = View.GONE; isFillViewport = true; addView(searchList) }
+        searchField.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val terms = settingsKey(s?.toString().orEmpty()).split(' ').filter { it.isNotBlank() }
+                clear.visibility = if (s.isNullOrEmpty()) View.GONE else View.VISIBLE
+                content.visibility = if (terms.isEmpty()) View.VISIBLE else View.GONE
+                searchPanel.visibility = if (terms.isEmpty()) View.GONE else View.VISIBLE
+                searchList.removeAllViews()
+                if (terms.isEmpty()) return
+                val all = searchIndex ?: searchHits().also { searchIndex = it }
+                val found = all.filter { hit -> terms.all { it in hit.key } }
+                    .sortedBy { hit -> if (terms.all { it in settingsKey(hit.label) }) 0 else 1 } // the ones named like that first
+                    .take(40)
+                if (found.isEmpty()) searchList.addView(ui.text(getString(R.string.search_none), 14f, Hud.PAPER_2, ui.body), ui.block(10))
+                for (hit in found) searchList.addView(ui.card(Hud.LINE_STRONG).apply {
+                    val row = ui.row()
+                    val texts = ui.col()
+                    texts.addView(ui.text(hit.label, 15f, Hud.PAPER, ui.head))
+                    if (hit.place.isNotEmpty()) texts.addView(ui.text(hit.place.uppercase(), 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }, ui.block(2))
+                    row.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    row.addView(ui.text("›", 22f, Hud.YELLOW, ui.head).apply { setPadding(ui.dpi(10), 0, 0, 0) })
+                    addView(row)
+                    isClickable = true
+                    setOnClickListener { searchGo(hit) }
+                }, ui.block(8))
+            }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+    }
+
+    private fun closeSearch() {
+        searchField.setText("")
+        searchField.clearFocus()
+        hideKeyboard()
+    }
+
+    /** Takes you to what a result is: its screen, its folded card opened, scrolled to. */
+    private fun searchGo(hit: Hit) {
+        closeSearch()
+        if (hit.sub != null) openSub(hit.sub, animate = false) else show(hit.tab, animate = false)
+        var up: android.view.ViewParent? = hit.target.parent
+        while (up != null) { ((up as? View)?.tag as? Fold)?.open?.invoke(); up = up.parent }
+        val scroll = hit.sub as? ScrollView ?: tabs[hit.tab].page as? ScrollView ?: return
+        if (hit.target === scroll) return
+        scroll.postDelayed({
+            if (!hit.target.isAttachedToWindow) return@postDelayed
+            val bounds = android.graphics.Rect()
+            hit.target.getDrawingRect(bounds)
+            scroll.offsetDescendantRectToMyCoords(hit.target, bounds)
+            scroll.smoothScrollTo(0, (bounds.top - ui.dpi(16)).coerceAtLeast(0))
+        }, 150)
+    }
+
+    /** Everything that can be found: the tabs, the screens of Ajustes and each titled thing inside them (folded or not). */
+    private fun searchHits(): List<Hit> = buildList {
+        val skip = setOf(getString(R.string.on).lowercase(), getString(R.string.off).lowercase())
+        fun textOf(v: View): String = when (v) {
+            is EditText -> ""
+            is TextView -> v.text.toString()
+            is ViewGroup -> (0 until v.childCount).joinToString(" ") { textOf(v.getChildAt(it)) }
+            else -> ""
+        }
+        fun walk(view: View, tab: Int, sub: View?, place: String) {
+            if (view is TextView) {
+                if (view is EditText) return
+                val raw = view.text.toString().trim()
+                val title = raw.removePrefix("// ").trim()
+                val titled = view.typeface == ui.head || view.typeface == ui.mono || view.isClickable
+                if (titled && title.length in 4..100 && title.lowercase() !in skip && !title.startsWith("‹") && !Regex("^v\\d").containsMatchIn(title)) {
+                    // a card's title is found by everything its card says, too
+                    val about = if (raw.startsWith("// ")) textOf(view.parent as? View ?: view) else place
+                    add(Hit(tab, sub, view, title, place, settingsKey("$title $about")))
+                }
+            } else if (view is ViewGroup) {
+                for (i in 0 until view.childCount) walk(view.getChildAt(i), tab, sub, place)
+            }
+        }
+        val names = listOf(R.string.tab_chat, R.string.tab_news, R.string.tab_games, R.string.tab_funcs, R.string.tab_style, R.string.tab_music, R.string.tab_settings, R.string.tab_cmds)
+        for ((i, n) in names.withIndex()) {
+            val name = getString(n)
+            add(Hit(i, null, tabs[i].page, name, "", settingsKey(name + if (i == TAB_CMDS) " " + getString(R.string.cmds_intro) else "")))
+            if (i in listOf(TAB_NEWS, TAB_GAMES, TAB_FUNCS, TAB_STYLE, TAB_CMDS)) walk(tabs[i].page, i, null, name)
+        }
+        fun rootOf(page: View): Group? {
+            var p = page
+            while (true) p = parentOf[p] ?: break
+            return groups.firstOrNull { it.page === p }
+        }
+        for (group in groups) {
+            val title = getString(group.title)
+            add(Hit(TAB_SETTINGS, group.page, group.page, title, getString(R.string.tab_settings), settingsKey("$title ${getString(group.how)}")))
+            walk(group.page, TAB_SETTINGS, group.page, title)
+        }
+        for ((page, _) in parentOf) {
+            val root = rootOf(page) ?: continue
+            walk(page, TAB_SETTINGS, page, getString(root.title))
+        }
+    }.distinctBy { (it.sub ?: it.target) to it.label }
+
+    // ---------- Folded cards (1.13.0, Emma: "colapsa todos para que la gente pueda tener visualización de lo que tenemos") ----------
+
+    /**
+     * Folds a card: its title (and its first line of text, cut short) stay, everything else opens with a tap on the
+     * title. A card that is already one line or two stays as it is.
+     */
+    private fun fold(card: LinearLayout, open: Boolean = false): LinearLayout {
+        if (card.childCount < 3) return card
+        val title = card.getChildAt(0) as? TextView ?: return card
+        val rest = (1 until card.childCount).map { card.getChildAt(it) }
+        val line = rest.first() as? TextView
+        card.removeAllViews()
+        val head = ui.col().apply { addView(title) }
+        if (line != null) head.addView(line, ui.block(6))
+        val body = ui.col()
+        for (v in rest) if (v !== line) body.addView(v, v.layoutParams)
+        val arrow = ui.text(if (open) "▾" else "▸", 16f, Hud.YELLOW, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) }
+        val row = ui.row().apply {
+            isClickable = true
+            minimumHeight = ui.dpi(40)
+            addView(head, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(arrow)
+        }
+        fun set(on: Boolean) {
+            body.visibility = if (on) View.VISIBLE else View.GONE
+            arrow.text = if (on) "▾" else "▸"
+            line?.maxLines = if (on) Int.MAX_VALUE else 2
+            line?.ellipsize = if (on) null else android.text.TextUtils.TruncateAt.END
+        }
+        set(open)
+        body.tag = Fold { set(true) }
+        row.setOnClickListener { set(body.visibility != View.VISIBLE) }
+        card.addView(row)
+        card.addView(body, ui.block(8))
+        return card
+    }
+
+    /** A screen of Ajustes whose cards are long: each one folded (unless there are only a couple). */
+    private fun foldAll(page: View): View {
+        val col = (page as? ScrollView)?.getChildAt(0) as? LinearLayout ?: return page
+        val cards = (0 until col.childCount).map { col.getChildAt(it) }.filterIsInstance<LinearLayout>()
+            .filter { it.childCount >= 3 && it.getChildAt(0) is TextView && it.background is Hud.Plate }
+        if (cards.size >= 3) for (c in cards) fold(c)
+        return page
     }
 
     // you: your picture (or her icon) and your name, at the top of Ajustes; a tap opens Ajustes personales
@@ -2186,11 +3119,16 @@ class MainActivity : Activity() {
                 lookBtn.postDelayed({ refresh() }, 1500)
             }
             addView(lookBtn, ui.block(8))
+            addView(ui.text(getString(R.string.screen_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
+            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "30 s" to 30.0, "45 s" to 45.0), listOf("1 min" to 60.0, "2 min" to 120.0, "3 min" to 180.0, "5 min" to 300.0), listOf("10 min" to 600.0, "15 min" to 900.0, "30 min" to 1800.0, "1 h" to 3600.0))) {
+                addView(choiceText(row, { Store(this@MainActivity).configNumber("lookIntervalSec", 300.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "lookIntervalSec", it) }, ui.block(4))
+            }
             // (1.12.0, community: "una opción para aumentar el delay… el teclado y el globo de Capri se quedan en medio
             // de la pantalla y el escaneo se toma de inmediato") a wait before she takes the picture (look, translate)
             addView(ui.text(getString(R.string.settings_snap_delay), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_snap_delay_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choiceText(listOf("0 s" to 0.0, "2 s" to 2.0, "4 s" to 4.0, "6 s" to 6.0),
+            addView(choiceText(listOf("0 s" to 0.0, "1 s" to 1.0, "2 s" to 2.0, "3 s" to 3.0, "5 s" to 5.0, "7 s" to 7.0, "10 s" to 10.0),
                 { Store(this@MainActivity).configNumber("snapDelay", 0.0) }, { a, b -> Math.abs(a - b) < 0.5 }) { CapriSettings.set(this@MainActivity, "snapDelay", it) }, ui.block(6))
             // (1.12.0) you shake the phone: she gets dizzy (shake.js)
             addView(ui.text(getString(R.string.settings_shake), 14f, Hud.PAPER, ui.head), ui.block(14))
@@ -2241,6 +3179,13 @@ class MainActivity : Activity() {
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { Store(this@MainActivity).configFlag("gameTips", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "gameTips", it) }, ui.block(6))
             // streaming mode: she reads your live's comments off your screen and answers them (1.9.0: stream.js)
+            // (1.14.0, Emma: "que Capri siempre tenga noticias del día que dar con voz") her spontaneous remarks include the day's headlines
+            addView(ui.text(getString(R.string.settings_daily_news), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(ui.text(getString(R.string.settings_daily_news_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("dailyNews", true) }, { a, b -> a == b }) {
+                CapriSettings.set(this@MainActivity, "dailyNews", it)
+            }, ui.block(6))
             addView(ui.text(getString(R.string.settings_streaming), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_streaming_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
@@ -2248,8 +3193,141 @@ class MainActivity : Activity() {
                 if (!CapriService.running) Toast.makeText(this@MainActivity, R.string.settings_streaming_start, Toast.LENGTH_LONG).show()
                 else CapriSettings.set(this@MainActivity, "streaming", it)
             }, ui.block(6))
+            addView(ui.text(getString(R.string.stream_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
+            for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "30 s" to 30.0, "45 s" to 45.0), listOf("1 min" to 60.0, "2 min" to 120.0, "3 min" to 180.0, "5 min" to 300.0), listOf("10 min" to 600.0, "15 min" to 900.0, "30 min" to 1800.0, "1 h" to 3600.0))) {
+                addView(choiceText(row, { Store(this@MainActivity).configNumber("streamIntervalSec", 45.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "streamIntervalSec", it) }, ui.block(4))
+            }
+            addView(ui.text(getString(R.string.live_link_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
+            val streamUrl = ui.field(getString(R.string.live_link_url)).apply {
+                setText(Store(this@MainActivity).configString("streamUrl") ?: "")
+                filters = arrayOf(android.text.InputFilter.LengthFilter(500))
+            }
+            val streamKey = ui.field(getString(R.string.live_link_key), secret = true).apply {
+                filters = arrayOf(android.text.InputFilter.LengthFilter(300))
+            }
+            val streamPrefix = ui.field(getString(R.string.live_prefix_hint)).apply {
+                setText(Store(this@MainActivity).configString("streamPrefix") ?: "")
+                filters = arrayOf(android.text.InputFilter.LengthFilter(12))
+            }
+            addView(streamUrl, ui.block(6)); addView(streamKey, ui.block(6)); addView(streamPrefix, ui.block(6))
+            addView(ui.button(getString(R.string.live_link_save), Ui.Kind.LINE) {
+                val input = streamKey.text.toString().trim()
+                val sealed = if (input.isEmpty()) null else runCatching { Store(this@MainActivity).seal(input) }.getOrNull()
+                if (input.isNotEmpty() && sealed == null) Toast.makeText(this@MainActivity, R.string.live_link_error, Toast.LENGTH_LONG).show()
+                else {
+                    if (sealed != null) CapriSettings.set(this@MainActivity, "streamYoutubeKey", sealed)
+                    CapriSettings.set(this@MainActivity, "streamUrl", streamUrl.text.toString().trim())
+                    CapriSettings.set(this@MainActivity, "streamPrefix", streamPrefix.text.toString().trim())
+                    streamKey.setText("")
+                    Toast.makeText(this@MainActivity, R.string.live_link_saved, Toast.LENGTH_SHORT).show()
+                }
+            }, ui.block(8))
+            addView(ui.button(getString(R.string.live_link_forget), Ui.Kind.LINE) {
+                CapriSettings.set(this@MainActivity, "streamYoutubeKey", "")
+                streamKey.setText("")
+                Toast.makeText(this@MainActivity, R.string.live_link_saved, Toast.LENGTH_SHORT).show()
+            }, ui.block(6))
+            // (1.14.x, the community) who she answers: everyone, moderators, subscribers or followers; and a check of the connection
+            addView(ui.text(getString(R.string.live_audience), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(choice(listOf(R.string.live_aud_all to "all", R.string.live_aud_mods to "mods", R.string.live_aud_subs to "subs", R.string.live_aud_followers to "followers"),
+                { Store(this@MainActivity).configString("streamAudience") ?: "all" }, { a, b -> a == b }) {
+                CapriSettings.set(this@MainActivity, "streamAudience", it)
+            }, ui.block(4))
+            addView(ui.text(getString(R.string.live_audience_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.button(getString(R.string.live_check), Ui.Kind.LINE) {
+                if (!CapriService.running) Toast.makeText(this@MainActivity, R.string.settings_streaming_start, Toast.LENGTH_LONG).show()
+                else CapriSettings.set(this@MainActivity, "streamCheck", System.currentTimeMillis())
+            }, ui.block(8))
         }, ui.block(16))
 
+    }
+
+    // (1.14.0, Emma: "apaga las luces… conexión a Alexa o Google Home") Home Assistant: the lights, the AC, the TV… by
+    // voice or in her chat (HomeAssistant.kt keeps the address and the token; home.js decides what to ask for)
+    private fun homePage() = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.g_home)))
+        addView(ui.text(getString(R.string.g_home_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val state = ui.text("", 12f, Hud.CYAN, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        val url = ui.field(getString(R.string.home_url_hint)).apply {
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
+            setText(HomeAssistant.url(this@MainActivity))
+        }
+        val token = ui.field(getString(R.string.home_token_hint), secret = true)
+        val buttons = ui.col()
+        fun message(why: String?) = when (why) {
+            null -> getString(R.string.home_saved)
+            "badurl" -> getString(R.string.home_err_badurl)
+            "badtoken" -> getString(R.string.home_err_badtoken)
+            "offline" -> getString(R.string.home_err_offline)
+            "notha" -> getString(R.string.home_err_notha)
+            else -> getString(R.string.home_err_other, why)
+        }
+        lateinit var draw: () -> Unit
+        draw = {
+            val on = HomeAssistant.configured(this@MainActivity)
+            state.text = if (on) getString(R.string.home_state_on, runCatching { java.net.URL(HomeAssistant.url(this@MainActivity)).host }.getOrDefault("")) else getString(R.string.home_state_none)
+            buttons.removeAllViews()
+            buttons.addView(ui.button(getString(if (on) R.string.home_reconnect else R.string.home_connect), Ui.Kind.GREEN) {
+                val typedUrl = url.text.toString()
+                val typedToken = token.text.toString()
+                if (typedToken.isBlank() && on) return@button Toast.makeText(this@MainActivity, R.string.home_err_badtoken, Toast.LENGTH_LONG).show()
+                Toast.makeText(this@MainActivity, R.string.account_working, Toast.LENGTH_SHORT).show()
+                Threads.make {
+                    val why = HomeAssistant.save(this@MainActivity, typedUrl, typedToken)
+                    runOnUiThread {
+                        if (isFinishing) return@runOnUiThread
+                        Toast.makeText(this@MainActivity, message(why), Toast.LENGTH_LONG).show()
+                        if (why == null) { token.setText(""); CapriService.current?.overlay?.emit("home:changed", "{}") }
+                        draw()
+                    }
+                }.start()
+            }, ui.block(6))
+            if (on) {
+                buttons.addView(ui.button(getString(R.string.home_test) + " ▶", Ui.Kind.LINE) {
+                    Threads.make {
+                        val res = HomeAssistant.request(this@MainActivity, "GET", "/api/states", null)
+                        val count = runCatching {
+                            val all = org.json.JSONArray(res.optString("body"))
+                            (0 until all.length()).count { i -> all.getJSONObject(i).optString("entity_id").substringBefore('.') in setOf("light", "switch", "fan", "climate", "cover", "media_player", "scene", "script") }
+                        }.getOrDefault(-1)
+                        runOnUiThread {
+                            if (isFinishing) return@runOnUiThread
+                            Toast.makeText(this@MainActivity, if (count >= 0) getString(R.string.home_test_ok, count) else getString(R.string.home_err_offline), Toast.LENGTH_LONG).show()
+                            if (count >= 0) CapriService.current?.overlay?.emit("home:changed", "{}")
+                        }
+                    }.start()
+                }, ui.block(8))
+                buttons.addView(ui.button(getString(R.string.home_forget), Ui.Kind.LINE) { HomeAssistant.forget(this@MainActivity); CapriService.current?.overlay?.emit("home:changed", "{}"); draw() }, ui.block(8))
+            }
+        }
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.label(getString(R.string.home_card)))
+            addView(state, ui.block(6))
+            addView(ui.text(getString(R.string.home_url), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.withPaste(url), ui.block(2))
+            addView(ui.text(getString(R.string.home_token), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.withPaste(token), ui.block(2))
+            addView(buttons, ui.block(4))
+            draw()
+            choices.add(draw)
+        }, ui.block(16))
+        addView(ui.card().apply {
+            addView(ui.label(getString(R.string.home_how_title)))
+            addView(ui.text(getString(R.string.home_how_steps), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.button(getString(R.string.home_get) + " ↗", Ui.Kind.LINE) {
+                runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.home-assistant.io/installation/"))) }
+            }, ui.block(10))
+        }, ui.block(16))
+        addView(ui.card(Hud.YELLOW).apply {
+            addView(ui.label(getString(R.string.home_alexa_title)))
+            addView(ui.text(getString(R.string.home_alexa_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        }, ui.block(16))
+        addView(ui.card(Hud.GREEN).apply {
+            addView(ui.label(getString(R.string.home_say_title)))
+            addView(ui.text(getString(R.string.home_say), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+        }, ui.block(16))
     }
 
     private fun phonePage() = page {
@@ -2265,16 +3343,25 @@ class MainActivity : Activity() {
                 now.text = getString(R.string.settings_perf_now, getString(if (Perf.lite(this@MainActivity)) R.string.perf_is_lite else R.string.perf_is_full))
             }
             showNow()
-            addView(choice(listOf(R.string.perf_auto to "auto", R.string.perf_lite to "lite", R.string.perf_full to "full"),
+            addView(choice(listOf(R.string.perf_auto to "auto", R.string.perf_lite to "lite", R.string.perf_full to "full", R.string.perf_ultra to "ultra"),
                 { Perf.mode(this@MainActivity) }, { a, b -> a == b }) {
                 val was = Perf.lite(this@MainActivity)
+                val wasUltra = Perf.mode(this@MainActivity) == "ultra"
                 CapriSettings.set(this@MainActivity, "perfMode", it)
+                // ultra ligero = ligero + animaciones desactivadas; al salir de él, las animaciones vuelven
+                if (it == "ultra") CapriSettings.set(this@MainActivity, "motion", "off")
+                else if (wasUltra) CapriSettings.set(this@MainActivity, "motion", "auto")
                 // her picture's pixels are set as her page starts: a fresh one, if it changes anything
                 // (once her page has saved it: it's what the new one reads)
                 if (Perf.lite(this@MainActivity, it) != was) now.postDelayed({ CapriService.current?.overlay?.reload() }, 800)
                 now.postDelayed({ showNow() }, 400)
             }, ui.block(8))
             addView(now, ui.block(8))
+            addView(ui.text(getString(R.string.still_motion), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.still_motion_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.still_auto to "auto", R.string.still_full to "full", R.string.still_reduced to "reduced", R.string.still_off to "off"),
+                { Store(this@MainActivity).configString("motion") ?: "auto" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "motion", it) }, ui.block(6))
+            addView(ui.text(getString(R.string.perf_ultra_hint), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
         }, ui.block(16))
 
         // (1.11.0) on a Huawei or Honor: what those phones need for her to work well (Vendor.kt)
@@ -2411,6 +3498,13 @@ class MainActivity : Activity() {
             .putExtra(Intent.EXTRA_TITLE, "plantilla-capri.png"), SAVE_TEMPLATE)
     }
 
+    /** (1.13.0, Emma) sending a skin is a form on her website now (name, credits, the PNG); it reaches Emma's panel and
+     *  she only approves it. In the app's language where the form has it (es/en/pt/fr), English otherwise. */
+    private fun openSkinForm() {
+        val lang = Lang.current(this).takeIf { it in listOf("es", "en", "pt", "fr") } ?: "en"
+        openLink("https://capri-web-sdkn.vercel.app/skins/subir?lang=$lang")
+    }
+
     private fun pickSkin() = runCatching {
         @Suppress("DEPRECATION")
         startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/png"), PICK_SKIN)
@@ -2466,6 +3560,7 @@ class MainActivity : Activity() {
             s == "nomic" -> getString(R.string.voice_nomic)
             s == "recmic" -> getString(R.string.voice_recmic)
             s == "screenoff" -> getString(R.string.voice_screenoff)
+            s == "needmodel" -> getString(R.string.voice_needmodel)
             s == "norecognizer" -> getString(R.string.voice_norecognizer)
             s.startsWith("error:") -> getString(R.string.voice_error, s.removePrefix("error:"))
             else -> getString(R.string.voice_starting)
@@ -2484,6 +3579,27 @@ class MainActivity : Activity() {
             passiveState.visibility = if (passiveState.text.isEmpty()) View.GONE else View.VISIBLE
             passiveBtn.visibility = if (ready || m.busy.isNotEmpty()) View.GONE else View.VISIBLE
         }
+        showNeural()
+    }
+
+    /** (1.14) El estado del oído neuronal (opcional, ears2/) en Ajustes. Lo llama showVoice() cada 1,5 s. */
+    private fun showNeural() {
+        if (!::neuralState.isInitialized) return
+        val installed = Ears2.installedAll(this)
+        val busy = Ears2.busy()
+        val on = Store(this).configFlag("ears2", false)
+        neuralState.text = when {
+            installed -> getString(R.string.neural_ears_ready)
+            busy && on -> getString(R.string.neural_ears_on_busy, maxOf(0, ModelPacks.progress))
+            busy -> getString(R.string.neural_ears_off_busy)
+            ModelPacks.lastError.isNotEmpty() -> getString(R.string.neural_ears_failed, ModelPacks.lastError)
+            on -> getString(R.string.neural_ears_wifi, Ears2.sizeMb())
+            else -> ""
+        }
+        neuralState.visibility = if (neuralState.text.isEmpty()) View.GONE else View.VISIBLE
+        neuralBtn.visibility = if (installed || busy) View.GONE else View.VISIBLE
+        val anyInstalled = ModelPacks.Id.values().any { ModelPacks.installed(this, it) }
+        neuralDelete.visibility = if (anyInstalled) View.VISIBLE else View.GONE
     }
 
 
@@ -2540,6 +3656,7 @@ class MainActivity : Activity() {
         chat.status()
         sleepDraw()
         neuroDraw()
+        playerDraw()
         val running = CapriService.running
         statusDot.background = Hud.Plate(if (running) Hud.GREEN else Hud.RED, 0, cut = 0f, stroke = 0f, offset = 0f)
         statusWord.text = getString(if (running) R.string.main_status_on else R.string.main_status_off)
@@ -2580,9 +3697,9 @@ class MainActivity : Activity() {
         addView(ui.text(getString(R.string.you_games_how), 14f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.18f) }, ui.block(8))
         addView(ui.button(getString(R.string.games_open), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "games") }, ui.block(16))
         // each game, straight in
-        val games = listOf("chess" to "♞", "mines" to "✹", "cards" to "♠", "ttt" to "✕", "pong" to "◐", "rps" to "✊", "c4" to "◉", "memo" to "▣", "simon" to "◈", "react" to "⚡", "guess" to "#", "hilo" to "⇅")
+        val games = listOf("chess" to "♞", "mines" to "✹", "cards" to "♠", "ttt" to "✕", "pong" to "◐", "rps" to "✊", "c4" to "◉", "memo" to "▣", "simon" to "◈", "react" to "⚡", "guess" to "#", "hilo" to "⇅", "gifts" to "✦", "merge" to "▦", "dice" to "⚄")
         val names = resources.getStringArray(R.array.game_names)
-        val fresh = setOf("react", "guess", "hilo") // (1.12.0)
+        val fresh = setOf("gifts", "merge", "dice") // (1.13.0)
         var row: LinearLayout? = null
         for ((i, g) in games.withIndex()) {
             if (i % 3 == 0) row = ui.row().also { addView(it, ui.block(10)) }
@@ -2619,8 +3736,11 @@ class MainActivity : Activity() {
     private fun funcsPage() = page {
         addView(ui.label(getString(R.string.tab_funcs)))
         addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        addView(sleepCard(), ui.block(14))
-        addView(agendaCard(), ui.block(16))
+        // (1.13.0, Emma: "colapsa todos para que la gente pueda tener visualización de lo que tenemos aquí") each card
+        // folded: its name and a line of what it does; a tap opens it
+        addView(fold(sleepCard()), ui.block(14))
+        addView(fold(agendaCard()), ui.block(16))
+        addView(fold(scanCard()).also { spots["funcs:scan"] = it }, ui.block(16))
         funcsCare()
     }
 
@@ -2709,7 +3829,7 @@ class MainActivity : Activity() {
         betaBox.visibility = if (unlocked) View.VISIBLE else View.GONE
         if (!unlocked) return
         val on = Beta.on(this)
-        betaText.text = if (on) "Canal beta: ACTIVO. Te llegan las compilaciones de next antes de publicarlas (y la versión de todos en cuanto salga)."
+        betaText.text = if (on) "Canal beta: ACTIVO · rama ${Beta.branch(this)}. Recibirás esa beta cuando exista una versión más reciente."
             else "Canal beta: apagado. Solo la versión de todos."
         betaBtn.text = (if (on) "Volver a la versión de todos" else "Recibir betas").uppercase()
     }
@@ -2726,7 +3846,7 @@ class MainActivity : Activity() {
 
     private fun showUpdate(r: Updater.Release?) {
         if (downloading) return
-        release = r?.takeIf { Updater.isNewer(it.tag) }
+        release = r?.takeIf { it.branchSwitch || Updater.isNewer(it.tag) }
         val mine = Beta.shown(this)
         updateText.text = when {
             r == null -> getString(R.string.update_offline, mine)
@@ -2756,14 +3876,32 @@ class MainActivity : Activity() {
         private const val SAVE_LOG = 4717 // (1.12.0) her beta phones' log, saved where you choose
         private const val SAVE_TEMPLATE = 4716 // (1.12.0) her skin template, saved where you choose
         private const val PICK_SKIN = 4715 // (1.12.0) a community skin, to Emma
+        private const val PICK_PHOTO = 4719 // (a picture taken for her; it was 4715, the same as PICK_SKIN)
+        private const val PICK_SCAN = 4720 // (1.13.0) a file for the scanner
         private const val PICK_FOR_HER = 4714 // (1.12.0) a file for her, from the Chat tab
         const val TAB_NEWS = 1
-        const val TAB_COMMUNITY = 2
-        const val TAB_GAMES = 3
-        const val TAB_CMDS = 2 // (1.12.0: the tab is only her commands now)
-        const val TAB_FUNCS = 4 // (1.12.0) Funciones: her sleep mode, your classes, her care
-        const val TAB_SETTINGS = 6
-        private const val TABS = 7
+        const val TAB_GAMES = 2
+        const val TAB_FUNCS = 3 // (1.12.0) Funciones: her sleep mode, your classes, her care
+        const val TAB_STYLE = 4
+        const val TAB_MUSIC = 5 // (1.13.0) right before Ajustes
+        const val TAB_SETTINGS = 6 // always the last one in the bar
+        const val TAB_CMDS = 7 // (1.13.0) not in the bar: Novedades has the button
+        const val EXTRA_MUSIC_QUERY = "musicQuery"
+        const val EXTRA_ASK_CONTACTS = "askContacts" // (1.14.0) "llama a mamá" without the permission: Android asks here
+
+        /** Ajustes › Reproductor (Spotify's setup lives there, not in the music tab). */
+        fun openPlayerSettings(c: android.content.Context) {
+            c.startActivity(Intent(c, MainActivity::class.java).putExtra(EXTRA_TAB, TAB_SETTINGS).putExtra(EXTRA_SUB, "player")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+
+        /** Her music tab, with a song or artist already in its search (when she can't just play it). */
+        fun openMusic(c: android.content.Context, query: String = "") {
+            c.startActivity(Intent(c, MainActivity::class.java).putExtra(EXTRA_TAB, TAB_MUSIC)
+                .apply { if (query.isNotBlank()) putExtra(EXTRA_MUSIC_QUERY, query) }
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+        private const val TABS = 8
         const val EXTRA_SUB = "sub"
         private const val TIKTOK = "https://www.tiktok.com/@emma180516_"
         private const val X = "https://x.com/kiritor23"
@@ -2813,12 +3951,75 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    // 1.8: her wardrobe, shown off. Her looks one after another on a little stage (assets/android/showcase,
+    // 1.8: her wardrobe, shown off. Her outfits one after another on a little stage (the wardrobe folder itself,
     // drawn by her own shader), what's in it, how to open it, and a button that opens it on her.
+    // 1.13.0 (Emma: que el recuento sea real y lo nuevo salga solo): everything the card shows comes from the
+    // wardrobe itself: assets/capri/assets/capri/wardrobe/catalog.json (each row: id, cat, since, secret) and the
+    // drawings that are really in that folder; the animations from anims.json. Nothing is typed in here.
+    private class ClosetFacts(val outfits: List<String>, val newest: List<String>, val things: Int, val anims: Int, val since: String)
+
+    private fun closetFacts(): ClosetFacts {
+        val dir = "capri/assets/capri/"
+        fun ver(v: String) = v.split('.').fold(0L) { n, p -> n * 1000 + (p.toIntOrNull() ?: 0) }
+        val files = runCatching { assets.list(dir + "wardrobe")?.toSet() }.getOrNull().orEmpty()
+        val cat = runCatching { assets.open(dir + "wardrobe/catalog.json").use { org.json.JSONObject(it.bufferedReader().readText()) } }.getOrNull()
+        class Row(val id: String, val since: String)
+        val outfits = ArrayList<Row>()
+        val things = ArrayList<Row>()
+        fun read(arr: org.json.JSONArray?, into: MutableList<Row>, prefix: String, vector: Boolean) {
+            for (i in 0 until (arr?.length() ?: 0)) {
+                val o = arr!!.optJSONObject(i) ?: continue
+                val id = o.optString("id")
+                if (o.optBoolean("secret")) continue
+                if (id.isEmpty() || (id != "default" && !vector && "$prefix$id.png" !in files)) continue
+                into.add(Row(id, o.optString("since", "1.8.0")))
+            }
+        }
+        read(cat?.optJSONArray("outfits"), outfits, "outfit-", false)
+        // a thing without its own picture is drawn by wardrobe.js, so it counts as well
+        read(cat?.optJSONArray("accessories"), things, "acc-", true)
+        // a drawing in the folder nobody wrote a row for is still hers (the page shows it too)
+        for (f in files) if (f.startsWith("outfit-") && f.endsWith(".png") && !f.startsWith("outfit-c-")) {
+            val id = f.removePrefix("outfit-").removeSuffix(".png")
+            if (outfits.none { it.id == id }) outfits.add(Row(id, "9999"))
+        }
+        val since = (outfits + things).map { it.since }.filter { it != "9999" }.maxWithOrNull(compareBy<String> { ver(it) }) ?: ""
+        val latest = if (outfits.any { it.since == "9999" }) "9999" else since
+        val anims = runCatching { assets.open(dir + "anims/anims.json").use { org.json.JSONObject(it.bufferedReader().readText()).length() } }.getOrDefault(0)
+        // her own first, then the newest ones, so what just came is what you see first
+        val shown = outfits.sortedWith(compareByDescending<Row> { ver(it.since) }).map { it.id }
+        val fresh = outfits.filter { it.since == latest }.map { it.id }
+        return ClosetFacts(shown, fresh, things.size, anims, since.split('.').take(2).joinToString("."))
+    }
+
+    /** (1.13.0) Her pictures have only the arm that reaches out; her shader draws the other as it mirrored. Here, the same:
+     *  the arm's band (as in wardrobe.js / arms.js; 1.13.11: up to x = 108, as SPRITE.armRoot, so no gap at the shoulder), mirrored around x = 117, behind her. Without it the card's preview
+     *  showed her with one hand. */
+    private fun withBothArms(src: android.graphics.Bitmap): android.graphics.Bitmap {
+        val kx = src.width / 240f
+        val ky = src.height / 420f
+        val out = android.graphics.Bitmap.createBitmap(src.width, src.height, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(out)
+        val band = android.graphics.Path()
+        listOf(0f to 208f, 80f to 168f, 108f to 151.7f, 108f to 189.2f, 90f to 192.3f, 70f to 200f, 50f to 215.8f, 50f to 264f, 0f to 264f).forEachIndexed { n, (x, y) ->
+            if (n == 0) band.moveTo(x * kx, y * ky) else band.lineTo(x * kx, y * ky)
+        }
+        band.close()
+        c.save()
+        c.translate(234f * kx, 0f)
+        c.scale(-1f, 1f)
+        c.clipPath(band)
+        c.drawBitmap(src, 0f, 0f, null)
+        c.restore()
+        c.drawBitmap(src, 0f, 0f, null)
+        return out
+    }
+
     private fun wardrobeCard() = ui.card(Hud.YELLOW, Hud.MANE).apply {
+        val facts = closetFacts()
         val top = ui.row()
         top.addView(ui.label(getString(R.string.closet_tag), Hud.YELLOW), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        top.addView(ui.text(getString(R.string.closet_new), 10f, Hud.INK, ui.mono).apply {
+        top.addView(ui.text(getString(R.string.closet_new, facts.since), 10f, Hud.INK, ui.mono).apply {
             letterSpacing = 0.12f
             background = Hud.Plate(Hud.GREEN, Hud.GREEN, cut = ui.dp(5f), stroke = 0f, offset = 0f)
             setPadding(ui.dpi(8), ui.dpi(4), ui.dpi(10), ui.dpi(4))
@@ -2827,13 +4028,20 @@ class MainActivity : Activity() {
         addView(ui.text(getString(R.string.closet_title), 26f, Hud.PAPER, ui.head).apply { includeFontPadding = false }, ui.block(10))
 
         // the stage: one look after another, each coming in with her glitch
-        val looks = runCatching { assets.list("android/showcase")?.filter { it.endsWith(".webp") }?.sorted() }.getOrNull().orEmpty()
+        val looks = facts.outfits
         if (looks.isNotEmpty()) {
             val stage = FrameLayout(this@MainActivity).apply {
                 background = Hud.Plate(Hud.INK, Hud.LINE_STRONG, cut = ui.dp(12f), stroke = ui.dp(1f), offset = 0f)
                 setPadding(ui.dpi(6), ui.dpi(10), ui.dpi(6), ui.dpi(6))
             }
-            val pic = ImageView(this@MainActivity).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+            val pic = ImageView(this@MainActivity).apply {
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                // (1.13.11, Emma: «el traje navideño sale oscuro») as bright as her shader shows her (wardrobe.js: brightness 1.3, saturate 1.2)
+                colorFilter = android.graphics.ColorMatrixColorFilter(android.graphics.ColorMatrix().apply {
+                    setSaturation(1.2f)
+                    postConcat(android.graphics.ColorMatrix(floatArrayOf(1.3f, 0f, 0f, 0f, 0f, 0f, 1.3f, 0f, 0f, 0f, 0f, 0f, 1.3f, 0f, 0f, 0f, 0f, 0f, 1f, 0f)))
+                })
+            }
             stage.addView(pic, FrameLayout.LayoutParams(MATCH_PARENT, ui.dpi(250)))
             val count = ui.text("", 10f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.12f }
             stage.addView(count, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.END).apply {
@@ -2841,8 +4049,8 @@ class MainActivity : Activity() {
             })
             var i = 0
             fun show() {
-                val bmp = runCatching { assets.open("android/showcase/" + looks[i]).use { BitmapFactory.decodeStream(it) } }.getOrNull()
-                if (bmp != null) pic.setImageBitmap(bmp)
+                val bmp = runCatching { assets.open(if (looks[i] == "default") "capri/assets/capri/capri-full.png" else "capri/assets/capri/wardrobe/outfit-" + looks[i] + ".png").use { BitmapFactory.decodeStream(it) } }.getOrNull()
+                if (bmp != null) pic.setImageBitmap(withBothArms(bmp))
                 count.text = String.format("%02d / %02d", i + 1, looks.size)
                 ui.glitchIn(pic)
             }
@@ -2865,7 +4073,7 @@ class MainActivity : Activity() {
 
         // what's in it, in three numbers
         val stats = ui.row()
-        for ((n, word) in listOf("32" to R.string.closet_outfits, "25" to R.string.closet_things, "30" to R.string.closet_anims)) {
+        for ((n, word) in listOf(facts.outfits.size.toString() to R.string.closet_outfits, facts.things.toString() to R.string.closet_things, facts.anims.toString() to R.string.closet_anims)) {
             stats.addView(ui.col().apply {
                 gravity = Gravity.CENTER_HORIZONTAL
                 background = Hud.Plate(Hud.INK_2, Hud.LINE_STRONG, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)

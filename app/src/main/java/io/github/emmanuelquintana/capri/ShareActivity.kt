@@ -54,7 +54,11 @@ class ShareActivity : Activity() {
                 uri != null && (type.contains("wordprocessingml") || name.endsWith(".docx", true)) -> "doc"
                 uri != null && (type.startsWith("text/") && type != "text/plain" || name.matches(Regex(".*\\.(txt|md|csv|json|srt)$", RegexOption.IGNORE_CASE))) -> "doc"
                 // (1.12.0, community: "que Capri pueda escuchar canciones y reconocer sus títulos") a song or a voice note
-                uri != null && type.startsWith("audio/") -> "audio"
+                uri != null && (type.startsWith("audio/") || name.matches(Regex(".*\\.(mp3|m4a|m4b|aac|wav|ogg|oga|opus|flac|wma|amr|3gp|mka|weba)$", RegexOption.IGNORE_CASE))) -> "audio"
+                // (1.13.0, community: "que Capri te ayude a instalar apks y archivos… un resumen de cada archivo") an APK:
+                // what it is, and Android's installer if you want it; any other file: what it seems to be
+                uri != null && (type == "application/vnd.android.package-archive" || name.endsWith(".apk", true)) -> "apk"
+                uri != null && !type.startsWith("text/") -> "file"
                 else -> "text"
             }
             var words = ""
@@ -66,19 +70,28 @@ class ShareActivity : Activity() {
                     "pdf" -> pages(uri!!)
                     "doc" -> { words = if (name.endsWith(".docx", true) || type.contains("wordprocessingml")) docx(uri!!) else plain(uri!!); null }
                     "audio" -> { audio = sound(uri!!, type, name); null }
+                    "apk" -> { words = apkFacts(uri!!, name); null }
+                    "file" -> { words = fileFacts(uri!!, name, type); null }
                     else -> null
                 }
             }.onFailure { Diag.add("W", "share: ${it.message}") }.getOrNull()
-            if (kind == "doc" && words.isNotBlank() || kind == "audio" && audio != null) {
+            if ((kind == "doc" || kind == "apk" || kind == "file") && words.isNotBlank() || kind == "audio" && audio != null) {
                 pending = JSONObject().put("kind", kind).put("text", text).put("name", name).apply {
                     if (app != null) put("app", app)
-                    if (kind == "doc") put("doc", words)
+                    if (kind == "doc" || kind == "apk" || kind == "file") put("doc", words)
                     audio?.let { put("audio", it.first).put("format", it.second) }
                 }
                 Diag.add("I", "share: a $kind (${name.takeLast(40)})")
                 runOnUiThread {
                     if (CapriService.running) CapriService.send(this, CapriService.ACTION_SHARE)
                     else CapriService.start(this, CapriService.ACTION_SHARE)
+                    if (kind == "apk") askInstall() else finish()
+                }
+                return@make
+            }
+            if (kind == "apk") {
+                runOnUiThread {
+                    Toast.makeText(this, R.string.share_apk_bad, Toast.LENGTH_LONG).show()
                     finish()
                 }
                 return@make
@@ -191,20 +204,183 @@ class ShareActivity : Activity() {
 
     private fun plain(uri: Uri): String = contentResolver.openInputStream(uri)?.use { it.readBytes().take(DOC * 3).toByteArray().toString(Charsets.UTF_8) }?.trim()?.take(DOC) ?: ""
 
-    /** (1.12.0) A sound file as it is (base64) and its format for her AI, if it isn't too big. */
-    private fun sound(uri: Uri, type: String, name: String): Pair<String, String>? {
-        val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return null
-        if (bytes.size > SOUND) return null
-        val ext = name.substringAfterLast('.', "").lowercase()
-        val format = when {
-            type.contains("mpeg") || ext == "mp3" -> "mp3"
-            type.contains("wav") || ext == "wav" -> "wav"
-            type.contains("ogg") || type.contains("opus") || ext == "ogg" || ext == "opus" -> "ogg"
-            type.contains("flac") || ext == "flac" -> "flac"
-            type.contains("aiff") || ext == "aiff" -> "aiff"
-            else -> "aac" // (m4a, aac, 3gp voice notes)
+    // ---- (1.13.0) an APK, and files she doesn't open ----
+
+    private var apkInfo: android.content.pm.PackageInfo? = null
+    private var apkLabel = ""
+    private var apkSize = 0L
+
+    /** The facts of an APK (read from the file, never run), for her AI to explain; the copy waits for Android's installer. */
+    private fun apkFacts(uri: Uri, name: String): String {
+        val dir = java.io.File(cacheDir, "inbox").apply { mkdirs() }
+        val f = java.io.File(dir, "in.apk")
+        contentResolver.openInputStream(uri)?.use { i -> f.outputStream().use { o -> i.copyTo(o) } } ?: return ""
+        apkSize = f.length()
+        val pm = packageManager
+        val info = pm.getPackageArchiveInfo(f.path, android.content.pm.PackageManager.GET_PERMISSIONS) ?: return ""
+        info.applicationInfo?.let { it.sourceDir = f.path; it.publicSourceDir = f.path }
+        apkInfo = info
+        apkLabel = info.applicationInfo?.loadLabel(pm)?.toString()?.takeIf { it.isNotBlank() } ?: info.packageName
+        val perms = info.requestedPermissions?.toList().orEmpty()
+        val notable = mapOf(
+            "READ_SMS" to "reads your texts", "SEND_SMS" to "sends texts", "RECEIVE_SMS" to "receives texts",
+            "READ_CONTACTS" to "reads your contacts", "READ_CALL_LOG" to "reads your call log", "RECORD_AUDIO" to "uses the microphone",
+            "CAMERA" to "uses the camera", "ACCESS_FINE_LOCATION" to "knows your exact location", "BIND_ACCESSIBILITY_SERVICE" to "controls the screen (accessibility)",
+            "SYSTEM_ALERT_WINDOW" to "draws over other apps", "BIND_DEVICE_ADMIN" to "device administrator", "REQUEST_INSTALL_PACKAGES" to "installs other apps",
+            "BIND_NOTIFICATION_LISTENER_SERVICE" to "reads your notifications", "MANAGE_EXTERNAL_STORAGE" to "all your files",
+        )
+        val flagged = notable.filterKeys { k -> perms.any { it.endsWith(".$k") || it == k } }.values
+        val installed = runCatching { pm.getPackageInfo(info.packageName, 0).versionName }.getOrNull()
+        return buildString {
+            append("An APK file: $name (${android.text.format.Formatter.formatShortFileSize(this@ShareActivity, apkSize)}).\n")
+            append("App name: $apkLabel. Package: ${info.packageName}. Version: ${info.versionName ?: "?"}.\n")
+            append(if (installed != null) "It is already installed on this phone (version $installed): this would update it.\n" else "It is not installed on this phone yet.\n")
+            append("It asks for ${perms.size} permissions")
+            if (flagged.isNotEmpty()) append(", among them: ${flagged.joinToString("; ")}") else append(", none of the delicate ones")
+            append(".\nAndroid's installer screen is about to open for the person to confirm; she cannot install anything on her own.")
         }
-        return Base64.encodeToString(bytes, Base64.NO_WRAP) to format
+    }
+
+    /** What a file she doesn't read looks like: its name, type, size and, for a zip, what's inside. */
+    private fun fileFacts(uri: Uri, name: String, type: String): String {
+        val size = contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.SIZE), null, null, null)?.use { c -> if (c.moveToFirst() && !c.isNull(0)) c.getLong(0) else null }
+        val inside = if (type == "application/zip" || name.endsWith(".zip", true)) runCatching {
+            contentResolver.openInputStream(uri)?.use { raw ->
+                java.util.zip.ZipInputStream(raw).use { z ->
+                    val names = ArrayList<String>()
+                    var n = 0
+                    while (names.size < 40) { val e = z.nextEntry ?: break; n++; names.add(e.name) }
+                    names.joinToString(", ")
+                }
+            }
+        }.getOrNull().orEmpty() else ""
+        return buildString {
+            append("A file: $name. Type: ${type.ifBlank { "unknown" }}.")
+            if (size != null) append(" Size: ${android.text.format.Formatter.formatShortFileSize(this@ShareActivity, size)}.")
+            if (inside.isNotBlank()) append("\nInside it (first entries): $inside.")
+        }
+    }
+
+    /** Android's installer for the APK just read, if the phone lets Capri hand it over; the person always taps the final yes. */
+    private fun askInstall() {
+        val v = apkInfo?.versionName ?: "?"
+        val n = apkInfo?.requestedPermissions?.size ?: 0
+        android.app.AlertDialog.Builder(this)
+            .setTitle(getString(R.string.share_apk_title, apkLabel))
+            .setMessage(getString(R.string.share_apk_body, v, n, android.text.format.Formatter.formatShortFileSize(this, apkSize)))
+            .setPositiveButton(R.string.share_apk_install) { _, _ ->
+                if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
+                    Toast.makeText(this, R.string.share_apk_allow, Toast.LENGTH_LONG).show()
+                    runCatching { startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))) }
+                } else {
+                    runCatching {
+                        startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(ApkProvider.inbox(this), "application/vnd.android.package-archive")
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                    }.onFailure { Diag.add("W", "apk installer: ${it.message}") }
+                }
+                finish()
+            }
+            .setNegativeButton(android.R.string.cancel) { _, _ -> finish() }
+            .setOnCancelListener { finish() }
+            .show()
+    }
+
+    /**
+     * (1.12.0) A sound file for her AI (base64 + format). (1.13.3) Only a small MP3 or WAV goes as it is; any other song
+     * (M4A, FLAC, OGG, a long MP3) is decoded here and goes as a short WAV of its middle, so every format and size works.
+     */
+    private fun sound(uri: Uri, type: String, name: String): Pair<String, String>? {
+        val ext = name.substringAfterLast('.', "").lowercase()
+        val size = runCatching { contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1L
+        val plain = ext == "mp3" || ext == "wav" || type.contains("mpeg") || type.contains("wav")
+        if (plain && size in 1..SOUND.toLong()) {
+            val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
+            if (bytes != null && bytes.size <= SOUND) {
+                return Base64.encodeToString(bytes, Base64.NO_WRAP) to (if (type.contains("wav") || ext == "wav") "wav" else "mp3")
+            }
+        }
+        val wav = runCatching { wavOf(uri) }.onFailure { Diag.add("W", "share: sound ${it.message}") }.getOrNull()
+        return wav?.let { Base64.encodeToString(it, Base64.NO_WRAP) to "wav" }
+    }
+
+    /** A song decoded to 16 kHz mono 16-bit WAV: up to 75 s, from its middle when it is long. Null if Android can't read it. */
+    private fun wavOf(uri: Uri): ByteArray? {
+        val extractor = android.media.MediaExtractor()
+        var codec: android.media.MediaCodec? = null
+        try {
+            extractor.setDataSource(this, uri, null)
+            val track = (0 until extractor.trackCount).firstOrNull {
+                extractor.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME)?.startsWith("audio/") == true
+            } ?: return null
+            extractor.selectTrack(track)
+            val format = extractor.getTrackFormat(track)
+            val mime = format.getString(android.media.MediaFormat.KEY_MIME) ?: return null
+            val micros = if (format.containsKey(android.media.MediaFormat.KEY_DURATION)) format.getLong(android.media.MediaFormat.KEY_DURATION) else 0L
+            if (micros > 110_000_000L) extractor.seekTo(minOf(micros / 2 - 37_500_000L, micros - 80_000_000L).coerceAtLeast(0), android.media.MediaExtractor.SEEK_TO_CLOSEST_SYNC)
+            codec = android.media.MediaCodec.createDecoderByType(mime)
+            codec.configure(format, null, null, 0)
+            codec.start()
+            var rate = format.getInteger(android.media.MediaFormat.KEY_SAMPLE_RATE)
+            var channels = format.getInteger(android.media.MediaFormat.KEY_CHANNEL_COUNT).coerceAtLeast(1)
+            var mono = ShortArray(rate * 75)
+            var count = 0
+            val info = android.media.MediaCodec.BufferInfo()
+            var inputDone = false
+            var outputDone = false
+            val end = System.currentTimeMillis() + 60_000
+            while (!outputDone && count < mono.size && System.currentTimeMillis() < end) {
+                if (!inputDone) {
+                    val i = codec.dequeueInputBuffer(10_000)
+                    if (i >= 0) {
+                        val buf = codec.getInputBuffer(i)!!
+                        val n = extractor.readSampleData(buf, 0)
+                        if (n < 0) { codec.queueInputBuffer(i, 0, 0, 0, android.media.MediaCodec.BUFFER_FLAG_END_OF_STREAM); inputDone = true }
+                        else { codec.queueInputBuffer(i, 0, n, extractor.sampleTime, 0); extractor.advance() }
+                    }
+                }
+                val o = codec.dequeueOutputBuffer(info, 10_000)
+                if (o == android.media.MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    val f = codec.outputFormat
+                    if (f.containsKey(android.media.MediaFormat.KEY_SAMPLE_RATE)) rate = f.getInteger(android.media.MediaFormat.KEY_SAMPLE_RATE)
+                    if (f.containsKey(android.media.MediaFormat.KEY_CHANNEL_COUNT)) channels = f.getInteger(android.media.MediaFormat.KEY_CHANNEL_COUNT).coerceAtLeast(1)
+                    if (mono.size < rate * 75) mono = mono.copyOf(rate * 75)
+                } else if (o >= 0) {
+                    val raw = codec.getOutputBuffer(o)!!
+                    raw.position(info.offset)
+                    val out = raw.order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+                    val frames = info.size / 2 / channels
+                    var f = 0
+                    while (f < frames && count < mono.size) {
+                        var sum = 0
+                        for (c in 0 until channels) sum += out.get(f * channels + c).toInt()
+                        mono[count++] = (sum / channels).toShort()
+                        f++
+                    }
+                    if (info.flags and android.media.MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) outputDone = true
+                    codec.releaseOutputBuffer(o, false)
+                }
+            }
+            if (count < rate) return null
+            // down to 16 kHz: each new sample is the average of the old ones it covers
+            val target = 16_000
+            val n = (count.toLong() * target / rate).toInt()
+            val pcm = java.nio.ByteBuffer.allocate(44 + n * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+            pcm.put("RIFF".toByteArray()).putInt(36 + n * 2).put("WAVE".toByteArray())
+                .put("fmt ".toByteArray()).putInt(16).putShort(1).putShort(1).putInt(target).putInt(target * 2).putShort(2).putShort(16)
+                .put("data".toByteArray()).putInt(n * 2)
+            for (k in 0 until n) {
+                val from = (k.toLong() * rate / target).toInt()
+                val to = ((k + 1).toLong() * rate / target).toInt().coerceIn(from + 1, count)
+                var sum = 0L
+                for (m in from until to) sum += mono[m]
+                pcm.putShort((sum / (to - from)).toShort())
+            }
+            return pcm.array()
+        } finally {
+            runCatching { codec?.stop() }
+            runCatching { codec?.release() }
+            runCatching { extractor.release() }
+        }
     }
 
     private fun fit(bmp: Bitmap, max: Int): Bitmap {

@@ -1,0 +1,27 @@
+package io.github.emmanuelquintana.capri
+
+import android.content.Context
+
+/** A notification may still be kept for an explicit reply; this controls only Capri's announcements. */
+internal object NoticeFilter {
+    fun permits(pkg: String, quiet: Boolean, selectedOnly: Boolean, selected: Set<String>): Boolean =
+        !quiet && (!selectedOnly || pkg in selected)
+}
+
+internal class NoticePolicy(context: Context) {
+    private val prefs = context.getSharedPreferences("notice_policy", Context.MODE_PRIVATE)
+    var quiet: Boolean
+        get() = prefs.getBoolean("quiet", false)
+        set(value) { prefs.edit().putBoolean("quiet", value).apply() }
+    var selectedOnly: Boolean
+        get() = prefs.getBoolean("selected_only", false)
+        set(value) { prefs.edit().putBoolean("selected_only", value).apply() }
+    var selected: Set<String>
+        get() = prefs.getStringSet("apps", emptySet())?.toSet() ?: emptySet()
+        set(value) { prefs.edit().putStringSet("apps", value.toSet()).apply() }
+    /** (1.13.0, Emma: "leer notificaciones") "off", "who" (the app and who writes) or "full" (and the message too). Off unless you choose. */
+    var read: String
+        get() = prefs.getString("read", "off") ?: "off"
+        set(value) { prefs.edit().putString("read", if (value == "who" || value == "full") value else "off").apply() }
+    fun permits(pkg: String) = NoticeFilter.permits(pkg, quiet, selectedOnly, selected)
+}

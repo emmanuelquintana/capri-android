@@ -85,6 +85,7 @@ class PageActivity : Activity() {
     }
 
     override fun onDestroy() {
+        if (page == "circle") shot = null
         web?.destroy()
         web = null
         super.onDestroy()
@@ -100,33 +101,16 @@ class PageActivity : Activity() {
         }
     }
 
-    private fun serve(path: String): WebResourceResponse = try {
-        val rel = path.removePrefix("/")
-        if (rel.contains("..") || !(rel.startsWith("capri/") || rel.startsWith("android/"))) throw SecurityException(rel)
-        val type = when (rel.substringAfterLast('.', "").lowercase()) {
-            "html" -> "text/html"
-            "js", "mjs" -> "text/javascript"
-            "css" -> "text/css"
-            "json" -> "application/json"
-            "png" -> "image/png"
-            "webp" -> "image/webp"
-            "woff2" -> "font/woff2"
-            else -> "application/octet-stream"
-        }
-        WebResourceResponse(type, if (type.startsWith("text/")) "utf-8" else null, assets.open(rel)).apply {
-            responseHeaders = mapOf("Cache-Control" to "no-cache")
-        }
-    } catch (e: Exception) {
-        WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), "".byteInputStream())
-    }
+    private fun serve(path: String) = serveAsset(assets, path)
 
     private inner class Bridge {
         /** The app's language and what she calls you. */
         @JavascriptInterface
         fun info(): String = JSONObject()
             .put("lang", Lang.current(this@PageActivity))
+            .put("motion", Store(this@PageActivity).configString("motion") ?: "auto")
             .put("name", CapriSettings.name(this@PageActivity))
-            .put("game", intent.getStringExtra(EXTRA_GAME) ?: "") // (1.11.0) straight into one, from the Juegos tab
+            .put("game", intent.getStringExtra(EXTRA_GAME) ?: "")
             .toString()
 
         /** Your chat history, oldest first. */
@@ -175,15 +159,75 @@ class PageActivity : Activity() {
         @JavascriptInterface
         fun haptic() = runOnUiThread { web?.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP) }
 
+        /** (1.13.0, community: "tipo Google Lens… círculo para buscar") the frozen screen, as a base64 JPEG. */
+        @JavascriptInterface
+        fun shot(): String = PageActivity.shot.orEmpty()
+
+        /** What you circled (a base64 JPEG): to her ("ask", she says what it is) or to Google Lens ("lens"). */
+        @JavascriptInterface
+        fun circleDone(action: String, jpeg: String) {
+            val ok = runCatching {
+                val f = java.io.File(java.io.File(cacheDir, "inbox").apply { mkdirs() }, "photo.jpg")
+                f.writeBytes(android.util.Base64.decode(jpeg, android.util.Base64.DEFAULT))
+                true
+            }.getOrDefault(false)
+            runOnUiThread {
+                if (ok) runCatching {
+                    val uri = ApkProvider.photo(this@PageActivity)
+                    if (action == "lens") {
+                        val send = Intent(Intent.ACTION_SEND).setType("image/jpeg").putExtra(Intent.EXTRA_STREAM, uri)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        send.clipData = android.content.ClipData.newRawUri("", uri)
+                        try {
+                            startActivity(Intent(send).setPackage("com.google.android.googlequicksearchbox"))
+                        } catch (e: Exception) {
+                            startActivity(Intent.createChooser(send, null))
+                        }
+                    } else {
+                        startActivity(Intent(this@PageActivity, ShareActivity::class.java).setAction(Intent.ACTION_SEND).setType("image/jpeg")
+                            .putExtra(Intent.EXTRA_TEXT, "What is this? Tell me what it is and, if there is text in it, translate it.")
+                            .putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                    }
+                }.onFailure { Diag.add("W", "circle: ${it.message}") }
+                finish()
+            }
+        }
+
         @JavascriptInterface
         fun done() = runOnUiThread { finish() }
     }
 
     companion object {
-        private const val HOST = "appassets.androidplatform.net"
+        const val HOST = "appassets.androidplatform.net"
         const val EXTRA_PAGE = "page"
         const val EXTRA_GAME = "game"
-        private val PAGES = setOf("chatlog", "games", "neuro")
+        const val PICK_MUSIC = 407 // (the music tab, MainActivity)
+        private val PAGES = setOf("chatlog", "games", "neuro", "circle")
+
+        /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
+        @Volatile var shot: String? = null
+
+        /** Only her own files (assets/capri and assets/android) are served to her pages; nothing goes on the internet. */
+        fun serveAsset(assets: android.content.res.AssetManager, path: String): WebResourceResponse = try {
+            val rel = path.removePrefix("/")
+            if (rel.contains("..") || !(rel.startsWith("capri/") || rel.startsWith("android/"))) throw SecurityException(rel)
+            val type = when (rel.substringAfterLast('.', "").lowercase()) {
+                "html" -> "text/html"
+                "js", "mjs" -> "text/javascript"
+                "css" -> "text/css"
+                "json" -> "application/json"
+                "png" -> "image/png"
+                "webp" -> "image/webp"
+                "woff2" -> "font/woff2"
+                "ttf" -> "font/ttf"
+                else -> "application/octet-stream"
+            }
+            WebResourceResponse(type, if (type.startsWith("text/")) "utf-8" else null, assets.open(rel)).apply {
+                responseHeaders = mapOf("Cache-Control" to "no-cache")
+            }
+        } catch (e: Exception) {
+            WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), "".byteInputStream())
+        }
 
         fun open(context: Context, page: String, game: String? = null) {
             context.startActivity(Intent(context, PageActivity::class.java).putExtra(EXTRA_PAGE, page).putExtra(EXTRA_GAME, game)

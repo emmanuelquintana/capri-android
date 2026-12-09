@@ -64,7 +64,7 @@
     <string name="ai_key_title">Con una clave</string>
     <string name="ai_key_how">Groq, Gemini y NVIDIA son gratis: abre su página, crea la clave, cópiala y pégala aquí.</string>
     <string name="ai_pc_title">Ollama de tu PC</string>
-    <string name="ai_pc_how">Tu PC hace de cerebro por Wi-Fi. En Ollama activa «Expose Ollama to the network» y escribe aquí la IP del PC.</string>
+    <string name="ai_pc_how">Si Ollama está en otro dispositivo, escribe su dirección HTTPS. Si está en este teléfono, escribe 127.0.0.1.</string>
     <string name="ai_key_hint">Pega tu clave (o varias, separadas por comas)</string>
     <string name="ai_paste">Pegar clave</string>
     <string name="ai_paste_none">No hay nada copiado.</string>
@@ -112,6 +112,8 @@
     <string name="dev_off">Modo desarrollador apagado.</string>
     <string name="perm_mic_title">Oírte decir «Capri»</string>
     <string name="perm_mic_why">Solo si activas «Háblale» en Ajustes, y solo con la pantalla encendida. El reconocedor de voz de tu propio teléfono convierte lo que dices en palabras; yo solo me quedo con lo que viene después de mi nombre y nunca grabo audio. Android muestra el puntito del micrófono mientras escucho. Ojo: algunas apps de banco y antivirus desconfían de apps con micrófono; si la tuya se queja, desactívalo.</string>
+    <string name="perm_contacts_title">Tus contactos</string>
+    <string name="perm_contacts_why">Solo si quieres decir «Capri, llama a mamá»: busco ese nombre en tus contactos y abro el teléfono con el número listo, y tú le das a llamar. Solo leo nombres y números, nada sale de tu celular y yo nunca hago la llamada por mi cuenta.</string>
     <string name="settings_voice">Háblale</string>
     <string name="settings_voice_how">Di «Capri» y luego lo que quieras: «Capri, ¿qué hora es?», «Capri, abre Spotify», «Capri, siguiente canción», «Capri, prende la linterna», «Capri, pon un temporizador de 10 minutos», «Capri, escóndete». Lo demás se lo pregunta a su IA y te contesta en voz alta. Solo con la pantalla encendida.</string>
     <string name="settings_voice_on">Activado: está atenta a su nombre.</string>
@@ -128,7 +130,8 @@
     <string name="voice_nomic">Sin permiso de micrófono: dáselo en Permisos.</string>
     <string name="voice_recmic">Yo ya tengo el micrófono, pero la app de voz de tu teléfono no. Dale permiso de micrófono en Ajustes › Apps › Google (o el servicio de voz de Huawei).</string>
     <string name="voice_screenoff">Descansando: la pantalla está apagada.</string>
-    <string name="voice_norecognizer">Este teléfono no tiene reconocedor de voz (instala o actualiza la app de Google).</string>
+    <string name="voice_norecognizer">El reconocimiento de voz local no está disponible en este teléfono.</string>
+    <string name="voice_needmodel">Conéctate a Wi-Fi para descargar el modelo local de escucha o pulsa el botón de descarga de abajo para usar tu conexión actual.</string>
     <string name="voice_error">Falló el reconocedor de voz (error %1$s). Reintentando…</string>
     <string name="voice_starting">Arrancando… (¿Capri está encendida?)</string>
     <string name="tab_cmds">Comandos</string>
@@ -179,6 +182,19 @@
         <item>«Capri, divídete» (o abre dos dedos sobre ella) · «júntense»</item>
         <item>#Lo demás</item>
         <item>Cualquier otra cosa se la pregunta a su IA y te contesta en voz alta: «Capri, cuéntame un chiste», «Capri, ¿cómo se dice gato en japonés?»</item>
+            <item>#Más cosas que puedes pedirle</item>
+        <item>«Capri, círculo para buscar» (encierras algo en tu pantalla y te dice qué es)</item>
+        <item>«Capri, escucha este video» (oye lo que suena y te cuenta)</item>
+        <item>«Capri, ¿qué clima hace?» · «¿va a llover mañana?»</item>
+        <item>«Capri, dime las noticias»</item>
+        <item>«Capri, llama a mamá» · «Capri, ponme una alarma a las 7»</item>
+        <item>«Capri, apaga las luces» (con tu Home Assistant)</item>
+        <item>«Capri, cambia la música a…» (también tus canciones descargadas)</item>
+        <item>«Capri, ponte en vibración» · «sonido normal»</item>
+        <item>«Capri, revisa mis apps» · «Capri, canta» · «Capri, cortocircuito»</item>
+        <item>Toca 🎙 en su chat para hablar en vivo con ella, como en una llamada.</item>
+            <item>«Capri, ayúdame a jugar» (te aconseja sobre lo que ve en tu pantalla; no toca nada por ti)</item>
+        <item>En Ajustes › Oídos puedes activar «Recordar mi voz en mis otros teléfonos» (viene apagado).</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="one">%d cambio · toca para verlo</item>
@@ -253,6 +269,20 @@
     <string name="voice_pace_fast">Rápido</string>
     <string name="voice_pace_normal">Normal</string>
     <string name="voice_pace_slow">Pausado</string>
+    <string name="cloud_ears">Oído más fino con tu propia clave</string>
+    <string name="cloud_ears_how">Después de decir su nombre, lo que le pides lo escribe un modelo Whisper en la nube, mucho más preciso que el pequeño del teléfono. Usa tu clave de Groq (gratis) o de OpenAI, guardada en la IA de Capri. Solo se envía el sonido de esa petición, y solo después de su nombre; su escucha pasiva nunca sale del teléfono. Apagado: todo se queda en el teléfono (o en el reconocedor del propio teléfono).</string>
+    <string name="cloud_ears_nokey">Primero guarda una clave de Groq o de OpenAI en la IA de Capri.</string>
+    <string name="neural_ears_title">Oído neuronal (opcional)</string>
+    <string name="neural_ears_how">Un oído más preciso que funciona en tu teléfono. Es una descarga opcional de unos 670 MB que NO viene en la app: la eliges aquí, y solo se baja por Wi-Fi salvo que pulses el botón. Escucha y entiende en el teléfono; no se envía nada fuera. De momento solo en español.</string>
+    <string name="neural_ears_ready">Instalado: ella oye con el oído neuronal.</string>
+    <string name="neural_ears_busy">Descargando… %1$d %%</string>
+    <string name="neural_ears_on_busy">Activado: descargando… %1$d %%</string>
+    <string name="neural_ears_off_busy">Desactivado: la descarga que ya empezó sigue hasta terminar.</string>
+    <string name="neural_ears_failed">No se pudo descargar (%1$s). Inténtalo de nuevo.</string>
+    <string name="neural_ears_wifi">Esperando Wi-Fi para bajarlo (unos %1$d MB).</string>
+    <string name="neural_ears_size_toast">Unos %1$d MB. Se bajan por Wi-Fi, en segundo plano.</string>
+    <string name="neural_ears_download_now">Descargar ahora (cualquier red)</string>
+    <string name="neural_ears_delete">Borrar los modelos</string>
     <string name="voice_pitch">Su voz</string>
     <string name="voice_low">Más grave</string>
     <string name="voice_high">Más aguda</string>
@@ -261,12 +291,12 @@
     <string name="voice_faster">Más rápido</string>
     <!-- 1.8.0: her wardrobe, shown off in Settings -->
     <string name="closet_tag">Vestuario</string>
-    <string name="closet_new">NUEVO EN 1.8</string>
+    <string name="closet_new">NUEVO EN %s</string>
     <string name="closet_title">Vístela a tu manera</string>
     <string name="closet_outfits">conjuntos</string>
     <string name="closet_things">accesorios</string>
     <string name="closet_anims">animaciones</string>
-    <string name="closet_how">Conjuntos de siempre y de Cyberpunk: Edgerunners (David, Lucy, Rebecca, Kiwi, Talia…), accesorios, auras y el Sandevistan, y qué tan transparente se ve. Mientras la vistes se sube encima del panel, así ves cada cambio en ella.</string>
+    <string name="closet_how">Conjuntos para cada ánimo, de diario, de Cyberpunk: Edgerunners, de Navidad y de la comunidad. Accesorios que se ponen sobre cualquier conjunto, auras y efectos con movimiento (nieve, luces, estrellas…), y filtros por categoría para encontrar lo que buscas. Mientras la vistes se sube encima del panel, así ves cada cambio en ella.</string>
     <string name="closet_alive">Y ahora se mueve cuadro por cuadro, como en el anime: baila, duerme hecha bolita, te ve jugar, escucha tu música contigo, se marea si la avientas…</string>
     <string name="closet_where">Ábrelo cuando quieras: mantenla presionada y toca «Vestirla», o dile «Capri, vístete».</string>
     <string name="closet_open">Abrir su vestuario</string>
@@ -274,6 +304,17 @@
     <string name="share_target">Enseñárselo a Capri</string>
     <string name="share_sending">Se lo paso a Capri…</string>
     <string name="share_failed">Capri no pudo abrir eso</string>
+    <string name="chat_camera">Tomarle una foto</string>
+    <string name="ears_route">Micrófono</string>
+    <string name="ears_route_how">Qué micrófono usan sus oídos. Automático usa los audífonos si hay unos conectados; en «Audífonos» solo usa los audífonos. Su reconocedor tras decir su nombre es el de Android y sigue la ruta del sistema.</string>
+    <string name="ears_route_auto">Automático</string>
+    <string name="ears_route_phone">Teléfono</string>
+    <string name="ears_route_headset">Audífonos</string>
+    <string name="share_apk_title">¿Instalar %1$s?</string>
+    <string name="share_apk_body">Versión %1$s · %2$d permisos · %3$s</string>
+    <string name="share_apk_install">Instalar</string>
+    <string name="share_apk_allow">Para instalarla, permite a Capri instalar apps y vuelve a elegir el archivo.</string>
+    <string name="share_apk_bad">No pude leer ese APK. Puede estar incompleto.</string>
     <string name="voice_accent">Su acento</string>
     <string name="voice_accent_how">Cómo suena en este idioma, como se habla en cada lugar (también le ayuda a entenderte). Si tu teléfono no tiene voz para alguno, usa la de siempre de ese idioma; el motor de voz de Google tiene casi todos.</string>
     <string name="accent_mx">México</string>
@@ -291,6 +332,8 @@
     <string name="accent_ca">Quebec</string>
     <string name="settings_game_tips">Consejos mientras juegas</string>
     <string name="settings_game_tips_how">En modo gamer, con su mirada en vivo encendida (está viendo tu pantalla), cada pocos minutos te da un consejo para el juego que tienes abierto. También se lo puedes pedir cuando quieras: «Capri, dame un consejo», «¿qué hago aquí?». Su IA tiene que poder ver imágenes.</string>
+    <string name="settings_daily_news">Noticias del día</string>
+    <string name="settings_daily_news_how">De vez en cuando, por su cuenta, te cuenta un titular del día con voz (Google News en tu idioma; nada tuyo se envía). Apagado: solo sus comentarios de siempre.</string>
     <string name="settings_streaming">Modo streaming</string>
     <string name="settings_streaming_how">Para cuando estás en vivo (TikTok, Twitch, YouTube, Kick…): lee los comentarios de tus seguidores en tu pantalla y les contesta en voz alta, como tu co-host. Sin cuentas ni conexión con esas apps: solo ve tu pantalla (Android te pide compartirla). Su IA tiene que poder ver imágenes. También «Capri, modo streaming». Se apaga si lo tocas otra vez o la reinicias.</string>
     <string name="settings_streaming_start">Primero inicia a Capri.</string>
@@ -358,6 +401,10 @@
     <string name="you_calendar">Tu calendario</string>
     <string name="you_calendar_how">Si quieres, leo tu calendario para recordarte lo que se acerca: la noche antes y una hora antes. Solo lo leo, nunca cambio nada, y nada sale de tu teléfono.</string>
     <string name="you_calendar_denied">Sin el permiso del calendario no puedo verlo. Puedes darlo en los ajustes de Android.</string>
+    <string name="you_contacts">Tus contactos</string>
+    <string name="you_contacts_how">Si quieres, cuando digas «Capri, llama a mamá» busco ese nombre en tus contactos y abro el teléfono con el número listo, y tú le das a llamar. Solo leo nombres y números, y nada sale de tu celular.</string>
+    <string name="you_contacts_denied">Sin el permiso de contactos no puedo buscar nombres. Puedes darlo en los ajustes de Android.</string>
+    <string name="you_contacts_off">Para apagarlo, quita el permiso de Contactos en los ajustes de Android.</string>
     <string name="agenda_channel">Clases y fechas</string>
     <string name="agenda_channel_how">Capri te recuerda tus clases y lo que se acerca en tu calendario.</string>
     <string name="agenda_class_default">Tu clase</string>
@@ -450,6 +497,9 @@
         <item>Reflejos</item>
         <item>Adivina el número</item>
         <item>Mayor o menor</item>
+        <item>Atrapa regalos</item>
+        <item>Fusión</item>
+        <item>Carrera de dados</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Tu Huawei / Honor</string>
@@ -738,11 +788,11 @@
     <string name="skin_bad">Tiene que ser una imagen PNG.</string>
     <string name="skin_ok">¡Enviada! Emma la va a revisar.</string>
     <string name="ears_onlyme">Solo mi voz</string>
-    <string name="ears_onlyme_how">Aprende tu voz las primeras 3 veces que la llamas y después ignora su nombre en otras voces (la tele, la gente a tu alrededor). Funciona con sus oídos pasivos; baja una vez un modelo pequeño de 13 MB. Se queda en tu teléfono.</string>
-    <string name="ears_onlyme_learning">Aprendiendo tu voz: %1$d de %2$d. Llámala: «Capri, hola».</string>
+    <string name="ears_onlyme_how">Al activarlo aprende tu voz: dile «Capri, hola» 3 veces, cerca del teléfono y sin tele ni videos sonando. Nunca aprende de otras voces ni mientras suena otro audio. Mientras no te conozca, ignora a todos. Funciona con sus oídos pasivos; baja una vez un modelo pequeño de 13 MB. Se queda en tu teléfono.</string>
+    <string name="ears_onlyme_learning">Aprendido: %1$d de %2$d. Di otra frase larga, como «Capri, quiero que aprendas mi voz».</string>
     <string name="ears_onlyme_ready">Ya conoce tu voz.</string>
     <string name="ears_onlyme_forget">Olvidar mi voz</string>
-    <string name="ears_onlyme_forgot">Listo: volverá a aprender tu voz las próximas 3 veces que la llames.</string>
+    <string name="ears_onlyme_forgot">Listo: volverá a aprender tu voz en las próximas 3 llamadas (sin nada sonando).</string>
     <string name="skin_title">Crea tu propia Capri</string>
     <string name="skin_how">Diséñale un atuendo: baja su diseño en buena calidad, dibuja tu traje sobre ella y envía el PNG.</string>
     <string name="skin_rules">1. Descarga su diseño (un PNG en buena calidad).\n2. Dibuja tu traje sobre ella en cualquier app de dibujo. Solo ropa: su pelo, ojos y piel se quedan como están.\n3. Envía el PNG de tu traje con «Enviar mi diseño».\n\nEmma lo refina y lo hace para la app. Si se aprueba, sale en una actualización con tu nombre.</string>
@@ -757,7 +807,7 @@
     <string name="voice_phone_saved">Listo: usará esta voz.</string>
     <string name="voice_phone_none">Tu teléfono no tiene voces para este idioma.</string>
     <!-- 1.12.0: Fish Audio -->
-    <string name="fish_title">Su voz en la nube (Fish Audio)</string>
+    <string name="fish_title">Su voz en la nube (Fish Audio / ElevenLabs)</string>
     <string name="fish_how">Con tu propia clave de Fish Audio, habla con su voz en tiempo real en cada respuesta: empieza a sonar en medio segundo, mientras su IA todavía escribe. Necesita internet; sin él, o si tu clave se queda sin saldo, usa su voz del teléfono. Tu clave se guarda solo en este teléfono, cifrada. Fish Audio cobra a tu cuenta unos 15 dólares por millón de letras (una respuesta cuesta menos de un centavo).</string>
     <string name="fish_state_none">Sin clave: pon la tuya para usarla.</string>
     <string name="fish_state_off">Apagada: usa su voz del teléfono.</string>
@@ -782,8 +832,8 @@
     <!-- (1.12.0) Ajustes de voz in screens -->
     <string name="vs_get">Bajar su voz</string>
     <string name="vs_get_how">Sus frases grabadas y su voz en el teléfono, se bajan una vez.</string>
-    <string name="vs_cloud">Voz en la nube (clave API)</string>
-    <string name="vs_cloud_how">Tu clave de Fish Audio: su voz en tiempo real en cada respuesta.</string>
+    <string name="vs_cloud">Voz en la nube: ElevenLabs o Fish Audio (clave API)</string>
+    <string name="vs_cloud_how">Tu clave de ElevenLabs o Fish Audio: una voz natural en cada respuesta.</string>
     <string name="vs_sound">Cómo suena</string>
     <string name="vs_sound_how">Tono, velocidad, acento y la voz del teléfono.</string>
     <string name="vs_ears">Sus oídos</string>
@@ -850,4 +900,238 @@
     <string name="store_title">Tienda comunitaria</string>
     <string name="store_how">Skins hechas por la comunidad, con el nombre de quien las dibujó. Solo se descarga la que añades.</string>
     <string name="store_open">Abrir la tienda</string>
+    <string name="search_hint">Busca cualquier cosa en Capri</string>
+    <string name="search_none">No encontré nada. Prueba con otra palabra.</string>
+    <string name="news_cmds_how">Todo lo que le puedes pedir, en voz alta o por su chat.</string>
+    <string name="news_cmds_open">Ver todos los comandos</string>
+    <string name="store_new">NUEVO</string>
+    <string name="tab_music">Música</string>
+    <string name="music_open">Abrir reproductor</string>
+    <string name="music_previous">Anterior</string>
+    <string name="music_pause">Pausa</string>
+    <string name="music_resume">Continuar</string>
+    <string name="music_next">Siguiente</string>
+    <string name="music_stop">Detener</string>
+    <string name="settings_search">Buscar en ajustes</string>
+    <string name="settings_no_results">No hay ajustes que coincidan.</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">Cómo te trata</string>
+    <string name="p_treat_how">Tus pronombres, su personalidad y algunos detalles</string>
+    <string name="pron_title">Tus pronombres</string>
+    <string name="pron_how">Cómo se refiere a ti. «No suponer» evita adivinar por tu nombre o tu voz.</string>
+    <string name="pron_auto">No suponer</string>
+    <string name="pron_she">Ella</string>
+    <string name="pron_he">Él</string>
+    <string name="pron_they">Elle</string>
+    <string name="pron_none">Solo mi nombre</string>
+    <string name="pers_title">Su personalidad</string>
+    <string name="pers_how">Cómo se porta contigo. Se suma a como ya es.</string>
+    <string name="pers_default">Normal</string>
+    <string name="pers_tender">Cariñosa</string>
+    <string name="pers_tsundere">Sarcástica</string>
+    <string name="pers_calm">Tímida y tranquila</string>
+    <string name="pers_playful">Enérgica</string>
+    <string name="pet_title">Doble toque para acariciarla</string>
+    <string name="pet_how">Tócala dos veces rápido y se recarga en tu mano.</string>
+    <string name="away_title">Te extraña</string>
+    <string name="away_how">Si pasas días sin hablarle, se pone un poco celosa cuando vuelves.</string>
+    <string name="lore_title">Lore de Edgerunners</string>
+    <string name="lore_how">Conoce la serie y sus personajes, y solo los menciona si tú lo haces.</string>
+    <string name="settings_pref_apps">Apps de música y de vídeo</string>
+    <string name="settings_pref_apps_how">Elige la app que abre tus canciones y tus vídeos, en lugar de la predeterminada del teléfono.</string>
+    <string name="settings_pref_music">App de música</string>
+    <string name="settings_pref_video">App de vídeo</string>
+    <string name="settings_pref_default">Predeterminada del sistema</string>
+    <string name="screen_interval">Intervalo de pantalla</string>
+    <string name="stream_interval">Intervalo del stream</string>
+    <string name="interval_free">Con la IA gratis, los intervalos menores de 45 s se ajustan a 45 s.</string>
+    <string name="notice_settings">Avisos de notificaciones</string>
+    <string name="notice_settings_how">Primero permite el acceso a las notificaciones. Elige qué apps puede anunciar Capri. Con No molestar guarda silencio; los controles de música siguen funcionando. La lista incluye apps con icono y apps vistas recientemente.</string>
+    <string name="notice_permission">Acceso a notificaciones</string>
+    <string name="notice_quiet">No molestar</string>
+    <string name="notice_scope">Anunciar notificaciones de</string>
+    <string name="notice_all">Todas las apps</string>
+    <string name="notice_selected">Apps elegidas</string>
+    <string name="notice_choose_apps">Elegir apps…</string>
+    <string name="voice_auto_space">Elegir modelo automáticamente</string>
+    <string name="voice_auto_space_how">Capri elige un modelo de hasta 4 GB según memoria y espacio libre; conserva una reserva. Puedes seguir eligiendo uno manualmente.</string>
+    <string name="voice_auto_space_none">No hay un modelo compatible con la memoria y el espacio disponibles.</string>
+    <string name="voice_auto_space_confirm">Modelo recomendado: %1$s (%2$s). Se descargarán también los perfiles que falten.</string>
+    <string name="live_link_how">Enlace de tu directo. Con Twitch y Kick no necesitas clave: pega el enlace de tu canal (twitch.tv/tu_canal, kick.com/tu_canal) y leo el chat. TikTok no da su chat: pon tu @usuario (o déjalo vacío) y leo los comentarios en tu pantalla. Para YouTube Live pega el enlace y tu clave de YouTube Data API (se activa en Google Cloud). Vacía el enlace para leer la pantalla. Los comentarios se envían a la IA configurada.</string>
+    <string name="live_link_url">Enlace de tu directo (Twitch, Kick, YouTube o @TikTok)</string>
+    <string name="live_prefix_hint">Solo comentarios que empiecen con… (ej. #)</string>
+    <string name="live_audience">Quién puede hablarle</string>
+    <string name="live_aud_all">Todos</string>
+    <string name="live_aud_mods">Moderadores</string>
+    <string name="live_aud_subs">Suscriptores</string>
+    <string name="live_aud_followers">Seguidores</string>
+    <string name="live_audience_how">El filtro de quién aplica en Twitch, Kick y YouTube (seguidores solo donde la plataforma lo indica). Leyendo tu pantalla (TikTok) solo vale el prefijo.</string>
+    <string name="live_check">Verificar conexión</string>
+    <string name="live_link_key">Clave de YouTube Data API (solo para YouTube)</string>
+    <string name="live_link_save">Guardar</string>
+    <string name="live_link_forget">Quitar clave</string>
+    <string name="live_link_saved">Guardado.</string>
+    <string name="live_link_error">No se pudo guardar la clave de forma segura.</string>
+    <string name="talk_title">Conversación continua (experimental)</string>
+    <string name="talk_how">Mientras esté activa, Capri escucha sin esperar su nombre. Si el dispositivo ofrece cancelación de eco intentará permitir interrupciones; si no, escucha al terminar de hablar. Puede haber activaciones por su propia voz o por ruido. Apágala cuando termines.</string>
+    <string name="talk_need">Enciende Capri y sus oídos con permiso de micrófono primero.</string>
+    <string name="still_motion">Animaciones</string>
+    <string name="still_motion_how">Desactivadas mantiene a Capri quieta y oculta los efectos visuales; sus diálogos y controles siguen disponibles.</string>
+    <string name="still_auto">Sistema</string>
+    <string name="still_full">Completas</string>
+    <string name="still_reduced">Reducidas</string>
+    <string name="still_off">Desactivadas</string>
+    <string name="cloud_service">Servicio</string>
+    <string name="eleven_how">Con tu propia clave de ElevenLabs y el ID de una voz de tu cuenta, habla con esa voz en tiempo real en cada respuesta. Necesita internet; si falla o se acaba tu crédito, vuelve a su voz del teléfono. Tu clave se queda en este teléfono.</string>
+    <string name="eleven_state_novoice">Falta el ID de una voz de tu cuenta de ElevenLabs (botón de abajo).</string>
+    <string name="eleven_key_hint">Tu clave de API de ElevenLabs</string>
+    <string name="eleven_voice">Voz de ElevenLabs</string>
+    <string name="eleven_voice_how">Pega el ID de una voz de tu cuenta de ElevenLabs (en tu biblioteca de voces, «ID»).</string>
+    <string name="cast_title">Proyectar a otra pantalla</string>
+    <string name="cast_how">Su cara, en grande: con cable HDMI/USB-C o pantalla inalámbrica va a esa pantalla; si tu tele solo duplica el teléfono (Smart View, Chromecast), ocupa la pantalla del teléfono y la tele la muestra. Capri tiene que estar encendida.</string>
+    <string name="cast_start">Proyectar su cara</string>
+    <string name="cast_stop">Dejar de proyectar</string>
+    <string name="cast_none">No pude iniciarlo. Conecta una tele («Conectar a una tele») e inténtalo de nuevo.</string>
+    <string name="cast_need_capri">Enciende a Capri primero (Iniciar Capri).</string>
+    <string name="notice_read">Leer en voz alta</string>
+    <string name="notice_read_how">Capri te dice de quién es el aviso; con «Completo» también lee el mensaje (no lo uses si hay gente cerca). Como mucho uno cada 6 segundos, y sin leer los avisos que ocultan su contenido.</string>
+    <string name="notice_read_whoopt">Quién</string>
+    <string name="notice_read_fullopt">Completo</string>
+    <string name="notice_read_app">Tienes un aviso de %1$s.</string>
+    <string name="notice_read_who">%1$s: te escribe %2$s.</string>
+    <string name="notice_read_full">%1$s: %2$s dice: %3$s</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">Modo Navidad</string>
+    <string name="xmas_how">Copos de nieve cayendo, lucecitas y sus frases navideñas. Es opcional: apagado hasta que lo enciendas. Se queda quieto si apagaste sus animaciones o tienes el ahorro de batería.</string>
+    <string name="xmas_ask_title">¿Quieres activar el modo Navidad?</string>
+    <string name="xmas_ask_how">Copos de nieve, lucecitas y frases navideñas de ella. Lo puedes cambiar cuando quieras en Ajustes › Ella.</string>
+    <string name="xmas_yes">Sí, activar</string>
+    <string name="xmas_no">No, gracias</string>
+    <!-- (1.13.0) Ajustes › Reproductor -->
+    <string name="g_player">Reproductor</string>
+    <string name="g_player_how">Conecta Spotify y elige cómo suena la música.</string>
+    <string name="player_off">Sin conectar</string>
+    <string name="player_on">Conectado</string>
+    <string name="player_wait">Esperando a Spotify…</string>
+    <string name="player_relink">Vuelve a conectar Spotify en Ajustes › Reproductor para ver tus listas.</string>
+    <string name="player_client">Spotify Client ID</string>
+    <string name="player_connect">Conectar Spotify</string>
+    <string name="player_disconnect">Desconectar</string>
+    <string name="player_guide">Cómo conectar Spotify</string>
+    <string name="player_step1">1. Entra al panel de Spotify for Developers y crea una app.</string>
+    <string name="player_step2">2. En Redirect URIs agrega esta dirección y guarda los cambios.</string>
+    <string name="player_step3">3. Copia el Client ID de tu app, pégalo abajo y autoriza a Capri.</string>
+    <string name="player_dashboard">Abrir panel de Spotify</string>
+    <string name="player_copy">Copiar dirección</string>
+    <string name="player_copied">Copiada</string>
+    <string name="player_note">Tu cuenta necesita Spotify Premium. En modo de desarrollo, agrega las cuentas de prueba en Users and Access. Abre Spotify en el dispositivo donde quieres escuchar.</string>
+    <string name="player_redirect">Dirección de retorno (Redirect URI)</string>
+    <string name="player_services">Otros servicios</string>
+    <string name="player_err">No se pudo completar la acción.</string>
+
+    <!-- (1.14.0) Casa inteligente: Home Assistant -->
+    <string name="g_home">Casa inteligente</string>
+    <string name="g_home_short">Luces, aire, tele y más con tu voz (Home Assistant, Alexa, Google Home)</string>
+    <string name="g_home_how">Conecta tu casa y dile «Capri, apaga las luces», «pon el aire a 22 grados» o «abre las persianas», hablando o en su chat. Funciona con Home Assistant, y a él le puedes conectar Alexa, Google Home, Hue, IKEA, Tuya, Xiaomi y casi todo lo demás.</string>
+    <string name="home_card">Home Assistant</string>
+    <string name="home_url">Dirección de tu Home Assistant</string>
+    <string name="home_url_hint">http://homeassistant.local:8123</string>
+    <string name="home_token">Token de acceso</string>
+    <string name="home_token_hint">Pega aquí tu token de larga duración</string>
+    <string name="home_state_none">Todavía no está conectada.</string>
+    <string name="home_state_on">Conectada a %1$s.</string>
+    <string name="home_connect">Conectar</string>
+    <string name="home_reconnect">Guardar de nuevo</string>
+    <string name="home_test">Probar</string>
+    <string name="home_test_ok">Todo bien: encontré %1$d dispositivos que puedo controlar.</string>
+    <string name="home_forget">Olvidar mi casa</string>
+    <string name="home_saved">Listo, mi casa está conectada.</string>
+    <string name="home_err_badurl">Esa dirección no sirve. Ejemplo: http://192.168.1.20:8123</string>
+    <string name="home_err_badtoken">Falta el token, o Home Assistant no lo aceptó.</string>
+    <string name="home_err_offline">No pude llegar a Home Assistant. ¿Estás en la misma red Wi-Fi y está encendido?</string>
+    <string name="home_err_notha">Esa dirección responde, pero no parece un Home Assistant.</string>
+    <string name="home_err_other">No funcionó: %1$s</string>
+    <string name="home_how_title">Cómo conectarla</string>
+    <string name="home_how_steps">1. Abre Home Assistant (en tu navegador o su app).\n2. Toca tu nombre abajo a la izquierda › Seguridad › Tokens de acceso de larga duración › Crear token.\n3. Cópialo, vuelve aquí, pégalo arriba junto con la dirección y toca Conectar.\nSi estás en tu Wi-Fi usa la dirección de tu red (http://192.168.x.x:8123 o http://homeassistant.local:8123). Para usarla desde fuera de casa necesitas una dirección https (por ejemplo Nabu Casa). Una dirección http solo se acepta dentro de tu propia red.</string>
+    <string name="home_get">Instalar Home Assistant</string>
+    <string name="home_alexa_title">¿Y Alexa o Google Home?</string>
+    <string name="home_alexa_how">Amazon y Google no dejan que otras apps controlen sus aparatos directamente. Lo que sí funciona: tus focos, enchufes, aires y teles (los que sean) se agregan a Home Assistant, que habla con casi todas las marcas, y desde ahí yo los controlo. Si ya tienes Alexa o Google Home, tus aparatos suelen poder agregarse también en Home Assistant (Ajustes › Dispositivos y servicios).</string>
+    <string name="home_say_title">Qué le puedes decir</string>
+    <string name="home_say" formatted="false">• «Capri, apaga las luces» / «enciende la luz de la sala»\n• «pon la luz al 40 %» / «ponla roja» / «más luz»\n• «pon el aire a 22 grados»\n• «apaga la tele» / «abre las persianas»\n• «activa la escena cine»\n• «¿está prendida la luz del cuarto?»\nLos nombres de los cuartos son los que tienes en Home Assistant.</string>
+    <string name="cv_update">Actualizar voz</string>
+    <string name="cv_update_state">Frases instaladas: %1$s (la más reciente: %2$s)</string>
+    <string name="cv_uptodate">Ya tienes la voz más reciente (%1$s)</string>
+    <string name="perf_ultra_hint">Modo ultra ligero (teléfonos muy modestos): Ligero + Animaciones desactivadas. Capri se queda quieta y habla por diálogos.</string>
+    <string name="perf_ultra">Ultra ligero</string>
+    <string name="chat_live">Hablar en vivo</string>
+    <string name="chat_live_stop">Dejar de hablar en vivo</string>
+    <string name="out_route">Salida de su voz</string>
+    <string name="out_route_how">Por dónde suena su voz: automático (lo decide Android), la bocina del teléfono o los audífonos.</string>
+    <string name="gl_title">GPT Live (voz en tiempo real)</string>
+    <string name="gl_short">Habla en tiempo real con OpenAI, con tu propia clave.</string>
+    <string name="gl_how">Habla con ella en voz alta y en tiempo real (API Realtime de OpenAI) y interrúmpela cuando quieras. Usa tu propia clave de OpenAI, guardada cifrada en este teléfono, y solo empieza cuando pulsas el botón. Gasta crédito de OpenAI. Sus oídos normales descansan mientras dura.</string>
+    <string name="gl_key">Añadir mi clave de OpenAI</string>
+    <string name="gl_key_ok">Clave guardada.</string>
+    <string name="gl_key_bad">Eso no parece una clave de OpenAI (empieza por sk-).</string>
+    <string name="gl_start">Empezar a hablar en vivo</string>
+    <string name="gl_stop">Terminar charla en vivo</string>
+    <string name="gl_voice">Voz</string>
+    <string name="gl_state_on">Activo: hablando en vivo.</string>
+    <string name="gl_state_ready">Lista. Pulsa el botón para hablar.</string>
+    <string name="gl_state_none">Aún sin clave.</string>
+    <string name="gl_no_service">Capri aún no está en marcha. Ábrela primero.</string>
+    <string name="ears_sync">Recordar mi voz en mis otros teléfonos</string>
+    <string name="ears_sync_how">Tu huella de voz (solo una lista de números, nunca grabaciones) se guarda con tu cuenta para que otro teléfono te reconozca al instante. Apagado por defecto; si lo apagas, la próxima copia de tu cuenta ya no la lleva.</string>
+    <!-- (1.13.0) Escáner de seguridad -->
+    <string name="scan_title">Escáner de seguridad</string>
+    <string name="scan_how">Revisa tus apps y cualquier archivo que elijas sin pedir ni un solo permiso peligroso, para que los bancos sigan confiando en Capri. Nunca borra ni bloquea nada: te avisa y tú decides en los Ajustes de Android. No es un antivirus completo: detecta señales de alerta y, con tu propia clave gratis de VirusTotal, pregunta si escáneres conocidos marcan un archivo (solo se envía su huella, nunca el archivo).</string>
+    <string name="scan_apps">Escanear mis apps</string>
+    <string name="scan_file">Escanear un archivo…</string>
+    <string name="scan_progress">Revisando %1$s (%2$d/%3$d)…</string>
+    <string name="scan_key">Clave de VirusTotal (gratis)</string>
+    <string name="scan_key_hint">Pega tu clave de VirusTotal</string>
+    <string name="scan_key_how">Opcional. Es gratis: crea una cuenta en virustotal.com y copia tu clave API.</string>
+    <string name="scan_get_key">Conseguir clave gratis</string>
+    <string name="scan_key_ok">Clave guardada.</string>
+    <string name="scan_key_bad">Eso no parece una clave de VirusTotal (64 letras y números).</string>
+    <string name="scan_key_forget">Olvidar mi clave</string>
+    <string name="scan_vt_on">VirusTotal: activado (solo se envían huellas)</string>
+    <string name="scan_vt_off">VirusTotal: apagado (solo se leen señales de alerta)</string>
+    <string name="scan_done_clean">Revisé %1$d apps: nada sospechoso.</string>
+    <string name="scan_done">Revisé %1$d apps: %2$d merecen una mirada.</string>
+    <string name="scan_stop_quota">Dejé de preguntar a VirusTotal: se acabó tu cuota gratis. Inténtalo más tarde.</string>
+    <string name="scan_stop_badkey">VirusTotal rechazó tu clave.</string>
+    <string name="scan_cancelled">Escaneo detenido.</string>
+    <string name="scan_failed">El escaneo falló.</string>
+    <string name="scan_note">Las señales de alerta no son una prueba. Si algo te preocupa, míralo en Ajustes › Apps de Android o en un antivirus de confianza.</string>
+    <string name="scan_open_app">Abrir ajustes de %1$s</string>
+    <string name="scan_lvl_bad">PELIGRO</string>
+    <string name="scan_lvl_look">REVISA</string>
+    <string name="scan_lvl_ok">LIMPIO</string>
+    <string name="scan_r_sideload">No vino de una tienda</string>
+    <string name="scan_r_sms">lee o envía mensajes de texto</string>
+    <string name="scan_r_overlay">se dibuja sobre otras apps</string>
+    <string name="scan_r_installs">puede instalar otras apps</string>
+    <string name="scan_r_allfiles">puede acceder a todos tus archivos</string>
+    <string name="scan_r_calls">lee tu registro de llamadas</string>
+    <string name="scan_r_access">servicio de accesibilidad (puede leer tu pantalla)</string>
+    <string name="scan_r_notifs">lee tus notificaciones</string>
+    <string name="scan_r_admin">administrador del dispositivo</string>
+    <string name="scan_r_vt_bad">VirusTotal: %1$d de %2$d escáneres lo marcan</string>
+    <string name="scan_r_vt_few">VirusTotal: %1$d de %2$d escáneres lo marcan (puede ser falsa alarma)</string>
+    <string name="scan_r_vt_clean">VirusTotal: ningún escáner lo marca</string>
+    <string name="scan_r_vt_unknown">VirusTotal no conoce este archivo</string>
+    <string name="scan_r_vt_badkey">VirusTotal rechazó tu clave</string>
+    <string name="scan_r_vt_quota">Se acabó la cuota de VirusTotal</string>
+    <string name="scan_r_vt_error">No pude preguntar a VirusTotal</string>
+    <string name="scan_r_type_runs">Es un programa: ábrelo solo si confías en de dónde viene</string>
+    <string name="scan_r_type_disguised">Su nombre finge ser otro tipo de archivo</string>
+    <string name="music_search_unsupported">Abrí %1$s, pero no sabe buscar canciones desde aquí. Busca «%2$s» ahí.</string>
+    <string name="cast_mirror">Su cara ocupa ahora esta pantalla. Una tele que duplica tu teléfono (Smart View, Chromecast…) también la muestra: usa «Conectar a una tele».</string>
+    <string name="cast_connect">Conectar a una tele</string>
+    <string name="circle_failed">No pude congelar la pantalla. Permite que Capri vea tu pantalla (acepta el aviso del sistema) e inténtalo de nuevo.</string>
+    <string name="ears_onlyme_teach">«Solo mi voz» está activo pero aún no conoce tu voz. Dile «Capri, hola» 3 veces cerca del teléfono y sin nada sonando; mientras tanto responde a todos.</string>
+    <string name="ears_onlyme_quiet">Está sonando algo más: espera a que haya silencio y dilo otra vez.</string>
+    <string name="ears_onlyme_longer">Muy corto: di una frase más larga (2 segundos), como «Capri, quiero que aprendas mi voz».</string>
+    <string name="ears_onlyme_nomodel">Descargando el modelo de voz (13 MB)… dilo otra vez en un minuto.</string>
 </resources>
