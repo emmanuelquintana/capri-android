@@ -12,6 +12,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Trả lời khi AI quá tải:** nếu vẫn không trả lời, Capri sẽ báo và tiếp tục với AI khác hoặc AI miễn phí.
 - **✨ Tính năng mới**
 - **Cài đặt giọng nói rõ ràng hơn:** Capri giải thích rằng “Rất nghiêm” và “Chỉ giọng của tôi” có thể không nhận ra bạn khi đổi giọng, khoảng cách, tai nghe hoặc có tiếng ồn, đồng thời cho phép trở về mức khuyên dùng chỉ với một chạm.
+- **✨ Tính năng mới**
+- **Cờ vua:** sáu mức độ khó. Capri tính sâu hơn ở mức cao nhưng vẫn phản hồi nhanh.
 
 ## 1.13.11
 

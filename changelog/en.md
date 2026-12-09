@@ -10,6 +10,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **🛠️ Bugs fixed**
 - **Answers when an AI is overloaded:** if it still cannot answer, Capri lets you know and continues with another available AI or the free one.
 - **Clearer voice settings:** Capri now explains that “Very strict” and “Only my voice” can miss you with a different tone, distance, headphones, or noise, and lets you return to the recommended settings with one tap.
+- **✨ New**
+- **Chess:** choose from six difficulty levels. Capri searches deeper as the level rises while keeping each move responsive.
 
 ## 1.13.11
 
