@@ -48,6 +48,7 @@ import { birthday } from './birthday.js';
 import { reading } from './reading.js';
 import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… by voice (Home Assistant)
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
+import { feelings } from './feelings.js'; // (1.14.0) her moods from what you do: joy, anger, sadness, boredom (feelings-core.js)
 import { keepAsking } from './away.js';
 import { chatLog } from './chatlog.js';
 import { shaking } from './shake.js';
@@ -114,6 +115,9 @@ const DEFAULTS = {
   awayJealous: true,             // days without talking to her: she's a bit jealous for a while
   lore: true,                    // her Edgerunners easter egg
   pausedUntil: 0,                // she's away until then (epoch ms)
+  // (1.14.0) her feelings: the four hidden bars that set her mood (feelings.js)
+  feelings: true,                // her mood changes how she talks and looks
+  feelingsState: null,           // the bars, saved (feelings-core.js)
 };
 
 // setup.js's
@@ -1850,7 +1854,7 @@ on('settings:apply', async (p = {}) => {
   for (const key of ['musicPkg', 'videoPkg']) if (typeof p[key] === 'string' && /^[\w.]{0,200}$/.test(p[key])) updateConfig({ [key]: p[key] }); // the apps you chose for music and video (Actions.kt)
   if (['auto', 'she', 'he', 'they', 'none'].includes(p.userPronouns)) updateConfig({ userPronouns: p.userPronouns });
   if (['default', 'tender', 'tsundere', 'calm', 'playful'].includes(p.personality)) updateConfig({ personality: p.personality });
-  for (const key of ['petDouble', 'awayJealous', 'lore']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
+  for (const key of ['petDouble', 'awayJealous', 'lore', 'feelings']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
   if (typeof p.pauseMinutes === 'number') window.dev?.community?.pause(Math.min(240, Math.max(1, Math.round(p.pauseMinutes))));
   // her battery alerts and breaks (the app's Settings)
   for (const key of ['batteryAlerts', 'breaks']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
@@ -2005,6 +2009,7 @@ ready.then(() => {
     window.dev.clockFromText = clockFromText; // (1.14.0) an alarm or a timer typed in her chat
     window.dev.callFromText = callFromText; // (1.14.0) "llama a mamá" typed in her chat
     window.dev.community = community({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), setVisible: (v) => toggleVisible(v) }); // (1.13.0)
+    feelings({ cfg: () => cfg, setConfig: updateConfig }); // (1.14.0) her mood: after community (both wrap her prompt)
     chatAsks({ lang: () => resolveLang(cfg.lang) }); // games, history, a message by WhatsApp: done, not asked to her AI
     laser({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // an app uninstalled: her beam
     window.dev.autoDress = autoDress({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she dresses herself
