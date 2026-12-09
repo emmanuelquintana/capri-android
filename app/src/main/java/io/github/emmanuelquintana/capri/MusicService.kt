@@ -171,7 +171,10 @@ class MusicService : Service() {
 
     private fun skip(step: Int, stopAtEnd: Boolean = false) {
         if (step < 0 && snapshot.optLong("position") > 3000) return seek(0)
-        if (stopAtEnd && repeatMode == "one") return track?.let { load(it) }
+        if (stopAtEnd && repeatMode == "one") {
+            track?.let { load(it) }
+            return
+        }
         val next = MusicQueue.next(MusicLibrary.tracks(this), queue, track?.id, step)
         if (next == null && stopAtEnd && repeatMode == "all") {
             queue?.firstOrNull()?.let { id -> MusicLibrary.tracks(this).firstOrNull { it.id == id }?.let(::load) }
