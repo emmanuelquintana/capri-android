@@ -160,3 +160,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Più leggera:** meno batteria e meno calore sui telefoni semplici o vecchi.
 - **Telefoni a 32 bit:** si installa di nuovo.
 - **Vestiti e schermi:** niente braccia doppie né vestiti mescolati, e gli schermi interi sono al loro posto.
+## 1.14.0
+
+- **✨ Novità:** scegli una cartella intera, importa fino a 2.000 brani e aggiorna la libreria quando arrivano nuovi file.
+

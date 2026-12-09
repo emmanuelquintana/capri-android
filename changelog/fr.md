@@ -408,3 +408,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Avis du système quand il y a une nouvelle version.
 - **Nouveautés repliées :** chaque version s’affiche fermée, avec son nombre de changements ; touche-la pour la lire.
 - « Lui parler » plus fluide.
+## 1.14.0
+
+- **✨ Nouveauté :** choisis un dossier entier, importe jusqu’à 2 000 titres et actualise la bibliothèque quand de nouveaux fichiers arrivent.
+

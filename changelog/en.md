@@ -408,3 +408,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - System notice when there’s a new version.
 - **Folded news:** each version shows closed, with how many changes it brings; tap it to read it.
 - Smoother “Talk to her”.
+## 1.14.0
+
+- **✨ New:** choose a complete folder, import up to 2,000 songs, and refresh the library when new files appear.
+

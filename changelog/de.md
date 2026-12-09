@@ -160,3 +160,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Leichter:** weniger Akkuverbrauch und weniger Wärme auf einfachen oder älteren Handys.
 - **32-Bit-Handys:** lässt sich wieder installieren.
 - **Outfits und Bildschirme:** keine doppelten Arme oder vermischte Kleidung mehr, und Vollbilder sitzen richtig.
+## 1.14.0
+
+- **✨ Neu:** einen ganzen Ordner auswählen, bis zu 2.000 Titel importieren und die Bibliothek bei neuen Dateien aktualisieren.
+
