@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.14.0
+
+- **✨ Novedades**
+- **Ajedrez:** ahora puedes elegir seis niveles de dificultad. Capri piensa con una profundidad distinta en cada nivel y corta la búsqueda a tiempo para que la partida siga respondiendo.
+
 ## 1.13.11
 
 - **🛠 Errores corregidos**

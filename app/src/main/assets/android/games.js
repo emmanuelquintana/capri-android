@@ -565,6 +565,8 @@ const GAMES = [
   { id: 'dice', icon: '⚄', how: 'diceHow', run: diceRace },
 ];
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
+// Ajedrez tiene seis niveles propios; los demás juegos conservan Fácil/Normal/Difícil.
+let chessLevel = (() => { try { return Math.max(1, Math.min(6, Number(localStorage.getItem('capri.chess.level') || 3))); } catch { return 3; } })();
 let current = null;
 let stopGame = null; // a game with its own loop leaves this to stop it
 let brain = null; // her, as your rival in the game that's open (brain.js)
@@ -598,6 +600,15 @@ function menu() {
     lv.append(b);
   }
   stage.append(lv);
+  const cl = el('div', 'levels');
+  cl.append(el('span', 'tag', `// ${W.chess} · ${W.level}`));
+  for (let n = 1; n <= 6; n++) {
+    const b = el('button', `pill${n === chessLevel ? ' is-on' : ''}`, String(n));
+    b.title = `${W.chess} · ${W.level} ${n}`;
+    b.addEventListener('click', () => { chessLevel = n; try { localStorage.setItem('capri.chess.level', String(n)); } catch {} cl.querySelectorAll('.pill').forEach((p) => p.classList.toggle('is-on', p === b)); });
+    cl.append(b);
+  }
+  stage.append(cl);
   say('hello', 'grin');
   pose('menu');
 }
@@ -615,8 +626,13 @@ function open(g) {
   // (1.12.0, community: "no se puede cambiar la dificultad de los juegos": from the Juegos tab you land in
   // the game itself, and the levels were only on the games' menu) the level here too: a tap, the next one,
   // and the game starts again with it
-  const lvl = el('button', 'pill', `◆ ${W[level]}`);
+  const lvl = el('button', 'pill', g.id === 'chess' ? `◆ ${W.level} ${chessLevel}` : `◆ ${W[level]}`);
   lvl.addEventListener('click', () => {
+    if (g.id === 'chess') {
+      chessLevel = chessLevel >= 6 ? 1 : chessLevel + 1;
+      try { localStorage.setItem('capri.chess.level', String(chessLevel)); } catch {}
+      return open(g);
+    }
     level = { easy: 'normal', normal: 'hard', hard: 'easy' }[level] || 'normal';
     try { localStorage.setItem('capri.games.level', level); } catch {}
     open(g);
@@ -1104,7 +1120,11 @@ function chess(box) {
     }
     return v; // good for her (black)
   }
+  let thinkDeadline = 0;
   function search(st, depth, alpha, beta) {
+    // Evita bloquear dispositivos modestos en los niveles altos: la mejor evaluación
+    // disponible se devuelve cuando vence el presupuesto de esta jugada.
+    if (thinkDeadline && Date.now() >= thinkDeadline) return evaluate(st);
     const moves = legal(st);
     if (!moves.length) return inCheck(st) ? (st.turn === 'b' ? -99999 - depth : 99999 + depth) : 0;
     if (!depth) return evaluate(st);
@@ -1129,7 +1149,8 @@ function chess(box) {
   }
   // every move she has and what it's worth to her (deeper the harder the level, and when she's focused)
   function think(st) {
-    const depth = { easy: 1, normal: 2, hard: 3 }[level] + (level === 'normal' && brain.mood.focus > 0.7 ? 1 : 0);
+    const depth = chessLevel + (chessLevel >= 3 && brain.mood.focus > 0.7 ? 1 : 0);
+    thinkDeadline = Date.now() + Math.min(1900, 350 + chessLevel * 230);
     return legal(st).map((m) => ({ move: m, score: Math.max(-3000, Math.min(3000, search(apply(st, m), depth - 1, -Infinity, Infinity))) }));
   }
   // your moves, each with what it leaves you (her best answer, one move deep): to judge yours

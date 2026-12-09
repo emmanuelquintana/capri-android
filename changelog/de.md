@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.14.0
+
+- **✨ Neu**
+- **Schach:** sechs Schwierigkeitsstufen. Capri sucht auf höheren Stufen tiefer, bleibt aber reaktionsschnell.
+
 ## 1.13.11
 
 - **🛠 Behobene Fehler**

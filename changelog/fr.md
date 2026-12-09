@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.14.0
+
+- **✨ Nouveauté**
+- **Échecs :** six niveaux de difficulté. Capri cherche plus loin à chaque niveau tout en gardant des coups réactifs.
+
 ## 1.13.11
 
 - **🛠 Bugs corrigés**

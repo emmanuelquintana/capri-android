@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.14.0
+
+- **✨ Novità**
+- **Scacchi:** sei livelli di difficoltà. Capri calcola più in profondità senza rallentare la partita.
+
 ## 1.13.11
 
 - **🛠 Errori corretti**

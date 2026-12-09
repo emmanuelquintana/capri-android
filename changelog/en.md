@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.14.0
+
+- **✨ New**
+- **Chess:** choose from six difficulty levels. Capri searches deeper as the level rises while keeping each move responsive.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**
