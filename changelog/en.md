@@ -2,6 +2,13 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.14.0
+
+- **✨ What's new**
+- **More resilient AI:** when an AI is busy, Capri waits briefly and retries before looking for another one you have configured.
+- **🛠️ Bugs fixed**
+- **Answers when an AI is overloaded:** if it still cannot answer, Capri lets you know and continues with another available AI or the free one.
+
 ## 1.13.0
 
 - **✨ What's new**

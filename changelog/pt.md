@@ -2,6 +2,13 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.14.0
+
+- **✨ Novidades**
+- **IA mais resistente:** quando uma IA está ocupada, Capri espera um pouco e tenta de novo antes de procurar outra que você configurou.
+- **🛠️ Erros corrigidos**
+- **Respostas quando uma IA está cheia:** se ainda não responder, Capri avisa e continua com outra IA disponível ou a gratuita.
+
 ## 1.13.0
 
 - **✨ Novidades**

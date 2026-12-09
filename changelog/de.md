@@ -2,6 +2,13 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.14.0
+
+- **✨ Neu**
+- **Zuverlässigere KI:** Ist eine KI beschäftigt, wartet Capri kurz und versucht es erneut, bevor sie eine andere eingerichtete KI sucht.
+- **🛠️ Behobene Fehler**
+- **Antworten bei Überlastung:** Wenn sie weiterhin nicht antwortet, informiert Capri dich und macht mit einer anderen verfügbaren oder der kostenlosen KI weiter.
+
 ## 1.13.0
 
 - **✨ Neu**

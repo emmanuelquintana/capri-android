@@ -3,6 +3,13 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.14.0
+
+- **✨ Novedades**
+- **IA más resistente:** si una IA está ocupada, Capri espera un momento y prueba de nuevo antes de buscar otra que tengas configurada.
+- **🛠️ Errores corregidos**
+- **Respuestas cuando una IA se satura:** si sigue sin responder, Capri avisa y continúa con otra IA disponible o con la gratuita.
+
 ## 1.13.0
 
 - **✨ Novedades**
