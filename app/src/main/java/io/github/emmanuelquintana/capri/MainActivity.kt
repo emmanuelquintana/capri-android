@@ -2301,6 +2301,7 @@ class MainActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode != RESULT_OK) return
         if (requestCode == PageActivity.PICK_MUSIC) { data?.let { music.picked(it) }; return }
+        if (requestCode == PageActivity.PICK_MUSIC_FOLDER) { data?.let { music.folderPicked(it) }; return }
         if (requestCode == PICK_PHOTO) {
             // (1.13.0) the picture just taken, for her
             val photo = ApkProvider.photo(this)

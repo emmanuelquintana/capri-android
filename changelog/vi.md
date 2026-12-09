@@ -180,4 +180,5 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.14.0
 
 - **✨ Mới:** sắp xếp nhạc theo tên, ngày hoặc nghệ sĩ, đảo thứ tự, trộn danh sách và lặp một bài hoặc cả danh sách.
+- **✨ Mới:** chọn cả thư mục, nhập tối đa 2.000 bài hát và tự cập nhật thư viện khi có tệp mới.
 

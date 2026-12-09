@@ -428,4 +428,5 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.14.0
 
 - **✨ Nouveauté :** trie la musique par nom, date ou artiste, inverse l’ordre, mélange la liste et répète un titre ou toute la liste.
+- **✨ Nouveauté :** choisis un dossier entier, importe jusqu’à 2 000 titres et actualise la bibliothèque quand de nouveaux fichiers arrivent.
 

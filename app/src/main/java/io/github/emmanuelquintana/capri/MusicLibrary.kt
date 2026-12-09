@@ -3,6 +3,7 @@ package io.github.emmanuelquintana.capri
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.provider.MediaStore.Audio.Media
 import org.json.JSONArray
@@ -15,7 +16,7 @@ object MusicLibrary {
         fun json() = JSONObject().put("id", id).put("title", title)
     }
 
-    private const val LIMIT = 500
+    private const val LIMIT = 2000
     private fun prefs(c: Context) = c.getSharedPreferences("music", Context.MODE_PRIVATE)
 
     fun tracks(c: Context): List<Track> {
@@ -54,6 +55,33 @@ object MusicLibrary {
         save(c, tracks)
         if (tracks.size > before) setSource(c, "local")
         return tracks.size - before
+    }
+
+    /** Import an entire user-selected folder through SAF without requesting broad storage access. */
+    @Synchronized
+    fun addTree(c: Context, tree: Uri): Int {
+        if (tree.scheme != "content") return 0
+        val resolver = c.contentResolver
+        runCatching { resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+        val found = ArrayList<Uri>()
+        fun walk(parent: Uri) {
+            if (found.size >= LIMIT) return
+            val id = runCatching { DocumentsContract.getDocumentId(parent) }.getOrNull() ?: return
+            val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, id)
+            resolver.query(children, arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_MIME_TYPE), null, null, null)?.use { cursor ->
+                val idCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DOCUMENT_ID)
+                val mimeCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_MIME_TYPE)
+                while (cursor.moveToNext() && found.size < LIMIT) {
+                    val childId = cursor.getString(idCol)
+                    val mime = cursor.getString(mimeCol).orEmpty()
+                    val child = DocumentsContract.buildDocumentUriUsingTree(tree, childId)
+                    if (mime == DocumentsContract.Document.MIME_TYPE_DIR) walk(child)
+                    else if (mime.startsWith("audio/") || mime == "application/octet-stream") found += child
+                }
+            }
+        }
+        walk(tree)
+        return add(c, found)
     }
 
     /** User-authorized import; MediaStore URIs remain valid while the audio permission is granted. */

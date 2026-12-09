@@ -335,6 +335,9 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const stream = button('Spotify', () => choose('spotify'));
   const picker = button('+ ' + t.add, () => run(async () => { await call('pick'); await refreshLibrary(); }));
   picker.classList.add('music-add');
+  const folderText = { es: 'Elegir carpeta', en: 'Choose folder', fr: 'Choisir un dossier', pt: 'Escolher pasta', ru: 'Выбрать папку', vi: 'Chọn thư mục', ja: 'フォルダーを選ぶ', de: 'Ordner wählen', it: 'Scegli cartella' }[lang] || 'Choose folder';
+  const folder = button('▣ ' + folderText, () => run(async () => { await call('folder'); await refreshLibrary(); }));
+  folder.classList.add('music-add');
   searchToggle.setAttribute('aria-expanded', String(!form.hidden));
   searchToggle.addEventListener('click', () => {
     form.hidden = !form.hidden;
@@ -344,7 +347,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   });
   const searchButton = button(t.search, () => {});
   searchButton.type = 'submit';
-  modes.append(local, stream);
+  modes.append(local, stream, picker, folder);
   form.append(field, searchButton);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
