@@ -429,4 +429,5 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 
 - **✨ New:** sort music by name, date or artist, reverse the order, shuffle the list, and repeat one song or the whole list.
 - **✨ New:** choose a complete folder, import up to 2,000 songs, and refresh the library when new files appear.
+- **New:** add compatible videos and listen to them in audio-only mode, even with the screen off.
 

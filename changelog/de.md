@@ -181,4 +181,5 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 
 - **✨ Neu:** Musik nach Name, Datum oder Interpret sortieren, die Richtung ändern, die Liste mischen und einen Titel oder die ganze Liste wiederholen.
 - **✨ Neu:** einen ganzen Ordner auswählen, bis zu 2.000 Titel importieren und die Bibliothek bei neuen Dateien aktualisieren.
+- **Neu:** kompatible Videos hinzufügen und sie bei ausgeschaltetem Bildschirm nur als Audio hören.
 

@@ -338,6 +338,9 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const folderText = { es: 'Elegir carpeta', en: 'Choose folder', fr: 'Choisir un dossier', pt: 'Escolher pasta', ru: 'Выбрать папку', vi: 'Chọn thư mục', ja: 'フォルダーを選ぶ', de: 'Ordner wählen', it: 'Scegli cartella' }[lang] || 'Choose folder';
   const folder = button('▣ ' + folderText, () => run(async () => { await call('folder'); await refreshLibrary(); }));
   folder.classList.add('music-add');
+  const videoText = { es: 'Añadir vídeos', en: 'Add videos', fr: 'Ajouter des vidéos', pt: 'Adicionar vídeos', ru: 'Добавить видео', vi: 'Thêm video', ja: '動画を追加', de: 'Videos hinzufügen', it: 'Aggiungi video' }[lang] || 'Add videos';
+  const videoPicker = button('▣ ' + videoText, () => run(async () => { await call('pick'); await refreshLibrary(); }));
+  videoPicker.classList.add('music-add');
   searchToggle.setAttribute('aria-expanded', String(!form.hidden));
   searchToggle.addEventListener('click', () => {
     form.hidden = !form.hidden;
@@ -347,7 +350,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   });
   const searchButton = button(t.search, () => {});
   searchButton.type = 'submit';
-  modes.append(local, stream, picker, folder);
+  modes.append(local, stream, picker, folder, videoPicker);
   form.append(field, searchButton);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -538,7 +541,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   function renderNow() {
     const valid = Boolean(state.id);
     nowWrap.hidden = !valid || view === 'now';
-    current.textContent = [state.title, state.artist].filter(Boolean).join(' · ');
+    current.textContent = [(state.video ? '🎬 ' : '') + (state.title || '') , state.artist].filter(Boolean).join(' · ');
     timeline.disabled = !state.duration;
     timeline.max = String(state.duration || 0);
     if (document.activeElement !== timeline) timeline.value = String(state.position || 0);
@@ -553,7 +556,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
         fullArt.dataset.key = `${state.id}|${state.image || ''}`;
         fullArt.replaceChildren(art(state.image, state.title, 'is-big'));
       }
-      fullTitle.textContent = state.title || '';
+      fullTitle.textContent = (state.video ? '🎬 ' : '') + (state.title || '');
       fullArtist.textContent = state.artist || '';
       fullLine.disabled = !state.duration;
       fullLine.max = String(state.duration || 0);
@@ -711,7 +714,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
 
   // she answers at once: what you pressed shows now, and what Spotify or the phone say confirms it
   const playItem = (item, queue) => {
-    state = { id: item.id, title: item.title, artist: item.artist, image: item.image || '', duration: item.duration || 0, position: 0, playing: true };
+    state = { id: item.id, title: item.title, artist: item.artist, image: item.image || '', video: Boolean(item.video), duration: item.duration || 0, position: 0, playing: true };
     showView('now');
     stamp = Date.now();
     renderNow();
@@ -738,7 +741,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     for (const item of matches.slice(0, shown)) {
       const row = create('li', '', 'music-tile');
       row.dataset.id = item.id;
-      const label = [item.title, item.artist].filter(Boolean).join(' · ');
+      const label = [(item.video ? '🎬 ' : '') + item.title, item.artist].filter(Boolean).join(' · ');
       const play = button('', () => playItem(item, queueOf()), 'music-track');
       const text = create('span', '', 'music-track-text');
       text.append(create('strong', item.title), create('small', item.artist || ''));
