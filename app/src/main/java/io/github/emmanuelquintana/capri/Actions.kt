@@ -20,7 +20,6 @@ import android.provider.Settings
 import android.view.KeyEvent
 import android.widget.Toast
 import org.json.JSONArray
-import java.util.Locale
 import org.json.JSONObject
 import java.net.Inet4Address
 import java.util.Locale
