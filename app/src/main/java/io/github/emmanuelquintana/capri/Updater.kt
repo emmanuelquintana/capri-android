@@ -8,6 +8,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
+import android.content.pm.PackageManager
+import java.security.MessageDigest
 import android.os.Build
 import android.widget.Toast
 import org.json.JSONObject
@@ -28,7 +30,7 @@ object Updater {
     const val CHECK_EVERY = 3 * 3600 * 1000L
 
     /** [beta]: one of Emma's early builds (Beta.kt), sealed: download() opens it before installing. */
-    data class Release(val tag: String, val apk: String, val size: Long, val page: String, val notes: String, val beta: Boolean = false) {
+    data class Release(val tag: String, val apk: String, val size: Long, val page: String, val notes: String, val beta: Boolean = false, val sha256: String? = null, val branchSwitch: Boolean = false) {
         val version get() = tag.removePrefix("v")
     }
 
@@ -86,7 +88,7 @@ object Updater {
             for (i in 0 until (assets?.length() ?: 0)) {
                 val a = assets!!.getJSONObject(i)
                 if (a.optString("name").endsWith(".apk")) {
-                    found = Release(json.optString("tag_name"), a.optString("browser_download_url"), a.optLong("size"), json.optString("html_url"), plain(json.optString("body")))
+                    found = Release(json.optString("tag_name"), a.optString("browser_download_url"), a.optLong("size"), json.optString("html_url"), plain(json.optString("body")), sha256 = a.optString("digest").removePrefix("sha256:"))
                     break
                 }
             }
@@ -134,37 +136,51 @@ object Updater {
      */
     fun download(context: Context, release: Release, progress: (Float) -> Unit): File {
         if (!busy.compareAndSet(false, true)) throw IllegalStateException("already downloading")
+        val dir = File(context.cacheDir, "updates").apply { mkdirs() }
+        val part = File(dir, "capri.part")
+        val ready = File(dir, "capri.tmp")
         try {
-            val dir = File(context.cacheDir, "updates").apply { mkdirs() }
-            dir.listFiles()?.forEach { it.delete() }
+            if (!release.beta || release.sha256 != null) {
+                require(release.sha256?.matches(Regex("[a-fA-F0-9]{64}")) == true) { "missing update digest" }
+            }
+            part.delete()
+            ready.delete()
             val file = File(dir, "capri.apk")
-            val part = File(dir, "capri.part")
             var expected = release.size
             var last: Exception? = null
             for (attempt in 1..TRIES) {
                 try {
                     val have = part.length()
                     val conn = open(release.apk, have)
-                    val append = have > 0 && conn.responseCode == 206
-                    if (conn.responseCode == 416 && have > 0 && have == expected) { conn.disconnect(); break }
-                    if (conn.responseCode != 200 && conn.responseCode != 206) throw IllegalStateException("HTTP ${conn.responseCode}")
-                    val length = conn.contentLengthLong
-                    val whole = if (append) have + length else length
-                    if (expected <= 0 && length > 0) expected = whole
-                    conn.inputStream.use { input ->
-                        java.io.FileOutputStream(part, append).use { out ->
-                            val buf = ByteArray(64 * 1024)
-                            var done = if (append) have else 0L
-                            while (true) {
-                                val n = input.read(buf)
-                                if (n < 0) break
-                                out.write(buf, 0, n)
-                                done += n
-                                if (expected > 0) progress((done.toFloat() / expected).coerceAtMost(1f))
-                            }
-                            out.fd.sync()
+                    try {
+                        val append = have > 0 && conn.responseCode == 206
+                        if (conn.responseCode == 416 && have > 0 && have == expected) break
+                        if (conn.responseCode == 206) {
+                            check(conn.getHeaderField("Content-Range")?.startsWith("bytes $have-") == true) { "invalid update range" }
                         }
-                    }
+                        if (conn.responseCode != 200 && conn.responseCode != 206) throw IllegalStateException("HTTP ${conn.responseCode}")
+                        val length = conn.contentLengthLong
+                        val whole = if (append) have + length else length
+                        if (expected <= 0 && length > 0) expected = whole
+                        conn.inputStream.use { input ->
+                            java.io.FileOutputStream(part, append).use { out ->
+                                val buf = ByteArray(64 * 1024)
+                                var done = if (append) have else 0L
+                                while (true) {
+                                    val n = input.read(buf)
+                                    if (n < 0) break
+                                    done += n
+                                    if (expected > 0 && done > expected) {
+                                        part.delete()
+                                        throw java.io.IOException("oversized update")
+                                    }
+                                    out.write(buf, 0, n)
+                                    if (expected > 0) progress((done.toFloat() / expected).coerceAtMost(1f))
+                                }
+                                out.fd.sync()
+                            }
+                        }
+                    } finally { conn.disconnect() }
                     if (expected <= 0 || part.length() == expected) break
                     last = java.io.IOException("cut at ${part.length()} of $expected")
                 } catch (e: Exception) {
@@ -175,7 +191,7 @@ object Updater {
                 if (attempt < TRIES) Thread.sleep(2000L * attempt)
             }
             if (expected > 0 && part.length() != expected) throw last ?: java.io.IOException("incomplete download")
-            val ready = File(dir, "capri.tmp")
+            release.sha256?.let { check(sha256(part).equals(it, ignoreCase = true)) { "update SHA-256 mismatch" } }
             // a beta arrives sealed: opened (and checked) into the APK
             if (release.beta) Beta.unseal(context, part, ready) else if (!part.renameTo(ready)) throw java.io.IOException("rename")
             part.delete()
@@ -183,6 +199,8 @@ object Updater {
             if (!ready.renameTo(file)) throw java.io.IOException("rename")
             return file
         } finally {
+            part.delete()
+            ready.delete()
             busy.set(false)
         }
     }
@@ -194,27 +212,52 @@ object Updater {
         var next = url
         var hops = 0
         while (true) {
-            val conn = URL(next).openConnection() as HttpURLConnection
+            val target = URL(next)
+            require(target.protocol == "https") { "update requires HTTPS" }
+            val conn = target.openConnection() as HttpURLConnection
             conn.setRequestProperty("User-Agent", "Capri-Android")
             conn.instanceFollowRedirects = false
             conn.connectTimeout = 15000
             conn.readTimeout = 30000
             if (from > 0) conn.setRequestProperty("Range", "bytes=$from-")
             if (conn.responseCode !in 300..399 || hops++ >= 5) return conn
-            next = conn.getHeaderField("Location") ?: return conn
+            next = conn.getHeaderField("Location")?.let { URL(target, it).toString() } ?: return conn
             conn.disconnect()
         }
     }
 
-    /** The downloaded file really is an APK of this app, whole, before the installer sees it. */
+    fun sha256(file: File): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                digest.update(buffer, 0, count)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    /** Match the installed app and its exact signing certificates before handing off the APK. */
+    @Suppress("DEPRECATION")
     private fun check(context: Context, apk: File) {
         // a zip whose index (at its very end) reads: a cut file fails here
         java.util.zip.ZipFile(apk).use { zip ->
             if (zip.getEntry("AndroidManifest.xml") == null) throw java.io.IOException("not an APK")
         }
-        @Suppress("DEPRECATION")
-        val info = context.packageManager.getPackageArchiveInfo(apk.path, 0) ?: throw java.io.IOException("APK unreadable")
-        if (info.packageName != context.packageName) throw java.io.IOException("another app: ${info.packageName}")
+        val modern = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+        val flags = if (modern) PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES
+        val pm = context.packageManager
+        val archive = pm.getPackageArchiveInfo(apk.path, flags) ?: throw java.io.IOException("APK unreadable")
+        check(archive.packageName == context.packageName) { "unexpected APK package" }
+        val installed = pm.getPackageInfo(context.packageName, flags)
+        val incomingVersion = if (modern) archive.longVersionCode else archive.versionCode.toLong()
+        val installedVersion = if (modern) installed.longVersionCode else installed.versionCode.toLong()
+        check(incomingVersion >= installedVersion) { "older APK version" }
+        val trusted = if (modern) installed.signingInfo?.apkContentsSigners else installed.signatures
+        val incoming = if (modern) archive.signingInfo?.apkContentsSigners else archive.signatures
+        check(!trusted.isNullOrEmpty() && incoming?.toSet() == trusted.toSet()) { "unexpected APK signer" }
     }
 
     /**
@@ -240,7 +283,7 @@ object Updater {
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(context.packageName)
             setSize(apk.length())
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_REQUIRED)
         }
         val id = installer.createSession(params)
         installer.openSession(id).use { session ->

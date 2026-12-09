@@ -153,6 +153,7 @@
     .store__cats { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px; scrollbar-width: none; flex: 0 0 auto; }
     .store__cats::-webkit-scrollbar { display: none; }
     .store__cats[hidden] { display: none; }
+    .store__search { margin: 8px 0 0; padding: 9px 12px; background: var(--ink-2, #15121c); color: var(--paper, #fff4f6); border: 1px solid var(--line, #3a3646); font: inherit; font-size: 14px; border-radius: 0; box-sizing: border-box; width: 100%; }
     .store__chip {
       flex: 0 0 auto;
       min-height: 36px;
@@ -164,6 +165,8 @@
       font: 600 12.5px/1 var(--font-display);
       white-space: nowrap;
     }
+    .store__chip small { margin-left: 6px; font: 600 10.5px/1 var(--font-mono); opacity: 0.6; }
+    .store__kind { margin: -2px 0 0; color: var(--cyan); font: 600 10.5px/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
     .store__chip.is-on { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
     .store__list {
       flex: 1 1 auto;
@@ -189,7 +192,14 @@
     .store__card.is-mine { border-color: var(--green, #08f467); }
     .store__frame { position: relative; aspect-ratio: 240 / 330; overflow: hidden;
       background: radial-gradient(circle at 50% 70%, rgba(0, 229, 255, 0.14), transparent 70%); }
-    .store__pic { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; filter: brightness(1.3) saturate(1.2); }
+    .store__pic { width: 100%; height: 100%; object-fit: contain; object-position: center; filter: brightness(1.3) saturate(1.2); }
+    .store__fig { position: absolute; top: 4%; bottom: 2%; left: 50%; aspect-ratio: 240 / 420; transform: translateX(-50%); }
+    .store__fig.is-big { position: relative; top: auto; bottom: auto; left: auto; transform: none; align-self: center;
+      height: min(46vh, 420px); }
+    .store__fig .store__pic, .store__fig .store__big { position: relative; display: block; width: 100%; height: 100%; }
+    .store__arm { position: absolute; inset: 0; width: 100%; height: 100%; filter: brightness(1.3) saturate(1.2);
+      clip-path: polygon(0 33.3%, 39.2% 33.3%, 39.2% 45%, 37.5% 45.8%, 29.2% 47.6%, 20.8% 51.4%, 20.8% 62.9%, 0 62.9%);
+      transform: translateX(-2.5%) scaleX(-1); }
     .store__tag { position: absolute; top: 6px; right: 6px; padding: 3px 7px; background: var(--green, #08f467); color: var(--ink); font: 700 10.5px/1 var(--font-mono); }
     .store__name { margin: 0; font: 700 14px/1.2 var(--font-display); color: var(--paper); overflow-wrap: anywhere; }
     .store__name.is-big { font-size: 20px; }

@@ -21,11 +21,12 @@ object CapriSettings {
         Provider("openrouter", "OpenRouter", "https://openrouter.ai/api/v1", "https://openrouter.ai/keys"),
         Provider("openai", "OpenAI", "https://api.openai.com/v1", "https://platform.openai.com/api-keys"),
         Provider("mistral", "Mistral", "https://api.mistral.ai/v1", "https://console.mistral.ai/api-keys"),
+        Provider("anthropic", "Claude (Anthropic)", "https://api.anthropic.com/v1", "https://console.anthropic.com/settings/keys"),
         Provider("deepseek", "DeepSeek", "https://api.deepseek.com/v1", "https://platform.deepseek.com/api_keys"),
     )
 
     /** The services with models that see pictures (her look at your screen picks one of those). */
-    val SEES = setOf("gemini", "openai", "groq", "openrouter", "mistral", "nvidia")
+    val SEES = setOf("gemini", "openai", "groq", "openrouter", "mistral", "nvidia", "anthropic")
 
     fun name(context: Context): String = Store(context).configString("userName") ?: ""
     fun provider(context: Context): String = Store(context).configString("provider") ?: "pollinations"
@@ -81,6 +82,7 @@ object CapriSettings {
         c.readTimeout = 12000
         c.setRequestProperty("User-Agent", "Capri-Android")
         c.setRequestProperty("Authorization", "Bearer $key")
+        if (p.id == "anthropic") { c.setRequestProperty("x-api-key", key); c.setRequestProperty("anthropic-version", "2023-06-01") }
         val text = try { if (c.responseCode !in 200..299) return null; c.inputStream.bufferedReader().readText() } finally { c.disconnect() }
         val o = JSONObject(text)
         val arr = o.optJSONArray("data") ?: o.optJSONArray("models") ?: return null
@@ -107,7 +109,7 @@ object CapriSettings {
             "pollinations" -> Unit
             "ollama" -> {
                 val host = ollama(address) ?: return "?"
-                val ok = runCatching { get("http://$host/api/tags", null) }.getOrElse { return it.message ?: "offline" }
+                val ok = runCatching { get("$host/api/tags", null) }.getOrElse { return it.message ?: "offline" }
                 if (ok !in 200..299) return "HTTP $ok"
                 apply(context, JSONObject().put("provider", "ollama").put("url", host)) { it.put("provider", "ollama").put("ollamaHost", host) }
                 return null
@@ -136,7 +138,7 @@ object CapriSettings {
                     if (saved.isEmpty()) emptyList() else store.open(saved).split(Regex("[\\s,;]+")).filter { it.isNotBlank() }
                 }.getOrDefault(emptyList())
                 val k = (good + before).distinct().take(8).joinToString(",")
-                val sealed = store.seal(k)
+                val sealed = runCatching { store.seal(k) }.getOrElse { return it.message ?: "Keystore" }
                 apply(context, JSONObject().put("provider", provider).put("key", k)) { cfg ->
                     val keys = cfg.optJSONObject("apiKeys") ?: JSONObject()
                     cfg.put("provider", provider).put("apiKeys", keys.put(provider, sealed))
@@ -204,11 +206,15 @@ object CapriSettings {
         return true
     }
 
-    /** "192.168.1.20" → "192.168.1.20:11434" (Ollama's port when none is given). */
+    /** Local HTTP keeps Ollama's default port. A remote Ollama needs an HTTPS endpoint. */
     fun ollama(address: String): String? {
-        val host = address.trim().removePrefix("http://").removePrefix("https://").substringBefore('/')
-        if (host.isEmpty()) return null
-        return if (Regex(":\\d+$").containsMatchIn(host)) host else "$host:11434"
+        val value = address.trim()
+        val hasScheme = "://" in value
+        val url = runCatching { URL(if (hasScheme) value else "http://$value") }.getOrNull() ?: return null
+        if (url.protocol != "https" && url.protocol != "http") return null
+        if (url.host.isEmpty() || url.userInfo != null || url.query != null || url.ref != null || url.path.trim('/').isNotEmpty()) return null
+        val port = if (!hasScheme && url.port == -1) ":11434" else if (url.port != -1) ":${url.port}" else ""
+        return "${url.protocol}://${url.host}$port"
     }
 
     /**
@@ -251,7 +257,11 @@ object CapriSettings {
         c.connectTimeout = 8000
         c.readTimeout = 10000
         c.setRequestProperty("User-Agent", "Capri-Android")
-        if (key != null) c.setRequestProperty("Authorization", "Bearer $key")
+        if (key != null) {
+            c.setRequestProperty("Authorization", "Bearer $key")
+            // (1.13.0) Claude's API (Anthropic) asks for its own key header and version
+            if (url.startsWith("https://api.anthropic.com/")) { c.setRequestProperty("x-api-key", key); c.setRequestProperty("anthropic-version", "2023-06-01") }
+        }
         return try { c.responseCode } finally { c.disconnect() }
     }
 

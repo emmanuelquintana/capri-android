@@ -22,7 +22,7 @@ instala encima con un toque, sin desinstalar. Qué cambia en cada versión está
 ## Qué hace en el teléfono
 
 - **Su IA, sin terminal:** gratis y sin cuenta con un toque, con una clave de Groq o Gemini (también gratis),
-  o con el Ollama de tu PC por Wi-Fi. Todo desde su panel o desde la app (*Elegir su IA*).
+  o con el Ollama de tu PC por HTTPS. Todo desde su panel o desde la app (*Elegir su IA*).
 - **Tu música:** cuando algo suena, aparece su tarjeta «sonando ahora» con los botones ⏮ ⏯ ⏭ y Capri se
   sienta encima, como en las ventanas del PC.
 - **Tus notificaciones:** cuando llega algo, sale una tarjeta con la app y el título (nunca el texto) y ella
@@ -38,15 +38,12 @@ con dos dedos.
 ### Conectarla a Claude Code, Codex o Antigravity
 
 Es lo único que necesita una terminal, porque esas IAs corren en una. En el teléfono, con
-[Termux](https://termux.dev): pulsa **Conectarme** en su bienvenida (o *Instalar hooks* en su menú), el comando
-queda copiado y se abre Termux; pégalo y pulsa Enter:
-
-```sh
-curl -fsS http://127.0.0.1:47823/install.sh | sh
-```
+[Termux](https://termux.dev), pulsa **Conectarme** en su bienvenida o **Instalar hooks** en su menú.
+Capri copia el comando de emparejamiento y abre Termux. Pégalo y pulsa Enter dentro de cinco minutos.
+Si ya tenías hooks instalados, vuelve a emparejarlos una vez tras actualizar.
 
 Instala sus hooks en `~/.capri` y los añade a `~/.claude/settings.json` (con copia de seguridad).
-Para Codex o Antigravity: `| sh -s -- codex` o `| sh -s -- agy`. Para quitarlos: `| sh -s -- --uninstall`.
+En el menú de Capri puedes escoger Claude Code, Codex o Antigravity y quitar sus hooks.
 
 ## Desarrollo
 
@@ -72,3 +69,20 @@ cambiarlo y compartirlo **gratis**. No se puede vender ni cobrar por él de ning
 Capri / Project Capricorn, Cyberpunk y Cyberpunk: Edgerunners pertenecen a CD PROJEKT RED, Studio Trigger y
 Netflix. Es un proyecto de fans, sin afiliación. Las imágenes de `assets/capri/` **no** están cubiertas
 por la licencia del código. Fuentes: Chakra Petch y JetBrains Mono (SIL Open Font License).
+
+
+## Música
+
+En **Música** puedes añadir archivos de audio y controlarlos desde Capri. También puedes buscar en
+TIDAL y Deezer desde sus páginas, y usar los controles multimedia cuando el reproductor publica una
+sesión en el sistema. En Linux, estos controles usan MPRIS.
+
+Para probar **Spotify Connect**, crea una app Web API en el panel de Spotify for Developers y
+registra `http://127.0.0.1/capri/spotify` como URI de redirección. Capri elige el puerto local al
+conectar. Pega el **Client ID** en Música › Spotify y autoriza en el navegador. La reproducción
+requiere Spotify Premium y un dispositivo activo en Spotify Connect. En modo de desarrollo, da
+acceso a la cuenta con la que harás la prueba desde el panel de Spotify.
+
+Prueba «reproduce [título]», «busca la canción [título]», «pausa», «continúa», «siguiente» y
+«retrocede». Los archivos locales se buscan por su nombre. **Ajustes** permite buscar por el nombre
+de una opción y abrirla en su sección.

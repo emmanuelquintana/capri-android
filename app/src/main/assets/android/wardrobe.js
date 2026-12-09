@@ -13,6 +13,7 @@
 
 import { FACES } from '../capri/src/renderer/js/panel.js';
 import { bothArms } from './arms.js';
+import { FX_IDS, FX_NAMES, drawSample, fxLayer } from './wardrobe-fx.js';
 
 const WARDROBE = new URL('../capri/assets/capri/wardrobe/', import.meta.url).href; // (from her page and from the app's closet.html)
 // (1.13.0) her community skins: the ones you added from the community store (store.js), kept by the app
@@ -34,88 +35,43 @@ const COMMUNITY_WORDS = {
 export const textIn = (t, lang) => (t == null ? '' : typeof t === 'string' ? t : t[lang] || t.es || t.en || Object.values(t)[0] || '');
 
 // ---------- what there is ----------
-
-// [id, es, en, fr, pt, ru]
-const OUTFITS = [
-  ['default', 'Su traje', 'Her suit', 'Sa tenue', 'O traje dela', 'Её костюм'],
-  ['jinete', 'Jinete del Oeste', 'Western jockey', 'Jockey de l’Ouest', 'Jóquei do Oeste', 'Жокей Запада'],
-  ['escolar', 'Uniforme escolar', 'School uniform', 'Uniforme scolaire', 'Uniforme escolar', 'Школьная форма'],
-  ['piloto', 'Piloto de mecha', 'Mecha pilot', 'Pilote de mecha', 'Piloto de mecha', 'Пилот меха'],
-  ['cazadora', 'Cazadora de demonios', 'Demon hunter', 'Chasseuse de démons', 'Caçadora de demônios', 'Охотница на демонов'],
-  ['ninja', 'Ninja', 'Ninja', 'Ninja', 'Ninja', 'Ниндзя'],
-  ['netrunner', 'Netrunner', 'Netrunner', 'Netrunner', 'Netrunner', 'Нетраннер'],
-  ['chaqueta', 'Chaqueta amarilla (David)', 'Yellow jacket (David)', 'Veste jaune (David)', 'Jaqueta amarela (David)', 'Жёлтая куртка (Дэвид)'],
-  ['gotica', 'Gótica', 'Gothic', 'Gothique', 'Gótica', 'Готика'],
-  ['kimono', 'Yukata', 'Yukata', 'Yukata', 'Yukata', 'Юката'],
-  ['pijama', 'Pijama', 'Pajamas', 'Pyjama', 'Pijama', 'Пижама'],
-  ['bruja', 'Bruja', 'Witch', 'Sorcière', 'Bruxa', 'Ведьма'],
-  ['santa', 'Navidad', 'Christmas', 'Noël', 'Natal', 'Рождество'],
-  // Cyberpunk: Edgerunners (her series: she's in its second season), first and second season
-  ['david', 'Chaqueta de David', 'David’s jacket', 'Veste de David', 'Jaqueta do David', 'Куртка Дэвида'],
-  ['davidfinal', 'David, cromo militar', 'David, military chrome', 'David, chrome militaire', 'David, cromo militar', 'Дэвид, военный хром'],
-  ['academia', 'Academia corporativa (David)', 'Corpo academy (David)', 'Académie corpo (David)', 'Academia corporativa (David)', 'Корпо-академия (Дэвид)'],
-  ['lucy', 'Lucy', 'Lucy', 'Lucy', 'Lucy', 'Люси'],
-  ['rebecca', 'Rebecca', 'Rebecca', 'Rebecca', 'Rebecca', 'Ребекка'],
-  ['maine', 'Maine', 'Maine', 'Maine', 'Maine', 'Мэйн'],
-  ['dorio', 'Dorio', 'Dorio', 'Dorio', 'Dorio', 'Дорио'],
-  ['kiwi', 'Kiwi', 'Kiwi', 'Kiwi', 'Kiwi', 'Киви'],
-  ['pilar', 'Pilar', 'Pilar', 'Pilar', 'Pilar', 'Пилар'],
-  ['falco', 'Falco', 'Falco', 'Falco', 'Falco', 'Фалько'],
-  ['faraday', 'Faraday', 'Faraday', 'Faraday', 'Faraday', 'Фарадей'],
-  ['smasher', 'Adam Smasher', 'Adam Smasher', 'Adam Smasher', 'Adam Smasher', 'Адам Смэшер'],
-  ['gloria', 'Gloria (paramédica)', 'Gloria (paramedic)', 'Gloria (ambulancière)', 'Gloria (paramédica)', 'Глория (парамедик)'],
-  ['sasha', 'Sasha', 'Sasha', 'Sasha', 'Sasha', 'Саша'],
-  ['nomada', 'D.', 'D.', 'D.', 'D.', 'Д.'],
-  ['talia', 'Talia Yang', 'Talia Yang', 'Talia Yang', 'Talia Yang', 'Талия Ян'],
-  ['king', 'Weak Kingsley', 'Weak Kingsley', 'Weak Kingsley', 'Weak Kingsley', 'Уик Кингсли'],
-  ['cineasta', 'Roman Carax', 'Roman Carax', 'Roman Carax', 'Roman Carax', 'Роман Каракс'],
-  ['avida', 'Avida', 'Avida', 'Avida', 'Avida', 'Авида'],
-  ['kyoko', 'Kyoko Tanaami', 'Kyoko Tanaami', 'Kyoko Tanaami', 'Kyoko Tanaami', 'Кёко Танаами'],
-  // 1.11.0 (Emma: "roupa de empregada / maid na Capri" y trajes nuevos): shown once their drawing is in
-  ['sirvienta', 'Sirvienta', 'Maid', 'Soubrette', 'Empregada', 'Горничная'],
-  ['maidneon', 'Sirvienta neón', 'Neon maid', 'Soubrette néon', 'Empregada neon', 'Неоновая горничная'],
-  ['astronauta', 'Astronauta (su satélite)', 'Astronaut (her satellite)', 'Astronaute (son satellite)', 'Astronauta (o satélite dela)', 'Космонавт (её спутник)'],
-  ['idol', 'Idol', 'Idol', 'Idol', 'Idol', 'Айдол'],
-  ['sudadera', 'Sudadera gamer', 'Gamer hoodie', 'Sweat gamer', 'Moletom gamer', 'Геймерское худи'],
-  ['rockera', 'Rockera punk', 'Punk rocker', 'Rockeuse punk', 'Roqueira punk', 'Панк-рокерша'],
-  ['charra', 'Charra', 'Charra', 'Charra', 'Charra', 'Чарра'],
-  ['invierno', 'Invierno', 'Winter', 'Hiver', 'Inverno', 'Зима'],
-  ['novia', 'Vestido de novia', 'Wedding dress', 'Robe de mariée', 'Vestido de noiva', 'Свадебное платье', 'secret'],
-];
+// (1.13.0, Emma: que lo nuevo salga solo) the lists of outfits and accessories are in wardrobe/catalog.json, one
+// row each with its category (cat), the version it came in (since), its slot (accessories), whether it's a secret
+// and its name in every language. Whatever drawing is in wardrobe/ (index.json) and has no row there is shown
+// too, as one of hers. The Personalizar card in the app (MainActivity) counts and shows them from the same files.
+const catalog = { outfits: [], accessories: [] };
+const nameOf = (e, lang) => e?.n?.[lang] || e?.n?.en || e?.n?.es || e?.id || '';
+const verKey = (v) => String(v || '0').split('.').reduce((n, p) => n * 1000 + (parseInt(p, 10) || 0), 0);
+// the newest version any row came in (what «Nuevo» means)
+const newest = () => [...catalog.outfits, ...catalog.accessories].reduce((m, e) => (verKey(e.since) > verKey(m) ? e.since : m), '0');
+const accRow = (id) => catalog.accessories.find((a) => a.id === id);
+const slotOf = (id) => accRow(id)?.slot;
+const CAT_WORDS = {
+  es: { all: 'Todo', new: 'Nuevo', casual: 'Diario', anime: 'Anime', fantasia: 'Fantasía', cyberpunk: 'Cyberpunk', navidad: 'Navidad', gamer: 'Gamer', community: 'Comunidad' },
+  en: { all: 'All', new: 'New', casual: 'Everyday', anime: 'Anime', fantasia: 'Fantasy', cyberpunk: 'Cyberpunk', navidad: 'Christmas', gamer: 'Gamer', community: 'Community' },
+  fr: { all: 'Tout', new: 'Nouveau', casual: 'Quotidien', anime: 'Anime', fantasia: 'Fantaisie', cyberpunk: 'Cyberpunk', navidad: 'Noël', gamer: 'Gamer', community: 'Communauté' },
+  pt: { all: 'Tudo', new: 'Novo', casual: 'Dia a dia', anime: 'Anime', fantasia: 'Fantasia', cyberpunk: 'Cyberpunk', navidad: 'Natal', gamer: 'Gamer', community: 'Comunidade' },
+  ru: { all: 'Все', new: 'Новое', casual: 'Повседневное', anime: 'Аниме', fantasia: 'Фэнтези', cyberpunk: 'Киберпанк', navidad: 'Рождество', gamer: 'Геймер', community: 'Сообщество' },
+  vi: { all: 'Tất cả', new: 'Mới', casual: 'Thường ngày', anime: 'Anime', fantasia: 'Giả tưởng', cyberpunk: 'Cyberpunk', navidad: 'Giáng sinh', gamer: 'Game thủ', community: 'Cộng đồng' },
+  ja: { all: 'すべて', new: '新着', casual: 'デイリー', anime: 'アニメ', fantasia: 'ファンタジー', cyberpunk: 'サイバーパンク', navidad: 'クリスマス', gamer: 'ゲーマー', community: 'コミュニティ' },
+  de: { all: 'Alle', new: 'Neu', casual: 'Alltag', anime: 'Anime', fantasia: 'Fantasy', cyberpunk: 'Cyberpunk', navidad: 'Weihnachten', gamer: 'Gamer', community: 'Community' },
+  it: { all: 'Tutti', new: 'Nuovo', casual: 'Quotidiano', anime: 'Anime', fantasia: 'Fantasy', cyberpunk: 'Cyberpunk', navidad: 'Natale', gamer: 'Gamer', community: 'Community' },
+};
+const CAT_ORDER = ['casual', 'anime', 'fantasia', 'gamer', 'cyberpunk', 'navidad'];
+const AURA_NAMES = {
+  es: { red: 'Rojo', green: 'Verde', cyan: 'Cian', violet: 'Violeta', gold: 'Dorado', white: 'Blanco' },
+  en: { red: 'Red', green: 'Green', cyan: 'Cyan', violet: 'Violet', gold: 'Gold', white: 'White' },
+  fr: { red: 'Rouge', green: 'Vert', cyan: 'Cyan', violet: 'Violet', gold: 'Or', white: 'Blanc' },
+  pt: { red: 'Vermelho', green: 'Verde', cyan: 'Ciano', violet: 'Violeta', gold: 'Dourado', white: 'Branco' },
+  ru: { red: 'Красный', green: 'Зелёный', cyan: 'Голубой', violet: 'Фиолетовый', gold: 'Золотой', white: 'Белый' },
+  vi: { red: 'Đỏ', green: 'Xanh lá', cyan: 'Lục lam', violet: 'Tím', gold: 'Vàng kim', white: 'Trắng' },
+  ja: { red: '赤', green: '緑', cyan: 'シアン', violet: '紫', gold: '金', white: '白' },
+  de: { red: 'Rot', green: 'Grün', cyan: 'Cyan', violet: 'Violett', gold: 'Gold', white: 'Weiß' },
+  it: { red: 'Rosso', green: 'Verde', cyan: 'Ciano', violet: 'Viola', gold: 'Oro', white: 'Bianco' },
+};
 
 // where things go on her picture (sprite px): her mask is small and tilted up to the right
 const MASK = { x: 122, y: 131, rot: -0.32 };
-const ACCESSORIES = [
-  // [id, slot, es, en, fr, pt, ru, secret?]
-  ['crown', 'head', 'Corona', 'Crown', 'Couronne', 'Coroa', 'Корона'],
-  ['catears', 'head', 'Orejas de gato', 'Cat ears', 'Oreilles de chat', 'Orelhas de gato', 'Кошачьи ушки'],
-  ['horns', 'head', 'Cuernos', 'Horns', 'Cornes', 'Chifres', 'Рога'],
-  ['halo', 'head', 'Aureola', 'Halo', 'Auréole', 'Auréola', 'Нимб'],
-  ['bow', 'head', 'Moño', 'Bow', 'Nœud', 'Laço', 'Бант'],
-  ['flower', 'head', 'Flor', 'Flower', 'Fleur', 'Flor', 'Цветок'],
-  ['santahat', 'head', 'Gorro navideño', 'Santa hat', 'Bonnet de Noël', 'Gorro de Natal', 'Новогодняя шапка'],
-  ['witchhat', 'head', 'Sombrero de bruja', 'Witch hat', 'Chapeau de sorcière', 'Chapéu de bruxa', 'Шляпа ведьмы'],
-  ['cowboyhat', 'head', 'Sombrero vaquero', 'Cowboy hat', 'Chapeau de cowboy', 'Chapéu de caubói', 'Ковбойская шляпа'],
-  ['headphones', 'face', 'Audífonos', 'Headphones', 'Casque', 'Fones', 'Наушники'],
-  ['glasses', 'face', 'Lentes de sol', 'Sunglasses', 'Lunettes de soleil', 'Óculos escuros', 'Очки'],
-  ['visor', 'face', 'Visor', 'Visor', 'Visière', 'Visor', 'Визор'],
-  ['scarf', 'neck', 'Bufanda', 'Scarf', 'Écharpe', 'Cachecol', 'Шарф'],
-  ['choker', 'neck', 'Gargantilla', 'Choker', 'Ras-de-cou', 'Gargantilha', 'Чокер'],
-  ['netcable', 'neck', 'Cable de netrunner', 'Netrunner cable', 'Câble de netrunner', 'Cabo de netrunner', 'Кабель нетраннера'],
-  ['controller', 'hand', 'Control de videojuegos', 'Game controller', 'Manette', 'Controle', 'Геймпад'],
-  ['balloon', 'hand', 'Globo de corazón', 'Heart balloon', 'Ballon cœur', 'Balão de coração', 'Шарик-сердце'],
-  ['moon', 'hand', 'La Luna (Lucy)', 'The Moon (Lucy)', 'La Lune (Lucy)', 'A Lua (Lucy)', 'Луна (Люси)'],
-  ['filmcam', 'hand', 'Cámara de cine (Roman)', 'Film camera (Roman)', 'Caméra (Roman)', 'Câmera de cinema (Roman)', 'Кинокамера (Роман)'],
-  ['crosschain', 'neck', 'Cruz de oro (David)', 'Gold cross (David)', 'Croix en or (David)', 'Cruz de ouro (David)', 'Золотой крестик (Дэвид)'],
-  ['jawmask', 'face', 'Máscara de mandíbula (Kiwi)', 'Jaw mask (Kiwi)', 'Masque de mâchoire (Kiwi)', 'Máscara de mandíbula (Kiwi)', 'Маска на челюсть (Киви)'],
-  ['monowire', 'hand', 'Monohilo (Lucy)', 'Monowire (Lucy)', 'Monofil (Lucy)', 'Monofio (Lucy)', 'Мононить (Люси)'],
-  ['backpack', 'back', 'Mochila amarilla (Roman)', 'Yellow backpack (Roman)', 'Sac à dos jaune (Roman)', 'Mochila amarela (Roman)', 'Жёлтый рюкзак (Роман)'],
-  ['sword', 'back', 'Katana', 'Katana', 'Katana', 'Katana', 'Катана'],
-  ['shotgun', 'back', 'Escopeta (Rebecca)', 'Shotgun (Rebecca)', 'Fusil à pompe (Rebecca)', 'Escopeta (Rebecca)', 'Дробовик (Ребекка)'],
-  ['veil', 'head', 'Velo de novia', 'Bridal veil', 'Voile de mariée', 'Véu de noiva', 'Фата', 'secret'],
-  ['bouquet', 'hand', 'Ramo', 'Bouquet', 'Bouquet', 'Buquê', 'Букет', 'secret'],
-];
-
 // where a drawing of a thing goes (sprite px). m: from the middle of her mask, along its tilt;
 // at: on her body (her arms are left alone: her right one is her left one mirrored, so whatever
 // her left hand held, both would). w: its width. behind: only where she isn't (on her back).
@@ -167,30 +123,16 @@ const ALPHAS = [1, 0.85, 0.7, 0.55, 0.4];
 const SEE_THROUGH = 'repeating-linear-gradient(135deg, rgba(242,241,232,0.16) 0 6px, rgba(242,241,232,0.03) 6px 12px)';
 
 const WORDS = {
-  es: { title: 'Vestuario', outfits: 'Conjuntos', things: 'Accesorios', colors: 'Colores', effects: 'Efectos', soon: 'pronto', secret: 'secreto', mane: 'Melena', mask: 'Máscara', aura: 'Aura', alpha: 'Transparencia', gamerAlpha: 'En modo gamer', done: 'Listo', reset: 'Quitar todo', none: 'Nada', psycho: 'Ciberpsicosis', tap: 'Toca para ponérselo; otra vez para quitárselo.' },
-  en: { title: 'Wardrobe', outfits: 'Outfits', things: 'Accessories', colors: 'Colors', effects: 'Effects', soon: 'soon', secret: 'secret', mane: 'Mane', mask: 'Mask', aura: 'Aura', alpha: 'See-through', gamerAlpha: 'In gamer mode', done: 'Done', reset: 'Take it all off', none: 'None', psycho: 'Cyberpsychosis', tap: 'Tap to put it on her; again to take it off.' },
-  fr: { title: 'Garde-robe', outfits: 'Tenues', things: 'Accessoires', colors: 'Couleurs', effects: 'Effets', soon: 'bientôt', secret: 'secret', mane: 'Crinière', mask: 'Masque', aura: 'Aura', alpha: 'Transparence', gamerAlpha: 'En mode gamer', done: 'OK', reset: 'Tout enlever', none: 'Rien', psycho: 'Cyberpsychose', tap: 'Touche pour le lui mettre ; encore pour l’enlever.' },
-  pt: { title: 'Guarda-roupa', outfits: 'Roupas', things: 'Acessórios', colors: 'Cores', effects: 'Efeitos', soon: 'em breve', secret: 'segredo', mane: 'Juba', mask: 'Máscara', aura: 'Aura', alpha: 'Transparência', gamerAlpha: 'No modo gamer', done: 'Pronto', reset: 'Tirar tudo', none: 'Nada', psycho: 'Ciberpsicose', tap: 'Toque para colocar nela; de novo para tirar.' },
-  ru: { title: 'Гардероб', outfits: 'Наряды', things: 'Аксессуары', colors: 'Цвета', effects: 'Эффекты', soon: 'скоро', secret: 'секрет', mane: 'Грива', mask: 'Маска', aura: 'Аура', alpha: 'Прозрачность', gamerAlpha: 'В игровом режиме', done: 'Готово', reset: 'Снять всё', none: 'Нет', psycho: 'Киберпсихоз', tap: 'Нажми, чтобы надеть; ещё раз — снять.' },
-  vi: { title: 'Tủ đồ', outfits: 'Trang phục', things: 'Phụ kiện', colors: 'Màu sắc', effects: 'Hiệu ứng', soon: 'sắp có', secret: 'bí mật', mane: 'Bờm', mask: 'Mặt nạ', aura: 'Hào quang', alpha: 'Trong suốt', gamerAlpha: 'Ở chế độ game', done: 'Xong', reset: 'Cởi hết', none: 'Không', psycho: 'Cyberpsychosis', tap: 'Chạm để mặc cho cô ấy; chạm lần nữa để cởi.' },
-  ja: { title: 'ワードローブ', outfits: '衣装', things: 'アクセサリー', colors: 'カラー', effects: 'エフェクト', soon: '近日', secret: 'シークレット', mane: 'たてがみ', mask: 'マスク', aura: 'オーラ', alpha: '透明度', gamerAlpha: 'ゲーマーモード時', done: '完了', reset: '全部外す', none: 'なし', psycho: 'サイバーサイコシス', tap: 'タップで着せて、もう一度で外すよ。' },
-  de: { title: 'Kleiderschrank', outfits: 'Outfits', things: 'Accessoires', colors: 'Farben', effects: 'Effekte', soon: 'bald', secret: 'geheim', mane: 'Mähne', mask: 'Maske', aura: 'Aura', alpha: 'Durchsichtig', gamerAlpha: 'Im Gamer-Modus', done: 'Fertig', reset: 'Alles ausziehen', none: 'Keins', psycho: 'Cyberpsychose', tap: 'Tippen zum Anziehen, nochmal zum Ausziehen.' },
-  it: { title: 'Guardaroba', outfits: 'Outfit', things: 'Accessori', colors: 'Colori', effects: 'Effetti', soon: 'presto', secret: 'segreto', mane: 'Criniera', mask: 'Maschera', aura: 'Aura', alpha: 'Trasparenza', gamerAlpha: 'In modalità gamer', done: 'Fatto', reset: 'Togli tutto', none: 'Nessuno', psycho: 'Cyberpsicosi', tap: 'Tocca per metterglielo; di nuovo per toglierlo.' },
+  es: { title: 'Vestuario', outfits: 'Conjuntos', things: 'Accesorios', colors: 'Colores', effects: 'Efectos', fx: 'Efectos animados', soon: 'pronto', secret: 'secreto', mane: 'Melena', mask: 'Máscara', aura: 'Aura', alpha: 'Transparencia', gamerAlpha: 'En modo gamer', done: 'Listo', reset: 'Quitar todo', none: 'Nada', psycho: 'Ciberpsicosis', tap: 'Toca para ponérselo; otra vez para quitárselo.' },
+  en: { title: 'Wardrobe', outfits: 'Outfits', things: 'Accessories', colors: 'Colors', effects: 'Effects', fx: 'Moving effects', soon: 'soon', secret: 'secret', mane: 'Mane', mask: 'Mask', aura: 'Aura', alpha: 'See-through', gamerAlpha: 'In gamer mode', done: 'Done', reset: 'Take it all off', none: 'None', psycho: 'Cyberpsychosis', tap: 'Tap to put it on her; again to take it off.' },
+  fr: { title: 'Garde-robe', outfits: 'Tenues', things: 'Accessoires', colors: 'Couleurs', effects: 'Effets', fx: 'Effets animés', soon: 'bientôt', secret: 'secret', mane: 'Crinière', mask: 'Masque', aura: 'Aura', alpha: 'Transparence', gamerAlpha: 'En mode gamer', done: 'OK', reset: 'Tout enlever', none: 'Rien', psycho: 'Cyberpsychose', tap: 'Touche pour le lui mettre ; encore pour l’enlever.' },
+  pt: { title: 'Guarda-roupa', outfits: 'Roupas', things: 'Acessórios', colors: 'Cores', effects: 'Efeitos', fx: 'Efeitos animados', soon: 'em breve', secret: 'segredo', mane: 'Juba', mask: 'Máscara', aura: 'Aura', alpha: 'Transparência', gamerAlpha: 'No modo gamer', done: 'Pronto', reset: 'Tirar tudo', none: 'Nada', psycho: 'Ciberpsicose', tap: 'Toque para colocar nela; de novo para tirar.' },
+  ru: { title: 'Гардероб', outfits: 'Наряды', things: 'Аксессуары', colors: 'Цвета', effects: 'Эффекты', fx: 'Анимированные эффекты', soon: 'скоро', secret: 'секрет', mane: 'Грива', mask: 'Маска', aura: 'Аура', alpha: 'Прозрачность', gamerAlpha: 'В игровом режиме', done: 'Готово', reset: 'Снять всё', none: 'Нет', psycho: 'Киберпсихоз', tap: 'Нажми, чтобы надеть; ещё раз — снять.' },
+  vi: { title: 'Tủ đồ', outfits: 'Trang phục', things: 'Phụ kiện', colors: 'Màu sắc', effects: 'Hiệu ứng', fx: 'Hiệu ứng chuyển động', soon: 'sắp có', secret: 'bí mật', mane: 'Bờm', mask: 'Mặt nạ', aura: 'Hào quang', alpha: 'Trong suốt', gamerAlpha: 'Ở chế độ game', done: 'Xong', reset: 'Cởi hết', none: 'Không', psycho: 'Cyberpsychosis', tap: 'Chạm để mặc cho cô ấy; chạm lần nữa để cởi.' },
+  ja: { title: 'ワードローブ', outfits: '衣装', things: 'アクセサリー', colors: 'カラー', effects: 'エフェクト', fx: '動くエフェクト', soon: '近日', secret: 'シークレット', mane: 'たてがみ', mask: 'マスク', aura: 'オーラ', alpha: '透明度', gamerAlpha: 'ゲーマーモード時', done: '完了', reset: '全部外す', none: 'なし', psycho: 'サイバーサイコシス', tap: 'タップで着せて、もう一度で外すよ。' },
+  de: { title: 'Kleiderschrank', outfits: 'Outfits', things: 'Accessoires', colors: 'Farben', effects: 'Effekte', fx: 'Bewegte Effekte', soon: 'bald', secret: 'geheim', mane: 'Mähne', mask: 'Maske', aura: 'Aura', alpha: 'Durchsichtig', gamerAlpha: 'Im Gamer-Modus', done: 'Fertig', reset: 'Alles ausziehen', none: 'Keins', psycho: 'Cyberpsychose', tap: 'Tippen zum Anziehen, nochmal zum Ausziehen.' },
+  it: { title: 'Guardaroba', outfits: 'Outfit', things: 'Accessori', colors: 'Colori', effects: 'Effetti', fx: 'Effetti animati', soon: 'presto', secret: 'segreto', mane: 'Criniera', mask: 'Maschera', aura: 'Aura', alpha: 'Trasparenza', gamerAlpha: 'In modalità gamer', done: 'Fatto', reset: 'Togli tutto', none: 'Nessuno', psycho: 'Cyberpsicosi', tap: 'Tocca per metterglielo; di nuovo per toglierlo.' },
 };
-const LANG_INDEX = { es: 1, en: 2, fr: 3, pt: 4, ru: 5 };
-// (1.11.8) the languages added after the table: their names here, the rest (proper names) in English
-const MORE_NAMES = {
-  vi: { default: 'Bộ đồ của cô ấy', jinete: 'Nài ngựa miền Tây', escolar: 'Đồng phục học sinh', piloto: 'Phi công mecha', cazadora: 'Thợ săn quỷ', gotica: 'Gothic', pijama: 'Đồ ngủ', bruja: 'Phù thủy', santa: 'Giáng sinh', chaqueta: 'Áo khoác vàng (David)', david: 'Áo khoác của David', davidfinal: 'David, crôm quân sự', academia: 'Học viện tập đoàn (David)', gloria: 'Gloria (nhân viên y tế)', sirvienta: 'Hầu gái', maidneon: 'Hầu gái neon', astronauta: 'Phi hành gia (vệ tinh của cô ấy)', sudadera: 'Áo hoodie game thủ', rockera: 'Rocker punk', invierno: 'Mùa đông', novia: 'Váy cưới',
-    crown: 'Vương miện', catears: 'Tai mèo', horns: 'Sừng', halo: 'Vầng hào quang', bow: 'Nơ', flower: 'Hoa', santahat: 'Mũ Giáng sinh', witchhat: 'Mũ phù thủy', cowboyhat: 'Mũ cao bồi', headphones: 'Tai nghe', glasses: 'Kính râm', visor: 'Kính visor', scarf: 'Khăn quàng', choker: 'Vòng cổ choker', netcable: 'Cáp netrunner', controller: 'Tay cầm chơi game', balloon: 'Bóng bay trái tim', moon: 'Mặt Trăng (Lucy)', filmcam: 'Máy quay phim (Roman)', crosschain: 'Thánh giá vàng (David)', jawmask: 'Mặt nạ hàm (Kiwi)', monowire: 'Monowire (Lucy)', backpack: 'Ba lô vàng (Roman)', shotgun: 'Súng shotgun (Rebecca)', veil: 'Khăn voan cô dâu', bouquet: 'Bó hoa' },
-  ja: { default: 'いつものスーツ', jinete: '西部のジョッキー', escolar: '制服', piloto: 'メカパイロット', cazadora: 'デーモンハンター', ninja: '忍者', gotica: 'ゴシック', kimono: '浴衣', pijama: 'パジャマ', bruja: '魔女', santa: 'クリスマス', chaqueta: '黄色いジャケット（デイビッド）', david: 'デイビッドのジャケット', davidfinal: 'デイビッド、軍用クローム', academia: 'アラサカアカデミー（デイビッド）', gloria: 'グロリア（救命士）', sirvienta: 'メイド', maidneon: 'ネオンメイド', astronauta: '宇宙飛行士（彼女の衛星）', idol: 'アイドル', sudadera: 'ゲーマーパーカー', rockera: 'パンクロッカー', charra: 'チャラ', invierno: '冬', novia: 'ウェディングドレス',
-    crown: '王冠', catears: '猫耳', horns: 'ツノ', halo: '天使の輪', bow: 'リボン', flower: '花', santahat: 'サンタ帽', witchhat: '魔女の帽子', cowboyhat: 'カウボーイハット', headphones: 'ヘッドホン', glasses: 'サングラス', visor: 'バイザー', scarf: 'マフラー', choker: 'チョーカー', netcable: 'ネットランナーケーブル', controller: 'ゲームコントローラー', balloon: 'ハートの風船', moon: '月（ルーシー）', filmcam: 'フィルムカメラ（ローマン）', crosschain: '金の十字架（デイビッド）', jawmask: 'ジョーマスク（キーウィ）', monowire: 'モノワイヤー（ルーシー）', backpack: '黄色いリュック（ローマン）', sword: '刀', shotgun: 'ショットガン（レベッカ）', veil: 'ウェディングベール', bouquet: 'ブーケ' },
-  de: { default: 'Ihr Anzug', jinete: 'Western-Jockey', escolar: 'Schuluniform', piloto: 'Mecha-Pilotin', cazadora: 'Dämonenjägerin', gotica: 'Gothic', pijama: 'Schlafanzug', bruja: 'Hexe', santa: 'Weihnachten', chaqueta: 'Gelbe Jacke (David)', david: 'Davids Jacke', davidfinal: 'David, Militär-Chrom', academia: 'Konzern-Akademie (David)', gloria: 'Gloria (Sanitäterin)', sirvienta: 'Dienstmädchen', maidneon: 'Neon-Dienstmädchen', astronauta: 'Astronautin (ihr Satellit)', sudadera: 'Gamer-Hoodie', rockera: 'Punkrockerin', invierno: 'Winter', novia: 'Brautkleid',
-    crown: 'Krone', catears: 'Katzenohren', horns: 'Hörner', halo: 'Heiligenschein', bow: 'Schleife', flower: 'Blume', santahat: 'Weihnachtsmütze', witchhat: 'Hexenhut', cowboyhat: 'Cowboyhut', headphones: 'Kopfhörer', glasses: 'Sonnenbrille', visor: 'Visier', scarf: 'Schal', choker: 'Choker', netcable: 'Netrunner-Kabel', controller: 'Gamecontroller', balloon: 'Herzballon', moon: 'Der Mond (Lucy)', filmcam: 'Filmkamera (Roman)', crosschain: 'Goldkreuz (David)', jawmask: 'Kiefermaske (Kiwi)', monowire: 'Monodraht (Lucy)', backpack: 'Gelber Rucksack (Roman)', shotgun: 'Schrotflinte (Rebecca)', veil: 'Brautschleier', bouquet: 'Brautstrauß' },
-  it: { default: 'La sua tuta', jinete: 'Fantina del West', escolar: 'Divisa scolastica', piloto: 'Pilota di mecha', cazadora: 'Cacciatrice di demoni', gotica: 'Gotica', pijama: 'Pigiama', bruja: 'Strega', santa: 'Natale', chaqueta: 'Giacca gialla (David)', david: 'La giacca di David', davidfinal: 'David, cromo militare', academia: 'Accademia corporativa (David)', gloria: 'Gloria (paramedica)', sirvienta: 'Cameriera', maidneon: 'Cameriera neon', astronauta: 'Astronauta (il suo satellite)', sudadera: 'Felpa gamer', rockera: 'Rocker punk', invierno: 'Inverno', novia: 'Abito da sposa',
-    crown: 'Corona', catears: 'Orecchie da gatto', horns: 'Corna', halo: 'Aureola', bow: 'Fiocco', flower: 'Fiore', santahat: 'Cappello di Babbo Natale', witchhat: 'Cappello da strega', cowboyhat: 'Cappello da cowboy', headphones: 'Cuffie', glasses: 'Occhiali da sole', visor: 'Visore', scarf: 'Sciarpa', choker: 'Girocollo', netcable: 'Cavo da netrunner', controller: 'Controller', balloon: 'Palloncino a cuore', moon: 'La Luna (Lucy)', filmcam: 'Cinepresa (Roman)', crosschain: 'Croce d’oro (David)', jawmask: 'Maschera mandibola (Kiwi)', monowire: 'Monofilo (Lucy)', backpack: 'Zaino giallo (Roman)', shotgun: 'Fucile a pompa (Rebecca)', veil: 'Velo da sposa', bouquet: 'Bouquet' },
-};
-// a row's name in her language: outfits have it from column 1, accessories from column 2
-const nameIn = (row, first, lang) => MORE_NAMES[lang]?.[row[0]] || row[(LANG_INDEX[lang] || 2) + first - 1];
 
 // ---------- drawing what goes on top (until its own drawing is in) ----------
 
@@ -326,6 +268,81 @@ const DRAW = {
       m.fillRect(-1.2, -18, 2.4, 2.4);
     });
   },
+  // (1.13.0) Christmas ones, to wear over any outfit (Emma: «los gorritos y esas cosas… en cualquier traje»). Drawn
+  // on her mask's frame like the hats: x along her tilt, y up from the middle of her mask.
+  xantlers: (g) => onMask(g, (m) => {
+    m.scale(1.45, 1.45);
+    m.translate(0, -2);
+    m.save();
+    m.strokeStyle = '#6b3b1f';
+    m.lineWidth = 3;
+    m.beginPath();
+    m.arc(0, -8, 27, Math.PI * 1.12, Math.PI * 1.88);
+    m.stroke();
+    m.restore();
+    for (const s of [-1, 1]) {
+      shard(m, [[s * 20, -28], [s * 25, -50], [s * 22, -52], [s * 17, -40], [s * 13, -50], [s * 10, -48], [s * 14, -32]], '#e0952c');
+      shard(m, [[s * 24, -42], [s * 33, -46], [s * 32, -43], [s * 25, -38]], '#e0952c', { echo: false, line: 0.7 });
+    }
+    for (const [x, y, c] of [[-26, -48, '#ff1744'], [-14, -50, '#ffc21a'], [14, -50, '#08f467'], [26, -48, '#00e5ff']]) {
+      m.fillStyle = c; m.shadowColor = c; m.shadowBlur = 5;
+      m.beginPath(); m.arc(x, y, 2.4, 0, 6.2832); m.fill();
+    }
+  }),
+  nutcrackerhat: (g) => onMask(g, (m) => {
+    m.scale(1.45, 1.45);
+    m.translate(0, -2);
+    shard(m, [[-15, -26], [-13, -54], [13, -54], [15, -26]], '#5a0818');
+    shard(m, [[-16, -32], [16, -32], [16, -26], [-16, -26]], '#ffc21a', { echo: false, line: 0.7 });
+    shard(m, [[-17, -26], [17, -26], [19, -21], [-19, -21]], INK, { echo: false, line: 0.7 });
+    shard(m, [[-3, -44], [0, -50], [3, -44], [0, -38]], '#ffc21a', { echo: false, line: 0.5 });
+    shard(m, [[8, -54], [24, -70], [21, -52]], '#ffffff', { line: 0.8 });
+  }),
+  snowcrown: (g) => onMask(g, (m) => {
+    m.scale(1.45, 1.45);
+    m.translate(0, -2);
+    shard(m, [[-23, -30], [23, -30], [23, -25], [-23, -25]], '#cfeeff', { line: 0.9 });
+    [-18, -9, 0, 9, 18].forEach((x, i) => shard(m, [[x - 4.5, -30], [x, -30 - (i % 2 ? 11 : 17)], [x + 4.5, -30]], '#9fe4ff', { line: 0.8 }));
+    m.fillStyle = '#ffffff';
+    for (const x of [-18, 0, 18]) { m.beginPath(); m.arc(x, -27.5, 1.4, 0, 6.2832); m.fill(); }
+  }),
+  xbeanie: (g) => onMask(g, (m) => {
+    m.scale(1.45, 1.45);
+    m.translate(0, -2);
+    shard(m, [[-20, -28], [-17, -45], [0, -52], [17, -45], [20, -28]], '#e0102f');
+    shard(m, [[-21, -32], [21, -32], [21, -24], [-21, -24]], '#ffffff');
+    shard(m, [[-5, -53], [0, -60], [6, -55], [4, -48]], '#ffffff', { line: 0.9 });
+  }),
+  xlights: (g) => {
+    const pts = [];
+    for (let i = 0; i <= 8; i++) { const a = i / 8; pts.push([96 + a * 48, 150 + Math.sin(a * Math.PI) * 24 + (i % 2) * 3]); }
+    g.save();
+    g.strokeStyle = INK; g.lineWidth = 1.2; g.beginPath();
+    pts.forEach(([x, y], i) => (i ? g.lineTo(x, y - 2) : g.moveTo(x, y - 2)));
+    g.stroke();
+    pts.forEach(([x, y], i) => {
+      const c = ['#ff1744', '#08f467', '#00e5ff', '#ffc21a'][i % 4];
+      g.fillStyle = c; g.shadowColor = c; g.shadowBlur = 6;
+      g.beginPath(); g.ellipse(x, y + 2, 3, 4, 0, 0, 6.2832); g.fill();
+    });
+    g.restore();
+  },
+  candycane: (g) => {
+    g.save();
+    g.lineCap = 'round';
+    const path = () => { g.beginPath(); g.moveTo(112, 238); g.lineTo(112, 204); g.arc(106, 204, 6, 0, Math.PI, true); };
+    g.strokeStyle = INK; g.lineWidth = 7.5; path(); g.stroke();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 5; path(); g.stroke();
+    g.strokeStyle = '#e0102f'; g.lineWidth = 5; g.setLineDash([3.5, 6]); path(); g.stroke();
+    g.restore();
+  },
+  gift: (g) => {
+    shard(g, [[100, 206], [134, 206], [134, 232], [100, 232]], '#e0102f');
+    shard(g, [[114, 206], [120, 206], [120, 232], [114, 232]], '#ffc21a', { echo: false, line: 0.6 });
+    shard(g, [[100, 216], [134, 216], [134, 221], [100, 221]], '#ffc21a', { echo: false, line: 0.6 });
+    shard(g, [[117, 206], [108, 198], [112, 206]], '#ffc21a', { echo: false, line: 0.7 });
+    shard(g, [[117, 206], [126, 198], [122, 206]], '#ffc21a', { echo: false, line: 0.7 });
+  },
   bouquet: (g) => {
     shard(g, [[22, 216], [30, 232], [36, 214]], '#1fa85a', { echo: false });
     for (const [x, y] of [[20, 206], [30, 200], [38, 208], [26, 212], [34, 214]]) {
@@ -361,9 +378,18 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     : host?.picture ? await host.picture(k.slice(9)) : `${SKINS}${k.slice(9)}.png`);
   const need = async (keys) => {
     // a community skin added since (from the store, while she was on): its list again
-    if (keys.some((k) => k.startsWith('outfit-c-') && !listed.has(k))) await community.load();
+    // (1.13.11) and one changed since (its drawing replaced in the store: the phone's list says so by its digest): the list, and the new picture
+    if (keys.some((k) => k.startsWith('outfit-c-'))) await community.load();
     await Promise.all(keys.filter((k) => listed.has(k) && !have[k]).map((k) =>
-      src(k).then((u) => (u ? loadImage(u) : null)).catch(() => null).then((img) => { if (img) have[k] = img; else listed.delete(k); })));
+      src(k).then((u) => (u ? loadImage(u) : null)).catch(() => null).then((img) => {
+        if (img) {
+          // (1.13.1) a skin Emma marked «2 manos»: her own two arms stay as drawn
+          if (k.startsWith('outfit-c-') && community.list.find((e) => e.id === k.slice(9))?.own2 === true) img.own2 = true;
+          if (k.startsWith('outfit-c-')) img.comm = true; // (1.13.11) the stump rule in fitted() is for their drawings: her own outfits keep what they had
+          if (k.startsWith('outfit-c-')) img.sha = community.list.find((e) => e.id === k.slice(9))?.sha256 || '';
+          have[k] = img;
+        } else listed.delete(k);
+      })));
   };
   // (1.13.0) her community skins on this phone: [{id, name, author, method, …}]
   const community = {
@@ -374,22 +400,67 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
         for (const k of [...listed]) if (k.startsWith('outfit-c-')) listed.delete(k);
         community.list = (Array.isArray(arr) ? arr : []).filter((e) => e && /^[a-z0-9][a-z0-9-]{1,40}$/.test(e.id));
         for (const e of community.list) listed.add(`outfit-c-${e.id}`);
-        for (const k of Object.keys(have)) if (k.startsWith('outfit-c-') && !listed.has(k)) delete have[k];
+        for (const k of Object.keys(have)) {
+          if (k.startsWith('outfit-c-') && !listed.has(k)) delete have[k];
+          else if (k.startsWith('outfit-c-')) {
+            const e = community.list.find((x) => x.id === k.slice(9));
+            if (e?.sha256 && have[k].sha !== e.sha256) { delete have[k]; continue; } // (1.13.11) its drawing was replaced: the new one is loaded
+            have[k].own2 = e?.own2 === true; // (re-marked since)
+          }
+        }
       }),
   };
   const worn = (l = look()) => [`outfit-${l.outfit}`, ...l.things.map((id) => `acc-${id}`)];
   const lang = () => (WORDS[dev.brain?.lang] ? dev.brain.lang : 'en');
   const t = () => WORDS[lang()];
-  const look = () => ({ outfit: 'default', things: [], aura: 'none', alpha: 1, gamerAlpha: 0.55, ...(cfg().look || {}), mane: 'default', mask: 'default' }); // (her colors don't change)
+  const look = () => ({ outfit: 'default', things: [], aura: 'none', fx: 'none', alpha: 1, gamerAlpha: 0.55, ...(cfg().look || {}), mane: 'default', mask: 'default' }); // (her colors don't change)
   const unlocked = () => new Set(cfg().unlocked || []);
 
   // which drawings are in (once)
-  const probing = fetch(`${WARDROBE}index.json`).then((r) => (r.ok ? r.json() : [])).catch(() => [])
-    .then((names) => { (Array.isArray(names) ? names : []).forEach((n) => listed.add(String(n))); })
-    .then(() => community.load());
+  const probing = Promise.all([
+    fetch(`${WARDROBE}index.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    fetch(`${WARDROBE}catalog.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+  ]).then(([names, cat]) => {
+    (Array.isArray(names) ? names : []).forEach((n) => listed.add(String(n)));
+    catalog.outfits = Array.isArray(cat.outfits) ? cat.outfits : [];
+    catalog.accessories = Array.isArray(cat.accessories) ? cat.accessories : [];
+    // a drawing nobody wrote a row for yet is still hers: shown as an everyday one, the newest
+    const latest = newest();
+    for (const k of listed) {
+      if (k.startsWith('outfit-c-') || k.startsWith('outfit-') === false && k.startsWith('acc-') === false) continue;
+      const out = k.startsWith('outfit-');
+      const id = k.slice(out ? 7 : 4);
+      const list = out ? catalog.outfits : catalog.accessories;
+      if (!list.some((e) => e.id === id)) list.push({ id, cat: 'casual', since: latest, n: { en: id.replace(/[-_]/g, ' ') }, ...(out ? {} : { slot: 'head' }) });
+    }
+  }).then(() => community.load());
 
   // her picture with all of it, sent to her shader
   let composing = Promise.resolve();
+  // (1.13.11, Emma: «Pegasus sin cara… los ojos sí, pero la base de la cara se ve transparente») a community skin whose
+  // face has its eyes but a hole under them (the helmet's chin) gets Capri's own dark face base there, so the stage
+  // and the sky don't show through. Only when the eyes are drawn (opaque above) and the hole is really empty.
+  function faceBase(g, w, h) {
+    const kx = w / 240, ky = h / 420;
+    const cx = 127 * kx, cy = 145 * ky, rx = 10 * kx, ry = 5.5 * ky;
+    const x0 = Math.floor(cx - rx), y0 = Math.floor(cy - ry), bw = Math.ceil(rx * 2) + 1, bh = Math.ceil(ry * 2) + 1;
+    const eyes = g.getImageData(Math.round(128 * kx), Math.round(136 * ky), 1, 1).data;
+    if (eyes[3] < 200) return; // no face drawn above: not a face with a hole
+    const d = g.getImageData(x0, y0, bw, bh);
+    let empty = 0, total = 0;
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+      if (((x + x0 - cx) / rx) ** 2 + ((y + y0 - cy) / ry) ** 2 > 1) continue;
+      total++;
+      if (d.data[(y * bw + x) * 4 + 3] < 128) empty++;
+    }
+    if (!total || empty < total * 0.3) return;
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+      if (((x + x0 - cx) / rx) ** 2 + ((y + y0 - cy) / ry) ** 2 > 1) continue;
+      const i = (y * bw + x) * 4;
+      if (d.data[i + 3] < 128) { d.data[i] = 20; d.data[i + 1] = 18; d.data[i + 2] = 28; d.data[i + 3] = 255; }
+    }
+    g.putImageData(d, x0, y0);
+  }
   function apply() {
     composing = composing.then(async () => {
       await probing;
@@ -402,15 +473,20 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       c.height = h;
       const g = c.getContext('2d', { willReadFrequently: true });
       g.drawImage(base, 0, 0, w, h);
-      if (base !== original) g.clearRect(220, 0, w - 220, h); // (nothing of an outfit past her cut-out)
+      if (l.outfit.startsWith('c-')) faceBase(g, w, h);
+      const own = !!base.own2;
+      if (base !== original && !own) g.clearRect(220, 0, w - 220, h); // (nothing of an outfit past her cut-out)
       // behind her face first (veil), then the rest
-      const order = ['veil', ...ACCESSORIES.map(([id]) => id).filter((id) => id !== 'veil')];
+      const order = ['veil', ...catalog.accessories.map((a) => a.id).filter((id) => id !== 'veil')];
       for (const id of order) {
         if (!l.things.includes(id)) continue;
         const pic = have[`acc-${id}`];
         if (pic) drawPicture(g, id, pic);
         else DRAW[id]?.(g);
       }
+      c.own2 = own;
+      c.raise = !own && l.outfit.startsWith('c-') ? 28 : 0; // (1.13.1) a community skin's arm may be drawn higher than hers
+      c.community = l.outfit.startsWith('c-'); // (1.13.4) her red-hair look and mane movement are for HER drawing, not for theirs
       upload(c);
       style();
     }).catch((err) => console.warn('[capri] wardrobe', err));
@@ -421,8 +497,77 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
   // drawn with their own second arm (or its cuff) hanging on her right: it stood still, doubled, while her
   // mirrored arm moved over it. On her right, beside her body, what an outfit draws where she has nothing goes
   // (her own outline kept, a couple of pixels of margin).
+  // (1.13.0, Emma: «algunos trajes están bug, se recortan mal») her reaching arm's band (SPRITE.armL) is what her
+  // shader mirrors onto her right side. Pieces of an outfit that fall inside that band without being her arm (a
+  // haori's hem, a cape's corner, a belt end) were mirrored too and floated beside her. Here, inside the band,
+  // only what is joined to her hand (far left) or to her shoulder (its right edge) stays.
+  const ARM_BAND = [[0, 208], [80, 168], [101, 145.8], [101, 184.1], [90, 192.3], [70, 200], [50, 215.8], [50, 264], [0, 264]];
+  function pruneArm(d, w, h, kx, ky) {
+    const m = document.createElement('canvas');
+    m.width = w;
+    m.height = h;
+    const mg = m.getContext('2d', { willReadFrequently: true });
+    mg.beginPath();
+    ARM_BAND.forEach(([x, y], i) => (i ? mg.lineTo(x * kx, y * ky) : mg.moveTo(x * kx, y * ky)));
+    mg.closePath();
+    mg.fill();
+    const band = mg.getImageData(0, 0, w, h).data;
+    const inBand = (p) => band[p * 4 + 3] > 127 && d[p * 4 + 3] > 24;
+    const seen = new Uint8Array(w * h);
+    const stack = [];
+    for (let s = 0; s < w * h; s++) {
+      if (seen[s] || !inBand(s)) continue;
+      const cells = [];
+      let keep = false;
+      seen[s] = 1;
+      stack.push(s);
+      while (stack.length) {
+        const p = stack.pop();
+        cells.push(p);
+        const x = p % w, y = (p - x) / w;
+        if (x <= 36 * kx || x >= 98 * kx) keep = true;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy;
+          if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx;
+          if (!seen[q] && inBand(q)) { seen[q] = 1; stack.push(q); }
+        }
+      }
+      if (!keep) for (const p of cells) d[p * 4 + 3] = 0;
+    }
+  }
+  // (1.13.0, Emma: «sigue el brazo derecho cortado: la mano suelta y falta el antebrazo») after clearing the band, what is
+  // left of an outfit's own second arm (its hand, its cuff) floats alone on her right: pieces out there that aren't joined
+  // to anything of her own go too.
+  function dropIslands(d, w, h, kx, ky) {
+    const seen = new Uint8Array(w * h);
+    const stack = [];
+    for (let s = 0; s < w * h; s++) {
+      if (seen[s] || d[s * 4 + 3] <= 24) continue;
+      const cells = [];
+      let minX = w, minY = h, maxY = 0;
+      seen[s] = 1;
+      stack.push(s);
+      while (stack.length) {
+        const p = stack.pop();
+        cells.push(p);
+        const x = p % w, y = (p - x) / w;
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy;
+          if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx;
+          if (!seen[q] && d[q * 4 + 3] > 24) { seen[q] = 1; stack.push(q); }
+        }
+      }
+      if (minX >= 128 * kx && minY >= 130 * ky && maxY <= 270 * ky) for (const p of cells) d[p * 4 + 3] = 0;
+    }
+  }
   const fittedOutfits = new WeakMap();
   function fitted(img) {
+    if (img.own2) return img;
     const hit = fittedOutfits.get(img);
     if (hit) return hit;
     let out = img;
@@ -447,13 +592,30 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
         }
         return false;
       };
+      // (1.13.0, «algunos trajes se recortan mal»: Cazadora de demonios quedaba con la falda cortada en un
+      // rectángulo) only inside where her shader draws the mirrored arm (the band, mirrored, a little wider),
+      // not the whole side of her: a haori or a cape on her right is the outfit's own.
+      const zone = document.createElement('canvas');
+      zone.width = w;
+      zone.height = h;
+      const zg = zone.getContext('2d', { willReadFrequently: true });
+      zg.beginPath();
+      ARM_BAND.forEach(([x, y], i) => (i ? zg.lineTo((234 - x) * kx, y * ky) : zg.moveTo((234 - x) * kx, y * ky)));
+      zg.closePath();
+      zg.lineWidth = 9 * kx;
+      zg.lineJoin = 'round';
+      zg.fill();
+      zg.stroke();
+      const inZone = zg.getImageData(0, 0, w, h).data;
       for (let y = Math.round(140 * ky); y < Math.round(250 * ky); y++) {
         for (let x = Math.round(132 * kx); x < w; x++) {
           const i = (y * w + x) * 4;
-          if (d[i + 3] < 8 || near(x, y)) continue;
+          if (d[i + 3] < 8 || inZone[i + 3] < 100 || ((!img.comm || x < 140 * kx) && near(x, y))) continue; // (1.13.11) past her shoulder nothing stays for being near HER mane: a skin's stump of a second shoulder doubled the mirrored arm
           d[i + 3] = 0;
         }
       }
+      pruneArm(d, w, h, kx, ky);
+      dropIslands(d, w, h, kx, ky);
       g.putImageData(px, 0, 0);
       out = c;
     } catch {}
@@ -478,6 +640,9 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
   function upload(canvas) {
     const r = capri.sprite;
     const gl = r.gl;
+    r.own = canvas.own2 === true;
+    r.raise = canvas.raise || 0;
+    r.community = canvas.community === true;
     r.image = canvas; // (after a GPU reset, this is the picture that goes back)
     if (!gl) return r.onPicture?.(canvas); // the app's own Vestuario screen (closet.js): no shader, a plain canvas
     const tex = gl.getParameter(gl.TEXTURE_BINDING_2D);
@@ -491,6 +656,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     } catch {}
   }
   // an aura and how see-through she is: on her canvas itself
+  let fxl = null;
   function style() {
     const el = document.getElementById('sprite');
     if (!el) return;
@@ -498,6 +664,14 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     const aura = AURAS.find(([id]) => id === l.aura)?.[1];
     el.style.filter = aura === 'trail' ? TRAIL(capri.facing || 1) : aura === 'psycho' ? PSYCHO : aura ? `drop-shadow(0 0 6px ${aura}) drop-shadow(0 0 2px ${aura})` : '';
     el.classList.toggle('is-psycho', aura === 'psycho');
+    // (1.13.0) an effect moving around her
+    try {
+      const host = el.parentElement;
+      if (host) {
+        fxl ||= fxLayer(host, { paused: () => Boolean(cfg().saver && cfg().saverOn) });
+        fxl.set(l.fx || 'none');
+      }
+    } catch (err) { console.warn('[capri] fx', err); }
     const alpha = cfg().gamer ? Math.min(l.alpha, l.gamerAlpha) : l.alpha;
     el.style.opacity = alpha < 1 ? String(alpha) : '';
   }
@@ -508,15 +682,17 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
   }
   function toggleThing(id) {
     const l = look();
-    const slot = ACCESSORIES.find(([a]) => a === id)?.[1];
+    const slot = slotOf(id);
     if (l.things.includes(id)) return set({ things: l.things.filter((x) => x !== id) });
     // one per place, except the head can have a hat and a flower… keep it simple: one per place, and the veil with anything
-    const keep = l.things.filter((x) => x === 'veil' || id === 'veil' || ACCESSORIES.find(([a]) => a === x)?.[1] !== slot);
+    const keep = l.things.filter((x) => x === 'veil' || id === 'veil' || slotOf(x) !== slot);
     set({ things: [...keep, id] });
   }
 
   // ---------- her sheet ----------
   let el = null, shade = null, tab = 'outfits';
+  const filt = { outfits: 'all', things: 'all' }; // (the category chips)
+  let shownKey = ''; // (which tab and filter were drawn last: a redraw of the same one keeps its scroll)
   let from = null; // where she was before she came up onto the sheet
   function open() {
     if (!el) build();
@@ -583,6 +759,9 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     const w = t();
     const l = look();
     const open = unlocked();
+    // (1.13.0, Emma: «te regresa al inicio») a tap redraws the tiles: stay where the list was (same tab and filter)
+    const was = el.querySelector('.wardrobe__body');
+    const keep = was && shownKey === `${tab}|${filt[tab] || ''}` ? { top: was.scrollTop, chips: was.querySelector('.wardrobe__chips')?.scrollLeft || 0 } : null;
     el.replaceChildren();
     const head = document.createElement('header');
     head.className = 'wardrobe__head';
@@ -643,26 +822,69 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       return g;
     };
 
+    // (1.13.0) filters by category, and what's new marked
+    const cw = CAT_WORDS[lang()] || CAT_WORDS.en;
+    const latest = newest();
+    const isNew = (e) => e.since === latest && verKey(latest) >= verKey('1.13.0');
+    const chips = (kind, rows, withCommunity) => {
+      const ids = ['all', ...(rows.some(isNew) ? ['new'] : []), ...CAT_ORDER.filter((c) => rows.some((e) => e.cat === c)), ...(withCommunity && community.list.length ? ['community'] : [])];
+      if (!ids.includes(filt[kind])) filt[kind] = 'all';
+      const bar = document.createElement('div');
+      bar.className = 'wardrobe__chips';
+      for (const id of ids) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'wardrobe__chip';
+        b.classList.toggle('is-on', filt[kind] === id);
+        b.textContent = cw[id] || id;
+        b.addEventListener('click', () => { filt[kind] = id; render(); });
+        bar.append(b);
+      }
+      body.append(bar);
+      return filt[kind];
+    };
+    const flag = (b, e) => {
+      if (!isNew(e)) return b;
+      const n = document.createElement('span');
+      n.className = 'wardrobe__new';
+      n.textContent = cw.new;
+      b.append(n);
+      return b;
+    };
+    const groups = (rows, f, add) => {
+      const pick = f === 'new' ? rows.filter(isNew) : f === 'all' || f === 'community' ? rows : rows.filter((e) => e.cat === f);
+      if (f === 'community') return;
+      if (f === 'all') {
+        for (const c of CAT_ORDER) {
+          const part = pick.filter((e) => e.cat === c);
+          if (!part.length) continue;
+          const g = grid(cw[c]);
+          part.forEach((e) => add(g, e));
+        }
+      } else {
+        const g = grid(null);
+        pick.forEach((e) => add(g, e));
+      }
+    };
+
     if (tab === 'outfits') {
-      let g = grid(null);
-      for (const row of OUTFITS) {
-        const [id] = row;
-        if (id === 'david') g = grid('Cyberpunk: Edgerunners');
-        const secret = row[6] === 'secret';
-        if (secret && !open.has(id)) continue;
+      const rows = catalog.outfits.filter((o) => !o.secret || open.has(o.id));
+      const f = chips('outfits', rows, true);
+      groups(rows, f, (g, o) => {
+        const id = o.id;
         const ready = id === 'default' || listed.has(`outfit-${id}`);
-        g.append(tile({
-          label: nameIn(row, 1, lang()),
+        g.append(flag(tile({
+          label: nameOf(o, lang()),
           on: l.outfit === id,
           locked: ready ? null : w.soon,
           paint: thumb(ready ? (have[`outfit-${id}`] ? fitted(have[`outfit-${id}`]) : original) : null),
           click: () => { set({ outfit: id }); render(); },
-        }));
-      }
+        }), o));
+      });
       // (1.13.0) the ones you added from the community store, with who drew them and how
-      if (community.list.length) {
-        const cw = COMMUNITY_WORDS[lang()] || COMMUNITY_WORDS.en;
-        g = grid(cw.title);
+      if (community.list.length && (f === 'all' || f === 'community')) {
+        const ccw = COMMUNITY_WORDS[lang()] || COMMUNITY_WORDS.en;
+        const g = grid(ccw.title);
         for (const e of community.list) {
           const id = `c-${e.id}`;
           const b = tile({
@@ -673,7 +895,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
           });
           const credit = document.createElement('span');
           credit.className = 'wardrobe__credit';
-          credit.textContent = `${cw.by} ${e.author || '?'} · ${e.method === 'mano' ? cw.mano : cw.ia}`;
+          credit.textContent = `${ccw.by} ${e.author || '?'} · ${e.method === 'mano' ? ccw.mano : ccw.ia}`;
           b.append(credit);
           g.append(b);
         }
@@ -683,27 +905,35 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       hint.className = 'wardrobe__hint';
       hint.textContent = w.tap;
       body.append(hint);
-      const g = grid(null);
-      for (const row of ACCESSORIES) {
-        const [id] = row;
-        if (row[7] === 'secret' && !open.has(id)) continue;
+      const rows = catalog.accessories.filter((a) => !a.secret || open.has(a.id));
+      const f = chips('things', rows, false);
+      groups(rows, f, (g, a) => {
+        const id = a.id;
         const ready = listed.has(`acc-${id}`) || DRAW[id];
-        g.append(tile({
-          label: nameIn(row, 2, lang()),
+        g.append(flag(tile({
+          label: nameOf(a, lang()),
           on: l.things.includes(id),
           locked: ready ? null : w.soon,
           paint: ready ? thingThumb(id) : null,
           click: () => { toggleThing(id); render(); },
-        }));
-      }
+        }), a));
+      });
     } else {
+      const here = () => (have[`outfit-${look().outfit}`] ? fitted(have[`outfit-${look().outfit}`]) : original);
+      const an = AURA_NAMES[lang()] || AURA_NAMES.en;
       const g1 = grid(w.aura);
       for (const [id, color] of AURAS) {
-        const swatch = color === 'trail' ? 'linear-gradient(90deg, #8a3cff, #00e5ff 45%, #08f467 80%, transparent)'
-          : color === 'psycho' ? 'repeating-linear-gradient(0deg, #ff1744 0 3px, #0a080e 3px 6px, #ff1744 6px 7px, transparent 7px 11px)'
-          : color ? `radial-gradient(circle, ${color} 0 35%, transparent 70%)` : null;
-        g1.append(tile({ label: id === 'none' ? w.none : id === 'sandevistan' ? 'Sandevistan' : id === 'psycho' ? w.psycho : '', on: l.aura === id, swatch, click: () => { set({ aura: id }); render(); } }));
+        // (1.13.0) each aura on her herself, with room around her: the old round swatch was cut at its sides
+        const pic = thumb(id === 'none' ? null : here());
+        if (id === 'none') pic.style.opacity = '0.45';
+        else pic.style.filter = color === 'trail' ? TRAIL(1) : color === 'psycho' ? PSYCHO : `drop-shadow(0 0 3px ${color}) drop-shadow(0 0 1px ${color})`;
+        g1.append(tile({ label: id === 'none' ? w.none : id === 'sandevistan' ? 'Sandevistan' : id === 'psycho' ? w.psycho : an[id] || '', on: l.aura === id, paint: pic, click: () => { set({ aura: id }); render(); } }));
       }
+      // (1.13.0) effects that move around her
+      const fn = FX_NAMES[lang()] || FX_NAMES.en;
+      const gf = grid(w.fx);
+      gf.append(tile({ label: w.none, on: !l.fx || l.fx === 'none', paint: thumb(here()), click: () => { set({ fx: 'none' }); render(); } }));
+      for (const id of FX_IDS) gf.append(tile({ label: fn[id], on: l.fx === id, paint: thumb(here(), id), click: () => { set({ fx: id }); render(); } }));
       // each one shows her as see-through as that, over stripes (1.9.0: they were empty)
       const g2 = grid(w.alpha);
       for (const a of ALPHAS) g2.append(tile({ label: `${Math.round(a * 100)}%`, on: Math.abs(l.alpha - a) < 0.01, swatch: SEE_THROUGH, paint: ghost(a), click: () => { set({ alpha: a }); render(); } }));
@@ -713,10 +943,16 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       reset.type = 'button';
       reset.className = 'wardrobe__reset';
       reset.textContent = w.reset;
-      reset.addEventListener('click', () => { set({ outfit: 'default', things: [], aura: 'none', alpha: 1 }); render(); });
+      reset.addEventListener('click', () => { set({ outfit: 'default', things: [], aura: 'none', fx: 'none', alpha: 1 }); render(); });
       body.append(reset);
     }
     el.append(body);
+    shownKey = `${tab}|${filt[tab] || ''}`;
+    if (keep) {
+      body.scrollTop = keep.top;
+      const bar = body.querySelector('.wardrobe__chips');
+      if (bar) bar.scrollLeft = keep.chips;
+    }
   }
   // her in what she wears now, as see-through as `a`
   function ghost(a) {
@@ -725,23 +961,29 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     return c;
   }
   // a small picture of her in an outfit (or a padlock's silhouette)
-  function thumb(img) {
+  function thumb(img, fxId = null) {
     const c = document.createElement('canvas');
-    c.width = 60;
-    c.height = 96;
+    const S = 3; // (drawn at three times its size: «se ven pixelados»)
+    c.width = 60 * S;
+    c.height = 96 * S;
+    c.style.width = '60px';
+    c.style.height = '96px';
     const g = c.getContext('2d');
+    g.scale(S, S);
     if (img) {
+      g.imageSmoothingQuality = 'high';
       g.filter = 'brightness(1.3) saturate(1.2)'; // (as bright as her shader shows it on her)
-      g.drawImage(bothArms(img), 0, 0, img.naturalWidth || img.width, img.naturalHeight || img.height, 2, 0, 56, 96); // (1.10.0: both arms)
+      g.drawImage(bothArms(img), 0, 0, img.naturalWidth || img.width, img.naturalHeight || img.height, 5, 5, 50, 88); // (1.10.0: both arms; 1.13.10: a margin all round, her mane reaches the picture's edge and the tile cut it)
       g.filter = 'none';
     }
     else {
       g.globalAlpha = 0.25;
-      g.drawImage(original, 2, 0, 56, 96);
+      g.drawImage(original, 5, 5, 50, 88);
       g.globalCompositeOperation = 'source-in';
       g.fillStyle = '#9a96a8';
       g.fillRect(0, 0, 60, 96);
     }
+    if (fxId) drawSample(c, fxId);
     return c;
   }
   // a thing, on its own, as it goes on her
@@ -759,8 +1001,12 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     // (1.12.0: "Cannot read properties of undefined (reading '2')" in a report: the things worn on her back had
     // no frame here, and the whole Accesorios list stopped drawing)
     const BOXES = { head: [60, 0, 130, 70], face: [96, 106, 52, 44], neck: [90, 136, 60, 70], hand: [4, 190, 48, 50], back: [0, 40, 240, 220] };
-    const box = [...(BOXES[ACCESSORIES.find(([a]) => a === id)?.[1]] || BOXES.head)];
+    const box = [...(BOXES[slotOf(id)] || BOXES.head)];
     if (id === 'veil') box.splice(0, 4, 10, 96, 220, 172);
+    if (['xantlers', 'nutcrackerhat', 'snowcrown', 'xbeanie'].includes(id)) box.splice(0, 4, 78, 40, 90, 66);
+    if (id === 'xlights') box.splice(0, 4, 88, 140, 64, 44);
+    if (id === 'candycane') box.splice(0, 4, 90, 196, 40, 46);
+    if (id === 'gift') box.splice(0, 4, 94, 194, 46, 44);
     const k = Math.min(60 / box[2], 60 / box[3]);
     g.translate((60 - box[2] * k) / 2, (60 - box[3] * k) / 2);
     g.scale(k, k);
@@ -783,13 +1029,15 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       setConfig({ unlocked: [...now] });
     },
     wear(patch) { set(patch); },
+    // (tools/preview) open a tab
+    tab(t) { tab = t; if (el) render(); },
     look,
     // (1.10.0, autodress.js) the outfits she has to put on now, and what one is called
-    available: () => OUTFITS.filter(([id, , , , , , secret]) => (id === 'default' || listed.has(`outfit-${id}`)) && (secret !== 'secret' || unlocked().has(id))).map(([id]) => id),
+    available: () => catalog.outfits.filter((o) => (o.id === 'default' || listed.has(`outfit-${o.id}`)) && (!o.secret || unlocked().has(o.id))).map((o) => o.id),
     outfitName: (id) => {
-      const row = OUTFITS.find(([o]) => o === id);
+      const row = catalog.outfits.find((o) => o.id === id);
       if (!row && id.startsWith('c-')) return textIn(community.list.find((e) => `c-${e.id}` === id)?.name, lang()) || id;
-      return row ? nameIn(row, 1, lang()) : id;
+      return row ? nameOf(row, lang()) : id;
     },
     // (1.13.0) the community skins on this phone changed (store.js): their list again, and her in what she wears
     async refreshCommunity() {

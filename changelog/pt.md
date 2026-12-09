@@ -9,10 +9,116 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **🛠️ Erros corrigidos**
 - **Respostas quando uma IA está cheia:** se ainda não responder, Capri avisa e continua com outra IA disponível ou a gratuita.
 
+## 1.13.11
+
+- **🛠 Erros corrigidos**
+- **Guarda-roupa e loja:** a Capri flutuante já não é desenhada por cima (quase transparente e misturada com as skins) enquanto estão abertos.
+- **Skins de Natal:** o suéter e as botas marrons da Rena (e outras roupas marrons) já não ficam vermelhos e brilhantes.
+- **Skins da comunidade:** se uma skin muda na loja, o seu telefone baixa a nova em vez de manter a antiga.
+- **Skins da comunidade:** as skins de uma mão já não deixam um pedaço de ombro a mais ao lado do braço copiado.
+- **Braço copiado:** em todas as roupas o braço chega ao corpo, sem vão no ombro (guarda-roupa e Capri flutuante).
+- **Skins:** botão «Atualizar minhas skins» na loja, e após cada atualização o app baixa suas skins de novo e limpa o que tinha guardado.
+- **Skins da comunidade:** se uma skin tem os olhos mas um buraco embaixo deles (como a Pegasus), agora ele é preenchido com a base escura do rosto da Capri em vez de ficar transparente.
+- **Personalizar:** o carrossel do guarda-roupa mostra as roupas com o braço colado ao corpo e com o brilho de sempre (a de Natal parecia apagada).
+- **Satélite:** a Capri volta a levantar a mão para o satélite, também com skins de duas mãos.
+
+## 1.13.10
+
+- **🛠 Erros corrigidos**
+- **Skins:** nas miniaturas do guarda-roupa e da loja, o cabelo e o chapéu já não são cortados em cima nem nos lados.
+- **Player:** já não diz «0 músicas» quando você tem músicas; o número atualiza quando a lista carrega.
+
+## 1.13.9
+
+- **🛠 Erros corrigidos**
+- **Só a minha voz:** depois de «Esquecer minha voz», a Capri volta a aprender sua voz com qualquer frase longa, avisa quanto já aprendeu (1 de 3…) e quando terminou.
+
+## 1.13.8
+
+- **✨ Novidades**
+- **Modo live: verificar a conexão:** um botão nos Ajustes para a Capri te dizer em voz alta se o chat da sua live conecta, ou por que não.
+- **Modo live: só o que você quiser:** escolha um prefixo (por exemplo `#`) para ela responder só aos comentários que começam com ele, e quem ela escuta: todos, moderadores, inscritos ou seguidores (na Twitch, Kick e YouTube).
+- **Kick no modo live:** cole o link do seu canal da Kick, sem chave, e a Capri lê o chat.
+- **🛠 Erros corrigidos**
+- **TikTok no modo live:** o TikTok não permite ler o chat sem chave, então a Capri lê os comentários que aparecem na sua tela. Antes ela não lia nada e dizia que você não estava ao vivo.
+
+## 1.13.7
+
+- **🛠 Erros corrigidos**
+- **Mensagens longas:** a Capri agora lê as mensagens longas do chat por inteiro (antes parava nas primeiras frases).
+- **Números:** valores como 1.234 ou 3,5 são lidos como um número só e não são mais cortados ao meio.
+- **Voz da Capri:** se a conexão cai por um instante, ela tenta de novo em vez de cortar a resposta ou trocar um tempo para a voz do celular.
+- **Microfone:** a Capri entende melhor vozes baixas ou distantes.
+
+## 1.13.6
+
+- **🛠 Erros corrigidos**
+- **Olha minha tela agora:** agora tira a foto da tela em que você estava, e não do menu da Capri; a espera que você escolhe conta depois da permissão de captura, e a Capri espera um instante o aviso fechar antes de capturar.
+- **Som de outros apps:** os stickers com som do WhatsApp e outros sons curtos não ficam mais mudos quando a Capri abre o microfone.
+- **«Só a minha voz»:** enquanto a Capri ainda não conhece sua voz, ela responde a todos normalmente (não fica mais sem responder) e explica uma vez como ensiná-la.
+
+## 1.13.5
+
+- **🛠 Erros corrigidos**
+- **Skins da comunidade:** as skins que já vêm com os dois braços não mostram mais um terceiro braço; aparecem como foram desenhadas.
+
+## 1.13.4
+
+- **🛠 Erros corrigidos**
+- **«Oye Capri» não inventa mais ordens:** com barulho ou vídeos ao fundo ela não escreve mais coisas como «alarme alarme alarme» nem faz algo sem você pedir.
+- **«Só a minha voz»:** agora você ensina sua voz de propósito (diga «Capri, oi» 3 vezes, sem TV nem vídeos tocando) e ela não aprende mais a voz de um vídeo; até te conhecer, ignora todo mundo. Quem já tinha ativado ensina a voz mais uma vez.
+- **Frases completas ao falar com ela:** uma pausa curta no meio da frase não corta mais o resto.
+- **Outros apps com a Capri ligada:** o som de outros apps e os stickers com som do WhatsApp voltam a ser ouvidos.
+- **Chamadas e Android Auto:** a Capri solta o microfone na hora quando entra ou você faz uma chamada, e quando o carro está conectado; chega de som duplo ou da outra pessoa ouvir a própria voz.
+- **Música:** «abre meu app de música» funciona, e «toca música de…» usa o app de música que você escolheu em vez de abrir o YouTube. Agora é uma configuração só.
+- **Skins da comunidade:** skins com cabelo vermelho, como a do Ichigo, não se enchem mais de pontinhos brancos nem mudam de cor; ficam como foram desenhadas.
+- **Transmitir para a TV:** funciona com qualquer TV, mesmo que só espelhe a tela do celular (Smart View, Chromecast): o rosto dela ocupa a tela, e há um botão «Conectar a uma TV».
+- **IA ocupada:** o aviso quando a IA gratuita está lotada agora explica o que houve e o que fazer (esperar alguns segundos ou conectar sua própria chave grátis).
+- **Círculo para pesquisar:** se a Capri ainda não consegue ver sua tela, agora ela avisa e pede a permissão em vez de não fazer nada.
+
+## 1.13.3
+
+- **🛠 Erros corrigidos**
+- **Músicas e áudios no chat:** agora você pode mandar qualquer música (MP3, M4A, FLAC, OGG…), de qualquer tamanho, e ela escuta; antes dizia que não conseguia ler esse tipo de arquivo.
+- **Olhar minha tela:** o botão do chat voltou a funcionar; antes ficava azul e nada acontecia.
+- **Aba Música:** ao adicionar músicas, o seletor de arquivos também mostra as que o telefone guarda com outro tipo de áudio.
+- **Biblioteca completa:** todas as suas músicas aparecem, não só as primeiras 60; um botão embaixo mostra mais.
+
+## 1.13.2
+
+- **🛠 Erros corrigidos**
+- **Guarda-roupa:** o vestido gótico agora aparece inteiro do lado direito; faltava uma parte da saia.
+- **Skins de 1 mão:** ao usar uma skin como a Ichigo, a manga do segundo braço agora é tão larga quanto a do primeiro.
+
+## 1.13.1
+
+- **🛠 Erros corrigidos**
+- **Loja da comunidade:** as skins que vêm com um só braço, como a Ichigo, agora aparecem com os dois braços na loja.
+- **Skins com os dois braços:** se quem desenhou já fez as duas mãos, a Capri respeita as dela e não acrescenta uma a mais (na loja e ao usar).
+- **Atualizar a loja:** deslize para baixo na loja da comunidade para recarregar a lista.
+
 ## 1.13.0
 
 - **✨ Novidades**
-- **Loja de skins da comunidade:** no Guarda-roupa dela, um botão novo abre skins feitas pela comunidade. Cada uma mostra quem desenhou e se foi feita com IA ou à mão, e você pode dar seu coração. Ordene por mais votadas ou mais recentes. Só aparece uma prévia leve: a skin completa é baixada quando você a adiciona, e aí fica nas roupas dela para vestir quando quiser.
+- **Loja de skins da comunidade:** em Personalizar há skins feitas pela comunidade. Cada uma mostra quem a desenhou e se foi feita à mão ou com IA; dê seu coração, ordene por mais votadas ou mais recentes, busque pelo nome e adicione a que quiser (só ela é baixada). Desenhou uma? Envie pelo formulário da web, que abre a partir da loja.
+- **Modo Natal (opcional):** neve, luzinhas e frases natalinas com a voz dela. Ao atualizar, ela pergunta se você quer.
+- **Guarda-roupa renovado:** quatro novos trajes natalinos (suéter, rena, Papai Noel e quebra-nozes), acessórios de Natal para qualquer conjunto, efeitos animados (neve, luzes, estrelas, corações, pétalas, chuva de código e glitch), filtros por categoria e selo «Novo».
+- **3 minijogos novos:** Pegue os presentes, Fusão e Corrida de dados.
+- **Scanner de segurança (Funções):** verifica seus apps e os arquivos que escolher sem pedir permissões perigosas. Avisa sobre sinais de alerta e, com sua chave grátis do VirusTotal, consulta se scanners conhecidos os marcam (só a impressão digital é enviada, nunca o arquivo). Nunca apaga nem bloqueia nada e não é um antivírus completo.
+- **Busca e menus mais organizados:** no topo há uma busca que encontra qualquer ajuste, função, comando ou traje e leva você direto. As telas longas começam recolhidas e «Comandos» fica em Novidades.
+- **Ela te entende muito melhor:** corrige comandos mal ouvidos («maja el volumen»), entende mais formas de pedir cada coisa e lida melhor com ruído. Opcional: um modelo Whisper na nuvem (com sua própria chave do Groq ou da OpenAI) para o que você pede depois de dizer o nome dela.
+- **Falar ao vivo:** o botão 🎙 do Chat deixa você conversar com a Capri como numa chamada, e você pode interrompê-la. Escolha o microfone e por onde sai a voz dela (alto-falante ou fones).
+- **Voz mais rápida e 200 frases novas com a voz dela** (55 de Natal), em espanhol e inglês; elas são baixadas sozinhas ao abrir o app.
+- **Tudo por voz:** casa inteligente com Home Assistant («apague as luzes»), alarmes e temporizadores, ligações, notícias do dia e clima.
+- **Círculo para pesquisar e foto no chat:** circule algo na tela ou envie uma foto e a Capri diz o que é, traduz ou manda para o Google Lens.
+- **Sua conta guarda mais:** as skins da comunidade, o modo Natal e seus ajustes acompanham você em outro dispositivo.
+- **Música:** player renovado com suas listas do Spotify e áudio local; busque músicas no TIDAL e no Deezer.
+- **GPT Live (voz em tempo real, com sua chave da OpenAI):** você fala com a Capri em voz alta, em tempo real, e pode interrompê-la quando quiser. Só começa quando você pede.
+- **E mais:** suporte a Chromebook, como ela se dirige a você (pronomes e personalidade), pausa rápida, notificações lidas em voz alta, projetar em outra tela, voz do ElevenLabs e Ultra leve automático em celulares modestos.
+- **🛠️ Erros corrigidos**
+- O app fecha menos sozinho e agora dá para aceitar a permissão de captura de tela.
+- O ícone de um app desinstalado não fica mais flutuando na tela.
+- A voz descarta áudio danificado antes de reproduzi-lo.
 
 ## 1.12.4
 

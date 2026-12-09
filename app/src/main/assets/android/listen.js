@@ -5,7 +5,13 @@
 // her AI. She shows her answer in her panel and says it out loud.
 
 import { extraAsk } from './asks.js';
+import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
+import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
+import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
+import { parseCall, decide } from './call-core.js';
+import { parseClock, timeLabel, durationLabel } from './clock-core.js'; // (1.14.0) alarms and timers // (1.14.0) "llama a mamá": who, out of your contacts
+import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
 // (1.12.0) answering a chat from its notification, without opening the app
 const REPLY_ASK = /^(?:resp[oó]nde(?:le)?|contesta(?:le)?|reply|answer|r[ée]ponds|responda|responde|ответь|trả lời|返信して|antworte|rispondi)\s+(?:a |à |to |para |an |ae? )?(.{1,40}?)\s*(?:que |that |qu['’]|:|,)\s*(.+)$/iu;
 const REPLIED = {
@@ -20,6 +26,30 @@ const REPLIED = {
   it: { ok: 'Fatto, ho risposto a {who}.', no: 'Non trovo quella chat nelle notifiche. Il messaggio deve essere ancora lì.' },
 };
 // (1.12.0) a song playing near you
+// (1.13.0, community: "que escuche el audio de los videos") "escucha este video": she hears what's playing on the phone
+const VIDEO_ASK = /(?:escucha|oye|qu[ée] (?:dice|dicen)(?: en)?) (?:este|ese|el) v[ií]deo|listen to (?:this|that|the) video|what(?:'s| is| are) (?:they|he|she) saying in (?:this|that|the) video|[ée]coute (?:cette|la) vid[ée]o|(?:escuta|ouve) (?:esse|este|o) v[ií]deo|послушай (?:это )?видео|nghe (?:video|clip) (?:này|đó)|この動画(?:を)?(?:聞いて|聴いて)|h[öo]r (?:dir )?(?:das|dieses) video an|ascolta (?:questo|il) video/iu;
+// (1.13.0, community: "Capri, canta") a few little songs of her own, for cheering you up (original lines, no one's lyrics)
+// (1.13.0, Emma: "más control del teléfono") the ringer by voice: vibrate or normal sound (Android lets any app do these two)
+const RINGER_VIBRATE = /(?:pon(?:te|lo)?|activa|cambia) (?:el (?:tel[ée]fono|celular|m[oó]vil) )?(?:en |a )?(?:modo )?vibraci[oó]n|(?:put|set|switch) (?:the |my )?(?:phone )?(?:to |on )?vibrate|mets? (?:le t[ée]l[ée]phone )?en (?:mode )?vibreur|(?:p[oô]e|coloca) (?:o celular )?(?:no |em )?(?:modo )?vibra[cç][aã]o|поставь на вибрацию|chuyển sang rung|バイブにして|auf vibration|in vibrazione/iu;
+const RINGER_NORMAL = /(?:quita(?:r)? la vibraci[oó]n|sonido normal|activa el sonido|pon(?:te)? (?:el )?sonido)|(?:ring|sound) (?:back )?on|turn (?:the )?sound on|son normal|remets? le son|som normal|включи звук|bật chuông|音を戻して|ton an|suoneria normale/iu;
+const RINGER_SAY = {
+  es: ['Listo, en vibración.', 'Sonido normal otra vez.', 'No pude cambiarlo.'], en: ['Done, on vibrate.', 'Normal sound again.', 'I couldn’t change it.'],
+  fr: ['Voilà, en vibreur.', 'Son normal de nouveau.', 'Je n’ai pas pu le changer.'], pt: ['Pronto, em vibração.', 'Som normal de novo.', 'Não consegui mudar.'],
+  ru: ['Готово, вибрация.', 'Звук снова включён.', 'Не получилось.'], vi: ['Xong, chế độ rung.', 'Đã bật chuông lại.', 'Mình không đổi được.'],
+  ja: ['バイブにしたよ。', '音を戻したよ。', '変えられなかった。'], de: ['Erledigt, Vibration.', 'Wieder normaler Ton.', 'Das ging nicht.'], it: ['Fatto, in vibrazione.', 'Suoneria normale di nuovo.', 'Non ci sono riuscita.'],
+};
+const SING_ASK = /(?:^|[^\p{L}])(?:c[aá]ntame(?: algo)?|canta(?:me)?(?: algo)?|puedes cantar|sing(?: me)?(?: something| a song)?|chante(?:-moi)?(?: quelque chose)?|canta(?: pra mim| algo)?|спой(?:\s+мне)?(?: что-нибудь)?|hát đi|hát cho mình nghe|歌って|sing(?:e)?(?: mir)? (?:was|etwas|ein lied)|canta(?:mi)?(?: qualcosa)?)(?![\p{L}])/iu;
+const SING = {
+  es: ['♪ La, la, la… Night City duerme y yo despierta, tú y yo, choom, la noche es nuestra ♪', '♪ Una estrella en el neón, un abrazo de ciudad, si hoy te pesa el corazón, yo te canto, ya verás ♪', '♪ Tararí, tarará, tu día va a mejorar, un paso, otro más, y sonríes sin pensar ♪'],
+  en: ['♪ La, la, la… Night City sleeps and I stay up, you and me, choom, the night is ours ♪', '♪ A star in the neon, a hug from the town, if your heart feels heavy, I’ll sing it down ♪', '♪ Tra-la-la, tra-la-la, your day will get better, one step, then another, and you’ll smile without noticing ♪'],
+  fr: ['♪ La, la, la… Night City dort et moi je veille, toi et moi, choom, la nuit est à nous ♪', '♪ Une étoile dans le néon, un câlin de la ville, si ton cœur est lourd, je chante pour lui ♪', '♪ Tra-la-la, tra-la-la, ta journée ira mieux, un pas, un autre pas, et tu souris sans y penser ♪'],
+  pt: ['♪ Lá, lá, lá… Night City dorme e eu fico acordada, você e eu, choom, a noite é nossa ♪', '♪ Uma estrela no neon, um abraço da cidade, se o coração pesar, eu canto pra você ♪', '♪ Trá-lá-lá, trá-lá-lá, seu dia vai melhorar, um passo, mais um passo, e você sorri sem notar ♪'],
+  ru: ['♪ Ла-ла-ла… Найт-Сити спит, а я не сплю, ты и я, чум, эта ночь наша ♪', '♪ Звезда в неоне, объятия города, если на сердце тяжело — я спою тебе ♪', '♪ Тра-ла-ла, тра-ла-ла, день станет лучше, шаг, ещё шаг, и ты улыбнёшься ♪'],
+  vi: ['♪ La, la, la… Night City ngủ rồi, mình thức, bạn và mình, choom, đêm nay là của ta ♪', '♪ Một vì sao trong ánh neon, một cái ôm của thành phố, nếu lòng bạn nặng trĩu, mình hát cho bạn nghe ♪', '♪ Tra-la-la, tra-la-la, ngày của bạn sẽ khá hơn, một bước, thêm một bước, rồi bạn mỉm cười ♪'],
+  ja: ['♪ ラ・ラ・ラ… ナイトシティは眠って、私は起きてる。あなたと私、チューム、夜は私たちのもの ♪', '♪ ネオンの星、街の抱擁、心が重い日は、私が歌ってあげる ♪', '♪ トラ・ラ・ラ、今日はきっと良くなる。一歩、また一歩、気づけば笑顔 ♪'],
+  de: ['♪ La, la, la… Night City schläft und ich bin wach, du und ich, Choom, die Nacht gehört uns ♪', '♪ Ein Stern im Neon, eine Umarmung der Stadt, wenn dein Herz schwer ist, sing ich es leicht ♪', '♪ Tra-la-la, tra-la-la, dein Tag wird besser, ein Schritt, noch ein Schritt, und du lächelst ohne es zu merken ♪'],
+  it: ['♪ La, la, la… Night City dorme e io veglio, io e te, choom, la notte è nostra ♪', '♪ Una stella nel neon, un abbraccio della città, se il cuore pesa, canto io per te ♪', '♪ Tra-la-la, tra-la-la, la tua giornata andrà meglio, un passo, un altro passo, e sorridi senza accorgertene ♪'],
+};
 const SONG_ASK = /qu[ée] canci[oó]n (?:es|suena)|c[oó]mo se llama (?:esta|la) canci[oó]n|what song is (?:this|that|playing)|name (?:this|that) song|quelle (?:est cette )?chanson|que m[uú]sica [ée] essa|qual [ée] essa m[uú]sica|что (?:это )?за песня|bài (?:hát )?gì đây|この曲(?:は)?何|was ist das für ein (?:lied|song)|welches lied|che canzone [èe]/iu;
 import { on, send, call } from './native.js';
 import { clean, mood } from '../capri/src/renderer/js/chat.js';
@@ -52,6 +82,12 @@ const WORDS = {
     settings: "Te abro los ajustes.",
     closet: "Te abro mi vestuario. ¿Qué me pongo?",
     call: "Te abro el teléfono{who}.",
+    callTo: 'Llamo a {who}: te abro el teléfono con el número listo.',
+    callPerm: 'Para llamar por nombre necesito ver tus contactos. Te pedí el permiso en la app; dilo otra vez cuando lo des.',
+    callNone: 'No encontré a «{who}» en tus contactos.',
+    callMany: '¿A cuál? Tengo {opts}. Dime el nombre completo.',
+    alarmSet: 'Listo, te pongo una alarma a las {time}.',
+    timerSet: 'Listo, temporizador de {dur}.',
     cant: "Eso no lo pude hacer en tu teléfono.",
     help: "Puedo decirte la hora, poner música, abrir apps, poner temporizadores y recordatorios, mirar tu pantalla, bailar… La lista completa está en la app, pestaña Comunidad.",
     nameFirst: 'Di mi nombre primero, «Capri, …», y lo hago.', // (1.12.0) a request heard without her name
@@ -83,6 +119,12 @@ const WORDS = {
     settings: "Opening the settings.",
     closet: "Here's my wardrobe. What should I wear?",
     call: "Opening your phone app{who}.",
+    callTo: 'Calling {who}: opening your phone with the number ready.',
+    callPerm: 'To call by name I need to see your contacts. I asked for the permission in the app; say it again once you allow it.',
+    callNone: 'I couldn’t find “{who}” in your contacts.',
+    callMany: 'Which one? I have {opts}. Tell me the full name.',
+    alarmSet: 'Done, alarm set for {time}.',
+    timerSet: 'Done, timer set for {dur}.',
     cant: "I couldn't do that on your phone.",
     help: "I can tell you the time, play music, open apps, set timers and reminders, look at your screen, dance… The full list is in the app, Community tab.",
     nameFirst: 'Say my name first, “Capri, …”, and I\'ll do it.', // (1.12.0) a request heard without her name
@@ -114,6 +156,12 @@ const WORDS = {
     settings: "Je t’ouvre les réglages.",
     closet: "Voilà ma garde-robe. Je mets quoi ?",
     call: "Je t’ouvre le téléphone{who}.",
+    callTo: 'J’appelle {who} : j’ouvre le téléphone avec le numéro prêt.',
+    callPerm: 'Pour appeler par nom, j’ai besoin de voir tes contacts. Je t’ai demandé l’autorisation dans l’appli ; redis-le une fois accordée.',
+    callNone: 'Je n’ai pas trouvé « {who} » dans tes contacts.',
+    callMany: 'Lequel ? J’ai {opts}. Dis-moi le nom complet.',
+    alarmSet: 'C’est fait, réveil réglé à {time}.',
+    timerSet: 'C’est fait, minuteur de {dur}.',
     cant: "Je n’ai pas pu le faire sur ton téléphone.",
     help: "Je peux te dire l’heure, mettre de la musique, ouvrir des applis, lancer des minuteurs et des rappels, regarder ton écran, danser… La liste complète est dans l’appli, onglet Communauté.",
     nameFirst: 'Dis mon nom d’abord, « Capri, … », et je le fais.', // (1.12.0) a request heard without her name
@@ -145,6 +193,12 @@ const WORDS = {
     settings: "Abrindo os ajustes.",
     closet: "Abri meu guarda-roupa. O que eu visto?",
     call: "Abrindo o telefone{who}.",
+    callTo: 'Ligando para {who}: abro o telefone com o número pronto.',
+    callPerm: 'Para ligar pelo nome preciso ver seus contatos. Pedi a permissão no app; diga de novo quando liberar.',
+    callNone: 'Não achei «{who}» nos seus contatos.',
+    callMany: 'Qual deles? Tenho {opts}. Me diga o nome completo.',
+    alarmSet: 'Pronto, alarme para as {time}.',
+    timerSet: 'Pronto, temporizador de {dur}.',
     cant: "Não consegui fazer isso no seu celular.",
     help: "Posso dizer as horas, tocar música, abrir apps, pôr timers e lembretes, olhar sua tela, dançar… A lista completa está no app, aba Comunidade.",
     nameFirst: 'Diz meu nome primeiro, “Capri, …”, e eu faço.', // (1.12.0) a request heard without her name
@@ -176,6 +230,12 @@ const WORDS = {
     settings: "Открываю настройки.",
     closet: "Открываю гардероб. Что мне надеть?",
     call: "Открываю звонилку{who}.",
+    callTo: 'Звоню: {who}. Открываю звонилку с готовым номером.',
+    callPerm: 'Чтобы звонить по имени, мне нужны твои контакты. Я запросила разрешение в приложении; скажи ещё раз, когда разрешишь.',
+    callNone: 'Не нашла «{who}» в контактах.',
+    callMany: 'Кого именно? Есть {opts}. Назови полное имя.',
+    alarmSet: 'Готово, будильник на {time}.',
+    timerSet: 'Готово, таймер на {dur}.',
     cant: "Не получилось сделать это на телефоне.",
     help: "Могу сказать время, включить музыку, открыть приложения, поставить таймер и напоминание, посмотреть на экран, потанцевать… Полный список в приложении, вкладка «Сообщество».",
     nameFirst: 'Сначала скажи моё имя: «Капри, …», и я сделаю.', // (1.12.0) a request heard without her name
@@ -207,6 +267,12 @@ const WORDS = {
     settings: 'Mở cài đặt.',
     closet: 'Đây là tủ đồ của mình. Mình nên mặc gì?',
     call: 'Mở ứng dụng điện thoại{who}.',
+    callTo: 'Gọi {who}: mình mở điện thoại với số đã nhập sẵn.',
+    callPerm: 'Để gọi theo tên, mình cần xem danh bạ. Mình đã xin quyền trong ứng dụng; bạn nói lại sau khi cho phép nhé.',
+    callNone: 'Mình không thấy «{who}» trong danh bạ.',
+    callMany: 'Người nào? Mình có {opts}. Bạn nói tên đầy đủ nhé.',
+    alarmSet: 'Xong, đã đặt báo thức lúc {time}.',
+    timerSet: 'Xong, đã đặt hẹn giờ {dur}.',
     cant: 'Mình không làm được việc đó trên điện thoại của bạn.',
     help: 'Mình có thể nói giờ, phát nhạc, mở ứng dụng, đặt hẹn giờ và nhắc nhở, nhìn màn hình, nhảy… Danh sách đầy đủ ở trong ứng dụng, tab Cộng đồng.',
     nameFirst: 'Gọi tên mình trước, “Capri, …”, rồi mình làm ngay.', // (1.12.0) a request heard without her name
@@ -238,6 +304,12 @@ const WORDS = {
     settings: '設定を開くね。',
     closet: 'わたしのワードローブだよ。何を着ようか？',
     call: '電話アプリを開くね{who}。',
+    callTo: '{who}に電話するね。番号を入れて電話アプリを開くよ。',
+    callPerm: '名前で電話するには連絡先が必要。アプリで許可をお願いしたから、許可したらもう一度言ってね。',
+    callNone: '連絡先に「{who}」は見つからなかったよ。',
+    callMany: 'どの人？{opts}がいるよ。フルネームで言ってね。',
+    alarmSet: '了解、{time}にアラームをセットしたよ。',
+    timerSet: '了解、{dur}のタイマーをセットしたよ。',
     cant: 'あなたのスマホではそれができなかった。',
     help: '時間を教えたり、音楽をかけたり、アプリを開いたり、タイマーやリマインダーをセットしたり、画面を見たり、踊ったりできるよ…全部のリストはアプリの「コミュニティ」タブにあるよ。',
     nameFirst: '先にわたしの名前を呼んで。「カプリ、…」ってね。そしたらやるよ。', // (1.12.0) a request heard without her name
@@ -269,6 +341,12 @@ const WORDS = {
     settings: 'Ich öffne die Einstellungen.',
     closet: 'Hier ist mein Kleiderschrank. Was soll ich anziehen?',
     call: 'Ich öffne deine Telefon-App{who}.',
+    callTo: 'Ich rufe {who} an: Ich öffne das Telefon mit fertiger Nummer.',
+    callPerm: 'Um nach Namen anzurufen, muss ich deine Kontakte sehen. Ich habe die Berechtigung in der App angefragt; sag es nochmal, sobald du sie erteilt hast.',
+    callNone: 'Ich habe „{who}“ in deinen Kontakten nicht gefunden.',
+    callMany: 'Welche? Ich habe {opts}. Sag mir den vollen Namen.',
+    alarmSet: 'Erledigt, Wecker auf {time} gestellt.',
+    timerSet: 'Erledigt, Timer auf {dur} gestellt.',
     cant: 'Das konnte ich auf deinem Handy nicht machen.',
     help: 'Ich kann dir die Uhrzeit sagen, Musik spielen, Apps öffnen, Timer und Erinnerungen stellen, auf deinen Bildschirm schauen, tanzen… Die ganze Liste ist in der App, Tab Community.',
     nameFirst: 'Sag zuerst meinen Namen, „Capri, …“, dann mach ich’s.', // (1.12.0) a request heard without her name
@@ -300,6 +378,12 @@ const WORDS = {
     settings: 'Apro le impostazioni.',
     closet: 'Ecco il mio guardaroba. Cosa metto?',
     call: 'Apro l’app Telefono{who}.',
+    callTo: 'Chiamo {who}: apro il telefono con il numero pronto.',
+    callPerm: 'Per chiamare per nome devo vedere i tuoi contatti. Ho chiesto il permesso nell’app; ridillo quando lo dai.',
+    callNone: 'Non ho trovato «{who}» nei tuoi contatti.',
+    callMany: 'Quale? Ho {opts}. Dimmi il nome completo.',
+    alarmSet: 'Fatto, sveglia alle {time}.',
+    timerSet: 'Fatto, timer di {dur}.',
     cant: 'Non sono riuscita a farlo sul tuo telefono.',
     help: 'Posso dirti l’ora, mettere musica, aprire app, impostare timer e promemoria, guardare il tuo schermo, ballare… La lista completa è nell’app, scheda Community.',
     nameFirst: 'Prima di’ il mio nome, «Capri, …», e lo faccio.', // (1.12.0) a request heard without her name
@@ -341,12 +425,11 @@ const MOVES = [
   ['wake', /^(?:despierta|desp[ií]ertate|wake up|r[ée]veille-toi|acorda|просыпайся|проснись|dậy đi|thức dậy|起きて|wach auf|aufwachen|svegliati)(?![\p{L}])/iu],
 ];
 const PLAY_SOMETHING = /^(?:pon|ponme|reproduce|play|put on|mets|joue|coloca|toca|bota|включи|поставь)\s+(?:(?:algo de|some|de la|un peu de|uma|um pouco de|alguma)\s+)?(?:m[uú]sica|music|musique|музыку|una canci[oó]n|a song|une chanson|uma m[uú]sica)(?:\s+(?:por favor|please|s'il te pla[iî]t|пожалуйста))?[.!]?$/iu;
-const WEATHER_ASK = /qu[ée] tiempo hace|el clima|va a llover|how'?s the weather|what'?s the weather|weather|will it rain|quel temps|la m[ée]t[ée]o|va-t-il pleuvoir|como est[aá] o tempo|previs[ãa]o do tempo|vai chover|какая погода|погод[аы]|будет дождь|thời tiết|trời có mưa|天気|wie ist das wetter|wetter|regnet es|che tempo fa|meteo|pioverà/iu;
+const WEATHER_ASK = /qu[ée] (?:tiempo|clima) hace|(?:el|c[oó]mo (?:est[aá]|va) el) (?:clima|tiempo)|el clima|va a llover|how'?s the weather|what'?s the weather|weather|will it rain|quel temps|la m[ée]t[ée]o|va-t-il pleuvoir|como est[aá] o tempo|previs[ãa]o do tempo|vai chover|какая погода|погод[аы]|будет дождь|thời tiết|trời có mưa|天気|wie ist das wetter|wetter|regnet es|che tempo fa|meteo|pioverà/iu;
 const SHOT_VOICE = /captura(?: de pantalla)?|pantallazo|screenshot|capture d['’]?[ée]cran|print(?: da tela)?|скриншот|снимок экрана|chụp màn hình|スクショ|スクリーンショット|bildschirmfoto|screenshot|cattura (?:lo )?schermo/iu;
 const RADIO_ASK = /(?:wi-?fi|wifi|bluetooth|datos(?: m[oó]viles)?|mobile data|donn[ée]es mobiles|dados m[oó]veis|modo avi[oó]n|airplane mode|mode avion|modo avi[aã]o|ubicaci[oó]n|location|localisation|localiza[çc][ãa]o|gps|nfc|вай-?фай|блютуз|мобильн\p{L}* данн\p{L}*|режим полёта|геолокаци\p{L}*)/iu;
 const RADIO_PAGE = [['bluetooth', /bluetooth|блютуз/i], ['data', /datos|data|donn[ée]es|dados|данн/i], ['airplane', /avi[oó]n|airplane|avion|avi[aã]o|полёт/i], ['location', /ubicaci|location|localis|localiza|gps|геолок/i], ['nfc', /nfc/i], ['wifi', /./]];
 const RADIO_VERB = /prende|enciende|activa|apaga|desactiva|quita|pon|turn|switch|enable|disable|allume|[ée]teins|active|d[ée]sactive|liga|desliga|ativa|desativa|включи|выключи|ajustes|settings|r[ée]glages|configura|настройк/iu;
-const CALL_ASK = /^(?:llama(?:le)? a|marca(?:le)? a|call|phone|appelle|liga(?: para| pra)?|позвони)\s*(.*)$/iu;
 const WARDROBE_ASK = /(?:vest[ií]te|v[ií]stete|c[aá]mbiate de ropa|(?:abre|muestra|ens[eé][ñn]a(?:me)?) (?:tu|el) (?:vestuario|ropa|armario|closet)|tu vestuario|change (?:your )?clothes|get dressed|(?:open|show)(?: me)? your (?:wardrobe|closet|clothes)|your wardrobe|habille[- ]toi|change de v[eê]tements|(?:ouvre|montre)(?:[- ]moi)? ta garde[- ]robe|ta garde[- ]robe|troca de roupa|se veste|(?:abre|mostra)(?: o)? (?:teu|seu) guarda[- ]roupa|guarda[- ]roupa|переоденься|оденься|(?:открой|покажи) (?:свой )?гардероб|гардероб)/iu;
 const HELP_ASK = /^(?:qu[ée] (?:puedes|sabes) hacer|ayuda|comandos|what can you do|help|commands|qu['’]est-ce que tu sais faire|aide|commandes|o que voc[êe] (?:pode|sabe) fazer|ajuda|comandos|что ты умеешь|помощь|команды|bạn làm được gì|trợ giúp|lệnh|何ができる|ヘルプ|コマンド|was kannst du|hilfe|befehle|cosa sai fare|aiuto|comandi)(?![\p{L}])/iu;
 
@@ -377,7 +460,7 @@ export function listen({ toggleVisible, visible }) {
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
     window.dev.voicelines?.stop(); // (1.11.0) whatever she was still saying: you're talking now
     window.dev.chatVoice?.warm?.(); // (1.11.8) her voice starts loading while she works out her answer
-    handle(String(heard?.text || '').replace(NAME, '').trim(), { toggleVisible, visible })
+    handle(pickHeard(heard), { toggleVisible, visible })
       .catch((err) => console.error('[capri] voice', err))
       .finally(() => { busy = 0; });
   });
@@ -385,6 +468,90 @@ export function listen({ toggleVisible, visible }) {
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const fill = (line, vars) => line.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+
+/** (1.14.0) "llama a mamá", spoken or typed: a number goes to the dialer; a name is found in your contacts first. { line, face } */
+export async function placeCall(calling, t) {
+  if (calling.number) {
+    const ok = await call('call:dial', { number: calling.number }).catch(() => null);
+    if (ok === null) return { line: t.cant, face: 'aside' }; // a PC has no phone
+    if (!ok) send('open:url', { url: `tel:${calling.number}` });
+    return { line: fill(t.callTo, { who: calling.number }), face: 'smug' };
+  }
+  if (!calling.who) {
+    send('open:url', { url: 'tel:' });
+    return { line: fill(t.call, { who: '' }), face: 'smug' };
+  }
+  const allowed = await call('contacts:status').catch(() => null);
+  if (allowed === null) return { line: t.cant, face: 'aside' };
+  if (!allowed) {
+    void call('contacts:ask').catch(() => {});
+    return { line: t.callPerm, face: 'aside' };
+  }
+  const found = decide(calling, await call('contacts:list').catch(() => []));
+  if (found.status === 'one') {
+    const ok = await call('call:dial', { number: found.number }).catch(() => false);
+    if (!ok) send('open:url', { url: `tel:${found.number}` });
+    return { line: fill(t.callTo, { who: found.name }), face: 'smug' };
+  }
+  if (found.status === 'many') return { line: fill(t.callMany, { opts: found.options.join(', ') }), face: 'aside' };
+  return { line: fill(t.callNone, { who: calling.whoRaw || calling.who }), face: 'aside' };
+}
+
+/** (1.14.0) "ponme una alarma a las 7" / "temporizador de 5 minutos", spoken or typed: the phone's clock app sets it. { line, face } */
+export async function placeClock(clock, t, locale) {
+  const ok = await call('clock:set', clock).catch(() => null);
+  if (!ok) return { line: t.cant, face: 'aside' };
+  return clock.kind === 'alarm'
+    ? { line: fill(t.alarmSet, { time: timeLabel(clock.hour, clock.minute, locale) }), face: 'smug' }
+    : { line: fill(t.timerSet, { dur: durationLabel(clock.seconds) }), face: 'smug' };
+}
+
+/** For her chat: what you typed as an alarm or a timer, already set (null when it isn't one). */
+export function clockFromText(text, lang) {
+  const clock = parseClock(text);
+  if (!clock) return null;
+  const l = WORDS[lang] ? lang : 'en';
+  return placeClock(clock, WORDS[l], LOCALES[l]);
+}
+
+/** For her chat: what you typed as a call (or null when it isn't one), already placed. */
+export function callFromText(text, lang) {
+  const calling = parseCall(text);
+  if (!calling) return null;
+  return placeCall(calling, WORDS[WORDS[lang] ? lang : 'en']);
+}
+
+/**
+ * (1.14.0, Emma: "mejora totalmente el reconocimiento de voz") The recognizer gives several guesses; the first isn't always the
+ * one that is a command ("desde produce dulce soledad" vs "reproduce dulce soledad"). Each guess is cleaned and repaired,
+ * and the first one that one of her local commands understands wins; otherwise the first guess, as before.
+ */
+function pickHeard(heard) {
+  const main = String(heard?.text || '');
+  const guesses = [main, ...(Array.isArray(heard?.alts) ? heard.alts.map(String) : [])].filter((g, i, all) => g && all.indexOf(g) === i).slice(0, 6);
+  const cleaned = guesses.map((g) => tidy(g.replace(NAME, '').trim()));
+  const dev = window.dev;
+  const lang = WORDS[dev?.brain?.lang] ? dev.brain.lang : 'en';
+  // (1.14.0) each guess also comes as the closed command it nearly is ("maja el volumen" → "baja el volumen"), after all the
+  // guesses as written: a guess that is understood as it is always wins over a suggestion
+  const near = cleaned.map((g) => { try { return snap(g, lang); } catch { return null; } });
+  for (const n of near) if (n && !cleaned.includes(n)) cleaned.push(n);
+  const score = (t) => {
+    if (!t) return 0;
+    try {
+      if (parseClock(t) || parseCall(t) || dev?.home?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
+      if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t)) return 3; // (1.14.0) her own quick answers
+      return repair(t).verb ? 1 : 0;
+    } catch { return 0; }
+  };
+  if (cleaned.length < 2) return cleaned[0] ?? '';
+  let best = 0, bestScore = score(cleaned[0]);
+  for (let i = 1; i < cleaned.length && bestScore < 3; i++) {
+    const sc = score(cleaned[i]);
+    if (sc > bestScore) { best = i; bestScore = sc; }
+  }
+  return cleaned[best];
+}
 
 async function handle(text, { toggleVisible, visible }) {
   const dev = window.dev;
@@ -465,6 +632,18 @@ async function handle(text, { toggleVisible, visible }) {
     const date = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     return answer(fill(t.date, { date }), 'look');
   }
+  // (1.14.0, Emma: "apaga las luces") her house: the lights, the fan, the AC, the TV, the blinds (home.js, Home Assistant).
+  // Before the flashlight: "la lámpara" / "ライト" are a lamp of the house here, unless you said flashlight outright.
+  // ("el clima" as a question is the weather; "la lámpara del celular" is the flashlight)
+  const WEATHER_Q = WEATHER_ASK.test(text) && !/(?:enciende|prende|apaga|pon\b|turn|switch|allume|[ée]teins|liga|desliga|включи|выключи|bật|tắt|つけ|消し|einschalten|ausschalten|accendi|spegni)/iu.test(text);
+  const ON_PHONE = /(?:celular|tel[eé]fono|m[oó]vil|phone|handy|portable|telefon|cellulare|телефон|điện thoại|スマホ|携帯)/iu.test(text) && TORCH.test(text);
+  if (!WEATHER_Q && !ON_PHONE && !/linterna|flashlight|torche|lanterna|фонар|đèn pin|懐中電灯|taschenlampe|torcia/iu.test(text)) {
+    const house = dev.home?.asked?.(text);
+    if (house) {
+      const done = await dev.home.run(house).catch(() => null);
+      if (done?.line) return answer(done.line, done.face);
+    }
+  }
   if (TORCH.test(text)) {
     const want = OFF.test(text) ? false : ON.test(text) ? true : null;
     const res = await Promise.race([call('voice:torch', { on: want }), new Promise((r) => setTimeout(() => r(null), 4000))]).catch(() => null);
@@ -488,6 +667,10 @@ async function handle(text, { toggleVisible, visible }) {
   if (move) return moveFor(move, { capri, answer, t });
 
   // the phone's own things, said plainly
+  if (PICK_ASK.test(text)) {
+    const track = await window.host.musicPick?.(dev.bond).catch(() => null);
+    return answer(track ? `${t.play} ${track.title}.` : t.cant, track ? 'laugh' : 'aside');
+  }
   if (PLAY_SOMETHING.test(text)) {
     const ok = await window.host.media('play').catch(() => false);
     return answer(ok ? t.play : t.cant, ok ? 'laugh' : 'aside');
@@ -501,13 +684,30 @@ async function handle(text, { toggleVisible, visible }) {
     return answer(to ? fill(REPLIED[lang].ok, { who: to }) : REPLIED[lang].no, to ? 'smug' : 'aside');
   }
   // (1.12.0) "¿qué canción es esta?": she listens for a few seconds and tells you (share.js, with Gemini)
+  if (words <= 9 && (RINGER_VIBRATE.test(text) || RINGER_NORMAL.test(text))) {
+    const vibrate = RINGER_VIBRATE.test(text);
+    const ok = await call('pc:do', { action: 'ringer', mode: vibrate ? 'vibrate' : 'normal' }).catch(() => false);
+    const say = RINGER_SAY[lang] || RINGER_SAY.en;
+    return answer(ok ? say[vibrate ? 0 : 1] : say[2], ok ? 'smug' : 'aside');
+  }
+  if (SING_ASK.test(text) && words <= 5) { const set = SING[lang] || SING.en; return answer(set[Math.floor(Math.random() * set.length)], 'laugh'); }
+  if (VIDEO_ASK.test(text) && words <= 10 && dev.share?.video) return dev.share.video(text);
   if (SONG_ASK.test(text) && words <= 10 && dev.share?.song) return dev.share.song(text);
   // (1.12.0) the day's news, said by her (news.js)
   if (NEWS_ASK.test(text) && words <= 10) {
     const news = await newsLine(lang);
     return answer(news.line.replace(/\n/g, ' '), news.ok ? 'smug' : 'aside');
   }
+  // (1.14.0) "mi ciudad es Guadalajara": where her weather is from
+  if (words <= 8) {
+    const city = await setCity(text, lang);
+    if (city) return answer(city.line, city.ok ? 'smug' : 'aside');
+  }
+  // (1.14.0) the weather, said by her (weather.js); her web search only when she can't get it
   if (WEATHER_ASK.test(text) && words <= 10) {
+    answer(t.wait[0], 'aside', text, false);
+    const sky = await weatherLine(text, lang);
+    if (sky.ok) return answer(sky.line, 'smug');
     send('open:url', { url: `https://www.google.com/search?q=${encodeURIComponent(WEATHER_SEARCH[lang])}` });
     return answer(t.weather, 'smug');
   }
@@ -517,11 +717,16 @@ async function handle(text, { toggleVisible, visible }) {
     const ok = await call('pc:do', { action: 'settings', page }).catch(() => false);
     return answer(ok ? (ON.test(text) || OFF.test(text) ? t.radio : t.settings) : t.cant, 'smug');
   }
-  const calling = words <= 6 && CALL_ASK.exec(text);
+  // (1.14.0) an alarm or a timer, in the phone's clock app (before reminders and the rest take "avísame…")
+  const clock = words <= 16 && parseClock(text);
+  if (clock) {
+    const done = await placeClock(clock, t, locale);
+    return answer(done.line, done.face);
+  }
+  const calling = words <= 10 && parseCall(text);
   if (calling) {
-    const who = calling[1].replace(/[.!?]+$/, '').trim();
-    send('open:url', { url: 'tel:' });
-    return answer(fill(t.call, { who: who ? ` (${who})` : '' }), 'smug');
+    const done = await placeCall(calling, t);
+    return answer(done.line, done.face);
   }
   // gamer mode: she says so herself (host.js gamerMode), and her ears rest until it's off
   if (GAMER_ASK.test(text)) return window.host.setConfig({ gamer: true });
@@ -557,7 +762,8 @@ async function handle(text, { toggleVisible, visible }) {
   if (!status.ok) return chat.start(); // nothing to talk with yet: her setup
   panel.say({ kind: 'info', face: 'aside', line: t.thinking, quote: text, hold: null });
   const id = Date.now();
-  const note = `(Note for you, never repeat it: this was said out loud and your answer will be read out loud, so answer in one to three short sentences, plain words, no lists. ${chat.languageNote()})`;
+  const house = dev.home?.brainText || ''; // (1.14.0) her house, when it's connected: her AI may end with a [[home: …]] tag
+  const note = `(Note for you, never repeat it: this was said out loud and your answer will be read out loud, so answer in one to three short sentences, plain words, no lists. ${chat.languageNote()}${house ? ` ${house}` : ''})`;
   const messages = [
     { role: 'system', content: chat.persona() },
     ...chat.history.slice(-20),
@@ -568,6 +774,9 @@ async function handle(text, { toggleVisible, visible }) {
   const res = await window.host.chatSend({ id, messages }).catch((err) => ({ ok: false, error: err.message }))
     .finally(() => waits.forEach(clearTimeout));
   if (!res?.ok) return answer(t.failed, 'wide');
+  // (1.14.0) what her AI turned on or off at home with its tag: done (clean() drops the tag from what's said)
+  const acted = house ? await dev.home.fromAnswer(res.text).catch(() => null) : null;
+  if (acted?.line) return answer(acted.line, acted.face);
   const said = clean(res.text) || '…';
   chat.history.push({ role: 'user', content: text });
   window.dev.chatVoiceSkip = true; // (said by answer(), not again by chatvoice.js)

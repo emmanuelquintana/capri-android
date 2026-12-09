@@ -10,6 +10,7 @@
 
 import { SPRITE } from '../capri/src/renderer/js/sprite.js';
 import { bothArms } from './arms.js';
+import { fxLayer } from './wardrobe-fx.js';
 import { on, send } from './native.js';
 
 const LINES = {
@@ -104,7 +105,7 @@ export function twins({ lang, cfg }) {
   const picture = () => capri.sprite?.image;
 
   function draw() {
-    const { el } = twin;
+    const { cv: el, el: wrap } = twin;
     const { w, h } = size();
     const dpr = Math.min(window.devicePixelRatio || 1, window.capriLite ? 1.25 : 2);
     if (el.width !== Math.round(w * dpr)) {
@@ -112,8 +113,21 @@ export function twins({ lang, cfg }) {
       el.height = Math.round(h * dpr);
       el.style.width = `${w}px`;
       el.style.height = `${h}px`;
+      wrap.style.width = `${w}px`;
+      wrap.style.height = `${h}px`;
       twin.drawn = null;
     }
+    // (1.13.0, Emma: «que se vea igual que la principal») her aura, her see-through and her effect, on the twin too
+    const hers = document.getElementById('sprite');
+    if (hers) {
+      if (el.style.filter !== hers.style.filter) el.style.filter = hers.style.filter;
+      el.style.opacity = hers.style.opacity;
+      el.classList.toggle('is-psycho', hers.classList.contains('is-psycho'));
+    }
+    try {
+      twin.fx ||= fxLayer(wrap, { paused: () => Boolean(cfg().saver && cfg().saverOn) });
+      twin.fx.set(cfg().look?.fx || 'none');
+    } catch {}
     const img = picture();
     if (!img || twin.drawn === img) return;
     twin.drawn = img;
@@ -246,23 +260,98 @@ export function twins({ lang, cfg }) {
     el.addEventListener('touchcancel', end, { passive: true });
   }
 
+
+  // red lightning between two points of the screen, and the screen shaking. Ultra ligero, the lite mode and
+  // «reducir animaciones» get a quick flash only (no shake, no bolt drawn over the whole screen).
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || window.capriLite || cfg().perfMode === 'ultra';
+  function quake() {
+    if (still()) return;
+    const b = document.body;
+    b.classList.remove('is-quake');
+    void b.offsetWidth;
+    b.classList.add('is-quake');
+    setTimeout(() => b.classList.remove('is-quake'), 460);
+  }
+  function bolt(a, b) {
+    quake();
+    if (still()) return;
+    const cvs = document.createElement('canvas');
+    cvs.className = 'twin-bolt';
+    const k = Math.min(window.devicePixelRatio || 1, 2);
+    cvs.width = Math.round(innerWidth * k);
+    cvs.height = Math.round(innerHeight * k);
+    document.body.append(cvs);
+    const g = cvs.getContext('2d');
+    g.scale(k, k);
+    // a jagged path from a to b, with a couple of forks
+    const path = (p, q, spread, n) => {
+      const pts = [p];
+      for (let i = 1; i < n; i++) {
+        const u = i / n;
+        const nx = -(q.y - p.y), ny = q.x - p.x;
+        const l = Math.hypot(nx, ny) || 1;
+        const j = (Math.random() - 0.5) * 2 * spread * Math.sin(Math.PI * u);
+        pts.push({ x: p.x + (q.x - p.x) * u + (nx / l) * j, y: p.y + (q.y - p.y) * u + (ny / l) * j });
+      }
+      pts.push(q);
+      return pts;
+    };
+    const main = path(a, b, 46 * scale(), 9);
+    const forks = [2, 4, 6].map((i) => path(main[i], { x: main[i].x + (Math.random() - 0.5) * 160, y: main[i].y + (Math.random() - 0.5) * 160 }, 18, 4));
+    const sparks = Array.from({ length: 16 }, () => { const m = main[Math.floor(Math.random() * main.length)]; return { x: m.x, y: m.y, vx: (Math.random() - 0.5) * 260, vy: (Math.random() - 0.7) * 260 }; });
+    const t0 = performance.now();
+    const line = (pts, w, col) => { g.beginPath(); pts.forEach((q, i) => (i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y))); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
+    const frame = (now) => {
+      const u = (now - t0) / 340;
+      g.clearRect(0, 0, innerWidth, innerHeight);
+      if (u >= 1) return cvs.remove();
+      const flick = u < 0.15 || (u > 0.3 && u < 0.45) || u > 0.6 ? 1 : 0.35; // (it flickers, then dies)
+      g.globalAlpha = flick * (1 - u * 0.6);
+      g.lineJoin = 'round';
+      g.shadowColor = '#ff1a3c';
+      g.shadowBlur = 22;
+      line(main, 8, '#ff1a3c');
+      forks.forEach((f) => line(f, 4, '#ff1a3c'));
+      g.shadowBlur = 8;
+      line(main, 3, '#fff2f4');
+      g.shadowBlur = 0;
+      g.globalAlpha = 1 - u;
+      g.fillStyle = '#ff5a70';
+      for (const sp of sparks) g.fillRect(sp.x + sp.vx * u, sp.y + sp.vy * u + 220 * u * u, 3, 3);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
   /** Two of her: the twin steps out toward `toward` (a screen x), or the roomier side. */
   function split(toward = null) {
     if (twin) return false;
     if (capri.hidden || capri.stowed || cfg().icon || !picture()) return false;
-    const el = document.createElement('canvas');
-    el.className = 'capri-twin is-in';
+    const el = document.createElement('div');
+    el.className = 'capri-twin';
+    el.style.opacity = '0';
+    const cv = document.createElement('canvas');
+    cv.style.display = 'block';
+    el.append(cv);
     const say = document.createElement('div');
     say.className = 'twin-say';
     say.hidden = true;
     document.body.append(el, say);
     const side = toward != null ? Math.sign(toward - capri.pos.x) || 1 : capri.pos.x > innerWidth / 2 ? -1 : 1;
-    twin = { el, say, x: capri.pos.x, y: capri.pos.y, dir: capri.facing || 1, state: 'walk', until: performance.now() + 6000, bob: 0 };
+    twin = { el, cv, say, x: capri.pos.x, y: capri.pos.y, dir: capri.facing || 1, state: 'walk', until: performance.now() + 6000, bob: 0 };
     twin.target = Math.max(60, Math.min(innerWidth - 60, capri.pos.x + side * (160 * scale() + 60)));
     bindTouch(el);
     draw();
+    // (1.13.0, Emma: ella se transporta en forma de rayo) the twin is shot out of her as a red lightning bolt
+    const from = { x: capri.pos.x, y: capri.pos.y - 150 * scale() };
+    twin.x = twin.target;
+    twin.y = capri.floor ?? innerHeight;
     place();
-    capri.flash?.([[0.21, 1, 0.48], [0.08, 0.06, 0.11]]);
+    bolt(from, { x: twin.x, y: twin.y - 150 * scale() });
+    setTimeout(() => { if (twin && twin.el === el) el.style.opacity = ''; }, 140);
+    // (1.13.0, Emma: «dos Capri grandes a la vez»): the twin is a game, not a second life: she goes home by herself after a minute
+    twin.homeTimer = setTimeout(() => merge(true), 60000);
+    capri.flash?.([[1, 0.13, 0.32], [0.1, 0.02, 0.05]]);
     send('overlay:haptic');
     lastT = 0;
     requestAnimationFrame(tick);
@@ -275,13 +364,16 @@ export function twins({ lang, cfg }) {
   function merge(show = true) {
     if (!twin) return false;
     const { el, say } = twin;
+    if (show) bolt({ x: twin.x, y: twin.y - 150 * scale() }, { x: capri.pos.x, y: capri.pos.y - 150 * scale() }); // (and back as a bolt)
+    twin.fx?.set('none');
     clearTimeout(twin.sayTimer);
+    clearTimeout(twin.homeTimer);
     twin = null;
     say.remove();
     el.classList.add('is-out');
     setTimeout(() => el.remove(), 260);
     if (show) {
-      capri.flash?.([[0.21, 1, 0.48], [0.08, 0.06, 0.11]]);
+      capri.flash?.([[1, 0.13, 0.32], [0.1, 0.02, 0.05]]);
       window.dev?.panel?.say({ kind: 'chat', face: 'laugh', line: pick(t().merge), hold: 3500 });
     }
     return true;

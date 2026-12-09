@@ -19,6 +19,7 @@
 // from ever moving like this); they're drawn in her own suit, and the outfit is back when she's done.
 
 import { on, send } from './native.js';
+import { reducedMotion } from '../capri/src/renderer/js/util.js';
 
 const POSES = new URL('../../assets/capri/poses/', location.href).href;
 const ANIMS = new URL('../../assets/capri/anims/', location.href).href;
@@ -71,7 +72,7 @@ export function poses({ cfg, wardrobe }) {
     }
     write('capri.animOn', null);
   }
-  const animsOff = () => Boolean(window.capriSaving) || Date.now() - (read('capri.animOff') || 0) < 72 * H;
+  const animsOff = () => reducedMotion.still || Boolean(window.capriSaving) || Date.now() - (read('capri.animOff') || 0) < 72 * H;
   let now = null; // { name, el, timer, until, onEnd, at }
 
   // (1.10.0) while a drawing of her is on, her real self is hidden: it isn't drawn again and again
@@ -91,7 +92,7 @@ export function poses({ cfg, wardrobe }) {
   // (in gamer mode she's lying around in her corner already, and while you chat she may think: fine too;
   // and something that just happened to her (`now`) cuts into whatever move she was making)
   const free = ({ lying = false, chat = false, now: right = false } = {}) => !capri.hidden && !capri.stowed && !capri.dormant && !capri.busy && !capri.dragging
-    && (!capri.act || lying || right) && (!capri.lounge || lying) && (chat || !dev.chat?.open) && !cfg().icon && !reduced.matches
+    && (!capri.act || lying || right) && (!capri.lounge || lying) && (chat || !dev.chat?.open) && !cfg().icon && !reduced.matches && !reducedMotion.still
     && ['stand', 'sit', ...(lying ? ['down'] : [])].includes(capri.stance);
 
   // where it goes: on her feet, or along the top of the screen, or against the nearest side
