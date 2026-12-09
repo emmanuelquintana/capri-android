@@ -18,6 +18,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Trình phát:** sắp xếp nhạc theo tên, ngày hoặc nghệ sĩ, đảo thứ tự, trộn danh sách và lặp một bài hoặc cả danh sách.
 - **Nhạc trong máy:** chọn cả thư mục, nhập tối đa 2.000 bài hát và tự cập nhật thư viện khi có tệp mới.
 - **Trình phát:** thêm video tương thích và nghe ở chế độ chỉ âm thanh ngay cả khi tắt màn hình.
+- **Tin nhắn và tìm kiếm:** nhờ «nhắn Ana qua WhatsApp là tôi đến ngay» hoặc gửi SMS: cô ấy tìm người đó trong danh bạ, để sẵn tin nhắn đã viết và hỏi bạn có gửi không; không có sự đồng ý của bạn thì không gửi gì. Cô ấy cũng tìm giúp bạn trên Maps, Google Play, Wikipedia, Amazon, Instagram hoặc TikTok.
 - **🛠️ Lỗi đã sửa**
 - **Trả lời khi AI quá tải:** nếu vẫn không trả lời, Capri sẽ báo và tiếp tục với AI khác hoặc AI miễn phí.
 - **Cài đặt giọng nói rõ ràng hơn:** Capri giải thích rằng “Rất nghiêm” và “Chỉ giọng của tôi” có thể không nhận ra bạn khi đổi giọng, khoảng cách, tai nghe hoặc có tiếng ồn, đồng thời cho phép trở về mức khuyên dùng chỉ với một chạm.

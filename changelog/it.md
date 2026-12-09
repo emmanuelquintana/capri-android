@@ -18,6 +18,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Lettore:** ordina la musica per nome, data o artista, inverti l’ordine, mescola la lista e ripeti un brano o tutta la lista.
 - **Musica locale:** scegli una cartella intera, importa fino a 2.000 brani e aggiorna la libreria quando arrivano nuovi file.
 - **Lettore:** aggiungi video compatibili e ascoltali in modalità solo audio anche a schermo spento.
+- **Messaggi e ricerche:** chiedile «mandale su WhatsApp che arrivo» o un SMS: trova la persona nei tuoi contatti, lascia il messaggio scritto e ti chiede se inviarlo; senza il tuo sì non manda niente. Cerca anche per te su Maps, Google Play, Wikipedia, Amazon, Instagram o TikTok.
 - **🛠️ Bug corretti**
 - **Risposte quando un’IA è sovraccarica:** se non risponde ancora, Capri avvisa e continua con un’altra IA disponibile o con quella gratuita.
 - **Impostazioni vocali più chiare:** Capri ora spiega che «Molto severo» e «Solo la mia voce» possono non riconoscerti con un tono, una distanza, cuffie o rumore diversi, e permette di tornare alle impostazioni consigliate con un tocco.

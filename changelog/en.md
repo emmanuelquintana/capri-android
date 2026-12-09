@@ -18,6 +18,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Player:** sort music by name, date or artist, reverse the order, shuffle the list, and repeat one song or the whole list.
 - **Local music:** choose a complete folder, import up to 2,000 songs, and refresh the library when new files appear.
 - **Player:** add compatible videos and listen to them in audio-only mode, even with the screen off.
+- **Messages and searches:** ask “send Ana a WhatsApp that I’m on my way” or an SMS: she finds the person in your contacts, leaves the message written and asks whether to send it; without your yes she sends nothing. She also searches for you on Maps, Google Play, Wikipedia, Amazon, Instagram or TikTok.
 - **🛠️ Bugs fixed**
 - **Answers when an AI is overloaded:** if it still cannot answer, Capri lets you know and continues with another available AI or the free one.
 - **Clearer voice settings:** Capri now explains that “Very strict” and “Only my voice” can miss you with a different tone, distance, headphones, or noise, and lets you return to the recommended settings with one tap.

@@ -19,6 +19,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Reproductor:** ordena tus canciones por nombre, fecha o artista, cambia el sentido, mezcla la lista y repite una canción o toda la lista.
 - **Música local:** elige una carpeta completa, importa hasta 2.000 canciones y actualiza la biblioteca cuando aparecen archivos nuevos.
 - **Reproductor:** añade vídeos compatibles y escúchalos en modo solo audio, incluso con la pantalla apagada.
+- **Mensajes y búsquedas:** pídele «mándale a Ana por WhatsApp que ya voy» o un SMS: busca a la persona en tus contactos, deja el mensaje escrito y te pregunta si lo envía; sin tu sí no manda nada. También busca por ti en Maps, Google Play, Wikipedia, Amazon, Instagram o TikTok.
 - **🛠️ Errores corregidos**
 - **Respuestas cuando una IA se satura:** si sigue sin responder, Capri avisa y continúa con otra IA disponible o con la gratuita.
 - **Ajustes de voz más claros:** ahora te avisamos que «Muy estricto» y «Solo mi voz» pueden no reconocerte con otro tono, distancia, audífonos o ruido, y puedes volver a lo recomendado con un toque.
