@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.14.0
+
+- **✨ Nouveautés**
+- **Rappels complets :** consulte, décale ou supprime tes rappels dans le chat ; les notifications survivent au redémarrage de Capri.
+
 ## 1.13.0
 
 - **✨ Nouveautés**

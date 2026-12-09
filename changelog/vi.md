@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.14.0
+
+- **✨ Tính năng mới**
+- **Nhắc việc đầy đủ:** xem, đổi giờ hoặc xóa lời nhắc trong chat; thông báo vẫn hoạt động sau khi khởi động lại Capri.
+
 ## 1.13.0
 
 - **✨ Tính năng mới**

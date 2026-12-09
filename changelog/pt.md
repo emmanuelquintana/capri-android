@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.14.0
+
+- **✨ Novidades**
+- **Lembretes completos:** veja, altere ou apague seus lembretes no chat; as notificações continuam após reiniciar a Capri.
+
 ## 1.13.0
 
 - **✨ Novidades**
