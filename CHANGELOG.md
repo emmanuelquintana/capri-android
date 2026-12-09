@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.14.0
+
+- **✨ Novedades**
+- **Charlas espontáneas:** si las activas, Capri puede hacerte una pregunta de vez en cuando cuando está tranquila. El intervalo y la zona aproximada se controlan desde Personalizar; no usa GPS y viene apagado por defecto.
+
 ## 1.13.0
 
 - **✨ Novedades**

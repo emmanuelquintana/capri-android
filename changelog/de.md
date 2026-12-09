@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.14.0
+
+- **✨ Neu**
+- **Spontane Gespräche:** Aktiviert kann Capri im Leerlauf eine freundliche Frage stellen. Intervall und ungefähren Ort unter Personalisieren wählen; kein GPS, standardmäßig aus.
+
 ## 1.13.0
 
 - **✨ Neu**

@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.14.0
+
+- **✨ Tính năng mới**
+- **Trò chuyện ngẫu nhiên:** khi bật, Capri có thể hỏi han thân thiện lúc rảnh. Chọn khoảng thời gian và khu vực trong Cá nhân hóa; không dùng GPS và mặc định tắt.
+
 ## 1.13.0
 
 - **✨ Tính năng mới**

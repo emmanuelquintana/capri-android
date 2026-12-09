@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.14.0
+
+- **✨ Novidades**
+- **Conversas espontâneas:** quando ativada, Capri pode fazer uma pergunta enquanto está parada. Ajuste intervalo e região em Personalizar; não usa GPS e vem desligada.
+
 ## 1.13.0
 
 - **✨ Novidades**
