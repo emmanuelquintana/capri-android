@@ -2,6 +2,13 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.14.0
+
+- **✨ Novità**
+- **Promemoria completi:** consultali, cambia l’ora o cancellali in chat; le notifiche restano dopo il riavvio.
+- **La tua personalità:** combina tratti a intensità bassa, media o alta e scrivine una personalizzata.
+- **Legame con Capri:** cresce con il tempo passato insieme e sblocca un tono più vicino; puoi disattivarlo.
+
 ## 1.13.0
 
 - **✨ Novità**

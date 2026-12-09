@@ -2,6 +2,13 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.14.0
+
+- **✨ What's new**
+- **Full reminders:** see, change or delete pending reminders in chat; notifications survive a restart.
+- **Your personality:** combine several traits with low, medium or high intensity and write your own.
+- **Bond with Capri:** it grows as you spend time together and unlocks a closer tone; you can turn it off in the menu.
+
 ## 1.13.0
 
 - **✨ What's new**
