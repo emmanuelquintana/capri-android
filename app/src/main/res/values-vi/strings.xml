@@ -1117,4 +1117,5 @@
     <string name="ears_onlyme_quiet">Đang có âm thanh khác phát: đợi yên lặng rồi nói lại.</string>
     <string name="ears_onlyme_longer">Quá ngắn: hãy nói câu dài hơn (2 giây), ví dụ “Capri, mình muốn bạn học giọng của mình”.</string>
     <string name="ears_onlyme_nomodel">Đang tải mô hình giọng nói (13 MB)… hãy nói lại sau một phút.</string>
+    <string name="chat_generated_image">Ảnh đã tạo. Chạm để lưu hoặc chia sẻ.</string>
 </resources>

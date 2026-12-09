@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.14.0
+
+- **✨ New**
+- **AI images:** ask Capri to create a picture; it appears in chat and you can open it to save or share.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

@@ -1522,6 +1522,32 @@ const ready = loadConfig().then(async () => {
 const MUSIC_APP_ALIAS = /(app|aplicaci[oó]n|aplicativo|appli(cation)?|anwendung|applicazione|programa|reproductor|reprodutor|lecteur|player|lettore|musikplayer)\s+(de\s+|d[eu']\s*|of\s+|di\s+|da\s+|für\s+)?(m[uú]sic[ao]?|musique|music|musik)|music\s+app|musik-?app|app\s+musicale|reproductor\s+de\s+m[uú]sica|музыкальн[а-яё]+\s+(приложени|плеер)|приложени[а-яё]+\s+(для\s+)?музык|ứng dụng (nghe )?nhạc|trình phát nhạc|音楽アプリ|ミュージックアプリ|音楽プレーヤー/i;
 const musicAppOf = (pkg) => !pkg ? '' : pkg === 'com.spotify.music' ? 'spotify' : pkg === 'com.google.android.apps.youtube.music' ? 'ytmusic' : pkg === 'com.google.android.youtube' ? 'youtube' : 'app';
 
+// (1.14.0) Safe image generation. Pollinations is the no-key default; an optional
+// OpenAI-compatible endpoint can be set in the local config.
+const IMAGE_BLOCKED = /\b(porn|porno|nsfw|nude|desnudo|desnuda|sex|sexual|erotic|er[oó]tico|gore|tortur|mutil|bestial|minor|child\s+nude|menor\s+desnud)/i;
+function imagePrompt(value) {
+  const prompt = String(value || '').replace(/\s+/g, ' ').trim().slice(0, 800);
+  if (!prompt || IMAGE_BLOCKED.test(prompt)) return { ok: false, code: 'unsafe' };
+  return { ok: true, prompt };
+}
+async function generateImage(value) {
+  const clean = imagePrompt(value);
+  if (!clean.ok) return clean;
+  const configured = String(cfg.imageUrl || '').trim();
+  if (configured) {
+    const endpoint = `${configured.replace(/\/$/, '')}/images/generations`;
+    const headers = { 'content-type': 'application/json' };
+    const key = String(cfg.imageApiKey || '').trim();
+    if (key) headers.authorization = `Bearer ${key}`;
+    const res = await nativeFetch(endpoint, { method: 'POST', headers, body: JSON.stringify({ prompt: clean.prompt, n: 1, size: '1024x1024' }), signal: AbortSignal.timeout(90000) });
+    if (!res.ok) return { ok: false, code: 'server', status: res.status };
+    const item = (await res.json())?.data?.[0];
+    const url = item?.url || (item?.b64_json ? `data:image/png;base64,${item.b64_json}` : '');
+    return url ? { ok: true, url, provider: 'custom' } : { ok: false, code: 'empty' };
+  }
+  return { ok: true, provider: 'pollinations', url: `https://image.pollinations.ai/prompt/${encodeURIComponent(clean.prompt)}?nologo=true&width=1024&height=1024` };
+}
+
 const after = (fn) => (...args) => ready.then(() => fn(...args));
 
 on('claude:event', (evt) => {
@@ -1629,6 +1655,7 @@ window.host = {
       linkUsed.set(cfg.provider, Date.now());
     }
   }),
+  imageGenerate: after((prompt) => generateImage(prompt)),
   chatStop: (id) => chats.get(id)?.abort(),
   chatMemory: after(() => readMemory().history || []),
   chatRemember: (history) => Array.isArray(history) && saveMemory({ history }),

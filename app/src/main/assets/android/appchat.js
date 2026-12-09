@@ -41,6 +41,15 @@ export function appChat({ lang }) {
       if (ok && line) dev?.chatVoice?.say(line, `app-${id}`);
     };
     if (!chat || !text) return reply('…', 'aside', false);
+    const requestedImage = imageRequest(text);
+    if (requestedImage) {
+      const made = await window.host.imageGenerate(requestedImage).catch(() => ({ ok: false, code: 'offline' }));
+      const words = IMAGE_LINES[lang()] || IMAGE_LINES.en;
+      if (!made?.ok) return reply(made?.code === 'unsafe' ? words.unsafe : words.failed, 'aside', false);
+      send('appchat:reply', { id, text: words.done, face: 'laugh', ok: true, image: made.url });
+      dev?.chatVoice?.say?.(words.done, `app-${id}`);
+      return;
+    }
     dev?.chatVoice?.warm?.(); // (1.11.8) her voice starts loading while her AI writes
     try {
       dev.capri?.pulse?.(); // (over your screen too: she heard you)
@@ -92,6 +101,25 @@ export function appChat({ lang }) {
     }
   }
 }
+
+function imageRequest(text) {
+  const value = String(text || '').trim();
+  if (!/\b(?:haz|genera|crea|dibuja|produce|make|create|generate|draw)\b/i.test(value)) return '';
+  const match = value.match(/(?:haz|genera|crea|dibuja|produce|make|create|generate|draw)(?:\s+(?:una?|an?|a)\s+)?(?:imagen|image|foto|picture|dibujo|drawing)?(?:\s+(?:de|of|about))?\s*(.+)$/i);
+  return match?.[1]?.trim() || value;
+}
+
+const IMAGE_LINES = {
+  es: { done: 'Listo: te preparé la imagen.', unsafe: 'No puedo crear esa imagen. Prueba con una idea apta para todo público.', failed: 'No pude crearla ahora. Comprueba tu conexión e inténtalo otra vez.' },
+  en: { done: 'Done — I made the picture for you.', unsafe: 'I can’t make that picture. Try a family-friendly idea.', failed: 'I couldn’t make it this time. Check your connection and try again.' },
+  fr: { done: 'Voilà, je t’ai préparé l’image.', unsafe: 'Je ne peux pas créer cette image. Essaie une idée tout public.', failed: 'Je n’ai pas pu la créer. Vérifie ta connexion et réessaie.' },
+  pt: { done: 'Pronto: preparei a imagem.', unsafe: 'Não posso criar essa imagem. Tente uma ideia para todos.', failed: 'Não consegui criar agora. Confira a conexão e tente de novo.' },
+  ru: { done: 'Готово — я создала картинку.', unsafe: 'Я не могу создать такую картинку. Попробуй безопасную идею.', failed: 'Не получилось создать. Проверь соединение и попробуй ещё раз.' },
+  vi: { done: 'Xong rồi, mình đã tạo ảnh cho bạn.', unsafe: 'Mình không thể tạo ảnh đó. Hãy thử ý tưởng phù hợp mọi người.', failed: 'Mình chưa tạo được. Kiểm tra mạng rồi thử lại nhé.' },
+  ja: { done: 'できたよ。画像を作ったの。', unsafe: 'その画像は作れないよ。みんな向けの案を試してね。', failed: '今は作れなかった。接続を確認してもう一度試してね。' },
+  de: { done: 'Fertig — ich habe das Bild erstellt.', unsafe: 'Dieses Bild kann ich nicht erstellen. Versuch eine jugendfreie Idee.', failed: 'Ich konnte es gerade nicht erstellen. Prüfe die Verbindung und versuch es erneut.' },
+  it: { done: 'Fatto: ho preparato l’immagine.', unsafe: 'Non posso creare quell’immagine. Prova un’idea adatta a tutti.', failed: 'Non sono riuscita a crearla. Controlla la connessione e riprova.' },
+};
 
 const WAIT = {
   es: 'Dame un segundo, sigo pensando lo de antes.',
