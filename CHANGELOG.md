@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.14.0
+
+- **✨ Novedades**
+- **Modo gamer:** ahora tienes un optimizador honesto para aligerar Capri y un bloc de notas rápido que se guarda en el teléfono.
+
 ## 1.13.11
 
 - **🛠 Errores corregidos**

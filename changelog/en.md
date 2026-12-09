@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.14.0
+
+- **✨ New**
+- **Gamer mode:** use an honest optimizer to lighten Capri and a quick notepad saved on your phone.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

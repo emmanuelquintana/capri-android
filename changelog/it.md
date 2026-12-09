@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.14.0
+
+- **✨ Novità**
+- **Modalità gamer:** un ottimizzatore trasparente alleggerisce Capri e un blocco note rapido viene salvato sul telefono.
+
 ## 1.13.11
 
 - **🛠 Errori corretti**

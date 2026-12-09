@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.14.0
+
+- **✨ Novidade**
+- **Modo gamer:** um otimizador honesto deixa a Capri mais leve e um bloco de notas rápido fica salvo no celular.
+
 ## 1.13.11
 
 - **🛠 Erros corrigidos**

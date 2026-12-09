@@ -11,7 +11,7 @@ const LABELS = {
     wardrobe: 'Vestirla', chat: 'Hablar', look: 'Mira mi pantalla', live: 'Ver en vivo', teleport: 'Teleport', satellite: 'Satélite', hide: 'Guardarla', show: 'Sacarla',
     hop: 'Brincar', spin: 'Girar', stretch: 'Estirarse', victory: 'Victoria', zap: 'Rayo', split: 'Split',
     ghost: 'Fantasma', icon: 'Ícono', float: 'Sin gravedad', gamer: 'Gamer',
-    ghostHow: 'tus toques la atraviesan (menos su cara)', iconHow: 'solo su máscara', floatHow: 'se queda donde la pones', gamerHow: 'chiquita, para jugar', liveHow: 'comenta lo que ves',
+    ghostHow: 'tus toques la atraviesan (menos su cara)', iconHow: 'solo su máscara', floatHow: 'se queda donde la pones', gamerHow: 'chiquita, para jugar', liveHow: 'comenta lo que ves', gamerTools: 'Herramientas para jugar', optimizer: 'Optimizador', optimizerHow: 'Cierra tareas de Capri, limpia su caché y baja efectos. No promete más FPS.', optimizerDone: 'Listo: Capri quedó ligera.', notepad: 'Bloc de notas', notePlaceholder: 'Apunta algo para tu partida…', saveNote: 'Guardar nota', clearNote: 'Borrar',
   },
   en: {
     title: 'Capri', moves: 'Moves', modes: 'Modes', all: 'All settings', app: 'Open the app',
@@ -19,7 +19,7 @@ const LABELS = {
     wardrobe: 'Dress her', chat: 'Talk', look: 'Look at my screen', live: 'Watch live', teleport: 'Teleport', satellite: 'Satellite', hide: 'Put her away', show: 'Bring her out',
     hop: 'Hop', spin: 'Spin', stretch: 'Stretch', victory: 'Victory', zap: 'Zap', split: 'Split',
     ghost: 'Ghost', icon: 'Icon', float: 'No gravity', gamer: 'Gamer',
-    ghostHow: 'your taps go through her (not her face)', iconHow: 'just her mask', floatHow: 'stays where you put her', gamerHow: 'tiny, for playing', liveHow: 'comments on what you see',
+    ghostHow: 'your taps go through her (not her face)', iconHow: 'just her mask', floatHow: 'stays where you put her', gamerHow: 'tiny, for playing', liveHow: 'comments on what you see', gamerTools: 'Gaming tools', optimizer: 'Optimizer', optimizerHow: 'Closes Capri tasks, clears her cache and lowers effects. It does not promise more FPS.', optimizerDone: 'Done: Capri is lighter.', notepad: 'Notepad', notePlaceholder: 'Jot something for your game…', saveNote: 'Save note', clearNote: 'Clear',
   },
   fr: {
     title: 'Capri', moves: 'Mouvements', modes: 'Modes', all: 'Tous les réglages', app: 'Ouvrir l’appli',
@@ -27,7 +27,7 @@ const LABELS = {
     wardrobe: 'L’habiller', chat: 'Parler', look: 'Regarde mon écran', live: 'En direct', teleport: 'Téléport', satellite: 'Satellite', hide: 'La ranger', show: 'La sortir',
     hop: 'Sauter', spin: 'Tourner', stretch: 'S’étirer', victory: 'Victoire', zap: 'Éclair', split: 'Grand écart',
     ghost: 'Fantôme', icon: 'Icône', float: 'Sans gravité', gamer: 'Gamer',
-    ghostHow: 'tes touchers la traversent (sauf son visage)', iconHow: 'juste son masque', floatHow: 'reste où tu la poses', gamerHow: 'toute petite, pour jouer', liveHow: 'commente ce que tu vois',
+    ghostHow: 'tes touchers la traversent (sauf son visage)', iconHow: 'juste son masque', floatHow: 'reste où tu la poses', gamerHow: 'toute petite, pour jouer', liveHow: 'commente ce que tu vois', gamerTools: 'Outils de jeu', optimizer: 'Optimiseur', optimizerHow: 'Ferme les tâches de Capri, vide son cache et réduit les effets. Aucun gain de FPS garanti.', optimizerDone: 'C’est fait : Capri est plus légère.', notepad: 'Bloc-notes', notePlaceholder: 'Note quelque chose pour ta partie…', saveNote: 'Enregistrer', clearNote: 'Effacer',
   },
   pt: {
     title: 'Capri', moves: 'Movimentos', modes: 'Modos', all: 'Todos os ajustes', app: 'Abrir o app',
@@ -35,7 +35,7 @@ const LABELS = {
     wardrobe: 'Vestir', chat: 'Conversar', look: 'Olha minha tela', live: 'Ver ao vivo', teleport: 'Teleporte', satellite: 'Satélite', hide: 'Guardar', show: 'Mostrar',
     hop: 'Pular', spin: 'Girar', stretch: 'Espreguiçar', victory: 'Vitória', zap: 'Raio', split: 'Espacate',
     ghost: 'Fantasma', icon: 'Ícone', float: 'Sem gravidade', gamer: 'Gamer',
-    ghostHow: 'seus toques passam por ela (menos o rosto)', iconHow: 'só a máscara', floatHow: 'fica onde você põe', gamerHow: 'pequenininha, pra jogar', liveHow: 'comenta o que você vê',
+    ghostHow: 'seus toques passam por ela (menos o rosto)', iconHow: 'só a máscara', floatHow: 'fica onde você põe', gamerHow: 'pequenininha, pra jogar', liveHow: 'comenta o que você vê', gamerTools: 'Ferramentas para jogar', optimizer: 'Otimizador', optimizerHow: 'Fecha tarefas da Capri, limpa o cache e reduz efeitos. Não promete mais FPS.', optimizerDone: 'Pronto: Capri ficou leve.', notepad: 'Bloco de notas', notePlaceholder: 'Anote algo para a partida…', saveNote: 'Salvar nota', clearNote: 'Apagar',
   },
   ru: {
     title: 'Капри', moves: 'Движения', modes: 'Режимы', all: 'Все настройки', app: 'Открыть приложение',
@@ -43,7 +43,7 @@ const LABELS = {
     wardrobe: 'Наряды', chat: 'Поговорить', look: 'Посмотри на экран', live: 'Смотреть вживую', teleport: 'Телепорт', satellite: 'Спутник', hide: 'Убрать', show: 'Вернуть',
     hop: 'Прыжок', spin: 'Кружиться', stretch: 'Потянуться', victory: 'Победа', zap: 'Молния', split: 'Шпагат',
     ghost: 'Призрак', icon: 'Иконка', float: 'Без гравитации', gamer: 'Игровой',
-    ghostHow: 'касания проходят сквозь неё (кроме лица)', iconHow: 'только маска', floatHow: 'остаётся, где поставишь', gamerHow: 'крошечная, для игр', liveHow: 'комментирует, что видишь',
+    ghostHow: 'касания проходят сквозь неё (кроме лица)', iconHow: 'только маска', floatHow: 'остаётся, где поставишь', gamerHow: 'крошечная, для игр', liveHow: 'комментирует, что видишь', gamerTools: 'Инструменты для игры', optimizer: 'Оптимизатор', optimizerHow: 'Закрывает задачи Капри, очищает кэш и снижает эффекты. Больше FPS не обещаем.', optimizerDone: 'Готово: Капри стала легче.', notepad: 'Блокнот', notePlaceholder: 'Запиши что-нибудь для игры…', saveNote: 'Сохранить', clearNote: 'Очистить',
   },
   vi: {
     title: 'Capri', moves: 'Động tác', modes: 'Chế độ', all: 'Tất cả cài đặt', app: 'Mở ứng dụng',
@@ -51,7 +51,7 @@ const LABELS = {
     wardrobe: 'Mặc đồ cho cô ấy', chat: 'Nói chuyện', look: 'Nhìn màn hình', live: 'Xem trực tiếp', teleport: 'Dịch chuyển', satellite: 'Vệ tinh', hide: 'Cất cô ấy đi', show: 'Gọi cô ấy ra',
     hop: 'Nhảy', spin: 'Xoay', stretch: 'Vươn vai', victory: 'Chiến thắng', zap: 'Chích điện', split: 'Phân thân',
     ghost: 'Bóng ma', icon: 'Biểu tượng', float: 'Không trọng lực', gamer: 'Game',
-    ghostHow: 'chạm xuyên qua cô ấy (trừ mặt)', iconHow: 'chỉ mặt nạ', floatHow: 'ở yên chỗ bạn đặt', gamerHow: 'nhỏ xíu, để chơi game', liveHow: 'bình luận những gì bạn xem',
+    ghostHow: 'chạm xuyên qua cô ấy (trừ mặt)', iconHow: 'chỉ mặt nạ', floatHow: 'ở yên chỗ bạn đặt', gamerHow: 'nhỏ xíu, để chơi game', liveHow: 'bình luận những gì bạn xem', gamerTools: 'Công cụ chơi game', optimizer: 'Tối ưu', optimizerHow: 'Đóng tác vụ của Capri, xóa bộ nhớ đệm và giảm hiệu ứng. Không hứa tăng FPS.', optimizerDone: 'Xong: Capri đã nhẹ hơn.', notepad: 'Sổ ghi chú', notePlaceholder: 'Ghi chú cho ván chơi…', saveNote: 'Lưu ghi chú', clearNote: 'Xóa',
   },
   ja: {
     title: 'Capri', moves: 'モーション', modes: 'モード', all: 'すべての設定', app: 'アプリを開く',
@@ -59,7 +59,7 @@ const LABELS = {
     wardrobe: '着せ替え', chat: '話す', look: '画面を見て', live: 'ライブで見る', teleport: 'テレポート', satellite: '衛星', hide: 'しまう', show: '出てきて',
     hop: 'ジャンプ', spin: 'スピン', stretch: 'ストレッチ', victory: 'ビクトリー', zap: 'ザップ', split: '分身',
     ghost: 'ゴースト', icon: 'アイコン', float: '無重力', gamer: 'ゲーマー',
-    ghostHow: 'タッチがすり抜ける（顔以外）', iconHow: 'マスクだけ', floatHow: '置いた場所にとどまる', gamerHow: 'ゲーム用に小さく', liveHow: '見ているものにコメント',
+    ghostHow: 'タッチがすり抜ける（顔以外）', iconHow: 'マスクだけ', floatHow: '置いた場所にとどまる', gamerHow: 'ゲーム用に小さく', liveHow: '見ているものにコメント', gamerTools: 'ゲームツール', optimizer: '最適化', optimizerHow: 'Capriのタスクを閉じ、キャッシュを消して効果を下げます。FPSは保証しません。', optimizerDone: '完了：Capriを軽量化しました。', notepad: 'メモ帳', notePlaceholder: 'ゲームのメモ…', saveNote: '保存', clearNote: '消去',
   },
   de: {
     title: 'Capri', moves: 'Moves', modes: 'Modi', all: 'Alle Einstellungen', app: 'App öffnen',
@@ -67,7 +67,7 @@ const LABELS = {
     wardrobe: 'Zieh sie an', chat: 'Reden', look: 'Schau auf meinen Bildschirm', live: 'Live zuschauen', teleport: 'Teleportieren', satellite: 'Satellit', hide: 'Wegpacken', show: 'Rausholen',
     hop: 'Hüpfen', spin: 'Drehen', stretch: 'Strecken', victory: 'Sieg', zap: 'Zap', split: 'Teilen',
     ghost: 'Geist', icon: 'Icon', float: 'Schwerelos', gamer: 'Gamer',
-    ghostHow: 'Berührungen gehen durch sie (nicht ihr Gesicht)', iconHow: 'nur ihre Maske', floatHow: 'bleibt, wo du sie hinsetzt', gamerHow: 'winzig, zum Spielen', liveHow: 'kommentiert, was du siehst',
+    ghostHow: 'Berührungen gehen durch sie (nicht ihr Gesicht)', iconHow: 'nur ihre Maske', floatHow: 'bleibt, wo du sie hinsetzt', gamerHow: 'winzig, zum Spielen', liveHow: 'kommentiert, was du siehst', gamerTools: 'Spiele-Werkzeuge', optimizer: 'Optimierer', optimizerHow: 'Schließt Capri-Aufgaben, leert den Cache und senkt Effekte. Keine FPS-Garantie.', optimizerDone: 'Fertig: Capri ist leichter.', notepad: 'Notizblock', notePlaceholder: 'Notiz für dein Spiel…', saveNote: 'Notiz speichern', clearNote: 'Löschen',
   },
   it: {
     title: 'Capri', moves: 'Mosse', modes: 'Modalità', all: 'Tutte le impostazioni', app: 'Apri l’app',
@@ -75,7 +75,7 @@ const LABELS = {
     wardrobe: 'Vestila', chat: 'Parla', look: 'Guarda lo schermo', live: 'Guarda dal vivo', teleport: 'Teletrasporto', satellite: 'Satellite', hide: 'Mettila via', show: 'Falla uscire',
     hop: 'Salto', spin: 'Giro', stretch: 'Stiracchiata', victory: 'Vittoria', zap: 'Scossa', split: 'Sdoppiati',
     ghost: 'Fantasma', icon: 'Icona', float: 'Senza gravità', gamer: 'Gamer',
-    ghostHow: 'i tocchi la attraversano (non il viso)', iconHow: 'solo la maschera', floatHow: 'resta dove la metti', gamerHow: 'piccolissima, per giocare', liveHow: 'commenta quello che vedi',
+    ghostHow: 'i tocchi la attraversano (non il viso)', iconHow: 'solo la maschera', floatHow: 'resta dove la metti', gamerHow: 'piccolissima, per giocare', liveHow: 'commenta quello che vedi', gamerTools: 'Strumenti di gioco', optimizer: 'Ottimizzatore', optimizerHow: 'Chiude i processi di Capri, svuota la cache e riduce gli effetti. Nessun FPS garantito.', optimizerDone: 'Fatto: Capri è più leggera.', notepad: 'Blocco note', notePlaceholder: 'Scrivi una nota per la partita…', saveNote: 'Salva nota', clearNote: 'Cancella',
   },
 };
 
@@ -227,6 +227,23 @@ export class QuickMenu {
     toggle('gamer', t.gamer, t.gamerHow, Boolean(cfg.gamer), (v) => this.host.setConfig({ gamer: v }), true);
     this.el.append(modes);
 
+    // Herramientas que solo aparecen mientras está activo el modo gamer.
+    if (cfg.gamer) {
+      this.el.append(this.label(t.gamerTools));
+      const tools = document.createElement('div');
+      tools.className = 'qmenu__chips';
+      const optimize = document.createElement('button');
+      optimize.type = 'button'; optimize.className = 'qmenu__chip'; optimize.textContent = t.optimizer;
+      optimize.title = t.optimizerHow;
+      optimize.addEventListener('click', () => this.optimize(t));
+      tools.append(optimize);
+      const notes = document.createElement('button');
+      notes.type = 'button'; notes.className = 'qmenu__chip'; notes.textContent = t.notepad;
+      notes.addEventListener('click', () => this.noteEditor(t));
+      tools.append(notes);
+      this.el.append(tools);
+    }
+
     // and everything else
     const foot = document.createElement('div');
     foot.className = 'qmenu__foot';
@@ -257,6 +274,32 @@ export class QuickMenu {
     l.className = 'qmenu__label';
     l.textContent = text;
     return l;
+  }
+
+  async optimize(t) {
+    // Solo toca recursos de Capri; no promete liberar memoria de otras apps ni más FPS.
+    try { await this.host.command('gamerOptimize', { ownOnly: true }); } catch {}
+    try { this.host.setConfig({ perfMode: 'lite' }); } catch {}
+    try { const cacheApi = globalThis.caches; const keys = await cacheApi?.keys?.() || []; await Promise.all(keys.map((k) => cacheApi.delete(k))); } catch {}
+    try { localStorage.setItem('capri.gamer.optimizedAt', String(Date.now())); } catch {}
+    this.el.dataset.notice = t.optimizerDone;
+    this.render();
+  }
+
+  noteEditor(t) {
+    const wrap = document.createElement('div');
+    wrap.className = 'qmenu__note';
+    const area = document.createElement('textarea');
+    area.rows = 4; area.maxLength = 1200; area.placeholder = t.notePlaceholder;
+    try { area.value = localStorage.getItem('capri.gamer.note') || ''; } catch {}
+    const row = document.createElement('div'); row.className = 'qmenu__chips';
+    const save = document.createElement('button'); save.type = 'button'; save.className = 'qmenu__chip'; save.textContent = t.saveNote;
+    save.addEventListener('click', () => { try { localStorage.setItem('capri.gamer.note', area.value.slice(0, 1200)); } catch {} this.close(); });
+    const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'qmenu__chip'; clear.textContent = t.clearNote;
+    clear.addEventListener('click', () => { area.value = ''; try { localStorage.removeItem('capri.gamer.note'); } catch {} });
+    row.append(save, clear); wrap.append(area, row);
+    this.el.append(this.label(t.notepad), wrap);
+    area.focus();
   }
 
   // centered across the screen, a little above the middle: one thumb reaches all of it
