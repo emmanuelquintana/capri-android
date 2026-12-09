@@ -49,6 +49,9 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **✨ What's new**
 - **Full reminders:** see pending reminders in chat, change their time or delete them; notifications survive a Capri restart.
 
+- **✨ What's new**
+- **Spontaneous chats:** when enabled, Capri can ask a friendly question while idle. Choose the interval and approximate area in Personalize; it never uses GPS and is off by default.
+
 ## 1.13.0
 
 - **✨ What's new**

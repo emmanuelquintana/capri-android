@@ -46,6 +46,9 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **✨ Novedades**
 - **Recordatorios completos:** consulta tus pendientes desde el chat, cambia su hora o bórralos; siguen avisándote aunque Capri se reinicie.
 
+- **✨ Novedades**
+- **Charlas espontáneas:** si las activas, Capri puede hacerte una pregunta de vez en cuando cuando está tranquila. El intervalo y la zona aproximada se controlan desde Personalizar; no usa GPS y viene apagado por defecto.
+
 ## 1.13.0
 
 - **✨ Novedades**

@@ -49,6 +49,9 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **✨ Nouveautés**
 - **Rappels complets :** consulte, décale ou supprime tes rappels dans le chat ; les notifications survivent au redémarrage de Capri.
 
+- **✨ Nouveautés**
+- **Discussions spontanées :** si tu les actives, Capri peut poser une question quand elle est au repos. Règle l’intervalle et la zone dans Personnaliser ; aucun GPS, désactivé par défaut.
+
 ## 1.13.0
 
 - **✨ Nouveautés**

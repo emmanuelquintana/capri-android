@@ -11,6 +11,7 @@ import { Setup } from './setup.js';
 import { Custom } from './custom.js';
 import { Bond, Jealousy } from './bond.js';
 import { Reminders, clock } from './reminders.js';
+import { Spontaneous } from './spontaneous.js';
 import { Look } from './look.js';
 import { Pc } from './pc.js';
 import { linesFor } from './lines.js';
@@ -539,7 +540,9 @@ async function boot() {
   };
 
   // what's in here, for --dev scripts (debug route `eval`)
-  window.dev = { capri, brain, panel, chat, guide, fx, voice, bond, jealousy, reminders, look, pc, setup, chip, mask, screens: () => screens };
+  let runtimeConfig = { ...config };
+  const spontaneous = new Spontaneous({ cfg: () => runtimeConfig, chat, panel, brain });
+  window.dev = { capri, brain, panel, chat, guide, fx, voice, bond, jealousy, reminders, spontaneous, look, pc, setup, chip, mask, screens: () => screens };
 
   host.onClaudeEvent((evt) => brain.handle(evt));
   host.onWindows((data) => {
@@ -630,6 +633,7 @@ async function boot() {
   });
 
   host.onConfig((cfg) => {
+    runtimeConfig = { ...runtimeConfig, ...cfg };
     voice.configure(cfg);
     jealousy.enabled = cfg.jealous !== false;
     jealousy.closePages = cfg.closePages !== false;

@@ -32,6 +32,17 @@ function parseTraits(text) {
   }
   return out;
 }
+const LOCATION_TEXT = {
+  es: { line: 'Tu zona aproximada (opcional)', how: 'Escribe país o ciudad a mano para sugerencias de clima y noticias. Capri no usa GPS.', placeholder: 'Ciudad, país' },
+  en: { line: 'Your approximate area (optional)', how: 'Write a country or city for weather and news suggestions. Capri never uses GPS.', placeholder: 'City, country' },
+  fr: { line: 'Ta zone approximative (facultatif)', how: 'Écris un pays ou une ville pour les suggestions météo et infos. Capri n’utilise jamais le GPS.', placeholder: 'Ville, pays' },
+  pt: { line: 'Sua região aproximada (opcional)', how: 'Escreva país ou cidade para sugestões de clima e notícias. Capri não usa GPS.', placeholder: 'Cidade, país' },
+  ru: { line: 'Твоё примерное место (необязательно)', how: 'Напиши страну или город для погоды и новостей. Капри не использует GPS.', placeholder: 'Город, страна' },
+  vi: { line: 'Khu vực gần đúng (tùy chọn)', how: 'Viết quốc gia hoặc thành phố để gợi ý thời tiết và tin tức. Capri không dùng GPS.', placeholder: 'Thành phố, quốc gia' },
+  ja: { line: 'おおよその場所（任意）', how: '天気やニュースの提案用に国や都市を手入力してね。GPSは使わないよ。', placeholder: '都市、国' },
+  de: { line: 'Dein ungefährer Ort (optional)', how: 'Schreib Land oder Stadt für Wetter- und Nachrichtenvorschläge. Capri nutzt kein GPS.', placeholder: 'Stadt, Land' },
+  it: { line: 'La tua zona approssimativa (facoltativo)', how: 'Scrivi paese o città per suggerimenti su meteo e notizie. Capri non usa il GPS.', placeholder: 'Città, paese' },
+};
 
 export class Custom {
   constructor({ guide, host, brain, capri, voice }) {
@@ -84,6 +95,11 @@ export class Custom {
     if (!own) return;
     if (own.action === 'clear') await this.save({ personalityCustom: '' });
     else if (own.text) await this.save({ personalityCustom: own.text.slice(0, 500) });
+    const locationText = LOCATION_TEXT[this.brain.lang] || LOCATION_TEXT.en;
+    const location = await this.field({ line: locationText.line, quote: locationText.how, placeholder: locationText.placeholder, clear: Boolean(custom.location) });
+    if (!location) return;
+    if (location.action === 'clear') await this.save({ location: '' });
+    else if (location.text) await this.save({ location: location.text.slice(0, 80) });
 
     if (!(await this.list('myLines', { line: t.lines, how: t.linesHow, count: t.linesCount, placeholder: t.linePlaceholder, max: LINES_MAX }))) return;
     if (!(await this.list('memories', { line: t.memories, how: t.memoriesHow, count: t.memoriesCount, placeholder: t.memoryPlaceholder, max: MEMORIES_MAX }))) return;

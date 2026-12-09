@@ -45,6 +45,9 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **✨ Novità**
 - **Promemoria completi:** consultali, cambia l’ora o cancellali in chat; le notifiche restano dopo il riavvio di Capri.
 
+- **✨ Novità**
+- **Conversazioni spontanee:** se attive, Capri può fare una domanda amichevole quando è inattiva. Scegli intervallo e zona in Personalizza; niente GPS, disattivate all’inizio.
+
 ## 1.13.0
 
 - **✨ Novità**

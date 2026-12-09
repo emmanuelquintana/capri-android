@@ -49,6 +49,9 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **✨ Novidades**
 - **Lembretes completos:** veja, altere ou apague seus lembretes no chat; as notificações continuam após reiniciar a Capri.
 
+- **✨ Novidades**
+- **Conversas espontâneas:** quando ativada, Capri pode fazer uma pergunta enquanto está parada. Ajuste intervalo e região em Personalizar; não usa GPS e vem desligada.
+
 ## 1.13.0
 
 - **✨ Novidades**

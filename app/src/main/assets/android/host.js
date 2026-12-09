@@ -92,6 +92,7 @@ const DEFAULTS = {
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
   jealous: true, closePages: true, reminders: [], bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false,
+  spontaneous: false, spontaneousEvery: 30, location: '',
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
   hooksCopied: false,            // the Termux command to plug her in was handed to you
@@ -1206,6 +1207,7 @@ function summon() {
 // looking at your PC's screen, being jealous of other AIs' browser pages)
 // Emma's community: her Discord and her TikTok (also at the end of the app's Ajustes)
 const COMMUNITY = { discord: 'https://discord.gg/hmh783tfn', tiktok: 'https://www.tiktok.com/@emma180516_' };
+const SPONT_LABELS = { es: 'Charlas espontáneas', en: 'Spontaneous chats', fr: 'Discussions spontanées', pt: 'Conversas espontâneas', ru: 'Спонтанные разговоры', vi: 'Trò chuyện ngẫu nhiên', ja: 'ふとした会話', de: 'Spontane Gespräche', it: 'Conversazioni spontanee' };
 
 const PHONE_LABELS = {
   es: {
@@ -1425,6 +1427,7 @@ function menuTemplate() {
       ],
     },
     { label: t.wander, type: 'checkbox', checked: cfg.wander, click: (item) => updateConfig({ wander: item.checked }) },
+    { label: SPONT_LABELS[resolveLang(cfg.lang)] || SPONT_LABELS.en, type: 'checkbox', checked: cfg.spontaneous === true, click: (item) => updateConfig({ spontaneous: item.checked }) },
     {
       label: t.rest,
       submenu: [['corner', t.restCorner], ['taskbar', t.restTaskbar]].map(([rest, label]) => ({

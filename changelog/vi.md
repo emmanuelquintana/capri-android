@@ -51,6 +51,9 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **✨ Tính năng mới**
 - **Nhắc việc đầy đủ:** xem, đổi giờ hoặc xóa lời nhắc trong chat; thông báo vẫn hoạt động sau khi khởi động lại Capri.
 
+- **✨ Tính năng mới**
+- **Trò chuyện ngẫu nhiên:** khi bật, Capri có thể hỏi han thân thiện lúc rảnh. Chọn khoảng thời gian và khu vực trong Cá nhân hóa; không dùng GPS và mặc định tắt.
+
 ## 1.13.0
 
 - **✨ Tính năng mới**

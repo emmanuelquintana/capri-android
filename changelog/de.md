@@ -49,6 +49,9 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **✨ Neu**
 - **Erinnerungen komplett:** Im Chat anzeigen, verschieben oder löschen; Benachrichtigungen bleiben nach einem Neustart erhalten.
 
+- **✨ Neu**
+- **Spontane Gespräche:** Aktiviert kann Capri im Leerlauf eine freundliche Frage stellen. Intervall und ungefähren Ort unter Personalisieren wählen; kein GPS, standardmäßig aus.
+
 ## 1.13.0
 
 - **✨ Neu**
