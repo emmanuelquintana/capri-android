@@ -15,6 +15,9 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Modo gamer:** um otimizador honesto deixa a Capri mais leve e um bloco de notas rápido fica salvo no celular.
 - **Imagens com IA:** peça uma imagem à Capri; ela aparece no chat e pode ser salva ou compartilhada.
 - **Voz local:** conecte um servidor compatível com OpenAI em Ajustes › Voz e teste; a chave fica no dispositivo.
+- **Reprodutor:** ordene a música por nome, data ou artista, inverta a ordem, embaralhe a lista e repita uma faixa ou a lista inteira.
+- **Música local:** escolha uma pasta inteira, importe até 2.000 músicas e atualize a biblioteca quando surgirem arquivos novos.
+- **Reprodutor:** adicione vídeos compatíveis e ouça-os no modo somente áudio, mesmo com a tela apagada.
 - **🛠️ Erros corrigidos**
 - **Respostas quando uma IA está cheia:** se ainda não responder, Capri avisa e continua com outra IA disponível ou a gratuita.
 - **Ajustes de voz mais claros:** agora o Capri explica que “Muito rígido” e “Só minha voz” podem não reconhecer você com outro tom, distância, fones ou ruído, e permite voltar ao recomendado com um toque.
@@ -425,9 +428,3 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - Aviso do sistema quando tem versão nova.
 - **Novidades fechadas:** cada versão aparece fechada, com quantas mudanças traz; toque para ler.
 - “Fale com ela” mais fluido.
-## 1.14.0
-
-- **✨ Novidade:** ordene a música por nome, data ou artista, inverta a ordem, embaralhe a lista e repita uma faixa ou a lista inteira.
-- **✨ Novidade:** escolha uma pasta inteira, importe até 2.000 músicas e atualize a biblioteca quando surgirem arquivos novos.
-- **Novidade:** adicione vídeos compatíveis e ouça-os no modo somente áudio, mesmo com a tela apagada.
-

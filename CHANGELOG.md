@@ -16,12 +16,12 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Modo gamer:** ahora tienes un optimizador honesto para aligerar Capri y un bloc de notas rápido que se guarda en el teléfono.
 - **Imágenes con IA:** pídele a Capri que cree una imagen; aparece en el chat y puedes abrirla para guardarla o compartirla.
 - **Voz local:** conecta un servidor compatible con OpenAI desde Ajustes › Voz y prueba la conexión; la clave queda en tu dispositivo.
-- **🛠️ Errores corregidos**
-- **Respuestas cuando una IA se satura:** si sigue sin responder, Capri avisa y continúa con otra IA disponible o con la gratuita.
-- **Ajustes de voz más claros:** ahora te avisamos que «Muy estricto» y «Solo mi voz» pueden no reconocerte con otro tono, distancia, audífonos o ruido, y puedes volver a lo recomendado con un toque.
 - **Reproductor:** ordena tus canciones por nombre, fecha o artista, cambia el sentido, mezcla la lista y repite una canción o toda la lista.
 - **Música local:** elige una carpeta completa, importa hasta 2.000 canciones y actualiza la biblioteca cuando aparecen archivos nuevos.
 - **Reproductor:** añade vídeos compatibles y escúchalos en modo solo audio, incluso con la pantalla apagada.
+- **🛠️ Errores corregidos**
+- **Respuestas cuando una IA se satura:** si sigue sin responder, Capri avisa y continúa con otra IA disponible o con la gratuita.
+- **Ajustes de voz más claros:** ahora te avisamos que «Muy estricto» y «Solo mi voz» pueden no reconocerte con otro tono, distancia, audífonos o ruido, y puedes volver a lo recomendado con un toque.
 
 ## 1.13.11
 

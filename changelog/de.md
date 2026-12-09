@@ -15,6 +15,9 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Gamer-Modus:** Ein ehrlicher Optimierer macht Capri leichter, und ein Notizblock wird auf dem Handy gespeichert.
 - **KI-Bilder:** Bitte Capri um ein Bild; es erscheint im Chat und kann gespeichert oder geteilt werden.
 - **Lokale Stimme:** Verbinde in Einstellungen › Stimme einen OpenAI-kompatiblen Server und teste ihn; der Schlüssel bleibt auf dem Gerät.
+- **Player:** Musik nach Name, Datum oder Interpret sortieren, die Richtung ändern, die Liste mischen und einen Titel oder die ganze Liste wiederholen.
+- **Lokale Musik:** einen ganzen Ordner auswählen, bis zu 2.000 Titel importieren und die Bibliothek bei neuen Dateien aktualisieren.
+- **Player:** kompatible Videos hinzufügen und sie bei ausgeschaltetem Bildschirm nur als Audio hören.
 - **🛠️ Behobene Fehler**
 - **Antworten bei Überlastung:** Wenn sie weiterhin nicht antwortet, informiert Capri dich und macht mit einer anderen verfügbaren oder der kostenlosen KI weiter.
 - **Klarere Stimmeinstellungen:** Capri erklärt jetzt, dass „Sehr streng“ und „Nur meine Stimme“ dich bei anderem Ton, Abstand, Kopfhörern oder Lärm überhören können, und bringt dich mit einem Tipp zu den empfohlenen Einstellungen zurück.
@@ -177,9 +180,3 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Leichter:** weniger Akkuverbrauch und weniger Wärme auf einfachen oder älteren Handys.
 - **32-Bit-Handys:** lässt sich wieder installieren.
 - **Outfits und Bildschirme:** keine doppelten Arme oder vermischte Kleidung mehr, und Vollbilder sitzen richtig.
-## 1.14.0
-
-- **✨ Neu:** Musik nach Name, Datum oder Interpret sortieren, die Richtung ändern, die Liste mischen und einen Titel oder die ganze Liste wiederholen.
-- **✨ Neu:** einen ganzen Ordner auswählen, bis zu 2.000 Titel importieren und die Bibliothek bei neuen Dateien aktualisieren.
-- **Neu:** kompatible Videos hinzufügen und sie bei ausgeschaltetem Bildschirm nur als Audio hören.
-

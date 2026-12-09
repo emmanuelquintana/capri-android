@@ -15,6 +15,9 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Gamer mode:** use an honest optimizer to lighten Capri and a quick notepad saved on your phone.
 - **AI images:** ask Capri to create a picture; it appears in chat and you can open it to save or share.
 - **Local voice:** connect an OpenAI-compatible server in Settings › Voice and test it; the key stays on your device.
+- **Player:** sort music by name, date or artist, reverse the order, shuffle the list, and repeat one song or the whole list.
+- **Local music:** choose a complete folder, import up to 2,000 songs, and refresh the library when new files appear.
+- **Player:** add compatible videos and listen to them in audio-only mode, even with the screen off.
 - **🛠️ Bugs fixed**
 - **Answers when an AI is overloaded:** if it still cannot answer, Capri lets you know and continues with another available AI or the free one.
 - **Clearer voice settings:** Capri now explains that “Very strict” and “Only my voice” can miss you with a different tone, distance, headphones, or noise, and lets you return to the recommended settings with one tap.
@@ -425,9 +428,3 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - System notice when there’s a new version.
 - **Folded news:** each version shows closed, with how many changes it brings; tap it to read it.
 - Smoother “Talk to her”.
-## 1.14.0
-
-- **✨ New:** sort music by name, date or artist, reverse the order, shuffle the list, and repeat one song or the whole list.
-- **✨ New:** choose a complete folder, import up to 2,000 songs, and refresh the library when new files appear.
-- **New:** add compatible videos and listen to them in audio-only mode, even with the screen off.
-
