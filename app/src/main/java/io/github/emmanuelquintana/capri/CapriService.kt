@@ -262,6 +262,9 @@ class CapriService : Service() {
 
     /** Her settings changed (host.js saved them): what the notification shows may have too. */
     fun onConfig(cfg: JSONObject) {
+        // Chat reminders are persisted by the renderer.  Re-plan immediately so creating,
+        // editing or cancelling one also updates the post-reboot AlarmManager schedule.
+        if (cfg.has("reminders")) Agenda.plan(this)
         val g = cfg.optBoolean("gamer", false)
         if (g != gamer) {
             gamer = g

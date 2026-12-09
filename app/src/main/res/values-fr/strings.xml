@@ -371,6 +371,8 @@
     <string name="agenda_today_text">C’est le jour, choom. Que ça se passe bien.</string>
     <string name="agenda_soon_title">⏰ À %1$s : %2$s</string>
     <string name="agenda_soon_text">C’est bientôt, choom. Je te préviens tôt pour que tu n’aies pas à courir.</string>
+    <string name="reminder_title">⏰ Rappel de Capri</string>
+    <string name="reminder_default">Tu m’as demandé de te le rappeler.</string>
     <!-- 1.9.0: report a bug (Report.kt) -->
     <string name="settings_report">Signaler un bug</string>
     <string name="settings_report_how">Raconte-nous ce qui s’est passé et ça arrive à Emma sur Discord. Avec ça partent la version de l’appli, ton Android et ton modèle de téléphone, et le journal interne d’erreurs de Capri, sans ton nom, tes messages ni tes clés.</string>

@@ -367,6 +367,8 @@
     <string name="agenda_today_text">Là hôm nay đó choom. Làm cho đáng nhé.</string>
     <string name="agenda_soon_title">⏰ Lúc %1$s: %2$s</string>
     <string name="agenda_soon_text">Sắp đến giờ rồi choom. Mình báo sớm để bạn khỏi phải chạy.</string>
+    <string name="reminder_title">⏰ Capri nhắc bạn</string>
+    <string name="reminder_default">Bạn đã nhờ mình nhắc việc này.</string>
     <string name="settings_report">Báo lỗi</string>
     <string name="settings_report_how">Kể cho chúng mình chuyện gì đã xảy ra và nó sẽ đến Emma trên Discord. Kèm theo là phiên bản ứng dụng, Android và mẫu điện thoại, và nhật ký lỗi nội bộ của Capri, không có tên, tin nhắn hay khóa của bạn.</string>
     <string name="settings_report_hint">Chuyện gì đã xảy ra? Lúc đó bạn đang làm gì?</string>
