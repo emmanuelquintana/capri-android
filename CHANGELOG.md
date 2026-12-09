@@ -7,6 +7,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 
 - **✨ Novedades**
 - **Estados de ánimo:** Capri ahora tiene ánimo propio (feliz, enojada, triste o aburrida) según cómo la trates y cuánto juegues con ella; cambia su forma de hablar y su color, y puedes apagarlo en Ajustes.
+- **Capri entiende el audio de los videos:** di «escucha este video» mientras reproduces uno (hasta 60 s, o «hasta el final») y te cuenta de qué trata y qué dicen, con una captura de pantalla; también si compartes un video con Capri se escucha su audio.
 - **IA más resistente:** si una IA está ocupada, Capri espera un momento y prueba de nuevo antes de buscar otra que tengas configurada.
 - **Recordatorios completos:** consulta tus pendientes desde el chat, cambia su hora o bórralos; siguen avisándote aunque Capri se reinicie.
 - **Personalidad a tu medida:** combina varios rasgos con intensidad baja, media o alta y escribe una personalidad propia.

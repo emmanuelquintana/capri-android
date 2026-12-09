@@ -6,6 +6,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 
 - **✨ Neu**
 - **Stimmungen:** Capri hat jetzt eigene Stimmungen (fröhlich, wütend, traurig oder gelangweilt), je nachdem, wie du sie behandelst und wie viel du mit ihr spielst; das ändert ihre Art zu reden und ihre Farbe, und in den Einstellungen kannst du es ausschalten.
+- **Capri versteht den Ton von Videos:** Sag „Hör dir dieses Video an“, während eins läuft (bis 60 s oder „bis zum Ende“), dann erzählt sie dir, worum es geht und was gesagt wird, mit einem Screenshot; teilst du ein Video mit Capri, wird auch sein Ton gehört.
 - **Zuverlässigere KI:** Ist eine KI beschäftigt, wartet Capri kurz und versucht es erneut, bevor sie eine andere eingerichtete KI sucht.
 - **Erinnerungen komplett:** Im Chat anzeigen, verschieben oder löschen; Benachrichtigungen bleiben nach einem Neustart.
 - **Deine Persönlichkeit:** Mehrere Eigenschaften mit niedriger, mittlerer oder hoher Stärke kombinieren und eigene Texte schreiben.

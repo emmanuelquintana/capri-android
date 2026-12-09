@@ -6,6 +6,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 
 - **✨ Novità**
 - **Umori:** Capri ora ha un umore suo (felice, arrabbiata, triste o annoiata) in base a come la tratti e a quanto giochi con lei; cambia il modo in cui parla e il suo colore, e puoi disattivarlo nelle Impostazioni.
+- **Capri capisce l’audio dei video:** di’ «ascolta questo video» mentre ne riproduci uno (fino a 60 s, o «fino alla fine») e ti dice di cosa parla e cosa dicono, con uno screenshot; anche se condividi un video con Capri, ne ascolta l’audio.
 - **IA più resistente:** quando un’IA è occupata, Capri aspetta un momento e riprova prima di cercarne un’altra configurata.
 - **Promemoria completi:** consultali, cambia l’ora o cancellali in chat; le notifiche restano dopo il riavvio.
 - **La tua personalità:** combina tratti a intensità bassa, media o alta e scrivine una personalizzata.

@@ -6,6 +6,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 
 - **✨ Nouveautés**
 - **Humeurs :** Capri a maintenant sa propre humeur (heureuse, fâchée, triste ou qui s’ennuie) selon ta façon de la traiter et le temps que tu passes à jouer avec elle ; ça change sa façon de parler et sa couleur, et tu peux l’éteindre dans les Réglages.
+- **Capri comprend l’audio des vidéos :** dis « écoute cette vidéo » pendant qu’une vidéo joue (jusqu’à 60 s, ou « jusqu’à la fin ») et elle te dit de quoi elle parle et ce qui est dit, avec une capture d’écran ; si tu partages une vidéo avec Capri, son audio est aussi écouté.
 - **IA plus résistante :** quand une IA est occupée, Capri attend un instant et réessaie avant d’en chercher une autre configurée.
 - **Rappels complets :** consulte, décale ou supprime tes rappels dans le chat ; les notifications survivent au redémarrage.
 - **Ta personnalité :** combine plusieurs traits avec une intensité basse, moyenne ou forte et écris la tienne.
