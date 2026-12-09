@@ -43,6 +43,11 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Nhắc việc đầy đủ:** xem, đổi giờ hoặc xóa trong chat; thông báo vẫn còn sau khi khởi động lại.
 - **Tính cách của bạn:** kết hợp nhiều nét với mức thấp, vừa hoặc cao và viết tính cách riêng.
 
+- **✨ Tính năng mới**
+- **Nhắc việc đầy đủ:** xem, đổi giờ hoặc xóa trong chat; thông báo vẫn còn sau khi khởi động lại.
+- **Tính cách của bạn:** kết hợp các nét ở nhiều mức độ và viết tính cách riêng.
+- **Gắn kết với Capri:** tăng theo thời gian bên nhau và mở khóa giọng thân mật hơn; có thể tắt trong menu.
+
 ## 1.13.0
 
 - **✨ Tính năng mới**

@@ -1309,6 +1309,14 @@ const PHONE_LABELS = {
   },
 };
 
+const BOND_LABELS = {
+  es: { on: 'Vínculo con Capri', off: 'Vínculo apagado' }, en: { on: 'Bond with Capri', off: 'Bond off' },
+  fr: { on: 'Lien avec Capri', off: 'Lien désactivé' }, pt: { on: 'Vínculo com Capri', off: 'Vínculo desligado' },
+  ru: { on: 'Связь с Капри', off: 'Связь выключена' }, vi: { on: 'Gắn kết với Capri', off: 'Đã tắt gắn kết' },
+  ja: { on: 'カプリとの絆', off: '絆はオフ' }, de: { on: 'Bindung zu Capri', off: 'Bindung aus' },
+  it: { on: 'Legame con Capri', off: 'Legame disattivato' },
+};
+
 function menuTemplate() {
   const tray = { ...TRAY[resolveLang(cfg.lang)], ...(PHONE_LABELS[resolveLang(cfg.lang)] || {}) };
   const t = Object.fromEntries(Object.entries(tray).map(([key, value]) =>
@@ -1318,6 +1326,7 @@ function menuTemplate() {
   const xp = cfg.bond?.xp || 0;
   const stage = [0, 100, 300, 550, 850].filter((at) => xp >= at).length - 1;
   const reminders = [...(cfg.reminders || [])].sort((a, b) => a.at - b.at);
+  const bondText = BOND_LABELS[resolveLang(cfg.lang)] || BOND_LABELS.en;
   const when = (at) => {
     const d = new Date(at);
     const sameDay = d.toDateString() === new Date().toDateString();
@@ -1368,7 +1377,7 @@ function menuTemplate() {
 
   return [
     { label: t.online(PORT), enabled: false },
-    { label: t.sync(Math.min(100, Math.floor(xp / 10)), t.stages[stage]), enabled: false },
+    { label: cfg.bondEnabled === false ? bondText.off : t.sync(Math.min(100, Math.floor(xp / 10)), t.stages[stage]), enabled: false },
 
     { type: 'header', label: t.secAi },
     {
@@ -1393,6 +1402,10 @@ function menuTemplate() {
         }))
         : [{ label: t.noReminders, enabled: false }],
     },
+    { label: bondText.on, type: 'checkbox', checked: cfg.bondEnabled !== false, click: (item) => {
+      updateConfig({ bondEnabled: item.checked });
+      window.dev?.bond?.setEnabled?.(item.checked);
+    } },
     { label: t.custom, click: () => sendCommand('customize') },
     { label: t.wardrobe, click: () => closet?.open() },
 

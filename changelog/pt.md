@@ -41,6 +41,11 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Lembretes completos:** veja, altere ou apague pendências no chat; as notificações continuam depois de reiniciar.
 - **Sua personalidade:** combine traços com intensidade baixa, média ou alta e escreva a sua.
 
+- **✨ Novidades**
+- **Lembretes completos:** veja, altere ou apague pendências no chat; as notificações continuam após reiniciar.
+- **Sua personalidade:** combine traços com intensidade baixa, média ou alta e escreva a sua.
+- **Vínculo com a Capri:** cresce com o tempo juntos e libera um jeito mais próximo; você pode desligá-lo.
+
 ## 1.13.0
 
 - **✨ Novidades**

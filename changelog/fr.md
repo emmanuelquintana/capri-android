@@ -41,6 +41,11 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Rappels complets :** consulte, décale ou supprime tes rappels dans le chat ; les notifications survivent au redémarrage.
 - **Ta personnalité :** combine plusieurs traits avec une intensité basse, moyenne ou forte et écris la tienne.
 
+- **✨ Nouveautés**
+- **Rappels complets :** consulte, décale ou supprime tes rappels dans le chat ; ils survivent au redémarrage.
+- **Ta personnalité :** combine plusieurs traits avec une intensité basse, moyenne ou forte et écris la tienne.
+- **Lien avec Capri :** il grandit avec le temps partagé et débloque un ton plus proche ; tu peux le désactiver.
+
 ## 1.13.0
 
 - **✨ Nouveautés**
