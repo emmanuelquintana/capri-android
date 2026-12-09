@@ -953,3 +953,9 @@ html[data-motion='reduced'] .panel__line.is-glitching,
 html[data-motion='reduced'] .panel[data-kind='alert'] .panel__state {
   animation: none !important;
 }
+
+/* The still mode leaves her and her dialogue visible while suppressing visual motion. */
+html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='off'] *::after {
+  animation: none !important; transition: none !important;
+}
+html[data-motion='off'] #fx { visibility: hidden !important; }

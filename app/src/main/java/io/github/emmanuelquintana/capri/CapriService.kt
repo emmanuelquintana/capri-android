@@ -28,6 +28,8 @@ class CapriService : Service() {
     private lateinit var bridge: HostBridge
     private var hooks: HookServer? = null
     private var visible = true
+    /** Her drawing is on screen (not hidden from the notification): the peek stays away then (1.13.0). */
+    val onScreen get() = visible
     var ears: Ears? = null
         private set
     private var games: GameWatch? = null // gamer mode on its own, when you open a game (GameWatch.kt)
@@ -147,6 +149,7 @@ class CapriService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        AudioRoutes.loadOut(this)
         Diag.init(this)
         running = true
         current = this
@@ -156,6 +159,12 @@ class CapriService : Service() {
         checkUpdates()
         startForegroundCompat()
         Diag.add("I", "service started (Android ${Build.VERSION.RELEASE}, API ${Build.VERSION.SDK_INT})")
+        // (1.13.0) why the system closed her last time (memory, a crash, a restriction): in the log a bug report carries
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) runCatching {
+            getSystemService(android.app.ActivityManager::class.java)?.getHistoricalProcessExitReasons(packageName, 0, 2)?.forEach {
+                Diag.add("I", "last exit: reason ${it.reason} (${it.description ?: "-"}) importance ${it.importance}")
+            }
+        }
         CapriWidget.update(this, visible)
         if (!Settings.canDrawOverlays(this)) {
             Diag.add("E", "no permission to show over other apps")
@@ -173,7 +182,7 @@ class CapriService : Service() {
         // (1.12.0) a shake of the phone: she reacts (shake.js)
         shake = Shake(this) { overlay?.emit("phone:shaken", "{}") }.also { it.set(true) }
         games = GameWatch(this).also { it.start() }
-        hooks = HookServer(assets) { evt -> overlay?.emit("claude:event", evt) }.also { it.start() }
+        hooks = HookServer(this) { evt -> overlay?.emit("claude:event", evt) }.also { it.start() }
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_SCREEN_ON)
@@ -343,7 +352,18 @@ class CapriService : Service() {
         nm.createNotificationChannel(ch)
     }
 
+    /** (1.13.0, community: "la app se cierra sola") Android may refuse a foreground start (a restart from the background,
+     *  a type it isn't ready for): that used to crash her service. Now it falls back to the plain one, or just logs. */
     private fun startForegroundCompat() {
+        try {
+            startForegroundTyped()
+        } catch (e: Exception) {
+            Diag.add("E", "foreground refused: ${e.javaClass.simpleName} ${e.message}")
+            runCatching { startForeground(NOTIFICATION_ID, buildNotification()) }.onFailure { Diag.add("E", "foreground failed again: ${it.message}") }
+        }
+    }
+
+    private fun startForegroundTyped() {
         val n = buildNotification()
         // the microphone, only while her ears are on (and allowed): Android shows it's in use
         val mic = Ears.enabled(this) && Ears.allowed(this)

@@ -7,6 +7,7 @@ import { scrollCue } from './scroll-cue.js';
 const LABELS = {
   es: {
     title: 'Capri', moves: 'Movimientos', modes: 'Modos', all: 'Todos los ajustes', app: 'Abrir la app',
+    pause: 'Pausa (se va y vuelve)',
     wardrobe: 'Vestirla', chat: 'Hablar', look: 'Mira mi pantalla', live: 'Ver en vivo', teleport: 'Teleport', satellite: 'Satélite', hide: 'Guardarla', show: 'Sacarla',
     hop: 'Brincar', spin: 'Girar', stretch: 'Estirarse', victory: 'Victoria', zap: 'Rayo', split: 'Split',
     ghost: 'Fantasma', icon: 'Ícono', float: 'Sin gravedad', gamer: 'Gamer',
@@ -14,6 +15,7 @@ const LABELS = {
   },
   en: {
     title: 'Capri', moves: 'Moves', modes: 'Modes', all: 'All settings', app: 'Open the app',
+    pause: 'Pause (she leaves and returns)',
     wardrobe: 'Dress her', chat: 'Talk', look: 'Look at my screen', live: 'Watch live', teleport: 'Teleport', satellite: 'Satellite', hide: 'Put her away', show: 'Bring her out',
     hop: 'Hop', spin: 'Spin', stretch: 'Stretch', victory: 'Victory', zap: 'Zap', split: 'Split',
     ghost: 'Ghost', icon: 'Icon', float: 'No gravity', gamer: 'Gamer',
@@ -21,6 +23,7 @@ const LABELS = {
   },
   fr: {
     title: 'Capri', moves: 'Mouvements', modes: 'Modes', all: 'Tous les réglages', app: 'Ouvrir l’appli',
+    pause: 'Pause (elle part et revient)',
     wardrobe: 'L’habiller', chat: 'Parler', look: 'Regarde mon écran', live: 'En direct', teleport: 'Téléport', satellite: 'Satellite', hide: 'La ranger', show: 'La sortir',
     hop: 'Sauter', spin: 'Tourner', stretch: 'S’étirer', victory: 'Victoire', zap: 'Éclair', split: 'Grand écart',
     ghost: 'Fantôme', icon: 'Icône', float: 'Sans gravité', gamer: 'Gamer',
@@ -28,6 +31,7 @@ const LABELS = {
   },
   pt: {
     title: 'Capri', moves: 'Movimentos', modes: 'Modos', all: 'Todos os ajustes', app: 'Abrir o app',
+    pause: 'Pausa (ela sai e volta)',
     wardrobe: 'Vestir', chat: 'Conversar', look: 'Olha minha tela', live: 'Ver ao vivo', teleport: 'Teleporte', satellite: 'Satélite', hide: 'Guardar', show: 'Mostrar',
     hop: 'Pular', spin: 'Girar', stretch: 'Espreguiçar', victory: 'Vitória', zap: 'Raio', split: 'Espacate',
     ghost: 'Fantasma', icon: 'Ícone', float: 'Sem gravidade', gamer: 'Gamer',
@@ -35,6 +39,7 @@ const LABELS = {
   },
   ru: {
     title: 'Капри', moves: 'Движения', modes: 'Режимы', all: 'Все настройки', app: 'Открыть приложение',
+    pause: 'Пауза (уходит и возвращается)',
     wardrobe: 'Наряды', chat: 'Поговорить', look: 'Посмотри на экран', live: 'Смотреть вживую', teleport: 'Телепорт', satellite: 'Спутник', hide: 'Убрать', show: 'Вернуть',
     hop: 'Прыжок', spin: 'Кружиться', stretch: 'Потянуться', victory: 'Победа', zap: 'Молния', split: 'Шпагат',
     ghost: 'Призрак', icon: 'Иконка', float: 'Без гравитации', gamer: 'Игровой',
@@ -42,6 +47,7 @@ const LABELS = {
   },
   vi: {
     title: 'Capri', moves: 'Động tác', modes: 'Chế độ', all: 'Tất cả cài đặt', app: 'Mở ứng dụng',
+    pause: 'Tạm nghỉ (cô ấy đi rồi quay lại)',
     wardrobe: 'Mặc đồ cho cô ấy', chat: 'Nói chuyện', look: 'Nhìn màn hình', live: 'Xem trực tiếp', teleport: 'Dịch chuyển', satellite: 'Vệ tinh', hide: 'Cất cô ấy đi', show: 'Gọi cô ấy ra',
     hop: 'Nhảy', spin: 'Xoay', stretch: 'Vươn vai', victory: 'Chiến thắng', zap: 'Chích điện', split: 'Phân thân',
     ghost: 'Bóng ma', icon: 'Biểu tượng', float: 'Không trọng lực', gamer: 'Game',
@@ -49,6 +55,7 @@ const LABELS = {
   },
   ja: {
     title: 'Capri', moves: 'モーション', modes: 'モード', all: 'すべての設定', app: 'アプリを開く',
+    pause: '一時停止（いなくなって戻る）',
     wardrobe: '着せ替え', chat: '話す', look: '画面を見て', live: 'ライブで見る', teleport: 'テレポート', satellite: '衛星', hide: 'しまう', show: '出てきて',
     hop: 'ジャンプ', spin: 'スピン', stretch: 'ストレッチ', victory: 'ビクトリー', zap: 'ザップ', split: '分身',
     ghost: 'ゴースト', icon: 'アイコン', float: '無重力', gamer: 'ゲーマー',
@@ -56,6 +63,7 @@ const LABELS = {
   },
   de: {
     title: 'Capri', moves: 'Moves', modes: 'Modi', all: 'Alle Einstellungen', app: 'App öffnen',
+    pause: 'Pause (sie geht und kommt zurück)',
     wardrobe: 'Zieh sie an', chat: 'Reden', look: 'Schau auf meinen Bildschirm', live: 'Live zuschauen', teleport: 'Teleportieren', satellite: 'Satellit', hide: 'Wegpacken', show: 'Rausholen',
     hop: 'Hüpfen', spin: 'Drehen', stretch: 'Strecken', victory: 'Sieg', zap: 'Zap', split: 'Teilen',
     ghost: 'Geist', icon: 'Icon', float: 'Schwerelos', gamer: 'Gamer',
@@ -63,6 +71,7 @@ const LABELS = {
   },
   it: {
     title: 'Capri', moves: 'Mosse', modes: 'Modalità', all: 'Tutte le impostazioni', app: 'Apri l’app',
+    pause: 'Pausa (se ne va e torna)',
     wardrobe: 'Vestila', chat: 'Parla', look: 'Guarda lo schermo', live: 'Guarda dal vivo', teleport: 'Teletrasporto', satellite: 'Satellite', hide: 'Mettila via', show: 'Falla uscire',
     hop: 'Salto', spin: 'Giro', stretch: 'Stiracchiata', victory: 'Vittoria', zap: 'Scossa', split: 'Sdoppiati',
     ghost: 'Fantasma', icon: 'Icona', float: 'Senza gravità', gamer: 'Gamer',
@@ -172,6 +181,23 @@ export class QuickMenu {
       moves.append(b);
     }
     this.el.append(moves);
+
+    // (1.13.0) a pause: she goes away for a while and comes back
+    this.el.append(this.label(t.pause));
+    const pauses = document.createElement('div');
+    pauses.className = 'qmenu__chips';
+    for (const m of [5, 15, 30, 60]) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qmenu__chip';
+      b.textContent = m >= 60 ? `${m / 60} h` : `${m} min`;
+      b.addEventListener('click', () => {
+        this.close();
+        this.host.pause?.(m);
+      });
+      pauses.append(b);
+    }
+    this.el.append(pauses);
 
     // her modes, as switches
     this.el.append(this.label(t.modes));
