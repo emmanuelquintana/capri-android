@@ -1052,13 +1052,16 @@ export class Chat {
 
   // What the user made her (custom.js): their name, how they want her, what to remember.
   personal() {
-    const { userName, persona, memories = [] } = this.brain.custom || {};
+    const { userName, persona, personalities = {}, personalityCustom = '', memories = [] } = this.brain.custom || {};
     // small models mix the user up with the assistant she watches: said plainly
     const watched = this.brain.watching ? (this.brain.assistant === 'claude' ? 'Claude' : ASSISTANT_NAMES[this.brain.assistant]) : '';
     const notThem = watched ? ` Never call them "${watched}", that's their coding assistant.` : '';
+    const traits = Object.entries(personalities).filter(([key, value]) => key && value).map(([key, value]) => `${key} (${value})`).join(', ');
     return [
       userName ? `The user's name is ${userName}: call them that now and then.${notThem}` : notThem && `You don't know the user's name.${notThem}`,
       persona ? `How the user wants you to be, in their own words (follow it, while staying Capri): ${persona}` : '',
+      traits ? `Use these additional personality traits together, without replacing the user's other settings: ${traits}. Their intensity is low, medium or high as shown.` : '',
+      personalityCustom ? `The user wrote this custom personality instruction. Follow it when safe and compatible with the rest: ${personalityCustom}` : '',
       memories.length ? `Things the user asked you to remember:\n${memories.map((m) => `- ${m}`).join('\n')}` : '',
     ].filter(Boolean);
   }
