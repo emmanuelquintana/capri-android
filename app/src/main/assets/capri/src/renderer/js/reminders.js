@@ -173,6 +173,14 @@ export class Reminders {
     this.save();
   }
 
+  edit(id, patch = {}) {
+    const current = this.list.find((r) => r.id === id);
+    if (!current) return null;
+    this.list = this.list.map((r) => (r.id === id ? { ...r, ...patch } : r));
+    this.save();
+    return this.list.find((r) => r.id === id) || current;
+  }
+
   snooze(id, ms) {
     this.firing.delete(id);
     this.list = this.list.map((r) => (r.id === id ? { ...r, at: Date.now() + ms } : r));

@@ -40,89 +40,13 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.13.8
 
 - **✨ Tính năng mới**
-- **Chế độ live: kiểm tra kết nối:** một nút trong Cài đặt để Capri nói to xem chat buổi live của bạn có kết nối không, hoặc vì sao không.
-- **Chế độ live: chỉ những gì bạn muốn:** chọn một tiền tố (ví dụ `#`) để cô ấy chỉ trả lời bình luận bắt đầu bằng nó, và nghe ai: mọi người, người điều hành, người đăng ký hoặc người theo dõi (trên Twitch, Kick và YouTube).
-- **Kick trong chế độ live:** dán liên kết kênh Kick, không cần khóa, và Capri đọc chat của nó.
-- **🛠 Đã sửa lỗi**
-- **TikTok trong chế độ live:** TikTok không cho đọc chat nếu không có khóa, nên Capri đọc bình luận hiện trên màn hình của bạn. Trước đây cô ấy không đọc gì và nói bạn không phát trực tiếp.
-
-## 1.13.7
-
-- **🛠 Đã sửa lỗi**
-- **Tin nhắn dài:** Capri giờ đọc trọn các tin nhắn dài trong chat (trước đây cô ấy dừng sau vài câu đầu).
-- **Số:** các số như 1.234 hay 3,5 được đọc thành một số và không còn bị cắt đôi.
-- **Giọng Capri:** nếu kết nối chập chờn một lúc, cô ấy thử lại thay vì cắt câu trả lời hay tạm đổi sang giọng điện thoại.
-- **Micrô:** Capri nghe rõ hơn giọng nhỏ hoặc ở xa.
-
-## 1.13.6
-
-- **🛠 Đã sửa lỗi**
-- **Nhìn màn hình ngay:** giờ chụp đúng màn hình bạn đang ở, không phải menu của Capri; thời gian chờ bạn chọn tính sau khi cấp quyền chụp, và Capri đợi hộp thoại đóng lại rồi mới chụp.
-- **Âm thanh của ứng dụng khác:** sticker có tiếng của WhatsApp và các âm thanh ngắn khác không còn bị tắt tiếng khi Capri mở micrô.
-- **“Chỉ giọng của tôi”:** khi Capri chưa biết giọng bạn, cô ấy trả lời mọi người bình thường (không còn im lặng) và hướng dẫn bạn một lần cách dạy giọng.
-
-## 1.13.5
-
-- **🛠 Đã sửa lỗi**
-- **Skin cộng đồng:** các skin đã có đủ hai tay không còn bị thêm cánh tay thứ ba; chúng hiển thị đúng như đã vẽ.
-
-## 1.13.4
-
-- **🛠 Đã sửa lỗi**
-- **“Oye Capri” không còn tự bịa lệnh:** khi có tiếng ồn hay video chạy nền, cô ấy không còn viết ra những thứ như “báo thức báo thức báo thức” hay làm điều bạn không yêu cầu.
-- **“Chỉ giọng của tôi”:** giờ bạn dạy cô ấy giọng của mình có chủ đích (nói “Capri, xin chào” 3 lần, khi không có TV hay video phát) và cô ấy không còn học giọng trong video; khi chưa biết bạn, cô ấy bỏ qua mọi người. Ai đã bật thì dạy lại giọng một lần.
-- **Câu nói trọn vẹn:** ngừng một chút giữa câu không còn làm mất phần phía sau.
-- **Ứng dụng khác khi Capri đang bật:** âm thanh của ứng dụng khác và sticker có tiếng của WhatsApp nghe được trở lại.
-- **Cuộc gọi và Android Auto:** Capri nhả micrô ngay khi có cuộc gọi đến hoặc bạn gọi đi, và khi xe được kết nối; không còn tiếng bị đôi hay người kia nghe lại giọng mình.
-- **Âm nhạc:** “mở ứng dụng nhạc của tôi” đã dùng được, và “phát nhạc của…” dùng ứng dụng nhạc bạn đã chọn thay vì mở YouTube. Giờ chỉ còn một cài đặt.
-- **Skin của cộng đồng:** skin tóc đỏ như Ichigo không còn đầy chấm trắng hay đổi màu; trông đúng như được vẽ.
-- **Chiếu lên TV:** dùng được với mọi TV, kể cả TV chỉ phản chiếu màn hình điện thoại (Smart View, Chromecast): khuôn mặt cô ấy chiếm cả màn hình, và có nút “Kết nối với TV”.
-- **AI bận:** thông báo khi AI miễn phí quá tải giờ giải thích chuyện gì xảy ra và nên làm gì (đợi vài giây hoặc kết nối khóa miễn phí của riêng bạn).
-- **Khoanh để tìm:** nếu Capri chưa nhìn được màn hình, giờ cô ấy báo cho bạn và xin quyền thay vì không làm gì.
-
-## 1.13.3
-
-- **🛠 Đã sửa lỗi**
-- **Bài hát và âm thanh trong chat:** giờ bạn có thể gửi cho cô ấy bất kỳ bài hát nào (MP3, M4A, FLAC, OGG…), dung lượng nào cũng được, và cô ấy sẽ nghe; trước đây cô ấy báo không đọc được loại tệp đó.
-- **Nhìn màn hình của mình:** nút trong chat hoạt động trở lại; trước đây nó chuyển sang màu xanh và không có gì xảy ra.
-- **Tab Nhạc:** khi thêm bài hát, bộ chọn tệp giờ cũng hiện những bài mà điện thoại lưu dưới loại âm thanh khác.
-- **Toàn bộ thư viện:** tất cả bài hát đều hiện ra, không chỉ 60 bài đầu; có nút ở dưới để xem thêm.
-
-## 1.13.2
-
-- **🛠 Đã sửa lỗi**
-- **Tủ đồ:** váy gothic giờ hiển thị đầy đủ ở bên phải; trước đây thiếu một phần chân váy.
-- **Skin một tay:** khi mặc skin như Ichigo, tay áo của cánh tay thứ hai giờ rộng bằng tay áo cánh tay đầu.
-
-## 1.13.1
-
-- **🛠 Đã sửa lỗi**
-- **Cửa hàng cộng đồng:** các skin chỉ có một cánh tay, như Ichigo, giờ hiển thị đủ hai tay trong cửa hàng.
-- **Skin có đủ hai tay:** nếu người vẽ đã vẽ cả hai bàn tay, Capri giữ nguyên và không thêm một bàn tay thừa (trong cửa hàng và khi mặc).
-- **Làm mới cửa hàng:** kéo xuống trong cửa hàng cộng đồng để tải lại danh sách.
+- **Nhắc việc đầy đủ:** xem, đổi giờ hoặc xóa trong chat; thông báo vẫn còn sau khi khởi động lại.
+- **Tính cách của bạn:** kết hợp nhiều nét với mức thấp, vừa hoặc cao và viết tính cách riêng.
 
 ## 1.13.0
 
 - **✨ Tính năng mới**
-- **Cửa hàng skin của cộng đồng:** Cá nhân hóa giờ có các skin do cộng đồng làm. Mỗi skin cho biết ai thiết kế và vẽ tay hay làm bằng AI; thả tim, sắp theo được bình chọn nhiều nhất hoặc mới nhất, tìm theo tên và thêm skin bạn thích (chỉ tải skin đó). Bạn đã vẽ một skin? Gửi qua biểu mẫu trên web, mở từ cửa hàng.
-- **Chế độ Giáng sinh (tùy chọn):** tuyết, đèn nhấp nháy và những câu chúc Giáng sinh bằng giọng của cô ấy. Sau khi cập nhật, cô ấy sẽ hỏi bạn có muốn bật không.
-- **Tủ đồ được làm mới:** bốn bộ đồ Giáng sinh mới (áo len, tuần lộc, ông già Noel và kẹp hạt dẻ), phụ kiện Giáng sinh cho mọi bộ, hiệu ứng chuyển động (tuyết, đèn, sao, trái tim, cánh hoa, mưa mã và glitch), bộ lọc theo danh mục và nhãn «Mới».
-- **3 trò chơi nhỏ mới:** Bắt quà, Gộp số và Đua xúc xắc.
-- **Trình quét bảo mật (Chức năng):** kiểm tra ứng dụng và tệp bạn chọn mà không cần quyền nguy hiểm. Cảnh báo các dấu hiệu đáng ngờ và, với khóa VirusTotal miễn phí của bạn, hỏi xem các trình quét quen thuộc có gắn cờ không (chỉ gửi dấu vân tay, không bao giờ gửi tệp). Không xóa hay chặn gì và không phải phần mềm diệt virus đầy đủ.
-- **Tìm kiếm và menu gọn gàng hơn:** ở trên cùng có thanh tìm kiếm tìm bất kỳ cài đặt, chức năng, lệnh hay bộ đồ nào và đưa bạn đến thẳng đó. Các màn hình dài mặc định thu gọn và «Lệnh» nằm trong Có gì mới.
-- **Cô ấy hiểu bạn tốt hơn nhiều:** sửa các lệnh nghe nhầm («maja el volumen»), hiểu nhiều cách nói hơn và xử lý tiếng ồn tốt hơn. Tùy chọn: mô hình Whisper trên đám mây (dùng khóa Groq hoặc OpenAI của bạn) cho những gì bạn nhờ sau khi gọi tên cô ấy.
-- **Nói chuyện trực tiếp:** nút 🎙 trong Chat cho phép bạn trò chuyện với Capri như đang gọi điện, và bạn có thể ngắt lời cô ấy. Chọn micro và nơi phát giọng nói (loa hoặc tai nghe).
-- **Giọng nói nhanh hơn và 200 câu mới bằng giọng của cô ấy** (55 câu Giáng sinh), bằng tiếng Tây Ban Nha và tiếng Anh; tự tải khi bạn mở ứng dụng.
-- **Mọi thứ bằng giọng nói:** nhà thông minh với Home Assistant («tắt đèn đi»), báo thức và hẹn giờ, cuộc gọi, tin tức trong ngày và thời tiết.
-- **Khoanh vùng để tìm kiếm và ảnh trong chat:** khoanh một thứ trên màn hình hoặc gửi ảnh, Capri sẽ cho biết đó là gì, dịch hoặc gửi sang Google Lens.
-- **Tài khoản lưu nhiều hơn:** skin cộng đồng, chế độ Giáng sinh và cài đặt của bạn đi theo sang thiết bị khác.
-- **Âm nhạc:** trình phát được làm mới với danh sách Spotify và âm thanh trong máy; tìm bài hát trên TIDAL và Deezer.
-- **GPT Live (giọng nói thời gian thực, dùng khóa OpenAI của bạn):** bạn nói chuyện thành tiếng với Capri theo thời gian thực và có thể ngắt lời bất cứ lúc nào. Chỉ bắt đầu khi bạn yêu cầu.
-- **Và nhiều hơn nữa:** hỗ trợ Chromebook, cách cô ấy xưng hô với bạn (đại từ và tính cách), tạm dừng nhanh, đọc thông báo thành tiếng, chiếu sang màn hình khác, giọng ElevenLabs và chế độ Siêu nhẹ tự động trên điện thoại yếu.
-- **🛠️ Đã sửa lỗi**
-- Ứng dụng ít tự đóng hơn và đã có thể chấp nhận quyền ghi màn hình.
-- Biểu tượng của ứng dụng đã gỡ không còn lơ lửng trên màn hình.
-- Giọng nói loại bỏ âm thanh bị hỏng trước khi phát.
+- **Cửa hàng skin cộng đồng:** trong Tủ đồ của cô ấy, một nút mới mở các skin do cộng đồng làm. Mỗi skin ghi ai thiết kế và làm bằng AI hay vẽ tay, và bạn có thể thả tim. Sắp xếp theo được yêu thích nhất hoặc mới nhất. Chỉ hiện ảnh xem trước nhẹ: skin đầy đủ chỉ được tải khi bạn thêm, rồi nằm trong trang phục của cô ấy để mặc bất cứ lúc nào.
 
 ## 1.12.4
 

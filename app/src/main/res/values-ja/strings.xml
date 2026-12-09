@@ -418,6 +418,8 @@
     <string name="agenda_today_text">今日がその日だよ、チューム。思いきりね。</string>
     <string name="agenda_soon_title">⏰ %1$s：%2$s</string>
     <string name="agenda_soon_text">もうすぐだよ、チューム。走らなくていいように早めに教えるね。</string>
+    <string name="reminder_title">⏰ カプリのリマインダー</string>
+    <string name="reminder_default">これを思い出させてって頼まれたよ。</string>
     <string name="settings_report">バグを報告</string>
     <string name="settings_report_how">何があったか教えてくれれば、Discordでエマに届きます。一緒に送られるのはアプリのバージョン、Androidとスマホの機種、カプリの内部エラーログで、名前、メッセージ、キーは含みません。</string>
     <string name="settings_report_hint">何があった？何をしてた？</string>

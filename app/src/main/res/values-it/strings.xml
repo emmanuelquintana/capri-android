@@ -419,6 +419,8 @@
     <string name="agenda_today_text">Oggi è il giorno, choom. Fallo valere.</string>
     <string name="agenda_soon_title">⏰ Alle %1$s: %2$s</string>
     <string name="agenda_soon_text">Ci siamo quasi, choom. Te lo dico prima così non devi correre.</string>
+    <string name="reminder_title">⏰ Promemoria di Capri</string>
+    <string name="reminder_default">Mi hai chiesto di ricordartelo.</string>
     <string name="settings_report">Segnala un bug</string>
     <string name="settings_report_how">Raccontaci cosa è successo e arriva a Emma su Discord. Insieme vanno la versione dell’app, il tuo Android e il modello del telefono e il registro errori interno di Capri, senza il tuo nome, i tuoi messaggi o le tue chiavi.</string>
     <string name="settings_report_hint">Cosa è successo? Cosa stavi facendo?</string>

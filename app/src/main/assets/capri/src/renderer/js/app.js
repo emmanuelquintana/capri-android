@@ -35,7 +35,7 @@ const AWAY_MS = 15 * 60 * 1000; // the pointer still this long: you were away fr
 const SNOOZE_MS = 10 * 60 * 1000;
 
 // what you made her, from the config (custom.js)
-const mine = (cfg) => ({ userName: cfg.userName || '', persona: cfg.persona || '', myLines: cfg.myLines || [], memories: cfg.memories || [] });
+const mine = (cfg) => ({ userName: cfg.userName || '', persona: cfg.persona || '', personalities: cfg.personalities || {}, personalityCustom: cfg.personalityCustom || '', myLines: cfg.myLines || [], memories: cfg.memories || [] });
 
 async function boot() {
   // her intro: her close-up grabbing the screen, and its drawings with her mouth and arm moving
