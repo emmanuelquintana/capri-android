@@ -64,7 +64,7 @@
     <string name="ai_key_title">С ключом</string>
     <string name="ai_key_how">Groq, Gemini и NVIDIA бесплатны: открой их страницу, создай ключ, скопируй и вставь сюда.</string>
     <string name="ai_pc_title">Ollama твоего ПК</string>
-    <string name="ai_pc_how">Твой ПК становится её мозгом по Wi-Fi. В Ollama включи «Expose Ollama to the network» и впиши сюда IP ПК.</string>
+    <string name="ai_pc_how">Для Ollama на другом устройстве введи его адрес HTTPS. Для Ollama на этом телефоне введи 127.0.0.1.</string>
     <string name="ai_key_hint">Вставь ключ (или несколько, через запятую)</string>
     <string name="ai_paste">Вставить ключ</string>
     <string name="ai_paste_none">Ничего не скопировано.</string>
@@ -112,6 +112,8 @@
     <string name="dev_off">Режим разработчика выключен.</string>
     <string name="perm_mic_title">Слышать, как ты говоришь «Капри»</string>
     <string name="perm_mic_why">Только если ты включишь «Говорить с ней» в Настройках, и только при включённом экране. Распознавание речи твоего телефона превращает сказанное в слова; я оставляю только то, что идёт после моего имени, и никогда не записываю звук. Пока я слушаю, Android показывает точку микрофона. Внимание: некоторые банковские приложения и антивирусы настороженно относятся к приложениям с микрофоном; если твоё жалуется, выключи это.</string>
+    <string name="perm_contacts_title">Твои контакты</string>
+    <string name="perm_contacts_why">Только если хочешь говорить «Капри, позвони маме»: я ищу имя в контактах и открываю телефон с готовым номером, а ты нажимаешь вызов. Я читаю только имена и номера, ничего не покидает телефон, и сама я никогда не звоню.</string>
     <string name="settings_voice">Говорить с ней</string>
     <string name="settings_voice_how">Скажи «Капри» и потом, что хочешь: «Капри, который час?», «Капри, открой Spotify», «Капри, следующая песня», «Капри, включи фонарик», «Капри, поставь таймер на 10 минут», «Капри, спрячься». Всё остальное идёт её ИИ, и она отвечает вслух. Только при включённом экране.</string>
     <string name="settings_voice_on">Включено: она ждёт своё имя.</string>
@@ -128,7 +130,8 @@
     <string name="voice_nomic">Нет разрешения на микрофон: дай его в «Разрешениях».</string>
     <string name="voice_recmic">Микрофон у меня есть, а у голосового приложения телефона — нет. Дай ему доступ к микрофону: Настройки › Приложения › Google (или голосовой сервис Huawei).</string>
     <string name="voice_screenoff">Отдыхает: экран выключен.</string>
-    <string name="voice_norecognizer">На этом телефоне нет распознавания речи (установи или обнови приложение Google).</string>
+    <string name="voice_norecognizer">Локальное распознавание речи недоступно на этом телефоне.</string>
+    <string name="voice_needmodel">Подключись к Wi-Fi, чтобы скачать локальную модель, или нажми кнопку ниже и используй текущее подключение.</string>
     <string name="voice_error">Распознавание речи не сработало (ошибка %1$s). Пробую ещё раз…</string>
     <string name="voice_starting">Запуск… (Капри включена?)</string>
     <string name="tab_cmds">Команды</string>
@@ -179,6 +182,19 @@
         <item>«Капри, раздвоись» (или разведи два пальца на ней) · «соединитесь»</item>
         <item>#Всё остальное</item>
         <item>Всё остальное идёт её ИИ, и она отвечает вслух: «Капри, расскажи анекдот», «Капри, как сказать кот по-японски?»</item>
+            <item>#Что ещё можно у неё попросить</item>
+        <item>«Capri, круг для поиска» (обведи что-то на экране, и она скажет, что это)</item>
+        <item>«Capri, послушай это видео» (она слышит, что играет, и рассказывает)</item>
+        <item>«Capri, какая погода?» · «завтра будет дождь?»</item>
+        <item>«Capri, расскажи новости»</item>
+        <item>«Capri, позвони маме» · «Capri, поставь будильник на 7»</item>
+        <item>«Capri, выключи свет» (с твоим Home Assistant)</item>
+        <item>«Capri, включи музыку…» (и твои скачанные песни)</item>
+        <item>«Capri, включи вибрацию» · «обычный звук»</item>
+        <item>«Capri, проверь мои приложения» · «Capri, спой» · «Capri, короткое замыкание»</item>
+        <item>Нажми 🎙 в её чате, чтобы говорить с ней вживую, как по телефону.</item>
+            <item>«Capri, помоги мне играть» (она советует по тому, что видит на экране; ничего за тебя не нажимает)</item>
+        <item>В Настройки › Слух можно включить «Помнить мой голос на других телефонах» (по умолчанию выключено).</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="one">%d изменение · нажми, чтобы посмотреть</item>
@@ -258,6 +274,20 @@
     <string name="voice_pace_fast">Быстро</string>
     <string name="voice_pace_normal">Обычно</string>
     <string name="voice_pace_slow">Медленно</string>
+    <string name="cloud_ears">Более точный слух с твоим ключом</string>
+    <string name="cloud_ears_how">После её имени то, что ты просишь, записывает модель Whisper в облаке, гораздо точнее маленькой модели на телефоне. Используется твой ключ Groq (бесплатный) или OpenAI, сохранённый в настройке её ИИ. Отправляется только звук этого запроса и только после имени; пассивное прослушивание никогда не покидает телефон. Выключено: всё остаётся на телефоне (или в распознавателе самого телефона).</string>
+    <string name="cloud_ears_nokey">Сначала сохрани ключ Groq или OpenAI в настройке её ИИ.</string>
+    <string name="neural_ears_title">Нейронный слух (необязательно)</string>
+    <string name="neural_ears_how">Более точный слух, который работает на твоём телефоне. Это необязательная загрузка примерно на 670 МБ, которой НЕТ в приложении: ты выбираешь её здесь, и она скачивается только по Wi-Fi, если не нажать кнопку. Слух слушает и понимает на телефоне, ничего не отправляется наружу. Пока только испанский.</string>
+    <string name="neural_ears_ready">Установлено: она слышит нейронным слухом.</string>
+    <string name="neural_ears_busy">Загрузка… %1$d %%</string>
+    <string name="neural_ears_on_busy">Включено: загрузка… %1$d %%</string>
+    <string name="neural_ears_off_busy">Выключено: уже начатая загрузка идёт до конца.</string>
+    <string name="neural_ears_failed">Не удалось загрузить (%1$s). Попробуй ещё раз.</string>
+    <string name="neural_ears_wifi">Ждём Wi-Fi для загрузки (около %1$d МБ).</string>
+    <string name="neural_ears_size_toast">Около %1$d МБ. Загружается по Wi-Fi, в фоне.</string>
+    <string name="neural_ears_download_now">Загрузить сейчас (любая сеть)</string>
+    <string name="neural_ears_delete">Удалить модели</string>
     <string name="voice_pitch">Её голос</string>
     <string name="voice_low">Ниже</string>
     <string name="voice_high">Выше</string>
@@ -266,12 +296,12 @@
     <string name="voice_faster">Быстрее</string>
     <!-- 1.8.0: her wardrobe, shown off in Settings -->
     <string name="closet_tag">Гардероб</string>
-    <string name="closet_new">НОВОЕ В 1.8</string>
+    <string name="closet_new">НОВОЕ В %s</string>
     <string name="closet_title">Одень её по-своему</string>
     <string name="closet_outfits">нарядов</string>
     <string name="closet_things">аксессуаров</string>
     <string name="closet_anims">анимаций</string>
-    <string name="closet_how">Повседневные наряды и наряды из Cyberpunk: Edgerunners (Дэвид, Люси, Ребекка, Киви, Талия…), аксессуары, ауры и Сандевистан, и насколько она прозрачная. Пока ты её одеваешь, она встаёт на панель — каждое изменение видно сразу.</string>
+    <string name="closet_how">Наряды на любое настроение: повседневные, из Cyberpunk: Edgerunners, рождественские и от сообщества. Аксессуары, которые надеваются на любой наряд, ауры и движущиеся эффекты (снег, огни, звёзды…), а также фильтры по категориям. Пока ты её одеваешь, она встаёт на панель — каждое изменение видно сразу.</string>
     <string name="closet_alive">А ещё она теперь двигается покадрово, как в аниме: танцует, спит, свернувшись клубком, смотрит, как ты играешь, слушает с тобой музыку, кружится голова, если её бросить…</string>
     <string name="closet_where">Открывай когда хочешь: зажми её и нажми «Наряды» или скажи «Капри, переоденься».</string>
     <string name="closet_open">Открыть гардероб</string>
@@ -279,6 +309,17 @@
     <string name="share_target">Показать Капри</string>
     <string name="share_sending">Отправляю Капри…</string>
     <string name="share_failed">Капри не смогла это открыть</string>
+    <string name="chat_camera">Сфотографировать для неё</string>
+    <string name="ears_route">Микрофон</string>
+    <string name="ears_route_how">Какой микрофон используют её уши. Авто берёт гарнитуру, если она подключена; «Гарнитура» — только её. Распознаватель после имени — системный Android, он следует маршруту системы.</string>
+    <string name="ears_route_auto">Авто</string>
+    <string name="ears_route_phone">Телефон</string>
+    <string name="ears_route_headset">Гарнитура</string>
+    <string name="share_apk_title">Установить %1$s?</string>
+    <string name="share_apk_body">Версия %1$s · разрешений: %2$d · %3$s</string>
+    <string name="share_apk_install">Установить</string>
+    <string name="share_apk_allow">Чтобы установить, разреши Капри устанавливать приложения и выбери файл снова.</string>
+    <string name="share_apk_bad">Не получилось прочитать этот APK. Возможно, он неполный.</string>
     <string name="voice_accent">Её акцент</string>
     <string name="voice_accent_how">Как она звучит на этом языке, как говорят в каждом месте (так она тебя и понимает лучше). Если в телефоне нет такого голоса, она говорит обычным для языка; в голосовом движке Google есть почти все.</string>
     <string name="accent_mx">Мексика</string>
@@ -296,6 +337,8 @@
     <string name="accent_ca">Квебек</string>
     <string name="settings_game_tips">Советы в игре</string>
     <string name="settings_game_tips_how">В игровом режиме, когда включён её живой взгляд (она видит твой экран), каждые несколько минут она даёт совет по игре. Можно и просто попросить: «Капри, дай совет», «что мне делать?». Её ИИ должен уметь видеть картинки.</string>
+    <string name="settings_daily_news">Новости дня</string>
+    <string name="settings_daily_news_how">Время от времени она сама озвучивает заголовок дня (Google Новости на твоём языке; ничего твоего не отправляется). Выкл.: только её обычные реплики.</string>
     <string name="settings_streaming">Режим стрима</string>
     <string name="settings_streaming_how">Когда ты в эфире (TikTok, Twitch, YouTube, Kick…): она читает комментарии зрителей на твоём экране и отвечает им вслух, как соведущая. Без входа в аккаунты и без подключения к этим приложениям: она видит только твой экран (Android попросит разрешить показ). Её ИИ должен уметь видеть картинки. Ещё: «Капри, режим стрима». Выключается повторным нажатием или перезапуском.</string>
     <string name="settings_streaming_start">Сначала запусти Капри.</string>
@@ -363,6 +406,10 @@
     <string name="you_calendar">Твой календарь</string>
     <string name="you_calendar_how">Если хочешь, я буду читать твой календарь и напоминать о том, что скоро: накануне вечером и за час. Я только читаю, ничего не меняю, и ничего не уходит с телефона.</string>
     <string name="you_calendar_denied">Без доступа к календарю я его не вижу. Его можно дать в настройках Android.</string>
+    <string name="you_contacts">Твои контакты</string>
+    <string name="you_contacts_how">Если хочешь, когда ты скажешь «Капри, позвони маме», я найду это имя в контактах и открою телефон с готовым номером, а тебе останется нажать вызов. Я читаю только имена и номера, и ничего не покидает телефон.</string>
+    <string name="you_contacts_denied">Без разрешения на контакты я не могу искать имена. Его можно выдать в настройках Android.</string>
+    <string name="you_contacts_off">Чтобы выключить, убери разрешение «Контакты» в настройках Android.</string>
     <string name="agenda_channel">Занятия и даты</string>
     <string name="agenda_channel_how">Капри напоминает о занятиях и о том, что скоро в твоём календаре.</string>
     <string name="agenda_class_default">Занятие</string>
@@ -453,6 +500,9 @@
         <item>Реакция</item>
         <item>Угадай число</item>
         <item>Больше или меньше</item>
+        <item>Лови подарки</item>
+        <item>Слияние</item>
+        <item>Гонка костей</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Твой Huawei / Honor</string>
@@ -747,11 +797,11 @@
     <string name="skin_bad">Это должна быть картинка PNG.</string>
     <string name="skin_ok">Отправлено! Эмма посмотрит.</string>
     <string name="ears_onlyme">Только мой голос</string>
-    <string name="ears_onlyme_how">Она запоминает твой голос первые 3 раза, когда ты её зовёшь, а потом не реагирует на своё имя чужими голосами (телевизор, люди рядом). Работает с пассивным слухом; один раз скачивает модель на 13 МБ. Всё остаётся на телефоне.</string>
-    <string name="ears_onlyme_learning">Запоминаю твой голос: %1$d из %2$d. Позови: «Капри, привет».</string>
+    <string name="ears_onlyme_how">При включении она запоминает твой голос: скажи «Капри, привет» 3 раза рядом с телефоном, когда не играют ТВ и видео. Она никогда не учится по чужим голосам и пока звучит другой звук. Пока она тебя не знает, игнорирует всех. Работает с пассивным слухом; один раз скачивает маленькую модель на 13 МБ. Остаётся на телефоне.</string>
+    <string name="ears_onlyme_learning">Запомнила: %1$d из %2$d. Скажи ещё одну длинную фразу, например «Капри, я хочу, чтобы ты запомнила мой голос».</string>
     <string name="ears_onlyme_ready">Она знает твой голос.</string>
     <string name="ears_onlyme_forget">Забыть мой голос</string>
-    <string name="ears_onlyme_forgot">Готово: она снова запомнит твой голос в следующие 3 раза.</string>
+    <string name="ears_onlyme_forgot">Готово: она снова запомнит твой голос за следующие 3 обращения (когда ничего не играет).</string>
     <string name="skin_title">Создай свою Капри</string>
     <string name="skin_how">Придумай ей наряд: скачай её дизайн в хорошем качестве, нарисуй наряд поверх и отправь PNG.</string>
     <string name="skin_rules">1. Скачай её дизайн (PNG в хорошем качестве).\n2. Нарисуй на ней свой наряд в любой программе для рисования. Только одежда: волосы, глаза и кожа остаются как есть.\n3. Отправь PNG своего наряда кнопкой «Отправить мой дизайн».\n\nЭмма доработает его и сделает для приложения. Если его одобрят, он появится в обновлении с твоим именем.</string>
@@ -766,7 +816,7 @@
     <string name="voice_phone_saved">Готово: она будет говорить этим голосом.</string>
     <string name="voice_phone_none">На телефоне нет голосов для этого языка.</string>
     <!-- 1.12.0: Fish Audio -->
-    <string name="fish_title">Её голос в облаке (Fish Audio)</string>
+    <string name="fish_title">Её голос в облаке (Fish Audio / ElevenLabs)</string>
     <string name="fish_how">С твоим ключом Fish Audio она говорит своим голосом в реальном времени в каждом ответе: звук начинается через полсекунды, пока её ИИ ещё пишет. Нужен интернет; без него или если на ключе закончились деньги, она говорит голосом телефона. Ключ хранится только на этом телефоне, в зашифрованном виде. Fish Audio берёт около 15 долларов за миллион букв (ответ стоит меньше цента).</string>
     <string name="fish_state_none">Нет ключа: добавь свой.</string>
     <string name="fish_state_off">Выключено: она говорит голосом телефона.</string>
@@ -791,8 +841,8 @@
     <!-- (1.12.0) Ajustes de voz in screens -->
     <string name="vs_get">Скачать её голос</string>
     <string name="vs_get_how">Её записанные фразы и голос на телефоне, скачиваются один раз.</string>
-    <string name="vs_cloud">Голос в облаке (ключ API)</string>
-    <string name="vs_cloud_how">Твой ключ Fish Audio: её голос в реальном времени в каждом ответе.</string>
+    <string name="vs_cloud">Голос в облаке: ElevenLabs или Fish Audio (ключ API)</string>
+    <string name="vs_cloud_how">Твой ключ ElevenLabs или Fish Audio: естественный голос в каждом ответе.</string>
     <string name="vs_sound">Как она звучит</string>
     <string name="vs_sound_how">Тон, скорость, акцент и голос телефона.</string>
     <string name="vs_ears">Её уши</string>
@@ -859,4 +909,238 @@
     <string name="store_title">Магазин сообщества</string>
     <string name="store_how">Скины от сообщества с именем автора. Скачивается только тот, что ты добавишь.</string>
     <string name="store_open">Открыть магазин</string>
+    <string name="search_hint">Ищи что угодно в Capri</string>
+    <string name="search_none">Ничего не найдено. Попробуй другое слово.</string>
+    <string name="news_cmds_how">Всё, что можно у неё попросить, голосом или в чате.</string>
+    <string name="news_cmds_open">Все команды</string>
+    <string name="store_new">НОВОЕ</string>
+    <string name="tab_music">Музыка</string>
+    <string name="music_open">Открыть плеер</string>
+    <string name="music_previous">Предыдущий</string>
+    <string name="music_pause">Пауза</string>
+    <string name="music_resume">Продолжить</string>
+    <string name="music_next">Следующий</string>
+    <string name="music_stop">Стоп</string>
+    <string name="settings_search">Поиск в настройках</string>
+    <string name="settings_no_results">Настройки не найдены.</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">Как она к тебе относится</string>
+    <string name="p_treat_how">Твои местоимения, её характер и мелочи</string>
+    <string name="pron_title">Твои местоимения</string>
+    <string name="pron_how">Как она говорит о тебе. «Не предполагать» — не гадать по имени или голосу.</string>
+    <string name="pron_auto">Не предполагать</string>
+    <string name="pron_she">Она</string>
+    <string name="pron_he">Он</string>
+    <string name="pron_they">Они / нейтрально</string>
+    <string name="pron_none">Только имя</string>
+    <string name="pers_title">Её характер</string>
+    <string name="pers_how">Как она ведёт себя с тобой. Добавляется к тому, какая она уже есть.</string>
+    <string name="pers_default">Обычный</string>
+    <string name="pers_tender">Нежная</string>
+    <string name="pers_tsundere">Цундере</string>
+    <string name="pers_calm">Спокойная и застенчивая</string>
+    <string name="pers_playful">Энергичная</string>
+    <string name="pet_title">Двойное касание — погладить</string>
+    <string name="pet_how">Коснись её дважды быстро, и она прильнёт к твоей руке.</string>
+    <string name="away_title">Скучает по тебе</string>
+    <string name="away_how">Если ты не говоришь с ней несколько дней, при возвращении она слегка ревнует.</string>
+    <string name="lore_title">Лор «Бегущих по краю»</string>
+    <string name="lore_how">Она знает сериал и героев, но упоминает их, только если ты начнёшь.</string>
+    <string name="settings_pref_apps">Приложения для музыки и видео</string>
+    <string name="settings_pref_apps_how">Выбери приложение для песен и видео вместо стандартного на телефоне.</string>
+    <string name="settings_pref_music">Музыкальное приложение</string>
+    <string name="settings_pref_video">Видеоприложение</string>
+    <string name="settings_pref_default">Системное по умолчанию</string>
+    <string name="screen_interval">Интервал экрана</string>
+    <string name="stream_interval">Интервал стрима</string>
+    <string name="interval_free">Для бесплатного ИИ интервалы меньше 45 с увеличиваются до 45 с.</string>
+    <string name="notice_settings">Оповещения об уведомлениях</string>
+    <string name="notice_settings_how">Сначала разреши доступ к уведомлениям. Выбери приложения, о которых Capri может сообщать. В режиме «Не беспокоить» она молчит, а управление музыкой работает. В списке есть запускаемые и недавно замеченные приложения.</string>
+    <string name="notice_permission">Доступ к уведомлениям</string>
+    <string name="notice_quiet">Не беспокоить</string>
+    <string name="notice_scope">Сообщать об уведомлениях</string>
+    <string name="notice_all">Все приложения</string>
+    <string name="notice_selected">Выбранные приложения</string>
+    <string name="notice_choose_apps">Выбрать приложения…</string>
+    <string name="voice_auto_space">Выбрать модель автоматически</string>
+    <string name="voice_auto_space_how">Capri выберет модель до 4 ГБ по доступной памяти и месту, оставив запас. Ручной выбор тоже доступен.</string>
+    <string name="voice_auto_space_none">Для доступной памяти и места подходящей модели нет.</string>
+    <string name="voice_auto_space_confirm">Рекомендуемая модель: %1$s (%2$s). Недостающие профили тоже загрузятся.</string>
+    <string name="live_link_how">Ссылка на твой эфир. Для Twitch и Kick ключ не нужен: вставь ссылку на канал (twitch.tv/твой_канал, kick.com/твой_канал), и я читаю чат. TikTok не отдаёт свой чат: укажи свой @ник (или оставь пустым), и я читаю комментарии на экране. Для YouTube Live вставь ссылку и ключ YouTube Data API (включается в Google Cloud). Очисти ссылку, чтобы читать экран. Сообщения отправляются выбранной ИИ.</string>
+    <string name="live_link_url">Ссылка на эфир (Twitch, Kick, YouTube или @TikTok)</string>
+    <string name="live_prefix_hint">Только комментарии, начинающиеся с… (напр. #)</string>
+    <string name="live_audience">Кто может с ней говорить</string>
+    <string name="live_aud_all">Все</string>
+    <string name="live_aud_mods">Модераторы</string>
+    <string name="live_aud_subs">Подписчики</string>
+    <string name="live_aud_followers">Фолловеры</string>
+    <string name="live_audience_how">Фильтр работает в Twitch, Kick и YouTube (фолловеры — только где платформа это сообщает). При чтении экрана (TikTok) действует только префикс.</string>
+    <string name="live_check">Проверить подключение</string>
+    <string name="live_link_key">Ключ YouTube Data API (только YouTube)</string>
+    <string name="live_link_save">Сохранить</string>
+    <string name="live_link_forget">Удалить ключ</string>
+    <string name="live_link_saved">Сохранено.</string>
+    <string name="live_link_error">Не удалось защитить ключ.</string>
+    <string name="talk_title">Непрерывный разговор (эксперимент)</string>
+    <string name="talk_how">Capri слушает без имени. При наличии эхоподавления она попытается принимать перебивания; иначе слушает после ответа. Её голос или шум могут вызвать срабатывание. Выключи режим после разговора.</string>
+    <string name="talk_need">Сначала запусти Capri и включи слух с разрешением микрофона.</string>
+    <string name="still_motion">Анимация</string>
+    <string name="still_motion_how">Режим «Выключены» оставляет Capri неподвижной и скрывает эффекты; диалоги и управление доступны.</string>
+    <string name="still_auto">Система</string>
+    <string name="still_full">Все</string>
+    <string name="still_reduced">Меньше</string>
+    <string name="still_off">Выключены</string>
+    <string name="cloud_service">Сервис</string>
+    <string name="eleven_how">С твоим ключом ElevenLabs и ID голоса из твоего аккаунта она отвечает этим голосом в реальном времени. Нужен интернет; при сбое или конце кредита вернётся голос телефона. Ключ хранится только на этом телефоне.</string>
+    <string name="eleven_state_novoice">Не хватает ID голоса из аккаунта ElevenLabs (кнопка ниже).</string>
+    <string name="eleven_key_hint">Твой API-ключ ElevenLabs</string>
+    <string name="eleven_voice">Голос ElevenLabs</string>
+    <string name="eleven_voice_how">Вставь ID голоса из аккаунта ElevenLabs (в библиотеке голосов, «ID»).</string>
+    <string name="cast_title">Вывести на другой экран</string>
+    <string name="cast_how">Её лицо крупно: по кабелю HDMI/USB-C или на беспроводной экран — на тот экран; если ТВ только дублирует телефон (Smart View, Chromecast), лицо занимает экран телефона, а ТВ его показывает. Капри должна быть включена.</string>
+    <string name="cast_start">Вывести её лицо</string>
+    <string name="cast_stop">Остановить вывод</string>
+    <string name="cast_none">Не получилось запустить. Подключи ТВ («Подключить к ТВ») и попробуй снова.</string>
+    <string name="cast_need_capri">Сначала включи Capri.</string>
+    <string name="notice_read">Читать вслух</string>
+    <string name="notice_read_how">Capri говорит, от кого уведомление; в режиме «Полностью» читает и сообщение (не включай при посторонних). Не чаще раза в 6 секунд и не читает скрытые уведомления.</string>
+    <string name="notice_read_whoopt">От кого</string>
+    <string name="notice_read_fullopt">Полностью</string>
+    <string name="notice_read_app">У тебя уведомление от %1$s.</string>
+    <string name="notice_read_who">%1$s: тебе написал(а) %2$s.</string>
+    <string name="notice_read_full">%1$s: %2$s пишет: %3$s</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">Новогодний режим</string>
+    <string name="xmas_how">Падающий снег, гирлянда и её праздничные фразы. По желанию: выключен, пока не включишь. Замирает, если отключены её анимации или включена экономия заряда.</string>
+    <string name="xmas_ask_title">Включить новогодний режим?</string>
+    <string name="xmas_ask_how">Снежинки, огоньки и праздничные фразы от неё. Можно изменить в любой момент: Настройки › Она.</string>
+    <string name="xmas_yes">Да, включить</string>
+    <string name="xmas_no">Нет, спасибо</string>
+    <!-- (1.13.0) Ajustes › Reproductor -->
+    <string name="g_player">Плеер</string>
+    <string name="g_player_how">Подключи Spotify и выбери, как играет музыка.</string>
+    <string name="player_off">Не подключено</string>
+    <string name="player_on">Подключено</string>
+    <string name="player_wait">Ждём Spotify…</string>
+    <string name="player_relink">Подключи Spotify заново в Настройки › Плеер, чтобы увидеть плейлисты.</string>
+    <string name="player_client">Client ID Spotify</string>
+    <string name="player_connect">Подключить Spotify</string>
+    <string name="player_disconnect">Отключить</string>
+    <string name="player_guide">Как подключить Spotify</string>
+    <string name="player_step1">1. Открой панель Spotify for Developers и создай приложение.</string>
+    <string name="player_step2">2. Добавь этот адрес в Redirect URIs и сохрани.</string>
+    <string name="player_step3">3. Скопируй Client ID, вставь ниже и разреши доступ Capri.</string>
+    <string name="player_dashboard">Открыть панель Spotify</string>
+    <string name="player_copy">Копировать адрес</string>
+    <string name="player_copied">Скопировано</string>
+    <string name="player_note">Нужен Spotify Premium. В режиме разработки добавь тестовые аккаунты в Users and Access. Открой Spotify на устройстве воспроизведения.</string>
+    <string name="player_redirect">Адрес возврата (Redirect URI)</string>
+    <string name="player_services">Другие сервисы</string>
+    <string name="player_err">Не удалось выполнить действие.</string>
+
+    <!-- (1.14.0) Casa inteligente: Home Assistant -->
+    <string name="g_home">Умный дом</string>
+    <string name="g_home_short">Свет, кондиционер, телевизор и не только голосом (Home Assistant, Alexa, Google Home)</string>
+    <string name="g_home_how">Подключи дом и скажи «Капри, выключи свет», «поставь кондиционер на 22 градуса» или «открой шторы», вслух или в её чате. Работает через Home Assistant, к которому можно подключить Alexa, Google Home, Hue, IKEA, Tuya, Xiaomi и почти всё остальное.</string>
+    <string name="home_card">Home Assistant</string>
+    <string name="home_url">Адрес твоего Home Assistant</string>
+    <string name="home_url_hint">http://homeassistant.local:8123</string>
+    <string name="home_token">Токен доступа</string>
+    <string name="home_token_hint">Вставь сюда долгосрочный токен</string>
+    <string name="home_state_none">Пока не подключено.</string>
+    <string name="home_state_on">Подключено к %1$s.</string>
+    <string name="home_connect">Подключить</string>
+    <string name="home_reconnect">Сохранить заново</string>
+    <string name="home_test">Проверить</string>
+    <string name="home_test_ok">Всё хорошо: нашла устройств, которыми могу управлять: %1$d.</string>
+    <string name="home_forget">Забыть мой дом</string>
+    <string name="home_saved">Готово, дом подключён.</string>
+    <string name="home_err_badurl">Такой адрес не подходит. Пример: http://192.168.1.20:8123</string>
+    <string name="home_err_badtoken">Нет токена, или Home Assistant его не принял.</string>
+    <string name="home_err_offline">Не смогла достучаться до Home Assistant. Ты в той же сети Wi-Fi, и он включён?</string>
+    <string name="home_err_notha">Адрес отвечает, но это не похоже на Home Assistant.</string>
+    <string name="home_err_other">Не получилось: %1$s</string>
+    <string name="home_how_title">Как подключить</string>
+    <string name="home_how_steps">1. Открой Home Assistant (в браузере или в приложении).\n2. Нажми своё имя внизу слева › Безопасность › Долгосрочные токены доступа › Создать токен.\n3. Скопируй его, вернись сюда, вставь выше вместе с адресом и нажми «Подключить».\nВ своём Wi-Fi используй адрес сети (http://192.168.x.x:8123 или http://homeassistant.local:8123). Вне дома нужен адрес https (например, Nabu Casa). Адрес http принимается только внутри твоей сети.</string>
+    <string name="home_get">Установить Home Assistant</string>
+    <string name="home_alexa_title">А Alexa или Google Home?</string>
+    <string name="home_alexa_how">Amazon и Google не дают другим приложениям управлять их устройствами напрямую. Что работает: твои лампы, розетки, кондиционеры и телевизоры (любые) добавляются в Home Assistant, который работает почти со всеми брендами, и я управляю ими оттуда. Если у тебя уже есть Alexa или Google Home, устройства обычно можно добавить и в Home Assistant (Настройки › Устройства и службы).</string>
+    <string name="home_say_title">Что можно сказать</string>
+    <string name="home_say" formatted="false">• «Капри, выключи свет» / «включи свет в гостиной»\n• «поставь свет на 40 %» / «сделай красным» / «ярче»\n• «поставь кондиционер на 22 градуса»\n• «выключи телевизор» / «открой шторы»\n• «включи сцену кино»\n• «свет в спальне включён?»\nНазвания комнат — те, что в твоём Home Assistant.</string>
+    <string name="cv_update">Обновить голос</string>
+    <string name="cv_update_state">Установленные фразы: %1$s (последняя: %2$s)</string>
+    <string name="cv_uptodate">Голос уже последней версии (%1$s)</string>
+    <string name="perf_ultra_hint">Ультралёгкий режим (очень слабые телефоны): «Лёгкий» + анимации выключены. Capri стоит неподвижно и общается диалогами.</string>
+    <string name="perf_ultra">Ультралёгкий</string>
+    <string name="chat_live">Говорить вживую</string>
+    <string name="chat_live_stop">Закончить разговор</string>
+    <string name="out_route">Где звучит её голос</string>
+    <string name="out_route_how">Откуда звучит её голос: автоматически (решает Android), динамик телефона или наушники.</string>
+    <string name="gl_title">GPT Live (голос в реальном времени)</string>
+    <string name="gl_short">Говори в реальном времени с OpenAI по своему ключу.</string>
+    <string name="gl_how">Говори с ней вслух в реальном времени (Realtime API OpenAI) и перебивай, когда хочешь. Нужен твой ключ OpenAI, он хранится зашифрованным на этом телефоне, а разговор начинается только по кнопке. Расходует кредит OpenAI. Обычные «уши» на это время отдыхают.</string>
+    <string name="gl_key">Добавить мой ключ OpenAI</string>
+    <string name="gl_key_ok">Ключ сохранён.</string>
+    <string name="gl_key_bad">Это не похоже на ключ OpenAI (он начинается с sk-).</string>
+    <string name="gl_start">Начать живой разговор</string>
+    <string name="gl_stop">Закончить живой разговор</string>
+    <string name="gl_voice">Голос</string>
+    <string name="gl_state_on">Включено: идёт живой разговор.</string>
+    <string name="gl_state_ready">Готово. Нажми кнопку, чтобы говорить.</string>
+    <string name="gl_state_none">Ключа пока нет.</string>
+    <string name="gl_no_service">Capri ещё не запущена. Сначала открой её.</string>
+    <string name="ears_sync">Помнить мой голос на других телефонах</string>
+    <string name="ears_sync_how">Твой голосовой отпечаток (просто набор чисел, никаких записей) сохраняется в аккаунте, чтобы другой телефон сразу узнавал тебя. По умолчанию выключено; выключишь — следующая копия аккаунта его уже не содержит.</string>
+    <!-- (1.13.0) Escáner de seguridad -->
+    <string name="scan_title">Сканер безопасности</string>
+    <string name="scan_how">Проверяет твои приложения и любой выбранный файл, не запрашивая ни одного опасного разрешения, чтобы банки по-прежнему доверяли Capri. Он ничего не удаляет и не блокирует: он сообщает, а решаешь ты в настройках Android. Это не полноценный антивирус: он замечает тревожные признаки и, с твоим бесплатным ключом VirusTotal, спрашивает, отмечают ли файл известные сканеры (отправляется только отпечаток, но не сам файл).</string>
+    <string name="scan_apps">Проверить приложения</string>
+    <string name="scan_file">Проверить файл…</string>
+    <string name="scan_progress">Проверяю %1$s (%2$d/%3$d)…</string>
+    <string name="scan_key">Ключ VirusTotal (бесплатно)</string>
+    <string name="scan_key_hint">Вставь ключ VirusTotal</string>
+    <string name="scan_key_how">Необязательно. Это бесплатно: создай аккаунт на virustotal.com и скопируй ключ API.</string>
+    <string name="scan_get_key">Получить бесплатный ключ</string>
+    <string name="scan_key_ok">Ключ сохранён.</string>
+    <string name="scan_key_bad">Это не похоже на ключ VirusTotal (64 буквы и цифры).</string>
+    <string name="scan_key_forget">Забыть мой ключ</string>
+    <string name="scan_vt_on">VirusTotal: включён (отправляются только отпечатки)</string>
+    <string name="scan_vt_off">VirusTotal: выключен (читаются только тревожные признаки)</string>
+    <string name="scan_done_clean">Проверено приложений: %1$d. Ничего подозрительного.</string>
+    <string name="scan_done">Проверено приложений: %1$d. Стоит взглянуть: %2$d.</string>
+    <string name="scan_stop_quota">Я перестала спрашивать VirusTotal: бесплатный лимит исчерпан. Попробуй позже.</string>
+    <string name="scan_stop_badkey">VirusTotal отклонил твой ключ.</string>
+    <string name="scan_cancelled">Проверка остановлена.</string>
+    <string name="scan_failed">Проверка не удалась.</string>
+    <string name="scan_note">Тревожные признаки — не доказательство. Если что-то беспокоит, посмотри в Настройки › Приложения Android или в надёжном антивирусе.</string>
+    <string name="scan_open_app">Открыть настройки %1$s</string>
+    <string name="scan_lvl_bad">ОПАСНО</string>
+    <string name="scan_lvl_look">ПРОВЕРЬ</string>
+    <string name="scan_lvl_ok">ЧИСТО</string>
+    <string name="scan_r_sideload">Не из магазина</string>
+    <string name="scan_r_sms">читает или отправляет SMS</string>
+    <string name="scan_r_overlay">рисуется поверх других приложений</string>
+    <string name="scan_r_installs">может устанавливать другие приложения</string>
+    <string name="scan_r_allfiles">имеет доступ ко всем твоим файлам</string>
+    <string name="scan_r_calls">читает журнал звонков</string>
+    <string name="scan_r_access">служба специальных возможностей (может читать экран)</string>
+    <string name="scan_r_notifs">читает твои уведомления</string>
+    <string name="scan_r_admin">администратор устройства</string>
+    <string name="scan_r_vt_bad">VirusTotal: %1$d из %2$d сканеров отмечают его</string>
+    <string name="scan_r_vt_few">VirusTotal: %1$d из %2$d сканеров отмечают его (возможна ложная тревога)</string>
+    <string name="scan_r_vt_clean">VirusTotal: ни один сканер его не отмечает</string>
+    <string name="scan_r_vt_unknown">VirusTotal не знает этот файл</string>
+    <string name="scan_r_vt_badkey">VirusTotal отклонил твой ключ</string>
+    <string name="scan_r_vt_quota">Лимит VirusTotal исчерпан</string>
+    <string name="scan_r_vt_error">Не удалось спросить VirusTotal</string>
+    <string name="scan_r_type_runs">Это программа: открывай, только если доверяешь источнику</string>
+    <string name="scan_r_type_disguised">Имя выдаёт файл за другой тип</string>
+    <string name="music_search_unsupported">Я открыла %1$s, но оттуда она не умеет искать песни. Найди «%2$s» в нём.</string>
+    <string name="cast_mirror">Её лицо теперь на весь этот экран. Телевизор, который дублирует телефон (Smart View, Chromecast…), тоже его покажет: нажми «Подключить к ТВ».</string>
+    <string name="cast_connect">Подключить к ТВ</string>
+    <string name="circle_failed">Не удалось заморозить экран. Разреши Капри видеть экран (прими запрос системы) и попробуй снова.</string>
+    <string name="ears_onlyme_teach">«Только мой голос» включено, но она ещё не знает твой голос. Скажи «Капри, привет» 3 раза рядом с телефоном, когда ничего не играет; до тех пор она отвечает всем.</string>
+    <string name="ears_onlyme_quiet">Что-то ещё играет: дождись тишины и скажи снова.</string>
+    <string name="ears_onlyme_longer">Слишком коротко: скажи фразу подлиннее (2 секунды), например «Капри, я хочу, чтобы ты запомнила мой голос».</string>
+    <string name="ears_onlyme_nomodel">Скачиваю модель голоса (13 МБ)… скажи ещё раз через минуту.</string>
 </resources>

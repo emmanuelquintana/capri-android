@@ -7,10 +7,116 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **✨ What's new**
 - **Clearer voice settings:** Capri now explains that “Very strict” and “Only my voice” can miss you with a different tone, distance, headphones, or noise, and lets you return to the recommended settings with one tap.
 
+## 1.13.11
+
+- **🛠 Bugs fixed**
+- **Wardrobe and store:** the floating Capri no longer draws over them (see-through and mixed with the skins) while they are open.
+- **Christmas skins:** the Reindeer outfit's brown sweater and boots (and other brown clothes) no longer turn red and sparkly.
+- **Community skins:** if a skin is changed in the store, your phone downloads the new one instead of keeping the old one.
+- **Community skins:** one-hand skins no longer leave a spare piece of shoulder next to the mirrored arm.
+- **Mirrored arm:** in every outfit the arm now reaches the body, with no gap at the shoulder (wardrobe and floating Capri).
+- **Skins:** a «Refresh my skins» button in the store, and after every update the app downloads your skins again and clears what it had kept.
+- **Community skins:** if a skin has its eyes but a hole under them (like Pegasus), it is now filled with Capri's dark face base instead of looking see-through.
+- **Customize:** the wardrobe carousel shows outfits with the arm attached to the body and with the usual brightness (the Christmas one looked dull).
+- **Satellite:** Capri raises her hand to the satellite again, also with two-hand skins.
+
+## 1.13.10
+
+- **🛠 Bugs fixed**
+- **Skins:** in the wardrobe and store thumbnails, the hair and hat are no longer cut off at the top or sides.
+- **Player:** it no longer says «0 songs» when you do have music; the count updates once your list loads.
+
+## 1.13.9
+
+- **🛠 Bugs fixed**
+- **Only my voice:** after «Forget my voice», Capri learns your voice again from any long sentence, tells you how far along it is (1 of 3…) and when it's done.
+
+## 1.13.8
+
+- **✨ What's new**
+- **Live mode: check the connection:** a button in Settings so Capri tells you out loud whether your live's chat connects, or why not.
+- **Live mode: only what you want:** pick a prefix (for example `#`) so she only answers comments that start with it, and who she listens to: everyone, moderators, subscribers or followers (on Twitch, Kick and YouTube).
+- **Kick in live mode:** paste your Kick channel link, no key, and Capri reads its chat.
+- **🛠 Bugs fixed**
+- **TikTok in live mode:** TikTok doesn't allow reading its chat without a key, so Capri reads the comments shown on your screen. Before, she read nothing and said you weren't live.
+
+## 1.13.7
+
+- **🛠 Bugs fixed**
+- **Long messages:** Capri now reads long chat messages in full (before, she stopped after the first sentences).
+- **Numbers:** figures like 1,234 or 3.5 are read as one number and are no longer split in half.
+- **Capri’s voice:** if the connection drops for a moment she tries again instead of cutting the answer or switching to the phone’s voice for a while.
+- **Microphone:** Capri understands quiet or distant voices better.
+
+## 1.13.6
+
+- **🛠 Bugs fixed**
+- **Look at my screen now:** it now takes the picture of the screen you were on, not of Capri’s menu; the wait you choose now counts after the capture permission, and Capri waits a moment for the prompt to close before capturing.
+- **Sound from other apps:** WhatsApp sound stickers and other short sounds are no longer muted when Capri opens the microphone.
+- **“Only my voice”:** while Capri doesn’t know your voice yet she answers everyone normally (she no longer goes silent) and tells you once how to teach her.
+
+## 1.13.5
+
+- **🛠 Bugs fixed**
+- **Community skins:** skins that come with both arms no longer show a third arm; they look just as they were drawn.
+
+## 1.13.4
+
+- **🛠 Bugs fixed**
+- **“Hey Capri” no longer makes up commands:** with noise or videos in the background she no longer writes things like “alarm alarm alarm” or does things you never asked for.
+- **“Only my voice”:** you now teach her your voice on purpose (say “Capri, hello” 3 times, with no TV or videos playing) and she no longer learns from a video’s voice; until she knows you she ignores everyone. If you had it on, you teach her your voice once again.
+- **Whole sentences when you talk to her:** a short pause in the middle of a sentence no longer cuts off the rest.
+- **Other apps while Capri is on:** the sound of other apps and WhatsApp’s sound stickers play again.
+- **Calls and Android Auto:** Capri lets go of the microphone at once when a call comes in or you make one, and when the car is connected; no more doubled sound or the other person hearing themselves.
+- **Music:** “open my music app” works now, and “play music by…” uses the music app you chose instead of opening YouTube. It is a single setting now.
+- **Community skins:** skins with red hair, like Ichigo, no longer fill with white dots or change color; they look the way they were drawn.
+- **Casting to a TV:** it now works with any TV, even one that only mirrors the phone screen (Smart View, Chromecast): her face fills the screen, and there is a “Connect to a TV” button.
+- **Busy AI:** the message shown when the free AI is swamped now explains what happened and what to do (wait a few seconds or connect your own free key).
+- **Circle to search:** if Capri can't see your screen yet, it now tells you and asks for permission instead of doing nothing.
+
+## 1.13.3
+
+- **🛠 Bugs fixed**
+- **Songs and audio in the chat:** you can now send her any song (MP3, M4A, FLAC, OGG…), of any size, and she listens to it; before, she said she couldn't read that kind of file.
+- **Look at my screen:** the chat button works again; before, it turned blue and nothing happened.
+- **Music tab:** when adding songs, the file picker now also shows the ones your phone files under another audio type.
+- **Whole library:** all your songs show now, not just the first 60; a button at the bottom shows more.
+
+## 1.13.2
+
+- **🛠 Bugs fixed**
+- **Wardrobe:** the gothic dress now shows whole on its right side; part of the skirt was missing.
+- **1-hand skins:** when you wear a skin like Ichigo, the second arm's sleeve is now as wide as the first one's.
+
+## 1.13.1
+
+- **🛠 Bugs fixed**
+- **Community store:** skins that come with a single arm, like Ichigo, now show both arms in the store.
+- **Skins with both arms:** if the artist already drew both hands, Capri keeps theirs and doesn’t add an extra one (in the store and when wearing it).
+- **Refresh the store:** pull down in the community store to reload the list.
+
 ## 1.13.0
 
 - **✨ What's new**
-- **Community skin store:** in her Wardrobe, a new button opens skins made by the community. Each one shows who designed it and whether it was made with AI or drawn by hand, and you can give it your heart. Sort them by most loved or newest. Only a light preview is shown: the full skin is downloaded when you add it, and then it stays in her outfits to put on whenever you like.
+- **Community skin store:** Customize now has skins made by the community. Each one shows who designed it and whether it was hand-drawn or made with AI; give it your heart, sort by most voted or newest, search by name and add the one you like (only that one is downloaded). Drew one? Upload it from the web form, which opens from the store.
+- **Christmas mode (optional):** snow, little lights and Christmas phrases in her voice. After updating she asks if you want it.
+- **Revamped wardrobe:** four new Christmas outfits (sweater, reindeer, Santa and nutcracker), Christmas accessories for any outfit, animated effects (snow, lights, stars, hearts, petals, code rain and glitch), category filters and a “New” tag.
+- **3 new minigames:** Catch the gifts, Merge and Dice race.
+- **Security scanner (Features):** checks your apps and any file you choose without asking for dangerous permissions. It flags warning signs and, with your free VirusTotal key, asks whether known scanners flag them (only the fingerprint is sent, never the file). It never deletes or blocks anything and is not a full antivirus.
+- **Search and tidier menus:** at the top there is a search bar that finds any setting, feature, command or outfit and takes you straight to it. Long screens start folded and “Commands” is in What’s new.
+- **She understands you much better:** she fixes misheard commands (“maja el volumen”), understands more ways to ask for things and copes better with noise. Optional: a cloud Whisper model (with your own Groq or OpenAI key) for what you ask after saying her name.
+- **Talk live:** the 🎙 button in Chat lets you talk with Capri like on a call, and you can interrupt her. Pick the microphone and where her voice comes out (speaker or headphones).
+- **Faster voice and 200 new phrases in her voice** (55 of them Christmas), in Spanish and English; they download by themselves when you open the app.
+- **Everything by voice:** smart home with Home Assistant (“turn off the lights”), alarms and timers, calls, daily news and weather.
+- **Circle to search and photo in chat:** circle something on your screen or send a photo and Capri tells you what it is, translates it or sends it to Google Lens.
+- **Your account saves more:** community skins, Christmas mode and your settings follow you to another device.
+- **Music:** revamped player with your Spotify playlists and local audio; search songs on TIDAL and Deezer.
+- **GPT Live (real-time voice, with your OpenAI key):** you talk with Capri out loud, in real time, and can interrupt her whenever you like. It only starts when you ask.
+- **And more:** Chromebook support, how she addresses you (pronouns and personality), quick pause, notifications read aloud, projecting to another screen, ElevenLabs voice and automatic Ultra light on modest phones.
+- **🛠️ Bugs fixed**
+- The app closes by itself less often and the screen-capture permission can now be accepted.
+- The icon of an uninstalled app no longer stays floating on the screen.
+- Her voice discards damaged audio before playing it.
 
 ## 1.12.4
 

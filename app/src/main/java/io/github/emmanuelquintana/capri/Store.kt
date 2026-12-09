@@ -100,8 +100,8 @@ class Store(private val context: Context) {
             val out = cipher.iv + cipher.doFinal(plain.toByteArray(Charsets.UTF_8))
             "enc:" + Base64.encodeToString(out, Base64.NO_WRAP)
         } catch (e: Exception) {
-            Diag.add("W", "key: can't seal it (${e.javaClass.simpleName}), kept as is")
-            plain
+            Diag.add("W", "key: can't seal it (${e.javaClass.simpleName})")
+            throw IllegalStateException("No se pudo guardar la clave de forma segura", e)
         }
     }
 

@@ -7,6 +7,17 @@
 
 const http = require('node:http');
 
+function pairingToken() {
+  try {
+    const { readFileSync } = require('node:fs');
+    const { join } = require('node:path');
+    const token = readFileSync(join(__dirname, '..', '.hook-token'), 'utf8').trim();
+    return /^[a-f0-9-]{36}$/.test(token) ? token : '';
+  } catch {
+    return '';
+  }
+}
+
 const PORT = Number(process.env.CAPRI_PORT) || 47823;
 
 // Fields Capri actually uses. Everything else (file contents, tool output...) stays on your machine.
@@ -66,13 +77,15 @@ function run(adapt = (evt) => evt) {
     } catch {
       return bail();
     }
+    const token = pairingToken();
+    if (!token) return bail();
     const body = JSON.stringify(slim(evt));
     const req = http.request({
       host: '127.0.0.1',
       port: PORT,
       path: '/event',
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) },
+      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) },
       timeout: 800,
     }, (res) => {
       res.resume();
@@ -84,5 +97,5 @@ function run(adapt = (evt) => evt) {
   });
 }
 
-module.exports = { run };
+module.exports = { pairingToken, run };
 if (require.main === module) run();

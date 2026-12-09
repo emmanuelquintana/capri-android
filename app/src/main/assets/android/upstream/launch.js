@@ -241,7 +241,7 @@ async function music(query) {
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
 const VIDEO = /"videoRenderer":\{"videoId":"([\w-]{11})"[\s\S]*?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/;
 
-async function youtube(query) {
+async function youtube(query, opts) {
   const q = String(query || '').trim().slice(0, 200);
   if (!q) return null;
   const search = `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
@@ -257,7 +257,8 @@ async function youtube(query) {
   } catch {
     // offline or YouTube changed its page: the search still opens
   }
-  await shell.openExternal(video ? `https://www.youtube.com/watch?v=${video.id}` : search);
+  const home = opts?.music ? 'https://music.youtube.com' : 'https://www.youtube.com'; // (1.13.0) YouTube Music plays the same video
+  await shell.openExternal(video ? `${home}/watch?v=${video.id}` : (opts?.music ? `${home}/search?q=${encodeURIComponent(q)}` : search));
   return { title: video?.title || null };
 }
 

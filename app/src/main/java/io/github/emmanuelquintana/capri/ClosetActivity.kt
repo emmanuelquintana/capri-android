@@ -27,12 +27,26 @@ class ClosetActivity : Activity() {
 
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Lang.wrap(newBase))
 
+    // (1.13.11, Emma: «la Capri flotante sale desplazada y mezclada» over the wardrobe and the store) the closet has her
+    // on its own stage: her floating self (see-through, over the cards) steps aside while it's in front
+    override fun onResume() {
+        super.onResume()
+        CapriService.current?.overlay?.shy(true, "closet")
+    }
+
+    override fun onPause() {
+        super.onPause()
+        CapriService.current?.overlay?.shy(false, "closet")
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.statusBarColor = Hud.INK
         window.navigationBarColor = Hud.INK
+        val fresh = Skins.newBuild(this, "closet", true)
         val view = WebView(this).apply {
+            if (fresh) clearCache(true) // (1.13.11) a new build: no old page or drawing kept from the last one
             setBackgroundColor(Hud.INK)
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
@@ -116,6 +130,7 @@ class ClosetActivity : Activity() {
         fun config(): String {
             val cfg = runCatching { JSONObject(Store(this@ClosetActivity).read(Store.CONFIG) ?: "{}") }.getOrElse { JSONObject() }
             val out = JSONObject().put("appLang", Lang.current(this@ClosetActivity))
+                .put("motion", cfg.optString("motion", "auto"))
             cfg.optJSONObject("look")?.let { out.put("look", it) }
             cfg.optJSONArray("unlocked")?.let { out.put("unlocked", it) }
             return out.toString()
@@ -169,12 +184,28 @@ class ClosetActivity : Activity() {
             }.start()
         }
 
+        /** (1.13.11) «Actualizar mis skins»: every skin on this phone is downloaded again; answers window.__capriSkinsRefreshed(n). */
+        @JavascriptInterface
+        fun skinsRefresh() {
+            Skins.refreshAll(this@ClosetActivity) { n ->
+                runOnUiThread { web?.evaluateJavascript("window.__capriSkinsRefreshed && window.__capriSkinsRefreshed($n)", null) }
+            }
+        }
+
         @JavascriptInterface
         fun skinDrop(id: String) = Skins.drop(this@ClosetActivity, id)
 
         /** The installation's id for the hearts (not the phone's). */
         @JavascriptInterface
         fun device(): String = Skins.device(this@ClosetActivity)
+
+        /** (1.13.0) Capri's website opened in the browser (the form to send your skin). Only her own site. */
+        @JavascriptInterface
+        fun openUrl(url: String) = runOnUiThread {
+            if (url.startsWith("https://capri-web-sdkn.vercel.app/")) {
+                runCatching { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
+            }
+        }
 
         /** A beta: the store also shows its test skins. */
         @JavascriptInterface

@@ -24,6 +24,7 @@ object LiveBar {
 
     fun setEnabled(context: Context, on: Boolean) {
         context.getSharedPreferences("app", Context.MODE_PRIVATE).edit().putBoolean("liveBar", on).apply()
+        Account.changed(context)
         CapriService.current?.refreshNotification()
     }
 

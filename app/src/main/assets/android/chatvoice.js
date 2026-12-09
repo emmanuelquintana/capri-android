@@ -15,7 +15,7 @@ import { send, on as listen } from './native.js';
 import { clean } from '../capri/src/renderer/js/chat.js';
 
 const LOCALES = { es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU', vi: 'vi-VN', ja: 'ja-JP', de: 'de-DE', it: 'it-IT' };
-const MAX = 320;
+const MAX = 2500; // (1.13.7, community: long messages weren't read: it was 320 letters)
 
 // the meter's words
 const METER = {
