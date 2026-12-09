@@ -1913,6 +1913,7 @@ on('settings:apply', async (p = {}) => {
   // her voice and ears (the app's Settings › Talk to her; Ears.kt reads them from config.json each time)
   for (const key of ['voiceFilter', 'voicePace']) if (typeof p[key] === 'string') updateConfig({ [key]: p[key] });
   if ('cloudEars' in p) updateConfig({ cloudEars: Boolean(p.cloudEars) }); // (1.14.0) Whisper in the cloud with your own key (CloudEar.kt)
+  if ('ears2' in p) updateConfig({ ears2: Boolean(p.ears2) }); // (1.14) the optional neural ears (ears2/WakeWordV2.kt), off until you turn them on
   // her accent in each language (Ears.kt: the voice and the ears for it)
   for (const [key, value] of Object.entries(p)) if (/^phoneVoice_[a-z]{2}$/.test(key) && typeof value === 'string' && value.length < 200) updateConfig({ [key]: value }); // (1.12.0)
   for (const [key, value] of Object.entries(p)) if (/^voiceAccent_(es|en|fr|pt)$/.test(key) && /^[a-z]{2}-[A-Z]{2}$/.test(String(value))) updateConfig({ [key]: value });

@@ -272,6 +272,17 @@
     <string name="cloud_ears">Une ouïe plus fine avec ta propre clé</string>
     <string name="cloud_ears_how">Après son nom, ce que tu demandes est écrit par un modèle Whisper dans le cloud, bien plus précis que le petit modèle du téléphone. Il utilise ta clé Groq (gratuite) ou OpenAI, enregistrée dans la configuration de son IA. Seul le son de cette demande est envoyé, et seulement après son nom ; l’écoute passive ne quitte jamais le téléphone. Désactivé : tout reste sur le téléphone (ou le reconnaisseur du téléphone).</string>
     <string name="cloud_ears_nokey">Enregistre d’abord une clé Groq ou OpenAI dans la configuration de son IA.</string>
+    <string name="neural_ears_title">Oreille neuronale (facultative)</string>
+    <string name="neural_ears_how">Une oreille plus précise qui tourne sur ton téléphone. C’est un téléchargement facultatif d’environ 670 Mo qui n’est PAS dans l’application : tu le choisis ici, et il ne se télécharge en Wi-Fi que si tu appuies sur le bouton. Elle écoute et comprend sur le téléphone ; rien n’est envoyé dehors. Pour l’instant, espagnol seulement.</string>
+    <string name="neural_ears_ready">Installée : elle entend avec l’oreille neuronale.</string>
+    <string name="neural_ears_busy">Téléchargement… %1$d %%</string>
+    <string name="neural_ears_on_busy">Activée : téléchargement… %1$d %%</string>
+    <string name="neural_ears_off_busy">Désactivée : le téléchargement déjà commencé continue jusqu’au bout.</string>
+    <string name="neural_ears_failed">Échec du téléchargement (%1$s). Réessaie.</string>
+    <string name="neural_ears_wifi">En attente du Wi-Fi pour le télécharger (environ %1$d Mo).</string>
+    <string name="neural_ears_size_toast">Environ %1$d Mo. Téléchargement en Wi-Fi, en arrière-plan.</string>
+    <string name="neural_ears_download_now">Télécharger maintenant (tout réseau)</string>
+    <string name="neural_ears_delete">Supprimer les modèles</string>
     <string name="voice_pitch">Sa voix</string>
     <string name="voice_low">Plus grave</string>
     <string name="voice_high">Plus aiguë</string>
