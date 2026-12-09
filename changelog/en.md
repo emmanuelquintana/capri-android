@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.14.0
+
+- **✨ What's new**
+- **Clearer voice settings:** Capri now explains that “Very strict” and “Only my voice” can miss you with a different tone, distance, headphones, or noise, and lets you return to the recommended settings with one tap.
+
 ## 1.13.0
 
 - **✨ What's new**

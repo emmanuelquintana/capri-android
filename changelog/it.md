@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.14.0
+
+- **✨ Novità**
+- **Impostazioni vocali più chiare:** Capri ora spiega che «Molto severo» e «Solo la mia voce» possono non riconoscerti con un tono, una distanza, cuffie o rumore diversi, e permette di tornare alle impostazioni consigliate con un tocco.
+
 ## 1.13.0
 
 - **✨ Novità**

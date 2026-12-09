@@ -1324,6 +1324,7 @@ class MainActivity : Activity() {
             // (1.12.0) only your voice: her name in someone else's voice is ignored (VoiceId.kt, with her passive ears)
             addView(ui.text(getString(R.string.ears_onlyme), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.ears_onlyme_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.text(getString(R.string.ears_onlyme_warning), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             val onlyState = ui.text("", 12f, Hud.YELLOW, ui.mono)
             val showOnly = {
                 val n = VoiceId.learned(this@MainActivity)
@@ -1343,8 +1344,16 @@ class MainActivity : Activity() {
             val store = Store(this@MainActivity)
             addView(ui.text(getString(R.string.voice_filter), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.voice_filter_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.text(getString(R.string.voice_filter_warning), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.voice_filter_normal to "normal", R.string.voice_filter_strict to "strict", R.string.voice_filter_strictest to "strictest"),
                 { store.configString("voiceFilter") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voiceFilter", it) }, ui.block(6))
+            addView(ui.button(getString(R.string.voice_restore_recommended), Ui.Kind.LINE) {
+                CapriSettings.set(this@MainActivity, "voiceFilter", "normal")
+                VoiceId.setEnabled(this@MainActivity, false)
+                showOnly()
+                choices.forEach { it() }
+                Toast.makeText(this@MainActivity, R.string.voice_restored_recommended, Toast.LENGTH_SHORT).show()
+            }, ui.block(8))
             addView(ui.text(getString(R.string.voice_pace), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(choice(listOf(R.string.voice_pace_fast to "fast", R.string.voice_pace_normal to "normal", R.string.voice_pace_slow to "slow"),
                 { store.configString("voicePace") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voicePace", it) }, ui.block(6))

@@ -247,6 +247,10 @@
     <string name="voice_filter_normal">Bình thường</string>
     <string name="voice_filter_strict">Nghiêm</string>
     <string name="voice_filter_strictest">Rất nghiêm</string>
+    <string name="voice_filter_warning">Chế độ rất nghiêm có thể không nhận ra bạn khi nói nhỏ, đứng xa hoặc đang phát nhạc. Hãy bắt đầu với Bình thường nếu không bị kích hoạt nhầm nhiều.</string>
+    <string name="ears_onlyme_warning">Chỉ giọng của tôi cần ba mẫu rõ ràng. Giọng điệu, giọng địa phương khác, tai nghe hoặc tiếng ồn có thể khiến cô ấy không nhận ra bạn; hãy tắt nếu cô ấy không còn nghe bạn.</string>
+    <string name="voice_restore_recommended">Trở về mức khuyên dùng</string>
+    <string name="voice_restored_recommended">Đã khôi phục cài đặt giọng nói khuyên dùng.</string>
     <string name="voice_pace">Cách bạn nói</string>
     <string name="voice_pace_fast">Nhanh</string>
     <string name="voice_pace_normal">Bình thường</string>

@@ -250,6 +250,10 @@
     <string name="voice_filter_normal">Обычный</string>
     <string name="voice_filter_strict">Строгий</string>
     <string name="voice_filter_strictest">Очень строгий</string>
+    <string name="voice_filter_warning">Очень строгий режим может не узнать вас, если вы говорите тихо, далеко или играет музыка. Начните с обычного, если ложных срабатываний не слишком много.</string>
+    <string name="ears_onlyme_warning">Для режима «Только мой голос» нужны три чётких образца. Другой тон, акцент, наушники или шум могут помешать; отключите режим, если она перестала вас узнавать.</string>
+    <string name="voice_restore_recommended">Вернуть рекомендуемые настройки</string>
+    <string name="voice_restored_recommended">Рекомендуемые настройки голоса восстановлены.</string>
     <string name="voice_pace">Как ты говоришь</string>
     <string name="voice_pace_fast">Быстро</string>
     <string name="voice_pace_normal">Обычно</string>

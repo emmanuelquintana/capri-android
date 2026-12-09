@@ -247,6 +247,10 @@
     <string name="voice_filter_normal">普通</string>
     <string name="voice_filter_strict">厳しめ</string>
     <string name="voice_filter_strictest">とても厳しい</string>
+    <string name="voice_filter_warning">とても厳しい設定では、小声や遠くからの声、音楽が流れているときに聞き取れないことがあります。誤反応が多くなければ「普通」から始めてください。</string>
+    <string name="ears_onlyme_warning">自分の声だけには、はっきりした声のサンプルが3つ必要です。声の調子やアクセント、イヤホン、周囲の騒音が違うと認識できないことがあります。聞き取れなくなったらオフにしてください。</string>
+    <string name="voice_restore_recommended">おすすめに戻す</string>
+    <string name="voice_restored_recommended">おすすめの音声設定に戻しました。</string>
     <string name="voice_pace">あなたの話し方</string>
     <string name="voice_pace_fast">速い</string>
     <string name="voice_pace_normal">普通</string>
