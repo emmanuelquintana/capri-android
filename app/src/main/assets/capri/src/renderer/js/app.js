@@ -245,7 +245,7 @@ async function boot() {
   brain.custom = mine(config);
 
   // How close she is to you (bond.js), her jealousy of your other AIs, the reminders she keeps.
-  const bond = new Bond({ host, data: config.bond });
+  const bond = new Bond({ host, data: config.bond, enabled: config.bondEnabled !== false });
   brain.bond = bond;
   chat.bond = bond;
   capri.fondness = bond.stage;
