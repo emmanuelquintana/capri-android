@@ -46,6 +46,9 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Sua personalidade:** combine traços com intensidade baixa, média ou alta e escreva a sua.
 - **Vínculo com a Capri:** cresce com o tempo juntos e libera um jeito mais próximo; você pode desligá-lo.
 
+- **✨ Novidades**
+- **Lembretes completos:** veja, altere ou apague seus lembretes no chat; as notificações continuam após reiniciar a Capri.
+
 ## 1.13.0
 
 - **✨ Novidades**

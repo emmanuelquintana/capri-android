@@ -43,6 +43,9 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Personalidad a tu medida:** combina varios rasgos con intensidad baja, media o alta y escribe una personalidad propia.
 - **Vínculo con Capri:** crece con el tiempo que pasan juntos y desbloquea un tono más cercano; puedes apagarlo en el menú.
 
+- **✨ Novedades**
+- **Recordatorios completos:** consulta tus pendientes desde el chat, cambia su hora o bórralos; siguen avisándote aunque Capri se reinicie.
+
 ## 1.13.0
 
 - **✨ Novedades**

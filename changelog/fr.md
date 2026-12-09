@@ -46,6 +46,9 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Ta personnalité :** combine plusieurs traits avec une intensité basse, moyenne ou forte et écris la tienne.
 - **Lien avec Capri :** il grandit avec le temps partagé et débloque un ton plus proche ; tu peux le désactiver.
 
+- **✨ Nouveautés**
+- **Rappels complets :** consulte, décale ou supprime tes rappels dans le chat ; les notifications survivent au redémarrage de Capri.
+
 ## 1.13.0
 
 - **✨ Nouveautés**

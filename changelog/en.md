@@ -46,6 +46,9 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Your personality:** combine several traits with low, medium or high intensity and write your own.
 - **Bond with Capri:** it grows as you spend time together and unlocks a closer tone; you can turn it off in the menu.
 
+- **✨ What's new**
+- **Full reminders:** see pending reminders in chat, change their time or delete them; notifications survive a Capri restart.
+
 ## 1.13.0
 
 - **✨ What's new**

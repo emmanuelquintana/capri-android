@@ -46,6 +46,9 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Deine Persönlichkeit:** Eigenschaften mit niedriger, mittlerer oder hoher Stärke kombinieren und eigene Texte schreiben.
 - **Bindung zu Capri:** Sie wächst mit eurer gemeinsamen Zeit und öffnet einen vertrauteren Ton; du kannst sie ausschalten.
 
+- **✨ Neu**
+- **Erinnerungen komplett:** Im Chat anzeigen, verschieben oder löschen; Benachrichtigungen bleiben nach einem Neustart erhalten.
+
 ## 1.13.0
 
 - **✨ Neu**
