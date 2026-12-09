@@ -49,7 +49,12 @@ export function restore(saved, now = Date.now()) {
 export function decay(state, now = Date.now()) {
   const s = { ...state };
   for (let t = s.at + TICK; t <= now; t += TICK) {
-    for (const k of KEYS) s[k] = toward(s[k], BASE[k], DRIFT);
+    // being ignored must last: sadness only fades while you are around, boredom only while she gets played with
+    for (const k of KEYS) {
+      if (k === 'sad' && t - s.seen >= DAY) continue;
+      if (k === 'bored' && (t - s.seen >= DAY || t - s.gmark >= 3 * 3600000)) continue;
+      s[k] = toward(s[k], BASE[k], DRIFT);
+    }
     const days = Math.floor((t - s.seen) / DAY);
     if (days > s.pen) {
       s.sad += 6 * (days - s.pen);

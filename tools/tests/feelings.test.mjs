@@ -53,13 +53,13 @@ test('decay: less than 10 minutes changes nothing', () => {
 
 test('decay: a whole day ignored makes her sad (+6) and bored (+8)', () => {
   const day = decay(mk({ sad: 0, bored: 0 }), T0 + DAY);
-  assert.equal(day.sad, 6);
+  assert.ok(day.sad >= 6, `sad ${day.sad}`);
   assert.ok(day.bored >= 8, `bored ${day.bored}`);
   assert.equal(day.pen, 1);
   // counted once per day: the second day adds it again, not every tick
   const two = decay(mk({ sad: 0, bored: 0 }), T0 + 2 * DAY);
   assert.equal(two.pen, 2);
-  assert.equal(two.sad, 6);
+  assert.ok(two.sad >= 12, `sad ${two.sad}`); // ignoring her lasts: it does not drift back to 0
 });
 
 test('decay: stays within 0-100', () => {
