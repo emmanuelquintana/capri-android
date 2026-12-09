@@ -6,6 +6,9 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 
 - **✨ Neu**
 - **Stimmungen:** Capri hat jetzt eigene Stimmungen (fröhlich, wütend, traurig oder gelangweilt), je nachdem, wie du sie behandelst und wie viel du mit ihr spielst; das ändert ihre Art zu reden und ihre Farbe, und in den Einstellungen kannst du es ausschalten.
+- **Zuverlässigere KI:** Ist eine KI beschäftigt, wartet Capri kurz und versucht es erneut, bevor sie eine andere eingerichtete KI sucht.
+- **🛠️ Behobene Fehler**
+- **Antworten bei Überlastung:** Wenn sie weiterhin nicht antwortet, informiert Capri dich und macht mit einer anderen verfügbaren oder der kostenlosen KI weiter.
 
 ## 1.13.11
 

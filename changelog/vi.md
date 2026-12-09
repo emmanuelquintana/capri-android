@@ -6,6 +6,10 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 - **✨ Có gì mới**
 - **Tâm trạng:** Capri giờ có tâm trạng riêng (vui, giận, buồn hoặc chán) tùy cách bạn đối xử và thời gian chơi cùng cô ấy; tâm trạng đổi cách nói chuyện và màu sắc của cô ấy, và bạn có thể tắt trong Cài đặt.
+- **✨ Tính năng mới**
+- **AI ổn định hơn:** khi một AI bận, Capri đợi một chút và thử lại trước khi tìm AI khác bạn đã cài đặt.
+- **🛠️ Lỗi đã sửa**
+- **Trả lời khi AI quá tải:** nếu vẫn không trả lời, Capri sẽ báo và tiếp tục với AI khác hoặc AI miễn phí.
 
 ## 1.13.11
 

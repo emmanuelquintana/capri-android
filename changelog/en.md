@@ -6,6 +6,9 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 
 - **✨ What's new**
 - **Moods:** Capri now has moods of her own (happy, angry, sad or bored) depending on how you treat her and how much you play with her; it changes how she talks and her colour, and you can turn it off in Settings.
+- **More resilient AI:** when an AI is busy, Capri waits briefly and retries before looking for another one you have configured.
+- **🛠️ Bugs fixed**
+- **Answers when an AI is overloaded:** if it still cannot answer, Capri lets you know and continues with another available AI or the free one.
 
 ## 1.13.11
 

@@ -88,7 +88,7 @@ const OLLAMA_SITE = 'https://ollama.com';
 // main.js's config.js DEFAULTS, plus what only Android has
 const DEFAULTS = {
   scale: 0.6, muted: false, volume: 0.7, lang: 'auto', displayId: null, wander: true, possess: true, visible: true,
-  welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {},
+  welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {}, aiFallback: true,
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
   jealous: true, closePages: true, reminders: [], bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false,
@@ -498,6 +498,30 @@ function aiResting(models) {
 // model of her AI is busy, the other AIs you gave her a key for answer instead (and the free one,
 // last), so she still answers; your AI stays hers, and is back next message.
 const BACKUP_FIRST_WORD_MS = 25000;
+// 1.14.0: retry brief provider outages before moving the conversation to another service.
+const TRANSIENT_STATUS = new Set([429, 500, 502, 503, 504]);
+const transientError = (err) => TRANSIENT_STATUS.has(Number(err?.status)) ||
+  /(?:rate.?limit|too many requests|temporarily unavailable|service unavailable|overloaded|try again)/i.test(String(err?.message || ''));
+const waitAbortable = (ms, signal) => new Promise((resolve) => {
+  const timer = setTimeout(resolve, ms);
+  signal?.addEventListener('abort', () => { clearTimeout(timer); resolve(); }, { once: true });
+});
+const FALLBACK_NOTICE = {
+  es: (from) => `${from} está ocupado, uso otra IA.`,
+  en: (from) => `${from} is busy, I’m using another AI.`,
+  fr: (from) => `${from} est occupé, j’utilise une autre IA.`,
+  pt: (from) => `${from} está ocupado, vou usar outra IA.`,
+  ru: (from) => `${from} занят, использую другой ИИ.`,
+  vi: (from) => `${from} đang bận, mình dùng AI khác.`,
+  ja: (from) => `${from}は混雑中なので、別のAIを使うね。`,
+  de: (from) => `${from} ist gerade beschäftigt, ich nutze eine andere KI.`,
+  it: (from) => `${from} è occupato, uso un’altra IA.`,
+};
+function announceFallback(provider) {
+  const lang = resolveLang(cfg.lang);
+  const name = llm.PROVIDERS[provider]?.label || provider;
+  send('notify:wink', { line: (FALLBACK_NOTICE[lang] || FALLBACK_NOTICE.en)(name), face: 'aside' });
+}
 // (1.11.8) no new word for this long once her answer started: it stopped coming (chatSend); and no answer
 // at all, whatever the tries, after this long
 const STALL_MS = 20000;
@@ -517,7 +541,7 @@ async function chatWithFallback(c, messages, sendDelta, signal, streamed) {
     if (swamped?.provider === c.provider) swamped = null;
     return text;
   } catch (err) {
-    if (signal.aborted || streamed() || !['busy', 'gone'].includes(err.code)) throw err;
+    if (cfg.aiFallback === false || signal.aborted || streamed() || !['busy', 'gone'].includes(err.code)) throw err;
     const conf = await llmConfig(c);
     const others = Object.keys(conf.apiKeys || {}).filter((id) => conf.apiKeys[id] && id !== c.provider && llm.PROVIDERS[id]?.url);
     if (c.provider !== 'pollinations') others.push('pollinations');
@@ -540,6 +564,7 @@ async function chatWithFallback(c, messages, sendDelta, signal, streamed) {
       try {
         const text = await inLane(id, () => llm.chat(id, conf, { model, messages }, sendDelta, inner.signal));
         send('log', { level: 'W', text: `${c.provider} busy: ${id} (${model}) answered instead` });
+        announceFallback(c.provider);
         if (!err.skipped) swamped = { provider: c.provider, until: Date.now() + SWAMPED_MS, by: id };
         return text;
       } catch (e) {
@@ -567,6 +592,7 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
   }
   let busy = 0;
   let waited = 0;
+  let transientRetries = 0;
   const watched = c.provider !== 'ollama' && c.provider !== 'claude';
   for (;;) {
     const inner = new AbortController();
@@ -590,6 +616,16 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       if (model !== pickModel(c) && !isTired(pickModel(c))) updateConfig({ chatModel: model });
       return text;
     } catch (err) {
+      // A 429/5xx is usually a short outage. Retry this model at most twice with jitter,
+      // then let the existing model/provider fallback take over.
+      if (cfg.aiFallback !== false && !stuck && !signal.aborted && !streamed() && transientError(err) && transientRetries < 2) {
+        const delay = Math.min(1800, 350 * (2 ** transientRetries)) + Math.floor(Math.random() * 250);
+        transientRetries++;
+        await waitAbortable(delay, signal);
+        if (!signal.aborted) continue;
+      }
+      if (transientError(err) && !err.code) err.code = 'busy';
+      if (cfg.aiFallback === false && transientError(err)) throw err;
       // a model the service retired, still on its list (NVIDIA says 410 Gone): the next one
       // (1.11.8) your next key of this service, when this one ran out (or was turned down): same model, at once
       if (!stuck && !signal.aborted && !streamed() && await swapKey(c, used, err)) continue;
@@ -1339,6 +1375,7 @@ function menuTemplate() {
       label: t.chatModel,
       submenu: [
         { label: t.aiSetup, click: () => sendCommand('setupChat') },
+        { label: t.failover, type: 'checkbox', checked: cfg.aiFallback !== false, click: () => updateConfig({ aiFallback: cfg.aiFallback === false }) },
         { label: t.seesKey, enabled: false },
         { type: 'header', label: t.service },
         ...services,

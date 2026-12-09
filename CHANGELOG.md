@@ -7,6 +7,9 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 
 - **✨ Novedades**
 - **Estados de ánimo:** Capri ahora tiene ánimo propio (feliz, enojada, triste o aburrida) según cómo la trates y cuánto juegues con ella; cambia su forma de hablar y su color, y puedes apagarlo en Ajustes.
+- **IA más resistente:** si una IA está ocupada, Capri espera un momento y prueba de nuevo antes de buscar otra que tengas configurada.
+- **🛠️ Errores corregidos**
+- **Respuestas cuando una IA se satura:** si sigue sin responder, Capri avisa y continúa con otra IA disponible o con la gratuita.
 
 ## 1.13.11
 

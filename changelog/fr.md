@@ -6,6 +6,9 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 
 - **✨ Nouveautés**
 - **Humeurs :** Capri a maintenant sa propre humeur (heureuse, fâchée, triste ou qui s’ennuie) selon ta façon de la traiter et le temps que tu passes à jouer avec elle ; ça change sa façon de parler et sa couleur, et tu peux l’éteindre dans les Réglages.
+- **IA plus résistante :** quand une IA est occupée, Capri attend un instant et réessaie avant d’en chercher une autre configurée.
+- **🛠️ Bugs corrigés**
+- **Réponses quand une IA est saturée :** si elle ne répond toujours pas, Capri te prévient et continue avec une autre IA disponible ou la gratuite.
 
 ## 1.13.11
 

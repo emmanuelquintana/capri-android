@@ -6,6 +6,9 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 
 - **✨ Novidades**
 - **Humores:** a Capri agora tem humor próprio (feliz, brava, triste ou entediada) conforme você a trata e quanto brinca com ela; muda o jeito de falar e a cor dela, e dá pra desligar em Ajustes.
+- **IA mais resistente:** quando uma IA está ocupada, Capri espera um pouco e tenta de novo antes de procurar outra que você configurou.
+- **🛠️ Erros corrigidos**
+- **Respostas quando uma IA está cheia:** se ainda não responder, Capri avisa e continua com outra IA disponível ou a gratuita.
 
 ## 1.13.11
 
