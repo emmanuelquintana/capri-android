@@ -200,6 +200,28 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   let ask = 0;
   let busy = false;
   let hasSearched = false;
+  // 1.14.0: local ordering and playback mode are persisted per installation.
+  const ORDER_TEXT = {
+    es: ['Ordenar', 'Nombre', 'Fecha', 'Artista', 'Ascendente', 'Descendente', 'Aleatorio', 'Repetir: nada', 'Repetir canción', 'Repetir lista'],
+    en: ['Sort', 'Name', 'Date', 'Artist', 'Ascending', 'Descending', 'Shuffle', 'Repeat: off', 'Repeat song', 'Repeat list'],
+    fr: ['Trier', 'Nom', 'Date', 'Artiste', 'Croissant', 'Décroissant', 'Aléatoire', 'Répéter : rien', 'Répéter le titre', 'Répéter la liste'],
+    pt: ['Ordenar', 'Nome', 'Data', 'Artista', 'Crescente', 'Decrescente', 'Aleatório', 'Repetir: nada', 'Repetir música', 'Repetir lista'],
+    ru: ['Сортировка', 'Название', 'Дата', 'Исполнитель', 'По возрастанию', 'По убыванию', 'Перемешать', 'Повтор: нет', 'Повтор трека', 'Повтор списка'],
+    vi: ['Sắp xếp', 'Tên', 'Ngày', 'Nghệ sĩ', 'Tăng dần', 'Giảm dần', 'Trộn', 'Lặp: tắt', 'Lặp bài', 'Lặp danh sách'],
+    ja: ['並べ替え', '名前', '日付', 'アーティスト', '昇順', '降順', 'シャッフル', 'リピートなし', '1曲リピート', 'リストをリピート'],
+    de: ['Sortieren', 'Name', 'Datum', 'Interpret', 'Aufsteigend', 'Absteigend', 'Zufällig', 'Wiederholen: aus', 'Titel wiederholen', 'Liste wiederholen'],
+    it: ['Ordina', 'Nome', 'Data', 'Artista', 'Crescente', 'Decrescente', 'Casuale', 'Ripeti: niente', 'Ripeti brano', 'Ripeti lista'],
+  }[lang] || ['Sort', 'Name', 'Date', 'Artist', 'Ascending', 'Descending', 'Shuffle', 'Repeat: off', 'Repeat song', 'Repeat list'];
+  let order = { sort: 'name', direction: 'asc', shuffle: false, repeat: 'none' };
+  try { order = { ...order, ...(JSON.parse(localStorage.getItem('capri-music-order') || '{}') || {}) }; } catch { /* no storage */ }
+  const saveOrder = () => { try { localStorage.setItem('capri-music-order', JSON.stringify(order)); } catch { /* no storage */ } };
+  const orderItems = (sourceItems) => {
+    const out = [...sourceItems];
+    const key = (item) => order.sort === 'date' ? String(item.added || item.date || item.createdAt || '') : order.sort === 'artist' ? String(item.artist || '') : String(item.title || '');
+    out.sort((a, b) => key(a).localeCompare(key(b), undefined, { numeric: true, sensitivity: 'base' }) * (order.direction === 'desc' ? -1 : 1));
+    if (order.shuffle) for (let i = out.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+    return out;
+  };
   const PAGE = 60; // (1.13.3) the songs drawn at a time; «+» draws 60 more (before, only the first 60 of a big library showed)
   let shown = PAGE;
   let shownKey = '';
@@ -271,6 +293,20 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     el.addEventListener('click', action);
     return el;
   };
+  const orderBar = create('div', '', 'music-row music-order');
+  const orderSelect = document.createElement('select');
+  orderSelect.setAttribute('aria-label', ORDER_TEXT[0]);
+  [['name', ORDER_TEXT[1]], ['date', ORDER_TEXT[2]], ['artist', ORDER_TEXT[3]]].forEach(([value, label]) => orderSelect.append(new Option(label, value)));
+  const direction = button('↑', () => { order.direction = order.direction === 'asc' ? 'desc' : 'asc'; direction.textContent = order.direction === 'asc' ? '↑' : '↓'; saveOrder(); renderList(); });
+  direction.title = ORDER_TEXT[4] + ' / ' + ORDER_TEXT[5];
+  const shuffle = button('🔀', () => { order.shuffle = !order.shuffle; shuffle.classList.toggle('is-on', order.shuffle); saveOrder(); renderList(); });
+  shuffle.title = ORDER_TEXT[6];
+  const repeat = button('↻', () => { order.repeat = order.repeat === 'none' ? 'one' : order.repeat === 'one' ? 'all' : 'none'; repeat.textContent = order.repeat === 'one' ? '↻¹' : order.repeat === 'all' ? '↻∞' : '↻'; repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9]; saveOrder(); });
+  repeat.title = ORDER_TEXT[7];
+  orderSelect.value = order.sort;
+  orderSelect.addEventListener('change', () => { order.sort = orderSelect.value; saveOrder(); renderList(); });
+  direction.textContent = order.direction === 'asc' ? '↑' : '↓'; shuffle.classList.toggle('is-on', order.shuffle); repeat.textContent = order.repeat === 'one' ? '↻¹' : order.repeat === 'all' ? '↻∞' : '↻'; repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9];
+  orderBar.append(orderSelect, direction, shuffle, repeat);
   const notify = (error) => {
     const detail = typeof error === 'string' ? error : error?.message;
     status.textContent = error ? (t[detail] || (detail && String(detail).length < 40 ? `${t.error} (${detail})` : t.error)) : '';
@@ -493,7 +529,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     (value !== null ? input : yes).focus();
   });
 
-  panel.append(header, modes, deviceBtn, setup, form, status, grid, listHead, list, nowWrap, full);
+  panel.append(header, modes, deviceBtn, setup, form, status, grid, collectionsBar, orderBar, listHead, list, nowWrap, full);
   root.replaceChildren(panel);
 
   function renderNow() {
@@ -656,7 +692,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const queueOf = () => {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
     const ids = selectedList === 'favorites' ? collections.favorites : selected?.tracks;
-    return ids ? ids.filter((id) => items.some((track) => track.id === id)) : items.map((track) => track.id);
+    const candidates = ids ? ids.map((id) => items.find((track) => track.id === id)).filter(Boolean) : visibleItems();
+    return orderItems(candidates).map((track) => track.id);
   };
   const visibleItems = () => {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
@@ -677,7 +714,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     renderNow();
     notify();
     const done = source === 'local'
-      ? call('play', { id: item.id, queue })
+      ? call('play', { id: item.id, queue, repeat: order.repeat })
       : call('spotify-play', { id: item.id, list: spotifyList && spotifyList !== 'library' ? spotifyList : '' });
     done.then(() => settle()).catch((e) => { notify(e || 'error'); settle(); });
   };
@@ -685,7 +722,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
 
   function renderList() {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
-    const matches = visibleItems();
+    const matches = orderItems(visibleItems());
     const key = `${source}|${selectedList}|${field.value}`;
     if (key !== shownKey) { shownKey = key; shown = PAGE; }
     list.replaceChildren();

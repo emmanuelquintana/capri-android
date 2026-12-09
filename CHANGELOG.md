@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.14.0
+
+- **✨ Novedades**
+- **Reproductor:** ordena tus canciones por nombre, fecha o artista, cambia el sentido, mezcla la lista y repite una canción o toda la lista.
+
 ## 1.13.11
 
 - **🛠 Errores corregidos**
