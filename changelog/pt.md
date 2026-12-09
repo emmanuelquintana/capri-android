@@ -408,3 +408,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - Aviso do sistema quando tem versão nova.
 - **Novidades fechadas:** cada versão aparece fechada, com quantas mudanças traz; toque para ler.
 - “Fale com ela” mais fluido.
+## 1.14.0
+
+- **✨ Novidades**
+- **Voz local:** conecte um servidor compatível com OpenAI em Ajustes › Voz e teste; a chave fica no dispositivo.

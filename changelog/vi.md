@@ -160,3 +160,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Nhẹ hơn:** ít tốn pin và ít nóng hơn trên điện thoại đơn giản hoặc cũ.
 - **Điện thoại 32-bit:** cài đặt được trở lại.
 - **Trang phục và màn hình:** không còn tay đôi hay quần áo lẫn lộn, màn hình toàn phần được căn đúng.
+## 1.14.0
+
+- **✨ Tính năng mới**
+- **Giọng nói cục bộ:** kết nối máy chủ tương thích OpenAI trong Cài đặt › Giọng nói và kiểm tra; khóa chỉ ở thiết bị.

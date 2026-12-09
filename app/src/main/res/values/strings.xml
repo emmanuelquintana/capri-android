@@ -1133,4 +1133,14 @@
     <string name="ears_onlyme_quiet">Something else is playing: wait for silence and say it again.</string>
     <string name="ears_onlyme_longer">Too short: say a longer sentence (2 seconds), like “Capri, I want you to learn my voice”.</string>
     <string name="ears_onlyme_nomodel">Downloading the voice model (13 MB)… say it again in a minute.</string>
+    <string name="local_voice_api">Local or private voice server</string>
+    <string name="local_voice_api_how">Optional OpenAI-compatible ASR/TTS server. HTTP is allowed only on this phone (127.0.0.1); use HTTPS for another device. The key stays here.</string>
+    <string name="local_voice_url_hint">Server URL (for example https://voice.example)</string>
+    <string name="local_voice_model_hint">Model (optional)</string>
+    <string name="local_voice_key_hint">Key (optional)</string>
+    <string name="local_voice_save">Save on this device</string>
+    <string name="local_voice_test">Test connection</string>
+    <string name="local_voice_saved">Saved on this device.</string>
+    <string name="local_voice_bad_url">Use HTTPS or http://127.0.0.1 (without a path).</string>
+    <string name="local_voice_ok">Connection works.</string>
 </resources>

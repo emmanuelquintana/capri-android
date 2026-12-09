@@ -1760,6 +1760,24 @@ class MainActivity : Activity() {
                 CapriSettings.set(this@MainActivity, "cloudEars", on)
                 if (on && CloudEar.service(this@MainActivity).isEmpty()) Toast.makeText(this@MainActivity, R.string.cloud_ears_nokey, Toast.LENGTH_LONG).show()
             }, ui.block(6))
+            // (1.14.0) an optional local/self-hosted OpenAI-compatible voice server. The key and
+            // endpoint stay in this phone; no new permission or cloud service is required.
+            addView(ui.card(Hud.MANE).apply {
+                addView(ui.label(getString(R.string.local_voice_api)))
+                addView(ui.text(getString(R.string.local_voice_api_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(5))
+                val endpoint = ui.field(getString(R.string.local_voice_url_hint)).apply { setText(LocalVoiceApi.url(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI }
+                val model = ui.field(getString(R.string.local_voice_model_hint)).apply { setText(LocalVoiceApi.model(this@MainActivity)) }
+                val key = ui.field(getString(R.string.local_voice_key_hint)).apply { setText(LocalVoiceApi.key(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD }
+                addView(endpoint, ui.block(7)); addView(model, ui.block(7)); addView(key, ui.block(7))
+                addView(ui.button(getString(R.string.local_voice_save), Ui.Kind.GREEN) {
+                    if (!LocalVoiceApi.save(this@MainActivity, endpoint.text.toString(), model.text.toString(), key.text.toString())) Toast.makeText(this@MainActivity, R.string.local_voice_bad_url, Toast.LENGTH_LONG).show()
+                    else Toast.makeText(this@MainActivity, R.string.local_voice_saved, Toast.LENGTH_SHORT).show()
+                }, ui.block(7))
+                addView(ui.button(getString(R.string.local_voice_test), Ui.Kind.LINE) {
+                    if (!LocalVoiceApi.save(this@MainActivity, endpoint.text.toString(), model.text.toString(), key.text.toString())) { Toast.makeText(this@MainActivity, R.string.local_voice_bad_url, Toast.LENGTH_LONG).show(); return@button }
+                    Threads.make { val why = LocalVoiceApi.test(this@MainActivity); runOnUiThread { Toast.makeText(this@MainActivity, why ?: getString(R.string.local_voice_ok), Toast.LENGTH_LONG).show() } }.start()
+                }, ui.block(7))
+            }, ui.block(14))
             // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
             addView(ui.text(getString(R.string.neural_ears_title), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))

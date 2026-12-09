@@ -408,3 +408,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Avis du système quand il y a une nouvelle version.
 - **Nouveautés repliées :** chaque version s’affiche fermée, avec son nombre de changements ; touche-la pour la lire.
 - « Lui parler » plus fluide.
+## 1.14.0
+
+- **✨ Nouveautés**
+- **Voix locale :** connectez un serveur compatible OpenAI dans Réglages › Voix et testez-le ; la clé reste sur l’appareil.
