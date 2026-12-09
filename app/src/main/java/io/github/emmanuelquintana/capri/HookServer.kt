@@ -1,6 +1,9 @@
 package io.github.emmanuelquintana.capri
 
-import android.content.res.AssetManager
+import android.content.Context
+import android.os.SystemClock
+import java.security.MessageDigest
+import java.util.UUID
 import android.util.Log
 import org.json.JSONObject
 import java.io.BufferedInputStream
@@ -15,16 +18,17 @@ import java.util.concurrent.Executors
 
 /**
  * bridge.js, on Android: Claude Code's hooks POST their event to /event on 127.0.0.1:47823, and it
- * goes to her renderer. Same port, same JSON, same rules (bound to 127.0.0.1 only; anything with
- * an Origin header, i.e. a web page, is refused), so the desktop's hooks work unchanged from Termux.
- *
- * It also serves what Termux needs to plug her in: /install.sh, and her hooks and their installers
- * (copied unchanged from the desktop code into the APK's assets).
+ * goes to her renderer. Only loopback clients with the paired Termux token can send events.
+ * A one-time code from Capri's interface opens the installer and provisions that token.
  */
 class HookServer(
-    private val assets: AssetManager,
+    context: Context,
     private val onEvent: (String) -> Unit,
 ) {
+    private val context = context.applicationContext
+    private val assets = context.assets
+    private val token = eventToken(context)
+
     private var server: ServerSocket? = null
     private val pool = Executors.newCachedThreadPool(Threads.factory)
 
@@ -65,9 +69,11 @@ class HookServer(
                 val method = parts[0]
                 val path = parts[1].substringBefore('?')
                 val headers = HashMap<String, String>()
+                var headerCount = 0
                 while (true) {
-                    val line = readLine(input) ?: break
+                    val line = readLine(input) ?: return
                     if (line.isEmpty()) break
+                    if (++headerCount > 32) return json(out, 400, """{"ok":false}""")
                     val i = line.indexOf(':')
                     if (i > 0) headers[line.substring(0, i).trim().lowercase()] = line.substring(i + 1).trim()
                 }
@@ -75,11 +81,13 @@ class HookServer(
                 if (headers.containsKey("origin")) return json(out, 403, """{"ok":false}""")
 
                 when {
-                    method == "GET" && path == "/health" -> json(out, 200, """{"ok":true,"name":"capri","pid":${android.os.Process.myPid()}}""")
+                    method == "GET" && path == "/health" -> json(out, 200, """{"ok":true}""")
                     method == "POST" && path == "/event" -> {
-                        val length = headers["content-length"]?.toIntOrNull() ?: -1
-                        if (length > MAX_BODY) return json(out, 400, """{"ok":false,"error":"payload too large"}""")
-                        val body = if (length >= 0) readBytes(input, length) else readAll(input)
+                        if (!matches(headers["authorization"], token)) return json(out, 403, """{"ok":false}""")
+                        val length = headers["content-length"]?.toIntOrNull()
+                        if (length == null || length !in 1..MAX_BODY) return json(out, 400, """{"ok":false,"error":"invalid payload length"}""")
+                        val body = readBytes(input, length)
+                        if (body.size != length) return json(out, 400, """{"ok":false}""")
                         val evt = try { JSONObject(String(body, Charsets.UTF_8)) } catch (_: Exception) {
                             return json(out, 400, """{"ok":false,"error":"invalid json"}""")
                         }
@@ -87,8 +95,11 @@ class HookServer(
                         onEvent(evt.toString())
                         json(out, 200, """{"ok":true}""")
                     }
-                    method == "GET" && path == "/install.sh" -> send(out, 200, "text/x-shellscript", INSTALL_SH.toByteArray())
-                    method == "GET" && SERVED.matches(path) -> {
+                    method == "GET" && path == "/install.sh" -> {
+                        if (!consumePairing(headers["authorization"])) return json(out, 403, """{"ok":false}""")
+                        send(out, 200, "text/x-shellscript", installer(context, token).toByteArray())
+                    }
+                    method == "GET" && path.removePrefix("/") in FILES -> {
                         val bytes = try { assets.open("capri$path").use { it.readBytes() } } catch (_: Exception) { null }
                         if (bytes == null) json(out, 404, """{"ok":false}""") else send(out, 200, "text/javascript", bytes)
                     }
@@ -131,30 +142,60 @@ class HookServer(
         return out.copyOf(at)
     }
 
-    private fun readAll(input: InputStream): ByteArray {
-        val buf = ByteArrayOutputStream()
-        val chunk = ByteArray(8192)
-        while (true) {
-            val r = input.read(chunk)
-            if (r < 0) break
-            buf.write(chunk, 0, r)
-            if (buf.size() > MAX_BODY) break
-        }
-        return buf.toByteArray()
-    }
-
     companion object {
         const val PORT = 47823
         private const val TAG = "capri"
         private const val MAX_BODY = 512 * 1024
-        private val SERVED = Regex("^/(hooks/capri(-codex|-agy)?-hook|scripts/install(-codex)?-hooks(-agy)?)\\.js$")
+        private val FILES = listOf(
+            "hooks/capri-hook.js", "hooks/capri-codex-hook.js", "hooks/capri-agy-hook.js",
+            "scripts/install-hooks.js", "scripts/install-codex-hooks.js", "scripts/install-hooks-agy.js",
+        )
 
-        /**
-         * Run in Termux: `curl -fsS http://127.0.0.1:47823/install.sh | sh -s -- [codex|agy] [--uninstall]`.
-         * Her hooks go in ~/.capri, then the desktop's own installer adds them to ~/.claude/settings.json
-         * (or Codex's, or Antigravity's), keeping what's there and writing a backup first.
-         */
-        val INSTALL_SH = """
+        private var pairing: Pair<String, Long>? = null
+
+        private fun randomToken() = UUID.randomUUID().toString()
+
+        @Synchronized
+        private fun eventToken(context: Context): String {
+            val prefs = context.getSharedPreferences("hooks", Context.MODE_PRIVATE)
+            return prefs.getString("token", null) ?: randomToken().also {
+                check(prefs.edit().putString("token", it).commit()) { "could not save hook token" }
+            }
+        }
+
+        private fun matches(header: String?, token: String): Boolean =
+            header != null && MessageDigest.isEqual("Bearer $token".toByteArray(), header.toByteArray())
+
+        @Synchronized
+        private fun consumePairing(header: String?): Boolean {
+            val (code, expires) = pairing ?: return false
+            if (SystemClock.elapsedRealtime() >= expires || !matches(header, code)) return false
+            pairing = null
+            return true
+        }
+
+        private fun hash(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256")
+            .digest(bytes).joinToString("") { "%02x".format(it) }
+
+        private fun installer(context: Context, token: String): String {
+            val checks = FILES.joinToString("\n") { file ->
+                val digest = context.assets.open("capri/$file").use { hash(it.readBytes()) }
+                "$digest  $file"
+            }
+            return INSTALL_SH.replace("@TOKEN@", token).replace("@CHECKS@", checks)
+        }
+
+        @Synchronized
+        fun installCommand(context: Context, assistant: String, uninstall: Boolean): String {
+            val code = randomToken()
+            pairing = code to (SystemClock.elapsedRealtime() + 5 * 60_000)
+            val kind = when (assistant) { "codex" -> " codex"; "agy" -> " agy"; else -> "" }
+            val args = kind + if (uninstall) " --uninstall" else ""
+            val digest = hash(installer(context, eventToken(context)).toByteArray())
+            return """(umask 077; f=${'$'}(mktemp) && trap 'rm -f "${'$'}f"' EXIT && curl -fsS --noproxy '*' -H 'Authorization: Bearer $code' http://127.0.0.1:$PORT/install.sh -o "${'$'}f" && printf '%s  %s\n' '$digest' "${'$'}f" | sha256sum -c --status && sh "${'$'}f"$args)"""
+        }
+
+        private val INSTALL_SH = """
             |#!/bin/sh
             |# Capri for Android: plugs her hooks into Claude Code (or Codex, or Antigravity) in Termux.
             |set -e
@@ -163,11 +204,22 @@ class HookServer(
             |  pkg install -y nodejs
             |fi
             |D="${'$'}HOME/.capri"
+            |umask 077
             |mkdir -p "${'$'}D/hooks" "${'$'}D/scripts"
-            |for f in hooks/capri-hook.js hooks/capri-codex-hook.js hooks/capri-agy-hook.js \
-            |         scripts/install-hooks.js scripts/install-codex-hooks.js scripts/install-hooks-agy.js; do
-            |  curl -fsS "http://127.0.0.1:$PORT/${'$'}f" -o "${'$'}D/${'$'}f"
-            |done
+            |T=${'$'}(mktemp -d "${'$'}D/.pair.XXXXXX")
+            |trap 'rm -rf "${'$'}T"' EXIT
+            |mkdir -p "${'$'}T/hooks" "${'$'}T/scripts"
+            |cat > "${'$'}T/checks" <<'CAPRI_SHA256'
+            |@CHECKS@
+            |CAPRI_SHA256
+            |while read -r digest f; do
+            |  curl -fsS --noproxy "*" "http://127.0.0.1:$PORT/${'$'}f" -o "${'$'}T/${'$'}f"
+            |done < "${'$'}T/checks"
+            |(cd "${'$'}T" && sha256sum -c --status checks)
+            |mv -f "${'$'}T/hooks/"*.js "${'$'}D/hooks/"
+            |mv -f "${'$'}T/scripts/"*.js "${'$'}D/scripts/"
+            |printf '%s\n' '@TOKEN@' > "${'$'}T/token"
+            |mv -f "${'$'}T/token" "${'$'}D/.hook-token"
             |S=install-hooks.js
             |case "${'$'}1" in
             |  codex) S=install-codex-hooks.js; shift ;;

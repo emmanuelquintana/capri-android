@@ -88,6 +88,12 @@ class CapriNotifications : NotificationListenerService() {
     /** What the page has now (it asks when it starts). */
     fun media(): JSONObject = JSONObject(lastMedia.ifEmpty { "{}" })
 
+    fun controlMusicService(action: String): Boolean {
+        val c = current() ?: return false
+        if (c.packageName !in setOf("com.aspiro.tidal", "deezer.android.app")) return false
+        return control(action)
+    }
+
     fun control(action: String): Boolean {
         val t = current()?.transportControls ?: return false
         when (action) {
@@ -96,6 +102,11 @@ class CapriNotifications : NotificationListenerService() {
             "toggle" -> if (current()?.playbackState?.state == PlaybackState.STATE_PLAYING) t.pause() else t.play()
             "next" -> t.skipToNext()
             "previous" -> t.skipToPrevious()
+            "rewind" -> {
+                val state = current()?.playbackState ?: return false
+                if ((state.actions and PlaybackState.ACTION_SEEK_TO) == 0L) return false
+                t.seekTo((state.position - 10_000).coerceAtLeast(0))
+            }
             else -> return false
         }
         return true
@@ -123,6 +134,9 @@ class CapriNotifications : NotificationListenerService() {
         if (seen.size > 200) seen.remove(seen.first())
         posted[sbn.key] = sbn
         if (posted.size > 100) posted.remove(posted.keys.first())
+        // Do not forward the title or trigger a spoken line for filtered notifications.
+        // Retaining the notification above keeps an explicitly requested reply working.
+        if (!NoticePolicy(this).permits(sbn.packageName)) return
         val title = n.extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) ?: n.extras.getCharSequence(Notification.EXTRA_TITLE)
         val json = JSONObject()
             .put("key", sbn.key)
@@ -131,6 +145,30 @@ class CapriNotifications : NotificationListenerService() {
             .put("title", title?.toString()?.take(80) ?: "")
             .put("category", n.category ?: "")
         CapriService.current?.overlay?.emit("note:posted", json.toString())
+        speak(sbn, label(sbn.packageName), title?.toString().orEmpty())
+    }
+
+    private var spokeAt = 0L
+
+    /**
+     * (1.13.0, Emma: "que Capri lea tus notificaciones") with "Leer en voz alta" on (Ajustes): she says who it is from
+     * (and, only if you chose "completo", the message), not more often than every 6 s, never a hidden-on-lock-screen one.
+     */
+    private fun speak(sbn: StatusBarNotification, app: String, title: String) {
+        val mode = NoticePolicy(this).read
+        if (mode == "off") return
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - spokeAt < 6000) return
+        val n = sbn.notification
+        val text = if (mode == "full" && n.visibility != Notification.VISIBILITY_SECRET)
+            n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.replace(Regex("\\s+"), " ")?.take(160).orEmpty() else ""
+        val line = when {
+            title.isNotBlank() && text.isNotBlank() -> getString(R.string.notice_read_full, app, title, text)
+            title.isNotBlank() -> getString(R.string.notice_read_who, app, title)
+            else -> getString(R.string.notice_read_app, app)
+        }
+        spokeAt = now
+        CapriService.current?.ears?.say(line, Lang.current(this), JSONObject().put("id", "note-$now").put("kind", "answer"))
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
@@ -166,6 +204,9 @@ class CapriNotifications : NotificationListenerService() {
         }
         return null
     }
+
+    /** Recently observed apps, including notification senders without a launcher activity. */
+    fun noticeApps(): List<Pair<String, String>> = posted.values.map { it.packageName }.distinct().map { it to label(it) }
 
     /** A notice tapped on her card: what tapping it in the shade would do. */
     fun open(key: String): Boolean {

@@ -1,0 +1,26 @@
+name: Revisar skins
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow numpy
+      - run: python3 tools/skin-audit/audit.py out
+      - name: Guardar la hoja
+        if: always()
+        run: |
+          git config user.name "emmanuelquintana"
+          git config user.email "106701046+emmanuelquintana@users.noreply.github.com"
+          git fetch origin claude/skin-audit-sheet || true
+          git checkout --orphan skin-audit-tmp
+          git rm -rf . >/dev/null 2>&1 || true
+          cp out/* . 2>/dev/null || true
+          git add sheet.png report.md
+          git commit -m "Revisión de skins" || true
+          git push -f origin skin-audit-tmp:claude/skin-audit-sheet

@@ -36,8 +36,14 @@ class PeekService : AccessibilityService() {
         if (event.packageName?.toString() != SYSTEM_UI) return
         val cls = event.className?.toString().orEmpty()
         // its volume slider, its dialogs: not the panel
-        if (Regex("volume|dialog|toast|keyguard", RegexOption.IGNORE_CASE).containsMatchIn(cls)) return
+        if (Regex("volume|dialog|toast|keyguard|heads?_?up|banner|popup|bubble", RegexOption.IGNORE_CASE).containsMatchIn(cls)) return
+        // 1.13.0 (Emma, beta.114: «una Capri mini ahí no me gusta»): a notification arriving as a small banner
+        // (Gmail…) also opens a system window and she peeked in. The banner carries the notification's text;
+        // the real panel doesn't: if there is text that isn't the panel's own name, it isn't the panel.
+        val said = event.text.joinToString(" ") { it?.toString().orEmpty() }.trim()
+        if (said.isNotEmpty() && !Regex("shade|panel|notification|notificaci|quick settings|ajustes r", RegexOption.IGNORE_CASE).containsMatchIn(said)) return
         if (!CapriService.running) return
+        if (CapriService.current?.onScreen != false) return // (1.13.0, Emma: a second Capri next to the real one; she only peeks in when she is hidden)
         if (getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true) return // (not on the lock screen)
         // 1.9.1 (Samsung, Android 16: "aparece siempre"): some phones' system UI sends these all the
         // time, and each one kept her there longer. Now: one visit, then a rest before the next.

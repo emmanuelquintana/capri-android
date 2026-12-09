@@ -58,12 +58,59 @@ class Actions(private val context: Context, private val store: Store) {
         context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
     }
 
+    /**
+     * (1.14.0, "ponme una alarma a las 7" / "temporizador de 5 minutos") The phone's own clock app sets it, silently
+     * (no screen unless the clock app insists): { kind: "alarm", hour, minute } or { kind: "timer", seconds }.
+     */
+    fun setClock(req: JSONObject): Boolean {
+        val intent = when (req.optString("kind")) {
+            "alarm" -> {
+                val h = req.optInt("hour", -1)
+                val m = req.optInt("minute", -1)
+                if (h !in 0..23 || m !in 0..59) return false
+                Intent(android.provider.AlarmClock.ACTION_SET_ALARM)
+                    .putExtra(android.provider.AlarmClock.EXTRA_HOUR, h)
+                    .putExtra(android.provider.AlarmClock.EXTRA_MINUTES, m)
+                    .putExtra(android.provider.AlarmClock.EXTRA_MESSAGE, "Capri")
+            }
+            "timer" -> {
+                val sec = req.optInt("seconds", 0)
+                if (sec !in 1..86400) return false
+                Intent(android.provider.AlarmClock.ACTION_SET_TIMER)
+                    .putExtra(android.provider.AlarmClock.EXTRA_LENGTH, sec)
+                    .putExtra(android.provider.AlarmClock.EXTRA_MESSAGE, "Capri")
+            }
+            else -> return false
+        }
+        intent.putExtra(android.provider.AlarmClock.EXTRA_SKIP_UI, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return runCatching { context.startActivity(intent) }.recoverCatching {
+            // a clock app that wants its own screen: show it (the alarm is already filled in)
+            intent.removeExtra(android.provider.AlarmClock.EXTRA_SKIP_UI)
+            context.startActivity(intent)
+        }.isSuccess
+    }
+
     fun openUrl(url: String) {
         val uri = Uri.parse(url)
         if (uri.scheme.isNullOrEmpty() || uri.scheme == "javascript" || uri.scheme == "file" || uri.scheme == "content") {
             throw IllegalArgumentException("not a link")
         }
+        // (1.13.0, community: "elegir la app de música y de vídeo, no la predeterminada") the app you chose, if it takes it
+        preferred(uri)?.let { pkg ->
+            if (runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri).setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return
+        }
         context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    /** The video app (links to YouTube) or the music app (Spotify, YouTube Music, Deezer, TIDAL) you picked in Ajustes, if any. */
+    private fun preferred(uri: Uri): String? {
+        val host = (uri.host ?: "").lowercase()
+        val key = when {
+            host == "music.youtube.com" || host.endsWith("spotify.com") || uri.scheme == "spotify" || host.endsWith("deezer.com") || host.endsWith("tidal.com") -> "musicPkg"
+            host.endsWith("youtube.com") || host == "youtu.be" -> "videoPkg"
+            else -> return null
+        }
+        return store.configString(key)?.takeIf { installed(it) }
     }
 
     /**
@@ -74,13 +121,35 @@ class Actions(private val context: Context, private val store: Store) {
     fun playSong(query: String): Boolean {
         val q = query.trim().take(200)
         if (q.isEmpty()) return false
-        val intent = Intent(android.provider.MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH)
-            .setPackage(SPOTIFY)
+        fun intent(pkg: String?) = Intent(android.provider.MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH)
+            .apply { if (pkg != null) setPackage(pkg) }
             .putExtra(android.app.SearchManager.QUERY, q)
             .putExtra(android.provider.MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/*")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        return runCatching { context.startActivity(intent) }.isSuccess
+        val chosen = store.configString("musicPkg")?.takeIf { installed(it) }
+        // (1.13.4, community: "le pido música de un artista y solo abre YouTube") the app you chose first, whichever it is
+        // (any music app that takes "play from search"), then the phone's own music app; never YouTube from here
+        val tries = listOfNotNull(chosen ?: SPOTIFY.takeIf { installed(it) }, defaultMusicPkg()).distinct()
+        for (pkg in tries) if (runCatching { context.startActivity(intent(pkg)) }.isSuccess) return true
+        // it won't search from here: its app opens and she says so (never a silent nothing)
+        val open = chosen ?: defaultMusicPkg()
+        if (open != null) {
+            val launch = context.packageManager.getLaunchIntentForPackage(open)
+            if (launch != null && runCatching { context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) {
+                val name = runCatching { context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(open, 0)).toString() }.getOrDefault(open)
+                toast(context.getString(R.string.music_search_unsupported, name, q))
+                return true
+            }
+        }
+        return false
     }
+
+    /** (1.13.4) The phone's own music app (the one Android opens for "music"), if it has one: its package. */
+    fun defaultMusicPkg(): String? = runCatching {
+        val main = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MUSIC)
+        context.packageManager.resolveActivity(main, 0)?.activityInfo?.packageName
+            ?.takeIf { it != "android" && !it.contains("resolver", true) && it != context.packageName }
+    }.getOrNull()
 
     /**
      * (1.10.0) "Mándale a Ana por WhatsApp que ya voy" (asks.js): that app opens with the message
@@ -109,9 +178,13 @@ class Actions(private val context: Context, private val store: Store) {
      * Her hooks can't be written into Termux from here: the command goes on your clipboard, and
      * Termux opens to paste it in. ("Install Claude Code hooks" in her menu, "Plug me in" in her guide.)
      */
-    fun copyHooksCommand(command: String): JSONObject {
+    fun copyHooksCommand(assistant: String, uninstall: Boolean): JSONObject {
         val clip = context.getSystemService(ClipboardManager::class.java)!!
-        clip.setPrimaryClip(ClipData.newPlainText("Capri", command))
+        val data = ClipData.newPlainText("Capri", HookServer.installCommand(context, assistant, uninstall))
+        data.description.extras = android.os.PersistableBundle().apply {
+            putBoolean("android.content.extra.IS_SENSITIVE", true)
+        }
+        clip.setPrimaryClip(data)
         toast(context.getString(R.string.hooks_copied))
         context.packageManager.getLaunchIntentForPackage(TERMUX)?.let {
             context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -150,7 +223,11 @@ class Actions(private val context: Context, private val store: Store) {
     // ---------- apps (launch.js) ----------
 
     /** The phone's apps, as launch.js lists the Start menu's: [{ name, kind: 'app', id }]. */
+    // (1.14.0, "tarda mucho en ejecutar las acciones") the apps list takes a few hundred ms to build: kept for a minute
+    private var launchCache: Pair<Long, JSONArray>? = null
+
     fun launchables(): JSONArray {
+        launchCache?.let { if (android.os.SystemClock.elapsedRealtime() - it.first < 60_000) return it.second }
         val pm = context.packageManager
         val main = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         val out = JSONArray()
@@ -160,6 +237,7 @@ class Actions(private val context: Context, private val store: Store) {
             if (pkg == context.packageName || !seen.add(pkg)) continue
             out.put(JSONObject().put("name", ri.loadLabel(pm).toString()).put("kind", "app").put("id", pkg))
         }
+        launchCache = android.os.SystemClock.elapsedRealtime() to out
         return out
     }
 
@@ -168,6 +246,68 @@ class Actions(private val context: Context, private val store: Store) {
         val intent = context.packageManager.getLaunchIntentForPackage(item.optString("id"))
             ?: throw IllegalArgumentException("not found")
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    /**
+     * (1.13.0, community: "cortocircuito") when you ask for it: she hops through up to four of your apps, a moment each,
+     * and brings you back to the home screen. Never banks or wallets; only apps with a launcher icon.
+     */
+    fun shortCircuit() {
+        val pm = context.packageManager
+        val skip = Regex("bank|banco|wallet|pay|nubank|bbva|santander|paypal|finance|\\.authenticator|settings", RegexOption.IGNORE_CASE)
+        val pool = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+            .map { it.activityInfo.packageName }.distinct()
+            .filter { it != context.packageName && !skip.containsMatchIn(it) }
+            .shuffled().take(4)
+        if (pool.isEmpty()) return
+        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        pool.forEachIndexed { i, pkg ->
+            handler.postDelayed({
+                runCatching {
+                    pm.getLaunchIntentForPackage(pkg)?.let { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                }
+            }, 900L + i * 1300L)
+        }
+        handler.postDelayed({
+            runCatching {
+                context.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+        }, 900L + pool.size * 1300L)
+    }
+
+    /**
+     * (1.13.0, community: "que Capri pueda analizar apps y detectar virus") the safe version: she never deletes anything and
+     * can't tell a virus from an app; she lists the apps with the most delicate permissions, noting which didn't come from
+     * a store, so you decide (and uninstall from Android's own screen).
+     */
+    fun appReview(): JSONArray {
+        val pm = context.packageManager
+        val delicate = mapOf(
+            "READ_SMS" to "reads texts", "RECEIVE_SMS" to "receives texts", "SEND_SMS" to "sends texts", "READ_CONTACTS" to "reads contacts",
+            "READ_CALL_LOG" to "reads call log", "RECORD_AUDIO" to "microphone", "CAMERA" to "camera", "ACCESS_FINE_LOCATION" to "exact location",
+            "SYSTEM_ALERT_WINDOW" to "draws over apps", "REQUEST_INSTALL_PACKAGES" to "installs apps", "MANAGE_EXTERNAL_STORAGE" to "all files",
+        )
+        val out = ArrayList<Triple<Int, String, JSONObject>>()
+        val launchers = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0).map { it.activityInfo.packageName }.distinct()
+        for (pkg in launchers) {
+            if (pkg == context.packageName) continue
+            runCatching {
+                val info = pm.getPackageInfo(pkg, android.content.pm.PackageManager.GET_PERMISSIONS)
+                val ai = info.applicationInfo ?: return@runCatching
+                if (ai.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0) return@runCatching
+                val installer = runCatching {
+                    if (Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo(pkg).installingPackageName else @Suppress("DEPRECATION") pm.getInstallerPackageName(pkg)
+                }.getOrNull()
+                val store = installer != null && (installer == "com.android.vending" || installer.contains("samsung") || installer.contains("huawei") || installer.contains("xiaomi") || installer.contains("amazon"))
+                val perms = info.requestedPermissions?.toList().orEmpty()
+                val flagged = delicate.filterKeys { k -> perms.any { it.endsWith(".$k") } }.values.toList()
+                val score = flagged.size + if (!store) 2 else 0
+                if ((!store && flagged.size >= 2) || flagged.size >= 5) {
+                    out.add(Triple(score, pkg, JSONObject().put("name", ai.loadLabel(pm).toString()).put("pkg", pkg).put("store", store).put("perms", JSONArray(flagged))))
+                }
+            }
+        }
+        return JSONArray().also { arr -> out.sortedByDescending { it.first }.take(8).forEach { arr.put(it.third) } }
     }
 
     /** The system page where Capri gets notification access. */
@@ -213,6 +353,12 @@ class Actions(private val context: Context, private val store: Store) {
             if (req.has("level") && !req.isNull("level")) req.optInt("level") else null,
             if (req.has("mute") && !req.isNull("mute")) req.optBoolean("mute") else null,
         )
+        // (1.13.0) "ponte en vibración" / "sonido normal": the ringer, which Android lets any app set to vibrate or normal
+        "ringer" -> runCatching {
+            val audio = context.getSystemService(AudioManager::class.java)!!
+            audio.ringerMode = if (req.optString("mode") == "vibrate") AudioManager.RINGER_MODE_VIBRATE else AudioManager.RINGER_MODE_NORMAL
+            true
+        }.getOrDefault(false)
         // no snipping tool, no windows to sweep aside or arrange, no theme or power switch for an app
         "snip", "tidy", "theme", "power" -> false
         "arrange" -> JSONObject().put("found", false)

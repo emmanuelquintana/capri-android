@@ -447,6 +447,7 @@ export class Capri {
   // ---------- frame loop ----------
 
   interval() {
+    if (reducedMotion.still) return 250;
     if (this.busy || this.stance === 'fall' || SPUN.has(this.stance) || this.skid || this.act?.player.act.fps === 24) return ON_ONES;
     return this.mode === 'sleep' ? ASLEEP : ON_TWOS;
   }
@@ -465,13 +466,14 @@ export class Capri {
       return;
     }
     requestAnimationFrame(this.loop);
+    if (reducedMotion.still && this.act) this.endAct(false);
     this.drawFrame(now);
-    this.behave(now);
+    if (!reducedMotion.still) this.behave(now);
   }
 
   drawFrame(now = performance.now()) {
     this.lastDraw = now;
-    this.animate(now);
+    if (!reducedMotion.still) this.animate(now);
     this.sprite.draw(this.p);
     this.place();
   }
@@ -720,6 +722,7 @@ export class Capri {
 
   // Play an act from acting.js. Resolves when it's over (or cut off by a stronger one).
   perform(name, dir = 0, { reach = 1 } = {}) {
+    if (reducedMotion.still) return Promise.resolve();
     if (this.stowed || this.dormant) return Promise.resolve(); // nobody to act: she's in her biochip, or just her mask
     if (SPUN.has(this.stance) && name !== 'grabbed') return Promise.resolve(); // held, flying or knocked down: not now
     if (this.lounge && !LYING_ACTS.has(name)) return this.getUp().then(() => this.perform(name, dir, { reach }));

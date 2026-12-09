@@ -10,8 +10,8 @@ import { Setup } from '../capri/src/renderer/js/setup.js';
 import { fmt } from '../capri/src/renderer/js/util.js';
 
 // the services that take a key: the desktop's, and NVIDIA's (free too, many models)
-const KEYED = ['groq', 'gemini', 'nvidia', 'openrouter', 'openai', 'mistral', 'deepseek'];
-const NAMES = { groq: 'Groq', gemini: 'Gemini', nvidia: 'NVIDIA', openrouter: 'OpenRouter', openai: 'OpenAI', mistral: 'Mistral', deepseek: 'DeepSeek' };
+const KEYED = ['groq', 'gemini', 'nvidia', 'openrouter', 'openai', 'mistral', 'deepseek', 'anthropic'];
+const NAMES = { groq: 'Groq', gemini: 'Gemini', nvidia: 'NVIDIA', openrouter: 'OpenRouter', openai: 'OpenAI', mistral: 'Mistral', deepseek: 'DeepSeek', anthropic: 'Claude' };
 
 const LINES = {
   es: {

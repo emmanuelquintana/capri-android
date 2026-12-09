@@ -377,12 +377,33 @@ class Ui(private val a: Activity) {
                     p.style = Paint.Style.FILL
                     c.drawCircle(cx, cy, s * 0.12f, p)
                 }
+                "music" -> {
+                    p.style = Paint.Style.STROKE
+                    p.strokeWidth = s * 0.08f
+                    path.moveTo(cx - s * 0.18f, cy + s * 0.28f)
+                    path.lineTo(cx - s * 0.18f, cy - s * 0.30f)
+                    path.lineTo(cx + s * 0.32f, cy - s * 0.41f)
+                    path.lineTo(cx + s * 0.32f, cy + s * 0.16f)
+                    c.drawPath(path, p)
+                    p.style = Paint.Style.FILL
+                    c.drawOval(cx - s * 0.38f, cy + s * 0.20f, cx - s * 0.14f, cy + s * 0.39f, p)
+                    c.drawOval(cx + s * 0.13f, cy + s * 0.08f, cx + s * 0.36f, cy + s * 0.27f, p)
+                }
                 "phone" -> { // (1.11.0) performance and your phone: a phone
                     p.style = Paint.Style.STROKE
                     p.strokeWidth = s * 0.08f
                     c.drawRoundRect(cx - s * 0.24f, cy - s * 0.44f, cx + s * 0.24f, cy + s * 0.44f, s * 0.08f, s * 0.08f, p)
                     p.style = Paint.Style.FILL
                     c.drawCircle(cx, cy + s * 0.3f, s * 0.05f, p)
+                }
+                "home" -> { // (1.14.0) her house: a roof over four walls and a door
+                    p.style = Paint.Style.STROKE
+                    p.strokeWidth = s * 0.08f
+                    p.strokeJoin = Paint.Join.MITER
+                    path.moveTo(cx - s * 0.46f, cy - s * 0.04f); path.lineTo(cx, cy - s * 0.44f); path.lineTo(cx + s * 0.46f, cy - s * 0.04f)
+                    c.drawPath(path, p)
+                    c.drawRect(cx - s * 0.34f, cy - s * 0.04f, cx + s * 0.34f, cy + s * 0.42f, p)
+                    c.drawRect(cx - s * 0.09f, cy + s * 0.14f, cx + s * 0.09f, cy + s * 0.42f, p)
                 }
                 "warn" -> { // (1.11.0) report a problem: a warning triangle
                     p.style = Paint.Style.STROKE
