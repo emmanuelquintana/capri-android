@@ -9,6 +9,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **IA mais resistente:** quando uma IA está ocupada, Capri espera um pouco e tenta de novo antes de procurar outra que você configurou.
 - **🛠️ Erros corrigidos**
 - **Respostas quando uma IA está cheia:** se ainda não responder, Capri avisa e continua com outra IA disponível ou a gratuita.
+- **Ajustes de voz mais claros:** agora o Capri explica que “Muito rígido” e “Só minha voz” podem não reconhecer você com outro tom, distância, fones ou ruído, e permite voltar ao recomendado com um toque.
 
 ## 1.13.11
 

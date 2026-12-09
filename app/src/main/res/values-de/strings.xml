@@ -264,6 +264,10 @@
     <string name="voice_filter_normal">Normal</string>
     <string name="voice_filter_strict">Streng</string>
     <string name="voice_filter_strictest">Sehr streng</string>
+    <string name="voice_filter_warning">Sehr streng kann dich bei leiser Stimme, aus der Entfernung oder bei Musik überhören. Beginne mit Normal, solange es nicht viele Fehlaktivierungen gibt.</string>
+    <string name="ears_onlyme_warning">Nur meine Stimme braucht drei deutliche Proben. Ein anderer Ton, Akzent, Kopfhörer oder Hintergrundlärm kann dazu führen, dass sie dich nicht erkennt; schalte es aus, wenn sie dich nicht mehr hört.</string>
+    <string name="voice_restore_recommended">Empfohlene Einstellungen wiederherstellen</string>
+    <string name="voice_restored_recommended">Empfohlene Stimmeinstellungen wiederhergestellt.</string>
     <string name="voice_pace">Wie du sprichst</string>
     <string name="voice_pace_fast">Schnell</string>
     <string name="voice_pace_normal">Normal</string>

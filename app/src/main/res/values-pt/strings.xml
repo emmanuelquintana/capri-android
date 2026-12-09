@@ -265,6 +265,10 @@
     <string name="voice_filter_normal">Normal</string>
     <string name="voice_filter_strict">Rígido</string>
     <string name="voice_filter_strictest">Muito rígido</string>
+    <string name="voice_filter_warning">Muito rígido pode não reconhecer você se falar baixo, estiver longe ou houver música. Comece pelo Normal, a menos que haja muitas ativações falsas.</string>
+    <string name="ears_onlyme_warning">Só minha voz precisa de três amostras claras. Outro tom ou sotaque, fones ou ruído podem fazer com que ela não reconheça você; desligue se ela parar de ouvir.</string>
+    <string name="voice_restore_recommended">Voltar ao recomendado</string>
+    <string name="voice_restored_recommended">As configurações de voz recomendadas foram restauradas.</string>
     <string name="voice_pace">Como você fala</string>
     <string name="voice_pace_fast">Rápido</string>
     <string name="voice_pace_normal">Normal</string>

@@ -264,6 +264,10 @@
     <string name="voice_filter_normal">Normale</string>
     <string name="voice_filter_strict">Severo</string>
     <string name="voice_filter_strictest">Molto severo</string>
+    <string name="voice_filter_warning">Molto severo può non riconoscerti se parli piano, sei lontano o c\'è musica. Inizia da Normale, a meno che le attivazioni false siano frequenti.</string>
+    <string name="ears_onlyme_warning">Solo la mia voce richiede tre campioni chiari. Un tono o accento diverso, cuffie o rumore possono impedirle di riconoscerti; disattivalo se non ti sente più.</string>
+    <string name="voice_restore_recommended">Torna alle impostazioni consigliate</string>
+    <string name="voice_restored_recommended">Impostazioni vocali consigliate ripristinate.</string>
     <string name="voice_pace">Come parli</string>
     <string name="voice_pace_fast">Veloce</string>
     <string name="voice_pace_normal">Normale</string>

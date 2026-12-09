@@ -265,6 +265,10 @@
     <string name="voice_filter_normal">Normal</string>
     <string name="voice_filter_strict">Estricto</string>
     <string name="voice_filter_strictest">Muy estricto</string>
+    <string name="voice_filter_warning">Muy estricto puede no reconocerte si hablas bajo, estás lejos o hay música. Empieza con Normal salvo que tengas muchas activaciones falsas.</string>
+    <string name="ears_onlyme_warning">Solo mi voz necesita tres muestras claras. Un tono o acento distinto, audífonos o ruido pueden hacer que no te reconozca; apágalo si deja de escucharte.</string>
+    <string name="voice_restore_recommended">Volver a lo recomendado</string>
+    <string name="voice_restored_recommended">Se restauraron los ajustes de voz recomendados.</string>
     <string name="voice_pace">Cómo hablas</string>
     <string name="voice_pace_fast">Rápido</string>
     <string name="voice_pace_normal">Normal</string>

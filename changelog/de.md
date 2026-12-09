@@ -9,6 +9,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Zuverlässigere KI:** Ist eine KI beschäftigt, wartet Capri kurz und versucht es erneut, bevor sie eine andere eingerichtete KI sucht.
 - **🛠️ Behobene Fehler**
 - **Antworten bei Überlastung:** Wenn sie weiterhin nicht antwortet, informiert Capri dich und macht mit einer anderen verfügbaren oder der kostenlosen KI weiter.
+- **Klarere Stimmeinstellungen:** Capri erklärt jetzt, dass „Sehr streng“ und „Nur meine Stimme“ dich bei anderem Ton, Abstand, Kopfhörern oder Lärm überhören können, und bringt dich mit einem Tipp zu den empfohlenen Einstellungen zurück.
 
 ## 1.13.11
 

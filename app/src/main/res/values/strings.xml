@@ -266,6 +266,10 @@
     <string name="voice_filter_normal">Normal</string>
     <string name="voice_filter_strict">Strict</string>
     <string name="voice_filter_strictest">Very strict</string>
+    <string name="voice_filter_warning">Very strict can miss you when you speak softly, from a distance, or while music is playing. Start with Normal unless false activations are a problem.</string>
+    <string name="ears_onlyme_warning">Only my voice needs three clear samples. A different tone, accent, headphones, or background noise can make her miss you; turn it off if she stops recognizing you.</string>
+    <string name="voice_restore_recommended">Back to recommended</string>
+    <string name="voice_restored_recommended">Recommended voice settings restored.</string>
     <string name="voice_pace">How you talk</string>
     <string name="voice_pace_fast">Fast</string>
     <string name="voice_pace_normal">Normal</string>
