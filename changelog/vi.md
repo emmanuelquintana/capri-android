@@ -14,6 +14,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Cài đặt giọng nói rõ ràng hơn:** Capri giải thích rằng “Rất nghiêm” và “Chỉ giọng của tôi” có thể không nhận ra bạn khi đổi giọng, khoảng cách, tai nghe hoặc có tiếng ồn, đồng thời cho phép trở về mức khuyên dùng chỉ với một chạm.
 - **✨ Tính năng mới**
 - **Cờ vua:** sáu mức độ khó. Capri tính sâu hơn ở mức cao nhưng vẫn phản hồi nhanh.
+- **✨ Tính năng mới**
+- **Chế độ game:** trình tối ưu trung thực giúp Capri nhẹ hơn và sổ ghi chú nhanh được lưu trên điện thoại.
 
 ## 1.13.11
 

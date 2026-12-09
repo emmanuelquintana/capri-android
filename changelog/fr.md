@@ -12,6 +12,8 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Réglages de voix plus clairs :** Capri explique maintenant que « Très strict » et « Seulement ma voix » peuvent ne pas te reconnaître avec un ton, une distance, des écouteurs ou un bruit différents, et permet de revenir aux réglages recommandés en un toucher.
 - **✨ Nouveauté**
 - **Échecs :** six niveaux de difficulté. Capri cherche plus loin à chaque niveau tout en gardant des coups réactifs.
+- **✨ Nouveauté**
+- **Mode gamer :** un optimiseur honnête allège Capri et un bloc-notes rapide se garde sur le téléphone.
 
 ## 1.13.11
 

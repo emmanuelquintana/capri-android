@@ -12,6 +12,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Ajustes de voz mais claros:** agora o Capri explica que “Muito rígido” e “Só minha voz” podem não reconhecer você com outro tom, distância, fones ou ruído, e permite voltar ao recomendado com um toque.
 - **✨ Novidade**
 - **Xadrez:** seis níveis de dificuldade. Capri procura mais fundo em cada nível sem deixar a jogada travar.
+- **✨ Novidade**
+- **Modo gamer:** um otimizador honesto deixa a Capri mais leve e um bloco de notas rápido fica salvo no celular.
 
 ## 1.13.11
 

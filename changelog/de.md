@@ -11,6 +11,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Antworten bei Überlastung:** Wenn sie weiterhin nicht antwortet, informiert Capri dich und macht mit einer anderen verfügbaren oder der kostenlosen KI weiter.
 - **Klarere Stimmeinstellungen:** Capri erklärt jetzt, dass „Sehr streng“ und „Nur meine Stimme“ dich bei anderem Ton, Abstand, Kopfhörern oder Lärm überhören können, und bringt dich mit einem Tipp zu den empfohlenen Einstellungen zurück.
 - **Schach:** sechs Schwierigkeitsstufen. Capri sucht auf höheren Stufen tiefer, bleibt aber reaktionsschnell.
+- **Gamer-Modus:** Ein ehrlicher Optimierer macht Capri leichter, und ein Notizblock wird auf dem Handy gespeichert.
 
 ## 1.13.11
 

@@ -12,6 +12,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Clearer voice settings:** Capri now explains that “Very strict” and “Only my voice” can miss you with a different tone, distance, headphones, or noise, and lets you return to the recommended settings with one tap.
 - **✨ New**
 - **Chess:** choose from six difficulty levels. Capri searches deeper as the level rises while keeping each move responsive.
+- **✨ New**
+- **Gamer mode:** use an honest optimizer to lighten Capri and a quick notepad saved on your phone.
 
 ## 1.13.11
 

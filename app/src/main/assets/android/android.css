@@ -455,6 +455,24 @@ body {
   font: 400 11px/1.2 var(--font-mono);
 }
 
+.qmenu__note {
+  display: grid;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.qmenu__note textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  color: var(--paper);
+  font: 400 13px/1.35 var(--font-body);
+}
+
 .qmenu__foot {
   display: flex;
   flex-direction: column;
