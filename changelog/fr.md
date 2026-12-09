@@ -2,6 +2,12 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.14.0
+
+- **✨ Nouveautés**
+- **Rappels complets :** consulte, décale ou supprime tes rappels dans le chat ; les notifications survivent au redémarrage.
+- **Ta personnalité :** combine plusieurs traits avec une intensité basse, moyenne ou forte et écris la tienne.
+
 ## 1.13.0
 
 - **✨ Nouveautés**

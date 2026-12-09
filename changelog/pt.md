@@ -2,6 +2,12 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.14.0
+
+- **✨ Novidades**
+- **Lembretes completos:** veja, altere ou apague pendências no chat; as notificações continuam depois de reiniciar.
+- **Sua personalidade:** combine traços com intensidade baixa, média ou alta e escreva a sua.
+
 ## 1.13.0
 
 - **✨ Novidades**

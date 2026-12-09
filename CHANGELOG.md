@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.14.0
+
+- **✨ Novedades**
+- **Recordatorios completos:** consulta tus pendientes desde el chat, cambia su hora o bórralos; siguen avisándote aunque Capri se reinicie.
+- **Personalidad a tu medida:** combina varios rasgos con intensidad baja, media o alta y escribe una personalidad propia.
+
 ## 1.13.0
 
 - **✨ Novedades**

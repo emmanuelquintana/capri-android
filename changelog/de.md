@@ -2,6 +2,12 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.14.0
+
+- **✨ Neu**
+- **Erinnerungen komplett:** Im Chat anzeigen, verschieben oder löschen; Benachrichtigungen bleiben nach einem Neustart.
+- **Deine Persönlichkeit:** Mehrere Eigenschaften mit niedriger, mittlerer oder hoher Stärke kombinieren und eigene Texte schreiben.
+
 ## 1.13.0
 
 - **✨ Neu**
