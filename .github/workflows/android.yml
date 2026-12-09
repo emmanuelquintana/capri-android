@@ -33,7 +33,7 @@ jobs:
         run: for f in app/src/main/assets/android/*.js app/src/main/assets/android/upstream/*.js; do node --check --input-type=module < "$f" || exit 1; done
       # her house, said out loud: what home-core.js understands in her 9 languages (120+ sentences) and which device it picks
       - name: Check her house commands
-        run: node --test tools/tests/home-core.test.mjs tools/tests/call-core.test.mjs tools/tests/twitch-chat.test.mjs tools/tests/speech-clean.test.mjs tools/tests/clock-core.test.mjs tools/tests/commands-bank.test.mjs tools/tests/command-snap.test.mjs
+        run: node --test tools/tests/home-core.test.mjs tools/tests/call-core.test.mjs tools/tests/twitch-chat.test.mjs tools/tests/speech-clean.test.mjs tools/tests/clock-core.test.mjs tools/tests/commands-bank.test.mjs tools/tests/command-snap.test.mjs tools/tests/feelings.test.mjs
       # older Android WebViews drop oklch() colors (her panels lose their background): plain sRGB only
       - name: Check her colors work on older phones
         run: |
