@@ -117,8 +117,8 @@ export function feelings({ cfg, setConfig }) {
     const send = chat.send.bind(chat);
     chat.send = (text, ...rest) => { heard(text); return send(text, ...rest); };
   }
-  on('app:chat', (m = {}) => heard(m.text));
-  on('capri:heard', (h = {}) => { if (!dev?.chat?.open) heard(h.text); });
+  on('app:chat', (m) => heard(m?.text));
+  on('capri:heard', (h) => { if (!dev?.chat?.open) heard(h?.text); });
 
   // petted (app.js: capri.onPet 'start', double tap too: community.js)
   if (capri?.onPet) {
@@ -128,8 +128,8 @@ export function feelings({ cfg, setConfig }) {
   // thrown hard (capri.js: onThrown, hard from 0 to 1)
   if (capri) {
     const thrown = capri.onThrown;
-    capri.onThrown = (info = {}) => {
-      if (info.how !== 'leap' && (info.hard || 0) >= 0.6) feel('hit');
+    capri.onThrown = (info) => {
+      if (info?.how !== 'leap' && (info?.hard || 0) >= 0.6) feel('hit');
       return thrown?.(info);
     };
   }
