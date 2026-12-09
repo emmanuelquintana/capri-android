@@ -53,7 +53,12 @@ export function laser({ lang, cfg }) {
     document.body.append(tile);
     requestAnimationFrame(() => tile.classList.add('is-in'));
 
+    // (1.13.0, community: "el icono de una app desinstalada se queda flotando") the tile always goes: if her bolt
+    // never lands (another bolt took its place, she was busy), a timer does the hit, and one more removes the tile
+    let done = false;
     const hit = () => {
+      if (done) return;
+      done = true;
       tile.classList.add('is-hit');
       const fx = capri.fx;
       fx?.burst?.(x, y, { count: 26, power: 0.9, spread: 40 });
@@ -64,6 +69,8 @@ export function laser({ lang, cfg }) {
         if (!dev.panel?.current) dev.panel?.say({ kind: 'info', face: 'smug', line: pick(t).replace('{app}', name), hold: 3600 });
       }, 500);
     };
+    setTimeout(() => { if (!done) hit(); }, 5000);
+    setTimeout(() => tile.remove(), 8000);
     setTimeout(() => {
       // her own bolt, from her hand, when she's free to; else the bolt alone
       if (capri.zap?.(x, y) && capri.zapAt) capri.zapAt.onHit = hit;

@@ -36,7 +36,7 @@ def heard(pcm_wav: bytes, lang: str) -> str:
     global _whisper
     if _whisper is None:
         from faster_whisper import WhisperModel
-        _whisper = WhisperModel("medium", device="cpu", compute_type="int8")
+        _whisper = WhisperModel(os.environ.get("WHISPER", "small"), device="cpu", compute_type="int8")
     import numpy as np
     pcm = np.frombuffer(pcm_wav, np.int16).astype(np.float32) / 32768
     segs, _ = _whisper.transcribe(pcm, language=lang[:2], beam_size=5)

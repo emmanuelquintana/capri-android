@@ -64,7 +64,7 @@
     <string name="ai_key_title">Dùng khóa</string>
     <string name="ai_key_how">Groq, Gemini và NVIDIA miễn phí: mở trang của họ, tạo khóa, sao chép và dán vào đây.</string>
     <string name="ai_pc_title">Ollama trên PC của bạn</string>
-    <string name="ai_pc_how">PC của bạn là bộ não của cô ấy qua Wi-Fi. Trong Ollama bật “Expose Ollama to the network” và nhập IP của PC vào đây.</string>
+    <string name="ai_pc_how">Nếu Ollama chạy trên thiết bị khác, hãy nhập địa chỉ HTTPS của nó. Nếu chạy trên điện thoại này, hãy nhập 127.0.0.1.</string>
     <string name="ai_key_hint">Dán khóa của bạn (hoặc nhiều khóa, cách nhau bằng dấu phẩy)</string>
     <string name="ai_paste">Dán khóa</string>
     <string name="ai_paste_none">Chưa sao chép gì.</string>
@@ -112,6 +112,8 @@
     <string name="dev_off">Đã tắt chế độ nhà phát triển.</string>
     <string name="perm_mic_title">Nghe bạn nói “Capri”</string>
     <string name="perm_mic_why">Chỉ khi bạn bật “Nói chuyện với cô ấy” trong Cài đặt, và chỉ khi màn hình bật. Bộ nhận dạng giọng nói của điện thoại biến lời bạn nói thành chữ; mình chỉ giữ phần sau tên mình, và không bao giờ ghi âm. Android hiện chấm micro khi mình đang nghe. Lưu ý: một số ứng dụng ngân hàng và phần mềm diệt virus dè chừng các ứng dụng dùng micro; nếu của bạn phàn nàn, hãy tắt nó.</string>
+    <string name="perm_contacts_title">Danh bạ của bạn</string>
+    <string name="perm_contacts_why">Chỉ khi bạn muốn nói «Capri, gọi cho mẹ»: mình tìm tên trong danh bạ và mở điện thoại với số đã nhập sẵn, bạn bấm gọi. Mình chỉ đọc tên và số, không có gì rời khỏi điện thoại và mình không bao giờ tự gọi.</string>
     <string name="settings_voice">Nói chuyện với cô ấy</string>
     <string name="settings_voice_how">Nói “Capri” rồi điều bạn muốn: “Capri, mấy giờ rồi?”, “Capri, mở Spotify”, “Capri, bài tiếp theo”, “Capri, bật đèn pin”, “Capri, hẹn giờ 10 phút”, “Capri, trốn đi”. Mọi thứ khác sẽ đến AI của cô ấy, và cô ấy trả lời thành tiếng. Chỉ khi màn hình bật.</string>
     <string name="settings_voice_on">Bật: cô ấy đang nghe tên mình.</string>
@@ -128,7 +130,8 @@
     <string name="voice_nomic">Không có quyền micro: cấp trong mục Quyền.</string>
     <string name="voice_recmic">Mình có micro, nhưng ứng dụng giọng nói của điện thoại thì không. Cấp quyền micro cho nó: Cài đặt › Ứng dụng › Google (hoặc dịch vụ giọng nói của Huawei).</string>
     <string name="voice_screenoff">Đang nghỉ: màn hình đã tắt.</string>
-    <string name="voice_norecognizer">Điện thoại này không có bộ nhận dạng giọng nói (cài hoặc cập nhật ứng dụng Google).</string>
+    <string name="voice_norecognizer">Nhận dạng giọng nói cục bộ không khả dụng trên điện thoại này.</string>
+    <string name="voice_needmodel">Kết nối Wi-Fi để tải mô hình cục bộ hoặc nhấn nút bên dưới để dùng kết nối hiện tại.</string>
     <string name="voice_error">Bộ nhận dạng giọng nói bị lỗi (lỗi %1$s). Đang thử lại…</string>
     <string name="voice_starting">Đang khởi động… (Capri đã bật chưa?)</string>
     <string name="tab_cmds">Lệnh</string>
@@ -179,6 +182,19 @@
         <item>“Capri, tách ra” (hoặc dang hai ngón tay trên cô ấy) · “nhập lại”</item>
         <item>#Mọi thứ khác</item>
         <item>Mọi thứ khác đến AI của cô ấy và cô ấy trả lời thành tiếng: “Capri, kể chuyện cười đi”, “Capri, con mèo tiếng Nhật nói thế nào?”</item>
+            <item>#Những điều khác bạn có thể nhờ cô ấy</item>
+        <item>“Capri, khoanh để tìm kiếm” (khoanh một thứ trên màn hình và cô ấy cho biết đó là gì)</item>
+        <item>“Capri, nghe video này” (cô ấy nghe thứ đang phát và kể lại)</item>
+        <item>“Capri, thời tiết thế nào?” · “mai có mưa không?”</item>
+        <item>“Capri, đọc tin tức cho tôi”</item>
+        <item>“Capri, gọi cho mẹ” · “Capri, đặt báo thức lúc 7 giờ”</item>
+        <item>“Capri, tắt đèn” (với Home Assistant của bạn)</item>
+        <item>“Capri, đổi nhạc sang…” (cả bài đã tải xuống)</item>
+        <item>“Capri, chuyển sang rung” · “âm thanh bình thường”</item>
+        <item>“Capri, kiểm tra ứng dụng của tôi” · “Capri, hát đi” · “Capri, chập mạch”</item>
+        <item>Chạm 🎙 trong khung chat của cô ấy để nói chuyện trực tiếp, như một cuộc gọi.</item>
+            <item>“Capri, giúp tôi chơi” (cô ấy khuyên dựa trên những gì thấy trên màn hình; không chạm gì thay bạn)</item>
+        <item>Trong Cài đặt › Đôi tai bạn có thể bật “Nhớ giọng tôi trên các điện thoại khác” (mặc định tắt).</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="other">%d thay đổi · chạm để xem</item>
@@ -251,6 +267,20 @@
     <string name="voice_pace_fast">Nhanh</string>
     <string name="voice_pace_normal">Bình thường</string>
     <string name="voice_pace_slow">Chậm</string>
+    <string name="cloud_ears">Nghe rõ hơn với khóa của bạn</string>
+    <string name="cloud_ears_how">Sau khi gọi tên cô ấy, điều bạn nhờ được một mô hình Whisper trên đám mây ghi lại, chính xác hơn nhiều so với mô hình nhỏ trên điện thoại. Dùng khóa Groq (miễn phí) hoặc OpenAI của bạn, đã lưu trong phần AI của cô ấy. Chỉ âm thanh của yêu cầu đó được gửi đi, và chỉ sau khi gọi tên; việc nghe thụ động không bao giờ rời khỏi điện thoại. Tắt: mọi thứ ở lại trên điện thoại (hoặc trình nhận dạng của điện thoại).</string>
+    <string name="cloud_ears_nokey">Hãy lưu khóa Groq hoặc OpenAI trong phần AI của cô ấy trước.</string>
+    <string name="neural_ears_title">Thính giác thần kinh (tùy chọn)</string>
+    <string name="neural_ears_how">Một bộ thính giác chính xác hơn, chạy ngay trên điện thoại. Đây là bản tải thêm tùy chọn khoảng 670 MB, KHÔNG có sẵn trong ứng dụng: bạn chọn ở đây, và chỉ tải qua Wi-Fi trừ khi bạn bấm nút. Việc nghe và hiểu diễn ra trên điện thoại; không có gì được gửi ra ngoài. Hiện chỉ hỗ trợ tiếng Tây Ban Nha.</string>
+    <string name="neural_ears_ready">Đã cài: cô ấy nghe bằng thính giác thần kinh.</string>
+    <string name="neural_ears_busy">Đang tải… %1$d %%</string>
+    <string name="neural_ears_on_busy">Đang bật: đang tải… %1$d %%</string>
+    <string name="neural_ears_off_busy">Đã tắt: lượt tải đang chạy sẽ tiếp tục đến khi xong.</string>
+    <string name="neural_ears_failed">Không tải được (%1$s). Hãy thử lại.</string>
+    <string name="neural_ears_wifi">Đang chờ Wi-Fi để tải (khoảng %1$d MB).</string>
+    <string name="neural_ears_size_toast">Khoảng %1$d MB. Tải qua Wi-Fi, chạy nền.</string>
+    <string name="neural_ears_download_now">Tải ngay (mọi mạng)</string>
+    <string name="neural_ears_delete">Xóa các mô hình</string>
     <string name="voice_pitch">Giọng của cô ấy</string>
     <string name="voice_low">Trầm hơn</string>
     <string name="voice_high">Cao hơn</string>
@@ -258,12 +288,12 @@
     <string name="voice_slower">Chậm hơn</string>
     <string name="voice_faster">Nhanh hơn</string>
     <string name="closet_tag">Tủ đồ</string>
-    <string name="closet_new">MỚI TRONG 1.8</string>
+    <string name="closet_new">MỚI TRONG %s</string>
     <string name="closet_title">Mặc đồ cho cô ấy theo cách của bạn</string>
     <string name="closet_outfits">bộ đồ</string>
     <string name="closet_things">phụ kiện</string>
     <string name="closet_anims">hoạt ảnh</string>
-    <string name="closet_how">Đồ hằng ngày và đồ Cyberpunk: Edgerunners (David, Lucy, Rebecca, Kiwi, Talia…), phụ kiện, hào quang và Sandevistan, và độ trong suốt của cô ấy. Khi bạn mặc đồ cho cô ấy, cô ấy trèo lên trên bảng để bạn thấy mọi thay đổi.</string>
+    <string name="closet_how">Trang phục cho mọi tâm trạng: thường ngày, Cyberpunk: Edgerunners, Giáng sinh và của cộng đồng. Phụ kiện đeo được với mọi trang phục, hào quang và hiệu ứng chuyển động (tuyết, đèn, ngôi sao…), cùng bộ lọc theo danh mục. Khi bạn mặc đồ cho cô ấy, cô ấy trèo lên trên bảng để bạn thấy mọi thay đổi.</string>
     <string name="closet_alive">Và giờ cô ấy chuyển động từng khung hình, như trong anime: cô ấy nhảy, ngủ cuộn tròn, xem bạn chơi, nghe nhạc cùng bạn, chóng mặt nếu bạn ném cô ấy…</string>
     <string name="closet_where">Mở bất cứ lúc nào: giữ cô ấy và chạm “Mặc đồ”, hoặc nói “Capri, thay đồ đi”.</string>
     <string name="closet_open">Mở tủ đồ của cô ấy</string>
@@ -271,6 +301,17 @@
     <string name="share_target">Cho Capri xem</string>
     <string name="share_sending">Đang gửi cho Capri…</string>
     <string name="share_failed">Capri không mở được cái đó</string>
+    <string name="chat_camera">Chụp ảnh cho cô ấy</string>
+    <string name="ears_route">Micro</string>
+    <string name="ears_route_how">Tai của cô ấy dùng micro nào. Tự động dùng tai nghe nếu có kết nối; «Tai nghe» chỉ dùng tai nghe. Bộ nhận dạng sau khi gọi tên là của Android và theo đường âm thanh của hệ thống.</string>
+    <string name="ears_route_auto">Tự động</string>
+    <string name="ears_route_phone">Điện thoại</string>
+    <string name="ears_route_headset">Tai nghe</string>
+    <string name="share_apk_title">Cài đặt %1$s?</string>
+    <string name="share_apk_body">Phiên bản %1$s · %2$d quyền · %3$s</string>
+    <string name="share_apk_install">Cài đặt</string>
+    <string name="share_apk_allow">Để cài, hãy cho phép Capri cài ứng dụng rồi chọn lại tệp.</string>
+    <string name="share_apk_bad">Mình không đọc được APK này. Có thể nó chưa tải đủ.</string>
     <string name="voice_accent">Giọng địa phương của cô ấy</string>
     <string name="voice_accent_how">Cô ấy nói ngôn ngữ này nghe như thế nào, theo cách người ở mỗi nơi nói (cũng giúp cô ấy hiểu bạn). Nếu điện thoại không có giọng đó, cô ấy dùng giọng thường của ngôn ngữ; công cụ giọng nói của Google có hầu hết.</string>
     <string name="accent_mx">Mexico</string>
@@ -288,6 +329,8 @@
     <string name="accent_ca">Québec</string>
     <string name="settings_game_tips">Mẹo khi chơi</string>
     <string name="settings_game_tips_how">Ở chế độ chơi game, khi cô ấy đang xem trực tiếp màn hình, cứ vài phút cô ấy cho bạn một mẹo cho trò bạn đang chơi. Bạn cũng có thể hỏi bất cứ lúc nào: “Capri, cho mình một mẹo”, “ở đây làm gì?”. AI của cô ấy phải nhìn được hình.</string>
+    <string name="settings_daily_news">Tin tức trong ngày</string>
+    <string name="settings_daily_news_how">Thỉnh thoảng cô ấy tự đọc to một tiêu đề trong ngày (Google News bằng ngôn ngữ của bạn; không gửi gì của bạn). Tắt: chỉ những câu quen thuộc.</string>
     <string name="settings_streaming">Chế độ phát trực tiếp</string>
     <string name="settings_streaming_how">Cho lúc bạn đang live (TikTok, Twitch, YouTube, Kick…): cô ấy đọc bình luận của người xem trên màn hình và trả lời thành tiếng, như người dẫn cùng bạn. Không cần đăng nhập hay kết nối với các ứng dụng đó: cô ấy chỉ nhìn màn hình (Android hỏi bạn chia sẻ). AI của cô ấy phải nhìn được hình. Cũng có thể nói “Capri, chế độ phát trực tiếp”. Tắt khi bạn chạm lại hoặc khởi động lại cô ấy.</string>
     <string name="settings_streaming_start">Bật Capri trước.</string>
@@ -354,6 +397,10 @@
     <string name="you_calendar">Lịch của bạn</string>
     <string name="you_calendar_how">Nếu bạn muốn, mình đọc lịch để nhắc bạn những gì sắp tới: tối hôm trước và một tiếng trước. Mình chỉ đọc, không bao giờ thay đổi gì, và không có gì rời khỏi điện thoại.</string>
     <string name="you_calendar_denied">Không có quyền lịch thì mình không xem được. Bạn có thể cấp trong cài đặt Android.</string>
+    <string name="you_contacts">Danh bạ của bạn</string>
+    <string name="you_contacts_how">Nếu bạn muốn, khi bạn nói «Capri, gọi cho mẹ», mình sẽ tìm tên đó trong danh bạ và mở điện thoại với số đã nhập sẵn, bạn chỉ cần bấm gọi. Mình chỉ đọc tên và số, và không có gì rời khỏi điện thoại của bạn.</string>
+    <string name="you_contacts_denied">Không có quyền danh bạ thì mình không tìm được tên. Bạn có thể cấp quyền trong cài đặt Android.</string>
+    <string name="you_contacts_off">Để tắt, hãy gỡ quyền Danh bạ trong cài đặt Android.</string>
     <string name="agenda_channel">Lớp học và ngày hẹn</string>
     <string name="agenda_channel_how">Capri nhắc bạn các lớp học và những gì sắp tới trong lịch.</string>
     <string name="agenda_class_default">Lớp của bạn</string>
@@ -441,6 +488,9 @@
         <item>Phản xạ</item>
         <item>Đoán số</item>
         <item>Lớn hay nhỏ</item>
+        <item>Hứng quà</item>
+        <item>Gộp số</item>
+        <item>Đua xúc xắc</item>
     </string-array>
     <string name="huawei_title">Huawei / Honor của bạn</string>
     <string name="huawei_how">Những điện thoại này đóng ứng dụng chạy nền và một số không có dịch vụ của Google. Ba bước để Capri hoạt động đầy đủ:</string>
@@ -721,11 +771,11 @@
     <string name="skin_bad">Phải là ảnh PNG.</string>
     <string name="skin_ok">Đã gửi! Emma sẽ xem.</string>
     <string name="ears_onlyme">Chỉ giọng của tôi</string>
-    <string name="ears_onlyme_how">Cô ấy học giọng bạn 3 lần đầu bạn gọi, sau đó bỏ qua tên mình nói bằng giọng khác (TV, người xung quanh). Dùng với tai thụ động; tải một lần mô hình nhỏ 13 MB. Mọi thứ ở trên điện thoại.</string>
-    <string name="ears_onlyme_learning">Đang học giọng bạn: %1$d / %2$d. Gọi: «Capri, chào».</string>
+    <string name="ears_onlyme_how">Khi bật, cô ấy học giọng của bạn: nói “Capri, xin chào” 3 lần, gần điện thoại, khi không có TV hay video đang phát. Cô ấy không bao giờ học từ giọng khác hay khi có âm thanh khác. Khi chưa biết bạn, cô ấy bỏ qua mọi người. Hoạt động với tai thụ động; tải một lần mô hình nhỏ 13 MB. Ở lại trên điện thoại của bạn.</string>
+    <string name="ears_onlyme_learning">Đã học: %1$d / %2$d. Hãy nói thêm một câu dài, ví dụ “Capri, mình muốn bạn học giọng của mình”.</string>
     <string name="ears_onlyme_ready">Cô ấy đã biết giọng bạn.</string>
     <string name="ears_onlyme_forget">Quên giọng tôi</string>
-    <string name="ears_onlyme_forgot">Xong: cô ấy sẽ học lại giọng bạn 3 lần gọi tới.</string>
+    <string name="ears_onlyme_forgot">Xong: cô ấy sẽ học lại giọng bạn ở 3 lần gọi tới (khi không có gì phát).</string>
     <string name="skin_title">Tạo Capri của riêng bạn</string>
     <string name="skin_how">Thiết kế trang phục cho cô ấy: tải bản thiết kế chất lượng cao, vẽ trang phục lên cô ấy và gửi PNG.</string>
     <string name="skin_rules">1. Tải bản thiết kế của cô ấy (PNG chất lượng cao).\n2. Vẽ trang phục lên cô ấy bằng bất kỳ app vẽ nào. Chỉ quần áo: tóc, mắt và da giữ nguyên.\n3. Gửi PNG trang phục bằng «Gửi thiết kế của tôi».\n\nEmma sẽ chỉnh sửa và làm nó cho app. Nếu được duyệt, nó sẽ có trong bản cập nhật kèm tên bạn.</string>
@@ -740,7 +790,7 @@
     <string name="voice_phone_saved">Xong: cô ấy sẽ dùng giọng này.</string>
     <string name="voice_phone_none">Điện thoại không có giọng cho ngôn ngữ này.</string>
     <!-- 1.12.0: Fish Audio -->
-    <string name="fish_title">Giọng cô ấy trên đám mây (Fish Audio)</string>
+    <string name="fish_title">Giọng cô ấy trên đám mây (Fish Audio / ElevenLabs)</string>
     <string name="fish_how">Với khóa Fish Audio của bạn, cô ấy nói bằng giọng của mình theo thời gian thực ở mỗi câu trả lời: âm thanh bắt đầu sau nửa giây, trong lúc AI vẫn đang viết. Cần internet; không có mạng, hoặc khóa hết tiền, cô ấy dùng giọng điện thoại. Khóa của bạn chỉ lưu trên điện thoại này, đã mã hóa. Fish Audio tính khoảng 15 đô la cho mỗi triệu chữ (một câu trả lời chưa tới một xu).</string>
     <string name="fish_state_none">Chưa có khóa: thêm khóa của bạn để dùng.</string>
     <string name="fish_state_off">Tắt: cô ấy dùng giọng điện thoại.</string>
@@ -765,8 +815,8 @@
     <!-- (1.12.0) Ajustes de voz in screens -->
     <string name="vs_get">Tải giọng cô ấy</string>
     <string name="vs_get_how">Các câu đã ghi âm và giọng cô ấy trên điện thoại, tải một lần.</string>
-    <string name="vs_cloud">Giọng trên đám mây (khóa API)</string>
-    <string name="vs_cloud_how">Khóa Fish Audio của bạn: giọng cô ấy theo thời gian thực mỗi câu trả lời.</string>
+    <string name="vs_cloud">Giọng trên đám mây: ElevenLabs hoặc Fish Audio (khóa API)</string>
+    <string name="vs_cloud_how">Khóa ElevenLabs hoặc Fish Audio của bạn: giọng tự nhiên cho mỗi câu trả lời.</string>
     <string name="vs_sound">Giọng cô ấy nghe thế nào</string>
     <string name="vs_sound_how">Cao độ, tốc độ, giọng vùng và giọng của điện thoại.</string>
     <string name="vs_ears">Đôi tai của cô ấy</string>
@@ -833,4 +883,238 @@
     <string name="store_title">Cửa hàng cộng đồng</string>
     <string name="store_how">Skin do cộng đồng làm, ghi tên người vẽ. Chỉ tải skin bạn thêm.</string>
     <string name="store_open">Mở cửa hàng</string>
+    <string name="search_hint">Tìm bất cứ thứ gì trong Capri</string>
+    <string name="search_none">Không tìm thấy gì. Thử từ khác nhé.</string>
+    <string name="news_cmds_how">Mọi thứ bạn có thể nhờ cô ấy, bằng giọng nói hoặc trong khung chat.</string>
+    <string name="news_cmds_open">Xem tất cả lệnh</string>
+    <string name="store_new">MỚI</string>
+    <string name="tab_music">Nhạc</string>
+    <string name="music_open">Mở trình phát</string>
+    <string name="music_previous">Bài trước</string>
+    <string name="music_pause">Tạm dừng</string>
+    <string name="music_resume">Tiếp tục</string>
+    <string name="music_next">Bài sau</string>
+    <string name="music_stop">Dừng</string>
+    <string name="settings_search">Tìm cài đặt</string>
+    <string name="settings_no_results">Không tìm thấy cài đặt phù hợp.</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">Cách cô ấy đối xử với bạn</string>
+    <string name="p_treat_how">Đại từ của bạn, tính cách của cô ấy và vài chi tiết nhỏ</string>
+    <string name="pron_title">Đại từ của bạn</string>
+    <string name="pron_how">Cách cô ấy gọi bạn. «Không đoán» tránh đoán theo tên hay giọng của bạn.</string>
+    <string name="pron_auto">Không đoán</string>
+    <string name="pron_she">Cô ấy</string>
+    <string name="pron_he">Anh ấy</string>
+    <string name="pron_they">Họ / trung tính</string>
+    <string name="pron_none">Chỉ tên</string>
+    <string name="pers_title">Tính cách của cô ấy</string>
+    <string name="pers_how">Cách cô ấy cư xử với bạn. Cộng thêm vào con người vốn có của cô ấy.</string>
+    <string name="pers_default">Mặc định</string>
+    <string name="pers_tender">Dịu dàng</string>
+    <string name="pers_tsundere">Tsundere</string>
+    <string name="pers_calm">Điềm tĩnh và nhút nhát</string>
+    <string name="pers_playful">Năng động</string>
+    <string name="pet_title">Chạm hai lần để vuốt ve</string>
+    <string name="pet_how">Chạm hai lần nhanh và cô ấy sẽ dựa vào tay bạn.</string>
+    <string name="away_title">Nhớ bạn</string>
+    <string name="away_how">Nếu bạn nhiều ngày không nói chuyện, cô ấy sẽ hơi ghen khi bạn quay lại.</string>
+    <string name="lore_title">Lore Edgerunners</string>
+    <string name="lore_how">Cô ấy biết bộ phim và các nhân vật, chỉ nhắc đến khi bạn nhắc trước.</string>
+    <string name="settings_pref_apps">Ứng dụng nhạc và video</string>
+    <string name="settings_pref_apps_how">Chọn ứng dụng mở nhạc và video của bạn thay cho mặc định của điện thoại.</string>
+    <string name="settings_pref_music">Ứng dụng nhạc</string>
+    <string name="settings_pref_video">Ứng dụng video</string>
+    <string name="settings_pref_default">Mặc định của hệ thống</string>
+    <string name="screen_interval">Khoảng cách xem màn hình</string>
+    <string name="stream_interval">Khoảng cách livestream</string>
+    <string name="interval_free">Với AI miễn phí, khoảng dưới 45 giây được nâng lên 45 giây.</string>
+    <string name="notice_settings">Thông báo của Capri</string>
+    <string name="notice_settings_how">Trước tiên hãy cấp quyền truy cập thông báo. Chọn ứng dụng Capri được thông báo. Chế độ Không làm phiền giữ cô ấy im lặng; điều khiển nhạc vẫn hoạt động. Danh sách gồm ứng dụng có biểu tượng và ứng dụng mới thấy gần đây.</string>
+    <string name="notice_permission">Quyền truy cập thông báo</string>
+    <string name="notice_quiet">Không làm phiền</string>
+    <string name="notice_scope">Thông báo từ</string>
+    <string name="notice_all">Mọi ứng dụng</string>
+    <string name="notice_selected">Ứng dụng đã chọn</string>
+    <string name="notice_choose_apps">Chọn ứng dụng…</string>
+    <string name="voice_auto_space">Tự chọn mô hình</string>
+    <string name="voice_auto_space_how">Capri chọn mô hình tối đa 4 GB theo RAM và dung lượng trống, giữ lại một phần dự phòng. Bạn vẫn có thể chọn thủ công.</string>
+    <string name="voice_auto_space_none">Không có mô hình phù hợp với RAM và dung lượng còn trống.</string>
+    <string name="voice_auto_space_confirm">Mô hình đề xuất: %1$s (%2$s). Hồ sơ còn thiếu cũng sẽ được tải.</string>
+    <string name="live_link_how">Liên kết buổi phát của bạn. Với Twitch và Kick không cần khóa: dán liên kết kênh (twitch.tv/kenh_cua_ban, kick.com/kenh_cua_ban) và mình đọc chat. TikTok không chia sẻ chat: nhập @tên của bạn (hoặc để trống) và mình đọc bình luận trên màn hình. Với YouTube Live, dán liên kết và khóa YouTube Data API (bật trong Google Cloud). Xóa liên kết để đọc màn hình. Bình luận được gửi tới AI đã cấu hình.</string>
+    <string name="live_link_url">Liên kết buổi phát (Twitch, Kick, YouTube hoặc @TikTok)</string>
+    <string name="live_prefix_hint">Chỉ bình luận bắt đầu bằng… (vd. #)</string>
+    <string name="live_audience">Ai được nói chuyện với cô ấy</string>
+    <string name="live_aud_all">Mọi người</string>
+    <string name="live_aud_mods">Người điều hành</string>
+    <string name="live_aud_subs">Người đăng ký</string>
+    <string name="live_aud_followers">Người theo dõi</string>
+    <string name="live_audience_how">Bộ lọc dùng được trên Twitch, Kick và YouTube (người theo dõi chỉ khi nền tảng cho biết). Khi đọc màn hình (TikTok) chỉ áp dụng tiền tố.</string>
+    <string name="live_check">Kiểm tra kết nối</string>
+    <string name="live_link_key">Khóa YouTube Data API (chỉ YouTube)</string>
+    <string name="live_link_save">Lưu</string>
+    <string name="live_link_forget">Xóa khóa</string>
+    <string name="live_link_saved">Đã lưu.</string>
+    <string name="live_link_error">Không thể bảo vệ khóa.</string>
+    <string name="talk_title">Trò chuyện liên tục (thử nghiệm)</string>
+    <string name="talk_how">Khi bật, Capri nghe mà không cần gọi tên. Nếu thiết bị có khử tiếng vang, cô ấy sẽ thử cho phép ngắt lời; nếu không, cô ấy nghe sau khi nói. Giọng cô ấy hoặc tiếng ồn có thể kích hoạt nhầm. Hãy tắt khi xong.</string>
+    <string name="talk_need">Hãy mở Capri và bật tai với quyền micrô trước.</string>
+    <string name="still_motion">Hoạt ảnh</string>
+    <string name="still_motion_how">Tắt giữ Capri đứng yên và ẩn hiệu ứng; hộp thoại và điều khiển vẫn dùng được.</string>
+    <string name="still_auto">Hệ thống</string>
+    <string name="still_full">Đầy đủ</string>
+    <string name="still_reduced">Giảm</string>
+    <string name="still_off">Tắt</string>
+    <string name="cloud_service">Dịch vụ</string>
+    <string name="eleven_how">Với khóa ElevenLabs của bạn và ID một giọng trong tài khoản, cô ấy nói bằng giọng đó theo thời gian thực ở mỗi câu trả lời. Cần internet; nếu lỗi hoặc hết tín dụng, cô ấy quay về giọng của điện thoại. Khóa chỉ nằm trên điện thoại này.</string>
+    <string name="eleven_state_novoice">Thiếu ID giọng trong tài khoản ElevenLabs (nút bên dưới).</string>
+    <string name="eleven_key_hint">Khóa API ElevenLabs của bạn</string>
+    <string name="eleven_voice">Giọng ElevenLabs</string>
+    <string name="eleven_voice_how">Dán ID một giọng trong tài khoản ElevenLabs (trong thư viện giọng, «ID»).</string>
+    <string name="cast_title">Chiếu sang màn hình khác</string>
+    <string name="cast_how">Khuôn mặt cô ấy thật lớn: qua cáp HDMI/USB-C hoặc màn hình không dây thì lên màn hình đó; nếu TV chỉ phản chiếu điện thoại (Smart View, Chromecast), nó chiếm màn hình điện thoại và TV hiển thị lại. Capri phải đang bật.</string>
+    <string name="cast_start">Chiếu khuôn mặt cô ấy</string>
+    <string name="cast_stop">Dừng chiếu</string>
+    <string name="cast_none">Mình không khởi động được. Hãy kết nối TV (“Kết nối với TV”) rồi thử lại.</string>
+    <string name="cast_need_capri">Hãy bật Capri trước.</string>
+    <string name="notice_read">Đọc to</string>
+    <string name="notice_read_how">Capri nói thông báo từ ai; với «Đầy đủ» cô ấy đọc cả tin nhắn (đừng dùng khi có người xung quanh). Tối đa 6 giây một lần, không đọc thông báo ẩn nội dung.</string>
+    <string name="notice_read_whoopt">Ai gửi</string>
+    <string name="notice_read_fullopt">Đầy đủ</string>
+    <string name="notice_read_app">Bạn có thông báo từ %1$s.</string>
+    <string name="notice_read_who">%1$s: %2$s nhắn cho bạn.</string>
+    <string name="notice_read_full">%1$s: %2$s nói: %3$s</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">Chế độ Giáng sinh</string>
+    <string name="xmas_how">Tuyết rơi, dây đèn nhấp nháy và những câu nói Giáng sinh của cô ấy. Tùy chọn: tắt cho đến khi bạn bật. Đứng yên nếu bạn đã tắt hoạt ảnh của cô ấy hoặc bật tiết kiệm pin.</string>
+    <string name="xmas_ask_title">Bạn muốn bật chế độ Giáng sinh không?</string>
+    <string name="xmas_ask_how">Tuyết, đèn và những câu nói Giáng sinh của cô ấy. Bạn có thể đổi bất cứ lúc nào trong Cài đặt › Cô ấy.</string>
+    <string name="xmas_yes">Có, bật lên</string>
+    <string name="xmas_no">Không, cảm ơn</string>
+    <!-- (1.13.0) Ajustes › Reproductor -->
+    <string name="g_player">Trình phát</string>
+    <string name="g_player_how">Kết nối Spotify và chọn cách phát nhạc.</string>
+    <string name="player_off">Chưa kết nối</string>
+    <string name="player_on">Đã kết nối</string>
+    <string name="player_wait">Đang chờ Spotify…</string>
+    <string name="player_relink">Kết nối lại Spotify trong Cài đặt › Trình phát để xem danh sách.</string>
+    <string name="player_client">Client ID Spotify</string>
+    <string name="player_connect">Kết nối Spotify</string>
+    <string name="player_disconnect">Ngắt kết nối</string>
+    <string name="player_guide">Kết nối Spotify</string>
+    <string name="player_step1">1. Mở bảng Spotify for Developers và tạo ứng dụng.</string>
+    <string name="player_step2">2. Thêm địa chỉ này vào Redirect URIs và lưu.</string>
+    <string name="player_step3">3. Sao chép Client ID, dán bên dưới và cấp quyền cho Capri.</string>
+    <string name="player_dashboard">Mở bảng Spotify</string>
+    <string name="player_copy">Sao chép địa chỉ</string>
+    <string name="player_copied">Đã sao chép</string>
+    <string name="player_note">Cần Spotify Premium. Trong chế độ phát triển, thêm tài khoản thử nghiệm ở Users and Access. Mở Spotify trên thiết bị phát.</string>
+    <string name="player_redirect">Địa chỉ chuyển hướng (Redirect URI)</string>
+    <string name="player_services">Dịch vụ khác</string>
+    <string name="player_err">Không thể hoàn tất thao tác.</string>
+
+    <!-- (1.14.0) Casa inteligente: Home Assistant -->
+    <string name="g_home">Nhà thông minh</string>
+    <string name="g_home_short">Đèn, điều hòa, tivi và hơn nữa bằng giọng nói (Home Assistant, Alexa, Google Home)</string>
+    <string name="g_home_how">Kết nối ngôi nhà rồi nói «Capri, tắt đèn», «đặt điều hòa 22 độ» hay «mở rèm», bằng giọng nói hoặc trong chat của mình. Hoạt động qua Home Assistant, nơi bạn có thể nối Alexa, Google Home, Hue, IKEA, Tuya, Xiaomi và hầu hết thiết bị khác.</string>
+    <string name="home_card">Home Assistant</string>
+    <string name="home_url">Địa chỉ Home Assistant của bạn</string>
+    <string name="home_url_hint">http://homeassistant.local:8123</string>
+    <string name="home_token">Mã truy cập</string>
+    <string name="home_token_hint">Dán mã truy cập dài hạn của bạn vào đây</string>
+    <string name="home_state_none">Chưa kết nối.</string>
+    <string name="home_state_on">Đã kết nối với %1$s.</string>
+    <string name="home_connect">Kết nối</string>
+    <string name="home_reconnect">Lưu lại</string>
+    <string name="home_test">Kiểm tra</string>
+    <string name="home_test_ok">Ổn rồi: mình tìm thấy %1$d thiết bị có thể điều khiển.</string>
+    <string name="home_forget">Quên ngôi nhà</string>
+    <string name="home_saved">Xong, nhà đã được kết nối.</string>
+    <string name="home_err_badurl">Địa chỉ này không dùng được. Ví dụ: http://192.168.1.20:8123</string>
+    <string name="home_err_badtoken">Thiếu mã, hoặc Home Assistant không chấp nhận.</string>
+    <string name="home_err_offline">Mình không liên lạc được với Home Assistant. Bạn có cùng mạng Wi-Fi và nó đang bật không?</string>
+    <string name="home_err_notha">Địa chỉ có phản hồi nhưng không giống Home Assistant.</string>
+    <string name="home_err_other">Không được: %1$s</string>
+    <string name="home_how_title">Cách kết nối</string>
+    <string name="home_how_steps">1. Mở Home Assistant (trên trình duyệt hoặc ứng dụng).\n2. Chạm tên bạn ở góc dưới bên trái › Bảo mật › Mã truy cập dài hạn › Tạo mã.\n3. Sao chép, quay lại đây, dán vào ô trên cùng địa chỉ rồi chạm Kết nối.\nTrong Wi-Fi nhà, dùng địa chỉ mạng (http://192.168.x.x:8123 hoặc http://homeassistant.local:8123). Khi ở ngoài cần địa chỉ https (ví dụ Nabu Casa). Địa chỉ http chỉ được chấp nhận trong mạng của bạn.</string>
+    <string name="home_get">Cài Home Assistant</string>
+    <string name="home_alexa_title">Còn Alexa hay Google Home?</string>
+    <string name="home_alexa_how">Amazon và Google không cho ứng dụng khác điều khiển thiết bị của họ trực tiếp. Cách chạy được: đèn, ổ cắm, điều hòa và tivi của bạn (loại nào cũng được) thêm vào Home Assistant, nơi làm việc với hầu hết thương hiệu, và mình điều khiển từ đó. Nếu bạn đã có Alexa hay Google Home, thiết bị thường cũng thêm được vào Home Assistant (Cài đặt › Thiết bị &amp; dịch vụ).</string>
+    <string name="home_say_title">Bạn có thể nói</string>
+    <string name="home_say" formatted="false">• «Capri, tắt đèn» / «bật đèn phòng khách»\n• «đặt đèn 40%» / «đổi sang màu đỏ» / «sáng hơn»\n• «đặt điều hòa 22 độ»\n• «tắt tivi» / «mở rèm»\n• «bật cảnh xem phim»\n• «đèn phòng ngủ có bật không?»\nTên phòng là tên bạn đặt trong Home Assistant.</string>
+    <string name="cv_update">Cập nhật giọng nói</string>
+    <string name="cv_update_state">Câu nói đã cài: %1$s (mới nhất: %2$s)</string>
+    <string name="cv_uptodate">Giọng nói của bạn đã mới nhất (%1$s)</string>
+    <string name="perf_ultra_hint">Chế độ siêu nhẹ (điện thoại rất yếu): Nhẹ + tắt hoạt ảnh. Capri đứng yên và nói chuyện qua hộp thoại.</string>
+    <string name="perf_ultra">Siêu nhẹ</string>
+    <string name="chat_live">Nói chuyện trực tiếp</string>
+    <string name="chat_live_stop">Dừng nói chuyện trực tiếp</string>
+    <string name="out_route">Nơi giọng cô ấy phát ra</string>
+    <string name="out_route_how">Giọng cô ấy phát ra từ đâu: tự động (Android quyết định), loa điện thoại hoặc tai nghe.</string>
+    <string name="gl_title">GPT Live (giọng nói thời gian thực)</string>
+    <string name="gl_short">Nói chuyện thời gian thực với OpenAI bằng khóa của bạn.</string>
+    <string name="gl_how">Nói chuyện với cô ấy bằng giọng nói theo thời gian thực (OpenAI Realtime API) và ngắt lời bất cứ lúc nào. Dùng khóa OpenAI của riêng bạn, được mã hóa trên điện thoại này, và chỉ bắt đầu khi bạn bấm nút. Tốn tín dụng OpenAI. Đôi tai thường của cô ấy nghỉ trong lúc này.</string>
+    <string name="gl_key">Thêm khóa OpenAI của tôi</string>
+    <string name="gl_key_ok">Đã lưu khóa.</string>
+    <string name="gl_key_bad">Đây không giống khóa OpenAI (bắt đầu bằng sk-).</string>
+    <string name="gl_start">Bắt đầu nói chuyện trực tiếp</string>
+    <string name="gl_stop">Kết thúc trò chuyện trực tiếp</string>
+    <string name="gl_voice">Giọng</string>
+    <string name="gl_state_on">Đang bật: đang nói chuyện trực tiếp.</string>
+    <string name="gl_state_ready">Sẵn sàng. Bấm nút để nói.</string>
+    <string name="gl_state_none">Chưa có khóa.</string>
+    <string name="gl_no_service">Capri chưa chạy. Hãy mở cô ấy trước.</string>
+    <string name="ears_sync">Nhớ giọng tôi trên các điện thoại khác</string>
+    <string name="ears_sync_how">Dấu giọng nói của bạn (chỉ là một dãy số, không bao giờ là bản ghi âm) được lưu cùng tài khoản để điện thoại khác nhận ra bạn ngay. Mặc định tắt; tắt đi thì bản sao tài khoản tiếp theo sẽ không còn nó.</string>
+    <!-- (1.13.0) Escáner de seguridad -->
+    <string name="scan_title">Trình quét bảo mật</string>
+    <string name="scan_how">Kiểm tra ứng dụng của bạn và bất kỳ tệp nào bạn chọn mà không xin một quyền nguy hiểm nào, để ngân hàng vẫn tin tưởng Capri. Nó không bao giờ xóa hay chặn gì: nó báo cho bạn và bạn quyết định trong Cài đặt Android. Đây không phải phần mềm diệt virus đầy đủ: nó phát hiện dấu hiệu cảnh báo và, với khóa VirusTotal miễn phí của bạn, hỏi xem các trình quét nổi tiếng có đánh dấu tệp không (chỉ gửi dấu vân tay của tệp, không bao giờ gửi tệp).</string>
+    <string name="scan_apps">Quét ứng dụng của tôi</string>
+    <string name="scan_file">Quét một tệp…</string>
+    <string name="scan_progress">Đang kiểm tra %1$s (%2$d/%3$d)…</string>
+    <string name="scan_key">Khóa VirusTotal (miễn phí)</string>
+    <string name="scan_key_hint">Dán khóa VirusTotal của bạn</string>
+    <string name="scan_key_how">Tùy chọn. Miễn phí: tạo tài khoản tại virustotal.com và sao chép khóa API.</string>
+    <string name="scan_get_key">Lấy khóa miễn phí</string>
+    <string name="scan_key_ok">Đã lưu khóa.</string>
+    <string name="scan_key_bad">Đây không giống khóa VirusTotal (64 chữ và số).</string>
+    <string name="scan_key_forget">Quên khóa của tôi</string>
+    <string name="scan_vt_on">VirusTotal: bật (chỉ gửi dấu vân tay)</string>
+    <string name="scan_vt_off">VirusTotal: tắt (chỉ đọc dấu hiệu cảnh báo)</string>
+    <string name="scan_done_clean">Đã kiểm tra %1$d ứng dụng: không có gì đáng ngờ.</string>
+    <string name="scan_done">Đã kiểm tra %1$d ứng dụng: %2$d cái đáng xem lại.</string>
+    <string name="scan_stop_quota">Mình đã ngừng hỏi VirusTotal: hết hạn mức miễn phí. Hãy thử lại sau.</string>
+    <string name="scan_stop_badkey">VirusTotal từ chối khóa của bạn.</string>
+    <string name="scan_cancelled">Đã dừng quét.</string>
+    <string name="scan_failed">Quét thất bại.</string>
+    <string name="scan_note">Dấu hiệu cảnh báo không phải bằng chứng. Nếu lo ngại, hãy xem trong Cài đặt › Ứng dụng của Android hoặc dùng phần mềm diệt virus đáng tin.</string>
+    <string name="scan_open_app">Mở cài đặt của %1$s</string>
+    <string name="scan_lvl_bad">NGUY HIỂM</string>
+    <string name="scan_lvl_look">XEM LẠI</string>
+    <string name="scan_lvl_ok">SẠCH</string>
+    <string name="scan_r_sideload">Không đến từ cửa hàng ứng dụng</string>
+    <string name="scan_r_sms">đọc hoặc gửi tin nhắn SMS</string>
+    <string name="scan_r_overlay">hiển thị đè lên ứng dụng khác</string>
+    <string name="scan_r_installs">có thể cài ứng dụng khác</string>
+    <string name="scan_r_allfiles">có thể truy cập mọi tệp của bạn</string>
+    <string name="scan_r_calls">đọc nhật ký cuộc gọi</string>
+    <string name="scan_r_access">dịch vụ trợ năng (có thể đọc màn hình)</string>
+    <string name="scan_r_notifs">đọc thông báo của bạn</string>
+    <string name="scan_r_admin">quản trị viên thiết bị</string>
+    <string name="scan_r_vt_bad">VirusTotal: %1$d trong %2$d trình quét đánh dấu</string>
+    <string name="scan_r_vt_few">VirusTotal: %1$d trong %2$d trình quét đánh dấu (có thể là báo động giả)</string>
+    <string name="scan_r_vt_clean">VirusTotal: không trình quét nào đánh dấu</string>
+    <string name="scan_r_vt_unknown">VirusTotal không biết tệp này</string>
+    <string name="scan_r_vt_badkey">VirusTotal từ chối khóa của bạn</string>
+    <string name="scan_r_vt_quota">Hết hạn mức VirusTotal</string>
+    <string name="scan_r_vt_error">Không hỏi được VirusTotal</string>
+    <string name="scan_r_type_runs">Đây là chương trình: chỉ mở nếu bạn tin nguồn gốc</string>
+    <string name="scan_r_type_disguised">Tên giả làm một loại tệp khác</string>
+    <string name="music_search_unsupported">Mình đã mở %1$s, nhưng từ đây cô ấy không tìm bài hát được. Hãy tìm “%2$s” trong đó.</string>
+    <string name="cast_mirror">Khuôn mặt cô ấy giờ chiếm cả màn hình này. TV phản chiếu điện thoại (Smart View, Chromecast…) cũng sẽ hiển thị: dùng “Kết nối với TV”.</string>
+    <string name="cast_connect">Kết nối với TV</string>
+    <string name="circle_failed">Mình không đóng băng được màn hình. Hãy cho phép Capri nhìn màn hình (chấp nhận thông báo của hệ thống) rồi thử lại.</string>
+    <string name="ears_onlyme_teach">“Chỉ giọng của tôi” đang bật nhưng cô ấy chưa biết giọng bạn. Hãy nói “Capri, xin chào” 3 lần gần điện thoại khi không có gì phát; trong lúc đó cô ấy trả lời mọi người.</string>
+    <string name="ears_onlyme_quiet">Đang có âm thanh khác phát: đợi yên lặng rồi nói lại.</string>
+    <string name="ears_onlyme_longer">Quá ngắn: hãy nói câu dài hơn (2 giây), ví dụ “Capri, mình muốn bạn học giọng của mình”.</string>
+    <string name="ears_onlyme_nomodel">Đang tải mô hình giọng nói (13 MB)… hãy nói lại sau một phút.</string>
 </resources>

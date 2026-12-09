@@ -23,9 +23,9 @@ voice = {'es': 'es-419', 'en': 'en-us'}[lang]
 model = Model(model_dir)
 # (1.12.0) the spotter: a second listener that only knows her name (a grammar), fed the same sound
 SPOT = json.dumps({'es': ['oye capri', 'capri', '[unk]'], 'en': ['hey capri', 'capri', '[unk]']}[lang])
-def spot(path):
+def spot(path, grammar=None):
     w = wave.open(path, 'rb')
-    r = KaldiRecognizer(model, 16000, SPOT)
+    r = KaldiRecognizer(model, 16000, grammar or SPOT)
     r.SetWords(True)
     best = 0.0
     def take(res):
@@ -136,3 +136,49 @@ s = minute()
 for gate in (False, True):
     cpu, fed, total, heard = run(s, gate)
     print(f"GATE {lang} {'on ' if gate else 'off'}: {cpu:.1f} s of CPU for {total / 10:.0f} s of sound, fed {fed}/{total}, heard {heard}")
+
+# (1.14.0) the same name listener with her command verbs added to its grammar: does her name stay as sure, and are the verbs heard?
+VERBS = {'es': ['abre', 'reproduce', 'pon', 'ponme', 'llama', 'apaga', 'enciende', 'busca', 'pausa', 'sube', 'baja'], 'en': ['open', 'play', 'call', 'turn', 'pause', 'set']}[lang]
+SPOT2 = json.dumps({'es': ['oye capri', 'capri'], 'en': ['hey capri', 'capri']}[lang] + VERBS + ['[unk]'])
+def verbs_in(path):
+    w = wave.open(path, 'rb'); r = KaldiRecognizer(model, 16000, SPOT2); r.SetWords(True); got = []
+    def take(res): got.extend(x['word'] for x in res.get('result', []) if x.get('conf', 0) >= 0.9)
+    while True:
+        d = w.readframes(1600)
+        if not d: break
+        if r.AcceptWaveform(d): take(json.loads(r.Result()))
+    take(json.loads(r.FinalResult()))
+    return got
+n2 = f2 = v_ok = v_all = 0
+for p in phrases:
+    for speed in (130, 175):
+        subprocess.run(['espeak-ng', '-v', voice, '-s', str(speed), '-w', '/tmp/p.wav', p], check=True)
+        subprocess.run(['sox', '/tmp/p.wav', '-r', '16000', '-c', '1', '-b', '16', '/tmp/p16.wav'], check=True)
+        got = verbs_in('/tmp/p16.wav'); want = 'capri' in p.lower()
+        has = any(g in ('capri',) for g in got)
+        n2 += (has and want); f2 += (has and not want)
+        said_verbs = [v for v in VERBS if re.search(r'(?<![a-z])' + v + r'(?![a-z])', plain(p))]
+        for v in said_verbs:
+            v_all += 1; v_ok += v in got
+        print(f"  verbs [{lang} {speed}] «{p}» -> {got}")
+print(f"RESULT verbs grammar {lang}: her name {n2}/{named} (false {f2}/{quiet}); command verbs heard {v_ok}/{v_all}")
+
+# (1.14.0) her name with a noisy room and with music underneath (the cases that fail most for Emma): the name listener with the verbs grammar,
+# at several confidence thresholds, so the threshold in WakeWord.kt (SPOT_CONF) is chosen with numbers
+def mixed(cond, base='/tmp/p16.wav', out='/tmp/pm.wav'):
+    n = float(subprocess.check_output(['soxi', '-D', base]))
+    if cond == 'noise':
+        subprocess.run(['sox', '-n', '-r', '16000', '-c', '1', '-b', '16', '/tmp/n.wav', 'synth', str(n + 1), 'brownnoise', 'vol', '0.35'], check=True)
+    else:
+        subprocess.run(['sox', '-n', '-r', '16000', '-c', '1', '-b', '16', '/tmp/n.wav', 'synth', str(n + 1), 'sin', '220', 'sin', '277', 'sin', '330', 'tremolo', '3', '60', 'vol', '0.3'], check=True)
+    subprocess.run(['sox', '-m', base, '/tmp/n.wav', '-b', '16', out, 'trim', '0', str(n + 0.5)], check=True)
+    return out
+for cond in ('noise', 'music'):
+    confs = []
+    for p in phrases:
+        for speed in (130, 175):
+            subprocess.run(['espeak-ng', '-v', voice, '-s', str(speed), '-w', '/tmp/p.wav', p], check=True)
+            subprocess.run(['sox', '/tmp/p.wav', '-r', '16000', '-c', '1', '-b', '16', '/tmp/p16.wav'], check=True)
+            confs.append((spot(mixed(cond), SPOT2), 'capri' in p.lower()))
+    for t in (0.5, 0.7, 0.8, 0.9):
+        print(f"  {cond} threshold {t}: name {sum(1 for c, w in confs if w and c >= t)}/{sum(1 for c, w in confs if w)}, false {sum(1 for c, w in confs if not w and c >= t)}/{sum(1 for c, w in confs if not w)}")

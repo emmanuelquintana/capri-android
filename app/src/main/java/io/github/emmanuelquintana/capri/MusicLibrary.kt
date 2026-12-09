@@ -1,0 +1,214 @@
+package io.github.emmanuelquintana.capri
+
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.OpenableColumns
+import android.provider.MediaStore.Audio.Media
+import org.json.JSONArray
+import org.json.JSONObject
+import java.text.Normalizer
+import java.util.UUID
+
+object MusicLibrary {
+    data class Track(val id: String, val title: String, val uri: String) {
+        fun json() = JSONObject().put("id", id).put("title", title)
+    }
+
+    private const val LIMIT = 500
+    private fun prefs(c: Context) = c.getSharedPreferences("music", Context.MODE_PRIVATE)
+
+    fun tracks(c: Context): List<Track> {
+        val items = runCatching { JSONArray(prefs(c).getString("library", "[]")) }.getOrDefault(JSONArray())
+        return (0 until items.length()).mapNotNull { index ->
+            val item = items.optJSONObject(index) ?: return@mapNotNull null
+            Track(item.optString("id"), item.optString("title"), item.optString("uri"))
+                .takeIf { it.id.isNotEmpty() && it.uri.isNotEmpty() }
+        }
+    }
+
+    private fun save(c: Context, tracks: List<Track>) {
+        val items = JSONArray()
+        tracks.forEach { items.put(it.json().put("uri", it.uri)) }
+        prefs(c).edit().putString("library", items.toString()).apply()
+    }
+
+    @Synchronized
+    fun add(c: Context, uris: List<Uri>): Int {
+        val tracks = tracks(c).toMutableList()
+        val before = tracks.size
+        val resolver = c.contentResolver
+        val seen = tracks.map { it.uri }.toMutableSet()
+        for (uri in uris.take((LIMIT - before).coerceAtLeast(0))) {
+            if (uri.scheme != "content" || !seen.add(uri.toString())) continue
+            runCatching {
+                val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+                    if (it.moveToFirst()) it.getString(0) else null
+                } ?: return@runCatching
+                if (resolver.getType(uri)?.startsWith("audio/") != true &&
+                    !name.matches(Regex("(?i).+\\.(mp3|m4a|m4b|aac|wav|ogg|oga|opus|flac|wma|amr|3gp|mka|weba)"))) return@runCatching
+                resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                tracks += Track(UUID.randomUUID().toString(), name.substringBeforeLast('.').take(180), uri.toString())
+            }
+        }
+        save(c, tracks)
+        if (tracks.size > before) setSource(c, "local")
+        return tracks.size - before
+    }
+
+    /** User-authorized import; MediaStore URIs remain valid while the audio permission is granted. */
+    @Synchronized
+    fun importDownloads(c: Context): Int {
+        val existing = tracks(c).toMutableList()
+        val seen = existing.map { it.uri }.toMutableSet()
+        val before = existing.size
+        val projection = arrayOf(Media._ID, Media.TITLE, Media.ARTIST, Media.DISPLAY_NAME)
+        c.contentResolver.query(Media.EXTERNAL_CONTENT_URI, projection, "${Media.IS_MUSIC} != 0", null,
+            "${Media.DATE_ADDED} DESC")?.use { cursor ->
+            while (existing.size < LIMIT && cursor.moveToNext()) {
+                val uri = android.content.ContentUris.withAppendedId(Media.EXTERNAL_CONTENT_URI, cursor.getLong(0)).toString()
+                if (!seen.add(uri)) continue
+                val title = cursor.getString(1)?.trim().orEmpty().ifEmpty { cursor.getString(3)?.substringBeforeLast('.') ?: "" }
+                if (title.isBlank()) continue
+                val artist = cursor.getString(2)?.trim().orEmpty().takeUnless { it.equals("<unknown>", true) }.orEmpty()
+                val name = if (artist.isBlank()) title else "$artist - $title"
+                existing += Track(UUID.randomUUID().toString(), name.take(180), uri)
+            }
+        }
+        save(c, existing)
+        if (existing.size > before) setSource(c, "local")
+        return existing.size - before
+    }
+
+    @Synchronized
+    private fun remove(c: Context, id: String) {
+        val tracks = tracks(c)
+        val track = tracks.firstOrNull { it.id == id } ?: return
+        if (MusicService.now().optString("id") == id) MusicService.send(c, "stop")
+        save(c, tracks.filterNot { it.id == id })
+        runCatching {
+            c.contentResolver.releasePersistableUriPermission(Uri.parse(track.uri), Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+    }
+
+    fun source(c: Context) = prefs(c).getString("source", null)
+    fun setSource(c: Context, source: String) {
+        if (source in setOf("local", "spotify")) { prefs(c).edit().putString("source", source).apply(); Account.changed(c) }
+    }
+
+    private fun key(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
+        .replace(Regex("\\p{M}+"), "").replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+
+    internal fun matches(title: String, query: String): Boolean {
+        val term = key(query)
+        if (term.isEmpty()) return false
+        val words = term.split(' ')
+        val filtered = words.filterNot { it in setOf("de", "by", "por", "par", "von", "di", "cua") }
+        val wanted = filtered.ifEmpty { words }
+        val parts = key(title).split(' ')
+        return wanted.all { word -> parts.any { it.startsWith(word) } }
+    }
+
+    fun perform(c: Context, query: String, play: Boolean): Boolean {
+        val term = key(query)
+        if (term.isEmpty()) return false
+        if (play) {
+            val list = tracks(c)
+            val candidates = list.filter { matches(it.title, query) }.filter { track ->
+                // A removed file or revoked permission must not block the external fallback.
+                runCatching { c.contentResolver.openFileDescriptor(Uri.parse(track.uri), "r")?.use { true } ?: false }.getOrDefault(false)
+            }
+            val exact = candidates.filter { key(it.title) == term }
+            val found = exact.ifEmpty { candidates }
+            if (found.size == 1) {
+                if (source(c) == "spotify" && Spotify.connected(c)) runCatching { Spotify.control(c, "pause") }
+                if (MusicService.send(c, "play", found.single().id)) {
+                    setSource(c, "local")
+                    return true
+                }
+            }
+            if (found.size > 1) { setSource(c, "local"); MainActivity.openMusic(c, query); return true }
+        }
+        // (1.13.0) a song that isn't downloaded goes to Spotify when it's connected, whichever source was last on
+        if (Spotify.connected(c) && (source(c) == "spotify" || play)) {
+            if (play && runCatching {
+                val id = Spotify.search(c, query).optJSONObject(0)?.optString("id") ?: return@runCatching false
+                Spotify.control(c, "play", id)
+                MusicService.send(c, "stop")
+                true
+            }.getOrDefault(false)) return true
+            if (play) return false
+            MainActivity.openMusic(c, query)
+            return true
+        }
+        if (play) return false // allow the caller to try the selected external service
+        MainActivity.openMusic(c, query)
+        return true
+    }
+
+    fun command(c: Context, action: String): Boolean {
+        if (!MusicService.now().optBoolean("playing") && CapriNotifications.instance?.controlMusicService(action) == true) return true
+        if (source(c) == "spotify" && Spotify.connected(c) && action in setOf("play", "pause", "toggle", "next", "previous", "rewind")) {
+            Spotify.control(c, action)
+            return true
+        }
+        if (MusicService.now().optString("id").isEmpty()) return false
+        return MusicService.send(c, action)
+    }
+
+    fun call(c: Context, op: String, args: JSONObject): Any = when (op) {
+        "source" -> {
+            setSource(c, args.optString("source"))
+            JSONObject().put("source", source(c) ?: "local")
+        }
+        "list" -> JSONArray(tracks(c).map { it.json() })
+        "state" -> MusicService.now()
+        "collections-load" -> runCatching { JSONObject(prefs(c).getString("collections", "{}") ?: "{}") }.getOrDefault(JSONObject())
+        "collections-save" -> {
+            val json = args.toString()
+            require(json.length <= 100_000)
+            check(prefs(c).edit().putString("collections", json).commit())
+            true
+        }
+        "play" -> {
+            require(tracks(c).any { it.id == args.optString("id") })
+            setSource(c, "local")
+            val available = tracks(c).map { it.id }.toSet()
+            val requested = args.optJSONArray("queue")
+            val queue = requested?.let { a -> (0 until minOf(a.length(), LIMIT)).mapNotNull { i ->
+                a.optString(i).takeIf { it in available }
+            }.distinct() }?.takeIf { args.optString("id") in it }
+            check(MusicService.send(c, "play", args.optString("id"), queue = queue))
+        }
+        "control" -> check(MusicService.send(c, args.optString("action"), ms = args.optLong("ms")))
+        "remove" -> remove(c, args.optString("id"))
+        "spotify-status" -> Spotify.status(c)
+        "spotify-connect" -> Spotify.connect(c, args.optString("client"))
+        "spotify-disconnect" -> Spotify.disconnect(c)
+        "spotify-search" -> Spotify.search(c, args.optString("query"))
+        "spotify-state" -> Spotify.state(c)
+        "spotify-play" -> {
+            Spotify.playTrack(c, args.optString("id"), args.optString("list"))
+            MusicService.send(c, "stop")
+            setSource(c, "spotify")
+        }
+        "spotify-devices" -> Spotify.devices(c)
+        "spotify-transfer" -> { Spotify.transfer(c, args.optString("id")); true }
+        "spotify-playlists" -> Spotify.playlists(c)
+        "spotify-tracks" -> Spotify.listTracks(c, args.optString("list"))
+        // (1.13.0) the music tab has only the player: its setup is in Ajustes › Reproductor
+        "settings" -> { MainActivity.openPlayerSettings(c); true }
+        "spotify-control" -> Spotify.control(c, args.optString("action"), ms = args.optLong("ms"))
+        "copy" -> {
+            val clipboard = c.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Spotify redirect URI", Spotify.REDIRECT))
+            true
+        }
+        "open" -> {
+            val url = Uri.parse(args.optString("url"))
+            require(url.scheme == "https" && url.host in setOf("listen.tidal.com", "tidal.com", "www.deezer.com", "open.spotify.com", "developer.spotify.com"))
+            Actions(c, Store(c)).openUrl(url.toString())
+        }
+        else -> error("unsupported music command")
+    }
+}

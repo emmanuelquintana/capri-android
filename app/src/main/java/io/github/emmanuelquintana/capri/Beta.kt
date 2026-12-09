@@ -26,7 +26,17 @@ import javax.crypto.spec.SecretKeySpec
  */
 object Beta {
     private const val PREFS = "canal"
-    private const val BASE = "https://github.com/${Updater.REPO}/releases/download/beta/"
+    private fun base(channel: String) = "https://github.com/${Updater.REPO}/releases/download/${when (channel) {
+        "codex" -> "beta-codex"
+        "chromebook" -> "beta-chromebook"
+        else -> "beta"
+    }}/"
+    private fun selected(c: Context) = prefs(c).getString("branch", "next")?.takeIf { it in setOf("next", "codex", "chromebook") } ?: "next"
+    fun branch(c: Context) = selected(c)
+    fun setBranch(c: Context, branch: String) {
+        require(branch in setOf("next", "codex", "chromebook"))
+        prefs(c).edit().putString("branch", branch).apply()
+    }
     private const val MANIFEST = "m.bin"
     private val MAGIC = "CPB1".toByteArray()
     private const val ROUNDS = 100_000
@@ -81,20 +91,22 @@ object Beta {
         if (!on(c)) return null
         val code = code(c) ?: return null
         return try {
-            val m = manifest(code)
+            val base = base(selected(c))
+            val m = manifest(code, base)
             // Android never installs over a higher versionCode: a beta of an older version isn't one
             if (m.optInt("code") < BuildConfig.VERSION_CODE) return null
             val v = m.getString("version")
-            Updater.Release("v$v", BASE + m.getString("apk"), m.optLong("size"), "https://github.com/${Updater.REPO}/commit/" + m.optString("commit"),
-                m.optString("notes"), beta = true)
+            Updater.Release("v$v", base + m.getString("apk"), m.optLong("size"), "https://github.com/${Updater.REPO}/commit/" + m.optString("commit"),
+                m.optString("notes"), beta = true, sha256 = m.optString("sha256").ifEmpty { null },
+                branchSwitch = running && selected(c) != BuildConfig.BETA_BRANCH)
         } catch (e: Exception) {
             Diag.add("W", "beta: ${e.message}")
             null
         }
     }
 
-    private fun manifest(code: String): JSONObject {
-        val conn = get(BASE + MANIFEST)
+    private fun manifest(code: String, source: String = base("next")): JSONObject {
+        val conn = get(source + MANIFEST)
         val sealed = conn.inputStream.use { it.readBytes() }
         val tmp = File.createTempFile("capri-beta", ".bin")
         try {

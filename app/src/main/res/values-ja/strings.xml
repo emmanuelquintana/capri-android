@@ -64,7 +64,7 @@
     <string name="ai_key_title">キーを使う</string>
     <string name="ai_key_how">Groq、Gemini、NVIDIAは無料：ページを開いてキーを作り、コピーしてここに貼り付けて。</string>
     <string name="ai_pc_title">PCのOllama</string>
-    <string name="ai_pc_how">Wi-Fi経由でPCが彼女の頭脳に。Ollamaで「Expose Ollama to the network」をオンにして、PCのIPをここに入力。</string>
+    <string name="ai_pc_how">Ollama が別の端末で動作している場合は HTTPS アドレスを入力してください。このスマートフォンで動作している場合は 127.0.0.1 を入力してください。</string>
     <string name="ai_key_hint">キーを貼り付け(複数ならカンマ区切り)</string>
     <string name="ai_paste">キーを貼り付け</string>
     <string name="ai_paste_none">何もコピーされていません。</string>
@@ -112,6 +112,8 @@
     <string name="dev_off">開発者モードをオフにしました。</string>
     <string name="perm_mic_title">「カプリ」と呼ぶ声を聞く</string>
     <string name="perm_mic_why">設定で「彼女と話す」をオンにしたときだけ、画面がついているときだけ。言ったことはスマホ自身の音声認識が文字にします。わたしが残すのは名前のあとの言葉だけで、音声は録音しません。聞いている間はAndroidがマイクのマークを表示します。注意：一部の銀行アプリやウイルス対策アプリはマイクを使うアプリを警戒します。文句を言われたらオフにしてね。</string>
+    <string name="perm_contacts_title">連絡先</string>
+    <string name="perm_contacts_why">「Capri、お母さんに電話して」と言いたいときだけ：連絡先から名前を探し、番号を入れた電話アプリを開きます。発信はあなたが押し、私が勝手にかけることはありません。読むのは名前と番号だけで、スマホの外には出ません。</string>
     <string name="settings_voice">彼女と話す</string>
     <string name="settings_voice_how">「カプリ」と言ってから用件を：「カプリ、今何時？」「カプリ、Spotifyを開いて」「カプリ、次の曲」「カプリ、ライトをつけて」「カプリ、10分のタイマー」「カプリ、隠れて」。それ以外はAIに届いて、声で答えます。画面がついているときだけ。</string>
     <string name="settings_voice_on">オン：名前を待っています。</string>
@@ -128,7 +130,8 @@
     <string name="voice_nomic">マイクの権限がありません：「権限」で許可してください。</string>
     <string name="voice_recmic">わたしにはマイクがあるけど、スマホの音声アプリにはないみたい。マイクの権限をあげて：設定 › アプリ › Google（またはHuaweiの音声サービス）。</string>
     <string name="voice_screenoff">休憩中：画面がオフです。</string>
-    <string name="voice_norecognizer">このスマホには音声認識がありません（Googleアプリをインストールまたは更新してください）。</string>
+    <string name="voice_norecognizer">このスマホではローカル音声認識を利用できません。</string>
+    <string name="voice_needmodel">Wi-Fiに接続してローカルの音声モデルをダウンロードするか、下のボタンで現在の接続を使ってください。</string>
     <string name="voice_error">音声認識でエラー（エラー %1$s）。もう一度試しています…</string>
     <string name="voice_starting">起動中…（カプリはオン？）</string>
     <string name="tab_cmds">コマンド</string>
@@ -179,6 +182,19 @@
         <item>「カプリ、分身して」（または2本指で広げる）·「元に戻って」</item>
         <item>#その他</item>
         <item>それ以外はAIに届いて、声で答えます：「カプリ、ジョーク言って」「カプリ、猫ってスペイン語で何？」</item>
+            <item>#ほかにお願いできること</item>
+        <item>「Capri、囲んで検索」（画面で囲んだものが何か教えてくれます）</item>
+        <item>「Capri、この動画を聞いて」（流れている音を聞いて内容を教えてくれます）</item>
+        <item>「Capri、天気は？」・「明日は雨？」</item>
+        <item>「Capri、ニュースを教えて」</item>
+        <item>「Capri、お母さんに電話して」・「Capri、7時にアラームをセットして」</item>
+        <item>「Capri、電気を消して」（Home Assistant と連携）</item>
+        <item>「Capri、音楽を…に変えて」（ダウンロードした曲も）</item>
+        <item>「Capri、バイブにして」・「通常の音に戻して」</item>
+        <item>「Capri、アプリをチェックして」・「Capri、歌って」・「Capri、ショート」</item>
+        <item>チャットの 🎙 をタップすると、通話のようにリアルタイムで話せます。</item>
+            <item>「Capri、ゲームを手伝って」（画面に見えるものからアドバイスします。操作は代わりにしません）</item>
+        <item>設定 › 耳で「他のスマホでも私の声を覚える」をオンにできます（初期はオフ）。</item>
     </string-array>
     <plurals name="news_changes">
         <item quantity="other">%d件の変更 · タップで表示</item>
@@ -251,6 +267,20 @@
     <string name="voice_pace_fast">速い</string>
     <string name="voice_pace_normal">普通</string>
     <string name="voice_pace_slow">ゆっくり</string>
+    <string name="cloud_ears">自分のキーでもっと正確に聞き取る</string>
+    <string name="cloud_ears_how">名前を呼んだ後のお願いは、クラウドのWhisperモデルが文字にします。スマホの小さなモデルよりずっと正確です。AI設定に保存したGroq（無料）またはOpenAIのキーを使います。送られるのはそのお願いの音声だけで、名前を呼んだ後に限ります。常時待機の聞き取りはスマホの外に出ません。オフ：すべてスマホの中（またはスマホ自身の音声認識）。</string>
+    <string name="cloud_ears_nokey">先にAI設定でGroqまたはOpenAIのキーを保存してね。</string>
+    <string name="neural_ears_title">ニューラル耳（任意）</string>
+    <string name="neural_ears_how">スマホの中で動く、より正確な耳です。約670MBの任意ダウンロードで、アプリには入っていません。ここで選んだ場合のみ、ボタンを押さない限りWi-Fi経由で取得します。聞き取りと理解はスマホ内で行われ、外部には何も送信されません。今はスペイン語のみです。</string>
+    <string name="neural_ears_ready">インストール済み：ニューラル耳で聞き取っています。</string>
+    <string name="neural_ears_busy">ダウンロード中… %1$d %%</string>
+    <string name="neural_ears_on_busy">オン：ダウンロード中… %1$d %%</string>
+    <string name="neural_ears_off_busy">オフ：すでに始まったダウンロードは終わるまで続きます。</string>
+    <string name="neural_ears_failed">ダウンロードできませんでした（%1$s）。もう一度試してね。</string>
+    <string name="neural_ears_wifi">Wi-Fiを待っています（約%1$d MB）。</string>
+    <string name="neural_ears_size_toast">約%1$d MB。Wi-Fi経由でバックグラウンドにダウンロードします。</string>
+    <string name="neural_ears_download_now">今すぐダウンロード（どのネットワークでも）</string>
+    <string name="neural_ears_delete">モデルを削除</string>
     <string name="voice_pitch">彼女の声</string>
     <string name="voice_low">低く</string>
     <string name="voice_high">高く</string>
@@ -258,12 +288,12 @@
     <string name="voice_slower">ゆっくり</string>
     <string name="voice_faster">速く</string>
     <string name="closet_tag">ワードローブ</string>
-    <string name="closet_new">1.8の新機能</string>
+    <string name="closet_new">%sの新機能</string>
     <string name="closet_title">好きなように着せ替え</string>
     <string name="closet_outfits">衣装</string>
     <string name="closet_things">アクセサリー</string>
     <string name="closet_anims">アニメーション</string>
-    <string name="closet_how">普段着と『サイバーパンク エッジランナーズ』の衣装（デイビッド、ルーシー、レベッカ、キーウィ、タリア…）、アクセサリー、オーラ、サンデヴィスタン、そして透明度。着せ替え中はパネルの上に乗るので、変化がすべて見えます。</string>
+    <string name="closet_how">普段着、『サイバーパンク エッジランナーズ』、クリスマス、コミュニティの衣装まで、気分に合わせて。どの衣装にも重ねられるアクセサリー、オーラと動くエフェクト（雪、ライト、星…）、カテゴリーで絞り込み。着せ替え中はパネルの上に乗るので、変化がすべて見えます。</string>
     <string name="closet_alive">そして今はアニメみたいにコマ送りで動きます：踊って、丸まって寝て、プレイを見守って、一緒に音楽を聴いて、投げられると目を回して…</string>
     <string name="closet_where">いつでも開けます：長押しして「着せ替え」をタップ、または「カプリ、着替えて」と言って。</string>
     <string name="closet_open">ワードローブを開く</string>
@@ -271,6 +301,17 @@
     <string name="share_target">カプリに見せる</string>
     <string name="share_sending">カプリに送っています…</string>
     <string name="share_failed">カプリはそれを開けませんでした</string>
+    <string name="chat_camera">写真を撮って見せる</string>
+    <string name="ears_route">マイク</string>
+    <string name="ears_route_how">彼女の耳が使うマイク。自動はヘッドセットがあればそれを使い、「ヘッドセット」はそれだけを使います。名前の後の認識はAndroid標準で、システムの経路に従います。</string>
+    <string name="ears_route_auto">自動</string>
+    <string name="ears_route_phone">本体</string>
+    <string name="ears_route_headset">ヘッドセット</string>
+    <string name="share_apk_title">%1$sをインストールしますか？</string>
+    <string name="share_apk_body">バージョン %1$s · 権限 %2$d 件 · %3$s</string>
+    <string name="share_apk_install">インストール</string>
+    <string name="share_apk_allow">インストールするには、カプリにアプリのインストールを許可してから、もう一度ファイルを選んでください。</string>
+    <string name="share_apk_bad">このAPKを読み込めませんでした。ダウンロードが途中かもしれません。</string>
     <string name="voice_accent">アクセント</string>
     <string name="voice_accent_how">この言語での話し方を、地域ごとの話し方に合わせます（聞き取りにも役立ちます）。スマホにその声がない場合は、その言語の通常の声を使います。Googleの音声エンジンにはほとんどあります。</string>
     <string name="accent_mx">メキシコ</string>
@@ -288,6 +329,8 @@
     <string name="accent_ca">ケベック</string>
     <string name="settings_game_tips">プレイ中のヒント</string>
     <string name="settings_game_tips_how">ゲーマーモードでライブ視聴がオンのとき（画面を見ているとき）、数分ごとにプレイ中のゲームのヒントをくれます。いつでも頼めます：「カプリ、ヒントちょうだい」「ここどうすればいい？」。AIが画像を見られる必要があります。</string>
+    <string name="settings_daily_news">今日のニュース</string>
+    <string name="settings_daily_news_how">ときどき自分から、今日の見出しを声で教えてくれます（あなたの言語のGoogleニュース。あなたの情報は送られません）。オフなら、いつものひとことだけ。</string>
     <string name="settings_streaming">配信モード</string>
     <string name="settings_streaming_how">ライブ配信中用（TikTok、Twitch、YouTube、Kick…）：画面から視聴者のコメントを読んで、共同ホストとして声で答えます。ログインもアプリとの連携も不要：見るのは画面だけ（Androidが共有の確認をします）。AIが画像を見られる必要があります。「カプリ、配信モード」でも。もう一度タップするか再起動でオフ。</string>
     <string name="settings_streaming_start">先にカプリを起動してください。</string>
@@ -354,6 +397,10 @@
     <string name="you_calendar">あなたのカレンダー</string>
     <string name="you_calendar_how">よければカレンダーを読んで、予定を前日の夜と1時間前に知らせるよ。読むだけで何も変えないし、何もスマホの外に出ません。</string>
     <string name="you_calendar_denied">カレンダーの権限がないと見られません。Androidの設定で許可できます。</string>
+    <string name="you_contacts">連絡先</string>
+    <string name="you_contacts_how">「Capri、お母さんに電話して」と言ったら、連絡先からその名前を探して、番号を入れた状態で電話アプリを開きます。発信ボタンはあなたが押します。読むのは名前と番号だけで、スマホの外には何も出ません。</string>
+    <string name="you_contacts_denied">連絡先の権限がないと名前を探せません。Androidの設定で許可できます。</string>
+    <string name="you_contacts_off">オフにするには、Androidの設定で連絡先の権限を外してください。</string>
     <string name="agenda_channel">授業と予定</string>
     <string name="agenda_channel_how">カプリが授業とカレンダーの予定を知らせます。</string>
     <string name="agenda_class_default">授業</string>
@@ -441,6 +488,9 @@
         <item>反射神経</item>
         <item>数当て</item>
         <item>ハイ＆ロー</item>
+        <item>プレゼントキャッチ</item>
+        <item>マージ</item>
+        <item>ダイスレース</item>
     </string-array>
     <string name="huawei_title">あなたのHuawei / Honor</string>
     <string name="huawei_how">これらのスマホはバックグラウンドのアプリを閉じ、Googleのサービスがない機種もあります。カプリを完全に動かす3ステップ：</string>
@@ -721,11 +771,11 @@
     <string name="skin_bad">PNG 画像にしてね。</string>
     <string name="skin_ok">送ったよ！Emmaが見てくれます。</string>
     <string name="ears_onlyme">自分の声だけ</string>
-    <string name="ears_onlyme_how">最初の3回呼ぶとあなたの声を覚え、その後は他の声（テレビや周りの人）で呼ばれても反応しません。パッシブリスニングで動作し、13MBの小さなモデルを一度だけダウンロードします。データはスマホの中だけ。</string>
-    <string name="ears_onlyme_learning">声を覚えています：%1$d / %2$d。呼んでみて：「カプリ、こんにちは」</string>
+    <string name="ears_onlyme_how">オンにすると声を覚えます。スマホの近くで、テレビや動画が流れていない状態で「カプリ、こんにちは」と3回言ってね。他の人の声や他の音が鳴っている間は覚えません。覚えるまでは誰の声も無視します。パッシブリスニングで動作し、13MBの小さなモデルを一度だけダウンロードします。データはスマホの中だけ。</string>
+    <string name="ears_onlyme_learning">覚えました：%1$d / %2$d。もう一度、長めの文で言ってね。例：「カプリ、私の声を覚えてほしいな」</string>
     <string name="ears_onlyme_ready">あなたの声を覚えました。</string>
     <string name="ears_onlyme_forget">声を忘れる</string>
-    <string name="ears_onlyme_forgot">OK：次の3回でまた声を覚えます。</string>
+    <string name="ears_onlyme_forgot">OK：次の3回の呼びかけで、また声を覚えます（何も流れていない状態で）。</string>
     <string name="skin_title">自分だけのCapriを作ろう</string>
     <string name="skin_how">彼女の衣装をデザインしよう: 高画質のデザインをダウンロードして、その上に衣装を描いて PNG を送ってね。</string>
     <string name="skin_rules">1. 彼女のデザイン(高画質の PNG)をダウンロード。\n2. 好きなお絵かきアプリで彼女に衣装を描く。服だけ: 髪・目・肌はそのまま。\n3. 「デザインを送る」から衣装の PNG を送る。\n\nEmma が仕上げてアプリ用に作ります。採用されたら、あなたの名前入りでアップデートに登場します。</string>
@@ -740,7 +790,7 @@
     <string name="voice_phone_saved">OK：この声を使います。</string>
     <string name="voice_phone_none">この言語の声がスマホにありません。</string>
     <!-- 1.12.0: Fish Audio -->
-    <string name="fish_title">クラウドの声（Fish Audio）</string>
+    <string name="fish_title">クラウドの声（Fish Audio / ElevenLabs）</string>
     <string name="fish_how">自分のFish Audioキーを使うと、毎回の返事を彼女の声でリアルタイムに話します。AIが書いている間に、0.5秒ほどで話し始めます。インターネットが必要です。つながらないときやキーの残高がないときは、スマホの声を使います。キーはこのスマホだけに暗号化して保存されます。Fish Audioの料金は100万文字で約15ドル（返事1回で1セント未満）。</string>
     <string name="fish_state_none">キーなし：使うには自分のキーを入れてください。</string>
     <string name="fish_state_off">オフ：スマホの声を使います。</string>
@@ -765,8 +815,8 @@
     <!-- (1.12.0) Ajustes de voz in screens -->
     <string name="vs_get">声をダウンロード</string>
     <string name="vs_get_how">録音フレーズと端末上の声。一度だけダウンロード。</string>
-    <string name="vs_cloud">クラウドの声（APIキー）</string>
-    <string name="vs_cloud_how">あなたのFish Audioキー：返事ごとにリアルタイムで話す声。</string>
+    <string name="vs_cloud">クラウドの声：ElevenLabs または Fish Audio（APIキー）</string>
+    <string name="vs_cloud_how">ElevenLabs または Fish Audio のキーで、返事ごとに自然な声に。</string>
     <string name="vs_sound">声の感じ</string>
     <string name="vs_sound_how">高さ、速さ、なまり、端末の声。</string>
     <string name="vs_ears">彼女の耳</string>
@@ -833,4 +883,238 @@
     <string name="store_title">コミュニティストア</string>
     <string name="store_how">コミュニティが作ったスキン（作者名つき）。追加したものだけダウンロードされます。</string>
     <string name="store_open">ストアを開く</string>
+    <string name="search_hint">Capri内を何でも検索</string>
+    <string name="search_none">見つかりませんでした。別の言葉で試してね。</string>
+    <string name="news_cmds_how">声でもチャットでも、彼女にお願いできることの一覧。</string>
+    <string name="news_cmds_open">すべてのコマンドを見る</string>
+    <string name="store_new">NEW</string>
+    <string name="tab_music">音楽</string>
+    <string name="music_open">プレーヤーを開く</string>
+    <string name="music_previous">前へ</string>
+    <string name="music_pause">一時停止</string>
+    <string name="music_resume">再開</string>
+    <string name="music_next">次へ</string>
+    <string name="music_stop">停止</string>
+    <string name="settings_search">設定を検索</string>
+    <string name="settings_no_results">一致する設定がありません。</string>
+    <!-- 1.13.0: community suggestions -->
+    <string name="treat_title">彼女の接し方</string>
+    <string name="p_treat_how">あなたの代名詞、彼女の性格、ちょっとした設定</string>
+    <string name="pron_title">あなたの代名詞</string>
+    <string name="pron_how">彼女があなたをどう呼ぶか。「決めつけない」は名前や声から推測しません。</string>
+    <string name="pron_auto">決めつけない</string>
+    <string name="pron_she">彼女 / she</string>
+    <string name="pron_he">彼 / he</string>
+    <string name="pron_they">ノンバイナリー / they</string>
+    <string name="pron_none">名前だけ</string>
+    <string name="pers_title">彼女の性格</string>
+    <string name="pers_how">あなたへの接し方。もともとの性格に上乗せされます。</string>
+    <string name="pers_default">ふつう</string>
+    <string name="pers_tender">やさしい</string>
+    <string name="pers_tsundere">ツンデレ</string>
+    <string name="pers_calm">おだやかで内気</string>
+    <string name="pers_playful">元気いっぱい</string>
+    <string name="pet_title">ダブルタップでなでる</string>
+    <string name="pet_how">すばやく2回タップすると、手に身をあずけます。</string>
+    <string name="away_title">さみしがり</string>
+    <string name="away_how">何日も話しかけないと、戻ったときに少しやきもちを焼きます。</string>
+    <string name="lore_title">エッジランナーズの設定</string>
+    <string name="lore_how">作品とキャラを知っていて、あなたが話したときだけ触れます。</string>
+    <string name="settings_pref_apps">音楽と動画のアプリ</string>
+    <string name="settings_pref_apps_how">曲や動画を開くアプリを、端末の標準ではなくここで選べます。</string>
+    <string name="settings_pref_music">音楽アプリ</string>
+    <string name="settings_pref_video">動画アプリ</string>
+    <string name="settings_pref_default">システムの標準</string>
+    <string name="screen_interval">画面の確認間隔</string>
+    <string name="stream_interval">配信の確認間隔</string>
+    <string name="interval_free">無料AIでは45秒未満の間隔を45秒にします。</string>
+    <string name="notice_settings">通知のお知らせ</string>
+    <string name="notice_settings_how">最初に通知へのアクセスを許可してください。Capriがお知らせするアプリを選べます。おやすみモード中は静かになり、音楽操作は使えます。一覧には起動できるアプリと最近検出したアプリが表示されます。</string>
+    <string name="notice_permission">通知へのアクセス</string>
+    <string name="notice_quiet">おやすみモード</string>
+    <string name="notice_scope">通知を知らせる対象</string>
+    <string name="notice_all">すべてのアプリ</string>
+    <string name="notice_selected">選んだアプリ</string>
+    <string name="notice_choose_apps">アプリを選ぶ…</string>
+    <string name="voice_auto_space">モデルを自動選択</string>
+    <string name="voice_auto_space_how">空き容量とメモリに合わせて4 GB以下のモデルを選び、予備容量を確保します。手動選択もできます。</string>
+    <string name="voice_auto_space_none">空き容量とメモリに合うモデルがありません。</string>
+    <string name="voice_auto_space_confirm">おすすめのモデル：%1$s（%2$s）。不足しているプロファイルもダウンロードします。</string>
+    <string name="live_link_how">配信のリンク。TwitchとKickならキーは不要で、チャンネルのリンク（twitch.tv/あなたのチャンネル、kick.com/あなたのチャンネル）を貼るとチャットを読みます。TikTokはチャットを公開していないので、@ユーザー名を入れる（または空にする）と画面のコメントを読みます。YouTube Liveはリンクと YouTube Data API のキー（Google Cloudで有効化）を入れてください。リンクを空にすると画面を読みます。コメントは設定したAIに送信されます。</string>
+    <string name="live_link_url">配信のリンク（Twitch・Kick・YouTube・@TikTok）</string>
+    <string name="live_prefix_hint">次で始まるコメントだけ…（例：#）</string>
+    <string name="live_audience">話しかけられる人</string>
+    <string name="live_aud_all">全員</string>
+    <string name="live_aud_mods">モデレーター</string>
+    <string name="live_aud_subs">登録者</string>
+    <string name="live_aud_followers">フォロワー</string>
+    <string name="live_audience_how">このフィルターはTwitch・Kick・YouTubeで使えます（フォロワーはプラットフォームが教える場合のみ）。画面を読む場合（TikTok）は先頭の記号だけが有効です。</string>
+    <string name="live_check">接続を確認</string>
+    <string name="live_link_key">YouTube Data APIキー（YouTubeのみ）</string>
+    <string name="live_link_save">保存</string>
+    <string name="live_link_forget">キーを削除</string>
+    <string name="live_link_saved">保存しました。</string>
+    <string name="live_link_error">キーを安全に保存できませんでした。</string>
+    <string name="talk_title">連続会話（試験機能）</string>
+    <string name="talk_how">オンの間は名前を呼ばなくても聞きます。端末にエコーキャンセルがあれば割り込みを試み、なければ発話後に聞きます。自分の声や雑音で誤作動する場合があります。終了時にオフにしてください。</string>
+    <string name="talk_need">先にCapriを起動し、マイクを許可して耳をオンにしてください。</string>
+    <string name="still_motion">アニメーション</string>
+    <string name="still_motion_how">オフにするとCapriは動かず視覚効果も非表示になります。会話と操作は使えます。</string>
+    <string name="still_auto">システム</string>
+    <string name="still_full">すべて</string>
+    <string name="still_reduced">控えめ</string>
+    <string name="still_off">オフ</string>
+    <string name="cloud_service">サービス</string>
+    <string name="eleven_how">ElevenLabsのキーとアカウント内の声のIDを入れると、返事のたびにその声でリアルタイムに話します。ネット接続が必要で、失敗やクレジット切れの場合は端末の声に戻ります。キーはこの端末にだけ保存されます。</string>
+    <string name="eleven_state_novoice">ElevenLabsアカウントの声のIDがありません（下のボタン）。</string>
+    <string name="eleven_key_hint">ElevenLabsのAPIキー</string>
+    <string name="eleven_voice">ElevenLabsの声</string>
+    <string name="eleven_voice_how">ElevenLabsアカウントの声のIDを貼り付けてください（ボイスライブラリの「ID」）。</string>
+    <string name="cast_title">別の画面に映す</string>
+    <string name="cast_how">彼女の顔を大きく表示します。HDMI/USB-C ケーブルやワイヤレスディスプレイならその画面に、テレビがスマホをミラーリングするだけの場合（Smart View、Chromecast）はスマホ画面いっぱいに表示され、テレビにも映ります。Capriが起動している必要があります。</string>
+    <string name="cast_start">顔を映す</string>
+    <string name="cast_stop">映すのをやめる</string>
+    <string name="cast_none">開始できませんでした。テレビに接続（「テレビに接続」）してからもう一度お試しください。</string>
+    <string name="cast_need_capri">先にCapriを起動してください。</string>
+    <string name="notice_read">読み上げ</string>
+    <string name="notice_read_how">通知の送り主を声で教えます。「全文」ではメッセージも読み上げます（周りに人がいるときは避けてください）。6秒に1回まで、内容を隠す通知は読みません。</string>
+    <string name="notice_read_whoopt">送り主</string>
+    <string name="notice_read_fullopt">全文</string>
+    <string name="notice_read_app">%1$sから通知です。</string>
+    <string name="notice_read_who">%1$s：%2$sからです。</string>
+    <string name="notice_read_full">%1$s：%2$sより「%3$s」</string>
+    <!-- 1.13.0: Christmas mode -->
+    <string name="xmas_title">クリスマスモード</string>
+    <string name="xmas_how">降る雪、イルミネーション、彼女のクリスマスのセリフ。任意で、オンにするまでオフです。アニメーションをオフにしている場合や省電力中は動きません。</string>
+    <string name="xmas_ask_title">クリスマスモードをオンにする？</string>
+    <string name="xmas_ask_how">雪、ライト、クリスマスのセリフ。設定 › 彼女 でいつでも変えられるよ。</string>
+    <string name="xmas_yes">はい、オンにする</string>
+    <string name="xmas_no">いいえ</string>
+    <!-- (1.13.0) Ajustes › Reproductor -->
+    <string name="g_player">プレーヤー</string>
+    <string name="g_player_how">Spotify を接続して、音楽の再生方法を選びます。</string>
+    <string name="player_off">未接続</string>
+    <string name="player_on">接続済み</string>
+    <string name="player_wait">Spotify を待っています…</string>
+    <string name="player_relink">設定 › プレーヤーで Spotify を再接続すると、プレイリストが表示されます。</string>
+    <string name="player_client">Spotify Client ID</string>
+    <string name="player_connect">Spotify に接続</string>
+    <string name="player_disconnect">接続を解除</string>
+    <string name="player_guide">Spotify の接続方法</string>
+    <string name="player_step1">1. Spotify for Developers のダッシュボードでアプリを作成します。</string>
+    <string name="player_step2">2. Redirect URIs にこのアドレスを追加して保存します。</string>
+    <string name="player_step3">3. Client ID をコピーして下に貼り付け、Capri を認証します。</string>
+    <string name="player_dashboard">Spotify ダッシュボードを開く</string>
+    <string name="player_copy">アドレスをコピー</string>
+    <string name="player_copied">コピーしました</string>
+    <string name="player_note">Spotify Premium が必要です。開発モードでは Users and Access にテスト用アカウントを追加し、再生デバイスで Spotify を開いてください。</string>
+    <string name="player_redirect">リダイレクト URI</string>
+    <string name="player_services">他のサービス</string>
+    <string name="player_err">操作を完了できませんでした。</string>
+
+    <!-- (1.14.0) Casa inteligente: Home Assistant -->
+    <string name="g_home">スマートホーム</string>
+    <string name="g_home_short">照明・エアコン・テレビなどを声で操作（Home Assistant、Alexa、Google Home）</string>
+    <string name="g_home_how">家をつないで、「カプリ、電気を消して」「エアコンを22度にして」「カーテンを開けて」と声かチャットで頼んでね。Home Assistantで動いて、Alexa、Google Home、Hue、IKEA、Tuya、Xiaomiなどほとんど何でもつなげられるよ。</string>
+    <string name="home_card">Home Assistant</string>
+    <string name="home_url">Home Assistantのアドレス</string>
+    <string name="home_url_hint">http://homeassistant.local:8123</string>
+    <string name="home_token">アクセストークン</string>
+    <string name="home_token_hint">長期アクセストークンをここに貼り付け</string>
+    <string name="home_state_none">まだつながってないよ。</string>
+    <string name="home_state_on">%1$sにつながってるよ。</string>
+    <string name="home_connect">つなぐ</string>
+    <string name="home_reconnect">もう一度保存</string>
+    <string name="home_test">テスト</string>
+    <string name="home_test_ok">バッチリ：操作できる機器が%1$d個見つかったよ。</string>
+    <string name="home_forget">家を忘れる</string>
+    <string name="home_saved">できたよ、家がつながったよ。</string>
+    <string name="home_err_badurl">そのアドレスは使えないよ。例：http://192.168.1.20:8123</string>
+    <string name="home_err_badtoken">トークンがないか、Home Assistantが受け付けなかったよ。</string>
+    <string name="home_err_offline">Home Assistantに届かなかったよ。同じWi-Fiで、電源は入ってる？</string>
+    <string name="home_err_notha">そのアドレスは応答するけど、Home Assistantじゃないみたい。</string>
+    <string name="home_err_other">うまくいかなかった：%1$s</string>
+    <string name="home_how_title">つなぎ方</string>
+    <string name="home_how_steps">1. Home Assistantを開く（ブラウザかアプリ）。\n2. 左下の名前をタップ › セキュリティ › 長期アクセストークン › トークンを作成。\n3. コピーしてここに戻り、アドレスと一緒に上に貼り付けて「つなぐ」をタップ。\n家のWi-Fiではネットワークのアドレス（http://192.168.x.x:8123 または http://homeassistant.local:8123）を使ってね。外出先ではhttpsのアドレス（たとえばNabu Casa）が必要。httpのアドレスは自分のネットワーク内だけ使えるよ。</string>
+    <string name="home_get">Home Assistantを入れる</string>
+    <string name="home_alexa_title">AlexaやGoogle Homeは？</string>
+    <string name="home_alexa_how">AmazonとGoogleは、他のアプリが機器を直接操作するのを許していないよ。使える方法：電球、コンセント、エアコン、テレビ（何でも）をHome Assistantに追加すると、ほとんどのメーカーと話せるから、そこから私が操作するよ。すでにAlexaやGoogle Homeがあるなら、機器はたいていHome Assistantにも追加できるよ（設定 › デバイスとサービス）。</string>
+    <string name="home_say_title">話しかけ方</string>
+    <string name="home_say" formatted="false">• 「カプリ、電気を消して」「リビングの電気をつけて」\n• 「電気を40％にして」「赤にして」「もっと明るく」\n• 「エアコンを22度にして」\n• 「テレビを消して」「カーテンを開けて」\n• 「シネマのシーンにして」\n• 「寝室の電気ついてる？」\n部屋の名前はHome Assistantにあるものだよ。</string>
+    <string name="cv_update">音声を更新</string>
+    <string name="cv_update_state">インストール済みのセリフ：%1$s（最新：%2$s）</string>
+    <string name="cv_uptodate">音声はすでに最新です（%1$s）</string>
+    <string name="perf_ultra_hint">ウルトラ軽量モード（かなり非力なスマホ向け）：軽量＋アニメーションをオフ。Capriは動かず、ダイアログで話します。</string>
+    <string name="perf_ultra">ウルトラ軽量</string>
+    <string name="chat_live">ライブで話す</string>
+    <string name="chat_live_stop">ライブ会話を止める</string>
+    <string name="out_route">声の出力先</string>
+    <string name="out_route_how">声の出る場所：自動（Androidが決定）、スマホのスピーカー、またはイヤホン。</string>
+    <string name="gl_title">GPT Live（リアルタイム音声）</string>
+    <string name="gl_short">自分のキーでOpenAIとリアルタイムに話す。</string>
+    <string name="gl_how">OpenAIのRealtime APIで、声でリアルタイムに会話できます。いつでも割り込めます。あなた自身のOpenAIキー（この端末に暗号化して保存）を使い、ボタンを押したときだけ始まります。OpenAIのクレジットを消費します。実行中は通常の耳は休みます。</string>
+    <string name="gl_key">OpenAIキーを追加</string>
+    <string name="gl_key_ok">キーを保存しました。</string>
+    <string name="gl_key_bad">OpenAIのキーではないようです（sk-で始まります）。</string>
+    <string name="gl_start">ライブで話す</string>
+    <string name="gl_stop">ライブ会話を終了</string>
+    <string name="gl_voice">声</string>
+    <string name="gl_state_on">オン：ライブ会話中。</string>
+    <string name="gl_state_ready">準備OK。ボタンを押して話してください。</string>
+    <string name="gl_state_none">キーがまだありません。</string>
+    <string name="gl_no_service">Capriがまだ起動していません。先に開いてください。</string>
+    <string name="ears_sync">他のスマホでも私の声を覚える</string>
+    <string name="ears_sync_how">声紋（数字の並びだけで、録音は一切ありません）をアカウントと一緒に保存し、別のスマホでもすぐあなたの声を認識します。初期設定はオフ。オフにすると次のアカウントのコピーから消えます。</string>
+    <!-- (1.13.0) Escáner de seguridad -->
+    <string name="scan_title">セキュリティスキャナー</string>
+    <string name="scan_how">危険な権限を一切求めずに、アプリや選んだファイルをチェックします。だから銀行アプリもCapriを信頼し続けます。削除やブロックは一切せず、知らせるだけで、判断はAndroidの設定であなたがします。完全なウイルス対策ではなく、警戒サインを見つけ、あなた自身の無料VirusTotalキーがあれば、有名なスキャナーが警告しているかを確認します（送るのはファイルの指紋だけで、ファイルは送りません）。</string>
+    <string name="scan_apps">アプリをスキャン</string>
+    <string name="scan_file">ファイルをスキャン…</string>
+    <string name="scan_progress">%1$sを確認中（%2$d/%3$d）…</string>
+    <string name="scan_key">VirusTotalキー（無料）</string>
+    <string name="scan_key_hint">VirusTotalキーを貼り付け</string>
+    <string name="scan_key_how">任意です。無料：virustotal.comでアカウントを作り、APIキーをコピーしてください。</string>
+    <string name="scan_get_key">無料キーを入手</string>
+    <string name="scan_key_ok">キーを保存しました。</string>
+    <string name="scan_key_bad">VirusTotalのキーではないようです（英数字64文字）。</string>
+    <string name="scan_key_forget">キーを削除</string>
+    <string name="scan_vt_on">VirusTotal：オン（指紋だけを送信）</string>
+    <string name="scan_vt_off">VirusTotal：オフ（警戒サインだけを確認）</string>
+    <string name="scan_done_clean">%1$d個のアプリを確認：怪しいものはありません。</string>
+    <string name="scan_done">%1$d個のアプリを確認：%2$d個は要チェックです。</string>
+    <string name="scan_stop_quota">VirusTotalへの問い合わせを止めました：無料枠を使い切りました。後でもう一度どうぞ。</string>
+    <string name="scan_stop_badkey">VirusTotalがキーを拒否しました。</string>
+    <string name="scan_cancelled">スキャンを停止しました。</string>
+    <string name="scan_failed">スキャンに失敗しました。</string>
+    <string name="scan_note">警戒サインは証拠ではありません。気になる場合は、Androidの設定›アプリ、または信頼できるウイルス対策で確認してください。</string>
+    <string name="scan_open_app">%1$sの設定を開く</string>
+    <string name="scan_lvl_bad">危険</string>
+    <string name="scan_lvl_look">要確認</string>
+    <string name="scan_lvl_ok">問題なし</string>
+    <string name="scan_r_sideload">ストア以外から入手</string>
+    <string name="scan_r_sms">SMSを読む・送る</string>
+    <string name="scan_r_overlay">他のアプリの上に表示</string>
+    <string name="scan_r_installs">他のアプリをインストールできる</string>
+    <string name="scan_r_allfiles">すべてのファイルにアクセスできる</string>
+    <string name="scan_r_calls">通話履歴を読む</string>
+    <string name="scan_r_access">ユーザー補助サービス（画面を読み取れる）</string>
+    <string name="scan_r_notifs">通知を読む</string>
+    <string name="scan_r_admin">デバイス管理者</string>
+    <string name="scan_r_vt_bad">VirusTotal：%2$d個中%1$d個のスキャナーが警告</string>
+    <string name="scan_r_vt_few">VirusTotal：%2$d個中%1$d個のスキャナーが警告（誤検知の可能性あり）</string>
+    <string name="scan_r_vt_clean">VirusTotal：警告するスキャナーはありません</string>
+    <string name="scan_r_vt_unknown">VirusTotalはこのファイルを知りません</string>
+    <string name="scan_r_vt_badkey">VirusTotalがキーを拒否しました</string>
+    <string name="scan_r_vt_quota">VirusTotalの無料枠を使い切りました</string>
+    <string name="scan_r_vt_error">VirusTotalに問い合わせできませんでした</string>
+    <string name="scan_r_type_runs">これはプログラムです。入手元を信頼できる場合だけ開いてください</string>
+    <string name="scan_r_type_disguised">名前が別の種類のファイルを装っています</string>
+    <string name="music_search_unsupported">%1$sを開きましたが、ここからは曲を検索できません。そちらで「%2$s」を探してね。</string>
+    <string name="cast_mirror">彼女の顔がこの画面いっぱいに表示されます。スマホをミラーリングしているテレビ（Smart View、Chromecast など）にも映ります。「テレビに接続」を使ってね。</string>
+    <string name="cast_connect">テレビに接続</string>
+    <string name="circle_failed">画面を止められませんでした。Capriに画面の表示を許可して（システムの確認を承認）、もう一度お試しください。</string>
+    <string name="ears_onlyme_teach">「自分の声だけ」はオンですが、まだあなたの声を知りません。何も流れていない状態でスマホの近くで「カプリ、こんにちは」と3回言ってね。それまでは誰にでも返事します。</string>
+    <string name="ears_onlyme_quiet">他の音が鳴っています。静かになってからもう一度言ってね。</string>
+    <string name="ears_onlyme_longer">短すぎます。2秒ほどの長めの文で言ってね。例：「カプリ、私の声を覚えてほしいな」</string>
+    <string name="ears_onlyme_nomodel">声のモデル（13MB）をダウンロード中…1分後にもう一度言ってね。</string>
 </resources>
