@@ -927,6 +927,7 @@ class MainActivity : Activity() {
             }, ui.block(12))
             on("petDouble", true, R.string.pet_title, R.string.pet_how)
             on("awayJealous", true, R.string.away_title, R.string.away_how)
+            on("feelings", true, R.string.feelings_title, R.string.feelings_how) // (1.14.0) her moods (feelings.js)
             on("lore", true, R.string.lore_title, R.string.lore_how)
         }
         funcsCare = {

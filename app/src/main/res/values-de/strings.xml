@@ -922,6 +922,8 @@
     <string name="pet_how">Tipp sie zweimal schnell an und sie schmiegt sich in deine Hand.</string>
     <string name="away_title">Vermisst dich</string>
     <string name="away_how">Wenn du Tage nicht mit ihr sprichst, ist sie bei deiner Rückkehr ein bisschen eifersüchtig.</string>
+    <string name="feelings_title">Eigene Stimmung</string>
+    <string name="feelings_how">Sie hat ihre eigene Stimmung, je nachdem, wie du sie behandelst: Sie kann wütend, traurig oder gelangweilt werden, und man sieht es an ihrer Art zu reden und an ihrem Aussehen. Aus: Sie ist immer gleich.</string>
     <string name="lore_title">Edgerunners-Lore</string>
     <string name="lore_how">Sie kennt die Serie und ihre Figuren und erwähnt sie nur, wenn du es tust.</string>
     <string name="settings_pref_apps">Apps für Musik und Video</string>

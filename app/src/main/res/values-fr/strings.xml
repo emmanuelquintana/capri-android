@@ -933,6 +933,8 @@
     <string name="pet_how">Touche-la deux fois vite et elle se blottit dans ta main.</string>
     <string name="away_title">Tu lui manques</string>
     <string name="away_how">Si tu passes des jours sans lui parler, elle est un peu jalouse à ton retour.</string>
+    <string name="feelings_title">Humeur</string>
+    <string name="feelings_how">Elle a sa propre humeur, selon ta façon de la traiter : elle peut se fâcher, être triste ou s’ennuyer, et ça se voit dans sa façon de parler et son apparence. Éteint : elle reste toujours la même.</string>
     <string name="lore_title">Lore d\'Edgerunners</string>
     <string name="lore_how">Elle connaît la série et ses personnages, et n\'en parle que si tu le fais.</string>
     <string name="settings_pref_apps">Applis de musique et de vidéo</string>

@@ -918,6 +918,8 @@
     <string name="pet_how">すばやく2回タップすると、手に身をあずけます。</string>
     <string name="away_title">さみしがり</string>
     <string name="away_how">何日も話しかけないと、戻ったときに少しやきもちを焼きます。</string>
+    <string name="feelings_title">気分</string>
+    <string name="feelings_how">彼女には彼女の気分があり、あなたの接し方で変わります。怒ったり、悲しんだり、退屈したりして、話し方や見た目に表れます。オフにすると、いつも同じです。</string>
     <string name="lore_title">エッジランナーズの設定</string>
     <string name="lore_how">作品とキャラを知っていて、あなたが話したときだけ触れます。</string>
     <string name="settings_pref_apps">音楽と動画のアプリ</string>
