@@ -37,12 +37,13 @@ enum FxStore {
         else { return "big" }
         guard let rawName = short(meta["name"]) else { return "name" }
         if let text = rawName as? String, text.isEmpty { return "name" }
-        let name: Any = (rawName as? String) ?? (rawName as? [String: String]) ?? ""
+        let name: Any = plain(rawName)
+        let author: Any = plain(short(meta["author"]))
 
         var keep: [String: Any] = [
             "id": id,
             "name": name,
-            "author": (short(meta["author"]) as? String) ?? (short(meta["author"]) as? [String: String]) ?? "",
+            "author": author,
             "spec": spec,
             "sha256": String(((meta["sha256"] as? String) ?? "").lowercased().prefix(64)),
         ]
@@ -123,6 +124,13 @@ enum FxStore {
             return out
         }
         return nil
+    }
+
+    /// Un texto o un diccionario de textos, nunca un Optional escondido dentro de Any (JSONSerialization lo rechaza).
+    private static func plain(_ value: Any?) -> Any {
+        if let text = value as? String { return text }
+        if let map = value as? [String: String] { return map }
+        return ""
     }
 
     private static func readList() -> [[String: Any]] {
