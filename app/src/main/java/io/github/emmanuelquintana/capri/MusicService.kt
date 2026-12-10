@@ -95,6 +95,12 @@ class MusicService : Service() {
                 repeatMode = intent.getStringExtra("repeat")?.takeIf { it in setOf("none", "one", "all") } ?: repeatMode
                 MusicLibrary.tracks(this).firstOrNull { it.id == id }?.let { load(it) } ?: stopSelf()
             } ?: resume()
+            // (1.14) shuffle or repeat changed while a song plays: the next ones change, this one keeps playing
+            "queue" -> {
+                val ids = intent.getStringArrayListExtra("queue")
+                if (ids != null && track?.id in ids) queue = ids.distinct()
+                repeatMode = intent.getStringExtra("repeat")?.takeIf { it in setOf("none", "one", "all") } ?: repeatMode
+            }
             "pause" -> pause()
             "toggle" -> if (playing) pause() else resume()
             "next" -> skip(1)
@@ -255,7 +261,7 @@ class MusicService : Service() {
         fun now() = snapshot
 
         fun send(c: Context, action: String, id: String? = null, ms: Long = 0, queue: List<String>? = null, repeat: String? = null): Boolean {
-            if (action !in setOf("play", "pause", "toggle", "next", "previous", "rewind", "seek", "stop")) return false
+            if (action !in setOf("play", "queue", "pause", "toggle", "next", "previous", "rewind", "seek", "stop")) return false
             if (id == null && live == null) return false
             return runCatching {
                 val intent = Intent(c, MusicService::class.java).setAction(action).putExtra("id", id).putExtra("ms", ms)
