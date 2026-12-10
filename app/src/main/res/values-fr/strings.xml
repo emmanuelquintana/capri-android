@@ -452,7 +452,7 @@
     <string name="voice_speak_chat">Lire à voix haute ses réponses du chat</string>
     <string name="voice_speak_chat_how">Ce qu’elle te répond dans son chat (sa bulle et l’onglet Chat) est aussi dit à voix haute, pas seulement quand tu lui parles. Réponses longues : leurs premières phrases.</string>
     <string name="settings_musicapp">Les chansons que tu lui demandes</string>
-    <string name="settings_musicapp_how">Quand tu lui demandes une chanson, elle passe ici (Spotify seulement s’il est installé ; sinon, sur le web).</string>
+    <string name="settings_musicapp_how">Quand tu lui demandes une chanson, elle passe ici. Spotify, YouTube Music et Apple Music marchent aussi (s’ils sont installés ; sinon, ça s’ouvre sur le web).</string>
     <string name="control_title">Elle utilise ton téléphone pour toi</string>
     <string name="control_how">Demande-lui « Capri, retour », « écran d’accueil », « ouvre les notifications », « descends », « touche Paramètres » ou « écris ici salut », à voix haute ou dans son chat. Android ne le permet qu’avec l’Accessibilité, donc ça s’active là : Accessibilité › Capri utilise ton téléphone. Elle n’agit que quand tu le demandes, ne lit l’écran qu’à ce moment pour trouver ce que tu as nommé, et ne garde rien. Jamais dans les apps de banque ou de paiement, jamais dans un mot de passe, rien sur l’écran verrouillé. Bonus : une fois activé, le bouton d’accessibilité d’Android (ou son bouton flottant) la fait apparaître de nulle part sur n’importe quelle app, même pendant une vidéo ou un jeu, et la cache à nouveau.</string>
     <string name="control_bank">Attention : certaines apps bancaires (comme Nu) refusent de s’ouvrir tant qu’une app a l’Accessibilité activée. Si la tienne se plaint, désactive ceci avant de l’ouvrir.</string>
@@ -1133,6 +1133,7 @@
     <string name="scan_r_type_runs">C\'est un programme : ouvre-le seulement si tu fais confiance à sa source</string>
     <string name="scan_r_type_disguised">Son nom se fait passer pour un autre type de fichier</string>
     <string name="music_search_unsupported">J\'ai ouvert %1$s, mais elle ne sait pas chercher des chansons d\'ici. Cherche « %2$s » là-bas.</string>
+    <string name="music_not_installed">%1$s n\'est pas installé, alors je l\'ai ouvert sur le web.</string>
     <string name="cast_mirror">Son visage remplit maintenant cet écran. Une télé qui duplique ton téléphone (Smart View, Chromecast…) l\'affiche aussi : utilise « Connecter à une télé ».</string>
     <string name="cast_connect">Connecter à une télé</string>
     <string name="circle_failed">Je n\'ai pas pu figer l\'écran. Autorise Capri à voir ton écran (accepte la demande du système) et réessaie.</string>

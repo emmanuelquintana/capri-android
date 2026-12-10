@@ -21,6 +21,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **🛠️ Lỗi đã sửa**
 - **Trả lời khi AI quá tải:** nếu vẫn không trả lời, Capri sẽ báo và tiếp tục với AI khác hoặc AI miễn phí.
 - **Cài đặt giọng nói rõ ràng hơn:** Capri giải thích rằng “Rất nghiêm” và “Chỉ giọng của tôi” có thể không nhận ra bạn khi đổi giọng, khoảng cách, tai nghe hoặc có tiếng ồn, đồng thời cho phép trở về mức khuyên dùng chỉ với một chạm.
+- **✨ Tính năng mới**
+- **Âm nhạc:** giờ bạn có thể nhờ Capri phát bài hát trên **YouTube Music** và **Apple Music** ("phát X trên Apple Music", "phát X trên YouTube Music"), và chọn app phát nhạc của bạn trong Cài đặt. Hoạt động với các app đã cài; nếu chưa có, nó mở trên web.
 
 ## 1.13.11
 

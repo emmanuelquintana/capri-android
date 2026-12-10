@@ -1577,7 +1577,7 @@ const ready = loadConfig().then(async () => {
 });
 // (1.13.4) «mi app de música», «my music app», «mon appli de musique»…: not the name of an app, the one you chose for music
 const MUSIC_APP_ALIAS = /(app|aplicaci[oó]n|aplicativo|appli(cation)?|anwendung|applicazione|programa|reproductor|reprodutor|lecteur|player|lettore|musikplayer)\s+(de\s+|d[eu']\s*|of\s+|di\s+|da\s+|für\s+)?(m[uú]sic[ao]?|musique|music|musik)|music\s+app|musik-?app|app\s+musicale|reproductor\s+de\s+m[uú]sica|музыкальн[а-яё]+\s+(приложени|плеер)|приложени[а-яё]+\s+(для\s+)?музык|ứng dụng (nghe )?nhạc|trình phát nhạc|音楽アプリ|ミュージックアプリ|音楽プレーヤー/i;
-const musicAppOf = (pkg) => !pkg ? '' : pkg === 'com.spotify.music' ? 'spotify' : pkg === 'com.google.android.apps.youtube.music' ? 'ytmusic' : pkg === 'com.google.android.youtube' ? 'youtube' : 'app';
+const musicAppOf = (pkg) => !pkg ? '' : pkg === 'com.spotify.music' ? 'spotify' : pkg === 'com.google.android.apps.youtube.music' ? 'ytmusic' : pkg === 'com.apple.android.music' ? 'applemusic' : pkg === 'com.google.android.youtube' ? 'youtube' : 'app';
 
 // (1.14.0) Safe image generation. Pollinations is the no-key default; an optional
 // OpenAI-compatible endpoint can be set in the local config.
@@ -1855,9 +1855,19 @@ window.host = {
   media: ask('apps:media', false),
   musicPick: (bond) => chooseMusic((op, data) => call('music:choice', { op, data }), bond),
   musicRequest: (query, play) => call('music:request', { query, play }).catch(() => false),
-  musicExternal: (service, query) => call('music:external', { url: musicLink(service, query) }).then(Boolean, () => false),
+  // (1.14.0, community: "YouTube Music y Apple Music") their app first (play from search, else its search page), then the web
+  musicExternal: async (service, query) => {
+    if (service === 'ytmusic' || service === 'applemusic') {
+      const ok = await call('music:app', { service, query: String(query || '') }).catch(() => false);
+      if (ok) return true;
+    }
+    return call('music:external', { url: musicLink(service, query) }).then(Boolean, () => false);
+  },
   // (1.10.1) "en Spotify solo la busca y ya": Spotify plays it (Android's play-from-search); the search, if not
-  music: (query) => call('music:explicit-spotify', { query: String(query || '') }).then((ok) => ok || launch.music(query), () => launch.music(query)).catch(() => false),
+  // (1.14.0) with YouTube Music chosen, a song it can't find there goes to YouTube Music's own search, not Spotify's
+  music: (query) => call('music:explicit-spotify', { query: String(query || '') })
+    .then((ok) => ok || ((cfg.musicApp || musicAppOf(cfg.musicPkg)) === 'ytmusic' ? launch.youtube(query, { music: true }) : launch.music(query)), () => launch.music(query))
+    .catch(() => false),
   youtube: (query, opts) => launch.youtube(query, opts).catch(() => null),
   // (1.10.0) where a song you ask for plays (the app's Settings). (1.13.4) The app you chose for music (musicPkg) and this are one
   // setting now: with only the app chosen, this is derived from it ('app' = some other music app), never silently YouTube.
@@ -1971,7 +1981,7 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.snapDelay === 'number') updateConfig({ snapDelay: Math.min(10, Math.max(0, Math.round(p.snapDelay))) });
   // (1.12.0) "no me deja cambiarlo a Spotify": with her on, these two from the app's Settings never got here (she kept
   // YouTube; and the voice's precision you picked, the one before)
-  if (['youtube', 'ytmusic', 'spotify', 'app'].includes(p.musicApp)) updateConfig({ musicApp: p.musicApp });
+  if (['youtube', 'ytmusic', 'applemusic', 'spotify', 'app'].includes(p.musicApp)) updateConfig({ musicApp: p.musicApp });
   if (typeof p.voiceNeuralModel === 'string' && /^[\w.-]{1,40}$/.test(p.voiceNeuralModel)) updateConfig({ voiceNeuralModel: p.voiceNeuralModel });
   if ('xmas' in p) updateConfig({ xmas: Boolean(p.xmas) }); // (1.13.0) Christmas mode (XmasView.kt, voicelines.js)
   if ('speak' in p) updateConfig({ speak: Boolean(p.speak) }); // (1.10.0) her voice on or off (Ears.kt reads it)

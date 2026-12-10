@@ -22,6 +22,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **🛠️ Errores corregidos**
 - **Respuestas cuando una IA se satura:** si sigue sin responder, Capri avisa y continúa con otra IA disponible o con la gratuita.
 - **Ajustes de voz más claros:** ahora te avisamos que «Muy estricto» y «Solo mi voz» pueden no reconocerte con otro tono, distancia, audífonos o ruido, y puedes volver a lo recomendado con un toque.
+- **Música:** ahora puedes pedirle a Capri canciones en **YouTube Music** y en **Apple Music** ("pon X en Apple Music", "pon X en YouTube Music"), y elegirlas como la app donde suenan tus canciones en Ajustes. Funciona con las apps instaladas; si no la tienes, se abre en la web.
 
 ## 1.13.11
 

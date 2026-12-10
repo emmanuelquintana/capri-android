@@ -21,6 +21,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **🛠️ Bug corretti**
 - **Risposte quando un’IA è sovraccarica:** se non risponde ancora, Capri avvisa e continua con un’altra IA disponibile o con quella gratuita.
 - **Impostazioni vocali più chiare:** Capri ora spiega che «Molto severo» e «Solo la mia voce» possono non riconoscerti con un tono, una distanza, cuffie o rumore diversi, e permette di tornare alle impostazioni consigliate con un tocco.
+- **Musica:** ora puoi chiedere a Capri canzoni su **YouTube Music** e **Apple Music** («metti X su Apple Music», «metti X su YouTube Music») e scegliere in Impostazioni l’app in cui suonano le tue canzoni. Funziona con le app installate; se non ce l’hai, si apre sul web.
 
 ## 1.13.11
 

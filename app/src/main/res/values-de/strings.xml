@@ -447,7 +447,7 @@
     <string name="voice_speak_chat">Ihre Chat-Antworten vorlesen</string>
     <string name="voice_speak_chat_how">Was sie dir im Chat antwortet (ihre Blase und der Chat-Tab), sagt sie auch laut, nicht nur, wenn du mit ihr sprichst. Lange Antworten: die ersten Sätze.</string>
     <string name="settings_musicapp">Lieder, die du dir wünschst</string>
-    <string name="settings_musicapp_how">Wenn du dir ein Lied wünschst, läuft es hier (Spotify nur, wenn es installiert ist; sonst öffnet es sich im Web).</string>
+    <string name="settings_musicapp_how">Wenn du dir ein Lied wünschst, läuft es hier. Auch Spotify, YouTube Music und Apple Music funktionieren (wenn installiert; sonst öffnet es sich im Web).</string>
     <string name="control_title">Sie bedient dein Handy für dich</string>
     <string name="control_how">Sag ihr „Capri, geh zurück“, „geh zum Startbildschirm“, „öffne die Benachrichtigungen“, „scroll runter“, „tipp auf Einstellungen“ oder „schreib hier hallo“, laut oder im Chat. Android erlaubt das nur über die Bedienungshilfen, also schaltest du es dort ein: Bedienungshilfen › Capri bedient dein Handy. Sie handelt nur, wenn du fragst, liest den Bildschirm nur in dem Moment, um das Genannte zu finden, und behält nichts. Sie handelt nie in Banking- oder Bezahl-Apps, tippt nie in Passwörter und macht nichts auf dem Sperrbildschirm. Bonus: Damit lässt die Bedienungshilfen-Taste von Android (oder ihre schwebende Taste) sie aus dem Nichts über jeder App erscheinen, sogar über Videos oder Spielen, und wieder verschwinden.</string>
     <string name="control_bank">Achtung: Manche Banking-Apps (wie Nu) öffnen nicht, solange eine App Bedienungshilfen an hat. Wenn deine meckert, schalte das hier aus, bevor du sie öffnest.</string>
@@ -1122,6 +1122,7 @@
     <string name="scan_r_type_runs">Es ist ein Programm: Öffne es nur, wenn du der Quelle vertraust</string>
     <string name="scan_r_type_disguised">Der Name tarnt sich als anderer Dateityp</string>
     <string name="music_search_unsupported">Ich habe %1$s geöffnet, aber von hier kann sie keine Lieder suchen. Such dort nach „%2$s“.</string>
+    <string name="music_not_installed">%1$s ist nicht installiert, deshalb habe ich es im Web geöffnet.</string>
     <string name="cast_mirror">Ihr Gesicht füllt jetzt diesen Bildschirm. Ein Fernseher, der dein Handy spiegelt (Smart View, Chromecast …), zeigt es auch: nutze „Mit einem Fernseher verbinden“.</string>
     <string name="cast_connect">Mit einem Fernseher verbinden</string>
     <string name="circle_failed">Ich konnte den Bildschirm nicht einfrieren. Erlaube Capri, deinen Bildschirm zu sehen (Systemabfrage bestätigen), und versuch es erneut.</string>

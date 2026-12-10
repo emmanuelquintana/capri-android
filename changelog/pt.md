@@ -21,6 +21,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **🛠️ Erros corrigidos**
 - **Respostas quando uma IA está cheia:** se ainda não responder, Capri avisa e continua com outra IA disponível ou a gratuita.
 - **Ajustes de voz mais claros:** agora o Capri explica que “Muito rígido” e “Só minha voz” podem não reconhecer você com outro tom, distância, fones ou ruído, e permite voltar ao recomendado com um toque.
+- **Música:** agora você pode pedir músicas à Capri no **YouTube Music** e no **Apple Music** ("toca X no Apple Music", "toca X no YouTube Music"), e escolher qual app toca suas músicas nos Ajustes. Funciona com os apps instalados; se não tiver, abre na web.
 
 ## 1.13.11
 

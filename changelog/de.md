@@ -21,6 +21,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **🛠️ Behobene Fehler**
 - **Antworten bei Überlastung:** Wenn sie weiterhin nicht antwortet, informiert Capri dich und macht mit einer anderen verfügbaren oder der kostenlosen KI weiter.
 - **Klarere Stimmeinstellungen:** Capri erklärt jetzt, dass „Sehr streng“ und „Nur meine Stimme“ dich bei anderem Ton, Abstand, Kopfhörern oder Lärm überhören können, und bringt dich mit einem Tipp zu den empfohlenen Einstellungen zurück.
+- **Musik:** Du kannst Capri jetzt Lieder auf **YouTube Music** und **Apple Music** wünschen („Spiel X auf Apple Music“, „Spiel X auf YouTube Music“) und in den Einstellungen als App auswählen, in der deine Songs laufen. Funktioniert mit den installierten Apps; wenn du sie nicht hast, öffnet es sich im Web.
 
 ## 1.13.11
 

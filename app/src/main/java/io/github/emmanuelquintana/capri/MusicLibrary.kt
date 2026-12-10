@@ -235,7 +235,7 @@ object MusicLibrary {
         }
         "open" -> {
             val url = Uri.parse(args.optString("url"))
-            require(url.scheme == "https" && url.host in setOf("listen.tidal.com", "tidal.com", "www.deezer.com", "open.spotify.com", "developer.spotify.com"))
+            require(url.scheme == "https" && url.host in setOf("listen.tidal.com", "tidal.com", "www.deezer.com", "open.spotify.com", "developer.spotify.com", "music.youtube.com", "music.apple.com"))
             Actions(c, Store(c)).openUrl(url.toString())
         }
         else -> error("unsupported music command")

@@ -446,7 +446,7 @@
     <string name="voice_speak_chat">Đọc to câu trả lời trong chat</string>
     <string name="voice_speak_chat_how">Những gì cô ấy trả lời trong chat (bong bóng và tab Chat) cũng được nói thành tiếng, không chỉ khi bạn nói chuyện với cô ấy. Câu trả lời dài: những câu đầu.</string>
     <string name="settings_musicapp">Bài hát bạn yêu cầu</string>
-    <string name="settings_musicapp_how">Khi bạn nhờ cô ấy phát một bài, nó phát ở đây (Spotify chỉ khi đã cài; nếu không, nó mở trên web).</string>
+    <string name="settings_musicapp_how">Khi bạn nhờ cô ấy phát một bài, nó phát ở đây. Spotify, YouTube Music và Apple Music cũng dùng được (khi đã cài; nếu không, nó mở trên web).</string>
     <string name="control_title">Cô ấy dùng điện thoại giúp bạn</string>
     <string name="control_how">Nhờ cô ấy “Capri, quay lại”, “về màn hình chính”, “mở thông báo”, “cuộn xuống”, “chạm vào Cài đặt” hoặc “gõ vào đây xin chào”, nói thành tiếng hoặc trong chat. Android chỉ cho phép điều này qua Trợ năng, nên bạn bật ở đó: Trợ năng › Capri dùng điện thoại của bạn. Cô ấy chỉ làm khi bạn nhờ, chỉ đọc màn hình lúc đó để tìm thứ bạn nói, và không giữ lại gì. Cô ấy không bao giờ thao tác trong ứng dụng ngân hàng hay thanh toán, không bao giờ gõ vào ô mật khẩu và không làm gì trên màn hình khóa. Thêm nữa: khi bật, nút trợ năng của Android (hoặc nút nổi) làm cô ấy xuất hiện từ hư không trên bất kỳ ứng dụng nào, kể cả video hay game, và ẩn cô ấy lại.</string>
     <string name="control_bank">Lưu ý: một số ứng dụng ngân hàng từ chối mở khi có ứng dụng bật Trợ năng. Nếu của bạn phàn nàn, tắt cái này trước khi mở.</string>
@@ -1118,6 +1118,7 @@
     <string name="scan_r_type_runs">Đây là chương trình: chỉ mở nếu bạn tin nguồn gốc</string>
     <string name="scan_r_type_disguised">Tên giả làm một loại tệp khác</string>
     <string name="music_search_unsupported">Mình đã mở %1$s, nhưng từ đây cô ấy không tìm bài hát được. Hãy tìm “%2$s” trong đó.</string>
+    <string name="music_not_installed">%1$s chưa được cài, nên mình đã mở trên web.</string>
     <string name="cast_mirror">Khuôn mặt cô ấy giờ chiếm cả màn hình này. TV phản chiếu điện thoại (Smart View, Chromecast…) cũng sẽ hiển thị: dùng “Kết nối với TV”.</string>
     <string name="cast_connect">Kết nối với TV</string>
     <string name="circle_failed">Mình không đóng băng được màn hình. Hãy cho phép Capri nhìn màn hình (chấp nhận thông báo của hệ thống) rồi thử lại.</string>
