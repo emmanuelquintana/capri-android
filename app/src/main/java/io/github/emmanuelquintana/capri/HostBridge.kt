@@ -82,6 +82,10 @@ class HostBridge(private val service: CapriService) {
         "apps:review" -> actions.appReview()
         "short:circuit" -> actions.shortCircuit().let { true }
         "msg:share" -> obj(args).let { actions.shareMessage(it.optString("app"), it.optString("pkg").takeIf { p -> p.isNotEmpty() && p != "null" }, it.optString("text")) }
+        // (1.14.0) "mándale a Ana por WhatsApp…": the chat opened with the text ("direct" / "share" / "none", Actions.compose)
+        "msg:compose" -> obj(args).let { actions.compose(it.optString("app"), it.optString("pkg").takeIf { p -> p.isNotEmpty() && p != "null" }, it.optString("number").takeIf { n -> n.isNotEmpty() && n != "null" }, it.optString("text")) }
+        // (1.14.0) "busca X en Amazon / en Google Maps / en la Play Store…" (Actions.search)
+        "search:do" -> obj(args).let { actions.search(it.optString("engine"), it.optString("query")) }
         "saver:set" -> service.setSaving(obj(args).optBoolean("on"))
         // (1.10.0) she uses your phone for you, if you turned it on (ControlService.kt)
         "control:state" -> ControlService.instance != null

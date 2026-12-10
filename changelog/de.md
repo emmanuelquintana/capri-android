@@ -21,6 +21,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Player:** Musik nach Name, Datum oder Interpret sortieren, die Richtung ändern, die Liste mischen und einen Titel oder die ganze Liste wiederholen.
 - **Lokale Musik:** einen ganzen Ordner auswählen, bis zu 2.000 Titel importieren und die Bibliothek bei neuen Dateien aktualisieren.
 - **Player:** kompatible Videos hinzufügen und sie bei ausgeschaltetem Bildschirm nur als Audio hören.
+- **Nachrichten und Suche:** sag „schreib Ana bei WhatsApp, dass ich gleich komme“ oder eine SMS: sie findet die Person in deinen Kontakten, lässt die Nachricht geschrieben stehen und fragt, ob sie sie senden soll; ohne dein Ja sendet sie nichts. Sie sucht auch für dich auf Maps, Google Play, Wikipedia, Amazon, Instagram oder TikTok.
 - **🛠️ Behobene Fehler**
 - Capri schließt sich nicht mehr nach einer Weile von selbst: Ein Fehler in einer Hintergrundaufgabe (Downloads, Ohren, Stimme) reißt nicht mehr die ganze App mit; wenn das Handy Speicher freigibt, gibt Capri Ungenutztes ab; schließt Android sie, kommt sie nach wenigen Minuten zurück (oder eine Benachrichtigung holt sie mit einem Tipp zurück), und wird sie zweimal hintereinander wegen Speicher geschlossen, schaltet sie selbst den Leicht-Modus ein.
 - **Antworten bei Überlastung:** Wenn sie weiterhin nicht antwortet, informiert Capri dich und macht mit einer anderen verfügbaren oder der kostenlosen KI weiter.

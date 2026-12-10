@@ -21,6 +21,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Reprodutor:** ordene a música por nome, data ou artista, inverta a ordem, embaralhe a lista e repita uma faixa ou a lista inteira.
 - **Música local:** escolha uma pasta inteira, importe até 2.000 músicas e atualize a biblioteca quando surgirem arquivos novos.
 - **Reprodutor:** adicione vídeos compatíveis e ouça-os no modo somente áudio, mesmo com a tela apagada.
+- **Mensagens e buscas:** peça «manda pra Ana no WhatsApp que já vou» ou um SMS: ela acha a pessoa nos seus contatos, deixa a mensagem escrita e pergunta se pode enviar; sem o seu sim, não manda nada. Também pesquisa por você no Maps, Google Play, Wikipedia, Amazon, Instagram ou TikTok.
 - **🛠️ Erros corrigidos**
 - A Capri não fecha mais sozinha depois de um tempo: um erro numa tarefa em segundo plano (downloads, ouvidos, voz) não derruba mais o app inteiro; quando o celular libera memória, a Capri solta o que não usa; se o Android a fechar, ela volta em poucos minutos (ou uma notificação a traz de volta com um toque), e se a memória a fechar duas vezes seguidas, ela ativa sozinha o Modo leve.
 - **Respostas quando uma IA está cheia:** se ainda não responder, Capri avisa e continua com outra IA disponível ou a gratuita.
