@@ -1145,4 +1145,5 @@
     <string name="ears_onlyme_nomodel">Téléchargement du modèle de voix (13 Mo)… redis-le dans une minute.</string>
     <string name="chat_generated_image">Image créée. Touchez pour enregistrer ou partager.</string>
     <string name="local_voice_api">Serveur vocal local ou privé</string><string name="local_voice_api_how">Serveur OpenAI facultatif pour la voix. HTTP est limité à ce téléphone (127.0.0.1) ; utilisez HTTPS ailleurs. La clé reste ici.</string><string name="local_voice_url_hint">URL du serveur</string><string name="local_voice_model_hint">Modèle (facultatif)</string><string name="local_voice_key_hint">Clé (facultative)</string><string name="local_voice_save">Enregistrer sur cet appareil</string><string name="local_voice_test">Tester la connexion</string><string name="local_voice_saved">Enregistré sur cet appareil.</string><string name="local_voice_bad_url">Utilisez HTTPS ou http://127.0.0.1 (sans chemin).</string><string name="local_voice_ok">La connexion fonctionne.</string>
+    <string name="watchdog_closed">Capri s'est fermée. Touche pour la ramener.</string>
 </resources>

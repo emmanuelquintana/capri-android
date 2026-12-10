@@ -1154,4 +1154,5 @@
     <string name="local_voice_saved">Guardado en este dispositivo.</string>
     <string name="local_voice_bad_url">Usa HTTPS o http://127.0.0.1 (sin ruta).</string>
     <string name="local_voice_ok">La conexión funciona.</string>
+    <string name="watchdog_closed">Capri se cerró. Toca para traerla de vuelta.</string>
 </resources>
