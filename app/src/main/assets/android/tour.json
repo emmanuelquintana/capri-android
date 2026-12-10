@@ -1,81 +1,181 @@
 {
- "_como": "Vista guiada de lo nuevo (Tour.kt). Para una versión nueva: cambia el id (se muestra una vez por id) y los pasos. target: bar | tab:<chat|news|games|funcs|style|music|settings> | news:<cmds|store> | funcs:scan | style:store | search | settings:<personal|voice|perms|ai|modes|phone|report>. Textos en los 9 idiomas (es/en/fr/pt/ru/vi/ja/de/it) (si falta uno, va en español).",
- "id": "1.15.0",
- "steps": [
-  {
-   "target": "tab:news",
-   "title": {
-    "es": "Noticias y avances",
-    "en": "News and roadmap",
-    "fr": "Actualités et avancées",
-    "pt": "Notícias e avanços",
-    "ru": "Новости и планы",
-    "vi": "Tin tức và tiến độ",
-    "ja": "お知らせと進捗",
-    "de": "Neuigkeiten und Fahrplan",
-    "it": "Novità e tabella di marcia"
-   },
-   "text": {
-    "es": "Aquí abajo ves lo que viene y lo que ya salió, escrito por su creadora.",
-    "en": "Down here you see what's coming and what just came out, written by her creator.",
-    "fr": "En bas, tu vois ce qui arrive et ce qui vient de sortir, écrit par sa créatrice.",
-    "pt": "Aqui embaixo você vê o que vem aí e o que acabou de sair, escrito pela criadora dela.",
-    "ru": "Здесь внизу то, что скоро выйдет и что уже вышло, пишет её создательница.",
-    "vi": "Ở dưới này bạn thấy điều sắp ra mắt và điều vừa ra, do người tạo ra cô ấy viết.",
-    "ja": "下に、これから来るものと出たばかりのことが、作者の言葉で載っています。",
-    "de": "Hier unten siehst du, was kommt und was gerade erschienen ist, geschrieben von ihrer Schöpferin.",
-    "it": "Qui sotto vedi cosa arriverà e cosa è appena uscito, scritto dalla sua creatrice."
-   }
-  },
-  {
-   "target": "tab:music",
-   "title": {
-    "es": "Música como en Spotify",
-    "en": "Music like Spotify",
-    "fr": "La musique comme Spotify",
-    "pt": "Música como no Spotify",
-    "ru": "Музыка как в Spotify",
-    "vi": "Nhạc như Spotify",
-    "ja": "Spotifyのような音楽",
-    "de": "Musik wie bei Spotify",
-    "it": "Musica come su Spotify"
-   },
-   "text": {
-    "es": "Aleatorio, repetir y anterior funcionan igual que en Spotify, y puedes ordenar y elegir carpetas.",
-    "en": "Shuffle, repeat and previous work just like Spotify, and you can sort and pick folders.",
-    "fr": "Aléatoire, répétition et précédent marchent comme sur Spotify, et tu peux trier et choisir des dossiers.",
-    "pt": "Aleatório, repetir e anterior funcionam como no Spotify, e dá para ordenar e escolher pastas.",
-    "ru": "Перемешивание, повтор и «назад» работают как в Spotify, а ещё можно сортировать и выбирать папки.",
-    "vi": "Phát ngẫu nhiên, lặp lại và bài trước hoạt động như Spotify, và bạn có thể sắp xếp, chọn thư mục.",
-    "ja": "シャッフル・リピート・前の曲はSpotifyと同じ動きで、並べ替えやフォルダ選びもできます。",
-    "de": "Zufall, Wiederholen und Zurück funktionieren wie bei Spotify, und du kannst sortieren und Ordner wählen.",
-    "it": "Casuale, ripeti e precedente funzionano come su Spotify, e puoi ordinare e scegliere le cartelle."
-   }
-  },
-  {
-   "target": "settings:personal",
-   "title": {
-    "es": "Su propio ánimo",
-    "en": "Her own mood",
-    "fr": "Sa propre humeur",
-    "pt": "O humor dela",
-    "ru": "Её настроение",
-    "vi": "Tâm trạng riêng",
-    "ja": "彼女自身の気分",
-    "de": "Ihre eigene Stimmung",
-    "it": "Il suo umore"
-   },
-   "text": {
-    "es": "Se alegra, se enoja, se pone triste o se aburre según cómo la trates, y lo actúa con dibujos nuevos. Aquí lo apagas.",
-    "en": "She gets happy, angry, sad or bored depending on how you treat her, and acts it out with new drawings. Turn it off here.",
-    "fr": "Elle se réjouit, se fâche, s'attriste ou s'ennuie selon ta façon de la traiter, avec de nouveaux dessins. Tu peux l'éteindre ici.",
-    "pt": "Ela fica feliz, brava, triste ou entediada conforme você a trata, com desenhos novos. Desligue aqui.",
-    "ru": "Она радуется, сердится, грустит или скучает в зависимости от твоего отношения, с новыми рисунками. Отключается здесь.",
-    "vi": "Cô ấy vui, giận, buồn hoặc chán tùy cách bạn đối xử, với hình vẽ mới. Tắt ở đây.",
-    "ja": "扱い方に応じて喜んだり怒ったり悲しんだり退屈したりし、新しい絵で演じます。ここでオフにできます。",
-    "de": "Sie freut sich, ärgert sich, ist traurig oder gelangweilt, je nachdem, wie du sie behandelst – mit neuen Zeichnungen. Hier schaltest du es aus.",
-    "it": "Si rallegra, si arrabbia, si rattrista o si annoia in base a come la tratti, con disegni nuovi. Qui lo spegni."
-   }
-  }
- ]
+  "_como": "Vista guiada de lo nuevo (Tour.kt). Para una versión nueva: cambia el id (se muestra una vez por id) y los pasos. target: bar | tab:<chat|news|games|funcs|style|music|settings> | news:<cmds|store> | funcs:scan | style:store | search | settings:<personal|voice|perms|ai|modes|phone|report>. Textos en los 9 idiomas (es/en/fr/pt/ru/vi/ja/de/it) (si falta uno, va en español).",
+  "id": "1.15.0",
+  "steps": [
+    {
+      "target": "tab:news",
+      "title": {
+        "es": "Noticias y avances",
+        "en": "News and roadmap",
+        "fr": "Actualités et avancées",
+        "pt": "Notícias e avanços",
+        "ru": "Новости и планы",
+        "vi": "Tin tức và tiến độ",
+        "ja": "お知らせと進捗",
+        "de": "Neuigkeiten und Fahrplan",
+        "it": "Novità e tabella di marcia"
+      },
+      "text": {
+        "es": "Aquí ves lo que viene y lo que ya salió, escrito por su creadora.",
+        "en": "Here you see what's coming and what just came out, written by her creator.",
+        "fr": "Ici, tu vois ce qui arrive et ce qui vient de sortir, écrit par sa créatrice.",
+        "pt": "Aqui você vê o que vem aí e o que acabou de sair, escrito pela criadora dela.",
+        "ru": "Здесь то, что скоро выйдет и что уже вышло, пишет её создательница.",
+        "vi": "Ở đây bạn thấy điều sắp ra mắt và điều vừa ra, do người tạo ra cô ấy viết.",
+        "ja": "これから来るものと出たばかりのことが、作者の言葉で載っています。",
+        "de": "Hier siehst du, was kommt und was gerade erschienen ist, geschrieben von ihrer Schöpferin.",
+        "it": "Qui vedi cosa arriverà e cosa è appena uscito, scritto dalla sua creatrice."
+      }
+    },
+    {
+      "target": "tab:chat",
+      "title": {
+        "es": "Addons de Minecraft",
+        "en": "Minecraft addons",
+        "fr": "Addons Minecraft",
+        "pt": "Addons de Minecraft",
+        "ru": "Аддоны для Minecraft",
+        "vi": "Addon Minecraft",
+        "ja": "Minecraftのアドオン",
+        "de": "Minecraft-Addons",
+        "it": "Addon di Minecraft"
+      },
+      "text": {
+        "es": "Pídele en el chat un mob, un bloque o un objeto para Minecraft y te arma el addon listo para abrir en el juego.",
+        "en": "Ask in the chat for a mob, block or item for Minecraft and she builds the addon, ready to open in the game.",
+        "fr": "Demande dans le chat un mob, un bloc ou un objet pour Minecraft et elle crée l'addon, prêt à ouvrir dans le jeu.",
+        "pt": "Peça no chat um mob, bloco ou item para o Minecraft e ela monta o addon, pronto para abrir no jogo.",
+        "ru": "Попроси в чате моба, блок или предмет для Minecraft, и она соберёт аддон, готовый к открытию в игре.",
+        "vi": "Nhờ cô ấy trong chat tạo một mob, khối hoặc vật phẩm cho Minecraft, cô ấy sẽ làm addon sẵn sàng để mở trong game.",
+        "ja": "チャットでMinecraftのモブ・ブロック・アイテムを頼むと、ゲームで開けるアドオンを作ってくれます。",
+        "de": "Bitte im Chat um einen Mob, Block oder Gegenstand für Minecraft, und sie baut das Addon, bereit zum Öffnen im Spiel.",
+        "it": "Chiedile in chat un mob, un blocco o un oggetto per Minecraft e ti prepara l'addon, pronto da aprire nel gioco."
+      }
+    },
+    {
+      "target": "tab:chat",
+      "title": {
+        "es": "Mensajes y búsquedas por ti",
+        "en": "Messages and searches for you",
+        "fr": "Messages et recherches pour toi",
+        "pt": "Mensagens e buscas por você",
+        "ru": "Сообщения и поиск за тебя",
+        "vi": "Nhắn tin và tìm kiếm giúp bạn",
+        "ja": "メッセージと検索を代わりに",
+        "de": "Nachrichten und Suchen für dich",
+        "it": "Messaggi e ricerche al posto tuo"
+      },
+      "text": {
+        "es": "Dile «mándale un mensaje a…» o «busca…» y lo hace por ti, con su dibujo usando el teléfono.",
+        "en": "Tell her \"send a message to…\" or \"search for…\" and she does it for you, drawn using the phone.",
+        "fr": "Dis-lui « envoie un message à… » ou « cherche… » et elle le fait pour toi, dessinée avec le téléphone.",
+        "pt": "Diga «mande uma mensagem para…» ou «busque…» e ela faz por você, desenhada usando o celular.",
+        "ru": "Скажи «отправь сообщение…» или «найди…», и она сделает это за тебя, а на рисунке будет с телефоном.",
+        "vi": "Nói «nhắn tin cho…» hoặc «tìm…» và cô ấy làm giúp bạn, hình vẽ đang dùng điện thoại.",
+        "ja": "「〜にメッセージを送って」「〜を検索して」と言うと代わりにやってくれます。スマホを使う絵付きです。",
+        "de": "Sag «schick … eine Nachricht» oder «suche …» und sie erledigt es für dich, gezeichnet mit dem Handy.",
+        "it": "Dille «manda un messaggio a…» o «cerca…» e lo fa per te, disegnata mentre usa il telefono."
+      }
+    },
+    {
+      "target": "tab:chat",
+      "title": {
+        "es": "Entiende el audio de videos",
+        "en": "She understands video audio",
+        "fr": "Elle comprend le son des vidéos",
+        "pt": "Ela entende o áudio de vídeos",
+        "ru": "Понимает звук видео",
+        "vi": "Hiểu âm thanh của video",
+        "ja": "動画の音声がわかる",
+        "de": "Sie versteht den Ton von Videos",
+        "it": "Capisce l'audio dei video"
+      },
+      "text": {
+        "es": "Mándale un video o un audio en el chat y te cuenta de qué trata y qué se dice.",
+        "en": "Send her a video or audio in the chat and she tells you what it's about and what's said.",
+        "fr": "Envoie-lui une vidéo ou un audio dans le chat et elle te dit de quoi ça parle et ce qui s'y dit.",
+        "pt": "Envie um vídeo ou áudio no chat e ela conta do que se trata e o que é dito.",
+        "ru": "Отправь ей видео или аудио в чате, и она расскажет, о чём оно и что в нём говорят.",
+        "vi": "Gửi cho cô ấy video hoặc âm thanh trong chat, cô ấy sẽ kể nội dung và những gì được nói.",
+        "ja": "チャットに動画や音声を送ると、内容と話されていることを教えてくれます。",
+        "de": "Schick ihr ein Video oder Audio im Chat und sie erzählt dir, worum es geht und was gesagt wird.",
+        "it": "Mandale un video o un audio in chat e ti racconta di cosa parla e cosa si dice."
+      }
+    },
+    {
+      "target": "tab:music",
+      "title": {
+        "es": "Música como en Spotify",
+        "en": "Music like Spotify",
+        "fr": "La musique comme Spotify",
+        "pt": "Música como no Spotify",
+        "ru": "Музыка как в Spotify",
+        "vi": "Nhạc như Spotify",
+        "ja": "Spotifyのような音楽",
+        "de": "Musik wie bei Spotify",
+        "it": "Musica come su Spotify"
+      },
+      "text": {
+        "es": "Aleatorio, repetir y anterior funcionan igual que en Spotify, y ahora también suena tu música de YouTube Music, Apple Music, Tidal y Amazon Music.",
+        "en": "Shuffle, repeat and previous work just like Spotify, and now your YouTube Music, Apple Music, Tidal and Amazon Music play here too.",
+        "fr": "Aléatoire, répétition et précédent marchent comme sur Spotify, et ta musique de YouTube Music, Apple Music, Tidal et Amazon Music passe aussi ici.",
+        "pt": "Aleatório, repetir e anterior funcionam como no Spotify, e agora sua música do YouTube Music, Apple Music, Tidal e Amazon Music também toca aqui.",
+        "ru": "Перемешивание, повтор и «назад» работают как в Spotify, а ещё здесь играет твоя музыка из YouTube Music, Apple Music, Tidal и Amazon Music.",
+        "vi": "Phát ngẫu nhiên, lặp lại và bài trước hoạt động như Spotify, và nhạc từ YouTube Music, Apple Music, Tidal, Amazon Music cũng phát ở đây.",
+        "ja": "シャッフル・リピート・前の曲はSpotifyと同じ動きで、YouTube Music・Apple Music・Tidal・Amazon Musicの曲もここで流れます。",
+        "de": "Zufall, Wiederholen und Zurück funktionieren wie bei Spotify, und jetzt spielen auch YouTube Music, Apple Music, Tidal und Amazon Music hier.",
+        "it": "Casuale, ripeti e precedente funzionano come su Spotify, e ora qui suona anche la tua musica di YouTube Music, Apple Music, Tidal e Amazon Music."
+      }
+    },
+    {
+      "target": "settings:personal",
+      "title": {
+        "es": "Su propio ánimo",
+        "en": "Her own mood",
+        "fr": "Son propre humeur",
+        "pt": "O humor dela",
+        "ru": "Её собственное настроение",
+        "vi": "Tâm trạng riêng của cô ấy",
+        "ja": "彼女自身の気分",
+        "de": "Ihre eigene Stimmung",
+        "it": "Il suo umore"
+      },
+      "text": {
+        "es": "Se alegra, se enoja, se pone triste o se aburre según cómo la trates, y lo actúa con dibujos nuevos. Aquí lo apagas.",
+        "en": "She gets happy, angry, sad or bored depending on how you treat her, and acts it out with new drawings. You can turn it off here.",
+        "fr": "Elle est joyeuse, fâchée, triste ou s'ennuie selon la façon dont tu la traites, avec de nouveaux dessins. Ici, tu peux le couper.",
+        "pt": "Ela fica feliz, brava, triste ou entediada conforme você a trata, com desenhos novos. Aqui você desliga.",
+        "ru": "Она радуется, злится, грустит или скучает в зависимости от того, как ты с ней обращаешься, с новыми рисунками. Здесь это можно выключить.",
+        "vi": "Cô ấy vui, giận, buồn hoặc chán tùy cách bạn đối xử, với hình vẽ mới. Bạn có thể tắt ở đây.",
+        "ja": "扱い方しだいで、嬉しがったり怒ったり悲しんだり退屈したりし、新しい絵で表現します。ここでオフにできます。",
+        "de": "Sie freut sich, ärgert sich, wird traurig oder langweilt sich, je nachdem, wie du sie behandelst, mit neuen Zeichnungen. Hier schaltest du es aus.",
+        "it": "È felice, arrabbiata, triste o si annoia a seconda di come la tratti, con nuovi disegni. Qui lo spegni."
+      }
+    },
+    {
+      "target": "style:store",
+      "title": {
+        "es": "Tienda de la comunidad: skins y efectos",
+        "en": "Community store: skins and effects",
+        "fr": "Boutique de la communauté : skins et effets",
+        "pt": "Loja da comunidade: skins e efeitos",
+        "ru": "Магазин сообщества: скины и эффекты",
+        "vi": "Cửa hàng cộng đồng: skin và hiệu ứng",
+        "ja": "コミュニティストア：スキンとエフェクト",
+        "de": "Community-Store: Skins und Effekte",
+        "it": "Negozio della comunità: skin ed effetti"
+      },
+      "text": {
+        "es": "Además de skins y accesorios, ahora hay una sección de efectos para Capri, hechos por la comunidad; descarga los que quieras.",
+        "en": "Besides skins and accessories, there's now an effects section for Capri, made by the community; download the ones you like.",
+        "fr": "En plus des skins et accessoires, il y a désormais une section d'effets pour Capri, faits par la communauté ; télécharge ceux que tu veux.",
+        "pt": "Além de skins e acessórios, agora há uma seção de efeitos para a Capri, feitos pela comunidade; baixe os que quiser.",
+        "ru": "Помимо скинов и аксессуаров, теперь есть раздел эффектов для Capri от сообщества; скачивай любые.",
+        "vi": "Ngoài skin và phụ kiện, giờ có mục hiệu ứng cho Capri do cộng đồng làm; tải những cái bạn thích.",
+        "ja": "スキンやアクセサリーに加え、コミュニティ製のエフェクトのコーナーができました。好きなものをダウンロードしましょう。",
+        "de": "Neben Skins und Accessoires gibt es jetzt einen Bereich mit Effekten für Capri, von der Community gemacht; lade herunter, was du magst.",
+        "it": "Oltre a skin e accessori, ora c'è una sezione di effetti per Capri, fatti dalla comunità; scarica quelli che vuoi."
+      }
+    }
+  ]
 }
