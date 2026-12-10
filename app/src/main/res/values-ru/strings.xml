@@ -455,7 +455,7 @@
     <string name="voice_speak_chat">Озвучивать её ответы в чате</string>
     <string name="voice_speak_chat_how">То, что она отвечает в чате (в пузыре и во вкладке «Чат»), тоже звучит вслух, а не только когда ты говоришь с ней. Длинные ответы — первые фразы.</string>
     <string name="settings_musicapp">Песни, которые ты просишь</string>
-    <string name="settings_musicapp_how">Когда ты просишь у неё песню, она играет здесь (Spotify, только если он установлен; иначе откроется в браузере).</string>
+    <string name="settings_musicapp_how">Когда ты просишь у неё песню, она играет здесь. Также работают Spotify, YouTube Music и Apple Music (если установлены; иначе откроется в браузере).</string>
     <string name="control_title">Она управляет телефоном за тебя</string>
     <string name="control_how">Попроси «Капри, назад», «на главный экран», «открой уведомления», «листай вниз», «нажми Настройки» или «напиши здесь привет» — голосом или в её чате. Android разрешает это только через Спецвозможности, поэтому включается там: Спецвозможности › Капри управляет телефоном. Она действует только по твоей просьбе, читает экран только в этот момент, чтобы найти то, что ты назвал(а), и ничего не хранит. Никогда в банковских и платёжных приложениях, никогда в полях пароля и ничего на экране блокировки. Бонус: когда это включено, кнопка спецвозможностей Android (или плавающая кнопка) вызывает её из ниоткуда поверх любого приложения, даже в видео или игре, и снова прячет. Когда это включено, она также может после твоего «да» нажать «Отправить» в приложении сообщений на сообщении, которое написала для тебя (например, «Напиши Ане в WhatsApp, что я уже иду»), и никогда без твоего «да».</string>
     <string name="control_bank">Внимание: некоторые банковские приложения не открываются, пока у любого приложения включены Спецвозможности. Если твоё жалуется, выключи это перед тем, как его открыть.</string>
@@ -1046,6 +1046,37 @@
     <string name="player_redirect">Адрес возврата (Redirect URI)</string>
     <string name="player_services">Другие сервисы</string>
     <string name="player_err">Не удалось выполнить действие.</string>
+    <string name="player_tidal_client">Client ID TIDAL</string>
+    <string name="player_tidal_connect">Подключить TIDAL</string>
+    <string name="player_tidal_wait">Ждём TIDAL…</string>
+    <string name="player_tidal_relink">Подключи TIDAL заново, чтобы увидеть плейлисты.</string>
+    <string name="player_tidal_guide">Как подключить TIDAL</string>
+    <string name="player_tidal_step1">1. Открой панель разработчика TIDAL и создай приложение.</string>
+    <string name="player_tidal_step2">2. В Redirect URIs добавь этот адрес, включи разрешения user.read, collection.read, playlists.read и search.read и сохрани.</string>
+    <string name="player_tidal_step3">3. Скопируй Client ID приложения, вставь ниже и подключи.</string>
+    <string name="player_tidal_dashboard">Открыть панель TIDAL</string>
+    <string name="player_try_again">Не удалось подключиться. Попробуй ещё раз.</string>
+    <string name="player_ytm_client">Client ID Google</string>
+    <string name="player_ytm_secret">Client secret</string>
+    <string name="player_ytm_connect">Подключить YouTube Music</string>
+    <string name="player_ytm_wait">Ждём, когда введёшь код…</string>
+    <string name="player_ytm_code">Открой страницу ниже и введи этот код:</string>
+    <string name="player_open">Открыть</string>
+    <string name="player_ytm_guide">Как подключить YouTube Music</string>
+    <string name="player_ytm_step1">1. Открой Google Cloud console и создай проект.</string>
+    <string name="player_ytm_step2">2. В этом проекте включи YouTube Data API v3.</string>
+    <string name="player_ytm_step3">3. Настрой экран согласия OAuth как «Внешний» и нажми «Опубликовать приложение». Без публикации вход будет истекать каждые 7 дней.</string>
+    <string name="player_ytm_step4">4. В разделе «Учетные данные» создай идентификатор клиента OAuth типа «Телевизоры и устройства с ограниченным вводом».</string>
+    <string name="player_ytm_step5">5. Скопируй Client ID и Client secret, вставь ниже и подключи. Затем введи код, который покажет Capri, на странице google.com/device.</string>
+    <string name="player_ytm_console">Открыть Google Cloud console</string>
+    <string name="player_av_title">Apple Music и Amazon Music</string>
+    <string name="player_av_note">У Apple Music и Amazon Music нет бесплатного доступа к медиатеке, поэтому Capri показывает, что сейчас играет, и управляет этим. Песни из Apple Music можно сохранить в Capri.</string>
+    <string name="player_installed">установлено</string>
+    <string name="player_not_installed">не установлено</string>
+    <string name="player_listen_state">Видеть и управлять тем, что играет: %1$s</string>
+    <string name="player_allowed">разрешено</string>
+    <string name="player_not_allowed">не разрешено</string>
+    <string name="player_listen_open">Разрешить доступ</string>
 
     <!-- (1.14.0) Casa inteligente: Home Assistant -->
     <string name="g_home">Умный дом</string>
@@ -1145,6 +1176,7 @@
     <string name="scan_r_type_runs">Это программа: открывай, только если доверяешь источнику</string>
     <string name="scan_r_type_disguised">Имя выдаёт файл за другой тип</string>
     <string name="music_search_unsupported">Я открыла %1$s, но оттуда она не умеет искать песни. Найди «%2$s» в нём.</string>
+    <string name="music_not_installed">%1$s не установлен, поэтому я открыла его в браузере.</string>
     <string name="cast_mirror">Её лицо теперь на весь этот экран. Телевизор, который дублирует телефон (Smart View, Chromecast…), тоже его покажет: нажми «Подключить к ТВ».</string>
     <string name="cast_connect">Подключить к ТВ</string>
     <string name="circle_failed">Не удалось заморозить экран. Разреши Капри видеть экран (прими запрос системы) и попробуй снова.</string>

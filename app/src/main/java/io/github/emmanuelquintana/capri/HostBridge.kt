@@ -200,7 +200,9 @@ class HostBridge(private val service: CapriService) {
         "open:url" -> actions.openUrl(obj(args).optString("url"))
         "music:explicit-spotify" -> obj(args).optString("query").let { query ->
             // (1.13.4) with another music app chosen, Spotify's account is not used behind its back
+            // (1.14.0) the Settings choice of YouTube Music / Apple Music counts as "other" too, even with no app picked
             val other = store.configString("musicPkg")?.takeIf { it.isNotEmpty() && it != Actions.SPOTIFY }
+                ?: store.configString("musicApp")?.takeIf { it in MusicApps.EXTERNAL }
             if (other == null && Spotify.connected(service)) {
                 val id = Spotify.search(service, query).optJSONObject(0)?.optString("id")
                 if (id.isNullOrEmpty()) false else {
@@ -221,6 +223,8 @@ class HostBridge(private val service: CapriService) {
         }
         "music:request" -> obj(args).let { MusicLibrary.perform(service, it.optString("query"), it.optBoolean("play")) }
         "music:external" -> obj(args).let { MusicLibrary.call(service, "open", it); true }
+        // (1.14.0, community: "YouTube Music y Apple Music") a song in that service's app (or its search, see Actions.playSong)
+        "music:app" -> obj(args).let { actions.playSong(it.optString("query"), it.optString("service")) }
         "app:open" -> actions.openApp()
 
         // the phone itself

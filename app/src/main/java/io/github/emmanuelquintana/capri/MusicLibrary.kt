@@ -120,9 +120,12 @@ object MusicLibrary {
         }
     }
 
+    private val SERVICES = setOf("local", "spotify", "tidal", "ytmusic", "applemusic", "amazon")
+    private val STREAMS = setOf("tidal", "ytmusic", "applemusic", "amazon")
+
     fun source(c: Context) = prefs(c).getString("source", null)
     fun setSource(c: Context, source: String) {
-        if (source in setOf("local", "spotify")) { prefs(c).edit().putString("source", source).apply(); Account.changed(c) }
+        if (source in SERVICES) { prefs(c).edit().putString("source", source).apply(); Account.changed(c) }
     }
 
     private fun key(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
@@ -181,6 +184,10 @@ object MusicLibrary {
             Spotify.control(c, action)
             return true
         }
+        // (1.14.0) Tidal, YouTube Music, Apple Music, Amazon Music: their own app's media session
+        source(c)?.takeIf { it in STREAMS }?.let { svc ->
+            if (!MusicService.now().optBoolean("playing") && MusicSession.control(c, svc, action)) return true
+        }
         if (MusicService.now().optString("id").isEmpty()) return false
         return MusicService.send(c, action)
     }
@@ -217,6 +224,52 @@ object MusicLibrary {
         }
         "control" -> check(MusicService.send(c, args.optString("action"), ms = args.optLong("ms")))
         "remove" -> remove(c, args.optString("id"))
+        "svc-status" -> svcStatus(c, args.optString("service"))
+        "svc-connect" -> {
+            when (args.optString("service")) {
+                "tidal" -> Tidal.connect(c, args.optString("client"))
+                "ytmusic" -> YtMusic.connect(c, args.optString("client"), args.optString("secret"))
+                else -> error("service")
+            }
+            true
+        }
+        "svc-disconnect" -> {
+            when (args.optString("service")) { "tidal" -> Tidal.disconnect(c); "ytmusic" -> YtMusic.disconnect(c) }
+            true
+        }
+        "svc-search" -> args.optString("query").let { q ->
+            when (args.optString("service")) {
+                "tidal" -> Tidal.search(c, q); "ytmusic" -> YtMusic.search(c, q)
+                "applemusic" -> AppleMusic.search(c, q); "amazon" -> AmazonMusic.search(c, q)
+                else -> error("service")
+            }
+        }
+        "svc-playlists" -> when (args.optString("service")) {
+            "tidal" -> Tidal.playlists(c); "ytmusic" -> YtMusic.playlists(c); "applemusic" -> AppleMusic.playlists(c)
+            else -> JSONArray()
+        }
+        "svc-tracks" -> args.optString("list").let { l ->
+            when (args.optString("service")) {
+                "tidal" -> Tidal.listTracks(c, l); "ytmusic" -> YtMusic.listTracks(c, l); "applemusic" -> AppleMusic.listTracks(c, l)
+                else -> JSONArray()
+            }
+        }
+        "svc-play" -> {
+            val id = args.optString("id"); val list = args.optString("list")
+            when (args.optString("service")) {
+                "tidal" -> Tidal.play(c, id, list); "ytmusic" -> YtMusic.play(c, id, list)
+                "applemusic" -> AppleMusic.play(c, id, args.optString("url"))
+                else -> error("service")
+            }
+            MusicService.send(c, "stop")
+            runCatching { if (Spotify.connected(c)) Spotify.control(c, "pause") }
+            setSource(c, args.optString("service"))
+        }
+        "svc-state" -> MusicSession.state(c, args.optString("service"))
+        "svc-control" -> MusicSession.control(c, args.optString("service"), args.optString("action"), args.optLong("ms"))
+        "svc-save" -> { AppleMusic.save(c, args); true }
+        "svc-unsave" -> { AppleMusic.unsave(c, args.optString("id")); true }
+        "svc-listener" -> { MusicSession.openListenerSettings(c); true }
         "spotify-status" -> Spotify.status(c)
         "spotify-connect" -> Spotify.connect(c, args.optString("client"))
         "spotify-disconnect" -> Spotify.disconnect(c)
@@ -241,9 +294,17 @@ object MusicLibrary {
         }
         "open" -> {
             val url = Uri.parse(args.optString("url"))
-            require(url.scheme == "https" && url.host in setOf("listen.tidal.com", "tidal.com", "www.deezer.com", "open.spotify.com", "developer.spotify.com"))
+            require(url.scheme == "https" && url.host in setOf("listen.tidal.com", "tidal.com", "www.deezer.com", "open.spotify.com", "developer.spotify.com", "music.youtube.com", "music.apple.com", "music.amazon.com"))
             Actions(c, Store(c)).openUrl(url.toString())
         }
         else -> error("unsupported music command")
     }
+
+    private fun svcStatus(c: Context, service: String): JSONObject = when (service) {
+        "tidal" -> Tidal.status(c)
+        "ytmusic" -> YtMusic.status(c)
+        "applemusic" -> AppleMusic.status(c)
+        "amazon" -> AmazonMusic.status(c)
+        else -> error("service")
+    }.put("installed", MusicSession.installed(c, service)).put("access", MusicSession.listening(c))
 }

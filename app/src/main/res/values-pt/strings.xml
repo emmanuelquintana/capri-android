@@ -454,7 +454,7 @@
     <string name="voice_speak_chat">Ler em voz alta as respostas do chat</string>
     <string name="voice_speak_chat_how">O que ela te responde no chat (a bolha e a aba Chat) também é dito em voz alta, não só quando você fala com ela. Respostas longas: as primeiras frases.</string>
     <string name="settings_musicapp">As músicas que você pedir</string>
-    <string name="settings_musicapp_how">Quando você pede uma música, ela toca aqui (Spotify só se estiver instalado; se não, abre na web).</string>
+    <string name="settings_musicapp_how">Quando você pede uma música, ela toca aqui. Spotify, YouTube Music e Apple Music também funcionam (se estiverem instalados; se não, abre na web).</string>
     <string name="control_title">Ela usa seu celular por você</string>
     <string name="control_how">Peça «Capri, volta», «vai pro início», «abre as notificações», «desce», «toca em Configurações» ou «escreve aqui oi», em voz alta ou no chat dela. O Android só permite isso pela Acessibilidade, então se ativa lá: Acessibilidade › Capri usa seu celular. Ela só age quando você pede, lê a tela só naquele momento pra achar o que você falou e não guarda nada. Nunca age em apps de banco ou pagamento, nunca escreve em senhas e não faz nada com a tela bloqueada. Extra: com isto ativado, o botão de acessibilidade do Android (ou o botão flutuante) faz ela aparecer do nada em qualquer app, até vendo vídeos ou jogando, e esconde de novo. Com isto ativado, ela também pode, depois que você disser sim, tocar em «Enviar» no app de mensagens numa mensagem que ela escreveu pra você (por exemplo «Manda pra Ana no WhatsApp que já vou»), e nunca sem o seu sim.</string>
     <string name="control_bank">Atenção: alguns apps de banco (como o Nubank) não abrem enquanto qualquer app tiver Acessibilidade ativada. Se o seu reclamar, desative isto antes de abrir.</string>
@@ -1039,6 +1039,37 @@
     <string name="player_redirect">Endereço de retorno (Redirect URI)</string>
     <string name="player_services">Outros serviços</string>
     <string name="player_err">Não foi possível concluir a ação.</string>
+    <string name="player_tidal_client">ID do cliente TIDAL</string>
+    <string name="player_tidal_connect">Conectar TIDAL</string>
+    <string name="player_tidal_wait">Aguardando o TIDAL…</string>
+    <string name="player_tidal_relink">Reconecte o TIDAL para ver suas playlists.</string>
+    <string name="player_tidal_guide">Como conectar o TIDAL</string>
+    <string name="player_tidal_step1">1. Abra o painel de desenvolvedores do TIDAL e crie um app.</string>
+    <string name="player_tidal_step2">2. Em Redirect URIs, adicione este endereço, ative as permissões user.read, collection.read, playlists.read e search.read, e salve.</string>
+    <string name="player_tidal_step3">3. Copie o Client ID do seu app, cole abaixo e conecte.</string>
+    <string name="player_tidal_dashboard">Abrir painel do TIDAL</string>
+    <string name="player_try_again">Não foi possível conectar. Tente de novo.</string>
+    <string name="player_ytm_client">ID do cliente Google</string>
+    <string name="player_ytm_secret">Client secret</string>
+    <string name="player_ytm_connect">Conectar YouTube Music</string>
+    <string name="player_ytm_wait">Aguardando você digitar o código…</string>
+    <string name="player_ytm_code">Abra a página abaixo e digite este código:</string>
+    <string name="player_open">Abrir</string>
+    <string name="player_ytm_guide">Como conectar o YouTube Music</string>
+    <string name="player_ytm_step1">1. Abra o Google Cloud console e crie um projeto.</string>
+    <string name="player_ytm_step2">2. Nesse projeto, ative a YouTube Data API v3.</string>
+    <string name="player_ytm_step3">3. Configure a tela de consentimento OAuth como Externo e toque em Publicar o app. Sem publicar, o login expira a cada 7 dias.</string>
+    <string name="player_ytm_step4">4. Em Credenciais, crie um ID do cliente OAuth do tipo “TVs e dispositivos de entrada limitada”.</string>
+    <string name="player_ytm_step5">5. Copie o Client ID e o Client secret, cole abaixo e conecte. Depois digite o código que a Capri mostra em google.com/device.</string>
+    <string name="player_ytm_console">Abrir Google Cloud console</string>
+    <string name="player_av_title">Apple Music e Amazon Music</string>
+    <string name="player_av_note">Apple Music e Amazon Music não têm acesso gratuito à sua biblioteca, então a Capri mostra o que está tocando e controla a reprodução. As músicas do Apple Music podem ser salvas na Capri.</string>
+    <string name="player_installed">instalado</string>
+    <string name="player_not_installed">não instalado</string>
+    <string name="player_listen_state">Ver e controlar o que toca: %1$s</string>
+    <string name="player_allowed">permitido</string>
+    <string name="player_not_allowed">não permitido</string>
+    <string name="player_listen_open">Permitir acesso</string>
 
     <!-- (1.14.0) Casa inteligente: Home Assistant -->
     <string name="g_home">Casa inteligente</string>
@@ -1138,6 +1169,7 @@
     <string name="scan_r_type_runs">É um programa: só abra se confiar na origem</string>
     <string name="scan_r_type_disguised">O nome finge ser outro tipo de arquivo</string>
     <string name="music_search_unsupported">Abri %1$s, mas ele não sabe buscar músicas daqui. Procure “%2$s” lá.</string>
+    <string name="music_not_installed">%1$s não está instalado, então abri na web.</string>
     <string name="cast_mirror">O rosto dela agora ocupa esta tela. Uma TV que espelha seu celular (Smart View, Chromecast…) também mostra: use “Conectar a uma TV”.</string>
     <string name="cast_connect">Conectar a uma TV</string>
     <string name="circle_failed">Não consegui congelar a tela. Permita que a Capri veja sua tela (aceite o aviso do sistema) e tente de novo.</string>

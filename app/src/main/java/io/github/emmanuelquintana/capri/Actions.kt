@@ -106,7 +106,7 @@ class Actions(private val context: Context, private val store: Store) {
     private fun preferred(uri: Uri): String? {
         val host = (uri.host ?: "").lowercase()
         val key = when {
-            host == "music.youtube.com" || host.endsWith("spotify.com") || uri.scheme == "spotify" || host.endsWith("deezer.com") || host.endsWith("tidal.com") -> "musicPkg"
+            host == "music.youtube.com" || host == "music.apple.com" || host.endsWith("spotify.com") || uri.scheme == "spotify" || host.endsWith("deezer.com") || host.endsWith("tidal.com") -> "musicPkg"
             host.endsWith("youtube.com") || host == "youtu.be" -> "videoPkg"
             else -> return null
         }
@@ -118,7 +118,7 @@ class Actions(private val context: Context, private val store: Store) {
      * (what the Assistant uses: "pon X en Spotify"), aimed at Spotify, which looks it up and plays it.
      * False when Spotify isn't there or won't take it (her page then opens the search, as before).
      */
-    fun playSong(query: String): Boolean {
+    fun playSong(query: String, service: String? = null): Boolean {
         val q = query.trim().take(200)
         if (q.isEmpty()) return false
         fun intent(pkg: String?) = Intent(android.provider.MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH)
@@ -126,11 +126,30 @@ class Actions(private val context: Context, private val store: Store) {
             .putExtra(android.app.SearchManager.QUERY, q)
             .putExtra(android.provider.MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/*")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        val chosen = store.configString("musicPkg")?.takeIf { installed(it) }
+        // (1.14.0, community: "pon X en YouTube Music" / "en Apple Music") the service named: its app, else its search in the web
+        val named = service?.takeIf { it in MusicApps.EXTERNAL }
+        val namedPkg = named?.let { MusicApps.pkgFor(it) }
+        if (named != null && namedPkg != null && !installed(namedPkg)) {
+            runCatching { openUrl(MusicApps.searchUrl(named, q)) }
+            toast(context.getString(R.string.music_not_installed, MusicApps.label(named)))
+            return true
+        }
+        val chosen = namedPkg
+            ?: store.configString("musicPkg")?.takeIf { installed(it) }
+            // (1.14.0) the Settings choice alone (no app picked): YouTube Music / Apple Music by its package
+            ?: store.configString("musicApp")?.takeIf { it in MusicApps.EXTERNAL }?.let { MusicApps.pkgFor(it) }?.takeIf { installed(it) }
         // (1.13.4, community: "le pido música de un artista y solo abre YouTube") the app you chose first, whichever it is
         // (any music app that takes "play from search"), then the phone's own music app; never YouTube from here
-        val tries = listOfNotNull(chosen ?: SPOTIFY.takeIf { installed(it) }, defaultMusicPkg()).distinct()
+        // (an explicit YouTube Music / Apple Music never hands the song to another app)
+        val tries = if (named != null) listOfNotNull(chosen) else listOfNotNull(chosen ?: SPOTIFY.takeIf { installed(it) }, defaultMusicPkg()).distinct()
         for (pkg in tries) if (runCatching { context.startActivity(intent(pkg)) }.isSuccess) return true
+        // (1.14.0) it won't search from here: its own search page opens in that app
+        chosen?.let { pkg ->
+            val svc = MusicApps.serviceForPkg(pkg)?.takeIf { it in MusicApps.EXTERNAL }
+            if (svc != null && runCatching {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(MusicApps.searchUrl(svc, q))).setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }.isSuccess) return true
+        }
         // it won't search from here: its app opens and she says so (never a silent nothing)
         val open = chosen ?: defaultMusicPkg()
         if (open != null) {
