@@ -118,8 +118,11 @@ enum SkinStore {
         return json?["skins"] as? [[String: Any]]
     }
 
-    /// El archivo que la capa web pide en /skins/<nombre>: index.json o <id>.png, nunca otra cosa.
+    /// El archivo que la capa web pide en /skins/<nombre>: index.json, fx.json (FxStore) o <id>.png, nunca otra cosa.
     static func servedFile(_ name: String) -> URL? {
+        if name == "fx.json" {
+            return FxStore.servedFile(name)
+        }
         if name == "index.json" {
             return FileManager.default.fileExists(atPath: indexURL.path) ? indexURL : nil
         }

@@ -10,6 +10,8 @@ enum ClosetPage {
     static func setUp(_ session: PageSession) {
         session.text("config", JSONText.make(config()))
         session.text("skins", SkinStore.listJSON())
+        // (1.15.0) los efectos de la comunidad: bridge.fxList() en la tienda (la página también lee /skins/fx.json)
+        session.text("fxList", FxStore.listJSON())
         session.text("device", SkinStore.device())
         // (la beta de Android con skins de prueba no existe en iOS)
         session.flag("test", false)
@@ -50,6 +52,29 @@ enum ClosetPage {
             SkinStore.drop(PageArgs.string(args, 0))
             await MainActor.run {
                 session?.set(text: "skins", SkinStore.listJSON())
+            }
+            return NSNull()
+        }
+
+        // (1.15.0) Efectos de la comunidad: como skinAdd, pero sin bajar nada; responde window.__capriFxDone(id, error).
+        session.forward("fxAdd") { [weak session] args in
+            let meta = PageArgs.object(args, 0)
+            let id = meta["id"] as? String ?? ""
+            Task {
+                let error = FxStore.add(meta)
+                await MainActor.run {
+                    session?.set(text: "fxList", FxStore.listJSON())
+                    let reason = error.map { CapriBridge.jsString($0) } ?? "null"
+                    session?.run("window.__capriFxDone && window.__capriFxDone(\(CapriBridge.jsString(id)), \(reason))")
+                }
+            }
+            return NSNull()
+        }
+
+        session.forward("fxDrop") { [weak session] args in
+            FxStore.drop(PageArgs.string(args, 0))
+            await MainActor.run {
+                session?.set(text: "fxList", FxStore.listJSON())
             }
             return NSNull()
         }
