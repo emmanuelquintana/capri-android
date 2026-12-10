@@ -701,11 +701,11 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
     const ids = selectedList === 'favorites' ? collections.favorites : selected?.tracks;
     const candidates = ids ? ids.map((id) => items.find((track) => track.id === id)).filter(Boolean) : visibleItems();
-    const ids = orderItems(candidates).map((track) => track.id);
-    if (!order.shuffle) return ids;
-    const rest = ids.filter((id) => id !== first);
+    const sorted = orderItems(candidates).map((track) => track.id);
+    if (!order.shuffle) return sorted;
+    const rest = sorted.filter((id) => id !== first);
     for (let i = rest.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
-    return first && ids.includes(first) ? [first, ...rest] : rest;
+    return first && sorted.includes(first) ? [first, ...rest] : rest;
   };
   // shuffle or repeat pressed while something plays: the songs after this one change, this one keeps going
   const requeue = () => {
