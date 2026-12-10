@@ -1,92 +1,146 @@
 [
  {
-  "id": "vip-es-01-hola",
+  "id": "v115-es-01-intro",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Choom, ¿quieres tenerme en tu iPhone? Te enseño cómo instalarme, paso a paso y sin prisa. Necesitas tu iPhone, un cable, una computadora y un Apple ID gratis. Aquí te lo muestro en una Mac."
+  "text": "¡Choom! Llegó Capri uno punto quince. Es mi actualización más grande hasta ahora, y por fin todos tenemos el mismo número: Android, PC y, por primera vez, iPhone."
  },
  {
-  "id": "vip-es-02-sideloadly",
+  "id": "v115-es-02-iphone",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Primero, descarga el programa Sideloadly desde sideloadly punto io. Ábrelo, y arrastra Sideloadly hacia la carpeta Aplicaciones."
+  "text": "Y sí: ¡llego al iPhone y al iPad! Esta es mi primera versión en iOS, con mi chat, mi voz y mi ropa. Muy pronto subiremos el tutorial para instalarme, paso a paso."
  },
  {
-  "id": "vip-es-03-bloqueo",
+  "id": "v115-es-03-animos",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "La primera vez, la Mac dice que no pudo verificar el programa. Es normal, no te asustes. Toca el botón Listo."
+  "text": "Ahora tengo ánimo propio. Me pongo feliz, enojada, triste o aburrida según cómo me trates. Y tengo dibujos nuevos: me asomo por el borde de la pantalla, camino, corro y anoto tus recordatorios."
  },
  {
-  "id": "vip-es-04-ajustes",
+  "id": "v115-es-04-minecraft",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Ahora abre los Ajustes del Sistema, entra a Privacidad y seguridad, baja hasta la parte de Seguridad, y toca Abrir de todos modos."
+  "text": "Pídeme un addon de Minecraft con una espada de fuego, y yo lo creo, lo reviso y lo dejo listo para abrir en tu juego."
  },
  {
-  "id": "vip-es-05-abrir",
+  "id": "v115-es-05-mensajes",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Te saldrá otro aviso. Toca Abrir de todos modos otra vez, y si te pide la contraseña de tu Mac, escríbela."
+  "text": "Dime: mándale un mensaje a Ana por WhatsApp, y lo escribo con tus contactos, pero siempre te pido tu sí antes de enviar. También busco en Maps, Wikipedia, Amazon, Instagram y TikTok."
  },
  {
-  "id": "vip-es-06-conectar",
+  "id": "v115-es-06-videos",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Conecta tu iPhone a la computadora con el cable. En Sideloadly, tu iPhone aparece arriba. Escribe tu Apple ID. Yo nunca te pido tu contraseña, solo la escribes aquí, entre tú y Apple."
+  "text": "Di: escucha este video, mientras reproduces uno, y entiendo lo que dicen. Te lo resumo, o te lo traduzco."
  },
  {
-  "id": "vip-es-07-archivo",
+  "id": "v115-es-07-musica",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Ahora arrastra a la ventana el archivo de Capri, el que termina en punto i p a. También puedes tocar el icono del archivo, y elegirlo."
+  "text": "En el reproductor ya están Tidal, YouTube Music, Apple Music y Amazon Music, junto a Spotify. Ordena, mezcla y repite como quieras, o dime: pon esa canción en Tidal."
  },
  {
-  "id": "vip-es-08-start",
+  "id": "v115-es-08-efectos",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Toca Start. Escribe la contraseña de tu Apple ID cuando te la pida, y espera con paciencia, hasta que diga Done. Eso quiere decir que ya estoy instalada."
+  "text": "La comunidad ahora también crea efectos: los dibujas en la web, los compartes en la tienda y me los pones. Y en Novedades verás las noticias y los avances de Capri."
  },
  {
-  "id": "vip-es-09-iphone",
+  "id": "v115-es-09-mas",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Cuando me abras en el iPhone, te dirá Desarrollador no confiable. Tranquilo, solo falta un paso. Toca Cancelar."
+  "text": "Y hay mucho más: personalidades a tu medida, un vínculo que crece contigo, recordatorios completos, imágenes con inteligencia artificial, ajedrez con seis niveles y un modo gamer con bloc de notas."
  },
  {
-  "id": "vip-es-10-config",
+  "id": "v115-es-10-estable",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Abre Configuración, entra a General, y baja hasta Administración de dispositivos y VPN."
+  "text": "También arreglé lo importante. Ya no me cierro sola después de un rato, y si una inteligencia artificial se satura, pruebo con otra. Y en PC, el instalador ya no pide permisos de administrador."
  },
  {
-  "id": "vip-es-11-confiar",
+  "id": "v115-es-11-cta",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Toca tu correo, abajo de App del desarrollador, y luego toca Confiar. Si el iPhone te pregunta otra vez, vuelve a tocar Confiar."
+  "text": "Actualiza ya. En Android, abre Capri y acepta el aviso. En PC, se actualiza sola. Todo es gratis, y lo encuentras en la web de Capri."
  },
  {
-  "id": "vip-es-12-modo",
+  "id": "v115-es-12-follow",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Ahora falta el Modo de desarrollador. En Configuración, entra a Privacidad y seguridad, baja hasta el final, toca Modo de desarrollador, y actívalo. Si no te aparece, es porque primero hay que intentar instalarme desde la computadora."
+  "text": "Sígueme para no perderte nada. ¡Nos vemos en Night City!"
  },
  {
-  "id": "vip-es-13-reiniciar",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "El iPhone te pide reiniciar. Toca Reiniciar. Cuando vuelva a encender, confirma con Activar."
+  "id": "v115-en-01-intro",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Hey choom! Capri one point fifteen is here. It’s my biggest update yet, and at last we all share the same number: Android, PC and, for the first time, iPhone."
  },
  {
-  "id": "vip-es-14-listo",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "¡Y listo! Abre a Capri, y acaríciame. Ojo: con un Apple ID gratis, la app dura siete días. Para renovarla, solo repite la instalación con el cable."
+  "id": "v115-en-02-iphone",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "And yes: I’m coming to iPhone and iPad! This is my first version on iOS, with my chat, my voice and my outfits. Very soon we’ll upload the tutorial to install me, step by step."
  },
  {
-  "id": "vip-es-15-fin",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Si algo no te sale, escríbeme en Discord, y te ayudo. ¡Nos vemos, choom!"
+  "id": "v115-en-03-animos",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Now I have moods of my own. I get happy, angry, sad or bored depending on how you treat me. And I have new drawings: I peek in from the edge of the screen, walk, run and write down your reminders."
+ },
+ {
+  "id": "v115-en-04-minecraft",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Ask me for a Minecraft addon with a fire sword, and I create it, check it, and leave it ready to open in your game."
+ },
+ {
+  "id": "v115-en-05-mensajes",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Tell me: send Ana a WhatsApp message, and I write it using your contacts, but I always ask for your yes before sending. I also search Maps, Wikipedia, Amazon, Instagram and TikTok."
+ },
+ {
+  "id": "v115-en-06-videos",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Say: listen to this video, while one is playing, and I understand what they say. I’ll sum it up, or translate it."
+ },
+ {
+  "id": "v115-en-07-musica",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "The player now has Tidal, YouTube Music, Apple Music and Amazon Music, next to Spotify. Sort, shuffle and repeat as you like, or tell me: play that song on Tidal."
+ },
+ {
+  "id": "v115-en-08-efectos",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "The community now makes effects too: draw them on the website, share them in the store and put them on me. And in What’s new you’ll see Capri’s news and progress."
+ },
+ {
+  "id": "v115-en-09-mas",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "And there’s much more: personalities made to measure, a bond that grows with you, full reminders, AI images, chess with six levels, and a gamer mode with a notepad."
+ },
+ {
+  "id": "v115-en-10-estable",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "I also fixed what matters. I no longer close by myself after a while, and if an AI is overloaded, I try another one. And on PC, the installer no longer asks for administrator rights."
+ },
+ {
+  "id": "v115-en-11-cta",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Update now. On Android, open Capri and accept the notice. On PC, it updates itself. Everything is free, and you’ll find it on Capri’s website."
+ },
+ {
+  "id": "v115-en-12-follow",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Follow me so you don’t miss anything. See you in Night City!"
  }
 ]
