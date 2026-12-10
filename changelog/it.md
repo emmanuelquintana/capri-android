@@ -23,13 +23,13 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Musica locale:** scegli una cartella intera, importa fino a 2.000 brani e aggiorna la libreria quando arrivano nuovi file.
 - **Lettore:** aggiungi video compatibili e ascoltali in modalità solo audio anche a schermo spento.
 - **Messaggi e ricerche:** chiedile «mandale su WhatsApp che arrivo» o un SMS: trova la persona nei tuoi contatti, lascia il messaggio scritto e ti chiede se inviarlo; senza il tuo sì non manda niente. Cerca anche per te su Maps, Google Play, Wikipedia, Amazon, Instagram o TikTok.
+- **Musica:** ora puoi chiedere a Capri canzoni su **YouTube Music** e **Apple Music** («metti X su Apple Music», «metti X su YouTube Music») e scegliere in Impostazioni l’app in cui suonano le tue canzoni. Funziona con le app installate; se non ce l’hai, si apre sul web.
+- **Lettore:** Tidal, YouTube Music, Apple Music e Amazon Music ora sono nel lettore insieme a Spotify: vedi cosa suona, metti in pausa, passa al brano successivo e avanza da Capri. Con Tidal e YouTube Music colleghi l’account e vedi playlist e brani; con Apple Music cerchi e salvi brani in Capri; con Amazon Music apri la sua ricerca. Per vedere e controllare la riproduzione, consenti l’accesso alle notifiche.
+- **Musica a voce:** ora puoi dire «metti X su Tidal» o «metti X su Amazon Music», e nelle impostazioni scegli l’app usata quando dici solo «metti X» (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music o Spotify).
 - **🛠️ Bug corretti**
 - Capri non si chiude più da sola dopo un po': un errore in un'attività in background (download, orecchie, voce) non manda più giù tutta l'app; quando il telefono libera memoria, Capri lascia ciò che non usa; se Android la chiude, torna in pochi minuti (o una notifica la riporta con un tocco), e se la memoria la chiude due volte di fila attiva da sola la modalità leggera.
 - **Risposte quando un’IA è sovraccarica:** se non risponde ancora, Capri avvisa e continua con un’altra IA disponibile o con quella gratuita.
 - **Impostazioni vocali più chiare:** Capri ora spiega che «Molto severo» e «Solo la mia voce» possono non riconoscerti con un tono, una distanza, cuffie o rumore diversi, e permette di tornare alle impostazioni consigliate con un tocco.
-- **Musica:** ora puoi chiedere a Capri canzoni su **YouTube Music** e **Apple Music** («metti X su Apple Music», «metti X su YouTube Music») e scegliere in Impostazioni l’app in cui suonano le tue canzoni. Funziona con le app installate; se non ce l’hai, si apre sul web.
-- **Lettore:** Tidal, YouTube Music, Apple Music e Amazon Music ora sono nel lettore insieme a Spotify: vedi cosa suona, metti in pausa, passa al brano successivo e avanza da Capri. Con Tidal e YouTube Music colleghi l’account e vedi playlist e brani; con Apple Music cerchi e salvi brani in Capri; con Amazon Music apri la sua ricerca. Per vedere e controllare la riproduzione, consenti l’accesso alle notifiche.
-- **Musica a voce:** ora puoi dire «metti X su Tidal» o «metti X su Amazon Music», e nelle impostazioni scegli l’app usata quando dici solo «metti X» (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music o Spotify).
 
 ## 1.13.11
 
