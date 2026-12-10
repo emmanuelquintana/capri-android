@@ -20,6 +20,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Musica locale:** scegli una cartella intera, importa fino a 2.000 brani e aggiorna la libreria quando arrivano nuovi file.
 - **Lettore:** aggiungi video compatibili e ascoltali in modalità solo audio anche a schermo spento.
 - **🛠️ Bug corretti**
+- Capri non si chiude più da sola dopo un po': un errore in un'attività in background (download, orecchie, voce) non manda più giù tutta l'app; quando il telefono libera memoria, Capri lascia ciò che non usa; se Android la chiude, torna in pochi minuti (o una notifica la riporta con un tocco), e se la memoria la chiude due volte di fila attiva da sola la modalità leggera.
 - **Risposte quando un’IA è sovraccarica:** se non risponde ancora, Capri avvisa e continua con un’altra IA disponibile o con quella gratuita.
 - **Impostazioni vocali più chiare:** Capri ora spiega che «Molto severo» e «Solo la mia voce» possono non riconoscerti con un tono, una distanza, cuffie o rumore diversi, e permette di tornare alle impostazioni consigliate con un tocco.
 

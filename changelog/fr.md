@@ -20,6 +20,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Musique locale :** choisis un dossier entier, importe jusqu’à 2 000 titres et actualise la bibliothèque quand de nouveaux fichiers arrivent.
 - **Lecteur :** ajoute des vidéos compatibles et écoute-les en mode audio seul, même écran éteint.
 - **🛠️ Bugs corrigés**
+- Capri ne se ferme plus toute seule au bout d'un moment : une erreur dans une tâche de fond (téléchargements, oreilles, voix) n'arrête plus toute l'app ; si le téléphone libère de la mémoire, Capri lâche ce qu'elle n'utilise pas ; si Android la ferme, elle revient en quelques minutes (ou une notification la ramène d'un toucher), et si la mémoire la ferme deux fois de suite, elle active seule le mode léger.
 - **Réponses quand une IA est saturée :** si elle ne répond toujours pas, Capri te prévient et continue avec une autre IA disponible ou la gratuite.
 - **Réglages de voix plus clairs :** Capri explique maintenant que « Très strict » et « Seulement ma voix » peuvent ne pas te reconnaître avec un ton, une distance, des écouteurs ou un bruit différents, et permet de revenir aux réglages recommandés en un toucher.
 

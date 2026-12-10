@@ -20,6 +20,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Nhạc trong máy:** chọn cả thư mục, nhập tối đa 2.000 bài hát và tự cập nhật thư viện khi có tệp mới.
 - **Trình phát:** thêm video tương thích và nghe ở chế độ chỉ âm thanh ngay cả khi tắt màn hình.
 - **🛠️ Lỗi đã sửa**
+- Capri không còn tự đóng sau một lúc: lỗi ở tác vụ nền (tải xuống, đôi tai, giọng nói) không làm sập cả ứng dụng; khi điện thoại giải phóng bộ nhớ, Capri bỏ những gì không dùng; nếu Android đóng cô ấy, cô ấy quay lại sau vài phút (hoặc một thông báo đưa cô ấy về chỉ với một chạm), và nếu bị đóng hai lần liên tiếp vì bộ nhớ, cô ấy tự bật Chế độ nhẹ.
 - **Trả lời khi AI quá tải:** nếu vẫn không trả lời, Capri sẽ báo và tiếp tục với AI khác hoặc AI miễn phí.
 - **Cài đặt giọng nói rõ ràng hơn:** Capri giải thích rằng “Rất nghiêm” và “Chỉ giọng của tôi” có thể không nhận ra bạn khi đổi giọng, khoảng cách, tai nghe hoặc có tiếng ồn, đồng thời cho phép trở về mức khuyên dùng chỉ với một chạm.
 
