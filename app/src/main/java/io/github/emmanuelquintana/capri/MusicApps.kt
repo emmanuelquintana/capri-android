@@ -10,11 +10,18 @@ object MusicApps {
     private const val YT_MUSIC = "com.google.android.apps.youtube.music"
     private const val APPLE_MUSIC = "com.apple.android.music"
     private const val SPOTIFY = "com.spotify.music"
+    private const val TIDAL = "com.aspiro.tidal"
+    private const val AMAZON = "com.amazon.mp3"
+
+    /** The services other than Spotify that a song can be aimed at by name. */
+    val EXTERNAL = setOf("ytmusic", "applemusic", "tidal", "amazon")
 
     /** The app's package for a service id ('ytmusic', 'applemusic', 'spotify'), else null. */
     fun pkgFor(service: String): String? = when (service) {
         "ytmusic" -> YT_MUSIC
         "applemusic" -> APPLE_MUSIC
+        "tidal" -> TIDAL
+        "amazon" -> AMAZON
         "spotify" -> SPOTIFY
         else -> null
     }
@@ -23,6 +30,8 @@ object MusicApps {
     fun serviceForPkg(pkg: String): String? = when (pkg) {
         YT_MUSIC -> "ytmusic"
         APPLE_MUSIC -> "applemusic"
+        TIDAL -> "tidal"
+        AMAZON -> "amazon"
         SPOTIFY -> "spotify"
         else -> null
     }
@@ -33,6 +42,8 @@ object MusicApps {
         return when (service) {
             "ytmusic" -> if (term.isEmpty()) "https://music.youtube.com/" else "https://music.youtube.com/search?q=$term"
             "applemusic" -> if (term.isEmpty()) "https://music.apple.com/" else "https://music.apple.com/search?term=$term"
+            "tidal" -> if (term.isEmpty()) "https://listen.tidal.com/" else "https://listen.tidal.com/search?q=$term"
+            "amazon" -> if (term.isEmpty()) "https://music.amazon.com/" else "https://music.amazon.com/search/$term"
             else -> ""
         }
     }
@@ -41,6 +52,8 @@ object MusicApps {
     fun label(service: String): String = when (service) {
         "ytmusic" -> "YouTube Music"
         "applemusic" -> "Apple Music"
+        "tidal" -> "TIDAL"
+        "amazon" -> "Amazon Music"
         "spotify" -> "Spotify"
         else -> service
     }

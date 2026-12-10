@@ -187,7 +187,7 @@ class HostBridge(private val service: CapriService) {
             // (1.13.4) with another music app chosen, Spotify's account is not used behind its back
             // (1.14.0) the Settings choice of YouTube Music / Apple Music counts as "other" too, even with no app picked
             val other = store.configString("musicPkg")?.takeIf { it.isNotEmpty() && it != Actions.SPOTIFY }
-                ?: store.configString("musicApp")?.takeIf { it == "ytmusic" || it == "applemusic" }
+                ?: store.configString("musicApp")?.takeIf { it in MusicApps.EXTERNAL }
             if (other == null && Spotify.connected(service)) {
                 val id = Spotify.search(service, query).optJSONObject(0)?.optString("id")
                 if (id.isNullOrEmpty()) false else {

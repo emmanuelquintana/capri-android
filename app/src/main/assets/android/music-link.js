@@ -5,5 +5,6 @@ export function musicLink(service, query) {
   // (1.14.0, community: "YouTube Music y Apple Music") the same search pages as MusicApps.kt
   if (service === 'ytmusic') return term ? `https://music.youtube.com/search?q=${term}` : 'https://music.youtube.com/';
   if (service === 'applemusic') return term ? `https://music.apple.com/search?term=${term}` : 'https://music.apple.com/';
+  if (service === 'amazon') return term ? `https://music.amazon.com/search/${term}` : 'https://music.amazon.com/';
   return '';
 }

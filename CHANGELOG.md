@@ -25,6 +25,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Ajustes de voz más claros:** ahora te avisamos que «Muy estricto» y «Solo mi voz» pueden no reconocerte con otro tono, distancia, audífonos o ruido, y puedes volver a lo recomendado con un toque.
 - **Música:** ahora puedes pedirle a Capri canciones en **YouTube Music** y en **Apple Music** ("pon X en Apple Music", "pon X en YouTube Music"), y elegirlas como la app donde suenan tus canciones en Ajustes. Funciona con las apps instaladas; si no la tienes, se abre en la web.
 - **Reproductor:** ahora Tidal, YouTube Music, Apple Music y Amazon Music están en el reproductor junto a Spotify: ves lo que suena, pausas, cambias de canción y adelantas desde Capri. Con Tidal y YouTube Music conectas tu cuenta y ves tus listas y canciones; con Apple Music buscas y guardas canciones en Capri; con Amazon Music abres su búsqueda. Para ver y controlar lo que suena, permite a Capri el acceso a notificaciones.
+- **Música por voz:** ahora también puedes decir «pon X en Tidal» o «pon X en Amazon Music», y en Ajustes eliges la app que se usa cuando solo dices «pon X» (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music o Spotify).
 
 ## 1.13.11
 

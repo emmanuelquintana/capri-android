@@ -1579,7 +1579,7 @@ const ready = loadConfig().then(async () => {
 });
 // (1.13.4) «mi app de música», «my music app», «mon appli de musique»…: not the name of an app, the one you chose for music
 const MUSIC_APP_ALIAS = /(app|aplicaci[oó]n|aplicativo|appli(cation)?|anwendung|applicazione|programa|reproductor|reprodutor|lecteur|player|lettore|musikplayer)\s+(de\s+|d[eu']\s*|of\s+|di\s+|da\s+|für\s+)?(m[uú]sic[ao]?|musique|music|musik)|music\s+app|musik-?app|app\s+musicale|reproductor\s+de\s+m[uú]sica|музыкальн[а-яё]+\s+(приложени|плеер)|приложени[а-яё]+\s+(для\s+)?музык|ứng dụng (nghe )?nhạc|trình phát nhạc|音楽アプリ|ミュージックアプリ|音楽プレーヤー/i;
-const musicAppOf = (pkg) => !pkg ? '' : pkg === 'com.spotify.music' ? 'spotify' : pkg === 'com.google.android.apps.youtube.music' ? 'ytmusic' : pkg === 'com.apple.android.music' ? 'applemusic' : pkg === 'com.google.android.youtube' ? 'youtube' : 'app';
+const musicAppOf = (pkg) => !pkg ? '' : pkg === 'com.spotify.music' ? 'spotify' : pkg === 'com.google.android.apps.youtube.music' ? 'ytmusic' : pkg === 'com.apple.android.music' ? 'applemusic' : pkg === 'com.aspiro.tidal' ? 'tidal' : pkg === 'com.amazon.mp3' ? 'amazon' : pkg === 'com.google.android.youtube' ? 'youtube' : 'app';
 
 // (1.14.0) Safe image generation. Pollinations is the no-key default; an optional
 // OpenAI-compatible endpoint can be set in the local config.
@@ -1859,7 +1859,7 @@ window.host = {
   musicRequest: (query, play) => call('music:request', { query, play }).catch(() => false),
   // (1.14.0, community: "YouTube Music y Apple Music") their app first (play from search, else its search page), then the web
   musicExternal: async (service, query) => {
-    if (service === 'ytmusic' || service === 'applemusic') {
+    if (['ytmusic', 'applemusic', 'tidal', 'amazon'].includes(service)) {
       const ok = await call('music:app', { service, query: String(query || '') }).catch(() => false);
       if (ok) return true;
     }
@@ -1983,7 +1983,7 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.snapDelay === 'number') updateConfig({ snapDelay: Math.min(10, Math.max(0, Math.round(p.snapDelay))) });
   // (1.12.0) "no me deja cambiarlo a Spotify": with her on, these two from the app's Settings never got here (she kept
   // YouTube; and the voice's precision you picked, the one before)
-  if (['youtube', 'ytmusic', 'applemusic', 'spotify', 'app'].includes(p.musicApp)) updateConfig({ musicApp: p.musicApp });
+  if (['youtube', 'ytmusic', 'applemusic', 'tidal', 'amazon', 'spotify', 'app'].includes(p.musicApp)) updateConfig({ musicApp: p.musicApp });
   if (typeof p.voiceNeuralModel === 'string' && /^[\w.-]{1,40}$/.test(p.voiceNeuralModel)) updateConfig({ voiceNeuralModel: p.voiceNeuralModel });
   if ('xmas' in p) updateConfig({ xmas: Boolean(p.xmas) }); // (1.13.0) Christmas mode (XmasView.kt, voicelines.js)
   if ('speak' in p) updateConfig({ speak: Boolean(p.speak) }); // (1.10.0) her voice on or off (Ears.kt reads it)

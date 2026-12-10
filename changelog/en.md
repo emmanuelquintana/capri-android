@@ -24,6 +24,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Clearer voice settings:** Capri now explains that “Very strict” and “Only my voice” can miss you with a different tone, distance, headphones, or noise, and lets you return to the recommended settings with one tap.
 - **Music:** you can now ask Capri for songs on **YouTube Music** and **Apple Music** ("play X on Apple Music", "play X on YouTube Music"), and pick them as the app where your songs play in Settings. Works with the apps installed; if you don't have one, it opens on the web.
 - **Player:** Tidal, YouTube Music, Apple Music and Amazon Music now sit in the player next to Spotify: see what is playing, pause, skip and seek from Capri. With Tidal and YouTube Music you connect your account and see your playlists and songs; with Apple Music you search and save songs in Capri; with Amazon Music you open its search. To see and control what plays, allow Capri notification access.
+- **Music by voice:** you can now say “play X on Tidal” or “play X on Amazon Music”, and in Settings you choose the app used when you just say “play X” (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music or Spotify).
 
 ## 1.13.11
 

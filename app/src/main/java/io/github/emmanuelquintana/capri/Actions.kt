@@ -127,7 +127,7 @@ class Actions(private val context: Context, private val store: Store) {
             .putExtra(android.provider.MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/*")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         // (1.14.0, community: "pon X en YouTube Music" / "en Apple Music") the service named: its app, else its search in the web
-        val named = service?.takeIf { it == "ytmusic" || it == "applemusic" }
+        val named = service?.takeIf { it in MusicApps.EXTERNAL }
         val namedPkg = named?.let { MusicApps.pkgFor(it) }
         if (named != null && namedPkg != null && !installed(namedPkg)) {
             runCatching { openUrl(MusicApps.searchUrl(named, q)) }
@@ -137,7 +137,7 @@ class Actions(private val context: Context, private val store: Store) {
         val chosen = namedPkg
             ?: store.configString("musicPkg")?.takeIf { installed(it) }
             // (1.14.0) the Settings choice alone (no app picked): YouTube Music / Apple Music by its package
-            ?: store.configString("musicApp")?.takeIf { it == "ytmusic" || it == "applemusic" }?.let { MusicApps.pkgFor(it) }?.takeIf { installed(it) }
+            ?: store.configString("musicApp")?.takeIf { it in MusicApps.EXTERNAL }?.let { MusicApps.pkgFor(it) }?.takeIf { installed(it) }
         // (1.13.4, community: "le pido música de un artista y solo abre YouTube") the app you chose first, whichever it is
         // (any music app that takes "play from search"), then the phone's own music app; never YouTube from here
         // (an explicit YouTube Music / Apple Music never hands the song to another app)
@@ -145,7 +145,7 @@ class Actions(private val context: Context, private val store: Store) {
         for (pkg in tries) if (runCatching { context.startActivity(intent(pkg)) }.isSuccess) return true
         // (1.14.0) it won't search from here: its own search page opens in that app
         chosen?.let { pkg ->
-            val svc = MusicApps.serviceForPkg(pkg)?.takeIf { it == "ytmusic" || it == "applemusic" }
+            val svc = MusicApps.serviceForPkg(pkg)?.takeIf { it in MusicApps.EXTERNAL }
             if (svc != null && runCatching {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(MusicApps.searchUrl(svc, q))).setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }.isSuccess) return true
