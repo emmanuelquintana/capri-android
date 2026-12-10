@@ -940,6 +940,9 @@
     <string name="away_title">Sente sua falta</string>
     <string name="away_how">Se você passa dias sem falar com ela, ela fica um pouco com ciúmes quando volta.</string>
     <string name="feelings_title">Humor próprio</string>
+    <string name="news_feed_title">Notícias e avanços</string>
+    <string name="news_feed_loading">Carregando notícias…</string>
+    <string name="news_feed_empty">Ainda não há notícias. Volte logo.</string>
     <string name="feelings_how">A Capri tem humor próprio conforme você a trata: ela pode ficar brava, triste ou entediada, e isso aparece no jeito de falar e na aparência. Desligado: ela fica sempre igual.</string>
     <string name="lore_title">Lore de Edgerunners</string>
     <string name="lore_how">Ela conhece a série e os personagens, e só fala deles se você falar.</string>

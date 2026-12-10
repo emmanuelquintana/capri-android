@@ -925,6 +925,9 @@
     <string name="away_title">Nhớ bạn</string>
     <string name="away_how">Nếu bạn nhiều ngày không nói chuyện, cô ấy sẽ hơi ghen khi bạn quay lại.</string>
     <string name="feelings_title">Tâm trạng</string>
+    <string name="news_feed_title">Tin tức và tiến độ</string>
+    <string name="news_feed_loading">Đang tải tin tức…</string>
+    <string name="news_feed_empty">Chưa có tin tức nào. Hãy quay lại sau.</string>
     <string name="feelings_how">Cô ấy có tâm trạng riêng, tùy cách bạn đối xử với cô ấy: cô ấy có thể giận, buồn hoặc chán, và thể hiện qua cách nói chuyện và vẻ ngoài. Tắt: cô ấy lúc nào cũng như nhau.</string>
     <string name="lore_title">Lore Edgerunners</string>
     <string name="lore_how">Cô ấy biết bộ phim và các nhân vật, chỉ nhắc đến khi bạn nhắc trước.</string>

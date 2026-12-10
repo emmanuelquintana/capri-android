@@ -940,6 +940,9 @@
     <string name="away_title">Te extraña</string>
     <string name="away_how">Si pasas días sin hablarle, se pone un poco celosa cuando vuelves.</string>
     <string name="feelings_title">Ánimo propio</string>
+    <string name="news_feed_title">Noticias y avances</string>
+    <string name="news_feed_loading">Cargando noticias…</string>
+    <string name="news_feed_empty">Aún no hay noticias. Vuelve pronto.</string>
     <string name="feelings_how">Capri tiene su propio ánimo según cómo la tratas: puede enojarse, ponerse triste o aburrirse, y se nota en cómo habla y en cómo se ve. Apagado: siempre igual.</string>
     <string name="lore_title">Lore de Edgerunners</string>
     <string name="lore_how">Conoce la serie y sus personajes, y solo los menciona si tú lo haces.</string>

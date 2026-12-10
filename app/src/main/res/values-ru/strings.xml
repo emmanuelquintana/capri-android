@@ -947,6 +947,9 @@
     <string name="away_title">Скучает по тебе</string>
     <string name="away_how">Если ты не говоришь с ней несколько дней, при возвращении она слегка ревнует.</string>
     <string name="feelings_title">Настроение</string>
+    <string name="news_feed_title">Новости и планы</string>
+    <string name="news_feed_loading">Загрузка новостей…</string>
+    <string name="news_feed_empty">Новостей пока нет. Загляните позже.</string>
     <string name="feelings_how">У неё есть своё настроение, которое зависит от того, как ты с ней обращаешься. Она может злиться, грустить или скучать, и это видно по её речи и внешнему виду. Выключено: она всегда одинаковая.</string>
     <string name="lore_title">Лор «Бегущих по краю»</string>
     <string name="lore_how">Она знает сериал и героев, но упоминает их, только если ты начнёшь.</string>

@@ -929,6 +929,9 @@
     <string name="away_title">Le manchi</string>
     <string name="away_how">Se passi giorni senza parlarle, quando torni è un po\' gelosa.</string>
     <string name="feelings_title">Umore proprio</string>
+    <string name="news_feed_title">Novità e tabella di marcia</string>
+    <string name="news_feed_loading">Caricamento delle novità…</string>
+    <string name="news_feed_empty">Nessuna novità per ora. Torna presto.</string>
     <string name="feelings_how">Ha un suo umore, in base a come la tratti: può arrabbiarsi, rattristarsi o annoiarsi, e si vede da come parla e da come appare. Spento: è sempre uguale.</string>
     <string name="lore_title">Lore di Edgerunners</string>
     <string name="lore_how">Conosce la serie e i personaggi, e ne parla solo se lo fai tu.</string>

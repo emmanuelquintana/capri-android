@@ -451,6 +451,7 @@ class MainActivity : Activity() {
         if (i == TAB_SETTINGS) (tabs[i].page as? ScrollView)?.scrollTo(0, 0)
         if (i == TAB_CHAT) chat.onShow()
         if (i == TAB_MUSIC) music.onShow()
+        if (i == TAB_NEWS) newsFeedBox?.let { NewsFeed.show(this, ui, it) } // (NewsFeed: at most once per 10 minutes)
         if (animate) {
             ui.slideIn(tabs[i].page)
             content.removeCallbacks(refreshLater)
@@ -734,7 +735,19 @@ class MainActivity : Activity() {
             setPadding(0, ui.dpi(6), 0, ui.dpi(6))
             setOnClickListener { showLicense() }
         }, ui.block(24))
+
+        // "Noticias y avances": Emma's announcements and roadmap, from the website (NewsFeed.kt)
+        addView(ui.card(Hud.GREEN).apply {
+            addView(ui.label(getString(R.string.news_feed_title), Hud.GREEN))
+            val box = ui.col()
+            addView(box, ui.block(10))
+            newsFeedBox = box
+            NewsFeed.show(this@MainActivity, ui, box)
+        }, ui.block(10))
     }
+
+    /** The "Noticias y avances" box of the first tab, to refresh when the tab is shown (NewsFeed: once per 10 minutes). */
+    private var newsFeedBox: LinearLayout? = null
 
     /** The license (assets/capri/LICENSE, with its Required Notice), in full. */
     private fun showLicense() {
