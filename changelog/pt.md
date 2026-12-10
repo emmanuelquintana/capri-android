@@ -2,7 +2,7 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
-## 1.14.0
+## 1.15.0
 
 - **✨ Novidades**
 - **Animações novas:** a Capri fica brava, triste, entediada ou feliz com desenhos próprios; anota seus lembretes, se deixa acariciar, usa o celular por você, arruma o tabuleiro de xadrez, constrói com blocos quando você joga Minecraft e espia pela borda da tela.

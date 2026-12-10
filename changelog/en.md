@@ -2,7 +2,7 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
-## 1.14.0
+## 1.15.0
 
 - **✨ What's new**
 - **New animations:** Capri now gets angry, sad, bored or happy with drawings of her own; she jots down your reminders, lets you pet her, uses the phone for you, sets up the chess board, builds with blocks when you play Minecraft and peeks in from the edge of the screen.

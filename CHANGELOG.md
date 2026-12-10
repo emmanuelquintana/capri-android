@@ -3,7 +3,7 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
-## 1.14.0
+## 1.15.0
 
 - **✨ Novedades**
 - **Animaciones nuevas:** Capri se enoja, se pone triste, se aburre o se alegra con dibujos propios; anota tus recordatorios, se deja acariciar, usa el teléfono por ti, planea el tablero de ajedrez, construye con bloques cuando juegas Minecraft y se asoma por el borde de la pantalla.
@@ -21,6 +21,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Música local:** elige una carpeta completa, importa hasta 2.000 canciones y actualiza la biblioteca cuando aparecen archivos nuevos.
 - **Reproductor:** añade vídeos compatibles y escúchalos en modo solo audio, incluso con la pantalla apagada.
 - **🛠️ Errores corregidos**
+- **Capri ya no se cierra sola después de un rato:** un fallo en una tarea de fondo (descargas, oídos, voz) ya no tumba toda la app; si el teléfono libera memoria, Capri suelta lo que no usa; si Android la cierra, vuelve sola en pocos minutos (o te avisa con un toque para traerla) y, si la cierran dos veces seguidas por memoria, activa sola el Modo ligero.
 - **Respuestas cuando una IA se satura:** si sigue sin responder, Capri avisa y continúa con otra IA disponible o con la gratuita.
 - **Ajustes de voz más claros:** ahora te avisamos que «Muy estricto» y «Solo mi voz» pueden no reconocerte con otro tono, distancia, audífonos o ruido, y puedes volver a lo recomendado con un toque.
 

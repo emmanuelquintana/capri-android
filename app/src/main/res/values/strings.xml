@@ -1155,4 +1155,5 @@
     <string name="local_voice_saved">Saved on this device.</string>
     <string name="local_voice_bad_url">Use HTTPS or http://127.0.0.1 (without a path).</string>
     <string name="local_voice_ok">Connection works.</string>
+    <string name="watchdog_closed">Capri closed. Tap to bring her back.</string>
 </resources>
