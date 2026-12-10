@@ -63,9 +63,10 @@ class ShareActivity : Activity() {
             }
             var words = ""
             var audio: Pair<String, String>? = null
+            var clip: String? = null // (1.14.0) a video's sound, as a WAV (its first 75 s)
             val image = runCatching {
                 when (kind) {
-                    "video" -> frames(uri!!)
+                    "video" -> { clip = videoSound(uri!!); frames(uri!!) }
                     "image" -> picture(uri!!)
                     "pdf" -> pages(uri!!)
                     "doc" -> { words = if (name.endsWith(".docx", true) || type.contains("wordprocessingml")) docx(uri!!) else plain(uri!!); null }
@@ -96,15 +97,16 @@ class ShareActivity : Activity() {
                 }
                 return@make
             }
-            if (image == null && text.isEmpty()) {
+            if (image == null && clip == null && text.isEmpty()) {
                 runOnUiThread {
                     Toast.makeText(this, R.string.share_failed, Toast.LENGTH_LONG).show()
                     finish()
                 }
                 return@make
             }
-            pending = JSONObject().put("kind", if (image == null) "text" else kind).put("text", text).put("name", name).apply {
+            pending = JSONObject().put("kind", if (image == null && clip == null) "text" else kind).put("text", text).put("name", name).apply {
                 if (image != null) put("image", image)
+                clip?.let { put("audio", it).put("format", "wav") }
                 if (app != null) put("app", app)
             }
             Diag.add("I", "share: a $kind${if (text.isNotEmpty()) " with text" else ""}")
@@ -155,6 +157,14 @@ class ShareActivity : Activity() {
         } finally {
             runCatching { r.release() }
         }
+    }
+
+    /** (1.14.0) A video's sound as a base64 WAV (its first 75 s). Null when it has no audio track, or it is silent. */
+    private fun videoSound(uri: Uri): String? {
+        val wav = runCatching { wavOf(uri, fromStart = true) }.onFailure { Diag.add("W", "share: video sound ${it.message}") }.getOrNull() ?: return null
+        var peak = 0
+        for (i in 44 until wav.size - 1 step 2) peak = maxOf(peak, kotlin.math.abs(((wav[i].toInt() and 0xff) or (wav[i + 1].toInt() shl 8)).toShort().toInt()))
+        return if (peak < 200) null else Base64.encodeToString(wav, Base64.NO_WRAP)
     }
 
     /** (1.12.0) A PDF's first pages (up to 4), two by two, white like paper, in one picture. */
@@ -303,8 +313,8 @@ class ShareActivity : Activity() {
         return wav?.let { Base64.encodeToString(it, Base64.NO_WRAP) to "wav" }
     }
 
-    /** A song decoded to 16 kHz mono 16-bit WAV: up to 75 s, from its middle when it is long. Null if Android can't read it. */
-    private fun wavOf(uri: Uri): ByteArray? {
+    /** A song decoded to 16 kHz mono 16-bit WAV: up to 75 s, from its middle when it is long (or from its start: fromStart, a video). Null if Android can't read it. */
+    private fun wavOf(uri: Uri, fromStart: Boolean = false): ByteArray? {
         val extractor = android.media.MediaExtractor()
         var codec: android.media.MediaCodec? = null
         try {
@@ -316,7 +326,7 @@ class ShareActivity : Activity() {
             val format = extractor.getTrackFormat(track)
             val mime = format.getString(android.media.MediaFormat.KEY_MIME) ?: return null
             val micros = if (format.containsKey(android.media.MediaFormat.KEY_DURATION)) format.getLong(android.media.MediaFormat.KEY_DURATION) else 0L
-            if (micros > 110_000_000L) extractor.seekTo(minOf(micros / 2 - 37_500_000L, micros - 80_000_000L).coerceAtLeast(0), android.media.MediaExtractor.SEEK_TO_CLOSEST_SYNC)
+            if (!fromStart && micros > 110_000_000L) extractor.seekTo(minOf(micros / 2 - 37_500_000L, micros - 80_000_000L).coerceAtLeast(0), android.media.MediaExtractor.SEEK_TO_CLOSEST_SYNC)
             codec = android.media.MediaCodec.createDecoderByType(mime)
             codec.configure(format, null, null, 0)
             codec.start()

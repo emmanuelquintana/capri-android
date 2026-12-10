@@ -22,7 +22,8 @@ class HostBridge(private val service: CapriService) {
 
     @JavascriptInterface
     fun invoke(id: String, method: String, argsJson: String) {
-        (if (method.startsWith("look:")) slow else worker).execute {
+        // (1.14.0) a recording (up to a minute) and her eyes wait on the slow thread: the others don't queue behind them
+        (if (method.startsWith("look:") || method == "audio:record") slow else worker).execute {
             try {
                 val args: Any? = if (argsJson.isEmpty() || argsJson == "null") null else JSONArray("[$argsJson]").get(0)
                 val result = handle(method, args)
@@ -159,10 +160,16 @@ class HostBridge(private val service: CapriService) {
         "live:status" -> JSONObject().put("running", GptLive.running).put("status", GptLive.status).put("hasKey", GptLive.hasKey(service))
         "look:snap" -> JSONObject().put("image", service.eyes.snap(obj(args).optLong("wait", 0).coerceIn(0, 10) * 1000))
         "audio:record" -> obj(args).let { a ->
-            val seconds = a.optInt("seconds", 10).coerceIn(3, 15)
             // (1.13.0) "source": "system" = what's playing on the phone (a video), else the microphone
-            (if (a.optString("source") == "system") service.eyes.playbackAudio(seconds) else service.ears?.record(seconds))
-                ?.let { JSONObject().put("audio", it) } ?: JSONObject.NULL
+            // (1.14.0) a video can be listened to for up to a minute, and "frame" adds one picture of the screen at its end
+            val system = a.optString("source") == "system"
+            if (system) {
+                service.eyes.playbackAudio(a.optInt("seconds", 10).coerceIn(3, 60), a.optBoolean("frame"))?.let { h ->
+                    JSONObject().put("audio", h.audio).apply { h.image?.let { put("image", it) } }
+                } ?: JSONObject.NULL
+            } else {
+                service.ears?.record(a.optInt("seconds", 10).coerceIn(3, 15))?.let { JSONObject().put("audio", it) } ?: JSONObject.NULL
+            }
         } // (1.12.0) a song near you
         "look:live" -> if (obj(args).optBoolean("on")) service.eyes.startLive() else service.eyes.stopLive().let { false }
         "look:changed" -> service.eyes.changed()
