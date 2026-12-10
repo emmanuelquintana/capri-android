@@ -20,6 +20,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Música local:** escolha uma pasta inteira, importe até 2.000 músicas e atualize a biblioteca quando surgirem arquivos novos.
 - **Reprodutor:** adicione vídeos compatíveis e ouça-os no modo somente áudio, mesmo com a tela apagada.
 - **🛠️ Erros corrigidos**
+- A Capri não fecha mais sozinha depois de um tempo: um erro numa tarefa em segundo plano (downloads, ouvidos, voz) não derruba mais o app inteiro; quando o celular libera memória, a Capri solta o que não usa; se o Android a fechar, ela volta em poucos minutos (ou uma notificação a traz de volta com um toque), e se a memória a fechar duas vezes seguidas, ela ativa sozinha o Modo leve.
 - **Respostas quando uma IA está cheia:** se ainda não responder, Capri avisa e continua com outra IA disponível ou a gratuita.
 - **Ajustes de voz mais claros:** agora o Capri explica que “Muito rígido” e “Só minha voz” podem não reconhecer você com outro tom, distância, fones ou ruído, e permite voltar ao recomendado com um toque.
 
