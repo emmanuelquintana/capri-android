@@ -47,6 +47,7 @@ import { streaming } from './stream.js';
 import { birthday } from './birthday.js';
 import { reading } from './reading.js';
 import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… by voice (Home Assistant)
+import { minecraft } from './minecraft.js'; // (1.14.0) a Minecraft addon, made from a sentence (minecraft-core.js)
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
 import { feelings } from './feelings.js'; // (1.14.0) her moods from what you do: joy, anger, sadness, boredom (feelings-core.js)
 import { keepAsking } from './away.js';
@@ -2088,6 +2089,7 @@ ready.then(() => {
     window.dev.chatVoice = chatVoice({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.11.7) her chat answers out loud
     window.dev.reading = reading(window.dev); // (1.12.0) the book you're reading: recaps without spoilers
     window.dev.home = home(window.dev); // (1.14.0) "apaga las luces": Home Assistant, so Alexa, Google Home, Hue… too
+    window.dev.minecraft = minecraft(window.dev); // (1.14.0) "hazme un addon de Minecraft": the addon, saved and opened for Minecraft
     window.dev.clockFromText = clockFromText; // (1.14.0) an alarm or a timer typed in her chat
     window.dev.callFromText = callFromText; // (1.14.0) "llama a mamá" typed in her chat
     window.dev.community = community({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), setVisible: (v) => toggleVisible(v) }); // (1.13.0)
