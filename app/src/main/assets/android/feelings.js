@@ -94,6 +94,7 @@ export function feelings({ cfg, setConfig }) {
 
   let st = restore(cfg().feelingsState);
   let mood = dominant(st);
+  let prevMood = mood;
   let savedAt = 0;
   const lastSaid = {};
 
@@ -180,6 +181,13 @@ export function feelings({ cfg, setConfig }) {
     tint();
     const now = Date.now();
     if (changed && on_() && ['angry', 'sad', 'bored'].includes(next)) say(next);
+    // (1.14) and she acts it out, drawn cel by cel (anims/mood-*.png), a few seconds; the way back to happy too
+    if (changed && on_() && dev?.poses && !dev.chat?.open) {
+      const was = prevMood;
+      if (['angry', 'sad', 'bored'].includes(next)) dev.poses.cue(`mood-${next}`, { hold: 5500 });
+      else if (['angry', 'sad', 'bored'].includes(was)) dev.poses.cue('mood-happy', { hold: 3500 });
+    }
+    prevMood = next;
     if (changed || now - savedAt >= SAVE_MS) {
       savedAt = now;
       setConfig({ feelingsState: st });

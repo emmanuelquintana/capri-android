@@ -219,6 +219,7 @@ export function extraAsk(text, lang) {
   }
   if (GAMES_ASK.test(said) && words <= 10) {
     send('page:open', { page: 'games' });
+    if (/ajedrez|chess|échecs|echecs|xadrez|шахмат/i.test(said)) window.dev?.poses?.cue('chess', { times: 2 }); // (1.14) she sets up the board
     return { line: t.games, face: 'laugh' };
   }
   if (HISTORY_ASK.test(said) && words <= 10) {

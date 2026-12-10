@@ -177,7 +177,8 @@ export function community({ cfg, setConfig, lang, setVisible }) {
         lastTap = 0;
         dev.panel?.hide?.();
         try { capri.voice?.play('purr'); } catch {}
-        capri.perform?.('petted', capri.towardCenter?.() || 1);
+        if (dev.poses?.has('ghost-pet')) dev.poses.cue('ghost-pet', { times: 2 }); // (1.14) drawn cel by cel when it's in
+        else capri.perform?.('petted', capri.towardCenter?.() || 1);
         capri.onPet?.('start'); // her usual words, and she grows fonder of you
         setTimeout(() => capri.onPet?.('end'), 2500);
         return;

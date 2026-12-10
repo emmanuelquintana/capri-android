@@ -242,7 +242,6 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const out = [...sourceItems];
     const key = (item) => order.sort === 'date' ? String(item.added || item.date || item.createdAt || '') : order.sort === 'artist' ? String(item.artist || '') : String(item.title || '');
     out.sort((a, b) => key(a).localeCompare(key(b), undefined, { numeric: true, sensitivity: 'base' }) * (order.direction === 'desc' ? -1 : 1));
-    if (order.shuffle) for (let i = out.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
     return out;
   };
   const PAGE = 60; // (1.13.3) the songs drawn at a time; «+» draws 60 more (before, only the first 60 of a big library showed)
@@ -325,10 +324,11 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   [['name', ORDER_TEXT[1]], ['date', ORDER_TEXT[2]], ['artist', ORDER_TEXT[3]]].forEach(([value, label]) => orderSelect.append(new Option(label, value)));
   const direction = button('↑', () => { order.direction = order.direction === 'asc' ? 'desc' : 'asc'; direction.textContent = order.direction === 'asc' ? '↑' : '↓'; saveOrder(); renderList(); });
   direction.title = ORDER_TEXT[4] + ' / ' + ORDER_TEXT[5];
-  const shuffle = button('🔀', () => { order.shuffle = !order.shuffle; shuffle.classList.toggle('is-on', order.shuffle); saveOrder(); renderList(); });
+  const shuffle = button('🔀', () => { order.shuffle = !order.shuffle; shuffle.classList.toggle('is-on', order.shuffle); saveOrder(); requeue(); });
   shuffle.title = ORDER_TEXT[6];
-  const repeat = button('↻', () => { order.repeat = order.repeat === 'none' ? 'one' : order.repeat === 'one' ? 'all' : 'none'; repeat.textContent = order.repeat === 'one' ? '↻¹' : order.repeat === 'all' ? '↻∞' : '↻'; repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9]; saveOrder(); });
+  const repeat = button('↻', () => { order.repeat = order.repeat === 'none' ? 'all' : order.repeat === 'all' ? 'one' : 'none'; repeat.textContent = order.repeat === 'one' ? '↻¹' : order.repeat === 'all' ? '↻∞' : '↻'; repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9]; repeat.classList.toggle('is-on', order.repeat !== 'none'); saveOrder(); requeue(); });
   repeat.title = ORDER_TEXT[7];
+  repeat.classList.toggle('is-on', order.repeat !== 'none');
   orderSelect.value = order.sort;
   orderSelect.addEventListener('change', () => { order.sort = orderSelect.value; saveOrder(); renderList(); });
   direction.textContent = order.direction === 'asc' ? '↑' : '↓'; shuffle.classList.toggle('is-on', order.shuffle); repeat.textContent = order.repeat === 'one' ? '↻¹' : order.repeat === 'all' ? '↻∞' : '↻'; repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9];
@@ -763,17 +763,34 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const count = id === 'favorites' ? collections.favorites.length : selected ? selected.tracks.length : items.length;
     openList(title, `${count} ${t.songs}`, '', title, () => {
       const first = visibleItems()[0];
-      if (first) playItem(first, queueOf());
+      if (first) playItem(first, queueOf(first.id));
     }, extra);
     showView('list');
     renderList();
   }
 
-  const queueOf = () => {
+  // (1.14, Emma: "que funcionen idéntico a Spotify") shuffle doesn't move the list you see: it only mixes the order
+  // the songs play in, the one you chose first; the list stays as you sorted it
+  const queueOf = (first) => {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
     const ids = selectedList === 'favorites' ? collections.favorites : selected?.tracks;
     const candidates = ids ? ids.map((id) => items.find((track) => track.id === id)).filter(Boolean) : visibleItems();
-    return orderItems(candidates).map((track) => track.id);
+    const ids = orderItems(candidates).map((track) => track.id);
+    if (!order.shuffle) return ids;
+    const rest = ids.filter((id) => id !== first);
+    for (let i = rest.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+    return first && ids.includes(first) ? [first, ...rest] : rest;
+  };
+  // shuffle or repeat pressed while something plays: the songs after this one change, this one keeps going
+  const requeue = () => {
+    if (source === 'spotify') {
+      call('spotify-control', { action: order.shuffle ? 'shuffle-on' : 'shuffle-off' }).catch(() => {});
+      call('spotify-control', { action: `repeat-${order.repeat}` }).catch(() => {});
+      return;
+    }
+    if (source !== 'local' || !state.id) return;
+    const rest = queueOf(state.id);
+    call('queue', { id: state.id, queue: rest, repeat: order.repeat }).catch(() => {});
   };
   const visibleItems = () => {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
@@ -818,7 +835,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       row.dataset.id = item.id;
       row.dataset.key = searchKey(item.title);
       const label = [(item.video ? '🎬 ' : '') + item.title, item.artist].filter(Boolean).join(' · ');
-      const play = button('', () => playItem(item, queueOf()), 'music-track');
+      const play = button('', () => playItem(item, queueOf(item.id)), 'music-track');
       const text = create('span', '', 'music-track-text');
       text.append(create('strong', item.title), create('small', item.artist || ''));
       play.append(art(item.image, item.title, 'is-thumb'), text);
@@ -986,6 +1003,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   }
 
   function command(action, ms = 0) {
+    // (Spotify) previous after 3 seconds goes back to the start of this song; a second press goes to the one before
+    if (action === 'previous' && livePosition() > 3000) { action = 'seek'; ms = 0; }
     // what you pressed shows at once; the answer confirms it a moment later
     if (action === 'pause') state = { ...state, playing: false, position: livePosition() };
     if (action === 'play') state = { ...state, playing: true };

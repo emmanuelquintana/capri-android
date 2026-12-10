@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.14.0
 
 - **✨ What's new**
+- **New animations:** Capri now gets angry, sad, bored or happy with drawings of her own; she jots down your reminders, lets you pet her, uses the phone for you, sets up the chess board, builds with blocks when you play Minecraft and peeks in from the edge of the screen.
 - **Moods:** Capri now has moods of her own (happy, angry, sad or bored) depending on how you treat her and how much you play with her; it changes how she talks and her colour, and you can turn it off in Settings.
 - **More resilient AI:** when an AI is busy, Capri waits briefly and retries before looking for another one you have configured.
 - **Full reminders:** see, change or delete pending reminders in chat; notifications survive a restart.

@@ -1008,7 +1008,9 @@ async function hideSelf(b64, rects) {
 
 // opening something on your phone for you: a moment of her netrunning (poses.js), when it's drawn
 function hack() {
-  window.dev?.poses?.cue('hack', { times: 2 });
+  const p = window.dev?.poses;
+  if (p?.has('phone-control')) p.cue('phone-control', { times: 2 }); // (1.14) her phone, tapping it for you
+  else p?.cue('hack', { times: 2 });
   return true;
 }
 
