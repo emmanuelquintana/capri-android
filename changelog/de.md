@@ -32,9 +32,6 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Capri schließt sich nicht mehr nach einer Weile von selbst: Ein Fehler in einer Hintergrundaufgabe (Downloads, Ohren, Stimme) reißt nicht mehr die ganze App mit; wenn das Handy Speicher freigibt, gibt Capri Ungenutztes ab; schließt Android sie, kommt sie nach wenigen Minuten zurück (oder eine Benachrichtigung holt sie mit einem Tipp zurück), und wird sie zweimal hintereinander wegen Speicher geschlossen, schaltet sie selbst den Leicht-Modus ein.
 - **Antworten bei Überlastung:** Wenn sie weiterhin nicht antwortet, informiert Capri dich und macht mit einer anderen verfügbaren oder der kostenlosen KI weiter.
 - **Klarere Stimmeinstellungen:** Capri erklärt jetzt, dass „Sehr streng“ und „Nur meine Stimme“ dich bei anderem Ton, Abstand, Kopfhörern oder Lärm überhören können, und bringt dich mit einem Tipp zu den empfohlenen Einstellungen zurück.
-- **Musik:** Du kannst Capri jetzt Lieder auf **YouTube Music** und **Apple Music** wünschen („Spiel X auf Apple Music“, „Spiel X auf YouTube Music“) und in den Einstellungen als App auswählen, in der deine Songs laufen. Funktioniert mit den installierten Apps; wenn du sie nicht hast, öffnet es sich im Web.
-- **Player:** Tidal, YouTube Music, Apple Music und Amazon Music sind jetzt neben Spotify im Player: Sieh, was läuft, pausiere, springe weiter und spule direkt in Capri. Bei Tidal und YouTube Music verbindest du dein Konto und siehst deine Playlists und Titel; bei Apple Music suchst und speicherst du Titel in Capri; bei Amazon Music öffnest du die Suche. Um die Wiedergabe zu sehen und zu steuern, erlaube den Benachrichtigungszugriff.
-- **Musik per Sprache:** Du kannst jetzt „spiele X auf Tidal“ oder „spiele X auf Amazon Music“ sagen, und in den Einstellungen wählst du die App, die gilt, wenn du nur „spiele X“ sagst (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music oder Spotify).
 
 ## 1.13.11
 

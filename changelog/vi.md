@@ -33,9 +33,6 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Trả lời khi AI quá tải:** nếu vẫn không trả lời, Capri sẽ báo và tiếp tục với AI khác hoặc AI miễn phí.
 - **Cài đặt giọng nói rõ ràng hơn:** Capri giải thích rằng “Rất nghiêm” và “Chỉ giọng của tôi” có thể không nhận ra bạn khi đổi giọng, khoảng cách, tai nghe hoặc có tiếng ồn, đồng thời cho phép trở về mức khuyên dùng chỉ với một chạm.
 - **✨ Tính năng mới**
-- **Âm nhạc:** giờ bạn có thể nhờ Capri phát bài hát trên **YouTube Music** và **Apple Music** ("phát X trên Apple Music", "phát X trên YouTube Music"), và chọn app phát nhạc của bạn trong Cài đặt. Hoạt động với các app đã cài; nếu chưa có, nó mở trên web.
-- **Trình phát:** Tidal, YouTube Music, Apple Music và Amazon Music nay có trong trình phát cùng Spotify: xem bài đang phát, tạm dừng, chuyển bài và tua ngay trong Capri. Với Tidal và YouTube Music, kết nối tài khoản để xem danh sách và bài hát; với Apple Music, tìm và lưu bài trong Capri; với Amazon Music, mở phần tìm kiếm. Để xem và điều khiển nhạc đang phát, hãy cho phép Capri truy cập thông báo.
-- **Nhạc bằng giọng nói:** giờ bạn có thể nói «mở X trên Tidal» hoặc «mở X trên Amazon Music», và trong Cài đặt chọn ứng dụng dùng khi bạn chỉ nói «mở X» (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music hoặc Spotify).
 
 ## 1.13.11
 
