@@ -554,7 +554,7 @@ function pickHeard(heard) {
   const score = (t) => {
     if (!t) return 0;
     try {
-      if (parseClock(t) || parseCall(t) || dev?.home?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
+      if (parseClock(t) || parseCall(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
       if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t)) return 3; // (1.14.0) her own quick answers
       return repair(t).verb ? 1 : 0;
     } catch { return 0; }
@@ -658,6 +658,12 @@ async function handle(text, { toggleVisible, visible }) {
       const done = await dev.home.run(house).catch(() => null);
       if (done?.line) return answer(done.line, done.face);
     }
+  }
+  // (1.14.0) "hazme un addon de Minecraft con una espada de fuego": she builds it with your AI (minecraft.js)
+  const mc = dev.minecraft?.asked?.(text);
+  if (mc) {
+    const made = await dev.minecraft.run(mc).catch(() => null);
+    if (made?.line) return answer(made.line, made.face);
   }
   if (TORCH.test(text)) {
     const want = OFF.test(text) ? false : ON.test(text) ? true : null;

@@ -15,6 +15,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Échecs :** six niveaux de difficulté. Capri cherche plus loin à chaque niveau tout en gardant des coups réactifs.
 - **Mode gamer :** un optimiseur honnête allège Capri et un bloc-notes rapide se garde sur le téléphone.
 - **Images IA :** demande une image à Capri ; elle apparaît dans le chat et peut être enregistrée ou partagée.
+- **Addons Minecraft :** demande à Capri « fais-moi un addon Minecraft avec une épée de feu » ; elle le crée avec ton IA, vérifie qu’il est bien fait, l’enregistre dans Téléchargements et l’ouvre dans Minecraft pour l’importer.
 - **Voix locale :** connectez un serveur compatible OpenAI dans Réglages › Voix et testez-le ; la clé reste sur l’appareil.
 - **Lecteur :** trie la musique par nom, date ou artiste, inverse l’ordre, mélange la liste et répète un titre ou toute la liste.
 - **Musique locale :** choisis un dossier entier, importe jusqu’à 2 000 titres et actualise la bibliothèque quand de nouveaux fichiers arrivent.

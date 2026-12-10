@@ -15,6 +15,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Chess:** choose from six difficulty levels. Capri searches deeper as the level rises while keeping each move responsive.
 - **Gamer mode:** use an honest optimizer to lighten Capri and a quick notepad saved on your phone.
 - **AI images:** ask Capri to create a picture; it appears in chat and you can open it to save or share.
+- **Minecraft addons:** ask Capri “make me a Minecraft addon with a fire sword”; she creates it with your AI, checks that it’s well made, saves it in Downloads and opens it in Minecraft to import it.
 - **Local voice:** connect an OpenAI-compatible server in Settings › Voice and test it; the key stays on your device.
 - **Player:** sort music by name, date or artist, reverse the order, shuffle the list, and repeat one song or the whole list.
 - **Local music:** choose a complete folder, import up to 2,000 songs, and refresh the library when new files appear.

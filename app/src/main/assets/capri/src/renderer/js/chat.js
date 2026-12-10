@@ -523,6 +523,9 @@ export class Chat {
     // (after a reminder: "recuérdame apagar la luz" is that) (1.14.0) her house, said plainly: the lights, the fan, the AC, the TV, the blinds (home.js)
     const house = window.dev?.home?.asked?.(text);
     if (house) return house;
+    // (1.14.0) "hazme un addon de Minecraft con una espada de fuego": she builds it with your AI (minecraft.js)
+    const mc = window.dev?.minecraft?.asked?.(text);
+    if (mc) return mc;
     // (1.14.0) "llama a mamá", typed: the same as said (listen.js placeCall)
     if (window.dev?.callFromText && count <= 10 && parseCall(text)) return { kind: 'call', text };
     // (1.14.0) an alarm or a timer, typed: the phone's clock app (listen.js placeClock)
@@ -733,6 +736,7 @@ export class Chat {
   async doNow(asked) {
     if (asked.kind === 'pc') return this.pcNow(asked);
     if (asked.kind === 'home') return window.dev.home.run(asked);
+    if (asked.kind === 'minecraft') return window.dev.minecraft.run(asked); // (1.14.0) minecraft.js
     if (asked.kind === 'call') return window.dev.callFromText(asked.text, this.brain.lang);
     if (asked.kind === 'clock') return window.dev.clockFromText(asked.text, this.brain.lang);
     const { t } = this;
