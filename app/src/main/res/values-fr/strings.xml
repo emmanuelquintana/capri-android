@@ -51,6 +51,7 @@
     <string name="ob_linking">Connexion à sa biopuce…</string>
     <string name="ob_hello">Salut, choom. Moi c’est Capri. Je vais vivre par-dessus tes applis, discuter avec toi et te dire ce que fait ton IA. D’abord, quatre petites choses.</string>
     <string name="ob_start">Commencer</string>
+    <string name="ob_have_account">J\'ai déjà un compte · Se connecter</string>
     <string name="ob_name_line">Comment je t’appelle ?</string>
     <string name="ob_name_how">Ton prénom ou un surnom. Je l’utiliserai de temps en temps. Tu pourras le changer dans Réglages.</string>
     <string name="ob_name_hint">Ton prénom ou surnom</string>

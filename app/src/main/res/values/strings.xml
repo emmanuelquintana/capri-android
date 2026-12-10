@@ -53,6 +53,7 @@
     <string name="ob_linking">Linking to her biochip…</string>
     <string name="ob_hello">Hey, choom. I’m Capri. I’ll live on top of your apps, chat with you and tell you what your AI is up to. First, four quick things.</string>
     <string name="ob_start">Start</string>
+    <string name="ob_have_account">I already have an account · Sign in</string>
     <string name="ob_name_line">What should I call you?</string>
     <string name="ob_name_how">Your name or a nickname. I’ll use it now and then. You can change it later in Settings.</string>
     <string name="ob_name_hint">Your name or nickname</string>

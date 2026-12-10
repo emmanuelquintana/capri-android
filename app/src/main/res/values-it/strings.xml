@@ -51,6 +51,7 @@
     <string name="ob_linking">Collegamento al suo biochip…</string>
     <string name="ob_hello">Ehi, choom. Sono Capri. Vivrò sopra le tue app, chiacchiererò con te e ti dirò cosa sta facendo la tua IA. Prima, quattro cose veloci.</string>
     <string name="ob_start">Inizia</string>
+    <string name="ob_have_account">Ho già un account · Accedi</string>
     <string name="ob_name_line">Come ti chiamo?</string>
     <string name="ob_name_how">Il tuo nome o un soprannome. Lo userò ogni tanto. Puoi cambiarlo dopo nelle Impostazioni.</string>
     <string name="ob_name_hint">Il tuo nome o soprannome</string>

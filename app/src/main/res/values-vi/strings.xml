@@ -51,6 +51,7 @@
     <string name="ob_linking">Đang kết nối với biochip của cô ấy…</string>
     <string name="ob_hello">Chào choom. Mình là Capri. Mình sẽ sống trên các ứng dụng của bạn, trò chuyện với bạn và cho bạn biết AI của bạn đang làm gì. Trước tiên, bốn điều nhanh thôi.</string>
     <string name="ob_start">Bắt đầu</string>
+    <string name="ob_have_account">Mình đã có tài khoản · Đăng nhập</string>
     <string name="ob_name_line">Mình nên gọi bạn là gì?</string>
     <string name="ob_name_how">Tên hoặc biệt danh của bạn. Thỉnh thoảng mình sẽ dùng nó. Bạn có thể đổi sau trong Cài đặt.</string>
     <string name="ob_name_hint">Tên hoặc biệt danh của bạn</string>

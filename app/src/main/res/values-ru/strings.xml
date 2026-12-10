@@ -51,6 +51,7 @@
     <string name="ob_linking">Подключаюсь к её биочипу…</string>
     <string name="ob_hello">Привет, чум. Я Капри. Я буду жить поверх твоих приложений, болтать с тобой и рассказывать, что делает твой ИИ. Сначала четыре быстрых вопроса.</string>
     <string name="ob_start">Начать</string>
+    <string name="ob_have_account">У меня есть аккаунт · Войти</string>
     <string name="ob_name_line">Как мне тебя называть?</string>
     <string name="ob_name_how">Имя или прозвище. Буду иногда так тебя звать. Потом можно поменять в Настройках.</string>
     <string name="ob_name_hint">Имя или прозвище</string>

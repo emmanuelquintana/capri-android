@@ -51,6 +51,7 @@
     <string name="ob_linking">バイオチップに接続中…</string>
     <string name="ob_hello">やっほー、チューム。わたしはカプリ。アプリの上に住んで、おしゃべりして、あなたのAIが何をしてるか教えるね。まずは4つだけ。</string>
     <string name="ob_start">はじめる</string>
+    <string name="ob_have_account">アカウントをお持ちの方 · ログイン</string>
     <string name="ob_name_line">何て呼べばいい？</string>
     <string name="ob_name_how">名前かニックネーム。ときどき呼ぶね。あとで設定から変えられるよ。</string>
     <string name="ob_name_hint">名前かニックネーム</string>
