@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.0
+
+- **✨ Novedades**
+- **Efectos de la comunidad:** crea el tuyo en la web, compártelo en la tienda y ponlo en Capri.
+
 ## 1.14.0
 
 - **✨ Novedades**

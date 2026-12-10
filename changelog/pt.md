@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.0
+
+- **✨ Novidades**
+- **Efeitos da comunidade:** crie o seu no site, compartilhe na loja e coloque na Capri.
+
 ## 1.14.0
 
 - **✨ Novidades**

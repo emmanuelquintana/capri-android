@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.0
+
+- **✨ Neu**
+- **Effekte aus der Community:** erstelle deinen eigenen auf der Website, teile ihn im Shop und setze ihn bei Capri ein.
+
 ## 1.14.0
 
 - **✨ Neu**

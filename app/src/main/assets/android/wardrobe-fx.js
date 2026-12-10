@@ -4,6 +4,8 @@
 // saver is on or the phone asks for less motion. The same drawing paints the little picture on each tile
 // of her wardrobe (drawSample).
 
+import { makeFx, sanitize } from './fx-community.js';
+
 const COLORS = ['#ff1744', '#08f467', '#00e5ff', '#ffc21a', '#8a3cff'];
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -202,9 +204,49 @@ export const FX_NAMES = {
   it: { snow: 'Neve', lights: 'Luci di Natale', stars: 'Stelle', hearts: 'Cuori', petals: 'Petali', matrix: 'Pioggia di codice', glitch: 'Glitch' },
 };
 
+// (1.15.0, Emma: «que también puedan generar efectos… su sección en la tienda») the effects the community made:
+// their recipes, kept by the app (fx.json, Skins.kt) and served by her pages as /skins/fx.json. Drawn by
+// fx-community.js (the same file the website uses for its preview). Their id in her look is c-<id>.
+const COMMUNITY_FX = new URL('../skins/fx.json', import.meta.url).href;
+const FX_TTL = 5000; // (a short cache: the list is read again soon after one is added)
+let community = [];
+let communityLoaded = false;
+let communityAt = -Infinity;
+let communityLoading = null;
+const made = new Map(); // id → { key, fx }: a recipe's drawing, made once (again only if its recipe changed)
+
+/** Reads the community's effects (the same list again, if it was read a moment ago, unless `force`). */
+export function loadCommunityFx({ force = false } = {}) {
+  if (!force && communityLoading && Date.now() - communityAt < FX_TTL) return communityLoading;
+  communityAt = Date.now();
+  communityLoading = fetch(COMMUNITY_FX, { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : []))
+    .catch(() => [])
+    .then((arr) => {
+      community = (Array.isArray(arr) ? arr : []).filter((e) => e && /^fx-[a-z0-9][a-z0-9-]{1,36}$/.test(e.id) && sanitize(e.spec));
+      communityLoaded = true;
+      return community;
+    });
+  return communityLoading;
+}
+/** The community's effects on this phone: [{ id, name, author, spec, … }]. */
+export const communityFx = () => community;
+
+// the effect called `id` (one of hers, or c-<id> from the community), ready to step and draw; null if there's none
+function fxOf(id) {
+  if (Object.prototype.hasOwnProperty.call(FX, id)) return FX[id];
+  if (!id.startsWith('c-')) return null;
+  const e = community.find((x) => `c-${x.id}` === id);
+  if (!e) return null;
+  const key = JSON.stringify(e.spec);
+  let hit = made.get(id);
+  if (!hit || hit.key !== key) made.set(id, (hit = { key, fx: makeFx(e.spec) }));
+  return hit.fx;
+}
+
 /** A still of an effect on a canvas (a tile's picture): a few steps in, so it isn't empty. */
 export function drawSample(canvas, id) {
-  const fx = FX[id];
+  const fx = fxOf(id);
   const g = canvas.getContext('2d');
   if (!fx || !g) return;
   const w = canvas.width, h = canvas.height;
@@ -220,7 +262,7 @@ export function drawSample(canvas, id) {
  * that's on now; `paused()` true while it shouldn't move (battery saver…).
  */
 export function fxLayer(host, { paused = () => false } = {}) {
-  let canvas = null, g = null, raf = 0, last = 0, id = 'none', st = null, cw = 0, ch = 0;
+  let canvas = null, g = null, raf = 0, last = 0, id = 'none', cur = null, st = null, cw = 0, ch = 0, wanted = 'none';
   const reduced = () => matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   function ensure() {
     if (canvas) return;
@@ -247,7 +289,7 @@ export function fxLayer(host, { paused = () => false } = {}) {
       canvas.style.height = `${h}px`;
       canvas.style.left = `${Math.round((bw - w) / 2)}px`;
       canvas.style.top = `${Math.round((bh - h) / 2)}px`;
-      st = FX[id]?.init(canvas.width, canvas.height) || null;
+      st = cur?.init(canvas.width, canvas.height) || null;
     }
   }
   function frame(now) {
@@ -257,17 +299,27 @@ export function fxLayer(host, { paused = () => false } = {}) {
     last = now;
     if (document.hidden || paused()) return;
     fit();
-    if (!st) return;
+    if (!st || !cur) return;
     g.clearRect(0, 0, canvas.width, canvas.height);
-    FX[id].step(st, dt, canvas.width, canvas.height);
+    cur.step(st, dt, canvas.width, canvas.height);
     g.save();
-    FX[id].draw(g, st, canvas.width, canvas.height);
+    cur.draw(g, st, canvas.width, canvas.height);
     g.restore();
   }
-  return {
+  const api = {
     set(next) {
-      if (next === id && (canvas || next === 'none')) return;
-      id = FX[next] ? next : 'none';
+      wanted = String(next || 'none');
+      // (a community effect, and its list not read yet: when it is, the one she has on)
+      if (wanted.startsWith('c-') && !communityLoaded) {
+        const asked = wanted;
+        loadCommunityFx().then(() => { if (wanted === asked) api.set(asked); });
+        return;
+      }
+      const fx = fxOf(wanted); // (one that's gone from the community's list is none: nothing to draw)
+      const nid = fx ? wanted : 'none';
+      if (nid === id && (canvas || nid === 'none')) return;
+      id = nid;
+      cur = fx || null;
       host.querySelector('canvas:not(.capri__fx)')?.classList.toggle('is-glitch', id === 'glitch' && !reduced());
       if (id === 'none') {
         host.querySelector('canvas:not(.capri__fx)')?.classList.remove('is-glitch');
@@ -283,11 +335,12 @@ export function fxLayer(host, { paused = () => false } = {}) {
       fit();
       if (reduced()) { // (a still one)
         g.clearRect(0, 0, canvas.width, canvas.height);
-        if (st) { FX[id].step(st, 0.5, canvas.width, canvas.height); FX[id].draw(g, st, canvas.width, canvas.height); }
+        if (st) { cur.step(st, 0.5, canvas.width, canvas.height); cur.draw(g, st, canvas.width, canvas.height); }
         return;
       }
       if (!raf) raf = requestAnimationFrame(frame);
     },
     get id() { return id; },
   };
+  return api;
 }
