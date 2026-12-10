@@ -24,6 +24,7 @@ CHANGELOG.md（スペイン語の原文）と同じ内容の日本語版です�
 - **音声設定をわかりやすく:** 「とても厳しい」と「自分の声だけ」では、声の調子や距離、イヤホン、周囲の騒音によって聞き取れないことがあります。その説明と、おすすめ設定へワンタップで戻すボタンを追加しました。
 - **音楽:** Capriに**YouTube Music**と**Apple Music**の曲を頼めるようになりました（「Xを Apple Musicで再生」「Xを YouTube Musicで再生」など）。設定で、曲を流すアプリも選べます。インストールされているアプリで動作し、入っていなければWebで開きます。
 - **プレーヤー:** Tidal、YouTube Music、Apple Music、Amazon Music が Spotify と並んでプレーヤーに登場。再生中の曲の確認、一時停止、曲送り、シークを Capri から操作できます。Tidal と YouTube Music はアカウントを接続するとプレイリストと曲が表示され、Apple Music は検索して Capri に曲を保存、Amazon Music は検索画面を開けます。再生の表示と操作には、通知へのアクセスを許可してください。
+- **音声で音楽:** 「Tidalで X をかけて」「Amazon Music で X をかけて」と言えるようになりました。「X をかけて」とだけ言ったときに使うアプリは、設定で選べます（YouTube、YouTube Music、Apple Music、Tidal、Amazon Music、Spotify）。
 
 ## 1.13.11
 
