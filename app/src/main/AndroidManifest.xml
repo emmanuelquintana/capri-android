@@ -55,9 +55,12 @@
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
         <package android:name="com.termux" />
-        <!-- (1.14.0) YouTube Music and Apple Music: a song goes to their app -->
+        <!-- (1.14.0) the music apps (MusicSession.kt): a song goes to their app, and their player is read -->
+        <package android:name="com.spotify.music" />
+        <package android:name="com.aspiro.tidal" />
         <package android:name="com.google.android.apps.youtube.music" />
         <package android:name="com.apple.android.music" />
+        <package android:name="com.amazon.mp3" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
@@ -105,6 +108,14 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="capri" android:host="spotify-callback" />
+            </intent-filter>
+
+            <!-- (1.14) TIDAL's authorization comes back to capri://tidal-callback -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="capri" android:host="tidal-callback" />
             </intent-filter>
         </activity>
 

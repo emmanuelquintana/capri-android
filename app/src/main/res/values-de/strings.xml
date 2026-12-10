@@ -1023,6 +1023,37 @@
     <string name="player_redirect">Redirect-URI</string>
     <string name="player_services">Andere Dienste</string>
     <string name="player_err">Die Aktion konnte nicht abgeschlossen werden.</string>
+    <string name="player_tidal_client">TIDAL-Client-ID</string>
+    <string name="player_tidal_connect">TIDAL verbinden</string>
+    <string name="player_tidal_wait">Warte auf TIDAL …</string>
+    <string name="player_tidal_relink">Verbinde TIDAL erneut, um deine Playlists zu sehen.</string>
+    <string name="player_tidal_guide">So verbindest du TIDAL</string>
+    <string name="player_tidal_step1">1. Öffne das TIDAL-Entwicklerdashboard und erstelle eine App.</string>
+    <string name="player_tidal_step2">2. Füge unter Redirect URIs diese Adresse hinzu, aktiviere die Berechtigungen user.read, collection.read, playlists.read und search.read und speichere.</string>
+    <string name="player_tidal_step3">3. Kopiere die Client-ID deiner App, füge sie unten ein und verbinde.</string>
+    <string name="player_tidal_dashboard">TIDAL-Dashboard öffnen</string>
+    <string name="player_try_again">Verbinden hat nicht geklappt. Versuche es noch einmal.</string>
+    <string name="player_ytm_client">Google-Client-ID</string>
+    <string name="player_ytm_secret">Client-Secret</string>
+    <string name="player_ytm_connect">YouTube Music verbinden</string>
+    <string name="player_ytm_wait">Warte, bis du den Code eingibst …</string>
+    <string name="player_ytm_code">Öffne die Seite unten und gib diesen Code ein:</string>
+    <string name="player_open">Öffnen</string>
+    <string name="player_ytm_guide">So verbindest du YouTube Music</string>
+    <string name="player_ytm_step1">1. Öffne die Google Cloud Console und erstelle ein Projekt.</string>
+    <string name="player_ytm_step2">2. Aktiviere in diesem Projekt die YouTube Data API v3.</string>
+    <string name="player_ytm_step3">3. Richte den OAuth-Zustimmungsbildschirm als Extern ein und tippe auf App veröffentlichen. Ohne Veröffentlichung läuft die Anmeldung alle 7 Tage ab.</string>
+    <string name="player_ytm_step4">4. Erstelle unter Anmeldedaten eine OAuth-Client-ID vom Typ „TVs und Geräte mit eingeschränkter Eingabe“.</string>
+    <string name="player_ytm_step5">5. Kopiere Client-ID und Client-Secret, füge sie unten ein und verbinde. Gib dann den Code, den Capri zeigt, auf google.com/device ein.</string>
+    <string name="player_ytm_console">Google Cloud Console öffnen</string>
+    <string name="player_av_title">Apple Music und Amazon Music</string>
+    <string name="player_av_note">Apple Music und Amazon Music bieten keinen kostenlosen Zugriff auf deine Mediathek. Deshalb zeigt Capri, was gerade läuft, und steuert es. Songs aus Apple Music kannst du in Capri speichern.</string>
+    <string name="player_installed">installiert</string>
+    <string name="player_not_installed">nicht installiert</string>
+    <string name="player_listen_state">Anzeigen und steuern, was läuft: %1$s</string>
+    <string name="player_allowed">erlaubt</string>
+    <string name="player_not_allowed">nicht erlaubt</string>
+    <string name="player_listen_open">Zugriff erlauben</string>
 
     <!-- (1.14.0) Casa inteligente: Home Assistant -->
     <string name="g_home">Smart Home</string>

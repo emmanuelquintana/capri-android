@@ -1019,6 +1019,37 @@
     <string name="player_redirect">Địa chỉ chuyển hướng (Redirect URI)</string>
     <string name="player_services">Dịch vụ khác</string>
     <string name="player_err">Không thể hoàn tất thao tác.</string>
+    <string name="player_tidal_client">Client ID TIDAL</string>
+    <string name="player_tidal_connect">Kết nối TIDAL</string>
+    <string name="player_tidal_wait">Đang chờ TIDAL…</string>
+    <string name="player_tidal_relink">Kết nối lại TIDAL để xem danh sách của bạn.</string>
+    <string name="player_tidal_guide">Cách kết nối TIDAL</string>
+    <string name="player_tidal_step1">1. Mở bảng điều khiển nhà phát triển TIDAL và tạo ứng dụng.</string>
+    <string name="player_tidal_step2">2. Trong Redirect URIs, thêm địa chỉ này, bật các quyền user.read, collection.read, playlists.read và search.read, rồi lưu.</string>
+    <string name="player_tidal_step3">3. Sao chép Client ID của ứng dụng, dán bên dưới và kết nối.</string>
+    <string name="player_tidal_dashboard">Mở bảng TIDAL</string>
+    <string name="player_try_again">Không thể kết nối. Hãy thử lại.</string>
+    <string name="player_ytm_client">Client ID Google</string>
+    <string name="player_ytm_secret">Client secret</string>
+    <string name="player_ytm_connect">Kết nối YouTube Music</string>
+    <string name="player_ytm_wait">Đang chờ bạn nhập mã…</string>
+    <string name="player_ytm_code">Mở trang bên dưới và nhập mã này:</string>
+    <string name="player_open">Mở</string>
+    <string name="player_ytm_guide">Cách kết nối YouTube Music</string>
+    <string name="player_ytm_step1">1. Mở Google Cloud console và tạo dự án.</string>
+    <string name="player_ytm_step2">2. Trong dự án đó, bật YouTube Data API v3.</string>
+    <string name="player_ytm_step3">3. Đặt màn hình đồng ý OAuth là Bên ngoài, rồi nhấn Xuất bản ứng dụng. Nếu không xuất bản, đăng nhập sẽ hết hạn sau 7 ngày.</string>
+    <string name="player_ytm_step4">4. Trong Thông tin xác thực, tạo ID client OAuth loại “TV và thiết bị nhập liệu hạn chế”.</string>
+    <string name="player_ytm_step5">5. Sao chép Client ID và Client secret, dán bên dưới và kết nối. Sau đó nhập mã Capri hiển thị tại google.com/device.</string>
+    <string name="player_ytm_console">Mở Google Cloud console</string>
+    <string name="player_av_title">Apple Music và Amazon Music</string>
+    <string name="player_av_note">Apple Music và Amazon Music không cho truy cập thư viện miễn phí, nên Capri hiển thị bài đang phát và điều khiển việc phát. Bài hát của Apple Music có thể lưu vào Capri.</string>
+    <string name="player_installed">đã cài</string>
+    <string name="player_not_installed">chưa cài</string>
+    <string name="player_listen_state">Xem và điều khiển bài đang phát: %1$s</string>
+    <string name="player_allowed">đã cho phép</string>
+    <string name="player_not_allowed">chưa cho phép</string>
+    <string name="player_listen_open">Cho phép truy cập</string>
 
     <!-- (1.14.0) Casa inteligente: Home Assistant -->
     <string name="g_home">Nhà thông minh</string>

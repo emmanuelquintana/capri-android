@@ -1019,6 +1019,37 @@
     <string name="player_redirect">リダイレクト URI</string>
     <string name="player_services">他のサービス</string>
     <string name="player_err">操作を完了できませんでした。</string>
+    <string name="player_tidal_client">TIDAL の Client ID</string>
+    <string name="player_tidal_connect">TIDAL に接続</string>
+    <string name="player_tidal_wait">TIDAL を待っています…</string>
+    <string name="player_tidal_relink">TIDAL を再接続すると、プレイリストが表示されます。</string>
+    <string name="player_tidal_guide">TIDAL の接続方法</string>
+    <string name="player_tidal_step1">1. TIDAL の開発者ダッシュボードを開き、アプリを作成します。</string>
+    <string name="player_tidal_step2">2. Redirect URIs にこのアドレスを追加し、user.read、collection.read、playlists.read、search.read の権限を有効にして保存します。</string>
+    <string name="player_tidal_step3">3. アプリの Client ID をコピーして下に貼り付け、接続します。</string>
+    <string name="player_tidal_dashboard">TIDAL ダッシュボードを開く</string>
+    <string name="player_try_again">接続できませんでした。もう一度お試しください。</string>
+    <string name="player_ytm_client">Google の Client ID</string>
+    <string name="player_ytm_secret">Client secret</string>
+    <string name="player_ytm_connect">YouTube Music に接続</string>
+    <string name="player_ytm_wait">コードの入力を待っています…</string>
+    <string name="player_ytm_code">下のページを開いて、このコードを入力してください：</string>
+    <string name="player_open">開く</string>
+    <string name="player_ytm_guide">YouTube Music の接続方法</string>
+    <string name="player_ytm_step1">1. Google Cloud console を開き、プロジェクトを作成します。</string>
+    <string name="player_ytm_step2">2. そのプロジェクトで YouTube Data API v3 を有効にします。</string>
+    <string name="player_ytm_step3">3. OAuth 同意画面を「外部」に設定し、「アプリを公開」を押します。公開しないと、ログインは 7 日ごとに期限切れになります。</string>
+    <string name="player_ytm_step4">4. 認証情報で、種類が「TV と入力機能が制限されたデバイス」の OAuth クライアント ID を作成します。</string>
+    <string name="player_ytm_step5">5. Client ID と Client secret をコピーして下に貼り付け、接続します。その後、Capri に表示されたコードを google.com/device に入力します。</string>
+    <string name="player_ytm_console">Google Cloud console を開く</string>
+    <string name="player_av_title">Apple Music と Amazon Music</string>
+    <string name="player_av_note">Apple Music と Amazon Music には無料のライブラリ接続がないため、Capri は再生中の曲を表示して操作します。Apple Music の曲は Capri に保存できます。</string>
+    <string name="player_installed">インストール済み</string>
+    <string name="player_not_installed">未インストール</string>
+    <string name="player_listen_state">再生中の曲の表示と操作：%1$s</string>
+    <string name="player_allowed">許可済み</string>
+    <string name="player_not_allowed">未許可</string>
+    <string name="player_listen_open">アクセスを許可</string>
 
     <!-- (1.14.0) Casa inteligente: Home Assistant -->
     <string name="g_home">スマートホーム</string>

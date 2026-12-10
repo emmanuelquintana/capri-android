@@ -22,6 +22,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Réponses quand une IA est saturée :** si elle ne répond toujours pas, Capri te prévient et continue avec une autre IA disponible ou la gratuite.
 - **Réglages de voix plus clairs :** Capri explique maintenant que « Très strict » et « Seulement ma voix » peuvent ne pas te reconnaître avec un ton, une distance, des écouteurs ou un bruit différents, et permet de revenir aux réglages recommandés en un toucher.
 - **Musique :** tu peux maintenant demander des chansons à Capri sur **YouTube Music** et **Apple Music** (« mets X sur Apple Music », « mets X sur YouTube Music »), et les choisir comme l’appli où jouent tes chansons dans Réglages. Ça marche avec les applis installées ; si tu ne l’as pas, ça s’ouvre sur le web.
+- **Lecteur :** Tidal, YouTube Music, Apple Music et Amazon Music rejoignent Spotify dans le lecteur : vois ce qui joue, mets en pause, passe au suivant et avance depuis Capri. Avec Tidal et YouTube Music, connecte ton compte pour voir tes listes et tes titres ; avec Apple Music, cherche et enregistre des titres dans Capri ; avec Amazon Music, ouvre sa recherche. Pour voir et contrôler la lecture, autorise l’accès aux notifications.
 
 ## 1.13.11
 
