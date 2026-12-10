@@ -13,7 +13,7 @@
 
 import { FACES } from '../capri/src/renderer/js/panel.js';
 import { bothArms } from './arms.js';
-import { FX_IDS, FX_NAMES, drawSample, fxLayer } from './wardrobe-fx.js';
+import { FX_IDS, FX_NAMES, communityFx, drawSample, fxLayer, loadCommunityFx } from './wardrobe-fx.js';
 
 const WARDROBE = new URL('../capri/assets/capri/wardrobe/', import.meta.url).href; // (from her page and from the app's closet.html)
 // (1.13.0) her community skins: the ones you added from the community store (store.js), kept by the app
@@ -434,6 +434,8 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       if (!list.some((e) => e.id === id)) list.push({ id, cat: 'casual', since: latest, n: { en: id.replace(/[-_]/g, ' ') }, ...(out ? {} : { slot: 'head' }) });
     }
   }).then(() => community.load());
+  // (1.15.0) the community's effects too: drawn again when they're in, if the sheet is open
+  loadCommunityFx().then(() => { if (el && !el.hidden) render(); });
 
   // her picture with all of it, sent to her shader
   let composing = Promise.resolve();
@@ -934,6 +936,20 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       const gf = grid(w.fx);
       gf.append(tile({ label: w.none, on: !l.fx || l.fx === 'none', paint: thumb(here()), click: () => { set({ fx: 'none' }); render(); } }));
       for (const id of FX_IDS) gf.append(tile({ label: fn[id], on: l.fx === id, paint: thumb(here(), id), click: () => { set({ fx: id }); render(); } }));
+      // (1.15.0, Emma: «efectos de la comunidad… su sección») the ones the community made, after hers: by whom
+      if (communityFx().length) {
+        const ccw = COMMUNITY_WORDS[lang()] || COMMUNITY_WORDS.en;
+        const gc = grid(ccw.title);
+        for (const e of communityFx()) {
+          const id = `c-${e.id}`;
+          const b = tile({ label: textIn(e.name, lang()) || e.id, on: l.fx === id, paint: thumb(here(), id), click: () => { set({ fx: id }); render(); } });
+          const credit = document.createElement('span');
+          credit.className = 'wardrobe__credit';
+          credit.textContent = `${ccw.by} ${e.author || '?'}`;
+          b.append(credit);
+          gc.append(b);
+        }
+      }
       // each one shows her as see-through as that, over stripes (1.9.0: they were empty)
       const g2 = grid(w.alpha);
       for (const a of ALPHAS) g2.append(tile({ label: `${Math.round(a * 100)}%`, on: Math.abs(l.alpha - a) < 0.01, swatch: SEE_THROUGH, paint: ghost(a), click: () => { set({ alpha: a }); render(); } }));
@@ -1042,8 +1058,12 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     // (1.13.0) the community skins on this phone changed (store.js): their list again, and her in what she wears
     async refreshCommunity() {
       await community.load();
+      await loadCommunityFx({ force: true }); // (1.15.0) and the effects
       const l = look();
-      if (l.outfit.startsWith('c-') && !listed.has(`outfit-${l.outfit}`)) set({ outfit: 'default' });
+      const gone = {};
+      if (l.outfit.startsWith('c-') && !listed.has(`outfit-${l.outfit}`)) gone.outfit = 'default';
+      if (String(l.fx || '').startsWith('c-') && !communityFx().some((e) => `c-${e.id}` === l.fx)) gone.fx = 'none';
+      if (Object.keys(gone).length) set(gone);
       else apply();
       if (el && !el.hidden) { await need([...listed].filter((k) => k.startsWith('outfit-c-'))); render(); }
     },

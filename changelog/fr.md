@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.15.0
 
 - **✨ Nouveautés**
+- **Effets de la communauté :** crée le tien sur le site, partage-le dans la boutique et mets-le sur Capri.
 - **Nouvelles animations :** Capri se fâche, s’attriste, s’ennuie ou se réjouit avec ses propres dessins ; elle note tes rappels, se laisse caresser, utilise le téléphone pour toi, prépare l’échiquier, construit avec des blocs quand tu joues à Minecraft et passe la tête au bord de l’écran.
 - **Humeurs :** Capri a maintenant sa propre humeur (heureuse, fâchée, triste ou qui s’ennuie) selon ta façon de la traiter et le temps que tu passes à jouer avec elle ; ça change sa façon de parler et sa couleur, et tu peux l’éteindre dans les Réglages.
 - **Capri comprend l’audio des vidéos :** dis « écoute cette vidéo » pendant qu’une vidéo joue (jusqu’à 60 s, ou « jusqu’à la fin ») et elle te dit de quoi elle parle et ce qui est dit, avec une capture d’écran ; si tu partages une vidéo avec Capri, son audio est aussi écouté.

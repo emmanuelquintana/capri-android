@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.15.0
 
 - **✨ Novedades**
+- **Efectos de la comunidad:** crea el tuyo en la web, compártelo en la tienda y ponlo en Capri.
 - **Animaciones nuevas:** Capri se enoja, se pone triste, se aburre o se alegra con dibujos propios; anota tus recordatorios, se deja acariciar, usa el teléfono por ti, planea el tablero de ajedrez, construye con bloques cuando juegas Minecraft y se asoma por el borde de la pantalla.
 - **Estados de ánimo:** Capri ahora tiene ánimo propio (feliz, enojada, triste o aburrida) según cómo la trates y cuánto juegues con ella; cambia su forma de hablar y su color, y puedes apagarlo en Ajustes.
 - **Capri entiende el audio de los videos:** di «escucha este video» mientras reproduces uno (hasta 60 s, o «hasta el final») y te cuenta de qué trata y qué dicen, con una captura de pantalla; también si compartes un video con Capri se escucha su audio.

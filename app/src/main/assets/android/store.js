@@ -10,6 +10,10 @@ import { bothArms } from './arms.js';
 // (answered by window.__capriSkinDone(id, error)), skinDrop(id), device(), test() (a beta: also the
 // store's test skins).
 import { textIn } from './wardrobe.js';
+// (1.15.0, Emma: «que también puedan generar efectos… su sección en la tienda») the second tab: the effects the community
+// made (/api/effects). Same store, same way: a recipe (never code) drawn here, moving, with its credits and hearts. Added
+// it's kept as a recipe (Kotlin: fxAdd, fxList, fxDrop) and it's in her wardrobe under «De la comunidad».
+import { makeFx, drawSample as drawRecipe } from './fx-community.js';
 
 const SITE = 'https://capri-web-sdkn.vercel.app';
 
@@ -25,10 +29,27 @@ const WORDS = {
   it: { refresh: 'Aggiorna le mie skin', refreshed: 'Skin aggiornate', submit: 'Invia la mia skin', search: 'Cerca per nome o autore', open: 'Negozio della community', title: 'Negozio della community', close: 'Chiudi', top: 'Più votate', new: 'Più recenti', note: 'Skin fatte dalla community. Si scarica solo quella che aggiungi.', by: 'di', ia: 'Fatta con l’IA', mano: 'Disegnata a mano', add: 'Aggiungi', adding: 'Scarico…', wear: 'Mettigliela', worn: 'Indossata', drop: 'Rimuovi', empty: 'Ancora nessuna skin. Presto!', error: 'Impossibile aprire il negozio. Controlla la connessione.', retry: 'Riprova', failed: 'Download non riuscito. Riprova.', hearts: 'cuori', mine: 'Nel tuo guardaroba', send: 'Ne hai disegnata una? Mandala sul Discord di Capri.', all: 'Tutte', added: 'Aggiunta al suo guardaroba', heartsOff: 'I cuori non sono disponibili ora. Riprova più tardi.', heartFail: 'Impossibile salvare il tuo cuore.', noneHere: 'Ancora nessuna skin in questa categoria.', details: 'Vedi', back: 'Indietro', count: 'skin' },
 };
 
+// (1.15.0) the words that are the effects' own (the rest, as her skins', are WORDS above)
+const FXW = {
+  es: { tabSkins: 'Skins', tabFx: 'Efectos', note: 'Efectos hechos por la comunidad: se mueven alrededor de Capri. Solo se guarda el que añades.', create: 'Crear mi efecto', empty: 'Aún no hay efectos. ¡Pronto!', noneHere: 'No hay efectos en esta categoría todavía.', error: 'No se pudo abrir la tienda de efectos. Revisa tu conexión.', added: 'Añadido a su vestuario' },
+  en: { tabSkins: 'Skins', tabFx: 'Effects', note: 'Effects made by the community: they move around Capri. Only the one you add is kept.', create: 'Create my effect', empty: 'No effects yet. Soon!', noneHere: 'No effects in this category yet.', error: 'Couldn’t open the effects store. Check your connection.', added: 'Added to her wardrobe' },
+  fr: { tabSkins: 'Skins', tabFx: 'Effets', note: 'Effets faits par la communauté : ils bougent autour de Capri. Seul celui que tu ajoutes est gardé.', create: 'Créer mon effet', empty: 'Pas encore d’effets. Bientôt !', noneHere: 'Pas encore d’effets dans cette catégorie.', error: 'Impossible d’ouvrir la boutique d’effets. Vérifie ta connexion.', added: 'Ajouté à sa garde-robe' },
+  pt: { tabSkins: 'Skins', tabFx: 'Efeitos', note: 'Efeitos feitos pela comunidade: eles se movem em volta da Capri. Só o que você adiciona fica salvo.', create: 'Criar meu efeito', empty: 'Ainda não há efeitos. Em breve!', noneHere: 'Ainda não há efeitos nesta categoria.', error: 'Não deu para abrir a loja de efeitos. Confira sua conexão.', added: 'Adicionado ao guarda-roupa dela' },
+  ru: { tabSkins: 'Скины', tabFx: 'Эффекты', note: 'Эффекты от сообщества: они двигаются вокруг Capri. Сохраняется только тот, что ты добавишь.', create: 'Создать свой эффект', empty: 'Эффектов пока нет. Скоро!', noneHere: 'В этой категории пока нет эффектов.', error: 'Не удалось открыть магазин эффектов. Проверь подключение.', added: 'Добавлено в её гардероб' },
+  vi: { tabSkins: 'Skin', tabFx: 'Hiệu ứng', note: 'Hiệu ứng do cộng đồng làm: chúng chuyển động quanh Capri. Chỉ giữ hiệu ứng bạn thêm.', create: 'Tạo hiệu ứng của tôi', empty: 'Chưa có hiệu ứng nào. Sắp có!', noneHere: 'Chưa có hiệu ứng nào trong mục này.', error: 'Không mở được cửa hàng hiệu ứng. Kiểm tra kết nối của bạn.', added: 'Đã thêm vào tủ đồ của cô ấy' },
+  ja: { tabSkins: 'スキン', tabFx: 'エフェクト', note: 'コミュニティが作ったエフェクト。Capriの周りで動きます。追加したものだけ保存されます。', create: '自分のエフェクトを作る', empty: 'まだエフェクトはありません。近日公開！', noneHere: 'このカテゴリーにはまだエフェクトがありません。', error: 'エフェクトストアを開けませんでした。接続を確認してください。', added: '彼女のワードローブに追加しました' },
+  de: { tabSkins: 'Skins', tabFx: 'Effekte', note: 'Effekte aus der Community: Sie bewegen sich um Capri. Nur der, den du hinzufügst, wird behalten.', create: 'Meinen Effekt erstellen', empty: 'Noch keine Effekte. Bald!', noneHere: 'In dieser Kategorie gibt es noch keine Effekte.', error: 'Der Effekte-Shop ließ sich nicht öffnen. Prüf deine Verbindung.', added: 'Zu ihrem Kleiderschrank hinzugefügt' },
+  it: { tabSkins: 'Skin', tabFx: 'Effetti', note: 'Effetti fatti dalla community: si muovono intorno a Capri. Resta solo quello che aggiungi.', create: 'Crea il mio effetto', empty: 'Ancora nessun effetto. Presto!', noneHere: 'Ancora nessun effetto in questa categoria.', error: 'Impossibile aprire il negozio di effetti. Controlla la connessione.', added: 'Aggiunto al suo guardaroba' },
+};
+
 export function store({ bridge, closet, lang }) {
   const w = WORDS[lang] || WORDS.en;
+  const fxw = FXW[lang] || FXW.en;
+  let tab = 'skins'; // 'skins' or 'fx' (the effects)
+  const tx = (k) => (tab === 'fx' && k in fxw ? fxw[k] : w[k]); // the words for the tab she's on
+  // the ones on this phone: her skins, or her effects
   const mine = () => {
-    try { return JSON.parse(bridge?.skins() || '[]') || []; } catch { return []; }
+    try { return JSON.parse((tab === 'fx' ? bridge?.fxList?.() : bridge?.skins()) || '[]') || []; } catch { return []; }
   };
   const device = (() => { try { return bridge?.device() || ''; } catch { return ''; } })();
   const test = (() => { try { return !!bridge?.test(); } catch { return false; } })();
@@ -43,6 +64,8 @@ export function store({ bridge, closet, lang }) {
   let open1 = null; // the skin open in the detail sheet
   const busy = new Set(); // being downloaded
   const failed = new Set();
+  const data = { skins: null, fx: null }; // each tab's list, kept while you switch (list, cats, votes)
+  const waitingFx = new Map(); // the app's answers for an effect being kept
 
   // the button that opens it, at the top of her sheet's bar
   const opener = document.createElement('button');
@@ -58,6 +81,7 @@ export function store({ bridge, closet, lang }) {
   panel.setAttribute('aria-label', w.title);
   panel.innerHTML = `
     <header class="store__head"><span class="store__title"></span><button type="button" class="store__close"></button></header>
+    <nav class="store__sort store__tabs" role="tablist"><button type="button" role="tab" data-tab="skins"></button><button type="button" role="tab" data-tab="fx"></button></nav>
     <p class="store__note"></p>
     <button type="button" class="store__submit"></button>
     <button type="button" class="store__submit store__refresh"></button>
@@ -77,8 +101,13 @@ export function store({ bridge, closet, lang }) {
   submit.textContent = `${w.submit} ↗`;
   submit.addEventListener('click', () => {
     const l = ['es', 'en', 'pt', 'fr'].includes(lang) ? lang : 'en';
-    try { bridge?.openUrl?.(`${SITE}/skins/subir?lang=${l}`); } catch {}
+    try { bridge?.openUrl?.(`${SITE}/${tab === 'fx' ? 'efectos' : 'skins'}/subir?lang=${l}`); } catch {}
   });
+  // (1.15.0) the two tabs
+  for (const b of panel.querySelectorAll('[data-tab]')) {
+    b.textContent = b.dataset.tab === 'fx' ? fxw.tabFx : fxw.tabSkins;
+    b.addEventListener('click', () => setTab(b.dataset.tab));
+  }
   for (const b of panel.querySelectorAll('[data-sort]')) {
     b.textContent = w[b.dataset.sort];
     b.addEventListener('click', () => { sort = b.dataset.sort; render(); list.scrollTop = 0; });
@@ -101,6 +130,7 @@ export function store({ bridge, closet, lang }) {
   window.__capriSkinsRefreshed = () => { toast(w.refreshed); };
   sheet.querySelector('.store__shade').addEventListener('click', closeDetail);
   document.body.append(panel);
+  paintTabs();
 
   let toastTimer = 0;
   function toast(text) {
@@ -113,30 +143,39 @@ export function store({ bridge, closet, lang }) {
   function open() {
     panel.hidden = false;
     document.body.classList.add('is-shopping');
+    animate(true);
     if (!skins) load();
     else render();
   }
   function close() {
     closeDetail();
     panel.hidden = true;
+    animate(false);
     document.body.classList.remove('is-shopping');
     closet?.open?.(); // (her sheet again, with what you added or put on her)
   }
 
   let asked = 0;
   async function load() {
+    const t = tab;
     const n = ++asked;
     list.replaceChildren(message('…'));
     try {
       const q = new URLSearchParams({ sort: 'new', lang, device });
       if (test) q.set('test', '1');
-      const r = await fetch(`${SITE}/api/skins?${q}`, { cache: 'no-store' });
+      const r = await fetch(`${SITE}/api/${t === 'fx' ? 'effects' : 'skins'}?${q}`, { cache: 'no-store' });
       if (!r.ok) throw new Error(`http ${r.status}`);
       const body = await r.json();
+      const got = {
+        list: Array.isArray(body[t === 'fx' ? 'effects' : 'skins']) ? body[t === 'fx' ? 'effects' : 'skins'] : [],
+        cats: Array.isArray(body.categories) ? body.categories : [],
+        votes: body.votes !== false,
+      };
+      data[t] = got; // (kept, even if she has gone to the other tab meanwhile)
       if (n !== asked) return;
-      skins = Array.isArray(body.skins) ? body.skins : [];
-      cats = Array.isArray(body.categories) ? body.categories : [];
-      votes = body.votes !== false;
+      skins = got.list;
+      cats = got.cats;
+      votes = got.votes;
       if (category && !cats.some((c) => c.id === category)) category = '';
       render();
       resync();
@@ -144,13 +183,47 @@ export function store({ bridge, closet, lang }) {
       if (n !== asked) return;
       bridge?.log?.(`store: ${e}`);
       skins = null;
-      const m = message(w.error);
+      const m = message(tx('error'));
       m.append(document.createElement('br'), button(w.retry, load));
       list.replaceChildren(m);
     }
   }
+  // (1.15.0) the tab she picks: its list, kept while she's in the other one; the search and the category start again
+  function setTab(t) {
+    if (t === tab) return;
+    tab = t;
+    category = '';
+    query = '';
+    searchEl.value = '';
+    closeDetail();
+    asked++; // (a list still coming for the other tab is not shown)
+    const d = data[tab];
+    skins = d?.list ?? null;
+    cats = d?.cats ?? [];
+    votes = d?.votes ?? true;
+    paintTabs();
+    if (skins) render();
+    else load();
+  }
+  // the words and buttons that depend on the tab
+  function paintTabs() {
+    for (const b of panel.querySelectorAll('[data-tab]')) {
+      b.classList.toggle('is-on', b.dataset.tab === tab);
+      b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+    }
+    const fx = tab === 'fx';
+    panel.querySelector('.store__note').textContent = fx ? fxw.note : w.note;
+    submit.textContent = `${fx ? fxw.create : w.submit} ↗`;
+    refreshBtn.hidden = fx; // (refreshing is for her skins)
+  }
+  // (1.15.0) the effects are moved on screen only while the store is open, and only the ones in view
+  function animate(on) {
+    clearInterval(ticker);
+    ticker = on && !reduced() ? setInterval(drawFx, 100) : 0;
+  }
   // (1.13.1) a skin she already has whose «1 mano / 2 manos» was changed since: its entry is saved again (quietly)
   function resync() {
+    if (tab !== 'skins') return;
     for (const e of mine()) {
       const s = skins?.find((x) => x.id === e.id);
       if (s && ((s.own2 === true) !== (e.own2 === true) || (s.sha256 && s.sha256 !== e.sha256))) { // (1.13.11) or its drawing was replaced since (the digest is kept now)
@@ -202,16 +275,18 @@ export function store({ bridge, closet, lang }) {
       return b;
     }));
     catsEl.hidden = cats.length < 2; // (one category alone is no filter)
-    if (!skins.length) return list.replaceChildren(message(w.empty));
+    if (!skins.length) return list.replaceChildren(message(tx('empty')));
     const items = shown();
-    if (!items.length) return list.replaceChildren(message(w.noneHere));
+    if (!items.length) return list.replaceChildren(message(tx('noneHere')));
     const have = new Set(mine().map((e) => e.id));
-    const wearing = closet?.look?.().outfit;
+    const wearing = wornNow();
     list.replaceChildren(...items.map((s) => card(s, have.has(s.id), wearing === `c-${s.id}`)));
     if (open1) showDetail(open1);
   }
 
   const howText = (s) => (s.method === 'mano' ? `✎ ${w.mano}` : `✦ ${w.ia}`);
+  // what she has on now, in the tab's own terms: her outfit, or her effect
+  const wornNow = () => (tab === 'fx' ? closet?.look?.().fx : closet?.look?.().outfit);
   const catName = (s) => cats.find((c) => c.id === (s.category || 'otros'))?.name || '';
 
   function heartButton(s, big = false) {
@@ -286,6 +361,41 @@ export function store({ bridge, closet, lang }) {
     fig.insertBefore(arm, pic);
   }
 
+  // (1.15.0) an effect's picture: its own recipe, drawn as it moves. Only the ones in view are drawn, ten times a second;
+  // with «reducir movimiento» it's one still picture
+  const reduced = () => matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const views = new Map(); // canvas → { fx, st, on }
+  const seen = new IntersectionObserver((ents) => {
+    for (const e of ents) { const v = views.get(e.target); if (v) v.on = e.isIntersecting; }
+  });
+  let ticker = 0;
+  function drawFx() {
+    for (const [c, v] of views) {
+      if (!c.isConnected) { views.delete(c); seen.unobserve(c); continue; } // (a picture that's gone)
+      if (!v.on) continue;
+      const g = c.getContext('2d');
+      v.fx.step(v.st, 0.1, c.width, c.height);
+      g.clearRect(0, 0, c.width, c.height);
+      g.save();
+      v.fx.draw(g, v.st, c.width, c.height);
+      g.restore();
+    }
+  }
+  function fxCanvas(s, big) {
+    const c = document.createElement('canvas');
+    c.className = big ? 'store__fxbig' : 'store__fxpic';
+    c.width = 240;
+    c.height = big ? 240 : 330;
+    c.setAttribute('aria-hidden', 'true');
+    if (reduced()) { drawRecipe(c, s.spec); return c; }
+    const fx = makeFx(s.spec);
+    const st = fx.init(c.width, c.height);
+    for (let i = 0; i < 12; i++) fx.step(st, 0.09, c.width, c.height);
+    views.set(c, { fx, st, on: true });
+    seen.observe(c);
+    return c;
+  }
+
   function card(s, added, worn) {
     const el = document.createElement('article');
     el.className = 'store__card';
@@ -312,10 +422,10 @@ export function store({ bridge, closet, lang }) {
         }
       } catch { if (!s.own2) otherArm(pic); }
     });
-    pic.src = s.preview;
+    if (tab !== 'fx') pic.src = s.preview;
     const frame = document.createElement('div');
     frame.className = 'store__frame';
-    frame.append(figure(pic, false));
+    frame.append(tab === 'fx' ? fxCanvas(s, false) : figure(pic, false));
     if (added) {
       const tag = document.createElement('span');
       tag.className = 'store__tag';
@@ -333,7 +443,7 @@ export function store({ bridge, closet, lang }) {
     how.textContent = howText(s);
     const foot = document.createElement('div');
     foot.className = 'store__foot';
-    foot.append(how, heartButton(s));
+    foot.append(...(tab === 'fx' ? [] : [how]), heartButton(s)); // (an effect has no «1 mano / 2 manos»)
     const kind = document.createElement('p');
     kind.className = 'store__kind';
     kind.textContent = catName(s);
@@ -347,7 +457,7 @@ export function store({ bridge, closet, lang }) {
     open1 = s;
     const have = new Set(mine().map((e) => e.id));
     const added = have.has(s.id);
-    const worn = closet?.look?.().outfit === `c-${s.id}`;
+    const worn = wornNow() === `c-${s.id}`;
     const pic = document.createElement('img');
     pic.className = 'store__big';
     pic.alt = '';
@@ -365,7 +475,7 @@ export function store({ bridge, closet, lang }) {
         }
       } catch { if (!s.own2) otherArm(pic); }
     });
-    pic.src = s.preview;
+    if (tab !== 'fx') pic.src = s.preview;
     const info = document.createElement('div');
     info.className = 'store__info';
     const name = document.createElement('h3');
@@ -379,7 +489,7 @@ export function store({ bridge, closet, lang }) {
     const how = document.createElement('span');
     how.className = `store__how is-${s.method === 'mano' ? 'mano' : 'ia'}`;
     how.textContent = howText(s);
-    tags.append(how);
+    if (tab !== 'fx') tags.append(how);
     if (catName(s)) {
       const c = document.createElement('span');
       c.className = 'store__how is-cat';
@@ -403,7 +513,7 @@ export function store({ bridge, closet, lang }) {
     row.prepend(heartButton(s, true));
     info.append(row);
     const back = button(`‹ ${w.back}`, closeDetail, false, 'store__back');
-    detail.replaceChildren(back, figure(pic, true), info);
+    detail.replaceChildren(back, tab === 'fx' ? fxCanvas(s, true) : figure(pic, true), info);
     sheet.hidden = false;
   }
   function closeDetail() {
@@ -427,13 +537,19 @@ export function store({ bridge, closet, lang }) {
     waiting.get(id)?.(error || null);
     waiting.delete(id);
   };
+  // (1.15.0) the same for an effect
+  window.__capriFxDone = (id, error) => {
+    waitingFx.get(id)?.(error || null);
+    waitingFx.delete(id);
+  };
   async function add(s) {
+    const fx = tab === 'fx';
     busy.add(s.id);
     failed.delete(s.id);
     render();
     const error = await new Promise((resolve) => {
-      waiting.set(s.id, resolve);
-      try { bridge.skinAdd(JSON.stringify(s)); } catch (e) { resolve(String(e)); }
+      if (fx) waitingFx.set(s.id, resolve); else waiting.set(s.id, resolve);
+      try { if (fx) bridge.fxAdd(JSON.stringify(s)); else bridge.skinAdd(JSON.stringify(s)); } catch (e) { resolve(String(e)); }
     });
     busy.delete(s.id);
     if (error) {
@@ -441,17 +557,17 @@ export function store({ bridge, closet, lang }) {
       failed.add(s.id);
       toast(w.failed);
     } else {
-      await closet?.refresh?.();
-      toast(`✓ ${w.added}`);
+      await closet?.refresh?.(); // (the wardrobe reads its list again)
+      toast(`✓ ${tx('added')}`);
     }
     render();
   }
   function wear(s) {
-    closet?.wear({ outfit: `c-${s.id}` });
+    closet?.wear(tab === 'fx' ? { fx: `c-${s.id}` } : { outfit: `c-${s.id}` });
     render();
   }
   async function drop(s) {
-    try { bridge.skinDrop(s.id); } catch {}
+    try { if (tab === 'fx') bridge.fxDrop(s.id); else bridge.skinDrop(s.id); } catch {}
     await closet?.refresh?.();
     render();
   }

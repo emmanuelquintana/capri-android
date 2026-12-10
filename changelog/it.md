@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.15.0
 
 - **✨ Novità**
+- **Effetti della community:** crea il tuo sul sito, condividilo nel negozio e mettilo su Capri.
 - **Nuove animazioni:** Capri si arrabbia, si rattrista, si annoia o si rallegra con disegni tutti suoi; annota i tuoi promemoria, si lascia accarezzare, usa il telefono al posto tuo, prepara la scacchiera, costruisce con i blocchi quando giochi a Minecraft e sbircia dal bordo dello schermo.
 - **Umori:** Capri ora ha un umore suo (felice, arrabbiata, triste o annoiata) in base a come la tratti e a quanto giochi con lei; cambia il modo in cui parla e il suo colore, e puoi disattivarlo nelle Impostazioni.
 - **Capri capisce l’audio dei video:** di’ «ascolta questo video» mentre ne riproduci uno (fino a 60 s, o «fino alla fine») e ti dice di cosa parla e cosa dicono, con uno screenshot; anche se condividi un video con Capri, ne ascolta l’audio.
