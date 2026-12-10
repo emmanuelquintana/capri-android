@@ -198,6 +198,8 @@ object Account {
         // (1.13.0, Emma: «todas las nuevas configuraciones a la cuenta») the community skins you added (their credits; the
         // pictures come from the store again on the new phone), next to the wardrobe look and the rest of config
         out.put("skins", Skins.list(c))
+        // (1.15.0) the community effects you added: their recipes (drawn here, no picture to bring back)
+        out.put("fx", Skins.fxList(c))
         // (1.13.0) your voiceprint, only if you turned that on (Ajustes > Oídos)
         VoiceId.export(c)?.let { out.put("voiceprint", it) }
         return out
@@ -261,6 +263,7 @@ object Account {
         if (snap.optJSONObject("config")?.has("xmas") == true) c.getSharedPreferences("app", Context.MODE_PRIVATE).edit().putBoolean("xmasAsked", true).apply()
         snap.optJSONObject("profile")?.let { Profile.import(c, it) }
         snap.optJSONArray("skins")?.let { Skins.restore(c, it) }
+        snap.optJSONArray("fx")?.let { Skins.fxRestore(c, it) } // (1.15.0)
         snap.optJSONObject("voiceprint")?.let { runCatching { VoiceId.import(c, it) } }
         runCatching { Agenda.plan(c) }
         prefs(c).edit().putLong("up", maxOf(lastSaved(c), snap.optLong("at"))).apply() // (not offered again)

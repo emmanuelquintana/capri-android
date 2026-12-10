@@ -26,6 +26,8 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import io.github.emmanuelquintana.capri.ears2.PassiveEars
+import io.github.emmanuelquintana.capri.ears2.PassiveEarsRouter
 import io.github.emmanuelquintana.voice.CapriVoiceClipPlayer
 import io.github.emmanuelquintana.voice.ClipPlaybackResult
 import io.github.emmanuelquintana.voice.VoiceClip
@@ -79,7 +81,8 @@ class Ears(private val service: CapriService) {
 
     // (1.12.0) her passive ears (WakeWord.kt): a small offline model listening for her name, steady, no beeps.
     // The phone's recognizer is now only opened for what you say right after her name.
-    private val passive = WakeWord(service, { conversation || System.currentTimeMillis() < awakeUntil }) { text -> passiveHeard(text) }
+    private val passiveV1 = WakeWord(service, { conversation || System.currentTimeMillis() < awakeUntil }) { text -> passiveHeard(text) }
+    private val passive: PassiveEars = PassiveEarsRouter(passiveV1, io.github.emmanuelquintana.capri.ears2.WakeWordV2.create(service, { conversation || System.currentTimeMillis() < awakeUntil }) { text -> passiveHeard(text) })
 
     init {
         passive.second = SecondOpinion(service, { language() }, { biasing(it) })

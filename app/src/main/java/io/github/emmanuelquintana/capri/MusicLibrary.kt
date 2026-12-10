@@ -3,6 +3,7 @@ package io.github.emmanuelquintana.capri
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.provider.MediaStore.Audio.Media
 import org.json.JSONArray
@@ -11,18 +12,18 @@ import java.text.Normalizer
 import java.util.UUID
 
 object MusicLibrary {
-    data class Track(val id: String, val title: String, val uri: String) {
-        fun json() = JSONObject().put("id", id).put("title", title)
+    data class Track(val id: String, val title: String, val uri: String, val video: Boolean = false) {
+        fun json() = JSONObject().put("id", id).put("title", title).put("video", video)
     }
 
-    private const val LIMIT = 500
+    private const val LIMIT = 2000
     private fun prefs(c: Context) = c.getSharedPreferences("music", Context.MODE_PRIVATE)
 
     fun tracks(c: Context): List<Track> {
         val items = runCatching { JSONArray(prefs(c).getString("library", "[]")) }.getOrDefault(JSONArray())
         return (0 until items.length()).mapNotNull { index ->
             val item = items.optJSONObject(index) ?: return@mapNotNull null
-            Track(item.optString("id"), item.optString("title"), item.optString("uri"))
+            Track(item.optString("id"), item.optString("title"), item.optString("uri"), item.optBoolean("video", false))
                 .takeIf { it.id.isNotEmpty() && it.uri.isNotEmpty() }
         }
     }
@@ -45,15 +46,43 @@ object MusicLibrary {
                 val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
                     if (it.moveToFirst()) it.getString(0) else null
                 } ?: return@runCatching
-                if (resolver.getType(uri)?.startsWith("audio/") != true &&
-                    !name.matches(Regex("(?i).+\\.(mp3|m4a|m4b|aac|wav|ogg|oga|opus|flac|wma|amr|3gp|mka|weba)"))) return@runCatching
+                val mime = resolver.getType(uri).orEmpty()
+                val video = mime.startsWith("video/") || name.matches(Regex("(?i).+\\.(mp4|webm|mkv|avi|3gp|mov|m4v)"))
+                if (!mime.startsWith("audio/") && !video && !name.matches(Regex("(?i).+\\.(mp3|m4a|m4b|aac|wav|ogg|oga|opus|flac|wma|amr|mka|weba)"))) return@runCatching
                 resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                tracks += Track(UUID.randomUUID().toString(), name.substringBeforeLast('.').take(180), uri.toString())
+                tracks += Track(UUID.randomUUID().toString(), name.substringBeforeLast('.').take(180), uri.toString(), video)
             }
         }
         save(c, tracks)
         if (tracks.size > before) setSource(c, "local")
         return tracks.size - before
+    }
+
+    /** Import an entire user-selected folder through SAF without requesting broad storage access. */
+    @Synchronized
+    fun addTree(c: Context, tree: Uri): Int {
+        if (tree.scheme != "content") return 0
+        val resolver = c.contentResolver
+        runCatching { resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+        val found = ArrayList<Uri>()
+        fun walk(parent: Uri) {
+            if (found.size >= LIMIT) return
+            val id = runCatching { DocumentsContract.getDocumentId(parent) }.getOrNull() ?: return
+            val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, id)
+            resolver.query(children, arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_MIME_TYPE), null, null, null)?.use { cursor ->
+                val idCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DOCUMENT_ID)
+                val mimeCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_MIME_TYPE)
+                while (cursor.moveToNext() && found.size < LIMIT) {
+                    val childId = cursor.getString(idCol)
+                    val mime = cursor.getString(mimeCol).orEmpty()
+                    val child = DocumentsContract.buildDocumentUriUsingTree(tree, childId)
+                    if (mime == DocumentsContract.Document.MIME_TYPE_DIR) walk(child)
+                    else if (mime.startsWith("audio/") || mime.startsWith("video/") || mime == "application/octet-stream") found += child
+                }
+            }
+        }
+        walk(tree)
+        return add(c, found)
     }
 
     /** User-authorized import; MediaStore URIs remain valid while the audio permission is granted. */
@@ -178,7 +207,13 @@ object MusicLibrary {
             val queue = requested?.let { a -> (0 until minOf(a.length(), LIMIT)).mapNotNull { i ->
                 a.optString(i).takeIf { it in available }
             }.distinct() }?.takeIf { args.optString("id") in it }
-            check(MusicService.send(c, "play", args.optString("id"), queue = queue))
+            check(MusicService.send(c, "play", args.optString("id"), queue = queue, repeat = args.optString("repeat").takeIf { it in setOf("none", "one", "all") }))
+        }
+        "queue" -> {
+            val available = tracks(c).map { it.id }.toSet()
+            val requested = args.optJSONArray("queue")
+            val queue = requested?.let { a -> (0 until minOf(a.length(), LIMIT)).mapNotNull { i -> a.optString(i).takeIf { it in available } }.distinct() }
+            check(MusicService.send(c, "queue", args.optString("id"), queue = queue, repeat = args.optString("repeat").takeIf { it in setOf("none", "one", "all") }))
         }
         "control" -> check(MusicService.send(c, args.optString("action"), ms = args.optLong("ms")))
         "remove" -> remove(c, args.optString("id"))

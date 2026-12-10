@@ -89,6 +89,22 @@ object Agenda {
     private fun upcoming(c: Context, now: Long): List<Due> {
         val out = mutableListOf<Due>()
         val who = CapriSettings.name(c).ifBlank { "choom" }
+        // Chat reminders live in the same private config as the web renderer.  Keep them in
+        // this alarm queue so they still fire when Capri's overlay is not running or after a
+        // reboot.  The renderer removes/edits them from config; the next plan() then replaces
+        // the pending alarm.
+        runCatching {
+            val reminders = Store(c).configObjectArray("reminders")
+            for (i in 0 until reminders.length()) {
+                val r = reminders.optJSONObject(i) ?: continue
+                val at = r.optLong("at", 0L)
+                if (at <= 0L) continue
+                val id = r.optString("id").takeIf { it.isNotBlank() } ?: "${at}:$i"
+                val text = r.optString("text").trim().take(140).ifBlank { c.getString(R.string.reminder_default) }
+                out += Due("r:$id", at, at + 15 * 60 * 1000L, "reminder",
+                    c.getString(R.string.reminder_title), text)
+            }
+        }.onFailure { Diag.add("W", "reminders: ${it.message}") }
         // classes: today, tomorrow and the day after
         val today = Calendar.getInstance().apply { timeInMillis = now }
         for (plus in 0..2) {
@@ -220,7 +236,7 @@ object Agenda {
             .setContentTitle(d.title)
             .setContentText(d.text)
             .setStyle(Notification.BigTextStyle().bigText(d.text))
-            .setCategory(if (d.kind == "class") Notification.CATEGORY_REMINDER else Notification.CATEGORY_EVENT)
+            .setCategory(if (d.kind == "class" || d.kind == "reminder") Notification.CATEGORY_REMINDER else Notification.CATEGORY_EVENT)
             .setContentIntent(tap)
             .setAutoCancel(true)
             .setTimeoutAfter(maxOf(d.until - System.currentTimeMillis(), 15 * 60_000L) + HOUR)

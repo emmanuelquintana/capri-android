@@ -4,6 +4,10 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.database.ContentObserver
+import android.provider.MediaStore
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
@@ -29,6 +33,12 @@ class MusicTab(private val activity: Activity) {
     private var loaded = false
     private var query = ""
     private val worker by lazy { java.util.concurrent.Executors.newSingleThreadExecutor(Threads.factory) }
+    private val mediaObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
+        override fun onChange(selfChange: Boolean) {
+            val permission = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
+            if (loaded && activity.checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED) importDevice()
+        }
+    }
 
     fun build(): View = frame
 
@@ -51,6 +61,7 @@ class MusicTab(private val activity: Activity) {
     fun onHide() { web?.onPause() }
 
     fun destroy() {
+        runCatching { activity.contentResolver.unregisterContentObserver(mediaObserver) }
         worker.shutdownNow()
         web?.let { (it.parent as? ViewGroup)?.removeView(it); it.destroy() }
         web = null
@@ -62,6 +73,15 @@ class MusicTab(private val activity: Activity) {
             ?: listOfNotNull<Uri>(data.data)
         worker.execute {
             val n = MusicLibrary.add(activity.applicationContext, uris)
+            activity.runOnUiThread { web?.evaluateJavascript("window.capriMusicImported?.($n)", null) }
+        }
+    }
+
+    /** A whole folder picked through Android's Storage Access Framework. */
+    fun folderPicked(data: Intent) {
+        val tree = data.data ?: return
+        worker.execute {
+            val n = MusicLibrary.addTree(activity.applicationContext, tree)
             activity.runOnUiThread { web?.evaluateJavascript("window.capriMusicImported?.($n)", null) }
         }
     }
@@ -91,6 +111,7 @@ class MusicTab(private val activity: Activity) {
 
     @SuppressLint("SetJavaScriptEnabled")
     private fun make() {
+        runCatching { activity.contentResolver.registerContentObserver(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, true, mediaObserver) }
         val view = WebView(activity).apply {
             setBackgroundColor(Hud.INK)
             settings.javaScriptEnabled = true
@@ -150,8 +171,19 @@ class MusicTab(private val activity: Activity) {
                         @Suppress("DEPRECATION")
                         activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*")
                             // (1.13.3) some phones file their songs as «octet-stream» or «ogg»: with only audio/* those came out grey
-                            .putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("audio/*", "application/ogg", "application/x-flac", "application/octet-stream"))
+                            .putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("audio/*", "video/*", "application/ogg", "application/x-flac", "application/octet-stream"))
                             .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true), PageActivity.PICK_MUSIC)
+                    }
+                    reply(id, result.map { true })
+                }
+                return
+            }
+            if (op == "folder") {
+                activity.runOnUiThread {
+                    val result = runCatching {
+                        @Suppress("DEPRECATION")
+                        activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION), PageActivity.PICK_MUSIC_FOLDER)
                     }
                     reply(id, result.map { true })
                 }

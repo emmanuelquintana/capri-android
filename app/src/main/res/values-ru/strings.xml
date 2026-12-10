@@ -266,6 +266,10 @@
     <string name="voice_filter_normal">Обычный</string>
     <string name="voice_filter_strict">Строгий</string>
     <string name="voice_filter_strictest">Очень строгий</string>
+    <string name="voice_filter_warning">Очень строгий режим может не узнать вас, если вы говорите тихо, далеко или играет музыка. Начните с обычного, если ложных срабатываний не слишком много.</string>
+    <string name="ears_onlyme_warning">Для режима «Только мой голос» нужны три чётких образца. Другой тон, акцент, наушники или шум могут помешать; отключите режим, если она перестала вас узнавать.</string>
+    <string name="voice_restore_recommended">Вернуть рекомендуемые настройки</string>
+    <string name="voice_restored_recommended">Рекомендуемые настройки голоса восстановлены.</string>
     <string name="voice_pace">Как ты говоришь</string>
     <string name="voice_pace_fast">Быстро</string>
     <string name="voice_pace_normal">Обычно</string>
@@ -273,6 +277,17 @@
     <string name="cloud_ears">Более точный слух с твоим ключом</string>
     <string name="cloud_ears_how">После её имени то, что ты просишь, записывает модель Whisper в облаке, гораздо точнее маленькой модели на телефоне. Используется твой ключ Groq (бесплатный) или OpenAI, сохранённый в настройке её ИИ. Отправляется только звук этого запроса и только после имени; пассивное прослушивание никогда не покидает телефон. Выключено: всё остаётся на телефоне (или в распознавателе самого телефона).</string>
     <string name="cloud_ears_nokey">Сначала сохрани ключ Groq или OpenAI в настройке её ИИ.</string>
+    <string name="neural_ears_title">Нейронный слух (необязательно)</string>
+    <string name="neural_ears_how">Более точный слух, который работает на твоём телефоне. Это необязательная загрузка примерно на 670 МБ, которой НЕТ в приложении: ты выбираешь её здесь, и она скачивается только по Wi-Fi, если не нажать кнопку. Слух слушает и понимает на телефоне, ничего не отправляется наружу. Пока только испанский.</string>
+    <string name="neural_ears_ready">Установлено: она слышит нейронным слухом.</string>
+    <string name="neural_ears_busy">Загрузка… %1$d %%</string>
+    <string name="neural_ears_on_busy">Включено: загрузка… %1$d %%</string>
+    <string name="neural_ears_off_busy">Выключено: уже начатая загрузка идёт до конца.</string>
+    <string name="neural_ears_failed">Не удалось загрузить (%1$s). Попробуй ещё раз.</string>
+    <string name="neural_ears_wifi">Ждём Wi-Fi для загрузки (около %1$d МБ).</string>
+    <string name="neural_ears_size_toast">Около %1$d МБ. Загружается по Wi-Fi, в фоне.</string>
+    <string name="neural_ears_download_now">Загрузить сейчас (любая сеть)</string>
+    <string name="neural_ears_delete">Удалить модели</string>
     <string name="voice_pitch">Её голос</string>
     <string name="voice_low">Ниже</string>
     <string name="voice_high">Выше</string>
@@ -408,6 +423,8 @@
     <string name="agenda_today_text">Сегодня тот самый день, чум. Пусть всё получится.</string>
     <string name="agenda_soon_title">⏰ В %1$s: %2$s</string>
     <string name="agenda_soon_text">Уже скоро, чум. Говорю заранее, чтобы не пришлось бежать.</string>
+    <string name="reminder_title">⏰ Напоминание Капри</string>
+    <string name="reminder_default">Ты просил напомнить тебе об этом.</string>
     <!-- 1.9.0: report a bug (Report.kt) -->
     <string name="settings_report">Сообщить об ошибке</string>
     <string name="settings_report_how">Расскажи, что случилось, и это придёт Эмме в Discord. Вместе с этим уходят версия приложения, твой Android и модель телефона, и внутренний журнал ошибок Капри — без твоего имени, сообщений и ключей.</string>
@@ -929,6 +946,11 @@
     <string name="pet_how">Коснись её дважды быстро, и она прильнёт к твоей руке.</string>
     <string name="away_title">Скучает по тебе</string>
     <string name="away_how">Если ты не говоришь с ней несколько дней, при возвращении она слегка ревнует.</string>
+    <string name="feelings_title">Настроение</string>
+    <string name="news_feed_title">Новости и планы</string>
+    <string name="news_feed_loading">Загрузка новостей…</string>
+    <string name="news_feed_empty">Новостей пока нет. Загляните позже.</string>
+    <string name="feelings_how">У неё есть своё настроение, которое зависит от того, как ты с ней обращаешься. Она может злиться, грустить или скучать, и это видно по её речи и внешнему виду. Выключено: она всегда одинаковая.</string>
     <string name="lore_title">Лор «Бегущих по краю»</string>
     <string name="lore_how">Она знает сериал и героев, но упоминает их, только если ты начнёшь.</string>
     <string name="settings_pref_apps">Приложения для музыки и видео</string>
@@ -1128,4 +1150,6 @@
     <string name="ears_onlyme_quiet">Что-то ещё играет: дождись тишины и скажи снова.</string>
     <string name="ears_onlyme_longer">Слишком коротко: скажи фразу подлиннее (2 секунды), например «Капри, я хочу, чтобы ты запомнила мой голос».</string>
     <string name="ears_onlyme_nomodel">Скачиваю модель голоса (13 МБ)… скажи ещё раз через минуту.</string>
+    <string name="chat_generated_image">Изображение создано. Нажмите, чтобы сохранить или поделиться.</string>
+    <string name="local_voice_api">Локальный или свой голосовой сервер</string><string name="local_voice_api_how">Необязательный сервер OpenAI для голоса. HTTP разрешён только на этом телефоне (127.0.0.1), для другого устройства нужен HTTPS. Ключ остаётся здесь.</string><string name="local_voice_url_hint">URL сервера</string><string name="local_voice_model_hint">Модель (необязательно)</string><string name="local_voice_key_hint">Ключ (необязательно)</string><string name="local_voice_save">Сохранить на устройстве</string><string name="local_voice_test">Проверить соединение</string><string name="local_voice_saved">Сохранено на устройстве.</string><string name="local_voice_bad_url">Используйте HTTPS или http://127.0.0.1 (без пути).</string><string name="local_voice_ok">Соединение работает.</string>
 </resources>

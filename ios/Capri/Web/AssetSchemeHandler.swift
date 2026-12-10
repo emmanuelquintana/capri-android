@@ -73,7 +73,7 @@ final class AssetSchemeHandler: NSObject, WKURLSchemeHandler {
         let relative = String(path.drop(while: { $0 == "/" }))
         guard !relative.isEmpty else { return .notFound }
 
-        // Skins de la comunidad: skins/<nombre> sale de SkinStore (index.json o <id>.png), nunca de otra carpeta.
+        // Skins y efectos de la comunidad: skins/<nombre> sale de SkinStore (index.json, fx.json o <id>.png), nunca de otra carpeta.
         if relative.hasPrefix("skins/") {
             let name = String(relative.dropFirst("skins/".count))
             guard let file = SkinStore.servedFile(name),
