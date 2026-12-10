@@ -20,6 +20,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Reproductor:** ordena tus canciones por nombre, fecha o artista, cambia el sentido, mezcla la lista y repite una canción o toda la lista.
 - **Música local:** elige una carpeta completa, importa hasta 2.000 canciones y actualiza la biblioteca cuando aparecen archivos nuevos.
 - **Reproductor:** añade vídeos compatibles y escúchalos en modo solo audio, incluso con la pantalla apagada.
+- **Mensajes y búsquedas:** pídele «mándale a Ana por WhatsApp que ya voy» o un SMS: busca a la persona en tus contactos, deja el mensaje escrito y te pregunta si lo envía; sin tu sí no manda nada. También busca por ti en Maps, Google Play, Wikipedia, Amazon, Instagram o TikTok.
 - **🛠️ Errores corregidos**
 - **Capri ya no se cierra sola después de un rato:** un fallo en una tarea de fondo (descargas, oídos, voz) ya no tumba toda la app; si el teléfono libera memoria, Capri suelta lo que no usa; si Android la cierra, vuelve sola en pocos minutos (o te avisa con un toque para traerla) y, si la cierran dos veces seguidas por memoria, activa sola el Modo ligero.
 - **Respuestas cuando una IA se satura:** si sigue sin responder, Capri avisa y continúa con otra IA disponible o con la gratuita.
