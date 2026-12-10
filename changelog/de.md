@@ -2,7 +2,7 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
-## 1.14.0
+## 1.15.0
 
 - **✨ Neu**
 - **Neue Animationen:** Capri wird wütend, traurig, gelangweilt oder fröhlich – mit eigenen Zeichnungen; sie notiert deine Erinnerungen, lässt sich streicheln, bedient das Handy für dich, stellt das Schachbrett auf, baut mit Blöcken, wenn du Minecraft spielst, und lugt am Bildschirmrand hervor.
@@ -20,6 +20,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Lokale Musik:** einen ganzen Ordner auswählen, bis zu 2.000 Titel importieren und die Bibliothek bei neuen Dateien aktualisieren.
 - **Player:** kompatible Videos hinzufügen und sie bei ausgeschaltetem Bildschirm nur als Audio hören.
 - **🛠️ Behobene Fehler**
+- Capri schließt sich nicht mehr nach einer Weile von selbst: Ein Fehler in einer Hintergrundaufgabe (Downloads, Ohren, Stimme) reißt nicht mehr die ganze App mit; wenn das Handy Speicher freigibt, gibt Capri Ungenutztes ab; schließt Android sie, kommt sie nach wenigen Minuten zurück (oder eine Benachrichtigung holt sie mit einem Tipp zurück), und wird sie zweimal hintereinander wegen Speicher geschlossen, schaltet sie selbst den Leicht-Modus ein.
 - **Antworten bei Überlastung:** Wenn sie weiterhin nicht antwortet, informiert Capri dich und macht mit einer anderen verfügbaren oder der kostenlosen KI weiter.
 - **Klarere Stimmeinstellungen:** Capri erklärt jetzt, dass „Sehr streng“ und „Nur meine Stimme“ dich bei anderem Ton, Abstand, Kopfhörern oder Lärm überhören können, und bringt dich mit einem Tipp zu den empfohlenen Einstellungen zurück.
 

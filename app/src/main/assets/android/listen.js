@@ -469,6 +469,21 @@ export function listen({ toggleVisible, visible }) {
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const fill = (line, vars) => line.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
+// (Emma: «Capri, reproduce Spotify» heard as «el spotify») an app's name said alone ("spotify", "el spotify", "spotify música")
+// is an explicit open command in her language, so her chat opens it (chat.js doNow) instead of a question for her AI.
+// The app names and their spellings are the ones command-snap.js knows (snap() on "abre X"), spelled out by speech-clean.js (tidy).
+const BARE_ARTICLE = /^(?:el|la|en|de|the|le|sur|no|na|a|o|um|uma|un|une)\s+/iu;
+const OPEN_SAID = { es: 'abre {app}', en: 'open {app}', fr: 'ouvre {app}', pt: 'abre {app}', de: 'öffne {app}', it: 'apri {app}', ru: 'открой {app}', vi: 'mở {app}', ja: '{app} を開いて' };
+function bareApp(text, lang) {
+  let s = tidy(String(text || '')).replace(/[.!?¿¡\s]+$/u, '').trim();
+  s = s.replace(BARE_ARTICLE, '').trim();
+  s = s.replace(/^(spotify)\s+(?:m[uú]sica|music)$/iu, '$1');
+  if (!s || s.includes(' ')) return null;
+  const hit = snap(`abre ${s}`, 'es')?.split(' ').pop(); // "abre X" only when X is one of the apps
+  if (!hit) return null;
+  return fill(OPEN_SAID[lang] || OPEN_SAID.en, { app: hit });
+}
+
 /** (1.14.0) "llama a mamá", spoken or typed: a number goes to the dialer; a name is found in your contacts first. { line, face } */
 export async function placeCall(calling, t) {
   if (calling.number) {
@@ -744,7 +759,9 @@ async function handle(text, { toggleVisible, visible }) {
   }
 
   // what her chat does right away when you ask it plainly (music, volume, an app, a timer…)
-  const asked = chat.asked(text);
+  // (a bare app name, "el spotify": said as "abre spotify", the open command her chat knows)
+  const asking = bareApp(text, lang) || text;
+  const asked = chat.asked(asking);
   // "Capri, mira mi pantalla": her look (Android asks first)
   if (asked?.kind === 'look' || LOOK_ASK.test(text)) {
     return dev.look?.once();
@@ -754,7 +771,8 @@ async function handle(text, { toggleVisible, visible }) {
     const done = await chat.doNow(asked).catch(() => null);
     if (done?.line) return answer(done.line, done.face || 'smug');
     // something to do on the phone that didn't work: said so, not a long wait for her AI
-    if (['media', 'music', 'youtube', 'pc'].includes(asked.kind)) return answer(t.cant, 'aside');
+    // (an open that found nothing: a question for her AI would only wait for nothing)
+    if (['media', 'music', 'youtube', 'pc', 'open'].includes(asked.kind)) return answer(t.cant, 'aside');
   }
 
   // anything else: a question for her AI, answered short, to be said out loud
@@ -771,8 +789,13 @@ async function handle(text, { toggleVisible, visible }) {
   ];
   // a slow answer (the free AI gives one every 45 s): she says out loud that she heard you
   const waits = [5000, 22000].map((ms, i) => setTimeout(() => answer(t.wait[i], 'aside', text), ms));
-  const res = await window.host.chatSend({ id, messages }).catch((err) => ({ ok: false, error: err.message }))
-    .finally(() => waits.forEach(clearTimeout));
+  // (Emma: the panel stayed on «…» forever) no answer in 40 s: a failure, and the panel says so
+  let guard;
+  const timedOut = new Promise((r) => { guard = setTimeout(() => r({ ok: false, error: 'timeout' }), 40000); });
+  const res = await Promise.race([
+    window.host.chatSend({ id, messages }).catch((err) => ({ ok: false, error: err.message })),
+    timedOut,
+  ]).finally(() => { clearTimeout(guard); waits.forEach(clearTimeout); });
   if (!res?.ok) return answer(t.failed, 'wide');
   // (1.14.0) what her AI turned on or off at home with its tag: done (clean() drops the tag from what's said)
   const acted = house ? await dev.home.fromAnswer(res.text).catch(() => null) : null;
