@@ -6,6 +6,7 @@
 // her looks at your screen): she says so if hers can't.
 
 import { call, on, send } from './native.js';
+import { listenSeconds, videoLink } from './video-core.js'; // (1.14.0) how long a video's sound, and the links to videos
 
 const SAID = {
   es: { image: '📷 Te mandé una imagen', video: '🎬 Te mandé un video' },
@@ -20,15 +21,15 @@ const SAID = {
 };
 // (1.12.0) documents and sounds
 const SAID2 = {
-  es: { pdf: '📄 Te mandé un PDF', doc: '📝 Te mandé un documento', audio: '🎵 Te mandé un audio', nomic: 'No pude usar el micrófono. ¿Me diste permiso?', noear: 'Para escuchar audios necesito Gemini: ponme una clave gratis de Gemini en Ajustes › IA (puede ser además de la que ya tienes).' },
-  en: { pdf: '📄 Sent you a PDF', doc: '📝 Sent you a document', audio: '🎵 Sent you an audio', nomic: 'I couldn’t use the mic. Did you give me permission?', noear: 'To listen to audio I need Gemini: give me a free Gemini key in Settings › AI (it can be on top of the one you have).' },
-  fr: { pdf: '📄 Je t’ai envoyé un PDF', doc: '📝 Je t’ai envoyé un document', audio: '🎵 Je t’ai envoyé un audio', nomic: 'Je n’ai pas pu utiliser le micro. Tu m’as donné la permission ?', noear: 'Pour écouter un audio il me faut Gemini : donne-moi une clé Gemini gratuite dans Réglages › IA.' },
-  pt: { pdf: '📄 Te mandei um PDF', doc: '📝 Te mandei um documento', audio: '🎵 Te mandei um áudio', nomic: 'Não consegui usar o microfone. Você me deu permissão?', noear: 'Pra ouvir áudios eu preciso do Gemini: coloca uma chave grátis do Gemini em Ajustes › IA.' },
-  ru: { pdf: '📄 PDF для тебя', doc: '📝 Документ для тебя', audio: '🎵 Аудио для тебя', nomic: 'Не получилось включить микрофон. Ты дал разрешение?', noear: 'Чтобы слушать аудио, мне нужен Gemini: добавь бесплатный ключ Gemini в Настройки › ИИ.' },
-  vi: { pdf: '📄 Gửi bạn một PDF', doc: '📝 Gửi bạn một tài liệu', audio: '🎵 Gửi bạn một đoạn âm thanh', nomic: 'Mình không dùng được micro. Bạn đã cho phép chưa?', noear: 'Để nghe âm thanh mình cần Gemini: thêm khóa Gemini miễn phí trong Cài đặt › AI.' },
-  ja: { pdf: '📄 PDFを送ったよ', doc: '📝 文書を送ったよ', audio: '🎵 音声を送ったよ', nomic: 'マイクが使えなかった。許可してくれた？', noear: '音声を聞くにはGeminiが必要：設定 › AI で無料のGeminiキーを追加してね。' },
-  de: { pdf: '📄 Hab dir ein PDF geschickt', doc: '📝 Hab dir ein Dokument geschickt', audio: '🎵 Hab dir ein Audio geschickt', nomic: 'Ich konnte das Mikro nicht benutzen. Hast du es erlaubt?', noear: 'Um Audio zu hören, brauche ich Gemini: gib mir einen kostenlosen Gemini-Schlüssel unter Einstellungen › KI.' },
-  it: { pdf: '📄 Ti ho mandato un PDF', doc: '📝 Ti ho mandato un documento', audio: '🎵 Ti ho mandato un audio', nomic: 'Non sono riuscita a usare il microfono. Mi hai dato il permesso?', noear: 'Per ascoltare un audio mi serve Gemini: dammi una chiave Gemini gratis in Impostazioni › IA.' },
+  es: { pdf: '📄 Te mandé un PDF', doc: '📝 Te mandé un documento', audio: '🎵 Te mandé un audio', nomic: 'No pude usar el micrófono. ¿Me diste permiso?', noear: 'Para escuchar audios necesito Gemini: ponme una clave gratis de Gemini en Ajustes › IA (puede ser además de la que ya tienes).', novideo: 'No oí nada del video. Ponlo a sonar con el volumen puesto; algunas apps (como Netflix) no dejan capturar su audio.' },
+  en: { pdf: '📄 Sent you a PDF', doc: '📝 Sent you a document', audio: '🎵 Sent you an audio', nomic: 'I couldn’t use the mic. Did you give me permission?', noear: 'To listen to audio I need Gemini: give me a free Gemini key in Settings › AI (it can be on top of the one you have).', novideo: 'I didn’t hear anything from the video. Play it with the volume up; some apps (like Netflix) don’t let their sound be captured.' },
+  fr: { pdf: '📄 Je t’ai envoyé un PDF', doc: '📝 Je t’ai envoyé un document', audio: '🎵 Je t’ai envoyé un audio', nomic: 'Je n’ai pas pu utiliser le micro. Tu m’as donné la permission ?', noear: 'Pour écouter un audio il me faut Gemini : donne-moi une clé Gemini gratuite dans Réglages › IA.', novideo: 'Je n’ai rien entendu de la vidéo. Lance-la avec le volume monté ; certaines applis (comme Netflix) ne laissent pas capturer leur son.' },
+  pt: { pdf: '📄 Te mandei um PDF', doc: '📝 Te mandei um documento', audio: '🎵 Te mandei um áudio', nomic: 'Não consegui usar o microfone. Você me deu permissão?', noear: 'Pra ouvir áudios eu preciso do Gemini: coloca uma chave grátis do Gemini em Ajustes › IA.', novideo: 'Não ouvi nada do vídeo. Coloca pra tocar com o volume no alto; alguns apps (como a Netflix) não deixam capturar o áudio.' },
+  ru: { pdf: '📄 PDF для тебя', doc: '📝 Документ для тебя', audio: '🎵 Аудио для тебя', nomic: 'Не получилось включить микрофон. Ты дал разрешение?', noear: 'Чтобы слушать аудио, мне нужен Gemini: добавь бесплатный ключ Gemini в Настройки › ИИ.', novideo: 'Я ничего не услышала из видео. Включи его на полную громкость; некоторые приложения (например, Netflix) не дают записать их звук.' },
+  vi: { pdf: '📄 Gửi bạn một PDF', doc: '📝 Gửi bạn một tài liệu', audio: '🎵 Gửi bạn một đoạn âm thanh', nomic: 'Mình không dùng được micro. Bạn đã cho phép chưa?', noear: 'Để nghe âm thanh mình cần Gemini: thêm khóa Gemini miễn phí trong Cài đặt › AI.', novideo: 'Mình không nghe thấy gì từ video. Hãy phát video với âm lượng bật lên; một số app (như Netflix) không cho ghi âm thanh của chúng.' },
+  ja: { pdf: '📄 PDFを送ったよ', doc: '📝 文書を送ったよ', audio: '🎵 音声を送ったよ', nomic: 'マイクが使えなかった。許可してくれた？', noear: '音声を聞くにはGeminiが必要：設定 › AI で無料のGeminiキーを追加してね。', novideo: '動画の音が聞こえなかった。音量を上げて再生してみて。Netflixなど一部のアプリは音を取り込ませてくれないよ。' },
+  de: { pdf: '📄 Hab dir ein PDF geschickt', doc: '📝 Hab dir ein Dokument geschickt', audio: '🎵 Hab dir ein Audio geschickt', nomic: 'Ich konnte das Mikro nicht benutzen. Hast du es erlaubt?', noear: 'Um Audio zu hören, brauche ich Gemini: gib mir einen kostenlosen Gemini-Schlüssel unter Einstellungen › KI.', novideo: 'Ich habe nichts aus dem Video gehört. Spiel es mit voller Lautstärke ab; manche Apps (wie Netflix) erlauben es nicht, ihren Ton aufzunehmen.' },
+  it: { pdf: '📄 Ti ho mandato un PDF', doc: '📝 Ti ho mandato un documento', audio: '🎵 Ti ho mandato un audio', nomic: 'Non sono riuscita a usare il microfono. Mi hai dato il permesso?', noear: 'Per ascoltare un audio mi serve Gemini: dammi una chiave Gemini gratis in Impostazioni › IA.', novideo: 'Non ho sentito niente dal video. Fallo partire con il volume alto; alcune app (come Netflix) non lasciano registrare il loro audio.' },
 };
 // (1.13.0, community: "que te ayude a instalar apks y archivos… un resumen de cada archivo") an APK or any other file
 const SAID3 = {
@@ -41,6 +42,11 @@ const SAID3 = {
   ja: { apk: '📦 APKを送ったよ', file: '📁 ファイルを送ったよ' },
   de: { apk: '📦 Hab dir eine APK geschickt', file: '📁 Hab dir eine Datei geschickt' },
   it: { apk: '📦 Ti ho mandato un APK', file: '📁 Ti ho mandato un file' },
+};
+// (1.14.0) "Escuchando… 30 s": the line shown while she listens to a video's sound
+const LISTENING = {
+  es: '🎧 Escuchando… {n} s', en: '🎧 Listening… {n} s', fr: '🎧 J’écoute… {n} s', pt: '🎧 Ouvindo… {n} s', ru: '🎧 Слушаю… {n} с',
+  vi: '🎧 Đang nghe… {n} giây', ja: '🎧 聞いてる… {n}秒', de: '🎧 Ich höre zu… {n} s', it: '🎧 Ascolto… {n} s',
 };
 const fmt = (line, vars) => String(line || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
@@ -82,8 +88,21 @@ export function sharing() {
     }
     // (1.12.0) a song or a sound: Gemini hears it (host.js hearSound)
     if (got.kind === 'audio' && got.audio) return hear({ audio: got.audio, format: got.format, quote: [said2.audio, got.name, text].filter(Boolean).join(' · '), text, app });
+    // (1.14.0) a video shared with her: its sound is heard (with one of its frames); without a Gemini key the frames answer below
+    let bubble = false; // (the quote is already on the chat, from hear)
+    let ear = ''; // (her note, for the frames answer: she can't hear this video's sound)
+    if (got.kind === 'video' && got.audio) {
+      const heard = await hear({ audio: got.audio, format: got.format, quote: [SAID[lang].video, text].filter(Boolean).join(': '), text, app, image: got.image || '', video: true, quiet: true });
+      if (heard?.code !== 'noear') return;
+      if (!got.image) return done(app, said2.noear, false); // (no picture either: only the reason to say)
+      bubble = !app;
+      ear = `\n\n(Note for you, never repeat it: you could not hear the sound of this video. Say so in one short line at the end, in their language: ${said2.noear})`;
+    }
     if (got.kind === 'text' || !got.image) {
-      if (text) say(text);
+      // (1.14.0) a link to a video: she can't open it, so she says how to get her to hear it
+      const platform = text ? videoLink(text) : '';
+      if (platform) say(`${text}\n\n(Note for you, never repeat it: this message holds a link to a video on ${platform === 'other' ? 'a video site' : platform}. You cannot open links or download videos from platforms. React like a friend and tell them in one short line that if they open it, play it and say "escucha este video", you will listen to its audio. ${chat.languageNote()})`);
+      else if (text) say(text);
       else if (app) send('appchat:reply', { id: app, text: '…', face: 'aside', ok: false });
       return;
     }
@@ -93,7 +112,7 @@ export function sharing() {
     chat.history.push({ role: 'user', content: quote });
     if (!app) {
       panel.setActions?.([]);
-      panel.chatTurn({ quote, face: 'surprised' });
+      if (!bubble) panel.chatTurn({ quote, face: 'surprised' });
       panel.setChatBusy(true);
     }
     const what = got.kind === 'video'
@@ -105,7 +124,7 @@ export function sharing() {
       id: window.host.lookPut(got.image),
       persona: chat.lookPersona(),
       history: chat.history.slice(-12, -1),
-      prompt: `${text || '(no message, just this)'}\n\n(Note for you, never repeat it: the user just shared ${what} with you from another app, like sending it to a friend. React to what's in it as yourself, in a few sentences: what it is, what you think, a joke if it fits; if they asked something about it, answer that. ${chat.languageNote()})`,
+      prompt: `${text || '(no message, just this)'}\n\n(Note for you, never repeat it: the user just shared ${what} with you from another app, like sending it to a friend. React to what's in it as yourself, in a few sentences: what it is, what you think, a joke if it fits; if they asked something about it, answer that. ${chat.languageNote()})${ear}`,
     });
     if (chat.turn !== id) return;
     chat.turn = 0;
@@ -138,7 +157,9 @@ export function sharing() {
   }
 
   // a sound, heard by her AI (Gemini): what song it is, who sings it, what she thinks of it
-  async function hear({ audio, format, quote, text, app = '' }) {
+  // (1.14.0) video: the sound of a video (and one picture of it, when there is one). quiet: a missing Gemini key is returned
+  // ({ code: 'noear' }) and nothing is posted, so the caller can answer another way
+  async function hear({ audio, format, quote, text, app = '', image = '', video = false, quiet = false }) {
     const { chat, panel } = dev;
     const id = Date.now();
     chat.turn = id;
@@ -149,13 +170,19 @@ export function sharing() {
       panel.setChatBusy(true);
     }
     const res = await window.host.hearSay({
-      audio, format,
+      audio, format, image,
       persona: chat.lookPersona(),
       history: chat.history.slice(-8, -1),
-      prompt: `${text || '(no message, just this)'}\n\n(Note for you, never repeat it: the user shared a sound with you. If it's music: say which song it is and who sings it if you recognize it (say so honestly if you aren't sure), and what you think of it. If it's someone talking: what they say, briefly. Answer as yourself, a few sentences. ${chat.languageNote()})`,
+      prompt: video
+        ? `${text || '(no message, just this)'}\n\n(Note for you, never repeat it: the user had you listen to the audio of a video${image ? ' and look at one screenshot of it' : ''}. Tell them, as yourself and in a few short sentences: what the video is about, the key things said (quote one or two short lines, in the language spoken, and translate them if it differs from the user's language), the mood; if it is only music say so and, if you recognize it, which song. Never claim to have seen or heard what is not there; if the audio is mostly silent or unclear, say so. If they asked something about it, answer that. ${chat.languageNote()})`
+        : `${text || '(no message, just this)'}\n\n(Note for you, never repeat it: the user shared a sound with you. If it's music: say which song it is and who sings it if you recognize it (say so honestly if you aren't sure), and what you think of it. If it's someone talking: what they say, briefly. Answer as yourself, a few sentences. ${chat.languageNote()})`,
     });
     if (chat.turn !== id) return;
     chat.turn = 0;
+    if (quiet && res?.code === 'noear') {
+      chat.history.pop();
+      return res;
+    }
     let answer;
     if (!res?.ok) {
       chat.history.pop();
@@ -170,15 +197,21 @@ export function sharing() {
     done(app, answer, !!res?.ok);
   }
   // "Capri, ¿qué canción es esta?": she listens for 10 s (Ears.kt: her ears step aside meanwhile), then hears it
+  // (1.14.0) source 'system' is a video: listenSeconds(quote) of its sound, and one picture of its screen at the end
   async function song(quote, source = 'mic') {
-    const { chat } = dev;
+    const { chat, brain } = dev;
     await chat.start();
     if (!chat.open) return;
     for (let i = 0; i < 60 && chat.turn; i++) await new Promise((r) => setTimeout(r, 500));
-    dev.panel.chatTurn({ quote: `🎧 ${quote}`, face: 'focus' });
-    const rec = await window.host.hearRecord(10, source);
-    if (!rec?.audio) return dev.panel.stream((SAID2[dev.brain?.lang] || SAID2.en).nomic || '…', { done: true });
-    return hear({ audio: rec.audio, format: 'wav', quote: `🎧 ${quote}`, text: quote });
+    const video = source === 'system';
+    const secs = video ? listenSeconds(quote) : 10;
+    dev.panel.chatTurn({ quote: video ? fmt(LISTENING[brain?.lang] || LISTENING.en, { n: secs }) : `🎧 ${quote}`, face: 'focus' });
+    const rec = await window.host.hearRecord(secs, source, video);
+    if (!rec?.audio) {
+      const s2 = SAID2[brain?.lang] || SAID2.en;
+      return dev.panel.stream((video ? s2.novideo : s2.nomic) || '…', { done: true });
+    }
+    return hear({ audio: rec.audio, format: 'wav', quote: `🎧 ${quote}`, text: quote, image: rec.image || '', video });
   }
   return { hear, song, video: (quote) => song(quote, 'system') };
 }
