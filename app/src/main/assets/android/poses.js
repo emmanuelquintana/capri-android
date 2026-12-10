@@ -109,6 +109,11 @@ export function poses({ cfg, wardrobe }) {
       x = W - w - 12;
       y = 40;
       flip = false; // her head toward the middle
+    } else if (/^(peek|cling)-(left|right)$/.test(name)) {
+      // (1.14) drawn against the edge of the screen: the pole in the drawing is the edge
+      const left = name.endsWith('left');
+      x = left ? 0 : W - w;
+      flip = false;
     } else if (name.startsWith('lean')) {
       const right = capri.pos.x > W / 2;
       x = right ? W - w : 0;
@@ -304,9 +309,14 @@ export function poses({ cfg, wardrobe }) {
     wave: () => either('wave', 'wave', { times: 3 }, { hold: 1800 }),
     // bored: sprawled, hugging her knees, leaning on the edge, on her phone… a while
     bored: (ms) => {
-      const list = ['bored-tap', 'hug-rock', 'lean-nails', 'phone'].filter(has);
+      const list = ['bored-tap', 'hug-rock', 'lean-nails', 'phone', 'mood-bored', 'cling-left', 'cling-right'].filter(has);
       if (list.length && Math.random() < 0.8) return play(pick(list), { hold: ms });
       return pose(pick(['bored-back', 'hug-knees', 'lean']), { hold: ms });
+    },
+    // (1.14) leaning in from the side of the screen to look, once
+    peek: () => {
+      const list = ['peek-left', 'peek-right'].filter(has);
+      return list.length ? play(pick(list), { times: 1 }) : Promise.resolve(false);
     },
     // a feeling (moods.js): the animation for it, a few seconds
     feel: (mood) => {

@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.14.0
 
 - **✨ Novità**
+- **Nuove animazioni:** Capri si arrabbia, si rattrista, si annoia o si rallegra con disegni tutti suoi; annota i tuoi promemoria, si lascia accarezzare, usa il telefono al posto tuo, prepara la scacchiera, costruisce con i blocchi quando giochi a Minecraft e sbircia dal bordo dello schermo.
 - **Umori:** Capri ora ha un umore suo (felice, arrabbiata, triste o annoiata) in base a come la tratti e a quanto giochi con lei; cambia il modo in cui parla e il suo colore, e puoi disattivarlo nelle Impostazioni.
 - **IA più resistente:** quando un’IA è occupata, Capri aspetta un momento e riprova prima di cercarne un’altra configurata.
 - **Promemoria completi:** consultali, cambia l’ora o cancellali in chat; le notifiche restano dopo il riavvio.

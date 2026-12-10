@@ -164,6 +164,7 @@ export class Reminders {
     const r = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, at, text, made: Date.now(), ...extra };
     this.list = [...this.list, r];
     this.save();
+    if (!extra.timer) { try { window.dev?.poses?.cue('notes', { times: 1 }); } catch { /* no drawing: nothing */ } } // (1.14) she jots it down
     return r;
   }
 

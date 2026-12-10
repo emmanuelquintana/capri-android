@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.14.0
 
 - **✨ Nouveautés**
+- **Nouvelles animations :** Capri se fâche, s’attriste, s’ennuie ou se réjouit avec ses propres dessins ; elle note tes rappels, se laisse caresser, utilise le téléphone pour toi, prépare l’échiquier, construit avec des blocs quand tu joues à Minecraft et passe la tête au bord de l’écran.
 - **Humeurs :** Capri a maintenant sa propre humeur (heureuse, fâchée, triste ou qui s’ennuie) selon ta façon de la traiter et le temps que tu passes à jouer avec elle ; ça change sa façon de parler et sa couleur, et tu peux l’éteindre dans les Réglages.
 - **IA plus résistante :** quand une IA est occupée, Capri attend un instant et réessaie avant d’en chercher une autre configurée.
 - **Rappels complets :** consulte, décale ou supprime tes rappels dans le chat ; les notifications survivent au redémarrage.
