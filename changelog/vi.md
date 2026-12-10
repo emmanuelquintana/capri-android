@@ -2,7 +2,7 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
-## 1.14.0
+## 1.15.0
 
 - **✨ Có gì mới**
 - **Hoạt ảnh mới:** Capri giận, buồn, chán hoặc vui bằng những hình vẽ riêng; ghi lại lời nhắc của bạn, để bạn vuốt ve, dùng điện thoại giúp bạn, bày bàn cờ vua, xây bằng khối khi bạn chơi Minecraft và ló đầu ra từ mép màn hình.

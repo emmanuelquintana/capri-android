@@ -1,6 +1,6 @@
 {
  "_como": "Vista guiada de lo nuevo (Tour.kt). Para una versión nueva: cambia el id (se muestra una vez por id) y los pasos. target: bar | tab:<chat|news|games|funcs|style|music|settings> | news:<cmds|store> | funcs:scan | style:store | search | settings:<personal|voice|perms|ai|modes|phone|report>. Textos en los 9 idiomas (es/en/fr/pt/ru/vi/ja/de/it) (si falta uno, va en español).",
- "id": "1.14.0",
+ "id": "1.15.0",
  "steps": [
   {
    "target": "tab:news",
