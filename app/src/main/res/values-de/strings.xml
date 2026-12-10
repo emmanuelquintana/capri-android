@@ -51,6 +51,7 @@
     <string name="ob_linking">Verbinde mit ihrem Biochip…</string>
     <string name="ob_hello">Hey, Choom. Ich bin Capri. Ich lebe über deinen Apps, rede mit dir und erzähle dir, was deine KI macht. Zuerst vier kurze Dinge.</string>
     <string name="ob_start">Los</string>
+    <string name="ob_have_account">Ich habe schon ein Konto · Anmelden</string>
     <string name="ob_name_line">Wie soll ich dich nennen?</string>
     <string name="ob_name_how">Dein Name oder ein Spitzname. Ich benutze ihn ab und zu. Du kannst ihn später in den Einstellungen ändern.</string>
     <string name="ob_name_hint">Dein Name oder Spitzname</string>
@@ -184,11 +185,12 @@
         <item>Alles andere geht an ihre KI und sie antwortet laut: „Capri, erzähl mir einen Witz“, „Capri, was heißt Katze auf Japanisch?“</item>
             <item>#Weitere Dinge, die du sie fragen kannst</item>
         <item>„Capri, Kreis zum Suchen“ (umkreise etwas auf dem Bildschirm, und sie sagt dir, was es ist)</item>
-        <item>„Capri, hör dir dieses Video an“ (sie hört, was läuft, und erzählt es dir)</item>
+        <item>„Capri, hör dir dieses Video an“ (sie hört, was läuft, und erzählt es dir; bis 60 s oder „bis zum Ende“)</item>
         <item>„Capri, wie ist das Wetter?“ · „regnet es morgen?“</item>
         <item>„Capri, sag mir die Nachrichten“</item>
         <item>„Capri, ruf Mama an“ · „Capri, stell einen Wecker auf 7“</item>
         <item>„Capri, mach das Licht aus“ (mit deinem Home Assistant)</item>
+        <item>„Capri, mach mir ein Minecraft-Addon mit einem Feuerschwert“ (sie baut es mit deiner KI und öffnet es in Minecraft)</item>
         <item>„Capri, wechsle die Musik zu…“ (auch deine heruntergeladenen Lieder)</item>
         <item>„Capri, stell auf Vibration“ · „normaler Ton“</item>
         <item>„Capri, prüfe meine Apps“ · „Capri, sing“ · „Capri, Kurzschluss“</item>
@@ -449,7 +451,7 @@
     <string name="settings_musicapp">Lieder, die du dir wünschst</string>
     <string name="settings_musicapp_how">Wenn du dir ein Lied wünschst, läuft es hier. Auch Spotify, YouTube Music und Apple Music funktionieren (wenn installiert; sonst öffnet es sich im Web).</string>
     <string name="control_title">Sie bedient dein Handy für dich</string>
-    <string name="control_how">Sag ihr „Capri, geh zurück“, „geh zum Startbildschirm“, „öffne die Benachrichtigungen“, „scroll runter“, „tipp auf Einstellungen“ oder „schreib hier hallo“, laut oder im Chat. Android erlaubt das nur über die Bedienungshilfen, also schaltest du es dort ein: Bedienungshilfen › Capri bedient dein Handy. Sie handelt nur, wenn du fragst, liest den Bildschirm nur in dem Moment, um das Genannte zu finden, und behält nichts. Sie handelt nie in Banking- oder Bezahl-Apps, tippt nie in Passwörter und macht nichts auf dem Sperrbildschirm. Bonus: Damit lässt die Bedienungshilfen-Taste von Android (oder ihre schwebende Taste) sie aus dem Nichts über jeder App erscheinen, sogar über Videos oder Spielen, und wieder verschwinden.</string>
+    <string name="control_how">Sag ihr „Capri, geh zurück“, „geh zum Startbildschirm“, „öffne die Benachrichtigungen“, „scroll runter“, „tipp auf Einstellungen“ oder „schreib hier hallo“, laut oder im Chat. Android erlaubt das nur über die Bedienungshilfen, also schaltest du es dort ein: Bedienungshilfen › Capri bedient dein Handy. Sie handelt nur, wenn du fragst, liest den Bildschirm nur in dem Moment, um das Genannte zu finden, und behält nichts. Sie handelt nie in Banking- oder Bezahl-Apps, tippt nie in Passwörter und macht nichts auf dem Sperrbildschirm. Bonus: Damit lässt die Bedienungshilfen-Taste von Android (oder ihre schwebende Taste) sie aus dem Nichts über jeder App erscheinen, sogar über Videos oder Spielen, und wieder verschwinden. Damit kann sie auch, nach deinem Ja, in der Nachrichten-App auf „Senden“ tippen, bei einer Nachricht, die sie für dich geschrieben hat (zum Beispiel „Schreib Ana bei WhatsApp, dass ich gleich komme“), und nie ohne dein Ja.</string>
     <string name="control_bank">Achtung: Manche Banking-Apps (wie Nu) öffnen nicht, solange eine App Bedienungshilfen an hat. Wenn deine meckert, schalte das hier aus, bevor du sie öffnest.</string>
     <string name="control_service_label">Capri bedient dein Handy</string>
     <string name="control_service_desc">Lässt Capri tun, worum du sie bittest, nur wenn du bittest: zurückgehen, zum Startbildschirm, Benachrichtigungen oder letzte Apps öffnen, scrollen, einen Knopf über seinen Namen antippen oder in das aktuelle Feld schreiben. Sie liest die App im Vordergrund nur in dem Moment, um das Genannte zu finden, und behält nichts. Sie handelt nie in Banking- oder Bezahl-Apps, tippt nie in Passwörter und macht nichts auf dem Sperrbildschirm.</string>
@@ -929,6 +931,9 @@
     <string name="away_title">Vermisst dich</string>
     <string name="away_how">Wenn du Tage nicht mit ihr sprichst, ist sie bei deiner Rückkehr ein bisschen eifersüchtig.</string>
     <string name="feelings_title">Eigene Stimmung</string>
+    <string name="news_feed_title">Neuigkeiten und Fahrplan</string>
+    <string name="news_feed_loading">Neuigkeiten werden geladen…</string>
+    <string name="news_feed_empty">Noch keine Neuigkeiten. Schau bald wieder vorbei.</string>
     <string name="feelings_how">Sie hat ihre eigene Stimmung, je nachdem, wie du sie behandelst: Sie kann wütend, traurig oder gelangweilt werden, und man sieht es an ihrer Art zu reden und an ihrem Aussehen. Aus: Sie ist immer gleich.</string>
     <string name="lore_title">Edgerunners-Lore</string>
     <string name="lore_how">Sie kennt die Serie und ihre Figuren und erwähnt sie nur, wenn du es tust.</string>
@@ -1163,4 +1168,5 @@
     <string name="ears_onlyme_nomodel">Stimmmodell (13 MB) wird geladen … sag es in einer Minute nochmal.</string>
     <string name="chat_generated_image">Erstelltes Bild. Tippen zum Speichern oder Teilen.</string>
     <string name="local_voice_api">Lokaler oder eigener Sprachserver</string><string name="local_voice_api_how">Optionaler OpenAI-kompatibler Sprachserver. HTTP ist nur auf diesem Gerät (127.0.0.1) erlaubt; für andere Geräte HTTPS nutzen. Der Schlüssel bleibt hier.</string><string name="local_voice_url_hint">Server-URL</string><string name="local_voice_model_hint">Modell (optional)</string><string name="local_voice_key_hint">Schlüssel (optional)</string><string name="local_voice_save">Auf diesem Gerät speichern</string><string name="local_voice_test">Verbindung testen</string><string name="local_voice_saved">Auf diesem Gerät gespeichert.</string><string name="local_voice_bad_url">HTTPS oder http://127.0.0.1 (ohne Pfad) verwenden.</string><string name="local_voice_ok">Verbindung funktioniert.</string>
+    <string name="watchdog_closed">Capri wurde beendet. Tippe, um sie zurückzuholen.</string>
 </resources>

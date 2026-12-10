@@ -47,6 +47,7 @@ import { streaming } from './stream.js';
 import { birthday } from './birthday.js';
 import { reading } from './reading.js';
 import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… by voice (Home Assistant)
+import { minecraft } from './minecraft.js'; // (1.14.0) a Minecraft addon, made from a sentence (minecraft-core.js)
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
 import { feelings } from './feelings.js'; // (1.14.0) her moods from what you do: joy, anger, sadness, boredom (feelings-core.js)
 import { keepAsking } from './away.js';
@@ -1017,7 +1018,7 @@ function hack() {
 // (1.12.0, community: "que Capri pueda escuchar canciones… reconocer sus títulos, artistas") a sound (a song shared
 // with her, or a few seconds she heard with "Capri, ¿qué canción es esta?"): Gemini is the AI that hears, with
 // your Gemini key (hers, or a second one you gave her). Without one she says so.
-async function hearSound({ audio, format = 'wav', persona, prompt, history = [] }) {
+async function hearSound({ audio, format = 'wav', image = '', persona, prompt, history = [] }) {
   const conf = await llmConfig();
   if (!conf.apiKeys?.gemini) return { ok: false, code: 'noear' };
   let list = cfg.provider === 'gemini' ? chatModels : null;
@@ -1026,7 +1027,10 @@ async function hearSound({ audio, format = 'wav', persona, prompt, history = [] 
   if (!models.length) return { ok: false, code: 'noear' };
   const before = (Array.isArray(history) ? history : []).filter((m) => typeof m?.content === 'string' && ['user', 'assistant'].includes(m.role)).slice(-8);
   const messages = [{ role: 'system', content: persona }, ...before,
-    { role: 'user', content: [{ type: 'text', text: prompt }, { type: 'input_audio', input_audio: { data: String(audio), format } }] }];
+    // (1.14.0) a video's sound, with one picture of its screen when there is one (listen.js: "escucha este video")
+    { role: 'user', content: [{ type: 'text', text: prompt },
+      ...(image ? [{ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + image } }] : []),
+      { type: 'input_audio', input_audio: { data: String(audio), format } }] }];
   let last = null;
   for (const model of models) {
     try {
@@ -1746,7 +1750,8 @@ window.host = {
   chatLogAdd: (m) => send('chatlog:add', m), // (1.13.0) community.js: what she said about your screen
   lookSay: after((request) => sayAboutSnap(request || {})),
   hearSay: after((request) => hearSound(request || {})), // (1.12.0) a song or a sound, to Gemini
-  hearRecord: (seconds, source = 'mic') => call('audio:record', { seconds: Math.min(15, Math.max(3, Number(seconds) || 10)), source }).catch(() => null),
+  // (1.14.0) a video's sound: up to a minute, and "frame" also one picture of its screen (the reply: { audio, image? })
+  hearRecord: (seconds, source = 'mic', frame = false) => call('audio:record', { seconds: Math.min(60, Math.max(3, Number(seconds) || 10)), source, frame: !!frame }).catch(() => null),
   // until when every model she looks with is resting (ran out): her live looks wait till then
   lookResting: () => aiResting(lookModels()),
   lookWhere: after(() => {
@@ -2098,6 +2103,7 @@ ready.then(() => {
     window.dev.chatVoice = chatVoice({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.11.7) her chat answers out loud
     window.dev.reading = reading(window.dev); // (1.12.0) the book you're reading: recaps without spoilers
     window.dev.home = home(window.dev); // (1.14.0) "apaga las luces": Home Assistant, so Alexa, Google Home, Hue… too
+    window.dev.minecraft = minecraft(window.dev); // (1.14.0) "hazme un addon de Minecraft": the addon, saved and opened for Minecraft
     window.dev.clockFromText = clockFromText; // (1.14.0) an alarm or a timer typed in her chat
     window.dev.callFromText = callFromText; // (1.14.0) "llama a mamá" typed in her chat
     window.dev.community = community({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), setVisible: (v) => toggleVisible(v) }); // (1.13.0)

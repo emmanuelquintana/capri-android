@@ -51,6 +51,7 @@
     <string name="ob_linking">Conectando con su biochip…</string>
     <string name="ob_hello">Hola, choom. Soy Capri. Voy a vivir encima de tus apps, charlar contigo y contarte lo que hace tu IA. Antes, cuatro cosas rápidas.</string>
     <string name="ob_start">Empezar</string>
+    <string name="ob_have_account">Ya tengo cuenta · Iniciar sesión</string>
     <string name="ob_name_line">¿Cómo quieres que te llame?</string>
     <string name="ob_name_how">Tu nombre o un apodo. Lo usaré de vez en cuando. Puedes cambiarlo luego en Ajustes.</string>
     <string name="ob_name_hint">Tu nombre o apodo</string>
@@ -184,11 +185,12 @@
         <item>Cualquier otra cosa se la pregunta a su IA y te contesta en voz alta: «Capri, cuéntame un chiste», «Capri, ¿cómo se dice gato en japonés?»</item>
             <item>#Más cosas que puedes pedirle</item>
         <item>«Capri, círculo para buscar» (encierras algo en tu pantalla y te dice qué es)</item>
-        <item>«Capri, escucha este video» (oye lo que suena y te cuenta)</item>
+        <item>«Capri, escucha este video» (oye lo que suena y te cuenta; hasta 60 s o «hasta el final»)</item>
         <item>«Capri, ¿qué clima hace?» · «¿va a llover mañana?»</item>
         <item>«Capri, dime las noticias»</item>
         <item>«Capri, llama a mamá» · «Capri, ponme una alarma a las 7»</item>
         <item>«Capri, apaga las luces» (con tu Home Assistant)</item>
+        <item>«Capri, hazme un addon de Minecraft con una espada de fuego» (ella lo crea con tu IA y lo abre en Minecraft)</item>
         <item>«Capri, cambia la música a…» (también tus canciones descargadas)</item>
         <item>«Capri, ponte en vibración» · «sonido normal»</item>
         <item>«Capri, revisa mis apps» · «Capri, canta» · «Capri, cortocircuito»</item>
@@ -454,7 +456,7 @@
     <string name="settings_musicapp">Las canciones que le pidas</string>
     <string name="settings_musicapp_how">Cuando le pides una canción, suena aquí. Spotify, YouTube Music y Apple Music también funcionan (si los tienes instalados; si no, se abre en la web).</string>
     <string name="control_title">Usa tu celular por ti</string>
-    <string name="control_how">Pídele «Capri, ve atrás», «ve al inicio», «abre las notificaciones», «baja», «toca Ajustes» o «escribe aquí hola», en voz alta o en su chat. Android solo lo permite con Accesibilidad, así que se activa ahí: Accesibilidad › Capri usa tu celular. Solo actúa cuando se lo pides, lee la pantalla solo en ese momento para encontrar lo que nombraste y no guarda nada. Nunca actúa en apps de bancos o pagos, nunca escribe en contraseñas y no hace nada con la pantalla bloqueada. Extra: con esto activado, el botón de accesibilidad de Android (o su botón flotante) la hace aparecer de la nada sobre cualquier app, aunque estés viendo videos o jugando, y la vuelve a esconder.</string>
+    <string name="control_how">Pídele «Capri, ve atrás», «ve al inicio», «abre las notificaciones», «baja», «toca Ajustes» o «escribe aquí hola», en voz alta o en su chat. Android solo lo permite con Accesibilidad, así que se activa ahí: Accesibilidad › Capri usa tu celular. Solo actúa cuando se lo pides, lee la pantalla solo en ese momento para encontrar lo que nombraste y no guarda nada. Nunca actúa en apps de bancos o pagos, nunca escribe en contraseñas y no hace nada con la pantalla bloqueada. Extra: con esto activado, el botón de accesibilidad de Android (o su botón flotante) la hace aparecer de la nada sobre cualquier app, aunque estés viendo videos o jugando, y la vuelve a esconder. Con esto activado, también puede, después de que digas que sí, tocar «Enviar» en la app de mensajes con un mensaje que ella escribió para ti (por ejemplo «Mándale a Ana por WhatsApp que ya voy»), y nunca sin tu sí.</string>
     <string name="control_bank">Ojo: algunas apps de bancos (como Nu) no abren mientras cualquier app tenga Accesibilidad activada. Si la tuya se queja, apágalo antes de abrirla.</string>
     <string name="control_service_label">Capri usa tu celular</string>
     <string name="control_service_desc">Deja que Capri haga lo que le pides, solo cuando se lo pides: ir atrás, al inicio, abrir las notificaciones o las apps recientes, desplazarse, tocar un botón por su nombre o escribir en el campo donde estás. Lee la app de enfrente solo en ese momento, para encontrar lo que nombraste, y no guarda nada. Nunca actúa en apps de bancos o pagos, nunca escribe en contraseñas y no hace nada con la pantalla bloqueada.</string>
@@ -940,6 +942,9 @@
     <string name="away_title">Te extraña</string>
     <string name="away_how">Si pasas días sin hablarle, se pone un poco celosa cuando vuelves.</string>
     <string name="feelings_title">Ánimo propio</string>
+    <string name="news_feed_title">Noticias y avances</string>
+    <string name="news_feed_loading">Cargando noticias…</string>
+    <string name="news_feed_empty">Aún no hay noticias. Vuelve pronto.</string>
     <string name="feelings_how">Capri tiene su propio ánimo según cómo la tratas: puede enojarse, ponerse triste o aburrirse, y se nota en cómo habla y en cómo se ve. Apagado: siempre igual.</string>
     <string name="lore_title">Lore de Edgerunners</string>
     <string name="lore_how">Conoce la serie y sus personajes, y solo los menciona si tú lo haces.</string>
@@ -1183,4 +1188,5 @@
     <string name="local_voice_saved">Guardado en este dispositivo.</string>
     <string name="local_voice_bad_url">Usa HTTPS o http://127.0.0.1 (sin ruta).</string>
     <string name="local_voice_ok">La conexión funciona.</string>
+    <string name="watchdog_closed">Capri se cerró. Toca para traerla de vuelta.</string>
 </resources>

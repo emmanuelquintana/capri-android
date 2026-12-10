@@ -51,6 +51,7 @@
     <string name="ob_linking">Đang kết nối với biochip của cô ấy…</string>
     <string name="ob_hello">Chào choom. Mình là Capri. Mình sẽ sống trên các ứng dụng của bạn, trò chuyện với bạn và cho bạn biết AI của bạn đang làm gì. Trước tiên, bốn điều nhanh thôi.</string>
     <string name="ob_start">Bắt đầu</string>
+    <string name="ob_have_account">Mình đã có tài khoản · Đăng nhập</string>
     <string name="ob_name_line">Mình nên gọi bạn là gì?</string>
     <string name="ob_name_how">Tên hoặc biệt danh của bạn. Thỉnh thoảng mình sẽ dùng nó. Bạn có thể đổi sau trong Cài đặt.</string>
     <string name="ob_name_hint">Tên hoặc biệt danh của bạn</string>
@@ -184,11 +185,12 @@
         <item>Mọi thứ khác đến AI của cô ấy và cô ấy trả lời thành tiếng: “Capri, kể chuyện cười đi”, “Capri, con mèo tiếng Nhật nói thế nào?”</item>
             <item>#Những điều khác bạn có thể nhờ cô ấy</item>
         <item>“Capri, khoanh để tìm kiếm” (khoanh một thứ trên màn hình và cô ấy cho biết đó là gì)</item>
-        <item>“Capri, nghe video này” (cô ấy nghe thứ đang phát và kể lại)</item>
+        <item>“Capri, nghe video này” (cô ấy nghe thứ đang phát và kể lại; tới 60 giây hoặc “đến hết”)</item>
         <item>“Capri, thời tiết thế nào?” · “mai có mưa không?”</item>
         <item>“Capri, đọc tin tức cho tôi”</item>
         <item>“Capri, gọi cho mẹ” · “Capri, đặt báo thức lúc 7 giờ”</item>
         <item>“Capri, tắt đèn” (với Home Assistant của bạn)</item>
+        <item>“Capri, làm cho mình một addon Minecraft với thanh kiếm lửa” (cô ấy làm bằng AI của bạn và mở trong Minecraft)</item>
         <item>“Capri, đổi nhạc sang…” (cả bài đã tải xuống)</item>
         <item>“Capri, chuyển sang rung” · “âm thanh bình thường”</item>
         <item>“Capri, kiểm tra ứng dụng của tôi” · “Capri, hát đi” · “Capri, chập mạch”</item>
@@ -448,7 +450,7 @@
     <string name="settings_musicapp">Bài hát bạn yêu cầu</string>
     <string name="settings_musicapp_how">Khi bạn nhờ cô ấy phát một bài, nó phát ở đây. Spotify, YouTube Music và Apple Music cũng dùng được (khi đã cài; nếu không, nó mở trên web).</string>
     <string name="control_title">Cô ấy dùng điện thoại giúp bạn</string>
-    <string name="control_how">Nhờ cô ấy “Capri, quay lại”, “về màn hình chính”, “mở thông báo”, “cuộn xuống”, “chạm vào Cài đặt” hoặc “gõ vào đây xin chào”, nói thành tiếng hoặc trong chat. Android chỉ cho phép điều này qua Trợ năng, nên bạn bật ở đó: Trợ năng › Capri dùng điện thoại của bạn. Cô ấy chỉ làm khi bạn nhờ, chỉ đọc màn hình lúc đó để tìm thứ bạn nói, và không giữ lại gì. Cô ấy không bao giờ thao tác trong ứng dụng ngân hàng hay thanh toán, không bao giờ gõ vào ô mật khẩu và không làm gì trên màn hình khóa. Thêm nữa: khi bật, nút trợ năng của Android (hoặc nút nổi) làm cô ấy xuất hiện từ hư không trên bất kỳ ứng dụng nào, kể cả video hay game, và ẩn cô ấy lại.</string>
+    <string name="control_how">Nhờ cô ấy “Capri, quay lại”, “về màn hình chính”, “mở thông báo”, “cuộn xuống”, “chạm vào Cài đặt” hoặc “gõ vào đây xin chào”, nói thành tiếng hoặc trong chat. Android chỉ cho phép điều này qua Trợ năng, nên bạn bật ở đó: Trợ năng › Capri dùng điện thoại của bạn. Cô ấy chỉ làm khi bạn nhờ, chỉ đọc màn hình lúc đó để tìm thứ bạn nói, và không giữ lại gì. Cô ấy không bao giờ thao tác trong ứng dụng ngân hàng hay thanh toán, không bao giờ gõ vào ô mật khẩu và không làm gì trên màn hình khóa. Thêm nữa: khi bật, nút trợ năng của Android (hoặc nút nổi) làm cô ấy xuất hiện từ hư không trên bất kỳ ứng dụng nào, kể cả video hay game, và ẩn cô ấy lại. Khi bật, sau khi bạn đồng ý, cô ấy cũng có thể chạm «Gửi» trong ứng dụng nhắn tin với tin nhắn cô ấy viết cho bạn (ví dụ «Nhắn Ana qua WhatsApp là tôi đến ngay»), và không bao giờ khi chưa có sự đồng ý của bạn.</string>
     <string name="control_bank">Lưu ý: một số ứng dụng ngân hàng từ chối mở khi có ứng dụng bật Trợ năng. Nếu của bạn phàn nàn, tắt cái này trước khi mở.</string>
     <string name="control_service_label">Capri dùng điện thoại của bạn</string>
     <string name="control_service_desc">Cho Capri làm điều bạn nhờ, chỉ khi bạn nhờ: quay lại, về màn hình chính, mở thông báo hoặc ứng dụng gần đây, cuộn, chạm một nút theo tên hoặc gõ vào ô bạn đang ở. Cô ấy chỉ đọc ứng dụng phía trước lúc đó để tìm thứ bạn nói, và không giữ lại gì. Cô ấy không bao giờ thao tác trong ứng dụng ngân hàng hay thanh toán, không bao giờ gõ vào mật khẩu và không làm gì trên màn hình khóa.</string>
@@ -925,6 +927,9 @@
     <string name="away_title">Nhớ bạn</string>
     <string name="away_how">Nếu bạn nhiều ngày không nói chuyện, cô ấy sẽ hơi ghen khi bạn quay lại.</string>
     <string name="feelings_title">Tâm trạng</string>
+    <string name="news_feed_title">Tin tức và tiến độ</string>
+    <string name="news_feed_loading">Đang tải tin tức…</string>
+    <string name="news_feed_empty">Chưa có tin tức nào. Hãy quay lại sau.</string>
     <string name="feelings_how">Cô ấy có tâm trạng riêng, tùy cách bạn đối xử với cô ấy: cô ấy có thể giận, buồn hoặc chán, và thể hiện qua cách nói chuyện và vẻ ngoài. Tắt: cô ấy lúc nào cũng như nhau.</string>
     <string name="lore_title">Lore Edgerunners</string>
     <string name="lore_how">Cô ấy biết bộ phim và các nhân vật, chỉ nhắc đến khi bạn nhắc trước.</string>
@@ -1159,4 +1164,5 @@
     <string name="ears_onlyme_nomodel">Đang tải mô hình giọng nói (13 MB)… hãy nói lại sau một phút.</string>
     <string name="chat_generated_image">Ảnh đã tạo. Chạm để lưu hoặc chia sẻ.</string>
     <string name="local_voice_api">Máy chủ giọng nói cục bộ hoặc riêng</string><string name="local_voice_api_how">Máy chủ OpenAI tùy chọn cho giọng nói. HTTP chỉ dùng trên điện thoại này (127.0.0.1); thiết bị khác cần HTTPS. Khóa chỉ lưu ở đây.</string><string name="local_voice_url_hint">URL máy chủ</string><string name="local_voice_model_hint">Mô hình (tùy chọn)</string><string name="local_voice_key_hint">Khóa (tùy chọn)</string><string name="local_voice_save">Lưu trên thiết bị này</string><string name="local_voice_test">Kiểm tra kết nối</string><string name="local_voice_saved">Đã lưu trên thiết bị.</string><string name="local_voice_bad_url">Dùng HTTPS hoặc http://127.0.0.1 (không có đường dẫn).</string><string name="local_voice_ok">Kết nối hoạt động.</string>
+    <string name="watchdog_closed">Capri đã đóng. Chạm để gọi cô ấy trở lại.</string>
 </resources>

@@ -2,11 +2,13 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
-## 1.14.0
+## 1.15.0
 
 - **✨ Có gì mới**
+- **Hiệu ứng cộng đồng:** tạo hiệu ứng của riêng bạn trên web, chia sẻ trong cửa hàng và áp dụng cho Capri.
 - **Hoạt ảnh mới:** Capri giận, buồn, chán hoặc vui bằng những hình vẽ riêng; ghi lại lời nhắc của bạn, để bạn vuốt ve, dùng điện thoại giúp bạn, bày bàn cờ vua, xây bằng khối khi bạn chơi Minecraft và ló đầu ra từ mép màn hình.
 - **Tâm trạng:** Capri giờ có tâm trạng riêng (vui, giận, buồn hoặc chán) tùy cách bạn đối xử và thời gian chơi cùng cô ấy; tâm trạng đổi cách nói chuyện và màu sắc của cô ấy, và bạn có thể tắt trong Cài đặt.
+- **Capri hiểu âm thanh của video:** nói «nghe video này» khi đang phát một video (tới 60 giây, hoặc «đến hết») và cô ấy sẽ kể video nói về gì và họ nói gì, kèm một ảnh chụp màn hình; nếu bạn chia sẻ video cho Capri, cô ấy cũng nghe âm thanh của nó.
 - **AI ổn định hơn:** khi một AI bận, Capri đợi một chút và thử lại trước khi tìm AI khác bạn đã cài đặt.
 - **Nhắc việc đầy đủ:** xem, đổi giờ hoặc xóa trong chat; thông báo vẫn còn sau khi khởi động lại.
 - **Tính cách của bạn:** kết hợp nhiều nét với mức thấp, vừa hoặc cao và viết tính cách riêng.
@@ -15,11 +17,17 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Cờ vua:** sáu mức độ khó. Capri tính sâu hơn ở mức cao nhưng vẫn phản hồi nhanh.
 - **Chế độ game:** trình tối ưu trung thực giúp Capri nhẹ hơn và sổ ghi chú nhanh được lưu trên điện thoại.
 - **Ảnh AI:** nhờ Capri tạo ảnh; ảnh hiện trong chat để bạn lưu hoặc chia sẻ.
+- **Addon Minecraft:** nhờ Capri “làm cho mình một addon Minecraft với thanh kiếm lửa”; cô ấy tạo bằng AI của bạn, kiểm tra xem đã làm đúng chưa, lưu vào Tải xuống và mở trong Minecraft để nhập.
 - **Giọng nói cục bộ:** kết nối máy chủ tương thích OpenAI trong Cài đặt › Giọng nói và kiểm tra; khóa chỉ ở thiết bị.
 - **Trình phát:** sắp xếp nhạc theo tên, ngày hoặc nghệ sĩ, đảo thứ tự, trộn danh sách và lặp một bài hoặc cả danh sách.
 - **Nhạc trong máy:** chọn cả thư mục, nhập tối đa 2.000 bài hát và tự cập nhật thư viện khi có tệp mới.
 - **Trình phát:** thêm video tương thích và nghe ở chế độ chỉ âm thanh ngay cả khi tắt màn hình.
+- **Tin nhắn và tìm kiếm:** nhờ «nhắn Ana qua WhatsApp là tôi đến ngay» hoặc gửi SMS: cô ấy tìm người đó trong danh bạ, để sẵn tin nhắn đã viết và hỏi bạn có gửi không; không có sự đồng ý của bạn thì không gửi gì. Cô ấy cũng tìm giúp bạn trên Maps, Google Play, Wikipedia, Amazon, Instagram hoặc TikTok.
+- **Âm nhạc:** giờ bạn có thể nhờ Capri phát bài hát trên **YouTube Music** và **Apple Music** ("phát X trên Apple Music", "phát X trên YouTube Music"), và chọn app phát nhạc của bạn trong Cài đặt. Hoạt động với các app đã cài; nếu chưa có, nó mở trên web.
+- **Trình phát:** Tidal, YouTube Music, Apple Music và Amazon Music nay có trong trình phát cùng Spotify: xem bài đang phát, tạm dừng, chuyển bài và tua ngay trong Capri. Với Tidal và YouTube Music, kết nối tài khoản để xem danh sách và bài hát; với Apple Music, tìm và lưu bài trong Capri; với Amazon Music, mở phần tìm kiếm. Để xem và điều khiển nhạc đang phát, hãy cho phép Capri truy cập thông báo.
+- **Nhạc bằng giọng nói:** giờ bạn có thể nói «mở X trên Tidal» hoặc «mở X trên Amazon Music», và trong Cài đặt chọn ứng dụng dùng khi bạn chỉ nói «mở X» (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music hoặc Spotify).
 - **🛠️ Lỗi đã sửa**
+- Capri không còn tự đóng sau một lúc: lỗi ở tác vụ nền (tải xuống, đôi tai, giọng nói) không làm sập cả ứng dụng; khi điện thoại giải phóng bộ nhớ, Capri bỏ những gì không dùng; nếu Android đóng cô ấy, cô ấy quay lại sau vài phút (hoặc một thông báo đưa cô ấy về chỉ với một chạm), và nếu bị đóng hai lần liên tiếp vì bộ nhớ, cô ấy tự bật Chế độ nhẹ.
 - **Trả lời khi AI quá tải:** nếu vẫn không trả lời, Capri sẽ báo và tiếp tục với AI khác hoặc AI miễn phí.
 - **Cài đặt giọng nói rõ ràng hơn:** Capri giải thích rằng “Rất nghiêm” và “Chỉ giọng của tôi” có thể không nhận ra bạn khi đổi giọng, khoảng cách, tai nghe hoặc có tiếng ồn, đồng thời cho phép trở về mức khuyên dùng chỉ với một chạm.
 - **✨ Tính năng mới**

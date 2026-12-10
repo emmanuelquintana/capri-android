@@ -194,6 +194,74 @@ class Actions(private val context: Context, private val store: Store) {
     }
 
     /**
+     * (1.14.0, "mándale a Ana por WhatsApp que ya voy") the message, written in the app she asks for, to the number she
+     * knows. "direct": the chat is open with the number (and the text) already there; "share": the app opened and you
+     * pick who; "none": nothing took it. Her page asks you first whether she should press Send (ControlService, "send").
+     */
+    fun compose(app: String, pkg: String?, number: String?, text: String): String {
+        val intl = intlNumber(number)
+        val local = number?.filter { it in '0'..'9' || it == '+' }.orEmpty()
+        if (app == "sms") {
+            val to = intl ?: local
+            val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$to"))
+                .putExtra("sms_body", text)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            return if (runCatching { context.startActivity(intent) }.isSuccess) (if (to.isEmpty()) "share" else "direct") else "none"
+        }
+        // WhatsApp opens a chat with a number only in international form (wa.me); its Business app takes the same link
+        if (app == "whatsapp" && intl != null) {
+            val url = "https://wa.me/${intl.drop(1)}?text=${Uri.encode(text)}"
+            for (target in listOf("com.whatsapp", "com.whatsapp.w4b")) {
+                val open = Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage(target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (runCatching { context.startActivity(open) }.isSuccess) return "direct"
+            }
+        }
+        return if (shareMessage(app, pkg, text)) "share" else "none"
+    }
+
+    /** A phone number as an international one ("+52 55 1234 5678", "0052…"): "+" and 8 to 15 digits, or null. */
+    private fun intlNumber(raw: String?): String? {
+        if (raw.isNullOrBlank()) return null
+        var s = raw.trim().filter { it in '0'..'9' || it == '+' }
+        if (s.startsWith("00")) s = "+" + s.substring(2)
+        if (!s.startsWith("+")) return null
+        val digits = s.substring(1)
+        return if (digits.length in 8..15 && digits.all { it in '0'..'9' }) "+$digits" else null
+    }
+
+    /**
+     * (1.14.0, "busca en Google Maps…", "busca X en Amazon") the search, in the app or the site she names. Only web
+     * (http/https), map (geo) and Play Store (market) links; false when nothing opened.
+     */
+    fun search(engine: String, query: String): Boolean {
+        val q = query.trim().take(200)
+        if (q.isEmpty()) return false
+        val enc = Uri.encode(q)
+        // Wikipedia in your language (the app's); a plain two-letter code, never anything else in the address
+        val lang = Locale.getDefault().language.takeIf { it.matches(Regex("[a-z]{2,3}")) } ?: "en"
+        fun view(url: String) = Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val tries: List<Intent> = when (engine) {
+            "maps" -> listOf(view("geo:0,0?q=$enc"), view("https://www.google.com/maps/search/?api=1&query=$enc"))
+            "playstore", "play" -> listOf(view("market://search?q=$enc&c=apps"), view("https://play.google.com/store/search?q=$enc&c=apps"))
+            "wikipedia" -> listOf(view("https://$lang.wikipedia.org/wiki/Special:Search?search=$enc"))
+            "amazon" -> listOf(view("https://www.amazon.com/s?k=$enc"))
+            "instagram" -> listOf(view("https://www.instagram.com/explore/search/keyword/?q=$enc"))
+            "tiktok" -> listOf(view("https://www.tiktok.com/search?q=$enc"))
+            "web" -> listOf(
+                Intent(Intent.ACTION_WEB_SEARCH).putExtra(android.app.SearchManager.QUERY, q).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                view("https://www.google.com/search?q=$enc"),
+            )
+            else -> return false
+        }
+        // only the links above (web, map, store): nothing else leaves from here
+        return tries.any { i ->
+            val scheme = i.data?.scheme ?: ""
+            (scheme.isEmpty() || scheme == "http" || scheme == "https" || scheme == "geo" || scheme == "market") &&
+                runCatching { context.startActivity(i) }.isSuccess
+        }
+    }
+
+    /**
      * Her hooks can't be written into Termux from here: the command goes on your clipboard, and
      * Termux opens to paste it in. ("Install Claude Code hooks" in her menu, "Plug me in" in her guide.)
      */

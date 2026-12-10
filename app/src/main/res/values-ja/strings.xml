@@ -51,6 +51,7 @@
     <string name="ob_linking">バイオチップに接続中…</string>
     <string name="ob_hello">やっほー、チューム。わたしはカプリ。アプリの上に住んで、おしゃべりして、あなたのAIが何をしてるか教えるね。まずは4つだけ。</string>
     <string name="ob_start">はじめる</string>
+    <string name="ob_have_account">アカウントをお持ちの方 · ログイン</string>
     <string name="ob_name_line">何て呼べばいい？</string>
     <string name="ob_name_how">名前かニックネーム。ときどき呼ぶね。あとで設定から変えられるよ。</string>
     <string name="ob_name_hint">名前かニックネーム</string>
@@ -184,11 +185,12 @@
         <item>それ以外はAIに届いて、声で答えます：「カプリ、ジョーク言って」「カプリ、猫ってスペイン語で何？」</item>
             <item>#ほかにお願いできること</item>
         <item>「Capri、囲んで検索」（画面で囲んだものが何か教えてくれます）</item>
-        <item>「Capri、この動画を聞いて」（流れている音を聞いて内容を教えてくれます）</item>
+        <item>「Capri、この動画を聞いて」（流れている音を聞いて内容を教えてくれます。最大60秒、または「最後まで」）</item>
         <item>「Capri、天気は？」・「明日は雨？」</item>
         <item>「Capri、ニュースを教えて」</item>
         <item>「Capri、お母さんに電話して」・「Capri、7時にアラームをセットして」</item>
         <item>「Capri、電気を消して」（Home Assistant と連携）</item>
+        <item>「Capri、火の剣のマイクラのアドオンを作って」（自分のAIで作って、マイクラで開く）</item>
         <item>「Capri、音楽を…に変えて」（ダウンロードした曲も）</item>
         <item>「Capri、バイブにして」・「通常の音に戻して」</item>
         <item>「Capri、アプリをチェックして」・「Capri、歌って」・「Capri、ショート」</item>
@@ -448,7 +450,7 @@
     <string name="settings_musicapp">リクエストした曲</string>
     <string name="settings_musicapp_how">曲を頼んだら、ここで再生されます。Spotify・YouTube Music・Apple Musicも使えます（インストールされている場合のみ。なければWebで開きます）。</string>
     <string name="control_title">スマホを代わりに操作</string>
-    <string name="control_how">「カプリ、戻って」「ホームへ」「通知を開いて」「下にスクロール」「設定をタップ」「ここにこんにちはって入力」と、声かチャットで頼んで。Androidではユーザー補助経由でしかできないので、そこでオンにします：ユーザー補助 › Capriがスマホを操作。頼まれたときだけ動き、そのときだけ画面を読んで名前の付いたものを探し、何も保存しません。銀行や支払いアプリの中では絶対に操作せず、パスワード欄には入力せず、ロック画面では何もしません。おまけ：これをオンにすると、Androidのユーザー補助ボタン（またはフローティングボタン）で、動画やゲームを含むどのアプリの上にもパッと現れ、また隠れます。</string>
+    <string name="control_how">「カプリ、戻って」「ホームへ」「通知を開いて」「下にスクロール」「設定をタップ」「ここにこんにちはって入力」と、声かチャットで頼んで。Androidではユーザー補助経由でしかできないので、そこでオンにします：ユーザー補助 › Capriがスマホを操作。頼まれたときだけ動き、そのときだけ画面を読んで名前の付いたものを探し、何も保存しません。銀行や支払いアプリの中では絶対に操作せず、パスワード欄には入力せず、ロック画面では何もしません。おまけ：これをオンにすると、Androidのユーザー補助ボタン（またはフローティングボタン）で、動画やゲームを含むどのアプリの上にもパッと現れ、また隠れます。 これをオンにすると、あなたが「はい」と答えた後に、カプリが書いたメッセージをメッセージアプリで「送信」をタップできます（例：「アナにWhatsAppで今行くって送って」）。あなたの「はい」なしには決して送りません。</string>
     <string name="control_bank">注意：一部の銀行アプリ（Nuなど）は、ユーザー補助がオンのアプリがあると開きません。文句を言われたら、開く前にこれをオフにして。</string>
     <string name="control_service_label">Capriがスマホを操作</string>
     <string name="control_service_desc">頼んだときだけ、カプリが頼んだことをします：戻る、ホーム、通知や最近のアプリを開く、スクロール、名前でボタンをタップ、今いる入力欄に入力。そのときだけ前面のアプリを読んで名前の付いたものを探し、何も保存しません。銀行や支払いアプリでは操作せず、パスワードは入力せず、ロック画面では何もしません。</string>
@@ -925,6 +927,9 @@
     <string name="away_title">さみしがり</string>
     <string name="away_how">何日も話しかけないと、戻ったときに少しやきもちを焼きます。</string>
     <string name="feelings_title">気分</string>
+    <string name="news_feed_title">お知らせと進捗</string>
+    <string name="news_feed_loading">お知らせを読み込み中…</string>
+    <string name="news_feed_empty">まだお知らせはありません。またご確認ください。</string>
     <string name="feelings_how">彼女には彼女の気分があり、あなたの接し方で変わります。怒ったり、悲しんだり、退屈したりして、話し方や見た目に表れます。オフにすると、いつも同じです。</string>
     <string name="lore_title">エッジランナーズの設定</string>
     <string name="lore_how">作品とキャラを知っていて、あなたが話したときだけ触れます。</string>
@@ -1159,4 +1164,5 @@
     <string name="ears_onlyme_nomodel">声のモデル（13MB）をダウンロード中…1分後にもう一度言ってね。</string>
     <string name="chat_generated_image">生成画像。タップして保存または共有。</string>
     <string name="local_voice_api">ローカル／自分の音声サーバー</string><string name="local_voice_api_how">任意のOpenAI互換音声サーバー。HTTPはこの端末（127.0.0.1）のみ、他の端末はHTTPSを使います。キーは端末内だけに保存します。</string><string name="local_voice_url_hint">サーバーURL</string><string name="local_voice_model_hint">モデル（任意）</string><string name="local_voice_key_hint">キー（任意）</string><string name="local_voice_save">この端末に保存</string><string name="local_voice_test">接続をテスト</string><string name="local_voice_saved">この端末に保存しました。</string><string name="local_voice_bad_url">HTTPSまたはhttp://127.0.0.1（パスなし）を使ってください。</string><string name="local_voice_ok">接続できます。</string>
+    <string name="watchdog_closed">カプリが終了しました。タップして呼び戻します。</string>
 </resources>

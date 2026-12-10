@@ -221,7 +221,59 @@ class OnboardingActivity : Activity() {
                 val start = ui.button(getString(R.string.ob_start)) { page.gravity = Gravity.TOP; go(1) }
                 hello.addView(start, ui.block(26))
                 ui.glitchIn(start, 900)
+                // (1.15, Emma) already have an account: sign in here, skip the welcome and the tour, and bring everything back
+                val have = ui.button(getString(R.string.ob_have_account), Ui.Kind.LINE) { signInChoice() }
+                hello.addView(have, ui.block(10))
+                ui.glitchIn(have, 1100)
             }
+        }
+    }
+
+    // ---------- (1.15) «Ya tengo cuenta»: sign in, restore the copy, skip the welcome and the tour ----------
+
+    private fun signInChoice() {
+        android.app.AlertDialog.Builder(this).setTitle(R.string.ob_have_account)
+            .setItems(arrayOf(getString(R.string.account_google), getString(R.string.account_email))) { _, which ->
+                if (which == 0) {
+                    Toast.makeText(this, R.string.account_working, Toast.LENGTH_SHORT).show()
+                    Account.withGoogle(this) { why -> runOnUiThread { if (why == null) bringBack() else if (why != 0) Toast.makeText(this, why, Toast.LENGTH_LONG).show() } }
+                } else emailSignIn()
+            }.show()
+    }
+
+    private fun emailSignIn() {
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        val email = ui.field(getString(R.string.account_mail_hint)).apply { inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS }
+        val pass = ui.field(getString(R.string.account_pass_hint), secret = true)
+        box.addView(email, ui.block(4))
+        box.addView(pass, ui.block(8))
+        android.app.AlertDialog.Builder(this).setTitle(R.string.account_email).setView(box)
+            .setPositiveButton(R.string.account_enter) { _, _ ->
+                Toast.makeText(this, R.string.account_working, Toast.LENGTH_SHORT).show()
+                background({ Account.withEmail(this, email.text.toString(), pass.text.toString(), false) }) { bringBack() }
+            }
+            .setNegativeButton(R.string.account_forgot) { _, _ ->
+                background({ Account.resetPassword(email.text.toString()) }) { Toast.makeText(this, R.string.account_reset_sent, Toast.LENGTH_LONG).show() }
+            }.show()
+    }
+
+    private fun background(work: () -> Unit, then: () -> Unit) {
+        Threads.make {
+            val why = try { work(); null } catch (f: Account.Failed) { f.why } catch (_: Exception) { R.string.account_err_other }
+            runOnUiThread { if (isFinishing) return@runOnUiThread; if (why == null) then() else Toast.makeText(this, why, Toast.LENGTH_LONG).show() }
+        }.start()
+    }
+
+    /** Signed in: her copy of you comes back and the welcome and the tour are skipped. With no copy yet, the welcome goes on as usual. */
+    private fun bringBack() {
+        Toast.makeText(this, R.string.account_working, Toast.LENGTH_SHORT).show()
+        var copy: org.json.JSONObject? = null
+        background({
+            copy = Account.download(this)?.third
+            copy?.let { Account.restore(this, it) }
+        }) {
+            if (copy == null) { Toast.makeText(this, R.string.account_empty, Toast.LENGTH_LONG).show(); page.gravity = Gravity.TOP; name = CapriSettings.name(this); go(1) }
+            else { Toast.makeText(this, R.string.account_restored, Toast.LENGTH_LONG).show(); finishAndStart() }
         }
     }
 

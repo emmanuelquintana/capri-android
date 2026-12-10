@@ -2,11 +2,13 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
-## 1.14.0
+## 1.15.0
 
 - **✨ Nouveautés**
+- **Effets de la communauté :** crée le tien sur le site, partage-le dans la boutique et mets-le sur Capri.
 - **Nouvelles animations :** Capri se fâche, s’attriste, s’ennuie ou se réjouit avec ses propres dessins ; elle note tes rappels, se laisse caresser, utilise le téléphone pour toi, prépare l’échiquier, construit avec des blocs quand tu joues à Minecraft et passe la tête au bord de l’écran.
 - **Humeurs :** Capri a maintenant sa propre humeur (heureuse, fâchée, triste ou qui s’ennuie) selon ta façon de la traiter et le temps que tu passes à jouer avec elle ; ça change sa façon de parler et sa couleur, et tu peux l’éteindre dans les Réglages.
+- **Capri comprend l’audio des vidéos :** dis « écoute cette vidéo » pendant qu’une vidéo joue (jusqu’à 60 s, ou « jusqu’à la fin ») et elle te dit de quoi elle parle et ce qui est dit, avec une capture d’écran ; si tu partages une vidéo avec Capri, son audio est aussi écouté.
 - **IA plus résistante :** quand une IA est occupée, Capri attend un instant et réessaie avant d’en chercher une autre configurée.
 - **Rappels complets :** consulte, décale ou supprime tes rappels dans le chat ; les notifications survivent au redémarrage.
 - **Ta personnalité :** combine plusieurs traits avec une intensité basse, moyenne ou forte et écris la tienne.
@@ -15,11 +17,17 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Échecs :** six niveaux de difficulté. Capri cherche plus loin à chaque niveau tout en gardant des coups réactifs.
 - **Mode gamer :** un optimiseur honnête allège Capri et un bloc-notes rapide se garde sur le téléphone.
 - **Images IA :** demande une image à Capri ; elle apparaît dans le chat et peut être enregistrée ou partagée.
+- **Addons Minecraft :** demande à Capri « fais-moi un addon Minecraft avec une épée de feu » ; elle le crée avec ton IA, vérifie qu’il est bien fait, l’enregistre dans Téléchargements et l’ouvre dans Minecraft pour l’importer.
 - **Voix locale :** connectez un serveur compatible OpenAI dans Réglages › Voix et testez-le ; la clé reste sur l’appareil.
 - **Lecteur :** trie la musique par nom, date ou artiste, inverse l’ordre, mélange la liste et répète un titre ou toute la liste.
 - **Musique locale :** choisis un dossier entier, importe jusqu’à 2 000 titres et actualise la bibliothèque quand de nouveaux fichiers arrivent.
 - **Lecteur :** ajoute des vidéos compatibles et écoute-les en mode audio seul, même écran éteint.
+- **Messages et recherches :** demande « envoie à Ana sur WhatsApp que j’arrive » ou un SMS : elle trouve la personne dans tes contacts, laisse le message écrit et te demande si elle l’envoie ; sans ton oui, elle n’envoie rien. Elle cherche aussi pour toi sur Maps, Google Play, Wikipédia, Amazon, Instagram ou TikTok.
+- **Musique :** tu peux maintenant demander des chansons à Capri sur **YouTube Music** et **Apple Music** (« mets X sur Apple Music », « mets X sur YouTube Music »), et les choisir comme l’appli où jouent tes chansons dans Réglages. Ça marche avec les applis installées ; si tu ne l’as pas, ça s’ouvre sur le web.
+- **Lecteur :** Tidal, YouTube Music, Apple Music et Amazon Music rejoignent Spotify dans le lecteur : vois ce qui joue, mets en pause, passe au suivant et avance depuis Capri. Avec Tidal et YouTube Music, connecte ton compte pour voir tes listes et tes titres ; avec Apple Music, cherche et enregistre des titres dans Capri ; avec Amazon Music, ouvre sa recherche. Pour voir et contrôler la lecture, autorise l’accès aux notifications.
+- **Musique à la voix :** tu peux dire « mets X sur Tidal » ou « mets X sur Amazon Music », et dans les réglages tu choisis l’appli utilisée quand tu dis seulement « mets X » (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music ou Spotify).
 - **🛠️ Bugs corrigés**
+- Capri ne se ferme plus toute seule au bout d'un moment : une erreur dans une tâche de fond (téléchargements, oreilles, voix) n'arrête plus toute l'app ; si le téléphone libère de la mémoire, Capri lâche ce qu'elle n'utilise pas ; si Android la ferme, elle revient en quelques minutes (ou une notification la ramène d'un toucher), et si la mémoire la ferme deux fois de suite, elle active seule le mode léger.
 - **Réponses quand une IA est saturée :** si elle ne répond toujours pas, Capri te prévient et continue avec une autre IA disponible ou la gratuite.
 - **Réglages de voix plus clairs :** Capri explique maintenant que « Très strict » et « Seulement ma voix » peuvent ne pas te reconnaître avec un ton, une distance, des écouteurs ou un bruit différents, et permet de revenir aux réglages recommandés en un toucher.
 - **Musique :** tu peux maintenant demander des chansons à Capri sur **YouTube Music** et **Apple Music** (« mets X sur Apple Music », « mets X sur YouTube Music »), et les choisir comme l’appli où jouent tes chansons dans Réglages. Ça marche avec les applis installées ; si tu ne l’as pas, ça s’ouvre sur le web.

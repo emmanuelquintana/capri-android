@@ -53,6 +53,7 @@
     <string name="ob_linking">Linking to her biochip…</string>
     <string name="ob_hello">Hey, choom. I’m Capri. I’ll live on top of your apps, chat with you and tell you what your AI is up to. First, four quick things.</string>
     <string name="ob_start">Start</string>
+    <string name="ob_have_account">I already have an account · Sign in</string>
     <string name="ob_name_line">What should I call you?</string>
     <string name="ob_name_how">Your name or a nickname. I’ll use it now and then. You can change it later in Settings.</string>
     <string name="ob_name_hint">Your name or nickname</string>
@@ -186,11 +187,12 @@
         <item>Anything else goes to her AI and she answers out loud: “Capri, tell me a joke”, “Capri, how do you say cat in Japanese?”</item>
             <item>#More things you can ask her</item>
         <item>“Capri, circle to search” (circle something on your screen and she tells you what it is)</item>
-        <item>“Capri, listen to this video” (she hears what is playing and tells you)</item>
+        <item>“Capri, listen to this video” (she hears what is playing and tells you; up to 60 s, or “to the end”)</item>
         <item>“Capri, what’s the weather?” · “will it rain tomorrow?”</item>
         <item>“Capri, tell me the news”</item>
         <item>“Capri, call mom” · “Capri, set an alarm for 7”</item>
         <item>“Capri, turn off the lights” (with your Home Assistant)</item>
+        <item>“Capri, make me a Minecraft addon with a fire sword” (she makes it with your AI and opens it in Minecraft)</item>
         <item>“Capri, change the music to…” (your downloaded songs too)</item>
         <item>“Capri, put it on vibrate” · “normal sound”</item>
         <item>“Capri, check my apps” · “Capri, sing” · “Capri, short circuit”</item>
@@ -455,7 +457,7 @@
     <string name="settings_musicapp">Songs you ask for</string>
     <string name="settings_musicapp_how">When you ask her for a song, it plays here. Spotify, YouTube Music and Apple Music also work (when installed; if not, it opens on the web).</string>
     <string name="control_title">She uses your phone for you</string>
-    <string name="control_how">Ask her “Capri, go back”, “go home”, “open notifications”, “scroll down”, “tap Settings” or “type here hello”, out loud or in her chat. Android only allows this through Accessibility, so you turn it on there: Accessibility › Capri uses your phone. She only acts when you ask, reads the screen only at that moment to find what you named, and keeps nothing. She never acts inside banking or payment apps, never types into passwords and does nothing on the lock screen. Bonus: with this on, Android’s accessibility button (or its floating button) makes her appear out of nowhere over any app, even videos or games, and hides her again.</string>
+    <string name="control_how">Ask her “Capri, go back”, “go home”, “open notifications”, “scroll down”, “tap Settings” or “type here hello”, out loud or in her chat. Android only allows this through Accessibility, so you turn it on there: Accessibility › Capri uses your phone. She only acts when you ask, reads the screen only at that moment to find what you named, and keeps nothing. She never acts inside banking or payment apps, never types into passwords and does nothing on the lock screen. Bonus: with this on, Android’s accessibility button (or its floating button) makes her appear out of nowhere over any app, even videos or games, and hides her again. With this on, she can also, after you say yes, tap “Send” in the messaging app on a message she wrote for you (for example “Message Ana on WhatsApp that I’m on my way”), and never without your yes.</string>
     <string name="control_bank">Heads up: some banking apps (like Nu) refuse to open while any app has Accessibility on. If yours complains, turn this off before opening it.</string>
     <string name="control_service_label">Capri uses your phone</string>
     <string name="control_service_desc">Lets Capri do what you ask her, only when you ask: go back, go home, open notifications or recent apps, scroll, tap a button by its name or type into the field you’re on. She reads the app in front only at that moment, to find what you named, and keeps nothing. She never acts in banking or payment apps, never types into passwords and does nothing on the lock screen.</string>
@@ -941,6 +943,9 @@
     <string name="away_title">Missing you</string>
     <string name="away_how">If you spend days without talking to her, she gets a bit jealous when you come back.</string>
     <string name="feelings_title">Moods</string>
+    <string name="news_feed_title">News and roadmap</string>
+    <string name="news_feed_loading">Loading news…</string>
+    <string name="news_feed_empty">No news yet. Check back soon.</string>
     <string name="feelings_how">She has her own moods, depending on how you treat her: she can get angry, sad or bored, and it shows in how she talks and looks. Off: she\'s always the same.</string>
     <string name="lore_title">Edgerunners lore</string>
     <string name="lore_how">She knows the series and its characters, and only brings them up if you do.</string>
@@ -1184,4 +1189,5 @@
     <string name="local_voice_saved">Saved on this device.</string>
     <string name="local_voice_bad_url">Use HTTPS or http://127.0.0.1 (without a path).</string>
     <string name="local_voice_ok">Connection works.</string>
+    <string name="watchdog_closed">Capri closed. Tap to bring her back.</string>
 </resources>

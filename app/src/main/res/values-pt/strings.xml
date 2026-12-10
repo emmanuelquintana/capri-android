@@ -51,6 +51,7 @@
     <string name="ob_linking">Conectando ao biochip dela…</string>
     <string name="ob_hello">E aí, choom. Eu sou a Capri. Vou viver por cima dos seus apps, conversar com você e te contar o que a sua IA está fazendo. Primeiro, quatro coisinhas.</string>
     <string name="ob_start">Começar</string>
+    <string name="ob_have_account">Já tenho conta · Entrar</string>
     <string name="ob_name_line">Como eu te chamo?</string>
     <string name="ob_name_how">Seu nome ou um apelido. Vou usar de vez em quando. Dá para mudar depois em Ajustes.</string>
     <string name="ob_name_hint">Seu nome ou apelido</string>
@@ -184,11 +185,12 @@
         <item>Todo o resto vai para a IA dela e ela responde em voz alta: “Capri, me conta uma piada”, “Capri, como se diz gato em japonês?”</item>
             <item>#Mais coisas que você pode pedir a ela</item>
         <item>“Capri, círculo para pesquisar” (circule algo na tela e ela diz o que é)</item>
-        <item>“Capri, escuta este vídeo” (ela ouve o que está tocando e conta)</item>
+        <item>“Capri, escuta este vídeo” (ela ouve o que está tocando e conta; até 60 s ou “até o fim”)</item>
         <item>“Capri, como está o clima?” · “vai chover amanhã?”</item>
         <item>“Capri, me diz as notícias”</item>
         <item>“Capri, liga para a mamãe” · “Capri, coloca um alarme às 7”</item>
         <item>“Capri, apaga as luzes” (com seu Home Assistant)</item>
+        <item>“Capri, faz um addon de Minecraft com uma espada de fogo” (ela cria com sua IA e abre no Minecraft)</item>
         <item>“Capri, muda a música para…” (suas músicas baixadas também)</item>
         <item>“Capri, coloca no vibrar” · “som normal”</item>
         <item>“Capri, verifica meus apps” · “Capri, canta” · “Capri, curto-circuito”</item>
@@ -454,7 +456,7 @@
     <string name="settings_musicapp">As músicas que você pedir</string>
     <string name="settings_musicapp_how">Quando você pede uma música, ela toca aqui. Spotify, YouTube Music e Apple Music também funcionam (se estiverem instalados; se não, abre na web).</string>
     <string name="control_title">Ela usa seu celular por você</string>
-    <string name="control_how">Peça «Capri, volta», «vai pro início», «abre as notificações», «desce», «toca em Configurações» ou «escreve aqui oi», em voz alta ou no chat dela. O Android só permite isso pela Acessibilidade, então se ativa lá: Acessibilidade › Capri usa seu celular. Ela só age quando você pede, lê a tela só naquele momento pra achar o que você falou e não guarda nada. Nunca age em apps de banco ou pagamento, nunca escreve em senhas e não faz nada com a tela bloqueada. Extra: com isto ativado, o botão de acessibilidade do Android (ou o botão flutuante) faz ela aparecer do nada em qualquer app, até vendo vídeos ou jogando, e esconde de novo.</string>
+    <string name="control_how">Peça «Capri, volta», «vai pro início», «abre as notificações», «desce», «toca em Configurações» ou «escreve aqui oi», em voz alta ou no chat dela. O Android só permite isso pela Acessibilidade, então se ativa lá: Acessibilidade › Capri usa seu celular. Ela só age quando você pede, lê a tela só naquele momento pra achar o que você falou e não guarda nada. Nunca age em apps de banco ou pagamento, nunca escreve em senhas e não faz nada com a tela bloqueada. Extra: com isto ativado, o botão de acessibilidade do Android (ou o botão flutuante) faz ela aparecer do nada em qualquer app, até vendo vídeos ou jogando, e esconde de novo. Com isto ativado, ela também pode, depois que você disser sim, tocar em «Enviar» no app de mensagens numa mensagem que ela escreveu pra você (por exemplo «Manda pra Ana no WhatsApp que já vou»), e nunca sem o seu sim.</string>
     <string name="control_bank">Atenção: alguns apps de banco (como o Nubank) não abrem enquanto qualquer app tiver Acessibilidade ativada. Se o seu reclamar, desative isto antes de abrir.</string>
     <string name="control_service_label">Capri usa seu celular</string>
     <string name="control_service_desc">Deixa a Capri fazer o que você pede, só quando você pede: voltar, ir pro início, abrir as notificações ou os apps recentes, rolar, tocar num botão pelo nome ou escrever no campo em que você está. Ela lê o app da frente só naquele momento, pra achar o que você falou, e não guarda nada. Nunca age em apps de banco ou pagamento, nunca escreve em senhas e não faz nada com a tela bloqueada.</string>
@@ -940,6 +942,9 @@
     <string name="away_title">Sente sua falta</string>
     <string name="away_how">Se você passa dias sem falar com ela, ela fica um pouco com ciúmes quando volta.</string>
     <string name="feelings_title">Humor próprio</string>
+    <string name="news_feed_title">Notícias e avanços</string>
+    <string name="news_feed_loading">Carregando notícias…</string>
+    <string name="news_feed_empty">Ainda não há notícias. Volte logo.</string>
     <string name="feelings_how">A Capri tem humor próprio conforme você a trata: ela pode ficar brava, triste ou entediada, e isso aparece no jeito de falar e na aparência. Desligado: ela fica sempre igual.</string>
     <string name="lore_title">Lore de Edgerunners</string>
     <string name="lore_how">Ela conhece a série e os personagens, e só fala deles se você falar.</string>
@@ -1174,4 +1179,5 @@
     <string name="ears_onlyme_nomodel">Baixando o modelo de voz (13 MB)… diga de novo em um minuto.</string>
     <string name="chat_generated_image">Imagem gerada. Toque para guardar ou compartilhar.</string>
     <string name="local_voice_api">Servidor de voz local ou próprio</string><string name="local_voice_api_how">Servidor OpenAI opcional para voz. HTTP só é permitido neste telefone (127.0.0.1); use HTTPS em outro dispositivo. A chave fica aqui.</string><string name="local_voice_url_hint">URL do servidor</string><string name="local_voice_model_hint">Modelo (opcional)</string><string name="local_voice_key_hint">Chave (opcional)</string><string name="local_voice_save">Salvar neste dispositivo</string><string name="local_voice_test">Testar conexão</string><string name="local_voice_saved">Salvo neste dispositivo.</string><string name="local_voice_bad_url">Use HTTPS ou http://127.0.0.1 (sem caminho).</string><string name="local_voice_ok">A conexão funciona.</string>
+    <string name="watchdog_closed">A Capri fechou. Toque para trazê-la de volta.</string>
 </resources>
