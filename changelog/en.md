@@ -26,6 +26,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Music:** you can now ask Capri for songs on **YouTube Music** and **Apple Music** ("play X on Apple Music", "play X on YouTube Music"), and pick them as the app where your songs play in Settings. Works with the apps installed; if you don't have one, it opens on the web.
 - **Player:** Tidal, YouTube Music, Apple Music and Amazon Music now sit in the player next to Spotify: see what is playing, pause, skip and seek from Capri. With Tidal and YouTube Music you connect your account and see your playlists and songs; with Apple Music you search and save songs in Capri; with Amazon Music you open its search. To see and control what plays, allow Capri notification access.
 - **Music by voice:** you can now say “play X on Tidal” or “play X on Amazon Music”, and in Settings you choose the app used when you just say “play X” (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music or Spotify).
+- **News and progress:** in What’s new you can see Capri’s news and progress, published from the website.
+- **I already have an account:** when you open the app for the first time you can sign in, skip the tour and bring your backup.
 - **🛠️ Bugs fixed**
 - Capri no longer closes by herself after a while: an error in a background task (downloads, ears, voice) no longer takes the whole app down; when the phone frees memory Capri lets go of what she isn't using; if Android closes her she comes back within minutes (or a notification brings her back with one tap), and if memory closes her twice in a row she turns on Light mode by herself.
 - **Answers when an AI is overloaded:** if it still cannot answer, Capri lets you know and continues with another available AI or the free one.

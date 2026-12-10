@@ -26,6 +26,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Música:** agora você pode pedir músicas à Capri no **YouTube Music** e no **Apple Music** ("toca X no Apple Music", "toca X no YouTube Music"), e escolher qual app toca suas músicas nos Ajustes. Funciona com os apps instalados; se não tiver, abre na web.
 - **Player:** Tidal, YouTube Music, Apple Music e Amazon Music agora estão no player ao lado do Spotify: veja o que toca, pause, passe e avance pela Capri. No Tidal e no YouTube Music você conecta sua conta e vê suas playlists e músicas; no Apple Music você busca e salva músicas na Capri; no Amazon Music você abre a busca. Para ver e controlar o que toca, permita o acesso às notificações.
 - **Música por voz:** agora você pode dizer «coloca X no Tidal» ou «coloca X no Amazon Music», e nos Ajustes escolhe o app usado quando diz só «coloca X» (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music ou Spotify).
+- **Notícias e avanços:** em Novidades você vê as notícias e o progresso da Capri, publicados pelo site.
+- **Já tenho conta:** ao abrir o app pela primeira vez você pode entrar, pular o tour e trazer o seu backup.
 - **🛠️ Erros corrigidos**
 - A Capri não fecha mais sozinha depois de um tempo: um erro numa tarefa em segundo plano (downloads, ouvidos, voz) não derruba mais o app inteiro; quando o celular libera memória, a Capri solta o que não usa; se o Android a fechar, ela volta em poucos minutos (ou uma notificação a traz de volta com um toque), e se a memória a fechar duas vezes seguidas, ela ativa sozinha o Modo leve.
 - **Respostas quando uma IA está cheia:** se ainda não responder, Capri avisa e continua com outra IA disponível ou a gratuita.

@@ -26,6 +26,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Âm nhạc:** giờ bạn có thể nhờ Capri phát bài hát trên **YouTube Music** và **Apple Music** ("phát X trên Apple Music", "phát X trên YouTube Music"), và chọn app phát nhạc của bạn trong Cài đặt. Hoạt động với các app đã cài; nếu chưa có, nó mở trên web.
 - **Trình phát:** Tidal, YouTube Music, Apple Music và Amazon Music nay có trong trình phát cùng Spotify: xem bài đang phát, tạm dừng, chuyển bài và tua ngay trong Capri. Với Tidal và YouTube Music, kết nối tài khoản để xem danh sách và bài hát; với Apple Music, tìm và lưu bài trong Capri; với Amazon Music, mở phần tìm kiếm. Để xem và điều khiển nhạc đang phát, hãy cho phép Capri truy cập thông báo.
 - **Nhạc bằng giọng nói:** giờ bạn có thể nói «mở X trên Tidal» hoặc «mở X trên Amazon Music», và trong Cài đặt chọn ứng dụng dùng khi bạn chỉ nói «mở X» (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music hoặc Spotify).
+- **Tin tức và tiến độ:** trong mục Có gì mới bạn xem được tin tức và tiến độ của Capri, đăng từ trang web.
+- **Tôi đã có tài khoản:** lần đầu mở ứng dụng bạn có thể đăng nhập, bỏ qua phần giới thiệu và lấy lại bản sao của mình.
 - **🛠️ Lỗi đã sửa**
 - Capri không còn tự đóng sau một lúc: lỗi ở tác vụ nền (tải xuống, đôi tai, giọng nói) không làm sập cả ứng dụng; khi điện thoại giải phóng bộ nhớ, Capri bỏ những gì không dùng; nếu Android đóng cô ấy, cô ấy quay lại sau vài phút (hoặc một thông báo đưa cô ấy về chỉ với một chạm), và nếu bị đóng hai lần liên tiếp vì bộ nhớ, cô ấy tự bật Chế độ nhẹ.
 - **Trả lời khi AI quá tải:** nếu vẫn không trả lời, Capri sẽ báo và tiếp tục với AI khác hoặc AI miễn phí.
