@@ -1,74 +1,92 @@
 [
  {
-  "id": "vsp-es-01-hola",
+  "id": "vip-es-01-hola",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Choom, ¿no te sale conectar Spotify conmigo? Tranquilo, te lo explico paso a paso."
+  "text": "Choom, ¿quieres tenerme en tu iPhone? Te enseño cómo instalarme, paso a paso y sin prisa. Necesitas tu iPhone, un cable, una computadora y un Apple ID gratis. Aquí te lo muestro en una Mac."
  },
  {
-  "id": "vsp-es-02-clave",
+  "id": "vip-es-02-sideloadly",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Spotify te pide una llave gratis, tu cláient ID. La creas una sola vez, en dos minutos. Eso sí, necesitas una cuenta Premium."
+  "text": "Primero, descarga el programa Sideloadly desde sideloadly punto io. Ábrelo, y arrastra Sideloadly hacia la carpeta Aplicaciones."
  },
  {
-  "id": "vsp-es-03-musica",
+  "id": "vip-es-03-bloqueo",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Primero, abre la pestaña Música, toca Spotify y luego Configurar Spotify."
+  "text": "La primera vez, la Mac dice que no pudo verificar el programa. Es normal, no te asustes. Toca el botón Listo."
  },
  {
-  "id": "vsp-es-04-guia",
+  "id": "vip-es-04-ajustes",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Ya en Ajustes, Reproductor, toca Cómo conectar Spotify, y después Abrir panel de Spotify."
+  "text": "Ahora abre los Ajustes del Sistema, entra a Privacidad y seguridad, baja hasta la parte de Seguridad, y toca Abrir de todos modos."
  },
  {
-  "id": "vsp-es-05-crear",
+  "id": "vip-es-05-abrir",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Inicia sesión y toca Crear app. Ponle el nombre que quieras, por ejemplo Capri."
+  "text": "Te saldrá otro aviso. Toca Abrir de todos modos otra vez, y si te pide la contraseña de tu Mac, escríbela."
  },
  {
-  "id": "vsp-es-06-url",
+  "id": "vip-es-06-conectar",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "En la dirección de retorno, pega la que te da Capri. Toca Copiar dirección para no equivocarte. Dale Agregar, marca Web API y guarda."
+  "text": "Conecta tu iPhone a la computadora con el cable. En Sideloadly, tu iPhone aparece arriba. Escribe tu Apple ID. Yo nunca te pido tu contraseña, solo la escribes aquí, entre tú y Apple."
  },
  {
-  "id": "vsp-es-07-id",
+  "id": "vip-es-07-archivo",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Ahora entra a los ajustes de tu app y copia el cláient ID."
+  "text": "Ahora arrastra a la ventana el archivo de Capri, el que termina en punto i p a. También puedes tocar el icono del archivo, y elegirlo."
  },
  {
-  "id": "vsp-es-08-conectar",
+  "id": "vip-es-08-start",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Vuelve a Capri, toca Pegar y luego Conectar Spotify. Acepta el permiso en el navegador y regresa a Capri."
+  "text": "Toca Start. Escribe la contraseña de tu Apple ID cuando te la pida, y espera con paciencia, hasta que diga Done. Eso quiere decir que ya estoy instalada."
  },
  {
-  "id": "vsp-es-09-listo",
+  "id": "vip-es-09-iphone",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Cuando diga Conectado, ya están tus listas. Abre Spotify en tu teléfono, dale play a algo, y yo lo controlo."
+  "text": "Cuando me abras en el iPhone, te dirá Desarrollador no confiable. Tranquilo, solo falta un paso. Toca Cancelar."
  },
  {
-  "id": "vsp-es-10-tips",
+  "id": "vip-es-10-config",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Si algo falla, revisa tres cosas: que tengas Premium, que Spotify esté abierto en tu teléfono, y que tu cuenta esté agregada en Users and Access de tu app."
+  "text": "Abre Configuración, entra a General, y baja hasta Administración de dispositivos y VPN."
  },
  {
-  "id": "vsp-es-11-pc",
+  "id": "vip-es-11-confiar",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "¿Y en PC? Ahí no necesitas nada de esto. Yo puedo pausar y cambiar la canción de lo que suene en Spotify, directo."
+  "text": "Toca tu correo, abajo de App del desarrollador, y luego toca Confiar. Verás que Capri aparece como Verificada."
  },
  {
-  "id": "vsp-es-12-fin",
+  "id": "vip-es-12-modo",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "¿Dudas? Escríbeme en el Discord de Capri. ¡Disfruta tu música, choom!"
+  "text": "Ahora falta el Modo de desarrollador. En Configuración, entra a Privacidad y seguridad, baja hasta el final, toca Modo de desarrollador, y actívalo. Si no te aparece, es porque primero hay que intentar instalarme desde la computadora."
+ },
+ {
+  "id": "vip-es-13-reiniciar",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "El iPhone te pide reiniciar. Toca Reiniciar. Cuando vuelva a encender, confirma con Activar."
+ },
+ {
+  "id": "vip-es-14-listo",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "¡Y listo! Abre a Capri, y acaríciame. Ojo: con un Apple ID gratis, la app dura siete días. Para renovarla, solo repite la instalación con el cable."
+ },
+ {
+  "id": "vip-es-15-fin",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Si algo no te sale, escríbeme en Discord, y te ayudo. ¡Nos vemos, choom!"
  }
 ]
