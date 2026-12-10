@@ -773,8 +773,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   // the songs play in, the one you chose first; the list stays as you sorted it
   const queueOf = (first) => {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
-    const ids = selectedList === 'favorites' ? collections.favorites : selected?.tracks;
-    const candidates = ids ? ids.map((id) => items.find((track) => track.id === id)).filter(Boolean) : visibleItems();
+    const listed = selectedList === 'favorites' ? collections.favorites : selected?.tracks;
+    const candidates = listed ? listed.map((id) => items.find((track) => track.id === id)).filter(Boolean) : visibleItems();
     const ids = orderItems(candidates).map((track) => track.id);
     if (!order.shuffle) return ids;
     const rest = ids.filter((id) => id !== first);
