@@ -2,6 +2,27 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.14.0
+
+- **✨ Novidades**
+- **Animações novas:** a Capri fica brava, triste, entediada ou feliz com desenhos próprios; anota seus lembretes, se deixa acariciar, usa o celular por você, arruma o tabuleiro de xadrez, constrói com blocos quando você joga Minecraft e espia pela borda da tela.
+- **Humores:** a Capri agora tem humor próprio (feliz, brava, triste ou entediada) conforme você a trata e quanto brinca com ela; muda o jeito de falar e a cor dela, e dá pra desligar em Ajustes.
+- **IA mais resistente:** quando uma IA está ocupada, Capri espera um pouco e tenta de novo antes de procurar outra que você configurou.
+- **Lembretes completos:** veja, altere ou apague pendências no chat; as notificações continuam depois de reiniciar.
+- **Sua personalidade:** combine traços com intensidade baixa, média ou alta e escreva a sua.
+- **Vínculo com a Capri:** cresce com o tempo juntos e libera um jeito mais próximo; você pode desligá-lo.
+- **Conversas espontâneas:** quando ativada, Capri pode fazer uma pergunta enquanto está parada. Ajuste intervalo e região em Personalizar; não usa GPS e vem desligada.
+- **Xadrez:** seis níveis de dificuldade. Capri procura mais fundo em cada nível sem deixar a jogada travar.
+- **Modo gamer:** um otimizador honesto deixa a Capri mais leve e um bloco de notas rápido fica salvo no celular.
+- **Imagens com IA:** peça uma imagem à Capri; ela aparece no chat e pode ser salva ou compartilhada.
+- **Voz local:** conecte um servidor compatível com OpenAI em Ajustes › Voz e teste; a chave fica no dispositivo.
+- **Reprodutor:** ordene a música por nome, data ou artista, inverta a ordem, embaralhe a lista e repita uma faixa ou a lista inteira.
+- **Música local:** escolha uma pasta inteira, importe até 2.000 músicas e atualize a biblioteca quando surgirem arquivos novos.
+- **Reprodutor:** adicione vídeos compatíveis e ouça-os no modo somente áudio, mesmo com a tela apagada.
+- **🛠️ Erros corrigidos**
+- **Respostas quando uma IA está cheia:** se ainda não responder, Capri avisa e continua com outra IA disponível ou a gratuita.
+- **Ajustes de voz mais claros:** agora o Capri explica que “Muito rígido” e “Só minha voz” podem não reconhecer você com outro tom, distância, fones ou ruído, e permite voltar ao recomendado com um toque.
+
 ## 1.13.11
 
 - **🛠 Erros corrigidos**

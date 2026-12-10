@@ -474,7 +474,7 @@ private struct BirthdaySettingsPage: View {
 
 // MARK: Cómo te trata
 
-/// Tú › Cómo te trata: pronombres, personalidad, doble toque, «te extraña» y el lore de Edgerunners.
+/// Tú › Cómo te trata: pronombres, personalidad, doble toque, «te extraña», el lore de Edgerunners y el ánimo propio.
 private struct TreatSettingsPage: View {
     @ObservedObject private var config = AppConfig.shared
 
@@ -534,6 +534,15 @@ private struct TreatSettingsPage: View {
                 SettingsChoice(
                     options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
                     selection: AppConfig.shared.binding("lore", default: true)
+                )
+            }
+
+            SettingsCard(frame: Hud.mane) {
+                SettingsTitle(text: "Ánimo propio")
+                SettingsBody(text: "Capri tiene su propio ánimo según cómo la tratas: puede enojarse, ponerse triste o aburrirse, y se nota en cómo habla y en cómo se ve. Apagado: siempre igual.")
+                SettingsChoice(
+                    options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
+                    selection: AppConfig.shared.binding("feelings", default: true)
                 )
             }
         }

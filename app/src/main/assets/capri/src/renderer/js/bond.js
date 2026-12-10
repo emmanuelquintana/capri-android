@@ -37,8 +37,9 @@ const FEELINGS = {
 const SORRY = /(?<![\p{L}])(sorry|my bad|i apologi[sz]e|pardon|d[ée]sol[ée]e?|dsl|excuse[- ]moi|je m['’]excuse|lo siento|perd[oó]n|disculpa|desculp[ae]|foi mal|прости|извини)(?![\p{L}])/iu;
 
 export class Bond {
-  constructor({ host, data }) {
+  constructor({ host, data, enabled = true }) {
     this.host = host;
+    this.enabled = enabled !== false;
     const day = today();
     this.data = { xp: 0, first: day, last: day, days: 1, streak: 1, caps: { date: day }, ...(data || {}) };
     this.away = 0;       // days since you were last together, when this run started
@@ -105,6 +106,7 @@ export class Bond {
   }
 
   add(source, n = 1) {
+    if (!this.enabled) return;
     this.arrive();
     const d = this.data;
     if (d.caps.date !== today()) d.caps = { date: today() };
@@ -134,6 +136,11 @@ export class Bond {
     const write = () => this.host.setConfig({ bond: { ...this.data } });
     if (now) write();
     else this.saveTimer = setTimeout(write, SAVE_MS);
+  }
+
+  setEnabled(on) {
+    this.enabled = Boolean(on);
+    this.host.setConfig({ bondEnabled: this.enabled });
   }
 
   // For her chat: how she is with you by now.

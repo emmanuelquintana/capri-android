@@ -2,6 +2,27 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.14.0
+
+- **✨ Novità**
+- **Nuove animazioni:** Capri si arrabbia, si rattrista, si annoia o si rallegra con disegni tutti suoi; annota i tuoi promemoria, si lascia accarezzare, usa il telefono al posto tuo, prepara la scacchiera, costruisce con i blocchi quando giochi a Minecraft e sbircia dal bordo dello schermo.
+- **Umori:** Capri ora ha un umore suo (felice, arrabbiata, triste o annoiata) in base a come la tratti e a quanto giochi con lei; cambia il modo in cui parla e il suo colore, e puoi disattivarlo nelle Impostazioni.
+- **IA più resistente:** quando un’IA è occupata, Capri aspetta un momento e riprova prima di cercarne un’altra configurata.
+- **Promemoria completi:** consultali, cambia l’ora o cancellali in chat; le notifiche restano dopo il riavvio.
+- **La tua personalità:** combina tratti a intensità bassa, media o alta e scrivine una personalizzata.
+- **Legame con Capri:** cresce con il tempo passato insieme e sblocca un tono più vicino; puoi disattivarlo.
+- **Conversazioni spontanee:** se attive, Capri può fare una domanda amichevole quando è inattiva. Scegli intervallo e zona in Personalizza; niente GPS, disattivate all’inizio.
+- **Scacchi:** sei livelli di difficoltà. Capri calcola più in profondità senza rallentare la partita.
+- **Modalità gamer:** un ottimizzatore trasparente alleggerisce Capri e un blocco note rapido viene salvato sul telefono.
+- **Immagini IA:** chiedi a Capri di creare un’immagine; appare nella chat e puoi salvarla o condividerla.
+- **Voce locale:** collega un server compatibile OpenAI in Impostazioni › Voce e testalo; la chiave resta sul dispositivo.
+- **Lettore:** ordina la musica per nome, data o artista, inverti l’ordine, mescola la lista e ripeti un brano o tutta la lista.
+- **Musica locale:** scegli una cartella intera, importa fino a 2.000 brani e aggiorna la libreria quando arrivano nuovi file.
+- **Lettore:** aggiungi video compatibili e ascoltali in modalità solo audio anche a schermo spento.
+- **🛠️ Bug corretti**
+- **Risposte quando un’IA è sovraccarica:** se non risponde ancora, Capri avvisa e continua con un’altra IA disponibile o con quella gratuita.
+- **Impostazioni vocali più chiare:** Capri ora spiega che «Molto severo» e «Solo la mia voce» possono non riconoscerti con un tono, una distanza, cuffie o rumore diversi, e permette di tornare alle impostazioni consigliate con un tocco.
+
 ## 1.13.11
 
 - **🛠 Errori corretti**

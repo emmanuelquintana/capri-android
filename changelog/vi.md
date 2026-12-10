@@ -2,6 +2,27 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.14.0
+
+- **✨ Có gì mới**
+- **Hoạt ảnh mới:** Capri giận, buồn, chán hoặc vui bằng những hình vẽ riêng; ghi lại lời nhắc của bạn, để bạn vuốt ve, dùng điện thoại giúp bạn, bày bàn cờ vua, xây bằng khối khi bạn chơi Minecraft và ló đầu ra từ mép màn hình.
+- **Tâm trạng:** Capri giờ có tâm trạng riêng (vui, giận, buồn hoặc chán) tùy cách bạn đối xử và thời gian chơi cùng cô ấy; tâm trạng đổi cách nói chuyện và màu sắc của cô ấy, và bạn có thể tắt trong Cài đặt.
+- **AI ổn định hơn:** khi một AI bận, Capri đợi một chút và thử lại trước khi tìm AI khác bạn đã cài đặt.
+- **Nhắc việc đầy đủ:** xem, đổi giờ hoặc xóa trong chat; thông báo vẫn còn sau khi khởi động lại.
+- **Tính cách của bạn:** kết hợp nhiều nét với mức thấp, vừa hoặc cao và viết tính cách riêng.
+- **Gắn kết với Capri:** tăng theo thời gian bên nhau và mở khóa giọng thân mật hơn; có thể tắt trong menu.
+- **Trò chuyện ngẫu nhiên:** khi bật, Capri có thể hỏi han thân thiện lúc rảnh. Chọn khoảng thời gian và khu vực trong Cá nhân hóa; không dùng GPS và mặc định tắt.
+- **Cờ vua:** sáu mức độ khó. Capri tính sâu hơn ở mức cao nhưng vẫn phản hồi nhanh.
+- **Chế độ game:** trình tối ưu trung thực giúp Capri nhẹ hơn và sổ ghi chú nhanh được lưu trên điện thoại.
+- **Ảnh AI:** nhờ Capri tạo ảnh; ảnh hiện trong chat để bạn lưu hoặc chia sẻ.
+- **Giọng nói cục bộ:** kết nối máy chủ tương thích OpenAI trong Cài đặt › Giọng nói và kiểm tra; khóa chỉ ở thiết bị.
+- **Trình phát:** sắp xếp nhạc theo tên, ngày hoặc nghệ sĩ, đảo thứ tự, trộn danh sách và lặp một bài hoặc cả danh sách.
+- **Nhạc trong máy:** chọn cả thư mục, nhập tối đa 2.000 bài hát và tự cập nhật thư viện khi có tệp mới.
+- **Trình phát:** thêm video tương thích và nghe ở chế độ chỉ âm thanh ngay cả khi tắt màn hình.
+- **🛠️ Lỗi đã sửa**
+- **Trả lời khi AI quá tải:** nếu vẫn không trả lời, Capri sẽ báo và tiếp tục với AI khác hoặc AI miễn phí.
+- **Cài đặt giọng nói rõ ràng hơn:** Capri giải thích rằng “Rất nghiêm” và “Chỉ giọng của tôi” có thể không nhận ra bạn khi đổi giọng, khoảng cách, tai nghe hoặc có tiếng ồn, đồng thời cho phép trở về mức khuyên dùng chỉ với một chạm.
+
 ## 1.13.11
 
 - **🛠 Lỗi đã sửa**

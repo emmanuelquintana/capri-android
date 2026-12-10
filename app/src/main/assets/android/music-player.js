@@ -200,6 +200,27 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   let ask = 0;
   let busy = false;
   let hasSearched = false;
+  // 1.14.0: local ordering and playback mode are persisted per installation.
+  const ORDER_TEXT = {
+    es: ['Ordenar', 'Nombre', 'Fecha', 'Artista', 'Ascendente', 'Descendente', 'Aleatorio', 'Repetir: nada', 'Repetir canción', 'Repetir lista'],
+    en: ['Sort', 'Name', 'Date', 'Artist', 'Ascending', 'Descending', 'Shuffle', 'Repeat: off', 'Repeat song', 'Repeat list'],
+    fr: ['Trier', 'Nom', 'Date', 'Artiste', 'Croissant', 'Décroissant', 'Aléatoire', 'Répéter : rien', 'Répéter le titre', 'Répéter la liste'],
+    pt: ['Ordenar', 'Nome', 'Data', 'Artista', 'Crescente', 'Decrescente', 'Aleatório', 'Repetir: nada', 'Repetir música', 'Repetir lista'],
+    ru: ['Сортировка', 'Название', 'Дата', 'Исполнитель', 'По возрастанию', 'По убыванию', 'Перемешать', 'Повтор: нет', 'Повтор трека', 'Повтор списка'],
+    vi: ['Sắp xếp', 'Tên', 'Ngày', 'Nghệ sĩ', 'Tăng dần', 'Giảm dần', 'Trộn', 'Lặp: tắt', 'Lặp bài', 'Lặp danh sách'],
+    ja: ['並べ替え', '名前', '日付', 'アーティスト', '昇順', '降順', 'シャッフル', 'リピートなし', '1曲リピート', 'リストをリピート'],
+    de: ['Sortieren', 'Name', 'Datum', 'Interpret', 'Aufsteigend', 'Absteigend', 'Zufällig', 'Wiederholen: aus', 'Titel wiederholen', 'Liste wiederholen'],
+    it: ['Ordina', 'Nome', 'Data', 'Artista', 'Crescente', 'Decrescente', 'Casuale', 'Ripeti: niente', 'Ripeti brano', 'Ripeti lista'],
+  }[lang] || ['Sort', 'Name', 'Date', 'Artist', 'Ascending', 'Descending', 'Shuffle', 'Repeat: off', 'Repeat song', 'Repeat list'];
+  let order = { sort: 'name', direction: 'asc', shuffle: false, repeat: 'none' };
+  try { order = { ...order, ...(JSON.parse(localStorage.getItem('capri-music-order') || '{}') || {}) }; } catch { /* no storage */ }
+  const saveOrder = () => { try { localStorage.setItem('capri-music-order', JSON.stringify(order)); } catch { /* no storage */ } };
+  const orderItems = (sourceItems) => {
+    const out = [...sourceItems];
+    const key = (item) => order.sort === 'date' ? String(item.added || item.date || item.createdAt || '') : order.sort === 'artist' ? String(item.artist || '') : String(item.title || '');
+    out.sort((a, b) => key(a).localeCompare(key(b), undefined, { numeric: true, sensitivity: 'base' }) * (order.direction === 'desc' ? -1 : 1));
+    return out;
+  };
   const PAGE = 60; // (1.13.3) the songs drawn at a time; «+» draws 60 more (before, only the first 60 of a big library showed)
   let shown = PAGE;
   let shownKey = '';
@@ -271,6 +292,21 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     el.addEventListener('click', action);
     return el;
   };
+  const orderBar = create('div', '', 'music-row music-order');
+  const orderSelect = document.createElement('select');
+  orderSelect.setAttribute('aria-label', ORDER_TEXT[0]);
+  [['name', ORDER_TEXT[1]], ['date', ORDER_TEXT[2]], ['artist', ORDER_TEXT[3]]].forEach(([value, label]) => orderSelect.append(new Option(label, value)));
+  const direction = button('↑', () => { order.direction = order.direction === 'asc' ? 'desc' : 'asc'; direction.textContent = order.direction === 'asc' ? '↑' : '↓'; saveOrder(); renderList(); });
+  direction.title = ORDER_TEXT[4] + ' / ' + ORDER_TEXT[5];
+  const shuffle = button('🔀', () => { order.shuffle = !order.shuffle; shuffle.classList.toggle('is-on', order.shuffle); saveOrder(); requeue(); });
+  shuffle.title = ORDER_TEXT[6];
+  const repeat = button('↻', () => { order.repeat = order.repeat === 'none' ? 'all' : order.repeat === 'all' ? 'one' : 'none'; repeat.textContent = order.repeat === 'one' ? '↻¹' : order.repeat === 'all' ? '↻∞' : '↻'; repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9]; repeat.classList.toggle('is-on', order.repeat !== 'none'); saveOrder(); requeue(); });
+  repeat.title = ORDER_TEXT[7];
+  repeat.classList.toggle('is-on', order.repeat !== 'none');
+  orderSelect.value = order.sort;
+  orderSelect.addEventListener('change', () => { order.sort = orderSelect.value; saveOrder(); renderList(); });
+  direction.textContent = order.direction === 'asc' ? '↑' : '↓'; shuffle.classList.toggle('is-on', order.shuffle); repeat.textContent = order.repeat === 'one' ? '↻¹' : order.repeat === 'all' ? '↻∞' : '↻'; repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9];
+  orderBar.append(orderSelect, direction, shuffle, repeat);
   const notify = (error) => {
     const detail = typeof error === 'string' ? error : error?.message;
     status.textContent = error ? (t[detail] || (detail && String(detail).length < 40 ? `${t.error} (${detail})` : t.error)) : '';
@@ -299,6 +335,12 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const stream = button('Spotify', () => choose('spotify'));
   const picker = button('+ ' + t.add, () => run(async () => { await call('pick'); await refreshLibrary(); }));
   picker.classList.add('music-add');
+  const folderText = { es: 'Elegir carpeta', en: 'Choose folder', fr: 'Choisir un dossier', pt: 'Escolher pasta', ru: 'Выбрать папку', vi: 'Chọn thư mục', ja: 'フォルダーを選ぶ', de: 'Ordner wählen', it: 'Scegli cartella' }[lang] || 'Choose folder';
+  const folder = button('▣ ' + folderText, () => run(async () => { await call('folder'); await refreshLibrary(); }));
+  folder.classList.add('music-add');
+  const videoText = { es: 'Añadir vídeos', en: 'Add videos', fr: 'Ajouter des vidéos', pt: 'Adicionar vídeos', ru: 'Добавить видео', vi: 'Thêm video', ja: '動画を追加', de: 'Videos hinzufügen', it: 'Aggiungi video' }[lang] || 'Add videos';
+  const videoPicker = button('▣ ' + videoText, () => run(async () => { await call('pick'); await refreshLibrary(); }));
+  videoPicker.classList.add('music-add');
   searchToggle.setAttribute('aria-expanded', String(!form.hidden));
   searchToggle.addEventListener('click', () => {
     form.hidden = !form.hidden;
@@ -308,7 +350,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   });
   const searchButton = button(t.search, () => {});
   searchButton.type = 'submit';
-  modes.append(local, stream);
+  modes.append(local, stream, picker, folder, videoPicker);
   form.append(field, searchButton);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -493,13 +535,13 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     (value !== null ? input : yes).focus();
   });
 
-  panel.append(header, modes, deviceBtn, setup, form, status, grid, listHead, list, nowWrap, full);
+  panel.append(header, modes, deviceBtn, setup, form, status, grid, collectionsBar, orderBar, listHead, list, nowWrap, full);
   root.replaceChildren(panel);
 
   function renderNow() {
     const valid = Boolean(state.id);
     nowWrap.hidden = !valid || view === 'now';
-    current.textContent = [state.title, state.artist].filter(Boolean).join(' · ');
+    current.textContent = [(state.video ? '🎬 ' : '') + (state.title || '') , state.artist].filter(Boolean).join(' · ');
     timeline.disabled = !state.duration;
     timeline.max = String(state.duration || 0);
     if (document.activeElement !== timeline) timeline.value = String(state.position || 0);
@@ -514,7 +556,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
         fullArt.dataset.key = `${state.id}|${state.image || ''}`;
         fullArt.replaceChildren(art(state.image, state.title, 'is-big'));
       }
-      fullTitle.textContent = state.title || '';
+      fullTitle.textContent = (state.video ? '🎬 ' : '') + (state.title || '');
       fullArtist.textContent = state.artist || '';
       fullLine.disabled = !state.duration;
       fullLine.max = String(state.duration || 0);
@@ -647,16 +689,34 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const count = id === 'favorites' ? collections.favorites.length : selected ? selected.tracks.length : items.length;
     openList(title, `${count} ${t.songs}`, '', title, () => {
       const first = visibleItems()[0];
-      if (first) playItem(first, queueOf());
+      if (first) playItem(first, queueOf(first.id));
     }, extra);
     showView('list');
     renderList();
   }
 
-  const queueOf = () => {
+  // (1.14, Emma: "que funcionen idéntico a Spotify") shuffle doesn't move the list you see: it only mixes the order
+  // the songs play in, the one you chose first; the list stays as you sorted it
+  const queueOf = (first) => {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
     const ids = selectedList === 'favorites' ? collections.favorites : selected?.tracks;
-    return ids ? ids.filter((id) => items.some((track) => track.id === id)) : items.map((track) => track.id);
+    const candidates = ids ? ids.map((id) => items.find((track) => track.id === id)).filter(Boolean) : visibleItems();
+    const sorted = orderItems(candidates).map((track) => track.id);
+    if (!order.shuffle) return sorted;
+    const rest = sorted.filter((id) => id !== first);
+    for (let i = rest.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+    return first && sorted.includes(first) ? [first, ...rest] : rest;
+  };
+  // shuffle or repeat pressed while something plays: the songs after this one change, this one keeps going
+  const requeue = () => {
+    if (source === 'spotify') {
+      call('spotify-control', { action: order.shuffle ? 'shuffle-on' : 'shuffle-off' }).catch(() => {});
+      call('spotify-control', { action: `repeat-${order.repeat}` }).catch(() => {});
+      return;
+    }
+    if (source !== 'local' || !state.id) return;
+    const rest = queueOf(state.id);
+    call('queue', { id: state.id, queue: rest, repeat: order.repeat }).catch(() => {});
   };
   const visibleItems = () => {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
@@ -671,13 +731,13 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
 
   // she answers at once: what you pressed shows now, and what Spotify or the phone say confirms it
   const playItem = (item, queue) => {
-    state = { id: item.id, title: item.title, artist: item.artist, image: item.image || '', duration: item.duration || 0, position: 0, playing: true };
+    state = { id: item.id, title: item.title, artist: item.artist, image: item.image || '', video: Boolean(item.video), duration: item.duration || 0, position: 0, playing: true };
     showView('now');
     stamp = Date.now();
     renderNow();
     notify();
     const done = source === 'local'
-      ? call('play', { id: item.id, queue })
+      ? call('play', { id: item.id, queue, repeat: order.repeat })
       : call('spotify-play', { id: item.id, list: spotifyList && spotifyList !== 'library' ? spotifyList : '' });
     done.then(() => settle()).catch((e) => { notify(e || 'error'); settle(); });
   };
@@ -685,7 +745,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
 
   function renderList() {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
-    const matches = visibleItems();
+    const matches = orderItems(visibleItems());
     const key = `${source}|${selectedList}|${field.value}`;
     if (key !== shownKey) { shownKey = key; shown = PAGE; }
     list.replaceChildren();
@@ -698,8 +758,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     for (const item of matches.slice(0, shown)) {
       const row = create('li', '', 'music-tile');
       row.dataset.id = item.id;
-      const label = [item.title, item.artist].filter(Boolean).join(' · ');
-      const play = button('', () => playItem(item, queueOf()), 'music-track');
+      const label = [(item.video ? '🎬 ' : '') + item.title, item.artist].filter(Boolean).join(' · ');
+      const play = button('', () => playItem(item, queueOf(item.id)), 'music-track');
       const text = create('span', '', 'music-track-text');
       text.append(create('strong', item.title), create('small', item.artist || ''));
       play.append(art(item.image, item.title, 'is-thumb'), text);
@@ -840,6 +900,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   }
 
   function command(action, ms = 0) {
+    // (Spotify) previous after 3 seconds goes back to the start of this song; a second press goes to the one before
+    if (action === 'previous' && livePosition() > 3000) { action = 'seek'; ms = 0; }
     // what you pressed shows at once; the answer confirms it a moment later
     if (action === 'pause') state = { ...state, playing: false, position: livePosition() };
     if (action === 'play') state = { ...state, playing: true };

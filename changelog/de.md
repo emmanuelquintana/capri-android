@@ -2,6 +2,27 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.14.0
+
+- **✨ Neu**
+- **Neue Animationen:** Capri wird wütend, traurig, gelangweilt oder fröhlich – mit eigenen Zeichnungen; sie notiert deine Erinnerungen, lässt sich streicheln, bedient das Handy für dich, stellt das Schachbrett auf, baut mit Blöcken, wenn du Minecraft spielst, und lugt am Bildschirmrand hervor.
+- **Stimmungen:** Capri hat jetzt eigene Stimmungen (fröhlich, wütend, traurig oder gelangweilt), je nachdem, wie du sie behandelst und wie viel du mit ihr spielst; das ändert ihre Art zu reden und ihre Farbe, und in den Einstellungen kannst du es ausschalten.
+- **Zuverlässigere KI:** Ist eine KI beschäftigt, wartet Capri kurz und versucht es erneut, bevor sie eine andere eingerichtete KI sucht.
+- **Erinnerungen komplett:** Im Chat anzeigen, verschieben oder löschen; Benachrichtigungen bleiben nach einem Neustart.
+- **Deine Persönlichkeit:** Mehrere Eigenschaften mit niedriger, mittlerer oder hoher Stärke kombinieren und eigene Texte schreiben.
+- **Bindung zu Capri:** Sie wächst mit eurer gemeinsamen Zeit und öffnet einen vertrauteren Ton; du kannst sie ausschalten.
+- **Spontane Gespräche:** Aktiviert kann Capri im Leerlauf eine freundliche Frage stellen. Intervall und ungefähren Ort unter Personalisieren wählen; kein GPS, standardmäßig aus.
+- **Schach:** sechs Schwierigkeitsstufen. Capri sucht auf höheren Stufen tiefer, bleibt aber reaktionsschnell.
+- **Gamer-Modus:** Ein ehrlicher Optimierer macht Capri leichter, und ein Notizblock wird auf dem Handy gespeichert.
+- **KI-Bilder:** Bitte Capri um ein Bild; es erscheint im Chat und kann gespeichert oder geteilt werden.
+- **Lokale Stimme:** Verbinde in Einstellungen › Stimme einen OpenAI-kompatiblen Server und teste ihn; der Schlüssel bleibt auf dem Gerät.
+- **Player:** Musik nach Name, Datum oder Interpret sortieren, die Richtung ändern, die Liste mischen und einen Titel oder die ganze Liste wiederholen.
+- **Lokale Musik:** einen ganzen Ordner auswählen, bis zu 2.000 Titel importieren und die Bibliothek bei neuen Dateien aktualisieren.
+- **Player:** kompatible Videos hinzufügen und sie bei ausgeschaltetem Bildschirm nur als Audio hören.
+- **🛠️ Behobene Fehler**
+- **Antworten bei Überlastung:** Wenn sie weiterhin nicht antwortet, informiert Capri dich und macht mit einer anderen verfügbaren oder der kostenlosen KI weiter.
+- **Klarere Stimmeinstellungen:** Capri erklärt jetzt, dass „Sehr streng“ und „Nur meine Stimme“ dich bei anderem Ton, Abstand, Kopfhörern oder Lärm überhören können, und bringt dich mit einem Tipp zu den empfohlenen Einstellungen zurück.
+
 ## 1.13.11
 
 - **🛠 Behobene Fehler**

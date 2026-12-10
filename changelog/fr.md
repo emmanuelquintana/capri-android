@@ -2,6 +2,27 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.14.0
+
+- **✨ Nouveautés**
+- **Nouvelles animations :** Capri se fâche, s’attriste, s’ennuie ou se réjouit avec ses propres dessins ; elle note tes rappels, se laisse caresser, utilise le téléphone pour toi, prépare l’échiquier, construit avec des blocs quand tu joues à Minecraft et passe la tête au bord de l’écran.
+- **Humeurs :** Capri a maintenant sa propre humeur (heureuse, fâchée, triste ou qui s’ennuie) selon ta façon de la traiter et le temps que tu passes à jouer avec elle ; ça change sa façon de parler et sa couleur, et tu peux l’éteindre dans les Réglages.
+- **IA plus résistante :** quand une IA est occupée, Capri attend un instant et réessaie avant d’en chercher une autre configurée.
+- **Rappels complets :** consulte, décale ou supprime tes rappels dans le chat ; les notifications survivent au redémarrage.
+- **Ta personnalité :** combine plusieurs traits avec une intensité basse, moyenne ou forte et écris la tienne.
+- **Lien avec Capri :** il grandit avec le temps partagé et débloque un ton plus proche ; tu peux le désactiver.
+- **Discussions spontanées :** si tu les actives, Capri peut poser une question quand elle est au repos. Règle l’intervalle et la zone dans Personnaliser ; aucun GPS, désactivé par défaut.
+- **Échecs :** six niveaux de difficulté. Capri cherche plus loin à chaque niveau tout en gardant des coups réactifs.
+- **Mode gamer :** un optimiseur honnête allège Capri et un bloc-notes rapide se garde sur le téléphone.
+- **Images IA :** demande une image à Capri ; elle apparaît dans le chat et peut être enregistrée ou partagée.
+- **Voix locale :** connectez un serveur compatible OpenAI dans Réglages › Voix et testez-le ; la clé reste sur l’appareil.
+- **Lecteur :** trie la musique par nom, date ou artiste, inverse l’ordre, mélange la liste et répète un titre ou toute la liste.
+- **Musique locale :** choisis un dossier entier, importe jusqu’à 2 000 titres et actualise la bibliothèque quand de nouveaux fichiers arrivent.
+- **Lecteur :** ajoute des vidéos compatibles et écoute-les en mode audio seul, même écran éteint.
+- **🛠️ Bugs corrigés**
+- **Réponses quand une IA est saturée :** si elle ne répond toujours pas, Capri te prévient et continue avec une autre IA disponible ou la gratuite.
+- **Réglages de voix plus clairs :** Capri explique maintenant que « Très strict » et « Seulement ma voix » peuvent ne pas te reconnaître avec un ton, une distance, des écouteurs ou un bruit différents, et permet de revenir aux réglages recommandés en un toucher.
+
 ## 1.13.11
 
 - **🛠 Bugs corrigés**

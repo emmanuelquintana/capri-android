@@ -3,6 +3,27 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.14.0
+
+- **✨ Novedades**
+- **Animaciones nuevas:** Capri se enoja, se pone triste, se aburre o se alegra con dibujos propios; anota tus recordatorios, se deja acariciar, usa el teléfono por ti, planea el tablero de ajedrez, construye con bloques cuando juegas Minecraft y se asoma por el borde de la pantalla.
+- **Estados de ánimo:** Capri ahora tiene ánimo propio (feliz, enojada, triste o aburrida) según cómo la trates y cuánto juegues con ella; cambia su forma de hablar y su color, y puedes apagarlo en Ajustes.
+- **IA más resistente:** si una IA está ocupada, Capri espera un momento y prueba de nuevo antes de buscar otra que tengas configurada.
+- **Recordatorios completos:** consulta tus pendientes desde el chat, cambia su hora o bórralos; siguen avisándote aunque Capri se reinicie.
+- **Personalidad a tu medida:** combina varios rasgos con intensidad baja, media o alta y escribe una personalidad propia.
+- **Vínculo con Capri:** crece con el tiempo que pasan juntos y desbloquea un tono más cercano; puedes apagarlo en el menú.
+- **Charlas espontáneas:** si las activas, Capri puede hacerte una pregunta de vez en cuando cuando está tranquila. El intervalo y la zona aproximada se controlan desde Personalizar; no usa GPS y viene apagado por defecto.
+- **Ajedrez:** ahora puedes elegir seis niveles de dificultad. Capri piensa con una profundidad distinta en cada nivel y corta la búsqueda a tiempo para que la partida siga respondiendo.
+- **Modo gamer:** ahora tienes un optimizador honesto para aligerar Capri y un bloc de notas rápido que se guarda en el teléfono.
+- **Imágenes con IA:** pídele a Capri que cree una imagen; aparece en el chat y puedes abrirla para guardarla o compartirla.
+- **Voz local:** conecta un servidor compatible con OpenAI desde Ajustes › Voz y prueba la conexión; la clave queda en tu dispositivo.
+- **Reproductor:** ordena tus canciones por nombre, fecha o artista, cambia el sentido, mezcla la lista y repite una canción o toda la lista.
+- **Música local:** elige una carpeta completa, importa hasta 2.000 canciones y actualiza la biblioteca cuando aparecen archivos nuevos.
+- **Reproductor:** añade vídeos compatibles y escúchalos en modo solo audio, incluso con la pantalla apagada.
+- **🛠️ Errores corregidos**
+- **Respuestas cuando una IA se satura:** si sigue sin responder, Capri avisa y continúa con otra IA disponible o con la gratuita.
+- **Ajustes de voz más claros:** ahora te avisamos que «Muy estricto» y «Solo mi voz» pueden no reconocerte con otro tono, distancia, audífonos o ruido, y puedes volver a lo recomendado con un toque.
+
 ## 1.13.11
 
 - **🛠 Errores corregidos**

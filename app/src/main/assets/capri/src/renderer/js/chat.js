@@ -83,6 +83,21 @@ const FILE_WORD = /fichier|dossier|document|photo|image|vid[ée]o|\bpdf\b|\bfile
 const WEB_WORD = /google|internet|\ble web\b|the web|\bonline\b|en ligne|в интернете|в гугле/i;
 // "fais une capture d'écran", "take a screenshot"
 const SHOT_ASK = /capture d['’][ée]cran|screenshot|screen ?shot|captura de (?:pantalla|tela)|скриншот|снимок экрана/i;
+const REMINDER_LIST_ASK = /(?:qué|que|what|quels?|quais|quali|какие|どの).{0,20}(?:recordatorio|reminder|rappel|lembrete|напомин|リマインダー)|(?:mis|my|mes|meus|моих|私の).{0,12}(?:recordatorio|reminder|rappel|lembrete|напомин|リマインダー)|(?:qué tengo pendiente|what(?:'s| is) pending|que tenho pendente|что у меня запланировано)/iu;
+const REMINDER_DELETE_ASK = /(?:borra|borrar|elimina|eliminar|cancela|cancelar|quita|quitar|delete|remove|cancel|supprime|annule|apaga|exclui|удали|отмени|削除).{0,12}(?:el |the |le |les |o |os |un |a |этот |この )?(?:recordatorio|reminder|rappel|lembrete|напомин|リマインダー)/iu;
+const REMINDER_EDIT_ASK = /(?:cambia|cambiar|edita|editar|change|edit|modifie|modifier|altera|измени|変更).{0,20}(?:recordatorio|reminder|rappel|lembrete|напомин|リマインダー)/iu;
+const REMINDER_LINES = {
+  es: { empty: 'No tienes recordatorios pendientes.', missing: 'No encontré ese recordatorio.', deleted: 'Listo, borré el recordatorio.', edited: (at) => `Listo, ahora es a las ${at}.` },
+  en: { empty: 'You have no pending reminders.', missing: 'I could not find that reminder.', deleted: 'Done, I removed that reminder.', edited: (at) => `Done, it is now at ${at}.` },
+  fr: { empty: 'Tu n’as aucun rappel en attente.', missing: 'Je ne trouve pas ce rappel.', deleted: 'C’est fait, j’ai supprimé ce rappel.', edited: (at) => `C’est fait, il est maintenant à ${at}.` },
+  pt: { empty: 'Você não tem lembretes pendentes.', missing: 'Não encontrei esse lembrete.', deleted: 'Pronto, apaguei o lembrete.', edited: (at) => `Pronto, agora é às ${at}.` },
+  ru: { empty: 'У тебя нет ожидающих напоминаний.', missing: 'Я не нашла это напоминание.', deleted: 'Готово, напоминание удалено.', edited: (at) => `Готово, теперь оно на ${at}.` },
+  vi: { empty: 'Bạn không có lời nhắc nào đang chờ.', missing: 'Mình không tìm thấy lời nhắc đó.', deleted: 'Xong, mình đã xóa lời nhắc.', edited: (at) => `Xong, giờ là ${at}.` },
+  ja: { empty: '保留中のリマインダーはないよ。', missing: 'そのリマインダーが見つからないよ。', deleted: '了解、リマインダーを削除したよ。', edited: (at) => `了解、${at}に変更したよ。` },
+  de: { empty: 'Du hast keine offenen Erinnerungen.', missing: 'Ich finde diese Erinnerung nicht.', deleted: 'Erledigt, ich habe die Erinnerung gelöscht.', edited: (at) => `Erledigt, jetzt ist sie um ${at}.` },
+  it: { empty: 'Non hai promemoria in sospeso.', missing: 'Non trovo quel promemoria.', deleted: 'Fatto, ho eliminato il promemoria.', edited: (at) => `Fatto, ora è alle ${at}.` },
+};
+const reminderLines = (lang) => REMINDER_LINES[lang] || REMINDER_LINES.en;
 
 // Your PC itself (system.js). One of its settings pages: a settings word, or an open verb, before it.
 const SETTINGS_WORD = /param[eè]tres?|r[ée]glages?|settings|configuraci[oó]n|configura[çc][õo]es|ajustes|настройк/i;
@@ -492,6 +507,12 @@ export class Chat {
     text = tidy(text);
     const count = text.trim().split(/\s+/).length;
     if (this.reminders) {
+      if (REMINDER_LIST_ASK.test(text)) return { kind: 'reminders-list' };
+      if (REMINDER_DELETE_ASK.test(text)) return { kind: 'reminder-delete', query: text.replace(REMINDER_DELETE_ASK, '').replace(/^[\s:,-]+/, '').replace(/^(?:de|del|about|for|sur|sobre|о|об)\s+/iu, '').trim() };
+      if (REMINDER_EDIT_ASK.test(text)) {
+        const when = parseWhen(text);
+        if (when?.at > Date.now()) return { kind: 'reminder-edit', query: text.replace(REMINDER_EDIT_ASK, '').replace(/^[\s:,-]+/, '').replace(/^(?:de|del|about|for|sur|sobre|о|об)\s+/iu, '').trim(), at: when.at };
+      }
       const remind = parseReminder(text);
       if (remind) return { kind: 'remind', ...remind };
       // the time, said after she asked when ("dans 10 min")
@@ -716,6 +737,23 @@ export class Chat {
     if (asked.kind === 'clock') return window.dev.clockFromText(asked.text, this.brain.lang);
     const { t } = this;
     const custom = this.brain.custom;
+    const reminderText = reminderLines(this.brain.lang);
+    if (asked.kind === 'reminders-list') {
+      const list = this.reminders.upcoming.filter((r) => !r.timer).slice(0, 8);
+      const text = list.length ? list.map((r) => `${clock(r.at, this.brain.lang)}${r.text ? `: ${r.text}` : ''}`).join('\n') : reminderText.empty;
+      return { line: text, face: list.length ? 'look' : 'aside' };
+    }
+    if (asked.kind === 'reminder-delete' || asked.kind === 'reminder-edit') {
+      const query = String(asked.query || '').toLowerCase();
+      const match = this.reminders.upcoming.find((r) => !r.timer && (!query || String(r.text || '').toLowerCase().includes(query)));
+      if (!match) return { line: reminderText.missing, face: 'aside' };
+      if (asked.kind === 'reminder-delete') {
+        this.reminders.remove(match.id);
+        return { line: reminderText.deleted, face: 'smug' };
+      }
+      this.reminders.edit(match.id, { at: asked.at });
+      return { line: reminderText.edited(clock(asked.at, this.brain.lang)), face: 'smug' };
+    }
     if (asked.kind === 'remind') {
       if (!asked.at) {
         this.waitingWhen = { text: asked.text, until: Date.now() + 3 * 60 * 1000 }; // her answer asks when
@@ -1060,13 +1098,16 @@ export class Chat {
 
   // What the user made her (custom.js): their name, how they want her, what to remember.
   personal() {
-    const { userName, persona, memories = [] } = this.brain.custom || {};
+    const { userName, persona, personalities = {}, personalityCustom = '', memories = [] } = this.brain.custom || {};
     // small models mix the user up with the assistant she watches: said plainly
     const watched = this.brain.watching ? (this.brain.assistant === 'claude' ? 'Claude' : ASSISTANT_NAMES[this.brain.assistant]) : '';
     const notThem = watched ? ` Never call them "${watched}", that's their coding assistant.` : '';
+    const traits = Object.entries(personalities).filter(([key, value]) => key && value).map(([key, value]) => `${key} (${value})`).join(', ');
     return [
       userName ? `The user's name is ${userName}: call them that now and then.${notThem}` : notThem && `You don't know the user's name.${notThem}`,
       persona ? `How the user wants you to be, in their own words (follow it, while staying Capri): ${persona}` : '',
+      traits ? `Use these additional personality traits together, without replacing the user's other settings: ${traits}. Their intensity is low, medium or high as shown.` : '',
+      personalityCustom ? `The user wrote this custom personality instruction. Follow it when safe and compatible with the rest: ${personalityCustom}` : '',
       memories.length ? `Things the user asked you to remember:\n${memories.map((m) => `- ${m}`).join('\n')}` : '',
     ].filter(Boolean);
   }

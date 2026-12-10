@@ -11,9 +11,14 @@
   <link rel="stylesheet" href="../capri/src/renderer/styles/capri.css">
   <style>
     :root { --g-green: #36ff7a; --g-red: #ff2052; --g-cyan: #00f0ff; --g-panel: rgba(17, 16, 22, 0.92); --cut-s: 10px; }
+    /* capri.css hides overflow for the overlay. Neurodanzas is a standalone page and
+       must retain normal vertical scrolling for a long list and its player controls. */
+    html { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; overscroll-behavior-y: contain; }
     html, body { margin: 0; min-height: 100%; background: #07060a; color: var(--paper); -webkit-tap-highlight-color: transparent; }
     body {
       font-family: var(--font-display); padding: 14px 16px 60px; box-sizing: border-box; user-select: none; overflow-x: hidden;
+      height: auto; min-height: 100dvh; overflow-y: auto; touch-action: pan-y;
+      overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch;
       background:
         repeating-linear-gradient(0deg, rgba(242, 241, 232, 0.035) 0 1px, transparent 1px 3px),
         radial-gradient(120% 60% at 50% 0%, rgba(255, 32, 82, 0.16), transparent 60%),

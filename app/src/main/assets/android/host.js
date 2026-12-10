@@ -48,6 +48,7 @@ import { birthday } from './birthday.js';
 import { reading } from './reading.js';
 import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… by voice (Home Assistant)
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
+import { feelings } from './feelings.js'; // (1.14.0) her moods from what you do: joy, anger, sadness, boredom (feelings-core.js)
 import { keepAsking } from './away.js';
 import { chatLog } from './chatlog.js';
 import { shaking } from './shake.js';
@@ -87,10 +88,11 @@ const OLLAMA_SITE = 'https://ollama.com';
 // main.js's config.js DEFAULTS, plus what only Android has
 const DEFAULTS = {
   scale: 0.6, muted: false, volume: 0.7, lang: 'auto', displayId: null, wander: true, possess: true, visible: true,
-  welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {},
+  welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {}, aiFallback: true,
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
   jealous: true, closePages: true, reminders: [], bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false,
+  spontaneous: false, spontaneousEvery: 30, location: '',
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
   hooksCopied: false,            // the Termux command to plug her in was handed to you
@@ -114,6 +116,9 @@ const DEFAULTS = {
   awayJealous: true,             // days without talking to her: she's a bit jealous for a while
   lore: true,                    // her Edgerunners easter egg
   pausedUntil: 0,                // she's away until then (epoch ms)
+  // (1.14.0) her feelings: the four hidden bars that set her mood (feelings.js)
+  feelings: true,                // her mood changes how she talks and looks
+  feelingsState: null,           // the bars, saved (feelings-core.js)
 };
 
 // setup.js's
@@ -494,6 +499,30 @@ function aiResting(models) {
 // model of her AI is busy, the other AIs you gave her a key for answer instead (and the free one,
 // last), so she still answers; your AI stays hers, and is back next message.
 const BACKUP_FIRST_WORD_MS = 25000;
+// 1.14.0: retry brief provider outages before moving the conversation to another service.
+const TRANSIENT_STATUS = new Set([429, 500, 502, 503, 504]);
+const transientError = (err) => TRANSIENT_STATUS.has(Number(err?.status)) ||
+  /(?:rate.?limit|too many requests|temporarily unavailable|service unavailable|overloaded|try again)/i.test(String(err?.message || ''));
+const waitAbortable = (ms, signal) => new Promise((resolve) => {
+  const timer = setTimeout(resolve, ms);
+  signal?.addEventListener('abort', () => { clearTimeout(timer); resolve(); }, { once: true });
+});
+const FALLBACK_NOTICE = {
+  es: (from) => `${from} está ocupado, uso otra IA.`,
+  en: (from) => `${from} is busy, I’m using another AI.`,
+  fr: (from) => `${from} est occupé, j’utilise une autre IA.`,
+  pt: (from) => `${from} está ocupado, vou usar outra IA.`,
+  ru: (from) => `${from} занят, использую другой ИИ.`,
+  vi: (from) => `${from} đang bận, mình dùng AI khác.`,
+  ja: (from) => `${from}は混雑中なので、別のAIを使うね。`,
+  de: (from) => `${from} ist gerade beschäftigt, ich nutze eine andere KI.`,
+  it: (from) => `${from} è occupato, uso un’altra IA.`,
+};
+function announceFallback(provider) {
+  const lang = resolveLang(cfg.lang);
+  const name = llm.PROVIDERS[provider]?.label || provider;
+  send('notify:wink', { line: (FALLBACK_NOTICE[lang] || FALLBACK_NOTICE.en)(name), face: 'aside' });
+}
 // (1.11.8) no new word for this long once her answer started: it stopped coming (chatSend); and no answer
 // at all, whatever the tries, after this long
 const STALL_MS = 20000;
@@ -513,7 +542,7 @@ async function chatWithFallback(c, messages, sendDelta, signal, streamed) {
     if (swamped?.provider === c.provider) swamped = null;
     return text;
   } catch (err) {
-    if (signal.aborted || streamed() || !['busy', 'gone'].includes(err.code)) throw err;
+    if (cfg.aiFallback === false || signal.aborted || streamed() || !['busy', 'gone'].includes(err.code)) throw err;
     const conf = await llmConfig(c);
     const others = Object.keys(conf.apiKeys || {}).filter((id) => conf.apiKeys[id] && id !== c.provider && llm.PROVIDERS[id]?.url);
     if (c.provider !== 'pollinations') others.push('pollinations');
@@ -536,6 +565,7 @@ async function chatWithFallback(c, messages, sendDelta, signal, streamed) {
       try {
         const text = await inLane(id, () => llm.chat(id, conf, { model, messages }, sendDelta, inner.signal));
         send('log', { level: 'W', text: `${c.provider} busy: ${id} (${model}) answered instead` });
+        announceFallback(c.provider);
         if (!err.skipped) swamped = { provider: c.provider, until: Date.now() + SWAMPED_MS, by: id };
         return text;
       } catch (e) {
@@ -563,6 +593,7 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
   }
   let busy = 0;
   let waited = 0;
+  let transientRetries = 0;
   const watched = c.provider !== 'ollama' && c.provider !== 'claude';
   for (;;) {
     const inner = new AbortController();
@@ -586,6 +617,16 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       if (model !== pickModel(c) && !isTired(pickModel(c))) updateConfig({ chatModel: model });
       return text;
     } catch (err) {
+      // A 429/5xx is usually a short outage. Retry this model at most twice with jitter,
+      // then let the existing model/provider fallback take over.
+      if (cfg.aiFallback !== false && !stuck && !signal.aborted && !streamed() && transientError(err) && transientRetries < 2) {
+        const delay = Math.min(1800, 350 * (2 ** transientRetries)) + Math.floor(Math.random() * 250);
+        transientRetries++;
+        await waitAbortable(delay, signal);
+        if (!signal.aborted) continue;
+      }
+      if (transientError(err) && !err.code) err.code = 'busy';
+      if (cfg.aiFallback === false && transientError(err)) throw err;
       // a model the service retired, still on its list (NVIDIA says 410 Gone): the next one
       // (1.11.8) your next key of this service, when this one ran out (or was turned down): same model, at once
       if (!stuck && !signal.aborted && !streamed() && await swapKey(c, used, err)) continue;
@@ -967,7 +1008,9 @@ async function hideSelf(b64, rects) {
 
 // opening something on your phone for you: a moment of her netrunning (poses.js), when it's drawn
 function hack() {
-  window.dev?.poses?.cue('hack', { times: 2 });
+  const p = window.dev?.poses;
+  if (p?.has('phone-control')) p.cue('phone-control', { times: 2 }); // (1.14) her phone, tapping it for you
+  else p?.cue('hack', { times: 2 });
   return true;
 }
 
@@ -1166,6 +1209,7 @@ function summon() {
 // looking at your PC's screen, being jealous of other AIs' browser pages)
 // Emma's community: her Discord and her TikTok (also at the end of the app's Ajustes)
 const COMMUNITY = { discord: 'https://discord.gg/hmh783tfn', tiktok: 'https://www.tiktok.com/@emma180516_' };
+const SPONT_LABELS = { es: 'Charlas espontáneas', en: 'Spontaneous chats', fr: 'Discussions spontanées', pt: 'Conversas espontâneas', ru: 'Спонтанные разговоры', vi: 'Trò chuyện ngẫu nhiên', ja: 'ふとした会話', de: 'Spontane Gespräche', it: 'Conversazioni spontanee' };
 
 const PHONE_LABELS = {
   es: {
@@ -1269,6 +1313,14 @@ const PHONE_LABELS = {
   },
 };
 
+const BOND_LABELS = {
+  es: { on: 'Vínculo con Capri', off: 'Vínculo apagado' }, en: { on: 'Bond with Capri', off: 'Bond off' },
+  fr: { on: 'Lien avec Capri', off: 'Lien désactivé' }, pt: { on: 'Vínculo com Capri', off: 'Vínculo desligado' },
+  ru: { on: 'Связь с Капри', off: 'Связь выключена' }, vi: { on: 'Gắn kết với Capri', off: 'Đã tắt gắn kết' },
+  ja: { on: 'カプリとの絆', off: '絆はオフ' }, de: { on: 'Bindung zu Capri', off: 'Bindung aus' },
+  it: { on: 'Legame con Capri', off: 'Legame disattivato' },
+};
+
 function menuTemplate() {
   const tray = { ...TRAY[resolveLang(cfg.lang)], ...(PHONE_LABELS[resolveLang(cfg.lang)] || {}) };
   const t = Object.fromEntries(Object.entries(tray).map(([key, value]) =>
@@ -1278,6 +1330,7 @@ function menuTemplate() {
   const xp = cfg.bond?.xp || 0;
   const stage = [0, 100, 300, 550, 850].filter((at) => xp >= at).length - 1;
   const reminders = [...(cfg.reminders || [])].sort((a, b) => a.at - b.at);
+  const bondText = BOND_LABELS[resolveLang(cfg.lang)] || BOND_LABELS.en;
   const when = (at) => {
     const d = new Date(at);
     const sameDay = d.toDateString() === new Date().toDateString();
@@ -1328,13 +1381,14 @@ function menuTemplate() {
 
   return [
     { label: t.online(PORT), enabled: false },
-    { label: t.sync(Math.min(100, Math.floor(xp / 10)), t.stages[stage]), enabled: false },
+    { label: cfg.bondEnabled === false ? bondText.off : t.sync(Math.min(100, Math.floor(xp / 10)), t.stages[stage]), enabled: false },
 
     { type: 'header', label: t.secAi },
     {
       label: t.chatModel,
       submenu: [
         { label: t.aiSetup, click: () => sendCommand('setupChat') },
+        { label: t.failover, type: 'checkbox', checked: cfg.aiFallback !== false, click: () => updateConfig({ aiFallback: cfg.aiFallback === false }) },
         { label: t.seesKey, enabled: false },
         { type: 'header', label: t.service },
         ...services,
@@ -1352,6 +1406,10 @@ function menuTemplate() {
         }))
         : [{ label: t.noReminders, enabled: false }],
     },
+    { label: bondText.on, type: 'checkbox', checked: cfg.bondEnabled !== false, click: (item) => {
+      updateConfig({ bondEnabled: item.checked });
+      window.dev?.bond?.setEnabled?.(item.checked);
+    } },
     { label: t.custom, click: () => sendCommand('customize') },
     { label: t.wardrobe, click: () => closet?.open() },
 
@@ -1371,6 +1429,7 @@ function menuTemplate() {
       ],
     },
     { label: t.wander, type: 'checkbox', checked: cfg.wander, click: (item) => updateConfig({ wander: item.checked }) },
+    { label: SPONT_LABELS[resolveLang(cfg.lang)] || SPONT_LABELS.en, type: 'checkbox', checked: cfg.spontaneous === true, click: (item) => updateConfig({ spontaneous: item.checked }) },
     {
       label: t.rest,
       submenu: [['corner', t.restCorner], ['taskbar', t.restTaskbar]].map(([rest, label]) => ({
@@ -1522,6 +1581,32 @@ const ready = loadConfig().then(async () => {
 const MUSIC_APP_ALIAS = /(app|aplicaci[oó]n|aplicativo|appli(cation)?|anwendung|applicazione|programa|reproductor|reprodutor|lecteur|player|lettore|musikplayer)\s+(de\s+|d[eu']\s*|of\s+|di\s+|da\s+|für\s+)?(m[uú]sic[ao]?|musique|music|musik)|music\s+app|musik-?app|app\s+musicale|reproductor\s+de\s+m[uú]sica|музыкальн[а-яё]+\s+(приложени|плеер)|приложени[а-яё]+\s+(для\s+)?музык|ứng dụng (nghe )?nhạc|trình phát nhạc|音楽アプリ|ミュージックアプリ|音楽プレーヤー/i;
 const musicAppOf = (pkg) => !pkg ? '' : pkg === 'com.spotify.music' ? 'spotify' : pkg === 'com.google.android.apps.youtube.music' ? 'ytmusic' : pkg === 'com.google.android.youtube' ? 'youtube' : 'app';
 
+// (1.14.0) Safe image generation. Pollinations is the no-key default; an optional
+// OpenAI-compatible endpoint can be set in the local config.
+const IMAGE_BLOCKED = /\b(porn|porno|nsfw|nude|desnudo|desnuda|sex|sexual|erotic|er[oó]tico|gore|tortur|mutil|bestial|minor|child\s+nude|menor\s+desnud)/i;
+function imagePrompt(value) {
+  const prompt = String(value || '').replace(/\s+/g, ' ').trim().slice(0, 800);
+  if (!prompt || IMAGE_BLOCKED.test(prompt)) return { ok: false, code: 'unsafe' };
+  return { ok: true, prompt };
+}
+async function generateImage(value) {
+  const clean = imagePrompt(value);
+  if (!clean.ok) return clean;
+  const configured = String(cfg.imageUrl || '').trim();
+  if (configured) {
+    const endpoint = `${configured.replace(/\/$/, '')}/images/generations`;
+    const headers = { 'content-type': 'application/json' };
+    const key = String(cfg.imageApiKey || '').trim();
+    if (key) headers.authorization = `Bearer ${key}`;
+    const res = await nativeFetch(endpoint, { method: 'POST', headers, body: JSON.stringify({ prompt: clean.prompt, n: 1, size: '1024x1024' }), signal: AbortSignal.timeout(90000) });
+    if (!res.ok) return { ok: false, code: 'server', status: res.status };
+    const item = (await res.json())?.data?.[0];
+    const url = item?.url || (item?.b64_json ? `data:image/png;base64,${item.b64_json}` : '');
+    return url ? { ok: true, url, provider: 'custom' } : { ok: false, code: 'empty' };
+  }
+  return { ok: true, provider: 'pollinations', url: `https://image.pollinations.ai/prompt/${encodeURIComponent(clean.prompt)}?nologo=true&width=1024&height=1024` };
+}
+
 const after = (fn) => (...args) => ready.then(() => fn(...args));
 
 on('claude:event', (evt) => {
@@ -1629,6 +1714,7 @@ window.host = {
       linkUsed.set(cfg.provider, Date.now());
     }
   }),
+  imageGenerate: after((prompt) => generateImage(prompt)),
   chatStop: (id) => chats.get(id)?.abort(),
   chatMemory: after(() => readMemory().history || []),
   chatRemember: (history) => Array.isArray(history) && saveMemory({ history }),
@@ -1850,7 +1936,7 @@ on('settings:apply', async (p = {}) => {
   for (const key of ['musicPkg', 'videoPkg']) if (typeof p[key] === 'string' && /^[\w.]{0,200}$/.test(p[key])) updateConfig({ [key]: p[key] }); // the apps you chose for music and video (Actions.kt)
   if (['auto', 'she', 'he', 'they', 'none'].includes(p.userPronouns)) updateConfig({ userPronouns: p.userPronouns });
   if (['default', 'tender', 'tsundere', 'calm', 'playful'].includes(p.personality)) updateConfig({ personality: p.personality });
-  for (const key of ['petDouble', 'awayJealous', 'lore']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
+  for (const key of ['petDouble', 'awayJealous', 'lore', 'feelings']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
   if (typeof p.pauseMinutes === 'number') window.dev?.community?.pause(Math.min(240, Math.max(1, Math.round(p.pauseMinutes))));
   // her battery alerts and breaks (the app's Settings)
   for (const key of ['batteryAlerts', 'breaks']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
@@ -1876,6 +1962,7 @@ on('settings:apply', async (p = {}) => {
   // her voice and ears (the app's Settings › Talk to her; Ears.kt reads them from config.json each time)
   for (const key of ['voiceFilter', 'voicePace']) if (typeof p[key] === 'string') updateConfig({ [key]: p[key] });
   if ('cloudEars' in p) updateConfig({ cloudEars: Boolean(p.cloudEars) }); // (1.14.0) Whisper in the cloud with your own key (CloudEar.kt)
+  if ('ears2' in p) updateConfig({ ears2: Boolean(p.ears2) }); // (1.14) the optional neural ears (ears2/WakeWordV2.kt), off until you turn them on
   // her accent in each language (Ears.kt: the voice and the ears for it)
   for (const [key, value] of Object.entries(p)) if (/^phoneVoice_[a-z]{2}$/.test(key) && typeof value === 'string' && value.length < 200) updateConfig({ [key]: value }); // (1.12.0)
   for (const [key, value] of Object.entries(p)) if (/^voiceAccent_(es|en|fr|pt)$/.test(key) && /^[a-z]{2}-[A-Z]{2}$/.test(String(value))) updateConfig({ [key]: value });
@@ -2004,6 +2091,7 @@ ready.then(() => {
     window.dev.clockFromText = clockFromText; // (1.14.0) an alarm or a timer typed in her chat
     window.dev.callFromText = callFromText; // (1.14.0) "llama a mamá" typed in her chat
     window.dev.community = community({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), setVisible: (v) => toggleVisible(v) }); // (1.13.0)
+    feelings({ cfg: () => cfg, setConfig: updateConfig }); // (1.14.0) her mood: after community (both wrap her prompt)
     chatAsks({ lang: () => resolveLang(cfg.lang) }); // games, history, a message by WhatsApp: done, not asked to her AI
     laser({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // an app uninstalled: her beam
     window.dev.autoDress = autoDress({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she dresses herself

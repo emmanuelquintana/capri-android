@@ -27,7 +27,7 @@ export function reactions({ cfg }) {
   on('phone:activity', (s = {}) => {
     const sound = Boolean(s.sound);
     if (sound && !state.sound) soundSince = Date.now();
-    state = { sound, kind: String(s.kind || '') };
+    state = { sound, kind: String(s.kind || ''), app: String(s.app || '') };
     setTimeout(tick, sound ? FIRST + 100 : 300);
   });
 
@@ -36,6 +36,7 @@ export function reactions({ cfg }) {
     const { sound, kind } = state;
     const poses = dev.poses;
     const has = (n) => poses?.has(n);
+    if (kind === 'game' && state.app === 'minecraft' && has('minecraft')) return { name: 'minecraft', hold: 25000 };
     if (kind === 'game') return has('gamer-watch') && { name: pick(['gamer-watch', 'gamer-watch', 'gamer-play'].filter(has)), at: 'top', hold: 25000, lying: true };
     if (kind === 'video') return { name: pick(['eat', 'eat', 'laugh', 'phone'].filter(has)), hold: 18000 };
     if (sound && Date.now() - soundSince >= FIRST) return { name: pick(['music', 'music', 'dance', 'guitar'].filter(has)), hold: 20000 };

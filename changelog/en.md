@@ -2,6 +2,27 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.14.0
+
+- **✨ What's new**
+- **New animations:** Capri now gets angry, sad, bored or happy with drawings of her own; she jots down your reminders, lets you pet her, uses the phone for you, sets up the chess board, builds with blocks when you play Minecraft and peeks in from the edge of the screen.
+- **Moods:** Capri now has moods of her own (happy, angry, sad or bored) depending on how you treat her and how much you play with her; it changes how she talks and her colour, and you can turn it off in Settings.
+- **More resilient AI:** when an AI is busy, Capri waits briefly and retries before looking for another one you have configured.
+- **Full reminders:** see, change or delete pending reminders in chat; notifications survive a restart.
+- **Your personality:** combine several traits at low, medium or high intensity and write your own.
+- **Bond with Capri:** it grows as you spend time together and unlocks a closer tone; you can turn it off in the menu.
+- **Spontaneous chats:** when enabled, Capri can ask a friendly question while idle. Choose the interval and approximate area in Personalize; it never uses GPS and is off by default.
+- **Chess:** choose from six difficulty levels. Capri searches deeper as the level rises while keeping each move responsive.
+- **Gamer mode:** use an honest optimizer to lighten Capri and a quick notepad saved on your phone.
+- **AI images:** ask Capri to create a picture; it appears in chat and you can open it to save or share.
+- **Local voice:** connect an OpenAI-compatible server in Settings › Voice and test it; the key stays on your device.
+- **Player:** sort music by name, date or artist, reverse the order, shuffle the list, and repeat one song or the whole list.
+- **Local music:** choose a complete folder, import up to 2,000 songs, and refresh the library when new files appear.
+- **Player:** add compatible videos and listen to them in audio-only mode, even with the screen off.
+- **🛠️ Bugs fixed**
+- **Answers when an AI is overloaded:** if it still cannot answer, Capri lets you know and continues with another available AI or the free one.
+- **Clearer voice settings:** Capri now explains that “Very strict” and “Only my voice” can miss you with a different tone, distance, headphones, or noise, and lets you return to the recommended settings with one tap.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**
