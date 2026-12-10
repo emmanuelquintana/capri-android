@@ -43,7 +43,7 @@ object MusicApps {
             "ytmusic" -> if (term.isEmpty()) "https://music.youtube.com/" else "https://music.youtube.com/search?q=$term"
             "applemusic" -> if (term.isEmpty()) "https://music.apple.com/" else "https://music.apple.com/search?term=$term"
             "tidal" -> if (term.isEmpty()) "https://listen.tidal.com/" else "https://listen.tidal.com/search?q=$term"
-            "amazon" -> if (term.isEmpty()) "https://music.amazon.com/" else "https://music.amazon.com/search/$term"
+            "amazon" -> if (term.isEmpty()) "https://music.amazon.com/" else "https://music.amazon.com/search/${term.replace("+", "%20")}"
             else -> ""
         }
     }
