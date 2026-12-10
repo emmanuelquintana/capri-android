@@ -176,13 +176,109 @@ object Skins {
         Diag.add("I", "skins: - $id")
     }
 
-    /** Her pages' /skins/… files: index.json and the pictures, nothing else. */
+    // ---- (1.15.0) community effects: only a recipe (fx.json), no picture. The recipe is drawn here, by fx-community.js ----
+
+    private fun fxFile(c: Context) = File(dir(c), "fx.json")
+    private val FX_ID = Regex("^fx-[a-z0-9][a-z0-9-]{1,36}$")
+    private const val FX_MAX = 100
+    private const val FX_SPEC_MAX = 600
+
+    /** The effects on this phone: [{id, name, author, authorUrl, added, desc, spec, sha256}]. */
+    fun fxList(c: Context): JSONArray = synchronized(lock) {
+        runCatching { JSONArray(fxFile(c).readText()) }.getOrElse { JSONArray() }
+    }
+
+    private fun fxWrite(c: Context, arr: JSONArray) = synchronized(lock) {
+        val f = fxFile(c)
+        val tmp = File(f.parentFile, "fx.json.tmp")
+        tmp.writeText(arr.toString())
+        tmp.renameTo(f)
+    }
+
+    /** Cuts a name, an author or a text to 60 characters (a text can be one string, or one per language). */
+    private fun short(v: Any?, max: Int = 60): Any? = when (v) {
+        is String -> v.trim().take(max)
+        is JSONObject -> JSONObject().also { o -> v.keys().forEach { k -> o.put(k, v.optString(k).trim().take(max)) } }
+        else -> null
+    }
+
+    /**
+     * (1.15.0) Keeps an effect the store listed (no download: its recipe is already in the entry). The recipe is checked
+     * here for what it needs; the rest (its ranges, its colours) is cut by the same rules in the page (fx-community.js).
+     * Returns null when it's in, or why not.
+     */
+    fun fxAdd(c: Context, meta: JSONObject): String? {
+        val id = meta.optString("id")
+        if (!FX_ID.matches(id)) return "id"
+        val spec = meta.optJSONObject("spec") ?: return "spec"
+        if (!spec.has("shape") || !spec.has("colors") || !spec.has("count")) return "spec"
+        if (spec.toString().toByteArray().size > FX_SPEC_MAX) return "big"
+        val name = short(meta.opt("name"))
+        if (name == null || (name is String && name.isEmpty())) return "name"
+        val keep = JSONObject()
+            .put("id", id)
+            .put("name", name)
+            .put("author", short(meta.opt("author")) ?: "")
+            .put("spec", JSONObject(spec.toString()))
+            .put("sha256", meta.optString("sha256").lowercase().take(64))
+        short(meta.opt("desc"), 300)?.let { keep.put("desc", it) }
+        meta.optString("authorUrl").takeIf { it.startsWith("https://") && it.length <= 200 }?.let { keep.put("authorUrl", it) }
+        meta.optString("added").take(40).takeIf { it.isNotEmpty() }?.let { keep.put("added", it) }
+        synchronized(lock) {
+            val arr = fxList(c)
+            val next = JSONArray()
+            for (i in 0 until arr.length()) arr.optJSONObject(i)?.takeIf { it.optString("id") != id }?.let { next.put(it) }
+            if (next.length() >= FX_MAX) return "max"
+            next.put(keep)
+            fxWrite(c, next)
+        }
+        Diag.add("I", "effects: + $id")
+        return null
+    }
+
+    /** (1.15.0) Takes an effect off this phone (if she's wearing it, she has none). */
+    fun fxDrop(c: Context, id: String) {
+        if (!FX_ID.matches(id)) return
+        synchronized(lock) {
+            val arr = fxList(c)
+            val next = JSONArray()
+            for (i in 0 until arr.length()) arr.optJSONObject(i)?.takeIf { it.optString("id") != id }?.let { next.put(it) }
+            fxWrite(c, next)
+        }
+        Diag.add("I", "effects: - $id")
+    }
+
+    /**
+     * (1.15.0, the account) The effects it had (Account.restore): the ones not on this phone are asked from the store
+     * again, in the background, and added. What the store no longer lists stays out.
+     */
+    fun fxRestore(c: Context, wanted: JSONArray) {
+        val have = (0 until fxList(c).length()).mapNotNull { fxList(c).optJSONObject(it)?.optString("id") }.toSet()
+        val ids = (0 until wanted.length()).mapNotNull { wanted.optJSONObject(it)?.optString("id") }.filter { FX_ID.matches(it) && it !in have }.toSet()
+        if (ids.isEmpty()) return
+        Threads.make {
+            runCatching {
+                val conn = (URL("$SITE/api/effects?sort=new&lang=en").openConnection() as HttpURLConnection).apply { connectTimeout = 15_000; readTimeout = 30_000 }
+                val body = try { conn.inputStream.use { it.readBytes().toString(Charsets.UTF_8) } } finally { conn.disconnect() }
+                val all = JSONObject(body).optJSONArray("effects") ?: return@runCatching
+                for (i in 0 until all.length()) {
+                    val meta = all.optJSONObject(i) ?: continue
+                    if (meta.optString("id") in ids) fxAdd(c, meta)
+                }
+            }
+        }.start()
+    }
+
+    /** Her pages' /skins/… files: index.json, fx.json and the pictures, nothing else. */
     fun serve(c: Context, path: String): WebResourceResponse? {
         if (!path.startsWith("/skins/")) return null
         val name = path.removePrefix("/skins/")
         val headers = mapOf("Cache-Control" to "no-cache")
         if (name == "index.json") {
             return WebResourceResponse("application/json", "utf-8", list(c).toString().byteInputStream()).apply { responseHeaders = headers }
+        }
+        if (name == "fx.json") { // (1.15.0) the community effects' recipes
+            return WebResourceResponse("application/json", "utf-8", fxList(c).toString().byteInputStream()).apply { responseHeaders = headers }
         }
         val id = name.removeSuffix(".png")
         val f = File(dir(c), "$id.png")

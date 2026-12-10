@@ -27,6 +27,7 @@ class MusicService : Service() {
     private var player: MediaPlayer? = null
     private var track: MusicLibrary.Track? = null
     private var queue: List<String>? = null
+    private var repeatMode = "none"
     private var prepared = false
     private var resumeOnFocus = false
     private var playing = false
@@ -91,8 +92,15 @@ class MusicService : Service() {
             "play" -> intent.getStringExtra("id")?.let { id ->
                 val ids = intent.getStringArrayListExtra("queue")
                 queue = ids?.takeIf { id in it }?.distinct()
+                repeatMode = intent.getStringExtra("repeat")?.takeIf { it in setOf("none", "one", "all") } ?: repeatMode
                 MusicLibrary.tracks(this).firstOrNull { it.id == id }?.let { load(it) } ?: stopSelf()
             } ?: resume()
+            // (1.14) shuffle or repeat changed while a song plays: the next ones change, this one keeps playing
+            "queue" -> {
+                val ids = intent.getStringArrayListExtra("queue")
+                if (ids != null && track?.id in ids) queue = ids.distinct()
+                repeatMode = intent.getStringExtra("repeat")?.takeIf { it in setOf("none", "one", "all") } ?: repeatMode
+            }
             "pause" -> pause()
             "toggle" -> if (playing) pause() else resume()
             "next" -> skip(1)
@@ -169,7 +177,15 @@ class MusicService : Service() {
 
     private fun skip(step: Int, stopAtEnd: Boolean = false) {
         if (step < 0 && snapshot.optLong("position") > 3000) return seek(0)
+        if (stopAtEnd && repeatMode == "one") {
+            track?.let { load(it) }
+            return
+        }
         val next = MusicQueue.next(MusicLibrary.tracks(this), queue, track?.id, step)
+        if (next == null && stopAtEnd && repeatMode == "all") {
+            queue?.firstOrNull()?.let { id -> MusicLibrary.tracks(this).firstOrNull { it.id == id }?.let(::load) }
+            return
+        }
         if (next == null && stopAtEnd) return pause()
         if (next != null) load(next) else if (step < 0) seek(0)
     }
@@ -244,12 +260,13 @@ class MusicService : Service() {
 
         fun now() = snapshot
 
-        fun send(c: Context, action: String, id: String? = null, ms: Long = 0, queue: List<String>? = null): Boolean {
-            if (action !in setOf("play", "pause", "toggle", "next", "previous", "rewind", "seek", "stop")) return false
+        fun send(c: Context, action: String, id: String? = null, ms: Long = 0, queue: List<String>? = null, repeat: String? = null): Boolean {
+            if (action !in setOf("play", "queue", "pause", "toggle", "next", "previous", "rewind", "seek", "stop")) return false
             if (id == null && live == null) return false
             return runCatching {
                 val intent = Intent(c, MusicService::class.java).setAction(action).putExtra("id", id).putExtra("ms", ms)
                 if (queue != null) intent.putStringArrayListExtra("queue", ArrayList(queue))
+                if (repeat != null) intent.putExtra("repeat", repeat)
                 c.startForegroundService(intent)
             }.isSuccess
         }

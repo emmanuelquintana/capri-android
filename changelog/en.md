@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.0
+
+- **✨ What's new**
+- **Community effects:** create your own on the website, share it in the store and put it on Capri.
+
 ## 1.14.0
 
 - **✨ What's new**

@@ -263,6 +263,10 @@
     <string name="voice_filter_normal">普通</string>
     <string name="voice_filter_strict">厳しめ</string>
     <string name="voice_filter_strictest">とても厳しい</string>
+    <string name="voice_filter_warning">とても厳しい設定では、小声や遠くからの声、音楽が流れているときに聞き取れないことがあります。誤反応が多くなければ「普通」から始めてください。</string>
+    <string name="ears_onlyme_warning">自分の声だけには、はっきりした声のサンプルが3つ必要です。声の調子やアクセント、イヤホン、周囲の騒音が違うと認識できないことがあります。聞き取れなくなったらオフにしてください。</string>
+    <string name="voice_restore_recommended">おすすめに戻す</string>
+    <string name="voice_restored_recommended">おすすめの音声設定に戻しました。</string>
     <string name="voice_pace">あなたの話し方</string>
     <string name="voice_pace_fast">速い</string>
     <string name="voice_pace_normal">普通</string>
@@ -270,6 +274,17 @@
     <string name="cloud_ears">自分のキーでもっと正確に聞き取る</string>
     <string name="cloud_ears_how">名前を呼んだ後のお願いは、クラウドのWhisperモデルが文字にします。スマホの小さなモデルよりずっと正確です。AI設定に保存したGroq（無料）またはOpenAIのキーを使います。送られるのはそのお願いの音声だけで、名前を呼んだ後に限ります。常時待機の聞き取りはスマホの外に出ません。オフ：すべてスマホの中（またはスマホ自身の音声認識）。</string>
     <string name="cloud_ears_nokey">先にAI設定でGroqまたはOpenAIのキーを保存してね。</string>
+    <string name="neural_ears_title">ニューラル耳（任意）</string>
+    <string name="neural_ears_how">スマホの中で動く、より正確な耳です。約670MBの任意ダウンロードで、アプリには入っていません。ここで選んだ場合のみ、ボタンを押さない限りWi-Fi経由で取得します。聞き取りと理解はスマホ内で行われ、外部には何も送信されません。今はスペイン語のみです。</string>
+    <string name="neural_ears_ready">インストール済み：ニューラル耳で聞き取っています。</string>
+    <string name="neural_ears_busy">ダウンロード中… %1$d %%</string>
+    <string name="neural_ears_on_busy">オン：ダウンロード中… %1$d %%</string>
+    <string name="neural_ears_off_busy">オフ：すでに始まったダウンロードは終わるまで続きます。</string>
+    <string name="neural_ears_failed">ダウンロードできませんでした（%1$s）。もう一度試してね。</string>
+    <string name="neural_ears_wifi">Wi-Fiを待っています（約%1$d MB）。</string>
+    <string name="neural_ears_size_toast">約%1$d MB。Wi-Fi経由でバックグラウンドにダウンロードします。</string>
+    <string name="neural_ears_download_now">今すぐダウンロード（どのネットワークでも）</string>
+    <string name="neural_ears_delete">モデルを削除</string>
     <string name="voice_pitch">彼女の声</string>
     <string name="voice_low">低く</string>
     <string name="voice_high">高く</string>
@@ -403,6 +418,8 @@
     <string name="agenda_today_text">今日がその日だよ、チューム。思いきりね。</string>
     <string name="agenda_soon_title">⏰ %1$s：%2$s</string>
     <string name="agenda_soon_text">もうすぐだよ、チューム。走らなくていいように早めに教えるね。</string>
+    <string name="reminder_title">⏰ カプリのリマインダー</string>
+    <string name="reminder_default">これを思い出させてって頼まれたよ。</string>
     <string name="settings_report">バグを報告</string>
     <string name="settings_report_how">何があったか教えてくれれば、Discordでエマに届きます。一緒に送られるのはアプリのバージョン、Androidとスマホの機種、カプリの内部エラーログで、名前、メッセージ、キーは含みません。</string>
     <string name="settings_report_hint">何があった？何をしてた？</string>
@@ -907,6 +924,11 @@
     <string name="pet_how">すばやく2回タップすると、手に身をあずけます。</string>
     <string name="away_title">さみしがり</string>
     <string name="away_how">何日も話しかけないと、戻ったときに少しやきもちを焼きます。</string>
+    <string name="feelings_title">気分</string>
+    <string name="news_feed_title">お知らせと進捗</string>
+    <string name="news_feed_loading">お知らせを読み込み中…</string>
+    <string name="news_feed_empty">まだお知らせはありません。またご確認ください。</string>
+    <string name="feelings_how">彼女には彼女の気分があり、あなたの接し方で変わります。怒ったり、悲しんだり、退屈したりして、話し方や見た目に表れます。オフにすると、いつも同じです。</string>
     <string name="lore_title">エッジランナーズの設定</string>
     <string name="lore_how">作品とキャラを知っていて、あなたが話したときだけ触れます。</string>
     <string name="settings_pref_apps">音楽と動画のアプリ</string>
@@ -1106,4 +1128,6 @@
     <string name="ears_onlyme_quiet">他の音が鳴っています。静かになってからもう一度言ってね。</string>
     <string name="ears_onlyme_longer">短すぎます。2秒ほどの長めの文で言ってね。例：「カプリ、私の声を覚えてほしいな」</string>
     <string name="ears_onlyme_nomodel">声のモデル（13MB）をダウンロード中…1分後にもう一度言ってね。</string>
+    <string name="chat_generated_image">生成画像。タップして保存または共有。</string>
+    <string name="local_voice_api">ローカル／自分の音声サーバー</string><string name="local_voice_api_how">任意のOpenAI互換音声サーバー。HTTPはこの端末（127.0.0.1）のみ、他の端末はHTTPSを使います。キーは端末内だけに保存します。</string><string name="local_voice_url_hint">サーバーURL</string><string name="local_voice_model_hint">モデル（任意）</string><string name="local_voice_key_hint">キー（任意）</string><string name="local_voice_save">この端末に保存</string><string name="local_voice_test">接続をテスト</string><string name="local_voice_saved">この端末に保存しました。</string><string name="local_voice_bad_url">HTTPSまたはhttp://127.0.0.1（パスなし）を使ってください。</string><string name="local_voice_ok">接続できます。</string>
 </resources>

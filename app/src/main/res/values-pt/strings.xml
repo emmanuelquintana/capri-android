@@ -265,6 +265,10 @@
     <string name="voice_filter_normal">Normal</string>
     <string name="voice_filter_strict">Rígido</string>
     <string name="voice_filter_strictest">Muito rígido</string>
+    <string name="voice_filter_warning">Muito rígido pode não reconhecer você se falar baixo, estiver longe ou houver música. Comece pelo Normal, a menos que haja muitas ativações falsas.</string>
+    <string name="ears_onlyme_warning">Só minha voz precisa de três amostras claras. Outro tom ou sotaque, fones ou ruído podem fazer com que ela não reconheça você; desligue se ela parar de ouvir.</string>
+    <string name="voice_restore_recommended">Voltar ao recomendado</string>
+    <string name="voice_restored_recommended">As configurações de voz recomendadas foram restauradas.</string>
     <string name="voice_pace">Como você fala</string>
     <string name="voice_pace_fast">Rápido</string>
     <string name="voice_pace_normal">Normal</string>
@@ -272,6 +276,17 @@
     <string name="cloud_ears">Audição mais fina com sua própria chave</string>
     <string name="cloud_ears_how">Depois do nome dela, o que você pede é escrito por um modelo Whisper na nuvem, bem mais preciso que o pequeno do celular. Usa sua chave do Groq (grátis) ou da OpenAI, salva na IA dela. Só o som desse pedido é enviado, e só depois do nome dela; a escuta passiva nunca sai do celular. Desligado: tudo fica no celular (ou no reconhecedor do próprio celular).</string>
     <string name="cloud_ears_nokey">Primeiro salve uma chave do Groq ou da OpenAI na IA dela.</string>
+    <string name="neural_ears_title">Audição neural (opcional)</string>
+    <string name="neural_ears_how">Uma audição mais precisa que roda no seu celular. É um download opcional de uns 670 MB que NÃO vem no app: você escolhe aqui, e só baixa pelo Wi-Fi, a menos que toque no botão. Ela escuta e entende no celular; nada é enviado para fora. Por enquanto, só espanhol.</string>
+    <string name="neural_ears_ready">Instalada: ela ouve com a audição neural.</string>
+    <string name="neural_ears_busy">Baixando… %1$d %%</string>
+    <string name="neural_ears_on_busy">Ativado: baixando… %1$d %%</string>
+    <string name="neural_ears_off_busy">Desativado: o download que já começou continua até terminar.</string>
+    <string name="neural_ears_failed">Não foi possível baixar (%1$s). Tente de novo.</string>
+    <string name="neural_ears_wifi">Esperando o Wi-Fi para baixar (uns %1$d MB).</string>
+    <string name="neural_ears_size_toast">Uns %1$d MB. Baixa pelo Wi-Fi, em segundo plano.</string>
+    <string name="neural_ears_download_now">Baixar agora (qualquer rede)</string>
+    <string name="neural_ears_delete">Apagar os modelos</string>
     <string name="voice_pitch">A voz dela</string>
     <string name="voice_low">Mais grave</string>
     <string name="voice_high">Mais aguda</string>
@@ -407,6 +422,8 @@
     <string name="agenda_today_text">Hoje é o dia, choom. Que dê tudo certo.</string>
     <string name="agenda_soon_title">⏰ Às %1$s: %2$s</string>
     <string name="agenda_soon_text">Já quase, choom. Te aviso com tempo pra você não ter que correr.</string>
+    <string name="reminder_title">⏰ Lembrete da Capri</string>
+    <string name="reminder_default">Você me pediu para lembrar disso.</string>
     <!-- 1.9.0: report a bug (Report.kt) -->
     <string name="settings_report">Reportar um erro</string>
     <string name="settings_report_how">Conta o que aconteceu e chega pra Emma no Discord. Junto vai a versão do app, seu Android e modelo do celular, e o registro interno de erros da Capri, sem seu nome, suas mensagens nem suas chaves.</string>
@@ -922,6 +939,11 @@
     <string name="pet_how">Toque nela duas vezes rápido e ela se encosta na sua mão.</string>
     <string name="away_title">Sente sua falta</string>
     <string name="away_how">Se você passa dias sem falar com ela, ela fica um pouco com ciúmes quando volta.</string>
+    <string name="feelings_title">Humor próprio</string>
+    <string name="news_feed_title">Notícias e avanços</string>
+    <string name="news_feed_loading">Carregando notícias…</string>
+    <string name="news_feed_empty">Ainda não há notícias. Volte logo.</string>
+    <string name="feelings_how">A Capri tem humor próprio conforme você a trata: ela pode ficar brava, triste ou entediada, e isso aparece no jeito de falar e na aparência. Desligado: ela fica sempre igual.</string>
     <string name="lore_title">Lore de Edgerunners</string>
     <string name="lore_how">Ela conhece a série e os personagens, e só fala deles se você falar.</string>
     <string name="settings_pref_apps">Apps de música e de vídeo</string>
@@ -1121,4 +1143,6 @@
     <string name="ears_onlyme_quiet">Está tocando outra coisa: espere o silêncio e diga de novo.</string>
     <string name="ears_onlyme_longer">Curto demais: diga uma frase mais longa (2 segundos), como «Capri, quero que você aprenda minha voz».</string>
     <string name="ears_onlyme_nomodel">Baixando o modelo de voz (13 MB)… diga de novo em um minuto.</string>
+    <string name="chat_generated_image">Imagem gerada. Toque para guardar ou compartilhar.</string>
+    <string name="local_voice_api">Servidor de voz local ou próprio</string><string name="local_voice_api_how">Servidor OpenAI opcional para voz. HTTP só é permitido neste telefone (127.0.0.1); use HTTPS em outro dispositivo. A chave fica aqui.</string><string name="local_voice_url_hint">URL do servidor</string><string name="local_voice_model_hint">Modelo (opcional)</string><string name="local_voice_key_hint">Chave (opcional)</string><string name="local_voice_save">Salvar neste dispositivo</string><string name="local_voice_test">Testar conexão</string><string name="local_voice_saved">Salvo neste dispositivo.</string><string name="local_voice_bad_url">Use HTTPS ou http://127.0.0.1 (sem caminho).</string><string name="local_voice_ok">A conexão funciona.</string>
 </resources>

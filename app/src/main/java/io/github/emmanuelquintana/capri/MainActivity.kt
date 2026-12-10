@@ -25,6 +25,8 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import io.github.emmanuelquintana.capri.ears2.Ears2
+import io.github.emmanuelquintana.capri.ears2.ModelPacks
 
 /**
  * The app's screen, dressed as her HUD, with a pill bar at the bottom: What's new (her status,
@@ -66,6 +68,10 @@ class MainActivity : Activity() {
     private lateinit var voiceState: TextView
     private lateinit var passiveState: TextView
     private lateinit var passiveBtn: TextView
+    // (1.14) the optional neural ears (ears2/): their state and buttons, refreshed by showNeural()
+    private lateinit var neuralState: TextView
+    private lateinit var neuralBtn: TextView
+    private lateinit var neuralDelete: TextView
     private lateinit var lookBtn: TextView
     private val choices = mutableListOf<() -> Unit>()
 
@@ -445,6 +451,7 @@ class MainActivity : Activity() {
         if (i == TAB_SETTINGS) (tabs[i].page as? ScrollView)?.scrollTo(0, 0)
         if (i == TAB_CHAT) chat.onShow()
         if (i == TAB_MUSIC) music.onShow()
+        if (i == TAB_NEWS) newsFeedBox?.let { NewsFeed.show(this, ui, it) } // (NewsFeed: at most once per 10 minutes)
         if (animate) {
             ui.slideIn(tabs[i].page)
             content.removeCallbacks(refreshLater)
@@ -728,7 +735,19 @@ class MainActivity : Activity() {
             setPadding(0, ui.dpi(6), 0, ui.dpi(6))
             setOnClickListener { showLicense() }
         }, ui.block(24))
+
+        // "Noticias y avances": Emma's announcements and roadmap, from the website (NewsFeed.kt)
+        addView(ui.card(Hud.GREEN).apply {
+            addView(ui.label(getString(R.string.news_feed_title), Hud.GREEN))
+            val box = ui.col()
+            addView(box, ui.block(10))
+            newsFeedBox = box
+            NewsFeed.show(this@MainActivity, ui, box)
+        }, ui.block(10))
     }
+
+    /** The "Noticias y avances" box of the first tab, to refresh when the tab is shown (NewsFeed: once per 10 minutes). */
+    private var newsFeedBox: LinearLayout? = null
 
     /** The license (assets/capri/LICENSE, with its Required Notice), in full. */
     private fun showLicense() {
@@ -921,6 +940,7 @@ class MainActivity : Activity() {
             }, ui.block(12))
             on("petDouble", true, R.string.pet_title, R.string.pet_how)
             on("awayJealous", true, R.string.away_title, R.string.away_how)
+            on("feelings", true, R.string.feelings_title, R.string.feelings_how) // (1.14.0) her moods (feelings.js)
             on("lore", true, R.string.lore_title, R.string.lore_how)
         }
         funcsCare = {
@@ -1680,6 +1700,7 @@ class MainActivity : Activity() {
             // (1.12.0) only your voice: her name in someone else's voice is ignored (VoiceId.kt, with her passive ears)
             addView(ui.text(getString(R.string.ears_onlyme), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.ears_onlyme_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.text(getString(R.string.ears_onlyme_warning), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             val onlyState = ui.text("", 12f, Hud.YELLOW, ui.mono)
             val showOnly = {
                 val n = VoiceId.learned(this@MainActivity)
@@ -1741,8 +1762,16 @@ class MainActivity : Activity() {
             val store = Store(this@MainActivity)
             addView(ui.text(getString(R.string.voice_filter), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.voice_filter_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.text(getString(R.string.voice_filter_warning), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.voice_filter_normal to "normal", R.string.voice_filter_strict to "strict", R.string.voice_filter_strictest to "strictest"),
                 { store.configString("voiceFilter") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voiceFilter", it) }, ui.block(6))
+            addView(ui.button(getString(R.string.voice_restore_recommended), Ui.Kind.LINE) {
+                CapriSettings.set(this@MainActivity, "voiceFilter", "normal")
+                VoiceId.setEnabled(this@MainActivity, false)
+                showOnly()
+                choices.forEach { it() }
+                Toast.makeText(this@MainActivity, R.string.voice_restored_recommended, Toast.LENGTH_SHORT).show()
+            }, ui.block(8))
             addView(ui.text(getString(R.string.voice_pace), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(choice(listOf(R.string.voice_pace_fast to "fast", R.string.voice_pace_normal to "normal", R.string.voice_pace_slow to "slow"),
                 { store.configString("voicePace") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voicePace", it) }, ui.block(6))
@@ -1754,6 +1783,56 @@ class MainActivity : Activity() {
                 CapriSettings.set(this@MainActivity, "cloudEars", on)
                 if (on && CloudEar.service(this@MainActivity).isEmpty()) Toast.makeText(this@MainActivity, R.string.cloud_ears_nokey, Toast.LENGTH_LONG).show()
             }, ui.block(6))
+            // (1.14.0) an optional local/self-hosted OpenAI-compatible voice server. The key and
+            // endpoint stay in this phone; no new permission or cloud service is required.
+            addView(ui.card(Hud.MANE).apply {
+                addView(ui.label(getString(R.string.local_voice_api)))
+                addView(ui.text(getString(R.string.local_voice_api_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(5))
+                val endpoint = ui.field(getString(R.string.local_voice_url_hint)).apply { setText(LocalVoiceApi.url(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI }
+                val model = ui.field(getString(R.string.local_voice_model_hint)).apply { setText(LocalVoiceApi.model(this@MainActivity)) }
+                val key = ui.field(getString(R.string.local_voice_key_hint)).apply { setText(LocalVoiceApi.key(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD }
+                addView(endpoint, ui.block(7)); addView(model, ui.block(7)); addView(key, ui.block(7))
+                addView(ui.button(getString(R.string.local_voice_save), Ui.Kind.GREEN) {
+                    if (!LocalVoiceApi.save(this@MainActivity, endpoint.text.toString(), model.text.toString(), key.text.toString())) Toast.makeText(this@MainActivity, R.string.local_voice_bad_url, Toast.LENGTH_LONG).show()
+                    else Toast.makeText(this@MainActivity, R.string.local_voice_saved, Toast.LENGTH_SHORT).show()
+                }, ui.block(7))
+                addView(ui.button(getString(R.string.local_voice_test), Ui.Kind.LINE) {
+                    if (!LocalVoiceApi.save(this@MainActivity, endpoint.text.toString(), model.text.toString(), key.text.toString())) { Toast.makeText(this@MainActivity, R.string.local_voice_bad_url, Toast.LENGTH_LONG).show(); return@button }
+                    Threads.make { val why = LocalVoiceApi.test(this@MainActivity); runOnUiThread { Toast.makeText(this@MainActivity, why ?: getString(R.string.local_voice_ok), Toast.LENGTH_LONG).show() } }.start()
+                }, ui.block(7))
+            }, ui.block(14))
+            // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
+            addView(ui.text(getString(R.string.neural_ears_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            // (on when the flag is on, or while a download runs: it's on for as long as the models are coming)
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("ears2", false) }, { a, b -> a == b }) { on ->
+                CapriSettings.set(this@MainActivity, "ears2", on)
+                CapriService.current?.ears?.restartPassive()
+                if (on && !Ears2.installedAll(this@MainActivity)) {
+                    Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, Ears2.sizeMb()), Toast.LENGTH_LONG).show()
+                    Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
+                }
+                showNeural()
+            }, ui.block(6))
+            neuralState = ui.text("", 12f, Hud.YELLOW, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+            addView(neuralState, ui.block(6))
+            neuralBtn = ui.button(getString(R.string.neural_ears_download_now), Ui.Kind.GREEN) {
+                // pressing it is the opt-in: the switch turns on with it
+                CapriSettings.set(this@MainActivity, "ears2", true)
+                CapriService.current?.ears?.restartPassive()
+                Ears2.download(this@MainActivity, anyNetwork = true) { CapriService.current?.ears?.restartPassive(); showNeural() }
+                choices.forEach { it() }
+                showNeural()
+            }
+            addView(neuralBtn, ui.block(8))
+            neuralDelete = ui.button(getString(R.string.neural_ears_delete), Ui.Kind.LINE) {
+                ModelPacks.Id.values().forEach { ModelPacks.delete(this@MainActivity, it) }
+                CapriService.current?.ears?.restartPassive()
+                choices.forEach { it() }
+                showNeural()
+            }
+            addView(neuralDelete, ui.block(8))
         }, ui.block(16))
 
         }
@@ -2235,6 +2314,7 @@ class MainActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode != RESULT_OK) return
         if (requestCode == PageActivity.PICK_MUSIC) { data?.let { music.picked(it) }; return }
+        if (requestCode == PageActivity.PICK_MUSIC_FOLDER) { data?.let { music.folderPicked(it) }; return }
         if (requestCode == PICK_PHOTO) {
             // (1.13.0) the picture just taken, for her
             val photo = ApkProvider.photo(this)
@@ -3541,6 +3621,27 @@ class MainActivity : Activity() {
             passiveState.visibility = if (passiveState.text.isEmpty()) View.GONE else View.VISIBLE
             passiveBtn.visibility = if (ready || m.busy.isNotEmpty()) View.GONE else View.VISIBLE
         }
+        showNeural()
+    }
+
+    /** (1.14) El estado del oído neuronal (opcional, ears2/) en Ajustes. Lo llama showVoice() cada 1,5 s. */
+    private fun showNeural() {
+        if (!::neuralState.isInitialized) return
+        val installed = Ears2.installedAll(this)
+        val busy = Ears2.busy()
+        val on = Store(this).configFlag("ears2", false)
+        neuralState.text = when {
+            installed -> getString(R.string.neural_ears_ready)
+            busy && on -> getString(R.string.neural_ears_on_busy, maxOf(0, ModelPacks.progress))
+            busy -> getString(R.string.neural_ears_off_busy)
+            ModelPacks.lastError.isNotEmpty() -> getString(R.string.neural_ears_failed, ModelPacks.lastError)
+            on -> getString(R.string.neural_ears_wifi, Ears2.sizeMb())
+            else -> ""
+        }
+        neuralState.visibility = if (neuralState.text.isEmpty()) View.GONE else View.VISIBLE
+        neuralBtn.visibility = if (installed || busy) View.GONE else View.VISIBLE
+        val anyInstalled = ModelPacks.Id.values().any { ModelPacks.installed(this, it) }
+        neuralDelete.visibility = if (anyInstalled) View.VISIBLE else View.GONE
     }
 
 

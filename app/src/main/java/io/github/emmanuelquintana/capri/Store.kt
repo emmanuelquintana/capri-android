@@ -81,6 +81,9 @@ class Store(private val context: Context) {
     /** An object setting straight from config.json (your birthday: { m, d }). */
     fun configObject(key: String): org.json.JSONObject? = config().optJSONObject(key)
 
+    /** An array setting read by background receivers (for example chat reminders). */
+    fun configObjectArray(key: String): org.json.JSONArray = config().optJSONArray(key) ?: org.json.JSONArray()
+
     /** A number setting straight from config.json (her size). */
     fun configNumber(key: String, default: Double): Double = config().optDouble(key, default)
 

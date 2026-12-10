@@ -12,7 +12,7 @@ import org.json.JSONObject
  * waits for her page.
  */
 object AppChat {
-    class Reply(val id: String, val text: String, val face: String, val ok: Boolean)
+    class Reply(val id: String, val text: String, val face: String, val ok: Boolean, val image: String = "")
 
     private val main = Handler(Looper.getMainLooper())
     private val pending = mutableListOf<String>()
@@ -45,7 +45,7 @@ object AppChat {
     }
 
     fun deliver(json: JSONObject) {
-        val r = Reply(json.optString("id"), json.optString("text"), json.optString("face", "smug"), json.optBoolean("ok", true))
+        val r = Reply(json.optString("id"), json.optString("text"), json.optString("face", "smug"), json.optBoolean("ok", true), json.optString("image"))
         main.post { listener?.invoke(r) }
     }
 }

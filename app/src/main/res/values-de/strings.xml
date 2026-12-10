@@ -264,6 +264,10 @@
     <string name="voice_filter_normal">Normal</string>
     <string name="voice_filter_strict">Streng</string>
     <string name="voice_filter_strictest">Sehr streng</string>
+    <string name="voice_filter_warning">Sehr streng kann dich bei leiser Stimme, aus der Entfernung oder bei Musik überhören. Beginne mit Normal, solange es nicht viele Fehlaktivierungen gibt.</string>
+    <string name="ears_onlyme_warning">Nur meine Stimme braucht drei deutliche Proben. Ein anderer Ton, Akzent, Kopfhörer oder Hintergrundlärm kann dazu führen, dass sie dich nicht erkennt; schalte es aus, wenn sie dich nicht mehr hört.</string>
+    <string name="voice_restore_recommended">Empfohlene Einstellungen wiederherstellen</string>
+    <string name="voice_restored_recommended">Empfohlene Stimmeinstellungen wiederhergestellt.</string>
     <string name="voice_pace">Wie du sprichst</string>
     <string name="voice_pace_fast">Schnell</string>
     <string name="voice_pace_normal">Normal</string>
@@ -271,6 +275,17 @@
     <string name="cloud_ears">Schärferes Gehör mit deinem eigenen Schlüssel</string>
     <string name="cloud_ears_how">Nach ihrem Namen schreibt ein Whisper-Modell in der Cloud auf, was du sagst – viel genauer als das kleine Modell im Handy. Es nutzt deinen Groq-Schlüssel (kostenlos) oder deinen OpenAI-Schlüssel aus ihrer KI-Einrichtung. Nur der Ton dieser einen Bitte wird gesendet, und nur nach ihrem Namen; das passive Zuhören verlässt nie das Handy. Aus: alles bleibt auf dem Handy (oder beim Erkenner des Handys).</string>
     <string name="cloud_ears_nokey">Speichere zuerst einen Groq- oder OpenAI-Schlüssel in ihrer KI-Einrichtung.</string>
+    <string name="neural_ears_title">Neuronales Gehör (optional)</string>
+    <string name="neural_ears_how">Ein genaueres Gehör, das auf deinem Telefon läuft. Es ist ein optionaler Download von etwa 670 MB, der NICHT in der App enthalten ist: Du wählst ihn hier, und er wird nur über WLAN geladen, außer du drückst den Knopf. Es hört und versteht auf dem Telefon; nichts wird nach außen geschickt. Vorerst nur Spanisch.</string>
+    <string name="neural_ears_ready">Installiert: sie hört mit dem neuronalen Gehör.</string>
+    <string name="neural_ears_busy">Lade herunter… %1$d %%</string>
+    <string name="neural_ears_on_busy">An: lade herunter… %1$d %%</string>
+    <string name="neural_ears_off_busy">Aus: der bereits laufende Download läuft bis zum Ende weiter.</string>
+    <string name="neural_ears_failed">Konnte nicht geladen werden (%1$s). Versuch es noch einmal.</string>
+    <string name="neural_ears_wifi">Warte auf WLAN zum Herunterladen (ca. %1$d MB).</string>
+    <string name="neural_ears_size_toast">Ca. %1$d MB. Laden nur über WLAN, im Hintergrund.</string>
+    <string name="neural_ears_download_now">Jetzt laden (jedes Netz)</string>
+    <string name="neural_ears_delete">Modelle löschen</string>
     <string name="voice_pitch">Ihre Stimme</string>
     <string name="voice_low">Tiefer</string>
     <string name="voice_high">Höher</string>
@@ -404,6 +419,8 @@
     <string name="agenda_today_text">Heute ist der Tag, Choom. Mach was draus.</string>
     <string name="agenda_soon_title">⏰ Um %1$s: %2$s</string>
     <string name="agenda_soon_text">Gleich ist es so weit, Choom. Ich sag’s dir früh, damit du nicht rennen musst.</string>
+    <string name="reminder_title">⏰ Capri-Erinnerung</string>
+    <string name="reminder_default">Du hast mich gebeten, dich daran zu erinnern.</string>
     <string name="settings_report">Fehler melden</string>
     <string name="settings_report_how">Erzähl uns, was passiert ist, und es erreicht Emma auf Discord. Mit dabei: die App-Version, dein Android und Handymodell und Capris internes Fehlerprotokoll, ohne deinen Namen, deine Nachrichten oder deine Schlüssel.</string>
     <string name="settings_report_hint">Was ist passiert? Was hast du gemacht?</string>
@@ -911,6 +928,11 @@
     <string name="pet_how">Tipp sie zweimal schnell an und sie schmiegt sich in deine Hand.</string>
     <string name="away_title">Vermisst dich</string>
     <string name="away_how">Wenn du Tage nicht mit ihr sprichst, ist sie bei deiner Rückkehr ein bisschen eifersüchtig.</string>
+    <string name="feelings_title">Eigene Stimmung</string>
+    <string name="news_feed_title">Neuigkeiten und Fahrplan</string>
+    <string name="news_feed_loading">Neuigkeiten werden geladen…</string>
+    <string name="news_feed_empty">Noch keine Neuigkeiten. Schau bald wieder vorbei.</string>
+    <string name="feelings_how">Sie hat ihre eigene Stimmung, je nachdem, wie du sie behandelst: Sie kann wütend, traurig oder gelangweilt werden, und man sieht es an ihrer Art zu reden und an ihrem Aussehen. Aus: Sie ist immer gleich.</string>
     <string name="lore_title">Edgerunners-Lore</string>
     <string name="lore_how">Sie kennt die Serie und ihre Figuren und erwähnt sie nur, wenn du es tust.</string>
     <string name="settings_pref_apps">Apps für Musik und Video</string>
@@ -1110,4 +1132,6 @@
     <string name="ears_onlyme_quiet">Es läuft noch etwas: warte auf Stille und sag es nochmal.</string>
     <string name="ears_onlyme_longer">Zu kurz: sag einen längeren Satz (2 Sekunden), z. B. „Capri, ich möchte, dass du meine Stimme lernst“.</string>
     <string name="ears_onlyme_nomodel">Stimmmodell (13 MB) wird geladen … sag es in einer Minute nochmal.</string>
+    <string name="chat_generated_image">Erstelltes Bild. Tippen zum Speichern oder Teilen.</string>
+    <string name="local_voice_api">Lokaler oder eigener Sprachserver</string><string name="local_voice_api_how">Optionaler OpenAI-kompatibler Sprachserver. HTTP ist nur auf diesem Gerät (127.0.0.1) erlaubt; für andere Geräte HTTPS nutzen. Der Schlüssel bleibt hier.</string><string name="local_voice_url_hint">Server-URL</string><string name="local_voice_model_hint">Modell (optional)</string><string name="local_voice_key_hint">Schlüssel (optional)</string><string name="local_voice_save">Auf diesem Gerät speichern</string><string name="local_voice_test">Verbindung testen</string><string name="local_voice_saved">Auf diesem Gerät gespeichert.</string><string name="local_voice_bad_url">HTTPS oder http://127.0.0.1 (ohne Pfad) verwenden.</string><string name="local_voice_ok">Verbindung funktioniert.</string>
 </resources>
