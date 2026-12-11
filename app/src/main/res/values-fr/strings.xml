@@ -47,6 +47,8 @@
     <string name="update_allow">Autorise Capri à installer des applis, puis reviens et touche Mettre à jour.</string>
     <string name="update_failed">La mise à jour n’a pas marché d’ici : sa page s’ouvre pour que tu la télécharges.</string>
     <string name="update_conflict">Cette version a été signée autrement : désinstalle Capri une fois et réinstalle-la. Après ça, les mises à jour s’installent par-dessus.</string>
+    <string name="news_channel">Actualités et avancées</string>
+    <string name="news_notify_title">Emmanuel a publié des nouveautés</string>
     <string name="update_channel">Mises à jour</string>
     <string name="update_title">Capri %1$s est sortie</string>
     <string name="update_text">Touche pour mettre à jour, sans désinstaller.</string>

@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.9
+
+- **✨ Novedades**
+- **Avisos de novedades:** cuando salen noticias o avances nuevos de Capri te llega una notificación (toca para abrir la campanita) y, si Capri está en pantalla, te lo dice con su voz: «Emmanuel lanzó novedades, revísalas en la app».
+
+
 ## 1.15.8
 
 - **✨ Novedades**

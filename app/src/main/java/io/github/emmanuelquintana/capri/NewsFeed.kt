@@ -78,6 +78,18 @@ object NewsFeed {
         }.start()
     }
 
+    /**
+     * (1.15.7) For the background watch (NewsWatch.kt): loads the feed now, on the calling thread (never the main one),
+     * keeps it like [show] does and returns it, or null when there's no network.
+     */
+    fun refresh(context: Context): List<Item>? {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val raw = runCatching { fetch(lang(context)) }.getOrNull() ?: return null
+        val items = runCatching { parse(raw) }.getOrNull() ?: return null
+        prefs.edit().putLong(KEY_AT, System.currentTimeMillis()).putString(KEY_JSON, raw).apply()
+        return items
+    }
+
     private fun fetch(lang: String): String {
         val conn = URL("$ENDPOINT?lang=$lang").openConnection() as HttpURLConnection
         try {

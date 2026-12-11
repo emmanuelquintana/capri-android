@@ -47,6 +47,8 @@
     <string name="update_allow">Cho phép Capri cài đặt ứng dụng, rồi quay lại và chạm Cập nhật.</string>
     <string name="update_failed">Không cập nhật được từ đây: trang của bản cập nhật sẽ mở để bạn tải về.</string>
     <string name="update_conflict">Phiên bản này được ký khác: gỡ Capri một lần rồi cài lại. Sau đó các bản cập nhật sẽ cài đè lên.</string>
+    <string name="news_channel">Tin tức và tiến độ</string>
+    <string name="news_notify_title">Emmanuel vừa đăng tin mới</string>
     <string name="update_channel">Cập nhật</string>
     <string name="update_title">Capri %1$s đã ra mắt</string>
     <string name="update_text">Chạm để cập nhật, không cần gỡ cài đặt.</string>

@@ -2,6 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.9
+
+- **✨ What's new**
+- **News alerts:** when new news or progress from Capri comes out you get a notification (tap it to open the bell) and, if Capri is on screen, she tells you out loud: «Emmanuel just posted news, check them out in the app».
+
+
 ## 1.15.8
 
 - **✨ What's new**
