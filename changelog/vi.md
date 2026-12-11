@@ -7,6 +7,17 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **✨ Có gì mới**
 - **Thông báo tin mới:** khi có tin tức hoặc tiến độ mới của Capri, bạn nhận được thông báo (chạm để mở chuông) và nếu Capri đang hiện trên màn hình, cô ấy sẽ nói: «Emmanuel vừa đăng tin mới, vào ứng dụng xem nhé».
 
+## 1.15.6
+
+- **🛠 Đã sửa lỗi**
+- **Cài đặt giọng nói:** thính giác nơ-ron (tùy chọn) giờ nằm ngay dưới «Nghe thụ động», nên hai phần tải về nằm cạnh nhau, cái này dưới cái kia.
+
+## 1.15.5
+
+- **🛠 Sửa lỗi**
+- **Cập nhật:** «Tìm bản cập nhật» báo «mất mạng» dù có internet; giờ luôn tìm được bản Android mới nhất và nếu thật sự lỗi sẽ cho biết lý do.
+- **Tìm bản cập nhật ngay:** nút mới trong Có gì mới, kiểm tra ngay lúc đó và hiện kết quả.
+
 ## 1.15.4
 
 - **✨ Có gì mới**

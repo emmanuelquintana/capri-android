@@ -7,6 +7,17 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **✨ Nouveautés**
 - **Alertes de nouveautés:** quand de nouvelles actualités ou avancées de Capri sortent, tu reçois une notification (touche-la pour ouvrir la cloche) et, si Capri est à l’écran, elle te le dit : « Emmanuel a publié des nouveautés, va les voir dans l’appli ».
 
+## 1.15.6
+
+- **🛠 Erreurs corrigées**
+- **Réglages de voix :** l’oreille neuronale (facultative) est maintenant juste sous « Écoute passive », les deux téléchargements sont donc ensemble, l’un sous l’autre.
+
+## 1.15.5
+
+- **🛠 Corrections**
+- **Mises à jour :** « Rechercher une mise à jour » disait « hors ligne » même avec internet ; il trouve maintenant toujours la dernière version Android et, en cas d’échec réel, dit pourquoi.
+- **Rechercher maintenant :** nouveau bouton dans Nouveautés qui vérifie tout de suite et affiche le résultat.
+
 ## 1.15.4
 
 - **✨ Nouveautés**

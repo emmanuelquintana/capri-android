@@ -7,6 +7,17 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **✨ Novidades**
 - **Avisos de novidades:** quando saem notícias ou avanços novos da Capri você recebe uma notificação (toque para abrir o sininho) e, se a Capri estiver na tela, ela avisa em voz alta: «O Emmanuel lançou novidades, dá uma olhada no app».
 
+## 1.15.6
+
+- **🛠 Erros corrigidos**
+- **Ajustes de voz:** a audição neural (opcional) agora fica logo abaixo de «Escuta passiva», assim os dois downloads ficam juntos, um embaixo do outro.
+
+## 1.15.5
+
+- **🛠 Erros corrigidos**
+- **Atualizações:** «Procurar atualização» dizia «sem internet» mesmo com internet; agora sempre acha a última versão do Android e, se falhar de verdade, diz o motivo.
+- **Procurar atualização agora:** botão novo em Novidades que verifica na hora e mostra o resultado.
+
 ## 1.15.4
 
 - **✨ Novidades**

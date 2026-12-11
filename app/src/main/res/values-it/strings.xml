@@ -38,6 +38,8 @@
     <string name="update_checking">Cerco una nuova versione…</string>
     <string name="update_latest">Aggiornata · v%1$s</string>
     <string name="update_offline">Impossibile controllare (offline?) · v%1$s</string>
+    <string name="update_check_now">Cerca aggiornamenti ora</string>
+    <string name="update_check_failed">Impossibile controllare (GitHub ha risposto: %2$s) · v%1$s</string>
     <string name="update_new">Nuova: v%1$s (hai la v%2$s)</string>
     <string name="update_go">Aggiorna</string>
     <string name="update_downloading">Download… %1$d %%</string>

@@ -8,6 +8,17 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **✨ Novedades**
 - **Avisos de novedades:** cuando salen noticias o avances nuevos de Capri te llega una notificación (toca para abrir la campanita) y, si Capri está en pantalla, te lo dice con su voz: «Emmanuel lanzó novedades, revísalas en la app».
 
+## 1.15.6
+
+- **🛠 Errores corregidos**
+- **Ajustes de voz:** el oído neuronal (opcional) ahora está justo debajo de «Escucha pasiva», así las dos descargas quedan juntas, una debajo de la otra.
+
+## 1.15.5
+
+- **🛠️ Errores corregidos**
+- **Actualizaciones:** «Buscar actualización» decía «sin conexión» aunque tuvieras internet; ya encuentra siempre la última versión de Android y, si de verdad falla, te dice por qué.
+- **Buscar actualización ahora:** botón nuevo en Novedades que revisa en ese momento y te muestra el resultado.
+
 ## 1.15.4
 
 - **✨ Novedades**

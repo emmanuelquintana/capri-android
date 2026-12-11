@@ -40,6 +40,8 @@
     <string name="update_checking">Looking for a new version…</string>
     <string name="update_latest">Up to date · v%1$s</string>
     <string name="update_offline">Couldn\'t check (offline?) · v%1$s</string>
+    <string name="update_check_now">Check for updates now</string>
+    <string name="update_check_failed">Couldn\'t check (GitHub said: %2$s) · v%1$s</string>
     <string name="update_new">New: v%1$s (you have v%2$s)</string>
     <string name="update_go">Update</string>
     <string name="update_downloading">Downloading… %1$d %%</string>

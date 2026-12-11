@@ -38,6 +38,8 @@
     <string name="update_checking">新しいバージョンを探しています…</string>
     <string name="update_latest">最新です · v%1$s</string>
     <string name="update_offline">確認できませんでした（オフライン？）· v%1$s</string>
+    <string name="update_check_now">今すぐアップデートを確認</string>
+    <string name="update_check_failed">確認できませんでした（GitHubの応答: %2$s）· v%1$s</string>
     <string name="update_new">新着：v%1$s（今はv%2$s）</string>
     <string name="update_go">アップデート</string>
     <string name="update_downloading">ダウンロード中… %1$d %%</string>
