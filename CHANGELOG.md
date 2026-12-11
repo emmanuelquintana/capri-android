@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.15.0
 
 - **✨ Novedades**
+- **Campanita de novedades:** las actualizaciones, las novedades y las noticias ahora están en una campanita arriba a la derecha, con un número de lo que no has visto.
 - **Minijuegos nuevos:** Se añaden 3 minijuegos nuevos en la pestaña Juegos: Hackeo (descifra el código de Capri), Cable neural (snake) y Apagón (puzzle de luces).
 - **Efectos de la comunidad:** crea el tuyo en la web, compártelo en la tienda y ponlo en Capri.
 - **Animaciones nuevas:** Capri se enoja, se pone triste, se aburre o se alegra con dibujos propios; anota tus recordatorios, se deja acariciar, usa el teléfono por ti, planea el tablero de ajedrez, construye con bloques cuando juegas Minecraft y se asoma por el borde de la pantalla.

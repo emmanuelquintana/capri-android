@@ -415,6 +415,13 @@ class Ui(private val a: Activity) {
                     p.style = Paint.Style.FILL
                     c.drawCircle(cx, cy + s * 0.25f, s * 0.05f, p)
                 }
+                "bell" -> { // (1.15.0) the campanita of what's new: a bell with its clapper
+                    p.style = Paint.Style.FILL
+                    c.drawArc(RectF(cx - s * 0.32f, cy - s * 0.38f, cx + s * 0.32f, cy + s * 0.26f), 180f, 180f, true, p)
+                    c.drawRect(cx - s * 0.32f, cy - s * 0.06f, cx + s * 0.32f, cy + s * 0.22f, p)
+                    c.drawRoundRect(RectF(cx - s * 0.42f, cy + s * 0.18f, cx + s * 0.42f, cy + s * 0.28f), s * 0.05f, s * 0.05f, p)
+                    c.drawCircle(cx, cy + s * 0.40f, s * 0.08f, p)
+                }
                 else -> { // sliders
                     p.style = Paint.Style.FILL
                     val h = s * 0.08f

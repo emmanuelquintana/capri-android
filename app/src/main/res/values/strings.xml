@@ -1193,4 +1193,7 @@
     <string name="local_voice_bad_url">Use HTTPS or http://127.0.0.1 (without a path).</string>
     <string name="local_voice_ok">Connection works.</string>
     <string name="watchdog_closed">Capri closed. Tap to bring her back.</string>
+    <string name="bell_title">What\'s new</string>
+    <string name="bell_desc">News and updates</string>
+    <string name="bell_none">Nothing new for now</string>
 </resources>

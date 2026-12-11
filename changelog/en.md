@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.15.0
 
 - **✨ What's new**
+- **What's new bell:** updates, what's new and news are now behind a bell at the top right, with a number of what you haven't seen yet.
 - **New minigames:** Three new minigames in the Games tab: Hack (crack Capri's code), Neural cable (snake) and Blackout (lights out puzzle).
 - **Community effects:** create your own on the website, share it in the store and put it on Capri.
 - **New animations:** Capri now gets angry, sad, bored or happy with drawings of her own; she jots down your reminders, lets you pet her, uses the phone for you, sets up the chess board, builds with blocks when you play Minecraft and peeks in from the edge of the screen.

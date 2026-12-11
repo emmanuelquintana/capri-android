@@ -1183,4 +1183,7 @@
     <string name="chat_generated_image">Imagem gerada. Toque para guardar ou compartilhar.</string>
     <string name="local_voice_api">Servidor de voz local ou próprio</string><string name="local_voice_api_how">Servidor OpenAI opcional para voz. HTTP só é permitido neste telefone (127.0.0.1); use HTTPS em outro dispositivo. A chave fica aqui.</string><string name="local_voice_url_hint">URL do servidor</string><string name="local_voice_model_hint">Modelo (opcional)</string><string name="local_voice_key_hint">Chave (opcional)</string><string name="local_voice_save">Salvar neste dispositivo</string><string name="local_voice_test">Testar conexão</string><string name="local_voice_saved">Salvo neste dispositivo.</string><string name="local_voice_bad_url">Use HTTPS ou http://127.0.0.1 (sem caminho).</string><string name="local_voice_ok">A conexão funciona.</string>
     <string name="watchdog_closed">A Capri fechou. Toque para trazê-la de volta.</string>
+    <string name="bell_title">Novidades</string>
+    <string name="bell_desc">Novidades e atualizações</string>
+    <string name="bell_none">Nada de novo por enquanto</string>
 </resources>

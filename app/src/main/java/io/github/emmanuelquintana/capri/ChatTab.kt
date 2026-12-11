@@ -50,7 +50,8 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     fun build(): View {
         val root = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL }
         // her, at the top: face, name, how she is
-        val head = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(18), ui.dpi(20), ui.dpi(10)) }
+        // (1.15.0) the right side is the campanita's: the buttons here stop before it
+        val head = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(18), ui.dpi(64), ui.dpi(10)) }
         headFace = ImageView(a).apply {
             scaleType = ImageView.ScaleType.CENTER_CROP
             background = Hud.Plate(Hud.INK_2, Hud.YELLOW, Hud.MANE, cut = ui.dp(8f), stroke = ui.dp(1.5f), offset = ui.dp(3f))

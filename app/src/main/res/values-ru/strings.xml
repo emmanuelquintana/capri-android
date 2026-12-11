@@ -1190,4 +1190,7 @@
     <string name="chat_generated_image">Изображение создано. Нажмите, чтобы сохранить или поделиться.</string>
     <string name="local_voice_api">Локальный или свой голосовой сервер</string><string name="local_voice_api_how">Необязательный сервер OpenAI для голоса. HTTP разрешён только на этом телефоне (127.0.0.1), для другого устройства нужен HTTPS. Ключ остаётся здесь.</string><string name="local_voice_url_hint">URL сервера</string><string name="local_voice_model_hint">Модель (необязательно)</string><string name="local_voice_key_hint">Ключ (необязательно)</string><string name="local_voice_save">Сохранить на устройстве</string><string name="local_voice_test">Проверить соединение</string><string name="local_voice_saved">Сохранено на устройстве.</string><string name="local_voice_bad_url">Используйте HTTPS или http://127.0.0.1 (без пути).</string><string name="local_voice_ok">Соединение работает.</string>
     <string name="watchdog_closed">Капри закрылась. Нажми, чтобы вернуть её.</string>
+    <string name="bell_title">Новое</string>
+    <string name="bell_desc">Новости и обновления</string>
+    <string name="bell_none">Пока ничего нового</string>
 </resources>

@@ -1172,4 +1172,7 @@
     <string name="chat_generated_image">Erstelltes Bild. Tippen zum Speichern oder Teilen.</string>
     <string name="local_voice_api">Lokaler oder eigener Sprachserver</string><string name="local_voice_api_how">Optionaler OpenAI-kompatibler Sprachserver. HTTP ist nur auf diesem Gerät (127.0.0.1) erlaubt; für andere Geräte HTTPS nutzen. Der Schlüssel bleibt hier.</string><string name="local_voice_url_hint">Server-URL</string><string name="local_voice_model_hint">Modell (optional)</string><string name="local_voice_key_hint">Schlüssel (optional)</string><string name="local_voice_save">Auf diesem Gerät speichern</string><string name="local_voice_test">Verbindung testen</string><string name="local_voice_saved">Auf diesem Gerät gespeichert.</string><string name="local_voice_bad_url">HTTPS oder http://127.0.0.1 (ohne Pfad) verwenden.</string><string name="local_voice_ok">Verbindung funktioniert.</string>
     <string name="watchdog_closed">Capri wurde beendet. Tippe, um sie zurückzuholen.</string>
+    <string name="bell_title">Neuigkeiten</string>
+    <string name="bell_desc">Neuigkeiten und Updates</string>
+    <string name="bell_none">Im Moment nichts Neues</string>
 </resources>
