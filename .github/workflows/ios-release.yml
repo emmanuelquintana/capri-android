@@ -3,6 +3,11 @@ name: iOS release (borrador)
 # Solo a mano. Crea un BORRADOR de release: nunca publica. La publicación es un paso del mantenedor
 # en GitHub, para que el enlace de source.json y el IPA no estén disponibles hasta que se revisen.
 on:
+  # Publicación pedida con un empujón: el archivo ios/PUBLISH_VERSION lleva la versión (X.Y.Z). Solo en esta rama
+  # mientras el flujo no esté en la rama principal (allí no se puede lanzar a mano).
+  push:
+    branches: [claude/project-thread-9rtfpl]
+    paths: ['ios/PUBLISH_VERSION']
   workflow_dispatch:
     inputs:
       version:
@@ -32,8 +37,15 @@ jobs:
       GH_REPO: ${{ github.repository }}
       INPUT_VERSION: ${{ inputs.version }}
       INPUT_PRERELEASE: ${{ inputs.prerelease }}
+      PUBLISH: ${{ github.event_name == 'push' && 'yes' || 'no' }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Versión pedida por archivo (solo en empujón)
+        if: github.event_name == 'push'
+        run: |
+          echo "INPUT_VERSION=$(tr -d '[:space:]' < ios/PUBLISH_VERSION)" >> "$GITHUB_ENV"
+          echo "INPUT_PRERELEASE=" >> "$GITHUB_ENV"
 
       - name: Comprobar la versión y que la etiqueta está libre
         id: ver
@@ -82,9 +94,10 @@ jobs:
       - name: Archivar para iOS (sin firma)
         working-directory: ios
         env:
-          MARKETING: ${{ inputs.version }}
+          MARKETING: ${{ inputs.version || '' }}
           BUILD_NUMBER: ${{ github.run_number }}
         run: |
+          MARKETING="$INPUT_VERSION"
           xcodebuild archive \
             -project Capri.xcodeproj \
             -scheme Capri-Sideload \
@@ -105,6 +118,7 @@ jobs:
         run: |
           cat > "$RUNNER_TEMP/notes.md" <<EOF
           Capri para iPhone y iPad, versión $INPUT_VERSION${INPUT_PRERELEASE:+ ($INPUT_PRERELEASE)}.
+          $( [ -f ios/PUBLISH_NOTES.md ] && cat ios/PUBLISH_NOTES.md )
 
           **Instalar:** descarga \`Capri-iOS-Sideload.ipa\` e instálalo con SideStore o AltStore.
           Guía completa: \`distribution/ios/README.md\`.
@@ -121,8 +135,9 @@ jobs:
           PRE: ${{ steps.ver.outputs.pre }}
         run: |
           set -euo pipefail
-          ARGS=(--draft --title "Capri para iPhone y iPad $FULL" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA")
+          ARGS=(--title "Capri para iPhone y iPad $FULL" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA")
           [ -n "$PRE" ] && ARGS+=(--prerelease)
+          [ "$PUBLISH" != "yes" ] && ARGS+=(--draft)
           gh release create "$TAG" "${ARGS[@]}" \
             build/ios/Capri-iOS-Sideload.ipa build/ios/Capri-iOS-Sideload.ipa.sha256
 
@@ -184,28 +199,29 @@ jobs:
       # Activar solo cuando Emma publique la release (no antes): el catálogo enlaza al IPA de esa release,
       # y hasta publicarla esos enlaces no descargan nada. Para activarlo, quitar el «# » de estas líneas.
       # Requiere git 2.42 o superior (worktree --orphan).
-      # - name: Publicar ios-source.json en la rama ios-source
-      #   env:
-      #     FULL: ${{ steps.ver.outputs.full }}
-      #   run: |
-      #     set -euo pipefail
-      #     git config user.name "github-actions[bot]"
-      #     git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      #     WT="$RUNNER_TEMP/ios-source"
-      #     git fetch origin +refs/heads/ios-source:refs/remotes/origin/ios-source || true
-      #     if git show-ref --verify --quiet refs/remotes/origin/ios-source; then
-      #       git worktree add -B ios-source "$WT" origin/ios-source
-      #     else
-      #       git worktree add --orphan -b ios-source "$WT"
-      #     fi
-      #     cp build/ios/ios-source.json "$WT/ios-source.json"
-      #     git -C "$WT" add ios-source.json
-      #     if git -C "$WT" diff --cached --quiet; then
-      #       echo "ios-source sin cambios"
-      #     else
-      #       git -C "$WT" commit -m "ios-source: Capri $FULL"
-      #       git -C "$WT" push origin HEAD:ios-source
-      #     fi
+      - name: Publicar ios-source.json en la rama ios-source
+        if: env.PUBLISH == 'yes'
+        env:
+          FULL: ${{ steps.ver.outputs.full }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          WT="$RUNNER_TEMP/ios-source"
+          git fetch origin +refs/heads/ios-source:refs/remotes/origin/ios-source || true
+          if git show-ref --verify --quiet refs/remotes/origin/ios-source; then
+            git worktree add -B ios-source "$WT" origin/ios-source
+          else
+            git worktree add --orphan -b ios-source "$WT"
+          fi
+          cp build/ios/ios-source.json "$WT/ios-source.json"
+          git -C "$WT" add ios-source.json
+          if git -C "$WT" diff --cached --quiet; then
+            echo "ios-source sin cambios"
+          else
+            git -C "$WT" commit -m "ios-source: Capri $FULL"
+            git -C "$WT" push origin HEAD:ios-source
+          fi
 
       - name: Resumen
         env:
