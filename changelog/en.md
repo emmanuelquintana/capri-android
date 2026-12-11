@@ -29,6 +29,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Music by voice:** you can now say “play X on Tidal” or “play X on Amazon Music”, and in Settings you choose the app used when you just say “play X” (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music or Spotify).
 - **News and progress:** in What’s new you can see Capri’s news and progress, published from the website.
 - **I already have an account:** when you open the app for the first time you can sign in, skip the tour and bring your backup.
+- **3 new minigames:** Snake, Breakout and Whack-a-mole.
 - **🛠️ Bugs fixed**
 - Capri no longer closes by herself after a while: an error in a background task (downloads, ears, voice) no longer takes the whole app down; when the phone frees memory Capri lets go of what she isn't using; if Android closes her she comes back within minutes (or a notification brings her back with one tap), and if memory closes her twice in a row she turns on Light mode by herself.
 - **Answers when an AI is overloaded:** if it still cannot answer, Capri lets you know and continues with another available AI or the free one.
