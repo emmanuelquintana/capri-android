@@ -1,73 +1,109 @@
 import SwiftUI
 import UIKit
 
-// La campanita de novedades (Campanita de novedades, Capri 1.15.0): arriba a la derecha, en todas las pestañas.
-// Su insignia cuenta lo que no has visto: la versión de la actualización y las versiones del CHANGELOG nuevas.
-// Al abrir el popup se marca todo como visto; la tarjeta de actualización sigue mostrando la versión pendiente.
+// La campanita (Capri 1.15.0): arriba a la derecha, en todas las pestañas. Solo trae «Noticias y avances»
+// (las de la web de Capri); su insignia cuenta las que no has visto. Las actualizaciones, el recorrido y la lista
+// de versiones viven en la pestaña Novedades (NewsView.swift).
 
-// MARK: - Lo visto
+// MARK: - Noticias y avances
 
-/// Estado «visto» (UserDefaults). La primera vez que corre esta versión, lo antiguo no cuenta: solo la versión
-/// actual queda sin ver, para que la insignia se vea.
-final class NewsInbox: ObservableObject {
-    static let shared = NewsInbox()
+/// Una noticia o un avance del feed de la web ({"noticias":[{id,kind,title,text,date,version,progress,eta}]}).
+struct NewsFeedItem: Identifiable, Equatable {
+    let kind: String
+    let title: String
+    let text: String?
+    let date: String?
+    let version: String?
+    let progress: Int?
+    let eta: String?
 
-    private static let baselineKey = "capri.news.baselineDone"
-    private static let changelogKey = "capri.news.seenChangelog"
-    private static let updateKey = "capri.news.seenUpdate"
+    var id: String { key }
+    /// Clave estable de lo visto: título, fecha y versión.
+    var key: String { [title, date ?? "", version ?? ""].joined(separator: "|") }
+}
 
-    /// Las versiones del CHANGELOG, lo nuevo primero (las mismas que muestra el popup).
-    let releases: [NewsRelease]
+/// El feed (cacheado en UserDefaults para cuando no hay red) y lo que ya viste.
+@MainActor
+final class NewsFeedStore: ObservableObject {
+    static let shared = NewsFeedStore()
 
-    /// La versión del CHANGELOG más nueva que viste (nil si todavía no hay ninguna).
-    @Published private(set) var seenChangelog: String?
-    /// La versión de la actualización que viste.
-    @Published private(set) var seenUpdate: String?
+    private static let endpoint = "https://capri-web-sdkn.vercel.app/api/noticias"
+    private static let jsonKey = "capri.news.feedJSON"
+    private static let seenKey = "capri.news.seenKeys"
+    private static let baselineKey = "capri.news.feedBaseline"
 
-    private let defaults: UserDefaults
+    @Published private(set) var items: [NewsFeedItem] = []
+    @Published private(set) var loading = false
+    @Published private(set) var seen: Set<String> = []
 
-    init(defaults: UserDefaults = .standard, releases: [NewsRelease] = NewsChangelog.load()) {
-        self.defaults = defaults
-        self.releases = releases
-        if !defaults.bool(forKey: NewsInbox.baselineKey) {
-            // Lo antiguo cuenta como visto: queda sin ver solo la versión actual (la primera de la lista).
-            let previous: String? = releases.count > 1 ? releases[1].id : nil
-            defaults.set(previous, forKey: NewsInbox.changelogKey)
-            defaults.set(true, forKey: NewsInbox.baselineKey)
+    private let defaults = UserDefaults.standard
+
+    init() {
+        seen = Set(defaults.stringArray(forKey: NewsFeedStore.seenKey) ?? [])
+        if let data = defaults.data(forKey: NewsFeedStore.jsonKey) {
+            items = NewsFeedStore.parse(data)
+            baselineIfNeeded()
         }
-        seenChangelog = defaults.string(forKey: NewsInbox.changelogKey)
-        seenUpdate = defaults.string(forKey: NewsInbox.updateKey)
     }
 
-    /// Versiones del CHANGELOG más nuevas que la última vista (como mucho, las que se muestran).
-    var unreadChangelog: Int {
-        guard let seen = seenChangelog,
-              let index = releases.firstIndex(where: { $0.id == seen }) else {
-            return releases.count
-        }
-        return index
+    var unread: Int {
+        items.filter { !seen.contains($0.key) }.count
     }
 
-    /// 1 si la actualización disponible no la has visto todavía.
-    func unreadUpdate(_ available: UpdateChecker.Release?) -> Int {
-        guard let available, available.version != seenUpdate else { return 0 }
-        return 1
+    /// La primera vez que hay noticias, las que ya estaban cuentan como vistas.
+    private func baselineIfNeeded() {
+        guard !defaults.bool(forKey: NewsFeedStore.baselineKey), !items.isEmpty else { return }
+        defaults.set(true, forKey: NewsFeedStore.baselineKey)
+        markAllSeen()
     }
 
-    func unreadCount(update available: UpdateChecker.Release?) -> Int {
-        unreadUpdate(available) + unreadChangelog
+    func markAllSeen() {
+        seen.formUnion(items.map(\.key))
+        defaults.set(Array(seen.suffix(300)), forKey: NewsFeedStore.seenKey)
     }
 
-    /// Abrir el popup: marca como vistas la versión de la actualización y la versión más nueva del CHANGELOG.
-    func markAllSeen(update available: UpdateChecker.Release?) {
-        if let newest = releases.first?.id {
-            seenChangelog = newest
-            defaults.set(newest, forKey: NewsInbox.changelogKey)
+    func load() async {
+        guard !loading else { return }
+        loading = true
+        defer { loading = false }
+        let code = Locale.preferredLanguages.first.map { String($0.prefix(2)).lowercased() } ?? "es"
+        let lang = ["es", "en", "fr", "pt", "ru", "vi", "ja", "de", "it"].contains(code) ? code : "en"
+        guard let url = URL(string: "\(NewsFeedStore.endpoint)?lang=\(lang)") else { return }
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 8
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        guard let (data, response) = try? await URLSession.shared.data(for: request),
+              (response as? HTTPURLResponse)?.statusCode == 200 else { return }
+        let parsed = NewsFeedStore.parse(data)
+        defaults.set(data, forKey: NewsFeedStore.jsonKey)
+        items = parsed
+        baselineIfNeeded()
+    }
+
+    nonisolated static func parse(_ data: Data) -> [NewsFeedItem] {
+        guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let array = root["noticias"] as? [[String: Any]] else { return [] }
+        func text(_ o: [String: Any], _ k: String) -> String? {
+            guard let v = o[k] as? String else { return nil }
+            let t = v.trimmingCharacters(in: .whitespacesAndNewlines)
+            return t.isEmpty ? nil : t
         }
-        if let version = available?.version {
-            seenUpdate = version
-            defaults.set(version, forKey: NewsInbox.updateKey)
+        var out: [NewsFeedItem] = []
+        for o in array {
+            if out.count >= 8 { break }
+            guard let title = text(o, "title") else { continue }
+            var progress: Int?
+            if let p = o["progress"] as? Int, (0...100).contains(p) { progress = p }
+            out.append(NewsFeedItem(
+                kind: text(o, "kind") == "roadmap" ? "roadmap" : "news",
+                title: title,
+                text: text(o, "text"),
+                date: text(o, "date").map { String($0.prefix(10)) },
+                version: text(o, "version"),
+                progress: progress,
+                eta: text(o, "eta")))
         }
+        return out
     }
 }
 
@@ -75,17 +111,13 @@ final class NewsInbox: ObservableObject {
 
 /// La campanita (bell.fill) con la insignia: el número sin ver, «9+» a partir de 10 y nada si es 0.
 struct NewsBell: View {
-    @ObservedObject private var checker = UpdateChecker.shared
-    @ObservedObject private var inbox = NewsInbox.shared
+    @ObservedObject private var feed = NewsFeedStore.shared
     @State private var showPopup = false
 
-    private var unread: Int {
-        inbox.unreadCount(update: checker.available)
-    }
+    private var unread: Int { feed.unread }
 
     var body: some View {
         Button {
-            inbox.markAllSeen(update: checker.available)
             showPopup = true
         } label: {
             Image(systemName: "bell.fill")
@@ -107,10 +139,10 @@ struct NewsBell: View {
                 }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Novedades y actualizaciones")
+        .accessibilityLabel("Noticias y avances")
         .accessibilityValue(unread > 0 ? "\(unread) sin ver" : "")
         .accessibilityIdentifier("newsBell")
-        .task { await checker.check() }
+        .task { await feed.load() }
         .sheet(isPresented: $showPopup) {
             NewsPopup()
                 .presentationDragIndicator(.visible)
@@ -126,45 +158,41 @@ struct NewsBell: View {
 
 // MARK: - Popup
 
-/// El popup de Novedades: la actualización, el recorrido («VER LO NUEVO»), lo nuevo por versión y, si lo hubiera,
-/// las noticias (iOS todavía no tiene feed de noticias).
+/// El popup de la campanita: solo «Noticias y avances».
 struct NewsPopup: View {
     @Environment(\.dismiss) private var dismiss
-    @ObservedObject private var inbox = NewsInbox.shared
-    @State private var openReleases: Set<String> = []
-
-    private let releasesURL = URL(string: "https://github.com/emmanuelquintana/capri-android/releases")!
+    @ObservedObject private var feed = NewsFeedStore.shared
 
     var body: some View {
         HudScreen {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 14) {
                     header
-
-                    // Actualización: la tarjeta de versión nueva (y la beta, si la hay).
-                    UpdateBanner()
-                    #if !STORE
-                    versionCard
-                    #endif
-
-                    Button("VER LO NUEVO (RECORRIDO)") {
-                        showNewest()
+                    if feed.items.isEmpty {
+                        Text(feed.loading ? "Cargando…" : "Nada nuevo por ahora")
+                            .font(HudFont.body(14))
+                            .foregroundStyle(Hud.paper3)
+                    } else {
+                        ForEach(feed.items) { item in
+                            entry(item)
+                        }
                     }
-                    .buttonStyle(HudButtonStyle(.line))
-                    .frame(maxWidth: .infinity)
-
-                    NewsReleaseList(releases: inbox.releases, openReleases: $openReleases)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
                 .padding(.bottom, 40)
             }
         }
+        .task {
+            await feed.load()
+            feed.markAllSeen()
+        }
+        .onDisappear { feed.markAllSeen() }
     }
 
     private var header: some View {
         HStack(alignment: .center, spacing: 10) {
-            HudLabel("Novedades")
+            HudLabel("Noticias y avances")
             Spacer(minLength: 8)
             Button {
                 dismiss()
@@ -180,35 +208,37 @@ struct NewsPopup: View {
         }
     }
 
-    /// Abre la versión más nueva del CHANGELOG (el recorrido guiado todavía no existe en iOS).
-    private func showNewest() {
-        guard let newest = inbox.releases.first?.id else { return }
-        withAnimation(.easeInOut(duration: 0.15)) {
-            openReleases.insert(newest)
-        }
-    }
-
-    /// Versión y búsqueda de actualización. Solo fuera de la versión de la App Store: ahí la actualiza la tienda.
-    private var versionCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HudLabel("ACTUALIZACIONES")
-            Text("Versión \(appVersion). Las versiones nuevas están en las releases del proyecto.")
-                .font(HudFont.body(15))
-                .foregroundStyle(Hud.paper2)
+    private func entry(_ item: NewsFeedItem) -> some View {
+        let color = item.kind == "roadmap" ? Hud.green : Hud.yellow
+        let extra = [item.progress.map { "\($0)%" }, item.eta].compactMap { $0 }.joined(separator: "  ·  ")
+        return VStack(alignment: .leading, spacing: 6) {
+            Text(item.title)
+                .font(HudFont.head(17))
+                .foregroundStyle(color)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("BUSCAR ACTUALIZACIÓN ›") {
-                UIApplication.shared.open(releasesURL)
+            if let date = item.date {
+                Text(verbatim: date).font(HudFont.mono(11)).foregroundStyle(Hud.paper3)
             }
-            .buttonStyle(HudButtonStyle(.line))
-            .frame(maxWidth: .infinity)
+            if let version = item.version {
+                Text(verbatim: "v\(version)").font(HudFont.mono(11)).foregroundStyle(Hud.paper3)
+            }
+            if let text = item.text {
+                Text(text)
+                    .font(HudFont.body(14))
+                    .foregroundStyle(Hud.paper2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let progress = item.progress {
+                ProgressView(value: Double(progress), total: 100)
+                    .tint(Hud.green)
+            }
+            if !extra.isEmpty {
+                Text(verbatim: extra).font(HudFont.mono(11)).foregroundStyle(Hud.paper3)
+            }
         }
+        .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .hudPlate()
-    }
-
-    private var appVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+        .hudPlate(frame: color, fill: Hud.ink2, echo: nil, cut: 10, stroke: 1)
     }
 }
 

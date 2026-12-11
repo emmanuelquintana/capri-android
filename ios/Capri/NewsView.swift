@@ -10,6 +10,9 @@ struct NewsView: View {
     @State private var query = ""
     @State private var showCommands = false
     @State private var showLicense = false
+    @State private var openReleases: Set<String> = []
+    private let releases = NewsChangelog.load()
+    private let releasesURL = URL(string: "https://github.com/emmanuelquintana/capri-android/releases")!
     @FocusState private var searchFocused: Bool
 
     private let storeURL = URL(string: "https://capri-web-sdkn.vercel.app/")!
@@ -28,12 +31,13 @@ struct NewsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     header
-                    commandsCard
-                    storeCard
+                    // Discord, donar y TikTok siempre arriba, justo bajo la cabecera
                     communityCard
                     #if !STORE
                     donateCard
                     #endif
+                    commandsCard
+                    storeCard
                     memoriesCard
 
                     // Igual que la búsqueda de «voz» (pestaña Ajustes).
@@ -42,6 +46,18 @@ struct NewsView: View {
                     }
                     .buttonStyle(HudButtonStyle(.line))
                     .frame(maxWidth: .infinity)
+
+                    // Actualizaciones, recorrido y lo nuevo por versión
+                    UpdateBanner()
+                    #if !STORE
+                    versionCard
+                    #endif
+                    Button("VER LO NUEVO (RECORRIDO)") {
+                        if let newest = releases.first?.id { openReleases.insert(newest) }
+                    }
+                    .buttonStyle(HudButtonStyle(.line))
+                    .frame(maxWidth: .infinity)
+                    NewsReleaseList(releases: releases, openReleases: $openReleases)
 
                     licenseLink
                 }
@@ -105,6 +121,25 @@ struct NewsView: View {
         query = ""
         searchFocused = false
         go(target)
+    }
+
+    /// Versión y búsqueda de actualización. Solo fuera de la versión de la App Store: ahí la actualiza la tienda.
+    private var versionCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HudLabel("ACTUALIZACIONES")
+            Text("Versión \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"). Las versiones nuevas están en las releases del proyecto.")
+                .font(HudFont.body(15))
+                .foregroundStyle(Hud.paper2)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("BUSCAR ACTUALIZACIÓN ›") {
+                UIApplication.shared.open(releasesURL)
+            }
+            .buttonStyle(HudButtonStyle(.line))
+            .frame(maxWidth: .infinity)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .hudPlate()
     }
 
     private var licenseLink: some View {
