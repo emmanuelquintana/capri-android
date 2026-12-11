@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.15.1
+
+- **🛠️ Lỗi đã sửa**
+- **Chuông:** giờ chỉ hiện tin tức và tiến độ của Capri; cập nhật, chuyến tham quan và điểm mới theo phiên bản đã quay lại tab Có gì mới.
+
 ## 1.15.0
 
 - **✨ Có gì mới**

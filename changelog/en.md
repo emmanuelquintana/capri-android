@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.1
+
+- **🛠️ Bugs fixed**
+- **Bell:** it now only brings Capri's news and progress; updates, the tour and what's new by version are back in the What's new tab.
+
 ## 1.15.0
 
 - **✨ What's new**
