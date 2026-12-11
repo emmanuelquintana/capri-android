@@ -2,6 +2,12 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.15.10
+
+- **🛠 Đã sửa lỗi**
+- **Chế độ Giáng sinh:** khi bật tiết kiệm pin, tuyết và đèn bị đứng yên; giờ chúng vẫn chuyển động (chậm hơn một chút để tiết kiệm pin).
+
+
 ## 1.15.9
 
 - **✨ Có gì mới**

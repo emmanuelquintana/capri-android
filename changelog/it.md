@@ -2,6 +2,12 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.15.10
+
+- **🛠 Errori corretti**
+- **Modalità Natale:** con il risparmio batteria attivo neve e luci restavano ferme; ora continuano a muoversi (un po' più piano per consumare poco).
+
+
 ## 1.15.9
 
 - **✨ Novità**

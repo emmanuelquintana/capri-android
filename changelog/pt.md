@@ -2,6 +2,12 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.10
+
+- **🛠 Erros corrigidos**
+- **Modo Natal:** com a economia de bateria ligada, a neve e as luzes ficavam paradas; agora continuam se mexendo (um pouco mais devagar para gastar pouco).
+
+
 ## 1.15.9
 
 - **✨ Novidades**

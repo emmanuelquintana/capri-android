@@ -2,6 +2,12 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.10
+
+- **🛠 Erreurs corrigées**
+- **Mode Noël :** avec l'économiseur de batterie activé, la neige et les lumières restaient figées ; elles bougent maintenant (un peu plus lentement pour consommer peu).
+
+
 ## 1.15.9
 
 - **✨ Nouveautés**
