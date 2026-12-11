@@ -9,7 +9,13 @@ enum FxStore {
     private static let lock = NSLock()
 
     private static var fileURL: URL {
-        SkinStore.directory.appendingPathComponent("fx.json")
+        let fm = FileManager.default
+        var dir = SkinStore.directory
+        if (try? fm.createDirectory(at: dir, withIntermediateDirectories: true)) == nil {
+            // Sin Application Support (p. ej. un host de pruebas sin sandbox completo): carpeta temporal.
+            dir = fm.temporaryDirectory.appendingPathComponent("capri-fx", isDirectory: true)
+        }
+        return dir.appendingPathComponent("fx.json")
     }
 
     /// Los efectos de este teléfono: [{id, name, author, authorUrl, added, desc, spec, sha256}].
