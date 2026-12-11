@@ -123,6 +123,20 @@ object Updater {
         }
     }
 
+    /**
+     * Is that tag newer than this build? "v0.5.1-android.4" against "0.5.1-android.3": number by number.
+     * A beta ("1.11.8-beta.3", Beta.kt) comes before its own release: 1.11.8-beta.2 < 1.11.8-beta.3 < 1.11.8.
+     */
+    fun isNewer(tag: String, current: String = BuildConfig.VERSION_NAME): Boolean {
+        val (a, betaA) = versionKey(tag)
+        val (b, betaB) = versionKey(current)
+        for (i in 0 until maxOf(a.size, b.size)) {
+            val x = a.getOrElse(i) { 0 }
+            val y = b.getOrElse(i) { 0 }
+            if (x != y) return x > y
+        }
+        return betaA > betaB
+
     private fun versionKey(v: String): Pair<List<Long>, Long> {
         val m = Regex("^(.*)-beta\\.(\\d+)$").find(v.trim())
         val base = m?.groupValues?.get(1) ?: v
