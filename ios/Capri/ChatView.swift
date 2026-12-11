@@ -101,6 +101,9 @@ struct ChatView: View {
     // MARK: - Cabecera
 
     private var header: some View {
+        // 1.15.2: la campanita (arriba a la derecha) y los cuatro botones se quitaban el sitio al nombre: ahora el
+        // nombre y su estado tienen la fila de arriba (con el hueco de la campanita) y los botones, la de abajo.
+        VStack(alignment: .leading, spacing: 10) {
         HStack(alignment: .top, spacing: 12) {
             faceAvatar
             VStack(alignment: .leading, spacing: 4) {
@@ -113,9 +116,12 @@ struct ChatView: View {
                     .font(HudFont.mono(11))
                     .tracking(1)
                     .foregroundStyle(Hud.paper3)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.trailing, 56)
 
             HStack(spacing: 6) {
                 Button {
