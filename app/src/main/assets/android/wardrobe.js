@@ -984,22 +984,27 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     c.height = 96 * S;
     c.style.width = '60px';
     c.style.height = '96px';
-    const g = c.getContext('2d');
-    g.scale(S, S);
-    if (img) {
-      g.imageSmoothingQuality = 'high';
-      g.filter = 'brightness(1.3) saturate(1.2)'; // (as bright as her shader shows it on her)
-      g.drawImage(bothArms(img), 0, 0, img.naturalWidth || img.width, img.naturalHeight || img.height, 5, 5, 50, 88); // (1.10.0: both arms; 1.13.10: a margin all round, her mane reaches the picture's edge and the tile cut it)
-      g.filter = 'none';
-    }
-    else {
-      g.globalAlpha = 0.25;
-      g.drawImage(original, 5, 5, 50, 88);
-      g.globalCompositeOperation = 'source-in';
-      g.fillStyle = '#9a96a8';
-      g.fillRect(0, 0, 60, 96);
-    }
-    if (fxId) drawSample(c, fxId);
+    // (1.15.0) her picture; an effect's behind goes under it and its front over it (drawSample), as on her
+    const paint = (g) => {
+      g.save();
+      g.scale(S, S);
+      if (img) {
+        g.imageSmoothingQuality = 'high';
+        g.filter = 'brightness(1.3) saturate(1.2)'; // (as bright as her shader shows it on her)
+        g.drawImage(bothArms(img), 0, 0, img.naturalWidth || img.width, img.naturalHeight || img.height, 5, 5, 50, 88); // (1.10.0: both arms; 1.13.10: a margin all round, her mane reaches the picture's edge and the tile cut it)
+        g.filter = 'none';
+      }
+      else {
+        g.globalAlpha = 0.25;
+        g.drawImage(original, 5, 5, 50, 88);
+        g.globalCompositeOperation = 'source-in';
+        g.fillStyle = '#9a96a8';
+        g.fillRect(0, 0, 60, 96);
+      }
+      g.restore();
+    };
+    if (fxId) drawSample(c, fxId, paint);
+    else paint(c.getContext('2d'));
     return c;
   }
   // a thing, on its own, as it goes on her

@@ -5,7 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.15.0
 
 - **✨ Novidades**
-- **Efeitos da comunidade:** crie o seu no site, compartilhe na loja e coloque na Capri.
+- **Efeitos da comunidade:** crie os seus do zero no site, com partículas, formas e imagens próprias, e também atrás da Capri. Compartilhe na loja e coloque na Capri.
 
 ## 1.14.0
 

@@ -6,7 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.15.0
 
 - **✨ Novedades**
-- **Efectos de la comunidad:** crea el tuyo en la web, compártelo en la tienda y ponlo en Capri.
+- **Efectos de la comunidad:** crea los tuyos desde cero en la web, con partículas, formas e imágenes propias, y también detrás de Capri. Compártelos en la tienda y ponlos en Capri.
 
 ## 1.14.0
 

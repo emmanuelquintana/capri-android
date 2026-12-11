@@ -13,7 +13,7 @@ import { textIn } from './wardrobe.js';
 // (1.15.0, Emma: «que también puedan generar efectos… su sección en la tienda») the second tab: the effects the community
 // made (/api/effects). Same store, same way: a recipe (never code) drawn here, moving, with its credits and hearts. Added
 // it's kept as a recipe (Kotlin: fxAdd, fxList, fxDrop) and it's in her wardrobe under «De la comunidad».
-import { makeFx, drawSample as drawRecipe } from './fx-community.js';
+import { makePreview, drawSample as drawRecipe, sanitize } from './fx-community.js';
 
 const SITE = 'https://capri-web-sdkn.vercel.app';
 
@@ -31,15 +31,15 @@ const WORDS = {
 
 // (1.15.0) the words that are the effects' own (the rest, as her skins', are WORDS above)
 const FXW = {
-  es: { tabSkins: 'Skins', tabFx: 'Efectos', note: 'Efectos hechos por la comunidad: se mueven alrededor de Capri. Solo se guarda el que añades.', create: 'Crear mi efecto', empty: 'Aún no hay efectos. ¡Pronto!', noneHere: 'No hay efectos en esta categoría todavía.', error: 'No se pudo abrir la tienda de efectos. Revisa tu conexión.', added: 'Añadido a su vestuario' },
-  en: { tabSkins: 'Skins', tabFx: 'Effects', note: 'Effects made by the community: they move around Capri. Only the one you add is kept.', create: 'Create my effect', empty: 'No effects yet. Soon!', noneHere: 'No effects in this category yet.', error: 'Couldn’t open the effects store. Check your connection.', added: 'Added to her wardrobe' },
-  fr: { tabSkins: 'Skins', tabFx: 'Effets', note: 'Effets faits par la communauté : ils bougent autour de Capri. Seul celui que tu ajoutes est gardé.', create: 'Créer mon effet', empty: 'Pas encore d’effets. Bientôt !', noneHere: 'Pas encore d’effets dans cette catégorie.', error: 'Impossible d’ouvrir la boutique d’effets. Vérifie ta connexion.', added: 'Ajouté à sa garde-robe' },
-  pt: { tabSkins: 'Skins', tabFx: 'Efeitos', note: 'Efeitos feitos pela comunidade: eles se movem em volta da Capri. Só o que você adiciona fica salvo.', create: 'Criar meu efeito', empty: 'Ainda não há efeitos. Em breve!', noneHere: 'Ainda não há efeitos nesta categoria.', error: 'Não deu para abrir a loja de efeitos. Confira sua conexão.', added: 'Adicionado ao guarda-roupa dela' },
-  ru: { tabSkins: 'Скины', tabFx: 'Эффекты', note: 'Эффекты от сообщества: они двигаются вокруг Capri. Сохраняется только тот, что ты добавишь.', create: 'Создать свой эффект', empty: 'Эффектов пока нет. Скоро!', noneHere: 'В этой категории пока нет эффектов.', error: 'Не удалось открыть магазин эффектов. Проверь подключение.', added: 'Добавлено в её гардероб' },
-  vi: { tabSkins: 'Skin', tabFx: 'Hiệu ứng', note: 'Hiệu ứng do cộng đồng làm: chúng chuyển động quanh Capri. Chỉ giữ hiệu ứng bạn thêm.', create: 'Tạo hiệu ứng của tôi', empty: 'Chưa có hiệu ứng nào. Sắp có!', noneHere: 'Chưa có hiệu ứng nào trong mục này.', error: 'Không mở được cửa hàng hiệu ứng. Kiểm tra kết nối của bạn.', added: 'Đã thêm vào tủ đồ của cô ấy' },
-  ja: { tabSkins: 'スキン', tabFx: 'エフェクト', note: 'コミュニティが作ったエフェクト。Capriの周りで動きます。追加したものだけ保存されます。', create: '自分のエフェクトを作る', empty: 'まだエフェクトはありません。近日公開！', noneHere: 'このカテゴリーにはまだエフェクトがありません。', error: 'エフェクトストアを開けませんでした。接続を確認してください。', added: '彼女のワードローブに追加しました' },
-  de: { tabSkins: 'Skins', tabFx: 'Effekte', note: 'Effekte aus der Community: Sie bewegen sich um Capri. Nur der, den du hinzufügst, wird behalten.', create: 'Meinen Effekt erstellen', empty: 'Noch keine Effekte. Bald!', noneHere: 'In dieser Kategorie gibt es noch keine Effekte.', error: 'Der Effekte-Shop ließ sich nicht öffnen. Prüf deine Verbindung.', added: 'Zu ihrem Kleiderschrank hinzugefügt' },
-  it: { tabSkins: 'Skin', tabFx: 'Effetti', note: 'Effetti fatti dalla community: si muovono intorno a Capri. Resta solo quello che aggiungi.', create: 'Crea il mio effetto', empty: 'Ancora nessun effetto. Presto!', noneHere: 'Ancora nessun effetto in questa categoria.', error: 'Impossibile aprire il negozio di effetti. Controlla la connessione.', added: 'Aggiunto al suo guardaroba' },
+  es: { tabSkins: 'Skins', tabFx: 'Efectos', behind: 'Detrás de Capri', note: 'Efectos hechos por la comunidad: se mueven alrededor de Capri. Solo se guarda el que añades.', create: 'Crear mi efecto', empty: 'Aún no hay efectos. ¡Pronto!', noneHere: 'No hay efectos en esta categoría todavía.', error: 'No se pudo abrir la tienda de efectos. Revisa tu conexión.', added: 'Añadido a su vestuario' },
+  en: { tabSkins: 'Skins', tabFx: 'Effects', behind: 'Behind Capri', note: 'Effects made by the community: they move around Capri. Only the one you add is kept.', create: 'Create my effect', empty: 'No effects yet. Soon!', noneHere: 'No effects in this category yet.', error: 'Couldn’t open the effects store. Check your connection.', added: 'Added to her wardrobe' },
+  fr: { tabSkins: 'Skins', tabFx: 'Effets', behind: 'Derrière Capri', note: 'Effets faits par la communauté : ils bougent autour de Capri. Seul celui que tu ajoutes est gardé.', create: 'Créer mon effet', empty: 'Pas encore d’effets. Bientôt !', noneHere: 'Pas encore d’effets dans cette catégorie.', error: 'Impossible d’ouvrir la boutique d’effets. Vérifie ta connexion.', added: 'Ajouté à sa garde-robe' },
+  pt: { tabSkins: 'Skins', tabFx: 'Efeitos', behind: 'Atrás da Capri', note: 'Efeitos feitos pela comunidade: eles se movem em volta da Capri. Só o que você adiciona fica salvo.', create: 'Criar meu efeito', empty: 'Ainda não há efeitos. Em breve!', noneHere: 'Ainda não há efeitos nesta categoria.', error: 'Não deu para abrir a loja de efeitos. Confira sua conexão.', added: 'Adicionado ao guarda-roupa dela' },
+  ru: { tabSkins: 'Скины', tabFx: 'Эффекты', behind: 'Позади Capri', note: 'Эффекты от сообщества: они двигаются вокруг Capri. Сохраняется только тот, что ты добавишь.', create: 'Создать свой эффект', empty: 'Эффектов пока нет. Скоро!', noneHere: 'В этой категории пока нет эффектов.', error: 'Не удалось открыть магазин эффектов. Проверь подключение.', added: 'Добавлено в её гардероб' },
+  vi: { tabSkins: 'Skin', tabFx: 'Hiệu ứng', behind: 'Phía sau Capri', note: 'Hiệu ứng do cộng đồng làm: chúng chuyển động quanh Capri. Chỉ giữ hiệu ứng bạn thêm.', create: 'Tạo hiệu ứng của tôi', empty: 'Chưa có hiệu ứng nào. Sắp có!', noneHere: 'Chưa có hiệu ứng nào trong mục này.', error: 'Không mở được cửa hàng hiệu ứng. Kiểm tra kết nối của bạn.', added: 'Đã thêm vào tủ đồ của cô ấy' },
+  ja: { tabSkins: 'スキン', tabFx: 'エフェクト', behind: 'Capriの後ろ', note: 'コミュニティが作ったエフェクト。Capriの周りで動きます。追加したものだけ保存されます。', create: '自分のエフェクトを作る', empty: 'まだエフェクトはありません。近日公開！', noneHere: 'このカテゴリーにはまだエフェクトがありません。', error: 'エフェクトストアを開けませんでした。接続を確認してください。', added: '彼女のワードローブに追加しました' },
+  de: { tabSkins: 'Skins', tabFx: 'Effekte', behind: 'Hinter Capri', note: 'Effekte aus der Community: Sie bewegen sich um Capri. Nur der, den du hinzufügst, wird behalten.', create: 'Meinen Effekt erstellen', empty: 'Noch keine Effekte. Bald!', noneHere: 'In dieser Kategorie gibt es noch keine Effekte.', error: 'Der Effekte-Shop ließ sich nicht öffnen. Prüf deine Verbindung.', added: 'Zu ihrem Kleiderschrank hinzugefügt' },
+  it: { tabSkins: 'Skin', tabFx: 'Effetti', behind: 'Dietro Capri', note: 'Effetti fatti dalla community: si muovono intorno a Capri. Resta solo quello che aggiungi.', create: 'Crea il mio effetto', empty: 'Ancora nessun effetto. Presto!', noneHere: 'Ancora nessun effetto in questa categoria.', error: 'Impossibile aprire il negozio di effetti. Controlla la connessione.', added: 'Aggiunto al suo guardaroba' },
 };
 
 export function store({ bridge, closet, lang }) {
@@ -364,7 +364,7 @@ export function store({ bridge, closet, lang }) {
   // (1.15.0) an effect's picture: its own recipe, drawn as it moves. Only the ones in view are drawn, ten times a second;
   // with «reducir movimiento» it's one still picture
   const reduced = () => matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const views = new Map(); // canvas → { fx, st, on }
+  const views = new Map(); // canvas → { pv, on }: an animated preview (her silhouette, so what's behind her shows)
   const seen = new IntersectionObserver((ents) => {
     for (const e of ents) { const v = views.get(e.target); if (v) v.on = e.isIntersecting; }
   });
@@ -373,13 +373,16 @@ export function store({ bridge, closet, lang }) {
     for (const [c, v] of views) {
       if (!c.isConnected) { views.delete(c); seen.unobserve(c); continue; } // (a picture that's gone)
       if (!v.on) continue;
-      const g = c.getContext('2d');
-      v.fx.step(v.st, 0.1, c.width, c.height);
-      g.clearRect(0, 0, c.width, c.height);
-      g.save();
-      v.fx.draw(g, v.st, c.width, c.height);
-      g.restore();
+      v.pv.frame(0.1);
     }
+  }
+  // (1.15.0) an effect with a layer behind her says so, on its card and in its detail
+  const behindOf = (s) => (sanitize(s.spec)?.layers || []).some((L) => L.z === 'behind');
+  function behindTag(cls) {
+    const b = document.createElement('span');
+    b.className = cls;
+    b.textContent = fxw.behind;
+    return b;
   }
   function fxCanvas(s, big) {
     const c = document.createElement('canvas');
@@ -388,10 +391,10 @@ export function store({ bridge, closet, lang }) {
     c.height = big ? 240 : 330;
     c.setAttribute('aria-hidden', 'true');
     if (reduced()) { drawRecipe(c, s.spec); return c; }
-    const fx = makeFx(s.spec);
-    const st = fx.init(c.width, c.height);
-    for (let i = 0; i < 12; i++) fx.step(st, 0.09, c.width, c.height);
-    views.set(c, { fx, st, on: true });
+    const pv = makePreview(c, s.spec);
+    if (!pv) return c;
+    for (let i = 0; i < 12; i++) pv.frame(0.09);
+    views.set(c, { pv, on: true });
     seen.observe(c);
     return c;
   }
@@ -426,6 +429,7 @@ export function store({ bridge, closet, lang }) {
     const frame = document.createElement('div');
     frame.className = 'store__frame';
     frame.append(tab === 'fx' ? fxCanvas(s, false) : figure(pic, false));
+    if (tab === 'fx' && behindOf(s)) frame.append(behindTag('store__tag store__tag--behind'));
     if (added) {
       const tag = document.createElement('span');
       tag.className = 'store__tag';
@@ -496,6 +500,7 @@ export function store({ bridge, closet, lang }) {
       c.textContent = catName(s);
       tags.append(c);
     }
+    if (tab === 'fx' && behindOf(s)) tags.append(behindTag('store__how is-behind'));
     info.append(name, by, tags);
     if (s.desc) {
       const d = document.createElement('p');
