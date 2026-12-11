@@ -136,6 +136,7 @@ object Updater {
             if (x != y) return x > y
         }
         return betaA > betaB
+    }
 
     private fun versionKey(v: String): Pair<List<Long>, Long> {
         val m = Regex("^(.*)-beta\\.(\\d+)$").find(v.trim())
