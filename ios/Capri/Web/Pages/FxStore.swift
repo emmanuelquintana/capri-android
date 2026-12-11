@@ -150,7 +150,9 @@ enum FxStore {
         }
         do {
             let data = try JSONSerialization.data(withJSONObject: list, options: [])
-            try data.write(to: fileURL, options: .atomic)
+            let url = fileURL
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try data.write(to: url)
             return true
         } catch {
             lastWriteError = "\(error) en \(fileURL.path)"
