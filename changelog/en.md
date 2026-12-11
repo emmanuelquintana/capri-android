@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.8
+
+- **✨ What's new**
+- **New voice engine, now in English too:** with the app in English it listens for «hey Capri» and understands what you ask without internet. It offers to download it when you open the app (optional download, not inside the app) and, if you already had voice recognition on, moves to the new engine by itself.
+
 ## 1.15.6
 
 - **🛠 Bugs fixed**

@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.15.8
+
+- **✨ Có gì mới**
+- **Công cụ giọng nói mới, giờ có cả tiếng Anh:** khi ứng dụng ở tiếng Anh, nó nghe «hey Capri» và hiểu yêu cầu của bạn mà không cần internet. Khi mở ứng dụng, nó đề nghị tải về (tải tùy chọn, không có sẵn trong ứng dụng) và nếu bạn đã bật nhận dạng giọng nói, nó tự chuyển sang công cụ mới.
+
 ## 1.15.6
 
 - **🛠 Đã sửa lỗi**
