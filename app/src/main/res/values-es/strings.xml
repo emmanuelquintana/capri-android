@@ -506,6 +506,9 @@
         <item>Atrapa regalos</item>
         <item>Fusión</item>
         <item>Carrera de dados</item>
+        <item>Hackeo</item>
+        <item>Cable neural</item>
+        <item>Apagón</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Tu Huawei / Honor</string>
@@ -1189,4 +1192,7 @@
     <string name="local_voice_bad_url">Usa HTTPS o http://127.0.0.1 (sin ruta).</string>
     <string name="local_voice_ok">La conexión funciona.</string>
     <string name="watchdog_closed">Capri se cerró. Toca para traerla de vuelta.</string>
+    <string name="bell_title">Novedades</string>
+    <string name="bell_desc">Novedades y actualizaciones</string>
+    <string name="bell_none">Nada nuevo por ahora</string>
 </resources>

@@ -5,6 +5,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.15.0
 
 - **✨ Novità**
+- **Campanella delle novità:** aggiornamenti, novità e notizie ora stanno in una campanella in alto a destra, con un numero di ciò che non hai ancora visto.
+- **Nuovi minigiochi:** Nella scheda Giochi ci sono 3 nuovi minigiochi: Hack (decifra il codice di Capri), Cavo neurale (snake) e Blackout (puzzle di luci).
 - **Effetti della community:** crea il tuo sul sito, condividilo nel negozio e mettilo su Capri.
 - **Nuove animazioni:** Capri si arrabbia, si rattrista, si annoia o si rallegra con disegni tutti suoi; annota i tuoi promemoria, si lascia accarezzare, usa il telefono al posto tuo, prepara la scacchiera, costruisce con i blocchi quando giochi a Minecraft e sbircia dal bordo dello schermo.
 - **Umori:** Capri ora ha un umore suo (felice, arrabbiata, triste o annoiata) in base a come la tratti e a quanto giochi con lei; cambia il modo in cui parla e il suo colore, e puoi disattivarlo nelle Impostazioni.

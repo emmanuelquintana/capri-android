@@ -499,6 +499,9 @@
         <item>プレゼントキャッチ</item>
         <item>マージ</item>
         <item>ダイスレース</item>
+        <item>ハッキング</item>
+        <item>ニューラルケーブル</item>
+        <item>停電</item>
     </string-array>
     <string name="huawei_title">あなたのHuawei / Honor</string>
     <string name="huawei_how">これらのスマホはバックグラウンドのアプリを閉じ、Googleのサービスがない機種もあります。カプリを完全に動かす3ステップ：</string>
@@ -1165,4 +1168,7 @@
     <string name="chat_generated_image">生成画像。タップして保存または共有。</string>
     <string name="local_voice_api">ローカル／自分の音声サーバー</string><string name="local_voice_api_how">任意のOpenAI互換音声サーバー。HTTPはこの端末（127.0.0.1）のみ、他の端末はHTTPSを使います。キーは端末内だけに保存します。</string><string name="local_voice_url_hint">サーバーURL</string><string name="local_voice_model_hint">モデル（任意）</string><string name="local_voice_key_hint">キー（任意）</string><string name="local_voice_save">この端末に保存</string><string name="local_voice_test">接続をテスト</string><string name="local_voice_saved">この端末に保存しました。</string><string name="local_voice_bad_url">HTTPSまたはhttp://127.0.0.1（パスなし）を使ってください。</string><string name="local_voice_ok">接続できます。</string>
     <string name="watchdog_closed">カプリが終了しました。タップして呼び戻します。</string>
+    <string name="bell_title">新着</string>
+    <string name="bell_desc">新着とアップデート</string>
+    <string name="bell_none">今のところ新しいものはありません</string>
 </resources>
