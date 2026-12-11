@@ -10,7 +10,12 @@ if [ -d "$DEST/sherpa-onnx.xcframework" ] && [ -d "$DEST/onnxruntime.xcframework
 fi
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
-URL="https://github.com/k2-fsa/sherpa-onnx/releases/download/${VERSION}/sherpa-onnx-${VERSION}-ios.tar.bz2"
+# el nombre exacto del archivo se lee de la lista de la versión (así no depende de adivinarlo)
+curl -fsSL --retry 4 -o "$WORK/rel.json" "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/${VERSION}"
+echo "Archivos de iOS en ${VERSION}:"
+grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | grep -i ios || true
+URL="$(grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | sed 's/.*"\(https[^"]*\)"/\1/' | grep -i 'ios' | grep -iv 'simulator' | grep 'tar.bz2$' | head -n1)"
+[ -n "$URL" ] || { echo "No hay archivo de iOS en ${VERSION}"; exit 1; }
 echo "Bajando $URL"
 curl -fL --retry 4 -o "$WORK/ios.tar.bz2" "$URL"
 mkdir "$WORK/x"
