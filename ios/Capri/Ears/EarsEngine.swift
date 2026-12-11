@@ -1,0 +1,340 @@
+import AVFoundation
+import Foundation
+import Speech
+
+/// El oído neuronal de iPhone: el micrófono (AVAudioEngine), el VAD Silero, el detector de «oye Capri» (sherpa-onnx)
+/// y, tras oír su nombre, lo que pides escrito por Parakeet (si el teléfono tiene memoria) o por el reconocimiento de Apple.
+/// Todo en el teléfono; nada sale de él. Solo escucha mientras la app está al frente y el chat visible.
+final class EarsEngine {
+    enum Failure: Error, LocalizedError {
+        case notReady
+        case micDenied
+        case audio(String)
+        var errorDescription: String? {
+            switch self {
+            case .notReady: return "Faltan los modelos del oído neuronal"
+            case .micDenied: return "Sin permiso de micrófono"
+            case .audio(let why): return "No pude abrir el micrófono: \(why)"
+            }
+        }
+    }
+
+    /// Lo que oyó: la petición completa (con su nombre), o vacío si solo dijo el nombre.
+    var onHeard: ((String) -> Void)?
+    /// Se oyó el nombre (antes de que acabe de pedir): para mostrar que está atenta.
+    var onWake: (() -> Void)?
+
+    private let lang: String
+    private let useParakeet: Bool
+    private let queue = DispatchQueue(label: "capri.ears2", qos: .userInitiated)
+    private let audio = AVAudioEngine()
+    private var converter: AVAudioConverter?
+    private var running = false
+    private var paused = false
+
+    private var vad: SherpaOnnxVoiceActivityDetectorWrapper?
+    private var spotter: SherpaOnnxKeywordSpotterWrapper?
+    private var parakeet: SherpaOnnxOfflineRecognizer?
+
+    // estado de la escucha (solo en `queue`)
+    private var pending: [Float] = []
+    private var history: [Float] = []        // los últimos ~3 s, para traer el nombre al principio de la petición
+    private var capture: [Float] = []
+    private var capturing = false
+    private var captureStartedAt = 0
+    private var sawSpeech = false
+    private var silentFrames = 0
+    private var frameCount = 0
+    private var quietUntilFrame = 0
+
+    private static let rate = 16_000
+    private static let frame = 512
+    private static let frameMs = 32
+    private static let historyFrames = 94          // ~3 s
+    private static let waitSpeechFrames = 70       // ~2.2 s para que empiece a pedir tras decir el nombre
+    private static let endSilenceFrames = 28       // ~0.9 s de silencio acaba la petición
+    private static let maxCaptureFrames = 440      // ~14 s
+
+    init(lang: String, useParakeet: Bool) {
+        self.lang = lang
+        self.useParakeet = useParakeet
+    }
+
+    var isRunning: Bool { running }
+
+    // MARK: - Arranque y paro
+
+    func start() throws {
+        guard !running else { return }
+        guard let kws = EarsPacks.kws(for: lang), EarsPacks.installed(.silero), EarsPacks.installed(kws) else { throw Failure.notReady }
+        try loadModels(kws: kws)
+
+        let session = AVAudioSession.sharedInstance()
+        do {
+            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth, .mixWithOthers])
+            try session.setActive(true)
+        } catch {
+            throw Failure.audio(error.localizedDescription)
+        }
+        let input = audio.inputNode
+        let format = input.outputFormat(forBus: 0)
+        guard format.sampleRate > 0, let target = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(Self.rate), channels: 1, interleaved: false),
+              let converter = AVAudioConverter(from: format, to: target) else { throw Failure.audio("formato") }
+        self.converter = converter
+        input.removeTap(onBus: 0)
+        input.installTap(onBus: 0, bufferSize: 4096, format: format) { [weak self] buffer, _ in
+            self?.convert(buffer, target: target)
+        }
+        audio.prepare()
+        do {
+            try audio.start()
+        } catch {
+            input.removeTap(onBus: 0)
+            throw Failure.audio(error.localizedDescription)
+        }
+        running = true
+        queue.async { [weak self] in self?.resetState() }
+    }
+
+    func stop() {
+        guard running else { return }
+        running = false
+        audio.inputNode.removeTap(onBus: 0)
+        audio.stop()
+        // el audio de la app vuelve a ser el de antes (solo sonar, mezclándose con lo demás)
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        queue.async { [weak self] in
+            self?.vad = nil
+            self?.spotter = nil
+            self?.parakeet = nil
+        }
+    }
+
+    /// En pausa no oye (Capri está hablando o escribiendo, o hay dictado): se descarta lo que llega.
+    func setPaused(_ value: Bool) {
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.paused = value
+            if value { self.resetState() }
+        }
+    }
+
+    // MARK: - Modelos
+
+    private func loadModels(kws: EarsPackID) throws {
+        var vadConfig = sherpaOnnxVadModelConfig(
+            sileroVad: sherpaOnnxSileroVadModelConfig(model: EarsPacks.path(.silero, "silero_vad.onnx"), threshold: 0.5,
+                                                      minSilenceDuration: 0.3, minSpeechDuration: 0.1, windowSize: 512),
+            sampleRate: Int32(Self.rate), numThreads: 1, provider: "cpu")
+        vad = SherpaOnnxVoiceActivityDetectorWrapper(config: &vadConfig, buffer_size_in_seconds: 30)
+
+        let keywordsURL = EarsPacks.root.appendingPathComponent(lang == "en" ? "keywords-en.txt" : "keywords-es.txt")
+        try? FileManager.default.createDirectory(at: EarsPacks.root, withIntermediateDirectories: true)
+        try Self.keywords(for: lang).write(to: keywordsURL, atomically: true, encoding: .utf8)
+        var kwsConfig = sherpaOnnxKeywordSpotterConfig(
+            featConfig: sherpaOnnxFeatureConfig(sampleRate: Self.rate, featureDim: 80),
+            modelConfig: sherpaOnnxOnlineModelConfig(
+                tokens: EarsPacks.path(kws, "tokens.txt"),
+                transducer: sherpaOnnxOnlineTransducerModelConfig(
+                    encoder: EarsPacks.path(kws, "encoder.int8.onnx"),
+                    decoder: EarsPacks.path(kws, "decoder.int8.onnx"),
+                    joiner: EarsPacks.path(kws, "joiner.int8.onnx")),
+                numThreads: 1, provider: "cpu", debug: 0),
+            keywordsFile: keywordsURL.path, keywordsScore: 2.0, keywordsThreshold: 0.05)
+        spotter = SherpaOnnxKeywordSpotterWrapper(config: &kwsConfig)
+
+        if useParakeet, EarsPacks.installed(.parakeet) {
+            var asr = sherpaOnnxOfflineRecognizerConfig(
+                featConfig: sherpaOnnxFeatureConfig(sampleRate: Self.rate, featureDim: 80),
+                modelConfig: sherpaOnnxOfflineModelConfig(
+                    tokens: EarsPacks.path(.parakeet, "tokens.txt"),
+                    transducer: sherpaOnnxOfflineTransducerModelConfig(
+                        encoder: EarsPacks.path(.parakeet, "encoder.int8.onnx"),
+                        decoder: EarsPacks.path(.parakeet, "decoder.int8.onnx"),
+                        joiner: EarsPacks.path(.parakeet, "joiner.int8.onnx")),
+                    numThreads: 2, provider: "cpu", debug: 0, modelType: "nemo_transducer"),
+                decodingMethod: "greedy_search")
+            parakeet = SherpaOnnxOfflineRecognizer(config: &asr)
+        }
+    }
+
+    /// Las palabras de activación (los mismos que en Android: assets/ears2/keywords-*.txt).
+    private static func keywords(for lang: String) -> String {
+        if lang == "en" {
+            return """
+            ▁HE Y ▁CA P RI :2.0 #0.05 @hey_capri
+            ▁O K ▁CA P RI :2.0 #0.05 @ok_capri
+            ▁HI ▁CA P RI :2.0 #0.05 @hi_capri
+            ▁CA P RI :2.0 #0.05 @capri
+
+            """
+        }
+        return """
+        ▁o ye ▁ca p ri :2.0 #0.05 @oye_capri
+        ▁he y ▁ca p ri :2.0 #0.05 @hey_capri
+        ▁ho la ▁ca p ri :2.0 #0.05 @hola_capri
+        ▁ca p ri :2.0 #0.05 @capri
+        ▁e y ▁ca p ri :2.0 #0.05 @ey_capri
+
+        """
+    }
+
+    // MARK: - Audio
+
+    private func convert(_ buffer: AVAudioPCMBuffer, target: AVAudioFormat) {
+        guard let converter else { return }
+        let ratio = target.sampleRate / buffer.format.sampleRate
+        let capacity = AVAudioFrameCount(Double(buffer.frameLength) * ratio) + 32
+        guard let out = AVAudioPCMBuffer(pcmFormat: target, frameCapacity: capacity) else { return }
+        var supplied = false
+        var error: NSError?
+        converter.convert(to: out, error: &error) { _, status in
+            if supplied {
+                status.pointee = .noDataNow
+                return nil
+            }
+            supplied = true
+            status.pointee = .haveData
+            return buffer
+        }
+        guard error == nil, out.frameLength > 0, let data = out.floatChannelData?[0] else { return }
+        let samples = Array(UnsafeBufferPointer(start: data, count: Int(out.frameLength)))
+        queue.async { [weak self] in self?.feed(samples) }
+    }
+
+    private func resetState() {
+        pending.removeAll(keepingCapacity: true)
+        history.removeAll(keepingCapacity: true)
+        capture.removeAll(keepingCapacity: true)
+        capturing = false
+        sawSpeech = false
+        silentFrames = 0
+        vad?.reset()
+        spotter?.reset()
+    }
+
+    private func feed(_ samples: [Float]) {
+        guard running, !paused else { return }
+        pending.append(contentsOf: samples)
+        while pending.count >= Self.frame {
+            let frame = Array(pending.prefix(Self.frame))
+            pending.removeFirst(Self.frame)
+            handle(frame)
+        }
+    }
+
+    private func handle(_ frame: [Float]) {
+        guard let vad, let spotter else { return }
+        frameCount += 1
+        vad.acceptWaveform(samples: frame)
+        while !vad.isEmpty() { vad.pop() } // (la memoria del VAD no crece)
+        let speaking = vad.isSpeechDetected()
+
+        if capturing {
+            capture.append(contentsOf: frame)
+            if speaking {
+                sawSpeech = true
+                silentFrames = 0
+            } else {
+                silentFrames += 1
+            }
+            let waited = frameCount - captureStartedAt
+            let done = (sawSpeech && silentFrames >= Self.endSilenceFrames)
+                || (!sawSpeech && waited >= Self.waitSpeechFrames)
+                || waited >= Self.maxCaptureFrames
+            if done { finishCapture(nameOnly: !sawSpeech) }
+            return
+        }
+
+        history.append(contentsOf: frame)
+        let keep = Self.historyFrames * Self.frame
+        if history.count > keep { history.removeFirst(history.count - keep) }
+        if frameCount < quietUntilFrame { return }
+
+        spotter.acceptWaveform(samples: frame)
+        var hit = ""
+        while spotter.isReady() {
+            spotter.decode()
+            let result = spotter.getResult()
+            let keyword = result.keyword.trimmingCharacters(in: .whitespaces)
+            if !keyword.isEmpty {
+                hit = keyword
+                spotter.reset()
+                break
+            }
+        }
+        guard !hit.isEmpty else { return }
+        // «capri» a secas, sin nada delante, es la que más se confunde con ruido: se acepta, pero solo con voz detectada
+        if hit == "capri" && !speaking && !sawSpeech { return }
+        capturing = true
+        captureStartedAt = frameCount
+        sawSpeech = speaking
+        silentFrames = 0
+        capture = history
+        DispatchQueue.main.async { [weak self] in self?.onWake?() }
+    }
+
+    private func finishCapture(nameOnly: Bool) {
+        let samples = capture
+        capturing = false
+        capture.removeAll(keepingCapacity: true)
+        history.removeAll(keepingCapacity: true)
+        vad?.reset()
+        spotter?.reset()
+        quietUntilFrame = frameCount + 60 // ~2 s sin oír de nuevo, para no repetirse
+        if nameOnly {
+            DispatchQueue.main.async { [weak self] in self?.onHeard?("") }
+            return
+        }
+        let lang = self.lang
+        if let parakeet {
+            let text = parakeet.decode(samples: samples, sampleRate: Self.rate).text.trimmingCharacters(in: .whitespacesAndNewlines)
+            deliver(text)
+        } else {
+            Task { [weak self] in
+                let text = await EarsEngine.appleTranscribe(samples, lang: lang)
+                self?.queue.async { self?.deliver(text) }
+            }
+        }
+    }
+
+    private func deliver(_ text: String) {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { return }
+        // si el texto no trae su nombre, se le pone (el detector ya oyó que la llamaste)
+        let named = clean.lowercased().contains("capri")
+        let heard = named ? clean : "Capri, \(clean)"
+        DispatchQueue.main.async { [weak self] in self?.onHeard?(heard) }
+    }
+
+    // MARK: - Reconocimiento de Apple (teléfonos con poca memoria)
+
+    private static func appleTranscribe(_ samples: [Float], lang: String) async -> String {
+        guard await AppleSpeechRecognizer.requestSpeechAuthorization(),
+              let recognizer = SFSpeechRecognizer(locale: Locale(identifier: lang == "en" ? "en-US" : "es-MX")),
+              recognizer.isAvailable,
+              let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(rate), channels: 1, interleaved: false),
+              let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)),
+              let channel = buffer.floatChannelData?[0] else { return "" }
+        for (i, s) in samples.enumerated() { channel[i] = s }
+        buffer.frameLength = AVAudioFrameCount(samples.count)
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = false
+        if recognizer.supportsOnDeviceRecognition { request.requiresOnDeviceRecognition = true }
+        request.append(buffer)
+        request.endAudio()
+        return await withCheckedContinuation { (cont: CheckedContinuation<String, Never>) in
+            var done = false
+            recognizer.recognitionTask(with: request) { result, error in
+                if done { return }
+                if let result, result.isFinal {
+                    done = true
+                    cont.resume(returning: result.bestTranscription.formattedString)
+                } else if error != nil {
+                    done = true
+                    cont.resume(returning: "")
+                }
+            }
+        }
+    }
+}

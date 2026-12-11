@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.15.10
+
+- **✨ Novità**
+- **«Ehi Capri» su iPhone:** ora Capri sente il suo nome mentre la chat è aperta, senza toccare nulla, con il nuovo motore vocale. Si attiva in Impostazioni voce › Le sue orecchie (l'orecchio neurale è subito sotto); l'app lo propone anche all'apertura. I modelli non sono nell'app: si scaricano via Wi-Fi solo se vuoi, per spagnolo e inglese.
+
 ## 1.15.9
 
 - **✨ Novità**

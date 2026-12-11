@@ -349,9 +349,7 @@ struct VoiceSettingsView: View {
             pageHeader("Sus oídos", "«Capri, …», solo tu voz y el ruido de tu alrededor.")
             VoiceCard(accent: Hud.green) {
                 VoiceHow(VoiceText.earsNote)
-                VoiceSoonBlock("Escucha pasiva («Oye Capri»)", "Un modelo pequeño en tu teléfono escucha solo su nombre: sin pitidos y sin que el micrófono se prenda y se apague. Se descarga una vez por idioma (unos 40 MB) con Wi-Fi.") {
-                    EmptyView()
-                }
+                EarsControlsBlock(language: language)
                 VoiceSoonBlock("Solo mi voz", "Al activarlo aprende tu voz: dile «Capri, hola» 3 veces, cerca del teléfono y sin tele ni videos sonando. Hasta que te conozca, ignora a todos. Se queda en tu teléfono.") {
                     EmptyView()
                 }

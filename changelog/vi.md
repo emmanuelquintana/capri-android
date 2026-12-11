@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.15.10
+
+- **✨ Có gì mới**
+- **“Này Capri” trên iPhone:** giờ Capri nghe được tên mình khi mở chat, không cần chạm gì, với công cụ giọng nói mới. Bật trong Cài đặt giọng nói › Đôi tai của cô ấy (tai thần kinh nằm ngay bên dưới); ứng dụng cũng gợi ý khi bạn mở. Mô hình không nằm trong ứng dụng: chỉ tải qua Wi-Fi khi bạn muốn, cho tiếng Tây Ban Nha và tiếng Anh.
+
 ## 1.15.9
 
 - **✨ Có gì mới**

@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.10
+
+- **✨ Nouveautés**
+- **« Hey Capri » sur iPhone :** Capri entend désormais son nom quand le chat est ouvert, sans rien toucher, avec le nouveau moteur vocal. Active-le dans Réglages vocaux › Ses oreilles (l'oreille neuronale est juste en dessous) ; l'app te le propose aussi à l'ouverture. Les modèles ne sont pas dans l'app : ils se téléchargent en Wi-Fi seulement si tu le veux, en espagnol et en anglais.
+
 ## 1.15.9
 
 - **✨ Nouveautés**

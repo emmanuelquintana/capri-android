@@ -84,6 +84,9 @@ jobs:
       - name: Pruebas de CapriCore (Swift Package)
         run: swift test --package-path ios/CapriCore
 
+      - name: Bajar sherpa-onnx (oído neuronal)
+        run: tools/ears2/fetch-sherpa-ios.sh
+
       - name: Instalar xcodegen y generar el proyecto
         working-directory: ios
         run: |

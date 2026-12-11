@@ -47,6 +47,15 @@ final class ChatViewModel: ObservableObject {
         }
     }
 
+    /// Lo que oyó el oído neuronal («Capri, …»): se manda como si lo hubieras escrito. Vacío = solo dijo su nombre.
+    func heard(_ text: String) {
+        guard !isStreaming, !isListening else { return }
+        let said = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !said.isEmpty else { return }
+        draft = said
+        send()
+    }
+
     func send() {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isStreaming else { return }

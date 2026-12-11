@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.10
+
+- **✨ What's new**
+- **“Hey Capri” on iPhone:** Capri now hears her name while the chat is open, hands-free, with the new voice engine. Turn it on in Voice settings › Her ears (the neural ear is right below it); the app also offers it when you open it. The models don't come inside the app: they download over Wi-Fi only if you want them, in Spanish and English.
+
 ## 1.15.9
 
 - **✨ What's new**

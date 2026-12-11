@@ -10,6 +10,8 @@ struct ChatView: View {
     @StateObject private var vm = ChatViewModel()
     /// Para que el chip se actualice si cambia el proveedor en Ajustes.
     @ObservedObject private var config = AppConfig.shared
+    @ObservedObject private var ears = EarsController.shared
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showCommands = false
     /// 📷: la hoja «Cámara» / «Fotos»; luego la cámara, Fotos o el selector de archivos (📎).
     @State private var showSource = false
@@ -54,9 +56,20 @@ struct ChatView: View {
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             vm.attach()
+            ears.setAppLanguage(model.settings.language)
+            ears.onHeard = { [weak vm] text in vm?.heard(text) }
+            ears.setChatVisible(scenePhase == .active)
         }
         .onDisappear {
             vm.stopListening()
+            ears.onHeard = nil
+            ears.setChatVisible(false)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            ears.setChatVisible(phase == .active)
+        }
+        .onChange(of: vm.isStreaming || vm.isListening) { _, busy in
+            ears.setChatBusy(busy)
         }
         .sheet(isPresented: $showCommands) {
             CommandsSheet()

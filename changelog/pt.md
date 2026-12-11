@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.10
+
+- **✨ Novidades**
+- **“Oi Capri” no iPhone:** agora a Capri ouve o nome dela com o chat aberto, sem você tocar em nada, com o novo motor de voz. Ative em Ajustes de voz › Seus ouvidos (o ouvido neural fica logo abaixo); o app também oferece ao abrir. Os modelos não vêm no app: são baixados por Wi-Fi só se você quiser, em espanhol e inglês.
+
 ## 1.15.9
 
 - **✨ Novidades**

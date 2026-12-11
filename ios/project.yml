@@ -63,15 +63,23 @@ targets:
         product: Copus
       - package: ZIPFoundation
         product: ZIPFoundation
+      # sherpa-onnx + onnxruntime (oído neuronal): las baja tools/ears2/fetch-sherpa-ios.sh a ios/Frameworks (no se suben al repo)
+      - framework: Frameworks/sherpa-onnx.xcframework
+        embed: false
+      - framework: Frameworks/onnxruntime.xcframework
+        embed: false
     settings:
       base:
+        SWIFT_OBJC_BRIDGING_HEADER: Capri/Ears/Capri-Bridging-Header.h
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/Frameworks/sherpa-headers"
+        OTHER_LDFLAGS: "$(inherited) -lc++"
         PRODUCT_BUNDLE_IDENTIFIER: io.github.emmanuelquintana.capri.ios
         PRODUCT_NAME: Capri
         # el ejecutable no puede llamarse «Capri»: chocaría con la carpeta de recursos «capri» (sistema de archivos sin distinción de mayúsculas)
         EXECUTABLE_NAME: CapriApp
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        MARKETING_VERSION: 1.15.9
+        MARKETING_VERSION: 1.15.10
         CURRENT_PROJECT_VERSION: 1
         INFOPLIST_FILE: Capri/Info.plist
         GENERATE_INFOPLIST_FILE: NO

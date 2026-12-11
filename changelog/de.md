@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.10
+
+- **✨ Neu**
+- **„Hey Capri“ auf dem iPhone:** Capri hört jetzt ihren Namen, solange der Chat offen ist, ohne dass du etwas antippst, mit dem neuen Sprachmotor. Aktivierung unter Spracheinstellungen › Ihre Ohren (das neuronale Ohr steht direkt darunter); die App bietet es auch beim Öffnen an. Die Modelle sind nicht in der App: Sie werden nur auf Wunsch per WLAN geladen, für Spanisch und Englisch.
+
 ## 1.15.9
 
 - **✨ Neuigkeiten**

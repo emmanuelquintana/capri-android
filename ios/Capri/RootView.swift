@@ -59,6 +59,9 @@ struct RootView: View {
     @AppStorage("capri.nativeStage") private var nativeStage = false
     /// La bienvenida de la primera vez (como OnboardingActivity en Android).
     @State private var showWelcome = OnboardingView.shouldShow
+    /// La oferta del oído neuronal («Oye Capri»), una vez al abrir si aún no lo tiene.
+    @State private var showEarsOffer = false
+    @EnvironmentObject private var appModel: AppModel
 
     private var tabs: [PillTab] {
         AppTab.allCases.map { PillTab(id: $0.rawValue, icon: $0.icon, title: $0.title) }
@@ -100,6 +103,20 @@ struct RootView: View {
         }
         .sheet(item: $navigator.sheet) { sheet in
             sheetContent(sheet)
+        }
+        .task {
+            // espera a que se cierre la bienvenida de la primera vez
+            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            let ears = EarsController.shared
+            ears.setAppLanguage(appModel.settings.language)
+            if !showWelcome, ears.shouldOffer() { showEarsOffer = true }
+        }
+        .alert("Motor de voz nuevo", isPresented: $showEarsOffer) {
+            Button("Sí, bajarlo") { EarsController.shared.offerAccepted() }
+            Button("Más tarde") { EarsController.shared.offerLater() }
+            Button("No, gracias", role: .cancel) { EarsController.shared.offerNever() }
+        } message: {
+            Text("Capri ya puede oír su nombre sin que toques nada: dile «Oye Capri» con el chat abierto. Hay que bajar unos modelos con Wi-Fi (unos \(max(EarsController.shared.needMb, 1)) MB). ¿Lo bajo?")
         }
     }
 

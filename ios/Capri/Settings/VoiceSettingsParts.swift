@@ -22,7 +22,7 @@ enum VoiceText {
     static let fidelityNote = "En iPhone, su voz neuronal llega pronto: por ahora este modo responde por escrito."
     /// Lo que de verdad hace hoy el motor de iPhone para sus respuestas.
     static let answerNote = "En iPhone hoy dice sus frases grabadas, habla con la voz de la nube si la pones, o con la voz del teléfono."
-    static let earsNote = "Sus oídos (escuchar y «Oye Capri») todavía no existen en iPhone. Estas opciones llegan pronto y por ahora están apagadas."
+    static let earsNote = "«Oye Capri» ya funciona en iPhone con el chat abierto. Lo demás de sus oídos (solo mi voz, micrófono, ruido) llega pronto y por ahora está apagado."
 }
 
 /// Una opción de una elección en chips.

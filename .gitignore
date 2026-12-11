@@ -8,3 +8,4 @@ tools/preview/out/
 *.jks
 *.keystore
 app/src/main/jniLibs/
+ios/Frameworks/

@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.10
+
+- **✨ Novedades**
+- **«Oye Capri» en iPhone:** ahora Capri oye su nombre con el chat abierto, sin que toques nada, con el motor de voz nuevo. Se activa en Ajustes de voz › Sus oídos (justo ahí debajo está el Oído neuronal) y te lo ofrece al abrir la app. Los modelos no vienen en la app: se bajan con Wi-Fi solo si tú quieres, en español e inglés.
+
 ## 1.15.9
 
 - **✨ Novedades**
