@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.2
+
+- **🛠 Corrections**
+- **Chat :** l’en-tête ne se tasse plus sur les petits écrans : « CAPRI » et son état se lisent en entier, et les boutons caméra, fichier, recherche et aide passent sur leur propre ligne.
+
 ## 1.15.1
 
 - **🛠️ Bugs corrigés**

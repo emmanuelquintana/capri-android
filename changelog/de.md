@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.2
+
+- **🛠 Behobene Fehler**
+- **Chat:** Die Kopfzeile wird auf kleinen Bildschirmen nicht mehr gequetscht: „CAPRI“ und ihr Status sind vollständig lesbar, und die Tasten für Kamera, Datei, Suche und Hilfe sitzen in einer eigenen Zeile.
+
 ## 1.15.1
 
 - **🛠️ Behobene Fehler**

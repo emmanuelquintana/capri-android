@@ -58,25 +58,32 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             setPadding(ui.dpi(3), ui.dpi(3), ui.dpi(6), ui.dpi(6))
             ui.face("grin")?.let { setImageBitmap(it) }
         }
+        // (1.15.2, Emma: «CAPRI» one letter per line) the four buttons are 176 dp wide: on a phone they left the name
+        // almost nothing, so below 480 dp they go to a row of their own and the name, her state and the face keep the room
+        val btns = ui.row()
+        val narrow = a.resources.configuration.screenWidthDp < 480
         head.addView(headFace, LinearLayout.LayoutParams(ui.dpi(52), ui.dpi(52)))
         head.addView(ui.col().apply {
             setPadding(ui.dpi(12), 0, 0, 0)
-            addView(ui.text("CAPRI", 26f, Hud.YELLOW, ui.head).apply { letterSpacing = 0.06f; includeFontPadding = false })
-            statusLine = ui.text("", 11f, Hud.GREEN, ui.mono).apply { letterSpacing = 0.1f }
+            minimumWidth = ui.dpi(96)
+            addView(ui.text("CAPRI", 26f, Hud.YELLOW, ui.head).apply { letterSpacing = 0.06f; includeFontPadding = false; setSingleLine(true) })
+            statusLine = ui.text("", 11f, Hud.GREEN, ui.mono).apply {
+                letterSpacing = 0.1f; maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END
+            }
             addView(statusLine)
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         // (1.12.0, community: "subir archivos tipo PDF, Word…") a file for her: a PDF, a Word file, a picture, a video,
         // a song; she opens her chat over your screen and answers about it
         // (1.13.0, community: "una opción tipo Google Lens para el chat… tomar fotos, traducir") the camera: a picture taken now goes to her
         // like any other, and she answers about it (what it is, a translation of what it says, how to solve it)
-        head.addView(ui.text("📷", 18f, Hud.YELLOW, ui.head).apply {
+        btns.addView(ui.text("📷", 18f, Hud.YELLOW, ui.head).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             contentDescription = a.getString(R.string.chat_camera)
             isClickable = true
             setOnClickListener { (a as? MainActivity)?.takeForHer() }
         }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
-        head.addView(ui.text("📎", 18f, Hud.YELLOW, ui.head).apply {
+        btns.addView(ui.text("📎", 18f, Hud.YELLOW, ui.head).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             contentDescription = a.getString(R.string.chat_attach)
@@ -85,7 +92,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         // (1.12.0, community: "que en el historial de chats pudieras buscar los mensajes, como WhatsApp") your history,
         // with its search, one tap from her chat
-        head.addView(ui.text("⌕", 20f, Hud.YELLOW, ui.head).apply {
+        btns.addView(ui.text("⌕", 20f, Hud.YELLOW, ui.head).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             contentDescription = a.getString(R.string.you_chatlog_open)
@@ -93,14 +100,22 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             setOnClickListener { PageActivity.open(a, "chatlog") }
         }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         // what you can ask her (the old «Comandos» tab)
-        head.addView(ui.text("?", 18f, Hud.YELLOW, ui.head).apply {
+        btns.addView(ui.text("?", 18f, Hud.YELLOW, ui.head).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             contentDescription = a.getString(R.string.chat_help)
             isClickable = true
             setOnClickListener { help() }
         }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)))
-        root.addView(head)
+        if (narrow) {
+            root.addView(head)
+            root.addView(btns, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
+                leftMargin = ui.dpi(20); bottomMargin = ui.dpi(10)
+            })
+        } else {
+            head.addView(btns)
+            root.addView(head)
+        }
         // (1.12.0, Emma: "un select para saber si quiere que hable con la IA conectada o local") which AI answers her
         // here (the same one as her bubble chat): tap to pick another of the ones you set up
         aiChip = ui.text("", 11f, Hud.YELLOW, ui.mono).apply {

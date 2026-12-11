@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.15.2
+
+- **🛠 Lỗi đã sửa**
+- **Chat:** phần đầu trang không còn bị dồn chật trên màn hình nhỏ: «CAPRI» và trạng thái của cô ấy hiện đầy đủ, còn các nút máy ảnh, tệp, tìm kiếm và trợ giúp chuyển xuống một hàng riêng.
+
 ## 1.15.1
 
 - **🛠️ Lỗi đã sửa**

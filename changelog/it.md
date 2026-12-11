@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.15.2
+
+- **🛠 Errori corretti**
+- **Chat:** l’intestazione non si schiaccia più sugli schermi piccoli: «CAPRI» e il suo stato si leggono per intero e i pulsanti di fotocamera, file, ricerca e aiuto passano su una riga a parte.
+
 ## 1.15.1
 
 - **🛠️ Bug corretti**
