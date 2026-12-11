@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.9
+
+- **✨ Nouveautés**
+- **Alertes de nouveautés:** quand de nouvelles actualités ou avancées de Capri sortent, tu reçois une notification (touche-la pour ouvrir la cloche) et, si Capri est à l’écran, elle te le dit : « Emmanuel a publié des nouveautés, va les voir dans l’appli ».
+
 ## 1.15.3
 
 - **✨ Nouveautés**

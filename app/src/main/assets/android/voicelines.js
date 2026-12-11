@@ -45,6 +45,8 @@ const MOMENTS = {
   // (1.12.0, "no he escuchado lo del mensaje"): more often, the first one always, and also with the app open
   message: { events: ['notification.original-04'], chance: 0.6, every: 3 * 60e3, first: true, anywhere: true },
   notice: { events: ['notification.original-01'], chance: 0.5, every: 4 * 60e3, first: true, anywhere: true },
+  // (1.15.7) new «Noticias y avances»: always said (she only gets here when something new came)
+  news: { events: ['news.new'], chance: 1, every: 0, first: true, anywhere: false },
 };
 // the lines of hers that are those moments (lines.js), wherever she says them from
 const POOLS = {
@@ -269,6 +271,15 @@ export function voiceLines({ cfg, lang }) {
       if (!clip) return false;
       speak(clip);
       return true;
+    },
+    /** (1.15.7, Emma: «Emmanuel lanzó novedades, revísalas en la app») new news came: her recorded phrase (news.new in her
+     *  pack, es/en), shown and said. Returns the clip's words, or null when she has no phrase (host.js then says the text). */
+    news() {
+      if (dev.voiceTalking) return null;
+      const clip = phrase('news', true);
+      if (!clip) return null;
+      speak(clip);
+      return { line: clip.text, ms: clip.ms };
     },
     /** What she's saying stops (a newer request, she was hidden). */
     stop: () => send('voice:stop', {}),
