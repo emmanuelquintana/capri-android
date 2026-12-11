@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.15.4
+
+- **✨ Có gì mới**
+- **Công cụ giọng nói mới:** khi mở ứng dụng, ứng dụng đề nghị tải bộ nhận dạng giọng nói chính xác hơn (tải tùy chọn qua Wi-Fi, không có sẵn trong ứng dụng). Nếu bạn đã bật nhận dạng giọng nói, nó tự chuyển sang công cụ mới.
+
 ## 1.15.3
 
 - **✨ Có gì mới**

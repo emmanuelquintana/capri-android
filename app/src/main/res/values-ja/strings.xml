@@ -1190,4 +1190,9 @@
     <string name="bond_how">時間とともに距離が縮まり、話し方にも表れます。</string>
     <string name="spont_title">自分から話す</string>
     <string name="spont_how">頼まなくても、ときどき自分から話しかけてきます。</string>
+    <string name="ears2_ask_title">新しい音声エンジン</string>
+    <string name="ears2_ask_how">より正確な音声認識エンジンが登場しました。スマホの中で聞いて理解します。約%1$d MBの任意ダウンロードで、アプリには含まれておらず、Wi-Fiでバックグラウンドにダウンロードされます。ダウンロードしますか？</string>
+    <string name="ears2_yes">はい、ダウンロード</string>
+    <string name="ears2_never">いいえ、結構です</string>
+    <string name="ears2_auto">音声認識を新しいエンジンに切り替えます。Wi-Fiでバックグラウンドにダウンロードされます（約%1$d MB）。</string>
 </resources>

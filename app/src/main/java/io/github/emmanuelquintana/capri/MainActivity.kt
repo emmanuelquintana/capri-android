@@ -425,7 +425,7 @@ class MainActivity : Activity() {
         askContactsIfWanted(intent)
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
-        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce()) inviteOnce() }, 1500)
+        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !ears2AskOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
     }
@@ -2684,13 +2684,63 @@ class MainActivity : Activity() {
         return true
     }
 
+    /**
+     * (1.15.4, Emma) El motor de reconocimiento nuevo («oído neuronal», ears2/): al iniciar, si no lo tienes, te ofrece bajarlo;
+     * y si ya tenías el reconocimiento de voz activado, se te pasa solo al nuevo (una vez; la descarga es dentro de la app y
+     * por Wi-Fi, nunca va en el APK). Si lo apagas después en Ajustes, se respeta.
+     */
+    private fun ears2AskOnce(): Boolean {
+        val prefs = getSharedPreferences("app", MODE_PRIVATE)
+        if (wantsUpdate || !Ears2.supported() || !Lang.current(this).startsWith("es")) return false
+        val store = Store(this)
+        // 1) ya usaba el reconocimiento de voz: pasa al nuevo automáticamente (una sola vez)
+        if (!prefs.getBoolean("ears2Migrated", false)) {
+            prefs.edit().putBoolean("ears2Migrated", true).apply()
+            if (Ears.enabled(this)) {
+                if (!store.configFlag("ears2", false)) CapriSettings.set(this, "ears2", true)
+                CapriService.current?.ears?.restartPassive()
+                if (!Ears2.installedAll(this)) {
+                    Toast.makeText(this, getString(R.string.ears2_auto, Ears2.sizeMb()), Toast.LENGTH_LONG).show()
+                    Ears2.download(this, anyNetwork = false) { CapriService.current?.ears?.restartPassive(); runOnUiThread { showNeural() } }
+                }
+                return false
+            }
+        }
+        // 2) no lo tiene: la pregunta (más tarde la repite a la semana; «No, gracias» no vuelve)
+        if (Ears2.installedAll(this) || store.configFlag("ears2", false)) return false
+        val now = System.currentTimeMillis()
+        if (prefs.getBoolean("ears2Never", false) || now < prefs.getLong("ears2AskAfter", 0L)) return false
+        prefs.edit().putLong("ears2AskAfter", now + 7L * 24 * 3600 * 1000).apply()
+        val dialog = android.app.Dialog(this)
+        val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
+            addView(ui.label(getString(R.string.ears2_ask_title)))
+            addView(ui.text(getString(R.string.ears2_ask_how, Ears2.sizeMb()), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+            addView(ui.button(getString(R.string.ears2_yes), Ui.Kind.MAIN) {
+                dialog.dismiss()
+                CapriSettings.set(this@MainActivity, "ears2", true)
+                CapriService.current?.ears?.restartPassive()
+                Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, Ears2.sizeMb()), Toast.LENGTH_LONG).show()
+                Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive(); runOnUiThread { showNeural() } }
+            }, ui.block(12))
+            addView(ui.button(getString(R.string.community_later), Ui.Kind.LINE) { dialog.dismiss() }, ui.block(8))
+            addView(ui.button(getString(R.string.ears2_never), Ui.Kind.LINE) { dialog.dismiss(); prefs.edit().putBoolean("ears2Never", true).apply() }, ui.block(8))
+        }
+        val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(pad)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
+        dialog.show()
+        return true
+    }
+
     /** (1.11.0) Once per tour (its id in tour.json), after an update: "¿Quieres conocer lo nuevo?", then her tour. */
     private fun tourOnce(force: Boolean = false): Boolean {
         val prefs = getSharedPreferences("app", MODE_PRIVATE)
         val (id, steps) = Tour.load(this) ?: return false
         if (!force && (wantsUpdate || prefs.getString("tourSeen", null) == id)) return false
         prefs.edit().putString("tourSeen", id).apply()
-        val after = { if (!isFinishing && !offerVoiceOnce()) xmasAskOnce() }
+        val after = { if (!isFinishing && !offerVoiceOnce() && !xmasAskOnce()) ears2AskOnce() }
         val dialog = android.app.Dialog(this)
         val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
             addView(ui.label(getString(R.string.tour_ask_title)))

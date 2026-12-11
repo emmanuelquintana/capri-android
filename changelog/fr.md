@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.4
+
+- **✨ Nouveautés**
+- **Nouveau moteur vocal :** à l’ouverture, l’application te propose de télécharger la reconnaissance vocale plus précise (téléchargement facultatif, en Wi-Fi, pas dans l’application). Si la reconnaissance vocale était déjà activée, elle passe toute seule au nouveau moteur.
+
 ## 1.15.3
 
 - **✨ Nouveautés**

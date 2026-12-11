@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.4
+
+- **✨ Neu**
+- **Neue Sprach-Engine:** Beim Öffnen der App wird dir der Download der genaueren Spracherkennung angeboten (optional, per WLAN, nicht in der App enthalten). Wenn die Spracherkennung schon aktiv war, wechselt sie von selbst zur neuen Engine.
+
 ## 1.15.3
 
 - **✨ Neuigkeiten**
