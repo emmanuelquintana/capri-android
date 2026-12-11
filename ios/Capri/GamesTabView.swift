@@ -26,9 +26,12 @@ struct GamesTabView: View {
         GameTile(id: "react", icon: "⚡", name: "Reflejos", isNew: false),
         GameTile(id: "guess", icon: "#", name: "Adivina el número", isNew: false),
         GameTile(id: "hilo", icon: "⇅", name: "Mayor o menor", isNew: false),
-        GameTile(id: "gifts", icon: "✦", name: "Atrapa regalos", isNew: true),
-        GameTile(id: "merge", icon: "▦", name: "Fusión", isNew: true),
-        GameTile(id: "dice", icon: "⚄", name: "Carrera de dados", isNew: true),
+        GameTile(id: "gifts", icon: "✦", name: "Atrapa regalos", isNew: false),
+        GameTile(id: "merge", icon: "▦", name: "Fusión", isNew: false),
+        GameTile(id: "dice", icon: "⚄", name: "Carrera de dados", isNew: false),
+        GameTile(id: "hack", icon: "⌬", name: "Hackeo", isNew: true),
+        GameTile(id: "snake", icon: "∿", name: "Cable neural", isNew: true),
+        GameTile(id: "lights", icon: "☼", name: "Apagón", isNew: true),
     ]
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)

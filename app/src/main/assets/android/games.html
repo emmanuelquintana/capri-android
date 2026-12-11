@@ -191,6 +191,35 @@
     .merge__cell.is-10, .merge__cell.is-11 { background: var(--g-red); color: #fffef4; box-shadow: 0 0 16px var(--g-red); }
     .dice__goal { text-align: center; font: 600 13px var(--font-mono); letter-spacing: 0.1em; color: var(--g-green); }
     .dice__turn { text-align: center; font: 600 16px var(--font-mono); color: var(--yellow); letter-spacing: 0.06em; }
+    /* (1.15.0) Hackeo, Cable neural, Apagón */
+    /* (1.15.0) Hackeo (Mastermind), Apagón (Lights Out); Cable neural uses .pong */
+    .hack { width: min(100%, 360px); margin: 10px auto; }
+    .hack__hist { display: grid; gap: 6px; max-height: 200px; overflow-y: auto; margin-bottom: 12px; }
+    .hack__row { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 10px; background: #14131c; box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.25); }
+    .hack__cell { display: grid; place-items: center; width: 34px; height: 34px; font: 700 20px/1 var(--font-mono); text-shadow: 0 0 8px currentColor; background: rgba(0, 240, 255, 0.06); }
+    .hack__fb { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; font: 700 18px/1 var(--font-mono); letter-spacing: 0.08em; }
+    .hack__fb .is-exact { color: var(--g-green); text-shadow: 0 0 8px var(--g-green); }
+    .hack__fb .is-near { color: var(--yellow); text-shadow: 0 0 6px rgba(252, 238, 8, 0.6); }
+    .hack__fb .is-none { color: var(--g-cyan); opacity: 0.6; }
+    .hack__slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .hack__slot { aspect-ratio: 1; min-height: 44px; padding: 0; border: 0; display: grid; place-items: center; background: var(--g-panel); color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.35); font-size: 30px; line-height: 1; }
+    .hack__slot.is-sel { box-shadow: inset 0 0 0 2px var(--yellow), 0 0 14px rgba(252, 238, 8, 0.45); }
+    .hack__slot:disabled { opacity: 0.6; }
+    .hack__pal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .hack__key { aspect-ratio: 1; min-height: 44px; padding: 0; border: 0; background: rgba(0, 240, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.4);
+      font-size: 22px; line-height: 1; }
+    .hack__key:active { transform: translate(1px, 1px); }
+    .hack__key:disabled { opacity: 0.35; }
+
+    /* (1.15.0) Apagón: a 5x5 board; lit lights show her face */
+    .lights { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: min(100%, 360px); margin: 10px auto; }
+    .lights__cell { aspect-ratio: 1; min-height: 44px; padding: 0; border: 0; background: var(--g-panel); box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.35);
+      transition: box-shadow 120ms ease-out, transform 80ms; }
+    .lights__cell:active { transform: scale(0.94); }
+    .lights__cell.is-on { background: var(--g-panel) url(../capri/assets/capri/capri-face.png) center / 72% no-repeat; box-shadow: inset 0 0 0 2px var(--g-green), 0 0 14px rgba(54, 255, 122, 0.55); animation: pop 200ms ease-out; }
+    .lights__cell:disabled { cursor: default; }
+    @media (prefers-reduced-motion: reduce) { .lights__cell.is-on { animation: none; } }
     @media (prefers-reduced-motion: reduce) { .card, .her img.is-new, .rps__hand.is-pop, .ttt__cell.is-o, .her-body.is-new, body::before { animation: none; } .stamp { animation: none; opacity: 0; } }
   </style>
 </head>
