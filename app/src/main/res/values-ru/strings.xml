@@ -932,7 +932,7 @@
     <string name="settings_no_results">Настройки не найдены.</string>
     <!-- 1.13.0: community suggestions -->
     <string name="treat_title">Как она к тебе относится</string>
-    <string name="p_treat_how">Твои местоимения, её характер и мелочи</string>
+    <string name="p_treat_how">Твои местоимения и мелочи</string>
     <string name="pron_title">Твои местоимения</string>
     <string name="pron_how">Как она говорит о тебе. «Не предполагать» — не гадать по имени или голосу.</string>
     <string name="pron_auto">Не предполагать</string>
@@ -941,7 +941,7 @@
     <string name="pron_they">Они / нейтрально</string>
     <string name="pron_none">Только имя</string>
     <string name="pers_title">Её характер</string>
-    <string name="pers_how">Как она ведёт себя с тобой. Добавляется к тому, какая она уже есть.</string>
+    <string name="pers_how">Выбирай сколько хочешь: они смешиваются. Если не выбрано ничего, она просто сама собой.</string>
     <string name="pers_default">Обычный</string>
     <string name="pers_tender">Нежная</string>
     <string name="pers_tsundere">Цундере</string>
@@ -1193,4 +1193,23 @@
     <string name="bell_title">Новое</string>
     <string name="bell_desc">Новости и обновления</string>
     <string name="bell_none">Пока ничего нового</string>
+    <string name="g_persona">Характер Капри</string>
+    <string name="g_persona_how">Её характеры, настроение и ваша близость</string>
+    <string name="persona_mood">Её настроение сейчас</string>
+    <string name="persona_mood_how">Полосы меняются в реальном времени в зависимости от того, как ты с ней обращаешься.</string>
+    <string name="mood_joy">Радость</string>
+    <string name="mood_anger">Злость</string>
+    <string name="mood_sad">Грусть</string>
+    <string name="mood_bored">Скука</string>
+    <string name="mood_bond">Связь с тобой</string>
+    <string name="mood_off">Собственное настроение выключено (ниже): полосы не двигаются.</string>
+    <string name="pers_bossy">Властная</string>
+    <string name="pers_curious">Любопытная</string>
+    <string name="pers_jealous">Ревнивая</string>
+    <string name="pers_joker">Шутница</string>
+    <string name="pers_dramatic">Драматичная</string>
+    <string name="bond_title">Связь</string>
+    <string name="bond_how">Со временем она становится ближе к тебе, и это слышно в её речи.</string>
+    <string name="spont_title">Говорит сама</string>
+    <string name="spont_how">Она сама начинает разговор и время от времени что-то говорит без просьбы.</string>
 </resources>

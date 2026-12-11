@@ -925,7 +925,7 @@
     <string name="settings_no_results">Aucun réglage correspondant.</string>
     <!-- 1.13.0: community suggestions -->
     <string name="treat_title">Comment elle te traite</string>
-    <string name="p_treat_how">Tes pronoms, sa personnalité et quelques petits détails</string>
+    <string name="p_treat_how">Tes pronoms et quelques petits détails</string>
     <string name="pron_title">Tes pronoms</string>
     <string name="pron_how">Comment elle parle de toi. « Ne pas supposer » évite de deviner d\'après ton prénom ou ta voix.</string>
     <string name="pron_auto">Ne pas supposer</string>
@@ -934,7 +934,7 @@
     <string name="pron_they">Iel</string>
     <string name="pron_none">Prénom seulement</string>
     <string name="pers_title">Sa personnalité</string>
-    <string name="pers_how">Comment elle se comporte avec toi. S\'ajoute à ce qu\'elle est déjà.</string>
+    <string name="pers_how">Choisis-en autant que tu veux : elles se mélangent. Aucune, et elle reste elle-même.</string>
     <string name="pers_default">Normale</string>
     <string name="pers_tender">Tendre</string>
     <string name="pers_tsundere">Tsundere</string>
@@ -1186,4 +1186,23 @@
     <string name="bell_title">Nouveautés</string>
     <string name="bell_desc">Nouveautés et mises à jour</string>
     <string name="bell_none">Rien de neuf pour l\'instant</string>
+    <string name="g_persona">Personnalité de Capri</string>
+    <string name="g_persona_how">Ses personnalités, son humeur et votre complicité</string>
+    <string name="persona_mood">Son humeur en ce moment</string>
+    <string name="persona_mood_how">Des barres qui bougent en direct selon la façon dont tu la traites.</string>
+    <string name="mood_joy">Joie</string>
+    <string name="mood_anger">Colère</string>
+    <string name="mood_sad">Tristesse</string>
+    <string name="mood_bored">Ennui</string>
+    <string name="mood_bond">Lien avec toi</string>
+    <string name="mood_off">L\'humeur propre est désactivée (plus bas) : les barres ne bougent pas.</string>
+    <string name="pers_bossy">Autoritaire</string>
+    <string name="pers_curious">Curieuse</string>
+    <string name="pers_jealous">Jalouse</string>
+    <string name="pers_joker">Blagueuse</string>
+    <string name="pers_dramatic">Dramatique</string>
+    <string name="bond_title">Lien</string>
+    <string name="bond_how">Elle se rapproche de toi avec le temps, et ça se voit dans sa façon de parler.</string>
+    <string name="spont_title">Parle d\'elle-même</string>
+    <string name="spont_how">Elle lance des discussions et dit des choses de temps en temps sans qu\'on le lui demande.</string>
 </resources>

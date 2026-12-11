@@ -925,7 +925,7 @@
     <string name="settings_no_results">No hay ajustes que coincidan.</string>
     <!-- 1.13.0: community suggestions -->
     <string name="treat_title">Cómo te trata</string>
-    <string name="p_treat_how">Tus pronombres, su personalidad y algunos detalles</string>
+    <string name="p_treat_how">Tus pronombres y algunos detalles</string>
     <string name="pron_title">Tus pronombres</string>
     <string name="pron_how">Cómo se refiere a ti. «No suponer» evita adivinar por tu nombre o tu voz.</string>
     <string name="pron_auto">No suponer</string>
@@ -934,7 +934,7 @@
     <string name="pron_they">Elle</string>
     <string name="pron_none">Solo mi nombre</string>
     <string name="pers_title">Su personalidad</string>
-    <string name="pers_how">Cómo se porta contigo. Se suma a como ya es.</string>
+    <string name="pers_how">Elige las que quieras: se mezclan. Sin ninguna, es ella misma.</string>
     <string name="pers_default">Normal</string>
     <string name="pers_tender">Cariñosa</string>
     <string name="pers_tsundere">Sarcástica</string>
@@ -1195,4 +1195,23 @@
     <string name="bell_title">Novedades</string>
     <string name="bell_desc">Novedades y actualizaciones</string>
     <string name="bell_none">Nada nuevo por ahora</string>
+    <string name="g_persona">Personalidad de Capri</string>
+    <string name="g_persona_how">Sus personalidades, su ánimo y qué tan unidos están</string>
+    <string name="persona_mood">Su ánimo ahora</string>
+    <string name="persona_mood_how">Barras que se mueven en vivo según cómo la trates.</string>
+    <string name="mood_joy">Alegría</string>
+    <string name="mood_anger">Enojo</string>
+    <string name="mood_sad">Tristeza</string>
+    <string name="mood_bored">Aburrimiento</string>
+    <string name="mood_bond">Vínculo contigo</string>
+    <string name="mood_off">El ánimo propio está apagado (abajo): las barras no se mueven.</string>
+    <string name="pers_bossy">Mandona</string>
+    <string name="pers_curious">Preguntona</string>
+    <string name="pers_jealous">Celosa</string>
+    <string name="pers_joker">Bromista</string>
+    <string name="pers_dramatic">Dramática</string>
+    <string name="bond_title">Vínculo</string>
+    <string name="bond_how">Se va acercando a ti con el tiempo y se nota en cómo te habla.</string>
+    <string name="spont_title">Habla por su cuenta</string>
+    <string name="spont_how">Te inicia pláticas y dice cosas de vez en cuando sin que se lo pidas.</string>
 </resources>

@@ -910,7 +910,7 @@
     <string name="settings_no_results">一致する設定がありません。</string>
     <!-- 1.13.0: community suggestions -->
     <string name="treat_title">彼女の接し方</string>
-    <string name="p_treat_how">あなたの代名詞、彼女の性格、ちょっとした設定</string>
+    <string name="p_treat_how">あなたの代名詞とちょっとした設定</string>
     <string name="pron_title">あなたの代名詞</string>
     <string name="pron_how">彼女があなたをどう呼ぶか。「決めつけない」は名前や声から推測しません。</string>
     <string name="pron_auto">決めつけない</string>
@@ -919,7 +919,7 @@
     <string name="pron_they">ノンバイナリー / they</string>
     <string name="pron_none">名前だけ</string>
     <string name="pers_title">彼女の性格</string>
-    <string name="pers_how">あなたへの接し方。もともとの性格に上乗せされます。</string>
+    <string name="pers_how">いくつでも選べて、混ざり合います。何も選ばなければいつもの彼女です。</string>
     <string name="pers_default">ふつう</string>
     <string name="pers_tender">やさしい</string>
     <string name="pers_tsundere">ツンデレ</string>
@@ -1171,4 +1171,23 @@
     <string name="bell_title">新着</string>
     <string name="bell_desc">新着とアップデート</string>
     <string name="bell_none">今のところ新しいものはありません</string>
+    <string name="g_persona">カプリの性格</string>
+    <string name="g_persona_how">彼女の性格、気分、そして二人の距離</string>
+    <string name="persona_mood">いまの彼女の気分</string>
+    <string name="persona_mood_how">あなたの接し方に合わせてリアルタイムで動くバーです。</string>
+    <string name="mood_joy">喜び</string>
+    <string name="mood_anger">怒り</string>
+    <string name="mood_sad">悲しみ</string>
+    <string name="mood_bored">退屈</string>
+    <string name="mood_bond">あなたとのきずな</string>
+    <string name="mood_off">彼女自身の気分がオフです（下）：バーは動きません。</string>
+    <string name="pers_bossy">仕切りたがり</string>
+    <string name="pers_curious">詮索好き</string>
+    <string name="pers_jealous">やきもち</string>
+    <string name="pers_joker">おどけもの</string>
+    <string name="pers_dramatic">ドラマチック</string>
+    <string name="bond_title">きずな</string>
+    <string name="bond_how">時間とともに距離が縮まり、話し方にも表れます。</string>
+    <string name="spont_title">自分から話す</string>
+    <string name="spont_how">頼まなくても、ときどき自分から話しかけてきます。</string>
 </resources>

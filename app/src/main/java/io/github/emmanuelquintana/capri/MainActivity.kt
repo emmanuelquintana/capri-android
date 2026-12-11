@@ -159,6 +159,7 @@ class MainActivity : Activity() {
     private val tick = object : Runnable {
         override fun run() {
             showVoice()
+            if (moodUpdaters.isNotEmpty()) moodUpdaters.forEach { it() }
             ticker.postDelayed(this, 1500)
         }
     }
@@ -309,6 +310,7 @@ class MainActivity : Activity() {
         child(ytmGuide, groups.last().page)
         groups += Group("perms", "shield", Hud.GREEN, R.string.g_perms, R.string.g_perms_how, permsPage())
         groups += Group("ai", "globe", Hud.CYAN, R.string.g_ai, R.string.g_ai_how, foldAll(aiLangPage()))
+        groups += Group("persona", "spark", Hud.RED, R.string.g_persona, R.string.g_persona_how, personaPage()) // (1.15.3) everything about her personality, with the live mood bars
         groups += Group("her", "spark", Hud.MANE, R.string.settings_her, R.string.g_her_how, foldAll(herPage()))
         groups += Group("screen", "eye", Hud.GREEN, R.string.g_screen, R.string.g_screen_how, foldAll(screenPage()))
         groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, foldAll(modesPage()))
@@ -1035,16 +1037,7 @@ class MainActivity : Activity() {
                     getString(R.string.pron_they) to "they", getString(R.string.pron_none) to "none"),
                     { store.configString("userPronouns") ?: "auto" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "userPronouns", it) }, ui.block(8))
             }, ui.block(12))
-            addView(ui.card(Hud.MANE).apply {
-                addView(ui.label(getString(R.string.pers_title)))
-                addView(ui.text(getString(R.string.pers_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-                addView(choiceText(listOf(getString(R.string.pers_default) to "default", getString(R.string.pers_tender) to "tender", getString(R.string.pers_tsundere) to "tsundere",
-                    getString(R.string.pers_calm) to "calm", getString(R.string.pers_playful) to "playful"),
-                    { store.configString("personality") ?: "default" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "personality", it) }, ui.block(8))
-            }, ui.block(12))
             on("petDouble", true, R.string.pet_title, R.string.pet_how)
-            on("awayJealous", true, R.string.away_title, R.string.away_how)
-            on("feelings", true, R.string.feelings_title, R.string.feelings_how) // (1.14.0) her moods (feelings.js)
             on("lore", true, R.string.lore_title, R.string.lore_how)
         }
         funcsCare = {
@@ -3111,7 +3104,129 @@ class MainActivity : Activity() {
         addView(ui.text(getString(R.string.settings_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
         // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
         addView(profileCard().also { entries["personal"] = it }, ui.block(14))
-        for (g in groups) if (g.key != "personal") addView(entry(g.icon, g.color, g.title, g.how) { openSub(g.page) }.also { entries[g.key] = it }, ui.block(10))
+        for (g in groups) if (g.key != "personal") addView(entry(g.icon, g.color, g.title, g.how) { openSub(g.page) }.also {
+            entries[g.key] = it
+            if (g.key == "persona") it.addView(moodBars(compact = true), ui.block(10)) // (1.15.3) her mood, live, in the main menu
+        }, ui.block(10))
+    }
+
+    // ---------- Personalidad de Capri (1.15.3) ----------
+
+    private val moodUpdaters = ArrayList<() -> Unit>()
+    private val personaIds = listOf("tender" to R.string.pers_tender, "tsundere" to R.string.pers_tsundere, "calm" to R.string.pers_calm,
+        "playful" to R.string.pers_playful, "bossy" to R.string.pers_bossy, "curious" to R.string.pers_curious,
+        "jealous" to R.string.pers_jealous, "joker" to R.string.pers_joker, "dramatic" to R.string.pers_dramatic)
+
+    /** Four bars (joy, anger, sadness, boredom) and, unless compact, her bond with you; they follow her saved feelings. */
+    private fun moodBars(compact: Boolean): View {
+        val col = ui.col()
+        fun bar(label: Int, color: Int, read: (Store) -> Int): () -> Unit {
+            val name = ui.text(getString(label), 11f, Hud.PAPER_2, ui.mono).apply { letterSpacing = 0.04f }
+            val num = ui.text("0", 11f, Hud.PAPER_2, ui.mono)
+            val fill = View(this).apply { background = Hud.Plate(color, 0, cut = ui.dp(3f), stroke = 0f, offset = 0f) }
+            val rest = View(this)
+            val track = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                background = Hud.Plate(Hud.INK, Hud.LINE_STRONG, cut = ui.dp(3f), stroke = ui.dp(1f), offset = 0f)
+                setPadding(ui.dpi(2), ui.dpi(2), ui.dpi(2), ui.dpi(2))
+                addView(fill, LinearLayout.LayoutParams(0, ui.dpi(if (compact) 6 else 10), 0f))
+                addView(rest, LinearLayout.LayoutParams(0, ui.dpi(if (compact) 6 else 10), 100f))
+            }
+            val head = ui.row().apply {
+                addView(name, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(num)
+            }
+            col.addView(head, ui.block(if (compact) 4 else 8))
+            col.addView(track, ui.block(2))
+            return {
+                val v = read(Store(this)).coerceIn(0, 100)
+                num.text = "$v"
+                (fill.layoutParams as LinearLayout.LayoutParams).weight = v.toFloat()
+                (rest.layoutParams as LinearLayout.LayoutParams).weight = (100 - v).toFloat()
+                track.requestLayout()
+            }
+        }
+        fun feel(key: String, def: Int) = { st: Store -> st.configObject("feelingsState")?.optDouble(key, def.toDouble())?.toInt() ?: def }
+        val ups = ArrayList<() -> Unit>()
+        ups += bar(R.string.mood_joy, Hud.YELLOW, feel("joy", 60))
+        ups += bar(R.string.mood_anger, Hud.RED, feel("anger", 0))
+        ups += bar(R.string.mood_sad, Hud.CYAN, feel("sad", 0))
+        ups += bar(R.string.mood_bored, Hud.MANE, feel("bored", 20))
+        if (!compact) ups += bar(R.string.mood_bond, Hud.GREEN) { st -> ((st.configObject("bond")?.optDouble("xp", 0.0) ?: 0.0) / 10.0).toInt() }
+        val update = { ups.forEach { it() } }
+        moodUpdaters += update
+        update()
+        return col
+    }
+
+    // (1.15.3, Emma: "cambia todo lo que tiene que ver con su personalidad en una pantalla aparte… se podría seleccionar más de 1…
+    // las barras de ánimo") her personalities (several at once), her own moods with live bars, being jealous when you are away,
+    // the bond and talking on her own
+    private fun personaPage(): View = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.g_persona)))
+        val store = Store(this@MainActivity)
+        fun on(key: String, default: Boolean, title: Int, how: Int, color: Int = Hud.MANE) {
+            addView(ui.card(color).apply {
+                addView(ui.label(getString(title)))
+                addView(ui.text(getString(how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+                addView(choice(listOf(R.string.off to false, R.string.on to true),
+                    { store.configFlag(key, default) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, key, it) }, ui.block(8))
+            }, ui.block(12))
+        }
+        // her mood now, live
+        addView(ui.card(Hud.RED).apply {
+            addView(ui.label(getString(R.string.persona_mood)))
+            addView(ui.text(getString(R.string.persona_mood_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(moodBars(compact = false), ui.block(10))
+        }, ui.block(12))
+        on("feelings", true, R.string.feelings_title, R.string.feelings_how) // her own moods (feelings.js)
+        // her personalities: as many as you like
+        addView(ui.card(Hud.MANE).apply {
+            addView(ui.label(getString(R.string.pers_title)))
+            addView(ui.text(getString(R.string.pers_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            fun read(): MutableSet<String> {
+                val arr = store.configObjectArray("personalityModes")
+                val saved = (0 until arr.length()).map { arr.optString(it) }
+                val old = store.configString("personality")
+                return (if (store.configObjectHas("personalityModes")) saved else listOfNotNull(old?.takeIf { it != "default" })).toMutableSet()
+            }
+            var picked = read()
+            var editedAt = 0L
+            val chips = personaIds.map { (id, label) ->
+                ui.text(getString(label).uppercase(), 11f, Hud.PAPER, ui.mono).apply {
+                    gravity = Gravity.CENTER
+                    letterSpacing = 0.04f
+                    isClickable = true
+                    setPadding(ui.dpi(4), ui.dpi(12), ui.dpi(4), ui.dpi(12))
+                } to id
+            }
+            fun draw() {
+                for ((b, id) in chips) {
+                    val on = id in picked
+                    b.setTextColor(if (on) Hud.INK else Hud.PAPER_2)
+                    b.background = if (on) Hud.Plate(Hud.GREEN, 0, cut = ui.dp(6f), stroke = 0f, offset = 0f)
+                    else Hud.Plate(Hud.INK, Hud.LINE_STRONG, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+                }
+            }
+            for ((b, id) in chips) b.setOnClickListener {
+                if (!picked.remove(id)) picked.add(id)
+                editedAt = System.currentTimeMillis()
+                CapriSettings.set(this@MainActivity, "personalityModes", org.json.JSONArray(personaIds.map { it.first }.filter { it in picked }))
+                draw()
+            }
+            for (row in chips.chunked(2)) {
+                val r = ui.row()
+                for ((b, _) in row) r.addView(b, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(4) })
+                if (row.size == 1) r.addView(View(this@MainActivity), LinearLayout.LayoutParams(0, 1, 1f))
+                addView(r, ui.block(6))
+            }
+            draw()
+            choices.add { if (System.currentTimeMillis() - editedAt > 3000) { picked = read(); draw() } }
+        }, ui.block(12))
+        on("awayJealous", true, R.string.away_title, R.string.away_how, Hud.RED)
+        on("bondEnabled", true, R.string.bond_title, R.string.bond_how, Hud.GREEN)
+        on("spontaneous", false, R.string.spont_title, R.string.spont_how, Hud.CYAN)
     }
 
     // ---------- Search (1.13.0): anything in the app, from the top ----------

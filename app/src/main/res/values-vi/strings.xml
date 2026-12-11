@@ -910,7 +910,7 @@
     <string name="settings_no_results">Không tìm thấy cài đặt phù hợp.</string>
     <!-- 1.13.0: community suggestions -->
     <string name="treat_title">Cách cô ấy đối xử với bạn</string>
-    <string name="p_treat_how">Đại từ của bạn, tính cách của cô ấy và vài chi tiết nhỏ</string>
+    <string name="p_treat_how">Đại từ của bạn và vài chi tiết nhỏ</string>
     <string name="pron_title">Đại từ của bạn</string>
     <string name="pron_how">Cách cô ấy gọi bạn. «Không đoán» tránh đoán theo tên hay giọng của bạn.</string>
     <string name="pron_auto">Không đoán</string>
@@ -919,7 +919,7 @@
     <string name="pron_they">Họ / trung tính</string>
     <string name="pron_none">Chỉ tên</string>
     <string name="pers_title">Tính cách của cô ấy</string>
-    <string name="pers_how">Cách cô ấy cư xử với bạn. Cộng thêm vào con người vốn có của cô ấy.</string>
+    <string name="pers_how">Chọn bao nhiêu tùy thích: chúng hòa trộn với nhau. Không chọn gì thì cô ấy cứ là chính mình.</string>
     <string name="pers_default">Mặc định</string>
     <string name="pers_tender">Dịu dàng</string>
     <string name="pers_tsundere">Tsundere</string>
@@ -1171,4 +1171,23 @@
     <string name="bell_title">Có gì mới</string>
     <string name="bell_desc">Tin mới và cập nhật</string>
     <string name="bell_none">Chưa có gì mới</string>
+    <string name="g_persona">Tính cách của Capri</string>
+    <string name="g_persona_how">Các tính cách, tâm trạng và độ gắn bó của cô ấy</string>
+    <string name="persona_mood">Tâm trạng của cô ấy lúc này</string>
+    <string name="persona_mood_how">Các thanh thay đổi trực tiếp theo cách bạn đối xử với cô ấy.</string>
+    <string name="mood_joy">Vui</string>
+    <string name="mood_anger">Giận</string>
+    <string name="mood_sad">Buồn</string>
+    <string name="mood_bored">Chán</string>
+    <string name="mood_bond">Gắn bó với bạn</string>
+    <string name="mood_off">Tâm trạng riêng đang tắt (bên dưới): các thanh đứng yên.</string>
+    <string name="pers_bossy">Hống hách</string>
+    <string name="pers_curious">Tò mò</string>
+    <string name="pers_jealous">Hay ghen</string>
+    <string name="pers_joker">Hay đùa</string>
+    <string name="pers_dramatic">Kịch tính</string>
+    <string name="bond_title">Gắn bó</string>
+    <string name="bond_how">Cô ấy dần thân với bạn hơn theo thời gian, và điều đó thể hiện qua cách nói chuyện.</string>
+    <string name="spont_title">Tự nói chuyện</string>
+    <string name="spont_how">Cô ấy tự bắt chuyện và thỉnh thoảng nói vài câu mà bạn không cần yêu cầu.</string>
 </resources>

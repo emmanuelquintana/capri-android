@@ -926,7 +926,7 @@
     <string name="settings_no_results">No matching settings.</string>
     <!-- 1.13.0: community suggestions -->
     <string name="treat_title">How she treats you</string>
-    <string name="p_treat_how">Your pronouns, her personality and a few little things</string>
+    <string name="p_treat_how">Your pronouns and a few little things</string>
     <string name="pron_title">Your pronouns</string>
     <string name="pron_how">How she refers to you. "Don\'t assume" avoids guessing from your name or voice.</string>
     <string name="pron_auto">Don\'t assume</string>
@@ -935,7 +935,7 @@
     <string name="pron_they">They / elle</string>
     <string name="pron_none">Name only</string>
     <string name="pers_title">Her personality</string>
-    <string name="pers_how">How she acts with you. It adds to who she already is.</string>
+    <string name="pers_how">Pick as many as you like: they mix. None picked means she is just herself.</string>
     <string name="pers_default">Default</string>
     <string name="pers_tender">Tender</string>
     <string name="pers_tsundere">Tsundere</string>
@@ -1196,4 +1196,23 @@
     <string name="bell_title">What\'s new</string>
     <string name="bell_desc">News and updates</string>
     <string name="bell_none">Nothing new for now</string>
+    <string name="g_persona">Capri\'s personality</string>
+    <string name="g_persona_how">Her personalities, her moods and how close you are</string>
+    <string name="persona_mood">Her mood right now</string>
+    <string name="persona_mood_how">Bars that move live with how you treat her.</string>
+    <string name="mood_joy">Joy</string>
+    <string name="mood_anger">Anger</string>
+    <string name="mood_sad">Sadness</string>
+    <string name="mood_bored">Boredom</string>
+    <string name="mood_bond">Bond with you</string>
+    <string name="mood_off">Moods are off (see below): the bars stay still.</string>
+    <string name="pers_bossy">Bossy</string>
+    <string name="pers_curious">Nosy</string>
+    <string name="pers_jealous">Jealous</string>
+    <string name="pers_joker">Joker</string>
+    <string name="pers_dramatic">Dramatic</string>
+    <string name="bond_title">Bond</string>
+    <string name="bond_how">She gets closer to you over time, and it shows in how she talks.</string>
+    <string name="spont_title">Talks on her own</string>
+    <string name="spont_how">She starts chats and says things now and then without you asking.</string>
 </resources>

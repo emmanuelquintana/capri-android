@@ -914,7 +914,7 @@
     <string name="settings_no_results">Nessuna impostazione corrispondente.</string>
     <!-- 1.13.0: community suggestions -->
     <string name="treat_title">Come ti tratta</string>
-    <string name="p_treat_how">I tuoi pronomi, la sua personalità e qualche dettaglio</string>
+    <string name="p_treat_how">I tuoi pronomi e qualche dettaglio</string>
     <string name="pron_title">I tuoi pronomi</string>
     <string name="pron_how">Come si rivolge a te. «Non supporre» evita di indovinare dal tuo nome o dalla voce.</string>
     <string name="pron_auto">Non supporre</string>
@@ -923,7 +923,7 @@
     <string name="pron_they">Loro / neutro</string>
     <string name="pron_none">Solo il mio nome</string>
     <string name="pers_title">La sua personalità</string>
-    <string name="pers_how">Come si comporta con te. Si aggiunge a come è già.</string>
+    <string name="pers_how">Scegline quante vuoi: si mescolano. Se non scegli nessuna, è semplicemente se stessa.</string>
     <string name="pers_default">Normale</string>
     <string name="pers_tender">Dolce</string>
     <string name="pers_tsundere">Tsundere</string>
@@ -1175,4 +1175,23 @@
     <string name="bell_title">Novità</string>
     <string name="bell_desc">Novità e aggiornamenti</string>
     <string name="bell_none">Niente di nuovo per ora</string>
+    <string name="g_persona">Personalità di Capri</string>
+    <string name="g_persona_how">Le sue personalità, il suo umore e quanto siete legati</string>
+    <string name="persona_mood">Il suo umore adesso</string>
+    <string name="persona_mood_how">Barre che si muovono in tempo reale in base a come la tratti.</string>
+    <string name="mood_joy">Gioia</string>
+    <string name="mood_anger">Rabbia</string>
+    <string name="mood_sad">Tristezza</string>
+    <string name="mood_bored">Noia</string>
+    <string name="mood_bond">Legame con te</string>
+    <string name="mood_off">L\'umore proprio è spento (sotto): le barre restano ferme.</string>
+    <string name="pers_bossy">Autoritaria</string>
+    <string name="pers_curious">Curiosa</string>
+    <string name="pers_jealous">Gelosa</string>
+    <string name="pers_joker">Burlona</string>
+    <string name="pers_dramatic">Drammatica</string>
+    <string name="bond_title">Legame</string>
+    <string name="bond_how">Si avvicina a te col tempo, e si nota da come ti parla.</string>
+    <string name="spont_title">Parla da sola</string>
+    <string name="spont_how">Avvia chiacchierate e dice cose ogni tanto senza che tu glielo chieda.</string>
 </resources>
