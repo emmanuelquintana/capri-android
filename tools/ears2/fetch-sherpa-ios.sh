@@ -16,7 +16,7 @@ api() {
 }
 api "repos/k2-fsa/sherpa-onnx/releases?per_page=30" > "$WORK/rel.json"
 echo "Archivos de las versiones recientes:"
-grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | sed 's/.*\/download\///' | head -n 80
+grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | sed 's/.*\/download\///' | grep -i 'ios' || true
 # la versión pedida si trae iOS; si no, la más reciente que lo traiga
 URLS="$(grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | sed 's/.*"\(https[^"]*\)"/\1/' | grep -i 'ios' | grep -iv 'simulator' | grep 'tar.bz2$' || true)"
 URL="$(echo "$URLS" | grep "/${VERSION}/" | head -n1 || true)"
