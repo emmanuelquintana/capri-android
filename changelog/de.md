@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.15.0
 
 - **✨ Neu**
+- **Neue Minispiele:** Im Spiele-Tab sind 3 neue Minispiele dazu: Hack (knacke Capris Code), Neuralkabel (Snake) und Blackout (Lichträtsel).
 - **Effekte aus der Community:** erstelle deinen eigenen auf der Website, teile ihn im Shop und setze ihn bei Capri ein.
 - **Neue Animationen:** Capri wird wütend, traurig, gelangweilt oder fröhlich – mit eigenen Zeichnungen; sie notiert deine Erinnerungen, lässt sich streicheln, bedient das Handy für dich, stellt das Schachbrett auf, baut mit Blöcken, wenn du Minecraft spielst, und lugt am Bildschirmrand hervor.
 - **Stimmungen:** Capri hat jetzt eigene Stimmungen (fröhlich, wütend, traurig oder gelangweilt), je nachdem, wie du sie behandelst und wie viel du mit ihr spielst; das ändert ihre Art zu reden und ihre Farbe, und in den Einstellungen kannst du es ausschalten.
