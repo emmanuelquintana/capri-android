@@ -76,7 +76,8 @@ enum SearchIndex {
         for game in [
             "Ajedrez", "Buscaminas", "21", "Tres en raya", "Ping pong", "Piedra papel o tijera",
             "Conecta 4", "Memorama", "Secuencia neural", "Reflejos", "Adivina el número",
-            "Mayor o menor", "Atrapa regalos", "Fusión", "Carrera de dados"
+            "Mayor o menor", "Atrapa regalos", "Fusión", "Carrera de dados",
+            "Serpiente", "Rompe-ladrillos", "Topos"
         ] {
             hits.append(hit(game, "Juegos", .games))
         }

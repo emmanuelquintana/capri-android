@@ -82,6 +82,12 @@ struct RootView: View {
             currentTab
             PillTabBar(tabs: tabs, selection: selectionIndex)
         }
+        // La campanita de novedades: arriba a la derecha, en todas las pestañas (la franja del buscador).
+        .overlay(alignment: .topTrailing) {
+            NewsBell()
+                .padding(.top, 4)
+                .padding(.trailing, 12)
+        }
         .onChange(of: navigator.requestedTab) { _, tab in
             guard let tab else { return }
             selection = tab
@@ -125,6 +131,8 @@ struct RootView: View {
             }
         }
         .padding(.top, 8)
+        // Deja sitio a la campanita (40 pt más 12 pt de margen) para que el campo no quede debajo.
+        .padding(.trailing, 48)
     }
 
     /// Solo la pestaña elegida. Cada una va en HudScreen y deja ~90 pt abajo para la píldora.
@@ -135,7 +143,6 @@ struct RootView: View {
             HudScreen {
                 VStack(spacing: 0) {
                     searchBar
-                    UpdateBanner()
                     NewsView(go: { selection = AppTab.fromLegacy($0) })
                 }
                 .padding(.bottom, 90)
