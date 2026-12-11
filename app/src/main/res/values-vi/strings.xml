@@ -499,6 +499,9 @@
         <item>Hứng quà</item>
         <item>Gộp số</item>
         <item>Đua xúc xắc</item>
+        <item>Xâm nhập</item>
+        <item>Cáp thần kinh</item>
+        <item>Mất điện</item>
     </string-array>
     <string name="huawei_title">Huawei / Honor của bạn</string>
     <string name="huawei_how">Những điện thoại này đóng ứng dụng chạy nền và một số không có dịch vụ của Google. Ba bước để Capri hoạt động đầy đủ:</string>

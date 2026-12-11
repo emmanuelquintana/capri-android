@@ -507,6 +507,9 @@
         <item>Лови подарки</item>
         <item>Слияние</item>
         <item>Гонка костей</item>
+        <item>Взлом</item>
+        <item>Нейрокабель</item>
+        <item>Блэкаут</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Твой Huawei / Honor</string>

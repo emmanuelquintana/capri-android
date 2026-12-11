@@ -6,6 +6,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 
 - **✨ Novidades**
 - **Sino de novidades:** as atualizações, as novidades e as notícias agora estão em um sino no canto superior direito, com um número do que você ainda não viu.
+- **Minijogos novos:** Três novos minijogos na aba Jogos: Invasão (decifre o código da Capri), Cabo neural (snake) e Apagão (puzzle de luzes).
 - **Efeitos da comunidade:** crie o seu no site, compartilhe na loja e coloque na Capri.
 - **Animações novas:** a Capri fica brava, triste, entediada ou feliz com desenhos próprios; anota seus lembretes, se deixa acariciar, usa o celular por você, arruma o tabuleiro de xadrez, constrói com blocos quando você joga Minecraft e espia pela borda da tela.
 - **Humores:** a Capri agora tem humor próprio (feliz, brava, triste ou entediada) conforme você a trata e quanto brinca com ela; muda o jeito de falar e a cor dela, e dá pra desligar em Ajustes.

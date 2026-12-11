@@ -500,6 +500,9 @@
         <item>Prendi i regali</item>
         <item>Fusione</item>
         <item>Corsa di dadi</item>
+        <item>Hack</item>
+        <item>Cavo neurale</item>
+        <item>Blackout</item>
     </string-array>
     <string name="huawei_title">Il tuo Huawei / Honor</string>
     <string name="huawei_how">Questi telefoni chiudono le app in background e alcuni non hanno i servizi Google. Tre passaggi perché Capri funzioni del tutto:</string>

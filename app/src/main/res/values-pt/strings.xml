@@ -506,6 +506,9 @@
         <item>Pegue os presentes</item>
         <item>Fusão</item>
         <item>Corrida de dados</item>
+        <item>Invasão</item>
+        <item>Cabo neural</item>
+        <item>Apagão</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Seu Huawei / Honor</string>
