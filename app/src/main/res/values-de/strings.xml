@@ -914,7 +914,7 @@
     <string name="settings_no_results">Keine passenden Einstellungen.</string>
     <!-- 1.13.0: community suggestions -->
     <string name="treat_title">Wie sie dich behandelt</string>
-    <string name="p_treat_how">Deine Pronomen, ihre Persönlichkeit und ein paar Kleinigkeiten</string>
+    <string name="p_treat_how">Deine Pronomen und ein paar Kleinigkeiten</string>
     <string name="pron_title">Deine Pronomen</string>
     <string name="pron_how">Wie sie über dich spricht. „Nicht annehmen“ vermeidet Raten nach Name oder Stimme.</string>
     <string name="pron_auto">Nicht annehmen</string>
@@ -923,7 +923,7 @@
     <string name="pron_they">Dey / neutral</string>
     <string name="pron_none">Nur mein Name</string>
     <string name="pers_title">Ihre Persönlichkeit</string>
-    <string name="pers_how">Wie sie sich dir gegenüber verhält. Kommt zu dem hinzu, was sie schon ist.</string>
+    <string name="pers_how">Wähle so viele du willst: sie mischen sich. Ohne Auswahl ist sie einfach sie selbst.</string>
     <string name="pers_default">Normal</string>
     <string name="pers_tender">Zärtlich</string>
     <string name="pers_tsundere">Tsundere</string>
@@ -1175,4 +1175,23 @@
     <string name="bell_title">Neuigkeiten</string>
     <string name="bell_desc">Neuigkeiten und Updates</string>
     <string name="bell_none">Im Moment nichts Neues</string>
+    <string name="g_persona">Capris Persönlichkeit</string>
+    <string name="g_persona_how">Ihre Persönlichkeiten, ihre Stimmung und wie nah ihr euch seid</string>
+    <string name="persona_mood">Ihre Stimmung gerade</string>
+    <string name="persona_mood_how">Balken, die sich live bewegen, je nachdem, wie du sie behandelst.</string>
+    <string name="mood_joy">Freude</string>
+    <string name="mood_anger">Wut</string>
+    <string name="mood_sad">Traurigkeit</string>
+    <string name="mood_bored">Langeweile</string>
+    <string name="mood_bond">Bindung zu dir</string>
+    <string name="mood_off">Die eigene Stimmung ist aus (unten): die Balken bleiben stehen.</string>
+    <string name="pers_bossy">Herrisch</string>
+    <string name="pers_curious">Neugierig</string>
+    <string name="pers_jealous">Eifersüchtig</string>
+    <string name="pers_joker">Scherzbold</string>
+    <string name="pers_dramatic">Dramatisch</string>
+    <string name="bond_title">Bindung</string>
+    <string name="bond_how">Sie kommt dir mit der Zeit näher, und das merkt man daran, wie sie spricht.</string>
+    <string name="spont_title">Spricht von sich aus</string>
+    <string name="spont_how">Sie fängt Gespräche an und sagt ab und zu etwas, ohne dass du fragst.</string>
 </resources>

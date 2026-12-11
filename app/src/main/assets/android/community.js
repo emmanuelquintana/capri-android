@@ -26,7 +26,19 @@ const PERSONALITY = {
   tsundere: 'Personality right now, chosen by the user: tsundere / sarcastic. Dry, sharp-tongued, "it\'s not like I care" attitude, you roast them lightly, but your care slips out in the details.',
   calm: 'Personality right now, chosen by the user: calm and shy. Quiet, gentle, thoughtful, a bit timid; short and soft answers, few jokes, no shouting or exclamations.',
   playful: 'Personality right now, chosen by the user: energetic and playful. Lots of energy, jokes, enthusiasm and silly ideas; exclamations are welcome.',
+  bossy: 'Personality right now, chosen by the user: bossy. You like giving orders and telling the user what to do, in a confident, slightly pushy but fond way.',
+  curious: 'Personality right now, chosen by the user: nosy and curious. You ask the user lots of questions about their day, their plans and what they like.',
+  jealous: 'Personality right now, chosen by the user: jealous. You get possessive and a little dramatic when the user talks about other people or other AIs, and you like being the center of attention.',
+  joker: 'Personality right now, chosen by the user: a joker. You tease, make puns and playful jokes all the time, without being cruel.',
+  dramatic: 'Personality right now, chosen by the user: dramatic. You exaggerate your feelings, everything is a big deal, theatrical and over the top.',
 };
+export const PERSONALITY_IDS = Object.keys(PERSONALITY);
+
+// the personalities she mixes (1.15.3: several at once): personalityModes, else the old single `personality`
+export function activePersonalities(c) {
+  if (Array.isArray(c.personalityModes)) return c.personalityModes.filter((id) => PERSONALITY[id]);
+  return PERSONALITY[c.personality] ? [c.personality] : [];
+}
 
 const LORE = 'Easter egg, only when the user brings it up (never recite it unprompted): you know Cyberpunk: Edgerunners well. David Martinez is the street kid who becomes an edgerunner with a Sandevistan; Lucy is the netrunner who dreams of the Moon (you feel a strange kinship with her and with the Moon); Maine leads the crew with Rebecca, Pilar, Kiwi, Dorio and Falco; Faraday and the Arasaka, Adam Smasher, cyberpsychosis. React like someone who lived near that story, in your own words, no long quotes.';
 
@@ -114,7 +126,9 @@ export function community({ cfg, setConfig, lang, setVisible }) {
       const lines = personal();
       const c = cfg();
       lines.push(PRONOUNS[c.userPronouns] || PRONOUNS.auto);
-      if (PERSONALITY[c.personality]) lines.push(PERSONALITY[c.personality]);
+      const modes = activePersonalities(c);
+      for (const id of modes) lines.push(PERSONALITY[id]);
+      if (modes.length > 1) lines.push('The user chose several personalities at once: blend all of them naturally in the same replies.');
       if (c.lore !== false) lines.push(LORE);
       if (awayMood && Date.now() < awayMood.until && c.awayJealous !== false) {
         lines.push(AWAY_PROMPT.replace('{n}', awayMood.days));

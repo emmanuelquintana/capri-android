@@ -2,6 +2,12 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.15.3
+
+- **✨ Có gì mới**
+- **Tính cách của Capri:** màn hình mới trong Cài đặt gom mọi thứ về tính cách của cô ấy: giờ bạn có thể chọn nhiều tính cách cùng lúc (cùng năm tính cách mới: hống hách, tò mò, hay ghen, hay đùa và kịch tính), tâm trạng riêng, «Nhớ bạn», độ gắn bó với bạn và việc cô ấy tự nói chuyện.
+- **Thanh tâm trạng:** vui, giận, buồn và chán hiện trực tiếp dưới dạng thanh, trên màn hình đó và cả trong menu Cài đặt.
+
 ## 1.15.2
 
 - **🛠 Lỗi đã sửa**

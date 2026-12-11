@@ -2,6 +2,12 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.3
+
+- **✨ Neuigkeiten**
+- **Capris Persönlichkeit:** ein neuer Bildschirm in den Einstellungen bündelt alles zu ihrer Persönlichkeit: Du kannst jetzt mehrere Persönlichkeiten gleichzeitig wählen (plus fünf neue: herrisch, neugierig, eifersüchtig, Scherzbold und dramatisch), ihre eigene Stimmung, „Vermisst dich“, die Bindung zu dir und dass sie von sich aus spricht.
+- **Stimmungsbalken:** Freude, Wut, Traurigkeit und Langeweile erscheinen live als Balken, auf diesem Bildschirm und auch im Einstellungsmenü.
+
 ## 1.15.2
 
 - **🛠 Behobene Fehler**

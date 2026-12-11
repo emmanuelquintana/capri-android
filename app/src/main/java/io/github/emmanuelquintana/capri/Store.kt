@@ -81,6 +81,9 @@ class Store(private val context: Context) {
     /** An object setting straight from config.json (your birthday: { m, d }). */
     fun configObject(key: String): org.json.JSONObject? = config().optJSONObject(key)
 
+    /** Whether config.json holds the key at all (a list the user emptied is not the same as one never set). */
+    fun configObjectHas(key: String): Boolean = config().has(key)
+
     /** An array setting read by background receivers (for example chat reminders). */
     fun configObjectArray(key: String): org.json.JSONArray = config().optJSONArray(key) ?: org.json.JSONArray()
 

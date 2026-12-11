@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.3
+
+- **✨ Novedades**
+- **Personalidad de Capri:** nueva pantalla en Ajustes con todo lo de su personalidad junto: ahora puedes elegir varias personalidades a la vez (y hay cinco nuevas: mandona, preguntona, celosa, bromista y dramática), su ánimo propio, «Te extraña», el vínculo contigo y que hable por su cuenta.
+- **Barras de ánimo:** alegría, enojo, tristeza y aburrimiento se ven en vivo como barras, en esa pantalla y también en el menú de Ajustes.
+
 ## 1.15.2
 
 - **🛠 Errores corregidos**

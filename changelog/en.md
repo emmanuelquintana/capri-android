@@ -2,6 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.3
+
+- **✨ What's new**
+- **Capri's personality:** a new screen in Settings with everything about her personality together: you can now pick several personalities at once (plus five new ones: bossy, nosy, jealous, joker and dramatic), her own moods, «Missing you», the bond with you and her talking on her own.
+- **Mood bars:** joy, anger, sadness and boredom show live as bars, on that screen and in the Settings menu too.
+
 ## 1.15.2
 
 - **🛠 Bug fixes**
