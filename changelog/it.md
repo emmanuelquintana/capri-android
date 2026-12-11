@@ -8,6 +8,11 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Aggiornamenti:** «Cerca aggiornamenti» diceva «offline» anche con internet; ora trova sempre l’ultima versione Android e, se fallisce davvero, dice perché.
 - **Cerca aggiornamenti ora:** nuovo pulsante in Novità che controlla subito e mostra il risultato.
 
+## 1.15.4
+
+- **✨ Novità**
+- **Nuovo motore vocale:** all’apertura l’app ti offre di scaricare il riconoscimento vocale più preciso (download facoltativo, con Wi-Fi, non è nell’app). Se avevi già attivato il riconoscimento vocale, passa da solo al nuovo motore.
+
 ## 1.15.3
 
 - **✨ Novità**

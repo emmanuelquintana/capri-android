@@ -9,6 +9,11 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Actualizaciones:** «Buscar actualización» decía «sin conexión» aunque tuvieras internet; ya encuentra siempre la última versión de Android y, si de verdad falla, te dice por qué.
 - **Buscar actualización ahora:** botón nuevo en Novedades que revisa en ese momento y te muestra el resultado.
 
+## 1.15.4
+
+- **✨ Novedades**
+- **Motor de voz nuevo:** al abrir la app te ofrece bajar el reconocimiento de voz más preciso (descarga opcional, por Wi-Fi, no viene en la app). Si ya tenías el reconocimiento de voz activado, pasa solo al motor nuevo.
+
 ## 1.15.3
 
 - **✨ Novedades**

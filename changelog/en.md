@@ -8,6 +8,11 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Updates:** «Check for updates» said «offline» even when you had internet; it now always finds the latest Android version and, if it really fails, tells you why.
 - **Check for updates now:** a new button in What's new that checks right then and shows you the result.
 
+## 1.15.4
+
+- **✨ What's new**
+- **New voice engine:** when you open the app it offers to download the more accurate voice recognition (optional download, over Wi-Fi, not inside the app). If you already had voice recognition on, it moves to the new engine by itself.
+
 ## 1.15.3
 
 - **✨ What's new**

@@ -1196,4 +1196,9 @@
     <string name="bond_how">Si avvicina a te col tempo, e si nota da come ti parla.</string>
     <string name="spont_title">Parla da sola</string>
     <string name="spont_how">Avvia chiacchierate e dice cose ogni tanto senza che tu glielo chieda.</string>
+    <string name="ears2_ask_title">Nuovo motore vocale</string>
+    <string name="ears2_ask_how">C’è un motore di riconoscimento vocale più preciso, che ascolta e capisce sul telefono. È un download facoltativo di circa %1$d MB che NON è nell’app, e si scarica con il Wi-Fi in background. Lo scarichi?</string>
+    <string name="ears2_yes">Sì, scaricalo</string>
+    <string name="ears2_never">No, grazie</string>
+    <string name="ears2_auto">Il tuo riconoscimento vocale passa al nuovo motore. Si scarica con il Wi-Fi in background (circa %1$d MB).</string>
 </resources>

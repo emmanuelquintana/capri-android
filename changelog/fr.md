@@ -8,6 +8,11 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Mises à jour :** « Rechercher une mise à jour » disait « hors ligne » même avec internet ; il trouve maintenant toujours la dernière version Android et, en cas d’échec réel, dit pourquoi.
 - **Rechercher maintenant :** nouveau bouton dans Nouveautés qui vérifie tout de suite et affiche le résultat.
 
+## 1.15.4
+
+- **✨ Nouveautés**
+- **Nouveau moteur vocal :** à l’ouverture, l’application te propose de télécharger la reconnaissance vocale plus précise (téléchargement facultatif, en Wi-Fi, pas dans l’application). Si la reconnaissance vocale était déjà activée, elle passe toute seule au nouveau moteur.
+
 ## 1.15.3
 
 - **✨ Nouveautés**

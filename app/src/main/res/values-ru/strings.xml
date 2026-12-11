@@ -1214,4 +1214,9 @@
     <string name="bond_how">Со временем она становится ближе к тебе, и это слышно в её речи.</string>
     <string name="spont_title">Говорит сама</string>
     <string name="spont_how">Она сама начинает разговор и время от времени что-то говорит без просьбы.</string>
+    <string name="ears2_ask_title">Новый голосовой движок</string>
+    <string name="ears2_ask_how">Появился более точный движок распознавания речи, который слушает и понимает прямо на телефоне. Это необязательная загрузка около %1$d МБ, её НЕТ в приложении; она идёт по Wi-Fi в фоне. Скачать?</string>
+    <string name="ears2_yes">Да, скачать</string>
+    <string name="ears2_never">Нет, спасибо</string>
+    <string name="ears2_auto">Твоё распознавание речи переходит на новый движок. Загрузка по Wi-Fi в фоне (около %1$d МБ).</string>
 </resources>

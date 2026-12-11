@@ -1217,4 +1217,9 @@
     <string name="bond_how">She gets closer to you over time, and it shows in how she talks.</string>
     <string name="spont_title">Talks on her own</string>
     <string name="spont_how">She starts chats and says things now and then without you asking.</string>
+    <string name="ears2_ask_title">New voice engine</string>
+    <string name="ears2_ask_how">There\'s a more accurate voice-recognition engine that listens and understands on your phone. It\'s an optional download of about %1$d MB that is NOT in the app, and it downloads over Wi-Fi in the background. Download it?</string>
+    <string name="ears2_yes">Yes, download it</string>
+    <string name="ears2_never">No, thanks</string>
+    <string name="ears2_auto">Your voice recognition is moving to the new engine. It downloads over Wi-Fi in the background (about %1$d MB).</string>
 </resources>
