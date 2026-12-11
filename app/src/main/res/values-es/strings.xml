@@ -506,9 +506,6 @@
         <item>Atrapa regalos</item>
         <item>Fusión</item>
         <item>Carrera de dados</item>
-        <item>Serpiente</item>
-        <item>Rompe-ladrillos</item>
-        <item>Atrapa a los topos</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Tu Huawei / Honor</string>

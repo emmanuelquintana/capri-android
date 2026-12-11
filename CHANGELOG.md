@@ -30,7 +30,6 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Música por voz:** ahora también puedes decir «pon X en Tidal» o «pon X en Amazon Music», y en Ajustes eliges la app que se usa cuando solo dices «pon X» (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music o Spotify).
 - **Noticias y avances:** en Novedades ves las noticias y el progreso de Capri, publicados desde la web.
 - **Ya tengo cuenta:** al abrir la app por primera vez puedes iniciar sesión, saltar el recorrido y traer tu copia.
-- **3 minijuegos nuevos:** Serpiente, Rompe-ladrillos y Atrapa a los topos.
 - **🛠️ Errores corregidos**
 - **Capri ya no se cierra sola después de un rato:** un fallo en una tarea de fondo (descargas, oídos, voz) ya no tumba toda la app; si el teléfono libera memoria, Capri suelta lo que no usa; si Android la cierra, vuelve sola en pocos minutos (o te avisa con un toque para traerla) y, si la cierran dos veces seguidas por memoria, activa sola el Modo ligero.
 - **Respuestas cuando una IA se satura:** si sigue sin responder, Capri avisa y continúa con otra IA disponible o con la gratuita.

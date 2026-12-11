@@ -29,7 +29,6 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Musique à la voix :** tu peux dire « mets X sur Tidal » ou « mets X sur Amazon Music », et dans les réglages tu choisis l’appli utilisée quand tu dis seulement « mets X » (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music ou Spotify).
 - **Actualités et avancement:** dans Nouveautés tu vois les actualités et l’avancement de Capri, publiés depuis le site.
 - **J’ai déjà un compte:** à la première ouverture tu peux te connecter, passer la visite et récupérer ta sauvegarde.
-- **3 nouveaux mini-jeux :** Serpent, Casse-briques et Tape-taupe.
 - **🛠️ Bugs corrigés**
 - Capri ne se ferme plus toute seule au bout d'un moment : une erreur dans une tâche de fond (téléchargements, oreilles, voix) n'arrête plus toute l'app ; si le téléphone libère de la mémoire, Capri lâche ce qu'elle n'utilise pas ; si Android la ferme, elle revient en quelques minutes (ou une notification la ramène d'un toucher), et si la mémoire la ferme deux fois de suite, elle active seule le mode léger.
 - **Réponses quand une IA est saturée :** si elle ne répond toujours pas, Capri te prévient et continue avec une autre IA disponible ou la gratuite.
