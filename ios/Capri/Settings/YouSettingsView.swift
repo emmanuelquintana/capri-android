@@ -239,7 +239,7 @@ struct YouSettingsView: View {
             NavigationLink {
                 TreatSettingsPage()
             } label: {
-                SettingsEntryLabel(title: "Cómo te trata", how: "Tus pronombres, su personalidad y algunos detalles.")
+                SettingsEntryLabel(title: "Cómo te trata", how: "Tus pronombres y algunos detalles.")
             }
             .buttonStyle(.plain)
 
@@ -474,7 +474,7 @@ private struct BirthdaySettingsPage: View {
 
 // MARK: Cómo te trata
 
-/// Tú › Cómo te trata: pronombres, personalidad, doble toque, «te extraña», el lore de Edgerunners y el ánimo propio.
+/// Tú › Cómo te trata: pronombres, doble toque y el lore de Edgerunners (lo de su personalidad está en Personalidad de Capri).
 private struct TreatSettingsPage: View {
     @ObservedObject private var config = AppConfig.shared
 
@@ -496,21 +496,6 @@ private struct TreatSettingsPage: View {
             }
 
             SettingsCard(frame: Hud.mane) {
-                SettingsTitle(text: "Su personalidad")
-                SettingsBody(text: "Cómo se porta contigo. Se suma a como ya es.")
-                SettingsChoice(
-                    options: [
-                        (label: "Normal", value: "default"),
-                        (label: "Cariñosa", value: "tender"),
-                        (label: "Sarcástica", value: "tsundere"),
-                        (label: "Tímida y tranquila", value: "calm"),
-                        (label: "Enérgica", value: "playful"),
-                    ],
-                    selection: AppConfig.shared.stringBinding("personality", default: "default")
-                )
-            }
-
-            SettingsCard(frame: Hud.mane) {
                 SettingsTitle(text: "Doble toque para acariciarla")
                 SettingsBody(text: "Tócala dos veces rápido y se recarga en tu mano.")
                 SettingsChoice(
@@ -520,29 +505,11 @@ private struct TreatSettingsPage: View {
             }
 
             SettingsCard(frame: Hud.mane) {
-                SettingsTitle(text: "Te extraña")
-                SettingsBody(text: "Si pasas días sin hablarle, se pone un poco celosa cuando vuelves.")
-                SettingsChoice(
-                    options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
-                    selection: AppConfig.shared.binding("awayJealous", default: true)
-                )
-            }
-
-            SettingsCard(frame: Hud.mane) {
                 SettingsTitle(text: "Lore de Edgerunners")
                 SettingsBody(text: "Conoce la serie y sus personajes, y solo los menciona si tú lo haces.")
                 SettingsChoice(
                     options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
                     selection: AppConfig.shared.binding("lore", default: true)
-                )
-            }
-
-            SettingsCard(frame: Hud.mane) {
-                SettingsTitle(text: "Ánimo propio")
-                SettingsBody(text: "Capri tiene su propio ánimo según cómo la tratas: puede enojarse, ponerse triste o aburrirse, y se nota en cómo habla y en cómo se ve. Apagado: siempre igual.")
-                SettingsChoice(
-                    options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
-                    selection: AppConfig.shared.binding("feelings", default: true)
                 )
             }
         }

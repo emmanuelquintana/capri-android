@@ -37,6 +37,18 @@ struct SettingsView: View {
                         link("Idioma y su IA",
                              how: "El idioma de la app y el suyo, y qué IA te contesta.",
                              icon: "globe", color: Hud.cyan, to: AILanguageSettingsView())
+                        NavigationLink {
+                            PersonaSettingsView()
+                        } label: {
+                            VStack(alignment: .leading, spacing: 10) {
+                                HudSettingsEntry(title: "Personalidad de Capri",
+                                                 how: "Sus personalidades, su ánimo y qué tan unidos están",
+                                                 icon: "sparkles", color: Hud.red, framed: false)
+                                MoodBars(compact: true).padding(.horizontal, 14).padding(.bottom, 14)
+                            }
+                            .hudPlate(frame: Hud.red)
+                        }
+                        .buttonStyle(.plain)
                         link("Capri en tu pantalla",
                              how: "Su tamaño, cómo se mueve, el modo fantasma, cuando se asoma en tus notificaciones y cuando usa tu celular por ti.",
                              icon: "sparkles", color: Hud.mane, to: HerSettingsView())
@@ -287,6 +299,8 @@ struct HudSettingsEntry: View {
     let how: String?
     let icon: String
     let color: Color
+    /// Falso cuando la tarjeta que la contiene ya pone el marco (la entrada con barras de ánimo).
+    var framed: Bool = true
 
     var body: some View {
         HStack(spacing: 14) {
@@ -313,7 +327,16 @@ struct HudSettingsEntry: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
-        .hudPlate(frame: color)
+        .modifier(OptionalPlate(frame: color, on: framed))
+    }
+}
+
+private struct OptionalPlate: ViewModifier {
+    let frame: Color
+    let on: Bool
+
+    func body(content: Content) -> some View {
+        if on { content.hudPlate(frame: frame) } else { content }
     }
 }
 

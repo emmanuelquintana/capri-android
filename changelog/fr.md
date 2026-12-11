@@ -2,6 +2,12 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.3
+
+- **✨ Nouveautés**
+- **Personnalité de Capri :** un nouvel écran dans Réglages réunit tout ce qui touche à sa personnalité : tu peux maintenant choisir plusieurs personnalités à la fois (et cinq nouvelles : autoritaire, curieuse, jalouse, blagueuse et dramatique), son humeur propre, « Tu lui manques », le lien avec toi et le fait qu'elle parle d'elle-même.
+- **Barres d'humeur :** la joie, la colère, la tristesse et l'ennui s'affichent en direct sous forme de barres, sur cet écran et aussi dans le menu Réglages.
+
 ## 1.15.2
 
 - **🛠 Corrections**

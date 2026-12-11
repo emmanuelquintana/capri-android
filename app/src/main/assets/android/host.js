@@ -1936,6 +1936,14 @@ on('settings:apply', async (p = {}) => {
   for (const key of ['musicPkg', 'videoPkg']) if (typeof p[key] === 'string' && /^[\w.]{0,200}$/.test(p[key])) updateConfig({ [key]: p[key] }); // the apps you chose for music and video (Actions.kt)
   if (['auto', 'she', 'he', 'they', 'none'].includes(p.userPronouns)) updateConfig({ userPronouns: p.userPronouns });
   if (['default', 'tender', 'tsundere', 'calm', 'playful'].includes(p.personality)) updateConfig({ personality: p.personality });
+  // (1.15.3) several personalities at once (Ajustes › Personalidad de Capri); `personality` keeps the first one for older readers
+  if (Array.isArray(p.personalityModes)) {
+    const ids = ['tender', 'tsundere', 'calm', 'playful', 'bossy', 'curious', 'jealous', 'joker', 'dramatic'];
+    const modes = [...new Set(p.personalityModes.filter((id) => ids.includes(id)))];
+    updateConfig({ personalityModes: modes, personality: ['tender', 'tsundere', 'calm', 'playful'].find((id) => modes.includes(id)) || 'default' });
+  }
+  if ('bondEnabled' in p) { updateConfig({ bondEnabled: Boolean(p.bondEnabled) }); window.dev?.bond?.setEnabled?.(Boolean(p.bondEnabled)); }
+  if ('spontaneous' in p) updateConfig({ spontaneous: Boolean(p.spontaneous) });
   for (const key of ['petDouble', 'awayJealous', 'lore', 'feelings']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
   if (typeof p.pauseMinutes === 'number') window.dev?.community?.pause(Math.min(240, Math.max(1, Math.round(p.pauseMinutes))));
   // her battery alerts and breaks (the app's Settings)
