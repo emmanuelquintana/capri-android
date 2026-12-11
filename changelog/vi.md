@@ -2,7 +2,7 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
-## 1.15.4
+## 1.15.5
 
 - **🛠 Sửa lỗi**
 - **Cập nhật:** «Tìm bản cập nhật» báo «mất mạng» dù có internet; giờ luôn tìm được bản Android mới nhất và nếu thật sự lỗi sẽ cho biết lý do.

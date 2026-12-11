@@ -2,7 +2,7 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
-## 1.15.4
+## 1.15.5
 
 - **🛠 Bug fixes**
 - **Updates:** «Check for updates» said «offline» even when you had internet; it now always finds the latest Android version and, if it really fails, tells you why.

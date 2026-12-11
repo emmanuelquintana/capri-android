@@ -2,7 +2,7 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
-## 1.15.4
+## 1.15.5
 
 - **🛠 Fehlerbehebungen**
 - **Updates:** «Nach Updates suchen» meldete «offline», obwohl du Internet hattest; jetzt findet es immer die neueste Android-Version und nennt bei einem echten Fehler den Grund.

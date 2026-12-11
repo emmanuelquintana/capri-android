@@ -3,7 +3,7 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
-## 1.15.4
+## 1.15.5
 
 - **🛠️ Errores corregidos**
 - **Actualizaciones:** «Buscar actualización» decía «sin conexión» aunque tuvieras internet; ya encuentra siempre la última versión de Android y, si de verdad falla, te dice por qué.
