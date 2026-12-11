@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.6
+
+- **🛠 Errores corregidos**
+- **Ajustes de voz:** el oído neuronal (opcional) ahora está justo debajo de «Escucha pasiva», así las dos descargas quedan juntas, una debajo de la otra.
+
 ## 1.15.5
 
 - **🛠️ Errores corregidos**

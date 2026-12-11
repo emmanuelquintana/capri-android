@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.6
+
+- **🛠 Erreurs corrigées**
+- **Réglages de voix :** l’oreille neuronale (facultative) est maintenant juste sous « Écoute passive », les deux téléchargements sont donc ensemble, l’un sous l’autre.
+
 ## 1.15.5
 
 - **🛠 Corrections**
