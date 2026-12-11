@@ -6,7 +6,7 @@ import Foundation
 enum FxStore {
     private static let maxCount = 100
     private static let specMax = 600 // (la receta v1)
-    private static let specMaxV2 = 20000 // (la v2: capas, formas e imágenes propias)
+    private static let specMaxV2 = 49152 // (la v2: capas, formas e imágenes propias)
     private static let lock = NSLock()
 
     private static var fileURL: URL {

@@ -182,7 +182,7 @@ object Skins {
     private val FX_ID = Regex("^fx-[a-z0-9][a-z0-9-]{1,36}$")
     private const val FX_MAX = 100
     private const val FX_SPEC_MAX = 600 // (the first recipes: a shape, colours and a count)
-    private const val FX_SPEC_V2_MAX = 20000 // (1.15.0, v2: layers, from scratch, behind her)
+    private const val FX_SPEC_V2_MAX = 49152 // (1.15.0, v2: layers, from scratch, behind her)
     private const val FX_FILE_MAX = 3_000_000 // (fx.json as a whole: 100 effects of at most 20 KB, and their names)
 
     /** The effects on this phone: [{id, name, author, authorUrl, added, desc, spec, sha256}]. */
