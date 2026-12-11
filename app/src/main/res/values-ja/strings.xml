@@ -499,6 +499,9 @@
         <item>プレゼントキャッチ</item>
         <item>マージ</item>
         <item>ダイスレース</item>
+        <item>スネーク</item>
+        <item>ブロック崩し</item>
+        <item>もぐらたたき</item>
     </string-array>
     <string name="huawei_title">あなたのHuawei / Honor</string>
     <string name="huawei_how">これらのスマホはバックグラウンドのアプリを閉じ、Googleのサービスがない機種もあります。カプリを完全に動かす3ステップ：</string>

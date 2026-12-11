@@ -28,6 +28,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Musik per Sprache:** Du kannst jetzt „spiele X auf Tidal“ oder „spiele X auf Amazon Music“ sagen, und in den Einstellungen wählst du die App, die gilt, wenn du nur „spiele X“ sagst (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music oder Spotify).
 - **Neuigkeiten und Fortschritt:** unter „Neu“ siehst du Capris News und Fortschritt, von der Website veröffentlicht.
 - **Ich habe schon ein Konto:** beim ersten Öffnen kannst du dich anmelden, die Tour überspringen und dein Backup holen.
+- **3 neue Minispiele:** Snake, Breakout und Maulwurf-Hauen.
 - **🛠️ Behobene Fehler**
 - Capri schließt sich nicht mehr nach einer Weile von selbst: Ein Fehler in einer Hintergrundaufgabe (Downloads, Ohren, Stimme) reißt nicht mehr die ganze App mit; wenn das Handy Speicher freigibt, gibt Capri Ungenutztes ab; schließt Android sie, kommt sie nach wenigen Minuten zurück (oder eine Benachrichtigung holt sie mit einem Tipp zurück), und wird sie zweimal hintereinander wegen Speicher geschlossen, schaltet sie selbst den Leicht-Modus ein.
 - **Antworten bei Überlastung:** Wenn sie weiterhin nicht antwortet, informiert Capri dich und macht mit einer anderen verfügbaren oder der kostenlosen KI weiter.

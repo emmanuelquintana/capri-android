@@ -191,6 +191,8 @@
     .merge__cell.is-10, .merge__cell.is-11 { background: var(--g-red); color: #fffef4; box-shadow: 0 0 16px var(--g-red); }
     .dice__goal { text-align: center; font: 600 13px var(--font-mono); letter-spacing: 0.1em; color: var(--g-green); }
     .dice__turn { text-align: center; font: 600 16px var(--font-mono); color: var(--yellow); letter-spacing: 0.06em; }
+    /* (1.15.0) Atrapa a los topos: a golden mole is worth three */
+    .whack .ttt__cell.is-gold { color: var(--yellow); text-shadow: 0 0 12px rgba(252, 238, 8, 0.8); box-shadow: inset 0 0 0 2px var(--yellow), 0 0 18px rgba(252, 238, 8, 0.45); animation: pop 200ms ease-out; }
     @media (prefers-reduced-motion: reduce) { .card, .her img.is-new, .rps__hand.is-pop, .ttt__cell.is-o, .her-body.is-new, body::before { animation: none; } .stamp { animation: none; opacity: 0; } }
   </style>
 </head>

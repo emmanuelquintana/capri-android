@@ -507,6 +507,9 @@
         <item>Catch the gifts</item>
         <item>Merge</item>
         <item>Dice race</item>
+        <item>Snake</item>
+        <item>Breakout</item>
+        <item>Whack-a-mole</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Your Huawei / Honor</string>
