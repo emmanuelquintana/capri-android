@@ -338,6 +338,7 @@ class CapriService : Service() {
         CapriNeural.cancel()
         CapriNeural.release("stop")
         ticker.removeCallbacks(check)
+        ticker.removeCallbacks(newsTick)
         if (current === this) current = null
         Diag.add("I", "service stopped")
         CapriWidget.update(this)
@@ -416,15 +417,31 @@ class CapriService : Service() {
 
     private fun checkUpdates() {
         Updater.checkInBackground(this) { r -> newRelease(r) }
+        watchNews()
         UpdateJob.schedule(this)
         ticker.removeCallbacks(check)
         ticker.postDelayed(check, Updater.CHECK_EVERY + 60_000)
+    }
+
+    // (1.15.7) «Noticias y avances»: a notification and her word; a look every half hour while her service is up
+    private val newsTick = Runnable { watchNews() }
+
+    private fun watchNews() {
+        NewsWatch.check(this) { items -> newNews(items) }
+        ticker.removeCallbacks(newsTick)
+        ticker.postDelayed(newsTick, 30L * 60L * 1000L)
     }
 
     /** A newer release just found: she says so on screen too (host.js). */
     fun newRelease(r: Updater.Release) {
         val json = JSONObject().put("version", r.version).put("notes", r.notes).toString()
         ticker.postDelayed({ overlay?.emit("capri:update", json) }, if (pageReady) 0 else 20_000)
+    }
+
+    /** (1.15.7) New «Noticias y avances» just found: she says it on screen too (host.js: capri:news, her phrase news.new). */
+    fun newNews(items: List<NewsFeed.Item>) {
+        val json = org.json.JSONObject().put("count", items.size).put("title", items.firstOrNull()?.title.orEmpty()).toString()
+        ticker.postDelayed({ overlay?.emit("capri:news", json) }, if (pageReady) 0 else 20_000)
     }
 
     // her last word, for her notification (a wink in your notification shade): what she said, her face

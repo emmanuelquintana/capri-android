@@ -273,6 +273,7 @@ class MainActivity : Activity() {
         UpdateJob.schedule(this)
         Agenda.plan(this)
         wantsUpdate = intent?.getBooleanExtra(EXTRA_UPDATE, false) == true
+        wantsBell = intent?.getBooleanExtra(EXTRA_BELL, false) == true
         window.statusBarColor = Hud.INK
         window.navigationBarColor = Hud.INK
         ui = Ui(this)
@@ -505,6 +506,7 @@ class MainActivity : Activity() {
         checkUpdate()
         newsFeedBox?.let { NewsFeed.show(this, ui, it, onDone = { refreshBell() }) } // (NewsFeed: at most once per 10 minutes)
         refreshBell()
+        if (wantsBell && ::bellPage.isInitialized) { wantsBell = false; window.decorView.post { openBell() } } // (1.15.7)
         Stats.maybePing(this)
         ticker.post(tick)
         cloudNewer()
@@ -572,6 +574,7 @@ class MainActivity : Activity() {
         if (!Contacts.allowed(this)) requestPermissions(arrayOf(android.Manifest.permission.READ_CONTACTS), Permissions.CONTACTS)
     }
 
+    private var wantsBell = false // (1.15.7) opened from the news notification: the campanita opens once the app is built
     private var wantsUpdate = false // opened from the "new version" notification: straight into it
 
     override fun onNewIntent(intent: Intent) {
@@ -581,6 +584,10 @@ class MainActivity : Activity() {
         askContactsIfWanted(intent)
         // (1.13.0) back from Spotify's authorization (capri://spotify-callback): the music tab, connecting
         if (spotifyBack(intent) && ::ui.isInitialized) show(TAB_MUSIC)
+        if (intent.getBooleanExtra(EXTRA_BELL, false)) {
+            intent.removeExtra(EXTRA_BELL)
+            if (::bellPage.isInitialized) window.decorView.post { openBell() }
+        }
         if (intent.getBooleanExtra(EXTRA_UPDATE, false)) {
             wantsUpdate = true
             if (::ui.isInitialized) show(TAB_NEWS)
@@ -4370,6 +4377,7 @@ class MainActivity : Activity() {
 
     companion object {
         const val EXTRA_UPDATE = "update"
+        const val EXTRA_BELL = "bell" // (1.15.7) the news notification: straight into the campanita
         const val EXTRA_TAB = "tab"
         const val TAB_CHAT = 0
         private const val PICK_VOICE = 4711 // (1.11.0) a Capri Voice pack from your files

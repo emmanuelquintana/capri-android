@@ -17,6 +17,8 @@ class UpdateJob : JobService() {
     override fun onStartJob(params: JobParameters): Boolean {
         Stats.maybePing(this) // (once a day at most, if allowed: Stats.kt)
         Agenda.plan(this) // (her next class or calendar reminder, in case its alarm got lost)
+        // (1.15.7) the news: a notification (and her word, if her service is up) once each, from here too, with Capri off
+        NewsWatch.check(this, force = true, onNew = { items -> CapriService.current?.newNews(items) })
         Updater.checkInBackground(this, force = true, done = { jobFinished(params, false) }) { r ->
             CapriService.current?.newRelease(r)
         }

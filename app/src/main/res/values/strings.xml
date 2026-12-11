@@ -47,6 +47,8 @@
     <string name="update_allow">Allow Capri to install apps, then come back and tap Update.</string>
     <string name="update_failed">The update didn\'t work from here: its page opens so you can download it.</string>
     <string name="update_conflict">This version was signed differently: uninstall Capri once and install it again. After that, updates install over.</string>
+    <string name="news_channel">News and roadmap</string>
+    <string name="news_notify_title">Emmanuel just posted news</string>
     <string name="update_channel">Updates</string>
     <string name="update_title">Capri %1$s is out</string>
     <string name="update_text">Tap to update, no need to uninstall.</string>

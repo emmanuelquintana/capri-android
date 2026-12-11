@@ -20,6 +20,9 @@ object Bell {
 
     fun key(item: NewsFeed.Item): String = listOf(item.title, item.date.orEmpty(), item.version.orEmpty()).joinToString("|")
 
+    /** (1.15.7) true when the campanita hasn't shown that item yet (the background watch tells only those). */
+    fun unseenKey(c: Context, item: NewsFeed.Item): Boolean = key(item) !in prefs(c).getStringSet(K_NEWS, emptySet()).orEmpty()
+
     /** [versions]: the changelog's versions shown, newest first. [update]: the version to update to, if there's one. */
     fun unseen(c: Context, versions: List<String>, news: List<NewsFeed.Item>, update: String?): Int {
         val p = prefs(c)

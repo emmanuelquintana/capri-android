@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.15.7
+
+- **✨ Novità**
+- **Avvisi di novità:** quando escono nuove notizie o progressi di Capri ricevi una notifica (tocca per aprire la campanella) e, se Capri è sullo schermo, te lo dice a voce: «Emmanuel ha pubblicato delle novità, dai un’occhiata nell’app».
+
 ## 1.15.4
 
 - **✨ Novità**
