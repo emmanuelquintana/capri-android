@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.2
+
+- **🛠 Bug fixes**
+- **Chat:** the header no longer gets squeezed on small screens: «CAPRI» and her status read in full, and the camera, file, search and help buttons move to a row of their own.
+
 ## 1.15.0
 
 - **✨ What's new**
