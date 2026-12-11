@@ -7,6 +7,12 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **🛠 Erros corrigidos**
 - **Ajustes de voz:** a audição neural (opcional) agora fica logo abaixo de «Escuta passiva», assim os dois downloads ficam juntos, um embaixo do outro.
 
+## 1.15.5
+
+- **🛠 Erros corrigidos**
+- **Atualizações:** «Procurar atualização» dizia «sem internet» mesmo com internet; agora sempre acha a última versão do Android e, se falhar de verdade, diz o motivo.
+- **Procurar atualização agora:** botão novo em Novidades que verifica na hora e mostra o resultado.
+
 ## 1.15.4
 
 - **✨ Novidades**

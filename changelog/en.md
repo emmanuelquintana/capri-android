@@ -7,6 +7,12 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **🛠 Bugs fixed**
 - **Voice settings:** the neural ears (optional) now sit right below «Passive listening», so both downloads are together, one under the other.
 
+## 1.15.5
+
+- **🛠 Bug fixes**
+- **Updates:** «Check for updates» said «offline» even when you had internet; it now always finds the latest Android version and, if it really fails, tells you why.
+- **Check for updates now:** a new button in What's new that checks right then and shows you the result.
+
 ## 1.15.4
 
 - **✨ What's new**

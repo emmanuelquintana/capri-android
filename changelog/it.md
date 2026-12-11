@@ -7,6 +7,12 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **🛠 Errori corretti**
 - **Impostazioni vocali:** l’orecchio neurale (facoltativo) ora sta subito sotto «Ascolto passivo», così i due download sono insieme, uno sotto l’altro.
 
+## 1.15.5
+
+- **🛠 Correzioni**
+- **Aggiornamenti:** «Cerca aggiornamenti» diceva «offline» anche con internet; ora trova sempre l’ultima versione Android e, se fallisce davvero, dice perché.
+- **Cerca aggiornamenti ora:** nuovo pulsante in Novità che controlla subito e mostra il risultato.
+
 ## 1.15.4
 
 - **✨ Novità**
