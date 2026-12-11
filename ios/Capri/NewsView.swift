@@ -133,7 +133,7 @@ struct NewsView: View {
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
-            // (1.15.4) busca en ese momento (sin esperar las 3 horas) y dice qué encontró
+            // (1.15.5) busca en ese momento (sin esperar las 3 horas) y dice qué encontró
             Button("BUSCAR ACTUALIZACIÓN AHORA ›") {
                 Task { await updates.check(force: true) }
             }
