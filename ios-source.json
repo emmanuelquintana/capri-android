@@ -1,0 +1,43 @@
+{
+  "name": "Capri",
+  "identifier": "io.github.emmanuelquintana.capri.ios",
+  "subtitle": "Capri para iPhone y iPad, versiones de prueba",
+  "description": "Capri para iPhone y iPad. Se instala con SideStore o AltStore usando tu propio Apple ID. Gratis, nunca a la venta (PolyForm Noncommercial 1.0.0).",
+  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/d8b382d90c5436f3c256132087dd186f5b69aed5/app/src/main/assets/capri/assets/icons/capri.png",
+  "website": "https://github.com/emmanuelquintana/capri-android",
+  "sourceURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/ios-source/ios-source.json",
+  "apps": [
+    {
+      "name": "Capri",
+      "bundleIdentifier": "io.github.emmanuelquintana.capri.ios",
+      "developerName": "emmanuelquintana",
+      "subtitle": "Tu compañera en el iPhone y el iPad",
+      "localizedDescription": "Capri es una compañera de escritorio para iPhone y iPad: anima su personaje, conversa y responde con voz. Gratis y no comercial.",
+      "tintColor": "E0A040",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.15.1",
+          "buildVersion": "1",
+          "date": "2026-12-11T03:20:32Z",
+          "localizedDescription": "Capri para iPhone y iPad, versión 1.15.1.\n**Primera versión de Capri para iPhone y iPad.** Todo lo de Capri en tu iPhone: chat con tu IA, voz y frases, juegos, vestuario y skins, música, modos, noticias y la campanita de novedades, con los mismos ajustes que en Android.\n\nLo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+          "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.15.1/Capri-iOS-Sideload.ipa",
+          "size": 47167529,
+          "sha256": "e51a66e9553be696c9a51769a7b7155153d5f34c48e61755dcbe3b33e417a821",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/d8b382d90c5436f3c256132087dd186f5b69aed5/app/src/main/assets/capri/assets/icons/capri.png",
+      "version": "1.15.1",
+      "versionDate": "2026-12-11T03:20:32Z",
+      "versionDescription": "Capri para iPhone y iPad, versión 1.15.1.\n**Primera versión de Capri para iPhone y iPad.** Todo lo de Capri en tu iPhone: chat con tu IA, voz y frases, juegos, vestuario y skins, música, modos, noticias y la campanita de novedades, con los mismos ajustes que en Android.\n\nLo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.15.1/Capri-iOS-Sideload.ipa",
+      "size": 47167529
+    }
+  ],
+  "news": []
+}
