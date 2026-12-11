@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.15.1
+
+- **🛠️ Bug corretti**
+- **Campanella:** ora porta solo le notizie e gli avanzamenti di Capri; gli aggiornamenti, il tour e le novità per versione sono tornati nella scheda Novità.
+
 ## 1.15.0
 
 - **✨ Novità**

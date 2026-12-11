@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.1
+
+- **🛠️ Errores corregidos**
+- **Campanita:** ahora solo trae las noticias y avances de Capri; las actualizaciones, el recorrido y lo nuevo por versión vuelven a la pestaña Novedades.
+
 ## 1.15.0
 
 - **✨ Novedades**

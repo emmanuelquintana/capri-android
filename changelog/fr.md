@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.1
+
+- **🛠️ Bugs corrigés**
+- **Cloche :** elle n’affiche plus que les actualités et avancées de Capri ; les mises à jour, la visite guidée et les nouveautés par version sont de retour dans l’onglet Nouveautés.
+
 ## 1.15.0
 
 - **✨ Nouveautés**

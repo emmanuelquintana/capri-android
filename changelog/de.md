@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.1
+
+- **🛠️ Behobene Fehler**
+- **Glocke:** Sie zeigt jetzt nur Capris Nachrichten und Fortschritte; Updates, Rundgang und Neuigkeiten pro Version sind wieder im Tab Neuigkeiten.
+
 ## 1.15.0
 
 - **✨ Neu**

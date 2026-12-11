@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.1
+
+- **🛠️ Erros corrigidos**
+- **Sino:** agora traz só as notícias e os avanços da Capri; as atualizações, o tour e as novidades por versão voltaram para a aba Novidades.
+
 ## 1.15.0
 
 - **✨ Novidades**
