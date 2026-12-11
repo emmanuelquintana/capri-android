@@ -1,0 +1,54 @@
+import Foundation
+import OSLog
+
+/// Una hoja que se presenta sobre la app (Historial, Neurodanzas, la cara en otra pantalla, Ajustes de voz).
+enum AppSheet: Identifiable, Equatable {
+    case page(WebPage)
+    case voice
+    case sleep
+
+    var id: String { String(describing: self) }
+}
+
+/// Lo que en Android eran los Intent (PageActivity, CastActivity, ClosetActivity, EXTRA_TAB): los ajustes y las
+/// pantallas piden una pantalla por nombre y RootView cambia de pestaña o presenta la hoja.
+/// Nombres: chatlog, neuro, cast, closet (store=1 abre la tienda), games (game=id), voice (Ajustes › Voz).
+final class AppNavigator: ObservableObject {
+    static let shared = AppNavigator()
+
+    private let log = Logger(subsystem: "io.github.emmanuelquintana.capri", category: "navigation")
+
+    /// Pestaña que RootView debe mostrar; RootView la pone a nil al usarla.
+    @Published var requestedTab: AppTab?
+    /// Hoja que RootView presenta; al cerrarla vuelve a nil.
+    @Published var sheet: AppSheet?
+
+    func open(_ screen: String, extra: [String: String]) {
+        switch screen {
+        case "chatlog":
+            sheet = .page(.chatlog)
+        case "neuro":
+            sheet = .page(.neuro)
+        case "cast":
+            sheet = .page(.cast)
+        case "closet":
+            if extra["store"] == "1" {
+                sheet = .page(.closet(store: true))
+            } else {
+                requestedTab = .closet
+            }
+        case "games":
+            if let game = extra["game"], !game.isEmpty {
+                sheet = .page(.games(game: game))
+            } else {
+                requestedTab = .games
+            }
+        case "voice":
+            // Ajustes › Voz: se muestra la pestaña de Ajustes y encima la pantalla de voz.
+            requestedTab = .settings
+            sheet = .voice
+        default:
+            log.info("pantalla desconocida: \(screen, privacy: .public)")
+        }
+    }
+}

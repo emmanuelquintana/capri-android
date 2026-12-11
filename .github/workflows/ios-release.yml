@@ -1,0 +1,233 @@
+name: iOS release (borrador)
+
+# Solo a mano. Crea un BORRADOR de release: nunca publica. La publicación es un paso del mantenedor
+# en GitHub, para que el enlace de source.json y el IPA no estén disponibles hasta que se revisen.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión X.Y.Z (sin prefijo "v"), p. ej. 1.0.0'
+        required: true
+        type: string
+      prerelease:
+        description: 'alpha.N o beta.N; vacío para una versión estable'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write # crear el borrador y subir sus archivos
+
+# una publicación en curso no se cancela a medias
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      INPUT_VERSION: ${{ inputs.version }}
+      INPUT_PRERELEASE: ${{ inputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Comprobar la versión y que la etiqueta está libre
+        id: ver
+        run: |
+          set -euo pipefail
+          V="$INPUT_VERSION"; PRE="$INPUT_PRERELEASE"
+          [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version debe ser X.Y.Z (recibido '$V')"; exit 1; }
+          if [ -n "$PRE" ] && ! [[ "$PRE" =~ ^(alpha|beta)\.[0-9]+$ ]]; then
+            echo "::error::prerelease debe ser alpha.N o beta.N (recibido '$PRE')"; exit 1
+          fi
+          FULL="$V"; [ -n "$PRE" ] && FULL="$V-$PRE"
+          TAG="ios-v$FULL"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "::error::la etiqueta $TAG ya existe"; exit 1
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::ya hay una release (o un borrador) $TAG"; exit 1
+          fi
+          {
+            echo "full=$FULL"
+            echo "tag=$TAG"
+            echo "pre=$PRE"
+          } >> "$GITHUB_OUTPUT"
+          echo "Se preparará $TAG"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/org.swift.swiftpm
+            ~/Library/org.swift.swiftpm
+            ios/CapriCore/.build
+          key: swiftpm-${{ runner.os }}-${{ hashFiles('ios/CapriCore/Package.swift', 'ios/CapriCore/Package.resolved', 'ios/project.yml') }}
+          restore-keys: |
+            swiftpm-${{ runner.os }}-
+
+      - name: Pruebas de CapriCore (Swift Package)
+        run: swift test --package-path ios/CapriCore
+
+      - name: Instalar xcodegen y generar el proyecto
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      # la versión de marketing es X.Y.Z; el número de compilación es el de esta ejecución (crece siempre)
+      - name: Archivar para iOS (sin firma)
+        working-directory: ios
+        env:
+          MARKETING: ${{ inputs.version }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          xcodebuild archive \
+            -project Capri.xcodeproj \
+            -scheme Capri-Sideload \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Capri.xcarchive" \
+            MARKETING_VERSION="$MARKETING" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+
+      - name: Empaquetar y validar el IPA
+        run: |
+          set -euo pipefail
+          scripts/ios/build_ipa.sh "$RUNNER_TEMP/Capri.xcarchive" build/ios
+          python3 scripts/ios/validate_ipa.py build/ios/Capri-iOS-Sideload.ipa > build/ios/validation.json
+          python3 scripts/ios/validate_ipa.py build/ios/Capri-iOS-Sideload.ipa --markdown >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Notas de la versión
+        run: |
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          Capri para iPhone y iPad, versión $INPUT_VERSION${INPUT_PRERELEASE:+ ($INPUT_PRERELEASE)}.
+
+          **Instalar:** descarga \`Capri-iOS-Sideload.ipa\` e instálalo con SideStore o AltStore.
+          Guía completa: \`distribution/ios/README.md\`.
+
+          Compilación sin firmar: no está probada en dispositivo hasta que se firme e instale.
+          Gratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).
+          EOF
+
+      # borrador: nadie puede descargar el IPA hasta que el mantenedor lo publique en GitHub
+      - name: Crear el borrador de la release
+        env:
+          FULL: ${{ steps.ver.outputs.full }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          PRE: ${{ steps.ver.outputs.pre }}
+        run: |
+          set -euo pipefail
+          ARGS=(--draft --title "Capri para iPhone y iPad $FULL" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA")
+          [ -n "$PRE" ] && ARGS+=(--prerelease)
+          gh release create "$TAG" "${ARGS[@]}" \
+            build/ios/Capri-iOS-Sideload.ipa build/ios/Capri-iOS-Sideload.ipa.sha256
+
+      # la URL del IPA solo se usa si el asset existe de verdad en la release
+      - name: Comprobar el asset y generar source.json
+        env:
+          FULL: ${{ steps.ver.outputs.full }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qx 'Capri-iOS-Sideload.ipa'
+          IPA_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Capri-iOS-Sideload.ipa"
+          SOURCE_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/source.json"
+          ICON_URL="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/app/src/main/assets/capri/assets/icons/capri.png"
+          python3 scripts/ios/make_source.py \
+            --ipa build/ios/Capri-iOS-Sideload.ipa \
+            --url "$IPA_URL" \
+            --version "$FULL" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --existing distribution/ios/source.json \
+            --source-url "$SOURCE_URL" \
+            --icon-url "$ICON_URL" \
+            --website "https://github.com/$GITHUB_REPOSITORY" \
+            --out distribution/ios/source.json
+          gh release upload "$TAG" distribution/ios/source.json
+
+      # catálogo de actualizaciones para SideStore/AltStore (la app lo lee desde la rama ios-source).
+      # El historial sale del catálogo ya publicado; si no existe (primera vez), se empieza de cero.
+      - name: Generar ios-source.json (catálogo de actualizaciones)
+        env:
+          FULL: ${{ steps.ver.outputs.full }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+          RAW_SOURCE="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/ios-source/ios-source.json"
+          IPA_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Capri-iOS-Sideload.ipa"
+          PREV="$RUNNER_TEMP/ios-source-prev.json"
+          # si no hay catálogo previo, curl falla y se borra el archivo: make_source.py lo trata como vacío
+          curl -fsSL --retry 2 "$RAW_SOURCE" -o "$PREV" || rm -f "$PREV"
+          python3 scripts/ios/make_source.py \
+            --ipa build/ios/Capri-iOS-Sideload.ipa \
+            --url "$IPA_URL" \
+            --version "$FULL" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --existing "$PREV" \
+            --source-url "$RAW_SOURCE" \
+            --icon-url "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/app/src/main/assets/capri/assets/icons/capri.png" \
+            --website "https://github.com/$GITHUB_REPOSITORY" \
+            --out build/ios/ios-source.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-source-${{ steps.ver.outputs.full }}
+          path: build/ios/ios-source.json
+          if-no-files-found: error
+          retention-days: 30
+
+      # DESACTIVADO: publicar ios-source.json en la rama ios-source.
+      # Activar solo cuando Emma publique la release (no antes): el catálogo enlaza al IPA de esa release,
+      # y hasta publicarla esos enlaces no descargan nada. Para activarlo, quitar el «# » de estas líneas.
+      # Requiere git 2.42 o superior (worktree --orphan).
+      # - name: Publicar ios-source.json en la rama ios-source
+      #   env:
+      #     FULL: ${{ steps.ver.outputs.full }}
+      #   run: |
+      #     set -euo pipefail
+      #     git config user.name "github-actions[bot]"
+      #     git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      #     WT="$RUNNER_TEMP/ios-source"
+      #     git fetch origin +refs/heads/ios-source:refs/remotes/origin/ios-source || true
+      #     if git show-ref --verify --quiet refs/remotes/origin/ios-source; then
+      #       git worktree add -B ios-source "$WT" origin/ios-source
+      #     else
+      #       git worktree add --orphan -b ios-source "$WT"
+      #     fi
+      #     cp build/ios/ios-source.json "$WT/ios-source.json"
+      #     git -C "$WT" add ios-source.json
+      #     if git -C "$WT" diff --cached --quiet; then
+      #       echo "ios-source sin cambios"
+      #     else
+      #       git -C "$WT" commit -m "ios-source: Capri $FULL"
+      #       git -C "$WT" push origin HEAD:ios-source
+      #     fi
+
+      - name: Resumen
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          {
+            echo "### Borrador creado: $TAG"
+            echo
+            echo "- Release (borrador): https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
+            echo "- SHA-256 del IPA: \`$(cut -d' ' -f1 build/ios/Capri-iOS-Sideload.ipa.sha256)\`"
+            echo "- source.json: adjunto a la release; el catálogo se publica en cuanto se publique la release."
+            echo
+            echo "Para publicarla: revisa el borrador y pulsa *Publish release* en GitHub. Hasta entonces no hay enlace público."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Capri-iOS-release-${{ steps.ver.outputs.full }}
+          path: |
+            build/ios/Capri-iOS-Sideload.ipa
+            build/ios/Capri-iOS-Sideload.ipa.sha256
+            build/ios/validation.json
+            distribution/ios/source.json
+          if-no-files-found: error
+          retention-days: 30
