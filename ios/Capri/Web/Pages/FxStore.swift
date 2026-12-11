@@ -5,7 +5,8 @@ import Foundation
 /// Las validaciones son las de Skins.fxAdd; la receta completa (rangos, colores) la corta la página (fx-community.js).
 enum FxStore {
     private static let maxCount = 100
-    private static let specMax = 600
+    private static let specMax = 600 // (la receta v1)
+    private static let specMaxV2 = 20000 // (la v2: capas, formas e imágenes propias)
     private static let lock = NSLock()
 
     private static var fileURL: URL {
@@ -30,10 +31,18 @@ enum FxStore {
         let id = meta["id"] as? String ?? ""
         guard isValidID(id) else { return "id" }
         guard let spec = meta["spec"] as? [String: Any] else { return "spec" }
-        guard spec["shape"] != nil, spec["colors"] != nil, spec["count"] != nil else { return "spec" }
+        // v2: {v: 2, layers: [1 a 6 capas]}; v1: shape + colors + count (sin v)
+        let v2 = (spec["v"] as? NSNumber)?.intValue == 2
+        if v2 {
+            guard let layers = spec["layers"] as? [Any], (1...6).contains(layers.count),
+                  layers.allSatisfy({ $0 is [String: Any] })
+            else { return "spec" }
+        } else {
+            guard spec["v"] == nil, spec["shape"] != nil, spec["colors"] != nil, spec["count"] != nil else { return "spec" }
+        }
         guard JSONSerialization.isValidJSONObject(spec),
               let specData = try? JSONSerialization.data(withJSONObject: spec, options: [.sortedKeys]),
-              specData.count <= specMax
+              specData.count <= (v2 ? specMaxV2 : specMax)
         else { return "big" }
         guard let name = short(meta["name"]) else { return "name" }
         if let text = name as? String, text.isEmpty { return "name" }

@@ -88,4 +88,13 @@ final class FxStoreTests: XCTestCase {
         XCTAssertNil(FxStore.servedFile("../fx.json"))
         XCTAssertNil(FxStore.servedFile("fx-lluvia.png"))
     }
+
+    func testAcceptsV2AndRejectsBadLayers() {
+        let layer: [String: Any] = ["type": "particles", "shape": "circle", "colors": ["#ffffff"]]
+        XCTAssertNil(FxStore.add(entry(id: "fx-v2-ok", spec: ["v": 2, "layers": [layer]])))
+        XCTAssertEqual(FxStore.add(entry(spec: ["v": 2, "layers": []])), "spec")
+        XCTAssertEqual(FxStore.add(entry(spec: ["v": 2, "layers": Array(repeating: layer, count: 7)])), "spec")
+        XCTAssertEqual(FxStore.add(entry(spec: ["v": 3, "layers": [layer]])), "spec")
+        FxStore.drop("fx-v2-ok")
+    }
 }
