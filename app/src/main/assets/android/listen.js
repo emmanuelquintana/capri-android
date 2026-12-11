@@ -27,7 +27,7 @@ const REPLIED = {
 };
 // (1.12.0) a song playing near you
 // (1.13.0, community: "que escuche el audio de los videos") "escucha este video": she hears what's playing on the phone
-const VIDEO_ASK = /(?:escucha|oye|qu[ée] (?:dice|dicen)(?: en)?) (?:este|ese|el) v[ií]deo|listen to (?:this|that|the) video|what(?:'s| is| are) (?:they|he|she) saying in (?:this|that|the) video|[ée]coute (?:cette|la) vid[ée]o|(?:escuta|ouve) (?:esse|este|o) v[ií]deo|послушай (?:это )?видео|nghe (?:video|clip) (?:này|đó)|この動画(?:を)?(?:聞いて|聴いて)|h[öo]r (?:dir )?(?:das|dieses) video an|ascolta (?:questo|il) video/iu;
+const VIDEO_ASK = /(?:escucha|oye|qu[ée] (?:dice|dicen)(?: en)?) (?:este|ese|el) v[ií]deo|listen to (?:this|that|the) video|what(?:'s| is| are) (?:they|he|she) saying in (?:this|that|the) video|[ée]coute (?:cette|la) vid[ée]o|(?:escuta|ouve) (?:esse|este|o) v[ií]deo|послушай (?:это )?видео|nghe (?:video|clip) (?:này|đó)|この動画(?:を)?(?:聞いて|聴いて)|h[öo]r (?:dir )?(?:das|dieses) video an|ascolta (?:questo|il) video|de qu[ée] trata (?:este|ese|el) v[ií]deo|qu[ée] dicen en (?:este|ese|el) v[ií]deo|entiende (?:este|ese|el) v[ií]deo|traduce lo que dicen en (?:este|ese|el) v[ií]deo|qu[ée] dice el v[ií]deo|what(?:'s| is) (?:this|that|the) video about|what do they say in (?:this|that|the) video|understand (?:this|that|the) video|translate what they say|de quoi parle (?:cette|la|ce) vid[ée]o|comprends (?:cette|la|ce) vid[ée]o|traduis ce qu['’]ils disent|sobre o que (?:é|trata) (?:esse|este|o) v[ií]deo|o que (?:eles|elas) dizem (?:no|nesse|neste) v[ií]deo|entende (?:esse|este|o) v[ií]deo|traduz o que (?:eles|elas) (?:dizem|falam)|о чём (?:это )?видео|что (?:говорят|говорит) в (?:этом )?видео|пойми (?:это )?видео|переведи, что (?:говорят|говорит)|video (?:này|đó) (?:nói|kể) (?:về )?gì|(?:họ|người ta) nói gì trong (?:video|clip) (?:này|đó)|hiểu (?:video|clip) (?:này|đó)|dịch (?:những gì|lời) (?:họ|người ta) nói|この動画(?:は|の)?何の話|この動画(?:を)?(?:わかって|理解して|分かって)|言っていること(?:を)?(?:訳して|翻訳して)|worum geht (?:es )?in (?:diesem|dem) Video|was sagen sie in (?:diesem|dem) Video|versteh(?:e)? (?:dieses|das) Video|übersetz(?:e)? was sie sagen|di cosa parla (?:questo|il) video|cosa dicono in (?:questo|il) video|capisci (?:questo|il) video|traduci quello che dicono/iu;
 // (1.13.0, community: "Capri, canta") a few little songs of her own, for cheering you up (original lines, no one's lyrics)
 // (1.13.0, Emma: "más control del teléfono") the ringer by voice: vibrate or normal sound (Android lets any app do these two)
 const RINGER_VIBRATE = /(?:pon(?:te|lo)?|activa|cambia) (?:el (?:tel[ée]fono|celular|m[oó]vil) )?(?:en |a )?(?:modo )?vibraci[oó]n|(?:put|set|switch) (?:the |my )?(?:phone )?(?:to |on )?vibrate|mets? (?:le t[ée]l[ée]phone )?en (?:mode )?vibreur|(?:p[oô]e|coloca) (?:o celular )?(?:no |em )?(?:modo )?vibra[cç][aã]o|поставь на вибрацию|chuyển sang rung|バイブにして|auf vibration|in vibrazione/iu;
@@ -469,6 +469,21 @@ export function listen({ toggleVisible, visible }) {
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const fill = (line, vars) => line.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
+// (Emma: «Capri, reproduce Spotify» heard as «el spotify») an app's name said alone ("spotify", "el spotify", "spotify música")
+// is an explicit open command in her language, so her chat opens it (chat.js doNow) instead of a question for her AI.
+// The app names and their spellings are the ones command-snap.js knows (snap() on "abre X"), spelled out by speech-clean.js (tidy).
+const BARE_ARTICLE = /^(?:el|la|en|de|the|le|sur|no|na|a|o|um|uma|un|une)\s+/iu;
+const OPEN_SAID = { es: 'abre {app}', en: 'open {app}', fr: 'ouvre {app}', pt: 'abre {app}', de: 'öffne {app}', it: 'apri {app}', ru: 'открой {app}', vi: 'mở {app}', ja: '{app} を開いて' };
+function bareApp(text, lang) {
+  let s = tidy(String(text || '')).replace(/[.!?¿¡\s]+$/u, '').trim();
+  s = s.replace(BARE_ARTICLE, '').trim();
+  s = s.replace(/^(spotify)\s+(?:m[uú]sica|music)$/iu, '$1');
+  if (!s || s.includes(' ')) return null;
+  const hit = snap(`abre ${s}`, 'es')?.split(' ').pop(); // "abre X" only when X is one of the apps
+  if (!hit) return null;
+  return fill(OPEN_SAID[lang] || OPEN_SAID.en, { app: hit });
+}
+
 /** (1.14.0) "llama a mamá", spoken or typed: a number goes to the dialer; a name is found in your contacts first. { line, face } */
 export async function placeCall(calling, t) {
   if (calling.number) {
@@ -539,7 +554,7 @@ function pickHeard(heard) {
   const score = (t) => {
     if (!t) return 0;
     try {
-      if (parseClock(t) || parseCall(t) || dev?.home?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
+      if (parseClock(t) || parseCall(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
       if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t)) return 3; // (1.14.0) her own quick answers
       return repair(t).verb ? 1 : 0;
     } catch { return 0; }
@@ -644,6 +659,12 @@ async function handle(text, { toggleVisible, visible }) {
       if (done?.line) return answer(done.line, done.face);
     }
   }
+  // (1.14.0) "hazme un addon de Minecraft con una espada de fuego": she builds it with your AI (minecraft.js)
+  const mc = dev.minecraft?.asked?.(text);
+  if (mc) {
+    const made = await dev.minecraft.run(mc).catch(() => null);
+    if (made?.line) return answer(made.line, made.face);
+  }
   if (TORCH.test(text)) {
     const want = OFF.test(text) ? false : ON.test(text) ? true : null;
     const res = await Promise.race([call('voice:torch', { on: want }), new Promise((r) => setTimeout(() => r(null), 4000))]).catch(() => null);
@@ -691,7 +712,7 @@ async function handle(text, { toggleVisible, visible }) {
     return answer(ok ? say[vibrate ? 0 : 1] : say[2], ok ? 'smug' : 'aside');
   }
   if (SING_ASK.test(text) && words <= 5) { const set = SING[lang] || SING.en; return answer(set[Math.floor(Math.random() * set.length)], 'laugh'); }
-  if (VIDEO_ASK.test(text) && words <= 10 && dev.share?.video) return dev.share.video(text);
+  if (VIDEO_ASK.test(text) && words <= 14 && dev.share?.video) return dev.share.video(text);
   if (SONG_ASK.test(text) && words <= 10 && dev.share?.song) return dev.share.song(text);
   // (1.12.0) the day's news, said by her (news.js)
   if (NEWS_ASK.test(text) && words <= 10) {
@@ -744,7 +765,9 @@ async function handle(text, { toggleVisible, visible }) {
   }
 
   // what her chat does right away when you ask it plainly (music, volume, an app, a timer…)
-  const asked = chat.asked(text);
+  // (a bare app name, "el spotify": said as "abre spotify", the open command her chat knows)
+  const asking = bareApp(text, lang) || text;
+  const asked = chat.asked(asking);
   // "Capri, mira mi pantalla": her look (Android asks first)
   if (asked?.kind === 'look' || LOOK_ASK.test(text)) {
     return dev.look?.once();
@@ -754,7 +777,8 @@ async function handle(text, { toggleVisible, visible }) {
     const done = await chat.doNow(asked).catch(() => null);
     if (done?.line) return answer(done.line, done.face || 'smug');
     // something to do on the phone that didn't work: said so, not a long wait for her AI
-    if (['media', 'music', 'youtube', 'pc'].includes(asked.kind)) return answer(t.cant, 'aside');
+    // (an open that found nothing: a question for her AI would only wait for nothing)
+    if (['media', 'music', 'youtube', 'pc', 'open'].includes(asked.kind)) return answer(t.cant, 'aside');
   }
 
   // anything else: a question for her AI, answered short, to be said out loud
@@ -771,8 +795,13 @@ async function handle(text, { toggleVisible, visible }) {
   ];
   // a slow answer (the free AI gives one every 45 s): she says out loud that she heard you
   const waits = [5000, 22000].map((ms, i) => setTimeout(() => answer(t.wait[i], 'aside', text), ms));
-  const res = await window.host.chatSend({ id, messages }).catch((err) => ({ ok: false, error: err.message }))
-    .finally(() => waits.forEach(clearTimeout));
+  // (Emma: the panel stayed on «…» forever) no answer in 40 s: a failure, and the panel says so
+  let guard;
+  const timedOut = new Promise((r) => { guard = setTimeout(() => r({ ok: false, error: 'timeout' }), 40000); });
+  const res = await Promise.race([
+    window.host.chatSend({ id, messages }).catch((err) => ({ ok: false, error: err.message })),
+    timedOut,
+  ]).finally(() => { clearTimeout(guard); waits.forEach(clearTimeout); });
   if (!res?.ok) return answer(t.failed, 'wide');
   // (1.14.0) what her AI turned on or off at home with its tag: done (clean() drops the tag from what's said)
   const acted = house ? await dev.home.fromAnswer(res.text).catch(() => null) : null;

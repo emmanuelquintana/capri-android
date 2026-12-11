@@ -2,6 +2,37 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.0
+
+- **✨ Novidades**
+- **Efeitos da comunidade:** crie o seu no site, compartilhe na loja e coloque na Capri.
+- **Animações novas:** a Capri fica brava, triste, entediada ou feliz com desenhos próprios; anota seus lembretes, se deixa acariciar, usa o celular por você, arruma o tabuleiro de xadrez, constrói com blocos quando você joga Minecraft e espia pela borda da tela.
+- **Humores:** a Capri agora tem humor próprio (feliz, brava, triste ou entediada) conforme você a trata e quanto brinca com ela; muda o jeito de falar e a cor dela, e dá pra desligar em Ajustes.
+- **A Capri entende o áudio dos vídeos:** diga «escuta este vídeo» enquanto um estiver tocando (até 60 s, ou «até o fim») e ela conta do que se trata e o que dizem, com uma captura de tela; se você compartilhar um vídeo com a Capri, o áudio dele também é ouvido.
+- **IA mais resistente:** quando uma IA está ocupada, Capri espera um pouco e tenta de novo antes de procurar outra que você configurou.
+- **Lembretes completos:** veja, altere ou apague pendências no chat; as notificações continuam depois de reiniciar.
+- **Sua personalidade:** combine traços com intensidade baixa, média ou alta e escreva a sua.
+- **Vínculo com a Capri:** cresce com o tempo juntos e libera um jeito mais próximo; você pode desligá-lo.
+- **Conversas espontâneas:** quando ativada, Capri pode fazer uma pergunta enquanto está parada. Ajuste intervalo e região em Personalizar; não usa GPS e vem desligada.
+- **Xadrez:** seis níveis de dificuldade. Capri procura mais fundo em cada nível sem deixar a jogada travar.
+- **Modo gamer:** um otimizador honesto deixa a Capri mais leve e um bloco de notas rápido fica salvo no celular.
+- **Imagens com IA:** peça uma imagem à Capri; ela aparece no chat e pode ser salva ou compartilhada.
+- **Addons de Minecraft:** peça à Capri “faz um addon de Minecraft com uma espada de fogo”; ela cria com a sua IA, confere se está bem feito, salva em Downloads e abre no Minecraft para importar.
+- **Voz local:** conecte um servidor compatível com OpenAI em Ajustes › Voz e teste; a chave fica no dispositivo.
+- **Reprodutor:** ordene a música por nome, data ou artista, inverta a ordem, embaralhe a lista e repita uma faixa ou a lista inteira.
+- **Música local:** escolha uma pasta inteira, importe até 2.000 músicas e atualize a biblioteca quando surgirem arquivos novos.
+- **Reprodutor:** adicione vídeos compatíveis e ouça-os no modo somente áudio, mesmo com a tela apagada.
+- **Mensagens e buscas:** peça «manda pra Ana no WhatsApp que já vou» ou um SMS: ela acha a pessoa nos seus contatos, deixa a mensagem escrita e pergunta se pode enviar; sem o seu sim, não manda nada. Também pesquisa por você no Maps, Google Play, Wikipedia, Amazon, Instagram ou TikTok.
+- **Música:** agora você pode pedir músicas à Capri no **YouTube Music** e no **Apple Music** ("toca X no Apple Music", "toca X no YouTube Music"), e escolher qual app toca suas músicas nos Ajustes. Funciona com os apps instalados; se não tiver, abre na web.
+- **Player:** Tidal, YouTube Music, Apple Music e Amazon Music agora estão no player ao lado do Spotify: veja o que toca, pause, passe e avance pela Capri. No Tidal e no YouTube Music você conecta sua conta e vê suas playlists e músicas; no Apple Music você busca e salva músicas na Capri; no Amazon Music você abre a busca. Para ver e controlar o que toca, permita o acesso às notificações.
+- **Música por voz:** agora você pode dizer «coloca X no Tidal» ou «coloca X no Amazon Music», e nos Ajustes escolhe o app usado quando diz só «coloca X» (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music ou Spotify).
+- **Notícias e avanços:** em Novidades você vê as notícias e o progresso da Capri, publicados pelo site.
+- **Já tenho conta:** ao abrir o app pela primeira vez você pode entrar, pular o tour e trazer o seu backup.
+- **🛠️ Erros corrigidos**
+- A Capri não fecha mais sozinha depois de um tempo: um erro numa tarefa em segundo plano (downloads, ouvidos, voz) não derruba mais o app inteiro; quando o celular libera memória, a Capri solta o que não usa; se o Android a fechar, ela volta em poucos minutos (ou uma notificação a traz de volta com um toque), e se a memória a fechar duas vezes seguidas, ela ativa sozinha o Modo leve.
+- **Respostas quando uma IA está cheia:** se ainda não responder, Capri avisa e continua com outra IA disponível ou a gratuita.
+- **Ajustes de voz mais claros:** agora o Capri explica que “Muito rígido” e “Só minha voz” podem não reconhecer você com outro tom, distância, fones ou ruído, e permite voltar ao recomendado com um toque.
+
 ## 1.13.11
 
 - **🛠 Erros corrigidos**

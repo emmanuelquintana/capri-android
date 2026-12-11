@@ -11,6 +11,7 @@ import { Setup } from './setup.js';
 import { Custom } from './custom.js';
 import { Bond, Jealousy } from './bond.js';
 import { Reminders, clock } from './reminders.js';
+import { Spontaneous } from './spontaneous.js';
 import { Look } from './look.js';
 import { Pc } from './pc.js';
 import { linesFor } from './lines.js';
@@ -35,7 +36,7 @@ const AWAY_MS = 15 * 60 * 1000; // the pointer still this long: you were away fr
 const SNOOZE_MS = 10 * 60 * 1000;
 
 // what you made her, from the config (custom.js)
-const mine = (cfg) => ({ userName: cfg.userName || '', persona: cfg.persona || '', myLines: cfg.myLines || [], memories: cfg.memories || [] });
+const mine = (cfg) => ({ userName: cfg.userName || '', persona: cfg.persona || '', personalities: cfg.personalities || {}, personalityCustom: cfg.personalityCustom || '', myLines: cfg.myLines || [], memories: cfg.memories || [] });
 
 async function boot() {
   // her intro: her close-up grabbing the screen, and its drawings with her mouth and arm moving
@@ -249,7 +250,7 @@ async function boot() {
   brain.custom = mine(config);
 
   // How close she is to you (bond.js), her jealousy of your other AIs, the reminders she keeps.
-  const bond = new Bond({ host, data: config.bond });
+  const bond = new Bond({ host, data: config.bond, enabled: config.bondEnabled !== false });
   brain.bond = bond;
   chat.bond = bond;
   capri.fondness = bond.stage;
@@ -539,7 +540,9 @@ async function boot() {
   };
 
   // what's in here, for --dev scripts (debug route `eval`)
-  window.dev = { capri, brain, panel, chat, guide, fx, voice, bond, jealousy, reminders, look, pc, setup, chip, mask, screens: () => screens };
+  let runtimeConfig = { ...config };
+  const spontaneous = new Spontaneous({ cfg: () => runtimeConfig, chat, panel, brain });
+  window.dev = { capri, brain, panel, chat, guide, fx, voice, bond, jealousy, reminders, spontaneous, look, pc, setup, chip, mask, screens: () => screens };
 
   host.onClaudeEvent((evt) => brain.handle(evt));
   host.onWindows((data) => {
@@ -630,6 +633,7 @@ async function boot() {
   });
 
   host.onConfig((cfg) => {
+    runtimeConfig = { ...runtimeConfig, ...cfg };
     voice.configure(cfg);
     jealousy.enabled = cfg.jealous !== false;
     jealousy.closePages = cfg.closePages !== false;

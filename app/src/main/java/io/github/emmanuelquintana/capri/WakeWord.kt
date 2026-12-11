@@ -8,6 +8,7 @@ import android.media.MediaRecorder
 import android.net.ConnectivityManager
 import android.os.Handler
 import android.os.Looper
+import io.github.emmanuelquintana.capri.ears2.PassiveEars
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
@@ -25,25 +26,26 @@ import java.util.zip.ZipInputStream
  * after it goes on as before (Ears.kt). Without the model (not downloaded yet, or a phone it can't run on) her
  * ears work the old way.
  */
-class WakeWord(private val context: Context, private val isAwake: () -> Boolean, private val onHeard: (String) -> Unit) {
+class WakeWord(private val context: Context, private val isAwake: () -> Boolean, private val onHeard: (String) -> Unit) : PassiveEars {
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var running = false
     @Volatile private var gen = 0
+    private val recognitionGate = RecognitionGate()
     @Volatile private var failedAt = 0L
     private var thread: Thread? = null
     @Volatile private var model: org.vosk.Model? = null
     @Volatile private var modelLang = ""
     @Volatile private var speakers: org.vosk.SpeakerModel? = null // (1.12.0) only your voice (VoiceId.kt)
     /** It couldn't run here (its library or its model failed): her ears go the old way. */
-    @Volatile var broken = false
+    @Volatile override var broken = false
         private set
 
-    @Volatile var echoCancellation = false
+    @Volatile override var echoCancellation = false
         private set
-    val on get() = running
+    override val on get() = running
 
     /** Listening, in [lang] ("es", "en"…), if its model is here. False: the old way. */
-    fun start(lang: String): Boolean {
+    override fun start(lang: String): Boolean {
         if (running) return true
         if (broken || !Models.installed(context, lang)) return false
         // (it just failed, the mic busy elsewhere: the old way for a while, not a restart loop)
@@ -58,16 +60,18 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         return true
     }
 
-    fun stop() {
+    override fun stop() {
         running = false
+        recognitionGate.cancel()
+        second?.cancel()
     }
 
     /** Its thread is gone: the mic is free for the phone's recognizer (else "error 5", the mic still held). */
-    fun idle() = thread?.isAlive != true
+    override fun idle() = thread?.isAlive != true
 
     /** (1.12.0, Emma: "no quiero quejas de nuevo sobre el micrófono") someone else needs the mic: a call, a voice
      *  note, another app recording. Below Android 10 two apps can't record at once (theirs would fail), so hers lets go. */
-    fun othersNeedMic(): Boolean {
+    override fun othersNeedMic(): Boolean {
         val audio = context.getSystemService(android.media.AudioManager::class.java) ?: return false
         if (audio.mode != android.media.AudioManager.MODE_NORMAL || MicGuard.busy(context)) return true
         if (android.os.Build.VERSION.SDK_INT < 29) {
@@ -78,7 +82,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
     }
 
     /** Its model out of memory (her ears off for a while, the screen off). */
-    fun release() {
+    override fun release() {
         stop()
         val t = thread
         Thread {
@@ -97,8 +101,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
 
     @SuppressLint("MissingPermission")
     /** (1.14.0) the phone's own recognizer, for a second, better writing of what was heard (see SecondOpinion). */
-    @Volatile var second: SecondOpinion? = null
-    @Volatile var onAlts: ((List<String>) -> Unit)? = null
+    @Volatile override var second: SecondOpinion? = null
+    @Volatile override var onAlts: ((List<String>) -> Unit)? = null
 
     private fun loop(lang: String, mine: Int) {
         var rec: org.vosk.Recognizer? = null
@@ -199,16 +203,27 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 prints.clear()
                 if (text.isBlank()) return
                 if (!mine(text, voiceprints, pcm.size / 2 * 1000L / RATE)) return
+                // Never send ambient speech to a second recognizer: an on-device name or an
+                // explicitly active conversation/follow-up must have opened this session first.
+                val token = recognitionGate.begin(Ears.namedIn(text), isAwake()) ?: return
                 val second = second
-                // (1.14.0) the sound goes a second time to the phone's own recognizer: what it writes goes first
+                // Stop the previous turn even when the new one consists only of her name.
+                second?.cancel()
+                // A wake word on its own opens the follow-up immediately; do not wait for another engine.
+                if (Ears.onlyName(text)) {
+                    main.post { if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(text) }
+                    return
+                }
                 if (second != null && onAlts != null) main.post {
-                    if (running && mine == gen) second.ask(pcm, text) { alts -> if (running && mine == gen) onAlts?.invoke(alts) }
-                } else main.post { if (running && mine == gen) onHeard(text) }
+                    if (running && mine == gen && recognitionGate.isCurrent(token)) second.ask(pcm, text) { alts ->
+                        if (running && mine == gen && recognitionGate.isCurrent(token)) onAlts?.invoke(alts)
+                    }
+                } else main.post { if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(text) }
             }
             var silent = 0
             var silencedSaid = false
             // (1.12.0, Emma: "mi cpu estaba al 85") her two listeners only get sound worth hearing: while the room is
-            // quiet (under its own noise floor) they rest; the last 300 ms before a sound are handed over with it
+            // quiet (under its own noise floor) they rest; the last second before a sound is handed over with it
             var floor = 65.0
             var hush = HANGOVER + 1
             var feeding = false
@@ -248,12 +263,12 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                     feeding = false
                     deliver()
                     before.addLast(buf.copyOf(n))
-                    if (before.size > 3) before.removeFirst()
+                    if (before.size > 10) before.removeFirst()
                     continue
                 }
                 if (!feeding && hush > HANGOVER) {
                     before.addLast(buf.copyOf(n))
-                    if (before.size > 3) before.removeFirst()
+                    if (before.size > 10) before.removeFirst()
                     continue
                 }
                 if (start == 0L) start = now
@@ -335,7 +350,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 add(w.optString("word"))
             }
         }.joinToString(" ")
-        Diag.add("I", "ears: her name heard by the name listener (\"$text\")")
+        Diag.add("I", "ears: name heard by the name listener")
         return if (rest.isBlank()) "Capri" else "Capri, $rest"
     }
 
@@ -358,7 +373,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
         if (next.optString("word") == verb || mid < span.first - 0.15 || mid > span.second + 0.15) return text
         verbAt = null
         val out = (0 until words.length()).mapNotNull { i -> words.optJSONObject(i)?.optString("word")?.let { if (i == nameIdx + 1) verb else it } }
-        Diag.add("I", "ears: command verb \"$verb\" heard by the name listener over \"${next.optString("word")}\"")
+        Diag.add("I", "ears: command verb corrected by the name listener")
         return out.joinToString(" ")
     }
 

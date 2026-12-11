@@ -51,6 +51,7 @@
     <string name="ob_linking">Verbinde mit ihrem Biochip…</string>
     <string name="ob_hello">Hey, Choom. Ich bin Capri. Ich lebe über deinen Apps, rede mit dir und erzähle dir, was deine KI macht. Zuerst vier kurze Dinge.</string>
     <string name="ob_start">Los</string>
+    <string name="ob_have_account">Ich habe schon ein Konto · Anmelden</string>
     <string name="ob_name_line">Wie soll ich dich nennen?</string>
     <string name="ob_name_how">Dein Name oder ein Spitzname. Ich benutze ihn ab und zu. Du kannst ihn später in den Einstellungen ändern.</string>
     <string name="ob_name_hint">Dein Name oder Spitzname</string>
@@ -130,7 +131,8 @@
     <string name="voice_nomic">Keine Mikrofon-Berechtigung: Erteile sie unter Berechtigungen.</string>
     <string name="voice_recmic">Ich habe das Mikrofon, aber die Sprach-App deines Handys nicht. Gib ihr die Mikrofon-Berechtigung: Einstellungen › Apps › Google (oder der Sprachdienst von Huawei).</string>
     <string name="voice_screenoff">Ruht: Der Bildschirm ist aus.</string>
-    <string name="voice_norecognizer">Dieses Handy hat keine Spracherkennung (installiere oder aktualisiere die Google-App).</string>
+    <string name="voice_norecognizer">Die lokale Spracherkennung ist auf diesem Handy nicht verfügbar.</string>
+    <string name="voice_needmodel">Verbinde dich mit WLAN, um das lokale Hörmodell zu laden, oder nutze unten die Download-Schaltfläche mit deiner aktuellen Verbindung.</string>
     <string name="voice_error">Die Spracherkennung ist fehlgeschlagen (Fehler %1$s). Versuche es erneut…</string>
     <string name="voice_starting">Startet… (ist Capri an?)</string>
     <string name="tab_cmds">Befehle</string>
@@ -183,11 +185,12 @@
         <item>Alles andere geht an ihre KI und sie antwortet laut: „Capri, erzähl mir einen Witz“, „Capri, was heißt Katze auf Japanisch?“</item>
             <item>#Weitere Dinge, die du sie fragen kannst</item>
         <item>„Capri, Kreis zum Suchen“ (umkreise etwas auf dem Bildschirm, und sie sagt dir, was es ist)</item>
-        <item>„Capri, hör dir dieses Video an“ (sie hört, was läuft, und erzählt es dir)</item>
+        <item>„Capri, hör dir dieses Video an“ (sie hört, was läuft, und erzählt es dir; bis 60 s oder „bis zum Ende“)</item>
         <item>„Capri, wie ist das Wetter?“ · „regnet es morgen?“</item>
         <item>„Capri, sag mir die Nachrichten“</item>
         <item>„Capri, ruf Mama an“ · „Capri, stell einen Wecker auf 7“</item>
         <item>„Capri, mach das Licht aus“ (mit deinem Home Assistant)</item>
+        <item>„Capri, mach mir ein Minecraft-Addon mit einem Feuerschwert“ (sie baut es mit deiner KI und öffnet es in Minecraft)</item>
         <item>„Capri, wechsle die Musik zu…“ (auch deine heruntergeladenen Lieder)</item>
         <item>„Capri, stell auf Vibration“ · „normaler Ton“</item>
         <item>„Capri, prüfe meine Apps“ · „Capri, sing“ · „Capri, Kurzschluss“</item>
@@ -263,6 +266,10 @@
     <string name="voice_filter_normal">Normal</string>
     <string name="voice_filter_strict">Streng</string>
     <string name="voice_filter_strictest">Sehr streng</string>
+    <string name="voice_filter_warning">Sehr streng kann dich bei leiser Stimme, aus der Entfernung oder bei Musik überhören. Beginne mit Normal, solange es nicht viele Fehlaktivierungen gibt.</string>
+    <string name="ears_onlyme_warning">Nur meine Stimme braucht drei deutliche Proben. Ein anderer Ton, Akzent, Kopfhörer oder Hintergrundlärm kann dazu führen, dass sie dich nicht erkennt; schalte es aus, wenn sie dich nicht mehr hört.</string>
+    <string name="voice_restore_recommended">Empfohlene Einstellungen wiederherstellen</string>
+    <string name="voice_restored_recommended">Empfohlene Stimmeinstellungen wiederhergestellt.</string>
     <string name="voice_pace">Wie du sprichst</string>
     <string name="voice_pace_fast">Schnell</string>
     <string name="voice_pace_normal">Normal</string>
@@ -270,6 +277,17 @@
     <string name="cloud_ears">Schärferes Gehör mit deinem eigenen Schlüssel</string>
     <string name="cloud_ears_how">Nach ihrem Namen schreibt ein Whisper-Modell in der Cloud auf, was du sagst – viel genauer als das kleine Modell im Handy. Es nutzt deinen Groq-Schlüssel (kostenlos) oder deinen OpenAI-Schlüssel aus ihrer KI-Einrichtung. Nur der Ton dieser einen Bitte wird gesendet, und nur nach ihrem Namen; das passive Zuhören verlässt nie das Handy. Aus: alles bleibt auf dem Handy (oder beim Erkenner des Handys).</string>
     <string name="cloud_ears_nokey">Speichere zuerst einen Groq- oder OpenAI-Schlüssel in ihrer KI-Einrichtung.</string>
+    <string name="neural_ears_title">Neuronales Gehör (optional)</string>
+    <string name="neural_ears_how">Ein genaueres Gehör, das auf deinem Telefon läuft. Es ist ein optionaler Download von etwa 670 MB, der NICHT in der App enthalten ist: Du wählst ihn hier, und er wird nur über WLAN geladen, außer du drückst den Knopf. Es hört und versteht auf dem Telefon; nichts wird nach außen geschickt. Vorerst nur Spanisch.</string>
+    <string name="neural_ears_ready">Installiert: sie hört mit dem neuronalen Gehör.</string>
+    <string name="neural_ears_busy">Lade herunter… %1$d %%</string>
+    <string name="neural_ears_on_busy">An: lade herunter… %1$d %%</string>
+    <string name="neural_ears_off_busy">Aus: der bereits laufende Download läuft bis zum Ende weiter.</string>
+    <string name="neural_ears_failed">Konnte nicht geladen werden (%1$s). Versuch es noch einmal.</string>
+    <string name="neural_ears_wifi">Warte auf WLAN zum Herunterladen (ca. %1$d MB).</string>
+    <string name="neural_ears_size_toast">Ca. %1$d MB. Laden nur über WLAN, im Hintergrund.</string>
+    <string name="neural_ears_download_now">Jetzt laden (jedes Netz)</string>
+    <string name="neural_ears_delete">Modelle löschen</string>
     <string name="voice_pitch">Ihre Stimme</string>
     <string name="voice_low">Tiefer</string>
     <string name="voice_high">Höher</string>
@@ -403,6 +421,8 @@
     <string name="agenda_today_text">Heute ist der Tag, Choom. Mach was draus.</string>
     <string name="agenda_soon_title">⏰ Um %1$s: %2$s</string>
     <string name="agenda_soon_text">Gleich ist es so weit, Choom. Ich sag’s dir früh, damit du nicht rennen musst.</string>
+    <string name="reminder_title">⏰ Capri-Erinnerung</string>
+    <string name="reminder_default">Du hast mich gebeten, dich daran zu erinnern.</string>
     <string name="settings_report">Fehler melden</string>
     <string name="settings_report_how">Erzähl uns, was passiert ist, und es erreicht Emma auf Discord. Mit dabei: die App-Version, dein Android und Handymodell und Capris internes Fehlerprotokoll, ohne deinen Namen, deine Nachrichten oder deine Schlüssel.</string>
     <string name="settings_report_hint">Was ist passiert? Was hast du gemacht?</string>
@@ -429,9 +449,9 @@
     <string name="voice_speak_chat">Ihre Chat-Antworten vorlesen</string>
     <string name="voice_speak_chat_how">Was sie dir im Chat antwortet (ihre Blase und der Chat-Tab), sagt sie auch laut, nicht nur, wenn du mit ihr sprichst. Lange Antworten: die ersten Sätze.</string>
     <string name="settings_musicapp">Lieder, die du dir wünschst</string>
-    <string name="settings_musicapp_how">Wenn du dir ein Lied wünschst, läuft es hier (Spotify nur, wenn es installiert ist; sonst öffnet es sich im Web).</string>
+    <string name="settings_musicapp_how">Wenn du dir ein Lied wünschst, läuft es hier. Auch Spotify, YouTube Music und Apple Music funktionieren (wenn installiert; sonst öffnet es sich im Web).</string>
     <string name="control_title">Sie bedient dein Handy für dich</string>
-    <string name="control_how">Sag ihr „Capri, geh zurück“, „geh zum Startbildschirm“, „öffne die Benachrichtigungen“, „scroll runter“, „tipp auf Einstellungen“ oder „schreib hier hallo“, laut oder im Chat. Android erlaubt das nur über die Bedienungshilfen, also schaltest du es dort ein: Bedienungshilfen › Capri bedient dein Handy. Sie handelt nur, wenn du fragst, liest den Bildschirm nur in dem Moment, um das Genannte zu finden, und behält nichts. Sie handelt nie in Banking- oder Bezahl-Apps, tippt nie in Passwörter und macht nichts auf dem Sperrbildschirm. Bonus: Damit lässt die Bedienungshilfen-Taste von Android (oder ihre schwebende Taste) sie aus dem Nichts über jeder App erscheinen, sogar über Videos oder Spielen, und wieder verschwinden.</string>
+    <string name="control_how">Sag ihr „Capri, geh zurück“, „geh zum Startbildschirm“, „öffne die Benachrichtigungen“, „scroll runter“, „tipp auf Einstellungen“ oder „schreib hier hallo“, laut oder im Chat. Android erlaubt das nur über die Bedienungshilfen, also schaltest du es dort ein: Bedienungshilfen › Capri bedient dein Handy. Sie handelt nur, wenn du fragst, liest den Bildschirm nur in dem Moment, um das Genannte zu finden, und behält nichts. Sie handelt nie in Banking- oder Bezahl-Apps, tippt nie in Passwörter und macht nichts auf dem Sperrbildschirm. Bonus: Damit lässt die Bedienungshilfen-Taste von Android (oder ihre schwebende Taste) sie aus dem Nichts über jeder App erscheinen, sogar über Videos oder Spielen, und wieder verschwinden. Damit kann sie auch, nach deinem Ja, in der Nachrichten-App auf „Senden“ tippen, bei einer Nachricht, die sie für dich geschrieben hat (zum Beispiel „Schreib Ana bei WhatsApp, dass ich gleich komme“), und nie ohne dein Ja.</string>
     <string name="control_bank">Achtung: Manche Banking-Apps (wie Nu) öffnen nicht, solange eine App Bedienungshilfen an hat. Wenn deine meckert, schalte das hier aus, bevor du sie öffnest.</string>
     <string name="control_service_label">Capri bedient dein Handy</string>
     <string name="control_service_desc">Lässt Capri tun, worum du sie bittest, nur wenn du bittest: zurückgehen, zum Startbildschirm, Benachrichtigungen oder letzte Apps öffnen, scrollen, einen Knopf über seinen Namen antippen oder in das aktuelle Feld schreiben. Sie liest die App im Vordergrund nur in dem Moment, um das Genannte zu finden, und behält nichts. Sie handelt nie in Banking- oder Bezahl-Apps, tippt nie in Passwörter und macht nichts auf dem Sperrbildschirm.</string>
@@ -910,6 +930,11 @@
     <string name="pet_how">Tipp sie zweimal schnell an und sie schmiegt sich in deine Hand.</string>
     <string name="away_title">Vermisst dich</string>
     <string name="away_how">Wenn du Tage nicht mit ihr sprichst, ist sie bei deiner Rückkehr ein bisschen eifersüchtig.</string>
+    <string name="feelings_title">Eigene Stimmung</string>
+    <string name="news_feed_title">Neuigkeiten und Fahrplan</string>
+    <string name="news_feed_loading">Neuigkeiten werden geladen…</string>
+    <string name="news_feed_empty">Noch keine Neuigkeiten. Schau bald wieder vorbei.</string>
+    <string name="feelings_how">Sie hat ihre eigene Stimmung, je nachdem, wie du sie behandelst: Sie kann wütend, traurig oder gelangweilt werden, und man sieht es an ihrer Art zu reden und an ihrem Aussehen. Aus: Sie ist immer gleich.</string>
     <string name="lore_title">Edgerunners-Lore</string>
     <string name="lore_how">Sie kennt die Serie und ihre Figuren und erwähnt sie nur, wenn du es tust.</string>
     <string name="settings_pref_apps">Apps für Musik und Video</string>
@@ -1003,6 +1028,37 @@
     <string name="player_redirect">Redirect-URI</string>
     <string name="player_services">Andere Dienste</string>
     <string name="player_err">Die Aktion konnte nicht abgeschlossen werden.</string>
+    <string name="player_tidal_client">TIDAL-Client-ID</string>
+    <string name="player_tidal_connect">TIDAL verbinden</string>
+    <string name="player_tidal_wait">Warte auf TIDAL …</string>
+    <string name="player_tidal_relink">Verbinde TIDAL erneut, um deine Playlists zu sehen.</string>
+    <string name="player_tidal_guide">So verbindest du TIDAL</string>
+    <string name="player_tidal_step1">1. Öffne das TIDAL-Entwicklerdashboard und erstelle eine App.</string>
+    <string name="player_tidal_step2">2. Füge unter Redirect URIs diese Adresse hinzu, aktiviere die Berechtigungen user.read, collection.read, playlists.read und search.read und speichere.</string>
+    <string name="player_tidal_step3">3. Kopiere die Client-ID deiner App, füge sie unten ein und verbinde.</string>
+    <string name="player_tidal_dashboard">TIDAL-Dashboard öffnen</string>
+    <string name="player_try_again">Verbinden hat nicht geklappt. Versuche es noch einmal.</string>
+    <string name="player_ytm_client">Google-Client-ID</string>
+    <string name="player_ytm_secret">Client-Secret</string>
+    <string name="player_ytm_connect">YouTube Music verbinden</string>
+    <string name="player_ytm_wait">Warte, bis du den Code eingibst …</string>
+    <string name="player_ytm_code">Öffne die Seite unten und gib diesen Code ein:</string>
+    <string name="player_open">Öffnen</string>
+    <string name="player_ytm_guide">So verbindest du YouTube Music</string>
+    <string name="player_ytm_step1">1. Öffne die Google Cloud Console und erstelle ein Projekt.</string>
+    <string name="player_ytm_step2">2. Aktiviere in diesem Projekt die YouTube Data API v3.</string>
+    <string name="player_ytm_step3">3. Richte den OAuth-Zustimmungsbildschirm als Extern ein und tippe auf App veröffentlichen. Ohne Veröffentlichung läuft die Anmeldung alle 7 Tage ab.</string>
+    <string name="player_ytm_step4">4. Erstelle unter Anmeldedaten eine OAuth-Client-ID vom Typ „TVs und Geräte mit eingeschränkter Eingabe“.</string>
+    <string name="player_ytm_step5">5. Kopiere Client-ID und Client-Secret, füge sie unten ein und verbinde. Gib dann den Code, den Capri zeigt, auf google.com/device ein.</string>
+    <string name="player_ytm_console">Google Cloud Console öffnen</string>
+    <string name="player_av_title">Apple Music und Amazon Music</string>
+    <string name="player_av_note">Apple Music und Amazon Music bieten keinen kostenlosen Zugriff auf deine Mediathek. Deshalb zeigt Capri, was gerade läuft, und steuert es. Songs aus Apple Music kannst du in Capri speichern.</string>
+    <string name="player_installed">installiert</string>
+    <string name="player_not_installed">nicht installiert</string>
+    <string name="player_listen_state">Anzeigen und steuern, was läuft: %1$s</string>
+    <string name="player_allowed">erlaubt</string>
+    <string name="player_not_allowed">nicht erlaubt</string>
+    <string name="player_listen_open">Zugriff erlauben</string>
 
     <!-- (1.14.0) Casa inteligente: Home Assistant -->
     <string name="g_home">Smart Home</string>
@@ -1102,6 +1158,7 @@
     <string name="scan_r_type_runs">Es ist ein Programm: Öffne es nur, wenn du der Quelle vertraust</string>
     <string name="scan_r_type_disguised">Der Name tarnt sich als anderer Dateityp</string>
     <string name="music_search_unsupported">Ich habe %1$s geöffnet, aber von hier kann sie keine Lieder suchen. Such dort nach „%2$s“.</string>
+    <string name="music_not_installed">%1$s ist nicht installiert, deshalb habe ich es im Web geöffnet.</string>
     <string name="cast_mirror">Ihr Gesicht füllt jetzt diesen Bildschirm. Ein Fernseher, der dein Handy spiegelt (Smart View, Chromecast …), zeigt es auch: nutze „Mit einem Fernseher verbinden“.</string>
     <string name="cast_connect">Mit einem Fernseher verbinden</string>
     <string name="circle_failed">Ich konnte den Bildschirm nicht einfrieren. Erlaube Capri, deinen Bildschirm zu sehen (Systemabfrage bestätigen), und versuch es erneut.</string>
@@ -1109,4 +1166,7 @@
     <string name="ears_onlyme_quiet">Es läuft noch etwas: warte auf Stille und sag es nochmal.</string>
     <string name="ears_onlyme_longer">Zu kurz: sag einen längeren Satz (2 Sekunden), z. B. „Capri, ich möchte, dass du meine Stimme lernst“.</string>
     <string name="ears_onlyme_nomodel">Stimmmodell (13 MB) wird geladen … sag es in einer Minute nochmal.</string>
+    <string name="chat_generated_image">Erstelltes Bild. Tippen zum Speichern oder Teilen.</string>
+    <string name="local_voice_api">Lokaler oder eigener Sprachserver</string><string name="local_voice_api_how">Optionaler OpenAI-kompatibler Sprachserver. HTTP ist nur auf diesem Gerät (127.0.0.1) erlaubt; für andere Geräte HTTPS nutzen. Der Schlüssel bleibt hier.</string><string name="local_voice_url_hint">Server-URL</string><string name="local_voice_model_hint">Modell (optional)</string><string name="local_voice_key_hint">Schlüssel (optional)</string><string name="local_voice_save">Auf diesem Gerät speichern</string><string name="local_voice_test">Verbindung testen</string><string name="local_voice_saved">Auf diesem Gerät gespeichert.</string><string name="local_voice_bad_url">HTTPS oder http://127.0.0.1 (ohne Pfad) verwenden.</string><string name="local_voice_ok">Verbindung funktioniert.</string>
+    <string name="watchdog_closed">Capri wurde beendet. Tippe, um sie zurückzuholen.</string>
 </resources>

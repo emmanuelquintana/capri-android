@@ -266,6 +266,10 @@
       animation: store-up 200ms ease-out;
     }
     .store__toast[hidden] { display: none; }
+    /* (1.15.0) the effects' pictures: a card's fills its frame; the detail's is a square; the refresh button is for skins only */
+    .store__fxpic { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    .store__fxbig { display: block; align-self: center; width: min(46vh, 420px); height: min(46vh, 420px); }
+    .store__submit[hidden] { display: none; }
     @media (prefers-reduced-motion: reduce) { .store__detail, .store__toast, .store__heart.is-pop { animation: none; } }
   </style>
 </head>

@@ -136,10 +136,25 @@ class CapriService : Service() {
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         if (level >= TRIM_MEMORY_RUNNING_LOW) overlay?.trim()
+        // (1.15) the neural ears' engines (Parakeet alone is ~650 MB) go too: they load again when her ears need them
+        if (level >= TRIM_MEMORY_RUNNING_LOW && level != TRIM_MEMORY_UI_HIDDEN) runCatching { io.github.emmanuelquintana.capri.ears2.EngineCache.releaseAll() }
         // (1.11.0, V8.5) her neural voice's model (~1 GB) goes first; it loads again on her next answer.
         // (1.11.8) Not on TRIM_MEMORY_UI_HIDDEN (20): that only means the app's screens went to the background,
         // which happened every time you left the app, and her next answer had to load the model all over again.
         if (level >= TRIM_MEMORY_RUNNING_LOW && level != TRIM_MEMORY_UI_HIDDEN) CapriNeural.release("memory")
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+        overlay?.trim()
+        runCatching { io.github.emmanuelquintana.capri.ears2.EngineCache.releaseAll() }
+        CapriNeural.release("memory")
+    }
+
+    // (1.15) swiped away from the recent apps: some phones then stop her service. She asks to come back at once.
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        if (Watchdog.wanted(this)) Watchdog.comeBackSoon(this)
     }
 
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
@@ -153,6 +168,9 @@ class CapriService : Service() {
         Diag.init(this)
         running = true
         current = this
+        Watchdog.setWanted(this, true)
+        Watchdog.schedule(this)
+        Watchdog.learnFromExit(this)
         bridge = HostBridge(this)
         visible = bridge.store.configFlag("visible", true)
         createChannel()
@@ -271,6 +289,9 @@ class CapriService : Service() {
 
     /** Her settings changed (host.js saved them): what the notification shows may have too. */
     fun onConfig(cfg: JSONObject) {
+        // Chat reminders are persisted by the renderer.  Re-plan immediately so creating,
+        // editing or cancelling one also updates the post-reboot AlarmManager schedule.
+        if (cfg.has("reminders")) Agenda.plan(this)
         val g = cfg.optBoolean("gamer", false)
         if (g != gamer) {
             gamer = g
@@ -307,6 +328,7 @@ class CapriService : Service() {
     }
 
     fun quit() {
+        Watchdog.setWanted(this, false) // you closed her: nobody brings her back
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }

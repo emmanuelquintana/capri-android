@@ -8,9 +8,15 @@
        answered, by day, newest at the bottom. Kept on this phone only (ChatLog.kt). -->
   <link rel="stylesheet" href="../capri/src/renderer/styles/capri.css">
   <style>
+    /* capri.css is shared with the floating overlay and deliberately hides overflow.
+       This page is a real document: keep the root scrollable so long histories can be
+       reached with touch as well as a mouse wheel. */
+    html { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; overscroll-behavior-y: contain; }
     html, body { margin: 0; min-height: 100%; background: var(--ink); color: var(--paper); }
     body {
       font-family: var(--font-display);
+      height: auto; min-height: 100dvh; overflow-x: hidden; overflow-y: auto;
+      touch-action: pan-y; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch;
       background-image: repeating-linear-gradient(0deg, rgba(242, 241, 232, 0.04) 0 1px, transparent 1px 4px);
       padding: 0 16px 96px;
       box-sizing: border-box;

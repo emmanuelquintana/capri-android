@@ -195,6 +195,28 @@ class ClosetActivity : Activity() {
         @JavascriptInterface
         fun skinDrop(id: String) = Skins.drop(this@ClosetActivity, id)
 
+        // ---- (1.15.0) the community effects (store.js, Skins.kt): only their recipes ----
+
+        /** The community effects on this phone (their recipes). */
+        @JavascriptInterface
+        fun fxList(): String = Skins.fxList(this@ClosetActivity).toString()
+
+        /** Keeps one the store listed; answers window.__capriFxDone(id, error). */
+        @JavascriptInterface
+        fun fxAdd(entry: String) {
+            val meta = runCatching { JSONObject(entry) }.getOrNull() ?: return
+            val id = meta.optString("id")
+            Threads.make {
+                val error = runCatching { Skins.fxAdd(this@ClosetActivity, meta) }.getOrElse { "error" }
+                runOnUiThread {
+                    web?.evaluateJavascript("window.__capriFxDone && window.__capriFxDone(${JSONObject.quote(id)}, ${if (error == null) "null" else JSONObject.quote(error)})", null)
+                }
+            }.start()
+        }
+
+        @JavascriptInterface
+        fun fxDrop(id: String) = Skins.fxDrop(this@ClosetActivity, id)
+
         /** The installation's id for the hearts (not the phone's). */
         @JavascriptInterface
         fun device(): String = Skins.device(this@ClosetActivity)

@@ -128,6 +128,12 @@ class ControlService : AccessibilityService() {
                 if (blocked(root)) return
                 type(root, text)
             }
+            // (1.14.0) "sí, envíalo": the messaging app's own Send button, only after you said yes (her page asks first)
+            "send" -> {
+                val root = target() ?: return miss("nothing")
+                if (blocked(root)) return
+                sendMessage(root)
+            }
             else -> miss("unknown", what)
         }
     }
@@ -162,7 +168,6 @@ class ControlService : AccessibilityService() {
         val want = plain(said)
         if (want.isEmpty()) return miss("nothing", said)
         val all = mutableListOf<AccessibilityNodeInfo>().also { walk(root, it) }
-        fun label(n: AccessibilityNodeInfo) = plain(listOfNotNull(n.text, n.contentDescription, if (Build.VERSION.SDK_INT >= 26) n.hintText else null).joinToString(" "))
         val seen = all.filter { it.isVisibleToUser }
         // the exact name first, then one that starts with it, then one that has it
         val node = seen.firstOrNull { label(it) == want }
@@ -178,6 +183,41 @@ class ControlService : AccessibilityService() {
         val path = Path().apply { moveTo(r.exactCenterX(), r.exactCenterY()) }
         val ok = dispatchGesture(GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, 60)).build(), null, null)
         if (!ok) miss("failed")
+    }
+
+    /** What a control says, as tap() and send() compare it: its text, its description and its hint, plain. */
+    private fun label(n: AccessibilityNodeInfo) = plain(listOfNotNull(n.text, n.contentDescription, n.hintText).joinToString(" "))
+
+    /** The control itself, or the clickable one it sits in (null when nothing there can be pressed). */
+    private fun clickableOf(node: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+        var n: AccessibilityNodeInfo? = node
+        while (n != null && !n.isClickable) n = n.parent
+        return n
+    }
+
+    /**
+     * (1.14.0, "sí, envíalo") the Send button of a messaging app, the one you'd press yourself: the lowest on screen,
+     * since the composer sits at the bottom. Only in messaging apps; never the attach, voice, photo or sticker buttons.
+     */
+    private fun sendMessage(root: AccessibilityNodeInfo) {
+        if (!MESSAGING.containsMatchIn(root.packageName?.toString().orEmpty())) return miss("notMessaging")
+        val all = mutableListOf<AccessibilityNodeInfo>().also { walk(root, it) }
+        // (an input field is never the button, even if its hint says "send")
+        val found = all.filter { it.isVisibleToUser && !it.isPassword && !(Build.VERSION.SDK_INT >= 28 && it.isEditable) && isSendLabel(label(it)) }
+            .mapNotNull { n -> clickableOf(n)?.let { n to it } }
+        val (node, clickable) = found.maxByOrNull { (n, _) -> Rect().also { n.getBoundsInScreen(it) }.top } ?: return miss("noSend")
+        if (clickable.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return
+        // nothing says it's clickable: a tap where it is
+        val r = Rect().also { node.getBoundsInScreen(it) }
+        val path = Path().apply { moveTo(r.exactCenterX(), r.exactCenterY()) }
+        val ok = dispatchGesture(GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, 60)).build(), null, null)
+        if (!ok) miss("failed")
+    }
+
+    private fun isSendLabel(l: String): Boolean {
+        if (l.isEmpty() || SKIP_WORDS.any { l.contains(it) }) return false
+        // exact, or the word first ("send message", "enviar mensaje"): not "guia" for "gui"
+        return SEND_WORDS.any { l == it || l.startsWith("$it ") }
     }
 
     private fun type(root: AccessibilityNodeInfo, text: String) {
@@ -199,6 +239,17 @@ class ControlService : AccessibilityService() {
         @Volatile
         var instance: ControlService? = null
             private set
+
+        /** (1.14.0) The messaging apps "send" works in (by package name); any other app is left alone. */
+        private val MESSAGING = Regex("whatsapp|telegram|messag|mms|sms|signal|viber|line\\.android|kakao|threema|discord|instagram|facebook\\.orca|snapchat|zalo|mensaj|samsung\\.android\\.messaging|google\\.android\\.apps\\.messaging", RegexOption.IGNORE_CASE)
+
+        /** (1.14.0) Labels that mean "send", in her languages (plain: no accents, lowercase). */
+        private val SEND_WORDS = listOf(
+            "enviar", "send", "envoyer", "senden", "invia", "отправить", "отправка", "gui", "送信", "enviar mensaje", "send message", "send sms", "enviar sms",
+        )
+
+        /** (1.14.0) Buttons next to the send one that aren't it: attach, voice, photo, sticker. */
+        private val SKIP_WORDS = listOf("adjunt", "attach", "archivo", "file", "voz", "voice", "audio", "record", "grab", "camara", "camera", "foto", "photo", "emoji", "sticker", "gif")
 
         private fun plain(s: CharSequence?): String = Normalizer.normalize(s?.toString().orEmpty(), Normalizer.Form.NFD)
             .replace(Regex("\\p{M}+"), "").lowercase().replace(Regex("[^\\p{L}\\p{N} ]+"), " ").replace(Regex("\\s+"), " ").trim()

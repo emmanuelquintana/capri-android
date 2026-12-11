@@ -5,6 +5,11 @@ import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.Future
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * (1.14.0, Emma: "hazlo ultra preciso") What you said right after her name, written by a Whisper model in the cloud with
@@ -18,6 +23,40 @@ object CloudEar {
     @Volatile private var pausedUntil = 0L
     @Volatile var lastError = ""
         private set
+
+    // A single worker keeps cancelled requests from multiplying expensive network work.
+    private val worker = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, LinkedBlockingQueue()) { r ->
+        Thread(r, "capri-cloud-ear").apply { isDaemon = true }
+    }
+
+    class Request internal constructor() {
+        private val cancelled = AtomicBoolean(false)
+        private val lock = Any()
+        private var future: Future<*>? = null
+        private var connection: HttpURLConnection? = null
+
+        internal fun cancelled() = cancelled.get()
+        internal fun attach(f: Future<*>) = synchronized(lock) {
+            future = f
+            if (cancelled()) f.cancel(true)
+        }
+        internal fun attach(c: HttpURLConnection): Boolean = synchronized(lock) {
+            if (cancelled()) false else { connection = c; true }
+        }
+        internal fun detached(c: HttpURLConnection) = synchronized(lock) {
+            if (connection === c) connection = null
+        }
+        fun cancel() {
+            if (!cancelled.compareAndSet(false, true)) return
+            val conn = synchronized(lock) {
+                future?.cancel(true)
+                connection.also { connection = null }
+            }
+            // disconnect may block in a network implementation: never block the UI thread on it.
+            if (conn != null) Thread({ runCatching { conn.disconnect() } }, "capri-cloud-cancel").start()
+            worker.purge()
+        }
+    }
 
     private class Service(val provider: String, val model: String)
     private val SERVICES = listOf(Service("groq", "whisper-large-v3-turbo"), Service("openai", "gpt-4o-mini-transcribe"))
@@ -43,24 +82,32 @@ object CloudEar {
     fun service(context: Context): String = pick(context)?.first?.provider ?: ""
 
     /** Writes [pcm] (16 kHz, 16-bit mono) in the cloud; [done] gets the text or null. Not on the main thread. */
-    fun transcribe(context: Context, pcm: ByteArray, tag: String, hints: List<String>, done: (String?) -> Unit) {
+    fun transcribe(context: Context, pcm: ByteArray, tag: String, hints: List<String>, done: (String?) -> Unit): Request {
+        val request = Request()
         val app = context.applicationContext
         // (1.13.4, community: "alarma alarma alarma…" with nobody talking) no voice in it, nothing goes up: Whisper writes
         // sentences of its own on noise and breathing
         if (!hasSpeech(pcm)) {
             skipped++
             Diag.add("I", "ears: cloud skipped, no voice in the sound ($skipped discarded so far)")
-            return done(null)
+            done(null)
+            return request
         }
-        Thread({
-            done(runCatching { run(app, pcm, tag, hints) }.onFailure {
-                lastError = it.message ?: it.javaClass.simpleName
-                Diag.add("W", "ears: cloud transcription failed ($lastError)")
-            }.getOrNull())
-        }, "capri-cloud-ear").start()
+        val future = worker.submit {
+            if (request.cancelled()) return@submit
+            val result = runCatching { run(app, pcm, tag, hints, request) }.onFailure {
+                if (!request.cancelled()) {
+                    lastError = it.message ?: it.javaClass.simpleName
+                    Diag.add("W", "ears: cloud transcription failed ($lastError)")
+                }
+            }.getOrNull()
+            if (!request.cancelled()) done(result)
+        }
+        request.attach(future)
+        return request
     }
 
-    private fun run(context: Context, pcm: ByteArray, tag: String, hints: List<String>): String? {
+    private fun run(context: Context, pcm: ByteArray, tag: String, hints: List<String>, request: Request): String? {
         val (service, key) = pick(context) ?: return null
         val base = CapriSettings.KEYED.first { it.id == service.provider }.url
         val boundary = "capri" + System.nanoTime()
@@ -89,8 +136,11 @@ object CloudEar {
             setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
             setFixedLengthStreamingMode(body.size())
         }
+        if (!request.attach(conn)) { conn.disconnect(); return null }
         try {
+            if (request.cancelled()) return null
             conn.outputStream.use { it.write(body.toByteArray()) }
+            if (request.cancelled()) return null
             val code = conn.responseCode
             if (code == 429) { pausedUntil = System.currentTimeMillis() + 60_000; error("limit reached, resting 60 s") }
             if (code == 401 || code == 403) { pausedUntil = System.currentTimeMillis() + 10 * 60_000; error("key refused ($code)") }
@@ -99,7 +149,7 @@ object CloudEar {
             val text = (if (verbose) answer.optJSONArray("segments")?.let { keep(it) } else null) ?: answer.optString("text").trim()
             lastError = ""
             return clean(text, hints, tag, pcm.size / 2 * 1000L / 16_000).also { if (it == null && text.isNotBlank()) Diag.add("I", "ears: cloud text discarded (no voice, a loop or her own prompt)") }
-        } finally { conn.disconnect() }
+        } finally { request.detached(conn); conn.disconnect() }
     }
 
     /** (1.13.4) How many sounds were not sent or not believed (no voice, a loop of one word, her own prompt back). */

@@ -25,6 +25,8 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import io.github.emmanuelquintana.capri.ears2.Ears2
+import io.github.emmanuelquintana.capri.ears2.ModelPacks
 
 /**
  * The app's screen, dressed as her HUD, with a pill bar at the bottom: What's new (her status,
@@ -66,6 +68,10 @@ class MainActivity : Activity() {
     private lateinit var voiceState: TextView
     private lateinit var passiveState: TextView
     private lateinit var passiveBtn: TextView
+    // (1.14) the optional neural ears (ears2/): their state and buttons, refreshed by showNeural()
+    private lateinit var neuralState: TextView
+    private lateinit var neuralBtn: TextView
+    private lateinit var neuralDelete: TextView
     private lateinit var lookBtn: TextView
     private val choices = mutableListOf<() -> Unit>()
 
@@ -92,7 +98,7 @@ class MainActivity : Activity() {
                 CapriSettings.set(this, key, if (i == 0) "" else apps[i - 1].first)
                 // (1.13.4) the music app is also where the songs you ask for play: one setting, not two that disagree
                 if (key == "musicPkg") CapriSettings.set(this, "musicApp", when (val pk = if (i == 0) "" else apps[i - 1].first) {
-                    "" -> "youtube"; "com.spotify.music" -> "spotify"; "com.google.android.apps.youtube.music" -> "ytmusic"; "com.google.android.youtube" -> "youtube"; else -> "app" })
+                    "" -> "youtube"; "com.spotify.music" -> "spotify"; "com.google.android.apps.youtube.music" -> "ytmusic"; "com.apple.android.music" -> "applemusic"; "com.aspiro.tidal" -> "tidal"; "com.amazon.mp3" -> "amazon"; "com.google.android.youtube" -> "youtube"; else -> "app" })
                 btn.postDelayed({ draw() }, 300)
             }.show()
         }
@@ -299,6 +305,8 @@ class MainActivity : Activity() {
         groups += Group("voice", "mic", Hud.MANE, R.string.settings_voice_screen, R.string.settings_voice_screen_how, voice)
         groups += Group("player", "music", Hud.CYAN, R.string.g_player, R.string.g_player_how, playerPage())
         child(spotifyGuide, groups.last().page)
+        child(tidalGuide, groups.last().page)
+        child(ytmGuide, groups.last().page)
         groups += Group("perms", "shield", Hud.GREEN, R.string.g_perms, R.string.g_perms_how, permsPage())
         groups += Group("ai", "globe", Hud.CYAN, R.string.g_ai, R.string.g_ai_how, foldAll(aiLangPage()))
         groups += Group("her", "spark", Hud.MANE, R.string.settings_her, R.string.g_her_how, foldAll(herPage()))
@@ -394,12 +402,16 @@ class MainActivity : Activity() {
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
     }
 
-    /** Spotify's page sent you back here with its code: hand it on (the tab then shows it connecting). */
+    /** Spotify's or TIDAL's page sent you back here with its code: hand it on (the tab then shows it connecting). */
     private fun spotifyBack(intent: Intent): Boolean {
         val uri = intent.data ?: return false
-        if (uri.scheme != "capri" || uri.host != "spotify-callback") return false
+        if (uri.scheme != "capri") return false
+        when (uri.host) {
+            "spotify-callback" -> Spotify.callback(this, uri)
+            "tidal-callback" -> Tidal.callback(this, uri)
+            else -> return false
+        }
         intent.data = null // not again if the screen is made anew
-        Spotify.callback(this, uri)
         return true
     }
 
@@ -445,6 +457,7 @@ class MainActivity : Activity() {
         if (i == TAB_SETTINGS) (tabs[i].page as? ScrollView)?.scrollTo(0, 0)
         if (i == TAB_CHAT) chat.onShow()
         if (i == TAB_MUSIC) music.onShow()
+        if (i == TAB_NEWS) newsFeedBox?.let { NewsFeed.show(this, ui, it) } // (NewsFeed: at most once per 10 minutes)
         if (animate) {
             ui.slideIn(tabs[i].page)
             content.removeCallbacks(refreshLater)
@@ -728,7 +741,19 @@ class MainActivity : Activity() {
             setPadding(0, ui.dpi(6), 0, ui.dpi(6))
             setOnClickListener { showLicense() }
         }, ui.block(24))
+
+        // "Noticias y avances": Emma's announcements and roadmap, from the website (NewsFeed.kt)
+        addView(ui.card(Hud.GREEN).apply {
+            addView(ui.label(getString(R.string.news_feed_title), Hud.GREEN))
+            val box = ui.col()
+            addView(box, ui.block(10))
+            newsFeedBox = box
+            NewsFeed.show(this@MainActivity, ui, box)
+        }, ui.block(10))
     }
+
+    /** The "Noticias y avances" box of the first tab, to refresh when the tab is shown (NewsFeed: once per 10 minutes). */
+    private var newsFeedBox: LinearLayout? = null
 
     /** The license (assets/capri/LICENSE, with its Required Notice), in full. */
     private fun showLicense() {
@@ -921,6 +946,7 @@ class MainActivity : Activity() {
             }, ui.block(12))
             on("petDouble", true, R.string.pet_title, R.string.pet_how)
             on("awayJealous", true, R.string.away_title, R.string.away_how)
+            on("feelings", true, R.string.feelings_title, R.string.feelings_how) // (1.14.0) her moods (feelings.js)
             on("lore", true, R.string.lore_title, R.string.lore_how)
         }
         funcsCare = {
@@ -1488,7 +1514,7 @@ class MainActivity : Activity() {
             // (1.10.0) "quería decirle que abra una canción y la abra en Spotify": where a song you ask for plays
             addView(ui.text(getString(R.string.settings_musicapp), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_musicapp_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choiceText(listOf("YouTube" to "youtube", "YouTube Music" to "ytmusic", "Spotify" to "spotify"),
+            addView(choiceText(listOf("YouTube" to "youtube", "YouTube Music" to "ytmusic", "Apple Music" to "applemusic", "TIDAL" to "tidal", "Amazon Music" to "amazon", "Spotify" to "spotify"),
                 { Store(this@MainActivity).configString("musicApp") ?: "youtube" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "musicApp", it) }, ui.block(6))
             // (1.13.0, community) the app for music and the app for videos, instead of the phone's default
             addView(ui.text(getString(R.string.settings_pref_apps), 14f, Hud.PAPER, ui.head), ui.block(14))
@@ -1680,6 +1706,7 @@ class MainActivity : Activity() {
             // (1.12.0) only your voice: her name in someone else's voice is ignored (VoiceId.kt, with her passive ears)
             addView(ui.text(getString(R.string.ears_onlyme), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.ears_onlyme_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.text(getString(R.string.ears_onlyme_warning), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             val onlyState = ui.text("", 12f, Hud.YELLOW, ui.mono)
             val showOnly = {
                 val n = VoiceId.learned(this@MainActivity)
@@ -1741,8 +1768,16 @@ class MainActivity : Activity() {
             val store = Store(this@MainActivity)
             addView(ui.text(getString(R.string.voice_filter), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.voice_filter_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.text(getString(R.string.voice_filter_warning), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.voice_filter_normal to "normal", R.string.voice_filter_strict to "strict", R.string.voice_filter_strictest to "strictest"),
                 { store.configString("voiceFilter") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voiceFilter", it) }, ui.block(6))
+            addView(ui.button(getString(R.string.voice_restore_recommended), Ui.Kind.LINE) {
+                CapriSettings.set(this@MainActivity, "voiceFilter", "normal")
+                VoiceId.setEnabled(this@MainActivity, false)
+                showOnly()
+                choices.forEach { it() }
+                Toast.makeText(this@MainActivity, R.string.voice_restored_recommended, Toast.LENGTH_SHORT).show()
+            }, ui.block(8))
             addView(ui.text(getString(R.string.voice_pace), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(choice(listOf(R.string.voice_pace_fast to "fast", R.string.voice_pace_normal to "normal", R.string.voice_pace_slow to "slow"),
                 { store.configString("voicePace") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voicePace", it) }, ui.block(6))
@@ -1754,6 +1789,56 @@ class MainActivity : Activity() {
                 CapriSettings.set(this@MainActivity, "cloudEars", on)
                 if (on && CloudEar.service(this@MainActivity).isEmpty()) Toast.makeText(this@MainActivity, R.string.cloud_ears_nokey, Toast.LENGTH_LONG).show()
             }, ui.block(6))
+            // (1.14.0) an optional local/self-hosted OpenAI-compatible voice server. The key and
+            // endpoint stay in this phone; no new permission or cloud service is required.
+            addView(ui.card(Hud.MANE).apply {
+                addView(ui.label(getString(R.string.local_voice_api)))
+                addView(ui.text(getString(R.string.local_voice_api_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(5))
+                val endpoint = ui.field(getString(R.string.local_voice_url_hint)).apply { setText(LocalVoiceApi.url(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI }
+                val model = ui.field(getString(R.string.local_voice_model_hint)).apply { setText(LocalVoiceApi.model(this@MainActivity)) }
+                val key = ui.field(getString(R.string.local_voice_key_hint)).apply { setText(LocalVoiceApi.key(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD }
+                addView(endpoint, ui.block(7)); addView(model, ui.block(7)); addView(key, ui.block(7))
+                addView(ui.button(getString(R.string.local_voice_save), Ui.Kind.GREEN) {
+                    if (!LocalVoiceApi.save(this@MainActivity, endpoint.text.toString(), model.text.toString(), key.text.toString())) Toast.makeText(this@MainActivity, R.string.local_voice_bad_url, Toast.LENGTH_LONG).show()
+                    else Toast.makeText(this@MainActivity, R.string.local_voice_saved, Toast.LENGTH_SHORT).show()
+                }, ui.block(7))
+                addView(ui.button(getString(R.string.local_voice_test), Ui.Kind.LINE) {
+                    if (!LocalVoiceApi.save(this@MainActivity, endpoint.text.toString(), model.text.toString(), key.text.toString())) { Toast.makeText(this@MainActivity, R.string.local_voice_bad_url, Toast.LENGTH_LONG).show(); return@button }
+                    Threads.make { val why = LocalVoiceApi.test(this@MainActivity); runOnUiThread { Toast.makeText(this@MainActivity, why ?: getString(R.string.local_voice_ok), Toast.LENGTH_LONG).show() } }.start()
+                }, ui.block(7))
+            }, ui.block(14))
+            // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
+            addView(ui.text(getString(R.string.neural_ears_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            // (on when the flag is on, or while a download runs: it's on for as long as the models are coming)
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("ears2", false) }, { a, b -> a == b }) { on ->
+                CapriSettings.set(this@MainActivity, "ears2", on)
+                CapriService.current?.ears?.restartPassive()
+                if (on && !Ears2.installedAll(this@MainActivity)) {
+                    Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, Ears2.sizeMb()), Toast.LENGTH_LONG).show()
+                    Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
+                }
+                showNeural()
+            }, ui.block(6))
+            neuralState = ui.text("", 12f, Hud.YELLOW, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+            addView(neuralState, ui.block(6))
+            neuralBtn = ui.button(getString(R.string.neural_ears_download_now), Ui.Kind.GREEN) {
+                // pressing it is the opt-in: the switch turns on with it
+                CapriSettings.set(this@MainActivity, "ears2", true)
+                CapriService.current?.ears?.restartPassive()
+                Ears2.download(this@MainActivity, anyNetwork = true) { CapriService.current?.ears?.restartPassive(); showNeural() }
+                choices.forEach { it() }
+                showNeural()
+            }
+            addView(neuralBtn, ui.block(8))
+            neuralDelete = ui.button(getString(R.string.neural_ears_delete), Ui.Kind.LINE) {
+                ModelPacks.Id.values().forEach { ModelPacks.delete(this@MainActivity, it) }
+                CapriService.current?.ears?.restartPassive()
+                choices.forEach { it() }
+                showNeural()
+            }
+            addView(neuralDelete, ui.block(8))
         }, ui.block(16))
 
         }
@@ -2235,6 +2320,7 @@ class MainActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode != RESULT_OK) return
         if (requestCode == PageActivity.PICK_MUSIC) { data?.let { music.picked(it) }; return }
+        if (requestCode == PageActivity.PICK_MUSIC_FOLDER) { data?.let { music.folderPicked(it) }; return }
         if (requestCode == PICK_PHOTO) {
             // (1.13.0) the picture just taken, for her
             val photo = ApkProvider.photo(this)
@@ -2640,25 +2726,174 @@ class MainActivity : Activity() {
 
     private var playerDraw: () -> Unit = {}
     private lateinit var spotifyGuide: View
+    private lateinit var tidalGuide: View
+    private lateinit var ytmGuide: View
 
     private fun playerPage(): View {
         spotifyGuide = spotifyGuidePage()
+        tidalGuide = tidalGuidePage()
+        ytmGuide = ytmGuidePage()
         return page {
         addView(backRow())
         addView(ui.label(getString(R.string.g_player)))
         addView(ui.text(getString(R.string.g_player_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
         addView(spotifyCard(), ui.block(16))
-        // the services without a connection: they open in their own app or site
-        addView(ui.card(Hud.YELLOW).apply {
-            addView(ui.label(getString(R.string.player_services), Hud.YELLOW))
-            val row = ui.row()
-            row.addView(ui.button("TIDAL ↗", Ui.Kind.LINE) { runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl("https://listen.tidal.com/") } },
-                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(8) })
-            row.addView(ui.button("DEEZER ↗", Ui.Kind.LINE) { runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl("https://www.deezer.com/") } },
-                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-            addView(row, ui.block(10))
-        }, ui.block(14))
+        addView(tidalCard(), ui.block(14))
+        addView(ytmCard(), ui.block(14))
+        // Apple Music and Amazon Music: no free library, so Capri shows what plays and controls it (and DEEZER)
+        addView(appleAmazonCard(), ui.block(14))
         }
+    }
+
+    /** Copies a redirect address for the service's developer dashboard. */
+    private fun copyRedirect(address: String) {
+        (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Redirect URI", address))
+        Toast.makeText(this, R.string.player_copied, Toast.LENGTH_SHORT).show()
+    }
+
+    /** TIDAL: its own Client ID (as with Spotify), then the sign-in in the browser; the redirect address comes back to Capri. */
+    private fun tidalCard(): LinearLayout = ui.card(Hud.CYAN).apply {
+        addView(ui.label("TIDAL"))
+        val state = ui.text("", 13f, Hud.PAPER_2, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        addView(state, ui.block(8))
+        val client = ui.field(getString(R.string.player_tidal_client)).apply { filters = arrayOf(android.text.InputFilter.LengthFilter(64)) }
+        val box = ui.col()
+        addView(box, ui.block(4))
+        fun draw() {
+            val st = Tidal.status(this@MainActivity)
+            val connected = st.optBoolean("connected")
+            val wait = st.optBoolean("pending")
+            state.text = when {
+                connected && !st.optBoolean("lists") -> getString(R.string.player_on) + " · " + getString(R.string.player_tidal_relink)
+                connected -> getString(R.string.player_on)
+                wait -> getString(R.string.player_tidal_wait)
+                st.optString("error").isNotEmpty() -> getString(R.string.player_try_again)
+                else -> getString(R.string.player_off)
+            }
+            state.setTextColor(if (connected) Hud.GREEN else Hud.PAPER_2)
+            box.removeAllViews()
+            if (!connected) {
+                (client.parent as? ViewGroup)?.removeView(client)
+                val saved = st.optString("client")
+                if (client.text.isNullOrEmpty() && saved.isNotEmpty()) client.setText(saved)
+                box.addView(ui.withPaste(client), ui.block(4))
+            }
+            box.addView(ui.button(getString(R.string.player_tidal_connect) + " ›", Ui.Kind.GREEN) {
+                hideKeyboard()
+                val id = if (connected) st.optString("client") else client.text.toString()
+                Threads.make {
+                    val why = runCatching { Tidal.connect(this@MainActivity, id) }.exceptionOrNull()
+                    runOnUiThread {
+                        if (why != null) Toast.makeText(this@MainActivity, R.string.player_err, Toast.LENGTH_LONG).show()
+                        draw()
+                    }
+                }.start()
+            }, ui.block(10))
+            if (connected) box.addView(ui.button(getString(R.string.player_disconnect), Ui.Kind.LINE) { Tidal.disconnect(this@MainActivity); draw() }, ui.block(8))
+            // the address to register in TIDAL's dashboard, and how to
+            box.addView(ui.text(getString(R.string.player_redirect), 13f, Hud.PAPER, ui.head), ui.block(16))
+            box.addView(ui.text(Tidal.REDIRECT, 13f, Hud.CYAN, ui.mono), ui.block(4))
+            box.addView(ui.button(getString(R.string.player_copy), Ui.Kind.LINE) { copyRedirect(Tidal.REDIRECT) }, ui.block(8))
+            box.addView(ui.button(getString(R.string.player_tidal_guide) + " ›", Ui.Kind.LINE) { openSub(tidalGuide) }, ui.block(8))
+        }
+        val before = playerDraw
+        playerDraw = { before(); if (!client.hasFocus()) draw() }
+        draw()
+    }
+
+    /**
+     * YouTube Music: a Google device code. The Client ID and secret connect it; while Google waits for the code,
+     * the code and its page are shown big, and the card redraws until the code is typed (or it times out).
+     */
+    private fun ytmCard(): LinearLayout = ui.card(Hud.MANE).apply {
+        addView(ui.label("YouTube Music"))
+        val state = ui.text("", 13f, Hud.PAPER_2, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        addView(state, ui.block(8))
+        val id = ui.field(getString(R.string.player_ytm_client)).apply { filters = arrayOf(android.text.InputFilter.LengthFilter(200)) }
+        val clientSecret = ui.field(getString(R.string.player_ytm_secret), secret = true).apply { filters = arrayOf(android.text.InputFilter.LengthFilter(200)) }
+        val box = ui.col()
+        addView(box, ui.block(4))
+        var polling = false
+        fun draw() {
+            val st = YtMusic.status(this@MainActivity)
+            val connected = st.optBoolean("connected")
+            val wait = st.optBoolean("pending")
+            state.text = when {
+                connected -> getString(R.string.player_on)
+                wait -> getString(R.string.player_ytm_wait)
+                st.optString("error").isNotEmpty() -> getString(R.string.player_try_again)
+                else -> getString(R.string.player_off)
+            }
+            state.setTextColor(if (connected) Hud.GREEN else Hud.PAPER_2)
+            box.removeAllViews()
+            if (wait) {
+                // the code to type at Google's page, big, and the page to open
+                val url = st.optString("url")
+                box.addView(ui.text(getString(R.string.player_ytm_code), 13f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+                box.addView(ui.text(st.optString("code"), 34f, Hud.YELLOW, ui.mono).apply { letterSpacing = 0.12f; setTextIsSelectable(true) }, ui.block(8))
+                box.addView(ui.text(url, 13f, Hud.CYAN, ui.mono), ui.block(4))
+                box.addView(ui.button(getString(R.string.player_open) + " ↗", Ui.Kind.GREEN) {
+                    runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl(url) }
+                }, ui.block(10))
+                // the card redraws itself while Google waits for the code
+                if (!polling) {
+                    polling = true
+                    state.postDelayed({ polling = false; draw() }, 1000)
+                }
+            }
+            if (!connected && !wait) {
+                (id.parent as? ViewGroup)?.removeView(id)
+                (clientSecret.parent as? ViewGroup)?.removeView(clientSecret)
+                val saved = st.optString("client")
+                if (id.text.isNullOrEmpty() && saved.isNotEmpty()) id.setText(saved)
+                box.addView(ui.withPaste(id), ui.block(4))
+                box.addView(ui.withPaste(clientSecret), ui.block(6))
+                box.addView(ui.button(getString(R.string.player_ytm_connect) + " ›", Ui.Kind.GREEN) {
+                    hideKeyboard()
+                    val cid = id.text.toString()
+                    val sec = clientSecret.text.toString()
+                    Threads.make {
+                        val why = runCatching { YtMusic.connect(this@MainActivity, cid, sec) }.exceptionOrNull()
+                        runOnUiThread {
+                            if (why != null) Toast.makeText(this@MainActivity, R.string.player_err, Toast.LENGTH_LONG).show()
+                            draw()
+                        }
+                    }.start()
+                }, ui.block(10))
+            }
+            if (connected) box.addView(ui.button(getString(R.string.player_disconnect), Ui.Kind.LINE) { YtMusic.disconnect(this@MainActivity); draw() }, ui.block(8))
+            box.addView(ui.button(getString(R.string.player_ytm_guide) + " ›", Ui.Kind.LINE) { openSub(ytmGuide) }, ui.block(8))
+        }
+        val before = playerDraw
+        playerDraw = { before(); if (!id.hasFocus() && !clientSecret.hasFocus()) draw() }
+        draw()
+    }
+
+    /** Apple Music and Amazon Music: installed or not, and whether Capri may see what plays (their own apps have no free library API). */
+    private fun appleAmazonCard(): LinearLayout = ui.card(Hud.YELLOW).apply {
+        addView(ui.label(getString(R.string.player_av_title), Hud.YELLOW))
+        addView(ui.text(getString(R.string.player_av_note), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+        val apple = ui.text("", 13f, Hud.PAPER, ui.mono)
+        val amazon = ui.text("", 13f, Hud.PAPER, ui.mono)
+        val listen = ui.text("", 13f, Hud.PAPER, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        addView(apple, ui.block(12))
+        addView(amazon, ui.block(4))
+        addView(listen, ui.block(12))
+        val allow = ui.button(getString(R.string.player_listen_open) + " ›", Ui.Kind.LINE) { MusicSession.openListenerSettings(this@MainActivity) }
+        addView(allow, ui.block(8))
+        addView(ui.button("DEEZER ↗", Ui.Kind.LINE) { runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl("https://www.deezer.com/") } }, ui.block(10))
+        fun draw() {
+            fun word(installed: Boolean) = getString(if (installed) R.string.player_installed else R.string.player_not_installed)
+            apple.text = "Apple Music · " + word(MusicSession.installed(this@MainActivity, "applemusic"))
+            amazon.text = "Amazon Music · " + word(MusicSession.installed(this@MainActivity, "amazon"))
+            val allowed = MusicSession.listening(this@MainActivity)
+            listen.text = getString(R.string.player_listen_state, getString(if (allowed) R.string.player_allowed else R.string.player_not_allowed))
+            listen.setTextColor(if (allowed) Hud.GREEN else Hud.YELLOW)
+            allow.visibility = if (allowed) View.GONE else View.VISIBLE
+        }
+        val before = playerDraw
+        playerDraw = { before(); draw() }
+        draw()
     }
 
     private fun spotifyCard(): LinearLayout = ui.card(Hud.GREEN).apply {
@@ -2734,6 +2969,40 @@ class MainActivity : Activity() {
             }, ui.block(12))
         }
         addView(ui.text(getString(R.string.player_note), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(14))
+    }
+
+    /** The steps to connect TIDAL (Ajustes › Reproductor › Cómo conectar TIDAL). */
+    private fun tidalGuidePage() = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.player_tidal_guide)))
+        val steps = listOf(R.string.player_tidal_step1, R.string.player_tidal_step2, R.string.player_tidal_step3)
+        for ((i, step) in steps.withIndex()) {
+            addView(ui.card(if (i == 1) Hud.CYAN else Hud.LINE_STRONG).apply {
+                addView(ui.text(getString(step), 15f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.18f) })
+                if (i == 0) addView(ui.button(getString(R.string.player_tidal_dashboard) + " ↗", Ui.Kind.LINE) {
+                    runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl("https://developer.tidal.com/dashboard") }
+                }, ui.block(10))
+                if (i == 1) {
+                    addView(ui.text(Tidal.REDIRECT, 14f, Hud.CYAN, ui.mono), ui.block(8))
+                    addView(ui.button(getString(R.string.player_copy), Ui.Kind.LINE) { copyRedirect(Tidal.REDIRECT) }, ui.block(10))
+                }
+            }, ui.block(12))
+        }
+    }
+
+    /** The steps to connect YouTube Music with Google's device code (Ajustes › Reproductor › Cómo conectar YouTube Music). */
+    private fun ytmGuidePage() = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.player_ytm_guide)))
+        val steps = listOf(R.string.player_ytm_step1, R.string.player_ytm_step2, R.string.player_ytm_step3, R.string.player_ytm_step4, R.string.player_ytm_step5)
+        for ((i, step) in steps.withIndex()) {
+            addView(ui.card(if (i == 2) Hud.MANE else Hud.LINE_STRONG).apply {
+                addView(ui.text(getString(step), 15f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.18f) })
+                if (i == 0) addView(ui.button(getString(R.string.player_ytm_console) + " ↗", Ui.Kind.LINE) {
+                    runCatching { Actions(this@MainActivity, Store(this@MainActivity)).openUrl("https://console.cloud.google.com") }
+                }, ui.block(10))
+            }, ui.block(12))
+        }
     }
 
     private fun settingsPage() = page {
@@ -3522,6 +3791,7 @@ class MainActivity : Activity() {
             s == "nomic" -> getString(R.string.voice_nomic)
             s == "recmic" -> getString(R.string.voice_recmic)
             s == "screenoff" -> getString(R.string.voice_screenoff)
+            s == "needmodel" -> getString(R.string.voice_needmodel)
             s == "norecognizer" -> getString(R.string.voice_norecognizer)
             s.startsWith("error:") -> getString(R.string.voice_error, s.removePrefix("error:"))
             else -> getString(R.string.voice_starting)
@@ -3540,6 +3810,27 @@ class MainActivity : Activity() {
             passiveState.visibility = if (passiveState.text.isEmpty()) View.GONE else View.VISIBLE
             passiveBtn.visibility = if (ready || m.busy.isNotEmpty()) View.GONE else View.VISIBLE
         }
+        showNeural()
+    }
+
+    /** (1.14) El estado del oído neuronal (opcional, ears2/) en Ajustes. Lo llama showVoice() cada 1,5 s. */
+    private fun showNeural() {
+        if (!::neuralState.isInitialized) return
+        val installed = Ears2.installedAll(this)
+        val busy = Ears2.busy()
+        val on = Store(this).configFlag("ears2", false)
+        neuralState.text = when {
+            installed -> getString(R.string.neural_ears_ready)
+            busy && on -> getString(R.string.neural_ears_on_busy, maxOf(0, ModelPacks.progress))
+            busy -> getString(R.string.neural_ears_off_busy)
+            ModelPacks.lastError.isNotEmpty() -> getString(R.string.neural_ears_failed, ModelPacks.lastError)
+            on -> getString(R.string.neural_ears_wifi, Ears2.sizeMb())
+            else -> ""
+        }
+        neuralState.visibility = if (neuralState.text.isEmpty()) View.GONE else View.VISIBLE
+        neuralBtn.visibility = if (installed || busy) View.GONE else View.VISIBLE
+        val anyInstalled = ModelPacks.Id.values().any { ModelPacks.installed(this, it) }
+        neuralDelete.visibility = if (anyInstalled) View.VISIBLE else View.GONE
     }
 
 

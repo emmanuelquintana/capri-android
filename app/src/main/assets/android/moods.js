@@ -345,12 +345,13 @@ export function moods({ cfg }) {
       // sometimes something longer, drawn cel by cel (poses.js): a snack, her phone, a dance, a Sandevistan dash
       const p = dev.poses;
       const late = [23, 0, 1, 2, 3, 4, 5].includes(new Date().getHours());
-      const long = p ? ['eat', 'phone', 'dance', 'selfie', 'guitar', ...(late ? ['yawn', 'yawn'] : []), ...(cfg().look?.aura === 'sandevistan' ? ['sandevistan', 'sandevistan'] : [])].filter(p.has) : [];
+      const long = p ? ['eat', 'phone', 'dance', 'selfie', 'guitar', 'idle-stretch', ...(late ? ['yawn', 'yawn'] : []), ...(cfg().look?.aura === 'sandevistan' ? ['sandevistan', 'sandevistan'] : [])].filter(p.has) : [];
       if (long.length && Math.random() < 0.15) {
         const name = pick(long);
         p.play(name, ['sandevistan', 'yawn'].includes(name) ? {} : { hold: rand(9, 16) * 1000 });
         return;
       }
+      if (p?.has('peek-left') && Math.random() < 0.08 && !p.active) { p.peek(); return; } // (1.14) leaning in from the edge to look
       capri.perform?.(pick(IDLE_ACTS), capri.towardCenter?.() || 1);
     }
   }, 5000);

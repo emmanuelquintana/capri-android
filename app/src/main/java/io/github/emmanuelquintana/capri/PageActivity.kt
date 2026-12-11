@@ -202,6 +202,7 @@ class PageActivity : Activity() {
         const val EXTRA_PAGE = "page"
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
+        const val PICK_MUSIC_FOLDER = 409
         private val PAGES = setOf("chatlog", "games", "neuro", "circle")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
