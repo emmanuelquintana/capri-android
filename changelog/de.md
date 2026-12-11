@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.7
+
+- **✨ Neuigkeiten**
+- **Hinweis auf Neuigkeiten:** Wenn es neue Nachrichten oder Fortschritte von Capri gibt, bekommst du eine Benachrichtigung (tippen öffnet die Glocke) und, wenn Capri auf dem Bildschirm ist, sagt sie es dir laut: «Emmanuel hat Neuigkeiten veröffentlicht, schau sie dir in der App an».
+
 ## 1.15.3
 
 - **✨ Neuigkeiten**

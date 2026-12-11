@@ -2048,6 +2048,29 @@ const UPDATE_LINES = {
   de: 'Meine Version {v} ist da! Tipp auf meine Benachrichtigung oder öffne die App, um mich zu aktualisieren.',
   it: 'È uscita la mia versione {v}! Tocca la mia notifica o apri l’app per aggiornarmi.',
 };
+// (1.15.7, Emma: «cuando le lleguen las novedades a la app… que diga Emmanuel lanzó novedades, revísalas en la app») new
+// «Noticias y avances» (NewsWatch.kt): with her on screen she says it, as her recorded phrase when her pack has it
+const NEWS_LINES = {
+  es: 'Emmanuel lanzó novedades, revísalas en la app.',
+  en: 'Emmanuel just posted news, check them out in the app.',
+  fr: 'Emmanuel a publié des nouveautés, va les voir dans l’appli.',
+  pt: 'O Emmanuel lançou novidades, dá uma olhada no app.',
+  ru: 'Эммануэль выпустил новости, загляни в приложение.',
+  vi: 'Emmanuel vừa đăng tin mới, vào ứng dụng xem nhé.',
+  ja: 'Emmanuelから新しいお知らせだよ、アプリで見てね。',
+  de: 'Emmanuel hat Neuigkeiten veröffentlicht, schau sie dir in der App an.',
+  it: 'Emmanuel ha pubblicato delle novità, dai un’occhiata nell’app.',
+};
+on('capri:news', ({ title } = {}) => {
+  const dev = window.dev;
+  // only with her on screen (hidden or her voice off: the notification is enough)
+  if (!dev?.panel || cfg.visible === false || dev.capri?.hidden) return;
+  const own = cfg.speak !== false ? dev.voicelines?.news?.() : null;
+  const line = own?.line || NEWS_LINES[resolveLang(cfg.lang)] || NEWS_LINES.en;
+  dev.panel.say({ kind: 'info', face: 'happy', line, quote: title || undefined, hold: Math.max(9000, (own?.ms || 0) + 1500) });
+  dev.capri?.perform('hop');
+});
+
 on('capri:update', ({ version, notes: news } = {}) => {
   const line = (UPDATE_LINES[resolveLang(cfg.lang)] || UPDATE_LINES.en).replace('{v}', version || '');
   const firstNews = String(news || '').split('\n')[0].replace(/^• /, '');

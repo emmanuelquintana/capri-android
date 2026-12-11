@@ -31,6 +31,8 @@ final class NewsFeedStore: ObservableObject {
     private static let jsonKey = "capri.news.feedJSON"
     private static let seenKey = "capri.news.seenKeys"
     private static let baselineKey = "capri.news.feedBaseline"
+    private static let toldKey = "capri.news.toldKeys"
+    private static let toldInitKey = "capri.news.toldInit"
 
     @Published private(set) var items: [NewsFeedItem] = []
     @Published private(set) var loading = false
@@ -78,6 +80,30 @@ final class NewsFeedStore: ObservableObject {
         defaults.set(data, forKey: NewsFeedStore.jsonKey)
         items = parsed
         baselineIfNeeded()
+        await announceNew(parsed)
+    }
+
+    /// (1.15.7, Emma: «cuando le lleguen las novedades debe salir una notificación, o si tienes a tu Capri activa que diga
+    /// Emmanuel lanzó novedades») cada entrada que no se había avisado: un aviso local y, con ella en pantalla, lo dice
+    /// (host.js: capri:news). La primera vez solo aprende lo que ya estaba.
+    private func announceNew(_ list: [NewsFeedItem]) async {
+        guard !list.isEmpty else { return }
+        let keys = list.map(\.key)
+        guard defaults.bool(forKey: NewsFeedStore.toldInitKey) else {
+            defaults.set(true, forKey: NewsFeedStore.toldInitKey)
+            defaults.set(keys, forKey: NewsFeedStore.toldKey)
+            return
+        }
+        var told = Set(defaults.stringArray(forKey: NewsFeedStore.toldKey) ?? [])
+        let fresh = list.filter { !told.contains($0.key) && !seen.contains($0.key) }
+        told.formUnion(keys)
+        defaults.set(Array(told.suffix(300)), forKey: NewsFeedStore.toldKey)
+        guard let first = fresh.first else { return }
+        let es = (Locale.preferredLanguages.first ?? "es").hasPrefix("es")
+        _ = await LocalNotice.schedule(
+            id: "capri.news", title: es ? "Emmanuel lanzó novedades" : "Emmanuel just posted news",
+            body: first.title, after: 1, askIfNeeded: false)
+        CapriBridge.shared.emit("capri:news", ["count": fresh.count, "title": first.title])
     }
 
     nonisolated static func parse(_ data: Data) -> [NewsFeedItem] {
@@ -112,6 +138,7 @@ final class NewsFeedStore: ObservableObject {
 /// La campanita (bell.fill) con la insignia: el número sin ver, «9+» a partir de 10 y nada si es 0.
 struct NewsBell: View {
     @ObservedObject private var feed = NewsFeedStore.shared
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showPopup = false
 
     private var unread: Int { feed.unread }
@@ -143,6 +170,9 @@ struct NewsBell: View {
         .accessibilityValue(unread > 0 ? "\(unread) sin ver" : "")
         .accessibilityIdentifier("newsBell")
         .task { await feed.load() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await feed.load() } } // (1.15.7) al volver a la app: ¿hay novedades?
+        }
         .sheet(isPresented: $showPopup) {
             NewsPopup()
                 .presentationDragIndicator(.visible)
