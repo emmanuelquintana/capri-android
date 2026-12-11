@@ -279,7 +279,7 @@
     <string name="cloud_ears_how">名前を呼んだ後のお願いは、クラウドのWhisperモデルが文字にします。スマホの小さなモデルよりずっと正確です。AI設定に保存したGroq（無料）またはOpenAIのキーを使います。送られるのはそのお願いの音声だけで、名前を呼んだ後に限ります。常時待機の聞き取りはスマホの外に出ません。オフ：すべてスマホの中（またはスマホ自身の音声認識）。</string>
     <string name="cloud_ears_nokey">先にAI設定でGroqまたはOpenAIのキーを保存してね。</string>
     <string name="neural_ears_title">ニューラル耳（任意）</string>
-    <string name="neural_ears_how">スマホの中で動く、より正確な耳です。約670MBの任意ダウンロードで、アプリには入っていません。ここで選んだ場合のみ、ボタンを押さない限りWi-Fi経由で取得します。聞き取りと理解はスマホ内で行われ、外部には何も送信されません。今はスペイン語のみです。</string>
+    <string name="neural_ears_how">スマホの中で動く、より正確な耳です。約670MBの任意ダウンロードで、アプリには入っていません。ここで選んだ場合のみ、ボタンを押さない限りWi-Fi経由で取得します。聞き取りと理解はスマホ内で行われ、外部には何も送信されません。スペイン語と英語に対応しています。</string>
     <string name="neural_ears_ready">インストール済み：ニューラル耳で聞き取っています。</string>
     <string name="neural_ears_busy">ダウンロード中… %1$d %%</string>
     <string name="neural_ears_on_busy">オン：ダウンロード中… %1$d %%</string>

@@ -281,7 +281,7 @@
     <string name="cloud_ears_how">Después de decir su nombre, lo que le pides lo escribe un modelo Whisper en la nube, mucho más preciso que el pequeño del teléfono. Usa tu clave de Groq (gratis) o de OpenAI, guardada en la IA de Capri. Solo se envía el sonido de esa petición, y solo después de su nombre; su escucha pasiva nunca sale del teléfono. Apagado: todo se queda en el teléfono (o en el reconocedor del propio teléfono).</string>
     <string name="cloud_ears_nokey">Primero guarda una clave de Groq o de OpenAI en la IA de Capri.</string>
     <string name="neural_ears_title">Oído neuronal (opcional)</string>
-    <string name="neural_ears_how">Un oído más preciso que funciona en tu teléfono. Es una descarga opcional de unos 670 MB que NO viene en la app: la eliges aquí, y solo se baja por Wi-Fi salvo que pulses el botón. Escucha y entiende en el teléfono; no se envía nada fuera. De momento solo en español.</string>
+    <string name="neural_ears_how">Un oído más preciso que funciona en tu teléfono. Es una descarga opcional de unos 670 MB que NO viene en la app: la eliges aquí, y solo se baja por Wi-Fi salvo que pulses el botón. Escucha y entiende en el teléfono; no se envía nada fuera. En español y en inglés.</string>
     <string name="neural_ears_ready">Instalado: ella oye con el oído neuronal.</string>
     <string name="neural_ears_busy">Descargando… %1$d %%</string>
     <string name="neural_ears_on_busy">Activado: descargando… %1$d %%</string>

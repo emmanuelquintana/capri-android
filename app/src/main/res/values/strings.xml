@@ -282,7 +282,7 @@
     <string name="cloud_ears_how">After her name, what you ask is written by a Whisper model in the cloud, far more accurate than the small one on the phone. It uses your Groq key (free) or your OpenAI key, saved in her AI setup. Only the sound of that request is sent, and only after her name; her passive listening never leaves the phone. Off: all stays on the phone (or the phone\'s own recognizer).</string>
     <string name="cloud_ears_nokey">Save a Groq or OpenAI key in her AI setup first.</string>
     <string name="neural_ears_title">Neural hearing (optional)</string>
-    <string name="neural_ears_how">A more accurate ear that runs on your phone. It is an optional download of about 670 MB that is NOT in the app: you choose it here, and it downloads only on Wi-Fi unless you press the button. It listens and understands on the phone; nothing is sent out. Spanish only for now.</string>
+    <string name="neural_ears_how">A more accurate ear that runs on your phone. It is an optional download of about 670 MB that is NOT in the app: you choose it here, and it downloads only on Wi-Fi unless you press the button. It listens and understands on the phone; nothing is sent out. Spanish and English.</string>
     <string name="neural_ears_ready">Installed: she hears with the neural ears.</string>
     <string name="neural_ears_busy">Downloading… %1$d %%</string>
     <string name="neural_ears_on_busy">On: downloading… %1$d %%</string>
