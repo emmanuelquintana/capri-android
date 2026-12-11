@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.15.0
 
 - **✨ Novidades**
+- **Sino de novidades:** as atualizações, as novidades e as notícias agora ficam num sino no canto superior direito, com um número do que você ainda não viu.
 - **Animações novas:** a Capri fica brava, triste, entediada ou feliz com desenhos próprios; anota seus lembretes, se deixa acariciar, usa o celular por você, arruma o tabuleiro de xadrez, constrói com blocos quando você joga Minecraft e espia pela borda da tela.
 - **Humores:** a Capri agora tem humor próprio (feliz, brava, triste ou entediada) conforme você a trata e quanto brinca com ela; muda o jeito de falar e a cor dela, e dá pra desligar em Ajustes.
 - **IA mais resistente:** quando uma IA está ocupada, Capri espera um pouco e tenta de novo antes de procurar outra que você configurou.
