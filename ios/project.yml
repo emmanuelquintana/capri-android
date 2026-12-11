@@ -110,6 +110,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.emmanuelquintana.capri.ios.tests
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Capri.app/CapriApp"
+        # el módulo Capri trae la cabecera de sherpa-onnx: las pruebas que lo importan también la necesitan
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/Frameworks/sherpa-headers"
         BUNDLE_LOADER: "$(TEST_HOST)"
 
   CapriUITests:
