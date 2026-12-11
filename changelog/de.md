@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.6
+
+- **🛠 Behobene Fehler**
+- **Spracheinstellungen:** Das neuronale Gehör (optional) steht jetzt direkt unter «Passives Zuhören», sodass beide Downloads untereinander zusammen stehen.
+
 ## 1.15.4
 
 - **✨ Neu**

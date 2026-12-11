@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.6
+
+- **🛠 Bugs fixed**
+- **Voice settings:** the neural ears (optional) now sit right below «Passive listening», so both downloads are together, one under the other.
+
 ## 1.15.4
 
 - **✨ What's new**

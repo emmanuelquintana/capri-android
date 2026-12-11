@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.15.6
+
+- **🛠 Errori corretti**
+- **Impostazioni vocali:** l’orecchio neurale (facoltativo) ora sta subito sotto «Ascolto passivo», così i due download sono insieme, uno sotto l’altro.
+
 ## 1.15.4
 
 - **✨ Novità**

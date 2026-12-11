@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.6
+
+- **🛠 Erros corrigidos**
+- **Ajustes de voz:** a audição neural (opcional) agora fica logo abaixo de «Escuta passiva», assim os dois downloads ficam juntos, um embaixo do outro.
+
 ## 1.15.4
 
 - **✨ Novidades**

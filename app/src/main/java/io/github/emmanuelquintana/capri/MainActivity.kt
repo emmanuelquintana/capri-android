@@ -1794,6 +1794,38 @@ class MainActivity : Activity() {
                 showVoice()
             }
             addView(passiveBtn, ui.block(8))
+            // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
+            addView(ui.text(getString(R.string.neural_ears_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            // (on when the flag is on, or while a download runs: it's on for as long as the models are coming)
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("ears2", false) }, { a, b -> a == b }) { on ->
+                CapriSettings.set(this@MainActivity, "ears2", on)
+                CapriService.current?.ears?.restartPassive()
+                if (on && !Ears2.installedAll(this@MainActivity)) {
+                    Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, Ears2.sizeMb()), Toast.LENGTH_LONG).show()
+                    Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
+                }
+                showNeural()
+            }, ui.block(6))
+            neuralState = ui.text("", 12f, Hud.YELLOW, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+            addView(neuralState, ui.block(6))
+            neuralBtn = ui.button(getString(R.string.neural_ears_download_now), Ui.Kind.GREEN) {
+                // pressing it is the opt-in: the switch turns on with it
+                CapriSettings.set(this@MainActivity, "ears2", true)
+                CapriService.current?.ears?.restartPassive()
+                Ears2.download(this@MainActivity, anyNetwork = true) { CapriService.current?.ears?.restartPassive(); showNeural() }
+                choices.forEach { it() }
+                showNeural()
+            }
+            addView(neuralBtn, ui.block(8))
+            neuralDelete = ui.button(getString(R.string.neural_ears_delete), Ui.Kind.LINE) {
+                ModelPacks.Id.values().forEach { ModelPacks.delete(this@MainActivity, it) }
+                CapriService.current?.ears?.restartPassive()
+                choices.forEach { it() }
+                showNeural()
+            }
+            addView(neuralDelete, ui.block(8))
             // (1.12.0) only your voice: her name in someone else's voice is ignored (VoiceId.kt, with her passive ears)
             addView(ui.text(getString(R.string.ears_onlyme), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.ears_onlyme_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
@@ -1898,38 +1930,6 @@ class MainActivity : Activity() {
                     Threads.make { val why = LocalVoiceApi.test(this@MainActivity); runOnUiThread { Toast.makeText(this@MainActivity, why ?: getString(R.string.local_voice_ok), Toast.LENGTH_LONG).show() } }.start()
                 }, ui.block(7))
             }, ui.block(14))
-            // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
-            addView(ui.text(getString(R.string.neural_ears_title), 14f, Hud.PAPER, ui.head), ui.block(16))
-            addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            // (on when the flag is on, or while a download runs: it's on for as long as the models are coming)
-            addView(choice(listOf(R.string.off to false, R.string.on to true),
-                { Store(this@MainActivity).configFlag("ears2", false) }, { a, b -> a == b }) { on ->
-                CapriSettings.set(this@MainActivity, "ears2", on)
-                CapriService.current?.ears?.restartPassive()
-                if (on && !Ears2.installedAll(this@MainActivity)) {
-                    Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, Ears2.sizeMb()), Toast.LENGTH_LONG).show()
-                    Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
-                }
-                showNeural()
-            }, ui.block(6))
-            neuralState = ui.text("", 12f, Hud.YELLOW, ui.mono).apply { setLineSpacing(0f, 1.15f) }
-            addView(neuralState, ui.block(6))
-            neuralBtn = ui.button(getString(R.string.neural_ears_download_now), Ui.Kind.GREEN) {
-                // pressing it is the opt-in: the switch turns on with it
-                CapriSettings.set(this@MainActivity, "ears2", true)
-                CapriService.current?.ears?.restartPassive()
-                Ears2.download(this@MainActivity, anyNetwork = true) { CapriService.current?.ears?.restartPassive(); showNeural() }
-                choices.forEach { it() }
-                showNeural()
-            }
-            addView(neuralBtn, ui.block(8))
-            neuralDelete = ui.button(getString(R.string.neural_ears_delete), Ui.Kind.LINE) {
-                ModelPacks.Id.values().forEach { ModelPacks.delete(this@MainActivity, it) }
-                CapriService.current?.ears?.restartPassive()
-                choices.forEach { it() }
-                showNeural()
-            }
-            addView(neuralDelete, ui.block(8))
         }, ui.block(16))
 
         }

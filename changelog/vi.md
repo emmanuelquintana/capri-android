@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.15.6
+
+- **🛠 Đã sửa lỗi**
+- **Cài đặt giọng nói:** thính giác nơ-ron (tùy chọn) giờ nằm ngay dưới «Nghe thụ động», nên hai phần tải về nằm cạnh nhau, cái này dưới cái kia.
+
 ## 1.15.4
 
 - **✨ Có gì mới**
