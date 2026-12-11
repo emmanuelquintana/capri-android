@@ -11,7 +11,12 @@ fi
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 # el nombre exacto del archivo se lee de la lista de la versión (así no depende de adivinarlo)
-curl -fsSL --retry 4 -o "$WORK/rel.json" "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/${VERSION}"
+# (con GH_TOKEN, o GitHub limita las consultas sin cuenta)
+if command -v gh >/dev/null 2>&1 && [ -n "${GH_TOKEN:-}" ]; then
+  gh api "repos/k2-fsa/sherpa-onnx/releases/tags/${VERSION}" > "$WORK/rel.json"
+else
+  curl -fsSL --retry 4 -o "$WORK/rel.json" "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/${VERSION}"
+fi
 echo "Archivos de iOS en ${VERSION}:"
 grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | grep -i ios || true
 URL="$(grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | sed 's/.*"\(https[^"]*\)"/\1/' | grep -i 'ios' | grep -iv 'simulator' | grep 'tar.bz2$' | head -n1)"

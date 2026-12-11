@@ -55,6 +55,8 @@ jobs:
           python-version: '3.12'
 
       - name: Bajar sherpa-onnx (oído neuronal)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: tools/ears2/fetch-sherpa-ios.sh
 
       - name: Instalar xcodegen
