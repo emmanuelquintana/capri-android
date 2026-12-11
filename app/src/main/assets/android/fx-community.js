@@ -24,7 +24,7 @@ export const LIMITS = {
   images: 4, // imágenes por receta
   imageBytes: 8192, // PNG decodificado
   imageSide: 64, // ancho y alto máximos de una imagen
-  bytes: 20000, // la receta serializada
+  bytes: 49152, // la receta serializada
   points: [3, 24], // vértices de una forma propia
   colors: 5,
   v1Bytes: 600, // la receta v1 (la de antes) tenía este tope
@@ -185,7 +185,7 @@ function fromV1(s) {
 }
 
 /**
- * La receta limpia y acotada (v2), o null si no sirve (sin ninguna capa válida, o más de 20000 bytes).
+ * La receta limpia y acotada (v2), o null si no sirve (sin ninguna capa válida, o más de 49152 bytes).
  * Una receta v1 (sin `v`, con `shape`) se convierte en una capa de partículas.
  */
 export function sanitize(spec) {
