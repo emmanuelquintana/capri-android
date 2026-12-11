@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.4
+
+- **✨ Novidades**
+- **Novo motor de voz:** ao abrir o app, ele oferece baixar o reconhecimento de voz mais preciso (download opcional, pelo Wi-Fi, não vem no app). Se você já tinha o reconhecimento de voz ativado, ele passa sozinho para o motor novo.
+
 ## 1.15.3
 
 - **✨ Novidades**

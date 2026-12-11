@@ -1194,4 +1194,9 @@
     <string name="bond_how">Sie kommt dir mit der Zeit näher, und das merkt man daran, wie sie spricht.</string>
     <string name="spont_title">Spricht von sich aus</string>
     <string name="spont_how">Sie fängt Gespräche an und sagt ab und zu etwas, ohne dass du fragst.</string>
+    <string name="ears2_ask_title">Neue Sprach-Engine</string>
+    <string name="ears2_ask_how">Es gibt eine genauere Spracherkennungs-Engine, die auf deinem Telefon zuhört und versteht. Es ist ein optionaler Download von etwa %1$d MB, der NICHT in der App enthalten ist und per WLAN im Hintergrund geladen wird. Herunterladen?</string>
+    <string name="ears2_yes">Ja, herunterladen</string>
+    <string name="ears2_never">Nein, danke</string>
+    <string name="ears2_auto">Deine Spracherkennung wechselt zur neuen Engine. Download per WLAN im Hintergrund (ca. %1$d MB).</string>
 </resources>

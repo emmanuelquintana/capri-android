@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.4
+
+- **✨ Novedades**
+- **Motor de voz nuevo:** al abrir la app te ofrece bajar el reconocimiento de voz más preciso (descarga opcional, por Wi-Fi, no viene en la app). Si ya tenías el reconocimiento de voz activado, pasa solo al motor nuevo.
+
 ## 1.15.3
 
 - **✨ Novedades**

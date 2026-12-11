@@ -1190,4 +1190,9 @@
     <string name="bond_how">Cô ấy dần thân với bạn hơn theo thời gian, và điều đó thể hiện qua cách nói chuyện.</string>
     <string name="spont_title">Tự nói chuyện</string>
     <string name="spont_how">Cô ấy tự bắt chuyện và thỉnh thoảng nói vài câu mà bạn không cần yêu cầu.</string>
+    <string name="ears2_ask_title">Công cụ giọng nói mới</string>
+    <string name="ears2_ask_how">Có một công cụ nhận dạng giọng nói chính xác hơn, nghe và hiểu ngay trên điện thoại. Đây là bản tải thêm tùy chọn khoảng %1$d MB, KHÔNG có sẵn trong ứng dụng, tải qua Wi-Fi ở chế độ nền. Bạn muốn tải không?</string>
+    <string name="ears2_yes">Có, tải về</string>
+    <string name="ears2_never">Không, cảm ơn</string>
+    <string name="ears2_auto">Nhận dạng giọng nói của bạn đang chuyển sang công cụ mới. Tải qua Wi-Fi ở chế độ nền (khoảng %1$d MB).</string>
 </resources>

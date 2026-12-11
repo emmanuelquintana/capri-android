@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.4
+
+- **✨ What's new**
+- **New voice engine:** when you open the app it offers to download the more accurate voice recognition (optional download, over Wi-Fi, not inside the app). If you already had voice recognition on, it moves to the new engine by itself.
+
 ## 1.15.3
 
 - **✨ What's new**
