@@ -7,6 +7,12 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **✨ What's new**
 - **News alerts:** when new news or progress from Capri comes out you get a notification (tap it to open the bell) and, if Capri is on screen, she tells you out loud: «Emmanuel just posted news, check them out in the app».
 
+
+## 1.15.8
+
+- **✨ What's new**
+- **New voice engine, now in English too:** with the app in English it listens for «hey Capri» and understands what you ask without internet. It offers to download it when you open the app (optional download, not inside the app) and, if you already had voice recognition on, moves to the new engine by itself.
+
 ## 1.15.6
 
 - **🛠 Bugs fixed**

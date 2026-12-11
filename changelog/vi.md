@@ -7,6 +7,12 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **✨ Có gì mới**
 - **Thông báo tin mới:** khi có tin tức hoặc tiến độ mới của Capri, bạn nhận được thông báo (chạm để mở chuông) và nếu Capri đang hiện trên màn hình, cô ấy sẽ nói: «Emmanuel vừa đăng tin mới, vào ứng dụng xem nhé».
 
+
+## 1.15.8
+
+- **✨ Có gì mới**
+- **Công cụ giọng nói mới, giờ có cả tiếng Anh:** khi ứng dụng ở tiếng Anh, nó nghe «hey Capri» và hiểu yêu cầu của bạn mà không cần internet. Khi mở ứng dụng, nó đề nghị tải về (tải tùy chọn, không có sẵn trong ứng dụng) và nếu bạn đã bật nhận dạng giọng nói, nó tự chuyển sang công cụ mới.
+
 ## 1.15.6
 
 - **🛠 Đã sửa lỗi**

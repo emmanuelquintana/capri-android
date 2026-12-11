@@ -281,7 +281,7 @@
     <string name="cloud_ears_how">Sau khi gọi tên cô ấy, điều bạn nhờ được một mô hình Whisper trên đám mây ghi lại, chính xác hơn nhiều so với mô hình nhỏ trên điện thoại. Dùng khóa Groq (miễn phí) hoặc OpenAI của bạn, đã lưu trong phần AI của cô ấy. Chỉ âm thanh của yêu cầu đó được gửi đi, và chỉ sau khi gọi tên; việc nghe thụ động không bao giờ rời khỏi điện thoại. Tắt: mọi thứ ở lại trên điện thoại (hoặc trình nhận dạng của điện thoại).</string>
     <string name="cloud_ears_nokey">Hãy lưu khóa Groq hoặc OpenAI trong phần AI của cô ấy trước.</string>
     <string name="neural_ears_title">Thính giác thần kinh (tùy chọn)</string>
-    <string name="neural_ears_how">Một bộ thính giác chính xác hơn, chạy ngay trên điện thoại. Đây là bản tải thêm tùy chọn khoảng 670 MB, KHÔNG có sẵn trong ứng dụng: bạn chọn ở đây, và chỉ tải qua Wi-Fi trừ khi bạn bấm nút. Việc nghe và hiểu diễn ra trên điện thoại; không có gì được gửi ra ngoài. Hiện chỉ hỗ trợ tiếng Tây Ban Nha.</string>
+    <string name="neural_ears_how">Một bộ thính giác chính xác hơn, chạy ngay trên điện thoại. Đây là bản tải thêm tùy chọn khoảng 670 MB, KHÔNG có sẵn trong ứng dụng: bạn chọn ở đây, và chỉ tải qua Wi-Fi trừ khi bạn bấm nút. Việc nghe và hiểu diễn ra trên điện thoại; không có gì được gửi ra ngoài. Hỗ trợ tiếng Tây Ban Nha và tiếng Anh.</string>
     <string name="neural_ears_ready">Đã cài: cô ấy nghe bằng thính giác thần kinh.</string>
     <string name="neural_ears_busy">Đang tải… %1$d %%</string>
     <string name="neural_ears_on_busy">Đang bật: đang tải… %1$d %%</string>

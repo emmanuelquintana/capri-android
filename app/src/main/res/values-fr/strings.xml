@@ -283,7 +283,7 @@
     <string name="cloud_ears_how">Après son nom, ce que tu demandes est écrit par un modèle Whisper dans le cloud, bien plus précis que le petit modèle du téléphone. Il utilise ta clé Groq (gratuite) ou OpenAI, enregistrée dans la configuration de son IA. Seul le son de cette demande est envoyé, et seulement après son nom ; l’écoute passive ne quitte jamais le téléphone. Désactivé : tout reste sur le téléphone (ou le reconnaisseur du téléphone).</string>
     <string name="cloud_ears_nokey">Enregistre d’abord une clé Groq ou OpenAI dans la configuration de son IA.</string>
     <string name="neural_ears_title">Oreille neuronale (facultative)</string>
-    <string name="neural_ears_how">Une oreille plus précise qui tourne sur ton téléphone. C’est un téléchargement facultatif d’environ 670 Mo qui n’est PAS dans l’application : tu le choisis ici, et il ne se télécharge en Wi-Fi que si tu appuies sur le bouton. Elle écoute et comprend sur le téléphone ; rien n’est envoyé dehors. Pour l’instant, espagnol seulement.</string>
+    <string name="neural_ears_how">Une oreille plus précise qui tourne sur ton téléphone. C’est un téléchargement facultatif d’environ 670 Mo qui n’est PAS dans l’application : tu le choisis ici, et il ne se télécharge en Wi-Fi que si tu appuies sur le bouton. Elle écoute et comprend sur le téléphone ; rien n’est envoyé dehors. En espagnol et en anglais.</string>
     <string name="neural_ears_ready">Installée : elle entend avec l’oreille neuronale.</string>
     <string name="neural_ears_busy">Téléchargement… %1$d %%</string>
     <string name="neural_ears_on_busy">Activée : téléchargement… %1$d %%</string>

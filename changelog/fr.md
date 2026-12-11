@@ -7,6 +7,12 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **✨ Nouveautés**
 - **Alertes de nouveautés:** quand de nouvelles actualités ou avancées de Capri sortent, tu reçois une notification (touche-la pour ouvrir la cloche) et, si Capri est à l’écran, elle te le dit : « Emmanuel a publié des nouveautés, va les voir dans l’appli ».
 
+
+## 1.15.8
+
+- **✨ Nouveautés**
+- **Nouveau moteur vocal, maintenant aussi en anglais :** avec l’appli en anglais, il écoute « hey Capri » et comprend ce que tu demandes sans internet. Il te propose de le télécharger à l’ouverture (téléchargement facultatif, pas dans l’appli) et, si la reconnaissance vocale était déjà activée, passe tout seul au nouveau moteur.
+
 ## 1.15.6
 
 - **🛠 Erreurs corrigées**
