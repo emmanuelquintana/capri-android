@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Baja sherpa-onnx para iOS (xcframework estático) y lo deja en ios/Frameworks, con las cabeceras en ios/Frameworks/sherpa-headers.
+# Baja sherpa-onnx para iOS (xcframework (onnxruntime incluido)) y lo deja en ios/Frameworks, con las cabeceras en ios/Frameworks/sherpa-headers.
 # Uso: tools/ears2/fetch-sherpa-ios.sh   (desde la raíz del repo)
 set -euo pipefail
 VERSION="v2.0.3"
@@ -15,11 +15,11 @@ api() {
 }
 # los xcframework de iOS están en la versión «xcframework» de sherpa-onnx, uno por versión
 api "repos/k2-fsa/sherpa-onnx/releases/tags/xcframework" > "$WORK/rel.json"
-ALL="$(grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | sed 's/.*"\(https[^"]*\)"/\1/' | grep -- '-ios-static.xcframework.zip$' || true)"
+ALL="$(grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | sed 's/.*"\(https[^"]*\)"/\1/' | grep -- '-ios-shared-onnxruntime-static.xcframework.zip$' || true)"
 echo "Disponibles:"; echo "$ALL" | sed 's/.*\///' | tail -n 5
-URL="$(echo "$ALL" | grep -- "sherpa-onnx-${VERSION}-ios-static" | head -n1 || true)"
+URL="$(echo "$ALL" | grep -- "sherpa-onnx-${VERSION}-ios-shared-onnxruntime-static" | head -n1 || true)"
 if [ -z "$URL" ]; then URL="$(echo "$ALL" | sort -V | tail -n1)"; fi
-[ -n "$URL" ] || { echo "No hay xcframework estático de iOS"; exit 1; }
+[ -n "$URL" ] || { echo "No hay xcframework (onnxruntime incluido) de iOS"; exit 1; }
 echo "Bajando $URL"
 curl -fL --retry 4 -o "$WORK/x.zip" "$URL"
 mkdir "$WORK/x"

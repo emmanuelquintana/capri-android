@@ -65,7 +65,8 @@ targets:
         product: ZIPFoundation
       # sherpa-onnx + onnxruntime (oído neuronal): las baja tools/ears2/fetch-sherpa-ios.sh a ios/Frameworks (no se suben al repo)
       - framework: Frameworks/sherpa-onnx.xcframework
-        embed: false
+        embed: true
+        codeSign: true
     settings:
       base:
         SWIFT_OBJC_BRIDGING_HEADER: Capri/Ears/Capri-Bridging-Header.h
