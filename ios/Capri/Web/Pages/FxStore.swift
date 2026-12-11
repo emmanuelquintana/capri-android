@@ -63,7 +63,7 @@ enum FxStore {
         var next = readList().filter { ($0["id"] as? String) != id }
         guard next.count < maxCount else { return "max" }
         next.append(keep)
-        guard writeList(next) else { return "disk" }
+        guard writeList(next) else { return "disk " + lastWriteError }
         return nil
     }
 
@@ -141,13 +141,19 @@ enum FxStore {
         return list
     }
 
+    static var lastWriteError = ""
+
     private static func writeList(_ list: [[String: Any]]) -> Bool {
-        guard JSONSerialization.isValidJSONObject(list),
-              let data = try? JSONSerialization.data(withJSONObject: list, options: []) else { return false }
+        guard JSONSerialization.isValidJSONObject(list) else {
+            lastWriteError = "json invalido: \(list)"
+            return false
+        }
         do {
+            let data = try JSONSerialization.data(withJSONObject: list, options: [])
             try data.write(to: fileURL, options: .atomic)
             return true
         } catch {
+            lastWriteError = "\(error) en \(fileURL.path)"
             return false
         }
     }
