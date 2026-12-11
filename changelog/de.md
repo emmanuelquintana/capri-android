@@ -5,7 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.15.0
 
 - **✨ Neu**
-- **Glocke für Neuigkeiten:** Updates, Neuigkeiten und Nachrichten sind jetzt oben rechts hinter einer Glocke, mit einer Zahl für das, was du noch nicht gesehen hast.
+- **Glocke für Neuigkeiten:** Nachrichten und Fortschritte von Capri sind jetzt hinter einer Glocke oben rechts, in der ganzen App, mit einer Zahl für das, was du noch nicht gesehen hast.
 - **Neue Minispiele:** Im Spiele-Tab sind 3 neue Minispiele dazu: Hack (knacke Capris Code), Neuralkabel (Snake) und Blackout (Lichträtsel).
 - **Effekte aus der Community:** erstelle deinen eigenen auf der Website, teile ihn im Shop und setze ihn bei Capri ein.
 - **Neue Animationen:** Capri wird wütend, traurig, gelangweilt oder fröhlich – mit eigenen Zeichnungen; sie notiert deine Erinnerungen, lässt sich streicheln, bedient das Handy für dich, stellt das Schachbrett auf, baut mit Blöcken, wenn du Minecraft spielst, und lugt am Bildschirmrand hervor.

@@ -366,7 +366,7 @@ class MainActivity : Activity() {
         bellBtn = FrameLayout(this).apply {
             background = Ui.Pill(Hud.INK, Hud.YELLOW, ui.dp(1.5f))
             isClickable = true
-            contentDescription = getString(R.string.bell_desc)
+            contentDescription = getString(R.string.news_feed_title)
             setOnClickListener { openBell() }
             addView(View(this@MainActivity).apply { background = Ui.Icon("bell", Hud.YELLOW) },
                 FrameLayout.LayoutParams(ui.dpi(24), ui.dpi(24), Gravity.CENTER))
@@ -423,8 +423,6 @@ class MainActivity : Activity() {
         askContactsIfWanted(intent)
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
-        // (1.15.0) from the "new version" notification: the campanita's popup, where the update is (its download starts as before)
-        if (wantsUpdate) root.post { if (!isFinishing) openBell() }
         if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
@@ -583,7 +581,7 @@ class MainActivity : Activity() {
         if (spotifyBack(intent) && ::ui.isInitialized) show(TAB_MUSIC)
         if (intent.getBooleanExtra(EXTRA_UPDATE, false)) {
             wantsUpdate = true
-            if (::ui.isInitialized) openBell() // (1.15.0) the campanita's popup, where the update is
+            if (::ui.isInitialized) show(TAB_NEWS)
         } else tabAsked(intent)?.let { if (::ui.isInitialized) show(it) }
         if (::ui.isInitialized) intent.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page) } }
     }
@@ -663,14 +661,6 @@ class MainActivity : Activity() {
             startBtn.postDelayed({ refresh() }, 700)
         }
         addView(startBtn, ui.block(14))
-        // (1.13.0, Emma: "elimina del menú comandos y añade un botón que destaque en novedades que abra la pantalla de comandos")
-        addView(ui.card(Hud.GREEN, Hud.MANE).apply {
-            addView(ui.label(getString(R.string.tab_cmds), Hud.GREEN))
-            addView(ui.text(getString(R.string.news_cmds_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(ui.button(getString(R.string.news_cmds_open) + " ›", Ui.Kind.GREEN) { show(TAB_CMDS) }, ui.block(10))
-        }.also { spots["news:cmds"] = it }, ui.block(14))
-        // (1.13.0, Emma: "haz más notorio lo de la tienda comunitaria") the store, here too
-        addView(storeCard(big = true).also { spots["news:store"] = it }, ui.block(14))
         // her Discord, right under her button (1.9.0, the community asked); TikTok with it (1.11.0: the
         // Comunidad tab went here) and DONAR (1.11.0, Emma: "debajo del botón de iniciar Capri y Discord que
         // diga DONAR y abra el popup con el link de donar")
@@ -682,7 +672,16 @@ class MainActivity : Activity() {
         // (1.12.0, Emma: "añade también mi Twitter")
         addView(ui.button(getString(R.string.community_x) + " ↗", Ui.Kind.LINE) { openLink(X) }, ui.block(8))
 
+        // (1.13.0, Emma: "elimina del menú comandos y añade un botón que destaque en novedades que abra la pantalla de comandos")
+        addView(ui.card(Hud.GREEN, Hud.MANE).apply {
+            addView(ui.label(getString(R.string.tab_cmds), Hud.GREEN))
+            addView(ui.text(getString(R.string.news_cmds_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(ui.button(getString(R.string.news_cmds_open) + " ›", Ui.Kind.GREEN) { show(TAB_CMDS) }, ui.block(10))
+        }.also { spots["news:cmds"] = it }, ui.block(14))
+        // (1.13.0, Emma: "haz más notorio lo de la tienda comunitaria") the store, here too
+        addView(storeCard(big = true).also { spots["news:store"] = it }, ui.block(14))
         addView(ui.button(getString(R.string.vt_open), Ui.Kind.LINE) { voiceTutorial() }, ui.block(16))
+        updatesBody()
         // (1.8.2, Emma: no credit line here) the license and its Required Notice stay a tap away, as on the web
         addView(ui.text(getString(R.string.main_license_link), 11f, Hud.PAPER_3, ui.mono).apply {
             letterSpacing = 0.08f
@@ -700,6 +699,15 @@ class MainActivity : Activity() {
     }
 
     private fun LinearLayout.bellBody() {
+        // "Noticias y avances": Emma's announcements and roadmap, from the website (NewsFeed.kt)
+        val box = ui.col()
+        addView(box)
+        newsFeedBox = box
+        NewsFeed.show(this@MainActivity, ui, box, onDone = { refreshBell() })
+    }
+
+
+    private fun LinearLayout.updatesBody() {
         // updates
         updateText = ui.text("", 13f, Hud.PAPER_2, ui.mono).apply { letterSpacing = 0.02f; setLineSpacing(0f, 1.15f) }
         updateBtn = ui.button(getString(R.string.update_go), Ui.Kind.GREEN) { update() }.apply { visibility = View.GONE }
@@ -749,7 +757,7 @@ class MainActivity : Activity() {
 
         // what each version brought (CHANGELOG.md)
         // (1.11.0) the guided tour of what's new, again whenever you want (tour.json)
-        addView(ui.button(getString(R.string.tour_again), Ui.Kind.LINE) { bellDialog?.dismiss(); tourOnce(force = true) }, ui.block(16))
+        addView(ui.button(getString(R.string.tour_again), Ui.Kind.LINE) { tourOnce(force = true) }, ui.block(16))
         addView(ui.label(getString(R.string.news_head)), ui.block(26))
         // folded: just the version and how many changes; a tap opens it (and folds it again)
         for ((i, v) in changelog().take(8).withIndex()) {
@@ -780,14 +788,6 @@ class MainActivity : Activity() {
             addView(card, ui.block(10))
         }
 
-        // "Noticias y avances": Emma's announcements and roadmap, from the website (NewsFeed.kt)
-        addView(ui.card(Hud.GREEN).apply {
-            addView(ui.label(getString(R.string.news_feed_title), Hud.GREEN))
-            val box = ui.col()
-            addView(box, ui.block(10))
-            newsFeedBox = box
-            NewsFeed.show(this@MainActivity, ui, box, onDone = { refreshBell() })
-        }, ui.block(10))
     }
 
     /** The "Noticias y avances" box of the popup, to refresh when it's opened or the app comes back (NewsFeed: once per 10 minutes). */
@@ -805,7 +805,7 @@ class MainActivity : Activity() {
     /** The campanita's number: what you haven't seen yet (Bell.kt). No number, no badge. */
     private fun refreshBell() {
         if (!::bellBadge.isInitialized) return
-        val n = Bell.unseen(this, bellVersions(), NewsFeed.items(this), release?.version)
+        val n = Bell.unseen(this, emptyList(), NewsFeed.items(this), null)
         bellBadge.text = if (n > 9) "9+" else n.toString()
         bellBadge.visibility = if (n > 0) View.VISIBLE else View.GONE
     }
@@ -817,9 +817,8 @@ class MainActivity : Activity() {
     private fun openBell() {
         if (isFinishing || bellDialog?.isShowing == true) return
         val news = NewsFeed.items(this)
-        val update = release?.version
-        val unseen = Bell.unseen(this, bellVersions(), news, update)
-        Bell.markSeen(this, bellVersions(), news, update)
+        val unseen = Bell.unseen(this, emptyList(), news, null)
+        Bell.markSeen(this, emptyList(), news, null)
         refreshBell()
         val dialog = android.app.Dialog(this)
         val close = ui.text("✕", 18f, Hud.PAPER_2, ui.mono).apply {
@@ -830,7 +829,7 @@ class MainActivity : Activity() {
         }
         val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
             addView(ui.row().apply {
-                addView(ui.text(getString(R.string.bell_title).uppercase(), 18f, Hud.YELLOW, ui.head).apply { letterSpacing = 0.06f },
+                addView(ui.text(getString(R.string.news_feed_title).uppercase(), 18f, Hud.YELLOW, ui.head).apply { letterSpacing = 0.06f },
                     LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
                 addView(close)
             })
@@ -846,7 +845,7 @@ class MainActivity : Activity() {
         dialog.setOnDismissListener {
             (bellPage.parent as? ViewGroup)?.removeView(bellPage) // back to being built, for the next time
             bellDialog = null
-            Bell.markSeen(this, bellVersions(), NewsFeed.items(this), release?.version)
+            Bell.markSeen(this, emptyList(), NewsFeed.items(this), null)
             refreshBell()
         }
         bellDialog = dialog
@@ -3255,8 +3254,8 @@ class MainActivity : Activity() {
         }
         // (1.15.0) the campanita's popup (updates, the tour, the versions, the news) opens from here
         if (::bellPage.isInitialized) {
-            val title = getString(R.string.bell_title)
-            val desc = getString(R.string.bell_desc)
+            val title = getString(R.string.news_feed_title)
+            val desc = getString(R.string.news_feed_title)
             add(Hit(TAB_NEWS, null, bellBtn, title, desc, settingsKey("$title $desc ${textOf(bellPage)}"), popup = true))
         }
     }.distinctBy { (it.sub ?: it.target) to it.label }

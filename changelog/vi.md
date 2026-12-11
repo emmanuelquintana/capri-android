@@ -5,7 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.15.0
 
 - **✨ Có gì mới**
-- **Chuông thông báo:** cập nhật, có gì mới và tin tức giờ nằm trong chiếc chuông ở góc trên bên phải, kèm số lượng bạn chưa xem.
+- **Chuông tin tức:** tin tức và tiến độ của Capri giờ nằm trong chiếc chuông ở góc trên bên phải, trên toàn ứng dụng, kèm số lượng bạn chưa xem.
 - **Trò chơi nhỏ mới:** Thêm 3 trò chơi nhỏ mới ở tab Trò chơi: Xâm nhập (giải mã mã của Capri), Cáp thần kinh (rắn săn mồi) và Mất điện (câu đố đèn).
 - **Hiệu ứng cộng đồng:** tạo hiệu ứng của riêng bạn trên web, chia sẻ trong cửa hàng và áp dụng cho Capri.
 - **Hoạt ảnh mới:** Capri giận, buồn, chán hoặc vui bằng những hình vẽ riêng; ghi lại lời nhắc của bạn, để bạn vuốt ve, dùng điện thoại giúp bạn, bày bàn cờ vua, xây bằng khối khi bạn chơi Minecraft và ló đầu ra từ mép màn hình.
