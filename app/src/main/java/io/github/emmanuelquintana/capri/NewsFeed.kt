@@ -46,8 +46,9 @@ object NewsFeed {
     /**
      * Fills [box] with the feed. Loads from the network at most once per 10 minutes (unless [force]);
      * before the first answer shows the loading line, then the entries, the cached ones, or the empty line.
+     * [onDone] runs once the box shows what it will (the campanita counts from it).
      */
-    fun show(activity: Activity, ui: Ui, box: LinearLayout, force: Boolean = false) {
+    fun show(activity: Activity, ui: Ui, box: LinearLayout, force: Boolean = false, onDone: () -> Unit = {}) {
         if (activity.isFinishing || activity.isDestroyed) return
         if (inFlight) return
         val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -55,6 +56,7 @@ object NewsFeed {
         val recent = age in 0L until MIN_GAP_MS
         if (!force && recent) {
             if (box.childCount == 0) render(activity, ui, box, cached(prefs))
+            onDone()
             return
         }
         inFlight = true
@@ -71,6 +73,7 @@ object NewsFeed {
                 inFlight = false
                 if (activity.isFinishing || activity.isDestroyed) return@post
                 render(activity, ui, box, items ?: cached(prefs))
+                onDone()
             }
         }.start()
     }
@@ -118,6 +121,9 @@ object NewsFeed {
 
     private fun cached(prefs: android.content.SharedPreferences): List<Item> =
         runCatching { prefs.getString(KEY_JSON, null)?.let { parse(it) } }.getOrNull() ?: emptyList()
+
+    /** The feed as last loaded (the cached one when there's no network), for the campanita to count what's unseen. */
+    fun items(context: Context): List<Item> = cached(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE))
 
     /** [items] null is the loading line. */
     private fun render(activity: Activity, ui: Ui, box: LinearLayout, items: List<Item>?) {

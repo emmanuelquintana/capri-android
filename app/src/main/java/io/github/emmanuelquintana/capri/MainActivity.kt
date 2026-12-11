@@ -354,6 +354,30 @@ class MainActivity : Activity() {
         // (1.13.0) Christmas mode's snow and lights, over everything, never taking a tap
         root.addView(xmasView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         xmasView.enable(Store(this).configFlag("xmas", false))
+        // (1.15.0, Emma: "una campanita arriba a la derecha… en toda la app como el buscador") the campanita over every
+        // tab, the chat and the player too (the search field keeps clear of it); its number is what you haven't seen
+        bellBadge = ui.text("", 10f, Hud.PAPER, ui.mono).apply {
+            gravity = Gravity.CENTER
+            minWidth = ui.dpi(18)
+            setPadding(ui.dpi(5), 0, ui.dpi(5), 0)
+            background = Ui.Pill(Hud.RED, Hud.INK, ui.dp(1.5f))
+            visibility = View.GONE
+        }
+        bellBtn = FrameLayout(this).apply {
+            background = Ui.Pill(Hud.INK, Hud.YELLOW, ui.dp(1.5f))
+            isClickable = true
+            contentDescription = getString(R.string.bell_desc)
+            setOnClickListener { openBell() }
+            addView(View(this@MainActivity).apply { background = Ui.Icon("bell", Hud.YELLOW) },
+                FrameLayout.LayoutParams(ui.dpi(24), ui.dpi(24), Gravity.CENTER))
+            addView(bellBadge, FrameLayout.LayoutParams(WRAP_CONTENT, ui.dpi(18), Gravity.TOP or Gravity.END))
+        }
+        root.addView(bellBtn, FrameLayout.LayoutParams(ui.dpi(44), ui.dpi(44), Gravity.TOP or Gravity.END).apply {
+            topMargin = ui.dpi(8)
+            rightMargin = ui.dpi(12)
+        })
+        bellPage = buildBellPage()
+        refreshBell()
         shell = root
         pill = bar
         // Android 15 draws the app under the status and navigation bars: her pages start below the
@@ -382,6 +406,8 @@ class MainActivity : Activity() {
         ui.underSystemBars(root) { top, bottom ->
             xmasView.inset = top
             mainCol.setPadding(0, top, 0, 0)
+            (bellBtn.layoutParams as FrameLayout.LayoutParams).topMargin = top + ui.dpi(8) // the campanita under the status bar
+            bellBtn.requestLayout()
             // (1.11.0) the keyboard up (writing to her): the pill bar steps aside, her chat sits right on it
             val typing = bottom > ui.dpi(160)
             if (top > 0 || bottom > 0) insetsSeen = true
@@ -397,6 +423,8 @@ class MainActivity : Activity() {
         askContactsIfWanted(intent)
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
+        // (1.15.0) from the "new version" notification: the campanita's popup, where the update is (its download starts as before)
+        if (wantsUpdate) root.post { if (!isFinishing) openBell() }
         if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
@@ -457,7 +485,6 @@ class MainActivity : Activity() {
         if (i == TAB_SETTINGS) (tabs[i].page as? ScrollView)?.scrollTo(0, 0)
         if (i == TAB_CHAT) chat.onShow()
         if (i == TAB_MUSIC) music.onShow()
-        if (i == TAB_NEWS) newsFeedBox?.let { NewsFeed.show(this, ui, it) } // (NewsFeed: at most once per 10 minutes)
         if (animate) {
             ui.slideIn(tabs[i].page)
             content.removeCallbacks(refreshLater)
@@ -476,6 +503,8 @@ class MainActivity : Activity() {
         if (Ears.enabled(this)) CapriService.current?.voiceChanged()
         refresh()
         checkUpdate()
+        newsFeedBox?.let { NewsFeed.show(this, ui, it, onDone = { refreshBell() }) } // (NewsFeed: at most once per 10 minutes)
+        refreshBell()
         Stats.maybePing(this)
         ticker.post(tick)
         cloudNewer()
@@ -554,7 +583,7 @@ class MainActivity : Activity() {
         if (spotifyBack(intent) && ::ui.isInitialized) show(TAB_MUSIC)
         if (intent.getBooleanExtra(EXTRA_UPDATE, false)) {
             wantsUpdate = true
-            if (::ui.isInitialized) show(TAB_NEWS)
+            if (::ui.isInitialized) openBell() // (1.15.0) the campanita's popup, where the update is
         } else tabAsked(intent)?.let { if (::ui.isInitialized) show(it) }
         if (::ui.isInitialized) intent.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page) } }
     }
@@ -653,6 +682,24 @@ class MainActivity : Activity() {
         // (1.12.0, Emma: "añade también mi Twitter")
         addView(ui.button(getString(R.string.community_x) + " ↗", Ui.Kind.LINE) { openLink(X) }, ui.block(8))
 
+        addView(ui.button(getString(R.string.vt_open), Ui.Kind.LINE) { voiceTutorial() }, ui.block(16))
+        // (1.8.2, Emma: no credit line here) the license and its Required Notice stay a tap away, as on the web
+        addView(ui.text(getString(R.string.main_license_link), 11f, Hud.PAPER_3, ui.mono).apply {
+            letterSpacing = 0.08f
+            isClickable = true
+            setPadding(0, ui.dpi(6), 0, ui.dpi(6))
+            setOnClickListener { showLicense() }
+        }, ui.block(24))
+    }
+
+    /** (1.15.0) The campanita's popup, built once (openBell shows it): the update card, the guided tour, what each
+     * version brought and the news. Its fields keep the names checkUpdate/showUpdate/showBeta use. */
+    private fun buildBellPage(): ScrollView = ScrollView(this).apply {
+        isFillViewport = true
+        addView(ui.col().apply { setPadding(0, 0, 0, ui.dpi(4)); bellBody() })
+    }
+
+    private fun LinearLayout.bellBody() {
         // updates
         updateText = ui.text("", 13f, Hud.PAPER_2, ui.mono).apply { letterSpacing = 0.02f; setLineSpacing(0f, 1.15f) }
         updateBtn = ui.button(getString(R.string.update_go), Ui.Kind.GREEN) { update() }.apply { visibility = View.GONE }
@@ -702,8 +749,7 @@ class MainActivity : Activity() {
 
         // what each version brought (CHANGELOG.md)
         // (1.11.0) the guided tour of what's new, again whenever you want (tour.json)
-        addView(ui.button(getString(R.string.tour_again), Ui.Kind.LINE) { tourOnce(force = true) }, ui.block(16))
-        addView(ui.button(getString(R.string.vt_open), Ui.Kind.LINE) { voiceTutorial() }, ui.block(8))
+        addView(ui.button(getString(R.string.tour_again), Ui.Kind.LINE) { bellDialog?.dismiss(); tourOnce(force = true) }, ui.block(16))
         addView(ui.label(getString(R.string.news_head)), ui.block(26))
         // folded: just the version and how many changes; a tap opens it (and folds it again)
         for ((i, v) in changelog().take(8).withIndex()) {
@@ -734,26 +780,79 @@ class MainActivity : Activity() {
             addView(card, ui.block(10))
         }
 
-        // (1.8.2, Emma: no credit line here) the license and its Required Notice stay a tap away, as on the web
-        addView(ui.text(getString(R.string.main_license_link), 11f, Hud.PAPER_3, ui.mono).apply {
-            letterSpacing = 0.08f
-            isClickable = true
-            setPadding(0, ui.dpi(6), 0, ui.dpi(6))
-            setOnClickListener { showLicense() }
-        }, ui.block(24))
-
         // "Noticias y avances": Emma's announcements and roadmap, from the website (NewsFeed.kt)
         addView(ui.card(Hud.GREEN).apply {
             addView(ui.label(getString(R.string.news_feed_title), Hud.GREEN))
             val box = ui.col()
             addView(box, ui.block(10))
             newsFeedBox = box
-            NewsFeed.show(this@MainActivity, ui, box)
+            NewsFeed.show(this@MainActivity, ui, box, onDone = { refreshBell() })
         }, ui.block(10))
     }
 
-    /** The "Noticias y avances" box of the first tab, to refresh when the tab is shown (NewsFeed: once per 10 minutes). */
+    /** The "Noticias y avances" box of the popup, to refresh when it's opened or the app comes back (NewsFeed: once per 10 minutes). */
     private var newsFeedBox: LinearLayout? = null
+
+    // (1.15.0) the campanita: a round button over every tab (its number of what's unseen), and the popup it opens
+    private lateinit var bellBtn: FrameLayout
+    private lateinit var bellBadge: TextView
+    private lateinit var bellPage: ScrollView
+    private var bellDialog: android.app.Dialog? = null
+
+    /** The changelog's versions shown, newest first: the campanita counts the ones newer than the last you saw. */
+    private fun bellVersions(): List<String> = changelog().take(8).map { it.first }
+
+    /** The campanita's number: what you haven't seen yet (Bell.kt). No number, no badge. */
+    private fun refreshBell() {
+        if (!::bellBadge.isInitialized) return
+        val n = Bell.unseen(this, bellVersions(), NewsFeed.items(this), release?.version)
+        bellBadge.text = if (n > 9) "9+" else n.toString()
+        bellBadge.visibility = if (n > 0) View.VISIBLE else View.GONE
+    }
+
+    /**
+     * (1.15.0) The campanita's popup: updates, the guided tour, what each version brought and the news, in a dialog
+     * (✕, tapping outside or Back close it). Opening it has seen all of it: the number goes away.
+     */
+    private fun openBell() {
+        if (isFinishing || bellDialog?.isShowing == true) return
+        val news = NewsFeed.items(this)
+        val update = release?.version
+        val unseen = Bell.unseen(this, bellVersions(), news, update)
+        Bell.markSeen(this, bellVersions(), news, update)
+        refreshBell()
+        val dialog = android.app.Dialog(this)
+        val close = ui.text("✕", 18f, Hud.PAPER_2, ui.mono).apply {
+            setPadding(ui.dpi(12), ui.dpi(4), ui.dpi(4), ui.dpi(4))
+            contentDescription = getString(android.R.string.cancel)
+            isClickable = true
+            setOnClickListener { dialog.dismiss() }
+        }
+        val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
+            addView(ui.row().apply {
+                addView(ui.text(getString(R.string.bell_title).uppercase(), 18f, Hud.YELLOW, ui.head).apply { letterSpacing = 0.06f },
+                    LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(close)
+            })
+            if (unseen == 0) addView(ui.text(getString(R.string.bell_none), 13f, Hud.PAPER_2, ui.body), ui.block(6))
+            (bellPage.parent as? ViewGroup)?.removeView(bellPage)
+            addView(bellPage, LinearLayout.LayoutParams(MATCH_PARENT, (resources.displayMetrics.heightPixels * 0.62).toInt()).apply { topMargin = ui.dpi(10) })
+        }
+        val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(pad)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
+        dialog.setOnDismissListener {
+            (bellPage.parent as? ViewGroup)?.removeView(bellPage) // back to being built, for the next time
+            bellDialog = null
+            Bell.markSeen(this, bellVersions(), NewsFeed.items(this), release?.version)
+            refreshBell()
+        }
+        bellDialog = dialog
+        dialog.show()
+        newsFeedBox?.let { NewsFeed.show(this, ui, it, onDone = { refreshBell() }) }
+    }
 
     /** The license (assets/capri/LICENSE, with its Required Notice), in full. */
     private fun showLicense() {
@@ -3028,7 +3127,7 @@ class MainActivity : Activity() {
     private val spots = HashMap<String, View>()
 
     /** A thing the search can take you to: its screen (a tab, or a screen of Ajustes), the view to scroll to, and the words it's found by. */
-    private class Hit(val tab: Int, val sub: View?, val target: View, val label: String, val place: String, val key: String)
+    private class Hit(val tab: Int, val sub: View?, val target: View, val label: String, val place: String, val key: String, val popup: Boolean = false)
 
     /** A tag on the body of a folded card: opens it (so a search result inside it can be shown). */
     private class Fold(val open: () -> Unit)
@@ -3049,7 +3148,8 @@ class MainActivity : Activity() {
             contentDescription = getString(android.R.string.cancel)
             setOnClickListener { closeSearch() }
         }
-        searchBar = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(16), ui.dpi(4)) }
+        // (1.15.0) the right side is the campanita's (the field stops before it)
+        searchBar = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(64), ui.dpi(4)) }
         searchBar.addView(ui.text("⌕", 22f, Hud.YELLOW, ui.head).apply { setPadding(0, 0, ui.dpi(10), 0) })
         searchBar.addView(searchField, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         searchBar.addView(clear)
@@ -3094,6 +3194,7 @@ class MainActivity : Activity() {
     /** Takes you to what a result is: its screen, its folded card opened, scrolled to. */
     private fun searchGo(hit: Hit) {
         closeSearch()
+        if (hit.popup) return openBell() // (1.15.0) the campanita's popup: updates and news
         if (hit.sub != null) openSub(hit.sub, animate = false) else show(hit.tab, animate = false)
         var up: android.view.ViewParent? = hit.target.parent
         while (up != null) { ((up as? View)?.tag as? Fold)?.open?.invoke(); up = up.parent }
@@ -3151,6 +3252,12 @@ class MainActivity : Activity() {
         for ((page, _) in parentOf) {
             val root = rootOf(page) ?: continue
             walk(page, TAB_SETTINGS, page, getString(root.title))
+        }
+        // (1.15.0) the campanita's popup (updates, the tour, the versions, the news) opens from here
+        if (::bellPage.isInitialized) {
+            val title = getString(R.string.bell_title)
+            val desc = getString(R.string.bell_desc)
+            add(Hit(TAB_NEWS, null, bellBtn, title, desc, settingsKey("$title $desc ${textOf(bellPage)}"), popup = true))
         }
     }.distinctBy { (it.sub ?: it.target) to it.label }
 
@@ -4090,6 +4197,7 @@ class MainActivity : Activity() {
         updateText.setTextColor(if (release != null) Hud.YELLOW else Hud.PAPER_2)
         updateBtn.visibility = if (release != null) View.VISIBLE else View.GONE
         updateBtn.text = getString(R.string.update_go).uppercase() + " ›"
+        refreshBell()
         if (wantsUpdate && release != null) {
             wantsUpdate = false
             update()

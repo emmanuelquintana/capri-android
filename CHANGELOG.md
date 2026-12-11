@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.15.0
 
 - **✨ Novedades**
+- **Campanita de novedades:** las actualizaciones, las novedades y las noticias ahora están en una campanita arriba a la derecha, con un número de lo que no has visto.
 - **Efectos de la comunidad:** crea el tuyo en la web, compártelo en la tienda y ponlo en Capri.
 - **Animaciones nuevas:** Capri se enoja, se pone triste, se aburre o se alegra con dibujos propios; anota tus recordatorios, se deja acariciar, usa el teléfono por ti, planea el tablero de ajedrez, construye con bloques cuando juegas Minecraft y se asoma por el borde de la pantalla.
 - **Estados de ánimo:** Capri ahora tiene ánimo propio (feliz, enojada, triste o aburrida) según cómo la trates y cuánto juegues con ella; cambia su forma de hablar y su color, y puedes apagarlo en Ajustes.

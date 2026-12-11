@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.15.0
 
 - **✨ What's new**
+- **What's new bell:** updates, what's new and news are now behind a bell at the top right, with a number of what you haven't seen yet.
 - **Community effects:** create your own on the website, share it in the store and put it on Capri.
 - **New animations:** Capri now gets angry, sad, bored or happy with drawings of her own; she jots down your reminders, lets you pet her, uses the phone for you, sets up the chess board, builds with blocks when you play Minecraft and peeks in from the edge of the screen.
 - **Moods:** Capri now has moods of her own (happy, angry, sad or bored) depending on how you treat her and how much you play with her; it changes how she talks and her colour, and you can turn it off in Settings.

@@ -1165,4 +1165,7 @@
     <string name="chat_generated_image">Ảnh đã tạo. Chạm để lưu hoặc chia sẻ.</string>
     <string name="local_voice_api">Máy chủ giọng nói cục bộ hoặc riêng</string><string name="local_voice_api_how">Máy chủ OpenAI tùy chọn cho giọng nói. HTTP chỉ dùng trên điện thoại này (127.0.0.1); thiết bị khác cần HTTPS. Khóa chỉ lưu ở đây.</string><string name="local_voice_url_hint">URL máy chủ</string><string name="local_voice_model_hint">Mô hình (tùy chọn)</string><string name="local_voice_key_hint">Khóa (tùy chọn)</string><string name="local_voice_save">Lưu trên thiết bị này</string><string name="local_voice_test">Kiểm tra kết nối</string><string name="local_voice_saved">Đã lưu trên thiết bị.</string><string name="local_voice_bad_url">Dùng HTTPS hoặc http://127.0.0.1 (không có đường dẫn).</string><string name="local_voice_ok">Kết nối hoạt động.</string>
     <string name="watchdog_closed">Capri đã đóng. Chạm để gọi cô ấy trở lại.</string>
+    <string name="bell_title">Có gì mới</string>
+    <string name="bell_desc">Tin mới và cập nhật</string>
+    <string name="bell_none">Chưa có gì mới</string>
 </resources>
