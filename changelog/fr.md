@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.15.0
 
 - **✨ Nouveautés**
+- **Nouveaux mini-jeux:** Trois nouveaux mini-jeux dans l’onglet Jeux : Piratage (déchiffre le code de Capri), Câble neural (snake) et Coupure (jeu de lumières).
 - **Effets de la communauté :** crée le tien sur le site, partage-le dans la boutique et mets-le sur Capri.
 - **Nouvelles animations :** Capri se fâche, s’attriste, s’ennuie ou se réjouit avec ses propres dessins ; elle note tes rappels, se laisse caresser, utilise le téléphone pour toi, prépare l’échiquier, construit avec des blocs quand tu joues à Minecraft et passe la tête au bord de l’écran.
 - **Humeurs :** Capri a maintenant sa propre humeur (heureuse, fâchée, triste ou qui s’ennuie) selon ta façon de la traiter et le temps que tu passes à jouer avec elle ; ça change sa façon de parler et sa couleur, et tu peux l’éteindre dans les Réglages.

@@ -506,6 +506,9 @@
         <item>Attrape les cadeaux</item>
         <item>Fusion</item>
         <item>Course de dés</item>
+        <item>Piratage</item>
+        <item>Câble neural</item>
+        <item>Coupure</item>
     </string-array>
     <!-- 1.11.0: Huawei / Honor -->
     <string name="huawei_title">Ton Huawei / Honor</string>

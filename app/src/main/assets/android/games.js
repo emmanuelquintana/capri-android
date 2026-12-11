@@ -563,6 +563,9 @@ const GAMES = [
   { id: 'gifts', icon: '✦', how: 'giftsHow', run: giftCatch },
   { id: 'merge', icon: '▦', how: 'mergeHow', run: mergeGame },
   { id: 'dice', icon: '⚄', how: 'diceHow', run: diceRace },
+  { id: 'hack', icon: '⌬', how: 'hackHow', run: hackGame },
+  { id: 'snake', icon: '∿', how: 'snakeHow', run: snakeGame },
+  { id: 'lights', icon: '☼', how: 'lightsHow', run: lightsGame },
 ];
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
 // Ajedrez tiene seis niveles propios; los demás juegos conservan Fácil/Normal/Difícil.
@@ -2315,6 +2318,438 @@ function diceRace(box) {
   holdB.addEventListener('click', () => { if (mine && turn > 0 && !busy) bank(); });
   refresh();
   say(W.diceHow, 'grin');
+}
+
+
+// ---------- (1.15.0, Emma: "añade 3 minijuegos más") Hackeo, Cable neural, Apagón ----------
+const W_115 = {
+  es: { hack: 'Hackeo', hackHow: 'Descifra el código de 4 símbolos. ● en su sitio, ○ en otro sitio.', snake: 'Cable neural', snakeHow: 'Desliza para guiar el cable. Come chips y no te choques.', lights: 'Apagón', lightsHow: 'Toca una luz: cambia ella y sus vecinas. Apágalas todas.',
+    moves: 'Movimientos', length: 'Longitud', onN: 'Encendidas', clear: 'Borrar',
+    hackGo: ['Mi código está listo. Rómpelo.', 'Cuatro símbolos. Suerte.', 'Hackéame si puedes.'], hackClose: ['Mmm, vas cerca.', 'Eso ya huele a código.', 'Casi me lees el chip.'], hackLose: ['Era {n}. Mi firewall aguantó.', 'Se acabaron los intentos. Era {n}.'],
+    snakeGo: ['Cable en marcha.', 'No toques las paredes.', 'Rápido, {name}.'], snakeAte: ['Chip bueno.', 'Más largo.', 'Sigue así.'], snakeCrash: ['Cortocircuito. Llegaste a {n}.', 'Ay, el muro. Longitud {n}.'],
+    lightsGo: ['Apaga todo.', 'Piensa antes de tocar.', 'Un puzzle de luces. Fácil… o no.'], lightsNear: ['Casi están todas apagadas.', 'Ya casi, {name}.', 'Una más y listo.'], lightsLose: ['Sin movimientos. Quedaron {n} luces.', 'Se acabó. Todavía {n} encendidas.'] },
+  en: { hack: 'Hack', hackHow: 'Crack the 4-symbol code. ● right spot, ○ wrong spot.', snake: 'Neural cable', snakeHow: 'Swipe to steer the cable. Eat chips and don’t crash.', lights: 'Blackout', lightsHow: 'Tap a light: it and its neighbors flip. Turn them all off.',
+    moves: 'Moves', length: 'Length', onN: 'Lit', clear: 'Clear',
+    hackGo: ['My code is ready. Break it.', 'Four symbols. Good luck.', 'Hack me if you can.'], hackClose: ['Mmm, you’re close.', 'That smells like the code.', 'You almost read my chip.'], hackLose: ['It was {n}. My firewall held.', 'Out of tries. It was {n}.'],
+    snakeGo: ['Cable online.', 'Don’t touch the walls.', 'Quick, {name}.'], snakeAte: ['Nice chip.', 'Longer.', 'Keep going.'], snakeCrash: ['Short circuit. You reached {n}.', 'Ouch, the wall. Length {n}.'],
+    lightsGo: ['Switch them all off.', 'Think before you tap.', 'A light puzzle. Easy… or not.'], lightsNear: ['Almost all off.', 'Nearly there, {name}.', 'One more and done.'], lightsLose: ['No moves left. {n} lights still on.', 'Over. {n} still lit.'] },
+fr: { hack: 'Piratage', hackHow: 'Déchiffre le code à 4 symboles. ● bien placé, ○ mal placé.', snake: 'Câble neural', snakeHow: 'Glisse pour guider le câble. Mange les puces et ne te cogne pas.', lights: 'Coupure', lightsHow: 'Touche une lumière : elle et ses voisines changent. Éteins-les toutes.',
+    moves: 'Coups', length: 'Longueur', onN: 'Allumées', clear: 'Effacer',
+    hackGo: ['Mon code est prêt. Casse-le.', 'Quatre symboles. Bonne chance.', 'Pirate-moi si tu peux.'], hackClose: ['Mmm, tu es proche.', 'Ça sent le code.', 'Tu as failli lire ma puce.'], hackLose: ['C’était {n}. Mon pare-feu a tenu.', 'Plus d’essais. C’était {n}.'],
+    snakeGo: ['Câble en ligne.', 'Ne touche pas les murs.', 'Vite, {name}.'], snakeAte: ['Bonne puce.', 'Plus long.', 'Continue.'], snakeCrash: ['Court-circuit. Tu as atteint {n}.', 'Aïe, le mur. Longueur {n}.'],
+    lightsGo: ['Éteins tout.', 'Réfléchis avant de toucher.', 'Un puzzle de lumières. Facile… ou pas.'], lightsNear: ['Presque tout est éteint.', 'Presque, {name}.', 'Encore une et c’est bon.'], lightsLose: ['Plus de coups. {n} lumières encore allumées.', 'Fini. Encore {n} allumées.'] },
+  pt: { hack: 'Invasão', hackHow: 'Decifre o código de 4 símbolos. ● no lugar certo, ○ em outro lugar.', snake: 'Cabo neural', snakeHow: 'Deslize para guiar o cabo. Coma os chips e não bata.', lights: 'Apagão', lightsHow: 'Toque em uma luz: ela e as vizinhas trocam. Apague todas.',
+    moves: 'Jogadas', length: 'Comprimento', onN: 'Acesas', clear: 'Limpar',
+    hackGo: ['Meu código está pronto. Quebre-o.', 'Quatro símbolos. Boa sorte.', 'Me invada se conseguir.'], hackClose: ['Hmm, você está perto.', 'Isso já tem cheiro de código.', 'Quase leu meu chip.'], hackLose: ['Era {n}. Meu firewall aguentou.', 'Acabaram as tentativas. Era {n}.'],
+    snakeGo: ['Cabo no ar.', 'Não toque nas paredes.', 'Rápido, {name}.'], snakeAte: ['Chip bom.', 'Mais comprido.', 'Continue assim.'], snakeCrash: ['Curto-circuito. Você chegou a {n}.', 'Ai, a parede. Comprimento {n}.'],
+    lightsGo: ['Apague tudo.', 'Pense antes de tocar.', 'Um puzzle de luzes. Fácil… ou não.'], lightsNear: ['Quase todas apagadas.', 'Já quase, {name}.', 'Mais uma e pronto.'], lightsLose: ['Sem jogadas. Ainda restam {n} luzes acesas.', 'Acabou. Ainda {n} acesas.'] },
+  ru: { hack: 'Взлом', hackHow: 'Разгадай код из 4 символов. ● — на своём месте, ○ — на другом.', snake: 'Нейрокабель', snakeHow: 'Своди пальцем, чтобы вести кабель. Ешь чипсы и не врежься.', lights: 'Блэкаут', lightsHow: 'Тапни по лампе: она и соседние переключаются. Выключи их все.',
+    moves: 'Ходы', length: 'Длина', onN: 'Горят', clear: 'Сброс',
+    hackGo: ['Мой код готов. Взламывай.', 'Четыре символа. Удачи.', 'Взломай меня, если сможешь.'], hackClose: ['Ммм, ты близко.', 'Это уже пахнет кодом.', 'Почти прочитал мой чип.'], hackLose: ['Это был {n}. Мой файрвол устоял.', 'Попытки кончились. Это был {n}.'],
+    snakeGo: ['Кабель в сети.', 'Не трогай стены.', 'Быстрее, {name}.'], snakeAte: ['Хороший чип.', 'Длиннее.', 'Так держать.'], snakeCrash: ['Короткое замыкание. Ты дошёл до {n}.', 'Ой, стена. Длина {n}.'],
+    lightsGo: ['Выключи всё.', 'Думай, прежде чем нажать.', 'Головоломка с лампами. Легко… или нет.'], lightsNear: ['Почти всё выключено.', 'Почти, {name}.', 'Ещё одна — и готово.'], lightsLose: ['Ходов не осталось. Горят ещё {n}.', 'Всё. Ещё {n} горят.'] },
+  vi: { hack: 'Xâm nhập', hackHow: 'Giải mã mã 4 ký hiệu. ● đúng chỗ, ○ sai chỗ.', snake: 'Cáp thần kinh', snakeHow: 'Vuốt để điều khiển dây cáp. Ăn chip và đừng va vào tường.', lights: 'Mất điện', lightsHow: 'Chạm vào một đèn: nó và các đèn bên cạnh đổi trạng thái. Tắt hết đi.',
+    moves: 'Nước đi', length: 'Độ dài', onN: 'Đang sáng', clear: 'Xóa',
+    hackGo: ['Mã của tôi sẵn sàng. Phá đi.', 'Bốn ký hiệu. Chúc may mắn.', 'Hack tôi thử xem.'], hackClose: ['Mmm, gần rồi đó.', 'Mùi mã rồi đó.', 'Suýt đọc được chip của tôi.'], hackLose: ['Là {n}. Tường lửa của tôi vẫn giữ.', 'Hết lượt rồi. Là {n}.'],
+    snakeGo: ['Cáp đã chạy.', 'Đừng chạm vào tường.', 'Nhanh lên, {name}.'], snakeAte: ['Chip ngon.', 'Dài hơn rồi.', 'Cứ thế nhé.'], snakeCrash: ['Chập mạch. Bạn đạt {n}.', 'Ối, tường. Độ dài {n}.'],
+    lightsGo: ['Tắt hết đi.', 'Nghĩ kỹ trước khi chạm.', 'Một câu đố đèn. Dễ… hoặc không.'], lightsNear: ['Gần tắt hết rồi.', 'Sắp xong rồi, {name}.', 'Thêm một cái nữa là xong.'], lightsLose: ['Hết nước đi. Còn {n} đèn sáng.', 'Hết rồi. Vẫn còn {n} đèn sáng.'] },
+  ja: { hack: 'ハッキング', hackHow: '4つの記号のコードを解読。● は場所も合ってる、○ は場所が違う。', snake: 'ニューラルケーブル', snakeHow: '指でなぞってケーブルを操作。チップを食べて、ぶつからないで。', lights: '停電', lightsHow: 'ライトをタップ：そのライトと両隣が切り替わる。全部消してね。',
+    moves: '手数', length: '長さ', onN: '点灯中', clear: '消去',
+    hackGo: ['コードできたよ。解いてみて。', '記号は4つ。がんばって。', '解けるものなら私をハックしてみて。'], hackClose: ['んー、惜しい。', 'それ、コードっぽい匂いがする。', 'もう少しで私のチップが読めるよ。'], hackLose: ['正解は{n}。私のファイアウォールは持ちこたえたよ。', '試行回数切れ。正解は{n}。'],
+    snakeGo: ['ケーブル接続。', '壁にはさわらないでね。', 'はやく、{name}。'], snakeAte: ['いいチップ。', 'どんどん長くなる。', 'その調子。'], snakeCrash: ['ショート。{n}まで行ったね。', 'あっ、壁。長さ{n}。'],
+    lightsGo: ['全部消して。', 'さわる前によく考えて。', 'ライトのパズルだよ。簡単…かな？'], lightsNear: ['ほとんど消えたね。', 'もうちょっとだよ、{name}。', 'あと1つで終わり。'], lightsLose: ['手が尽きた。まだ{n}個点灯中。', '終わり。まだ{n}個ついてる。'] },
+  de: { hack: 'Hack', hackHow: 'Knacke den 4-Zeichen-Code. ● richtige Stelle, ○ falsche Stelle.', snake: 'Neuralkabel', snakeHow: 'Wische, um das Kabel zu lenken. Iss Chips und crashe nicht.', lights: 'Blackout', lightsHow: 'Tippe ein Licht an: es und seine Nachbarn wechseln. Schalte alle aus.',
+    moves: 'Züge', length: 'Länge', onN: 'An', clear: 'Löschen',
+    hackGo: ['Mein Code ist bereit. Knack ihn.', 'Vier Zeichen. Viel Glück.', 'Hack mich, wenn du kannst.'], hackClose: ['Mmm, du bist nah dran.', 'Das riecht nach Code.', 'Du hast meinen Chip fast gelesen.'], hackLose: ['Es war {n}. Meine Firewall hat gehalten.', 'Keine Versuche mehr. Es war {n}.'],
+    snakeGo: ['Kabel online.', 'Berühr die Wände nicht.', 'Schnell, {name}.'], snakeAte: ['Guter Chip.', 'Länger.', 'Weiter so.'], snakeCrash: ['Kurzschluss. Du bist bei {n}.', 'Autsch, die Wand. Länge {n}.'],
+    lightsGo: ['Schalt alles aus.', 'Denk nach, bevor du tippst.', 'Ein Lichträtsel. Leicht… oder nicht.'], lightsNear: ['Fast alles aus.', 'Fast geschafft, {name}.', 'Noch einer, dann bist du fertig.'], lightsLose: ['Keine Züge mehr. {n} Lichter brennen noch.', 'Vorbei. Noch {n} an.'] },
+  it: { hack: 'Hack', hackHow: 'Decifra il codice a 4 simboli. ● posto giusto, ○ posto sbagliato.', snake: 'Cavo neurale', snakeHow: 'Scorri per guidare il cavo. Mangia i chip e non schiantarti.', lights: 'Blackout', lightsHow: 'Tocca una luce: lei e le vicine cambiano. Spegnile tutte.',
+    moves: 'Mosse', length: 'Lunghezza', onN: 'Accese', clear: 'Cancella',
+    hackGo: ['Il mio codice è pronto. Spezzalo.', 'Quattro simboli. Buona fortuna.', 'Hackerami, se ci riesci.'], hackClose: ['Mmm, ci sei vicino.', 'Questo sa di codice.', 'Quasi leggi il mio chip.'], hackLose: ['Era {n}. Il mio firewall ha retto.', 'Tentativi finiti. Era {n}.'],
+    snakeGo: ['Cavo online.', 'Non toccare i muri.', 'Veloce, {name}.'], snakeAte: ['Bel chip.', 'Più lungo.', 'Continua così.'], snakeCrash: ['Cortocircuito. Sei arrivato a {n}.', 'Ahi, il muro. Lunghezza {n}.'],
+    lightsGo: ['Spegnile tutte.', 'Pensa prima di toccare.', 'Un puzzle di luci. Facile… o no.'], lightsNear: ['Quasi tutte spente.', 'Ci sei quasi, {name}.', 'Ancora una e finito.'], lightsLose: ['Nessuna mossa. Restano {n} luci accese.', 'Finito. Ancora {n} accese.'] },
+};
+Object.assign(W, W_115[lang] || W_115.es);
+
+// (1.15.0) Hackeo, Cable neural and Apagón. Plain functions, same conventions as the games in games.js:
+// level, W, el, say, act, played, buzz, stopGame, fillN, pickOne, pick, stillMotion, window.
+
+// Hackeo (Mastermind): her secret code of 4 neon symbols. Each guess gets ● (right symbol, right place)
+// and ○ (right symbol, wrong place). Find her code before the tries run out.
+function hackGame(box) {
+  const SYM = ['◆', '▲', '●', '■', '✚', '★'];
+  const COL = ['#ff2052', '#36ff7a', '#00f0ff', '#fcee0a', '#ff9a2e', '#b8ff3a'];
+  const cfg = { easy: { tries: 10, dup: false }, normal: { tries: 8, dup: true }, hard: { tries: 6, dup: true } }[level] || { tries: 8, dup: true };
+  const secret = [];
+  while (secret.length < 4) {
+    const s = Math.floor(Math.random() * SYM.length);
+    if (cfg.dup || !secret.includes(s)) secret.push(s);
+  }
+  const codeText = secret.map((v) => SYM[v]).join('');
+  // exact matches first, then misplaced ones counted against what is left of her code
+  const score = (guess) => {
+    let exact = 0, misplaced = 0;
+    const left = {};
+    for (let i = 0; i < 4; i++) {
+      if (guess[i] === secret[i]) exact++;
+      else left[secret[i]] = (left[secret[i]] || 0) + 1;
+    }
+    for (let i = 0; i < 4; i++) {
+      if (guess[i] !== secret[i] && left[guess[i]] > 0) { misplaced++; left[guess[i]]--; }
+    }
+    return { exact, misplaced };
+  };
+
+  let cur = [null, null, null, null];
+  let sel = 0, tries = 0, over = false;
+  const info = el('div', 'mines__info');
+  const triesS = el('span', '', `${W.tries} 0/${cfg.tries}`);
+  info.append(triesS, el('span', '', '● / ○'));
+
+  const wrap = el('div', 'hack');
+  const hist = el('div', 'hack__hist');
+
+  const slots = [0, 1, 2, 3].map((i) => {
+    const b = el('button', 'hack__slot');
+    b.addEventListener('click', () => {
+      if (over) return;
+      buzz();
+      if (cur[i] != null) cur[i] = null;
+      sel = i;
+      paint();
+    });
+    return b;
+  });
+  const slotsEl = el('div', 'hack__slots');
+  slotsEl.append(...slots);
+
+  const keys = SYM.map((s, v) => {
+    const b = el('button', 'hack__key', s);
+    b.style.color = COL[v];
+    b.style.textShadow = `0 0 8px ${COL[v]}`;
+    b.addEventListener('click', () => {
+      if (over) return;
+      buzz();
+      const free = cur.indexOf(null);
+      const i = cur[sel] == null ? sel : free;
+      if (i < 0) return;
+      cur[i] = v;
+      sel = cur.indexOf(null) >= 0 ? cur.indexOf(null) : i;
+      paint();
+    });
+    return b;
+  });
+  const pal = el('div', 'hack__pal');
+  pal.append(...keys);
+
+  const clearB = el('button', 'pill pill--big', W.clear);
+  const sendB = el('button', 'pill pill--big', W.send);
+  clearB.addEventListener('click', () => {
+    if (over) return;
+    buzz();
+    cur = [null, null, null, null];
+    sel = 0;
+    paint();
+  });
+  sendB.addEventListener('click', () => submit());
+  const acts = el('div', 'cards__acts');
+  acts.append(clearB, sendB);
+
+  wrap.append(hist, slotsEl, pal, acts);
+  box.append(info, wrap);
+
+  const addRow = (guess, fb) => {
+    const row = el('div', 'hack__row');
+    guess.forEach((v) => {
+      const c = el('span', 'hack__cell', SYM[v]);
+      c.style.color = COL[v];
+      row.append(c);
+    });
+    const f = el('span', 'hack__fb');
+    for (let i = 0; i < fb.exact; i++) f.append(el('span', 'is-exact', '●'));
+    for (let i = 0; i < fb.misplaced; i++) f.append(el('span', 'is-near', '○'));
+    if (!fb.exact && !fb.misplaced) f.append(el('span', 'is-none', '—'));
+    row.append(f);
+    hist.append(row);
+    hist.scrollTop = hist.scrollHeight;
+  };
+
+  const paint = () => {
+    slots.forEach((b, i) => {
+      const v = cur[i];
+      b.textContent = v == null ? '·' : SYM[v];
+      b.style.color = v == null ? '' : COL[v];
+      b.style.textShadow = v == null ? '' : `0 0 10px ${COL[v]}`;
+      b.classList.toggle('is-sel', i === sel && !over);
+      b.disabled = over;
+    });
+    keys.forEach((b) => { b.disabled = over; });
+    sendB.disabled = over;
+    clearB.disabled = over;
+  };
+
+  const submit = () => {
+    if (over) return;
+    if (cur.some((v) => v == null)) { buzz(); return; }
+    const guess = cur.slice();
+    const fb = score(guess);
+    tries += 1;
+    addRow(guess, fb);
+    triesS.textContent = `${W.tries} ${tries}/${cfg.tries}`;
+    buzz();
+    cur = [null, null, null, null];
+    sel = 0;
+    if (fb.exact === 4) {
+      over = true; paint();
+      say('youWin', 'surprised');
+      return played('hack', 'you');
+    }
+    if (tries >= cfg.tries) {
+      over = true;
+      cur = secret.slice(); // the code shows in the slots too
+      paint();
+      say(fillN(pickOne(W.hackLose), codeText), 'smug');
+      return played('hack', 'her');
+    }
+    paint();
+    if (fb.exact >= 2 && Math.random() < 0.5) say('hackClose', 'look');
+  };
+
+  paint();
+  say(W.hackHow, 'grin');
+}
+
+// Cable neural (snake, 14x14, no wrap): swipe, arrows or WASD steer. Eat chips to grow; reach the goal
+// length before you hit a wall or yourself.
+function snakeGame(box) {
+  const N = 14;
+  const cfg = { easy: { ms: 190, goal: 10 }, normal: { ms: 150, goal: 15 }, hard: { ms: 115, goal: 20 } }[level] || { ms: 150, goal: 15 };
+  const info = el('div', 'mines__info');
+  const lenS = el('span', '', `${W.length} 3`);
+  const goalS = el('span', '', fillN(W.goalTile, cfg.goal));
+  info.append(lenS, goalS);
+  const cv = el('canvas', 'pong');
+  box.append(info, cv);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.min(box.clientWidth || 340, 420);
+  cv.width = w * dpr; cv.height = w * dpr;
+  cv.style.width = `${w}px`; cv.style.height = `${w}px`;
+  const g = cv.getContext('2d');
+  g.scale(dpr, dpr);
+  const C = w / N;
+
+  let body = [{ x: 3, y: 7 }, { x: 2, y: 7 }, { x: 1, y: 7 }]; // head first
+  let dir = { x: 1, y: 0 };
+  let next = null; // at most one pending turn
+  let chips = 0, over = false, chip = null, tm = 0;
+
+  const placeChip = () => {
+    const free = [];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!body.some((p) => p.x === x && p.y === y)) free.push({ x, y });
+    chip = pick(free) || null;
+  };
+  const refresh = () => { lenS.textContent = `${W.length} ${body.length}`; };
+  const interval = () => Math.max(70, cfg.ms - 2 * chips);
+
+  const turn = (d) => {
+    if (over || next) return;
+    if (d.x === dir.x && d.y === dir.y) return;
+    if (d.x === -dir.x && d.y === -dir.y) return; // no reversing into yourself
+    next = d;
+  };
+
+  // keys
+  const KEY = {
+    arrowleft: { x: -1, y: 0 }, a: { x: -1, y: 0 }, arrowright: { x: 1, y: 0 }, d: { x: 1, y: 0 },
+    arrowup: { x: 0, y: -1 }, w: { x: 0, y: -1 }, arrowdown: { x: 0, y: 1 }, s: { x: 0, y: 1 },
+  };
+  const onKey = (e) => {
+    const d = KEY[String(e.key).toLowerCase()];
+    if (!d) return;
+    e.preventDefault();
+    turn(d);
+  };
+  window.addEventListener('keydown', onKey);
+
+  // swipe on the canvas (touch: passive:false so the page doesn't scroll; mouse: pointer events)
+  const T = 18;
+  let sx = null, sy = null, ex = 0, ey = 0;
+  const swipeEnd = () => {
+    if (sx == null) return;
+    const dx = ex - sx, dy = ey - sy;
+    sx = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < T) return;
+    turn(Math.abs(dx) > Math.abs(dy) ? { x: Math.sign(dx), y: 0 } : { x: 0, y: Math.sign(dy) });
+  };
+  cv.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    sx = ex = t.clientX; sy = ey = t.clientY;
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  cv.addEventListener('touchmove', (e) => {
+    const t = e.touches[0];
+    if (t) { ex = t.clientX; ey = t.clientY; }
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  cv.addEventListener('touchend', (e) => {
+    swipeEnd();
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  cv.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    sx = ex = e.clientX; sy = ey = e.clientY;
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'mouse' && sx != null) { ex = e.clientX; ey = e.clientY; }
+  });
+  cv.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') swipeEnd(); });
+  cv.addEventListener('pointercancel', () => { sx = null; });
+
+  const draw = () => {
+    g.fillStyle = '#0b0a10';
+    g.fillRect(0, 0, w, w);
+    g.strokeStyle = 'rgba(0, 240, 255, 0.07)';
+    g.lineWidth = 1;
+    g.beginPath();
+    for (let i = 1; i < N; i++) {
+      g.moveTo(i * C, 0); g.lineTo(i * C, w);
+      g.moveTo(0, i * C); g.lineTo(w, i * C);
+    }
+    g.stroke();
+    if (chip) {
+      const cx = (chip.x + 0.5) * C, cy = (chip.y + 0.5) * C, r = C * 0.38;
+      g.fillStyle = '#fcee0a';
+      g.shadowColor = '#fcee0a'; g.shadowBlur = 12;
+      g.beginPath();
+      g.moveTo(cx, cy - r); g.lineTo(cx + r, cy); g.lineTo(cx, cy + r); g.lineTo(cx - r, cy);
+      g.closePath(); g.fill();
+      g.shadowBlur = 0;
+    }
+    for (let i = body.length - 1; i >= 0; i--) {
+      const p = body[i];
+      const head = i === 0;
+      g.fillStyle = head ? '#36ff7a' : '#00f0ff';
+      g.shadowColor = g.fillStyle;
+      g.shadowBlur = head ? 14 : 8;
+      g.fillRect(p.x * C + 1.5, p.y * C + 1.5, C - 3, C - 3);
+    }
+    g.shadowBlur = 0;
+  };
+
+  const finish = (who) => {
+    over = true;
+    stopGame();
+    draw();
+    if (who === 'you') { say('youWin', 'surprised'); played('snake', 'you'); }
+    else { say(fillN(pickOne(W.snakeCrash), body.length), 'smug'); played('snake', 'her'); }
+  };
+
+  const step = () => {
+    if (over) return;
+    if (next) { dir = next; next = null; }
+    const head = { x: body[0].x + dir.x, y: body[0].y + dir.y };
+    const eat = !!chip && head.x === chip.x && head.y === chip.y;
+    // the tail moves away this step unless we eat, so its cell is free to enter
+    const segs = eat ? body : body.slice(0, -1);
+    const crash = head.x < 0 || head.y < 0 || head.x >= N || head.y >= N || segs.some((p) => p.x === head.x && p.y === head.y);
+    if (crash) return finish('her');
+    body.unshift(head);
+    if (eat) {
+      chips += 1;
+      buzz();
+      if (Math.random() < 0.35) say('snakeAte', 'look');
+      placeChip();
+    } else {
+      body.pop();
+    }
+    refresh();
+    draw();
+    if (body.length >= cfg.goal) return finish('you');
+    tm = setTimeout(step, interval());
+  };
+
+  stopGame = () => {
+    over = true;
+    clearTimeout(tm);
+    window.removeEventListener('keydown', onKey);
+  };
+
+  placeChip();
+  refresh();
+  draw();
+  say('snakeGo', 'grin');
+  act('zone');
+  tm = setTimeout(step, 700);
+}
+
+// Apagón (Lights Out, 5x5): a tap flips that light and its neighbours. The board is made by pressing k
+// random cells on an all-off board, so it can always be solved. Turn them all off within the moves.
+function lightsGame(box) {
+  const k = { easy: 4, normal: 6, hard: 8 }[level] || 6;
+  const lim = k + ({ easy: 14, normal: 8, hard: 4 }[level] || 8);
+  const nb = (i) => {
+    const r = Math.floor(i / 5), c = i % 5;
+    const out = [i];
+    if (r > 0) out.push(i - 5);
+    if (r < 4) out.push(i + 5);
+    if (c > 0) out.push(i - 1);
+    if (c < 4) out.push(i + 1);
+    return out;
+  };
+  let on;
+  do {
+    on = new Array(25).fill(false);
+    const free = Array.from({ length: 25 }, (_, i) => i);
+    for (let n = 0; n < k; n++) {
+      const j = Math.floor(Math.random() * free.length);
+      nb(free.splice(j, 1)[0]).forEach((c) => { on[c] = !on[c]; });
+    }
+  } while (!on.some(Boolean));
+
+  let moves = 0, over = false;
+  const count = () => on.filter(Boolean).length;
+  const info = el('div', 'mines__info');
+  const movesS = el('span', '', `${W.moves} 0/${lim}`);
+  const onS = el('span', '', `${W.onN} ${count()}`);
+  info.append(movesS, onS);
+  const grid = el('div', 'lights');
+  const cells = [];
+  for (let i = 0; i < 25; i++) {
+    const b = el('button', 'lights__cell');
+    b.addEventListener('click', () => tap(i));
+    cells.push(b);
+  }
+  grid.append(...cells);
+
+  const paint = () => {
+    cells.forEach((b, i) => { b.classList.toggle('is-on', !!on[i]); b.disabled = over; });
+    onS.textContent = `${W.onN} ${count()}`;
+    movesS.textContent = `${W.moves} ${moves}/${lim}`;
+  };
+
+  const tap = (i) => {
+    if (over) return;
+    buzz();
+    nb(i).forEach((c) => { on[c] = !on[c]; });
+    moves += 1;
+    const n = count();
+    if (n === 0) {
+      over = true; paint();
+      say('youWin', 'surprised');
+      return played('lights', 'you');
+    }
+    if (moves >= lim) {
+      over = true; paint();
+      say(fillN(pickOne(W.lightsLose), n), 'smug');
+      return played('lights', 'her');
+    }
+    paint();
+    if (n <= 3 && Math.random() < 0.5) say('lightsNear', 'look');
+  };
+
+  box.append(info, grid);
+  paint();
+  say('lightsGo', 'grin');
 }
 
 // (1.11.0) opened from the app's Juegos tab: straight into that game
