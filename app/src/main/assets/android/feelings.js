@@ -10,7 +10,7 @@
 import { on } from './native.js';
 import { fresh, restore, apply, decay, dominant, isRude, isKind } from './feelings-core.js';
 
-const SAVE_MS = 60 * 1000;
+const SAVE_MS = 15 * 1000; // (1.15.3: the bars on the Personalidad screen are read from the saved state)
 const SAY_MS = 30 * 60 * 1000;
 const STEP_MS = 20 * 1000;   // the bars are checked this often (decay, mood, save)
 const LOOK_MS = 3000;        // her sprite's filter is checked this often (the wardrobe opened or closed)
