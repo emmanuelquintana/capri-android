@@ -72,8 +72,12 @@ final class UpdateChecker: ObservableObject {
             request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
             request.timeoutInterval = 15
             let (data, response) = try await session.data(for: request)
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else {
-                throw URLError(.badServerResponse)
+            let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+            guard code == 200 else {
+                lastError = code == 403 || code == 429
+                    ? "GitHub limita las consultas desde esta conexión (código \(code)); prueba en unos minutos"
+                    : "GitHub respondió con el código \(code)"
+                return
             }
             let decoder = JSONDecoder()
             decoder.keyDecodingStrategy = .convertFromSnakeCase
@@ -82,7 +86,7 @@ final class UpdateChecker: ObservableObject {
             defaults.set(Date(), forKey: UpdateChecker.lastCheckKey)
             lastError = nil
         } catch {
-            lastError = "No se pudo consultar GitHub"
+            lastError = "No hay conexión con GitHub"
         }
     }
 
@@ -100,7 +104,7 @@ final class UpdateChecker: ObservableObject {
     func status() -> String {
         if checking { return "Buscando actualizaciones…" }
         if let release = available { return "Hay una versión nueva: \(release.version)" }
-        if lastError != nil { return "No se pudo comprobar ahora" }
+        if let error = lastError { return "No pude comprobarlo: \(error)" }
         return "Versión \(UpdateChecker.currentVersion) · al día"
     }
 

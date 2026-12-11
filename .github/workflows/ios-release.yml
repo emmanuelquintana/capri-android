@@ -138,6 +138,8 @@ jobs:
           ARGS=(--title "Capri para iPhone y iPad $FULL" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA")
           [ -n "$PRE" ] && ARGS+=(--prerelease)
           [ "$PUBLISH" != "yes" ] && ARGS+=(--draft)
+          # (1.15.4) nunca «la última»: la última del repositorio es la de Android, de donde se actualiza esa app
+          ARGS+=(--latest=false)
           gh release create "$TAG" "${ARGS[@]}" \
             build/ios/Capri-iOS-Sideload.ipa build/ios/Capri-iOS-Sideload.ipa.sha256
 
