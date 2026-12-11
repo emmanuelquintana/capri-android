@@ -1,42 +1,37 @@
 #!/usr/bin/env bash
-# Baja sherpa-onnx (con onnxruntime) para iOS y deja los xcframeworks en ios/Frameworks.
+# Baja sherpa-onnx para iOS (xcframework estático) y lo deja en ios/Frameworks, con las cabeceras en ios/Frameworks/sherpa-headers.
 # Uso: tools/ears2/fetch-sherpa-ios.sh   (desde la raíz del repo)
 set -euo pipefail
 VERSION="v2.0.3"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DEST="$ROOT/ios/Frameworks"
-if [ -d "$DEST/sherpa-onnx.xcframework" ] && [ -d "$DEST/onnxruntime.xcframework" ] && [ -d "$DEST/sherpa-headers" ]; then
+if [ -d "$DEST/sherpa-onnx.xcframework" ] && [ -d "$DEST/sherpa-headers/sherpa-onnx" ]; then
   echo "sherpa-onnx ya está en $DEST"; exit 0
 fi
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
-# el nombre exacto del archivo se lee de la lista de versiones (así no depende de adivinarlo)
 api() {
   if command -v gh >/dev/null 2>&1 && [ -n "${GH_TOKEN:-}" ]; then gh api "$1"; else curl -fsSL --retry 4 "https://api.github.com/$1"; fi
 }
-api "repos/k2-fsa/sherpa-onnx/releases?per_page=30" > "$WORK/rel.json"
-echo "Archivos de las versiones recientes:"
-grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | sed 's/.*\/download\///' | grep -i 'ios' || true
-# la versión pedida si trae iOS; si no, la más reciente que lo traiga
-URLS="$(grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | sed 's/.*"\(https[^"]*\)"/\1/' | grep -i 'ios' | grep -iv 'simulator' | grep 'tar.bz2$' || true)"
-URL="$(echo "$URLS" | grep "/${VERSION}/" | head -n1 || true)"
-[ -n "$URL" ] || URL="$(echo "$URLS" | head -n1)"
-[ -n "$URL" ] || { echo "No hay archivo de iOS en las versiones recientes"; exit 1; }
+# los xcframework de iOS están en la versión «xcframework» de sherpa-onnx, uno por versión
+api "repos/k2-fsa/sherpa-onnx/releases/tags/xcframework" > "$WORK/rel.json"
+ALL="$(grep -o '"browser_download_url": *"[^"]*"' "$WORK/rel.json" | sed 's/.*"\(https[^"]*\)"/\1/' | grep -- '-ios-static.xcframework.zip$' || true)"
+echo "Disponibles:"; echo "$ALL" | sed 's/.*\///' | tail -n 5
+URL="$(echo "$ALL" | grep -- "sherpa-onnx-${VERSION}-ios-static" | head -n1 || true)"
+if [ -z "$URL" ]; then URL="$(echo "$ALL" | sort -V | tail -n1)"; fi
+[ -n "$URL" ] || { echo "No hay xcframework estático de iOS"; exit 1; }
 echo "Bajando $URL"
-curl -fL --retry 4 -o "$WORK/ios.tar.bz2" "$URL"
+curl -fL --retry 4 -o "$WORK/x.zip" "$URL"
 mkdir "$WORK/x"
-tar -xjf "$WORK/ios.tar.bz2" -C "$WORK/x"
-SHERPA="$(find "$WORK/x" -type d -name 'sherpa-onnx.xcframework' | head -n1)"
-ORT="$(find "$WORK/x" -type d -name 'onnxruntime.xcframework' | head -n1)"
-[ -n "$SHERPA" ] && [ -n "$ORT" ] || { echo "No encontré los xcframeworks"; find "$WORK/x" -maxdepth 3; exit 1; }
+unzip -q "$WORK/x.zip" -d "$WORK/x"
+FW="$(find "$WORK/x" -type d -name '*.xcframework' | head -n1)"
+[ -n "$FW" ] || { echo "No encontré el xcframework"; find "$WORK/x" -maxdepth 3; exit 1; }
 rm -rf "$DEST"; mkdir -p "$DEST"
-cp -R "$SHERPA" "$DEST/"
-cp -R "$ORT" "$DEST/"
-# cabeceras: sherpa-onnx/c-api/c-api.h
-HDR="$(find "$WORK/x" -type f -path '*sherpa-onnx/c-api/c-api.h' | head -n1)"
-if [ -z "$HDR" ]; then HDR="$(find "$DEST/sherpa-onnx.xcframework" -type f -path '*sherpa-onnx/c-api/c-api.h' | head -n1)"; fi
-[ -n "$HDR" ] || { echo "No encontré c-api.h"; exit 1; }
+cp -R "$FW" "$DEST/sherpa-onnx.xcframework"
+HDR="$(find "$DEST/sherpa-onnx.xcframework" -type f -path '*sherpa-onnx/c-api/c-api.h' | head -n1 || true)"
+[ -n "$HDR" ] || HDR="$(find "$WORK/x" -type f -path '*sherpa-onnx/c-api/c-api.h' | head -n1 || true)"
+[ -n "$HDR" ] || { echo "No encontré c-api.h"; find "$DEST" -maxdepth 4; exit 1; }
 INC="$(dirname "$(dirname "$(dirname "$HDR")")")"
 mkdir -p "$DEST/sherpa-headers"
 cp -R "$INC/sherpa-onnx" "$DEST/sherpa-headers/"
-echo "Listo:"; ls "$DEST"
+echo "Listo:"; find "$DEST" -maxdepth 3 | head -n 30
