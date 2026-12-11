@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.2
+
+- **🛠 Errores corregidos**
+- **Chat:** el encabezado ya no se amontona en pantallas pequeñas: «CAPRI» y su estado se leen completos y los botones de cámara, archivo, buscar y ayuda pasan a su propia fila.
+
 ## 1.15.1
 
 - **🛠️ Errores corregidos**
