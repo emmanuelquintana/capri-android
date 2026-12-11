@@ -232,49 +232,76 @@ export function loadCommunityFx({ force = false } = {}) {
 /** The community's effects on this phone: [{ id, name, author, spec, … }]. */
 export const communityFx = () => community;
 
-// the effect called `id` (one of hers, or c-<id> from the community), ready to step and draw; null if there's none
+// the effect called `id` as { front, behind, needsSprite } (each one { init, step, draw } or null), ready to step and
+// draw; null if there's none (or its recipe is no good)
 function fxOf(id) {
-  if (Object.prototype.hasOwnProperty.call(FX, id)) return FX[id];
+  if (Object.prototype.hasOwnProperty.call(FX, id)) return { front: FX[id], behind: null, needsSprite: false };
   if (!id.startsWith('c-')) return null;
   const e = community.find((x) => `c-${x.id}` === id);
   if (!e) return null;
   const key = JSON.stringify(e.spec);
   let hit = made.get(id);
   if (!hit || hit.key !== key) made.set(id, (hit = { key, fx: makeFx(e.spec) }));
-  return hit.fx;
+  return hit.fx.front || hit.fx.behind ? hit.fx : null;
 }
 
-/** A still of an effect on a canvas (a tile's picture): a few steps in, so it isn't empty. */
-export function drawSample(canvas, id) {
-  const fx = fxOf(id);
+/**
+ * A still of an effect on a canvas (a wardrobe tile), a few steps in so it isn't empty. `paint(g)` draws her picture:
+ * what's behind her goes under it and the front over it, as on her screen. Without `paint`, the effect alone.
+ */
+export function drawSample(canvas, id, paint = null) {
+  const r = fxOf(id);
   const g = canvas.getContext('2d');
-  if (!fx || !g) return;
+  if (!r || !g) return;
   const w = canvas.width, h = canvas.height;
-  const st = fx.init(w, h);
-  for (let i = 0; i < 12; i++) fx.step(st, 0.09, w, h);
-  g.save();
-  fx.draw(g, st, w, h);
-  g.restore();
+  let sprite = null;
+  if (r.needsSprite && paint) { // (the afterimages copy her: her picture, drawn on its own first)
+    const pc = document.createElement('canvas');
+    pc.width = w;
+    pc.height = h;
+    paint(pc.getContext('2d'));
+    sprite = { canvas: pc, x: 0, y: 0, w, h };
+  }
+  const still = (fx) => {
+    const st = fx.init(w, h);
+    for (let i = 0; i < 12; i++) fx.step(st, 0.09, w, h, sprite);
+    return st;
+  };
+  const back = r.behind ? { fx: r.behind, st: still(r.behind) } : null;
+  const front = r.front ? { fx: r.front, st: still(r.front) } : null;
+  if (back) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); back.fx.draw(g, back.st, w, h, sprite); g.restore(); }
+  if (paint) paint(g);
+  if (front) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); front.fx.draw(g, front.st, w, h, sprite); g.restore(); }
 }
 
 /**
  * The effect running around her. `host` is her box (#capri, or the closet's stage); `getId()` the effect
  * that's on now; `paused()` true while it shouldn't move (battery saver…).
+ * Two layers: the front one over her (as always), and a behind one under her (1.15.0: Emma's «detrás de Capri»,
+ * the afterimages of the Sandevistan), inserted before her canvas; android.css puts it under her (z-index -1).
  */
 export function fxLayer(host, { paused = () => false } = {}) {
-  let canvas = null, g = null, raf = 0, last = 0, id = 'none', cur = null, st = null, cw = 0, ch = 0, wanted = 'none';
+  let front = null, behind = null; // { canvas, g } each
+  let id = 'none', cur = null, stF = null, stB = null, sp = null, raf = 0, last = 0, cw = 0, ch = 0, wanted = 'none';
   const reduced = () => matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  function ensure() {
-    if (canvas) return;
-    canvas = document.createElement('canvas');
-    canvas.className = 'capri__fx';
+  const sprite = () => host.querySelector('canvas:not(.capri__fx)');
+  const layers = () => [front, behind].filter(Boolean);
+  function layer(cls) {
+    const canvas = document.createElement('canvas');
+    canvas.className = cls;
     canvas.setAttribute('aria-hidden', 'true');
-    host.append(canvas);
-    g = canvas.getContext('2d');
+    return { canvas, g: canvas.getContext('2d') };
+  }
+  function ensure() {
+    if (front) return;
+    front = layer('capri__fx');
+    behind = layer('capri__fx capri__fx--behind');
+    host.insertBefore(behind.canvas, sprite() || null); // (under her: before her canvas)
+    host.append(front.canvas);
   }
   function fit() {
-    const sprite = host.querySelector('canvas:not(.capri__fx)');
-    const r = sprite?.getBoundingClientRect();
+    const her = sprite();
+    const r = her?.getBoundingClientRect();
     const hw = host.getBoundingClientRect();
     const bw = Math.max(1, Math.round(r?.width || hw.width || 120));
     const bh = Math.max(1, Math.round(r?.height || hw.height || 200));
@@ -283,28 +310,35 @@ export function fxLayer(host, { paused = () => false } = {}) {
     const k = Math.min(2, window.devicePixelRatio || 1);
     if (cw !== w || ch !== h) {
       cw = w; ch = h;
-      canvas.width = Math.round(w * k * 0.6);
-      canvas.height = Math.round(h * k * 0.6);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-      canvas.style.left = `${Math.round((bw - w) / 2)}px`;
-      canvas.style.top = `${Math.round((bh - h) / 2)}px`;
-      st = cur?.init(canvas.width, canvas.height) || null;
+      for (const L of layers()) {
+        L.canvas.width = Math.round(w * k * 0.6);
+        L.canvas.height = Math.round(h * k * 0.6);
+        L.canvas.style.width = `${w}px`;
+        L.canvas.style.height = `${h}px`;
+        L.canvas.style.left = `${Math.round((bw - w) / 2)}px`;
+        L.canvas.style.top = `${Math.round((bh - h) / 2)}px`;
+      }
+      stF = cur?.front?.init(front.canvas.width, front.canvas.height) || null;
+      stB = cur?.behind?.init(behind.canvas.width, behind.canvas.height) || null;
     }
+    // her, inside the box (the box is 1.2 × and 1.04 × her, so she sits in its middle), in the layers' pixels
+    const s = front.canvas.width / w;
+    sp = her ? { canvas: her, x: Math.round(((w - bw) / 2) * s), y: Math.round(((h - bh) / 2) * s), w: Math.round(bw * s), h: Math.round(bh * s) } : null;
+  }
+  // one step and one picture of each layer (the back first, so the front is over her)
+  function paint(dt) {
+    const w = front.canvas.width, h = front.canvas.height;
+    if (cur.behind && stB) { cur.behind.step(stB, dt, w, h, sp); behind.g.clearRect(0, 0, w, h); behind.g.save(); cur.behind.draw(behind.g, stB, w, h, sp); behind.g.restore(); }
+    if (cur.front && stF) { cur.front.step(stF, dt, w, h, sp); front.g.clearRect(0, 0, w, h); front.g.save(); cur.front.draw(front.g, stF, w, h, sp); front.g.restore(); }
   }
   function frame(now) {
     raf = requestAnimationFrame(frame);
     if (now - last < 50) return; // (about 20 a second)
     const dt = Math.min(0.2, (now - last) / 1000);
     last = now;
-    if (document.hidden || paused()) return;
+    if (document.hidden || paused() || !cur || !front) return;
     fit();
-    if (!st || !cur) return;
-    g.clearRect(0, 0, canvas.width, canvas.height);
-    cur.step(st, dt, canvas.width, canvas.height);
-    g.save();
-    cur.draw(g, st, canvas.width, canvas.height);
-    g.restore();
+    paint(dt);
   }
   const api = {
     set(next) {
@@ -315,27 +349,28 @@ export function fxLayer(host, { paused = () => false } = {}) {
         loadCommunityFx().then(() => { if (wanted === asked) api.set(asked); });
         return;
       }
-      const fx = fxOf(wanted); // (one that's gone from the community's list is none: nothing to draw)
-      const nid = fx ? wanted : 'none';
-      if (nid === id && (canvas || nid === 'none')) return;
+      const r = fxOf(wanted); // (one that's gone from the community's list is none: nothing to draw)
+      const nid = r ? wanted : 'none';
+      if (nid === id && (front || nid === 'none')) return;
       id = nid;
-      cur = fx || null;
-      host.querySelector('canvas:not(.capri__fx)')?.classList.toggle('is-glitch', id === 'glitch' && !reduced());
+      cur = r || null;
+      sprite()?.classList.toggle('is-glitch', id === 'glitch' && !reduced());
       if (id === 'none') {
-        host.querySelector('canvas:not(.capri__fx)')?.classList.remove('is-glitch');
         cancelAnimationFrame(raf);
         raf = 0;
-        canvas?.remove();
-        canvas = g = null;
+        front?.canvas.remove();
+        behind?.canvas.remove();
+        front = behind = null;
+        stF = stB = null;
         cw = ch = 0;
         return;
       }
       ensure();
       cw = ch = 0;
       fit();
+      for (const L of layers()) L.g.clearRect(0, 0, L.canvas.width, L.canvas.height);
       if (reduced()) { // (a still one)
-        g.clearRect(0, 0, canvas.width, canvas.height);
-        if (st) { cur.step(st, 0.5, canvas.width, canvas.height); cur.draw(g, st, canvas.width, canvas.height); }
+        paint(0.5);
         return;
       }
       if (!raf) raf = requestAnimationFrame(frame);

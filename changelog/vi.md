@@ -5,7 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.15.0
 
 - **✨ Có gì mới**
-- **Hiệu ứng cộng đồng:** tạo hiệu ứng của riêng bạn trên web, chia sẻ trong cửa hàng và áp dụng cho Capri.
+- **Hiệu ứng cộng đồng:** tạo hiệu ứng của riêng bạn từ đầu trên web, với hạt, hình và ảnh riêng, và cả phía sau Capri. Chia sẻ trong cửa hàng và áp dụng cho Capri.
 
 ## 1.14.0
 

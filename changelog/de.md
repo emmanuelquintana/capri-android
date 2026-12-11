@@ -5,7 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.15.0
 
 - **✨ Neu**
-- **Effekte aus der Community:** erstelle deinen eigenen auf der Website, teile ihn im Shop und setze ihn bei Capri ein.
+- **Effekte aus der Community:** erstelle deine eigenen von Grund auf auf der Website, mit Partikeln, Formen und eigenen Bildern, auch hinter Capri. Teile sie im Shop und setze sie bei Capri ein.
 
 ## 1.14.0
 

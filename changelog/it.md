@@ -5,7 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.15.0
 
 - **✨ Novità**
-- **Effetti della community:** crea il tuo sul sito, condividilo nel negozio e mettilo su Capri.
+- **Effetti della community:** crea i tuoi da zero sul sito, con particelle, forme e immagini tue, e anche dietro Capri. Condividili nel negozio e mettili su Capri.
 
 ## 1.14.0
 

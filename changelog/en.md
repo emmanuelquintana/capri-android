@@ -5,7 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.15.0
 
 - **✨ What's new**
-- **Community effects:** create your own on the website, share it in the store and put it on Capri.
+- **Community effects:** create your own from scratch on the website, with particles, shapes and images of your own, and also behind Capri. Share it in the store and put it on Capri.
 
 ## 1.14.0
 

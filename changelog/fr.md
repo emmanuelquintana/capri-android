@@ -5,7 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.15.0
 
 - **✨ Nouveautés**
-- **Effets de la communauté :** crée le tien sur le site, partage-le dans la boutique et mets-le sur Capri.
+- **Effets de la communauté :** crée les tiens de zéro sur le site, avec des particules, des formes et des images à toi, et aussi derrière Capri. Partage-les dans la boutique et mets-les sur Capri.
 
 ## 1.14.0
 

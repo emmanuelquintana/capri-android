@@ -181,7 +181,9 @@ object Skins {
     private fun fxFile(c: Context) = File(dir(c), "fx.json")
     private val FX_ID = Regex("^fx-[a-z0-9][a-z0-9-]{1,36}$")
     private const val FX_MAX = 100
-    private const val FX_SPEC_MAX = 600
+    private const val FX_SPEC_MAX = 600 // (the first recipes: a shape, colours and a count)
+    private const val FX_SPEC_V2_MAX = 20000 // (1.15.0, v2: layers, from scratch, behind her)
+    private const val FX_FILE_MAX = 3_000_000 // (fx.json as a whole: 100 effects of at most 20 KB, and their names)
 
     /** The effects on this phone: [{id, name, author, authorUrl, added, desc, spec, sha256}]. */
     fun fxList(c: Context): JSONArray = synchronized(lock) {
@@ -211,8 +213,16 @@ object Skins {
         val id = meta.optString("id")
         if (!FX_ID.matches(id)) return "id"
         val spec = meta.optJSONObject("spec") ?: return "spec"
-        if (!spec.has("shape") || !spec.has("colors") || !spec.has("count")) return "spec"
-        if (spec.toString().toByteArray().size > FX_SPEC_MAX) return "big"
+        val size = spec.toString().toByteArray().size
+        if (spec.optInt("v", -1) == 2) {
+            // a v2 recipe: 1 to 6 layers; the rest (what each layer may hold) is cut by fx-community.js when it's drawn
+            val layers = spec.optJSONArray("layers") ?: return "spec"
+            if (layers.length() !in 1..6) return "spec"
+            if (size > FX_SPEC_V2_MAX) return "big"
+        } else {
+            if (!spec.has("shape") || !spec.has("colors") || !spec.has("count")) return "spec"
+            if (size > FX_SPEC_MAX) return "big"
+        }
         val name = short(meta.opt("name"))
         if (name == null || (name is String && name.isEmpty())) return "name"
         val keep = JSONObject()
@@ -230,6 +240,7 @@ object Skins {
             for (i in 0 until arr.length()) arr.optJSONObject(i)?.takeIf { it.optString("id") != id }?.let { next.put(it) }
             if (next.length() >= FX_MAX) return "max"
             next.put(keep)
+            if (next.toString().toByteArray().size > FX_FILE_MAX) return "max"
             fxWrite(c, next)
         }
         Diag.add("I", "effects: + $id")

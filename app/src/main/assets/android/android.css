@@ -975,6 +975,8 @@ body.is-quake { animation: capri-quake 420ms linear; }
   text-transform: uppercase;
 }
 .capri__fx { position: absolute; pointer-events: none; z-index: 3; }
+/* (1.15.0) the effects behind her: under her canvas, inside her box (her box is a stacking context, so -1 is above its background only) */
+.capri__fx--behind { z-index: -1; }
 .is-glitch { animation: capri-glitch 1.7s steps(1, end) infinite; }
 @keyframes capri-glitch {
   0%, 100% { translate: 0 0; }
