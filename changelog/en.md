@@ -2,6 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.10
+
+- **🛠 Bugs fixed**
+- **Christmas mode:** with battery saver on, the snow and lights stayed frozen; now they keep moving (a bit slower to save power).
+
+
 ## 1.15.9
 
 - **✨ What's new**

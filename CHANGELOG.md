@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.10
+
+- **🛠️ Errores corregidos**
+- **Modo Navidad:** con el ahorro de batería activado la nieve y las luces se quedaban congeladas; ahora se siguen moviendo (un poco más despacio para gastar poco).
+
+
 ## 1.15.9
 
 - **✨ Novedades**

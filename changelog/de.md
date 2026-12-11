@@ -2,6 +2,12 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.10
+
+- **🛠 Behobene Fehler**
+- **Weihnachtsmodus:** Bei aktiviertem Energiesparmodus standen Schnee und Lichter still; jetzt bewegen sie sich weiter (etwas langsamer, um Strom zu sparen).
+
+
 ## 1.15.9
 
 - **✨ Neuigkeiten**
