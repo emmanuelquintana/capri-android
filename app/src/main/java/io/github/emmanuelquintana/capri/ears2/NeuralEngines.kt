@@ -99,25 +99,27 @@ class SherpaVad(context: Context) {
  * sherpa-onnx. Copia la lista de palabras de los assets a los archivos de la app y mantiene un
  * único stream. Seguro entre hilos.
  */
-class SherpaNameSpotter(context: Context) {
+class SherpaNameSpotter(context: Context, lang: String = "es") {
     private val lock = Any()
-    private val keywordsFile = File(context.filesDir, "ears2/$KEYWORDS_ASSET")
+    private val pack = if (lang == "en") ModelPacks.Id.KWS_EN else ModelPacks.Id.KWS_ES
+    private val keywordsAsset = if (lang == "en") "keywords-en.txt" else "keywords-es.txt"
+    private val keywordsFile = File(context.filesDir, "ears2/$keywordsAsset")
     private var spotter: KeywordSpotter? = null
     private var stream: OnlineStream? = null
 
     init {
-        check(ModelPacks.installed(context, ModelPacks.Id.KWS_ES)) { "Falta el modelo de nombre (kws español)" }
+        check(ModelPacks.installed(context, pack)) { "Falta el modelo de nombre (kws $lang)" }
         copyKeywordsAsset(context)
         val kws = KeywordSpotter(
             config = KeywordSpotterConfig(
                 featConfig = FeatureConfig(sampleRate = TARGET_RATE, featureDim = 80),
                 modelConfig = OnlineModelConfig(
                     transducer = OnlineTransducerModelConfig(
-                        encoder = ModelPacks.path(context, ModelPacks.Id.KWS_ES, "encoder.int8.onnx"),
-                        decoder = ModelPacks.path(context, ModelPacks.Id.KWS_ES, "decoder.int8.onnx"),
-                        joiner = ModelPacks.path(context, ModelPacks.Id.KWS_ES, "joiner.int8.onnx"),
+                        encoder = ModelPacks.path(context, pack, "encoder.int8.onnx"),
+                        decoder = ModelPacks.path(context, pack, "decoder.int8.onnx"),
+                        joiner = ModelPacks.path(context, pack, "joiner.int8.onnx"),
                     ),
-                    tokens = ModelPacks.path(context, ModelPacks.Id.KWS_ES, "tokens.txt"),
+                    tokens = ModelPacks.path(context, pack, "tokens.txt"),
                     numThreads = 1,
                     provider = "cpu",
                 ),
@@ -171,15 +173,11 @@ class SherpaNameSpotter(context: Context) {
 
     /** Copia la lista de palabras del asset a filesDir cuando falta o cambió de tamaño. */
     private fun copyKeywordsAsset(context: Context) {
-        val bytes = context.assets.open("ears2/$KEYWORDS_ASSET").use { it.readBytes() }
+        val bytes = context.assets.open("ears2/$keywordsAsset").use { it.readBytes() }
         keywordsFile.parentFile?.mkdirs()
         if (!keywordsFile.exists() || keywordsFile.length() != bytes.size.toLong()) {
             keywordsFile.writeBytes(bytes)
         }
-    }
-
-    private companion object {
-        const val KEYWORDS_ASSET = "keywords-es.txt"
     }
 }
 

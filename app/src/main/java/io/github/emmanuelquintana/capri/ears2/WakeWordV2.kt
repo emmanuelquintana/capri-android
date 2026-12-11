@@ -76,7 +76,7 @@ class WakeWordV2(
         // (1.14) el oído neuronal es opcional: sin activarlo en Ajustes, el v1 escucha (sin descargar nada)
         if (!Ears2.wanted(context)) return false
         if (running) return true
-        if (lang != "es" || broken) return false
+        if (!Ears2.langSupported(lang) || broken) return false
         // (acaba de fallar, el micrófono ocupado en otro lado: el v1 un rato, sin bucle de reinicios)
         if (System.currentTimeMillis() - failedAt < FAILED_BACKOFF_MS) return false
         // la voz personal (VoiceId) necesita sus dos paquetes (español y huella de voz): sin ellos, el v1 toma el relevo
@@ -84,8 +84,8 @@ class WakeWordV2(
             kickVoiceModels()
             return false
         }
-        if (!Ears2.ready(context)) {
-            kickPacks()
+        if (!Ears2.ready(context, lang)) {
+            kickPacks(lang)
             return false
         }
         running = true
@@ -149,13 +149,13 @@ class WakeWordV2(
      * Descarga los paquetes que faltan, como mucho una vez cada 10 minutos, solo en Wi-Fi (o red no medida).
      * Solo se llama con el oído activado (start() lo comprueba antes).
      */
-    private fun kickPacks() {
+    private fun kickPacks(lang: String) {
         val now = System.currentTimeMillis()
         if (now - lastKickAt < PACK_RETRY_MS) return
         lastKickAt = now
-        Diag.add("I", "ears2: downloading the models (SILERO, KWS_ES, PARAKEET)")
+        Diag.add("I", "ears2: downloading the models (SILERO, KWS $lang, PARAKEET)")
         // al terminar (bien o mal) se reinicia el oído: si ya están todos, pasa al v2
-        Ears2.download(context, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
+        Ears2.download(context, anyNetwork = false, lang = lang) { CapriService.current?.ears?.restartPassive() }
     }
 
     /** Los paquetes de la voz personal que faltan, como mucho una vez cada 10 minutos, solo en Wi-Fi (o red no medida). */
@@ -261,7 +261,7 @@ class WakeWordV2(
         var req: Requests? = null
         try {
             val v = SherpaVad(context).also { vad = it }
-            val spot = SherpaNameSpotter(context).also { spotter = it }
+            val spot = SherpaNameSpotter(context, lang).also { spotter = it }
             val r = buildRequests().also { req = it; sessions = it }
             val audio = context.getSystemService(AudioManager::class.java)
             val tracker = UtteranceTracker(frameMs = FRAME_MS)
@@ -492,11 +492,18 @@ object Ears2 {
         return TierSelector.pick(ramMb, Build.SUPPORTED_64_BIT_ABIS.isNotEmpty(), Build.VERSION.SDK_INT, forced)
     }
 
-    /** Están los tres paquetes: VAD, palabra clave y Parakeet. */
-    fun ready(context: Context): Boolean =
-        ModelPacks.installed(context, ModelPacks.Id.SILERO) &&
-            ModelPacks.installed(context, ModelPacks.Id.KWS_ES) &&
-            ModelPacks.installed(context, ModelPacks.Id.PARAKEET)
+    /** Idiomas del oído neuronal: español e inglés (Parakeet entiende los dos; cada idioma trae su propio detector de nombre). */
+    fun langSupported(lang: String): Boolean = lang == "es" || lang == "en"
+
+    /** El idioma del oído para este teléfono: el de la app si es español o inglés; si no, null (sigue el oído v1). */
+    fun appLang(context: Context): String? = io.github.emmanuelquintana.capri.Lang.current(context).substringBefore('-').takeIf { langSupported(it) }
+
+    private fun kws(lang: String) = if (lang == "en") ModelPacks.Id.KWS_EN else ModelPacks.Id.KWS_ES
+
+    private fun packs(lang: String) = listOf(ModelPacks.Id.SILERO, kws(lang), ModelPacks.Id.PARAKEET)
+
+    /** Están los tres paquetes de [lang]: VAD, palabra clave y Parakeet. */
+    fun ready(context: Context, lang: String = appLang(context) ?: "es"): Boolean = packs(lang).all { ModelPacks.installed(context, it) }
 
     /** Los tres paquetes instalados (lo mismo que [ready]; nombre para Ajustes). */
     fun installedAll(context: Context): Boolean = ready(context)
@@ -505,17 +512,15 @@ object Ears2 {
     fun busy(): Boolean = ModelPacks.busy.isNotEmpty()
 
     /** Lo que ocupan los tres paquetes, en MB (para avisar antes de bajarlos). */
-    fun sizeMb(): Int = (ModelPacks.totalBytes(ALL) / 1_000_000L).toInt()
-
-    private val ALL = listOf(ModelPacks.Id.SILERO, ModelPacks.Id.KWS_ES, ModelPacks.Id.PARAKEET)
+    fun sizeMb(lang: String = "es"): Int = (ModelPacks.totalBytes(packs(lang)) / 1_000_000L).toInt()
 
     /**
      * Baja, uno detrás de otro, los tres paquetes que falten (los que ya están se saltan). Por defecto solo en
      * Wi-Fi o red no medida; con [anyNetwork] en cualquier red (el botón de Ajustes). Si un paquete falla, la
      * cadena para ahí. [done] se llama al terminar, bien o mal.
      */
-    fun download(context: Context, anyNetwork: Boolean, done: () -> Unit = {}) {
-        val list = ALL
+    fun download(context: Context, anyNetwork: Boolean, lang: String = appLang(context) ?: "es", done: () -> Unit = {}) {
+        val list = packs(lang)
         fun step(i: Int) {
             if (i >= list.size) return done()
             val id = list[i]

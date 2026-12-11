@@ -17,13 +17,14 @@ import java.security.MessageDigest
  */
 object ModelPacks {
 
-    enum class Id { SILERO, KWS_ES, PARAKEET }
+    enum class Id { SILERO, KWS_ES, KWS_EN, PARAKEET }
 
     class Item(val savedAs: String, val url: String, val sha256: String, val bytes: Long)
 
     // Bases y revisiones fijadas: no cambiar sin cambiar también los hashes.
     private const val SILERO_BASE = "https://huggingface.co/onnx-community/silero-vad/resolve/e71cae966052b992a7eca6b17738916ce0eca4ec/"
     private const val KWS_BASE = "https://huggingface.co/jguerrisi/sherpa-onnx-kws-zipformer-es-3M-2026-08-08/resolve/b55eae785857eba4af1e24b200104354be23a975/"
+    private const val KWS_EN_BASE = "https://huggingface.co/mobilebytesensei/sherpa-onnx-kws-zipformer-gigaspeech-3.3M/resolve/e8ca74a794ce66e38a100e7c60c0214189ff4100/"
     private const val PARAKEET_BASE = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/ed5d745623472f97cfc2e6c2916ee248798fc5a8/"
 
     private val PACKS: Map<Id, List<Item>> = mapOf(
@@ -40,6 +41,16 @@ object ModelPacks {
                 "fe70980bbc5a9e7b40a24b1e3f8fee5400683b88fcd9eec09e69d5be28ac6777", 163417L),
             Item("tokens.txt", KWS_BASE + "tokens.txt",
                 "556298e4c8e3173076a285f9b9191e2aceb8d476aed02dcb87f25f9db2ac1142", 5018L),
+        ),
+        Id.KWS_EN to listOf(
+            Item("encoder.int8.onnx", KWS_EN_BASE + "encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx",
+                "1e721676515bcd42a186979733981213c66c80db680e1cc582dfedf3be76e678", 4807159L),
+            Item("decoder.int8.onnx", KWS_EN_BASE + "decoder-epoch-12-avg-2-chunk-16-left-64.onnx",
+                "f61ebd3eed3773a44d088d53dfae92dbb6aec4839f4dcaee2d402414741663a3", 1063189L),
+            Item("joiner.int8.onnx", KWS_EN_BASE + "joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx",
+                "eae9da0c7e1e6c6a3f4cc42d167899c388f6c6701b94cb96320e4f55df79624c", 163380L),
+            Item("tokens.txt", KWS_EN_BASE + "tokens.txt",
+                "fd2ded4050a55d2b1578870ba8697d02371980217806b7558bd0a5cc60f3ba53", 5006L),
         ),
         Id.PARAKEET to listOf(
             Item("encoder.int8.onnx", PARAKEET_BASE + "encoder.int8.onnx",

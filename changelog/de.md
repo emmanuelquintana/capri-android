@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.8
+
+- **✨ Neu**
+- **Neue Sprach-Engine, jetzt auch auf Englisch:** Ist die App auf Englisch, hört sie auf «hey Capri» und versteht deine Bitten ohne Internet. Beim Öffnen wird dir der Download angeboten (optional, nicht in der App enthalten) und wenn die Spracherkennung schon aktiv war, wechselt sie von selbst zur neuen Engine.
+
 ## 1.15.6
 
 - **🛠 Behobene Fehler**

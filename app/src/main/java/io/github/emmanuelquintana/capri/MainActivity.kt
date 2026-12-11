@@ -1807,7 +1807,7 @@ class MainActivity : Activity() {
                 CapriSettings.set(this@MainActivity, "ears2", on)
                 CapriService.current?.ears?.restartPassive()
                 if (on && !Ears2.installedAll(this@MainActivity)) {
-                    Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, Ears2.sizeMb()), Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, ears2Mb()), Toast.LENGTH_LONG).show()
                     Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
                 }
                 showNeural()
@@ -2695,7 +2695,7 @@ class MainActivity : Activity() {
      */
     private fun ears2AskOnce(): Boolean {
         val prefs = getSharedPreferences("app", MODE_PRIVATE)
-        if (wantsUpdate || !Ears2.supported() || !Lang.current(this).startsWith("es")) return false
+        if (wantsUpdate || !Ears2.supported() || Ears2.appLang(this) == null) return false
         val store = Store(this)
         // 1) ya usaba el reconocimiento de voz: pasa al nuevo automáticamente (una sola vez)
         if (!prefs.getBoolean("ears2Migrated", false)) {
@@ -2704,7 +2704,7 @@ class MainActivity : Activity() {
                 if (!store.configFlag("ears2", false)) CapriSettings.set(this, "ears2", true)
                 CapriService.current?.ears?.restartPassive()
                 if (!Ears2.installedAll(this)) {
-                    Toast.makeText(this, getString(R.string.ears2_auto, Ears2.sizeMb()), Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.ears2_auto, ears2Mb()), Toast.LENGTH_LONG).show()
                     Ears2.download(this, anyNetwork = false) { CapriService.current?.ears?.restartPassive(); runOnUiThread { showNeural() } }
                 }
                 return false
@@ -2718,12 +2718,12 @@ class MainActivity : Activity() {
         val dialog = android.app.Dialog(this)
         val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
             addView(ui.label(getString(R.string.ears2_ask_title)))
-            addView(ui.text(getString(R.string.ears2_ask_how, Ears2.sizeMb()), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+            addView(ui.text(getString(R.string.ears2_ask_how, ears2Mb()), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
             addView(ui.button(getString(R.string.ears2_yes), Ui.Kind.MAIN) {
                 dialog.dismiss()
                 CapriSettings.set(this@MainActivity, "ears2", true)
                 CapriService.current?.ears?.restartPassive()
-                Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, Ears2.sizeMb()), Toast.LENGTH_LONG).show()
+                Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, ears2Mb()), Toast.LENGTH_LONG).show()
                 Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive(); runOnUiThread { showNeural() } }
             }, ui.block(12))
             addView(ui.button(getString(R.string.community_later), Ui.Kind.LINE) { dialog.dismiss() }, ui.block(8))
@@ -4088,6 +4088,8 @@ class MainActivity : Activity() {
         showNeural()
     }
 
+    private fun ears2Mb() = Ears2.sizeMb(Ears2.appLang(this) ?: "es")
+
     /** (1.14) El estado del oído neuronal (opcional, ears2/) en Ajustes. Lo llama showVoice() cada 1,5 s. */
     private fun showNeural() {
         if (!::neuralState.isInitialized) return
@@ -4099,7 +4101,7 @@ class MainActivity : Activity() {
             busy && on -> getString(R.string.neural_ears_on_busy, maxOf(0, ModelPacks.progress))
             busy -> getString(R.string.neural_ears_off_busy)
             ModelPacks.lastError.isNotEmpty() -> getString(R.string.neural_ears_failed, ModelPacks.lastError)
-            on -> getString(R.string.neural_ears_wifi, Ears2.sizeMb())
+            on -> getString(R.string.neural_ears_wifi, ears2Mb())
             else -> ""
         }
         neuralState.visibility = if (neuralState.text.isEmpty()) View.GONE else View.VISIBLE

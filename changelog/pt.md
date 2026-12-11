@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.8
+
+- **✨ Novidades**
+- **Novo motor de voz, agora também em inglês:** com o app em inglês, ele escuta «hey Capri» e entende o que você pede sem internet. Oferece baixar ao abrir o app (download opcional, não vem no app) e, se você já tinha o reconhecimento de voz ativado, passa sozinho para o motor novo.
+
 ## 1.15.6
 
 - **🛠 Erros corrigidos**

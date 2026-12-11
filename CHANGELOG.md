@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.8
+
+- **✨ Novedades**
+- **Motor de voz nuevo, ahora también en inglés:** con la app en inglés escucha «hey Capri» y entiende lo que le pides sin internet. Te ofrece bajarlo al iniciar (descarga opcional, no viene en la app) y, si ya tenías el reconocimiento de voz activado, pasa solo al motor nuevo.
+
 ## 1.15.6
 
 - **🛠 Errores corregidos**
