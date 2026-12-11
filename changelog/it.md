@@ -2,6 +2,12 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.15.5
+
+- **🛠 Correzioni**
+- **Aggiornamenti:** «Cerca aggiornamenti» diceva «offline» anche con internet; ora trova sempre l’ultima versione Android e, se fallisce davvero, dice perché.
+- **Cerca aggiornamenti ora:** nuovo pulsante in Novità che controlla subito e mostra il risultato.
+
 ## 1.15.4
 
 - **✨ Novità**

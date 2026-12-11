@@ -2,6 +2,12 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.5
+
+- **🛠 Erros corrigidos**
+- **Atualizações:** «Procurar atualização» dizia «sem internet» mesmo com internet; agora sempre acha a última versão do Android e, se falhar de verdade, diz o motivo.
+- **Procurar atualização agora:** botão novo em Novidades que verifica na hora e mostra o resultado.
+
 ## 1.15.4
 
 - **✨ Novidades**

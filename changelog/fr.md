@@ -2,6 +2,12 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.5
+
+- **🛠 Corrections**
+- **Mises à jour :** « Rechercher une mise à jour » disait « hors ligne » même avec internet ; il trouve maintenant toujours la dernière version Android et, en cas d’échec réel, dit pourquoi.
+- **Rechercher maintenant :** nouveau bouton dans Nouveautés qui vérifie tout de suite et affiche le résultat.
+
 ## 1.15.4
 
 - **✨ Nouveautés**
