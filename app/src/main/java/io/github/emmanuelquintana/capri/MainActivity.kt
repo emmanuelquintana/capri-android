@@ -4307,8 +4307,8 @@ class MainActivity : Activity() {
         updateText.text = when {
             r == null -> when (val why = Updater.problem) {
                 "offline", null -> getString(R.string.update_offline, mine)
-                "none" -> getString(R.string.update_failed, mine, "no release")
-                else -> getString(R.string.update_failed, mine, why)
+                "none" -> getString(R.string.update_check_failed, mine, "no release")
+                else -> getString(R.string.update_check_failed, mine, why)
             }
             release != null -> getString(R.string.update_new, r.version, mine) + if (r.notes.isNotBlank()) "\n\n" + r.notes else ""
             // a beta stays until the release of its version (or a newer one) is out: Android never goes back a version

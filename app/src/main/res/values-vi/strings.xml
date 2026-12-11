@@ -39,7 +39,7 @@
     <string name="update_latest">Đã mới nhất · v%1$s</string>
     <string name="update_offline">Không kiểm tra được (mất mạng?) · v%1$s</string>
     <string name="update_check_now">Tìm bản cập nhật ngay</string>
-    <string name="update_failed">Không kiểm tra được (GitHub trả lời: %2$s) · v%1$s</string>
+    <string name="update_check_failed">Không kiểm tra được (GitHub trả lời: %2$s) · v%1$s</string>
     <string name="update_new">Mới: v%1$s (bạn đang có v%2$s)</string>
     <string name="update_go">Cập nhật</string>
     <string name="update_downloading">Đang tải… %1$d %%</string>

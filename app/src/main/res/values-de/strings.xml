@@ -39,7 +39,7 @@
     <string name="update_latest">Aktuell · v%1$s</string>
     <string name="update_offline">Konnte nicht prüfen (offline?) · v%1$s</string>
     <string name="update_check_now">Jetzt nach Updates suchen</string>
-    <string name="update_failed">Konnte nicht prüfen (GitHub antwortete: %2$s) · v%1$s</string>
+    <string name="update_check_failed">Konnte nicht prüfen (GitHub antwortete: %2$s) · v%1$s</string>
     <string name="update_new">Neu: v%1$s (du hast v%2$s)</string>
     <string name="update_go">Aktualisieren</string>
     <string name="update_downloading">Lädt herunter… %1$d %%</string>
