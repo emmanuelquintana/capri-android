@@ -3,7 +3,7 @@
   "identifier": "io.github.emmanuelquintana.capri.ios",
   "subtitle": "Capri para iPhone y iPad, versiones de prueba",
   "description": "Capri para iPhone y iPad. Se instala con SideStore o AltStore usando tu propio Apple ID. Gratis, nunca a la venta (PolyForm Noncommercial 1.0.0).",
-  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/dec8d23374f9150dfbce210cbdbb40fed157bbab/app/src/main/assets/capri/assets/icons/capri.png",
+  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/e47cee747f8ade55a16d9281f4aac589cfcbd277/app/src/main/assets/capri/assets/icons/capri.png",
   "website": "https://github.com/emmanuelquintana/capri-android",
   "sourceURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/ios-source/ios-source.json",
   "apps": [
@@ -20,6 +20,16 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "1.15.9",
+          "buildVersion": "5",
+          "date": "2026-12-11T07:56:08Z",
+          "localizedDescription": "Capri para iPhone y iPad, versión 1.15.9.\n**Avisos de novedades.** Cuando salen noticias o avances nuevos de Capri te llega una notificación y, si Capri está en pantalla, te lo dice con su voz: «Emmanuel lanzó novedades, revísalas en la app».\n\nLo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+          "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.15.9/Capri-iOS-Sideload.ipa",
+          "size": 47190267,
+          "sha256": "0dafe51971d24ac012e80997ccb9bf998a86521b3eb75bbbf921d0c9294488a1",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.15.5",
           "buildVersion": "4",
@@ -61,12 +71,12 @@
           "minOSVersion": "17.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/dec8d23374f9150dfbce210cbdbb40fed157bbab/app/src/main/assets/capri/assets/icons/capri.png",
-      "version": "1.15.5",
-      "versionDate": "2026-12-11T06:22:42Z",
-      "versionDescription": "Capri para iPhone y iPad, versión 1.15.5.\n**Buscar actualización.** Nuevo botón «Buscar actualización ahora» en Novedades: revisa en ese momento y te dice qué encontró; si no puede, te explica por qué.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
-      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.15.5/Capri-iOS-Sideload.ipa",
-      "size": 47184288
+      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/e47cee747f8ade55a16d9281f4aac589cfcbd277/app/src/main/assets/capri/assets/icons/capri.png",
+      "version": "1.15.9",
+      "versionDate": "2026-12-11T07:56:08Z",
+      "versionDescription": "Capri para iPhone y iPad, versión 1.15.9.\n**Avisos de novedades.** Cuando salen noticias o avances nuevos de Capri te llega una notificación y, si Capri está en pantalla, te lo dice con su voz: «Emmanuel lanzó novedades, revísalas en la app».\n\nLo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.15.9/Capri-iOS-Sideload.ipa",
+      "size": 47190267
     }
   ],
   "news": []
