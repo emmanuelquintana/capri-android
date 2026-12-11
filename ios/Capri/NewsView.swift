@@ -124,6 +124,8 @@ struct NewsView: View {
     }
 
     /// Versión y búsqueda de actualización. Solo fuera de la versión de la App Store: ahí la actualiza la tienda.
+    @ObservedObject private var updates = UpdateChecker.shared
+
     private var versionCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             HudLabel("ACTUALIZACIONES")
@@ -131,11 +133,17 @@ struct NewsView: View {
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("BUSCAR ACTUALIZACIÓN ›") {
-                UIApplication.shared.open(releasesURL)
+            // (1.15.5) busca en ese momento (sin esperar las 3 horas) y dice qué encontró
+            Button("BUSCAR ACTUALIZACIÓN AHORA ›") {
+                Task { await updates.check(force: true) }
             }
             .buttonStyle(HudButtonStyle(.line))
             .frame(maxWidth: .infinity)
+            .disabled(updates.checking)
+            Text(verbatim: updates.status())
+                .font(HudFont.mono(12))
+                .foregroundStyle(updates.lastError != nil ? Hud.red : (updates.available == nil ? Hud.green : Hud.yellow))
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
