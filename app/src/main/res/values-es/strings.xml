@@ -51,6 +51,7 @@
     <string name="ob_linking">Conectando con su biochip…</string>
     <string name="ob_hello">Hola, choom. Soy Capri. Voy a vivir encima de tus apps, charlar contigo y contarte lo que hace tu IA. Antes, cuatro cosas rápidas.</string>
     <string name="ob_start">Empezar</string>
+    <string name="ob_have_account">Ya tengo cuenta · Iniciar sesión</string>
     <string name="ob_name_line">¿Cómo quieres que te llame?</string>
     <string name="ob_name_how">Tu nombre o un apodo. Lo usaré de vez en cuando. Puedes cambiarlo luego en Ajustes.</string>
     <string name="ob_name_hint">Tu nombre o apodo</string>
@@ -184,11 +185,12 @@
         <item>Cualquier otra cosa se la pregunta a su IA y te contesta en voz alta: «Capri, cuéntame un chiste», «Capri, ¿cómo se dice gato en japonés?»</item>
             <item>#Más cosas que puedes pedirle</item>
         <item>«Capri, círculo para buscar» (encierras algo en tu pantalla y te dice qué es)</item>
-        <item>«Capri, escucha este video» (oye lo que suena y te cuenta)</item>
+        <item>«Capri, escucha este video» (oye lo que suena y te cuenta; hasta 60 s o «hasta el final»)</item>
         <item>«Capri, ¿qué clima hace?» · «¿va a llover mañana?»</item>
         <item>«Capri, dime las noticias»</item>
         <item>«Capri, llama a mamá» · «Capri, ponme una alarma a las 7»</item>
         <item>«Capri, apaga las luces» (con tu Home Assistant)</item>
+        <item>«Capri, hazme un addon de Minecraft con una espada de fuego» (ella lo crea con tu IA y lo abre en Minecraft)</item>
         <item>«Capri, cambia la música a…» (también tus canciones descargadas)</item>
         <item>«Capri, ponte en vibración» · «sonido normal»</item>
         <item>«Capri, revisa mis apps» · «Capri, canta» · «Capri, cortocircuito»</item>
@@ -265,6 +267,10 @@
     <string name="voice_filter_normal">Normal</string>
     <string name="voice_filter_strict">Estricto</string>
     <string name="voice_filter_strictest">Muy estricto</string>
+    <string name="voice_filter_warning">Muy estricto puede no reconocerte si hablas bajo, estás lejos o hay música. Empieza con Normal salvo que tengas muchas activaciones falsas.</string>
+    <string name="ears_onlyme_warning">Solo mi voz necesita tres muestras claras. Un tono o acento distinto, audífonos o ruido pueden hacer que no te reconozca; apágalo si deja de escucharte.</string>
+    <string name="voice_restore_recommended">Volver a lo recomendado</string>
+    <string name="voice_restored_recommended">Se restauraron los ajustes de voz recomendados.</string>
     <string name="voice_pace">Cómo hablas</string>
     <string name="voice_pace_fast">Rápido</string>
     <string name="voice_pace_normal">Normal</string>
@@ -418,6 +424,8 @@
     <string name="agenda_today_text">Hoy es el día, choom. Que salga bien.</string>
     <string name="agenda_soon_title">⏰ A las %1$s: %2$s</string>
     <string name="agenda_soon_text">Ya casi, choom. Te aviso con tiempo para que no corras.</string>
+    <string name="reminder_title">⏰ Recordatorio de Capri</string>
+    <string name="reminder_default">Me pediste que te lo recordara.</string>
     <!-- 1.9.0: report a bug (Report.kt) -->
     <string name="settings_report">Reportar un fallo</string>
     <string name="settings_report_how">Cuéntanos qué pasó y le llega a Emma por Discord. Con eso va la versión de la app, tu Android y modelo de teléfono, y el registro interno de errores de Capri, sin tu nombre, tus mensajes ni tus claves.</string>
@@ -446,9 +454,9 @@
     <string name="voice_speak_chat">Leer en voz alta lo que responde en el chat</string>
     <string name="voice_speak_chat_how">Lo que te contesta en su chat (su burbuja y la pestaña Chat) también lo dice en voz alta, no solo cuando le hablas. Si la respuesta es larga, dice sus primeras frases.</string>
     <string name="settings_musicapp">Las canciones que le pidas</string>
-    <string name="settings_musicapp_how">Cuando le pides una canción, suena aquí (Spotify solo si lo tienes instalado; si no, se abre en la web).</string>
+    <string name="settings_musicapp_how">Cuando le pides una canción, suena aquí. Spotify, YouTube Music y Apple Music también funcionan (si los tienes instalados; si no, se abre en la web).</string>
     <string name="control_title">Usa tu celular por ti</string>
-    <string name="control_how">Pídele «Capri, ve atrás», «ve al inicio», «abre las notificaciones», «baja», «toca Ajustes» o «escribe aquí hola», en voz alta o en su chat. Android solo lo permite con Accesibilidad, así que se activa ahí: Accesibilidad › Capri usa tu celular. Solo actúa cuando se lo pides, lee la pantalla solo en ese momento para encontrar lo que nombraste y no guarda nada. Nunca actúa en apps de bancos o pagos, nunca escribe en contraseñas y no hace nada con la pantalla bloqueada. Extra: con esto activado, el botón de accesibilidad de Android (o su botón flotante) la hace aparecer de la nada sobre cualquier app, aunque estés viendo videos o jugando, y la vuelve a esconder.</string>
+    <string name="control_how">Pídele «Capri, ve atrás», «ve al inicio», «abre las notificaciones», «baja», «toca Ajustes» o «escribe aquí hola», en voz alta o en su chat. Android solo lo permite con Accesibilidad, así que se activa ahí: Accesibilidad › Capri usa tu celular. Solo actúa cuando se lo pides, lee la pantalla solo en ese momento para encontrar lo que nombraste y no guarda nada. Nunca actúa en apps de bancos o pagos, nunca escribe en contraseñas y no hace nada con la pantalla bloqueada. Extra: con esto activado, el botón de accesibilidad de Android (o su botón flotante) la hace aparecer de la nada sobre cualquier app, aunque estés viendo videos o jugando, y la vuelve a esconder. Con esto activado, también puede, después de que digas que sí, tocar «Enviar» en la app de mensajes con un mensaje que ella escribió para ti (por ejemplo «Mándale a Ana por WhatsApp que ya voy»), y nunca sin tu sí.</string>
     <string name="control_bank">Ojo: algunas apps de bancos (como Nu) no abren mientras cualquier app tenga Accesibilidad activada. Si la tuya se queja, apágalo antes de abrirla.</string>
     <string name="control_service_label">Capri usa tu celular</string>
     <string name="control_service_desc">Deja que Capri haga lo que le pides, solo cuando se lo pides: ir atrás, al inicio, abrir las notificaciones o las apps recientes, desplazarse, tocar un botón por su nombre o escribir en el campo donde estás. Lee la app de enfrente solo en ese momento, para encontrar lo que nombraste, y no guarda nada. Nunca actúa en apps de bancos o pagos, nunca escribe en contraseñas y no hace nada con la pantalla bloqueada.</string>
@@ -933,6 +941,11 @@
     <string name="pet_how">Tócala dos veces rápido y se recarga en tu mano.</string>
     <string name="away_title">Te extraña</string>
     <string name="away_how">Si pasas días sin hablarle, se pone un poco celosa cuando vuelves.</string>
+    <string name="feelings_title">Ánimo propio</string>
+    <string name="news_feed_title">Noticias y avances</string>
+    <string name="news_feed_loading">Cargando noticias…</string>
+    <string name="news_feed_empty">Aún no hay noticias. Vuelve pronto.</string>
+    <string name="feelings_how">Capri tiene su propio ánimo según cómo la tratas: puede enojarse, ponerse triste o aburrirse, y se nota en cómo habla y en cómo se ve. Apagado: siempre igual.</string>
     <string name="lore_title">Lore de Edgerunners</string>
     <string name="lore_how">Conoce la serie y sus personajes, y solo los menciona si tú lo haces.</string>
     <string name="settings_pref_apps">Apps de música y de vídeo</string>
@@ -1026,6 +1039,37 @@
     <string name="player_redirect">Dirección de retorno (Redirect URI)</string>
     <string name="player_services">Otros servicios</string>
     <string name="player_err">No se pudo completar la acción.</string>
+    <string name="player_tidal_client">Client ID de TIDAL</string>
+    <string name="player_tidal_connect">Conectar TIDAL</string>
+    <string name="player_tidal_wait">Esperando a TIDAL…</string>
+    <string name="player_tidal_relink">Vuelve a conectar TIDAL para ver tus listas.</string>
+    <string name="player_tidal_guide">Cómo conectar TIDAL</string>
+    <string name="player_tidal_step1">1. Entra al panel de desarrolladores de TIDAL y crea una app.</string>
+    <string name="player_tidal_step2">2. En Redirect URIs agrega esta dirección, activa los permisos user.read, collection.read, playlists.read y search.read, y guarda.</string>
+    <string name="player_tidal_step3">3. Copia el Client ID de tu app, pégalo abajo y conecta.</string>
+    <string name="player_tidal_dashboard">Abrir panel de TIDAL</string>
+    <string name="player_try_again">No se pudo conectar. Inténtalo de nuevo.</string>
+    <string name="player_ytm_client">Client ID de Google</string>
+    <string name="player_ytm_secret">Client secret</string>
+    <string name="player_ytm_connect">Conectar YouTube Music</string>
+    <string name="player_ytm_wait">Esperando a que escribas el código…</string>
+    <string name="player_ytm_code">Abre la página de abajo y escribe este código:</string>
+    <string name="player_open">Abrir</string>
+    <string name="player_ytm_guide">Cómo conectar YouTube Music</string>
+    <string name="player_ytm_step1">1. Entra a Google Cloud console y crea un proyecto.</string>
+    <string name="player_ytm_step2">2. En ese proyecto, activa la YouTube Data API v3.</string>
+    <string name="player_ytm_step3">3. Configura la pantalla de consentimiento de OAuth como Externo y pulsa Publicar la aplicación. Si no la publicas, el inicio de sesión caduca cada 7 días.</string>
+    <string name="player_ytm_step4">4. En Credenciales, crea un ID de cliente de OAuth de tipo “TV y dispositivos de entrada limitada”.</string>
+    <string name="player_ytm_step5">5. Copia el Client ID y el Client secret, pégalos abajo y conecta. Luego escribe el código que muestra Capri en google.com/device.</string>
+    <string name="player_ytm_console">Abrir Google Cloud console</string>
+    <string name="player_av_title">Apple Music y Amazon Music</string>
+    <string name="player_av_note">Apple Music y Amazon Music no tienen acceso gratuito a tu biblioteca, así que Capri muestra lo que suena y lo controla. Las canciones de Apple Music se pueden guardar en Capri.</string>
+    <string name="player_installed">instalada</string>
+    <string name="player_not_installed">no instalada</string>
+    <string name="player_listen_state">Ver y controlar lo que suena: %1$s</string>
+    <string name="player_allowed">permitido</string>
+    <string name="player_not_allowed">no permitido</string>
+    <string name="player_listen_open">Permitir acceso</string>
 
     <!-- (1.14.0) Casa inteligente: Home Assistant -->
     <string name="g_home">Casa inteligente</string>
@@ -1125,6 +1169,7 @@
     <string name="scan_r_type_runs">Es un programa: ábrelo solo si confías en de dónde viene</string>
     <string name="scan_r_type_disguised">Su nombre finge ser otro tipo de archivo</string>
     <string name="music_search_unsupported">Abrí %1$s, pero no sabe buscar canciones desde aquí. Busca «%2$s» ahí.</string>
+    <string name="music_not_installed">%1$s no está instalado, así que lo abrí en la web.</string>
     <string name="cast_mirror">Su cara ocupa ahora esta pantalla. Una tele que duplica tu teléfono (Smart View, Chromecast…) también la muestra: usa «Conectar a una tele».</string>
     <string name="cast_connect">Conectar a una tele</string>
     <string name="circle_failed">No pude congelar la pantalla. Permite que Capri vea tu pantalla (acepta el aviso del sistema) e inténtalo de nuevo.</string>
@@ -1132,4 +1177,16 @@
     <string name="ears_onlyme_quiet">Está sonando algo más: espera a que haya silencio y dilo otra vez.</string>
     <string name="ears_onlyme_longer">Muy corto: di una frase más larga (2 segundos), como «Capri, quiero que aprendas mi voz».</string>
     <string name="ears_onlyme_nomodel">Descargando el modelo de voz (13 MB)… dilo otra vez en un minuto.</string>
+    <string name="chat_generated_image">Imagen generada. Toca para guardar o compartir.</string>
+    <string name="local_voice_api">Servidor de voz local o propio</string>
+    <string name="local_voice_api_how">Servidor opcional compatible con OpenAI para reconocer y sintetizar voz. HTTP solo se permite en este teléfono (127.0.0.1); usa HTTPS en otro dispositivo. La clave se queda aquí.</string>
+    <string name="local_voice_url_hint">URL del servidor (por ejemplo https://voz.ejemplo)</string>
+    <string name="local_voice_model_hint">Modelo (opcional)</string>
+    <string name="local_voice_key_hint">Clave (opcional)</string>
+    <string name="local_voice_save">Guardar en este dispositivo</string>
+    <string name="local_voice_test">Probar conexión</string>
+    <string name="local_voice_saved">Guardado en este dispositivo.</string>
+    <string name="local_voice_bad_url">Usa HTTPS o http://127.0.0.1 (sin ruta).</string>
+    <string name="local_voice_ok">La conexión funciona.</string>
+    <string name="watchdog_closed">Capri se cerró. Toca para traerla de vuelta.</string>
 </resources>

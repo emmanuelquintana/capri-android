@@ -324,6 +324,12 @@ object Spotify {
             "pause" -> withDevice(c) { d -> api(c, "/me/player/pause?device_id=$d", "PUT") }
             "next", "previous" -> withDevice(c) { d -> api(c, "/me/player/$action?device_id=$d", "POST") }
             "seek" -> api(c, "/me/player/seek?position_ms=${ms.coerceAtLeast(0)}", "PUT")
+            // (1.14) the same shuffle and repeat as Spotify's own player (off / context = the list / track = this song)
+            "shuffle-on", "shuffle-off" -> withDevice(c) { d -> api(c, "/me/player/shuffle?state=${action.endsWith("on")}&device_id=$d", "PUT") }
+            "repeat-none", "repeat-all", "repeat-one" -> withDevice(c) { d ->
+                val mode = when (action) { "repeat-all" -> "context"; "repeat-one" -> "track"; else -> "off" }
+                api(c, "/me/player/repeat?state=$mode&device_id=$d", "PUT")
+            }
             "rewind" -> control(c, "seek", ms = (state(c).optLong("position") - 10_000).coerceAtLeast(0))
             "toggle" -> control(c, if (state(c).optBoolean("playing")) "pause" else "play")
             else -> error("action")

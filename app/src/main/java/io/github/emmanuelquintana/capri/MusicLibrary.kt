@@ -3,6 +3,7 @@ package io.github.emmanuelquintana.capri
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.provider.MediaStore.Audio.Media
 import org.json.JSONArray
@@ -11,18 +12,18 @@ import java.text.Normalizer
 import java.util.UUID
 
 object MusicLibrary {
-    data class Track(val id: String, val title: String, val uri: String) {
-        fun json() = JSONObject().put("id", id).put("title", title)
+    data class Track(val id: String, val title: String, val uri: String, val video: Boolean = false) {
+        fun json() = JSONObject().put("id", id).put("title", title).put("video", video)
     }
 
-    private const val LIMIT = 500
+    private const val LIMIT = 2000
     private fun prefs(c: Context) = c.getSharedPreferences("music", Context.MODE_PRIVATE)
 
     fun tracks(c: Context): List<Track> {
         val items = runCatching { JSONArray(prefs(c).getString("library", "[]")) }.getOrDefault(JSONArray())
         return (0 until items.length()).mapNotNull { index ->
             val item = items.optJSONObject(index) ?: return@mapNotNull null
-            Track(item.optString("id"), item.optString("title"), item.optString("uri"))
+            Track(item.optString("id"), item.optString("title"), item.optString("uri"), item.optBoolean("video", false))
                 .takeIf { it.id.isNotEmpty() && it.uri.isNotEmpty() }
         }
     }
@@ -45,15 +46,43 @@ object MusicLibrary {
                 val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
                     if (it.moveToFirst()) it.getString(0) else null
                 } ?: return@runCatching
-                if (resolver.getType(uri)?.startsWith("audio/") != true &&
-                    !name.matches(Regex("(?i).+\\.(mp3|m4a|m4b|aac|wav|ogg|oga|opus|flac|wma|amr|3gp|mka|weba)"))) return@runCatching
+                val mime = resolver.getType(uri).orEmpty()
+                val video = mime.startsWith("video/") || name.matches(Regex("(?i).+\\.(mp4|webm|mkv|avi|3gp|mov|m4v)"))
+                if (!mime.startsWith("audio/") && !video && !name.matches(Regex("(?i).+\\.(mp3|m4a|m4b|aac|wav|ogg|oga|opus|flac|wma|amr|mka|weba)"))) return@runCatching
                 resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                tracks += Track(UUID.randomUUID().toString(), name.substringBeforeLast('.').take(180), uri.toString())
+                tracks += Track(UUID.randomUUID().toString(), name.substringBeforeLast('.').take(180), uri.toString(), video)
             }
         }
         save(c, tracks)
         if (tracks.size > before) setSource(c, "local")
         return tracks.size - before
+    }
+
+    /** Import an entire user-selected folder through SAF without requesting broad storage access. */
+    @Synchronized
+    fun addTree(c: Context, tree: Uri): Int {
+        if (tree.scheme != "content") return 0
+        val resolver = c.contentResolver
+        runCatching { resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+        val found = ArrayList<Uri>()
+        fun walk(parent: Uri) {
+            if (found.size >= LIMIT) return
+            val id = runCatching { DocumentsContract.getDocumentId(parent) }.getOrNull() ?: return
+            val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, id)
+            resolver.query(children, arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_MIME_TYPE), null, null, null)?.use { cursor ->
+                val idCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DOCUMENT_ID)
+                val mimeCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_MIME_TYPE)
+                while (cursor.moveToNext() && found.size < LIMIT) {
+                    val childId = cursor.getString(idCol)
+                    val mime = cursor.getString(mimeCol).orEmpty()
+                    val child = DocumentsContract.buildDocumentUriUsingTree(tree, childId)
+                    if (mime == DocumentsContract.Document.MIME_TYPE_DIR) walk(child)
+                    else if (mime.startsWith("audio/") || mime.startsWith("video/") || mime == "application/octet-stream") found += child
+                }
+            }
+        }
+        walk(tree)
+        return add(c, found)
     }
 
     /** User-authorized import; MediaStore URIs remain valid while the audio permission is granted. */
@@ -91,9 +120,12 @@ object MusicLibrary {
         }
     }
 
+    private val SERVICES = setOf("local", "spotify", "tidal", "ytmusic", "applemusic", "amazon")
+    private val STREAMS = setOf("tidal", "ytmusic", "applemusic", "amazon")
+
     fun source(c: Context) = prefs(c).getString("source", null)
     fun setSource(c: Context, source: String) {
-        if (source in setOf("local", "spotify")) { prefs(c).edit().putString("source", source).apply(); Account.changed(c) }
+        if (source in SERVICES) { prefs(c).edit().putString("source", source).apply(); Account.changed(c) }
     }
 
     private fun key(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
@@ -152,6 +184,10 @@ object MusicLibrary {
             Spotify.control(c, action)
             return true
         }
+        // (1.14.0) Tidal, YouTube Music, Apple Music, Amazon Music: their own app's media session
+        source(c)?.takeIf { it in STREAMS }?.let { svc ->
+            if (!MusicService.now().optBoolean("playing") && MusicSession.control(c, svc, action)) return true
+        }
         if (MusicService.now().optString("id").isEmpty()) return false
         return MusicService.send(c, action)
     }
@@ -178,10 +214,62 @@ object MusicLibrary {
             val queue = requested?.let { a -> (0 until minOf(a.length(), LIMIT)).mapNotNull { i ->
                 a.optString(i).takeIf { it in available }
             }.distinct() }?.takeIf { args.optString("id") in it }
-            check(MusicService.send(c, "play", args.optString("id"), queue = queue))
+            check(MusicService.send(c, "play", args.optString("id"), queue = queue, repeat = args.optString("repeat").takeIf { it in setOf("none", "one", "all") }))
+        }
+        "queue" -> {
+            val available = tracks(c).map { it.id }.toSet()
+            val requested = args.optJSONArray("queue")
+            val queue = requested?.let { a -> (0 until minOf(a.length(), LIMIT)).mapNotNull { i -> a.optString(i).takeIf { it in available } }.distinct() }
+            check(MusicService.send(c, "queue", args.optString("id"), queue = queue, repeat = args.optString("repeat").takeIf { it in setOf("none", "one", "all") }))
         }
         "control" -> check(MusicService.send(c, args.optString("action"), ms = args.optLong("ms")))
         "remove" -> remove(c, args.optString("id"))
+        "svc-status" -> svcStatus(c, args.optString("service"))
+        "svc-connect" -> {
+            when (args.optString("service")) {
+                "tidal" -> Tidal.connect(c, args.optString("client"))
+                "ytmusic" -> YtMusic.connect(c, args.optString("client"), args.optString("secret"))
+                else -> error("service")
+            }
+            true
+        }
+        "svc-disconnect" -> {
+            when (args.optString("service")) { "tidal" -> Tidal.disconnect(c); "ytmusic" -> YtMusic.disconnect(c) }
+            true
+        }
+        "svc-search" -> args.optString("query").let { q ->
+            when (args.optString("service")) {
+                "tidal" -> Tidal.search(c, q); "ytmusic" -> YtMusic.search(c, q)
+                "applemusic" -> AppleMusic.search(c, q); "amazon" -> AmazonMusic.search(c, q)
+                else -> error("service")
+            }
+        }
+        "svc-playlists" -> when (args.optString("service")) {
+            "tidal" -> Tidal.playlists(c); "ytmusic" -> YtMusic.playlists(c); "applemusic" -> AppleMusic.playlists(c)
+            else -> JSONArray()
+        }
+        "svc-tracks" -> args.optString("list").let { l ->
+            when (args.optString("service")) {
+                "tidal" -> Tidal.listTracks(c, l); "ytmusic" -> YtMusic.listTracks(c, l); "applemusic" -> AppleMusic.listTracks(c, l)
+                else -> JSONArray()
+            }
+        }
+        "svc-play" -> {
+            val id = args.optString("id"); val list = args.optString("list")
+            when (args.optString("service")) {
+                "tidal" -> Tidal.play(c, id, list); "ytmusic" -> YtMusic.play(c, id, list)
+                "applemusic" -> AppleMusic.play(c, id, args.optString("url"))
+                else -> error("service")
+            }
+            MusicService.send(c, "stop")
+            runCatching { if (Spotify.connected(c)) Spotify.control(c, "pause") }
+            setSource(c, args.optString("service"))
+        }
+        "svc-state" -> MusicSession.state(c, args.optString("service"))
+        "svc-control" -> MusicSession.control(c, args.optString("service"), args.optString("action"), args.optLong("ms"))
+        "svc-save" -> { AppleMusic.save(c, args); true }
+        "svc-unsave" -> { AppleMusic.unsave(c, args.optString("id")); true }
+        "svc-listener" -> { MusicSession.openListenerSettings(c); true }
         "spotify-status" -> Spotify.status(c)
         "spotify-connect" -> Spotify.connect(c, args.optString("client"))
         "spotify-disconnect" -> Spotify.disconnect(c)
@@ -206,9 +294,17 @@ object MusicLibrary {
         }
         "open" -> {
             val url = Uri.parse(args.optString("url"))
-            require(url.scheme == "https" && url.host in setOf("listen.tidal.com", "tidal.com", "www.deezer.com", "open.spotify.com", "developer.spotify.com"))
+            require(url.scheme == "https" && url.host in setOf("listen.tidal.com", "tidal.com", "www.deezer.com", "open.spotify.com", "developer.spotify.com", "music.youtube.com", "music.apple.com", "music.amazon.com"))
             Actions(c, Store(c)).openUrl(url.toString())
         }
         else -> error("unsupported music command")
     }
+
+    private fun svcStatus(c: Context, service: String): JSONObject = when (service) {
+        "tidal" -> Tidal.status(c)
+        "ytmusic" -> YtMusic.status(c)
+        "applemusic" -> AppleMusic.status(c)
+        "amazon" -> AmazonMusic.status(c)
+        else -> error("service")
+    }.put("installed", MusicSession.installed(c, service)).put("access", MusicSession.listening(c))
 }

@@ -31,6 +31,9 @@ const SIZE = {
 const KIND_SIZE = { stand: { h: 1.04 }, sit: { h: 0.66 }, lie: { w: 0.95 }, curl: { w: 0.62 } };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v)); // (1.14)
+// (1.14) how fast she crosses the screen, in her heights per second: a walk, and a run (1.4x the walk)
+const SPEED = { walk: 0.55, run: 0.77 };
 
 export function poses({ cfg, wardrobe }) {
   const dev = window.dev;
@@ -109,6 +112,11 @@ export function poses({ cfg, wardrobe }) {
       x = W - w - 12;
       y = 40;
       flip = false; // her head toward the middle
+    } else if (/^(peek|cling)-(left|right)$/.test(name)) {
+      // (1.14) drawn against the edge of the screen: the pole in the drawing is the edge
+      const left = name.endsWith('left');
+      x = left ? 0 : W - w;
+      flip = false;
     } else if (name.startsWith('lean')) {
       const right = capri.pos.x > W / 2;
       x = right ? W - w : 0;
@@ -139,8 +147,8 @@ export function poses({ cfg, wardrobe }) {
 
   // an animation: its strip, cel by cel
   const ANY_OUTFIT = new Set(['keyboard', 'bored-tap', 'phone']);
-  async function play(name, { hold = 0, times = 0, at = null, onEnd = null, lying = false, chat = false, now: right = false } = {}) {
-    await ready;
+  // (1.14, shared with travel) the strip to use for `name` in her outfit, or null when it's not drawn for it
+  function animKey(name) {
     // (1.10.0) in an outfit, its own drawing of this animation when there is one (anims/<name>@<outfit>.png)
     const outfit = wardrobe?.look?.().outfit;
     const key = outfit && outfit !== 'default' && anims[`${name}@${outfit}`] ? `${name}@${outfit}` : name;
@@ -148,16 +156,16 @@ export function poses({ cfg, wardrobe }) {
     // clothes: in another outfit, only the ones drawn for it, or she'd change clothes mid-animation
     // (Emma, 1.12.0 beta: "no veo que Capri se acueste en mi teclado de nuevo") lying on your keyboard and her phone
     // in a game stay, in her own clothes, until they're drawn for that outfit
-    if (outfit && outfit !== 'default' && key === name && !ANY_OUTFIT.has(name)) return false;
-    const a = anims[key];
-    if (!a || now || animsOff() || !free({ lying, chat, now: right })) return false;
-    const img = await load(`${ANIMS}${key}.png`);
-    if (!img || now || !free({ lying, chat, now: right })) return false;
-    // (1.10.0) cel by cel on a small canvas of its own, its size on screen: before, the whole strip
-    // was her background, scaled up to the screen's pixels (a dance: 8 cels, thousands of pixels wide)
-    // and painted again at every cel, with her aura's filter on top. On many phones that ran the GPU
-    // out of memory while she danced, listened to music or rested: she turned into a white box, then
-    // the whole screen went white and the app stopped.
+    if (outfit && outfit !== 'default' && key === name && !ANY_OUTFIT.has(name)) return null;
+    return key;
+  }
+  // (1.14, shared with travel) a small canvas of its own, sized on screen; null when it can't be drawn
+  // (1.10.0) cel by cel on a small canvas of its own, its size on screen: before, the whole strip
+  // was her background, scaled up to the screen's pixels (a dance: 8 cels, thousands of pixels wide)
+  // and painted again at every cel, with her aura's filter on top. On many phones that ran the GPU
+  // out of memory while she danced, listened to music or rested: she turned into a white box, then
+  // the whole screen went white and the app stopped.
+  function canvasFor(a, name, at) {
     const el = document.createElement('canvas');
     el.className = 'capri-pose capri-anim';
     const k = KIND_SIZE[a.kind] || KIND_SIZE.stand;
@@ -167,7 +175,19 @@ export function poses({ cfg, wardrobe }) {
     el.width = Math.max(1, Math.round(parseFloat(el.style.width) * sharp));
     el.height = Math.max(1, Math.round(parseFloat(el.style.height) * sharp));
     const g = el.getContext('2d');
-    if (!g) return false;
+    return g ? { el, g } : null;
+  }
+  async function play(name, { hold = 0, times = 0, at = null, onEnd = null, lying = false, chat = false, now: right = false } = {}) {
+    await ready;
+    const key = animKey(name);
+    if (key === null) return false;
+    const a = anims[key];
+    if (!a || now || animsOff() || !free({ lying, chat, now: right })) return false;
+    const img = await load(`${ANIMS}${key}.png`);
+    if (!img || now || !free({ lying, chat, now: right })) return false;
+    const made = canvasFor(a, name, at);
+    if (!made) return false;
+    const { el, g } = made;
     const pic = dress(el, img);
     if (window.capriLite || window.capriFlat) el.style.filter = ''; // (no aura's filter on a weak GPU)
     // once through (or `times` times), unless it loops: then for `hold` ms, or until something brings her back
@@ -193,6 +213,73 @@ export function poses({ cfg, wardrobe }) {
       show();
     }, 1000 / a.fps);
     return true;
+  }
+
+  // (1.14) a walk or a run across the screen: the strip, cel by cel, while her canvas moves from her feet
+  // to toX at a steady speed (the drawing faces right: mirrored when she goes left). Resolves true once it
+  // has started; when it arrives (or is ended early) her feet are set to where she got to, and she faces the way she went.
+  async function travel(name, toX) {
+    try {
+      await ready;
+      if (!has(name) || !SPEED[name] || now || !free() || capri.stance !== 'stand') return false;
+      const key = animKey(name);
+      if (key === null) return false;
+      const a = anims[key];
+      const img = await load(`${ANIMS}${key}.png`);
+      if (!a || !img || now || !free()) return false;
+      const W = innerWidth;
+      const cur = capri.pos.x;
+      const goal = clamp(toX, 60, W - 60); // (the same screen edges capri.js keeps her between)
+      const dist = Math.abs(goal - cur);
+      if (dist < 1) return false;
+      const dir = goal < cur ? -1 : 1;
+      const speed = SPEED[name] * 420 * (capri.scale || 1); // her heights per second, in px
+      const made = canvasFor(a, name, null);
+      if (!made) return false;
+      const { el, g } = made;
+      const pic = dress(el, img);
+      if (window.capriLite || window.capriFlat) el.style.filter = ''; // (no aura's filter on a weak GPU)
+      const w = parseFloat(el.style.width);
+      const left = (x) => `${x - w / 2}px`; // (her feet are the middle of the drawing, as in place())
+      let x = cur;
+      el.style.left = left(x);
+      el.style.transform = dir < 0 ? 'scaleX(-1)' : '';
+      const fw = img.naturalWidth / a.n;
+      const fh = img.naturalHeight;
+      const drawCel = (c) => {
+        g.clearRect(0, 0, el.width, el.height);
+        g.drawImage(pic, c * fw, 0, fw, fh, 0, 0, el.width, el.height);
+      };
+      // (a safety: if the frames stop for a while, she's put down where she got to, not stuck)
+      const hold = Math.round((dist / speed) * 1000) + 1500;
+      start(name, el, {
+        hold,
+        onEnd: () => {
+          capri.pos.x = clamp(x, 60, W - 60);
+          capri.facing = dir;
+        },
+        at: null,
+      });
+      write('capri.animOn', { name, at: Date.now() });
+      drawCel(0);
+      let shown = 0;
+      const t0 = performance.now();
+      const step = (t) => {
+        if (!now || now.el !== el) return; // ended some other way (end() put her where she was)
+        const e = Math.max(0, (t - t0) / 1000);
+        const moved = Math.min(dist, speed * e);
+        x = cur + dir * moved;
+        el.style.left = left(x);
+        const c = a.loop ? Math.floor(e * a.fps) % a.n : Math.min(a.n - 1, Math.floor(e * a.fps));
+        if (c !== shown) { shown = c; drawCel(c); } // (a cel is drawn only when it changes)
+        if (moved >= dist) return end(); // arrived
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   // a pose: one drawing, or a few swapped every `every` ms
@@ -292,8 +379,41 @@ export function poses({ cfg, wardrobe }) {
   // (her moves on her own wait: she's lying there; a tap or a word brings her back first)
   capri.perform = (...a) => (now && now.name !== 'wave' ? Promise.resolve() : perform(...a));
 
+  // (1.14) now and then she walks (or runs) across the screen instead of only teleporting; the rest is as before
+  const wander = capri.wanderStep.bind(capri);
+  capri.wanderStep = (...args) => {
+    try {
+      if (capri.wander && capri.stance === 'stand' && !capri.lounge && free() && Math.random() < 0.3 && has('walk')) {
+        const W = innerWidth;
+        const cur = capri.pos.x;
+        const d = 120 + Math.random() * 400; // 120..520 px away
+        let dir = Math.random() < 0.5 ? 1 : -1;
+        if (cur + dir * d < 60 || cur + dir * d > W - 60) dir = -dir; // (the other way, when this one leaves the screen)
+        const toX = clamp(cur + dir * d, 60, W - 60);
+        if (Math.abs(toX - cur) >= 120) {
+          const run = has('run') && Math.random() < 0.3 && Math.abs(toX - cur) > 300;
+          travel(run ? 'run' : 'walk', toX);
+          return undefined;
+        }
+      }
+    } catch {}
+    return wander(...args);
+  };
+
+  // (1.14) talking: while her voice is on (chatvoice.js sends these), she talks in her strip, then stops
+  on('voice:event', (e = {}) => {
+    try {
+      if (e.state === 'VOICE_STARTED' || e.state === 'VOICE_READY') {
+        if (has('talk') && now === null && !cfg().icon && !capri.dormant) play('talk', { hold: 90000, chat: true, now: true }).catch(() => {});
+      } else if (['VOICE_FINISHED', 'VOICE_CANCELLED', 'VOICE_ERROR', 'VOICE_UNAVAILABLE'].includes(e.state) && now?.name === 'talk') {
+        end();
+      }
+    } catch {}
+  });
+
   return {
     play,
+    travel, // (1.14) walk or run across the screen: travel('walk', x)
     pose,
     cue,
     end,
@@ -304,9 +424,14 @@ export function poses({ cfg, wardrobe }) {
     wave: () => either('wave', 'wave', { times: 3 }, { hold: 1800 }),
     // bored: sprawled, hugging her knees, leaning on the edge, on her phone… a while
     bored: (ms) => {
-      const list = ['bored-tap', 'hug-rock', 'lean-nails', 'phone'].filter(has);
+      const list = ['bored-tap', 'hug-rock', 'lean-nails', 'phone', 'mood-bored', 'cling-left', 'cling-right'].filter(has);
       if (list.length && Math.random() < 0.8) return play(pick(list), { hold: ms });
       return pose(pick(['bored-back', 'hug-knees', 'lean']), { hold: ms });
+    },
+    // (1.14) leaning in from the side of the screen to look, once
+    peek: () => {
+      const list = ['peek-left', 'peek-right'].filter(has);
+      return list.length ? play(pick(list), { times: 1 }) : Promise.resolve(false);
     },
     // a feeling (moods.js): the animation for it, a few seconds
     feel: (mood) => {

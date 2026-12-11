@@ -62,7 +62,7 @@ class GameWatch(private val service: CapriService) {
         // what's going on on your phone, for her reactions
         val sound = runCatching { service.getSystemService(AudioManager::class.java)!!.isMusicActive }.getOrDefault(false)
         val kind = if (usage && lastApp.isNotEmpty()) kind(lastApp) else ""
-        val now = JSONObject().put("sound", sound).put("kind", kind).toString()
+        val now = JSONObject().put("sound", sound).put("kind", kind).put("app", if (lastApp.contains("minecraft", ignoreCase = true)) "minecraft" else "").toString()
         if (!service.pageReady) told = "" // (a fresh page is told again)
         else if (now != told) {
             told = now

@@ -1,0 +1,157 @@
+package io.github.emmanuelquintana.capri
+
+import android.app.Activity
+import android.content.Context
+import android.graphics.drawable.ColorDrawable
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.widget.LinearLayout
+import org.json.JSONObject
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+
+/**
+ * "Noticias y avances" in Novedades: Emma's announcements and roadmap, from the website's API.
+ * Fetched on a background thread, shown on the main one; the last good answer is kept in
+ * SharedPreferences ('capri_news') for when there's no network.
+ */
+object NewsFeed {
+    private const val ENDPOINT = "https://capri-web-sdkn.vercel.app/api/noticias"
+    private const val PREFS = "capri_news"
+    private const val KEY_JSON = "json"
+    private const val KEY_AT = "at" // when the last attempt was made
+    private const val TIMEOUT_MS = 8000
+    private const val MAX_ITEMS = 8
+    private const val MIN_GAP_MS = 10L * 60L * 1000L
+
+    private val main = Handler(Looper.getMainLooper())
+    @Volatile private var inFlight = false
+
+    /** One announcement. kind is "news" or "roadmap"; progress is 0..100 or null. */
+    data class Item(
+        val kind: String,
+        val title: String,
+        val text: String?,
+        val date: String?,
+        val version: String?,
+        val progress: Int?,
+        val eta: String?,
+    )
+
+    /** The app's language for the feed: one of Lang.LANGS, English otherwise. */
+    fun lang(context: Context): String = Lang.current(context).takeIf { it in Lang.LANGS } ?: "en"
+
+    /**
+     * Fills [box] with the feed. Loads from the network at most once per 10 minutes (unless [force]);
+     * before the first answer shows the loading line, then the entries, the cached ones, or the empty line.
+     */
+    fun show(activity: Activity, ui: Ui, box: LinearLayout, force: Boolean = false) {
+        if (activity.isFinishing || activity.isDestroyed) return
+        if (inFlight) return
+        val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val age = System.currentTimeMillis() - prefs.getLong(KEY_AT, 0L)
+        val recent = age in 0L until MIN_GAP_MS
+        if (!force && recent) {
+            if (box.childCount == 0) render(activity, ui, box, cached(prefs))
+            return
+        }
+        inFlight = true
+        if (box.childCount == 0) render(activity, ui, box, null) // loading
+        val code = lang(activity)
+        val now = System.currentTimeMillis()
+        Thread {
+            val raw = runCatching { fetch(code) }.getOrNull()
+            val items = raw?.let { runCatching { parse(it) }.getOrNull() }
+            val edit = prefs.edit().putLong(KEY_AT, now)
+            if (raw != null && items != null) edit.putString(KEY_JSON, raw)
+            edit.apply()
+            main.post {
+                inFlight = false
+                if (activity.isFinishing || activity.isDestroyed) return@post
+                render(activity, ui, box, items ?: cached(prefs))
+            }
+        }.start()
+    }
+
+    private fun fetch(lang: String): String {
+        val conn = URL("$ENDPOINT?lang=$lang").openConnection() as HttpURLConnection
+        try {
+            conn.connectTimeout = TIMEOUT_MS
+            conn.readTimeout = TIMEOUT_MS
+            conn.requestMethod = "GET"
+            conn.setRequestProperty("Accept", "application/json")
+            if (conn.responseCode !in 200..299) throw IOException("HTTP ${conn.responseCode}")
+            return conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    /** {"noticias":[{id,kind,title,text,date,image,version,progress,eta}]}; at most MAX_ITEMS. */
+    fun parse(json: String): List<Item> {
+        val arr = JSONObject(json).optJSONArray("noticias") ?: return emptyList()
+        val out = ArrayList<Item>()
+        for (i in 0 until arr.length()) {
+            if (out.size >= MAX_ITEMS) break
+            val o = arr.optJSONObject(i) ?: continue
+            val title = str(o, "title") ?: continue
+            out.add(
+                Item(
+                    kind = if (str(o, "kind") == "roadmap") "roadmap" else "news",
+                    title = title,
+                    text = str(o, "text"),
+                    date = str(o, "date")?.take(10), // the day of the ISO date
+                    version = str(o, "version"),
+                    progress = o.optInt("progress", -1).takeIf { it in 0..100 },
+                    eta = str(o, "eta"),
+                )
+            )
+        }
+        return out
+    }
+
+    /** A string field, trimmed; null when it's missing, JSON null or blank. */
+    private fun str(o: JSONObject, key: String): String? =
+        if (o.isNull(key)) null else o.optString(key).trim().takeIf { it.isNotEmpty() }
+
+    private fun cached(prefs: android.content.SharedPreferences): List<Item> =
+        runCatching { prefs.getString(KEY_JSON, null)?.let { parse(it) } }.getOrNull() ?: emptyList()
+
+    /** [items] null is the loading line. */
+    private fun render(activity: Activity, ui: Ui, box: LinearLayout, items: List<Item>?) {
+        box.removeAllViews()
+        when {
+            items == null -> box.addView(ui.text(activity.getString(R.string.news_feed_loading), 12f, Hud.PAPER_3, ui.mono))
+            items.isEmpty() -> box.addView(ui.text(activity.getString(R.string.news_feed_empty), 13f, Hud.PAPER_2, ui.body))
+            else -> for ((i, item) in items.withIndex()) {
+                box.addView(entry(activity, ui, item), ui.block(if (i == 0) 0 else 10))
+            }
+        }
+    }
+
+    private fun entry(activity: Activity, ui: Ui, n: Item): View {
+        val roadmap = n.kind == "roadmap"
+        val color = if (roadmap) Hud.GREEN else Hud.YELLOW
+        val card = ui.card(color)
+        card.addView(ui.text(n.title, 15f, color, ui.head).apply { setLineSpacing(0f, 1.1f) })
+        n.date?.let { card.addView(ui.text(it, 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }, ui.block(4)) }
+        n.version?.let { card.addView(ui.text("v$it", 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }, ui.block(2)) }
+        n.text?.let { card.addView(ui.text(it, 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6)) }
+        n.progress?.let { p ->
+            // a thin bar: the green part weighted by the progress, the rest ink
+            val bar = LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                background = ColorDrawable(Hud.INK_2)
+            }
+            bar.addView(View(activity).apply { setBackgroundColor(Hud.GREEN) },
+                LinearLayout.LayoutParams(0, ui.dpi(4), p.toFloat()))
+            bar.addView(View(activity), LinearLayout.LayoutParams(0, ui.dpi(4), (100 - p).toFloat()))
+            card.addView(bar, ui.block(8))
+        }
+        val line = listOfNotNull(n.progress?.let { "$it%" }, n.eta).joinToString("  ·  ")
+        if (line.isNotEmpty()) card.addView(ui.text(line, 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }, ui.block(4))
+        return card
+    }
+}

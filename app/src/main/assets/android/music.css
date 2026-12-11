@@ -214,6 +214,13 @@
 .music-collections::-webkit-scrollbar { display: none; }
 .music-collections .music-btn { flex: none; white-space: nowrap; }
 .music-collections .music-btn { min-height: 38px; padding: 8px 10px; }
+/* (1.14) the service chips: Local · Spotify · Tidal · YouTube Music · Apple Music · Amazon Music, scrolled sideways */
+.music-chips { flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.music-chips::-webkit-scrollbar { display: none; }
+.music-chips .music-chip { flex: none; min-height: 36px; padding: 6px 12px; font-size: 12px; white-space: nowrap; }
+.music-setup a { color: var(--m-cyan); font: 600 13px/1.4 var(--m-mono); overflow-wrap: anywhere; }
+.music-code { font: 700 22px/1.2 var(--m-mono); letter-spacing: 0.12em; color: var(--m-paper); }
+.music-hint { margin: 0 2px; }
 
 .music-tracks { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 0; margin: 0; list-style: none; }
 .music-tile {
@@ -432,3 +439,7 @@ html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='
 .music-now.is-compact > .music-row .music-btn { min-width: 40px; padding: 6px 8px; }
 .music-now.is-compact > .music-row .music-btn:first-child, .music-now.is-compact > .music-row .music-btn[title='Rewind'] { display: none; }
 .music-tracks { padding-bottom: 20px; }
+.music-order { align-items: center; justify-content: flex-end; gap: 6px; margin: 6px 0; }
+.music-order select { max-width: 10rem; min-height: 34px; padding: 6px 8px; background: var(--m-ink-2); color: var(--m-paper); border: 1px solid var(--m-line-strong); font: 600 11px/1 var(--m-mono); }
+.music-order .music-btn { min-width: 34px; min-height: 34px; padding: 5px 8px; }
+.music-order .music-btn.is-on { color: var(--m-green); border-color: var(--m-green); }

@@ -152,7 +152,18 @@ const EXTRA = {
   "ja": "Spotify に新しい権限が必要です。設定 › プレーヤーで再接続してください。",
   "de": "Spotify braucht eine neue Berechtigung: verbinde dich unter Einstellungen › Player neu.",
   "it": "Spotify richiede un nuovo permesso: ricollega in Impostazioni › Lettore."
- }
+ },
+ "setupFor": {"es": "Configurar {name}", "en": "Set up {name}", "fr": "Configurer {name}", "pt": "Configurar {name}", "ru": "Настроить {name}", "vi": "Thiết lập {name}", "ja": "{name} を設定", "de": "{name} einrichten", "it": "Configura {name}"},
+ "openSettingsBtn": {"es": "Abrir ajustes", "en": "Open settings", "fr": "Ouvrir les réglages", "pt": "Abrir ajustes", "ru": "Открыть настройки", "vi": "Mở cài đặt", "ja": "設定を開く", "de": "Einstellungen öffnen", "it": "Apri impostazioni"},
+ "codeLabel": {"es": "Introduce este código en la página:", "en": "Enter this code on the page:", "fr": "Saisis ce code sur la page :", "pt": "Digite este código na página:", "ru": "Введи этот код на странице:", "vi": "Nhập mã này trên trang:", "ja": "ページでこのコードを入力:", "de": "Gib diesen Code auf der Seite ein:", "it": "Inserisci questo codice nella pagina:"},
+ "installFor": {"es": "Instala {name} para reproducir", "en": "Install {name} to play", "fr": "Installe {name} pour lire", "pt": "Instale o {name} para tocar", "ru": "Установи {name}, чтобы играть", "vi": "Cài {name} để phát", "ja": "再生するには {name} をインストールしてください", "de": "Installiere {name}, um abzuspielen", "it": "Installa {name} per riprodurre"},
+ "allowSee": {"es": "Permite que Capri vea lo que suena", "en": "Allow Capri to see what plays", "fr": "Autorise Capri à voir ce qui joue", "pt": "Permita que a Capri veja o que toca", "ru": "Разреши Capri видеть, что играет", "vi": "Cho phép Capri xem nội dung đang phát", "ja": "Capri が再生中の曲を見られるようにします", "de": "Capri erlauben, zu sehen, was läuft", "it": "Consenti a Capri di vedere cosa suona"},
+ "allowBtn": {"es": "Permitir", "en": "Allow", "fr": "Autoriser", "pt": "Permitir", "ru": "Разрешить", "vi": "Cho phép", "ja": "許可", "de": "Erlauben", "it": "Consenti"},
+ "searchOpened": {"es": "Búsqueda abierta en {name}", "en": "Search opened in {name}", "fr": "Recherche ouverte dans {name}", "pt": "Busca aberta no {name}", "ru": "Поиск открыт в {name}", "vi": "Đã mở tìm kiếm trong {name}", "ja": "{name} で検索を開きました", "de": "Suche in {name} geöffnet", "it": "Ricerca aperta in {name}"},
+ "playHint": {"es": "Reproduce algo en {name} y aparecerá aquí", "en": "Play something in {name} and it appears here", "fr": "Lance un titre dans {name} et il apparaîtra ici", "pt": "Toque algo no {name} e aparece aqui", "ru": "Включи что-нибудь в {name}, и это появится здесь", "vi": "Phát gì đó trong {name} và nó sẽ hiện ở đây", "ja": "{name} で何か再生すると、ここに表示されます", "de": "Spiele etwas in {name} ab, dann erscheint es hier", "it": "Riproduci qualcosa in {name} e apparirà qui"},
+ "savedTitle": {"es": "Guardadas en Capri", "en": "Saved in Capri", "fr": "Enregistrées dans Capri", "pt": "Salvas na Capri", "ru": "Сохранено в Capri", "vi": "Đã lưu trong Capri", "ja": "Capri に保存済み", "de": "In Capri gespeichert", "it": "Salvate in Capri"},
+ "saveTrack": {"es": "Guardar en Capri", "en": "Save in Capri", "fr": "Enregistrer dans Capri", "pt": "Salvar na Capri", "ru": "Сохранить в Capri", "vi": "Lưu vào Capri", "ja": "Capri に保存", "de": "In Capri speichern", "it": "Salva in Capri"},
+ "unsaveTrack": {"es": "Quitar de Capri", "en": "Remove from Capri", "fr": "Retirer de Capri", "pt": "Remover da Capri", "ru": "Убрать из Capri", "vi": "Xóa khỏi Capri", "ja": "Capri から削除", "de": "Aus Capri entfernen", "it": "Rimuovi da Capri"}
 };
 export const musicWords = (lang) => ({
   ...Object.fromEntries(KEYS.map((key, i) => [key, (WORDS[lang] || WORDS.en)[i]])),
@@ -176,13 +187,16 @@ const clock = (ms) => {
   return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 };
 
+// the streaming services, in the order of their chips (Spotify has its own ops; the others go through svc-*)
+const SERVICE_NAME = { spotify: 'Spotify', tidal: 'Tidal', ytmusic: 'YouTube Music', applemusic: 'Apple Music', amazon: 'Amazon Music' };
+const SERVICE_CHIPS = ['spotify', 'tidal', 'ytmusic', 'applemusic', 'amazon'];
 export function mountMusic(root, { call, lang, source: initial = 'local', query = '', onSettings }) {
-  let source = initial === 'spotify' ? initial : 'local';
+  let source = initial === 'local' || SERVICE_NAME[initial] ? initial : 'local';
   let items = [];
   let collections = { favorites: [], playlists: [] };
   let selectedList = '';
-  let spotifyLists = [];
-  let spotifyList = '';
+  let streamLists = [];
+  let streamList = '';
   const collectionText = {
     es: ['Me gusta', 'Todas', 'Nueva lista', 'Nombre de la lista', 'Renombrar', 'Eliminar lista', 'Añadir a lista', 'Quitar de lista'],
     en: ['Liked', 'All', 'New playlist', 'Playlist name', 'Rename', 'Delete playlist', 'Add to playlist', 'Remove from playlist'],
@@ -194,18 +208,49 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     vi: ['Yêu thích', 'Tất cả', 'Danh sách mới', 'Tên danh sách', 'Đổi tên', 'Xóa danh sách', 'Thêm vào danh sách', 'Xóa khỏi danh sách'],
     ja: ['お気に入り', 'すべて', '新しいプレイリスト', 'プレイリスト名', '名前を変更', 'リストを削除', 'リストに追加', 'リストから削除'],
   }[lang] || ['Liked', 'All', 'New playlist', 'Playlist name', 'Rename', 'Delete playlist', 'Add to playlist', 'Remove from playlist'];
-  let spotify = { connected: false };
+  let svcInfo = { connected: false }; // the status of the service you picked (Spotify's, or svc-status's)
   let state = {};
   let stamp = 0; // when `state.position` was true, to keep the line moving between answers
   let ask = 0;
   let busy = false;
   let hasSearched = false;
+  const streaming = () => source !== 'local';
+  const isSpotify = () => source === 'spotify';
+  const svcName = () => SERVICE_NAME[source] || '';
+  // tidal and ytmusic have lists; applemusic has only "Saved in Capri"; amazon has none
+  const hasLists = () => source === 'spotify' || source === 'tidal' || source === 'ytmusic';
+  // Apple Music and Amazon Music need no setup: they are ready once their app is installed
+  const serviceReady = () => (source === 'applemusic' || source === 'amazon') ? svcInfo.installed !== false : Boolean(svcInfo.connected);
+  // Spotify keeps its own ops; the other services are svc-<op> with their id in `service`
+  const svc = (op, args = {}) => (isSpotify() ? call('spotify-' + op, args) : call('svc-' + op, { service: source, ...args }));
+  // 1.14.0: local ordering and playback mode are persisted per installation.
+  const ORDER_TEXT = {
+    es: ['Ordenar', 'Nombre', 'Fecha', 'Artista', 'Ascendente', 'Descendente', 'Aleatorio', 'Repetir: nada', 'Repetir canción', 'Repetir lista'],
+    en: ['Sort', 'Name', 'Date', 'Artist', 'Ascending', 'Descending', 'Shuffle', 'Repeat: off', 'Repeat song', 'Repeat list'],
+    fr: ['Trier', 'Nom', 'Date', 'Artiste', 'Croissant', 'Décroissant', 'Aléatoire', 'Répéter : rien', 'Répéter le titre', 'Répéter la liste'],
+    pt: ['Ordenar', 'Nome', 'Data', 'Artista', 'Crescente', 'Decrescente', 'Aleatório', 'Repetir: nada', 'Repetir música', 'Repetir lista'],
+    ru: ['Сортировка', 'Название', 'Дата', 'Исполнитель', 'По возрастанию', 'По убыванию', 'Перемешать', 'Повтор: нет', 'Повтор трека', 'Повтор списка'],
+    vi: ['Sắp xếp', 'Tên', 'Ngày', 'Nghệ sĩ', 'Tăng dần', 'Giảm dần', 'Trộn', 'Lặp: tắt', 'Lặp bài', 'Lặp danh sách'],
+    ja: ['並べ替え', '名前', '日付', 'アーティスト', '昇順', '降順', 'シャッフル', 'リピートなし', '1曲リピート', 'リストをリピート'],
+    de: ['Sortieren', 'Name', 'Datum', 'Interpret', 'Aufsteigend', 'Absteigend', 'Zufällig', 'Wiederholen: aus', 'Titel wiederholen', 'Liste wiederholen'],
+    it: ['Ordina', 'Nome', 'Data', 'Artista', 'Crescente', 'Decrescente', 'Casuale', 'Ripeti: niente', 'Ripeti brano', 'Ripeti lista'],
+  }[lang] || ['Sort', 'Name', 'Date', 'Artist', 'Ascending', 'Descending', 'Shuffle', 'Repeat: off', 'Repeat song', 'Repeat list'];
+  let order = { sort: 'name', direction: 'asc', shuffle: false, repeat: 'none' };
+  try { order = { ...order, ...(JSON.parse(localStorage.getItem('capri-music-order') || '{}') || {}) }; } catch { /* no storage */ }
+  const saveOrder = () => { try { localStorage.setItem('capri-music-order', JSON.stringify(order)); } catch { /* no storage */ } };
+  const orderItems = (sourceItems) => {
+    const out = [...sourceItems];
+    const key = (item) => order.sort === 'date' ? String(item.added || item.date || item.createdAt || '') : order.sort === 'artist' ? String(item.artist || '') : String(item.title || '');
+    out.sort((a, b) => key(a).localeCompare(key(b), undefined, { numeric: true, sensitivity: 'base' }) * (order.direction === 'desc' ? -1 : 1));
+    return out;
+  };
   const PAGE = 60; // (1.13.3) the songs drawn at a time; «+» draws 60 more (before, only the first 60 of a big library showed)
   let shown = PAGE;
   let shownKey = '';
   let alive = true;
   let polling = false;
   const t = musicWords(lang);
+  const named = (key, name) => String(t[key] || '').replace('{name}', name);
   const [okText, cancelText] = BUTTONS[lang] || BUTTONS.en;
   const panel = create('div', '', 'music-pane');
 
@@ -233,6 +278,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   let view = 'home'; // home: the grid of lists · list: one list's songs · now: the big player
   const modes = create('div', '', 'music-row music-modes');
   const grid = create('div', '', 'music-grid');
+  const playHint = create('p', '', 'music-status music-hint');
+  playHint.hidden = true;
   const deviceBtn = create('button', '', 'music-device');
   deviceBtn.type = 'button';
   deviceBtn.hidden = true;
@@ -271,6 +318,21 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     el.addEventListener('click', action);
     return el;
   };
+  const orderBar = create('div', '', 'music-row music-order');
+  const orderSelect = document.createElement('select');
+  orderSelect.setAttribute('aria-label', ORDER_TEXT[0]);
+  [['name', ORDER_TEXT[1]], ['date', ORDER_TEXT[2]], ['artist', ORDER_TEXT[3]]].forEach(([value, label]) => orderSelect.append(new Option(label, value)));
+  const direction = button('↑', () => { order.direction = order.direction === 'asc' ? 'desc' : 'asc'; direction.textContent = order.direction === 'asc' ? '↑' : '↓'; saveOrder(); renderList(); });
+  direction.title = ORDER_TEXT[4] + ' / ' + ORDER_TEXT[5];
+  const shuffle = button('🔀', () => { order.shuffle = !order.shuffle; shuffle.classList.toggle('is-on', order.shuffle); saveOrder(); requeue(); });
+  shuffle.title = ORDER_TEXT[6];
+  const repeat = button('↻', () => { order.repeat = order.repeat === 'none' ? 'all' : order.repeat === 'all' ? 'one' : 'none'; repeat.textContent = order.repeat === 'one' ? '↻¹' : order.repeat === 'all' ? '↻∞' : '↻'; repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9]; repeat.classList.toggle('is-on', order.repeat !== 'none'); saveOrder(); requeue(); });
+  repeat.title = ORDER_TEXT[7];
+  repeat.classList.toggle('is-on', order.repeat !== 'none');
+  orderSelect.value = order.sort;
+  orderSelect.addEventListener('change', () => { order.sort = orderSelect.value; saveOrder(); renderList(); });
+  direction.textContent = order.direction === 'asc' ? '↑' : '↓'; shuffle.classList.toggle('is-on', order.shuffle); repeat.textContent = order.repeat === 'one' ? '↻¹' : order.repeat === 'all' ? '↻∞' : '↻'; repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9];
+  orderBar.append(orderSelect, direction, shuffle, repeat);
   const notify = (error) => {
     const detail = typeof error === 'string' ? error : error?.message;
     status.textContent = error ? (t[detail] || (detail && String(detail).length < 40 ? `${t.error} (${detail})` : t.error)) : '';
@@ -288,17 +350,34 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     state = {};
     items = [];
     hasSearched = false;
-    spotifyList = '';
+    streamList = '';
+    streamLists = [];
+    svcInfo = { connected: false };
     selectedList = '';
     view = 'home';
     await call('source', { source });
     await refresh();
-    if (field.value && source === 'spotify' && spotify.connected) await search();
+    if (field.value && streaming() && serviceReady()) await search();
   });
-  const local = button(t.local, () => choose('local'));
-  const stream = button('Spotify', () => choose('spotify'));
+  // the chip row: Local and the streaming services, scrolled sideways; the one you're on is aria-pressed
+  const chipButtons = new Map();
+  const chips = create('div', '', 'music-row music-chips');
+  chips.setAttribute('role', 'group');
+  chips.setAttribute('aria-label', t.title);
+  for (const id of ['local', ...SERVICE_CHIPS]) {
+    const chip = button(id === 'local' ? t.local : SERVICE_NAME[id], () => choose(id), 'music-chip');
+    chip.setAttribute('aria-pressed', String(id === source));
+    chipButtons.set(id, chip);
+    chips.append(chip);
+  }
   const picker = button('+ ' + t.add, () => run(async () => { await call('pick'); await refreshLibrary(); }));
   picker.classList.add('music-add');
+  const folderText = { es: 'Elegir carpeta', en: 'Choose folder', fr: 'Choisir un dossier', pt: 'Escolher pasta', ru: 'Выбрать папку', vi: 'Chọn thư mục', ja: 'フォルダーを選ぶ', de: 'Ordner wählen', it: 'Scegli cartella' }[lang] || 'Choose folder';
+  const folder = button('▣ ' + folderText, () => run(async () => { await call('folder'); await refreshLibrary(); }));
+  folder.classList.add('music-add');
+  const videoText = { es: 'Añadir vídeos', en: 'Add videos', fr: 'Ajouter des vidéos', pt: 'Adicionar vídeos', ru: 'Добавить видео', vi: 'Thêm video', ja: '動画を追加', de: 'Videos hinzufügen', it: 'Aggiungi video' }[lang] || 'Add videos';
+  const videoPicker = button('▣ ' + videoText, () => run(async () => { await call('pick'); await refreshLibrary(); }));
+  videoPicker.classList.add('music-add');
   searchToggle.setAttribute('aria-expanded', String(!form.hidden));
   searchToggle.addEventListener('click', () => {
     form.hidden = !form.hidden;
@@ -308,18 +387,42 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   });
   const searchButton = button(t.search, () => {});
   searchButton.type = 'submit';
-  modes.append(local, stream);
+  modes.append(picker, folder, videoPicker);
   form.append(field, searchButton);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (source === 'spotify') run(async () => { spotifyList = ''; drawCollections(); await search(); });
+    if (streaming()) run(async () => { streamList = ''; drawCollections(); await search(); });
   });
   field.addEventListener('input', () => { if (source !== 'local') return; if (field.value.trim() && view === 'home') openLocal('', collectionText[1]); renderList(); });
 
   // not set up yet: the way to Ajustes › Reproductor (the setup isn't here: this screen is only the player)
-  const setupText = create('p', t.setupHow);
   const openSettings = () => { if (onSettings) onSettings(); else call('settings').catch(() => {}); };
-  setup.append(setupText, button(t.setup, openSettings, 'music-primary'));
+  // what the card says for the service you picked: connect it, install its app, or allow Capri to see what plays
+  const drawSetup = () => {
+    setup.replaceChildren();
+    if (!streaming()) { setup.hidden = true; return; }
+    const name = svcName();
+    if (source === 'applemusic' || source === 'amazon') {
+      if (svcInfo.installed === false) setup.append(create('p', named('installFor', name)));
+      else if (svcInfo.access === false) setup.append(create('p', t.allowSee), button(t.allowBtn, () => run(async () => { await call('svc-listener', {}); await refreshState(true); }), 'music-primary'));
+    } else if (!svcInfo.connected) {
+      if (svcInfo.pending && svcInfo.code) {
+        setup.append(create('p', t.codeLabel), create('strong', svcInfo.code, 'music-code'));
+        if (/^https:\/\//.test(svcInfo.url || '')) {
+          const link = create('a', svcInfo.url, 'music-link');
+          link.href = svcInfo.url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          setup.append(link);
+        }
+      } else {
+        setup.append(create('p', named('setupFor', name)), create('p', t.setupHow), button(t.openSettingsBtn, openSettings, 'music-primary'));
+      }
+    }
+    setup.hidden = !setup.children.length;
+  };
+  // a title that names the same song, for services that don't say which id is playing
+  const titleMatches = (key) => streaming() && !isSpotify() && Boolean(key) && key === searchKey(state.title);
 
   // ---------- the player: time, then the controls ----------
   const controls = [
@@ -387,7 +490,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
 
   // ---------- Spotify Connect: which device it plays on ----------
   const drawDevice = () => {
-    deviceBtn.hidden = !(source === 'spotify' && spotify.connected) || view === 'now';
+    deviceBtn.hidden = !(isSpotify() && svcInfo.connected) || view === 'now';
     deviceBtn.textContent = '◉ ' + (deviceName || t.thisDevice) + '  ▾';
     if (typeof deviceFull !== 'undefined') deviceFull.textContent = '◉ ' + (deviceName || t.thisDevice) + '  ▾';
   };
@@ -493,42 +596,47 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     (value !== null ? input : yes).focus();
   });
 
-  panel.append(header, modes, deviceBtn, setup, form, status, grid, listHead, list, nowWrap, full);
+  panel.append(header, chips, modes, deviceBtn, setup, form, status, grid, collectionsBar, orderBar, listHead, list, nowWrap, playHint, full);
   root.replaceChildren(panel);
 
   function renderNow() {
     const valid = Boolean(state.id);
     nowWrap.hidden = !valid || view === 'now';
-    current.textContent = [state.title, state.artist].filter(Boolean).join(' · ');
+    current.textContent = [(state.video ? '🎬 ' : '') + (state.title || '') , state.artist].filter(Boolean).join(' · ');
     timeline.disabled = !state.duration;
+    // a service that can't seek and has no length has no line to move
+    timeline.hidden = state.canSeek === false && !state.duration;
     timeline.max = String(state.duration || 0);
     if (document.activeElement !== timeline) timeline.value = String(state.position || 0);
     times.textContent = `${clock(state.position)} / ${clock(state.duration)}`;
     for (const { action, el } of controls) {
-      el.hidden = (action === 'stop' && source === 'spotify') || (action === 'rewind' && source === 'spotify' && !state.duration) || (action === 'pause' && !state.playing) || (action === 'play' && state.playing);
+      el.hidden = (action === 'stop' && streaming()) || (action === 'rewind' && streaming() && !state.duration) || (action === 'pause' && !state.playing) || (action === 'play' && state.playing);
       el.disabled = !valid;
     }
+    playHint.hidden = !(streaming() && !isSpotify() && serviceReady() && view !== 'now' && !(valid && state.playing));
+    playHint.textContent = named('playHint', svcName());
     // the big player
     if (view === 'now') {
       if (fullArt.dataset.key !== `${state.id}|${state.image || ''}`) {
         fullArt.dataset.key = `${state.id}|${state.image || ''}`;
         fullArt.replaceChildren(art(state.image, state.title, 'is-big'));
       }
-      fullTitle.textContent = state.title || '';
+      fullTitle.textContent = (state.video ? '🎬 ' : '') + (state.title || '');
       fullArtist.textContent = state.artist || '';
       fullLine.disabled = !state.duration;
+      fullLine.hidden = state.canSeek === false && !state.duration;
       fullLine.max = String(state.duration || 0);
       if (document.activeElement !== fullLine) fullLine.value = String(state.position || 0);
       tFrom.textContent = clock(state.position); tTo.textContent = clock(state.duration);
       fPlay.textContent = state.playing ? '❙❙' : '▶';
       fPlay.setAttribute('aria-label', state.playing ? t.pause : t.resume);
-      fBack10.hidden = source === 'spotify' && !state.duration;
+      fBack10.hidden = streaming() && !state.duration;
       herSay();
     }
     full.classList.toggle('is-playing', Boolean(valid && state.playing));
     panel.classList.toggle('is-playing', Boolean(valid && state.playing));
     live.textContent = valid && state.playing ? '● ' + t.playing : '○';
-    for (const row of list.children) row.classList.toggle('is-on', valid && row.dataset.id === String(state.id));
+    for (const row of list.children) row.classList.toggle('is-on', valid && (row.dataset.id === String(state.id) || titleMatches(row.dataset.key)));
     if (state.error) notify(state.error);
   }
 
@@ -553,7 +661,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     } else {
       let h = 0;
       for (const ch of String(seed || '♪')) h = (h * 31 + ch.codePointAt(0)) % 360;
-      const glyph = { library: '♥', fav: '♥', new: '+', files: '+' }[seed] || '♪';
+      const glyph = { library: '♥', fav: '♥', saved: '♥', new: '+', files: '+' }[seed] || '♪';
       if (glyph === '♥') h = 300; // her mane's pink: the liked songs have a cover of their own
       box.classList.add('is-plain');
       box.style.setProperty('--hue', String(h));
@@ -572,22 +680,23 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const showView = (next) => {
     if (next === 'now' && view !== 'now') prevView = view;
     view = next;
-    const spotifyOff = source === 'spotify' && !spotify.connected;
-    grid.hidden = view !== 'home' || spotifyOff;
+    const offline = streaming() && !serviceReady();
+    grid.hidden = view !== 'home' || offline;
     listHead.hidden = view !== 'list';
     list.hidden = view !== 'list';
+    chips.hidden = view === 'now';
     modes.hidden = view === 'now';
     header.hidden = view === 'now';
     full.hidden = view !== 'now';
     panel.classList.toggle('is-full', view === 'now');
     drawDevice();
-    deviceFull.hidden = source !== 'spotify';
+    deviceFull.hidden = !isSpotify();
     renderNow();
     if (view === 'now') root.scrollTop = 0;
   };
   const openList = (title, sub, image, seed, onPlayAll, extra = null) => {
     listHead.replaceChildren();
-    const back = button('‹', () => { selectedList = ''; spotifyList = ''; hasSearched = false; items = source === 'local' ? items : []; field.value = ''; form.hidden = true; searchToggle.setAttribute('aria-expanded', 'false'); drawCollections(); showView('home'); }, 'music-back-btn');
+    const back = button('‹', () => { selectedList = ''; streamList = ''; hasSearched = false; items = source === 'local' ? items : []; field.value = ''; form.hidden = true; searchToggle.setAttribute('aria-expanded', 'false'); drawCollections(); showView('home'); }, 'music-back-btn');
     back.setAttribute('aria-label', t.back);
     const info = create('div', '', 'music-listinfo');
     info.append(create('h3', title), create('p', sub));
@@ -599,12 +708,19 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   // the home: big square cards for your lists, like Spotify's, in her frames
   function drawCollections() {
     grid.replaceChildren();
-    if (source === 'spotify') {
-      const ready = spotify.connected && spotify.lists !== false;
+    if (streaming()) {
+      if (!serviceReady()) return;
+      // Amazon Music has no lists in Capri: only the search box
+      if (source === 'amazon') return;
+      if (source === 'applemusic') {
+        grid.append(tile(t.savedTitle, '', '', 'saved', () => loadStreamList('saved', t.savedTitle, '')));
+        return;
+      }
+      const ready = svcInfo.connected && svcInfo.lists !== false;
       if (!ready) return;
-      grid.append(tile('♥ ' + t.library, '', '', 'library', () => loadSpotifyList('library', '♥ ' + t.library, '')));
-      for (const playlist of spotifyLists) {
-        grid.append(tile(playlist.name, playlist.total ? `${playlist.total} ${t.songs}` : '', playlist.image, playlist.name, () => loadSpotifyList(playlist.id, playlist.name, playlist.image)));
+      grid.append(tile('♥ ' + t.library, '', '', 'library', () => loadStreamList('library', '♥ ' + t.library, '')));
+      for (const playlist of streamLists) {
+        grid.append(tile(playlist.name, playlist.total ? `${playlist.total} ${t.songs}` : '', playlist.image, playlist.name, () => loadStreamList(playlist.id, playlist.name, playlist.image)));
       }
       return;
     }
@@ -647,16 +763,34 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const count = id === 'favorites' ? collections.favorites.length : selected ? selected.tracks.length : items.length;
     openList(title, `${count} ${t.songs}`, '', title, () => {
       const first = visibleItems()[0];
-      if (first) playItem(first, queueOf());
+      if (first) playItem(first, queueOf(first.id));
     }, extra);
     showView('list');
     renderList();
   }
 
-  const queueOf = () => {
+  // (1.14, Emma: "que funcionen idéntico a Spotify") shuffle doesn't move the list you see: it only mixes the order
+  // the songs play in, the one you chose first; the list stays as you sorted it
+  const queueOf = (first) => {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
     const ids = selectedList === 'favorites' ? collections.favorites : selected?.tracks;
-    return ids ? ids.filter((id) => items.some((track) => track.id === id)) : items.map((track) => track.id);
+    const candidates = ids ? ids.map((id) => items.find((track) => track.id === id)).filter(Boolean) : visibleItems();
+    const sorted = orderItems(candidates).map((track) => track.id);
+    if (!order.shuffle) return sorted;
+    const rest = sorted.filter((id) => id !== first);
+    for (let i = rest.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+    return first && sorted.includes(first) ? [first, ...rest] : rest;
+  };
+  // shuffle or repeat pressed while something plays: the songs after this one change, this one keeps going
+  const requeue = () => {
+    if (source === 'spotify') {
+      call('spotify-control', { action: order.shuffle ? 'shuffle-on' : 'shuffle-off' }).catch(() => {});
+      call('spotify-control', { action: `repeat-${order.repeat}` }).catch(() => {});
+      return;
+    }
+    if (source !== 'local' || !state.id) return;
+    const rest = queueOf(state.id);
+    call('queue', { id: state.id, queue: rest, repeat: order.repeat }).catch(() => {});
   };
   const visibleItems = () => {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
@@ -671,26 +805,27 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
 
   // she answers at once: what you pressed shows now, and what Spotify or the phone say confirms it
   const playItem = (item, queue) => {
-    state = { id: item.id, title: item.title, artist: item.artist, image: item.image || '', duration: item.duration || 0, position: 0, playing: true };
+    state = { id: item.id, title: item.title, artist: item.artist, image: item.image || '', video: Boolean(item.video), duration: item.duration || 0, position: 0, playing: true };
     showView('now');
     stamp = Date.now();
     renderNow();
     notify();
+    // the list is only sent when the service knows it: 'library' and Apple's 'saved' are not playlists there
     const done = source === 'local'
-      ? call('play', { id: item.id, queue })
-      : call('spotify-play', { id: item.id, list: spotifyList && spotifyList !== 'library' ? spotifyList : '' });
+      ? call('play', { id: item.id, queue, repeat: order.repeat })
+      : svc('play', { id: item.id, list: streamList && !['library', 'saved'].includes(streamList) ? streamList : '', url: item.url || '' });
     done.then(() => settle()).catch((e) => { notify(e || 'error'); settle(); });
   };
   const settle = () => { setTimeout(() => refreshState(true).catch(notify), 350); setTimeout(() => refreshState(true).catch(() => {}), 1400); };
 
   function renderList() {
     const selected = collections.playlists.find((entry) => entry.id === selectedList);
-    const matches = visibleItems();
+    const matches = orderItems(visibleItems());
     const key = `${source}|${selectedList}|${field.value}`;
     if (key !== shownKey) { shownKey = key; shown = PAGE; }
     list.replaceChildren();
-    const needSetup = source === 'spotify' && !spotify.connected;
-    setup.hidden = !needSetup;
+    const needSetup = streaming() && !serviceReady();
+    drawSetup();
     if (!matches.length && !needSetup && view === 'list') {
       list.append(create('li', items.length || hasSearched ? t.none : (source === 'local' ? t.empty : t.noLists), 'music-status'));
     }
@@ -698,14 +833,32 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     for (const item of matches.slice(0, shown)) {
       const row = create('li', '', 'music-tile');
       row.dataset.id = item.id;
-      const label = [item.title, item.artist].filter(Boolean).join(' · ');
-      const play = button('', () => playItem(item, queueOf()), 'music-track');
+      row.dataset.key = searchKey(item.title);
+      const label = [(item.video ? '🎬 ' : '') + item.title, item.artist].filter(Boolean).join(' · ');
+      const play = button('', () => playItem(item, queueOf(item.id)), 'music-track');
       const text = create('span', '', 'music-track-text');
       text.append(create('strong', item.title), create('small', item.artist || ''));
       play.append(art(item.image, item.title, 'is-thumb'), text);
       play.setAttribute('aria-label', label);
       row.append(play);
-      if (state.id && String(state.id) === String(item.id)) row.classList.add('is-on');
+      if ((state.id && String(state.id) === String(item.id)) || titleMatches(row.dataset.key)) row.classList.add('is-on');
+      if (source === 'applemusic') {
+        // Apple Music has no API for Capri: a search result is saved with «+», a saved song is removed with «×»
+        const saved = streamList === 'saved';
+        const act = button(saved ? '×' : '+', () => run(async () => {
+          if (saved) {
+            await svc('unsave', { id: item.id });
+            items = items.filter((entry) => entry.id !== item.id);
+            renderList();
+          } else {
+            await svc('save', item);
+            act.disabled = true;
+          }
+        }));
+        act.setAttribute('aria-label', saved ? t.unsaveTrack + ': ' + label : t.saveTrack + ': ' + label);
+        act.title = act.getAttribute('aria-label');
+        row.append(act);
+      }
       if (source === 'local') {
         const favorite = button(collections.favorites.includes(item.id) ? '♥︎' : '♡︎', () => run(async () => {
           const favorites = collections.favorites.includes(item.id)
@@ -762,21 +915,32 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   }
 
   async function search() {
-    if (!spotify.connected || !field.value.trim()) return;
+    if (!serviceReady() || !field.value.trim()) return;
     const serial = ++ask;
-    const result = await call('spotify-search', { query: field.value.trim() });
-    if (!alive || serial !== ask || source !== 'spotify') return;
+    const at = source;
+    const result = await svc('search', { query: field.value.trim() });
+    if (!alive || serial !== ask || source !== at) return;
+    if (at === 'amazon') {
+      // Amazon Music has no search Capri can read: its own app opens the search, and the bar keeps what plays
+      items = [];
+      hasSearched = false;
+      streamList = '';
+      drawCollections();
+      showView('home');
+      status.textContent = named('searchOpened', svcName());
+      return;
+    }
     items = Array.isArray(result) ? result : [];
     hasSearched = true;
-    spotifyList = '';
+    streamList = '';
     openList(t.results, `${items.length} ${t.songs}`, '', field.value, () => { const first = items[0]; if (first) playItem(first); });
     showView('list');
     renderList();
   }
 
-  // one of your Spotify lists ("library" = your liked songs)
-  function loadSpotifyList(id, title = '', image = '') {
-    spotifyList = id;
+  // one of your lists ("library" = your liked songs; Apple's "saved" = saved in Capri)
+  function loadStreamList(id, title = '', image = '') {
+    streamList = id;
     hasSearched = false;
     items = [];
     openList(title || t.library, '', image, title || id, () => { const first = items[0]; if (first) playItem(first); });
@@ -784,8 +948,9 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     renderList();
     return run(async () => {
       const serial = ++ask;
-      const result = await call('spotify-tracks', { list: id });
-      if (!alive || serial !== ask || source !== 'spotify') return;
+      const at = source;
+      const result = await svc('tracks', { list: id });
+      if (!alive || serial !== ask || source !== at) return;
       items = Array.isArray(result) ? result : [];
       listHead.querySelector('.music-listinfo p').textContent = `${items.length} ${t.songs}`;
       renderList();
@@ -794,11 +959,11 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
 
   async function refreshState(force = false) {
     const target = source;
-    if (target === 'spotify' && !spotify.connected) return;
+    if (streaming() && !serviceReady()) return;
     if (polling && !force) return;
     polling = true;
     try {
-      const result = await call(target === 'local' ? 'state' : 'spotify-state');
+      const result = await (target === 'local' ? call('state') : svc('state'));
       if (!alive || source !== target) return;
       state = result || {};
       stamp = Date.now();
@@ -808,11 +973,9 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
 
   async function refresh() {
     if (!alive) return;
-    const isLocal = source === 'local';
-    local.setAttribute('aria-pressed', String(isLocal));
-    stream.setAttribute('aria-pressed', String(!isLocal));
-    if (isLocal) {
-      setup.hidden = true;
+    for (const [id, chip] of chipButtons) chip.setAttribute('aria-pressed', String(id === source));
+    if (!streaming()) {
+      drawSetup();
       const data = await call('collections-load').catch(() => ({}));
       collections = {
         favorites: Array.isArray(data?.favorites) ? data.favorites : [],
@@ -821,18 +984,18 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       drawCollections();
       await refreshLibrary();
     } else {
-      spotify = await call('spotify-status');
-      setup.hidden = spotify.connected;
+      svcInfo = await svc('status');
+      drawSetup();
       searchButton.hidden = false;
-      if (spotify.error) notify(spotify.error);
-      else if (spotify.connected && spotify.lists === false) status.textContent = t.relink;
-      if (spotify.connected && spotify.lists !== false && !spotifyLists.length) {
-        spotifyLists = await call('spotify-playlists').catch((e) => { notify(e); return []; });
-        if (!Array.isArray(spotifyLists)) spotifyLists = [];
+      if (svcInfo.error) notify(svcInfo.error);
+      else if (svcInfo.connected && svcInfo.lists === false) status.textContent = isSpotify() ? t.relink : t.setupHow;
+      if (hasLists() && serviceReady() && svcInfo.lists !== false && !streamLists.length) {
+        streamLists = await svc('playlists').catch((e) => { notify(e); return []; });
+        if (!Array.isArray(streamLists)) streamLists = [];
       }
       drawCollections();
       renderList();
-      if (spotify.connected) loadDevices();
+      if (isSpotify() && svcInfo.connected) loadDevices();
     }
     showView(view);
     await refreshState(true);
@@ -840,6 +1003,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   }
 
   function command(action, ms = 0) {
+    // (Spotify) previous after 3 seconds goes back to the start of this song; a second press goes to the one before
+    if (action === 'previous' && livePosition() > 3000) { action = 'seek'; ms = 0; }
     // what you pressed shows at once; the answer confirms it a moment later
     if (action === 'pause') state = { ...state, playing: false, position: livePosition() };
     if (action === 'play') state = { ...state, playing: true };
@@ -847,14 +1012,15 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     stamp = Date.now();
     renderNow();
     notify();
-    return call(source === 'local' ? 'control' : 'spotify-control', { action, ms })
-      .then(() => (source === 'spotify' ? new Promise((done) => setTimeout(done, action === 'next' || action === 'previous' ? 450 : 200)) : null))
+    return (source === 'local' ? call('control', { action, ms }) : svc('control', { action, ms }))
+      .then(() => (isSpotify() ? new Promise((done) => setTimeout(done, action === 'next' || action === 'previous' ? 450 : 200)) : null))
       .then(() => refreshState(true))
       .catch((e) => { notify(e || 'error'); return refreshState(true).catch(() => {}); });
   }
   const livePosition = () => Math.min(state.duration || Infinity, (state.position || 0) + (state.playing ? Date.now() - stamp : 0));
 
-  // the line of time keeps moving between answers; the phone/Spotify are asked again every second or two
+  // the line of time keeps moving between answers; the phone or the service is asked again every second or two
+  // (Spotify every 2.5 s as before; the others 1.5 s, since their state is a cheap read of the media session)
   let slow = 0;
   const tick = setInterval(() => {
     if (!alive || document.hidden || root.closest('[hidden]') || (root.classList.contains('page') && !root.classList.contains('is-on'))) return;
@@ -865,16 +1031,16 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       if (document.activeElement !== fullLine) { fullLine.value = String(at); tFrom.textContent = clock(at); }
     }
     slow += 250;
-    if (slow < (source === 'spotify' ? 2500 : 1000)) return;
+    if (slow < (isSpotify() ? 2500 : streaming() ? 1500 : 1000)) return;
     slow = 0;
     if (busy) return;
-    if (source === 'spotify' && spotify.pending) refresh().catch(notify);
+    if (streaming() && svcInfo.pending) refresh().catch(notify);
     else refreshState().catch(notify);
   }, 250);
 
   run(async () => {
     await refresh();
-    if (source === 'spotify' && query) await search();
+    if (streaming() && query) await search();
   });
   return {
     show: () => run(refresh),
@@ -882,7 +1048,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     find: (value) => {
       field.value = value || '';
       if (field.value) { form.hidden = false; searchToggle.setAttribute('aria-expanded', 'true'); }
-      if (source === 'spotify') run(search);
+      if (streaming()) run(search);
       else renderList();
     },
     close: () => { alive = false; clearInterval(tick); },

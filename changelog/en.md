@@ -2,6 +2,37 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.0
+
+- **✨ What's new**
+- **Community effects:** create your own on the website, share it in the store and put it on Capri.
+- **New animations:** Capri now gets angry, sad, bored or happy with drawings of her own; she jots down your reminders, lets you pet her, uses the phone for you, sets up the chess board, builds with blocks when you play Minecraft and peeks in from the edge of the screen.
+- **Moods:** Capri now has moods of her own (happy, angry, sad or bored) depending on how you treat her and how much you play with her; it changes how she talks and her colour, and you can turn it off in Settings.
+- **Capri understands the audio of videos:** say “listen to this video” while one plays (up to 60 s, or “to the end”) and she tells you what it's about and what they say, with a screenshot; if you share a video with Capri, its sound is heard too.
+- **More resilient AI:** when an AI is busy, Capri waits briefly and retries before looking for another one you have configured.
+- **Full reminders:** see, change or delete pending reminders in chat; notifications survive a restart.
+- **Your personality:** combine several traits at low, medium or high intensity and write your own.
+- **Bond with Capri:** it grows as you spend time together and unlocks a closer tone; you can turn it off in the menu.
+- **Spontaneous chats:** when enabled, Capri can ask a friendly question while idle. Choose the interval and approximate area in Personalize; it never uses GPS and is off by default.
+- **Chess:** choose from six difficulty levels. Capri searches deeper as the level rises while keeping each move responsive.
+- **Gamer mode:** use an honest optimizer to lighten Capri and a quick notepad saved on your phone.
+- **AI images:** ask Capri to create a picture; it appears in chat and you can open it to save or share.
+- **Minecraft addons:** ask Capri “make me a Minecraft addon with a fire sword”; she creates it with your AI, checks that it’s well made, saves it in Downloads and opens it in Minecraft to import it.
+- **Local voice:** connect an OpenAI-compatible server in Settings › Voice and test it; the key stays on your device.
+- **Player:** sort music by name, date or artist, reverse the order, shuffle the list, and repeat one song or the whole list.
+- **Local music:** choose a complete folder, import up to 2,000 songs, and refresh the library when new files appear.
+- **Player:** add compatible videos and listen to them in audio-only mode, even with the screen off.
+- **Messages and searches:** ask “send Ana a WhatsApp that I’m on my way” or an SMS: she finds the person in your contacts, leaves the message written and asks whether to send it; without your yes she sends nothing. She also searches for you on Maps, Google Play, Wikipedia, Amazon, Instagram or TikTok.
+- **Music:** you can now ask Capri for songs on **YouTube Music** and **Apple Music** ("play X on Apple Music", "play X on YouTube Music"), and pick them as the app where your songs play in Settings. Works with the apps installed; if you don't have one, it opens on the web.
+- **Player:** Tidal, YouTube Music, Apple Music and Amazon Music now sit in the player next to Spotify: see what is playing, pause, skip and seek from Capri. With Tidal and YouTube Music you connect your account and see your playlists and songs; with Apple Music you search and save songs in Capri; with Amazon Music you open its search. To see and control what plays, allow Capri notification access.
+- **Music by voice:** you can now say “play X on Tidal” or “play X on Amazon Music”, and in Settings you choose the app used when you just say “play X” (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music or Spotify).
+- **News and progress:** in What’s new you can see Capri’s news and progress, published from the website.
+- **I already have an account:** when you open the app for the first time you can sign in, skip the tour and bring your backup.
+- **🛠️ Bugs fixed**
+- Capri no longer closes by herself after a while: an error in a background task (downloads, ears, voice) no longer takes the whole app down; when the phone frees memory Capri lets go of what she isn't using; if Android closes her she comes back within minutes (or a notification brings her back with one tap), and if memory closes her twice in a row she turns on Light mode by herself.
+- **Answers when an AI is overloaded:** if it still cannot answer, Capri lets you know and continues with another available AI or the free one.
+- **Clearer voice settings:** Capri now explains that “Very strict” and “Only my voice” can miss you with a different tone, distance, headphones, or noise, and lets you return to the recommended settings with one tap.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

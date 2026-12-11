@@ -408,5 +408,141 @@
   "fps": 6,
   "loop": false,
   "kind": "stand"
+ },
+ "notes": {
+  "n": 6,
+  "w": 226,
+  "h": 360,
+  "fps": 5,
+  "loop": false,
+  "kind": "stand"
+ },
+ "run": {
+  "n": 6,
+  "w": 325,
+  "h": 360,
+  "fps": 10,
+  "loop": true,
+  "kind": "stand"
+ },
+ "minecraft": {
+  "n": 6,
+  "w": 248,
+  "h": 360,
+  "fps": 4,
+  "loop": true,
+  "kind": "stand"
+ },
+ "mood-bored": {
+  "n": 4,
+  "w": 171,
+  "h": 360,
+  "fps": 3,
+  "loop": true,
+  "kind": "stand"
+ },
+ "mood-happy": {
+  "n": 4,
+  "w": 194,
+  "h": 360,
+  "fps": 6,
+  "loop": true,
+  "kind": "stand"
+ },
+ "peek-left": {
+  "n": 6,
+  "w": 213,
+  "h": 360,
+  "fps": 5,
+  "loop": false,
+  "kind": "stand"
+ },
+ "chess": {
+  "n": 4,
+  "w": 225,
+  "h": 360,
+  "fps": 3,
+  "loop": true,
+  "kind": "stand"
+ },
+ "walk": {
+  "n": 8,
+  "w": 214,
+  "h": 360,
+  "fps": 8,
+  "loop": true,
+  "kind": "stand"
+ },
+ "talk": {
+  "n": 4,
+  "w": 148,
+  "h": 360,
+  "fps": 6,
+  "loop": true,
+  "kind": "stand"
+ },
+ "ghost-pet": {
+  "n": 4,
+  "w": 232,
+  "h": 360,
+  "fps": 4,
+  "loop": true,
+  "kind": "stand"
+ },
+ "cling-left": {
+  "n": 6,
+  "w": 205,
+  "h": 360,
+  "fps": 4,
+  "loop": true,
+  "kind": "stand"
+ },
+ "mood-angry": {
+  "n": 4,
+  "w": 214,
+  "h": 360,
+  "fps": 8,
+  "loop": true,
+  "kind": "stand"
+ },
+ "phone-control": {
+  "n": 6,
+  "w": 251,
+  "h": 360,
+  "fps": 4,
+  "loop": true,
+  "kind": "stand"
+ },
+ "idle-stretch": {
+  "n": 6,
+  "w": 211,
+  "h": 360,
+  "fps": 4,
+  "loop": false,
+  "kind": "stand"
+ },
+ "peek-right": {
+  "n": 6,
+  "w": 213,
+  "h": 360,
+  "fps": 5,
+  "loop": false,
+  "kind": "stand"
+ },
+ "cling-right": {
+  "n": 6,
+  "w": 205,
+  "h": 360,
+  "fps": 4,
+  "loop": true,
+  "kind": "stand"
+ },
+ "mood-sad": {
+  "n": 4,
+  "w": 189,
+  "h": 360,
+  "fps": 3,
+  "loop": true,
+  "kind": "stand"
  }
 }
