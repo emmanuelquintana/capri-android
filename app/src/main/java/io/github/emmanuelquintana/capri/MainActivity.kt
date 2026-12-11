@@ -718,6 +718,10 @@ class MainActivity : Activity() {
             addView(ui.label(getString(R.string.update_head)))
             addView(updateText, ui.block(6))
             addView(updateBtn, ui.block(10))
+            // (1.15.4) look right now, whatever the 3-hour timer says, and show what it found
+            addView(ui.button(getString(R.string.update_check_now), Ui.Kind.LINE) {
+                if (!downloading) { release = null; checkUpdate() }
+            }, ui.block(10))
             betaText = ui.text("", 12f, Hud.MANE, ui.mono).apply { letterSpacing = 0.04f; setLineSpacing(0f, 1.15f) }
             betaBtn = ui.button("", Ui.Kind.LINE) {
                 Beta.setOn(this@MainActivity, !Beta.on(this@MainActivity))
@@ -4301,7 +4305,11 @@ class MainActivity : Activity() {
         release = r?.takeIf { it.branchSwitch || Updater.isNewer(it.tag) }
         val mine = Beta.shown(this)
         updateText.text = when {
-            r == null -> getString(R.string.update_offline, mine)
+            r == null -> when (val why = Updater.problem) {
+                "offline", null -> getString(R.string.update_offline, mine)
+                "none" -> getString(R.string.update_failed, mine, "no release")
+                else -> getString(R.string.update_failed, mine, why)
+            }
             release != null -> getString(R.string.update_new, r.version, mine) + if (r.notes.isNotBlank()) "\n\n" + r.notes else ""
             // a beta stays until the release of its version (or a newer one) is out: Android never goes back a version
             Beta.running && Beta.unlocked(this) && !Beta.on(this) -> getString(R.string.update_latest, mine) +

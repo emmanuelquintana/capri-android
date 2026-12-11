@@ -38,6 +38,8 @@
     <string name="update_checking">Ищу новую версию…</string>
     <string name="update_latest">Актуальная · v%1$s</string>
     <string name="update_offline">Не удалось проверить (нет сети?) · v%1$s</string>
+    <string name="update_check_now">Проверить обновление сейчас</string>
+    <string name="update_failed">Не удалось проверить (GitHub ответил: %2$s) · v%1$s</string>
     <string name="update_new">Новая: v%1$s (у тебя v%2$s)</string>
     <string name="update_go">Обновить</string>
     <string name="update_downloading">Загрузка… %1$d %%</string>
