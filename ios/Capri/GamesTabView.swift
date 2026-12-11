@@ -29,9 +29,6 @@ struct GamesTabView: View {
         GameTile(id: "gifts", icon: "✦", name: "Atrapa regalos", isNew: true),
         GameTile(id: "merge", icon: "▦", name: "Fusión", isNew: true),
         GameTile(id: "dice", icon: "⚄", name: "Carrera de dados", isNew: true),
-        GameTile(id: "snake", icon: "⌇", name: "Serpiente", isNew: true),
-        GameTile(id: "breakout", icon: "▤", name: "Rompe-ladrillos", isNew: true),
-        GameTile(id: "whack", icon: "✺", name: "Topos", isNew: true),
     ]
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
