@@ -54,6 +54,7 @@ enum Attachments {
     /// El proveedor puede imponer un límite menor y la capa web lo comunica sin truncar silenciosamente.
     static let inlineDocChars = 12_000
     static let maxDocumentChars = 200_000
+    static let maxPDFPages = 20
     private static let audioExtensions: Set<String> = [
         "mp3", "m4a", "m4b", "aac", "wav", "ogg", "oga", "opus", "flac", "wma", "amr", "3gp", "mka", "weba",
     ]
@@ -119,10 +120,17 @@ enum Attachments {
             return .item(SharedItem(label: label, kind: "video", name: name, image: base64, doc: nil))
         }
         if ext == "pdf" || type?.conforms(to: .pdf) == true {
+            // Primero se extrae el texto localmente. Solo se convierte a imágenes si
+            // es un PDF escaneado, para que la IA reciba todo lo que el documento contiene.
+            if let text = pdfText(url), !text.isEmpty {
+                let preview = text.prefix(180).replacingOccurrences(of: "\n", with: " ")
+                return .item(SharedItem(label: "\(label) · \(preview)…", kind: "doc", name: name,
+                                        image: nil, doc: text))
+            }
             guard let base64 = pages(url) else {
                 return .failed
             }
-            return .item(SharedItem(label: label, kind: "pdf", name: name, image: base64, doc: nil))
+            return .item(SharedItem(label: pdfImageOnlyLabel(label), kind: "pdf", name: name, image: base64, doc: nil))
         }
         if ext == "docx" {
             guard let text = docx(url), !text.isEmpty else {
@@ -141,6 +149,39 @@ enum Attachments {
     }
 
     // MARK: - Lo que se lee de cada cosa
+
+    /// Extrae texto en el dispositivo, por páginas y con tope, para no bloquear la UI con PDFs grandes.
+    /// Un PDF escaneado no tiene `page.string` y cae al camino de miniaturas con un aviso claro.
+    private static func pdfText(_ url: URL) -> String? {
+        guard let document = PDFDocument(url: url), document.pageCount > 0 else { return nil }
+        var parts: [String] = []
+        var count = 0
+        for index in 0..<min(maxPDFPages, document.pageCount) {
+            guard let value = document.page(at: index)?.string?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !value.isEmpty else { continue }
+            let remaining = maxDocumentChars - count
+            guard remaining > 0 else { break }
+            let part = String(value.prefix(remaining))
+            parts.append("[Página \(index + 1)]\n\(part)")
+            count += part.count
+        }
+        guard !parts.isEmpty else { return nil }
+        return parts.joined(separator: "\n\n")
+    }
+
+    private static func pdfImageOnlyLabel(_ label: String) -> String {
+        switch Locale.current.languageCode {
+        case "en": return "\(label) · no extractable text (image-only PDF)"
+        case "fr": return "\(label) · aucun texte extractible (PDF image)"
+        case "pt": return "\(label) · sem texto extraível (PDF de imagem)"
+        case "de": return "\(label) · kein extrahierbarer Text (Bild-PDF)"
+        case "it": return "\(label) · nessun testo estraibile (PDF immagine)"
+        case "ru": return "\(label) · нет извлекаемого текста (PDF-изображение)"
+        case "ja": return "\(label) · 抽出できるテキストなし（画像PDF）"
+        case "vi": return "\(label) · không có văn bản để trích xuất (PDF ảnh)"
+        default: return "\(label) · sin texto extraíble (PDF de imagen)"
+        }
+    }
 
     /// Tres fotogramas de un vídeo (un poco dentro, la mitad y casi el final), lado a lado, en una imagen.
     private static func frames(_ url: URL) -> String? {
