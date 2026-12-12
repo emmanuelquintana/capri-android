@@ -174,7 +174,7 @@ export function minecraft(dev) {
       if (!v.ok) return { line: fill(t.fail, { why: v.errors.slice(0, 2).join('; ') }), face: 'wide' };
     }
 
-    const b = build(v.spec);
+    const b = build(v.spec, { idea: parsed.idea });
     if (!b?.ok) return { line: t.tooBig, face: 'wide' };
     const saved = await call('addon:save', { name: b.file, b64: toBase64(b.bytes) }).catch(() => null);
     await call('addon:open', { name: b.file, path: saved?.path }).catch(() => null); // Android's "open with" (name); the PC opens the saved path

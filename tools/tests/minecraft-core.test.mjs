@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import zlib from 'node:zlib';
 import {
-  parse, promptFor, repairPrompt, extract, validate, build, toBase64, safeName, unzipList,
+  parse, promptFor, repairPrompt, extract, validate, build, toBase64, safeName, unzipList, SHAPES, drawShape, shapeFor, colorFor,
 } from '../../app/src/main/assets/android/minecraft-core.js';
 
 // [language, what the child wrote, what it must mean (null = not a Minecraft addon request)]
@@ -253,7 +253,7 @@ test('build makes a .mcaddon with a BP and an RP folder', () => {
   assert.equal(b.ext, 'mcaddon');
   assert.equal(b.file, 'Fire Sword.mcaddon');
   assert.deepEqual(b.packs, ['BP', 'RP']);
-  assert.equal(b.count, 4);
+  assert.equal(b.count, 5, 'the four files plus languages.json');
   assert.ok(b.bytes instanceof Uint8Array);
   const names = unzipList(b.bytes).map((e) => e.name).sort();
   assert.deepEqual(names, [
@@ -261,6 +261,7 @@ test('build makes a .mcaddon with a BP and an RP folder', () => {
     'Fire Sword BP/manifest.json',
     'Fire Sword RP/manifest.json',
     'Fire Sword RP/texts/en_US.lang',
+    'Fire Sword RP/texts/languages.json',
     'Fire Sword RP/textures/item_texture.json',
     'Fire Sword RP/textures/items/fire_sword.png',
   ].sort());
@@ -288,14 +289,14 @@ test('the manifests are ours, parseable, with v4 uuids and BP depending on RP', 
 });
 
 test('a single pack is a .mcpack with manifest.json at the root', () => {
-  const only = { name: 'Only Behavior', files: { 'BP/items/x.json': { format_version: '1.21.0', 'minecraft:item': { description: { identifier: 'capri:x' } } } } };
+  const only = { name: 'Only Behavior', files: { 'BP/functions/hello.mcfunction': 'say hi' } };
   const b = build(only, { rand: SEED(3) });
   assert.equal(b.ok, true);
   assert.equal(b.ext, 'mcpack');
   assert.equal(b.file, 'Only Behavior.mcpack');
   assert.deepEqual(b.packs, ['BP']);
   const names = unzipList(b.bytes).map((e) => e.name).sort();
-  assert.deepEqual(names, ['items/x.json', 'manifest.json']);
+  assert.deepEqual(names, ['functions/hello.mcfunction', 'manifest.json']);
   const m = JSON.parse(new TextDecoder().decode(readZip(b.bytes)['manifest.json']));
   assert.equal(m.dependencies, undefined, 'no RP, no dependency');
   assert.equal(m.modules[0].type, 'data');
@@ -306,8 +307,8 @@ test('a single pack is a .mcpack with manifest.json at the root', () => {
 });
 
 test('the PNG is a real 16x16 image with a valid CRC and the color we asked for', () => {
-  const b = build(FIRE_SWORD, { rand: SEED(9) });
-  const png = readZip(b.bytes)['Fire Sword RP/textures/items/fire_sword.png'];
+  const b = build(withFile('RP/textures/misc/flat.png', { png: { color: '#ff8800' } }), { rand: SEED(9) });
+  const png = readZip(b.bytes)['Fire Sword RP/textures/misc/flat.png'];
   assert.deepEqual([...png.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], 'PNG signature');
   const dv = new DataView(png.buffer, png.byteOffset, png.byteLength);
   assert.equal(dv.getUint32(8), 13, 'IHDR length');
@@ -383,3 +384,122 @@ function crcOf(bytes) {
   }
   return (c ^ 0xffffffff) >>> 0;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// 1.16: items that really show up (icon, texture, menu, name), drawn art, cross checks
+
+const read = (b, name) => JSON.parse(new TextDecoder().decode(readZip(b.bytes)[name]));
+const bare = (id, extra = {}) => ({ format_version: '1.21.0', 'minecraft:item': { description: { identifier: id }, components: extra } });
+
+test('a bare item gets its icon, texture sheet, picture, menu place and name', () => {
+  const b = build({ name: 'Fire Sword', files: { 'BP/items/fire_sword.json': bare('capri:fire_sword') } }, { rand: SEED(1), idea: 'espada de fuego' });
+  assert.equal(b.ok, true, (b.errors || []).join('; '));
+  assert.equal(b.ext, 'mcaddon');
+  const item = read(b, 'Fire Sword BP/items/fire_sword.json')['minecraft:item'];
+  assert.equal(item.components['minecraft:icon'], 'fire_sword');
+  assert.deepEqual(item.description.menu_category, { category: 'equipment', group: 'itemGroup.name.sword' });
+  assert.equal(item.components['minecraft:damage'], 7);
+  assert.equal(item.components['minecraft:hand_equipped'], true);
+  const sheet = read(b, 'Fire Sword RP/textures/item_texture.json');
+  assert.equal(sheet.texture_data.fire_sword.textures, 'textures/items/fire_sword');
+  assert.equal(sheet.texture_name, 'atlas.items');
+  const names = unzipList(b.bytes).map((e) => e.name);
+  assert.ok(names.includes('Fire Sword RP/textures/items/fire_sword.png'), 'the picture was drawn');
+  assert.match(new TextDecoder().decode(readZip(b.bytes)['Fire Sword RP/texts/en_US.lang']), /^item\.capri:fire_sword=Fire Sword$/m);
+  assert.ok(b.fixes.length >= 4);
+});
+
+test('the model\'s own icon and picture stay, and its sheet entry is kept', () => {
+  const spec = {
+    name: 'Ruby',
+    files: {
+      'BP/items/ruby.json': bare('capri:ruby', { 'minecraft:icon': { textures: { default: 'ruby_icon' } } }),
+      'RP/textures/items/ruby_icon.png': { png: { rows: Array(16).fill('a'.repeat(16)), palette: { a: '#ff0000' } } },
+    },
+  };
+  const b = build(spec, { rand: SEED(2) });
+  const item = read(b, 'Ruby BP/items/ruby.json')['minecraft:item'];
+  assert.equal(item.components['minecraft:icon'].textures.default, 'ruby_icon', 'a valid icon is kept as the model wrote it');
+  const sheet = read(b, 'Ruby RP/textures/item_texture.json');
+  assert.equal(sheet.texture_data.ruby_icon.textures, 'textures/items/ruby_icon');
+  const png = readZip(b.bytes)['Ruby RP/textures/items/ruby_icon.png'];
+  assert.ok(png.length > 100);
+});
+
+test('a flat color square on an item is redrawn as its shape', () => {
+  const s = withFile('RP/textures/items/fire_sword.png', { png: { color: '#00ff00' } });
+  const b = build(s, { rand: SEED(3) });
+  const png = readZip(b.bytes)['Fire Sword RP/textures/items/fire_sword.png'];
+  const raw = zlib.inflateSync(png.subarray(41, 41 + new DataView(png.buffer, png.byteOffset).getUint32(33)));
+  assert.deepEqual([...raw.subarray(1, 5)], [0, 0, 0, 0], 'the corner is transparent: it is a sword, not a square');
+  assert.ok(b.fixes.some((f) => /flat color replaced/.test(f)));
+});
+
+test('shape art: every shape renders, with an outline, and bad shapes are refused', () => {
+  for (const shape of SHAPES) {
+    const b = build({ name: 'S', files: { 'RP/textures/misc/a.png': { png: { shape, colors: ['#ff8800', '#ffee00'] } } } }, { rand: SEED(4) });
+    assert.equal(b.ok, true, shape);
+    const { rows, palette } = drawShape(shape, ['#ff8800']);
+    assert.equal(rows.length, 16);
+    assert.ok(rows.every((r) => r.length === 16));
+    assert.ok(rows.join('').split('').every((c) => c === '.' || Object.hasOwn(palette, c)), shape);
+    if (shape !== 'block') assert.ok(rows.join('').includes('o'), `${shape} has an outline`);
+  }
+  assert.equal(validate({ name: 'S', files: { 'RP/textures/misc/a.png': { png: { shape: 'dragon' } } } }).ok, false);
+  assert.equal(validate({ name: 'S', files: { 'RP/textures/misc/a.png': { png: { shape: 'sword', colors: ['red'] } } } }).ok, false);
+});
+
+test('shapeFor and colorFor read names in several languages', () => {
+  assert.equal(shapeFor('espada de fuego'), 'sword');
+  assert.equal(shapeFor('Hacha de hielo'), 'axe');
+  assert.equal(shapeFor('pico de diamante'), 'pickaxe');
+  assert.equal(shapeFor('magic wand'), 'wand');
+  assert.equal(shapeFor('manzana dorada'), 'apple');
+  assert.equal(shapeFor('un cerdo volador'), null);
+  assert.equal(colorFor('espada de fuego'), '#ff6a13');
+  assert.equal(colorFor('ice sword'), '#5fd3f2');
+  assert.match(colorFor('xyz'), /^#[0-9a-f]{6}$/);
+  assert.equal(colorFor('xyz'), colorFor('xyz'), 'steady');
+});
+
+test('a bare block gets shape, look, menu, texture and name', () => {
+  const block = { format_version: '1.21.0', 'minecraft:block': { description: { identifier: 'capri:ruby_block' }, components: {} } };
+  const b = build({ name: 'Ruby', files: { 'BP/blocks/ruby_block.json': block } }, { rand: SEED(6), idea: 'bloque de rubí' });
+  assert.equal(b.ok, true, (b.errors || []).join('; '));
+  const out = read(b, 'Ruby BP/blocks/ruby_block.json')['minecraft:block'];
+  assert.equal(out.components['minecraft:geometry'], 'minecraft:geometry.full_block');
+  assert.equal(out.components['minecraft:material_instances']['*'].texture, 'ruby_block');
+  assert.deepEqual(out.description.menu_category, { category: 'construction' });
+  const terrain = read(b, 'Ruby RP/textures/terrain_texture.json');
+  assert.equal(terrain.texture_data.ruby_block.textures, 'textures/blocks/ruby_block');
+  assert.ok(unzipList(b.bytes).some((e) => e.name === 'Ruby RP/textures/blocks/ruby_block.png'));
+  assert.match(new TextDecoder().decode(readZip(b.bytes)['Ruby RP/texts/en_US.lang']), /^tile\.capri:ruby_block=Ruby Block$/m);
+});
+
+test('recipes: the tag is added and a result nobody defined is refused', () => {
+  const recipe = (result) => ({ format_version: '1.21.0', 'minecraft:recipe_shaped': { description: { identifier: 'capri:r' }, pattern: ['AA', ' A'], key: { A: { item: 'minecraft:iron_ingot' } }, result: { item: result } } });
+  const bad = validate({ name: 'R', files: { 'BP/recipes/r.json': recipe('capri:ghost') } });
+  assert.equal(bad.ok, false);
+  assert.ok(bad.errors.some((e) => /capri:ghost/.test(e)));
+  const good = build({ name: 'R', files: { 'BP/items/axe.json': bare('capri:axe'), 'BP/recipes/r.json': recipe('capri:axe') } }, { rand: SEED(8) });
+  assert.equal(good.ok, true, (good.errors || []).join('; '));
+  assert.deepEqual(read(good, 'R BP/recipes/r.json')['minecraft:recipe_shaped'].tags, ['crafting_table']);
+  const badKey = validate({ name: 'R', files: { 'BP/recipes/r.json': { format_version: '1.21.0', 'minecraft:recipe_shaped': { pattern: ['AB'], key: { A: { item: 'minecraft:stick' } }, result: { item: 'minecraft:apple' } } } } });
+  assert.ok(badKey.errors.some((e) => /letter "B"/.test(e)));
+});
+
+test('the prompt teaches the shape art and the icon form', () => {
+  const sys = promptFor('x', 'en')[0].content;
+  assert.match(sys, /"shape"/);
+  assert.match(sys, /minecraft:icon/);
+});
+
+test('the example in the prompt is itself a valid addon that builds', () => {
+  const sys = promptFor('x', 'en')[0].content;
+  const example = sys.slice(sys.indexOf('follow this structure): ') + 'follow this structure): '.length);
+  const v = validate(example);
+  assert.equal(v.ok, true, v.errors.join('; '));
+  const b = build(example, { rand: SEED(1) });
+  assert.equal(b.ok, true);
+  assert.deepEqual(b.fixes, [], 'nothing left to fix in the model answer');
+});
