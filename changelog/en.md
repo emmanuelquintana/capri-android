@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.0
+
+- **✨ New**
+- **Chat:** long pasted text is kept in full as `pegado.txt` instead of being cut off.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

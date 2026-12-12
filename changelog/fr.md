@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.0
+
+- **✨ Nouveauté**
+- **Chat :** les longs textes collés sont conservés en entier dans `pegado.txt` au lieu d’être coupés.
+
 ## 1.13.11
 
 - **🛠 Bugs corrigés**

@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.0
+
+- **✨ Novità**
+- **Chat:** il testo lungo incollato viene conservato per intero come `pegado.txt`, senza tagli.
+
 ## 1.13.11
 
 - **🛠 Errori corretti**
