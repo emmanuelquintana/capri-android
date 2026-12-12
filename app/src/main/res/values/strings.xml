@@ -1228,4 +1228,15 @@
     <string name="ears2_yes">Yes, download it</string>
     <string name="ears2_never">No, thanks</string>
     <string name="ears2_auto">Your voice recognition is moving to the new engine. It downloads over Wi-Fi in the background (about %1$d MB).</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">Main chat</string>
+    <string name="conv_untitled">Conversation %1$d</string>
+    <string name="conv_open">Conversations</string>
+    <string name="conv_title">Conversations</string>
+    <string name="conv_new">New conversation</string>
+    <string name="conv_rename">Rename</string>
+    <string name="conv_delete">Delete</string>
+    <string name="conv_delete_ask">Delete “%1$s”? What was said in it and what she remembers of it are erased. This can’t be undone.</string>
+    <string name="conv_save">Save</string>
+    <string name="conv_busy">Wait for her answer first.</string>
 </resources>

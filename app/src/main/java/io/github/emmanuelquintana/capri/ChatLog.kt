@@ -21,10 +21,13 @@ object ChatLog {
         runCatching { JSONArray(file(context).readText()) }.getOrDefault(JSONArray())
     }
 
-    fun add(context: Context, q: String, a: String, at: Long) = synchronized(lock) {
+    /** [conv] is the conversation it belongs to (1.16.0, Conversations.kt); blank = the one that's open now. */
+    fun add(context: Context, q: String, a: String, at: Long, conv: String = "") = synchronized(lock) {
         if (a.isBlank()) return@synchronized
         val list = all(context)
-        list.put(JSONObject().put("q", q.take(2000)).put("a", a.take(4000)).put("at", at))
+        val c = conv.ifBlank { Conversations.active(context) }
+        list.put(JSONObject().put("q", q.take(2000)).put("a", a.take(4000)).put("at", at).put("c", c))
+        Conversations.touch(context, c, at)
         val keep = JSONArray()
         for (i in maxOf(0, list.length() - MAX) until list.length()) keep.put(list.get(i))
         val f = file(context)
@@ -32,6 +35,32 @@ object ChatLog {
         tmp.writeText(keep.toString())
         tmp.renameTo(f)
         Account.changed(context) // (1.12.0) with an account, your chat goes to the cloud too, a little later
+    }
+
+    /** (1.16.0) What was said in one conversation (entries from before it existed belong to the first). */
+    fun forConv(context: Context, id: String): JSONArray = synchronized(lock) {
+        val out = JSONArray()
+        val all = all(context)
+        for (i in 0 until all.length()) {
+            val o = all.optJSONObject(i) ?: continue
+            if (o.optString("c", Conversations.MAIN).ifBlank { Conversations.MAIN } == id) out.put(o)
+        }
+        out
+    }
+
+    /** (1.16.0) A conversation was deleted: what was said in it goes too. */
+    fun removeConv(context: Context, id: String) = synchronized(lock) {
+        val all = all(context)
+        val keep = JSONArray()
+        for (i in 0 until all.length()) {
+            val o = all.optJSONObject(i) ?: continue
+            if (o.optString("c", Conversations.MAIN).ifBlank { Conversations.MAIN } != id) keep.put(o)
+        }
+        val f = file(context)
+        val tmp = File(f.parentFile, "$FILE.tmp")
+        tmp.writeText(keep.toString())
+        tmp.renameTo(f)
+        Account.changed(context)
     }
 
     fun clear(context: Context) = synchronized(lock) {

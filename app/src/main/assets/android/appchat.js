@@ -28,9 +28,11 @@ export function appChat({ lang }) {
     waiting++;
     line = line.then(() => answer(msg)).catch(() => {}).finally(() => { waiting--; });
   };
-  async function answer({ id = '', text = '' } = {}) {
+  async function answer({ id = '', text = '', conv = '' } = {}) {
     const dev = window.dev;
     const chat = dev?.chat;
+    // (1.16.0) each conversation has its own context: the one this message was written in (the app tells her page when it changes, this is the net)
+    if (chat && conv && conv !== window.capriConv) chat.history = await window.host.chatSwitch(conv).catch(() => chat.history);
     text = String(text).trim().slice(0, 2000);
     // (1.11.7) her answer out loud too (chatvoice.js), not only written in the Chat tab
     const reply = (line, face = 'smug', ok = true) => {

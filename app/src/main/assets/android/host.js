@@ -244,6 +244,20 @@ let memory = {};
 let memoryRead = false;
 let memoryEarly = {};
 const readMemory = () => memory;
+// (1.16.0, Emma: «varias conversaciones, cada una con su contexto») the conversation that's open (Conversations.kt): the first
+// ("main") keeps its context in memory.history as always; the others in memory.convHistory[id]. Facts and personality stay one.
+let convId = 'main';
+window.capriConv = convId;
+const histOf = (id) => (id === 'main' ? memory.history : memory.convHistory?.[id]) || [];
+function saveHistory(id, history) {
+  if (id === 'main') saveMemory({ history });
+  else saveMemory({ convHistory: { ...(memory.convHistory || {}), [id]: history } });
+}
+function switchConv(id) {
+  convId = id || 'main';
+  window.capriConv = convId;
+  return histOf(convId);
+}
 function saveMemory(patch) {
   memory = { ...memory, ...patch };
   if (!memoryRead) {
@@ -260,6 +274,16 @@ async function loadMemory() {
       memoryRead = true;
       if (Object.keys(memoryEarly).length) send('memory:save', memory);
       memoryEarly = {};
+      try {
+        const st = await call('conv:state');
+        switchConv(st?.active);
+        // what belonged to a conversation that was deleted meanwhile (or from another phone) goes
+        const ids = Array.isArray(st?.ids) ? st.ids : null;
+        if (ids && memory.convHistory) {
+          const keep = Object.fromEntries(Object.entries(memory.convHistory).filter(([k]) => ids.includes(k)));
+          if (Object.keys(keep).length !== Object.keys(memory.convHistory).length) saveMemory({ convHistory: keep });
+        }
+      } catch {}
       return;
     } catch (err) {
       console.warn(`[capri] memory:load: ${err.message}`);
@@ -270,7 +294,7 @@ async function loadMemory() {
 }
 function forgetChats() {
   llm.resetClaude();
-  saveMemory({ history: [], claude: null, facts: [], phrases: [], feeling: null, last: null, seen: null });
+  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], phrases: [], feeling: null, last: null, seen: null });
   sendCommand('forget');
 }
 
@@ -1613,6 +1637,21 @@ async function generateImage(value) {
 
 const after = (fn) => (...args) => ready.then(() => fn(...args));
 
+// (1.16.0) the app opened another conversation, or deleted some (Conversations.kt): her context follows
+on('app:conv', ({ active, drop } = {}) => {
+  for (const id of Array.isArray(drop) ? drop : []) {
+    if (id === 'main') saveMemory({ history: [] });
+    else if (memory.convHistory?.[id]) {
+      const rest = { ...memory.convHistory };
+      delete rest[id];
+      saveMemory({ convHistory: rest });
+    }
+  }
+  const chat = window.dev?.chat;
+  const history = switchConv(active);
+  if (chat) chat.history = history;
+});
+
 on('claude:event', (evt) => {
   if (llm.isChatSession(evt?.session_id)) return;
   if (!cfg.linked && evt?.session_id !== 'demo-session') updateConfig({ linked: true });
@@ -1720,8 +1759,9 @@ window.host = {
   }),
   imageGenerate: after((prompt) => generateImage(prompt)),
   chatStop: (id) => chats.get(id)?.abort(),
-  chatMemory: after(() => readMemory().history || []),
-  chatRemember: (history) => Array.isArray(history) && saveMemory({ history }),
+  chatMemory: after(() => histOf(convId)),
+  chatRemember: (history) => Array.isArray(history) && saveHistory(convId, history),
+  chatSwitch: after((id) => switchConv(id)), // (1.16.0) another conversation: her context becomes its own
   onChatDelta: (fn) => on('chat:delta', fn),
   // a picture that isn't your screen (shared with her: share.js): looked at like a snap
   lookPut: (image) => {

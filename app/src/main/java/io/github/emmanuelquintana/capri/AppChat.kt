@@ -20,7 +20,7 @@ object AppChat {
 
     fun ask(context: Context, text: String): String {
         val id = System.currentTimeMillis().toString()
-        val json = JSONObject().put("id", id).put("text", text).toString()
+        val json = JSONObject().put("id", id).put("text", text).put("conv", Conversations.active(context)).toString()
         val svc = CapriService.current
         if (svc != null && svc.pageReady) svc.overlay?.emit("app:chat", json)
         else {

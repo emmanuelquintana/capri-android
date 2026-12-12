@@ -33,6 +33,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     private lateinit var headFace: ImageView
     private lateinit var input: LinearLayout
     private lateinit var aiChip: TextView
+    private lateinit var convChip: TextView
     private var waiting: String? = null // the id of the message she's answering
     private var typingBubble: TextView? = null
     private val dots = object : Runnable {
@@ -125,9 +126,23 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             isClickable = true
             setOnClickListener { pickAi() }
         }
-        root.addView(aiChip, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
-            leftMargin = ui.dpi(20); bottomMargin = ui.dpi(10)
-        })
+        // (1.16.0, Emma: «varias conversaciones, como con Claude») which conversation is open: tap for the list
+        // (switch, new, rename, delete). Each one has its own history and its own context for her AI.
+        convChip = ui.text("", 11f, Hud.GREEN, ui.mono).apply {
+            letterSpacing = 0.08f
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setPadding(ui.dpi(10), ui.dpi(6), ui.dpi(10), ui.dpi(6))
+            background = Hud.Plate(Hud.INK_2, Hud.GREEN, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+            contentDescription = a.getString(R.string.conv_open)
+            isClickable = true
+            setOnClickListener { pickConversation() }
+        }
+        val chips = ui.row().apply { setPadding(ui.dpi(20), 0, ui.dpi(20), ui.dpi(10)) }
+        chips.addView(convChip, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(8) })
+        chips.addView(aiChip, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+        root.addView(chips, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        showConv()
         root.addView(View(a).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
 
         list = ui.col().apply { setPadding(ui.dpi(14), ui.dpi(12), ui.dpi(14), ui.dpi(12)) }
@@ -203,7 +218,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
 
     fun onShow() {
         liveBtn.removeCallbacks(liveTick); liveBtn.post(liveTick)
-        if (waiting == null) load()
+        if (waiting == null) { showConv(); load() }
         AppChat.listener = { answered(it) }
         AppChat.partialListener = { id, text -> partial(id, text) }
         Ears.voiceListener = { onVoice(it) }
@@ -223,6 +238,112 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     private fun showAi() {
         if (!::aiChip.isInitialized) return
         aiChip.text = a.getString(R.string.chat_ai, aiName(CapriSettings.provider(a))).uppercase() + "  ▾"
+    }
+
+    // ---- (1.16.0) several conversations ----
+    private fun showConv() {
+        if (!::convChip.isInitialized) return
+        val id = Conversations.active(a)
+        val conv = Conversations.list(a).firstOrNull { it.id == id } ?: return
+        convChip.text = "💬 " + Conversations.title(a, conv).uppercase() + "  ▾"
+    }
+
+    /** Opens another conversation: its history here, its context for her AI there. Not while she's answering (the answer would land in the wrong one). */
+    private fun openConversation(id: String?) {
+        if (waiting != null) { Toast.makeText(a, R.string.conv_busy, Toast.LENGTH_SHORT).show(); return }
+        if (id == null) Conversations.create(a) else Conversations.setActive(a, id)
+        showConv()
+        load()
+    }
+
+    private fun pickConversation() {
+        val dialog = android.app.Dialog(a)
+        val now = Conversations.active(a)
+        val all = Conversations.list(a)
+        val card = ui.card(Hud.GREEN, Hud.MANE).apply {
+            addView(ui.label(a.getString(R.string.conv_title)))
+            addView(ui.button(a.getString(R.string.conv_new), Ui.Kind.MAIN) { dialog.dismiss(); openConversation(null) }, ui.block(12))
+            val rows = ui.col()
+            all.forEachIndexed { i, conv ->
+                val row = ui.row()
+                row.addView(ui.button((if (conv.id == now) "● " else "") + Conversations.title(a, conv), if (conv.id == now) Ui.Kind.GREEN else Ui.Kind.LINE) {
+                    dialog.dismiss()
+                    if (conv.id != now) openConversation(conv.id)
+                }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                row.addView(ui.text("✎", 16f, Hud.YELLOW, ui.head).apply {
+                    gravity = Gravity.CENTER
+                    background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+                    contentDescription = a.getString(R.string.conv_rename)
+                    isClickable = true
+                    setOnClickListener { dialog.dismiss(); renameConversation(conv) }
+                }, LinearLayout.LayoutParams(ui.dpi(42), ui.dpi(42)).apply { leftMargin = ui.dpi(6) })
+                row.addView(ui.text("🗑", 16f, Hud.YELLOW, ui.head).apply {
+                    gravity = Gravity.CENTER
+                    background = Hud.Plate(Hud.INK, Hud.MANE, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+                    contentDescription = a.getString(R.string.conv_delete)
+                    isClickable = true
+                    setOnClickListener { dialog.dismiss(); deleteConversation(conv) }
+                }, LinearLayout.LayoutParams(ui.dpi(42), ui.dpi(42)).apply { leftMargin = ui.dpi(6) })
+                rows.addView(row, ui.block(if (i == 0) 0 else 8))
+            }
+            // a long list scrolls inside the card
+            addView(ScrollView(a).apply { addView(rows) }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = ui.dpi(12) })
+            addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(14))
+        }
+        showCard(dialog, card, 0.7)
+    }
+
+    private fun showCard(dialog: android.app.Dialog, card: View, maxHeight: Double = 0.0) {
+        val pad = android.widget.FrameLayout(a).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(pad)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        val h = if (maxHeight > 0) (a.resources.displayMetrics.heightPixels * maxHeight).toInt() else android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+        dialog.window?.setLayout((a.resources.displayMetrics.widthPixels * 0.9).toInt(), android.view.ViewGroup.LayoutParams.WRAP_CONTENT)
+        if (maxHeight > 0) card.post { if (card.height > h) dialog.window?.setLayout((a.resources.displayMetrics.widthPixels * 0.9).toInt(), h) }
+        dialog.show()
+    }
+
+    private fun renameConversation(conv: Conversations.Conv) {
+        val dialog = android.app.Dialog(a)
+        val edit = EditText(a).apply {
+            setText(Conversations.title(a, conv)); setSelection(text.length)
+            setTextColor(Hud.PAPER); typeface = ui.body; textSize = 16f
+            setSingleLine(true)
+            filters = arrayOf(android.text.InputFilter.LengthFilter(40))
+            background = Hud.Plate(Hud.INK_2, Hud.LINE_STRONG, cut = ui.dp(8f), stroke = ui.dp(1f), offset = 0f)
+            setPadding(ui.dpi(12), ui.dpi(10), ui.dpi(12), ui.dpi(10))
+        }
+        val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
+            addView(ui.label(a.getString(R.string.conv_rename)))
+            addView(edit, ui.block(12))
+            addView(ui.button(a.getString(R.string.conv_save), Ui.Kind.MAIN) {
+                val name = edit.text.toString().trim()
+                if (name.isNotEmpty()) { Conversations.rename(a, conv.id, name); showConv() }
+                dialog.dismiss()
+            }, ui.block(12))
+            addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(10))
+        }
+        showCard(dialog, card)
+        dialog.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+    }
+
+    private fun deleteConversation(conv: Conversations.Conv) {
+        if (waiting != null) { Toast.makeText(a, R.string.conv_busy, Toast.LENGTH_SHORT).show(); return }
+        val dialog = android.app.Dialog(a)
+        val card = ui.card(Hud.MANE, Hud.YELLOW).apply {
+            addView(ui.label(a.getString(R.string.conv_delete), Hud.MANE))
+            addView(ui.text(a.getString(R.string.conv_delete_ask, Conversations.title(a, conv)), 14f, Hud.PAPER, ui.body), ui.block(12))
+            addView(ui.button(a.getString(R.string.conv_delete), Ui.Kind.MAIN) {
+                dialog.dismiss()
+                val wasActive = conv.id == Conversations.active(a)
+                Conversations.delete(a, conv.id)
+                showConv()
+                if (wasActive) load()
+            }, ui.block(14))
+            addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(10))
+        }
+        showCard(dialog, card)
     }
 
     private fun pickAi() {
@@ -330,7 +451,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     /** Your history with her, the last of it (bubble chats over your screen too). */
     private fun load() {
         list.removeAllViews()
-        val log = ChatLog.all(a)
+        val log = ChatLog.forConv(a, Conversations.active(a))
         if (log.length() == 0) bubble(a.getString(R.string.chat_hello, CapriSettings.name(a).ifBlank { a.getString(R.string.chat_you) }).replace(", .", "."), false, "grin")
         var lastDay = ""
         val day = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM)
@@ -394,6 +515,8 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         }
         field.setText("")
         bubble(text, true, null)
+        Conversations.autoName(a, Conversations.active(a), text)
+        showConv()
         val wasOn = CapriService.running
         waiting = AppChat.ask(a, text)
         typingBubble = bubble("•", false, "thinking").also { it.post(dots) }

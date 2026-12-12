@@ -1207,4 +1207,15 @@
     <string name="ears2_yes">Ja, herunterladen</string>
     <string name="ears2_never">Nein, danke</string>
     <string name="ears2_auto">Deine Spracherkennung wechselt zur neuen Engine. Download per WLAN im Hintergrund (ca. %1$d MB).</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">Hauptchat</string>
+    <string name="conv_untitled">Unterhaltung %1$d</string>
+    <string name="conv_open">Unterhaltungen</string>
+    <string name="conv_title">Unterhaltungen</string>
+    <string name="conv_new">Neue Unterhaltung</string>
+    <string name="conv_rename">Umbenennen</string>
+    <string name="conv_delete">Löschen</string>
+    <string name="conv_delete_ask">„%1$s“ löschen? Alles, was darin gesagt wurde, und was sie sich dazu merkt, wird gelöscht. Das lässt sich nicht rückgängig machen.</string>
+    <string name="conv_save">Speichern</string>
+    <string name="conv_busy">Warte erst auf ihre Antwort.</string>
 </resources>
