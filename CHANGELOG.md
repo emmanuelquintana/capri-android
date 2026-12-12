@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.13
+
+- **✨ Novedades**
+- **Noticias:** las fotos de las noticias ahora vienen plegadas («Ver foto»): tócalas para desplegarlas y toca la foto para verla en grande.
+
 ## 1.15.12
 
 - **🛠️ Errores corregidos**

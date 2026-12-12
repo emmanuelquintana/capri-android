@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.15.13
+
+- **✨ Có gì mới**
+- **Tin tức:** ảnh trong tin tức giờ được thu gọn («Xem ảnh»): chạm để mở ra và chạm vào ảnh để xem lớn.
+
 ## 1.15.12
 
 - **🛠 Đã sửa lỗi**

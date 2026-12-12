@@ -269,17 +269,10 @@ struct NewsPopup: View {
             if let version = item.version {
                 Text(verbatim: "v\(version)").font(HudFont.mono(11)).foregroundStyle(Hud.paper3)
             }
-            // (1.15.12, Emma: «no aparece la foto que subí con la URL»)
+            // (1.15.13, Emma: «que inicialmente estén plegadas y se desplieguen» / «permite agrandar») plegada al inicio
+            // (se carga al abrirla) y un toque en la foto la muestra grande
             if let image = item.image {
-                AsyncImage(url: image) { phase in
-                    if let picture = phase.image {
-                        picture.resizable().scaledToFit().frame(maxHeight: 220)
-                    } else if phase.error != nil {
-                        EmptyView()
-                    } else {
-                        ProgressView().tint(Hud.paper3)
-                    }
-                }
+                NewsPhoto(url: image)
             }
             if let text = item.text {
                 Text(text)
@@ -404,5 +397,50 @@ struct NewsReleaseList: View {
             return "1 cambio · toca para verlo"
         }
         return "\(count) cambios · toca para verlos"
+    }
+}
+
+/// La foto de una noticia: plegada («VER FOTO»), se carga al desplegarla, y un toque la abre a pantalla completa.
+struct NewsPhoto: View {
+    let url: URL
+    @State private var open = false
+    @State private var big = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button {
+                withAnimation { open.toggle() }
+            } label: {
+                Text(verbatim: (open ? "▾ OCULTAR FOTO" : "▸ VER FOTO"))
+                    .font(HudFont.mono(12))
+                    .foregroundStyle(Hud.cyan)
+            }
+            .buttonStyle(.plain)
+            if open {
+                AsyncImage(url: url) { phase in
+                    if let picture = phase.image {
+                        picture.resizable().scaledToFit().frame(maxHeight: 220)
+                            .onTapGesture { big = true }
+                    } else if phase.error != nil {
+                        EmptyView()
+                    } else {
+                        ProgressView().tint(Hud.paper3)
+                    }
+                }
+            }
+        }
+        .fullScreenCover(isPresented: $big) {
+            ZStack {
+                Color.black.ignoresSafeArea()
+                AsyncImage(url: url) { phase in
+                    if let picture = phase.image {
+                        picture.resizable().scaledToFit()
+                    } else {
+                        ProgressView().tint(Hud.paper3)
+                    }
+                }
+            }
+            .onTapGesture { big = false }
+        }
     }
 }
