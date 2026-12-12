@@ -2,6 +2,10 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.0
+
+- **✨ Mới:** chọn 1, 5, 10, 15, 30 phút hoặc số phút tùy chỉnh khi hoãn nhắc nhở; lựa chọn được lưu lại.
+
 ## 1.13.11
 
 - **🛠 Lỗi đã sửa**

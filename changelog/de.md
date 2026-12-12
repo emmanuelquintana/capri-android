@@ -2,6 +2,10 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.0
+
+- **✨ Neu:** Beim Schlummern von Erinnerungen sind 1, 5, 10, 15, 30 oder eigene Minuten wählbar; die Auswahl wird gespeichert.
+
 ## 1.13.11
 
 - **🛠 Behobene Fehler**

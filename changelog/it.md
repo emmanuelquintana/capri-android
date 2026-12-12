@@ -2,6 +2,10 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.0
+
+- **✨ Novità:** per posticipare i promemoria scegli 1, 5, 10, 15, 30 minuti o un valore personalizzato; la scelta viene salvata.
+
 ## 1.13.11
 
 - **🛠 Errori corretti**

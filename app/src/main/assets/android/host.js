@@ -90,7 +90,7 @@ const DEFAULTS = {
   welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {},
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
-  jealous: true, closePages: true, reminders: [], bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false,
+  jealous: true, closePages: true, reminders: [], snoozeMinutes: 5, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false,
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
   hooksCopied: false,            // the Termux command to plug her in was handed to you
@@ -1177,6 +1177,7 @@ const PHONE_LABELS = {
     soundsDir: 'Dónde poner sonidos propios',
     provOllama: 'Ollama de tu PC', provFree: 'Gratis, sin cuenta (Pollinations)', provCustom: 'Servidor propio (dirección)',
     secHer: 'Ella', secAi: 'Su IA', secPhone: 'Tu teléfono', secMore: 'Más', service: 'Servicio', model: 'Modelo', noModels: 'Sin modelos todavía',
+    snoozeTime: 'Tiempo de posponer', snoozeCustom: 'Minutos personalizados', minute: 'min',
     lookNow: 'Mira mi pantalla', lookAuto: 'Ver mi pantalla en vivo', ghost: 'Modo fantasma (solo se toca su cara)',
   },
   en: {
@@ -1188,6 +1189,7 @@ const PHONE_LABELS = {
     soundsDir: 'Where to put my own sounds',
     provOllama: 'Your PC’s Ollama', provFree: 'Free, no account (Pollinations)', provCustom: 'Your own server (address)',
     secHer: 'Her', secAi: 'Her AI', secPhone: 'Your phone', secMore: 'More', service: 'Service', model: 'Model', noModels: 'No models yet',
+    snoozeTime: 'Snooze duration', snoozeCustom: 'Custom minutes', minute: 'min',
     lookNow: 'Look at my screen', lookAuto: 'Watch my screen live', ghost: 'Ghost mode (only her face takes touches)',
   },
   fr: {
@@ -1199,6 +1201,7 @@ const PHONE_LABELS = {
     soundsDir: 'Où mettre mes propres sons',
     provOllama: 'L’Ollama de ton PC', provFree: 'Gratuit, sans compte (Pollinations)', provCustom: 'Ton propre serveur (adresse)',
     secHer: 'Elle', secAi: 'Son IA', secPhone: 'Ton téléphone', secMore: 'Plus', service: 'Service', model: 'Modèle', noModels: 'Pas encore de modèles',
+    snoozeTime: 'Durée du report', snoozeCustom: 'Minutes personnalisées', minute: 'min',
     lookNow: 'Regarde mon écran', lookAuto: 'Voir mon écran en direct', ghost: 'Mode fantôme (seul son visage se touche)',
   },
   pt: {
@@ -1210,6 +1213,7 @@ const PHONE_LABELS = {
     soundsDir: 'Onde pôr meus próprios sons',
     provOllama: 'Ollama do seu PC', provFree: 'Grátis, sem conta (Pollinations)', provCustom: 'Servidor próprio (endereço)',
     secHer: 'Ela', secAi: 'A IA dela', secPhone: 'Seu celular', secMore: 'Mais', service: 'Serviço', model: 'Modelo', noModels: 'Nenhum modelo ainda',
+    snoozeTime: 'Tempo para adiar', snoozeCustom: 'Minutos personalizados', minute: 'min',
     lookNow: 'Olha minha tela', lookAuto: 'Ver minha tela ao vivo', ghost: 'Modo fantasma (só o rosto se toca)',
   },
   ru: {
@@ -1221,6 +1225,7 @@ const PHONE_LABELS = {
     soundsDir: 'Куда класть свои звуки',
     provOllama: 'Ollama на твоём ПК', provFree: 'Бесплатно, без аккаунта (Pollinations)', provCustom: 'Свой сервер (адрес)',
     secHer: 'Она', secAi: 'Её ИИ', secPhone: 'Твой телефон', secMore: 'Ещё', service: 'Сервис', model: 'Модель', noModels: 'Пока нет моделей',
+    snoozeTime: 'Время повтора', snoozeCustom: 'Свои минуты', minute: 'мин',
     lookNow: 'Посмотри на мой экран', lookAuto: 'Смотреть мой экран вживую', ghost: 'Режим призрака (трогается только лицо)',
   },
   vi: {
@@ -1232,6 +1237,7 @@ const PHONE_LABELS = {
     soundsDir: 'Nơi để âm thanh riêng của mình',
     provOllama: 'Ollama trên PC của bạn', provFree: 'Miễn phí, không cần tài khoản (Pollinations)', provCustom: 'Máy chủ của bạn (địa chỉ)',
     secHer: 'Cô ấy', secAi: 'AI của cô ấy', secPhone: 'Điện thoại của bạn', secMore: 'Thêm', service: 'Dịch vụ', model: 'Mô hình', noModels: 'Chưa có mô hình',
+    snoozeTime: 'Thời gian hoãn', snoozeCustom: 'Số phút tùy chọn', minute: 'phút',
     lookNow: 'Nhìn màn hình của mình', lookAuto: 'Xem màn hình trực tiếp', ghost: 'Chế độ bóng ma (chỉ mặt cô ấy nhận chạm)',
   },
   ja: {
@@ -1243,6 +1249,7 @@ const PHONE_LABELS = {
     soundsDir: '自分のサウンドを置く場所',
     provOllama: 'PCのOllama', provFree: '無料・アカウント不要（Pollinations）', provCustom: '自分のサーバー（アドレス）',
     secHer: '彼女', secAi: '彼女のAI', secPhone: 'あなたのスマホ', secMore: 'その他', service: 'サービス', model: 'モデル', noModels: 'モデルがまだありません',
+    snoozeTime: 'スヌーズ時間', snoozeCustom: '分数を指定', minute: '分',
     lookNow: '画面を見て', lookAuto: '画面をライブで見る', ghost: 'ゴーストモード（顔だけタッチに反応）',
   },
   de: {
@@ -1254,6 +1261,7 @@ const PHONE_LABELS = {
     soundsDir: 'Wohin meine eigenen Sounds kommen',
     provOllama: 'Ollama auf deinem PC', provFree: 'Kostenlos, ohne Konto (Pollinations)', provCustom: 'Dein eigener Server (Adresse)',
     secHer: 'Sie', secAi: 'Ihre KI', secPhone: 'Dein Handy', secMore: 'Mehr', service: 'Dienst', model: 'Modell', noModels: 'Noch keine Modelle',
+    snoozeTime: 'Schlummerdauer', snoozeCustom: 'Eigene Minuten', minute: 'Min.',
     lookNow: 'Schau auf meinen Bildschirm', lookAuto: 'Meinen Bildschirm live ansehen', ghost: 'Geistermodus (nur ihr Gesicht reagiert auf Berührung)',
   },
   it: {
@@ -1265,6 +1273,7 @@ const PHONE_LABELS = {
     soundsDir: 'Dove mettere i miei suoni',
     provOllama: 'Ollama sul tuo PC', provFree: 'Gratis, senza account (Pollinations)', provCustom: 'Il tuo server (indirizzo)',
     secHer: 'Lei', secAi: 'La sua IA', secPhone: 'Il tuo telefono', secMore: 'Altro', service: 'Servizio', model: 'Modello', noModels: 'Ancora nessun modello',
+    snoozeTime: 'Durata posticipo', snoozeCustom: 'Minuti personalizzati', minute: 'min',
     lookNow: 'Guarda il mio schermo', lookAuto: 'Guarda il mio schermo dal vivo', ghost: 'Modalità fantasma (solo il viso risponde al tocco)',
   },
 };
@@ -1284,6 +1293,10 @@ function menuTemplate() {
     return new Intl.DateTimeFormat(resolveLang(cfg.lang), sameDay ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
   };
   const cancelReminder = (id) => updateConfig({ reminders: (cfg.reminders || []).filter((r) => r.id !== id) });
+  const setSnooze = (minutes) => {
+    const value = Math.round(Number(minutes));
+    if (Number.isFinite(value) && value >= 1 && value <= 24 * 60) updateConfig({ snoozeMinutes: value });
+  };
 
   const short = (name) => String(name || '').replace(/^models\//, '');
   // her AI in two steps: the service, then (in it) its model
@@ -1351,6 +1364,20 @@ function menuTemplate() {
           submenu: [{ label: t.cancelReminder, click: () => cancelReminder(r.id) }],
         }))
         : [{ label: t.noReminders, enabled: false }],
+    },
+    {
+      label: t.snoozeTime,
+      submenu: [
+        ...[1, 5, 10, 15, 30].map((minutes) => ({
+          label: `${minutes} ${t.minute}`, type: 'radio', checked: Number(cfg.snoozeMinutes || 5) === minutes,
+          click: () => setSnooze(minutes),
+        })),
+        { type: 'separator' },
+        {
+          label: t.snoozeCustom,
+          click: () => setSnooze(window.prompt(t.snoozeCustom, String(cfg.snoozeMinutes || 5))),
+        },
+      ],
     },
     { label: t.custom, click: () => sendCommand('customize') },
     { label: t.wardrobe, click: () => closet?.open() },
@@ -1829,6 +1856,10 @@ function gamerMode(on) {
 }
 
 on('settings:apply', async (p = {}) => {
+  if (Number.isFinite(Number(p.snoozeMinutes))) {
+    const minutes = Math.round(Number(p.snoozeMinutes));
+    if (minutes >= 1 && minutes <= 24 * 60) updateConfig({ snoozeMinutes: minutes });
+  }
   for (const key of ['lookIntervalSec', 'streamIntervalSec']) {
     const value = Number(p[key]);
     if (Number.isFinite(value) && value >= 10 && value <= 3600) updateConfig({ [key]: value });

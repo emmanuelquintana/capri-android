@@ -2,6 +2,10 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.0
+
+- **✨ Nouveauté :** choisis 1, 5, 10, 15, 30 minutes ou une durée personnalisée pour reporter un rappel ; ton choix est enregistré.
+
 ## 1.13.11
 
 - **🛠 Bugs corrigés**

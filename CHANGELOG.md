@@ -3,6 +3,10 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.0
+
+- **✨ Novedades:** el tiempo de posponer recordatorios se puede elegir entre 1, 5, 10, 15, 30 minutos o un valor personalizado, y queda guardado.
+
 ## 1.13.11
 
 - **🛠 Errores corregidos**

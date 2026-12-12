@@ -2,6 +2,10 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.0
+
+- **✨ New:** choose 1, 5, 10, 15, 30 or custom minutes when snoozing reminders; your choice is saved.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

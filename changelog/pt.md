@@ -2,6 +2,10 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.0
+
+- **✨ Novidade:** escolha 1, 5, 10, 15, 30 minutos ou um valor personalizado ao adiar lembretes; sua escolha fica salva.
+
 ## 1.13.11
 
 - **🛠 Erros corrigidos**
