@@ -35,7 +35,7 @@ const FOLLOW_AFTER = 2; // checks in a row with the pointer on another screen be
 const AWAY_MS = 15 * 60 * 1000; // the pointer still this long: you were away from your PC
 const snoozeMinutes = (value) => {
   const minutes = Math.round(Number(value));
-  return Number.isFinite(minutes) && minutes >= 1 && minutes <= 24 * 60 ? minutes : 5;
+  return Number.isFinite(minutes) && minutes >= 1 && minutes <= 24 * 60 ? minutes : 10;
 };
 
 // what you made her, from the config (custom.js)

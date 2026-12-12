@@ -92,7 +92,7 @@ const DEFAULTS = {
   welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {}, aiFallback: true,
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
-  jealous: true, closePages: true, reminders: [], snoozeMinutes: 5, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false,
+  jealous: true, closePages: true, reminders: [], snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false,
   spontaneous: false, spontaneousEvery: 30, location: '',
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
@@ -1475,13 +1475,13 @@ function menuTemplate() {
       label: t.snoozeTime,
       submenu: [
         ...[1, 5, 10, 15, 30].map((minutes) => ({
-          label: `${minutes} ${t.minute}`, type: 'radio', checked: Number(cfg.snoozeMinutes || 5) === minutes,
+          label: `${minutes} ${t.minute}`, type: 'radio', checked: Number(cfg.snoozeMinutes || 10) === minutes,
           click: () => setSnooze(minutes),
         })),
         { type: 'separator' },
         {
           label: t.snoozeCustom,
-          click: () => setSnooze(window.prompt(t.snoozeCustom, String(cfg.snoozeMinutes || 5))),
+          click: () => setSnooze(window.prompt(t.snoozeCustom, String(cfg.snoozeMinutes || 10))),
         },
       ],
     },
