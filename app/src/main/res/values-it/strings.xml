@@ -870,6 +870,7 @@
     <string name="profile_icons">Oppure una delle sue icone:</string>
     <string name="profile_photo_bad">Impossibile leggere l’immagine.</string>
     <string name="ai_keys_saved">Chiavi salvate:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Dimentica queste chiavi</string>
     <string name="tab_funcs">Funzioni</string>
     <string name="funcs_intro">Cosa fa per te ogni giorno: dorme con te, ti ricorda le lezioni e si prende cura di te.</string>

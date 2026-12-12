@@ -174,6 +174,8 @@ class CapriService : Service() {
         createChannel()
         startForegroundCompat()
         bridge = HostBridge(this)
+        // (1.14.x) keys saved before the Keystore fallback: sealed the new way, before her page reads them (small, quick)
+        runCatching { bridge.store.upgradeSecrets() }.onFailure { Diag.add("W", "key: upgrade failed (${it.javaClass.simpleName})") }
         visible = bridge.store.configFlag("visible", true)
         Diag.add("I", "service started (Android ${Build.VERSION.RELEASE}, API ${Build.VERSION.SDK_INT})")
         // (1.16) these ask the system (a binder call each): not on the screen's thread

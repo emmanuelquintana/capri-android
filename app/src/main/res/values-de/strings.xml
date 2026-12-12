@@ -870,6 +870,7 @@
     <string name="profile_icons">Oder eines ihrer Symbole:</string>
     <string name="profile_photo_bad">Das Bild konnte nicht gelesen werden.</string>
     <string name="ai_keys_saved">Gespeicherte Schlüssel:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Diese Schlüssel vergessen</string>
     <string name="tab_funcs">Funktionen</string>
     <string name="funcs_intro">Was sie jeden Tag für dich tut: sie schläft mit dir, erinnert dich an Kurse und kümmert sich um dich.</string>

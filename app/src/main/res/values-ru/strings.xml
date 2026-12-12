@@ -888,6 +888,7 @@
     <string name="profile_icons">Или один из её значков:</string>
     <string name="profile_photo_bad">Не удалось прочитать картинку.</string>
     <string name="ai_keys_saved">Сохранённые ключи:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Забыть эти ключи</string>
     <string name="tab_funcs">Функции</string>
     <string name="funcs_intro">Что она делает для тебя каждый день: спит с тобой, напоминает о занятиях и заботится о тебе.</string>

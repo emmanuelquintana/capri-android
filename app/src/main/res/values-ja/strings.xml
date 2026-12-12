@@ -866,6 +866,7 @@
     <string name="profile_icons">または彼女のアイコン：</string>
     <string name="profile_photo_bad">その画像を読み込めませんでした。</string>
     <string name="ai_keys_saved">保存したキー：\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">これらのキーを削除</string>
     <string name="tab_funcs">機能</string>
     <string name="funcs_intro">毎日あなたのためにすること：一緒に眠り、授業を知らせ、あなたを気づかう。</string>

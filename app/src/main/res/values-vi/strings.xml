@@ -866,6 +866,7 @@
     <string name="profile_icons">Hoặc một biểu tượng của cô ấy:</string>
     <string name="profile_photo_bad">Không đọc được ảnh đó.</string>
     <string name="ai_keys_saved">Khóa đã lưu:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Quên các khóa này</string>
     <string name="tab_funcs">Chức năng</string>
     <string name="funcs_intro">Những gì cô ấy làm cho bạn mỗi ngày: ngủ cùng bạn, nhắc lịch học và chăm sóc bạn.</string>
