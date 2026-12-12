@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.13
+
+- **✨ Neuigkeiten**
+- **Neuigkeiten:** Fotos in den Neuigkeiten sind jetzt zunächst eingeklappt («Foto anzeigen»): antippen zum Aufklappen, das Foto antippen für die Großansicht.
+
 ## 1.15.12
 
 - **🛠 Behobene Fehler**
