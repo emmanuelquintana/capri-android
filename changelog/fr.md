@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.0
+
+- **🛠 Bugs corrigés**
+- **Clés d’IA :** en connectant Gemini, Groq ou NVIDIA, Capri vérifie le même modèle et la même route qu’elle utilisera et explique si le problème vient des droits, du quota, du modèle ou de la région.
+
 ## 1.13.11
 
 - **🛠 Bugs corrigés**

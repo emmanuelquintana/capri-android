@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.0
+
+- **🛠 Behobene Fehler**
+- **KI-Schlüssel:** Beim Verbinden mit Gemini, Groq oder NVIDIA prüft Capri dasselbe Modell und denselben Weg wie beim Chat und erklärt, ob Rechte, Kontingent, Modell oder Region den Fehler verursachen.
+
 ## 1.13.11
 
 - **🛠 Behobene Fehler**

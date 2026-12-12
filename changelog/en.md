@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.0
+
+- **🛠 Bugs fixed**
+- **AI keys:** when connecting Gemini, Groq or NVIDIA, Capri checks the same model and route she will use to talk and explains whether permissions, quota, model or region caused the failure.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

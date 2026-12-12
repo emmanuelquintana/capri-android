@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.0
+
+- **🛠 Errori corretti**
+- **Chiavi IA:** collegando Gemini, Groq o NVIDIA, Capri prova lo stesso modello e percorso che userà per parlare e spiega se il problema riguarda permessi, quota, modello o regione.
+
 ## 1.13.11
 
 - **🛠 Errori corretti**
