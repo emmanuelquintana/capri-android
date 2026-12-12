@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.0
+
+- **🛠 Behobene Fehler**
+- **Spontane Gedanken:** Capri beginnt keinen Satz mehr und bricht ihn ab; sie wartet auf einen vollständigen Satz und lässt genug Zeit zum Beenden.
+
 ## 1.13.11
 
 - **🛠 Behobene Fehler**

@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.0
+
+- **🛠 Errori corretti**
+- **Pensieri spontanei:** Capri non inizia più una frase per interromperla a metà; aspetta una frase completa e lascia tempo sufficiente per terminarla.
+
 ## 1.13.11
 
 - **🛠 Errori corretti**

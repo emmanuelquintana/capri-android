@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.0
+
+- **🛠 Bugs corrigés**
+- **Pensées spontanées :** Capri ne commence plus une phrase pour la couper au milieu ; elle attend une phrase complète et garde assez de temps pour la terminer.
+
 ## 1.13.11
 
 - **🛠 Bugs corrigés**

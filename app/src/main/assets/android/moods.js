@@ -268,6 +268,17 @@ export function moods({ cfg }) {
   const fill = (line) => line
     .replace('{name}', cfg().userName || 'choom')
     .replace('{uptime}', uptime(Date.now() - started, dev.brain?.lang));
+  // Do not send an unfinished spontaneous line to the voice service. Providers and RSS
+  // feeds occasionally return a partial sentence; speaking it makes Capri sound cut off.
+  // If there is a complete sentence, keep it; otherwise the caller retries once/skips it.
+  const completeSpontaneous = (value) => {
+    const text = String(value || '').replace(/\s+/g, ' ').trim();
+    if (!text) return '';
+    if (/[.!?。！？…]$/.test(text)) return text;
+    const end = [...text.matchAll(/[.!?。！？…](?=\s|$)/g)].pop()?.index;
+    return end == null ? '' : text.slice(0, end + 1).trim();
+  };
+  const spontaneousHold = (text, minimum = 6500) => Math.min(24000, Math.max(minimum, text.length * 58 + 1600));
 
   // ---------- bored: you left her alone a while ----------
   const bored = { on: false, next: Date.now() + rand(...BORED_AFTER) * 60000 };
@@ -308,10 +319,12 @@ export function moods({ cfg }) {
     // (1.14.0, Emma: "que Capri siempre tenga noticias del día que dar con voz") often, her thought is a headline of today, out loud
     if (cfg().dailyNews !== false && navigator.onLine !== false && Math.random() < 0.6) {
       const lang = dev.brain?.lang || 'en';
-      const news = await dailyHeadline(lang);
+      // A transiently truncated feed entry is retried once, never spoken as-is.
+      let news = completeSpontaneous(await dailyHeadline(lang));
+      if (!news) news = completeSpontaneous(await dailyHeadline(lang));
       if (news && free()) {
         capri.perform?.(pick(['look', 'curious', 'gaze']), capri.towardCenter?.() || 1);
-        panel.say({ kind: 'info', face: 'look', line: news, hold: Math.min(14000, 6500 + news.length * 60) });
+        panel.say({ kind: 'info', face: 'look', line: news, hold: spontaneousHold(news) });
         send('voice:say', { text: news.replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, ''), lang: { es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU', vi: 'vi-VN', ja: 'ja-JP', de: 'de-DE', it: 'it-IT' }[lang] || 'en-US' });
         return;
       }
@@ -321,7 +334,8 @@ export function moods({ cfg }) {
     const h = new Date().getHours();
     const pool = h >= 6 && h < 10 ? [...w.thoughts, ...w.morning] : h >= 23 || h < 4 ? [...w.thoughts, ...w.night] : w.thoughts;
     capri.perform?.(pick(['look', 'curious', 'gaze']), capri.towardCenter?.() || 1);
-    panel.say({ kind: 'info', face: 'look', line: fill(pick(pool)), hold: 6500 });
+    const line = completeSpontaneous(fill(pick(pool)));
+    if (line) panel.say({ kind: 'info', face: 'look', line, hold: spontaneousHold(line) });
   }
 
   // ---------- her moves on her own: more of them ----------
