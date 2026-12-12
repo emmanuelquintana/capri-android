@@ -10,7 +10,7 @@ import ZIPFoundation
 // ShareActivity.take(): kind (image, video, pdf, doc, file), name, image (JPEG en base64 sin prefijo, como
 // Base64.NO_WRAP en Android) o doc (texto). Mismos límites que ShareActivity.kt: foto a 1280 px en el lado
 // largo, JPEG 80%; PDF: sus primeras 4 páginas, de dos en dos, a 900 px; vídeo: 3 fotogramas; texto y Word
-// hasta 12 000 caracteres. Audio y APK no se portan: se ignoran.
+// hasta 200 000 caracteres (con una vista previa en el globo). Audio y APK no se portan: se ignoran.
 
 /// Un archivo listo para mandar: la etiqueta de tu globo (como en Android) y los datos para SharePending.
 struct SharedItem: Sendable {
@@ -50,7 +50,10 @@ enum Attachments {
     static let pdfPageSide: CGFloat = 900
     static let frameSide: CGFloat = 640
     static let gap: CGFloat = 8
-    static let docChars = 12_000
+    /// Los documentos pequeños se mandan directamente; los largos conservan todo el texto como adjunto.
+    /// El proveedor puede imponer un límite menor y la capa web lo comunica sin truncar silenciosamente.
+    static let inlineDocChars = 12_000
+    static let maxDocumentChars = 200_000
     private static let audioExtensions: Set<String> = [
         "mp3", "m4a", "m4b", "aac", "wav", "ogg", "oga", "opus", "flac", "wma", "amr", "3gp", "mka", "weba",
     ]
@@ -64,6 +67,16 @@ enum Attachments {
             return .failed
         }
         return .item(SharedItem(label: cameraLabel, kind: "image", name: "", image: base64, doc: nil))
+    }
+
+    /// Convierte un pegado largo del cuadro de chat en el mismo adjunto que un .txt.
+    /// Así la interfaz puede mostrar una vista previa y el contenido completo viaja por `share:take`.
+    static func text(_ value: String, name: String = "pegado.txt") -> SharedItem {
+        let text = String(value.prefix(maxDocumentChars))
+        let preview = text.prefix(180).replacingOccurrences(of: "\n", with: " ")
+        let suffix = text.count < value.count ? "…" : ""
+        return SharedItem(label: "📎 \(name) · \(preview)\(suffix)", kind: "doc", name: name,
+                          image: nil, doc: text)
     }
 
     // MARK: - Archivos (📎)
@@ -243,10 +256,10 @@ enum Attachments {
             .replacingOccurrences(of: "&apos;", with: "'")
             .replacingOccurrences(of: "\n{3,}", with: "\n\n", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        return String(text.prefix(docChars))
+        return String(text.prefix(maxDocumentChars))
     }
 
-    /// Un texto plano: sus primeros bytes (3 veces el límite), recortados a 12 000 caracteres.
+    /// Un texto plano: se lee hasta el límite seguro del adjunto, sin cortar en 12 000 caracteres.
     private static func plainText(_ url: URL) -> String? {
         guard let handle = try? FileHandle(forReadingFrom: url) else {
             return nil
@@ -254,11 +267,11 @@ enum Attachments {
         defer {
             try? handle.close()
         }
-        guard let data = try? handle.read(upToCount: docChars * 3) else {
+        guard let data = try? handle.read(upToCount: maxDocumentChars * 3) else {
             return nil
         }
         let text = String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
-        return String(text.prefix(docChars))
+        return String(text.prefix(maxDocumentChars))
     }
 
     /// Lo que parece un archivo que ella no abre (como ShareActivity.fileFacts, en inglés para su IA).
