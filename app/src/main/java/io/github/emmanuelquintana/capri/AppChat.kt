@@ -25,7 +25,7 @@ object AppChat {
         if (svc != null && svc.pageReady) svc.overlay?.emit("app:chat", json)
         else {
             synchronized(pending) { pending.add(json) }
-            if (!CapriService.running) CapriService.start(context.applicationContext)
+            if (!CapriService.running) CapriService.start(context.applicationContext, auto = true)
         }
         return id
     }
