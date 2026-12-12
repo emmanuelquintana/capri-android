@@ -1227,4 +1227,15 @@
     <string name="ears2_yes">Sí, bajarlo</string>
     <string name="ears2_never">No, gracias</string>
     <string name="ears2_auto">Tu reconocimiento de voz pasa al motor nuevo. Se baja por Wi-Fi en segundo plano (unos %1$d MB).</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">Chat principal</string>
+    <string name="conv_untitled">Conversación %1$d</string>
+    <string name="conv_open">Conversaciones</string>
+    <string name="conv_title">Conversaciones</string>
+    <string name="conv_new">Nueva conversación</string>
+    <string name="conv_rename">Cambiar nombre</string>
+    <string name="conv_delete">Borrar</string>
+    <string name="conv_delete_ask">¿Borrar «%1$s»? Se borra lo que se dijo en ella y lo que ella recuerda de esa conversación. No se puede deshacer.</string>
+    <string name="conv_save">Guardar</string>
+    <string name="conv_busy">Espera a que ella responda.</string>
 </resources>
