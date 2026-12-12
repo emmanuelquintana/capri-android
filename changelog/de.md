@@ -13,12 +13,19 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Pinball:** Bewege die Flipper, triff die Bumper und speichere deinen Punktestand.
 - **Chat:** Langer eingefügter Text bleibt vollständig als `pegado.txt` erhalten und wird nicht abgeschnitten.
 - **PDF:** Capri extrahiert Text seitenweise auf dem Gerät; PDFs nur mit Bildern zeigen einen Hinweis und eine Vorschau.
+- **Schlummern, wie du willst:** Beim Schlummern von Erinnerungen und Weckern wählst du die Dauer: 1, 5, 10, 15, 30 Minuten oder eine eigene Zeit, und Capri merkt sie sich.
+- **Minecraft:** ein eigener Bereich, um Bedrock-Add-ons zu starten, deine Kreationen anzusehen und in Minecraft zu öffnen.
+- **Banken:** Capri macht Platz, wenn du die App deiner Bank öffnest: Sie schaltet Bedienungshilfen und Benachrichtigungszugriff kurz aus und beim Verlassen wieder ein (einmalig unter Berechtigungen einrichten).
 
 - **🛠 Behobene Fehler**
 - **Spontane Gedanken:** Capri beginnt keinen Satz mehr und bricht ihn ab; sie wartet auf einen vollständigen Satz und lässt genug Zeit zum Beenden.
 - **KI-Schlüssel:** Beim Verbinden mit Gemini, Groq oder NVIDIA prüft Capri dasselbe Modell und denselben Weg wie beim Chat und erklärt, ob Rechte, Kontingent, Modell oder Region den Fehler verursachen.
 - **Sprachanzeige:** Die Balken sind auf älteren WebViews nicht mehr schwarz und bleiben nicht mehr stehen.
 - **Schlafmodus:** Tippen, der Weckknopf oder „Ich bin wach“ weckt Capri zuverlässig und sie schläft nicht gleich wieder ein.
+- **Minecraft-Add-ons:** Was Capri erstellt, ist jetzt auch zu sehen: Jeder Gegenstand hat sein gezeichnetes Symbol (Schwerter, Äxte, Spitzhacken, Edelsteine, Tränke …), erscheint im Kreativmenü, hat seinen Namen und Blöcke haben ihre Textur. Rezepte werden vor dem Speichern geprüft.
+- **Deine Schlüssel, sicher:** Deine Schlüssel werden verschlüsselt auf deinem Handy gespeichert und gehen beim Schließen von Capri nicht mehr verloren.
+- **Capri verschwindet nicht mehr und öffnet sich nicht von selbst:** Nach «Beenden» öffnet sie sich nicht allein, hinterlässt keine unsichtbare Schicht mehr, die deine Taps schluckt, und startet schlanker.
+- **Mikrofon:** Headsets mit Mikrofon (Bluetooth oder Kabel) und Handys mit sehr leisem Mikrofon, etwa manche Redmi, werden jetzt gut verstanden.
 
 ## 1.15.13
 

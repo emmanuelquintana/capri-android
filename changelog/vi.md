@@ -13,12 +13,19 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Pinball:** điều khiển thanh gạt, bật nảy bóng và lưu điểm.
 - **Chat:** văn bản dài được dán sẽ được giữ nguyên trong `pegado.txt`, không bị cắt.
 - **PDF:** Capri trích xuất văn bản trên thiết bị theo từng trang; PDF chỉ có ảnh sẽ hiện cảnh báo và dùng bản xem trước.
+- **Báo lại theo ý bạn:** khi báo lại lời nhắc hoặc báo thức, bạn chọn thời gian: 1, 5, 10, 15, 30 phút hoặc tùy ý, và Capri nhớ lựa chọn đó.
+- **Minecraft:** một mục riêng để bắt đầu addon Bedrock, xem lại sản phẩm của bạn và mở chúng trong Minecraft.
+- **Ngân hàng:** Capri tránh sang một bên khi bạn mở app ngân hàng: tạm tắt trợ năng và quyền truy cập thông báo, rồi bật lại khi bạn thoát (chỉ cần bật một lần trong Quyền).
 
 - **🛠 Lỗi đã sửa**
 - **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.
 - **Khóa AI:** khi kết nối Gemini, Groq hoặc NVIDIA, Capri kiểm tra đúng mô hình và đường dẫn sẽ dùng để trò chuyện, rồi giải thích lỗi do quyền, hạn mức, mô hình hay khu vực.
 - **Chỉ báo giọng nói:** thanh không còn đen hoặc đứng yên trên WebView cũ.
 - **Chế độ ngủ:** chạm vào Capri, dùng nút đánh thức hoặc nói «mình dậy rồi» sẽ đánh thức cô ấy ổn định và không ngủ lại ngay.
+- **Addon Minecraft:** giờ những gì Capri tạo ra đã hiển thị đúng: mỗi vật phẩm có biểu tượng được vẽ (kiếm, rìu, cuốc, đá quý, thuốc…), xuất hiện trong menu sáng tạo, có tên và khối có kết cấu. Công thức được kiểm tra trước khi lưu addon.
+- **Khóa của bạn được an toàn:** các khóa của bạn được lưu mã hóa trên điện thoại và không còn bị mất khi đóng Capri.
+- **Capri không còn biến mất hay tự mở:** sau khi «Thoát» cô ấy không tự mở lại, không còn để lại lớp vô hình nuốt các cú chạm của bạn và khởi động nhẹ hơn.
+- **Micro:** tai nghe có micro (Bluetooth hoặc có dây) và điện thoại có micro rất nhỏ, như một số máy Redmi, giờ đã nghe rõ.
 
 ## 1.15.13
 

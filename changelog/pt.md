@@ -13,12 +13,19 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Pinball:** mova as palhetas, acerte os rebatedores e guarde sua pontuação.
 - **Chat:** textos longos colados são mantidos completos em `pegado.txt`, sem cortes.
 - **PDF:** a Capri extrai o texto no dispositivo, página a página; PDFs só com imagens mostram um aviso e uma prévia.
+- **Adiar do seu jeito:** ao adiar um lembrete ou um alarme você escolhe quanto tempo: 1, 5, 10, 15, 30 minutos ou o tempo que quiser, e a Capri lembra.
+- **Minecraft:** uma seção própria para começar addons de Bedrock, rever suas criações e abri-las no Minecraft.
+- **Bancos:** a Capri se afasta quando você abre o app do seu banco: desliga por um momento a acessibilidade e o acesso às notificações e liga de novo ao sair (ativado uma só vez em Permissões).
 
 - **🛠 Erros corrigidos**
 - **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.
 - **Chaves de IA:** ao conectar Gemini, Groq ou NVIDIA, a Capri testa o mesmo modelo e caminho que usará para conversar e explica se o erro é de permissão, cota, modelo ou região.
 - **Indicadores de voz:** as barras não ficam mais pretas nem paradas em WebViews antigas.
 - **Modo sono:** tocar na Capri, usar o botão de acordar ou dizer «estou acordado» a desperta sem fazê-la dormir de novo.
+- **Addons de Minecraft:** agora o que a Capri cria aparece: cada item tem seu ícone desenhado (espadas, machados, picaretas, gemas, poções…), aparece no menu criativo, tem seu nome e os blocos têm textura. As receitas são conferidas antes de salvar o addon.
+- **Suas chaves, a salvo:** suas chaves ficam guardadas criptografadas no seu celular e não se perdem mais ao fechar a Capri.
+- **A Capri não some nem abre sozinha:** depois de «Sair» ela não reabre por conta própria, não deixa mais uma camada invisível que engole seus toques e inicia mais leve.
+- **Microfone:** fones com microfone (Bluetooth ou com fio) e celulares com microfone muito baixo, como alguns Redmi, agora são ouvidos bem.
 
 ## 1.15.13
 

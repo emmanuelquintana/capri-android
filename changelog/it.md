@@ -13,12 +13,19 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Pinball:** muovi le palette, colpisci i rimbalzi e salva il punteggio.
 - **Chat:** il testo lungo incollato viene conservato per intero come `pegado.txt`, senza tagli.
 - **PDF:** Capri estrae il testo sul dispositivo pagina per pagina; i PDF solo immagine mostrano un avviso e un’anteprima.
+- **Posticipa a modo tuo:** quando posticipi un promemoria o una sveglia scegli quanto: 1, 5, 10, 15, 30 minuti o il tempo che vuoi, e Capri lo ricorda.
+- **Minecraft:** una sezione tutta sua per iniziare addon Bedrock, rivedere le tue creazioni e aprirle in Minecraft.
+- **Banche:** Capri si fa da parte quando apri l’app della tua banca: spegne un attimo accessibilità e accesso alle notifiche e li riaccende quando esci (si attiva una sola volta da Permessi).
 
 - **🛠 Errori corretti**
 - **Pensieri spontanei:** Capri non inizia più una frase per interromperla a metà; aspetta una frase completa e lascia tempo sufficiente per terminarla.
 - **Chiavi IA:** collegando Gemini, Groq o NVIDIA, Capri prova lo stesso modello e percorso che userà per parlare e spiega se il problema riguarda permessi, quota, modello o regione.
 - **Indicatori vocali:** le barre non sono più nere né bloccate nelle WebView meno recenti.
 - **Modalità sonno:** un tocco, il pulsante di risveglio o «sono sveglio» sveglia Capri senza farla riaddormentare subito.
+- **Addon di Minecraft:** ora ciò che Capri crea si vede: ogni oggetto ha la sua icona disegnata (spade, asce, picconi, gemme, pozioni…), compare nel menu creativo, ha il suo nome e i blocchi hanno la texture. Le ricette vengono controllate prima di salvare l’addon.
+- **Le tue chiavi, al sicuro:** le tue chiavi sono salvate cifrate sul telefono e non si perdono più quando chiudi Capri.
+- **Capri non sparisce più e non si apre da sola:** dopo «Esci» non si riapre da sola, non lascia più uno strato invisibile che si mangia i tocchi e parte più leggera.
+- **Microfono:** le cuffie con microfono (Bluetooth o con filo) e i telefoni con il microfono molto basso, come alcuni Redmi, ora si sentono bene.
 
 ## 1.15.13
 

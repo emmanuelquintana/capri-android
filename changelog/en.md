@@ -13,12 +13,19 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Pinball:** move the flippers, hit bumpers and keep your score.
 - **Chat:** long pasted text is kept in full as `pegado.txt` instead of being cut off.
 - **PDF:** Capri extracts text on the device page by page; image-only PDFs show a clear notice and a preview is used.
+- **Snooze your way:** when you snooze a reminder or an alarm you choose how long: 1, 5, 10, 15, 30 minutes or any time you like, and Capri remembers it.
+- **Minecraft:** a section of its own to start Bedrock addons, review your creations and open them in Minecraft.
+- **Banks:** Capri steps aside when you open your bank’s app: she turns accessibility and notification access off for a moment and back on when you leave (set up once from Permissions).
 
 - **🛠 Bugs fixed**
 - **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.
 - **AI keys:** when connecting Gemini, Groq or NVIDIA, Capri checks the same model and route she will use to talk and explains whether permissions, quota, model or region caused the failure.
 - **Voice indicators:** the bars are no longer black or stuck on older WebViews.
 - **Sleep mode:** tapping Capri, using the wake button, or saying “I’m awake” reliably wakes her without putting her back to sleep.
+- **Minecraft addons:** what Capri makes now shows up: every item has its drawn icon (swords, axes, pickaxes, gems, potions…), appears in the creative menu, has its name and blocks have their texture. Recipes are checked before the addon is saved.
+- **Your keys, safe:** your keys are stored encrypted on your phone and are no longer lost when you close Capri.
+- **Capri no longer vanishes or opens by herself:** after «Quit» she doesn’t reopen on her own, no longer leaves an invisible layer that eats your taps, and starts lighter.
+- **Microphone:** headsets with a mic (Bluetooth or wired) and phones with a very quiet microphone, like some Redmi, are now heard properly.
 
 ## 1.15.13
 

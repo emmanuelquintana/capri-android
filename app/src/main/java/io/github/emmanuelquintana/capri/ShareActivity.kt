@@ -212,36 +212,82 @@ class ShareActivity : Activity() {
         }
     }
 
-    /** Extracts simple PDF text operators locally. Compressed/image-only pages return empty text
-     * and continue through the rendered-preview path, so the user still gets a useful warning. */
+    /** Pulls the readable text out of a PDF on the device: it walks the file's streams (inflating the
+     * compressed ones, a bounded amount) and reads the plain text operators (Tj/TJ). A PDF that keeps its
+     * letters as glyph codes, or only holds pictures, gives back "" and goes through the preview path. */
     private fun pdfText(uri: Uri): String {
-        val raw = runCatching { contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return "" }.getOrDefault(ByteArray(0))
-        if (raw.isEmpty()) return ""
-        val source = raw.toString(Charsets.ISO_8859_1)
-        val pageCount = Regex("/Type\\s*/Page(?:\\s|/|>)").findAll(source).count().coerceAtLeast(1)
-        val maxPages = minOf(pageCount, PDF_MAX_PAGES)
-        // Most uncompressed PDFs store strings before Tj/TJ. This deliberately avoids treating
-        // arbitrary binary as text and never follows streams or external files.
-        val text = StringBuilder()
-        var seenPages = 0
-        var cursor = 0
-        val pageToken = Regex("/Type\\s*/Page(?:\\s|/|>)")
-        while (seenPages < maxPages) {
-            val page = pageToken.find(source, cursor) ?: break
-            val end = pageToken.find(source, page.range.last + 1)?.range?.first ?: source.length
-            val section = source.substring(page.range.last + 1, end)
-            Regex("\\((?:\\\\.|[^\\\\()])*\\)\\s*T[Jj]").findAll(section).forEach { m ->
-                val value = m.value.substringBeforeLast(")").substringAfter("(")
-                    .replace(Regex("\\\\([()\\\\])"), "$1")
-                    .replace(Regex("\\\\n"), "\n").replace(Regex("\\\\r"), "\r")
-                if (value.isNotBlank()) text.append(value).append(' ')
+        val raw = runCatching {
+            contentResolver.openInputStream(uri)?.use { input ->
+                val out = ByteArrayOutputStream()
+                val buf = ByteArray(64 * 1024)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                    if (out.size() > PDF_MAX_BYTES) return ""
+                }
+                out.toByteArray()
             }
-            seenPages++; cursor = end
-            if (text.length >= PDF_MAX_CHARS) break
+        }.getOrNull() ?: return ""
+        val source = raw.toString(Charsets.ISO_8859_1)
+        val text = StringBuilder()
+        val strings = Regex("\\((?:\\\\.|[^\\\\()])*\\)")
+        var cursor = 0
+        var streams = 0
+        while (streams < PDF_MAX_STREAMS && text.length < PDF_MAX_CHARS) {
+            val at = source.indexOf("stream", cursor)
+            if (at < 0) break
+            if (at >= 3 && source.startsWith("end", at - 3)) { cursor = at + 6; continue }
+            var start = at + 6
+            if (start < source.length && source[start] == '\r') start++
+            if (start < source.length && source[start] == '\n') start++
+            val end = source.indexOf("endstream", start)
+            if (end < 0) break
+            val head = source.substring(maxOf(0, at - 400), at)
+            cursor = end + 9
+            val dict = head.substringAfterLast("<<", head)
+            val bytes = raw.copyOfRange(start, end)
+            val content = when {
+                dict.contains("/FlateDecode") -> inflate(bytes) ?: continue
+                dict.contains("/Filter") -> continue
+                else -> bytes
+            }
+            val page = content.toString(Charsets.ISO_8859_1)
+            if (!page.contains("BT") || !page.contains("ET")) continue
+            streams++
+            // [(Hel)-20(lo)] TJ  and  (Hello) Tj
+            Regex("\\[((?:\\\\.|[^\\]])*)\\]\\s*TJ|(\\((?:\\\\.|[^\\\\()])*\\))\\s*Tj").findAll(page).forEach { m ->
+                val chunk = m.groupValues[1].ifEmpty { m.groupValues[2] }
+                val line = StringBuilder()
+                strings.findAll(chunk).forEach { part ->
+                    line.append(Regex("\\\\([0-7]{3})").replace(part.value.substring(1, part.value.length - 1)) { o -> o.groupValues[1].toInt(8).toChar().toString() }
+                        .replace(Regex("\\\\([()\\\\])"), "$1").replace("\\n", "\n").replace("\\r", ""))
+                }
+                if (line.isNotBlank()) text.append(line).append(' ')
+            }
         }
-        val result = text.toString().replace(Regex("[ \\t]+"), " ").replace(Regex("\\n{3,}"), "\n\n").trim()
+        // glyph-code PDFs leave strings of control characters: not words
+        val result = text.toString().replace(Regex("[ \\t]+"), " ").trim()
+        val letters = result.count { it.isLetter() }
+        if (result.length < 20 || letters * 2 < result.length) return ""
         return if (result.length > PDF_MAX_CHARS) result.take(PDF_MAX_CHARS) + "\n[PDF: se alcanzó el límite de texto]" else result
     }
+
+    /** Inflates a PDF stream, never more than PDF_MAX_INFLATED bytes; null when it is not valid data. */
+    private fun inflate(data: ByteArray): ByteArray? = runCatching {
+        val inflater = java.util.zip.Inflater()
+        try {
+            inflater.setInput(data)
+            val out = ByteArrayOutputStream()
+            val buf = ByteArray(32 * 1024)
+            while (!inflater.finished() && out.size() < PDF_MAX_INFLATED) {
+                val n = inflater.inflate(buf)
+                if (n == 0 && (inflater.needsInput() || inflater.needsDictionary())) break
+                out.write(buf, 0, n)
+            }
+            out.toByteArray()
+        } finally { inflater.end() }
+    }.getOrNull()
 
     /** (1.12.0) A Word file's words (its document.xml, paragraphs kept), at most DOC characters. */
     private fun docx(uri: Uri): String {
@@ -458,7 +504,9 @@ class ShareActivity : Activity() {
         private const val GAP = 8
         private const val PAGE = 900
         private const val DOC = 12_000
-        private const val PDF_MAX_PAGES = 20
+        private const val PDF_MAX_STREAMS = 60
+        private const val PDF_MAX_BYTES = 30_000_000
+        private const val PDF_MAX_INFLATED = 2_000_000
         private const val PDF_MAX_CHARS = 80_000
         private const val SOUND = 4_000_000
 
