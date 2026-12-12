@@ -882,6 +882,7 @@
     <string name="profile_icons">Or one of her icons:</string>
     <string name="profile_photo_bad">Couldn\'t read that picture.</string>
     <string name="ai_keys_saved">Keys saved:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Forget these keys</string>
     <string name="tab_funcs">Functions</string>
     <string name="funcs_intro">What she does for you every day: she sleeps with you, reminds you of your classes and looks after you.</string>

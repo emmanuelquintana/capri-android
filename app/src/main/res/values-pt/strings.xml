@@ -881,6 +881,7 @@
     <string name="profile_icons">Ou um dos ícones dela:</string>
     <string name="profile_photo_bad">Não foi possível ler essa imagem.</string>
     <string name="ai_keys_saved">Chaves salvas:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Esquecer estas chaves</string>
     <string name="tab_funcs">Funções</string>
     <string name="funcs_intro">O que ela faz por você todo dia: dorme com você, lembra suas aulas e cuida de você.</string>
