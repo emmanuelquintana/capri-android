@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.0
+
+- **✨ Nouveautés**
+- **Flipper :** bouge les palettes, frappe les bumpers et garde ton score.
+
 ## 1.13.11
 
 - **🛠 Bugs corrigés**

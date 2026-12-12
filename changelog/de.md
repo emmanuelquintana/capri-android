@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.0
+
+- **✨ Neu**
+- **Pinball:** Bewege die Flipper, triff die Bumper und speichere deinen Punktestand.
+
 ## 1.13.11
 
 - **🛠 Behobene Fehler**
