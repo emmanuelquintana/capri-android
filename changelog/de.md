@@ -10,6 +10,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Player:** Springe durch Eingabe einer Zeit (m:ss) direkt zur gewünschten Minute.
 - **Galgenmännchen:** Spiele mit Capri, erhalte Tipps und speichere deinen Punktestand.
 - **Tetris:** Schließe Reihen per Touch oder Tastatur und speichere deinen Punktestand.
+- **Pinball:** Bewege die Flipper, triff die Bumper und speichere deinen Punktestand.
 
 - **🛠 Behobene Fehler**
 - **Spontane Gedanken:** Capri beginnt keinen Satz mehr und bricht ihn ab; sie wartet auf einen vollständigen Satz und lässt genug Zeit zum Beenden.

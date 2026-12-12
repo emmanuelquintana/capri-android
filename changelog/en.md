@@ -10,6 +10,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Player:** jump straight to the minute you want by entering a time (m:ss).
 - **Hangman:** play with Capri, get clues and keep your score.
 - **Tetris:** clear lines with touch or keyboard controls and keep your score.
+- **Pinball:** move the flippers, hit bumpers and keep your score.
 
 - **🛠 Bugs fixed**
 - **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.

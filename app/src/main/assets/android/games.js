@@ -485,6 +485,19 @@ const TETRIS_TEXT = {
 };
 const tetrisText = TETRIS_TEXT[lang] || TETRIS_TEXT.es;
 Object.assign(W, { tetris: tetrisText.name, tetrisHow: tetrisText.how });
+const PINBALL_TEXT = {
+  es: { name: 'Pinball', how: 'Mueve las paletas y mantén la bola en juego.', left: '◀', right: '▶', score: 'Puntos', over: 'Fin de partida' },
+  en: { name: 'Pinball', how: 'Move the flippers and keep the ball alive.', left: '◀', right: '▶', score: 'Score', over: 'Game over' },
+  fr: { name: 'Flipper', how: 'Bouge les palettes et garde la bille en jeu.', left: '◀', right: '▶', score: 'Score', over: 'Fin de partie' },
+  pt: { name: 'Pinball', how: 'Mova as palhetas e mantenha a bola em jogo.', left: '◀', right: '▶', score: 'Pontos', over: 'Fim de jogo' },
+  ru: { name: 'Пинбол', how: 'Двигай ракетками и не дай шару упасть.', left: '◀', right: '▶', score: 'Очки', over: 'Игра окончена' },
+  vi: { name: 'Pinball', how: 'Điều khiển thanh gạt và giữ bóng trong bàn.', left: '◀', right: '▶', score: 'Điểm', over: 'Hết ván' },
+  ja: { name: 'ピンボール', how: 'フリッパーを動かしてボールを守ろう。', left: '◀', right: '▶', score: 'スコア', over: 'ゲームオーバー' },
+  de: { name: 'Pinball', how: 'Bewege die Flipper und halte den Ball im Spiel.', left: '◀', right: '▶', score: 'Punkte', over: 'Spiel vorbei' },
+  it: { name: 'Pinball', how: 'Muovi le palette e tieni la palla in gioco.', left: '◀', right: '▶', score: 'Punti', over: 'Partita finita' },
+};
+const pinballText = PINBALL_TEXT[lang] || PINBALL_TEXT.es;
+Object.assign(W, { pinball: pinballText.name, pinballHow: pinballText.how });
 const fill = (s) => s.replace(/\{name\}/g, you || ({ en: 'you', ru: 'ты', fr: 'toi', pt: 'você', vi: 'bạn', ja: 'あなた', de: 'du', it: 'tu' }[lang] || 'tú')).replace(/,\s*(tú|you|toi|você|ты|bạn|あなた|du|tu)([.!?])/i, '$2');
 
 // her face and her line, at the top
@@ -607,6 +620,7 @@ const GAMES = [
   { id: 'lights', icon: '☼', how: 'lightsHow', run: lightsGame },
   { id: 'hangman', icon: '⌁', how: 'hangmanHow', run: hangman },
   { id: 'tetris', icon: '▦', how: 'tetrisHow', run: tetris },
+  { id: 'pinball', icon: '●', how: 'pinballHow', run: pinball },
 ];
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
 // Ajedrez tiene seis niveles propios; los demás juegos conservan Fácil/Normal/Difícil.
@@ -2905,6 +2919,47 @@ function tetris(box) {
   window.addEventListener('keydown', key); stopGame = () => { clearTimeout(timer); window.removeEventListener('keydown', key); };
   again.addEventListener('click', () => open(GAMES.find((g) => g.id === 'tetris')));
   spawn(); draw(); step();
+}
+
+// 1.16.0 — modest canvas pinball: no images, no physics engine, safe for older phones.
+function pinball(box) {
+  const t = pinballText;
+  const canvas = el('canvas', 'pinball__canvas'); canvas.width = 320; canvas.height = 480;
+  const ctx = canvas.getContext('2d');
+  const status = el('p', 'pinball__status');
+  const controls = el('div', 'pinball__controls');
+  const left = el('button', 'pill', t.left), right = el('button', 'pill', t.right);
+  controls.append(left, right); box.append(canvas, status, controls);
+  let ball = { x: 160, y: 100, vx: 2.1, vy: 1.2 }, score = 0, over = false, raf = 0, leftOn = false, rightOn = false;
+  const flippers = () => ({ l: { x: 78, y: 430, a: leftOn ? -.46 : -.18 }, r: { x: 242, y: 430, a: rightOn ? Math.PI + .46 : Math.PI + .18 } });
+  const set = (which, on) => { if (which === 'l') leftOn = on; else rightOn = on; };
+  [['l', left], ['r', right]].forEach(([which, button]) => { button.addEventListener('pointerdown', () => set(which, true)); button.addEventListener('pointerup', () => set(which, false)); button.addEventListener('pointerleave', () => set(which, false)); });
+  const key = (e) => { if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') { e.preventDefault(); set('l', true); } if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') { e.preventDefault(); set('r', true); } };
+  const keyup = (e) => { if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') set('l', false); if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') set('r', false); };
+  window.addEventListener('keydown', key); window.addEventListener('keyup', keyup);
+  const draw = () => {
+    ctx.fillStyle = '#080a11'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 3; ctx.strokeRect(8, 8, 304, 464);
+    ctx.fillStyle = '#ff2052'; [[80, 115], [240, 170], [145, 210]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill(); });
+    const f = flippers(); ctx.strokeStyle = '#f6ec00'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(f.l.x, f.l.y); ctx.lineTo(f.l.x + Math.cos(f.l.a) * 62, f.l.y + Math.sin(f.l.a) * 62); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(f.r.x, f.r.y); ctx.lineTo(f.r.x + Math.cos(f.r.a) * 62, f.r.y + Math.sin(f.r.a) * 62); ctx.stroke();
+    ctx.fillStyle = '#36ff7a'; ctx.beginPath(); ctx.arc(ball.x, ball.y, 8, 0, Math.PI * 2); ctx.fill();
+    status.textContent = `${t.score}: ${score}${over ? ` · ${t.over}` : ''}`;
+  };
+  const tick = () => {
+    if (over) return;
+    ball.x += ball.vx; ball.y += ball.vy; ball.vy += .045;
+    if (ball.x < 20 || ball.x > 300) { ball.vx *= -1; ball.x = Math.max(20, Math.min(300, ball.x)); }
+    if (ball.y < 20) { ball.vy = Math.abs(ball.vy); score += 5; }
+    [[80, 115], [240, 170], [145, 210]].forEach(([cx, cy]) => { if (Math.hypot(ball.x - cx, ball.y - cy) < 22) { ball.vy = -Math.abs(ball.vy) - .3; ball.vx += (ball.x - cx) * .03; score += 10; } });
+    if (ball.y > 414 && ((leftOn && ball.x < 155) || (rightOn && ball.x > 165))) { ball.vy = -Math.abs(ball.vy) - 1.5; score += 15; }
+    if (ball.y > 475) { over = true; score = Math.max(score, Number(localStorage.getItem('capri.pinball.score') || 0)); localStorage.setItem('capri.pinball.score', String(score)); say('herWin', 'smug'); played('pinball', 'her'); }
+    draw();
+    if (!over && !stillMotion()) raf = requestAnimationFrame(tick);
+  };
+  stopGame = () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', key); window.removeEventListener('keyup', keyup); };
+  draw(); if (!stillMotion()) raf = requestAnimationFrame(tick);
 }
 
 // (1.11.0) opened from the app's Juegos tab: straight into that game

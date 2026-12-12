@@ -82,6 +82,10 @@
     .tetris__status { text-align: center; font: 12px/1.4 var(--font-mono); color: var(--paper-2); }
     .tetris__controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
     .tetris__controls .pill { color: var(--g-cyan); border-color: var(--g-cyan); }
+    .pinball__canvas { display: block; width: min(82vw, 320px); height: auto; margin: 12px auto; border: 1px solid var(--g-cyan); background: #080a11; }
+    .pinball__status { text-align: center; font: 12px/1.4 var(--font-mono); color: var(--paper-2); }
+    .pinball__controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+    .pinball__controls .pill { color: var(--yellow); border-color: var(--yellow); min-height: 42px; }
     /* where she's looking before she decides (brain.js hesitation), and her whispered hint */
     .ttt__cell.is-eye { background: var(--g-panel) url(../capri/assets/capri/capri-face.png) center / 40% no-repeat; opacity: 0.55; animation: eye 520ms ease-in-out; }
     .chess__sq.is-eye { box-shadow: inset 0 0 0 3px rgba(54, 255, 122, 0.75); animation: eye 520ms ease-in-out; }

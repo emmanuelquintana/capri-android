@@ -10,6 +10,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Trình phát:** nhập thời gian (m:ss) để chuyển thẳng đến phút bạn muốn.
 - **Treo cổ:** chơi cùng Capri, nhận gợi ý và lưu điểm.
 - **Tetris:** xóa hàng bằng cảm ứng hoặc bàn phím và lưu điểm.
+- **Pinball:** điều khiển thanh gạt, bật nảy bóng và lưu điểm.
 
 - **🛠 Lỗi đã sửa**
 - **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.

@@ -10,6 +10,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Lettore:** vai direttamente al minuto desiderato inserendo il tempo (m:ss).
 - **Impiccato:** gioca con Capri, ricevi indizi e salva il tuo punteggio.
 - **Tetris:** completa le righe con touch o tastiera e salva il punteggio.
+- **Pinball:** muovi le palette, colpisci i rimbalzi e salva il punteggio.
 
 - **🛠 Errori corretti**
 - **Pensieri spontanei:** Capri non inizia più una frase per interromperla a metà; aspetta una frase completa e lascia tempo sufficiente per terminarla.

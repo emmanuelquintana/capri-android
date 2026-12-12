@@ -10,6 +10,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Player:** vá direto ao minuto desejado digitando o tempo (m:ss).
 - **Forca:** jogue com Capri, receba dicas e guarde sua pontuação.
 - **Tetris:** complete linhas com toque ou teclado e guarde sua pontuação.
+- **Pinball:** mova as palhetas, acerte os rebatedores e guarde sua pontuação.
 
 - **🛠 Erros corrigidos**
 - **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.
