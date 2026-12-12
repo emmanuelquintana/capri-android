@@ -193,6 +193,20 @@ class PageActivity : Activity() {
             }
         }
 
+        /** A page may open another first-party page without exposing arbitrary URLs. */
+        @JavascriptInterface
+        fun openPage(next: String) {
+            if (next !in PAGES || next == page) return
+            runOnUiThread { open(this@PageActivity, next) }
+        }
+
+        /** Opens Minecraft only when the platform has a registered handler; no permission is needed. */
+        @JavascriptInterface
+        fun openMinecraft(): Boolean = runCatching {
+            startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("minecraft://")))
+            true
+        }.getOrDefault(false)
+
         @JavascriptInterface
         fun done() = runOnUiThread { finish() }
     }
@@ -203,7 +217,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "neuro", "circle")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null
