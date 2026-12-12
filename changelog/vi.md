@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.0
+
+- **🛠 Lỗi đã sửa**
+- **Chỉ báo giọng nói:** thanh không còn đen hoặc đứng yên trên WebView cũ.
+
 ## 1.13.11
 
 - **🛠 Lỗi đã sửa**

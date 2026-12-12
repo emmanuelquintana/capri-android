@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.0
+
+- **🛠 Behobene Fehler**
+- **Sprachanzeige:** Die Balken sind auf älteren WebViews nicht mehr schwarz und bleiben nicht mehr stehen.
+
 ## 1.13.11
 
 - **🛠 Behobene Fehler**

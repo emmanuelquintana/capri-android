@@ -906,6 +906,8 @@ body.is-quake { animation: capri-quake 420ms linear; }
   flex: 1;
   max-width: 90px;
   height: 4px;
+  /* Solid fallback first: old Android WebViews ignore color-mix and otherwise leave the bar black. */
+  background: rgba(146, 145, 136, 0.22);
   background: color-mix(in srgb, var(--vc, #929188) 22%, transparent);
   overflow: hidden;
 }
@@ -916,6 +918,13 @@ body.is-quake { animation: capri-quake 420ms linear; }
   width: 3%;
   background: var(--vc, #929188);
   transition: width 0.3s ease-out;
+}
+/* Keep the level visibly alive while a voice is being prepared on WebViews without
+ * color-mix/modern animation support; the first background declaration remains the fallback. */
+.capri-voice-meter:not([hidden]) .cvm-bar i { animation: capri-meter-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes capri-meter-pulse { from { opacity: .72; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .capri-voice-meter:not([hidden]) .cvm-bar i { animation: none; }
 }
 
 /* (1.13.0) a community skin: who drew it and how */

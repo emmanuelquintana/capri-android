@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.0
+
+- **🛠 Bugs fixed**
+- **Voice indicators:** the bars are no longer black or stuck on older WebViews.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.0
+
+- **🛠 Errori corretti**
+- **Indicatori vocali:** le barre non sono più nere né bloccate nelle WebView meno recenti.
+
 ## 1.13.11
 
 - **🛠 Errori corretti**

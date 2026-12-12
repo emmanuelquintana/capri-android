@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.0
+
+- **🛠 Erros corrigidos**
+- **Indicadores de voz:** as barras não ficam mais pretas nem paradas em WebViews antigas.
+
 ## 1.13.11
 
 - **🛠 Erros corrigidos**
