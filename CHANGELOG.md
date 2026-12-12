@@ -13,6 +13,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Addons de Minecraft:** ahora lo que Capri crea sí se ve: cada objeto sale con su ícono dibujado (espadas, hachas, picos, gemas, pociones…), aparece en el menú creativo, trae su nombre y los bloques tienen su textura. Las recetas se revisan antes de guardar el addon.
 - **Comentarios espontáneos:** Capri ya no empieza a decir una frase y la deja a medias; espera una oración completa y conserva tiempo suficiente para terminarla.
 - **Claves de IA:** al conectar Gemini, Groq o NVIDIA Capri comprueba el mismo modelo y ruta que usará para hablar y explica si fallan los permisos, la cuota, el modelo o la región.
+- **Indicadores de voz:** las barras ya no aparecen negras ni se quedan quietas en teléfonos con WebView antiguo.
 
 ## 1.15.13
 
