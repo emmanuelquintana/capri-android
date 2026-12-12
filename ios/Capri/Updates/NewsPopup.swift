@@ -16,6 +16,8 @@ struct NewsFeedItem: Identifiable, Equatable {
     let version: String?
     let progress: Int?
     let eta: String?
+    /// (1.15.12) la foto de la noticia (https)
+    var image: URL? = nil
 
     var id: String { key }
     /// Clave estable de lo visto: título, fecha y versión.
@@ -128,7 +130,8 @@ final class NewsFeedStore: ObservableObject {
                 date: text(o, "date").map { String($0.prefix(10)) },
                 version: text(o, "version"),
                 progress: progress,
-                eta: text(o, "eta")))
+                eta: text(o, "eta"),
+                image: text(o, "image").flatMap { $0.hasPrefix("https://") ? URL(string: $0) : nil }))
         }
         return out
     }
@@ -265,6 +268,18 @@ struct NewsPopup: View {
             }
             if let version = item.version {
                 Text(verbatim: "v\(version)").font(HudFont.mono(11)).foregroundStyle(Hud.paper3)
+            }
+            // (1.15.12, Emma: «no aparece la foto que subí con la URL»)
+            if let image = item.image {
+                AsyncImage(url: image) { phase in
+                    if let picture = phase.image {
+                        picture.resizable().scaledToFit().frame(maxHeight: 220)
+                    } else if phase.error != nil {
+                        EmptyView()
+                    } else {
+                        ProgressView().tint(Hud.paper3)
+                    }
+                }
             }
             if let text = item.text {
                 Text(text)

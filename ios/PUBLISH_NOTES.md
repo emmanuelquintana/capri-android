@@ -1,3 +1,3 @@
-**Noticias.** Una noticia recién publicada ahora aparece al abrir la campanita, y hay un botón para actualizar las noticias a mano.
+**Noticias.** Las noticias ahora muestran su foto.
 
 Lo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.
