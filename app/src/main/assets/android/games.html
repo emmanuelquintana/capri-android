@@ -78,6 +78,10 @@
     .hangman__keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 14px 0; }
     .hangman__keys .pill { min-width: 0; padding: 9px 0; color: var(--g-cyan); border-color: var(--g-cyan); }
     .hangman__keys .pill:disabled { opacity: .3; }
+    .tetris__canvas { display: block; width: min(80vw, 240px); height: auto; margin: 12px auto; border: 1px solid var(--g-cyan); background: #090a0f; image-rendering: pixelated; }
+    .tetris__status { text-align: center; font: 12px/1.4 var(--font-mono); color: var(--paper-2); }
+    .tetris__controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .tetris__controls .pill { color: var(--g-cyan); border-color: var(--g-cyan); }
     /* where she's looking before she decides (brain.js hesitation), and her whispered hint */
     .ttt__cell.is-eye { background: var(--g-panel) url(../capri/assets/capri/capri-face.png) center / 40% no-repeat; opacity: 0.55; animation: eye 520ms ease-in-out; }
     .chess__sq.is-eye { box-shadow: inset 0 0 0 3px rgba(54, 255, 122, 0.75); animation: eye 520ms ease-in-out; }

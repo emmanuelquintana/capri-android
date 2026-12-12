@@ -10,6 +10,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Memoria:** Capri recuerda cuándo te vio, saluda por una ausencia una sola vez y conserva el chat reciente al reiniciar.
 - **Reproductor:** salta directamente al minuto que quieras escribiendo el tiempo (m:ss).
 - **Ahorcado:** juega con Capri, recibe pistas y guarda tu puntuación.
+- **Tetris:** completa líneas con controles táctiles o teclado y guarda tu puntuación.
 
 - **🛠️ Errores corregidos**
 - **Addons de Minecraft:** ahora lo que Capri crea sí se ve: cada objeto sale con su ícono dibujado (espadas, hachas, picos, gemas, pociones…), aparece en el menú creativo, trae su nombre y los bloques tienen su textura. Las recetas se revisan antes de guardar el addon.

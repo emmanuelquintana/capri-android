@@ -9,6 +9,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Bộ nhớ:** Capri nhớ lần cuối gặp bạn, chỉ chào một lần sau khi bạn vắng mặt và giữ cuộc trò chuyện gần đây sau khi khởi động lại.
 - **Trình phát:** nhập thời gian (m:ss) để chuyển thẳng đến phút bạn muốn.
 - **Treo cổ:** chơi cùng Capri, nhận gợi ý và lưu điểm.
+- **Tetris:** xóa hàng bằng cảm ứng hoặc bàn phím và lưu điểm.
 
 - **🛠 Lỗi đã sửa**
 - **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.

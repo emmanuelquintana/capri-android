@@ -9,6 +9,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Mémoire :** Capri se rappelle quand elle t’a vu, te salue une seule fois après une absence et garde le chat récent après le redémarrage.
 - **Lecteur :** va directement à la minute voulue en saisissant le temps (m:ss).
 - **Pendu :** joue avec Capri, reçois des indices et garde ton score.
+- **Tetris :** complète des lignes avec le tactile ou le clavier et garde ton score.
 
 - **🛠 Bugs corrigés**
 - **Pensées spontanées :** Capri ne commence plus une phrase pour la couper au milieu ; elle attend une phrase complète et garde assez de temps pour la terminer.

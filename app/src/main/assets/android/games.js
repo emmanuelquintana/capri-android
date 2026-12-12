@@ -472,6 +472,19 @@ const HANGMAN_TEXT = {
 };
 const gameText = (id) => HANGMAN_TEXT[lang]?.[id] || HANGMAN_TEXT.es[id];
 Object.assign(W, { hangman: gameText('name'), hangmanHow: gameText('how') });
+const TETRIS_TEXT = {
+  es: { name: 'Tetris', how: 'Completa líneas. Usa botones o teclado.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Nivel', score: 'Puntos', over: 'Fin de partida' },
+  en: { name: 'Tetris', how: 'Clear lines. Use buttons or keyboard.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Level', score: 'Score', over: 'Game over' },
+  fr: { name: 'Tetris', how: 'Fais des lignes. Utilise les boutons ou le clavier.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Niveau', score: 'Score', over: 'Fin de partie' },
+  pt: { name: 'Tetris', how: 'Complete linhas. Use botões ou teclado.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Nível', score: 'Pontos', over: 'Fim de jogo' },
+  ru: { name: 'Тетрис', how: 'Собирай линии. Используй кнопки или клавиатуру.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Уровень', score: 'Очки', over: 'Игра окончена' },
+  vi: { name: 'Tetris', how: 'Xóa hàng. Dùng nút hoặc bàn phím.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Cấp', score: 'Điểm', over: 'Hết ván' },
+  ja: { name: 'テトリス', how: 'ラインを消そう。ボタンかキーボードで操作。', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'レベル', score: 'スコア', over: 'ゲームオーバー' },
+  de: { name: 'Tetris', how: 'Vervollständige Reihen. Nutze Tasten oder Tastatur.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Level', score: 'Punkte', over: 'Spiel vorbei' },
+  it: { name: 'Tetris', how: 'Completa le righe. Usa pulsanti o tastiera.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Livello', score: 'Punti', over: 'Partita finita' },
+};
+const tetrisText = TETRIS_TEXT[lang] || TETRIS_TEXT.es;
+Object.assign(W, { tetris: tetrisText.name, tetrisHow: tetrisText.how });
 const fill = (s) => s.replace(/\{name\}/g, you || ({ en: 'you', ru: 'ты', fr: 'toi', pt: 'você', vi: 'bạn', ja: 'あなた', de: 'du', it: 'tu' }[lang] || 'tú')).replace(/,\s*(tú|you|toi|você|ты|bạn|あなた|du|tu)([.!?])/i, '$2');
 
 // her face and her line, at the top
@@ -593,6 +606,7 @@ const GAMES = [
   { id: 'snake', icon: '∿', how: 'snakeHow', run: snakeGame },
   { id: 'lights', icon: '☼', how: 'lightsHow', run: lightsGame },
   { id: 'hangman', icon: '⌁', how: 'hangmanHow', run: hangman },
+  { id: 'tetris', icon: '▦', how: 'tetrisHow', run: tetris },
 ];
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
 // Ajedrez tiene seis niveles propios; los demás juegos conservan Fácil/Normal/Difícil.
@@ -2844,6 +2858,53 @@ function hangman(box) {
   });
   again.addEventListener('click', () => open(GAMES.find((g) => g.id === 'hangman')));
   draw();
+}
+
+// 1.16.0 — small, deterministic Tetris canvas (keyboard and touch), no external assets.
+function tetris(box) {
+  const t = tetrisText;
+  const canvas = el('canvas', 'tetris__canvas');
+  canvas.width = 200; canvas.height = 400;
+  const ctx = canvas.getContext('2d');
+  const status = el('p', 'tetris__status');
+  const controls = el('div', 'tetris__controls');
+  const again = el('button', 'pill', `↻ ${W.again}`);
+  const buttons = [[t.left, 'left'], [t.rotate, 'rotate'], [t.drop, 'drop'], [t.right, 'right']];
+  buttons.forEach(([label, action]) => { const b = el('button', 'pill', label); b.addEventListener('click', () => act(action)); controls.append(b); });
+  box.append(canvas, status, controls, again);
+  const WID = 10, HEI = 20, board = Array.from({ length: HEI }, () => Array(WID).fill(0));
+  const SHAPES = [[[1, 1, 1, 1]], [[1, 1], [1, 1]], [[0, 1, 0], [1, 1, 1]], [[1, 0, 0], [1, 1, 1]], [[0, 0, 1], [1, 1, 1]], [[1, 1, 0], [0, 1, 1]], [[0, 1, 1], [1, 1, 0]]];
+  let piece, x, y, score = 0, level = 1, lines = 0, over = false, timer = 0;
+  const colors = ['#00f0ff', '#f6ec00', '#b56cff', '#ff2052', '#ff8a32', '#36ff7a', '#33aaff'];
+  const rotate = (p) => p[0].map((_, i) => p.map((row) => row[i]).reverse());
+  const collide = (p, px, py) => p.some((row, yy) => row.some((v, xx) => v && (board[py + yy]?.[px + xx] || px + xx < 0 || px + xx >= WID || py + yy >= HEI)));
+  const spawn = () => { piece = SHAPES[Math.floor(Math.random() * SHAPES.length)].map((r) => r.slice()); x = Math.floor((WID - piece[0].length) / 2); y = 0; if (collide(piece, x, y)) end(); };
+  const draw = () => {
+    ctx.fillStyle = '#090a0f'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const cell = canvas.width / WID;
+    ctx.strokeStyle = 'rgba(0,240,255,.12)';
+    for (let i = 0; i <= WID; i++) { ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, canvas.height); ctx.stroke(); }
+    for (let i = 0; i <= HEI; i++) { ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(canvas.width, i * cell); ctx.stroke(); }
+    board.forEach((row, yy) => row.forEach((v, xx) => { if (v) { ctx.fillStyle = colors[v - 1]; ctx.fillRect(xx * cell + 1, yy * cell + 1, cell - 2, cell - 2); } }));
+    if (piece) piece.forEach((row, yy) => row.forEach((v, xx) => { if (v) { ctx.fillStyle = colors[(piece.length + piece[0].length) % colors.length]; ctx.fillRect((x + xx) * cell + 1, (y + yy) * cell + 1, cell - 2, cell - 2); } }));
+    status.textContent = `${t.level}: ${level} · ${t.score}: ${score}${over ? ` · ${t.over}` : ''}`;
+  };
+  const clearLines = () => { let n = 0; for (let yy = HEI - 1; yy >= 0; yy--) if (board[yy].every(Boolean)) { board.splice(yy, 1); board.unshift(Array(WID).fill(0)); n++; yy++; } if (n) { lines += n; score += [0, 100, 300, 500, 800][n] * level; level = Math.min(10, 1 + Math.floor(lines / 10)); } };
+  const lock = () => { piece.forEach((row, yy) => row.forEach((v, xx) => { if (v) board[y + yy][x + xx] = ((piece.length + piece[0].length) % colors.length) + 1; })); clearLines(); spawn(); };
+  const step = () => { if (over) return; if (!collide(piece, x, y + 1)) y++; else lock(); draw(); timer = setTimeout(step, Math.max(90, 650 - level * 55)); };
+  function act(action) {
+    if (over) return;
+    if (action === 'left' && !collide(piece, x - 1, y)) x--;
+    if (action === 'right' && !collide(piece, x + 1, y)) x++;
+    if (action === 'drop') while (!collide(piece, x, y + 1)) y++;
+    if (action === 'rotate') { const r = rotate(piece); if (!collide(r, x, y)) piece = r; }
+    draw();
+  }
+  function end() { over = true; clearTimeout(timer); score = Math.max(score, Number(localStorage.getItem('capri.tetris.score') || 0)); localStorage.setItem('capri.tetris.score', String(score)); say('herWin', 'smug'); played('tetris', 'her'); draw(); }
+  const key = (e) => { const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'drop', ArrowUp: 'rotate', ' ': 'drop' }; if (map[e.key]) { e.preventDefault(); act(map[e.key]); } };
+  window.addEventListener('keydown', key); stopGame = () => { clearTimeout(timer); window.removeEventListener('keydown', key); };
+  again.addEventListener('click', () => open(GAMES.find((g) => g.id === 'tetris')));
+  spawn(); draw(); step();
 }
 
 // (1.11.0) opened from the app's Juegos tab: straight into that game

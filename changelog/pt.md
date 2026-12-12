@@ -9,6 +9,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Memória:** Capri lembra quando te viu, dá oi só uma vez depois de uma ausência e mantém o chat recente após reiniciar.
 - **Player:** vá direto ao minuto desejado digitando o tempo (m:ss).
 - **Forca:** jogue com Capri, receba dicas e guarde sua pontuação.
+- **Tetris:** complete linhas com toque ou teclado e guarde sua pontuação.
 
 - **🛠 Erros corrigidos**
 - **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.

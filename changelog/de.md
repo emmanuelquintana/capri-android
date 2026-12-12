@@ -9,6 +9,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Gedächtnis:** Capri merkt sich, wann sie dich gesehen hat, begrüßt dich nach einer Abwesenheit nur einmal und behält den letzten Chat nach dem Neustart.
 - **Player:** Springe durch Eingabe einer Zeit (m:ss) direkt zur gewünschten Minute.
 - **Galgenmännchen:** Spiele mit Capri, erhalte Tipps und speichere deinen Punktestand.
+- **Tetris:** Schließe Reihen per Touch oder Tastatur und speichere deinen Punktestand.
 
 - **🛠 Behobene Fehler**
 - **Spontane Gedanken:** Capri beginnt keinen Satz mehr und bricht ihn ab; sie wartet auf einen vollständigen Satz und lässt genug Zeit zum Beenden.
