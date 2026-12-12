@@ -91,19 +91,29 @@ tap "siguiente"; sleep 2
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
 tap "iniciar"; sleep 3
 tap "ahora no"; sleep 1
-adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub player >/dev/null
+adb shell am start -n $PKG/.MainActivity --ei tab 6 >/dev/null
+shot y00-settings-menu 4
+tap "reproductor"
 shot y01-player-top 4
 for i in 1 2 3 4 5 6; do
   adb shell input swipe 500 1600 500 900 600
   shot "y02-player-scroll-$i" 2
 done
-tapdown "google client id" 8
+adb shell input tap 384 728
 sleep 1
 adb shell input text "123456789012-abcdefghijklmnopqrstuvwxyz123456.apps.googleusercontent.com"
-shot y03-client-typed 2
+sleep 1
+shot y03a-client-typed 2
 adb shell input keyevent KEYCODE_BACK
 sleep 1
-tapdown "cómo conectar youtube music ›" 8
+adb shell input tap 384 872
+sleep 1
+adb shell input text "GOCSPXabcdefghijklmnopqrstuvwxyz12"
+sleep 1
+adb shell input keyevent KEYCODE_BACK
+sleep 1
+shot y03-both-typed 2
+adb shell input tap 540 1124
 shot y04-guide-1 3
 adb shell input swipe 500 1600 500 900 600
 shot y05-guide-2 2
