@@ -1,0 +1,167 @@
+# Changelog (Tiếng Việt)
+
+Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
+
+## 1.16.0
+
+- **✨ Tính năng mới**
+- **Chat:** văn bản dài được dán sẽ được giữ nguyên trong `pegado.txt`, không bị cắt.
+
+## 1.13.11
+
+- **🛠 Lỗi đã sửa**
+- **Tủ đồ và cửa hàng:** Capri nổi không còn vẽ đè lên (gần như trong suốt và lẫn với skin) khi chúng đang mở.
+- **Skin Giáng sinh:** áo len và ủng màu nâu của bộ Tuần lộc (và đồ nâu khác) không còn bị đổi thành đỏ lấp lánh.
+- **Skin cộng đồng:** nếu skin được đổi trong cửa hàng, điện thoại sẽ tải bản mới thay vì giữ bản cũ.
+- **Skin cộng đồng:** skin một tay không còn để thừa mảnh vai bên cạnh cánh tay sao chép.
+- **Cánh tay sao chép:** ở mọi trang phục, cánh tay nay chạm tới thân người, không còn khe hở ở vai (tủ đồ và Capri nổi).
+- **Skin:** nút «Làm mới skin của tôi» trong cửa hàng; sau mỗi lần cập nhật, ứng dụng tải lại skin của bạn và xóa dữ liệu đã lưu.
+- **Skin cộng đồng:** nếu skin có mắt nhưng có lỗ bên dưới (như Pegasus), giờ nó được lấp bằng nền tối khuôn mặt của Capri thay vì trong suốt.
+- **Tùy chỉnh:** vòng quay tủ đồ hiển thị trang phục với cánh tay liền thân và độ sáng như thường lệ (bộ Giáng sinh trước đó trông tối).
+- **Vệ tinh:** Capri lại giơ tay lên vệ tinh, kể cả với skin hai tay.
+
+## 1.13.10
+
+- **🛠 Lỗi đã sửa**
+- **Skin:** ở ảnh thu nhỏ trong tủ đồ và cửa hàng, tóc và mũ không còn bị cắt ở trên hay hai bên.
+- **Trình phát:** không còn báo «0 bài» khi bạn đã có nhạc; số bài cập nhật khi danh sách tải xong.
+
+## 1.13.9
+
+- **🛠 Lỗi đã sửa**
+- **Chỉ giọng của tôi:** sau khi «Quên giọng của tôi», Capri học lại giọng bạn bằng bất kỳ câu dài nào, báo đã học được bao nhiêu (1/3…) và khi nào xong.
+
+## 1.13.8
+
+- **✨ Tính năng mới**
+- **Chế độ live: kiểm tra kết nối:** một nút trong Cài đặt để Capri nói to xem chat buổi live của bạn có kết nối không, hoặc vì sao không.
+- **Chế độ live: chỉ những gì bạn muốn:** chọn một tiền tố (ví dụ `#`) để cô ấy chỉ trả lời bình luận bắt đầu bằng nó, và nghe ai: mọi người, người điều hành, người đăng ký hoặc người theo dõi (trên Twitch, Kick và YouTube).
+- **Kick trong chế độ live:** dán liên kết kênh Kick, không cần khóa, và Capri đọc chat của nó.
+- **🛠 Đã sửa lỗi**
+- **TikTok trong chế độ live:** TikTok không cho đọc chat nếu không có khóa, nên Capri đọc bình luận hiện trên màn hình của bạn. Trước đây cô ấy không đọc gì và nói bạn không phát trực tiếp.
+
+## 1.13.7
+
+- **🛠 Đã sửa lỗi**
+- **Tin nhắn dài:** Capri giờ đọc trọn các tin nhắn dài trong chat (trước đây cô ấy dừng sau vài câu đầu).
+- **Số:** các số như 1.234 hay 3,5 được đọc thành một số và không còn bị cắt đôi.
+- **Giọng Capri:** nếu kết nối chập chờn một lúc, cô ấy thử lại thay vì cắt câu trả lời hay tạm đổi sang giọng điện thoại.
+- **Micrô:** Capri nghe rõ hơn giọng nhỏ hoặc ở xa.
+
+## 1.13.6
+
+- **🛠 Đã sửa lỗi**
+- **Nhìn màn hình ngay:** giờ chụp đúng màn hình bạn đang ở, không phải menu của Capri; thời gian chờ bạn chọn tính sau khi cấp quyền chụp, và Capri đợi hộp thoại đóng lại rồi mới chụp.
+- **Âm thanh của ứng dụng khác:** sticker có tiếng của WhatsApp và các âm thanh ngắn khác không còn bị tắt tiếng khi Capri mở micrô.
+- **“Chỉ giọng của tôi”:** khi Capri chưa biết giọng bạn, cô ấy trả lời mọi người bình thường (không còn im lặng) và hướng dẫn bạn một lần cách dạy giọng.
+
+## 1.13.5
+
+- **🛠 Đã sửa lỗi**
+- **Skin cộng đồng:** các skin đã có đủ hai tay không còn bị thêm cánh tay thứ ba; chúng hiển thị đúng như đã vẽ.
+
+## 1.13.4
+
+- **🛠 Đã sửa lỗi**
+- **“Oye Capri” không còn tự bịa lệnh:** khi có tiếng ồn hay video chạy nền, cô ấy không còn viết ra những thứ như “báo thức báo thức báo thức” hay làm điều bạn không yêu cầu.
+- **“Chỉ giọng của tôi”:** giờ bạn dạy cô ấy giọng của mình có chủ đích (nói “Capri, xin chào” 3 lần, khi không có TV hay video phát) và cô ấy không còn học giọng trong video; khi chưa biết bạn, cô ấy bỏ qua mọi người. Ai đã bật thì dạy lại giọng một lần.
+- **Câu nói trọn vẹn:** ngừng một chút giữa câu không còn làm mất phần phía sau.
+- **Ứng dụng khác khi Capri đang bật:** âm thanh của ứng dụng khác và sticker có tiếng của WhatsApp nghe được trở lại.
+- **Cuộc gọi và Android Auto:** Capri nhả micrô ngay khi có cuộc gọi đến hoặc bạn gọi đi, và khi xe được kết nối; không còn tiếng bị đôi hay người kia nghe lại giọng mình.
+- **Âm nhạc:** “mở ứng dụng nhạc của tôi” đã dùng được, và “phát nhạc của…” dùng ứng dụng nhạc bạn đã chọn thay vì mở YouTube. Giờ chỉ còn một cài đặt.
+- **Skin của cộng đồng:** skin tóc đỏ như Ichigo không còn đầy chấm trắng hay đổi màu; trông đúng như được vẽ.
+- **Chiếu lên TV:** dùng được với mọi TV, kể cả TV chỉ phản chiếu màn hình điện thoại (Smart View, Chromecast): khuôn mặt cô ấy chiếm cả màn hình, và có nút “Kết nối với TV”.
+- **AI bận:** thông báo khi AI miễn phí quá tải giờ giải thích chuyện gì xảy ra và nên làm gì (đợi vài giây hoặc kết nối khóa miễn phí của riêng bạn).
+- **Khoanh để tìm:** nếu Capri chưa nhìn được màn hình, giờ cô ấy báo cho bạn và xin quyền thay vì không làm gì.
+
+## 1.13.3
+
+- **🛠 Đã sửa lỗi**
+- **Bài hát và âm thanh trong chat:** giờ bạn có thể gửi cho cô ấy bất kỳ bài hát nào (MP3, M4A, FLAC, OGG…), dung lượng nào cũng được, và cô ấy sẽ nghe; trước đây cô ấy báo không đọc được loại tệp đó.
+- **Nhìn màn hình của mình:** nút trong chat hoạt động trở lại; trước đây nó chuyển sang màu xanh và không có gì xảy ra.
+- **Tab Nhạc:** khi thêm bài hát, bộ chọn tệp giờ cũng hiện những bài mà điện thoại lưu dưới loại âm thanh khác.
+- **Toàn bộ thư viện:** tất cả bài hát đều hiện ra, không chỉ 60 bài đầu; có nút ở dưới để xem thêm.
+
+## 1.13.2
+
+- **🛠 Đã sửa lỗi**
+- **Tủ đồ:** váy gothic giờ hiển thị đầy đủ ở bên phải; trước đây thiếu một phần chân váy.
+- **Skin một tay:** khi mặc skin như Ichigo, tay áo của cánh tay thứ hai giờ rộng bằng tay áo cánh tay đầu.
+
+## 1.13.1
+
+- **🛠 Đã sửa lỗi**
+- **Cửa hàng cộng đồng:** các skin chỉ có một cánh tay, như Ichigo, giờ hiển thị đủ hai tay trong cửa hàng.
+- **Skin có đủ hai tay:** nếu người vẽ đã vẽ cả hai bàn tay, Capri giữ nguyên và không thêm một bàn tay thừa (trong cửa hàng và khi mặc).
+- **Làm mới cửa hàng:** kéo xuống trong cửa hàng cộng đồng để tải lại danh sách.
+
+## 1.13.0
+
+- **✨ Tính năng mới**
+- **Cửa hàng skin của cộng đồng:** Cá nhân hóa giờ có các skin do cộng đồng làm. Mỗi skin cho biết ai thiết kế và vẽ tay hay làm bằng AI; thả tim, sắp theo được bình chọn nhiều nhất hoặc mới nhất, tìm theo tên và thêm skin bạn thích (chỉ tải skin đó). Bạn đã vẽ một skin? Gửi qua biểu mẫu trên web, mở từ cửa hàng.
+- **Chế độ Giáng sinh (tùy chọn):** tuyết, đèn nhấp nháy và những câu chúc Giáng sinh bằng giọng của cô ấy. Sau khi cập nhật, cô ấy sẽ hỏi bạn có muốn bật không.
+- **Tủ đồ được làm mới:** bốn bộ đồ Giáng sinh mới (áo len, tuần lộc, ông già Noel và kẹp hạt dẻ), phụ kiện Giáng sinh cho mọi bộ, hiệu ứng chuyển động (tuyết, đèn, sao, trái tim, cánh hoa, mưa mã và glitch), bộ lọc theo danh mục và nhãn «Mới».
+- **3 trò chơi nhỏ mới:** Bắt quà, Gộp số và Đua xúc xắc.
+- **Trình quét bảo mật (Chức năng):** kiểm tra ứng dụng và tệp bạn chọn mà không cần quyền nguy hiểm. Cảnh báo các dấu hiệu đáng ngờ và, với khóa VirusTotal miễn phí của bạn, hỏi xem các trình quét quen thuộc có gắn cờ không (chỉ gửi dấu vân tay, không bao giờ gửi tệp). Không xóa hay chặn gì và không phải phần mềm diệt virus đầy đủ.
+- **Tìm kiếm và menu gọn gàng hơn:** ở trên cùng có thanh tìm kiếm tìm bất kỳ cài đặt, chức năng, lệnh hay bộ đồ nào và đưa bạn đến thẳng đó. Các màn hình dài mặc định thu gọn và «Lệnh» nằm trong Có gì mới.
+- **Cô ấy hiểu bạn tốt hơn nhiều:** sửa các lệnh nghe nhầm («maja el volumen»), hiểu nhiều cách nói hơn và xử lý tiếng ồn tốt hơn. Tùy chọn: mô hình Whisper trên đám mây (dùng khóa Groq hoặc OpenAI của bạn) cho những gì bạn nhờ sau khi gọi tên cô ấy.
+- **Nói chuyện trực tiếp:** nút 🎙 trong Chat cho phép bạn trò chuyện với Capri như đang gọi điện, và bạn có thể ngắt lời cô ấy. Chọn micro và nơi phát giọng nói (loa hoặc tai nghe).
+- **Giọng nói nhanh hơn và 200 câu mới bằng giọng của cô ấy** (55 câu Giáng sinh), bằng tiếng Tây Ban Nha và tiếng Anh; tự tải khi bạn mở ứng dụng.
+- **Mọi thứ bằng giọng nói:** nhà thông minh với Home Assistant («tắt đèn đi»), báo thức và hẹn giờ, cuộc gọi, tin tức trong ngày và thời tiết.
+- **Khoanh vùng để tìm kiếm và ảnh trong chat:** khoanh một thứ trên màn hình hoặc gửi ảnh, Capri sẽ cho biết đó là gì, dịch hoặc gửi sang Google Lens.
+- **Tài khoản lưu nhiều hơn:** skin cộng đồng, chế độ Giáng sinh và cài đặt của bạn đi theo sang thiết bị khác.
+- **Âm nhạc:** trình phát được làm mới với danh sách Spotify và âm thanh trong máy; tìm bài hát trên TIDAL và Deezer.
+- **GPT Live (giọng nói thời gian thực, dùng khóa OpenAI của bạn):** bạn nói chuyện thành tiếng với Capri theo thời gian thực và có thể ngắt lời bất cứ lúc nào. Chỉ bắt đầu khi bạn yêu cầu.
+- **Và nhiều hơn nữa:** hỗ trợ Chromebook, cách cô ấy xưng hô với bạn (đại từ và tính cách), tạm dừng nhanh, đọc thông báo thành tiếng, chiếu sang màn hình khác, giọng ElevenLabs và chế độ Siêu nhẹ tự động trên điện thoại yếu.
+- **🛠️ Đã sửa lỗi**
+- Ứng dụng ít tự đóng hơn và đã có thể chấp nhận quyền ghi màn hình.
+- Biểu tượng của ứng dụng đã gỡ không còn lơ lửng trên màn hình.
+- Giọng nói loại bỏ âm thanh bị hỏng trước khi phát.
+
+## 1.12.4
+
+- **🛠️ Lỗi đã sửa**
+- **Cài được trên nhiều điện thoại hơn:** đã sửa thông báo «Chưa cài đặt ứng dụng vì gói có vẻ không hợp lệ». Tệp của Capri giờ chỉ khoảng 55 MB thay vì 87, nên tải nhanh hơn và khó bị đứt giữa chừng hơn.
+- **Cập nhật từ ứng dụng:** nếu mạng bị ngắt giữa chừng, việc tải sẽ tiếp tục từ chỗ đã dừng, và Capri kiểm tra tệp đã đầy đủ trước khi mở trình cài đặt. Không còn tải hai lần cùng lúc.
+
+## 1.12.3
+
+- **✨ Có gì mới**
+- **Nút “Dán”:** ở mọi chỗ bạn nhập khóa (AI của bạn, Fish Audio) hay ID giọng, giờ có nút “Dán” bên cạnh để dán thứ bạn đã sao chép chỉ với một chạm.
+
+## 1.12.2
+
+- **🛠️ Lỗi đã sửa**
+- **Ngôn ngữ:** khi kết nối AI hoặc lấy lại bản sao từ tài khoản, ứng dụng và Capri không còn tự đổi sang ngôn ngữ khác.
+- **Cài đặt của bạn:** bản sao từ PC hoặc điện thoại khác không còn đổi kích thước, giọng nói hay chế độ của máy này, và những gì bạn lưu khi cô ấy đang khởi động không còn bị mất.
+- **Chế độ DeX:** trên màn hình ngoài, Capri, các thẻ và khung chat của cô ấy giờ hiển thị kích thước bình thường (trước đây rất to).
+
+## 1.12.1
+
+- **🛠️ Lỗi đã sửa**
+- **Tải giọng cô ấy:** các câu nói và hồ sơ giọng đã tải được trở lại (trước đây hiện «No se pudo: size»).
+- **Câu bị cắt:** các câu đã ghi âm không còn mất phần đầu, và những câu nghe chưa đúng đã được ghi lại.
+- **Hướng dẫn giọng nói:** thẻ không còn tràn khỏi màn hình hay che thứ nó chỉ cho bạn, và nút Quay lại sẽ đóng nó.
+
+## 1.12.0
+
+- **✨ Có gì mới**
+- **Giọng trên mây của cô ấy (Fish Audio):** với khóa Fish Audio của bạn (mô hình miễn phí là đủ), cô ấy nói bằng giọng thật bằng tiếng Tây Ban Nha, Anh, Bồ Đào Nha và Nhật.
+- **Biết giọng nào đang nói:** dưới mỗi câu trả lời, một màu cho bạn biết: xanh dương là đám mây, xanh lá là giọng của cô ấy trên điện thoại, vàng là câu thu sẵn và xám là giọng của điện thoại bạn.
+- **Nói sớm hơn:** cô ấy bắt đầu nói khi vẫn đang viết câu trả lời.
+- **«Này Capri» không tiếng bíp:** cô ấy nghe tên mình ngay trong điện thoại, không gửi gì lên mạng, và có thể học chỉ nghe lời bạn.
+- **Tài khoản của bạn:** đăng nhập bằng Google hoặc email, đoạn chat, trí nhớ của cô ấy và cài đặt tự lưu và chuyển sang điện thoại khác của bạn.
+- **Hồ sơ của bạn:** ảnh hoặc biểu tượng và tên của bạn, cả bên cạnh tin nhắn của bạn.
+- **Hữu ích hơn:** gửi cho cô ấy PDF, Word hoặc âm thanh, hỏi bài hát đang phát là gì, nhờ trả lời tin nhắn, tin tức trong ngày hoặc tìm trong chat.
+- **Chọn AI và mô hình:** lưu nhiều khóa và chọn mô hình cho từng khóa. Nếu một AI bị đầy, cô ấy tự chuyển sang AI khác.
+- **Tab Chức năng:** chế độ ngủ, lịch học và những gì chăm sóc bạn, ở một chỗ. Phần cài đặt gọn gàng hơn.
+- **Tạo Capri của riêng bạn:** tải thiết kế của cô ấy, vẽ trang phục và gửi từ Tùy chỉnh.
+- **4 ngôn ngữ mới:** tiếng Việt, Nhật, Đức và Ý.
+- **Và còn nữa:** hai widget, ba trò chơi nhỏ, lắc cô ấy là cô ấy chóng mặt, gương mặt mới khi xem điện thoại, và Emma trên TikTok và X.
+- **🛠️ Lỗi đã sửa**
+- **Micrô:** «Này Capri» giờ nghe được câu hỏi sau tên cô ấy, và nhường micrô khi gọi điện hoặc ghi âm tin nhắn thoại.
+- **Giọng của cô ấy:** không còn im giữa chừng, câu thu sẵn phát lại được và nghe được trong bản quay màn hình.
+- **Nếu giọng trên mây lỗi,** cô ấy báo lý do và tiếp tục bằng giọng khác.
+- **Nhẹ hơn:** ít tốn pin và ít nóng hơn trên điện thoại đơn giản hoặc cũ.
+- **Điện thoại 32-bit:** cài đặt được trở lại.
+- **Trang phục và màn hình:** không còn tay đôi hay quần áo lẫn lộn, màn hình toàn phần được căn đúng.

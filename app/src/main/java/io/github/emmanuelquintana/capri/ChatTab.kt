@@ -514,7 +514,9 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             return
         }
         field.setText("")
-        bubble(text, true, null)
+        // Keep the full value for AppChat, but make a large paste readable as an attachment chip.
+        val shown = if (text.length > 2000) "📎 pegado.txt\n${text.take(700)}${if (text.length > 700) "…" else ""}" else text
+        bubble(shown, true, null)
         Conversations.autoName(a, Conversations.active(a), text)
         showConv()
         val wasOn = CapriService.running

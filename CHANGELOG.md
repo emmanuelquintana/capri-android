@@ -13,6 +13,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Tetris:** completa líneas con controles táctiles o teclado y guarda tu puntuación.
 - **Pinball:** mueve las paletas, golpea los rebotes y guarda tu puntuación.
 - **Minecraft:** una sección propia para empezar addons de Bedrock, revisar tus creaciones y abrirlas en Minecraft.
+- **Chat:** puedes pegar textos largos completos; Capri los conserva como `pegado.txt` en lugar de recortarlos.
 
 - **🛠️ Errores corregidos**
 - **Addons de Minecraft:** ahora lo que Capri crea sí se ve: cada objeto sale con su ícono dibujado (espadas, hachas, picos, gemas, pociones…), aparece en el menú creativo, trae su nombre y los bloques tienen su textura. Las recetas se revisan antes de guardar el addon.

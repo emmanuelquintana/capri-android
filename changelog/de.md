@@ -1,0 +1,167 @@
+# Changelog (Deutsch)
+
+Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
+
+## 1.16.0
+
+- **✨ Neu**
+- **Chat:** Langer eingefügter Text bleibt vollständig als `pegado.txt` erhalten und wird nicht abgeschnitten.
+
+## 1.13.11
+
+- **🛠 Behobene Fehler**
+- **Kleiderschrank und Shop:** Die schwebende Capri wird nicht mehr darüber gezeichnet (durchsichtig und mit den Skins vermischt), solange sie offen sind.
+- **Weihnachts-Skins:** Der braune Pullover und die Stiefel des Rentier-Outfits (und andere braune Kleidung) werden nicht mehr rot und glitzernd.
+- **Community-Skins:** Wird ein Skin im Shop geändert, lädt dein Handy den neuen herunter, statt den alten zu behalten.
+- **Community-Skins:** Einhand-Skins lassen neben dem gespiegelten Arm kein überzähliges Schulterstück mehr zurück.
+- **Gespiegelter Arm:** bei allen Outfits reicht der Arm jetzt bis zum Körper, ohne Lücke an der Schulter (Kleiderschrank und schwebende Capri).
+- **Skins:** Knopf «Meine Skins aktualisieren» im Shop; nach jedem Update lädt die App deine Skins neu und leert, was sie gespeichert hatte.
+- **Community-Skins:** Hat ein Skin Augen, aber darunter ein Loch (wie Pegasus), wird es jetzt mit Capris dunkler Gesichtsbasis gefüllt statt durchsichtig zu sein.
+- **Anpassen:** Das Kleiderschrank-Karussell zeigt die Outfits mit am Körper anliegendem Arm und gewohnter Helligkeit (das weihnachtliche wirkte matt).
+- **Satellit:** Capri hebt die Hand zum Satelliten wieder, auch mit Zwei-Hand-Skins.
+
+## 1.13.10
+
+- **🛠 Behobene Fehler**
+- **Skins:** In den Vorschaubildern von Kleiderschrank und Shop werden Haare und Hut oben und an den Seiten nicht mehr abgeschnitten.
+- **Player:** Er zeigt nicht mehr „0 Titel“, obwohl Musik da ist; die Zahl aktualisiert sich nach dem Laden der Liste.
+
+## 1.13.9
+
+- **🛠 Behobene Fehler**
+- **Nur meine Stimme:** Nach „Meine Stimme vergessen“ lernt Capri deine Stimme mit jedem langen Satz neu, zeigt den Fortschritt (1 von 3…) und meldet, wann sie fertig ist.
+
+## 1.13.8
+
+- **✨ Neu**
+- **Live-Modus: Verbindung prüfen:** Ein Knopf in den Einstellungen, damit Capri dir laut sagt, ob der Chat deines Lives verbunden ist – oder warum nicht.
+- **Live-Modus: nur, was du willst:** Wähle ein Präfix (z. B. `#`), damit sie nur auf Kommentare antwortet, die damit beginnen, und wem sie zuhört: allen, Moderatoren, Abonnenten oder Followern (bei Twitch, Kick und YouTube).
+- **Kick im Live-Modus:** Füge den Link deines Kick-Kanals ein, ohne Schlüssel, und Capri liest den Chat.
+- **🛠 Behobene Fehler**
+- **TikTok im Live-Modus:** TikTok erlaubt das Lesen seines Chats nicht ohne Schlüssel, also liest Capri die Kommentare auf deinem Bildschirm. Vorher las sie nichts und sagte, du seist nicht live.
+
+## 1.13.7
+
+- **🛠 Behobene Fehler**
+- **Lange Nachrichten:** Capri liest lange Chat-Nachrichten jetzt vollständig vor (vorher hörte sie nach den ersten Sätzen auf).
+- **Zahlen:** Zahlen wie 1.234 oder 3,5 werden als eine Zahl gelesen und nicht mehr in der Mitte geteilt.
+- **Capris Stimme:** bricht die Verbindung kurz ab, versucht sie es erneut, statt die Antwort abzuschneiden oder eine Weile auf die Handystimme zu wechseln.
+- **Mikrofon:** Capri versteht leise oder entfernte Stimmen besser.
+
+## 1.13.6
+
+- **🛠 Behobene Fehler**
+- **Schau jetzt auf meinen Bildschirm:** sie fotografiert jetzt den Bildschirm, auf dem du warst, und nicht Capris Menü; die gewählte Wartezeit zählt nach der Aufnahmeerlaubnis, und Capri wartet kurz, bis die Abfrage geschlossen ist.
+- **Ton anderer Apps:** Ton-Sticker von WhatsApp und andere kurze Töne werden nicht mehr stummgeschaltet, wenn Capri das Mikrofon öffnet.
+- **„Nur meine Stimme“:** solange Capri deine Stimme noch nicht kennt, antwortet sie allen normal (sie bleibt nicht mehr stumm) und erklärt dir einmal, wie du sie ihr beibringst.
+
+## 1.13.5
+
+- **🛠 Behobene Fehler**
+- **Community-Skins:** Skins mit beiden Armen zeigen keinen dritten Arm mehr; sie sehen aus, wie sie gezeichnet wurden.
+
+## 1.13.4
+
+- **🛠 Behobene Fehler**
+- **„Oye Capri“ erfindet keine Befehle mehr:** bei Lärm oder Videos im Hintergrund schreibt sie nicht mehr Dinge wie „Wecker Wecker Wecker“ und tut nichts, worum du nicht gebeten hast.
+- **„Nur meine Stimme“:** du bringst ihr deine Stimme jetzt gezielt bei (sag 3-mal „Capri, hallo“, ohne laufenden Fernseher oder Videos) und sie lernt nicht mehr die Stimme eines Videos; solange sie dich nicht kennt, ignoriert sie alle. Wer es an hatte, bringt ihr die Stimme einmal neu bei.
+- **Ganze Sätze beim Sprechen:** eine kurze Pause mitten im Satz schneidet den Rest nicht mehr ab.
+- **Andere Apps bei eingeschalteter Capri:** der Ton anderer Apps und die Ton-Sticker von WhatsApp sind wieder zu hören.
+- **Anrufe und Android Auto:** Capri gibt das Mikrofon sofort frei, wenn ein Anruf kommt oder du anrufst und wenn das Auto verbunden ist; kein doppelter Ton und kein Echo mehr für den Gesprächspartner.
+- **Musik:** „öffne meine Musik-App“ funktioniert jetzt, und „spiel Musik von …“ nutzt die gewählte Musik-App statt YouTube zu öffnen. Es ist jetzt eine einzige Einstellung.
+- **Community-Skins:** Skins mit roten Haaren, wie Ichigo, füllen sich nicht mehr mit weißen Punkten und ändern die Farbe nicht mehr; sie sehen aus, wie sie gezeichnet wurden.
+- **Auf den Fernseher übertragen:** funktioniert mit jedem Fernseher, auch wenn er nur den Handybildschirm spiegelt (Smart View, Chromecast): ihr Gesicht füllt den Bildschirm, und es gibt eine Schaltfläche „Mit einem Fernseher verbinden“.
+- **KI ausgelastet:** die Meldung, wenn die kostenlose KI überlastet ist, erklärt jetzt, was passiert ist und was zu tun ist (ein paar Sekunden warten oder den eigenen kostenlosen Schlüssel verbinden).
+- **Kreis zum Suchen:** wenn Capri deinen Bildschirm noch nicht sehen kann, sagt sie es jetzt und fragt nach der Erlaubnis, statt nichts zu tun.
+
+## 1.13.3
+
+- **🛠 Behobene Fehler**
+- **Lieder und Audio im Chat:** Du kannst ihr jetzt jedes Lied (MP3, M4A, FLAC, OGG…) in jeder Größe schicken, und sie hört es sich an; vorher sagte sie, sie könne diese Dateiart nicht lesen.
+- **Schau auf meinen Bildschirm:** Der Button im Chat funktioniert wieder; vorher wurde er blau und es passierte nichts.
+- **Tab Musik:** Beim Hinzufügen von Liedern zeigt die Dateiauswahl jetzt auch die, die dein Handy unter einem anderen Audiotyp ablegt.
+- **Ganze Bibliothek:** Alle deine Lieder werden angezeigt, nicht nur die ersten 60; ein Button unten zeigt mehr.
+
+## 1.13.2
+
+- **🛠 Behobene Fehler**
+- **Kleiderschrank:** Das Gothic-Kleid ist rechts jetzt vollständig zu sehen; ein Teil des Rocks fehlte.
+- **Ein-Hand-Skins:** Trägt man einen Skin wie Ichigo, ist der Ärmel des zweiten Arms jetzt so breit wie der des ersten.
+
+## 1.13.1
+
+- **🛠 Behobene Fehler**
+- **Community-Shop:** Skins mit nur einem Arm, wie Ichigo, werden im Shop jetzt mit beiden Armen angezeigt.
+- **Skins mit zwei Armen:** Hat der/die Zeichner/in schon beide Hände gemalt, behält Capri sie und fügt keine zusätzliche hinzu (im Shop und beim Tragen).
+- **Shop aktualisieren:** Zieh im Community-Shop nach unten, um die Liste neu zu laden.
+
+## 1.13.0
+
+- **✨ Neu**
+- **Skin-Shop der Community:** Unter Anpassen gibt es jetzt Skins aus der Community. Jede zeigt, wer sie gestaltet hat und ob sie von Hand oder mit KI entstand; gib ihr dein Herz, sortiere nach beliebtesten oder neuesten, suche nach Namen und füge hinzu, was dir gefällt (nur diese wird heruntergeladen). Selbst gezeichnet? Reiche sie über das Webformular ein, das du im Shop öffnest.
+- **Weihnachtsmodus (optional):** Schnee, Lichterketten und weihnachtliche Sprüche mit ihrer Stimme. Nach dem Update fragt sie, ob du ihn willst.
+- **Neue Garderobe:** vier neue Weihnachtsoutfits (Pullover, Rentier, Weihnachtsmann und Nussknacker), Weihnachtsaccessoires für jedes Outfit, bewegte Effekte (Schnee, Lichter, Sterne, Herzen, Blütenblätter, Coderegen und Glitch), Kategoriefilter und die Markierung „Neu“.
+- **3 neue Minispiele:** Geschenke fangen, Verschmelzen und Würfelrennen.
+- **Sicherheitsscanner (Funktionen):** prüft deine Apps und gewählte Dateien, ohne gefährliche Berechtigungen zu verlangen. Er weist auf Warnzeichen hin und fragt mit deinem kostenlosen VirusTotal-Schlüssel, ob bekannte Scanner sie melden (nur der Fingerabdruck wird gesendet, nie die Datei). Er löscht oder blockiert nichts und ist kein vollständiges Antivirenprogramm.
+- **Suche und aufgeräumte Menüs:** oben findet eine Suchleiste jede Einstellung, Funktion, jeden Befehl oder jedes Outfit und führt dich direkt hin. Lange Seiten starten eingeklappt und „Befehle“ stehen unter Neuigkeiten.
+- **Sie versteht dich viel besser:** korrigiert falsch gehörte Befehle („maja el volumen“), versteht mehr Formulierungen und kommt besser mit Lärm klar. Optional: ein Whisper-Modell in der Cloud (mit deinem eigenen Groq- oder OpenAI-Schlüssel) für das, was du nach ihrem Namen sagst.
+- **Live sprechen:** Mit der 🎙-Taste im Chat unterhältst du dich mit Capri wie in einem Anruf und kannst sie unterbrechen. Wähle das Mikrofon und wo ihre Stimme ausgegeben wird (Lautsprecher oder Kopfhörer).
+- **Schnellere Stimme und 200 neue Sätze mit ihrer Stimme** (55 davon weihnachtlich), auf Spanisch und Englisch; sie werden beim Öffnen der App automatisch geladen.
+- **Alles per Sprache:** Smart Home mit Home Assistant („mach das Licht aus“), Wecker und Timer, Anrufe, Nachrichten des Tages und Wetter.
+- **Kreis zum Suchen und Foto im Chat:** kreise etwas auf dem Bildschirm ein oder sende ein Foto, und Capri sagt dir, was es ist, übersetzt es oder schickt es an Google Lens.
+- **Dein Konto speichert mehr:** Community-Skins, Weihnachtsmodus und deine Einstellungen folgen dir auf ein anderes Gerät.
+- **Musik:** überarbeiteter Player mit deinen Spotify-Listen und lokalem Audio; Songs auf TIDAL und Deezer suchen.
+- **GPT Live (Echtzeit-Stimme, mit deinem OpenAI-Schlüssel):** du sprichst laut und in Echtzeit mit Capri und kannst sie jederzeit unterbrechen. Es startet nur, wenn du es willst.
+- **Und mehr:** Chromebook-Unterstützung, wie sie dich anspricht (Pronomen und Persönlichkeit), schnelle Pause, Benachrichtigungen vorlesen, auf einen anderen Bildschirm projizieren, ElevenLabs-Stimme und automatisches Ultra-Leicht auf einfachen Handys.
+- **🛠️ Behobene Fehler**
+- Die App schließt sich seltener von selbst, und die Berechtigung für die Bildschirmaufnahme lässt sich jetzt bestätigen.
+- Das Symbol einer deinstallierten App bleibt nicht mehr auf dem Bildschirm schweben.
+- Die Stimme verwirft beschädigtes Audio, bevor sie es abspielt.
+
+## 1.12.4
+
+- **🛠️ Behobene Fehler**
+- **Lässt sich auf mehr Handys installieren:** die Meldung „App nicht installiert, da das Paket ungültig zu sein scheint“ ist behoben. Capris Datei ist jetzt etwa 55 MB statt 87 groß, lädt also schneller und kommt seltener abgeschnitten an.
+- **Aktualisieren in der App:** bricht das Internet mittendrin ab, lädt der Download dort weiter, wo er aufgehört hat, und Capri prüft vor dem Öffnen des Installers, ob die Datei vollständig ist. Es wird nicht mehr doppelt gleichzeitig geladen.
+
+## 1.12.3
+
+- **✨ Neu**
+- **„Einfügen“-Knopf:** Überall, wo du einen Schlüssel (deine KI, Fish Audio) oder eine Stimmen-ID eingibst, gibt es jetzt daneben einen „Einfügen“-Knopf, der das Kopierte mit einem Tipp einsetzt.
+
+## 1.12.2
+
+- **🛠️ Behobene Fehler**
+- **Sprache:** Wenn du deine KI verbindest oder die Kopie aus deinem Konto zurückholst, wechseln App und Capri nicht mehr von selbst die Sprache.
+- **Deine Einstellungen:** Eine Kopie vom PC oder einem anderen Handy ändert hier nicht mehr Größe, Stimme oder Modi, und was du speicherst, während sie startet, geht nicht mehr verloren.
+- **DeX-Modus:** Auf dem Monitor werden Capri, ihre Karten und ihr Chat jetzt in normaler Größe angezeigt (vorher riesig).
+
+## 1.12.1
+
+- **🛠️ Behobene Fehler**
+- **Ihre Stimme herunterladen:** ihre Sätze und ihr Profil laden wieder (vorher kam «No se pudo: size»).
+- **Abgeschnittene Sätze:** ihre aufgenommenen Sätze verlieren nicht mehr den Anfang, und die, die falsch klangen, wurden neu aufgenommen.
+- **Stimm-Tutorial:** die Karte ragt nicht mehr aus dem Bildschirm und verdeckt nicht mehr, was sie zeigt, und Zurück schließt es.
+
+## 1.12.0
+
+- **✨ Neu**
+- **Ihre Cloud-Stimme (Fish Audio):** mit deinem Fish-Audio-Schlüssel (das kostenlose Modell reicht) spricht sie mit ihrer echten Stimme auf Spanisch, Englisch, Portugiesisch und Japanisch.
+- **Du siehst, welche Stimme spricht:** unter jeder Antwort zeigt eine Farbe es an: Blau ist die Cloud, Grün ihre Stimme auf dem Handy, Gelb ihre aufgenommenen Sätze und Grau die Stimme deines Handys.
+- **Sie spricht früher:** sie fängt an zu reden, während sie die Antwort noch schreibt.
+- **„Hey Capri“ ohne Pieptöne:** sie hört ihren Namen direkt im Handy, ohne etwas ins Internet zu schicken, und kann lernen, nur auf dich zu hören.
+- **Dein Konto:** melde dich mit Google oder deiner E-Mail an, und dein Chat, ihr Gedächtnis und deine Einstellungen speichern sich selbst und kommen auf dein anderes Handy mit.
+- **Dein Profil:** dein Foto oder Symbol und dein Name, auch neben deinen Nachrichten.
+- **Nützlicher:** schick ihr PDFs, Word-Dateien oder Audios, frag sie, welcher Song läuft, lass sie deine Nachrichten beantworten, die Nachrichten des Tages holen oder in deinem Chat suchen.
+- **Wähle deine KI und ihr Modell:** speichere mehrere Schlüssel und wähle für jeden das Modell. Ist eine KI voll, wechselt sie von selbst zu einer anderen.
+- **Tab Funktionen:** Schlafmodus, deine Kurse und was auf dich aufpasst, an einem Ort. Die Einstellungen sind jetzt aufgeräumter.
+- **Erstelle deine eigene Capri:** lade ihr Design herunter, zeichne ihr ein Outfit und schick es über Anpassen.
+- **4 neue Sprachen:** Vietnamesisch, Japanisch, Deutsch und Italienisch.
+- **Und mehr:** zwei Widgets, drei Minispiele, schüttel sie und ihr wird schwindelig, ein neues Gesicht, wenn sie aufs Handy schaut, und Emma auf TikTok und X.
+- **🛠️ Behobene Fehler**
+- **Mikrofon:** „Hey Capri“ hört jetzt wirklich deine Frage nach ihrem Namen und gibt das Mikrofon bei Anrufen und Sprachnachrichten frei.
+- **Ihre Stimme:** sie verstummt nicht mehr mitten in der Antwort, ihre aufgenommenen Sätze sind wieder zu hören und sie ist in deinen Bildschirmaufnahmen zu hören.
+- **Wenn ihre Cloud-Stimme ausfällt,** sagt sie dir warum und spricht mit einer anderen Stimme weiter.
+- **Leichter:** weniger Akkuverbrauch und weniger Wärme auf einfachen oder älteren Handys.
+- **32-Bit-Handys:** lässt sich wieder installieren.
+- **Outfits und Bildschirme:** keine doppelten Arme oder vermischte Kleidung mehr, und Vollbilder sitzen richtig.
