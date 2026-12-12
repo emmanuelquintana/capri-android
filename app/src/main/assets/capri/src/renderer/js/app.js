@@ -33,7 +33,10 @@ const CUTINS = ['grin', 'laugh', 'eyes', 'many', 'look'];
 const WATCH_MS = 2000; // how often she checks the pointer still reaches her
 const FOLLOW_AFTER = 2; // checks in a row with the pointer on another screen before she follows it there
 const AWAY_MS = 15 * 60 * 1000; // the pointer still this long: you were away from your PC
-const SNOOZE_MS = 10 * 60 * 1000;
+const snoozeMinutes = (value) => {
+  const minutes = Math.round(Number(value));
+  return Number.isFinite(minutes) && minutes >= 1 && minutes <= 24 * 60 ? minutes : 5;
+};
 
 // what you made her, from the config (custom.js)
 const mine = (cfg) => ({ userName: cfg.userName || '', persona: cfg.persona || '', personalities: cfg.personalities || {}, personalityCustom: cfg.personalityCustom || '', myLines: cfg.myLines || [], memories: cfg.memories || [] });
@@ -260,6 +263,7 @@ async function boot() {
   chat.jealousy = jealousy;
   brain.onRival = (key) => jealousy.onRivalEvent(key);
   const reminders = new Reminders({ host, list: config.reminders || [] });
+  let selectedSnoozeMinutes = snoozeMinutes(config.snoozeMinutes);
   chat.reminders = reminders;
   chat.onMessage = () => bond.add('chat', 2);
   // looking at your screen (look.js): when you ask, or now and then if you turned it on
@@ -410,10 +414,12 @@ async function boot() {
     const onAction = (id) => {
       answered = true;
       if (id === 'snooze') {
-        reminders.snooze(r.id, SNOOZE_MS);
+        const minutes = selectedSnoozeMinutes;
+        reminders.snooze(r.id, minutes * 60 * 1000);
         panel.setActions([]);
-        if (chat.open) chat.interject(t.snoozed, [], null);
-        else panel.say({ kind: 'info', face: 'smug', line: t.snoozed, hold: 2500 });
+        const snoozed = String(t.snoozed).replace(/10/g, String(minutes));
+        if (chat.open) chat.interject(snoozed, [], null);
+        else panel.say({ kind: 'info', face: 'smug', line: snoozed, hold: 2500 });
         return;
       }
       reminders.remove(r.id);
@@ -422,7 +428,8 @@ async function boot() {
       if (chat.open) chat.interject(pick(t.doneLine), [], null);
       else panel.say({ kind: 'info', face: 'smug', line: pick(t.doneLine), hold: 2500 });
     };
-    const actions = [{ id: 'done', label: t.done, primary: true }, { id: 'snooze', label: t.snooze }];
+    const snoozeLabel = String(t.snooze).replace(/10/g, String(selectedSnoozeMinutes));
+    const actions = [{ id: 'done', label: t.done, primary: true }, { id: 'snooze', label: snoozeLabel }];
     voice.play('remind');
     for (let i = 0; chat.open && chat.turn && i < 60; i++) await wait(500); // her answer first
     if (chat.open && chat.interject(line, actions, onAction)) {
@@ -642,6 +649,7 @@ async function boot() {
     pc.enabled = cfg.pcReact !== false;
     wantsOut = cfg.visible !== false;
     reminders.sync(cfg.reminders); // one may have been cancelled from her menu
+    selectedSnoozeMinutes = snoozeMinutes(cfg.snoozeMinutes);
     capri.wander = cfg.wander;
     capri.possessWindows = cfg.possess;
     capri.restOn = cfg.rest || 'corner';
