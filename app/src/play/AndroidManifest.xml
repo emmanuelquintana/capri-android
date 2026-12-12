@@ -7,6 +7,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:node="remove" />
     <uses-permission android:name="com.termux.permission.RUN_COMMAND" tools:node="remove" />
 
     <queries>
@@ -18,5 +19,6 @@
         <service android:name=".PeekService" tools:node="remove" />
         <service android:name=".ControlService" tools:node="remove" />
         <provider android:name=".ApkProvider" tools:node="remove" />
+        <provider android:name="rikka.shizuku.ShizukuProvider" tools:node="remove" />
     </application>
 </manifest>
