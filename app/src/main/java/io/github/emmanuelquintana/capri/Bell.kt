@@ -30,8 +30,8 @@ object Bell {
             // the versions before the newest were there already: only the newest one counts (1)
             p.edit().putBoolean(K_INIT, true).putString(K_CHANGELOG, versions.getOrNull(1).orEmpty()).apply()
         }
-        if (!p.getBoolean(K_NEWS_INIT, false) && news.isNotEmpty()) {
-            // the news there at the first look were there already
+        if (!p.getBoolean(K_NEWS_INIT, false) && NewsFeed.loadedOnce(c)) {
+            // the news there at the first look were there already (even none: the first one ever published is news)
             p.edit().putBoolean(K_NEWS_INIT, true).putStringSet(K_NEWS, news.map { key(it) }.toSet()).apply()
         }
         val idx = versions.indexOf(p.getString(K_CHANGELOG, null).orEmpty())
@@ -47,7 +47,7 @@ object Bell {
         val e = prefs(c).edit().putBoolean(K_INIT, true)
         versions.firstOrNull()?.let { e.putString(K_CHANGELOG, it) }
         update?.let { e.putString(K_UPDATE, it) }
-        if (news.isNotEmpty()) e.putBoolean(K_NEWS_INIT, true).putStringSet(K_NEWS, news.map { key(it) }.toSet())
+        if (news.isNotEmpty() || NewsFeed.loadedOnce(c)) e.putBoolean(K_NEWS_INIT, true).putStringSet(K_NEWS, news.map { key(it) }.toSet())
         e.apply()
     }
 }

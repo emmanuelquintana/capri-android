@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.11
+
+- **🛠 Erreurs corrigées**
+- **Actualités :** une actualité tout juste publiée apparaît maintenant à l’ouverture de la cloche (avant, elle pouvait tarder ou ne pas s’afficher), et un bouton ↻ permet d’actualiser à la main.
+
 ## 1.15.10
 
 - **🛠 Erreurs corrigées**
