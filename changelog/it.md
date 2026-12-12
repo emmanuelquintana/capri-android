@@ -5,8 +5,115 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.16.0
 
 - **✨ Novità**
+- **Più conversazioni:** ora puoi avere quante conversazioni vuoi con Capri, come in una chat con un’IA. Ognuna ha la sua cronologia e il suo contesto, così lei non mescola ciò che vi siete detti in una con l’altra. Tocca «💬» sopra la chat per crearne una nuova, cambiare, rinominare o eliminare. La tua chat di sempre diventa «Chat principale». Ciò che Capri sa di te (i tuoi gusti, la sua personalità) è lo stesso in tutte.
+- **Memoria:** Capri ricorda quando ti ha visto, ti saluta una sola volta dopo un’assenza e conserva la chat recente dopo il riavvio.
+- **Lettore:** vai direttamente al minuto desiderato inserendo il tempo (m:ss).
+- **Impiccato:** gioca con Capri, ricevi indizi e salva il tuo punteggio.
+- **Tetris:** completa le righe con touch o tastiera e salva il punteggio.
+- **Pinball:** muovi le palette, colpisci i rimbalzi e salva il punteggio.
 - **Chat:** il testo lungo incollato viene conservato per intero come `pegado.txt`, senza tagli.
 - **PDF:** Capri estrae il testo sul dispositivo pagina per pagina; i PDF solo immagine mostrano un avviso e un’anteprima.
+
+- **🛠 Errori corretti**
+- **Pensieri spontanei:** Capri non inizia più una frase per interromperla a metà; aspetta una frase completa e lascia tempo sufficiente per terminarla.
+- **Chiavi IA:** collegando Gemini, Groq o NVIDIA, Capri prova lo stesso modello e percorso che userà per parlare e spiega se il problema riguarda permessi, quota, modello o regione.
+- **Indicatori vocali:** le barre non sono più nere né bloccate nelle WebView meno recenti.
+- **Modalità sonno:** un tocco, il pulsante di risveglio o «sono sveglio» sveglia Capri senza farla riaddormentare subito.
+
+## 1.15.13
+
+- **✨ Novità**
+- **Novità:** le foto delle novità ora sono chiuse («Mostra foto»): tocca per aprirle e tocca la foto per vederla grande.
+
+## 1.15.12
+
+- **🛠 Errori corretti**
+- **Novità:** le novità ora mostrano la loro foto e non compare più «Niente di nuovo per ora» quando c’è una novità in vista.
+
+## 1.15.11
+
+- **🛠 Errori corretti**
+- **Novità:** una novità appena pubblicata ora compare all’apertura della campanella (prima poteva tardare o non apparire), e il pulsante ↻ le aggiorna a mano.
+
+## 1.15.10
+
+- **🛠 Errori corretti**
+- **Modalità Natale:** con il risparmio batteria attivo neve e luci restavano ferme; ora continuano a muoversi (un po' più piano per consumare poco).
+
+## 1.15.9
+
+- **✨ Novità**
+- **Avvisi di novità:** quando escono nuove notizie o progressi di Capri ricevi una notifica (tocca per aprire la campanella) e, se Capri è sullo schermo, te lo dice a voce: «Emmanuel ha pubblicato delle novità, dai un’occhiata nell’app».
+
+## 1.15.8
+
+- **✨ Novità**
+- **Nuovo motore vocale, ora anche in inglese:** con l’app in inglese ascolta «hey Capri» e capisce quello che chiedi senza internet. All’apertura ti offre di scaricarlo (download facoltativo, non è nell’app) e, se avevi già attivato il riconoscimento vocale, passa da solo al nuovo motore.
+
+## 1.15.6
+
+- **🛠 Errori corretti**
+- **Impostazioni vocali:** l’orecchio neurale (facoltativo) ora sta subito sotto «Ascolto passivo», così i due download sono insieme, uno sotto l’altro.
+
+## 1.15.5
+
+- **🛠 Correzioni**
+- **Aggiornamenti:** «Cerca aggiornamenti» diceva «offline» anche con internet; ora trova sempre l’ultima versione Android e, se fallisce davvero, dice perché.
+- **Cerca aggiornamenti ora:** nuovo pulsante in Novità che controlla subito e mostra il risultato.
+
+## 1.15.4
+
+- **✨ Novità**
+- **Nuovo motore vocale:** all’apertura l’app ti offre di scaricare il riconoscimento vocale più preciso (download facoltativo, con Wi-Fi, non è nell’app). Se avevi già attivato il riconoscimento vocale, passa da solo al nuovo motore.
+
+## 1.15.3
+
+- **✨ Novità**
+- **Personalità di Capri:** una nuova schermata nelle Impostazioni raccoglie tutto sulla sua personalità: ora puoi scegliere più personalità insieme (e ce ne sono cinque nuove: autoritaria, curiosa, gelosa, burlona e drammatica), il suo umore proprio, «Le manchi», il legame con te e il fatto che parli da sola.
+- **Barre dell'umore:** gioia, rabbia, tristezza e noia si vedono dal vivo come barre, in quella schermata e anche nel menu Impostazioni.
+
+## 1.15.2
+
+- **🛠 Errori corretti**
+- **Chat:** l’intestazione non si schiaccia più sugli schermi piccoli: «CAPRI» e il suo stato si leggono per intero e i pulsanti di fotocamera, file, ricerca e aiuto passano su una riga a parte.
+
+## 1.15.1
+
+- **🛠️ Bug corretti**
+- **Campanella:** ora porta solo le notizie e gli avanzamenti di Capri; gli aggiornamenti, il tour e le novità per versione sono tornati nella scheda Novità.
+
+## 1.15.0
+
+- **✨ Novità**
+- **Campanella delle notizie:** le notizie e gli avanzamenti di Capri ora stanno in una campanella in alto a destra, in tutta l’app, con un numero di ciò che non hai ancora visto.
+- **Nuovi minigiochi:** Nella scheda Giochi ci sono 3 nuovi minigiochi: Hack (decifra il codice di Capri), Cavo neurale (snake) e Blackout (puzzle di luci).
+- **Effetti della community:** crea il tuo sul sito, condividilo nel negozio e mettilo su Capri.
+- **Nuove animazioni:** Capri si arrabbia, si rattrista, si annoia o si rallegra con disegni tutti suoi; annota i tuoi promemoria, si lascia accarezzare, usa il telefono al posto tuo, prepara la scacchiera, costruisce con i blocchi quando giochi a Minecraft e sbircia dal bordo dello schermo.
+- **Umori:** Capri ora ha un umore suo (felice, arrabbiata, triste o annoiata) in base a come la tratti e a quanto giochi con lei; cambia il modo in cui parla e il suo colore, e puoi disattivarlo nelle Impostazioni.
+- **Capri capisce l’audio dei video:** di’ «ascolta questo video» mentre ne riproduci uno (fino a 60 s, o «fino alla fine») e ti dice di cosa parla e cosa dicono, con uno screenshot; anche se condividi un video con Capri, ne ascolta l’audio.
+- **IA più resistente:** quando un’IA è occupata, Capri aspetta un momento e riprova prima di cercarne un’altra configurata.
+- **Promemoria completi:** consultali, cambia l’ora o cancellali in chat; le notifiche restano dopo il riavvio.
+- **La tua personalità:** combina tratti a intensità bassa, media o alta e scrivine una personalizzata.
+- **Legame con Capri:** cresce con il tempo passato insieme e sblocca un tono più vicino; puoi disattivarlo.
+- **Conversazioni spontanee:** se attive, Capri può fare una domanda amichevole quando è inattiva. Scegli intervallo e zona in Personalizza; niente GPS, disattivate all’inizio.
+- **Scacchi:** sei livelli di difficoltà. Capri calcola più in profondità senza rallentare la partita.
+- **Modalità gamer:** un ottimizzatore trasparente alleggerisce Capri e un blocco note rapido viene salvato sul telefono.
+- **Immagini IA:** chiedi a Capri di creare un’immagine; appare nella chat e puoi salvarla o condividerla.
+- **Addon di Minecraft:** chiedi a Capri «fammi un addon di Minecraft con una spada di fuoco»; lo crea con la tua IA, controlla che sia fatto bene, lo salva in Download e lo apre in Minecraft per importarlo.
+- **Voce locale:** collega un server compatibile OpenAI in Impostazioni › Voce e testalo; la chiave resta sul dispositivo.
+- **Lettore:** ordina la musica per nome, data o artista, inverti l’ordine, mescola la lista e ripeti un brano o tutta la lista.
+- **Musica locale:** scegli una cartella intera, importa fino a 2.000 brani e aggiorna la libreria quando arrivano nuovi file.
+- **Lettore:** aggiungi video compatibili e ascoltali in modalità solo audio anche a schermo spento.
+- **Messaggi e ricerche:** chiedile «mandale su WhatsApp che arrivo» o un SMS: trova la persona nei tuoi contatti, lascia il messaggio scritto e ti chiede se inviarlo; senza il tuo sì non manda niente. Cerca anche per te su Maps, Google Play, Wikipedia, Amazon, Instagram o TikTok.
+- **Musica:** ora puoi chiedere a Capri canzoni su **YouTube Music** e **Apple Music** («metti X su Apple Music», «metti X su YouTube Music») e scegliere in Impostazioni l’app in cui suonano le tue canzoni. Funziona con le app installate; se non ce l’hai, si apre sul web.
+- **Lettore:** Tidal, YouTube Music, Apple Music e Amazon Music ora sono nel lettore insieme a Spotify: vedi cosa suona, metti in pausa, passa al brano successivo e avanza da Capri. Con Tidal e YouTube Music colleghi l’account e vedi playlist e brani; con Apple Music cerchi e salvi brani in Capri; con Amazon Music apri la sua ricerca. Per vedere e controllare la riproduzione, consenti l’accesso alle notifiche.
+- **Musica a voce:** ora puoi dire «metti X su Tidal» o «metti X su Amazon Music», e nelle impostazioni scegli l’app usata quando dici solo «metti X» (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music o Spotify).
+- **Notizie e avanzamento:** in Novità vedi le notizie e l’avanzamento di Capri, pubblicati dal sito.
+- **Ho già un account:** alla prima apertura puoi accedere, saltare il tour e riportare il tuo backup.
+- **🛠️ Bug corretti**
+- Capri non si chiude più da sola dopo un po': un errore in un'attività in background (download, orecchie, voce) non manda più giù tutta l'app; quando il telefono libera memoria, Capri lascia ciò che non usa; se Android la chiude, torna in pochi minuti (o una notifica la riporta con un tocco), e se la memoria la chiude due volte di fila attiva da sola la modalità leggera.
+- **Risposte quando un’IA è sovraccarica:** se non risponde ancora, Capri avvisa e continua con un’altra IA disponibile o con quella gratuita.
+- **Impostazioni vocali più chiare:** Capri ora spiega che «Molto severo» e «Solo la mia voce» possono non riconoscerti con un tono, una distanza, cuffie o rumore diversi, e permette di tornare alle impostazioni consigliate con un tocco.
 
 ## 1.13.11
 
