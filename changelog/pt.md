@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.11
+
+- **🛠 Erros corrigidos**
+- **Notícias:** uma notícia recém-publicada agora aparece ao abrir o sininho (antes podia demorar ou não aparecer), e há um botão ↻ para atualizar as notícias manualmente.
+
 ## 1.15.10
 
 - **✨ Novidades**

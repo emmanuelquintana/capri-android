@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.15.11
+
+- **🛠 Đã sửa lỗi**
+- **Tin tức:** tin vừa đăng giờ hiện ngay khi mở chuông (trước đây có thể chậm hoặc không hiện), và có nút ↻ để làm mới tin tức thủ công.
+
 ## 1.15.10
 
 - **✨ Có gì mới**

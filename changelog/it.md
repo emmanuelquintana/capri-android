@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.15.11
+
+- **🛠 Errori corretti**
+- **Novità:** una novità appena pubblicata ora compare all’apertura della campanella (prima poteva tardare o non apparire), e il pulsante ↻ le aggiorna a mano.
+
 ## 1.15.10
 
 - **✨ Novità**
