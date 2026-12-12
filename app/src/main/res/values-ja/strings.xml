@@ -47,6 +47,8 @@
     <string name="update_allow">カプリにアプリのインストールを許可して、戻ってからアップデートをタップしてください。</string>
     <string name="update_failed">ここからはアップデートできませんでした。ダウンロードできるページを開きます。</string>
     <string name="update_conflict">このバージョンは別の署名です：一度カプリをアンインストールしてから入れ直してください。その後は上書きでアップデートできます。</string>
+    <string name="news_refresh">お知らせを更新</string>
+    <string name="news_refreshing">お知らせを探しています…</string>
     <string name="news_channel">お知らせと進捗</string>
     <string name="news_notify_title">Emmanuelから新しいお知らせ</string>
     <string name="update_channel">アップデート</string>

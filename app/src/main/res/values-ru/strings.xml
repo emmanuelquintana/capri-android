@@ -47,6 +47,8 @@
     <string name="update_allow">Разреши Капри устанавливать приложения, потом вернись и нажми «Обновить».</string>
     <string name="update_failed">Обновление отсюда не сработало: откроется его страница, чтобы ты скачал его.</string>
     <string name="update_conflict">Эта версия подписана по-другому: удали Капри один раз и установи заново. После этого обновления ставятся поверх.</string>
+    <string name="news_refresh">Обновить новости</string>
+    <string name="news_refreshing">Ищу новости…</string>
     <string name="news_channel">Новости и планы</string>
     <string name="news_notify_title">Эммануэль выпустил новости</string>
     <string name="update_channel">Обновления</string>

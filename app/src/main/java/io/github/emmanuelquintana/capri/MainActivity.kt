@@ -840,10 +840,21 @@ class MainActivity : Activity() {
             isClickable = true
             setOnClickListener { dialog.dismiss() }
         }
+        // (1.15.11, Emma: «añade un botón que refresque las noticias manualmente») looks at the website again right now
+        val refresh = ui.text("↻", 20f, Hud.YELLOW, ui.mono).apply {
+            setPadding(ui.dpi(12), ui.dpi(4), ui.dpi(4), ui.dpi(4))
+            contentDescription = getString(R.string.news_refresh)
+            isClickable = true
+            setOnClickListener {
+                Toast.makeText(this@MainActivity, R.string.news_refreshing, Toast.LENGTH_SHORT).show()
+                newsFeedBox?.let { box -> NewsFeed.show(this@MainActivity, ui, box, force = true, onDone = { refreshBell() }) }
+            }
+        }
         val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
             addView(ui.row().apply {
                 addView(ui.text(getString(R.string.news_feed_title).uppercase(), 18f, Hud.YELLOW, ui.head).apply { letterSpacing = 0.06f },
                     LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(refresh)
                 addView(close)
             })
             if (unseen == 0) addView(ui.text(getString(R.string.bell_none), 13f, Hud.PAPER_2, ui.body), ui.block(6))
@@ -863,7 +874,7 @@ class MainActivity : Activity() {
         }
         bellDialog = dialog
         dialog.show()
-        newsFeedBox?.let { NewsFeed.show(this, ui, it, onDone = { refreshBell() }) }
+        newsFeedBox?.let { NewsFeed.show(this, ui, it, force = true, onDone = { refreshBell() }) } // (1.15.11) always a fresh look when you open it
     }
 
     /** The license (assets/capri/LICENSE, with its Required Notice), in full. */

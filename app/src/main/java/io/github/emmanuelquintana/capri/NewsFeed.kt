@@ -53,7 +53,9 @@ object NewsFeed {
         if (inFlight) return
         val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val age = System.currentTimeMillis() - prefs.getLong(KEY_AT, 0L)
-        val recent = age in 0L until MIN_GAP_MS
+        // (1.15.11) with nothing to show the gap is a minute, not ten: a news item published just now must come
+        val gap = if (cached(prefs).isEmpty()) 60_000L else MIN_GAP_MS
+        val recent = age in 0L until gap
         if (!force && recent) {
             if (box.childCount == 0) render(activity, ui, box, cached(prefs))
             onDone()
@@ -66,8 +68,9 @@ object NewsFeed {
         Thread {
             val raw = runCatching { fetch(code) }.getOrNull()
             val items = raw?.let { runCatching { parse(it) }.getOrNull() }
-            val edit = prefs.edit().putLong(KEY_AT, now)
-            if (raw != null && items != null) edit.putString(KEY_JSON, raw)
+            // (1.15.11, Emma: «ya publiqué una noticia y no aparece») a failed look doesn't count as made, so it's tried again
+            val edit = prefs.edit()
+            if (raw != null && items != null) edit.putLong(KEY_AT, now).putString(KEY_JSON, raw)
             edit.apply()
             main.post {
                 inFlight = false
@@ -91,7 +94,7 @@ object NewsFeed {
     }
 
     private fun fetch(lang: String): String {
-        val conn = URL("$ENDPOINT?lang=$lang").openConnection() as HttpURLConnection
+        val conn = URL("$ENDPOINT?lang=$lang&t=${System.currentTimeMillis() / 1000}") /* (1.15.11) &t=: the website's CDN kept the answer for minutes */.openConnection() as HttpURLConnection
         try {
             conn.connectTimeout = TIMEOUT_MS
             conn.readTimeout = TIMEOUT_MS
@@ -133,6 +136,9 @@ object NewsFeed {
 
     private fun cached(prefs: android.content.SharedPreferences): List<Item> =
         runCatching { prefs.getString(KEY_JSON, null)?.let { parse(it) } }.getOrNull() ?: emptyList()
+
+    /** (1.15.11) true once the feed has loaded successfully at least once (the campanita learns what was there only then). */
+    fun loadedOnce(context: Context): Boolean = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_JSON, null) != null
 
     /** The feed as last loaded (the cached one when there's no network), for the campanita to count what's unseen. */
     fun items(context: Context): List<Item> = cached(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE))
