@@ -73,7 +73,7 @@ shot() {
     exit 3
   fi
   adb exec-out screencap -p > "shots/$1.png"
-  convert "shots/$1.png" -resize 540x -quality 80 "shots/$1.small.jpg"
+  convert "shots/$1.png" -resize 540x -quality 80 "shots/$1.small.jpg" 2>/dev/null || cp "shots/$1.png" "shots/$1.small.jpg"
   echo "===SHOT $1==="; base64 -w0 "shots/$1.small.jpg"; echo; echo "===END $1==="
 }
 
