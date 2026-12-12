@@ -1228,6 +1228,8 @@
     <string name="ears2_never">No, gracias</string>
     <string name="ears2_auto">Tu reconocimiento de voz pasa al motor nuevo. Se baja por Wi-Fi en segundo plano (unos %1$d MB).</string>
     <string name="perm_bank_title">Hacerme a un lado con los bancos</string>
-    <string name="perm_bank_why">Bancos como Nu no abren si una app tiene Accesibilidad o acceso a notificaciones activos. Con esto apago eso mientras tu banco está abierto y lo vuelvo a encender al salir, así nunca tienes que desinstalarme. Se da una sola vez desde una computadora: toca aquí y pega el comando en una terminal con el celular conectado (depuración USB). Necesita «Acceso de uso».</string>
-    <string name="perm_bank_copied">Comando copiado. Pégalo en una terminal de tu computadora con el celular conectado.</string>
+    <string name="perm_bank_why">Bancos como Nu no abren si una app tiene Accesibilidad o acceso a notificaciones activos. Con esto apago eso mientras tu banco está abierto y lo vuelvo a encender al salir, así nunca tienes que desinstalarme. Sin computadora: usa la app gratis Shizuku, que se inicia desde tu celular con la «Depuración inalámbrica» de Android. Necesita «Acceso de uso».</string>
+    <string name="perm_bank_install">Instala Shizuku (gratis), inícialo con «Depuración inalámbrica» siguiendo sus pasos y vuelve a tocar aquí.</string>
+    <string name="perm_bank_start">Abre Shizuku e inícialo («Iniciar mediante depuración inalámbrica»), luego vuelve y toca de nuevo.</string>
+    <string name="perm_bank_ask">Acepta el aviso de Shizuku. Si no cambia nada, toca de nuevo.</string>
 </resources>

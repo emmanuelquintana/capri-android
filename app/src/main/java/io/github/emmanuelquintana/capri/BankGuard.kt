@@ -25,6 +25,43 @@ object BankGuard {
     private const val A11Y = "enabled_accessibility_services"
     private const val LISTENERS = "enabled_notification_listeners"
 
+    /**
+     * No computer: with the Shizuku app running (started from the phone itself through Android's own
+     * "Wireless debugging"), she asks it once to give her WRITE_SECURE_SETTINGS. Returns what to tell you.
+     */
+    fun setup(a: android.app.Activity, done: () -> Unit): String {
+        if (canToggle(a)) return ""
+        if (runCatching { a.packageManager.getPackageInfo("moe.shizuku.privileged.api", 0) }.isFailure) {
+            Vendor.open(a, android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://shizuku.rikka.app/download/")))
+            return "install"
+        }
+        if (!runCatching { rikka.shizuku.Shizuku.pingBinder() }.getOrDefault(false)) {
+            a.packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")?.let { a.startActivity(it) }
+            return "start"
+        }
+        val grant = {
+            Thread {
+                runCatching {
+                    val m = rikka.shizuku.Shizuku::class.java.getDeclaredMethod("newProcess", Array<String>::class.java, Array<String>::class.java, String::class.java)
+                    m.isAccessible = true
+                    val proc = m.invoke(null, arrayOf("pm", "grant", a.packageName, "android.permission.WRITE_SECURE_SETTINGS"), null, null) as Process
+                    proc.waitFor()
+                }.onFailure { Diag.add("W", "bank guard setup: ${it.message}") }
+                a.runOnUiThread { done() }
+            }.start()
+        }
+        if (rikka.shizuku.Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) { grant(); return "ok" }
+        val l = object : rikka.shizuku.Shizuku.OnRequestPermissionResultListener {
+            override fun onRequestPermissionResult(requestCode: Int, grantResult: Int) {
+                rikka.shizuku.Shizuku.removeRequestPermissionResultListener(this)
+                if (grantResult == PackageManager.PERMISSION_GRANTED) grant()
+            }
+        }
+        rikka.shizuku.Shizuku.addRequestPermissionResultListener(l)
+        rikka.shizuku.Shizuku.requestPermission(77)
+        return "ask"
+    }
+
     fun canToggle(c: Context) =
         c.checkSelfPermission("android.permission.WRITE_SECURE_SETTINGS") == PackageManager.PERMISSION_GRANTED
 

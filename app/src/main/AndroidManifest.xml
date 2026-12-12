@@ -57,6 +57,7 @@
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
         <package android:name="com.termux" />
+        <package android:name="moe.shizuku.privileged.api" />
         <!-- (1.14.0) the music apps (MusicSession.kt): a song goes to their app, and their player is read -->
         <package android:name="com.spotify.music" />
         <package android:name="com.aspiro.tidal" />
@@ -192,6 +193,15 @@
             android:name=".OnboardingActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- (1.16) Shizuku hands her its connection (BankGuard.kt) -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <service
             android:name=".MusicService"

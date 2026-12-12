@@ -19,5 +19,6 @@
         <service android:name=".PeekService" tools:node="remove" />
         <service android:name=".ControlService" tools:node="remove" />
         <provider android:name=".ApkProvider" tools:node="remove" />
+        <provider android:name="rikka.shizuku.ShizukuProvider" tools:node="remove" />
     </application>
 </manifest>
