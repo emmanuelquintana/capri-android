@@ -32,10 +32,21 @@ object CapriSettings {
     fun provider(context: Context): String = Store(context).configString("provider") ?: "pollinations"
     fun ollamaHost(context: Context): String = Store(context).configString("ollamaHost") ?: ""
 
-    /** A key for this service already saved (the welcome again: no need to paste it twice). */
+    /** A key for this service already saved and readable (the welcome again: no need to paste it twice). */
     fun hasKey(context: Context, provider: String): Boolean = runCatching {
-        JSONObject(Store(context).read(Store.CONFIG) ?: "{}").optJSONObject("apiKeys")?.optString(provider).orEmpty().isNotEmpty()
+        val saved = savedKey(context, provider)
+        saved.isNotEmpty() && Store(context).canOpen(saved)
     }.getOrDefault(false)
+
+    /** A key is saved for this service, but it can't be read on this phone any more (the Keystore lost it): paste it again. */
+    fun keyLost(context: Context, provider: String): Boolean = runCatching {
+        val saved = savedKey(context, provider)
+        saved.isNotEmpty() && !Store(context).canOpen(saved)
+    }.getOrDefault(false)
+
+    /** The value as saved in config.json (sealed), "" if none. */
+    private fun savedKey(context: Context, provider: String): String =
+        JSONObject(Store(context).read(Store.CONFIG) ?: "{}").optJSONObject("apiKeys")?.optString(provider).orEmpty()
 
     /** (1.12.0, Emma: "no se ve mi clave ni que tengo registrada una de Gemini… debería verse como ofuscada") the keys
      *  saved for this service, hidden but recognizable: "AIza••••••k3Qx". */
@@ -269,13 +280,15 @@ object CapriSettings {
     private fun apply(context: Context, live: JSONObject, saved: (JSONObject) -> Unit) {
         val service = CapriService.current
         if (service != null && service.pageReady) {
+            // (her page is up: it applies this now, and it's saved to config.json below too, so a key connected
+            // here survives even if her page dies before it saves)
             service.overlay?.emit("settings:apply", live.toString())
-            return
+        } else if (service != null) {
+            // (1.12.2, Emma: "cuando conectas la API… se empieza a desconfigurar la app") her page starting (or starting
+            // again after a hiccup) may already hold its old copy of config.json and save it over this: it gets it too
+            // once it's up
+            service.queueSettings(live.toString())
         }
-        // (1.12.2, Emma: "cuando conectas la API… se empieza a desconfigurar la app") her page starting (or starting
-        // again after a hiccup) may already hold its old copy of config.json and save it over this: it gets it too
-        // once it's up
-        if (service != null) service.queueSettings(live.toString())
         val store = Store(context)
         val cfg = runCatching { JSONObject(store.read(Store.CONFIG) ?: "{}") }.getOrElse { JSONObject() }
         saved(cfg)

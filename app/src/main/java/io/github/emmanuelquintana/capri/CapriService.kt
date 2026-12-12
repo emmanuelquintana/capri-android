@@ -172,6 +172,8 @@ class CapriService : Service() {
         Watchdog.schedule(this)
         Watchdog.learnFromExit(this)
         bridge = HostBridge(this)
+        // (1.14.x) keys saved before the Keystore fallback: sealed the new way, before her page reads them (small, quick)
+        runCatching { bridge.store.upgradeSecrets() }.onFailure { Diag.add("W", "key: upgrade failed (${it.javaClass.simpleName})") }
         visible = bridge.store.configFlag("visible", true)
         createChannel()
         checkUpdates()

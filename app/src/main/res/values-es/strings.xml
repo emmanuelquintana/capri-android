@@ -881,6 +881,7 @@
     <string name="profile_icons">O uno de sus íconos:</string>
     <string name="profile_photo_bad">No se pudo leer esa imagen.</string>
     <string name="ai_keys_saved">Claves guardadas:\n%1$s</string>
+    <string name="ai_key_lost">No se pudo leer tu clave guardada en este teléfono. Pégala otra vez.</string>
     <string name="ai_keys_forget">Olvidar estas claves</string>
     <string name="tab_funcs">Funciones</string>
     <string name="funcs_intro">Lo que hace por ti cada día: duerme contigo, te recuerda tus clases y te cuida.</string>

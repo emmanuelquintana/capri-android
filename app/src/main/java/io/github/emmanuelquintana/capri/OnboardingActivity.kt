@@ -370,6 +370,10 @@ class OnboardingActivity : Activity() {
                     redraw()
                 }, ui.block(6))
             }
+            // (1.14.x) a key was saved but this phone can't read it any more: she says so, so it's pasted again
+            if (CapriSettings.keyLost(this, aiKeyed.id)) {
+                card.addView(ui.text(getString(R.string.ai_key_lost), 13f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            }
             val f = ui.field(getString(if (saved) R.string.ai_key_saved_hint else R.string.ai_key_hint), secret = true)
             keyField?.text?.let { if (it.isNotEmpty()) f.setText(it) }
             keyField = f
