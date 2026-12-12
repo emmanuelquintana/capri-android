@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.13
+
+- **✨ Nouveautés**
+- **Actualités :** les photos des actualités sont maintenant repliées (« Voir la photo ») : touche pour les déplier, puis touche la photo pour l’agrandir.
+
 ## 1.15.12
 
 - **🛠 Erreurs corrigées**

@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.13
+
+- **✨ Novidades**
+- **Notícias:** as fotos das notícias agora vêm recolhidas («Ver foto»): toque para abrir e toque na foto para vê-la em tamanho grande.
+
 ## 1.15.12
 
 - **🛠 Erros corrigidos**

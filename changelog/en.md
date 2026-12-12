@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.13
+
+- **✨ What's new**
+- **News:** news photos now start folded («Show photo»): tap to unfold them, and tap the photo to see it full size.
+
 ## 1.15.12
 
 - **🛠 Bugs fixed**
