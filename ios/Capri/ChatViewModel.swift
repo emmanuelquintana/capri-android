@@ -60,6 +60,14 @@ final class ChatViewModel: ObservableObject {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isStreaming else { return }
 
+        // Los pegados grandes se conservan como pegado.txt con vista previa, en vez de
+        // depender de límites de TextField o recortarlos antes de llegar al proveedor.
+        if text.count > Attachments.inlineDocChars {
+            draft = ""
+            give(Attachments.text(text))
+            return
+        }
+
         // El código de beta: se comprueba en silencio; ni va a la IA ni al historial.
         if Beta.looksLikeCode(text) {
             draft = ""

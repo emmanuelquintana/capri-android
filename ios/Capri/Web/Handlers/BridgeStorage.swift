@@ -138,24 +138,99 @@ enum BridgeStorage {
 
     // MARK: - Claves selladas (AES-GCM, clave aleatoria en la Keychain)
 
-    /// Sella una clave: "enc:" + base64(nonce 12 bytes + texto cifrado + etiqueta 16 bytes), el mismo
-    /// diseño que Store.seal en Android (iv + cifrado + etiqueta). Vacío se devuelve tal cual.
+    /// Sella una clave en dos partes: "enc:" + base64(AES-GCM con la clave de la Keychain) + "~" +
+    /// base64(AES-GCM con la clave de respaldo de `.capri-key`). Si la Keychain no puede sellar (por ejemplo
+    /// tras re-firmar la app), queda "enc:~" + respaldo: nunca falla por eso. Vacío se devuelve tal cual.
     static func seal(_ plain: String) throws -> String {
         if plain.isEmpty { return plain }
-        let key = try aesKey()
-        let box = try AES.GCM.seal(Data(plain.utf8), using: key)
-        guard let combined = box.combined else { throw StorageError.seal }
-        return "enc:" + combined.base64EncodedString()
+        let fallback = try sealBox(plain, using: try softwareKey()).base64EncodedString()
+        guard let key = try? aesKey(),
+              let primary = try? sealBox(plain, using: key).base64EncodedString() else {
+            return "enc:~" + fallback
+        }
+        return "enc:" + primary + "~" + fallback
     }
 
-    /// Abre una clave sellada. Lo que no empieza por "enc:" se devuelve tal cual; si no se puede abrir, "".
+    /// Abre una clave sellada. Lo que no empieza por "enc:" se devuelve tal cual. Prueba primero la parte de
+    /// la Keychain (los valores antiguos solo tienen esa) y luego la de respaldo. Si ninguna abre, "".
     static func open(_ stored: String) -> String {
         guard stored.hasPrefix("enc:") else { return stored }
-        guard let raw = Data(base64Encoded: String(stored.dropFirst(4))),
-              let key = try? aesKey(),
+        let parts = stored.dropFirst(4).split(separator: "~", maxSplits: 1, omittingEmptySubsequences: false)
+        let primary = parts.first.map(String.init) ?? ""
+        let fallback = parts.count > 1 ? String(parts[1]) : ""
+        if let key = try? existingAESKey(), let plain = openBox(primary, using: key) {
+            return plain
+        }
+        if !fallback.isEmpty, let key = try? softwareKey(), let plain = openBox(fallback, using: key) {
+            return plain
+        }
+        return ""
+    }
+
+    /// Si la clave guardada se puede abrir ahora mismo. Un texto que no está sellado siempre se puede usar.
+    static func canOpen(_ stored: String) -> Bool {
+        guard stored.hasPrefix("enc:") else { return true }
+        return !open(stored).isEmpty
+    }
+
+    /// Re-sella las claves de config.json en el formato de dos partes: las texto plano y las «enc:» de una
+    /// sola parte que sí se pueden abrir. Se llama una vez al arrancar, antes de cargar la página.
+    /// Escribe config.json solo si algo cambió. No registra nunca los valores.
+    static func upgradeSecrets() {
+        var config = readConfig()
+        var changed = false
+
+        func upgrade(_ value: String) -> String? {
+            if value.isEmpty { return nil }
+            if !value.hasPrefix("enc:") {
+                return try? BridgeStorage.seal(value)
+            }
+            // Ya en dos partes: no se toca.
+            if value.contains("~") { return nil }
+            let plain = BridgeStorage.open(value)
+            guard !plain.isEmpty else { return nil }
+            return try? BridgeStorage.seal(plain)
+        }
+
+        if var apiKeys = config["apiKeys"] as? [String: Any] {
+            var keysChanged = false
+            for (provider, value) in apiKeys {
+                guard let text = value as? String, let next = upgrade(text) else { continue }
+                apiKeys[provider] = next
+                keysChanged = true
+            }
+            if keysChanged {
+                config["apiKeys"] = apiKeys
+                changed = true
+            }
+        }
+
+        for field in ["streamYoutubeKey", "imageApiKey"] {
+            guard let text = config[field] as? String, let next = upgrade(text) else { continue }
+            config[field] = next
+            changed = true
+        }
+
+        guard changed else { return }
+        try? writeConfig(config)
+    }
+
+    // MARK: - Partes de una clave sellada
+
+    /// AES-GCM con la clave dada, en base64 (nonce + cifrado + etiqueta).
+    private static func sealBox(_ plain: String, using key: SymmetricKey) throws -> Data {
+        let box = try AES.GCM.seal(Data(plain.utf8), using: key)
+        guard let combined = box.combined else { throw StorageError.seal }
+        return combined
+    }
+
+    /// Abre una parte en base64 con la clave dada; nil si no abre o queda vacía.
+    private static func openBox(_ base64: String, using key: SymmetricKey) -> String? {
+        guard let raw = Data(base64Encoded: base64),
               let box = try? AES.GCM.SealedBox(combined: raw),
-              let plain = try? AES.GCM.open(box, using: key) else {
-            return ""
+              let plain = try? AES.GCM.open(box, using: key),
+              !plain.isEmpty else {
+            return nil
         }
         return String(decoding: plain, as: UTF8.self)
     }
@@ -170,6 +245,42 @@ enum BridgeStorage {
         let fresh = SymmetricKey(size: .bits256)
         let raw = fresh.withUnsafeBytes { Data($0) }
         try keychainWrite(raw)
+        return fresh
+    }
+
+    /// La clave de la Keychain existente, sin crear una nueva (para abrir no hace falta crearla).
+    private static func existingAESKey() throws -> SymmetricKey {
+        keyLock.lock()
+        defer { keyLock.unlock() }
+        guard let existing = try keychainRead() else { throw StorageError.keychain(errSecItemNotFound) }
+        return SymmetricKey(data: existing)
+    }
+
+    // MARK: - Clave de respaldo (.capri-key)
+
+    private static let softKeyLock = NSLock()
+    /// Archivo con 32 bytes aleatorios en Application Support/capri. Excluido de copias de seguridad.
+    private static let softKeyFile = ".capri-key"
+
+    /// La clave de respaldo; se crea al primer uso. No depende de la firma de la app ni de la Keychain.
+    private static func softwareKey() throws -> SymmetricKey {
+        softKeyLock.lock()
+        defer { softKeyLock.unlock() }
+        let target = url(softKeyFile)
+        if let raw = try? Data(contentsOf: target), raw.count == 32 {
+            return SymmetricKey(data: raw)
+        }
+        let fresh = SymmetricKey(size: .bits256)
+        let raw = fresh.withUnsafeBytes { Data($0) }
+        do {
+            try raw.write(to: target, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        } catch {
+            throw StorageError.seal
+        }
+        var excluded = target
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? excluded.setResourceValues(values)
         return fresh
     }
 

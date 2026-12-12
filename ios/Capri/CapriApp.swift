@@ -5,6 +5,11 @@ import SwiftUI
 struct CapriApp: App {
     @StateObject private var model = AppModel()
 
+    init() {
+        // Antes de que cargue la página: re-sella claves antiguas o en texto plano (ver BridgeStorage.upgradeSecrets).
+        BridgeStorage.upgradeSecrets()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()

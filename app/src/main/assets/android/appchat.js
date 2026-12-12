@@ -31,7 +31,11 @@ export function appChat({ lang }) {
   async function answer({ id = '', text = '' } = {}) {
     const dev = window.dev;
     const chat = dev?.chat;
-    text = String(text).trim().slice(0, 2000);
+    // Los pegados largos llegan como un adjunto lógico (pegado.txt). No recortes aquí:
+    // el proveedor puede rechazar por contexto y la UI mostrará el motivo, pero no se pierde
+    // silenciosamente la mitad del texto.
+    text = String(text).trim();
+    const attachment = text.length > 2000 ? { name: 'pegado.txt', preview: text.slice(0, 700), chars: text.length } : null;
     // (1.11.7) her answer out loud too (chatvoice.js), not only written in the Chat tab
     const reply = (line, face = 'smug', ok = true) => {
       send('appchat:reply', { id, text: String(line || '…'), face, ok });
@@ -72,7 +76,7 @@ export function appChat({ lang }) {
       const messages = [
         { role: 'system', content: chat.persona() },
         ...chat.history.slice(-30),
-        { role: 'user', content: `${text}\n\n(Note for you, never repeat it: ${chat.languageNote()})` },
+        { role: 'user', content: `${attachment ? `[Adjunto ${attachment.name}, ${attachment.chars} caracteres. Lee todo el contenido.]\n` : ''}${text}\n\n(Note for you, never repeat it: ${chat.languageNote()})` },
       ];
       // (1.11.8) her voice starts on her answer's first sentence, while her AI is still writing the rest
       const sendId = Date.now();
@@ -90,7 +94,7 @@ export function appChat({ lang }) {
       if (typeof off === 'function') off();
       // (what she already wrote stays her answer, even if the end of it didn't come)
       if (!res?.ok && clean(written)) res.ok = true, res.text = written;
-      if (!res?.ok) return reply(res?.code === 'busy' ? chat.t?.swamped : chat.t?.failed || '…', 'wide', false);
+      if (!res?.ok) return reply(res?.code === 'busy' ? chat.t?.swamped : res?.code === 'too_long' ? TOO_LONG[lang()] : chat.t?.failed || '…', 'wide', false);
       const said = clean(res.text) || '…';
       chat.history.push({ role: 'user', content: text });
       dev.chatVoiceSkip = true; chat.remember({ role: 'assistant', content: said }); dev.chatVoiceSkip = false; // (into your history too: chatlog.js; said by reply())
@@ -119,6 +123,18 @@ const IMAGE_LINES = {
   ja: { done: 'できたよ。画像を作ったの。', unsafe: 'その画像は作れないよ。みんな向けの案を試してね。', failed: '今は作れなかった。接続を確認してもう一度試してね。' },
   de: { done: 'Fertig — ich habe das Bild erstellt.', unsafe: 'Dieses Bild kann ich nicht erstellen. Versuch eine jugendfreie Idee.', failed: 'Ich konnte es gerade nicht erstellen. Prüfe die Verbindung und versuch es erneut.' },
   it: { done: 'Fatto: ho preparato l’immagine.', unsafe: 'Non posso creare quell’immagine. Prova un’idea adatta a tutti.', failed: 'Non sono riuscita a crearla. Controlla la connessione e riprova.' },
+};
+
+const TOO_LONG = {
+  es: 'El proveedor no aceptó todo el texto. El archivo pegado.txt se conservó; prueba con una IA con más contexto.',
+  en: 'The provider could not accept all the text. pegado.txt was kept; try an AI with a larger context.',
+  fr: 'Le fournisseur n’a pas accepté tout le texte. pegado.txt est conservé ; essaie une IA avec plus de contexte.',
+  pt: 'O provedor não aceitou todo o texto. pegado.txt foi guardado; tente uma IA com mais contexto.',
+  ru: 'Провайдер не принял весь текст. pegado.txt сохранён; попробуй ИИ с большим контекстом.',
+  vi: 'Nhà cung cấp không nhận hết văn bản. pegado.txt đã được giữ lại; hãy thử AI có ngữ cảnh lớn hơn.',
+  ja: 'プロバイダーが全文を受け付けませんでした。pegado.txt は保存されています。より大きなコンテキストのAIを試してください。',
+  de: 'Der Anbieter konnte den gesamten Text nicht annehmen. pegado.txt blieb erhalten; versuche eine KI mit größerem Kontext.',
+  it: 'Il provider non ha accettato tutto il testo. pegado.txt è stato conservato; prova un’IA con più contesto.',
 };
 
 const WAIT = {
