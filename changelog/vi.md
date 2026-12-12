@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.0
+
+- **✨ Tính năng mới**
+- **Treo cổ:** chơi cùng Capri, nhận gợi ý và lưu điểm.
+
 ## 1.13.11
 
 - **🛠 Lỗi đã sửa**
