@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.11
+
+- **🛠 Bugs fixed**
+- **News:** a news item you just published now shows up when you open the bell (before it could take a while or not show at all), and there is a ↻ button to refresh the news by hand.
+
 ## 1.15.10
 
 - **✨ What's new**

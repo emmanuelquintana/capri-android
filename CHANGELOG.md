@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.11
+
+- **🛠️ Errores corregidos**
+- **Noticias:** una noticia recién publicada ahora aparece al abrir la campanita (antes podía tardar o no salir), y hay un botón ↻ para actualizar las noticias a mano.
+
 ## 1.15.10
 
 - **✨ Novedades**

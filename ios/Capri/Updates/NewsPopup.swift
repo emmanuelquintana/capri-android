@@ -70,9 +70,10 @@ final class NewsFeedStore: ObservableObject {
         defer { loading = false }
         let code = Locale.preferredLanguages.first.map { String($0.prefix(2)).lowercased() } ?? "es"
         let lang = ["es", "en", "fr", "pt", "ru", "vi", "ja", "de", "it"].contains(code) ? code : "en"
-        guard let url = URL(string: "\(NewsFeedStore.endpoint)?lang=\(lang)") else { return }
+        guard let url = URL(string: "\(NewsFeedStore.endpoint)?lang=\(lang)&t=\(Int(Date().timeIntervalSince1970))") else { return } // (1.15.11) &t=: ni el CDN ni el teléfono devuelven una respuesta vieja
         var request = URLRequest(url: url)
         request.timeoutInterval = 8
+        request.cachePolicy = .reloadIgnoringLocalCacheData
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         guard let (data, response) = try? await URLSession.shared.data(for: request),
               (response as? HTTPURLResponse)?.statusCode == 200 else { return }
@@ -87,8 +88,8 @@ final class NewsFeedStore: ObservableObject {
     /// Emmanuel lanzó novedades») cada entrada que no se había avisado: un aviso local y, con ella en pantalla, lo dice
     /// (host.js: capri:news). La primera vez solo aprende lo que ya estaba.
     private func announceNew(_ list: [NewsFeedItem]) async {
-        guard !list.isEmpty else { return }
         let keys = list.map(\.key)
+        // (1.15.11) sin noticias también cuenta como «ya miré»: la primera que se publique sí avisa
         guard defaults.bool(forKey: NewsFeedStore.toldInitKey) else {
             defaults.set(true, forKey: NewsFeedStore.toldInitKey)
             defaults.set(keys, forKey: NewsFeedStore.toldKey)
@@ -224,6 +225,19 @@ struct NewsPopup: View {
         HStack(alignment: .center, spacing: 10) {
             HudLabel("Noticias y avances")
             Spacer(minLength: 8)
+            // (1.15.11, Emma: «un botón que refresque las noticias manualmente»)
+            Button {
+                Task { await feed.load() }
+            } label: {
+                Image(systemName: "arrow.clockwise")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Hud.yellow)
+                    .frame(width: 36, height: 36)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(feed.loading)
+            .accessibilityLabel("Actualizar noticias")
             Button {
                 dismiss()
             } label: {
