@@ -12,6 +12,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.
 - **Khóa AI:** khi kết nối Gemini, Groq hoặc NVIDIA, Capri kiểm tra đúng mô hình và đường dẫn sẽ dùng để trò chuyện, rồi giải thích lỗi do quyền, hạn mức, mô hình hay khu vực.
 - **Chỉ báo giọng nói:** thanh không còn đen hoặc đứng yên trên WebView cũ.
+- **Chế độ ngủ:** chạm vào Capri, dùng nút đánh thức hoặc nói «mình dậy rồi» sẽ đánh thức cô ấy ổn định và không ngủ lại ngay.
 
 ## 1.15.13
 

@@ -12,6 +12,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.
 - **Chaves de IA:** ao conectar Gemini, Groq ou NVIDIA, a Capri testa o mesmo modelo e caminho que usará para conversar e explica se o erro é de permissão, cota, modelo ou região.
 - **Indicadores de voz:** as barras não ficam mais pretas nem paradas em WebViews antigas.
+- **Modo sono:** tocar na Capri, usar o botão de acordar ou dizer «estou acordado» a desperta sem fazê-la dormir de novo.
 
 ## 1.15.13
 

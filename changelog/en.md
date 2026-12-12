@@ -12,6 +12,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.
 - **AI keys:** when connecting Gemini, Groq or NVIDIA, Capri checks the same model and route she will use to talk and explains whether permissions, quota, model or region caused the failure.
 - **Voice indicators:** the bars are no longer black or stuck on older WebViews.
+- **Sleep mode:** tapping Capri, using the wake button, or saying “I’m awake” reliably wakes her without putting her back to sleep.
 
 ## 1.15.13
 

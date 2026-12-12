@@ -12,6 +12,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Pensées spontanées :** Capri ne commence plus une phrase pour la couper au milieu ; elle attend une phrase complète et garde assez de temps pour la terminer.
 - **Clés d’IA :** en connectant Gemini, Groq ou NVIDIA, Capri vérifie le même modèle et la même route qu’elle utilisera et explique si le problème vient des droits, du quota, du modèle ou de la région.
 - **Indicateurs vocaux :** les barres ne sont plus noires ni figées sur les anciennes WebViews.
+- **Mode sommeil :** une touche, le bouton de réveil ou « je suis réveillé·e » réveille Capri sans qu’elle se rendorme aussitôt.
 
 ## 1.15.13
 
