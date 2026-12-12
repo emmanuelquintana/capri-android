@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.15.12
+
+- **🛠 Errori corretti**
+- **Novità:** le novità ora mostrano la loro foto e non compare più «Niente di nuovo per ora» quando c’è una novità in vista.
+
 ## 1.15.11
 
 - **🛠 Errori corretti**
