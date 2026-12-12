@@ -166,7 +166,8 @@ func registerCoreHandlers(_ bridge: CapriBridge) {
     }
 
     bridge.register("config:save") { args in
-        try BridgeStorage.writeConfig(BridgeArgs.object(args))
+        // La página guarda su copia completa: los cambios hechos en nativo que aún no conoce se reaplican.
+        try BridgeStorage.writeConfig(AppConfig.shared.overlayPending(onto: BridgeArgs.object(args)))
         return NSNull()
     }
 
