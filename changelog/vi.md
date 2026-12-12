@@ -6,6 +6,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 - **✨ Tính năng mới**
 - **Chat:** văn bản dài được dán sẽ được giữ nguyên trong `pegado.txt`, không bị cắt.
+- **PDF:** Capri trích xuất văn bản trên thiết bị theo từng trang; PDF chỉ có ảnh sẽ hiện cảnh báo và dùng bản xem trước.
 
 ## 1.13.11
 

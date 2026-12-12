@@ -6,6 +6,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 
 - **✨ Nouveauté**
 - **Chat :** les longs textes collés sont conservés en entier dans `pegado.txt` au lieu d’être coupés.
+- **PDF :** Capri extrait le texte sur l’appareil, page par page ; les PDF d’images affichent un avertissement et une prévisualisation.
 
 ## 1.13.11
 

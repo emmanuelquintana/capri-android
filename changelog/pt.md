@@ -6,6 +6,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 
 - **✨ Novidade**
 - **Chat:** textos longos colados são mantidos completos em `pegado.txt`, sem cortes.
+- **PDF:** a Capri extrai o texto no dispositivo, página a página; PDFs só com imagens mostram um aviso e uma prévia.
 
 ## 1.13.11
 

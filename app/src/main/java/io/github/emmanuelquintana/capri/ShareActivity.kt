@@ -68,7 +68,10 @@ class ShareActivity : Activity() {
                 when (kind) {
                     "video" -> { clip = videoSound(uri!!); frames(uri!!) }
                     "image" -> picture(uri!!)
-                    "pdf" -> pages(uri!!)
+                    // Keep the rendered preview for image-only PDFs, and extract text locally
+                    // when it is present. Extraction is paginated and bounded so a large PDF
+                    // cannot block the app or consume unbounded memory.
+                    "pdf" -> { words = pdfText(uri!!); pages(uri!!) }
                     "doc" -> { words = if (name.endsWith(".docx", true) || type.contains("wordprocessingml")) docx(uri!!) else plain(uri!!); null }
                     "audio" -> { audio = sound(uri!!, type, name); null }
                     "apk" -> { words = apkFacts(uri!!, name); null }
@@ -76,6 +79,19 @@ class ShareActivity : Activity() {
                     else -> null
                 }
             }.onFailure { Diag.add("W", "share: ${it.message}") }.getOrNull()
+            if (kind == "pdf" && words.isNotBlank()) {
+                pending = JSONObject().put("kind", "pdf").put("text", text).put("name", name).put("doc", words).apply {
+                    if (image != null) put("image", image)
+                    if (app != null) put("app", app)
+                }
+                Diag.add("I", "share: pdf text (${name.takeLast(40)})")
+                runOnUiThread {
+                    if (CapriService.running) CapriService.send(this, CapriService.ACTION_SHARE)
+                    else CapriService.start(this, CapriService.ACTION_SHARE)
+                    finish()
+                }
+                return@make
+            }
             if ((kind == "doc" || kind == "apk" || kind == "file") && words.isNotBlank() || kind == "audio" && audio != null) {
                 pending = JSONObject().put("kind", kind).put("text", text).put("name", name).apply {
                     if (app != null) put("app", app)
@@ -107,6 +123,7 @@ class ShareActivity : Activity() {
             pending = JSONObject().put("kind", if (image == null && clip == null) "text" else kind).put("text", text).put("name", name).apply {
                 if (image != null) put("image", image)
                 clip?.let { put("audio", it).put("format", "wav") }
+                if (kind == "pdf") put("pdfNoText", true)
                 if (app != null) put("app", app)
             }
             Diag.add("I", "share: a $kind${if (text.isNotEmpty()) " with text" else ""}")
@@ -193,6 +210,37 @@ class ShareActivity : Activity() {
                 return jpeg(sheet)
             }
         }
+    }
+
+    /** Extracts simple PDF text operators locally. Compressed/image-only pages return empty text
+     * and continue through the rendered-preview path, so the user still gets a useful warning. */
+    private fun pdfText(uri: Uri): String {
+        val raw = runCatching { contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return "" }.getOrDefault(ByteArray(0))
+        if (raw.isEmpty()) return ""
+        val source = raw.toString(Charsets.ISO_8859_1)
+        val pageCount = Regex("/Type\\s*/Page(?:\\s|/|>)").findAll(source).count().coerceAtLeast(1)
+        val maxPages = minOf(pageCount, PDF_MAX_PAGES)
+        // Most uncompressed PDFs store strings before Tj/TJ. This deliberately avoids treating
+        // arbitrary binary as text and never follows streams or external files.
+        val text = StringBuilder()
+        var seenPages = 0
+        var cursor = 0
+        val pageToken = Regex("/Type\\s*/Page(?:\\s|/|>)")
+        while (seenPages < maxPages) {
+            val page = pageToken.find(source, cursor) ?: break
+            val end = pageToken.find(source, page.range.last + 1)?.range?.first ?: source.length
+            val section = source.substring(page.range.last + 1, end)
+            Regex("\\((?:\\\\.|[^\\\\()])*\\)\\s*T[Jj]").findAll(section).forEach { m ->
+                val value = m.value.substringBeforeLast(")").substringAfter("(")
+                    .replace(Regex("\\\\([()\\\\])"), "$1")
+                    .replace(Regex("\\\\n"), "\n").replace(Regex("\\\\r"), "\r")
+                if (value.isNotBlank()) text.append(value).append(' ')
+            }
+            seenPages++; cursor = end
+            if (text.length >= PDF_MAX_CHARS) break
+        }
+        val result = text.toString().replace(Regex("[ \\t]+"), " ").replace(Regex("\\n{3,}"), "\n\n").trim()
+        return if (result.length > PDF_MAX_CHARS) result.take(PDF_MAX_CHARS) + "\n[PDF: se alcanzó el límite de texto]" else result
     }
 
     /** (1.12.0) A Word file's words (its document.xml, paragraphs kept), at most DOC characters. */
@@ -410,6 +458,8 @@ class ShareActivity : Activity() {
         private const val GAP = 8
         private const val PAGE = 900
         private const val DOC = 12_000
+        private const val PDF_MAX_PAGES = 20
+        private const val PDF_MAX_CHARS = 80_000
         private const val SOUND = 4_000_000
 
         const val EXTRA_APP_CHAT = "capri.appChat"

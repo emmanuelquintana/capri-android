@@ -6,6 +6,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 
 - **✨ Neu**
 - **Chat:** Langer eingefügter Text bleibt vollständig als `pegado.txt` erhalten und wird nicht abgeschnitten.
+- **PDF:** Capri extrahiert Text seitenweise auf dem Gerät; PDFs nur mit Bildern zeigen einen Hinweis und eine Vorschau.
 
 ## 1.13.11
 

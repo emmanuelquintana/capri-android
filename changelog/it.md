@@ -6,6 +6,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 
 - **✨ Novità**
 - **Chat:** il testo lungo incollato viene conservato per intero come `pegado.txt`, senza tagli.
+- **PDF:** Capri estrae il testo sul dispositivo pagina per pagina; i PDF solo immagine mostrano un avviso e un’anteprima.
 
 ## 1.13.11
 
