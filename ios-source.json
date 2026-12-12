@@ -3,7 +3,7 @@
   "identifier": "io.github.emmanuelquintana.capri.ios",
   "subtitle": "Capri para iPhone y iPad, versiones de prueba",
   "description": "Capri para iPhone y iPad. Se instala con SideStore o AltStore usando tu propio Apple ID. Gratis, nunca a la venta (PolyForm Noncommercial 1.0.0).",
-  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/33cf32a2144d6275fc4ec4f61c4d3434caada9c6/app/src/main/assets/capri/assets/icons/capri.png",
+  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/003f3848476aa05dea820a8e01021a2fa809ae3a/app/src/main/assets/capri/assets/icons/capri.png",
   "website": "https://github.com/emmanuelquintana/capri-android",
   "sourceURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/ios-source/ios-source.json",
   "apps": [
@@ -20,6 +20,16 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "1.15.11",
+          "buildVersion": "7",
+          "date": "2026-12-12T01:32:42Z",
+          "localizedDescription": "Capri para iPhone y iPad, versión 1.15.11.\n**Noticias.** Una noticia recién publicada ahora aparece al abrir la campanita, y hay un botón para actualizar las noticias a mano.\n\nLo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+          "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.15.11/Capri-iOS-Sideload.ipa",
+          "size": 57557621,
+          "sha256": "991911b57679ac38e3ded1b6017f5ab1ce85b8da89c00ed0e91b358a3d2a66d2",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.15.10",
           "buildVersion": "6",
@@ -81,12 +91,12 @@
           "minOSVersion": "17.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/33cf32a2144d6275fc4ec4f61c4d3434caada9c6/app/src/main/assets/capri/assets/icons/capri.png",
-      "version": "1.15.10",
-      "versionDate": "2026-12-12T01:14:56Z",
-      "versionDescription": "Capri para iPhone y iPad, versión 1.15.10.\n**«Oye Capri» en iPhone.** Ahora Capri oye su nombre con el chat abierto, sin que toques nada, con el motor de voz nuevo. Se activa en Ajustes de voz › Sus oídos (justo debajo está el Oído neuronal) y te lo ofrece al abrir la app. Los modelos no vienen en la app: se bajan con Wi-Fi solo si tú quieres, en español e inglés.\n\nLo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
-      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.15.10/Capri-iOS-Sideload.ipa",
-      "size": 57556229
+      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/003f3848476aa05dea820a8e01021a2fa809ae3a/app/src/main/assets/capri/assets/icons/capri.png",
+      "version": "1.15.11",
+      "versionDate": "2026-12-12T01:32:42Z",
+      "versionDescription": "Capri para iPhone y iPad, versión 1.15.11.\n**Noticias.** Una noticia recién publicada ahora aparece al abrir la campanita, y hay un botón para actualizar las noticias a mano.\n\nLo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.15.11/Capri-iOS-Sideload.ipa",
+      "size": 57557621
     }
   ],
   "news": []
