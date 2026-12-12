@@ -38,6 +38,7 @@ object NewsFeed {
         val version: String?,
         val progress: Int?,
         val eta: String?,
+        val image: String? = null, // (1.15.12) https URL of the photo, if the news has one
     )
 
     /** The app's language for the feed: one of Lang.LANGS, English otherwise. */
@@ -124,6 +125,7 @@ object NewsFeed {
                     version = str(o, "version"),
                     progress = o.optInt("progress", -1).takeIf { it in 0..100 },
                     eta = str(o, "eta"),
+                    image = str(o, "image")?.takeIf { it.startsWith("https://") },
                 )
             )
         }
@@ -162,6 +164,7 @@ object NewsFeed {
         card.addView(ui.text(n.title, 15f, color, ui.head).apply { setLineSpacing(0f, 1.1f) })
         n.date?.let { card.addView(ui.text(it, 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }, ui.block(4)) }
         n.version?.let { card.addView(ui.text("v$it", 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }, ui.block(2)) }
+        n.image?.let { url -> addPhoto(activity, ui, card, url) }
         n.text?.let { card.addView(ui.text(it, 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6)) }
         n.progress?.let { p ->
             // a thin bar: the green part weighted by the progress, the rest ink
@@ -177,5 +180,48 @@ object NewsFeed {
         val line = listOfNotNull(n.progress?.let { "$it%" }, n.eta).joinToString("  ·  ")
         if (line.isNotEmpty()) card.addView(ui.text(line, 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }, ui.block(4))
         return card
+    }
+
+    // (1.15.12, Emma: «no aparece la foto que subí con la URL») the news' photo, loaded on a background thread (https only,
+    // at most 4 MB, shrunk while decoding) and kept for the session
+    private val photos = HashMap<String, android.graphics.Bitmap>()
+
+    private fun addPhoto(activity: Activity, ui: Ui, card: LinearLayout, url: String) {
+        val view = android.widget.ImageView(activity).apply {
+            adjustViewBounds = true
+            scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+            maxHeight = ui.dpi(220)
+            contentDescription = null
+        }
+        photos[url]?.let { view.setImageBitmap(it) }
+        card.addView(view, ui.block(8))
+        if (photos.containsKey(url)) return
+        Thread {
+            val bmp = runCatching { download(url) }.getOrNull()
+            main.post {
+                if (bmp == null || activity.isFinishing || activity.isDestroyed) { view.visibility = View.GONE; return@post }
+                photos[url] = bmp
+                view.setImageBitmap(bmp)
+            }
+        }.start()
+    }
+
+    private fun download(url: String): android.graphics.Bitmap? {
+        val conn = URL(url).openConnection() as HttpURLConnection
+        try {
+            conn.connectTimeout = TIMEOUT_MS
+            conn.readTimeout = TIMEOUT_MS
+            conn.instanceFollowRedirects = true
+            if (conn.responseCode !in 200..299) return null
+            val bytes = conn.inputStream.use { it.readBytes() }
+            if (bytes.size > 4 * 1024 * 1024) return null
+            val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+            var sample = 1
+            while (bounds.outWidth / sample > 1400) sample *= 2
+            return android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample })
+        } finally {
+            conn.disconnect()
+        }
     }
 }

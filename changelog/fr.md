@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.15.12
+
+- **🛠 Erreurs corrigées**
+- **Actualités :** les actualités affichent maintenant leur photo, et « Rien de nouveau pour l’instant » ne s’affiche plus quand une actualité est visible.
+
 ## 1.15.11
 
 - **🛠 Erreurs corrigées**

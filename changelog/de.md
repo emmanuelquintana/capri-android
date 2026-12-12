@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.12
+
+- **🛠 Behobene Fehler**
+- **Neuigkeiten:** Neuigkeiten zeigen jetzt ihr Foto, und «Vorerst nichts Neues» erscheint nicht mehr, wenn eine Neuigkeit zu sehen ist.
+
 ## 1.15.11
 
 - **🛠 Behobene Fehler**
