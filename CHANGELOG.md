@@ -11,6 +11,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 
 - **🛠️ Errores corregidos**
 - **Addons de Minecraft:** ahora lo que Capri crea sí se ve: cada objeto sale con su ícono dibujado (espadas, hachas, picos, gemas, pociones…), aparece en el menú creativo, trae su nombre y los bloques tienen su textura. Las recetas se revisan antes de guardar el addon.
+
 ## 1.15.13
 
 - **✨ Novedades**

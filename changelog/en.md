@@ -7,6 +7,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **✨ What's new**
 - **Several conversations:** you can now have as many conversations with Capri as you like, just like in an AI chat. Each one keeps its own history and its own context, so she never mixes what you talked about in one with another. Tap «💬» above the chat to start a new one, switch, rename or delete. Your usual chat stays as «Main chat». What Capri knows about you (your tastes, her personality) is the same in all of them.
 - **Memory:** Capri remembers when she saw you, greets you only once after an absence, and keeps recent chat after restarting.
+
 ## 1.15.13
 
 - **✨ What's new**
