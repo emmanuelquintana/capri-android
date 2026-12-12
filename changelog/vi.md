@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.0
+
+- **✨ Tính năng mới**
+- **Trình phát:** nhập thời gian (m:ss) để chuyển thẳng đến phút bạn muốn.
+
 ## 1.13.11
 
 - **🛠 Lỗi đã sửa**

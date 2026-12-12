@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.0
+
+- **✨ New**
+- **Player:** jump straight to the minute you want by entering a time (m:ss).
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

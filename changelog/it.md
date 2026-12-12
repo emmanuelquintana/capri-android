@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.0
+
+- **✨ Novità**
+- **Lettore:** vai direttamente al minuto desiderato inserendo il tempo (m:ss).
+
 ## 1.13.11
 
 - **🛠 Errori corretti**
