@@ -1,92 +1,50 @@
 [
  {
-  "id": "vtp-es-01-hola",
+  "id": "rev-es-01-listo",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Choom, necesito tu ayuda."
+  "text": "Choom, ya terminaron los doce días de prueba."
  },
  {
-  "id": "vtp-es-02-play",
+  "id": "rev-es-02-revision",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Voy a llegar a Google Play, pero antes necesito doce testers durante catorce días."
+  "text": "Ya mandé Capri a revisión en Google Play."
  },
  {
-  "id": "vtp-es-03-req",
+  "id": "rev-es-03-calma",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Solo necesitas un teléfono Android y una cuenta de Gmail."
+  "text": "Google la está revisando. Puede tardar unos días, pero tranquilo: todo va bien."
  },
  {
-  "id": "vtp-es-04-como",
+  "id": "rev-es-04-fin",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Escríbenos por el Discord de Capri o por mensaje en TikTok, y mándanos tu correo de Gmail para agregarte a la prueba."
+  "text": "En cuanto la aprueben, te aviso. ¡Gracias por esperarme!"
  },
  {
-  "id": "vtp-es-05-fin",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Instálame, quédate conmigo dos semanas… y ayúdame a llegar a Play. ¡Te espero!"
- },
- {
-  "id": "vtp-en-01-hola",
+  "id": "rev-en-01-listo",
   "lang": "en",
   "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "Choom, I need your help."
+  "text": "Choom, the twelve test days are done."
  },
  {
-  "id": "vtp-en-02-play",
+  "id": "rev-en-02-revision",
   "lang": "en",
   "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "I'm coming to Google Play, but first I need twelve testers for fourteen days."
+  "text": "I just sent Capri to review on Google Play."
  },
  {
-  "id": "vtp-en-03-req",
+  "id": "rev-en-03-calma",
   "lang": "en",
   "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "All you need is an Android phone and a Gmail account."
+  "text": "Google is checking it now. It can take a few days, but relax: everything's going fine."
  },
  {
-  "id": "vtp-en-04-como",
+  "id": "rev-en-04-fin",
   "lang": "en",
   "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "Write to us on the Capri Discord or send a message on TikTok, and send us your Gmail address so we can add you to the test."
- },
- {
-  "id": "vtp-en-05-fin",
-  "lang": "en",
-  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "Install me, stay with me for two weeks… and help me get to Play. I'll be waiting!"
- },
- {
-  "id": "vtp-pt-01-hola",
-  "lang": "pt",
-  "voice": "ef34c7a806b943a8bca49860c4549b4e",
-  "text": "Choom, preciso da sua ajuda."
- },
- {
-  "id": "vtp-pt-02-play",
-  "lang": "pt",
-  "voice": "ef34c7a806b943a8bca49860c4549b4e",
-  "text": "Vou chegar no Google Play, mas antes preciso de doze testers durante catorze dias."
- },
- {
-  "id": "vtp-pt-03-req",
-  "lang": "pt",
-  "voice": "ef34c7a806b943a8bca49860c4549b4e",
-  "text": "Você só precisa de um celular Android e de uma conta do Gmail."
- },
- {
-  "id": "vtp-pt-04-como",
-  "lang": "pt",
-  "voice": "ef34c7a806b943a8bca49860c4549b4e",
-  "text": "Fale com a gente no Discord da Capri ou por mensagem no TikTok, e mande seu e-mail do Gmail pra gente te adicionar ao teste."
- },
- {
-  "id": "vtp-pt-05-fin",
-  "lang": "pt",
-  "voice": "ef34c7a806b943a8bca49860c4549b4e",
-  "text": "Me instala, fica comigo por duas semanas… e me ajuda a chegar no Play. Tô te esperando!"
+  "text": "As soon as it's approved, I'll tell you. Thanks for waiting for me!"
  }
 ]
