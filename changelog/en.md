@@ -10,6 +10,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 
 - **🛠 Bugs fixed**
 - **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.
+- **AI keys:** when connecting Gemini, Groq or NVIDIA, Capri checks the same model and route she will use to talk and explains whether permissions, quota, model or region caused the failure.
 
 ## 1.15.13
 

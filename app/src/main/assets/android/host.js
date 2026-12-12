@@ -884,6 +884,26 @@ const FRIENDLY = {
 };
 const SOMETHING = { es: 'algo falló, intenta otra vez', en: 'something went wrong, try again', fr: 'quelque chose a raté, réessaie', pt: 'algo deu errado, tenta de novo', ru: 'что-то пошло не так, попробуй ещё раз', vi: 'có gì đó bị lỗi, thử lại nhé', ja: '何かがうまくいかなかった、もう一度試して', de: 'etwas ist schiefgelaufen, versuch’s nochmal', it: 'qualcosa è andato storto, riprova' };
 const FREE_AI = { es: 'La IA gratis', en: 'The free AI', fr: 'L’IA gratuite', pt: 'A IA grátis', ru: 'Бесплатный ИИ', vi: 'AI miễn phí', ja: '無料AI', de: 'Die kostenlose KI', it: 'L’IA gratuita' };
+const PROVIDER_ERRORS = {
+  es: { key: 'la clave no tiene permiso para ese servicio; revisa la clave y sus permisos', quota: 'la cuota o el límite de esa IA se agotó; prueba más tarde o usa otra clave', model: 'el modelo ya no está disponible para esa clave; elige otro modelo', region: 'ese servicio no está disponible en tu región', other: 'la IA rechazó la clave; revisa el motivo en el registro' },
+  en: { key: 'the key has no permission for that service; check the key and its permissions', quota: 'that AI’s quota or limit is exhausted; try later or use another key', model: 'that model is not available for this key; choose another model', region: 'that service is not available in your region', other: 'the AI rejected the key; check the reason in the log' },
+  fr: { key: 'la clé n’a pas accès à ce service ; vérifie la clé et ses permissions', quota: 'le quota ou la limite de cette IA est épuisé ; réessaie plus tard ou utilise une autre clé', model: 'ce modèle n’est pas disponible pour cette clé ; choisis un autre modèle', region: 'ce service n’est pas disponible dans ta région', other: 'l’IA a refusé la clé ; vérifie la raison dans le journal' },
+  pt: { key: 'a chave não tem permissão para esse serviço; confira a chave e suas permissões', quota: 'a cota ou o limite dessa IA acabou; tente mais tarde ou use outra chave', model: 'esse modelo não está disponível para esta chave; escolha outro modelo', region: 'esse serviço não está disponível na sua região', other: 'a IA recusou a chave; confira o motivo no registro' },
+  ru: { key: 'у ключа нет доступа к этому сервису; проверь ключ и его разрешения', quota: 'квота или лимит этого ИИ исчерпан; попробуй позже или используй другой ключ', model: 'эта модель недоступна для данного ключа; выбери другую', region: 'этот сервис недоступен в твоём регионе', other: 'ИИ отклонил ключ; проверь причину в журнале' },
+  vi: { key: 'khóa không có quyền dùng dịch vụ này; hãy kiểm tra khóa và quyền của nó', quota: 'hạn mức của AI này đã hết; thử lại sau hoặc dùng khóa khác', model: 'mô hình này không dùng được với khóa đó; hãy chọn mô hình khác', region: 'dịch vụ này không có ở khu vực của bạn', other: 'AI đã từ chối khóa; xem lý do trong nhật ký' },
+  ja: { key: 'このキーにはサービスの権限がないよ。キーと権限を確認して', quota: 'このAIの割り当てまたは上限に達したよ。後で試すか別のキーを使って', model: 'このキーではそのモデルを使えないよ。別のモデルを選んで', region: 'そのサービスは地域によって利用できないよ', other: 'AIがキーを拒否したよ。ログで理由を確認して' },
+  de: { key: 'der Schlüssel hat keine Berechtigung für diesen Dienst; prüfe Schlüssel und Rechte', quota: 'das Kontingent oder Limit dieser KI ist erschöpft; versuch es später oder nutze einen anderen Schlüssel', model: 'dieses Modell ist für den Schlüssel nicht verfügbar; wähl ein anderes', region: 'dieser Dienst ist in deiner Region nicht verfügbar', other: 'die KI hat den Schlüssel abgelehnt; den Grund findest du im Protokoll' },
+  it: { key: 'la chiave non ha il permesso per questo servizio; controlla chiave e autorizzazioni', quota: 'la quota o il limite di questa IA è esaurito; riprova più tardi o usa un’altra chiave', model: 'questo modello non è disponibile per la chiave; scegline un altro', region: 'questo servizio non è disponibile nella tua regione', other: 'l’IA ha rifiutato la chiave; controlla il motivo nel registro' },
+};
+function providerError(message) {
+  const raw = String(message || '');
+  const t = PROVIDER_ERRORS[resolveLang(cfg.lang)] || PROVIDER_ERRORS.en;
+  if (/quota|rate.?limit|too many|resource.?exhausted|billing|per ?day|exhausted|\b429\b/i.test(raw)) return t.quota;
+  if (/region|location|country|not available in (your|the) region|unsupported.*region/i.test(raw)) return t.region;
+  if (/model.*(not|unavailable|found|exist)|not found|does not exist|unsupported model|\b404\b/i.test(raw)) return t.model;
+  if (/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|permission|forbidden|access denied/i.test(raw)) return t.key;
+  return t.other;
+}
 function friendly(message) {
   const raw = String(message || '');
   send('log', { level: 'W', text: `AI: ${raw.slice(0, 300)}` });
@@ -1858,7 +1878,7 @@ window.host = {
     if (!llm.PROVIDERS[provider]) return { ok: false, error: 'unknown provider' };
     if (provider === 'nvidia' && key) {
       const bad = await nvidiaKeyBad(String(key).trim());
-      if (bad) return { ok: false, error: bad };
+      if (bad) return { ok: false, error: providerError(bad), reason: bad };
     }
     const before = { provider: cfg.provider, apiKeys: cfg.apiKeys, customUrl: cfg.customUrl, ollamaHost: cfg.ollamaHost };
     const patch = { provider };
@@ -1868,7 +1888,27 @@ window.host = {
     else if (url) patch.customUrl = String(url).trim();
     updateConfig(patch);
     const models = await refreshModels({ fresh: true });
-    if (models?.length) return { ok: true, model: pickModel() };
+    if (models?.length) {
+      // Listing /models is not a key test: Gemini can list models while chat rejects the
+      // key, and NVIDIA lists models without authentication. Probe the exact chat route
+      // with the same ranked model that the app will use, for every keyed provider.
+      if (key || ['gemini', 'groq', 'nvidia'].includes(provider)) {
+        const available = provider === 'nvidia' ? nvidiaModels(models) : models;
+        const model = rankModels(available, provider)[0] || available[0];
+        try {
+          const testCfg = await llmConfig();
+          const text = await llm.chat(provider, testCfg, { model, messages: [{ role: 'user', content: 'Reply with OK only.' }] }, noop, AbortSignal.timeout(20000));
+          if (!String(text || '').trim()) throw new Error('empty response from model');
+        } catch (err) {
+          const error = providerError(err.message || err);
+          send('log', { level: 'W', text: `AI ${provider} key test: ${String(err.message || err).slice(0, 300)}` });
+          updateConfig(before);
+          await refreshModels();
+          return { ok: false, error, reason: String(err.message || err).slice(0, 300) };
+        }
+      }
+      return { ok: true, model: pickModel() };
+    }
     const error = models ? 'no model' : chatError || 'offline';
     // a key the server turned down goes; one that only met a slow or broken network stays (it was
     // undone before, and she kept saying she had no AI)
@@ -1878,7 +1918,7 @@ window.host = {
     }
     updateConfig(before);
     await refreshModels();
-    return { ok: false, error };
+    return { ok: false, error: providerError(error), reason: error };
   }),
   keyPage: (provider) => KEY_PAGES[provider] && send('open:url', { url: KEY_PAGES[provider] }),
   launchThroughOllama: ask('ollama:launch', { ok: false }),

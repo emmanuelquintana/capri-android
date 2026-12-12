@@ -10,6 +10,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 
 - **🛠 Errori corretti**
 - **Pensieri spontanei:** Capri non inizia più una frase per interromperla a metà; aspetta una frase completa e lascia tempo sufficiente per terminarla.
+- **Chiavi IA:** collegando Gemini, Groq o NVIDIA, Capri prova lo stesso modello e percorso che userà per parlare e spiega se il problema riguarda permessi, quota, modello o regione.
 
 ## 1.15.13
 
