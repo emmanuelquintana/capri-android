@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.15.13
+
+- **✨ Novità**
+- **Novità:** le foto delle novità ora sono chiuse («Mostra foto»): tocca per aprirle e tocca la foto per vederla grande.
+
 ## 1.15.12
 
 - **🛠 Errori corretti**

@@ -47,6 +47,8 @@
     <string name="update_allow">Erlaube Capri, Apps zu installieren, komm dann zurück und tipp auf Aktualisieren.</string>
     <string name="update_failed">Das Update hat von hier nicht geklappt: Seine Seite öffnet sich, damit du es herunterladen kannst.</string>
     <string name="update_conflict">Diese Version wurde anders signiert: Deinstalliere Capri einmal und installiere sie neu. Danach installieren sich Updates darüber.</string>
+    <string name="news_photo_show">Foto anzeigen</string>
+    <string name="news_photo_hide">Foto ausblenden</string>
     <string name="news_refresh">Neuigkeiten aktualisieren</string>
     <string name="news_refreshing">Suche nach Neuigkeiten…</string>
     <string name="news_channel">Neuigkeiten und Fortschritte</string>

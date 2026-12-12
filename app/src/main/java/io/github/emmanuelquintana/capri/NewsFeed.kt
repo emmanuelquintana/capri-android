@@ -187,23 +187,56 @@ object NewsFeed {
     private val photos = HashMap<String, android.graphics.Bitmap>()
 
     private fun addPhoto(activity: Activity, ui: Ui, card: LinearLayout, url: String) {
+        // (1.15.13, Emma: «que inicialmente estén plegadas y se desplieguen» / «permite agrandar») folded at first: a «VER FOTO» line
+        // opens it (loaded then), and a tap on the open photo shows it full screen
+        val toggle = ui.text("▸ " + activity.getString(R.string.news_photo_show).uppercase(), 12f, Hud.CYAN, ui.mono).apply {
+            letterSpacing = 0.08f
+            isClickable = true
+            setPadding(0, ui.dpi(6), 0, ui.dpi(6))
+        }
         val view = android.widget.ImageView(activity).apply {
             adjustViewBounds = true
             scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
             maxHeight = ui.dpi(220)
             contentDescription = null
+            visibility = View.GONE
+            isClickable = true
+            setOnClickListener { photos[url]?.let { b -> fullScreen(activity, b) } }
         }
-        photos[url]?.let { view.setImageBitmap(it) }
-        card.addView(view, ui.block(8))
-        if (photos.containsKey(url)) return
-        Thread {
-            val bmp = runCatching { download(url) }.getOrNull()
-            main.post {
-                if (bmp == null || activity.isFinishing || activity.isDestroyed) { view.visibility = View.GONE; return@post }
-                photos[url] = bmp
-                view.setImageBitmap(bmp)
+        var open = false
+        toggle.setOnClickListener {
+            open = !open
+            toggle.text = (if (open) "▾ " else "▸ ") + activity.getString(if (open) R.string.news_photo_hide else R.string.news_photo_show).uppercase()
+            view.visibility = if (open) View.VISIBLE else View.GONE
+            if (open && view.drawable == null) {
+                val have = photos[url]
+                if (have != null) view.setImageBitmap(have) else Thread {
+                    val bmp = runCatching { download(url) }.getOrNull()
+                    main.post {
+                        if (bmp == null || activity.isFinishing || activity.isDestroyed) { view.visibility = View.GONE; toggle.visibility = View.GONE; return@post }
+                        photos[url] = bmp
+                        view.setImageBitmap(bmp)
+                    }
+                }.start()
             }
-        }.start()
+        }
+        card.addView(toggle, ui.block(4))
+        card.addView(view, ui.block(2))
+    }
+
+    /** The photo at full size over the app (a tap anywhere closes it). */
+    private fun fullScreen(activity: Activity, bmp: android.graphics.Bitmap) {
+        if (activity.isFinishing || activity.isDestroyed) return
+        val dialog = android.app.Dialog(activity, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        val img = android.widget.ImageView(activity).apply {
+            setImageBitmap(bmp)
+            scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+            setBackgroundColor(android.graphics.Color.BLACK)
+            isClickable = true
+            setOnClickListener { dialog.dismiss() }
+        }
+        dialog.setContentView(img)
+        dialog.show()
     }
 
     private fun download(url: String): android.graphics.Bitmap? {

@@ -47,6 +47,8 @@
     <string name="update_allow">Consenti a Capri di installare app, poi torna e tocca Aggiorna.</string>
     <string name="update_failed">L’aggiornamento non ha funzionato da qui: si apre la sua pagina per scaricarlo.</string>
     <string name="update_conflict">Questa versione è stata firmata diversamente: disinstalla Capri una volta e reinstallala. Dopo, gli aggiornamenti si installano sopra.</string>
+    <string name="news_photo_show">Mostra foto</string>
+    <string name="news_photo_hide">Nascondi foto</string>
     <string name="news_refresh">Aggiorna le novità</string>
     <string name="news_refreshing">Cerco novità…</string>
     <string name="news_channel">Novità e progressi</string>
