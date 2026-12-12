@@ -1239,4 +1239,9 @@
     <string name="conv_delete_ask">Delete “%1$s”? What was said in it and what she remembers of it are erased. This can’t be undone.</string>
     <string name="conv_save">Save</string>
     <string name="conv_busy">Wait for her answer first.</string>
+    <string name="perm_bank_title">Step aside from banking apps</string>
+    <string name="perm_bank_why">Banks like Nu refuse to open if an app has Accessibility or notification access on. With this I turn those off while your bank is open and back on when you leave it, so you never have to uninstall me. No computer needed: it uses the free Shizuku app, started from your phone with Android’s “Wireless debugging”. Needs “Usage access”.</string>
+    <string name="perm_bank_install">Install Shizuku (free), start it with “Wireless debugging” following its steps, then come back and tap again.</string>
+    <string name="perm_bank_start">Open Shizuku and start it (“Start via wireless debugging”), then come back and tap again.</string>
+    <string name="perm_bank_ask">Accept the Shizuku prompt. If nothing changes, tap again.</string>
 </resources>

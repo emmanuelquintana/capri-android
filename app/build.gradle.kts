@@ -133,6 +133,9 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     implementation("com.alphacephei:vosk-android:0.3.75@aar")
     implementation("net.java.dev.jna:jna:5.18.1@aar")
+    // (1.16) BankGuard: Shizuku lets her give herself the one permission that steps her aside from banks, with no computer
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
     implementation("com.squareup.okhttp3:okhttp:4.12.0") // GPT Live (GptLive.kt): the Realtime API speaks WebSocket
     // (1.12.0) "Entrar con Google" for her account (Account.kt): Android's account picker
     implementation("androidx.credentials:credentials:1.3.0")

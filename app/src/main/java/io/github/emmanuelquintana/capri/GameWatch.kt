@@ -38,13 +38,14 @@ class GameWatch(private val service: CapriService) {
     private val tick = object : Runnable {
         override fun run() {
             runCatching { check() }.onFailure { Diag.add("W", "games: ${it.message}") }
-            main.postDelayed(this, EVERY)
+            main.postDelayed(this, if (BankGuard.active(service)) FAST else EVERY)
         }
     }
 
     fun start() {
+        BankGuard.leave(service) // (1.16) her switches still off from before a close: back on (a bank in front turns them off again)
         main.removeCallbacks(tick)
-        main.postDelayed(tick, EVERY)
+        main.postDelayed(tick, if (BankGuard.active(service)) FAST else EVERY)
     }
 
     fun stop() = main.removeCallbacks(tick)
@@ -113,9 +114,11 @@ class GameWatch(private val service: CapriService) {
             shyFor = app
             Diag.add("I", "bank app in front ($app): she hides")
             service.overlay?.shy(true)
+            BankGuard.enter(service)
         } else if (!bank && shyFor.isNotEmpty()) {
             shyFor = ""
             service.overlay?.shy(false)
+            BankGuard.leave(service)
         }
     }
 
@@ -183,6 +186,7 @@ class GameWatch(private val service: CapriService) {
 
     companion object {
         private const val EVERY = 4000L
+        private const val FAST = 1500L // (1.16) bank guard: step aside before the bank looks
         // banks and payments, by their package or their name (Latin America, Brazil, Spain, the US…)
         private val BANK = Regex("bank|banco|banca|bancolombia|bbva|santander|banorte|banamex|citibanamex|scotiabank|hsbc|itau|bradesco|caixa|nubank|nu\\.production|picpay|mercadopago|mercadolibre\\.wallet|nequi|daviplata|\\.uala|brubank|paypal|venmo|cashapp|squareup\\.cash|zelle|revolut|transferwise|wise\\.android|inter\\.android|c6bank|bancointer|sicoob|sicredi|banrisul|interbank|yape|coppel|azteca|spin\\.oxxo|hey\\.banco|openbank|bankinter|sabadell|bancosantander|lacaixa|kutxa|unicaja|ibercaja|chase|wellsfargo|bofa|capitalone|usaa|tinkoff|sberbank|alfabank|raiffeisen", RegexOption.IGNORE_CASE)
         private val BANK_NAME = Regex("\\b(banco|bank|banca|banking|banque|банк)\\b", RegexOption.IGNORE_CASE)
