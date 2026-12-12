@@ -182,7 +182,7 @@ class WakeWordV2(
             // (1.13.0, 1.13.4) el origen de llamada solo en una conversación; si no, el de reconocimiento de voz
             val cleaning = Ears.conversation
             val rec = AudioRecord(
-                if (cleaning) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.VOICE_RECOGNITION,
+                AudioRoutes.source(context, cleaning),
                 RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE / 5 * 2) * 2,
             ).also { mic = it }
             check(rec.state == AudioRecord.STATE_INITIALIZED) { "mic" }
@@ -203,6 +203,7 @@ class WakeWordV2(
             Diag.add("I", "ears2: listening")
 
             val buf = ShortArray(FRAME) // 512 muestras = 32 ms
+            val boost = MicBoost(frameMs = FRAME_MS) // (1.16) un micrófono de audífonos muy bajo se sube antes de oírlo
             var reads = 0
             var silent = 0 // fotogramas seguidos a cero
             var silencedSaid = false
@@ -210,6 +211,7 @@ class WakeWordV2(
                 val n = rec.read(buf, 0, FRAME)
                 if (n < 0) error("mic $n")
                 if (n == 0) continue
+                boost.apply(buf, n)
                 // cada ~320 ms: una llamada o otra app grabando, y se suelta el micrófono (como en v1)
                 if (++reads % 10 == 0 && othersNeedMic()) {
                     Diag.add("I", "ears2: the mic is needed elsewhere (a call or another app), passive ears pause")
@@ -228,6 +230,12 @@ class WakeWordV2(
                     silencedSaid = true
                     Diag.add("W", "ears2: the mic gives only silence (another app has it, or open the app once so Android lets her service use it)")
                     Ears.status = "silenced"
+                    // (1.16, Redmi 10C) el origen de siempre solo dio silencio: ahora el origen de micrófono simple
+                    if (AudioRoutes.noteSilence(context, cleaning)) {
+                        Diag.add("W", "ears2: trying the plain microphone source")
+                        if (mine == gen) main.post { CapriService.current?.ears?.restartPassive() }
+                        break
+                    }
                 }
 
                 buffer.write(buf, n)
@@ -247,6 +255,7 @@ class WakeWordV2(
             runCatching { gain?.release() }
             runCatching { mic?.stop() }
             runCatching { mic?.release() }
+            AudioRoutes.closeHeadsetLink(context)
         }
     }
 

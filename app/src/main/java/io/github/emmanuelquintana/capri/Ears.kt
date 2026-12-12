@@ -313,6 +313,7 @@ class Ears(private val service: CapriService) {
             }
             runCatching { mic.stop() }
             mic.release()
+            AudioRoutes.closeHeadsetLink(service)
             val data = pcm.toByteArray()
             val head = java.nio.ByteBuffer.allocate(44).order(java.nio.ByteOrder.LITTLE_ENDIAN).apply {
                 put("RIFF".toByteArray()); putInt(36 + data.size); put("WAVE".toByteArray())
