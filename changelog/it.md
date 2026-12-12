@@ -8,6 +8,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Più conversazioni:** ora puoi avere quante conversazioni vuoi con Capri, come in una chat con un’IA. Ognuna ha la sua cronologia e il suo contesto, così lei non mescola ciò che vi siete detti in una con l’altra. Tocca «💬» sopra la chat per crearne una nuova, cambiare, rinominare o eliminare. La tua chat di sempre diventa «Chat principale». Ciò che Capri sa di te (i tuoi gusti, la sua personalità) è lo stesso in tutte.
 - **Memoria:** Capri ricorda quando ti ha visto, ti saluta una sola volta dopo un’assenza e conserva la chat recente dopo il riavvio.
 - **Lettore:** vai direttamente al minuto desiderato inserendo il tempo (m:ss).
+- **Impiccato:** gioca con Capri, ricevi indizi e salva il tuo punteggio.
 
 - **🛠 Errori corretti**
 - **Pensieri spontanei:** Capri non inizia più una frase per interromperla a metà; aspetta una frase completa e lascia tempo sufficiente per terminarla.

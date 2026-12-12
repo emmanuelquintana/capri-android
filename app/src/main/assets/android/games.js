@@ -446,6 +446,32 @@ const W_MORE = {
   },
 };
 Object.assign(W, W_MORE[lang] || W_MORE.es);
+// 1.16.0: light word game. The lists stay on-device and are intentionally short so
+// the game works offline on modest phones. Every supported language has its own list.
+const HANGMAN_WORDS = {
+  es: [['neon', 'Una luz que Capri adora.'], ['circuito', 'Por aquí viaja la señal.'], ['mascara', 'Oculta una identidad.'], ['estrella', 'Brilla lejos, pero la ves.'], ['pixel', 'Pequeño punto de una pantalla.']],
+  en: [['neon', 'A light Capri loves.'], ['circuit', 'The signal travels here.'], ['mask', 'It hides an identity.'], ['star', 'It shines far away.'], ['pixel', 'A tiny screen dot.']],
+  fr: [['neon', 'Une lumière que Capri adore.'], ['circuit', 'Le signal passe par ici.'], ['masque', 'Il cache une identité.'], ['etoile', 'Elle brille au loin.'], ['pixel', 'Un petit point de l’écran.']],
+  pt: [['neon', 'Uma luz que Capri adora.'], ['circuito', 'O sinal passa por aqui.'], ['mascara', 'Esconde uma identidade.'], ['estrela', 'Brilha lá longe.'], ['pixel', 'Um pontinho da tela.']],
+  ru: [['neon', 'Свет, который любит Капри.'], ['kontur', 'По нему идёт сигнал.'], ['maska', 'Скрывает личность.'], ['zvezda', 'Сияет далеко.'], ['piksel', 'Маленькая точка экрана.']],
+  vi: [['neon', 'Ánh sáng Capri thích.'], ['mach', 'Tín hiệu đi qua đây.'], ['matna', 'Nó che giấu danh tính.'], ['ngoisao', 'Tỏa sáng ở xa.'], ['pixel', 'Một chấm nhỏ trên màn hình.']],
+  ja: [['neon', 'カプリが好きな光。'], ['kairo', '信号が通る道。'], ['mask', '正体を隠すもの。'], ['hoshi', '遠くで輝くもの。'], ['pixel', '画面の小さな点。']],
+  de: [['neon', 'Ein Licht, das Capri liebt.'], ['schaltkreis', 'Hier reist das Signal.'], ['maske', 'Sie verbirgt eine Identität.'], ['stern', 'Er leuchtet weit weg.'], ['pixel', 'Ein kleiner Bildschirmpunkt.']],
+  it: [['neon', 'Una luce che Capri adora.'], ['circuito', 'Qui viaggia il segnale.'], ['maschera', 'Nasconde un’identità.'], ['stella', 'Brilla lontano.'], ['pixel', 'Un piccolo punto dello schermo.']],
+};
+const HANGMAN_TEXT = {
+  es: { name: 'Ahorcado', how: 'Adivina la palabra antes de quedarte sin intentos.', hint: 'Pista', lives: 'Intentos', score: 'Puntos', win: 'Bien jugado. La palabra era', lose: 'Te quedaste sin intentos. Era', used: 'Usadas' },
+  en: { name: 'Hangman', how: 'Guess the word before you run out of tries.', hint: 'Hint', lives: 'Tries', score: 'Score', win: 'Nice. The word was', lose: 'Out of tries. It was', used: 'Used' },
+  fr: { name: 'Pendu', how: 'Trouve le mot avant de perdre tes essais.', hint: 'Indice', lives: 'Essais', score: 'Score', win: 'Bien joué. Le mot était', lose: 'Plus d’essais. C’était', used: 'Utilisées' },
+  pt: { name: 'Forca', how: 'Adivinhe a palavra antes de acabar as tentativas.', hint: 'Dica', lives: 'Tentativas', score: 'Pontos', win: 'Boa. A palavra era', lose: 'Acabaram as tentativas. Era', used: 'Usadas' },
+  ru: { name: 'Виселица', how: 'Угадай слово, пока не кончились попытки.', hint: 'Подсказка', lives: 'Попытки', score: 'Очки', win: 'Отлично. Слово было', lose: 'Попытки закончились. Это было', used: 'Использованы' },
+  vi: { name: 'Treo cổ', how: 'Đoán từ trước khi hết lượt.', hint: 'Gợi ý', lives: 'Lượt', score: 'Điểm', win: 'Hay lắm. Từ là', lose: 'Hết lượt. Từ là', used: 'Đã dùng' },
+  ja: { name: 'ハングマン', how: '残りの回数がなくなる前に言葉を当てよう。', hint: 'ヒント', lives: '回数', score: 'スコア', win: 'いいね。答えは', lose: '回数切れ。答えは', used: '使用済み' },
+  de: { name: 'Galgenmännchen', how: 'Errate das Wort, bevor die Versuche ausgehen.', hint: 'Tipp', lives: 'Versuche', score: 'Punkte', win: 'Gut gespielt. Das Wort war', lose: 'Keine Versuche mehr. Es war', used: 'Benutzt' },
+  it: { name: 'Impiccato', how: 'Indovina la parola prima di finire i tentativi.', hint: 'Indizio', lives: 'Tentativi', score: 'Punti', win: 'Brava. La parola era', lose: 'Tentativi finiti. Era', used: 'Usate' },
+};
+const gameText = (id) => HANGMAN_TEXT[lang]?.[id] || HANGMAN_TEXT.es[id];
+Object.assign(W, { hangman: gameText('name'), hangmanHow: gameText('how') });
 const fill = (s) => s.replace(/\{name\}/g, you || ({ en: 'you', ru: 'ты', fr: 'toi', pt: 'você', vi: 'bạn', ja: 'あなた', de: 'du', it: 'tu' }[lang] || 'tú')).replace(/,\s*(tú|you|toi|você|ты|bạn|あなた|du|tu)([.!?])/i, '$2');
 
 // her face and her line, at the top
@@ -566,6 +592,7 @@ const GAMES = [
   { id: 'hack', icon: '⌬', how: 'hackHow', run: hackGame },
   { id: 'snake', icon: '∿', how: 'snakeHow', run: snakeGame },
   { id: 'lights', icon: '☼', how: 'lightsHow', run: lightsGame },
+  { id: 'hangman', icon: '⌁', how: 'hangmanHow', run: hangman },
 ];
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
 // Ajedrez tiene seis niveles propios; los demás juegos conservan Fácil/Normal/Difícil.
@@ -2750,6 +2777,73 @@ function lightsGame(box) {
   box.append(info, grid);
   paint();
   say('lightsGo', 'grin');
+}
+
+// 1.16.0 — Ahorcado: one compact, offline word game with a clue and a saved score.
+function hangman(box) {
+  const t = HANGMAN_TEXT[lang] || HANGMAN_TEXT.es;
+  const words = HANGMAN_WORDS[lang] || HANGMAN_WORDS.es;
+  const [word, clue] = pick(words);
+  const answer = word.toLocaleLowerCase(lang);
+  const guessed = new Set();
+  let lives = 6;
+  let over = false;
+  let score = Number(localStorage.getItem('capri.hangman.score') || 0);
+  const title = el('h2', 'game__headline', t.name);
+  const hint = el('p', 'game__how', clue);
+  const state = el('p', 'hangman__state', `${t.lives}: ${lives} · ${t.score}: ${score}`);
+  const wordEl = el('div', 'hangman__word');
+  const used = el('p', 'hangman__used', `${t.used}: —`);
+  const keys = el('div', 'hangman__keys');
+  const controls = el('div', 'bar');
+  const hintBtn = el('button', 'pill', `✦ ${t.hint}`);
+  const again = el('button', 'pill', `↻ ${W.again}`);
+  controls.append(hintBtn, again);
+  box.append(title, hint, state, wordEl, used, keys, controls);
+  const draw = () => {
+    wordEl.textContent = [...answer].map((c) => guessed.has(c) ? c.toUpperCase() : '＿').join(' ');
+    state.textContent = `${t.lives}: ${lives} · ${t.score}: ${score}`;
+    used.textContent = `${t.used}: ${[...guessed].join(', ') || '—'}`;
+    keys.querySelectorAll('button').forEach((b) => { b.disabled = over || guessed.has(b.dataset.letter); });
+  };
+  const finish = (won) => {
+    if (over) return;
+    over = true;
+    if (won) {
+      score += Math.max(10, lives * 5);
+      localStorage.setItem('capri.hangman.score', String(score));
+      say('youWin', 'grin');
+      played('hangman', 'you');
+      hint.textContent = `${t.win} ${answer.toUpperCase()}.`;
+    } else {
+      say('herWin', 'smug');
+      played('hangman', 'her');
+      hint.textContent = `${t.lose} ${answer.toUpperCase()}.`;
+    }
+    draw();
+  };
+  const guess = (letter) => {
+    if (over || guessed.has(letter)) return;
+    guessed.add(letter);
+    if (!answer.includes(letter)) lives--;
+    if ([...answer].every((c) => guessed.has(c))) finish(true);
+    else if (lives <= 0) finish(false);
+    else draw();
+  };
+  for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
+    const b = el('button', 'pill', letter.toUpperCase());
+    b.dataset.letter = letter;
+    b.addEventListener('click', () => { buzz(); guess(letter); });
+    keys.append(b);
+  }
+  hintBtn.addEventListener('click', () => {
+    if (over) return;
+    const hidden = [...answer].find((c) => !guessed.has(c));
+    if (hidden) guess(hidden);
+    hint.textContent = `${t.hint}: ${clue}`;
+  });
+  again.addEventListener('click', () => open(GAMES.find((g) => g.id === 'hangman')));
+  draw();
 }
 
 // (1.11.0) opened from the app's Juegos tab: straight into that game
