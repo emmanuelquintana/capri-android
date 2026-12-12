@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.14
+
+- **🛠️ Bug fixes**
+- **Compatibility:** Capri now supports the newest Android phones (16 kB memory pages), so Google Play can accept it.
+
 ## 1.15.13
 
 - **✨ What's new**

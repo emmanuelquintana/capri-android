@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.15.14
+
+- **🛠️ Behobene Fehler**
+- **Kompatibilität:** Capri unterstützt jetzt die neuesten Android-Handys (16-kB-Speicherseiten), damit Google Play sie annehmen kann.
+
 ## 1.15.13
 
 - **✨ Neuigkeiten**

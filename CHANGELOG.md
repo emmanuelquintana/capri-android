@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.14
+
+- **🛠️ Errores corregidos**
+- **Compatibilidad:** Capri ahora es compatible con los teléfonos más nuevos de Android (los de páginas de memoria de 16 kB), así que Google Play ya puede recibirla.
+
 ## 1.15.13
 
 - **✨ Novedades**

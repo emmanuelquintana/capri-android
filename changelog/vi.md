@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.15.14
+
+- **🛠️ Đã sửa lỗi**
+- **Tương thích:** Capri giờ hỗ trợ các điện thoại Android mới nhất (trang bộ nhớ 16 kB), nên Google Play có thể chấp nhận.
+
 ## 1.15.13
 
 - **✨ Có gì mới**
