@@ -3,7 +3,7 @@
   "identifier": "io.github.emmanuelquintana.capri.ios",
   "subtitle": "Capri para iPhone y iPad, versiones de prueba",
   "description": "Capri para iPhone y iPad. Se instala con SideStore o AltStore usando tu propio Apple ID. Gratis, nunca a la venta (PolyForm Noncommercial 1.0.0).",
-  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/16f437cccf5b1a001e22e4c411f34d1592f2f313/app/src/main/assets/capri/assets/icons/capri.png",
+  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/6cf2da7ab438076e30fde53900571dee407b69c8/app/src/main/assets/capri/assets/icons/capri.png",
   "website": "https://github.com/emmanuelquintana/capri-android",
   "sourceURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/ios-source/ios-source.json",
   "apps": [
@@ -20,6 +20,16 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "1.15.13",
+          "buildVersion": "9",
+          "date": "2026-12-12T05:43:24Z",
+          "localizedDescription": "Capri para iPhone y iPad, versión 1.15.13.\n**Noticias.** Las fotos de las noticias ahora vienen plegadas («Ver foto»): tócalas para desplegarlas y toca la foto para verla en grande.\n\nLo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+          "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.15.13/Capri-iOS-Sideload.ipa",
+          "size": 57564609,
+          "sha256": "6246cb6dafcbdfca828565f24e8d56e151d23930d14a5b6197538ce099c0aa02",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.15.12",
           "buildVersion": "8",
@@ -101,12 +111,12 @@
           "minOSVersion": "17.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/16f437cccf5b1a001e22e4c411f34d1592f2f313/app/src/main/assets/capri/assets/icons/capri.png",
-      "version": "1.15.12",
-      "versionDate": "2026-12-12T04:14:54Z",
-      "versionDescription": "Capri para iPhone y iPad, versión 1.15.12.\n**Noticias.** Las noticias ahora muestran su foto.\n\nLo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
-      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.15.12/Capri-iOS-Sideload.ipa",
-      "size": 57560232
+      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/6cf2da7ab438076e30fde53900571dee407b69c8/app/src/main/assets/capri/assets/icons/capri.png",
+      "version": "1.15.13",
+      "versionDate": "2026-12-12T05:43:24Z",
+      "versionDescription": "Capri para iPhone y iPad, versión 1.15.13.\n**Noticias.** Las fotos de las noticias ahora vienen plegadas («Ver foto»): tócalas para desplegarlas y toca la foto para verla en grande.\n\nLo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.15.13/Capri-iOS-Sideload.ipa",
+      "size": 57564609
     }
   ],
   "news": []
