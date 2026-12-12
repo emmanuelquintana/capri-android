@@ -857,7 +857,7 @@ class MainActivity : Activity() {
                 addView(refresh)
                 addView(close)
             })
-            if (unseen == 0) addView(ui.text(getString(R.string.bell_none), 13f, Hud.PAPER_2, ui.body), ui.block(6))
+            if (unseen == 0 && news.isEmpty()) addView(ui.text(getString(R.string.bell_none), 13f, Hud.PAPER_2, ui.body), ui.block(6))
             (bellPage.parent as? ViewGroup)?.removeView(bellPage)
             addView(bellPage, LinearLayout.LayoutParams(MATCH_PARENT, (resources.displayMetrics.heightPixels * 0.62).toInt()).apply { topMargin = ui.dpi(10) })
         }

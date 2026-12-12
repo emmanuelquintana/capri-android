@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.15.12
+
+- **🛠 Bugs fixed**
+- **News:** news items now show their photo, and it no longer says «Nothing new for now» when there is a news item in view.
+
 ## 1.15.11
 
 - **🛠 Bugs fixed**

@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.15.12
+
+- **🛠 Erros corrigidos**
+- **Notícias:** as notícias agora mostram a foto, e não aparece mais «Nada de novo por enquanto» quando há uma notícia à vista.
+
 ## 1.15.11
 
 - **🛠 Erros corrigidos**

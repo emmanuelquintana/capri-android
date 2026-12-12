@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.15.12
+
+- **🛠️ Errores corregidos**
+- **Noticias:** las noticias ahora muestran su foto, y ya no dice «Nada nuevo por ahora» cuando hay una noticia a la vista.
+
 ## 1.15.11
 
 - **🛠️ Errores corregidos**
