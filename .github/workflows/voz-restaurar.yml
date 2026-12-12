@@ -34,4 +34,4 @@ jobs:
             curl -sSfL -o "$f" "https://github.com/${{ github.repository }}/releases/download/capri-voz-9.2.0/$f"
           done
           sha256sum capri-clips-es-MX.zip capri-clips-en-US.zip capri-voice-profiles.zip capri-voice-pc-runtime.zip > SHA256SUMS
-          gh release upload capri-voz-9.3.0 capri-clips-es-MX.zip capri-clips-en-US.zip SHA256SUMS packs.json --clobber
+          gh release upload capri-voz-9.3.0 capri-clips-es-MX.zip capri-clips-en-US.zip SHA256SUMS packs.json --clobber -R "${{ github.repository }}"
