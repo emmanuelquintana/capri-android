@@ -1228,4 +1228,7 @@
     <string name="ears2_yes">Yes, download it</string>
     <string name="ears2_never">No, thanks</string>
     <string name="ears2_auto">Your voice recognition is moving to the new engine. It downloads over Wi-Fi in the background (about %1$d MB).</string>
+    <string name="perm_bank_title">Step aside from banking apps</string>
+    <string name="perm_bank_why">Banks like Nu refuse to open if an app has Accessibility or notification access on. With this, I turn those off while your bank is open and back on when you leave it, so you never have to uninstall me. It is given once from a computer: tap, then paste in a terminal with the phone connected (USB debugging). Needs “Usage access”.</string>
+    <string name="perm_bank_copied">Command copied. Paste it in a terminal on your computer with the phone connected.</string>
 </resources>

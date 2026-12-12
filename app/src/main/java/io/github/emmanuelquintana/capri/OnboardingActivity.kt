@@ -546,6 +546,12 @@ object Permissions {
         if (Updater.ENABLED) Perm(R.string.perm_install_title, R.string.perm_install_why, false, { a.packageManager.canRequestPackageInstalls() }) {
             Vendor.open(a, Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${a.packageName}")), Intent(Settings.ACTION_SECURITY_SETTINGS))
         } else null,
+        // (1.16) banks: she steps aside from them on her own; the key is given once from a computer (BankGuard.kt)
+        if (Updater.ENABLED) Perm(R.string.perm_bank_title, R.string.perm_bank_why, false, { BankGuard.canToggle(a) }) {
+            val clip = a.getSystemService(android.content.ClipboardManager::class.java)
+            clip?.setPrimaryClip(android.content.ClipData.newPlainText("adb", BankGuard.ADB))
+            android.widget.Toast.makeText(a, R.string.perm_bank_copied, android.widget.Toast.LENGTH_LONG).show()
+        } else null,
         Perm(R.string.perm_mic_title, R.string.perm_mic_why, false, { Ears.allowed(a) }) {
             a.requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), MIC)
         },
