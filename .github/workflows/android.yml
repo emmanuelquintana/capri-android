@@ -108,6 +108,17 @@ jobs:
             echo "::error::La versión de Play todavía trae algo que Google Play no acepta"; exit 1
           fi
 
+      - name: Librerías de 64 bits alineadas a 16 kB (lo exige Google Play)
+        run: |
+          rm -rf /tmp/aab16 && mkdir /tmp/aab16 && unzip -q app/build/outputs/bundle/playRelease/app-play-release.aab 'base/lib/arm64-v8a/*' 'base/lib/x86_64/*' -d /tmp/aab16
+          bad=0
+          for f in $(find /tmp/aab16 -name '*.so'); do
+            a=$(readelf -lW "$f" | awk '$1=="LOAD"{print $NF}' | sort -u | tr '\n' ' ')
+            echo "$f: $a"
+            for x in $a; do [ $((x % 16384)) -eq 0 ] || bad=1; done
+          done
+          [ $bad -eq 0 ] || { echo "::error::Hay librerías de 64 bits sin alinear a 16 kB: Google Play rechazaría la versión"; exit 1; }
+
       - name: Name the APK
         id: apk
         run: |
