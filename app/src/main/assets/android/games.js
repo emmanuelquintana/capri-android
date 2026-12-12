@@ -446,6 +446,68 @@ const W_MORE = {
   },
 };
 Object.assign(W, W_MORE[lang] || W_MORE.es);
+// 1.16.0: light word game. The lists stay on-device and are intentionally short so
+// the game works offline on modest phones. Every supported language has its own list.
+const HANGMAN_WORDS = {
+  es: [['neon', 'Una luz que Capri adora.'], ['circuito', 'Por aquí viaja la señal.'], ['mascara', 'Oculta una identidad.'], ['estrella', 'Brilla lejos, pero la ves.'], ['pixel', 'Pequeño punto de una pantalla.']],
+  en: [['neon', 'A light Capri loves.'], ['circuit', 'The signal travels here.'], ['mask', 'It hides an identity.'], ['star', 'It shines far away.'], ['pixel', 'A tiny screen dot.']],
+  fr: [['neon', 'Une lumière que Capri adore.'], ['circuit', 'Le signal passe par ici.'], ['masque', 'Il cache une identité.'], ['etoile', 'Elle brille au loin.'], ['pixel', 'Un petit point de l’écran.']],
+  pt: [['neon', 'Uma luz que Capri adora.'], ['circuito', 'O sinal passa por aqui.'], ['mascara', 'Esconde uma identidade.'], ['estrela', 'Brilha lá longe.'], ['pixel', 'Um pontinho da tela.']],
+  ru: [['neon', 'Свет, который любит Капри.'], ['kontur', 'По нему идёт сигнал.'], ['maska', 'Скрывает личность.'], ['zvezda', 'Сияет далеко.'], ['piksel', 'Маленькая точка экрана.']],
+  vi: [['neon', 'Ánh sáng Capri thích.'], ['mach', 'Tín hiệu đi qua đây.'], ['matna', 'Nó che giấu danh tính.'], ['ngoisao', 'Tỏa sáng ở xa.'], ['pixel', 'Một chấm nhỏ trên màn hình.']],
+  ja: [['neon', 'カプリが好きな光。'], ['kairo', '信号が通る道。'], ['mask', '正体を隠すもの。'], ['hoshi', '遠くで輝くもの。'], ['pixel', '画面の小さな点。']],
+  de: [['neon', 'Ein Licht, das Capri liebt.'], ['schaltkreis', 'Hier reist das Signal.'], ['maske', 'Sie verbirgt eine Identität.'], ['stern', 'Er leuchtet weit weg.'], ['pixel', 'Ein kleiner Bildschirmpunkt.']],
+  it: [['neon', 'Una luce che Capri adora.'], ['circuito', 'Qui viaggia il segnale.'], ['maschera', 'Nasconde un’identità.'], ['stella', 'Brilla lontano.'], ['pixel', 'Un piccolo punto dello schermo.']],
+};
+const HANGMAN_TEXT = {
+  es: { name: 'Ahorcado', how: 'Adivina la palabra antes de quedarte sin intentos.', hint: 'Pista', lives: 'Intentos', score: 'Puntos', win: 'Bien jugado. La palabra era', lose: 'Te quedaste sin intentos. Era', used: 'Usadas' },
+  en: { name: 'Hangman', how: 'Guess the word before you run out of tries.', hint: 'Hint', lives: 'Tries', score: 'Score', win: 'Nice. The word was', lose: 'Out of tries. It was', used: 'Used' },
+  fr: { name: 'Pendu', how: 'Trouve le mot avant de perdre tes essais.', hint: 'Indice', lives: 'Essais', score: 'Score', win: 'Bien joué. Le mot était', lose: 'Plus d’essais. C’était', used: 'Utilisées' },
+  pt: { name: 'Forca', how: 'Adivinhe a palavra antes de acabar as tentativas.', hint: 'Dica', lives: 'Tentativas', score: 'Pontos', win: 'Boa. A palavra era', lose: 'Acabaram as tentativas. Era', used: 'Usadas' },
+  ru: { name: 'Виселица', how: 'Угадай слово, пока не кончились попытки.', hint: 'Подсказка', lives: 'Попытки', score: 'Очки', win: 'Отлично. Слово было', lose: 'Попытки закончились. Это было', used: 'Использованы' },
+  vi: { name: 'Treo cổ', how: 'Đoán từ trước khi hết lượt.', hint: 'Gợi ý', lives: 'Lượt', score: 'Điểm', win: 'Hay lắm. Từ là', lose: 'Hết lượt. Từ là', used: 'Đã dùng' },
+  ja: { name: 'ハングマン', how: '残りの回数がなくなる前に言葉を当てよう。', hint: 'ヒント', lives: '回数', score: 'スコア', win: 'いいね。答えは', lose: '回数切れ。答えは', used: '使用済み' },
+  de: { name: 'Galgenmännchen', how: 'Errate das Wort, bevor die Versuche ausgehen.', hint: 'Tipp', lives: 'Versuche', score: 'Punkte', win: 'Gut gespielt. Das Wort war', lose: 'Keine Versuche mehr. Es war', used: 'Benutzt' },
+  it: { name: 'Impiccato', how: 'Indovina la parola prima di finire i tentativi.', hint: 'Indizio', lives: 'Tentativi', score: 'Punti', win: 'Brava. La parola era', lose: 'Tentativi finiti. Era', used: 'Usate' },
+};
+const gameText = (id) => HANGMAN_TEXT[lang]?.[id] || HANGMAN_TEXT.es[id];
+Object.assign(W, { hangman: gameText('name'), hangmanHow: gameText('how') });
+const TETRIS_TEXT = {
+  es: { name: 'Tetris', how: 'Completa líneas. Usa botones o teclado.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Nivel', score: 'Puntos', over: 'Fin de partida' },
+  en: { name: 'Tetris', how: 'Clear lines. Use buttons or keyboard.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Level', score: 'Score', over: 'Game over' },
+  fr: { name: 'Tetris', how: 'Fais des lignes. Utilise les boutons ou le clavier.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Niveau', score: 'Score', over: 'Fin de partie' },
+  pt: { name: 'Tetris', how: 'Complete linhas. Use botões ou teclado.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Nível', score: 'Pontos', over: 'Fim de jogo' },
+  ru: { name: 'Тетрис', how: 'Собирай линии. Используй кнопки или клавиатуру.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Уровень', score: 'Очки', over: 'Игра окончена' },
+  vi: { name: 'Tetris', how: 'Xóa hàng. Dùng nút hoặc bàn phím.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Cấp', score: 'Điểm', over: 'Hết ván' },
+  ja: { name: 'テトリス', how: 'ラインを消そう。ボタンかキーボードで操作。', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'レベル', score: 'スコア', over: 'ゲームオーバー' },
+  de: { name: 'Tetris', how: 'Vervollständige Reihen. Nutze Tasten oder Tastatur.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Level', score: 'Punkte', over: 'Spiel vorbei' },
+  it: { name: 'Tetris', how: 'Completa le righe. Usa pulsanti o tastiera.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Livello', score: 'Punti', over: 'Partita finita' },
+};
+const tetrisText = TETRIS_TEXT[lang] || TETRIS_TEXT.es;
+Object.assign(W, { tetris: tetrisText.name, tetrisHow: tetrisText.how });
+const PINBALL_TEXT = {
+  es: { name: 'Pinball', how: 'Mueve las paletas y mantén la bola en juego.', left: '◀', right: '▶', score: 'Puntos', over: 'Fin de partida' },
+  en: { name: 'Pinball', how: 'Move the flippers and keep the ball alive.', left: '◀', right: '▶', score: 'Score', over: 'Game over' },
+  fr: { name: 'Flipper', how: 'Bouge les palettes et garde la bille en jeu.', left: '◀', right: '▶', score: 'Score', over: 'Fin de partie' },
+  pt: { name: 'Pinball', how: 'Mova as palhetas e mantenha a bola em jogo.', left: '◀', right: '▶', score: 'Pontos', over: 'Fim de jogo' },
+  ru: { name: 'Пинбол', how: 'Двигай ракетками и не дай шару упасть.', left: '◀', right: '▶', score: 'Очки', over: 'Игра окончена' },
+  vi: { name: 'Pinball', how: 'Điều khiển thanh gạt và giữ bóng trong bàn.', left: '◀', right: '▶', score: 'Điểm', over: 'Hết ván' },
+  ja: { name: 'ピンボール', how: 'フリッパーを動かしてボールを守ろう。', left: '◀', right: '▶', score: 'スコア', over: 'ゲームオーバー' },
+  de: { name: 'Pinball', how: 'Bewege die Flipper und halte den Ball im Spiel.', left: '◀', right: '▶', score: 'Punkte', over: 'Spiel vorbei' },
+  it: { name: 'Pinball', how: 'Muovi le palette e tieni la palla in gioco.', left: '◀', right: '▶', score: 'Punti', over: 'Partita finita' },
+};
+const pinballText = PINBALL_TEXT[lang] || PINBALL_TEXT.es;
+Object.assign(W, { pinball: pinballText.name, pinballHow: pinballText.how });
+// Minecraft is a workspace, not another minigame. Keep its entry localized here so
+// Android, desktop and the future iOS WebView use exactly the same strings.
+const MINECRAFT_LABELS = {
+  es: ['Minecraft', 'Crea y organiza addons de Bedrock'], en: ['Minecraft', 'Create and manage Bedrock addons'],
+  fr: ['Minecraft', 'Crée et organise tes addons Bedrock'], pt: ['Minecraft', 'Crie e organize addons de Bedrock'],
+  ru: ['Minecraft', 'Создавай и храни аддоны Bedrock'], vi: ['Minecraft', 'Tạo và quản lý addon Bedrock'],
+  ja: ['Minecraft', 'Bedrock アドオンを作成・管理'], de: ['Minecraft', 'Bedrock-Add-ons erstellen und verwalten'],
+  it: ['Minecraft', 'Crea e organizza addon Bedrock'],
+};
+[W.minecraft, W.minecraftHow] = MINECRAFT_LABELS[lang] || MINECRAFT_LABELS.es;
 const fill = (s) => s.replace(/\{name\}/g, you || ({ en: 'you', ru: 'ты', fr: 'toi', pt: 'você', vi: 'bạn', ja: 'あなた', de: 'du', it: 'tu' }[lang] || 'tú')).replace(/,\s*(tú|you|toi|você|ты|bạn|あなた|du|tu)([.!?])/i, '$2');
 
 // her face and her line, at the top
@@ -566,6 +628,9 @@ const GAMES = [
   { id: 'hack', icon: '⌬', how: 'hackHow', run: hackGame },
   { id: 'snake', icon: '∿', how: 'snakeHow', run: snakeGame },
   { id: 'lights', icon: '☼', how: 'lightsHow', run: lightsGame },
+  { id: 'hangman', icon: '⌁', how: 'hangmanHow', run: hangman },
+  { id: 'tetris', icon: '▦', how: 'tetrisHow', run: tetris },
+  { id: 'pinball', icon: '●', how: 'pinballHow', run: pinball },
 ];
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
 // Ajedrez tiene seis niveles propios; los demás juegos conservan Fácil/Normal/Difícil.
@@ -591,6 +656,15 @@ function menu() {
     grid.append(b);
   }
   stage.append(el('p', 'tag', `// ${W.pick}`), grid);
+  // Minecraft addons have their own workspace: the generator still lives in chat,
+  // while this screen keeps examples and the local creation history together.
+  if (bridge?.openPage) {
+    const minecraft = el('button', 'game minecraft-entry');
+    minecraft.append(el('span', 'game__icon', '▣'), el('span', 'game__name', W.minecraft || 'Minecraft'),
+      el('span', 'game__how', W.minecraftHow || 'Create and manage Bedrock addons'));
+    minecraft.addEventListener('click', () => { buzz(); bridge.openPage('minecraft'); });
+    grid.append(minecraft);
+  }
   const lv = el('div', 'levels');
   lv.append(el('span', 'tag', `// ${W.level}`));
   for (const id of ['easy', 'normal', 'hard']) {
@@ -2750,6 +2824,161 @@ function lightsGame(box) {
   box.append(info, grid);
   paint();
   say('lightsGo', 'grin');
+}
+
+// 1.16.0 — Ahorcado: one compact, offline word game with a clue and a saved score.
+function hangman(box) {
+  const t = HANGMAN_TEXT[lang] || HANGMAN_TEXT.es;
+  const words = HANGMAN_WORDS[lang] || HANGMAN_WORDS.es;
+  const [word, clue] = pick(words);
+  const answer = word.toLocaleLowerCase(lang);
+  const guessed = new Set();
+  let lives = 6;
+  let over = false;
+  let score = Number(localStorage.getItem('capri.hangman.score') || 0);
+  const title = el('h2', 'game__headline', t.name);
+  const hint = el('p', 'game__how', clue);
+  const state = el('p', 'hangman__state', `${t.lives}: ${lives} · ${t.score}: ${score}`);
+  const wordEl = el('div', 'hangman__word');
+  const used = el('p', 'hangman__used', `${t.used}: —`);
+  const keys = el('div', 'hangman__keys');
+  const controls = el('div', 'bar');
+  const hintBtn = el('button', 'pill', `✦ ${t.hint}`);
+  const again = el('button', 'pill', `↻ ${W.again}`);
+  controls.append(hintBtn, again);
+  box.append(title, hint, state, wordEl, used, keys, controls);
+  const draw = () => {
+    wordEl.textContent = [...answer].map((c) => guessed.has(c) ? c.toUpperCase() : '＿').join(' ');
+    state.textContent = `${t.lives}: ${lives} · ${t.score}: ${score}`;
+    used.textContent = `${t.used}: ${[...guessed].join(', ') || '—'}`;
+    keys.querySelectorAll('button').forEach((b) => { b.disabled = over || guessed.has(b.dataset.letter); });
+  };
+  const finish = (won) => {
+    if (over) return;
+    over = true;
+    if (won) {
+      score += Math.max(10, lives * 5);
+      localStorage.setItem('capri.hangman.score', String(score));
+      say('youWin', 'grin');
+      played('hangman', 'you');
+      hint.textContent = `${t.win} ${answer.toUpperCase()}.`;
+    } else {
+      say('herWin', 'smug');
+      played('hangman', 'her');
+      hint.textContent = `${t.lose} ${answer.toUpperCase()}.`;
+    }
+    draw();
+  };
+  const guess = (letter) => {
+    if (over || guessed.has(letter)) return;
+    guessed.add(letter);
+    if (!answer.includes(letter)) lives--;
+    if ([...answer].every((c) => guessed.has(c))) finish(true);
+    else if (lives <= 0) finish(false);
+    else draw();
+  };
+  for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
+    const b = el('button', 'pill', letter.toUpperCase());
+    b.dataset.letter = letter;
+    b.addEventListener('click', () => { buzz(); guess(letter); });
+    keys.append(b);
+  }
+  hintBtn.addEventListener('click', () => {
+    if (over) return;
+    const hidden = [...answer].find((c) => !guessed.has(c));
+    if (hidden) guess(hidden);
+    hint.textContent = `${t.hint}: ${clue}`;
+  });
+  again.addEventListener('click', () => open(GAMES.find((g) => g.id === 'hangman')));
+  draw();
+}
+
+// 1.16.0 — small, deterministic Tetris canvas (keyboard and touch), no external assets.
+function tetris(box) {
+  const t = tetrisText;
+  const canvas = el('canvas', 'tetris__canvas');
+  canvas.width = 200; canvas.height = 400;
+  const ctx = canvas.getContext('2d');
+  const status = el('p', 'tetris__status');
+  const controls = el('div', 'tetris__controls');
+  const again = el('button', 'pill', `↻ ${W.again}`);
+  const buttons = [[t.left, 'left'], [t.rotate, 'rotate'], [t.drop, 'drop'], [t.right, 'right']];
+  buttons.forEach(([label, action]) => { const b = el('button', 'pill', label); b.addEventListener('click', () => act(action)); controls.append(b); });
+  box.append(canvas, status, controls, again);
+  const WID = 10, HEI = 20, board = Array.from({ length: HEI }, () => Array(WID).fill(0));
+  const SHAPES = [[[1, 1, 1, 1]], [[1, 1], [1, 1]], [[0, 1, 0], [1, 1, 1]], [[1, 0, 0], [1, 1, 1]], [[0, 0, 1], [1, 1, 1]], [[1, 1, 0], [0, 1, 1]], [[0, 1, 1], [1, 1, 0]]];
+  let piece, x, y, score = 0, level = 1, lines = 0, over = false, timer = 0;
+  const colors = ['#00f0ff', '#f6ec00', '#b56cff', '#ff2052', '#ff8a32', '#36ff7a', '#33aaff'];
+  const rotate = (p) => p[0].map((_, i) => p.map((row) => row[i]).reverse());
+  const collide = (p, px, py) => p.some((row, yy) => row.some((v, xx) => v && (board[py + yy]?.[px + xx] || px + xx < 0 || px + xx >= WID || py + yy >= HEI)));
+  const spawn = () => { piece = SHAPES[Math.floor(Math.random() * SHAPES.length)].map((r) => r.slice()); x = Math.floor((WID - piece[0].length) / 2); y = 0; if (collide(piece, x, y)) end(); };
+  const draw = () => {
+    ctx.fillStyle = '#090a0f'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const cell = canvas.width / WID;
+    ctx.strokeStyle = 'rgba(0,240,255,.12)';
+    for (let i = 0; i <= WID; i++) { ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, canvas.height); ctx.stroke(); }
+    for (let i = 0; i <= HEI; i++) { ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(canvas.width, i * cell); ctx.stroke(); }
+    board.forEach((row, yy) => row.forEach((v, xx) => { if (v) { ctx.fillStyle = colors[v - 1]; ctx.fillRect(xx * cell + 1, yy * cell + 1, cell - 2, cell - 2); } }));
+    if (piece) piece.forEach((row, yy) => row.forEach((v, xx) => { if (v) { ctx.fillStyle = colors[(piece.length + piece[0].length) % colors.length]; ctx.fillRect((x + xx) * cell + 1, (y + yy) * cell + 1, cell - 2, cell - 2); } }));
+    status.textContent = `${t.level}: ${level} · ${t.score}: ${score}${over ? ` · ${t.over}` : ''}`;
+  };
+  const clearLines = () => { let n = 0; for (let yy = HEI - 1; yy >= 0; yy--) if (board[yy].every(Boolean)) { board.splice(yy, 1); board.unshift(Array(WID).fill(0)); n++; yy++; } if (n) { lines += n; score += [0, 100, 300, 500, 800][n] * level; level = Math.min(10, 1 + Math.floor(lines / 10)); } };
+  const lock = () => { piece.forEach((row, yy) => row.forEach((v, xx) => { if (v) board[y + yy][x + xx] = ((piece.length + piece[0].length) % colors.length) + 1; })); clearLines(); spawn(); };
+  const step = () => { if (over) return; if (!collide(piece, x, y + 1)) y++; else lock(); draw(); timer = setTimeout(step, Math.max(90, 650 - level * 55)); };
+  function act(action) {
+    if (over) return;
+    if (action === 'left' && !collide(piece, x - 1, y)) x--;
+    if (action === 'right' && !collide(piece, x + 1, y)) x++;
+    if (action === 'drop') while (!collide(piece, x, y + 1)) y++;
+    if (action === 'rotate') { const r = rotate(piece); if (!collide(r, x, y)) piece = r; }
+    draw();
+  }
+  function end() { over = true; clearTimeout(timer); score = Math.max(score, Number(localStorage.getItem('capri.tetris.score') || 0)); localStorage.setItem('capri.tetris.score', String(score)); say('herWin', 'smug'); played('tetris', 'her'); draw(); }
+  const key = (e) => { const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'drop', ArrowUp: 'rotate', ' ': 'drop' }; if (map[e.key]) { e.preventDefault(); act(map[e.key]); } };
+  window.addEventListener('keydown', key); stopGame = () => { clearTimeout(timer); window.removeEventListener('keydown', key); };
+  again.addEventListener('click', () => open(GAMES.find((g) => g.id === 'tetris')));
+  spawn(); draw(); step();
+}
+
+// 1.16.0 — modest canvas pinball: no images, no physics engine, safe for older phones.
+function pinball(box) {
+  const t = pinballText;
+  const canvas = el('canvas', 'pinball__canvas'); canvas.width = 320; canvas.height = 480;
+  const ctx = canvas.getContext('2d');
+  const status = el('p', 'pinball__status');
+  const controls = el('div', 'pinball__controls');
+  const left = el('button', 'pill', t.left), right = el('button', 'pill', t.right);
+  controls.append(left, right); box.append(canvas, status, controls);
+  let ball = { x: 160, y: 100, vx: 2.1, vy: 1.2 }, score = 0, over = false, raf = 0, leftOn = false, rightOn = false;
+  const flippers = () => ({ l: { x: 78, y: 430, a: leftOn ? -.46 : -.18 }, r: { x: 242, y: 430, a: rightOn ? Math.PI + .46 : Math.PI + .18 } });
+  const set = (which, on) => { if (which === 'l') leftOn = on; else rightOn = on; };
+  [['l', left], ['r', right]].forEach(([which, button]) => { button.addEventListener('pointerdown', () => set(which, true)); button.addEventListener('pointerup', () => set(which, false)); button.addEventListener('pointerleave', () => set(which, false)); });
+  const key = (e) => { if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') { e.preventDefault(); set('l', true); } if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') { e.preventDefault(); set('r', true); } };
+  const keyup = (e) => { if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') set('l', false); if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') set('r', false); };
+  window.addEventListener('keydown', key); window.addEventListener('keyup', keyup);
+  const draw = () => {
+    ctx.fillStyle = '#080a11'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 3; ctx.strokeRect(8, 8, 304, 464);
+    ctx.fillStyle = '#ff2052'; [[80, 115], [240, 170], [145, 210]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill(); });
+    const f = flippers(); ctx.strokeStyle = '#f6ec00'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(f.l.x, f.l.y); ctx.lineTo(f.l.x + Math.cos(f.l.a) * 62, f.l.y + Math.sin(f.l.a) * 62); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(f.r.x, f.r.y); ctx.lineTo(f.r.x + Math.cos(f.r.a) * 62, f.r.y + Math.sin(f.r.a) * 62); ctx.stroke();
+    ctx.fillStyle = '#36ff7a'; ctx.beginPath(); ctx.arc(ball.x, ball.y, 8, 0, Math.PI * 2); ctx.fill();
+    status.textContent = `${t.score}: ${score}${over ? ` · ${t.over}` : ''}`;
+  };
+  const tick = () => {
+    if (over) return;
+    ball.x += ball.vx; ball.y += ball.vy; ball.vy += .045;
+    if (ball.x < 20 || ball.x > 300) { ball.vx *= -1; ball.x = Math.max(20, Math.min(300, ball.x)); }
+    if (ball.y < 20) { ball.vy = Math.abs(ball.vy); score += 5; }
+    [[80, 115], [240, 170], [145, 210]].forEach(([cx, cy]) => { if (Math.hypot(ball.x - cx, ball.y - cy) < 22) { ball.vy = -Math.abs(ball.vy) - .3; ball.vx += (ball.x - cx) * .03; score += 10; } });
+    if (ball.y > 414 && ((leftOn && ball.x < 155) || (rightOn && ball.x > 165))) { ball.vy = -Math.abs(ball.vy) - 1.5; score += 15; }
+    if (ball.y > 475) { over = true; score = Math.max(score, Number(localStorage.getItem('capri.pinball.score') || 0)); localStorage.setItem('capri.pinball.score', String(score)); say('herWin', 'smug'); played('pinball', 'her'); }
+    draw();
+    if (!over && !stillMotion()) raf = requestAnimationFrame(tick);
+  };
+  stopGame = () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', key); window.removeEventListener('keyup', keyup); };
+  draw(); if (!stillMotion()) raf = requestAnimationFrame(tick);
 }
 
 // (1.11.0) opened from the app's Juegos tab: straight into that game

@@ -167,7 +167,7 @@ object Sleep {
             n.flags = n.flags or Notification.FLAG_INSISTENT // (the sound again and again, till you turn it off)
             runCatching { nm.notify(NOTIFICATION_ID, n) }
             emit("sleep:alarm", JSONObject())
-            if (!CapriService.running) runCatching { CapriService.start(c) }
+            if (!CapriService.running) runCatching { CapriService.start(c, auto = true) }
         }
     }
 

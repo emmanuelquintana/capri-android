@@ -888,6 +888,7 @@
     <string name="profile_icons">Или один из её значков:</string>
     <string name="profile_photo_bad">Не удалось прочитать картинку.</string>
     <string name="ai_keys_saved">Сохранённые ключи:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Забыть эти ключи</string>
     <string name="tab_funcs">Функции</string>
     <string name="funcs_intro">Что она делает для тебя каждый день: спит с тобой, напоминает о занятиях и заботится о тебе.</string>
@@ -1225,4 +1226,15 @@
     <string name="ears2_yes">Да, скачать</string>
     <string name="ears2_never">Нет, спасибо</string>
     <string name="ears2_auto">Твоё распознавание речи переходит на новый движок. Загрузка по Wi-Fi в фоне (около %1$d МБ).</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">Основной чат</string>
+    <string name="conv_untitled">Разговор %1$d</string>
+    <string name="conv_open">Разговоры</string>
+    <string name="conv_title">Разговоры</string>
+    <string name="conv_new">Новый разговор</string>
+    <string name="conv_rename">Переименовать</string>
+    <string name="conv_delete">Удалить</string>
+    <string name="conv_delete_ask">Удалить «%1$s»? Всё, что в нём сказано, и то, что она помнит из него, будет стёрто. Это нельзя отменить.</string>
+    <string name="conv_save">Сохранить</string>
+    <string name="conv_busy">Сначала дождись её ответа.</string>
 </resources>

@@ -881,6 +881,7 @@
     <string name="profile_icons">Ou um dos ícones dela:</string>
     <string name="profile_photo_bad">Não foi possível ler essa imagem.</string>
     <string name="ai_keys_saved">Chaves salvas:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Esquecer estas chaves</string>
     <string name="tab_funcs">Funções</string>
     <string name="funcs_intro">O que ela faz por você todo dia: dorme com você, lembra suas aulas e cuida de você.</string>
@@ -1218,4 +1219,15 @@
     <string name="ears2_yes">Sim, baixar</string>
     <string name="ears2_never">Não, obrigado</string>
     <string name="ears2_auto">Seu reconhecimento de voz passa para o motor novo. Baixa pelo Wi-Fi em segundo plano (uns %1$d MB).</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">Chat principal</string>
+    <string name="conv_untitled">Conversa %1$d</string>
+    <string name="conv_open">Conversas</string>
+    <string name="conv_title">Conversas</string>
+    <string name="conv_new">Nova conversa</string>
+    <string name="conv_rename">Renomear</string>
+    <string name="conv_delete">Apagar</string>
+    <string name="conv_delete_ask">Apagar “%1$s”? O que foi dito nela e o que ela lembra dessa conversa serão apagados. Não dá para desfazer.</string>
+    <string name="conv_save">Salvar</string>
+    <string name="conv_busy">Espere a resposta dela primeiro.</string>
 </resources>

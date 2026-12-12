@@ -370,6 +370,10 @@ class OnboardingActivity : Activity() {
                     redraw()
                 }, ui.block(6))
             }
+            // (1.14.x) a key was saved but this phone can't read it any more: she says so, so it's pasted again
+            if (CapriSettings.keyLost(this, aiKeyed.id)) {
+                card.addView(ui.text(getString(R.string.ai_key_lost), 13f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            }
             val f = ui.field(getString(if (saved) R.string.ai_key_saved_hint else R.string.ai_key_hint), secret = true)
             keyField?.text?.let { if (it.isNotEmpty()) f.setText(it) }
             keyField = f
@@ -545,6 +549,12 @@ object Permissions {
         // (the Play version updates from the store: no installing APKs)
         if (Updater.ENABLED) Perm(R.string.perm_install_title, R.string.perm_install_why, false, { a.packageManager.canRequestPackageInstalls() }) {
             Vendor.open(a, Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${a.packageName}")), Intent(Settings.ACTION_SECURITY_SETTINGS))
+        } else null,
+        // (1.16) banks: she steps aside from them on her own; the key is given once from a computer (BankGuard.kt)
+        if (Updater.ENABLED) Perm(R.string.perm_bank_title, R.string.perm_bank_why, false, { BankGuard.canToggle(a) }) {
+            val r = BankGuard.setup(a) { }
+            val msg = when (r) { "install" -> R.string.perm_bank_install; "start" -> R.string.perm_bank_start; else -> R.string.perm_bank_ask }
+            android.widget.Toast.makeText(a, msg, android.widget.Toast.LENGTH_LONG).show()
         } else null,
         Perm(R.string.perm_mic_title, R.string.perm_mic_why, false, { Ears.allowed(a) }) {
             a.requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), MIC)

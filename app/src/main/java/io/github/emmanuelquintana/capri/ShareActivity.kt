@@ -68,7 +68,10 @@ class ShareActivity : Activity() {
                 when (kind) {
                     "video" -> { clip = videoSound(uri!!); frames(uri!!) }
                     "image" -> picture(uri!!)
-                    "pdf" -> pages(uri!!)
+                    // Keep the rendered preview for image-only PDFs, and extract text locally
+                    // when it is present. Extraction is paginated and bounded so a large PDF
+                    // cannot block the app or consume unbounded memory.
+                    "pdf" -> { words = pdfText(uri!!); pages(uri!!) }
                     "doc" -> { words = if (name.endsWith(".docx", true) || type.contains("wordprocessingml")) docx(uri!!) else plain(uri!!); null }
                     "audio" -> { audio = sound(uri!!, type, name); null }
                     "apk" -> { words = apkFacts(uri!!, name); null }
@@ -76,6 +79,19 @@ class ShareActivity : Activity() {
                     else -> null
                 }
             }.onFailure { Diag.add("W", "share: ${it.message}") }.getOrNull()
+            if (kind == "pdf" && words.isNotBlank()) {
+                pending = JSONObject().put("kind", "pdf").put("text", text).put("name", name).put("doc", words).apply {
+                    if (image != null) put("image", image)
+                    if (app != null) put("app", app)
+                }
+                Diag.add("I", "share: pdf text (${name.takeLast(40)})")
+                runOnUiThread {
+                    if (CapriService.running) CapriService.send(this, CapriService.ACTION_SHARE)
+                    else CapriService.start(this, CapriService.ACTION_SHARE)
+                    finish()
+                }
+                return@make
+            }
             if ((kind == "doc" || kind == "apk" || kind == "file") && words.isNotBlank() || kind == "audio" && audio != null) {
                 pending = JSONObject().put("kind", kind).put("text", text).put("name", name).apply {
                     if (app != null) put("app", app)
@@ -107,6 +123,7 @@ class ShareActivity : Activity() {
             pending = JSONObject().put("kind", if (image == null && clip == null) "text" else kind).put("text", text).put("name", name).apply {
                 if (image != null) put("image", image)
                 clip?.let { put("audio", it).put("format", "wav") }
+                if (kind == "pdf") put("pdfNoText", true)
                 if (app != null) put("app", app)
             }
             Diag.add("I", "share: a $kind${if (text.isNotEmpty()) " with text" else ""}")
@@ -194,6 +211,83 @@ class ShareActivity : Activity() {
             }
         }
     }
+
+    /** Pulls the readable text out of a PDF on the device: it walks the file's streams (inflating the
+     * compressed ones, a bounded amount) and reads the plain text operators (Tj/TJ). A PDF that keeps its
+     * letters as glyph codes, or only holds pictures, gives back "" and goes through the preview path. */
+    private fun pdfText(uri: Uri): String {
+        val raw = runCatching {
+            contentResolver.openInputStream(uri)?.use { input ->
+                val out = ByteArrayOutputStream()
+                val buf = ByteArray(64 * 1024)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                    if (out.size() > PDF_MAX_BYTES) return ""
+                }
+                out.toByteArray()
+            }
+        }.getOrNull() ?: return ""
+        val source = raw.toString(Charsets.ISO_8859_1)
+        val text = StringBuilder()
+        val strings = Regex("\\((?:\\\\.|[^\\\\()])*\\)")
+        var cursor = 0
+        var streams = 0
+        while (streams < PDF_MAX_STREAMS && text.length < PDF_MAX_CHARS) {
+            val at = source.indexOf("stream", cursor)
+            if (at < 0) break
+            if (at >= 3 && source.startsWith("end", at - 3)) { cursor = at + 6; continue }
+            var start = at + 6
+            if (start < source.length && source[start] == '\r') start++
+            if (start < source.length && source[start] == '\n') start++
+            val end = source.indexOf("endstream", start)
+            if (end < 0) break
+            val head = source.substring(maxOf(0, at - 400), at)
+            cursor = end + 9
+            val dict = head.substringAfterLast("<<", head)
+            val bytes = raw.copyOfRange(start, end)
+            val content = when {
+                dict.contains("/FlateDecode") -> inflate(bytes) ?: continue
+                dict.contains("/Filter") -> continue
+                else -> bytes
+            }
+            val page = content.toString(Charsets.ISO_8859_1)
+            if (!page.contains("BT") || !page.contains("ET")) continue
+            streams++
+            // [(Hel)-20(lo)] TJ  and  (Hello) Tj
+            Regex("\\[((?:\\\\.|[^\\]])*)\\]\\s*TJ|(\\((?:\\\\.|[^\\\\()])*\\))\\s*Tj").findAll(page).forEach { m ->
+                val chunk = m.groupValues[1].ifEmpty { m.groupValues[2] }
+                val line = StringBuilder()
+                strings.findAll(chunk).forEach { part ->
+                    line.append(Regex("\\\\([0-7]{3})").replace(part.value.substring(1, part.value.length - 1)) { o -> o.groupValues[1].toInt(8).toChar().toString() }
+                        .replace(Regex("\\\\([()\\\\])"), "$1").replace("\\n", "\n").replace("\\r", ""))
+                }
+                if (line.isNotBlank()) text.append(line).append(' ')
+            }
+        }
+        // glyph-code PDFs leave strings of control characters: not words
+        val result = text.toString().replace(Regex("[ \\t]+"), " ").trim()
+        val letters = result.count { it.isLetter() }
+        if (result.length < 20 || letters * 2 < result.length) return ""
+        return if (result.length > PDF_MAX_CHARS) result.take(PDF_MAX_CHARS) + "\n[PDF: se alcanzó el límite de texto]" else result
+    }
+
+    /** Inflates a PDF stream, never more than PDF_MAX_INFLATED bytes; null when it is not valid data. */
+    private fun inflate(data: ByteArray): ByteArray? = runCatching {
+        val inflater = java.util.zip.Inflater()
+        try {
+            inflater.setInput(data)
+            val out = ByteArrayOutputStream()
+            val buf = ByteArray(32 * 1024)
+            while (!inflater.finished() && out.size() < PDF_MAX_INFLATED) {
+                val n = inflater.inflate(buf)
+                if (n == 0 && (inflater.needsInput() || inflater.needsDictionary())) break
+                out.write(buf, 0, n)
+            }
+            out.toByteArray()
+        } finally { inflater.end() }
+    }.getOrNull()
 
     /** (1.12.0) A Word file's words (its document.xml, paragraphs kept), at most DOC characters. */
     private fun docx(uri: Uri): String {
@@ -410,6 +504,10 @@ class ShareActivity : Activity() {
         private const val GAP = 8
         private const val PAGE = 900
         private const val DOC = 12_000
+        private const val PDF_MAX_STREAMS = 60
+        private const val PDF_MAX_BYTES = 30_000_000
+        private const val PDF_MAX_INFLATED = 2_000_000
+        private const val PDF_MAX_CHARS = 80_000
         private const val SOUND = 4_000_000
 
         const val EXTRA_APP_CHAT = "capri.appChat"

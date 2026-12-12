@@ -866,6 +866,7 @@
     <string name="profile_icons">または彼女のアイコン：</string>
     <string name="profile_photo_bad">その画像を読み込めませんでした。</string>
     <string name="ai_keys_saved">保存したキー：\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">これらのキーを削除</string>
     <string name="tab_funcs">機能</string>
     <string name="funcs_intro">毎日あなたのためにすること：一緒に眠り、授業を知らせ、あなたを気づかう。</string>
@@ -1203,4 +1204,15 @@
     <string name="ears2_yes">はい、ダウンロード</string>
     <string name="ears2_never">いいえ、結構です</string>
     <string name="ears2_auto">音声認識を新しいエンジンに切り替えます。Wi-Fiでバックグラウンドにダウンロードされます（約%1$d MB）。</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">メインのチャット</string>
+    <string name="conv_untitled">会話 %1$d</string>
+    <string name="conv_open">会話</string>
+    <string name="conv_title">会話</string>
+    <string name="conv_new">新しい会話</string>
+    <string name="conv_rename">名前を変更</string>
+    <string name="conv_delete">削除</string>
+    <string name="conv_delete_ask">「%1$s」を削除する?その中の発言と、彼女がそれについて覚えていることが消えます。元に戻せません。</string>
+    <string name="conv_save">保存</string>
+    <string name="conv_busy">先に彼女の返事を待ってね。</string>
 </resources>

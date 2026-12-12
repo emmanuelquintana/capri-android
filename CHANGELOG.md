@@ -3,6 +3,31 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.0
+
+- **✨ Novedades**
+- **Varias conversaciones:** ahora puedes tener tantas conversaciones con Capri como quieras, como en un chat de IA. Cada una guarda su propio historial y su propio contexto: ella no mezcla lo que hablaron en una con lo de otra. Toca «💬» arriba del chat para crear una nueva, cambiar de conversación, renombrarla o borrarla. Tu chat de siempre queda como «Chat principal». Lo que Capri sabe de ti (tus gustos, su personalidad) sigue siendo el mismo en todas.
+- **Memoria:** Capri recuerda cuándo te vio, saluda por una ausencia una sola vez y conserva el chat reciente al reiniciar.
+- **Reproductor:** salta directamente al minuto que quieras escribiendo el tiempo (m:ss).
+- **Ahorcado:** juega con Capri, recibe pistas y guarda tu puntuación.
+- **Tetris:** completa líneas con controles táctiles o teclado y guarda tu puntuación.
+- **Pinball:** mueve las paletas, golpea los rebotes y guarda tu puntuación.
+- **Chat:** puedes pegar textos largos completos; Capri los conserva como `pegado.txt` en lugar de recortarlos.
+- **PDF:** Capri extrae el texto en el dispositivo por páginas; si el PDF solo contiene imágenes, te avisa y usa una vista previa.
+- **Posponer a tu medida:** al posponer un recordatorio o una alarma eliges cuánto: 1, 5, 10, 15, 30 minutos o el tiempo que quieras, y Capri lo recuerda.
+- **Minecraft:** una sección propia para empezar addons de Bedrock, revisar tus creaciones y abrirlas en Minecraft.
+- **Bancos:** Capri se hace a un lado cuando abres la app de tu banco: apaga un momento la accesibilidad y el acceso a notificaciones, y los vuelve a encender al salir (se activa una sola vez desde Permisos).
+
+- **🛠️ Errores corregidos**
+- **Comentarios espontáneos:** Capri ya no empieza a decir una frase y la deja a medias; espera una oración completa y conserva tiempo suficiente para terminarla.
+- **Claves de IA:** al conectar Gemini, Groq o NVIDIA Capri comprueba el mismo modelo y ruta que usará para hablar y explica si fallan los permisos, la cuota, el modelo o la región.
+- **Indicadores de voz:** las barras ya no aparecen negras ni se quedan quietas en teléfonos con WebView antiguo.
+- **Modo sueño:** tocar a Capri, usar el botón de despertar o decir «ya desperté» la despierta de forma fiable y no vuelve a dormirse sola.
+- **Addons de Minecraft:** ahora lo que Capri crea sí se ve: cada objeto sale con su ícono dibujado (espadas, hachas, picos, gemas, pociones…), aparece en el menú creativo, trae su nombre y los bloques tienen su textura. Las recetas se revisan antes de guardar el addon.
+- **Tus claves, a salvo:** tus claves se guardan cifradas en tu teléfono y ya no se pierden al cerrar Capri.
+- **Capri ya no desaparece ni se abre sola:** después de «Salir» no vuelve a abrirse por su cuenta, ya no deja una capa invisible que se come tus toques y arranca más ligera.
+- **Micrófono:** los audífonos con micrófono (Bluetooth o con cable) y los celulares con el micrófono muy bajo, como algunos Redmi, ahora se oyen bien.
+
 ## 1.15.13
 
 - **✨ Novedades**
@@ -23,12 +48,10 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **🛠️ Errores corregidos**
 - **Modo Navidad:** con el ahorro de batería activado la nieve y las luces se quedaban congeladas; ahora se siguen moviendo (un poco más despacio para gastar poco).
 
-
 ## 1.15.9
 
 - **✨ Novedades**
 - **Avisos de novedades:** cuando salen noticias o avances nuevos de Capri te llega una notificación (toca para abrir la campanita) y, si Capri está en pantalla, te lo dice con su voz: «Emmanuel lanzó novedades, revísalas en la app».
-
 
 ## 1.15.8
 

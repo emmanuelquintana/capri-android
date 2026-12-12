@@ -881,6 +881,7 @@
     <string name="profile_icons">O uno de sus íconos:</string>
     <string name="profile_photo_bad">No se pudo leer esa imagen.</string>
     <string name="ai_keys_saved">Claves guardadas:\n%1$s</string>
+    <string name="ai_key_lost">No se pudo leer tu clave guardada en este teléfono. Pégala otra vez.</string>
     <string name="ai_keys_forget">Olvidar estas claves</string>
     <string name="tab_funcs">Funciones</string>
     <string name="funcs_intro">Lo que hace por ti cada día: duerme contigo, te recuerda tus clases y te cuida.</string>
@@ -1227,4 +1228,20 @@
     <string name="ears2_yes">Sí, bajarlo</string>
     <string name="ears2_never">No, gracias</string>
     <string name="ears2_auto">Tu reconocimiento de voz pasa al motor nuevo. Se baja por Wi-Fi en segundo plano (unos %1$d MB).</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">Chat principal</string>
+    <string name="conv_untitled">Conversación %1$d</string>
+    <string name="conv_open">Conversaciones</string>
+    <string name="conv_title">Conversaciones</string>
+    <string name="conv_new">Nueva conversación</string>
+    <string name="conv_rename">Cambiar nombre</string>
+    <string name="conv_delete">Borrar</string>
+    <string name="conv_delete_ask">¿Borrar «%1$s»? Se borra lo que se dijo en ella y lo que ella recuerda de esa conversación. No se puede deshacer.</string>
+    <string name="conv_save">Guardar</string>
+    <string name="conv_busy">Espera a que ella responda.</string>
+    <string name="perm_bank_title">Hacerme a un lado con los bancos</string>
+    <string name="perm_bank_why">Bancos como Nu no abren si una app tiene Accesibilidad o acceso a notificaciones activos. Con esto apago eso mientras tu banco está abierto y lo vuelvo a encender al salir, así nunca tienes que desinstalarme. Sin computadora: usa la app gratis Shizuku, que se inicia desde tu celular con la «Depuración inalámbrica» de Android. Necesita «Acceso de uso».</string>
+    <string name="perm_bank_install">Instala Shizuku (gratis), inícialo con «Depuración inalámbrica» siguiendo sus pasos y vuelve a tocar aquí.</string>
+    <string name="perm_bank_start">Abre Shizuku e inícialo («Iniciar mediante depuración inalámbrica»), luego vuelve y toca de nuevo.</string>
+    <string name="perm_bank_ask">Acepta el aviso de Shizuku. Si no cambia nada, toca de nuevo.</string>
 </resources>

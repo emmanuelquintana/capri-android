@@ -866,6 +866,7 @@
     <string name="profile_icons">Hoặc một biểu tượng của cô ấy:</string>
     <string name="profile_photo_bad">Không đọc được ảnh đó.</string>
     <string name="ai_keys_saved">Khóa đã lưu:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Quên các khóa này</string>
     <string name="tab_funcs">Chức năng</string>
     <string name="funcs_intro">Những gì cô ấy làm cho bạn mỗi ngày: ngủ cùng bạn, nhắc lịch học và chăm sóc bạn.</string>
@@ -1203,4 +1204,15 @@
     <string name="ears2_yes">Có, tải về</string>
     <string name="ears2_never">Không, cảm ơn</string>
     <string name="ears2_auto">Nhận dạng giọng nói của bạn đang chuyển sang công cụ mới. Tải qua Wi-Fi ở chế độ nền (khoảng %1$d MB).</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">Cuộc trò chuyện chính</string>
+    <string name="conv_untitled">Cuộc trò chuyện %1$d</string>
+    <string name="conv_open">Các cuộc trò chuyện</string>
+    <string name="conv_title">Các cuộc trò chuyện</string>
+    <string name="conv_new">Cuộc trò chuyện mới</string>
+    <string name="conv_rename">Đổi tên</string>
+    <string name="conv_delete">Xóa</string>
+    <string name="conv_delete_ask">Xóa “%1$s”? Mọi điều đã nói trong đó và những gì cô ấy nhớ về nó sẽ bị xóa. Không thể hoàn tác.</string>
+    <string name="conv_save">Lưu</string>
+    <string name="conv_busy">Hãy chờ cô ấy trả lời đã.</string>
 </resources>

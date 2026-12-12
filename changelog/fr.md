@@ -2,6 +2,31 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.0
+
+- **✨ Nouveautés**
+- **Plusieurs conversations :** tu peux maintenant avoir autant de conversations avec Capri que tu veux, comme dans un chat d’IA. Chacune garde son propre historique et son propre contexte : elle ne mélange pas ce que vous avez dit dans l’une avec l’autre. Touche « 💬 » au-dessus du chat pour en créer une, changer, renommer ou supprimer. Ton chat habituel devient « Chat principal ». Ce que Capri sait de toi (tes goûts, sa personnalité) reste le même partout.
+- **Mémoire :** Capri se rappelle quand elle t’a vu, te salue une seule fois après une absence et garde le chat récent après le redémarrage.
+- **Lecteur :** va directement à la minute voulue en saisissant le temps (m:ss).
+- **Pendu :** joue avec Capri, reçois des indices et garde ton score.
+- **Tetris :** complète des lignes avec le tactile ou le clavier et garde ton score.
+- **Flipper :** bouge les palettes, frappe les bumpers et garde ton score.
+- **Chat :** les longs textes collés sont conservés en entier dans `pegado.txt` au lieu d’être coupés.
+- **PDF :** Capri extrait le texte sur l’appareil, page par page ; les PDF d’images affichent un avertissement et une prévisualisation.
+- **Répéter à ta façon :** quand tu mets un rappel ou une alarme en pause, tu choisis combien de temps : 1, 5, 10, 15, 30 minutes ou la durée que tu veux, et Capri s’en souvient.
+- **Minecraft :** une section dédiée pour lancer des addons Bedrock, revoir tes créations et les ouvrir dans Minecraft.
+- **Banques :** Capri s’efface quand tu ouvres l’appli de ta banque : elle coupe un instant l’accessibilité et l’accès aux notifications, puis les rallume quand tu pars (à activer une seule fois dans Autorisations).
+
+- **🛠 Bugs corrigés**
+- **Pensées spontanées :** Capri ne commence plus une phrase pour la couper au milieu ; elle attend une phrase complète et garde assez de temps pour la terminer.
+- **Clés d’IA :** en connectant Gemini, Groq ou NVIDIA, Capri vérifie le même modèle et la même route qu’elle utilisera et explique si le problème vient des droits, du quota, du modèle ou de la région.
+- **Indicateurs vocaux :** les barres ne sont plus noires ni figées sur les anciennes WebViews.
+- **Mode sommeil :** une touche, le bouton de réveil ou « je suis réveillé·e » réveille Capri sans qu’elle se rendorme aussitôt.
+- **Addons Minecraft :** ce que Capri crée est enfin visible : chaque objet a son icône dessinée (épées, haches, pioches, gemmes, potions…), apparaît dans le menu créatif, porte son nom et les blocs ont leur texture. Les recettes sont vérifiées avant d’enregistrer l’addon.
+- **Tes clés, en sécurité:** tes clés sont enregistrées chiffrées sur ton téléphone et ne se perdent plus quand tu fermes Capri.
+- **Capri ne disparaît plus et ne s’ouvre plus toute seule :** après « Quitter » elle ne se rouvre pas seule, ne laisse plus de couche invisible qui avale tes touches et démarre plus légère.
+- **Micro :** les casques avec micro (Bluetooth ou filaires) et les téléphones au micro très faible, comme certains Redmi, sont maintenant bien entendus.
+
 ## 1.15.13
 
 - **✨ Nouveautés**
@@ -22,12 +47,10 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **🛠 Erreurs corrigées**
 - **Mode Noël :** avec l'économiseur de batterie activé, la neige et les lumières restaient figées ; elles bougent maintenant (un peu plus lentement pour consommer peu).
 
-
 ## 1.15.9
 
 - **✨ Nouveautés**
 - **Alertes de nouveautés:** quand de nouvelles actualités ou avancées de Capri sortent, tu reçois une notification (touche-la pour ouvrir la cloche) et, si Capri est à l’écran, elle te le dit : « Emmanuel a publié des nouveautés, va les voir dans l’appli ».
-
 
 ## 1.15.8
 
