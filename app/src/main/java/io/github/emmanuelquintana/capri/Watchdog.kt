@@ -48,6 +48,7 @@ object Watchdog {
     /** Wanted, allowed and not running: start her, or say how if Android won't let the app do it. */
     fun revive(c: Context) {
         if (CapriService.running || !wanted(c) || !Settings.canDrawOverlays(c)) return
+        // (1.16) the alarm of a swipe fires 3 s later: if «Salir» came meanwhile, wanted is already false (above)
         Diag.add("I", "watchdog: she was closed, bringing her back")
         try {
             CapriService.start(c.applicationContext)
@@ -63,6 +64,15 @@ object Watchdog {
         val pi = PendingIntent.getBroadcast(c, 77, Intent(c, BootReceiver::class.java).setAction(BootReceiver.ACTION_REVIVE),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         runCatching { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + 3000, pi) }
+    }
+
+    /** (1.16) «Salir»: the short alarm of a swipe from the recent apps must not bring her back after it. */
+    fun cancelComeBack(c: Context) {
+        val am = c.getSystemService(AlarmManager::class.java) ?: return
+        val pi = PendingIntent.getBroadcast(c, 77, Intent(c, BootReceiver::class.java).setAction(BootReceiver.ACTION_REVIVE),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        runCatching { am.cancel(pi) }
+        runCatching { c.getSystemService(NotificationManager::class.java)?.cancel(NOTE_ID) }
     }
 
     private fun notify(c: Context) {
