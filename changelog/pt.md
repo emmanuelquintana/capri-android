@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.0
+
+- **✨ Novidades**
+- **Tetris:** complete linhas com toque ou teclado e guarde sua pontuação.
+
 ## 1.13.11
 
 - **🛠 Erros corrigidos**

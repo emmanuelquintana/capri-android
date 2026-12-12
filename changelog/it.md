@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.0
+
+- **✨ Novità**
+- **Tetris:** completa le righe con touch o tastiera e salva il punteggio.
+
 ## 1.13.11
 
 - **🛠 Errori corretti**
