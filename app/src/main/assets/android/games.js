@@ -446,6 +446,16 @@ const W_MORE = {
   },
 };
 Object.assign(W, W_MORE[lang] || W_MORE.es);
+// Minecraft is a workspace, not another minigame. Keep its entry localized here so
+// Android, desktop and the future iOS WebView use exactly the same strings.
+const MINECRAFT_LABELS = {
+  es: ['Minecraft', 'Crea y organiza addons de Bedrock'], en: ['Minecraft', 'Create and manage Bedrock addons'],
+  fr: ['Minecraft', 'Crée et organise tes addons Bedrock'], pt: ['Minecraft', 'Crie e organize addons de Bedrock'],
+  ru: ['Minecraft', 'Создавай и храни аддоны Bedrock'], vi: ['Minecraft', 'Tạo và quản lý addon Bedrock'],
+  ja: ['Minecraft', 'Bedrock アドオンを作成・管理'], de: ['Minecraft', 'Bedrock-Add-ons erstellen und verwalten'],
+  it: ['Minecraft', 'Crea e organizza addon Bedrock'],
+};
+[W.minecraft, W.minecraftHow] = MINECRAFT_LABELS[lang] || MINECRAFT_LABELS.es;
 const fill = (s) => s.replace(/\{name\}/g, you || ({ en: 'you', ru: 'ты', fr: 'toi', pt: 'você', vi: 'bạn', ja: 'あなた', de: 'du', it: 'tu' }[lang] || 'tú')).replace(/,\s*(tú|you|toi|você|ты|bạn|あなた|du|tu)([.!?])/i, '$2');
 
 // her face and her line, at the top
@@ -586,6 +596,15 @@ function menu() {
     grid.append(b);
   }
   stage.append(el('p', 'tag', `// ${W.pick}`), grid);
+  // Minecraft addons have their own workspace: the generator still lives in chat,
+  // while this screen keeps examples and the local creation history together.
+  if (bridge?.openPage) {
+    const minecraft = el('button', 'game minecraft-entry');
+    minecraft.append(el('span', 'game__icon', '▣'), el('span', 'game__name', W.minecraft || 'Minecraft'),
+      el('span', 'game__how', W.minecraftHow || 'Create and manage Bedrock addons'));
+    minecraft.addEventListener('click', () => { buzz(); bridge.openPage('minecraft'); });
+    grid.append(minecraft);
+  }
   const lv = el('div', 'levels');
   lv.append(el('span', 'tag', `// ${W.level}`));
   for (const id of ['easy', 'normal', 'hard']) {
