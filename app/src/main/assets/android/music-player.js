@@ -312,6 +312,17 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   timeline.setAttribute('aria-label', t.playing);
   const times = create('span');
   const controlBox = create('div', '', 'music-row');
+  const MINUTE_TEXT = {
+    es: 'Ir al minuto (m:ss)', en: 'Go to minute (m:ss)', fr: 'Aller à la minute (m:ss)', pt: 'Ir ao minuto (m:ss)',
+    ru: 'Перейти к минуте (м:сс)', vi: 'Tới phút (m:ss)', ja: '指定の時刻 (m:ss)', de: 'Zu Minute (m:ss)', it: 'Vai al minuto (m:ss)',
+  };
+  const parseMinute = (value) => {
+    const raw = String(value || '').trim();
+    const parts = raw.split(':');
+    if (parts.length > 2 || parts.some((part) => !/^\d+$/.test(part))) return null;
+    const seconds = parts.length === 2 ? Number(parts[0]) * 60 + Number(parts[1]) : Number(parts[0]) * 60;
+    return Number.isFinite(seconds) && seconds >= 0 ? seconds * 1000 : null;
+  };
   const button = (label, action, cls = '') => {
     const el = create('button', label, `music-btn ${cls}`.trim());
     el.type = 'button';
@@ -436,6 +447,14 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     return { action, el };
   });
   timeline.addEventListener('change', () => command('seek', Number(timeline.value)));
+  const jump = button('⏱', async () => {
+    const raw = await askUser(MINUTE_TEXT[lang] || MINUTE_TEXT.en, '');
+    const ms = parseMinute(raw);
+    if (ms == null || (state.duration && ms > state.duration)) { notify('minute'); return; }
+    command('seek', ms);
+  }, 'music-squeeze');
+  jump.setAttribute('aria-label', MINUTE_TEXT[lang] || MINUTE_TEXT.en);
+  controlBox.append(jump);
   current.addEventListener('click', () => showView('now'));
   current.title = '⌃';
   now.append(current, timeline, times, controlBox);

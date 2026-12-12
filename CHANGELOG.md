@@ -8,6 +8,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **✨ Novedades**
 - **Varias conversaciones:** ahora puedes tener tantas conversaciones con Capri como quieras, como en un chat de IA. Cada una guarda su propio historial y su propio contexto: ella no mezcla lo que hablaron en una con lo de otra. Toca «💬» arriba del chat para crear una nueva, cambiar de conversación, renombrarla o borrarla. Tu chat de siempre queda como «Chat principal». Lo que Capri sabe de ti (tus gustos, su personalidad) sigue siendo el mismo en todas.
 - **Memoria:** Capri recuerda cuándo te vio, saluda por una ausencia una sola vez y conserva el chat reciente al reiniciar.
+- **Reproductor:** salta directamente al minuto que quieras escribiendo el tiempo (m:ss).
 
 - **🛠️ Errores corregidos**
 - **Addons de Minecraft:** ahora lo que Capri crea sí se ve: cada objeto sale con su ícono dibujado (espadas, hachas, picos, gemas, pociones…), aparece en el menú creativo, trae su nombre y los bloques tienen su textura. Las recetas se revisan antes de guardar el addon.
