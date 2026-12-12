@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.0
+
+- **✨ Novidades**
+- **Memória:** Capri lembra quando te viu, dá oi só uma vez depois de uma ausência e mantém o chat recente após reiniciar.
+
 ## 1.13.11
 
 - **🛠 Erros corrigidos**

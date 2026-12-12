@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.0
+
+- **✨ Mới**
+- **Bộ nhớ:** Capri nhớ lần cuối gặp bạn, chỉ chào một lần sau khi bạn vắng mặt và giữ cuộc trò chuyện gần đây sau khi khởi động lại.
+
 ## 1.13.11
 
 - **🛠 Lỗi đã sửa**

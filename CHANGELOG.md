@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.0
+
+- **✨ Novedades**
+- **Memoria:** Capri recuerda cuándo te vio, saluda por una ausencia una sola vez y conserva el chat reciente al reiniciar.
+
 ## 1.13.11
 
 - **🛠 Errores corregidos**

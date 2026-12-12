@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.0
+
+- **✨ New**
+- **Memory:** Capri remembers when she saw you, greets you only once after an absence, and keeps recent chat after restarting.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

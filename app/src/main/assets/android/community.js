@@ -9,6 +9,7 @@
 // It only adds lines to her prompt (chat.personal) and watches her page: nothing is sent anywhere new.
 
 const LAST_KEY = 'capri.lastTalk';
+const AWAY_GREETED_KEY = 'capri.awayGreeted';
 const AWAY_MIN_DAYS = 2;
 const AWAY_MOOD_MS = 45 * 60 * 1000;
 const DOUBLE_MS = 450;
@@ -91,6 +92,10 @@ const AWAY_PROMPT = 'The user had not talked to you for {n} days. For a while yo
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const read = () => { try { return Number(localStorage.getItem(LAST_KEY)) || 0; } catch { return 0; } };
 const write = (t) => { try { localStorage.setItem(LAST_KEY, String(t)); } catch {} };
+const localDay = (t) => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const dayNumber = (t) => { const d = new Date(t); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
+const readAwayGreeting = () => { try { return localStorage.getItem(AWAY_GREETED_KEY) || ''; } catch { return ''; } };
+const writeAwayGreeting = (key) => { try { localStorage.setItem(AWAY_GREETED_KEY, key); } catch {} };
 const minutes = (m) => (m >= 60 ? `${Math.round(m / 60)} h` : `${m} min`);
 
 /**
@@ -125,16 +130,29 @@ export function community({ cfg, setConfig, lang, setVisible }) {
 
   // ---------- days without talking ----------
   const last = read();
+  // Mark presence at launch and again when the WebView is closed. The previous
+  // timestamp is retained for the absence calculation, so an everyday launch
+  // cannot look like several days of silence.
+  const markSeen = () => {
+    write(Date.now());
+    if (Array.isArray(chat?.history)) chat.host?.chatRemember?.(chat.history);
+  };
+  markSeen();
+  window.addEventListener('pagehide', markSeen, { once: false });
+  window.addEventListener('beforeunload', markSeen, { once: false });
   if (chat?.send) {
     const send = chat.send.bind(chat);
     chat.send = (...a) => { write(Date.now()); return send(...a); };
   }
   if (last) {
-    const days = Math.floor((Date.now() - last) / 86400000);
+    const days = Math.round((dayNumber(Date.now()) - dayNumber(last)) / 86400000);
     if (days >= AWAY_MIN_DAYS && cfg().awayJealous !== false) {
       awayMood = { days, until: Date.now() + AWAY_MOOD_MS };
+      const greetingKey = `${localDay(last)}:${localDay(Date.now())}`;
+      const alreadyGreeted = readAwayGreeting() === greetingKey;
+      if (!alreadyGreeted) writeAwayGreeting(greetingKey);
       setTimeout(() => {
-        if (cfg().visible === false || dev.panel?.visible || chat?.open) return;
+        if (alreadyGreeted || cfg().visible === false || dev.panel?.visible || chat?.open) return;
         dev.panel?.say({ kind: 'info', face: 'aside', line: pick(t().away).replace('{n}', days), hold: 6000 });
       }, 9000);
     }

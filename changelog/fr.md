@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.0
+
+- **✨ Nouveautés**
+- **Mémoire :** Capri se rappelle quand elle t’a vu, te salue une seule fois après une absence et garde le chat récent après le redémarrage.
+
 ## 1.13.11
 
 - **🛠 Bugs corrigés**
