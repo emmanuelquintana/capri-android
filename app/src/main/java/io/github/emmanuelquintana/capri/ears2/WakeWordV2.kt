@@ -15,6 +15,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import io.github.emmanuelquintana.capri.AudioRoutes
+import io.github.emmanuelquintana.capri.MicBoost
 import io.github.emmanuelquintana.capri.CapriService
 import io.github.emmanuelquintana.capri.Diag
 import io.github.emmanuelquintana.capri.Ears
