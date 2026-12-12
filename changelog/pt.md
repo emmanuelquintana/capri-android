@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.0
+
+- **✨ Novidades**
+- **Várias conversas:** agora você pode ter quantas conversas quiser com a Capri, como num chat de IA. Cada uma guarda seu próprio histórico e seu próprio contexto: ela não mistura o que vocês falaram numa com a outra. Toque em «💬» acima do chat para criar uma nova, trocar, renomear ou apagar. Seu chat de sempre fica como «Chat principal». O que a Capri sabe de você (seus gostos, a personalidade dela) é o mesmo em todas.
+
 ## 1.15.13
 
 - **✨ Novidades**

@@ -15,7 +15,7 @@ export function chatLog() {
       if (message?.role === 'assistant' && typeof message.content === 'string') {
         const before = [...this.history].reverse().find((m, i) => i > 0 && m.role === 'user');
         const q = String(before?.content || '').replace(/\n\n\(Note for you, never repeat it:[\s\S]*$/, '').slice(0, 2000);
-        send('chatlog:add', { q, a: message.content.slice(0, 4000), at: Date.now() });
+        send('chatlog:add', { q, a: message.content.slice(0, 4000), at: Date.now(), c: window.capriConv });
       }
     } catch {}
     return out;
