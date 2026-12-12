@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.0
+
+- **✨ New**
+- **PDF:** Capri extracts text on the device page by page; image-only PDFs show a clear notice and a preview is used.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

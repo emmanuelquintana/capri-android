@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.0
+
+- **✨ Tính năng mới**
+- **PDF:** Capri trích xuất văn bản trên thiết bị theo từng trang; PDF chỉ có ảnh sẽ hiện cảnh báo và dùng bản xem trước.
+
 ## 1.13.11
 
 - **🛠 Lỗi đã sửa**

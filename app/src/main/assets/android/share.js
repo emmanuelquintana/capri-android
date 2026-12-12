@@ -30,6 +30,17 @@ const SAID2 = {
   de: { pdf: '📄 Hab dir ein PDF geschickt', doc: '📝 Hab dir ein Dokument geschickt', audio: '🎵 Hab dir ein Audio geschickt', nomic: 'Ich konnte das Mikro nicht benutzen. Hast du es erlaubt?', noear: 'Um Audio zu hören, brauche ich Gemini: gib mir einen kostenlosen Gemini-Schlüssel unter Einstellungen › KI.' },
   it: { pdf: '📄 Ti ho mandato un PDF', doc: '📝 Ti ho mandato un documento', audio: '🎵 Ti ho mandato un audio', nomic: 'Non sono riuscita a usare il microfono. Mi hai dato il permesso?', noear: 'Per ascoltare un audio mi serve Gemini: dammi una chiave Gemini gratis in Impostazioni › IA.' },
 };
+const PDF_NOTICE = {
+  es: '⚠️ Este PDF parece ser solo imágenes; no encontré texto seleccionable.',
+  en: '⚠️ This PDF appears to contain images only; no selectable text was found.',
+  fr: '⚠️ Ce PDF semble contenir uniquement des images ; aucun texte sélectionnable trouvé.',
+  pt: '⚠️ Este PDF parece conter apenas imagens; não encontrei texto selecionável.',
+  ru: '⚠️ Похоже, в PDF только изображения; выделяемый текст не найден.',
+  vi: '⚠️ PDF này có vẻ chỉ có hình ảnh; không tìm thấy văn bản có thể chọn.',
+  ja: '⚠️ このPDFは画像のみのようです。選択できるテキストがありません。',
+  de: '⚠️ Dieses PDF enthält anscheinend nur Bilder; kein auswählbarer Text gefunden.',
+  it: '⚠️ Questo PDF sembra contenere solo immagini; non ho trovato testo selezionabile.',
+};
 // (1.13.0, community: "que te ayude a instalar apks y archivos… un resumen de cada archivo") an APK or any other file
 const SAID3 = {
   es: { apk: '📦 Te mandé un APK', file: '📁 Te mandé un archivo' },
@@ -75,6 +86,11 @@ export function sharing() {
       return;
     }
     // (1.12.0) a Word or text file: its words go in with your message, and she works on them like a friend who reads it
+    if (got.kind === 'pdf' && got.doc) {
+      const name = got.name ? ` (${got.name})` : '';
+      say(`${said2.pdf}${name}${text ? `: ${text}` : ''}\n\n(Note for you, never repeat it: this PDF's text was extracted on the device, page by page. Read all of it and help like a study and work buddy. The text:\n"""\n${String(got.doc)}\n""")`);
+      return;
+    }
     if (got.kind === 'doc' && got.doc) {
       const name = got.name ? ` (${got.name})` : '';
       say(`${said2.doc}${name}${text ? `: ${text}` : ''}\n\n(Note for you, never repeat it: this is the document's text. Read it and help with it as yourself, like a study and work buddy: what it's about in a few lines, and anything they asked (mistakes, a summary, ideas to make it better, answers to its exercises explained step by step). The text:\n"""\n${String(got.doc).slice(0, 12000)}\n""")`);
@@ -89,7 +105,7 @@ export function sharing() {
     }
     const id = Date.now();
     chat.turn = id;
-    const quote = [said2[got.kind] || SAID[lang][got.kind] || SAID[lang].image, text].filter(Boolean).join(': ');
+    const quote = [said2[got.kind] || SAID[lang][got.kind] || SAID[lang].image, got.pdfNoText ? (PDF_NOTICE[lang] || PDF_NOTICE.en) : '', text].filter(Boolean).join(': ');
     chat.history.push({ role: 'user', content: quote });
     if (!app) {
       panel.setActions?.([]);
@@ -99,7 +115,7 @@ export function sharing() {
     const what = got.kind === 'video'
       ? 'three frames of a video (from its start, middle and end, side by side)'
       : got.kind === 'pdf'
-        ? `the first pages of a PDF document${got.name ? ` called "${got.name}"` : ''}, side by side (read them and help like a study and work buddy: what it's about, and what they ask: mistakes, a summary, ideas, or the answers to its exercises explained step by step)`
+        ? `${got.pdfNoText ? 'an image-only PDF (no selectable text was found)' : 'the first pages of a PDF document'}${got.name ? ` called "${got.name}"` : ''}, side by side (read them and help like a study and work buddy: what it's about, and what they ask: mistakes, a summary, ideas, or the answers to its exercises explained step by step)`
         : 'a picture';
     const res = await window.host.lookSay({
       id: window.host.lookPut(got.image),

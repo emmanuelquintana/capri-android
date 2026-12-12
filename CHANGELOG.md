@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.0
+
+- **✨ Novedades**
+- **PDF:** Capri extrae el texto en el dispositivo por páginas; si el PDF solo contiene imágenes, te avisa y usa una vista previa.
+
 ## 1.13.11
 
 - **🛠 Errores corregidos**
