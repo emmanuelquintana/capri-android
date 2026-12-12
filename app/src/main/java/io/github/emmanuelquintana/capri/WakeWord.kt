@@ -143,7 +143,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             // switch to it whenever any app played sound, and on many phones a communication capture lowers or mutes what
             // other apps play. Other apps' sound is handled by her name + your voiceprint, not by changing the audio mode.
             val cleaning = Ears.conversation
-            mic = AudioRecord(if (cleaning) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
+            mic = AudioRecord(AudioRoutes.source(context, cleaning), RATE, AudioFormat.CHANNEL_IN_MONO,
                 AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE / 5 * 2) * 2)
             check(mic.state == AudioRecord.STATE_INITIALIZED) { "mic" }
             AudioRoutes.preferHeadset(context, mic)
@@ -161,6 +161,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             mic.startRecording()
             othersPlaying = context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true
             val buf = ShortArray(RATE / 10) // 100 ms
+            val boost = MicBoost() // (1.16) a quiet headset microphone is brought up before her listeners hear it
             val endPause = when (Store(context).configString("voicePace")) {
                 "slow" -> 24
                 "fast" -> 13
@@ -232,6 +233,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 val n = mic.read(buf, 0, buf.size)
                 if (n < 0) error("mic $n")
                 if (n == 0) continue
+                boost.apply(buf, n)
                 // every 2 s: a call or another app recording, and she lets go of the mic (back when it's free)
                 // (1.13.4, calls and Android Auto) looked at every 300 ms (was 2 s), and a call that starts also stops her at once (Ears.kt)
                 if (++reads % 20 == 0) othersPlaying = context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true
@@ -249,6 +251,12 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                     silencedSaid = true
                     Diag.add("W", "ears: the mic gives only silence (another app has it, or open the app once so Android lets her service use it)")
                     Ears.status = "silenced"
+                    // (1.16, Redmi 10C) the usual source gave only silence: the plain microphone source next
+                    if (AudioRoutes.noteSilence(context, cleaning)) {
+                        Diag.add("W", "ears: trying the plain microphone source")
+                        if (mine == gen) main.post { CapriService.current?.ears?.restartPassive() }
+                        break
+                    }
                 }
                 var sum = 0
                 for (i in 0 until n) sum += kotlin.math.abs(buf[i].toInt())
@@ -303,6 +311,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             runCatching { gain?.release() }
             runCatching { mic?.stop() }
             runCatching { mic?.release() }
+            AudioRoutes.closeHeadsetLink(context)
             runCatching { rec?.close() }
             runCatching { spot?.close() }
             nameAt = null
