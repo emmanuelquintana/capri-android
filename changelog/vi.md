@@ -6,7 +6,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 - **✨ Có gì mới**
 - **Nhiều cuộc trò chuyện:** giờ bạn có thể có bao nhiêu cuộc trò chuyện với Capri tùy thích, như một chat AI. Mỗi cuộc có lịch sử và ngữ cảnh riêng, nên cô ấy không lẫn những gì đã nói ở cuộc này sang cuộc khác. Chạm «💬» phía trên khung chat để tạo mới, chuyển, đổi tên hoặc xóa. Cuộc trò chuyện cũ của bạn thành «Cuộc trò chuyện chính». Những gì Capri biết về bạn (sở thích, tính cách của cô ấy) vẫn giống nhau ở mọi cuộc.
-
+- **Bộ nhớ:** Capri nhớ lần cuối gặp bạn, chỉ chào một lần sau khi bạn vắng mặt và giữ cuộc trò chuyện gần đây sau khi khởi động lại.
 ## 1.15.13
 
 - **✨ Có gì mới**
@@ -27,12 +27,10 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **🛠 Đã sửa lỗi**
 - **Chế độ Giáng sinh:** khi bật tiết kiệm pin, tuyết và đèn bị đứng yên; giờ chúng vẫn chuyển động (chậm hơn một chút để tiết kiệm pin).
 
-
 ## 1.15.9
 
 - **✨ Có gì mới**
 - **Thông báo tin mới:** khi có tin tức hoặc tiến độ mới của Capri, bạn nhận được thông báo (chạm để mở chuông) và nếu Capri đang hiện trên màn hình, cô ấy sẽ nói: «Emmanuel vừa đăng tin mới, vào ứng dụng xem nhé».
-
 
 ## 1.15.8
 

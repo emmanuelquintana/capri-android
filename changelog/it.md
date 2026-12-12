@@ -6,7 +6,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 
 - **✨ Novità**
 - **Più conversazioni:** ora puoi avere quante conversazioni vuoi con Capri, come in una chat con un’IA. Ognuna ha la sua cronologia e il suo contesto, così lei non mescola ciò che vi siete detti in una con l’altra. Tocca «💬» sopra la chat per crearne una nuova, cambiare, rinominare o eliminare. La tua chat di sempre diventa «Chat principale». Ciò che Capri sa di te (i tuoi gusti, la sua personalità) è lo stesso in tutte.
-
+- **Memoria:** Capri ricorda quando ti ha visto, ti saluta una sola volta dopo un’assenza e conserva la chat recente dopo il riavvio.
 ## 1.15.13
 
 - **✨ Novità**
@@ -27,12 +27,10 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **🛠 Errori corretti**
 - **Modalità Natale:** con il risparmio batteria attivo neve e luci restavano ferme; ora continuano a muoversi (un po' più piano per consumare poco).
 
-
 ## 1.15.9
 
 - **✨ Novità**
 - **Avvisi di novità:** quando escono nuove notizie o progressi di Capri ricevi una notifica (tocca per aprire la campanella) e, se Capri è sullo schermo, te lo dice a voce: «Emmanuel ha pubblicato delle novità, dai un’occhiata nell’app».
-
 
 ## 1.15.8
 

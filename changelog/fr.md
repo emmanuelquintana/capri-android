@@ -6,7 +6,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 
 - **✨ Nouveautés**
 - **Plusieurs conversations :** tu peux maintenant avoir autant de conversations avec Capri que tu veux, comme dans un chat d’IA. Chacune garde son propre historique et son propre contexte : elle ne mélange pas ce que vous avez dit dans l’une avec l’autre. Touche « 💬 » au-dessus du chat pour en créer une, changer, renommer ou supprimer. Ton chat habituel devient « Chat principal ». Ce que Capri sait de toi (tes goûts, sa personnalité) reste le même partout.
-
+- **Mémoire :** Capri se rappelle quand elle t’a vu, te salue une seule fois après une absence et garde le chat récent après le redémarrage.
 ## 1.15.13
 
 - **✨ Nouveautés**
@@ -27,12 +27,10 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **🛠 Erreurs corrigées**
 - **Mode Noël :** avec l'économiseur de batterie activé, la neige et les lumières restaient figées ; elles bougent maintenant (un peu plus lentement pour consommer peu).
 
-
 ## 1.15.9
 
 - **✨ Nouveautés**
 - **Alertes de nouveautés:** quand de nouvelles actualités ou avancées de Capri sortent, tu reçois une notification (touche-la pour ouvrir la cloche) et, si Capri est à l’écran, elle te le dit : « Emmanuel a publié des nouveautés, va les voir dans l’appli ».
-
 
 ## 1.15.8
 

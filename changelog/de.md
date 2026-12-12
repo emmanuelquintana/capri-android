@@ -6,7 +6,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 
 - **✨ Neuigkeiten**
 - **Mehrere Unterhaltungen:** du kannst jetzt so viele Unterhaltungen mit Capri führen, wie du willst, wie in einem KI-Chat. Jede hat ihren eigenen Verlauf und ihren eigenen Kontext, sodass sie nichts durcheinanderbringt. Tippe oben im Chat auf «💬», um eine neue zu starten, zu wechseln, umzubenennen oder zu löschen. Dein bisheriger Chat heißt «Hauptchat». Was Capri über dich weiß (deine Vorlieben, ihre Persönlichkeit), ist in allen gleich.
-
+- **Gedächtnis:** Capri merkt sich, wann sie dich gesehen hat, begrüßt dich nach einer Abwesenheit nur einmal und behält den letzten Chat nach dem Neustart.
 ## 1.15.13
 
 - **✨ Neuigkeiten**
@@ -27,12 +27,10 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **🛠 Behobene Fehler**
 - **Weihnachtsmodus:** Bei aktiviertem Energiesparmodus standen Schnee und Lichter still; jetzt bewegen sie sich weiter (etwas langsamer, um Strom zu sparen).
 
-
 ## 1.15.9
 
 - **✨ Neuigkeiten**
 - **Hinweis auf Neuigkeiten:** Wenn es neue Nachrichten oder Fortschritte von Capri gibt, bekommst du eine Benachrichtigung (tippen öffnet die Glocke) und, wenn Capri auf dem Bildschirm ist, sagt sie es dir laut: «Emmanuel hat Neuigkeiten veröffentlicht, schau sie dir in der App an».
-
 
 ## 1.15.8
 
