@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.0
+
+- **🛠️ Errores corregidos**
+- **Modo sueño:** tocar a Capri, usar el botón de despertar o decir «ya desperté» la despierta de forma fiable y no vuelve a dormirse sola.
+
 ## 1.13.11
 
 - **🛠 Errores corregidos**

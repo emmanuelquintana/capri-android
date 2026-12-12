@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.0
+
+- **🛠 Bugs fixed**
+- **Sleep mode:** tapping Capri, using the wake button, or saying “I’m awake” reliably wakes her without putting her back to sleep.
+
 ## 1.13.11
 
 - **🛠 Bugs fixed**

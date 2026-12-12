@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.0
+
+- **🛠 Bugs corrigés**
+- **Mode sommeil :** une touche, le bouton de réveil ou « je suis réveillé·e » réveille Capri sans qu’elle se rendorme aussitôt.
+
 ## 1.13.11
 
 - **🛠 Bugs corrigés**

@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.0
+
+- **🛠 Errori corretti**
+- **Modalità sonno:** un tocco, il pulsante di risveglio o «sono sveglio» sveglia Capri senza farla riaddormentare subito.
+
 ## 1.13.11
 
 - **🛠 Errori corretti**

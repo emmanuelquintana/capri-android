@@ -128,6 +128,10 @@ export class Touch {
       try {
         onHer = Boolean(inHandle || (capri && !capri.hidden && capri.hit(at.x, at.y)));
       } catch {}
+      // Waking her by touching her must also leave the persisted sleep mode. The
+      // renderer alone only brings the sprite back; without this signal Sleep.kt
+      // would restore the night and schedule another doze after the next launch.
+      if (onHer && capri?.dormant) window.dispatchEvent(new CustomEvent('capri:sleep-wake'));
       const d = { ...p, at, off, target, started: false, held: false, onHer };
       this.drag = d;
       if (!onHer) return;
