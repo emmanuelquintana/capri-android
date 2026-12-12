@@ -169,6 +169,18 @@ jobs:
           name: Capri-Play
           path: Capri-Play-*.aab
 
+      # a mano (Actions > Run workflow): deja el AAB de Play en una versión preliminar «play-<versión>» para bajarlo
+      # desde el celular. Es preliminar y no es la última, así que ni la app ni la web la toman como actualización.
+      - name: AAB de Play en una versión preliminar
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=${{ steps.apk.outputs.version }}
+          gh release delete "play-$v" --cleanup-tag --yes 2>/dev/null || true
+          gh release create "play-$v" "Capri-Play-$v.aab" --target "${{ github.sha }}" --prerelease --latest=false \
+            --title "Google Play $v (solo para subir a Play Console)" --notes "Archivo para Google Play. No es una actualización de la app."
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
