@@ -276,6 +276,10 @@ object Account {
 
     private fun docUrl(c: Context) = "$DOC/${prefs(c).getString("uid", "")}/data/backup"
 
+    private const val MAX_GZ = 750_000
+    private fun pack(snap: JSONObject): ByteArray =
+        ByteArrayOutputStream().also { b -> GZIPOutputStream(b).use { it.write(snap.toString().toByteArray()) } }.toByteArray()
+
     /** Saves this phone's snapshot. Blocking. */
     fun upload(c: Context) {
         // (1.12.0) the cloud copy first: chats from your other devices (the PC too) joined into this one, and what
@@ -285,8 +289,20 @@ object Account {
         cloud?.optJSONObject("convs")?.let { Conversations.merge(c, it) } // (1.16.0)
         val snap = snapshot(c)
         cloud?.keys()?.forEach { k -> if (!snap.has(k)) snap.put(k, cloud.get(k)) }
-        val gz = ByteArrayOutputStream().also { b -> GZIPOutputStream(b).use { it.write(snap.toString().toByteArray()) } }.toByteArray()
-        if (gz.size > 900_000) throw Failed(R.string.account_err_big)
+        // (1.15.14) Firestore refuses a document over 1 MiB, and the copy travels as base64 (a third bigger): so the gzip
+        // must stay under ~750 KB, not 900 KB. Too big no longer stops saving: the oldest chat goes first, then the photo.
+        var gz = pack(snap)
+        var tries = 0
+        while (gz.size > MAX_GZ && tries++ < 12) {
+            val chat = snap.optJSONArray("chatlog")
+            if (chat != null && chat.length() > 1) {
+                snap.put("chatlog", JSONArray().apply { for (i in chat.length() / 2 until chat.length()) put(chat.get(i)) })
+            } else if (snap.optJSONObject("profile")?.has("photo") == true) {
+                snap.optJSONObject("profile")!!.remove("photo")
+            } else if (snap.has("chatlog")) snap.remove("chatlog") else break
+            gz = pack(snap)
+        }
+        if (gz.size > MAX_GZ) throw Failed(R.string.account_err_big)
         val body = JSONObject().put("fields", JSONObject()
             .put("data", JSONObject().put("bytesValue", Base64.encodeToString(gz, Base64.NO_WRAP)))
             .put("at", JSONObject().put("integerValue", snap.getLong("at").toString()))
