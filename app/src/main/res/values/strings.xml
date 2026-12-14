@@ -1241,8 +1241,16 @@
     <string name="conv_save">Save</string>
     <string name="conv_busy">Wait for her answer first.</string>
     <string name="perm_bank_title">Step aside from banking apps</string>
-    <string name="perm_bank_why">Banks like Nu refuse to open if an app has Accessibility or notification access on. With this I turn those off while your bank is open and back on when you leave it, so you never have to uninstall me. No computer needed: it uses the free Shizuku app, started from your phone with Android’s “Wireless debugging”. Needs “Usage access”.</string>
-    <string name="perm_bank_install">Install Shizuku (free), start it with “Wireless debugging” following its steps, then come back and tap again.</string>
-    <string name="perm_bank_start">Open Shizuku and start it (“Start via wireless debugging”), then come back and tap again.</string>
-    <string name="perm_bank_ask">Accept the Shizuku prompt. If nothing changes, tap again.</string>
+    <string name="perm_bank_why">Banks like Nu refuse to open if an app has Accessibility or notification access on. With this I turn those off while your bank is open and back on when you leave it, so you never have to uninstall me. No computer or other app needed: I pair myself with your phone’s own “Wireless debugging” (Android 11 or newer, on Wi-Fi). Needs “Usage access”.</string>
+    <string name="perm_bank_old">This needs Android 11 or newer.</string>
+    <string name="perm_bank_dev">First turn on developer options: tap “Build number” 7 times. Then come back and tap again.</string>
+    <string name="perm_bank_pair">Turn on “Wireless debugging”, tap “Pair device with pairing code” and type the 6 numbers in Capri’s notification.</string>
+    <string name="bank_pair_channel">Pair with your phone</string>
+    <string name="bank_pair_title">Capri: pairing code</string>
+    <string name="bank_pair_hint">Turn on “Wireless debugging”, tap “Pair device with pairing code” and type the 6 numbers you see on screen here.</string>
+    <string name="bank_pair_label">6-digit code</string>
+    <string name="bank_pair_code">Type the 6 numbers of the pairing code.</string>
+    <string name="bank_pair_working">Pairing…</string>
+    <string name="bank_pair_done">Done! I now step aside from banking apps. You can turn off “Wireless debugging” and developer options.</string>
+    <string name="bank_pair_fail">I couldn’t pair. Check you’re on Wi-Fi and the code screen is still open; type the code it shows again.</string>
 </resources>

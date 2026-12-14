@@ -1240,8 +1240,16 @@
     <string name="conv_save">Guardar</string>
     <string name="conv_busy">Espera a que ella responda.</string>
     <string name="perm_bank_title">Hacerme a un lado con los bancos</string>
-    <string name="perm_bank_why">Bancos como Nu no abren si una app tiene Accesibilidad o acceso a notificaciones activos. Con esto apago eso mientras tu banco está abierto y lo vuelvo a encender al salir, así nunca tienes que desinstalarme. Sin computadora: usa la app gratis Shizuku, que se inicia desde tu celular con la «Depuración inalámbrica» de Android. Necesita «Acceso de uso».</string>
-    <string name="perm_bank_install">Instala Shizuku (gratis), inícialo con «Depuración inalámbrica» siguiendo sus pasos y vuelve a tocar aquí.</string>
-    <string name="perm_bank_start">Abre Shizuku e inícialo («Iniciar mediante depuración inalámbrica»), luego vuelve y toca de nuevo.</string>
-    <string name="perm_bank_ask">Acepta el aviso de Shizuku. Si no cambia nada, toca de nuevo.</string>
+    <string name="perm_bank_why">Bancos como Nu no abren si una app tiene Accesibilidad o acceso a notificaciones activos. Con esto apago eso mientras tu banco está abierto y lo vuelvo a encender al salir, así nunca tienes que desinstalarme. No necesitas computadora ni otra app: yo misma me vinculo con la «Depuración inalámbrica» de tu celular (Android 11 o superior, con Wi-Fi). Necesita «Acceso de uso».</string>
+    <string name="perm_bank_old">Esto necesita Android 11 o superior.</string>
+    <string name="perm_bank_dev">Primero activa las opciones de desarrollador: toca 7 veces «Número de compilación». Luego vuelve y toca de nuevo.</string>
+    <string name="perm_bank_pair">Activa «Depuración inalámbrica», toca «Vincular dispositivo con código de vinculación» y escribe los 6 números en la notificación de Capri.</string>
+    <string name="bank_pair_channel">Vincular con tu celular</string>
+    <string name="bank_pair_title">Capri: código de vinculación</string>
+    <string name="bank_pair_hint">Activa «Depuración inalámbrica», toca «Vincular dispositivo con código de vinculación» y escribe aquí los 6 números que ves en pantalla.</string>
+    <string name="bank_pair_label">Código de 6 números</string>
+    <string name="bank_pair_code">Escribe los 6 números del código de vinculación.</string>
+    <string name="bank_pair_working">Vinculando…</string>
+    <string name="bank_pair_done">¡Listo! Ya me hago a un lado con los bancos. Puedes apagar la «Depuración inalámbrica» y las opciones de desarrollador.</string>
+    <string name="bank_pair_fail">No pude vincularme. Revisa que estés en Wi-Fi y que la pantalla del código siga abierta; vuelve a escribir el código que muestre.</string>
 </resources>

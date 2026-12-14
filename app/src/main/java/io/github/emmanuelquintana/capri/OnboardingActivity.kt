@@ -550,10 +550,10 @@ object Permissions {
         if (Updater.ENABLED) Perm(R.string.perm_install_title, R.string.perm_install_why, false, { a.packageManager.canRequestPackageInstalls() }) {
             Vendor.open(a, Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${a.packageName}")), Intent(Settings.ACTION_SECURITY_SETTINGS))
         } else null,
-        // (1.16) banks: she steps aside from them on her own; the key is given once from a computer (BankGuard.kt)
+        // (1.16) banks: she steps aside from them on her own; the key is given once from the phone itself (LocalAdb.kt)
         if (Updater.ENABLED) Perm(R.string.perm_bank_title, R.string.perm_bank_why, false, { BankGuard.canToggle(a) }) {
-            val r = BankGuard.setup(a) { }
-            val msg = when (r) { "install" -> R.string.perm_bank_install; "start" -> R.string.perm_bank_start; else -> R.string.perm_bank_ask }
+            val r = BankGuard.setup(a)
+            val msg = when (r) { "old" -> R.string.perm_bank_old; "dev" -> R.string.perm_bank_dev; else -> R.string.perm_bank_pair }
             android.widget.Toast.makeText(a, msg, android.widget.Toast.LENGTH_LONG).show()
         } else null,
         Perm(R.string.perm_mic_title, R.string.perm_mic_why, false, { Ears.allowed(a) }) {

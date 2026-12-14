@@ -1,0 +1,4 @@
+adb/    ADB client library, used under the Apache License 2.0 (adb/LICENSE-Apache-2.0.txt).
+        Modified: its AES-GCM/HKDF use the platform's javax.crypto instead of an extra library.
+crypto/ SPAKE2 / Ed25519 in Java, used under the GNU LGPL v3 (crypto/LICENSE-LGPL-3.0.txt).
+        This app's complete source is public, so these files can be replaced by your own build.
