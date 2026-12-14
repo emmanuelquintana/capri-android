@@ -10,8 +10,8 @@ import android.provider.Settings
  * notification access switched on. Capri keeps all of that, but with a bank in front she steps aside:
  * her switches are turned off while the bank is open and back on the moment you leave it.
  *
- * Android only lets an app flip those switches with WRITE_SECURE_SETTINGS, which is given once from a
- * computer (never asked on the phone):
+ * Android only lets an app flip those switches with WRITE_SECURE_SETTINGS, which Capri gives herself once
+ * from the phone (LocalAdb.kt, Wireless debugging; no computer, no other app). From a computer it also works:
  *   adb shell pm grant io.github.emmanuelquintana.capri android.permission.WRITE_SECURE_SETTINGS
  * Without it nothing here does anything and everything else works as before.
  * What was switched off is written down on disk first, so it's restored even if Capri closes meanwhile.
@@ -25,42 +25,8 @@ object BankGuard {
     private const val A11Y = "enabled_accessibility_services"
     private const val LISTENERS = "enabled_notification_listeners"
 
-    /**
-     * No computer: with the Shizuku app running (started from the phone itself through Android's own
-     * "Wireless debugging"), she asks it once to give her WRITE_SECURE_SETTINGS. Returns what to tell you.
-     */
-    fun setup(a: android.app.Activity, done: () -> Unit): String {
-        if (canToggle(a)) return ""
-        if (runCatching { a.packageManager.getPackageInfo("moe.shizuku.privileged.api", 0) }.isFailure) {
-            Vendor.open(a, android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://shizuku.rikka.app/download/")))
-            return "install"
-        }
-        if (!runCatching { rikka.shizuku.Shizuku.pingBinder() }.getOrDefault(false)) {
-            a.packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")?.let { a.startActivity(it) }
-            return "start"
-        }
-        val grant = {
-            Thread {
-                runCatching {
-                    val m = rikka.shizuku.Shizuku::class.java.getDeclaredMethod("newProcess", Array<String>::class.java, Array<String>::class.java, String::class.java)
-                    m.isAccessible = true
-                    val proc = m.invoke(null, arrayOf("pm", "grant", a.packageName, "android.permission.WRITE_SECURE_SETTINGS"), null, null) as Process
-                    proc.waitFor()
-                }.onFailure { Diag.add("W", "bank guard setup: ${it.message}") }
-                a.runOnUiThread { done() }
-            }.start()
-        }
-        if (rikka.shizuku.Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) { grant(); return "ok" }
-        val l = object : rikka.shizuku.Shizuku.OnRequestPermissionResultListener {
-            override fun onRequestPermissionResult(requestCode: Int, grantResult: Int) {
-                rikka.shizuku.Shizuku.removeRequestPermissionResultListener(this)
-                if (grantResult == PackageManager.PERMISSION_GRANTED) grant()
-            }
-        }
-        rikka.shizuku.Shizuku.addRequestPermissionResultListener(l)
-        rikka.shizuku.Shizuku.requestPermission(77)
-        return "ask"
-    }
+    /** No computer, no other app: Capri pairs with the phone's own Wireless debugging (LocalAdb.kt). */
+    fun setup(a: android.app.Activity): String = LocalAdb.start(a)
 
     fun canToggle(c: Context) =
         c.checkSelfPermission("android.permission.WRITE_SECURE_SETTINGS") == PackageManager.PERMISSION_GRANTED
