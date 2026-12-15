@@ -1230,4 +1230,11 @@
     <string name="conv_delete_ask">Supprimer « %1$s » ? Ce qui s’y est dit et ce qu’elle en retient seront effacés. Impossible d’annuler.</string>
     <string name="conv_save">Enregistrer</string>
     <string name="conv_busy">Attends d’abord sa réponse.</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Ton recap</string>
+    <string name="recap_card_how">Regarde ton temps avec Capri et partage-le.</string>
+    <string name="recap_ask_title">Tu veux voir ton recap ?</string>
+    <string name="recap_ask_how">Ton année avec Capri en diapositives à partager. Tu peux le revoir quand tu veux, dans Nouveautés.</string>
+    <string name="recap_yes">Oui, montre-moi</string>
+    <string name="recap_open_button">Voir mon recap ›</string>
 </resources>

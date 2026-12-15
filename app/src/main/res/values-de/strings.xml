@@ -1219,4 +1219,11 @@
     <string name="conv_delete_ask">„%1$s“ löschen? Alles, was darin gesagt wurde, und was sie sich dazu merkt, wird gelöscht. Das lässt sich nicht rückgängig machen.</string>
     <string name="conv_save">Speichern</string>
     <string name="conv_busy">Warte erst auf ihre Antwort.</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Dein Recap</string>
+    <string name="recap_card_how">Sieh dir deine Zeit mit Capri an und teile sie.</string>
+    <string name="recap_ask_title">Willst du dein Recap sehen?</string>
+    <string name="recap_ask_how">Dein Jahr mit Capri in Folien zum Teilen. Du kannst es jederzeit unter Neuigkeiten wieder ansehen.</string>
+    <string name="recap_yes">Ja, zeig es mir</string>
+    <string name="recap_open_button">Mein Recap ansehen ›</string>
 </resources>

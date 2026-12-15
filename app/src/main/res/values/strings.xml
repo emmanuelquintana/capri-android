@@ -1245,4 +1245,11 @@
     <string name="perm_bank_install">Install Shizuku (free), start it with “Wireless debugging” following its steps, then come back and tap again.</string>
     <string name="perm_bank_start">Open Shizuku and start it (“Start via wireless debugging”), then come back and tap again.</string>
     <string name="perm_bank_ask">Accept the Shizuku prompt. If nothing changes, tap again.</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Your recap</string>
+    <string name="recap_card_how">See your time with Capri and share it.</string>
+    <string name="recap_ask_title">Want to see your recap?</string>
+    <string name="recap_ask_how">Your year with Capri in slides to share. You can see it again any time, in What’s new.</string>
+    <string name="recap_yes">Yes, show me</string>
+    <string name="recap_open_button">See my recap ›</string>
 </resources>

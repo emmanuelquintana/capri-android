@@ -39,7 +39,8 @@ object Bell {
         val updates = if (update != null && update != p.getString(K_UPDATE, null)) 1 else 0
         val seen = p.getStringSet(K_NEWS, emptySet()).orEmpty()
         val newsCount = news.count { key(it) !in seen }
-        return changes + updates + newsCount
+        val recap = if (Recap.unseen(c)) 1 else 0 // (1.16.0) Tu recap's first card
+        return changes + updates + newsCount + recap
     }
 
     /** Opening the popup (or closing it) has shown all of it: the badge goes away until something new comes. */

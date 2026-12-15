@@ -1244,4 +1244,11 @@
     <string name="perm_bank_install">Instala Shizuku (gratis), inícialo con «Depuración inalámbrica» siguiendo sus pasos y vuelve a tocar aquí.</string>
     <string name="perm_bank_start">Abre Shizuku e inícialo («Iniciar mediante depuración inalámbrica»), luego vuelve y toca de nuevo.</string>
     <string name="perm_bank_ask">Acepta el aviso de Shizuku. Si no cambia nada, toca de nuevo.</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Tu recap</string>
+    <string name="recap_card_how">Mira tu tiempo con Capri y compártelo.</string>
+    <string name="recap_ask_title">¿Quieres ver tu recap?</string>
+    <string name="recap_ask_how">Tu año con Capri en diapositivas para compartir. Puedes volver a verlo cuando quieras, en Novedades.</string>
+    <string name="recap_yes">Sí, verlo</string>
+    <string name="recap_open_button">Ver mi recap ›</string>
 </resources>

@@ -1230,4 +1230,11 @@
     <string name="conv_delete_ask">Apagar “%1$s”? O que foi dito nela e o que ela lembra dessa conversa serão apagados. Não dá para desfazer.</string>
     <string name="conv_save">Salvar</string>
     <string name="conv_busy">Espere a resposta dela primeiro.</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Seu recap</string>
+    <string name="recap_card_how">Veja seu tempo com a Capri e compartilhe.</string>
+    <string name="recap_ask_title">Quer ver seu recap?</string>
+    <string name="recap_ask_how">Seu ano com a Capri em slides para compartilhar. Você pode rever quando quiser, em Novidades.</string>
+    <string name="recap_yes">Sim, mostra</string>
+    <string name="recap_open_button">Ver meu recap ›</string>
 </resources>

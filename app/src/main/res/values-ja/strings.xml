@@ -1215,4 +1215,11 @@
     <string name="conv_delete_ask">「%1$s」を削除する?その中の発言と、彼女がそれについて覚えていることが消えます。元に戻せません。</string>
     <string name="conv_save">保存</string>
     <string name="conv_busy">先に彼女の返事を待ってね。</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">あなたのリキャップ</string>
+    <string name="recap_card_how">Capriと過ごした時間を見て、シェアしよう。</string>
+    <string name="recap_ask_title">リキャップを見ますか？</string>
+    <string name="recap_ask_how">Capriと過ごした一年をスライドで。いつでも「新着」から見返せます。</string>
+    <string name="recap_yes">はい、見せて</string>
+    <string name="recap_open_button">リキャップを見る ›</string>
 </resources>

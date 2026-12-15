@@ -1219,4 +1219,11 @@
     <string name="conv_delete_ask">Eliminare «%1$s»? Ciò che è stato detto e ciò che lei ricorda di quella conversazione verranno cancellati. Non si può annullare.</string>
     <string name="conv_save">Salva</string>
     <string name="conv_busy">Aspetta prima la sua risposta.</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Il tuo recap</string>
+    <string name="recap_card_how">Guarda il tuo tempo con Capri e condividilo.</string>
+    <string name="recap_ask_title">Vuoi vedere il tuo recap?</string>
+    <string name="recap_ask_how">Il tuo anno con Capri in slide da condividere. Puoi rivederlo quando vuoi, in Novità.</string>
+    <string name="recap_yes">Sì, mostramelo</string>
+    <string name="recap_open_button">Vedi il mio recap ›</string>
 </resources>
