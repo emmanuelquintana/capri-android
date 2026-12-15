@@ -1237,4 +1237,7 @@
     <string name="conv_delete_ask">Удалить «%1$s»? Всё, что в нём сказано, и то, что она помнит из него, будет стёрто. Это нельзя отменить.</string>
     <string name="conv_save">Сохранить</string>
     <string name="conv_busy">Сначала дождись её ответа.</string>
+    <string name="player_ytm_signin">Войти через Google</string>
+    <string name="player_ytm_manual">Или подключите со своим Google Client ID (вручную):</string>
+    <string name="player_ytm_signed">YouTube Music подключён</string>
 </resources>

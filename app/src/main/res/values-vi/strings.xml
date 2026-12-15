@@ -1215,4 +1215,7 @@
     <string name="conv_delete_ask">Xóa “%1$s”? Mọi điều đã nói trong đó và những gì cô ấy nhớ về nó sẽ bị xóa. Không thể hoàn tác.</string>
     <string name="conv_save">Lưu</string>
     <string name="conv_busy">Hãy chờ cô ấy trả lời đã.</string>
+    <string name="player_ytm_signin">Đăng nhập bằng Google</string>
+    <string name="player_ytm_manual">Hoặc kết nối bằng Client ID Google của bạn (thủ công):</string>
+    <string name="player_ytm_signed">Đã kết nối YouTube Music</string>
 </resources>

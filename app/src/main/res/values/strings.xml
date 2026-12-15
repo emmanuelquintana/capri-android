@@ -1245,4 +1245,7 @@
     <string name="perm_bank_install">Install Shizuku (free), start it with “Wireless debugging” following its steps, then come back and tap again.</string>
     <string name="perm_bank_start">Open Shizuku and start it (“Start via wireless debugging”), then come back and tap again.</string>
     <string name="perm_bank_ask">Accept the Shizuku prompt. If nothing changes, tap again.</string>
+    <string name="player_ytm_signin">Sign in with Google</string>
+    <string name="player_ytm_manual">Or connect with your own Google Client ID (manual):</string>
+    <string name="player_ytm_signed">YouTube Music connected</string>
 </resources>

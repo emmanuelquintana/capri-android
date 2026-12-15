@@ -1244,4 +1244,7 @@
     <string name="perm_bank_install">Instala Shizuku (gratis), inícialo con «Depuración inalámbrica» siguiendo sus pasos y vuelve a tocar aquí.</string>
     <string name="perm_bank_start">Abre Shizuku e inícialo («Iniciar mediante depuración inalámbrica»), luego vuelve y toca de nuevo.</string>
     <string name="perm_bank_ask">Acepta el aviso de Shizuku. Si no cambia nada, toca de nuevo.</string>
+    <string name="player_ytm_signin">Iniciar sesión con Google</string>
+    <string name="player_ytm_manual">O conecta con tu propio Client ID de Google (manual):</string>
+    <string name="player_ytm_signed">YouTube Music conectado</string>
 </resources>

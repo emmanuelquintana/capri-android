@@ -3005,6 +3005,11 @@ class MainActivity : Activity() {
                 }
             }
             if (!connected && !wait) {
+                // (1.16) just her Google login, nothing to set up; the Client ID below is the manual way
+                box.addView(ui.button(getString(R.string.player_ytm_signin) + " ›", Ui.Kind.GREEN) {
+                    startActivity(Intent(this@MainActivity, YtmLoginActivity::class.java))
+                }, ui.block(6))
+                box.addView(ui.text(getString(R.string.player_ytm_manual), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
                 (id.parent as? ViewGroup)?.removeView(id)
                 (clientSecret.parent as? ViewGroup)?.removeView(clientSecret)
                 val saved = st.optString("client")
