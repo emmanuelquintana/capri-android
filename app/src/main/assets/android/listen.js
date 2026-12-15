@@ -640,6 +640,7 @@ async function handle(text, { toggleVisible, visible }) {
   const turn = ++turns;
   const answer = (line, face = 'smug', quote = text, aloud = true, moment = null) => {
     if (turn !== turns) return;
+    send('recap:bump', { k: 'voice' }); // (1.16.0) Tu recap: a voice command attended
     // a spoken moment of hers (a goodbye, she's back): her recorded phrase for it, when she has one
     const own = moment && aloud ? dev.voicelines?.moment(moment, line) : null;
     if (own?.spoken) line = own.line;
