@@ -21,7 +21,7 @@ final class BridgeCoverageTests: XCTestCase {
 
     func testListHasExpectedSize() throws {
         let methods = try bridgeMethods()
-        XCTAssertEqual(methods.count, 116, "bridge-methods.txt cambió de tamaño: revisar la lista")
+        XCTAssertEqual(methods.count, 117, "bridge-methods.txt cambió de tamaño: revisar la lista")
         XCTAssertEqual(Set(methods).count, methods.count, "métodos duplicados en bridge-methods.txt")
     }
 

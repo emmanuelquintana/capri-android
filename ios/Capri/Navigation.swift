@@ -31,6 +31,8 @@ final class AppNavigator: ObservableObject {
             sheet = .page(.neuro)
         case "cast":
             sheet = .page(.cast)
+        case "recap":
+            sheet = .page(.recap)
         case "closet":
             if extra["store"] == "1" {
                 sheet = .page(.closet(store: true))
