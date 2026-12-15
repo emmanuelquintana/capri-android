@@ -20,7 +20,8 @@ export function tr(lang, path, vars = {}) {
   const get = (l) => path.split('.').reduce((o, k) => o?.[k], WORDS_RECAP[l]);
   const s = [lang, 'en', 'es'].map(get).find((x) => typeof x === 'string');
   if (s == null) return path;
-  return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] == null ? '' : String(vars[k])));
+  // (un marcador sin valor se queda: segments() lo cambia por el número, que se cuenta en la pantalla)
+  return s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? (vars[k] == null ? '' : String(vars[k])) : m));
 }
 
 /** Numbers as the phone's language writes them ("1.234" in de, "1,234" in en). */
