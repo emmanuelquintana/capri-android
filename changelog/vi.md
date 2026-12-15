@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.16.0
 
 - **✨ Có gì mới**
+- **Trợ lý hữu ích hơn:** hãy nói «âm lượng 50», «còn bao nhiêu pin», «còn bao nhiêu dung lượng trống» hoặc «mở wifi», Capri làm hoặc trả lời ngay, kể cả nối nhiều lệnh.
 - **Nhiều cuộc trò chuyện:** giờ bạn có thể có bao nhiêu cuộc trò chuyện với Capri tùy thích, như một chat AI. Mỗi cuộc có lịch sử và ngữ cảnh riêng, nên cô ấy không lẫn những gì đã nói ở cuộc này sang cuộc khác. Chạm «💬» phía trên khung chat để tạo mới, chuyển, đổi tên hoặc xóa. Cuộc trò chuyện cũ của bạn thành «Cuộc trò chuyện chính». Những gì Capri biết về bạn (sở thích, tính cách của cô ấy) vẫn giống nhau ở mọi cuộc.
 - **Bộ nhớ:** Capri nhớ lần cuối gặp bạn, chỉ chào một lần sau khi bạn vắng mặt và giữ cuộc trò chuyện gần đây sau khi khởi động lại.
 - **Trình phát:** nhập thời gian (m:ss) để chuyển thẳng đến phút bạn muốn.
