@@ -18,6 +18,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Banks:** Capri steps aside when you open your bank’s app: she turns accessibility and notification access off for a moment and back on when you leave (set up once from Permissions).
 
 - **🛠 Bugs fixed**
+- **Account:** «Save now» no longer fails with «Something went wrong» when your backup is big: if it doesn't fit, Capri keeps your newest chat and drops the oldest.
 - **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.
 - **AI keys:** when connecting Gemini, Groq or NVIDIA, Capri checks the same model and route she will use to talk and explains whether permissions, quota, model or region caused the failure.
 - **Voice indicators:** the bars are no longer black or stuck on older WebViews.

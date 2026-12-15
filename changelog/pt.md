@@ -18,6 +18,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Bancos:** a Capri se afasta quando você abre o app do seu banco: desliga por um momento a acessibilidade e o acesso às notificações e liga de novo ao sair (ativado uma só vez em Permissões).
 
 - **🛠 Erros corrigidos**
+- **Conta:** «Salvar agora» já não falha com «Algo deu errado» quando seu backup é grande: se não couber, a Capri guarda o chat mais recente e tira o mais antigo.
 - **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.
 - **Chaves de IA:** ao conectar Gemini, Groq ou NVIDIA, a Capri testa o mesmo modelo e caminho que usará para conversar e explica se o erro é de permissão, cota, modelo ou região.
 - **Indicadores de voz:** as barras não ficam mais pretas nem paradas em WebViews antigas.

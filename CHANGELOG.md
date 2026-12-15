@@ -19,6 +19,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Bancos:** Capri se hace a un lado cuando abres la app de tu banco: apaga un momento la accesibilidad y el acceso a notificaciones, y los vuelve a encender al salir (se activa una sola vez desde Permisos).
 
 - **🛠️ Errores corregidos**
+- **Cuenta:** «Guardar ahora» ya no falla con «Algo falló» cuando tu copia es grande: si no cabe, Capri guarda lo más reciente de tu chat y se quita lo más viejo.
 - **Comentarios espontáneos:** Capri ya no empieza a decir una frase y la deja a medias; espera una oración completa y conserva tiempo suficiente para terminarla.
 - **Claves de IA:** al conectar Gemini, Groq o NVIDIA Capri comprueba el mismo modelo y ruta que usará para hablar y explica si fallan los permisos, la cuota, el modelo o la región.
 - **Indicadores de voz:** las barras ya no aparecen negras ni se quedan quietas en teléfonos con WebView antiguo.

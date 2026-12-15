@@ -18,6 +18,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Banques :** Capri s’efface quand tu ouvres l’appli de ta banque : elle coupe un instant l’accessibilité et l’accès aux notifications, puis les rallume quand tu pars (à activer une seule fois dans Autorisations).
 
 - **🛠 Bugs corrigés**
+- **Compte :** « Enregistrer maintenant » n'échoue plus avec « Une erreur s'est produite » quand ta sauvegarde est grosse : si elle ne tient pas, Capri garde ton chat le plus récent et retire le plus ancien.
 - **Pensées spontanées :** Capri ne commence plus une phrase pour la couper au milieu ; elle attend une phrase complète et garde assez de temps pour la terminer.
 - **Clés d’IA :** en connectant Gemini, Groq ou NVIDIA, Capri vérifie le même modèle et la même route qu’elle utilisera et explique si le problème vient des droits, du quota, du modèle ou de la région.
 - **Indicateurs vocaux :** les barres ne sont plus noires ni figées sur les anciennes WebViews.
