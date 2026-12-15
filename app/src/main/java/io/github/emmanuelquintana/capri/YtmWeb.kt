@@ -212,7 +212,8 @@ object YtmWeb {
         val out = tracks(page)
         var pages = 0
         while (pages < 4) {
-            val next = continuation(page).ifEmpty { break }
+            val next = continuation(page)
+            if (next.isEmpty()) break
             page = runCatching { post(c, "browse", JSONObject().put("continuation", next)) }.getOrNull() ?: break
             val more = tracks(page)
             if (more.length() == 0) break
