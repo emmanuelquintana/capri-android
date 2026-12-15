@@ -30,6 +30,8 @@ enum UnsupportedHandlers {
 
     /// Todos los métodos de ios/CapriTests/bridge-methods.txt que no registran CoreHandlers ni FetchHandler.
     private static let table: [String: Empty] = [
+        "addon:open": .fails("iOS no abre archivos de addons en otra app"),
+        "addon:save": .fails("iOS no guarda addons en una carpeta del sistema"),
         "app:open": .bool(false),
         "app:quit": .null,
         "apps:close": .dict(["error": "iOS does not let apps close other apps"]),
@@ -67,7 +69,9 @@ enum UnsupportedHandlers {
         "media:control": .bool(false),
         "media:now": .object,
         "media:open": .bool(false),
+        "msg:compose": .fails("iOS does not open a chat with a text typed in it"),
         "msg:share": .null,
+        "music:app": .fails("iOS does not open other music apps"),
         "music:choice": .dict(["items": [Any](), "collections": [String: Any]()]),
         "music:explicit-spotify": .bool(false),
         "music:external": .bool(false),
@@ -94,6 +98,7 @@ enum UnsupportedHandlers {
         "short:circuit": .null,
         "sleep:start": .null,
         "sleep:stop": .null,
+        "search:do": .fails("iOS does not open the search in the phone browser"),
         "sounds:open": .null,
         "source": .null,
         "spotify-devices": .list,

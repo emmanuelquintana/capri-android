@@ -29,12 +29,32 @@ struct FunctionsTabView: View {
                         }
                         .buttonStyle(.plain)
 
-                        pushed(
-                            "Tus clases",
-                            "Dime qué días tienes clase y a qué hora: una hora antes te llega mi notificación especial.",
+                        link(
+                            "Tus actividades",
+                            "Clases, estudio, trabajo, gym o concentración: días y hora. Una hora antes te llega mi aviso, y con pomodoro te aviso en cada cambio.",
                             frame: Hud.cyan,
                             titleColor: Hud.cyan
-                        )
+                        ) {
+                            ActivitiesView()
+                        }
+
+                        link(
+                            "Modo Zen",
+                            "Una sesión de 30 min, 1 h, 2 h o hasta apagarlo. Cuento cuántas veces vuelves a abrirme y te felicito si terminas sin volver.",
+                            frame: Hud.green,
+                            titleColor: Hud.green
+                        ) {
+                            ZenView()
+                        }
+
+                        link(
+                            "Tu semana",
+                            "Tu sueño, tu foco y tus rachas de los últimos 7 días. Cada domingo te lo cuento.",
+                            frame: Hud.yellow,
+                            titleColor: Hud.green
+                        ) {
+                            WeeklyView()
+                        }
 
                         pushed(
                             "Escáner de seguridad",
@@ -77,6 +97,17 @@ struct FunctionsTabView: View {
     private func pushed(_ title: String, _ text: String, frame: Color, titleColor: Color) -> some View {
         NavigationLink {
             FunctionsSettingsView()
+        } label: {
+            FunctionCard(title: title, text: text, frame: frame, titleColor: titleColor, echo: nil)
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// Una tarjeta que abre su propia pantalla (Tus actividades, Modo Zen, Tu semana).
+    private func link<Destination: View>(_ title: String, _ text: String, frame: Color, titleColor: Color,
+                                         @ViewBuilder destination: @escaping () -> Destination) -> some View {
+        NavigationLink {
+            destination()
         } label: {
             FunctionCard(title: title, text: text, frame: frame, titleColor: titleColor, echo: nil)
         }

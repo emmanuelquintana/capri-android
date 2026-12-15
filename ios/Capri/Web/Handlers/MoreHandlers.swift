@@ -14,6 +14,7 @@ enum MoreHandlers {
         "clock:set",
         "collections-load", "collections-save",
         "home:status", "home:request",
+        "focus:state", "zen:start", "zen:stop",
     ]
 }
 
@@ -21,6 +22,18 @@ enum MoreHandlers {
 func registerMoreHandlers(_ bridge: CapriBridge) {
     // Android vuelve a poner la alarma al arrancar (BootReceiver). En iOS no hay un arranque que atender.
     bridge.register("boot:set") { _ in NSNull() }
+
+    // Modo foco de tus actividades (HostBridge.kt "focus:state"): la bandera «focusOn» la escribe la parte de
+    // actividades. Sin esa bandera, Capri no se calla.
+    bridge.register("focus:state") { _ in
+        ["on": UserDefaults.standard.bool(forKey: "focusOn")]
+    }
+
+    // Modo Zen (Zen.kt) cuenta las apps que abres. iOS no puede ver ni vigilar otras apps (Apple lo prohíbe): aquí solo
+    // responde lo que Android responde (start → true; stop → null, sin resumen). zen.js ya no le pide nada en iOS.
+    // iOS: no disponible (no se ven las apps abiertas)
+    bridge.register("zen:start") { _ in true }
+    bridge.register("zen:stop") { _ in NSNull() }
 
     bridge.register("sleep:start") { args in
         await SleepStore.start(alarmMs: BridgeArgs.double(args, "alarm") ?? 0)

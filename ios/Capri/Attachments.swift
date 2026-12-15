@@ -9,16 +9,24 @@ import ZIPFoundation
 // Lo que se le da a Capri con 📷 y 📎 (ChatTab.kt de Android). Cada cosa sale con la misma forma que
 // ShareActivity.take(): kind (image, video, pdf, doc, file), name, image (JPEG en base64 sin prefijo, como
 // Base64.NO_WRAP en Android) o doc (texto). Mismos límites que ShareActivity.kt: foto a 1280 px en el lado
-// largo, JPEG 80%; PDF: sus primeras 4 páginas, de dos en dos, a 900 px; vídeo: 3 fotogramas; texto y Word
-// hasta 200 000 caracteres (con una vista previa en el globo). Audio y APK no se portan: se ignoran.
+// largo, JPEG 80%; PDF: su texto por páginas (hasta 200 000 caracteres, con `cut`) o, si es escaneado, sus primeras
+// 4 páginas, de dos en dos, a 900 px; cifrado, demasiado grande o ilegible: un `pdfCode`; vídeo: 3 fotogramas;
+// texto: sus bytes en base64 (hasta 800 000) que share.js decodifica (UTF-8, UTF-16, Latin-1); Word hasta 200 000
+// caracteres. Audio y APK no se portan: se ignoran.
 
 /// Un archivo listo para mandar: la etiqueta de tu globo (como en Android) y los datos para SharePending.
+/// `raw` son los bytes de un texto en base64 (lo decodifica share.js con decodeText: UTF-8, UTF-16, Latin-1);
+/// `cut` marca que el archivo o el texto se recortó; `pdfCode` (encrypted, large, error) y `pdfNoText` van con los PDF.
 struct SharedItem: Sendable {
     let label: String
     let kind: String
     let name: String
     let image: String?
     let doc: String?
+    var raw: String? = nil
+    var cut: Bool = false
+    var pdfCode: String? = nil
+    var pdfNoText: Bool = false
 
     /// Lo que toma share:take: como el `pending` de ShareActivity, con tu texto y el id del chat.
     func payload(text: String, app: String) -> [String: Any] {
@@ -28,6 +36,18 @@ struct SharedItem: Sendable {
         }
         if let doc {
             out["doc"] = doc
+        }
+        if let raw {
+            out["raw"] = raw
+        }
+        if cut {
+            out["cut"] = true
+        }
+        if let pdfCode {
+            out["pdfCode"] = pdfCode
+        }
+        if pdfNoText {
+            out["pdfNoText"] = true
         }
         return out
     }
@@ -52,13 +72,20 @@ enum Attachments {
     static let gap: CGFloat = 8
     /// Los documentos pequeños se mandan directamente; los largos conservan todo el texto como adjunto.
     /// El proveedor puede imponer un límite menor y la capa web lo comunica sin truncar silenciosamente.
-    static let inlineDocChars = 12_000
+    /// Límites de longtext.js (LIMITS) y de ShareActivity.kt: texto del documento, bytes leídos de un texto, PDF.
     static let maxDocumentChars = 200_000
-    static let maxPDFPages = 20
+    static let docBytesMax = 800_000
+    static let pdfMaxBytes = 30_000_000
     private static let audioExtensions: Set<String> = [
         "mp3", "m4a", "m4b", "aac", "wav", "ogg", "oga", "opus", "flac", "wma", "amr", "3gp", "mka", "weba",
     ]
-    private static let textExtensions: Set<String> = ["txt", "md", "csv", "json", "srt"]
+    /// Texto y código que se leen como texto (la lista TEXT_FILE de ShareActivity.kt).
+    private static let textExtensions: Set<String> = [
+        "txt", "md", "markdown", "csv", "tsv", "json", "mcmeta", "mcfunction", "lang", "srt", "vtt", "log",
+        "java", "kt", "kts", "gradle", "js", "mjs", "ts", "py", "yml", "yaml", "xml", "html", "htm", "css", "scss",
+        "toml", "ini", "cfg", "conf", "properties", "sh", "bat", "c", "h", "cpp", "hpp", "cs", "go", "rs", "rb", "php",
+        "swift", "dart", "lua", "sql",
+    ]
 
     // MARK: - Fotos (📷)
 
@@ -68,16 +95,6 @@ enum Attachments {
             return .failed
         }
         return .item(SharedItem(label: cameraLabel, kind: "image", name: "", image: base64, doc: nil))
-    }
-
-    /// Convierte un pegado largo del cuadro de chat en el mismo adjunto que un .txt.
-    /// Así la interfaz puede mostrar una vista previa y el contenido completo viaja por `share:take`.
-    static func text(_ value: String, name: String = "pegado.txt") -> SharedItem {
-        let text = String(value.prefix(maxDocumentChars))
-        let preview = text.prefix(180).replacingOccurrences(of: "\n", with: " ")
-        let suffix = text.count < value.count ? "…" : ""
-        return SharedItem(label: "📎 \(name) · \(preview)\(suffix)", kind: "doc", name: name,
-                          image: nil, doc: text)
     }
 
     // MARK: - Archivos (📎)
@@ -120,29 +137,22 @@ enum Attachments {
             return .item(SharedItem(label: label, kind: "video", name: name, image: base64, doc: nil))
         }
         if ext == "pdf" || type?.conforms(to: .pdf) == true {
-            // Primero se extrae el texto localmente. Solo se convierte a imágenes si
-            // es un PDF escaneado, para que la IA reciba todo lo que el documento contiene.
-            if let text = pdfText(url), !text.isEmpty {
-                let preview = text.prefix(180).replacingOccurrences(of: "\n", with: " ")
-                return .item(SharedItem(label: "\(label) · \(preview)…", kind: "doc", name: name,
-                                        image: nil, doc: text))
-            }
-            guard let base64 = pages(url) else {
-                return .failed
-            }
-            return .item(SharedItem(label: pdfImageOnlyLabel(label), kind: "pdf", name: name, image: base64, doc: nil))
+            return pdfItem(url, label: label, name: name)
         }
         if ext == "docx" {
-            guard let text = docx(url), !text.isEmpty else {
+            guard let full = docx(url), !full.isEmpty else {
                 return .failed
             }
-            return .item(SharedItem(label: label, kind: "doc", name: name, image: nil, doc: text))
+            let kept = capped(full)
+            return .item(SharedItem(label: label, kind: "doc", name: name, image: nil, doc: kept.text, cut: kept.cut))
         }
         if textExtensions.contains(ext) || type?.conforms(to: .text) == true {
-            guard let text = plainText(url), !text.isEmpty else {
+            // Los bytes van tal cual (base64, hasta docBytesMax) y share.js los decodifica como Android.
+            guard let bytes = textBytes(url) else {
                 return .failed
             }
-            return .item(SharedItem(label: label, kind: "doc", name: name, image: nil, doc: text))
+            return .item(SharedItem(label: label, kind: "doc", name: name, image: nil, doc: nil,
+                                    raw: bytes.base64, cut: bytes.cut))
         }
         return .item(SharedItem(label: label, kind: "file", name: name, image: nil,
                                 doc: fileFacts(url, name: name, ext: ext)))
@@ -150,23 +160,62 @@ enum Attachments {
 
     // MARK: - Lo que se lee de cada cosa
 
-    /// Extrae texto en el dispositivo, por páginas y con tope, para no bloquear la UI con PDFs grandes.
-    /// Un PDF escaneado no tiene `page.string` y cae al camino de miniaturas con un aviso claro.
-    private static func pdfText(_ url: URL) -> String? {
-        guard let document = PDFDocument(url: url), document.pageCount > 0 else { return nil }
+    /// Un PDF como ShareActivity.kt: su texto por páginas (con tope de maxDocumentChars y `cut` si se recortó); un PDF
+    /// sin texto (escaneado) pasa a imágenes de sus primeras páginas; cifrado, demasiado grande o que no se abre, un
+    /// código (encrypted, large, error) que share.js dice en voz de Capri.
+    private static func pdfItem(_ url: URL, label: String, name: String) -> AttachmentResult {
+        let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+        if size > pdfMaxBytes {
+            return .item(SharedItem(label: label, kind: "pdf", name: name, image: nil, doc: nil, pdfCode: "large"))
+        }
+        guard let document = PDFDocument(url: url) else {
+            return .item(SharedItem(label: label, kind: "pdf", name: name, image: nil, doc: nil, pdfCode: "error"))
+        }
+        // PDFKit no abre el contenido de un PDF con contraseña de apertura: isLocked.
+        if document.isLocked {
+            return .item(SharedItem(label: label, kind: "pdf", name: name, image: nil, doc: nil, pdfCode: "encrypted"))
+        }
+        if let read = pdfText(document), !read.text.isEmpty {
+            let preview = read.text.prefix(180).replacingOccurrences(of: "\n", with: " ")
+            return .item(SharedItem(label: "\(label) · \(preview)…", kind: "pdf", name: name, image: nil,
+                                    doc: read.text, cut: read.cut))
+        }
+        guard let base64 = pages(document) else {
+            return .item(SharedItem(label: label, kind: "pdf", name: name, image: nil, doc: nil, pdfCode: "error"))
+        }
+        return .item(SharedItem(label: pdfImageOnlyLabel(label), kind: "pdf", name: name, image: base64, doc: nil,
+                                pdfNoText: true))
+    }
+
+    /// Extrae texto en el dispositivo, página a página, hasta maxDocumentChars. `cut` si quedó texto fuera.
+    /// Una página sin texto (escaneada) se salta; nil si ninguna tiene texto.
+    private static func pdfText(_ document: PDFDocument) -> (text: String, cut: Bool)? {
         var parts: [String] = []
         var count = 0
-        for index in 0..<min(maxPDFPages, document.pageCount) {
+        var cut = false
+        for index in 0..<document.pageCount {
             guard let value = document.page(at: index)?.string?.trimmingCharacters(in: .whitespacesAndNewlines),
                   !value.isEmpty else { continue }
             let remaining = maxDocumentChars - count
-            guard remaining > 0 else { break }
+            if remaining <= 0 {
+                cut = true
+                break
+            }
             let part = String(value.prefix(remaining))
+            if part.count < value.count {
+                cut = true
+            }
             parts.append("[Página \(index + 1)]\n\(part)")
             count += part.count
         }
         guard !parts.isEmpty else { return nil }
-        return parts.joined(separator: "\n\n")
+        return (parts.joined(separator: "\n\n"), cut)
+    }
+
+    /// El texto hasta maxDocumentChars, y si se recortó.
+    private static func capped(_ text: String) -> (text: String, cut: Bool) {
+        guard text.count > maxDocumentChars else { return (text, false) }
+        return (String(text.prefix(maxDocumentChars)), true)
     }
 
     private static func pdfImageOnlyLabel(_ label: String) -> String {
@@ -219,10 +268,7 @@ enum Attachments {
     }
 
     /// Las primeras páginas de un PDF (hasta 4), de dos en dos, sobre fondo gris como en Android; una sola página, sola.
-    private static func pages(_ url: URL) -> String? {
-        guard let document = PDFDocument(url: url) else {
-            return nil
-        }
+    private static func pages(_ document: PDFDocument) -> String? {
         let shots: [UIImage] = (0..<min(4, document.pageCount)).compactMap { index in
             document.page(at: index).flatMap { pageImage($0) }
         }
@@ -297,22 +343,24 @@ enum Attachments {
             .replacingOccurrences(of: "&apos;", with: "'")
             .replacingOccurrences(of: "\n{3,}", with: "\n\n", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        return String(text.prefix(maxDocumentChars))
+        return text
     }
 
-    /// Un texto plano: se lee hasta el límite seguro del adjunto, sin cortar en 12 000 caracteres.
-    private static func plainText(_ url: URL) -> String? {
+    /// Los bytes de un texto, hasta docBytesMax, en base64 (sin decodificar: share.js los lee como Android).
+    /// `cut` si el archivo es más largo. Nil si está vacío o no se puede leer.
+    private static func textBytes(_ url: URL) -> (base64: String, cut: Bool)? {
         guard let handle = try? FileHandle(forReadingFrom: url) else {
             return nil
         }
         defer {
             try? handle.close()
         }
-        guard let data = try? handle.read(upToCount: maxDocumentChars * 3) else {
+        guard let data = try? handle.read(upToCount: docBytesMax + 1), !data.isEmpty else {
             return nil
         }
-        let text = String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
-        return String(text.prefix(maxDocumentChars))
+        let cut = data.count > docBytesMax
+        let kept = cut ? Data(data.prefix(docBytesMax)) : data
+        return (kept.base64EncodedString(), cut)
     }
 
     /// Lo que parece un archivo que ella no abre (como ShareActivity.fileFacts, en inglés para su IA).

@@ -518,45 +518,9 @@ private struct TreatSettingsPage: View {
 
 // MARK: Agenda
 
-/// Una clase: días (1 = domingo … 7 = sábado, como Calendar), hora, minuto y materia. Se guarda como en Android.
-private struct Lesson {
-    var days: [Int]
-    var hour: Int
-    var minute: Int
-    var name: String
-
-    init(days: [Int], hour: Int, minute: Int, name: String) {
-        self.days = days
-        self.hour = hour
-        self.minute = minute
-        self.name = name
-    }
-
-    init?(object: [String: Any]) {
-        guard let days = object["d"] as? [Int], !days.isEmpty else { return nil }
-        self.days = days
-        hour = min(max(object["h"] as? Int ?? 0, 0), 23)
-        minute = min(max(object["m"] as? Int ?? 0, 0), 59)
-        name = String((object["n"] as? String ?? "").prefix(40))
-    }
-
-    var object: [String: Any] {
-        ["d": days.sorted(), "h": hour, "m": minute, "n": name]
-    }
-}
-
-/// Días en orden de lunes a domingo (valores de Calendar) y sus abreviaturas.
-private enum WeekDays {
-    static let order = [2, 3, 4, 5, 6, 7, 1]
-    static let short: [Int: String] = [2: "Lun", 3: "Mar", 4: "Mié", 5: "Jue", 6: "Vie", 7: "Sáb", 1: "Dom"]
-}
-
-/// Tú › Tus clases y tu calendario: las clases (classes) y el permiso del calendario con EventKit.
+/// Tú › Tus clases y tu calendario: tus actividades (la misma lista que Funciones › Tus actividades, ActivityStore)
+/// y el permiso del calendario con EventKit.
 private struct AgendaSettingsPage: View {
-    @State private var lessons: [Lesson] = (BridgeStorage.readConfig()["classes"] as? [[String: Any]] ?? [])
-        .compactMap { Lesson(object: $0) }
-    @State private var editing: Int?
-    @State private var showEditor = false
     @State private var calendarAllowed = EKEventStore.authorizationStatus(for: .event) == .fullAccess
     @State private var calendarNote: String?
     @ObservedObject private var config = AppConfig.shared
@@ -564,19 +528,14 @@ private struct AgendaSettingsPage: View {
     var body: some View {
         SettingsScreen(title: "Tus clases y tu calendario") {
             SettingsCard(frame: Hud.cyan) {
-                SettingsTitle(text: "Tus clases", color: Hud.cyan)
-                SettingsBody(text: "Dime qué días tienes clase y a qué hora: una hora antes te llega mi notificación especial. Todo se queda en tu teléfono.")
-                if lessons.isEmpty {
-                    SettingsBody(text: "Aún no anotas ninguna clase.", color: Hud.paper3, size: 13)
+                SettingsTitle(text: "Tus actividades", color: Hud.cyan)
+                SettingsBody(text: "Dime qué días tienes clase y a qué hora: una hora antes te llega mi aviso. También puedes anotar estudio, trabajo, gym o concentración. Todo se queda en tu teléfono.")
+                NavigationLink {
+                    ActivitiesView()
+                } label: {
+                    SettingsEntryLabel(title: "Abrir tus actividades", how: "Añadir, editar o quitar, y Empezar ahora.")
                 }
-                ForEach(lessons.indices, id: \.self) { index in
-                    lessonRow(index)
-                }
-                Button("Añadir clase ›") {
-                    editing = nil
-                    showEditor = true
-                }
-                .buttonStyle(HudButtonStyle(.green))
+                .buttonStyle(.plain)
             }
 
             SettingsCard(frame: Hud.cyan) {
@@ -599,53 +558,6 @@ private struct AgendaSettingsPage: View {
                 SettingsUnavailable(text: "«Capri, llama a mamá» busca el nombre en tus contactos de Android y abre el teléfono con el número listo. En iPhone no está disponible.")
             }
         }
-        .sheet(isPresented: $showEditor) {
-            LessonEditor(lesson: editing.flatMap { index in lessons.indices.contains(index) ? lessons[index] : nil }) { lesson in
-                save(lesson)
-            }
-        }
-    }
-
-    private func lessonRow(_ index: Int) -> some View {
-        let lesson = lessons[index]
-        let days = WeekDays.order.filter { lesson.days.contains($0) }.compactMap { WeekDays.short[$0] }.joined(separator: " · ")
-        let time = YouData.time(minutes: lesson.hour * 60 + lesson.minute).formatted(date: .omitted, time: .shortened)
-        return HStack(spacing: 10) {
-            Button {
-                editing = index
-                showEditor = true
-            } label: {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(lesson.name.isEmpty ? "Tu clase" : lesson.name)
-                        .font(HudFont.head(15))
-                        .foregroundStyle(Hud.paper)
-                    Text("\(days) · \(time)")
-                        .font(HudFont.mono(12))
-                        .foregroundStyle(Hud.cyan)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .buttonStyle(.plain)
-
-            Button("Quitar") {
-                lessons.remove(at: index)
-                persist()
-            }
-            .buttonStyle(HudButtonStyle(.line))
-        }
-    }
-
-    private func save(_ lesson: Lesson) {
-        if let index = editing, lessons.indices.contains(index) {
-            lessons[index] = lesson
-        } else {
-            lessons.append(lesson)
-        }
-        persist()
-    }
-
-    private func persist() {
-        AppConfig.shared.set("classes", lessons.map { $0.object })
     }
 
     /// Encender pide el permiso de calendario (EventKit, acceso completo); sin él, queda apagado.
@@ -664,93 +576,6 @@ private struct AgendaSettingsPage: View {
             calendarAllowed = granted
             AppConfig.shared.set("calendar", granted)
             calendarNote = granted ? nil : "Sin permiso no puedo leer tu calendario. Puedes darlo en Ajustes del iPhone."
-        }
-    }
-}
-
-/// Hoja para añadir o editar una clase: materia (opcional), días y hora.
-private struct LessonEditor: View {
-    let lesson: Lesson?
-    let onSave: (Lesson) -> Void
-
-    @Environment(\.dismiss) private var dismiss
-    @State private var name: String
-    @State private var days: Set<Int>
-    @State private var time: Date
-
-    init(lesson: Lesson?, onSave: @escaping (Lesson) -> Void) {
-        self.lesson = lesson
-        self.onSave = onSave
-        _name = State(initialValue: lesson?.name ?? "")
-        _days = State(initialValue: Set(lesson?.days ?? []))
-        let minutes = lesson.map { $0.hour * 60 + $0.minute } ?? 8 * 60
-        _time = State(initialValue: YouData.time(minutes: minutes))
-    }
-
-    var body: some View {
-        HudScreen {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    HudLabel(lesson == nil ? "Añadir clase" : "Editar clase", color: Hud.yellow)
-
-                    TextField("Materia (opcional)", text: Binding(
-                        get: { name },
-                        set: { name = String($0.prefix(40)) }
-                    ))
-                    .font(HudFont.body(17))
-                    .foregroundStyle(Hud.paper)
-                    .tint(Hud.yellow)
-                    .padding(.bottom, 6)
-                    .overlay(alignment: .bottom) {
-                        Rectangle().fill(Hud.yellow).frame(height: 1)
-                    }
-
-                    SettingsTitle(text: "¿Qué días?")
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 64), spacing: 6)], spacing: 6) {
-                        ForEach(WeekDays.order, id: \.self) { day in
-                            let chosen = days.contains(day)
-                            Button {
-                                if chosen { days.remove(day) } else { days.insert(day) }
-                            } label: {
-                                Text((WeekDays.short[day] ?? "").uppercased())
-                                    .font(HudFont.mono(12))
-                                    .foregroundStyle(chosen ? Hud.ink : Hud.paper)
-                                    .frame(maxWidth: .infinity, minHeight: 38)
-                                    .background(chosen ? Hud.green : Color.clear)
-                                    .overlay(Rectangle().stroke(chosen ? Hud.green : Hud.lineStrong, lineWidth: 1))
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(chosen ? [.isButton, .isSelected] : .isButton)
-                        }
-                    }
-
-                    SettingsTitle(text: "¿A qué hora empieza?")
-                    DatePicker("Hora", selection: $time, displayedComponents: .hourAndMinute)
-                        .labelsHidden()
-                        .colorScheme(.dark)
-                        .tint(Hud.yellow)
-
-                    Button("Guardar") {
-                        let parts = Calendar.current.dateComponents([.hour, .minute], from: time)
-                        onSave(Lesson(
-                            days: Array(days),
-                            hour: parts.hour ?? 0,
-                            minute: parts.minute ?? 0,
-                            name: name.trimmingCharacters(in: .whitespaces)
-                        ))
-                        dismiss()
-                    }
-                    .buttonStyle(HudButtonStyle(.main))
-                    .disabled(days.isEmpty)
-
-                    Button("Cancelar") {
-                        dismiss()
-                    }
-                    .buttonStyle(HudButtonStyle(.line))
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(20)
-            }
         }
     }
 }

@@ -18,6 +18,7 @@ enum CoreHandlers {
         "overlay:haptic", "overlay:ready", "overlay:alive",
         "saver:set",
         "chatlog:add",
+        "conv:state",
         "notes:allowed",
         "diag:read", "diag:clear",
     ]
@@ -294,10 +295,22 @@ func registerCoreHandlers(_ bridge: CapriBridge) {
 
     bridge.register("chatlog:add") { args in
         let at = BridgeArgs.double(args, "at").map { Int64($0) } ?? Int64(Date().timeIntervalSince1970 * 1000)
-        try BridgeStorage.addChat(q: BridgeArgs.string(args, "q"), a: BridgeArgs.string(args, "a"), at: at)
+        let answer = BridgeArgs.string(args, "a")
+        // Como ChatLog.add (Android): va a su conversación («c»; si no viene, la abierta) y esa sube arriba de la lista.
+        let asked = BridgeArgs.string(args, "c")
+        let conv = await MainActor.run { () -> String in
+            let id = asked.isEmpty ? Conversations.shared.activeId : asked
+            if !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                Conversations.shared.touch(id, at: at)
+            }
+            return id
+        }
+        try BridgeStorage.addChat(q: BridgeArgs.string(args, "q"), a: answer, at: at, conv: conv)
         return NSNull()
     }
 
     // iOS no da acceso a las notificaciones de otras apps: nunca está permitido.
     bridge.register("notes:allowed") { _ in false }
+
+    registerConversationHandlers(bridge)
 }

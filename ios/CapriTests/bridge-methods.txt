@@ -1,3 +1,5 @@
+addon:open
+addon:save
 app:open
 app:quit
 appchat:partial
@@ -19,6 +21,7 @@ collections-load
 collections-save
 config:load
 config:save
+conv:state
 contacts:ask
 contacts:list
 contacts:status
@@ -29,6 +32,7 @@ data
 decrease_speed
 device:info
 files:open
+focus:state
 gpu:lost
 home:request
 home:status
@@ -49,7 +53,9 @@ media:now
 media:open
 memory:load
 memory:save
+msg:compose
 msg:share
+music:app
 music:choice
 music:explicit-spotify
 music:external
@@ -75,6 +81,7 @@ pick
 play
 remove
 saver:set
+search:do
 set_cover_position
 set_percentage
 set_temperature
@@ -105,3 +112,5 @@ voice:warm
 volume_down
 volume_set
 volume_up
+zen:start
+zen:stop

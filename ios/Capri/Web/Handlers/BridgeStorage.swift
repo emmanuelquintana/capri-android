@@ -102,13 +102,14 @@ enum BridgeStorage {
 
     // MARK: - chatlog.json
 
-    /// Añade una pareja pregunta/respuesta (ChatLog.add en Android). Las respuestas vacías no se guardan.
-    static func addChat(q: String, a: String, at: Int64) throws {
+    /// Añade una pareja pregunta/respuesta (ChatLog.add en Android) a su conversación («c»). Las respuestas vacías no se guardan.
+    /// Hasta 20 000 caracteres por lado, como Android (mensajes largos, código, el texto de un archivo).
+    static func addChat(q: String, a: String, at: Int64, conv: String) throws {
         if a.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return }
         fileLock.lock()
         defer { fileLock.unlock() }
         var list = readChatUnlocked()
-        list.append(["q": String(q.prefix(2000)), "a": String(a.prefix(4000)), "at": at])
+        list.append(["q": String(q.prefix(20000)), "a": String(a.prefix(20000)), "at": at, "c": conv])
         if list.count > chatLogMax {
             list.removeFirst(list.count - chatLogMax)
         }
@@ -120,6 +121,27 @@ enum BridgeStorage {
         fileLock.lock()
         defer { fileLock.unlock() }
         return readChatUnlocked()
+    }
+
+    /// Lo dicho en una conversación (ChatLog.forConv): las entradas sin «c» son de la principal («main»).
+    static func chatLog(conv id: String) -> [[String: Any]] {
+        chatLog().filter { entry in
+            let c = entry["c"] as? String ?? ""
+            return (c.isEmpty ? "main" : c) == id
+        }
+    }
+
+    /// Quita lo dicho en una conversación borrada (ChatLog.removeConv en Android).
+    static func removeChat(conv id: String) {
+        fileLock.lock()
+        defer { fileLock.unlock() }
+        let kept = readChatUnlocked().filter { entry in
+            let c = entry["c"] as? String ?? ""
+            return (c.isEmpty ? "main" : c) != id
+        }
+        if let data = try? JSONSerialization.data(withJSONObject: kept, options: []) {
+            try? data.write(to: url(chatLogFile), options: .atomic)
+        }
     }
 
     /// Vacía chatlog.json (el «Borrar» de la pestaña Chat y el vaciado de la página chatlog).

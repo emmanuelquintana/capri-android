@@ -62,6 +62,8 @@ struct RootView: View {
     /// La oferta del oído neuronal («Oye Capri»), una vez al abrir si aún no lo tiene.
     @State private var showEarsOffer = false
     @EnvironmentObject private var appModel: AppModel
+    /// Volver a la app: el modo zen cuenta la vuelta y las actividades anotan lo que terminó (Activities/).
+    @Environment(\.scenePhase) private var scenePhase
 
     private var tabs: [PillTab] {
         AppTab.allCases.map { PillTab(id: $0.rawValue, icon: $0.icon, title: $0.title) }
@@ -104,7 +106,17 @@ struct RootView: View {
         .sheet(item: $navigator.sheet) { sheet in
             sheetContent(sheet)
         }
+        .onChange(of: scenePhase) { old, phase in
+            guard phase == .active else { return }
+            Task {
+                await ActivityStore.shared.refresh()
+                await ZenStore.shared.didBecomeActive(fromBackground: old == .background)
+            }
+        }
         .task {
+            // al abrir la app: lo que terminó, el foco y el modo zen (si la sesión ya acabó)
+            await ActivityStore.shared.refresh()
+            await ZenStore.shared.didBecomeActive(fromBackground: false)
             // espera a que se cierre la bienvenida de la primera vez
             try? await Task.sleep(nanoseconds: 2_500_000_000)
             let ears = EarsController.shared

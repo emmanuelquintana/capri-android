@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject private var cfg = AppConfig.shared
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         HudScreen {
@@ -25,6 +26,15 @@ struct SettingsView: View {
 
                     // Mismo orden que el menú de Ajustes de Android.
                     VStack(spacing: 10) {
+                        // Lo primero del menú: sus tutoriales (TikTok), igual que el botón 🎬 del chat.
+                        Button {
+                            openURL(Tutorials.url)
+                        } label: {
+                            HudSettingsEntry(title: "Tutoriales",
+                                             how: "Tutoriales de Capri en TikTok: cómo sacarle partido.",
+                                             icon: "play.rectangle.fill", color: Hud.red)
+                        }
+                        .buttonStyle(.plain)
                         link("Ajustes de voz",
                              how: "Su voz: bajarla, sus motores para respuestas nuevas (cada uno se añade o se quita, más o menos fiel), sus frases, sus oídos y la voz del teléfono.",
                              icon: "mic.fill", color: Hud.mane, to: VoiceSettingsView())

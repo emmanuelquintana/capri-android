@@ -60,13 +60,8 @@ final class ChatViewModel: ObservableObject {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isStreaming else { return }
 
-        // Los pegados grandes se conservan como pegado.txt con vista previa, en vez de
-        // depender de límites de TextField o recortarlos antes de llegar al proveedor.
-        if text.count > Attachments.inlineDocChars {
-            draft = ""
-            give(Attachments.text(text))
-            return
-        }
+        // Un mensaje largo va como texto, igual que en Android (appchat.js): partes «Parte 1/3:», el tope INPUT_MAX
+        // y el historial acotado los decide la página (longtext.js). No se convierte en documento.
 
         // El código de beta: se comprueba en silencio; ni va a la IA ni al historial.
         if Beta.looksLikeCode(text) {
@@ -89,6 +84,8 @@ final class ChatViewModel: ObservableObject {
         dropStalePlaceholder()
         draft = ""
         errorText = nil
+        // Lo primero que escribes le pone nombre a una conversación sin nombre (como ChatTab.send en Android).
+        Conversations.shared.autoName(Conversations.shared.activeId, text: text)
         messages.append(ChatMessage(role: "user", content: text))
         messages.append(ChatMessage(role: "assistant", content: ""))
         let id = UUID().uuidString
@@ -97,6 +94,50 @@ final class ChatViewModel: ObservableObject {
         isStreaming = true
         armTimeout(id)
         AppChatCenter.shared.ask(id: id, text: text)
+    }
+
+    // MARK: - Conversaciones (Conversations.kt)
+
+    /// Abre otra conversación: su historial aquí y su contexto para la IA allí. No mientras ella contesta
+    /// (la respuesta caería en la equivocada), como openConversation() en Android.
+    @discardableResult
+    func openConversation(_ id: String) -> Bool {
+        guard !isStreaming else {
+            showNotice("Espera su respuesta primero.")
+            return false
+        }
+        Conversations.shared.setActive(id)
+        reloadConversation()
+        return true
+    }
+
+    /// Una conversación nueva y vacía, abierta. Devuelve false si ella aún contesta.
+    @discardableResult
+    func newConversation() -> Bool {
+        guard !isStreaming else {
+            showNotice("Espera su respuesta primero.")
+            return false
+        }
+        Conversations.shared.create()
+        reloadConversation()
+        return true
+    }
+
+    /// Borra una conversación (con su historial y su contexto). Si era la abierta, se muestra la que queda.
+    func deleteConversation(_ id: String) {
+        guard !isStreaming else {
+            showNotice("Espera su respuesta primero.")
+            return
+        }
+        Conversations.shared.delete(id)
+        reloadConversation()
+    }
+
+    /// Vuelve a leer el historial de la conversación abierta (no mientras hay una petición en curso).
+    func reloadConversation() {
+        guard pendingId == nil else { return }
+        messages = Self.messagesFromLog()
+        errorText = nil
     }
 
     /// Solo para el botón de parar: quita el indicador de escritura. Si la respuesta llega después, aún se muestra.
@@ -291,10 +332,10 @@ final class ChatViewModel: ObservableObject {
 
     // MARK: - Historial
 
-    /// Los últimos pares de chatlog.json como mensajes: la pregunta y luego la respuesta de cada par.
+    /// Los últimos pares de la conversación abierta (chatlog.json, con «c») como mensajes: la pregunta y luego la respuesta.
     private static func messagesFromLog() -> [ChatMessage] {
         var out: [ChatMessage] = []
-        for entry in BridgeStorage.chatLog().suffix(maxPairs) {
+        for entry in BridgeStorage.chatLog(conv: Conversations.shared.activeId).suffix(maxPairs) {
             let question = entry["q"] as? String ?? ""
             let answer = entry["a"] as? String ?? ""
             if !question.isEmpty {

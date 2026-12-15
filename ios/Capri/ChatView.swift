@@ -23,10 +23,16 @@ struct ChatView: View {
     @State private var showSearch = false
     @State private var search = ""
     @FocusState private var searchFocused: Bool
+    /// Las conversaciones (la hoja con la lista) y el campo donde escribes (el «＋» lo enfoca).
+    @ObservedObject private var conversations = Conversations.shared
+    @State private var showConversations = false
+    @FocusState private var inputFocused: Bool
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         VStack(spacing: 0) {
             header
+            conversationRow
             providerChip
             rule
             if showSearch {
@@ -73,6 +79,11 @@ struct ChatView: View {
         }
         .sheet(isPresented: $showCommands) {
             CommandsSheet()
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
+        .sheet(isPresented: $showConversations) {
+            ConversationSheet(vm: vm)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
@@ -166,6 +177,17 @@ struct ChatView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Buscar en el chat")
+
+                // Sus tutoriales (TikTok), una toque desde el chat (como el 🎬 de ChatTab.kt).
+                Button {
+                    openURL(Tutorials.url)
+                } label: {
+                    squareBox(Image(systemName: "play.rectangle.fill")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Hud.yellow))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Tutoriales")
 
                 Button {
                     showCommands = true
@@ -286,6 +308,52 @@ struct ChatView: View {
         .padding(.bottom, 4)
     }
 
+    /// La conversación abierta (tocarla abre la lista) y el «＋» de una nueva, junto a él (como ChatTab.kt).
+    private var conversationRow: some View {
+        HStack(spacing: 8) {
+            Button {
+                showConversations = true
+            } label: {
+                Text("💬 \(activeConvTitle.uppercased())  ▾")
+                    .font(HudFont.mono(13))
+                    .tracking(1.2)
+                    .foregroundStyle(Hud.green)
+                    .lineLimit(1)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .hudPlate(frame: Hud.green, fill: Hud.ink, echo: nil, cut: 8, stroke: 1)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Conversaciones")
+
+            Button {
+                newConversation()
+            } label: {
+                squareBox(Text("＋")
+                    .font(HudFont.head(20))
+                    .foregroundStyle(Hud.yellow))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Nueva conversación")
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 10)
+    }
+
+    /// El nombre de la conversación abierta («Chat principal», el suyo o «Conversación N»).
+    private var activeConvTitle: String {
+        guard let conv = conversations.active else { return Conversations.mainTitle }
+        return conversations.title(conv)
+    }
+
+    /// «＋»: una conversación nueva, vacía, y el cursor en la línea para escribir (como en Android).
+    private func newConversation() {
+        if vm.newConversation() {
+            inputFocused = true
+        }
+    }
+
     /// «IA · GEMINI ▾». Por ahora solo muestra el proveedor; tocarlo no abre nada.
     private var providerChip: some View {
         Text("IA · \(providerLabel) ▾")
@@ -389,6 +457,7 @@ struct ChatView: View {
                 .foregroundStyle(Hud.paper)
                 .tint(Hud.yellow)
                 .lineLimit(1...4)
+                .focused($inputFocused)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity, alignment: .leading)

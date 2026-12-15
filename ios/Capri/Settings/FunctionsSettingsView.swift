@@ -3,8 +3,8 @@ import SwiftUI
 /// Funciones (Android: funcsPage() de MainActivity.kt y las tarjetas «Te cuida» de funcsCare): el modo sueño (abre la
 /// pantalla que ya existe, SleepView), y el cuidado: avisos de batería, ahorro de batería y descansos. Las claves son
 /// las de config.json (batteryAlerts, batteryFull, batteryLow, saver, saverAt, breaks, breakHours).
-/// No se porta (solo Android): «Tus clases» (la agenda con alarmas del sistema) y el escaneo de apps y archivos con
-/// VirusTotal, porque dependen de APIs de Android que iOS no tiene.
+/// «Tus actividades», «Modo Zen» y «Tu semana» viven en FunctionsTabView (Activities/). No se porta (solo Android):
+/// el escaneo de apps y archivos con VirusTotal, porque depende de APIs de Android que iOS no tiene.
 struct FunctionsSettingsView: View {
     @ObservedObject private var cfg = AppConfig.shared
 

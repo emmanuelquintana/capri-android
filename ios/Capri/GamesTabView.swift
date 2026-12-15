@@ -1,40 +1,91 @@
 import SwiftUI
 
-/// Juegos (Android: gamesPage() de MainActivity.kt). Los ids son los de app/src/main/assets/android/games.js (GAMES),
-/// que son los que abre Navigation.swift con `game`. Tocar una ficha llama a openGame(id); el botón grande, a openRoom().
-struct GamesTabView: View {
-    var openGame: (String) -> Void
-    var openRoom: () -> Void
-
-    private struct GameTile: Identifiable {
+/// Catálogo de la pestaña Juegos: las mismas 4 secciones y el mismo orden que MainActivity.gamesPage() (Android 1.16)
+/// y que GROUPS de app/src/main/assets/android/games.js. Los ids son los de GAMES en games.js (los 24 juegos), que es
+/// lo que games.html abre al recibir `game` (Navigation.swift → GamesPage). NUEVO: los de esta versión (gameFresh).
+enum GameCatalog {
+    struct Game: Identifiable, Equatable {
         let id: String
         let icon: String
         let name: String
         let isNew: Bool
     }
 
-    private static let games: [GameTile] = [
-        GameTile(id: "chess", icon: "♞", name: "Ajedrez", isNew: false),
-        GameTile(id: "mines", icon: "✹", name: "Buscaminas", isNew: false),
-        GameTile(id: "cards", icon: "♠", name: "21", isNew: false),
-        GameTile(id: "ttt", icon: "✕", name: "Tres en raya", isNew: false),
-        GameTile(id: "pong", icon: "◐", name: "Ping pong", isNew: false),
-        GameTile(id: "rps", icon: "✊", name: "Piedra, papel o tijera", isNew: false),
-        GameTile(id: "c4", icon: "◉", name: "Conecta 4", isNew: false),
-        GameTile(id: "memo", icon: "▣", name: "Memorama", isNew: false),
-        GameTile(id: "simon", icon: "◈", name: "Secuencia neural", isNew: false),
-        GameTile(id: "react", icon: "⚡", name: "Reflejos", isNew: false),
-        GameTile(id: "guess", icon: "#", name: "Adivina el número", isNew: false),
-        GameTile(id: "hilo", icon: "⇅", name: "Mayor o menor", isNew: false),
-        GameTile(id: "gifts", icon: "✦", name: "Atrapa regalos", isNew: false),
-        GameTile(id: "merge", icon: "▦", name: "Fusión", isNew: false),
-        GameTile(id: "dice", icon: "⚄", name: "Carrera de dados", isNew: false),
-        GameTile(id: "hack", icon: "⌬", name: "Hackeo", isNew: true),
-        GameTile(id: "snake", icon: "∿", name: "Cable neural", isNew: true),
-        GameTile(id: "lights", icon: "☼", name: "Apagón", isNew: true),
+    struct GameSection: Identifiable, Equatable {
+        let id: String
+        let title: String
+        let games: [Game]
+    }
+
+    /// Juegos de esta versión (1.16): llevan NUEVO. Hack, Cable neural y Apagón son de 1.15 y ya no.
+    private static let freshIds: Set<String> = ["hangman", "tetris", "pinball", "breakout", "flap", "sudoku"]
+
+    private static func game(_ id: String, _ icon: String, _ name: String) -> Game {
+        Game(id: id, icon: icon, name: name, isNew: freshIds.contains(id))
+    }
+
+    static let groups: [GameSection] = [
+        GameSection(id: "strategy", title: "Estrategia y mesa", games: [
+            game("chess", "♞", "Ajedrez"),
+            game("c4", "◉", "Conecta 4"),
+            game("ttt", "✕", "Tres en raya"),
+            game("cards", "♠", "21"),
+            game("merge", "▦", "Fusión"),
+        ]),
+        GameSection(id: "arcade", title: "Arcade y reflejos", games: [
+            game("pong", "◐", "Ping pong"),
+            game("snake", "∿", "Cable neural"),
+            game("tetris", "▤", "Tetris"),
+            game("pinball", "●", "Pinball"),
+            game("breakout", "▭", "Rompe-muros"),
+            game("flap", "≋", "Vuelo neón"),
+            game("gifts", "✦", "Atrapa regalos"),
+        ]),
+        GameSection(id: "mind", title: "Mente y lógica", games: [
+            game("mines", "✹", "Buscaminas"),
+            game("memo", "▣", "Memorama"),
+            game("simon", "◈", "Secuencia neural"),
+            game("guess", "#", "Adivina el número"),
+            game("hack", "⌬", "Hackeo"),
+            game("lights", "☼", "Apagón"),
+            game("sudoku", "⊞", "Sudoku mini"),
+            game("hangman", "⌁", "Ahorcado"),
+        ]),
+        GameSection(id: "quick", title: "Rápidos y azar", games: [
+            game("rps", "✊", "Piedra, papel o tijera"),
+            game("dice", "⚄", "Carrera de dados"),
+            game("react", "⚡", "Reflejos"),
+            game("hilo", "⇅", "Mayor o menor"),
+        ]),
     ]
 
+    /// Todos los juegos, en el orden de las secciones (24 en total, los mismos ids que GAMES de games.js).
+    static var all: [Game] { groups.flatMap { $0.games } }
+
+    /// Clave de UserDefaults de una sección plegada (Android: prefs «games_groups», clave = id de la sección).
+    static func foldKey(_ groupId: String) -> String { "games.groups.\(groupId)" }
+}
+
+/// Juegos (Android: gamesPage() de MainActivity.kt). Tocar una ficha llama a openGame(id); el botón grande, a openRoom().
+/// Cada sección se pliega con un toque; el estado queda en este teléfono (UserDefaults), como en Android.
+struct GamesTabView: View {
+    var openGame: (String) -> Void
+    var openRoom: () -> Void
+
+    /// Secciones plegadas (id de sección → true si está cerrada). Se lee de UserDefaults al crear la vista.
+    @State private var folded: [String: Bool]
+
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
+
+    init(openGame: @escaping (String) -> Void, openRoom: @escaping () -> Void) {
+        self.openGame = openGame
+        self.openRoom = openRoom
+        var initial: [String: Bool] = [:]
+        for group in GameCatalog.groups {
+            initial[group.id] = UserDefaults.standard.bool(forKey: GameCatalog.foldKey(group.id))
+        }
+        _folded = State(initialValue: initial)
+    }
 
     var body: some View {
         HudScreen {
@@ -56,14 +107,13 @@ struct GamesTabView: View {
                     }
                     .buttonStyle(HudButtonStyle(.main))
 
-                    LazyVGrid(columns: columns, spacing: 10) {
-                        ForEach(Self.games) { game in
-                            tile(game)
-                        }
+                    ForEach(GameCatalog.groups) { group in
+                        section(group)
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
                         HudLabel("Capri en el juego", color: Hud.cyan)
+                        // iOS: no disponible (Apple no deja a una app flotar sobre otras ni ocultarse en otra app).
                         Text("En iPhone Capri no puede flotar sobre otras apps, pero te mira desde la esquina de la sala de juegos.")
                             .font(HudFont.body(13))
                             .foregroundStyle(Hud.paper2)
@@ -80,8 +130,51 @@ struct GamesTabView: View {
         }
     }
 
+    /// Una sección: cabecera (título en mayúsculas, número de juegos, flecha ▾/▸) y, abierta, sus fichas de 3 en 3.
+    private func section(_ group: GameCatalog.GameSection) -> some View {
+        let isShut = folded[group.id] ?? false
+        return VStack(alignment: .leading, spacing: 10) {
+            Button {
+                toggle(group.id)
+            } label: {
+                HStack(spacing: 10) {
+                    Text(verbatim: group.title.uppercased())
+                        .font(HudFont.mono(12))
+                        .tracking(1.2)
+                        .foregroundStyle(Hud.cyan)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(verbatim: String(group.games.count))
+                        .font(HudFont.mono(12))
+                        .foregroundStyle(Hud.paper2)
+                    Text(verbatim: isShut ? "▸" : "▾")
+                        .font(HudFont.mono(16))
+                        .foregroundStyle(Hud.yellow)
+                }
+                .frame(minHeight: 40)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(group.title)
+            .accessibilityHint(isShut ? "Abrir la sección" : "Plegar la sección")
+
+            if !isShut {
+                LazyVGrid(columns: columns, spacing: 10) {
+                    ForEach(group.games) { game in
+                        tile(game)
+                    }
+                }
+            }
+        }
+    }
+
+    private func toggle(_ groupId: String) {
+        let next = !(folded[groupId] ?? false)
+        folded[groupId] = next
+        UserDefaults.standard.set(next, forKey: GameCatalog.foldKey(groupId))
+    }
+
     /// Una ficha cortada: icono amarillo (verde si es nueva), nombre en mono y, en las nuevas, «NUEVO» en verde.
-    private func tile(_ game: GameTile) -> some View {
+    private func tile(_ game: GameCatalog.Game) -> some View {
         Button {
             openGame(game.id)
         } label: {

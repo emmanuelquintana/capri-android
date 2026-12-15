@@ -15,10 +15,10 @@ final class AppChatCenter: ObservableObject {
 
     private init() {}
 
-    /// Envía tu mensaje a la página. Si la página aún no está en pantalla, el evento se pierde y la vista
-    /// muestra el aviso de tiempo agotado.
+    /// Envía tu mensaje a la página, con la conversación en la que lo escribiste (AppChat.ask en Android).
+    /// Si la página aún no está en pantalla, el evento se pierde y la vista muestra el aviso de tiempo agotado.
     func ask(id: String, text: String) {
-        CapriBridge.shared.emit("app:chat", ["id": id, "text": text])
+        CapriBridge.shared.emit("app:chat", ["id": id, "text": text, "conv": Conversations.shared.activeId])
     }
 
     func deliverPartial(id: String, text: String) {
