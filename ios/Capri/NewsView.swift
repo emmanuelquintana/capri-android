@@ -57,6 +57,12 @@ struct NewsView: View {
                     }
                     .buttonStyle(HudButtonStyle(.line))
                     .frame(maxWidth: .infinity)
+                    // (1.16.0) Tu recap: tus cifras con Capri en diapositivas, junto al recorrido
+                    Button(RecapText.text(.button).uppercased() + " ›") {
+                        AppNavigator.shared.open("recap", extra: [:])
+                    }
+                    .buttonStyle(HudButtonStyle(.line))
+                    .frame(maxWidth: .infinity)
                     NewsReleaseList(releases: releases, openReleases: $openReleases)
 
                     licenseLink

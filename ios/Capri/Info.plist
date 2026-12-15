@@ -50,6 +50,8 @@
 	<string>Capri se conecta a Ollama en tu PC o a tu casa inteligente (Home Assistant) por tu Wi-Fi, solo para hablar contigo y controlar lo que le pidas.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Capri usa el micrófono solo mientras mantienes pulsado el botón de dictado del chat.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Para guardar en tus fotos la imagen de tu recap con Capri, si la quieres guardar.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Capri convierte tu voz en texto para escribir en el chat. Si el dispositivo lo permite, el reconocimiento se hace en el propio iPhone o iPad.</string>
 	<key>UIAppFonts</key>
