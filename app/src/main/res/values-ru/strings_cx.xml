@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_export">Экспорт</string>
+    <string name="cx_export_all">Экспортировать все</string>
+    <string name="cx_fmt_md">Markdown (.md)</string>
+    <string name="cx_fmt_txt">Текст (.txt)</string>
+    <string name="cx_fmt_json">JSON (.json)</string>
+    <string name="cx_saved">Сохранено в Downloads/Capri</string>
+    <string name="cx_saved_no">Не получилось сохранить в Downloads, но поделиться можно отсюда.</string>
+    <string name="cx_export_empty">Пока нечего экспортировать.</string>
+    <string name="cx_export_error">Сейчас не получилось создать файл. Попробуй чуть позже.</string>
+    <string name="cx_share">Поделиться беседой</string>
+    <string name="cx_exported">Экспорт из Capri</string>
+    <string name="cx_you">Ты</string>
+    <string name="cx_pin">Закрепить</string>
+    <string name="cx_unpin">Открепить</string>
+    <string name="cx_pinned">Закреплённые</string>
+    <string name="cx_move">Переместить в папку…</string>
+    <string name="cx_new_folder">Новая папка…</string>
+    <string name="cx_no_folder">Без папки</string>
+    <string name="cx_rename_folder">Переименовать папку</string>
+    <string name="cx_delete_folder">Удалить папку</string>
+    <string name="cx_menu">Ещё</string>
+</resources>

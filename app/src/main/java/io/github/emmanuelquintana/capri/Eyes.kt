@@ -36,36 +36,56 @@ class Eyes(private val service: CapriService) {
     @Volatile var live = false
         private set
     private var lastPrint: IntArray? = null // a tiny picture of what she saw last time
+    private var autoAskedAt = 0L // (Emma: "se abre a cada rato") her own looks (the gamer tips, react mode) ask Android at most this often
 
     val seeing get() = projection != null
 
-    /** One picture now, as base64 JPEG. Asks you first if she can't see yet. Blocking: never on the main thread. */
-    fun snap(waitMs: Long = 0): String {
+    /** One picture now, as base64 JPEG. Asks you first if she can't see yet. Blocking: never on the main thread.
+     *  [auto]: a look she takes on her own (gamer tips, react mode, the stream). It never brings her screen up by itself
+     *  while «Que Capri no abra su app sola» is on, and when it is off, Android is asked at most once every 30 minutes. */
+    fun snap(waitMs: Long = 0, auto: Boolean = false): String {
         if (!service.getSystemService(PowerManager::class.java)!!.isInteractive) throw IllegalStateException("screen off")
         var fresh = false
-        if (projection == null) { if (!start()) throw IllegalStateException("not allowed"); fresh = true }
+        if (projection == null) {
+            if (auto) {
+                val now = System.currentTimeMillis()
+                if (CapriSettings.quietApp(service) || now - autoAskedAt < 30 * 60_000L) throw IllegalStateException("quiet")
+                autoAskedAt = now
+            }
+            if (!start()) throw IllegalStateException("not allowed"); fresh = true
+        }
         // (1.13.6, community: "me manda al menú y toma la foto de ahí" / "se corta demasiado rápido") the wait you set counts from
         // AFTER Android's permission dialog (it used to run before it, and the picture came right as the dialog closed), and a
         // capture that was just opened settles first: the dialog and her own page must be gone from the screen
         val settle = maxOf(waitMs, if (fresh) 1200L else 0L)
         if (settle > 0) Thread.sleep(settle)
-        val bmp = frame() ?: throw IllegalStateException("no picture")
+        val pic = picture() ?: throw IllegalStateException("no picture")
+        if (!live) stop()
+        return pic
+    }
+
+    /** The screen now as a base64 JPEG (70), or null when no picture comes. Shared by snap and the video's frame. */
+    private fun picture(): String? {
+        val bmp = frame() ?: return null
         lastPrint = print(bmp)
         val out = ByteArrayOutputStream()
         bmp.compress(Bitmap.CompressFormat.JPEG, 70, out)
         bmp.recycle()
-        if (!live) stop()
         return Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
     }
+
+    /** (1.14.0) what playbackAudio hears: the sound as base64 WAV, and the screen as base64 JPEG when it was asked for. */
+    class Heard(val audio: String, val image: String?)
 
     /**
      * (1.13.0, community: "que escuche el audio de los videos") what is playing on the phone for [seconds] seconds, as a
      * base64 WAV, taken from the system's own sound (Android 10+, with the same capture permission as her eyes).
      * Apps that forbid being captured come out silent. Null if it can't (old Android, no mic permission, you said no).
+     * (1.14.0) withFrame: also one picture of the screen, taken at the end of the recording (while the capture is still on).
      * Blocking: never on the main thread.
      */
     @android.annotation.SuppressLint("MissingPermission")
-    fun playbackAudio(seconds: Int): String? {
+    fun playbackAudio(seconds: Int, withFrame: Boolean = false): Heard? {
         if (android.os.Build.VERSION.SDK_INT < 29 || !Ears.allowed(service)) return null
         if (projection == null && !start()) return null
         val p = projection ?: return null
@@ -92,6 +112,8 @@ class Eyes(private val service: CapriService) {
                 if (n < 0) break
                 pcm.write(buf, 0, n)
             }
+            // (1.14.0) the screen right at the end, before the capture stops (only when she was asked to look)
+            val image = if (withFrame) runCatching { picture() }.getOrNull() else null
             val data = pcm.toByteArray()
             // nothing but silence (a protected app, or nothing playing): not worth sending
             var peak = 0
@@ -102,7 +124,7 @@ class Eyes(private val service: CapriService) {
                 put("fmt ".toByteArray()); putInt(16); putShort(1); putShort(1); putInt(rate); putInt(rate * 2); putShort(2); putShort(16)
                 put("data".toByteArray()); putInt(data.size)
             }.array()
-            return Base64.encodeToString(head + data, Base64.NO_WRAP)
+            return Heard(Base64.encodeToString(head + data, Base64.NO_WRAP), image)
         } catch (e: Exception) {
             Diag.add("W", "eyes: playback audio ${e.message}")
             return null

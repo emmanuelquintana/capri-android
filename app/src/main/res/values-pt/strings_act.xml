@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="act_t_class">Aula</string>
+    <string name="act_t_study">Estudar</string>
+    <string name="act_t_work">Trabalhar</string>
+    <string name="act_t_gym">Academia</string>
+    <string name="act_t_focus">Foco</string>
+    <string name="act_t_other">Outra</string>
+    <string name="act_title">Suas atividades</string>
+    <string name="act_how">Aulas, estudo, trabalho, academia ou foco: dias e hora. Com o modo pomodoro, eu aviso ao começar, em cada troca de foco e pausa, e ao terminar. Tudo fica no seu celular.</string>
+    <string name="act_kind_title">Que tipo de atividade?</string>
+    <string name="act_other_name">Nome da atividade</string>
+    <string name="act_length">Duração em minutos</string>
+    <string name="act_length_title">Quanto tempo dura?</string>
+    <string name="act_no_length">Sem duração</string>
+    <string name="act_pomo_title">Modo pomodoro</string>
+    <string name="act_pomo_how">Blocos de foco e pausas. Deixe a pausa em 0 para não usar o pomodoro.</string>
+    <string name="act_pomo_focus">Foco (min)</string>
+    <string name="act_pomo_break">Pausa (min)</string>
+    <string name="act_pomo_none">Sem pomodoro</string>
+    <string name="act_add">Adicionar atividade</string>
+    <string name="act_edit">Editar atividade</string>
+    <string name="act_now">Começar agora</string>
+    <string name="act_now_stop">Parar</string>
+    <string name="act_now_on">Há um pomodoro em andamento. Eu aviso em cada troca.</string>
+    <string name="act_now_channel">Tempo em andamento</string>
+    <string name="act_now_focus">Foco · %1$s</string>
+    <string name="act_now_break">Pausa</string>
+    <string name="act_now_next_break">Depois: pausa</string>
+    <string name="act_now_next_focus">Depois: foco</string>
+    <string name="act_start_title">▶ Começando: %1$s</string>
+    <string name="act_start_pomo">Foco de %1$d min e pausa de %2$d min. Você consegue, choom.</string>
+    <string name="act_start_text">%1$d min. Sem distrações.</string>
+    <string name="act_focus_title">🎯 Foco: %1$s</string>
+    <string name="act_focus_text">%1$d min de foco. Vamos.</string>
+    <string name="act_break_title">☕ Pausa</string>
+    <string name="act_break_text">%1$d min. Levante-se, beba água.</string>
+    <string name="act_end_title">🏁 Terminou: %1$s</string>
+    <string name="act_end_text">Muito bem, %1$s! Você conseguiu.</string>
+</resources>

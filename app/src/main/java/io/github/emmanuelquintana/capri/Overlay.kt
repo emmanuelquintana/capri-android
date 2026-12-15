@@ -325,6 +325,9 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
     /** Where her page can be touched, in CSS px (touch.js): [[left, top, right, bottom], ...]. */
     fun setRegions(rects: JSONArray, dpr: Double) = main.post {
         Log.d("capri", "regions $dpr $rects") // logcat only: where she can be touched (CI taps her by it)
+        // (1.16) after she's closed (or while her page is being replaced) a late message from the old page used to add
+        // touch pads again, with nobody left to remove them: an invisible window eating the taps over other apps
+        if (closed || webView == null) { pads.clear(); return@post }
         pads.update(rects, dpr)
     }
 
@@ -377,9 +380,9 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
     }
 
     /** She's stopped: her window goes, and no restart brings it back. */
-    fun destroy() = main.post {
-        closed = true
-        drop()
+    fun destroy() {
+        closed = true // at once: whatever the old page still sends is ignored
+        main.post { closed = true; drop(); pads.clear() }
     }
 
     private fun drop() {

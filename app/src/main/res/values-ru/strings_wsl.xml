@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Сон Капри (SleepWidget.kt): две большие кнопки и строка о ночи -->
+    <string name="wsl_label">Сон Капри</string>
+    <string name="wsl_desc">Спать с ней и сказать, когда проснёшься, прямо с главного экрана.</string>
+    <string name="wsl_go">Спать</string>
+    <string name="wsl_woke">Я проснулся(ась)</string>
+    <string name="wsl_sleeping">Спит с %1$s</string>
+    <string name="wsl_idle">Режим сна, когда захочешь.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekly_channel">Capriと過ごす週</string>
+    <string name="weekly_title">今週</string>
+    <string name="weekly_notice_title">Capriと過ごす今週</string>
+    <string name="weekly_how">直近7日間を、このスマホの中だけで。睡眠、ゼンのロック解除、集中、連続記録。毎週日曜20時にお知らせします。</string>
+    <string name="weekly_remind">毎週日曜に知らせる</string>
+    <string name="weekly_sleep_avg">平均睡眠: %1$s時間</string>
+    <string name="weekly_sleep_none">今週は記録された夜がありません。</string>
+    <string name="weekly_sleep_best">一番よく眠れた夜: %1$s時間 · 最短: %2$s時間</string>
+    <string name="weekly_zen_line">ロック解除: %1$d回（1日平均 %2$s回） · きれいなゼンのセッション: %3$d/%4$d</string>
+    <string name="weekly_focus_line">集中: %1$d分 · 終えた活動: %2$d · 活動した日: 7日中%3$d日</string>
+    <string name="weekly_kind_min">%1$s: %2$d分</string>
+    <string name="weekly_bars_title">日ごとの集中（分）</string>
+    <string name="weekly_streaks_title">連続記録</string>
+    <string name="weekly_k_act">活動</string>
+    <string name="weekly_k_sleep">7時間以上の睡眠</string>
+    <string name="weekly_k_zen">きれいなゼン</string>
+    <string name="weekly_streak_row">🔥 %1$s: %2$s（最高: %3$s）</string>
+    <string name="weekly_good">今週の睡眠は平均%1$s時間、集中は%2$d分、連続記録は%3$s。いいペースだよ、choom！</string>
+    <string name="weekly_normal">今週の睡眠は平均%1$s時間、集中は%2$d分、連続記録は%3$s。順調だね。</string>
+    <string name="weekly_low">今週の睡眠は平均%1$s時間、集中は%2$d分、連続記録は%3$s。静かな週だった。明日からまた一緒にいこう。</string>
+    <string name="weekly_nonight">今週は記録された夜がありません。集中は%1$d分、連続記録は%2$s。</string>
+    <plurals name="weekly_days">
+        <item quantity="other">%d日</item>
+    </plurals>
+</resources>

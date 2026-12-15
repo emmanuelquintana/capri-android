@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekly_channel">Ta semaine avec Capri</string>
+    <string name="weekly_title">Ta semaine</string>
+    <string name="weekly_notice_title">Ta semaine avec Capri</string>
+    <string name="weekly_how">Les 7 derniers jours, uniquement sur ce téléphone : ton sommeil, tes déblocages zen, ta concentration et tes séries. Chaque dimanche à 20 h, je te raconte.</string>
+    <string name="weekly_remind">Me prévenir chaque dimanche</string>
+    <string name="weekly_sleep_avg">Sommeil moyen : %1$s h</string>
+    <string name="weekly_sleep_none">Aucune nuit enregistrée cette semaine.</string>
+    <string name="weekly_sleep_best">Meilleure nuit : %1$s h · pire : %2$s h</string>
+    <string name="weekly_zen_line">Déblocages : %1$d (%2$s par jour) · sessions zen propres : %3$d sur %4$d</string>
+    <string name="weekly_focus_line">Concentration : %1$d min · activités terminées : %2$d · jours actifs : %3$d sur 7</string>
+    <string name="weekly_kind_min">%1$s : %2$d min</string>
+    <string name="weekly_bars_title">Concentration par jour (min)</string>
+    <string name="weekly_streaks_title">Séries</string>
+    <string name="weekly_k_act">Activité</string>
+    <string name="weekly_k_sleep">Dormir 7 h ou plus</string>
+    <string name="weekly_k_zen">Zen propre</string>
+    <string name="weekly_streak_row">🔥 %1$s : %2$s (record : %3$s)</string>
+    <string name="weekly_good">Cette semaine tu as dormi %1$s h en moyenne, tu t\'es concentré %2$d min, ta série : %3$s. Super rythme, choom !</string>
+    <string name="weekly_normal">Cette semaine tu as dormi %1$s h en moyenne, tu t\'es concentré %2$d min, ta série : %3$s. On tient le cap.</string>
+    <string name="weekly_low">Cette semaine tu as dormi %1$s h en moyenne, tu t\'es concentré %2$d min, ta série : %3$s. Semaine calme ; on repart demain.</string>
+    <string name="weekly_nonight">Aucune nuit enregistrée cette semaine. Tu t\'es concentré %1$d min, ta série : %2$s.</string>
+    <plurals name="weekly_days">
+        <item quantity="one">%d jour</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+</resources>

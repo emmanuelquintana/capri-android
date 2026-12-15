@@ -131,7 +131,8 @@ export class Look {
         }
         this.capri.wake();
       }
-      const snap = await this.host.lookSnap();
+      // (her own looks, not yours: they never bring the screen-capture permission up by themselves, see Eyes.snap)
+      const snap = await this.host.lookSnap({ auto: !manual });
       if (!snap.ok) {
         if (manual) this.panel.say({ kind: 'info', face: 'aside', line: fmt(t.failed, { error: snap.error }), hold: 6000 });
         return;

@@ -53,6 +53,7 @@ object Sleep {
             .putString("wakes", "[]").putLong("screenOn", 0L).apply()
         if (alarm > 0) schedule(c, alarm) else cancel(c)
         emit("sleep:on", JSONObject().put("alarm", alarm))
+        SleepWidget.update(c)
         Diag.add("I", "sleep: on" + if (alarm > 0) " (alarm set)" else "")
     }
 
@@ -73,6 +74,7 @@ object Sleep {
         for (i in maxOf(0, list.length() - 14) until list.length()) keep.put(list.get(i))
         prefs(c).edit().putBoolean("on", false).putLong("alarm", 0L).putString("nights", keep.toString()).apply()
         emit("sleep:report", night)
+        SleepWidget.update(c)
         Diag.add("I", "sleep: off (${(end - start) / 60000} min, ${w.length()} wakes)")
         return night
     }
@@ -167,7 +169,7 @@ object Sleep {
             n.flags = n.flags or Notification.FLAG_INSISTENT // (the sound again and again, till you turn it off)
             runCatching { nm.notify(NOTIFICATION_ID, n) }
             emit("sleep:alarm", JSONObject())
-            if (!CapriService.running) runCatching { CapriService.start(c) }
+            if (!CapriService.running) runCatching { CapriService.start(c, auto = true) }
         }
     }
 

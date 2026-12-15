@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekly_channel">Your week with Capri</string>
+    <string name="weekly_title">Your week</string>
+    <string name="weekly_notice_title">Your week with Capri</string>
+    <string name="weekly_how">The last 7 days, only on this phone: your sleep, your zen unlocks, your focus and your streaks. Every Sunday at 8 pm I tell you about it.</string>
+    <string name="weekly_remind">Remind me every Sunday</string>
+    <string name="weekly_sleep_avg">Average sleep: %1$s h</string>
+    <string name="weekly_sleep_none">No nights recorded this week.</string>
+    <string name="weekly_sleep_best">Best night: %1$s h · worst: %2$s h</string>
+    <string name="weekly_zen_line">Unlocks: %1$d (%2$s a day) · clean zen sessions: %3$d of %4$d</string>
+    <string name="weekly_focus_line">Focus: %1$d min · activities finished: %2$d · active days: %3$d of 7</string>
+    <string name="weekly_kind_min">%1$s: %2$d min</string>
+    <string name="weekly_bars_title">Focus per day (min)</string>
+    <string name="weekly_streaks_title">Streaks</string>
+    <string name="weekly_k_act">Activity</string>
+    <string name="weekly_k_sleep">Sleeping 7 h or more</string>
+    <string name="weekly_k_zen">Clean zen</string>
+    <string name="weekly_streak_row">🔥 %1$s: %2$s (best: %3$s)</string>
+    <string name="weekly_good">This week you slept %1$s h on average, you focused %2$d min, your streak: %3$s. Great rhythm, choom!</string>
+    <string name="weekly_normal">This week you slept %1$s h on average, you focused %2$d min, your streak: %3$s. We\'re doing fine.</string>
+    <string name="weekly_low">This week you slept %1$s h on average, you focused %2$d min, your streak: %3$s. A quiet week; we start again tomorrow.</string>
+    <string name="weekly_nonight">No nights recorded this week. You focused %1$d min, your streak: %2$s.</string>
+    <plurals name="weekly_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+</resources>

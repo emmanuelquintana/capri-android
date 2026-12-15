@@ -178,6 +178,7 @@ object Account {
             }
             out.put("chatlog", JSONArray().apply { for (i in from until all.length()) put(all.get(i)) })
         }
+        out.put("convs", Conversations.snapshot(c)) // (1.16.0) your list of conversations
         // her neurodanzas too (1.12.0)
         for ((name, keys) in EXTRA) {
             val all = c.getSharedPreferences(name, Context.MODE_PRIVATE).all.filterKeys { it in keys }
@@ -245,6 +246,7 @@ object Account {
         snap.optJSONObject("memory")?.let { store.write(Store.MEMORY, it.toString()) }
         // (1.12.0) joined with this phone's chat, not over it: nothing you said here is lost
         snap.optJSONArray("chatlog")?.let { ChatLog.merge(c, it) }
+        snap.optJSONObject("convs")?.let { Conversations.merge(c, it) } // (1.16.0)
         snap.keys().forEach { k ->
             if (!k.startsWith("prefs.")) return@forEach
             val o = snap.optJSONObject(k) ?: return@forEach
@@ -280,6 +282,7 @@ object Account {
         // only they save kept as it is, so a save from here never wipes theirs
         val cloud = runCatching { download(c)?.third }.getOrNull()
         cloud?.optJSONArray("chatlog")?.let { ChatLog.merge(c, it) }
+        cloud?.optJSONObject("convs")?.let { Conversations.merge(c, it) } // (1.16.0)
         val snap = snapshot(c)
         cloud?.keys()?.forEach { k -> if (!snap.has(k)) snap.put(k, cloud.get(k)) }
         val gz = ByteArrayOutputStream().also { b -> GZIPOutputStream(b).use { it.write(snap.toString().toByteArray()) } }.toByteArray()

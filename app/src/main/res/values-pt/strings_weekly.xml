@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekly_channel">Sua semana com a Capri</string>
+    <string name="weekly_title">Sua semana</string>
+    <string name="weekly_notice_title">Sua semana com a Capri</string>
+    <string name="weekly_how">Os últimos 7 dias, só neste celular: seu sono, seus desbloqueios no zen, seu foco e suas sequências. Todo domingo às 20h eu te conto.</string>
+    <string name="weekly_remind">Me avisar todo domingo</string>
+    <string name="weekly_sleep_avg">Sono médio: %1$s h</string>
+    <string name="weekly_sleep_none">Nenhuma noite registrada esta semana.</string>
+    <string name="weekly_sleep_best">Melhor noite: %1$s h · pior: %2$s h</string>
+    <string name="weekly_zen_line">Desbloqueios: %1$d (%2$s por dia) · sessões zen limpas: %3$d de %4$d</string>
+    <string name="weekly_focus_line">Foco: %1$d min · atividades concluídas: %2$d · dias ativos: %3$d de 7</string>
+    <string name="weekly_kind_min">%1$s: %2$d min</string>
+    <string name="weekly_bars_title">Foco por dia (min)</string>
+    <string name="weekly_streaks_title">Sequências</string>
+    <string name="weekly_k_act">Atividade</string>
+    <string name="weekly_k_sleep">Dormir 7 h ou mais</string>
+    <string name="weekly_k_zen">Zen limpo</string>
+    <string name="weekly_streak_row">🔥 %1$s: %2$s (melhor: %3$s)</string>
+    <string name="weekly_good">Esta semana você dormiu %1$s h em média, focou %2$d min, sua sequência: %3$s. Ritmo ótimo, choom!</string>
+    <string name="weekly_normal">Esta semana você dormiu %1$s h em média, focou %2$d min, sua sequência: %3$s. Estamos bem.</string>
+    <string name="weekly_low">Esta semana você dormiu %1$s h em média, focou %2$d min, sua sequência: %3$s. Semana tranquila; amanhã recomeçamos.</string>
+    <string name="weekly_nonight">Nenhuma noite registrada esta semana. Você focou %1$d min, sua sequência: %2$s.</string>
+    <plurals name="weekly_days">
+        <item quantity="one">%d dia</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
+</resources>

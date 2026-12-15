@@ -43,12 +43,34 @@ object Agenda {
     private const val EVENING = 19            // the evening before, from 19:00
     private const val MORNING = 8             // an all-day one that morning, from 8:00
     private const val LOOK_AGAIN = 4 * HOUR   // a new look at the calendar at least this often
+    private const val MIN = 60_000L
+    private const val WINDOW = 10 * MIN       // a moment (start, focus, break, end) goes out within this long after it's due
+    private const val RUSH_ID = 7311          // her ongoing notification of «Empezar ahora»
+    private const val RUSH_CHANNEL = "act_now"
+    private const val LOG_MAX = 400           // what you finished, kept for the weekly summary: the newest 400
 
-    class Lesson(val days: Set<Int>, val h: Int, val m: Int, val name: String) {
-        fun json(): JSONObject = JSONObject().put("d", JSONArray(days.sorted())).put("h", h).put("m", m).put("n", name)
+    /** Your activities: a class (k absent = a class, as always), or study, work, gym, focus, other. dur: minutes (0 = none;
+     *  a class with none keeps only its hour before). pf and pb: pomodoro focus and break minutes (0 = no pomodoro). */
+    class Lesson(val days: Set<Int>, val h: Int, val m: Int, val name: String,
+                 val kind: String = "class", val dur: Int = 0, val pf: Int = 0, val pb: Int = 0) {
+        fun json(): JSONObject = JSONObject().put("d", JSONArray(days.sorted())).put("h", h).put("m", m).put("n", name).also {
+            if (kind != "class") it.put("k", kind)
+            if (dur > 0) it.put("dur", dur)
+            if (pf > 0 && pb > 0) it.put("pf", pf).put("pb", pb)
+        }
     }
 
-    private class Due(val key: String, val at: Long, val until: Long, val kind: String, val title: String, val text: String, val event: Long = 0)
+    val KINDS = listOf("class", "study", "work", "gym", "focus", "other")
+
+    /** act, mins: for an activity's moments, its kind and its minutes of focus (noted when its end comes). */
+    private class Due(val key: String, val at: Long, val until: Long, val kind: String, val title: String, val text: String,
+                      val event: Long = 0, val phase: String = "", val act: String = "", val mins: Int = 0)
+
+    /** What's on now: the activity, its phase ("start", "focus", "break", or "start" with no pomodoro), whether it's a
+     *  focus block, and when the phase changes next (epoch ms). */
+    class Now(val name: String, val phase: String, val focus: Boolean, val next: Long)
+
+    private class Beat(val at: Long, val phase: String)
 
     private fun prefs(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -60,13 +82,194 @@ object Agenda {
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val d = o.optJSONArray("d") ?: return@mapNotNull null
             val days = (0 until d.length()).map { d.optInt(it) }.filter { it in 1..7 }.toSet()
-            if (days.isEmpty()) null else Lesson(days, o.optInt("h").coerceIn(0, 23), o.optInt("m").coerceIn(0, 59), o.optString("n").take(40))
+            if (days.isEmpty()) null else parse(o, days)
         }
     }.getOrDefault(emptyList())
+
+    private fun parse(o: JSONObject, days: Set<Int>): Lesson {
+        val k = o.optString("k", "class").takeIf { it in KINDS } ?: "other"
+        return Lesson(days, o.optInt("h").coerceIn(0, 23), o.optInt("m").coerceIn(0, 59), o.optString("n").take(40),
+            k, o.optInt("dur").coerceIn(0, 1440), o.optInt("pf").coerceIn(0, 240), o.optInt("pb").coerceIn(0, 240))
+    }
 
     fun setLessons(c: Context, list: List<Lesson>) {
         prefs(c).edit().putString("classes", JSONArray(list.map { it.json() }).toString()).apply()
         plan(c)
+    }
+
+    /** The name of a kind, as she says it (a class, study, work, gym, focus, other). */
+    fun kindName(c: Context, k: String): String = c.getString(when (k) {
+        "study" -> R.string.act_t_study
+        "work" -> R.string.act_t_work
+        "gym" -> R.string.act_t_gym
+        "focus" -> R.string.act_t_focus
+        "other" -> R.string.act_t_other
+        else -> R.string.act_t_class
+    })
+
+    /** What it's called: the subject of a class, the name of an other one, or the kind. */
+    fun label(c: Context, l: Lesson): String = when (l.kind) {
+        "class" -> l.name.ifBlank { c.getString(R.string.agenda_class_default) }
+        "other" -> l.name.ifBlank { kindName(c, "other") }
+        else -> kindName(c, l.kind)
+    }
+
+    private fun pomodoro(l: Lesson) = l.kind != "class" && l.kind != "gym" && l.pf > 0 && l.pb > 0
+
+    // ---------- «Empezar ahora»: one pomodoro you start here, not programmed (kept only on this phone) ----------
+
+    private fun rushPrefs(c: Context) = c.getSharedPreferences("actnow", Context.MODE_PRIVATE)
+
+    /** The one you started, and when. */
+    private fun rush(c: Context): Pair<Lesson, Long>? {
+        val raw = rushPrefs(c).getString("rush", null) ?: return null
+        return runCatching {
+            val o = JSONObject(raw)
+            parse(o, emptySet()) to o.optLong("s")
+        }.getOrNull()
+    }
+
+    fun rushing(c: Context): Boolean = rush(c) != null
+
+    /** Empezar ahora: a pomodoro of 25 and 5 minutes, four rounds (gym: one hour, no pomodoro). */
+    fun startNow(c: Context, kind: String) {
+        val probe = Lesson(emptySet(), 0, 0, "", kind, 0, 25, 5)
+        val pomo = pomodoro(probe)
+        val l = Lesson(emptySet(), 0, 0, "", kind, if (pomo) 4 * 30 else 60, if (pomo) 25 else 0, if (pomo) 5 else 0)
+        rushPrefs(c).edit().putString("rush", l.json().put("s", System.currentTimeMillis()).toString()).putString("lastKind", kind).apply()
+        plan(c)
+    }
+
+    /** The kind you last started «Empezar ahora» with (the widget's «Empezar» starts that one, 25 and 5; gym and class
+     *  have no pomodoro, so focus then). Kept on this phone only. */
+    fun lastKind(c: Context): String = rushPrefs(c).getString("lastKind", null)?.takeIf { it in KINDS && it != "class" && it != "gym" } ?: "focus"
+
+    fun stopNow(c: Context) {
+        rushPrefs(c).edit().remove("rush").apply()
+        c.getSystemService(NotificationManager::class.java)?.cancel(RUSH_ID)
+        plan(c)
+    }
+
+    private fun clearRush(c: Context) {
+        rushPrefs(c).edit().remove("rush").apply()
+        c.getSystemService(NotificationManager::class.java)?.cancel(RUSH_ID)
+    }
+
+    // ---------- what you finished (the weekly summary reads it): "actlog" in the agenda prefs, [{k, min, at}] ----------
+
+    /** Notes one finished activity: its kind, its minutes of focus, and when it ended (epoch ms). The newest [LOG_MAX] are kept. */
+    fun logDone(c: Context, kind: String, minutes: Int, at: Long = System.currentTimeMillis()) {
+        synchronized(this) {
+            val a = log(c)
+            a.put(JSONObject().put("k", kind).put("min", minutes).put("at", at))
+            val kept = JSONArray()
+            for (i in maxOf(0, a.length() - LOG_MAX) until a.length()) kept.put(a.get(i))
+            prefs(c).edit().putString("actlog", kept.toString()).apply()
+        }
+    }
+
+    /** Everything noted so far, the oldest first: [{k: kind, min: minutes of focus, at: epoch ms}]. */
+    fun log(c: Context): JSONArray = runCatching { JSONArray(prefs(c).getString("actlog", "[]")) }.getOrDefault(JSONArray())
+
+    /** Minutes of focus in one activity: its focus blocks (with no pomodoro, a study, work, focus or other one is all focus;
+     *  a class or a gym has none). */
+    private fun focusMinutes(l: Lesson): Int {
+        if (l.kind == "class" || l.kind == "gym") return 0
+        val total = if (l.dur > 0) l.dur else 60
+        if (!pomodoro(l)) return total
+        var t = 0
+        var focus = true
+        var sum = 0
+        while (t < total) {
+            val len = if (focus) l.pf else l.pb
+            if (focus) sum += minOf(len, total - t)
+            t += len
+            focus = !focus
+        }
+        return sum
+    }
+
+    // ---------- the focus block: what's on now, her quiet while it runs (focus.js), the phone's «No molestar» if you chose it ----------
+
+    /** What's on for one activity at [now]: null when it isn't under way (a class is never «on» here). */
+    private fun nowOf(c: Context, l: Lesson, start: Long, now: Long): Now? {
+        if (l.kind == "class") return null
+        val end = start + (if (l.dur > 0) l.dur else 60) * MIN
+        if (now < start || now >= end) return null
+        val moments = beats(l, start)
+        val phase = moments.lastOrNull { it.at <= now }?.phase ?: return null
+        val focus = when {
+            l.kind == "gym" -> false
+            pomodoro(l) -> phase == "start" || phase == "focus"
+            else -> true
+        }
+        return Now(label(c, l), phase, focus, moments.firstOrNull { it.at > now }?.at ?: end)
+    }
+
+    /** What's on now: the one you started with «Empezar ahora» first, else a programmed one (yesterday's too, past midnight). */
+    fun current(c: Context, now: Long = System.currentTimeMillis()): Now? {
+        rush(c)?.let { (l, s) -> nowOf(c, l, s, now)?.let { return it } }
+        val today = Calendar.getInstance().apply { timeInMillis = now }
+        for (plus in -1..0) {
+            val day = (today.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, plus) }
+            val dow = day.get(Calendar.DAY_OF_WEEK)
+            for (l in lessons(c)) if (dow in l.days) nowOf(c, l, at(day, l.h, l.m), now)?.let { return it }
+        }
+        return null
+    }
+
+    /** True while a focus block runs (now or programmed): her page keeps quiet meanwhile. */
+    fun focusing(c: Context, now: Long = System.currentTimeMillis()): Boolean = current(c, now)?.focus == true
+
+    /** Your next programmed activity within a week (classes too), with its start; null when there's none. */
+    fun next(c: Context, now: Long = System.currentTimeMillis()): Pair<Lesson, Long>? {
+        val today = Calendar.getInstance().apply { timeInMillis = now }
+        var best: Pair<Lesson, Long>? = null
+        for (plus in 0..7) {
+            val day = (today.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, plus) }
+            val dow = day.get(Calendar.DAY_OF_WEEK)
+            for (l in lessons(c)) {
+                if (dow !in l.days) continue
+                val start = at(day, l.h, l.m)
+                val b = best
+                if (start > now && (b == null || start < b.second)) best = l to start
+            }
+        }
+        return best
+    }
+
+    private fun dndPrefs(c: Context) = c.getSharedPreferences("focusdnd", Context.MODE_PRIVATE) // (this phone only: not in the account)
+
+    fun focusDnd(c: Context): Boolean = dndPrefs(c).getBoolean("on", false)
+    fun dndAllowed(c: Context): Boolean = c.getSystemService(NotificationManager::class.java)?.isNotificationPolicyAccessGranted == true
+    fun setFocusDnd(c: Context, on: Boolean) {
+        dndPrefs(c).edit().putBoolean("on", on).apply()
+        plan(c)
+    }
+
+    /** Priority only while a focus block runs (if you chose it and Android allowed it), and the filter it had put back when
+     *  the block ends. Every look at the agenda does it, so the end alarm puts it back even after the app died. */
+    private fun syncDnd(c: Context, focus: Boolean) {
+        val nm = c.getSystemService(NotificationManager::class.java) ?: return
+        val p = dndPrefs(c)
+        val applied = p.getBoolean("applied", false)
+        val want = focus && p.getBoolean("on", false) && nm.isNotificationPolicyAccessGranted
+        if (want && !applied) {
+            p.edit().putInt("prev", nm.currentInterruptionFilter).putBoolean("applied", true).apply()
+            runCatching { nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_PRIORITY) }
+                .onFailure { Diag.add("W", "focus dnd: ${it.javaClass.simpleName}") }
+        } else if (!want && applied) {
+            val prev = p.getInt("prev", NotificationManager.INTERRUPTION_FILTER_ALL)
+            if (nm.isNotificationPolicyAccessGranted && prev in NotificationManager.INTERRUPTION_FILTER_ALL..NotificationManager.INTERRUPTION_FILTER_ALARMS) {
+                runCatching { nm.setInterruptionFilter(prev) }.onFailure { Diag.add("W", "focus dnd back: ${it.javaClass.simpleName}") }
+            }
+            p.edit().remove("prev").putBoolean("applied", false).apply()
+        }
+    }
+
+    /** Her page hears whether a focus block runs (focus.js): she keeps quiet meanwhile; her reminders still come. */
+    private fun emitFocus(on: Boolean) {
+        CapriService.current?.takeIf { it.pageReady }?.overlay?.emit("focus:set", JSONObject().put("on", on).toString())
     }
 
     // ---------- your calendar ----------
@@ -105,7 +308,7 @@ object Agenda {
                     c.getString(R.string.reminder_title), text)
             }
         }.onFailure { Diag.add("W", "reminders: ${it.message}") }
-        // classes: today, tomorrow and the day after
+        // activities: today, tomorrow and the day after (a class: its hour before, as always; and its end, if it has a length)
         val today = Calendar.getInstance().apply { timeInMillis = now }
         for (plus in 0..2) {
             val day = (today.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, plus) }
@@ -113,13 +316,52 @@ object Agenda {
             for (l in lessons(c)) {
                 if (dow !in l.days) continue
                 val start = at(day, l.h, l.m)
-                val name = l.name.ifBlank { c.getString(R.string.agenda_class_default) }
-                out += Due("c:$start:${l.name.hashCode()}", start - BEFORE, start, "class",
-                    c.getString(R.string.agenda_class_title, who), c.getString(R.string.agenda_class_text, name, clock(c, start)))
+                if (l.kind == "class") {
+                    val name = l.name.ifBlank { c.getString(R.string.agenda_class_default) }
+                    out += Due("c:$start:${l.name.hashCode()}", start - BEFORE, start, "class",
+                        c.getString(R.string.agenda_class_title, who), c.getString(R.string.agenda_class_text, name, clock(c, start)))
+                    if (l.dur > 0) out += activityDues(c, l, start, "a:$start:${l.name.hashCode()}")
+                } else out += activityDues(c, l, start, "a:$start:${l.kind}${l.name.hashCode()}")
             }
         }
+        rush(c)?.let { (l, s) -> out += activityDues(c, l, s, "n:$s") }
         if (calendarOn(c)) out += events(c, now)
         return out
+    }
+
+    /** The moments of one activity from its start: the start, each change focus and break, and its end. A class
+     *  with a length has only its end. */
+    private fun beats(l: Lesson, start: Long): List<Beat> {
+        val end = start + (if (l.dur > 0) l.dur else 60) * MIN
+        val out = mutableListOf<Beat>()
+        if (l.kind != "class") out += Beat(start, "start")
+        if (pomodoro(l)) {
+            var t = start
+            var focus = true
+            while (true) {
+                t += (if (focus) l.pf else l.pb) * MIN
+                if (t >= end) break
+                out += Beat(t, if (focus) "break" else "focus")
+                focus = !focus
+            }
+        }
+        out += Beat(end, "end")
+        return out
+    }
+
+    private fun activityDues(c: Context, l: Lesson, start: Long, id: String): List<Due> {
+        val who = CapriSettings.name(c).ifBlank { "choom" }
+        val name = label(c, l)
+        return beats(l, start).mapIndexed { i, b ->
+            val (title, text) = when (b.phase) {
+                "start" -> c.getString(R.string.act_start_title, name) to
+                    (if (pomodoro(l)) c.getString(R.string.act_start_pomo, l.pf, l.pb) else c.getString(R.string.act_start_text, l.dur.takeIf { it > 0 } ?: 60))
+                "break" -> c.getString(R.string.act_break_title) to c.getString(R.string.act_break_text, l.pb)
+                "focus" -> c.getString(R.string.act_focus_title, name) to c.getString(R.string.act_focus_text, l.pf)
+                else -> c.getString(R.string.act_end_title, name) to c.getString(R.string.act_end_text, who)
+            }
+            Due("$id:$i", b.at, b.at + WINDOW, "act", title, text, 0, b.phase, l.kind, focusMinutes(l))
+        }
     }
 
     private fun events(c: Context, now: Long): List<Due> {
@@ -175,14 +417,50 @@ object Agenda {
         // what was already sent, with when it was for: forgotten 4 days later
         val sent = (p.getStringSet("sent", emptySet()) ?: emptySet()).filter { (it.substringAfterLast('@').toLongOrNull() ?: 0) > now - 4 * DAY }.toMutableSet()
         for (d in list.sortedBy { it.at }) {
-            if (d.at > now || now >= d.until) continue
+            if (d.at > now) continue
             val mark = "${d.key}@${d.until}"
             if (mark in sent) continue
+            // (an activity's end is noted once, even when her alarm came late: the window below is for her words only)
+            if (d.phase == "end" && d.act.isNotEmpty()) logDone(c, d.act, d.mins, d.at)
             sent += mark
+            if (now >= d.until) continue
             notify(c, d)
         }
         p.edit().putStringSet("sent", sent).apply()
+        // «Empezar ahora»: its ongoing notification says how long until the next change (a timer the phone counts itself)
+        rush(c)?.let { (l, s) ->
+            val moments = beats(l, s)
+            val next = moments.firstOrNull { it.at > now }
+            if (next == null) clearRush(c) // (its end went out above, if the phone was awake)
+            else moments.lastOrNull { it.at <= now }?.let { showRush(c, label(c, l), it.phase, next.at) }
+        }
+        // the focus block: her quiet and the phone's «No molestar» follow it; the widget redraws with the phase
+        val focus = focusing(c, System.currentTimeMillis())
+        syncDnd(c, focus)
+        emitFocus(focus)
+        PomodoroWidget.update(c)
         schedule(c, list.map { it.at }.filter { it > now }.minOrNull(), now)
+    }
+
+    /** Her ongoing one while you're in «Empezar ahora»: the phase, and a countdown to the next change. */
+    private fun showRush(c: Context, name: String, phase: String, until: Long) {
+        val nm = c.getSystemService(NotificationManager::class.java) ?: return
+        nm.createNotificationChannel(NotificationChannel(RUSH_CHANNEL, c.getString(R.string.act_now_channel), NotificationManager.IMPORTANCE_LOW))
+        val focus = phase == "start" || phase == "focus"
+        val tap = PendingIntent.getActivity(c, RUSH_ID, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val b = Notification.Builder(c, RUSH_CHANNEL)
+            .setSmallIcon(R.drawable.ic_notify)
+            .setColor(if (focus) Hud.GREEN else Hud.CYAN)
+            .setContentTitle(if (focus) c.getString(R.string.act_now_focus, name) else c.getString(R.string.act_now_break))
+            .setContentText(c.getString(if (focus) R.string.act_now_next_break else R.string.act_now_next_focus))
+            .setUsesChronometer(true)
+            .setChronometerCountDown(true)
+            .setWhen(until)
+            .setOnlyAlertOnce(true)
+            .setCategory(Notification.CATEGORY_PROGRESS)
+            .setContentIntent(tap)
+        runCatching { nm.notify(RUSH_ID, b.build()) }.onFailure { Diag.add("W", "agenda now: ${it.message}") }
     }
 
     /** Sets the next alarm (from the app, at boot, from her update job). */
@@ -191,7 +469,7 @@ object Agenda {
     private fun schedule(c: Context, next: Long?, now: Long) {
         val am = c.getSystemService(AlarmManager::class.java) ?: return
         val pi = PendingIntent.getBroadcast(c, 0, Intent(c, Fire::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        if (lessons(c).isEmpty() && !calendarOn(c)) return am.cancel(pi)
+        if (lessons(c).isEmpty() && !calendarOn(c) && !rushing(c)) return am.cancel(pi)
         val at = minOf(next ?: Long.MAX_VALUE, now + LOOK_AGAIN).coerceAtLeast(now + 60_000)
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
     }
@@ -256,6 +534,7 @@ object Agenda {
         } else if (face != null) b.setLargeIcon(face)
         runCatching { nm.notify(d.key.hashCode(), b.build()) }.onFailure { Diag.add("W", "agenda notify: ${it.message}") }
         // and she says it herself when she's on your screen
-        CapriService.current?.overlay?.emit("agenda:remind", JSONObject().put("kind", d.kind).put("title", d.title).put("text", d.text).toString())
+        CapriService.current?.overlay?.emit("agenda:remind", JSONObject().put("kind", d.kind).put("phase", d.phase)
+            .put("title", d.title).put("text", d.text).toString())
     }
 }

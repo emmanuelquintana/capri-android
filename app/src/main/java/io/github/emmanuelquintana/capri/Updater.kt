@@ -52,6 +52,7 @@ object Updater {
         val public = latestSpanish()?.let { r -> localNotes(context, r)?.let { r.copy(notes = it) } ?: r }
         // (Emma's phones only, once unlocked) her beta channel: its build when it's the newest of the two
         val beta = Beta.latest(context) ?: return public
+        if (public == null) problem = null // the beta answered
         return if (public == null || isNewer(beta.tag, public.version)) beta else public
     }
 
@@ -74,29 +75,52 @@ object Updater {
         null
     }
 
-    private fun latestSpanish(): Release? = try {
-        val conn = URL("https://api.github.com/repos/$REPO/releases/latest").openConnection() as HttpURLConnection
-        conn.setRequestProperty("Accept", "application/vnd.github+json")
-        conn.setRequestProperty("User-Agent", "Capri-Android")
-        conn.connectTimeout = 10000
-        conn.readTimeout = 15000
-        if (conn.responseCode != 200) null
-        else {
-            val json = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
-            val assets = json.optJSONArray("assets")
-            var found: Release? = null
-            for (i in 0 until (assets?.length() ?: 0)) {
-                val a = assets!!.getJSONObject(i)
-                if (a.optString("name").endsWith(".apk")) {
-                    found = Release(json.optString("tag_name"), a.optString("browser_download_url"), a.optLong("size"), json.optString("html_url"), plain(json.optString("body")), sha256 = a.optString("digest").removePrefix("sha256:"))
-                    break
+    /**
+     * Why the last check found nothing: null when it answered (even "nothing newer"), "http <code>"
+     * when GitHub refused (403 = too many checks from this connection, for a while), "none" when no
+     * published version has an APK, "offline" when it never got an answer.
+     */
+    @Volatile var problem: String? = null
+
+    /**
+     * (1.15.4) The repo also holds the iOS releases (tag ios-v…), and GitHub's "latest" is simply
+     * the newest one published: whenever the iOS one came out last, "latest" had no APK and the
+     * check said «sin conexión» though the phone was online. Now the newest list is read and the
+     * first public release that is Android's (tag v…, with an APK) is the one.
+     */
+    private fun latestSpanish(): Release? {
+        problem = null
+        return try {
+            val conn = URL("https://api.github.com/repos/$REPO/releases?per_page=30").openConnection() as HttpURLConnection
+            conn.setRequestProperty("Accept", "application/vnd.github+json")
+            conn.setRequestProperty("User-Agent", "Capri-Android")
+            conn.connectTimeout = 10000
+            conn.readTimeout = 15000
+            if (conn.responseCode != 200) {
+                problem = "http ${conn.responseCode}"
+                Diag.add("W", "update check: HTTP ${conn.responseCode}")
+                return null
+            }
+            val list = org.json.JSONArray(conn.inputStream.bufferedReader().use { it.readText() })
+            for (r in 0 until list.length()) {
+                val json = list.getJSONObject(r)
+                val tag = json.optString("tag_name")
+                if (json.optBoolean("draft") || json.optBoolean("prerelease") || !Regex("^v\\d").containsMatchIn(tag)) continue
+                val assets = json.optJSONArray("assets") ?: continue
+                for (i in 0 until assets.length()) {
+                    val a = assets.getJSONObject(i)
+                    if (a.optString("name").endsWith(".apk")) {
+                        return Release(tag, a.optString("browser_download_url"), a.optLong("size"), json.optString("html_url"), plain(json.optString("body")), sha256 = a.optString("digest").removePrefix("sha256:"))
+                    }
                 }
             }
-            found
+            problem = "none"
+            null
+        } catch (e: Exception) {
+            problem = "offline"
+            Diag.add("W", "update check: ${e.message}")
+            null
         }
-    } catch (e: Exception) {
-        Diag.add("W", "update check: ${e.message}")
-        null
     }
 
     /**

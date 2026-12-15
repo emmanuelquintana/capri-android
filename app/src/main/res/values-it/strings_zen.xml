@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zen_title">Modalità Zen</string>
+    <string name="zen_how">La modalità Zen si accende solo quando vuoi tu: conto quante volte sblocchi il telefono e, se scegli delle app da lasciare in pace, ti avviso quando ne apri una. Spenta, non conto né controllo nulla. Solo su questo telefono.</string>
+    <string name="zen_dur_30">30 min</string>
+    <string name="zen_dur_60">1 h</string>
+    <string name="zen_dur_120">2 h</string>
+    <string name="zen_dur_none">Finché non la spengo</string>
+    <string name="zen_off">Spegni modalità Zen</string>
+    <string name="zen_apps">App da evitare (%1$d)</string>
+    <string name="zen_perm">Concedi accesso all\'utilizzo</string>
+    <string name="zen_perm_how">Per avvisarti quando apri un\'app della tua lista, Android ha bisogno dell\'«Accesso all\'utilizzo» per Capri (un permesso speciale, nelle Impostazioni). Fino ad allora conto solo i tuoi sblocchi.</string>
+    <string name="zen_now_until">Attiva fino alle %1$s. Conto sblocchi e aperture.</string>
+    <string name="zen_now">Attiva. Conto sblocchi e aperture.</string>
+    <string name="zen_off_now">Spenta. Non conto nulla.</string>
+    <string name="zen_history">Ultimi 14 giorni: %1$d sblocchi · %2$d aperture di app da evitare · %3$d sessioni</string>
+    <string name="zen_streak">Serie di sessioni pulite: %1$d</string>
+    <string name="zen_channel">Modalità Zen</string>
+    <string name="zen_pick_title">App da evitare</string>
+    <string name="zen_notice_title">Modalità Zen</string>
+    <string name="zen_end_title">Modalità Zen terminata</string>
+    <string-array name="zen_veto_lines">
+        <item>%1$s? Siamo in modalità Zen, choom. Posalo.</item>
+        <item>Ah, di nuovo %1$s. La modalità Zen è ancora attiva, sai.</item>
+        <item>Hai aperto %1$s. Non ti giudico… conto e basta.</item>
+        <item>%1$s è nella tua lista. Respira e torna da me.</item>
+    </string-array>
+    <string-array name="zen_clean_lines">
+        <item>0 app evitate, %1$d sblocchi. Preem, choom. Questo è lo zen.</item>
+        <item>Non hai aperto nemmeno un\'app della tua lista. Bravo (%1$d sblocchi).</item>
+        <item>Zero app evitate, %1$d sblocchi. Sono orgogliosa di te.</item>
+    </string-array>
+    <string-array name="zen_dirty_lines">
+        <item>Hai aperto %1$d app della tua lista, %2$d sblocchi. La prossima volta va meglio.</item>
+        <item>Modalità Zen terminata: %1$d aperture dalla tua lista e %2$d sblocchi. Ci hai provato, comunque.</item>
+        <item>%1$d app della tua lista, %2$d sblocchi. Domani più pulito.</item>
+    </string-array>
+</resources>

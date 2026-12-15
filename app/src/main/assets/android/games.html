@@ -72,6 +72,20 @@
     .game__name { font-size: 17px; letter-spacing: 0.03em; text-transform: uppercase; }
     .game__how { font: 12px/1.3 var(--font-body, sans-serif); color: var(--paper-2, #cfcec5); }
     .game__rec { margin-top: 2px; font: 600 10px/1 var(--font-mono); letter-spacing: 0.12em; color: var(--g-green); text-transform: uppercase; }
+    .game__headline { margin: 8px 0 0; color: var(--g-cyan); letter-spacing: .08em; text-transform: uppercase; }
+    .hangman__word { margin: 18px 0 10px; padding: 14px 10px; border: 1px solid var(--g-cyan); color: var(--g-green); font: 700 clamp(22px, 7vw, 36px)/1.2 var(--font-mono); letter-spacing: .12em; text-align: center; min-height: 1.3em; }
+    .hangman__state, .hangman__used { font: 12px/1.4 var(--font-mono); color: var(--paper-2); }
+    .hangman__keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 14px 0; }
+    .hangman__keys .pill { min-width: 0; padding: 9px 0; color: var(--g-cyan); border-color: var(--g-cyan); }
+    .hangman__keys .pill:disabled { opacity: .3; }
+    .tetris__canvas { display: block; width: min(80vw, 240px); height: auto; margin: 12px auto; border: 1px solid var(--g-cyan); background: #090a0f; image-rendering: pixelated; }
+    .tetris__status { text-align: center; font: 12px/1.4 var(--font-mono); color: var(--paper-2); }
+    .tetris__controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .tetris__controls .pill { color: var(--g-cyan); border-color: var(--g-cyan); }
+    .pinball__canvas { display: block; width: min(82vw, 320px); height: auto; margin: 12px auto; border: 1px solid var(--g-cyan); background: #080a11; }
+    .pinball__status { text-align: center; font: 12px/1.4 var(--font-mono); color: var(--paper-2); }
+    .pinball__controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+    .pinball__controls .pill { color: var(--yellow); border-color: var(--yellow); min-height: 42px; }
     /* where she's looking before she decides (brain.js hesitation), and her whispered hint */
     .ttt__cell.is-eye { background: var(--g-panel) url(../capri/assets/capri/capri-face.png) center / 40% no-repeat; opacity: 0.55; animation: eye 520ms ease-in-out; }
     .chess__sq.is-eye { box-shadow: inset 0 0 0 3px rgba(54, 255, 122, 0.75); animation: eye 520ms ease-in-out; }
@@ -219,6 +233,28 @@
     .lights__cell:active { transform: scale(0.94); }
     .lights__cell.is-on { background: var(--g-panel) url(../capri/assets/capri/capri-face.png) center / 72% no-repeat; box-shadow: inset 0 0 0 2px var(--g-green), 0 0 14px rgba(54, 255, 122, 0.55); animation: pop 200ms ease-out; }
     .lights__cell:disabled { cursor: default; }
+    /* (1.16.0) the menu's sections (folded on a tap), the NUEVO mark, Sudoku mini */
+    .grp { margin: 16px 0 0; }
+    .grp__head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 2px; background: none; border: 0; border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--g-cyan); font: 600 12px/1 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; text-align: left; }
+    .grp__title { flex: 1; min-width: 0; }
+    .grp__count { color: var(--paper-2); opacity: 0.7; letter-spacing: 0.08em; }
+    .grp__arrow { color: var(--yellow); font-size: 14px; width: 14px; text-align: center; }
+    .grp__body { margin-top: 10px; }
+    .grp.is-folded .grp__body { display: none; }
+    .game__new { position: absolute; top: 9px; right: 12px; font: 700 9px/1 var(--font-mono); letter-spacing: 0.14em; color: var(--g-green); text-shadow: 0 0 8px var(--g-green); }
+    .sudoku { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; width: min(100%, 340px); margin: 10px auto; padding: 2px; background: rgba(0, 240, 255, 0.25); box-sizing: border-box; }
+    .sudoku__cell { aspect-ratio: 1; min-height: 40px; padding: 0; border: 0; background: var(--g-panel); color: var(--paper); font: 700 clamp(18px, 6vw, 26px)/1 var(--font-mono); }
+    .sudoku__cell.is-given { color: var(--g-cyan); background: #14131c; }
+    .sudoku__cell.is-sel { background: rgba(252, 238, 8, 0.2); box-shadow: inset 0 0 0 2px var(--yellow); }
+    .sudoku__cell.is-wrong { color: var(--g-red); text-shadow: 0 0 8px var(--g-red); }
+    .sudoku__cell.is-note { font: 600 9px/1.15 var(--font-mono); letter-spacing: 0.04em; color: var(--paper-2); word-break: break-all; }
+    .sudoku__cell.is-rb { box-shadow: inset 0 -2px 0 var(--g-cyan); }
+    .sudoku__cell.is-cr { box-shadow: inset -2px 0 0 var(--g-cyan); }
+    .sudoku__cell.is-rb.is-cr { box-shadow: inset -2px -2px 0 var(--g-cyan); }
+    .sudoku__cell:disabled { opacity: 0.9; }
+    .sudoku__pad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: min(100%, 340px); margin: 8px auto 0; }
+    .sudoku__key { padding: 12px 0; text-align: center; color: var(--g-cyan); border-color: var(--g-cyan); }
     @media (prefers-reduced-motion: reduce) { .lights__cell.is-on { animation: none; } }
     @media (prefers-reduced-motion: reduce) { .card, .her img.is-new, .rps__hand.is-pop, .ttt__cell.is-o, .her-body.is-new, body::before { animation: none; } .stamp { animation: none; opacity: 0; } }
   </style>

@@ -167,7 +167,7 @@ export function streaming({ cfg, setConfig }) {
     busy = true;
     next = Date.now() + lookInterval(c.streamIntervalSec, c.provider, 45);
     try {
-      const snap = await window.host.lookSnap();
+      const snap = await window.host.lookSnap({ auto: true });
       if (!snap?.ok || snap.id === 'blind') return;
       if (look) look.lastAt = Date.now();
       const res = await window.host.lookSay({

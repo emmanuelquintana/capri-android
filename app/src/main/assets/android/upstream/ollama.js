@@ -86,7 +86,7 @@ function warm(model) {
 
 // Her answer, streamed: onDelta(piece) as it comes, resolves with all of it.
 async function chat({ model, messages }, onDelta, signal) {
-  // cloud models think before they answer, and that counts in num_predict: kept short, with room for it
+  // cloud models think before they answer, and that counts in num_predict: room for it, and for a long answer (code, a file)
   const thinks = isCloud(model) && known.get(model)?.thinking;
   const res = await fetch(`${base()}/api/chat`, {
     method: 'POST',
@@ -97,7 +97,9 @@ async function chat({ model, messages }, onDelta, signal) {
       stream: true,
       keep_alive: '15m', // she stays loaded while you chat
       ...(thinks && { think: 'low' }),
-      options: { temperature: 0.85, num_predict: thinks ? 1200 : 240 },
+      // (1.16.x) an answer of code or a file was cut at 240 tokens; and a long message of yours is read whole (num_ctx:
+      // Ollama cuts a longer prompt from its start, her persona first)
+      options: { temperature: 0.85, num_predict: 4096, num_ctx: 16384 },
     }),
     signal,
   });

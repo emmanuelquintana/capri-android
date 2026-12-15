@@ -26,6 +26,8 @@ class CapriNotifications : NotificationListenerService() {
     private val main = Handler(Looper.getMainLooper())
     private var sessions: MediaSessionManager? = null
     private val controllers = mutableListOf<MediaController>()
+    /** Guards [controllers]: the main thread writes it, worker threads read a copy (see [snapshot]). */
+    private val lock = Any()
     private var lastMedia = ""
 
     private val changed = MediaSessionManager.OnActiveSessionsChangedListener { list -> watch(list ?: emptyList()) }
@@ -51,15 +53,19 @@ class CapriNotifications : NotificationListenerService() {
 
     override fun onListenerDisconnected() {
         sessions?.removeOnActiveSessionsChangedListener(changed)
-        controllers.forEach { it.unregisterCallback(callback) }
-        controllers.clear()
+        synchronized(lock) {
+            controllers.forEach { it.unregisterCallback(callback) }
+            controllers.clear()
+        }
         if (instance === this) instance = null
     }
 
     private fun watch(list: List<MediaController>) {
-        controllers.forEach { it.unregisterCallback(callback) }
-        controllers.clear()
-        list.forEach { it.registerCallback(callback, main); controllers.add(it) }
+        synchronized(lock) {
+            controllers.forEach { it.unregisterCallback(callback) }
+            controllers.clear()
+            list.forEach { it.registerCallback(callback, main); controllers.add(it) }
+        }
         publishMedia()
     }
 
@@ -118,6 +124,84 @@ class CapriNotifications : NotificationListenerService() {
         c.sessionActivity?.let { runCatching { it.send() }.onSuccess { return true } }
         val intent = packageManager.getLaunchIntentForPackage(c.packageName) ?: return false
         startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+        return true
+    }
+
+    // ---- Any music app's MediaSession, by package (used by MusicSession.kt). Safe to call from worker threads. ----
+
+    /** A copy of the controllers at this moment, safe from any thread. */
+    private fun snapshot(): List<MediaController> = synchronized(lock) { controllers.toList() }
+
+    /** The session of [pkg]: the one that plays now, else the first one of that app; null when it has none. */
+    fun controllerFor(pkg: String): MediaController? {
+        val mine = snapshot().filter { it.packageName == pkg }
+        return mine.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING } ?: mine.firstOrNull()
+    }
+
+    /** What [pkg] plays now as { id, title, artist, duration, position, playing, image, canSeek }; {} when no session. */
+    fun stateFor(pkg: String): JSONObject {
+        val c = controllerFor(pkg) ?: return JSONObject()
+        val meta = c.metadata
+        val state = c.playbackState
+        val title = meta?.getString(MediaMetadata.METADATA_KEY_TITLE) ?: meta?.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE) ?: ""
+        val artist = meta?.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: meta?.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE) ?: ""
+        val mediaId = meta?.getString(MediaMetadata.METADATA_KEY_MEDIA_ID)
+        // METADATA_KEY_DURATION is 0 when the app does not say
+        val duration = meta?.getLong(MediaMetadata.METADATA_KEY_DURATION)?.coerceAtLeast(0L) ?: 0L
+        val playing = state?.state == PlaybackState.STATE_PLAYING || state?.state == PlaybackState.STATE_BUFFERING
+        val canSeek = state != null && (state.actions and PlaybackState.ACTION_SEEK_TO) != 0L
+        return JSONObject()
+            .put("id", mediaId?.takeIf { it.isNotBlank() } ?: "$title|$artist")
+            .put("title", title)
+            .put("artist", artist)
+            .put("duration", duration)
+            .put("position", positionNow(state, duration))
+            .put("playing", playing)
+            .put("image", "")
+            .put("canSeek", canSeek)
+    }
+
+    /**
+     * The position right now: the last reported one, moved on by the time since it was reported while playing
+     * (at the playback speed), never past the duration when it is known, never below 0.
+     */
+    private fun positionNow(state: PlaybackState?, duration: Long): Long {
+        if (state == null) return 0L
+        var position = state.position
+        if (state.state == PlaybackState.STATE_PLAYING && state.playbackSpeed > 0f && state.lastPositionUpdateTime > 0L) {
+            val elapsed = android.os.SystemClock.elapsedRealtime() - state.lastPositionUpdateTime
+            position += (elapsed * state.playbackSpeed).toLong()
+        }
+        if (duration > 0L) position = position.coerceAtMost(duration)
+        return position.coerceAtLeast(0L)
+    }
+
+    /**
+     * Sends [action] to [pkg]'s session: play, pause, toggle, next, previous, stop, seek (to [ms]) or rewind (10 s back).
+     * Seek and rewind need the app to allow seeking. Returns false when it could not be sent.
+     */
+    fun controlFor(pkg: String, action: String, ms: Long): Boolean {
+        val c = controllerFor(pkg) ?: return false
+        val t = c.transportControls ?: return false
+        val state = c.playbackState
+        val canSeek = state != null && (state.actions and PlaybackState.ACTION_SEEK_TO) != 0L
+        when (action) {
+            "play" -> t.play()
+            "pause" -> t.pause()
+            "toggle" -> if (state?.state == PlaybackState.STATE_PLAYING) t.pause() else t.play()
+            "next" -> t.skipToNext()
+            "previous" -> t.skipToPrevious()
+            "stop" -> t.stop()
+            "seek" -> {
+                if (!canSeek) return false
+                t.seekTo(ms.coerceAtLeast(0L))
+            }
+            "rewind" -> {
+                if (!canSeek) return false
+                t.seekTo((positionNow(state, 0L) - 10_000L).coerceAtLeast(0L))
+            }
+            else -> return false
+        }
         return true
     }
 

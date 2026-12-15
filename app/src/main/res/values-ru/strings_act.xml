@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="act_t_class">Занятие</string>
+    <string name="act_t_study">Учёба</string>
+    <string name="act_t_work">Работа</string>
+    <string name="act_t_gym">Спортзал</string>
+    <string name="act_t_focus">Концентрация</string>
+    <string name="act_t_other">Другое</string>
+    <string name="act_title">Твои занятия</string>
+    <string name="act_how">Занятия, учёба, работа, спортзал или концентрация: дни и время. В режиме помодоро я предупрежу о начале, о каждой смене фокуса и перерыва и о конце. Всё остаётся на твоём телефоне.</string>
+    <string name="act_kind_title">Какой это вид занятия?</string>
+    <string name="act_other_name">Название занятия</string>
+    <string name="act_length">Длительность в минутах</string>
+    <string name="act_length_title">Сколько длится?</string>
+    <string name="act_no_length">Без длительности</string>
+    <string name="act_pomo_title">Режим помодоро</string>
+    <string name="act_pomo_how">Блоки фокуса и перерывы. Поставь перерыв 0, чтобы не использовать помодоро.</string>
+    <string name="act_pomo_focus">Фокус (мин)</string>
+    <string name="act_pomo_break">Перерыв (мин)</string>
+    <string name="act_pomo_none">Без помодоро</string>
+    <string name="act_add">Добавить занятие</string>
+    <string name="act_edit">Изменить занятие</string>
+    <string name="act_now">Начать сейчас</string>
+    <string name="act_now_stop">Стоп</string>
+    <string name="act_now_on">Помодоро идёт. Я скажу при каждой смене.</string>
+    <string name="act_now_channel">Идущий таймер</string>
+    <string name="act_now_focus">Фокус · %1$s</string>
+    <string name="act_now_break">Перерыв</string>
+    <string name="act_now_next_break">Дальше: перерыв</string>
+    <string name="act_now_next_focus">Дальше: фокус</string>
+    <string name="act_start_title">▶ Начинаем: %1$s</string>
+    <string name="act_start_pomo">Фокус %1$d мин, затем перерыв %2$d мин. Ты справишься, choom.</string>
+    <string name="act_start_text">%1$d мин. Без отвлечений.</string>
+    <string name="act_focus_title">🎯 Фокус: %1$s</string>
+    <string name="act_focus_text">%1$d мин фокуса. Вперёд.</string>
+    <string name="act_break_title">☕ Перерыв</string>
+    <string name="act_break_text">%1$d мин. Встань, попей воды.</string>
+    <string name="act_end_title">🏁 Готово: %1$s</string>
+    <string name="act_end_text">Молодец, %1$s! Ты сделал это.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- カプリのポモドーロ（PomodoroWidget.kt、Agenda.kt）: 2x1のウィジェットと、活動の「おやすみモード」の選択 -->
+    <string name="pw_label">カプリのポモドーロ</string>
+    <string name="pw_desc">ホーム画面で集中と休憩のブロックを見られます。カウントダウン付きで、始めたり止めたりできます。</string>
+    <string name="pw_start">開始</string>
+    <string name="pw_stop">停止</string>
+    <string name="pw_ready">集中する準備はできてるよ</string>
+    <string name="pw_next">次: %1$s（%2$s）</string>
+    <string name="pw_none">予定はないよ</string>
+    <string name="pw_focus">集中</string>
+    <string name="pw_break">休憩</string>
+    <string name="pw_going">進行中</string>
+    <string name="pw_dnd_title">集中中は携帯の通知を静かにする</string>
+    <string name="pw_dnd_how">集中ブロックの間は、優先度の高い通知だけを通します。終わると元の設定に戻ります。</string>
+    <string name="pw_dnd_need_title">許可が必要です</string>
+    <string name="pw_dnd_need_how">「おやすみモード」を変えるには Android の許可が必要です。次の画面でカプリを有効にして戻ってください。</string>
+    <string name="pw_dnd_open">設定を開く</string>
+</resources>

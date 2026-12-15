@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sueño de Capri (SleepWidget.kt): dos botones grandes y una línea de cómo va la noche -->
+    <string name="wsl_label">Sueño de Capri</string>
+    <string name="wsl_desc">Duerme con ella, y dile cuando despiertes, desde tu pantalla de inicio.</string>
+    <string name="wsl_go">A dormir</string>
+    <string name="wsl_woke">Ya desperté</string>
+    <string name="wsl_sleeping">Durmiendo desde las %1$s</string>
+    <string name="wsl_idle">Modo sueño, cuando quieras.</string>
+</resources>

@@ -53,7 +53,7 @@ const MEDIA_ASK = [
 const MUSIC_WORD = /musi|chanson|song|track|titre|morceau|spotify|canci|faixa|песн|музык|трек/i;
 // "put X on Spotify", "mets X sur Spotify", "pon X en Spotify", "coloca X no Spotify", "включи X в Spotify"
 const SPOTIFY_ASK = /(?:play|put on|put|mets|joue|lance|écoute|pon|toca|reproduce|coloca|toque|включи|поставь)\s+(?:moi\s+|me\s+)?(.+?)\s+(?:on|sur|en|no|na|в)\s+spotify/i;
-const MUSIC_SERVICE = /^(?:capri,?\s+)?(?:busca(?:r|me)?|play|search(?: for)?|pon(?:me)?|toca|reproduce|mets|cherche|procura|bota)\s+(.+?)\s+(?:en|on|sur|no|na)\s+(tidal|deezer)[.!?]*$/iu;
+const MUSIC_SERVICE = /^(?:capri,?\s+)?(?:busca(?:r|me)?|play|search(?: for)?|pon(?:me)?|toca|reproduce|mets|cherche|procura|bota)\s+(.+?)\s+(?:en|on|sur|no|na|in|su|auf|в)\s+(tidal|deezer|youtube\s*music|yt\s*music|apple\s*music|applemusic|amazon\s*music|amazon)[.!?]*$/iu;
 const LIBRARY_SEARCH = /^(?:capri,?\s+)?(?:busca(?:r|me)?|search(?: for)?|find|cherche|procura|such(?:e)?|cerca)\s+(?:(?:la|una|a|the|une|uma)\s+)?(?:canci[oó]n|song|track|chanson|musik|m[uú]sica|brano)\s+(.+?)[.!?]*$/iu;
 const MEDIA_ACTIONS = new Set(MEDIA_ASK.map(([action]) => action));
 // "mets Bohemian Rhapsody sur YouTube", "play Daft Punk on youtube"
@@ -523,6 +523,9 @@ export class Chat {
     // (after a reminder: "recuérdame apagar la luz" is that) (1.14.0) her house, said plainly: the lights, the fan, the AC, the TV, the blinds (home.js)
     const house = window.dev?.home?.asked?.(text);
     if (house) return house;
+    // (1.14.0) "hazme un addon de Minecraft con una espada de fuego": she builds it with your AI (minecraft.js)
+    const mc = window.dev?.minecraft?.asked?.(text);
+    if (mc) return mc;
     // (1.14.0) "llama a mamá", typed: the same as said (listen.js placeCall)
     if (window.dev?.callFromText && count <= 10 && parseCall(text)) return { kind: 'call', text };
     // (1.14.0) an alarm or a timer, typed: the phone's clock app (listen.js placeClock)
@@ -546,7 +549,12 @@ export class Chat {
     }
     if (PICK_ASK.test(text.trim())) return { kind: 'music-pick' };
     const service = MUSIC_SERVICE.exec(text.trim());
-    if (service) return { kind: 'music-search', song: songOf(service[1]), service: service[2].toLowerCase() };
+    // (1.14.0) "en YouTube Music" / "en Apple Music": the id the host knows (musicLink, MusicApps.kt)
+    if (service) {
+      const name = service[2].toLowerCase();
+      const id = /youtube|yt/.test(name) ? 'ytmusic' : /apple/.test(name) ? 'applemusic' : /amazon/.test(name) ? 'amazon' : name;
+      return { kind: 'music-search', song: songOf(service[1]), service: id };
+    }
     const library = LIBRARY_SEARCH.exec(text.trim());
     if (library) return { kind: 'music-search', song: songOf(library[1]) };
     const media = MEDIA_ASK.find(([, re]) => re.test(text))?.[0];
@@ -733,6 +741,7 @@ export class Chat {
   async doNow(asked) {
     if (asked.kind === 'pc') return this.pcNow(asked);
     if (asked.kind === 'home') return window.dev.home.run(asked);
+    if (asked.kind === 'minecraft') return window.dev.minecraft.run(asked); // (1.14.0) minecraft.js
     if (asked.kind === 'call') return window.dev.callFromText(asked.text, this.brain.lang);
     if (asked.kind === 'clock') return window.dev.clockFromText(asked.text, this.brain.lang);
     const { t } = this;
@@ -823,7 +832,8 @@ export class Chat {
     if (asked.kind === 'music-search') {
       const ok = asked.service ? await this.host.musicExternal?.(asked.service, asked.song) :
         await this.host.musicRequest?.(asked.song, false);
-      return ok ? { line: asked.service ? `${asked.service === 'tidal' ? 'TIDAL' : 'Deezer'} · ${asked.song}` : asked.song, face: 'laugh' } : null;
+      const names = { tidal: 'TIDAL', deezer: 'Deezer', ytmusic: 'YouTube Music', applemusic: 'Apple Music', amazon: 'Amazon Music' };
+      return ok ? { line: asked.service ? `${names[asked.service] || asked.service} · ${asked.song}` : asked.song, face: 'laugh' } : null;
     }
     if (asked.kind === 'play') {
       // what came before an "and" first ("ouvre discord et…"), unless it's YouTube, where the song goes anyway
@@ -832,7 +842,7 @@ export class Chat {
       // "joue à Brawlhalla" is a game, "lance spotify" an app; anything else, a song
       const game = await this.host.findLaunch(asked.song);
       // (1.10.0, Android: your songs in Spotify if you chose it) (1.13.4: or in any other music app you chose: 'app')
-      const spotify = ['spotify', 'app'].includes(this.host.musicApp?.());
+      const spotify = ['spotify', 'app', 'ytmusic', 'applemusic', 'tidal', 'amazon'].includes(this.host.musicApp?.());
       let then;
       if (game && ['steam', 'epic', 'app', 'file'].includes(game.kind) && !game.risky) then = await this.openNow(game);
       else if (await this.host.musicRequest?.(asked.song, true)) then = { line: asked.song, face: 'laugh' };
@@ -971,7 +981,7 @@ export class Chat {
   async playOn(song, answer) {
     if (await this.host.musicRequest?.(song, true)) return this.addLine(answer, song, 'laugh');
     // (1.13.4) the music app you chose is never skipped for YouTube
-    if (this.host.musicApp?.() === 'app' && await this.host.music?.(song)) return this.addLine(answer, song, 'laugh');
+    if (['app', 'ytmusic', 'applemusic', 'tidal', 'amazon'].includes(this.host.musicApp?.()) && await this.host.music?.(song)) return this.addLine(answer, song, 'laugh');
     const done = await this.youtube(song, this.host.musicApp?.() === 'ytmusic');
     if (done) this.addLine(answer, done.line, done.face);
   }

@@ -1,0 +1,4 @@
+▁HE Y ▁CA P RI :2.0 #0.05 @hey_capri
+▁O K ▁CA P RI :2.0 #0.05 @ok_capri
+▁HI ▁CA P RI :2.0 #0.05 @hi_capri
+▁CA P RI :2.0 #0.05 @capri
