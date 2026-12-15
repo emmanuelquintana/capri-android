@@ -4,13 +4,10 @@ name: Frases de voz 9.4.0
 # Fish Audio: de siempre en sus familias y nuevas de reacción a lo que ve (look.*) y del temporizador (focus.*),
 # comprobadas con Whisper. Publica la pre-release NUEVA capri-voz-9.4.0 (la 9.3.0 no se toca, así las versiones que
 # ya apuntan a ella siguen comprobando sus mismos bytes).
-# Se lanza a mano (workflow_dispatch) o con un push a la rama de trabajo que toque este archivo o su tabla.
+# GRABADA el 2026-12-15 (capri-voz-9.4.0): un canal publicado nunca se vuelve a subir, por eso ya no corre con un push.
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-12dqww]
-    paths: [tools/voz/frases_9_4_0.py, .github/workflows/voz-9-4-0.yml]
 
 permissions:
   contents: write
