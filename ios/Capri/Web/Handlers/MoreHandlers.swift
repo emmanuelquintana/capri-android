@@ -189,13 +189,15 @@ enum SleepStore {
 
     /// Buenas noches: la noche empieza ahora; la alarma a `alarmMs` (epoch en ms), o ninguna (0).
     static func start(alarmMs: Double) async -> Bool {
+        let startMs = Date().timeIntervalSince1970 * 1000
         lock.lock()
         var saved = load()
         saved["on"] = true
-        saved["start"] = Date().timeIntervalSince1970 * 1000
+        saved["start"] = startMs
         saved["alarm"] = alarmMs
         save(saved)
         lock.unlock()
+        WidgetSync.sleep(on: true, startMs: startMs)
 
         if alarmMs > 0 {
             let seconds = alarmMs / 1000 - Date().timeIntervalSince1970
@@ -210,6 +212,8 @@ enum SleepStore {
     /// Por la mañana: la alarma se quita y la noche se guarda. Nil si la noche no estaba encendida.
     static func stop() -> [String: Any]? {
         LocalNotice.cancel(alarmID)
+        // antes de tomar `lock` (WidgetSync no lo toca): la noche queda apagada para el widget
+        WidgetSync.sleep(on: false, startMs: 0)
         lock.lock()
         defer { lock.unlock() }
         var saved = load()

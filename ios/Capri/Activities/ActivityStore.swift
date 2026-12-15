@@ -18,6 +18,8 @@ enum ActivityDefaults {
     static let notificationIds = "capri.activities.notificationIds"
     /// Bandera de foco: true mientras corre un bloque de foco (programado o «Empezar ahora»).
     static let focusOn = "focusOn"
+    /// Lo último que empezaste con «Empezar ahora» (el widget de Pomodoro lo vuelve a empezar; Agenda.lastKind).
+    static let lastKind = "capri.activities.lastKind"
     /// Como Agenda.kt: lo terminado que se guarda, lo más nuevo.
     static let maxLog = 400
     /// Avisos pendientes que se programan (iOS admite 64 por app; dejamos hueco para el aviso del domingo y el modo zen).
@@ -61,6 +63,15 @@ enum ActivityListStore {
               let activity = Activity(json: inner) else { return nil }
         let started = Date(timeIntervalSince1970: (object["s"] as? Double ?? 0) / 1000)
         return ActivityRush(activity: activity, started: started)
+    }
+
+    /// Lo último que empezaste con «Empezar ahora» (sin clase ni gym: como Agenda.lastKind; por defecto, Concentrarse).
+    static func lastKind(_ defaults: UserDefaults = .standard) -> ActivityKind {
+        guard let raw = defaults.string(forKey: ActivityDefaults.lastKind),
+              let kind = ActivityKind(rawValue: raw), kind != .lesson, kind != .gym else {
+            return .focus
+        }
+        return kind
     }
 
     static func saveRush(_ rush: ActivityRush?, _ defaults: UserDefaults = .standard) {
@@ -138,6 +149,7 @@ final class ActivityStore: ObservableObject {
                                 breakMinutes: pomodoro ? 5 : 0)
         rush = ActivityRush(activity: activity, started: now)
         ActivityListStore.saveRush(rush, defaults)
+        defaults.set(kind.rawValue, forKey: ActivityDefaults.lastKind)
         await planNotifications(askIfNeeded: true, now: now)
         publishFocus(now: now)
     }
@@ -199,6 +211,8 @@ final class ActivityStore: ObservableObject {
     private func publishFocus(now: Date) {
         let on = ActivityPlanner.focusing(activities, rush: rush.map { (activity: $0.activity, started: $0.started) }, now: now, calendar: calendar)
         defaults.set(on, forKey: ActivityDefaults.focusOn)
+        // el widget de Pomodoro se redibuja si cambió lo que está en marcha (WidgetSync solo escribe si cambió)
+        WidgetSync.activities(now: now)
         guard on != lastFocus else { return }
         lastFocus = on
         CapriBridge.shared.emit("focus:set", ["on": on])

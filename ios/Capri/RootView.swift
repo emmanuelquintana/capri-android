@@ -61,6 +61,8 @@ struct RootView: View {
     @State private var showWelcome = OnboardingView.shouldShow
     /// La oferta del oído neuronal («Oye Capri»), una vez al abrir si aún no lo tiene.
     @State private var showEarsOffer = false
+    /// Aviso breve tras una acción de un widget (capri://…, WidgetLinks.swift).
+    @State private var widgetNotice: String?
     @EnvironmentObject private var appModel: AppModel
     /// Volver a la app: el modo zen cuenta la vuelta y las actividades anotan lo que terminó (Activities/).
     @Environment(\.scenePhase) private var scenePhase
@@ -92,6 +94,27 @@ struct RootView: View {
             NewsBell()
                 .padding(.top, 4)
                 .padding(.trailing, 12)
+        }
+        // el aviso de un botón de widget: discreto, arriba, se quita solo
+        .overlay(alignment: .top) {
+            if let widgetNotice {
+                Text(widgetNotice)
+                    .font(HudFont.body(14))
+                    .foregroundStyle(Hud.paper)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .hudPlate(frame: Hud.cyan, fill: Hud.ink2)
+                    .padding(.top, 56)
+                    .padding(.horizontal, 24)
+                    .transition(.opacity)
+            }
+        }
+        // iOS: capri://… lo mandan los botones de los widgets (WidgetLinks.swift); no hay otro esquema de la app
+        .onOpenURL { url in
+            WidgetLinks.handle(url) { text in
+                showWidgetNotice(text)
+            }
         }
         .onChange(of: navigator.requestedTab) { _, tab in
             guard let tab else { return }
@@ -129,6 +152,17 @@ struct RootView: View {
             Button("No, gracias", role: .cancel) { EarsController.shared.offerNever() }
         } message: {
             Text("Capri ya puede oír su nombre sin que toques nada: dile «Oye Capri» con el chat abierto. Hay que bajar unos modelos con Wi-Fi (unos \(max(EarsController.shared.needMb, 1)) MB). ¿Lo bajo?")
+        }
+    }
+
+    /// Muestra `text` unos segundos (el aviso de un widget).
+    private func showWidgetNotice(_ text: String) {
+        withAnimation { widgetNotice = text }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            if widgetNotice == text {
+                withAnimation { widgetNotice = nil }
+            }
         }
     }
 
