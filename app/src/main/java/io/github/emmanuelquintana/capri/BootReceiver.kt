@@ -13,6 +13,7 @@ class BootReceiver : BroadcastReceiver() {
         UpdateJob.schedule(context) // her look for new versions, every few hours
         Agenda.plan(context) // your classes and your calendar: her next reminder (alarms don't survive a restart)
         Sleep.resume(context) // (1.11.0) her sleep mode's alarm, set again
+        Weekly.plan(context) // (Weekly.kt) «Tu semana»: the Sunday note's alarm, set again
         val wanted = Store(context).configFlag("startOnBoot", false)
         Watchdog.schedule(context)
         if (wanted && Settings.canDrawOverlays(context)) CapriService.start(context)

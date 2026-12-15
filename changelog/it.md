@@ -23,6 +23,10 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Messaggi lunghi e file:** scrivi o incolla testi molto più lunghi (codice incluso) e invia PDF e file di testo con più affidabilità; Capri può rispondere con file e codice completi e ti avvisa se qualcosa non si può leggere.
 - **Nuova conversazione a portata di mano:** un pulsante «＋» accanto al selettore delle conversazioni e un pulsante Tutorial che porta ai video di TikTok.
 - **Giochi in sezioni:** i minigiochi sono raggruppati in quattro sezioni comprimibili e arrivano Rompimuri, Volo neon e Mini Sudoku.
+- **La tua settimana con Capri:** ogni domenica alle 20 ti racconta com'è andata la settimana (sonno, focus e serie), e la vedi anche in Funzioni.
+- **Modalità studio:** invia un PDF o un file e Capri ti fa domande d'esame su di esso, con voto finale.
+- **Focus senza interruzioni:** durante un blocco di focus Capri sta zitta (e può silenziare le notifiche del telefono se lo permetti). Nuovo widget «Pomodoro di Capri» con conto alla rovescia.
+- **Esporta le conversazioni:** salvane una o tutte in Markdown, testo o JSON e condividile. Puoi anche fissare le conversazioni e raggrupparle in cartelle.
 
 - **🛠 Errori corretti**
 - **Pensieri spontanei:** Capri non inizia più una frase per interromperla a metà; aspetta una frase completa e lascia tempo sufficiente per terminarla.

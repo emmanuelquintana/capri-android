@@ -25,23 +25,32 @@ class ApkProvider : ContentProvider() {
     // (1.14.0) a Minecraft addon Capri made for you: content://<pkg>.apk/addons/<file>, read-only (Addons.kt)
     private fun isAddon(uri: Uri) = uri.pathSegments.firstOrNull() == "addons"
 
+    // (1.17.0) a conversation you exported (ChatExport.kt): content://<pkg>.apk/exports/<file>, read-only, for sharing
+    private fun isExport(uri: Uri) = uri.pathSegments.firstOrNull() == "exports"
+
     private fun addonFile(uri: Uri): File? {
         val segments = uri.pathSegments
         if (segments.size != 2) return null
         val name = segments[1]
-        if (!ADDON_NAME.matches(name) || name.contains("..")) return null
-        val dir = File(context!!.cacheDir, "addons")
+        val exp = isExport(uri)
+        if (!(if (exp) EXPORT_NAME else ADDON_NAME).matches(name) || name.contains("..")) return null
+        val dir = File(context!!.cacheDir, if (exp) "exports" else "addons")
         return File(dir, name).takeIf { it.isFile && it.canonicalPath.startsWith(dir.canonicalPath + File.separator) }
     }
 
     override fun getType(uri: Uri) = when {
+        isExport(uri) -> when (uri.lastPathSegment?.substringAfterLast('.')) {
+            "md" -> "text/markdown"
+            "json" -> "application/json"
+            else -> "text/plain"
+        }
         isAddon(uri) -> "application/octet-stream"
         uri.lastPathSegment == "photo.jpg" -> "image/jpeg"
         else -> "application/vnd.android.package-archive"
     }
 
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor {
-        if (isAddon(uri)) {
+        if (isAddon(uri) || isExport(uri)) {
             val f = addonFile(uri)
             if (f == null || mode.contains('w')) throw FileNotFoundException(uri.toString())
             return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY)
@@ -52,7 +61,7 @@ class ApkProvider : ContentProvider() {
     }
 
     override fun query(uri: Uri, projection: Array<out String>?, selection: String?, args: Array<out String>?, sort: String?): Cursor {
-        if (isAddon(uri)) {
+        if (isAddon(uri) || isExport(uri)) {
             val f = addonFile(uri)
             return MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)).apply {
                 if (f != null) addRow(arrayOf<Any>(f.name, f.length()))
@@ -75,5 +84,10 @@ class ApkProvider : ContentProvider() {
         fun addon(context: android.content.Context, file: String): Uri =
             Uri.Builder().scheme("content").authority("${context.packageName}.apk").appendPath("addons").appendPath(file).build()
         private val ADDON_NAME = Regex("^[A-Za-z0-9 ._-]+\\.(mcaddon|mcpack)$")
+        /** (1.17.0) a conversation's file name: letters of any language, digits, spaces and . _ ( ) - (no slashes) */
+        private val EXPORT_NAME = Regex("^[\\p{L}\\p{N} ._()-]+\\.(md|txt|json)$")
+        /** (1.17.0) the URI for a conversation you exported, in cacheDir/exports (ChatExport.kt) */
+        fun export(context: android.content.Context, file: String): Uri =
+            Uri.Builder().scheme("content").authority("${context.packageName}.apk").appendPath("exports").appendPath(file).build()
     }
 }

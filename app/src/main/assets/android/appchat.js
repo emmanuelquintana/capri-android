@@ -8,6 +8,7 @@ import { on, send } from './native.js';
 import { extraAsk } from './asks.js';
 import { clean as cleanMarks, mood } from '../capri/src/renderer/js/chat.js';
 import { LIMITS, storedText, fitHistory, parsePart, PartBuffer, RECEIVED, TOO_BIG, cleanKeepingCode } from './longtext.js';
+import { studyMode } from './study.js';
 
 // (1.16.x) her answer as she says it, but a code block in it stays as it was written (no `_`, `#` or `*` taken out of code)
 const clean = (text) => cleanKeepingCode(String(text).replace(/<think>[\s\S]*?(<\/think>|$)/g, ''), cleanMarks);
@@ -22,6 +23,9 @@ export function appChat({ lang }) {
   // (1.16.x) a long text written in numbered parts ("Parte 1/3:"…): kept until the last one comes
   const parts = new PartBuffer();
   const pick = (dict) => dict[lang()] || dict.en;
+  // (study) her exam over a document you shared (study.js): window.dev.study is also what share.js keeps the document in
+  const study = studyMode({ lang });
+  if (window.dev) window.dev.study = study;
   // (1.13.0) the live voice conversation (the Chat tab's call button) is on or off: her answers get short and spoken
   on('live:call', (msg = {}) => { window.capriLiveCall = Boolean(msg.on); });
   on('app:chat', (msg = {}) => {
@@ -44,7 +48,10 @@ export function appChat({ lang }) {
     if (chat && conv && conv !== window.capriConv) chat.history = await window.host.chatSwitch(conv).catch(() => chat.history);
     text = String(text).trim();
     // (1.11.7) her answer out loud too (chatvoice.js), not only written in the Chat tab
+    // (study) a line said first, when the exam ended on a message that wasn't an answer: it goes with her next answer
+    let lead = '';
     const reply = (line, face = 'smug', ok = true) => {
+      if (lead && ok && line) { line = lead + line; lead = ''; }
       send('appchat:reply', { id, text: String(line || '…'), face, ok });
       // (1.12.0) an answer that failed after her voice began its first sentences: her voice ends there
       if (!ok || !line) dev?.chatVoice?.end?.(`app-${id}`);
@@ -67,6 +74,13 @@ export function appChat({ lang }) {
       ? { name: String(attach.name), kind: String(attach.kind || 'file'), chars: text.length }
       : text.length > LIMITS.COUNT_FROM ? { name: 'pegado.txt', kind: 'text', chars: text.length } : null;
     if (!chat || !text) return reply('…', 'aside', false);
+    // (study) an answer to her question, "hazme preguntas", or a «sí» to her offer: the exam (study.js). Any other message
+    // leaves it, and she says so first. A file or a picture is never part of an exam.
+    if (!attach) {
+      const studied = await study.handle(text, { conv: window.capriConv, reply });
+      if (studied.handled) return;
+      if (studied.notice) lead = studied.notice;
+    }
     // (1.16.x) the quick things (a picture, a game, an app, music) are asked in short messages only: a long text or a file
     // is for her to read, and words in it ("make", "crear"…) are not orders
     const short = !attach && text.length <= 400;
@@ -121,7 +135,8 @@ export function appChat({ lang }) {
       // (what she already wrote stays her answer, even if the end of it didn't come)
       if (!res?.ok && clean(written)) res.ok = true, res.text = written;
       if (!res?.ok) return reply(res?.code === 'busy' ? chat.t?.swamped : res?.code === 'too_long' ? TOO_LONG[lang()] : chat.t?.failed || '…', 'wide', false);
-      const said = clean(res.text) || '…';
+      // (study) the summary of a document just shared is followed by her offer of exam questions
+      const said = (clean(res.text) || '…') + study.takeOffer(window.capriConv);
       chat.history.push({ role: 'user', content: storedText(text) }); // (a long one: its start, in your history)
       dev.chatVoiceSkip = true; chat.remember({ role: 'assistant', content: said }); dev.chatVoiceSkip = false; // (into your history too: chatlog.js; said by reply())
       reply(said, mood(said));

@@ -23,6 +23,10 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Tin nhắn dài và tệp:** viết hoặc dán văn bản dài hơn nhiều (cả mã) và gửi PDF, tệp văn bản đáng tin cậy hơn; Capri có thể trả lời bằng cả tệp và mã đầy đủ, và báo nếu không đọc được.
 - **Cuộc trò chuyện mới ngay tầm tay:** nút «＋» cạnh bộ chọn cuộc trò chuyện và nút Hướng dẫn dẫn tới các video TikTok.
 - **Trò chơi theo mục:** các trò chơi được gom thành bốn mục có thể thu gọn, và có thêm Phá gạch, Bay neon và Sudoku mini.
+- **Tuần của bạn cùng Capri:** mỗi Chủ nhật lúc 20:00 cô ấy kể tuần của bạn thế nào (giấc ngủ, tập trung và chuỗi ngày), xem trong Tính năng.
+- **Chế độ học:** gửi PDF hoặc tệp và Capri sẽ hỏi bạn như thi, có điểm ở cuối.
+- **Tập trung không bị làm phiền:** trong khối tập trung Capri im lặng (và có thể tắt thông báo điện thoại nếu bạn cho phép). Widget mới «Pomodoro của Capri» có đếm ngược.
+- **Xuất cuộc trò chuyện:** lưu một hoặc tất cả thành Markdown, văn bản hoặc JSON rồi chia sẻ. Bạn cũng có thể ghim cuộc trò chuyện và gom vào thư mục.
 
 - **🛠 Lỗi đã sửa**
 - **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.

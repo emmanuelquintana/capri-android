@@ -23,6 +23,10 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Long messages and files:** write or paste much longer texts (code included) and send PDFs and text files more reliably; Capri can answer with whole files and code and tells you if something can't be read.
 - **New conversation at hand:** a «＋» button next to the conversation picker, and a Tutorials button that takes you to the TikTok videos.
 - **Games in sections:** the minigames are grouped in four foldable sections, and Brick Breaker, Neon Flight and Mini Sudoku arrive.
+- **Your week with Capri:** every Sunday at 8 PM she tells you how your week went (sleep, focus and streaks), and you can see it in Features.
+- **Study mode:** send a PDF or file and Capri quizzes you on it, with a grade at the end.
+- **Distraction-free focus:** during a focus block Capri stays quiet (and can silence your phone's notifications if you allow it). New «Capri's Pomodoro» widget with a countdown.
+- **Export conversations:** save one or all as Markdown, text or JSON and share them. You can also pin conversations and group them in folders.
 
 - **🛠 Bugs fixed**
 - **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.

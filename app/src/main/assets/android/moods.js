@@ -346,12 +346,15 @@ export function moods({ cfg }) {
     const now = Date.now();
     if (!free()) return;
     if (cfg().moods === false) return;
+    // (Agenda.kt) during a focus block she keeps quiet: no bored spell, no thought of her own (focus.js)
     if (now >= bored.next && !bored.on) {
       bored.next = now + rand(...BORED_AFTER) * 60000;
+      if (dev.focus?.on()) return;
       return void bore();
     }
     if (now >= nextThought) {
       nextThought = now + rand(...THOUGHT_EVERY) * 60000;
+      if (dev.focus?.on()) return;
       return think();
     }
     if (now >= nextAct) {

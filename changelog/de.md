@@ -23,6 +23,10 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Lange Nachrichten und Dateien:** schreibe oder füge viel längere Texte ein (auch Code) und sende PDFs und Textdateien zuverlässiger; Capri kann mit ganzen Dateien und Code antworten und sagt Bescheid, wenn etwas nicht lesbar ist.
 - **Neue Unterhaltung griffbereit:** ein «＋»-Button neben der Unterhaltungsauswahl und ein Tutorials-Button zu den TikTok-Videos.
 - **Spiele in Bereichen:** die Minispiele sind in vier einklappbare Bereiche geordnet, dazu kommen Ausbruch, Neon-Flug und Mini-Sudoku.
+- **Deine Woche mit Capri:** jeden Sonntag um 20 Uhr erzählt sie dir, wie deine Woche war (Schlaf, Fokus und Serien); du findest sie auch unter Funktionen.
+- **Lernmodus:** sende ein PDF oder eine Datei und Capri stellt dir Prüfungsfragen dazu, mit Note am Ende.
+- **Fokus ohne Störung:** während eines Fokusblocks bleibt Capri still (und kann die Handy-Benachrichtigungen stummschalten, wenn du es erlaubst). Neues Widget «Capris Pomodoro» mit Countdown.
+- **Unterhaltungen exportieren:** speichere eine oder alle als Markdown, Text oder JSON und teile sie. Unterhaltungen lassen sich auch anheften und in Ordnern gruppieren.
 
 - **🛠 Behobene Fehler**
 - **Spontane Gedanken:** Capri beginnt keinen Satz mehr und bricht ihn ab; sie wartet auf einen vollständigen Satz und lässt genug Zeit zum Beenden.

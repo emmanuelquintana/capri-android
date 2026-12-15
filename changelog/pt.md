@@ -23,6 +23,10 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Mensagens longas e arquivos:** escreva ou cole textos bem mais longos (código incluído) e envie PDFs e arquivos de texto com mais confiabilidade; a Capri pode responder com arquivos e códigos completos e avisa se algo não puder ser lido.
 - **Nova conversa à mão:** botão «＋» ao lado do seletor de conversas e um botão de Tutoriais que leva aos vídeos do TikTok.
 - **Jogos em seções:** os minijogos agora estão em quatro seções recolhíveis e chegam Quebra-tijolos, Voo neon e Mini Sudoku.
+- **Sua semana com a Capri:** todo domingo às 20h ela conta como foi sua semana (sono, foco e sequências), e você vê em Funções.
+- **Modo estudo:** mande um PDF ou arquivo e a Capri faz perguntas de prova sobre ele, com nota no final.
+- **Foco sem interrupções:** durante um bloco de foco a Capri fica quieta (e pode silenciar as notificações do celular se você permitir). Novo widget «Pomodoro da Capri» com contagem regressiva.
+- **Exportar conversas:** salve uma ou todas em Markdown, texto ou JSON e compartilhe. Também dá para fixar conversas e agrupá-las em pastas.
 
 - **🛠 Erros corrigidos**
 - **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.

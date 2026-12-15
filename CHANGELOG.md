@@ -24,6 +24,10 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Mensajes largos y archivos:** escribe o pega textos mucho más largos (código incluido) y manda PDF y archivos de texto con más fiabilidad; Capri puede responder con archivos y código completos y te avisa si algo no se puede leer.
 - **Nueva conversación a mano:** botón «＋» junto al selector de conversaciones, y botón de Tutoriales que te lleva a los vídeos de TikTok.
 - **Juegos en secciones:** los minijuegos están agrupados en cuatro secciones plegables y llegan Rompe-muros, Vuelo neón y Sudoku mini.
+- **Tu semana con Capri:** cada domingo a las 20:00 te cuenta cómo fue tu semana (sueño, foco y rachas), y puedes verla en Funciones.
+- **Modo estudio:** manda un PDF o archivo y Capri te hace preguntas de examen sobre él, con nota al final.
+- **Foco sin interrupciones:** durante un bloque de foco Capri se calla (y puede silenciar las notificaciones del teléfono si lo permites). Nuevo widget «Pomodoro de Capri» con cuenta atrás.
+- **Exportar conversaciones:** guarda una o todas en Markdown, texto o JSON y compártelas. También puedes fijar conversaciones y agruparlas en carpetas.
 
 - **🛠️ Errores corregidos**
 - **Comentarios espontáneos:** Capri ya no empieza a decir una frase y la deja a medias; espera una oración completa y conserva tiempo suficiente para terminarla.

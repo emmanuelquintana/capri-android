@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekly_channel">Tu semana con Capri</string>
+    <string name="weekly_title">Tu semana</string>
+    <string name="weekly_notice_title">Tu semana con Capri</string>
+    <string name="weekly_how">Los últimos 7 días, solo en este teléfono: tu sueño, tus desbloqueos en zen, tu foco y tus rachas. Cada domingo a las 20:00 te lo cuento.</string>
+    <string name="weekly_remind">Avisarme cada domingo</string>
+    <string name="weekly_sleep_avg">Sueño medio: %1$s h</string>
+    <string name="weekly_sleep_none">Sin noches registradas esta semana.</string>
+    <string name="weekly_sleep_best">Mejor noche: %1$s h · peor: %2$s h</string>
+    <string name="weekly_zen_line">Desbloqueos: %1$d (%2$s al día) · sesiones zen limpias: %3$d de %4$d</string>
+    <string name="weekly_focus_line">Foco: %1$d min · actividades terminadas: %2$d · días activos: %3$d de 7</string>
+    <string name="weekly_kind_min">%1$s: %2$d min</string>
+    <string name="weekly_bars_title">Foco por día (min)</string>
+    <string name="weekly_streaks_title">Rachas</string>
+    <string name="weekly_k_act">Actividad</string>
+    <string name="weekly_k_sleep">Dormir 7 h o más</string>
+    <string name="weekly_k_zen">Zen limpio</string>
+    <string name="weekly_streak_row">🔥 %1$s: %2$s (mejor: %3$s)</string>
+    <string name="weekly_good">Esta semana dormiste %1$s h de media, enfocaste %2$d min, tu racha: %3$s. ¡Buen ritmo, choom!</string>
+    <string name="weekly_normal">Esta semana dormiste %1$s h de media, enfocaste %2$d min, tu racha: %3$s. Vamos bien.</string>
+    <string name="weekly_low">Esta semana dormiste %1$s h de media, enfocaste %2$d min, tu racha: %3$s. Semana tranquila; mañana empezamos de nuevo.</string>
+    <string name="weekly_nonight">Esta semana no te registré noches. Enfocaste %1$d min, tu racha: %2$s.</string>
+    <plurals name="weekly_days">
+        <item quantity="one">%d día</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+</resources>

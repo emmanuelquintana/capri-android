@@ -68,6 +68,7 @@ import { reactMode } from './reactmode.js';
 import { neuroDances } from './neuro.js';
 import { twins } from './twin.js';
 import { voiceLines } from './voicelines.js'; // (1.11.0) Capri Voice V8: her recorded phrases
+import { focusMode } from './focus.js'; // (Agenda.kt) a focus block of your activities: she keeps quiet meanwhile
 import { watchGpu } from './gpu.js'; // (before app.js builds her: her picture kept alive, 2D without WebGL)
 
 const llm = load('llm');
@@ -2181,6 +2182,7 @@ const UPDATE_LINES = {
   it: 'È uscita la mia versione {v}! Tocca la mia notifica o apri l’app per aggiornarmi.',
 };
 on('capri:update', ({ version, notes: news } = {}) => {
+  if (window.dev?.focus?.on()) return; // (during a focus block she keeps quiet: the notification still came)
   const line = (UPDATE_LINES[resolveLang(cfg.lang)] || UPDATE_LINES.en).replace('{v}', version || '');
   const firstNews = String(news || '').split('\n')[0].replace(/^• /, '');
   window.dev?.panel?.say({ kind: 'done', face: 'laugh', line, quote: firstNews, hold: 9000 });
@@ -2203,7 +2205,7 @@ const NEWS_LINES = {
 on('capri:news', ({ title } = {}) => {
   const dev = window.dev;
   // only with her on screen (hidden or her voice off: the notification is enough)
-  if (!dev?.panel || cfg.visible === false || dev.capri?.hidden) return;
+  if (!dev?.panel || cfg.visible === false || dev.capri?.hidden || dev.focus?.on()) return; // (not during a focus block: the notification is there)
   const own = cfg.speak !== false ? dev.voicelines?.news?.() : null;
   const line = own?.line || NEWS_LINES[resolveLang(cfg.lang)] || NEWS_LINES.en;
   dev.panel.say({ kind: 'info', face: 'happy', line, quote: title || undefined, hold: Math.max(9000, (own?.ms || 0) + 1500) });
@@ -2228,6 +2230,7 @@ ready.then(() => {
     floatMode({ cfg: () => cfg, setConfig: updateConfig });
     longMemory({ cfg: () => cfg, readMemory, saveMemory });
     phoneCare({ cfg: () => cfg });
+    window.dev.focus = focusMode(); // (Agenda.kt) her quiet while a focus block runs (moods.js, voicelines.js, spontaneous)
     moods({ cfg: () => cfg });
     window.dev.voicelines = voiceLines({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (after moods: her phrase gets its face too)
     closet = wardrobe({ cfg: () => cfg, setConfig: updateConfig, onToggle: () => setTimeout(blur, 0) });

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Помодоро Капри (PomodoroWidget.kt, Agenda.kt): виджет 2x1 и переключатель «Не беспокоить» для занятий -->
+    <string name="pw_label">Помодоро Капри</string>
+    <string name="pw_desc">Твои блоки фокуса и отдыха на главном экране, с обратным отсчётом. Запусти или останови один.</string>
+    <string name="pw_start">Начать</string>
+    <string name="pw_stop">Стоп</string>
+    <string name="pw_ready">Готова к фокусу</string>
+    <string name="pw_next">Дальше: %1$s в %2$s</string>
+    <string name="pw_none">Ничего не запланировано</string>
+    <string name="pw_focus">Фокус</string>
+    <string name="pw_break">Отдых</string>
+    <string name="pw_going">Идёт</string>
+    <string name="pw_dnd_title">Без уведомлений телефона во время фокуса</string>
+    <string name="pw_dnd_how">Пока идёт блок фокуса, телефон пропускает только важные уведомления. Когда он заканчивается, всё возвращается как было.</string>
+    <string name="pw_dnd_need_title">Нужно разрешение</string>
+    <string name="pw_dnd_need_how">Android нужно твоё разрешение, чтобы менять «Не беспокоить». На следующем экране включи Капри и вернись.</string>
+    <string name="pw_dnd_open">Открыть настройки</string>
+</resources>

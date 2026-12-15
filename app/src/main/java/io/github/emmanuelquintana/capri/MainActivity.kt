@@ -272,6 +272,7 @@ class MainActivity : Activity() {
         }
         UpdateJob.schedule(this)
         Agenda.plan(this)
+        Weekly.plan(this) // (Weekly.kt) the Sunday note's alarm, set again
         wantsUpdate = intent?.getBooleanExtra(EXTRA_UPDATE, false) == true
         wantsBell = intent?.getBooleanExtra(EXTRA_BELL, false) == true
         window.statusBarColor = Hud.INK
@@ -429,6 +430,8 @@ class MainActivity : Activity() {
         if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !ears2AskOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
+        // (Weekly.kt) the Sunday note's tap: Funciones, «Tu semana» open
+        if (intent?.getBooleanExtra(EXTRA_WEEKLY, false) == true) root.postDelayed({ if (!isFinishing) openWeekly() }, 400)
     }
 
     /** Spotify's or TIDAL's page sent you back here with its code: hand it on (the tab then shows it connecting). */
@@ -596,6 +599,7 @@ class MainActivity : Activity() {
             if (::ui.isInitialized) show(TAB_NEWS)
         } else tabAsked(intent)?.let { if (::ui.isInitialized) show(it) }
         if (::ui.isInitialized) intent.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page) } }
+        if (::ui.isInitialized && intent.getBooleanExtra(EXTRA_WEEKLY, false)) openWeekly() // (Weekly.kt) the Sunday note's tap
     }
 
     private fun toggleVoice() {
@@ -1379,6 +1383,59 @@ class MainActivity : Activity() {
         draw()
     }
 
+    // ---------- (lote 2) Tu semana con Capri (Weekly.kt): the last 7 days, and her Sunday note ----------
+
+    private fun weeklyCard() = ui.card(Hud.YELLOW, Hud.MANE).apply {
+        addView(ui.label(getString(R.string.weekly_title), Hud.YELLOW))
+        addView(ui.text(getString(R.string.weekly_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        val lines = ui.col()
+        addView(lines, ui.block(10))
+        addView(ui.text(getString(R.string.weekly_bars_title), 12f, Hud.PAPER_3, ui.mono), ui.block(12))
+        val bars = Weekly.Bars(this@MainActivity)
+        addView(bars, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, ui.dpi(104)).apply { topMargin = ui.dpi(4) })
+        addView(ui.text(getString(R.string.weekly_streaks_title), 14f, Hud.PAPER, ui.head), ui.block(14))
+        val streaks = ui.col()
+        addView(streaks, ui.block(4))
+        addView(ui.text(getString(R.string.weekly_remind), 14f, Hud.PAPER, ui.head), ui.block(18))
+        addView(choice(listOf(R.string.off to false, R.string.on to true), { Weekly.on(this@MainActivity) }, { a, b -> a == b }) { on ->
+            Weekly.setRemind(this@MainActivity, on)
+        }, ui.block(6))
+        fun line(t: String, color: Int = Hud.PAPER) {
+            lines.addView(ui.text(t, 14f, color, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        }
+        fun draw() {
+            val c = this@MainActivity
+            val s = Weekly.compute(c)
+            lines.removeAllViews()
+            val avg = s.avgH
+            if (avg == null) line(getString(R.string.weekly_sleep_none), Hud.PAPER_2)
+            else {
+                line(getString(R.string.weekly_sleep_avg, Weekly.decimal(c, avg)))
+                line(getString(R.string.weekly_sleep_best, Weekly.decimal(c, s.bestNight?.second ?: 0.0), Weekly.decimal(c, s.worstNight?.second ?: 0.0)))
+            }
+            line(getString(R.string.weekly_zen_line, s.unlocks, Weekly.decimal(c, s.unlocksAvg), s.clean, s.sessions))
+            line(getString(R.string.weekly_focus_line, s.minutes, s.done, s.activeDays))
+            for ((k, min) in s.byKind.entries.sortedByDescending { it.value }) line(getString(R.string.weekly_kind_min, Agenda.kindName(c, k), min), Hud.PAPER_2)
+            fun plural(n: Int) = resources.getQuantityString(R.plurals.weekly_days, n, n)
+            streaks.removeAllViews()
+            for ((name, now, best) in listOf(Triple(R.string.weekly_k_act, s.streakAct, s.best.activity),
+                Triple(R.string.weekly_k_sleep, s.streakSleep, s.best.sleep), Triple(R.string.weekly_k_zen, s.zenStreak, s.best.zen))) {
+                streaks.addView(ui.text(getString(R.string.weekly_streak_row, getString(name), plural(now), plural(best)), 14f, Hud.YELLOW, ui.body)
+                    .apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            }
+            bars.set(s.days.map { it.focusMin }, s.days.map { Weekly.dayLabel(c, it.key) })
+        }
+        draw()
+    }
+
+    /** The Sunday note's tap (or the card's own): Funciones, with «Tu semana» open. */
+    private fun openWeekly() {
+        show(TAB_FUNCS, animate = false)
+        val card = spots["funcs:weekly"] as? LinearLayout ?: return
+        (card.getChildAt(1)?.tag as? Fold)?.open?.invoke()
+        (tabs[TAB_FUNCS].page as? ScrollView)?.post { (tabs[TAB_FUNCS].page as? ScrollView)?.smoothScrollTo(0, maxOf(0, card.top - ui.dpi(12))) }
+    }
+
     // ---------- (1.12.0) your account (Account.kt) ----------
 
     private fun accountCard() = ui.card(Hud.CYAN).apply {
@@ -1584,6 +1641,17 @@ class MainActivity : Activity() {
         drawNow()
         addView(nowBox, ui.block(4))
 
+        // (Pw) «No molestar» while a focus block runs: off until you turn it on; Android's access is asked for first
+        addView(ui.text(getString(R.string.pw_dnd_title), 14f, Hud.PAPER, ui.head), ui.block(18))
+        addView(ui.text(getString(R.string.pw_dnd_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        addView(choice(listOf(R.string.off to false, R.string.on to true), { Agenda.focusDnd(this@MainActivity) }, { a, b -> a == b }) { on ->
+            when {
+                !on -> Agenda.setFocusDnd(this@MainActivity, false)
+                Agenda.dndAllowed(this@MainActivity) -> Agenda.setFocusDnd(this@MainActivity, true)
+                else -> askDndAccess()
+            }
+        }, ui.block(6))
+
         // your calendar: off until you turn it on (then Android asks)
         addView(ui.text(getString(R.string.you_calendar), 14f, Hud.PAPER, ui.head), ui.block(18))
         addView(ui.text(getString(R.string.you_calendar_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
@@ -1696,6 +1764,16 @@ class MainActivity : Activity() {
             .setSingleChoiceItems(kindNames, kinds.indexOf(old?.kind ?: "class").coerceAtLeast(0)) { dialog, which ->
                 dialog.dismiss()
                 askName(kinds[which])
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    /** (Pw) «No molestar» during the focus needs Android's access: say why, then open the screen where it's given. */
+    private fun askDndAccess() {
+        android.app.AlertDialog.Builder(this).setTitle(R.string.pw_dnd_need_title).setMessage(R.string.pw_dnd_need_how)
+            .setPositiveButton(R.string.pw_dnd_open) { _, _ ->
+                runCatching { startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
@@ -4476,6 +4554,7 @@ class MainActivity : Activity() {
         addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
         // (1.13.0, Emma: "colapsa todos para que la gente pueda tener visualización de lo que tenemos aquí") each card
         // folded: its name and a line of what it does; a tap opens it
+        addView(fold(weeklyCard()).also { spots["funcs:weekly"] = it }, ui.block(14)) // (Weekly.kt) Tu semana con Capri
         addView(fold(sleepCard()), ui.block(14))
         addView(fold(zenCard()), ui.block(14)) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone
         addView(fold(agendaCard()), ui.block(16))
@@ -4616,6 +4695,7 @@ class MainActivity : Activity() {
         const val EXTRA_UPDATE = "update"
         const val EXTRA_BELL = "bell" // (1.15.7) the news notification: straight into the campanita
         const val EXTRA_TAB = "tab"
+        const val EXTRA_WEEKLY = "weekly" // (Weekly.kt) the Sunday note's tap: Funciones, with «Tu semana» open
         const val TAB_CHAT = 0
         private const val PICK_VOICE = 4711 // (1.11.0) a Capri Voice pack from your files
         private const val PICK_MODEL = 4712 // (V8.5) one of the neural engine's .gguf files

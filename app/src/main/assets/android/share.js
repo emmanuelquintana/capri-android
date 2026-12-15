@@ -157,12 +157,14 @@ export function sharing() {
     }
     if (got.kind === 'pdf' && got.doc) {
       const name = got.name ? ` (${got.name})` : '';
+      dev.study?.remember({ text: got.doc, name: got.name, conv: window.capriConv, offer: Boolean(app) }); // (study) her exam can use it (study.js)
       say(`${said2.pdf}${name}${text ? `: ${text}` : ''}\n\n(Note for you, never repeat it: this PDF's text was extracted on the device, page by page. Read all of it and help like a study and work buddy.${got.cut ? ` ${CUT_NOTE}` : ''} The text:\n"""\n${String(got.doc)}\n""")`);
       return;
     }
     if (got.kind === 'doc' && (got.doc || got.raw)) {
       const name = got.name ? ` (${got.name})` : '';
       const body = docBody(got);
+      dev.study?.remember({ text: body.text, name: got.name, conv: window.capriConv, offer: Boolean(app) }); // (study) her exam can use it (study.js)
       say(`${said2.doc}${name}${text ? `: ${text}` : ''}\n\n(Note for you, never repeat it: this is the document's text. Read it and help with it as yourself, like a study and work buddy: what it's about in a few lines, and anything they asked (mistakes, a summary, ideas to make it better, answers to its exercises explained step by step).${body.cut ? ` ${CUT_NOTE}` : ''} The text:\n"""\n${body.text}\n""")`);
       return;
     }

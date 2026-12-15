@@ -19,9 +19,22 @@ object Conversations {
     const val MAIN = "main"
     private const val FILE = "conversations.json"
     private const val NAME_MAX = 40
+    private const val FOLDER_MAX = 30 // (1.17.0) a folder's name
     private val lock = Any()
 
-    class Conv(val id: String, val name: String, val created: Long, val updated: Long)
+    /** (1.17.0) [pinned] and [folder] are optional: conversations from before them have neither ("" = no folder). */
+    class Conv(val id: String, val name: String, val created: Long, val updated: Long, val pinned: Boolean = false, val folder: String = "")
+
+    /** (1.17.0) The list's order: the pinned ones first, then each folder (by its newest), then the ones with no folder. */
+    class Arranged(val pinned: List<Conv>, val folders: List<Pair<String, List<Conv>>>, val loose: List<Conv>)
+
+    fun arrange(convs: List<Conv>): Arranged {
+        val sorted = convs.sortedWith(compareByDescending<Conv> { it.updated }.thenBy { it.created })
+        val rest = sorted.filter { !it.pinned }
+        val folders = rest.filter { it.folder.isNotBlank() }.groupBy { it.folder }.toList()
+            .sortedByDescending { (_, list) -> list.maxOf { it.updated } }
+        return Arranged(sorted.filter { it.pinned }, folders, rest.filter { it.folder.isBlank() })
+    }
 
     private fun file(c: Context) = File(c.filesDir, FILE)
 
@@ -46,7 +59,7 @@ object Conversations {
 
     /** Newest first, like Claude's list. */
     fun list(c: Context): List<Conv> = synchronized(lock) {
-        items(read(c)).map { Conv(it.optString("id"), it.optString("name"), it.optLong("created"), it.optLong("updated")) }
+        items(read(c)).map { Conv(it.optString("id"), it.optString("name"), it.optLong("created"), it.optLong("updated"), it.optBoolean("pinned"), it.optString("folder").trim()) }
             .sortedWith(compareByDescending<Conv> { it.updated }.thenBy { it.created })
     }
 
@@ -104,6 +117,37 @@ object Conversations {
         val line = text.replace(Regex("\\s+"), " ").trim()
         if (line.isEmpty()) return@synchronized
         it.put("name", if (line.length > NAME_MAX) line.take(NAME_MAX - 1).trimEnd() + "…" else line)
+        write(c, o)
+    }
+
+    /** (1.17.0) Pinned (or not) goes to the top of the list. Its place by activity stays. */
+    fun setPinned(c: Context, id: String, pinned: Boolean) = edit(c, id) { it.put("pinned", pinned) }
+
+    /** (1.17.0) Moves a conversation to a folder ("" = no folder). The folders are the ones your conversations are in. */
+    fun setFolder(c: Context, id: String, folder: String) = edit(c, id) { it.put("folder", folder.trim().take(FOLDER_MAX)) }
+
+    /** (1.17.0) Renames a folder for all its conversations (into an existing one, they join it). */
+    fun renameFolder(c: Context, from: String, to: String) = moveAll(c, from, to.trim().take(FOLDER_MAX))
+
+    /** (1.17.0) Removes a folder only: its conversations stay, with no folder. */
+    fun deleteFolder(c: Context, name: String) = moveAll(c, name, "")
+
+    /** (1.17.0) The folders that have conversations in them, the newest activity first. */
+    fun folders(c: Context): List<String> = list(c).map { it.folder }.filter { it.isNotBlank() }.distinct()
+
+    private fun edit(c: Context, id: String, change: (JSONObject) -> Unit) = synchronized(lock) {
+        val o = read(c)
+        val it = items(o).firstOrNull { x -> x.optString("id") == id } ?: return@synchronized
+        change(it)
+        it.put("mt", System.currentTimeMillis()) // (when pin or folder last changed: the merge keeps the newer one)
+        write(c, o)
+    }
+
+    private fun moveAll(c: Context, from: String, to: String) = synchronized(lock) {
+        if (from.isBlank() || from == to) return@synchronized
+        val o = read(c)
+        val now = System.currentTimeMillis()
+        items(o).filter { it.optString("folder") == from }.forEach { it.put("folder", to).put("mt", now) }
         write(c, o)
     }
 
@@ -172,6 +216,10 @@ object Conversations {
                     if (it.optLong("updated") > had.optLong("updated")) had.put("updated", it.optLong("updated"))
                     if (it.optBoolean("manual") && !had.optBoolean("manual") || had.optString("name").isBlank()) {
                         had.put("name", it.optString("name")); if (it.optBoolean("manual")) had.put("manual", true)
+                    }
+                    // (1.17.0) pinned and folder: whichever phone changed them last
+                    if (it.optLong("mt") > had.optLong("mt")) {
+                        had.put("pinned", it.optBoolean("pinned")).put("folder", it.optString("folder")).put("mt", it.optLong("mt"))
                     }
                 }
             }

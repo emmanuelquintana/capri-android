@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekly_channel">Deine Woche mit Capri</string>
+    <string name="weekly_title">Deine Woche</string>
+    <string name="weekly_notice_title">Deine Woche mit Capri</string>
+    <string name="weekly_how">Die letzten 7 Tage, nur auf diesem Telefon: dein Schlaf, deine Zen-Entsperrungen, dein Fokus und deine Serien. Jeden Sonntag um 20 Uhr erzähle ich dir davon.</string>
+    <string name="weekly_remind">Jeden Sonntag erinnern</string>
+    <string name="weekly_sleep_avg">Durchschnittlicher Schlaf: %1$s Std.</string>
+    <string name="weekly_sleep_none">Diese Woche wurden keine Nächte erfasst.</string>
+    <string name="weekly_sleep_best">Beste Nacht: %1$s Std. · schlechteste: %2$s Std.</string>
+    <string name="weekly_zen_line">Entsperrungen: %1$d (Schnitt %2$s pro Tag) · saubere Zen-Sitzungen: %3$d von %4$d</string>
+    <string name="weekly_focus_line">Fokus: %1$d Min. · beendete Aktivitäten: %2$d · aktive Tage: %3$d von 7</string>
+    <string name="weekly_kind_min">%1$s: %2$d Min.</string>
+    <string name="weekly_bars_title">Fokus pro Tag (Min.)</string>
+    <string name="weekly_streaks_title">Serien</string>
+    <string name="weekly_k_act">Aktivität</string>
+    <string name="weekly_k_sleep">7 Std. oder mehr schlafen</string>
+    <string name="weekly_k_zen">Sauberes Zen</string>
+    <string name="weekly_streak_row">🔥 %1$s: %2$s (Rekord: %3$s)</string>
+    <string name="weekly_good">Diese Woche hast du im Schnitt %1$s Std. geschlafen, %2$d Min. fokussiert, deine Serie: %3$s. Starker Rhythmus, Choom!</string>
+    <string name="weekly_normal">Diese Woche hast du im Schnitt %1$s Std. geschlafen, %2$d Min. fokussiert, deine Serie: %3$s. Läuft gut.</string>
+    <string name="weekly_low">Diese Woche hast du im Schnitt %1$s Std. geschlafen, %2$d Min. fokussiert, deine Serie: %3$s. Eine ruhige Woche; morgen geht es weiter.</string>
+    <string name="weekly_nonight">Diese Woche wurden keine Nächte erfasst. Du hast %1$d Min. fokussiert, deine Serie: %2$s.</string>
+    <plurals name="weekly_days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+</resources>
