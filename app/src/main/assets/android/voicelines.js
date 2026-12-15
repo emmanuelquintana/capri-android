@@ -295,6 +295,16 @@ export function voiceLines({ cfg, lang }) {
       speak(clip);
       return { line: clip.text, ms: clip.ms };
     },
+    /** (1.16.0) her reaction to what she sees («look.scared» … in the 9.4.0 pack): said only, now and then (40 %), so her
+     *  recorded voice is heard on top of the AI line; true when one plays (look.js then doesn't speak the AI line too). */
+    reaction(tone) {
+      const moment = momentFor(tone);
+      if (!moment || dev.voiceTalking || Math.random() > 0.4) return false;
+      const clip = phrase(moment);
+      if (!clip) return false;
+      speak(clip);
+      return true;
+    },
     /** What she's saying stops (a newer request, she was hidden). */
     stop: () => send('voice:stop', {}),
     has: () => Boolean(catalog[locale()]?.length),

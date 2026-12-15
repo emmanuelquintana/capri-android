@@ -165,7 +165,9 @@ export class Look {
       this.chat.seen = { text, at: Date.now() };
       this.panel.say({ kind: 'info', badge: 'SCAN', face: toneMood(tone) || mood(text), line: text, hold: Math.min(13000, Math.max(5000, 2500 + text.length * 55)) });
       // (1.16.0) said aloud with her tone, when her voice is on (the Android bridge only)
-      if (this.speakOn && window.CapriNative) {
+      // her recorded reaction (9.4.0 pack) now and then instead of reading the AI line; else the AI line with her tone
+      const recorded = this.speakOn && window.dev?.voicelines?.reaction?.(tone);
+      if (this.speakOn && !recorded && window.CapriNative) {
         send('voice:say', { text: text.replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, ''), lang: LOCALES[this.brain.lang] || 'es-MX', tone });
       }
     } finally {
