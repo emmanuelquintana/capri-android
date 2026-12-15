@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="act_t_class">Kurs</string>
+    <string name="act_t_study">Lernen</string>
+    <string name="act_t_work">Arbeiten</string>
+    <string name="act_t_gym">Gym</string>
+    <string name="act_t_focus">Konzentration</string>
+    <string name="act_t_other">Sonstiges</string>
+    <string name="act_title">Deine Aktivitäten</string>
+    <string name="act_how">Kurse, Lernen, Arbeit, Gym oder Konzentration: Tage und Uhrzeit. Mit dem Pomodoro-Modus sage ich dir Bescheid, wenn es losgeht, bei jedem Wechsel zwischen Fokus und Pause und wenn es vorbei ist. Alles bleibt auf deinem Handy.</string>
+    <string name="act_kind_title">Welche Art von Aktivität?</string>
+    <string name="act_other_name">Name der Aktivität</string>
+    <string name="act_length">Dauer in Minuten</string>
+    <string name="act_length_title">Wie lange dauert es?</string>
+    <string name="act_no_length">Ohne Dauer</string>
+    <string name="act_pomo_title">Pomodoro-Modus</string>
+    <string name="act_pomo_how">Fokusblöcke und Pausen. Stell die Pause auf 0, um kein Pomodoro zu nutzen.</string>
+    <string name="act_pomo_focus">Fokus (Min.)</string>
+    <string name="act_pomo_break">Pause (Min.)</string>
+    <string name="act_pomo_none">Kein Pomodoro</string>
+    <string name="act_add">Aktivität hinzufügen</string>
+    <string name="act_edit">Aktivität bearbeiten</string>
+    <string name="act_now">Jetzt starten</string>
+    <string name="act_now_stop">Stopp</string>
+    <string name="act_now_on">Ein Pomodoro läuft. Ich sage bei jedem Wechsel Bescheid.</string>
+    <string name="act_now_channel">Laufender Timer</string>
+    <string name="act_now_focus">Fokus · %1$s</string>
+    <string name="act_now_break">Pause</string>
+    <string name="act_now_next_break">Danach: Pause</string>
+    <string name="act_now_next_focus">Danach: Fokus</string>
+    <string name="act_start_title">▶ Los geht’s: %1$s</string>
+    <string name="act_start_pomo">%1$d Min. Fokus, dann %2$d Min. Pause. Du schaffst das, choom.</string>
+    <string name="act_start_text">%1$d Min. Ohne Ablenkung.</string>
+    <string name="act_focus_title">🎯 Fokus: %1$s</string>
+    <string name="act_focus_text">%1$d Min. Fokus. Weiter so.</string>
+    <string name="act_break_title">☕ Pause</string>
+    <string name="act_break_text">%1$d Min. Steh auf, trink was.</string>
+    <string name="act_end_title">🏁 Geschafft: %1$s</string>
+    <string name="act_end_text">Gut gemacht, %1$s! Du hast es geschafft.</string>
+</resources>

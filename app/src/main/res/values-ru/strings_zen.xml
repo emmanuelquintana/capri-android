@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zen_title">Дзен-режим</string>
+    <string name="zen_how">Дзен-режим включается, когда ты сам его включишь: я считаю, сколько раз ты разблокировал(а) телефон, а если выберешь приложения, которые лучше не трогать, предупрежу, когда ты откроешь одно из них. Выключенный режим ничего не считает и ничего не проверяет. Только на этом телефоне.</string>
+    <string name="zen_dur_30">30 мин</string>
+    <string name="zen_dur_60">1 ч</string>
+    <string name="zen_dur_120">2 ч</string>
+    <string name="zen_dur_none">Пока не выключу</string>
+    <string name="zen_off">Выключить дзен-режим</string>
+    <string name="zen_apps">Приложения для избегания (%1$d)</string>
+    <string name="zen_perm">Дать доступ к использованию</string>
+    <string name="zen_perm_how">Чтобы предупреждать, когда ты открываешь приложение из списка, Android нужен «Доступ к данным об использовании» для Capri (особый доступ в настройках). Пока его нет, я считаю только разблокировки.</string>
+    <string name="zen_now_until">Включён до %1$s. Считаю разблокировки и открытия.</string>
+    <string name="zen_now">Включён. Считаю разблокировки и открытия.</string>
+    <string name="zen_off_now">Выключен. Ничего не считаю.</string>
+    <string name="zen_history">Последние 14 дней: %1$d разблокировок · %2$d открытий приложений из списка · %3$d сессий</string>
+    <string name="zen_streak">Серия чистых сессий: %1$d</string>
+    <string name="zen_channel">Дзен-режим</string>
+    <string name="zen_pick_title">Приложения для избегания</string>
+    <string name="zen_notice_title">Дзен-режим</string>
+    <string name="zen_end_title">Дзен-режим завершён</string>
+    <string-array name="zen_veto_lines">
+        <item>%1$s? Мы же в дзен-режиме, чумба. Положи это.</item>
+        <item>Ах, опять %1$s. Дзен-режим-то ещё включён.</item>
+        <item>Ты открыл(а) %1$s. Я не осуждаю… я считаю.</item>
+        <item>%1$s есть в твоём списке. Вдохни и вернись ко мне.</item>
+    </string-array>
+    <string-array name="zen_clean_lines">
+        <item>0 приложений из списка открыто, %1$d разблокировок. Преем, чумба. Вот это дзен.</item>
+        <item>Ни одного приложения из списка ты не открыл(а). Молодец (%1$d разблокировок).</item>
+        <item>Ноль открытий из списка, %1$d разблокировок. Я тобой горжусь.</item>
+    </string-array>
+    <string-array name="zen_dirty_lines">
+        <item>Открыто приложений из списка: %1$d, разблокировок: %2$d. В следующий раз получится лучше.</item>
+        <item>Дзен-режим завершён: %1$d открытий из списка и %2$d разблокировок. Всё равно неплохо.</item>
+        <item>%1$d приложений из списка, %2$d разблокировок. Завтра будет чище.</item>
+    </string-array>
+</resources>

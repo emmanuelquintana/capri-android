@@ -26,7 +26,8 @@ object ChatLog {
         if (a.isBlank()) return@synchronized
         val list = all(context)
         val c = conv.ifBlank { Conversations.active(context) }
-        list.put(JSONObject().put("q", q.take(2000)).put("a", a.take(4000)).put("at", at).put("c", c))
+        // (1.16.x) long messages and long answers (code, a file's text) are kept whole, up to 20 000 characters each
+        list.put(JSONObject().put("q", q.take(20000)).put("a", a.take(20000)).put("at", at).put("c", c))
         Conversations.touch(context, c, at)
         val keep = JSONArray()
         for (i in maxOf(0, list.length() - MAX) until list.length()) keep.put(list.get(i))

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zen_title">Zen-Modus</string>
+    <string name="zen_how">Den Zen-Modus schaltest du nur ein, wenn du willst: Ich zähle, wie oft du das Handy entsperrst, und wenn du Apps auswählst, die du in Ruhe lassen willst, sag ich dir Bescheid, sobald du eine öffnest. Ausgeschaltet zähle und prüfe ich nichts. Nur auf diesem Handy.</string>
+    <string name="zen_dur_30">30 Min</string>
+    <string name="zen_dur_60">1 Std</string>
+    <string name="zen_dur_120">2 Std</string>
+    <string name="zen_dur_none">Bis ich ausschalte</string>
+    <string name="zen_off">Zen-Modus ausschalten</string>
+    <string name="zen_apps">Apps zum Meiden (%1$d)</string>
+    <string name="zen_perm">Nutzungszugriff erlauben</string>
+    <string name="zen_perm_how">Damit ich dir sagen kann, wenn du eine App aus deiner Liste öffnest, braucht Android den „Nutzungszugriff“ für Capri (eine Sonderberechtigung in den Einstellungen). Bis dahin zähle ich nur deine Entsperrungen.</string>
+    <string name="zen_now_until">Aktiv bis %1$s. Ich zähle Entsperrungen und Öffnungen.</string>
+    <string name="zen_now">Aktiv. Ich zähle Entsperrungen und Öffnungen.</string>
+    <string name="zen_off_now">Aus. Ich zähle nichts.</string>
+    <string name="zen_history">Letzte 14 Tage: %1$d Entsperrungen · %2$d Öffnungen gemiedener Apps · %3$d Sitzungen</string>
+    <string name="zen_streak">Serie sauberer Sitzungen: %1$d</string>
+    <string name="zen_channel">Zen-Modus</string>
+    <string name="zen_pick_title">Apps zum Meiden</string>
+    <string name="zen_notice_title">Zen-Modus</string>
+    <string name="zen_end_title">Zen-Modus beendet</string>
+    <string-array name="zen_veto_lines">
+        <item>%1$s? Wir sind im Zen-Modus, Choom. Leg das weg.</item>
+        <item>Ah, schon wieder %1$s. Der Zen-Modus läuft noch, weißt du.</item>
+        <item>Du hast %1$s geöffnet. Ich urteile nicht… ich zähle nur.</item>
+        <item>%1$s steht auf deiner Liste. Atme durch und komm zurück zu mir.</item>
+    </string-array>
+    <string-array name="zen_clean_lines">
+        <item>0 Apps gemieden, %1$d Entsperrungen. Preem, Choom. Das ist Zen.</item>
+        <item>Keine einzige App aus deiner Liste geöffnet. Gut gemacht (%1$d Entsperrungen).</item>
+        <item>Null gemiedene Apps, %1$d Entsperrungen. Ich bin stolz auf dich.</item>
+    </string-array>
+    <string-array name="zen_dirty_lines">
+        <item>%1$d Apps aus deiner Liste geöffnet, %2$d Entsperrungen. Nächstes Mal besser.</item>
+        <item>Zen-Modus beendet: %1$d Öffnungen aus deiner Liste und %2$d Entsperrungen. Trotzdem ein guter Versuch.</item>
+        <item>%1$d Apps aus deiner Liste, %2$d Entsperrungen. Morgen sauberer.</item>
+    </string-array>
+</resources>

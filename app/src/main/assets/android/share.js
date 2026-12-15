@@ -7,6 +7,7 @@
 
 import { call, on, send } from './native.js';
 import { listenSeconds, videoLink } from './video-core.js'; // (1.14.0) how long a video's sound, and the links to videos
+import { LIMITS, clip, decodeText } from './longtext.js'; // (1.16.x) a text file's bytes, decoded; a long one kept to DOC_MAX
 
 const SAID = {
   es: { image: '📷 Te mandé una imagen', video: '🎬 Te mandé un video' },
@@ -32,16 +33,54 @@ const SAID2 = {
   it: { pdf: '📄 Ti ho mandato un PDF', doc: '📝 Ti ho mandato un documento', audio: '🎵 Ti ho mandato un audio', nomic: 'Non sono riuscita a usare il microfono. Mi hai dato il permesso?', noear: 'Per ascoltare un audio mi serve Gemini: dammi una chiave Gemini gratis in Impostazioni › IA.', novideo: 'Non ho sentito niente dal video. Fallo partire con il volume alto; alcune app (come Netflix) non lasciano registrare il loro audio.' },
 };
 const PDF_NOTICE = {
-  es: '⚠️ Este PDF parece ser solo imágenes; no encontré texto seleccionable.',
-  en: '⚠️ This PDF appears to contain images only; no selectable text was found.',
-  fr: '⚠️ Ce PDF semble contenir uniquement des images ; aucun texte sélectionnable trouvé.',
-  pt: '⚠️ Este PDF parece conter apenas imagens; não encontrei texto selecionável.',
-  ru: '⚠️ Похоже, в PDF только изображения; выделяемый текст не найден.',
-  vi: '⚠️ PDF này có vẻ chỉ có hình ảnh; không tìm thấy văn bản có thể chọn.',
-  ja: '⚠️ このPDFは画像のみのようです。選択できるテキストがありません。',
-  de: '⚠️ Dieses PDF enthält anscheinend nur Bilder; kein auswählbarer Text gefunden.',
-  it: '⚠️ Questo PDF sembra contenere solo immagini; non ho trovato testo selezionabile.',
+  es: '⚠️ Este PDF es una imagen: no tiene texto que pueda leer. Manda una foto o captura.',
+  en: '⚠️ This PDF is an image: it has no text I can read. Send a photo or a screenshot.',
+  fr: '⚠️ Ce PDF est une image : il n’a pas de texte que je puisse lire. Envoie une photo ou une capture.',
+  pt: '⚠️ Este PDF é uma imagem: não tem texto que eu possa ler. Manda uma foto ou captura.',
+  ru: '⚠️ Это PDF из картинок: текста, который я могу прочитать, нет. Пришли фото или скриншот.',
+  vi: '⚠️ PDF này là hình ảnh: không có văn bản nào mình đọc được. Gửi ảnh chụp hoặc ảnh màn hình nhé.',
+  ja: '⚠️ このPDFは画像なので、読めるテキストがありません。写真かスクリーンショットを送ってね。',
+  de: '⚠️ Dieses PDF ist ein Bild: es hat keinen Text, den ich lesen kann. Schick ein Foto oder einen Screenshot.',
+  it: '⚠️ Questo PDF è un’immagine: non ha testo che posso leggere. Mandami una foto o una schermata.',
 };
+// (1.16.x) a PDF I can't read as text, said plainly (never a silence): encrypted, too big, or it broke while reading
+const PDF_CODE = {
+  encrypted: {
+    es: 'Este PDF tiene contraseña, así que no puedo leerlo. Quítale la protección, guárdalo y mándamelo otra vez.',
+    en: 'This PDF is password-protected, so I can’t read it. Remove the protection, save it and send it again.',
+    fr: 'Ce PDF est protégé par un mot de passe, je ne peux pas le lire. Retire la protection, enregistre-le et renvoie-le.',
+    pt: 'Este PDF tem senha, então não consigo ler. Tira a proteção, salva e manda de novo.',
+    ru: 'Этот PDF защищён паролем, я не могу его прочитать. Сними защиту, сохрани и пришли снова.',
+    vi: 'PDF này có mật khẩu nên mình không đọc được. Hãy gỡ mật khẩu, lưu lại rồi gửi lại nhé.',
+    ja: 'このPDFはパスワードで保護されていて読めないの。保護を外して保存し直して送ってね。',
+    de: 'Dieses PDF ist passwortgeschützt, ich kann es nicht lesen. Entferne den Schutz, speichere es und schick es noch einmal.',
+    it: 'Questo PDF è protetto da password, non posso leggerlo. Rimuovi la protezione, salvalo e rimandamelo.',
+  },
+  large: {
+    es: 'Este PDF es demasiado grande para leerlo aquí. Mándame solo las páginas que te interesan.',
+    en: 'This PDF is too large to read here. Send me just the pages you care about.',
+    fr: 'Ce PDF est trop gros pour être lu ici. Envoie-moi seulement les pages qui t’intéressent.',
+    pt: 'Este PDF é grande demais pra ler aqui. Me manda só as páginas que você quer.',
+    ru: 'Этот PDF слишком большой, чтобы читать его здесь. Пришли только нужные страницы.',
+    vi: 'PDF này quá lớn để đọc ở đây. Hãy gửi mình chỉ những trang bạn cần.',
+    ja: 'このPDFは大きすぎてここでは読めないよ。必要なページだけ送ってね。',
+    de: 'Dieses PDF ist zu groß, um es hier zu lesen. Schick mir nur die Seiten, die dich interessieren.',
+    it: 'Questo PDF è troppo grande per leggerlo qui. Mandami solo le pagine che ti interessano.',
+  },
+  error: {
+    es: 'No pude leer este PDF. Prueba a mandar una captura de la página.',
+    en: 'I couldn’t read this PDF. Try sending a screenshot of the page.',
+    fr: 'Je n’ai pas pu lire ce PDF. Essaie d’envoyer une capture de la page.',
+    pt: 'Não consegui ler este PDF. Tenta mandar uma captura da página.',
+    ru: 'Не получилось прочитать этот PDF. Попробуй прислать скриншот страницы.',
+    vi: 'Mình không đọc được PDF này. Hãy thử gửi ảnh chụp màn hình trang nhé.',
+    ja: 'このPDFを読めなかったよ。ページのスクリーンショットを送ってみて。',
+    de: 'Ich konnte dieses PDF nicht lesen. Versuch einen Screenshot der Seite zu schicken.',
+    it: 'Non sono riuscita a leggere questo PDF. Prova a mandare una schermata della pagina.',
+  },
+};
+// (1.16.x) a text file or a document whose words were cut to fit (LIMITS.DOC_MAX): said, and why
+const CUT_NOTE = 'Note for you, never repeat it: the file was longer than what fits, so only its beginning is here. Say so in one short line, in their language, and work with what is there.';
 // (1.13.0, community: "que te ayude a instalar apks y archivos… un resumen de cada archivo") an APK or any other file
 const SAID3 = {
   es: { apk: '📦 Te mandé un APK', file: '📁 Te mandé un archivo' },
@@ -60,6 +99,14 @@ const LISTENING = {
   vi: '🎧 Đang nghe… {n} giây', ja: '🎧 聞いてる… {n}秒', de: '🎧 Ich höre zu… {n} s', it: '🎧 Ascolto… {n} s',
 };
 const fmt = (line, vars) => String(line || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+
+// (1.16.x) a text file's words: its bytes (base64, from ShareActivity) decoded here, or the text already read; a long one kept to DOC_MAX
+function docBody(got) {
+  const bytes = got.raw ? Uint8Array.from(atob(String(got.raw)), (c) => c.charCodeAt(0)) : null;
+  const text = bytes ? decodeText(bytes).text : String(got.doc || '');
+  const kept = clip(text.trim(), LIMITS.DOC_MAX);
+  return { text: kept.text, cut: kept.cut || Boolean(got.cut) };
+}
 
 export function sharing() {
   const dev = window.dev;
@@ -80,7 +127,17 @@ export function sharing() {
     for (let i = 0; i < 60 && chat.turn; i++) await new Promise((r) => setTimeout(r, 500));
     const text = String(got.text || '').trim();
     const said2 = SAID2[brain?.lang] || SAID2.en;
-    const say = (line) => (app ? window.capriAppAnswer?.({ id: app, text: line }) : chat.send(line));
+    // (1.16.x) the file's name and kind go with it, so her answer says what she was given (appchat.js)
+    const attach = got.name ? { name: got.name, kind: got.kind } : null;
+    const say = (line) => (app ? window.capriAppAnswer?.({ id: app, text: line, attach }) : chat.send(line));
+    // a line of hers that is not a question for her AI (a file she can't read): said in the chat, nothing sent
+    const notice = (line) => {
+      if (app) return send('appchat:reply', { id: app, text: line, face: 'aside', ok: false });
+      panel.setActions?.([]);
+      panel.setChatBusy(false);
+      panel.setFace('aside');
+      panel.stream(line, { done: true });
+    };
     // (1.13.0) an APK or a file she doesn't read: the facts go in, she explains them like a friend who knows phones
     if ((got.kind === 'apk' || got.kind === 'file') && got.doc) {
       const said3 = SAID3[brain?.lang] || SAID3.en;
@@ -92,14 +149,21 @@ export function sharing() {
       return;
     }
     // (1.12.0) a Word or text file: its words go in with your message, and she works on them like a friend who reads it
-    if (got.kind === 'pdf' && got.doc) {
-      const name = got.name ? ` (${got.name})` : '';
-      say(`${said2.pdf}${name}${text ? `: ${text}` : ''}\n\n(Note for you, never repeat it: this PDF's text was extracted on the device, page by page. Read all of it and help like a study and work buddy. The text:\n"""\n${String(got.doc)}\n""")`);
+    // (1.16.x) a PDF that can't be read as text (encrypted, too big, or it broke): said plainly, what to do
+    if (got.kind === 'pdf' && got.pdfCode) {
+      const msg = PDF_CODE[got.pdfCode]?.[lang] || PDF_CODE[got.pdfCode]?.en || PDF_CODE.error.en;
+      notice(msg);
       return;
     }
-    if (got.kind === 'doc' && got.doc) {
+    if (got.kind === 'pdf' && got.doc) {
       const name = got.name ? ` (${got.name})` : '';
-      say(`${said2.doc}${name}${text ? `: ${text}` : ''}\n\n(Note for you, never repeat it: this is the document's text. Read it and help with it as yourself, like a study and work buddy: what it's about in a few lines, and anything they asked (mistakes, a summary, ideas to make it better, answers to its exercises explained step by step). The text:\n"""\n${String(got.doc).slice(0, 12000)}\n""")`);
+      say(`${said2.pdf}${name}${text ? `: ${text}` : ''}\n\n(Note for you, never repeat it: this PDF's text was extracted on the device, page by page. Read all of it and help like a study and work buddy.${got.cut ? ` ${CUT_NOTE}` : ''} The text:\n"""\n${String(got.doc)}\n""")`);
+      return;
+    }
+    if (got.kind === 'doc' && (got.doc || got.raw)) {
+      const name = got.name ? ` (${got.name})` : '';
+      const body = docBody(got);
+      say(`${said2.doc}${name}${text ? `: ${text}` : ''}\n\n(Note for you, never repeat it: this is the document's text. Read it and help with it as yourself, like a study and work buddy: what it's about in a few lines, and anything they asked (mistakes, a summary, ideas to make it better, answers to its exercises explained step by step).${body.cut ? ` ${CUT_NOTE}` : ''} The text:\n"""\n${body.text}\n""")`);
       return;
     }
     // (1.12.0) a song or a sound: Gemini hears it (host.js hearSound)
@@ -113,6 +177,11 @@ export function sharing() {
       if (!got.image) return done(app, said2.noear, false); // (no picture either: only the reason to say)
       bubble = !app;
       ear = `\n\n(Note for you, never repeat it: you could not hear the sound of this video. Say so in one short line at the end, in their language: ${said2.noear})`;
+    }
+    // (1.16.x) an image-only PDF that came without its picture: said as it is (no picture to look at)
+    if (got.kind === 'pdf' && !got.image) {
+      notice(PDF_NOTICE[lang] || PDF_NOTICE.en);
+      return;
     }
     if (got.kind === 'text' || !got.image) {
       // (1.14.0) a link to a video: she can't open it, so she says how to get her to hear it

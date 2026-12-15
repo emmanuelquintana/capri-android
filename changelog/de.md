@@ -16,6 +16,13 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Schlummern, wie du willst:** Beim Schlummern von Erinnerungen und Weckern wählst du die Dauer: 1, 5, 10, 15, 30 Minuten oder eine eigene Zeit, und Capri merkt sie sich.
 - **Minecraft:** ein eigener Bereich, um Bedrock-Add-ons zu starten, deine Kreationen anzusehen und in Minecraft zu öffnen.
 - **Banken:** Capri macht Platz, wenn du die App deiner Bank öffnest: Sie schaltet Bedienungshilfen und Benachrichtigungszugriff kurz aus und beim Verlassen wieder ein (einmalig unter Berechtigungen einrichten).
+- **Widget «Capris Schlaf»:** zwei Buttons, «Schlafen» und «Ich bin wach», direkt auf dem Startbildschirm.
+- **Aktivitäten und Pomodoro:** deine Kurse sind jetzt Aktivitäten: lernen, arbeiten, Fitnessstudio oder konzentrieren, mit Fokus- und Pausenblöcken. Capri meldet jeden Wechsel, gratuliert am Ende, und du kannst sofort eine starten.
+- **Zen-Modus:** Capri zählt, wie oft du dein Handy entsperrst, und meldet sich, wenn du Apps öffnest, die du in Ruhe lassen wolltest; schaffst du es, gratuliert sie dir.
+- **Capri öffnet ihre App nicht mehr von selbst:** neue Einstellung «Capri soll ihre App nicht von selbst öffnen», standardmäßig an.
+- **Lange Nachrichten und Dateien:** schreibe oder füge viel längere Texte ein (auch Code) und sende PDFs und Textdateien zuverlässiger; Capri kann mit ganzen Dateien und Code antworten und sagt Bescheid, wenn etwas nicht lesbar ist.
+- **Neue Unterhaltung griffbereit:** ein «＋»-Button neben der Unterhaltungsauswahl und ein Tutorials-Button zu den TikTok-Videos.
+- **Spiele in Bereichen:** die Minispiele sind in vier einklappbare Bereiche geordnet, dazu kommen Ausbruch, Neon-Flug und Mini-Sudoku.
 
 - **🛠 Behobene Fehler**
 - **Spontane Gedanken:** Capri beginnt keinen Satz mehr und bricht ihn ab; sie wartet auf einen vollständigen Satz und lässt genug Zeit zum Beenden.

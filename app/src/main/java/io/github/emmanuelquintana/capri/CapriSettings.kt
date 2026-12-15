@@ -32,6 +32,11 @@ object CapriSettings {
     fun provider(context: Context): String = Store(context).configString("provider") ?: "pollinations"
     fun ollamaHost(context: Context): String = Store(context).configString("ollamaHost") ?: ""
 
+    /** (Emma: "que Capri deje de abrir su app a cada rato") on by default: she never brings her app to the front by herself.
+     *  Only when you open it, tap one of her notifications, or ask for something that needs it right now (a permission).
+     *  Off: the automatic ones may come back (still at most once every 30 minutes). Saved with the rest of her settings. */
+    fun quietApp(context: Context): Boolean = Store(context).configFlag("quietApp", true)
+
     /** A key for this service already saved and readable (the welcome again: no need to paste it twice). */
     fun hasKey(context: Context, provider: String): Boolean = runCatching {
         val saved = savedKey(context, provider)

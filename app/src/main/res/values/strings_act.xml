@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="act_t_class">Class</string>
+    <string name="act_t_study">Study</string>
+    <string name="act_t_work">Work</string>
+    <string name="act_t_gym">Gym</string>
+    <string name="act_t_focus">Focus</string>
+    <string name="act_t_other">Other</string>
+    <string name="act_title">Your activities</string>
+    <string name="act_how">Classes, study, work, gym or focus time: days and time. With pomodoro mode I tell you when it starts, at every focus and break change, and when it ends. It all stays on your phone.</string>
+    <string name="act_kind_title">What kind of activity?</string>
+    <string name="act_other_name">Activity name</string>
+    <string name="act_length">Length in minutes</string>
+    <string name="act_length_title">How long does it last?</string>
+    <string name="act_no_length">No length</string>
+    <string name="act_pomo_title">Pomodoro mode</string>
+    <string name="act_pomo_how">Focus blocks and breaks. Set the break to 0 for no pomodoro.</string>
+    <string name="act_pomo_focus">Focus (min)</string>
+    <string name="act_pomo_break">Break (min)</string>
+    <string name="act_pomo_none">No pomodoro</string>
+    <string name="act_add">Add activity</string>
+    <string name="act_edit">Edit activity</string>
+    <string name="act_now">Start now</string>
+    <string name="act_now_stop">Stop</string>
+    <string name="act_now_on">A pomodoro is running. I’ll tell you at every change.</string>
+    <string name="act_now_channel">Running timer</string>
+    <string name="act_now_focus">Focus · %1$s</string>
+    <string name="act_now_break">Break</string>
+    <string name="act_now_next_break">Next: break</string>
+    <string name="act_now_next_focus">Next: focus</string>
+    <string name="act_start_title">▶ Starting: %1$s</string>
+    <string name="act_start_pomo">Focus for %1$d min, then a %2$d min break. You can do it, choom.</string>
+    <string name="act_start_text">%1$d min. No distractions.</string>
+    <string name="act_focus_title">🎯 Focus: %1$s</string>
+    <string name="act_focus_text">%1$d min of focus. Let’s go.</string>
+    <string name="act_break_title">☕ Break</string>
+    <string name="act_break_text">%1$d min. Stand up, drink some water.</string>
+    <string name="act_end_title">🏁 Done: %1$s</string>
+    <string name="act_end_text">Well done, %1$s! You did it.</string>
+</resources>

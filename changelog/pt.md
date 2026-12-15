@@ -16,6 +16,13 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Adiar do seu jeito:** ao adiar um lembrete ou um alarme você escolhe quanto tempo: 1, 5, 10, 15, 30 minutos ou o tempo que quiser, e a Capri lembra.
 - **Minecraft:** uma seção própria para começar addons de Bedrock, rever suas criações e abri-las no Minecraft.
 - **Bancos:** a Capri se afasta quando você abre o app do seu banco: desliga por um momento a acessibilidade e o acesso às notificações e liga de novo ao sair (ativado uma só vez em Permissões).
+- **Widget «Sono da Capri»:** dois botões, «Ir dormir» e «Já acordei», direto da tela inicial.
+- **Atividades e pomodoro:** suas aulas agora são atividades: estudar, trabalhar, academia ou concentração, com blocos de foco e descanso. A Capri avisa em cada mudança, parabeniza ao terminar e você pode começar uma na hora.
+- **Modo Zen:** a Capri conta quantas vezes você desbloqueia o celular e avisa quando você abre os apps que escolheu deixar de lado; se conseguir, ela te parabeniza.
+- **A Capri para de abrir o app sozinha:** nova opção «Que a Capri não abra o app sozinha», ativada por padrão.
+- **Mensagens longas e arquivos:** escreva ou cole textos bem mais longos (código incluído) e envie PDFs e arquivos de texto com mais confiabilidade; a Capri pode responder com arquivos e códigos completos e avisa se algo não puder ser lido.
+- **Nova conversa à mão:** botão «＋» ao lado do seletor de conversas e um botão de Tutoriais que leva aos vídeos do TikTok.
+- **Jogos em seções:** os minijogos agora estão em quatro seções recolhíveis e chegam Quebra-tijolos, Voo neon e Mini Sudoku.
 
 - **🛠 Erros corrigidos**
 - **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.

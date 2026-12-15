@@ -16,6 +16,13 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Báo lại theo ý bạn:** khi báo lại lời nhắc hoặc báo thức, bạn chọn thời gian: 1, 5, 10, 15, 30 phút hoặc tùy ý, và Capri nhớ lựa chọn đó.
 - **Minecraft:** một mục riêng để bắt đầu addon Bedrock, xem lại sản phẩm của bạn và mở chúng trong Minecraft.
 - **Ngân hàng:** Capri tránh sang một bên khi bạn mở app ngân hàng: tạm tắt trợ năng và quyền truy cập thông báo, rồi bật lại khi bạn thoát (chỉ cần bật một lần trong Quyền).
+- **Widget «Giấc ngủ của Capri»:** hai nút, «Đi ngủ» và «Mình dậy rồi», ngay trên màn hình chính.
+- **Hoạt động và pomodoro:** các tiết học của bạn giờ là hoạt động: học, làm việc, tập gym hay tập trung, với các khối tập trung và nghỉ. Capri báo ở mỗi lần chuyển, chúc mừng khi xong, và bạn có thể bắt đầu ngay.
+- **Chế độ Zen:** Capri đếm số lần bạn mở khóa điện thoại và nhắc khi bạn mở những ứng dụng bạn muốn tránh; nếu làm được, cô ấy sẽ khen bạn.
+- **Capri không tự mở ứng dụng nữa:** thiết lập mới «Không để Capri tự mở ứng dụng», bật mặc định.
+- **Tin nhắn dài và tệp:** viết hoặc dán văn bản dài hơn nhiều (cả mã) và gửi PDF, tệp văn bản đáng tin cậy hơn; Capri có thể trả lời bằng cả tệp và mã đầy đủ, và báo nếu không đọc được.
+- **Cuộc trò chuyện mới ngay tầm tay:** nút «＋» cạnh bộ chọn cuộc trò chuyện và nút Hướng dẫn dẫn tới các video TikTok.
+- **Trò chơi theo mục:** các trò chơi được gom thành bốn mục có thể thu gọn, và có thêm Phá gạch, Bay neon và Sudoku mini.
 
 - **🛠 Lỗi đã sửa**
 - **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.

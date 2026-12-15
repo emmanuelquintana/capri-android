@@ -16,6 +16,13 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Posticipa a modo tuo:** quando posticipi un promemoria o una sveglia scegli quanto: 1, 5, 10, 15, 30 minuti o il tempo che vuoi, e Capri lo ricorda.
 - **Minecraft:** una sezione tutta sua per iniziare addon Bedrock, rivedere le tue creazioni e aprirle in Minecraft.
 - **Banche:** Capri si fa da parte quando apri l’app della tua banca: spegne un attimo accessibilità e accesso alle notifiche e li riaccende quando esci (si attiva una sola volta da Permessi).
+- **Widget «Il sonno di Capri»:** due pulsanti, «A dormire» e «Mi sono svegliato/a», direttamente dalla schermata home.
+- **Attività e pomodoro:** le tue lezioni ora sono attività: studio, lavoro, palestra o concentrazione, con blocchi di focus e pausa. Capri ti avvisa a ogni cambio, si congratula alla fine e puoi iniziarne una subito.
+- **Modalità Zen:** Capri conta quante volte sblocchi il telefono e ti avvisa quando apri le app che hai scelto di lasciare stare; se ci riesci, si congratula.
+- **Capri smette di aprire la sua app da sola:** nuova impostazione «Capri non apre la sua app da sola», attiva di default.
+- **Messaggi lunghi e file:** scrivi o incolla testi molto più lunghi (codice incluso) e invia PDF e file di testo con più affidabilità; Capri può rispondere con file e codice completi e ti avvisa se qualcosa non si può leggere.
+- **Nuova conversazione a portata di mano:** un pulsante «＋» accanto al selettore delle conversazioni e un pulsante Tutorial che porta ai video di TikTok.
+- **Giochi in sezioni:** i minigiochi sono raggruppati in quattro sezioni comprimibili e arrivano Rompimuri, Volo neon e Mini Sudoku.
 
 - **🛠 Errori corretti**
 - **Pensieri spontanei:** Capri non inizia più una frase per interromperla a metà; aspetta una frase completa e lascia tempo sufficiente per terminarla.

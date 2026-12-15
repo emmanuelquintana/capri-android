@@ -28,6 +28,8 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     private lateinit var list: LinearLayout
     private lateinit var scroll: ScrollView
     private lateinit var field: EditText
+    private lateinit var counter: TextView // (1.16.x) the characters of a long message, while it is written
+    private val LONG_FROM = 2000 // from here on the count shows (and a long paste goes as pegado.txt, see send())
     private lateinit var sendBtn: TextView
     private lateinit var statusLine: TextView
     private lateinit var headFace: ImageView
@@ -100,6 +102,14 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             isClickable = true
             setOnClickListener { PageActivity.open(a, "chatlog") }
         }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
+        // (1.16.x, Emma: «un botón de tutoriales en la UI principal») her TikTok with the tutorials, one tap from her chat
+        btns.addView(ui.text("🎬", 18f, Hud.YELLOW, ui.head).apply {
+            gravity = Gravity.CENTER
+            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+            contentDescription = a.getString(R.string.ui16_tutorials_open)
+            isClickable = true
+            setOnClickListener { (a as? MainActivity)?.openTutorials() }
+        }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         // what you can ask her (the old «Comandos» tab)
         btns.addView(ui.text("?", 18f, Hud.YELLOW, ui.head).apply {
             gravity = Gravity.CENTER
@@ -121,6 +131,9 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         // here (the same one as her bubble chat): tap to pick another of the ones you set up
         aiChip = ui.text("", 11f, Hud.YELLOW, ui.mono).apply {
             letterSpacing = 0.08f
+            maxLines = 1 // (1.16.x) on a 320 dp screen the conversation's name keeps the room: this one ellipsizes
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            maxWidth = ui.dpi(120)
             setPadding(ui.dpi(10), ui.dpi(6), ui.dpi(10), ui.dpi(6))
             background = Hud.Plate(Hud.INK_2, Hud.LINE_STRONG, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             isClickable = true
@@ -138,8 +151,18 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             isClickable = true
             setOnClickListener { pickConversation() }
         }
+        // (1.16.x, Emma: «un botón para añadir nuevas conversaciones en paralelo») always in sight, right next to the selector;
+        // it opens an empty conversation (as the list's «Nueva conversación» does) and puts the cursor in the line to write in
+        val newConv = ui.text("＋", 20f, Hud.YELLOW, ui.head).apply {
+            gravity = Gravity.CENTER
+            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+            contentDescription = a.getString(R.string.conv_new)
+            isClickable = true
+            setOnClickListener { openConversation(null); if (waiting == null) focusField() }
+        }
         val chips = ui.row().apply { setPadding(ui.dpi(20), 0, ui.dpi(20), ui.dpi(10)) }
         chips.addView(convChip, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(8) })
+        chips.addView(newConv, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         chips.addView(aiChip, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
         root.addView(chips, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         showConv()
@@ -198,6 +221,23 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             contentDescription = null
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }, LinearLayout.LayoutParams(WRAP_CONTENT, ui.dpi(84)).apply { gravity = Gravity.END; rightMargin = ui.dpi(18); bottomMargin = -ui.dpi(7) })
+        // (1.16.x, community: "mensajes mucho más largos") a small count above the line once a message passes 2000 characters
+        counter = ui.text("", 11f, Hud.PAPER_3, ui.mono).apply {
+            gravity = Gravity.END
+            visibility = View.GONE
+            setPadding(ui.dpi(12), 0, ui.dpi(16), 0)
+            contentDescription = null
+        }
+        field.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val n = s?.length ?: 0
+                counter.visibility = if (n > LONG_FROM) View.VISIBLE else View.GONE
+                counter.text = a.getString(R.string.lt_chat_counter, n)
+            }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+        root.addView(counter, ui.block(0))
         root.addView(input)
         return root
     }
@@ -254,6 +294,13 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         if (id == null) Conversations.create(a) else Conversations.setActive(a, id)
         showConv()
         load()
+    }
+
+    /** (1.16.x) The cursor goes to the line to write in, with the keyboard up. */
+    private fun focusField() {
+        field.requestFocus()
+        (a.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager)
+            ?.showSoftInput(field, 0)
     }
 
     private fun pickConversation() {

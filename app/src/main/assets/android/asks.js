@@ -182,6 +182,11 @@ export function extraAsk(text, lang) {
     const slept = window.dev?.sleep?.ask(said);
     if (slept) return slept;
   }
+  // (zen) "Capri, modo zen", "modo concentración", "focus mode", "apaga el modo zen": her focus mode (zen.js, Zen.kt)
+  if (words <= 14) {
+    const zen = window.dev?.zen?.ask(said);
+    if (zen) return zen;
+  }
   // (1.12.0) "estoy leyendo Dune", "voy en la página 120", "modo lectura" (reading.js)
   if (words <= 16) {
     const read = window.dev?.reading?.ask(said, lang);

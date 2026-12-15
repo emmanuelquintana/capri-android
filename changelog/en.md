@@ -16,6 +16,13 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Snooze your way:** when you snooze a reminder or an alarm you choose how long: 1, 5, 10, 15, 30 minutes or any time you like, and Capri remembers it.
 - **Minecraft:** a section of its own to start Bedrock addons, review your creations and open them in Minecraft.
 - **Banks:** Capri steps aside when you open your bank’s app: she turns accessibility and notification access off for a moment and back on when you leave (set up once from Permissions).
+- **«Capri's sleep» widget:** two buttons, «Go to sleep» and «I'm awake», right from your home screen.
+- **Activities and pomodoro:** your classes are now activities: study, work, gym or focus, with focus and break blocks. Capri tells you at every change, congratulates you when you finish, and you can start one right now.
+- **Zen mode:** Capri counts how many times you unlock your phone and tells you when you open the apps you chose to leave alone; if you manage, she congratulates you.
+- **Capri stops opening her app on her own:** new setting «Don't let Capri open her app on her own», on by default.
+- **Long messages and files:** write or paste much longer texts (code included) and send PDFs and text files more reliably; Capri can answer with whole files and code and tells you if something can't be read.
+- **New conversation at hand:** a «＋» button next to the conversation picker, and a Tutorials button that takes you to the TikTok videos.
+- **Games in sections:** the minigames are grouped in four foldable sections, and Brick Breaker, Neon Flight and Mini Sudoku arrive.
 
 - **🛠 Bugs fixed**
 - **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.

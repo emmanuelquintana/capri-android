@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui16_tutorials">Tutoriels</string>
+    <string name="ui16_tutorials_how">Des vidéos courtes pour apprendre à utiliser Capri, sur son TikTok.</string>
+    <string name="ui16_tutorials_open">Tutoriels sur TikTok</string>
+</resources>

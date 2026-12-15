@@ -6,13 +6,22 @@
 
 import { on, send } from './native.js';
 import { extraAsk } from './asks.js';
-import { clean, mood } from '../capri/src/renderer/js/chat.js';
+import { clean as cleanMarks, mood } from '../capri/src/renderer/js/chat.js';
+import { LIMITS, storedText, fitHistory, parsePart, PartBuffer, RECEIVED, TOO_BIG, cleanKeepingCode } from './longtext.js';
+
+// (1.16.x) her answer as she says it, but a code block in it stays as it was written (no `_`, `#` or `*` taken out of code)
+const clean = (text) => cleanKeepingCode(String(text).replace(/<think>[\s\S]*?(<\/think>|$)/g, ''), cleanMarks);
+
+const fill = (line, vars) => String(line || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
 export function appChat({ lang }) {
   // (1.11.8, Emma: "se quedó pensando en el chat") a message written while she still answers the one before
   // waits its turn and gets its own answer, instead of "give me a second" and nothing
   let line = Promise.resolve();
   let waiting = 0;
+  // (1.16.x) a long text written in numbered parts ("Parte 1/3:"…): kept until the last one comes
+  const parts = new PartBuffer();
+  const pick = (dict) => dict[lang()] || dict.en;
   // (1.13.0) the live voice conversation (the Chat tab's call button) is on or off: her answers get short and spoken
   on('live:call', (msg = {}) => { window.capriLiveCall = Boolean(msg.on); });
   on('app:chat', (msg = {}) => {
@@ -28,15 +37,12 @@ export function appChat({ lang }) {
     waiting++;
     line = line.then(() => answer(msg)).catch(() => {}).finally(() => { waiting--; });
   };
-  async function answer({ id = '', text = '', conv = '' } = {}) {
+  async function answer({ id = '', text = '', conv = '', attach = null } = {}) {
     const dev = window.dev;
     const chat = dev?.chat;
     // (1.16.0) each conversation has its own context: the one this message was written in (the app tells her page when it changes, this is the net)
     if (chat && conv && conv !== window.capriConv) chat.history = await window.host.chatSwitch(conv).catch(() => chat.history);
-    // Long pastes are kept as a local text attachment (pegado.txt). The preview belongs
-    // to the UI only; the complete text remains in the user message sent to the provider.
     text = String(text).trim();
-    const attachment = text.length > 2000 ? { name: 'pegado.txt', preview: text.slice(0, 700), chars: text.length } : null;
     // (1.11.7) her answer out loud too (chatvoice.js), not only written in the Chat tab
     const reply = (line, face = 'smug', ok = true) => {
       send('appchat:reply', { id, text: String(line || '…'), face, ok });
@@ -45,8 +51,26 @@ export function appChat({ lang }) {
       // (1.11.8) with the id of your message: the Chat tab shows its voice's percentage under her answer
       if (ok && line) dev?.chatVoice?.say(line, `app-${id}`);
     };
+    // (1.16.x) a long text in numbered parts: each part is confirmed, and the whole goes to her when the last one is in
+    const part = parsePart(text);
+    if (part) {
+      const got = parts.add(part);
+      if (got.status === 'waiting') return reply(fill(pick(RECEIVED), { i: got.n, n: got.total }), 'smug', true);
+      text = got.text;
+    }
+    // (1.16.x) more than one message can hold: said plainly, never cut in silence (the parts are the way)
+    if (text.length > LIMITS.INPUT_MAX) return reply(fill(pick(TOO_BIG), { chars: text.length.toLocaleString(), max: LIMITS.INPUT_MAX.toLocaleString() }), 'aside', false);
+    // Long pastes are kept as a local text attachment (pegado.txt). A file you gave from the 📎 is named as it is
+    // (share.js: its name and kind). The preview belongs to the UI only; the complete text remains in the user
+    // message sent to the provider.
+    const attachment = attach?.name
+      ? { name: String(attach.name), kind: String(attach.kind || 'file'), chars: text.length }
+      : text.length > LIMITS.COUNT_FROM ? { name: 'pegado.txt', kind: 'text', chars: text.length } : null;
     if (!chat || !text) return reply('…', 'aside', false);
-    const requestedImage = imageRequest(text);
+    // (1.16.x) the quick things (a picture, a game, an app, music) are asked in short messages only: a long text or a file
+    // is for her to read, and words in it ("make", "crear"…) are not orders
+    const short = !attach && text.length <= 400;
+    const requestedImage = short ? imageRequest(text) : '';
     if (requestedImage) {
       const made = await window.host.imageGenerate(requestedImage).catch(() => ({ ok: false, code: 'offline' }));
       const words = IMAGE_LINES[lang()] || IMAGE_LINES.en;
@@ -59,14 +83,14 @@ export function appChat({ lang }) {
     try {
       dev.capri?.pulse?.(); // (over your screen too: she heard you)
       // what she does right away (games, history, a WhatsApp message, music, an app…), not asked to her AI
-      const did = extraAsk(text, lang());
+      const did = short ? extraAsk(text, lang()) : null;
       if (did) return reply(did.line, did.face);
-      const asked = chat.asked?.(text);
+      const asked = short ? chat.asked?.(text) : null;
       if (asked && !['look', 'close', 'files', 'shot'].includes(asked.kind)) {
         chat.listApps?.();
         const done = await chat.doNow(asked).catch(() => null);
         if (done?.line) {
-          chat.history.push({ role: 'user', content: text });
+          chat.history.push({ role: 'user', content: storedText(text) });
           dev.chatVoiceSkip = true; chat.remember({ role: 'assistant', content: done.line }); dev.chatVoiceSkip = false;
           return reply(done.line, done.face || 'smug');
         }
@@ -76,8 +100,9 @@ export function appChat({ lang }) {
       dev.voicelines?.waiting?.(); // (1.12.0) her recorded voice while her AI thinks, now and then
       const messages = [
         { role: 'system', content: chat.persona() },
-        ...chat.history.slice(-30),
-        { role: 'user', content: `${attachment ? `[Adjunto ${attachment.name}, ${attachment.chars} caracteres. Lee todo el contenido.]\n` : ''}${text}\n\n(Note for you, never repeat it: ${chat.languageNote()})` },
+        // (1.16.x) the newest of the conversation that fit in her room (a long earlier message doesn't push the rest out)
+        ...fitHistory(chat.history.slice(-30)),
+        { role: 'user', content: `${attachment ? `[Adjunto ${attachment.name}${attachment.kind && attachment.kind !== 'text' ? ` (${attachment.kind})` : ''}, ${attachment.chars} caracteres. Lee todo el contenido.]\n` : ''}${text}\n\n(Note for you, never repeat it: ${chat.languageNote()})` },
       ];
       // (1.11.8) her voice starts on her answer's first sentence, while her AI is still writing the rest
       const sendId = Date.now();
@@ -97,7 +122,7 @@ export function appChat({ lang }) {
       if (!res?.ok && clean(written)) res.ok = true, res.text = written;
       if (!res?.ok) return reply(res?.code === 'busy' ? chat.t?.swamped : res?.code === 'too_long' ? TOO_LONG[lang()] : chat.t?.failed || '…', 'wide', false);
       const said = clean(res.text) || '…';
-      chat.history.push({ role: 'user', content: text });
+      chat.history.push({ role: 'user', content: storedText(text) }); // (a long one: its start, in your history)
       dev.chatVoiceSkip = true; chat.remember({ role: 'assistant', content: said }); dev.chatVoiceSkip = false; // (into your history too: chatlog.js; said by reply())
       reply(said, mood(said));
     } catch (err) {

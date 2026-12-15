@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="act_t_class">Lezione</string>
+    <string name="act_t_study">Studio</string>
+    <string name="act_t_work">Lavoro</string>
+    <string name="act_t_gym">Palestra</string>
+    <string name="act_t_focus">Concentrazione</string>
+    <string name="act_t_other">Altro</string>
+    <string name="act_title">Le tue attività</string>
+    <string name="act_how">Lezioni, studio, lavoro, palestra o concentrazione: giorni e ora. Con la modalità pomodoro ti avviso all’inizio, a ogni cambio tra concentrazione e pausa, e alla fine. Tutto resta sul tuo telefono.</string>
+    <string name="act_kind_title">Che tipo di attività?</string>
+    <string name="act_other_name">Nome dell’attività</string>
+    <string name="act_length">Durata in minuti</string>
+    <string name="act_length_title">Quanto dura?</string>
+    <string name="act_no_length">Senza durata</string>
+    <string name="act_pomo_title">Modalità pomodoro</string>
+    <string name="act_pomo_how">Blocchi di concentrazione e pause. Metti la pausa a 0 per non usare il pomodoro.</string>
+    <string name="act_pomo_focus">Concentrazione (min)</string>
+    <string name="act_pomo_break">Pausa (min)</string>
+    <string name="act_pomo_none">Senza pomodoro</string>
+    <string name="act_add">Aggiungi attività</string>
+    <string name="act_edit">Modifica attività</string>
+    <string name="act_now">Inizia ora</string>
+    <string name="act_now_stop">Ferma</string>
+    <string name="act_now_on">Un pomodoro è in corso. Ti avviso a ogni cambio.</string>
+    <string name="act_now_channel">Timer in corso</string>
+    <string name="act_now_focus">Concentrazione · %1$s</string>
+    <string name="act_now_break">Pausa</string>
+    <string name="act_now_next_break">Dopo: pausa</string>
+    <string name="act_now_next_focus">Dopo: concentrazione</string>
+    <string name="act_start_title">▶ Si parte: %1$s</string>
+    <string name="act_start_pomo">Concentrazione per %1$d min, poi pausa di %2$d min. Ce la puoi fare, choom.</string>
+    <string name="act_start_text">%1$d min. Senza distrazioni.</string>
+    <string name="act_focus_title">🎯 Concentrazione: %1$s</string>
+    <string name="act_focus_text">%1$d min di concentrazione. Forza.</string>
+    <string name="act_break_title">☕ Pausa</string>
+    <string name="act_break_text">%1$d min. Alzati, bevi un po’ d’acqua.</string>
+    <string name="act_end_title">🏁 Finito: %1$s</string>
+    <string name="act_end_text">Bravo, %1$s! Ce l’hai fatta.</string>
+</resources>

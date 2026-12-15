@@ -16,6 +16,13 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Répéter à ta façon :** quand tu mets un rappel ou une alarme en pause, tu choisis combien de temps : 1, 5, 10, 15, 30 minutes ou la durée que tu veux, et Capri s’en souvient.
 - **Minecraft :** une section dédiée pour lancer des addons Bedrock, revoir tes créations et les ouvrir dans Minecraft.
 - **Banques :** Capri s’efface quand tu ouvres l’appli de ta banque : elle coupe un instant l’accessibilité et l’accès aux notifications, puis les rallume quand tu pars (à activer une seule fois dans Autorisations).
+- **Widget «Sommeil de Capri» :** deux boutons, «Au lit» et «Je suis réveillé·e», depuis ton écran d'accueil.
+- **Activités et pomodoro :** tes cours deviennent des activités : étudier, travailler, sport ou se concentrer, avec des blocs de concentration et de pause. Capri te prévient à chaque changement, te félicite à la fin, et tu peux en lancer une tout de suite.
+- **Mode Zen :** Capri compte combien de fois tu déverrouilles ton téléphone et te prévient quand tu ouvres les applis que tu veux éviter ; si tu y arrives, elle te félicite.
+- **Capri n'ouvre plus son appli toute seule :** nouveau réglage «Que Capri n'ouvre pas son appli toute seule», activé par défaut.
+- **Messages longs et fichiers :** écris ou colle des textes bien plus longs (code compris) et envoie des PDF et fichiers texte avec plus de fiabilité ; Capri peut répondre avec des fichiers et du code complets et te prévient si quelque chose est illisible.
+- **Nouvelle conversation sous la main :** un bouton «＋» à côté du sélecteur de conversations, et un bouton Tutoriels qui mène aux vidéos TikTok.
+- **Jeux en sections :** les mini-jeux sont rangés en quatre sections repliables, et arrivent Casse-briques, Vol néon et Mini Sudoku.
 
 - **🛠 Bugs corrigés**
 - **Pensées spontanées :** Capri ne commence plus une phrase pour la couper au milieu ; elle attend une phrase complète et garde assez de temps pour la terminer.

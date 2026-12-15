@@ -562,6 +562,9 @@ class MainActivity : Activity() {
             if (!Agenda.calendarAllowed(this)) Toast.makeText(this, R.string.you_calendar_denied, Toast.LENGTH_LONG).show()
         }
         if (requestCode == Permissions.CONTACTS && !Contacts.allowed(this)) Toast.makeText(this, R.string.you_contacts_denied, Toast.LENGTH_LONG).show()
+        // (Emma: "se abre a cada rato") denied for good (Android won't ask again): her "llama a…" stops bringing the app up for it
+        if (requestCode == Permissions.CONTACTS) getSharedPreferences("app", MODE_PRIVATE).edit()
+            .putBoolean("contactsNoMore", !Contacts.allowed(this) && !shouldShowRequestPermissionRationale(android.Manifest.permission.READ_CONTACTS)).apply()
         CapriService.current?.voiceChanged()
         refresh()
     }
@@ -1061,6 +1064,8 @@ class MainActivity : Activity() {
             }, ui.block(12))
             on("petDouble", true, R.string.pet_title, R.string.pet_how)
             on("lore", true, R.string.lore_title, R.string.lore_how)
+            // (Emma: "que deje de abrir su app a cada rato") on: she only brings the app up when you open it or ask for it
+            on("quietApp", true, R.string.noopen_title, R.string.noopen_how)
         }
         funcsCare = {
         // she looks after you: the battery (charged, low), the battery saver and a break now and then (phone-care.js)
@@ -1316,6 +1321,64 @@ class MainActivity : Activity() {
     }
     private var sleepDraw: () -> Unit = {}
 
+    // ---------- Modo Zen (Zen.kt): her count of your unlocks, and of the apps you chose to leave alone ----------
+
+    private var zenDraw: () -> Unit = {}
+    private fun startZen(minutes: Int) {
+        if (!CapriService.running && Settings.canDrawOverlays(this)) CapriService.start(this)
+        Zen.start(this, minutes)
+        zenDraw()
+    }
+
+    private fun zenCard() = ui.card(Hud.GREEN, Hud.MANE).apply {
+        addView(ui.label(getString(R.string.zen_title), Hud.GREEN))
+        addView(ui.text(getString(R.string.zen_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        val state = ui.text("", 14f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }
+        addView(state, ui.block(10))
+        val startBtns = ArrayList<View>()
+        for ((minutes, label) in listOf(30 to R.string.zen_dur_30, 60 to R.string.zen_dur_60, 120 to R.string.zen_dur_120, 0 to R.string.zen_dur_none)) {
+            val b = ui.button(getString(label), Ui.Kind.LINE) { startZen(minutes) }
+            startBtns.add(b)
+            addView(b, ui.block(8))
+        }
+        val offBtn = ui.button(getString(R.string.zen_off), Ui.Kind.MAIN) {
+            Zen.stop(this@MainActivity)
+            zenDraw()
+        }
+        addView(offBtn, ui.block(10))
+        val appsBtn = ui.button("", Ui.Kind.LINE) { Zen.pickApps(this@MainActivity) }
+        addView(appsBtn, ui.block(12))
+        // the apps you chose need Android's "Acceso de uso" to be noticed; until then only the unlocks count
+        val permNote = ui.text(getString(R.string.zen_perm_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+        addView(permNote, ui.block(12))
+        val permBtn = ui.button(getString(R.string.zen_perm), Ui.Kind.LINE) { Vendor.usageAccess(this@MainActivity) }
+        addView(permBtn, ui.block(8))
+        val history = ui.text("", 13f, Hud.PAPER_2, ui.mono).apply { setLineSpacing(0f, 1.2f) }
+        addView(history, ui.block(12))
+        fun draw() {
+            val on = Zen.on(this@MainActivity)
+            startBtns.forEach { it.visibility = if (on) View.GONE else View.VISIBLE }
+            offBtn.visibility = if (on) View.VISIBLE else View.GONE
+            val picked = Zen.apps(this@MainActivity).size
+            appsBtn.text = getString(R.string.zen_apps, picked).uppercase()
+            val watching = picked > 0 && !GameWatch.allowed(this@MainActivity)
+            permNote.visibility = if (watching) View.VISIBLE else View.GONE
+            permBtn.visibility = if (watching) View.VISIBLE else View.GONE
+            val until = Zen.until(this@MainActivity)
+            state.text = when {
+                on && until > 0 -> getString(R.string.zen_now_until, android.text.format.DateFormat.getTimeFormat(this@MainActivity).format(java.util.Date(until)))
+                on -> getString(R.string.zen_now)
+                else -> getString(R.string.zen_off_now)
+            }
+            state.setTextColor(if (on) Hud.GREEN else Hud.PAPER_2)
+            val s = Zen.summary(this@MainActivity)
+            history.text = getString(R.string.zen_history, s.optInt("unlocks"), s.optInt("opens"), s.optInt("sessions")) + "\n" +
+                getString(R.string.zen_streak, s.optInt("streak"))
+        }
+        zenDraw = { draw() }
+        draw()
+    }
+
     // ---------- (1.12.0) your account (Account.kt) ----------
 
     private fun accountCard() = ui.card(Hud.CYAN).apply {
@@ -1469,10 +1532,10 @@ class MainActivity : Activity() {
         addView(clear, ui.block(8))
     }
 
-    /** Your classes (days and time, an hour before: her special notification) and your calendar (optional). */
+    /** Your activities (classes, study, work, gym, focus: days and time, pomodoro) and your calendar (optional). */
     private fun agendaCard() = ui.card(Hud.CYAN).apply {
-        addView(ui.label(getString(R.string.you_classes), Hud.CYAN))
-        addView(ui.text(getString(R.string.you_classes_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        addView(ui.label(getString(R.string.act_title), Hud.CYAN))
+        addView(ui.text(getString(R.string.act_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
         val list = ui.col()
         addView(list, ui.block(8))
         val locale = resources.configuration.locales[0]
@@ -1487,9 +1550,10 @@ class MainActivity : Activity() {
                 val time = android.text.format.DateFormat.getTimeFormat(this@MainActivity).format(cal.time)
                 val days = week.filter { it in l.days }.joinToString(", ") { names[it].trimEnd('.') }
                 val row = ui.row()
+                val more = (if (l.dur > 0) " · ${l.dur} min" else "") + (if (l.pf > 0 && l.pb > 0) " · ${l.pf}/${l.pb}" else "")
                 val what = ui.col().apply {
-                    addView(ui.text(l.name.ifBlank { getString(R.string.agenda_class_default) }, 15f, Hud.PAPER, ui.head))
-                    addView(ui.text("$days · $time", 12f, Hud.CYAN, ui.mono), ui.block(2))
+                    addView(ui.text(Agenda.label(this@MainActivity, l), 15f, Hud.PAPER, ui.head))
+                    addView(ui.text("$days · $time$more", 12f, Hud.CYAN, ui.mono), ui.block(2))
                 }
                 // (1.12.0, community: "un botón para editar las clases"): a tap on it, and it's edited in place
                 what.isClickable = true
@@ -1504,7 +1568,21 @@ class MainActivity : Activity() {
         }
         draw()
         addView(ui.text(getString(R.string.you_class_edit_how), 12f, Hud.PAPER_3, ui.body), ui.block(6))
-        addView(ui.button(getString(R.string.you_class_add) + " ›", Ui.Kind.GREEN) { addLesson { draw() } }, ui.block(12))
+        addView(ui.button(getString(R.string.act_add) + " ›", Ui.Kind.GREEN) { addLesson { draw() } }, ui.block(12))
+        // «Empezar ahora»: a pomodoro right now, not programmed (its ongoing notification counts the time)
+        val nowBox = ui.col()
+        fun drawNow() {
+            nowBox.removeAllViews()
+            if (Agenda.rushing(this@MainActivity)) {
+                nowBox.addView(ui.text(getString(R.string.act_now_on), 13f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+                nowBox.addView(ui.button(getString(R.string.act_now_stop), Ui.Kind.LINE) {
+                    Agenda.stopNow(this@MainActivity)
+                    drawNow()
+                }, ui.block(8))
+            } else nowBox.addView(ui.button(getString(R.string.act_now) + " ›", Ui.Kind.LINE) { startNowDialog { drawNow() } })
+        }
+        drawNow()
+        addView(nowBox, ui.block(4))
 
         // your calendar: off until you turn it on (then Android asks)
         addView(ui.text(getString(R.string.you_calendar), 14f, Hud.PAPER, ui.head), ui.block(18))
@@ -1523,36 +1601,116 @@ class MainActivity : Activity() {
         }, ui.block(6))
     }
 
-    /** A new class: what (optional), which days, what time. With [editing], that one, changed in its place. */
+    /** A new activity: what kind (a class, study, work, gym, focus, or another one with its name), which days, what time,
+     *  how long and, if it fits, the pomodoro (focus and break minutes). With [editing], that one, changed in its place. */
     private fun addLesson(editing: Int? = null, done: () -> Unit) {
         val locale = resources.configuration.locales[0]
         val names = java.text.DateFormatSymbols(locale).weekdays
         val week = listOf(2, 3, 4, 5, 6, 7, 1)
         val old = editing?.let { Agenda.lessons(this).getOrNull(it) }
-        val field = ui.field(getString(R.string.you_class_name)).apply {
-            filters = arrayOf(android.text.InputFilter.LengthFilter(40))
-            old?.let { setText(it.name) }
+        val kinds = Agenda.KINDS
+        val kindNames = kinds.map { Agenda.kindName(this, it) }.toTypedArray()
+
+        fun save(l: Agenda.Lesson) {
+            val now = Agenda.lessons(this)
+            Agenda.setLessons(this, if (old != null && editing != null && editing in now.indices) now.mapIndexed { j, x -> if (j == editing) l else x } else now + l)
+            done()
         }
-        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0); addView(field) }
-        android.app.AlertDialog.Builder(this).setTitle(if (old != null) R.string.you_class_edit else R.string.you_class_add).setView(box)
+        // the pomodoro: focus and break minutes; a break of 0 is none (gym and classes never have one)
+        fun askPomodoro(kind: String, name: String, days: Set<Int>, h: Int, m: Int, dur: Int) {
+            if (kind == "class" || kind == "gym") {
+                save(Agenda.Lesson(days, h, m, name, kind, dur, 0, 0))
+                return
+            }
+            val focusField = ui.field(getString(R.string.act_pomo_focus)).apply {
+                inputType = android.text.InputType.TYPE_CLASS_NUMBER
+                setText(((old?.pf ?: 0).takeIf { it > 0 } ?: 25).toString())
+            }
+            val breakField = ui.field(getString(R.string.act_pomo_break)).apply {
+                inputType = android.text.InputType.TYPE_CLASS_NUMBER
+                setText(((old?.pb ?: 0).takeIf { it > 0 } ?: 5).toString())
+            }
+            val box = ui.col().apply {
+                setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0)
+                addView(focusField)
+                addView(breakField, ui.block(8))
+            }
+            android.app.AlertDialog.Builder(this).setTitle(R.string.act_pomo_title).setMessage(R.string.act_pomo_how).setView(box)
+                .setNeutralButton(R.string.act_pomo_none) { _, _ -> save(Agenda.Lesson(days, h, m, name, kind, dur, 0, 0)) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok) { _, _ ->
+                    val f = focusField.text.toString().toIntOrNull()?.coerceIn(1, 240) ?: 25
+                    val b = breakField.text.toString().toIntOrNull()?.coerceIn(0, 240) ?: 5
+                    save(Agenda.Lesson(days, h, m, name, kind, dur, if (b > 0) f else 0, b))
+                }.show()
+        }
+        // how long: a number of minutes (the default: 2 h for study, work and focus, else 1 h); none is allowed
+        fun askLength(kind: String, name: String, days: Set<Int>, h: Int, m: Int) {
+            val defDur = if (old != null && old.dur > 0) old.dur else if (kind == "study" || kind == "work" || kind == "focus") 120 else 60
+            val lengthField = ui.field(getString(R.string.act_length)).apply {
+                inputType = android.text.InputType.TYPE_CLASS_NUMBER
+                setText(defDur.toString())
+            }
+            val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0); addView(lengthField) }
+            android.app.AlertDialog.Builder(this).setTitle(R.string.act_length_title).setView(box)
+                .setNeutralButton(R.string.act_no_length) { _, _ -> askPomodoro(kind, name, days, h, m, 0) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok) { _, _ ->
+                    val dur = lengthField.text.toString().toIntOrNull()?.coerceIn(5, 1440) ?: defDur
+                    askPomodoro(kind, name, days, h, m, dur)
+                }.show()
+        }
+        fun askTime(kind: String, name: String, days: Set<Int>) {
+            android.app.TimePickerDialog(this, { _, h, m -> askLength(kind, name, days, h, m) },
+                old?.h ?: 8, old?.m ?: 0, android.text.format.DateFormat.is24HourFormat(this)).apply { setTitle(R.string.you_class_time) }.show()
+        }
+        fun askDays(kind: String, name: String) {
+            val picked = BooleanArray(7) { old != null && week[it] in old.days }
+            android.app.AlertDialog.Builder(this).setTitle(R.string.you_class_days)
+                .setMultiChoiceItems(week.map { names[it].replaceFirstChar { c -> c.titlecase(locale) } }.toTypedArray(), picked) { _, i, on -> picked[i] = on }
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok) { _, _ ->
+                    val days = week.filterIndexed { i, _ -> picked[i] }.toSet()
+                    if (days.isEmpty()) return@setPositiveButton
+                    askTime(kind, name, days)
+                }.show()
+        }
+        // the name: a class (optional, as before) or another one (its own name); the others are just their kind
+        fun askName(kind: String) {
+            if (kind != "class" && kind != "other") {
+                askDays(kind, "")
+                return
+            }
+            val field = ui.field(getString(if (kind == "class") R.string.you_class_name else R.string.act_other_name)).apply {
+                filters = arrayOf(android.text.InputFilter.LengthFilter(40))
+                if (old != null && old.kind == kind) setText(old.name)
+            }
+            val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0); addView(field) }
+            android.app.AlertDialog.Builder(this).setTitle(kindNames[kinds.indexOf(kind)]).setView(box)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok) { _, _ -> askDays(kind, field.text.toString().trim()) }
+                .show()
+        }
+        // the kind first
+        android.app.AlertDialog.Builder(this).setTitle(if (old != null) R.string.act_edit else R.string.act_add)
+            .setSingleChoiceItems(kindNames, kinds.indexOf(old?.kind ?: "class").coerceAtLeast(0)) { dialog, which ->
+                dialog.dismiss()
+                askName(kinds[which])
+            }
             .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(android.R.string.ok) { _, _ ->
-                val name = field.text.toString().trim()
-                val picked = BooleanArray(7) { old != null && week[it] in old.days }
-                android.app.AlertDialog.Builder(this).setTitle(R.string.you_class_days)
-                    .setMultiChoiceItems(week.map { names[it].replaceFirstChar { c -> c.titlecase(locale) } }.toTypedArray(), picked) { _, i, on -> picked[i] = on }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .setPositiveButton(android.R.string.ok) { _, _ ->
-                        val days = week.filterIndexed { i, _ -> picked[i] }.toSet()
-                        if (days.isEmpty()) return@setPositiveButton
-                        android.app.TimePickerDialog(this, { _, h, m ->
-                            val now = Agenda.lessons(this)
-                            val lesson = Agenda.Lesson(days, h, m, name)
-                            Agenda.setLessons(this, if (old != null && editing != null && editing in now.indices) now.mapIndexed { j, l -> if (j == editing) lesson else l } else now + lesson)
-                            done()
-                        }, old?.h ?: 8, old?.m ?: 0, android.text.format.DateFormat.is24HourFormat(this)).apply { setTitle(R.string.you_class_time) }.show()
-                    }.show()
-            }.show()
+            .show()
+    }
+
+    /** «Empezar ahora»: pick the kind and it starts, a pomodoro of 25 and 5 minutes (gym: an hour, no pomodoro). */
+    private fun startNowDialog(done: () -> Unit) {
+        val kinds = Agenda.KINDS.filter { it != "class" }
+        android.app.AlertDialog.Builder(this).setTitle(R.string.act_kind_title)
+            .setItems(kinds.map { Agenda.kindName(this, it) }.toTypedArray()) { _, which ->
+                Agenda.startNow(this, kinds[which])
+                done()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     // ---------- Customize (1.9.0): how she looks, how she behaves, how she sounds ----------
@@ -3174,6 +3332,9 @@ class MainActivity : Activity() {
         // only the menu here; each group is its own screen, with its way back. (1.13.0: the search moved to the top
         // of the whole app.)
         addView(ui.text(getString(R.string.settings_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        // (1.16.x, Emma: «un botón de tutoriales») the first row: her tutorials on TikTok
+        addView(ui.text(getString(R.string.ui16_tutorials_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
+        addView(ui.button(getString(R.string.ui16_tutorials) + " ↗", Ui.Kind.LINE) { openTutorials() }, ui.block(8))
         // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
         addView(profileCard().also { entries["personal"] = it }, ui.block(14))
         for (g in groups) if (g.key != "personal") addView(entry(g.icon, g.color, g.title, g.how) { openSub(g.page) }.also {
@@ -4218,29 +4379,80 @@ class MainActivity : Activity() {
 
     // ---------- Games (1.11.0: their own tab) ----------
 
+    /** (1.16.0) A section of the Juegos tab: its id (the fold is kept by it), its title and its games (ids of games.js). */
+    private class GameGroup(val id: String, val title: Int, val games: List<String>)
+
+    // (1.16.0) every game of games.js has a tile here (the same ids as its GAMES list)
+    private val gameGroups = listOf(
+        GameGroup("strategy", R.string.g16_group_strategy, listOf("chess", "c4", "ttt", "cards", "merge")),
+        GameGroup("arcade", R.string.g16_group_arcade, listOf("pong", "snake", "tetris", "pinball", "breakout", "flap", "gifts")),
+        GameGroup("mind", R.string.g16_group_mind, listOf("mines", "memo", "simon", "guess", "hack", "lights", "sudoku", "hangman")),
+        GameGroup("quick", R.string.g16_group_quick, listOf("rps", "dice", "react", "hilo")),
+    )
+    private val gameIcon = mapOf(
+        "chess" to "♞", "mines" to "✹", "cards" to "♠", "ttt" to "✕", "pong" to "◐", "rps" to "✊", "c4" to "◉", "memo" to "▣",
+        "simon" to "◈", "react" to "⚡", "guess" to "#", "hilo" to "⇅", "gifts" to "✦", "merge" to "▦", "dice" to "⚄", "hack" to "⌬",
+        "snake" to "∿", "lights" to "☼", "hangman" to "⌁", "tetris" to "▤", "pinball" to "●", "breakout" to "▭", "flap" to "≋", "sudoku" to "⊞",
+    )
+    private val gameName = mapOf(
+        "chess" to R.string.g16_game_chess, "mines" to R.string.g16_game_mines, "cards" to R.string.g16_game_cards, "ttt" to R.string.g16_game_ttt,
+        "pong" to R.string.g16_game_pong, "rps" to R.string.g16_game_rps, "c4" to R.string.g16_game_c4, "memo" to R.string.g16_game_memo,
+        "simon" to R.string.g16_game_simon, "react" to R.string.g16_game_react, "guess" to R.string.g16_game_guess, "hilo" to R.string.g16_game_hilo,
+        "gifts" to R.string.g16_game_gifts, "merge" to R.string.g16_game_merge, "dice" to R.string.g16_game_dice, "hack" to R.string.g16_game_hack,
+        "snake" to R.string.g16_game_snake, "lights" to R.string.g16_game_lights, "hangman" to R.string.g16_game_hangman,
+        "tetris" to R.string.g16_game_tetris, "pinball" to R.string.g16_game_pinball, "breakout" to R.string.g16_game_breakout,
+        "flap" to R.string.g16_game_flap, "sudoku" to R.string.g16_game_sudoku,
+    )
+    /** (1.16.0) the games of this version: they carry NUEVO (1.15.0's hack, snake and lights are old now). */
+    private val gameFresh = setOf("hangman", "tetris", "pinball", "breakout", "flap", "sudoku")
+
     private fun gamesPage() = page {
         addView(ui.label(getString(R.string.tab_games)))
         addView(ui.text(getString(R.string.you_games_how), 14f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.18f) }, ui.block(8))
         addView(ui.button(getString(R.string.games_open), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "games") }, ui.block(16))
-        // each game, straight in
-        val games = listOf("chess" to "♞", "mines" to "✹", "cards" to "♠", "ttt" to "✕", "pong" to "◐", "rps" to "✊", "c4" to "◉", "memo" to "▣", "simon" to "◈", "react" to "⚡", "guess" to "#", "hilo" to "⇅", "gifts" to "✦", "merge" to "▦", "dice" to "⚄", "hack" to "⌬", "snake" to "∿", "lights" to "☼")
-        val names = resources.getStringArray(R.array.game_names)
-        val fresh = setOf("hack", "snake", "lights") // (1.15.0)
-        var row: LinearLayout? = null
-        for ((i, g) in games.withIndex()) {
-            if (i % 3 == 0) row = ui.row().also { addView(it, ui.block(10)) }
-            val (id, icon) = g
-            val cell = ui.col().apply {
-                gravity = Gravity.CENTER
-                background = ui.plate(if (id in fresh) Hud.GREEN else Hud.LINE_STRONG)
-                setPadding(ui.dpi(6), ui.dpi(14), ui.dpi(6), ui.dpi(12))
+        // (1.16.0, Emma: "agrupa los minijuegos") each game in its section; a section folds on a tap, and the
+        // fold stays on this phone (its own prefs, not the account's)
+        val folds = this@MainActivity.getSharedPreferences("games_groups", MODE_PRIVATE)
+        for (group in gameGroups) {
+            val shut = folds.getBoolean(group.id, false)
+            val arrow = ui.text(if (shut) "▸" else "▾", 16f, Hud.YELLOW, ui.mono)
+            val head = ui.row().apply {
                 isClickable = true
-                setOnClickListener { PageActivity.open(this@MainActivity, "games", id) }
-                addView(ui.text(icon, 26f, if (id in fresh) Hud.GREEN else Hud.YELLOW, ui.head).apply { gravity = Gravity.CENTER })
-                addView(ui.text(names.getOrElse(i) { id }, 12f, Hud.PAPER, ui.mono).apply { gravity = Gravity.CENTER; maxLines = 2 }, ui.block(6))
-                if (id in fresh) addView(ui.text(getString(R.string.games_new), 9f, Hud.GREEN, ui.mono).apply { gravity = Gravity.CENTER; letterSpacing = 0.12f }, ui.block(2))
+                minimumHeight = ui.dpi(40)
+                addView(ui.text(getString(group.title).uppercase(), 12f, Hud.CYAN, ui.mono).apply { letterSpacing = 0.12f },
+                    LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(ui.text(group.games.size.toString(), 12f, Hud.PAPER_2, ui.mono))
+                addView(arrow, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { leftMargin = ui.dpi(10) })
             }
-            row?.addView(cell, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = if (i % 3 < 2) ui.dpi(8) else 0 })
+            val body = ui.col()
+            var row: LinearLayout? = null
+            for ((i, id) in group.games.withIndex()) {
+                if (i % 3 == 0) row = ui.row().also { body.addView(it, ui.block(10)) }
+                val fresh = id in gameFresh
+                val cell = ui.col().apply {
+                    gravity = Gravity.CENTER
+                    background = ui.plate(if (fresh) Hud.GREEN else Hud.LINE_STRONG)
+                    setPadding(ui.dpi(6), ui.dpi(14), ui.dpi(6), ui.dpi(12))
+                    isClickable = true
+                    setOnClickListener { PageActivity.open(this@MainActivity, "games", id) }
+                    addView(ui.text(gameIcon[id].orEmpty(), 26f, if (fresh) Hud.GREEN else Hud.YELLOW, ui.head).apply { gravity = Gravity.CENTER })
+                    addView(ui.text(getString(gameName.getValue(id)), 12f, Hud.PAPER, ui.mono).apply { gravity = Gravity.CENTER; maxLines = 2 }, ui.block(6))
+                    if (fresh) addView(ui.text(getString(R.string.games_new), 9f, Hud.GREEN, ui.mono).apply { gravity = Gravity.CENTER; letterSpacing = 0.12f }, ui.block(2))
+                }
+                row?.addView(cell, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = if (i % 3 < 2) ui.dpi(8) else 0 })
+            }
+            fun show(on: Boolean) {
+                body.visibility = if (on) View.VISIBLE else View.GONE
+                arrow.text = if (on) "▾" else "▸"
+            }
+            show(!shut)
+            head.setOnClickListener {
+                val on = body.visibility != View.VISIBLE
+                show(on)
+                folds.edit().putBoolean(group.id, !on).apply()
+            }
+            addView(head, ui.block(14))
+            addView(body, ui.block(2))
         }
         // (1.11.0, Emma: "cuando juegues en la app debe desaparecer la Capri de encima, como opcional")
         addView(ui.card(Hud.CYAN).apply {
@@ -4265,6 +4477,7 @@ class MainActivity : Activity() {
         // (1.13.0, Emma: "colapsa todos para que la gente pueda tener visualización de lo que tenemos aquí") each card
         // folded: its name and a line of what it does; a tap opens it
         addView(fold(sleepCard()), ui.block(14))
+        addView(fold(zenCard()), ui.block(14)) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone
         addView(fold(agendaCard()), ui.block(16))
         addView(fold(scanCard()).also { spots["funcs:scan"] = it }, ui.block(16))
         funcsCare()
@@ -4289,6 +4502,9 @@ class MainActivity : Activity() {
     private fun openLink(url: String) {
         runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
     }
+
+    /** (1.16.x) The tutorials: her TikTok (the TikTok app if it's there, else the browser). Called from her chat's header too. */
+    fun openTutorials() = openLink(TIKTOK)
 
     // once, ever: "join the community" (and then it lives in the Comunidad tab)
     private fun inviteOnce() {
