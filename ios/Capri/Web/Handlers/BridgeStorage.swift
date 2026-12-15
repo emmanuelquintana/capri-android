@@ -106,6 +106,7 @@ enum BridgeStorage {
     /// Hasta 20 000 caracteres por lado, como Android (mensajes largos, código, el texto de un archivo).
     static func addChat(q: String, a: String, at: Int64, conv: String) throws {
         if a.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return }
+        RecapStore.bump("chat") // (1.16.0) Tu recap: un mensaje más en el chat
         fileLock.lock()
         defer { fileLock.unlock() }
         var list = readChatUnlocked()

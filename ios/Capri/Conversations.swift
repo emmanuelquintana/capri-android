@@ -194,6 +194,7 @@ final class Conversations: ObservableObject {
         file.items.append(Conv(id: id, name: "", created: now, at: now))
         file.active = id
         save()
+        RecapStore.bump("convos") // (1.16.0) Tu recap: una conversación más
         tell(active: id, drop: [])
         return id
     }
