@@ -1,5 +1,6 @@
 import CapriCore
 import SwiftUI
+import UserNotifications
 
 @main
 struct CapriApp: App {
@@ -8,6 +9,7 @@ struct CapriApp: App {
     init() {
         // Antes de que cargue la página: re-sella claves antiguas o en texto plano (ver BridgeStorage.upgradeSecrets).
         BridgeStorage.upgradeSecrets()
+        UNUserNotificationCenter.current().delegate = ActivityNoticeDelegate.shared
     }
 
     var body: some Scene {

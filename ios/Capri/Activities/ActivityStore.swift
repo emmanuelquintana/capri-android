@@ -240,7 +240,8 @@ final class ActivityStore: ObservableObject {
                 let text = Self.phrase(moment.phase, activity: rush.activity, time: nil, who: who)
                 let id = "capri.act.rush.\(moment.offset).\(moment.phase.rawValue)"
                 await Self.add(id: id, title: text.title, body: text.text,
-                               trigger: UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false))
+                               trigger: UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false),
+                               phase: moment.phase.rawValue, lesson: rush.activity.kind == .lesson)
                 ids.append(id)
             }
         }
@@ -257,7 +258,8 @@ final class ActivityStore: ObservableObject {
             parts.hour = moment.hour
             parts.minute = moment.minute
             await Self.add(id: id, title: text.title, body: text.text,
-                           trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: true))
+                           trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: true),
+                           phase: moment.phase.rawValue, lesson: activity.kind == .lesson)
             ids.append(id)
         }
         defaults.set(ids, forKey: ActivityDefaults.notificationIds)
@@ -288,10 +290,13 @@ final class ActivityStore: ObservableObject {
         String(format: "%ld:%02ld", hour, minute)
     }
 
-    private static func add(id: String, title: String, body: String, trigger: UNNotificationTrigger) async {
+    private static func add(id: String, title: String, body: String, trigger: UNNotificationTrigger,
+                            phase: String = "", lesson: Bool = false) async {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
+        // con la app abierta, ActivityNoticeDelegate se lo pasa a la capa web (agenda.js: burbuja + frase grabada del foco)
+        content.userInfo = ["capri.phase": phase, "capri.kind": lesson ? "class" : "act"]
         content.sound = .default
         content.threadIdentifier = "capri.activities"
         let request = UNNotificationRequest(identifier: id, content: content, trigger: trigger)
