@@ -207,8 +207,9 @@ object FishVoice {
      * Her answer [text] in her cloud voice. Events as CapriNeural's: VOICE_PREPARING, VOICE_READY (first sound
      * on its way), VOICE_STARTED, VOICE_PROGRESS, VOICE_FINISHED; VOICE_UNAVAILABLE (why: "fish:key",
      * "fish:credit", "fish:net") before any sound, so another voice can say it instead.
+     * (1.16.0) [tone]: her feeling for this answer (Tone.kt); "" = none. Fish gets its cue in the HTTP body only.
      */
-    fun speak(context: Context, id: String, text: String, lang: String, events: CapriNeural.Events, streaming: Boolean = false) {
+    fun speak(context: Context, id: String, text: String, lang: String, events: CapriNeural.Events, streaming: Boolean = false, tone: String = "") {
         val app = context.applicationContext
         cancel()
         val ticket = generation.get()
@@ -225,7 +226,10 @@ object FishVoice {
             if (key.isEmpty() || voice.isEmpty()) return@execute emit("VOICE_UNAVAILABLE", JSONObject().put("why", "fish:key"))
             emit("VOICE_PREPARING", JSONObject().put("pct", 0))
             val store = Store(app)
-            val speed = store.configNumber("voiceRate", 1.0).coerceIn(0.5, 2.0)
+            // (1.16.0) the tone's little speed change on top of your own speed (Tone.speed is 1.0 without one)
+            val speed = (store.configNumber("voiceRate", 1.0) * Tone.speed(tone)).coerceIn(0.5, 2.0)
+            // (1.16.0) the Fish S2 cue ("[sad] ") goes at the start of each sentence sent; not in the bubble, history or clips
+            val cue = if (eleven) "" else Tone.cue(tone)
             val sentences = java.util.concurrent.CopyOnWriteArrayList(CapriNeural.split(text))
             var ended = !streaming
             val more: () -> Boolean = more@{
@@ -276,7 +280,7 @@ object FishVoice {
                         val sentence = sentences[n]
                         val body = if (eleven) JSONObject().put("text", sentence).put("model_id", ELEVEN_MODEL)
                             .put("voice_settings", JSONObject().put("speed", speed.coerceIn(0.7, 1.2)))
-                        else JSONObject().put("text", sentence).put("reference_id", voice).put("format", "pcm")
+                        else JSONObject().put("text", cue + sentence).put("reference_id", voice).put("format", "pcm")
                             .put("sample_rate", RATE).put("latency", "balanced").put("normalize", true)
                             .put("language", if (lang.startsWith("es")) "es-MX" else lang)
                             .put("prosody", JSONObject().put("speed", speed))

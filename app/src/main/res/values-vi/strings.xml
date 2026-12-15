@@ -943,6 +943,8 @@
     <string name="news_feed_loading">Đang tải tin tức…</string>
     <string name="news_feed_empty">Chưa có tin tức nào. Hãy quay lại sau.</string>
     <string name="feelings_how">Cô ấy có tâm trạng riêng, tùy cách bạn đối xử với cô ấy: cô ấy có thể giận, buồn hoặc chán, và thể hiện qua cách nói chuyện và vẻ ngoài. Tắt: cô ấy lúc nào cũng như nhau.</string>
+    <string name="real_mode_title">Nói như người thật</string>
+    <string name="real_mode_how">Capri nói như thể cô ấy là người thật: không nhắc đến màn hình, ứng dụng hay việc cô ấy là kỹ thuật số (nếu bạn hỏi nghiêm túc, cô ấy sẽ nói thật).</string>
     <string name="lore_title">Lore Edgerunners</string>
     <string name="lore_how">Cô ấy biết bộ phim và các nhân vật, chỉ nhắc đến khi bạn nhắc trước.</string>
     <string name="settings_pref_apps">Ứng dụng nhạc và video</string>

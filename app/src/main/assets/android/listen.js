@@ -10,6 +10,7 @@ import { NEWS_ASK, newsLine } from './news.js';
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
 import { parseCall, decide } from './call-core.js';
+import { askedPhone, phoneLine, splitPhoneChain } from './jarvis-phone-core.js'; // (1.16.0) the phone's instant orders, no AI (volume, battery, clipboard, settings)
 import { parseClock, timeLabel, durationLabel } from './clock-core.js'; // (1.14.0) alarms and timers // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
 // (1.12.0) answering a chat from its notification, without opening the app
@@ -536,6 +537,64 @@ export function callFromText(text, lang) {
   return placeCall(calling, WORDS[WORDS[lang] ? lang : 'en']);
 }
 
+// (1.16.0, Emma: Jarvis on the PC) the phone's instant orders, no AI (jarvis-phone-core.js): the phone part is here (pc:do,
+// the clipboard); the rest is her chat's own instant commands ("abre WhatsApp", "sube el volumen"), as they are for a typed message
+const CHAT_SKIP = ['look', 'close', 'files', 'shot'];
+function chatKnows(part) {
+  const asked = window.dev?.chat?.asked?.(part);
+  return Boolean(asked) && !CHAT_SKIP.includes(asked.kind);
+}
+
+/** What the phone said back for one of these orders: { line, face } (a miss says so). */
+async function phoneOrder(order, lang) {
+  if (order.what === 'volume') {
+    let level = order.level;
+    if (level == null) {
+      const now = await call('pc:do', { action: 'volume' }).catch(() => null);
+      if (typeof now?.level !== 'number') return phoneLine(lang, null);
+      level = Math.min(100, Math.max(0, now.level + order.delta));
+    }
+    const set = await call('pc:do', { action: 'volume', level }).catch(() => null);
+    return phoneLine(lang, { what: 'volume', ok: typeof set?.level === 'number', level: set?.level });
+  }
+  if (order.what === 'status') {
+    // the phone's own readings (Actions.kt info): the battery, the storage (disk), the memory (ram)
+    const want = order.info === 'all' ? ['battery', 'disk', 'ram'] : order.info === 'battery' ? ['battery'] : order.info === 'storage' ? ['disk'] : ['ram'];
+    const got = {};
+    for (const w of want) got[w] = await call('pc:do', { action: 'info', what: w }).catch(() => null);
+    const b = got.battery, d = got.disk, m = got.ram;
+    return phoneLine(lang, {
+      what: 'status',
+      info: order.info,
+      battery: typeof b?.percent === 'number' ? { percent: b.percent, charging: b.charging === true } : null,
+      storage: typeof d?.total === 'number' ? { freeBytes: d.free, totalBytes: d.total } : null,
+      ram: typeof m?.total === 'number' ? { availBytes: m.total - m.used, totalBytes: m.total } : null,
+    });
+  }
+  if (order.what === 'clipboard') {
+    // (Android 10+: only while the app is in front; a blank answer says so)
+    const text = await call('clipboard:read').catch(() => '');
+    return phoneLine(lang, { what: 'clipboard', text: typeof text === 'string' ? text : '' });
+  }
+  if (order.what === 'settings') {
+    const ok = await call('pc:do', { action: 'settings', page: order.page }).catch(() => false);
+    return phoneLine(lang, { what: 'settings', page: order.page, ok: ok === true });
+  }
+  return phoneLine(lang, null);
+}
+
+/** One of a chained order's parts, as her line: her phone part, else her chat's instant command (null when neither). */
+async function instantLine(part, lang) {
+  const order = askedPhone(part);
+  if (order) return phoneOrder(order, lang);
+  const chat = window.dev?.chat;
+  const asked = chat?.asked?.(part);
+  if (!asked || CHAT_SKIP.includes(asked.kind)) return null;
+  chat.listApps();
+  const done = await chat.doNow(asked).catch(() => null);
+  return done?.line ? { line: done.line, face: done.face || 'smug' } : null;
+}
+
 /**
  * (1.14.0, Emma: "mejora totalmente el reconocimiento de voz") The recognizer gives several guesses; the first isn't always the
  * one that is a command ("desde produce dulce soledad" vs "reproduce dulce soledad"). Each guess is cleaned and repaired,
@@ -554,7 +613,7 @@ function pickHeard(heard) {
   const score = (t) => {
     if (!t) return 0;
     try {
-      if (parseClock(t) || parseCall(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
+      if (parseClock(t) || parseCall(t) || askedPhone(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
       if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t)) return 3; // (1.14.0) her own quick answers
       return repair(t).verb ? 1 : 0;
     } catch { return 0; }
@@ -747,6 +806,25 @@ async function handle(text, { toggleVisible, visible }) {
   const calling = words <= 10 && parseCall(text);
   if (calling) {
     const done = await placeCall(calling, t);
+    return answer(done.line, done.face);
+  }
+  // (1.16.0) "abre WhatsApp y sube el volumen": each part in turn, when every part is one of her instant orders (jarvis-phone-core.js)
+  const chained = words <= 24 ? splitPhoneChain(text, (part) => Boolean(askedPhone(part)) || chatKnows(part)) : null;
+  if (chained) {
+    const said = [];
+    let face = 'smug';
+    for (const part of chained) {
+      const done = await instantLine(part, lang);
+      if (!done) return answer(t.cant, 'aside');
+      said.push(done.line);
+      if (done.face === 'aside') face = 'aside';
+    }
+    return answer(said.join(' '), face);
+  }
+  // (1.16.0) "volumen al 50", "cuánta batería me queda", "qué copié", "abre el wifi": at once, not her AI
+  const phone = words <= 9 ? askedPhone(text) : null;
+  if (phone) {
+    const done = await phoneOrder(phone, lang);
     return answer(done.line, done.face);
   }
   // gamer mode: she says so herself (host.js gamerMode), and her ears rest until it's off
