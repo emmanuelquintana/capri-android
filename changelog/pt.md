@@ -5,6 +5,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.16.0
 
 - **✨ Novidades**
+- **Voz imersiva:** quando a Capri olha sua tela, a voz muda conforme o que ela vê (medo, tristeza, alegria, tédio). Nova opção em Personalidade: «Fala como se fosse real», sem mencionar telas ou apps (se você perguntar a sério, ela diz a verdade).
+- **Assistente mais útil:** peça «volume em 50», «quanta bateria me resta», «quanto espaço livre tenho» ou «abre o wifi» e a Capri faz ou responde na hora, até em sequência.
 - **Várias conversas:** agora você pode ter quantas conversas quiser com a Capri, como num chat de IA. Cada uma guarda seu próprio histórico e seu próprio contexto: ela não mistura o que vocês falaram numa com a outra. Toque em «💬» acima do chat para criar uma nova, trocar, renomear ou apagar. Seu chat de sempre fica como «Chat principal». O que a Capri sabe de você (seus gostos, a personalidade dela) é o mesmo em todas.
 - **Memória:** Capri lembra quando te viu, dá oi só uma vez depois de uma ausência e mantém o chat recente após reiniciar.
 - **Player:** vá direto ao minuto desejado digitando o tempo (m:ss).
