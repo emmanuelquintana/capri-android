@@ -39,7 +39,7 @@ const snoozeMinutes = (value) => {
 };
 
 // what you made her, from the config (custom.js)
-const mine = (cfg) => ({ userName: cfg.userName || '', persona: cfg.persona || '', personalities: cfg.personalities || {}, personalityCustom: cfg.personalityCustom || '', myLines: cfg.myLines || [], memories: cfg.memories || [] });
+const mine = (cfg) => ({ userName: cfg.userName || '', persona: cfg.persona || '', personalities: cfg.personalities || {}, personalityCustom: cfg.personalityCustom || '', myLines: cfg.myLines || [], memories: cfg.memories || [], realMode: cfg.realMode === true }); // realMode (1.16.0): talks as if she were real
 
 async function boot() {
   // her intro: her close-up grabbing the screen, and its drawings with her mouth and arm moving
