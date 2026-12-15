@@ -24,6 +24,7 @@ object ChatLog {
     /** [conv] is the conversation it belongs to (1.16.0, Conversations.kt); blank = the one that's open now. */
     fun add(context: Context, q: String, a: String, at: Long, conv: String = "") = synchronized(lock) {
         if (a.isBlank()) return@synchronized
+        Recap.bump(context, "chat") // (1.16.0) Tu recap
         val list = all(context)
         val c = conv.ifBlank { Conversations.active(context) }
         list.put(JSONObject().put("q", q.take(2000)).put("a", a.take(4000)).put("at", at).put("c", c))

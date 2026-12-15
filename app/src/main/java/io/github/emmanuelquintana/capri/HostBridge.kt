@@ -105,6 +105,8 @@ class HostBridge(private val service: CapriService) {
         "appchat:reply" -> AppChat.deliver(obj(args)) // (1.11.0) her answer for the app's Chat tab
         "appchat:partial" -> AppChat.partial(obj(args)) // (1.11.8) her answer as her AI writes it
         "chatlog:add" -> obj(args).let { ChatLog.add(service, it.optString("q"), it.optString("a"), it.optLong("at", System.currentTimeMillis()), it.optString("c")) }
+        // (1.16.0) Tu recap: a counter her page saw happen (voice commands, pats, songs); only the known ones (Recap.COUNTERS)
+        "recap:bump" -> obj(args).let { Recap.count(service, it.optString("k")) }
         // (1.16.0) several conversations (Conversations.kt): which one is open and which exist, read by her page at start
         "conv:state" -> Conversations.state(service)
         "keys:seal" -> store.seal(obj(args).optString("value"))
