@@ -16,6 +16,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Adiar do seu jeito:** ao adiar um lembrete ou um alarme você escolhe quanto tempo: 1, 5, 10, 15, 30 minutos ou o tempo que quiser, e a Capri lembra.
 - **Minecraft:** uma seção própria para começar addons de Bedrock, rever suas criações e abri-las no Minecraft.
 - **Bancos:** a Capri se afasta quando você abre o app do seu banco: desliga por um momento a acessibilidade e o acesso às notificações e liga de novo ao sair (ativado uma só vez em Permissões).
+- **Bateria:** a Capri gasta menos bateria: ela se acalma com a tela desligada, quando o celular esquenta ou com pouca bateria.
 
 - **🛠 Erros corrigidos**
 - **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.

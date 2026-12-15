@@ -345,7 +345,11 @@ class Ears(private val service: CapriService) {
         val platformRecognizer = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(service) }.getOrDefault(false)
         val offlineRecognizer = !passive.broken && WakeWord.Models.installed(service, language().substringBefore('-'))
-        val should = enabled(service) && allowed(service) && pm.isInteractive && (platformRecognizer || offlineRecognizer || !passive.broken) && !CapriService.gamer && !CapriService.saving && !held
+        // (el teléfono muy caliente, o con poca batería y sin cargar: los oídos pasivos descansan; con calor moderado siguen)
+        val cs = CapriService.current
+        val rest = (cs?.thermal ?: 0) >= PowerManager.THERMAL_STATUS_SEVERE ||
+            ((cs?.batteryPercent ?: -1) in 0..15 && cs?.batteryCharging == false)
+        val should = enabled(service) && allowed(service) && pm.isInteractive && (platformRecognizer || offlineRecognizer || !passive.broken) && !CapriService.gamer && !CapriService.saving && !held && !rest
         status = when {
             !enabled(service) -> ""
             !allowed(service) -> "nomic"
@@ -353,6 +357,7 @@ class Ears(private val service: CapriService) {
             !pm.isInteractive -> "screenoff"
             CapriService.gamer -> "gamer"
             CapriService.saving -> "saver"
+            rest -> "" // (sin texto: ni escucha ni dice por qué)
             else -> status
         }
         if (should == wanted) return@post

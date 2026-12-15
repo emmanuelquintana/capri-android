@@ -16,6 +16,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Répéter à ta façon :** quand tu mets un rappel ou une alarme en pause, tu choisis combien de temps : 1, 5, 10, 15, 30 minutes ou la durée que tu veux, et Capri s’en souvient.
 - **Minecraft :** une section dédiée pour lancer des addons Bedrock, revoir tes créations et les ouvrir dans Minecraft.
 - **Banques :** Capri s’efface quand tu ouvres l’appli de ta banque : elle coupe un instant l’accessibilité et l’accès aux notifications, puis les rallume quand tu pars (à activer une seule fois dans Autorisations).
+- **Batterie :** Capri consomme moins de batterie : elle se calme écran éteint, quand le téléphone chauffe ou quand la batterie est faible.
 
 - **🛠 Bugs corrigés**
 - **Pensées spontanées :** Capri ne commence plus une phrase pour la couper au milieu ; elle attend une phrase complète et garde assez de temps pour la terminer.

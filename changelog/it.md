@@ -16,6 +16,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Posticipa a modo tuo:** quando posticipi un promemoria o una sveglia scegli quanto: 1, 5, 10, 15, 30 minuti o il tempo che vuoi, e Capri lo ricorda.
 - **Minecraft:** una sezione tutta sua per iniziare addon Bedrock, rivedere le tue creazioni e aprirle in Minecraft.
 - **Banche:** Capri si fa da parte quando apri l’app della tua banca: spegne un attimo accessibilità e accesso alle notifiche e li riaccende quando esci (si attiva una sola volta da Permessi).
+- **Batteria:** Capri consuma meno batteria: si calma con lo schermo spento, quando il telefono si scalda o con poca batteria.
 
 - **🛠 Errori corretti**
 - **Pensieri spontanei:** Capri non inizia più una frase per interromperla a metà; aspetta una frase completa e lascia tempo sufficiente per terminarla.

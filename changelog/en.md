@@ -16,6 +16,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Snooze your way:** when you snooze a reminder or an alarm you choose how long: 1, 5, 10, 15, 30 minutes or any time you like, and Capri remembers it.
 - **Minecraft:** a section of its own to start Bedrock addons, review your creations and open them in Minecraft.
 - **Banks:** Capri steps aside when you open your bank’s app: she turns accessibility and notification access off for a moment and back on when you leave (set up once from Permissions).
+- **Battery:** Capri uses less battery: she calms down with the screen off, when the phone is hot, or when the battery is low.
 
 - **🛠 Bugs fixed**
 - **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.

@@ -16,6 +16,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Báo lại theo ý bạn:** khi báo lại lời nhắc hoặc báo thức, bạn chọn thời gian: 1, 5, 10, 15, 30 phút hoặc tùy ý, và Capri nhớ lựa chọn đó.
 - **Minecraft:** một mục riêng để bắt đầu addon Bedrock, xem lại sản phẩm của bạn và mở chúng trong Minecraft.
 - **Ngân hàng:** Capri tránh sang một bên khi bạn mở app ngân hàng: tạm tắt trợ năng và quyền truy cập thông báo, rồi bật lại khi bạn thoát (chỉ cần bật một lần trong Quyền).
+- **Pin:** Capri tiết kiệm pin hơn: tự nghỉ bớt khi màn hình tắt, khi máy nóng hoặc khi pin yếu.
 
 - **🛠 Lỗi đã sửa**
 - **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.

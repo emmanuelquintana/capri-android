@@ -16,6 +16,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Schlummern, wie du willst:** Beim Schlummern von Erinnerungen und Weckern wählst du die Dauer: 1, 5, 10, 15, 30 Minuten oder eine eigene Zeit, und Capri merkt sie sich.
 - **Minecraft:** ein eigener Bereich, um Bedrock-Add-ons zu starten, deine Kreationen anzusehen und in Minecraft zu öffnen.
 - **Banken:** Capri macht Platz, wenn du die App deiner Bank öffnest: Sie schaltet Bedienungshilfen und Benachrichtigungszugriff kurz aus und beim Verlassen wieder ein (einmalig unter Berechtigungen einrichten).
+- **Akku:** Capri verbraucht weniger Akku: Sie wird ruhiger, wenn der Bildschirm aus ist, das Handy heiß wird oder der Akku schwach ist.
 
 - **🛠 Behobene Fehler**
 - **Spontane Gedanken:** Capri beginnt keinen Satz mehr und bricht ihn ab; sie wartet auf einen vollständigen Satz und lässt genug Zeit zum Beenden.

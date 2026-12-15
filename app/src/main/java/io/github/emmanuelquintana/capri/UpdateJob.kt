@@ -35,7 +35,7 @@ class UpdateJob : JobService() {
             val js = context.getSystemService(JobScheduler::class.java) ?: return
             if (js.getPendingJob(ID) != null) return
             val job = JobInfo.Builder(ID, ComponentName(context, UpdateJob::class.java))
-                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_UNMETERED) // (batería y datos: la revisión de versiones solo con wifi)
                 .setPeriodic(Updater.CHECK_EVERY)
                 .setPersisted(true)
                 .build()

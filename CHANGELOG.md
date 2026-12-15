@@ -17,6 +17,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Posponer a tu medida:** al posponer un recordatorio o una alarma eliges cuánto: 1, 5, 10, 15, 30 minutos o el tiempo que quieras, y Capri lo recuerda.
 - **Minecraft:** una sección propia para empezar addons de Bedrock, revisar tus creaciones y abrirlas en Minecraft.
 - **Bancos:** Capri se hace a un lado cuando abres la app de tu banco: apaga un momento la accesibilidad y el acceso a notificaciones, y los vuelve a encender al salir (se activa una sola vez desde Permisos).
+- **Batería:** Capri gasta menos batería: se calma con la pantalla apagada, cuando el teléfono está caliente o con poca batería.
 
 - **🛠️ Errores corregidos**
 - **Comentarios espontáneos:** Capri ya no empieza a decir una frase y la deja a medias; espera una oración completa y conserva tiempo suficiente para terminarla.
