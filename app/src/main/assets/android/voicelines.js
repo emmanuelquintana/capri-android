@@ -309,6 +309,16 @@ export function voiceLines({ cfg, lang }) {
       speak(clip);
       return true;
     },
+    /** (1.16.0) her concentration timer's recorded lines (9.4.0 pack): the phase of an activity — «start»/«focus» (a focus block
+     *  begins), «break» (a pause) or «end» (done). True when one plays, so agenda.js doesn't also say the notification's words. */
+    focus(phase) {
+      const moment = { start: 'focusStart', focus: 'focusStart', break: 'focusBreak', end: 'focusDone' }[phase];
+      if (!moment || dev.voiceTalking) return false;
+      const clip = phrase(moment);
+      if (!clip) return false;
+      speak(clip);
+      return true;
+    },
     /** What she's saying stops (a newer request, she was hidden). */
     stop: () => send('voice:stop', {}),
     has: () => Boolean(catalog[locale()]?.length),

@@ -16,6 +16,8 @@ export function agenda() {
     const anim = happy ? 'wave' : 'listen';
     if (dev.poses?.has(anim)) dev.poses.play(anim, { times: 2 });
     else capri.perform?.(happy ? 'victory' : 'alarm', capri.towardCenter?.() || 1);
+    // (1.16.0) an activity's focus / break / end: her recorded phrase from the voice pack (when she has it)
+    if (kind === 'act' && phase) dev.voicelines?.focus?.(phase);
     panel.say({ kind: 'info', face: happy ? 'wide' : 'look', line: `${title}\n${text || ''}`.trim(), hold: 10000 });
   });
   return {};
