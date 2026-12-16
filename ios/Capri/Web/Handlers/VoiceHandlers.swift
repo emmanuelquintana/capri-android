@@ -113,6 +113,11 @@ final class AudioSessionController {
         guard active else { return }
         active = false
         let session = AVAudioSession.sharedInstance()
+        if RecapAudio.held {
+            // Tu recap sigue abierto: su música (un <audio> de la página) necesita .playback, no .ambient.
+            try? session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+            return
+        }
         try? session.setActive(false, options: .notifyOthersOnDeactivation)
         try? session.setCategory(.ambient, mode: .default, options: [.mixWithOthers])
     }
