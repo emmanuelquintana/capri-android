@@ -25,7 +25,7 @@ import android.widget.Toast
  * the first tab. Your whole history with her (ChatLog: this tab and her bubble over your screen), and
  * what you write here goes to her (AppChat), with her own brain, memory and powers.
  */
-class ChatTab(private val a: Activity, private val ui: Ui, private val help: () -> Unit) {
+class ChatTab(private val a: Activity, private val ui: Ui, private val help: () -> Unit, private val aiSettings: () -> Unit) {
     private lateinit var list: LinearLayout
     private lateinit var scroll: ScrollView
     private lateinit var field: EditText
@@ -606,6 +606,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
                     Thread { CapriSettings.useSaved(a, id); a.runOnUiThread { showAi() } }.start()
                 }, ui.block(if (i == 0) 12 else 8))
             }
+            addView(ui.button(a.getString(R.string.chat_ai_settings), Ui.Kind.LINE) { dialog.dismiss(); aiSettings() }, ui.block(8))
             addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(14))
         }
         val pad = android.widget.FrameLayout(a).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }

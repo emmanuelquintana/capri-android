@@ -722,6 +722,7 @@
     <string name="ears_passive_failed">Impossibile scaricarlo (%1$s). Riprova.</string>
     <string name="chat_ai">IA · %1$s</string>
     <string name="chat_ai_pick">Quale IA le risponde?</string>
+    <string name="chat_ai_settings">Impostazioni IA</string>
     <string name="chat_ai_free">IA gratuita</string>
     <string name="chat_ai_local">Locale · Ollama (%1$s)</string>
     <string name="chat_ai_nolocal">Locale (Ollama): configurala prima</string>

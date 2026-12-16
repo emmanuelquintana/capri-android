@@ -301,7 +301,7 @@ class MainActivity : Activity() {
         // (1.11.0, Emma: "el menú de píldora está llegando a un nivel sobrecargado, debe haber novedades,
         // comunidad y personalizar Capri, y otro para comandos de voz, otro menú para ajustes"): Comunidad and
         // Comandos are tabs again; Tú became Ajustes › Ajustes personales, her voice Ajustes › Ajustes de voz.
-        chat = ChatTab(this, ui) { showCmds() }
+        chat = ChatTab(this, ui, { showCmds() }) { groups.firstOrNull { it.key == "ai" }?.let { openSub(it.page) } }
         personal = youPage()
         voice = voicePage()
         for (k in voiceKids) child(k, voice)

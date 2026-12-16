@@ -740,6 +740,7 @@
     <string name="ears_passive_failed">Не удалось скачать (%1$s). Попробуй ещё раз.</string>
     <string name="chat_ai">ИИ · %1$s</string>
     <string name="chat_ai_pick">Какой ИИ ей отвечает?</string>
+    <string name="chat_ai_settings">Настройки ИИ</string>
     <string name="chat_ai_free">Бесплатный ИИ</string>
     <string name="chat_ai_local">Локальный · Ollama (%1$s)</string>
     <string name="chat_ai_nolocal">Локальный (Ollama): сначала настрой его</string>
