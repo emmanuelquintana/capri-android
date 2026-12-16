@@ -49,6 +49,7 @@ class CapriService : Service() {
                 }
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
                     if (intent.action == Intent.ACTION_SCREEN_ON) Sleep.screenOn(context)
+                    if (intent.action == Intent.ACTION_USER_PRESENT) Zen.unlocked(context) // (Zen.kt) an unlock, counted in her zen mode
                     overlay?.resume()
                     shake?.set(true)
                     rebindNotes()
@@ -207,7 +208,8 @@ class CapriService : Service() {
         // (1.12.0) a shake of the phone: she reacts (shake.js)
         shake = Shake(this) { overlay?.emit("phone:shaken", "{}") }.also { it.set(true) }
         games = GameWatch(this).also { it.start() }
-        hooks = HookServer(this) { evt -> overlay?.emit("claude:event", evt) }.also { it.start() }
+        Zen.resume(this) // (Zen.kt) a zen mode still on goes on where it was
+        hooks =HookServer(this) { evt -> overlay?.emit("claude:event", evt) }.also { it.start() }
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_SCREEN_ON)

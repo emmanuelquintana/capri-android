@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pomodoro de Capri (PomodoroWidget.kt, Agenda.kt): el widget 2x1 y el interruptor «No molestar» de las actividades -->
+    <string name="pw_label">Pomodoro de Capri</string>
+    <string name="pw_desc">Tus bloques de foco y descanso en la pantalla de inicio, con cuenta atrás. Empieza o para uno.</string>
+    <string name="pw_start">Empezar</string>
+    <string name="pw_stop">Parar</string>
+    <string name="pw_ready">Listo para enfocarte</string>
+    <string name="pw_next">Próxima: %1$s a las %2$s</string>
+    <string name="pw_none">Nada programado</string>
+    <string name="pw_focus">Foco</string>
+    <string name="pw_break">Descanso</string>
+    <string name="pw_going">En marcha</string>
+    <string name="pw_dnd_title">Silenciar las notificaciones del teléfono durante el foco</string>
+    <string name="pw_dnd_how">Mientras haya un bloque de foco, el teléfono solo deja pasar las notificaciones prioritarias. Al terminar, vuelve a como estaba.</string>
+    <string name="pw_dnd_need_title">Hace falta un permiso</string>
+    <string name="pw_dnd_need_how">Android necesita tu permiso para cambiar «No molestar». En la siguiente pantalla activa Capri y vuelve.</string>
+    <string name="pw_dnd_open">Abrir ajustes</string>
+</resources>

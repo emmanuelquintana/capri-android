@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zen_title">Mode zen</string>
+    <string name="zen_how">Le mode zen ne s’active que si tu le lances : je compte combien de fois tu déverrouilles le téléphone et, si tu choisis des applis à laisser tranquilles, je te préviens quand tu en ouvres une. Éteint, je ne compte ni ne vérifie rien. Seulement sur ce téléphone.</string>
+    <string name="zen_dur_30">30 min</string>
+    <string name="zen_dur_60">1 h</string>
+    <string name="zen_dur_120">2 h</string>
+    <string name="zen_dur_none">Jusqu’à l’arrêt</string>
+    <string name="zen_off">Désactiver le mode zen</string>
+    <string name="zen_apps">Applis à éviter (%1$d)</string>
+    <string name="zen_perm">Autoriser l’accès à l’utilisation</string>
+    <string name="zen_perm_how">Pour te prévenir quand tu ouvres une appli de ta liste, Android a besoin de l’« Accès à l’utilisation » pour Capri (une autorisation spéciale, dans les Réglages). En attendant, je compte seulement tes déverrouillages.</string>
+    <string name="zen_now_until">Actif jusqu’à %1$s. Je compte les déverrouillages et les ouvertures.</string>
+    <string name="zen_now">Actif. Je compte les déverrouillages et les ouvertures.</string>
+    <string name="zen_off_now">Désactivé. Je ne compte rien.</string>
+    <string name="zen_history">14 derniers jours : %1$d déverrouillages · %2$d ouvertures d’applis évitées · %3$d sessions</string>
+    <string name="zen_streak">Série de sessions propres : %1$d</string>
+    <string name="zen_channel">Mode zen</string>
+    <string name="zen_pick_title">Applis à éviter</string>
+    <string name="zen_notice_title">Mode zen</string>
+    <string name="zen_end_title">Mode zen terminé</string>
+    <string-array name="zen_veto_lines">
+        <item>%1$s ? On est en mode zen, choom. Repose ça.</item>
+        <item>Ah, encore %1$s. Le mode zen est toujours actif, tu sais.</item>
+        <item>Tu as ouvert %1$s. Je ne juge pas… je compte.</item>
+        <item>%1$s est sur ta liste. Respire et reviens vers moi.</item>
+    </string-array>
+    <string-array name="zen_clean_lines">
+        <item>0 applis évitées, %1$d déverrouillages. Preem, choom. Ça, c’est du zen.</item>
+        <item>Tu n’as ouvert aucune appli de ta liste. Bravo (%1$d déverrouillages).</item>
+        <item>Zéro appli évitée, %1$d déverrouillages. Je suis fière de toi.</item>
+    </string-array>
+    <string-array name="zen_dirty_lines">
+        <item>%1$d applis de ta liste ouvertes, %2$d déverrouillages. La prochaine fois, mieux.</item>
+        <item>Mode zen terminé : %1$d ouvertures de ta liste et %2$d déverrouillages. Bon essai quand même.</item>
+        <item>%1$d applis de ta liste, %2$d déverrouillages. Demain, plus propre.</item>
+    </string-array>
+</resources>

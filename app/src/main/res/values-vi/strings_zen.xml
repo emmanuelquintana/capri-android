@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zen_title">Chế độ Zen</string>
+    <string name="zen_how">Chế độ Zen chỉ bật khi bạn bật: mình đếm số lần bạn mở khóa điện thoại, và nếu chọn các app cần tránh, mình sẽ báo khi bạn mở một trong số đó. Khi tắt, mình không đếm hay kiểm tra gì cả. Chỉ trên chiếc điện thoại này.</string>
+    <string name="zen_dur_30">30 phút</string>
+    <string name="zen_dur_60">1 giờ</string>
+    <string name="zen_dur_120">2 giờ</string>
+    <string name="zen_dur_none">Đến khi tắt</string>
+    <string name="zen_off">Tắt chế độ Zen</string>
+    <string name="zen_apps">App cần tránh (%1$d)</string>
+    <string name="zen_perm">Cấp quyền truy cập sử dụng</string>
+    <string name="zen_perm_how">Để báo khi bạn mở một app trong danh sách, Android cần quyền «Truy cập dữ liệu sử dụng» cho Capri (quyền đặc biệt, trong Cài đặt). Trước đó, mình chỉ đếm số lần mở khóa.</string>
+    <string name="zen_now_until">Đang bật đến %1$s. Mình đếm số lần mở khóa và mở app.</string>
+    <string name="zen_now">Đang bật. Mình đếm số lần mở khóa và mở app.</string>
+    <string name="zen_off_now">Đang tắt. Mình không đếm gì cả.</string>
+    <string name="zen_history">14 ngày gần đây: %1$d lần mở khóa · %2$d lần mở app bị cấm · %3$d phiên</string>
+    <string name="zen_streak">Chuỗi phiên sạch: %1$d</string>
+    <string name="zen_channel">Chế độ Zen</string>
+    <string name="zen_pick_title">App cần tránh</string>
+    <string name="zen_notice_title">Chế độ Zen</string>
+    <string name="zen_end_title">Chế độ Zen đã kết thúc</string>
+    <string-array name="zen_veto_lines">
+        <item>%1$s à? Đang ở chế độ Zen đó, choom. Bỏ xuống đi.</item>
+        <item>Ơ, %1$s nữa à. Chế độ Zen vẫn đang bật đấy.</item>
+        <item>Bạn mở %1$s rồi. Mình không phán xét… mình chỉ đếm.</item>
+        <item>%1$s có trong danh sách của bạn. Hít thở rồi quay lại với mình nhé.</item>
+    </string-array>
+    <string-array name="zen_clean_lines">
+        <item>0 app bị mở, %1$d lần mở khóa. Preem, choom. Đó mới là Zen.</item>
+        <item>Bạn không mở app nào trong danh sách. Giỏi lắm (%1$d lần mở khóa).</item>
+        <item>Không app nào trong danh sách bị mở, %1$d lần mở khóa. Mình tự hào về bạn.</item>
+    </string-array>
+    <string-array name="zen_dirty_lines">
+        <item>Đã mở %1$d app trong danh sách, %2$d lần mở khóa. Lần sau làm tốt hơn nhé.</item>
+        <item>Chế độ Zen kết thúc: %1$d lần mở app trong danh sách và %2$d lần mở khóa. Vẫn cố gắng tốt đấy.</item>
+        <item>%1$d app trong danh sách, %2$d lần mở khóa. Ngày mai sạch hơn nhé.</item>
+    </string-array>
+</resources>

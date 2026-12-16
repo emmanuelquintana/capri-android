@@ -6,6 +6,7 @@ import { applyPageMotion } from './motion-page.js';
 // with her faces. How she plays, like a person and not a machine: brain.js.
 
 import { rival, record } from './brain.js';
+import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games-core.js';
 
 applyPageMotion();
 const stillMotion = () => document.documentElement.dataset.motion === 'off';
@@ -629,9 +630,23 @@ const GAMES = [
   { id: 'snake', icon: '∿', how: 'snakeHow', run: snakeGame },
   { id: 'lights', icon: '☼', how: 'lightsHow', run: lightsGame },
   { id: 'hangman', icon: '⌁', how: 'hangmanHow', run: hangman },
-  { id: 'tetris', icon: '▦', how: 'tetrisHow', run: tetris },
+  { id: 'tetris', icon: '▤', how: 'tetrisHow', run: tetris },
   { id: 'pinball', icon: '●', how: 'pinballHow', run: pinball },
+  { id: 'breakout', icon: '▭', how: 'breakoutHow', run: breakoutGame },
+  { id: 'flap', icon: '≋', how: 'flapHow', run: flapGame },
+  { id: 'sudoku', icon: '⊞', how: 'sudokuHow', run: sudokuGame },
 ];
+// (1.16.0, Emma: "agrupa los minijuegos") the menu's sections, in order; every game of GAMES is in one.
+// Each section folds on a tap (kept on this device); NEW_GAMES carry the NUEVO mark (this version).
+const GROUPS = [
+  { id: 'strategy', title: 'grpStrategy', ids: ['chess', 'c4', 'ttt', 'cards', 'merge'] },
+  { id: 'arcade', title: 'grpArcade', ids: ['pong', 'snake', 'tetris', 'pinball', 'breakout', 'flap', 'gifts'] },
+  { id: 'mind', title: 'grpMind', ids: ['mines', 'memo', 'simon', 'guess', 'hack', 'lights', 'sudoku', 'hangman'] },
+  { id: 'quick', title: 'grpQuick', ids: ['rps', 'dice', 'react', 'hilo'] },
+];
+const NEW_GAMES = new Set(['hangman', 'tetris', 'pinball', 'breakout', 'flap', 'sudoku']);
+const FOLDED_KEY = 'capri.games.folded';
+let folded = (() => { try { return JSON.parse(localStorage.getItem(FOLDED_KEY) || '[]'); } catch { return []; } })();
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
 // Ajedrez tiene seis niveles propios; los demás juegos conservan Fácil/Normal/Difícil.
 let chessLevel = (() => { try { return Math.max(1, Math.min(6, Number(localStorage.getItem('capri.chess.level') || 3))); } catch { return 3; } })();
@@ -645,25 +660,48 @@ function menu() {
   current = null;
   stage.innerHTML = '';
   $('#title').textContent = W.title;
-  const grid = el('div', 'menu');
-  for (const g of GAMES) {
+  const tile = (g) => {
     const b = el('button', 'game');
     b.append(el('span', 'game__icon', g.icon), el('span', 'game__name', W[g.id]), el('span', 'game__how', W[g.how]));
+    if (NEW_GAMES.has(g.id)) b.append(el('span', 'game__new', W.newTag));
     // your record against her
     const r = record(g.id);
     if (r && (r.you || r.her || r.draw)) b.append(el('span', 'game__rec', `${W.you} ${r.you} · ${W.her} ${r.her}`));
     b.addEventListener('click', () => { buzz(); open(g); });
-    grid.append(b);
+    return b;
+  };
+  stage.append(el('p', 'tag', `// ${W.pick}`));
+  for (const grp of GROUPS) {
+    const shut = folded.includes(grp.id);
+    const sec = el('section', `grp${shut ? ' is-folded' : ''}`);
+    const head = el('button', 'grp__head');
+    const arrow = el('span', 'grp__arrow', shut ? '▸' : '▾');
+    head.append(el('span', 'grp__title', W[grp.title]), el('span', 'grp__count', String(grp.ids.length)), arrow);
+    head.setAttribute('aria-expanded', String(!shut));
+    const body = el('div', 'menu grp__body');
+    for (const id of grp.ids) body.append(tile(GAMES.find((g) => g.id === id)));
+    head.addEventListener('click', () => {
+      buzz();
+      const off = !sec.classList.contains('is-folded');
+      sec.classList.toggle('is-folded', off);
+      arrow.textContent = off ? '▸' : '▾';
+      head.setAttribute('aria-expanded', String(!off));
+      folded = off ? [...new Set([...folded, grp.id])] : folded.filter((x) => x !== grp.id);
+      try { localStorage.setItem(FOLDED_KEY, JSON.stringify(folded)); } catch {}
+    });
+    sec.append(head, body);
+    stage.append(sec);
   }
-  stage.append(el('p', 'tag', `// ${W.pick}`), grid);
   // Minecraft addons have their own workspace: the generator still lives in chat,
   // while this screen keeps examples and the local creation history together.
   if (bridge?.openPage) {
+    const grid = el('div', 'menu');
     const minecraft = el('button', 'game minecraft-entry');
     minecraft.append(el('span', 'game__icon', '▣'), el('span', 'game__name', W.minecraft || 'Minecraft'),
       el('span', 'game__how', W.minecraftHow || 'Create and manage Bedrock addons'));
     minecraft.addEventListener('click', () => { buzz(); bridge.openPage('minecraft'); });
     grid.append(minecraft);
+    stage.append(grid);
   }
   const lv = el('div', 'levels');
   lv.append(el('span', 'tag', `// ${W.level}`));
@@ -2445,6 +2483,148 @@ fr: { hack: 'Piratage', hackHow: 'Déchiffre le code à 4 symboles. ● bien pla
 };
 Object.assign(W, W_115[lang] || W_115.es);
 
+// (1.16.0, Emma: "agrupa los minijuegos, añade 3 más") the menu's sections and Rompe-muros, Vuelo neón, Sudoku mini.
+// {n} and {name} are filled in as in the other games.
+const W_116 = {
+  es: {
+    grpStrategy: 'Estrategia y mesa', grpArcade: 'Arcade y reflejos', grpMind: 'Mente y lógica', grpQuick: 'Rápidos y azar', newTag: 'NUEVO',
+    breakout: 'Rompe-muros', breakoutHow: 'Mueve la pala con el dedo. Tres vidas, tres niveles.',
+    flap: 'Vuelo neón', flapHow: 'Toca para subir y pasa entre las torres. Sin chocar.',
+    sudoku: 'Sudoku mini', sudokuHow: 'Un 6×6 con una sola solución. Completa filas, columnas y bloques de 2×3.',
+    brLives: 'Vidas', brStage: 'Nivel', points: 'Puntos',
+    brGo: ['A romper.', 'Tres niveles. Que no se te caiga la bola.', 'Mueve bien esa pala, {name}.'],
+    brLost: ['Se cayó la bola. Quedan {n}.', 'Ups, sin pala. Vidas: {n}.'],
+    brWon: ['Muro destruido. Ganaste, {name}.', 'Tres niveles… lo admito, buena.'],
+    flapTowers: 'Torres', flapGo: ['Vuela si puedes.', 'Un toque, una subida. Cuidado con la gravedad.', 'Entre las torres, {name}.'],
+    flapCrash: ['Te estrellaste tras {n} torres.', 'Choque. Pasaste {n} torres.'], flapWon: ['Doce torres. Eres buena… o bueno.', 'Llegaste a la meta. Pasas.'],
+    sdNotes: 'Notas', sdCheck: 'Comprobar', sdHint: 'Pista', sdErase: 'Borrar',
+    sdGo: ['Tu turno, con lápiz.', 'Un puzzle nuevo. Piensa por bloques.', 'Esta sí la tienes, {name}.'],
+    sdWrong: ['Hay {n} casillas mal.', 'Revisa: {n} casillas no encajan.'], sdRight: ['Todo bien hasta ahora.', 'Va bien. Sigue.'],
+    sdHinted: ['Te di una casilla. No es trampa, es ayuda.', 'Pista puesta.'], sdWon: ['Resuelto. Me sorprende, {name}.', 'Sudoku completo. ¿Otra?'],
+  },
+  en: {
+    grpStrategy: 'Strategy and tabletop', grpArcade: 'Arcade and reflexes', grpMind: 'Mind and logic', grpQuick: 'Quick and luck', newTag: 'NEW',
+    breakout: 'Breakout', breakoutHow: 'Drag the paddle with your finger. Three lives, three stages.',
+    flap: 'Neon flight', flapHow: 'Tap to lift off and slip between the towers. Don’t crash.',
+    sudoku: 'Mini sudoku', sudokuHow: 'A 6×6 with one solution. Fill rows, columns and 2×3 blocks.',
+    brLives: 'Lives', brStage: 'Stage', points: 'Points',
+    brGo: ['Let’s break some walls.', 'Three stages. Keep the ball up.', 'Steer well, {name}.'],
+    brLost: ['Ball lost. {n} left.', 'Missed it. Lives: {n}.'], brWon: ['Wall down. You win, {name}.', 'Three stages… fine, that was good.'],
+    flapTowers: 'Towers', flapGo: ['Fly if you can.', 'One tap, one lift. Mind the gravity.', 'Between the towers, {name}.'],
+    flapCrash: ['You crashed after {n} towers.', 'Crash. You passed {n} towers.'], flapWon: ['Twelve towers. Not bad.', 'You reached the goal. You pass.'],
+    sdNotes: 'Notes', sdCheck: 'Check', sdHint: 'Hint', sdErase: 'Erase',
+    sdGo: ['Your turn, pencil in hand.', 'New puzzle. Think in blocks.', 'You’ve got this, {name}.'],
+    sdWrong: ['{n} cells are wrong.', 'Check it: {n} cells don’t fit.'], sdRight: ['All good so far.', 'Going well. Keep going.'],
+    sdHinted: ['I gave you one cell. Not cheating, just help.', 'Hint placed.'], sdWon: ['Solved. Surprised, {name}.', 'Sudoku complete. Again?'],
+  },
+  fr: {
+    grpStrategy: 'Stratégie et table', grpArcade: 'Arcade et réflexes', grpMind: 'Esprit et logique', grpQuick: 'Rapide et hasard', newTag: 'NOUVEAU',
+    breakout: 'Casse-briques', breakoutHow: 'Glisse la raquette avec ton doigt. Trois vies, trois niveaux.',
+    flap: 'Vol néon', flapHow: 'Touche pour remonter et passe entre les tours. Sans t’écraser.',
+    sudoku: 'Sudoku mini', sudokuHow: 'Un 6×6 à solution unique. Complète lignes, colonnes et blocs 2×3.',
+    brLives: 'Vies', brStage: 'Niveau', points: 'Points',
+    brGo: ['On casse les briques.', 'Trois niveaux. Garde la balle en l’air.', 'Bien dirigé, {name}.'],
+    brLost: ['Balle perdue. Il en reste {n}.', 'Raté. Vies : {n}.'], brWon: ['Mur détruit. Tu gagnes, {name}.', 'Trois niveaux… bon, c’était bien.'],
+    flapTowers: 'Tours', flapGo: ['Vole si tu peux.', 'Un tap, une envolée. Attention à la gravité.', 'Entre les tours, {name}.'],
+    flapCrash: ['Écrasé après {n} tours.', 'Crash. {n} tours passées.'], flapWon: ['Douze tours. Pas mal.', 'But atteint. Passé.'],
+    sdNotes: 'Notes', sdCheck: 'Vérifier', sdHint: 'Indice', sdErase: 'Effacer',
+    sdGo: ['À toi, crayon en main.', 'Nouveau puzzle. Réfléchis par blocs.', 'Tu peux le faire, {name}.'],
+    sdWrong: ['{n} cases fausses.', 'Vérifie : {n} cases ne vont pas.'], sdRight: ['Tout va bien jusqu’ici.', 'Ça avance. Continue.'],
+    sdHinted: ['Je t’ai donné une case. Pas de triche, de l’aide.', 'Indice placé.'], sdWon: ['Résolu. Je suis surprise, {name}.', 'Sudoku fini. Encore ?'],
+  },
+  pt: {
+    grpStrategy: 'Estratégia e mesa', grpArcade: 'Arcade e reflexos', grpMind: 'Mente e lógica', grpQuick: 'Rápidos e sorte', newTag: 'NOVO',
+    breakout: 'Quebra-muros', breakoutHow: 'Arraste a raquete com o dedo. Três vidas, três fases.',
+    flap: 'Voo neon', flapHow: 'Toque para subir e passe entre as torres. Sem bater.',
+    sudoku: 'Sudoku mini', sudokuHow: 'Um 6×6 com solução única. Complete linhas, colunas e blocos 2×3.',
+    brLives: 'Vidas', brStage: 'Fase', points: 'Pontos',
+    brGo: ['Bora quebrar.', 'Três fases. Não deixe a bola cair.', 'Boa direção, {name}.'],
+    brLost: ['A bola caiu. Restam {n}.', 'Escapou. Vidas: {n}.'], brWon: ['Muro destruído. Você venceu, {name}.', 'Três fases… tá, foi bom.'],
+    flapTowers: 'Torres', flapGo: ['Voe se conseguir.', 'Um toque, uma subida. Cuidado com a gravidade.', 'Entre as torres, {name}.'],
+    flapCrash: ['Bati depois de {n} torres.', 'Batida. Você passou {n} torres.'], flapWon: ['Doze torres. Nada mal.', 'Chegou à meta. Passou.'],
+    sdNotes: 'Notas', sdCheck: 'Verificar', sdHint: 'Dica', sdErase: 'Apagar',
+    sdGo: ['Sua vez, com lápis.', 'Puzzle novo. Pense por blocos.', 'Você consegue, {name}.'],
+    sdWrong: ['{n} casas estão erradas.', 'Confira: {n} casas não encaixam.'], sdRight: ['Tudo certo até aqui.', 'Indo bem. Continue.'],
+    sdHinted: ['Dei uma casa. Não é trapaça, é ajuda.', 'Dica colocada.'], sdWon: ['Resolvido. Me surpreendeu, {name}.', 'Sudoku completo. De novo?'],
+  },
+  ru: {
+    grpStrategy: 'Стратегия и настолки', grpArcade: 'Аркады и рефлексы', grpMind: 'Логика и мышление', grpQuick: 'Быстрые и удача', newTag: 'НОВОЕ',
+    breakout: 'Разбей стену', breakoutHow: 'Двигай платформу пальцем. Три жизни, три уровня.',
+    flap: 'Неоновый полёт', flapHow: 'Тапай, чтобы взлететь, и пролетай между башнями. Не разбейся.',
+    sudoku: 'Мини-судоку', sudokuHow: 'Поле 6×6 с одним решением. Заполни строки, столбцы и блоки 2×3.',
+    brLives: 'Жизни', brStage: 'Уровень', points: 'Очки',
+    brGo: ['Давай ломать стену.', 'Три уровня. Не дай шару упасть.', 'Хорошо направляй, {name}.'],
+    brLost: ['Шар потерян. Осталось: {n}.', 'Мимо. Жизней: {n}.'], brWon: ['Стена разрушена. Победа, {name}.', 'Три уровня… ладно, неплохо.'],
+    flapTowers: 'Башни', flapGo: ['Лети, если сможешь.', 'Тап — и взлёт. Следи за гравитацией.', 'Между башнями, {name}.'],
+    flapCrash: ['Удар после {n} башен.', 'Столкновение. Пройдено башен: {n}.'], flapWon: ['Двенадцать башен. Неплохо.', 'Финиш достигнут. Зачёт.'],
+    sdNotes: 'Заметки', sdCheck: 'Проверить', sdHint: 'Подсказка', sdErase: 'Стереть',
+    sdGo: ['Твой ход, с карандашом.', 'Новая головоломка. Думай блоками.', 'У тебя получится, {name}.'],
+    sdWrong: ['Неверных клеток: {n}.', 'Проверь: {n} клеток не сходятся.'], sdRight: ['Пока всё верно.', 'Идёт хорошо. Продолжай.'],
+    sdHinted: ['Я открыла одну клетку. Это не читерство, а помощь.', 'Подсказка поставлена.'], sdWon: ['Решено. Я удивлена, {name}.', 'Судоку готово. Ещё раз?'],
+  },
+  vi: {
+    grpStrategy: 'Chiến thuật & bàn cờ', grpArcade: 'Arcade & phản xạ', grpMind: 'Trí óc & logic', grpQuick: 'Nhanh & may rủi', newTag: 'MỚI',
+    breakout: 'Phá tường', breakoutHow: 'Kéo thanh đỡ bằng ngón tay. Ba mạng, ba màn.',
+    flap: 'Bay neon', flapHow: 'Chạm để bay lên và lách qua các tháp. Đừng va vào.',
+    sudoku: 'Sudoku mini', sudokuHow: 'Lưới 6×6 có một lời giải. Điền hàng, cột và khối 2×3.',
+    brLives: 'Mạng', brStage: 'Màn', points: 'Điểm',
+    brGo: ['Phá tường nào.', 'Ba màn. Giữ bóng bay lên.', 'Điều khiển khéo nhé, {name}.'],
+    brLost: ['Mất bóng. Còn {n}.', 'Hụt rồi. Mạng: {n}.'], brWon: ['Tường đã vỡ. Bạn thắng, {name}.', 'Ba màn… được, giỏi đó.'],
+    flapTowers: 'Tháp', flapGo: ['Bay nếu được nhé.', 'Một chạm, một lần bay. Coi chừng trọng lực.', 'Qua giữa các tháp, {name}.'],
+    flapCrash: ['Va sau {n} tháp.', 'Đâm rồi. Đã qua {n} tháp.'], flapWon: ['Mười hai tháp. Khá đấy.', 'Đến đích rồi. Qua.'],
+    sdNotes: 'Ghi chú', sdCheck: 'Kiểm tra', sdHint: 'Gợi ý', sdErase: 'Xóa',
+    sdGo: ['Đến lượt bạn, cầm bút chì nhé.', 'Đề mới. Nghĩ theo từng khối.', 'Bạn làm được mà, {name}.'],
+    sdWrong: ['{n} ô sai.', 'Xem lại: {n} ô không khớp.'], sdRight: ['Đến giờ vẫn đúng.', 'Tốt đấy. Tiếp tục.'],
+    sdHinted: ['Tôi đã mở một ô. Không gian lận đâu, chỉ là giúp thôi.', 'Đã đặt gợi ý.'], sdWon: ['Xong rồi. Tôi bất ngờ đấy, {name}.', 'Sudoku hoàn thành. Chơi lại không?'],
+  },
+  ja: {
+    grpStrategy: '戦略・ボードゲーム', grpArcade: 'アーケード・反射', grpMind: '頭脳・ロジック', grpQuick: 'スピード・運', newTag: 'NEW',
+    breakout: 'ブロック崩し', breakoutHow: '指でパドルを動かそう。ライフ3つ、3ステージ。',
+    flap: 'ネオンフライト', flapHow: 'タップで浮上して、塔のすき間を抜けよう。ぶつからないで。',
+    sudoku: 'ミニ数独', sudokuHow: '答えが一つだけの6×6。行・列・2×3のブロックを埋めよう。',
+    brLives: 'ライフ', brStage: 'ステージ', points: 'スコア',
+    brGo: ['さあ、壁を壊そう。', '3ステージ。ボールを落とさないでね。', '上手に動かしてね、{name}。'],
+    brLost: ['ボールを落とした。残り{n}。', 'ミス。ライフ: {n}。'], brWon: ['壁を壊したね。クリア、{name}！', '3ステージ…認めるよ、やるじゃない。'],
+    flapTowers: '塔', flapGo: ['飛べるものなら飛んでみて。', 'タップで1回ぶん浮上。重力に注意。', '塔の間を抜けて、{name}。'],
+    flapCrash: ['{n}本の塔の後で墜落。', 'ぶつかった。{n}本の塔を通過。'], flapWon: ['12本の塔、突破。やるね。', 'ゴール！ 合格。'],
+    sdNotes: 'メモ', sdCheck: 'チェック', sdHint: 'ヒント', sdErase: '消す',
+    sdGo: ['鉛筆を持って、どうぞ。', '新しいパズル。ブロックごとに考えて。', 'あなたならできるよ、{name}。'],
+    sdWrong: ['間違いは{n}マス。', '確認して：{n}マスが合わない。'], sdRight: ['ここまでは完璧。', '順調だね。その調子。'],
+    sdHinted: ['1マス教えたよ。ズルじゃなくて、手助けだから。', 'ヒントを置いたよ。'], sdWon: ['解けた。ちょっと驚いた、{name}。', '数独完成。もう一回やる？'],
+  },
+  de: {
+    grpStrategy: 'Strategie & Brett', grpArcade: 'Arcade & Reflexe', grpMind: 'Denken & Logik', grpQuick: 'Schnell & Glück', newTag: 'NEU',
+    breakout: 'Mauer-Brecher', breakoutHow: 'Zieh das Paddel mit dem Finger. Drei Leben, drei Level.',
+    flap: 'Neon-Flug', flapHow: 'Tippen zum Steigen und zwischen den Türmen durch. Nicht crashen.',
+    sudoku: 'Mini-Sudoku', sudokuHow: 'Ein 6×6 mit genau einer Lösung. Fülle Reihen, Spalten und 2×3-Blöcke.',
+    brLives: 'Leben', brStage: 'Level', points: 'Punkte',
+    brGo: ['Los, Mauern kaputt machen.', 'Drei Level. Halt den Ball oben.', 'Gut lenken, {name}.'],
+    brLost: ['Ball verloren. {n} übrig.', 'Daneben. Leben: {n}.'], brWon: ['Mauer weg. Du gewinnst, {name}.', 'Drei Level… okay, das war gut.'],
+    flapTowers: 'Türme', flapGo: ['Flieg, wenn du kannst.', 'Ein Tipp, ein Aufstieg. Vorsicht vor der Schwerkraft.', 'Zwischen den Türmen, {name}.'],
+    flapCrash: ['Nach {n} Türmen abgestürzt.', 'Crash. {n} Türme geschafft.'], flapWon: ['Zwölf Türme. Nicht schlecht.', 'Ziel erreicht. Bestanden.'],
+    sdNotes: 'Notizen', sdCheck: 'Prüfen', sdHint: 'Tipp', sdErase: 'Löschen',
+    sdGo: ['Du bist dran, Bleistift bereit.', 'Neues Rätsel. Denk in Blöcken.', 'Das schaffst du, {name}.'],
+    sdWrong: ['{n} Felder sind falsch.', 'Schau nach: {n} Felder passen nicht.'], sdRight: ['Bisher alles richtig.', 'Läuft gut. Weiter so.'],
+    sdHinted: ['Ich hab dir ein Feld gegeben. Kein Schummeln, nur Hilfe.', 'Tipp gesetzt.'], sdWon: ['Gelöst. Überrascht, {name}.', 'Sudoku fertig. Nochmal?'],
+  },
+  it: {
+    grpStrategy: 'Strategia e tavolo', grpArcade: 'Arcade e riflessi', grpMind: 'Mente e logica', grpQuick: 'Veloci e fortuna', newTag: 'NUOVO',
+    breakout: 'Rompi-muri', breakoutHow: 'Trascina la pala con il dito. Tre vite, tre livelli.',
+    flap: 'Volo neon', flapHow: 'Tocca per salire e passa tra le torri. Senza schiantarti.',
+    sudoku: 'Sudoku mini', sudokuHow: 'Un 6×6 con una sola soluzione. Completa righe, colonne e blocchi 2×3.',
+    brLives: 'Vite', brStage: 'Livello', points: 'Punti',
+    brGo: ['Forza, rompiamo i muri.', 'Tre livelli. Tieni la palla su.', 'Guida bene, {name}.'],
+    brLost: ['Palla persa. Ne restano {n}.', 'Mancata. Vite: {n}.'], brWon: ['Muro distrutto. Hai vinto, {name}.', 'Tre livelli… ok, bella.'],
+    flapTowers: 'Torri', flapGo: ['Vola se ci riesci.', 'Un tocco, una spinta. Attenta alla gravità.', 'Tra le torri, {name}.'],
+    flapCrash: ['Schianto dopo {n} torri.', 'Impatto. Torri passate: {n}.'], flapWon: ['Dodici torri. Niente male.', 'Traguardo raggiunto. Promosso.'],
+    sdNotes: 'Note', sdCheck: 'Controlla', sdHint: 'Indizio', sdErase: 'Cancella',
+    sdGo: ['Tocca a te, con la matita.', 'Nuovo puzzle. Ragiona per blocchi.', 'Ce la fai, {name}.'],
+    sdWrong: ['{n} caselle sbagliate.', 'Controlla: {n} caselle non tornano.'], sdRight: ['Finora è tutto giusto.', 'Va bene. Continua.'],
+    sdHinted: ['Ti ho dato una casella. Non è barare, è aiuto.', 'Indizio messo.'], sdWon: ['Risolto. Mi hai sorpresa, {name}.', 'Sudoku completato. Ancora?'],
+  },
+};
+Object.assign(W, W_116[lang] || W_116.es);
+
 // (1.15.0) Hackeo, Cable neural and Apagón. Plain functions, same conventions as the games in games.js:
 // level, W, el, say, act, played, buzz, stopGame, fillN, pickOne, pick, stillMotion, window.
 
@@ -2979,6 +3159,366 @@ function pinball(box) {
   };
   stopGame = () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', key); window.removeEventListener('keyup', keyup); };
   draw(); if (!stillMotion()) raf = requestAnimationFrame(tick);
+}
+
+// (1.16.0) Rompe-muros: a paddle you drag (or the arrows), three lives, three stages of bricks. A brick
+// marked 2 takes two hits. The walls, the paddle and the bricks are hitRect() from games-core.js.
+const BREAK_STAGES = [
+  ['11111111', '11111111', '11111111', '11111111'],
+  ['22222222', '12121212', '12121212', '01111110'],
+  ['20202020', '12222221', '21111112', '11111111', '22222222'],
+];
+function breakoutGame(box) {
+  const FW = 320, FH = 440, BR = 6, PW = 64, PH = 10, PY = FH - 34, TOP = 56, BW = 34, BH = 14, GAP = 4;
+  const speedOf = { easy: 0.85, normal: 1, hard: 1.2 }[level] || 1;
+  const cv = el('canvas', 'pong');
+  const status = el('p', 'pinball__status');
+  box.append(status, cv);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.min(box.clientWidth || 340, 340);
+  cv.width = FW * dpr; cv.height = FH * dpr;
+  cv.style.width = `${w}px`; cv.style.height = `${(w * FH) / FW}px`;
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  let stage = 0, lives = 3, score = 0, over = false, launched = false, raf = 0, last = performance.now();
+  let px = (FW - PW) / 2, keyL = false, keyR = false;
+  let ball = { x: 0, y: 0, vx: 0, vy: 0 };
+  let bricks = [];
+  const serve = () => { ball = { x: px + PW / 2, y: PY - BR - 1, vx: 0, vy: 0 }; };
+  const loadStage = (n) => {
+    bricks = [];
+    BREAK_STAGES[n].forEach((row, r) => [...row].forEach((ch, c) => {
+      if (ch !== '0') bricks.push({ x: 8 + c * (BW + GAP), y: TOP + r * (BH + GAP), w: BW, h: BH, hp: Number(ch) });
+    }));
+    launched = false;
+    serve();
+  };
+  const launch = () => {
+    if (launched || over) return;
+    launched = true;
+    const s = (3.1 + stage * 0.35) * speedOf;
+    ball.vx = (Math.random() < 0.5 ? -1 : 1) * s * 0.55;
+    ball.vy = -Math.sqrt(s * s - ball.vx * ball.vx);
+  };
+  const toPad = (clientX) => {
+    const rect = cv.getBoundingClientRect();
+    px = Math.max(0, Math.min(FW - PW, (clientX - rect.left) * (FW / rect.width) - PW / 2));
+  };
+  const onMove = (e) => { toPad(e.clientX); if (!launched) serve(); };
+  const onDown = (e) => { toPad(e.clientX); launch(); };
+  cv.addEventListener('pointermove', onMove);
+  cv.addEventListener('pointerdown', onDown);
+  const keyOf = (e) => e.key.toLowerCase();
+  const down = (e) => {
+    const k = keyOf(e);
+    if (k === 'arrowleft' || k === 'a') { keyL = true; e.preventDefault(); }
+    else if (k === 'arrowright' || k === 'd') { keyR = true; e.preventDefault(); }
+    else if (k === ' ') { e.preventDefault(); launch(); }
+  };
+  const up = (e) => {
+    const k = keyOf(e);
+    if (k === 'arrowleft' || k === 'a') keyL = false;
+    else if (k === 'arrowright' || k === 'd') keyR = false;
+  };
+  window.addEventListener('keydown', down);
+  window.addEventListener('keyup', up);
+
+  const finish = (won) => {
+    if (over) return;
+    over = true;
+    const best = Number(localStorage.getItem('capri.breakout.score') || 0);
+    if (score > best) localStorage.setItem('capri.breakout.score', String(score));
+    say(won ? 'brWon' : 'herWin', won ? 'grin' : 'smug');
+    played('breakout', won ? 'you' : 'her');
+  };
+  const step = (dt) => {
+    if (keyL) px = Math.max(0, px - 7 * dt);
+    if (keyR) px = Math.min(FW - PW, px + 7 * dt);
+    if (!launched) { serve(); return; }
+    ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+    if (ball.x < BR) { ball.x = BR; ball.vx = Math.abs(ball.vx); }
+    if (ball.x > FW - BR) { ball.x = FW - BR; ball.vx = -Math.abs(ball.vx); }
+    if (ball.y < BR) { ball.y = BR; ball.vy = Math.abs(ball.vy); }
+    // the paddle sets the angle: the further from its middle, the flatter the bounce
+    if (ball.vy > 0 && hitRect(ball, { x: px, y: PY, w: PW, h: PH }, BR)) {
+      const s = Math.hypot(ball.vx, ball.vy);
+      const off = Math.max(-1, Math.min(1, (ball.x - (px + PW / 2)) / (PW / 2)));
+      ball.vx = off * s * 0.75;
+      ball.vy = -Math.sqrt(Math.max(0.2, s * s - ball.vx * ball.vx));
+    }
+    for (const b of bricks) {
+      if (hitRect(ball, b, BR)) {
+        b.hp -= 1;
+        score += 5 * (stage + 1) * (b.hp <= 0 ? 2 : 1);
+        break; // one brick per frame
+      }
+    }
+    bricks = bricks.filter((b) => b.hp > 0);
+    if (ball.y - BR > FH) {
+      lives -= 1;
+      if (lives <= 0) return finish(false);
+      say(fillN(pickOne(W.brLost), lives), 'surprised');
+      launched = false;
+      serve();
+    }
+    if (!bricks.length) {
+      if (stage + 1 >= BREAK_STAGES.length) return finish(true);
+      stage += 1;
+      loadStage(stage);
+      say('brGo', 'grin');
+    }
+  };
+  const draw = () => {
+    g.fillStyle = '#080a11'; g.fillRect(0, 0, FW, FH);
+    g.strokeStyle = '#00f0ff'; g.lineWidth = 2; g.strokeRect(4, 4, FW - 8, FH - 8);
+    for (const b of bricks) {
+      g.fillStyle = b.hp > 1 ? '#ff2052' : '#00f0ff';
+      g.fillRect(b.x, b.y, b.w, b.h);
+      if (b.hp > 1) { g.fillStyle = '#fcee0a'; g.fillRect(b.x, b.y + b.h / 2 - 1, b.w, 2); }
+    }
+    g.fillStyle = '#fcee0a'; g.fillRect(px, PY, PW, PH);
+    g.fillStyle = '#36ff7a'; g.beginPath(); g.arc(ball.x, ball.y, BR, 0, Math.PI * 2); g.fill();
+    status.textContent = `${W.brLives}: ${lives} · ${W.brStage}: ${stage + 1}/${BREAK_STAGES.length} · ${W.points}: ${score}${over ? ` · ${pinballText.over}` : ''}`;
+  };
+  const frame = (now) => {
+    const dt = Math.min(2.5, (now - last) / 16.667);
+    last = now;
+    if (!over) step(dt);
+    draw();
+    if (!over) raf = requestAnimationFrame(frame);
+  };
+  stopGame = () => {
+    over = true;
+    cancelAnimationFrame(raf);
+    cv.removeEventListener('pointermove', onMove);
+    cv.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('keydown', down);
+    window.removeEventListener('keyup', up);
+  };
+  loadStage(0);
+  say('brGo', 'grin');
+  act('zone');
+  draw();
+  raf = requestAnimationFrame(frame);
+}
+
+// (1.16.0) Vuelo neón: tap (or space) to lift her face between the neon towers. Each tower passed is a
+// point; the goal wins, a crash loses. Physics is gravity and a lift, nothing else.
+function flapGame(box) {
+  const FW = 320, FH = 480, BR = 11, BX = 84, GRAV = 0.34, LIFT = -5.9, TW = 46, SPACING = 150;
+  const cfg = { easy: { gap: 160, goal: 8, speed: 1.9 }, normal: { gap: 138, goal: 12, speed: 2.2 }, hard: { gap: 122, goal: 16, speed: 2.5 } }[level] || { gap: 138, goal: 12, speed: 2.2 };
+  const cv = el('canvas', 'pong');
+  const status = el('p', 'pinball__status');
+  box.append(status, cv);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.min(box.clientWidth || 340, 340);
+  cv.width = FW * dpr; cv.height = FH * dpr;
+  cv.style.width = `${w}px`; cv.style.height = `${(w * FH) / FW}px`;
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const faceImg = new Image();
+  faceImg.src = `${FACES}capri-face.png`;
+
+  let bird = { x: BX, y: FH / 2, vy: 0 }, towers = [], passed = 0, over = false, started = false, raf = 0, last = performance.now();
+  const flap = () => {
+    if (over) return;
+    if (!started) { started = true; act('zone'); }
+    bird.vy = LIFT;
+    buzz();
+  };
+  const onDown = (e) => { e.preventDefault(); flap(); };
+  cv.addEventListener('pointerdown', onDown);
+  const down = (e) => {
+    if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w') { e.preventDefault(); flap(); }
+  };
+  window.addEventListener('keydown', down);
+
+  const finish = (won) => {
+    if (over) return;
+    over = true;
+    const best = Number(localStorage.getItem('capri.flap.score') || 0);
+    if (passed > best) localStorage.setItem('capri.flap.score', String(passed));
+    if (won) say('flapWon', 'grin');
+    else say(fillN(pickOne(W.flapCrash), passed), 'smug');
+    played('flap', won ? 'you' : 'her');
+  };
+  const step = (dt) => {
+    if (!started) { bird.y = FH / 2 + Math.sin(performance.now() / 300) * 8; return; }
+    bird.vy += GRAV * dt;
+    bird.y += bird.vy * dt;
+    if (bird.y - BR < 0) { bird.y = BR; bird.vy = 0; } // the ceiling stops her, it doesn't kill her
+    if (bird.y + BR > FH) return finish(false);
+    for (const t of towers) t.x -= cfg.speed * dt;
+    towers = towers.filter((t) => t.x + t.w > -10);
+    let lastT = towers[towers.length - 1];
+    while (!lastT || lastT.x < FW - SPACING) {
+      const x = lastT ? lastT.x + SPACING : FW + 20;
+      const gapY = lastT ? nextGap(lastT.gapY, cfg.gap, FH) : Math.round((FH - cfg.gap) / 2);
+      lastT = { x, w: TW, gapY, gapH: cfg.gap, counted: false };
+      towers.push(lastT);
+    }
+    for (const t of towers) {
+      if (towerHit(bird, t, BR)) return finish(false);
+      if (!t.counted && t.x + t.w < BX - BR) {
+        t.counted = true;
+        passed += 1;
+        if (passed % 4 === 0) say('flapGo', 'look');
+      }
+    }
+    if (passed >= cfg.goal) return finish(true);
+  };
+  const draw = () => {
+    g.fillStyle = '#080a11'; g.fillRect(0, 0, FW, FH);
+    g.strokeStyle = '#00f0ff'; g.lineWidth = 2; g.strokeRect(4, 4, FW - 8, FH - 8);
+    for (const t of towers) {
+      g.fillStyle = 'rgba(0, 240, 255, 0.16)';
+      g.fillRect(t.x, 0, t.w, t.gapY);
+      g.fillRect(t.x, t.gapY + t.gapH, t.w, FH - t.gapY - t.gapH);
+      g.strokeStyle = '#00f0ff';
+      g.strokeRect(t.x + 1, 1, t.w - 2, t.gapY - 1);
+      g.strokeRect(t.x + 1, t.gapY + t.gapH, t.w - 2, FH - t.gapY - t.gapH - 1);
+      g.fillStyle = '#ff2052';
+      g.fillRect(t.x - 3, t.gapY - 8, t.w + 6, 8);
+      g.fillRect(t.x - 3, t.gapY + t.gapH, t.w + 6, 8);
+    }
+    if (faceImg.complete && faceImg.naturalWidth) g.drawImage(faceImg, bird.x - BR - 4, bird.y - BR - 4, (BR + 4) * 2, (BR + 4) * 2);
+    else { g.fillStyle = '#36ff7a'; g.beginPath(); g.arc(bird.x, bird.y, BR, 0, Math.PI * 2); g.fill(); }
+    status.textContent = `${W.flapTowers}: ${passed}/${cfg.goal}${over ? ` · ${pinballText.over}` : ''}`;
+  };
+  const frame = (now) => {
+    const dt = Math.min(2.5, (now - last) / 16.667);
+    last = now;
+    if (!over) step(dt);
+    draw();
+    if (!over) raf = requestAnimationFrame(frame);
+  };
+  stopGame = () => {
+    over = true;
+    cancelAnimationFrame(raf);
+    cv.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('keydown', down);
+  };
+  say('flapGo', 'grin');
+  draw();
+  raf = requestAnimationFrame(frame);
+}
+
+// (1.16.0) Sudoku mini: a 6x6 with one solution (games-core.js makes it, by level). Tap a cell, then a
+// digit. Notas puts small candidates in a cell; Comprobar marks the wrong ones; Pista fills one cell.
+function sudokuGame(box) {
+  const holes = { easy: 12, normal: 16, hard: 20 }[level] || 16;
+  const { puzzle, solution } = sudokuMake(holes);
+  const grid = puzzle.slice();
+  const notes = new Array(36).fill(0); // bit v set = the digit v is a candidate
+  const wrong = new Set();
+  let sel = -1, noteMode = false, over = false;
+  let solvedTotal = Number(localStorage.getItem('capri.sudoku.solved') || 0);
+  const info = el('div', 'mines__info');
+  const pointsS = el('span', '', `${W.points} ${solvedTotal}`);
+  info.append(pointsS);
+  const board = el('div', 'sudoku');
+  const cells = [];
+  for (let i = 0; i < 36; i++) {
+    const b = el('button', 'sudoku__cell');
+    b.addEventListener('click', () => { buzz(); sel = i; paint(); });
+    cells.push(b);
+  }
+  board.append(...cells);
+  const pad = el('div', 'sudoku__pad');
+  for (let v = 1; v <= 6; v++) {
+    const b = el('button', 'pill sudoku__key', String(v));
+    b.addEventListener('click', () => put(v));
+    pad.append(b);
+  }
+  const bar = el('div', 'bar');
+  const eraseBtn = el('button', 'pill', W.sdErase);
+  const noteBtn = el('button', 'pill', `✎ ${W.sdNotes}`);
+  const checkBtn = el('button', 'pill', W.sdCheck);
+  const hintBtn = el('button', 'pill', `✦ ${W.sdHint}`);
+  eraseBtn.addEventListener('click', () => put(0));
+  noteBtn.addEventListener('click', () => { noteMode = !noteMode; noteBtn.classList.toggle('is-on', noteMode); });
+  checkBtn.addEventListener('click', () => check());
+  hintBtn.addEventListener('click', () => hint());
+  bar.append(eraseBtn, noteBtn, checkBtn, hintBtn);
+  box.append(info, board, pad, bar);
+
+  const noteText = (mask) => [1, 2, 3, 4, 5, 6].filter((v) => mask & (1 << v)).join('');
+  const paint = () => {
+    cells.forEach((b, i) => {
+      const v = grid[i];
+      const r = Math.floor(i / 6), c = i % 6;
+      b.textContent = v ? String(v) : noteText(notes[i]);
+      b.className = ['sudoku__cell',
+        puzzle[i] ? 'is-given' : '',
+        i === sel ? 'is-sel' : '',
+        wrong.has(i) ? 'is-wrong' : '',
+        !v && notes[i] ? 'is-note' : '',
+        r === 1 || r === 3 ? 'is-rb' : '',
+        c === 2 ? 'is-cr' : '',
+      ].filter(Boolean).join(' ');
+      b.disabled = over;
+    });
+    pointsS.textContent = `${W.points} ${solvedTotal}`;
+    noteBtn.classList.toggle('is-on', noteMode);
+  };
+  const solvedNow = () => grid.every((v, i) => v === solution[i]);
+  const finish = () => {
+    over = true;
+    solvedTotal += 1;
+    localStorage.setItem('capri.sudoku.solved', String(solvedTotal));
+    say('sdWon', 'grin');
+    played('sudoku', 'you');
+    paint();
+  };
+  function put(v) {
+    if (over || sel < 0 || puzzle[sel]) return;
+    buzz();
+    if (noteMode && v) {
+      if (!grid[sel]) notes[sel] ^= 1 << v;
+    } else {
+      grid[sel] = v;
+      notes[sel] = 0;
+      wrong.delete(sel);
+    }
+    if (solvedNow()) finish();
+    else paint();
+  }
+  function check() {
+    if (over) return;
+    wrong.clear();
+    grid.forEach((v, i) => { if (v && v !== solution[i]) wrong.add(i); });
+    say(wrong.size ? fillN(pickOne(W.sdWrong), wrong.size) : 'sdRight', 'look');
+    paint();
+  }
+  function hint() {
+    if (over) return;
+    let i = sel >= 0 && grid[sel] !== solution[sel] ? sel : grid.findIndex((v, j) => v !== solution[j]);
+    if (i < 0) return;
+    grid[i] = solution[i];
+    notes[i] = 0;
+    wrong.delete(i);
+    sel = i;
+    say('sdHinted', 'look');
+    paint();
+    if (solvedNow()) finish();
+    paint();
+  }
+  const onKey = (e) => {
+    if (/^[1-6]$/.test(e.key)) { e.preventDefault(); put(Number(e.key)); return; }
+    if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') { e.preventDefault(); put(0); return; }
+    const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (d && sel >= 0) {
+      e.preventDefault();
+      const r = Math.max(0, Math.min(5, Math.floor(sel / 6) + d[0])), c = Math.max(0, Math.min(5, (sel % 6) + d[1]));
+      sel = r * 6 + c;
+      paint();
+    }
+  };
+  window.addEventListener('keydown', onKey);
+  stopGame = () => window.removeEventListener('keydown', onKey);
+  say('sdGo', 'grin');
+  paint();
 }
 
 // (1.11.0) opened from the app's Juegos tab: straight into that game

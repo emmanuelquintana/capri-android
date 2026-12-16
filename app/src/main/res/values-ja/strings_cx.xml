@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_export">書き出し</string>
+    <string name="cx_export_all">すべて書き出す</string>
+    <string name="cx_fmt_md">Markdown (.md)</string>
+    <string name="cx_fmt_txt">テキスト (.txt)</string>
+    <string name="cx_fmt_json">JSON (.json)</string>
+    <string name="cx_saved">Downloads/Capri に保存しました</string>
+    <string name="cx_saved_no">ダウンロードには保存できませんでしたが、ここから共有できます。</string>
+    <string name="cx_export_empty">まだ書き出すものがありません。</string>
+    <string name="cx_export_error">今はファイルを作れませんでした。少ししてからもう一度お試しください。</string>
+    <string name="cx_share">会話を共有</string>
+    <string name="cx_exported">Capri から書き出し</string>
+    <string name="cx_you">あなた</string>
+    <string name="cx_pin">ピン留め</string>
+    <string name="cx_unpin">ピン留めを外す</string>
+    <string name="cx_pinned">ピン留め</string>
+    <string name="cx_move">フォルダに移動…</string>
+    <string name="cx_new_folder">新しいフォルダ…</string>
+    <string name="cx_no_folder">フォルダなし</string>
+    <string name="cx_rename_folder">フォルダの名前を変更</string>
+    <string name="cx_delete_folder">フォルダを削除</string>
+    <string name="cx_menu">その他</string>
+</resources>

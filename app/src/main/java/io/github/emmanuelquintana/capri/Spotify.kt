@@ -259,8 +259,9 @@ object Spotify {
             if (pick != null) {
                 mine = pick.optString("id") to SystemClock.elapsedRealtime()
                 // (1.14.0, Emma: "me abrió Spotify, debe sonar en su reproductor") Spotify had to be opened to be a device:
-                // her player comes back to the front, and the song plays from there
-                if (opened) runCatching { MainActivity.openMusic(c) }
+                // her player comes back to the front, and the song plays from there (not by herself while «Que Capri no abra su app sola» is on:
+                // the song plays on the phone either way, Spotify is the one in front)
+                if (opened && !CapriSettings.quietApp(c)) runCatching { MainActivity.openMusic(c) }
                 return pick.optString("id")
             }
             if (!opened) {

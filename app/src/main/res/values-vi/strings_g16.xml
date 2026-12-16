@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 1.16.0: the Juegos tab in sections (the games' own names by id, so every game has its tile) -->
+    <string name="g16_group_strategy">Chiến thuật &amp; bàn cờ</string>
+    <string name="g16_group_arcade">Arcade &amp; phản xạ</string>
+    <string name="g16_group_mind">Trí óc &amp; logic</string>
+    <string name="g16_group_quick">Nhanh &amp; may rủi</string>
+    <string name="g16_game_chess">Cờ vua</string>
+    <string name="g16_game_mines">Dò mìn</string>
+    <string name="g16_game_cards">21</string>
+    <string name="g16_game_ttt">Cờ ca-rô</string>
+    <string name="g16_game_pong">Bóng bàn</string>
+    <string name="g16_game_rps">Oẳn tù tì</string>
+    <string name="g16_game_c4">Connect 4</string>
+    <string name="g16_game_memo">Trí nhớ</string>
+    <string name="g16_game_simon">Chuỗi thần kinh</string>
+    <string name="g16_game_react">Phản xạ</string>
+    <string name="g16_game_guess">Đoán số</string>
+    <string name="g16_game_hilo">Lớn hay nhỏ</string>
+    <string name="g16_game_gifts">Hứng quà</string>
+    <string name="g16_game_merge">Gộp số</string>
+    <string name="g16_game_dice">Đua xúc xắc</string>
+    <string name="g16_game_hack">Xâm nhập</string>
+    <string name="g16_game_snake">Cáp thần kinh</string>
+    <string name="g16_game_lights">Mất điện</string>
+    <string name="g16_game_hangman">Treo cổ</string>
+    <string name="g16_game_tetris">Tetris</string>
+    <string name="g16_game_pinball">Pinball</string>
+    <string name="g16_game_breakout">Phá tường</string>
+    <string name="g16_game_flap">Bay neon</string>
+    <string name="g16_game_sudoku">Sudoku mini</string>
+</resources>

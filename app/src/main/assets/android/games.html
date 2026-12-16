@@ -233,6 +233,28 @@
     .lights__cell:active { transform: scale(0.94); }
     .lights__cell.is-on { background: var(--g-panel) url(../capri/assets/capri/capri-face.png) center / 72% no-repeat; box-shadow: inset 0 0 0 2px var(--g-green), 0 0 14px rgba(54, 255, 122, 0.55); animation: pop 200ms ease-out; }
     .lights__cell:disabled { cursor: default; }
+    /* (1.16.0) the menu's sections (folded on a tap), the NUEVO mark, Sudoku mini */
+    .grp { margin: 16px 0 0; }
+    .grp__head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 2px; background: none; border: 0; border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--g-cyan); font: 600 12px/1 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; text-align: left; }
+    .grp__title { flex: 1; min-width: 0; }
+    .grp__count { color: var(--paper-2); opacity: 0.7; letter-spacing: 0.08em; }
+    .grp__arrow { color: var(--yellow); font-size: 14px; width: 14px; text-align: center; }
+    .grp__body { margin-top: 10px; }
+    .grp.is-folded .grp__body { display: none; }
+    .game__new { position: absolute; top: 9px; right: 12px; font: 700 9px/1 var(--font-mono); letter-spacing: 0.14em; color: var(--g-green); text-shadow: 0 0 8px var(--g-green); }
+    .sudoku { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; width: min(100%, 340px); margin: 10px auto; padding: 2px; background: rgba(0, 240, 255, 0.25); box-sizing: border-box; }
+    .sudoku__cell { aspect-ratio: 1; min-height: 40px; padding: 0; border: 0; background: var(--g-panel); color: var(--paper); font: 700 clamp(18px, 6vw, 26px)/1 var(--font-mono); }
+    .sudoku__cell.is-given { color: var(--g-cyan); background: #14131c; }
+    .sudoku__cell.is-sel { background: rgba(252, 238, 8, 0.2); box-shadow: inset 0 0 0 2px var(--yellow); }
+    .sudoku__cell.is-wrong { color: var(--g-red); text-shadow: 0 0 8px var(--g-red); }
+    .sudoku__cell.is-note { font: 600 9px/1.15 var(--font-mono); letter-spacing: 0.04em; color: var(--paper-2); word-break: break-all; }
+    .sudoku__cell.is-rb { box-shadow: inset 0 -2px 0 var(--g-cyan); }
+    .sudoku__cell.is-cr { box-shadow: inset -2px 0 0 var(--g-cyan); }
+    .sudoku__cell.is-rb.is-cr { box-shadow: inset -2px -2px 0 var(--g-cyan); }
+    .sudoku__cell:disabled { opacity: 0.9; }
+    .sudoku__pad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: min(100%, 340px); margin: 8px auto 0; }
+    .sudoku__key { padding: 12px 0; text-align: center; color: var(--g-cyan); border-color: var(--g-cyan); }
     @media (prefers-reduced-motion: reduce) { .lights__cell.is-on { animation: none; } }
     @media (prefers-reduced-motion: reduce) { .card, .her img.is-new, .rps__hand.is-pop, .ttt__cell.is-o, .her-body.is-new, body::before { animation: none; } .stamp { animation: none; opacity: 0; } }
   </style>

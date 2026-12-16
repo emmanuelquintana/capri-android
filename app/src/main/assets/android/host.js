@@ -63,10 +63,12 @@ import { checkIn } from './checkin.js';
 import { typing } from './typing.js';
 import { appChat } from './appchat.js';
 import { sleepMode } from './sleep.js';
+import { zenMode } from './zen.js';
 import { reactMode } from './reactmode.js';
 import { neuroDances } from './neuro.js';
 import { twins } from './twin.js';
 import { voiceLines } from './voicelines.js'; // (1.11.0) Capri Voice V8: her recorded phrases
+import { focusMode } from './focus.js'; // (Agenda.kt) a focus block of your activities: she keeps quiet meanwhile
 import { watchGpu } from './gpu.js'; // (before app.js builds her: her picture kept alive, 2D without WebGL)
 
 const llm = load('llm');
@@ -92,7 +94,7 @@ const DEFAULTS = {
   welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {}, aiFallback: true,
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
-  jealous: true, closePages: true, reminders: [], snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false,
+  jealous: true, closePages: true, reminders: [], snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
   spontaneous: false, spontaneousEvery: 30, location: '',
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
@@ -1796,7 +1798,9 @@ window.host = {
         return { ok: true, text: written, cut: true };
       }
       if (stalled) return { ok: false, error: friendly('timeout'), code: 'busy' };
-      return { ok: false, error: abort.signal.aborted ? 'stopped' : friendly(err.message), code: err.code || null };
+      // (1.16.x) the AI refused the length of what was sent (a long message or file): said as that, never as a generic failure
+      const tooLong = /context length|context window|maximum context|too many tokens|prompt is too long|input is too long|reduce the length|token limit/i.test(String(err?.message || ''));
+      return { ok: false, error: abort.signal.aborted ? 'stopped' : friendly(err.message), code: tooLong ? 'too_long' : err.code || null };
     } finally {
       clearInterval(watch);
       chats.delete(id);
@@ -1817,7 +1821,8 @@ window.host = {
     setTimeout(() => snaps.delete(id), 120000);
     return id;
   },
-  lookSnap: after(async () => {
+  // { auto: true } when she looks on her own (gamer tips, react mode, the stream): such a look never asks Android for the screen
+  lookSnap: after(async (opts) => {
     try {
       if (await cantSee()) return { ok: true, id: 'blind' }; // she says why when she'd comment (lookSay)
       // (1.12.0) the wait you set (the app's Settings › Modes): your keyboard and her bubble out of the way first
@@ -1825,7 +1830,7 @@ window.host = {
       // (1.13.6) the wait now happens in the phone AFTER the capture permission dialog, right before the picture
       if (wait) window.dev?.panel?.close?.();
       const self = touch.selfRects(); // where she is right as it's taken
-      const res = await call('look:snap', { wait });
+      const res = await call('look:snap', { wait, auto: Boolean(opts && opts.auto) });
       const id = crypto.randomUUID();
       snaps.set(id, { image: res.image, self });
       setTimeout(() => snaps.delete(id), 120000);
@@ -2055,6 +2060,8 @@ on('settings:apply', async (p = {}) => {
   if (p.lively) updateConfig({ lively: String(p.lively) });
   if (['auto', 'full', 'reduced', 'off'].includes(p.motion)) updateConfig({ motion: p.motion, motionAsked: true });
   if ('gamer' in p) updateConfig({ gamer: Boolean(p.gamer) });
+  // (Emma: "que deje de abrir su app a cada rato") she brings her app up by herself only when this is off (Ajustes)
+  if ('quietApp' in p) updateConfig({ quietApp: Boolean(p.quietApp) });
   if (typeof p.lang === 'string') updateConfig({ lang: p.lang }); // Ajustes › Idioma (Lang.kt)
   if ('float' in p) updateConfig({ float: Boolean(p.float) });
   if ('longMemory' in p) updateConfig({ longMemory: Boolean(p.longMemory) });
@@ -2175,6 +2182,7 @@ const UPDATE_LINES = {
   it: 'È uscita la mia versione {v}! Tocca la mia notifica o apri l’app per aggiornarmi.',
 };
 on('capri:update', ({ version, notes: news } = {}) => {
+  if (window.dev?.focus?.on()) return; // (during a focus block she keeps quiet: the notification still came)
   const line = (UPDATE_LINES[resolveLang(cfg.lang)] || UPDATE_LINES.en).replace('{v}', version || '');
   const firstNews = String(news || '').split('\n')[0].replace(/^• /, '');
   window.dev?.panel?.say({ kind: 'done', face: 'laugh', line, quote: firstNews, hold: 9000 });
@@ -2197,7 +2205,7 @@ const NEWS_LINES = {
 on('capri:news', ({ title } = {}) => {
   const dev = window.dev;
   // only with her on screen (hidden or her voice off: the notification is enough)
-  if (!dev?.panel || cfg.visible === false || dev.capri?.hidden) return;
+  if (!dev?.panel || cfg.visible === false || dev.capri?.hidden || dev.focus?.on()) return; // (not during a focus block: the notification is there)
   const own = cfg.speak !== false ? dev.voicelines?.news?.() : null;
   const line = own?.line || NEWS_LINES[resolveLang(cfg.lang)] || NEWS_LINES.en;
   dev.panel.say({ kind: 'info', face: 'happy', line, quote: title || undefined, hold: Math.max(9000, (own?.ms || 0) + 1500) });
@@ -2222,6 +2230,7 @@ ready.then(() => {
     floatMode({ cfg: () => cfg, setConfig: updateConfig });
     longMemory({ cfg: () => cfg, readMemory, saveMemory });
     phoneCare({ cfg: () => cfg });
+    window.dev.focus = focusMode(); // (Agenda.kt) her quiet while a focus block runs (moods.js, voicelines.js, spontaneous)
     moods({ cfg: () => cfg });
     window.dev.voicelines = voiceLines({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (after moods: her phrase gets its face too)
     closet = wardrobe({ cfg: () => cfg, setConfig: updateConfig, onToggle: () => setTimeout(blur, 0) });
@@ -2260,6 +2269,7 @@ ready.then(() => {
     // 1.11.0
     appChat({ lang: () => resolveLang(cfg.lang) }); // her chat inside the app (its Chat tab)
     window.dev.sleep = sleepMode({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // she sleeps with you (Sleep.kt)
+    window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

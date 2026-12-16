@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="act_t_class">授業</string>
+    <string name="act_t_study">勉強</string>
+    <string name="act_t_work">仕事</string>
+    <string name="act_t_gym">ジム</string>
+    <string name="act_t_focus">集中</string>
+    <string name="act_t_other">その他</string>
+    <string name="act_title">あなたの予定</string>
+    <string name="act_how">授業・勉強・仕事・ジム・集中の曜日と時刻。ポモドーロモードでは、開始時、集中と休憩の切り替えごと、終了時にお知らせします。すべてあなたのスマホの中に残ります。</string>
+    <string name="act_kind_title">どの種類ですか？</string>
+    <string name="act_other_name">予定の名前</string>
+    <string name="act_length">長さ（分）</string>
+    <string name="act_length_title">どれくらい続きますか？</string>
+    <string name="act_no_length">長さなし</string>
+    <string name="act_pomo_title">ポモドーロモード</string>
+    <string name="act_pomo_how">集中と休憩のブロック。休憩を0にするとポモドーロは使いません。</string>
+    <string name="act_pomo_focus">集中（分）</string>
+    <string name="act_pomo_break">休憩（分）</string>
+    <string name="act_pomo_none">ポモドーロなし</string>
+    <string name="act_add">予定を追加</string>
+    <string name="act_edit">予定を編集</string>
+    <string name="act_now">今すぐ始める</string>
+    <string name="act_now_stop">止める</string>
+    <string name="act_now_on">ポモドーロ実行中です。切り替えごとにお知らせします。</string>
+    <string name="act_now_channel">進行中のタイマー</string>
+    <string name="act_now_focus">集中 · %1$s</string>
+    <string name="act_now_break">休憩</string>
+    <string name="act_now_next_break">次：休憩</string>
+    <string name="act_now_next_focus">次：集中</string>
+    <string name="act_start_title">▶ スタート：%1$s</string>
+    <string name="act_start_pomo">%1$d分集中して、%2$d分休憩。できるよ、choom。</string>
+    <string name="act_start_text">%1$d分。気を散らさずにいこう。</string>
+    <string name="act_focus_title">🎯 集中：%1$s</string>
+    <string name="act_focus_text">%1$d分の集中。いこう。</string>
+    <string name="act_break_title">☕ 休憩</string>
+    <string name="act_break_text">%1$d分。立ち上がって、水を飲んでね。</string>
+    <string name="act_end_title">🏁 終了：%1$s</string>
+    <string name="act_end_text">お疲れさま、%1$s！やりきったね。</string>
+</resources>

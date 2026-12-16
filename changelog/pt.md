@@ -18,6 +18,17 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Adiar do seu jeito:** ao adiar um lembrete ou um alarme você escolhe quanto tempo: 1, 5, 10, 15, 30 minutos ou o tempo que quiser, e a Capri lembra.
 - **Minecraft:** uma seção própria para começar addons de Bedrock, rever suas criações e abri-las no Minecraft.
 - **Bancos:** a Capri se afasta quando você abre o app do seu banco: desliga por um momento a acessibilidade e o acesso às notificações e liga de novo ao sair (ativado uma só vez em Permissões).
+- **Widget «Sono da Capri»:** dois botões, «Ir dormir» e «Já acordei», direto da tela inicial.
+- **Atividades e pomodoro:** suas aulas agora são atividades: estudar, trabalhar, academia ou concentração, com blocos de foco e descanso. A Capri avisa em cada mudança, parabeniza ao terminar e você pode começar uma na hora.
+- **Modo Zen:** a Capri conta quantas vezes você desbloqueia o celular e avisa quando você abre os apps que escolheu deixar de lado; se conseguir, ela te parabeniza.
+- **A Capri para de abrir o app sozinha:** nova opção «Que a Capri não abra o app sozinha», ativada por padrão.
+- **Mensagens longas e arquivos:** escreva ou cole textos bem mais longos (código incluído) e envie PDFs e arquivos de texto com mais confiabilidade; a Capri pode responder com arquivos e códigos completos e avisa se algo não puder ser lido.
+- **Nova conversa à mão:** botão «＋» ao lado do seletor de conversas e um botão de Tutoriais que leva aos vídeos do TikTok.
+- **Jogos em seções:** os minijogos agora estão em quatro seções recolhíveis e chegam Quebra-tijolos, Voo neon e Mini Sudoku.
+- **Sua semana com a Capri:** todo domingo às 20h ela conta como foi sua semana (sono, foco e sequências), e você vê em Funções.
+- **Modo estudo:** mande um PDF ou arquivo e a Capri faz perguntas de prova sobre ele, com nota no final.
+- **Foco sem interrupções:** durante um bloco de foco a Capri fica quieta (e pode silenciar as notificações do celular se você permitir). Novo widget «Pomodoro da Capri» com contagem regressiva.
+- **Exportar conversas:** salve uma ou todas em Markdown, texto ou JSON e compartilhe. Também dá para fixar conversas e agrupá-las em pastas.
 
 - **🛠 Erros corrigidos**
 - **Conta:** «Salvar agora» já não falha com «Algo deu errado» quando seu backup é grande: se não couber, a Capri guarda o chat mais recente e tira o mais antigo.

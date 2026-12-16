@@ -1,6 +1,7 @@
 package io.github.emmanuelquintana.capri
 
 import android.app.Activity
+import android.content.ClipData
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -28,6 +29,8 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     private lateinit var list: LinearLayout
     private lateinit var scroll: ScrollView
     private lateinit var field: EditText
+    private lateinit var counter: TextView // (1.16.x) the characters of a long message, while it is written
+    private val LONG_FROM = 2000 // from here on the count shows (and a long paste goes as pegado.txt, see send())
     private lateinit var sendBtn: TextView
     private lateinit var statusLine: TextView
     private lateinit var headFace: ImageView
@@ -100,6 +103,14 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             isClickable = true
             setOnClickListener { PageActivity.open(a, "chatlog") }
         }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
+        // (1.16.x, Emma: «un botón de tutoriales en la UI principal») her TikTok with the tutorials, one tap from her chat
+        btns.addView(ui.text("🎬", 18f, Hud.YELLOW, ui.head).apply {
+            gravity = Gravity.CENTER
+            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+            contentDescription = a.getString(R.string.ui16_tutorials_open)
+            isClickable = true
+            setOnClickListener { (a as? MainActivity)?.openTutorials() }
+        }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         // what you can ask her (the old «Comandos» tab)
         btns.addView(ui.text("?", 18f, Hud.YELLOW, ui.head).apply {
             gravity = Gravity.CENTER
@@ -121,6 +132,9 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         // here (the same one as her bubble chat): tap to pick another of the ones you set up
         aiChip = ui.text("", 11f, Hud.YELLOW, ui.mono).apply {
             letterSpacing = 0.08f
+            maxLines = 1 // (1.16.x) on a 320 dp screen the conversation's name keeps the room: this one ellipsizes
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            maxWidth = ui.dpi(120)
             setPadding(ui.dpi(10), ui.dpi(6), ui.dpi(10), ui.dpi(6))
             background = Hud.Plate(Hud.INK_2, Hud.LINE_STRONG, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             isClickable = true
@@ -138,8 +152,18 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             isClickable = true
             setOnClickListener { pickConversation() }
         }
+        // (1.16.x, Emma: «un botón para añadir nuevas conversaciones en paralelo») always in sight, right next to the selector;
+        // it opens an empty conversation (as the list's «Nueva conversación» does) and puts the cursor in the line to write in
+        val newConv = ui.text("＋", 20f, Hud.YELLOW, ui.head).apply {
+            gravity = Gravity.CENTER
+            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+            contentDescription = a.getString(R.string.conv_new)
+            isClickable = true
+            setOnClickListener { openConversation(null); if (waiting == null) focusField() }
+        }
         val chips = ui.row().apply { setPadding(ui.dpi(20), 0, ui.dpi(20), ui.dpi(10)) }
         chips.addView(convChip, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(8) })
+        chips.addView(newConv, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         chips.addView(aiChip, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
         root.addView(chips, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         showConv()
@@ -198,6 +222,23 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             contentDescription = null
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }, LinearLayout.LayoutParams(WRAP_CONTENT, ui.dpi(84)).apply { gravity = Gravity.END; rightMargin = ui.dpi(18); bottomMargin = -ui.dpi(7) })
+        // (1.16.x, community: "mensajes mucho más largos") a small count above the line once a message passes 2000 characters
+        counter = ui.text("", 11f, Hud.PAPER_3, ui.mono).apply {
+            gravity = Gravity.END
+            visibility = View.GONE
+            setPadding(ui.dpi(12), 0, ui.dpi(16), 0)
+            contentDescription = null
+        }
+        field.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val n = s?.length ?: 0
+                counter.visibility = if (n > LONG_FROM) View.VISIBLE else View.GONE
+                counter.text = a.getString(R.string.lt_chat_counter, n)
+            }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+        root.addView(counter, ui.block(0))
         root.addView(input)
         return root
     }
@@ -256,41 +297,229 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         load()
     }
 
+    /** (1.16.x) The cursor goes to the line to write in, with the keyboard up. */
+    private fun focusField() {
+        field.requestFocus()
+        (a.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager)
+            ?.showSoftInput(field, 0)
+    }
+
+    /** (1.17.0) The list: pinned first, then each folder (tap its line to fold it), then the rest. Each row's ⋯ is its menu. */
     private fun pickConversation() {
         val dialog = android.app.Dialog(a)
-        val now = Conversations.active(a)
-        val all = Conversations.list(a)
         val card = ui.card(Hud.GREEN, Hud.MANE).apply {
             addView(ui.label(a.getString(R.string.conv_title)))
             addView(ui.button(a.getString(R.string.conv_new), Ui.Kind.MAIN) { dialog.dismiss(); openConversation(null) }, ui.block(12))
+            addView(ui.button(a.getString(R.string.cx_export_all), Ui.Kind.LINE) {
+                dialog.dismiss()
+                chooseFormat(a.getString(R.string.cx_export_all)) { exportConvs(it, Conversations.list(a)) }
+            }, ui.block(8))
             val rows = ui.col()
-            all.forEachIndexed { i, conv ->
-                val row = ui.row()
-                row.addView(ui.button((if (conv.id == now) "● " else "") + Conversations.title(a, conv), if (conv.id == now) Ui.Kind.GREEN else Ui.Kind.LINE) {
-                    dialog.dismiss()
-                    if (conv.id != now) openConversation(conv.id)
-                }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-                row.addView(ui.text("✎", 16f, Hud.YELLOW, ui.head).apply {
-                    gravity = Gravity.CENTER
-                    background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
-                    contentDescription = a.getString(R.string.conv_rename)
-                    isClickable = true
-                    setOnClickListener { dialog.dismiss(); renameConversation(conv) }
-                }, LinearLayout.LayoutParams(ui.dpi(42), ui.dpi(42)).apply { leftMargin = ui.dpi(6) })
-                row.addView(ui.text("🗑", 16f, Hud.YELLOW, ui.head).apply {
-                    gravity = Gravity.CENTER
-                    background = Hud.Plate(Hud.INK, Hud.MANE, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
-                    contentDescription = a.getString(R.string.conv_delete)
-                    isClickable = true
-                    setOnClickListener { dialog.dismiss(); deleteConversation(conv) }
-                }, LinearLayout.LayoutParams(ui.dpi(42), ui.dpi(42)).apply { leftMargin = ui.dpi(6) })
-                rows.addView(row, ui.block(if (i == 0) 0 else 8))
-            }
+            fillList(rows, dialog)
             // a long list scrolls inside the card
             addView(ScrollView(a).apply { addView(rows) }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = ui.dpi(12) })
             addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(14))
         }
         showCard(dialog, card, 0.7)
+    }
+
+    private fun fillList(rows: LinearLayout, dialog: android.app.Dialog) {
+        rows.removeAllViews()
+        val now = Conversations.active(a)
+        val arr = Conversations.arrange(Conversations.list(a))
+        val closed = closedFolders()
+        fun gap() = ui.block(if (rows.childCount == 0) 0 else 8)
+        fun add(conv: Conversations.Conv) = rows.addView(convRow(conv, now, dialog), gap())
+        if (arr.pinned.isNotEmpty()) {
+            rows.addView(ui.label(a.getString(R.string.cx_pinned), Hud.YELLOW), ui.block(0))
+            arr.pinned.forEach { add(it) }
+        }
+        arr.folders.forEach { (name, convs) ->
+            val open = name !in closed
+            rows.addView(folderLine(name, convs.size, open, rows, dialog), gap().apply { topMargin = ui.dpi(if (rows.childCount == 0) 0 else 12) })
+            if (open) convs.forEach { add(it) }
+        }
+        if (arr.loose.isNotEmpty()) {
+            if (arr.pinned.isNotEmpty() || arr.folders.isNotEmpty()) rows.addView(ui.label(a.getString(R.string.cx_no_folder), Hud.PAPER_3), gap().apply { topMargin = ui.dpi(12) })
+            arr.loose.forEach { add(it) }
+        }
+    }
+
+    private fun convRow(conv: Conversations.Conv, now: String, dialog: android.app.Dialog): View {
+        val row = ui.row()
+        val pin = if (conv.pinned) "📌 " else ""
+        row.addView(ui.button(pin + (if (conv.id == now) "● " else "") + Conversations.title(a, conv), if (conv.id == now) Ui.Kind.GREEN else Ui.Kind.LINE) {
+            dialog.dismiss()
+            if (conv.id != now) openConversation(conv.id)
+        }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        row.addView(ui.text("⋯", 18f, Hud.YELLOW, ui.head).apply {
+            gravity = Gravity.CENTER
+            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+            contentDescription = a.getString(R.string.cx_menu)
+            isClickable = true
+            setOnClickListener { dialog.dismiss(); convMenu(conv) }
+        }, LinearLayout.LayoutParams(ui.dpi(42), ui.dpi(42)).apply { leftMargin = ui.dpi(6) })
+        return row
+    }
+
+    /** A folder's line in the list: tap to fold or unfold it (kept on this phone). */
+    private fun folderLine(name: String, n: Int, open: Boolean, rows: LinearLayout, dialog: android.app.Dialog): View =
+        ui.button((if (open) "▾ " else "▸ ") + "$name ($n)", Ui.Kind.LINE) {
+            setFolderOpen(name, !open)
+            fillList(rows, dialog)
+        }
+
+    private fun foldersPrefs() = a.getSharedPreferences("conv_ui", android.content.Context.MODE_PRIVATE)
+    private fun closedFolders(): Set<String> = foldersPrefs().getStringSet("closed", emptySet()) ?: emptySet()
+    private fun setFolderOpen(name: String, open: Boolean) {
+        val set = HashSet(closedFolders())
+        if (open) set.remove(name) else set.add(name)
+        foldersPrefs().edit().putStringSet("closed", set).apply()
+    }
+
+    /** One conversation's menu (1.17.0): pin, export, folder, rename, delete. */
+    private fun convMenu(conv: Conversations.Conv) {
+        val dialog = android.app.Dialog(a)
+        val card = ui.card(Hud.GREEN, Hud.MANE).apply {
+            addView(ui.label(Conversations.title(a, conv)))
+            addView(ui.button(a.getString(if (conv.pinned) R.string.cx_unpin else R.string.cx_pin), Ui.Kind.MAIN) {
+                dialog.dismiss()
+                Conversations.setPinned(a, conv.id, !conv.pinned)
+                pickConversation()
+            }, ui.block(12))
+            addView(ui.button(a.getString(R.string.cx_export), Ui.Kind.GREEN) {
+                dialog.dismiss()
+                chooseFormat(Conversations.title(a, conv)) { exportConvs(it, listOf(conv)) }
+            }, ui.block(8))
+            addView(ui.button(a.getString(R.string.cx_move), Ui.Kind.GREEN) { dialog.dismiss(); pickFolder(conv) }, ui.block(8))
+            addView(ui.button(a.getString(R.string.conv_rename), Ui.Kind.LINE) { dialog.dismiss(); renameConversation(conv) }, ui.block(8))
+            if (conv.folder.isNotBlank()) {
+                addView(ui.button(a.getString(R.string.cx_rename_folder), Ui.Kind.LINE) {
+                    dialog.dismiss()
+                    askName(a.getString(R.string.cx_rename_folder), conv.folder) { Conversations.renameFolder(a, conv.folder, it); pickConversation() }
+                }, ui.block(8))
+                addView(ui.button(a.getString(R.string.cx_delete_folder), Ui.Kind.LINE) {
+                    dialog.dismiss()
+                    Conversations.deleteFolder(a, conv.folder)
+                    pickConversation()
+                }, ui.block(8))
+            }
+            addView(ui.button(a.getString(R.string.conv_delete), Ui.Kind.LINE) { dialog.dismiss(); deleteConversation(conv) }, ui.block(8))
+            addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(10))
+        }
+        showCard(dialog, card)
+    }
+
+    /** Moves a conversation to a folder: one of the existing ones, a new one (named here), or none. */
+    private fun pickFolder(conv: Conversations.Conv) {
+        val dialog = android.app.Dialog(a)
+        val card = ui.card(Hud.GREEN, Hud.MANE).apply {
+            addView(ui.label(a.getString(R.string.cx_move)))
+            Conversations.folders(a).forEach { f ->
+                val here = f == conv.folder
+                addView(ui.button((if (here) "● " else "") + f, if (here) Ui.Kind.GREEN else Ui.Kind.LINE) {
+                    dialog.dismiss()
+                    Conversations.setFolder(a, conv.id, f)
+                    pickConversation()
+                }, ui.block(8))
+            }
+            addView(ui.button(a.getString(R.string.cx_no_folder), Ui.Kind.LINE) {
+                dialog.dismiss()
+                Conversations.setFolder(a, conv.id, "")
+                pickConversation()
+            }, ui.block(8))
+            addView(ui.button(a.getString(R.string.cx_new_folder), Ui.Kind.MAIN) {
+                dialog.dismiss()
+                askName(a.getString(R.string.cx_new_folder), "") {
+                    Conversations.setFolder(a, conv.id, it)
+                    pickConversation()
+                }
+            }, ui.block(12))
+            addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(10))
+        }
+        showCard(dialog, card, 0.7)
+    }
+
+    /** A small card with one line to write a name in; [onSave] gets it trimmed and never blank. */
+    private fun askName(title: String, initial: String, onSave: (String) -> Unit) {
+        val dialog = android.app.Dialog(a)
+        val edit = EditText(a).apply {
+            setText(initial); setSelection(text.length)
+            setTextColor(Hud.PAPER); typeface = ui.body; textSize = 16f
+            setSingleLine(true)
+            filters = arrayOf(android.text.InputFilter.LengthFilter(30))
+            background = Hud.Plate(Hud.INK_2, Hud.LINE_STRONG, cut = ui.dp(8f), stroke = ui.dp(1f), offset = 0f)
+            setPadding(ui.dpi(12), ui.dpi(10), ui.dpi(12), ui.dpi(10))
+        }
+        val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
+            addView(ui.label(title))
+            addView(edit, ui.block(12))
+            addView(ui.button(a.getString(R.string.conv_save), Ui.Kind.MAIN) {
+                val name = edit.text.toString().trim()
+                dialog.dismiss()
+                if (name.isNotEmpty()) onSave(name)
+            }, ui.block(12))
+            addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(10))
+        }
+        showCard(dialog, card)
+        dialog.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+    }
+
+    /** (1.17.0) The format to export in (Markdown, text or JSON), then [go] with it. */
+    private fun chooseFormat(sub: String, go: (ChatExport.Format) -> Unit) {
+        val dialog = android.app.Dialog(a)
+        val card = ui.card(Hud.GREEN, Hud.MANE).apply {
+            addView(ui.label(a.getString(R.string.cx_export)))
+            addView(ui.text(sub, 14f, Hud.PAPER, ui.body), ui.block(10))
+            listOf(
+                ChatExport.Format.MD to R.string.cx_fmt_md,
+                ChatExport.Format.TXT to R.string.cx_fmt_txt,
+                ChatExport.Format.JSON to R.string.cx_fmt_json,
+            ).forEach { (f, label) ->
+                addView(ui.button(a.getString(label), Ui.Kind.LINE) { dialog.dismiss(); go(f) }, ui.block(8))
+            }
+            addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(10))
+        }
+        showCard(dialog, card)
+    }
+
+    /** (1.17.0) Writes the conversation(s) to a file in the background, opens the share sheet, and says where it was saved. */
+    private fun exportConvs(format: ChatExport.Format, convs: List<Conversations.Conv>) {
+        Thread { exportWork(format, convs) }.start()
+    }
+
+    private fun exportWork(format: ChatExport.Format, convs: List<Conversations.Conv>) {
+        val now = System.currentTimeMillis()
+        try {
+            val parts = convs.map { Conversations.title(a, it) to ChatExport.entries(ChatLog.forConv(a, it.id)) }
+            if (parts.all { it.second.isEmpty() }) {
+                a.runOnUiThread { Toast.makeText(a, R.string.cx_export_empty, Toast.LENGTH_SHORT).show() }
+                return
+            }
+            val labels = ChatExport.Labels(
+                you = a.getString(R.string.cx_you),
+                her = CapriSettings.name(a).ifBlank { "Capri" },
+                exported = a.getString(R.string.cx_exported),
+            )
+            val fileName = ChatExport.fileName(format, if (convs.size == 1) parts[0].first else null, now)
+            val saved = ChatExport.save(a, fileName, format.mime, ChatExport.buildAll(format, parts, labels, now))
+            a.runOnUiThread {
+                Toast.makeText(a, if (saved.inDownloads) R.string.cx_saved else R.string.cx_saved_no, Toast.LENGTH_LONG).show()
+                runCatching { a.startActivity(Intent.createChooser(shareIntent(format, saved.shareUri, fileName), a.getString(R.string.cx_share))) }
+            }
+        } catch (e: Exception) {
+            Diag.add("W", "export: ${e.message}")
+            a.runOnUiThread { Toast.makeText(a, R.string.cx_export_error, Toast.LENGTH_LONG).show() }
+        }
+    }
+
+    private fun shareIntent(format: ChatExport.Format, uri: Uri, fileName: String): Intent {
+        val send = Intent(Intent.ACTION_SEND).setType(format.mime)
+            .putExtra(Intent.EXTRA_STREAM, uri)
+            .putExtra(Intent.EXTRA_SUBJECT, fileName)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        send.clipData = ClipData.newRawUri("", uri)
+        return send
     }
 
     private fun showCard(dialog: android.app.Dialog, card: View, maxHeight: Double = 0.0) {

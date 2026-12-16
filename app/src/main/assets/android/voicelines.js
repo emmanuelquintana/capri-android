@@ -79,6 +79,9 @@ const POOLS = {
   done: ['remind.doneLine'],
 };
 const GAP = 12e3; // never two of her phrases closer than this (she isn't a talking toy)
+// (Agenda.kt) the ones she says on her own: quiet while a focus block runs (focus.js). Her answers to you (a pat, a
+// chat, a reminder of yours) still come.
+const ON_HER_OWN = ['idle', 'morning', 'offline', 'game', 'gameBack', 'message', 'notice', 'news'];
 
 export function voiceLines({ cfg, lang }) {
   const dev = window.dev;
@@ -109,6 +112,7 @@ export function voiceLines({ cfg, lang }) {
     const loc = locale();
     const list = loc && catalog[loc];
     if (!rule || !list?.length || !allowed(rule.chat, rule.anywhere)) return null;
+    if (ON_HER_OWN.includes(moment) && dev.focus?.on()) return null;
     const now = Date.now();
     const firstTime = rule.first && !last[moment];
     if (!force && !firstTime && (now - lastAny < GAP || now - (last[moment] || 0) < rule.every || Math.random() > rule.chance)) return null;
@@ -243,7 +247,7 @@ export function voiceLines({ cfg, lang }) {
   const xmasTick = () => {
     setTimeout(xmasTick, (8 + Math.random() * 8) * 60e3);
     const c = cfg();
-    if (!c.xmas || c.speak === false || !allowed(false, false) || Date.now() - lastAny < GAP) return;
+    if (!c.xmas || c.speak === false || !allowed(false, false) || Date.now() - lastAny < GAP || dev.focus?.on()) return;
     const special = todayKind();
     let kind = null;
     if (special) {
@@ -300,6 +304,16 @@ export function voiceLines({ cfg, lang }) {
     reaction(tone) {
       const moment = momentFor(tone);
       if (!moment || dev.voiceTalking || Math.random() > 0.4) return false;
+      const clip = phrase(moment);
+      if (!clip) return false;
+      speak(clip);
+      return true;
+    },
+    /** (1.16.0) her concentration timer's recorded lines (9.4.0 pack): the phase of an activity — «start»/«focus» (a focus block
+     *  begins), «break» (a pause) or «end» (done). True when one plays, so agenda.js doesn't also say the notification's words. */
+    focus(phase) {
+      const moment = { start: 'focusStart', focus: 'focusStart', break: 'focusBreak', end: 'focusDone' }[phase];
+      if (!moment || dev.voiceTalking) return false;
       const clip = phrase(moment);
       if (!clip) return false;
       speak(clip);

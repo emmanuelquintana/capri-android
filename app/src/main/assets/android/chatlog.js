@@ -14,8 +14,9 @@ export function chatLog() {
     try {
       if (message?.role === 'assistant' && typeof message.content === 'string') {
         const before = [...this.history].reverse().find((m, i) => i > 0 && m.role === 'user');
-        const q = String(before?.content || '').replace(/\n\n\(Note for you, never repeat it:[\s\S]*$/, '').slice(0, 2000);
-        send('chatlog:add', { q, a: message.content.slice(0, 4000), at: Date.now(), c: window.capriConv });
+        // (1.16.x) long messages and long answers (code, a file's text) are kept up to 20 000 characters each
+        const q = String(before?.content || '').replace(/\n\n\(Note for you, never repeat it:[\s\S]*$/, '').slice(0, 20000);
+        send('chatlog:add', { q, a: message.content.slice(0, 20000), at: Date.now(), c: window.capriConv });
       }
     } catch {}
     return out;

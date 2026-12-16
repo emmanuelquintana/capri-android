@@ -18,6 +18,17 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Snooze your way:** when you snooze a reminder or an alarm you choose how long: 1, 5, 10, 15, 30 minutes or any time you like, and Capri remembers it.
 - **Minecraft:** a section of its own to start Bedrock addons, review your creations and open them in Minecraft.
 - **Banks:** Capri steps aside when you open your bank’s app: she turns accessibility and notification access off for a moment and back on when you leave (set up once from Permissions).
+- **«Capri's sleep» widget:** two buttons, «Go to sleep» and «I'm awake», right from your home screen.
+- **Activities and pomodoro:** your classes are now activities: study, work, gym or focus, with focus and break blocks. Capri tells you at every change, congratulates you when you finish, and you can start one right now.
+- **Zen mode:** Capri counts how many times you unlock your phone and tells you when you open the apps you chose to leave alone; if you manage, she congratulates you.
+- **Capri stops opening her app on her own:** new setting «Don't let Capri open her app on her own», on by default.
+- **Long messages and files:** write or paste much longer texts (code included) and send PDFs and text files more reliably; Capri can answer with whole files and code and tells you if something can't be read.
+- **New conversation at hand:** a «＋» button next to the conversation picker, and a Tutorials button that takes you to the TikTok videos.
+- **Games in sections:** the minigames are grouped in four foldable sections, and Brick Breaker, Neon Flight and Mini Sudoku arrive.
+- **Your week with Capri:** every Sunday at 8 PM she tells you how your week went (sleep, focus and streaks), and you can see it in Features.
+- **Study mode:** send a PDF or file and Capri quizzes you on it, with a grade at the end.
+- **Distraction-free focus:** during a focus block Capri stays quiet (and can silence your phone's notifications if you allow it). New «Capri's Pomodoro» widget with a countdown.
+- **Export conversations:** save one or all as Markdown, text or JSON and share them. You can also pin conversations and group them in folders.
 
 - **🛠 Bugs fixed**
 - **Account:** «Save now» no longer fails with «Something went wrong» when your backup is big: if it doesn't fit, Capri keeps your newest chat and drops the oldest.

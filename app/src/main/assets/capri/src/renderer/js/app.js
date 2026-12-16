@@ -548,7 +548,7 @@ async function boot() {
 
   // what's in here, for --dev scripts (debug route `eval`)
   let runtimeConfig = { ...config };
-  const spontaneous = new Spontaneous({ cfg: () => runtimeConfig, chat, panel, brain });
+  const spontaneous = new Spontaneous({ cfg: () => runtimeConfig, chat, panel, brain, quiet: () => Boolean(window.dev?.focus?.on()) });
   window.dev = { capri, brain, panel, chat, guide, fx, voice, bond, jealousy, reminders, spontaneous, look, pc, setup, chip, mask, screens: () => screens };
 
   host.onClaudeEvent((evt) => brain.handle(evt));

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Capris Pomodoro (PomodoroWidget.kt, Agenda.kt): das 2x1-Widget und der Schalter „Nicht stören“ bei den Aktivitäten -->
+    <string name="pw_label">Capris Pomodoro</string>
+    <string name="pw_desc">Deine Fokus- und Pausenblöcke auf dem Startbildschirm, mit Countdown. Starte oder stoppe einen.</string>
+    <string name="pw_start">Starten</string>
+    <string name="pw_stop">Stopp</string>
+    <string name="pw_ready">Bereit zum Fokussieren</string>
+    <string name="pw_next">Als Nächstes: %1$s um %2$s</string>
+    <string name="pw_none">Nichts geplant</string>
+    <string name="pw_focus">Fokus</string>
+    <string name="pw_break">Pause</string>
+    <string name="pw_going">Läuft</string>
+    <string name="pw_dnd_title">Benachrichtigungen während des Fokus stummschalten</string>
+    <string name="pw_dnd_how">Während ein Fokusblock läuft, lässt das Telefon nur Vorrangiges durch. Danach ist alles wieder, wie es war.</string>
+    <string name="pw_dnd_need_title">Berechtigung nötig</string>
+    <string name="pw_dnd_need_how">Android braucht deine Erlaubnis, um „Nicht stören“ zu ändern. Schalte auf dem nächsten Bildschirm Capri ein und komm zurück.</string>
+    <string name="pw_dnd_open">Einstellungen öffnen</string>
+</resources>

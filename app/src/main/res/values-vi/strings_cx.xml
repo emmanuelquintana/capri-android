@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_export">Xuất</string>
+    <string name="cx_export_all">Xuất tất cả</string>
+    <string name="cx_fmt_md">Markdown (.md)</string>
+    <string name="cx_fmt_txt">Văn bản (.txt)</string>
+    <string name="cx_fmt_json">JSON (.json)</string>
+    <string name="cx_saved">Đã lưu vào Downloads/Capri</string>
+    <string name="cx_saved_no">Mình không lưu được vào Downloads, nhưng bạn vẫn có thể chia sẻ ngay tại đây.</string>
+    <string name="cx_export_empty">Chưa có gì để xuất.</string>
+    <string name="cx_export_error">Lúc này mình chưa tạo được tệp. Thử lại sau một lát nhé.</string>
+    <string name="cx_share">Chia sẻ cuộc trò chuyện</string>
+    <string name="cx_exported">Xuất từ Capri</string>
+    <string name="cx_you">Bạn</string>
+    <string name="cx_pin">Ghim</string>
+    <string name="cx_unpin">Bỏ ghim</string>
+    <string name="cx_pinned">Đã ghim</string>
+    <string name="cx_move">Chuyển vào thư mục…</string>
+    <string name="cx_new_folder">Thư mục mới…</string>
+    <string name="cx_no_folder">Không có thư mục</string>
+    <string name="cx_rename_folder">Đổi tên thư mục</string>
+    <string name="cx_delete_folder">Xóa thư mục</string>
+    <string name="cx_menu">Thêm tùy chọn</string>
+</resources>

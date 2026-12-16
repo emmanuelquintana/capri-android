@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zen_title">Modo zen</string>
+    <string name="zen_how">O modo zen liga só quando você quiser: conto quantas vezes você desbloqueia o celular e, se escolher apps para deixar de lado, aviso quando abrir um. Desligado, não conto nem consulto nada. Só neste celular.</string>
+    <string name="zen_dur_30">30 min</string>
+    <string name="zen_dur_60">1 h</string>
+    <string name="zen_dur_120">2 h</string>
+    <string name="zen_dur_none">Até eu desligar</string>
+    <string name="zen_off">Desligar modo zen</string>
+    <string name="zen_apps">Apps para evitar (%1$d)</string>
+    <string name="zen_perm">Dar acesso de uso</string>
+    <string name="zen_perm_how">Para avisar quando você abrir um app da sua lista, o Android precisa do «Acesso de uso» para a Capri (uma permissão especial, nas Configurações). Até lá, só conto seus desbloqueios.</string>
+    <string name="zen_now_until">Ativo até %1$s. Conto desbloqueios e aberturas.</string>
+    <string name="zen_now">Ativo. Conto desbloqueios e aberturas.</string>
+    <string name="zen_off_now">Desligado. Não conto nada.</string>
+    <string name="zen_history">Últimos 14 dias: %1$d desbloqueios · %2$d aberturas de apps evitados · %3$d sessões</string>
+    <string name="zen_streak">Sequência de sessões limpas: %1$d</string>
+    <string name="zen_channel">Modo zen</string>
+    <string name="zen_pick_title">Apps para evitar</string>
+    <string name="zen_notice_title">Modo zen</string>
+    <string name="zen_end_title">Modo zen encerrado</string>
+    <string-array name="zen_veto_lines">
+        <item>%1$s? A gente tá no modo zen, choom. Solta isso.</item>
+        <item>Ah, %1$s de novo. O modo zen ainda tá ligado, hein?</item>
+        <item>Você abriu %1$s. Não julgo… só conto.</item>
+        <item>%1$s está na sua lista. Respira e volta pra mim.</item>
+    </string-array>
+    <string-array name="zen_clean_lines">
+        <item>0 apps evitados, %1$d desbloqueios. Preem, choom. Isso é zen.</item>
+        <item>Você não abriu nenhum app da sua lista. Mandou bem (%1$d desbloqueios).</item>
+        <item>Zero apps evitados, %1$d desbloqueios. Tô orgulhosa de você.</item>
+    </string-array>
+    <string-array name="zen_dirty_lines">
+        <item>%1$d apps da sua lista abertos, %2$d desbloqueios. Na próxima, melhor.</item>
+        <item>Modo zen encerrado: %1$d aberturas da sua lista e %2$d desbloqueios. Tentou, já é alguma coisa.</item>
+        <item>%1$d apps da sua lista, %2$d desbloqueios. Amanhã, mais limpo.</item>
+    </string-array>
+</resources>
