@@ -14,11 +14,17 @@ const AUTO_MS = 6000;
 const VOICE_KEY = 'capri.recap.voice';
 const TAG_KEY = 'capri.recap.tagged';
 const TAGS = '@emma180516_ @emmanuel__torre';
+// (1.16.2) the music under the slides: recap-bed.m4a. The app plays it itself (recapMusic, PageActivity); a browser
+// without that bridge (PC, iOS) plays it with an <audio> from the first touch on the page.
+const BED_URL = 'recap-bed.m4a';
+const BED_VOL = 0.2;   // the browser's <audio>
+const BED_DUCK = 0.05; // lower while her line is said (browser only: the app lowers its own)
 
 // the app's bridge (PageActivity.Bridge): a missing method is a no-op, so the page also runs in a plain browser
 const call = (method, ...args) => {
   try { return bridge?.[method]?.(...args); } catch (err) { console.error(`[capri] recap ${method} failed`, err); return undefined; }
 };
+const nativeMusic = typeof bridge?.recapMusic === 'function';
 const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch { return {}; } })();
 const lang = langOf(info.lang);
 const $ = (sel) => document.querySelector(sel);
@@ -62,9 +68,38 @@ function speak(slide, node) {
   if (!slide.event) return;
   const said = call('recapSay', slide.event, lang);
   if (typeof said === 'string' && said) {
+    duckMusic(3000);
     const line = node.querySelector('.slide__say');
     if (line) line.textContent = said; // the words she really says
   }
+}
+
+// ---------- music (1.16.2): the bed under the slides; on with her voice, after the first touch on the page ----------
+let bedEl = null;    // the browser's <audio> (only without the app's bridge)
+let musicOn = false; // it should be playing
+let duckTimer = 0;
+function musicStart() {
+  if (!voiceOn) return;
+  musicOn = true;
+  if (nativeMusic) { call('recapMusic', true); return; }
+  if (!bedEl) {
+    bedEl = new Audio(BED_URL);
+    bedEl.loop = true;
+    bedEl.volume = BED_VOL;
+  }
+  bedEl.play()?.catch((err) => console.warn('[capri] recap music', err));
+}
+function musicStop() {
+  musicOn = false;
+  if (nativeMusic) { call('recapMusic', false); return; }
+  if (bedEl) { bedEl.pause(); bedEl.currentTime = 0; }
+}
+// the browser's bed goes lower a moment while her line is said (the app's player does that itself)
+function duckMusic(ms) {
+  if (nativeMusic || !bedEl) return;
+  bedEl.volume = BED_DUCK;
+  clearTimeout(duckTimer);
+  duckTimer = setTimeout(() => { if (bedEl) bedEl.volume = BED_VOL; }, ms);
 }
 
 // ---------- the slides ----------
@@ -355,6 +390,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 function close() {
+  musicStop();
   call('recapHush');
   call('done');
 }
@@ -379,12 +415,17 @@ $('#close').innerHTML = CapriIcons.svg('close', 18);
 $('#close').setAttribute('aria-label', tr(lang, 'ui.close'));
 $('#close').addEventListener('click', close);
 $('#pause').addEventListener('click', togglePause);
+// the 🔊/🔇 button: her voice and the music together
 $('#voice').addEventListener('click', () => {
   voiceOn = !voiceOn;
   try { localStorage.setItem(VOICE_KEY, voiceOn ? '1' : '0'); } catch { /* not kept */ }
-  if (!voiceOn) call('recapHush');
+  if (voiceOn) musicStart();
+  else { call('recapHush'); musicStop(); }
   setVoiceUi();
 });
+// the music starts with the first touch (a browser lets a sound play only after one; the app doesn't need it)
+document.addEventListener('pointerdown', () => { if (voiceOn && !musicOn) musicStart(); });
+document.addEventListener('keydown', () => { if (voiceOn && !musicOn) musicStart(); });
 
 buildBars();
 setVoiceUi();
