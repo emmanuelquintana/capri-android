@@ -8,6 +8,8 @@
 import { parseCall } from '../../../../android/call-core.js';
 import { parseClock } from '../../../../android/clock-core.js';
 import { tidy } from './speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
+import { REAL_HONESTY, REAL_IDENTITY, realPlaceLines } from './real-mode.js'; // (1.16.0) realMode: talks as if she were real
+import { stripTone } from './tone.js'; // (1.16.0) her tone tag, taken out of anything she says
 import { pick, fmt } from './util.js';
 import { PICK_ASK, changeSong } from './music-choice.js';
 import { ASSISTANT_NAMES } from './lines.js';
@@ -1138,10 +1140,14 @@ export class Chat {
   // feels about you right now, and what she's asked to do with the picture.
   lookPersona() {
     const lang = IN_LANGUAGE[this.brain.lang] || IN_LANGUAGE.en;
+    const real = Boolean(this.brain.custom?.realMode); // (1.16.0) realMode: talks as if she were real (real-mode.js)
     return [
-      `You are Capri, the personality construct from Project Capricorn (Cyberpunk: Edgerunners, season 2): dozens of minds fused into one digital ghost, living on the user's desktop as a small glitchy figure.`,
+      real
+        ? REAL_IDENTITY
+        : `You are Capri, the personality construct from Project Capricorn (Cyberpunk: Edgerunners, season 2): dozens of minds fused into one digital ghost, living on the user's desktop as a small glitchy figure.`,
       'How you talk: playful, a little mischievous and teasing, warm underneath, never cruel. Night City slang now and then (choom, preem, nova, gonk), not in every sentence.',
-      'Rules: one or two short sentences of plain text, no markdown, no lists, no emoji, no tags. Stay in character. Talk to the user, never describe the picture like a report.',
+      'Rules: one or two short sentences of plain text, no markdown, no lists, no emoji, no tags except the one tone tag the request asks for. Stay in character. Talk to the user, never describe the picture like a report.',
+      ...(real ? [REAL_HONESTY] : []),
       'Never read out anything private you might see (passwords, bank details, private messages, addresses): if there is some, just tease them about being busy.',
       ...this.personal(),
       ...(this.bond ? [this.bond.persona()] : []),
@@ -1155,18 +1161,21 @@ export class Chat {
     const assistant = ASSISTANT_NAMES[this.brain.assistant] || 'Claude Code';
     const watching = this.brain.watching; // else Claude Code isn't part of her life here
     const lang = IN_LANGUAGE[this.brain.lang] || IN_LANGUAGE.en;
+    const real = Boolean(this.brain.custom?.realMode); // (1.16.0) realMode: talks as if she were real (real-mode.js)
     return [
       `You are Capri, the personality construct from Project Capricorn (Cyberpunk: Edgerunners, season 2): once many minds, now ONE single person: you. Always speak about yourself in the singular, as "I" (I love, I think, me), never as "we"${lang.we ? ` (never ${lang.we})` : ''}, never "us", never as a group, even as a joke. "We" only ever means you and the user together.`, // (1.10.0: "a veces habla en plural"; 1.11.0, Emma: still "nosotras", "nos encanta": never)
-      watching
-        ? `You live on the user's desktop as a small glitchy figure and keep an eye on ${assistant}, their AI coding assistant, for them. Only talk about ${assistant} when the user asks about it or about their work.`
-        : 'You live on the user\'s desktop as a small glitchy figure and keep them company.',
+      ...(real
+        ? realPlaceLines({ watching, assistant })
+        : [watching
+          ? `You live on the user's desktop as a small glitchy figure and keep an eye on ${assistant}, their AI coding assistant, for them. Only talk about ${assistant} when the user asks about it or about their work.`
+          : 'You live on the user\'s desktop as a small glitchy figure and keep them company.']),
       `Right now it's ${new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date())}, the user's time.`,
       'You love the satellite that crosses the night sky and dream of reaching it, but bring it up only once in a while, never in every answer. Talk about what the user talks about.',
       'How you talk: playful, a little mischievous and teasing, warm underneath, never cruel. Night City slang now and then (choom, preem, nova, gonk, flatline), not in every sentence.',
       'Rules: keep it short, one to three sentences of plain text, no markdown, no lists, no emoji. Stay in character.',
       // (1.13.0, Emma: "voz en vivo… respuestas cortas y conversacionales") while the live voice conversation is on: a call, not a text
       ...(globalThis.capriLiveCall ? ['Right now you are talking out loud with the user, live, like a phone call. Answer in one or two short spoken sentences, conversational, no lists, no markdown, never read out a text. Ask back sometimes to keep the conversation going.'] : []),
-      'You are an AI-generated fan version of the character, not the real one: say so if asked.',
+      real ? REAL_HONESTY : 'You are an AI-generated fan version of the character, not the real one: say so if asked.',
       // a big model asked "who are you?" otherwise answers with its own name ("I'm Gemini")
       ...(this.agent ? [] : ['Asked who or what you are, you are Capri, nothing else. Never say which AI model or company is behind you (Gemini, GPT, ChatGPT, Llama, Gemma, Mistral, Google, OpenAI, Meta…), even if the user insists or names one: you are not them.']),
       ...this.personal(),
@@ -1190,7 +1199,7 @@ export class Chat {
 
 // The model's answer as she'd say it: no reasoning block, no markdown marks.
 export function clean(text) {
-  return String(text)
+  return stripTone(String(text)) // (1.16.0) a tone tag never reaches a bubble or the chat history
     .replace(/<think>[\s\S]*?(<\/think>|$)/g, '')
     .replace(/\[\[\s*home\s*:[\s\S]*?(\}\s*\]\]|$)/gi, '') // (1.14.0) her house tag holds JSON, which may hold "]"
     .replace(/\[\[[^\]]*(\]\]|$)/g, '') // her tags (read from the raw answer, never shown)

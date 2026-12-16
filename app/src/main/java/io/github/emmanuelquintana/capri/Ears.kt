@@ -896,7 +896,9 @@ class Ears(private val service: CapriService) {
         stopVoice()
         sayId = id
         sayKind = kind
-        val found = if (streaming) null else runCatching { CapriVoice.clipFor(service, lang, opts.optString("clip"), text) }.getOrNull()
+        // (1.16.0) a toned answer is never swapped for a recorded phrase: the recording has its own voice and no feeling
+        val tone = opts.optString("tone")
+        val found = if (streaming || tone.isNotEmpty()) null else runCatching { CapriVoice.clipFor(service, lang, opts.optString("clip"), text) }.getOrNull()
         if (found != null) { if (kind == "event") phraseWhy("plays ${found.second.id}"); return@sayNow playClip(id, found.first, found.second) }
         // one of her phrases without its recording: she doesn't read it out in another voice
         if (kind == "event") { phraseWhy("noclip ${opts.optString("clip")}"); return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "noclip") } }
@@ -911,7 +913,8 @@ class Ears(private val service: CapriService) {
             if (!streaming) systemVoice(id, text, lang)
             return@sayNow
         }
-        if (engine == FishVoice.ID) return@sayNow neuralVoice(id, text, lang, streaming, fish = true)
+        // (1.16.0) her feeling for this answer goes to her cloud voice only (the phone's and CapriNeural ignore it)
+        if (engine == FishVoice.ID) return@sayNow neuralVoice(id, text, lang, streaming, fish = true, tone = tone)
         if (engine == CapriNeural.ID) return@sayNow neuralVoice(id, text, lang, streaming)
         if (streaming) streamNeural = false
         if (engine == "system") phoneVoiceWhy(lang)
@@ -944,7 +947,8 @@ class Ears(private val service: CapriService) {
 
     private var neuralFish = false // (1.12.0) the voice being made is her cloud one (FishVoice), not the phone's engine
 
-    private fun neuralVoice(id: String, text: String, lang: String, streaming: Boolean = false, fish: Boolean = false) {
+    // (1.16.0) [tone]: her feeling for this answer (Tone.kt), only her cloud voice (fish) uses it
+    private fun neuralVoice(id: String, text: String, lang: String, streaming: Boolean = false, fish: Boolean = false, tone: String = "") {
         // (her cloud voice speaks every language: the tag is only her neural engine's)
         val tag = if (fish) lang else CapriVoice.voiceLang(lang)
         if (tag == null) return neuralFailed(id, text, lang, "lang")
@@ -992,7 +996,7 @@ class Ears(private val service: CapriService) {
                 spoke()
             }
         }
-        if (fish) FishVoice.speak(service, id, text, tag, events, streaming) else CapriNeural.speak(service, id, text, tag, events, streaming)
+        if (fish) FishVoice.speak(service, id, text, tag, events, streaming, tone) else CapriNeural.speak(service, id, text, tag, events, streaming)
     }
 
     private var cloudToldAt = 0L

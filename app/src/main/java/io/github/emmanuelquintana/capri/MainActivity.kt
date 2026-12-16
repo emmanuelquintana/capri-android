@@ -3257,7 +3257,8 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.persona_mood_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(moodBars(compact = false), ui.block(10))
         }, ui.block(12))
-        on("feelings", true, R.string.feelings_title, R.string.feelings_how) // her own moods (feelings.js)
+        on("feelings", true, R.string.feelings_title, R.string.feelings_how)
+        on("realMode", false, R.string.real_mode_title, R.string.real_mode_how) // (1.16.0) speaks as if she were real (chat.js persona)
         // her personalities: as many as you like
         addView(ui.card(Hud.MANE).apply {
             addView(ui.label(getString(R.string.pers_title)))

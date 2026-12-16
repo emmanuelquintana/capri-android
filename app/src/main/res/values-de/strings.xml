@@ -947,6 +947,8 @@
     <string name="news_feed_loading">Neuigkeiten werden geladen…</string>
     <string name="news_feed_empty">Noch keine Neuigkeiten. Schau bald wieder vorbei.</string>
     <string name="feelings_how">Sie hat ihre eigene Stimmung, je nachdem, wie du sie behandelst: Sie kann wütend, traurig oder gelangweilt werden, und man sieht es an ihrer Art zu reden und an ihrem Aussehen. Aus: Sie ist immer gleich.</string>
+    <string name="real_mode_title">Spricht, als wäre sie echt</string>
+    <string name="real_mode_how">Capri spricht, als wäre sie echt: sie erwähnt keine Bildschirme, Apps oder dass sie digital ist (fragst du ernsthaft nach, sagt sie die Wahrheit).</string>
     <string name="lore_title">Edgerunners-Lore</string>
     <string name="lore_how">Sie kennt die Serie und ihre Figuren und erwähnt sie nur, wenn du es tust.</string>
     <string name="settings_pref_apps">Apps für Musik und Video</string>

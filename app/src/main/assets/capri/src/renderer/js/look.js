@@ -7,11 +7,16 @@
 
 import { fmt } from './util.js';
 import { lookInterval } from '../../../../android/look-interval.js';
+import { send } from '../../../../android/native.js';
 import { clean, mood } from './chat.js';
+import { lookPrompt } from './real-mode.js'; // (1.16.0) realMode: the picture is "in front of you", never "the screen"
+import { TONE_NOTE, parseTone, toneMood } from './tone.js'; // (1.16.0) her tone when she sees something
 
 const ACTIVE_MS = 90 * 1000;       // …if you're at your PC (the pointer moved lately)…
 // what her AI is asked about the picture
 const PROMPT = 'This is a picture of the user\'s screen right now. If you see a small figure with a big red mane, that\'s you: leave it out. Name one concrete thing you really see on it (the app or website, a title, a picture, a word), then react to it in character: curious, playful or teasing. One or two short sentences, talking to them.';
+// (1.16.0) her voice for the spoken line: the same locales as the other proactive lines (moods.js, stream.js)
+const LOCALES = { es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU', vi: 'vi-VN', ja: 'ja-JP', de: 'de-DE', it: 'it-IT' };
 
 export class Look {
   constructor({ capri, panel, brain, chat, guide, host, fx, voice, active }) {
@@ -39,12 +44,15 @@ export class Look {
     return this.brain.t.look;
   }
 
-  configure({ watchScreen, lookAsked, lookIntervalSec, provider, streaming }) {
+  configure(config) {
+    const { watchScreen, lookAsked, lookIntervalSec, provider, streaming } = config;
     const on = Boolean(watchScreen);
     const oldInterval = this.intervalMs;
     this.intervalMs = lookInterval(lookIntervalSec, provider);
     this.provider = provider;
     this.streaming = Boolean(streaming);
+    this.realMode = Boolean(config.realMode); // (1.16.0) Ajustes › Personalidad de Capri
+    this.speakOn = config.speak !== false;    // her voice on (the same check as voicelines.js)
     if (on && !this.auto) this.nextAt = Date.now() + this.intervalMs;
     else if (on && oldInterval !== this.intervalMs) this.nextAt = Math.max(Date.now(), this.lastAt + this.intervalMs);
     this.auto = on;
@@ -139,7 +147,7 @@ export class Look {
       this.lastFg = this.capri.windows.fg;
       this.lastAt = Date.now();
       this.effect();
-      const res = await this.host.lookSay({ id: snap.id, persona: this.chat.lookPersona(), prompt: `${PROMPT}\n${this.chat.languageNote()}` });
+      const res = await this.host.lookSay({ id: snap.id, persona: this.chat.lookPersona(), prompt: `${lookPrompt(this.realMode, PROMPT)} ${TONE_NOTE}\n${this.chat.languageNote()}` });
       if (!res.ok) {
         if (res.code === 'novision') {
           // her model can't see: said once, and she stops trying on her own
@@ -150,10 +158,18 @@ export class Look {
         }
         return;
       }
-      const text = clean(res.text).replace(/^["“«]\s*|\s*["”»]$/g, ''); // no quotes around what she says
+      // her tone tag first (tone.js), then the rest as always: the tag is never shown or kept
+      const { text: said, tone } = parseTone(res.text);
+      const text = clean(said).replace(/^["“«]\s*|\s*["”»]$/g, ''); // no quotes around what she says
       if (!text) return;
       this.chat.seen = { text, at: Date.now() };
-      this.panel.say({ kind: 'info', badge: 'SCAN', face: mood(text), line: text, hold: Math.min(13000, Math.max(5000, 2500 + text.length * 55)) });
+      this.panel.say({ kind: 'info', badge: 'SCAN', face: toneMood(tone) || mood(text), line: text, hold: Math.min(13000, Math.max(5000, 2500 + text.length * 55)) });
+      // (1.16.0) said aloud with her tone, when her voice is on (the Android bridge only)
+      // her recorded reaction (9.4.0 pack) now and then instead of reading the AI line; else the AI line with her tone
+      const recorded = this.speakOn && window.dev?.voicelines?.reaction?.(tone);
+      if (this.speakOn && !recorded && window.CapriNative) {
+        send('voice:say', { text: text.replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, ''), lang: LOCALES[this.brain.lang] || 'es-MX', tone });
+      }
     } finally {
       this.looking = false;
     }

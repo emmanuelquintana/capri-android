@@ -958,6 +958,8 @@
     <string name="news_feed_loading">Carregando notícias…</string>
     <string name="news_feed_empty">Ainda não há notícias. Volte logo.</string>
     <string name="feelings_how">A Capri tem humor próprio conforme você a trata: ela pode ficar brava, triste ou entediada, e isso aparece no jeito de falar e na aparência. Desligado: ela fica sempre igual.</string>
+    <string name="real_mode_title">Fala como se fosse real</string>
+    <string name="real_mode_how">A Capri fala como se fosse real: não menciona telas, apps nem que é digital (se você perguntar a sério, ela diz a verdade).</string>
     <string name="lore_title">Lore de Edgerunners</string>
     <string name="lore_how">Ela conhece a série e os personagens, e só fala deles se você falar.</string>
     <string name="settings_pref_apps">Apps de música e de vídeo</string>

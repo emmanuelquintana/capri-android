@@ -958,6 +958,8 @@
     <string name="news_feed_loading">Cargando noticias…</string>
     <string name="news_feed_empty">Aún no hay noticias. Vuelve pronto.</string>
     <string name="feelings_how">Capri tiene su propio ánimo según cómo la tratas: puede enojarse, ponerse triste o aburrirse, y se nota en cómo habla y en cómo se ve. Apagado: siempre igual.</string>
+    <string name="real_mode_title">Habla como si fuera real</string>
+    <string name="real_mode_how">Capri habla como si fuera real: no menciona pantallas, apps ni que es digital (si le preguntas en serio, dice la verdad).</string>
     <string name="lore_title">Lore de Edgerunners</string>
     <string name="lore_how">Conoce la serie y sus personajes, y solo los menciona si tú lo haces.</string>
     <string name="settings_pref_apps">Apps de música y de vídeo</string>

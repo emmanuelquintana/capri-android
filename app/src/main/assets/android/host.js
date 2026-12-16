@@ -2070,7 +2070,7 @@ on('settings:apply', async (p = {}) => {
   }
   if ('bondEnabled' in p) { updateConfig({ bondEnabled: Boolean(p.bondEnabled) }); window.dev?.bond?.setEnabled?.(Boolean(p.bondEnabled)); }
   if ('spontaneous' in p) updateConfig({ spontaneous: Boolean(p.spontaneous) });
-  for (const key of ['petDouble', 'awayJealous', 'lore', 'feelings']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
+  for (const key of ['petDouble', 'awayJealous', 'lore', 'feelings', 'realMode']) if (key in p) updateConfig({ [key]: Boolean(p[key]) }); // realMode (1.16.0): talks as if she were real
   if (typeof p.pauseMinutes === 'number') window.dev?.community?.pause(Math.min(240, Math.max(1, Math.round(p.pauseMinutes))));
   // her battery alerts and breaks (the app's Settings)
   for (const key of ['batteryAlerts', 'breaks']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });

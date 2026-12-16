@@ -47,7 +47,21 @@ const MOMENTS = {
   notice: { events: ['notification.original-01'], chance: 0.5, every: 4 * 60e3, first: true, anywhere: true },
   // (1.15.7) new «Noticias y avances»: always said (she only gets here when something new came)
   news: { events: ['news.new'], chance: 1, every: 0, first: true, anywhere: false },
+  // (1.16.0) her reactions to what she sees («Uy, eso se ve feo…»), one family per emotion; not wired to a caller yet
+  lookScared: { events: ['look.scared'], chance: 1, every: 2 * 60e3, anywhere: true },
+  lookSad: { events: ['look.sad'], chance: 1, every: 2 * 60e3, anywhere: true },
+  lookHappy: { events: ['look.happy'], chance: 1, every: 2 * 60e3, anywhere: true },
+  lookBored: { events: ['look.bored'], chance: 1, every: 2 * 60e3, anywhere: true },
+  // (1.16.0) her concentration timer's lines («A concentrarse, tú puedes», «Pausa, te la ganaste»); not wired yet
+  focusStart: { events: ['focus.start'], chance: 1, every: 60e3, anywhere: true },
+  focusDone: { events: ['focus.done'], chance: 1, every: 60e3, anywhere: true },
+  focusBreak: { events: ['focus.break'], chance: 1, every: 60e3, anywhere: true },
 };
+// (1.16.0) the moment for a tone of her face (scared, sad, happy, bored), or null for anything else
+const TONE_MOMENT = { scared: 'lookScared', sad: 'lookSad', happy: 'lookHappy', bored: 'lookBored' };
+export function momentFor(tone) {
+  return TONE_MOMENT[tone] || null;
+}
 // the lines of hers that are those moments (lines.js), wherever she says them from
 const POOLS = {
   pet: ['pet.high', 'pet.low', 'pet.enough'],
@@ -280,6 +294,16 @@ export function voiceLines({ cfg, lang }) {
       if (!clip) return null;
       speak(clip);
       return { line: clip.text, ms: clip.ms };
+    },
+    /** (1.16.0) her reaction to what she sees («look.scared» … in the 9.4.0 pack): said only, now and then (40 %), so her
+     *  recorded voice is heard on top of the AI line; true when one plays (look.js then doesn't speak the AI line too). */
+    reaction(tone) {
+      const moment = momentFor(tone);
+      if (!moment || dev.voiceTalking || Math.random() > 0.4) return false;
+      const clip = phrase(moment);
+      if (!clip) return false;
+      speak(clip);
+      return true;
     },
     /** What she's saying stops (a newer request, she was hidden). */
     stop: () => send('voice:stop', {}),
