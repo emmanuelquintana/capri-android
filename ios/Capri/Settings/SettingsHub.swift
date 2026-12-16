@@ -68,6 +68,10 @@ struct SettingsView: View {
                         link("Modos",
                              how: "Modo gamer, sus consejos mientras juegas y el modo streaming.",
                              icon: "gamecontroller", color: Hud.green, to: ModesSettingsView())
+                        // (1.16.0) los temas, lo que te importa y las fuentes de sus noticias
+                        link("Noticias",
+                             how: "Los temas y las fuentes de las noticias que te cuenta",
+                             icon: "newspaper", color: Hud.yellow, to: NewsSettingsView())
                         link("Rendimiento y teléfono",
                              how: "Modo ligero para teléfonos viejos, lo que tu teléfono necesita, estadísticas y la bienvenida.",
                              icon: "iphone", color: Hud.yellow, to: PhoneSettingsView())
