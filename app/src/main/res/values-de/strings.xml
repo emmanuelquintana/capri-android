@@ -758,6 +758,13 @@
     <string name="account_out">Abmelden</string>
     <string name="account_save">Jetzt speichern</string>
     <string name="account_bring">Meine Kopie holen</string>
+    <string name="account_zip_export">Kopie exportieren (ZIP)</string>
+    <string name="account_zip_import">Kopie importieren (ZIP)</string>
+    <string name="account_zip_done">Kopie exportiert</string>
+    <string name="account_zip_fail">Exportieren nicht möglich</string>
+    <string name="account_zip_ask">Diese Kopie importieren? Sie ersetzt ihre Erinnerungen und deine Einstellungen hier; deine Unterhaltungen hier bleiben.</string>
+    <string name="account_zip_imported">Importiert</string>
+    <string name="account_zip_not_capri">Diese Datei ist keine Capri-Kopie</string>
     <string name="account_none">Nicht angemeldet</string>
     <string name="account_as">Angemeldet als %1$s</string>
     <string name="account_saved">Gespeichert %1$s</string>

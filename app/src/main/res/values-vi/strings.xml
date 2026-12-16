@@ -754,6 +754,13 @@
     <string name="account_out">Đăng xuất</string>
     <string name="account_save">Lưu ngay</string>
     <string name="account_bring">Lấy lại bản sao</string>
+    <string name="account_zip_export">Xuất bản sao (ZIP)</string>
+    <string name="account_zip_import">Nhập bản sao (ZIP)</string>
+    <string name="account_zip_done">Đã xuất bản sao</string>
+    <string name="account_zip_fail">Không thể xuất</string>
+    <string name="account_zip_ask">Nhập bản sao này? Nó sẽ thay ký ức và cài đặt ở đây; các cuộc trò chuyện ở đây vẫn giữ nguyên.</string>
+    <string name="account_zip_imported">Đã nhập</string>
+    <string name="account_zip_not_capri">Tệp này không phải bản sao của Capri</string>
     <string name="account_none">Chưa đăng nhập</string>
     <string name="account_as">Đã đăng nhập: %1$s</string>
     <string name="account_saved">Đã lưu %1$s</string>

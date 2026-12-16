@@ -1460,9 +1460,12 @@ class MainActivity : Activity() {
         val mail = ui.button(getString(R.string.account_email), Ui.Kind.LINE) { emailDialog() }
         val save = ui.button(getString(R.string.account_save), Ui.Kind.GREEN) {
             say(R.string.account_working)
-            inBackground({ Account.upload(this@MainActivity) }) { say(R.string.account_ok); accountDraw() }
+            inBackground({ Account.upload(this@MainActivity, force = true) }) { say(R.string.account_ok); accountDraw() }
         }
         val bring = ui.button(getString(R.string.account_bring), Ui.Kind.LINE) { offerCopy(askFirst = true) }
+        // (1.16.2) the copy as a ZIP file you keep: with or without an account (the card is always shown)
+        val zipOut = ui.button(getString(R.string.account_zip_export), Ui.Kind.LINE) { exportZip() }
+        val zipIn = ui.button(getString(R.string.account_zip_import), Ui.Kind.LINE) { pickZip() }
         val out = ui.button(getString(R.string.account_out), Ui.Kind.LINE) {
             android.app.AlertDialog.Builder(this@MainActivity).setMessage(R.string.account_out_sure)
                 .setPositiveButton(R.string.account_out) { _, _ -> Account.signOut(this@MainActivity); accountDraw() }
@@ -1477,7 +1480,7 @@ class MainActivity : Activity() {
                 }
                 .setNegativeButton(android.R.string.cancel, null).show()
         }
-        listOf(google, mail, save, bring, out, erase).forEach { addView(it, ui.block(8)) }
+        listOf(google, mail, save, bring, zipOut, zipIn, out, erase).forEach { addView(it, ui.block(8)) }
         accountDraw = {
             val inside = Account.signedIn(this@MainActivity)
             val at = Account.lastSaved(this@MainActivity)
@@ -1545,8 +1548,88 @@ class MainActivity : Activity() {
         }
     }
 
+    /** (1.16.2) Tu cuenta › Exportar copia (ZIP): you choose where; the file is written in the background. */
+    private fun exportZip() = runCatching {
+        val stamp = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(java.util.Date())
+        @Suppress("DEPRECATION")
+        startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip")
+            .putExtra(Intent.EXTRA_TITLE, "capri-copia-$stamp.zip"), ZIP_SAVE)
+    }.onFailure { say(R.string.account_zip_fail) }
+
+    private fun writeZip(uri: Uri) {
+        say(R.string.account_working)
+        Threads.make {
+            val ok = runCatching {
+                val json = Account.snapshot(this).toString()
+                contentResolver.openOutputStream(uri)?.use { out ->
+                    java.util.zip.ZipOutputStream(out).use { zip ->
+                        zip.putNextEntry(java.util.zip.ZipEntry("copia.json"))
+                        zip.write(json.toByteArray(Charsets.UTF_8))
+                        zip.closeEntry()
+                        zip.putNextEntry(java.util.zip.ZipEntry("LEEME.txt"))
+                        zip.write(ZIP_README.toByteArray(Charsets.UTF_8))
+                        zip.closeEntry()
+                    }
+                } != null
+            }.getOrDefault(false)
+            runOnUiThread { say(if (ok) R.string.account_zip_done else R.string.account_zip_fail) }
+        }.start()
+    }
+
+    /** (1.16.2) Tu cuenta › Importar copia (ZIP): any file, but only a ZIP with a copia.json of Capri counts. */
+    private fun pickZip() = runCatching {
+        @Suppress("DEPRECATION")
+        startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+            .putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/zip", "application/octet-stream")), ZIP_OPEN)
+    }.onFailure { say(R.string.account_err_other) }
+
+    /** The snapshot inside a Capri ZIP, or null when it's not one. Unsafe entry names (".." or absolute) refuse the file;
+     *  copia.json is read up to 30 MB unpacked. */
+    private fun readCopyZip(uri: Uri): org.json.JSONObject? {
+        val text = contentResolver.openInputStream(uri)?.use { raw ->
+            java.util.zip.ZipInputStream(raw).use { zip ->
+                var found: String? = null
+                while (true) {
+                    val entry = zip.nextEntry ?: break
+                    val name = entry.name
+                    if (name.contains("..") || name.startsWith("/") || name.contains('\\')) return null
+                    if (name == "copia.json" && !entry.isDirectory) {
+                        val out = java.io.ByteArrayOutputStream()
+                        val buf = ByteArray(16 * 1024)
+                        while (true) {
+                            val n = zip.read(buf)
+                            if (n < 0) break
+                            if (out.size() + n > ZIP_MAX) return null
+                            out.write(buf, 0, n)
+                        }
+                        found = out.toString(Charsets.UTF_8.name())
+                    }
+                }
+                found
+            }
+        } ?: return null
+        val snap = runCatching { org.json.JSONObject(text) }.getOrNull() ?: return null
+        // what Account.snapshot always puts in: when it was made and by which Capri
+        return snap.takeIf { it.has("at") && it.has("app") && it.has("v") }
+    }
+
+    private fun readZip(uri: Uri) {
+        say(R.string.account_working)
+        var snap: org.json.JSONObject? = null
+        inBackground({
+            snap = readCopyZip(uri) ?: throw Account.Failed(R.string.account_zip_not_capri)
+        }) {
+            val copy = snap ?: return@inBackground
+            android.app.AlertDialog.Builder(this)
+                .setMessage(R.string.account_zip_ask)
+                .setPositiveButton(R.string.account_found_yes) { _, _ -> restoreCopy(copy, R.string.account_zip_imported) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+    }
+
     /** Her page keeps its own copy of her memory and saves it over the files: she rests while it comes back. */
-    private fun restoreCopy(snap: org.json.JSONObject) {
+    private fun restoreCopy(snap: org.json.JSONObject, done: Int = R.string.account_restored) {
         val wasOn = CapriService.running
         if (wasOn) CapriService.send(this, CapriService.ACTION_QUIT)
         inBackground({
@@ -1555,7 +1638,7 @@ class MainActivity : Activity() {
             Thread.sleep(400)
             Account.restore(this, snap)
         }) {
-            say(R.string.account_restored)
+            say(done)
             nameField.setText(CapriSettings.name(this))
             choices.forEach { it() }
             if (wasOn && Settings.canDrawOverlays(this)) CapriService.start(this)
@@ -2693,6 +2776,8 @@ class MainActivity : Activity() {
         val uri = data?.data ?: return
         when (requestCode) {
             PICK_SCAN -> scanPicked(uri)
+            ZIP_SAVE -> writeZip(uri)
+            ZIP_OPEN -> readZip(uri)
             PICK_VOICE -> voiceJob { CapriVoice.installFrom(this, uri, it) }
             PICK_MODEL -> voiceJob { CapriNeural.importModel(this, uri, it) }
             PICK_PROFILE -> voiceJob { CapriNeural.importProfiles(this, uri, it) }
@@ -4755,6 +4840,12 @@ class MainActivity : Activity() {
         private const val PICK_PHOTO = 4719 // (a picture taken for her; it was 4715, the same as PICK_SKIN)
         private const val PICK_SCAN = 4720 // (1.13.0) a file for the scanner
         private const val PICK_FOR_HER = 4714 // (1.12.0) a file for her, from the Chat tab
+        private const val ZIP_SAVE = 4721 // (1.16.2) Tu cuenta: the copy saved as a ZIP, where you choose
+        private const val ZIP_OPEN = 4722 // (1.16.2) Tu cuenta: a copy ZIP to bring back
+        private const val ZIP_MAX = 30 * 1024 * 1024 // (1.16.2) copia.json unpacked, at most
+        private val ZIP_README = "Esta es una copia de Capri: su memoria, tus ajustes, clases y conversaciones.\n\n" +
+            "Para traerla de nuevo, abre Capri, ve a Tu cuenta › Importar copia (ZIP) y elige este archivo.\n\n" +
+            "No cambies copia.json: si lo editas, Capri no podrá leerlo. Las claves de IA no están aquí: solo viven en el teléfono que las guardó.\n"
         const val TAB_NEWS = 1
         const val TAB_GAMES = 2
         const val TAB_FUNCS = 3 // (1.12.0) Funciones: her sleep mode, your classes, her care

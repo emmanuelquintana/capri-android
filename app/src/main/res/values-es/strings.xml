@@ -769,6 +769,13 @@
     <string name="account_out">Salir</string>
     <string name="account_save">Guardar ahora</string>
     <string name="account_bring">Traer mi copia</string>
+    <string name="account_zip_export">Exportar copia (ZIP)</string>
+    <string name="account_zip_import">Importar copia (ZIP)</string>
+    <string name="account_zip_done">Copia exportada</string>
+    <string name="account_zip_fail">No se pudo exportar</string>
+    <string name="account_zip_ask">¿Importar esta copia? Sustituirá su memoria y tus ajustes de aquí; tus conversaciones de aquí se mantienen.</string>
+    <string name="account_zip_imported">Importada</string>
+    <string name="account_zip_not_capri">Ese archivo no es una copia de Capri</string>
     <string name="account_none">Sin cuenta</string>
     <string name="account_as">Conectada como %1$s</string>
     <string name="account_saved">Guardado %1$s</string>

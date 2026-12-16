@@ -776,6 +776,13 @@
     <string name="account_out">Выйти</string>
     <string name="account_save">Сохранить сейчас</string>
     <string name="account_bring">Вернуть мою копию</string>
+    <string name="account_zip_export">Экспорт копии (ZIP)</string>
+    <string name="account_zip_import">Импорт копии (ZIP)</string>
+    <string name="account_zip_done">Копия экспортирована</string>
+    <string name="account_zip_fail">Не удалось экспортировать</string>
+    <string name="account_zip_ask">Импортировать эту копию? Она заменит её память и твои настройки здесь; твои разговоры здесь останутся.</string>
+    <string name="account_zip_imported">Импортирована</string>
+    <string name="account_zip_not_capri">Этот файл не является копией Capri</string>
     <string name="account_none">Не вошёл</string>
     <string name="account_as">Вход: %1$s</string>
     <string name="account_saved">Сохранено %1$s</string>

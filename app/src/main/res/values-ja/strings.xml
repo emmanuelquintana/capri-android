@@ -754,6 +754,13 @@
     <string name="account_out">ログアウト</string>
     <string name="account_save">今すぐ保存</string>
     <string name="account_bring">コピーを戻す</string>
+    <string name="account_zip_export">コピーを書き出す（ZIP）</string>
+    <string name="account_zip_import">コピーを読み込む（ZIP）</string>
+    <string name="account_zip_done">コピーを書き出しました</string>
+    <string name="account_zip_fail">書き出せませんでした</string>
+    <string name="account_zip_ask">このコピーを読み込みますか？ここの記憶と設定が置き換わります。ここでの会話はそのまま残ります。</string>
+    <string name="account_zip_imported">読み込みました</string>
+    <string name="account_zip_not_capri">このファイルはCapriのコピーではありません</string>
     <string name="account_none">未ログイン</string>
     <string name="account_as">%1$s でログイン中</string>
     <string name="account_saved">保存: %1$s</string>

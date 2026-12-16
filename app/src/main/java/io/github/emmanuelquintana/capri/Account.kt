@@ -29,7 +29,7 @@ object Account {
     private const val AUTH = "https://identitytoolkit.googleapis.com/v1/accounts"
     private const val DOC = "https://firestore.googleapis.com/v1/projects/$PROJECT/databases/(default)/documents/users"
     private const val CHATLOG_MAX = 1_500_000 // (gzipped it's a few hundred KB: a cloud copy holds up to 1 MB)
-    private const val QUIET_MS = 90_000L
+    private const val QUIET_MS = 600_000L // (1.16.2) 10 min: the free Firestore quota ran out with a save every 90 s
     private const val QUOTA_RETRY_MS = 30L * 60_000L // (1.16.1) the server's daily quota: try again in half an hour
 
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
@@ -281,8 +281,13 @@ object Account {
     private fun pack(snap: JSONObject): ByteArray =
         ByteArrayOutputStream().also { b -> GZIPOutputStream(b).use { it.write(snap.toString().toByteArray()) } }.toByteArray()
 
-    /** Saves this phone's snapshot. Blocking. */
-    fun upload(c: Context) {
+    private fun sha256Hex(text: String): String =
+        java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it.toInt() and 0xff) }
+
+    /** Saves this phone's snapshot. Blocking. [force] (the "Guardar ahora" button) saves even when nothing changed;
+     *  otherwise an identical snapshot (same hash as the last save, without its time) only moves the "saved" mark. */
+    fun upload(c: Context, force: Boolean = false) {
         // (1.12.0) the cloud copy first: chats from your other devices (the PC too) joined into this one, and what
         // only they save kept as it is, so a save from here never wipes theirs
         val cloud = runCatching { download(c)?.third }.getOrNull()
@@ -304,6 +309,13 @@ object Account {
             gz = pack(snap)
         }
         if (gz.size > MAX_GZ) throw Failed(R.string.account_err_big)
+        // (1.16.2) same as the last save (the time aside): nothing to write, the server quota is saved for real changes.
+        // With no cloud copy yet, or when forced, it always goes up.
+        val hash = sha256Hex(JSONObject(snap.toString()).apply { remove("at") }.toString())
+        if (!force && cloud != null && hash == prefs(c).getString("uph", null)) {
+            prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
+            return
+        }
         val body = JSONObject().put("fields", JSONObject()
             .put("data", JSONObject().put("bytesValue", Base64.encodeToString(gz, Base64.NO_WRAP)))
             .put("at", JSONObject().put("integerValue", snap.getLong("at").toString()))
@@ -311,7 +323,7 @@ object Account {
         val conn = URL(docUrl(c)).openConnection() as HttpURLConnection
         conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
         send(conn, "PATCH", "application/json", body.toString())
-        prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
+        prefs(c).edit().putLong("up", System.currentTimeMillis()).putString("uph", hash).apply()
     }
 
     /** The saved copy (when it was made, on which phone, and the snapshot), or null when there's none yet. */

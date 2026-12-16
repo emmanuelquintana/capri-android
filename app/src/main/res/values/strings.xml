@@ -770,6 +770,13 @@
     <string name="account_out">Sign out</string>
     <string name="account_save">Save now</string>
     <string name="account_bring">Bring back my copy</string>
+    <string name="account_zip_export">Export copy (ZIP)</string>
+    <string name="account_zip_import">Import copy (ZIP)</string>
+    <string name="account_zip_done">Copy exported</string>
+    <string name="account_zip_fail">Couldn\'t export</string>
+    <string name="account_zip_ask">Import this copy? It replaces her memory and your settings here; your conversations here stay.</string>
+    <string name="account_zip_imported">Imported</string>
+    <string name="account_zip_not_capri">That file isn\'t a Capri copy</string>
     <string name="account_none">Not signed in</string>
     <string name="account_as">Signed in as %1$s</string>
     <string name="account_saved">Saved %1$s</string>
