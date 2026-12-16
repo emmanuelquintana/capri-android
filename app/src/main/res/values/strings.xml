@@ -51,6 +51,7 @@
     <string name="update_conflict">This version was signed differently: uninstall Capri once and install it again. After that, updates install over.</string>
     <string name="news_photo_show">Show photo</string>
     <string name="news_photo_hide">Hide photo</string>
+    <string name="news_photo_error">Couldn\'t load the photo · tap to retry</string>
     <string name="news_refresh">Refresh news</string>
     <string name="news_refreshing">Looking for news…</string>
     <string name="news_channel">News and roadmap</string>
@@ -733,6 +734,7 @@
     <string name="ears_passive_failed">Couldn\'t download it (%1$s). Try again.</string>
     <string name="chat_ai">AI · %1$s</string>
     <string name="chat_ai_pick">Which AI answers her?</string>
+    <string name="chat_ai_settings">AI settings</string>
     <string name="chat_ai_free">Free AI</string>
     <string name="chat_ai_local">Local · Ollama (%1$s)</string>
     <string name="chat_ai_nolocal">Local (Ollama): set it up first</string>
@@ -769,6 +771,13 @@
     <string name="account_out">Sign out</string>
     <string name="account_save">Save now</string>
     <string name="account_bring">Bring back my copy</string>
+    <string name="account_zip_export">Export copy (ZIP)</string>
+    <string name="account_zip_import">Import copy (ZIP)</string>
+    <string name="account_zip_done">Copy exported</string>
+    <string name="account_zip_fail">Couldn\'t export</string>
+    <string name="account_zip_ask">Import this copy? It replaces her memory and your settings here; your conversations here stay.</string>
+    <string name="account_zip_imported">Imported</string>
+    <string name="account_zip_not_capri">That file isn\'t a Capri copy</string>
     <string name="account_none">Not signed in</string>
     <string name="account_as">Signed in as %1$s</string>
     <string name="account_saved">Saved %1$s</string>
@@ -798,6 +807,7 @@
     <string name="account_err_none">Your account has no copy yet.</string>
     <string name="account_err_big">Her memory is too big to save in the cloud.</string>
     <string name="account_err_other">Something went wrong. Try again.</string>
+    <string name="account_err_quota">The account server has reached its limit for today. Your copy is safe on the phone; Capri will try again later.</string>
     <string name="settings_shake">Shake the phone</string>
     <string name="settings_shake_how">Shake it hard and she gets dizzy. Not while gaming or with her chat open.</string>
     <string name="skin_send">Send my design</string>
@@ -882,6 +892,7 @@
     <string name="profile_icons">Or one of her icons:</string>
     <string name="profile_photo_bad">Couldn\'t read that picture.</string>
     <string name="ai_keys_saved">Keys saved:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Forget these keys</string>
     <string name="tab_funcs">Functions</string>
     <string name="funcs_intro">What she does for you every day: she sleeps with you, reminds you of your classes and looks after you.</string>
@@ -958,6 +969,8 @@
     <string name="news_feed_loading">Loading news…</string>
     <string name="news_feed_empty">No news yet. Check back soon.</string>
     <string name="feelings_how">She has her own moods, depending on how you treat her: she can get angry, sad or bored, and it shows in how she talks and looks. Off: she\'s always the same.</string>
+    <string name="real_mode_title">Talks as if she were real</string>
+    <string name="real_mode_how">Capri talks as if she were real: she doesn’t mention screens, apps or being digital (if you ask her seriously, she tells you the truth).</string>
     <string name="lore_title">Edgerunners lore</string>
     <string name="lore_how">She knows the series and its characters, and only brings them up if you do.</string>
     <string name="settings_pref_apps">Apps for music and video</string>
@@ -1228,4 +1241,31 @@
     <string name="ears2_yes">Yes, download it</string>
     <string name="ears2_never">No, thanks</string>
     <string name="ears2_auto">Your voice recognition is moving to the new engine. It downloads over Wi-Fi in the background (about %1$d MB).</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">Main chat</string>
+    <string name="conv_untitled">Conversation %1$d</string>
+    <string name="conv_open">Conversations</string>
+    <string name="conv_title">Conversations</string>
+    <string name="conv_new">New conversation</string>
+    <string name="conv_rename">Rename</string>
+    <string name="conv_delete">Delete</string>
+    <string name="conv_delete_ask">Delete “%1$s”? What was said in it and what she remembers of it are erased. This can’t be undone.</string>
+    <string name="conv_save">Save</string>
+    <string name="conv_busy">Wait for her answer first.</string>
+    <string name="perm_bank_title">Step aside from banking apps</string>
+    <string name="perm_bank_why">Banks like Nu refuse to open if an app has Accessibility or notification access on. With this I turn those off while your bank is open and back on when you leave it, so you never have to uninstall me. No computer needed: it uses the free Shizuku app, started from your phone with Android’s “Wireless debugging”. Needs “Usage access”.</string>
+    <string name="perm_bank_install">Install Shizuku (free), start it with “Wireless debugging” following its steps, then come back and tap again.</string>
+    <string name="perm_bank_start">Open Shizuku and start it (“Start via wireless debugging”), then come back and tap again.</string>
+    <string name="perm_bank_ask">Accept the Shizuku prompt. If nothing changes, tap again.</string>
+    <string name="player_ytm_signin">Sign in with Google</string>
+    <string name="player_ytm_manual">Or connect with your own Google Client ID (manual):</string>
+    <string name="player_ytm_signed">YouTube Music connected</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Your recap</string>
+    <string name="recap_card_how">See your time with Capri and share it.</string>
+    <string name="recap_ask_title">Want to see your recap?</string>
+    <string name="recap_ask_how">Your year with Capri in slides to share. You can see it again any time, in What’s new.</string>
+    <string name="recap_yes">Yes, show me</string>
+    <string name="recap_open_button">See my recap ›</string>
+    <string name="recap_top_button">Your recap ›</string>
 </resources>

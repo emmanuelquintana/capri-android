@@ -83,7 +83,7 @@ class CapriDayWidget : AppWidgetProvider() {
             runCatching { AppWidgetManager.getInstance(app).updateAppWidget(ids, v) }
         }
 
-        /** "Próxima clase: Mate · hoy 10:00", the next one in the coming week, or null. */
+        /** "Next: Mate · today 10:00" (a class, or any activity you gave her), the next one in the coming week, or null. */
         private fun nextClass(ctx: Context): String? {
             val lessons = Agenda.lessons(ctx)
             if (lessons.isEmpty()) return null
@@ -100,7 +100,7 @@ class CapriDayWidget : AppWidgetProvider() {
                     1 -> ctx.getString(R.string.widget_day_tomorrow)
                     else -> java.text.DateFormatSymbols(ctx.resources.configuration.locales[0]).weekdays[dow]
                 }
-                return ctx.getString(R.string.widget_day_next, next.name.ifBlank { ctx.getString(R.string.agenda_class_default) }, "$whenText $time")
+                return ctx.getString(R.string.widget_day_next, Agenda.label(ctx, next), "$whenText $time")
             }
             return null
         }

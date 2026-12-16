@@ -13,8 +13,8 @@ android {
         targetSdk = 35
         // Capri Android's own numbering (MAJOR.MINOR.PATCH), not the desktop's;
         // versionCode = MAJOR*10000 + MINOR*100 + PATCH, always above the old 5xx builds
-        versionCode = 11513
-        versionName = "1.15.13"
+        versionCode = 11600
+        versionName = "1.16.0"
         // Emma's beta channel (.github/workflows/beta.yml, Beta.kt): -PcapriBeta=N makes "<version>-beta.N",
         // same versionCode, so the release of that version later installs over it
         (project.findProperty("capriBeta") as String?)?.let { versionName += "-beta.$it" }
@@ -133,6 +133,9 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     implementation("com.alphacephei:vosk-android:0.3.75@aar")
     implementation("net.java.dev.jna:jna:5.18.1@aar")
+    // (1.16) BankGuard: Shizuku lets her give herself the one permission that steps her aside from banks, with no computer
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
     implementation("com.squareup.okhttp3:okhttp:4.12.0") // GPT Live (GptLive.kt): the Realtime API speaks WebSocket
     // (1.12.0) "Entrar con Google" for her account (Account.kt): Android's account picker
     implementation("androidx.credentials:credentials:1.3.0")

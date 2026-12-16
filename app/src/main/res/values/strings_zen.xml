@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zen_title">Zen mode</string>
+    <string name="zen_how">Zen mode is on only when you turn it on: I count how many times you unlock the phone, and if you choose apps to leave alone, I tell you when you open one. Off, I count and check nothing. Only on this phone.</string>
+    <string name="zen_dur_30">30 min</string>
+    <string name="zen_dur_60">1 h</string>
+    <string name="zen_dur_120">2 h</string>
+    <string name="zen_dur_none">Until I turn it off</string>
+    <string name="zen_off">Turn off zen mode</string>
+    <string name="zen_apps">Apps to avoid (%1$d)</string>
+    <string name="zen_perm">Allow usage access</string>
+    <string name="zen_perm_how">To tell you when you open an app from your list, Android needs Usage access for Capri (a special permission, in Settings). Until then I only count your unlocks.</string>
+    <string name="zen_now_until">On until %1$s. Unlocks and openings are counted.</string>
+    <string name="zen_now">On. Unlocks and openings are counted.</string>
+    <string name="zen_off_now">Off. Nothing is counted.</string>
+    <string name="zen_history">Last 14 days: %1$d unlocks · %2$d openings of apps to avoid · %3$d sessions</string>
+    <string name="zen_streak">Clean-session streak: %1$d</string>
+    <string name="zen_channel">Zen mode</string>
+    <string name="zen_pick_title">Apps to avoid</string>
+    <string name="zen_notice_title">Zen mode</string>
+    <string name="zen_end_title">Zen mode ended</string>
+    <string-array name="zen_veto_lines">
+        <item>%1$s? We\'re in zen mode, choom. Put it down.</item>
+        <item>Ah, %1$s again. Zen mode is still on, you know.</item>
+        <item>You opened %1$s. I\'m not judging… I\'m counting.</item>
+        <item>%1$s is on your list. Breathe and come back to me.</item>
+    </string-array>
+    <string-array name="zen_clean_lines">
+        <item>0 apps avoided, %1$d unlocks. Preem, choom. That\'s zen.</item>
+        <item>You didn\'t open a single app from your list. Well done (%1$d unlocks).</item>
+        <item>Zero apps avoided, %1$d unlocks. I\'m proud of you.</item>
+    </string-array>
+    <string-array name="zen_dirty_lines">
+        <item>%1$d apps from your list opened, %2$d unlocks. Next time, better.</item>
+        <item>Zen mode ended: %1$d openings of your list and %2$d unlocks. Good try, anyway.</item>
+        <item>%1$d apps from your list, %2$d unlocks. Tomorrow, cleaner.</item>
+    </string-array>
+</resources>

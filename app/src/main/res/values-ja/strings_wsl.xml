@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- カプリの睡眠（SleepWidget.kt）: 大きなボタン2つと、夜の様子を伝える1行 -->
+    <string name="wsl_label">カプリの睡眠</string>
+    <string name="wsl_desc">ホーム画面から、カプリと一緒に寝て、起きたことを伝えられます。</string>
+    <string name="wsl_go">寝る</string>
+    <string name="wsl_woke">起きた</string>
+    <string name="wsl_sleeping">%1$sから就寝中</string>
+    <string name="wsl_idle">おやすみモード、いつでもどうぞ。</string>
+</resources>

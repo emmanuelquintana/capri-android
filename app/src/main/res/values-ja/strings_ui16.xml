@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui16_tutorials">チュートリアル</string>
+    <string name="ui16_tutorials_how">Capriの使い方を紹介する短い動画が、彼女のTikTokにあります。</string>
+    <string name="ui16_tutorials_open">TikTokのチュートリアル</string>
+</resources>

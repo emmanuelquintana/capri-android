@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pomodoro de Capri (PomodoroWidget.kt, Agenda.kt) : le widget 2x1 et l’interrupteur « Ne pas déranger » des activités -->
+    <string name="pw_label">Pomodoro de Capri</string>
+    <string name="pw_desc">Tes blocs de concentration et de pause sur l’écran d’accueil, avec un compte à rebours. Lance-en un ou arrête-le.</string>
+    <string name="pw_start">Commencer</string>
+    <string name="pw_stop">Arrêter</string>
+    <string name="pw_ready">Prêt·e à te concentrer</string>
+    <string name="pw_next">Prochain : %1$s à %2$s</string>
+    <string name="pw_none">Rien de prévu</string>
+    <string name="pw_focus">Concentration</string>
+    <string name="pw_break">Pause</string>
+    <string name="pw_going">En cours</string>
+    <string name="pw_dnd_title">Couper les notifications du téléphone pendant la concentration</string>
+    <string name="pw_dnd_how">Pendant un bloc de concentration, le téléphone ne laisse passer que les notifications prioritaires. À la fin, il revient à son réglage d’avant.</string>
+    <string name="pw_dnd_need_title">Autorisation nécessaire</string>
+    <string name="pw_dnd_need_how">Android a besoin de ton accord pour modifier « Ne pas déranger ». Active Capri sur l’écran suivant, puis reviens.</string>
+    <string name="pw_dnd_open">Ouvrir les réglages</string>
+</resources>

@@ -2,6 +2,55 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.0
+
+- **✨ Novidades**
+- **Voz imersiva:** quando a Capri olha sua tela, a voz muda conforme o que ela vê (medo, tristeza, alegria, tédio). Nova opção em Personalidade: «Fala como se fosse real», sem mencionar telas ou apps (se você perguntar a sério, ela diz a verdade).
+- **Assistente mais útil:** peça «volume em 50», «quanta bateria me resta», «quanto espaço livre tenho» ou «abre o wifi» e a Capri faz ou responde na hora, até em sequência.
+- **Seu recap:** seu ano com a Capri em slides, pronto para compartilhar: quantos dias estamos juntos, quanto conversamos, o que jogamos e o seu tipo. Abra em Novidades, pelo sininho ou pela oferta após atualizar, e veja também «Como crescemos». Tudo fica no seu celular.
+- **Várias conversas:** agora você pode ter quantas conversas quiser com a Capri, como num chat de IA. Cada uma guarda seu próprio histórico e seu próprio contexto: ela não mistura o que vocês falaram numa com a outra. Toque em «💬» acima do chat para criar uma nova, trocar, renomear ou apagar. Seu chat de sempre fica como «Chat principal». O que a Capri sabe de você (seus gostos, a personalidade dela) é o mesmo em todas.
+- **Memória:** Capri lembra quando te viu, dá oi só uma vez depois de uma ausência e mantém o chat recente após reiniciar.
+- **Player:** vá direto ao minuto desejado digitando o tempo (m:ss).
+- **Forca:** jogue com Capri, receba dicas e guarde sua pontuação.
+- **Tetris:** complete linhas com toque ou teclado e guarde sua pontuação.
+- **Pinball:** mova as palhetas, acerte os rebatedores e guarde sua pontuação.
+- **Chat:** textos longos colados são mantidos completos em `pegado.txt`, sem cortes.
+- **PDF:** a Capri extrai o texto no dispositivo, página a página; PDFs só com imagens mostram um aviso e uma prévia.
+- **Adiar do seu jeito:** ao adiar um lembrete ou um alarme você escolhe quanto tempo: 1, 5, 10, 15, 30 minutos ou o tempo que quiser, e a Capri lembra.
+- **Minecraft:** uma seção própria para começar addons de Bedrock, rever suas criações e abri-las no Minecraft.
+- **Bancos:** a Capri se afasta quando você abre o app do seu banco: desliga por um momento a acessibilidade e o acesso às notificações e liga de novo ao sair (ativado uma só vez em Permissões).
+- **Widget «Sono da Capri»:** dois botões, «Ir dormir» e «Já acordei», direto da tela inicial.
+- **Atividades e pomodoro:** suas aulas agora são atividades: estudar, trabalhar, academia ou concentração, com blocos de foco e descanso. A Capri avisa em cada mudança, parabeniza ao terminar e você pode começar uma na hora.
+- **Modo Zen:** a Capri conta quantas vezes você desbloqueia o celular e avisa quando você abre os apps que escolheu deixar de lado; se conseguir, ela te parabeniza.
+- **A Capri para de abrir o app sozinha:** nova opção «Que a Capri não abra o app sozinha», ativada por padrão.
+- **Mensagens longas e arquivos:** escreva ou cole textos bem mais longos (código incluído) e envie PDFs e arquivos de texto com mais confiabilidade; a Capri pode responder com arquivos e códigos completos e avisa se algo não puder ser lido.
+- **Nova conversa à mão:** botão «＋» ao lado do seletor de conversas e um botão de Tutoriais que leva aos vídeos do TikTok.
+- **Jogos em seções:** os minijogos agora estão em quatro seções recolhíveis e chegam Quebra-tijolos, Voo neon e Mini Sudoku.
+- **Sua semana com a Capri:** todo domingo às 20h ela conta como foi sua semana (sono, foco e sequências), e você vê em Funções.
+- **Modo estudo:** mande um PDF ou arquivo e a Capri faz perguntas de prova sobre ele, com nota no final.
+- **Foco sem interrupções:** durante um bloco de foco a Capri fica quieta (e pode silenciar as notificações do celular se você permitir). Novo widget «Pomodoro da Capri» com contagem regressiva.
+- **Exportar conversas:** salve uma ou todas em Markdown, texto ou JSON e compartilhe. Também dá para fixar conversas e agrupá-las em pastas.
+- **Bateria:** a Capri gasta menos bateria: ela se acalma com a tela desligada, quando o celular esquenta ou com pouca bateria.
+- **Notícias do seu jeito:** em Ajustes › Notícias você escolhe os temas que importam (geek, cinema e séries, anime, games, música, K-pop e mais), adiciona o que você acompanha (por exemplo «Doomsday») e marca suas fontes favoritas (IGN, g1, Crunchyroll e muitas outras). Também dá pra pedir um tema na hora: «Capri, notícias de anime».
+
+- **Interface mais fluida, estilo Edgerunners:** ao trocar de tela, o raio vermelho da Capri a atravessa e a tela entra com um pequeno glitch; a barra de baixo tem uma cápsula amarela que desliza, e quando você põe o dedo nela o botão se ergue dentro da barra (deslize o dedo para escolher). Os botões quicam ao tocar, a loja recarrega ao puxar para baixo e tocar na aba em que você já está leva ao topo. No modo Leve elas ficam mais curtas e no Ultra leve se desligam, para rodar fluido em qualquer aparelho.
+- **Cópia em ZIP:** exporte e importe a sua cópia da Capri em «Sua conta», sem precisar entrar.
+- **Ajustes de IA num toque:** o seletor «Qual IA responde a ela?» tem um botão que abre os ajustes de IA.
+- **🛠 Erros corrigidos**
+- Em Música, a ordem, o aleatório e a repetição agora ficam no topo, antes das suas listas.
+- O sininho não cobre mais o botão de busca em Música.
+- **Conta:** «Salvar agora» já não falha com «Algo deu errado» quando seu backup é grande: se não couber, a Capri guarda o chat mais recente e tira o mais antigo.
+- **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.
+- **Chaves de IA:** ao conectar Gemini, Groq ou NVIDIA, a Capri testa o mesmo modelo e caminho que usará para conversar e explica se o erro é de permissão, cota, modelo ou região.
+- **Indicadores de voz:** as barras não ficam mais pretas nem paradas em WebViews antigas.
+- **Modo sono:** tocar na Capri, usar o botão de acordar ou dizer «estou acordado» a desperta sem fazê-la dormir de novo.
+- **Addons de Minecraft:** agora o que a Capri cria aparece: cada item tem seu ícone desenhado (espadas, machados, picaretas, gemas, poções…), aparece no menu criativo, tem seu nome e os blocos têm textura. As receitas são conferidas antes de salvar o addon.
+- **Suas chaves, a salvo:** suas chaves ficam guardadas criptografadas no seu celular e não se perdem mais ao fechar a Capri.
+- **A Capri não some nem abre sozinha:** depois de «Sair» ela não reabre por conta própria, não deixa mais uma camada invisível que engole seus toques e inicia mais leve.
+- **Microfone:** fones com microfone (Bluetooth ou com fio) e celulares com microfone muito baixo, como alguns Redmi, agora são ouvidos bem.
+- **Spotify e YouTube Music:** tocam pelo reprodutor sem abrir os apps, e o YouTube Music agora toca a música.
+- **Conta:** se o servidor de contas chegar ao limite do dia, a Capri explica e tenta de novo sozinha; também salva com menos frequência para não esgotá-lo.
+
 ## 1.15.13
 
 - **✨ Novidades**
@@ -22,12 +71,10 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **🛠 Erros corrigidos**
 - **Modo Natal:** com a economia de bateria ligada, a neve e as luzes ficavam paradas; agora continuam se mexendo (um pouco mais devagar para gastar pouco).
 
-
 ## 1.15.9
 
 - **✨ Novidades**
 - **Avisos de novidades:** quando saem notícias ou avanços novos da Capri você recebe uma notificação (toque para abrir o sininho) e, se a Capri estiver na tela, ela avisa em voz alta: «O Emmanuel lançou novidades, dá uma olhada no app».
-
 
 ## 1.15.8
 

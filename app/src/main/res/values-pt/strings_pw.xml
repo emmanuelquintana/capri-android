@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pomodoro da Capri (PomodoroWidget.kt, Agenda.kt): o widget 2x1 e a chave «Não perturbe» das atividades -->
+    <string name="pw_label">Pomodoro da Capri</string>
+    <string name="pw_desc">Seus blocos de foco e descanso na tela inicial, com contagem regressiva. Comece ou pare um.</string>
+    <string name="pw_start">Começar</string>
+    <string name="pw_stop">Parar</string>
+    <string name="pw_ready">Pronto para focar</string>
+    <string name="pw_next">Próxima: %1$s às %2$s</string>
+    <string name="pw_none">Nada agendado</string>
+    <string name="pw_focus">Foco</string>
+    <string name="pw_break">Descanso</string>
+    <string name="pw_going">Em andamento</string>
+    <string name="pw_dnd_title">Silenciar as notificações do celular durante o foco</string>
+    <string name="pw_dnd_how">Enquanto houver um bloco de foco, o celular só deixa passar as notificações prioritárias. Ao terminar, volta como estava.</string>
+    <string name="pw_dnd_need_title">Falta uma permissão</string>
+    <string name="pw_dnd_need_how">O Android precisa da sua permissão para mudar o «Não perturbe». Ative a Capri na próxima tela e volte.</string>
+    <string name="pw_dnd_open">Abrir ajustes</string>
+</resources>

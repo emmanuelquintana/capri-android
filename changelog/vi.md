@@ -2,6 +2,55 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.0
+
+- **✨ Có gì mới**
+- **Giọng nói nhập vai:** khi Capri nhìn màn hình của bạn, giọng cô ấy đổi theo điều cô ấy thấy (sợ, buồn, vui, chán). Tùy chọn mới trong Tính cách: «Nói như người thật», không nhắc đến màn hình hay ứng dụng (nếu bạn hỏi nghiêm túc, cô ấy nói thật).
+- **Trợ lý hữu ích hơn:** hãy nói «âm lượng 50», «còn bao nhiêu pin», «còn bao nhiêu dung lượng trống» hoặc «mở wifi», Capri làm hoặc trả lời ngay, kể cả nối nhiều lệnh.
+- **Tổng kết của bạn:** một năm của bạn với Capri trong các slide, sẵn sàng chia sẻ: bạn đã bên mình bao nhiêu ngày, đã trò chuyện bao nhiêu, đã chơi gì và kiểu của bạn. Mở từ Tin mới, chuông thông báo hoặc lời mời sau khi cập nhật, và xem thêm «Chúng ta đã lớn lên thế nào». Mọi thứ chỉ nằm trên điện thoại của bạn.
+- **Nhiều cuộc trò chuyện:** giờ bạn có thể có bao nhiêu cuộc trò chuyện với Capri tùy thích, như một chat AI. Mỗi cuộc có lịch sử và ngữ cảnh riêng, nên cô ấy không lẫn những gì đã nói ở cuộc này sang cuộc khác. Chạm «💬» phía trên khung chat để tạo mới, chuyển, đổi tên hoặc xóa. Cuộc trò chuyện cũ của bạn thành «Cuộc trò chuyện chính». Những gì Capri biết về bạn (sở thích, tính cách của cô ấy) vẫn giống nhau ở mọi cuộc.
+- **Bộ nhớ:** Capri nhớ lần cuối gặp bạn, chỉ chào một lần sau khi bạn vắng mặt và giữ cuộc trò chuyện gần đây sau khi khởi động lại.
+- **Trình phát:** nhập thời gian (m:ss) để chuyển thẳng đến phút bạn muốn.
+- **Treo cổ:** chơi cùng Capri, nhận gợi ý và lưu điểm.
+- **Tetris:** xóa hàng bằng cảm ứng hoặc bàn phím và lưu điểm.
+- **Pinball:** điều khiển thanh gạt, bật nảy bóng và lưu điểm.
+- **Chat:** văn bản dài được dán sẽ được giữ nguyên trong `pegado.txt`, không bị cắt.
+- **PDF:** Capri trích xuất văn bản trên thiết bị theo từng trang; PDF chỉ có ảnh sẽ hiện cảnh báo và dùng bản xem trước.
+- **Báo lại theo ý bạn:** khi báo lại lời nhắc hoặc báo thức, bạn chọn thời gian: 1, 5, 10, 15, 30 phút hoặc tùy ý, và Capri nhớ lựa chọn đó.
+- **Minecraft:** một mục riêng để bắt đầu addon Bedrock, xem lại sản phẩm của bạn và mở chúng trong Minecraft.
+- **Ngân hàng:** Capri tránh sang một bên khi bạn mở app ngân hàng: tạm tắt trợ năng và quyền truy cập thông báo, rồi bật lại khi bạn thoát (chỉ cần bật một lần trong Quyền).
+- **Widget «Giấc ngủ của Capri»:** hai nút, «Đi ngủ» và «Mình dậy rồi», ngay trên màn hình chính.
+- **Hoạt động và pomodoro:** các tiết học của bạn giờ là hoạt động: học, làm việc, tập gym hay tập trung, với các khối tập trung và nghỉ. Capri báo ở mỗi lần chuyển, chúc mừng khi xong, và bạn có thể bắt đầu ngay.
+- **Chế độ Zen:** Capri đếm số lần bạn mở khóa điện thoại và nhắc khi bạn mở những ứng dụng bạn muốn tránh; nếu làm được, cô ấy sẽ khen bạn.
+- **Capri không tự mở ứng dụng nữa:** thiết lập mới «Không để Capri tự mở ứng dụng», bật mặc định.
+- **Tin nhắn dài và tệp:** viết hoặc dán văn bản dài hơn nhiều (cả mã) và gửi PDF, tệp văn bản đáng tin cậy hơn; Capri có thể trả lời bằng cả tệp và mã đầy đủ, và báo nếu không đọc được.
+- **Cuộc trò chuyện mới ngay tầm tay:** nút «＋» cạnh bộ chọn cuộc trò chuyện và nút Hướng dẫn dẫn tới các video TikTok.
+- **Trò chơi theo mục:** các trò chơi được gom thành bốn mục có thể thu gọn, và có thêm Phá gạch, Bay neon và Sudoku mini.
+- **Tuần của bạn cùng Capri:** mỗi Chủ nhật lúc 20:00 cô ấy kể tuần của bạn thế nào (giấc ngủ, tập trung và chuỗi ngày), xem trong Tính năng.
+- **Chế độ học:** gửi PDF hoặc tệp và Capri sẽ hỏi bạn như thi, có điểm ở cuối.
+- **Tập trung không bị làm phiền:** trong khối tập trung Capri im lặng (và có thể tắt thông báo điện thoại nếu bạn cho phép). Widget mới «Pomodoro của Capri» có đếm ngược.
+- **Xuất cuộc trò chuyện:** lưu một hoặc tất cả thành Markdown, văn bản hoặc JSON rồi chia sẻ. Bạn cũng có thể ghim cuộc trò chuyện và gom vào thư mục.
+- **Pin:** Capri tiết kiệm pin hơn: tự nghỉ bớt khi màn hình tắt, khi máy nóng hoặc khi pin yếu.
+- **Tin tức theo ý bạn:** trong Cài đặt › Tin tức, chọn chủ đề bạn thích (geek, phim ảnh, anime, trò chơi, âm nhạc, K-pop và hơn nữa), thêm điều bạn theo dõi (ví dụ «Doomsday») và chọn nguồn yêu thích (IGN, VnExpress, Crunchyroll và nhiều nguồn khác). Bạn cũng có thể hỏi ngay một chủ đề: «Capri, tin về anime».
+
+- **Giao diện mượt hơn, phong cách Edgerunners:** khi chuyển màn hình, tia sét đỏ của Capri lướt qua và màn hình hiện ra với chút hiệu ứng glitch; thanh dưới có viên nang vàng trượt theo, và khi đặt ngón tay lên, nút sẽ nhô lên ngay trong thanh (trượt ngón tay để chọn). Các nút nảy nhẹ khi chạm, cửa hàng tải lại khi kéo xuống, và chạm vào thẻ đang mở sẽ đưa bạn lên đầu trang. Ở chế độ Nhẹ chúng ngắn hơn và ở Siêu nhẹ thì tắt hẳn, để mượt trên mọi thiết bị.
+- **Sao lưu ZIP:** xuất và nhập bản sao Capri của bạn trong «Tài khoản của bạn», không cần đăng nhập.
+- **Cài đặt AI chỉ một chạm:** bộ chọn «AI nào trả lời cô ấy?» có nút mở cài đặt AI.
+- **🛠 Lỗi đã sửa**
+- Trong Âm nhạc, sắp xếp, phát ngẫu nhiên và lặp lại giờ nằm ở trên cùng, trước danh sách của bạn.
+- Chiếc chuông không còn che nút tìm kiếm trong Âm nhạc.
+- **Tài khoản:** «Lưu ngay» không còn báo lỗi khi bản sao lưu lớn: nếu không vừa, Capri giữ cuộc trò chuyện mới nhất và bỏ phần cũ nhất.
+- **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.
+- **Khóa AI:** khi kết nối Gemini, Groq hoặc NVIDIA, Capri kiểm tra đúng mô hình và đường dẫn sẽ dùng để trò chuyện, rồi giải thích lỗi do quyền, hạn mức, mô hình hay khu vực.
+- **Chỉ báo giọng nói:** thanh không còn đen hoặc đứng yên trên WebView cũ.
+- **Chế độ ngủ:** chạm vào Capri, dùng nút đánh thức hoặc nói «mình dậy rồi» sẽ đánh thức cô ấy ổn định và không ngủ lại ngay.
+- **Addon Minecraft:** giờ những gì Capri tạo ra đã hiển thị đúng: mỗi vật phẩm có biểu tượng được vẽ (kiếm, rìu, cuốc, đá quý, thuốc…), xuất hiện trong menu sáng tạo, có tên và khối có kết cấu. Công thức được kiểm tra trước khi lưu addon.
+- **Khóa của bạn được an toàn:** các khóa của bạn được lưu mã hóa trên điện thoại và không còn bị mất khi đóng Capri.
+- **Capri không còn biến mất hay tự mở:** sau khi «Thoát» cô ấy không tự mở lại, không còn để lại lớp vô hình nuốt các cú chạm của bạn và khởi động nhẹ hơn.
+- **Micro:** tai nghe có micro (Bluetooth hoặc có dây) và điện thoại có micro rất nhỏ, như một số máy Redmi, giờ đã nghe rõ.
+- **Spotify và YouTube Music:** phát ngay từ trình phát mà không mở ứng dụng của chúng, và YouTube Music giờ phát được bài hát.
+- **Tài khoản:** nếu máy chủ tài khoản đạt giới hạn trong ngày, Capri sẽ giải thích và tự thử lại; cô cũng lưu ít lần hơn để không cạn.
+
 ## 1.15.13
 
 - **✨ Có gì mới**
@@ -22,12 +71,10 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **🛠 Đã sửa lỗi**
 - **Chế độ Giáng sinh:** khi bật tiết kiệm pin, tuyết và đèn bị đứng yên; giờ chúng vẫn chuyển động (chậm hơn một chút để tiết kiệm pin).
 
-
 ## 1.15.9
 
 - **✨ Có gì mới**
 - **Thông báo tin mới:** khi có tin tức hoặc tiến độ mới của Capri, bạn nhận được thông báo (chạm để mở chuông) và nếu Capri đang hiện trên màn hình, cô ấy sẽ nói: «Emmanuel vừa đăng tin mới, vào ứng dụng xem nhé».
-
 
 ## 1.15.8
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Capri’s pomodoro (PomodoroWidget.kt, Agenda.kt): the 2x1 widget, and the «No molestar» choice of the activities card -->
+    <string name="pw_label">Capri’s pomodoro</string>
+    <string name="pw_desc">Your focus and break blocks on the home screen, with a countdown. Start or stop one.</string>
+    <string name="pw_start">Start</string>
+    <string name="pw_stop">Stop</string>
+    <string name="pw_ready">Ready to focus</string>
+    <string name="pw_next">Next: %1$s at %2$s</string>
+    <string name="pw_none">Nothing scheduled</string>
+    <string name="pw_focus">Focus</string>
+    <string name="pw_break">Break</string>
+    <string name="pw_going">Under way</string>
+    <string name="pw_dnd_title">Silence phone notifications during focus</string>
+    <string name="pw_dnd_how">While a focus block runs, the phone only lets priority notifications through. When it ends, it goes back to how it was.</string>
+    <string name="pw_dnd_need_title">Permission needed</string>
+    <string name="pw_dnd_need_how">Android needs your permission to change Do Not Disturb. Turn Capri on in the next screen, then come back.</string>
+    <string name="pw_dnd_open">Open settings</string>
+</resources>

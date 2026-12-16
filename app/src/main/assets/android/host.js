@@ -34,6 +34,7 @@ import { floatMode } from './float.js';
 import { longMemory } from './memory.js';
 import { phoneCare } from './phone-care.js';
 import { moods, cutin } from './moods.js';
+import { useNewsPrefs, cleanNewsPrefs } from './news.js'; // (1.16.0) Ajustes › Noticias: your topics and sources
 import { wardrobe } from './wardrobe.js';
 import { poses } from './poses.js';
 import { wedding } from './wedding.js';
@@ -63,10 +64,12 @@ import { checkIn } from './checkin.js';
 import { typing } from './typing.js';
 import { appChat } from './appchat.js';
 import { sleepMode } from './sleep.js';
+import { zenMode } from './zen.js';
 import { reactMode } from './reactmode.js';
 import { neuroDances } from './neuro.js';
 import { twins } from './twin.js';
 import { voiceLines } from './voicelines.js'; // (1.11.0) Capri Voice V8: her recorded phrases
+import { focusMode } from './focus.js'; // (Agenda.kt) a focus block of your activities: she keeps quiet meanwhile
 import { watchGpu } from './gpu.js'; // (before app.js builds her: her picture kept alive, 2D without WebGL)
 
 const llm = load('llm');
@@ -92,7 +95,7 @@ const DEFAULTS = {
   welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {}, aiFallback: true,
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
-  jealous: true, closePages: true, reminders: [], bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false,
+  jealous: true, closePages: true, reminders: [], snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
   spontaneous: false, spontaneousEvery: 30, location: '',
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
@@ -244,6 +247,20 @@ let memory = {};
 let memoryRead = false;
 let memoryEarly = {};
 const readMemory = () => memory;
+// (1.16.0, Emma: «varias conversaciones, cada una con su contexto») the conversation that's open (Conversations.kt): the first
+// ("main") keeps its context in memory.history as always; the others in memory.convHistory[id]. Facts and personality stay one.
+let convId = 'main';
+window.capriConv = convId;
+const histOf = (id) => (id === 'main' ? memory.history : memory.convHistory?.[id]) || [];
+function saveHistory(id, history) {
+  if (id === 'main') saveMemory({ history });
+  else saveMemory({ convHistory: { ...(memory.convHistory || {}), [id]: history } });
+}
+function switchConv(id) {
+  convId = id || 'main';
+  window.capriConv = convId;
+  return histOf(convId);
+}
 function saveMemory(patch) {
   memory = { ...memory, ...patch };
   if (!memoryRead) {
@@ -260,6 +277,16 @@ async function loadMemory() {
       memoryRead = true;
       if (Object.keys(memoryEarly).length) send('memory:save', memory);
       memoryEarly = {};
+      try {
+        const st = await call('conv:state');
+        switchConv(st?.active);
+        // what belonged to a conversation that was deleted meanwhile (or from another phone) goes
+        const ids = Array.isArray(st?.ids) ? st.ids : null;
+        if (ids && memory.convHistory) {
+          const keep = Object.fromEntries(Object.entries(memory.convHistory).filter(([k]) => ids.includes(k)));
+          if (Object.keys(keep).length !== Object.keys(memory.convHistory).length) saveMemory({ convHistory: keep });
+        }
+      } catch {}
       return;
     } catch (err) {
       console.warn(`[capri] memory:load: ${err.message}`);
@@ -270,7 +297,7 @@ async function loadMemory() {
 }
 function forgetChats() {
   llm.resetClaude();
-  saveMemory({ history: [], claude: null, facts: [], phrases: [], feeling: null, last: null, seen: null });
+  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], phrases: [], feeling: null, last: null, seen: null });
   sendCommand('forget');
 }
 
@@ -860,6 +887,26 @@ const FRIENDLY = {
 };
 const SOMETHING = { es: 'algo falló, intenta otra vez', en: 'something went wrong, try again', fr: 'quelque chose a raté, réessaie', pt: 'algo deu errado, tenta de novo', ru: 'что-то пошло не так, попробуй ещё раз', vi: 'có gì đó bị lỗi, thử lại nhé', ja: '何かがうまくいかなかった、もう一度試して', de: 'etwas ist schiefgelaufen, versuch’s nochmal', it: 'qualcosa è andato storto, riprova' };
 const FREE_AI = { es: 'La IA gratis', en: 'The free AI', fr: 'L’IA gratuite', pt: 'A IA grátis', ru: 'Бесплатный ИИ', vi: 'AI miễn phí', ja: '無料AI', de: 'Die kostenlose KI', it: 'L’IA gratuita' };
+const PROVIDER_ERRORS = {
+  es: { key: 'la clave no tiene permiso para ese servicio; revisa la clave y sus permisos', quota: 'la cuota o el límite de esa IA se agotó; prueba más tarde o usa otra clave', model: 'el modelo ya no está disponible para esa clave; elige otro modelo', region: 'ese servicio no está disponible en tu región', other: 'la IA rechazó la clave; revisa el motivo en el registro' },
+  en: { key: 'the key has no permission for that service; check the key and its permissions', quota: 'that AI’s quota or limit is exhausted; try later or use another key', model: 'that model is not available for this key; choose another model', region: 'that service is not available in your region', other: 'the AI rejected the key; check the reason in the log' },
+  fr: { key: 'la clé n’a pas accès à ce service ; vérifie la clé et ses permissions', quota: 'le quota ou la limite de cette IA est épuisé ; réessaie plus tard ou utilise une autre clé', model: 'ce modèle n’est pas disponible pour cette clé ; choisis un autre modèle', region: 'ce service n’est pas disponible dans ta région', other: 'l’IA a refusé la clé ; vérifie la raison dans le journal' },
+  pt: { key: 'a chave não tem permissão para esse serviço; confira a chave e suas permissões', quota: 'a cota ou o limite dessa IA acabou; tente mais tarde ou use outra chave', model: 'esse modelo não está disponível para esta chave; escolha outro modelo', region: 'esse serviço não está disponível na sua região', other: 'a IA recusou a chave; confira o motivo no registro' },
+  ru: { key: 'у ключа нет доступа к этому сервису; проверь ключ и его разрешения', quota: 'квота или лимит этого ИИ исчерпан; попробуй позже или используй другой ключ', model: 'эта модель недоступна для данного ключа; выбери другую', region: 'этот сервис недоступен в твоём регионе', other: 'ИИ отклонил ключ; проверь причину в журнале' },
+  vi: { key: 'khóa không có quyền dùng dịch vụ này; hãy kiểm tra khóa và quyền của nó', quota: 'hạn mức của AI này đã hết; thử lại sau hoặc dùng khóa khác', model: 'mô hình này không dùng được với khóa đó; hãy chọn mô hình khác', region: 'dịch vụ này không có ở khu vực của bạn', other: 'AI đã từ chối khóa; xem lý do trong nhật ký' },
+  ja: { key: 'このキーにはサービスの権限がないよ。キーと権限を確認して', quota: 'このAIの割り当てまたは上限に達したよ。後で試すか別のキーを使って', model: 'このキーではそのモデルを使えないよ。別のモデルを選んで', region: 'そのサービスは地域によって利用できないよ', other: 'AIがキーを拒否したよ。ログで理由を確認して' },
+  de: { key: 'der Schlüssel hat keine Berechtigung für diesen Dienst; prüfe Schlüssel und Rechte', quota: 'das Kontingent oder Limit dieser KI ist erschöpft; versuch es später oder nutze einen anderen Schlüssel', model: 'dieses Modell ist für den Schlüssel nicht verfügbar; wähl ein anderes', region: 'dieser Dienst ist in deiner Region nicht verfügbar', other: 'die KI hat den Schlüssel abgelehnt; den Grund findest du im Protokoll' },
+  it: { key: 'la chiave non ha il permesso per questo servizio; controlla chiave e autorizzazioni', quota: 'la quota o il limite di questa IA è esaurito; riprova più tardi o usa un’altra chiave', model: 'questo modello non è disponibile per la chiave; scegline un altro', region: 'questo servizio non è disponibile nella tua regione', other: 'l’IA ha rifiutato la chiave; controlla il motivo nel registro' },
+};
+function providerError(message) {
+  const raw = String(message || '');
+  const t = PROVIDER_ERRORS[resolveLang(cfg.lang)] || PROVIDER_ERRORS.en;
+  if (/quota|rate.?limit|too many|resource.?exhausted|billing|per ?day|exhausted|\b429\b/i.test(raw)) return t.quota;
+  if (/region|location|country|not available in (your|the) region|unsupported.*region/i.test(raw)) return t.region;
+  if (/model.*(not|unavailable|found|exist)|not found|does not exist|unsupported model|\b404\b/i.test(raw)) return t.model;
+  if (/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|permission|forbidden|access denied/i.test(raw)) return t.key;
+  return t.other;
+}
 function friendly(message) {
   const raw = String(message || '');
   send('log', { level: 'W', text: `AI: ${raw.slice(0, 300)}` });
@@ -1225,6 +1272,7 @@ const PHONE_LABELS = {
     soundsDir: 'Dónde poner sonidos propios',
     provOllama: 'Ollama de tu PC', provFree: 'Gratis, sin cuenta (Pollinations)', provCustom: 'Servidor propio (dirección)',
     secHer: 'Ella', secAi: 'Su IA', secPhone: 'Tu teléfono', secMore: 'Más', service: 'Servicio', model: 'Modelo', noModels: 'Sin modelos todavía',
+    snoozeTime: 'Tiempo de posponer', snoozeCustom: 'Minutos personalizados', minute: 'min',
     lookNow: 'Mira mi pantalla', lookAuto: 'Ver mi pantalla en vivo', ghost: 'Modo fantasma (solo se toca su cara)',
   },
   en: {
@@ -1236,6 +1284,7 @@ const PHONE_LABELS = {
     soundsDir: 'Where to put my own sounds',
     provOllama: 'Your PC’s Ollama', provFree: 'Free, no account (Pollinations)', provCustom: 'Your own server (address)',
     secHer: 'Her', secAi: 'Her AI', secPhone: 'Your phone', secMore: 'More', service: 'Service', model: 'Model', noModels: 'No models yet',
+    snoozeTime: 'Snooze duration', snoozeCustom: 'Custom minutes', minute: 'min',
     lookNow: 'Look at my screen', lookAuto: 'Watch my screen live', ghost: 'Ghost mode (only her face takes touches)',
   },
   fr: {
@@ -1247,6 +1296,7 @@ const PHONE_LABELS = {
     soundsDir: 'Où mettre mes propres sons',
     provOllama: 'L’Ollama de ton PC', provFree: 'Gratuit, sans compte (Pollinations)', provCustom: 'Ton propre serveur (adresse)',
     secHer: 'Elle', secAi: 'Son IA', secPhone: 'Ton téléphone', secMore: 'Plus', service: 'Service', model: 'Modèle', noModels: 'Pas encore de modèles',
+    snoozeTime: 'Durée du report', snoozeCustom: 'Minutes personnalisées', minute: 'min',
     lookNow: 'Regarde mon écran', lookAuto: 'Voir mon écran en direct', ghost: 'Mode fantôme (seul son visage se touche)',
   },
   pt: {
@@ -1258,6 +1308,7 @@ const PHONE_LABELS = {
     soundsDir: 'Onde pôr meus próprios sons',
     provOllama: 'Ollama do seu PC', provFree: 'Grátis, sem conta (Pollinations)', provCustom: 'Servidor próprio (endereço)',
     secHer: 'Ela', secAi: 'A IA dela', secPhone: 'Seu celular', secMore: 'Mais', service: 'Serviço', model: 'Modelo', noModels: 'Nenhum modelo ainda',
+    snoozeTime: 'Tempo para adiar', snoozeCustom: 'Minutos personalizados', minute: 'min',
     lookNow: 'Olha minha tela', lookAuto: 'Ver minha tela ao vivo', ghost: 'Modo fantasma (só o rosto se toca)',
   },
   ru: {
@@ -1269,6 +1320,7 @@ const PHONE_LABELS = {
     soundsDir: 'Куда класть свои звуки',
     provOllama: 'Ollama на твоём ПК', provFree: 'Бесплатно, без аккаунта (Pollinations)', provCustom: 'Свой сервер (адрес)',
     secHer: 'Она', secAi: 'Её ИИ', secPhone: 'Твой телефон', secMore: 'Ещё', service: 'Сервис', model: 'Модель', noModels: 'Пока нет моделей',
+    snoozeTime: 'Время повтора', snoozeCustom: 'Свои минуты', minute: 'мин',
     lookNow: 'Посмотри на мой экран', lookAuto: 'Смотреть мой экран вживую', ghost: 'Режим призрака (трогается только лицо)',
   },
   vi: {
@@ -1280,6 +1332,7 @@ const PHONE_LABELS = {
     soundsDir: 'Nơi để âm thanh riêng của mình',
     provOllama: 'Ollama trên PC của bạn', provFree: 'Miễn phí, không cần tài khoản (Pollinations)', provCustom: 'Máy chủ của bạn (địa chỉ)',
     secHer: 'Cô ấy', secAi: 'AI của cô ấy', secPhone: 'Điện thoại của bạn', secMore: 'Thêm', service: 'Dịch vụ', model: 'Mô hình', noModels: 'Chưa có mô hình',
+    snoozeTime: 'Thời gian hoãn', snoozeCustom: 'Số phút tùy chọn', minute: 'phút',
     lookNow: 'Nhìn màn hình của mình', lookAuto: 'Xem màn hình trực tiếp', ghost: 'Chế độ bóng ma (chỉ mặt cô ấy nhận chạm)',
   },
   ja: {
@@ -1291,6 +1344,7 @@ const PHONE_LABELS = {
     soundsDir: '自分のサウンドを置く場所',
     provOllama: 'PCのOllama', provFree: '無料・アカウント不要（Pollinations）', provCustom: '自分のサーバー（アドレス）',
     secHer: '彼女', secAi: '彼女のAI', secPhone: 'あなたのスマホ', secMore: 'その他', service: 'サービス', model: 'モデル', noModels: 'モデルがまだありません',
+    snoozeTime: 'スヌーズ時間', snoozeCustom: '分数を指定', minute: '分',
     lookNow: '画面を見て', lookAuto: '画面をライブで見る', ghost: 'ゴーストモード（顔だけタッチに反応）',
   },
   de: {
@@ -1302,6 +1356,7 @@ const PHONE_LABELS = {
     soundsDir: 'Wohin meine eigenen Sounds kommen',
     provOllama: 'Ollama auf deinem PC', provFree: 'Kostenlos, ohne Konto (Pollinations)', provCustom: 'Dein eigener Server (Adresse)',
     secHer: 'Sie', secAi: 'Ihre KI', secPhone: 'Dein Handy', secMore: 'Mehr', service: 'Dienst', model: 'Modell', noModels: 'Noch keine Modelle',
+    snoozeTime: 'Schlummerdauer', snoozeCustom: 'Eigene Minuten', minute: 'Min.',
     lookNow: 'Schau auf meinen Bildschirm', lookAuto: 'Meinen Bildschirm live ansehen', ghost: 'Geistermodus (nur ihr Gesicht reagiert auf Berührung)',
   },
   it: {
@@ -1313,6 +1368,7 @@ const PHONE_LABELS = {
     soundsDir: 'Dove mettere i miei suoni',
     provOllama: 'Ollama sul tuo PC', provFree: 'Gratis, senza account (Pollinations)', provCustom: 'Il tuo server (indirizzo)',
     secHer: 'Lei', secAi: 'La sua IA', secPhone: 'Il tuo telefono', secMore: 'Altro', service: 'Servizio', model: 'Modello', noModels: 'Ancora nessun modello',
+    snoozeTime: 'Durata posticipo', snoozeCustom: 'Minuti personalizzati', minute: 'min',
     lookNow: 'Guarda il mio schermo', lookAuto: 'Guarda il mio schermo dal vivo', ghost: 'Modalità fantasma (solo il viso risponde al tocco)',
   },
 };
@@ -1341,6 +1397,10 @@ function menuTemplate() {
     return new Intl.DateTimeFormat(resolveLang(cfg.lang), sameDay ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
   };
   const cancelReminder = (id) => updateConfig({ reminders: (cfg.reminders || []).filter((r) => r.id !== id) });
+  const setSnooze = (minutes) => {
+    const value = Math.round(Number(minutes));
+    if (Number.isFinite(value) && value >= 1 && value <= 24 * 60) updateConfig({ snoozeMinutes: value });
+  };
 
   const short = (name) => String(name || '').replace(/^models\//, '');
   // her AI in two steps: the service, then (in it) its model
@@ -1414,6 +1474,20 @@ function menuTemplate() {
       updateConfig({ bondEnabled: item.checked });
       window.dev?.bond?.setEnabled?.(item.checked);
     } },
+    {
+      label: t.snoozeTime,
+      submenu: [
+        ...[1, 5, 10, 15, 30].map((minutes) => ({
+          label: `${minutes} ${t.minute}`, type: 'radio', checked: Number(cfg.snoozeMinutes || 10) === minutes,
+          click: () => setSnooze(minutes),
+        })),
+        { type: 'separator' },
+        {
+          label: t.snoozeCustom,
+          click: () => setSnooze(window.prompt(t.snoozeCustom, String(cfg.snoozeMinutes || 10))),
+        },
+      ],
+    },
     { label: t.custom, click: () => sendCommand('customize') },
     { label: t.wardrobe, click: () => closet?.open() },
 
@@ -1613,6 +1687,21 @@ async function generateImage(value) {
 
 const after = (fn) => (...args) => ready.then(() => fn(...args));
 
+// (1.16.0) the app opened another conversation, or deleted some (Conversations.kt): her context follows
+on('app:conv', ({ active, drop } = {}) => {
+  for (const id of Array.isArray(drop) ? drop : []) {
+    if (id === 'main') saveMemory({ history: [] });
+    else if (memory.convHistory?.[id]) {
+      const rest = { ...memory.convHistory };
+      delete rest[id];
+      saveMemory({ convHistory: rest });
+    }
+  }
+  const chat = window.dev?.chat;
+  const history = switchConv(active);
+  if (chat) chat.history = history;
+});
+
 on('claude:event', (evt) => {
   if (llm.isChatSession(evt?.session_id)) return;
   if (!cfg.linked && evt?.session_id !== 'demo-session') updateConfig({ linked: true });
@@ -1710,7 +1799,9 @@ window.host = {
         return { ok: true, text: written, cut: true };
       }
       if (stalled) return { ok: false, error: friendly('timeout'), code: 'busy' };
-      return { ok: false, error: abort.signal.aborted ? 'stopped' : friendly(err.message), code: err.code || null };
+      // (1.16.x) the AI refused the length of what was sent (a long message or file): said as that, never as a generic failure
+      const tooLong = /context length|context window|maximum context|too many tokens|prompt is too long|input is too long|reduce the length|token limit/i.test(String(err?.message || ''));
+      return { ok: false, error: abort.signal.aborted ? 'stopped' : friendly(err.message), code: tooLong ? 'too_long' : err.code || null };
     } finally {
       clearInterval(watch);
       chats.delete(id);
@@ -1720,8 +1811,9 @@ window.host = {
   }),
   imageGenerate: after((prompt) => generateImage(prompt)),
   chatStop: (id) => chats.get(id)?.abort(),
-  chatMemory: after(() => readMemory().history || []),
-  chatRemember: (history) => Array.isArray(history) && saveMemory({ history }),
+  chatMemory: after(() => histOf(convId)),
+  chatRemember: (history) => Array.isArray(history) && saveHistory(convId, history),
+  chatSwitch: after((id) => switchConv(id)), // (1.16.0) another conversation: her context becomes its own
   onChatDelta: (fn) => on('chat:delta', fn),
   // a picture that isn't your screen (shared with her: share.js): looked at like a snap
   lookPut: (image) => {
@@ -1730,7 +1822,8 @@ window.host = {
     setTimeout(() => snaps.delete(id), 120000);
     return id;
   },
-  lookSnap: after(async () => {
+  // { auto: true } when she looks on her own (gamer tips, react mode, the stream): such a look never asks Android for the screen
+  lookSnap: after(async (opts) => {
     try {
       if (await cantSee()) return { ok: true, id: 'blind' }; // she says why when she'd comment (lookSay)
       // (1.12.0) the wait you set (the app's Settings › Modes): your keyboard and her bubble out of the way first
@@ -1738,7 +1831,7 @@ window.host = {
       // (1.13.6) the wait now happens in the phone AFTER the capture permission dialog, right before the picture
       if (wait) window.dev?.panel?.close?.();
       const self = touch.selfRects(); // where she is right as it's taken
-      const res = await call('look:snap', { wait });
+      const res = await call('look:snap', { wait, auto: Boolean(opts && opts.auto) });
       const id = crypto.randomUUID();
       snaps.set(id, { image: res.image, self });
       setTimeout(() => snaps.delete(id), 120000);
@@ -1818,7 +1911,7 @@ window.host = {
     if (!llm.PROVIDERS[provider]) return { ok: false, error: 'unknown provider' };
     if (provider === 'nvidia' && key) {
       const bad = await nvidiaKeyBad(String(key).trim());
-      if (bad) return { ok: false, error: bad };
+      if (bad) return { ok: false, error: providerError(bad), reason: bad };
     }
     const before = { provider: cfg.provider, apiKeys: cfg.apiKeys, customUrl: cfg.customUrl, ollamaHost: cfg.ollamaHost };
     const patch = { provider };
@@ -1828,7 +1921,27 @@ window.host = {
     else if (url) patch.customUrl = String(url).trim();
     updateConfig(patch);
     const models = await refreshModels({ fresh: true });
-    if (models?.length) return { ok: true, model: pickModel() };
+    if (models?.length) {
+      // Listing /models is not a key test: Gemini can list models while chat rejects the
+      // key, and NVIDIA lists models without authentication. Probe the exact chat route
+      // with the same ranked model that the app will use, for every keyed provider.
+      if (key || ['gemini', 'groq', 'nvidia'].includes(provider)) {
+        const available = provider === 'nvidia' ? nvidiaModels(models) : models;
+        const model = rankModels(available, provider)[0] || available[0];
+        try {
+          const testCfg = await llmConfig();
+          const text = await llm.chat(provider, testCfg, { model, messages: [{ role: 'user', content: 'Reply with OK only.' }] }, noop, AbortSignal.timeout(20000));
+          if (!String(text || '').trim()) throw new Error('empty response from model');
+        } catch (err) {
+          const error = providerError(err.message || err);
+          send('log', { level: 'W', text: `AI ${provider} key test: ${String(err.message || err).slice(0, 300)}` });
+          updateConfig(before);
+          await refreshModels();
+          return { ok: false, error, reason: String(err.message || err).slice(0, 300) };
+        }
+      }
+      return { ok: true, model: pickModel() };
+    }
     const error = models ? 'no model' : chatError || 'offline';
     // a key the server turned down goes; one that only met a slow or broken network stays (it was
     // undone before, and she kept saying she had no AI)
@@ -1838,7 +1951,7 @@ window.host = {
     }
     updateConfig(before);
     await refreshModels();
-    return { ok: false, error };
+    return { ok: false, error: providerError(error), reason: error };
   }),
   keyPage: (provider) => KEY_PAGES[provider] && send('open:url', { url: KEY_PAGES[provider] }),
   launchThroughOllama: ask('ollama:launch', { ok: false }),
@@ -1861,12 +1974,12 @@ window.host = {
   launch: (item) => hack() && call('apps:launch', item).then(() => ({ ok: true }), (err) => ({ ok: false, error: err.message })),
   media: ask('apps:media', false),
   musicPick: (bond) => chooseMusic((op, data) => call('music:choice', { op, data }), bond),
-  musicRequest: (query, play) => call('music:request', { query, play }).catch(() => false),
+  musicRequest: (query, play) => call('music:request', { query, play }).then((ok) => { if (ok) send('recap:bump', { k: 'music' }); return ok; }).catch(() => false), // (1.16.0) Tu recap
   // (1.14.0, community: "YouTube Music y Apple Music") their app first (play from search, else its search page), then the web
   musicExternal: async (service, query) => {
     if (['ytmusic', 'applemusic', 'tidal', 'amazon'].includes(service)) {
       const ok = await call('music:app', { service, query: String(query || '') }).catch(() => false);
-      if (ok) return true;
+      if (ok) { send('recap:bump', { k: 'music' }); return true; } // (1.16.0) Tu recap
     }
     return call('music:external', { url: musicLink(service, query) }).then(Boolean, () => false);
   },
@@ -1930,6 +2043,10 @@ function gamerMode(on) {
 }
 
 on('settings:apply', async (p = {}) => {
+  if (Number.isFinite(Number(p.snoozeMinutes))) {
+    const minutes = Math.round(Number(p.snoozeMinutes));
+    if (minutes >= 1 && minutes <= 24 * 60) updateConfig({ snoozeMinutes: minutes });
+  }
   for (const key of ['lookIntervalSec', 'streamIntervalSec']) {
     const value = Number(p[key]);
     if (Number.isFinite(value) && value >= 10 && value <= 3600) updateConfig({ [key]: value });
@@ -1944,6 +2061,8 @@ on('settings:apply', async (p = {}) => {
   if (p.lively) updateConfig({ lively: String(p.lively) });
   if (['auto', 'full', 'reduced', 'off'].includes(p.motion)) updateConfig({ motion: p.motion, motionAsked: true });
   if ('gamer' in p) updateConfig({ gamer: Boolean(p.gamer) });
+  // (Emma: "que deje de abrir su app a cada rato") she brings her app up by herself only when this is off (Ajustes)
+  if ('quietApp' in p) updateConfig({ quietApp: Boolean(p.quietApp) });
   if (typeof p.lang === 'string') updateConfig({ lang: p.lang }); // Ajustes › Idioma (Lang.kt)
   if ('float' in p) updateConfig({ float: Boolean(p.float) });
   if ('longMemory' in p) updateConfig({ longMemory: Boolean(p.longMemory) });
@@ -1959,7 +2078,7 @@ on('settings:apply', async (p = {}) => {
   }
   if ('bondEnabled' in p) { updateConfig({ bondEnabled: Boolean(p.bondEnabled) }); window.dev?.bond?.setEnabled?.(Boolean(p.bondEnabled)); }
   if ('spontaneous' in p) updateConfig({ spontaneous: Boolean(p.spontaneous) });
-  for (const key of ['petDouble', 'awayJealous', 'lore', 'feelings']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
+  for (const key of ['petDouble', 'awayJealous', 'lore', 'feelings', 'realMode']) if (key in p) updateConfig({ [key]: Boolean(p[key]) }); // realMode (1.16.0): talks as if she were real
   if (typeof p.pauseMinutes === 'number') window.dev?.community?.pause(Math.min(240, Math.max(1, Math.round(p.pauseMinutes))));
   // her battery alerts and breaks (the app's Settings)
   for (const key of ['batteryAlerts', 'breaks']) if (key in p) updateConfig({ [key]: Boolean(p[key]) });
@@ -2033,6 +2152,7 @@ on('settings:apply', async (p = {}) => {
     updateConfig({ birthday: m >= 1 && m <= 12 && d >= 1 && d <= 31 ? { m, d } : null });
   }
   if (typeof p.dailyNews === 'boolean') updateConfig({ dailyNews: p.dailyNews }); // (1.14.0) the day's headlines among her spontaneous remarks
+  if (p.news && typeof p.news === 'object') updateConfig({ news: cleanNewsPrefs(p.news) }); // (1.16.0) the topics, interests and sources of her news
   if (typeof p.streamUrl === 'string' && p.streamUrl.length <= 500) updateConfig({ streamUrl: p.streamUrl.trim() });
   if (typeof p.streamYoutubeKey === 'string' && (p.streamYoutubeKey === '' || /^(?:enc|dp|vault):[A-Za-z0-9+/=]+$/.test(p.streamYoutubeKey))) updateConfig({ streamYoutubeKey: p.streamYoutubeKey });
   if (typeof p.streamPrefix === 'string') updateConfig({ streamPrefix: p.streamPrefix.trim().slice(0, 12) }); // (1.14.x) only comments that start with it
@@ -2064,6 +2184,7 @@ const UPDATE_LINES = {
   it: 'È uscita la mia versione {v}! Tocca la mia notifica o apri l’app per aggiornarmi.',
 };
 on('capri:update', ({ version, notes: news } = {}) => {
+  if (window.dev?.focus?.on()) return; // (during a focus block she keeps quiet: the notification still came)
   const line = (UPDATE_LINES[resolveLang(cfg.lang)] || UPDATE_LINES.en).replace('{v}', version || '');
   const firstNews = String(news || '').split('\n')[0].replace(/^• /, '');
   window.dev?.panel?.say({ kind: 'done', face: 'laugh', line, quote: firstNews, hold: 9000 });
@@ -2086,7 +2207,7 @@ const NEWS_LINES = {
 on('capri:news', ({ title } = {}) => {
   const dev = window.dev;
   // only with her on screen (hidden or her voice off: the notification is enough)
-  if (!dev?.panel || cfg.visible === false || dev.capri?.hidden) return;
+  if (!dev?.panel || cfg.visible === false || dev.capri?.hidden || dev.focus?.on()) return; // (not during a focus block: the notification is there)
   const own = cfg.speak !== false ? dev.voicelines?.news?.() : null;
   const line = own?.line || NEWS_LINES[resolveLang(cfg.lang)] || NEWS_LINES.en;
   dev.panel.say({ kind: 'info', face: 'happy', line, quote: title || undefined, hold: Math.max(9000, (own?.ms || 0) + 1500) });
@@ -2111,6 +2232,8 @@ ready.then(() => {
     floatMode({ cfg: () => cfg, setConfig: updateConfig });
     longMemory({ cfg: () => cfg, readMemory, saveMemory });
     phoneCare({ cfg: () => cfg });
+    window.dev.focus = focusMode(); // (Agenda.kt) her quiet while a focus block runs (moods.js, voicelines.js, spontaneous)
+    useNewsPrefs(() => cfg.news); // (1.16.0) her news follow Ajustes › Noticias (news.js)
     moods({ cfg: () => cfg });
     window.dev.voicelines = voiceLines({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (after moods: her phrase gets its face too)
     closet = wardrobe({ cfg: () => cfg, setConfig: updateConfig, onToggle: () => setTimeout(blur, 0) });
@@ -2149,6 +2272,7 @@ ready.then(() => {
     // 1.11.0
     appChat({ lang: () => resolveLang(cfg.lang) }); // her chat inside the app (its Chat tab)
     window.dev.sleep = sleepMode({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // she sleeps with you (Sleep.kt)
+    window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

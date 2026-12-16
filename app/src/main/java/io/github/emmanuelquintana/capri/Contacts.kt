@@ -54,8 +54,11 @@ object Contacts {
         }.isSuccess
     }
 
-    /** Her app in front, asking for the contacts permission (a service can't show Android's prompt itself). */
+    /** Her app in front, asking for the contacts permission (a service can't show Android's prompt itself).
+     *  This is the one front that is allowed by itself, and only for a «llama a…» you just asked for. But once Android
+     *  stopped offering the prompt (denied for good, MainActivity keeps that as "contactsNoMore"), it is not brought up again. */
     fun ask(c: Context) {
+        if (c.getSharedPreferences("app", Context.MODE_PRIVATE).getBoolean("contactsNoMore", false)) return
         c.startActivity(Intent(c, MainActivity::class.java).putExtra(MainActivity.EXTRA_ASK_CONTACTS, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
     }
 }

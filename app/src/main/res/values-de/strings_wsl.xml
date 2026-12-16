@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Capris Schlaf (SleepWidget.kt): zwei große Knöpfe und eine Zeile zur Nacht -->
+    <string name="wsl_label">Capris Schlaf</string>
+    <string name="wsl_desc">Mit ihr schlafen und ihr sagen, wenn du wach bist, direkt vom Startbildschirm.</string>
+    <string name="wsl_go">Schlafen</string>
+    <string name="wsl_woke">Ich bin wach</string>
+    <string name="wsl_sleeping">Schläft seit %1$s</string>
+    <string name="wsl_idle">Schlafmodus, wann immer du willst.</string>
+</resources>

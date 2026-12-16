@@ -101,10 +101,20 @@ class HostBridge(private val service: CapriService) {
         "sleep:start" -> Sleep.start(service, obj(args).optLong("alarm", 0L)).let { true }
         "sleep:stop" -> Sleep.stop(service) ?: JSONObject.NULL
         "sleep:state" -> JSONObject().put("on", Sleep.on(service)).put("start", Sleep.startedAt(service)).put("alarm", Sleep.alarmAt(service)).put("times", Sleep.wakes(service).length())
+        // (Agenda.kt) a focus block of your activities runs now (or is programmed): she keeps quiet (focus.js, "focus:set" follows)
+        "focus:state" -> JSONObject().put("on", Agenda.focusing(service))
+        // (Zen.kt) "Capri, modo zen / modo concentración / focus mode": her focus mode, by a time or until it's turned off
+        "zen:start" -> Zen.start(service, obj(args).optInt("minutes", 0)).let { true }
+        "zen:stop" -> Zen.stop(service) ?: JSONObject.NULL
+        "zen:state" -> JSONObject().put("on", Zen.on(service)).put("until", Zen.until(service))
         "neuro:add" -> Neuro.add(service, obj(args)) // (1.11.0) a braindance she recorded for you (neuro.js)
         "appchat:reply" -> AppChat.deliver(obj(args)) // (1.11.0) her answer for the app's Chat tab
         "appchat:partial" -> AppChat.partial(obj(args)) // (1.11.8) her answer as her AI writes it
-        "chatlog:add" -> obj(args).let { ChatLog.add(service, it.optString("q"), it.optString("a"), it.optLong("at", System.currentTimeMillis())) }
+        "chatlog:add" -> obj(args).let { ChatLog.add(service, it.optString("q"), it.optString("a"), it.optLong("at", System.currentTimeMillis()), it.optString("c")) }
+        // (1.16.0) Tu recap: a counter her page saw happen (voice commands, pats, songs); only the known ones (Recap.COUNTERS)
+        "recap:bump" -> obj(args).let { Recap.count(service, it.optString("k")) }
+        // (1.16.0) several conversations (Conversations.kt): which one is open and which exist, read by her page at start
+        "conv:state" -> Conversations.state(service)
         "keys:seal" -> store.seal(obj(args).optString("value"))
         "keys:open" -> store.open(obj(args).optString("value"))
         // "Pegar" for her key box: what you copied (Android lets her read it while you type in her panel)
@@ -162,7 +172,7 @@ class HostBridge(private val service: CapriService) {
         // (1.13.0) GPT Live: a real-time voice chat with your own OpenAI key (GptLive.kt); only when asked
         "live:toggle" -> GptLive.toggle(service, obj(args).optString("instructions"))
         "live:status" -> JSONObject().put("running", GptLive.running).put("status", GptLive.status).put("hasKey", GptLive.hasKey(service))
-        "look:snap" -> JSONObject().put("image", service.eyes.snap(obj(args).optLong("wait", 0).coerceIn(0, 10) * 1000))
+        "look:snap" -> JSONObject().put("image", service.eyes.snap(obj(args).optLong("wait", 0).coerceIn(0, 10) * 1000, auto = obj(args).optBoolean("auto", false)))
         "audio:record" -> obj(args).let { a ->
             // (1.13.0) "source": "system" = what's playing on the phone (a video), else the microphone
             // (1.14.0) a video can be listened to for up to a minute, and "frame" adds one picture of the screen at its end

@@ -5,7 +5,9 @@ import { applyPageMotion } from './motion-page.js';
 // tic-tac-toe, ping pong and rock-paper-scissors. She plays (or watches) and says what she thinks,
 // with her faces. How she plays, like a person and not a machine: brain.js.
 
+import './icons.js';
 import { rival, record } from './brain.js';
+import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games-core.js';
 
 applyPageMotion();
 const stillMotion = () => document.documentElement.dataset.motion === 'off';
@@ -22,6 +24,17 @@ const el = (tag, cls, text) => {
   if (cls) e.className = cls;
   if (text != null) e.textContent = text;
   return e;
+};
+// line icons (icons.js): a pill is its icon, then its text; a tile's icon is a span like the old glyph's
+const pill = (name, text, cls = 'pill') => {
+  const b = el('button', cls);
+  b.append(CapriIcons.el(name, 14), ' ', text);
+  return b;
+};
+const iconSpan = (name, size, cls) => {
+  const s = el('span', cls);
+  s.append(CapriIcons.el(name, size));
+  return s;
 };
 const buzz = () => { try { bridge?.haptic?.(); } catch {} };
 
@@ -446,6 +459,379 @@ const W_MORE = {
   },
 };
 Object.assign(W, W_MORE[lang] || W_MORE.es);
+// 1.16.0: light word game. The lists stay on-device and are intentionally short so
+// the game works offline on modest phones. Every supported language has its own list.
+const HANGMAN_WORDS = {
+  es: [
+    ['netrunner', 'Hackea redes desde su propia cabeza.'],
+    ['cyberdeck', 'Tu equipo para entrar a la red.'],
+    ['sandevistan', 'Acelera el mundo a tu alrededor.'],
+    ['monofilamento', 'Un cable tan fino que corta todo.'],
+    ['ciberpsicosis', 'Lo que pasa cuando el implante gana.'],
+    ['braindance', 'Grabación de sensaciones para revivir.'],
+    ['implante', 'Lo llevas bajo la piel.'],
+    ['hackeo', 'Entrar donde no debes.'],
+    ['arasaka', 'La megacorp que manda en la ciudad.'],
+    ['maelstrom', 'Una pandilla de Night City.'],
+    ['choomba', 'Amigo de la calle, de los de verdad.'],
+    ['eddies', 'Lo que ganas y gastas en la ciudad.'],
+    ['nightcity', 'La ciudad que nunca duerme.'],
+    ['lucy', 'Netrunner que sueña con la luna.'],
+    ['david', 'Mercenario de corazón grande.'],
+    ['rebecca', 'Pistolera de lengua afilada.'],
+    ['kiwi', 'Una amiga del equipo.'],
+    ['mantis', 'Cuchillas en los brazos.'],
+    ['naruto', 'Ninja que quiere ser Hokage.'],
+    ['rasengan', 'Esfera de chakra que gira.'],
+    ['sharingan', 'Ojo que copia técnicas.'],
+    ['hokage', 'El líder de la aldea.'],
+    ['goku', 'Saiyajin que nunca se rinde.'],
+    ['kamehameha', 'Onda de energía desde las manos.'],
+    ['luffy', 'Quiere ser el Rey de los Piratas.'],
+    ['nakama', 'Compañeros de viaje.'],
+    ['titan', 'Gigante detrás del muro.'],
+    ['espada', 'Hoja de los espadachines.'],
+    ['evangelion', 'Mecha que pilotan niños.'],
+    ['shinji', 'Piloto que duda demasiado.'],
+    ['deathnote', 'Cuaderno que mata con un nombre.'],
+    ['kira', 'El justiciero del cuaderno.'],
+    ['ghibli', 'El estudio de Miyazaki.'],
+    ['totoro', 'Espíritu del bosque, grande y peludo.'],
+    ['pikachu', 'Ratón eléctrico y amarillo.'],
+    ['tanjiro', 'Cazador de demonios con cicatriz.'],
+    ['nezuko', 'Hermana que se volvió demonio.'],
+    ['demonio', 'Ser de la noche que te persigue.'],
+    ['otaku', 'Fan de todo lo japonés.'],
+    ['senpai', 'El que llegó antes que tú.'],
+    ['kawaii', 'Tan tierno que desarma.'],
+    ['manga', 'Cómic japonés.'],
+    ['waifu', 'Tu personaje favorito.'],
+    ['anime', 'Dibujos animados japoneses.'],
+    ['neon', 'Una luz que Capri adora.'], ['circuito', 'Por aquí viaja la señal.'], ['mascara', 'Oculta una identidad.'], ['estrella', 'Brilla lejos, pero la ves.'], ['pixel', 'Pequeño punto de una pantalla.']],
+  en: [
+    ['netrunner', 'Hacks networks with a brain deck.'],
+    ['cyberdeck', 'Your rig for getting into the net.'],
+    ['sandevistan', 'Speeds up the world around you.'],
+    ['monofilament', 'A wire so thin it cuts anything.'],
+    ['cyberpsychosis', 'What happens when the implant wins.'],
+    ['braindance', 'Replays what someone else felt.'],
+    ['implant', 'You carry it under the skin.'],
+    ['hack', 'Getting in where you should not.'],
+    ['arasaka', 'The megacorp that runs the city.'],
+    ['maelstrom', 'A gang from Night City.'],
+    ['choomba', 'A street friend, the real kind.'],
+    ['eddies', 'What you earn and spend in the city.'],
+    ['nightcity', 'The city that never sleeps.'],
+    ['lucy', 'A netrunner who dreams of the moon.'],
+    ['david', 'A mercenary with a big heart.'],
+    ['rebecca', 'A gunner with a big mouth.'],
+    ['kiwi', 'A friend on the crew.'],
+    ['mantis', 'Blades in her arms.'],
+    ['naruto', 'A ninja who wants to be Hokage.'],
+    ['rasengan', 'A spinning ball of chakra.'],
+    ['sharingan', 'An eye that copies techniques.'],
+    ['hokage', 'The leader of the village.'],
+    ['goku', 'A Saiyan who never gives up.'],
+    ['kamehameha', 'A wave of energy from the hands.'],
+    ['luffy', 'Wants to be the Pirate King.'],
+    ['nakama', 'Friends who sail with you.'],
+    ['titan', 'A giant behind the wall.'],
+    ['sword', 'The blade of a swordsman.'],
+    ['evangelion', 'A mecha piloted by kids.'],
+    ['shinji', 'A pilot who doubts too much.'],
+    ['deathnote', 'A notebook that kills by name.'],
+    ['kira', 'The judge of the notebook.'],
+    ['ghibli', 'The studio behind Totoro.'],
+    ['totoro', 'A big, fluffy forest spirit.'],
+    ['pikachu', 'A yellow electric mouse.'],
+    ['tanjiro', 'A demon hunter with a scar.'],
+    ['nezuko', 'A sister who became a demon.'],
+    ['demon', 'A night creature that hunts you.'],
+    ['otaku', 'A fan of all things Japanese.'],
+    ['senpai', 'The one who came before you.'],
+    ['kawaii', 'Cute enough to disarm you.'],
+    ['manga', 'Japanese comics.'],
+    ['waifu', 'Your favorite character.'],
+    ['anime', 'Japanese animation.'],
+    ['neon', 'A light Capri loves.'], ['circuit', 'The signal travels here.'], ['mask', 'It hides an identity.'], ['star', 'It shines far away.'], ['pixel', 'A tiny screen dot.']],
+  fr: [
+    ['netrunner', 'Il pirate les réseaux depuis son crâne.'],
+    ['cyberdeck', 'Ton matériel pour entrer dans le réseau.'],
+    ['sandevistan', 'Accélère le monde autour de toi.'],
+    ['monofilament', 'Un fil si fin qu’il coupe tout.'],
+    ['cyberpsychose', 'Ce qui arrive quand l’implant gagne.'],
+    ['braindance', 'Enregistrement de sensations à revivre.'],
+    ['implant', 'Tu le portes sous la peau.'],
+    ['hack', 'Entrer là où tu ne devrais pas.'],
+    ['arasaka', 'La mégacorp qui dirige la ville.'],
+    ['maelstrom', 'Un gang de Night City.'],
+    ['choomba', 'Un pote de la rue, pour de vrai.'],
+    ['eddies', 'Ce que tu gagnes et dépenses en ville.'],
+    ['nightcity', 'La ville qui ne dort jamais.'],
+    ['lucy', 'Une netrunneuse qui rêve de la lune.'],
+    ['david', 'Un mercenaire au grand cœur.'],
+    ['rebecca', 'Une tireuse à la grande gueule.'],
+    ['kiwi', 'Une amie de l’équipe.'],
+    ['mantis', 'Des lames au bout des bras.'],
+    ['naruto', 'Un ninja qui rêve d’être Hokage.'],
+    ['rasengan', 'Une sphère de chakra qui tourne.'],
+    ['sharingan', 'Un œil qui copie les techniques.'],
+    ['hokage', 'Le chef du village.'],
+    ['goku', 'Un Saiyan qui ne lâche jamais.'],
+    ['kamehameha', 'Une vague d’énergie des mains.'],
+    ['luffy', 'Veut devenir le Roi des pirates.'],
+    ['nakama', 'Des compagnons de route.'],
+    ['titan', 'Un géant derrière le mur.'],
+    ['epee', 'La lame d’un bretteur.'],
+    ['evangelion', 'Un mecha piloté par des enfants.'],
+    ['shinji', 'Un pilote qui doute beaucoup.'],
+    ['deathnote', 'Un carnet qui tue avec un nom.'],
+    ['kira', 'Le justicier du carnet.'],
+    ['ghibli', 'Le studio de Miyazaki.'],
+    ['totoro', 'Un gros esprit de la forêt, tout doux.'],
+    ['pikachu', 'Une souris jaune électrique.'],
+    ['tanjiro', 'Un chasseur de démons à cicatrice.'],
+    ['nezuko', 'Une sœur devenue démon.'],
+    ['demon', 'Une créature de la nuit qui te traque.'],
+    ['otaku', 'Fan de tout ce qui est japonais.'],
+    ['senpai', 'Celui qui est là depuis plus longtemps.'],
+    ['kawaii', 'Trop mignon pour résister.'],
+    ['manga', 'Une bande dessinée japonaise.'],
+    ['waifu', 'Ton personnage préféré.'],
+    ['anime', 'Dessins animés japonais.'],
+    ['neon', 'Une lumière que Capri adore.'], ['circuit', 'Le signal passe par ici.'], ['masque', 'Il cache une identité.'], ['etoile', 'Elle brille au loin.'], ['pixel', 'Un petit point de l’écran.']],
+  pt: [
+    ['netrunner', 'Invade redes com a própria mente.'],
+    ['cyberdeck', 'Seu equipamento para invadir a rede.'],
+    ['sandevistan', 'Acelera o mundo ao seu redor.'],
+    ['monofilamento', 'Um fio tão fino que corta tudo.'],
+    ['ciberpsicose', 'O que acontece quando o implante vence.'],
+    ['braindance', 'Gravação de sensações para reviver.'],
+    ['implante', 'Você carrega sob a pele.'],
+    ['hack', 'Entrar onde você não deveria.'],
+    ['arasaka', 'A megacorp que manda na cidade.'],
+    ['maelstrom', 'Gangue de Night City.'],
+    ['choomba', 'Amigo de rua, de verdade.'],
+    ['eddies', 'O que você ganha e gasta na cidade.'],
+    ['nightcity', 'A cidade que nunca dorme.'],
+    ['lucy', 'Netrunner que sonha com a lua.'],
+    ['david', 'Mercenário de coração grande.'],
+    ['rebecca', 'Pistoleira de língua afiada.'],
+    ['kiwi', 'Amiga da equipe.'],
+    ['mantis', 'Lâminas nos braços.'],
+    ['naruto', 'Ninja que quer ser Hokage.'],
+    ['rasengan', 'Esfera de chakra que gira.'],
+    ['sharingan', 'Olho que copia técnicas.'],
+    ['hokage', 'O líder da vila.'],
+    ['goku', 'Saiyajin que nunca desiste.'],
+    ['kamehameha', 'Onda de energia das mãos.'],
+    ['luffy', 'Quer ser o Rei dos Piratas.'],
+    ['nakama', 'Companheiros de viagem.'],
+    ['titan', 'Gigante atrás do muro.'],
+    ['espada', 'Lâmina de espadachim.'],
+    ['evangelion', 'Robô pilotado por crianças.'],
+    ['shinji', 'Piloto que duvida demais.'],
+    ['deathnote', 'Caderno que mata com um nome.'],
+    ['kira', 'Justiceiro do caderno.'],
+    ['ghibli', 'Estúdio do Miyazaki.'],
+    ['totoro', 'Espírito da floresta, gordo e peludo.'],
+    ['pikachu', 'Ratinho elétrico e amarelo.'],
+    ['tanjiro', 'Caçador de demônios com cicatriz.'],
+    ['nezuko', 'Irmã que virou demônio.'],
+    ['demonio', 'Ser da noite que te persegue.'],
+    ['otaku', 'Fã de tudo que é japonês.'],
+    ['senpai', 'Quem chegou antes de você.'],
+    ['kawaii', 'Fofo a ponto de desarmar.'],
+    ['manga', 'Quadrinho japonês.'],
+    ['waifu', 'Seu personagem favorito.'],
+    ['anime', 'Desenhos animados japoneses.'],
+    ['neon', 'Uma luz que Capri adora.'], ['circuito', 'O sinal passa por aqui.'], ['mascara', 'Esconde uma identidade.'], ['estrela', 'Brilha lá longe.'], ['pixel', 'Um pontinho da tela.']],
+  ru: [['neon', 'Свет, который любит Капри.'], ['kontur', 'По нему идёт сигнал.'], ['maska', 'Скрывает личность.'], ['zvezda', 'Сияет далеко.'], ['piksel', 'Маленькая точка экрана.']],
+  vi: [
+    ['netrunner', 'Xâm nhập mạng bằng đầu óc.'],
+    ['cyberdeck', 'Thiết bị để xâm nhập mạng.'],
+    ['sandevistan', 'Làm bạn nhanh hơn cả thế giới.'],
+    ['monofilament', 'Sợi dây mảnh đến mức cắt được mọi thứ.'],
+    ['braindance', 'Ghi lại cảm giác của người khác.'],
+    ['cayghep', 'Thứ bạn mang dưới da.'],
+    ['hack', 'Vào nơi bạn không nên vào.'],
+    ['arasaka', 'Tập đoàn lớn điều hành thành phố.'],
+    ['maelstrom', 'Băng nhóm ở Night City.'],
+    ['choomba', 'Bạn đường phố, thật sự.'],
+    ['eddies', 'Tiền kiếm được và tiêu ở thành phố.'],
+    ['nightcity', 'Thành phố không bao giờ ngủ.'],
+    ['lucy', 'Hacker mơ về mặt trăng.'],
+    ['david', 'Lính đánh thuê trái tim lớn.'],
+    ['mantis', 'Lưỡi dao trên tay.'],
+    ['naruto', 'Ninja muốn thành Hokage.'],
+    ['rasengan', 'Quả cầu chakra xoay tròn.'],
+    ['sharingan', 'Mắt sao chép kỹ thuật.'],
+    ['hokage', 'Người đứng đầu làng.'],
+    ['goku', 'Saiyan không bao giờ bỏ cuộc.'],
+    ['kamehameha', 'Luồng năng lượng từ tay.'],
+    ['luffy', 'Muốn thành Vua Hải Tặc.'],
+    ['nakama', 'Những người bạn đồng hành.'],
+    ['titan', 'Người khổng lồ sau bức tường.'],
+    ['kiem', 'Lưỡi kiếm của kiếm sĩ.'],
+    ['evangelion', 'Robot do trẻ em lái.'],
+    ['shinji', 'Phi công hay do dự.'],
+    ['deathnote', 'Cuốn sổ giết người bằng tên.'],
+    ['kira', 'Người phán xét trong sổ.'],
+    ['totoro', 'Thần rừng to và lông xù.'],
+    ['pikachu', 'Chuột điện màu vàng.'],
+    ['tanjiro', 'Thợ săn quỷ có vết sẹo.'],
+    ['nezuko', 'Em gái hóa thành quỷ.'],
+    ['quy', 'Sinh vật đêm săn bạn.'],
+    ['otaku', 'Fan mọi thứ của Nhật.'],
+    ['senpai', 'Người đi trước bạn.'],
+    ['kawaii', 'Dễ thương đến mức đánh gục.'],
+    ['manga', 'Truyện tranh Nhật.'],
+    ['waifu', 'Nhân vật yêu thích của bạn.'],
+    ['anime', 'Phim hoạt hình Nhật.'],
+    ['neon', 'Ánh sáng Capri thích.'], ['mach', 'Tín hiệu đi qua đây.'], ['matna', 'Nó che giấu danh tính.'], ['ngoisao', 'Tỏa sáng ở xa.'], ['pixel', 'Một chấm nhỏ trên màn hình.']],
+  ja: [['neon', 'カプリが好きな光。'], ['kairo', '信号が通る道。'], ['mask', '正体を隠すもの。'], ['hoshi', '遠くで輝くもの。'], ['pixel', '画面の小さな点。']],
+  de: [
+    ['netrunner', 'Hackt Netze mit dem eigenen Kopf.'],
+    ['cyberdeck', 'Dein Gerät für das Netz.'],
+    ['sandevistan', 'Beschleunigt die Welt um dich herum.'],
+    ['monofilament', 'Ein Draht, der alles durchschneidet.'],
+    ['cyberpsychose', 'Wenn das Implantat gewinnt.'],
+    ['braindance', 'Aufnahme fremder Sinneseindrücke.'],
+    ['implantat', 'Trägst du unter der Haut.'],
+    ['hack', 'Rein, wo du nicht sollst.'],
+    ['arasaka', 'Der Megakonzern, der die Stadt regiert.'],
+    ['maelstrom', 'Gang aus Night City.'],
+    ['choomba', 'Ein Kumpel von der Straße.'],
+    ['eddies', 'Was du in der Stadt verdienst und ausgibst.'],
+    ['nightcity', 'Die Stadt, die nie schläft.'],
+    ['lucy', 'Netrunnerin, die vom Mond träumt.'],
+    ['david', 'Söldner mit großem Herz.'],
+    ['rebecca', 'Schützin mit großer Klappe.'],
+    ['kiwi', 'Eine Freundin aus dem Team.'],
+    ['mantis', 'Klingen an den Armen.'],
+    ['naruto', 'Ninja, der Hokage werden will.'],
+    ['rasengan', 'Eine kreisende Chakra-Kugel.'],
+    ['sharingan', 'Ein Auge, das Techniken kopiert.'],
+    ['hokage', 'Der Anführer des Dorfes.'],
+    ['goku', 'Ein Saiyajin, der nie aufgibt.'],
+    ['kamehameha', 'Energiewelle aus den Händen.'],
+    ['luffy', 'Will der Piratenkönig werden.'],
+    ['nakama', 'Gefährten auf der Reise.'],
+    ['titan', 'Ein Riese hinter der Mauer.'],
+    ['schwert', 'Klinge eines Schwertkämpfers.'],
+    ['evangelion', 'Mecha, gesteuert von Kindern.'],
+    ['shinji', 'Ein Pilot, der zweifelt.'],
+    ['deathnote', 'Ein Heft, das mit Namen tötet.'],
+    ['kira', 'Der Richter aus dem Heft.'],
+    ['ghibli', 'Miyazakis Studio.'],
+    ['totoro', 'Gewaltiger, flauschiger Waldgeist.'],
+    ['pikachu', 'Gelbe elektrische Maus.'],
+    ['tanjiro', 'Dämonenjäger mit Narbe.'],
+    ['nezuko', 'Schwester, die zum Dämon wurde.'],
+    ['damon', 'Nachtwesen, das dich jagt.'],
+    ['otaku', 'Fan von allem Japanischen.'],
+    ['senpai', 'Der, der vor dir da war.'],
+    ['kawaii', 'So süß, dass es entwaffnet.'],
+    ['manga', 'Japanischer Comic.'],
+    ['waifu', 'Dein Lieblingscharakter.'],
+    ['anime', 'Japanische Zeichentrickserie.'],
+    ['neon', 'Ein Licht, das Capri liebt.'], ['schaltkreis', 'Hier reist das Signal.'], ['maske', 'Sie verbirgt eine Identität.'], ['stern', 'Er leuchtet weit weg.'], ['pixel', 'Ein kleiner Bildschirmpunkt.']],
+  it: [
+    ['netrunner', 'Entra nelle reti con la testa.'],
+    ['cyberdeck', 'Il tuo strumento per la rete.'],
+    ['sandevistan', 'Accelera il mondo intorno a te.'],
+    ['monofilamento', 'Un filo così sottile da tagliare tutto.'],
+    ['ciberpsicosi', 'Succede quando l’impianto vince.'],
+    ['braindance', 'Registrazione di sensazioni da rivivere.'],
+    ['impianto', 'Lo porti sotto pelle.'],
+    ['hack', 'Entrare dove non dovresti.'],
+    ['arasaka', 'La megacorp che comanda la città.'],
+    ['maelstrom', 'Una gang di Night City.'],
+    ['choomba', 'Amico di strada, quello vero.'],
+    ['eddies', 'Quello che guadagni e spendi in città.'],
+    ['nightcity', 'La città che non dorme mai.'],
+    ['lucy', 'Netrunner che sogna la luna.'],
+    ['david', 'Mercenario dal cuore grande.'],
+    ['rebecca', 'Pistolera dalla lingua lunga.'],
+    ['kiwi', 'Un’amica della squadra.'],
+    ['mantis', 'Lame sulle braccia.'],
+    ['naruto', 'Ninja che vuole diventare Hokage.'],
+    ['rasengan', 'Sfera di chakra che gira.'],
+    ['sharingan', 'Occhio che copia le tecniche.'],
+    ['hokage', 'Il capo del villaggio.'],
+    ['goku', 'Saiyan che non si arrende mai.'],
+    ['kamehameha', 'Onda di energia dalle mani.'],
+    ['luffy', 'Vuole diventare il Re dei pirati.'],
+    ['nakama', 'Compagni di viaggio.'],
+    ['titan', 'Gigante dietro il muro.'],
+    ['spada', 'Lama dello spadaccino.'],
+    ['evangelion', 'Mecha guidato da ragazzi.'],
+    ['shinji', 'Pilota che dubita troppo.'],
+    ['deathnote', 'Quaderno che uccide con un nome.'],
+    ['kira', 'Il giustiziere del quaderno.'],
+    ['ghibli', 'Lo studio di Miyazaki.'],
+    ['totoro', 'Spirito del bosco, grosso e peloso.'],
+    ['pikachu', 'Topo elettrico e giallo.'],
+    ['tanjiro', 'Cacciatore di demoni con la cicatrice.'],
+    ['nezuko', 'Sorella diventata demone.'],
+    ['demone', 'Creatura della notte che ti caccia.'],
+    ['otaku', 'Fan di tutto ciò che è giapponese.'],
+    ['senpai', 'Chi è arrivato prima di te.'],
+    ['kawaii', 'Così carino da disarmarti.'],
+    ['manga', 'Fumetto giapponese.'],
+    ['waifu', 'Il tuo personaggio preferito.'],
+    ['anime', 'Cartoni animati giapponesi.'],
+    ['neon', 'Una luce che Capri adora.'], ['circuito', 'Qui viaggia il segnale.'], ['maschera', 'Nasconde un’identità.'], ['stella', 'Brilla lontano.'], ['pixel', 'Un piccolo punto dello schermo.']],
+};
+const HANGMAN_TEXT = {
+  es: { name: 'Ahorcado', how: 'Adivina la palabra antes de quedarte sin intentos.', hint: 'Pista', lives: 'Intentos', score: 'Puntos', win: 'Bien jugado. La palabra era', lose: 'Te quedaste sin intentos. Era', used: 'Usadas' },
+  en: { name: 'Hangman', how: 'Guess the word before you run out of tries.', hint: 'Hint', lives: 'Tries', score: 'Score', win: 'Nice. The word was', lose: 'Out of tries. It was', used: 'Used' },
+  fr: { name: 'Pendu', how: 'Trouve le mot avant de perdre tes essais.', hint: 'Indice', lives: 'Essais', score: 'Score', win: 'Bien joué. Le mot était', lose: 'Plus d’essais. C’était', used: 'Utilisées' },
+  pt: { name: 'Forca', how: 'Adivinhe a palavra antes de acabar as tentativas.', hint: 'Dica', lives: 'Tentativas', score: 'Pontos', win: 'Boa. A palavra era', lose: 'Acabaram as tentativas. Era', used: 'Usadas' },
+  ru: { name: 'Виселица', how: 'Угадай слово, пока не кончились попытки.', hint: 'Подсказка', lives: 'Попытки', score: 'Очки', win: 'Отлично. Слово было', lose: 'Попытки закончились. Это было', used: 'Использованы' },
+  vi: { name: 'Treo cổ', how: 'Đoán từ trước khi hết lượt.', hint: 'Gợi ý', lives: 'Lượt', score: 'Điểm', win: 'Hay lắm. Từ là', lose: 'Hết lượt. Từ là', used: 'Đã dùng' },
+  ja: { name: 'ハングマン', how: '残りの回数がなくなる前に言葉を当てよう。', hint: 'ヒント', lives: '回数', score: 'スコア', win: 'いいね。答えは', lose: '回数切れ。答えは', used: '使用済み' },
+  de: { name: 'Galgenmännchen', how: 'Errate das Wort, bevor die Versuche ausgehen.', hint: 'Tipp', lives: 'Versuche', score: 'Punkte', win: 'Gut gespielt. Das Wort war', lose: 'Keine Versuche mehr. Es war', used: 'Benutzt' },
+  it: { name: 'Impiccato', how: 'Indovina la parola prima di finire i tentativi.', hint: 'Indizio', lives: 'Tentativi', score: 'Punti', win: 'Brava. La parola era', lose: 'Tentativi finiti. Era', used: 'Usate' },
+};
+const gameText = (id) => HANGMAN_TEXT[lang]?.[id] || HANGMAN_TEXT.es[id];
+Object.assign(W, { hangman: gameText('name'), hangmanHow: gameText('how') });
+const TETRIS_TEXT = {
+  es: { name: 'Tetris', how: 'Completa líneas. Usa botones o teclado.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Nivel', score: 'Puntos', over: 'Fin de partida' },
+  en: { name: 'Tetris', how: 'Clear lines. Use buttons or keyboard.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Level', score: 'Score', over: 'Game over' },
+  fr: { name: 'Tetris', how: 'Fais des lignes. Utilise les boutons ou le clavier.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Niveau', score: 'Score', over: 'Fin de partie' },
+  pt: { name: 'Tetris', how: 'Complete linhas. Use botões ou teclado.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Nível', score: 'Pontos', over: 'Fim de jogo' },
+  ru: { name: 'Тетрис', how: 'Собирай линии. Используй кнопки или клавиатуру.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Уровень', score: 'Очки', over: 'Игра окончена' },
+  vi: { name: 'Tetris', how: 'Xóa hàng. Dùng nút hoặc bàn phím.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Cấp', score: 'Điểm', over: 'Hết ván' },
+  ja: { name: 'テトリス', how: 'ラインを消そう。ボタンかキーボードで操作。', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'レベル', score: 'スコア', over: 'ゲームオーバー' },
+  de: { name: 'Tetris', how: 'Vervollständige Reihen. Nutze Tasten oder Tastatur.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Level', score: 'Punkte', over: 'Spiel vorbei' },
+  it: { name: 'Tetris', how: 'Completa le righe. Usa pulsanti o tastiera.', left: '◀', right: '▶', drop: '▼', rotate: '↻', level: 'Livello', score: 'Punti', over: 'Partita finita' },
+};
+const tetrisText = TETRIS_TEXT[lang] || TETRIS_TEXT.es;
+Object.assign(W, { tetris: tetrisText.name, tetrisHow: tetrisText.how });
+const PINBALL_TEXT = {
+  es: { name: 'Pinball', how: 'Mueve las paletas y mantén la bola en juego.', left: '◀', right: '▶', score: 'Puntos', over: 'Fin de partida' },
+  en: { name: 'Pinball', how: 'Move the flippers and keep the ball alive.', left: '◀', right: '▶', score: 'Score', over: 'Game over' },
+  fr: { name: 'Flipper', how: 'Bouge les palettes et garde la bille en jeu.', left: '◀', right: '▶', score: 'Score', over: 'Fin de partie' },
+  pt: { name: 'Pinball', how: 'Mova as palhetas e mantenha a bola em jogo.', left: '◀', right: '▶', score: 'Pontos', over: 'Fim de jogo' },
+  ru: { name: 'Пинбол', how: 'Двигай ракетками и не дай шару упасть.', left: '◀', right: '▶', score: 'Очки', over: 'Игра окончена' },
+  vi: { name: 'Pinball', how: 'Điều khiển thanh gạt và giữ bóng trong bàn.', left: '◀', right: '▶', score: 'Điểm', over: 'Hết ván' },
+  ja: { name: 'ピンボール', how: 'フリッパーを動かしてボールを守ろう。', left: '◀', right: '▶', score: 'スコア', over: 'ゲームオーバー' },
+  de: { name: 'Pinball', how: 'Bewege die Flipper und halte den Ball im Spiel.', left: '◀', right: '▶', score: 'Punkte', over: 'Spiel vorbei' },
+  it: { name: 'Pinball', how: 'Muovi le palette e tieni la palla in gioco.', left: '◀', right: '▶', score: 'Punti', over: 'Partita finita' },
+};
+const pinballText = PINBALL_TEXT[lang] || PINBALL_TEXT.es;
+Object.assign(W, { pinball: pinballText.name, pinballHow: pinballText.how });
+// Minecraft is a workspace, not another minigame. Keep its entry localized here so
+// Android, desktop and the future iOS WebView use exactly the same strings.
+const MINECRAFT_LABELS = {
+  es: ['Minecraft', 'Crea y organiza addons de Bedrock'], en: ['Minecraft', 'Create and manage Bedrock addons'],
+  fr: ['Minecraft', 'Crée et organise tes addons Bedrock'], pt: ['Minecraft', 'Crie e organize addons de Bedrock'],
+  ru: ['Minecraft', 'Создавай и храни аддоны Bedrock'], vi: ['Minecraft', 'Tạo và quản lý addon Bedrock'],
+  ja: ['Minecraft', 'Bedrock アドオンを作成・管理'], de: ['Minecraft', 'Bedrock-Add-ons erstellen und verwalten'],
+  it: ['Minecraft', 'Crea e organizza addon Bedrock'],
+};
+[W.minecraft, W.minecraftHow] = MINECRAFT_LABELS[lang] || MINECRAFT_LABELS.es;
 const fill = (s) => s.replace(/\{name\}/g, you || ({ en: 'you', ru: 'ты', fr: 'toi', pt: 'você', vi: 'bạn', ja: 'あなた', de: 'du', it: 'tu' }[lang] || 'tú')).replace(/,\s*(tú|you|toi|você|ты|bạn|あなた|du|tu)([.!?])/i, '$2');
 
 // her face and her line, at the top
@@ -548,25 +934,42 @@ const played = (game, result) => {
 // ---------- the menu ----------
 const stage = $('#stage');
 const GAMES = [
-  { id: 'chess', icon: '♞', how: 'chessHow', run: chess },
-  { id: 'mines', icon: '✹', how: 'minesHow', run: mines },
-  { id: 'cards', icon: '♠', how: 'cardsHow', run: cards },
-  { id: 'ttt', icon: '✕', how: 'tttHow', run: ttt },
-  { id: 'pong', icon: '◐', how: 'pongHow', run: pong },
-  { id: 'rps', icon: '✊', how: 'rpsHow', run: rps },
-  { id: 'c4', icon: '◉', how: 'c4How', run: connect4 },
-  { id: 'memo', icon: '▣', how: 'memoHow', run: memory },
-  { id: 'simon', icon: '◈', how: 'simonHow', run: sequence },
-  { id: 'react', icon: '⚡', how: 'reactHow', run: reflexes },
-  { id: 'guess', icon: '#', how: 'guessHow', run: guessNumber },
-  { id: 'hilo', icon: '⇅', how: 'hiloHow', run: higherLower },
-  { id: 'gifts', icon: '✦', how: 'giftsHow', run: giftCatch },
-  { id: 'merge', icon: '▦', how: 'mergeHow', run: mergeGame },
-  { id: 'dice', icon: '⚄', how: 'diceHow', run: diceRace },
-  { id: 'hack', icon: '⌬', how: 'hackHow', run: hackGame },
-  { id: 'snake', icon: '∿', how: 'snakeHow', run: snakeGame },
-  { id: 'lights', icon: '☼', how: 'lightsHow', run: lightsGame },
+  { id: 'chess', icon: 'pawn', how: 'chessHow', run: chess },
+  { id: 'mines', icon: 'bomb', how: 'minesHow', run: mines },
+  { id: 'cards', icon: 'spade', how: 'cardsHow', run: cards },
+  { id: 'ttt', icon: 'grid', how: 'tttHow', run: ttt },
+  { id: 'pong', icon: 'paddle', how: 'pongHow', run: pong },
+  { id: 'rps', icon: 'fist', how: 'rpsHow', run: rps },
+  { id: 'c4', icon: 'ring', how: 'c4How', run: connect4 },
+  { id: 'memo', icon: 'cards', how: 'memoHow', run: memory },
+  { id: 'simon', icon: 'diamond', how: 'simonHow', run: sequence },
+  { id: 'react', icon: 'bolt', how: 'reactHow', run: reflexes },
+  { id: 'guess', icon: 'hash', how: 'guessHow', run: guessNumber },
+  { id: 'hilo', icon: 'updown', how: 'hiloHow', run: higherLower },
+  { id: 'gifts', icon: 'gift', how: 'giftsHow', run: giftCatch },
+  { id: 'merge', icon: 'quad', how: 'mergeHow', run: mergeGame },
+  { id: 'dice', icon: 'die', how: 'diceHow', run: diceRace },
+  { id: 'hack', icon: 'brackets', how: 'hackHow', run: hackGame },
+  { id: 'snake', icon: 'wave', how: 'snakeHow', run: snakeGame },
+  { id: 'lights', icon: 'sun', how: 'lightsHow', run: lightsGame },
+  { id: 'hangman', icon: 'gallows', how: 'hangmanHow', run: hangman },
+  { id: 'tetris', icon: 'blocks', how: 'tetrisHow', run: tetris },
+  { id: 'pinball', icon: 'pinball', how: 'pinballHow', run: pinball },
+  { id: 'breakout', icon: 'bricks', how: 'breakoutHow', run: breakoutGame },
+  { id: 'flap', icon: 'pillars', how: 'flapHow', run: flapGame },
+  { id: 'sudoku', icon: 'nine', how: 'sudokuHow', run: sudokuGame },
 ];
+// (1.16.0, Emma: "agrupa los minijuegos") the menu's sections, in order; every game of GAMES is in one.
+// Each section folds on a tap (kept on this device); NEW_GAMES carry the NUEVO mark (this version).
+const GROUPS = [
+  { id: 'strategy', title: 'grpStrategy', ids: ['chess', 'c4', 'ttt', 'cards', 'merge'] },
+  { id: 'arcade', title: 'grpArcade', ids: ['pong', 'snake', 'tetris', 'pinball', 'breakout', 'flap', 'gifts'] },
+  { id: 'mind', title: 'grpMind', ids: ['mines', 'memo', 'simon', 'guess', 'hack', 'lights', 'sudoku', 'hangman'] },
+  { id: 'quick', title: 'grpQuick', ids: ['rps', 'dice', 'react', 'hilo'] },
+];
+const NEW_GAMES = new Set(['hangman', 'tetris', 'pinball', 'breakout', 'flap', 'sudoku']);
+const FOLDED_KEY = 'capri.games.folded';
+let folded = (() => { try { return JSON.parse(localStorage.getItem(FOLDED_KEY) || '[]'); } catch { return []; } })();
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
 // Ajedrez tiene seis niveles propios; los demás juegos conservan Fácil/Normal/Difícil.
 let chessLevel = (() => { try { return Math.max(1, Math.min(6, Number(localStorage.getItem('capri.chess.level') || 3))); } catch { return 3; } })();
@@ -580,17 +983,50 @@ function menu() {
   current = null;
   stage.innerHTML = '';
   $('#title').textContent = W.title;
-  const grid = el('div', 'menu');
-  for (const g of GAMES) {
+  const tile = (g) => {
     const b = el('button', 'game');
-    b.append(el('span', 'game__icon', g.icon), el('span', 'game__name', W[g.id]), el('span', 'game__how', W[g.how]));
+    b.append(iconSpan(g.icon, 30, 'game__icon'), el('span', 'game__name', W[g.id]), el('span', 'game__how', W[g.how]));
+    if (NEW_GAMES.has(g.id)) b.append(el('span', 'game__new', W.newTag));
     // your record against her
     const r = record(g.id);
     if (r && (r.you || r.her || r.draw)) b.append(el('span', 'game__rec', `${W.you} ${r.you} · ${W.her} ${r.her}`));
     b.addEventListener('click', () => { buzz(); open(g); });
-    grid.append(b);
+    return b;
+  };
+  stage.append(el('p', 'tag', `// ${W.pick}`));
+  for (const grp of GROUPS) {
+    const shut = folded.includes(grp.id);
+    const sec = el('section', `grp${shut ? ' is-folded' : ''}`);
+    const head = el('button', 'grp__head');
+    const arrow = el('span', 'grp__arrow');
+    arrow.append(CapriIcons.el(shut ? 'chev-right' : 'chev-down', 14));
+    head.append(el('span', 'grp__title', W[grp.title]), el('span', 'grp__count', String(grp.ids.length)), arrow);
+    head.setAttribute('aria-expanded', String(!shut));
+    const body = el('div', 'menu grp__body');
+    for (const id of grp.ids) body.append(tile(GAMES.find((g) => g.id === id)));
+    head.addEventListener('click', () => {
+      buzz();
+      const off = !sec.classList.contains('is-folded');
+      sec.classList.toggle('is-folded', off);
+      arrow.replaceChildren(CapriIcons.el(off ? 'chev-right' : 'chev-down', 14));
+      head.setAttribute('aria-expanded', String(!off));
+      folded = off ? [...new Set([...folded, grp.id])] : folded.filter((x) => x !== grp.id);
+      try { localStorage.setItem(FOLDED_KEY, JSON.stringify(folded)); } catch {}
+    });
+    sec.append(head, body);
+    stage.append(sec);
   }
-  stage.append(el('p', 'tag', `// ${W.pick}`), grid);
+  // Minecraft addons have their own workspace: the generator still lives in chat,
+  // while this screen keeps examples and the local creation history together.
+  if (bridge?.openPage) {
+    const grid = el('div', 'menu');
+    const minecraft = el('button', 'game minecraft-entry');
+    minecraft.append(iconSpan('cube', 30, 'game__icon'), el('span', 'game__name', W.minecraft || 'Minecraft'),
+      el('span', 'game__how', W.minecraftHow || 'Create and manage Bedrock addons'));
+    minecraft.addEventListener('click', () => { buzz(); bridge.openPage('minecraft'); });
+    grid.append(minecraft);
+    stage.append(grid);
+  }
   const lv = el('div', 'levels');
   lv.append(el('span', 'tag', `// ${W.level}`));
   for (const id of ['easy', 'normal', 'hard']) {
@@ -622,14 +1058,14 @@ function open(g) {
   stage.innerHTML = '';
   $('#title').textContent = W[g.id];
   const bar = el('div', 'bar');
-  const back = el('button', 'pill', `‹ ${W.back}`);
+  const back = pill('back', W.back);
   back.addEventListener('click', menu);
-  const again = el('button', 'pill', `↻ ${W.again}`);
+  const again = pill('again', W.again);
   again.addEventListener('click', () => open(g));
   // (1.12.0, community: "no se puede cambiar la dificultad de los juegos": from the Juegos tab you land in
   // the game itself, and the levels were only on the games' menu) the level here too: a tap, the next one,
   // and the game starts again with it
-  const lvl = el('button', 'pill', g.id === 'chess' ? `◆ ${W.level} ${chessLevel}` : `◆ ${W[level]}`);
+  const lvl = pill('sliders', g.id === 'chess' ? `${W.level} ${chessLevel}` : W[level]);
   lvl.addEventListener('click', () => {
     if (g.id === 'chess') {
       chessLevel = chessLevel >= 6 ? 1 : chessLevel + 1;
@@ -777,7 +1213,7 @@ function mines(box) {
     placed = true;
   };
   const info2 = el('div', 'mines__info');
-  const flagBtn = el('button', 'pill', `⚑ ${W.flag}`);
+  const flagBtn = pill('flag', W.flag);
   flagBtn.addEventListener('click', () => { flagging = !flagging; flagBtn.classList.toggle('is-on', flagging); });
   const count = el('span', 'mines__count');
   info2.append(count, flagBtn);
@@ -1984,8 +2420,8 @@ function higherLower(box) {
   info.append(streakS, el('span', '', fillN(W.goalN, goal)));
   const row = el('div', 'cards__row hilo');
   const acts = el('div', 'cards__acts');
-  const up = el('button', 'pill pill--big', `▲ ${W.higher}`);
-  const down = el('button', 'pill pill--big', `▼ ${W.lower}`);
+  const up = pill('up', W.higher, 'pill pill--big');
+  const down = pill('down', W.lower, 'pill pill--big');
   acts.append(up, down);
   box.append(info, row, acts);
   let card = draw(), streak = 0, over = false;
@@ -2259,7 +2695,7 @@ function diceRace(box) {
   big.append(die);
   const turnS = el('div', 'dice__turn', `${W.turnPts} 0`);
   const acts = el('div', 'cards__acts');
-  const rollB = el('button', 'pill pill--big', `⚄ ${W.roll}`);
+  const rollB = pill('die', W.roll, 'pill pill--big');
   const holdB = el('button', 'pill pill--big', W.stand);
   acts.append(rollB, holdB);
   box.append(info, goalL, big, turnS, acts);
@@ -2370,6 +2806,148 @@ fr: { hack: 'Piratage', hackHow: 'Déchiffre le code à 4 symboles. ● bien pla
     lightsGo: ['Spegnile tutte.', 'Pensa prima di toccare.', 'Un puzzle di luci. Facile… o no.'], lightsNear: ['Quasi tutte spente.', 'Ci sei quasi, {name}.', 'Ancora una e finito.'], lightsLose: ['Nessuna mossa. Restano {n} luci accese.', 'Finito. Ancora {n} accese.'] },
 };
 Object.assign(W, W_115[lang] || W_115.es);
+
+// (1.16.0, Emma: "agrupa los minijuegos, añade 3 más") the menu's sections and Rompe-muros, Vuelo neón, Sudoku mini.
+// {n} and {name} are filled in as in the other games.
+const W_116 = {
+  es: {
+    grpStrategy: 'Estrategia y mesa', grpArcade: 'Arcade y reflejos', grpMind: 'Mente y lógica', grpQuick: 'Rápidos y azar', newTag: 'NUEVO',
+    breakout: 'Rompe-muros', breakoutHow: 'Mueve la pala con el dedo. Tres vidas, tres niveles.',
+    flap: 'Vuelo neón', flapHow: 'Toca para subir y pasa entre las torres. Sin chocar.',
+    sudoku: 'Sudoku mini', sudokuHow: 'Un 6×6 con una sola solución. Completa filas, columnas y bloques de 2×3.',
+    brLives: 'Vidas', brStage: 'Nivel', points: 'Puntos',
+    brGo: ['A romper.', 'Tres niveles. Que no se te caiga la bola.', 'Mueve bien esa pala, {name}.'],
+    brLost: ['Se cayó la bola. Quedan {n}.', 'Ups, sin pala. Vidas: {n}.'],
+    brWon: ['Muro destruido. Ganaste, {name}.', 'Tres niveles… lo admito, buena.'],
+    flapTowers: 'Torres', flapGo: ['Vuela si puedes.', 'Un toque, una subida. Cuidado con la gravedad.', 'Entre las torres, {name}.'],
+    flapCrash: ['Te estrellaste tras {n} torres.', 'Choque. Pasaste {n} torres.'], flapWon: ['Doce torres. Eres buena… o bueno.', 'Llegaste a la meta. Pasas.'],
+    sdNotes: 'Notas', sdCheck: 'Comprobar', sdHint: 'Pista', sdErase: 'Borrar',
+    sdGo: ['Tu turno, con lápiz.', 'Un puzzle nuevo. Piensa por bloques.', 'Esta sí la tienes, {name}.'],
+    sdWrong: ['Hay {n} casillas mal.', 'Revisa: {n} casillas no encajan.'], sdRight: ['Todo bien hasta ahora.', 'Va bien. Sigue.'],
+    sdHinted: ['Te di una casilla. No es trampa, es ayuda.', 'Pista puesta.'], sdWon: ['Resuelto. Me sorprende, {name}.', 'Sudoku completo. ¿Otra?'],
+  },
+  en: {
+    grpStrategy: 'Strategy and tabletop', grpArcade: 'Arcade and reflexes', grpMind: 'Mind and logic', grpQuick: 'Quick and luck', newTag: 'NEW',
+    breakout: 'Breakout', breakoutHow: 'Drag the paddle with your finger. Three lives, three stages.',
+    flap: 'Neon flight', flapHow: 'Tap to lift off and slip between the towers. Don’t crash.',
+    sudoku: 'Mini sudoku', sudokuHow: 'A 6×6 with one solution. Fill rows, columns and 2×3 blocks.',
+    brLives: 'Lives', brStage: 'Stage', points: 'Points',
+    brGo: ['Let’s break some walls.', 'Three stages. Keep the ball up.', 'Steer well, {name}.'],
+    brLost: ['Ball lost. {n} left.', 'Missed it. Lives: {n}.'], brWon: ['Wall down. You win, {name}.', 'Three stages… fine, that was good.'],
+    flapTowers: 'Towers', flapGo: ['Fly if you can.', 'One tap, one lift. Mind the gravity.', 'Between the towers, {name}.'],
+    flapCrash: ['You crashed after {n} towers.', 'Crash. You passed {n} towers.'], flapWon: ['Twelve towers. Not bad.', 'You reached the goal. You pass.'],
+    sdNotes: 'Notes', sdCheck: 'Check', sdHint: 'Hint', sdErase: 'Erase',
+    sdGo: ['Your turn, pencil in hand.', 'New puzzle. Think in blocks.', 'You’ve got this, {name}.'],
+    sdWrong: ['{n} cells are wrong.', 'Check it: {n} cells don’t fit.'], sdRight: ['All good so far.', 'Going well. Keep going.'],
+    sdHinted: ['I gave you one cell. Not cheating, just help.', 'Hint placed.'], sdWon: ['Solved. Surprised, {name}.', 'Sudoku complete. Again?'],
+  },
+  fr: {
+    grpStrategy: 'Stratégie et table', grpArcade: 'Arcade et réflexes', grpMind: 'Esprit et logique', grpQuick: 'Rapide et hasard', newTag: 'NOUVEAU',
+    breakout: 'Casse-briques', breakoutHow: 'Glisse la raquette avec ton doigt. Trois vies, trois niveaux.',
+    flap: 'Vol néon', flapHow: 'Touche pour remonter et passe entre les tours. Sans t’écraser.',
+    sudoku: 'Sudoku mini', sudokuHow: 'Un 6×6 à solution unique. Complète lignes, colonnes et blocs 2×3.',
+    brLives: 'Vies', brStage: 'Niveau', points: 'Points',
+    brGo: ['On casse les briques.', 'Trois niveaux. Garde la balle en l’air.', 'Bien dirigé, {name}.'],
+    brLost: ['Balle perdue. Il en reste {n}.', 'Raté. Vies : {n}.'], brWon: ['Mur détruit. Tu gagnes, {name}.', 'Trois niveaux… bon, c’était bien.'],
+    flapTowers: 'Tours', flapGo: ['Vole si tu peux.', 'Un tap, une envolée. Attention à la gravité.', 'Entre les tours, {name}.'],
+    flapCrash: ['Écrasé après {n} tours.', 'Crash. {n} tours passées.'], flapWon: ['Douze tours. Pas mal.', 'But atteint. Passé.'],
+    sdNotes: 'Notes', sdCheck: 'Vérifier', sdHint: 'Indice', sdErase: 'Effacer',
+    sdGo: ['À toi, crayon en main.', 'Nouveau puzzle. Réfléchis par blocs.', 'Tu peux le faire, {name}.'],
+    sdWrong: ['{n} cases fausses.', 'Vérifie : {n} cases ne vont pas.'], sdRight: ['Tout va bien jusqu’ici.', 'Ça avance. Continue.'],
+    sdHinted: ['Je t’ai donné une case. Pas de triche, de l’aide.', 'Indice placé.'], sdWon: ['Résolu. Je suis surprise, {name}.', 'Sudoku fini. Encore ?'],
+  },
+  pt: {
+    grpStrategy: 'Estratégia e mesa', grpArcade: 'Arcade e reflexos', grpMind: 'Mente e lógica', grpQuick: 'Rápidos e sorte', newTag: 'NOVO',
+    breakout: 'Quebra-muros', breakoutHow: 'Arraste a raquete com o dedo. Três vidas, três fases.',
+    flap: 'Voo neon', flapHow: 'Toque para subir e passe entre as torres. Sem bater.',
+    sudoku: 'Sudoku mini', sudokuHow: 'Um 6×6 com solução única. Complete linhas, colunas e blocos 2×3.',
+    brLives: 'Vidas', brStage: 'Fase', points: 'Pontos',
+    brGo: ['Bora quebrar.', 'Três fases. Não deixe a bola cair.', 'Boa direção, {name}.'],
+    brLost: ['A bola caiu. Restam {n}.', 'Escapou. Vidas: {n}.'], brWon: ['Muro destruído. Você venceu, {name}.', 'Três fases… tá, foi bom.'],
+    flapTowers: 'Torres', flapGo: ['Voe se conseguir.', 'Um toque, uma subida. Cuidado com a gravidade.', 'Entre as torres, {name}.'],
+    flapCrash: ['Bati depois de {n} torres.', 'Batida. Você passou {n} torres.'], flapWon: ['Doze torres. Nada mal.', 'Chegou à meta. Passou.'],
+    sdNotes: 'Notas', sdCheck: 'Verificar', sdHint: 'Dica', sdErase: 'Apagar',
+    sdGo: ['Sua vez, com lápis.', 'Puzzle novo. Pense por blocos.', 'Você consegue, {name}.'],
+    sdWrong: ['{n} casas estão erradas.', 'Confira: {n} casas não encaixam.'], sdRight: ['Tudo certo até aqui.', 'Indo bem. Continue.'],
+    sdHinted: ['Dei uma casa. Não é trapaça, é ajuda.', 'Dica colocada.'], sdWon: ['Resolvido. Me surpreendeu, {name}.', 'Sudoku completo. De novo?'],
+  },
+  ru: {
+    grpStrategy: 'Стратегия и настолки', grpArcade: 'Аркады и рефлексы', grpMind: 'Логика и мышление', grpQuick: 'Быстрые и удача', newTag: 'НОВОЕ',
+    breakout: 'Разбей стену', breakoutHow: 'Двигай платформу пальцем. Три жизни, три уровня.',
+    flap: 'Неоновый полёт', flapHow: 'Тапай, чтобы взлететь, и пролетай между башнями. Не разбейся.',
+    sudoku: 'Мини-судоку', sudokuHow: 'Поле 6×6 с одним решением. Заполни строки, столбцы и блоки 2×3.',
+    brLives: 'Жизни', brStage: 'Уровень', points: 'Очки',
+    brGo: ['Давай ломать стену.', 'Три уровня. Не дай шару упасть.', 'Хорошо направляй, {name}.'],
+    brLost: ['Шар потерян. Осталось: {n}.', 'Мимо. Жизней: {n}.'], brWon: ['Стена разрушена. Победа, {name}.', 'Три уровня… ладно, неплохо.'],
+    flapTowers: 'Башни', flapGo: ['Лети, если сможешь.', 'Тап — и взлёт. Следи за гравитацией.', 'Между башнями, {name}.'],
+    flapCrash: ['Удар после {n} башен.', 'Столкновение. Пройдено башен: {n}.'], flapWon: ['Двенадцать башен. Неплохо.', 'Финиш достигнут. Зачёт.'],
+    sdNotes: 'Заметки', sdCheck: 'Проверить', sdHint: 'Подсказка', sdErase: 'Стереть',
+    sdGo: ['Твой ход, с карандашом.', 'Новая головоломка. Думай блоками.', 'У тебя получится, {name}.'],
+    sdWrong: ['Неверных клеток: {n}.', 'Проверь: {n} клеток не сходятся.'], sdRight: ['Пока всё верно.', 'Идёт хорошо. Продолжай.'],
+    sdHinted: ['Я открыла одну клетку. Это не читерство, а помощь.', 'Подсказка поставлена.'], sdWon: ['Решено. Я удивлена, {name}.', 'Судоку готово. Ещё раз?'],
+  },
+  vi: {
+    grpStrategy: 'Chiến thuật & bàn cờ', grpArcade: 'Arcade & phản xạ', grpMind: 'Trí óc & logic', grpQuick: 'Nhanh & may rủi', newTag: 'MỚI',
+    breakout: 'Phá tường', breakoutHow: 'Kéo thanh đỡ bằng ngón tay. Ba mạng, ba màn.',
+    flap: 'Bay neon', flapHow: 'Chạm để bay lên và lách qua các tháp. Đừng va vào.',
+    sudoku: 'Sudoku mini', sudokuHow: 'Lưới 6×6 có một lời giải. Điền hàng, cột và khối 2×3.',
+    brLives: 'Mạng', brStage: 'Màn', points: 'Điểm',
+    brGo: ['Phá tường nào.', 'Ba màn. Giữ bóng bay lên.', 'Điều khiển khéo nhé, {name}.'],
+    brLost: ['Mất bóng. Còn {n}.', 'Hụt rồi. Mạng: {n}.'], brWon: ['Tường đã vỡ. Bạn thắng, {name}.', 'Ba màn… được, giỏi đó.'],
+    flapTowers: 'Tháp', flapGo: ['Bay nếu được nhé.', 'Một chạm, một lần bay. Coi chừng trọng lực.', 'Qua giữa các tháp, {name}.'],
+    flapCrash: ['Va sau {n} tháp.', 'Đâm rồi. Đã qua {n} tháp.'], flapWon: ['Mười hai tháp. Khá đấy.', 'Đến đích rồi. Qua.'],
+    sdNotes: 'Ghi chú', sdCheck: 'Kiểm tra', sdHint: 'Gợi ý', sdErase: 'Xóa',
+    sdGo: ['Đến lượt bạn, cầm bút chì nhé.', 'Đề mới. Nghĩ theo từng khối.', 'Bạn làm được mà, {name}.'],
+    sdWrong: ['{n} ô sai.', 'Xem lại: {n} ô không khớp.'], sdRight: ['Đến giờ vẫn đúng.', 'Tốt đấy. Tiếp tục.'],
+    sdHinted: ['Tôi đã mở một ô. Không gian lận đâu, chỉ là giúp thôi.', 'Đã đặt gợi ý.'], sdWon: ['Xong rồi. Tôi bất ngờ đấy, {name}.', 'Sudoku hoàn thành. Chơi lại không?'],
+  },
+  ja: {
+    grpStrategy: '戦略・ボードゲーム', grpArcade: 'アーケード・反射', grpMind: '頭脳・ロジック', grpQuick: 'スピード・運', newTag: 'NEW',
+    breakout: 'ブロック崩し', breakoutHow: '指でパドルを動かそう。ライフ3つ、3ステージ。',
+    flap: 'ネオンフライト', flapHow: 'タップで浮上して、塔のすき間を抜けよう。ぶつからないで。',
+    sudoku: 'ミニ数独', sudokuHow: '答えが一つだけの6×6。行・列・2×3のブロックを埋めよう。',
+    brLives: 'ライフ', brStage: 'ステージ', points: 'スコア',
+    brGo: ['さあ、壁を壊そう。', '3ステージ。ボールを落とさないでね。', '上手に動かしてね、{name}。'],
+    brLost: ['ボールを落とした。残り{n}。', 'ミス。ライフ: {n}。'], brWon: ['壁を壊したね。クリア、{name}！', '3ステージ…認めるよ、やるじゃない。'],
+    flapTowers: '塔', flapGo: ['飛べるものなら飛んでみて。', 'タップで1回ぶん浮上。重力に注意。', '塔の間を抜けて、{name}。'],
+    flapCrash: ['{n}本の塔の後で墜落。', 'ぶつかった。{n}本の塔を通過。'], flapWon: ['12本の塔、突破。やるね。', 'ゴール！ 合格。'],
+    sdNotes: 'メモ', sdCheck: 'チェック', sdHint: 'ヒント', sdErase: '消す',
+    sdGo: ['鉛筆を持って、どうぞ。', '新しいパズル。ブロックごとに考えて。', 'あなたならできるよ、{name}。'],
+    sdWrong: ['間違いは{n}マス。', '確認して：{n}マスが合わない。'], sdRight: ['ここまでは完璧。', '順調だね。その調子。'],
+    sdHinted: ['1マス教えたよ。ズルじゃなくて、手助けだから。', 'ヒントを置いたよ。'], sdWon: ['解けた。ちょっと驚いた、{name}。', '数独完成。もう一回やる？'],
+  },
+  de: {
+    grpStrategy: 'Strategie & Brett', grpArcade: 'Arcade & Reflexe', grpMind: 'Denken & Logik', grpQuick: 'Schnell & Glück', newTag: 'NEU',
+    breakout: 'Mauer-Brecher', breakoutHow: 'Zieh das Paddel mit dem Finger. Drei Leben, drei Level.',
+    flap: 'Neon-Flug', flapHow: 'Tippen zum Steigen und zwischen den Türmen durch. Nicht crashen.',
+    sudoku: 'Mini-Sudoku', sudokuHow: 'Ein 6×6 mit genau einer Lösung. Fülle Reihen, Spalten und 2×3-Blöcke.',
+    brLives: 'Leben', brStage: 'Level', points: 'Punkte',
+    brGo: ['Los, Mauern kaputt machen.', 'Drei Level. Halt den Ball oben.', 'Gut lenken, {name}.'],
+    brLost: ['Ball verloren. {n} übrig.', 'Daneben. Leben: {n}.'], brWon: ['Mauer weg. Du gewinnst, {name}.', 'Drei Level… okay, das war gut.'],
+    flapTowers: 'Türme', flapGo: ['Flieg, wenn du kannst.', 'Ein Tipp, ein Aufstieg. Vorsicht vor der Schwerkraft.', 'Zwischen den Türmen, {name}.'],
+    flapCrash: ['Nach {n} Türmen abgestürzt.', 'Crash. {n} Türme geschafft.'], flapWon: ['Zwölf Türme. Nicht schlecht.', 'Ziel erreicht. Bestanden.'],
+    sdNotes: 'Notizen', sdCheck: 'Prüfen', sdHint: 'Tipp', sdErase: 'Löschen',
+    sdGo: ['Du bist dran, Bleistift bereit.', 'Neues Rätsel. Denk in Blöcken.', 'Das schaffst du, {name}.'],
+    sdWrong: ['{n} Felder sind falsch.', 'Schau nach: {n} Felder passen nicht.'], sdRight: ['Bisher alles richtig.', 'Läuft gut. Weiter so.'],
+    sdHinted: ['Ich hab dir ein Feld gegeben. Kein Schummeln, nur Hilfe.', 'Tipp gesetzt.'], sdWon: ['Gelöst. Überrascht, {name}.', 'Sudoku fertig. Nochmal?'],
+  },
+  it: {
+    grpStrategy: 'Strategia e tavolo', grpArcade: 'Arcade e riflessi', grpMind: 'Mente e logica', grpQuick: 'Veloci e fortuna', newTag: 'NUOVO',
+    breakout: 'Rompi-muri', breakoutHow: 'Trascina la pala con il dito. Tre vite, tre livelli.',
+    flap: 'Volo neon', flapHow: 'Tocca per salire e passa tra le torri. Senza schiantarti.',
+    sudoku: 'Sudoku mini', sudokuHow: 'Un 6×6 con una sola soluzione. Completa righe, colonne e blocchi 2×3.',
+    brLives: 'Vite', brStage: 'Livello', points: 'Punti',
+    brGo: ['Forza, rompiamo i muri.', 'Tre livelli. Tieni la palla su.', 'Guida bene, {name}.'],
+    brLost: ['Palla persa. Ne restano {n}.', 'Mancata. Vite: {n}.'], brWon: ['Muro distrutto. Hai vinto, {name}.', 'Tre livelli… ok, bella.'],
+    flapTowers: 'Torri', flapGo: ['Vola se ci riesci.', 'Un tocco, una spinta. Attenta alla gravità.', 'Tra le torri, {name}.'],
+    flapCrash: ['Schianto dopo {n} torri.', 'Impatto. Torri passate: {n}.'], flapWon: ['Dodici torri. Niente male.', 'Traguardo raggiunto. Promosso.'],
+    sdNotes: 'Note', sdCheck: 'Controlla', sdHint: 'Indizio', sdErase: 'Cancella',
+    sdGo: ['Tocca a te, con la matita.', 'Nuovo puzzle. Ragiona per blocchi.', 'Ce la fai, {name}.'],
+    sdWrong: ['{n} caselle sbagliate.', 'Controlla: {n} caselle non tornano.'], sdRight: ['Finora è tutto giusto.', 'Va bene. Continua.'],
+    sdHinted: ['Ti ho dato una casella. Non è barare, è aiuto.', 'Indizio messo.'], sdWon: ['Risolto. Mi hai sorpresa, {name}.', 'Sudoku completato. Ancora?'],
+  },
+};
+Object.assign(W, W_116[lang] || W_116.es);
 
 // (1.15.0) Hackeo, Cable neural and Apagón. Plain functions, same conventions as the games in games.js:
 // level, W, el, say, act, played, buzz, stopGame, fillN, pickOne, pick, stillMotion, window.
@@ -2750,6 +3328,523 @@ function lightsGame(box) {
   box.append(info, grid);
   paint();
   say('lightsGo', 'grin');
+}
+
+// 1.16.0 — Ahorcado: one compact, offline word game with a clue and a saved score.
+function hangman(box) {
+  const t = HANGMAN_TEXT[lang] || HANGMAN_TEXT.es;
+  const words = HANGMAN_WORDS[lang] || HANGMAN_WORDS.es;
+  // por longitud según la dificultad: Fácil ≤6, Normal 7–9, Difícil ≥10 (si no hay, todas)
+  const fits = words.filter(([w]) => (level === 'easy' ? w.length <= 6 : level === 'hard' ? w.length >= 10 : w.length >= 7 && w.length <= 9));
+  const [word, clue] = pick(fits.length ? fits : words);
+  const answer = word.toLocaleLowerCase(lang);
+  const guessed = new Set();
+  let lives = 6;
+  let over = false;
+  let score = Number(localStorage.getItem('capri.hangman.score') || 0);
+  const title = el('h2', 'game__headline', t.name);
+  const hint = el('p', 'game__how', clue);
+  const state = el('p', 'hangman__state', `${t.lives}: ${lives} · ${t.score}: ${score}`);
+  const wordEl = el('div', 'hangman__word');
+  const used = el('p', 'hangman__used', `${t.used}: —`);
+  const keys = el('div', 'hangman__keys');
+  const controls = el('div', 'bar');
+  const hintBtn = pill('sparkle', t.hint);
+  const again = pill('again', W.again);
+  controls.append(hintBtn, again);
+  box.append(title, hint, state, wordEl, used, keys, controls);
+  const draw = () => {
+    wordEl.textContent = [...answer].map((c) => guessed.has(c) ? c.toUpperCase() : '＿').join(' ');
+    state.textContent = `${t.lives}: ${lives} · ${t.score}: ${score}`;
+    used.textContent = `${t.used}: ${[...guessed].join(', ') || '—'}`;
+    keys.querySelectorAll('button').forEach((b) => { b.disabled = over || guessed.has(b.dataset.letter); });
+  };
+  const finish = (won) => {
+    if (over) return;
+    over = true;
+    if (won) {
+      score += Math.max(10, lives * 5);
+      localStorage.setItem('capri.hangman.score', String(score));
+      say('youWin', 'grin');
+      played('hangman', 'you');
+      hint.textContent = `${t.win} ${answer.toUpperCase()}.`;
+    } else {
+      say('herWin', 'smug');
+      played('hangman', 'her');
+      hint.textContent = `${t.lose} ${answer.toUpperCase()}.`;
+    }
+    draw();
+  };
+  const guess = (letter) => {
+    if (over || guessed.has(letter)) return;
+    guessed.add(letter);
+    if (!answer.includes(letter)) lives--;
+    if ([...answer].every((c) => guessed.has(c))) finish(true);
+    else if (lives <= 0) finish(false);
+    else draw();
+  };
+  for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
+    const b = el('button', 'pill', letter.toUpperCase());
+    b.dataset.letter = letter;
+    b.addEventListener('click', () => { buzz(); guess(letter); });
+    keys.append(b);
+  }
+  hintBtn.addEventListener('click', () => {
+    if (over) return;
+    const hidden = [...answer].find((c) => !guessed.has(c));
+    if (hidden) guess(hidden);
+    hint.textContent = `${t.hint}: ${clue}`;
+  });
+  again.addEventListener('click', () => open(GAMES.find((g) => g.id === 'hangman')));
+  draw();
+}
+
+// 1.16.0 — small, deterministic Tetris canvas (keyboard and touch), no external assets.
+function tetris(box) {
+  const t = tetrisText;
+  const canvas = el('canvas', 'tetris__canvas');
+  canvas.width = 200; canvas.height = 400;
+  const ctx = canvas.getContext('2d');
+  const status = el('p', 'tetris__status');
+  const controls = el('div', 'tetris__controls');
+  const again = pill('again', W.again);
+  const buttons = [[t.left, 'left'], [t.rotate, 'rotate'], [t.drop, 'drop'], [t.right, 'right']];
+  buttons.forEach(([label, action]) => { const b = el('button', 'pill', label); b.addEventListener('click', () => act(action)); controls.append(b); });
+  box.append(canvas, status, controls, again);
+  const WID = 10, HEI = 20, board = Array.from({ length: HEI }, () => Array(WID).fill(0));
+  const SHAPES = [[[1, 1, 1, 1]], [[1, 1], [1, 1]], [[0, 1, 0], [1, 1, 1]], [[1, 0, 0], [1, 1, 1]], [[0, 0, 1], [1, 1, 1]], [[1, 1, 0], [0, 1, 1]], [[0, 1, 1], [1, 1, 0]]];
+  let piece, x, y, score = 0, level = 1, lines = 0, over = false, timer = 0;
+  const colors = ['#00f0ff', '#f6ec00', '#b56cff', '#ff2052', '#ff8a32', '#36ff7a', '#33aaff'];
+  const rotate = (p) => p[0].map((_, i) => p.map((row) => row[i]).reverse());
+  const collide = (p, px, py) => p.some((row, yy) => row.some((v, xx) => v && (board[py + yy]?.[px + xx] || px + xx < 0 || px + xx >= WID || py + yy >= HEI)));
+  const spawn = () => { piece = SHAPES[Math.floor(Math.random() * SHAPES.length)].map((r) => r.slice()); x = Math.floor((WID - piece[0].length) / 2); y = 0; if (collide(piece, x, y)) end(); };
+  const draw = () => {
+    ctx.fillStyle = '#090a0f'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const cell = canvas.width / WID;
+    ctx.strokeStyle = 'rgba(0,240,255,.12)';
+    for (let i = 0; i <= WID; i++) { ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, canvas.height); ctx.stroke(); }
+    for (let i = 0; i <= HEI; i++) { ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(canvas.width, i * cell); ctx.stroke(); }
+    board.forEach((row, yy) => row.forEach((v, xx) => { if (v) { ctx.fillStyle = colors[v - 1]; ctx.fillRect(xx * cell + 1, yy * cell + 1, cell - 2, cell - 2); } }));
+    if (piece) piece.forEach((row, yy) => row.forEach((v, xx) => { if (v) { ctx.fillStyle = colors[(piece.length + piece[0].length) % colors.length]; ctx.fillRect((x + xx) * cell + 1, (y + yy) * cell + 1, cell - 2, cell - 2); } }));
+    status.textContent = `${t.level}: ${level} · ${t.score}: ${score}${over ? ` · ${t.over}` : ''}`;
+  };
+  const clearLines = () => { let n = 0; for (let yy = HEI - 1; yy >= 0; yy--) if (board[yy].every(Boolean)) { board.splice(yy, 1); board.unshift(Array(WID).fill(0)); n++; yy++; } if (n) { lines += n; score += [0, 100, 300, 500, 800][n] * level; level = Math.min(10, 1 + Math.floor(lines / 10)); } };
+  const lock = () => { piece.forEach((row, yy) => row.forEach((v, xx) => { if (v) board[y + yy][x + xx] = ((piece.length + piece[0].length) % colors.length) + 1; })); clearLines(); spawn(); };
+  const step = () => { if (over) return; if (!collide(piece, x, y + 1)) y++; else lock(); draw(); timer = setTimeout(step, Math.max(90, 650 - level * 55)); };
+  function act(action) {
+    if (over) return;
+    if (action === 'left' && !collide(piece, x - 1, y)) x--;
+    if (action === 'right' && !collide(piece, x + 1, y)) x++;
+    if (action === 'drop') while (!collide(piece, x, y + 1)) y++;
+    if (action === 'rotate') { const r = rotate(piece); if (!collide(r, x, y)) piece = r; }
+    draw();
+  }
+  function end() { over = true; clearTimeout(timer); score = Math.max(score, Number(localStorage.getItem('capri.tetris.score') || 0)); localStorage.setItem('capri.tetris.score', String(score)); say('herWin', 'smug'); played('tetris', 'her'); draw(); }
+  const key = (e) => { const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'drop', ArrowUp: 'rotate', ' ': 'drop' }; if (map[e.key]) { e.preventDefault(); act(map[e.key]); } };
+  window.addEventListener('keydown', key); stopGame = () => { clearTimeout(timer); window.removeEventListener('keydown', key); };
+  again.addEventListener('click', () => open(GAMES.find((g) => g.id === 'tetris')));
+  spawn(); draw(); step();
+}
+
+// 1.16.0 — modest canvas pinball: no images, no physics engine, safe for older phones.
+function pinball(box) {
+  const t = pinballText;
+  const canvas = el('canvas', 'pinball__canvas'); canvas.width = 320; canvas.height = 480;
+  const ctx = canvas.getContext('2d');
+  const status = el('p', 'pinball__status');
+  const controls = el('div', 'pinball__controls');
+  const left = el('button', 'pill', t.left), right = el('button', 'pill', t.right);
+  controls.append(left, right); box.append(canvas, status, controls);
+  let ball = { x: 160, y: 100, vx: 2.1, vy: 1.2 }, score = 0, over = false, raf = 0, leftOn = false, rightOn = false;
+  const flippers = () => ({ l: { x: 78, y: 430, a: leftOn ? -.46 : -.18 }, r: { x: 242, y: 430, a: rightOn ? Math.PI + .46 : Math.PI + .18 } });
+  const set = (which, on) => { if (which === 'l') leftOn = on; else rightOn = on; };
+  [['l', left], ['r', right]].forEach(([which, button]) => { button.addEventListener('pointerdown', () => set(which, true)); button.addEventListener('pointerup', () => set(which, false)); button.addEventListener('pointerleave', () => set(which, false)); });
+  const key = (e) => { if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') { e.preventDefault(); set('l', true); } if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') { e.preventDefault(); set('r', true); } };
+  const keyup = (e) => { if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') set('l', false); if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') set('r', false); };
+  window.addEventListener('keydown', key); window.addEventListener('keyup', keyup);
+  const draw = () => {
+    ctx.fillStyle = '#080a11'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 3; ctx.strokeRect(8, 8, 304, 464);
+    ctx.fillStyle = '#ff2052'; [[80, 115], [240, 170], [145, 210]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill(); });
+    const f = flippers(); ctx.strokeStyle = '#f6ec00'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(f.l.x, f.l.y); ctx.lineTo(f.l.x + Math.cos(f.l.a) * 62, f.l.y + Math.sin(f.l.a) * 62); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(f.r.x, f.r.y); ctx.lineTo(f.r.x + Math.cos(f.r.a) * 62, f.r.y + Math.sin(f.r.a) * 62); ctx.stroke();
+    ctx.fillStyle = '#36ff7a'; ctx.beginPath(); ctx.arc(ball.x, ball.y, 8, 0, Math.PI * 2); ctx.fill();
+    status.textContent = `${t.score}: ${score}${over ? ` · ${t.over}` : ''}`;
+  };
+  const tick = () => {
+    if (over) return;
+    ball.x += ball.vx; ball.y += ball.vy; ball.vy += .045;
+    if (ball.x < 20 || ball.x > 300) { ball.vx *= -1; ball.x = Math.max(20, Math.min(300, ball.x)); }
+    if (ball.y < 20) { ball.vy = Math.abs(ball.vy); score += 5; }
+    [[80, 115], [240, 170], [145, 210]].forEach(([cx, cy]) => { if (Math.hypot(ball.x - cx, ball.y - cy) < 22) { ball.vy = -Math.abs(ball.vy) - .3; ball.vx += (ball.x - cx) * .03; score += 10; } });
+    if (ball.y > 414 && ((leftOn && ball.x < 155) || (rightOn && ball.x > 165))) { ball.vy = -Math.abs(ball.vy) - 1.5; score += 15; }
+    if (ball.y > 475) { over = true; score = Math.max(score, Number(localStorage.getItem('capri.pinball.score') || 0)); localStorage.setItem('capri.pinball.score', String(score)); say('herWin', 'smug'); played('pinball', 'her'); }
+    draw();
+    if (!over && !stillMotion()) raf = requestAnimationFrame(tick);
+  };
+  stopGame = () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', key); window.removeEventListener('keyup', keyup); };
+  draw(); if (!stillMotion()) raf = requestAnimationFrame(tick);
+}
+
+// (1.16.0) Rompe-muros: a paddle you drag (or the arrows), three lives, three stages of bricks. A brick
+// marked 2 takes two hits. The walls, the paddle and the bricks are hitRect() from games-core.js.
+const BREAK_STAGES = [
+  ['11111111', '11111111', '11111111', '11111111'],
+  ['22222222', '12121212', '12121212', '01111110'],
+  ['20202020', '12222221', '21111112', '11111111', '22222222'],
+];
+function breakoutGame(box) {
+  const FW = 320, FH = 440, BR = 6, PW = 64, PH = 10, PY = FH - 34, TOP = 56, BW = 34, BH = 14, GAP = 4;
+  const speedOf = { easy: 0.85, normal: 1, hard: 1.2 }[level] || 1;
+  const cv = el('canvas', 'pong');
+  const status = el('p', 'pinball__status');
+  box.append(status, cv);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.min(box.clientWidth || 340, 340);
+  cv.width = FW * dpr; cv.height = FH * dpr;
+  cv.style.width = `${w}px`; cv.style.height = `${(w * FH) / FW}px`;
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  let stage = 0, lives = 3, score = 0, over = false, launched = false, raf = 0, last = performance.now();
+  let px = (FW - PW) / 2, keyL = false, keyR = false;
+  let ball = { x: 0, y: 0, vx: 0, vy: 0 };
+  let bricks = [];
+  const serve = () => { ball = { x: px + PW / 2, y: PY - BR - 1, vx: 0, vy: 0 }; };
+  const loadStage = (n) => {
+    bricks = [];
+    BREAK_STAGES[n].forEach((row, r) => [...row].forEach((ch, c) => {
+      if (ch !== '0') bricks.push({ x: 8 + c * (BW + GAP), y: TOP + r * (BH + GAP), w: BW, h: BH, hp: Number(ch) });
+    }));
+    launched = false;
+    serve();
+  };
+  const launch = () => {
+    if (launched || over) return;
+    launched = true;
+    const s = (3.1 + stage * 0.35) * speedOf;
+    ball.vx = (Math.random() < 0.5 ? -1 : 1) * s * 0.55;
+    ball.vy = -Math.sqrt(s * s - ball.vx * ball.vx);
+  };
+  const toPad = (clientX) => {
+    const rect = cv.getBoundingClientRect();
+    px = Math.max(0, Math.min(FW - PW, (clientX - rect.left) * (FW / rect.width) - PW / 2));
+  };
+  const onMove = (e) => { toPad(e.clientX); if (!launched) serve(); };
+  const onDown = (e) => { toPad(e.clientX); launch(); };
+  cv.addEventListener('pointermove', onMove);
+  cv.addEventListener('pointerdown', onDown);
+  const keyOf = (e) => e.key.toLowerCase();
+  const down = (e) => {
+    const k = keyOf(e);
+    if (k === 'arrowleft' || k === 'a') { keyL = true; e.preventDefault(); }
+    else if (k === 'arrowright' || k === 'd') { keyR = true; e.preventDefault(); }
+    else if (k === ' ') { e.preventDefault(); launch(); }
+  };
+  const up = (e) => {
+    const k = keyOf(e);
+    if (k === 'arrowleft' || k === 'a') keyL = false;
+    else if (k === 'arrowright' || k === 'd') keyR = false;
+  };
+  window.addEventListener('keydown', down);
+  window.addEventListener('keyup', up);
+
+  const finish = (won) => {
+    if (over) return;
+    over = true;
+    const best = Number(localStorage.getItem('capri.breakout.score') || 0);
+    if (score > best) localStorage.setItem('capri.breakout.score', String(score));
+    say(won ? 'brWon' : 'herWin', won ? 'grin' : 'smug');
+    played('breakout', won ? 'you' : 'her');
+  };
+  const step = (dt) => {
+    if (keyL) px = Math.max(0, px - 7 * dt);
+    if (keyR) px = Math.min(FW - PW, px + 7 * dt);
+    if (!launched) { serve(); return; }
+    ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+    if (ball.x < BR) { ball.x = BR; ball.vx = Math.abs(ball.vx); }
+    if (ball.x > FW - BR) { ball.x = FW - BR; ball.vx = -Math.abs(ball.vx); }
+    if (ball.y < BR) { ball.y = BR; ball.vy = Math.abs(ball.vy); }
+    // the paddle sets the angle: the further from its middle, the flatter the bounce
+    if (ball.vy > 0 && hitRect(ball, { x: px, y: PY, w: PW, h: PH }, BR)) {
+      const s = Math.hypot(ball.vx, ball.vy);
+      const off = Math.max(-1, Math.min(1, (ball.x - (px + PW / 2)) / (PW / 2)));
+      ball.vx = off * s * 0.75;
+      ball.vy = -Math.sqrt(Math.max(0.2, s * s - ball.vx * ball.vx));
+    }
+    for (const b of bricks) {
+      if (hitRect(ball, b, BR)) {
+        b.hp -= 1;
+        score += 5 * (stage + 1) * (b.hp <= 0 ? 2 : 1);
+        break; // one brick per frame
+      }
+    }
+    bricks = bricks.filter((b) => b.hp > 0);
+    if (ball.y - BR > FH) {
+      lives -= 1;
+      if (lives <= 0) return finish(false);
+      say(fillN(pickOne(W.brLost), lives), 'surprised');
+      launched = false;
+      serve();
+    }
+    if (!bricks.length) {
+      if (stage + 1 >= BREAK_STAGES.length) return finish(true);
+      stage += 1;
+      loadStage(stage);
+      say('brGo', 'grin');
+    }
+  };
+  const draw = () => {
+    g.fillStyle = '#080a11'; g.fillRect(0, 0, FW, FH);
+    g.strokeStyle = '#00f0ff'; g.lineWidth = 2; g.strokeRect(4, 4, FW - 8, FH - 8);
+    for (const b of bricks) {
+      g.fillStyle = b.hp > 1 ? '#ff2052' : '#00f0ff';
+      g.fillRect(b.x, b.y, b.w, b.h);
+      if (b.hp > 1) { g.fillStyle = '#fcee0a'; g.fillRect(b.x, b.y + b.h / 2 - 1, b.w, 2); }
+    }
+    g.fillStyle = '#fcee0a'; g.fillRect(px, PY, PW, PH);
+    g.fillStyle = '#36ff7a'; g.beginPath(); g.arc(ball.x, ball.y, BR, 0, Math.PI * 2); g.fill();
+    status.textContent = `${W.brLives}: ${lives} · ${W.brStage}: ${stage + 1}/${BREAK_STAGES.length} · ${W.points}: ${score}${over ? ` · ${pinballText.over}` : ''}`;
+  };
+  const frame = (now) => {
+    const dt = Math.min(2.5, (now - last) / 16.667);
+    last = now;
+    if (!over) step(dt);
+    draw();
+    if (!over) raf = requestAnimationFrame(frame);
+  };
+  stopGame = () => {
+    over = true;
+    cancelAnimationFrame(raf);
+    cv.removeEventListener('pointermove', onMove);
+    cv.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('keydown', down);
+    window.removeEventListener('keyup', up);
+  };
+  loadStage(0);
+  say('brGo', 'grin');
+  act('zone');
+  draw();
+  raf = requestAnimationFrame(frame);
+}
+
+// (1.16.0) Vuelo neón: tap (or space) to lift her face between the neon towers. Each tower passed is a
+// point; the goal wins, a crash loses. Physics is gravity and a lift, nothing else.
+function flapGame(box) {
+  const FW = 320, FH = 480, BR = 11, BX = 84, GRAV = 0.34, LIFT = -5.9, TW = 46, SPACING = 150;
+  const cfg = { easy: { gap: 160, goal: 8, speed: 1.9 }, normal: { gap: 138, goal: 12, speed: 2.2 }, hard: { gap: 122, goal: 16, speed: 2.5 } }[level] || { gap: 138, goal: 12, speed: 2.2 };
+  const cv = el('canvas', 'pong');
+  const status = el('p', 'pinball__status');
+  box.append(status, cv);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.min(box.clientWidth || 340, 340);
+  cv.width = FW * dpr; cv.height = FH * dpr;
+  cv.style.width = `${w}px`; cv.style.height = `${(w * FH) / FW}px`;
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const faceImg = new Image();
+  faceImg.src = `${FACES}capri-face.png`;
+
+  let bird = { x: BX, y: FH / 2, vy: 0 }, towers = [], passed = 0, over = false, started = false, raf = 0, last = performance.now();
+  const flap = () => {
+    if (over) return;
+    if (!started) { started = true; act('zone'); }
+    bird.vy = LIFT;
+    buzz();
+  };
+  const onDown = (e) => { e.preventDefault(); flap(); };
+  cv.addEventListener('pointerdown', onDown);
+  const down = (e) => {
+    if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w') { e.preventDefault(); flap(); }
+  };
+  window.addEventListener('keydown', down);
+
+  const finish = (won) => {
+    if (over) return;
+    over = true;
+    const best = Number(localStorage.getItem('capri.flap.score') || 0);
+    if (passed > best) localStorage.setItem('capri.flap.score', String(passed));
+    if (won) say('flapWon', 'grin');
+    else say(fillN(pickOne(W.flapCrash), passed), 'smug');
+    played('flap', won ? 'you' : 'her');
+  };
+  const step = (dt) => {
+    if (!started) { bird.y = FH / 2 + Math.sin(performance.now() / 300) * 8; return; }
+    bird.vy += GRAV * dt;
+    bird.y += bird.vy * dt;
+    if (bird.y - BR < 0) { bird.y = BR; bird.vy = 0; } // the ceiling stops her, it doesn't kill her
+    if (bird.y + BR > FH) return finish(false);
+    for (const t of towers) t.x -= cfg.speed * dt;
+    towers = towers.filter((t) => t.x + t.w > -10);
+    let lastT = towers[towers.length - 1];
+    while (!lastT || lastT.x < FW - SPACING) {
+      const x = lastT ? lastT.x + SPACING : FW + 20;
+      const gapY = lastT ? nextGap(lastT.gapY, cfg.gap, FH) : Math.round((FH - cfg.gap) / 2);
+      lastT = { x, w: TW, gapY, gapH: cfg.gap, counted: false };
+      towers.push(lastT);
+    }
+    for (const t of towers) {
+      if (towerHit(bird, t, BR)) return finish(false);
+      if (!t.counted && t.x + t.w < BX - BR) {
+        t.counted = true;
+        passed += 1;
+        if (passed % 4 === 0) say('flapGo', 'look');
+      }
+    }
+    if (passed >= cfg.goal) return finish(true);
+  };
+  const draw = () => {
+    g.fillStyle = '#080a11'; g.fillRect(0, 0, FW, FH);
+    g.strokeStyle = '#00f0ff'; g.lineWidth = 2; g.strokeRect(4, 4, FW - 8, FH - 8);
+    for (const t of towers) {
+      g.fillStyle = 'rgba(0, 240, 255, 0.16)';
+      g.fillRect(t.x, 0, t.w, t.gapY);
+      g.fillRect(t.x, t.gapY + t.gapH, t.w, FH - t.gapY - t.gapH);
+      g.strokeStyle = '#00f0ff';
+      g.strokeRect(t.x + 1, 1, t.w - 2, t.gapY - 1);
+      g.strokeRect(t.x + 1, t.gapY + t.gapH, t.w - 2, FH - t.gapY - t.gapH - 1);
+      g.fillStyle = '#ff2052';
+      g.fillRect(t.x - 3, t.gapY - 8, t.w + 6, 8);
+      g.fillRect(t.x - 3, t.gapY + t.gapH, t.w + 6, 8);
+    }
+    if (faceImg.complete && faceImg.naturalWidth) g.drawImage(faceImg, bird.x - BR - 4, bird.y - BR - 4, (BR + 4) * 2, (BR + 4) * 2);
+    else { g.fillStyle = '#36ff7a'; g.beginPath(); g.arc(bird.x, bird.y, BR, 0, Math.PI * 2); g.fill(); }
+    status.textContent = `${W.flapTowers}: ${passed}/${cfg.goal}${over ? ` · ${pinballText.over}` : ''}`;
+  };
+  const frame = (now) => {
+    const dt = Math.min(2.5, (now - last) / 16.667);
+    last = now;
+    if (!over) step(dt);
+    draw();
+    if (!over) raf = requestAnimationFrame(frame);
+  };
+  stopGame = () => {
+    over = true;
+    cancelAnimationFrame(raf);
+    cv.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('keydown', down);
+  };
+  say('flapGo', 'grin');
+  draw();
+  raf = requestAnimationFrame(frame);
+}
+
+// (1.16.0) Sudoku mini: a 6x6 with one solution (games-core.js makes it, by level). Tap a cell, then a
+// digit. Notas puts small candidates in a cell; Comprobar marks the wrong ones; Pista fills one cell.
+function sudokuGame(box) {
+  const holes = { easy: 12, normal: 16, hard: 20 }[level] || 16;
+  const { puzzle, solution } = sudokuMake(holes);
+  const grid = puzzle.slice();
+  const notes = new Array(36).fill(0); // bit v set = the digit v is a candidate
+  const wrong = new Set();
+  let sel = -1, noteMode = false, over = false;
+  let solvedTotal = Number(localStorage.getItem('capri.sudoku.solved') || 0);
+  const info = el('div', 'mines__info');
+  const pointsS = el('span', '', `${W.points} ${solvedTotal}`);
+  info.append(pointsS);
+  const board = el('div', 'sudoku');
+  const cells = [];
+  for (let i = 0; i < 36; i++) {
+    const b = el('button', 'sudoku__cell');
+    b.addEventListener('click', () => { buzz(); sel = i; paint(); });
+    cells.push(b);
+  }
+  board.append(...cells);
+  const pad = el('div', 'sudoku__pad');
+  for (let v = 1; v <= 6; v++) {
+    const b = el('button', 'pill sudoku__key', String(v));
+    b.addEventListener('click', () => put(v));
+    pad.append(b);
+  }
+  const bar = el('div', 'bar');
+  const eraseBtn = el('button', 'pill', W.sdErase);
+  const noteBtn = pill('edit', W.sdNotes);
+  const checkBtn = el('button', 'pill', W.sdCheck);
+  const hintBtn = pill('sparkle', W.sdHint);
+  eraseBtn.addEventListener('click', () => put(0));
+  noteBtn.addEventListener('click', () => { noteMode = !noteMode; noteBtn.classList.toggle('is-on', noteMode); });
+  checkBtn.addEventListener('click', () => check());
+  hintBtn.addEventListener('click', () => hint());
+  bar.append(eraseBtn, noteBtn, checkBtn, hintBtn);
+  box.append(info, board, pad, bar);
+
+  const noteText = (mask) => [1, 2, 3, 4, 5, 6].filter((v) => mask & (1 << v)).join('');
+  const paint = () => {
+    cells.forEach((b, i) => {
+      const v = grid[i];
+      const r = Math.floor(i / 6), c = i % 6;
+      b.textContent = v ? String(v) : noteText(notes[i]);
+      b.className = ['sudoku__cell',
+        puzzle[i] ? 'is-given' : '',
+        i === sel ? 'is-sel' : '',
+        wrong.has(i) ? 'is-wrong' : '',
+        !v && notes[i] ? 'is-note' : '',
+        r === 1 || r === 3 ? 'is-rb' : '',
+        c === 2 ? 'is-cr' : '',
+      ].filter(Boolean).join(' ');
+      b.disabled = over;
+    });
+    pointsS.textContent = `${W.points} ${solvedTotal}`;
+    noteBtn.classList.toggle('is-on', noteMode);
+  };
+  const solvedNow = () => grid.every((v, i) => v === solution[i]);
+  const finish = () => {
+    over = true;
+    solvedTotal += 1;
+    localStorage.setItem('capri.sudoku.solved', String(solvedTotal));
+    say('sdWon', 'grin');
+    played('sudoku', 'you');
+    paint();
+  };
+  function put(v) {
+    if (over || sel < 0 || puzzle[sel]) return;
+    buzz();
+    if (noteMode && v) {
+      if (!grid[sel]) notes[sel] ^= 1 << v;
+    } else {
+      grid[sel] = v;
+      notes[sel] = 0;
+      wrong.delete(sel);
+    }
+    if (solvedNow()) finish();
+    else paint();
+  }
+  function check() {
+    if (over) return;
+    wrong.clear();
+    grid.forEach((v, i) => { if (v && v !== solution[i]) wrong.add(i); });
+    say(wrong.size ? fillN(pickOne(W.sdWrong), wrong.size) : 'sdRight', 'look');
+    paint();
+  }
+  function hint() {
+    if (over) return;
+    let i = sel >= 0 && grid[sel] !== solution[sel] ? sel : grid.findIndex((v, j) => v !== solution[j]);
+    if (i < 0) return;
+    grid[i] = solution[i];
+    notes[i] = 0;
+    wrong.delete(i);
+    sel = i;
+    say('sdHinted', 'look');
+    paint();
+    if (solvedNow()) finish();
+    paint();
+  }
+  const onKey = (e) => {
+    if (/^[1-6]$/.test(e.key)) { e.preventDefault(); put(Number(e.key)); return; }
+    if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') { e.preventDefault(); put(0); return; }
+    const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (d && sel >= 0) {
+      e.preventDefault();
+      const r = Math.max(0, Math.min(5, Math.floor(sel / 6) + d[0])), c = Math.max(0, Math.min(5, (sel % 6) + d[1]));
+      sel = r * 6 + c;
+      paint();
+    }
+  };
+  window.addEventListener('keydown', onKey);
+  stopGame = () => window.removeEventListener('keydown', onKey);
+  say('sdGo', 'grin');
+  paint();
 }
 
 // (1.11.0) opened from the app's Juegos tab: straight into that game

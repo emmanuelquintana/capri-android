@@ -258,7 +258,7 @@ class ParakeetEngine(private val context: Context) : AsrEngine {
                         joiner = ModelPacks.path(context, ModelPacks.Id.PARAKEET, "joiner.int8.onnx"),
                     ),
                     tokens = ModelPacks.path(context, ModelPacks.Id.PARAKEET, "tokens.txt"),
-                    numThreads = minOf(4, Runtime.getRuntime().availableProcessors()),
+                    numThreads = minOf(2, Runtime.getRuntime().availableProcessors()), // (batería: dos hilos bastan para el oído)
                     provider = "cpu",
                     modelType = "nemo_transducer",
                 ),

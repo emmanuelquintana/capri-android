@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 1.16.0: the Juegos tab in sections (the games' own names by id, so every game has its tile) -->
+    <string name="g16_group_strategy">Strategie &amp; Brett</string>
+    <string name="g16_group_arcade">Arcade &amp; Reflexe</string>
+    <string name="g16_group_mind">Denken &amp; Logik</string>
+    <string name="g16_group_quick">Schnell &amp; Glück</string>
+    <string name="g16_game_chess">Schach</string>
+    <string name="g16_game_mines">Minesweeper</string>
+    <string name="g16_game_cards">21</string>
+    <string name="g16_game_ttt">Tic-Tac-Toe</string>
+    <string name="g16_game_pong">Ping Pong</string>
+    <string name="g16_game_rps">Schere, Stein, Papier</string>
+    <string name="g16_game_c4">Vier gewinnt</string>
+    <string name="g16_game_memo">Memory</string>
+    <string name="g16_game_simon">Neuronale Sequenz</string>
+    <string name="g16_game_react">Reflexe</string>
+    <string name="g16_game_guess">Zahl raten</string>
+    <string name="g16_game_hilo">Höher oder tiefer</string>
+    <string name="g16_game_gifts">Geschenke fangen</string>
+    <string name="g16_game_merge">Verschmelzen</string>
+    <string name="g16_game_dice">Würfelrennen</string>
+    <string name="g16_game_hack">Hack</string>
+    <string name="g16_game_snake">Neuralkabel</string>
+    <string name="g16_game_lights">Blackout</string>
+    <string name="g16_game_hangman">Galgenmännchen</string>
+    <string name="g16_game_tetris">Tetris</string>
+    <string name="g16_game_pinball">Pinball</string>
+    <string name="g16_game_breakout">Mauer-Brecher</string>
+    <string name="g16_game_flap">Neon-Flug</string>
+    <string name="g16_game_sudoku">Mini-Sudoku</string>
+</resources>

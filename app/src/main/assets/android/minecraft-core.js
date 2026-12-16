@@ -104,21 +104,33 @@ export function parse(text, lang = 'en') {
 // ---------------------------------------------------------------------------------------------------------------
 // What the AI is asked (in English, the answer in the player's language)
 
+const EXAMPLE = '{"name":"Fire Sword","description":"A sword that burns","rp":true,"files":{'
+  + '"BP/items/fire_sword.json":{"format_version":"1.21.0","minecraft:item":{"description":{"identifier":"capri:fire_sword","menu_category":{"category":"equipment","group":"itemGroup.name.sword"}},'
+  + '"components":{"minecraft:icon":"fire_sword","minecraft:max_stack_size":1,"minecraft:hand_equipped":true,"minecraft:damage":8,"minecraft:durability":{"max_durability":300}}}},'
+  + '"RP/textures/item_texture.json":{"format_version":"1.10.0","resource_pack_name":"capri","texture_name":"atlas.items","texture_data":{"fire_sword":{"textures":"textures/items/fire_sword"}}},'
+  + '"RP/textures/items/fire_sword.png":{"png":{"shape":"sword","colors":["#ff6a13","#f5c518"]}},'
+  + '"RP/texts/en_US.lang":"item.capri:fire_sword=Fire Sword"}}';
+
 const RULES = [
   'You write Minecraft Bedrock (1.21) addons as ONE JSON object and nothing else: no prose, no markdown fences.',
-  'Shape: {"name":"Short Name","description":"one line","rp":true,"files":{"BP/items/x.json":{...},"RP/textures/items/x.png":{"png":{"color":"#ff8800"}},"RP/texts/en_US.lang":"item.capri:x.name=X"}}',
+  'Shape: {"name":"Short Name","description":"one line","rp":true,"files":{"BP/path.json":{...},"RP/path.png":{"png":{...}},"RP/texts/en_US.lang":"text"}}',
   'Rules:',
-  '- Behavior files go under BP/, resource files under RP/. Set "rp" to false and use only BP/ when no resources are needed.',
+  '- Behavior files go under BP/, resource files under RP/. Every item and block needs RP/ files (icon and texture), so rp is true for them.',
   '- Allowed BP folders: items, blocks, entities, recipes, loot_tables, trading, functions, spawn_rules, texts.',
   '- Allowed RP folders: textures, models, entity, attachables, animations, render_controllers, sounds, texts. No ui, no scripts.',
-  '- Every JSON file except sounds needs "format_version" as a string, for example "1.21.0" (item_texture.json: "1.10.0").',
+  '- Every JSON file except sounds needs "format_version" as a string, for example "1.21.0" (item_texture.json and terrain_texture.json: "1.10.0").',
   '- Every new identifier uses the namespace capri:, for example "capri:fire_sword". Never redefine a minecraft: item.',
-  '- No JavaScript, no scripts, no manifest.json (the app writes it), no binary files. Images are only {"png": {...}} objects:',
-  '  {"png":{"color":"#rrggbb"}} gives a solid 16x16 texture; {"png":{"rows":[16 strings of 16 chars],"palette":{"a":"#rrggbb"}}}',
-  '  gives pixel art, "." is transparent.',
-  '- Item icons: an RP/textures/item_texture.json entry (texture_data: {name: {textures: "textures/items/name"}}) plus the png.',
-  '- Names for players: a .lang file as a string with lines like item.capri:fire_sword.name=Fire Sword',
-  '- Keep it small and correct: at most 12 files. The item must really work (for example damage and an icon in BP/items).',
+  '- No JavaScript, no scripts, no manifest.json (the app writes it), no binary files. Images are only {"png": {...}} objects, in this order of preference:',
+  '  {"png":{"shape":"sword","colors":["#main","#accent"]}} draws a finished 16x16 icon with outline and shading. Shapes: sword, axe, pickaxe, shovel, hoe, bow, wand, gem, ingot, apple, potion, orb, block (for a block face). Prefer this.',
+  '  {"png":{"rows":[16 strings of 16 chars],"palette":{"a":"#rrggbb"}}} is hand pixel art, "." is transparent. Never use a flat {"color"} square for an item.',
+  '- EVERY item needs: "minecraft:icon":"short_name" in its components, an entry "short_name":{"textures":"textures/items/short_name"} in RP/textures/item_texture.json, and the png at that path.',
+  '- EVERY item needs "menu_category" in its description ({"category":"equipment"|"items"|"construction"|"nature"}), or it never shows in the creative menu.',
+  '- A weapon or tool also needs "minecraft:max_stack_size":1, "minecraft:hand_equipped":true, "minecraft:damage" (swords 5-9) and "minecraft:durability":{"max_durability":N}.',
+  '- A block needs "minecraft:geometry":"minecraft:geometry.full_block" and "minecraft:material_instances":{"*":{"texture":"short_name","render_method":"opaque"}} with its image listed in RP/textures/terrain_texture.json.',
+  '- A recipe uses "minecraft:recipe_shaped" with "tags":["crafting_table"], a pattern of up to 3 lines of up to 3 letters, a key for every letter and a result item that exists.',
+  '- Names for players: RP/texts/en_US.lang as ONE string with lines like item.capri:fire_sword=Fire Sword (blocks: tile.capri:x=Name).',
+  '- Keep it small and correct: at most 12 files. The addon must really work.',
+  `Complete example for "a fire sword" (follow this structure): ${EXAMPLE}`,
 ].join('\n');
 
 const LANG_LINE = (lang) => `Write "name" and "description" in ${LANG_NAMES[lang] ?? 'English'}, the language of the player.`;
@@ -191,6 +203,11 @@ function pathProblem(path) {
 
 function pngProblem(p) {
   if (!p || typeof p !== 'object' || Array.isArray(p)) return 'png must be an object';
+  if (p.shape !== undefined) {
+    if (!SHAPES.includes(p.shape)) return `shape must be one of: ${SHAPES.join(', ')}`;
+    if (p.colors !== undefined && (!Array.isArray(p.colors) || p.colors.length > 2 || p.colors.some((c) => !HEX.test(c)))) return 'colors must be a list of one or two #rrggbb';
+    return null;
+  }
   if (p.rows !== undefined) {
     if (!Array.isArray(p.rows)) return 'rows must be a list';
     const n = p.rows.length;
@@ -271,9 +288,398 @@ export function validate(input) {
   if (paths.length === 0 && errors.length === 0) errors.push('needs at least one file in BP/ or RP/');
   if (size > MAX_BYTES) errors.push('the addon is larger than 400 KB');
   if (s.rp === true && !hasRP) warnings.push('rp was true but there are no RP/ files');
-  out.spec = { name, description, files: clean, rp: hasRP };
+  const spec = { name, description, files: clean, rp: hasRP };
+  if (errors.length === 0) errors.push(...crossChecks(spec));
+  out.spec = spec;
   out.ok = errors.length === 0 && (hasBP || hasRP);
   return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Pixel art Capri draws herself (1.16). A model that only gives {"color":"#ff8800"} makes every item a flat orange
+// square, and one that draws 16 rows by hand rarely gets the shape right. So an image can also be
+// {"png":{"shape":"sword","colors":["#ff8800","#ffd23f"]}}: she draws that shape with an outline and shading.
+
+export const SHAPES = ['sword', 'axe', 'pickaxe', 'shovel', 'hoe', 'bow', 'wand', 'gem', 'ingot', 'apple', 'potion', 'orb', 'block'];
+
+const mix = (hex, to, k) => {
+  const n = (i) => parseInt(hex.slice(1 + i, 3 + i), 16);
+  const m = (i) => Math.round(n(i) + (to - n(i)) * k).toString(16).padStart(2, '0');
+  return `#${m(0)}${m(2)}${m(4)}`;
+};
+const lighter = (c, k = 0.45) => mix(c, 255, k);
+const darker = (c, k = 0.4) => mix(c, 0, k);
+
+function grid() {
+  const g = Array.from({ length: 16 }, () => Array(16).fill('.'));
+  const set = (x, y, r) => { if (x >= 0 && x < 16 && y >= 0 && y < 16) g[y][x] = r; };
+  const line = (x0, y0, x1, y1, r) => {
+    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+    for (let i = 0; i <= n; i++) set(Math.round(x0 + ((x1 - x0) * i) / (n || 1)), Math.round(y0 + ((y1 - y0) * i) / (n || 1)), r);
+  };
+  const disc = (cx, cy, rx, ry, r, shade) => {
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
+      if (d <= 1) set(x, y, shade ? (d > 0.62 && x + y > cx + cy ? 's' : d < 0.22 && x + y < cx + cy ? 'h' : r) : r);
+    }
+  };
+  return { g, set, line, disc };
+}
+
+const DRAW = {
+  sword({ set, line }) {
+    for (let i = 0; i <= 6; i++) { set(12 - i, 2 + i, 'h'); set(13 - i, 2 + i, 'b'); set(14 - i, 2 + i, i === 0 ? '.' : 's'); }
+    set(13, 1, 'h'); set(14, 1, 'b'); set(14, 2, 'b');
+    line(4, 7, 8, 11, 'g'); line(5, 7, 9, 11, 'g');
+    line(5, 10, 2, 13, 'w'); line(4, 10, 2, 12, 'W'); set(1, 14, 'g');
+  },
+  axe({ set, line, disc }) {
+    line(3, 13, 10, 6, 'w'); line(4, 13, 11, 6, 'W');
+    disc(10.5, 5, 3.4, 3.2, 'b', true);
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (x < 8 && y > 4) set(x, y, '.');
+    line(3, 13, 9, 7, 'w'); line(4, 13, 10, 7, 'W');
+  },
+  pickaxe({ set, line }) {
+    line(3, 13, 11, 5, 'w'); line(4, 13, 12, 5, 'W');
+    const arc = [[3, 6], [4, 4], [6, 3], [8, 2], [10, 2], [12, 3], [13, 5], [14, 7]];
+    for (let i = 0; i < arc.length - 1; i++) { line(...arc[i], ...arc[i + 1], 'b'); line(arc[i][0], arc[i][1] + 1, arc[i + 1][0], arc[i + 1][1] + 1, 's'); }
+    set(8, 2, 'h'); set(10, 2, 'h'); set(6, 3, 'h');
+  },
+  shovel({ set, line, disc }) {
+    line(2, 14, 10, 6, 'w'); line(3, 14, 11, 6, 'W');
+    disc(11.5, 4.5, 2.6, 3.2, 'b', true);
+    set(10, 8, 'w'); set(11, 7, 'W');
+  },
+  hoe({ set, line }) {
+    line(3, 14, 11, 6, 'w'); line(4, 14, 12, 6, 'W');
+    line(8, 3, 13, 3, 'b'); line(8, 4, 13, 4, 's'); line(8, 3, 8, 6, 'b'); set(9, 3, 'h'); set(11, 3, 'h');
+    line(12, 5, 12, 7, 'W');
+  },
+  bow({ line }) {
+    const arc = [[4, 2], [8, 3], [11, 6], [11, 9], [8, 12], [4, 13]];
+    for (let i = 0; i < arc.length - 1; i++) { line(...arc[i], ...arc[i + 1], 'w'); line(arc[i][0] - 1, arc[i][1], arc[i + 1][0] - 1, arc[i + 1][1], 'W'); }
+    line(4, 2, 4, 13, 'h');
+  },
+  wand({ set, line }) {
+    line(2, 14, 10, 6, 'w'); line(3, 14, 11, 6, 'W');
+    for (const [x, y] of [[12, 3], [11, 4], [12, 4], [13, 4], [12, 5], [12, 2], [14, 4], [10, 4]]) set(x, y, 'b');
+    set(12, 3, 'h'); set(12, 4, 'h'); set(11, 3, 'g'); set(13, 3, 'g'); set(11, 5, 'g'); set(13, 5, 'g'); set(12, 1, 'g');
+  },
+  gem({ set }) {
+    const rows = [[6, 9], [4, 11], [3, 12], [3, 12], [4, 11], [5, 10], [6, 9], [7, 8]];
+    rows.forEach(([a, b], i) => { for (let x = a; x <= b; x++) set(x, 3 + i, x < 8 - (i < 3 ? 0 : 1) && i < 4 ? (x < a + 2 ? 'h' : 'b') : x > b - 2 ? 's' : 'b'); });
+    set(7, 5, 'h'); set(8, 5, 'h'); set(5, 6, 'h'); set(7, 4, 'h');
+  },
+  ingot({ set }) {
+    for (let y = 5; y <= 10; y++) for (let x = 3 + (10 - y) ; x <= 11 + (10 - y) - 2; x++) set(x, y, y === 5 ? 'h' : y >= 9 ? 's' : 'b');
+    for (let x = 6; x <= 12; x++) set(x, 4, 'h');
+  },
+  apple({ set, disc }) {
+    disc(8, 9, 5, 4.6, 'b', true); set(8, 4, 's'); set(8, 3, 'w'); set(8, 2, 'w'); set(9, 2, 'g'); set(10, 2, 'g'); set(9, 3, 'g');
+    set(6, 7, 'h'); set(6, 8, 'h');
+  },
+  potion({ set, disc, line }) {
+    line(6, 2, 9, 2, 'w'); line(7, 3, 8, 6, 'g'); line(7, 3, 7, 6, 'g'); set(8, 3, 'g'); set(8, 4, 'g'); set(8, 5, 'g');
+    disc(7.5, 10, 4.4, 4, 'b', true);
+    for (let y = 7; y < 10; y++) for (let x = 4; x < 12; x++) if (y < 8 && (x < 5 || x > 10)) set(x, y, '.');
+  },
+  orb({ disc, set }) {
+    disc(8, 8, 5.4, 5.4, 'b', true); set(6, 6, 'h'); set(7, 6, 'h'); set(6, 7, 'h');
+  },
+  block({ set }) {
+    let seed = 7;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const r = rnd(); set(x, y, r < 0.18 ? 'h' : r < 0.45 ? 's' : 'b'); }
+  },
+};
+
+const WOOD = '#8b5a2b';
+const KEYWORDS = [
+  [/sword|espada|épée|espada|schwert|spada|меч|剣|kiếm|blade|katana|daga|dagger/i, 'sword'],
+  [/pickaxe|pico|piolet|pioche|picareta|spitzhacke|piccone|кирк|ツルハシ|cuốc chim/i, 'pickaxe'],
+  [/\baxe\b|hacha|hache|machado|axt|ascia|топор|斧|rìu/i, 'axe'],
+  [/shovel|pala\b|pelle|pá\b|schaufel|pala|лопат|シャベル|xẻng/i, 'shovel'],
+  [/\bhoe\b|azada|houe|enxada|hacke|zappa|мотыг|クワ|cuốc\b/i, 'hoe'],
+  [/\bbow\b|arco|arc\b|bogen|лук\b|弓|cung/i, 'bow'],
+  [/wand|varita|baguette|varinha|zauberstab|bacchetta|палоч|杖|đũa|staff|bastón|cetro|sceptre/i, 'wand'],
+  [/apple|manzana|pomme|maçã|apfel|mela|яблок|りんご|táo|food|comida|fruit|fruta/i, 'apple'],
+  [/potion|poción|pocion|potion|poção|trank|pozione|зель|ポーション|thuốc/i, 'potion'],
+  [/ingot|lingote|lingot|barra|barren|lingotto|слиток|インゴット|thỏi/i, 'ingot'],
+  [/gem|gema|joyau|diamond|diamante|emerald|esmeralda|crystal|cristal|rubí|ruby|ダイヤ|алмаз|kim cương/i, 'gem'],
+  [/orb|orbe|esfera|sphere|pearl|perla|bola|ball/i, 'orb'],
+];
+
+/** The shape a name suggests ("Fire Sword" → sword), or null. */
+export function shapeFor(text) {
+  const s = String(text ?? '');
+  for (const [re, shape] of KEYWORDS) if (re.test(s)) return shape;
+  return null;
+}
+
+const COLOR_WORDS = [
+  [/fire|fuego|feu|fogo|feuer|fuoco|огн|火|炎|lửa|lava|magma|llama|flame|blaze/i, '#ff6a13'],
+  [/ice|hielo|glace|gelo|eis|ghiaccio|лёд|лед|氷|băng|frost|nieve|snow|freeze/i, '#5fd3f2'],
+  [/diamond|diamante|diamant|алмаз|ダイヤ|kim cương/i, '#3ee0d0'],
+  [/emerald|esmeralda|émeraude|smaragd|smeraldo|изумруд|エメラルド/i, '#22c55e'],
+  [/gold|oro\b|or\b|ouro|golden|dorad|золот|金/i, '#f5c518'],
+  [/ruby|rubí|rubi|rubin|rubino|рубин|redstone|rojo|red\b|rouge|vermelh|rot\b|rosso|красн|赤/i, '#e11d48'],
+  [/amethyst|amatista|purple|morado|violet|púrpura|lila|ender|void|vacío|shadow|sombra|dark|oscur/i, '#8b3fd9'],
+  [/water|agua|eau|água|wasser|acqua|вод|水|blue|azul|bleu|blau|blu\b|син|青|sapphire|zafiro/i, '#2f6fe0'],
+  [/iron|hierro|fer\b|ferro|eisen|желез|鉄|silver|plata|steel|acero/i, '#cfd4da'],
+  [/poison|veneno|toxic|slime|acid|ácido|green|verde|vert\b|grün|зелен|緑/i, '#6bc12b'],
+  [/pink|rosa|rose\b|rosado|розов|ピンク|magic|magia|mágic|unicorn/i, '#ff7ac8'],
+  [/wood|madera|bois|madeira|holz|legno|дерев|木|oak|roble/i, '#a8743a'],
+  [/stone|piedra|pierre|pedra|stein|pietra|камен|石|rock|roca/i, '#8d8d8d'],
+  [/black|negro|noir|preto|schwarz|nero|чёрн|черн|黒|obsidian|obsidiana|netherite/i, '#2d2a3a'],
+];
+
+/** A base color a name suggests ("fire sword" → orange), or a steady one picked from the name. */
+export function colorFor(text) {
+  const s = String(text ?? '');
+  for (const [re, color] of COLOR_WORDS) if (re.test(s)) return color;
+  let h = 0;
+  for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const hue = h % 360;
+  const [r, g, b] = [0, 8, 4].map((n) => {
+    const k = (n + hue / 30) % 12;
+    return Math.round(255 * (0.6 - 0.35 * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+  });
+  return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** The {rows, palette} of a shape: an outline, shading from the base color, a wood handle where it has one. */
+export function drawShape(shape, colors) {
+  const draw = DRAW[shape] ?? DRAW.orb;
+  const base = /^#[0-9a-fA-F]{6}$/.test(colors?.[0] ?? '') ? colors[0].slice(0, 7) : '#9aa0a6';
+  const accent = /^#[0-9a-fA-F]{6}$/.test(colors?.[1] ?? '') ? colors[1].slice(0, 7) : '#e7c35a';
+  const art = grid();
+  draw(art);
+  const g = art.g.map((r) => r.slice());
+  const filled = (x, y) => y >= 0 && y < 16 && x >= 0 && x < 16 && art.g[y][x] !== '.';
+  if (shape !== 'block') {
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      if (art.g[y][x] !== '.') continue;
+      outer: for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (filled(x + dx, y + dy)) { g[y][x] = 'o'; break outer; }
+    }
+  }
+  return {
+    rows: g.map((r) => r.join('')),
+    palette: {
+      b: base, h: lighter(base), s: darker(base), o: darker(base, 0.78),
+      w: WOOD, W: darker(WOOD, 0.3), g: accent,
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Making it work in Minecraft (1.16). Models forget the same things: the item has no icon component, the icon
+// has no entry in item_texture.json, the texture file is missing or a flat square, the creative menu has no
+// place for it, the name is missing from the .lang file, a block has no look. Those are filled in here, from
+// what the addon already says, so the item shows up with a picture instead of a purple-and-black square.
+
+const NAME_OF = (id) => String(id).split(':').pop();
+const TITLE_OF = (id) => NAME_OF(id).replace(/[_\-]+/g, ' ').replace(/\b\p{L}/gu, (c) => c.toUpperCase()).trim();
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+// which creative menu group and which default components a kind of item gets
+const KINDS = {
+  sword: { group: 'itemGroup.name.sword', category: 'equipment', stack: 1, hand: true, damage: 7, durability: 250 },
+  axe: { group: 'itemGroup.name.axe', category: 'equipment', stack: 1, hand: true, damage: 9, durability: 250 },
+  pickaxe: { group: 'itemGroup.name.pickaxe', category: 'equipment', stack: 1, hand: true, durability: 250 },
+  shovel: { group: 'itemGroup.name.shovel', category: 'equipment', stack: 1, hand: true, durability: 250 },
+  hoe: { group: 'itemGroup.name.hoe', category: 'equipment', stack: 1, hand: true, durability: 250 },
+  bow: { group: 'itemGroup.name.bow', category: 'equipment', stack: 1, hand: false },
+  wand: { category: 'equipment', stack: 1, hand: true },
+  apple: { category: 'items', group: 'itemGroup.name.miscFood' },
+  potion: { category: 'items' },
+};
+
+function texturesList(value) {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.filter((v) => typeof v === 'string');
+  if (value && typeof value === 'object') return texturesList(value.path ?? value.texture ?? value.textures);
+  return [];
+}
+
+// the short name an item's icon component points to, or null
+function iconName(icon) {
+  if (typeof icon === 'string') return icon;
+  if (icon && typeof icon === 'object') {
+    if (typeof icon.texture === 'string') return icon.texture;
+    const d = icon.textures;
+    if (typeof d === 'string') return d;
+    if (d && typeof d.default === 'string') return d.default;
+  }
+  return null;
+}
+
+const solid = (p) => p && p.rows === undefined && p.shape === undefined && /^#[0-9a-fA-F]{6}/.test(p.color ?? '');
+
+/**
+ * The same addon with its gaps filled. Takes the spec of validate() (never changes it) and returns
+ * { spec, fixes } with `fixes` a list of plain-English lines of what was added or corrected.
+ */
+export function polish(spec, { idea = '' } = {}) {
+  const files = clone(spec.files);
+  const fixes = [];
+  const note = (s) => fixes.push(s);
+  const hint = `${idea} ${spec.name} ${spec.description}`;
+
+  const json = (path) => (files[path] && typeof files[path] === 'object' && !files[path].png ? files[path] : null);
+  const lang = { text: files['RP/texts/en_US.lang'] ?? '' };
+  const hasName = (key) => new RegExp(`^${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\.name)?\\s*=`, 'm').test(lang.text);
+  const addName = (key, title) => { if (!hasName(key)) { lang.text = `${lang.text}${lang.text && !lang.text.endsWith('\n') ? '\n' : ''}${key}=${title}\n`; note(`name ${title} added`); } };
+
+  const textures = { items: {}, blocks: {} }; // short name -> path, as item_texture.json / terrain_texture.json say
+  const readSheet = (path, bucket) => {
+    const sheet = json(path);
+    for (const [k, v] of Object.entries(sheet?.texture_data ?? {})) {
+      const list = texturesList(v?.textures);
+      if (list.length) bucket[k] = list[0];
+    }
+  };
+  readSheet('RP/textures/item_texture.json', textures.items);
+  readSheet('RP/textures/terrain_texture.json', textures.blocks);
+
+  const ensurePng = (path, base, bucketKey, shape, label) => {
+    const file = `${path.replace(/\.png$/, '')}.png`;
+    if (!file.startsWith('RP/')) return;
+    const have = files[file];
+    if (!have || (solid(have.png) && bucketKey === 'items' && shape && shape !== 'orb')) {
+      files[file] = { png: { shape, colors: [have ? have.png.color : base] } };
+      note(have ? `${label}: flat color replaced by a drawn ${shape}` : `${label}: texture drawn (${shape})`);
+    }
+  };
+
+  // ---- items
+  for (const path of Object.keys(files)) {
+    if (!/^BP\/items\/[^/]+\.json$/.test(path)) continue;
+    const doc = json(path);
+    const item = doc?.['minecraft:item'];
+    if (!item || typeof item !== 'object') continue;
+    const id = item.description?.identifier;
+    if (typeof id !== 'string' || !id.includes(':')) continue;
+    const short = NAME_OF(id);
+    const look = `${hint} ${short}`;
+    const kind = shapeFor(`${short} ${spec.name}`) ?? shapeFor(hint) ?? 'orb';
+    const def = KINDS[kind] ?? {};
+    item.description ??= {};
+    item.components = item.components && typeof item.components === 'object' ? item.components : {};
+    if (!item.description.menu_category) {
+      item.description.menu_category = { category: def.category ?? 'items', ...(def.group ? { group: def.group } : {}) };
+      note(`${short}: placed in the creative menu`);
+    }
+    const c = item.components;
+    // the icon: whatever the model pointed at, else the item's own short name
+    let icon = iconName(c['minecraft:icon']);
+    if (!icon) { icon = short; c['minecraft:icon'] = short; note(`${short}: icon component added`); }
+    else if (c['minecraft:icon'] && typeof c['minecraft:icon'] === 'object' && c['minecraft:icon'].texture) {
+      c['minecraft:icon'] = icon; // "texture" was only 1.20.50; a plain short name works in every version
+    }
+    if (!textures.items[icon]) {
+      const named = Object.keys(files).find((p) => /^RP\/textures\/items\/[^/]+\.png$/.test(p) && NAME_OF(p.replace(/\.png$/, '').split('/').pop()) === icon);
+      textures.items[icon] = named ? named.replace(/^RP\//, '').replace(/\.png$/, '') : `textures/items/${icon}`;
+      note(`${short}: texture registered`);
+    }
+    ensurePng(`RP/${textures.items[icon]}`, colorFor(look), 'items', kind, short);
+    if (def.stack && c['minecraft:max_stack_size'] === undefined) c['minecraft:max_stack_size'] = def.stack;
+    if (def.hand && c['minecraft:hand_equipped'] === undefined) c['minecraft:hand_equipped'] = true;
+    if (def.damage && c['minecraft:damage'] === undefined) { c['minecraft:damage'] = def.damage; note(`${short}: damage ${def.damage} added`); }
+    if (def.durability && c['minecraft:durability'] === undefined) c['minecraft:durability'] = { max_durability: def.durability };
+    addName(`item.${id}`, TITLE_OF(id));
+  }
+
+  // ---- blocks
+  for (const path of Object.keys(files)) {
+    if (!/^BP\/blocks\/[^/]+\.json$/.test(path)) continue;
+    const block = json(path)?.['minecraft:block'];
+    const id = block?.description?.identifier;
+    if (typeof id !== 'string' || !id.includes(':')) continue;
+    const short = NAME_OF(id);
+    block.components = block.components && typeof block.components === 'object' ? block.components : {};
+    const c = block.components;
+    if (!block.description.menu_category) { block.description.menu_category = { category: 'construction' }; note(`${short}: placed in the creative menu`); }
+    if (!c['minecraft:geometry']) { c['minecraft:geometry'] = 'minecraft:geometry.full_block'; note(`${short}: block shape added`); }
+    let key = null;
+    const mi = c['minecraft:material_instances'];
+    if (mi && typeof mi === 'object') key = Object.values(mi).map((m) => (typeof m === 'string' ? m : m?.texture)).find((t) => typeof t === 'string');
+    if (!key) {
+      key = short;
+      c['minecraft:material_instances'] = { '*': { texture: short, render_method: 'opaque' } };
+      note(`${short}: block look added`);
+    }
+    if (!textures.blocks[key]) { textures.blocks[key] = `textures/blocks/${short}`; }
+    ensurePng(`RP/${textures.blocks[key]}`, colorFor(`${hint} ${short}`), 'blocks', 'block', short);
+    addName(`tile.${id}`, TITLE_OF(id));
+  }
+
+  // ---- the texture sheets and the language list, written back whole
+  const needsRp = Object.keys(files).some((p) => p.startsWith('RP/'));
+  if (needsRp) {
+    if (Object.keys(textures.items).length) {
+      const old = json('RP/textures/item_texture.json') ?? {};
+      files['RP/textures/item_texture.json'] = {
+        resource_pack_name: 'capri', texture_name: 'atlas.items', ...old,
+        texture_data: Object.fromEntries(Object.entries(textures.items).map(([k, v]) => [k, { textures: v }])),
+      };
+    }
+    if (Object.keys(textures.blocks).length) {
+      const old = json('RP/textures/terrain_texture.json') ?? {};
+      files['RP/textures/terrain_texture.json'] = {
+        resource_pack_name: 'capri', texture_name: 'atlas.terrain', padding: 8, num_mip_levels: 4, ...old,
+        texture_data: Object.fromEntries(Object.entries(textures.blocks).map(([k, v]) => [k, { textures: v }])),
+      };
+    }
+    if (lang.text) {
+      files['RP/texts/en_US.lang'] = lang.text;
+      if (!files['RP/texts/languages.json']) files['RP/texts/languages.json'] = ['en_US'];
+    }
+  } else if (lang.text) {
+    files['RP/texts/en_US.lang'] = lang.text;
+    files['RP/texts/languages.json'] = ['en_US'];
+  }
+
+  // ---- recipes: the crafting table tag Minecraft needs
+  for (const path of Object.keys(files)) {
+    if (!/^BP\/recipes\//.test(path)) continue;
+    const doc = json(path);
+    const r = doc?.['minecraft:recipe_shaped'] ?? doc?.['minecraft:recipe_shapeless'];
+    if (r && !r.tags) { r.tags = ['crafting_table']; note('recipe: crafting table tag added'); }
+  }
+  return { spec: { ...spec, files, rp: Object.keys(files).some((p) => p.startsWith('RP/')) }, fixes };
+}
+
+/** Problems a model must fix itself (a recipe using an item nobody defined). */
+export function crossChecks(spec) {
+  const errors = [];
+  const defined = new Set();
+  for (const doc of Object.values(spec.files)) {
+    if (!doc || typeof doc !== 'object' || doc.png) continue;
+    for (const node of Object.values(doc)) {
+      const id = node?.description?.identifier;
+      if (typeof id === 'string') defined.add(id);
+    }
+  }
+  const mine = (id) => typeof id === 'string' && id.startsWith('capri:');
+  const item = (e) => (typeof e === 'string' ? e : e?.item);
+  for (const [path, doc] of Object.entries(spec.files)) {
+    if (!/^BP\/recipes\//.test(path) || !doc || typeof doc !== 'object') continue;
+    const r = doc['minecraft:recipe_shaped'] ?? doc['minecraft:recipe_shapeless'];
+    if (!r) continue;
+    const used = [item(r.result)];
+    if (r.key) used.push(...Object.values(r.key).map(item));
+    if (Array.isArray(r.ingredients)) used.push(...r.ingredients.map(item));
+    for (const id of used) if (mine(id) && !defined.has(id)) errors.push(`${path}: uses ${id} but no file defines it`);
+    if (doc['minecraft:recipe_shaped']) {
+      const pattern = r.pattern;
+      if (!Array.isArray(pattern) || pattern.length < 1 || pattern.length > 3 || pattern.some((l) => typeof l !== 'string' || l.length < 1 || l.length > 3)) {
+        errors.push(`${path}: pattern must be 1-3 lines of 1-3 characters`);
+      } else {
+        for (const ch of pattern.join('')) if (ch !== ' ' && !(r.key && Object.hasOwn(r.key, ch))) errors.push(`${path}: pattern letter "${ch}" is not in key`);
+      }
+    }
+  }
+  return errors;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -389,6 +795,7 @@ const hexRgba = (hex) => {
 
 /** A PNG (RGBA, 8 bit) of a `png` object from validate(): a solid color, or rows of palette characters. */
 function renderPng(p) {
+  if (p.shape !== undefined) p = { ...drawShape(p.shape, p.colors) };
   let w;
   let h;
   let pixel;
@@ -491,10 +898,11 @@ function makeZip(entries, now) {
  * @returns {{ ok: boolean, name?: string, ext?: 'mcaddon' | 'mcpack', file?: string, bytes?: Uint8Array,
  *   count?: number, packs?: string[], warnings?: string[], errors?: string[] }}
  */
-export function build(input, { now, rand } = {}) {
+export function build(input, { now, rand, idea } = {}) {
   const v = validate(input);
   if (!v.ok) return { ok: false, errors: v.errors, warnings: v.warnings };
-  const { name, description, files } = v.spec;
+  const made = polish(v.spec, { idea });
+  const { name, description, files } = made.spec;
   const r = rand ?? defaultRand;
   const paths = Object.keys(files);
   const hasBP = paths.some((p) => p.startsWith('BP/'));
@@ -545,6 +953,7 @@ export function build(input, { now, rand } = {}) {
     count: paths.length,
     packs: Object.keys(packs),
     warnings: v.warnings,
+    fixes: made.fixes,
   };
 }
 

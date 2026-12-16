@@ -49,6 +49,7 @@
     <string name="update_conflict">Diese Version wurde anders signiert: Deinstalliere Capri einmal und installiere sie neu. Danach installieren sich Updates darüber.</string>
     <string name="news_photo_show">Foto anzeigen</string>
     <string name="news_photo_hide">Foto ausblenden</string>
+    <string name="news_photo_error">Foto konnte nicht geladen werden · tippen zum Wiederholen</string>
     <string name="news_refresh">Neuigkeiten aktualisieren</string>
     <string name="news_refreshing">Suche nach Neuigkeiten…</string>
     <string name="news_channel">Neuigkeiten und Fortschritte</string>
@@ -721,6 +722,7 @@
     <string name="ears_passive_failed">Download fehlgeschlagen (%1$s). Versuch es noch einmal.</string>
     <string name="chat_ai">KI · %1$s</string>
     <string name="chat_ai_pick">Welche KI antwortet für sie?</string>
+    <string name="chat_ai_settings">KI-Einstellungen</string>
     <string name="chat_ai_free">Kostenlose KI</string>
     <string name="chat_ai_local">Lokal · Ollama (%1$s)</string>
     <string name="chat_ai_nolocal">Lokal (Ollama): erst einrichten</string>
@@ -757,6 +759,13 @@
     <string name="account_out">Abmelden</string>
     <string name="account_save">Jetzt speichern</string>
     <string name="account_bring">Meine Kopie holen</string>
+    <string name="account_zip_export">Kopie exportieren (ZIP)</string>
+    <string name="account_zip_import">Kopie importieren (ZIP)</string>
+    <string name="account_zip_done">Kopie exportiert</string>
+    <string name="account_zip_fail">Exportieren nicht möglich</string>
+    <string name="account_zip_ask">Diese Kopie importieren? Sie ersetzt ihre Erinnerungen und deine Einstellungen hier; deine Unterhaltungen hier bleiben.</string>
+    <string name="account_zip_imported">Importiert</string>
+    <string name="account_zip_not_capri">Diese Datei ist keine Capri-Kopie</string>
     <string name="account_none">Nicht angemeldet</string>
     <string name="account_as">Angemeldet als %1$s</string>
     <string name="account_saved">Gespeichert %1$s</string>
@@ -786,6 +795,7 @@
     <string name="account_err_none">Dein Konto hat noch keine Kopie.</string>
     <string name="account_err_big">Ihre Erinnerungen sind zu groß für die Cloud.</string>
     <string name="account_err_other">Etwas ist schiefgelaufen. Versuch es nochmal.</string>
+    <string name="account_err_quota">Der Kontenserver hat sein Tageslimit erreicht. Deine Kopie ist sicher auf dem Telefon; Capri versucht es später erneut.</string>
     <string name="settings_shake">Handy schütteln</string>
     <string name="settings_shake_how">Schüttle es kräftig und ihr wird schwindlig. Nie im Gamer-Modus oder bei offenem Chat.</string>
     <string name="skin_send">Mein Design senden</string>
@@ -870,6 +880,7 @@
     <string name="profile_icons">Oder eines ihrer Symbole:</string>
     <string name="profile_photo_bad">Das Bild konnte nicht gelesen werden.</string>
     <string name="ai_keys_saved">Gespeicherte Schlüssel:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Diese Schlüssel vergessen</string>
     <string name="tab_funcs">Funktionen</string>
     <string name="funcs_intro">Was sie jeden Tag für dich tut: sie schläft mit dir, erinnert dich an Kurse und kümmert sich um dich.</string>
@@ -946,6 +957,8 @@
     <string name="news_feed_loading">Neuigkeiten werden geladen…</string>
     <string name="news_feed_empty">Noch keine Neuigkeiten. Schau bald wieder vorbei.</string>
     <string name="feelings_how">Sie hat ihre eigene Stimmung, je nachdem, wie du sie behandelst: Sie kann wütend, traurig oder gelangweilt werden, und man sieht es an ihrer Art zu reden und an ihrem Aussehen. Aus: Sie ist immer gleich.</string>
+    <string name="real_mode_title">Spricht, als wäre sie echt</string>
+    <string name="real_mode_how">Capri spricht, als wäre sie echt: sie erwähnt keine Bildschirme, Apps oder dass sie digital ist (fragst du ernsthaft nach, sagt sie die Wahrheit).</string>
     <string name="lore_title">Edgerunners-Lore</string>
     <string name="lore_how">Sie kennt die Serie und ihre Figuren und erwähnt sie nur, wenn du es tust.</string>
     <string name="settings_pref_apps">Apps für Musik und Video</string>
@@ -1207,4 +1220,26 @@
     <string name="ears2_yes">Ja, herunterladen</string>
     <string name="ears2_never">Nein, danke</string>
     <string name="ears2_auto">Deine Spracherkennung wechselt zur neuen Engine. Download per WLAN im Hintergrund (ca. %1$d MB).</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">Hauptchat</string>
+    <string name="conv_untitled">Unterhaltung %1$d</string>
+    <string name="conv_open">Unterhaltungen</string>
+    <string name="conv_title">Unterhaltungen</string>
+    <string name="conv_new">Neue Unterhaltung</string>
+    <string name="conv_rename">Umbenennen</string>
+    <string name="conv_delete">Löschen</string>
+    <string name="conv_delete_ask">„%1$s“ löschen? Alles, was darin gesagt wurde, und was sie sich dazu merkt, wird gelöscht. Das lässt sich nicht rückgängig machen.</string>
+    <string name="conv_save">Speichern</string>
+    <string name="conv_busy">Warte erst auf ihre Antwort.</string>
+    <string name="player_ytm_signin">Mit Google anmelden</string>
+    <string name="player_ytm_manual">Oder mit deiner eigenen Google-Client-ID verbinden (manuell):</string>
+    <string name="player_ytm_signed">YouTube Music verbunden</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Dein Recap</string>
+    <string name="recap_card_how">Sieh dir deine Zeit mit Capri an und teile sie.</string>
+    <string name="recap_ask_title">Willst du dein Recap sehen?</string>
+    <string name="recap_ask_how">Dein Jahr mit Capri in Folien zum Teilen. Du kannst es jederzeit unter Neuigkeiten wieder ansehen.</string>
+    <string name="recap_yes">Ja, zeig es mir</string>
+    <string name="recap_open_button">Mein Recap ansehen ›</string>
+    <string name="recap_top_button">Dein Recap ›</string>
 </resources>

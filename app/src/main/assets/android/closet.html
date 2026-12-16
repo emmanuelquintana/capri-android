@@ -270,6 +270,54 @@
     .store__fxpic { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
     .store__fxbig { display: block; align-self: center; width: min(46vh, 420px); height: min(46vh, 420px); }
     .store__submit[hidden] { display: none; }
+    /* (1.16, Emma: «que en la tienda se baje el contenido cuando deslizo para recargar… más juice») the pull to reload
+       (store.js): the list follows the finger and springs back; the plate and its bolt sit in the gap it leaves */
+    .store__list.is-spring { transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .store__pull { position: absolute; left: 12px; right: 12px; height: 120px; overflow: hidden; z-index: 3; pointer-events: none; opacity: 0; }
+    .store__pull.is-on { opacity: 1; }
+    .store__pull-in {
+      position: absolute; top: 0; left: 50%; width: 200px; height: 64px; margin-left: -100px; box-sizing: border-box; padding: 1px;
+      background: var(--yellow); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+      transform: translateY(-72px);
+    }
+    .store__pull-in.is-spring, .store__pull.is-spring .store__pull-in { transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .store__pull-face {
+      position: absolute; top: 1px; left: 1px; right: 1px; bottom: 1px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; overflow: hidden;
+      background: var(--ink);
+      background-image: repeating-linear-gradient(0deg, rgba(242, 241, 232, 0.04) 0 1px, transparent 1px 4px);
+      clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+    }
+    .store__bolt { position: relative; display: block; width: 24px; height: 22px; flex: none; }
+    .store__bolt svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; }
+    .store__bolt-off { fill: none; stroke: var(--paper-3); stroke-width: 1.5; stroke-linejoin: round; }
+    .store__bolt-on { clip-path: inset(100% 0 0 0); }
+    .store__bolt-on path { fill: var(--red, #ff023c); }
+    .store__pull-txt { font: 700 10px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--yellow); white-space: nowrap; }
+    .store__scan { position: relative; display: block; width: 110px; height: 2px; overflow: hidden; opacity: 0; background: rgba(255, 2, 60, 0.25); }
+    .store__scan::after { content: ''; position: absolute; inset: 0; background: var(--red, #ff023c); transform: translateX(-100%); }
+    .store__pull.is-loading .store__scan { opacity: 1; }
+    .store__pull.is-loading .store__scan::after { animation: store-scan 900ms linear infinite; }
+    .store__pull.is-loading .store__bolt { animation: store-bolt-pop 720ms ease-out infinite; }
+    .store__pull.is-loading .store__bolt-on path { animation: store-bolt-flash 720ms ease-out infinite; }
+    @keyframes store-bolt-pop { from { transform: scale(1.25); } to { transform: scale(1); } }
+    @keyframes store-bolt-flash { from { fill: #ffffff; } to { fill: var(--red, #ff023c); } }
+    @keyframes store-scan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+    /* the freshly drawn cards glitch in, one after the other (the first ten, 35 ms apart) */
+    .store__list.is-glitch-in > .store__card:nth-child(-n+10) { animation: store-glitch 260ms steps(4, end) both; animation-delay: calc(var(--i, 0) * 35ms); }
+    @keyframes store-glitch {
+      0% { transform: translateX(-10px); opacity: 0; }
+      25% { transform: translateX(6px); opacity: 1; }
+      50% { transform: translateX(-4px); }
+      75% { transform: translateX(2px); }
+      100% { transform: none; opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .store__list.is-spring, .store__pull.is-spring .store__pull-in, .store__pull-in.is-spring { transition: none; }
+      .store__pull-in { transform: none; }
+      .store__pull.is-loading .store__scan::after, .store__pull.is-loading .store__bolt, .store__pull.is-loading .store__bolt-on path { animation: none; }
+      .store__list.is-glitch-in > .store__card { animation: none; }
+    }
     @media (prefers-reduced-motion: reduce) { .store__detail, .store__toast, .store__heart.is-pop { animation: none; } }
   </style>
 </head>

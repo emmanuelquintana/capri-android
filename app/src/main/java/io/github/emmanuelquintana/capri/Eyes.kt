@@ -36,14 +36,24 @@ class Eyes(private val service: CapriService) {
     @Volatile var live = false
         private set
     private var lastPrint: IntArray? = null // a tiny picture of what she saw last time
+    private var autoAskedAt = 0L // (Emma: "se abre a cada rato") her own looks (the gamer tips, react mode) ask Android at most this often
 
     val seeing get() = projection != null
 
-    /** One picture now, as base64 JPEG. Asks you first if she can't see yet. Blocking: never on the main thread. */
-    fun snap(waitMs: Long = 0): String {
+    /** One picture now, as base64 JPEG. Asks you first if she can't see yet. Blocking: never on the main thread.
+     *  [auto]: a look she takes on her own (gamer tips, react mode, the stream). It never brings her screen up by itself
+     *  while «Que Capri no abra su app sola» is on, and when it is off, Android is asked at most once every 30 minutes. */
+    fun snap(waitMs: Long = 0, auto: Boolean = false): String {
         if (!service.getSystemService(PowerManager::class.java)!!.isInteractive) throw IllegalStateException("screen off")
         var fresh = false
-        if (projection == null) { if (!start()) throw IllegalStateException("not allowed"); fresh = true }
+        if (projection == null) {
+            if (auto) {
+                val now = System.currentTimeMillis()
+                if (CapriSettings.quietApp(service) || now - autoAskedAt < 30 * 60_000L) throw IllegalStateException("quiet")
+                autoAskedAt = now
+            }
+            if (!start()) throw IllegalStateException("not allowed"); fresh = true
+        }
         // (1.13.6, community: "me manda al menú y toma la foto de ahí" / "se corta demasiado rápido") the wait you set counts from
         // AFTER Android's permission dialog (it used to run before it, and the picture came right as the dialog closed), and a
         // capture that was just opened settles first: the dialog and her own page must be gone from the screen

@@ -109,15 +109,24 @@ for (const f of fs.readdirSync(styles).filter((n) => n.endsWith('.css'))) {
 
 // main-process modules that need no Electron: wrapped as CommonJS factories (cjs.js runs them)
 fs.mkdirSync(WRAPPED, { recursive: true });
-const wrap = (file, name) => {
-  const code = fs.readFileSync(path.join(src, file), 'utf8');
+const wrap = (file, name, fixes = []) => {
+  let code = fs.readFileSync(path.join(src, file), 'utf8');
+  for (const [from, to, why] of fixes) {
+    if (!code.includes(from)) throw new Error(`${file} changed upstream, patch not applied: ${why}`);
+    code = code.replace(from, to);
+    console.log(`patched ${file}: ${why}`);
+  }
   fs.writeFileSync(path.join(WRAPPED, `${name}.js`),
     `// ${file} from the desktop code, unchanged, wrapped by tools/sync-upstream.mjs. Do not edit.\n`
     + `import { define } from '../cjs.js';\n`
     + `define(${JSON.stringify(name)}, function (module, exports, require, process, __dirname, fetch) {\n${code}\n});\n`);
 };
 wrap('src/main/llm.js', 'llm');
-wrap('src/main/ollama.js', 'ollama');
+// (1.16.x, community: "el código se corta a la mitad") an answer of code or a file was cut at 240 tokens, and Ollama cuts a
+// prompt longer than its context from the start (her persona first): room for both (the same lines are in upstream/ollama.js)
+wrap('src/main/ollama.js', 'ollama', [
+  ['num_predict: thinks ? 1200 : 240 },', 'num_predict: 4096, num_ctx: 16384 },', 'an answer of code or a file is not cut at 240 tokens; a long message is read whole'],
+]);
 wrap('src/main/labels.js', 'labels');
 wrap('scripts/demo-sequence.js', 'demo-sequence');
 wrap('src/main/launch.js', 'launch'); // YouTube, Roblox, Spotify and websites: fetch + open a link

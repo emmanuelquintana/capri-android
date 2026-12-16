@@ -47,7 +47,21 @@ const MOMENTS = {
   notice: { events: ['notification.original-01'], chance: 0.5, every: 4 * 60e3, first: true, anywhere: true },
   // (1.15.7) new «Noticias y avances»: always said (she only gets here when something new came)
   news: { events: ['news.new'], chance: 1, every: 0, first: true, anywhere: false },
+  // (1.16.0) her reactions to what she sees («Uy, eso se ve feo…»), one family per emotion; not wired to a caller yet
+  lookScared: { events: ['look.scared'], chance: 1, every: 2 * 60e3, anywhere: true },
+  lookSad: { events: ['look.sad'], chance: 1, every: 2 * 60e3, anywhere: true },
+  lookHappy: { events: ['look.happy'], chance: 1, every: 2 * 60e3, anywhere: true },
+  lookBored: { events: ['look.bored'], chance: 1, every: 2 * 60e3, anywhere: true },
+  // (1.16.0) her concentration timer's lines («A concentrarse, tú puedes», «Pausa, te la ganaste»); not wired yet
+  focusStart: { events: ['focus.start'], chance: 1, every: 60e3, anywhere: true },
+  focusDone: { events: ['focus.done'], chance: 1, every: 60e3, anywhere: true },
+  focusBreak: { events: ['focus.break'], chance: 1, every: 60e3, anywhere: true },
 };
+// (1.16.0) the moment for a tone of her face (scared, sad, happy, bored), or null for anything else
+const TONE_MOMENT = { scared: 'lookScared', sad: 'lookSad', happy: 'lookHappy', bored: 'lookBored' };
+export function momentFor(tone) {
+  return TONE_MOMENT[tone] || null;
+}
 // the lines of hers that are those moments (lines.js), wherever she says them from
 const POOLS = {
   pet: ['pet.high', 'pet.low', 'pet.enough'],
@@ -65,6 +79,9 @@ const POOLS = {
   done: ['remind.doneLine'],
 };
 const GAP = 12e3; // never two of her phrases closer than this (she isn't a talking toy)
+// (Agenda.kt) the ones she says on her own: quiet while a focus block runs (focus.js). Her answers to you (a pat, a
+// chat, a reminder of yours) still come.
+const ON_HER_OWN = ['idle', 'morning', 'offline', 'game', 'gameBack', 'message', 'notice', 'news'];
 
 export function voiceLines({ cfg, lang }) {
   const dev = window.dev;
@@ -95,6 +112,7 @@ export function voiceLines({ cfg, lang }) {
     const loc = locale();
     const list = loc && catalog[loc];
     if (!rule || !list?.length || !allowed(rule.chat, rule.anywhere)) return null;
+    if (ON_HER_OWN.includes(moment) && dev.focus?.on()) return null;
     const now = Date.now();
     const firstTime = rule.first && !last[moment];
     if (!force && !firstTime && (now - lastAny < GAP || now - (last[moment] || 0) < rule.every || Math.random() > rule.chance)) return null;
@@ -229,7 +247,7 @@ export function voiceLines({ cfg, lang }) {
   const xmasTick = () => {
     setTimeout(xmasTick, (8 + Math.random() * 8) * 60e3);
     const c = cfg();
-    if (!c.xmas || c.speak === false || !allowed(false, false) || Date.now() - lastAny < GAP) return;
+    if (!c.xmas || c.speak === false || !allowed(false, false) || Date.now() - lastAny < GAP || dev.focus?.on()) return;
     const special = todayKind();
     let kind = null;
     if (special) {
@@ -280,6 +298,26 @@ export function voiceLines({ cfg, lang }) {
       if (!clip) return null;
       speak(clip);
       return { line: clip.text, ms: clip.ms };
+    },
+    /** (1.16.0) her reaction to what she sees («look.scared» … in the 9.4.0 pack): said only, now and then (40 %), so her
+     *  recorded voice is heard on top of the AI line; true when one plays (look.js then doesn't speak the AI line too). */
+    reaction(tone) {
+      const moment = momentFor(tone);
+      if (!moment || dev.voiceTalking || Math.random() > 0.4) return false;
+      const clip = phrase(moment);
+      if (!clip) return false;
+      speak(clip);
+      return true;
+    },
+    /** (1.16.0) her concentration timer's recorded lines (9.4.0 pack): the phase of an activity — «start»/«focus» (a focus block
+     *  begins), «break» (a pause) or «end» (done). True when one plays, so agenda.js doesn't also say the notification's words. */
+    focus(phase) {
+      const moment = { start: 'focusStart', focus: 'focusStart', break: 'focusBreak', end: 'focusDone' }[phase];
+      if (!moment || dev.voiceTalking) return false;
+      const clip = phrase(moment);
+      if (!clip) return false;
+      speak(clip);
+      return true;
     },
     /** What she's saying stops (a newer request, she was hidden). */
     stop: () => send('voice:stop', {}),

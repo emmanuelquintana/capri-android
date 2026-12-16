@@ -257,7 +257,7 @@ object MusicLibrary {
         "svc-play" -> {
             val id = args.optString("id"); val list = args.optString("list")
             when (args.optString("service")) {
-                "tidal" -> Tidal.play(c, id, list); "ytmusic" -> YtMusic.play(c, id, list)
+                "tidal" -> Tidal.play(c, id, list); "ytmusic" -> YtMusic.play(c, id, list, args.optString("title"), args.optString("artist"))
                 "applemusic" -> AppleMusic.play(c, id, args.optString("url"))
                 else -> error("service")
             }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pomodoro của Capri (PomodoroWidget.kt, Agenda.kt): widget 2x1 và công tắc «Không làm phiền» của các hoạt động -->
+    <string name="pw_label">Pomodoro của Capri</string>
+    <string name="pw_desc">Các khối tập trung và nghỉ của bạn trên màn hình chính, có đếm ngược. Bắt đầu hoặc dừng một khối.</string>
+    <string name="pw_start">Bắt đầu</string>
+    <string name="pw_stop">Dừng</string>
+    <string name="pw_ready">Sẵn sàng tập trung</string>
+    <string name="pw_next">Tiếp theo: %1$s lúc %2$s</string>
+    <string name="pw_none">Chưa có lịch nào</string>
+    <string name="pw_focus">Tập trung</string>
+    <string name="pw_break">Nghỉ</string>
+    <string name="pw_going">Đang chạy</string>
+    <string name="pw_dnd_title">Tắt thông báo điện thoại khi tập trung</string>
+    <string name="pw_dnd_how">Trong lúc có khối tập trung, điện thoại chỉ cho thông báo ưu tiên lọt qua. Khi xong, mọi thứ trở lại như cũ.</string>
+    <string name="pw_dnd_need_title">Cần cấp quyền</string>
+    <string name="pw_dnd_need_how">Android cần bạn cho phép thay đổi «Không làm phiền». Ở màn hình kế tiếp, bật Capri rồi quay lại.</string>
+    <string name="pw_dnd_open">Mở cài đặt</string>
+</resources>

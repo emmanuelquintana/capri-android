@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (1.16.0) Ajustes › Noticias: topics and sources of her news (NewsPrefs.kt) -->
+<resources>
+    <string name="g_news">News</string>
+    <string name="g_news_how">The topics and sources of the news she tells you</string>
+    <string name="news_intro">Pick what Capri talks about when you ask for the news («Capri, what\'s the news?») and in her headlines of the day. You can also ask for one: «Capri, news about anime». Saved as you tap.</string>
+    <string name="news_topics">Topics</string>
+    <string name="news_topics_how">Tick as many as you like. None: the day\'s top stories.</string>
+    <string name="news_interests">What you care about</string>
+    <string name="news_interests_how">Anything you follow: a film, a game, a show, an artist. For example: Doomsday, One Piece, GTA 6.</string>
+    <string name="news_interest_hint">Type something you\'re into</string>
+    <string name="news_add">Add</string>
+    <string name="news_cant_add">Couldn\'t add that (check what you typed; up to 10 interests and 20 sources).</string>
+    <string name="news_sources">Sources</string>
+    <string name="news_sources_how">With none ticked, she brings news from every Google News source. Tick some and she reads only those.</string>
+    <string name="news_all_sources">All sources</string>
+    <string name="news_own_source">Another source</string>
+    <string name="news_own_source_hint">Its address, for example: yoursite.com</string>
+    <string name="news_pick">Pick topics and sources</string>
+</resources>

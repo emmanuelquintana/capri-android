@@ -49,6 +49,7 @@
     <string name="update_conflict">Эта версия подписана по-другому: удали Капри один раз и установи заново. После этого обновления ставятся поверх.</string>
     <string name="news_photo_show">Показать фото</string>
     <string name="news_photo_hide">Скрыть фото</string>
+    <string name="news_photo_error">Не удалось загрузить фото · нажмите, чтобы повторить</string>
     <string name="news_refresh">Обновить новости</string>
     <string name="news_refreshing">Ищу новости…</string>
     <string name="news_channel">Новости и планы</string>
@@ -739,6 +740,7 @@
     <string name="ears_passive_failed">Не удалось скачать (%1$s). Попробуй ещё раз.</string>
     <string name="chat_ai">ИИ · %1$s</string>
     <string name="chat_ai_pick">Какой ИИ ей отвечает?</string>
+    <string name="chat_ai_settings">Настройки ИИ</string>
     <string name="chat_ai_free">Бесплатный ИИ</string>
     <string name="chat_ai_local">Локальный · Ollama (%1$s)</string>
     <string name="chat_ai_nolocal">Локальный (Ollama): сначала настрой его</string>
@@ -775,6 +777,13 @@
     <string name="account_out">Выйти</string>
     <string name="account_save">Сохранить сейчас</string>
     <string name="account_bring">Вернуть мою копию</string>
+    <string name="account_zip_export">Экспорт копии (ZIP)</string>
+    <string name="account_zip_import">Импорт копии (ZIP)</string>
+    <string name="account_zip_done">Копия экспортирована</string>
+    <string name="account_zip_fail">Не удалось экспортировать</string>
+    <string name="account_zip_ask">Импортировать эту копию? Она заменит её память и твои настройки здесь; твои разговоры здесь останутся.</string>
+    <string name="account_zip_imported">Импортирована</string>
+    <string name="account_zip_not_capri">Этот файл не является копией Capri</string>
     <string name="account_none">Не вошёл</string>
     <string name="account_as">Вход: %1$s</string>
     <string name="account_saved">Сохранено %1$s</string>
@@ -804,6 +813,7 @@
     <string name="account_err_none">В аккаунте ещё нет копии.</string>
     <string name="account_err_big">Её память слишком большая для облака.</string>
     <string name="account_err_other">Что-то пошло не так. Попробуй ещё раз.</string>
+    <string name="account_err_quota">Сервер аккаунтов достиг дневного лимита. Ваша копия в безопасности на телефоне; Capri повторит попытку позже.</string>
     <string name="settings_shake">Встряхнуть телефон</string>
     <string name="settings_shake_how">Встряхни сильно, и у неё закружится голова. Не в игровом режиме и не при открытом чате.</string>
     <string name="skin_send">Отправить мой дизайн</string>
@@ -888,6 +898,7 @@
     <string name="profile_icons">Или один из её значков:</string>
     <string name="profile_photo_bad">Не удалось прочитать картинку.</string>
     <string name="ai_keys_saved">Сохранённые ключи:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Забыть эти ключи</string>
     <string name="tab_funcs">Функции</string>
     <string name="funcs_intro">Что она делает для тебя каждый день: спит с тобой, напоминает о занятиях и заботится о тебе.</string>
@@ -964,6 +975,8 @@
     <string name="news_feed_loading">Загрузка новостей…</string>
     <string name="news_feed_empty">Новостей пока нет. Загляните позже.</string>
     <string name="feelings_how">У неё есть своё настроение, которое зависит от того, как ты с ней обращаешься. Она может злиться, грустить или скучать, и это видно по её речи и внешнему виду. Выключено: она всегда одинаковая.</string>
+    <string name="real_mode_title">Говорит как настоящая</string>
+    <string name="real_mode_how">Капри говорит так, будто она настоящая: не упоминает экраны, приложения и то, что она цифровая (если спросишь всерьёз, она скажет правду).</string>
     <string name="lore_title">Лор «Бегущих по краю»</string>
     <string name="lore_how">Она знает сериал и героев, но упоминает их, только если ты начнёшь.</string>
     <string name="settings_pref_apps">Приложения для музыки и видео</string>
@@ -1225,4 +1238,26 @@
     <string name="ears2_yes">Да, скачать</string>
     <string name="ears2_never">Нет, спасибо</string>
     <string name="ears2_auto">Твоё распознавание речи переходит на новый движок. Загрузка по Wi-Fi в фоне (около %1$d МБ).</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">Основной чат</string>
+    <string name="conv_untitled">Разговор %1$d</string>
+    <string name="conv_open">Разговоры</string>
+    <string name="conv_title">Разговоры</string>
+    <string name="conv_new">Новый разговор</string>
+    <string name="conv_rename">Переименовать</string>
+    <string name="conv_delete">Удалить</string>
+    <string name="conv_delete_ask">Удалить «%1$s»? Всё, что в нём сказано, и то, что она помнит из него, будет стёрто. Это нельзя отменить.</string>
+    <string name="conv_save">Сохранить</string>
+    <string name="conv_busy">Сначала дождись её ответа.</string>
+    <string name="player_ytm_signin">Войти через Google</string>
+    <string name="player_ytm_manual">Или подключите со своим Google Client ID (вручную):</string>
+    <string name="player_ytm_signed">YouTube Music подключён</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Твой рекап</string>
+    <string name="recap_card_how">Посмотри, сколько времени ты провёл с Capri, и поделись.</string>
+    <string name="recap_ask_title">Хочешь посмотреть свой рекап?</string>
+    <string name="recap_ask_how">Твой год с Capri в слайдах, чтобы поделиться. Смотреть можно сколько угодно в разделе «Новое».</string>
+    <string name="recap_yes">Да, показать</string>
+    <string name="recap_open_button">Открыть мой рекап ›</string>
+    <string name="recap_top_button">Твой рекап ›</string>
 </resources>

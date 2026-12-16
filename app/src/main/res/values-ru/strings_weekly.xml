@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekly_channel">Твоя неделя с Capri</string>
+    <string name="weekly_title">Твоя неделя</string>
+    <string name="weekly_notice_title">Твоя неделя с Capri</string>
+    <string name="weekly_how">Последние 7 дней, только на этом телефоне: сон, разблокировки в дзен-режиме, фокус и серии. Каждое воскресенье в 20:00 я расскажу.</string>
+    <string name="weekly_remind">Напоминать каждое воскресенье</string>
+    <string name="weekly_sleep_avg">Средний сон: %1$s ч</string>
+    <string name="weekly_sleep_none">На этой неделе ночи не записаны.</string>
+    <string name="weekly_sleep_best">Лучшая ночь: %1$s ч · худшая: %2$s ч</string>
+    <string name="weekly_zen_line">Разблокировок: %1$d (в среднем %2$s в день) · чистых дзен-сессий: %3$d из %4$d</string>
+    <string name="weekly_focus_line">Фокус: %1$d мин · завершено занятий: %2$d · активных дней: %3$d из 7</string>
+    <string name="weekly_kind_min">%1$s: %2$d мин</string>
+    <string name="weekly_bars_title">Фокус по дням (мин)</string>
+    <string name="weekly_streaks_title">Серии</string>
+    <string name="weekly_k_act">Активность</string>
+    <string name="weekly_k_sleep">Сон от 7 ч</string>
+    <string name="weekly_k_zen">Чистый дзен</string>
+    <string name="weekly_streak_row">🔥 %1$s: %2$s (рекорд: %3$s)</string>
+    <string name="weekly_good">На этой неделе ты спал в среднем %1$s ч, сфокусировался на %2$d мин, твоя серия: %3$s. Отличный ритм, choom!</string>
+    <string name="weekly_normal">На этой неделе ты спал в среднем %1$s ч, сфокусировался на %2$d мин, твоя серия: %3$s. Идём нормально.</string>
+    <string name="weekly_low">На этой неделе ты спал в среднем %1$s ч, сфокусировался на %2$d мин, твоя серия: %3$s. Спокойная неделя; начнём заново завтра.</string>
+    <string name="weekly_nonight">На этой неделе ночи не записаны. Фокус: %1$d мин, твоя серия: %2$s.</string>
+    <plurals name="weekly_days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+</resources>

@@ -6,15 +6,17 @@ import android.security.keystore.KeyProperties
 import android.util.Base64
 import java.io.File
 import java.security.KeyStore
+import java.security.SecureRandom
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.SecretKeySpec
 
 /**
  * Her files, as on the desktop: config.json (config.js), memory.json (main.js), and her custom
  * sounds folder. API keys are sealed with a key kept in Android's Keystore, as the desktop seals
- * them with your Windows account: "enc:<base64 iv + ciphertext>".
+ * them with your Windows account: "enc:<keystore>~<fallback>" (both base64 iv + ciphertext, see seal()).
  */
 class Store(private val context: Context) {
     private val dir: File get() = context.filesDir
@@ -98,30 +100,95 @@ class Store(private val context: Context) {
         default
     }
 
+    /**
+     * "enc:<keystore>~<fallback>". The Keystore key can be lost or invalidated (a reset, a changed lock
+     * screen), so the fallback, under a random key kept in this app's own file, opens it too. When the
+     * Keystore fails here the value keeps only the fallback part: saving never fails for that.
+     */
     fun seal(plain: String): String {
         if (plain.isEmpty()) return plain
-        return try {
-            val cipher = Cipher.getInstance(TRANSFORM)
-            cipher.init(Cipher.ENCRYPT_MODE, key())
-            val out = cipher.iv + cipher.doFinal(plain.toByteArray(Charsets.UTF_8))
-            "enc:" + Base64.encodeToString(out, Base64.NO_WRAP)
+        val hard = try {
+            encrypt(plain, key())
         } catch (e: Exception) {
-            Diag.add("W", "key: can't seal it (${e.javaClass.simpleName})")
-            throw IllegalStateException("No se pudo guardar la clave de forma segura", e)
-        }
-    }
-
-    fun open(stored: String): String {
-        if (!stored.startsWith("enc:")) return stored
-        return try {
-            val raw = Base64.decode(stored.substring(4), Base64.NO_WRAP)
-            val cipher = Cipher.getInstance(TRANSFORM)
-            cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, raw, 0, 12))
-            String(cipher.doFinal(raw, 12, raw.size - 12), Charsets.UTF_8)
-        } catch (e: Exception) {
-            Diag.add("W", "key: can't open it (${e.javaClass.simpleName})")
+            Diag.add("W", "key: can't seal it in the Keystore (${e.javaClass.simpleName})")
             ""
         }
+        return "enc:$hard~" + encrypt(plain, softKey())
+    }
+
+    /** The key in plain text, or "" if neither part opens (old values, "enc:<keystore>" only, still open). */
+    fun open(stored: String): String {
+        if (!stored.startsWith("enc:")) return stored
+        val body = stored.substring(4)
+        val hard = body.substringBefore('~')
+        val soft = body.substringAfter('~', "")
+        if (hard.isNotEmpty()) {
+            runCatching { decrypt(hard, key()) }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { return it }
+        }
+        if (soft.isNotEmpty()) {
+            runCatching { decrypt(soft, softKey()) }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { return it }
+        }
+        Diag.add("W", "key: can't open it (neither part)")
+        return ""
+    }
+
+    /** Whether the saved value can be read now: a plain value always can; a sealed one only if it opens. */
+    fun canOpen(stored: String): Boolean = !stored.startsWith("enc:") || open(stored).isNotEmpty()
+
+    /**
+     * Keys saved before (1.14.x) get the dual format: plain ones are sealed, and the old "enc:<keystore>"
+     * ones that still open are sealed again. config.json is written back only if something changed.
+     */
+    fun upgradeSecrets() {
+        val text = read(CONFIG) ?: return
+        val cfg = try {
+            org.json.JSONObject(text)
+        } catch (_: Exception) {
+            return
+        }
+        var changed = false
+        fun upgrade(holder: org.json.JSONObject, name: String) {
+            val value = holder.optString(name)
+            if (value.isEmpty()) return
+            if (!value.startsWith("enc:")) {
+                holder.put(name, seal(value))
+                changed = true
+            } else if (!value.contains('~')) {
+                val plain = open(value)
+                if (plain.isNotEmpty()) {
+                    holder.put(name, seal(plain))
+                    changed = true
+                }
+            }
+        }
+        cfg.optJSONObject("apiKeys")?.let { keys -> keys.keys().asSequence().toList().forEach { upgrade(keys, it) } }
+        upgrade(cfg, "streamYoutubeKey")
+        upgrade(cfg, "imageApiKey")
+        if (changed) write(CONFIG, cfg.toString())
+    }
+
+    private fun encrypt(plain: String, key: SecretKey): String {
+        val cipher = Cipher.getInstance(TRANSFORM)
+        cipher.init(Cipher.ENCRYPT_MODE, key)
+        return Base64.encodeToString(cipher.iv + cipher.doFinal(plain.toByteArray(Charsets.UTF_8)), Base64.NO_WRAP)
+    }
+
+    private fun decrypt(b64: String, key: SecretKey): String {
+        val raw = Base64.decode(b64, Base64.NO_WRAP)
+        val cipher = Cipher.getInstance(TRANSFORM)
+        cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, raw, 0, 12))
+        return String(cipher.doFinal(raw, 12, raw.size - 12), Charsets.UTF_8)
+    }
+
+    /** The fallback key: 32 random bytes in this app's private file, made on first use. */
+    private fun softKey(): SecretKey = synchronized(LOCK) {
+        val file = File(dir, SOFT_KEY_FILE)
+        val bytes = if (file.exists() && file.length() == 32L) {
+            file.readBytes()
+        } else {
+            ByteArray(32).also { SecureRandom().nextBytes(it) }.also { file.writeBytes(it) }
+        }
+        SecretKeySpec(bytes, "AES")
     }
 
     private fun key(): SecretKey = synchronized(LOCK) {
@@ -143,6 +210,7 @@ class Store(private val context: Context) {
         const val MEMORY = "memory.json"
         const val MEMORY_PREV = "memory.prev.json"
         private const val ALIAS = "capri-api-keys"
+        private const val SOFT_KEY_FILE = ".capri-key"
         private const val TRANSFORM = "AES/GCM/NoPadding"
         private val LOCK = Any()
         private val CACHE = Any() // (her settings cache: not LOCK, which waits on the Keystore)
