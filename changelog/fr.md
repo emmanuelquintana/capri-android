@@ -31,6 +31,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Concentration sans interruption :** pendant un bloc de concentration Capri se tait (et peut couper les notifications du téléphone si tu l'autorises). Nouveau widget «Pomodoro de Capri» avec compte à rebours.
 - **Exporter les conversations :** enregistre-en une ou toutes en Markdown, texte ou JSON et partage-les. Tu peux aussi épingler des conversations et les ranger en dossiers.
 - **Batterie :** Capri consomme moins de batterie : elle se calme écran éteint, quand le téléphone chauffe ou quand la batterie est faible.
+- **Des actus à ton goût :** dans Réglages › Actus, choisis les thèmes qui t'intéressent (geek, cinéma et séries, anime, jeux vidéo, musique, K-pop et plus), ajoute ce que tu suis (par exemple «Doomsday») et coche tes sources préférées (IGN, Le Monde, Crunchyroll et bien d'autres). Tu peux aussi en demander un sur le moment : «Capri, les infos sur l'anime».
 
 - **🛠 Bugs corrigés**
 - **Compte :** « Enregistrer maintenant » n'échoue plus avec « Une erreur s'est produite » quand ta sauvegarde est grosse : si elle ne tient pas, Capri garde ton chat le plus récent et retire le plus ancien.

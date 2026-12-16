@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (1.16.0) Ajustes › Noticias: topics and sources of her news (NewsPrefs.kt) -->
+<resources>
+    <string name="g_news">Tin tức</string>
+    <string name="g_news_how">Chủ đề và nguồn tin cô ấy kể cho bạn</string>
+    <string name="news_intro">Chọn những gì Capri nói khi bạn hỏi tin tức («Capri, có tin gì mới?») và trong tiêu đề trong ngày. Bạn cũng có thể hỏi một chủ đề: «Capri, tin về anime». Lưu ngay khi chạm.</string>
+    <string name="news_topics">Chủ đề</string>
+    <string name="news_topics_how">Chọn bao nhiêu tùy thích. Không chọn: tin nổi bật trong ngày.</string>
+    <string name="news_interests">Điều bạn quan tâm</string>
+    <string name="news_interests_how">Bất cứ thứ gì bạn theo dõi: một bộ phim, trò chơi, series, nghệ sĩ. Ví dụ: Doomsday, One Piece, GTA 6.</string>
+    <string name="news_interest_hint">Nhập điều bạn quan tâm</string>
+    <string name="news_add">Thêm</string>
+    <string name="news_cant_add">Không thêm được (kiểm tra lại; tối đa 10 mục quan tâm và 20 nguồn).</string>
+    <string name="news_sources">Nguồn</string>
+    <string name="news_sources_how">Không chọn nguồn nào: lấy tin từ mọi nguồn của Google News. Chọn vài nguồn: chỉ đọc từ đó.</string>
+    <string name="news_all_sources">Tất cả nguồn</string>
+    <string name="news_own_source">Nguồn khác</string>
+    <string name="news_own_source_hint">Địa chỉ, ví dụ: trangcuaban.vn</string>
+    <string name="news_pick">Chọn chủ đề và nguồn</string>
+</resources>

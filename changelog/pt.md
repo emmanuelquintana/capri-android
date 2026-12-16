@@ -31,6 +31,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Foco sem interrupções:** durante um bloco de foco a Capri fica quieta (e pode silenciar as notificações do celular se você permitir). Novo widget «Pomodoro da Capri» com contagem regressiva.
 - **Exportar conversas:** salve uma ou todas em Markdown, texto ou JSON e compartilhe. Também dá para fixar conversas e agrupá-las em pastas.
 - **Bateria:** a Capri gasta menos bateria: ela se acalma com a tela desligada, quando o celular esquenta ou com pouca bateria.
+- **Notícias do seu jeito:** em Ajustes › Notícias você escolhe os temas que importam (geek, cinema e séries, anime, games, música, K-pop e mais), adiciona o que você acompanha (por exemplo «Doomsday») e marca suas fontes favoritas (IGN, g1, Crunchyroll e muitas outras). Também dá pra pedir um tema na hora: «Capri, notícias de anime».
 
 - **🛠 Erros corrigidos**
 - **Conta:** «Salvar agora» já não falha com «Algo deu errado» quando seu backup é grande: se não couber, a Capri guarda o chat mais recente e tira o mais antigo.

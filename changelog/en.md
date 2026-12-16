@@ -31,6 +31,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Distraction-free focus:** during a focus block Capri stays quiet (and can silence your phone's notifications if you allow it). New «Capri's Pomodoro» widget with a countdown.
 - **Export conversations:** save one or all as Markdown, text or JSON and share them. You can also pin conversations and group them in folders.
 - **Battery:** Capri uses less battery: she calms down with the screen off, when the phone is hot, or when the battery is low.
+- **News your way:** in Settings › News pick the topics you care about (geek, movies & TV, anime, video games, music, K-pop and more), add what you follow yourself (like «Doomsday») and tick your favourite sources (IGN, The Verge, Variety, Crunchyroll and many more). You can also ask for one on the spot: «Capri, news about anime».
 
 - **🛠 Bugs fixed**
 - **Account:** «Save now» no longer fails with «Something went wrong» when your backup is big: if it doesn't fit, Capri keeps your newest chat and drops the oldest.
