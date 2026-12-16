@@ -278,8 +278,10 @@ struct NewsView: View {
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("♥ DONAR") {
+            Button {
                 UIApplication.shared.open(donateURL)
+            } label: {
+                Label("DONAR", systemImage: "heart")
             }
             .buttonStyle(HudButtonStyle(.green))
             .frame(maxWidth: .infinity)

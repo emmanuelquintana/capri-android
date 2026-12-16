@@ -26,36 +26,36 @@ enum GameCatalog {
 
     static let groups: [GameSection] = [
         GameSection(id: "strategy", title: "Estrategia y mesa", games: [
-            game("chess", "♞", "Ajedrez"),
-            game("c4", "◉", "Conecta 4"),
-            game("ttt", "✕", "Tres en raya"),
-            game("cards", "♠", "21"),
-            game("merge", "▦", "Fusión"),
+            game("chess", "crown", "Ajedrez"),
+            game("c4", "circle.grid.2x2", "Conecta 4"),
+            game("ttt", "xmark", "Tres en raya"),
+            game("cards", "suit.spade", "21"),
+            game("merge", "square.grid.2x2", "Fusión"),
         ]),
         GameSection(id: "arcade", title: "Arcade y reflejos", games: [
-            game("pong", "◐", "Ping pong"),
-            game("snake", "∿", "Cable neural"),
-            game("tetris", "▤", "Tetris"),
-            game("pinball", "●", "Pinball"),
-            game("breakout", "▭", "Rompe-muros"),
-            game("flap", "≋", "Vuelo neón"),
-            game("gifts", "✦", "Atrapa regalos"),
+            game("pong", "figure.table.tennis", "Ping pong"),
+            game("snake", "waveform.path", "Cable neural"),
+            game("tetris", "rectangle.split.3x1", "Tetris"),
+            game("pinball", "circle", "Pinball"),
+            game("breakout", "rectangle", "Rompe-muros"),
+            game("flap", "wind", "Vuelo neón"),
+            game("gifts", "gift", "Atrapa regalos"),
         ]),
         GameSection(id: "mind", title: "Mente y lógica", games: [
-            game("mines", "✹", "Buscaminas"),
-            game("memo", "▣", "Memorama"),
-            game("simon", "◈", "Secuencia neural"),
-            game("guess", "#", "Adivina el número"),
-            game("hack", "⌬", "Hackeo"),
-            game("lights", "☼", "Apagón"),
-            game("sudoku", "⊞", "Sudoku mini"),
-            game("hangman", "⌁", "Ahorcado"),
+            game("mines", "burst", "Buscaminas"),
+            game("memo", "rectangle.on.rectangle", "Memorama"),
+            game("simon", "circle.grid.cross", "Secuencia neural"),
+            game("guess", "number", "Adivina el número"),
+            game("hack", "cpu", "Hackeo"),
+            game("lights", "sun.max", "Apagón"),
+            game("sudoku", "square.grid.3x3", "Sudoku mini"),
+            game("hangman", "textformat.abc", "Ahorcado"),
         ]),
         GameSection(id: "quick", title: "Rápidos y azar", games: [
-            game("rps", "✊", "Piedra, papel o tijera"),
-            game("dice", "⚄", "Carrera de dados"),
-            game("react", "⚡", "Reflejos"),
-            game("hilo", "⇅", "Mayor o menor"),
+            game("rps", "hand.raised", "Piedra, papel o tijera"),
+            game("dice", "die.face.5", "Carrera de dados"),
+            game("react", "bolt", "Reflejos"),
+            game("hilo", "arrow.up.arrow.down", "Mayor o menor"),
         ]),
     ]
 
@@ -179,9 +179,11 @@ struct GamesTabView: View {
             openGame(game.id)
         } label: {
             VStack(spacing: 6) {
-                Text(verbatim: game.icon)
-                    .font(.system(size: 26))
+                Image(systemName: game.icon)
+                    .font(.system(size: 24, weight: .regular))
                     .foregroundStyle(game.isNew ? Hud.green : Hud.yellow)
+                    .frame(height: 30)
+                    .accessibilityHidden(true)
                 Text(verbatim: game.name)
                     .font(HudFont.mono(12))
                     .foregroundStyle(Hud.paper)
