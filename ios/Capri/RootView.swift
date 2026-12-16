@@ -76,6 +76,8 @@ struct RootView: View {
     /// Progreso del rayo de transición (0 → 1; 1 = apagado) y su sentido (+1 hacia la derecha).
     @State private var boltProgress: CGFloat = 1
     @State private var boltDirection: CGFloat = 1
+    /// (1.16) cuánto se mueve la app (HudMotion): 2 todo, 1 ligero, 0 ultra ligero / animaciones desactivadas.
+    @State private var motionLevel = 2
 
     private var tabs: [PillTab] {
         AppTab.allCases.map { PillTab(id: $0.rawValue, icon: $0.icon, title: $0.title) }
@@ -84,7 +86,10 @@ struct RootView: View {
     private var selectionIndex: Binding<Int> {
         Binding(
             get: { selection.rawValue },
-            set: { selection = AppTab(rawValue: $0) ?? .news }
+            set: {
+                motionLevel = HudMotion.level(reduceMotion: reduceMotion) // (1.16) el modo de ahora, antes de moverse
+                selection = AppTab(rawValue: $0) ?? .news
+            }
         )
     }
 
@@ -95,11 +100,12 @@ struct RootView: View {
 
     /// La pestaña nueva entra desde 22 pt del lado del cambio (con fundido); la que sale solo se desvanece.
     private var tabTransition: AnyTransition {
-        if reduceMotion { return .opacity }
+        if motionLevel == 0 { return .identity }
+        if motionLevel == 1 { return .opacity }
         let dir = travelDirection
         return .asymmetric(
             insertion: .modifier(
-                active: TabEnterOffset(x: 22 * dir, opacity: 0),
+                active: TabEnterOffset(x: 30 * dir, opacity: 0),
                 identity: TabEnterOffset(x: 0, opacity: 1)),
             removal: .opacity)
     }
@@ -124,20 +130,21 @@ struct RootView: View {
                 .frame(height: 84)
                 .ignoresSafeArea(edges: .bottom)
                 .allowsHitTesting(false)
-            PillTabBar(tabs: tabs, selection: selectionIndex)
+            PillTabBar(tabs: tabs, selection: selectionIndex, motionLevel: motionLevel)
         }
         // Un solo muelle para todo lo que cambia con la pestaña; la píldora tiene el suyo dentro (PillTabBar).
-        .animation(reduceMotion ? .easeOut(duration: 0.12) : .easeOut(duration: 0.24), value: selection)
+        // (1.16, Emma: «más fluidas») un resorte suave que se asienta solo; en ligero, un fundido corto; en ultra ligero, nada
+        .animation(motionLevel == 2 ? .spring(response: 0.42, dampingFraction: 0.82) : motionLevel == 1 ? .easeOut(duration: 0.16) : nil, value: selection)
         .onChange(of: selection) { old, new in
             // el rayo va en el sentido del cambio; con movimiento reducido no hay rayo
             let dir: CGFloat = new.rawValue >= old.rawValue ? 1 : -1
             shownTab = new
-            guard !reduceMotion else { return }
+            guard motionLevel == 2 else { return } // el rayo solo con todo encendido
             boltDirection = dir
             boltProgress = 0
             // un cuadro después, para que SwiftUI pinte el inicio y luego corra el recorrido
             DispatchQueue.main.async {
-                withAnimation(.easeOut(duration: 0.26)) { boltProgress = 1 }
+                withAnimation(.timingCurve(0.4, 0, 0.2, 1, duration: 0.34)) { boltProgress = 1 }
             }
         }
         // La campanita de novedades: arriba a la derecha, en todas las pestañas (la franja del buscador).
@@ -180,7 +187,9 @@ struct RootView: View {
         .sheet(item: $navigator.sheet) { sheet in
             sheetContent(sheet)
         }
+        .onAppear { motionLevel = HudMotion.level(reduceMotion: reduceMotion) }
         .onChange(of: scenePhase) { old, phase in
+            if phase == .active { motionLevel = HudMotion.level(reduceMotion: reduceMotion) }
             guard phase == .active else { return }
             Task {
                 await ActivityStore.shared.refresh()

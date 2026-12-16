@@ -237,6 +237,7 @@ export function store({ bridge, closet, lang }) {
   // load() as before, then the list springs back and the new cards glitch in. Only starts at the very top and only for a
   // drag down, so normal scrolling and taps are left alone.
   {
+    const still = () => reduced() || document.documentElement.dataset.motion === 'off'; // (1.16) her animations off / ultra ligero too
     const GO = 72; // px of pull (on screen) that counts as a release
     const MAX = 120; // the list never moves further than this
     const K = 0.45; // resistance: the list moves 45% of the finger
@@ -250,7 +251,7 @@ export function store({ bridge, closet, lang }) {
     // With «reducir movimiento» nothing moves: the text and the bolt still show, and the reload runs.
     const paint = (v) => {
       dist = v;
-      if (!reduced()) {
+      if (!still()) {
         list.style.transform = v ? `translateY(${v}px)` : '';
         plate.style.transform = `translateY(${v - GO}px)`;
       }
@@ -270,7 +271,7 @@ export function store({ bridge, closet, lang }) {
     };
     // the freshly drawn cards come in one after the other (the first ten)
     const glitch = () => {
-      if (reduced()) return;
+      if (still() || document.documentElement.dataset.lite) return; // (modo ligero: no stagger)
       const cards = list.querySelectorAll('.store__card');
       for (let i = 0; i < cards.length && i < 10; i++) cards[i].style.setProperty('--i', i);
       list.classList.add('is-glitch-in');

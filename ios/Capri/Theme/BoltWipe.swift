@@ -102,3 +102,17 @@ struct TabEnterOffset: ViewModifier {
             .opacity(opacity)
     }
 }
+
+/// (1.16, Emma: «revisar los modos ultra ligero, ligero… que funcione en todos los dispositivos») cuánto se mueve la app:
+/// 2 = todo (resortes, rayo), 1 = ligero / «reducidas» / ahorro de batería (fundidos cortos, sin rayo), 0 = ultra ligero,
+/// animaciones desactivadas o Reducir movimiento del sistema (nada se mueve). Lee config.json: llamarlo al cambiar, no en cada cuadro.
+enum HudMotion {
+    static func level(reduceMotion: Bool) -> Int {
+        if reduceMotion { return 0 }
+        let mode = AppConfig.shared.string("perfMode") ?? "auto"
+        let motion = AppConfig.shared.string("motion") ?? "auto"
+        if mode == "ultra" || motion == "off" { return 0 }
+        if mode == "lite" || motion == "reduced" || ProcessInfo.processInfo.isLowPowerModeEnabled { return 1 }
+        return 2
+    }
+}

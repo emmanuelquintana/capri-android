@@ -203,6 +203,8 @@ private struct PillFramesKey: PreferenceKey {
 struct PillTabBar: View {
     let tabs: [PillTab]
     @Binding var selection: Int
+    /// (1.16) cuánto se mueve (HudMotion.level): 2 resortes, 1 corto, 0 nada (solo el tic).
+    var motionLevel: Int = 2
 
     /// Un solo indicador amarillo que viaja entre pestañas (matchedGeometryEffect, no un salto).
     @Namespace private var pillNamespace
@@ -241,11 +243,11 @@ struct PillTabBar: View {
                 .animation(.easeOut(duration: 0.15), value: flashOn)
         )
         // la barra entera se alza 2 pt con el dedo encima
-        .offset(y: lifted == nil ? 0 : -2)
+        .offset(y: lifted == nil || motionLevel < 2 ? 0 : -3)
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
         // muelle con un poco de rebote para el indicador (la selección llega desde RootView con su propia animación)
-        .animation(.spring(response: 0.32, dampingFraction: 0.68), value: selection)
+        .animation(motionLevel == 2 ? .spring(response: 0.4, dampingFraction: 0.66) : motionLevel == 1 ? .easeOut(duration: 0.18) : nil, value: selection)
         .onChange(of: selection) { _, _ in
             flashBorder()
         }
@@ -289,8 +291,8 @@ struct PillTabBar: View {
                 Color.clear.preference(key: PillFramesKey.self, value: [tab.id: proxy.frame(in: .named("pillbar"))])
             }
         }
-        .scaleEffect(isLifted ? 1.12 : 1)
-        .offset(y: isLifted ? -5 : 0)
+        .scaleEffect(isLifted && motionLevel > 0 ? 1.14 : 1)
+        .offset(y: isLifted && motionLevel > 0 ? -6 : 0)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(tab.title)
         .accessibilityAddTraits(active ? [.isButton, .isSelected] : .isButton)
@@ -310,7 +312,7 @@ struct PillTabBar: View {
             }
             .onEnded { _ in
                 guard let target = lifted else { return }
-                withAnimation(.spring(response: 0.22, dampingFraction: 0.6)) { lifted = nil }
+                withAnimation(liftAnimation) { lifted = nil }
                 if target != selection { selection = target }
             }
     }
@@ -319,7 +321,7 @@ struct PillTabBar: View {
     private func setLifted(_ id: Int?) {
         guard id != lifted else { return }
         if id != nil { Haptics.selection() }
-        withAnimation(.spring(response: 0.22, dampingFraction: 0.6)) { lifted = id }
+        withAnimation(liftAnimation) { lifted = id }
     }
 
     /// La pestaña cuyo marco contiene x; entre pestañas o al salirse por los lados, la más cercana.
@@ -335,7 +337,13 @@ struct PillTabBar: View {
         return nearest?.id
     }
 
+    /// (1.16) el alzarse: un resorte con rebote; en ligero, corto; en ultra ligero, sin animación.
+    private var liftAnimation: Animation? {
+        motionLevel == 2 ? .spring(response: 0.3, dampingFraction: 0.55) : motionLevel == 1 ? .easeOut(duration: 0.12) : nil
+    }
+
     private func flashBorder() {
+        guard motionLevel == 2 else { return }
         flashOn = true
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 120_000_000)

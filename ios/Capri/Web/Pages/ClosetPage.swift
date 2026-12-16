@@ -108,6 +108,8 @@ enum ClosetPage {
         var out: [String: Any] = [
             "appLang": BridgeLanguage.forHer(saved: cfg["lang"] as? String ?? "auto"),
             "motion": cfg["motion"] as? String ?? "auto",
+            // (1.16) modo ligero / ultra ligero: la tienda hace solo movimientos cortos (motion-page.js)
+            "lite": ["lite", "ultra"].contains(cfg["perfMode"] as? String ?? "auto"),
         ]
         if let look = cfg["look"] {
             out["look"] = look
