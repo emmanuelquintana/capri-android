@@ -29,6 +29,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Study mode:** send a PDF or file and Capri quizzes you on it, with a grade at the end.
 - **Distraction-free focus:** during a focus block Capri stays quiet (and can silence your phone's notifications if you allow it). New «Capri's Pomodoro» widget with a countdown.
 - **Export conversations:** save one or all as Markdown, text or JSON and share them. You can also pin conversations and group them in folders.
+- **Battery:** Capri uses less battery: she calms down with the screen off, when the phone is hot, or when the battery is low.
 
 - **🛠 Bugs fixed**
 - **Account:** «Save now» no longer fails with «Something went wrong» when your backup is big: if it doesn't fit, Capri keeps your newest chat and drops the oldest.

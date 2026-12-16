@@ -46,6 +46,9 @@ class CapriService : Service() {
                     Sleep.screenOff(context) // (1.11.0) her sleep mode counts it
                     overlay?.pause()
                     shake?.set(false)
+                    // su mirada en vivo se para con la pantalla apagada (sin pantalla no hay nada que mirar, y la captura
+                    // gasta batería). No se reanuda al encenderla: volver a capturar pediría otra vez el permiso de Android
+                    if (eyesMade && eyes.live) { eyes.stopLive(); overlay?.emit("look:stopped", "{}") }
                 }
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
                     if (intent.action == Intent.ACTION_SCREEN_ON) Sleep.screenOn(context)
@@ -67,6 +70,11 @@ class CapriService : Service() {
 
     // the battery, as Android tells every app (no permission): her alerts when it's charged or low
     private var lastBattery = ""
+    /** La batería ahora mismo (-1 si Android no lo dice): sus oídos pasivos descansan con poca carga (Ears.update). */
+    @Volatile var batteryPercent = -1
+        private set
+    @Volatile var batteryCharging = false
+        private set
     private val battery = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val level = intent.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1)
@@ -76,9 +84,12 @@ class CapriService : Service() {
             val plugged = intent.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) != 0
             val percent = Math.round(level * 100f / scale)
             val charging = plugged || status == android.os.BatteryManager.BATTERY_STATUS_CHARGING
+            batteryPercent = percent
+            batteryCharging = charging
             val key = "$percent/$charging"
             if (key == lastBattery) return
             lastBattery = key
+            ears?.update() // (poca batería: sus oídos pasivos descansan, Ears.update)
             overlay?.emit("battery:update", JSONObject().put("percent", percent).put("charging", charging)
                 .put("full", status == android.os.BatteryManager.BATTERY_STATUS_FULL).toString())
         }
@@ -116,12 +127,13 @@ class CapriService : Service() {
     }
 
     // (1.12.0, Emma: "me decía que mi cpu estaba al 85") the phone getting warm (Android 10+): her page draws less
-    // often (saver.js) and her passive ears listen more lightly (WakeWord.kt) until it cools down
+    // often (saver.js), and her passive ears rest when it's very hot (Ears.update) until it cools down
     @Volatile var thermal = 0
         private set
     private fun hot(status: Int) {
         thermal = status
         overlay?.emit("phone:hot", JSONObject().put("level", status).toString())
+        ears?.update() // (muy caliente: sus oídos pasivos descansan)
     }
     private val thermalListener: Any? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
         android.os.PowerManager.OnThermalStatusChangedListener { st ->

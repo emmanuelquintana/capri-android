@@ -30,6 +30,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Modo estudio:** manda un PDF o archivo y Capri te hace preguntas de examen sobre él, con nota al final.
 - **Foco sin interrupciones:** durante un bloque de foco Capri se calla (y puede silenciar las notificaciones del teléfono si lo permites). Nuevo widget «Pomodoro de Capri» con cuenta atrás.
 - **Exportar conversaciones:** guarda una o todas en Markdown, texto o JSON y compártelas. También puedes fijar conversaciones y agruparlas en carpetas.
+- **Batería:** Capri gasta menos batería: se calma con la pantalla apagada, cuando el teléfono está caliente o con poca batería.
 
 - **🛠️ Errores corregidos**
 - **Cuenta:** «Guardar ahora» ya no falla con «Algo falló» cuando tu copia es grande: si no cabe, Capri guarda lo más reciente de tu chat y se quita lo más viejo.

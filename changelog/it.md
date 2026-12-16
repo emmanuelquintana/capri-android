@@ -29,6 +29,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Modalità studio:** invia un PDF o un file e Capri ti fa domande d'esame su di esso, con voto finale.
 - **Focus senza interruzioni:** durante un blocco di focus Capri sta zitta (e può silenziare le notifiche del telefono se lo permetti). Nuovo widget «Pomodoro di Capri» con conto alla rovescia.
 - **Esporta le conversazioni:** salvane una o tutte in Markdown, testo o JSON e condividile. Puoi anche fissare le conversazioni e raggrupparle in cartelle.
+- **Batteria:** Capri consuma meno batteria: si calma con lo schermo spento, quando il telefono si scalda o con poca batteria.
 
 - **🛠 Errori corretti**
 - **Account:** «Salva ora» non fallisce più quando il backup è grande: se non ci sta, Capri tiene la chat più recente e scarta la più vecchia.

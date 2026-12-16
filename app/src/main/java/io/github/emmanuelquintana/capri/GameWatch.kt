@@ -185,7 +185,7 @@ class GameWatch(private val service: CapriService) {
     }
 
     companion object {
-        private const val EVERY = 4000L
+        private const val EVERY = 8000L // (batería: cada 8 s; el guardia de bancos sigue cada 1,5 s)
         private const val FAST = 1500L // (1.16) bank guard: step aside before the bank looks
         // banks and payments, by their package or their name (Latin America, Brazil, Spain, the US…)
         private val BANK = Regex("bank|banco|banca|bancolombia|bbva|santander|banorte|banamex|citibanamex|scotiabank|hsbc|itau|bradesco|caixa|nubank|nu\\.production|picpay|mercadopago|mercadolibre\\.wallet|nequi|daviplata|\\.uala|brubank|paypal|venmo|cashapp|squareup\\.cash|zelle|revolut|transferwise|wise\\.android|inter\\.android|c6bank|bancointer|sicoob|sicredi|banrisul|interbank|yape|coppel|azteca|spin\\.oxxo|hey\\.banco|openbank|bankinter|sabadell|bancosantander|lacaixa|kutxa|unicaja|ibercaja|chase|wellsfargo|bofa|capitalone|usaa|tinkoff|sberbank|alfabank|raiffeisen", RegexOption.IGNORE_CASE)

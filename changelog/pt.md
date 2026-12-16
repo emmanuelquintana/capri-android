@@ -29,6 +29,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Modo estudo:** mande um PDF ou arquivo e a Capri faz perguntas de prova sobre ele, com nota no final.
 - **Foco sem interrupções:** durante um bloco de foco a Capri fica quieta (e pode silenciar as notificações do celular se você permitir). Novo widget «Pomodoro da Capri» com contagem regressiva.
 - **Exportar conversas:** salve uma ou todas em Markdown, texto ou JSON e compartilhe. Também dá para fixar conversas e agrupá-las em pastas.
+- **Bateria:** a Capri gasta menos bateria: ela se acalma com a tela desligada, quando o celular esquenta ou com pouca bateria.
 
 - **🛠 Erros corrigidos**
 - **Conta:** «Salvar agora» já não falha com «Algo deu errado» quando seu backup é grande: se não couber, a Capri guarda o chat mais recente e tira o mais antigo.

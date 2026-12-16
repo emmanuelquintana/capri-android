@@ -29,6 +29,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Mode étude :** envoie un PDF ou un fichier et Capri te pose des questions d'examen dessus, avec une note à la fin.
 - **Concentration sans interruption :** pendant un bloc de concentration Capri se tait (et peut couper les notifications du téléphone si tu l'autorises). Nouveau widget «Pomodoro de Capri» avec compte à rebours.
 - **Exporter les conversations :** enregistre-en une ou toutes en Markdown, texte ou JSON et partage-les. Tu peux aussi épingler des conversations et les ranger en dossiers.
+- **Batterie :** Capri consomme moins de batterie : elle se calme écran éteint, quand le téléphone chauffe ou quand la batterie est faible.
 
 - **🛠 Bugs corrigés**
 - **Compte :** « Enregistrer maintenant » n'échoue plus avec « Une erreur s'est produite » quand ta sauvegarde est grosse : si elle ne tient pas, Capri garde ton chat le plus récent et retire le plus ancien.
