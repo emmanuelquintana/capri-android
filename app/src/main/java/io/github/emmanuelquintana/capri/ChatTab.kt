@@ -80,14 +80,14 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         // a song; she opens her chat over your screen and answers about it
         // (1.13.0, community: "una opción tipo Google Lens para el chat… tomar fotos, traducir") the camera: a picture taken now goes to her
         // like any other, and she answers about it (what it is, a translation of what it says, how to solve it)
-        btns.addView(ui.text("📷", 18f, Hud.YELLOW, ui.head).apply {
+        btns.addView(ui.iconText("camera", Hud.YELLOW, 20f).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             contentDescription = a.getString(R.string.chat_camera)
             isClickable = true
             setOnClickListener { (a as? MainActivity)?.takeForHer() }
         }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
-        btns.addView(ui.text("📎", 18f, Hud.YELLOW, ui.head).apply {
+        btns.addView(ui.iconText("clip", Hud.YELLOW, 20f).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             contentDescription = a.getString(R.string.chat_attach)
@@ -96,7 +96,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         // (1.12.0, community: "que en el historial de chats pudieras buscar los mensajes, como WhatsApp") your history,
         // with its search, one tap from her chat
-        btns.addView(ui.text("⌕", 20f, Hud.YELLOW, ui.head).apply {
+        btns.addView(ui.iconText("search", Hud.YELLOW, 20f).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             contentDescription = a.getString(R.string.you_chatlog_open)
@@ -104,7 +104,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             setOnClickListener { PageActivity.open(a, "chatlog") }
         }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         // (1.16.x, Emma: «un botón de tutoriales en la UI principal») her TikTok with the tutorials, one tap from her chat
-        btns.addView(ui.text("🎬", 18f, Hud.YELLOW, ui.head).apply {
+        btns.addView(ui.iconText("clapper", Hud.YELLOW, 20f).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             contentDescription = a.getString(R.string.ui16_tutorials_open)
@@ -112,7 +112,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             setOnClickListener { (a as? MainActivity)?.openTutorials() }
         }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         // what you can ask her (the old «Comandos» tab)
-        btns.addView(ui.text("?", 18f, Hud.YELLOW, ui.head).apply {
+        btns.addView(ui.iconText("help", Hud.YELLOW, 20f).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             contentDescription = a.getString(R.string.chat_help)
@@ -192,7 +192,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             setOnEditorActionListener { _, id, _ -> if (id == EditorInfo.IME_ACTION_SEND) { send(); true } else false }
         }
         input.addView(field, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        sendBtn = ui.text("➤", 20f, Hud.INK, ui.head).apply {
+        sendBtn = ui.iconText("send", Hud.INK, 20f).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.YELLOW, Hud.MANE, Hud.MANE, cut = ui.dp(8f), stroke = 0f, offset = ui.dp(3f))
             contentDescription = a.getString(R.string.chat_send)
@@ -201,7 +201,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         }
         // (1.13.0, Emma: "un botón para hablar con Capri en vivo, como una llamada") one tap and she listens without her name and
         // answers out loud in short sentences; you can talk over her; it stops with a second tap (or by itself after 3 minutes of silence)
-        liveBtn = ui.text("🎙", 20f, Hud.YELLOW, ui.head).apply {
+        liveBtn = ui.iconText("mic", Hud.YELLOW, 20f).apply {
             gravity = Gravity.CENTER
             contentDescription = a.getString(R.string.chat_live)
             isClickable = true
@@ -254,6 +254,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         liveBtn.background = if (wasLive) Hud.Plate(Hud.GREEN, Hud.MANE, Hud.MANE, cut = ui.dp(8f), stroke = 0f, offset = ui.dp(3f))
             else Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(8f), stroke = ui.dp(1f), offset = 0f)
         liveBtn.setTextColor(if (wasLive) Hud.INK else Hud.YELLOW)
+        (liveBtn.compoundDrawables[0] as? Ui.Icon)?.color = if (wasLive) Hud.INK else Hud.YELLOW
         liveBtn.contentDescription = a.getString(if (wasLive) R.string.chat_live_stop else R.string.chat_live)
     }
 
@@ -286,7 +287,10 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         if (!::convChip.isInitialized) return
         val id = Conversations.active(a)
         val conv = Conversations.list(a).firstOrNull { it.id == id } ?: return
-        convChip.text = "💬 " + Conversations.title(a, conv).uppercase() + "  ▾"
+        convChip.text = Conversations.title(a, conv).uppercase() + "  ▾"
+        // the chat icon is drawn, on the chip's left (the text keeps its own logic)
+        convChip.compoundDrawablePadding = ui.dpi(6)
+        convChip.setCompoundDrawablesRelative(ui.glyph("chat", Hud.GREEN, 14f), null, null, null)
     }
 
     /** Opens another conversation: its history here, its context for her AI there. Not while she's answering (the answer would land in the wrong one). */
@@ -347,11 +351,16 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
 
     private fun convRow(conv: Conversations.Conv, now: String, dialog: android.app.Dialog): View {
         val row = ui.row()
-        val pin = if (conv.pinned) "📌 " else ""
-        row.addView(ui.button(pin + (if (conv.id == now) "● " else "") + Conversations.title(a, conv), if (conv.id == now) Ui.Kind.GREEN else Ui.Kind.LINE) {
+        val btn = ui.button((if (conv.id == now) "● " else "") + Conversations.title(a, conv), if (conv.id == now) Ui.Kind.GREEN else Ui.Kind.LINE) {
             dialog.dismiss()
             if (conv.id != now) openConversation(conv.id)
-        }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        }
+        // the pin is a drawn icon on the button's left, not a glyph in its text
+        if (conv.pinned) btn.apply {
+            compoundDrawablePadding = ui.dpi(6)
+            setCompoundDrawablesRelative(ui.glyph("pin", currentTextColor, 14f), null, null, null)
+        }
+        row.addView(btn, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         row.addView(ui.text("⋯", 18f, Hud.YELLOW, ui.head).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)

@@ -5,6 +5,7 @@ import { applyPageMotion } from './motion-page.js';
 // tic-tac-toe, ping pong and rock-paper-scissors. She plays (or watches) and says what she thinks,
 // with her faces. How she plays, like a person and not a machine: brain.js.
 
+import './icons.js';
 import { rival, record } from './brain.js';
 import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games-core.js';
 
@@ -23,6 +24,17 @@ const el = (tag, cls, text) => {
   if (cls) e.className = cls;
   if (text != null) e.textContent = text;
   return e;
+};
+// line icons (icons.js): a pill is its icon, then its text; a tile's icon is a span like the old glyph's
+const pill = (name, text, cls = 'pill') => {
+  const b = el('button', cls);
+  b.append(CapriIcons.el(name, 14), ' ', text);
+  return b;
+};
+const iconSpan = (name, size, cls) => {
+  const s = el('span', cls);
+  s.append(CapriIcons.el(name, size));
+  return s;
 };
 const buzz = () => { try { bridge?.haptic?.(); } catch {} };
 
@@ -611,30 +623,30 @@ const played = (game, result) => {
 // ---------- the menu ----------
 const stage = $('#stage');
 const GAMES = [
-  { id: 'chess', icon: '♞', how: 'chessHow', run: chess },
-  { id: 'mines', icon: '✹', how: 'minesHow', run: mines },
-  { id: 'cards', icon: '♠', how: 'cardsHow', run: cards },
-  { id: 'ttt', icon: '✕', how: 'tttHow', run: ttt },
-  { id: 'pong', icon: '◐', how: 'pongHow', run: pong },
-  { id: 'rps', icon: '✊', how: 'rpsHow', run: rps },
-  { id: 'c4', icon: '◉', how: 'c4How', run: connect4 },
-  { id: 'memo', icon: '▣', how: 'memoHow', run: memory },
-  { id: 'simon', icon: '◈', how: 'simonHow', run: sequence },
-  { id: 'react', icon: '⚡', how: 'reactHow', run: reflexes },
-  { id: 'guess', icon: '#', how: 'guessHow', run: guessNumber },
-  { id: 'hilo', icon: '⇅', how: 'hiloHow', run: higherLower },
-  { id: 'gifts', icon: '✦', how: 'giftsHow', run: giftCatch },
-  { id: 'merge', icon: '▦', how: 'mergeHow', run: mergeGame },
-  { id: 'dice', icon: '⚄', how: 'diceHow', run: diceRace },
-  { id: 'hack', icon: '⌬', how: 'hackHow', run: hackGame },
-  { id: 'snake', icon: '∿', how: 'snakeHow', run: snakeGame },
-  { id: 'lights', icon: '☼', how: 'lightsHow', run: lightsGame },
-  { id: 'hangman', icon: '⌁', how: 'hangmanHow', run: hangman },
-  { id: 'tetris', icon: '▤', how: 'tetrisHow', run: tetris },
-  { id: 'pinball', icon: '●', how: 'pinballHow', run: pinball },
-  { id: 'breakout', icon: '▭', how: 'breakoutHow', run: breakoutGame },
-  { id: 'flap', icon: '≋', how: 'flapHow', run: flapGame },
-  { id: 'sudoku', icon: '⊞', how: 'sudokuHow', run: sudokuGame },
+  { id: 'chess', icon: 'pawn', how: 'chessHow', run: chess },
+  { id: 'mines', icon: 'bomb', how: 'minesHow', run: mines },
+  { id: 'cards', icon: 'spade', how: 'cardsHow', run: cards },
+  { id: 'ttt', icon: 'grid', how: 'tttHow', run: ttt },
+  { id: 'pong', icon: 'paddle', how: 'pongHow', run: pong },
+  { id: 'rps', icon: 'fist', how: 'rpsHow', run: rps },
+  { id: 'c4', icon: 'ring', how: 'c4How', run: connect4 },
+  { id: 'memo', icon: 'cards', how: 'memoHow', run: memory },
+  { id: 'simon', icon: 'diamond', how: 'simonHow', run: sequence },
+  { id: 'react', icon: 'bolt', how: 'reactHow', run: reflexes },
+  { id: 'guess', icon: 'hash', how: 'guessHow', run: guessNumber },
+  { id: 'hilo', icon: 'updown', how: 'hiloHow', run: higherLower },
+  { id: 'gifts', icon: 'gift', how: 'giftsHow', run: giftCatch },
+  { id: 'merge', icon: 'quad', how: 'mergeHow', run: mergeGame },
+  { id: 'dice', icon: 'die', how: 'diceHow', run: diceRace },
+  { id: 'hack', icon: 'brackets', how: 'hackHow', run: hackGame },
+  { id: 'snake', icon: 'wave', how: 'snakeHow', run: snakeGame },
+  { id: 'lights', icon: 'sun', how: 'lightsHow', run: lightsGame },
+  { id: 'hangman', icon: 'gallows', how: 'hangmanHow', run: hangman },
+  { id: 'tetris', icon: 'blocks', how: 'tetrisHow', run: tetris },
+  { id: 'pinball', icon: 'pinball', how: 'pinballHow', run: pinball },
+  { id: 'breakout', icon: 'bricks', how: 'breakoutHow', run: breakoutGame },
+  { id: 'flap', icon: 'pillars', how: 'flapHow', run: flapGame },
+  { id: 'sudoku', icon: 'nine', how: 'sudokuHow', run: sudokuGame },
 ];
 // (1.16.0, Emma: "agrupa los minijuegos") the menu's sections, in order; every game of GAMES is in one.
 // Each section folds on a tap (kept on this device); NEW_GAMES carry the NUEVO mark (this version).
@@ -662,7 +674,7 @@ function menu() {
   $('#title').textContent = W.title;
   const tile = (g) => {
     const b = el('button', 'game');
-    b.append(el('span', 'game__icon', g.icon), el('span', 'game__name', W[g.id]), el('span', 'game__how', W[g.how]));
+    b.append(iconSpan(g.icon, 30, 'game__icon'), el('span', 'game__name', W[g.id]), el('span', 'game__how', W[g.how]));
     if (NEW_GAMES.has(g.id)) b.append(el('span', 'game__new', W.newTag));
     // your record against her
     const r = record(g.id);
@@ -675,7 +687,8 @@ function menu() {
     const shut = folded.includes(grp.id);
     const sec = el('section', `grp${shut ? ' is-folded' : ''}`);
     const head = el('button', 'grp__head');
-    const arrow = el('span', 'grp__arrow', shut ? '▸' : '▾');
+    const arrow = el('span', 'grp__arrow');
+    arrow.append(CapriIcons.el(shut ? 'chev-right' : 'chev-down', 14));
     head.append(el('span', 'grp__title', W[grp.title]), el('span', 'grp__count', String(grp.ids.length)), arrow);
     head.setAttribute('aria-expanded', String(!shut));
     const body = el('div', 'menu grp__body');
@@ -684,7 +697,7 @@ function menu() {
       buzz();
       const off = !sec.classList.contains('is-folded');
       sec.classList.toggle('is-folded', off);
-      arrow.textContent = off ? '▸' : '▾';
+      arrow.replaceChildren(CapriIcons.el(off ? 'chev-right' : 'chev-down', 14));
       head.setAttribute('aria-expanded', String(!off));
       folded = off ? [...new Set([...folded, grp.id])] : folded.filter((x) => x !== grp.id);
       try { localStorage.setItem(FOLDED_KEY, JSON.stringify(folded)); } catch {}
@@ -697,7 +710,7 @@ function menu() {
   if (bridge?.openPage) {
     const grid = el('div', 'menu');
     const minecraft = el('button', 'game minecraft-entry');
-    minecraft.append(el('span', 'game__icon', '▣'), el('span', 'game__name', W.minecraft || 'Minecraft'),
+    minecraft.append(iconSpan('cube', 30, 'game__icon'), el('span', 'game__name', W.minecraft || 'Minecraft'),
       el('span', 'game__how', W.minecraftHow || 'Create and manage Bedrock addons'));
     minecraft.addEventListener('click', () => { buzz(); bridge.openPage('minecraft'); });
     grid.append(minecraft);
@@ -734,14 +747,14 @@ function open(g) {
   stage.innerHTML = '';
   $('#title').textContent = W[g.id];
   const bar = el('div', 'bar');
-  const back = el('button', 'pill', `‹ ${W.back}`);
+  const back = pill('back', W.back);
   back.addEventListener('click', menu);
-  const again = el('button', 'pill', `↻ ${W.again}`);
+  const again = pill('again', W.again);
   again.addEventListener('click', () => open(g));
   // (1.12.0, community: "no se puede cambiar la dificultad de los juegos": from the Juegos tab you land in
   // the game itself, and the levels were only on the games' menu) the level here too: a tap, the next one,
   // and the game starts again with it
-  const lvl = el('button', 'pill', g.id === 'chess' ? `◆ ${W.level} ${chessLevel}` : `◆ ${W[level]}`);
+  const lvl = pill('sliders', g.id === 'chess' ? `${W.level} ${chessLevel}` : W[level]);
   lvl.addEventListener('click', () => {
     if (g.id === 'chess') {
       chessLevel = chessLevel >= 6 ? 1 : chessLevel + 1;
@@ -889,7 +902,7 @@ function mines(box) {
     placed = true;
   };
   const info2 = el('div', 'mines__info');
-  const flagBtn = el('button', 'pill', `⚑ ${W.flag}`);
+  const flagBtn = pill('flag', W.flag);
   flagBtn.addEventListener('click', () => { flagging = !flagging; flagBtn.classList.toggle('is-on', flagging); });
   const count = el('span', 'mines__count');
   info2.append(count, flagBtn);
@@ -2096,8 +2109,8 @@ function higherLower(box) {
   info.append(streakS, el('span', '', fillN(W.goalN, goal)));
   const row = el('div', 'cards__row hilo');
   const acts = el('div', 'cards__acts');
-  const up = el('button', 'pill pill--big', `▲ ${W.higher}`);
-  const down = el('button', 'pill pill--big', `▼ ${W.lower}`);
+  const up = pill('up', W.higher, 'pill pill--big');
+  const down = pill('down', W.lower, 'pill pill--big');
   acts.append(up, down);
   box.append(info, row, acts);
   let card = draw(), streak = 0, over = false;
@@ -2371,7 +2384,7 @@ function diceRace(box) {
   big.append(die);
   const turnS = el('div', 'dice__turn', `${W.turnPts} 0`);
   const acts = el('div', 'cards__acts');
-  const rollB = el('button', 'pill pill--big', `⚄ ${W.roll}`);
+  const rollB = pill('die', W.roll, 'pill pill--big');
   const holdB = el('button', 'pill pill--big', W.stand);
   acts.append(rollB, holdB);
   box.append(info, goalL, big, turnS, acts);
@@ -3023,8 +3036,8 @@ function hangman(box) {
   const used = el('p', 'hangman__used', `${t.used}: —`);
   const keys = el('div', 'hangman__keys');
   const controls = el('div', 'bar');
-  const hintBtn = el('button', 'pill', `✦ ${t.hint}`);
-  const again = el('button', 'pill', `↻ ${W.again}`);
+  const hintBtn = pill('sparkle', t.hint);
+  const again = pill('again', W.again);
   controls.append(hintBtn, again);
   box.append(title, hint, state, wordEl, used, keys, controls);
   const draw = () => {
@@ -3081,7 +3094,7 @@ function tetris(box) {
   const ctx = canvas.getContext('2d');
   const status = el('p', 'tetris__status');
   const controls = el('div', 'tetris__controls');
-  const again = el('button', 'pill', `↻ ${W.again}`);
+  const again = pill('again', W.again);
   const buttons = [[t.left, 'left'], [t.rotate, 'rotate'], [t.drop, 'drop'], [t.right, 'right']];
   buttons.forEach(([label, action]) => { const b = el('button', 'pill', label); b.addEventListener('click', () => act(action)); controls.append(b); });
   box.append(canvas, status, controls, again);
@@ -3433,9 +3446,9 @@ function sudokuGame(box) {
   }
   const bar = el('div', 'bar');
   const eraseBtn = el('button', 'pill', W.sdErase);
-  const noteBtn = el('button', 'pill', `✎ ${W.sdNotes}`);
+  const noteBtn = pill('edit', W.sdNotes);
   const checkBtn = el('button', 'pill', W.sdCheck);
-  const hintBtn = el('button', 'pill', `✦ ${W.sdHint}`);
+  const hintBtn = pill('sparkle', W.sdHint);
   eraseBtn.addEventListener('click', () => put(0));
   noteBtn.addEventListener('click', () => { noteMode = !noteMode; noteBtn.classList.toggle('is-on', noteMode); });
   checkBtn.addEventListener('click', () => check());

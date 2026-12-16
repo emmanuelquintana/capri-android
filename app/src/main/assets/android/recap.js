@@ -5,6 +5,7 @@
 // «Cómo hemos crecido» is the growth view. The logic of the slides, the persona and the card is in recap-core.js; this
 // file only puts it on the screen and talks to the app's bridge.
 import { applyPageMotion } from './motion-page.js';
+import './icons.js';
 import { buildSlides, segments, langOf, fmt, tr, growthItems, drawCard, caption, reminder } from './recap-core.js';
 import { mountAnim, figure } from './recap-anim.js';
 
@@ -48,7 +49,7 @@ const slides = buildSlides(snap, { lang, name });
 let voiceOn = (() => { try { return localStorage.getItem(VOICE_KEY) !== '0'; } catch { return true; } })();
 function setVoiceUi() {
   const b = $('#voice');
-  b.textContent = voiceOn ? '🔊' : '🔇';
+  b.innerHTML = CapriIcons.svg(voiceOn ? 'volume' : 'volume-off', 18);
   b.setAttribute('aria-label', tr(lang, voiceOn ? 'ui.voiceOn' : 'ui.voiceOff'));
   b.setAttribute('aria-pressed', String(voiceOn));
 }
@@ -305,7 +306,7 @@ function replay() {
 
 function setPauseUi() {
   const b = $('#pause');
-  b.textContent = paused ? '▶' : '⏸';
+  b.innerHTML = CapriIcons.svg(paused ? 'play' : 'pause', 18);
   b.setAttribute('aria-label', tr(lang, paused ? 'ui.play' : 'ui.pause'));
 }
 function togglePause() {
@@ -374,7 +375,7 @@ window.capriBack = () => {
   return false;
 };
 
-$('#close').textContent = '✕';
+$('#close').innerHTML = CapriIcons.svg('close', 18);
 $('#close').setAttribute('aria-label', tr(lang, 'ui.close'));
 $('#close').addEventListener('click', close);
 $('#pause').addEventListener('click', togglePause);
