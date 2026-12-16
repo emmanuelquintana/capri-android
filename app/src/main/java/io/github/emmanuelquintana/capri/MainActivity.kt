@@ -714,6 +714,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        inFront = true
         // (1.12.2) the language changed while you were away (her own menu): the app in it now
         if (madeIn != null && Lang.get(this) != madeIn) { recreate(); return }
         if (!::ui.isInitialized) return
@@ -733,6 +734,7 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         super.onPause()
+        inFront = false
         ticker.removeCallbacks(tick)
         // (1.12.0) your classes, games, sleep… saved to your account too (only what changed goes up, a little later)
         if (Account.signedIn(this)) Account.changed(this)
@@ -5171,6 +5173,8 @@ class MainActivity : Activity() {
     }
 
     companion object {
+        /** (1.16) Capri's own screen is the one in front right now (set in onResume/onPause). */
+        @Volatile var inFront = false
         const val EXTRA_UPDATE = "update"
         const val EXTRA_BELL = "bell" // (1.15.7) the news notification: straight into the campanita
         const val EXTRA_TAB = "tab"

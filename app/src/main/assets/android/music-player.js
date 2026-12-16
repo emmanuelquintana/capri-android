@@ -845,7 +845,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     // the list is only sent when the service knows it: 'library' and Apple's 'saved' are not playlists there
     const done = source === 'local'
       ? call('play', { id: item.id, queue, repeat: order.repeat })
-      : svc('play', { id: item.id, list: streamList && !['library', 'saved'].includes(streamList) ? streamList : '', url: item.url || '' });
+      : svc('play', { id: item.id, list: streamList && !['library', 'saved'].includes(streamList) ? streamList : '', url: item.url || '', title: item.title || '', artist: item.artist || '' });
     done.then(() => settle()).catch((e) => { notify(e || 'error'); settle(); });
   };
   const settle = () => { setTimeout(() => refreshState(true).catch(notify), 350); setTimeout(() => refreshState(true).catch(() => {}), 1400); };

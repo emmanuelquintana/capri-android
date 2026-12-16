@@ -377,12 +377,17 @@ object YtMusic {
         return result
     }
 
-    /** Opens the song (inside its playlist when [list] is one) in the YouTube Music app. */
-    fun play(c: Context, id: String, list: String = "") {
+    /**
+     * (1.16, Emma: "siempre abre la app y no reproduce") plays the song in YouTube Music from Capri's player: through
+     * its media session without opening it when it can; else the app opens already playing it («play from search»).
+     */
+    fun play(c: Context, id: String, list: String = "", title: String = "", artist: String = "") {
         require(id.matches(VIDEO)) { "track" }
         val inList = list.isNotBlank() && list != LIBRARY
         if (inList) require(list.matches(PLAYLIST)) { "track" }
         val url = "https://music.youtube.com/watch?v=$id" + if (inList) "&list=$list" else ""
-        check(MusicSession.open(c, "ytmusic", url)) { "app" }
+        val query = listOf(title, artist).filter { it.isNotBlank() }.joinToString(" ").take(200)
+        if (MusicSession.playQuiet(c, "ytmusic", url, query, title)) return
+        check(MusicSession.playInApp(c, "ytmusic", query, url)) { "app" }
     }
 }
