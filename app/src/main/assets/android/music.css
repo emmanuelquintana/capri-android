@@ -327,10 +327,15 @@ body.music-page {
 }
 .music-embedded .music-back { display: none; }
 .music-back { margin-bottom: 14px; }
+/* (1.16, Emma: «el icono de campana se ve mal» en música) the app's bell floats over the top right of every tab:
+   44 px, 12 px from the edge, so it reaches 56 px in. The page's own side padding is 20 px (28 px wide), so the
+   search button gets 44 px more (36 px wide), and it ends 8 px short of the bell, lined up with it. */
+.music-embedded .music-header { min-height: 44px; align-items: center; padding-right: 44px; }
 
 @media (min-width: 700px) {
   .music-page { padding: 24px 28px 120px; }
   .music-tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .music-embedded .music-header { padding-right: 36px; }
 }
 
 html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='off'] *::after { animation: none !important; transition: none !important; }

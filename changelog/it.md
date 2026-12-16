@@ -33,7 +33,9 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Batteria:** Capri consuma meno batteria: si calma con lo schermo spento, quando il telefono si scalda o con poca batteria.
 - **Notizie su misura:** in Impostazioni › Notizie scegli gli argomenti che ti interessano (geek, cinema e serie, anime, videogiochi, musica, K-pop e altro), aggiungi quello che segui tu (per esempio «Doomsday») e seleziona le tue fonti preferite (IGN, la Repubblica, Crunchyroll e molte altre). Puoi anche chiederne uno al momento: «Capri, notizie su anime».
 
+- **Interfaccia più fluida, stile Edgerunners:** quando cambi schermata il fulmine rosso di Capri la attraversa e la schermata entra con un piccolo glitch; la barra in basso ha una capsula gialla che scorre, e quando ci appoggi il dito il pulsante si solleva dentro la barra (fai scorrere il dito per scegliere). I pulsanti rimbalzano al tocco, il negozio si ricarica tirando giù e toccare la scheda in cui sei già ti riporta in cima.
 - **🛠 Errori corretti**
+- La campanella non copre più il pulsante di ricerca in Musica.
 - **Account:** «Salva ora» non fallisce più quando il backup è grande: se non ci sta, Capri tiene la chat più recente e scarta la più vecchia.
 - **Pensieri spontanei:** Capri non inizia più una frase per interromperla a metà; aspetta una frase completa e lascia tempo sufficiente per terminarla.
 - **Chiavi IA:** collegando Gemini, Groq o NVIDIA, Capri prova lo stesso modello e percorso che userà per parlare e spiega se il problema riguarda permessi, quota, modello o regione.

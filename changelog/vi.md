@@ -33,7 +33,9 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Pin:** Capri tiết kiệm pin hơn: tự nghỉ bớt khi màn hình tắt, khi máy nóng hoặc khi pin yếu.
 - **Tin tức theo ý bạn:** trong Cài đặt › Tin tức, chọn chủ đề bạn thích (geek, phim ảnh, anime, trò chơi, âm nhạc, K-pop và hơn nữa), thêm điều bạn theo dõi (ví dụ «Doomsday») và chọn nguồn yêu thích (IGN, VnExpress, Crunchyroll và nhiều nguồn khác). Bạn cũng có thể hỏi ngay một chủ đề: «Capri, tin về anime».
 
+- **Giao diện mượt hơn, phong cách Edgerunners:** khi chuyển màn hình, tia sét đỏ của Capri lướt qua và màn hình hiện ra với chút hiệu ứng glitch; thanh dưới có viên nang vàng trượt theo, và khi đặt ngón tay lên, nút sẽ nhô lên ngay trong thanh (trượt ngón tay để chọn). Các nút nảy nhẹ khi chạm, cửa hàng tải lại khi kéo xuống, và chạm vào thẻ đang mở sẽ đưa bạn lên đầu trang.
 - **🛠 Lỗi đã sửa**
+- Chiếc chuông không còn che nút tìm kiếm trong Âm nhạc.
 - **Tài khoản:** «Lưu ngay» không còn báo lỗi khi bản sao lưu lớn: nếu không vừa, Capri giữ cuộc trò chuyện mới nhất và bỏ phần cũ nhất.
 - **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.
 - **Khóa AI:** khi kết nối Gemini, Groq hoặc NVIDIA, Capri kiểm tra đúng mô hình và đường dẫn sẽ dùng để trò chuyện, rồi giải thích lỗi do quyền, hạn mức, mô hình hay khu vực.

@@ -1,5 +1,6 @@
 package io.github.emmanuelquintana.capri
 
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.Intent
 import android.graphics.BitmapFactory
@@ -14,10 +15,15 @@ import android.text.style.ImageSpan
 import android.text.TextPaint
 import android.text.style.MetricAffectingSpan
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.accessibility.AccessibilityNodeInfo
+import android.view.animation.LinearInterpolator
+import android.view.animation.OvershootInterpolator
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -184,6 +190,19 @@ class MainActivity : Activity() {
     private lateinit var shell: FrameLayout
     private lateinit var pill: View
 
+    // (1.16) the pill bar's motion: its indicator, the finger's lift on it, and the bolt when a tab changes (Ui.kt)
+    private lateinit var bar: LinearLayout
+    private lateinit var pillBar: Ui.PillBar
+    private lateinit var boltWipe: BoltWipe
+    private var pillTo = -1 // the tab the indicator goes to after the bar's next layout (its labels have settled)
+    private var pillAnimate = false
+    private var pillAnim: ValueAnimator? = null
+    private var pillFlashAnim: ValueAnimator? = null
+    private var glowAnim: ValueAnimator? = null
+    private var lifted = -1 // the tab under the finger on the bar, risen
+    private val pillSpring = OvershootInterpolator(1.2f)
+    private lateinit var barScrim: View // (1.16) the dark fade behind the bar
+
     // (1.12.0) a screen inside a screen of Ajustes (Ajustes de voz › Voz en la nube…): its way back is to that screen
     private val parentOf = HashMap<View, View>()
     private val spotPage = HashMap<String, View>() // (the voice tutorial: which screen holds each spot)
@@ -205,7 +224,7 @@ class MainActivity : Activity() {
         sub = page
         (page as? ScrollView)?.scrollTo(0, 0)
         page.visibility = View.VISIBLE
-        if (animate) ui.slideIn(page)
+        if (animate) { boltWipe.play(toRight = true); ui.tabEnter(page, fromRight = true) } // (1.16) forward: the bolt goes right
         refresh()
     }
 
@@ -216,12 +235,12 @@ class MainActivity : Activity() {
         parentOf[open]?.let { up ->
             sub = up
             up.visibility = View.VISIBLE
-            if (animate) ui.slideIn(up)
+            if (animate) { boltWipe.play(toRight = false); ui.tabEnter(up, fromRight = false) } // (1.16) back: the bolt goes left
             refresh()
             return true
         }
         sub = null
-        tabs.getOrNull(current)?.page?.let { it.visibility = View.VISIBLE; if (animate) ui.slideIn(it) }
+        tabs.getOrNull(current)?.page?.let { it.visibility = View.VISIBLE; if (animate) { boltWipe.play(toRight = false); ui.tabEnter(it, fromRight = false) } }
         return true
     }
 
@@ -292,6 +311,9 @@ class MainActivity : Activity() {
             addView(searchPanel, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         }
         root.addView(mainCol, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        // (1.16) the red bolt over the pages and under the pill bar; it never takes a touch
+        boltWipe = BoltWipe(this)
+        root.addView(boltWipe, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
 
         // 1.9.0 (Emma: "necesitamos organizar mejor la UI"): you, her looks and the general settings
         // each in its own tab; the permissions moved into Ajustes.
@@ -324,10 +346,13 @@ class MainActivity : Activity() {
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, reportPage())
         music = MusicTab(this)
         val pages = listOf(chat.build(), newsPage(), gamesPage(), funcsPage(), stylePage(), musicPage(), settingsPage(), communityPage())
-        val bar = ui.row().apply {
-            background = Ui.Pill(Hud.INK, Hud.MANE, ui.dp(1.5f))
+        // (1.16) the bar's capsule, its yellow indicator and the glow of the lift are one drawable (Ui.PillBar)
+        pillBar = Ui.PillBar(ui.dp(1.5f), ui.dp(2f))
+        bar = ui.row().apply {
+            background = pillBar
             setPadding(ui.dpi(6), ui.dpi(6), ui.dpi(6), ui.dpi(6))
             elevation = ui.dp(6f)
+            clipChildren = false // the lifted item rises past the padding
         }
         // (1.12.0, Emma: "elimina lo de comunidad y deja esa pantalla solo a los comandos, cambia el icono"; "modo sueño,
         // tus clases y te cuida deben ser funciones… pon una pantalla nueva en el menú de píldora")
@@ -342,9 +367,21 @@ class MainActivity : Activity() {
             val btn = ui.row().apply {
                 gravity = Gravity.CENTER
                 setPadding(ui.dpi(6), ui.dpi(10), ui.dpi(6), ui.dpi(10))
-                isClickable = true
                 contentDescription = getString(label)
-                setOnClickListener { show(i) }
+            }
+            // (1.16) not clickable: the bar's touch picks the tab (barTouch), so the finger can slide along it.
+            // TalkBack still gets a click, here
+            btn.accessibilityDelegate = object : View.AccessibilityDelegate() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    info.isClickable = true
+                    info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
+                }
+
+                override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
+                    if (action == AccessibilityNodeInfo.ACTION_CLICK) { show(i); return true }
+                    return super.performAccessibilityAction(host, action, args)
+                }
             }
             btn.addView(View(this).apply { background = icon }, LinearLayout.LayoutParams(ui.dpi(20), ui.dpi(20)))
             val text = ui.text(getString(label), 13f, Hud.PAPER_2, ui.head).apply { setPadding(ui.dpi(8), 0, 0, 0) }
@@ -357,7 +394,27 @@ class MainActivity : Activity() {
         val barParams = FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
             bottomMargin = ui.dpi(16)
         }
+        // (1.16, Emma: «mejora explícitamente la experiencia de usuario y la UI») a dark fade behind the pill bar: the page's
+        // text no longer runs right under the bar (it read as one mess on Novedades); never takes a touch, and it follows the bar
+        val scrim = View(this).apply {
+            background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.BOTTOM_TOP,
+                intArrayOf(Hud.INK, (Hud.INK and 0x00FFFFFF) or (0xD9 shl 24), Hud.INK and 0x00FFFFFF))
+            isClickable = false
+            isFocusable = false
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        root.addView(scrim, FrameLayout.LayoutParams(MATCH_PARENT, ui.dpi(96), Gravity.BOTTOM))
         root.addView(bar, barParams)
+        bar.addOnLayoutChangeListener { v, _, top, _, _, _, _, _, _ ->
+            val want = (v.parent as View).height - top + ui.dpi(18) // from a little above the bar to the bottom edge
+            scrim.visibility = v.visibility
+            if (want > 0 && scrim.layoutParams.height != want) { scrim.layoutParams.height = want; scrim.requestLayout() }
+        }
+        barScrim = scrim
+        // (1.16) the finger on the bar lifts the tab under it and slides the indicator to the one it lets go on;
+        // when the bar has laid out (its labels settle), the indicator is placed (placePill)
+        bar.setOnTouchListener { _, e -> barTouch(e) }
+        bar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> if (pillTo >= 0) placePill() }
         // (1.13.0) Christmas mode's snow and lights, over everything, never taking a tap
         root.addView(xmasView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         xmasView.enable(Store(this).configFlag("xmas", false))
@@ -408,6 +465,7 @@ class MainActivity : Activity() {
             if (typing == typingNow) return@addOnGlobalLayoutListener
             typingNow = typing
             bar.visibility = if (typing) View.GONE else View.VISIBLE
+            barScrim.visibility = bar.visibility
             if (typing) chat.setBottom(ui.dpi(8)) else roomUnderChat()
         }
         ui.underSystemBars(root) { top, bottom ->
@@ -420,6 +478,7 @@ class MainActivity : Activity() {
             if (top > 0 || bottom > 0) insetsSeen = true
             typingNow = typing
             bar.visibility = if (typing) View.GONE else View.VISIBLE
+            barScrim.visibility = bar.visibility
             barParams.bottomMargin = ui.dpi(16) + bottom
             bar.layoutParams = barParams
             mainCol.setPadding(0, top, 0, if (typing) bottom else 0)
@@ -474,12 +533,13 @@ class MainActivity : Activity() {
         while (closeSub(animate = false)) Unit
         if (searchField.text.isNotEmpty()) searchField.setText("")
         if (current == TAB_MUSIC && i != TAB_MUSIC) music.onHide()
+        val previous = current
         current = i
         searchBar.visibility = if (i == TAB_CHAT || i == TAB_MUSIC) View.GONE else View.VISIBLE // (her chat and the player need the room)
         hideKeyboard()
         for ((j, t) in tabs.withIndex()) {
             val on = i == j
-            t.button.background = if (on) Ui.Pill(Hud.YELLOW, 0, 0f) else null
+            // (1.16) no capsule on the button any more: the bar's indicator slides to the chosen one (placePill)
             t.icon.color = if (on) Hud.INK else Hud.PAPER_2
             t.icon.invalidateSelf()
             t.label.setTextColor(if (on) Hud.INK else Hud.PAPER_2)
@@ -492,11 +552,152 @@ class MainActivity : Activity() {
         if (i == TAB_SETTINGS) (tabs[i].page as? ScrollView)?.scrollTo(0, 0)
         if (i == TAB_CHAT) chat.onShow()
         if (i == TAB_MUSIC) music.onShow()
+        // (1.16) the indicator goes to the tab once the labels have settled (the bar's layout); the bolt and the page come in
+        // from the side the tab lies on, relative to the one we left
+        pillTo = i
+        pillAnimate = animate
+        bar.requestLayout()
         if (animate) {
-            ui.slideIn(tabs[i].page)
+            val fromRight = i > previous
+            if (i != previous) boltWipe.play(toRight = fromRight)
+            ui.tabEnter(tabs[i].page, fromRight = fromRight)
             content.removeCallbacks(refreshLater)
             content.postDelayed(refreshLater, 200)
         } else refresh()
+    }
+
+    /** (1.16) The indicator goes to the chosen tab's button: a spring that stretches (the leading edge runs a little ahead). */
+    private fun placePill() {
+        val i = pillTo
+        pillTo = -1
+        val b = tabs[i].button
+        val l = b.left.toFloat()
+        val r = b.right.toFloat()
+        val t = b.top.toFloat()
+        val bo = b.bottom.toFloat()
+        val pb = pillBar
+        pillAnim?.cancel()
+        if (!pillAnimate || !ValueAnimator.areAnimatorsEnabled() || pb.indRight <= pb.indLeft) {
+            // the first placement, or animations off: it's there
+            pb.indLeft = l; pb.indRight = r; pb.indTop = t; pb.indBottom = bo
+            return
+        }
+        val sl = pb.indLeft
+        val sr = pb.indRight
+        val movingRight = (l + r) / 2 > (sl + sr) / 2
+        pillAnim = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 280
+            interpolator = LinearInterpolator()
+            addUpdateListener { a ->
+                val f = a.animatedFraction
+                val lead = pillSpring.getInterpolation(minOf(1f, f * 1.15f)) // the edge it moves toward
+                val trail = pillSpring.getInterpolation(maxOf(0f, (f - 0.15f) / 0.85f)) // the edge it leaves, a little behind
+                pb.indLeft = pillMix(sl, l, if (movingRight) trail else lead)
+                pb.indRight = pillMix(sr, r, if (movingRight) lead else trail)
+            }
+            start()
+        }
+        pb.indTop = t
+        pb.indBottom = bo
+        flashBorder()
+    }
+
+    private fun pillMix(a: Float, b: Float, t: Float) = a + (b - a) * t
+
+    /** (1.16) The bar's border flashes red once (0 to 1 and back in 200 ms) on a change of tab. */
+    private fun flashBorder() {
+        pillFlashAnim?.cancel()
+        pillFlashAnim = ValueAnimator.ofFloat(0f, 1f, 0f).apply {
+            duration = 200
+            addUpdateListener { pillBar.flash = it.animatedValue as Float }
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: android.animation.Animator) { pillBar.flash = 0f }
+            })
+            start()
+        }
+    }
+
+    /** (1.16) The red glow under the lifted item fades to [to], inside the bar. */
+    private fun glowTo(to: Float, ms: Long) {
+        glowAnim?.cancel()
+        glowAnim = ValueAnimator.ofFloat(pillBar.glowAlpha, to).apply {
+            duration = ms
+            addUpdateListener { pillBar.glowAlpha = it.animatedValue as Float }
+            start()
+        }
+    }
+
+    /** (1.16) The tab under the finger on the bar: the nearest button to x (the bar's own padding counts as its edge). */
+    private fun tabUnder(x: Float): Int {
+        var best: View? = null
+        var bestD = Float.MAX_VALUE
+        for (k in 0 until bar.childCount) {
+            val b = bar.getChildAt(k)
+            val d = if (x < b.left) b.left - x else if (x > b.right) x - b.right else 0f
+            if (d < bestD) { bestD = d; best = b }
+        }
+        return tabs.indexOfFirst { it.button === best }
+    }
+
+    /**
+     * (1.16, Emma: «al poner el dedo sobre el menú se alce… dentro del mismo elemento») the finger on the bar: the item under it
+     * rises inside the bar (and the bar with it, a little), the glow shows under it; sliding moves the lift, with a tick each
+     * time. Let go: that item is chosen. Above the bar by more than 80 dp: cancelled, nothing changes.
+     */
+    private fun barTouch(e: MotionEvent): Boolean {
+        val above = e.y < -ui.dp(80f)
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> liftTab(tabUnder(e.x))
+            MotionEvent.ACTION_MOVE -> if (above) dropLift() else liftTab(tabUnder(e.x))
+            MotionEvent.ACTION_UP -> {
+                val pick = if (above) -1 else tabUnder(e.x)
+                dropLift()
+                // (1.16) the tab you're already on, tapped again: back to its top with a glide (no replay of its entrance)
+                if (pick >= 0 && pick == current && sub == null) toTop(pick)
+                else if (pick >= 0) show(pick)
+            }
+            MotionEvent.ACTION_CANCEL -> dropLift()
+        }
+        return true
+    }
+
+    private fun toTop(t: Int) {
+        flashBorder()
+        val page = tabs[t].page
+        (page as? ScrollView)?.smoothScrollTo(0, 0)
+    }
+
+    /** The item rises (a tick of haptics); the one it leaves goes back down with a spring. */
+    private fun liftTab(t: Int) {
+        if (t < 0 || t == lifted) return
+        if (lifted >= 0) sinkTab(lifted)
+        lifted = t
+        val btn = tabs[t].button
+        btn.animate().cancel()
+        btn.animate().translationY(-ui.dp(5f)).scaleX(1.12f).scaleY(1.12f).setDuration(120)
+            .setInterpolator(android.view.animation.DecelerateInterpolator(1.6f)).start() // (its own curve: the sink's overshoot would stick)
+        pillBar.glowLeft = btn.left + ui.dp(8f)
+        pillBar.glowRight = btn.right - ui.dp(8f)
+        glowTo(1f, 120)
+        bar.animate().cancel()
+        bar.animate().translationY(-ui.dp(2f)).setDuration(120).setInterpolator(android.view.animation.DecelerateInterpolator(1.6f)).start()
+        bar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+    }
+
+    private fun sinkTab(t: Int) {
+        tabs[t].button.animate().cancel()
+        tabs[t].button.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(240)
+            .setInterpolator(OvershootInterpolator(2f)).start()
+    }
+
+    /** Lets go of the lifted item: it springs back, the bar settles, the glow goes. */
+    private fun dropLift() {
+        if (lifted < 0) return
+        sinkTab(lifted)
+        lifted = -1
+        glowTo(0f, 200)
+        bar.animate().cancel()
+        bar.animate().translationY(0f).setDuration(240).setInterpolator(OvershootInterpolator(2f)).start()
     }
     private val refreshLater = Runnable { if (!isFinishing) refresh() }
 
