@@ -1219,4 +1219,7 @@
     <string name="conv_delete_ask">Eliminare «%1$s»? Ciò che è stato detto e ciò che lei ricorda di quella conversazione verranno cancellati. Non si può annullare.</string>
     <string name="conv_save">Salva</string>
     <string name="conv_busy">Aspetta prima la sua risposta.</string>
+    <string name="player_ytm_signin">Accedi con Google</string>
+    <string name="player_ytm_manual">Oppure collega con il tuo Client ID Google (manuale):</string>
+    <string name="player_ytm_signed">YouTube Music collegato</string>
 </resources>

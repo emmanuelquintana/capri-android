@@ -1215,4 +1215,7 @@
     <string name="conv_delete_ask">「%1$s」を削除する?その中の発言と、彼女がそれについて覚えていることが消えます。元に戻せません。</string>
     <string name="conv_save">保存</string>
     <string name="conv_busy">先に彼女の返事を待ってね。</string>
+    <string name="player_ytm_signin">Googleでログイン</string>
+    <string name="player_ytm_manual">または自分のGoogleクライアントIDで接続（手動）：</string>
+    <string name="player_ytm_signed">YouTube Musicに接続しました</string>
 </resources>

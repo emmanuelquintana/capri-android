@@ -1230,4 +1230,7 @@
     <string name="conv_delete_ask">Apagar “%1$s”? O que foi dito nela e o que ela lembra dessa conversa serão apagados. Não dá para desfazer.</string>
     <string name="conv_save">Salvar</string>
     <string name="conv_busy">Espere a resposta dela primeiro.</string>
+    <string name="player_ytm_signin">Entrar com o Google</string>
+    <string name="player_ytm_manual">Ou conecte com o seu próprio Client ID do Google (manual):</string>
+    <string name="player_ytm_signed">YouTube Music conectado</string>
 </resources>
