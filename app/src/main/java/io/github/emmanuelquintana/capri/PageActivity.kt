@@ -106,6 +106,7 @@ class PageActivity : Activity() {
         if (page == "circle") shot = null
         bedClose()
         recapStopPhrase()
+        RecapName.release()
         web?.destroy()
         web = null
         super.onDestroy()
@@ -127,6 +128,10 @@ class PageActivity : Activity() {
     private var recapPhrase: CapriVoiceClipPlayer? = null
     private var recapFocus: AudioFocusRequest? = null
     private var phraseSounding = false // her phrase is being said: the recap's music goes lower meanwhile
+    // (1.16.3) your name, said right after her phrase (the intro's order): it waits for the phrase's end, 15 s at most
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var pendingName: (() -> Unit)? = null
+    private val pendingNameTimeout = Runnable { runPendingName() }
 
     private fun recapPlay(lib: VoiceClipLibrary, clip: VoiceClip, event: String) {
         recapStopPhrase()
@@ -146,6 +151,7 @@ class PageActivity : Activity() {
                         phraseSounding = false
                         bedApplyVolume()
                         recapDropFocus()
+                        if (ev.state == VoicePlaybackState.VOICE_CANCELLED) dropPendingName() else runPendingName()
                     }
                     else -> {}
                 }
@@ -170,6 +176,31 @@ class PageActivity : Activity() {
         if (p != null) runCatching { p.stop() }
         recapDropFocus()
         bedApplyVolume()
+        dropPendingName()
+        RecapName.cancel() // (the name, if it's being said, goes with her phrase)
+    }
+
+    /** (1.16.3) Your name: now, or right after her phrase if she's saying one (never over it). Main thread only. */
+    private fun recapNameSoon(who: String, lang: String) {
+        if (recapPhrase == null) {
+            RecapName.say(this, who, lang)
+            return
+        }
+        pendingName = { RecapName.say(this, who, lang) }
+        mainHandler.removeCallbacks(pendingNameTimeout)
+        mainHandler.postDelayed(pendingNameTimeout, 15_000L)
+    }
+
+    private fun runPendingName() {
+        mainHandler.removeCallbacks(pendingNameTimeout)
+        val say = pendingName ?: return
+        pendingName = null
+        say()
+    }
+
+    private fun dropPendingName() {
+        mainHandler.removeCallbacks(pendingNameTimeout)
+        pendingName = null
     }
 
     /** Others (a call, another app) lower or stop theirs while her phrase is said, as for a video. */
@@ -420,19 +451,34 @@ class PageActivity : Activity() {
             runOnUiThread { recapStopPhrase() }
         }
 
-        /** (1.16.0) Your name, said with the cloud voice (Fish) only when that's the voice her answers use; else nothing. */
+        /** (1.16.3) Your name, said right after her phrase on the intro (the page asks for it there): by the cloud voice
+         *  when it's set up (RecapName), else her voice on the phone, else the phone's. Never holds the slide. False when
+         *  there's nothing to say (no name, her voice off, media volume at 0). */
         @JavascriptInterface
         fun recapName(name: String, lang: String): Boolean {
             val c = this@PageActivity
-            if (name.isBlank() || !Store(c).configFlag("speak", true)) return false
-            if (CapriVoice.answerEngine(c, lang) != FishVoice.ID) return false
-            // (the cloud voice runs in the app's service: without it, your name isn't said)
-            val ears = CapriService.current?.ears ?: run {
-                Diag.add("W", "recap: your name isn't said (the app's voice service is off)")
+            val who = name.trim().take(40)
+            if (who.isEmpty() || !Store(c).configFlag("speak", true)) return false
+            val media = runCatching { c.getSystemService(AudioManager::class.java)?.getStreamVolume(AudioManager.STREAM_MUSIC) }.getOrNull()
+            if (media == 0) {
+                Diag.add("I", "recap: your name isn't said: the media volume is 0")
                 return false
             }
-            ears.say(name.take(40), lang, org.json.JSONObject().put("id", "recap-name").put("kind", "answer"))
+            runOnUiThread { recapNameSoon(who, lang) }
             return true
+        }
+
+        /** (1.16.3) «¿Cómo te llamo?»: your name, kept as Ajustes keeps it (CapriSettings.setName). Returns the name kept, or
+         *  "" when it isn't kept. The page draws its intro again with it. */
+        @JavascriptInterface
+        fun recapSetName(name: String): String {
+            val c = this@PageActivity
+            val clean = name.trim().take(24)
+            if (clean.isEmpty()) return ""
+            return runCatching {
+                CapriSettings.setName(c, clean)
+                CapriSettings.name(c)
+            }.onFailure { Diag.add("W", "recap: name not kept: ${it.message}") }.getOrDefault("")
         }
 
         /** (1.16.0) «TikTok», «Instagram», «WhatsApp», «X» or «Más…»: the picture (base64 PNG) to that app, or the share sheet. */
