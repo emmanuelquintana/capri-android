@@ -32,7 +32,9 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Exportar conversas:** salve uma ou todas em Markdown, texto ou JSON e compartilhe. Também dá para fixar conversas e agrupá-las em pastas.
 - **Bateria:** a Capri gasta menos bateria: ela se acalma com a tela desligada, quando o celular esquenta ou com pouca bateria.
 
+- **Interface mais fluida, estilo Edgerunners:** ao trocar de tela, o raio vermelho da Capri a atravessa e a tela entra com um pequeno glitch; a barra de baixo tem uma cápsula amarela que desliza, e quando você põe o dedo nela o botão se ergue dentro da barra (deslize o dedo para escolher). Os botões quicam ao tocar, a loja recarrega ao puxar para baixo e tocar na aba em que você já está leva ao topo.
 - **🛠 Erros corrigidos**
+- O sininho não cobre mais o botão de busca em Música.
 - **Conta:** «Salvar agora» já não falha com «Algo deu errado» quando seu backup é grande: se não couber, a Capri guarda o chat mais recente e tira o mais antigo.
 - **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.
 - **Chaves de IA:** ao conectar Gemini, Groq ou NVIDIA, a Capri testa o mesmo modelo e caminho que usará para conversar e explica se o erro é de permissão, cota, modelo ou região.

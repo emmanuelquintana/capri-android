@@ -2,9 +2,11 @@ package io.github.emmanuelquintana.capri
 
 import android.animation.ValueAnimator
 import android.app.Activity
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.ColorFilter
 import android.graphics.Paint
 import android.graphics.Path
@@ -16,12 +18,16 @@ import android.os.Handler
 import android.os.Looper
 import android.text.InputType
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.animation.DecelerateInterpolator
+import android.view.animation.LinearInterpolator
+import android.view.animation.OvershootInterpolator
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 
 /**
@@ -118,6 +124,7 @@ class Ui(private val a: Activity) {
             }
         }
         setOnClickListener { onTap() }
+        press(this) // (1.16) every HUD button sinks a little under the finger
     }
 
     enum class Kind { MAIN, GREEN, LINE }
@@ -223,6 +230,116 @@ class Ui(private val a: Activity) {
         v.translationX = dp(12f)
         v.animate().setStartDelay(0).setDuration(180).alpha(1f).translationX(0f)
             .setInterpolator(DecelerateInterpolator(1.8f)).withLayer().start()
+    }
+
+    private val enters = java.util.WeakHashMap<View, ValueAnimator>()
+    private val kidAnims = java.util.WeakHashMap<View, ValueAnimator>()
+
+    /**
+     * (1.16, Emma: «transiciones... cyberpunk edgerunners») a tab or a screen comes in from the side it travels from: 22 dp
+     * and a fade over 240 ms, with a glitch in its first 90 ms (two quick steps sideways), then its first blocks come in one
+     * after another. Only translation and alpha, in a hardware layer for the length of the slide. With the system's
+     * animations off the page just appears.
+     */
+    fun tabEnter(v: View, fromRight: Boolean) {
+        enters.remove(v)?.cancel()
+        if (!ValueAnimator.areAnimatorsEnabled()) {
+            v.alpha = 1f
+            v.translationX = 0f
+            return
+        }
+        val span = dp(22f) * (if (fromRight) 1f else -1f)
+        val jolt = dp(4f)
+        v.alpha = 0f
+        v.translationX = span
+        v.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        val anim = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 240
+            interpolator = DecelerateInterpolator(1.8f)
+            addUpdateListener { a ->
+                val f = a.animatedFraction
+                val ms = a.currentPlayTime
+                val glitch = if (ms < 45) jolt else if (ms < 90) -jolt else 0f
+                v.alpha = f
+                v.translationX = span * (1f - f) + glitch
+            }
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: android.animation.Animator) = leaveEnter(v)
+                override fun onAnimationCancel(animation: android.animation.Animator) = leaveEnter(v)
+            })
+        }
+        enters[v] = anim
+        anim.start()
+        stagger(v)
+    }
+
+    /** The end of a page's entrance: fully in, its layer given back. */
+    private fun leaveEnter(v: View) {
+        v.alpha = 1f
+        v.translationX = 0f
+        v.setLayerType(View.LAYER_TYPE_NONE, null)
+        enters.remove(v)
+    }
+
+    /**
+     * (1.16) the first six visible blocks of a scrolling page come in one after another, 35 ms apart, rising 10 dp.
+     * Only when a page is shown: never on a scroll. Their own animators, so a press on a button doesn't stop them.
+     */
+    private fun stagger(page: View) {
+        val col = (page as? ScrollView)?.getChildAt(0) as? LinearLayout ?: return
+        val dy = dp(10f)
+        var n = 0
+        for (k in 0 until col.childCount) {
+            if (n >= 6) break
+            val c = col.getChildAt(k)
+            if (c.visibility != View.VISIBLE) continue
+            kidAnims.remove(c)?.cancel()
+            c.alpha = 0f
+            c.translationY = dy
+            val anim = ValueAnimator.ofFloat(0f, 1f).apply {
+                startDelay = 35L * n
+                duration = 220
+                interpolator = DecelerateInterpolator(1.8f)
+                addUpdateListener { a ->
+                    val f = a.animatedFraction
+                    c.alpha = f
+                    c.translationY = dy * (1f - f)
+                }
+                addListener(object : android.animation.AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: android.animation.Animator) = restKid(c)
+                    override fun onAnimationCancel(animation: android.animation.Animator) = restKid(c)
+                })
+            }
+            kidAnims[c] = anim
+            anim.start()
+            n++
+        }
+    }
+
+    /** A block that came in (or was cut short) rests at full alpha, no offset. */
+    private fun restKid(c: View) {
+        c.alpha = 1f
+        c.translationY = 0f
+        kidAnims.remove(c)
+    }
+
+    /**
+     * (1.16, Emma: «que al tocar se sienta más juice») a press: the view sinks to 96% in 70 ms, and when the finger lifts
+     * it springs back with a little overshoot. It returns false, so the click still happens.
+     */
+    fun press(v: View) {
+        v.setOnTouchListener { view, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    view.animate().scaleX(0.96f).scaleY(0.96f).setDuration(70)
+                        .setInterpolator(DecelerateInterpolator()).start()
+                    view.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP) // a soft tap (the phone's own haptics setting decides)
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> view.animate().scaleX(1f).scaleY(1f).setDuration(220)
+                    .setInterpolator(OvershootInterpolator(3f)).start()
+            }
+            false
+        }
     }
 
     /** Steps instead of a glide (her panels' steps(3)), with a kick back near the end. */
@@ -605,5 +722,183 @@ class Ui(private val a: Activity) {
         override fun setColorFilter(colorFilter: ColorFilter?) {}
         @Deprecated("Deprecated in Java")
         override fun getOpacity() = PixelFormat.TRANSLUCENT
+    }
+
+    /**
+     * (1.16, Emma: «al poner el dedo sobre el menú se alce… dentro del mismo elemento») the pill bar's background: the same
+     * capsule as Pill, the yellow indicator on the chosen tab (MainActivity slides it there), a red glow under the item the
+     * finger has lifted (inside the bar), and a border that flashes red when the choice changes (flash 0..1).
+     */
+    class PillBar(private val stroke: Float, private val glowStroke: Float) : Drawable() {
+        private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val frame = RectF()
+        private val ind = RectF()
+
+        /** The indicator's bounds, in the bar's own coordinates (MainActivity moves them while it slides). */
+        var indLeft = 0f
+            set(v) { field = v; invalidateSelf() }
+        var indTop = 0f
+            set(v) { field = v; invalidateSelf() }
+        var indRight = 0f
+            set(v) { field = v; invalidateSelf() }
+        var indBottom = 0f
+            set(v) { field = v; invalidateSelf() }
+
+        /** The red glow under the lifted item: where it spans, and how strong (0 is none). */
+        var glowLeft = 0f
+            set(v) { field = v; invalidateSelf() }
+        var glowRight = 0f
+            set(v) { field = v; invalidateSelf() }
+        var glowAlpha = 0f
+            set(v) { field = v; invalidateSelf() }
+
+        /** The border's flash, 0..1: the frame goes toward red and a little thicker. */
+        var flash = 0f
+            set(v) { field = v; invalidateSelf() }
+
+        override fun draw(c: Canvas) {
+            frame.set(bounds)
+            frame.inset(stroke / 2, stroke / 2)
+            val rad = frame.height() / 2
+            p.style = Paint.Style.FILL
+            p.color = Hud.INK
+            c.drawRoundRect(frame, rad, rad, p)
+            if (indRight > indLeft) {
+                ind.set(indLeft, indTop, indRight, indBottom)
+                val ir = minOf(rad, ind.height() / 2)
+                p.color = Hud.YELLOW
+                c.drawRoundRect(ind, ir, ir, p)
+            }
+            if (glowAlpha > 0f && glowRight > glowLeft) {
+                val y = bounds.bottom - glowStroke * 4f // inside the bar, a little above its bottom edge
+                p.style = Paint.Style.STROKE
+                p.strokeWidth = glowStroke
+                p.strokeCap = Paint.Cap.ROUND
+                p.color = Hud.RED
+                p.alpha = (255 * glowAlpha).toInt().coerceIn(0, 255)
+                c.drawLine(glowLeft, y, glowRight, y, p)
+                p.alpha = 255
+            }
+            // the border: her frame, brightened toward red by the flash
+            p.style = Paint.Style.STROKE
+            p.strokeWidth = stroke * (1f + 0.6f * flash)
+            p.color = mixColor(Hud.MANE, Hud.RED, flash)
+            c.drawRoundRect(frame, rad, rad, p)
+        }
+
+        override fun setAlpha(alpha: Int) {}
+        override fun setColorFilter(colorFilter: ColorFilter?) {}
+        @Deprecated("Deprecated in Java")
+        override fun getOpacity() = PixelFormat.TRANSLUCENT
+    }
+}
+
+/** A colour part way from [a] to [b] (t from 0 to 1), with no allocation for the bar's frame on every frame. */
+private fun mixColor(a: Int, b: Int, t: Float): Int {
+    val r = ((a shr 16) and 0xFF) + ((((b shr 16) and 0xFF) - ((a shr 16) and 0xFF)) * t).toInt()
+    val g = ((a shr 8) and 0xFF) + ((((b shr 8) and 0xFF) - ((a shr 8) and 0xFF)) * t).toInt()
+    val bl = (a and 0xFF) + ((((b and 0xFF) - (a and 0xFF)) * t).toInt())
+    return Color.rgb(r, g, bl)
+}
+
+/**
+ * (1.16, Emma: «transiciones… rayo rojo») the red bolt that sweeps across the screen when a tab or a screen opens: a
+ * zigzag with a yellow echo behind it, a soft glow, and a thin red scan band that crosses once. It never takes a touch
+ * and draws nothing when idle; it plays once in 260 ms, from the side it travels from.
+ */
+class BoltWipe(c: Context) : View(c) {
+    private val d = resources.displayMetrics.density
+    private val bolt = Path() // the zigzag, built once per size (onSizeChanged), not per frame
+    private val red = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE; strokeJoin = Paint.Join.ROUND; strokeCap = Paint.Cap.ROUND
+        strokeWidth = d * 3f; color = Hud.RED
+    }
+    private val yellow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE; strokeJoin = Paint.Join.ROUND; strokeCap = Paint.Cap.ROUND
+        strokeWidth = d * 2f; color = Hud.YELLOW
+    }
+    private val glow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE; strokeJoin = Paint.Join.ROUND; strokeCap = Paint.Cap.ROUND
+        strokeWidth = d * 9f; color = Hud.RED
+    }
+    private val band = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = Hud.RED }
+    private var boltW = 0f
+    private var progress = -1f // 0..1 while it plays, -1 when idle
+    private var goRight = true
+    private var anim: ValueAnimator? = null
+
+    init {
+        setWillNotDraw(false) // a view with nothing to paint skips onDraw otherwise
+        isClickable = false
+        isFocusable = false
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
+        super.onSizeChanged(w, h, ow, oh)
+        // five points zigzagging from the top to the bottom, a quarter of the width wide (at least 90 dp)
+        boltW = maxOf(d * 90f, w * 0.25f)
+        val hh = h.toFloat()
+        bolt.reset()
+        bolt.moveTo(boltW * 0.2f, 0f)
+        bolt.lineTo(boltW * 0.62f, hh * 0.26f)
+        bolt.lineTo(boltW * 0.38f, hh * 0.44f)
+        bolt.lineTo(boltW * 0.86f, hh * 0.72f)
+        bolt.lineTo(boltW * 0.52f, hh)
+    }
+
+    override fun onDraw(c: Canvas) {
+        val p = progress
+        if (p < 0f) return // idle: nothing to draw
+        // whole until two thirds of the way, then it fades out over the last third
+        val a = if (p < 0.67f) 1f else ((1f - p) / 0.33f).coerceIn(0f, 1f)
+        // the scan band: thin, 40%, crossing from the top to the bottom once
+        val bandH = d * 3f
+        band.alpha = (255 * 0.4f * a).toInt()
+        val by = -bandH + (height + bandH) * p
+        c.drawRect(0f, by, width.toFloat(), by + bandH, band)
+        // the bolt: from the side it comes from, to the far side
+        val x0 = if (goRight) -boltW else width.toFloat()
+        val x1 = if (goRight) width.toFloat() else -boltW
+        c.save()
+        c.translate(x0 + (x1 - x0) * p, 0f)
+        glow.alpha = (255 * 0.22f * a).toInt()
+        c.drawPath(bolt, glow)
+        yellow.alpha = (255 * 0.6f * a).toInt() // the echo, behind it
+        c.save()
+        c.translate(d * 3f, d * 3f)
+        c.drawPath(bolt, yellow)
+        c.restore()
+        red.alpha = (255 * a).toInt()
+        c.drawPath(bolt, red)
+        c.restore()
+    }
+
+    /** Plays the bolt once: left to right (toRight), or right to left. A bolt still running is cut short. */
+    fun play(toRight: Boolean) {
+        anim?.cancel()
+        goRight = toRight
+        if (!ValueAnimator.areAnimatorsEnabled()) { // system animations off: nothing to show
+            progress = -1f
+            invalidate()
+            return
+        }
+        progress = 0f
+        anim = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 260
+            interpolator = LinearInterpolator()
+            addUpdateListener { a -> progress = a.animatedFraction; invalidate() }
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: android.animation.Animator) {
+                    progress = -1f
+                    invalidate()
+                }
+            })
+            start()
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        anim?.cancel()
+        super.onDetachedFromWindow()
     }
 }

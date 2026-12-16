@@ -32,7 +32,9 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Export conversations:** save one or all as Markdown, text or JSON and share them. You can also pin conversations and group them in folders.
 - **Battery:** Capri uses less battery: she calms down with the screen off, when the phone is hot, or when the battery is low.
 
+- **Smoother, Edgerunners-style interface:** when you switch screens Capri's red lightning bolt crosses it and the screen comes in with a small glitch; the bottom bar has a sliding yellow capsule, and when you put your finger on it the button rises inside the bar (slide your finger to pick). Buttons bounce when tapped, the store reloads when you pull down, and tapping the tab you're already on takes you to the top.
 - **🛠 Bugs fixed**
+- The bell no longer covers the search button in Music.
 - **Account:** «Save now» no longer fails with «Something went wrong» when your backup is big: if it doesn't fit, Capri keeps your newest chat and drops the oldest.
 - **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.
 - **AI keys:** when connecting Gemini, Groq or NVIDIA, Capri checks the same model and route she will use to talk and explains whether permissions, quota, model or region caused the failure.

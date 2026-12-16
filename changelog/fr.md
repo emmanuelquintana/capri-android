@@ -32,7 +32,9 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Exporter les conversations :** enregistre-en une ou toutes en Markdown, texte ou JSON et partage-les. Tu peux aussi épingler des conversations et les ranger en dossiers.
 - **Batterie :** Capri consomme moins de batterie : elle se calme écran éteint, quand le téléphone chauffe ou quand la batterie est faible.
 
+- **Interface plus fluide, style Edgerunners :** quand tu changes d'écran, l'éclair rouge de Capri le traverse et l'écran arrive avec un petit glitch ; la barre du bas a une capsule jaune qui glisse, et quand tu poses le doigt dessus le bouton se soulève dans la barre (glisse le doigt pour choisir). Les boutons rebondissent quand tu les touches, la boutique se recharge en tirant vers le bas et toucher l'onglet où tu es déjà te ramène en haut.
 - **🛠 Bugs corrigés**
+- La cloche ne cache plus le bouton de recherche dans Musique.
 - **Compte :** « Enregistrer maintenant » n'échoue plus avec « Une erreur s'est produite » quand ta sauvegarde est grosse : si elle ne tient pas, Capri garde ton chat le plus récent et retire le plus ancien.
 - **Pensées spontanées :** Capri ne commence plus une phrase pour la couper au milieu ; elle attend une phrase complète et garde assez de temps pour la terminer.
 - **Clés d’IA :** en connectant Gemini, Groq ou NVIDIA, Capri vérifie le même modèle et la même route qu’elle utilisera et explique si le problème vient des droits, du quota, du modèle ou de la région.

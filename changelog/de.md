@@ -32,7 +32,9 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Unterhaltungen exportieren:** speichere eine oder alle als Markdown, Text oder JSON und teile sie. Unterhaltungen lassen sich auch anheften und in Ordnern gruppieren.
 - **Akku:** Capri verbraucht weniger Akku: Sie wird ruhiger, wenn der Bildschirm aus ist, das Handy heiß wird oder der Akku schwach ist.
 
+- **Flüssigere Oberfläche im Edgerunners-Stil:** Beim Bildschirmwechsel zuckt Capris roter Blitz hindurch und der Bildschirm erscheint mit einem kleinen Glitch; die untere Leiste hat eine gelbe Kapsel, die gleitet, und wenn du den Finger darauflegst, hebt sich der Knopf in der Leiste an (Finger gleiten lassen zum Auswählen). Knöpfe federn beim Tippen, der Shop lädt durch Herunterziehen neu, und ein Tipp auf den Tab, in dem du schon bist, bringt dich nach oben.
 - **🛠 Behobene Fehler**
+- Die Glocke verdeckt in Musik nicht mehr den Suchknopf.
 - **Konto:** „Jetzt speichern“ schlägt bei großen Sicherungen nicht mehr fehl: Passt sie nicht, behält Capri den neuesten Chat und lässt den ältesten weg.
 - **Spontane Gedanken:** Capri beginnt keinen Satz mehr und bricht ihn ab; sie wartet auf einen vollständigen Satz und lässt genug Zeit zum Beenden.
 - **KI-Schlüssel:** Beim Verbinden mit Gemini, Groq oder NVIDIA prüft Capri dasselbe Modell und denselben Weg wie beim Chat und erklärt, ob Rechte, Kontingent, Modell oder Region den Fehler verursachen.
