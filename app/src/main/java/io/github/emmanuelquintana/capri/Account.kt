@@ -30,6 +30,7 @@ object Account {
     private const val DOC = "https://firestore.googleapis.com/v1/projects/$PROJECT/databases/(default)/documents/users"
     private const val CHATLOG_MAX = 1_500_000 // (gzipped it's a few hundred KB: a cloud copy holds up to 1 MB)
     private const val QUIET_MS = 600_000L // (1.16.2) 10 min: the free Firestore quota ran out with a save every 90 s
+    private const val MIN_GAP_MS = 30 * 60_000L
     private const val QUOTA_RETRY_MS = 30L * 60_000L // (1.16.1) the server's daily quota: try again in half an hour
 
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
@@ -290,6 +291,12 @@ object Account {
     fun upload(c: Context, force: Boolean = false) {
         // (1.12.0) the cloud copy first: chats from your other devices (the PC too) joined into this one, and what
         // only they save kept as it is, so a save from here never wipes theirs
+        // (1.16.3) nothing of this phone changed since the last save: not even a read of the cloud copy (Spark quota: 50k reads a day)
+        val localHash = sha256Hex(JSONObject(snapshot(c).toString()).apply { remove("at") }.toString())
+        if (!force && localHash == prefs(c).getString("uphl", null)) {
+            prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
+            return
+        }
         val cloud = runCatching { download(c)?.third }.getOrNull()
         cloud?.optJSONArray("chatlog")?.let { ChatLog.merge(c, it) }
         cloud?.optJSONObject("convs")?.let { Conversations.merge(c, it) } // (1.16.0)
@@ -323,7 +330,7 @@ object Account {
         val conn = URL(docUrl(c)).openConnection() as HttpURLConnection
         conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
         send(conn, "PATCH", "application/json", body.toString())
-        prefs(c).edit().putLong("up", System.currentTimeMillis()).putString("uph", hash).apply()
+        prefs(c).edit().putLong("up", System.currentTimeMillis()).putString("uph", hash).putString("uphl", localHash).apply()
     }
 
     /** The saved copy (when it was made, on which phone, and the snapshot), or null when there's none yet. */
@@ -351,10 +358,12 @@ object Account {
         if (pending || !signedIn(c)) return
         pending = true
         val app = c.applicationContext
+        // (1.16.3) never more than one save per MIN_GAP_MS, however many things change (the daily write quota is shared by every user)
+        val delay = maxOf(wait, lastSaved(c) + MIN_GAP_MS - System.currentTimeMillis())
         worker.execute {
             var again = false
             try {
-                Thread.sleep(wait)
+                Thread.sleep(delay)
                 pending = false
                 if (signedIn(app)) upload(app)
             } catch (e: Exception) {

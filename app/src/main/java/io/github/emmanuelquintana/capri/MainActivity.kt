@@ -528,7 +528,7 @@ class MainActivity : Activity() {
     // something newer to your account: offered here when you open the app (your chats here stay, joined with those)
     private var cloudCheckedAt = 0L
     private fun cloudNewer() {
-        if (!Account.signedIn(this) || System.currentTimeMillis() - cloudCheckedAt < 20 * 60_000L) return
+        if (!Account.signedIn(this) || System.currentTimeMillis() - cloudCheckedAt < 6 * 60 * 60_000L) return
         cloudCheckedAt = System.currentTimeMillis()
         Threads.make {
             val copy = runCatching { Account.download(this) }.getOrNull() ?: return@make
