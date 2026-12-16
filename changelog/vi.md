@@ -31,6 +31,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Tập trung không bị làm phiền:** trong khối tập trung Capri im lặng (và có thể tắt thông báo điện thoại nếu bạn cho phép). Widget mới «Pomodoro của Capri» có đếm ngược.
 - **Xuất cuộc trò chuyện:** lưu một hoặc tất cả thành Markdown, văn bản hoặc JSON rồi chia sẻ. Bạn cũng có thể ghim cuộc trò chuyện và gom vào thư mục.
 - **Pin:** Capri tiết kiệm pin hơn: tự nghỉ bớt khi màn hình tắt, khi máy nóng hoặc khi pin yếu.
+- **Tin tức theo ý bạn:** trong Cài đặt › Tin tức, chọn chủ đề bạn thích (geek, phim ảnh, anime, trò chơi, âm nhạc, K-pop và hơn nữa), thêm điều bạn theo dõi (ví dụ «Doomsday») và chọn nguồn yêu thích (IGN, VnExpress, Crunchyroll và nhiều nguồn khác). Bạn cũng có thể hỏi ngay một chủ đề: «Capri, tin về anime».
 
 - **🛠 Lỗi đã sửa**
 - **Tài khoản:** «Lưu ngay» không còn báo lỗi khi bản sao lưu lớn: nếu không vừa, Capri giữ cuộc trò chuyện mới nhất và bỏ phần cũ nhất.

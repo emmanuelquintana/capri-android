@@ -31,6 +31,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Fokus ohne Störung:** während eines Fokusblocks bleibt Capri still (und kann die Handy-Benachrichtigungen stummschalten, wenn du es erlaubst). Neues Widget «Capris Pomodoro» mit Countdown.
 - **Unterhaltungen exportieren:** speichere eine oder alle als Markdown, Text oder JSON und teile sie. Unterhaltungen lassen sich auch anheften und in Ordnern gruppieren.
 - **Akku:** Capri verbraucht weniger Akku: Sie wird ruhiger, wenn der Bildschirm aus ist, das Handy heiß wird oder der Akku schwach ist.
+- **Nachrichten nach deinem Geschmack:** Unter Einstellungen › Nachrichten wählst du deine Themen (Geek, Filme & Serien, Anime, Videospiele, Musik, K-Pop und mehr), fügst hinzu, was du selbst verfolgst (z. B. „Doomsday“), und markierst deine Lieblingsquellen (IGN, Der Spiegel, Crunchyroll und viele mehr). Du kannst auch spontan nach einem fragen: „Capri, Nachrichten zu Anime“.
 
 - **🛠 Behobene Fehler**
 - **Konto:** „Jetzt speichern“ schlägt bei großen Sicherungen nicht mehr fehl: Passt sie nicht, behält Capri den neuesten Chat und lässt den ältesten weg.

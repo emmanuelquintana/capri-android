@@ -32,6 +32,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Foco sin interrupciones:** durante un bloque de foco Capri se calla (y puede silenciar las notificaciones del teléfono si lo permites). Nuevo widget «Pomodoro de Capri» con cuenta atrás.
 - **Exportar conversaciones:** guarda una o todas en Markdown, texto o JSON y compártelas. También puedes fijar conversaciones y agruparlas en carpetas.
 - **Batería:** Capri gasta menos batería: se calma con la pantalla apagada, cuando el teléfono está caliente o con poca batería.
+- **Noticias a tu gusto:** en Ajustes › Noticias eliges los temas que te importan (geek, cine y series, anime, videojuegos, música, K-pop y más), añades lo que sigues tú (por ejemplo «Doomsday») y marcas tus fuentes favoritas (IGN, Xataka, SensaCine, Crunchyroll y muchas más). También puedes pedir un tema al momento: «Capri, noticias de anime».
 
 - **🛠️ Errores corregidos**
 - **Cuenta:** «Guardar ahora» ya no falla con «Algo falló» cuando tu copia es grande: si no cabe, Capri guarda lo más reciente de tu chat y se quita lo más viejo.

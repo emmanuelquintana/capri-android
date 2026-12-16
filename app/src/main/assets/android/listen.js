@@ -776,7 +776,7 @@ async function handle(text, { toggleVisible, visible }) {
   if (SONG_ASK.test(text) && words <= 10 && dev.share?.song) return dev.share.song(text);
   // (1.12.0) the day's news, said by her (news.js)
   if (NEWS_ASK.test(text) && words <= 10) {
-    const news = await newsLine(lang);
+    const news = await newsLine(lang, text); // (1.16.0) «noticias de anime»: that one; else your Ajustes › Noticias
     return answer(news.line.replace(/\n/g, ' '), news.ok ? 'smug' : 'aside');
   }
   // (1.14.0) "mi ciudad es Guadalajara": where her weather is from
