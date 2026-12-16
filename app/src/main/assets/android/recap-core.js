@@ -1,4 +1,4 @@
-// Tu recap (1.16.0): the core of the recap. An ES module with no bridge: it turns the numbers of a snapshot
+// Tu recap (1.16.1): the core of the recap. An ES module with no bridge: it turns the numbers of a snapshot
 // (Recap.kt) into slides, works out the persona, fills the texts of each language (words-recap.js) and draws the
 // share card (1080 × 1920 PNG) on a canvas. recap.js brings the numbers and the buttons; PC and iOS reuse this file.
 import { WORDS_RECAP, GAME_NAMES } from './words-recap.js';
@@ -70,80 +70,123 @@ export function persona(snap) {
   return { key: best, score: scores[best] };
 }
 
+// her animation for each persona (anims/ in her assets; recap-anim.js falls back to wave when one isn't drawn)
+const PERSONA_ANIM = { chat: 'talk', voice: 'listen', games: 'gamer-play', focus: 'keyboard', music: 'guitar', pets: 'love', new: 'wave' };
+
 /**
- * The slides of your recap (design §2). A slide with nothing to say (a zero) is left out, except intro, days,
- * persona and share. A new user (opened on fewer than two days) gets the short version.
- * Each slide: { id, kind, tpl (text with {n}…), vars, event (her phrase's eventId), say (words), image, ... }.
+ * The slides of your recap (design §2, 1.16.1: always at least six, and never a picture of a face: her animations).
+ * Always these nine, in this order: intro, know (how well she knows you), days, chat (messages and times we talked),
+ * play, focus (activities and music), streak, persona, share. A slide with nothing yet (a zero, a new user) is not
+ * left out: it says so warmly («Aún no…, ¿empezamos?»).
+ * Each slide: { id, kind, anim (her strip's name), tpl (text with {n}…), vars, sub, lines (more paragraphs), name,
+ * event (her phrase's eventId, when she has one), say (the words, shown when the pack has no recording) }.
  */
 export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
   const L = langOf(lang);
   const n = (k) => num(snap[k]);
   const who = String(name || '').trim();
+  const fresh = n('daysUsed') < 2; // (opened on fewer than two days: the words say «apenas empezamos»)
   const slides = [];
+
   const hi = who ? tr(L, 'intro.hi', { name: who }) : tr(L, 'intro.hiNone');
   slides.push({
-    id: 'intro', kind: 'intro', tpl: tr(L, 'intro.head'), vars: {}, sub: `${hi} ${tr(L, 'intro.sub')}`,
-    name: who, event: 'recap.intro_1', say: tr(L, 'say.intro_1'), image: 'capri-full.png',
+    id: 'intro', kind: 'intro', anim: 'wave', tpl: tr(L, 'intro.head'), vars: {}, sub: `${hi} ${tr(L, 'intro.sub')}`,
+    name: who, event: 'recap.intro_1', say: tr(L, 'say.intro_1'),
   });
-  const daysTpl = n('daysUsed') < 2 ? tr(L, 'newUser') : tr(L, 'days.head');
+
+  // what she knows about you: the facts she keeps (CapriSettings.facts), three of them as «Recuerdo que…»
+  const knowCount = n('factsCount');
+  const facts = (Array.isArray(snap.facts) ? snap.facts : []).map((f) => String(f || '').trim()).filter(Boolean).slice(0, 3);
   slides.push({
-    id: 'days', kind: 'stat', tpl: daysTpl, vars: { n: n('daysTogether') }, sub: n('daysUsed') < 2 ? '' : tr(L, 'days.sub', { n: n('daysUsed') }),
-    event: 'recap.days', say: tr(L, 'say.days'), image: 'face-love.png',
+    id: 'know', kind: 'know', anim: 'listen', name: who,
+    tpl: knowCount > 0 ? tr(L, 'know.head') : tr(L, 'know.headNone'), vars: { n: knowCount },
+    sub: who ? tr(L, 'know.call', { name: who }) : tr(L, 'know.noName'),
+    lines: knowCount > 0 ? facts.map((f) => tr(L, 'know.fact', { f })) : [tr(L, 'know.none')],
+    event: '', say: '',
   });
-  if (n('daysUsed') < 2) {
-    slides.push(personaSlide(snap, L));
-    slides.push(shareSlide(L));
-    return slides;
+
+  slides.push({
+    id: 'days', kind: 'stat', anim: 'love', tpl: tr(L, 'days.head'), vars: { n: n('daysTogether') },
+    sub: fresh ? tr(L, 'newUser') : tr(L, 'days.sub', { n: fmt(n('daysUsed'), L) }),
+    event: 'recap.days', say: tr(L, 'say.days'),
+  });
+
+  // messages and the times we talked (by voice) in one slide
+  const chats = n('chat');
+  const talks = n('voice');
+  const convos = n('convos');
+  // (an empty slide has no phrase of hers: her lines are about what there is, so none would contradict «aún no»)
+  let chatSlide;
+  if (chats > 0) {
+    const extra = [talks > 0 ? tr(L, 'chat.sub', { v: fmt(talks, L) }) : '', convos > 0 ? tr(L, 'chat.convos', { c: fmt(convos, L) }) : ''];
+    chatSlide = { tpl: tr(L, 'chat.head'), vars: { n: chats }, sub: extra.filter(Boolean).join(' '), event: 'recap.chat', say: tr(L, 'say.chat') };
+  } else if (talks > 0) {
+    chatSlide = { tpl: tr(L, 'voice.head'), vars: { n: talks }, sub: tr(L, 'chat.onlyVoice'), event: 'recap.voice', say: tr(L, 'say.voice') };
+  } else {
+    chatSlide = { tpl: tr(L, 'chat.none'), vars: {}, sub: tr(L, 'chat.noneSub'), event: '', say: '' };
   }
-  if (n('chat') > 0) slides.push({
-    id: 'chat', kind: 'stat', tpl: tr(L, 'chat.head'), vars: { n: n('chat') }, sub: n('convos') > 0 ? tr(L, 'chat.sub', { c: n('convos') }) : '',
-    event: 'recap.chat', say: tr(L, 'say.chat'), image: 'face-look.png',
-  });
-  if (n('voice') > 0) slides.push({
-    id: 'voice', kind: 'stat', tpl: tr(L, 'voice.head'), vars: { n: n('voice') }, sub: n('pets') > 0 ? tr(L, 'voice.sub', { p: n('pets') }) : '',
-    event: 'recap.voice', say: tr(L, 'say.voice'), image: 'face-laugh.png',
-  });
-  slides.push(n('games') > 0
+  slides.push({ id: 'chat', kind: 'stat', anim: 'talk', ...chatSlide });
+
+  const games = n('games');
+  slides.push(games > 0
     ? {
-      id: 'play', kind: 'stat', tpl: tr(L, 'play.head'), vars: { n: n('games') },
-      sub: n('topGame') ? tr(L, 'play.sub', { game: gameName(snap.topGame, L), k: n('topGameTimes') }) : '',
-      event: 'recap.play', say: tr(L, 'say.play'), image: 'face-wink.png',
+      id: 'play', kind: 'stat', anim: 'game-cheer', tpl: tr(L, 'play.head'), vars: { n: games },
+      sub: snap.topGame ? tr(L, 'play.sub', { game: gameName(snap.topGame, L), k: fmt(n('topGameTimes'), L) }) : '',
+      event: 'recap.play', say: tr(L, 'say.play'),
     }
     : {
-      id: 'play', kind: 'stat', tpl: tr(L, 'play.noneHead'), vars: {}, sub: tr(L, 'play.noneSub'),
-      event: 'recap.play', say: tr(L, 'say.play'), image: 'face-wink.png',
+      id: 'play', kind: 'stat', anim: 'game-cheer', tpl: tr(L, 'play.noneHead'), vars: {}, sub: tr(L, 'play.noneSub'),
+      event: '', say: '',
     });
-  if (n('acts') > 0 || n('focusMin') > 0 || n('music') > 0) slides.push({
-    id: 'focus', kind: 'stat',
-    tpl: n('acts') > 0 ? tr(L, 'focus.head') : tr(L, 'music.head'),
-    vars: n('acts') > 0 ? { n: n('acts') } : { n: n('music') },
-    sub: n('focusMin') > 0 ? tr(L, 'focus.sub', { m: n('focusMin') }) : '',
-    extra: n('acts') > 0 && n('music') > 0 ? tr(L, 'music.head', { n: n('music') }) : '',
-    event: 'recap.focus', say: tr(L, 'say.focus'), image: 'face-focus.png',
-  });
-  if (n('streak') >= 2) slides.push({
-    id: 'streak', kind: 'stat', tpl: tr(L, 'streak.head'), vars: { n: n('streak') }, sub: tr(L, 'streak.sub'),
-    event: 'recap.streak', say: tr(L, 'say.streak'), image: 'face-surprised.png',
-  });
-  slides.push(personaSlide(snap, L));
-  slides.push(shareSlide(L));
-  return slides;
-}
 
-function personaSlide(snap, L) {
+  const acts = n('acts');
+  const mins = n('focusMin');
+  const music = n('music');
+  let focus;
+  if (acts > 0) {
+    focus = {
+      anim: 'keyboard', tpl: tr(L, 'focus.head'), vars: { n: acts },
+      sub: mins > 0 ? tr(L, 'focus.sub', { m: fmt(mins, L) }) : '',
+      lines: music > 0 ? [tr(L, 'music.head', { n: fmt(music, L) })] : [],
+    };
+  } else if (music > 0) {
+    focus = {
+      anim: 'guitar', tpl: tr(L, 'music.head'), vars: { n: music },
+      sub: mins > 0 ? tr(L, 'focus.sub', { m: fmt(mins, L) }) : '', lines: [],
+    };
+  } else {
+    focus = {
+      anim: 'keyboard', tpl: tr(L, 'focus.none'), vars: {}, sub: tr(L, 'focus.noneSub'),
+      lines: mins > 0 ? [tr(L, 'focus.sub', { m: fmt(mins, L) })] : [],
+    };
+  }
+  if (acts > 0 || music > 0) Object.assign(focus, { event: 'recap.focus', say: tr(L, 'say.focus') });
+  else Object.assign(focus, { event: '', say: '' });
+  slides.push({ id: 'focus', kind: 'stat', ...focus });
+
+  const streak = n('streak');
+  slides.push(streak >= 2
+    ? {
+      id: 'streak', kind: 'stat', anim: 'dance', tpl: tr(L, 'streak.head'), vars: { n: streak }, sub: tr(L, 'streak.sub'),
+      event: 'recap.streak', say: tr(L, 'say.streak'),
+    }
+    : {
+      id: 'streak', kind: 'stat', anim: 'idle-stretch', tpl: tr(L, 'streak.none'), vars: {}, sub: tr(L, 'streak.noneSub'),
+      event: '', say: '',
+    });
+
   const p = persona(snap);
-  const label = WORDS_RECAP[L].persona.names[p.key] || tr(L, `persona.names.${p.key}`);
-  return {
-    id: 'persona', kind: 'persona', tpl: tr(L, 'persona.head'), vars: {}, label, personaKey: p.key,
-    sub: '', event: `recap.persona_${p.key}`, say: tr(L, `say.persona_${p.key}`), image: 'face-many.png',
-  };
-}
+  slides.push({
+    id: 'persona', kind: 'persona', anim: PERSONA_ANIM[p.key] || 'wave', tpl: tr(L, 'persona.head'),
+    vars: { p: WORDS_RECAP[L].persona.names[p.key] || tr(L, `persona.names.${p.key}`) }, sub: '',
+    personaKey: p.key, event: `recap.persona_${p.key}`, say: tr(L, `say.persona_${p.key}`),
+  });
 
-function shareSlide(L) {
-  return {
-    id: 'share', kind: 'share', tpl: tr(L, 'share.head'), vars: {}, sub: tr(L, 'share.reminder'),
-    event: 'recap.share', say: tr(L, 'say.share'), image: 'capri-face.png',
-  };
+  slides.push({
+    id: 'share', kind: 'share', anim: 'party', tpl: tr(L, 'share.head'), vars: {}, sub: tr(L, 'share.reminder'),
+    event: 'recap.share', say: tr(L, 'say.share'),
+  });
+  return slides;
 }
 
 /** The persona's name for a key (what the card and the persona slide show). */
@@ -167,19 +210,10 @@ export function growthItems(growth, lang) {
   }));
 }
 
-/** Loads the card's pictures (the page gives its own base URL, e.g. '../capri/assets/capri/'). */
-export function loadImage(src) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`image ${src}`));
-    img.src = src;
-  });
-}
-
 /**
- * The share card: 1080 × 1920, drawn on [canvas]. [data]: { lang, name, snap, face (an image, optional), logo (optional) }.
- * Its words are the same in every language the app has; the numbers are the ones of the snapshot.
+ * The share card: 1080 × 1920, drawn on [canvas]. [data]: { lang, name, snap, face (her picture, a canvas or an image:
+ * one cel of her animation, no frame; optional) }. Its words are the same in every language the app has; the numbers
+ * are the ones of the snapshot.
  */
 export function drawCard(canvas, { lang = 'es', name = '', snap = {}, face = null } = {}) {
   const L = langOf(lang);
@@ -220,16 +254,16 @@ export function drawCard(canvas, { lang = 'es', name = '', snap = {}, face = nul
     wrap(ctx, String(name), 80, 470, w - 160, 84);
   }
 
-  // her face, big, in the middle
+  // her, big, on the right (one cel of her animation: no frame, no square)
   if (face) {
     const fh = 520;
-    const fw = (face.naturalWidth / face.naturalHeight) * fh || fh;
+    const fw = ((face.naturalWidth || face.width) / (face.naturalHeight || face.height)) * fh || fh;
     ctx.drawImage(face, w - fw - 40, 420, fw, fh);
   }
 
   // the four numbers, in a dark panel
   ctx.fillStyle = 'rgba(13,12,9,0.88)';
-  ctx.fillRect(60, 1180, w - 120, 480);
+  ctx.fillRect(60, 1130, w - 120, 530); // (the numbers' tops sit inside it)
   const cells = [
     [snap.daysTogether, tr(L, 'card.days')],
     [snap.chat, tr(L, 'card.chats')],

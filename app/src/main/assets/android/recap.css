@@ -1,4 +1,4 @@
-/* Tu recap (1.16.0): Stories in 9:16. Her palette: yellow, pink, ink. Still for reduced motion (html[data-motion=off]). */
+/* Tu recap (1.16.1): Stories in 9:16. Her palette: yellow, pink, ink. Her animations (recap-anim.js), no frames. Still for reduced motion (html[data-motion=off]). */
 html, body { margin: 0; height: 100%; background: #0d0c09; overflow: hidden; -webkit-tap-highlight-color: transparent; }
 body { font-family: var(--font-display, 'Chakra Petch', sans-serif); color: #f3f2e9; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -29,7 +29,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .slide--persona { background: radial-gradient(120% 60% at 50% 0%, rgba(2, 240, 255, 0.6), transparent 62%), linear-gradient(180deg, #2b1cff 0%, #1b0d4a 55%, #0d0c09 100%); }
 .slide--share { justify-content: flex-start; }
-.slide__face { width: 58%; max-width: 300px; align-self: flex-end; margin: 0 0 4px; animation: bob 2.6s ease-in-out infinite; }
+.slide__anim { flex: none; align-self: center; height: 40vh; max-height: 400px; width: auto; margin: 0 0 4px; }
+.slide__anim canvas { display: block; width: 100%; height: 100%; }
+.slide__mute { margin: 0; align-self: flex-start; padding: 6px 10px; font-size: 14px; line-height: 1.3; color: #fcee08; background: rgba(13, 12, 9, 0.6); }
 .slide__head { margin: 0; font-size: clamp(34px, 9.5vw, 52px); line-height: 1.08; font-weight: 700; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
 .slide__head .num { color: #fcee08; font-variant-numeric: tabular-nums; }
 .slide__name { margin: 0; font-size: 20px; color: #fcee08; letter-spacing: 0.04em; }
@@ -37,11 +39,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slide__say { margin: 8px 0 0; padding: 12px 14px; border-left: 3px solid #fcee08; font-size: 17px; line-height: 1.35; background: rgba(13, 12, 9, 0.4); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: none; } }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
 /* share */
 .share { display: flex; flex-direction: column; gap: 14px; }
-.share__card { width: 100%; max-width: 330px; align-self: center; aspect-ratio: 9 / 16; object-fit: cover; border: 2px solid #fcee08; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); }
+.share__card { width: 100%; max-width: 330px; align-self: center; aspect-ratio: 9 / 16; object-fit: contain; }
 .share__reminder { margin: 0; padding: 12px 14px; background: #fcee08; color: #0d0c09; font-size: 16px; line-height: 1.3; font-weight: 600; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn { border: 2px solid #f3f2e9; background: rgba(13, 12, 9, 0.55); padding: 11px 14px; font-size: 15px; letter-spacing: 0.02em; }
@@ -72,7 +73,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .toast { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 10; padding: 10px 16px; background: #fcee08; color: #0d0c09; font-weight: 700; font-size: 15px; max-width: 86%; text-align: center; }
 
 /* still for «reducir movimiento» (Ajustes › Movimiento, or the system's): values at once, no bobbing or rising */
-html[data-motion='off'] .slide, html[data-motion='off'] .slide__face, html[data-motion='off'] .reveal { animation: none; opacity: 1; transform: none; }
+html[data-motion='off'] .slide, html[data-motion='off'] .reveal { animation: none; opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .slide, .slide__face, .reveal { animation: none; opacity: 1; transform: none; }
+  .slide, .reveal { animation: none; opacity: 1; transform: none; }
 }
