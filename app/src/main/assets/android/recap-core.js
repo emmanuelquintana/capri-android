@@ -15,17 +15,56 @@ const LOCALE = { es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU'
 export const langOf = (code) => (LANGS.includes(code) ? code : 'es');
 const num = (v) => Number(v) || 0;
 
-/** A text of the words in [lang], falling back to en, then es. Vars fill {name}, {n}… */
-export function tr(lang, path, vars = {}) {
-  const get = (l) => path.split('.').reduce((o, k) => o?.[k], WORDS_RECAP[l]);
-  const s = [lang, 'en', 'es'].map(get).find((x) => typeof x === 'string');
-  if (s == null) return path;
-  // (un marcador sin valor se queda: segments() lo cambia por el número, que se cuenta en la pantalla)
-  return s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? (vars[k] == null ? '' : String(vars[k])) : m));
-}
-
 /** Numbers as the phone's language writes them ("1.234" in de, "1,234" in en). */
 export const fmt = (n, lang) => num(n).toLocaleString(LOCALE[lang] || 'es-MX');
+
+// A text with a number can be a plural object: { one, few, many, other } (the Intl.PluralRules categories of its
+// language; other is always there). A string works as before. The number that picks the form is the first counted
+// key in the text ({n}, {v}, {c}, {p}, {k}, {m}), or the first counted var given when the text has none (the card's labels).
+const COUNTED = ['n', 'v', 'c', 'p', 'k', 'm'];
+const isPlural = (x) => x != null && typeof x === 'object' && typeof x.other === 'string';
+const rules = {};
+const pluralRules = (L) => (rules[L] ||= new Intl.PluralRules(LOCALE[L] || 'es-MX'));
+
+function nodeOf(lang, path) {
+  const get = (l) => path.split('.').reduce((o, k) => o?.[k], WORDS_RECAP[l]);
+  return [lang, 'en', 'es'].map(get).find((x) => typeof x === 'string' || isPlural(x));
+}
+
+function countOf(text, vars) {
+  const keys = [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).filter((k) => COUNTED.includes(k));
+  const key = keys.find((k) => vars[k] != null) ?? COUNTED.find((k) => vars[k] != null);
+  return key == null ? null : Number(vars[key]);
+}
+
+/** The form of a node for its number: the string itself, or the plural category of the value. 0 always takes other. */
+export function formOf(lang, node, vars = {}) {
+  if (!isPlural(node)) return node;
+  const count = countOf(node.other, vars);
+  if (count == null || !Number.isFinite(count) || count === 0) return node.other;
+  const cat = pluralRules(langOf(lang)).select(count);
+  return node[cat] ?? node.other;
+}
+
+/** A text of the words in [lang], falling back to en, then es. Vars fill {name}, {n}… (numbers as fmt writes them). */
+export function tr(lang, path, vars = {}) {
+  const node = nodeOf(lang, path);
+  if (node == null) return path;
+  const s = formOf(lang, node, vars);
+  // (un marcador sin valor se queda: segments() lo cambia por el número, que se cuenta en la pantalla)
+  return s.replace(/\{(\w+)\}/g, (m, k) => {
+    if (!(k in vars)) return m;
+    const v = vars[k];
+    if (v == null) return '';
+    return typeof v === 'number' ? fmt(v, lang) : String(v);
+  });
+}
+
+/** A text as a template, its {n}… kept, in the form of its number: the slides' head, which counts up (segments()). */
+export function tplOf(lang, path, vars = {}) {
+  const node = nodeOf(lang, path);
+  return node == null ? path : formOf(lang, node, vars);
+}
 
 /** A template ("Llevamos {n} días") as parts: text, and numbers to count up (n is the counted one). */
 export function segments(template, vars, counted = ['n', 'p', 'c', 'k', 'm']) {
@@ -97,17 +136,19 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
   // what she knows about you: the facts she keeps (CapriSettings.facts), three of them as «Recuerdo que…»
   const knowCount = n('factsCount');
   const facts = (Array.isArray(snap.facts) ? snap.facts : []).map((f) => String(f || '').trim()).filter(Boolean).slice(0, 3);
+  // (the heads are templates: their form comes from the value that will count up, so the text doesn't jump)
   slides.push({
     id: 'know', kind: 'know', anim: 'listen', name: who,
-    tpl: knowCount > 0 ? tr(L, 'know.head') : tr(L, 'know.headNone'), vars: { n: knowCount },
+    tpl: knowCount > 0 ? tplOf(L, 'know.head', { n: knowCount }) : tr(L, 'know.headNone'), vars: { n: knowCount },
     sub: who ? tr(L, 'know.call', { name: who }) : tr(L, 'know.noName'),
     lines: knowCount > 0 ? facts.map((f) => tr(L, 'know.fact', { f })) : [tr(L, 'know.none')],
     event: '', say: '',
   });
 
+  const daysTogether = n('daysTogether');
   slides.push({
-    id: 'days', kind: 'stat', anim: 'love', tpl: tr(L, 'days.head'), vars: { n: n('daysTogether') },
-    sub: fresh ? tr(L, 'newUser') : tr(L, 'days.sub', { n: fmt(n('daysUsed'), L) }),
+    id: 'days', kind: 'stat', anim: 'love', tpl: tplOf(L, 'days.head', { n: daysTogether }), vars: { n: daysTogether },
+    sub: fresh ? tr(L, 'newUser') : tr(L, 'days.sub', { n: n('daysUsed') }),
     event: 'recap.days', say: tr(L, 'say.days'),
   });
 
@@ -118,10 +159,10 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
   // (an empty slide has no phrase of hers: her lines are about what there is, so none would contradict «aún no»)
   let chatSlide;
   if (chats > 0) {
-    const extra = [talks > 0 ? tr(L, 'chat.sub', { v: fmt(talks, L) }) : '', convos > 0 ? tr(L, 'chat.convos', { c: fmt(convos, L) }) : ''];
-    chatSlide = { tpl: tr(L, 'chat.head'), vars: { n: chats }, sub: extra.filter(Boolean).join(' '), event: 'recap.chat', say: tr(L, 'say.chat') };
+    const extra = [talks > 0 ? tr(L, 'chat.sub', { v: talks }) : '', convos > 0 ? tr(L, 'chat.convos', { c: convos }) : ''];
+    chatSlide = { tpl: tplOf(L, 'chat.head', { n: chats }), vars: { n: chats }, sub: extra.filter(Boolean).join(' '), event: 'recap.chat', say: tr(L, 'say.chat') };
   } else if (talks > 0) {
-    chatSlide = { tpl: tr(L, 'voice.head'), vars: { n: talks }, sub: tr(L, 'chat.onlyVoice'), event: 'recap.voice', say: tr(L, 'say.voice') };
+    chatSlide = { tpl: tplOf(L, 'voice.head', { n: talks }), vars: { n: talks }, sub: tr(L, 'chat.onlyVoice'), event: 'recap.voice', say: tr(L, 'say.voice') };
   } else {
     chatSlide = { tpl: tr(L, 'chat.none'), vars: {}, sub: tr(L, 'chat.noneSub'), event: '', say: '' };
   }
@@ -130,8 +171,8 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
   const games = n('games');
   slides.push(games > 0
     ? {
-      id: 'play', kind: 'stat', anim: 'game-cheer', tpl: tr(L, 'play.head'), vars: { n: games },
-      sub: snap.topGame ? tr(L, 'play.sub', { game: gameName(snap.topGame, L), k: fmt(n('topGameTimes'), L) }) : '',
+      id: 'play', kind: 'stat', anim: 'game-cheer', tpl: tplOf(L, 'play.head', { n: games }), vars: { n: games },
+      sub: snap.topGame ? tr(L, 'play.sub', { game: gameName(snap.topGame, L), k: n('topGameTimes') }) : '',
       event: 'recap.play', say: tr(L, 'say.play'),
     }
     : {
@@ -145,19 +186,19 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
   let focus;
   if (acts > 0) {
     focus = {
-      anim: 'keyboard', tpl: tr(L, 'focus.head'), vars: { n: acts },
-      sub: mins > 0 ? tr(L, 'focus.sub', { m: fmt(mins, L) }) : '',
-      lines: music > 0 ? [tr(L, 'music.head', { n: fmt(music, L) })] : [],
+      anim: 'keyboard', tpl: tplOf(L, 'focus.head', { n: acts }), vars: { n: acts },
+      sub: mins > 0 ? tr(L, 'focus.sub', { m: mins }) : '',
+      lines: music > 0 ? [tr(L, 'music.head', { n: music })] : [],
     };
   } else if (music > 0) {
     focus = {
-      anim: 'guitar', tpl: tr(L, 'music.head'), vars: { n: music },
-      sub: mins > 0 ? tr(L, 'focus.sub', { m: fmt(mins, L) }) : '', lines: [],
+      anim: 'guitar', tpl: tplOf(L, 'music.head', { n: music }), vars: { n: music },
+      sub: mins > 0 ? tr(L, 'focus.sub', { m: mins }) : '', lines: [],
     };
   } else {
     focus = {
       anim: 'keyboard', tpl: tr(L, 'focus.none'), vars: {}, sub: tr(L, 'focus.noneSub'),
-      lines: mins > 0 ? [tr(L, 'focus.sub', { m: fmt(mins, L) })] : [],
+      lines: mins > 0 ? [tr(L, 'focus.sub', { m: mins })] : [],
     };
   }
   if (acts > 0 || music > 0) Object.assign(focus, { event: 'recap.focus', say: tr(L, 'say.focus') });
@@ -167,7 +208,7 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
   const streak = n('streak');
   slides.push(streak >= 2
     ? {
-      id: 'streak', kind: 'stat', anim: 'dance', tpl: tr(L, 'streak.head'), vars: { n: streak }, sub: tr(L, 'streak.sub'),
+      id: 'streak', kind: 'stat', anim: 'dance', tpl: tplOf(L, 'streak.head', { n: streak }), vars: { n: streak }, sub: tr(L, 'streak.sub'),
       event: 'recap.streak', say: tr(L, 'say.streak'),
     }
     : {
@@ -264,13 +305,14 @@ export function drawCard(canvas, { lang = 'es', name = '', snap = {}, face = nul
   // the four numbers, in a dark panel
   ctx.fillStyle = 'rgba(13,12,9,0.88)';
   ctx.fillRect(60, 1130, w - 120, 530); // (the numbers' tops sit inside it)
+  // (each label takes its form from the number under it)
   const cells = [
-    [snap.daysTogether, tr(L, 'card.days')],
-    [snap.chat, tr(L, 'card.chats')],
-    [snap.voice, tr(L, 'card.voices')],
-    [snap.games || snap.streak, snap.games ? tr(L, 'card.games') : tr(L, 'card.streak')],
+    [snap.daysTogether, 'card.days'],
+    [snap.chat, 'card.chats'],
+    [snap.voice, 'card.voices'],
+    [snap.games || snap.streak, snap.games ? 'card.games' : 'card.streak'],
   ];
-  cells.forEach(([value, label], i) => {
+  cells.forEach(([value, key], i) => {
     const x = 110 + (i % 2) * 470;
     const y = 1270 + Math.floor(i / 2) * 230;
     ctx.fillStyle = '#fcee08';
@@ -278,7 +320,7 @@ export function drawCard(canvas, { lang = 'es', name = '', snap = {}, face = nul
     ctx.fillText(fmt(value, L), x, y);
     ctx.fillStyle = paper;
     ctx.font = mono(34);
-    wrap(ctx, label, x, y + 60, 420, 42);
+    wrap(ctx, tr(L, key, { n: num(value) }), x, y + 60, 420, 42);
   });
 
   // her persona
