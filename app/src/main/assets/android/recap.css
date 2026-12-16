@@ -69,6 +69,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .notice__card { width: min(100%, 380px); padding: 20px; background: #0d0c09; border: 2px solid #fcee08; box-shadow: 8px 8px 0 #ff3b7f; display: flex; flex-direction: column; gap: 12px; }
 .notice__card h2 { margin: 0; font-size: 22px; color: #fcee08; }
 .notice__card p { margin: 0; font-size: 17px; line-height: 1.35; }
+/* (1.16.3) «¿Cómo te llamo?»: the name's field */
+.field { width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; font-size: 20px; color: #f3f2e9; background: rgba(243, 242, 233, 0.08); border: 2px solid #fcee08; border-radius: 0; }
+.field::placeholder { color: rgba(243, 242, 233, 0.5); }
+.field:focus-visible { outline: 3px solid #02f0ff; outline-offset: 2px; }
 
 .toast { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 10; padding: 10px 16px; background: #fcee08; color: #0d0c09; font-weight: 700; font-size: 15px; max-width: 86%; text-align: center; }
 

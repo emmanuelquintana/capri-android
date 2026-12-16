@@ -1,9 +1,13 @@
 // Tu recap (1.16.1, PageActivity "recap", recap.html): your year with Capri in slides, Stories style.
 // Bar on top, tap right/left to move, hold to pause, ✕ to close, auto-advance every 6 s (the share slide waits for you).
 // Her animations (recap-anim.js) play in each slide, cel by cel. Her voice says each slide's line: her recorded phrase
-// (recap.* in her pack, as her own answer, never in another voice), and your name with the cloud voice (Fish) on «know».
+// (recap.* in her pack, as her own answer, never in another voice). On the first slide (intro) her phrase comes first and
+// then your name, said by the app (Fish, her neural voice or the phone's). When she doesn't know your name yet, the intro
+// asks it («¿Cómo te llamo?») and keeps it through recapSetName.
 // «Cómo hemos crecido» is the growth view. The logic of the slides, the persona and the card is in recap-core.js; this
 // file only puts it on the screen and talks to the app's bridge.
+// (1.16.3) Without the app's bridge (PC, iOS) the name is kept in localStorage «capri.recap.name»: the other platform's
+// bridge can read it there, and the page reads it when there's no bridge.
 import { applyPageMotion } from './motion-page.js';
 import './icons.js';
 import { buildSlides, segments, langOf, fmt, tr, growthItems, drawCard, caption, reminder } from './recap-core.js';
@@ -12,6 +16,7 @@ import { mountAnim, figure } from './recap-anim.js';
 const bridge = window.CapriPage;
 const AUTO_MS = 6000;
 const VOICE_KEY = 'capri.recap.voice';
+const NAME_KEY = 'capri.recap.name'; // (1.16.3) your name where there's no app bridge (PC, iOS)
 const TAG_KEY = 'capri.recap.tagged';
 const TAGS = '@emma180516_ @emmanuel__torre';
 // (1.16.2) the music under the slides: recap-bed.m4a. The app plays it itself (recapMusic, PageActivity); a browser
@@ -25,8 +30,10 @@ const call = (method, ...args) => {
   try { return bridge?.[method]?.(...args); } catch (err) { console.error(`[capri] recap ${method} failed`, err); return undefined; }
 };
 const nativeMusic = typeof bridge?.recapMusic === 'function';
+const hasBridge = typeof bridge?.recapSnapshot === 'function';
 const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch { return {}; } })();
 const lang = langOf(info.lang);
+const storedName = (() => { try { return localStorage.getItem(NAME_KEY) || ''; } catch { return ''; } })();
 const $ = (sel) => document.querySelector(sel);
 const make = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -48,8 +55,8 @@ document.documentElement.lang = lang;
 
 let snap = {};
 try { snap = JSON.parse(call('recapSnapshot') || '{}') || {}; } catch { snap = {}; }
-const name = String(info.name || snap.callName || snap.name || '').trim();
-const slides = buildSlides(snap, { lang, name });
+let name = String(info.name || snap.callName || snap.name || (hasBridge ? '' : storedName)).trim();
+let slides = buildSlides(snap, { lang, name });
 
 // ---------- voice ----------
 let voiceOn = (() => { try { return localStorage.getItem(VOICE_KEY) !== '0'; } catch { return true; } })();
@@ -60,18 +67,20 @@ function setVoiceUi() {
   b.setAttribute('aria-pressed', String(voiceOn));
 }
 
-// her line of a slide: on «know», your name with the cloud voice (only when that's the voice her answers use); then her
-// recorded phrase for the slide when her pack has it (its words replace the page's own line)
-function speak(slide, node) {
+// her line of a slide: her recorded phrase for the slide when her pack has it (its words replace the page's own line).
+// (1.16.3) The intro says your name right after that phrase: the app queues it (PageActivity.recapNameSoon) and never
+// holds the slide. «phrase: false» says only the name (the intro again, after you gave it).
+function speak(slide, node, { phrase = true } = {}) {
   if (!voiceOn) return;
-  if (slide.kind === 'know' && slide.name) call('recapName', slide.name, lang);
-  if (!slide.event) return;
-  const said = call('recapSay', slide.event, lang);
-  if (typeof said === 'string' && said) {
-    duckMusic(3000);
-    const line = node.querySelector('.slide__say');
-    if (line) line.textContent = said; // the words she really says
+  if (phrase && slide.event) {
+    const said = call('recapSay', slide.event, lang);
+    if (typeof said === 'string' && said) {
+      duckMusic(3000);
+      const line = node.querySelector('.slide__say');
+      if (line) line.textContent = said; // the words she really says
+    }
   }
+  if (slide.kind === 'intro' && slide.name) call('recapName', slide.name, lang);
 }
 
 // ---------- music (1.16.2): the bed under the slides; on with her voice, after the first touch on the page ----------
@@ -306,6 +315,53 @@ function closeGrowth() {
   $('#growth').hidden = true;
 }
 
+// ---------- your name (1.16.3): asked on the intro when she doesn't know it yet ----------
+// «¿Cómo te llamo?» with a field, OK (kept, and said) and Luego (not asked again in this view). It uses the notice box, so
+// the slides wait for you while it's open. With the app: recapSetName (Ajustes' own save); without it (PC, iOS): localStorage.
+let nameLater = false;
+function saveName(typed) {
+  if (typeof bridge?.recapSetName === 'function') {
+    const saved = call('recapSetName', typed);
+    return typeof saved === 'string' && saved ? saved : typed.slice(0, 24);
+  }
+  const clean = typed.slice(0, 24);
+  try { localStorage.setItem(NAME_KEY, clean); } catch { /* not kept: asked again next time */ }
+  return clean;
+}
+function nameCard() {
+  const box = $('#notice');
+  box.textContent = '';
+  const card = make('div', 'notice__card');
+  const field = make('input', 'field');
+  field.type = 'text';
+  field.maxLength = 24;
+  field.autocomplete = 'off';
+  field.placeholder = tr(lang, 'intro.askPlaceholder');
+  field.setAttribute('aria-label', tr(lang, 'intro.askTitle'));
+  const ok = btn(tr(lang, 'intro.askOk'), () => {
+    const typed = field.value.trim();
+    if (!typed) { field.focus(); return; }
+    hideNotice();
+    setName(saveName(typed));
+  }, 'btn--main');
+  const later = btn(tr(lang, 'intro.askLater'), () => { nameLater = true; hideNotice(); });
+  field.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ok.click(); } });
+  const row = make('div', 'row');
+  row.append(ok, later);
+  card.append(make('h2', '', tr(lang, 'intro.askTitle')), make('p', '', tr(lang, 'intro.askHow')), field, row);
+  box.appendChild(card);
+  box.hidden = false;
+  paused = true;
+  setPauseUi();
+  field.focus();
+}
+// the name is kept: the intro is drawn again with it, and said (the intro's phrase was said already: only the name)
+function setName(clean) {
+  name = clean;
+  slides = buildSlides(snap, { lang, name });
+  if (index === 0) show(0, { phrase: false });
+}
+
 // ---------- moving about ----------
 let index = -1;
 let elapsed = 0;
@@ -316,7 +372,7 @@ let dur = AUTO_MS;
 const stage = $('#stage');
 let current = null;
 
-function show(i) {
+function show(i, opts = {}) {
   if (i < 0 || i >= slides.length) return;
   index = i;
   elapsed = 0;
@@ -329,7 +385,8 @@ function show(i) {
   dur = slide.kind === 'share' ? Infinity : AUTO_MS;
   if (slide.kind === 'share') fills[i].style.width = '100%';
   countUp(current);
-  speak(slide, current);
+  speak(slide, current, opts);
+  if (slide.kind === 'intro' && !name && !nameLater && $('#notice').hidden) nameCard();
 }
 const next = () => { if (index < slides.length - 1) show(index + 1); };
 const prev = () => { if (index > 0) show(index - 1); };
@@ -383,6 +440,7 @@ root.addEventListener('pointerup', (e) => {
 root.addEventListener('pointercancel', () => { clearTimeout(press?.timer); holding = false; press = null; });
 
 document.addEventListener('keydown', (e) => {
+  if (e.target?.closest?.('input,textarea')) return; // (typing your name: a space is a space, not a pause)
   if (e.key === 'ArrowRight') next();
   else if (e.key === 'ArrowLeft') prev();
   else if (e.key === ' ') togglePause();
