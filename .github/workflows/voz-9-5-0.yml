@@ -2,13 +2,10 @@ name: Frases de voz 9.5.0
 
 # 1.16.0: parte de capri-voz-9.4.0 (sus frases quedan igual) y suma las 17 frases de «Tu recap» (recap.*, es y en) con la voz
 # de Fish Audio, comprobadas con Whisper. Publica la pre-release NUEVA capri-voz-9.5.0 (la 9.4.0 no se toca).
-# Se lanza con un push a la rama de trabajo que toque este archivo o su tabla; después se quita el disparador.
+# GRABADA el 2026-12-16 (capri-voz-9.5.0): un canal publicado nunca se vuelve a subir, por eso ya no corre con un push.
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-12dqww]
-    paths: [tools/voz/frases_9_5_0.py, .github/workflows/voz-9-5-0.yml]
 
 permissions:
   contents: write
