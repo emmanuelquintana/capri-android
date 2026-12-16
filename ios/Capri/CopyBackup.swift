@@ -200,7 +200,7 @@ enum CopyBackup {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
     }
 
-    private static func nowMs() -> Int64 {
+    private nonisolated static func nowMs() -> Int64 {
         Int64(Date().timeIntervalSince1970 * 1000)
     }
 
