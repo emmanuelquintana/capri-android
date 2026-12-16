@@ -426,6 +426,7 @@ $('#voice').addEventListener('click', () => {
 // the music starts with the first touch (a browser lets a sound play only after one; the app doesn't need it)
 document.addEventListener('pointerdown', () => { if (voiceOn && !musicOn) musicStart(); });
 document.addEventListener('keydown', () => { if (voiceOn && !musicOn) musicStart(); });
+if (nativeMusic && voiceOn) musicStart(); // (the app plays it itself: no need to wait for a touch)
 
 buildBars();
 setVoiceUi();
