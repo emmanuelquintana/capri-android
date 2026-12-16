@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const assets = join(dirname(fileURLToPath(import.meta.url)), '../../app/src/main/assets/android');
 const dir = mkdtempSync(join(tmpdir(), 'news-'));
-for (const f of ['news.js', 'news-catalog.js']) copyFileSync(join(assets, f), join(dir, f));
+for (const f of ['news.js', 'news-core.js', 'news-catalog.js']) copyFileSync(join(assets, f), join(dir, f));
 writeFileSync(join(dir, 'fetch.js'), `export const urls = [];
 export async function nativeFetch(u) { urls.push(decodeURIComponent(u)); const n = urls.length;
   return { ok: true, text: async () => '<rss><item><title>Story ' + n + 'a - Some Site</title></item><item><title>Story ' + n + 'b - Some Site</title></item><item><title>Same one - Other Site</title></item></rss>' }; }`);
