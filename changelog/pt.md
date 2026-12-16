@@ -31,7 +31,9 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Foco sem interrupções:** durante um bloco de foco a Capri fica quieta (e pode silenciar as notificações do celular se você permitir). Novo widget «Pomodoro da Capri» com contagem regressiva.
 - **Exportar conversas:** salve uma ou todas em Markdown, texto ou JSON e compartilhe. Também dá para fixar conversas e agrupá-las em pastas.
 
+- **Interface mais fluida, estilo Edgerunners:** ao trocar de tela, o raio vermelho da Capri a atravessa e a tela entra com um pequeno glitch; a barra de baixo tem uma cápsula amarela que desliza, e quando você põe o dedo nela o botão se ergue dentro da barra (deslize o dedo para escolher). Os botões quicam ao tocar, a loja recarrega ao puxar para baixo e tocar na aba em que você já está leva ao topo.
 - **🛠 Erros corrigidos**
+- O sininho não cobre mais o botão de busca em Música.
 - **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.
 - **Chaves de IA:** ao conectar Gemini, Groq ou NVIDIA, a Capri testa o mesmo modelo e caminho que usará para conversar e explica se o erro é de permissão, cota, modelo ou região.
 - **Indicadores de voz:** as barras não ficam mais pretas nem paradas em WebViews antigas.

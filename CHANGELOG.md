@@ -32,7 +32,9 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Foco sin interrupciones:** durante un bloque de foco Capri se calla (y puede silenciar las notificaciones del teléfono si lo permites). Nuevo widget «Pomodoro de Capri» con cuenta atrás.
 - **Exportar conversaciones:** guarda una o todas en Markdown, texto o JSON y compártelas. También puedes fijar conversaciones y agruparlas en carpetas.
 
+- **Interfaz más fluida, estilo Edgerunners:** al cambiar de pantalla cruza el rayo rojo de Capri y la pantalla entra con un pequeño glitch; la barra de abajo tiene una cápsula amarilla que se desliza, y al poner el dedo encima el botón se alza dentro de la barra (desliza el dedo para elegir). Los botones rebotan al tocarlos, la tienda se recarga deslizando hacia abajo y tocar la pestaña en la que ya estás te lleva arriba.
 - **🛠️ Errores corregidos**
+- La campanita ya no tapa el botón de búsqueda en Música.
 - **Comentarios espontáneos:** Capri ya no empieza a decir una frase y la deja a medias; espera una oración completa y conserva tiempo suficiente para terminarla.
 - **Claves de IA:** al conectar Gemini, Groq o NVIDIA Capri comprueba el mismo modelo y ruta que usará para hablar y explica si fallan los permisos, la cuota, el modelo o la región.
 - **Indicadores de voz:** las barras ya no aparecen negras ni se quedan quietas en teléfonos con WebView antiguo.

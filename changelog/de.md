@@ -31,7 +31,9 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Fokus ohne Störung:** während eines Fokusblocks bleibt Capri still (und kann die Handy-Benachrichtigungen stummschalten, wenn du es erlaubst). Neues Widget «Capris Pomodoro» mit Countdown.
 - **Unterhaltungen exportieren:** speichere eine oder alle als Markdown, Text oder JSON und teile sie. Unterhaltungen lassen sich auch anheften und in Ordnern gruppieren.
 
+- **Flüssigere Oberfläche im Edgerunners-Stil:** Beim Bildschirmwechsel zuckt Capris roter Blitz hindurch und der Bildschirm erscheint mit einem kleinen Glitch; die untere Leiste hat eine gelbe Kapsel, die gleitet, und wenn du den Finger darauflegst, hebt sich der Knopf in der Leiste an (Finger gleiten lassen zum Auswählen). Knöpfe federn beim Tippen, der Shop lädt durch Herunterziehen neu, und ein Tipp auf den Tab, in dem du schon bist, bringt dich nach oben.
 - **🛠 Behobene Fehler**
+- Die Glocke verdeckt in Musik nicht mehr den Suchknopf.
 - **Spontane Gedanken:** Capri beginnt keinen Satz mehr und bricht ihn ab; sie wartet auf einen vollständigen Satz und lässt genug Zeit zum Beenden.
 - **KI-Schlüssel:** Beim Verbinden mit Gemini, Groq oder NVIDIA prüft Capri dasselbe Modell und denselben Weg wie beim Chat und erklärt, ob Rechte, Kontingent, Modell oder Region den Fehler verursachen.
 - **Sprachanzeige:** Die Balken sind auf älteren WebViews nicht mehr schwarz und bleiben nicht mehr stehen.

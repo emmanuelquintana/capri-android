@@ -68,6 +68,14 @@ struct RootView: View {
     @EnvironmentObject private var appModel: AppModel
     /// Volver a la app: el modo zen cuenta la vuelta y las actividades anotan lo que terminó (Activities/).
     @Environment(\.scenePhase) private var scenePhase
+    /// Movimiento reducido (Ajustes del sistema): sin rayo, solo fundido.
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Pestaña que ya se ve: va un paso por detrás de `selection` (se actualiza en onChange). Con ella se sabe
+    /// hacia dónde va el cambio en el momento en que la pestaña nueva entra.
+    @State private var shownTab: AppTab = .news
+    /// Progreso del rayo de transición (0 → 1; 1 = apagado) y su sentido (+1 hacia la derecha).
+    @State private var boltProgress: CGFloat = 1
+    @State private var boltDirection: CGFloat = 1
 
     private var tabs: [PillTab] {
         AppTab.allCases.map { PillTab(id: $0.rawValue, icon: $0.icon, title: $0.title) }
@@ -80,6 +88,22 @@ struct RootView: View {
         )
     }
 
+    /// +1 si la pestaña nueva está a la derecha de la que se ve, -1 si a la izquierda.
+    private var travelDirection: CGFloat {
+        selection.rawValue >= shownTab.rawValue ? 1 : -1
+    }
+
+    /// La pestaña nueva entra desde 22 pt del lado del cambio (con fundido); la que sale solo se desvanece.
+    private var tabTransition: AnyTransition {
+        if reduceMotion { return .opacity }
+        let dir = travelDirection
+        return .asymmetric(
+            insertion: .modifier(
+                active: TabEnterOffset(x: 22 * dir, opacity: 0),
+                identity: TabEnterOffset(x: 0, opacity: 1)),
+            removal: .opacity)
+    }
+
     var body: some View {
         ZStack(alignment: .bottom) {
             // El cerebro y el personaje de Android viven aquí siempre (el chat y la voz dependen de él);
@@ -88,8 +112,33 @@ struct RootView: View {
                 CapriWebView(page: .renderer, bridge: CapriBridge.shared)
                     .ignoresSafeArea(edges: .top)
             }
+            // Solo la pestaña cambia (con transición). El WebView de arriba NO lleva .id: no se recrea.
             currentTab
+                .id(selection)
+                .transition(tabTransition)
+            // El rayo de la transición: encima del contenido, debajo de la píldora, sin tocar nada.
+            BoltWipe(progress: boltProgress, direction: boltDirection)
+            // (1.16, Emma: «mejora explícitamente la experiencia de usuario y la UI») un fundido oscuro detrás de la píldora:
+            // el texto de la pestaña ya no corre justo debajo de la barra. No toca nada.
+            LinearGradient(colors: [Hud.ink.opacity(0), Hud.ink.opacity(0.85), Hud.ink], startPoint: .top, endPoint: .bottom)
+                .frame(height: 84)
+                .ignoresSafeArea(edges: .bottom)
+                .allowsHitTesting(false)
             PillTabBar(tabs: tabs, selection: selectionIndex)
+        }
+        // Un solo muelle para todo lo que cambia con la pestaña; la píldora tiene el suyo dentro (PillTabBar).
+        .animation(reduceMotion ? .easeOut(duration: 0.12) : .easeOut(duration: 0.24), value: selection)
+        .onChange(of: selection) { old, new in
+            // el rayo va en el sentido del cambio; con movimiento reducido no hay rayo
+            let dir: CGFloat = new.rawValue >= old.rawValue ? 1 : -1
+            shownTab = new
+            guard !reduceMotion else { return }
+            boltDirection = dir
+            boltProgress = 0
+            // un cuadro después, para que SwiftUI pinte el inicio y luego corra el recorrido
+            DispatchQueue.main.async {
+                withAnimation(.easeOut(duration: 0.26)) { boltProgress = 1 }
+            }
         }
         // La campanita de novedades: arriba a la derecha, en todas las pestañas (la franja del buscador).
         .overlay(alignment: .topTrailing) {
