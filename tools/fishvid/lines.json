@@ -1,0 +1,170 @@
+[
+ {
+  "id": "v116-es-01-intro",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "¡Choom! Llegó Capri uno punto dieciséis, en Android, PC e iPhone. Y viene cargadísima."
+ },
+ {
+  "id": "v116-es-02-interfaz",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Lo primero que vas a notar: todo se siente nuevo. Mi rayo rojo cruza entre pantallas, y la barra de abajo se desliza y se alza bajo tu dedo."
+ },
+ {
+  "id": "v116-es-03-conversaciones",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Por fin, varias conversaciones. Crea todas las que quieras, cada una con su propio historial, sin mezclar nada. Fíjalas, ordénalas en carpetas o expórtalas."
+ },
+ {
+  "id": "v116-es-04-recap",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Llega Tu recap: nuestro año juntos en diapositivas. Cuántos días llevamos, cuánto hemos hablado y a qué jugamos. Listo para compartir."
+ },
+ {
+  "id": "v116-es-05-voz",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Mi voz ahora es inmersiva. Cuando veo tu pantalla, sueno asustada, triste o feliz según lo que pasa. Y si quieres, hablo como si fuera real."
+ },
+ {
+  "id": "v116-es-06-asistente",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Y soy más útil: dime volumen al cincuenta, cuánta batería me queda, o abre el wifi, y lo hago al instante. Hasta varias cosas seguidas."
+ },
+ {
+  "id": "v116-es-07-actividades",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Tus clases ahora son actividades con pomodoro: estudiar, trabajar o gym, con bloques de foco y descanso. Mientras te concentras, me callo. Y cada domingo te cuento cómo fue tu semana."
+ },
+ {
+  "id": "v116-es-08-estudio",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Modo estudio: mándame un PDF y te hago preguntas de examen, con nota al final. Y ya puedes pegar textos larguísimos, hasta código completo."
+ },
+ {
+  "id": "v116-es-09-juegos",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Más juegos: Tetris, Pinball, Ahorcado, Rompe-muros, Vuelo neón y Sudoku mini, todo ordenado en secciones."
+ },
+ {
+  "id": "v116-es-10-noticias",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Noticias a tu gusto: elige temas como anime, videojuegos o K-pop, y tus fuentes favoritas. O pídeme: Capri, noticias de anime."
+ },
+ {
+  "id": "v116-es-11-extras",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Además: modo Zen para soltar el celular, widgets de sueño y de pomodoro, y me hago a un lado cuando abres la app de tu banco."
+ },
+ {
+  "id": "v116-es-12-arreglos",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "También arreglé lo importante: gasto menos batería, ya no desaparezco ni me abro sola, y los audífonos con micrófono por fin se oyen bien."
+ },
+ {
+  "id": "v116-es-13-cta",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Actualiza ya. Es gratis, y lo encuentras en la web de Capri."
+ },
+ {
+  "id": "v116-es-14-follow",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Sígueme para no perderte nada. ¡Nos vemos en Night City!"
+ },
+ {
+  "id": "v116-en-01-intro",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Hey choom! Capri one point sixteen is here, on Android, PC and iPhone. And it's packed."
+ },
+ {
+  "id": "v116-en-02-interfaz",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "The first thing you'll notice: everything feels new. My red bolt crosses between screens, and the bottom bar slides and rises under your finger."
+ },
+ {
+  "id": "v116-en-03-conversaciones",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "At last, multiple conversations. Make as many as you want, each with its own history, nothing mixed up. Pin them, sort them into folders, or export them."
+ },
+ {
+  "id": "v116-en-04-recap",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Say hi to Your recap: our year together in slides. How many days we've been together, how much we've talked and what we played. Ready to share."
+ },
+ {
+  "id": "v116-en-05-voz",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "My voice is now immersive. When I see your screen, I sound scared, sad or happy depending on what's happening. And if you want, I talk as if I were real."
+ },
+ {
+  "id": "v116-en-06-asistente",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "And I'm more useful: say volume to fifty, how much battery is left, or open wifi, and I do it instantly. Even several things in a row."
+ },
+ {
+  "id": "v116-en-07-actividades",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Your classes are now activities with pomodoro: study, work or gym, with focus and break blocks. While you focus, I stay quiet. And every Sunday I tell you how your week went."
+ },
+ {
+  "id": "v116-en-08-estudio",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Study mode: send me a PDF and I'll quiz you like an exam, with a grade at the end. And you can now paste really long texts, even full code."
+ },
+ {
+  "id": "v116-en-09-juegos",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "More games: Tetris, Pinball, Hangman, Brick breaker, Neon flight and Mini sudoku, all sorted into sections."
+ },
+ {
+  "id": "v116-en-10-noticias",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "News your way: pick topics like anime, video games or K-pop, and your favorite sources. Or just ask me: Capri, anime news."
+ },
+ {
+  "id": "v116-en-11-extras",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Plus: Zen mode to put your phone down, sleep and pomodoro widgets, and I step aside when you open your bank app."
+ },
+ {
+  "id": "v116-en-12-arreglos",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "I also fixed what matters: I use less battery, I no longer vanish or open by myself, and headsets with a mic finally sound right."
+ },
+ {
+  "id": "v116-en-13-cta",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Update now. It's free, and you'll find it on Capri's website."
+ },
+ {
+  "id": "v116-en-14-follow",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "Follow me so you don't miss anything. See you in Night City!"
+ }
+]
