@@ -158,25 +158,68 @@ enum RecapStore {
         return best
     }
 
-    /// Todas las cifras ya calculadas, con las claves de Recap.snapshot. La página añade «name» y «speak».
+    /// Lo que Capri ya guardaba antes de que existieran los contadores (1.16.1, como Recap.snapshot en Android).
+    /// Se lee ANTES de tomar `lock`: addChat llama a bump(), que lo toma, así que leer dentro se trabaría.
+    private struct Existing {
+        var chatAts: [Double] = []     // la fecha (ms) de cada mensaje del chat guardado
+        var said = 0                   // mensajes tuyos en la memoria de conversación (las veces que hablamos)
+        var convCount = 0              // conversaciones, sin el Chat principal
+        var facts: [String] = []       // lo que recuerda de ti (memory.json «facts»), en el orden guardado
+    }
+
+    private static func existing() -> Existing {
+        var out = Existing()
+        out.chatAts = BridgeStorage.chatLog().compactMap { entry -> Double? in
+            let at = (entry["at"] as? NSNumber)?.doubleValue ?? 0
+            return at > 0 ? at : nil
+        }
+        let memory = BridgeStorage.loadMemory() ?? [:]
+        let history = memory["history"] as? [[String: Any]] ?? []
+        out.said = history.filter { ($0["role"] as? String) == "user" }.count
+        out.facts = (memory["facts"] as? [Any] ?? []).compactMap { $0 as? String }.filter { !$0.isEmpty }
+        // Conversations.kt guarda el archivo en Application Support/capri/conversations.json (sin MainActor aquí).
+        if let data = BridgeStorage.readData("conversations.json"),
+           let file = try? JSONDecoder().decode(ConvFile.self, from: data) {
+            out.convCount = file.items.filter { $0.id != "main" }.count
+        }
+        return out
+    }
+
+    /// Lo que se dice de un dato: sin saltos ni espacios dobles, y no más de 120 letras (como Recap.snapshot).
+    static func factText(_ raw: String) -> String {
+        raw.components(separatedBy: .whitespacesAndNewlines)
+            .filter { !$0.isEmpty }
+            .joined(separator: " ")
+            .prefix(120)
+            .trimmingCharacters(in: .whitespaces)
+    }
+
+    /// Todas las cifras ya calculadas, con las claves de Recap.snapshot. La página añade «name», «callName»,
+    /// «muted» y «speak» (RecapPage.setUp). «facts» son hasta 3 datos, y «factsCount» cuántos hay en total.
     static func snapshot(now: Date = Date(), defaults: UserDefaults = .standard) -> [String: Any] {
+        let old = existing()
         lock.lock()
         defer { lock.unlock() }
         ensureFirst(defaults, now: now, version: appVersion)
-        let first = defaults.double(forKey: key("first"))
-        let list = days(defaults)
+        // Los días y la primera vez también salen de las fechas del chat guardado (sin escribirlas).
+        let chatDays = Set(old.chatAts.map { localDays.string(from: Date(timeIntervalSince1970: $0 / 1000)) })
+        let chatFirst = old.chatAts.min()
+        let stored = defaults.double(forKey: key("first"))
+        let first = min(stored, chatFirst ?? Double.greatestFiniteMagnitude)
+        let list = Array(Set(days(defaults)).union(chatDays)).sorted()
         let best = defaults.dictionary(forKey: key("gameBest")) as? [String: Int] ?? [:]
         // El favorito: el que más veces, y con empate el de nombre menor (así siempre sale el mismo).
         let top = best.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }.first
         func total(_ name: String) -> Int {
             defaults.integer(forKey: key(name))
         }
+        let facts = old.facts.prefix(3).map { factText($0) }
         return [
             "daysTogether": Int((now.timeIntervalSince1970 * 1000 - first) / dayMs) + 1,
             "daysUsed": list.count,
             "streak": streak(list),
-            "chat": total("chat"),
-            "voice": total("voice"),
+            "chat": max(total("chat"), old.chatAts.count),
+            "voice": max(total("voice"), old.said),
             "pets": total("pets"),
             "games": total("games"),
             "topGame": top?.key ?? "",
@@ -184,10 +227,12 @@ enum RecapStore {
             "acts": total("acts"),
             "focusMin": total("focusMin"),
             "music": total("music"),
-            "convos": total("convos"),
+            "convos": max(total("convos"), old.convCount),
             "first": first,
             "since": defaults.string(forKey: key("since")) ?? "1.0",
             "version": appVersion,
+            "facts": facts,
+            "factsCount": old.facts.count,
         ]
     }
 }
