@@ -1,3 +1,4 @@
+import AVFoundation
 import CapriCore
 import Foundation
 import OSLog
@@ -17,29 +18,49 @@ enum RecapPage {
         let lang = BridgeLanguage.forHer(saved: cfg["lang"] as? String ?? "auto")
         let name = (cfg["userName"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         let speakOn = cfg["speak"] as? Bool ?? true
+        let clipsOn = cfg["voiceClips"] as? Bool ?? true
 
         // Abrir el recap cuenta como verlo (la campanita deja de mostrarlo).
         RecapStore.markSeen()
         session.text("info", PageInfo.json())
         var snapshot = RecapStore.snapshot()
         snapshot["name"] = name
+        snapshot["callName"] = name
+        // (1.16.1) «muted»: con el volumen multimedia en 0 no se oye nada; la página lo dice en la diapositiva.
+        snapshot["muted"] = outputMuted()
         snapshot["speak"] = speakOn
         session.text("recapSnapshot", JSONText.make(snapshot))
 
-        // Su frase de cada diapositiva: el texto de su paquete de voz (sin paquete o sin voz, la página muestra el suyo).
-        let phrases = speakOn ? RecapVoicePhrases.load() : [:]
-        session.lookup("recapSay", phrases) { args in
+        // Sus frases grabadas del recap (recap.*). Sin voz o sin clips, la página muestra su propio texto y no se dice nada.
+        let phrases = speakOn && clipsOn ? RecapVoicePhrases.load() : [:]
+        if speakOn && clipsOn {
+            ensureRecapPack(shortLanguage(lang), phrases: phrases)
+        }
+
+        // Su frase de cada diapositiva: el texto de su grabación (sin paquete, la página muestra el suyo).
+        session.lookup("recapSay", RecapVoicePhrases.table(phrases)) { args in
             let event = PageArgs.string(args, 0)
             let phraseLang = PageArgs.string(args, 1)
-            guard let text = phrases[event]?[phraseLang], !text.isEmpty else { return NSNull() }
+            guard let phrase = RecapVoicePhrases.find(event, in: phrases[shortLanguage(phraseLang)] ?? []) else {
+                return NSNull()
+            }
             await MainActor.run {
-                // Como Ears.say(kind = event): solo su grabación, nunca otra voz en su lugar.
-                VoiceHandlers.speaker.say(["text": text, "lang": phraseLang, "kind": "event", "id": "recap"])
+                // Como Ears.say(kind = answer, clipOnly): suena aunque el timbre esté en silencio, y solo su grabación;
+                // nunca otra voz en su lugar.
+                VoiceHandlers.speaker.say([
+                    "text": phrase.text,
+                    "lang": phraseLang,
+                    "kind": "answer",
+                    "id": "recap",
+                    "clip": phrase.id,
+                    "clipOnly": true,
+                ])
             }
             return NSNull()
         }
 
         // El nombre, con Fish, solo si Fish es la voz de sus respuestas (como CapriVoice.answerEngine en Android).
+        // La página lo pide solo en la diapositiva «know».
         session.reply("recapName", fishReady(lang: lang, cfg: cfg)) { args in
             let spoken = String(PageArgs.string(args, 0).trimmingCharacters(in: .whitespacesAndNewlines).prefix(40))
             let nameLang = PageArgs.string(args, 1)
@@ -113,7 +134,7 @@ enum RecapPage {
             return false
         }
         let key = BridgeStorage.open(text("fishKey") ?? "")
-        let base = String(lang.prefix { $0 != "-" }).lowercased()
+        let base = shortLanguage(lang)
         let voice = text("fishVoice")
             ?? CloudVoiceClient.capriVoices[base]
             ?? CloudVoiceClient.capriVoices["en"]
@@ -121,13 +142,96 @@ enum RecapPage {
             ?? ""
         return !key.isEmpty && !voice.isEmpty
     }
+
+    /// «es-MX» o «es» → «es» (el idioma corto de la página y de las frases).
+    static func shortLanguage(_ lang: String) -> String {
+        String(lang.prefix { $0 != "-" }).lowercased()
+    }
+
+    /// Si el volumen multimedia está en 0. iOS no da ese valor hasta que la sesión de audio está activa, así que se
+    /// activa (ambient, sin cortar la música de otras apps) antes de leerlo.
+    private static func outputMuted() -> Bool {
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        try? session.setActive(true)
+        return session.outputVolume == 0
+    }
+
+    private static let askLock = NSLock()
+    /// Los paquetes ya pedidos en esta ejecución: una sola descarga por paquete.
+    private static var asked = Set<String>()
+
+    /// (1.16.1, como CapriVoice.ensureRecap) Si el paquete de este idioma no trae sus frases recap.* y no es el fijado
+    /// (VoiceCatalog, 9.5.0), se descarga una vez, en segundo plano. Con el fijado ya instalado solo deja una línea en Diag.
+    private static func ensureRecapPack(_ short: String, phrases: [String: [RecapPhrase]]) {
+        guard (phrases[short] ?? []).isEmpty,
+              let pack = VoiceCatalog.packs.first(where: { shortLanguage($0.lang) == short }) else { return }
+        if installedLibrary(language: pack.lang)?.version == pack.version {
+            DiagLog.append(level: "W", text: "recap: el paquete \(pack.version) de \(short) no trae frases recap.*")
+            return
+        }
+        askLock.lock()
+        let fresh = asked.insert(pack.id).inserted
+        askLock.unlock()
+        guard fresh else { return }
+        DiagLog.append(level: "I", text: "recap: pido el paquete \(pack.version) de \(short) para sus frases")
+        Task.detached(priority: .utility) {
+            await RecapPage.fetchPack(pack)
+        }
+    }
+
+    /// Descarga el paquete del canal de voz, comprueba su SHA-256 e instala (como VoiceService.download).
+    private static func fetchPack(_ pack: VoicePack) async {
+        do {
+            guard let url = URL(string: VoiceCatalog.channel + "/" + pack.file) else { return }
+            let (tempURL, response) = try await URLSession.shared.download(from: url)
+            if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+                DiagLog.append(level: "W", text: "recap: la descarga del paquete \(pack.version) falló (HTTP \(http.statusCode))")
+                return
+            }
+            let root = VoiceHandlers.packRoot
+            let expected = pack.sha
+            _ = try await Task.detached(priority: .utility) {
+                try VoicePackManager(root: root).install(archive: tempURL, expectedSha256: expected)
+            }.value
+            DiagLog.append(level: "I", text: "recap: paquete \(pack.version) instalado")
+            await MainActor.run { VoiceHandlers.speaker.refreshPacks() }
+        } catch {
+            DiagLog.append(level: "W", text: "recap: no se pudo instalar el paquete \(pack.version): \(error.localizedDescription)")
+        }
+    }
+
+    /// La biblioteca instalada de un idioma («es-MX»), o nil.
+    private static func installedLibrary(language: String) -> VoiceClipLibrary? {
+        let root = VoiceHandlers.packRoot
+        for id in VoicePackManager(root: root).installedPacks() {
+            let directory = root.appendingPathComponent(id, isDirectory: true)
+            if let library = try? VoiceClipLibrary(directory: directory), library.language == language {
+                return library
+            }
+        }
+        return nil
+    }
 }
 
-/// Las frases grabadas del recap (eventId «recap.*») de los paquetes de voz instalados, por evento e idioma corto
-/// («es», «en»): el texto que dice cada grabación, como CapriVoice.catalog en Android.
+/// Una frase grabada del recap: su id de clip (para reproducir ESA grabación), su evento y sus palabras.
+struct RecapPhrase {
+    let id: String
+    let eventId: String
+    let text: String
+}
+
+/// Las frases grabadas del recap (eventId «recap.*») de los paquetes de voz instalados, por idioma corto («es», «en»),
+/// en el orden del paquete: como CapriVoice.catalog en Android.
 enum RecapVoicePhrases {
-    static func load() -> [String: [String: String]] {
-        var out: [String: [String: String]] = [:]
+    /// Los eventos que pide la página (recap-core.js): cada diapositiva con su frase.
+    static let pageEvents: [String] = [
+        "recap.intro_1", "recap.days", "recap.chat", "recap.voice", "recap.play", "recap.focus",
+        "recap.streak", "recap.share", "recap.growth",
+    ] + ["chat", "voice", "games", "focus", "music", "pets", "new"].map { "recap.persona_\($0)" }
+
+    static func load() -> [String: [RecapPhrase]] {
+        var out: [String: [RecapPhrase]] = [:]
         let root = VoiceHandlers.packRoot
         for id in VoicePackManager(root: root).installedPacks() {
             guard let library = try? VoiceClipLibrary(directory: root.appendingPathComponent(id, isDirectory: true)) else {
@@ -140,8 +244,24 @@ enum RecapVoicePhrases {
             default: continue
             }
             for clip in library.clips where clip.eventId.hasPrefix("recap.") && !clip.text.isEmpty {
-                if out[clip.eventId]?[short] == nil {
-                    out[clip.eventId, default: [:]][short] = clip.text
+                out[short, default: []].append(RecapPhrase(id: clip.id, eventId: clip.eventId, text: clip.text))
+            }
+        }
+        return out
+    }
+
+    /// La primera frase de un evento: el mismo (o «evento.algo», como Android) en esa lista.
+    static func find(_ event: String, in list: [RecapPhrase]) -> RecapPhrase? {
+        list.first { $0.eventId == event || $0.eventId.hasPrefix(event + ".") }
+    }
+
+    /// La tabla de la página: [evento][idioma] = las palabras de esa frase (lo que la página muestra).
+    static func table(_ phrases: [String: [RecapPhrase]]) -> [String: [String: String]] {
+        var out: [String: [String: String]] = [:]
+        for event in pageEvents {
+            for (short, list) in phrases {
+                if let phrase = find(event, in: list) {
+                    out[event, default: [:]][short] = phrase.text
                 }
             }
         }

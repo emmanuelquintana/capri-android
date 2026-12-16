@@ -277,8 +277,8 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
             playClip(id, kind: kind, match: match)
             return
         }
-        if kind == "event" {
-            // Una frase suya sin su grabación: no se lee en otra voz.
+        if kind == "event" || (request["clipOnly"] as? Bool) == true {
+            // Una frase suya sin su grabación: no se lee en otra voz (kind event, o clipOnly del recap).
             event(id, "VOICE_UNAVAILABLE", ["why": "noclip"])
             return
         }
