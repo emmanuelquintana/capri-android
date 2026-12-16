@@ -215,28 +215,48 @@ class PageActivity : Activity() {
 
         /** (1.16.0) Tu recap (recap.js): your numbers, the ones of this phone, and your name (for the slides). */
         @JavascriptInterface
-        fun recapSnapshot(): String = Recap.snapshot(this@PageActivity).put("name", CapriSettings.name(this@PageActivity)).toString()
+        fun recapSnapshot(): String {
+            val c = this@PageActivity
+            // (1.16.1) "muted": her voice can't be heard at all while the media volume is at 0 (the page says so)
+            val muted = runCatching { c.getSystemService(android.media.AudioManager::class.java)?.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) == 0 }.getOrDefault(false)
+            return Recap.snapshot(c)
+                .put("name", CapriSettings.name(c))
+                .put("callName", CapriSettings.name(c))
+                .put("muted", muted)
+                .toString()
+        }
 
-        /** (1.16.0) One of her recorded phrases for the recap (eventId recap.* in her pack, CapriVoice.catalog), said now
-         *  if she's on. Returns the phrase's words (the page shows those), or "" when her pack has no such phrase: then the
-         *  page shows its own text, and nothing is said. */
+        /** (1.16.0, 1.16.1) One of her recorded phrases for the recap (eventId recap.* in her pack, CapriVoice.catalog), said
+         *  now if she's on: as her own answer (kind "answer", so the ringer on silent doesn't stop it) and only as that
+         *  recording (clipOnly), never in another voice. Returns the phrase's words (the page shows those), or "" when her
+         *  pack has no such phrase: then the page shows its own text, and nothing is said. A missing pack is asked for once. */
         @JavascriptInterface
         fun recapSay(event: String, lang: String): String {
             val c = this@PageActivity
-            val ears = CapriService.current?.ears ?: return ""
             if (!Store(c).configFlag("speak", true)) return ""
             val tag = CapriVoice.voiceLang(lang) ?: return ""
-            val list = runCatching { CapriVoice.catalog(c).optJSONArray(tag) }.getOrNull() ?: return ""
+            val list = runCatching { CapriVoice.catalog(c).optJSONArray(tag) }.getOrNull()
             var clip: org.json.JSONObject? = null
-            for (i in 0 until list.length()) {
-                val o = list.optJSONObject(i) ?: continue
+            for (i in 0 until (list?.length() ?: 0)) {
+                val o = list?.optJSONObject(i) ?: continue
                 val e = o.optString("eventId")
                 if (e == event || e.startsWith("$event.")) { clip = o; break }
             }
-            val found = clip ?: return ""
+            val found = clip
+            if (found == null) {
+                Diag.add("I", "recap: her phrase $event isn't in her pack")
+                CapriVoice.ensureRecap(c, tag)
+                return ""
+            }
             val text = found.optString("text")
             if (text.isEmpty()) return ""
-            ears.say(text, lang, org.json.JSONObject().put("id", "recap").put("kind", "event").put("clip", found.optString("id")))
+            val ears = CapriService.current?.ears
+            if (ears == null) {
+                Diag.add("W", "recap: her voice isn't running (the app's service is off)")
+                return ""
+            }
+            ears.say(text, lang, org.json.JSONObject()
+                .put("id", "recap").put("kind", "answer").put("clip", found.optString("id")).put("clipOnly", true))
             return text
         }
 

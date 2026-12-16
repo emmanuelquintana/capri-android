@@ -905,6 +905,8 @@ class Ears(private val service: CapriService) {
         val tone = opts.optString("tone")
         val found = if (streaming || tone.isNotEmpty()) null else runCatching { CapriVoice.clipFor(service, lang, opts.optString("clip"), text) }.getOrNull()
         if (found != null) { if (kind == "event") phraseWhy("plays ${found.second.id}"); return@sayNow playClip(id, found.first, found.second) }
+        // (1.16.1, Tu recap) "clipOnly": one of her recorded phrases or nothing; a phrase is never read in another voice
+        if (opts.optBoolean("clipOnly")) return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "noclip") }
         // one of her phrases without its recording: she doesn't read it out in another voice
         if (kind == "event") { phraseWhy("noclip ${opts.optString("clip")}"); return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "noclip") } }
         // her new answers: in the voice you picked (the phone's, as before), or in writing only
