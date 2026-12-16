@@ -1,0 +1,49 @@
+name: Capturas del video 1.16
+
+# Solo en esta rama: abre la app en un emulador, captura lo nuevo de 1.16 en tamaño completo y lo deja en la rama (fishvid-out/shots).
+on:
+  push:
+    branches: [claude/project-thread-9qtdwm]
+    paths: ['tools/ci/video-shots.sh', '.github/workflows/video-shots.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew --no-daemon assembleGithubDebug
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          ram-size: 4096M
+          heap-size: 576M
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tools/ci/video-shots.sh
+      - name: Guardar en la rama
+        if: always()
+        run: |
+          mkdir -p fishvid-out/shots
+          cp vshots/* fishvid-out/shots/ 2>/dev/null || true
+          git config user.name emmanuelquintana
+          git config user.email 106701046+emmanuelquintana@users.noreply.github.com
+          git add fishvid-out && git commit -qm "capturas video [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull -q --no-rebase --no-edit && git push && break; sleep 5; done
