@@ -9,7 +9,7 @@
 
 export const WORDS_RECAP = {
   es: {
-    intro: { head: 'Tu tiempo con Capri', hi: 'Hola, {name}.', hiNone: 'Hola.', sub: 'Aquí va tu año con Capri, en unos segundos.' },
+    intro: { head: 'Tu tiempo con Capri', hi: 'Hola, {name}.', hiNone: 'Hola.', sub: 'Aquí va tu año con Capri, en unos segundos.', askTitle: '¿Cómo te llamo?', askHow: 'Dime cómo quieres que te llame. Lo guardo y te lo digo en tu recap.', askPlaceholder: 'Tu nombre', askOk: 'OK', askLater: 'Luego' },
     days: { head: { one: 'Llevamos {n} día juntos', other: 'Llevamos {n} días juntos' }, sub: { one: 'Me abriste en {n} día distinto.', other: 'Me abriste en {n} días distintos.' } },
     know: { head: { one: 'Recuerdo {n} cosa de ti', other: 'Recuerdo {n} cosas de ti' }, headNone: 'Así te conozco', call: 'Te llamo {name}.', noName: 'Aún no me has dicho cómo llamarte.', none: 'Todavía te estoy conociendo, cuéntame de ti.', fact: 'Recuerdo que {f}' },
     chat: { head: { one: 'Me escribiste {n} mensaje', other: 'Me escribiste {n} mensajes' }, sub: { one: 'Y me hablaste {v} vez.', other: 'Y me hablaste {v} veces.' }, convos: { one: 'Hemos abierto {c} conversación.', other: 'Hemos abierto {c} conversaciones.' }, onlyVoice: 'Y todavía no me has escrito.', none: 'Aún no hemos hablado por escrito', noneSub: '¿Empezamos? Te escucho.' },
@@ -40,7 +40,7 @@ export const WORDS_RECAP = {
     },
   },
   en: {
-    intro: { head: 'Your time with Capri', hi: 'Hi, {name}.', hiNone: 'Hi.', sub: 'Here\'s your year with Capri, in a few seconds.' },
+    intro: { head: 'Your time with Capri', hi: 'Hi, {name}.', hiNone: 'Hi.', sub: 'Here\'s your year with Capri, in a few seconds.', askTitle: 'What should I call you?', askHow: 'Tell me what you\'d like me to call you. I\'ll keep it and say it in your recap.', askPlaceholder: 'Your name', askOk: 'OK', askLater: 'Later' },
     days: { head: { one: 'We\'ve been together {n} day', other: 'We\'ve been together {n} days' }, sub: { one: 'You opened me on {n} different day.', other: 'You opened me on {n} different days.' } },
     know: { head: { one: 'I remember {n} thing about you', other: 'I remember {n} things about you' }, headNone: 'This is how I know you', call: 'I call you {name}.', noName: 'You haven\'t told me what to call you yet.', none: 'I\'m still getting to know you. Tell me about yourself.', fact: 'I remember that {f}' },
     chat: { head: { one: 'You wrote me {n} message', other: 'You wrote me {n} messages' }, sub: { one: 'And you talked to me {v} time.', other: 'And you talked to me {v} times.' }, convos: { one: 'We\'ve opened {c} conversation.', other: 'We\'ve opened {c} conversations.' }, onlyVoice: 'And you haven\'t written to me yet.', none: 'We haven\'t talked in writing yet', noneSub: 'Shall we start? I\'m listening.' },
@@ -71,7 +71,7 @@ export const WORDS_RECAP = {
     },
   },
   fr: {
-    intro: { head: 'Ton temps avec Capri', hi: 'Salut, {name}.', hiNone: 'Salut.', sub: 'Voici ton année avec Capri, en quelques secondes.' },
+    intro: { head: 'Ton temps avec Capri', hi: 'Salut, {name}.', hiNone: 'Salut.', sub: 'Voici ton année avec Capri, en quelques secondes.', askTitle: 'Comment je t’appelle ?', askHow: 'Dis-moi comment tu veux que je t’appelle. Je le garde et je le dis dans ton recap.', askPlaceholder: 'Ton prénom', askOk: 'OK', askLater: 'Plus tard' },
     days: { head: { one: 'On est ensemble depuis {n} jour', other: 'On est ensemble depuis {n} jours' }, sub: { one: 'Tu m\'as ouvert sur {n} jour différent.', other: 'Tu m\'as ouvert sur {n} jours différents.' } },
     know: { head: { one: 'Je me souviens de {n} chose sur toi', other: 'Je me souviens de {n} choses sur toi' }, headNone: 'Voilà comment je te connais', call: 'Je t\'appelle {name}.', noName: 'Tu ne m\'as pas encore dit comment t\'appeler.', none: 'Je fais encore connaissance avec toi. Parle-moi de toi.', fact: 'Je me souviens que {f}' },
     chat: { head: { one: 'Tu m\'as écrit {n} message', other: 'Tu m\'as écrit {n} messages' }, sub: { one: 'Et tu m\'as parlé {v} fois.', other: 'Et tu m\'as parlé {v} fois.' }, convos: { one: 'On a ouvert {c} conversation.', other: 'On a ouvert {c} conversations.' }, onlyVoice: 'Et tu ne m\'as pas encore écrit.', none: 'On ne s\'est pas encore écrit', noneSub: 'On commence ? Je t\'écoute.' },
@@ -102,7 +102,7 @@ export const WORDS_RECAP = {
     },
   },
   pt: {
-    intro: { head: 'Seu tempo com a Capri', hi: 'Oi, {name}.', hiNone: 'Oi.', sub: 'Aqui vai o seu ano com a Capri, em alguns segundos.' },
+    intro: { head: 'Seu tempo com a Capri', hi: 'Oi, {name}.', hiNone: 'Oi.', sub: 'Aqui vai o seu ano com a Capri, em alguns segundos.', askTitle: 'Como eu te chamo?', askHow: 'Me diga como você quer que eu te chame. Eu guardo e digo no seu recap.', askPlaceholder: 'Seu nome', askOk: 'OK', askLater: 'Depois' },
     days: { head: { one: 'Estamos juntos há {n} dia', other: 'Estamos juntos há {n} dias' }, sub: { one: 'Você me abriu em {n} dia diferente.', other: 'Você me abriu em {n} dias diferentes.' } },
     know: { head: { one: 'Eu lembro de {n} coisa sobre você', other: 'Eu lembro de {n} coisas sobre você' }, headNone: 'Assim eu te conheço', call: 'Eu te chamo de {name}.', noName: 'Você ainda não me disse como te chamar.', none: 'Ainda estou te conhecendo. Me conte sobre você.', fact: 'Eu lembro que {f}' },
     chat: { head: { one: 'Você me escreveu {n} mensagem', other: 'Você me escreveu {n} mensagens' }, sub: { one: 'E você me falou {v} vez.', other: 'E você me falou {v} vezes.' }, convos: { one: 'Abrimos {c} conversa.', other: 'Abrimos {c} conversas.' }, onlyVoice: 'E você ainda não me escreveu.', none: 'Ainda não conversamos por escrito', noneSub: 'Vamos começar? Estou ouvindo.' },
@@ -133,7 +133,7 @@ export const WORDS_RECAP = {
     },
   },
   ru: {
-    intro: { head: 'Твоё время с Capri', hi: 'Привет, {name}.', hiNone: 'Привет.', sub: 'Вот твой год с Capri, за несколько секунд.' },
+    intro: { head: 'Твоё время с Capri', hi: 'Привет, {name}.', hiNone: 'Привет.', sub: 'Вот твой год с Capri, за несколько секунд.', askTitle: 'Как мне тебя называть?', askHow: 'Скажи, как тебя называть. Я запомню и произнесу это в твоём рекапе.', askPlaceholder: 'Твоё имя', askOk: 'OK', askLater: 'Позже' },
     days: { head: { one: 'Мы вместе {n} день', few: 'Мы вместе {n} дня', many: 'Мы вместе {n} дней', other: 'Мы вместе {n} дней' }, sub: { one: 'Ты открывал меня в {n} разный день.', few: 'Ты открывал меня в {n} разных дня.', many: 'Ты открывал меня в {n} разных дней.', other: 'Ты открывал меня в {n} разных дней.' } },
     know: { head: { one: 'Я помню {n} вещь о тебе', few: 'Я помню {n} вещи о тебе', many: 'Я помню {n} вещей о тебе', other: 'Я помню {n} вещей о тебе' }, headNone: 'Вот как я тебя узнаю', call: 'Я зову тебя {name}.', noName: 'Ты ещё не сказал, как меня называть тебя.', none: 'Я ещё узнаю тебя. Расскажи о себе.', fact: 'Я помню, что {f}' },
     chat: { head: { one: 'Ты написал мне {n} сообщение', few: 'Ты написал мне {n} сообщения', many: 'Ты написал мне {n} сообщений', other: 'Ты написал мне {n} сообщений' }, sub: { one: 'И ты говорил со мной {v} раз.', few: 'И ты говорил со мной {v} раза.', many: 'И ты говорил со мной {v} раз.', other: 'И ты говорил со мной {v} раз.' }, convos: { one: 'Мы открыли {c} разговор.', few: 'Мы открыли {c} разговора.', many: 'Мы открыли {c} разговоров.', other: 'Мы открыли {c} разговоров.' }, onlyVoice: 'И ты ещё не писал мне.', none: 'Мы ещё не переписывались', noneSub: 'Начнём? Я слушаю.' },
@@ -164,7 +164,7 @@ export const WORDS_RECAP = {
     },
   },
   vi: {
-    intro: { head: 'Thời gian của bạn với Capri', hi: 'Chào {name}.', hiNone: 'Chào bạn.', sub: 'Đây là một năm của bạn với Capri, chỉ vài giây thôi.' },
+    intro: { head: 'Thời gian của bạn với Capri', hi: 'Chào {name}.', hiNone: 'Chào bạn.', sub: 'Đây là một năm của bạn với Capri, chỉ vài giây thôi.', askTitle: 'Mình gọi bạn là gì?', askHow: 'Cho mình biết nên gọi bạn thế nào. Mình sẽ nhớ và nói trong tổng kết của bạn.', askPlaceholder: 'Tên của bạn', askOk: 'OK', askLater: 'Để sau' },
     days: { head: { other: 'Chúng ta bên nhau {n} ngày' }, sub: { other: 'Bạn đã mở mình trong {n} ngày khác nhau.' } },
     know: { head: { other: 'Mình nhớ {n} điều về bạn' }, headNone: 'Đây là cách mình biết về bạn', call: 'Mình gọi bạn là {name}.', noName: 'Bạn chưa nói mình nên gọi bạn thế nào.', none: 'Mình vẫn đang làm quen với bạn. Kể mình nghe về bạn nhé.', fact: 'Mình nhớ rằng {f}' },
     chat: { head: { other: 'Bạn đã nhắn cho mình {n} tin' }, sub: { other: 'Và bạn đã nói chuyện với mình {v} lần.' }, convos: { other: 'Chúng ta đã mở {c} cuộc trò chuyện.' }, onlyVoice: 'Và bạn chưa nhắn tin cho mình.', none: 'Chúng ta chưa nhắn tin với nhau', noneSub: 'Bắt đầu nhé? Mình đang nghe đây.' },
@@ -195,7 +195,7 @@ export const WORDS_RECAP = {
     },
   },
   ja: {
-    intro: { head: 'Capriと過ごした時間', hi: '{name}、こんにちは。', hiNone: 'こんにちは。', sub: 'Capriと過ごした一年を、数秒でどうぞ。' },
+    intro: { head: 'Capriと過ごした時間', hi: '{name}、こんにちは。', hiNone: 'こんにちは。', sub: 'Capriと過ごした一年を、数秒でどうぞ。', askTitle: 'なんて呼ぼうか？', askHow: '呼び名を教えてね。覚えておいて、リキャップで呼ぶね。', askPlaceholder: '呼び名', askOk: 'OK', askLater: 'あとで' },
     days: { head: { other: '一緒に過ごして{n}日' }, sub: { other: '{n}日、Capriを開いてくれたね。' } },
     know: { head: { other: 'あなたのこと、{n}つ覚えてるよ' }, headNone: 'こうして、あなたを知っていくね', call: '{name}って呼ぶね。', noName: 'まだ、なんて呼べばいいか教えてもらってないね。', none: 'まだあなたを知っている途中。あなたのことを教えてね。', fact: '{f}って覚えてるよ' },
     chat: { head: { other: '{n}件のメッセージをくれたね' }, sub: { other: 'そして{v}回、話しかけてくれたね。' }, convos: { other: '{c}件の会話を開いたね。' }, onlyVoice: 'そして、まだ文字では書いてくれていないね。', none: 'まだ文字でおしゃべりしていないね', noneSub: '始めようか？聞いてるよ。' },
@@ -226,7 +226,7 @@ export const WORDS_RECAP = {
     },
   },
   de: {
-    intro: { head: 'Deine Zeit mit Capri', hi: 'Hallo, {name}.', hiNone: 'Hallo.', sub: 'Hier kommt dein Jahr mit Capri, in ein paar Sekunden.' },
+    intro: { head: 'Deine Zeit mit Capri', hi: 'Hallo, {name}.', hiNone: 'Hallo.', sub: 'Hier kommt dein Jahr mit Capri, in ein paar Sekunden.', askTitle: 'Wie soll ich dich nennen?', askHow: 'Sag mir, wie ich dich nennen soll. Ich merke es mir und sage es in deinem Recap.', askPlaceholder: 'Dein Name', askOk: 'OK', askLater: 'Später' },
     days: { head: { one: 'Wir sind {n} Tag zusammen', other: 'Wir sind {n} Tage zusammen' }, sub: { one: 'Du hast mich an {n} anderen Tag geöffnet.', other: 'Du hast mich an {n} verschiedenen Tagen geöffnet.' } },
     know: { head: { one: 'Ich erinnere mich an {n} Ding über dich', other: 'Ich erinnere mich an {n} Dinge über dich' }, headNone: 'So lerne ich dich kennen', call: 'Ich nenne dich {name}.', noName: 'Du hast mir noch nicht gesagt, wie ich dich nennen soll.', none: 'Ich lerne dich noch kennen. Erzähl mir von dir.', fact: 'Ich erinnere mich, dass {f}' },
     chat: { head: { one: 'Du hast mir {n} Nachricht geschrieben', other: 'Du hast mir {n} Nachrichten geschrieben' }, sub: { one: 'Und du hast {v} Mal mit mir geredet.', other: 'Und du hast {v} Mal mit mir geredet.' }, convos: { one: 'Wir haben {c} Gespräch begonnen.', other: 'Wir haben {c} Gespräche begonnen.' }, onlyVoice: 'Und du hast mir noch nicht geschrieben.', none: 'Wir haben noch nicht geschrieben', noneSub: 'Fangen wir an? Ich höre zu.' },
@@ -257,7 +257,7 @@ export const WORDS_RECAP = {
     },
   },
   it: {
-    intro: { head: 'Il tuo tempo con Capri', hi: 'Ciao, {name}.', hiNone: 'Ciao.', sub: 'Ecco il tuo anno con Capri, in pochi secondi.' },
+    intro: { head: 'Il tuo tempo con Capri', hi: 'Ciao, {name}.', hiNone: 'Ciao.', sub: 'Ecco il tuo anno con Capri, in pochi secondi.', askTitle: 'Come ti chiamo?', askHow: 'Dimmi come vuoi che ti chiami. Lo ricordo e te lo dico nel tuo recap.', askPlaceholder: 'Il tuo nome', askOk: 'OK', askLater: 'Dopo' },
     days: { head: { one: 'Siamo insieme da {n} giorno', other: 'Siamo insieme da {n} giorni' }, sub: { one: 'Mi hai aperta in {n} giorno diverso.', other: 'Mi hai aperta in {n} giorni diversi.' } },
     know: { head: { one: 'Mi ricordo {n} cosa di te', other: 'Mi ricordo {n} cose di te' }, headNone: 'Così ti conosco', call: 'Ti chiamo {name}.', noName: 'Non mi hai ancora detto come chiamarti.', none: 'Ti sto ancora conoscendo. Raccontami di te.', fact: 'Mi ricordo che {f}' },
     chat: { head: { one: 'Mi hai scritto {n} messaggio', other: 'Mi hai scritto {n} messaggi' }, sub: { one: 'E mi hai parlato {v} volta.', other: 'E mi hai parlato {v} volte.' }, convos: { one: 'Abbiamo aperto {c} conversazione.', other: 'Abbiamo aperto {c} conversazioni.' }, onlyVoice: 'E non mi hai ancora scritto.', none: 'Non abbiamo ancora chattato', noneSub: 'Cominciamo? Ti ascolto.' },
