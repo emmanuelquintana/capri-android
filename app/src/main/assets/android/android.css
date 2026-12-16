@@ -1006,3 +1006,6 @@ body.is-quake { animation: capri-quake 420ms linear; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* line icons (icons.js): inline, same baseline as the text */
+.ci{display:inline-block;vertical-align:-3px;}

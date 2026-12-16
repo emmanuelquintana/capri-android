@@ -10,6 +10,7 @@ import android.provider.Settings
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.text.style.ImageSpan
 import android.text.TextPaint
 import android.text.style.MetricAffectingSpan
 import android.view.Gravity
@@ -683,7 +684,11 @@ class MainActivity : Activity() {
         // diga DONAR y abra el popup con el link de donar")
         addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
         // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
-        if (BuildConfig.DONATE) addView(ui.button("♥ " + getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }, ui.block(8))
+        if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
+            // the heart is a drawn icon on the button's left, not a glyph in its text
+            compoundDrawablePadding = ui.dpi(8)
+            setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
+        }, ui.block(8))
         // (1.12.0, Emma: "añade lo de seguir al tiktok al inicio abajo de donar")
         addView(ui.button(getString(R.string.community_tiktok) + " ↗", Ui.Kind.LINE) { openLink(TIKTOK) }, ui.block(8))
         // (1.12.0, Emma: "añade también mi Twitter")
@@ -846,7 +851,7 @@ class MainActivity : Activity() {
         Bell.markSeen(this, emptyList(), news, null)
         refreshBell()
         val dialog = android.app.Dialog(this)
-        val close = ui.text("✕", 18f, Hud.PAPER_2, ui.mono).apply {
+        val close = ui.iconText("close", Hud.PAPER_2, 18f).apply {
             setPadding(ui.dpi(12), ui.dpi(4), ui.dpi(4), ui.dpi(4))
             contentDescription = getString(android.R.string.cancel)
             isClickable = true
@@ -908,8 +913,9 @@ class MainActivity : Activity() {
         val clean = item.replace("`", "")
         val m = Regex("^\\*\\*(.+?)\\*\\*\\s*(.*)$", RegexOption.DOT_MATCHES_ALL).find(clean)
         val plain = { t: String -> t.replace("*", "") } // *italics* and any ** left: just the words
-        val s = SpannableStringBuilder("✦ ")
-        s.setSpan(ForegroundColorSpan(if (fresh) Hud.MANE else Hud.PAPER_3), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        // the spark is a drawn icon over the first character (an ImageSpan), not a glyph
+        val s = SpannableStringBuilder("  ")
+        s.setSpan(ImageSpan(ui.glyph("sparkle", if (fresh) Hud.MANE else Hud.PAPER_3, 14f), ImageSpan.ALIGN_BASELINE), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         if (m != null) {
             val start = s.length
             s.append(plain(m.groupValues[1]))
@@ -2645,11 +2651,12 @@ class MainActivity : Activity() {
                     tts.voice = v
                     tts.speak(getString(R.string.voice_phone_sample), android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "probe")
                 }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-                row.addView(ui.button("✓", Ui.Kind.GREEN) {
+                row.addView(ui.button("", Ui.Kind.GREEN) {
                     CapriSettings.set(this, key, v.name)
                     dialog.dismiss()
                     Toast.makeText(this, R.string.voice_phone_saved, Toast.LENGTH_SHORT).show()
-                }, LinearLayout.LayoutParams(ui.dpi(56), WRAP_CONTENT).apply { leftMargin = ui.dpi(8) })
+                }.apply { setCompoundDrawables(ui.glyph("check", currentTextColor, 20f), null, null, null) },
+                    LinearLayout.LayoutParams(ui.dpi(56), WRAP_CONTENT).apply { leftMargin = ui.dpi(8) })
                 list.addView(row, ui.block(8))
             }
             val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
@@ -3609,7 +3616,7 @@ class MainActivity : Activity() {
             contentDescription = getString(R.string.search_hint)
             setOnFocusChangeListener { _, focus -> if (focus) searchIndex = null } // (dynamic cards: indexed afresh each time)
         }
-        val clear = ui.text("✕", 16f, Hud.PAPER_2, ui.mono).apply {
+        val clear = ui.iconText("close", Hud.PAPER_2, 16f).apply {
             visibility = View.GONE
             setPadding(ui.dpi(12), ui.dpi(6), ui.dpi(4), ui.dpi(6))
             contentDescription = getString(android.R.string.cancel)
@@ -3617,7 +3624,7 @@ class MainActivity : Activity() {
         }
         // (1.15.0) the right side is the campanita's (the field stops before it)
         searchBar = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(64), ui.dpi(4)) }
-        searchBar.addView(ui.text("⌕", 22f, Hud.YELLOW, ui.head).apply { setPadding(0, 0, ui.dpi(10), 0) })
+        searchBar.addView(ui.iconText("search", Hud.YELLOW, 22f).apply { setPadding(0, 0, ui.dpi(10), 0) })
         searchBar.addView(searchField, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         searchBar.addView(clear)
         searchList = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(10), ui.dpi(20), ui.dpi(110)) }
@@ -4434,7 +4441,7 @@ class MainActivity : Activity() {
         for (fact in facts) {
             val row = ui.row()
             row.addView(ui.text("• $fact", 13f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-            row.addView(ui.text("✕", 15f, Hud.RED, ui.mono).apply {
+            row.addView(ui.iconText("close", Hud.RED, 15f).apply {
                 setPadding(ui.dpi(14), ui.dpi(6), ui.dpi(4), ui.dpi(6))
                 contentDescription = getString(R.string.settings_memory_forget_one)
                 setOnClickListener {

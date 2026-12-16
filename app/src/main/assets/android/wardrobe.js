@@ -13,6 +13,7 @@
 
 import { FACES } from '../capri/src/renderer/js/panel.js';
 import { bothArms } from './arms.js';
+import './icons.js';
 import { FX_IDS, FX_NAMES, communityFx, drawSample, fxLayer, loadCommunityFx } from './wardrobe-fx.js';
 
 const WARDROBE = new URL('../capri/assets/capri/wardrobe/', import.meta.url).href; // (from her page and from the app's closet.html)
@@ -806,7 +807,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
       if (locked) {
         const tag = document.createElement('span');
         tag.className = 'wardrobe__lock';
-        tag.textContent = `🔒 ${locked}`;
+        tag.replaceChildren(CapriIcons.el('lock', 12), ` ${locked}`);
         b.append(tag);
       } else b.addEventListener('click', click);
       return b;

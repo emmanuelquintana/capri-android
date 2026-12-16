@@ -46,6 +46,17 @@ class Ui(private val a: Activity) {
         typeface = face
     }
 
+    /** A line icon as a drawable, for a text view's compound drawable or an ImageSpan (the glyphs that were icons). */
+    fun glyph(kind: String, color: Int, size: Float = 18f): Icon = Icon(kind, color).apply {
+        px = dp(size).toInt()
+        setBounds(0, 0, px, px)
+    }
+
+    /** An icon-only button: no text, the line icon as its drawable (her camera, clip, search, send...). */
+    fun iconText(kind: String, color: Int, size: Float = 18f): TextView = text("", 18f, color, head).apply {
+        setCompoundDrawables(glyph(kind, color, size), null, null, null)
+    }
+
     /** "// SECTION" in cyan mono, the way her panels label things. */
     fun label(t: String, color: Int = Hud.GREEN) = text("// " + t.uppercase(), 12f, color, mono).apply { letterSpacing = 0.12f }
 
@@ -250,8 +261,19 @@ class Ui(private val a: Activity) {
         private val p = Paint(Paint.ANTI_ALIAS_FLAG)
         private val path = Path()
 
+        /** Its size in pixels when it's a compound drawable (the bar's icons take their view's size instead). */
+        var px = -1
+        override fun getIntrinsicWidth() = px
+        override fun getIntrinsicHeight() = px
+
+        /** The line icons of icons-spec.md: drawn on a 24-unit grid, a thin round stroke, no fill (the help dot aside). */
+        private val grid = setOf(
+            "camera", "clip", "search", "clapper", "help", "send", "mic", "plus", "close", "check",
+            "pin", "edit", "trash", "folder", "heart", "sparkle", "bell")
+
         override fun draw(c: Canvas) {
             val b = RectF(bounds)
+            if (kind in grid) { drawGrid(c, b); return }
             val s = minOf(b.width(), b.height())
             val cx = b.centerX()
             val cy = b.centerY()
@@ -281,16 +303,6 @@ class Ui(private val a: Activity) {
                     path.reset()
                     path.moveTo(cx - s * 0.15f, cy); path.lineTo(cx - s * 0.03f, cy + s * 0.12f); path.lineTo(cx + s * 0.17f, cy - s * 0.1f)
                     c.drawPath(path, p)
-                }
-                "mic" -> {
-                    p.style = Paint.Style.STROKE
-                    p.strokeWidth = s * 0.1f
-                    p.strokeCap = Paint.Cap.SQUARE
-                    val w = s * 0.14f
-                    c.drawRoundRect(cx - w, cy - s * 0.44f, cx + w, cy + s * 0.08f, w, w, p)
-                    c.drawArc(cx - s * 0.3f, cy - s * 0.3f, cx + s * 0.3f, cy + s * 0.22f, 20f, 140f, false, p)
-                    c.drawLine(cx, cy + s * 0.22f, cx, cy + s * 0.42f, p)
-                    c.drawLine(cx - s * 0.16f, cy + s * 0.42f, cx + s * 0.16f, cy + s * 0.42f, p)
                 }
                 "people" -> { // two heads and shoulders: the community
                     p.style = Paint.Style.STROKE
@@ -415,13 +427,6 @@ class Ui(private val a: Activity) {
                     p.style = Paint.Style.FILL
                     c.drawCircle(cx, cy + s * 0.25f, s * 0.05f, p)
                 }
-                "bell" -> { // (1.15.0) the campanita of what's new: a bell with its clapper
-                    p.style = Paint.Style.FILL
-                    c.drawArc(RectF(cx - s * 0.32f, cy - s * 0.38f, cx + s * 0.32f, cy + s * 0.26f), 180f, 180f, true, p)
-                    c.drawRect(cx - s * 0.32f, cy - s * 0.06f, cx + s * 0.32f, cy + s * 0.22f, p)
-                    c.drawRoundRect(RectF(cx - s * 0.42f, cy + s * 0.18f, cx + s * 0.42f, cy + s * 0.28f), s * 0.05f, s * 0.05f, p)
-                    c.drawCircle(cx, cy + s * 0.40f, s * 0.08f, p)
-                }
                 else -> { // sliders
                     p.style = Paint.Style.FILL
                     val h = s * 0.08f
@@ -432,6 +437,126 @@ class Ui(private val a: Activity) {
                     }
                 }
             }
+        }
+
+        /** A polyline (or closed shape) through the given x, y pairs, in grid units. */
+        private fun poly(c: Canvas, close: Boolean, vararg xy: Float) {
+            path.reset()
+            path.moveTo(xy[0], xy[1])
+            for (i in 2 until xy.size step 2) path.lineTo(xy[i], xy[i + 1])
+            if (close) path.close()
+            c.drawPath(path, p)
+        }
+
+        /** The icons-spec drawings: the 24-unit grid scaled to the icon, a round stroke of 0.09 × the side, no fill. */
+        private fun drawGrid(c: Canvas, b: RectF) {
+            val s = minOf(b.width(), b.height())
+            c.save()
+            c.translate(b.centerX() - s / 2, b.centerY() - s / 2)
+            c.scale(s / 24f, s / 24f)
+            p.color = color
+            p.style = Paint.Style.STROKE
+            p.strokeWidth = 24f * 0.09f
+            p.strokeCap = Paint.Cap.ROUND
+            p.strokeJoin = Paint.Join.ROUND
+            when (kind) {
+                "camera" -> {
+                    poly(c, true, 4f, 8f, 7f, 8f, 8.5f, 5.5f, 15.5f, 5.5f, 17f, 8f, 20f, 8f, 20f, 19f, 4f, 19f)
+                    c.drawCircle(12f, 13f, 3.2f, p)
+                }
+                "clip" -> {
+                    path.reset()
+                    path.moveTo(20f, 11.5f)
+                    path.lineTo(12.2f, 19.3f)
+                    path.arcTo(RectF(4.475f, 11.575f, 13.525f, 20.625f), 45f, 180f, false)
+                    path.lineTo(13.8f, 4.9f)
+                    path.arcTo(RectF(12.91f, 4.01f, 18.99f, 10.09f), 225f, 180f, false)
+                    path.lineTo(10.1f, 17.2f)
+                    path.arcTo(RectF(7.7f, 14.5f, 10.7f, 17.5f), 53f, 164f, false)
+                    path.lineTo(15.1f, 8f)
+                    c.drawPath(path, p)
+                }
+                "search" -> {
+                    c.drawCircle(10.5f, 10.5f, 5.5f, p)
+                    poly(c, false, 14.6f, 14.6f, 20f, 20f)
+                }
+                "clapper" -> {
+                    poly(c, true, 4f, 10f, 20f, 10f, 20f, 19f, 4f, 19f)
+                    poly(c, false, 4f, 10f, 5.5f, 5.5f, 20f, 8f, 19.6f, 10f)
+                    poly(c, false, 8.7f, 6.3f, 10.7f, 9.8f)
+                    poly(c, false, 13.4f, 7.1f, 15.4f, 10.4f)
+                }
+                "help" -> {
+                    c.drawCircle(12f, 12f, 8.5f, p)
+                    path.reset()
+                    path.moveTo(9.6f, 9.7f)
+                    path.arcTo(RectF(9.6f, 7.16f, 14.6f, 12.16f), 179f, 245f, false)
+                    path.cubicTo(12.4f, 12.4f, 12f, 12.9f, 12f, 13.9f)
+                    c.drawPath(path, p)
+                    p.style = Paint.Style.FILL // the dot is the one filled piece
+                    c.drawCircle(12f, 17f, 0.7f, p)
+                }
+                "send" -> {
+                    poly(c, true, 4f, 12f, 20f, 4f, 15.5f, 20f, 11.5f, 13.5f)
+                    poly(c, false, 11.5f, 13.5f, 20f, 4f)
+                }
+                "mic" -> {
+                    c.drawRoundRect(9f, 3.5f, 15f, 13.5f, 3f, 3f, p)
+                    path.reset()
+                    path.moveTo(5.5f, 11.5f)
+                    path.arcTo(RectF(5.5f, 5f, 18.5f, 18f), 180f, -180f, false)
+                    c.drawPath(path, p)
+                    poly(c, false, 12f, 18f, 12f, 21f)
+                    poly(c, false, 9f, 21f, 15f, 21f)
+                }
+                "plus" -> {
+                    poly(c, false, 12f, 5f, 12f, 19f)
+                    poly(c, false, 5f, 12f, 19f, 12f)
+                }
+                "close" -> {
+                    poly(c, false, 6f, 6f, 18f, 18f)
+                    poly(c, false, 18f, 6f, 6f, 18f)
+                }
+                "check" -> poly(c, false, 5f, 12.5f, 9.5f, 17f, 19f, 7.5f)
+                "pin" -> {
+                    poly(c, true, 9f, 4f, 15f, 4f, 14f, 10f, 17f, 13f, 7f, 13f, 10f, 10f)
+                    poly(c, false, 12f, 13f, 12f, 20f)
+                }
+                "edit" -> poly(c, true, 4f, 20f, 5f, 16f, 16f, 5f, 19f, 8f, 8f, 19f)
+                "trash" -> {
+                    poly(c, false, 5f, 7f, 19f, 7f)
+                    poly(c, false, 9f, 7f, 9f, 4.5f, 15f, 4.5f, 15f, 7f)
+                    poly(c, false, 7f, 7f, 8f, 20f, 16f, 20f, 17f, 7f)
+                }
+                "folder" -> poly(c, true, 3.5f, 6.5f, 9.5f, 6.5f, 11.5f, 9f, 20.5f, 9f, 20.5f, 19f, 3.5f, 19f)
+                "heart" -> {
+                    path.reset()
+                    path.moveTo(12f, 20f)
+                    path.cubicTo(12f, 20f, 4f, 14.8f, 4f, 9.5f)
+                    path.arcTo(RectF(4f, 5.19f, 12.4f, 13.59f), 178.5f, 156.3f, false)
+                    path.arcTo(RectF(11.6f, 5.19f, 20f, 13.59f), 205.2f, 156.3f, false)
+                    path.cubicTo(20f, 14.8f, 12f, 20f, 12f, 20f)
+                    path.close()
+                    c.drawPath(path, p)
+                }
+                "sparkle" -> poly(c, true, 12f, 3.5f, 13.8f, 10.2f, 20.5f, 12f, 13.8f, 13.8f, 12f, 20.5f, 10.2f, 13.8f, 3.5f, 12f, 10.2f, 10.2f)
+                "bell" -> { // outline: the campanita of what's new, and the notifications
+                    path.reset()
+                    path.moveTo(6f, 16f)
+                    path.lineTo(6f, 11f)
+                    path.arcTo(RectF(6f, 5f, 18f, 17f), 180f, 180f, false)
+                    path.lineTo(18f, 16f)
+                    path.lineTo(20f, 18f)
+                    path.lineTo(4f, 18f)
+                    path.close()
+                    c.drawPath(path, p)
+                    path.reset()
+                    path.moveTo(10f, 20f)
+                    path.arcTo(RectF(10f, 18f, 14f, 22f), 180f, -180f, false)
+                    c.drawPath(path, p)
+                }
+            }
+            c.restore()
         }
 
         override fun setAlpha(alpha: Int) {}

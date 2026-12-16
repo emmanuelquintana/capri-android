@@ -10,6 +10,7 @@ import { bothArms } from './arms.js';
 // (answered by window.__capriSkinDone(id, error)), skinDrop(id), device(), test() (a beta: also the
 // store's test skins).
 import { textIn } from './wardrobe.js';
+import './icons.js'; // line icons (the heart, the arrow out, the pen, the sparkle, the check)
 // (1.15.0, Emma: «que también puedan generar efectos… su sección en la tienda») the second tab: the effects the community
 // made (/api/effects). Same store, same way: a recipe (never code) drawn here, moving, with its credits and hearts. Added
 // it's kept as a recipe (Kotlin: fxAdd, fxList, fxDrop) and it's in her wardrobe under «De la comunidad».
@@ -71,7 +72,7 @@ export function store({ bridge, closet, lang }) {
   const opener = document.createElement('button');
   opener.type = 'button';
   opener.id = 'store-open';
-  opener.textContent = `♥ ${w.open}`;
+  opener.replaceChildren(CapriIcons.el('heart', 16), ` ${w.open}`);
   opener.addEventListener('click', open);
 
   const panel = document.createElement('section');
@@ -98,7 +99,7 @@ export function store({ bridge, closet, lang }) {
   panel.querySelector('.store__note').textContent = w.note;
   // (1.13.0) sending a skin is a form on her website (it reaches Emma's panel; she only approves)
   const submit = panel.querySelector('.store__submit');
-  submit.textContent = `${w.submit} ↗`;
+  submit.replaceChildren(`${w.submit} `, CapriIcons.el('external', 14));
   submit.addEventListener('click', () => {
     const l = ['es', 'en', 'pt', 'fr'].includes(lang) ? lang : 'en';
     try { bridge?.openUrl?.(`${SITE}/${tab === 'fx' ? 'efectos' : 'skins'}/subir?lang=${l}`); } catch {}
@@ -213,7 +214,7 @@ export function store({ bridge, closet, lang }) {
     }
     const fx = tab === 'fx';
     panel.querySelector('.store__note').textContent = fx ? fxw.note : w.note;
-    submit.textContent = `${fx ? fxw.create : w.submit} ↗`;
+    submit.replaceChildren(`${fx ? fxw.create : w.submit} `, CapriIcons.el('external', 14));
     refreshBtn.hidden = fx; // (refreshing is for her skins)
   }
   // (1.15.0) the effects are moved on screen only while the store is open, and only the ones in view
@@ -284,7 +285,8 @@ export function store({ bridge, closet, lang }) {
     if (open1) showDetail(open1);
   }
 
-  const howText = (s) => (s.method === 'mano' ? `✎ ${w.mano}` : `✦ ${w.ia}`);
+  // the tag: a pen for a skin drawn by hand, a sparkle for one made with AI (a line icon, then its word)
+  const howText = (s) => [CapriIcons.el(s.method === 'mano' ? 'edit' : 'sparkle', 12), ` ${s.method === 'mano' ? w.mano : w.ia}`];
   // what she has on now, in the tab's own terms: her outfit, or her effect
   const wornNow = () => (tab === 'fx' ? closet?.look?.().fx : closet?.look?.().outfit);
   const catName = (s) => cats.find((c) => c.id === (s.category || 'otros'))?.name || '';
@@ -296,7 +298,7 @@ export function store({ bridge, closet, lang }) {
     const paint = () => {
       heart.classList.toggle('is-on', !!s.mine);
       heart.classList.toggle('is-off', !votes);
-      heart.textContent = `${s.mine ? '♥' : '♡'} ${s.hearts || 0}`;
+      heart.replaceChildren(CapriIcons.el('heart', 14, { fill: !!s.mine }), ` ${s.hearts || 0}`);
       heart.setAttribute('aria-label', `${s.hearts || 0} ${w.hearts}`);
       heart.setAttribute('aria-pressed', String(!!s.mine));
     };
@@ -337,7 +339,7 @@ export function store({ bridge, closet, lang }) {
     if (busy.has(s.id)) row.append(button(w.adding, null, true, 'is-main'));
     else if (!added) row.append(button(w.add, () => add(s), false, 'is-main'));
     else {
-      row.append(worn ? button(`✓ ${w.worn}`, null, true) : button(w.wear, () => wear(s), false, 'is-main'));
+      row.append(worn ? withIcon(button(w.worn, null, true), 'check') : button(w.wear, () => wear(s), false, 'is-main'));
       row.append(button(w.drop, () => drop(s)));
     }
     return row;
@@ -429,7 +431,7 @@ export function store({ bridge, closet, lang }) {
     if (added) {
       const tag = document.createElement('span');
       tag.className = 'store__tag';
-      tag.textContent = worn ? `✓ ${w.worn}` : '✓';
+      tag.replaceChildren(CapriIcons.el('check', 14), ...(worn ? [` ${w.worn}`] : []));
       frame.append(tag);
     }
     const name = document.createElement('h3');
@@ -440,7 +442,7 @@ export function store({ bridge, closet, lang }) {
     by.textContent = `${w.by} ${s.author || '?'}`;
     const how = document.createElement('span');
     how.className = `store__how is-${s.method === 'mano' ? 'mano' : 'ia'}`;
-    how.textContent = howText(s);
+    how.replaceChildren(...howText(s));
     const foot = document.createElement('div');
     foot.className = 'store__foot';
     foot.append(...(tab === 'fx' ? [] : [how]), heartButton(s)); // (an effect has no «1 mano / 2 manos»)
@@ -488,7 +490,7 @@ export function store({ bridge, closet, lang }) {
     tags.className = 'store__tags';
     const how = document.createElement('span');
     how.className = `store__how is-${s.method === 'mano' ? 'mano' : 'ia'}`;
-    how.textContent = howText(s);
+    how.replaceChildren(...howText(s));
     if (tab !== 'fx') tags.append(how);
     if (catName(s)) {
       const c = document.createElement('span');
@@ -521,6 +523,10 @@ export function store({ bridge, closet, lang }) {
     sheet.hidden = true;
   }
 
+  function withIcon(b, name) {
+    b.prepend(CapriIcons.el(name, 14), ' ');
+    return b;
+  }
   function button(label, click, disabled = false, cls = '') {
     const b = document.createElement('button');
     b.type = 'button';

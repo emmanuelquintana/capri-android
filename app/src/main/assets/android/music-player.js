@@ -1,4 +1,5 @@
 import { musicLink } from './music-link.js';
+import './icons.js'; // line icons for the buttons (icons.js)
 // Shared by Android's music page and the desktop panel. The host owns the library and playback.
 export const GUIDE = {
   es: ['Cómo conectar Spotify', '1. Entra al panel de Spotify for Developers y crea una app.', '2. En Redirect URIs agrega esta dirección y guarda los cambios.', '3. Copia el Client ID de tu app, pégalo abajo y autoriza a Capri.', 'Abrir panel de Spotify', 'Copiar dirección', 'Copiada', 'Tu cuenta necesita Spotify Premium. En modo de desarrollo, agrega las cuentas de prueba en Users and Access. Abre Spotify en el dispositivo donde quieres escuchar.'],
@@ -268,7 +269,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const title = create('h2', t.title, 'title');
   const live = create('p', '', 'music-live');
   heading.append(title, live);
-  const searchToggle = create('button', '⌕', 'music-search-toggle');
+  const searchToggle = create('button', '', 'music-search-toggle');
+  searchToggle.innerHTML = CapriIcons.svg('search', 18);
   searchToggle.type = 'button';
   searchToggle.setAttribute('aria-label', t.search);
   searchToggle.setAttribute('aria-expanded', 'false');
@@ -323,8 +325,9 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     const seconds = parts.length === 2 ? Number(parts[0]) * 60 + Number(parts[1]) : Number(parts[0]) * 60;
     return Number.isFinite(seconds) && seconds >= 0 ? seconds * 1000 : null;
   };
-  const button = (label, action, cls = '') => {
+  const button = (label, action, cls = '', icon = '') => {
     const el = create('button', label, `music-btn ${cls}`.trim());
+    if (icon) el.prepend(CapriIcons.el(icon, 16), label ? ' ' : '');
     el.type = 'button';
     el.addEventListener('click', action);
     return el;
@@ -333,16 +336,16 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const orderSelect = document.createElement('select');
   orderSelect.setAttribute('aria-label', ORDER_TEXT[0]);
   [['name', ORDER_TEXT[1]], ['date', ORDER_TEXT[2]], ['artist', ORDER_TEXT[3]]].forEach(([value, label]) => orderSelect.append(new Option(label, value)));
-  const direction = button('↑', () => { order.direction = order.direction === 'asc' ? 'desc' : 'asc'; direction.textContent = order.direction === 'asc' ? '↑' : '↓'; saveOrder(); renderList(); });
+  const direction = button('', () => { order.direction = order.direction === 'asc' ? 'desc' : 'asc'; direction.innerHTML = CapriIcons.svg(order.direction === 'asc' ? 'up' : 'down', 16); saveOrder(); renderList(); });
   direction.title = ORDER_TEXT[4] + ' / ' + ORDER_TEXT[5];
-  const shuffle = button('🔀', () => { order.shuffle = !order.shuffle; shuffle.classList.toggle('is-on', order.shuffle); saveOrder(); requeue(); });
+  const shuffle = button('', () => { order.shuffle = !order.shuffle; shuffle.classList.toggle('is-on', order.shuffle); saveOrder(); requeue(); });
   shuffle.title = ORDER_TEXT[6];
-  const repeat = button('↻', () => { order.repeat = order.repeat === 'none' ? 'all' : order.repeat === 'all' ? 'one' : 'none'; repeat.textContent = order.repeat === 'one' ? '↻¹' : order.repeat === 'all' ? '↻∞' : '↻'; repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9]; repeat.classList.toggle('is-on', order.repeat !== 'none'); saveOrder(); requeue(); });
+  const repeat = button('', () => { order.repeat = order.repeat === 'none' ? 'all' : order.repeat === 'all' ? 'one' : 'none'; repeat.innerHTML = CapriIcons.svg('repeat', 16) + (order.repeat === 'one' ? '1' : ''); repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9]; repeat.classList.toggle('is-on', order.repeat !== 'none'); saveOrder(); requeue(); });
   repeat.title = ORDER_TEXT[7];
   repeat.classList.toggle('is-on', order.repeat !== 'none');
   orderSelect.value = order.sort;
   orderSelect.addEventListener('change', () => { order.sort = orderSelect.value; saveOrder(); renderList(); });
-  direction.textContent = order.direction === 'asc' ? '↑' : '↓'; shuffle.classList.toggle('is-on', order.shuffle); repeat.textContent = order.repeat === 'one' ? '↻¹' : order.repeat === 'all' ? '↻∞' : '↻'; repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9];
+  direction.innerHTML = CapriIcons.svg(order.direction === 'asc' ? 'up' : 'down', 16); shuffle.innerHTML = CapriIcons.svg('shuffle', 16); shuffle.classList.toggle('is-on', order.shuffle); repeat.innerHTML = CapriIcons.svg('repeat', 16) + (order.repeat === 'one' ? '1' : ''); repeat.title = ORDER_TEXT[order.repeat === 'none' ? 7 : order.repeat === 'one' ? 8 : 9];
   orderBar.append(orderSelect, direction, shuffle, repeat);
   const notify = (error) => {
     const detail = typeof error === 'string' ? error : error?.message;
@@ -384,10 +387,12 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const picker = button('+ ' + t.add, () => run(async () => { await call('pick'); await refreshLibrary(); }));
   picker.classList.add('music-add');
   const folderText = { es: 'Elegir carpeta', en: 'Choose folder', fr: 'Choisir un dossier', pt: 'Escolher pasta', ru: 'Выбрать папку', vi: 'Chọn thư mục', ja: 'フォルダーを選ぶ', de: 'Ordner wählen', it: 'Scegli cartella' }[lang] || 'Choose folder';
-  const folder = button('▣ ' + folderText, () => run(async () => { await call('folder'); await refreshLibrary(); }));
+  const folder = button(folderText, () => run(async () => { await call('folder'); await refreshLibrary(); }));
+  folder.prepend(CapriIcons.el('folder', 16), ' ');
   folder.classList.add('music-add');
   const videoText = { es: 'Añadir vídeos', en: 'Add videos', fr: 'Ajouter des vidéos', pt: 'Adicionar vídeos', ru: 'Добавить видео', vi: 'Thêm video', ja: '動画を追加', de: 'Videos hinzufügen', it: 'Aggiungi video' }[lang] || 'Add videos';
-  const videoPicker = button('▣ ' + videoText, () => run(async () => { await call('pick'); await refreshLibrary(); }));
+  const videoPicker = button(videoText, () => run(async () => { await call('pick'); await refreshLibrary(); }));
+  videoPicker.prepend(CapriIcons.el('clapper', 16), ' ');
   videoPicker.classList.add('music-add');
   searchToggle.setAttribute('aria-expanded', String(!form.hidden));
   searchToggle.addEventListener('click', () => {
@@ -437,26 +442,27 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
 
   // ---------- the player: time, then the controls ----------
   const controls = [
-    ['previous', '⏮︎', t.previous], ['rewind', t.rewind, t.rewind], ['pause', '❙❙', t.pause],
-    ['play', '▶', t.resume], ['next', '⏭︎', t.next], ['stop', '■', t.stop],
-  ].map(([action, label, description]) => {
-    const el = button(label, () => command(action));
+    ['previous', 'prev', '', t.previous], ['rewind', null, t.rewind, t.rewind], ['pause', 'pause', '', t.pause],
+    ['play', 'play', '', t.resume], ['next', 'next', '', t.next], ['stop', 'stop', '', t.stop],
+  ].map(([action, icon, label, description]) => {
+    const el = button(label, () => command(action), '', icon || '');
     el.title = description;
     el.setAttribute('aria-label', description);
     controlBox.append(el);
     return { action, el };
   });
   timeline.addEventListener('change', () => command('seek', Number(timeline.value)));
-  const jump = button('⏱', async () => {
+  const jump = button('', async () => {
     const raw = await askUser(MINUTE_TEXT[lang] || MINUTE_TEXT.en, '');
     const ms = parseMinute(raw);
     if (ms == null || (state.duration && ms > state.duration)) { notify('minute'); return; }
     command('seek', ms);
   }, 'music-squeeze');
+  jump.innerHTML = CapriIcons.svg('jump', 16);
   jump.setAttribute('aria-label', MINUTE_TEXT[lang] || MINUTE_TEXT.en);
   controlBox.append(jump);
   current.addEventListener('click', () => showView('now'));
-  current.title = '⌃';
+  current.title = 'now';
   now.append(current, timeline, times, controlBox);
 
   // (1.13.0, Emma: la barra más pequeña y que se pueda mover) a handle: drag it to move the bar, ⇕ makes it compact.
@@ -480,9 +486,11 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const handle = create('button', '⠿', 'music-btn music-handle');
   handle.type = 'button';
   handle.title = handle.ariaLabel = BAR_TEXT[0];
-  const squeeze = button('⇕', () => { now.classList.toggle('is-compact'); barSave(); }, 'music-squeeze');
+  const squeeze = button('', () => { now.classList.toggle('is-compact'); barSave(); }, 'music-squeeze');
+  squeeze.innerHTML = CapriIcons.svg('squeeze', 16);
   squeeze.title = squeeze.ariaLabel = BAR_TEXT[1];
-  const reset = button('⌖', () => { barX = 0; barY = 0; barPlace(); barSave(); }, 'music-squeeze');
+  const reset = button('', () => { barX = 0; barY = 0; barPlace(); barSave(); }, 'music-squeeze');
+  reset.innerHTML = CapriIcons.svg('reset', 16);
   reset.title = reset.ariaLabel = BAR_TEXT[2];
   grip.append(handle, squeeze, reset);
   now.prepend(grip);
@@ -510,8 +518,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   // ---------- Spotify Connect: which device it plays on ----------
   const drawDevice = () => {
     deviceBtn.hidden = !(isSpotify() && svcInfo.connected) || view === 'now';
-    deviceBtn.textContent = '◉ ' + (deviceName || t.thisDevice) + '  ▾';
-    if (typeof deviceFull !== 'undefined') deviceFull.textContent = '◉ ' + (deviceName || t.thisDevice) + '  ▾';
+    deviceBtn.replaceChildren(CapriIcons.el('device', 16), ` ${deviceName || t.thisDevice} `, CapriIcons.el('chev-down', 14));
+    if (typeof deviceFull !== 'undefined') deviceFull.replaceChildren(CapriIcons.el('device', 16), ` ${deviceName || t.thisDevice} `, CapriIcons.el('chev-down', 14));
   };
   const loadDevices = async () => {
     const rows = await call('spotify-devices').catch(() => []);
@@ -552,7 +560,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const full = create('div', '', 'music-full');
   full.hidden = true;
   const fullTop = create('div', '', 'music-full-top');
-  const fullBack = button('⌄', () => showView(prevView), 'music-back-btn');
+  const fullBack = button('', () => showView(prevView), 'music-back-btn');
+  fullBack.innerHTML = CapriIcons.svg('chev-down', 20);
   fullBack.setAttribute('aria-label', t.back);
   fullTop.append(fullBack, create('span', '// ' + t.playing.toUpperCase(), 'music-label'));
   const fullArt = create('div', '', 'music-full-art');
@@ -565,10 +574,13 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   const tFrom = create('span'); const tTo = create('span');
   fullTimes.append(tFrom, tTo);
   const fullControls = create('div', '', 'music-full-controls');
-  const fPrev = button('⏮︎', () => command('previous'), 'music-big');
+  const fPrev = button('', () => command('previous'), 'music-big');
+  fPrev.innerHTML = CapriIcons.svg('prev', 22);
   const fBack10 = button('−10', () => command('rewind'), 'music-big music-small');
-  const fPlay = button('▶', () => command(state.playing ? 'pause' : 'play'), 'music-big music-main');
-  const fNext = button('⏭︎', () => command('next'), 'music-big');
+  const fPlay = button('', () => command(state.playing ? 'pause' : 'play'), 'music-big music-main');
+  fPlay.innerHTML = CapriIcons.svg('play', 22);
+  const fNext = button('', () => command('next'), 'music-big');
+  fNext.innerHTML = CapriIcons.svg('next', 22);
   fPrev.setAttribute('aria-label', t.previous); fNext.setAttribute('aria-label', t.next); fBack10.setAttribute('aria-label', t.rewind);
   fullControls.append(fBack10, fPrev, fPlay, fNext);
   const herBox = create('div', '', 'music-her');
@@ -647,7 +659,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       fullLine.max = String(state.duration || 0);
       if (document.activeElement !== fullLine) fullLine.value = String(state.position || 0);
       tFrom.textContent = clock(state.position); tTo.textContent = clock(state.duration);
-      fPlay.textContent = state.playing ? '❙❙' : '▶';
+      fPlay.innerHTML = CapriIcons.svg(state.playing ? 'pause' : 'play', 22);
       fPlay.setAttribute('aria-label', state.playing ? t.pause : t.resume);
       fBack10.hidden = streaming() && !state.duration;
       herSay();
@@ -719,7 +731,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     back.setAttribute('aria-label', t.back);
     const info = create('div', '', 'music-listinfo');
     info.append(create('h3', title), create('p', sub));
-    const play = button('▶ ' + t.playAll, onPlayAll, 'music-primary');
+    const play = button(t.playAll, onPlayAll, 'music-primary', 'play');
     listHead.append(back, art(image, seed, 'is-small'), info, play);
     if (extra) listHead.append(extra);
   };
@@ -879,11 +891,12 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
         row.append(act);
       }
       if (source === 'local') {
-        const favorite = button(collections.favorites.includes(item.id) ? '♥︎' : '♡︎', () => run(async () => {
+        const favorite = button('', () => run(async () => {
           const favorites = collections.favorites.includes(item.id)
             ? collections.favorites.filter((id) => id !== item.id) : [...collections.favorites, item.id];
           await saveCollections({ ...collections, favorites });
         }));
+        favorite.innerHTML = CapriIcons.svg('heart', 16, { fill: collections.favorites.includes(item.id) });
         favorite.setAttribute('aria-label', collectionText[0] + ': ' + label);
         favorite.setAttribute('aria-pressed', String(collections.favorites.includes(item.id)));
         row.append(favorite);
