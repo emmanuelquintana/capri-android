@@ -40,6 +40,10 @@ enum RecapPage {
             ensureRecapPack(shortLanguage(lang), phrases: phrases)
         }
 
+        // Tu nombre, tras su frase del intro: espera a que la frase acabe (RecapNameVoice). Vive con la página.
+        let voiceName = RecapNameVoice()
+        session.lifetime.append(voiceName)
+
         // Su frase de cada diapositiva: el texto de su grabación (sin paquete, la página muestra el suyo).
         session.lookup("recapSay", RecapVoicePhrases.table(phrases)) { args in
             let event = PageArgs.string(args, 0)
@@ -66,7 +70,7 @@ enum RecapPage {
                     "text": phrase.text,
                     "lang": phraseLang,
                     "kind": "answer",
-                    "id": "recap",
+                    "id": voiceName.beginPhrase(),
                     "clip": phrase.id,
                     "clipOnly": true,
                 ])
@@ -74,28 +78,38 @@ enum RecapPage {
             return NSNull()
         }
 
-        // El nombre, con Fish, solo si Fish es la voz de sus respuestas (como CapriVoice.answerEngine en Android).
-        // La página lo pide solo en la diapositiva «know».
-        session.reply("recapName", fishReady(lang: lang, cfg: cfg)) { args in
+        // Tu nombre, dicho tras su frase del intro: con Fish si hay clave (la voz de sus respuestas, como el resto de
+        // voz.say), si no con la voz del sistema en el idioma de la app. Lo pide la página solo si tiene nombre.
+        session.reply("recapName", speakOn) { args in
             let spoken = String(PageArgs.string(args, 0).trimmingCharacters(in: .whitespacesAndNewlines).prefix(40))
             let nameLang = PageArgs.string(args, 1)
-            guard !spoken.isEmpty, fishReady(lang: nameLang, cfg: BridgeStorage.readConfig()) else { return NSNull() }
-            await MainActor.run {
-                RecapAudio.activate()
-                VoiceHandlers.speaker.say(["text": spoken, "lang": nameLang, "kind": "answer", "id": "recap-name"])
-            }
+            guard !spoken.isEmpty else { return NSNull() }
+            await MainActor.run { voiceName.sayAfterPhrase(spoken, lang: nameLang) }
             return NSNull()
         }
 
-        // Su voz se calla al cerrar el recap o al apagarla (como recapHush en Android).
+        // «¿Cómo te llamo?» (RecapText): tu nombre se guarda como el de Ajustes (AppConfig «userName»). La página
+        // ya tiene el nombre (lo limpia igual: sin espacios y hasta 24 letras), así que la respuesta es solo un sí.
+        session.reply("recapSetName", true) { args in
+            let clean = String(PageArgs.string(args, 0).trimmingCharacters(in: .whitespacesAndNewlines).prefix(24))
+            guard !clean.isEmpty else { return NSNull() }
+            await MainActor.run { AppConfig.shared.set("userName", clean) }
+            return NSNull()
+        }
+
+        // Su voz se calla al cerrar el recap o al apagarla (como recapHush en Android). El nombre pendiente se va con ella.
         session.forward("recapHush") { _ in
-            await MainActor.run { VoiceHandlers.speaker.stop(id: "") }
+            await MainActor.run {
+                voiceName.cancel()
+                VoiceHandlers.speaker.stop(id: "")
+            }
             return NSNull()
         }
 
         // Al cerrar (done), la sesión de audio deja de ser la del recap: vuelve a la de siempre.
         session.forward("done") { [weak session] _ in
             await MainActor.run {
+                voiceName.cancel()
                 RecapAudio.release()
                 session?.onClose?()
             }
@@ -142,30 +156,6 @@ enum RecapPage {
             RecapStore.count(BridgeArgs.string(args, "k"))
             return NSNull()
         }
-    }
-
-    /// Si el nombre se puede decir con Fish: hace falta su clave, que Fish esté encendido y que la voz de las
-    /// respuestas sea Fish (la misma regla que VoiceSpeaker.answerEngine, sin el descanso tras un fallo).
-    static func fishReady(lang: String, cfg: [String: Any]) -> Bool {
-        func text(_ key: String) -> String? {
-            guard let value = cfg[key] as? String, !value.isEmpty else { return nil }
-            return value
-        }
-        let mode = text("voiceMode") ?? "automatic"
-        let picked = text("voiceEngine") ?? "system"
-        let cloudAllowed = (cfg["voiceCloud"] as? Bool ?? true) && mode != "light"
-            && !(mode == "custom" && (picked == "system" || picked == "text"))
-        guard cloudAllowed, (text("fishProvider") ?? "fish") == "fish", cfg["fishOn"] as? Bool ?? true else {
-            return false
-        }
-        let key = BridgeStorage.open(text("fishKey") ?? "")
-        let base = shortLanguage(lang)
-        let voice = text("fishVoice")
-            ?? CloudVoiceClient.capriVoices[base]
-            ?? CloudVoiceClient.capriVoices["en"]
-            ?? CloudVoiceClient.capriVoices["es"]
-            ?? ""
-        return !key.isEmpty && !voice.isEmpty
     }
 
     /// «es-MX» o «es» → «es» (el idioma corto de la página y de las frases).
@@ -329,5 +319,94 @@ enum RecapVoicePhrases {
             }
         }
         return out
+    }
+}
+
+/// Tu nombre en el intro del recap (1.16.3, como RecapName.kt y recapNameSoon de Android): se dice justo después de
+/// su frase, nunca encima. Si la frase suena, el nombre espera a que acabe (15 s como mucho). Si la página pide el
+/// nombre un instante antes de su frase (van en mensajes seguidos), se espera un cuarto de segundo a que empiece.
+/// Una frase cortada (otra diapositiva, cerrar el recap) se lleva el nombre pendiente. Vive con la sesión de la página.
+final class RecapNameVoice {
+    private static let phrasePrefix = "recap-phrase-"
+    private static let nameId = "recap-name"
+
+    private var token: NSObjectProtocol?
+    private var seq = 0
+    /// El id de voz de la frase que suena ahora (nil si ninguna).
+    private var sounding: String?
+    /// El nombre esperando su turno.
+    private var pending: (name: String, lang: String)?
+
+    init() {
+        token = NotificationCenter.default.addObserver(
+            forName: CastPage.voiceEvent,
+            object: nil,
+            queue: .main
+        ) { [weak self] note in
+            self?.voiceEvent(note.userInfo)
+        }
+    }
+
+    deinit {
+        if let token {
+            NotificationCenter.default.removeObserver(token)
+        }
+    }
+
+    /// Una frase suya va a sonar: devuelve su id de voz (único, para saber cuándo acaba esa frase).
+    func beginPhrase() -> String {
+        seq += 1
+        let id = Self.phrasePrefix + String(seq)
+        sounding = id
+        return id
+    }
+
+    /// Tu nombre: ahora, o cuando acabe su frase.
+    func sayAfterPhrase(_ text: String, lang: String) {
+        pending = (text, lang)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
+            self?.flush(force: false)
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in
+            self?.flush(force: true)
+        }
+    }
+
+    /// Recap cerrado o apagado: el nombre pendiente no se dice.
+    func cancel() {
+        pending = nil
+    }
+
+    /// Dice el nombre pendiente si ya no suena ninguna frase (o si `force`: el tiempo de espera se acabó).
+    private func flush(force: Bool) {
+        guard let next = pending, force || sounding == nil else { return }
+        pending = nil
+        sounding = nil
+        MainActor.assumeIsolated {
+            RecapAudio.activate()
+            VoiceHandlers.speaker.say([
+                "text": next.name,
+                "lang": next.lang,
+                "kind": "answer",
+                "id": RecapNameVoice.nameId,
+            ])
+        }
+    }
+
+    /// Los eventos de voz (main thread): el fin de su frase dice el nombre; cortada, se lo lleva.
+    private func voiceEvent(_ info: [AnyHashable: Any]?) {
+        guard let id = info?["id"] as? String, id.hasPrefix(Self.phrasePrefix) else { return }
+        let state = info?["state"] as? String ?? ""
+        switch state {
+        case "VOICE_CANCELLED":
+            pending = nil
+            if id == sounding { sounding = nil }
+        case "VOICE_FINISHED", "VOICE_ERROR", "VOICE_UNAVAILABLE":
+            guard id == sounding else { return }
+            sounding = nil
+            flush(force: false)
+        default:
+            break
+        }
     }
 }

@@ -221,7 +221,8 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         DiagLog.append(level: state.contains("ERROR") || state.contains("UNAVAILABLE") ? "W" : "I", text: "voz \(state) \(id)\(detail)")
         bridge?.emit("voice:event", payload)
         // La cara de Cast (CastPage) también sigue la voz, como CastScreen.voice en Android.
-        NotificationCenter.default.post(name: CastPage.voiceEvent, object: nil, userInfo: ["state": state])
+        // (1.16.3) «id» también: Tu recap espera a que acabe su frase antes de decir tu nombre.
+        NotificationCenter.default.post(name: CastPage.voiceEvent, object: nil, userInfo: ["state": state, "id": id])
     }
 
     private func begin(_ id: String, source: String, kind: String, info: [String: Any]) {
