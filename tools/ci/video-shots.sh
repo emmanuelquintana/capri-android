@@ -83,9 +83,11 @@ sleep 9
 tap "empezar"; sleep 3
 adb shell input text "Emma"; sleep 1
 tap "siguiente"; sleep 3
-tap "gratis"; tap "siguiente"; sleep 4
-tap "siguiente"; sleep 3
-tap "iniciar"; sleep 4
+tap "gratis"; tap "siguiente"; sleep 5
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+tap "siguiente"; sleep 4
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
+tap "iniciar"; sleep 5
 tap "ahora no"; sleep 2
 tap "no, gracias"; sleep 2
 tap "ahora no"; sleep 1
