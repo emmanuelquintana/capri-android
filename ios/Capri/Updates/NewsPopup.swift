@@ -151,8 +151,8 @@ struct NewsBell: View {
         Button {
             showPopup = true
         } label: {
-            Image(systemName: "bell.fill")
-                .font(.system(size: 20, weight: .semibold))
+            Image(systemName: "bell")
+                .font(.system(size: 20, weight: .regular))
                 .foregroundStyle(Hud.yellow)
                 .frame(width: 40, height: 40)
                 .contentShape(Rectangle())

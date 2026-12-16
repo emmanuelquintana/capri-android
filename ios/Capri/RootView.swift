@@ -27,12 +27,12 @@ enum AppTab: Int, CaseIterable {
 
     var icon: String {
         switch self {
-        case .chat: return "bubble.left.and.bubble.right.fill"
+        case .chat: return "bubble.left.and.bubble.right"
         case .news: return "sparkles"
         case .capri: return "face.smiling"
-        case .games: return "gamecontroller.fill"
-        case .sleep: return "moon.zzz.fill"
-        case .closet: return "tshirt.fill"
+        case .games: return "gamecontroller"
+        case .sleep: return "moon.zzz"
+        case .closet: return "tshirt"
         case .music: return "music.note"
         case .settings: return "slider.horizontal.3"
         }

@@ -5,21 +5,21 @@ import SwiftUI
 struct GamesSettingsView: View {
     /// Cada juego: id (el de games.html), icono y si es nuevo (1.13.0).
     private static let games: [(id: String, icon: String, fresh: Bool)] = [
-        (id: "chess", icon: "♞", fresh: false),
-        (id: "mines", icon: "✹", fresh: false),
-        (id: "cards", icon: "♠", fresh: false),
-        (id: "ttt", icon: "✕", fresh: false),
-        (id: "pong", icon: "◐", fresh: false),
-        (id: "rps", icon: "✊", fresh: false),
-        (id: "c4", icon: "◉", fresh: false),
-        (id: "memo", icon: "▣", fresh: false),
-        (id: "simon", icon: "◈", fresh: false),
-        (id: "react", icon: "⚡", fresh: false),
-        (id: "guess", icon: "#", fresh: false),
-        (id: "hilo", icon: "⇅", fresh: false),
-        (id: "gifts", icon: "✦", fresh: true),
-        (id: "merge", icon: "▦", fresh: true),
-        (id: "dice", icon: "⚄", fresh: true),
+        (id: "chess", icon: "crown", fresh: false),
+        (id: "mines", icon: "burst", fresh: false),
+        (id: "cards", icon: "suit.spade", fresh: false),
+        (id: "ttt", icon: "xmark", fresh: false),
+        (id: "pong", icon: "figure.table.tennis", fresh: false),
+        (id: "rps", icon: "hand.raised", fresh: false),
+        (id: "c4", icon: "circle.grid.2x2", fresh: false),
+        (id: "memo", icon: "rectangle.on.rectangle", fresh: false),
+        (id: "simon", icon: "circle.grid.cross", fresh: false),
+        (id: "react", icon: "bolt", fresh: false),
+        (id: "guess", icon: "number", fresh: false),
+        (id: "hilo", icon: "arrow.up.arrow.down", fresh: false),
+        (id: "gifts", icon: "gift", fresh: true),
+        (id: "merge", icon: "square.grid.2x2", fresh: true),
+        (id: "dice", icon: "die.face.5", fresh: true),
     ]
 
     /// Los nombres en el orden de los juegos (string-array game_names).
@@ -63,9 +63,11 @@ struct GamesSettingsView: View {
             SettingsKit.open("games", ["game": game.id])
         } label: {
             VStack(spacing: 6) {
-                Text(game.icon)
-                    .font(HudFont.head(26))
+                Image(systemName: game.icon)
+                    .font(.system(size: 24, weight: .regular))
                     .foregroundStyle(accent)
+                    .frame(height: 30)
+                    .accessibilityHidden(true)
                 Text(name.uppercased())
                     .font(HudFont.mono(11))
                     .foregroundStyle(Hud.paper)

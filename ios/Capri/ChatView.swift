@@ -151,8 +151,8 @@ struct ChatView: View {
                 Button {
                     showSource = true
                 } label: {
-                    squareBox(Image(systemName: "camera.fill")
-                        .font(.system(size: 15, weight: .semibold))
+                    squareBox(Image(systemName: "camera")
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(Hud.yellow))
                 }
                 .buttonStyle(.plain)
@@ -162,7 +162,7 @@ struct ChatView: View {
                     showFiles = true
                 } label: {
                     squareBox(Image(systemName: "paperclip")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(Hud.yellow))
                 }
                 .buttonStyle(.plain)
@@ -172,7 +172,7 @@ struct ChatView: View {
                     toggleSearch()
                 } label: {
                     squareBox(Image(systemName: "magnifyingglass")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(Hud.yellow))
                 }
                 .buttonStyle(.plain)
@@ -182,8 +182,8 @@ struct ChatView: View {
                 Button {
                     openURL(Tutorials.url)
                 } label: {
-                    squareBox(Image(systemName: "play.rectangle.fill")
-                        .font(.system(size: 15, weight: .semibold))
+                    squareBox(Image(systemName: "movieclapper")
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(Hud.yellow))
                 }
                 .buttonStyle(.plain)
@@ -192,8 +192,8 @@ struct ChatView: View {
                 Button {
                     showCommands = true
                 } label: {
-                    squareBox(Text("?")
-                        .font(HudFont.head(19))
+                    squareBox(Image(systemName: "questionmark.circle")
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(Hud.yellow))
                 }
                 .buttonStyle(.plain)
@@ -280,7 +280,7 @@ struct ChatView: View {
     private var searchBar: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 14, weight: .semibold))
+                .font(.system(size: 14, weight: .regular))
                 .foregroundStyle(Hud.paper3)
                 .accessibilityHidden(true)
             TextField("Buscar en el chat", text: $search)
@@ -293,8 +293,8 @@ struct ChatView: View {
             Button {
                 closeSearch()
             } label: {
-                Image(systemName: "xmark.circle.fill")
-                    .font(.system(size: 16, weight: .semibold))
+                Image(systemName: "xmark.circle")
+                    .font(.system(size: 16, weight: .regular))
                     .foregroundStyle(Hud.paper3)
             }
             .buttonStyle(.plain)
@@ -314,15 +314,20 @@ struct ChatView: View {
             Button {
                 showConversations = true
             } label: {
-                Text("💬 \(activeConvTitle.uppercased())  ▾")
-                    .font(HudFont.mono(13))
-                    .tracking(1.2)
-                    .foregroundStyle(Hud.green)
-                    .lineLimit(1)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .hudPlate(frame: Hud.green, fill: Hud.ink, echo: nil, cut: 8, stroke: 1)
+                HStack(spacing: 8) {
+                    Image(systemName: "bubble.left")
+                        .font(.system(size: 13, weight: .regular))
+                        .accessibilityHidden(true)
+                    Text("\(activeConvTitle.uppercased())  ▾")
+                        .font(HudFont.mono(13))
+                        .tracking(1.2)
+                        .lineLimit(1)
+                }
+                .foregroundStyle(Hud.green)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .hudPlate(frame: Hud.green, fill: Hud.ink, echo: nil, cut: 8, stroke: 1)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Conversaciones")
@@ -330,8 +335,8 @@ struct ChatView: View {
             Button {
                 newConversation()
             } label: {
-                squareBox(Text("＋")
-                    .font(HudFont.head(20))
+                squareBox(Image(systemName: "plus")
+                    .font(.system(size: 15, weight: .regular))
                     .foregroundStyle(Hud.yellow))
             }
             .buttonStyle(.plain)
@@ -444,8 +449,8 @@ struct ChatView: View {
                 Button {
                     vm.toggleDictation(language: model.settings.language)
                 } label: {
-                    squareBox(Image(systemName: vm.isListening ? "mic.fill" : "mic")
-                        .font(.system(size: 18, weight: .semibold))
+                    squareBox(Image(systemName: "mic")
+                        .font(.system(size: 18, weight: .regular))
                         .foregroundStyle(vm.isListening ? Hud.red : Hud.yellow), size: 52)
                 }
                 .buttonStyle(.plain)
@@ -467,8 +472,8 @@ struct ChatView: View {
                 Button {
                     vm.cancelStreaming()
                 } label: {
-                    squareBox(Image(systemName: "stop.fill")
-                        .font(.system(size: 15, weight: .bold))
+                    squareBox(Image(systemName: "stop")
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(Hud.red), size: 52)
                 }
                 .buttonStyle(.plain)
@@ -477,8 +482,8 @@ struct ChatView: View {
                 Button {
                     vm.send()
                 } label: {
-                    Image(systemName: "paperplane.fill")
-                        .font(.system(size: 20, weight: .bold))
+                    Image(systemName: "paperplane")
+                        .font(.system(size: 20, weight: .regular))
                         .foregroundStyle(Hud.ink)
                         .frame(width: 56, height: 52)
                         .hudPlate(frame: Hud.yellow, fill: Hud.yellow, echo: Hud.mane, cut: 10, stroke: 0)

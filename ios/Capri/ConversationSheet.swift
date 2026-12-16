@@ -154,7 +154,13 @@ struct ConversationSheet: View {
                 pick(conv)
             } label: {
                 HStack(spacing: 6) {
-                    Text((conv.pinned ? "📌 " : "") + (current ? "● " : "") + store.title(conv))
+                    if conv.pinned {
+                        Image(systemName: "pin")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundStyle(current ? Hud.green : Hud.paper)
+                            .accessibilityHidden(true)
+                    }
+                    Text((current ? "● " : "") + store.title(conv))
                         .font(HudFont.head(15))
                         .foregroundStyle(current ? Hud.green : Hud.paper)
                         .lineLimit(1)
