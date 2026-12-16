@@ -118,7 +118,7 @@ function cardDataUrl() {
     cardUrl = (async () => {
       try { if (document.fonts?.load) await document.fonts.load('700 60px "Chakra Petch"'); } catch { /* the fallback font */ }
       const canvas = document.createElement('canvas');
-      drawCard(canvas, { lang, name, snap, face: await figure('party', 520) });
+      drawCard(canvas, { lang, name, snap, face: await figure('game-cheer', 520) });
       return canvas.toDataURL('image/png');
     })().catch((err) => { console.error('[capri] recap card', err); cardUrl = null; return ''; });
   }
