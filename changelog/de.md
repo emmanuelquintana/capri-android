@@ -35,6 +35,8 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Nachrichten nach deinem Geschmack:** Unter Einstellungen › Nachrichten wählst du deine Themen (Geek, Filme & Serien, Anime, Videospiele, Musik, K-Pop und mehr), fügst hinzu, was du selbst verfolgst (z. B. „Doomsday“), und markierst deine Lieblingsquellen (IGN, Der Spiegel, Crunchyroll und viele mehr). Du kannst auch spontan nach einem fragen: „Capri, Nachrichten zu Anime“.
 
 - **Flüssigere Oberfläche im Edgerunners-Stil:** Beim Bildschirmwechsel zuckt Capris roter Blitz hindurch und der Bildschirm erscheint mit einem kleinen Glitch; die untere Leiste hat eine gelbe Kapsel, die gleitet, und wenn du den Finger darauflegst, hebt sich der Knopf in der Leiste an (Finger gleiten lassen zum Auswählen). Knöpfe federn beim Tippen, der Shop lädt durch Herunterziehen neu, und ein Tipp auf den Tab, in dem du schon bist, bringt dich nach oben. Im Leicht-Modus werden sie kürzer, im Ultraleicht-Modus aus, damit es auf jedem Gerät flüssig läuft.
+- **ZIP-Kopie:** exportiere und importiere deine Capri-Kopie unter «Dein Konto», ohne Anmeldung.
+- **KI-Einstellungen mit einem Tipp:** die Auswahl «Welche KI antwortet ihr?» hat einen Knopf, der die KI-Einstellungen öffnet.
 - **🛠 Behobene Fehler**
 - In Musik stehen Sortierung, Zufall und Wiederholen jetzt oben, vor deinen Playlists.
 - Die Glocke verdeckt in Musik nicht mehr den Suchknopf.
@@ -47,6 +49,8 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Deine Schlüssel, sicher:** Deine Schlüssel werden verschlüsselt auf deinem Handy gespeichert und gehen beim Schließen von Capri nicht mehr verloren.
 - **Capri verschwindet nicht mehr und öffnet sich nicht von selbst:** Nach «Beenden» öffnet sie sich nicht allein, hinterlässt keine unsichtbare Schicht mehr, die deine Taps schluckt, und startet schlanker.
 - **Mikrofon:** Headsets mit Mikrofon (Bluetooth oder Kabel) und Handys mit sehr leisem Mikrofon, etwa manche Redmi, werden jetzt gut verstanden.
+- **Spotify und YouTube Music:** spielen im Player, ohne ihre Apps zu öffnen, und YouTube Music spielt den Song jetzt ab.
+- **Konto:** erreicht der Kontoserver sein Tageslimit, erklärt Capri es und versucht es von selbst erneut; außerdem speichert sie seltener, damit es nicht ausgeht.
 
 ## 1.15.13
 

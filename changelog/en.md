@@ -35,6 +35,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **News your way:** in Settings › News pick the topics you care about (geek, movies & TV, anime, video games, music, K-pop and more), add what you follow yourself (like «Doomsday») and tick your favourite sources (IGN, The Verge, Variety, Crunchyroll and many more). You can also ask for one on the spot: «Capri, news about anime».
 
 - **Smoother, Edgerunners-style interface:** when you switch screens Capri's red lightning bolt crosses it and the screen comes in with a small glitch; the bottom bar has a sliding yellow capsule, and when you put your finger on it the button rises inside the bar (slide your finger to pick). Buttons bounce when tapped, the store reloads when you pull down, and tapping the tab you're already on takes you to the top. In Lite they get shorter and in Ultra lite they turn off, so it runs smoothly on any device.
+- **ZIP backup:** export and import your Capri copy from «Your account», no sign-in needed.
+- **AI settings in one tap:** the «Which AI answers her?» picker has a button that opens the AI settings.
 - **🛠 Bugs fixed**
 - In Music, sorting, shuffle and repeat are now at the top, before your playlists.
 - The bell no longer covers the search button in Music.
@@ -47,6 +49,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Your keys, safe:** your keys are stored encrypted on your phone and are no longer lost when you close Capri.
 - **Capri no longer vanishes or opens by herself:** after «Quit» she doesn’t reopen on her own, no longer leaves an invisible layer that eats your taps, and starts lighter.
 - **Microphone:** headsets with a mic (Bluetooth or wired) and phones with a very quiet microphone, like some Redmi, are now heard properly.
+- **Spotify and YouTube Music:** they play from the player without opening their apps, and YouTube Music now plays the song.
+- **Account:** if the account server reaches its daily limit, Capri explains it and tries again on her own; she also saves less often so it doesn't run out.
 
 ## 1.15.13
 

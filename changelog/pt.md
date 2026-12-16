@@ -35,6 +35,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Notícias do seu jeito:** em Ajustes › Notícias você escolhe os temas que importam (geek, cinema e séries, anime, games, música, K-pop e mais), adiciona o que você acompanha (por exemplo «Doomsday») e marca suas fontes favoritas (IGN, g1, Crunchyroll e muitas outras). Também dá pra pedir um tema na hora: «Capri, notícias de anime».
 
 - **Interface mais fluida, estilo Edgerunners:** ao trocar de tela, o raio vermelho da Capri a atravessa e a tela entra com um pequeno glitch; a barra de baixo tem uma cápsula amarela que desliza, e quando você põe o dedo nela o botão se ergue dentro da barra (deslize o dedo para escolher). Os botões quicam ao tocar, a loja recarrega ao puxar para baixo e tocar na aba em que você já está leva ao topo. No modo Leve elas ficam mais curtas e no Ultra leve se desligam, para rodar fluido em qualquer aparelho.
+- **Cópia em ZIP:** exporte e importe a sua cópia da Capri em «Sua conta», sem precisar entrar.
+- **Ajustes de IA num toque:** o seletor «Qual IA responde a ela?» tem um botão que abre os ajustes de IA.
 - **🛠 Erros corrigidos**
 - Em Música, a ordem, o aleatório e a repetição agora ficam no topo, antes das suas listas.
 - O sininho não cobre mais o botão de busca em Música.
@@ -47,6 +49,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Suas chaves, a salvo:** suas chaves ficam guardadas criptografadas no seu celular e não se perdem mais ao fechar a Capri.
 - **A Capri não some nem abre sozinha:** depois de «Sair» ela não reabre por conta própria, não deixa mais uma camada invisível que engole seus toques e inicia mais leve.
 - **Microfone:** fones com microfone (Bluetooth ou com fio) e celulares com microfone muito baixo, como alguns Redmi, agora são ouvidos bem.
+- **Spotify e YouTube Music:** tocam pelo reprodutor sem abrir os apps, e o YouTube Music agora toca a música.
+- **Conta:** se o servidor de contas chegar ao limite do dia, a Capri explica e tenta de novo sozinha; também salva com menos frequência para não esgotá-lo.
 
 ## 1.15.13
 
