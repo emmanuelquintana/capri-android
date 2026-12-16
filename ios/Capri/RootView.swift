@@ -195,6 +195,11 @@ struct RootView: View {
                 VoiceSettingsView()
             }
             .hudNavigationChrome()
+        case .ai:
+            NavigationStack {
+                AILanguageSettingsView()
+            }
+            .hudNavigationChrome()
         case .sleep:
             SleepView()
         }

@@ -26,6 +26,8 @@ struct ChatView: View {
     /// Las conversaciones (la hoja con la lista) y el campo donde escribes (el «＋» lo enfoca).
     @ObservedObject private var conversations = Conversations.shared
     @State private var showConversations = false
+    /// El chip «IA · …»: al tocarlo, qué IA le contesta y el enlace a Ajustes › Idioma y su IA.
+    @State private var showProviderMenu = false
     @FocusState private var inputFocused: Bool
     @Environment(\.openURL) private var openURL
 
@@ -86,6 +88,12 @@ struct ChatView: View {
             ConversationSheet(vm: vm)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
+        }
+        .confirmationDialog(ChatProviderText.text(.pick), isPresented: $showProviderMenu, titleVisibility: .visible) {
+            Button(ChatProviderText.text(.settings)) {
+                openAfterDialog { AppNavigator.shared.open("ai", extra: [:]) }
+            }
+            Button(ChatProviderText.text(.cancel), role: .cancel) {}
         }
         .confirmationDialog("Darle una foto a Capri", isPresented: $showSource, titleVisibility: .hidden) {
             Button("Cámara") {
@@ -359,18 +367,24 @@ struct ChatView: View {
         }
     }
 
-    /// «IA · GEMINI ▾». Por ahora solo muestra el proveedor; tocarlo no abre nada.
+    /// «IA · GEMINI ▾». Al tocarlo abre la pregunta «¿Qué IA le contesta?» con el acceso a Ajustes › Idioma y su IA.
     private var providerChip: some View {
-        Text("IA · \(providerLabel) ▾")
-            .font(HudFont.mono(13))
-            .tracking(1.2)
-            .foregroundStyle(Hud.yellow)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .hudPlate(frame: Hud.yellow, fill: Hud.ink, echo: nil, cut: 8, stroke: 1)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16)
-            .padding(.bottom, 10)
+        Button {
+            showProviderMenu = true
+        } label: {
+            Text("IA · \(providerLabel) ▾")
+                .font(HudFont.mono(13))
+                .tracking(1.2)
+                .foregroundStyle(Hud.yellow)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .hudPlate(frame: Hud.yellow, fill: Hud.ink, echo: nil, cut: 8, stroke: 1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 10)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(ChatProviderText.text(.pick))
     }
 
     /// Nombre del proveedor elegido en Ajustes (UnifiedAI.provider); «pollinations» es la IA automática.
@@ -612,4 +626,39 @@ private struct UserAvatar: View {
         .frame(width: 30, height: 30)
         .accessibilityHidden(true)
     }
+}
+
+/// Los textos del chip de la IA («¿Qué IA le contesta?», «Ajustes de IA», «Cancelar») en los 9 idiomas de la app,
+/// con la misma tabla que RecapText: el idioma es el de la app (o el del teléfono) y sin traducción cae a inglés.
+enum ChatProviderText {
+    enum Key: String {
+        case pick
+        case settings
+        case cancel
+    }
+
+    static func lang() -> String {
+        BridgeLanguage.forHer(saved: BridgeStorage.readConfig()["lang"] as? String ?? "auto")
+    }
+
+    static func text(_ key: Key, lang: String = ChatProviderText.lang()) -> String {
+        guard let row = table[key] else { return "" }
+        return row[lang] ?? row["en"] ?? ""
+    }
+
+    private static let table: [Key: [String: String]] = [
+        .pick: [
+            "es": "¿Qué IA le contesta?", "en": "Which AI answers her?", "fr": "Quelle IA lui répond ?",
+            "pt": "Qual IA responde por ela?", "ru": "Какой ИИ ей отвечает?", "vi": "AI nào trả lời cho cô ấy?",
+            "ja": "どのAIが返事をする?", "de": "Welche KI antwortet für sie?", "it": "Quale IA le risponde?",
+        ],
+        .settings: [
+            "es": "Ajustes de IA", "en": "AI settings", "fr": "Réglages de l'IA", "pt": "Ajustes de IA",
+            "ru": "Настройки ИИ", "vi": "Cài đặt AI", "ja": "AIの設定", "de": "KI-Einstellungen", "it": "Impostazioni IA",
+        ],
+        .cancel: [
+            "es": "Cancelar", "en": "Cancel", "fr": "Annuler", "pt": "Cancelar", "ru": "Отмена", "vi": "Hủy",
+            "ja": "キャンセル", "de": "Abbrechen", "it": "Annulla",
+        ],
+    ]
 }
