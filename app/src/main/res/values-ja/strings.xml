@@ -1237,4 +1237,5 @@
     <string name="recap_ask_how">Capriと過ごした一年をスライドで。いつでも「新着」から見返せます。</string>
     <string name="recap_yes">はい、見せて</string>
     <string name="recap_open_button">リキャップを見る ›</string>
+    <string name="recap_top_button">あなたのリキャップ ›</string>
 </resources>

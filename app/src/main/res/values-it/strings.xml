@@ -1241,4 +1241,5 @@
     <string name="recap_ask_how">Il tuo anno con Capri in slide da condividere. Puoi rivederlo quando vuoi, in Novità.</string>
     <string name="recap_yes">Sì, mostramelo</string>
     <string name="recap_open_button">Vedi il mio recap ›</string>
+    <string name="recap_top_button">Il tuo recap ›</string>
 </resources>

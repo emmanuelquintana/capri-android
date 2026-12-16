@@ -648,6 +648,8 @@ class MainActivity : Activity() {
             addView(ui.text("ANDROID // v${Beta.shown(this@MainActivity)}", 10f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.1f })
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         addView(header)
+        // (1.16.3, Emma: "el botón de recap, momentáneamente aquí arriba") Tu recap, right under her header: the first thing to press
+        addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
         // a WebView too old for her page (1.9.0): she can't show up at all until it's updated
         if (Perf.webViewTooOld()) addView(ui.card(Hud.RED).apply {
             addView(ui.label(getString(R.string.webview_old_title), Hud.RED))
@@ -786,8 +788,6 @@ class MainActivity : Activity() {
         // what each version brought (CHANGELOG.md)
         // (1.11.0) the guided tour of what's new, again whenever you want (tour.json)
         addView(ui.button(getString(R.string.tour_again), Ui.Kind.LINE) { tourOnce(force = true) }, ui.block(16))
-        // (1.16.0) Tu recap: again whenever you want, as the guided tour is
-        addView(ui.button(getString(R.string.recap_open_button), Ui.Kind.LINE) { PageActivity.open(this@MainActivity, "recap") }, ui.block(10))
         addView(ui.label(getString(R.string.news_head)), ui.block(26))
         // folded: just the version and how many changes; a tap opens it (and folds it again)
         for ((i, v) in changelog().take(8).withIndex()) {

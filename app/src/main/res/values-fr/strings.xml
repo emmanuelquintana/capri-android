@@ -1252,4 +1252,5 @@
     <string name="recap_ask_how">Ton année avec Capri en diapositives à partager. Tu peux le revoir quand tu veux, dans Nouveautés.</string>
     <string name="recap_yes">Oui, montre-moi</string>
     <string name="recap_open_button">Voir mon recap ›</string>
+    <string name="recap_top_button">Ton recap ›</string>
 </resources>

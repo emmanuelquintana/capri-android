@@ -1259,4 +1259,5 @@
     <string name="recap_ask_how">Твой год с Capri в слайдах, чтобы поделиться. Смотреть можно сколько угодно в разделе «Новое».</string>
     <string name="recap_yes">Да, показать</string>
     <string name="recap_open_button">Открыть мой рекап ›</string>
+    <string name="recap_top_button">Твой рекап ›</string>
 </resources>
