@@ -251,7 +251,7 @@ export function drawCard(canvas, { lang = 'es', name = '', snap = {}, face = nul
   if (name) {
     ctx.font = font(72, 600);
     ctx.fillStyle = paper;
-    wrap(ctx, String(name), 80, 470, w - 160, 84);
+    wrap(ctx, String(name), 80, 545, w - 160, 84); // (below a title of two lines, as in English)
   }
 
   // her, big, on the right (one cel of her animation: no frame, no square)
