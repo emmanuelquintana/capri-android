@@ -22,6 +22,10 @@ final class PageSession: ObservableObject {
     private var flags: [String: Bool] = [:]
     /// Métodos reenviados a Swift.
     private var forwarded: [String] = []
+    /// Métodos que responden al instante con un booleano fijo (y se reenvían a Swift). Tu recap: recapName, recapShare…
+    private var replies: [String: Bool] = [:]
+    /// Métodos de dos argumentos que responden al instante con una tabla [arg1][arg2] (o "") y se reenvían a Swift.
+    private var lookups: [String: [String: [String: String]]] = [:]
 
     init(page: WebPage) {
         self.page = page
@@ -45,6 +49,20 @@ final class PageSession: ObservableObject {
         if !forwarded.contains(name) {
             forwarded.append(name)
         }
+        bridge.register(name, handler)
+    }
+
+    /// Un método que la página llama, que responde al instante con `value` y que Swift atiende después (sin valor de
+    /// retorno propio). WebKit no devuelve nada de forma síncrona: la respuesta va en el script de la página.
+    func reply(_ name: String, _ value: Bool, _ handler: @escaping CapriBridge.Handler) {
+        replies[name] = value
+        bridge.register(name, handler)
+    }
+
+    /// Un método de dos argumentos que responde al instante con `table[arg1][arg2]` ("" si no hay) y se reenvía a Swift
+    /// con los dos argumentos (p. ej. la frase grabada de un evento en un idioma).
+    func lookup(_ name: String, _ table: [String: [String: String]], _ handler: @escaping CapriBridge.Handler) {
+        lookups[name] = table
         bridge.register(name, handler)
     }
 
@@ -75,11 +93,15 @@ final class PageSession: ObservableObject {
           const TEXTS = \(Self.literal(texts));
           const FLAGS = \(Self.literal(flags));
           const FWD = \(Self.literal(forwarded));
+          const REPLIES = \(Self.literal(replies));
+          const LOOKUPS = \(Self.literal(lookups));
           const post = (method, args) => window.webkit.messageHandlers.capri.postMessage({ id: '', method: method, args: JSON.stringify(args) });
           const api = {};
           for (const k of Object.keys(TEXTS)) api[k] = () => TEXTS[k];
           for (const k of Object.keys(FLAGS)) api[k] = () => FLAGS[k];
           for (const m of FWD) api[m] = (...args) => post(m, args);
+          for (const k of Object.keys(REPLIES)) api[k] = (...args) => { post(k, args); return REPLIES[k]; };
+          for (const k of Object.keys(LOOKUPS)) api[k] = (a, b) => { post(k, [a, b]); const row = (LOOKUPS[k][a] || {})[b]; return typeof row === 'string' ? row : ''; };
           api.__set = (k, v) => { if (typeof v === 'boolean') FLAGS[k] = v; else TEXTS[k] = v; };
           Object.defineProperty(window, '\(global)', { value: api, configurable: true });
         })();
@@ -132,6 +154,8 @@ final class PageSession: ObservableObject {
             NeuroPage.setUp(session)
         case .music:
             MusicPage.setUp(session)
+        case .recap:
+            RecapPage.setUp(session)
         }
         return session
     }

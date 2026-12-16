@@ -28,22 +28,22 @@ public enum VoiceCatalog {
             lang: "es-MX",
             id: "capri-clips-es-MX-private-production",
             file: "capri-clips-es-MX.zip",
-            bytes: 5_161_523,
-            sha: "cd22164f10e6ae38279c50c20abed3b026feb068327f21af5bbd27e5c699fb83",
-            clips: 303,
-            version: "9.3.0"
+            bytes: 6_674_802,
+            sha: "80a22317a5350215b5313d68861ade4654b37ef35eab0cb038b663caf5cf3493",
+            clips: 380,
+            version: "9.5.0"
         ),
         VoicePack(
             lang: "en-US",
             id: "capri-clips-en-US-private-production",
             file: "capri-clips-en-US.zip",
-            bytes: 4_772_717,
-            sha: "0edbde285923df4f48bff20bbdad977a3a25b053c4015c590641c80408f8fb6d",
-            clips: 305,
-            version: "9.3.0"
+            bytes: 6_201_401,
+            sha: "2bda1c19959b27bb384a4f65886eb408810d1f4d368efd292926837d1128f138",
+            clips: 382,
+            version: "9.5.0"
         ),
     ]
 
     /// Donde se descargan los packs: `<channel>/<file>`.
-    public static let channel = "https://github.com/emmanuelquintana/capri-android/releases/download/capri-voz-9.3.0"
+    public static let channel = "https://github.com/emmanuelquintana/capri-android/releases/download/capri-voz-9.5.0"
 }

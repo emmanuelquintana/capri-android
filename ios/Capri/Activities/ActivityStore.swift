@@ -203,6 +203,9 @@ final class ActivityStore: ObservableObject {
             found.append(ending)
         }
         ActivityListStore.append(found, defaults)
+        for ending in found { // (1.16.0) Tu recap: lo que terminó y los minutos de concentración
+            RecapStore.activityEnded(kind: ending.kind, minutes: ending.minutes, defaults: defaults)
+        }
     }
 
     // MARK: - Bandera de foco

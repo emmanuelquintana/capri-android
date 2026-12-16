@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.16.0
 
 - **✨ Novedades**
+- **Tu recap:** tu año con Capri en diapositivas, listo para compartir: cuántos días llevamos juntos, cuánto hemos hablado, a qué hemos jugado y tu tipo. Ábrelo desde Novedades, desde la campanita o con la oferta tras actualizar, y mira también «Cómo hemos crecido». Todo se queda en tu teléfono.
 - **Voz inmersiva:** cuando Capri ve tu pantalla su voz cambia según lo que ve (miedo, tristeza, alegría, aburrimiento). Nueva opción en Personalidad: «Habla como si fuera real», para que no mencione pantallas ni apps (si le preguntas en serio, dice la verdad).
 - **Asistente más útil:** pídele «volumen al 50», «cuánta batería me queda», «cuánto espacio libre tengo», «qué copié» o «abre el wifi» y Capri lo hace o contesta al instante, también encadenado («abre el wifi y sube el volumen»).
 - **Varias conversaciones:** ahora puedes tener tantas conversaciones con Capri como quieras, como en un chat de IA. Cada una guarda su propio historial y su propio contexto: ella no mezcla lo que hablaron en una con lo de otra. Toca «💬» arriba del chat para crear una nueva, cambiar de conversación, renombrarla o borrarla. Tu chat de siempre queda como «Chat principal». Lo que Capri sabe de ti (tus gustos, su personalidad) sigue siendo el mismo en todas.

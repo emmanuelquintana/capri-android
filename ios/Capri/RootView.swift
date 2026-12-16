@@ -61,6 +61,8 @@ struct RootView: View {
     @State private var showWelcome = OnboardingView.shouldShow
     /// La oferta del oído neuronal («Oye Capri»), una vez al abrir si aún no lo tiene.
     @State private var showEarsOffer = false
+    /// (1.16.0) La oferta única de Tu recap tras actualizar a 1.16 («¿Quieres ver tu recap?», Sí / Luego).
+    @State private var showRecapOffer = false
     /// Aviso breve tras una acción de un widget (capri://…, WidgetLinks.swift).
     @State private var widgetNotice: String?
     @EnvironmentObject private var appModel: AppModel
@@ -140,11 +142,14 @@ struct RootView: View {
             // al abrir la app: lo que terminó, el foco y el modo zen (si la sesión ya acabó)
             await ActivityStore.shared.refresh()
             await ZenStore.shared.didBecomeActive(fromBackground: false)
+            RecapStore.bumpDay() // (1.16.0) Tu recap: hoy usaste Capri
             // espera a que se cierre la bienvenida de la primera vez
             try? await Task.sleep(nanoseconds: 2_500_000_000)
             let ears = EarsController.shared
             ears.setAppLanguage(appModel.settings.language)
             if !showWelcome, ears.shouldOffer() { showEarsOffer = true }
+            // (1.16.0) la oferta de Tu recap, una vez tras actualizar, después de la del oído (nunca las dos a la vez)
+            if !showWelcome, !showEarsOffer, RecapStore.offerDue() { showRecapOffer = true }
         }
         .alert("Motor de voz nuevo", isPresented: $showEarsOffer) {
             Button("Sí, bajarlo") { EarsController.shared.offerAccepted() }
@@ -152,6 +157,17 @@ struct RootView: View {
             Button("No, gracias", role: .cancel) { EarsController.shared.offerNever() }
         } message: {
             Text("Capri ya puede oír su nombre sin que toques nada: dile «Oye Capri» con el chat abierto. Hay que bajar unos modelos con Wi-Fi (unos \(max(EarsController.shared.needMb, 1)) MB). ¿Lo bajo?")
+        }
+        .alert(RecapText.text(.offerTitle), isPresented: $showRecapOffer) {
+            Button(RecapText.text(.offerYes)) {
+                RecapStore.markOffered()
+                AppNavigator.shared.open("recap", extra: [:])
+            }
+            Button(RecapText.text(.offerLater), role: .cancel) {
+                RecapStore.markOffered()
+            }
+        } message: {
+            Text(RecapText.text(.offerText))
         }
     }
 

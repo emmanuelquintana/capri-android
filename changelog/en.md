@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.16.0
 
 - **✨ What's new**
+- **Your recap:** your year with Capri in slides, ready to share: how many days we've been together, how much we've talked, what we've played and your type. Open it from What's new, the bell, or the offer after updating, and see «How we've grown» too. It all stays on your phone.
 - **Immersive voice:** when Capri looks at your screen her voice changes with what she sees (fear, sadness, joy, boredom). New option in Personality: «Talks as if she were real», so she doesn't mention screens or apps (if you ask her seriously, she tells the truth).
 - **More useful assistant:** ask «volume to 50», «how much battery do I have», «how much free space do I have», «what did I copy» or «open wifi» and Capri does it or answers instantly, even chained («open wifi and turn the volume up»).
 - **Several conversations:** you can now have as many conversations with Capri as you like, just like in an AI chat. Each one keeps its own history and its own context, so she never mixes what you talked about in one with another. Tap «💬» above the chat to start a new one, switch, rename or delete. Your usual chat stays as «Main chat». What Capri knows about you (your tastes, her personality) is the same in all of them.
