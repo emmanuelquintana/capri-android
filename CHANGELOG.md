@@ -35,6 +35,8 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Noticias a tu gusto:** en Ajustes › Noticias eliges los temas que te importan (geek, cine y series, anime, videojuegos, música, K-pop y más), añades lo que sigues tú (por ejemplo «Doomsday») y marcas tus fuentes favoritas (IGN, Xataka, SensaCine, Crunchyroll y muchas más). También puedes pedir un tema al momento: «Capri, noticias de anime».
 
 - **Interfaz más fluida, estilo Edgerunners:** al cambiar de pantalla cruza el rayo rojo de Capri y la pantalla entra con un pequeño glitch; la barra de abajo tiene una cápsula amarilla que se desliza, y al poner el dedo encima el botón se alza dentro de la barra (desliza el dedo para elegir). Los botones rebotan al tocarlos, la tienda se recarga deslizando hacia abajo y tocar la pestaña en la que ya estás te lleva arriba. En Ligero se acortan y en Ultra ligero se apagan, para que vaya fluido en cualquier teléfono.
+- **Copia en ZIP:** exporta e importa tu copia de Capri desde «Tu cuenta», sin necesidad de iniciar sesión.
+- **Ajustes de IA a un toque:** el selector «¿Qué IA le contesta?» tiene un botón que abre los ajustes de IA.
 - **🛠️ Errores corregidos**
 - En Música, el orden, el aleatorio y la repetición están arriba, antes de tus listas.
 - La campanita ya no tapa el botón de búsqueda en Música.
@@ -47,6 +49,8 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Tus claves, a salvo:** tus claves se guardan cifradas en tu teléfono y ya no se pierden al cerrar Capri.
 - **Capri ya no desaparece ni se abre sola:** después de «Salir» no vuelve a abrirse por su cuenta, ya no deja una capa invisible que se come tus toques y arranca más ligera.
 - **Micrófono:** los audífonos con micrófono (Bluetooth o con cable) y los celulares con el micrófono muy bajo, como algunos Redmi, ahora se oyen bien.
+- **Spotify y YouTube Music:** suenan desde el reproductor sin abrir sus apps, y YouTube Music ya reproduce la canción.
+- **Cuenta:** si el servidor de cuentas llega a su límite del día, Capri te lo explica y vuelve a intentarlo sola; además guarda menos veces para no agotarlo.
 
 ## 1.15.13
 

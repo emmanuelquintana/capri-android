@@ -34,6 +34,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Tin tức theo ý bạn:** trong Cài đặt › Tin tức, chọn chủ đề bạn thích (geek, phim ảnh, anime, trò chơi, âm nhạc, K-pop và hơn nữa), thêm điều bạn theo dõi (ví dụ «Doomsday») và chọn nguồn yêu thích (IGN, VnExpress, Crunchyroll và nhiều nguồn khác). Bạn cũng có thể hỏi ngay một chủ đề: «Capri, tin về anime».
 
 - **Giao diện mượt hơn, phong cách Edgerunners:** khi chuyển màn hình, tia sét đỏ của Capri lướt qua và màn hình hiện ra với chút hiệu ứng glitch; thanh dưới có viên nang vàng trượt theo, và khi đặt ngón tay lên, nút sẽ nhô lên ngay trong thanh (trượt ngón tay để chọn). Các nút nảy nhẹ khi chạm, cửa hàng tải lại khi kéo xuống, và chạm vào thẻ đang mở sẽ đưa bạn lên đầu trang. Ở chế độ Nhẹ chúng ngắn hơn và ở Siêu nhẹ thì tắt hẳn, để mượt trên mọi thiết bị.
+- **Sao lưu ZIP:** xuất và nhập bản sao Capri của bạn trong «Tài khoản của bạn», không cần đăng nhập.
+- **Cài đặt AI chỉ một chạm:** bộ chọn «AI nào trả lời cô ấy?» có nút mở cài đặt AI.
 - **🛠 Lỗi đã sửa**
 - Trong Âm nhạc, sắp xếp, phát ngẫu nhiên và lặp lại giờ nằm ở trên cùng, trước danh sách của bạn.
 - Chiếc chuông không còn che nút tìm kiếm trong Âm nhạc.
@@ -46,6 +48,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Khóa của bạn được an toàn:** các khóa của bạn được lưu mã hóa trên điện thoại và không còn bị mất khi đóng Capri.
 - **Capri không còn biến mất hay tự mở:** sau khi «Thoát» cô ấy không tự mở lại, không còn để lại lớp vô hình nuốt các cú chạm của bạn và khởi động nhẹ hơn.
 - **Micro:** tai nghe có micro (Bluetooth hoặc có dây) và điện thoại có micro rất nhỏ, như một số máy Redmi, giờ đã nghe rõ.
+- **Spotify và YouTube Music:** phát ngay từ trình phát mà không mở ứng dụng của chúng, và YouTube Music giờ phát được bài hát.
+- **Tài khoản:** nếu máy chủ tài khoản đạt giới hạn trong ngày, Capri sẽ giải thích và tự thử lại; cô cũng lưu ít lần hơn để không cạn.
 
 ## 1.15.13
 

@@ -34,6 +34,8 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Des actus à ton goût :** dans Réglages › Actus, choisis les thèmes qui t'intéressent (geek, cinéma et séries, anime, jeux vidéo, musique, K-pop et plus), ajoute ce que tu suis (par exemple «Doomsday») et coche tes sources préférées (IGN, Le Monde, Crunchyroll et bien d'autres). Tu peux aussi en demander un sur le moment : «Capri, les infos sur l'anime».
 
 - **Interface plus fluide, style Edgerunners :** quand tu changes d'écran, l'éclair rouge de Capri le traverse et l'écran arrive avec un petit glitch ; la barre du bas a une capsule jaune qui glisse, et quand tu poses le doigt dessus le bouton se soulève dans la barre (glisse le doigt pour choisir). Les boutons rebondissent quand tu les touches, la boutique se recharge en tirant vers le bas et toucher l'onglet où tu es déjà te ramène en haut. En mode Léger elles sont plus courtes et en Ultra léger elles s'éteignent, pour rester fluide sur tout appareil.
+- **Copie en ZIP :** exporte et importe ta copie de Capri depuis « Ton compte », sans avoir à te connecter.
+- **Réglages de l'IA en un geste :** le sélecteur « Quelle IA lui répond ? » a un bouton qui ouvre les réglages de l'IA.
 - **🛠 Bugs corrigés**
 - Dans Musique, le tri, l'aléatoire et la répétition sont maintenant en haut, avant tes listes.
 - La cloche ne cache plus le bouton de recherche dans Musique.
@@ -46,6 +48,8 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Tes clés, en sécurité:** tes clés sont enregistrées chiffrées sur ton téléphone et ne se perdent plus quand tu fermes Capri.
 - **Capri ne disparaît plus et ne s’ouvre plus toute seule :** après « Quitter » elle ne se rouvre pas seule, ne laisse plus de couche invisible qui avale tes touches et démarre plus légère.
 - **Micro :** les casques avec micro (Bluetooth ou filaires) et les téléphones au micro très faible, comme certains Redmi, sont maintenant bien entendus.
+- **Spotify et YouTube Music :** ils jouent depuis le lecteur sans ouvrir leurs applis, et YouTube Music joue enfin la chanson.
+- **Compte :** si le serveur de comptes atteint sa limite du jour, Capri l'explique et réessaie toute seule ; elle sauvegarde aussi moins souvent pour ne pas l'épuiser.
 
 ## 1.15.13
 

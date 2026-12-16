@@ -34,6 +34,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Notizie su misura:** in Impostazioni › Notizie scegli gli argomenti che ti interessano (geek, cinema e serie, anime, videogiochi, musica, K-pop e altro), aggiungi quello che segui tu (per esempio «Doomsday») e seleziona le tue fonti preferite (IGN, la Repubblica, Crunchyroll e molte altre). Puoi anche chiederne uno al momento: «Capri, notizie su anime».
 
 - **Interfaccia più fluida, stile Edgerunners:** quando cambi schermata il fulmine rosso di Capri la attraversa e la schermata entra con un piccolo glitch; la barra in basso ha una capsula gialla che scorre, e quando ci appoggi il dito il pulsante si solleva dentro la barra (fai scorrere il dito per scegliere). I pulsanti rimbalzano al tocco, il negozio si ricarica tirando giù e toccare la scheda in cui sei già ti riporta in cima. In modalità Leggera sono più brevi e in Ultra leggera si spengono, così tutto resta fluido su ogni dispositivo.
+- **Copia in ZIP:** esporta e importa la tua copia di Capri da «Il tuo account», senza accedere.
+- **Impostazioni IA con un tocco:** il selettore «Quale IA le risponde?» ha un pulsante che apre le impostazioni IA.
 - **🛠 Errori corretti**
 - In Musica, ordinamento, casuale e ripeti ora sono in alto, prima delle tue playlist.
 - La campanella non copre più il pulsante di ricerca in Musica.
@@ -46,6 +48,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Le tue chiavi, al sicuro:** le tue chiavi sono salvate cifrate sul telefono e non si perdono più quando chiudi Capri.
 - **Capri non sparisce più e non si apre da sola:** dopo «Esci» non si riapre da sola, non lascia più uno strato invisibile che si mangia i tocchi e parte più leggera.
 - **Microfono:** le cuffie con microfono (Bluetooth o con filo) e i telefoni con il microfono molto basso, come alcuni Redmi, ora si sentono bene.
+- **Spotify e YouTube Music:** suonano dal lettore senza aprire le loro app, e YouTube Music ora riproduce la canzone.
+- **Account:** se il server degli account raggiunge il limite del giorno, Capri lo spiega e riprova da sola; salva anche meno spesso per non esaurirlo.
 
 ## 1.15.13
 
