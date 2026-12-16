@@ -200,7 +200,6 @@ class MainActivity : Activity() {
     private var pillFlashAnim: ValueAnimator? = null
     private var glowAnim: ValueAnimator? = null
     private var lifted = -1 // the tab under the finger on the bar, risen
-    private val pillSpring = OvershootInterpolator(1.2f)
     private lateinit var barScrim: View // (1.16) the dark fade behind the bar
 
     // (1.12.0) a screen inside a screen of Ajustes (Ajustes de voz › Voz en la nube…): its way back is to that screen
@@ -224,7 +223,7 @@ class MainActivity : Activity() {
         sub = page
         (page as? ScrollView)?.scrollTo(0, 0)
         page.visibility = View.VISIBLE
-        if (animate) { boltWipe.play(toRight = true); ui.tabEnter(page, fromRight = true) } // (1.16) forward: the bolt goes right
+        if (animate) ui.tabEnter(page, fromRight = true) // (1.16) forward: in from the right on a spring (the bolt is for tabs only)
         refresh()
     }
 
@@ -235,12 +234,12 @@ class MainActivity : Activity() {
         parentOf[open]?.let { up ->
             sub = up
             up.visibility = View.VISIBLE
-            if (animate) { boltWipe.play(toRight = false); ui.tabEnter(up, fromRight = false) } // (1.16) back: the bolt goes left
+            if (animate) ui.tabEnter(up, fromRight = false) // (1.16) back: in from the left
             refresh()
             return true
         }
         sub = null
-        tabs.getOrNull(current)?.page?.let { it.visibility = View.VISIBLE; if (animate) { boltWipe.play(toRight = false); ui.tabEnter(it, fromRight = false) } }
+        tabs.getOrNull(current)?.page?.let { it.visibility = View.VISIBLE; if (animate) ui.tabEnter(it, fromRight = false) }
         return true
     }
 
@@ -299,6 +298,7 @@ class MainActivity : Activity() {
         window.statusBarColor = Hud.INK
         window.navigationBarColor = Hud.INK
         ui = Ui(this)
+        ui.motionLevel = ui.motionFrom(this) // (1.16) how much the app moves (Ui.motionLevel)
 
         val root = FrameLayout(this).apply { background = Hud.Backdrop(ui.dp(3f)) }
         content = FrameLayout(this)
@@ -559,10 +559,11 @@ class MainActivity : Activity() {
         bar.requestLayout()
         if (animate) {
             val fromRight = i > previous
-            if (i != previous) boltWipe.play(toRight = fromRight)
+            if (i != previous && ui.motionLevel == 2) boltWipe.play(toRight = fromRight) // (only with everything on: not in modo ligero)
             ui.tabEnter(tabs[i].page, fromRight = fromRight)
             content.removeCallbacks(refreshLater)
-            content.postDelayed(refreshLater, 200)
+            // (1.16) the page brought up to date once its glide has ended, never in the middle of it (that hitch read as a stutter)
+            content.postDelayed(refreshLater, if (ui.motionLevel == 2) 440L else 200L)
         } else refresh()
     }
 
@@ -577,7 +578,8 @@ class MainActivity : Activity() {
         val bo = b.bottom.toFloat()
         val pb = pillBar
         pillAnim?.cancel()
-        if (!pillAnimate || !ValueAnimator.areAnimatorsEnabled() || pb.indRight <= pb.indLeft) {
+        val level = ui.motionLevel
+        if (!pillAnimate || level == 0 || pb.indRight <= pb.indLeft) {
             // the first placement, or animations off: it's there
             pb.indLeft = l; pb.indRight = r; pb.indTop = t; pb.indBottom = bo
             return
@@ -586,12 +588,14 @@ class MainActivity : Activity() {
         val sr = pb.indRight
         val movingRight = (l + r) / 2 > (sl + sr) / 2
         pillAnim = ValueAnimator.ofFloat(0f, 1f).apply {
-            duration = 280
+            // (1.16) a real spring (Ui.SPRING_PILL), the leading edge a little ahead so it stretches as it goes; modo ligero: a short glide
+            duration = if (level == 2) 460 else 180
             interpolator = LinearInterpolator()
+            val glide = android.view.animation.DecelerateInterpolator(2f)
             addUpdateListener { a ->
                 val f = a.animatedFraction
-                val lead = pillSpring.getInterpolation(minOf(1f, f * 1.15f)) // the edge it moves toward
-                val trail = pillSpring.getInterpolation(maxOf(0f, (f - 0.15f) / 0.85f)) // the edge it leaves, a little behind
+                val lead = if (level == 2) Ui.SPRING_PILL.getInterpolation(minOf(1f, f * 1.18f)) else glide.getInterpolation(f) // the edge it moves toward
+                val trail = if (level == 2) Ui.SPRING_PILL.getInterpolation(maxOf(0f, (f - 0.12f) / 0.88f)) else glide.getInterpolation(f) // the edge it leaves
                 pb.indLeft = pillMix(sl, l, if (movingRight) trail else lead)
                 pb.indRight = pillMix(sr, r, if (movingRight) lead else trail)
             }
@@ -599,7 +603,7 @@ class MainActivity : Activity() {
         }
         pb.indTop = t
         pb.indBottom = bo
-        flashBorder()
+        if (level == 2) flashBorder()
     }
 
     private fun pillMix(a: Float, b: Float, t: Float) = a + (b - a) * t
@@ -673,21 +677,27 @@ class MainActivity : Activity() {
         if (lifted >= 0) sinkTab(lifted)
         lifted = t
         val btn = tabs[t].button
+        bar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        val level = ui.motionLevel
+        if (level == 0) return // ultra ligero: the tick, nothing moves
         btn.animate().cancel()
-        btn.animate().translationY(-ui.dp(5f)).scaleX(1.12f).scaleY(1.12f).setDuration(120)
-            .setInterpolator(android.view.animation.DecelerateInterpolator(1.6f)).start() // (its own curve: the sink's overshoot would stick)
+        // (1.16) it pops up on a bouncy spring (its own curve each time: a previous one would stick to the animator)
+        btn.animate().translationY(-ui.dp(6f)).scaleX(1.14f).scaleY(1.14f).setDuration(if (level == 2) 340 else 120)
+            .setInterpolator(if (level == 2) Ui.SPRING_BOUNCY else android.view.animation.DecelerateInterpolator(2f)).start()
         pillBar.glowLeft = btn.left + ui.dp(8f)
         pillBar.glowRight = btn.right - ui.dp(8f)
         glowTo(1f, 120)
-        bar.animate().cancel()
-        bar.animate().translationY(-ui.dp(2f)).setDuration(120).setInterpolator(android.view.animation.DecelerateInterpolator(1.6f)).start()
-        bar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        if (level == 2) {
+            bar.animate().cancel()
+            bar.animate().translationY(-ui.dp(3f)).setDuration(340).setInterpolator(Ui.SPRING_SOFT).start()
+        }
     }
 
     private fun sinkTab(t: Int) {
         tabs[t].button.animate().cancel()
-        tabs[t].button.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(240)
-            .setInterpolator(OvershootInterpolator(2f)).start()
+        val level = ui.motionLevel
+        tabs[t].button.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(if (level == 2) 420 else 140)
+            .setInterpolator(if (level == 2) Ui.SPRING_BOUNCY else android.view.animation.DecelerateInterpolator(2f)).start()
     }
 
     /** Lets go of the lifted item: it springs back, the bar settles, the glow goes. */
@@ -697,7 +707,8 @@ class MainActivity : Activity() {
         lifted = -1
         glowTo(0f, 200)
         bar.animate().cancel()
-        bar.animate().translationY(0f).setDuration(240).setInterpolator(OvershootInterpolator(2f)).start()
+        bar.animate().translationY(0f).setDuration(if (ui.motionLevel == 2) 420 else 140)
+            .setInterpolator(if (ui.motionLevel == 2) Ui.SPRING_BOUNCY else android.view.animation.DecelerateInterpolator(2f)).start()
     }
     private val refreshLater = Runnable { if (!isFinishing) refresh() }
 
@@ -706,6 +717,7 @@ class MainActivity : Activity() {
         // (1.12.2) the language changed while you were away (her own menu): the app in it now
         if (madeIn != null && Lang.get(this) != madeIn) { recreate(); return }
         if (!::ui.isInitialized) return
+        ui.motionLevel = ui.motionFrom(this) // (1.16) ultra ligero / ligero / her animations: how much the app moves
         // back in the app: her service can take the microphone again if her ears are on (Android
         // only lets it while the app is in front)
         if (Ears.enabled(this)) CapriService.current?.voiceChanged()
@@ -4581,12 +4593,16 @@ class MainActivity : Activity() {
                 // (once her page has saved it: it's what the new one reads)
                 if (Perf.lite(this@MainActivity, it) != was) now.postDelayed({ CapriService.current?.overlay?.reload() }, 800)
                 now.postDelayed({ showNow() }, 400)
+                ui.motionLevel = ui.motionFrom(this@MainActivity) // (1.16) the app's own moves follow the mode at once
             }, ui.block(8))
             addView(now, ui.block(8))
             addView(ui.text(getString(R.string.still_motion), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.still_motion_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.still_auto to "auto", R.string.still_full to "full", R.string.still_reduced to "reduced", R.string.still_off to "off"),
-                { Store(this@MainActivity).configString("motion") ?: "auto" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "motion", it) }, ui.block(6))
+                { Store(this@MainActivity).configString("motion") ?: "auto" }, { a, b -> a == b }) {
+                    CapriSettings.set(this@MainActivity, "motion", it)
+                    ui.motionLevel = ui.motionFrom(this@MainActivity) // (1.16) and the app's own moves with it
+                }, ui.block(6))
             addView(ui.text(getString(R.string.perf_ultra_hint), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
         }, ui.block(16))
 

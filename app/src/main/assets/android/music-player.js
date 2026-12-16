@@ -627,7 +627,8 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     (value !== null ? input : yes).focus();
   });
 
-  panel.append(header, chips, modes, deviceBtn, setup, form, status, grid, collectionsBar, orderBar, listHead, list, nowWrap, playHint, full);
+  // (1.16, Emma: «los filtros salen abajo») the order, shuffle and repeat sit up top, before the playlists, not after them
+  panel.append(header, chips, modes, deviceBtn, setup, form, status, orderBar, grid, collectionsBar, listHead, list, nowWrap, playHint, full);
   root.replaceChildren(panel);
 
   function renderNow() {

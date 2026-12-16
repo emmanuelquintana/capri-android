@@ -236,32 +236,47 @@ class Ui(private val a: Activity) {
     private val kidAnims = java.util.WeakHashMap<View, ValueAnimator>()
 
     /**
-     * (1.16, Emma: «transiciones... cyberpunk edgerunners») a tab or a screen comes in from the side it travels from: 22 dp
-     * and a fade over 240 ms, with a glitch in its first 90 ms (two quick steps sideways), then its first blocks come in one
-     * after another. Only translation and alpha, in a hardware layer for the length of the slide. With the system's
-     * animations off the page just appears.
+     * (1.16, Emma: «no me gustaron, deben ser más juice y fluidas… y revisar los modos ultra ligero, ligero») how much the app
+     * moves: 2 = everything (springs, the bolt, the blocks one after another), 1 = modo ligero or «reducido» (short glides, no
+     * bolt, no stagger), 0 = ultra ligero, her animations off or the phone's animations off (everything is just there).
+     * MainActivity sets it from the settings (motionFrom) when it starts, comes back, or a setting changes.
+     */
+    @Volatile var motionLevel = 2
+
+    fun motionFrom(ctx: android.content.Context): Int {
+        if (!ValueAnimator.areAnimatorsEnabled()) return 0
+        val mode = Perf.mode(ctx)
+        val motion = Store(ctx).configString("motion") ?: "auto"
+        if (mode == "ultra" || motion == "off") return 0
+        if (motion == "reduced" || Perf.lite(ctx, mode)) return 1
+        return 2
+    }
+
+    /**
+     * (1.16) a tab or a screen comes in from the side it travels from on a spring: it glides 28 dp, settles with a tiny
+     * overshoot, fades in during the first part, and its first blocks follow it one after another. Only translation, scale
+     * and alpha; a GPU layer only for our own (native) pages, never a WebView's (its first frame in a layer is what stutters).
      */
     fun tabEnter(v: View, fromRight: Boolean) {
         enters.remove(v)?.cancel()
-        if (!ValueAnimator.areAnimatorsEnabled()) {
-            v.alpha = 1f
-            v.translationX = 0f
-            return
-        }
-        val span = dp(22f) * (if (fromRight) 1f else -1f)
-        val jolt = dp(4f)
+        val level = motionLevel
+        if (level == 0) { rest(v); return }
+        val native = v is ScrollView
+        val span = dp(if (level == 2) 28f else 12f) * (if (fromRight) 1f else -1f)
+        val curve: android.animation.TimeInterpolator = if (level == 2) SPRING_SOFT else DecelerateInterpolator(2f)
         v.alpha = 0f
         v.translationX = span
-        v.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        if (level == 2) { v.scaleX = 0.985f; v.scaleY = 0.985f }
+        if (native) v.setLayerType(View.LAYER_TYPE_HARDWARE, null)
         val anim = ValueAnimator.ofFloat(0f, 1f).apply {
-            duration = 240
-            interpolator = DecelerateInterpolator(1.8f)
+            duration = if (level == 2) 420 else 170
+            interpolator = LinearInterpolator()
             addUpdateListener { a ->
-                val f = a.animatedFraction
-                val ms = a.currentPlayTime
-                val glitch = if (ms < 45) jolt else if (ms < 90) -jolt else 0f
-                v.alpha = f
-                v.translationX = span * (1f - f) + glitch
+                val t = a.animatedFraction
+                val k = curve.getInterpolation(t)
+                v.translationX = span * (1f - k)
+                v.alpha = minOf(1f, t / 0.4f) // in during the first 40%: the glide shows the page, not a ghost of it
+                if (level == 2) { val s = 0.985f + 0.015f * minOf(1f, k); v.scaleX = s; v.scaleY = s }
             }
             addListener(object : android.animation.AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: android.animation.Animator) = leaveEnter(v)
@@ -270,24 +285,27 @@ class Ui(private val a: Activity) {
         }
         enters[v] = anim
         anim.start()
-        stagger(v)
+        if (level == 2) stagger(v)
+    }
+
+    private fun rest(v: View) {
+        v.alpha = 1f
+        v.translationX = 0f
+        v.scaleX = 1f
+        v.scaleY = 1f
     }
 
     /** The end of a page's entrance: fully in, its layer given back. */
     private fun leaveEnter(v: View) {
-        v.alpha = 1f
-        v.translationX = 0f
-        v.setLayerType(View.LAYER_TYPE_NONE, null)
+        rest(v)
+        if (v.layerType != View.LAYER_TYPE_NONE) v.setLayerType(View.LAYER_TYPE_NONE, null)
         enters.remove(v)
     }
 
-    /**
-     * (1.16) the first six visible blocks of a scrolling page come in one after another, 35 ms apart, rising 10 dp.
-     * Only when a page is shown: never on a scroll. Their own animators, so a press on a button doesn't stop them.
-     */
+    /** (1.16) the first six visible blocks of a native page rise 16 dp one after another (28 ms apart), on a soft spring. */
     private fun stagger(page: View) {
         val col = (page as? ScrollView)?.getChildAt(0) as? LinearLayout ?: return
-        val dy = dp(10f)
+        val dy = dp(16f)
         var n = 0
         for (k in 0 until col.childCount) {
             if (n >= 6) break
@@ -297,13 +315,13 @@ class Ui(private val a: Activity) {
             c.alpha = 0f
             c.translationY = dy
             val anim = ValueAnimator.ofFloat(0f, 1f).apply {
-                startDelay = 35L * n
-                duration = 220
-                interpolator = DecelerateInterpolator(1.8f)
+                startDelay = 40L + 28L * n
+                duration = 380
+                interpolator = LinearInterpolator()
                 addUpdateListener { a ->
-                    val f = a.animatedFraction
-                    c.alpha = f
-                    c.translationY = dy * (1f - f)
+                    val t = a.animatedFraction
+                    c.alpha = minOf(1f, t / 0.45f)
+                    c.translationY = dy * (1f - SPRING_SOFT.getInterpolation(t))
                 }
                 addListener(object : android.animation.AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: android.animation.Animator) = restKid(c)
@@ -324,22 +342,42 @@ class Ui(private val a: Activity) {
     }
 
     /**
-     * (1.16, Emma: «que al tocar se sienta más juice») a press: the view sinks to 96% in 70 ms, and when the finger lifts
-     * it springs back with a little overshoot. It returns false, so the click still happens.
+     * (1.16) a press: the view sinks to 95% at once, and when the finger lifts it springs back with a little bounce, plus a soft
+     * tap (the phone's own haptics setting decides). Returns false, so the click still happens. Ultra ligero: only the tap.
      */
     fun press(v: View) {
         v.setOnTouchListener { view, e ->
             when (e.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
-                    view.animate().scaleX(0.96f).scaleY(0.96f).setDuration(70)
-                        .setInterpolator(DecelerateInterpolator()).start()
-                    view.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP) // a soft tap (the phone's own haptics setting decides)
+                    if (motionLevel > 0) view.animate().scaleX(0.95f).scaleY(0.95f).setDuration(90)
+                        .setInterpolator(DecelerateInterpolator(2f)).start()
+                    view.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP)
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> view.animate().scaleX(1f).scaleY(1f).setDuration(220)
-                    .setInterpolator(OvershootInterpolator(3f)).start()
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (motionLevel > 0) view.animate().scaleX(1f).scaleY(1f)
+                    .setDuration(if (motionLevel == 2) 420 else 160)
+                    .setInterpolator(if (motionLevel == 2) SPRING_BOUNCY else DecelerateInterpolator(2f)).start()
             }
             false
         }
+    }
+
+    /**
+     * (1.16) a real spring as an interpolator (a damped oscillation that ends at 1): the fluid, alive feel of the app. damping
+     * under 1 overshoots a little (0.5 bouncy, 0.8 soft); omega is how fast it rings over the animation's length.
+     */
+    class Spring(private val damping: Float, private val omega: Float) : android.animation.TimeInterpolator {
+        private val wd = omega * kotlin.math.sqrt(1f - damping * damping)
+        override fun getInterpolation(t: Float): Float {
+            if (t >= 1f) return 1f
+            val e = kotlin.math.exp(-damping * omega * t)
+            return 1f - e * (kotlin.math.cos(wd * t) + (damping * omega / wd) * kotlin.math.sin(wd * t))
+        }
+    }
+
+    companion object {
+        val SPRING_SOFT = Spring(0.78f, 12f)   // pages and blocks: settles with a hint of overshoot
+        val SPRING_BOUNCY = Spring(0.5f, 13f)  // a button let go, a tab lifted: a little bounce
+        val SPRING_PILL = Spring(0.62f, 12f)   // the bar's yellow capsule travelling between tabs
     }
 
     /** Steps instead of a glide (her panels' steps(3)), with a kick back near the end. */
@@ -849,21 +887,30 @@ class BoltWipe(c: Context) : View(c) {
     override fun onDraw(c: Canvas) {
         val p = progress
         if (p < 0f) return // idle: nothing to draw
-        // whole until two thirds of the way, then it fades out over the last third
-        val a = if (p < 0.67f) 1f else ((1f - p) / 0.33f).coerceIn(0f, 1f)
-        // the scan band: thin, 40%, crossing from the top to the bottom once
-        val bandH = d * 3f
-        band.alpha = (255 * 0.4f * a).toInt()
+        // (1.16, smoother) whole for most of the way, then it fades out over the last 40%
+        val a = if (p < 0.6f) 1f else ((1f - p) / 0.4f).coerceIn(0f, 1f)
+        // the scan band: thin, crossing from the top to the bottom once
+        val bandH = d * 2f
+        band.alpha = (255 * 0.3f * a).toInt()
         val by = -bandH + (height + bandH) * p
         c.drawRect(0f, by, width.toFloat(), by + bandH, band)
-        // the bolt: from the side it comes from, to the far side
+        // the bolt: from the side it comes from, to the far side, with a motion trail of two fainter copies behind it
         val x0 = if (goRight) -boltW else width.toFloat()
         val x1 = if (goRight) width.toFloat() else -boltW
+        val x = x0 + (x1 - x0) * p
+        val back = if (goRight) -1f else 1f
+        for (k in 2 downTo 1) {
+            c.save()
+            c.translate(x + back * d * 18f * k, 0f)
+            red.alpha = (255 * a * (0.32f / k)).toInt()
+            c.drawPath(bolt, red)
+            c.restore()
+        }
         c.save()
-        c.translate(x0 + (x1 - x0) * p, 0f)
-        glow.alpha = (255 * 0.22f * a).toInt()
+        c.translate(x, 0f)
+        glow.alpha = (255 * 0.2f * a).toInt()
         c.drawPath(bolt, glow)
-        yellow.alpha = (255 * 0.6f * a).toInt() // the echo, behind it
+        yellow.alpha = (255 * 0.55f * a).toInt() // the echo, behind it
         c.save()
         c.translate(d * 3f, d * 3f)
         c.drawPath(bolt, yellow)
@@ -873,7 +920,7 @@ class BoltWipe(c: Context) : View(c) {
         c.restore()
     }
 
-    /** Plays the bolt once: left to right (toRight), or right to left. A bolt still running is cut short. */
+    /** Plays the bolt once: left to right (toRight), or right to left, eased in and out. A bolt still running is cut short. */
     fun play(toRight: Boolean) {
         anim?.cancel()
         goRight = toRight
@@ -884,9 +931,9 @@ class BoltWipe(c: Context) : View(c) {
         }
         progress = 0f
         anim = ValueAnimator.ofFloat(0f, 1f).apply {
-            duration = 260
-            interpolator = LinearInterpolator()
-            addUpdateListener { a -> progress = a.animatedFraction; invalidate() }
+            duration = 340
+            interpolator = android.view.animation.PathInterpolator(0.4f, 0f, 0.2f, 1f)
+            addUpdateListener { a -> progress = a.animatedValue as Float; invalidate() }
             addListener(object : android.animation.AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: android.animation.Animator) {
                     progress = -1f

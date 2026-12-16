@@ -33,8 +33,9 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Batterie :** Capri consomme moins de batterie : elle se calme écran éteint, quand le téléphone chauffe ou quand la batterie est faible.
 - **Des actus à ton goût :** dans Réglages › Actus, choisis les thèmes qui t'intéressent (geek, cinéma et séries, anime, jeux vidéo, musique, K-pop et plus), ajoute ce que tu suis (par exemple «Doomsday») et coche tes sources préférées (IGN, Le Monde, Crunchyroll et bien d'autres). Tu peux aussi en demander un sur le moment : «Capri, les infos sur l'anime».
 
-- **Interface plus fluide, style Edgerunners :** quand tu changes d'écran, l'éclair rouge de Capri le traverse et l'écran arrive avec un petit glitch ; la barre du bas a une capsule jaune qui glisse, et quand tu poses le doigt dessus le bouton se soulève dans la barre (glisse le doigt pour choisir). Les boutons rebondissent quand tu les touches, la boutique se recharge en tirant vers le bas et toucher l'onglet où tu es déjà te ramène en haut.
+- **Interface plus fluide, style Edgerunners :** quand tu changes d'écran, l'éclair rouge de Capri le traverse et l'écran arrive avec un petit glitch ; la barre du bas a une capsule jaune qui glisse, et quand tu poses le doigt dessus le bouton se soulève dans la barre (glisse le doigt pour choisir). Les boutons rebondissent quand tu les touches, la boutique se recharge en tirant vers le bas et toucher l'onglet où tu es déjà te ramène en haut. En mode Léger elles sont plus courtes et en Ultra léger elles s'éteignent, pour rester fluide sur tout appareil.
 - **🛠 Bugs corrigés**
+- Dans Musique, le tri, l'aléatoire et la répétition sont maintenant en haut, avant tes listes.
 - La cloche ne cache plus le bouton de recherche dans Musique.
 - **Compte :** « Enregistrer maintenant » n'échoue plus avec « Une erreur s'est produite » quand ta sauvegarde est grosse : si elle ne tient pas, Capri garde ton chat le plus récent et retire le plus ancien.
 - **Pensées spontanées :** Capri ne commence plus une phrase pour la couper au milieu ; elle attend une phrase complète et garde assez de temps pour la terminer.

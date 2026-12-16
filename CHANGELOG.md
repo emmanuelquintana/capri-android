@@ -34,8 +34,9 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Batería:** Capri gasta menos batería: se calma con la pantalla apagada, cuando el teléfono está caliente o con poca batería.
 - **Noticias a tu gusto:** en Ajustes › Noticias eliges los temas que te importan (geek, cine y series, anime, videojuegos, música, K-pop y más), añades lo que sigues tú (por ejemplo «Doomsday») y marcas tus fuentes favoritas (IGN, Xataka, SensaCine, Crunchyroll y muchas más). También puedes pedir un tema al momento: «Capri, noticias de anime».
 
-- **Interfaz más fluida, estilo Edgerunners:** al cambiar de pantalla cruza el rayo rojo de Capri y la pantalla entra con un pequeño glitch; la barra de abajo tiene una cápsula amarilla que se desliza, y al poner el dedo encima el botón se alza dentro de la barra (desliza el dedo para elegir). Los botones rebotan al tocarlos, la tienda se recarga deslizando hacia abajo y tocar la pestaña en la que ya estás te lleva arriba.
+- **Interfaz más fluida, estilo Edgerunners:** al cambiar de pantalla cruza el rayo rojo de Capri y la pantalla entra con un pequeño glitch; la barra de abajo tiene una cápsula amarilla que se desliza, y al poner el dedo encima el botón se alza dentro de la barra (desliza el dedo para elegir). Los botones rebotan al tocarlos, la tienda se recarga deslizando hacia abajo y tocar la pestaña en la que ya estás te lleva arriba. En Ligero se acortan y en Ultra ligero se apagan, para que vaya fluido en cualquier teléfono.
 - **🛠️ Errores corregidos**
+- En Música, el orden, el aleatorio y la repetición están arriba, antes de tus listas.
 - La campanita ya no tapa el botón de búsqueda en Música.
 - **Cuenta:** «Guardar ahora» ya no falla con «Algo falló» cuando tu copia es grande: si no cabe, Capri guarda lo más reciente de tu chat y se quita lo más viejo.
 - **Comentarios espontáneos:** Capri ya no empieza a decir una frase y la deja a medias; espera una oración completa y conserva tiempo suficiente para terminarla.
