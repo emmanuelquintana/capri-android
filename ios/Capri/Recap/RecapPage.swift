@@ -22,6 +22,9 @@ enum RecapPage {
 
         // Abrir el recap cuenta como verlo (la campanita deja de mostrarlo).
         RecapStore.markSeen()
+        // (1.16.2) La sesión de audio del recap es .playback antes de nada: su música (un <audio> de la página) y
+        // sus frases suenan aunque el interruptor de silencio esté activado, como en Android.
+        RecapAudio.hold()
         session.text("info", PageInfo.json())
         var snapshot = RecapStore.snapshot()
         snapshot["name"] = name
@@ -41,12 +44,24 @@ enum RecapPage {
         session.lookup("recapSay", RecapVoicePhrases.table(phrases)) { args in
             let event = PageArgs.string(args, 0)
             let phraseLang = PageArgs.string(args, 1)
-            guard let phrase = RecapVoicePhrases.find(event, in: phrases[shortLanguage(phraseLang)] ?? []) else {
+            let short = shortLanguage(phraseLang)
+            var list = phrases[short] ?? []
+            if RecapVoicePhrases.find(event, in: list) == nil {
+                // (como Android) el paquete pudo llegar en esta misma sesión de la página: se relee una vez.
+                list = RecapVoicePhrases.load()[short] ?? []
+            }
+            guard let phrase = RecapVoicePhrases.find(event, in: list) else {
+                DiagLog.append(level: "I", text: "recap: frase \(event) (\(short)) no está en su paquete")
+                if list.isEmpty {
+                    DiagLog.append(level: "I", text: "recap: sin frases recap.* en \(short): se pide el paquete")
+                    ensureRecapPack(short, phrases: [:])
+                }
                 return NSNull()
             }
             await MainActor.run {
                 // Como Ears.say(kind = answer, clipOnly): suena aunque el timbre esté en silencio, y solo su grabación;
                 // nunca otra voz en su lugar.
+                RecapAudio.activate()
                 VoiceHandlers.speaker.say([
                     "text": phrase.text,
                     "lang": phraseLang,
@@ -66,6 +81,7 @@ enum RecapPage {
             let nameLang = PageArgs.string(args, 1)
             guard !spoken.isEmpty, fishReady(lang: nameLang, cfg: BridgeStorage.readConfig()) else { return NSNull() }
             await MainActor.run {
+                RecapAudio.activate()
                 VoiceHandlers.speaker.say(["text": spoken, "lang": nameLang, "kind": "answer", "id": "recap-name"])
             }
             return NSNull()
@@ -74,6 +90,15 @@ enum RecapPage {
         // Su voz se calla al cerrar el recap o al apagarla (como recapHush en Android).
         session.forward("recapHush") { _ in
             await MainActor.run { VoiceHandlers.speaker.stop(id: "") }
+            return NSNull()
+        }
+
+        // Al cerrar (done), la sesión de audio deja de ser la del recap: vuelve a la de siempre.
+        session.forward("done") { [weak session] _ in
+            await MainActor.run {
+                RecapAudio.release()
+                session?.onClose?()
+            }
             return NSNull()
         }
 
@@ -148,13 +173,10 @@ enum RecapPage {
         String(lang.prefix { $0 != "-" }).lowercased()
     }
 
-    /// Si el volumen multimedia está en 0. iOS no da ese valor hasta que la sesión de audio está activa, así que se
-    /// activa (ambient, sin cortar la música de otras apps) antes de leerlo.
+    /// Si el volumen multimedia está en 0. iOS no da ese valor hasta que la sesión de audio está activa: RecapAudio.hold
+    /// la activa antes (.playback, no .ambient: con .ambient el interruptor de silencio callaba la música del recap).
     private static func outputMuted() -> Bool {
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.ambient, mode: .default, options: [.mixWithOthers])
-        try? session.setActive(true)
-        return session.outputVolume == 0
+        AVAudioSession.sharedInstance().outputVolume == 0
     }
 
     private static let askLock = NSLock()
@@ -211,6 +233,47 @@ enum RecapPage {
             }
         }
         return nil
+    }
+}
+
+/// La sesión de audio de Tu recap. Con el recap abierto la sesión queda en .playback (no .ambient): así suenan
+/// su música y sus frases con el interruptor de silencio activado, como en Android (su medio no sigue al timbre).
+/// AudioSessionController.end() no la devuelve a .ambient mientras `held` sea verdadero.
+enum RecapAudio {
+    private static let lock = NSLock()
+    private static var heldFlag = false
+
+    /// Verdadero mientras la página del recap está abierta (hasta `release`, al cerrar con done).
+    static var held: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return heldFlag
+    }
+
+    /// Al abrir el recap: marca la sesión como del recap y la activa.
+    static func hold() {
+        lock.lock()
+        heldFlag = true
+        lock.unlock()
+        activate()
+    }
+
+    /// Al cerrar el recap (done): la siguiente vez que la voz termine, la sesión vuelve a la normal.
+    static func release() {
+        lock.lock()
+        heldFlag = false
+        lock.unlock()
+    }
+
+    /// .playback (modo .default, .mixWithOthers: no corta la música de otras apps). Antes de cada frase y cada nombre.
+    static func activate() {
+        let session = AVAudioSession.sharedInstance()
+        do {
+            try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+            try session.setActive(true)
+        } catch {
+            DiagLog.append(level: "W", text: "recap: la sesión de audio no se activó: \(error.localizedDescription)")
+        }
     }
 }
 
