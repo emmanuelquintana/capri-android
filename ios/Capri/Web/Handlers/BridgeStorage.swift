@@ -145,6 +145,30 @@ enum BridgeStorage {
         }
     }
 
+    /// Une el chat de otra copia con este (ChatLog.merge en Android): sin repetir, por fecha, las últimas chatLogMax.
+    static func mergeChat(_ other: [[String: Any]]) throws {
+        fileLock.lock()
+        defer { fileLock.unlock() }
+        var seen = Set<String>()
+        var all: [[String: Any]] = []
+        for entry in readChatUnlocked() + other {
+            let q = String((entry["q"] as? String ?? "").prefix(80))
+            if seen.insert("\(chatTime(entry))|\(q)").inserted {
+                all.append(entry)
+            }
+        }
+        all.sort { chatTime($0) < chatTime($1) }
+        if all.count > chatLogMax {
+            all.removeFirst(all.count - chatLogMax)
+        }
+        let data = try JSONSerialization.data(withJSONObject: all, options: [])
+        try data.write(to: url(chatLogFile), options: .atomic)
+    }
+
+    private static func chatTime(_ entry: [String: Any]) -> Int64 {
+        (entry["at"] as? NSNumber)?.int64Value ?? 0
+    }
+
     /// Vacía chatlog.json (el «Borrar» de la pestaña Chat y el vaciado de la página chatlog).
     static func clearChat() throws {
         try writeData(Data("[]".utf8), chatLogFile)

@@ -306,6 +306,9 @@ private struct AccountSettingsPage: View {
                 SettingsBody(text: "Sin cuenta", color: Hud.paper, size: 14)
                 SettingsUnavailable(text: "La cuenta todavía no está en iPhone. Por ahora tu memoria, tus ajustes y tus clases se quedan en este teléfono.")
             }
+
+            // (sin cuenta: la copia en ZIP funciona aquí aunque la cuenta no esté)
+            CopyBackupCard()
         }
     }
 }

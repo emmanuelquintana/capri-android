@@ -96,6 +96,11 @@ final class Conversations: ObservableObject {
         return ConvFile(active: mainId, items: [Conv(id: mainId, name: "", created: 0, at: 0)], deleted: [])
     }
 
+    /// Vuelve a leer conversations.json (después de importar una copia).
+    func reloadFromDisk() {
+        file = Self.load()
+    }
+
     private func save() {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
