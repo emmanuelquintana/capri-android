@@ -345,7 +345,11 @@ class Ears(private val service: CapriService) {
         val platformRecognizer = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(service) }.getOrDefault(false)
         val offlineRecognizer = !passive.broken && WakeWord.Models.installed(service, language().substringBefore('-'))
-        val should = enabled(service) && allowed(service) && pm.isInteractive && (platformRecognizer || offlineRecognizer || !passive.broken) && !CapriService.gamer && !CapriService.saving && !held
+        // (el teléfono muy caliente, o con poca batería y sin cargar: los oídos pasivos descansan; con calor moderado siguen)
+        val cs = CapriService.current
+        val rest = (cs?.thermal ?: 0) >= PowerManager.THERMAL_STATUS_SEVERE ||
+            ((cs?.batteryPercent ?: -1) in 0..15 && cs?.batteryCharging == false)
+        val should = enabled(service) && allowed(service) && pm.isInteractive && (platformRecognizer || offlineRecognizer || !passive.broken) && !CapriService.gamer && !CapriService.saving && !held && !rest
         status = when {
             !enabled(service) -> ""
             !allowed(service) -> "nomic"
@@ -353,6 +357,7 @@ class Ears(private val service: CapriService) {
             !pm.isInteractive -> "screenoff"
             CapriService.gamer -> "gamer"
             CapriService.saving -> "saver"
+            rest -> "" // (sin texto: ni escucha ni dice por qué)
             else -> status
         }
         if (should == wanted) return@post
@@ -900,6 +905,8 @@ class Ears(private val service: CapriService) {
         val tone = opts.optString("tone")
         val found = if (streaming || tone.isNotEmpty()) null else runCatching { CapriVoice.clipFor(service, lang, opts.optString("clip"), text) }.getOrNull()
         if (found != null) { if (kind == "event") phraseWhy("plays ${found.second.id}"); return@sayNow playClip(id, found.first, found.second) }
+        // (1.16.1, Tu recap) "clipOnly": one of her recorded phrases or nothing; a phrase is never read in another voice
+        if (opts.optBoolean("clipOnly")) return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "noclip") }
         // one of her phrases without its recording: she doesn't read it out in another voice
         if (kind == "event") { phraseWhy("noclip ${opts.optString("clip")}"); return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "noclip") } }
         // her new answers: in the voice you picked (the phone's, as before), or in writing only

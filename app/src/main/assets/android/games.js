@@ -5,6 +5,7 @@ import { applyPageMotion } from './motion-page.js';
 // tic-tac-toe, ping pong and rock-paper-scissors. She plays (or watches) and says what she thinks,
 // with her faces. How she plays, like a person and not a machine: brain.js.
 
+import './icons.js';
 import { rival, record } from './brain.js';
 import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games-core.js';
 
@@ -23,6 +24,17 @@ const el = (tag, cls, text) => {
   if (cls) e.className = cls;
   if (text != null) e.textContent = text;
   return e;
+};
+// line icons (icons.js): a pill is its icon, then its text; a tile's icon is a span like the old glyph's
+const pill = (name, text, cls = 'pill') => {
+  const b = el('button', cls);
+  b.append(CapriIcons.el(name, 14), ' ', text);
+  return b;
+};
+const iconSpan = (name, size, cls) => {
+  const s = el('span', cls);
+  s.append(CapriIcons.el(name, size));
+  return s;
 };
 const buzz = () => { try { bridge?.haptic?.(); } catch {} };
 
@@ -450,15 +462,326 @@ Object.assign(W, W_MORE[lang] || W_MORE.es);
 // 1.16.0: light word game. The lists stay on-device and are intentionally short so
 // the game works offline on modest phones. Every supported language has its own list.
 const HANGMAN_WORDS = {
-  es: [['neon', 'Una luz que Capri adora.'], ['circuito', 'Por aquí viaja la señal.'], ['mascara', 'Oculta una identidad.'], ['estrella', 'Brilla lejos, pero la ves.'], ['pixel', 'Pequeño punto de una pantalla.']],
-  en: [['neon', 'A light Capri loves.'], ['circuit', 'The signal travels here.'], ['mask', 'It hides an identity.'], ['star', 'It shines far away.'], ['pixel', 'A tiny screen dot.']],
-  fr: [['neon', 'Une lumière que Capri adore.'], ['circuit', 'Le signal passe par ici.'], ['masque', 'Il cache une identité.'], ['etoile', 'Elle brille au loin.'], ['pixel', 'Un petit point de l’écran.']],
-  pt: [['neon', 'Uma luz que Capri adora.'], ['circuito', 'O sinal passa por aqui.'], ['mascara', 'Esconde uma identidade.'], ['estrela', 'Brilha lá longe.'], ['pixel', 'Um pontinho da tela.']],
+  es: [
+    ['netrunner', 'Hackea redes desde su propia cabeza.'],
+    ['cyberdeck', 'Tu equipo para entrar a la red.'],
+    ['sandevistan', 'Acelera el mundo a tu alrededor.'],
+    ['monofilamento', 'Un cable tan fino que corta todo.'],
+    ['ciberpsicosis', 'Lo que pasa cuando el implante gana.'],
+    ['braindance', 'Grabación de sensaciones para revivir.'],
+    ['implante', 'Lo llevas bajo la piel.'],
+    ['hackeo', 'Entrar donde no debes.'],
+    ['arasaka', 'La megacorp que manda en la ciudad.'],
+    ['maelstrom', 'Una pandilla de Night City.'],
+    ['choomba', 'Amigo de la calle, de los de verdad.'],
+    ['eddies', 'Lo que ganas y gastas en la ciudad.'],
+    ['nightcity', 'La ciudad que nunca duerme.'],
+    ['lucy', 'Netrunner que sueña con la luna.'],
+    ['david', 'Mercenario de corazón grande.'],
+    ['rebecca', 'Pistolera de lengua afilada.'],
+    ['kiwi', 'Una amiga del equipo.'],
+    ['mantis', 'Cuchillas en los brazos.'],
+    ['naruto', 'Ninja que quiere ser Hokage.'],
+    ['rasengan', 'Esfera de chakra que gira.'],
+    ['sharingan', 'Ojo que copia técnicas.'],
+    ['hokage', 'El líder de la aldea.'],
+    ['goku', 'Saiyajin que nunca se rinde.'],
+    ['kamehameha', 'Onda de energía desde las manos.'],
+    ['luffy', 'Quiere ser el Rey de los Piratas.'],
+    ['nakama', 'Compañeros de viaje.'],
+    ['titan', 'Gigante detrás del muro.'],
+    ['espada', 'Hoja de los espadachines.'],
+    ['evangelion', 'Mecha que pilotan niños.'],
+    ['shinji', 'Piloto que duda demasiado.'],
+    ['deathnote', 'Cuaderno que mata con un nombre.'],
+    ['kira', 'El justiciero del cuaderno.'],
+    ['ghibli', 'El estudio de Miyazaki.'],
+    ['totoro', 'Espíritu del bosque, grande y peludo.'],
+    ['pikachu', 'Ratón eléctrico y amarillo.'],
+    ['tanjiro', 'Cazador de demonios con cicatriz.'],
+    ['nezuko', 'Hermana que se volvió demonio.'],
+    ['demonio', 'Ser de la noche que te persigue.'],
+    ['otaku', 'Fan de todo lo japonés.'],
+    ['senpai', 'El que llegó antes que tú.'],
+    ['kawaii', 'Tan tierno que desarma.'],
+    ['manga', 'Cómic japonés.'],
+    ['waifu', 'Tu personaje favorito.'],
+    ['anime', 'Dibujos animados japoneses.'],
+    ['neon', 'Una luz que Capri adora.'], ['circuito', 'Por aquí viaja la señal.'], ['mascara', 'Oculta una identidad.'], ['estrella', 'Brilla lejos, pero la ves.'], ['pixel', 'Pequeño punto de una pantalla.']],
+  en: [
+    ['netrunner', 'Hacks networks with a brain deck.'],
+    ['cyberdeck', 'Your rig for getting into the net.'],
+    ['sandevistan', 'Speeds up the world around you.'],
+    ['monofilament', 'A wire so thin it cuts anything.'],
+    ['cyberpsychosis', 'What happens when the implant wins.'],
+    ['braindance', 'Replays what someone else felt.'],
+    ['implant', 'You carry it under the skin.'],
+    ['hack', 'Getting in where you should not.'],
+    ['arasaka', 'The megacorp that runs the city.'],
+    ['maelstrom', 'A gang from Night City.'],
+    ['choomba', 'A street friend, the real kind.'],
+    ['eddies', 'What you earn and spend in the city.'],
+    ['nightcity', 'The city that never sleeps.'],
+    ['lucy', 'A netrunner who dreams of the moon.'],
+    ['david', 'A mercenary with a big heart.'],
+    ['rebecca', 'A gunner with a big mouth.'],
+    ['kiwi', 'A friend on the crew.'],
+    ['mantis', 'Blades in her arms.'],
+    ['naruto', 'A ninja who wants to be Hokage.'],
+    ['rasengan', 'A spinning ball of chakra.'],
+    ['sharingan', 'An eye that copies techniques.'],
+    ['hokage', 'The leader of the village.'],
+    ['goku', 'A Saiyan who never gives up.'],
+    ['kamehameha', 'A wave of energy from the hands.'],
+    ['luffy', 'Wants to be the Pirate King.'],
+    ['nakama', 'Friends who sail with you.'],
+    ['titan', 'A giant behind the wall.'],
+    ['sword', 'The blade of a swordsman.'],
+    ['evangelion', 'A mecha piloted by kids.'],
+    ['shinji', 'A pilot who doubts too much.'],
+    ['deathnote', 'A notebook that kills by name.'],
+    ['kira', 'The judge of the notebook.'],
+    ['ghibli', 'The studio behind Totoro.'],
+    ['totoro', 'A big, fluffy forest spirit.'],
+    ['pikachu', 'A yellow electric mouse.'],
+    ['tanjiro', 'A demon hunter with a scar.'],
+    ['nezuko', 'A sister who became a demon.'],
+    ['demon', 'A night creature that hunts you.'],
+    ['otaku', 'A fan of all things Japanese.'],
+    ['senpai', 'The one who came before you.'],
+    ['kawaii', 'Cute enough to disarm you.'],
+    ['manga', 'Japanese comics.'],
+    ['waifu', 'Your favorite character.'],
+    ['anime', 'Japanese animation.'],
+    ['neon', 'A light Capri loves.'], ['circuit', 'The signal travels here.'], ['mask', 'It hides an identity.'], ['star', 'It shines far away.'], ['pixel', 'A tiny screen dot.']],
+  fr: [
+    ['netrunner', 'Il pirate les réseaux depuis son crâne.'],
+    ['cyberdeck', 'Ton matériel pour entrer dans le réseau.'],
+    ['sandevistan', 'Accélère le monde autour de toi.'],
+    ['monofilament', 'Un fil si fin qu’il coupe tout.'],
+    ['cyberpsychose', 'Ce qui arrive quand l’implant gagne.'],
+    ['braindance', 'Enregistrement de sensations à revivre.'],
+    ['implant', 'Tu le portes sous la peau.'],
+    ['hack', 'Entrer là où tu ne devrais pas.'],
+    ['arasaka', 'La mégacorp qui dirige la ville.'],
+    ['maelstrom', 'Un gang de Night City.'],
+    ['choomba', 'Un pote de la rue, pour de vrai.'],
+    ['eddies', 'Ce que tu gagnes et dépenses en ville.'],
+    ['nightcity', 'La ville qui ne dort jamais.'],
+    ['lucy', 'Une netrunneuse qui rêve de la lune.'],
+    ['david', 'Un mercenaire au grand cœur.'],
+    ['rebecca', 'Une tireuse à la grande gueule.'],
+    ['kiwi', 'Une amie de l’équipe.'],
+    ['mantis', 'Des lames au bout des bras.'],
+    ['naruto', 'Un ninja qui rêve d’être Hokage.'],
+    ['rasengan', 'Une sphère de chakra qui tourne.'],
+    ['sharingan', 'Un œil qui copie les techniques.'],
+    ['hokage', 'Le chef du village.'],
+    ['goku', 'Un Saiyan qui ne lâche jamais.'],
+    ['kamehameha', 'Une vague d’énergie des mains.'],
+    ['luffy', 'Veut devenir le Roi des pirates.'],
+    ['nakama', 'Des compagnons de route.'],
+    ['titan', 'Un géant derrière le mur.'],
+    ['epee', 'La lame d’un bretteur.'],
+    ['evangelion', 'Un mecha piloté par des enfants.'],
+    ['shinji', 'Un pilote qui doute beaucoup.'],
+    ['deathnote', 'Un carnet qui tue avec un nom.'],
+    ['kira', 'Le justicier du carnet.'],
+    ['ghibli', 'Le studio de Miyazaki.'],
+    ['totoro', 'Un gros esprit de la forêt, tout doux.'],
+    ['pikachu', 'Une souris jaune électrique.'],
+    ['tanjiro', 'Un chasseur de démons à cicatrice.'],
+    ['nezuko', 'Une sœur devenue démon.'],
+    ['demon', 'Une créature de la nuit qui te traque.'],
+    ['otaku', 'Fan de tout ce qui est japonais.'],
+    ['senpai', 'Celui qui est là depuis plus longtemps.'],
+    ['kawaii', 'Trop mignon pour résister.'],
+    ['manga', 'Une bande dessinée japonaise.'],
+    ['waifu', 'Ton personnage préféré.'],
+    ['anime', 'Dessins animés japonais.'],
+    ['neon', 'Une lumière que Capri adore.'], ['circuit', 'Le signal passe par ici.'], ['masque', 'Il cache une identité.'], ['etoile', 'Elle brille au loin.'], ['pixel', 'Un petit point de l’écran.']],
+  pt: [
+    ['netrunner', 'Invade redes com a própria mente.'],
+    ['cyberdeck', 'Seu equipamento para invadir a rede.'],
+    ['sandevistan', 'Acelera o mundo ao seu redor.'],
+    ['monofilamento', 'Um fio tão fino que corta tudo.'],
+    ['ciberpsicose', 'O que acontece quando o implante vence.'],
+    ['braindance', 'Gravação de sensações para reviver.'],
+    ['implante', 'Você carrega sob a pele.'],
+    ['hack', 'Entrar onde você não deveria.'],
+    ['arasaka', 'A megacorp que manda na cidade.'],
+    ['maelstrom', 'Gangue de Night City.'],
+    ['choomba', 'Amigo de rua, de verdade.'],
+    ['eddies', 'O que você ganha e gasta na cidade.'],
+    ['nightcity', 'A cidade que nunca dorme.'],
+    ['lucy', 'Netrunner que sonha com a lua.'],
+    ['david', 'Mercenário de coração grande.'],
+    ['rebecca', 'Pistoleira de língua afiada.'],
+    ['kiwi', 'Amiga da equipe.'],
+    ['mantis', 'Lâminas nos braços.'],
+    ['naruto', 'Ninja que quer ser Hokage.'],
+    ['rasengan', 'Esfera de chakra que gira.'],
+    ['sharingan', 'Olho que copia técnicas.'],
+    ['hokage', 'O líder da vila.'],
+    ['goku', 'Saiyajin que nunca desiste.'],
+    ['kamehameha', 'Onda de energia das mãos.'],
+    ['luffy', 'Quer ser o Rei dos Piratas.'],
+    ['nakama', 'Companheiros de viagem.'],
+    ['titan', 'Gigante atrás do muro.'],
+    ['espada', 'Lâmina de espadachim.'],
+    ['evangelion', 'Robô pilotado por crianças.'],
+    ['shinji', 'Piloto que duvida demais.'],
+    ['deathnote', 'Caderno que mata com um nome.'],
+    ['kira', 'Justiceiro do caderno.'],
+    ['ghibli', 'Estúdio do Miyazaki.'],
+    ['totoro', 'Espírito da floresta, gordo e peludo.'],
+    ['pikachu', 'Ratinho elétrico e amarelo.'],
+    ['tanjiro', 'Caçador de demônios com cicatriz.'],
+    ['nezuko', 'Irmã que virou demônio.'],
+    ['demonio', 'Ser da noite que te persegue.'],
+    ['otaku', 'Fã de tudo que é japonês.'],
+    ['senpai', 'Quem chegou antes de você.'],
+    ['kawaii', 'Fofo a ponto de desarmar.'],
+    ['manga', 'Quadrinho japonês.'],
+    ['waifu', 'Seu personagem favorito.'],
+    ['anime', 'Desenhos animados japoneses.'],
+    ['neon', 'Uma luz que Capri adora.'], ['circuito', 'O sinal passa por aqui.'], ['mascara', 'Esconde uma identidade.'], ['estrela', 'Brilha lá longe.'], ['pixel', 'Um pontinho da tela.']],
   ru: [['neon', 'Свет, который любит Капри.'], ['kontur', 'По нему идёт сигнал.'], ['maska', 'Скрывает личность.'], ['zvezda', 'Сияет далеко.'], ['piksel', 'Маленькая точка экрана.']],
-  vi: [['neon', 'Ánh sáng Capri thích.'], ['mach', 'Tín hiệu đi qua đây.'], ['matna', 'Nó che giấu danh tính.'], ['ngoisao', 'Tỏa sáng ở xa.'], ['pixel', 'Một chấm nhỏ trên màn hình.']],
+  vi: [
+    ['netrunner', 'Xâm nhập mạng bằng đầu óc.'],
+    ['cyberdeck', 'Thiết bị để xâm nhập mạng.'],
+    ['sandevistan', 'Làm bạn nhanh hơn cả thế giới.'],
+    ['monofilament', 'Sợi dây mảnh đến mức cắt được mọi thứ.'],
+    ['braindance', 'Ghi lại cảm giác của người khác.'],
+    ['cayghep', 'Thứ bạn mang dưới da.'],
+    ['hack', 'Vào nơi bạn không nên vào.'],
+    ['arasaka', 'Tập đoàn lớn điều hành thành phố.'],
+    ['maelstrom', 'Băng nhóm ở Night City.'],
+    ['choomba', 'Bạn đường phố, thật sự.'],
+    ['eddies', 'Tiền kiếm được và tiêu ở thành phố.'],
+    ['nightcity', 'Thành phố không bao giờ ngủ.'],
+    ['lucy', 'Hacker mơ về mặt trăng.'],
+    ['david', 'Lính đánh thuê trái tim lớn.'],
+    ['mantis', 'Lưỡi dao trên tay.'],
+    ['naruto', 'Ninja muốn thành Hokage.'],
+    ['rasengan', 'Quả cầu chakra xoay tròn.'],
+    ['sharingan', 'Mắt sao chép kỹ thuật.'],
+    ['hokage', 'Người đứng đầu làng.'],
+    ['goku', 'Saiyan không bao giờ bỏ cuộc.'],
+    ['kamehameha', 'Luồng năng lượng từ tay.'],
+    ['luffy', 'Muốn thành Vua Hải Tặc.'],
+    ['nakama', 'Những người bạn đồng hành.'],
+    ['titan', 'Người khổng lồ sau bức tường.'],
+    ['kiem', 'Lưỡi kiếm của kiếm sĩ.'],
+    ['evangelion', 'Robot do trẻ em lái.'],
+    ['shinji', 'Phi công hay do dự.'],
+    ['deathnote', 'Cuốn sổ giết người bằng tên.'],
+    ['kira', 'Người phán xét trong sổ.'],
+    ['totoro', 'Thần rừng to và lông xù.'],
+    ['pikachu', 'Chuột điện màu vàng.'],
+    ['tanjiro', 'Thợ săn quỷ có vết sẹo.'],
+    ['nezuko', 'Em gái hóa thành quỷ.'],
+    ['quy', 'Sinh vật đêm săn bạn.'],
+    ['otaku', 'Fan mọi thứ của Nhật.'],
+    ['senpai', 'Người đi trước bạn.'],
+    ['kawaii', 'Dễ thương đến mức đánh gục.'],
+    ['manga', 'Truyện tranh Nhật.'],
+    ['waifu', 'Nhân vật yêu thích của bạn.'],
+    ['anime', 'Phim hoạt hình Nhật.'],
+    ['neon', 'Ánh sáng Capri thích.'], ['mach', 'Tín hiệu đi qua đây.'], ['matna', 'Nó che giấu danh tính.'], ['ngoisao', 'Tỏa sáng ở xa.'], ['pixel', 'Một chấm nhỏ trên màn hình.']],
   ja: [['neon', 'カプリが好きな光。'], ['kairo', '信号が通る道。'], ['mask', '正体を隠すもの。'], ['hoshi', '遠くで輝くもの。'], ['pixel', '画面の小さな点。']],
-  de: [['neon', 'Ein Licht, das Capri liebt.'], ['schaltkreis', 'Hier reist das Signal.'], ['maske', 'Sie verbirgt eine Identität.'], ['stern', 'Er leuchtet weit weg.'], ['pixel', 'Ein kleiner Bildschirmpunkt.']],
-  it: [['neon', 'Una luce che Capri adora.'], ['circuito', 'Qui viaggia il segnale.'], ['maschera', 'Nasconde un’identità.'], ['stella', 'Brilla lontano.'], ['pixel', 'Un piccolo punto dello schermo.']],
+  de: [
+    ['netrunner', 'Hackt Netze mit dem eigenen Kopf.'],
+    ['cyberdeck', 'Dein Gerät für das Netz.'],
+    ['sandevistan', 'Beschleunigt die Welt um dich herum.'],
+    ['monofilament', 'Ein Draht, der alles durchschneidet.'],
+    ['cyberpsychose', 'Wenn das Implantat gewinnt.'],
+    ['braindance', 'Aufnahme fremder Sinneseindrücke.'],
+    ['implantat', 'Trägst du unter der Haut.'],
+    ['hack', 'Rein, wo du nicht sollst.'],
+    ['arasaka', 'Der Megakonzern, der die Stadt regiert.'],
+    ['maelstrom', 'Gang aus Night City.'],
+    ['choomba', 'Ein Kumpel von der Straße.'],
+    ['eddies', 'Was du in der Stadt verdienst und ausgibst.'],
+    ['nightcity', 'Die Stadt, die nie schläft.'],
+    ['lucy', 'Netrunnerin, die vom Mond träumt.'],
+    ['david', 'Söldner mit großem Herz.'],
+    ['rebecca', 'Schützin mit großer Klappe.'],
+    ['kiwi', 'Eine Freundin aus dem Team.'],
+    ['mantis', 'Klingen an den Armen.'],
+    ['naruto', 'Ninja, der Hokage werden will.'],
+    ['rasengan', 'Eine kreisende Chakra-Kugel.'],
+    ['sharingan', 'Ein Auge, das Techniken kopiert.'],
+    ['hokage', 'Der Anführer des Dorfes.'],
+    ['goku', 'Ein Saiyajin, der nie aufgibt.'],
+    ['kamehameha', 'Energiewelle aus den Händen.'],
+    ['luffy', 'Will der Piratenkönig werden.'],
+    ['nakama', 'Gefährten auf der Reise.'],
+    ['titan', 'Ein Riese hinter der Mauer.'],
+    ['schwert', 'Klinge eines Schwertkämpfers.'],
+    ['evangelion', 'Mecha, gesteuert von Kindern.'],
+    ['shinji', 'Ein Pilot, der zweifelt.'],
+    ['deathnote', 'Ein Heft, das mit Namen tötet.'],
+    ['kira', 'Der Richter aus dem Heft.'],
+    ['ghibli', 'Miyazakis Studio.'],
+    ['totoro', 'Gewaltiger, flauschiger Waldgeist.'],
+    ['pikachu', 'Gelbe elektrische Maus.'],
+    ['tanjiro', 'Dämonenjäger mit Narbe.'],
+    ['nezuko', 'Schwester, die zum Dämon wurde.'],
+    ['damon', 'Nachtwesen, das dich jagt.'],
+    ['otaku', 'Fan von allem Japanischen.'],
+    ['senpai', 'Der, der vor dir da war.'],
+    ['kawaii', 'So süß, dass es entwaffnet.'],
+    ['manga', 'Japanischer Comic.'],
+    ['waifu', 'Dein Lieblingscharakter.'],
+    ['anime', 'Japanische Zeichentrickserie.'],
+    ['neon', 'Ein Licht, das Capri liebt.'], ['schaltkreis', 'Hier reist das Signal.'], ['maske', 'Sie verbirgt eine Identität.'], ['stern', 'Er leuchtet weit weg.'], ['pixel', 'Ein kleiner Bildschirmpunkt.']],
+  it: [
+    ['netrunner', 'Entra nelle reti con la testa.'],
+    ['cyberdeck', 'Il tuo strumento per la rete.'],
+    ['sandevistan', 'Accelera il mondo intorno a te.'],
+    ['monofilamento', 'Un filo così sottile da tagliare tutto.'],
+    ['ciberpsicosi', 'Succede quando l’impianto vince.'],
+    ['braindance', 'Registrazione di sensazioni da rivivere.'],
+    ['impianto', 'Lo porti sotto pelle.'],
+    ['hack', 'Entrare dove non dovresti.'],
+    ['arasaka', 'La megacorp che comanda la città.'],
+    ['maelstrom', 'Una gang di Night City.'],
+    ['choomba', 'Amico di strada, quello vero.'],
+    ['eddies', 'Quello che guadagni e spendi in città.'],
+    ['nightcity', 'La città che non dorme mai.'],
+    ['lucy', 'Netrunner che sogna la luna.'],
+    ['david', 'Mercenario dal cuore grande.'],
+    ['rebecca', 'Pistolera dalla lingua lunga.'],
+    ['kiwi', 'Un’amica della squadra.'],
+    ['mantis', 'Lame sulle braccia.'],
+    ['naruto', 'Ninja che vuole diventare Hokage.'],
+    ['rasengan', 'Sfera di chakra che gira.'],
+    ['sharingan', 'Occhio che copia le tecniche.'],
+    ['hokage', 'Il capo del villaggio.'],
+    ['goku', 'Saiyan che non si arrende mai.'],
+    ['kamehameha', 'Onda di energia dalle mani.'],
+    ['luffy', 'Vuole diventare il Re dei pirati.'],
+    ['nakama', 'Compagni di viaggio.'],
+    ['titan', 'Gigante dietro il muro.'],
+    ['spada', 'Lama dello spadaccino.'],
+    ['evangelion', 'Mecha guidato da ragazzi.'],
+    ['shinji', 'Pilota che dubita troppo.'],
+    ['deathnote', 'Quaderno che uccide con un nome.'],
+    ['kira', 'Il giustiziere del quaderno.'],
+    ['ghibli', 'Lo studio di Miyazaki.'],
+    ['totoro', 'Spirito del bosco, grosso e peloso.'],
+    ['pikachu', 'Topo elettrico e giallo.'],
+    ['tanjiro', 'Cacciatore di demoni con la cicatrice.'],
+    ['nezuko', 'Sorella diventata demone.'],
+    ['demone', 'Creatura della notte che ti caccia.'],
+    ['otaku', 'Fan di tutto ciò che è giapponese.'],
+    ['senpai', 'Chi è arrivato prima di te.'],
+    ['kawaii', 'Così carino da disarmarti.'],
+    ['manga', 'Fumetto giapponese.'],
+    ['waifu', 'Il tuo personaggio preferito.'],
+    ['anime', 'Cartoni animati giapponesi.'],
+    ['neon', 'Una luce che Capri adora.'], ['circuito', 'Qui viaggia il segnale.'], ['maschera', 'Nasconde un’identità.'], ['stella', 'Brilla lontano.'], ['pixel', 'Un piccolo punto dello schermo.']],
 };
 const HANGMAN_TEXT = {
   es: { name: 'Ahorcado', how: 'Adivina la palabra antes de quedarte sin intentos.', hint: 'Pista', lives: 'Intentos', score: 'Puntos', win: 'Bien jugado. La palabra era', lose: 'Te quedaste sin intentos. Era', used: 'Usadas' },
@@ -611,30 +934,30 @@ const played = (game, result) => {
 // ---------- the menu ----------
 const stage = $('#stage');
 const GAMES = [
-  { id: 'chess', icon: '♞', how: 'chessHow', run: chess },
-  { id: 'mines', icon: '✹', how: 'minesHow', run: mines },
-  { id: 'cards', icon: '♠', how: 'cardsHow', run: cards },
-  { id: 'ttt', icon: '✕', how: 'tttHow', run: ttt },
-  { id: 'pong', icon: '◐', how: 'pongHow', run: pong },
-  { id: 'rps', icon: '✊', how: 'rpsHow', run: rps },
-  { id: 'c4', icon: '◉', how: 'c4How', run: connect4 },
-  { id: 'memo', icon: '▣', how: 'memoHow', run: memory },
-  { id: 'simon', icon: '◈', how: 'simonHow', run: sequence },
-  { id: 'react', icon: '⚡', how: 'reactHow', run: reflexes },
-  { id: 'guess', icon: '#', how: 'guessHow', run: guessNumber },
-  { id: 'hilo', icon: '⇅', how: 'hiloHow', run: higherLower },
-  { id: 'gifts', icon: '✦', how: 'giftsHow', run: giftCatch },
-  { id: 'merge', icon: '▦', how: 'mergeHow', run: mergeGame },
-  { id: 'dice', icon: '⚄', how: 'diceHow', run: diceRace },
-  { id: 'hack', icon: '⌬', how: 'hackHow', run: hackGame },
-  { id: 'snake', icon: '∿', how: 'snakeHow', run: snakeGame },
-  { id: 'lights', icon: '☼', how: 'lightsHow', run: lightsGame },
-  { id: 'hangman', icon: '⌁', how: 'hangmanHow', run: hangman },
-  { id: 'tetris', icon: '▤', how: 'tetrisHow', run: tetris },
-  { id: 'pinball', icon: '●', how: 'pinballHow', run: pinball },
-  { id: 'breakout', icon: '▭', how: 'breakoutHow', run: breakoutGame },
-  { id: 'flap', icon: '≋', how: 'flapHow', run: flapGame },
-  { id: 'sudoku', icon: '⊞', how: 'sudokuHow', run: sudokuGame },
+  { id: 'chess', icon: 'pawn', how: 'chessHow', run: chess },
+  { id: 'mines', icon: 'bomb', how: 'minesHow', run: mines },
+  { id: 'cards', icon: 'spade', how: 'cardsHow', run: cards },
+  { id: 'ttt', icon: 'grid', how: 'tttHow', run: ttt },
+  { id: 'pong', icon: 'paddle', how: 'pongHow', run: pong },
+  { id: 'rps', icon: 'fist', how: 'rpsHow', run: rps },
+  { id: 'c4', icon: 'ring', how: 'c4How', run: connect4 },
+  { id: 'memo', icon: 'cards', how: 'memoHow', run: memory },
+  { id: 'simon', icon: 'diamond', how: 'simonHow', run: sequence },
+  { id: 'react', icon: 'bolt', how: 'reactHow', run: reflexes },
+  { id: 'guess', icon: 'hash', how: 'guessHow', run: guessNumber },
+  { id: 'hilo', icon: 'updown', how: 'hiloHow', run: higherLower },
+  { id: 'gifts', icon: 'gift', how: 'giftsHow', run: giftCatch },
+  { id: 'merge', icon: 'quad', how: 'mergeHow', run: mergeGame },
+  { id: 'dice', icon: 'die', how: 'diceHow', run: diceRace },
+  { id: 'hack', icon: 'brackets', how: 'hackHow', run: hackGame },
+  { id: 'snake', icon: 'wave', how: 'snakeHow', run: snakeGame },
+  { id: 'lights', icon: 'sun', how: 'lightsHow', run: lightsGame },
+  { id: 'hangman', icon: 'gallows', how: 'hangmanHow', run: hangman },
+  { id: 'tetris', icon: 'blocks', how: 'tetrisHow', run: tetris },
+  { id: 'pinball', icon: 'pinball', how: 'pinballHow', run: pinball },
+  { id: 'breakout', icon: 'bricks', how: 'breakoutHow', run: breakoutGame },
+  { id: 'flap', icon: 'pillars', how: 'flapHow', run: flapGame },
+  { id: 'sudoku', icon: 'nine', how: 'sudokuHow', run: sudokuGame },
 ];
 // (1.16.0, Emma: "agrupa los minijuegos") the menu's sections, in order; every game of GAMES is in one.
 // Each section folds on a tap (kept on this device); NEW_GAMES carry the NUEVO mark (this version).
@@ -662,7 +985,7 @@ function menu() {
   $('#title').textContent = W.title;
   const tile = (g) => {
     const b = el('button', 'game');
-    b.append(el('span', 'game__icon', g.icon), el('span', 'game__name', W[g.id]), el('span', 'game__how', W[g.how]));
+    b.append(iconSpan(g.icon, 30, 'game__icon'), el('span', 'game__name', W[g.id]), el('span', 'game__how', W[g.how]));
     if (NEW_GAMES.has(g.id)) b.append(el('span', 'game__new', W.newTag));
     // your record against her
     const r = record(g.id);
@@ -675,7 +998,8 @@ function menu() {
     const shut = folded.includes(grp.id);
     const sec = el('section', `grp${shut ? ' is-folded' : ''}`);
     const head = el('button', 'grp__head');
-    const arrow = el('span', 'grp__arrow', shut ? '▸' : '▾');
+    const arrow = el('span', 'grp__arrow');
+    arrow.append(CapriIcons.el(shut ? 'chev-right' : 'chev-down', 14));
     head.append(el('span', 'grp__title', W[grp.title]), el('span', 'grp__count', String(grp.ids.length)), arrow);
     head.setAttribute('aria-expanded', String(!shut));
     const body = el('div', 'menu grp__body');
@@ -684,7 +1008,7 @@ function menu() {
       buzz();
       const off = !sec.classList.contains('is-folded');
       sec.classList.toggle('is-folded', off);
-      arrow.textContent = off ? '▸' : '▾';
+      arrow.replaceChildren(CapriIcons.el(off ? 'chev-right' : 'chev-down', 14));
       head.setAttribute('aria-expanded', String(!off));
       folded = off ? [...new Set([...folded, grp.id])] : folded.filter((x) => x !== grp.id);
       try { localStorage.setItem(FOLDED_KEY, JSON.stringify(folded)); } catch {}
@@ -697,7 +1021,7 @@ function menu() {
   if (bridge?.openPage) {
     const grid = el('div', 'menu');
     const minecraft = el('button', 'game minecraft-entry');
-    minecraft.append(el('span', 'game__icon', '▣'), el('span', 'game__name', W.minecraft || 'Minecraft'),
+    minecraft.append(iconSpan('cube', 30, 'game__icon'), el('span', 'game__name', W.minecraft || 'Minecraft'),
       el('span', 'game__how', W.minecraftHow || 'Create and manage Bedrock addons'));
     minecraft.addEventListener('click', () => { buzz(); bridge.openPage('minecraft'); });
     grid.append(minecraft);
@@ -734,14 +1058,14 @@ function open(g) {
   stage.innerHTML = '';
   $('#title').textContent = W[g.id];
   const bar = el('div', 'bar');
-  const back = el('button', 'pill', `‹ ${W.back}`);
+  const back = pill('back', W.back);
   back.addEventListener('click', menu);
-  const again = el('button', 'pill', `↻ ${W.again}`);
+  const again = pill('again', W.again);
   again.addEventListener('click', () => open(g));
   // (1.12.0, community: "no se puede cambiar la dificultad de los juegos": from the Juegos tab you land in
   // the game itself, and the levels were only on the games' menu) the level here too: a tap, the next one,
   // and the game starts again with it
-  const lvl = el('button', 'pill', g.id === 'chess' ? `◆ ${W.level} ${chessLevel}` : `◆ ${W[level]}`);
+  const lvl = pill('sliders', g.id === 'chess' ? `${W.level} ${chessLevel}` : W[level]);
   lvl.addEventListener('click', () => {
     if (g.id === 'chess') {
       chessLevel = chessLevel >= 6 ? 1 : chessLevel + 1;
@@ -889,7 +1213,7 @@ function mines(box) {
     placed = true;
   };
   const info2 = el('div', 'mines__info');
-  const flagBtn = el('button', 'pill', `⚑ ${W.flag}`);
+  const flagBtn = pill('flag', W.flag);
   flagBtn.addEventListener('click', () => { flagging = !flagging; flagBtn.classList.toggle('is-on', flagging); });
   const count = el('span', 'mines__count');
   info2.append(count, flagBtn);
@@ -2096,8 +2420,8 @@ function higherLower(box) {
   info.append(streakS, el('span', '', fillN(W.goalN, goal)));
   const row = el('div', 'cards__row hilo');
   const acts = el('div', 'cards__acts');
-  const up = el('button', 'pill pill--big', `▲ ${W.higher}`);
-  const down = el('button', 'pill pill--big', `▼ ${W.lower}`);
+  const up = pill('up', W.higher, 'pill pill--big');
+  const down = pill('down', W.lower, 'pill pill--big');
   acts.append(up, down);
   box.append(info, row, acts);
   let card = draw(), streak = 0, over = false;
@@ -2371,7 +2695,7 @@ function diceRace(box) {
   big.append(die);
   const turnS = el('div', 'dice__turn', `${W.turnPts} 0`);
   const acts = el('div', 'cards__acts');
-  const rollB = el('button', 'pill pill--big', `⚄ ${W.roll}`);
+  const rollB = pill('die', W.roll, 'pill pill--big');
   const holdB = el('button', 'pill pill--big', W.stand);
   acts.append(rollB, holdB);
   box.append(info, goalL, big, turnS, acts);
@@ -3010,7 +3334,9 @@ function lightsGame(box) {
 function hangman(box) {
   const t = HANGMAN_TEXT[lang] || HANGMAN_TEXT.es;
   const words = HANGMAN_WORDS[lang] || HANGMAN_WORDS.es;
-  const [word, clue] = pick(words);
+  // por longitud según la dificultad: Fácil ≤6, Normal 7–9, Difícil ≥10 (si no hay, todas)
+  const fits = words.filter(([w]) => (level === 'easy' ? w.length <= 6 : level === 'hard' ? w.length >= 10 : w.length >= 7 && w.length <= 9));
+  const [word, clue] = pick(fits.length ? fits : words);
   const answer = word.toLocaleLowerCase(lang);
   const guessed = new Set();
   let lives = 6;
@@ -3023,8 +3349,8 @@ function hangman(box) {
   const used = el('p', 'hangman__used', `${t.used}: —`);
   const keys = el('div', 'hangman__keys');
   const controls = el('div', 'bar');
-  const hintBtn = el('button', 'pill', `✦ ${t.hint}`);
-  const again = el('button', 'pill', `↻ ${W.again}`);
+  const hintBtn = pill('sparkle', t.hint);
+  const again = pill('again', W.again);
   controls.append(hintBtn, again);
   box.append(title, hint, state, wordEl, used, keys, controls);
   const draw = () => {
@@ -3081,7 +3407,7 @@ function tetris(box) {
   const ctx = canvas.getContext('2d');
   const status = el('p', 'tetris__status');
   const controls = el('div', 'tetris__controls');
-  const again = el('button', 'pill', `↻ ${W.again}`);
+  const again = pill('again', W.again);
   const buttons = [[t.left, 'left'], [t.rotate, 'rotate'], [t.drop, 'drop'], [t.right, 'right']];
   buttons.forEach(([label, action]) => { const b = el('button', 'pill', label); b.addEventListener('click', () => act(action)); controls.append(b); });
   box.append(canvas, status, controls, again);
@@ -3433,9 +3759,9 @@ function sudokuGame(box) {
   }
   const bar = el('div', 'bar');
   const eraseBtn = el('button', 'pill', W.sdErase);
-  const noteBtn = el('button', 'pill', `✎ ${W.sdNotes}`);
+  const noteBtn = pill('edit', W.sdNotes);
   const checkBtn = el('button', 'pill', W.sdCheck);
-  const hintBtn = el('button', 'pill', `✦ ${W.sdHint}`);
+  const hintBtn = pill('sparkle', W.sdHint);
   eraseBtn.addEventListener('click', () => put(0));
   noteBtn.addEventListener('click', () => { noteMode = !noteMode; noteBtn.classList.toggle('is-on', noteMode); });
   checkBtn.addEventListener('click', () => check());

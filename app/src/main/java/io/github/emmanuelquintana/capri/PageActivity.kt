@@ -4,7 +4,13 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.media.MediaPlayer
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
@@ -13,6 +19,11 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import io.github.emmanuelquintana.voice.ClipPlaybackResult
+import io.github.emmanuelquintana.voice.CapriVoiceClipPlayer
+import io.github.emmanuelquintana.voice.VoiceClip
+import io.github.emmanuelquintana.voice.VoiceClipLibrary
+import io.github.emmanuelquintana.voice.VoicePlaybackState
 import org.json.JSONObject
 
 /**
@@ -20,6 +31,7 @@ import org.json.JSONObject
  * - "chatlog": your chat history with her (ChatLog.kt), to read again or empty.
  * - "games": games with her (assets/android/games.html): chess, minesweeper, 21, tic-tac-toe, ping pong, rock-paper-scissors.
  * - "neuro": her neurodanzas (1.11.0, Neuro.kt, assets/android/neuro.html), to watch and rate.
+ * - "recap": Tu recap (1.16.0, Recap.kt, assets/android/recap.html), your year with her in slides to share.
  * Only her own files are served; nothing here goes on the internet.
  */
 class PageActivity : Activity() {
@@ -70,6 +82,7 @@ class PageActivity : Activity() {
         web = view
         setContentView(Hud.clearOfBars(this, view))
         view.loadUrl("https://$HOST/android/$page.html")
+        if (page == "recap") Recap.markSeen(this) // (1.16.0) the campanita's card goes away once you've opened it
     }
 
     // (1.11.0, Emma: "cuando juegues en la app debe desaparecer la capri de encima, como opcional"): while
@@ -77,15 +90,23 @@ class PageActivity : Activity() {
     override fun onResume() {
         super.onResume()
         if (page == "games" && hideWhilePlaying(this)) CapriService.current?.overlay?.shy(true, "games")
+        resumed = true // (1.16.2) the recap's music goes on again when you come back
+        bedSync()
     }
 
     override fun onPause() {
         super.onPause()
         CapriService.current?.overlay?.shy(false, "games")
+        resumed = false // (1.16.2) the recap's music pauses and her phrase stops when you leave
+        recapStopPhrase()
+        bedSync()
     }
 
     override fun onDestroy() {
         if (page == "circle") shot = null
+        bedClose()
+        recapStopPhrase()
+        RecapName.release()
         web?.destroy()
         web = null
         super.onDestroy()
@@ -102,6 +123,169 @@ class PageActivity : Activity() {
     }
 
     private fun serve(path: String) = serveAsset(assets, path)
+
+    // ---- (1.16.2, Tu recap) her recorded phrases, played here on the UI thread (a player per phrase, as the app's voice)
+    private var recapPhrase: CapriVoiceClipPlayer? = null
+    private var recapFocus: AudioFocusRequest? = null
+    private var phraseSounding = false // her phrase is being said: the recap's music goes lower meanwhile
+    // (1.16.3) your name, said right after her phrase (the intro's order): it waits for the phrase's end, 15 s at most
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var pendingName: (() -> Unit)? = null
+    private val pendingNameTimeout = Runnable { runPendingName() }
+
+    private fun recapPlay(lib: VoiceClipLibrary, clip: VoiceClip, event: String) {
+        recapStopPhrase()
+        recapTakeFocus()
+        val player = CapriVoiceClipPlayer(lib)
+        recapPhrase = player
+        val volume = Store(this).configNumber("voiceClipVolume", 1.0).toFloat().coerceIn(0f, 1f)
+        val speed = Store(this).configNumber("voiceClipSpeed", 1.0).toFloat().coerceIn(0.75f, 1.25f)
+        val res = runCatching {
+            player.playEvent("recap-$event", clip.eventId, clip.language, clip.emotion, volume = volume, speed = speed) { ev ->
+                if (recapPhrase !== player) return@playEvent // (stopped or replaced: nothing more from it)
+                when (ev.state) {
+                    VoicePlaybackState.VOICE_STARTED -> { phraseSounding = true; bedApplyVolume() }
+                    VoicePlaybackState.VOICE_FINISHED, VoicePlaybackState.VOICE_ERROR, VoicePlaybackState.VOICE_CANCELLED -> {
+                        if (ev.state == VoicePlaybackState.VOICE_ERROR) Diag.add("W", "recap: her phrase $event: ${ev.error}")
+                        recapPhrase = null
+                        phraseSounding = false
+                        bedApplyVolume()
+                        recapDropFocus()
+                        if (ev.state == VoicePlaybackState.VOICE_CANCELLED) dropPendingName() else runPendingName()
+                    }
+                    else -> {}
+                }
+            }
+        }.getOrElse {
+            Diag.add("W", "recap: her phrase $event: ${it.message}")
+            null
+        }
+        if (res != ClipPlaybackResult.QUEUED) {
+            if (res != null) Diag.add("W", "recap: her phrase $event didn't start (${res.name})")
+            recapPhrase = null
+            runCatching { player.stop() }
+            recapDropFocus()
+        }
+    }
+
+    /** Her phrase stops now (the recap is closed or paused, or a newer phrase takes its place). Main thread only. */
+    private fun recapStopPhrase() {
+        val p = recapPhrase
+        recapPhrase = null
+        phraseSounding = false
+        if (p != null) runCatching { p.stop() }
+        recapDropFocus()
+        bedApplyVolume()
+        dropPendingName()
+        RecapName.cancel() // (the name, if it's being said, goes with her phrase)
+    }
+
+    /** (1.16.3) Your name: now, or right after her phrase if she's saying one (never over it). Main thread only. */
+    private fun recapNameSoon(who: String, lang: String) {
+        if (recapPhrase == null) {
+            RecapName.say(this, who, lang)
+            return
+        }
+        pendingName = { RecapName.say(this, who, lang) }
+        mainHandler.removeCallbacks(pendingNameTimeout)
+        mainHandler.postDelayed(pendingNameTimeout, 15_000L)
+    }
+
+    private fun runPendingName() {
+        mainHandler.removeCallbacks(pendingNameTimeout)
+        val say = pendingName ?: return
+        pendingName = null
+        say()
+    }
+
+    private fun dropPendingName() {
+        mainHandler.removeCallbacks(pendingNameTimeout)
+        pendingName = null
+    }
+
+    /** Others (a call, another app) lower or stop theirs while her phrase is said, as for a video. */
+    private fun recapTakeFocus() {
+        val audio = getSystemService(AudioManager::class.java) ?: return
+        recapDropFocus()
+        val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+            .setOnAudioFocusChangeListener({ change ->
+                if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) recapStopPhrase()
+            }, Handler(Looper.getMainLooper()))
+            .build()
+        recapFocus = req
+        audio.requestAudioFocus(req)
+    }
+
+    private fun recapDropFocus() {
+        val req = recapFocus ?: return
+        recapFocus = null
+        getSystemService(AudioManager::class.java)?.abandonAudioFocusRequest(req)
+    }
+
+    // ---- (1.16.2, Tu recap) the music under the slides: assets android/recap-bed.m4a, looping, lower while she talks.
+    // It plays only while the page wants it (its 🔊) and the screen is in front; paused when you leave, released at the end.
+    private var bed: MediaPlayer? = null
+    private var bedReady = false
+    private var bedWanted = false // the page's voice (and so its music) is on
+    private var resumed = false   // the screen is in front
+
+    private fun bedApplyVolume() {
+        val p = bed ?: return
+        if (!bedReady) return
+        val v = if (phraseSounding) 0.07f else 0.18f
+        runCatching { p.setVolume(v, v) }
+    }
+
+    private fun bedOpen() {
+        if (bed != null) return bedSync()
+        val afd = runCatching { assets.openFd("android/recap-bed.m4a") }
+            .onFailure { Diag.add("W", "recap music: ${it.message}") }.getOrNull() ?: return
+        val p = MediaPlayer()
+        bed = p
+        bedReady = false
+        try {
+            p.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+            p.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+            p.isLooping = true
+            p.setOnPreparedListener { if (bed === it) { bedReady = true; bedSync() } }
+            p.setOnErrorListener { _, what, extra ->
+                Diag.add("W", "recap music: MediaPlayer $what/$extra")
+                bedClose()
+                true
+            }
+            p.prepareAsync()
+        } catch (e: Exception) {
+            Diag.add("W", "recap music: ${e.message}")
+            bedClose()
+        } finally {
+            runCatching { afd.close() }
+        }
+    }
+
+    /** Plays while wanted and in front; otherwise paused (never started before it's ready). */
+    private fun bedSync() {
+        val p = bed ?: return
+        if (!bedReady) return
+        bedApplyVolume()
+        val should = bedWanted && resumed
+        try {
+            if (should && !p.isPlaying) p.start()
+            else if (!should && p.isPlaying) p.pause()
+        } catch (e: IllegalStateException) {
+            Diag.add("W", "recap music: ${e.message}")
+        }
+    }
+
+    private fun bedClose() {
+        val p = bed ?: return
+        bed = null
+        bedReady = false
+        runCatching { p.stop() }
+        p.release()
+    }
 
     private inner class Bridge {
         /** The app's language and what she calls you. */
@@ -136,6 +320,7 @@ class PageActivity : Activity() {
         fun played(json: String) {
             val p = getSharedPreferences("games", Context.MODE_PRIVATE)
             p.edit().putString("last", json.take(400)).apply()
+            Recap.game(this@PageActivity, runCatching { org.json.JSONObject(json).optString("game") }.getOrDefault("")) // (1.16.0) Tu recap
         }
 
         /** (1.11.0) her neurodanzas, newest first; and you watched one (rated 1 to 3, or 0). */
@@ -209,6 +394,130 @@ class PageActivity : Activity() {
 
         @JavascriptInterface
         fun done() = runOnUiThread { finish() }
+
+        /** (1.16.0) Tu recap (recap.js): your numbers, the ones of this phone, and your name (for the slides). */
+        @JavascriptInterface
+        fun recapSnapshot(): String {
+            val c = this@PageActivity
+            // (1.16.1) "muted": her voice can't be heard at all while the media volume is at 0 (the page says so)
+            val muted = runCatching { c.getSystemService(android.media.AudioManager::class.java)?.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) == 0 }.getOrDefault(false)
+            return Recap.snapshot(c)
+                .put("name", CapriSettings.name(c))
+                .put("callName", CapriSettings.name(c))
+                .put("muted", muted)
+                .toString()
+        }
+
+        /** (1.16.0, 1.16.1) One of her recorded phrases for the recap (eventId recap.* in her pack, CapriVoice.catalog), said
+         *  now if she's on: as her own answer (kind "answer", so the ringer on silent doesn't stop it) and only as that
+         *  recording (clipOnly), never in another voice. Returns the phrase's words (the page shows those), or "" when her
+         *  pack has no such phrase: then the page shows its own text, and nothing is said. A missing pack is asked for once. */
+        @JavascriptInterface
+        fun recapSay(event: String, lang: String): String {
+            val c = this@PageActivity
+            // (1.16.2) played here, not by the app's service: it says the same with the ringer on silent, and with
+            // the service off too. Only the media volume (the one you turn down for a video) can silence it.
+            if (!Store(c).configFlag("speak", true)) { Diag.add("I", "recap: her voice is off (Personalizar)"); return "" }
+            val tag = CapriVoice.voiceLang(lang) ?: return ""
+            if (!CapriVoice.clipsOn(c)) { Diag.add("I", "recap: her phrase $event: her voice clips are off"); return "" }
+            val lib = CapriVoice.installed(tag) ?: run {
+                CapriVoice.reload(c) // (the packs may not be read yet on this start)
+                CapriVoice.installed(tag)
+            }
+            if (lib == null) {
+                Diag.add("I", "recap: no $tag pack installed, her phrase $event isn't said")
+                CapriVoice.ensureRecap(c, tag)
+                return ""
+            }
+            val found = lib.listClips().firstOrNull { it.eventId == event || it.eventId.startsWith("$event.") }
+            if (found == null) {
+                Diag.add("I", "recap: her phrase $event isn't in her $tag pack")
+                CapriVoice.ensureRecap(c, tag)
+                return ""
+            }
+            val media = runCatching { c.getSystemService(AudioManager::class.java)?.getStreamVolume(AudioManager.STREAM_MUSIC) }.getOrNull()
+            if (media == 0) {
+                Diag.add("I", "recap: her phrase $event isn't said: the media volume is 0")
+                return ""
+            }
+            runOnUiThread { recapPlay(lib, found, event) }
+            return found.text
+        }
+
+        /** (1.16.0) Her voice stops (the recap is closed, or its voice is turned off). */
+        @JavascriptInterface
+        fun recapHush() {
+            CapriService.current?.ears?.hushVoice("")
+            runOnUiThread { recapStopPhrase() }
+        }
+
+        /** (1.16.3) Your name, said right after her phrase on the intro (the page asks for it there): by the cloud voice
+         *  when it's set up (RecapName), else her voice on the phone, else the phone's. Never holds the slide. False when
+         *  there's nothing to say (no name, her voice off, media volume at 0). */
+        @JavascriptInterface
+        fun recapName(name: String, lang: String): Boolean {
+            val c = this@PageActivity
+            val who = name.trim().take(40)
+            if (who.isEmpty() || !Store(c).configFlag("speak", true)) return false
+            val media = runCatching { c.getSystemService(AudioManager::class.java)?.getStreamVolume(AudioManager.STREAM_MUSIC) }.getOrNull()
+            if (media == 0) {
+                Diag.add("I", "recap: your name isn't said: the media volume is 0")
+                return false
+            }
+            runOnUiThread { recapNameSoon(who, lang) }
+            return true
+        }
+
+        /** (1.16.3) «¿Cómo te llamo?»: your name, kept as Ajustes keeps it (CapriSettings.setName). Returns the name kept, or
+         *  "" when it isn't kept. The page draws its intro again with it. */
+        @JavascriptInterface
+        fun recapSetName(name: String): String {
+            val c = this@PageActivity
+            val clean = name.trim().take(24)
+            if (clean.isEmpty()) return ""
+            return runCatching {
+                CapriSettings.setName(c, clean)
+                CapriSettings.name(c)
+            }.onFailure { Diag.add("W", "recap: name not kept: ${it.message}") }.getOrDefault("")
+        }
+
+        /** (1.16.0) «TikTok», «Instagram», «WhatsApp», «X» or «Más…»: the picture (base64 PNG) to that app, or the share sheet. */
+        @JavascriptInterface
+        fun recapShare(target: String, png: String, text: String): Boolean {
+            val c = this@PageActivity
+            val bytes = runCatching { android.util.Base64.decode(png, android.util.Base64.DEFAULT) }.getOrNull() ?: return false
+            runOnUiThread {
+                (getSystemService(android.content.ClipboardManager::class.java))?.setPrimaryClip(android.content.ClipData.newPlainText("Capri", text))
+                Recap.share(c, target, bytes, text)
+            }
+            return true
+        }
+
+        /** (1.16.0) The text of the share to the clipboard (the «Copiar @» button and the caption). */
+        @JavascriptInterface
+        fun recapCopy(text: String): Boolean = runCatching {
+            runOnUiThread { getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Capri", text)) }
+            true
+        }.getOrDefault(false)
+
+        /** (1.16.0) «Guardar imagen»: the picture (base64 PNG) to Downloads. */
+        @JavascriptInterface
+        fun recapSave(png: String): Boolean {
+            val bytes = runCatching { android.util.Base64.decode(png, android.util.Base64.DEFAULT) }.getOrNull() ?: return false
+            val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.US).format(java.util.Date())
+            return Recap.saveImage(this@PageActivity, bytes, "capri-recap-$stamp.png")
+        }
+
+        /** (1.16.0) Emma's TikTok or Instagram, or her Discord (Recap.LINKS only). */
+        @JavascriptInterface
+        fun recapOpen(which: String): Boolean = Recap.open(this@PageActivity, which)
+
+        /** (1.16.2) The recap's music on (its 🔊 with the voice) or off (🔇, or closed). Her phrases lower it while she talks. */
+        @JavascriptInterface
+        fun recapMusic(on: Boolean) = runOnUiThread {
+            bedWanted = on
+            if (on) bedOpen() else bedClose()
+        }
     }
 
     companion object {
@@ -217,7 +526,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null
@@ -233,6 +542,7 @@ class PageActivity : Activity() {
                 "json" -> "application/json"
                 "png" -> "image/png"
                 "webp" -> "image/webp"
+                "m4a" -> "audio/mp4" // (1.16.2) the recap's music file
                 "woff2" -> "font/woff2"
                 "ttf" -> "font/ttf"
                 else -> "application/octet-stream"

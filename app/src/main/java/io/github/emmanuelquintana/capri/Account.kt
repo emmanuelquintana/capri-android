@@ -29,7 +29,9 @@ object Account {
     private const val AUTH = "https://identitytoolkit.googleapis.com/v1/accounts"
     private const val DOC = "https://firestore.googleapis.com/v1/projects/$PROJECT/databases/(default)/documents/users"
     private const val CHATLOG_MAX = 1_500_000 // (gzipped it's a few hundred KB: a cloud copy holds up to 1 MB)
-    private const val QUIET_MS = 90_000L
+    private const val QUIET_MS = 600_000L // (1.16.2) 10 min: the free Firestore quota ran out with a save every 90 s
+    private const val MIN_GAP_MS = 30 * 60_000L
+    private const val QUOTA_RETRY_MS = 30L * 60_000L // (1.16.1) the server's daily quota: try again in half an hour
 
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
     @Volatile private var pending = false
@@ -276,17 +278,51 @@ object Account {
 
     private fun docUrl(c: Context) = "$DOC/${prefs(c).getString("uid", "")}/data/backup"
 
-    /** Saves this phone's snapshot. Blocking. */
-    fun upload(c: Context) {
+    private const val MAX_GZ = 750_000
+    private fun pack(snap: JSONObject): ByteArray =
+        ByteArrayOutputStream().also { b -> GZIPOutputStream(b).use { it.write(snap.toString().toByteArray()) } }.toByteArray()
+
+    private fun sha256Hex(text: String): String =
+        java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it.toInt() and 0xff) }
+
+    /** Saves this phone's snapshot. Blocking. [force] (the "Guardar ahora" button) saves even when nothing changed;
+     *  otherwise an identical snapshot (same hash as the last save, without its time) only moves the "saved" mark. */
+    fun upload(c: Context, force: Boolean = false) {
         // (1.12.0) the cloud copy first: chats from your other devices (the PC too) joined into this one, and what
         // only they save kept as it is, so a save from here never wipes theirs
+        // (1.16.3) nothing of this phone changed since the last save: not even a read of the cloud copy (Spark quota: 50k reads a day)
+        val localHash = sha256Hex(JSONObject(snapshot(c).toString()).apply { remove("at") }.toString())
+        if (!force && localHash == prefs(c).getString("uphl", null)) {
+            prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
+            return
+        }
         val cloud = runCatching { download(c)?.third }.getOrNull()
         cloud?.optJSONArray("chatlog")?.let { ChatLog.merge(c, it) }
         cloud?.optJSONObject("convs")?.let { Conversations.merge(c, it) } // (1.16.0)
         val snap = snapshot(c)
         cloud?.keys()?.forEach { k -> if (!snap.has(k)) snap.put(k, cloud.get(k)) }
-        val gz = ByteArrayOutputStream().also { b -> GZIPOutputStream(b).use { it.write(snap.toString().toByteArray()) } }.toByteArray()
-        if (gz.size > 900_000) throw Failed(R.string.account_err_big)
+        // (1.15.14) Firestore refuses a document over 1 MiB, and the copy travels as base64 (a third bigger): so the gzip
+        // must stay under ~750 KB, not 900 KB. Too big no longer stops saving: the oldest chat goes first, then the photo.
+        var gz = pack(snap)
+        var tries = 0
+        while (gz.size > MAX_GZ && tries++ < 12) {
+            val chat = snap.optJSONArray("chatlog")
+            if (chat != null && chat.length() > 1) {
+                snap.put("chatlog", JSONArray().apply { for (i in chat.length() / 2 until chat.length()) put(chat.get(i)) })
+            } else if (snap.optJSONObject("profile")?.has("photo") == true) {
+                snap.optJSONObject("profile")!!.remove("photo")
+            } else if (snap.has("chatlog")) snap.remove("chatlog") else break
+            gz = pack(snap)
+        }
+        if (gz.size > MAX_GZ) throw Failed(R.string.account_err_big)
+        // (1.16.2) same as the last save (the time aside): nothing to write, the server quota is saved for real changes.
+        // With no cloud copy yet, or when forced, it always goes up.
+        val hash = sha256Hex(JSONObject(snap.toString()).apply { remove("at") }.toString())
+        if (!force && cloud != null && hash == prefs(c).getString("uph", null)) {
+            prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
+            return
+        }
         val body = JSONObject().put("fields", JSONObject()
             .put("data", JSONObject().put("bytesValue", Base64.encodeToString(gz, Base64.NO_WRAP)))
             .put("at", JSONObject().put("integerValue", snap.getLong("at").toString()))
@@ -294,7 +330,7 @@ object Account {
         val conn = URL(docUrl(c)).openConnection() as HttpURLConnection
         conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
         send(conn, "PATCH", "application/json", body.toString())
-        prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
+        prefs(c).edit().putLong("up", System.currentTimeMillis()).putString("uph", hash).putString("uphl", localHash).apply()
     }
 
     /** The saved copy (when it was made, on which phone, and the snapshot), or null when there's none yet. */
@@ -314,19 +350,32 @@ object Account {
     }
 
     /** Something of hers changed (Store.write): saved to the cloud a little later, once things are quiet. */
-    fun changed(c: Context) {
+    fun changed(c: Context) = changedIn(c, QUIET_MS)
+
+    /** (1.16.1, Emma: «account: 429 Quota exceeded.») when the server is out of its daily quota, the save is tried again
+     *  after QUOTA_RETRY_MS (the copy stays on the phone meanwhile); one retry at a time, never a quick loop. */
+    private fun changedIn(c: Context, wait: Long) {
         if (pending || !signedIn(c)) return
         pending = true
         val app = c.applicationContext
+        // (1.16.3) never more than one save per MIN_GAP_MS, however many things change (the daily write quota is shared by every user)
+        val delay = maxOf(wait, lastSaved(c) + MIN_GAP_MS - System.currentTimeMillis())
         worker.execute {
+            var again = false
             try {
-                Thread.sleep(QUIET_MS)
+                Thread.sleep(delay)
                 pending = false
                 if (signedIn(app)) upload(app)
             } catch (e: Exception) {
                 pending = false
-                Diag.add("W", "account: autosave ${(e as? Failed)?.why ?: e.javaClass.simpleName}")
+                val why = (e as? Failed)?.why
+                Diag.add("W", "account: autosave ${why ?: e.javaClass.simpleName}")
+                if (why == R.string.account_err_quota) {
+                    again = true
+                    Diag.add("I", "account: quota reached, saving again in 30 min")
+                }
             }
+            if (again) changedIn(app, QUOTA_RETRY_MS)
         }
     }
 
@@ -353,6 +402,7 @@ object Account {
             val msg = runCatching { JSONObject(text).optJSONObject("error")?.optString("message") }.getOrNull() ?: ""
             Diag.add("W", "account: $code ${msg.take(60)}")
             throw Failed(when {
+                code == 429 -> R.string.account_err_quota // (1.16.1) the server's daily quota: the copy stays on the phone
                 code == 404 -> R.string.account_err_none
                 msg.startsWith("EMAIL_EXISTS") -> R.string.account_err_exists
                 msg.startsWith("WEAK_PASSWORD") -> R.string.account_err_weak

@@ -49,6 +49,7 @@
     <string name="update_conflict">Phiên bản này được ký khác: gỡ Capri một lần rồi cài lại. Sau đó các bản cập nhật sẽ cài đè lên.</string>
     <string name="news_photo_show">Xem ảnh</string>
     <string name="news_photo_hide">Ẩn ảnh</string>
+    <string name="news_photo_error">Không tải được ảnh · chạm để thử lại</string>
     <string name="news_refresh">Làm mới tin tức</string>
     <string name="news_refreshing">Đang tìm tin tức…</string>
     <string name="news_channel">Tin tức và tiến độ</string>
@@ -717,6 +718,7 @@
     <string name="ears_passive_failed">Không tải được (%1$s). Hãy thử lại.</string>
     <string name="chat_ai">AI · %1$s</string>
     <string name="chat_ai_pick">AI nào trả lời cho cô ấy?</string>
+    <string name="chat_ai_settings">Cài đặt AI</string>
     <string name="chat_ai_free">AI miễn phí</string>
     <string name="chat_ai_local">Cục bộ · Ollama (%1$s)</string>
     <string name="chat_ai_nolocal">Cục bộ (Ollama): hãy thiết lập trước</string>
@@ -753,6 +755,13 @@
     <string name="account_out">Đăng xuất</string>
     <string name="account_save">Lưu ngay</string>
     <string name="account_bring">Lấy lại bản sao</string>
+    <string name="account_zip_export">Xuất bản sao (ZIP)</string>
+    <string name="account_zip_import">Nhập bản sao (ZIP)</string>
+    <string name="account_zip_done">Đã xuất bản sao</string>
+    <string name="account_zip_fail">Không thể xuất</string>
+    <string name="account_zip_ask">Nhập bản sao này? Nó sẽ thay ký ức và cài đặt ở đây; các cuộc trò chuyện ở đây vẫn giữ nguyên.</string>
+    <string name="account_zip_imported">Đã nhập</string>
+    <string name="account_zip_not_capri">Tệp này không phải bản sao của Capri</string>
     <string name="account_none">Chưa đăng nhập</string>
     <string name="account_as">Đã đăng nhập: %1$s</string>
     <string name="account_saved">Đã lưu %1$s</string>
@@ -782,6 +791,7 @@
     <string name="account_err_none">Tài khoản chưa có bản sao.</string>
     <string name="account_err_big">Ký ức quá lớn để lưu lên đám mây.</string>
     <string name="account_err_other">Có lỗi xảy ra. Thử lại.</string>
+    <string name="account_err_quota">Máy chủ tài khoản đã đạt giới hạn trong ngày. Bản sao của bạn an toàn trên điện thoại; Capri sẽ thử lại sau.</string>
     <string name="settings_shake">Lắc điện thoại</string>
     <string name="settings_shake_how">Lắc mạnh và cô ấy chóng mặt. Không khi ở chế độ game hay đang mở chat.</string>
     <string name="skin_send">Gửi thiết kế</string>
@@ -1217,4 +1227,15 @@
     <string name="conv_delete_ask">Xóa “%1$s”? Mọi điều đã nói trong đó và những gì cô ấy nhớ về nó sẽ bị xóa. Không thể hoàn tác.</string>
     <string name="conv_save">Lưu</string>
     <string name="conv_busy">Hãy chờ cô ấy trả lời đã.</string>
+    <string name="player_ytm_signin">Đăng nhập bằng Google</string>
+    <string name="player_ytm_manual">Hoặc kết nối bằng Client ID Google của bạn (thủ công):</string>
+    <string name="player_ytm_signed">Đã kết nối YouTube Music</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Tổng kết của bạn</string>
+    <string name="recap_card_how">Xem thời gian bạn đã dành cho Capri và chia sẻ nhé.</string>
+    <string name="recap_ask_title">Bạn muốn xem tổng kết không?</string>
+    <string name="recap_ask_how">Một năm với Capri dưới dạng slide để chia sẻ. Bạn có thể xem lại bất cứ lúc nào trong Tin mới.</string>
+    <string name="recap_yes">Có, cho mình xem</string>
+    <string name="recap_open_button">Xem tổng kết ›</string>
+    <string name="recap_top_button">Tổng kết của bạn ›</string>
 </resources>

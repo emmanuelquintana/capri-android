@@ -16,7 +16,10 @@ class BootReceiver : BroadcastReceiver() {
         Weekly.plan(context) // (Weekly.kt) «Tu semana»: the Sunday note's alarm, set again
         val wanted = Store(context).configFlag("startOnBoot", false)
         Watchdog.schedule(context)
-        if (wanted && Settings.canDrawOverlays(context)) CapriService.start(context)
+        // (1.16) an app update kills her process, and nothing brought her back until the 15-min watchdog job:
+        // if she was running, she comes back right away (Watchdog.revive checks wanted, the permission, and that she's not up)
+        if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED && Watchdog.wanted(context)) Watchdog.revive(context)
+        else if (wanted && Settings.canDrawOverlays(context)) CapriService.start(context)
     }
 
     companion object { const val ACTION_REVIVE = "capri.REVIVE" }

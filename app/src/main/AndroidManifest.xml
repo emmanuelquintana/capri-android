@@ -141,6 +141,11 @@
         </activity>
 
         <activity
+            android:name=".YtmLoginActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
+        <activity
             android:name=".CastActivity"
             android:exported="false"
             android:launchMode="singleTask"

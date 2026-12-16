@@ -51,6 +51,7 @@
     <string name="update_conflict">This version was signed differently: uninstall Capri once and install it again. After that, updates install over.</string>
     <string name="news_photo_show">Show photo</string>
     <string name="news_photo_hide">Hide photo</string>
+    <string name="news_photo_error">Couldn\'t load the photo · tap to retry</string>
     <string name="news_refresh">Refresh news</string>
     <string name="news_refreshing">Looking for news…</string>
     <string name="news_channel">News and roadmap</string>
@@ -733,6 +734,7 @@
     <string name="ears_passive_failed">Couldn\'t download it (%1$s). Try again.</string>
     <string name="chat_ai">AI · %1$s</string>
     <string name="chat_ai_pick">Which AI answers her?</string>
+    <string name="chat_ai_settings">AI settings</string>
     <string name="chat_ai_free">Free AI</string>
     <string name="chat_ai_local">Local · Ollama (%1$s)</string>
     <string name="chat_ai_nolocal">Local (Ollama): set it up first</string>
@@ -769,6 +771,13 @@
     <string name="account_out">Sign out</string>
     <string name="account_save">Save now</string>
     <string name="account_bring">Bring back my copy</string>
+    <string name="account_zip_export">Export copy (ZIP)</string>
+    <string name="account_zip_import">Import copy (ZIP)</string>
+    <string name="account_zip_done">Copy exported</string>
+    <string name="account_zip_fail">Couldn\'t export</string>
+    <string name="account_zip_ask">Import this copy? It replaces her memory and your settings here; your conversations here stay.</string>
+    <string name="account_zip_imported">Imported</string>
+    <string name="account_zip_not_capri">That file isn\'t a Capri copy</string>
     <string name="account_none">Not signed in</string>
     <string name="account_as">Signed in as %1$s</string>
     <string name="account_saved">Saved %1$s</string>
@@ -798,6 +807,7 @@
     <string name="account_err_none">Your account has no copy yet.</string>
     <string name="account_err_big">Her memory is too big to save in the cloud.</string>
     <string name="account_err_other">Something went wrong. Try again.</string>
+    <string name="account_err_quota">The account server has reached its limit for today. Your copy is safe on the phone; Capri will try again later.</string>
     <string name="settings_shake">Shake the phone</string>
     <string name="settings_shake_how">Shake it hard and she gets dizzy. Not while gaming or with her chat open.</string>
     <string name="skin_send">Send my design</string>
@@ -1247,4 +1257,15 @@
     <string name="perm_bank_install">Install Shizuku (free), start it with “Wireless debugging” following its steps, then come back and tap again.</string>
     <string name="perm_bank_start">Open Shizuku and start it (“Start via wireless debugging”), then come back and tap again.</string>
     <string name="perm_bank_ask">Accept the Shizuku prompt. If nothing changes, tap again.</string>
+    <string name="player_ytm_signin">Sign in with Google</string>
+    <string name="player_ytm_manual">Or connect with your own Google Client ID (manual):</string>
+    <string name="player_ytm_signed">YouTube Music connected</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Your recap</string>
+    <string name="recap_card_how">See your time with Capri and share it.</string>
+    <string name="recap_ask_title">Want to see your recap?</string>
+    <string name="recap_ask_how">Your year with Capri in slides to share. You can see it again any time, in What’s new.</string>
+    <string name="recap_yes">Yes, show me</string>
+    <string name="recap_open_button">See my recap ›</string>
+    <string name="recap_top_button">Your recap ›</string>
 </resources>

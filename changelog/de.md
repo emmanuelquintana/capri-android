@@ -8,6 +8,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Dein Recap:** dein Jahr mit Capri in Folien, zum Teilen: wie viele Tage wir zusammen sind, wie viel wir geredet haben, was wir gespielt haben und dein Typ. Öffne es unter Neuigkeiten, über das Glöckchen oder über das Angebot nach dem Update, und sieh dir auch „Wie wir gewachsen sind“ an. Alles bleibt auf deinem Handy.
 - **Immersive Stimme:** Schaut Capri auf deinen Bildschirm, ändert sich ihre Stimme je nach Inhalt (Angst, Trauer, Freude, Langeweile). Neue Option in Persönlichkeit: «Spricht, als wäre sie echt», ohne Bildschirme oder Apps zu erwähnen (fragst du ernsthaft, sagt sie die Wahrheit).
 - **Nützlicherer Assistent:** Sag «Lautstärke auf 50», «wie viel Akku habe ich», «wie viel Speicher ist frei» oder «öffne WLAN» und Capri erledigt oder beantwortet es sofort, auch verkettet.
+- **Dein Recap:** dein Jahr mit Capri in Folien, zum Teilen: wie viele Tage wir zusammen sind, wie viel wir geredet haben, was wir gespielt haben und dein Typ. Öffne es unter Neuigkeiten, über das Glöckchen oder über das Angebot nach dem Update, und sieh dir auch „Wie wir gewachsen sind“ an. Alles bleibt auf deinem Handy.
 - **Mehrere Unterhaltungen:** du kannst jetzt so viele Unterhaltungen mit Capri führen, wie du willst, wie in einem KI-Chat. Jede hat ihren eigenen Verlauf und ihren eigenen Kontext, sodass sie nichts durcheinanderbringt. Tippe oben im Chat auf «💬», um eine neue zu starten, zu wechseln, umzubenennen oder zu löschen. Dein bisheriger Chat heißt «Hauptchat». Was Capri über dich weiß (deine Vorlieben, ihre Persönlichkeit), ist in allen gleich.
 - **Gedächtnis:** Capri merkt sich, wann sie dich gesehen hat, begrüßt dich nach einer Abwesenheit nur einmal und behält den letzten Chat nach dem Neustart.
 - **Player:** Springe durch Eingabe einer Zeit (m:ss) direkt zur gewünschten Minute.
@@ -30,12 +31,14 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Lernmodus:** sende ein PDF oder eine Datei und Capri stellt dir Prüfungsfragen dazu, mit Note am Ende.
 - **Fokus ohne Störung:** während eines Fokusblocks bleibt Capri still (und kann die Handy-Benachrichtigungen stummschalten, wenn du es erlaubst). Neues Widget «Capris Pomodoro» mit Countdown.
 - **Unterhaltungen exportieren:** speichere eine oder alle als Markdown, Text oder JSON und teile sie. Unterhaltungen lassen sich auch anheften und in Ordnern gruppieren.
+- **Akku:** Capri verbraucht weniger Akku: Sie wird ruhiger, wenn der Bildschirm aus ist, das Handy heiß wird oder der Akku schwach ist.
 - **Nachrichten nach deinem Geschmack:** Unter Einstellungen › Nachrichten wählst du deine Themen (Geek, Filme & Serien, Anime, Videospiele, Musik, K-Pop und mehr), fügst hinzu, was du selbst verfolgst (z. B. „Doomsday“), und markierst deine Lieblingsquellen (IGN, Der Spiegel, Crunchyroll und viele mehr). Du kannst auch spontan nach einem fragen: „Capri, Nachrichten zu Anime“.
 
 - **Flüssigere Oberfläche im Edgerunners-Stil:** Beim Bildschirmwechsel zuckt Capris roter Blitz hindurch und der Bildschirm erscheint mit einem kleinen Glitch; die untere Leiste hat eine gelbe Kapsel, die gleitet, und wenn du den Finger darauflegst, hebt sich der Knopf in der Leiste an (Finger gleiten lassen zum Auswählen). Knöpfe federn beim Tippen, der Shop lädt durch Herunterziehen neu, und ein Tipp auf den Tab, in dem du schon bist, bringt dich nach oben. Im Leicht-Modus werden sie kürzer, im Ultraleicht-Modus aus, damit es auf jedem Gerät flüssig läuft.
 - **🛠 Behobene Fehler**
 - In Musik stehen Sortierung, Zufall und Wiederholen jetzt oben, vor deinen Playlists.
 - Die Glocke verdeckt in Musik nicht mehr den Suchknopf.
+- **Konto:** „Jetzt speichern“ schlägt bei großen Sicherungen nicht mehr fehl: Passt sie nicht, behält Capri den neuesten Chat und lässt den ältesten weg.
 - **Spontane Gedanken:** Capri beginnt keinen Satz mehr und bricht ihn ab; sie wartet auf einen vollständigen Satz und lässt genug Zeit zum Beenden.
 - **KI-Schlüssel:** Beim Verbinden mit Gemini, Groq oder NVIDIA prüft Capri dasselbe Modell und denselben Weg wie beim Chat und erklärt, ob Rechte, Kontingent, Modell oder Region den Fehler verursachen.
 - **Sprachanzeige:** Die Balken sind auf älteren WebViews nicht mehr schwarz und bleiben nicht mehr stehen.

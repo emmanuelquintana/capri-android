@@ -8,6 +8,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Your recap:** your year with Capri in slides, ready to share: how many days we've been together, how much we've talked, what we've played and your type. Open it from What's new, the bell, or the offer after updating, and see «How we've grown» too. It all stays on your phone.
 - **Immersive voice:** when Capri looks at your screen her voice changes with what she sees (fear, sadness, joy, boredom). New option in Personality: «Talks as if she were real», so she doesn't mention screens or apps (if you ask her seriously, she tells the truth).
 - **More useful assistant:** ask «volume to 50», «how much battery do I have», «how much free space do I have», «what did I copy» or «open wifi» and Capri does it or answers instantly, even chained («open wifi and turn the volume up»).
+- **Your recap:** your year with Capri in slides, ready to share: how many days we've been together, how much we've talked, what we've played and your type. Open it from What's new, the bell, or the offer after updating, and see «How we've grown» too. It all stays on your phone.
 - **Several conversations:** you can now have as many conversations with Capri as you like, just like in an AI chat. Each one keeps its own history and its own context, so she never mixes what you talked about in one with another. Tap «💬» above the chat to start a new one, switch, rename or delete. Your usual chat stays as «Main chat». What Capri knows about you (your tastes, her personality) is the same in all of them.
 - **Memory:** Capri remembers when she saw you, greets you only once after an absence, and keeps recent chat after restarting.
 - **Player:** jump straight to the minute you want by entering a time (m:ss).
@@ -30,12 +31,14 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Study mode:** send a PDF or file and Capri quizzes you on it, with a grade at the end.
 - **Distraction-free focus:** during a focus block Capri stays quiet (and can silence your phone's notifications if you allow it). New «Capri's Pomodoro» widget with a countdown.
 - **Export conversations:** save one or all as Markdown, text or JSON and share them. You can also pin conversations and group them in folders.
+- **Battery:** Capri uses less battery: she calms down with the screen off, when the phone is hot, or when the battery is low.
 - **News your way:** in Settings › News pick the topics you care about (geek, movies & TV, anime, video games, music, K-pop and more), add what you follow yourself (like «Doomsday») and tick your favourite sources (IGN, The Verge, Variety, Crunchyroll and many more). You can also ask for one on the spot: «Capri, news about anime».
 
 - **Smoother, Edgerunners-style interface:** when you switch screens Capri's red lightning bolt crosses it and the screen comes in with a small glitch; the bottom bar has a sliding yellow capsule, and when you put your finger on it the button rises inside the bar (slide your finger to pick). Buttons bounce when tapped, the store reloads when you pull down, and tapping the tab you're already on takes you to the top. In Lite they get shorter and in Ultra lite they turn off, so it runs smoothly on any device.
 - **🛠 Bugs fixed**
 - In Music, sorting, shuffle and repeat are now at the top, before your playlists.
 - The bell no longer covers the search button in Music.
+- **Account:** «Save now» no longer fails with «Something went wrong» when your backup is big: if it doesn't fit, Capri keeps your newest chat and drops the oldest.
 - **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.
 - **AI keys:** when connecting Gemini, Groq or NVIDIA, Capri checks the same model and route she will use to talk and explains whether permissions, quota, model or region caused the failure.
 - **Voice indicators:** the bars are no longer black or stuck on older WebViews.

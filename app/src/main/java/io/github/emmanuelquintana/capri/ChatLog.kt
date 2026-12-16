@@ -24,6 +24,7 @@ object ChatLog {
     /** [conv] is the conversation it belongs to (1.16.0, Conversations.kt); blank = the one that's open now. */
     fun add(context: Context, q: String, a: String, at: Long, conv: String = "") = synchronized(lock) {
         if (a.isBlank()) return@synchronized
+        Recap.bump(context, "chat") // (1.16.0) Tu recap
         val list = all(context)
         val c = conv.ifBlank { Conversations.active(context) }
         // (1.16.x) long messages and long answers (code, a file's text) are kept whole, up to 20 000 characters each

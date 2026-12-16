@@ -153,6 +153,23 @@ object CapriVoice {
         return out
     }
 
+    /**
+     * (1.16.1) Tu recap's phrases (recap.*) are missing from the pack this phone has (none yet, or an older one): the
+     * current pack comes once per run, in the background, as the newer phrases do in [reload]. Never when the pack is
+     * the current one already (that would only repeat), and never while another job runs (it tries again next time).
+     */
+    fun ensureRecap(context: Context, tag: String) {
+        if (!clipsOn(context)) return
+        if (!loaded) reload(context)
+        val lib = libs[tag]
+        if (lib?.listClips()?.any { it.eventId.startsWith("recap.") } == true) return
+        val pack = PACKS.firstOrNull { it.lang == tag } ?: return
+        if (lib?.version == pack.version) { Diag.add("W", "voice: her $tag pack ${pack.version} has no recap phrases"); return }
+        if (busy.isNotEmpty() || !upgraded.add(tag)) return
+        Diag.add("I", "voice: her $tag pack has no recap phrases (installed: ${if (lib == null) "none" else lib.version}), getting ${pack.version}")
+        download(context, tag) { err -> Diag.add("I", "voice: her $tag phrases ${err ?: "updated to ${pack.version}"}") }
+    }
+
     /** Reads what's installed again (on the packs' worker when called from the main thread). */
     fun reload(context: Context) {
         val app = context.applicationContext

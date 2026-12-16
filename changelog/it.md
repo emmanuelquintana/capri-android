@@ -8,6 +8,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Il tuo recap:** il tuo anno con Capri in slide, pronto da condividere: quanti giorni siamo insieme, quanto abbiamo parlato, a cosa abbiamo giocato e il tuo tipo. Aprilo da Novità, dalla campanella o dall'offerta dopo l'aggiornamento, e guarda anche «Come siamo cresciuti». Tutto resta sul tuo telefono.
 - **Voce immersiva:** quando Capri guarda il tuo schermo la voce cambia in base a ciò che vede (paura, tristezza, gioia, noia). Nuova opzione in Personalità: «Parla come se fosse reale», senza nominare schermi o app (se chiedi sul serio, dice la verità).
 - **Assistente più utile:** chiedi «volume a 50», «quanta batteria mi resta», «quanto spazio libero ho» o «apri il wifi» e Capri lo fa o risponde subito, anche in sequenza.
+- **Il tuo recap:** il tuo anno con Capri in slide, pronto da condividere: quanti giorni siamo insieme, quanto abbiamo parlato, a cosa abbiamo giocato e il tuo tipo. Aprilo da Novità, dalla campanella o dall'offerta dopo l'aggiornamento, e guarda anche «Come siamo cresciuti». Tutto resta sul tuo telefono.
 - **Più conversazioni:** ora puoi avere quante conversazioni vuoi con Capri, come in una chat con un’IA. Ognuna ha la sua cronologia e il suo contesto, così lei non mescola ciò che vi siete detti in una con l’altra. Tocca «💬» sopra la chat per crearne una nuova, cambiare, rinominare o eliminare. La tua chat di sempre diventa «Chat principale». Ciò che Capri sa di te (i tuoi gusti, la sua personalità) è lo stesso in tutte.
 - **Memoria:** Capri ricorda quando ti ha visto, ti saluta una sola volta dopo un’assenza e conserva la chat recente dopo il riavvio.
 - **Lettore:** vai direttamente al minuto desiderato inserendo il tempo (m:ss).
@@ -30,12 +31,14 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Modalità studio:** invia un PDF o un file e Capri ti fa domande d'esame su di esso, con voto finale.
 - **Focus senza interruzioni:** durante un blocco di focus Capri sta zitta (e può silenziare le notifiche del telefono se lo permetti). Nuovo widget «Pomodoro di Capri» con conto alla rovescia.
 - **Esporta le conversazioni:** salvane una o tutte in Markdown, testo o JSON e condividile. Puoi anche fissare le conversazioni e raggrupparle in cartelle.
+- **Batteria:** Capri consuma meno batteria: si calma con lo schermo spento, quando il telefono si scalda o con poca batteria.
 - **Notizie su misura:** in Impostazioni › Notizie scegli gli argomenti che ti interessano (geek, cinema e serie, anime, videogiochi, musica, K-pop e altro), aggiungi quello che segui tu (per esempio «Doomsday») e seleziona le tue fonti preferite (IGN, la Repubblica, Crunchyroll e molte altre). Puoi anche chiederne uno al momento: «Capri, notizie su anime».
 
 - **Interfaccia più fluida, stile Edgerunners:** quando cambi schermata il fulmine rosso di Capri la attraversa e la schermata entra con un piccolo glitch; la barra in basso ha una capsula gialla che scorre, e quando ci appoggi il dito il pulsante si solleva dentro la barra (fai scorrere il dito per scegliere). I pulsanti rimbalzano al tocco, il negozio si ricarica tirando giù e toccare la scheda in cui sei già ti riporta in cima. In modalità Leggera sono più brevi e in Ultra leggera si spengono, così tutto resta fluido su ogni dispositivo.
 - **🛠 Errori corretti**
 - In Musica, ordinamento, casuale e ripeti ora sono in alto, prima delle tue playlist.
 - La campanella non copre più il pulsante di ricerca in Musica.
+- **Account:** «Salva ora» non fallisce più quando il backup è grande: se non ci sta, Capri tiene la chat più recente e scarta la più vecchia.
 - **Pensieri spontanei:** Capri non inizia più una frase per interromperla a metà; aspetta una frase completa e lascia tempo sufficiente per terminarla.
 - **Chiavi IA:** collegando Gemini, Groq o NVIDIA, Capri prova lo stesso modello e percorso che userà per parlare e spiega se il problema riguarda permessi, quota, modello o regione.
 - **Indicatori vocali:** le barre non sono più nere né bloccate nelle WebView meno recenti.

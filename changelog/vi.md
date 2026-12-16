@@ -8,6 +8,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Tổng kết của bạn:** một năm của bạn với Capri trong các slide, sẵn sàng chia sẻ: bạn đã bên mình bao nhiêu ngày, đã trò chuyện bao nhiêu, đã chơi gì và kiểu của bạn. Mở từ Tin mới, chuông thông báo hoặc lời mời sau khi cập nhật, và xem thêm «Chúng ta đã lớn lên thế nào». Mọi thứ chỉ nằm trên điện thoại của bạn.
 - **Giọng nói nhập vai:** khi Capri nhìn màn hình của bạn, giọng cô ấy đổi theo điều cô ấy thấy (sợ, buồn, vui, chán). Tùy chọn mới trong Tính cách: «Nói như người thật», không nhắc đến màn hình hay ứng dụng (nếu bạn hỏi nghiêm túc, cô ấy nói thật).
 - **Trợ lý hữu ích hơn:** hãy nói «âm lượng 50», «còn bao nhiêu pin», «còn bao nhiêu dung lượng trống» hoặc «mở wifi», Capri làm hoặc trả lời ngay, kể cả nối nhiều lệnh.
+- **Tổng kết của bạn:** một năm của bạn với Capri trong các slide, sẵn sàng chia sẻ: bạn đã bên mình bao nhiêu ngày, đã trò chuyện bao nhiêu, đã chơi gì và kiểu của bạn. Mở từ Tin mới, chuông thông báo hoặc lời mời sau khi cập nhật, và xem thêm «Chúng ta đã lớn lên thế nào». Mọi thứ chỉ nằm trên điện thoại của bạn.
 - **Nhiều cuộc trò chuyện:** giờ bạn có thể có bao nhiêu cuộc trò chuyện với Capri tùy thích, như một chat AI. Mỗi cuộc có lịch sử và ngữ cảnh riêng, nên cô ấy không lẫn những gì đã nói ở cuộc này sang cuộc khác. Chạm «💬» phía trên khung chat để tạo mới, chuyển, đổi tên hoặc xóa. Cuộc trò chuyện cũ của bạn thành «Cuộc trò chuyện chính». Những gì Capri biết về bạn (sở thích, tính cách của cô ấy) vẫn giống nhau ở mọi cuộc.
 - **Bộ nhớ:** Capri nhớ lần cuối gặp bạn, chỉ chào một lần sau khi bạn vắng mặt và giữ cuộc trò chuyện gần đây sau khi khởi động lại.
 - **Trình phát:** nhập thời gian (m:ss) để chuyển thẳng đến phút bạn muốn.
@@ -30,12 +31,14 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Chế độ học:** gửi PDF hoặc tệp và Capri sẽ hỏi bạn như thi, có điểm ở cuối.
 - **Tập trung không bị làm phiền:** trong khối tập trung Capri im lặng (và có thể tắt thông báo điện thoại nếu bạn cho phép). Widget mới «Pomodoro của Capri» có đếm ngược.
 - **Xuất cuộc trò chuyện:** lưu một hoặc tất cả thành Markdown, văn bản hoặc JSON rồi chia sẻ. Bạn cũng có thể ghim cuộc trò chuyện và gom vào thư mục.
+- **Pin:** Capri tiết kiệm pin hơn: tự nghỉ bớt khi màn hình tắt, khi máy nóng hoặc khi pin yếu.
 - **Tin tức theo ý bạn:** trong Cài đặt › Tin tức, chọn chủ đề bạn thích (geek, phim ảnh, anime, trò chơi, âm nhạc, K-pop và hơn nữa), thêm điều bạn theo dõi (ví dụ «Doomsday») và chọn nguồn yêu thích (IGN, VnExpress, Crunchyroll và nhiều nguồn khác). Bạn cũng có thể hỏi ngay một chủ đề: «Capri, tin về anime».
 
 - **Giao diện mượt hơn, phong cách Edgerunners:** khi chuyển màn hình, tia sét đỏ của Capri lướt qua và màn hình hiện ra với chút hiệu ứng glitch; thanh dưới có viên nang vàng trượt theo, và khi đặt ngón tay lên, nút sẽ nhô lên ngay trong thanh (trượt ngón tay để chọn). Các nút nảy nhẹ khi chạm, cửa hàng tải lại khi kéo xuống, và chạm vào thẻ đang mở sẽ đưa bạn lên đầu trang. Ở chế độ Nhẹ chúng ngắn hơn và ở Siêu nhẹ thì tắt hẳn, để mượt trên mọi thiết bị.
 - **🛠 Lỗi đã sửa**
 - Trong Âm nhạc, sắp xếp, phát ngẫu nhiên và lặp lại giờ nằm ở trên cùng, trước danh sách của bạn.
 - Chiếc chuông không còn che nút tìm kiếm trong Âm nhạc.
+- **Tài khoản:** «Lưu ngay» không còn báo lỗi khi bản sao lưu lớn: nếu không vừa, Capri giữ cuộc trò chuyện mới nhất và bỏ phần cũ nhất.
 - **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.
 - **Khóa AI:** khi kết nối Gemini, Groq hoặc NVIDIA, Capri kiểm tra đúng mô hình và đường dẫn sẽ dùng để trò chuyện, rồi giải thích lỗi do quyền, hạn mức, mô hình hay khu vực.
 - **Chỉ báo giọng nói:** thanh không còn đen hoặc đứng yên trên WebView cũ.

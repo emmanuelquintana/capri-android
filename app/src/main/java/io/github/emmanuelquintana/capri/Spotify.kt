@@ -246,6 +246,8 @@ object Spotify {
             prefs(c).edit().remove("device").apply()
         }
         var opened = false
+        var woken = false
+        val wasInFront = MainActivity.inFront
         repeat(20) { attempt ->
             val list = api(c, "/me/player/devices").optJSONArray("devices")
             val devices = (0 until (list?.length() ?: 0)).mapNotNull { list?.optJSONObject(it) }.filter { !it.optBoolean("is_restricted") }
@@ -258,13 +260,18 @@ object Spotify {
                 ?: phones.singleOrNull()
             if (pick != null) {
                 mine = pick.optString("id") to SystemClock.elapsedRealtime()
-                // (1.14.0, Emma: "me abrió Spotify, debe sonar en su reproductor") Spotify had to be opened to be a device:
-                // her player comes back to the front, and the song plays from there (not by herself while «Que Capri no abra su app sola» is on:
-                // the song plays on the phone either way, Spotify is the one in front)
-                if (opened && !CapriSettings.quietApp(c)) runCatching { MainActivity.openMusic(c) }
+                // (1.14.0/1.16, Emma: "siempre abre Spotify") only when waking it in the background was not enough it
+                // was opened: her player comes back to the front if she was in Capri, and the song plays from there
+                if (opened && wasInFront) runCatching { MainActivity.openMusic(c) }
                 return pick.optString("id")
             }
-            if (!opened) {
+            // (1.16) first wake Spotify without showing it (a «play» media key, like headphones): it becomes this
+            // phone's device in a few seconds. Only if it doesn't, its app is opened (as before).
+            if (!woken) {
+                woken = true
+                if (MusicSession.wake(c, "spotify")) { if (attempt < 19) Thread.sleep(700); return@repeat }
+            }
+            if (!opened && attempt >= 8) {
                 opened = true
                 runCatching {
                     c.packageManager.getLaunchIntentForPackage("com.spotify.music")?.let {

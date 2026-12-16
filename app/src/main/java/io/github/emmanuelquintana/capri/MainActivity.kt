@@ -1,5 +1,6 @@
 package io.github.emmanuelquintana.capri
 
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.Intent
 import android.graphics.BitmapFactory
@@ -10,13 +11,19 @@ import android.provider.Settings
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.text.style.ImageSpan
 import android.text.TextPaint
 import android.text.style.MetricAffectingSpan
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.accessibility.AccessibilityNodeInfo
+import android.view.animation.LinearInterpolator
+import android.view.animation.OvershootInterpolator
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -183,6 +190,18 @@ class MainActivity : Activity() {
     private lateinit var shell: FrameLayout
     private lateinit var pill: View
 
+    // (1.16) the pill bar's motion: its indicator, the finger's lift on it, and the bolt when a tab changes (Ui.kt)
+    private lateinit var bar: LinearLayout
+    private lateinit var pillBar: Ui.PillBar
+    private lateinit var boltWipe: BoltWipe
+    private var pillTo = -1 // the tab the indicator goes to after the bar's next layout (its labels have settled)
+    private var pillAnimate = false
+    private var pillAnim: ValueAnimator? = null
+    private var pillFlashAnim: ValueAnimator? = null
+    private var glowAnim: ValueAnimator? = null
+    private var lifted = -1 // the tab under the finger on the bar, risen
+    private lateinit var barScrim: View // (1.16) the dark fade behind the bar
+
     // (1.12.0) a screen inside a screen of Ajustes (Ajustes de voz › Voz en la nube…): its way back is to that screen
     private val parentOf = HashMap<View, View>()
     private val spotPage = HashMap<String, View>() // (the voice tutorial: which screen holds each spot)
@@ -204,7 +223,7 @@ class MainActivity : Activity() {
         sub = page
         (page as? ScrollView)?.scrollTo(0, 0)
         page.visibility = View.VISIBLE
-        if (animate) ui.slideIn(page)
+        if (animate) ui.tabEnter(page, fromRight = true) // (1.16) forward: in from the right on a spring (the bolt is for tabs only)
         refresh()
     }
 
@@ -215,12 +234,12 @@ class MainActivity : Activity() {
         parentOf[open]?.let { up ->
             sub = up
             up.visibility = View.VISIBLE
-            if (animate) ui.slideIn(up)
+            if (animate) ui.tabEnter(up, fromRight = false) // (1.16) back: in from the left
             refresh()
             return true
         }
         sub = null
-        tabs.getOrNull(current)?.page?.let { it.visibility = View.VISIBLE; if (animate) ui.slideIn(it) }
+        tabs.getOrNull(current)?.page?.let { it.visibility = View.VISIBLE; if (animate) ui.tabEnter(it, fromRight = false) }
         return true
     }
 
@@ -263,6 +282,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         madeIn = Lang.get(this)
         Diag.init(this)
+        Recap.bumpDay(this) // (1.16.0) Tu recap: one more day with Capri
         Perf.autoUltraOnce(this)
         AudioRoutes.loadOut(this)
         if (OnboardingActivity.needed(this)) {
@@ -278,6 +298,7 @@ class MainActivity : Activity() {
         window.statusBarColor = Hud.INK
         window.navigationBarColor = Hud.INK
         ui = Ui(this)
+        ui.motionLevel = ui.motionFrom(this) // (1.16) how much the app moves (Ui.motionLevel)
 
         val root = FrameLayout(this).apply { background = Hud.Backdrop(ui.dp(3f)) }
         content = FrameLayout(this)
@@ -290,6 +311,9 @@ class MainActivity : Activity() {
             addView(searchPanel, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         }
         root.addView(mainCol, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        // (1.16) the red bolt over the pages and under the pill bar; it never takes a touch
+        boltWipe = BoltWipe(this)
+        root.addView(boltWipe, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
 
         // 1.9.0 (Emma: "necesitamos organizar mejor la UI"): you, her looks and the general settings
         // each in its own tab; the permissions moved into Ajustes.
@@ -299,7 +323,7 @@ class MainActivity : Activity() {
         // (1.11.0, Emma: "el menú de píldora está llegando a un nivel sobrecargado, debe haber novedades,
         // comunidad y personalizar Capri, y otro para comandos de voz, otro menú para ajustes"): Comunidad and
         // Comandos are tabs again; Tú became Ajustes › Ajustes personales, her voice Ajustes › Ajustes de voz.
-        chat = ChatTab(this, ui) { showCmds() }
+        chat = ChatTab(this, ui, { showCmds() }) { groups.firstOrNull { it.key == "ai" }?.let { openSub(it.page) } }
         personal = youPage()
         voice = voicePage()
         for (k in voiceKids) child(k, voice)
@@ -322,10 +346,13 @@ class MainActivity : Activity() {
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, reportPage())
         music = MusicTab(this)
         val pages = listOf(chat.build(), newsPage(), gamesPage(), funcsPage(), stylePage(), musicPage(), settingsPage(), communityPage())
-        val bar = ui.row().apply {
-            background = Ui.Pill(Hud.INK, Hud.MANE, ui.dp(1.5f))
+        // (1.16) the bar's capsule, its yellow indicator and the glow of the lift are one drawable (Ui.PillBar)
+        pillBar = Ui.PillBar(ui.dp(1.5f), ui.dp(2f))
+        bar = ui.row().apply {
+            background = pillBar
             setPadding(ui.dpi(6), ui.dpi(6), ui.dpi(6), ui.dpi(6))
             elevation = ui.dp(6f)
+            clipChildren = false // the lifted item rises past the padding
         }
         // (1.12.0, Emma: "elimina lo de comunidad y deja esa pantalla solo a los comandos, cambia el icono"; "modo sueño,
         // tus clases y te cuida deben ser funciones… pon una pantalla nueva en el menú de píldora")
@@ -340,9 +367,21 @@ class MainActivity : Activity() {
             val btn = ui.row().apply {
                 gravity = Gravity.CENTER
                 setPadding(ui.dpi(6), ui.dpi(10), ui.dpi(6), ui.dpi(10))
-                isClickable = true
                 contentDescription = getString(label)
-                setOnClickListener { show(i) }
+            }
+            // (1.16) not clickable: the bar's touch picks the tab (barTouch), so the finger can slide along it.
+            // TalkBack still gets a click, here
+            btn.accessibilityDelegate = object : View.AccessibilityDelegate() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    info.isClickable = true
+                    info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
+                }
+
+                override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
+                    if (action == AccessibilityNodeInfo.ACTION_CLICK) { show(i); return true }
+                    return super.performAccessibilityAction(host, action, args)
+                }
             }
             btn.addView(View(this).apply { background = icon }, LinearLayout.LayoutParams(ui.dpi(20), ui.dpi(20)))
             val text = ui.text(getString(label), 13f, Hud.PAPER_2, ui.head).apply { setPadding(ui.dpi(8), 0, 0, 0) }
@@ -355,7 +394,27 @@ class MainActivity : Activity() {
         val barParams = FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
             bottomMargin = ui.dpi(16)
         }
+        // (1.16, Emma: «mejora explícitamente la experiencia de usuario y la UI») a dark fade behind the pill bar: the page's
+        // text no longer runs right under the bar (it read as one mess on Novedades); never takes a touch, and it follows the bar
+        val scrim = View(this).apply {
+            background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.BOTTOM_TOP,
+                intArrayOf(Hud.INK, (Hud.INK and 0x00FFFFFF) or (0xD9 shl 24), Hud.INK and 0x00FFFFFF))
+            isClickable = false
+            isFocusable = false
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        root.addView(scrim, FrameLayout.LayoutParams(MATCH_PARENT, ui.dpi(96), Gravity.BOTTOM))
         root.addView(bar, barParams)
+        bar.addOnLayoutChangeListener { v, _, top, _, _, _, _, _, _ ->
+            val want = (v.parent as View).height - top + ui.dpi(18) // from a little above the bar to the bottom edge
+            scrim.visibility = v.visibility
+            if (want > 0 && scrim.layoutParams.height != want) { scrim.layoutParams.height = want; scrim.requestLayout() }
+        }
+        barScrim = scrim
+        // (1.16) the finger on the bar lifts the tab under it and slides the indicator to the one it lets go on;
+        // when the bar has laid out (its labels settle), the indicator is placed (placePill)
+        bar.setOnTouchListener { _, e -> barTouch(e) }
+        bar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> if (pillTo >= 0) placePill() }
         // (1.13.0) Christmas mode's snow and lights, over everything, never taking a tap
         root.addView(xmasView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         xmasView.enable(Store(this).configFlag("xmas", false))
@@ -406,6 +465,7 @@ class MainActivity : Activity() {
             if (typing == typingNow) return@addOnGlobalLayoutListener
             typingNow = typing
             bar.visibility = if (typing) View.GONE else View.VISIBLE
+            barScrim.visibility = bar.visibility
             if (typing) chat.setBottom(ui.dpi(8)) else roomUnderChat()
         }
         ui.underSystemBars(root) { top, bottom ->
@@ -418,6 +478,7 @@ class MainActivity : Activity() {
             if (top > 0 || bottom > 0) insetsSeen = true
             typingNow = typing
             bar.visibility = if (typing) View.GONE else View.VISIBLE
+            barScrim.visibility = bar.visibility
             barParams.bottomMargin = ui.dpi(16) + bottom
             bar.layoutParams = barParams
             mainCol.setPadding(0, top, 0, if (typing) bottom else 0)
@@ -428,7 +489,7 @@ class MainActivity : Activity() {
         askContactsIfWanted(intent)
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
-        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !ears2AskOnce()) inviteOnce() }, 1500)
+        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !ears2AskOnce() && !recapOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
         // (Weekly.kt) the Sunday note's tap: Funciones, «Tu semana» open
@@ -472,12 +533,13 @@ class MainActivity : Activity() {
         while (closeSub(animate = false)) Unit
         if (searchField.text.isNotEmpty()) searchField.setText("")
         if (current == TAB_MUSIC && i != TAB_MUSIC) music.onHide()
+        val previous = current
         current = i
         searchBar.visibility = if (i == TAB_CHAT || i == TAB_MUSIC) View.GONE else View.VISIBLE // (her chat and the player need the room)
         hideKeyboard()
         for ((j, t) in tabs.withIndex()) {
             val on = i == j
-            t.button.background = if (on) Ui.Pill(Hud.YELLOW, 0, 0f) else null
+            // (1.16) no capsule on the button any more: the bar's indicator slides to the chosen one (placePill)
             t.icon.color = if (on) Hud.INK else Hud.PAPER_2
             t.icon.invalidateSelf()
             t.label.setTextColor(if (on) Hud.INK else Hud.PAPER_2)
@@ -490,19 +552,173 @@ class MainActivity : Activity() {
         if (i == TAB_SETTINGS) (tabs[i].page as? ScrollView)?.scrollTo(0, 0)
         if (i == TAB_CHAT) chat.onShow()
         if (i == TAB_MUSIC) music.onShow()
+        // (1.16) the indicator goes to the tab once the labels have settled (the bar's layout); the bolt and the page come in
+        // from the side the tab lies on, relative to the one we left
+        pillTo = i
+        pillAnimate = animate
+        bar.requestLayout()
         if (animate) {
-            ui.slideIn(tabs[i].page)
+            val fromRight = i > previous
+            if (i != previous && ui.motionLevel == 2) boltWipe.play(toRight = fromRight) // (only with everything on: not in modo ligero)
+            ui.tabEnter(tabs[i].page, fromRight = fromRight)
             content.removeCallbacks(refreshLater)
-            content.postDelayed(refreshLater, 200)
+            // (1.16) the page brought up to date once its glide has ended, never in the middle of it (that hitch read as a stutter)
+            content.postDelayed(refreshLater, if (ui.motionLevel == 2) 440L else 200L)
         } else refresh()
+    }
+
+    /** (1.16) The indicator goes to the chosen tab's button: a spring that stretches (the leading edge runs a little ahead). */
+    private fun placePill() {
+        val i = pillTo
+        pillTo = -1
+        val b = tabs[i].button
+        val l = b.left.toFloat()
+        val r = b.right.toFloat()
+        val t = b.top.toFloat()
+        val bo = b.bottom.toFloat()
+        val pb = pillBar
+        pillAnim?.cancel()
+        val level = ui.motionLevel
+        if (!pillAnimate || level == 0 || pb.indRight <= pb.indLeft) {
+            // the first placement, or animations off: it's there
+            pb.indLeft = l; pb.indRight = r; pb.indTop = t; pb.indBottom = bo
+            return
+        }
+        val sl = pb.indLeft
+        val sr = pb.indRight
+        val movingRight = (l + r) / 2 > (sl + sr) / 2
+        pillAnim = ValueAnimator.ofFloat(0f, 1f).apply {
+            // (1.16) a real spring (Ui.SPRING_PILL), the leading edge a little ahead so it stretches as it goes; modo ligero: a short glide
+            duration = if (level == 2) 460 else 180
+            interpolator = LinearInterpolator()
+            val glide = android.view.animation.DecelerateInterpolator(2f)
+            addUpdateListener { a ->
+                val f = a.animatedFraction
+                val lead = if (level == 2) Ui.SPRING_PILL.getInterpolation(minOf(1f, f * 1.18f)) else glide.getInterpolation(f) // the edge it moves toward
+                val trail = if (level == 2) Ui.SPRING_PILL.getInterpolation(maxOf(0f, (f - 0.12f) / 0.88f)) else glide.getInterpolation(f) // the edge it leaves
+                pb.indLeft = pillMix(sl, l, if (movingRight) trail else lead)
+                pb.indRight = pillMix(sr, r, if (movingRight) lead else trail)
+            }
+            start()
+        }
+        pb.indTop = t
+        pb.indBottom = bo
+        if (level == 2) flashBorder()
+    }
+
+    private fun pillMix(a: Float, b: Float, t: Float) = a + (b - a) * t
+
+    /** (1.16) The bar's border flashes red once (0 to 1 and back in 200 ms) on a change of tab. */
+    private fun flashBorder() {
+        pillFlashAnim?.cancel()
+        pillFlashAnim = ValueAnimator.ofFloat(0f, 1f, 0f).apply {
+            duration = 200
+            addUpdateListener { pillBar.flash = it.animatedValue as Float }
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: android.animation.Animator) { pillBar.flash = 0f }
+            })
+            start()
+        }
+    }
+
+    /** (1.16) The red glow under the lifted item fades to [to], inside the bar. */
+    private fun glowTo(to: Float, ms: Long) {
+        glowAnim?.cancel()
+        glowAnim = ValueAnimator.ofFloat(pillBar.glowAlpha, to).apply {
+            duration = ms
+            addUpdateListener { pillBar.glowAlpha = it.animatedValue as Float }
+            start()
+        }
+    }
+
+    /** (1.16) The tab under the finger on the bar: the nearest button to x (the bar's own padding counts as its edge). */
+    private fun tabUnder(x: Float): Int {
+        var best: View? = null
+        var bestD = Float.MAX_VALUE
+        for (k in 0 until bar.childCount) {
+            val b = bar.getChildAt(k)
+            val d = if (x < b.left) b.left - x else if (x > b.right) x - b.right else 0f
+            if (d < bestD) { bestD = d; best = b }
+        }
+        return tabs.indexOfFirst { it.button === best }
+    }
+
+    /**
+     * (1.16, Emma: «al poner el dedo sobre el menú se alce… dentro del mismo elemento») the finger on the bar: the item under it
+     * rises inside the bar (and the bar with it, a little), the glow shows under it; sliding moves the lift, with a tick each
+     * time. Let go: that item is chosen. Above the bar by more than 80 dp: cancelled, nothing changes.
+     */
+    private fun barTouch(e: MotionEvent): Boolean {
+        val above = e.y < -ui.dp(80f)
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> liftTab(tabUnder(e.x))
+            MotionEvent.ACTION_MOVE -> if (above) dropLift() else liftTab(tabUnder(e.x))
+            MotionEvent.ACTION_UP -> {
+                val pick = if (above) -1 else tabUnder(e.x)
+                dropLift()
+                // (1.16) the tab you're already on, tapped again: back to its top with a glide (no replay of its entrance)
+                if (pick >= 0 && pick == current && sub == null) toTop(pick)
+                else if (pick >= 0) show(pick)
+            }
+            MotionEvent.ACTION_CANCEL -> dropLift()
+        }
+        return true
+    }
+
+    private fun toTop(t: Int) {
+        flashBorder()
+        val page = tabs[t].page
+        (page as? ScrollView)?.smoothScrollTo(0, 0)
+    }
+
+    /** The item rises (a tick of haptics); the one it leaves goes back down with a spring. */
+    private fun liftTab(t: Int) {
+        if (t < 0 || t == lifted) return
+        if (lifted >= 0) sinkTab(lifted)
+        lifted = t
+        val btn = tabs[t].button
+        bar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        val level = ui.motionLevel
+        if (level == 0) return // ultra ligero: the tick, nothing moves
+        btn.animate().cancel()
+        // (1.16) it pops up on a bouncy spring (its own curve each time: a previous one would stick to the animator)
+        btn.animate().translationY(-ui.dp(6f)).scaleX(1.14f).scaleY(1.14f).setDuration(if (level == 2) 340 else 120)
+            .setInterpolator(if (level == 2) Ui.SPRING_BOUNCY else android.view.animation.DecelerateInterpolator(2f)).start()
+        pillBar.glowLeft = btn.left + ui.dp(8f)
+        pillBar.glowRight = btn.right - ui.dp(8f)
+        glowTo(1f, 120)
+        if (level == 2) {
+            bar.animate().cancel()
+            bar.animate().translationY(-ui.dp(3f)).setDuration(340).setInterpolator(Ui.SPRING_SOFT).start()
+        }
+    }
+
+    private fun sinkTab(t: Int) {
+        tabs[t].button.animate().cancel()
+        val level = ui.motionLevel
+        tabs[t].button.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(if (level == 2) 420 else 140)
+            .setInterpolator(if (level == 2) Ui.SPRING_BOUNCY else android.view.animation.DecelerateInterpolator(2f)).start()
+    }
+
+    /** Lets go of the lifted item: it springs back, the bar settles, the glow goes. */
+    private fun dropLift() {
+        if (lifted < 0) return
+        sinkTab(lifted)
+        lifted = -1
+        glowTo(0f, 200)
+        bar.animate().cancel()
+        bar.animate().translationY(0f).setDuration(if (ui.motionLevel == 2) 420 else 140)
+            .setInterpolator(if (ui.motionLevel == 2) Ui.SPRING_BOUNCY else android.view.animation.DecelerateInterpolator(2f)).start()
     }
     private val refreshLater = Runnable { if (!isFinishing) refresh() }
 
     override fun onResume() {
         super.onResume()
+        inFront = true
         // (1.12.2) the language changed while you were away (her own menu): the app in it now
         if (madeIn != null && Lang.get(this) != madeIn) { recreate(); return }
         if (!::ui.isInitialized) return
+        ui.motionLevel = ui.motionFrom(this) // (1.16) ultra ligero / ligero / her animations: how much the app moves
         // back in the app: her service can take the microphone again if her ears are on (Android
         // only lets it while the app is in front)
         if (Ears.enabled(this)) CapriService.current?.voiceChanged()
@@ -518,6 +734,7 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         super.onPause()
+        inFront = false
         ticker.removeCallbacks(tick)
         // (1.12.0) your classes, games, sleep… saved to your account too (only what changed goes up, a little later)
         if (Account.signedIn(this)) Account.changed(this)
@@ -527,7 +744,7 @@ class MainActivity : Activity() {
     // something newer to your account: offered here when you open the app (your chats here stay, joined with those)
     private var cloudCheckedAt = 0L
     private fun cloudNewer() {
-        if (!Account.signedIn(this) || System.currentTimeMillis() - cloudCheckedAt < 20 * 60_000L) return
+        if (!Account.signedIn(this) || System.currentTimeMillis() - cloudCheckedAt < 6 * 60 * 60_000L) return
         cloudCheckedAt = System.currentTimeMillis()
         Threads.make {
             val copy = runCatching { Account.download(this) }.getOrNull() ?: return@make
@@ -647,6 +864,8 @@ class MainActivity : Activity() {
             addView(ui.text("ANDROID // v${Beta.shown(this@MainActivity)}", 10f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.1f })
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         addView(header)
+        // (1.16.3, Emma: "el botón de recap, momentáneamente aquí arriba") Tu recap, right under her header: the first thing to press
+        addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
         // a WebView too old for her page (1.9.0): she can't show up at all until it's updated
         if (Perf.webViewTooOld()) addView(ui.card(Hud.RED).apply {
             addView(ui.label(getString(R.string.webview_old_title), Hud.RED))
@@ -683,7 +902,11 @@ class MainActivity : Activity() {
         // diga DONAR y abra el popup con el link de donar")
         addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
         // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
-        if (BuildConfig.DONATE) addView(ui.button("♥ " + getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }, ui.block(8))
+        if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
+            // the heart is a drawn icon on the button's left, not a glyph in its text
+            compoundDrawablePadding = ui.dpi(8)
+            setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
+        }, ui.block(8))
         // (1.12.0, Emma: "añade lo de seguir al tiktok al inicio abajo de donar")
         addView(ui.button(getString(R.string.community_tiktok) + " ↗", Ui.Kind.LINE) { openLink(TIKTOK) }, ui.block(8))
         // (1.12.0, Emma: "añade también mi Twitter")
@@ -716,6 +939,8 @@ class MainActivity : Activity() {
     }
 
     private fun LinearLayout.bellBody() {
+        // (1.16.0) Tu recap: the first card, until you've opened it once (Recap.kt)
+        if (Recap.unseen(this@MainActivity)) addView(recapCard(), ui.block(14))
         // "Noticias y avances": Emma's announcements and roadmap, from the website (NewsFeed.kt)
         val box = ui.col()
         addView(box)
@@ -838,11 +1063,11 @@ class MainActivity : Activity() {
     private fun openBell() {
         if (isFinishing || bellDialog?.isShowing == true) return
         val news = NewsFeed.items(this)
-        val unseen = Bell.unseen(this, emptyList(), news, null)
+        Bell.unseen(this, emptyList(), news, null) // (1.16.1) counted here for its side effect only: the "nothing new" line went (it showed before the feed loaded)
         Bell.markSeen(this, emptyList(), news, null)
         refreshBell()
         val dialog = android.app.Dialog(this)
-        val close = ui.text("✕", 18f, Hud.PAPER_2, ui.mono).apply {
+        val close = ui.iconText("close", Hud.PAPER_2, 18f).apply {
             setPadding(ui.dpi(12), ui.dpi(4), ui.dpi(4), ui.dpi(4))
             contentDescription = getString(android.R.string.cancel)
             isClickable = true
@@ -865,7 +1090,6 @@ class MainActivity : Activity() {
                 addView(refresh)
                 addView(close)
             })
-            if (unseen == 0 && news.isEmpty()) addView(ui.text(getString(R.string.bell_none), 13f, Hud.PAPER_2, ui.body), ui.block(6))
             (bellPage.parent as? ViewGroup)?.removeView(bellPage)
             addView(bellPage, LinearLayout.LayoutParams(MATCH_PARENT, (resources.displayMetrics.heightPixels * 0.62).toInt()).apply { topMargin = ui.dpi(10) })
         }
@@ -904,8 +1128,9 @@ class MainActivity : Activity() {
         val clean = item.replace("`", "")
         val m = Regex("^\\*\\*(.+?)\\*\\*\\s*(.*)$", RegexOption.DOT_MATCHES_ALL).find(clean)
         val plain = { t: String -> t.replace("*", "") } // *italics* and any ** left: just the words
-        val s = SpannableStringBuilder("✦ ")
-        s.setSpan(ForegroundColorSpan(if (fresh) Hud.MANE else Hud.PAPER_3), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        // the spark is a drawn icon over the first character (an ImageSpan), not a glyph
+        val s = SpannableStringBuilder("  ")
+        s.setSpan(ImageSpan(ui.glyph("sparkle", if (fresh) Hud.MANE else Hud.PAPER_3, 14f), ImageSpan.ALIGN_BASELINE), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         if (m != null) {
             val start = s.length
             s.append(plain(m.groupValues[1]))
@@ -1451,9 +1676,12 @@ class MainActivity : Activity() {
         val mail = ui.button(getString(R.string.account_email), Ui.Kind.LINE) { emailDialog() }
         val save = ui.button(getString(R.string.account_save), Ui.Kind.GREEN) {
             say(R.string.account_working)
-            inBackground({ Account.upload(this@MainActivity) }) { say(R.string.account_ok); accountDraw() }
+            inBackground({ Account.upload(this@MainActivity, force = true) }) { say(R.string.account_ok); accountDraw() }
         }
         val bring = ui.button(getString(R.string.account_bring), Ui.Kind.LINE) { offerCopy(askFirst = true) }
+        // (1.16.2) the copy as a ZIP file you keep: with or without an account (the card is always shown)
+        val zipOut = ui.button(getString(R.string.account_zip_export), Ui.Kind.LINE) { exportZip() }
+        val zipIn = ui.button(getString(R.string.account_zip_import), Ui.Kind.LINE) { pickZip() }
         val out = ui.button(getString(R.string.account_out), Ui.Kind.LINE) {
             android.app.AlertDialog.Builder(this@MainActivity).setMessage(R.string.account_out_sure)
                 .setPositiveButton(R.string.account_out) { _, _ -> Account.signOut(this@MainActivity); accountDraw() }
@@ -1468,7 +1696,7 @@ class MainActivity : Activity() {
                 }
                 .setNegativeButton(android.R.string.cancel, null).show()
         }
-        listOf(google, mail, save, bring, out, erase).forEach { addView(it, ui.block(8)) }
+        listOf(google, mail, save, bring, zipOut, zipIn, out, erase).forEach { addView(it, ui.block(8)) }
         accountDraw = {
             val inside = Account.signedIn(this@MainActivity)
             val at = Account.lastSaved(this@MainActivity)
@@ -1536,8 +1764,88 @@ class MainActivity : Activity() {
         }
     }
 
+    /** (1.16.2) Tu cuenta › Exportar copia (ZIP): you choose where; the file is written in the background. */
+    private fun exportZip() = runCatching {
+        val stamp = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(java.util.Date())
+        @Suppress("DEPRECATION")
+        startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip")
+            .putExtra(Intent.EXTRA_TITLE, "capri-copia-$stamp.zip"), ZIP_SAVE)
+    }.onFailure { say(R.string.account_zip_fail) }
+
+    private fun writeZip(uri: Uri) {
+        say(R.string.account_working)
+        Threads.make {
+            val ok = runCatching {
+                val json = Account.snapshot(this).toString()
+                contentResolver.openOutputStream(uri)?.use { out ->
+                    java.util.zip.ZipOutputStream(out).use { zip ->
+                        zip.putNextEntry(java.util.zip.ZipEntry("copia.json"))
+                        zip.write(json.toByteArray(Charsets.UTF_8))
+                        zip.closeEntry()
+                        zip.putNextEntry(java.util.zip.ZipEntry("LEEME.txt"))
+                        zip.write(ZIP_README.toByteArray(Charsets.UTF_8))
+                        zip.closeEntry()
+                    }
+                } != null
+            }.getOrDefault(false)
+            runOnUiThread { say(if (ok) R.string.account_zip_done else R.string.account_zip_fail) }
+        }.start()
+    }
+
+    /** (1.16.2) Tu cuenta › Importar copia (ZIP): any file, but only a ZIP with a copia.json of Capri counts. */
+    private fun pickZip() = runCatching {
+        @Suppress("DEPRECATION")
+        startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+            .putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/zip", "application/octet-stream")), ZIP_OPEN)
+    }.onFailure { say(R.string.account_err_other) }
+
+    /** The snapshot inside a Capri ZIP, or null when it's not one. Unsafe entry names (".." or absolute) refuse the file;
+     *  copia.json is read up to 30 MB unpacked. */
+    private fun readCopyZip(uri: Uri): org.json.JSONObject? {
+        val text = contentResolver.openInputStream(uri)?.use { raw ->
+            java.util.zip.ZipInputStream(raw).use { zip ->
+                var found: String? = null
+                while (true) {
+                    val entry = zip.nextEntry ?: break
+                    val name = entry.name
+                    if (name.contains("..") || name.startsWith("/") || name.contains('\\')) return null
+                    if (name == "copia.json" && !entry.isDirectory) {
+                        val out = java.io.ByteArrayOutputStream()
+                        val buf = ByteArray(16 * 1024)
+                        while (true) {
+                            val n = zip.read(buf)
+                            if (n < 0) break
+                            if (out.size() + n > ZIP_MAX) return null
+                            out.write(buf, 0, n)
+                        }
+                        found = out.toString(Charsets.UTF_8.name())
+                    }
+                }
+                found
+            }
+        } ?: return null
+        val snap = runCatching { org.json.JSONObject(text) }.getOrNull() ?: return null
+        // what Account.snapshot always puts in: when it was made and by which Capri
+        return snap.takeIf { it.has("at") && it.has("app") && it.has("v") }
+    }
+
+    private fun readZip(uri: Uri) {
+        say(R.string.account_working)
+        var snap: org.json.JSONObject? = null
+        inBackground({
+            snap = readCopyZip(uri) ?: throw Account.Failed(R.string.account_zip_not_capri)
+        }) {
+            val copy = snap ?: return@inBackground
+            android.app.AlertDialog.Builder(this)
+                .setMessage(R.string.account_zip_ask)
+                .setPositiveButton(R.string.account_found_yes) { _, _ -> restoreCopy(copy, R.string.account_zip_imported) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+    }
+
     /** Her page keeps its own copy of her memory and saves it over the files: she rests while it comes back. */
-    private fun restoreCopy(snap: org.json.JSONObject) {
+    private fun restoreCopy(snap: org.json.JSONObject, done: Int = R.string.account_restored) {
         val wasOn = CapriService.running
         if (wasOn) CapriService.send(this, CapriService.ACTION_QUIT)
         inBackground({
@@ -1546,7 +1854,7 @@ class MainActivity : Activity() {
             Thread.sleep(400)
             Account.restore(this, snap)
         }) {
-            say(R.string.account_restored)
+            say(done)
             nameField.setText(CapriSettings.name(this))
             choices.forEach { it() }
             if (wasOn && Settings.canDrawOverlays(this)) CapriService.start(this)
@@ -2641,11 +2949,12 @@ class MainActivity : Activity() {
                     tts.voice = v
                     tts.speak(getString(R.string.voice_phone_sample), android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "probe")
                 }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-                row.addView(ui.button("✓", Ui.Kind.GREEN) {
+                row.addView(ui.button("", Ui.Kind.GREEN) {
                     CapriSettings.set(this, key, v.name)
                     dialog.dismiss()
                     Toast.makeText(this, R.string.voice_phone_saved, Toast.LENGTH_SHORT).show()
-                }, LinearLayout.LayoutParams(ui.dpi(56), WRAP_CONTENT).apply { leftMargin = ui.dpi(8) })
+                }.apply { setCompoundDrawables(ui.glyph("check", currentTextColor, 20f), null, null, null) },
+                    LinearLayout.LayoutParams(ui.dpi(56), WRAP_CONTENT).apply { leftMargin = ui.dpi(8) })
                 list.addView(row, ui.block(8))
             }
             val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
@@ -2683,6 +2992,8 @@ class MainActivity : Activity() {
         val uri = data?.data ?: return
         when (requestCode) {
             PICK_SCAN -> scanPicked(uri)
+            ZIP_SAVE -> writeZip(uri)
+            ZIP_OPEN -> readZip(uri)
             PICK_VOICE -> voiceJob { CapriVoice.installFrom(this, uri, it) }
             PICK_MODEL -> voiceJob { CapriNeural.importModel(this, uri, it) }
             PICK_PROFILE -> voiceJob { CapriNeural.importProfiles(this, uri, it) }
@@ -2993,6 +3304,37 @@ class MainActivity : Activity() {
         return true
     }
 
+    /** (1.16.0) Tu recap, as the campanita's first card (until it's been opened once). */
+    private fun recapCard(): View = ui.card(Hud.MANE, Hud.MANE).apply {
+        addView(ui.label(getString(R.string.recap_card_head), Hud.MANE))
+        addView(ui.text(getString(R.string.recap_card_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        addView(ui.button(getString(R.string.recap_open_button), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "recap") }, ui.block(10))
+    }
+
+    /** (1.16.0) Once, after the update to 1.16 (Recap.offerDue): "¿Quieres ver tu recap?", Sí or Luego. It never opens by itself. */
+    private fun recapOnce(): Boolean {
+        if (!Recap.offerDue(this)) return false
+        Recap.markOffered(this)
+        val dialog = android.app.Dialog(this)
+        val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
+            addView(ui.label(getString(R.string.recap_ask_title)))
+            addView(ui.text(getString(R.string.recap_ask_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+            addView(ui.button(getString(R.string.recap_yes), Ui.Kind.MAIN) {
+                dialog.dismiss()
+                PageActivity.open(this@MainActivity, "recap")
+            }, ui.block(12))
+            addView(ui.button(getString(R.string.community_later), Ui.Kind.LINE) { dialog.dismiss() }, ui.block(8))
+        }
+        val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(pad)
+        dialog.setCancelable(false)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
+        dialog.show()
+        return true
+    }
+
     /** (1.11.0) Once per tour (its id in tour.json), after an update: "¿Quieres conocer lo nuevo?", then her tour. */
     private fun tourOnce(force: Boolean = false): Boolean {
         val prefs = getSharedPreferences("app", MODE_PRIVATE)
@@ -3242,6 +3584,11 @@ class MainActivity : Activity() {
                 }
             }
             if (!connected && !wait) {
+                // (1.16) just her Google login, nothing to set up; the Client ID below is the manual way
+                box.addView(ui.button(getString(R.string.player_ytm_signin) + " ›", Ui.Kind.GREEN) {
+                    startActivity(Intent(this@MainActivity, YtmLoginActivity::class.java))
+                }, ui.block(6))
+                box.addView(ui.text(getString(R.string.player_ytm_manual), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
                 (id.parent as? ViewGroup)?.removeView(id)
                 (clientSecret.parent as? ViewGroup)?.removeView(clientSecret)
                 val saved = st.optString("client")
@@ -3695,7 +4042,7 @@ class MainActivity : Activity() {
             contentDescription = getString(R.string.search_hint)
             setOnFocusChangeListener { _, focus -> if (focus) searchIndex = null } // (dynamic cards: indexed afresh each time)
         }
-        val clear = ui.text("✕", 16f, Hud.PAPER_2, ui.mono).apply {
+        val clear = ui.iconText("close", Hud.PAPER_2, 16f).apply {
             visibility = View.GONE
             setPadding(ui.dpi(12), ui.dpi(6), ui.dpi(4), ui.dpi(6))
             contentDescription = getString(android.R.string.cancel)
@@ -3703,7 +4050,7 @@ class MainActivity : Activity() {
         }
         // (1.15.0) the right side is the campanita's (the field stops before it)
         searchBar = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(64), ui.dpi(4)) }
-        searchBar.addView(ui.text("⌕", 22f, Hud.YELLOW, ui.head).apply { setPadding(0, 0, ui.dpi(10), 0) })
+        searchBar.addView(ui.iconText("search", Hud.YELLOW, 22f).apply { setPadding(0, 0, ui.dpi(10), 0) })
         searchBar.addView(searchField, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         searchBar.addView(clear)
         searchList = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(10), ui.dpi(20), ui.dpi(110)) }
@@ -4248,12 +4595,16 @@ class MainActivity : Activity() {
                 // (once her page has saved it: it's what the new one reads)
                 if (Perf.lite(this@MainActivity, it) != was) now.postDelayed({ CapriService.current?.overlay?.reload() }, 800)
                 now.postDelayed({ showNow() }, 400)
+                ui.motionLevel = ui.motionFrom(this@MainActivity) // (1.16) the app's own moves follow the mode at once
             }, ui.block(8))
             addView(now, ui.block(8))
             addView(ui.text(getString(R.string.still_motion), 14f, Hud.PAPER, ui.head), ui.block(16))
             addView(ui.text(getString(R.string.still_motion_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.still_auto to "auto", R.string.still_full to "full", R.string.still_reduced to "reduced", R.string.still_off to "off"),
-                { Store(this@MainActivity).configString("motion") ?: "auto" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "motion", it) }, ui.block(6))
+                { Store(this@MainActivity).configString("motion") ?: "auto" }, { a, b -> a == b }) {
+                    CapriSettings.set(this@MainActivity, "motion", it)
+                    ui.motionLevel = ui.motionFrom(this@MainActivity) // (1.16) and the app's own moves with it
+                }, ui.block(6))
             addView(ui.text(getString(R.string.perf_ultra_hint), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
         }, ui.block(16))
 
@@ -4522,7 +4873,7 @@ class MainActivity : Activity() {
         for (fact in facts) {
             val row = ui.row()
             row.addView(ui.text("• $fact", 13f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-            row.addView(ui.text("✕", 15f, Hud.RED, ui.mono).apply {
+            row.addView(ui.iconText("close", Hud.RED, 15f).apply {
                 setPadding(ui.dpi(14), ui.dpi(6), ui.dpi(4), ui.dpi(6))
                 contentDescription = getString(R.string.settings_memory_forget_one)
                 setOnClickListener {
@@ -4822,6 +5173,8 @@ class MainActivity : Activity() {
     }
 
     companion object {
+        /** (1.16) Capri's own screen is the one in front right now (set in onResume/onPause). */
+        @Volatile var inFront = false
         const val EXTRA_UPDATE = "update"
         const val EXTRA_BELL = "bell" // (1.15.7) the news notification: straight into the campanita
         const val EXTRA_TAB = "tab"
@@ -4837,6 +5190,12 @@ class MainActivity : Activity() {
         private const val PICK_PHOTO = 4719 // (a picture taken for her; it was 4715, the same as PICK_SKIN)
         private const val PICK_SCAN = 4720 // (1.13.0) a file for the scanner
         private const val PICK_FOR_HER = 4714 // (1.12.0) a file for her, from the Chat tab
+        private const val ZIP_SAVE = 4721 // (1.16.2) Tu cuenta: the copy saved as a ZIP, where you choose
+        private const val ZIP_OPEN = 4722 // (1.16.2) Tu cuenta: a copy ZIP to bring back
+        private const val ZIP_MAX = 30 * 1024 * 1024 // (1.16.2) copia.json unpacked, at most
+        private val ZIP_README = "Esta es una copia de Capri: su memoria, tus ajustes, clases y conversaciones.\n\n" +
+            "Para traerla de nuevo, abre Capri, ve a Tu cuenta › Importar copia (ZIP) y elige este archivo.\n\n" +
+            "No cambies copia.json: si lo editas, Capri no podrá leerlo. Las claves de IA no están aquí: solo viven en el teléfono que las guardó.\n"
         const val TAB_NEWS = 1
         const val TAB_GAMES = 2
         const val TAB_FUNCS = 3 // (1.12.0) Funciones: her sleep mode, your classes, her care

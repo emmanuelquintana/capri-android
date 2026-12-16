@@ -42,13 +42,13 @@ object YtMusic {
     /** A string field of a JSON object that may be missing: "" when absent. */
     private fun JSONObject?.text(key: String): String = this?.optString(key) ?: ""
 
-    fun connected(c: Context) = prefs(c).contains("refresh")
+    fun connected(c: Context) = YtmWeb.connected(c) || prefs(c).contains("refresh")
 
     @Synchronized
     fun status(c: Context): JSONObject {
         val wait = pending
         val waiting = wait != null && wait.until > SystemClock.elapsedRealtime()
-        return JSONObject().put("connected", connected(c)).put("pending", waiting)
+        return JSONObject().put("connected", connected(c)).put("web", YtmWeb.connected(c)).put("pending", waiting)
             .put("client", prefs(c).getString("client", "") ?: "").put("error", issue)
             .put("lists", true)
             .put("code", if (wait != null && waiting) wait.code else "")
@@ -154,6 +154,7 @@ object YtMusic {
 
     @Synchronized
     fun disconnect(c: Context) {
+        YtmWeb.disconnect(c)
         pending = null
         token = null
         issue = ""
@@ -310,6 +311,7 @@ object YtMusic {
     }
 
     fun playlists(c: Context): JSONArray {
+        if (YtmWeb.connected(c)) return YtmWeb.playlists(c)
         val result = JSONArray()
         val rows = pageItems(c, "/playlists", mapOf("part" to "snippet,contentDetails", "mine" to "true", "maxResults" to "50"))
         for (n in 0 until rows.length()) {
@@ -343,6 +345,7 @@ object YtMusic {
 
     /** "library" = your liked music: the "LM" list, or "LL" (the older liked videos) when LM fails or is empty. */
     fun listTracks(c: Context, list: String): JSONArray {
+        if (YtmWeb.connected(c)) return YtmWeb.listTracks(c, list)
         val result: JSONArray
         if (list == LIBRARY) {
             val liked = runCatching { playlistTracks(c, "LM") }.getOrNull()
@@ -358,6 +361,7 @@ object YtMusic {
     fun search(c: Context, query: String): JSONArray {
         val term = query.trim().take(200)
         if (term.isEmpty()) return JSONArray()
+        if (YtmWeb.connected(c)) return YtmWeb.search(c, term)
         val rows = api(c, "/search", mapOf(
             "part" to "snippet", "type" to "video", "videoCategoryId" to "10", "maxResults" to "10", "q" to term,
         )).optJSONArray("items")
@@ -373,12 +377,17 @@ object YtMusic {
         return result
     }
 
-    /** Opens the song (inside its playlist when [list] is one) in the YouTube Music app. */
-    fun play(c: Context, id: String, list: String = "") {
+    /**
+     * (1.16, Emma: "siempre abre la app y no reproduce") plays the song in YouTube Music from Capri's player: through
+     * its media session without opening it when it can; else the app opens already playing it («play from search»).
+     */
+    fun play(c: Context, id: String, list: String = "", title: String = "", artist: String = "") {
         require(id.matches(VIDEO)) { "track" }
         val inList = list.isNotBlank() && list != LIBRARY
         if (inList) require(list.matches(PLAYLIST)) { "track" }
         val url = "https://music.youtube.com/watch?v=$id" + if (inList) "&list=$list" else ""
-        check(MusicSession.open(c, "ytmusic", url)) { "app" }
+        val query = listOf(title, artist).filter { it.isNotBlank() }.joinToString(" ").take(200)
+        if (MusicSession.playQuiet(c, "ytmusic", url, query, title)) return
+        check(MusicSession.playInApp(c, "ytmusic", query, url)) { "app" }
     }
 }

@@ -49,6 +49,7 @@
     <string name="update_conflict">Questa versione è stata firmata diversamente: disinstalla Capri una volta e reinstallala. Dopo, gli aggiornamenti si installano sopra.</string>
     <string name="news_photo_show">Mostra foto</string>
     <string name="news_photo_hide">Nascondi foto</string>
+    <string name="news_photo_error">Impossibile caricare la foto · tocca per riprovare</string>
     <string name="news_refresh">Aggiorna le novità</string>
     <string name="news_refreshing">Cerco novità…</string>
     <string name="news_channel">Novità e progressi</string>
@@ -721,6 +722,7 @@
     <string name="ears_passive_failed">Impossibile scaricarlo (%1$s). Riprova.</string>
     <string name="chat_ai">IA · %1$s</string>
     <string name="chat_ai_pick">Quale IA le risponde?</string>
+    <string name="chat_ai_settings">Impostazioni IA</string>
     <string name="chat_ai_free">IA gratuita</string>
     <string name="chat_ai_local">Locale · Ollama (%1$s)</string>
     <string name="chat_ai_nolocal">Locale (Ollama): configurala prima</string>
@@ -757,6 +759,13 @@
     <string name="account_out">Esci</string>
     <string name="account_save">Salva ora</string>
     <string name="account_bring">Riprendi la mia copia</string>
+    <string name="account_zip_export">Esporta copia (ZIP)</string>
+    <string name="account_zip_import">Importa copia (ZIP)</string>
+    <string name="account_zip_done">Copia esportata</string>
+    <string name="account_zip_fail">Impossibile esportare</string>
+    <string name="account_zip_ask">Importare questa copia? Sostituisce la sua memoria e le impostazioni qui; le conversazioni qui restano.</string>
+    <string name="account_zip_imported">Importata</string>
+    <string name="account_zip_not_capri">Questo file non è una copia di Capri</string>
     <string name="account_none">Non hai effettuato l\'accesso</string>
     <string name="account_as">Accesso come %1$s</string>
     <string name="account_saved">Salvato %1$s</string>
@@ -786,6 +795,7 @@
     <string name="account_err_none">Il tuo account non ha ancora una copia.</string>
     <string name="account_err_big">La sua memoria è troppo grande per il cloud.</string>
     <string name="account_err_other">Qualcosa è andato storto. Riprova.</string>
+    <string name="account_err_quota">Il server degli account ha raggiunto il limite di oggi. La tua copia è al sicuro sul telefono; Capri riproverà più tardi.</string>
     <string name="settings_shake">Scuotere il telefono</string>
     <string name="settings_shake_how">Scuotilo forte e le gira la testa. Mai in modalità gamer o con la chat aperta.</string>
     <string name="skin_send">Invia il mio design</string>
@@ -1221,4 +1231,15 @@
     <string name="conv_delete_ask">Eliminare «%1$s»? Ciò che è stato detto e ciò che lei ricorda di quella conversazione verranno cancellati. Non si può annullare.</string>
     <string name="conv_save">Salva</string>
     <string name="conv_busy">Aspetta prima la sua risposta.</string>
+    <string name="player_ytm_signin">Accedi con Google</string>
+    <string name="player_ytm_manual">Oppure collega con il tuo Client ID Google (manuale):</string>
+    <string name="player_ytm_signed">YouTube Music collegato</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Il tuo recap</string>
+    <string name="recap_card_how">Guarda il tuo tempo con Capri e condividilo.</string>
+    <string name="recap_ask_title">Vuoi vedere il tuo recap?</string>
+    <string name="recap_ask_how">Il tuo anno con Capri in slide da condividere. Puoi rivederlo quando vuoi, in Novità.</string>
+    <string name="recap_yes">Sì, mostramelo</string>
+    <string name="recap_open_button">Vedi il mio recap ›</string>
+    <string name="recap_top_button">Il tuo recap ›</string>
 </resources>

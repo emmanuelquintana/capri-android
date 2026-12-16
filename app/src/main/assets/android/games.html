@@ -22,9 +22,8 @@
         radial-gradient(120% 60% at 50% 0%, rgba(255, 32, 82, 0.16), transparent 60%),
         radial-gradient(90% 50% at 100% 100%, rgba(0, 240, 255, 0.12), transparent 60%),
         #07060a;
-      padding: 14px 16px 150px; box-sizing: border-box; user-select: none; position: relative; overflow-x: hidden;
-      height: auto; min-height: 100dvh; overflow-y: auto; touch-action: pan-y;
-      overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch;
+      padding: 14px 16px 150px; box-sizing: border-box; user-select: none; position: relative;
+      height: auto; min-height: 100dvh; touch-action: pan-y;
     }
     /* the grid floor, far away */
     body::before {
@@ -263,6 +262,7 @@
   <section class="her"><div class="her__frame"><img id="face" src="../capri/assets/capri/capri-face.png" alt=""></div><div class="her__talk"><h1><span id="title">Juegos</span><span class="live">CAPRI</span></h1><p id="line"></p></div></section>
   <div id="body" class="her-body" aria-hidden="true"></div>
   <main id="stage"></main>
+  <script src="icons.js"></script>
   <script type="module" src="games.js"></script>
 </body>
 </html>

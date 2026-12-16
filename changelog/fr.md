@@ -8,6 +8,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Ton recap :** ton année avec Capri en diapositives, prête à partager : combien de jours on est ensemble, combien on a parlé, à quoi on a joué et ton type. Ouvre-le depuis Nouveautés, la cloche ou la proposition après la mise à jour, et regarde aussi « Comment on a grandi ». Tout reste sur ton téléphone.
 - **Voix immersive :** quand Capri regarde ton écran, sa voix change selon ce qu’elle voit (peur, tristesse, joie, ennui). Nouvelle option dans Personnalité : « Parle comme si elle était réelle » (elle ne parle plus d’écrans ni d’apps ; si tu lui demandes sérieusement, elle dit la vérité).
 - **Assistant plus utile :** demande « volume à 50 », « combien de batterie me reste-t-il », « combien d’espace libre » ou « ouvre le wifi » et Capri le fait ou répond aussitôt, même enchaîné.
+- **Ton recap :** ton année avec Capri en diapositives, prête à partager : combien de jours on est ensemble, combien on a parlé, à quoi on a joué et ton type. Ouvre-le depuis Nouveautés, la cloche ou la proposition après la mise à jour, et regarde aussi « Comment on a grandi ». Tout reste sur ton téléphone.
 - **Plusieurs conversations :** tu peux maintenant avoir autant de conversations avec Capri que tu veux, comme dans un chat d’IA. Chacune garde son propre historique et son propre contexte : elle ne mélange pas ce que vous avez dit dans l’une avec l’autre. Touche « 💬 » au-dessus du chat pour en créer une, changer, renommer ou supprimer. Ton chat habituel devient « Chat principal ». Ce que Capri sait de toi (tes goûts, sa personnalité) reste le même partout.
 - **Mémoire :** Capri se rappelle quand elle t’a vu, te salue une seule fois après une absence et garde le chat récent après le redémarrage.
 - **Lecteur :** va directement à la minute voulue en saisissant le temps (m:ss).
@@ -30,12 +31,14 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Mode étude :** envoie un PDF ou un fichier et Capri te pose des questions d'examen dessus, avec une note à la fin.
 - **Concentration sans interruption :** pendant un bloc de concentration Capri se tait (et peut couper les notifications du téléphone si tu l'autorises). Nouveau widget «Pomodoro de Capri» avec compte à rebours.
 - **Exporter les conversations :** enregistre-en une ou toutes en Markdown, texte ou JSON et partage-les. Tu peux aussi épingler des conversations et les ranger en dossiers.
+- **Batterie :** Capri consomme moins de batterie : elle se calme écran éteint, quand le téléphone chauffe ou quand la batterie est faible.
 - **Des actus à ton goût :** dans Réglages › Actus, choisis les thèmes qui t'intéressent (geek, cinéma et séries, anime, jeux vidéo, musique, K-pop et plus), ajoute ce que tu suis (par exemple «Doomsday») et coche tes sources préférées (IGN, Le Monde, Crunchyroll et bien d'autres). Tu peux aussi en demander un sur le moment : «Capri, les infos sur l'anime».
 
 - **Interface plus fluide, style Edgerunners :** quand tu changes d'écran, l'éclair rouge de Capri le traverse et l'écran arrive avec un petit glitch ; la barre du bas a une capsule jaune qui glisse, et quand tu poses le doigt dessus le bouton se soulève dans la barre (glisse le doigt pour choisir). Les boutons rebondissent quand tu les touches, la boutique se recharge en tirant vers le bas et toucher l'onglet où tu es déjà te ramène en haut. En mode Léger elles sont plus courtes et en Ultra léger elles s'éteignent, pour rester fluide sur tout appareil.
 - **🛠 Bugs corrigés**
 - Dans Musique, le tri, l'aléatoire et la répétition sont maintenant en haut, avant tes listes.
 - La cloche ne cache plus le bouton de recherche dans Musique.
+- **Compte :** « Enregistrer maintenant » n'échoue plus avec « Une erreur s'est produite » quand ta sauvegarde est grosse : si elle ne tient pas, Capri garde ton chat le plus récent et retire le plus ancien.
 - **Pensées spontanées :** Capri ne commence plus une phrase pour la couper au milieu ; elle attend une phrase complète et garde assez de temps pour la terminer.
 - **Clés d’IA :** en connectant Gemini, Groq ou NVIDIA, Capri vérifie le même modèle et la même route qu’elle utilisera et explique si le problème vient des droits, du quota, du modèle ou de la région.
 - **Indicateurs vocaux :** les barres ne sont plus noires ni figées sur les anciennes WebViews.

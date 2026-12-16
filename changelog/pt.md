@@ -8,6 +8,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Seu recap:** seu ano com a Capri em slides, pronto para compartilhar: quantos dias estamos juntos, quanto conversamos, o que jogamos e o seu tipo. Abra em Novidades, pelo sininho ou pela oferta após atualizar, e veja também «Como crescemos». Tudo fica no seu celular.
 - **Voz imersiva:** quando a Capri olha sua tela, a voz muda conforme o que ela vê (medo, tristeza, alegria, tédio). Nova opção em Personalidade: «Fala como se fosse real», sem mencionar telas ou apps (se você perguntar a sério, ela diz a verdade).
 - **Assistente mais útil:** peça «volume em 50», «quanta bateria me resta», «quanto espaço livre tenho» ou «abre o wifi» e a Capri faz ou responde na hora, até em sequência.
+- **Seu recap:** seu ano com a Capri em slides, pronto para compartilhar: quantos dias estamos juntos, quanto conversamos, o que jogamos e o seu tipo. Abra em Novidades, pelo sininho ou pela oferta após atualizar, e veja também «Como crescemos». Tudo fica no seu celular.
 - **Várias conversas:** agora você pode ter quantas conversas quiser com a Capri, como num chat de IA. Cada uma guarda seu próprio histórico e seu próprio contexto: ela não mistura o que vocês falaram numa com a outra. Toque em «💬» acima do chat para criar uma nova, trocar, renomear ou apagar. Seu chat de sempre fica como «Chat principal». O que a Capri sabe de você (seus gostos, a personalidade dela) é o mesmo em todas.
 - **Memória:** Capri lembra quando te viu, dá oi só uma vez depois de uma ausência e mantém o chat recente após reiniciar.
 - **Player:** vá direto ao minuto desejado digitando o tempo (m:ss).
@@ -30,12 +31,14 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Modo estudo:** mande um PDF ou arquivo e a Capri faz perguntas de prova sobre ele, com nota no final.
 - **Foco sem interrupções:** durante um bloco de foco a Capri fica quieta (e pode silenciar as notificações do celular se você permitir). Novo widget «Pomodoro da Capri» com contagem regressiva.
 - **Exportar conversas:** salve uma ou todas em Markdown, texto ou JSON e compartilhe. Também dá para fixar conversas e agrupá-las em pastas.
+- **Bateria:** a Capri gasta menos bateria: ela se acalma com a tela desligada, quando o celular esquenta ou com pouca bateria.
 - **Notícias do seu jeito:** em Ajustes › Notícias você escolhe os temas que importam (geek, cinema e séries, anime, games, música, K-pop e mais), adiciona o que você acompanha (por exemplo «Doomsday») e marca suas fontes favoritas (IGN, g1, Crunchyroll e muitas outras). Também dá pra pedir um tema na hora: «Capri, notícias de anime».
 
 - **Interface mais fluida, estilo Edgerunners:** ao trocar de tela, o raio vermelho da Capri a atravessa e a tela entra com um pequeno glitch; a barra de baixo tem uma cápsula amarela que desliza, e quando você põe o dedo nela o botão se ergue dentro da barra (deslize o dedo para escolher). Os botões quicam ao tocar, a loja recarrega ao puxar para baixo e tocar na aba em que você já está leva ao topo. No modo Leve elas ficam mais curtas e no Ultra leve se desligam, para rodar fluido em qualquer aparelho.
 - **🛠 Erros corrigidos**
 - Em Música, a ordem, o aleatório e a repetição agora ficam no topo, antes das suas listas.
 - O sininho não cobre mais o botão de busca em Música.
+- **Conta:** «Salvar agora» já não falha com «Algo deu errado» quando seu backup é grande: se não couber, a Capri guarda o chat mais recente e tira o mais antigo.
 - **Pensamentos espontâneos:** a Capri não começa mais uma frase e a corta no meio; espera uma frase completa e deixa tempo suficiente para terminá-la.
 - **Chaves de IA:** ao conectar Gemini, Groq ou NVIDIA, a Capri testa o mesmo modelo e caminho que usará para conversar e explica se o erro é de permissão, cota, modelo ou região.
 - **Indicadores de voz:** as barras não ficam mais pretas nem paradas em WebViews antigas.

@@ -17,7 +17,7 @@ import java.io.FileNotFoundException
 class ApkProvider : ContentProvider() {
     // the update (capri.apk) or, since 1.13.0, an APK you handed her to install (in.apk, ShareActivity)
     private fun file(uri: Uri): File =
-        if (uri.lastPathSegment == "in.apk" || uri.lastPathSegment == "photo.jpg") File(File(context!!.cacheDir, "inbox").apply { mkdirs() }, uri.lastPathSegment!!)
+        if (uri.lastPathSegment == "in.apk" || uri.lastPathSegment == "photo.jpg" || uri.lastPathSegment == "recap.png") File(File(context!!.cacheDir, "inbox").apply { mkdirs() }, uri.lastPathSegment!!)
         else File(File(context!!.cacheDir, "updates"), "capri.apk")
 
     override fun onCreate() = true
@@ -46,6 +46,7 @@ class ApkProvider : ContentProvider() {
         }
         isAddon(uri) -> "application/octet-stream"
         uri.lastPathSegment == "photo.jpg" -> "image/jpeg"
+        uri.lastPathSegment == "recap.png" -> "image/png"
         else -> "application/vnd.android.package-archive"
     }
 
@@ -68,7 +69,7 @@ class ApkProvider : ContentProvider() {
             }
         }
         val f = file(uri)
-        return MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)).apply { addRow(arrayOf<Any>(when (f.name) { "in.apk" -> "App.apk"; "photo.jpg" -> "photo.jpg"; else -> "Capri.apk" }, f.length())) }
+        return MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)).apply { addRow(arrayOf<Any>(when (f.name) { "in.apk" -> "App.apk"; "photo.jpg" -> "photo.jpg"; "recap.png" -> "capri-recap.png"; else -> "Capri.apk" }, f.length())) }
     }
 
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null
@@ -80,6 +81,8 @@ class ApkProvider : ContentProvider() {
         /** (1.13.0) where the phone's camera puts the picture you take for her (the Chat tab's 📷) */
         fun photo(context: android.content.Context): Uri = Uri.parse("content://${context.packageName}.apk/photo.jpg")
         fun inbox(context: android.content.Context): Uri = Uri.parse("content://${context.packageName}.apk/in.apk")
+        /** (1.16.0) your recap's picture (Recap.kt), in cacheDir/inbox, read-only */
+        fun recap(context: android.content.Context): Uri = Uri.parse("content://${context.packageName}.apk/recap.png")
         /** (1.14.0) a Minecraft addon in cacheDir/addons (Addons.kt); the file name is encoded as one path segment */
         fun addon(context: android.content.Context, file: String): Uri =
             Uri.Builder().scheme("content").authority("${context.packageName}.apk").appendPath("addons").appendPath(file).build()

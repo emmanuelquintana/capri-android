@@ -48,7 +48,19 @@ class GameWatch(private val service: CapriService) {
         main.postDelayed(tick, if (BankGuard.active(service)) FAST else EVERY)
     }
 
-    fun stop() = main.removeCallbacks(tick)
+    // (1.16) a bank hid her and the watcher stops (battery saver, "Acceso de uso" revoked): she comes back
+    private fun releaseBank() {
+        if (shyFor.isNotEmpty()) {
+            shyFor = ""
+            service.overlay?.shy(false)
+            BankGuard.leave(service)
+        }
+    }
+
+    fun stop() {
+        main.removeCallbacks(tick)
+        releaseBank()
+    }
 
     private fun check() {
         if (!service.getSystemService(PowerManager::class.java)!!.isInteractive) return
@@ -59,7 +71,10 @@ class GameWatch(private val service: CapriService) {
             lastApp = app
             gamerCheck(app)
             bankCheck(app)
-        } else if (onByMe) gamer(false)
+        } else {
+            if (onByMe) gamer(false)
+            releaseBank() // (1.16) no usage access: nothing tells us a bank left, so she doesn't stay hidden
+        }
         // what's going on on your phone, for her reactions
         val sound = runCatching { service.getSystemService(AudioManager::class.java)!!.isMusicActive }.getOrDefault(false)
         val kind = if (usage && lastApp.isNotEmpty()) kind(lastApp) else ""
@@ -185,10 +200,10 @@ class GameWatch(private val service: CapriService) {
     }
 
     companion object {
-        private const val EVERY = 4000L
+        private const val EVERY = 8000L // (batería: cada 8 s; el guardia de bancos sigue cada 1,5 s)
         private const val FAST = 1500L // (1.16) bank guard: step aside before the bank looks
         // banks and payments, by their package or their name (Latin America, Brazil, Spain, the US…)
-        private val BANK = Regex("bank|banco|banca|bancolombia|bbva|santander|banorte|banamex|citibanamex|scotiabank|hsbc|itau|bradesco|caixa|nubank|nu\\.production|picpay|mercadopago|mercadolibre\\.wallet|nequi|daviplata|\\.uala|brubank|paypal|venmo|cashapp|squareup\\.cash|zelle|revolut|transferwise|wise\\.android|inter\\.android|c6bank|bancointer|sicoob|sicredi|banrisul|interbank|yape|coppel|azteca|spin\\.oxxo|hey\\.banco|openbank|bankinter|sabadell|bancosantander|lacaixa|kutxa|unicaja|ibercaja|chase|wellsfargo|bofa|capitalone|usaa|tinkoff|sberbank|alfabank|raiffeisen", RegexOption.IGNORE_CASE)
+        private val BANK = Regex("bank|banco|banca|bancolombia|bbva|santander|banorte|banamex|citibanamex|scotiabank|hsbc|itau|bradesco|caixa|nubank|nu\\.production|picpay|mercadopago|mercadolibre\\.wallet|nequi|daviplata|\\.uala|brubank|paypal|venmo|cashapp|squareup\\.cash|zelle|revolut|transferwise|wise\\.android|inter\\.android|c6bank|bancointer|sicoob|sicredi|banrisul|interbank|yape|coppel|azteca|spin\\.oxxo|hey\\.banco|openbank|bankinter|sabadell|bancosantander|lacaixa|kutxa|unicaja|ibercaja|com\\.chase|wellsfargo|bofa|capitalone|usaa|tinkoff|sberbank|alfabank|raiffeisen", RegexOption.IGNORE_CASE)
         private val BANK_NAME = Regex("\\b(banco|bank|banca|banking|banque|банк)\\b", RegexOption.IGNORE_CASE)
         /** A bank or payments app, by its package or its name (also ControlService: she never acts in one). */
         fun looksLikeBank(context: android.content.Context, pkg: String): Boolean {
