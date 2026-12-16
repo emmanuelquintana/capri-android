@@ -27,7 +27,7 @@ export const WORDS_RECAP = {
       failed: 'No se pudo preparar la imagen.', tiktokProfile: 'TikTok', instagramProfile: 'Instagram',
     },
     growth: { btn: 'Cómo hemos crecido', back: 'Volver', replay: 'Volver a verlo', head: 'Cómo hemos crecido desde la primera versión', now: 'Hoy: versión {v}', nextHead: '¿Qué sigue?', nextBtn: 'Cuéntale a Emma tus ideas' },
-    ui: { close: 'Cerrar', pause: 'Pausar', play: 'Seguir', voiceOn: 'Voz activada', voiceOff: 'Voz apagada', muted: 'Tu volumen multimedia está en 0: súbelo para oírme.' },
+    ui: { close: 'Cerrar', pause: 'Pausar', play: 'Seguir', voiceOn: 'Voz activada', voiceOff: 'Voz apagada', muted: 'Tu volumen multimedia está en 0: súbelo para oírme y oír la música.' },
     card: { title: 'Mi año con Capri', days: { one: 'día juntos', other: 'días juntos' }, chats: { one: 'mensaje', other: 'mensajes' }, voices: { one: 'vez que hablamos', other: 'veces que hablamos' }, games: { one: 'partida', other: 'partidas' }, streak: { one: 'día seguido', other: 'días seguidos' }, persona: 'Mi tipo', tags: '@emma180516_ en TikTok · @emmanuel__torre en Instagram' },
     caption: 'Mi año con Capri 💛 #CapriApp — etiqueta a @emma180516_ en TikTok y a @emmanuel__torre en Instagram',
     say: {
@@ -58,7 +58,7 @@ export const WORDS_RECAP = {
       failed: 'Could not prepare the image.', tiktokProfile: 'TikTok', instagramProfile: 'Instagram',
     },
     growth: { btn: 'How we\'ve grown', back: 'Back', replay: 'Watch it again', head: 'How we\'ve grown since the first version', now: 'Today: version {v}', nextHead: 'What\'s next?', nextBtn: 'Tell Emma your ideas' },
-    ui: { close: 'Close', pause: 'Pause', play: 'Continue', voiceOn: 'Voice on', voiceOff: 'Voice off', muted: 'Your media volume is at 0: turn it up so you can hear me.' },
+    ui: { close: 'Close', pause: 'Pause', play: 'Continue', voiceOn: 'Voice on', voiceOff: 'Voice off', muted: 'Your media volume is at 0: turn it up so you can hear me and the music.' },
     card: { title: 'My year with Capri', days: { one: 'day together', other: 'days together' }, chats: { one: 'message', other: 'messages' }, voices: { one: 'time we talked', other: 'times we talked' }, games: { one: 'game', other: 'games' }, streak: { one: 'day in a row', other: 'days in a row' }, persona: 'My type', tags: '@emma180516_ on TikTok · @emmanuel__torre on Instagram' },
     caption: 'My year with Capri 💛 #CapriApp — tag @emma180516_ on TikTok and @emmanuel__torre on Instagram',
     say: {
@@ -89,7 +89,7 @@ export const WORDS_RECAP = {
       failed: 'Impossible de préparer l\'image.', tiktokProfile: 'TikTok', instagramProfile: 'Instagram',
     },
     growth: { btn: 'Comment on a grandi', back: 'Retour', replay: 'Revoir', head: 'Comment on a grandi depuis la première version', now: 'Aujourd\'hui : version {v}', nextHead: 'La suite ?', nextBtn: 'Dis tes idées à Emma' },
-    ui: { close: 'Fermer', pause: 'Pause', play: 'Continuer', voiceOn: 'Voix activée', voiceOff: 'Voix désactivée', muted: 'Ton volume média est à 0 : monte-le pour que tu puisses m\'entendre.' },
+    ui: { close: 'Fermer', pause: 'Pause', play: 'Continuer', voiceOn: 'Voix activée', voiceOff: 'Voix désactivée', muted: 'Ton volume média est à 0 : monte-le pour que tu puisses m\'entendre et écouter la musique.' },
     card: { title: 'Mon année avec Capri', days: { one: 'jour ensemble', other: 'jours ensemble' }, chats: { one: 'message', other: 'messages' }, voices: { one: 'fois où on a parlé', other: 'fois où on a parlé' }, games: { one: 'partie', other: 'parties' }, streak: { one: 'jour d\'affilée', other: 'jours d\'affilée' }, persona: 'Mon type', tags: '@emma180516_ sur TikTok · @emmanuel__torre sur Instagram' },
     caption: 'Mon année avec Capri 💛 #CapriApp — tague @emma180516_ sur TikTok et @emmanuel__torre sur Instagram',
     say: {
@@ -120,7 +120,7 @@ export const WORDS_RECAP = {
       failed: 'Não foi possível preparar a imagem.', tiktokProfile: 'TikTok', instagramProfile: 'Instagram',
     },
     growth: { btn: 'Como crescemos', back: 'Voltar', replay: 'Ver de novo', head: 'Como crescemos desde a primeira versão', now: 'Hoje: versão {v}', nextHead: 'O que vem agora?', nextBtn: 'Conte suas ideias para a Emma' },
-    ui: { close: 'Fechar', pause: 'Pausar', play: 'Continuar', voiceOn: 'Voz ligada', voiceOff: 'Voz desligada', muted: 'Seu volume de mídia está em 0: aumente para me ouvir.' },
+    ui: { close: 'Fechar', pause: 'Pausar', play: 'Continuar', voiceOn: 'Voz ligada', voiceOff: 'Voz desligada', muted: 'Seu volume de mídia está em 0: aumente para me ouvir e ouvir a música.' },
     card: { title: 'Meu ano com a Capri', days: { one: 'dia juntos', other: 'dias juntos' }, chats: { one: 'mensagem', other: 'mensagens' }, voices: { one: 'vez que conversamos', other: 'vezes que conversamos' }, games: { one: 'partida', other: 'partidas' }, streak: { one: 'dia seguido', other: 'dias seguidos' }, persona: 'Meu tipo', tags: '@emma180516_ no TikTok · @emmanuel__torre no Instagram' },
     caption: 'Meu ano com a Capri 💛 #CapriApp — marque @emma180516_ no TikTok e @emmanuel__torre no Instagram',
     say: {
@@ -151,7 +151,7 @@ export const WORDS_RECAP = {
       failed: 'Не удалось подготовить картинку.', tiktokProfile: 'TikTok', instagramProfile: 'Instagram',
     },
     growth: { btn: 'Как мы выросли', back: 'Назад', replay: 'Посмотреть ещё раз', head: 'Как мы выросли с первой версии', now: 'Сегодня: версия {v}', nextHead: 'Что дальше?', nextBtn: 'Расскажи Emma свои идеи' },
-    ui: { close: 'Закрыть', pause: 'Пауза', play: 'Продолжить', voiceOn: 'Голос включён', voiceOff: 'Голос выключен', muted: 'Громкость медиа на нуле: увеличь её, чтобы меня было слышно.' },
+    ui: { close: 'Закрыть', pause: 'Пауза', play: 'Продолжить', voiceOn: 'Голос включён', voiceOff: 'Голос выключен', muted: 'Громкость медиа на нуле: увеличь её, чтобы меня и музыку было слышно.' },
     card: { title: 'Мой год с Capri', days: { one: 'день вместе', few: 'дня вместе', many: 'дней вместе', other: 'дней вместе' }, chats: { one: 'сообщение', few: 'сообщения', many: 'сообщений', other: 'сообщений' }, voices: { one: 'раз поговорили', few: 'раза поговорили', many: 'раз поговорили', other: 'раз поговорили' }, games: { one: 'партия', few: 'партии', many: 'партий', other: 'партий' }, streak: { one: 'день подряд', few: 'дня подряд', many: 'дней подряд', other: 'дней подряд' }, persona: 'Мой тип', tags: '@emma180516_ в TikTok · @emmanuel__torre в Instagram' },
     caption: 'Мой год с Capri 💛 #CapriApp — отметь @emma180516_ в TikTok и @emmanuel__torre в Instagram',
     say: {
@@ -182,7 +182,7 @@ export const WORDS_RECAP = {
       failed: 'Không thể chuẩn bị ảnh.', tiktokProfile: 'TikTok', instagramProfile: 'Instagram',
     },
     growth: { btn: 'Chúng ta đã lớn lên thế nào', back: 'Quay lại', replay: 'Xem lại', head: 'Chúng ta đã lớn lên thế nào từ phiên bản đầu tiên', now: 'Hôm nay: phiên bản {v}', nextHead: 'Tiếp theo là gì?', nextBtn: 'Kể cho Emma ý tưởng của bạn' },
-    ui: { close: 'Đóng', pause: 'Tạm dừng', play: 'Tiếp tục', voiceOn: 'Bật giọng nói', voiceOff: 'Tắt giọng nói', muted: 'Âm lượng phương tiện đang ở 0: hãy tăng lên để nghe mình nói.' },
+    ui: { close: 'Đóng', pause: 'Tạm dừng', play: 'Tiếp tục', voiceOn: 'Bật giọng nói', voiceOff: 'Tắt giọng nói', muted: 'Âm lượng phương tiện đang ở 0: hãy tăng lên để nghe mình nói và nhạc.' },
     card: { title: 'Năm của mình với Capri', days: { other: 'ngày bên nhau' }, chats: { other: 'tin nhắn' }, voices: { other: 'lần trò chuyện' }, games: { other: 'ván' }, streak: { other: 'ngày liên tiếp' }, persona: 'Kiểu của mình', tags: '@emma180516_ trên TikTok · @emmanuel__torre trên Instagram' },
     caption: 'Một năm của mình với Capri 💛 #CapriApp — gắn thẻ @emma180516_ trên TikTok và @emmanuel__torre trên Instagram',
     say: {
@@ -213,7 +213,7 @@ export const WORDS_RECAP = {
       failed: '画像を用意できませんでした。', tiktokProfile: 'TikTok', instagramProfile: 'Instagram',
     },
     growth: { btn: 'これまでの成長', back: '戻る', replay: 'もう一度見る', head: '最初のバージョンからの成長', now: '今日：バージョン{v}', nextHead: 'これから', nextBtn: 'Emmaにアイデアを伝える' },
-    ui: { close: '閉じる', pause: '一時停止', play: '再開', voiceOn: '音声オン', voiceOff: '音声オフ', muted: 'メディアの音量が0になっているよ。上げると声が聞こえるよ。' },
+    ui: { close: '閉じる', pause: '一時停止', play: '再開', voiceOn: '音声オン', voiceOff: '音声オフ', muted: 'メディアの音量が0になっているよ。上げると声も音楽も聞こえるよ。' },
     card: { title: 'Capriと過ごした私の一年', days: { other: '日一緒' }, chats: { other: 'メッセージ' }, voices: { other: '話した回数' }, games: { other: '回ゲーム' }, streak: { other: '日連続' }, persona: 'わたしのタイプ', tags: 'TikTok @emma180516_ · Instagram @emmanuel__torre' },
     caption: 'Capriと過ごした私の一年 💛 #CapriApp — TikTokの@emma180516_とInstagramの@emmanuel__torreにタグ付けしてね',
     say: {
@@ -244,7 +244,7 @@ export const WORDS_RECAP = {
       failed: 'Das Bild konnte nicht vorbereitet werden.', tiktokProfile: 'TikTok', instagramProfile: 'Instagram',
     },
     growth: { btn: 'Wie wir gewachsen sind', back: 'Zurück', replay: 'Nochmal ansehen', head: 'Wie wir seit der ersten Version gewachsen sind', now: 'Heute: Version {v}', nextHead: 'Was kommt als Nächstes?', nextBtn: 'Erzähl Emma deine Ideen' },
-    ui: { close: 'Schließen', pause: 'Pause', play: 'Weiter', voiceOn: 'Stimme an', voiceOff: 'Stimme aus', muted: 'Deine Medienlautstärke steht auf 0: dreh sie auf, damit du mich hörst.' },
+    ui: { close: 'Schließen', pause: 'Pause', play: 'Weiter', voiceOn: 'Stimme an', voiceOff: 'Stimme aus', muted: 'Deine Medienlautstärke steht auf 0: dreh sie auf, damit du mich und die Musik hörst.' },
     card: { title: 'Mein Jahr mit Capri', days: { one: 'Tag zusammen', other: 'Tage zusammen' }, chats: { one: 'Nachricht', other: 'Nachrichten' }, voices: { one: 'Gespräch', other: 'Gespräche' }, games: { one: 'Partie', other: 'Partien' }, streak: { one: 'Tag am Stück', other: 'Tage am Stück' }, persona: 'Mein Typ', tags: '@emma180516_ auf TikTok · @emmanuel__torre auf Instagram' },
     caption: 'Mein Jahr mit Capri 💛 #CapriApp — markiere @emma180516_ auf TikTok und @emmanuel__torre auf Instagram',
     say: {
@@ -275,7 +275,7 @@ export const WORDS_RECAP = {
       failed: 'Impossibile preparare l\'immagine.', tiktokProfile: 'TikTok', instagramProfile: 'Instagram',
     },
     growth: { btn: 'Come siamo cresciuti', back: 'Indietro', replay: 'Rivedilo', head: 'Come siamo cresciuti dalla prima versione', now: 'Oggi: versione {v}', nextHead: 'Cosa c\'è dopo?', nextBtn: 'Racconta a Emma le tue idee' },
-    ui: { close: 'Chiudi', pause: 'Pausa', play: 'Continua', voiceOn: 'Voce attiva', voiceOff: 'Voce disattivata', muted: 'Il volume multimediale è a 0: alzalo per sentirmi.' },
+    ui: { close: 'Chiudi', pause: 'Pausa', play: 'Continua', voiceOn: 'Voce attiva', voiceOff: 'Voce disattivata', muted: 'Il volume multimediale è a 0: alzalo per sentirmi e sentire la musica.' },
     card: { title: 'Il mio anno con Capri', days: { one: 'giorno insieme', other: 'giorni insieme' }, chats: { one: 'messaggio', other: 'messaggi' }, voices: { one: 'volta che abbiamo parlato', other: 'volte che abbiamo parlato' }, games: { one: 'partita', other: 'partite' }, streak: { one: 'giorno di fila', other: 'giorni di fila' }, persona: 'Il mio tipo', tags: '@emma180516_ su TikTok · @emmanuel__torre su Instagram' },
     caption: 'Il mio anno con Capri 💛 #CapriApp — tagga @emma180516_ su TikTok e @emmanuel__torre su Instagram',
     say: {
