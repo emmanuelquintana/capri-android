@@ -7,6 +7,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.text.SimpleDateFormat
@@ -114,39 +115,65 @@ object Recap {
         return best
     }
 
-    /** Every number the slides need, already worked out. Nothing here leaves the phone. */
-    fun snapshot(c: Context): JSONObject = synchronized(lock) {
-        val p = prefs(c)
-        ensureFirst(c, p)
-        val now = System.currentTimeMillis()
-        val first = p.getLong("first", now)
-        val list = days(p)
-        val best = runCatching { JSONObject(p.getString("gameBest", null) ?: "{}") }.getOrDefault(JSONObject())
-        var top = ""
-        var topTimes = 0
-        best.keys().forEach { k ->
-            val n = best.optInt(k)
-            if (n > topTimes) { top = k; topTimes = n }
+    /**
+     * Every number the slides need, already worked out. Nothing here leaves the phone.
+     * (1.16.1) The numbers that were already kept before the counters existed are read too: the chat's own history
+     * (ChatLog: messages, the days and the first one), memory.json's history (the times you talked to her), the
+     * conversations, and what she remembers about you (CapriSettings.facts). The counters stay as they are and the
+     * larger of the two is taken; nothing is written back. The other stores are read BEFORE the lock: ChatLog.add
+     * holds its own lock and calls bump(), which takes this one, so reading them inside it could deadlock.
+     */
+    fun snapshot(c: Context): JSONObject {
+        val chat = ChatLog.all(c)
+        val chatDays = HashSet<String>()
+        var chatFirst = Long.MAX_VALUE
+        for (i in 0 until chat.length()) {
+            val at = chat.optJSONObject(i)?.optLong("at", 0L) ?: 0L
+            if (at <= 0L) continue
+            chatDays.add(today(at))
+            if (at < chatFirst) chatFirst = at
         }
-        fun n(key: String) = p.getLong(key, 0L)
-        JSONObject()
-            .put("daysTogether", ((now - first) / DAY_MS).toInt() + 1)
-            .put("daysUsed", list.size)
-            .put("streak", streak(list))
-            .put("chat", n("chat"))
-            .put("voice", n("voice"))
-            .put("pets", n("pets"))
-            .put("games", n("games"))
-            .put("topGame", top)
-            .put("topGameTimes", topTimes)
-            .put("acts", n("acts"))
-            .put("focusMin", n("focusMin"))
-            .put("music", n("music"))
-            .put("convos", n("convos"))
-            .put("first", first)
-            .put("since", p.getString("since", "1.0"))
-            .put("version", BuildConfig.VERSION_NAME.substringBefore('-'))
-            .put("speak", Store(c).configFlag("speak", true))
+        val memory = runCatching { JSONObject(Store(c).read(Store.MEMORY) ?: "{}") }.getOrDefault(JSONObject())
+        val history = memory.optJSONArray("history")
+        var said = 0
+        if (history != null) for (i in 0 until history.length()) if (history.optJSONObject(i)?.optString("role") == "user") said++
+        val convCount = Conversations.list(c).count { it.id != Conversations.MAIN }
+        val facts = runCatching { CapriSettings.facts(c) }.getOrDefault(emptyList())
+        return synchronized(lock) {
+            val p = prefs(c)
+            ensureFirst(c, p)
+            val now = System.currentTimeMillis()
+            val first = minOf(p.getLong("first", now), if (chatFirst == Long.MAX_VALUE) now else chatFirst)
+            val list = (days(p) + chatDays).distinct().sorted()
+            val best = runCatching { JSONObject(p.getString("gameBest", null) ?: "{}") }.getOrDefault(JSONObject())
+            var top = ""
+            var topTimes = 0
+            best.keys().forEach { k ->
+                val n = best.optInt(k)
+                if (n > topTimes) { top = k; topTimes = n }
+            }
+            fun n(key: String) = p.getLong(key, 0L)
+            JSONObject()
+                .put("daysTogether", ((now - first) / DAY_MS).toInt() + 1)
+                .put("daysUsed", list.size)
+                .put("streak", streak(list))
+                .put("chat", maxOf(n("chat"), chat.length().toLong()))
+                .put("voice", maxOf(n("voice"), said.toLong()))
+                .put("pets", n("pets"))
+                .put("games", n("games"))
+                .put("topGame", top)
+                .put("topGameTimes", topTimes)
+                .put("acts", n("acts"))
+                .put("focusMin", n("focusMin"))
+                .put("music", n("music"))
+                .put("convos", maxOf(n("convos"), convCount.toLong()))
+                .put("first", first)
+                .put("since", p.getString("since", "1.0"))
+                .put("version", BuildConfig.VERSION_NAME.substringBefore('-'))
+                .put("speak", Store(c).configFlag("speak", true))
+                .put("factsCount", facts.size)
+                .put("facts", JSONArray(facts.take(3).map { it.replace(Regex("\\s+"), " ").trim().take(120) }))
+        }
     }
 
     /** The campanita's first card, until you've opened your recap once. */
