@@ -30,6 +30,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Lernmodus:** sende ein PDF oder eine Datei und Capri stellt dir Prüfungsfragen dazu, mit Note am Ende.
 - **Fokus ohne Störung:** während eines Fokusblocks bleibt Capri still (und kann die Handy-Benachrichtigungen stummschalten, wenn du es erlaubst). Neues Widget «Capris Pomodoro» mit Countdown.
 - **Unterhaltungen exportieren:** speichere eine oder alle als Markdown, Text oder JSON und teile sie. Unterhaltungen lassen sich auch anheften und in Ordnern gruppieren.
+- **Nachrichten nach deinem Geschmack:** Unter Einstellungen › Nachrichten wählst du deine Themen (Geek, Filme & Serien, Anime, Videospiele, Musik, K-Pop und mehr), fügst hinzu, was du selbst verfolgst (z. B. „Doomsday“), und markierst deine Lieblingsquellen (IGN, Der Spiegel, Crunchyroll und viele mehr). Du kannst auch spontan nach einem fragen: „Capri, Nachrichten zu Anime“.
 
 - **🛠 Behobene Fehler**
 - **Spontane Gedanken:** Capri beginnt keinen Satz mehr und bricht ihn ab; sie wartet auf einen vollständigen Satz und lässt genug Zeit zum Beenden.

@@ -316,6 +316,7 @@ class MainActivity : Activity() {
         groups += Group("her", "spark", Hud.MANE, R.string.settings_her, R.string.g_her_how, foldAll(herPage()))
         groups += Group("screen", "eye", Hud.GREEN, R.string.g_screen, R.string.g_screen_how, foldAll(screenPage()))
         groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, foldAll(modesPage()))
+        groups += Group("news", "globe", Hud.YELLOW, R.string.g_news, R.string.g_news_how, newsPrefsPage()) // (1.16.0) the topics and sources of her news
         groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, foldAll(phonePage()))
         groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, foldAll(homePage())) // (1.14.0) Home Assistant: her house, by voice
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, reportPage())
@@ -3541,6 +3542,132 @@ class MainActivity : Activity() {
         on("spontaneous", false, R.string.spont_title, R.string.spont_how, Hud.CYAN)
     }
 
+    // ---------- Ajustes › Noticias (1.16.0) ----------
+
+    /** (1.16.0, Emma: "que deje seleccionar varios temas… y varias fuentes") the topics, your own interests and the
+     *  sources of her news (NewsPrefs.kt, news.js). Every tap is saved at once. */
+    private fun newsPrefsPage(): View = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.g_news)))
+        addView(ui.text(getString(R.string.news_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val cat = NewsPrefs.catalog(this@MainActivity, NewsFeed.lang(this@MainActivity))
+        var (topics, interests, sources) = NewsPrefs.read(this@MainActivity)
+        var editedAt = 0L
+        val redraws = mutableListOf<() -> Unit>()
+        fun save() {
+            editedAt = System.currentTimeMillis()
+            NewsPrefs.save(this@MainActivity, cat.topics.map { it.id }.filter { it in topics }, interests, sources)
+            redraws.forEach { it() }
+        }
+        fun chip(label: String) = ui.text(label.uppercase(), 11f, Hud.PAPER, ui.mono).apply {
+            gravity = Gravity.CENTER
+            letterSpacing = 0.04f
+            isClickable = true
+            setPadding(ui.dpi(4), ui.dpi(12), ui.dpi(4), ui.dpi(12))
+        }
+        fun paint(b: TextView, on: Boolean, color: Int) {
+            b.setTextColor(if (on) Hud.INK else Hud.PAPER_2)
+            b.background = if (on) Hud.Plate(color, 0, cut = ui.dp(6f), stroke = 0f, offset = 0f)
+            else Hud.Plate(Hud.INK, Hud.LINE_STRONG, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+        }
+        fun LinearLayout.grid(items: List<TextView>) {
+            for (row in items.chunked(2)) {
+                val r = ui.row()
+                for (b in row) r.addView(b, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(4) })
+                if (row.size == 1) r.addView(View(this@MainActivity), LinearLayout.LayoutParams(0, 1, 1f))
+                addView(r, ui.block(6))
+            }
+        }
+        /** A line to type in and its «Añadir»; [add] says whether it was taken. */
+        fun LinearLayout.adder(hint: Int, add: (String) -> Boolean) {
+            val field = ui.field(getString(hint)).apply { filters = arrayOf(android.text.InputFilter.LengthFilter(80)) }
+            val go = {
+                val t = field.text.toString()
+                if (t.isNotBlank()) {
+                    if (add(t)) field.setText("") else Toast.makeText(this@MainActivity, R.string.news_cant_add, Toast.LENGTH_SHORT).show()
+                }
+            }
+            field.imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+            field.setOnEditorActionListener { _, _, _ -> go(); true }
+            addView(ui.row().apply {
+                addView(field, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(ui.button(getString(R.string.news_add), Ui.Kind.LINE) { go() }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { leftMargin = ui.dpi(8) })
+            }, ui.block(8))
+        }
+        /** Tappable «✕ name» chips for a list you typed yourself. */
+        fun LinearLayout.removable(list: () -> List<String>, label: (String) -> String, remove: (String) -> Unit, color: Int) {
+            val box = ui.col()
+            addView(box, ui.block(4))
+            redraws.add {
+                box.removeAllViews()
+                box.grid(list().map { x -> chip("✕ " + label(x)).apply { paint(this, true, color); setOnClickListener { remove(x); save() } } })
+            }
+        }
+
+        // topics: as many as you like; none = the day's top stories
+        addView(ui.card(Hud.YELLOW).apply {
+            addView(ui.label(getString(R.string.news_topics)))
+            addView(ui.text(getString(R.string.news_topics_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val chips = cat.topics.map { t -> chip(t.label).also { b -> b.setOnClickListener { if (!topics.remove(t.id)) topics.add(t.id); save() } } to t.id }
+            addView(ui.col().apply { grid(chips.map { it.first }) }, ui.block(6))
+            redraws.add { for ((b, id) in chips) paint(b, id in topics, Hud.YELLOW) }
+        }, ui.block(12))
+
+        // your own interests: any words (a film, a game, a band)
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.label(getString(R.string.news_interests)))
+            addView(ui.text(getString(R.string.news_interests_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            adder(R.string.news_interest_hint) { typed ->
+                val x = NewsPrefs.cleanInterest(typed)
+                if (x.isEmpty() || interests.size >= 10) return@adder false
+                if (interests.none { it.equals(x, ignoreCase = true) }) interests.add(x)
+                save(); true
+            }
+            removable({ interests }, { it }, { interests.remove(it) }, Hud.CYAN)
+        }, ui.block(12))
+
+        // sources: none marked = every source Google News has
+        addView(ui.card(Hud.GREEN).apply {
+            addView(ui.label(getString(R.string.news_sources)))
+            addView(ui.text(getString(R.string.news_sources_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val all = chip(getString(R.string.news_all_sources)).apply { setOnClickListener { sources.clear(); save() } }
+            addView(all, ui.block(8))
+            redraws.add { paint(all, sources.isEmpty(), Hud.GREEN) }
+            val known = cat.sources.map { it.site }.toSet()
+            for ((group, name) in cat.groups) {
+                val inGroup = cat.sources.filter { it.group == group }
+                if (inGroup.isEmpty()) continue
+                addView(ui.text(name.uppercase(), 12f, Hud.PAPER, ui.head), ui.block(12))
+                val chips = inGroup.map { s -> chip(s.name).also { b ->
+                    b.setOnClickListener {
+                        if (!sources.remove(s.site)) { if (sources.size >= 20) { Toast.makeText(this@MainActivity, R.string.news_cant_add, Toast.LENGTH_SHORT).show(); return@setOnClickListener }; sources.add(s.site) }
+                        save()
+                    }
+                } to s.site }
+                addView(ui.col().apply { grid(chips.map { it.first }) }, ui.block(4))
+                redraws.add { for ((b, site) in chips) paint(b, site in sources, Hud.GREEN) }
+            }
+            // one of your own, by its address
+            addView(ui.text(getString(R.string.news_own_source), 12f, Hud.PAPER, ui.head), ui.block(14))
+            adder(R.string.news_own_source_hint) { typed ->
+                val site = NewsPrefs.cleanSite(typed)
+                if (site.isEmpty() || sources.size >= 20) return@adder false
+                if (site !in sources) sources.add(site)
+                save(); true
+            }
+            removable({ sources.filter { it !in known } }, { it }, { sources.remove(it) }, Hud.GREEN)
+        }, ui.block(12))
+
+        redraws.forEach { it() }
+        choices.add {
+            if (System.currentTimeMillis() - editedAt > 3000) {
+                val now = NewsPrefs.read(this@MainActivity)
+                topics = now.first; interests = now.second; sources = now.third
+                redraws.forEach { it() }
+            }
+        }
+    }
+
     // ---------- Search (1.13.0): anything in the app, from the top ----------
 
     private lateinit var mainCol: LinearLayout
@@ -3950,6 +4077,8 @@ class MainActivity : Activity() {
                 { Store(this@MainActivity).configFlag("dailyNews", true) }, { a, b -> a == b }) {
                 CapriSettings.set(this@MainActivity, "dailyNews", it)
             }, ui.block(6))
+            // (1.16.0) what her news are about, and from where: Ajustes › Noticias
+            addView(ui.button(getString(R.string.news_pick) + " ›", Ui.Kind.LINE) { groups.firstOrNull { it.key == "news" }?.let { openSub(it.page) } }, ui.block(8))
             addView(ui.text(getString(R.string.settings_streaming), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(ui.text(getString(R.string.settings_streaming_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),

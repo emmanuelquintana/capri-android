@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (1.16.0) Ajustes › Noticias: topics and sources of her news (NewsPrefs.kt) -->
+<resources>
+    <string name="g_news">Новости</string>
+    <string name="g_news_how">Темы и источники новостей, которые она рассказывает</string>
+    <string name="news_intro">Выбери, о чём Capri рассказывает, когда ты просишь новости («Capri, какие новости?»), и в её заголовках дня. Можно попросить и одну тему: «Capri, новости аниме». Сохраняется сразу.</string>
+    <string name="news_topics">Темы</string>
+    <string name="news_topics_how">Отметь сколько хочешь. Ничего не выбрано: главное за день.</string>
+    <string name="news_interests">Что важно тебе</string>
+    <string name="news_interests_how">Всё, за чем следишь: фильм, игра, сериал, артист. Например: Doomsday, One Piece, GTA 6.</string>
+    <string name="news_interest_hint">Напиши, что тебе интересно</string>
+    <string name="news_add">Добавить</string>
+    <string name="news_cant_add">Не получилось добавить (проверь написанное; максимум 10 интересов и 20 источников).</string>
+    <string name="news_sources">Источники</string>
+    <string name="news_sources_how">Если ничего не отмечено, новости из всех источников Google Новостей. Отметь несколько — только из них.</string>
+    <string name="news_all_sources">Все источники</string>
+    <string name="news_own_source">Другой источник</string>
+    <string name="news_own_source_hint">Адрес, например: mysite.ru</string>
+    <string name="news_pick">Выбрать темы и источники</string>
+</resources>
