@@ -1,13 +1,14 @@
-// Tu recap (1.16.0, PageActivity "recap", recap.html): your year with Capri in slides, Stories style.
+// Tu recap (1.16.1, PageActivity "recap", recap.html): your year with Capri in slides, Stories style.
 // Bar on top, tap right/left to move, hold to pause, ✕ to close, auto-advance every 6 s (the share slide waits for you).
-// Her voice says each slide's line (her recorded phrase, recap.* in her pack; without it, the words only), and your name
-// with the cloud voice when that's the one she uses. «Cómo hemos crecido» is the growth view. The logic of the slides,
-// the persona and the card is in recap-core.js; this file only puts it on the screen and talks to the app's bridge.
+// Her animations (recap-anim.js) play in each slide, cel by cel. Her voice says each slide's line: her recorded phrase
+// (recap.* in her pack, as her own answer, never in another voice), and your name with the cloud voice (Fish) on «know».
+// «Cómo hemos crecido» is the growth view. The logic of the slides, the persona and the card is in recap-core.js; this
+// file only puts it on the screen and talks to the app's bridge.
 import { applyPageMotion } from './motion-page.js';
-import { buildSlides, segments, langOf, fmt, tr, growthItems, drawCard, loadImage, caption, reminder } from './recap-core.js';
+import { buildSlides, segments, langOf, fmt, tr, growthItems, drawCard, caption, reminder } from './recap-core.js';
+import { mountAnim, figure } from './recap-anim.js';
 
 const bridge = window.CapriPage;
-const FACES = '../capri/assets/capri/';
 const AUTO_MS = 6000;
 const VOICE_KEY = 'capri.recap.voice';
 const TAG_KEY = 'capri.recap.tagged';
@@ -40,7 +41,7 @@ document.documentElement.lang = lang;
 
 let snap = {};
 try { snap = JSON.parse(call('recapSnapshot') || '{}') || {}; } catch { snap = {}; }
-const name = String(info.name || snap.name || '').trim();
+const name = String(info.name || snap.callName || snap.name || '').trim();
 const slides = buildSlides(snap, { lang, name });
 
 // ---------- voice ----------
@@ -52,10 +53,12 @@ function setVoiceUi() {
   b.setAttribute('aria-pressed', String(voiceOn));
 }
 
-// her line of a slide: the name first (intro, with the cloud voice when it's hers), else her phrase when the pack has it
+// her line of a slide: on «know», your name with the cloud voice (only when that's the voice her answers use); then her
+// recorded phrase for the slide when her pack has it (its words replace the page's own line)
 function speak(slide, node) {
   if (!voiceOn) return;
-  if (slide.kind === 'intro' && slide.name && call('recapName', slide.name, lang) === true) return;
+  if (slide.kind === 'know' && slide.name) call('recapName', slide.name, lang);
+  if (!slide.event) return;
   const said = call('recapSay', slide.event, lang);
   if (typeof said === 'string' && said) {
     const line = node.querySelector('.slide__say');
@@ -102,19 +105,19 @@ function countUp(root) {
   requestAnimationFrame(step);
 }
 
-let faceImg = null;
-const face = async () => {
-  if (!faceImg) faceImg = await loadImage(`${FACES}capri-face.png`).catch(() => null);
-  return faceImg;
-};
+// «Sube el volumen»: a small note on the slide while the media volume is at 0 (her voice can't be heard then)
+function muteNote() {
+  return snap.muted ? make('p', 'slide__mute', tr(lang, 'ui.muted')) : null;
+}
+
 let cardUrl = null;
-// the share card, 1080 × 1920, as a PNG data URL (cached once made)
+// the share card, 1080 × 1920, as a PNG data URL (cached once made); her picture is one cel of her party, no frame
 function cardDataUrl() {
   if (!cardUrl) {
     cardUrl = (async () => {
       try { if (document.fonts?.load) await document.fonts.load('700 60px "Chakra Petch"'); } catch { /* the fallback font */ }
       const canvas = document.createElement('canvas');
-      drawCard(canvas, { lang, name, snap, face: await face() });
+      drawCard(canvas, { lang, name, snap, face: await figure('party', 520) });
       return canvas.toDataURL('image/png');
     })().catch((err) => { console.error('[capri] recap card', err); cardUrl = null; return ''; });
   }
@@ -125,17 +128,19 @@ function slideNode(slide) {
   if (slide.kind === 'share') return shareNode(slide);
   const node = make('section', `slide slide--${slide.kind}`);
   node.dataset.id = slide.id;
-  const img = make('img', 'slide__face');
-  img.src = FACES + slide.image;
-  img.alt = '';
+  if (slide.anim) node.appendChild(mountAnim(slide.anim, { still: reduced() }));
   const head = make('h1', 'slide__head');
-  fill(head, slide.tpl, slide.kind === 'persona' ? { ...slide.vars, p: slide.label } : slide.vars);
-  node.append(img, head);
+  fill(head, slide.tpl, slide.vars);
+  node.appendChild(head);
   if (slide.sub) node.appendChild(make('p', 'slide__sub', slide.sub));
-  if (slide.extra) node.appendChild(make('p', 'slide__sub', slide.extra));
-  const line = make('p', 'slide__say', slide.say || '');
-  line.dataset.event = slide.event || '';
-  node.appendChild(line);
+  for (const l of slide.lines || []) node.appendChild(make('p', 'slide__sub', l));
+  const mute = muteNote();
+  if (mute) node.appendChild(mute);
+  if (slide.say) {
+    const line = make('p', 'slide__say', slide.say);
+    line.dataset.event = slide.event || '';
+    node.appendChild(line);
+  }
   return node;
 }
 
@@ -166,6 +171,8 @@ function shareNode(slide) {
   more.append(btn(tr(lang, 'growth.btn'), openGrowth, 'btn--main'), btn(tr(lang, 'growth.replay'), replay));
   wrap.appendChild(more);
   node.appendChild(wrap);
+  const mute = muteNote();
+  if (mute) node.appendChild(mute);
   const line = make('p', 'slide__say', slide.say || '');
   line.dataset.event = slide.event || '';
   node.appendChild(line);
