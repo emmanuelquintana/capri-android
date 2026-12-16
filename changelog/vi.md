@@ -30,6 +30,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Chế độ học:** gửi PDF hoặc tệp và Capri sẽ hỏi bạn như thi, có điểm ở cuối.
 - **Tập trung không bị làm phiền:** trong khối tập trung Capri im lặng (và có thể tắt thông báo điện thoại nếu bạn cho phép). Widget mới «Pomodoro của Capri» có đếm ngược.
 - **Xuất cuộc trò chuyện:** lưu một hoặc tất cả thành Markdown, văn bản hoặc JSON rồi chia sẻ. Bạn cũng có thể ghim cuộc trò chuyện và gom vào thư mục.
+- **Tin tức theo ý bạn:** trong Cài đặt › Tin tức, chọn chủ đề bạn thích (geek, phim ảnh, anime, trò chơi, âm nhạc, K-pop và hơn nữa), thêm điều bạn theo dõi (ví dụ «Doomsday») và chọn nguồn yêu thích (IGN, VnExpress, Crunchyroll và nhiều nguồn khác). Bạn cũng có thể hỏi ngay một chủ đề: «Capri, tin về anime».
 
 - **🛠 Lỗi đã sửa**
 - **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.

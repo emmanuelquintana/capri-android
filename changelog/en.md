@@ -30,6 +30,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Study mode:** send a PDF or file and Capri quizzes you on it, with a grade at the end.
 - **Distraction-free focus:** during a focus block Capri stays quiet (and can silence your phone's notifications if you allow it). New «Capri's Pomodoro» widget with a countdown.
 - **Export conversations:** save one or all as Markdown, text or JSON and share them. You can also pin conversations and group them in folders.
+- **News your way:** in Settings › News pick the topics you care about (geek, movies & TV, anime, video games, music, K-pop and more), add what you follow yourself (like «Doomsday») and tick your favourite sources (IGN, The Verge, Variety, Crunchyroll and many more). You can also ask for one on the spot: «Capri, news about anime».
 
 - **🛠 Bugs fixed**
 - **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.

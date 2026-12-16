@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (1.16.0) Ajustes › Noticias: topics and sources of her news (NewsPrefs.kt) -->
+<resources>
+    <string name="g_news">Actus</string>
+    <string name="g_news_how">Les thèmes et les sources des infos qu\'elle te raconte</string>
+    <string name="news_intro">Choisis de quoi Capri te parle quand tu demandes les infos («Capri, quelles sont les nouvelles ?») et dans ses gros titres du jour. Tu peux aussi en demander un seul : «Capri, les infos sur l\'anime». Enregistré dès que tu touches.</string>
+    <string name="news_topics">Thèmes</string>
+    <string name="news_topics_how">Coche-en autant que tu veux. Aucun : l\'essentiel du jour.</string>
+    <string name="news_interests">Ce qui compte pour toi</string>
+    <string name="news_interests_how">Tout ce que tu suis : un film, un jeu, une série, un artiste. Par exemple : Doomsday, One Piece, GTA 6.</string>
+    <string name="news_interest_hint">Écris quelque chose qui t\'intéresse</string>
+    <string name="news_add">Ajouter</string>
+    <string name="news_cant_add">Impossible d\'ajouter (vérifie ce que tu as écrit ; 10 intérêts et 20 sources au maximum).</string>
+    <string name="news_sources">Sources</string>
+    <string name="news_sources_how">Si aucune n\'est cochée, elle prend les infos de toutes les sources de Google Actualités. Coche-en et elle ne lit que celles-là.</string>
+    <string name="news_all_sources">Toutes les sources</string>
+    <string name="news_own_source">Une autre source</string>
+    <string name="news_own_source_hint">Son adresse, par exemple : tonsite.fr</string>
+    <string name="news_pick">Choisir thèmes et sources</string>
+</resources>

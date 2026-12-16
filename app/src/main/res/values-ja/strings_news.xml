@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (1.16.0) Ajustes › Noticias: topics and sources of her news (NewsPrefs.kt) -->
+<resources>
+    <string name="g_news">ニュース</string>
+    <string name="g_news_how">彼女が話すニュースのテーマと情報源</string>
+    <string name="news_intro">ニュースを頼んだとき（「Capri、ニュースある？」）や今日の見出しで、Capriが何について話すかを選べます。ひとつだけ頼むこともできます：「Capri、アニメのニュース」。タップするとすぐ保存。</string>
+    <string name="news_topics">テーマ</string>
+    <string name="news_topics_how">好きなだけ選んでね。何も選ばなければ今日の主なニュース。</string>
+    <string name="news_interests">あなたが気になるもの</string>
+    <string name="news_interests_how">追いかけているものなら何でも：映画、ゲーム、ドラマ、アーティスト。例：Doomsday、ONE PIECE、GTA 6。</string>
+    <string name="news_interest_hint">気になるものを入力</string>
+    <string name="news_add">追加</string>
+    <string name="news_cant_add">追加できませんでした（入力を確認してね。興味は10個、情報源は20個まで）。</string>
+    <string name="news_sources">情報源</string>
+    <string name="news_sources_how">何も選ばなければGoogleニュースのすべての情報源から。選ぶとそこからだけ。</string>
+    <string name="news_all_sources">すべての情報源</string>
+    <string name="news_own_source">ほかの情報源</string>
+    <string name="news_own_source_hint">アドレス 例：yoursite.jp</string>
+    <string name="news_pick">テーマと情報源を選ぶ</string>
+</resources>
