@@ -110,7 +110,7 @@ export function persona(snap) {
 }
 
 // her animation for each persona (anims/ in her assets; recap-anim.js falls back to wave when one isn't drawn)
-const PERSONA_ANIM = { chat: 'talk', voice: 'listen', games: 'gamer-play', focus: 'keyboard', music: 'guitar', pets: 'love', new: 'wave' };
+const PERSONA_ANIM = { chat: 'game-laugh', voice: 'talk', games: 'game-smug', focus: 'notes', music: 'mood-happy', pets: 'ghost-pet', new: 'game-hello' };
 
 /**
  * The slides of your recap (design §2, 1.16.1: always at least six, and never a picture of a face: her animations).
@@ -129,7 +129,7 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
 
   const hi = who ? tr(L, 'intro.hi', { name: who }) : tr(L, 'intro.hiNone');
   slides.push({
-    id: 'intro', kind: 'intro', anim: 'wave', tpl: tr(L, 'intro.head'), vars: {}, sub: `${hi} ${tr(L, 'intro.sub')}`,
+    id: 'intro', kind: 'intro', anim: 'game-hello', tpl: tr(L, 'intro.head'), vars: {}, sub: `${hi} ${tr(L, 'intro.sub')}`,
     name: who, event: 'recap.intro_1', say: tr(L, 'say.intro_1'),
   });
 
@@ -138,7 +138,7 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
   const facts = (Array.isArray(snap.facts) ? snap.facts : []).map((f) => String(f || '').trim()).filter(Boolean).slice(0, 3);
   // (the heads are templates: their form comes from the value that will count up, so the text doesn't jump)
   slides.push({
-    id: 'know', kind: 'know', anim: 'listen', name: who,
+    id: 'know', kind: 'know', anim: 'game-think', name: who,
     tpl: knowCount > 0 ? tplOf(L, 'know.head', { n: knowCount }) : tr(L, 'know.headNone'), vars: { n: knowCount },
     sub: who ? tr(L, 'know.call', { name: who }) : tr(L, 'know.noName'),
     lines: knowCount > 0 ? facts.map((f) => tr(L, 'know.fact', { f })) : [tr(L, 'know.none')],
@@ -147,7 +147,7 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
 
   const daysTogether = n('daysTogether');
   slides.push({
-    id: 'days', kind: 'stat', anim: 'love', tpl: tplOf(L, 'days.head', { n: daysTogether }), vars: { n: daysTogether },
+    id: 'days', kind: 'stat', anim: 'mood-happy', tpl: tplOf(L, 'days.head', { n: daysTogether }), vars: { n: daysTogether },
     sub: fresh ? tr(L, 'newUser') : tr(L, 'days.sub', { n: n('daysUsed') }),
     event: 'recap.days', say: tr(L, 'say.days'),
   });
@@ -166,7 +166,7 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
   } else {
     chatSlide = { tpl: tr(L, 'chat.none'), vars: {}, sub: tr(L, 'chat.noneSub'), event: '', say: '' };
   }
-  slides.push({ id: 'chat', kind: 'stat', anim: 'talk', ...chatSlide });
+  slides.push({ id: 'chat', kind: 'stat', anim: 'game-laugh', ...chatSlide });
 
   const games = n('games');
   slides.push(games > 0
@@ -186,18 +186,18 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
   let focus;
   if (acts > 0) {
     focus = {
-      anim: 'keyboard', tpl: tplOf(L, 'focus.head', { n: acts }), vars: { n: acts },
+      anim: 'notes', tpl: tplOf(L, 'focus.head', { n: acts }), vars: { n: acts },
       sub: mins > 0 ? tr(L, 'focus.sub', { m: mins }) : '',
       lines: music > 0 ? [tr(L, 'music.head', { n: music })] : [],
     };
   } else if (music > 0) {
     focus = {
-      anim: 'guitar', tpl: tplOf(L, 'music.head', { n: music }), vars: { n: music },
+      anim: 'game-idle', tpl: tplOf(L, 'music.head', { n: music }), vars: { n: music },
       sub: mins > 0 ? tr(L, 'focus.sub', { m: mins }) : '', lines: [],
     };
   } else {
     focus = {
-      anim: 'keyboard', tpl: tr(L, 'focus.none'), vars: {}, sub: tr(L, 'focus.noneSub'),
+      anim: 'game-shrug', tpl: tr(L, 'focus.none'), vars: {}, sub: tr(L, 'focus.noneSub'),
       lines: mins > 0 ? [tr(L, 'focus.sub', { m: mins })] : [],
     };
   }
@@ -208,7 +208,7 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
   const streak = n('streak');
   slides.push(streak >= 2
     ? {
-      id: 'streak', kind: 'stat', anim: 'dance', tpl: tplOf(L, 'streak.head', { n: streak }), vars: { n: streak }, sub: tr(L, 'streak.sub'),
+      id: 'streak', kind: 'stat', anim: 'run', tpl: tplOf(L, 'streak.head', { n: streak }), vars: { n: streak }, sub: tr(L, 'streak.sub'),
       event: 'recap.streak', say: tr(L, 'say.streak'),
     }
     : {
@@ -224,7 +224,7 @@ export function buildSlides(snap, { lang = 'es', name = '' } = {}) {
   });
 
   slides.push({
-    id: 'share', kind: 'share', anim: 'party', tpl: tr(L, 'share.head'), vars: {}, sub: tr(L, 'share.reminder'),
+    id: 'share', kind: 'share', anim: 'game-cheer', tpl: tr(L, 'share.head'), vars: {}, sub: tr(L, 'share.reminder'),
     event: 'recap.share', say: tr(L, 'say.share'),
   });
   return slides;
