@@ -49,6 +49,7 @@
     <string name="update_conflict">Diese Version wurde anders signiert: Deinstalliere Capri einmal und installiere sie neu. Danach installieren sich Updates darüber.</string>
     <string name="news_photo_show">Foto anzeigen</string>
     <string name="news_photo_hide">Foto ausblenden</string>
+    <string name="news_photo_error">Foto konnte nicht geladen werden · tippen zum Wiederholen</string>
     <string name="news_refresh">Neuigkeiten aktualisieren</string>
     <string name="news_refreshing">Suche nach Neuigkeiten…</string>
     <string name="news_channel">Neuigkeiten und Fortschritte</string>
@@ -786,6 +787,7 @@
     <string name="account_err_none">Dein Konto hat noch keine Kopie.</string>
     <string name="account_err_big">Ihre Erinnerungen sind zu groß für die Cloud.</string>
     <string name="account_err_other">Etwas ist schiefgelaufen. Versuch es nochmal.</string>
+    <string name="account_err_quota">Der Kontenserver hat sein Tageslimit erreicht. Deine Kopie ist sicher auf dem Telefon; Capri versucht es später erneut.</string>
     <string name="settings_shake">Handy schütteln</string>
     <string name="settings_shake_how">Schüttle es kräftig und ihr wird schwindlig. Nie im Gamer-Modus oder bei offenem Chat.</string>
     <string name="skin_send">Mein Design senden</string>

@@ -30,6 +30,7 @@ object Account {
     private const val DOC = "https://firestore.googleapis.com/v1/projects/$PROJECT/databases/(default)/documents/users"
     private const val CHATLOG_MAX = 1_500_000 // (gzipped it's a few hundred KB: a cloud copy holds up to 1 MB)
     private const val QUIET_MS = 90_000L
+    private const val QUOTA_RETRY_MS = 30L * 60_000L // (1.16.1) the server's daily quota: try again in half an hour
 
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
     @Volatile private var pending = false
@@ -330,19 +331,30 @@ object Account {
     }
 
     /** Something of hers changed (Store.write): saved to the cloud a little later, once things are quiet. */
-    fun changed(c: Context) {
+    fun changed(c: Context) = changedIn(c, QUIET_MS)
+
+    /** (1.16.1, Emma: «account: 429 Quota exceeded.») when the server is out of its daily quota, the save is tried again
+     *  after QUOTA_RETRY_MS (the copy stays on the phone meanwhile); one retry at a time, never a quick loop. */
+    private fun changedIn(c: Context, wait: Long) {
         if (pending || !signedIn(c)) return
         pending = true
         val app = c.applicationContext
         worker.execute {
+            var again = false
             try {
-                Thread.sleep(QUIET_MS)
+                Thread.sleep(wait)
                 pending = false
                 if (signedIn(app)) upload(app)
             } catch (e: Exception) {
                 pending = false
-                Diag.add("W", "account: autosave ${(e as? Failed)?.why ?: e.javaClass.simpleName}")
+                val why = (e as? Failed)?.why
+                Diag.add("W", "account: autosave ${why ?: e.javaClass.simpleName}")
+                if (why == R.string.account_err_quota) {
+                    again = true
+                    Diag.add("I", "account: quota reached, saving again in 30 min")
+                }
             }
+            if (again) changedIn(app, QUOTA_RETRY_MS)
         }
     }
 
@@ -369,6 +381,7 @@ object Account {
             val msg = runCatching { JSONObject(text).optJSONObject("error")?.optString("message") }.getOrNull() ?: ""
             Diag.add("W", "account: $code ${msg.take(60)}")
             throw Failed(when {
+                code == 429 -> R.string.account_err_quota // (1.16.1) the server's daily quota: the copy stays on the phone
                 code == 404 -> R.string.account_err_none
                 msg.startsWith("EMAIL_EXISTS") -> R.string.account_err_exists
                 msg.startsWith("WEAK_PASSWORD") -> R.string.account_err_weak

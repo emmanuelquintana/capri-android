@@ -49,6 +49,7 @@
     <string name="update_conflict">Phiên bản này được ký khác: gỡ Capri một lần rồi cài lại. Sau đó các bản cập nhật sẽ cài đè lên.</string>
     <string name="news_photo_show">Xem ảnh</string>
     <string name="news_photo_hide">Ẩn ảnh</string>
+    <string name="news_photo_error">Không tải được ảnh · chạm để thử lại</string>
     <string name="news_refresh">Làm mới tin tức</string>
     <string name="news_refreshing">Đang tìm tin tức…</string>
     <string name="news_channel">Tin tức và tiến độ</string>
@@ -782,6 +783,7 @@
     <string name="account_err_none">Tài khoản chưa có bản sao.</string>
     <string name="account_err_big">Ký ức quá lớn để lưu lên đám mây.</string>
     <string name="account_err_other">Có lỗi xảy ra. Thử lại.</string>
+    <string name="account_err_quota">Máy chủ tài khoản đã đạt giới hạn trong ngày. Bản sao của bạn an toàn trên điện thoại; Capri sẽ thử lại sau.</string>
     <string name="settings_shake">Lắc điện thoại</string>
     <string name="settings_shake_how">Lắc mạnh và cô ấy chóng mặt. Không khi ở chế độ game hay đang mở chat.</string>
     <string name="skin_send">Gửi thiết kế</string>

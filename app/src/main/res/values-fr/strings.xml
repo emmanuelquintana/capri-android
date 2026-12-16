@@ -49,6 +49,7 @@
     <string name="update_conflict">Cette version a été signée autrement : désinstalle Capri une fois et réinstalle-la. Après ça, les mises à jour s’installent par-dessus.</string>
     <string name="news_photo_show">Voir la photo</string>
     <string name="news_photo_hide">Masquer la photo</string>
+    <string name="news_photo_error">Impossible de charger la photo · touchez pour réessayer</string>
     <string name="news_refresh">Actualiser les actualités</string>
     <string name="news_refreshing">Recherche d’actualités…</string>
     <string name="news_channel">Actualités et avancées</string>
@@ -797,6 +798,7 @@
     <string name="account_err_none">Ton compte n\'a pas encore de copie.</string>
     <string name="account_err_big">Sa mémoire est trop grande pour le cloud.</string>
     <string name="account_err_other">Un problème est survenu. Réessaie.</string>
+    <string name="account_err_quota">Le serveur de comptes a atteint sa limite du jour. Votre copie est en sécurité sur le téléphone ; Capri réessaiera plus tard.</string>
     <string name="settings_shake">Secouer le téléphone</string>
     <string name="settings_shake_how">Secoue-le fort et elle a le tournis. Jamais en mode gamer ni chat ouvert.</string>
     <string name="skin_send">Envoyer mon design</string>

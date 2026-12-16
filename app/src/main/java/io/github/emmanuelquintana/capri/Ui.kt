@@ -52,9 +52,28 @@ class Ui(private val a: Activity) {
         setBounds(0, 0, px, px)
     }
 
-    /** An icon-only button: no text, the line icon as its drawable (her camera, clip, search, send...). */
-    fun iconText(kind: String, color: Int, size: Float = 18f): TextView = text("", 18f, color, head).apply {
+    /** An icon-only button: no text, the line icon as its drawable (her camera, clip, search, send...), in the middle of the box. */
+    fun iconText(kind: String, color: Int, size: Float = 18f): TextView = IconBox(a).apply {
+        textSize = 18f
+        setTextColor(color)
+        typeface = head
         setCompoundDrawables(glyph(kind, color, size), null, null, null)
+    }
+
+    /**
+     * A TextView whose icon (its compound drawable, which keeps its size) is drawn in the middle of the box:
+     * a compound drawable with no text sits at the left edge of a fixed-size box.
+     */
+    class IconBox(c: Activity) : TextView(c) {
+        override fun onDraw(canvas: Canvas) {
+            val icon = compoundDrawables[0] ?: return
+            val w = icon.intrinsicWidth
+            val h = icon.intrinsicHeight
+            val l = paddingLeft + (width - paddingLeft - paddingRight - w) / 2
+            val t = paddingTop + (height - paddingTop - paddingBottom - h) / 2
+            icon.setBounds(l, t, l + w, t + h)
+            icon.draw(canvas)
+        }
     }
 
     /** "// SECTION" in cyan mono, the way her panels label things. */

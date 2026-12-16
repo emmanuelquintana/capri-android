@@ -49,6 +49,7 @@
     <string name="update_conflict">Esta versión tiene otra firma: desinstala Capri una vez y vuelve a instalarla. Desde ahí, se actualiza encima.</string>
     <string name="news_photo_show">Ver foto</string>
     <string name="news_photo_hide">Ocultar foto</string>
+    <string name="news_photo_error">No se pudo cargar la foto · toca para reintentar</string>
     <string name="news_refresh">Actualizar noticias</string>
     <string name="news_refreshing">Buscando noticias…</string>
     <string name="news_channel">Noticias y avances</string>
@@ -797,6 +798,7 @@
     <string name="account_err_none">Tu cuenta aún no tiene copia.</string>
     <string name="account_err_big">Su memoria es demasiado grande para la nube.</string>
     <string name="account_err_other">Algo falló. Inténtalo de nuevo.</string>
+    <string name="account_err_quota">El servidor de cuentas llegó a su límite de hoy. Tu copia está a salvo en el teléfono; Capri lo reintentará más tarde.</string>
     <string name="settings_shake">Agitar el teléfono</string>
     <string name="settings_shake_how">Agítalo fuerte y se marea. Nunca en modo gamer ni con su chat abierto.</string>
     <string name="skin_send">Enviar mi diseño</string>

@@ -49,6 +49,7 @@
     <string name="update_conflict">このバージョンは別の署名です：一度カプリをアンインストールしてから入れ直してください。その後は上書きでアップデートできます。</string>
     <string name="news_photo_show">写真を見る</string>
     <string name="news_photo_hide">写真を隠す</string>
+    <string name="news_photo_error">写真を読み込めませんでした · タップして再試行</string>
     <string name="news_refresh">お知らせを更新</string>
     <string name="news_refreshing">お知らせを探しています…</string>
     <string name="news_channel">お知らせと進捗</string>
@@ -782,6 +783,7 @@
     <string name="account_err_none">まだコピーがありません。</string>
     <string name="account_err_big">記憶が大きすぎてクラウドに保存できません。</string>
     <string name="account_err_other">うまくいきませんでした。もう一度試してね。</string>
+    <string name="account_err_quota">アカウントのサーバーが本日の上限に達しました。コピーはスマホに安全に保存されています。Capriは後で再試行します。</string>
     <string name="settings_shake">スマホを振る</string>
     <string name="settings_shake_how">強く振ると目を回します。ゲーマーモード中やチャット中は反応しません。</string>
     <string name="skin_send">デザインを送る</string>

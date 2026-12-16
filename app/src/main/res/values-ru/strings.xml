@@ -49,6 +49,7 @@
     <string name="update_conflict">Эта версия подписана по-другому: удали Капри один раз и установи заново. После этого обновления ставятся поверх.</string>
     <string name="news_photo_show">Показать фото</string>
     <string name="news_photo_hide">Скрыть фото</string>
+    <string name="news_photo_error">Не удалось загрузить фото · нажмите, чтобы повторить</string>
     <string name="news_refresh">Обновить новости</string>
     <string name="news_refreshing">Ищу новости…</string>
     <string name="news_channel">Новости и планы</string>
@@ -804,6 +805,7 @@
     <string name="account_err_none">В аккаунте ещё нет копии.</string>
     <string name="account_err_big">Её память слишком большая для облака.</string>
     <string name="account_err_other">Что-то пошло не так. Попробуй ещё раз.</string>
+    <string name="account_err_quota">Сервер аккаунтов достиг дневного лимита. Ваша копия в безопасности на телефоне; Capri повторит попытку позже.</string>
     <string name="settings_shake">Встряхнуть телефон</string>
     <string name="settings_shake_how">Встряхни сильно, и у неё закружится голова. Не в игровом режиме и не при открытом чате.</string>
     <string name="skin_send">Отправить мой дизайн</string>

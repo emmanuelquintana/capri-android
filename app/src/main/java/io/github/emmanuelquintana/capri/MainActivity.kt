@@ -847,7 +847,7 @@ class MainActivity : Activity() {
     private fun openBell() {
         if (isFinishing || bellDialog?.isShowing == true) return
         val news = NewsFeed.items(this)
-        val unseen = Bell.unseen(this, emptyList(), news, null)
+        Bell.unseen(this, emptyList(), news, null) // (1.16.1) counted here for its side effect only: the "nothing new" line went (it showed before the feed loaded)
         Bell.markSeen(this, emptyList(), news, null)
         refreshBell()
         val dialog = android.app.Dialog(this)
@@ -874,7 +874,6 @@ class MainActivity : Activity() {
                 addView(refresh)
                 addView(close)
             })
-            if (unseen == 0 && news.isEmpty()) addView(ui.text(getString(R.string.bell_none), 13f, Hud.PAPER_2, ui.body), ui.block(6))
             (bellPage.parent as? ViewGroup)?.removeView(bellPage)
             addView(bellPage, LinearLayout.LayoutParams(MATCH_PARENT, (resources.displayMetrics.heightPixels * 0.62).toInt()).apply { topMargin = ui.dpi(10) })
         }

@@ -154,7 +154,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         }
         // (1.16.x, Emma: «un botón para añadir nuevas conversaciones en paralelo») always in sight, right next to the selector;
         // it opens an empty conversation (as the list's «Nueva conversación» does) and puts the cursor in the line to write in
-        val newConv = ui.text("＋", 20f, Hud.YELLOW, ui.head).apply {
+        val newConv = ui.iconText("plus", Hud.YELLOW, 20f).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             contentDescription = a.getString(R.string.conv_new)
