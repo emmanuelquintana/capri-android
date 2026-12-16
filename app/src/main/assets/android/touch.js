@@ -102,6 +102,7 @@ export class Touch {
         // two fingers on her: a pointer passing over, no button (petting)
         this.drag = null;
         this.pet = true;
+        send('recap:bump', { k: 'pets' }); // (1.16.0) Tu recap: a pat
         // (1.10.0) …or pulled apart, and there are two of her (twin.js)
         const a = point(e.touches[0]), b = point(e.touches[1]);
         this.spread = { d: Math.hypot(a.x - b.x, a.y - b.y), at: performance.now() };

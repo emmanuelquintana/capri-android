@@ -7,6 +7,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **✨ Novità**
 - **Voce immersiva:** quando Capri guarda il tuo schermo la voce cambia in base a ciò che vede (paura, tristezza, gioia, noia). Nuova opzione in Personalità: «Parla come se fosse reale», senza nominare schermi o app (se chiedi sul serio, dice la verità).
 - **Assistente più utile:** chiedi «volume a 50», «quanta batteria mi resta», «quanto spazio libero ho» o «apri il wifi» e Capri lo fa o risponde subito, anche in sequenza.
+- **Il tuo recap:** il tuo anno con Capri in slide, pronto da condividere: quanti giorni siamo insieme, quanto abbiamo parlato, a cosa abbiamo giocato e il tuo tipo. Aprilo da Novità, dalla campanella o dall'offerta dopo l'aggiornamento, e guarda anche «Come siamo cresciuti». Tutto resta sul tuo telefono.
 - **Più conversazioni:** ora puoi avere quante conversazioni vuoi con Capri, come in una chat con un’IA. Ognuna ha la sua cronologia e il suo contesto, così lei non mescola ciò che vi siete detti in una con l’altra. Tocca «💬» sopra la chat per crearne una nuova, cambiare, rinominare o eliminare. La tua chat di sempre diventa «Chat principale». Ciò che Capri sa di te (i tuoi gusti, la sua personalità) è lo stesso in tutte.
 - **Memoria:** Capri ricorda quando ti ha visto, ti saluta una sola volta dopo un’assenza e conserva la chat recente dopo il riavvio.
 - **Lettore:** vai direttamente al minuto desiderato inserendo il tempo (m:ss).

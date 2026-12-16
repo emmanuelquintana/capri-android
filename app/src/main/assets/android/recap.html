@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Tu recap</title>
+  <!-- Tu recap (1.16.0, PageActivity "recap"): your year with Capri in slides, to share. Logic: recap.js + recap-core.js -->
+  <link rel="stylesheet" href="../capri/src/renderer/styles/capri.css">
+  <link rel="stylesheet" href="recap.css">
+</head>
+<body>
+  <main id="recap" class="recap">
+    <div id="bars" class="bars" role="progressbar" aria-label="Tu recap"></div>
+    <header class="top">
+      <span class="brand">CAPRI</span>
+      <div class="tools">
+        <button id="voice" class="tool" type="button"></button>
+        <button id="pause" class="tool" type="button"></button>
+        <button id="close" class="tool" type="button"></button>
+      </div>
+    </header>
+    <section id="stage" class="stage"></section>
+    <section id="growth" class="growth" hidden></section>
+    <div id="notice" class="notice" hidden></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </main>
+  <script type="module" src="recap.js"></script>
+</body>
+</html>

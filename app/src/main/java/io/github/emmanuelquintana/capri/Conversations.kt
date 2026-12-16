@@ -98,6 +98,7 @@ object Conversations {
         o.getJSONArray("items").put(item(id, "", now, now))
         o.put("active", id)
         write(c, o)
+        Recap.bump(c, "convos") // (1.16.0) Tu recap
         tell(c, id, emptyList())
         id
     }

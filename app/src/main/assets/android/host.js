@@ -1973,12 +1973,12 @@ window.host = {
   launch: (item) => hack() && call('apps:launch', item).then(() => ({ ok: true }), (err) => ({ ok: false, error: err.message })),
   media: ask('apps:media', false),
   musicPick: (bond) => chooseMusic((op, data) => call('music:choice', { op, data }), bond),
-  musicRequest: (query, play) => call('music:request', { query, play }).catch(() => false),
+  musicRequest: (query, play) => call('music:request', { query, play }).then((ok) => { if (ok) send('recap:bump', { k: 'music' }); return ok; }).catch(() => false), // (1.16.0) Tu recap
   // (1.14.0, community: "YouTube Music y Apple Music") their app first (play from search, else its search page), then the web
   musicExternal: async (service, query) => {
     if (['ytmusic', 'applemusic', 'tidal', 'amazon'].includes(service)) {
       const ok = await call('music:app', { service, query: String(query || '') }).catch(() => false);
-      if (ok) return true;
+      if (ok) { send('recap:bump', { k: 'music' }); return true; } // (1.16.0) Tu recap
     }
     return call('music:external', { url: musicLink(service, query) }).then(Boolean, () => false);
   },

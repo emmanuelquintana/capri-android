@@ -1220,4 +1220,11 @@
     <string name="player_ytm_signin">Đăng nhập bằng Google</string>
     <string name="player_ytm_manual">Hoặc kết nối bằng Client ID Google của bạn (thủ công):</string>
     <string name="player_ytm_signed">Đã kết nối YouTube Music</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Tổng kết của bạn</string>
+    <string name="recap_card_how">Xem thời gian bạn đã dành cho Capri và chia sẻ nhé.</string>
+    <string name="recap_ask_title">Bạn muốn xem tổng kết không?</string>
+    <string name="recap_ask_how">Một năm với Capri dưới dạng slide để chia sẻ. Bạn có thể xem lại bất cứ lúc nào trong Tin mới.</string>
+    <string name="recap_yes">Có, cho mình xem</string>
+    <string name="recap_open_button">Xem tổng kết ›</string>
 </resources>

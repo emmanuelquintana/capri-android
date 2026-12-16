@@ -1242,4 +1242,11 @@
     <string name="player_ytm_signin">Войти через Google</string>
     <string name="player_ytm_manual">Или подключите со своим Google Client ID (вручную):</string>
     <string name="player_ytm_signed">YouTube Music подключён</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Твой рекап</string>
+    <string name="recap_card_how">Посмотри, сколько времени ты провёл с Capri, и поделись.</string>
+    <string name="recap_ask_title">Хочешь посмотреть свой рекап?</string>
+    <string name="recap_ask_how">Твой год с Capri в слайдах, чтобы поделиться. Смотреть можно сколько угодно в разделе «Новое».</string>
+    <string name="recap_yes">Да, показать</string>
+    <string name="recap_open_button">Открыть мой рекап ›</string>
 </resources>

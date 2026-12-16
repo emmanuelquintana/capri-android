@@ -20,6 +20,7 @@ import org.json.JSONObject
  * - "chatlog": your chat history with her (ChatLog.kt), to read again or empty.
  * - "games": games with her (assets/android/games.html): chess, minesweeper, 21, tic-tac-toe, ping pong, rock-paper-scissors.
  * - "neuro": her neurodanzas (1.11.0, Neuro.kt, assets/android/neuro.html), to watch and rate.
+ * - "recap": Tu recap (1.16.0, Recap.kt, assets/android/recap.html), your year with her in slides to share.
  * Only her own files are served; nothing here goes on the internet.
  */
 class PageActivity : Activity() {
@@ -70,6 +71,7 @@ class PageActivity : Activity() {
         web = view
         setContentView(Hud.clearOfBars(this, view))
         view.loadUrl("https://$HOST/android/$page.html")
+        if (page == "recap") Recap.markSeen(this) // (1.16.0) the campanita's card goes away once you've opened it
     }
 
     // (1.11.0, Emma: "cuando juegues en la app debe desaparecer la capri de encima, como opcional"): while
@@ -136,6 +138,7 @@ class PageActivity : Activity() {
         fun played(json: String) {
             val p = getSharedPreferences("games", Context.MODE_PRIVATE)
             p.edit().putString("last", json.take(400)).apply()
+            Recap.game(this@PageActivity, runCatching { org.json.JSONObject(json).optString("game") }.getOrDefault("")) // (1.16.0) Tu recap
         }
 
         /** (1.11.0) her neurodanzas, newest first; and you watched one (rated 1 to 3, or 0). */
@@ -209,6 +212,79 @@ class PageActivity : Activity() {
 
         @JavascriptInterface
         fun done() = runOnUiThread { finish() }
+
+        /** (1.16.0) Tu recap (recap.js): your numbers, the ones of this phone, and your name (for the slides). */
+        @JavascriptInterface
+        fun recapSnapshot(): String = Recap.snapshot(this@PageActivity).put("name", CapriSettings.name(this@PageActivity)).toString()
+
+        /** (1.16.0) One of her recorded phrases for the recap (eventId recap.* in her pack, CapriVoice.catalog), said now
+         *  if she's on. Returns the phrase's words (the page shows those), or "" when her pack has no such phrase: then the
+         *  page shows its own text, and nothing is said. */
+        @JavascriptInterface
+        fun recapSay(event: String, lang: String): String {
+            val c = this@PageActivity
+            val ears = CapriService.current?.ears ?: return ""
+            if (!Store(c).configFlag("speak", true)) return ""
+            val tag = CapriVoice.voiceLang(lang) ?: return ""
+            val list = runCatching { CapriVoice.catalog(c).optJSONArray(tag) }.getOrNull() ?: return ""
+            var clip: org.json.JSONObject? = null
+            for (i in 0 until list.length()) {
+                val o = list.optJSONObject(i) ?: continue
+                val e = o.optString("eventId")
+                if (e == event || e.startsWith("$event.")) { clip = o; break }
+            }
+            val found = clip ?: return ""
+            val text = found.optString("text")
+            if (text.isEmpty()) return ""
+            ears.say(text, lang, org.json.JSONObject().put("id", "recap").put("kind", "event").put("clip", found.optString("id")))
+            return text
+        }
+
+        /** (1.16.0) Her voice stops (the recap is closed, or its voice is turned off). */
+        @JavascriptInterface
+        fun recapHush() { CapriService.current?.ears?.hushVoice("") }
+
+        /** (1.16.0) Your name, said with the cloud voice (Fish) only when that's the voice her answers use; else nothing. */
+        @JavascriptInterface
+        fun recapName(name: String, lang: String): Boolean {
+            val c = this@PageActivity
+            val ears = CapriService.current?.ears ?: return false
+            if (name.isBlank() || !Store(c).configFlag("speak", true)) return false
+            if (CapriVoice.answerEngine(c, lang) != FishVoice.ID) return false
+            ears.say(name.take(40), lang, org.json.JSONObject().put("id", "recap-name").put("kind", "answer"))
+            return true
+        }
+
+        /** (1.16.0) «TikTok», «Instagram», «WhatsApp», «X» or «Más…»: the picture (base64 PNG) to that app, or the share sheet. */
+        @JavascriptInterface
+        fun recapShare(target: String, png: String, text: String): Boolean {
+            val c = this@PageActivity
+            val bytes = runCatching { android.util.Base64.decode(png, android.util.Base64.DEFAULT) }.getOrNull() ?: return false
+            runOnUiThread {
+                (getSystemService(android.content.ClipboardManager::class.java))?.setPrimaryClip(android.content.ClipData.newPlainText("Capri", text))
+                Recap.share(c, target, bytes, text)
+            }
+            return true
+        }
+
+        /** (1.16.0) The text of the share to the clipboard (the «Copiar @» button and the caption). */
+        @JavascriptInterface
+        fun recapCopy(text: String): Boolean = runCatching {
+            runOnUiThread { getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Capri", text)) }
+            true
+        }.getOrDefault(false)
+
+        /** (1.16.0) «Guardar imagen»: the picture (base64 PNG) to Downloads. */
+        @JavascriptInterface
+        fun recapSave(png: String): Boolean {
+            val bytes = runCatching { android.util.Base64.decode(png, android.util.Base64.DEFAULT) }.getOrNull() ?: return false
+            val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.US).format(java.util.Date())
+            return Recap.saveImage(this@PageActivity, bytes, "capri-recap-$stamp.png")
+        }
+
+        /** (1.16.0) Emma's TikTok or Instagram, or her Discord (Recap.LINKS only). */
+        @JavascriptInterface
+        fun recapOpen(which: String): Boolean = Recap.open(this@PageActivity, which)
     }
 
     companion object {
@@ -217,7 +293,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null

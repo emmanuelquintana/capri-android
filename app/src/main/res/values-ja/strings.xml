@@ -1220,4 +1220,11 @@
     <string name="player_ytm_signin">Googleでログイン</string>
     <string name="player_ytm_manual">または自分のGoogleクライアントIDで接続（手動）：</string>
     <string name="player_ytm_signed">YouTube Musicに接続しました</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">あなたのリキャップ</string>
+    <string name="recap_card_how">Capriと過ごした時間を見て、シェアしよう。</string>
+    <string name="recap_ask_title">リキャップを見ますか？</string>
+    <string name="recap_ask_how">Capriと過ごした一年をスライドで。いつでも「新着」から見返せます。</string>
+    <string name="recap_yes">はい、見せて</string>
+    <string name="recap_open_button">リキャップを見る ›</string>
 </resources>

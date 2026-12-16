@@ -1249,4 +1249,11 @@
     <string name="player_ytm_signin">Iniciar sesión con Google</string>
     <string name="player_ytm_manual">O conecta con tu propio Client ID de Google (manual):</string>
     <string name="player_ytm_signed">YouTube Music conectado</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Tu recap</string>
+    <string name="recap_card_how">Mira tu tiempo con Capri y compártelo.</string>
+    <string name="recap_ask_title">¿Quieres ver tu recap?</string>
+    <string name="recap_ask_how">Tu año con Capri en diapositivas para compartir. Puedes volver a verlo cuando quieras, en Novedades.</string>
+    <string name="recap_yes">Sí, verlo</string>
+    <string name="recap_open_button">Ver mi recap ›</string>
 </resources>
