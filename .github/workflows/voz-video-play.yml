@@ -1,6 +1,8 @@
 name: Voz del video de Google Play
 
-# Narración con la voz de Capri (Fish Audio) para el video «Capri llegó a Google Play». Solo sube un artefacto, no publica nada.
+# Narración con la voz de Capri (Fish Audio) para el video «Capri llegó a Google Play». No publica nada.
+# Paso 2: toma el artefacto de la corrida que ya generó las frases (no vuelve a pedirlas a Fish Audio)
+# y lo guarda en esta rama como FLAC, para poder bajarlo con git.
 
 on:
   push:
@@ -8,24 +10,32 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  actions: read
 
 jobs:
-  voz:
+  guardar:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
-      - run: pip install -q faster-whisper
-      - name: Frases
-        env:
-          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
-          WHISPER: small
-        run: python3 -u tools/video/voz_play.py out
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/download-artifact@v4
         with:
           name: voz-video-play
           path: out
-          retention-days: 7
+          run-id: 50128945387
+          github-token: ${{ github.token }}
+      - name: Guardar en la rama
+        run: |
+          mkdir -p tools/video/voz
+          cp out/informe.txt tools/video/voz/
+          for d in es-MX en-US; do
+            mkdir -p tools/video/voz/$d
+            for f in out/$d/*.wav; do ffmpeg -v error -y -i "$f" -c:a flac "tools/video/voz/$d/$(basename "${f%.wav}").flac"; done
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/video/voz
+          git commit -m "Voz del video de Google Play (FLAC)"
+          git push
