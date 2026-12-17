@@ -7,6 +7,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **🛠 Bugs fixed**
 - **Chat:** Capri no longer stops answering or leaves the chat stuck after updating. If an answer gets stuck, she tells you and your next message goes through.
 - **Music:** playing a song no longer freezes everything else while the music app wakes up.
+- **Connecting your AI:** a good key is no longer rejected with «That didn’t work» because one model was slow or busy; it is only rejected when the service says the key is wrong.
 
 ## 1.16.0
 

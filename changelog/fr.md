@@ -7,6 +7,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **🛠 Bugs corrigés**
 - **Chat :** Capri ne reste plus sans répondre et ne bloque plus le chat après une mise à jour. Si une réponse se bloque, elle te prévient et ton message suivant passe.
 - **Musique :** lancer une chanson ne fige plus le reste pendant que l’app de musique se réveille.
+- **Connecter ton IA :** une bonne clé n’est plus refusée avec « Ça n’a pas marché » parce qu’un modèle était lent ou occupé ; elle n’est refusée que si le service dit que la clé est fausse.
 
 ## 1.16.0
 

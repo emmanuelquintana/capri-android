@@ -7,6 +7,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **🛠 Errori corretti**
 - **Chat:** dopo l’aggiornamento Capri non resta più senza rispondere e non blocca la chat. Se una risposta si blocca, te lo dice e il messaggio successivo parte.
 - **Musica:** mettere una canzone non blocca più tutto il resto mentre l’app di musica si avvia.
+- **Collegare la tua IA:** una chiave valida non viene più rifiutata con «Non ha funzionato» perché un modello era lento o occupato; viene rifiutata solo se il servizio dice che la chiave è sbagliata.
 
 ## 1.16.0
 

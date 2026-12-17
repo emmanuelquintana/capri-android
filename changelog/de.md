@@ -7,6 +7,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **🛠 Behobene Fehler**
 - **Chat:** Capri antwortet nach dem Update wieder und der Chat hängt nicht mehr fest. Bleibt eine Antwort stecken, sagt sie es dir und deine nächste Nachricht geht durch.
 - **Musik:** Ein Lied abzuspielen friert nicht mehr alles andere ein, während die Musik-App aufwacht.
+- **KI verbinden:** Ein guter Schlüssel wird nicht mehr mit «Hat nicht geklappt» abgelehnt, nur weil ein Modell langsam oder ausgelastet war; abgelehnt wird er nur, wenn der Dienst sagt, dass der Schlüssel falsch ist.
 
 ## 1.16.0
 
