@@ -1,0 +1,31 @@
+name: Voz del video de Google Play
+
+# Narración con la voz de Capri (Fish Audio) para el video «Capri llegó a Google Play». Solo sube un artefacto, no publica nada.
+
+on:
+  push:
+    branches: [claude/voz-video-play]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: pip install -q faster-whisper
+      - name: Frases
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          WHISPER: small
+        run: python3 -u tools/video/voz_play.py out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voz-video-play
+          path: out
+          retention-days: 7
