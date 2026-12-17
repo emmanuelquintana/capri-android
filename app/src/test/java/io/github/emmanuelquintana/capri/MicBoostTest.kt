@@ -47,4 +47,15 @@ class MicBoostTest {
         boost.apply(b, b.size)
         assertTrue(b.all { it in Short.MIN_VALUE..Short.MAX_VALUE })
     }
+
+    @Test fun gainIsHeldThroughSilence() {
+        val boost = MicBoost()
+        repeat(80) { val b = tone(250.0); boost.apply(b, b.size) }
+        val learned = boost.gain
+        repeat(400) { val b = tone(5.0); boost.apply(b, b.size) } // 40 s of a quiet room
+        assertTrue("held ${boost.gain} of $learned", boost.gain > learned * 0.8)
+        val first = tone(250.0)
+        boost.apply(first, first.size)
+        assertTrue("first words ${rmsOf(first)}", rmsOf(first) > 1000)
+    }
 }

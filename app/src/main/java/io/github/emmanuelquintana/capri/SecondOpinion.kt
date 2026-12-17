@@ -24,6 +24,10 @@ class SecondOpinion(private val context: Context, private val language: () -> St
     private val main = Handler(Looper.getMainLooper())
     private var busy = false
     private var broken = 0
+    /** Epoch millis until which the phone's recognizer is skipped (after 3 failures in a row). */
+    @Volatile private var pausedUntil = 0L
+    /** True once any phone recognition has finished: the recognizer is warm, so the wait can be shorter. */
+    private var warmed = false
     private class Turn {
         val timer = Any()
         @Volatile var cloud: CloudEar.Request? = null
@@ -98,7 +102,7 @@ class SecondOpinion(private val context: Context, private val language: () -> St
 
     private fun askPhone(turn: Turn, pcm: ByteArray, offline: String, done: (List<String>) -> Unit) {
         if (active !== turn) return
-        if (Build.VERSION.SDK_INT < 33 || busy || broken >= 3 || pcm.size < SAMPLE * 2 / 2 ||
+        if (Build.VERSION.SDK_INT < 33 || busy || System.currentTimeMillis() < pausedUntil || pcm.size < SAMPLE * 2 / 2 ||
             !runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)) {
             return finish(turn, listOf(offline), done)
         }
@@ -115,7 +119,14 @@ class SecondOpinion(private val context: Context, private val language: () -> St
         fun finishPhone(list: List<String>, ok: Boolean) {
             if (finished || active !== turn) return
             finished = true
+            warmed = true
             broken = if (ok) 0 else broken + 1
+            if (!ok && broken >= 3) {
+                // pause for a while instead of giving up for good; one more failure after the pause pauses again
+                pausedUntil = System.currentTimeMillis() + 5 * 60_000L
+                broken = 2
+                Diag.add("W", "ears: second opinion paused 5 min (the phone's recognizer failed 3 times)")
+            }
             finish(turn, list, done)
         }
         main.post {
@@ -139,7 +150,8 @@ class SecondOpinion(private val context: Context, private val language: () -> St
                 r.setRecognitionListener(object : RecognitionListener {
                     override fun onResults(results: Bundle?) {
                         val words = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty().filter { it.isNotBlank() }
-                        if (words.isEmpty()) return finishPhone(listOf(offline), false)
+                        // an empty result means the recognizer worked and nothing was said
+                        if (words.isEmpty()) return finishPhone(listOf(offline), true)
                         val named = Ears.namedIn(offline)
                         // her name from the offline listener stays when the better one wrote something else over it
                         val better = words.map { if (named && !Ears.namedIn(it)) "Capri, $it" else it }
@@ -172,12 +184,15 @@ class SecondOpinion(private val context: Context, private val language: () -> St
             }
         }
         // the offline text, if the better one takes too long
-        main.postAtTime({ finishPhone(listOf(offline), false) }, turn.timer, android.os.SystemClock.uptimeMillis() + WAIT_MS)
+        val waitMs = if (warmed) WAIT_MS else WAIT_MS_COLD
+        main.postAtTime({ finishPhone(listOf(offline), false) }, turn.timer, android.os.SystemClock.uptimeMillis() + waitMs)
     }
 
     private companion object {
         const val SAMPLE = 16000
         const val WAIT_MS = 3500L
+        /** The first on-device recognizer use after process start is slow. */
+        const val WAIT_MS_COLD = 6500L
         const val CLOUD_WAIT_MS = 5000L
     }
 }

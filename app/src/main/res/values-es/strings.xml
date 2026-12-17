@@ -140,6 +140,8 @@
     <string name="voice_nomic">Sin permiso de micrófono: dáselo en Permisos.</string>
     <string name="voice_recmic">Yo ya tengo el micrófono, pero la app de voz de tu teléfono no. Dale permiso de micrófono en Ajustes › Apps › Google (o el servicio de voz de Huawei).</string>
     <string name="voice_screenoff">Descansando: la pantalla está apagada.</string>
+    <string name="voice_rest">Descansando: el teléfono está muy caliente o con muy poca batería.</string>
+    <string name="voice_saver">Descansando: modo ahorro de batería.</string>
     <string name="voice_norecognizer">El reconocimiento de voz local no está disponible en este teléfono.</string>
     <string name="voice_needmodel">Conéctate a Wi-Fi para descargar el modelo local de escucha o pulsa el botón de descarga de abajo para usar tu conexión actual.</string>
     <string name="voice_error">Falló el reconocedor de voz (error %1$s). Reintentando…</string>

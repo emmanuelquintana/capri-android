@@ -439,7 +439,10 @@ const HELP_ASK = /^(?:qu[ée] (?:puedes|sabes) hacer|ayuda|comandos|what can you
 const NAME = /^.*?(?<![\p{L}])(?:[ck]a ?[pb]r[iíy]s?|[ck]a[pb][ií]|ка[пб]р[иы]|ка[пб]и|カプリ|かぷり)(?![\p{L}])[\s,.!?:、。！？]*/iu;
 
 let busy = 0;
-let turns = 0; // (1.11.0) each request of yours: an answer to an older one stays silent
+let lastHeard = '';
+let lastHeardAt = 0;
+let turns = 0;
+let lastVoiceId = ''; // the spoken answer of the latest AI question (chatvoice.js streams it) // (1.11.0) each request of yours: an answer to an older one stays silent
 
 // (1.12.0, community: "cuando le pido a Capri que haga algo sin decir su nombre, no lo hace… podría decir «di mi
 // nombre primero»") something that sounded like a request, without her name (Ears.kt): she says how, now and then
@@ -455,15 +458,21 @@ export function listen({ toggleVisible, visible }) {
     send('voice:say', { id: `hint-${hinted}`, kind: 'answer', text: line, lang: LOCALES[lang] });
   });
   on('capri:heard', (heard) => {
-    // one at a time, but never stuck on one that never finished
-    if (!window.dev || (busy && Date.now() - busy < 20000)) return;
+    // a new request supersedes the one still running (handle() ignores answers of older turns);
+    // only an accidental duplicate of the same text within 3 seconds is ignored
+    const said = String(heard?.text || '').trim().toLowerCase();
+    if (!window.dev) return;
+    if (busy && said && said === lastHeard && Date.now() - lastHeardAt < 3000) return;
+    lastHeard = said;
+    lastHeardAt = Date.now();
     busy = Date.now();
+    const mine = busy;
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
     window.dev.voicelines?.stop(); // (1.11.0) whatever she was still saying: you're talking now
     window.dev.chatVoice?.warm?.(); // (1.11.8) her voice starts loading while she works out her answer
     handle(pickHeard(heard), { toggleVisible, visible })
       .catch((err) => console.error('[capri] voice', err))
-      .finally(() => { busy = 0; });
+      .finally(() => { if (busy === mine) busy = 0; }); // only the latest request clears it
   });
 }
 
@@ -861,7 +870,11 @@ async function handle(text, { toggleVisible, visible }) {
   }
 
   // anything else: a question for her AI, answered short, to be said out loud
-  const status = await window.host.chatStatus().catch(() => ({ ok: false }));
+  // a slow or offline model-list fetch must not send a spoken question to the setup screen
+  const status = await Promise.race([
+    window.host.chatStatus().catch(() => ({ ok: false })),
+    new Promise((r) => setTimeout(() => r({ ok: true, late: true }), 3000)),
+  ]);
   if (!status.ok) return chat.start(); // nothing to talk with yet: her setup
   panel.say({ kind: 'info', face: 'aside', line: t.thinking, quote: text, hold: null });
   const id = Date.now();
@@ -877,11 +890,17 @@ async function handle(text, { toggleVisible, visible }) {
   // (Emma: the panel stayed on «…» forever) no answer in 40 s: a failure, and the panel says so
   let guard;
   const timedOut = new Promise((r) => { guard = setTimeout(() => r({ ok: false, error: 'timeout' }), 40000); });
+  // (1.16.x, «tarda en contestar») her voice starts on the first finished sentence while her AI is still writing (chatvoice.js
+  // follow), as in her chat; a newer request closes the one before
+  const voiceId = `answer-${turn}`;
+  if (lastVoiceId && lastVoiceId !== voiceId) dev.chatVoice?.end?.(lastVoiceId);
+  lastVoiceId = voiceId;
+  dev.chatVoice?.follow?.(id, voiceId);
   const res = await Promise.race([
     window.host.chatSend({ id, messages }).catch((err) => ({ ok: false, error: err.message })),
     timedOut,
   ]).finally(() => { clearTimeout(guard); waits.forEach(clearTimeout); });
-  if (!res?.ok) return answer(t.failed, 'wide');
+  if (!res?.ok) { dev.chatVoice?.end?.(voiceId); return answer(t.failed, 'wide'); }
   // (1.14.0) what her AI turned on or off at home with its tag: done (clean() drops the tag from what's said)
   const acted = house ? await dev.home.fromAnswer(res.text).catch(() => null) : null;
   if (acted?.line) return answer(acted.line, acted.face);
@@ -889,7 +908,12 @@ async function handle(text, { toggleVisible, visible }) {
   chat.history.push({ role: 'user', content: text });
   window.dev.chatVoiceSkip = true; // (said by answer(), not again by chatvoice.js)
   try { chat.remember({ role: 'assistant', content: said }); } finally { window.dev.chatVoiceSkip = false; }
-  answer(said, mood(said));
+  // the panel now; her voice: what's left of it after the sentences already being said (or all of it, when none were)
+  answer(said, mood(said), text, false);
+  if (turn === turns) {
+    const line = spoken(said);
+    if (!dev.chatVoice?.say?.(line, voiceId)) send('voice:say', { id: voiceId, kind: 'answer', text: line, lang: locale });
+  } else dev.chatVoice?.end?.(voiceId);
 }
 
 const WEATHER_SEARCH = { es: 'clima hoy', en: 'weather today', fr: 'météo aujourd’hui', pt: 'previsão do tempo hoje', ru: 'погода сегодня', vi: 'thời tiết hôm nay', ja: '今日の天気', de: 'Wetter heute', it: 'meteo oggi' };

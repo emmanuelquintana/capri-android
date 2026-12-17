@@ -339,6 +339,9 @@ class Ears(private val service: CapriService) {
         main.postDelayed(go, 800)
     }
 
+    /** True while the rest note is written in the log, so it is written once per rest. */
+    private var restNoted = false
+
     fun update() = main.post {
         val pm = service.getSystemService(PowerManager::class.java)!!
         // The always-listening fallback must never send environmental audio to a network provider.
@@ -348,7 +351,11 @@ class Ears(private val service: CapriService) {
         // (el teléfono muy caliente, o con poca batería y sin cargar: los oídos pasivos descansan; con calor moderado siguen)
         val cs = CapriService.current
         val rest = (cs?.thermal ?: 0) >= PowerManager.THERMAL_STATUS_SEVERE ||
-            ((cs?.batteryPercent ?: -1) in 0..15 && cs?.batteryCharging == false)
+            ((cs?.batteryPercent ?: -1) in 0..8 && cs?.batteryCharging == false)
+        if (rest && !restNoted) {
+            restNoted = true
+            Diag.add("I", "ears: resting (phone very hot or battery at ${cs?.batteryPercent}% and not charging)")
+        } else if (!rest) restNoted = false
         val should = enabled(service) && allowed(service) && pm.isInteractive && (platformRecognizer || offlineRecognizer || !passive.broken) && !CapriService.gamer && !CapriService.saving && !held && !rest
         status = when {
             !enabled(service) -> ""
@@ -357,7 +364,7 @@ class Ears(private val service: CapriService) {
             !pm.isInteractive -> "screenoff"
             CapriService.gamer -> "gamer"
             CapriService.saving -> "saver"
-            rest -> "" // (sin texto: ni escucha ni dice por qué)
+            rest -> "rest" // (her ears rest: the app says why)
             else -> status
         }
         if (should == wanted) return@post
@@ -429,6 +436,7 @@ class Ears(private val service: CapriService) {
         // a call, a voice note, another app recording: the mic is theirs
         val audio = service.getSystemService(AudioManager::class.java)!!
         if (audio.mode != AudioManager.MODE_NORMAL || MicGuard.busy(service) || (!passive.on && passive.othersNeedMic())) {
+            if (status != "busy") Diag.add("I", "ears: mic busy (audio mode ${audio.mode}, guard '${MicGuard.reason(service)}')")
             status = "busy"
             passive.stop()
             return next(5000)
@@ -1281,6 +1289,22 @@ class Ears(private val service: CapriService) {
         /** A name without a command should open the follow-up without a second inference. */
         fun onlyName(s: String): Boolean {
             return RecognitionGate.isNameOnly(plain(s), NAME)
+        }
+
+        private val SHORT_COMMAND = Regex("^(?:reproduce|pon|ponme|pausa|pausar|continua|siguiente|anterior|sube|baja|apaga|enciende|prende|abre|llama|silencio|que hora|play|pause|next|previous|open|call|turn|volume|mute|stop|what time)\\b")
+        private val OPEN_ENDING = Regex("\\b(?:y|a|de|del|el|la|los|las|que|con|para|mi|un|una|en|por|and|to|the|of|my|a|an|on|for|with)$")
+
+        /**
+         * (1.16.x, Emma: "respuestas rápidas") her name and a SHORT, known command (≤ 6 words, starting with one of her command verbs and
+         * not ending on a connector: "Capri, pon música", "Capri, sube el volumen"). Its end can be called sooner than free speech
+         * ([WakeWord] quick pause): a pause in the middle of a long request must still wait.
+         */
+        fun shortCommand(s: String): Boolean {
+            val p = plain(s)
+            val m = NAME.find(p) ?: return false
+            val rest = p.substring(m.range.last + 1).trim(' ', ',', '.', '!', '?')
+            val words = rest.split(Regex("\\s+")).filter { it.isNotEmpty() }
+            return words.size in 1..6 && SHORT_COMMAND.containsMatchIn(rest) && !OPEN_ENDING.containsMatchIn(rest)
         }
 
         private fun plain(s: String) = java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")

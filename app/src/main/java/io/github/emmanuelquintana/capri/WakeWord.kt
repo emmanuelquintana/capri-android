@@ -172,6 +172,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             // (1.13.4, community: "se come media frase") not so quick any more: somebody thinking in the middle of a request
             // (1.2 s of quiet) must not lose the rest of it
             val quickPause = when (Store(context).configString("voicePace")) { "slow" -> 20; "fast" -> 14; else -> 16 }
+            val snappyPause = when (Store(context).configString("voicePace")) { "slow" -> 14; "fast" -> 8; else -> 10 }
             val fragments = StringBuilder()
             var start = 0L
             var recognizedName = false
@@ -266,7 +267,9 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 hush = if (sound) 0 else hush + 1
                 val now = android.os.SystemClock.elapsedRealtime()
                 val complete = fragments.isNotEmpty() && Ears.namedIn(fragments.toString()) && fragments.trim().split(Regex("\\s+")).size >= 4
-                if (hush > (if (complete) quickPause else endPause) || (start > 0 && now - start > 18_000)) {
+                // (1.16.x) a short, known command ("Capri, pon música") is over sooner than free speech
+                val snappy = fragments.isNotEmpty() && Ears.shortCommand(fragments.toString())
+                if (hush > (if (snappy) snappyPause else if (complete) quickPause else endPause) || (start > 0 && now - start > 18_000)) {
                     if (feeding) collect(JSONObject(rec.finalResult))
                     feeding = false
                     deliver()
