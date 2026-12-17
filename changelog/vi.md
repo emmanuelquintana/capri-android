@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.3
+
+- **🛠 Lỗi đã sửa**
+- **AI riêng của bạn (Gemini, Groq…):** nếu mô hình hết hạn mức, Capri thử thêm các mô hình khác của cùng khóa trước khi bỏ cuộc, và AI miễn phí không còn chiếm lượt của AI bạn nữa. Nếu thật sự không ai trả lời được, cô ấy sẽ nói AI nào đang quá tải thay vì đổ cho AI miễn phí.
+
 ## 1.16.1
 
 - **🛠 Lỗi đã sửa**

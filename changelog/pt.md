@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.3
+
+- **🛠 Erros corrigidos**
+- **Sua própria IA (Gemini, Groq…):** se o seu modelo ficar sem cota, a Capri tenta mais modelos da mesma chave antes de desistir, e a IA grátis não toma mais a vez da sua IA. Se ninguém conseguir responder mesmo, ela diz qual IA está sobrecarregada em vez de culpar a IA grátis.
+
 ## 1.16.1
 
 - **🛠 Erros corrigidos**

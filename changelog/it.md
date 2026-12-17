@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.3
+
+- **🛠 Errori corretti**
+- **La tua IA (Gemini, Groq…):** se il tuo modello finisce la quota, Capri prova altri modelli della stessa chiave prima di arrendersi, e l’IA gratuita non ruba più il turno alla tua IA. Se davvero nessuno può rispondere, ti dice quale IA è sovraccarica invece di dare la colpa all’IA gratuita.
+
 ## 1.16.1
 
 - **🛠 Errori corretti**

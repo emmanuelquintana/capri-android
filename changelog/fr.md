@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.3
+
+- **🛠 Bugs corrigés**
+- **Ta propre IA (Gemini, Groq…) :** si ton modèle n’a plus de quota, Capri essaie d’autres modèles de ta même clé avant d’abandonner, et l’IA gratuite ne prend plus le tour de ton IA. Si vraiment personne ne peut répondre, elle te dit quelle IA est saturée au lieu d’accuser l’IA gratuite.
+
 ## 1.16.1
 
 - **🛠 Bugs corrigés**

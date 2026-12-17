@@ -595,7 +595,8 @@ async function chatWithFallback(c, messages, sendDelta, signal, streamed) {
         const text = await inLane(id, () => llm.chat(id, conf, { model, messages }, sendDelta, inner.signal));
         send('log', { level: 'W', text: `${c.provider} busy: ${id} (${model}) answered instead` });
         announceFallback(c.provider);
-        if (!err.skipped) swamped = { provider: c.provider, until: Date.now() + SWAMPED_MS, by: id };
+        // (1.16.3) the free AI answering once never puts your own AI aside: it's the shared, slower one
+        if (!err.skipped && id !== 'pollinations') swamped = { provider: c.provider, until: Date.now() + SWAMPED_MS, by: id };
         return text;
       } catch (e) {
         if (signal.aborted || streamed()) throw e;
@@ -698,7 +699,9 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       const ranked = c.provider === 'ollama' ? chatModels || [] : rankModels(chatModels || []);
       const fresh = (m) => !tried.has(m) && !isTired(m);
       const next = ranked.find((m) => fresh(m) && !ollama.isCloud(m)) || ranked.find(fresh);
-      if (!next || tried.size >= 2) throw err; // (1.12.0: 3 → 2, then another AI)
+      // (1.16.3, Emma: «tengo mi Gemini y dice IA gratis saturada») with your own key, up to 4 of its models
+      // when they're out of quota (each Gemini model has its own), before another AI; a slow one, 2 as before
+      if (!next || tried.size >= (c.provider !== 'pollinations' && !stuck ? 4 : 2)) throw err;
       model = next;
       busy = 0;
     } finally {
@@ -908,6 +911,25 @@ function providerError(message) {
   if (/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|permission|forbidden|access denied/i.test(raw)) return t.key;
   return t.other;
 }
+// (1.16.3) busy with your own AI: said as that AI, never as «the free AI is busy»
+const BUSY_MINE = {
+  es: (ai) => `${ai} está saturado ahora mismo y ninguna otra IA alcanzó a responder. Espera unos segundos y vuelve a intentarlo. Si pasa seguido, en Ajustes › IA puedes elegir otro modelo o poner otra clave.`,
+  en: (ai) => `${ai} is overloaded right now and no other AI managed to answer. Wait a few seconds and try again. If it keeps happening, pick another model or add another key in Settings › AI.`,
+  fr: (ai) => `${ai} est saturé en ce moment et aucune autre IA n’a pu répondre. Attends quelques secondes et réessaie. Si ça arrive souvent, choisis un autre modèle ou ajoute une autre clé dans Réglages › IA.`,
+  pt: (ai) => `${ai} está sobrecarregado agora e nenhuma outra IA conseguiu responder. Espere alguns segundos e tente de novo. Se acontecer sempre, escolha outro modelo ou coloque outra chave em Ajustes › IA.`,
+  ru: (ai) => `${ai} сейчас перегружен, и другой ИИ не успел ответить. Подожди несколько секунд и попробуй снова. Если это часто, выбери другую модель или добавь другой ключ в Настройки › ИИ.`,
+  vi: (ai) => `${ai} đang quá tải và không AI nào khác kịp trả lời. Hãy đợi vài giây rồi thử lại. Nếu xảy ra thường xuyên, hãy chọn mô hình khác hoặc thêm khóa khác trong Cài đặt › AI.`,
+  ja: (ai) => `${ai}は今混み合っていて、ほかのAIも返事できませんでした。数秒待ってからもう一度試してね。よく起きるなら、設定 › AI で別のモデルを選ぶか、別のキーを追加してね。`,
+  de: (ai) => `${ai} ist gerade überlastet und keine andere KI konnte antworten. Warte ein paar Sekunden und versuch es erneut. Wenn das öfter passiert, wähle unter Einstellungen › KI ein anderes Modell oder füge einen weiteren Schlüssel hinzu.`,
+  it: (ai) => `${ai} è sovraccarico in questo momento e nessun’altra IA è riuscita a rispondere. Aspetta qualche secondo e riprova. Se succede spesso, scegli un altro modello o aggiungi un’altra chiave in Impostazioni › IA.`,
+};
+function busyText(provider) {
+  if (!provider || provider === 'pollinations') return null;
+  const lang = resolveLang(cfg.lang);
+  const name = llm.PROVIDERS[provider]?.label || provider;
+  return (BUSY_MINE[lang] || BUSY_MINE.en)(name);
+}
+
 function friendly(message) {
   const raw = String(message || '');
   send('log', { level: 'W', text: `AI: ${raw.slice(0, 300)}` });
@@ -1799,10 +1821,11 @@ window.host = {
         send('log', { level: 'W', text: 'AI: her answer stopped coming halfway; kept what was written' });
         return { ok: true, text: written, cut: true };
       }
-      if (stalled) return { ok: false, error: friendly('timeout'), code: 'busy' };
+      if (stalled) return { ok: false, error: friendly('timeout'), code: 'busy', busyText: busyText(cfg.provider) };
       // (1.16.x) the AI refused the length of what was sent (a long message or file): said as that, never as a generic failure
       const tooLong = /context length|context window|maximum context|too many tokens|prompt is too long|input is too long|reduce the length|token limit/i.test(String(err?.message || ''));
-      return { ok: false, error: abort.signal.aborted ? 'stopped' : friendly(err.message), code: tooLong ? 'too_long' : err.code || null };
+      const code = tooLong ? 'too_long' : err.code || null;
+      return { ok: false, error: abort.signal.aborted ? 'stopped' : friendly(err.message), code, busyText: code === 'busy' ? busyText(cfg.provider) : null };
     } finally {
       clearInterval(watch);
       chats.delete(id);

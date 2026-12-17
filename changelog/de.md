@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.3
+
+- **🛠 Behobene Fehler**
+- **Deine eigene KI (Gemini, Groq…):** Wenn dein Modell sein Kontingent aufgebraucht hat, probiert Capri weitere Modelle mit demselben Schlüssel, bevor sie aufgibt, und die kostenlose KI nimmt deiner KI nicht mehr den Platz weg. Wenn wirklich keine antworten kann, sagt sie dir, welche KI überlastet ist, statt der kostenlosen KI die Schuld zu geben.
+
 ## 1.16.1
 
 - **🛠 Behobene Fehler**

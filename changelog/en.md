@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.3
+
+- **🛠 Bugs fixed**
+- **Your own AI (Gemini, Groq…):** if your model runs out of quota, Capri tries more models of your same key before giving up, and the free AI no longer takes your AI’s turn. If really nobody can answer, she tells you which AI is overloaded instead of blaming the free AI.
+
 ## 1.16.1
 
 - **🛠 Bugs fixed**
