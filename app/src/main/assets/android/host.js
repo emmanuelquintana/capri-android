@@ -13,6 +13,7 @@ import { chooseMusic } from '../capri/src/renderer/js/music-choice.js';
 import './compat.js'; // (first: what an old WebView lacks, before anything uses it)
 import { call, send, on, emit } from './native.js';
 import { nativeFetch } from './fetch.js';
+import { freeChat, freeSees as freeCanSee, FREE_MODEL, FREE_WARM_URL } from './free-ai.js'; // (1.16.2) «IA gratis»: several free AIs taking turns
 import { load, env, electron } from './cjs.js';
 import './upstream/ollama.js';
 import './upstream/llm.js';
@@ -73,6 +74,16 @@ import { focusMode } from './focus.js'; // (Agenda.kt) a focus block of your act
 import { watchGpu } from './gpu.js'; // (before app.js builds her: her picture kept alive, 2D without WebGL)
 
 const llm = load('llm');
+// (1.16.2) «IA gratis» (id 'pollinations', kept so your settings carry over) is several free AIs that take
+// turns (free-ai.js): every chat, look, note and backup that asks it goes there, and it has one «model».
+{
+  const chat = llm.chat;
+  const models = llm.models;
+  llm.chat = (id, conf, req, onDelta, signal) => (id === 'pollinations'
+    ? freeChat(nativeFetch, req.messages, onDelta || (() => {}), signal, { log: (text) => send('log', { level: 'W', text }) })
+    : chat(id, conf, req, onDelta, signal));
+  llm.models = (id, conf) => (id === 'pollinations' ? Promise.resolve([FREE_MODEL]) : models(id, conf));
+}
 // NVIDIA's (build.nvidia.com): a free key and many models to choose from. The desktop doesn't have
 // it, so it's added here (llm.js talks to any OpenAI-style server the same way).
 llm.PROVIDERS.nvidia ??= { label: 'NVIDIA', url: 'https://integrate.api.nvidia.com/v1', env: 'NVIDIA_API_KEY' };
@@ -404,6 +415,8 @@ function warmLink(provider = cfg.provider) {
   if (!p?.url || p.local || provider === 'custom') return;
   if (Date.now() - (linkUsed.get(provider) || 0) < KEEP_LINK) return;
   linkUsed.set(provider, Date.now());
+  // (1.16.2) the free AI's first one (free-ai.js), not Pollinations
+  if (provider === 'pollinations') return nativeFetch(FREE_WARM_URL, { method: 'HEAD', signal: AbortSignal.timeout(8000) }).then((r) => r.text()).catch(noop);
   llmConfig().then((conf) => {
     const key = conf.apiKeys?.[provider];
     return nativeFetch(p.modelsUrl || `${p.url}/models`, {
@@ -447,12 +460,9 @@ async function swapKey(c, used, err) {
 
 // (1.11.8) the free online AI takes one request at a time per phone ("Your previous request is still
 // running"): hers go one after the other, never two at once (the second was turned down, and her chat stuck)
-let freeLane = Promise.resolve();
+// (1.16.2) the free AIs take turns now (free-ai.js), and the one that takes one ask at a time is kept to it there
 function inLane(provider, run) {
-  if (provider !== 'pollinations') return run();
-  const go = freeLane.then(run, run);
-  freeLane = go.catch(noop);
-  return go;
+  return run();
 }
 
 // The provider's models, kept a while: asked of the server every time her chat opened, a slow
@@ -502,14 +512,14 @@ function refreshCloud(force = false) {
 // (the free online one is slow on long messages: it gets longer)
 // (1.9.0: 40 → 25 s, and 80 → 60 s for the free one, which holds a message up to 45 s for its turn)
 const FIRST_WORD_MS = 20000; // (1.12.0: 25 → 20 s, "tarda mucho en responder")
-const FIRST_WORD_FREE_MS = 60000;
+const FIRST_WORD_FREE_MS = 45000; // (1.16.2: 60 → 45 s; each free AI gets 12 s, then the next)
 
 // Models that ran out for now (429: too many asks a minute, or the free quota of the day, as
 // Gemini's free keys do after a few dozen): rested until they can answer again, the service's
 // other models tried meanwhile. Each Gemini model has its own quota, so another one often still answers.
 const tired = new Map(); // model -> until (ms)
 function rest(model, err) {
-  if (!model) return;
+  if (!model || model === FREE_MODEL) return; // (1.16.2) the free AIs rest each on their own (free-ai.js)
   const msg = String(err?.message || '');
   const retry = Number(/retry(?:[ _-]?delay|[ _-]?after| in)["'\s:]*([\d.]+)\s*s/i.exec(msg)?.[1]);
   const daily = /per ?day|daily|PerDay|RPD|quota|exhausted|insufficient/i.test(msg);
@@ -621,7 +631,6 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
     if (fresh) model = fresh;
   }
   let busy = 0;
-  let waited = 0;
   let transientRetries = 0;
   const watched = c.provider !== 'ollama' && c.provider !== 'claude';
   for (;;) {
@@ -671,20 +680,7 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
           continue;
         }
       }
-      // the free AI answers one message every 45 s per phone (and sometimes it's full): it says how
-      // long to wait, so she waits and asks again instead of giving up
-      // (402 FREE_LIMIT is that too; and when it doesn't say how long, a little longer each time:
-      // 1.9.0, she waits for her turn instead of saying she's swamped)
-      if (c.provider === 'pollinations' && err.status === 402) err.code = 'busy';
-      const free = c.provider === 'pollinations' && err.code === 'busy' ? [8, 15, 25][waited] || 0 : 0;
-      const after = Number(/retry after (\d+)\s*s/i.exec(err.message || '')?.[1]) || free;
-      if (!stuck && !signal.aborted && c.provider === 'pollinations' && after > 0 && after <= 60 && waited++ < 3) {
-        await new Promise((r) => {
-          const t = setTimeout(r, (after + 1) * 1000);
-          signal.addEventListener('abort', () => { clearTimeout(t); r(); }, { once: true });
-        });
-        if (!signal.aborted) continue;
-      }
+      // (1.16.2) the free AI no longer waits out 45 s here: free-ai.js already tried its other AIs
       if (stuck && !signal.aborted) err = Object.assign(new Error('timeout'), { code: 'busy' });
       if (stuck && !signal.aborted) busy = 1; // straight to another model
       if (signal.aborted || streamed() || !['busy', 'gone', 'signin'].includes(err.code)) throw err;
@@ -923,7 +919,7 @@ async function cantSee() {
   if (!model) return { ok: false, code: 'noai' };
   if (cfg.provider === 'claude') return { ok: false, code: 'novision', model: 'Claude Code' };
   if (cfg.provider === 'ollama' && !(await ollama.canSee(model))) return { ok: false, code: 'novision', model };
-  if (cfg.provider === 'pollinations' && !(await freeSees(model))) return { ok: false, code: 'novision', model: FREE_AI[brainLang()] || FREE_AI.en };
+  if (cfg.provider === 'pollinations' && !freeCanSee()) return { ok: false, code: 'novision', model: FREE_AI[brainLang()] || FREE_AI.en };
   // (1.10.0) "Groq dice que puede ver mi pantalla, pero me pide otra IA": none of this service's models
   // sees now, but another service you have a key for does (lookElsewhere): she looks with that one
   const elsewhereKey = LOOK_SERVICES.some((id) => id !== cfg.provider && cfg.apiKeys?.[id]);
@@ -980,19 +976,6 @@ function modelSees(model, provider = cfg.provider) {
 }
 const brainLang = () => window.dev?.brain?.lang || 'en';
 
-// the free AI's models say whether they take pictures (its list has vision / input_modalities);
-// one that can't would answer about a picture it never saw
-let freeVision = null;
-async function freeSees(model) {
-  if (!freeVision || Date.now() - freeVision.at > KEEP_MODELS) {
-    const { nativeFetch } = await import('./fetch.js'); // the page itself can't reach the internet
-    const list = await nativeFetch('https://text.pollinations.ai/models', { signal: AbortSignal.timeout(8000) })
-      .then((r) => r.json()).catch(() => null);
-    if (!Array.isArray(list)) return true; // can't tell: let it try (a refusal says so)
-    freeVision = { at: Date.now(), sees: new Set(list.filter((m) => m?.vision === true || (m?.input_modalities || []).includes('image')).map((m) => m.name)) };
-  }
-  return freeVision.sees.has(model);
-}
 // A JPEG (base64) made smaller until its text is at most `max` long: narrower and a bit rougher.
 async function shrink(b64, max) {
   if (!b64 || b64.length <= max) return b64;

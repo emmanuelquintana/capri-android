@@ -11,5 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - uses: actions/checkout@v4
-      - run: bash tools/ci/free-ai-probe.sh
+      - run: node tools/ci/free-ai-live.mjs
