@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.2
+
+- **🛠 Lỗi đã sửa**
+- **Đăng nhập bằng email:** khi mở ứng dụng lần đầu với «Tôi đã có tài khoản», nếu bản sao chưa thể tải về ngay (mất mạng hoặc máy chủ đã hết hạn mức trong ngày) bạn không còn bị kẹt ở màn hình chào: cô ấy nói lý do và bạn tiếp tục khi đã đăng nhập.
+
 ## 1.16.1
 
 - **🛠 Lỗi đã sửa**

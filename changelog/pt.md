@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.2
+
+- **🛠 Erros corrigidos**
+- **Entrar com e-mail:** ao abrir o app pela primeira vez com «Já tenho conta», se a sua cópia não puder chegar naquele momento (sem conexão ou servidor no limite do dia), você não fica mais preso na tela de boas-vindas: ela diz o porquê e você segue com a conta conectada.
+
 ## 1.16.1
 
 - **🛠 Erros corrigidos**
