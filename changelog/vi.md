@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.5
+
+- **🛠 Lỗi đã sửa**
+- **Gemini:** Capri dùng trước các mô hình nhanh (Flash-Lite), trả lời trong vài giây. Các mô hình Flash lớn mất hơn 30 giây hoặc bị quá tải, nên trông như cô ấy không trả lời.
+
 ## 1.16.4
 
 - **🛠 Lỗi đã sửa**
