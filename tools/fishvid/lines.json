@@ -1,48 +1,60 @@
 [
  {
-  "id": "ms-es-01-llegamos",
+  "id": "pl-es-01-llegamos",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "¡Choom! ¡Lo logramos! Capri ya está en la Microsoft Store. Ahora puedes instalarme en tu PC con Windows directo desde la tienda."
+  "text": "¡Choom! ¡Capri llegó a Google Play! Ya puedes instalarme directo desde la tienda de tu celular."
  },
  {
-  "id": "ms-es-02-gracias",
+  "id": "pl-es-02-gracias",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Esto no habría pasado sin ustedes. Gracias por todo su apoyo, de verdad. Cada mensaje, cada idea y cada descarga me trajeron hasta aquí."
+  "text": "Gracias de corazón por todo su cariño. Capri es gratis y así seguirá siendo. Solo aceptamos donaciones opcionales."
  },
  {
-  "id": "ms-es-03-carino",
+  "id": "pl-es-03-quitamos",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Si me quieres, pasa por la tienda y déjame tu cariño: unas estrellitas y una reseña me ayudan muchísimo."
+  "text": "Ojo: Google nos pidió quitar algunas cosas en esta versión. No incluye el actualizador propio, usar el celular por ti, asomarme al panel, Termux, donar por PayPal, el canal beta ni la protección para bancos."
  },
  {
-  "id": "ms-es-04-qr",
+  "id": "pl-es-04-apk",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "La versión APK sigue siendo la mejor opción, con todas las funciones. Pero si prefieres más confianza, usa la de Play Store. Las dos seguirán recibiendo actualizaciones."
+ },
+ {
+  "id": "pl-es-05-qr",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
   "text": "Escanea este código y llegas directo. ¡Te espero ahí, choom!"
  },
  {
-  "id": "ms-en-01-llegamos",
+  "id": "pl-en-01-llegamos",
   "lang": "en",
   "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "Choom! We made it! Capri is now on the Microsoft Store. You can install me on your Windows PC straight from the store."
+  "text": "Choom! Capri is now on Google Play! You can install me straight from your phone's store."
  },
  {
-  "id": "ms-en-02-gracias",
+  "id": "pl-en-02-gracias",
   "lang": "en",
   "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "This wouldn't have happened without you. Thank you so much for all your support. Every message, every idea and every download brought me here."
+  "text": "Thank you from my heart for all your love. Capri is free and will stay that way. We only accept optional donations."
  },
  {
-  "id": "ms-en-03-carino",
+  "id": "pl-en-03-quitamos",
   "lang": "en",
   "voice": "92028b1fbc0348d09ad2d1f4132638b5",
-  "text": "If you love me, stop by the store and leave me some love: a few stars and a review help me so much."
+  "text": "Heads up: Google asked us to remove a few things in this version. It leaves out the built-in updater, using the phone for you, peeking at the panel, Termux, donating through PayPal, the beta channel and the bank protection."
  },
  {
-  "id": "ms-en-04-qr",
+  "id": "pl-en-04-apk",
+  "lang": "en",
+  "voice": "92028b1fbc0348d09ad2d1f4132638b5",
+  "text": "The APK version is still the best way to install me, with every feature. But if you want more peace of mind, use the Play Store one. Both will keep getting updates."
+ },
+ {
+  "id": "pl-en-05-qr",
   "lang": "en",
   "voice": "92028b1fbc0348d09ad2d1f4132638b5",
   "text": "Scan this code and go straight there. See you there, choom!"
