@@ -4,7 +4,7 @@ name: Prueba de la IA gratis
 
 on:
   push:
-    branches: ['probe-*']
+    branches: ['probe-*', 'claude/project-thread-fq7bdh']
 
 jobs:
   probe:
@@ -12,4 +12,4 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: bash tools/ci/chat-probe.sh
+      - run: bash tools/ci/free-ai-probe.sh
