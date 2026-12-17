@@ -3,7 +3,7 @@
   "identifier": "io.github.emmanuelquintana.capri.ios",
   "subtitle": "Capri para iPhone y iPad, versiones de prueba",
   "description": "Capri para iPhone y iPad. Se instala con SideStore o AltStore usando tu propio Apple ID. Gratis, nunca a la venta (PolyForm Noncommercial 1.0.0).",
-  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/7584d9a2b70e67dd5820450439057512a222cf76/app/src/main/assets/capri/assets/icons/capri.png",
+  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/4bdda465fe46994af72a99995eb082261d239c70/app/src/main/assets/capri/assets/icons/capri.png",
   "website": "https://github.com/emmanuelquintana/capri-android",
   "sourceURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/ios-source/ios-source.json",
   "apps": [
@@ -20,6 +20,16 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "1.16.5",
+          "buildVersion": "12",
+          "date": "2026-12-17T22:35:42Z",
+          "localizedDescription": "Capri para iPhone y iPad, versión 1.16.5.\n**🛠 Errores corregidos**\n- **Gemini:** Capri usa primero sus modelos rápidos (Flash-Lite), que contestan en segundos. Los modelos Flash grandes tardaban más de 30 segundos o estaban saturados, y por eso parecía que no respondía.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+          "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.16.5/Capri-iOS-Sideload.ipa",
+          "size": 58266673,
+          "sha256": "2f144f5a89de493fce05660f7c861cd396b0f1187c76b988bc5b6141dd122ef6",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.16.4",
           "buildVersion": "11",
@@ -131,12 +141,12 @@
           "minOSVersion": "17.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/7584d9a2b70e67dd5820450439057512a222cf76/app/src/main/assets/capri/assets/icons/capri.png",
-      "version": "1.16.4",
-      "versionDate": "2026-12-17T21:28:25Z",
-      "versionDescription": "Capri para iPhone y iPad, versión 1.16.4.\n**🛠 Errores corregidos**\n- **IA gratis:** ya no dice «muy ocupada» y vuelve a contestar. Ahora son varias IAs gratis que se turnan solas: responde en uno o dos segundos y también puede ver tu pantalla.\n- **Tu propia IA (Gemini, Groq…):** si tu modelo se queda sin cupo, Capri prueba más modelos de tu misma clave antes de rendirse, y si de verdad nadie puede contestar te dice cuál IA está saturada.\n- **Entrar con correo:** si tu copia no puede llegar al iniciar sesión, ya no te quedas atorado en la bienvenida.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
-      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.16.4/Capri-iOS-Sideload.ipa",
-      "size": 58266419
+      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/4bdda465fe46994af72a99995eb082261d239c70/app/src/main/assets/capri/assets/icons/capri.png",
+      "version": "1.16.5",
+      "versionDate": "2026-12-17T22:35:42Z",
+      "versionDescription": "Capri para iPhone y iPad, versión 1.16.5.\n**🛠 Errores corregidos**\n- **Gemini:** Capri usa primero sus modelos rápidos (Flash-Lite), que contestan en segundos. Los modelos Flash grandes tardaban más de 30 segundos o estaban saturados, y por eso parecía que no respondía.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.16.5/Capri-iOS-Sideload.ipa",
+      "size": 58266673
     }
   ],
   "news": []
