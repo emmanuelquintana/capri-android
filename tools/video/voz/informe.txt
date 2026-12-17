@@ -1,0 +1,12 @@
+es-MX 1 0.67 | ¡Lo logramos, choom! Capri ya está en Google Play. | oído: lo logramos chum caprilla esta en google play
+es-MX 2 1.00 | Gracias por todo su cariño. De verdad. | oído: gracias por todo su carino de verdad
+es-MX 3 0.96 | Google Play nos pidió quitar algunas cosas: actualizarme sola, asomarme a tus notificaciones, usar tu celular por ti, Termux y el botón de donar. | oído: google play nos pidio quitar algunas cosas actualizarme sola asomarme a tus notificaciones usar tu celular por ti thermux y el boton de donar
+es-MX 4 0.91 | ¿Cuál instalar? El APK sigue siendo la mejor opción. Si te da desconfianza, usa la de Play. Las dos siguen recibiendo actualizaciones. | oído: cual instalar en la pk sigue siendo la mejor opcion si te da desconfianza usa la de play las dos siguen recibiendo actualizaciones
+es-MX 5 1.00 | Capri es gratis y así seguirá. Solo aceptamos donaciones opcionales. | oído: capri es gratis y asi seguira solo aceptamos donaciones opcionales
+es-MX 6 0.89 | Escanea el código y descárgame. Gracias por todo, choom. | oído: escanea el codigo y descargame gracias por todo chum
+en-US 1 0.89 | We did it, choom! Capri is on Google Play. | oído: we did it chum capri is on google play
+en-US 2 1.00 | Thank you for all your love. Really. | oído: thank you for all your love really
+en-US 3 0.92 | Google Play asked us to remove a few things: updating myself, peeking at your notifications, using your phone for you, Termux, and the donate button. | oído: google play asked us to remove a few things updating myself peaking at your notifications using your phone for you termics and the donate button
+en-US 4 1.00 | Which one should you get? The APK is still the best option. If you don't trust APKs, use the Play version. Both keep getting updates. | oído: which one should you get the apk is still the best option if you dont trust apks use the play version both keep getting updates
+en-US 5 1.00 | Capri is free, and it always will be. We only take optional donations. | oído: capri is free and it always will be we only take optional donations
+en-US 6 1.00 | Scan the code and download me. Thanks for everything, choom. | oído: scan the code and download me thanks for everything choom
