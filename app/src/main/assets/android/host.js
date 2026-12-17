@@ -278,7 +278,8 @@ async function loadMemory() {
       if (Object.keys(memoryEarly).length) send('memory:save', memory);
       memoryEarly = {};
       try {
-        const st = await call('conv:state');
+        // (1.16.1) never waited on forever: her whole start (and every message) waits for this
+        const st = await Promise.race([call('conv:state'), new Promise((resolve) => setTimeout(() => resolve(null), 4000))]);
         switchConv(st?.active);
         // what belonged to a conversation that was deleted meanwhile (or from another phone) goes
         const ids = Array.isArray(st?.ids) ? st.ids : null;
@@ -1927,18 +1928,33 @@ window.host = {
       // with the same ranked model that the app will use, for every keyed provider.
       if (key || ['gemini', 'groq', 'nvidia'].includes(provider)) {
         const available = provider === 'nvidia' ? nvidiaModels(models) : models;
-        const model = rankModels(available, provider)[0] || available[0];
-        try {
-          const testCfg = await llmConfig();
-          const text = await llm.chat(provider, testCfg, { model, messages: [{ role: 'user', content: 'Reply with OK only.' }] }, noop, AbortSignal.timeout(20000));
-          if (!String(text || '').trim()) throw new Error('empty response from model');
-        } catch (err) {
-          const error = providerError(err.message || err);
-          send('log', { level: 'W', text: `AI ${provider} key test: ${String(err.message || err).slice(0, 300)}` });
+        // (1.16.x, «decía que no funcionó y ya no responde») one slow, busy or out-of-quota model turned a good key
+        // down and took her AI away: up to three models are tried, and only the service saying the key itself is
+        // wrong (401/403, «invalid api key») turns it down. Anything else keeps the key (chat falls back on its own).
+        const tries = [...new Set([...rankModels(available, provider), ...available])].slice(0, 3);
+        let refused = null;
+        let other = null;
+        let answered = false;
+        const testCfg = await llmConfig();
+        for (const model of tries) {
+          try {
+            const text = await llm.chat(provider, testCfg, { model, messages: [{ role: 'user', content: 'Reply with OK only.' }] }, noop, AbortSignal.timeout(30000));
+            if (String(text || '').trim()) { answered = true; break; }
+            other = other || new Error('empty response from model');
+          } catch (err) {
+            const msg = String(err?.message || err);
+            send('log', { level: 'W', text: `AI ${provider} key test (${model}): ${msg.slice(0, 300)}` });
+            if (err?.status === 401 || err?.status === 403 || /\b40[13]\b|api key not valid|invalid.{0,12}(api )?key|incorrect api key|unauthori[sz]ed|authentication/i.test(msg)) { refused = err; break; }
+            other = other || err;
+          }
+        }
+        if (!answered && refused) {
+          const why = String(refused.message || refused);
           updateConfig(before);
           await refreshModels();
-          return { ok: false, error, reason: String(err.message || err).slice(0, 300) };
+          return { ok: false, error: providerError(why), reason: why.slice(0, 300) };
         }
+        if (!answered && other) send('log', { level: 'W', text: `AI ${provider} key kept: no model answered the test (${String(other.message || other).slice(0, 200)})` });
       }
       return { ok: true, model: pickModel() };
     }
