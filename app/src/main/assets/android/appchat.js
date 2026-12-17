@@ -34,13 +34,29 @@ export function appChat({ lang }) {
       return;
     }
     waiting++;
-    line = line.then(() => answer(msg)).catch(() => {}).finally(() => { waiting--; });
+    line = line.then(() => guarded(msg)).finally(() => { waiting--; });
   });
   // (1.12.0) a file given from the Chat tab's 📎 (share.js): answered here, in the Chat tab
   window.capriAppAnswer = (msg = {}) => {
     waiting++;
-    line = line.then(() => answer(msg)).catch(() => {}).finally(() => { waiting--; });
+    line = line.then(() => guarded(msg)).finally(() => { waiting--; });
   };
+  // (1.16.1, «no me responde y se quedó todo trabado») one answer that never ends (a call to the phone that never came
+  // back) held every message after it forever: now it gets her «failed» line after ANSWER_MAX and the next one goes on
+  const ANSWER_MAX = 160000;
+  function guarded(msg = {}) {
+    let timer;
+    const late = new Promise((resolve) => { timer = setTimeout(() => resolve('late'), ANSWER_MAX); });
+    return Promise.race([answer(msg).then(() => 'done'), late])
+      .catch(() => 'error')
+      .then((how) => {
+        clearTimeout(timer);
+        if (how === 'done') return;
+        console.warn(`[capri] app chat: answer ${how}`);
+        send('log', { level: 'W', text: `app chat: answer ${how}` });
+        send('appchat:reply', { id: msg.id || '', text: window.dev?.chat?.t?.failed || '…', face: 'wide', ok: false });
+      });
+  }
   async function answer({ id = '', text = '', conv = '', attach = null } = {}) {
     const dev = window.dev;
     const chat = dev?.chat;
@@ -134,7 +150,7 @@ export function appChat({ lang }) {
       if (typeof off === 'function') off();
       // (what she already wrote stays her answer, even if the end of it didn't come)
       if (!res?.ok && clean(written)) res.ok = true, res.text = written;
-      if (!res?.ok) return reply(res?.code === 'busy' ? chat.t?.swamped : res?.code === 'too_long' ? TOO_LONG[lang()] : chat.t?.failed || '…', 'wide', false);
+      if (!res?.ok) return reply(res?.code === 'busy' ? res?.busyText || chat.t?.swamped : res?.code === 'too_long' ? TOO_LONG[lang()] : chat.t?.failed || '…', 'wide', false);
       // (study) the summary of a document just shared is followed by her offer of exam questions
       const said = (clean(res.text) || '…') + study.takeOffer(window.capriConv);
       chat.history.push({ role: 'user', content: storedText(text) }); // (a long one: its start, in your history)

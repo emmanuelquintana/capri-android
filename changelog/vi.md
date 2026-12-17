@@ -2,6 +2,20 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.4
+
+- **🛠 Lỗi đã sửa**
+- **AI miễn phí:** không còn báo «đang rất bận» và đã trả lời lại. Giờ là nhiều AI miễn phí tự thay phiên nhau: trả lời trong một hai giây và còn có thể nhìn màn hình của bạn.
+- **Đăng nhập bằng email:** khi mở ứng dụng lần đầu với «Tôi đã có tài khoản», nếu bản sao chưa thể tải về ngay (mất mạng hoặc máy chủ đã hết hạn mức trong ngày) bạn không còn bị kẹt ở màn hình chào: cô ấy nói lý do và bạn tiếp tục khi đã đăng nhập.
+- **AI riêng của bạn (Gemini, Groq…):** nếu mô hình hết hạn mức, Capri thử thêm các mô hình khác của cùng khóa trước khi bỏ cuộc, và AI miễn phí không còn chiếm lượt của AI bạn nữa. Nếu thật sự không ai trả lời được, cô ấy sẽ nói AI nào đang quá tải thay vì đổ cho AI miễn phí.
+
+## 1.16.1
+
+- **🛠 Lỗi đã sửa**
+- **Trò chuyện:** sau khi cập nhật, Capri không còn im lặng hay làm kẹt khung chat. Nếu một câu trả lời bị kẹt, cô ấy sẽ báo và tin nhắn tiếp theo vẫn được gửi.
+- **Nhạc:** bật một bài hát không còn làm đứng mọi thứ khác trong lúc ứng dụng nhạc khởi động.
+- **Kết nối AI:** khóa đúng không còn bị từ chối với «Không được» chỉ vì một mô hình chậm hoặc bận; chỉ bị từ chối khi dịch vụ nói khóa sai.
+
 ## 1.16.0
 
 - **✨ Có gì mới**

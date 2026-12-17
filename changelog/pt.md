@@ -2,6 +2,20 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.4
+
+- **🛠 Erros corrigidos**
+- **IA grátis:** não diz mais «muito ocupada» e voltou a responder. Agora são várias IAs grátis que se revezam sozinhas: responde em um ou dois segundos e também pode ver sua tela.
+- **Entrar com e-mail:** ao abrir o app pela primeira vez com «Já tenho conta», se a sua cópia não puder chegar naquele momento (sem conexão ou servidor no limite do dia), você não fica mais preso na tela de boas-vindas: ela diz o porquê e você segue com a conta conectada.
+- **Sua própria IA (Gemini, Groq…):** se o seu modelo ficar sem cota, a Capri tenta mais modelos da mesma chave antes de desistir, e a IA grátis não toma mais a vez da sua IA. Se ninguém conseguir responder mesmo, ela diz qual IA está sobrecarregada em vez de culpar a IA grátis.
+
+## 1.16.1
+
+- **🛠 Erros corrigidos**
+- **Chat:** a Capri não fica mais sem responder nem deixa o chat travado depois de atualizar. Se uma resposta travar, ela avisa e sua próxima mensagem sai.
+- **Música:** tocar uma música não congela mais o resto enquanto o app de música acorda.
+- **Conectar sua IA:** uma chave boa não é mais recusada com «Não funcionou» porque um modelo estava lento ou ocupado; só é recusada se o serviço disser que a chave está errada.
+
 ## 1.16.0
 
 - **✨ Novidades**

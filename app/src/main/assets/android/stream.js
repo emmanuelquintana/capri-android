@@ -148,7 +148,7 @@ export function streaming({ cfg, setConfig }) {
   async function tick() {
     const c = cfg();
     if (!c.streaming || busy || look?.looking || document.hidden || Date.now() < next || chat.open) return;
-    if (look && c.provider === 'pollinations' && Date.now() - look.lastAt < 45000) return;
+    if (look && c.provider === 'pollinations' && Date.now() - look.lastAt < 20000) return;
     if (c.streamUrl && !tiktokUser(c.streamUrl)) {
       if (look) look.nextAt = Date.now() + 60000;
       busy = true;
