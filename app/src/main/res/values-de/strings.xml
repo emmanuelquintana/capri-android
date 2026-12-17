@@ -1242,4 +1242,9 @@
     <string name="recap_yes">Ja, zeig es mir</string>
     <string name="recap_open_button">Mein Recap ansehen ›</string>
     <string name="recap_top_button">Dein Recap ›</string>
+    <string name="perm_bank_title">Bank-Apps in Ruhe lassen</string>
+    <string name="perm_bank_why">Banken wie Nu öffnen sich nicht, wenn eine App Bedienungshilfen oder Benachrichtigungszugriff aktiv hat. Damit schalte ich beides aus, solange deine Bank-App offen ist, und danach wieder ein – du musst mich nie deinstallieren. Ohne Computer: Es nutzt die kostenlose App Shizuku, die du direkt am Handy über Androids „Kabelloses Debugging“ startest. Braucht „Nutzungszugriff“.</string>
+    <string name="perm_bank_install">Installiere Shizuku (kostenlos), starte es mit „Kabelloses Debugging“ nach seinen Schritten, komm dann zurück und tippe erneut.</string>
+    <string name="perm_bank_start">Öffne Shizuku und starte es („Über kabelloses Debugging starten“), komm dann zurück und tippe erneut.</string>
+    <string name="perm_bank_ask">Bestätige die Shizuku-Abfrage. Wenn sich nichts ändert, tippe erneut.</string>
 </resources>

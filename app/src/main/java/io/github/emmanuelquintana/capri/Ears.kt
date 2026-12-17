@@ -304,15 +304,18 @@ class Ears(private val service: CapriService) {
             AudioRoutes.preferHeadset(service, mic)
             val pcm = java.io.ByteArrayOutputStream()
             val buf = ByteArray(rate / 5)
-            mic.startRecording()
-            val end = System.currentTimeMillis() + seconds * 1000L
-            while (System.currentTimeMillis() < end) {
-                val n = mic.read(buf, 0, buf.size)
-                if (n < 0) break
-                pcm.write(buf, 0, n)
+            try { // (1.16.2) a failing start or read used to leave the mic held until the app closed
+                mic.startRecording()
+                val end = System.currentTimeMillis() + seconds * 1000L
+                while (System.currentTimeMillis() < end) {
+                    val n = mic.read(buf, 0, buf.size)
+                    if (n < 0) break
+                    pcm.write(buf, 0, n)
+                }
+            } finally {
+                runCatching { mic.stop() }
+                runCatching { mic.release() }
             }
-            runCatching { mic.stop() }
-            mic.release()
             AudioRoutes.closeHeadsetLink(service)
             val data = pcm.toByteArray()
             val head = java.nio.ByteBuffer.allocate(44).order(java.nio.ByteOrder.LITTLE_ENDIAN).apply {

@@ -129,7 +129,8 @@ object GptLive {
             val buf = ByteArray(RATE / 10 * 2)
             while (running) {
                 val n = r.read(buf, 0, buf.size)
-                if (n <= 0) continue
+                if (n < 0) { Diag.add("W", "gpt live: mic read $n"); end(); break } // (1.16.2) a dead mic spun this loop at full CPU until the call ended
+                if (n == 0) { try { Thread.sleep(20) } catch (_: InterruptedException) { break }; continue }
                 w.send("{\"type\":\"input_audio_buffer.append\",\"audio\":\"" + Base64.encodeToString(buf, 0, n, Base64.NO_WRAP) + "\"}")
             }
         }.also { it.isDaemon = true; it.start() }

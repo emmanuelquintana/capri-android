@@ -1242,4 +1242,9 @@
     <string name="recap_yes">Sì, mostramelo</string>
     <string name="recap_open_button">Vedi il mio recap ›</string>
     <string name="recap_top_button">Il tuo recap ›</string>
+    <string name="perm_bank_title">Farmi da parte con le banche</string>
+    <string name="perm_bank_why">Banche come Nu non si aprono se un’app ha Accessibilità o accesso alle notifiche attivi. Con questo li spengo mentre la tua banca è aperta e li riaccendo quando esci, così non devi mai disinstallarmi. Senza computer: usa l’app gratuita Shizuku, avviata dal telefono con il «Debug wireless» di Android. Richiede l’«Accesso all’utilizzo».</string>
+    <string name="perm_bank_install">Installa Shizuku (gratis), avvialo con il «Debug wireless» seguendo i suoi passi, poi torna e tocca di nuovo.</string>
+    <string name="perm_bank_start">Apri Shizuku e avvialo («Avvia tramite debug wireless»), poi torna e tocca di nuovo.</string>
+    <string name="perm_bank_ask">Accetta la richiesta di Shizuku. Se non cambia nulla, tocca di nuovo.</string>
 </resources>

@@ -1238,4 +1238,9 @@
     <string name="recap_yes">はい、見せて</string>
     <string name="recap_open_button">リキャップを見る ›</string>
     <string name="recap_top_button">あなたのリキャップ ›</string>
+    <string name="perm_bank_title">銀行アプリのときは身を引く</string>
+    <string name="perm_bank_why">Nuなどの銀行は、ユーザー補助や通知へのアクセスがオンのアプリがあると開けません。これをオンにすると、銀行アプリを開いている間だけそれらをオフにし、閉じたら元に戻します。アンインストールは不要です。パソコンも不要で、無料のShizukuアプリをAndroidの「ワイヤレスデバッグ」でスマホから起動して使います。「使用状況へのアクセス」が必要です。</string>
+    <string name="perm_bank_install">Shizuku(無料)をインストールし、手順に従って「ワイヤレスデバッグ」で起動してから、戻ってもう一度タップしてください。</string>
+    <string name="perm_bank_start">Shizukuを開いて起動(「ワイヤレスデバッグで開始」)してから、戻ってもう一度タップしてください。</string>
+    <string name="perm_bank_ask">Shizukuの確認を許可してください。変化がなければ、もう一度タップしてください。</string>
 </resources>
