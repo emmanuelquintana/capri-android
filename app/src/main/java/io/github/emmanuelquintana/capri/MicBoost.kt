@@ -32,9 +32,15 @@ class MicBoost(private val maxGain: Double = 8.0, private val frameMs: Int = 100
         floor = max(floor, 1.0)
         envelope *= DECAY.pow(frameMs / 100.0)
         if (voice) envelope = max(envelope, rms)
-        val want = if (envelope < MIN_VOICE) 1.0 else min(maxGain, max(1.0, TARGET_RMS / envelope))
-        // louder: down at once; quieter: up slowly (about x1.5 per second)
-        gain = if (want < gain) want else min(want, gain * RISE.pow(frameMs / 100.0))
+        if (envelope < MIN_VOICE) {
+            // nobody spoke for a while: the gain learned stays (forgotten over minutes), so the FIRST words after a quiet
+            // moment ("Oye Capri") are already raised, not only what comes after them
+            gain = max(1.0, gain * HOLD_DECAY.pow(frameMs / 100.0))
+        } else {
+            val want = min(maxGain, max(1.0, TARGET_RMS / envelope))
+            // louder: down at once; quieter: up slowly (about x1.5 per second)
+            gain = if (want < gain) want else min(want, gain * RISE.pow(frameMs / 100.0))
+        }
         if (gain > 1.01) {
             for (i in 0 until n) {
                 val v = (buf[i] * gain).toInt()
@@ -53,5 +59,6 @@ class MicBoost(private val maxGain: Double = 8.0, private val frameMs: Int = 100
         const val MIN_VOICE = 60.0
         private const val DECAY = 0.983 // per 100 ms
         private const val RISE = 1.04 // per 100 ms
+        private const val HOLD_DECAY = 0.9995 // per 100 ms of silence: half-life of about 2 minutes
     }
 }
