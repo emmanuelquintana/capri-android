@@ -324,6 +324,8 @@ async function runHooks(action, { quiet = false } = {}) {
 // ---------- her chat (main.js) ----------
 
 let chatModels = null;
+// when a service's model list can't be fetched, a model that service surely has
+const DEFAULT_MODEL = { gemini: 'gemini-2.5-flash', groq: 'llama-3.3-70b-versatile', openai: 'gpt-4o-mini', deepseek: 'deepseek-chat', mistral: 'mistral-small-latest', openrouter: 'openrouter/auto' };
 let chatError = null;
 let chatErrorCode = null;
 let cloud = { at: 0, account: null, free: [] };
@@ -1756,7 +1758,16 @@ window.host = {
   copyImage: ask('panel:copy', false),
   chatStatus: after(async () => {
     const { provider } = cfg;
-    const models = await refreshModels();
+    let models = await refreshModels();
+    // (1.16.x) a slow, busy (429/5xx) or offline model list is not a missing or wrong key: with a key, a known or default
+    // model, the AI is tried as it is (chat falls back by itself); only «no key», «no address» or a refused key go to setup
+    if (!models && cfg.apiKeys?.[provider] && !['nokey', 'nourl'].includes(chatErrorCode) && !/40[13]|invalid|unauthor|incorrect|api key not valid/i.test(chatError || '')) {
+      const guess = cfg.models?.[provider] || cfg.chatModel || DEFAULT_MODEL[provider];
+      if (guess) {
+        send('log', { level: 'W', text: `AI ${provider}: model list failed (${String(chatError).slice(0, 80)}), trying ${guess}` });
+        chatModels = models = [guess];
+      }
+    }
     if (!models) return { ok: false, error: chatError || 'offline', code: chatErrorCode, provider };
     if (!models.length) return { ok: false, error: 'nomodel', provider };
     const model = pickModel();
