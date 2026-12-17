@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.5
+
+- **🛠 Bugs fixed**
+- **Gemini:** Capri now uses its fast models (Flash-Lite) first, which answer in seconds. The big Flash models took over 30 seconds or were overloaded, so it looked like she wasn’t answering.
+
 ## 1.16.4
 
 - **🛠 Bugs fixed**

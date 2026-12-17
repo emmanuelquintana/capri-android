@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.5
+
+- **🛠️ Errores corregidos**
+- **Gemini:** Capri usa primero sus modelos rápidos (Flash-Lite), que contestan en segundos. Los modelos Flash grandes tardaban más de 30 segundos o estaban saturados, y por eso parecía que no respondía.
+
 ## 1.16.4
 
 - **🛠️ Errores corregidos**

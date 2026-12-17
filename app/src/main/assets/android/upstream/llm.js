@@ -64,7 +64,9 @@ async function failure(res) {
 // stable Flash first (older ones get closed to new keys, previews come and go).
 function geminiModels(names) {
   const version = (n) => Number(/gemini-(\d+(?:\.\d+)?)/.exec(n)?.[1] || 0);
-  const rank = (n) => (/preview|exp/.test(n) ? 4 : 0) + (/flash-lite/.test(n) ? 1 : /flash/.test(n) ? 0 : 2);
+  // (1.16.3, probado con una clave gratis) los Flash grandes tardan 30-40 s en su primera palabra o dicen «high demand»
+  // (503) y su cupo gratis se acaba en 2 mensajes; Flash-Lite contesta en 1-3 s: va primero
+  const rank = (n) => (/preview|exp/.test(n) ? 4 : 0) + (/flash-lite/.test(n) ? 0 : /flash/.test(n) ? 1 : 2);
   return names
     .filter((n) => /gemini/.test(n) && !/embed|tts|image|audio|live|veo|imagen|computer-use|robotics|aqa/.test(n))
     .sort((a, b) => rank(a) - rank(b) || version(b) - version(a));

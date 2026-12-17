@@ -344,7 +344,7 @@ const chats = new Map();
 // first, out of sight: she'd look frozen for a long while), and the quick, good ones first.
 const NOT_CHAT = /whisper|tts|speech|audio|transcri|guard|embed|moderation|image|imagen|dall|vision-only|search|roblox|evil|uncensored|bidara|midijourney|rtist|compound|orpheus|playai|allam|prompt-guard|safeguard/i;
 const SLOW = /reason|think|r1\b|-r1|o1|o3|o4|qwq|deepseek-r|gpt-oss-120|large|405b|pro\b|opus/i;
-const QUICK = [/claude-haiku/, /claude-sonnet/, /^openai-fast$/, /^openai$/, /llama-3\.3-70b/, /llama-3\.1-8b-instant/, /gemini-[\d.]+-flash(?!-lite)/, /gemini.*flash/, /gpt-4o-mini|gpt-4\.1-mini|gpt-4\.1-nano/, /mistral-small|mistral$/, /deepseek-chat|deepseek-v3/, /llama/i];
+const QUICK = [/claude-haiku/, /claude-sonnet/, /^openai-fast$/, /^openai$/, /llama-3\.3-70b/, /llama-3\.1-8b-instant/, /gemini-[\d.]+-flash-lite$/, /gemini.*flash-lite/, /gemini-[\d.]+-flash(?!-lite)/, /gemini.*flash/, /gpt-4o-mini|gpt-4\.1-mini|gpt-4\.1-nano/, /mistral-small|mistral$/, /deepseek-chat|deepseek-v3/, /llama/i];
 // NVIDIA lists 80-odd models, most of them not to chat with (search, safety filters, code, pictures,
 // translating…): only the ones to chat with stay, and the ones that see pictures (to look with).
 // Its quick, good ones for chatting first.
@@ -382,6 +382,8 @@ function rankModels(list, provider = cfg.provider) {
 
 function pickModel(c = cfg) {
   if (!chatModels?.length) return null;
+  // (1.16.3) a Gemini Flash kept from before (the slow one, 30-40 s or «high demand»): once, back to the quick Flash-Lite
+  if (c === cfg && c.provider === 'gemini' && !c.geminiLite && /gemini.*flash(?!-lite)/.test(c.chatModel || '')) { updateConfig({ chatModel: null, geminiLite: 1 }); c = cfg; }
   // (1.12.0, Emma) the model you picked under that AI's key (the app's AI screen), over hers
   const mine = c.models?.[c.provider];
   if (mine && chatModels.includes(mine) && !retired.has(mine)) return mine;

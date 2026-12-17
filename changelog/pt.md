@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.5
+
+- **🛠 Erros corrigidos**
+- **Gemini:** a Capri usa primeiro os modelos rápidos (Flash-Lite), que respondem em segundos. Os modelos Flash grandes demoravam mais de 30 segundos ou estavam sobrecarregados, e parecia que ela não respondia.
+
 ## 1.16.4
 
 - **🛠 Erros corrigidos**
