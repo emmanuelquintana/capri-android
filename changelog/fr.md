@@ -2,10 +2,12 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
-## 1.16.2
+## 1.16.4
 
 - **🛠 Bugs corrigés**
+- **IA gratuite :** elle ne dit plus « très occupée » et répond à nouveau. Ce sont maintenant plusieurs IA gratuites qui se relaient toutes seules : elle répond en une ou deux secondes et peut aussi voir ton écran.
 - **Connexion par e-mail :** à la première ouverture avec « J’ai déjà un compte », si ta copie ne peut pas arriver tout de suite (pas de connexion ou serveur à sa limite du jour), tu ne restes plus bloqué sur l’accueil : elle te dit pourquoi et tu continues connecté.
+- **Ta propre IA (Gemini, Groq…) :** si ton modèle n’a plus de quota, Capri essaie d’autres modèles de ta même clé avant d’abandonner, et l’IA gratuite ne prend plus le tour de ton IA. Si vraiment personne ne peut répondre, elle te dit quelle IA est saturée au lieu d’accuser l’IA gratuite.
 
 ## 1.16.1
 

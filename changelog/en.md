@@ -2,10 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
-## 1.16.2
+## 1.16.4
 
 - **🛠 Bugs fixed**
+- **Free AI:** no longer says «very busy» and answers again. It’s now several free AIs that take turns by themselves: it replies in a second or two and can also see your screen.
 - **Signing in with email:** when you open the app for the first time with «I already have an account», if your copy can't come right then (no connection or the server reached its daily limit) you no longer get stuck on the welcome screen: it tells you why and you go on signed in.
+- **Your own AI (Gemini, Groq…):** if your model runs out of quota, Capri tries more models of your same key before giving up, and the free AI no longer takes your AI’s turn. If really nobody can answer, she tells you which AI is overloaded instead of blaming the free AI.
 
 ## 1.16.1
 

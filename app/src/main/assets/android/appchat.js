@@ -150,7 +150,7 @@ export function appChat({ lang }) {
       if (typeof off === 'function') off();
       // (what she already wrote stays her answer, even if the end of it didn't come)
       if (!res?.ok && clean(written)) res.ok = true, res.text = written;
-      if (!res?.ok) return reply(res?.code === 'busy' ? chat.t?.swamped : res?.code === 'too_long' ? TOO_LONG[lang()] : chat.t?.failed || '…', 'wide', false);
+      if (!res?.ok) return reply(res?.code === 'busy' ? res?.busyText || chat.t?.swamped : res?.code === 'too_long' ? TOO_LONG[lang()] : chat.t?.failed || '…', 'wide', false);
       // (study) the summary of a document just shared is followed by her offer of exam questions
       const said = (clean(res.text) || '…') + study.takeOffer(window.capriConv);
       chat.history.push({ role: 'user', content: storedText(text) }); // (a long one: its start, in your history)
