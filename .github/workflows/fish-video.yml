@@ -4,7 +4,7 @@ name: Voz de Fish para videos
 # y las deja en la rama (fishvid-out/voz).
 on:
   push:
-    branches: [claude/project-thread-9qtdwm]
+    branches: [claude/project-thread-vgp87b]
     paths: ['tools/fishvid/**', '.github/workflows/fish-video.yml']
 
 permissions:
