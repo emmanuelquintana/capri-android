@@ -19,11 +19,20 @@ class HostBridge(private val service: CapriService) {
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
     // her eyes wait on Android's dialog (up to a minute or so): never in the way of everything else
     private val slow = Executors.newSingleThreadExecutor(Threads.factory)
+    // (1.16.1, «no me responde y se quedó todo trabado») music that plays without opening its app waits for the app's
+    // session (several seconds) and Home Assistant waits on the network: on their own thread, so her settings, memory,
+    // keys and chat answers never queue behind them
+    private val media = Executors.newSingleThreadExecutor(Threads.factory)
 
     @JavascriptInterface
     fun invoke(id: String, method: String, argsJson: String) {
         // (1.14.0) a recording (up to a minute) and her eyes wait on the slow thread: the others don't queue behind them
-        (if (method.startsWith("look:") || method == "audio:record") slow else worker).execute {
+        val lane = when {
+            method.startsWith("look:") || method == "audio:record" -> slow
+            method.startsWith("music:") || method == "home:request" -> media
+            else -> worker
+        }
+        lane.execute {
             try {
                 val args: Any? = if (argsJson.isEmpty() || argsJson == "null") null else JSONArray("[$argsJson]").get(0)
                 val result = handle(method, args)
@@ -276,5 +285,6 @@ class HostBridge(private val service: CapriService) {
         fetch.shutdown()
         worker.shutdownNow()
         slow.shutdownNow()
+        media.shutdownNow()
     }
 }

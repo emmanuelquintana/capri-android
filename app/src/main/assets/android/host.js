@@ -278,7 +278,8 @@ async function loadMemory() {
       if (Object.keys(memoryEarly).length) send('memory:save', memory);
       memoryEarly = {};
       try {
-        const st = await call('conv:state');
+        // (1.16.1) never waited on forever: her whole start (and every message) waits for this
+        const st = await Promise.race([call('conv:state'), new Promise((resolve) => setTimeout(() => resolve(null), 4000))]);
         switchConv(st?.active);
         // what belonged to a conversation that was deleted meanwhile (or from another phone) goes
         const ids = Array.isArray(st?.ids) ? st.ids : null;

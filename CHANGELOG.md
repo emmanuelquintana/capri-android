@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.1
+
+- **🛠️ Errores corregidos**
+- **Chat:** Capri ya no se queda sin responder ni deja el chat trabado después de actualizar. Si una respuesta se atora, te avisa y el siguiente mensaje sí sale.
+- **Música:** poner una canción ya no congela lo demás mientras la app de música despierta.
+
 ## 1.16.0
 
 - **✨ Novedades**

@@ -2,6 +2,12 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.1
+
+- **🛠 Erros corrigidos**
+- **Chat:** a Capri não fica mais sem responder nem deixa o chat travado depois de atualizar. Se uma resposta travar, ela avisa e sua próxima mensagem sai.
+- **Música:** tocar uma música não congela mais o resto enquanto o app de música acorda.
+
 ## 1.16.0
 
 - **✨ Novidades**

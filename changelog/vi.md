@@ -2,6 +2,12 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.1
+
+- **🛠 Lỗi đã sửa**
+- **Trò chuyện:** sau khi cập nhật, Capri không còn im lặng hay làm kẹt khung chat. Nếu một câu trả lời bị kẹt, cô ấy sẽ báo và tin nhắn tiếp theo vẫn được gửi.
+- **Nhạc:** bật một bài hát không còn làm đứng mọi thứ khác trong lúc ứng dụng nhạc khởi động.
+
 ## 1.16.0
 
 - **✨ Có gì mới**

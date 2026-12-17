@@ -2,6 +2,12 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.1
+
+- **🛠 Errori corretti**
+- **Chat:** dopo l’aggiornamento Capri non resta più senza rispondere e non blocca la chat. Se una risposta si blocca, te lo dice e il messaggio successivo parte.
+- **Musica:** mettere una canzone non blocca più tutto il resto mentre l’app di musica si avvia.
+
 ## 1.16.0
 
 - **✨ Novità**

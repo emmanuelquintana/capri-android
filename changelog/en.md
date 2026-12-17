@@ -2,6 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.1
+
+- **🛠 Bugs fixed**
+- **Chat:** Capri no longer stops answering or leaves the chat stuck after updating. If an answer gets stuck, she tells you and your next message goes through.
+- **Music:** playing a song no longer freezes everything else while the music app wakes up.
+
 ## 1.16.0
 
 - **✨ What's new**
