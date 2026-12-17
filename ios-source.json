@@ -3,7 +3,7 @@
   "identifier": "io.github.emmanuelquintana.capri.ios",
   "subtitle": "Capri para iPhone y iPad, versiones de prueba",
   "description": "Capri para iPhone y iPad. Se instala con SideStore o AltStore usando tu propio Apple ID. Gratis, nunca a la venta (PolyForm Noncommercial 1.0.0).",
-  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/5885f1fcc99a18545323656b13bc455ea7c0a58a/app/src/main/assets/capri/assets/icons/capri.png",
+  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/7584d9a2b70e67dd5820450439057512a222cf76/app/src/main/assets/capri/assets/icons/capri.png",
   "website": "https://github.com/emmanuelquintana/capri-android",
   "sourceURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/ios-source/ios-source.json",
   "apps": [
@@ -20,6 +20,16 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "1.16.4",
+          "buildVersion": "11",
+          "date": "2026-12-17T21:28:25Z",
+          "localizedDescription": "Capri para iPhone y iPad, versión 1.16.4.\n**🛠 Errores corregidos**\n- **IA gratis:** ya no dice «muy ocupada» y vuelve a contestar. Ahora son varias IAs gratis que se turnan solas: responde en uno o dos segundos y también puede ver tu pantalla.\n- **Tu propia IA (Gemini, Groq…):** si tu modelo se queda sin cupo, Capri prueba más modelos de tu misma clave antes de rendirse, y si de verdad nadie puede contestar te dice cuál IA está saturada.\n- **Entrar con correo:** si tu copia no puede llegar al iniciar sesión, ya no te quedas atorado en la bienvenida.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+          "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.16.4/Capri-iOS-Sideload.ipa",
+          "size": 58266419,
+          "sha256": "d719925eb202551e3a2c6e07dc7372154b1f3d517ed452bb6e8f2f8dd1374498",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.16.0",
           "buildVersion": "10",
@@ -121,12 +131,12 @@
           "minOSVersion": "17.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/5885f1fcc99a18545323656b13bc455ea7c0a58a/app/src/main/assets/capri/assets/icons/capri.png",
-      "version": "1.16.0",
-      "versionDate": "2026-12-16T22:02:59Z",
-      "versionDescription": "Capri para iPhone y iPad, versión 1.16.0.\n**Novedades de la 1.16.**\n- **Tu recap:** tu año con Capri en diapositivas animadas, con su voz y música, listo para compartir.\n- **Varias conversaciones:** todas las que quieras, cada una con su historial; fíjalas, agrúpalas en carpetas y expórtalas.\n- **Actividades, Pomodoro y modo Zen** con foco sin interrupciones, y tu semana con Capri cada domingo.\n- **Juegos en secciones**, con Rompe-muros, Vuelo neón y Sudoku mini; el Ahorcado usa palabras de Cyberpunk y anime.\n- **Noticias a tu gusto:** elige temas y fuentes en Ajustes › Noticias.\n- **Copia en ZIP:** exporta e importa tu copia desde «Tu cuenta».\n- **Textos largos y PDF** en el chat, y una interfaz más fluida estilo Edgerunners.\n\nLo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
-      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.16.0/Capri-iOS-Sideload.ipa",
-      "size": 58260699
+      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/7584d9a2b70e67dd5820450439057512a222cf76/app/src/main/assets/capri/assets/icons/capri.png",
+      "version": "1.16.4",
+      "versionDate": "2026-12-17T21:28:25Z",
+      "versionDescription": "Capri para iPhone y iPad, versión 1.16.4.\n**🛠 Errores corregidos**\n- **IA gratis:** ya no dice «muy ocupada» y vuelve a contestar. Ahora son varias IAs gratis que se turnan solas: responde en uno o dos segundos y también puede ver tu pantalla.\n- **Tu propia IA (Gemini, Groq…):** si tu modelo se queda sin cupo, Capri prueba más modelos de tu misma clave antes de rendirse, y si de verdad nadie puede contestar te dice cuál IA está saturada.\n- **Entrar con correo:** si tu copia no puede llegar al iniciar sesión, ya no te quedas atorado en la bienvenida.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.16.4/Capri-iOS-Sideload.ipa",
+      "size": 58266419
     }
   ],
   "news": []
