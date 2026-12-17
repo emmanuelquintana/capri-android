@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.2
+
+- **🛠️ Errores corregidos**
+- **Entrar con correo:** al abrir la app por primera vez con «Ya tengo cuenta», si tu copia no puede llegar en ese momento (sin conexión o el servidor está al límite del día) ya no te quedas atorado en la bienvenida: te dice por qué y sigues con tu cuenta iniciada.
+
 ## 1.16.1
 
 - **🛠️ Errores corregidos**

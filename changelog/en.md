@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.2
+
+- **🛠 Bugs fixed**
+- **Signing in with email:** when you open the app for the first time with «I already have an account», if your copy can't come right then (no connection or the server reached its daily limit) you no longer get stuck on the welcome screen: it tells you why and you go on signed in.
+
 ## 1.16.1
 
 - **🛠 Bugs fixed**

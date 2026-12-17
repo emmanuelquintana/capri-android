@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.2
+
+- **🛠 Errori corretti**
+- **Accesso con email:** aprendo l’app per la prima volta con «Ho già un account», se la tua copia non può arrivare subito (niente connessione o server al limite del giorno) non resti più bloccato sulla schermata di benvenuto: ti dice perché e prosegui con l’accesso fatto.
+
 ## 1.16.1
 
 - **🛠 Errori corretti**

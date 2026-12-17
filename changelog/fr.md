@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.2
+
+- **🛠 Bugs corrigés**
+- **Connexion par e-mail :** à la première ouverture avec « J’ai déjà un compte », si ta copie ne peut pas arriver tout de suite (pas de connexion ou serveur à sa limite du jour), tu ne restes plus bloqué sur l’accueil : elle te dit pourquoi et tu continues connecté.
+
 ## 1.16.1
 
 - **🛠 Bugs corrigés**

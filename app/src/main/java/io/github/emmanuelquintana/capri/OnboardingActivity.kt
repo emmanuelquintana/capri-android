@@ -267,14 +267,26 @@ class OnboardingActivity : Activity() {
     /** Signed in: her copy of you comes back and the welcome and the tour are skipped. With no copy yet, the welcome goes on as usual. */
     private fun bringBack() {
         Toast.makeText(this, R.string.account_working, Toast.LENGTH_SHORT).show()
-        var copy: org.json.JSONObject? = null
-        background({
-            copy = Account.download(this)?.third
-            copy?.let { Account.restore(this, it) }
-        }) {
-            if (copy == null) { Toast.makeText(this, R.string.account_empty, Toast.LENGTH_LONG).show(); page.gravity = Gravity.TOP; name = CapriSettings.name(this); go(1) }
-            else { Toast.makeText(this, R.string.account_restored, Toast.LENGTH_LONG).show(); finishAndStart() }
-        }
+        Threads.make {
+            // (1.16.2, Emma: «el login no jala») you're already in: if the copy can't come now (the server's daily
+            // limit, no connection) the reason is shown and the welcome goes on, instead of leaving you on this page
+            val (copy, why) = try {
+                val c = Account.download(this)?.third
+                c?.let { Account.restore(this, it) }
+                c to null
+            } catch (f: Account.Failed) {
+                null to f.why
+            } catch (e: Exception) {
+                Diag.add("W", "account: bring back ${e.javaClass.simpleName}")
+                null to R.string.account_err_other
+            }
+            runOnUiThread {
+                if (isFinishing) return@runOnUiThread
+                if (copy != null) { Toast.makeText(this, R.string.account_restored, Toast.LENGTH_LONG).show(); finishAndStart(); return@runOnUiThread }
+                Toast.makeText(this, why ?: R.string.account_empty, Toast.LENGTH_LONG).show()
+                page.gravity = Gravity.TOP; name = CapriSettings.name(this); go(1)
+            }
+        }.start()
     }
 
     // ---------- 02: what she calls you ----------

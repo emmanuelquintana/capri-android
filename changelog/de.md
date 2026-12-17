@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.2
+
+- **🛠 Behobene Fehler**
+- **Anmelden mit E-Mail:** Wenn du die App zum ersten Mal mit «Ich habe schon ein Konto» öffnest und deine Kopie gerade nicht kommen kann (keine Verbindung oder der Server hat sein Tageslimit erreicht), bleibst du nicht mehr auf dem Begrüßungsbildschirm hängen: Sie sagt dir warum, und du machst angemeldet weiter.
+
 ## 1.16.1
 
 - **🛠 Behobene Fehler**
