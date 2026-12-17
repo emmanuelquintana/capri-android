@@ -1253,4 +1253,9 @@
     <string name="recap_yes">Sim, mostra</string>
     <string name="recap_open_button">Ver meu recap ›</string>
     <string name="recap_top_button">Seu recap ›</string>
+    <string name="perm_bank_title">Sair da frente dos apps de banco</string>
+    <string name="perm_bank_why">Bancos como o Nu não abrem se um app tiver Acessibilidade ou acesso às notificações ativos. Com isto eu desligo isso enquanto seu banco está aberto e ligo de novo quando você sai, assim você nunca precisa me desinstalar. Sem computador: usa o app gratuito Shizuku, iniciado pelo celular com a «Depuração sem fio» do Android. Precisa de «Acesso ao uso».</string>
+    <string name="perm_bank_install">Instale o Shizuku (grátis), inicie-o com a «Depuração sem fio» seguindo os passos dele, depois volte e toque de novo.</string>
+    <string name="perm_bank_start">Abra o Shizuku e inicie-o («Iniciar via depuração sem fio»), depois volte e toque de novo.</string>
+    <string name="perm_bank_ask">Aceite o aviso do Shizuku. Se nada mudar, toque de novo.</string>
 </resources>
