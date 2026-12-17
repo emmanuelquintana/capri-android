@@ -140,6 +140,8 @@
     <string name="voice_nomic">Không có quyền micro: cấp trong mục Quyền.</string>
     <string name="voice_recmic">Mình có micro, nhưng ứng dụng giọng nói của điện thoại thì không. Cấp quyền micro cho nó: Cài đặt › Ứng dụng › Google (hoặc dịch vụ giọng nói của Huawei).</string>
     <string name="voice_screenoff">Đang nghỉ: màn hình đã tắt.</string>
+    <string name="voice_rest">Đang nghỉ: điện thoại quá nóng hoặc pin rất yếu.</string>
+    <string name="voice_saver">Đang nghỉ: chế độ tiết kiệm pin đang bật.</string>
     <string name="voice_norecognizer">Nhận dạng giọng nói cục bộ không khả dụng trên điện thoại này.</string>
     <string name="voice_needmodel">Kết nối Wi-Fi để tải mô hình cục bộ hoặc nhấn nút bên dưới để dùng kết nối hiện tại.</string>
     <string name="voice_error">Bộ nhận dạng giọng nói bị lỗi (lỗi %1$s). Đang thử lại…</string>

@@ -339,6 +339,9 @@ class Ears(private val service: CapriService) {
         main.postDelayed(go, 800)
     }
 
+    /** True while the rest note is written in the log, so it is written once per rest. */
+    private var restNoted = false
+
     fun update() = main.post {
         val pm = service.getSystemService(PowerManager::class.java)!!
         // The always-listening fallback must never send environmental audio to a network provider.
@@ -348,7 +351,11 @@ class Ears(private val service: CapriService) {
         // (el teléfono muy caliente, o con poca batería y sin cargar: los oídos pasivos descansan; con calor moderado siguen)
         val cs = CapriService.current
         val rest = (cs?.thermal ?: 0) >= PowerManager.THERMAL_STATUS_SEVERE ||
-            ((cs?.batteryPercent ?: -1) in 0..15 && cs?.batteryCharging == false)
+            ((cs?.batteryPercent ?: -1) in 0..8 && cs?.batteryCharging == false)
+        if (rest && !restNoted) {
+            restNoted = true
+            Diag.add("I", "ears: resting (phone very hot or battery at ${cs?.batteryPercent}% and not charging)")
+        } else if (!rest) restNoted = false
         val should = enabled(service) && allowed(service) && pm.isInteractive && (platformRecognizer || offlineRecognizer || !passive.broken) && !CapriService.gamer && !CapriService.saving && !held && !rest
         status = when {
             !enabled(service) -> ""
@@ -357,7 +364,7 @@ class Ears(private val service: CapriService) {
             !pm.isInteractive -> "screenoff"
             CapriService.gamer -> "gamer"
             CapriService.saving -> "saver"
-            rest -> "" // (sin texto: ni escucha ni dice por qué)
+            rest -> "rest" // (her ears rest: the app says why)
             else -> status
         }
         if (should == wanted) return@post
@@ -429,6 +436,7 @@ class Ears(private val service: CapriService) {
         // a call, a voice note, another app recording: the mic is theirs
         val audio = service.getSystemService(AudioManager::class.java)!!
         if (audio.mode != AudioManager.MODE_NORMAL || MicGuard.busy(service) || (!passive.on && passive.othersNeedMic())) {
+            if (status != "busy") Diag.add("I", "ears: mic busy (audio mode ${audio.mode}, guard '${MicGuard.reason(service)}')")
             status = "busy"
             passive.stop()
             return next(5000)

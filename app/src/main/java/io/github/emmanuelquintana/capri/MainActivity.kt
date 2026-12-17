@@ -4804,6 +4804,8 @@ class MainActivity : Activity() {
             s == "nomic" -> getString(R.string.voice_nomic)
             s == "recmic" -> getString(R.string.voice_recmic)
             s == "screenoff" -> getString(R.string.voice_screenoff)
+            s == "rest" -> getString(R.string.voice_rest)
+            s == "saver" -> getString(R.string.voice_saver)
             s == "needmodel" -> getString(R.string.voice_needmodel)
             s == "norecognizer" -> getString(R.string.voice_norecognizer)
             s.startsWith("error:") -> getString(R.string.voice_error, s.removePrefix("error:"))

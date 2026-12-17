@@ -439,6 +439,8 @@ const HELP_ASK = /^(?:qu[ée] (?:puedes|sabes) hacer|ayuda|comandos|what can you
 const NAME = /^.*?(?<![\p{L}])(?:[ck]a ?[pb]r[iíy]s?|[ck]a[pb][ií]|ка[пб]р[иы]|ка[пб]и|カプリ|かぷり)(?![\p{L}])[\s,.!?:、。！？]*/iu;
 
 let busy = 0;
+let lastHeard = '';
+let lastHeardAt = 0;
 let turns = 0; // (1.11.0) each request of yours: an answer to an older one stays silent
 
 // (1.12.0, community: "cuando le pido a Capri que haga algo sin decir su nombre, no lo hace… podría decir «di mi
@@ -455,15 +457,21 @@ export function listen({ toggleVisible, visible }) {
     send('voice:say', { id: `hint-${hinted}`, kind: 'answer', text: line, lang: LOCALES[lang] });
   });
   on('capri:heard', (heard) => {
-    // one at a time, but never stuck on one that never finished
-    if (!window.dev || (busy && Date.now() - busy < 20000)) return;
+    // a new request supersedes the one still running (handle() ignores answers of older turns);
+    // only an accidental duplicate of the same text within 3 seconds is ignored
+    const said = String(heard?.text || '').trim().toLowerCase();
+    if (!window.dev) return;
+    if (busy && said && said === lastHeard && Date.now() - lastHeardAt < 3000) return;
+    lastHeard = said;
+    lastHeardAt = Date.now();
     busy = Date.now();
+    const mine = busy;
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
     window.dev.voicelines?.stop(); // (1.11.0) whatever she was still saying: you're talking now
     window.dev.chatVoice?.warm?.(); // (1.11.8) her voice starts loading while she works out her answer
     handle(pickHeard(heard), { toggleVisible, visible })
       .catch((err) => console.error('[capri] voice', err))
-      .finally(() => { busy = 0; });
+      .finally(() => { if (busy === mine) busy = 0; }); // only the latest request clears it
   });
 }
 
@@ -861,7 +869,11 @@ async function handle(text, { toggleVisible, visible }) {
   }
 
   // anything else: a question for her AI, answered short, to be said out loud
-  const status = await window.host.chatStatus().catch(() => ({ ok: false }));
+  // a slow or offline model-list fetch must not send a spoken question to the setup screen
+  const status = await Promise.race([
+    window.host.chatStatus().catch(() => ({ ok: false })),
+    new Promise((r) => setTimeout(() => r({ ok: true, late: true }), 3000)),
+  ]);
   if (!status.ok) return chat.start(); // nothing to talk with yet: her setup
   panel.say({ kind: 'info', face: 'aside', line: t.thinking, quote: text, hold: null });
   const id = Date.now();

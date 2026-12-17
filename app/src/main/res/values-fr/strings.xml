@@ -140,6 +140,8 @@
     <string name="voice_nomic">Pas d’autorisation pour le micro : donne-la dans Autorisations.</string>
     <string name="voice_recmic">J\'ai le micro, mais l\'app vocale de ton téléphone non. Donne-lui l\'accès au micro : Paramètres › Applis › Google (ou le service vocal de Huawei).</string>
     <string name="voice_screenoff">En repos : l’écran est éteint.</string>
+    <string name="voice_rest">En repos : le téléphone est très chaud ou la batterie est très faible.</string>
+    <string name="voice_saver">En repos : l’économiseur de batterie est activé.</string>
     <string name="voice_norecognizer">La reconnaissance vocale locale est indisponible sur ce téléphone.</string>
     <string name="voice_needmodel">Connecte-toi au Wi-Fi pour télécharger le modèle local ou utilise le bouton ci-dessous avec ta connexion actuelle.</string>
     <string name="voice_error">La reconnaissance vocale a échoué (erreur %1$s). Nouvel essai…</string>
