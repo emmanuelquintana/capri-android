@@ -512,7 +512,7 @@ function refreshCloud(force = false) {
 // (the free online one is slow on long messages: it gets longer)
 // (1.9.0: 40 → 25 s, and 80 → 60 s for the free one, which holds a message up to 45 s for its turn)
 const FIRST_WORD_MS = 20000; // (1.12.0: 25 → 20 s, "tarda mucho en responder")
-const FIRST_WORD_FREE_MS = 45000; // (1.16.2: 60 → 45 s; each free AI gets 12 s, then the next)
+const FIRST_WORD_FREE_MS = 60000; // (1.16.2) the free AIs take turns inside it (free-ai.js), and may wait up to 30 s for one to be back
 
 // Models that ran out for now (429: too many asks a minute, or the free quota of the day, as
 // Gemini's free keys do after a few dozen): rested until they can answer again, the service's

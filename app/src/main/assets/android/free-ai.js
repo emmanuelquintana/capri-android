@@ -17,9 +17,9 @@ export const FREE_MODEL = 'capri-gratis';
 export const FREE_WARM_URL = 'https://blockrun.ai/api/v1/models';
 
 const ROUTES = [
+  { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'nvidia/nemotron-3.5-bolt' },
   { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'nvidia/nemotron-3.5-lightning' },
   { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'nvidia/nemotron-3-super-120b' },
-  { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'nvidia/nemotron-3.5-bolt' },
   { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'poolside/laguna-xs-2.1' },
   { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', sees: true },
   { host: 'llm7', url: 'https://api.llm7.io/v1', key: 'unused', model: 'gpt-oss:20b' },
@@ -31,6 +31,7 @@ const ROUTES = [
 const FIRST_WORD_MS = 12000; // no first word by then: the next one (BlockRun's slowest seen: 8 s)
 const FIRST_WORD_LAST_MS = 30000; // the last one left gets longer
 const MAX_TRIES = 5;
+const WAIT_OUT_MS = 30000; // every one resting, but one is back within this: she waits for it instead of giving up
 
 const resting = new Map(); // host or host|model -> until (ms)
 const restingNow = (k) => (resting.get(k) || 0) > Date.now();
@@ -43,9 +44,10 @@ const hasPicture = (messages) => messages.some((m) => Array.isArray(m.content) &
 // whether something here can look at a picture right now (her «ver mi pantalla»)
 export const freeSees = () => ROUTES.some((r) => r.sees && usable(r));
 // until when every route is resting (0: one can answer now)
-export function freeRestingUntil() {
-  if (ROUTES.some(usable)) return 0;
-  return Math.min(...ROUTES.map((r) => Math.max(resting.get(r.host) || 0, resting.get(`${r.host}|${r.model}`) || 0)));
+export function freeRestingUntil(picture = false) {
+  const routes = ROUTES.filter((r) => !picture || r.sees);
+  if (routes.some(usable)) return 0;
+  return Math.min(...routes.map((r) => Math.max(resting.get(r.host) || 0, resting.get(`${r.host}|${r.model}`) || 0)));
 }
 
 function order(picture) {
@@ -76,6 +78,24 @@ function rest(route, status, text) {
 // One answer, streamed: onDelta(piece) as it comes, resolves with all of it.
 // `streamed()` true once words reached her bubble (then a failure can't move to another AI).
 export async function freeChat(fetch, messages, onDelta, signal, { log } = {}) {
+  try {
+    return await turns(fetch, messages, onDelta, signal, log);
+  } catch (err) {
+    // (a chatty minute: BlockRun takes 10 asks a minute per network) every one rests, but one is back in
+    // a few seconds: she waits for it, once, instead of saying she's busy
+    const until = freeRestingUntil(hasPicture(messages));
+    if (signal?.aborted || err.started || !until || until - Date.now() > WAIT_OUT_MS) throw err;
+    log?.(`free: every one resting, waiting ${Math.ceil((until - Date.now()) / 1000)} s for the first back`);
+    await new Promise((resolve) => {
+      const t = setTimeout(resolve, until - Date.now() + 300);
+      signal?.addEventListener('abort', () => { clearTimeout(t); resolve(); }, { once: true });
+    });
+    if (signal?.aborted) throw err;
+    return turns(fetch, messages, onDelta, signal, log);
+  }
+}
+
+async function turns(fetch, messages, onDelta, signal, log) {
   const picture = hasPicture(messages);
   const tried = [];
   let lastErr = null;
@@ -102,7 +122,8 @@ export async function freeChat(fetch, messages, onDelta, signal, { log } = {}) {
       if (!res.ok) {
         const text = await res.text().catch(() => '');
         rest(route, res.status, text);
-        lastErr = Object.assign(new Error(text.slice(0, 200) || `answered ${res.status}`), { status: res.status, code: 'busy' });
+        // (no status: host.js mustn't ask again as if it were one service's hiccup; the others were tried here)
+        lastErr = Object.assign(new Error(text.slice(0, 200) || `answered ${res.status}`), { code: 'busy' });
         log?.(`free ${route.host} ${route.model}: ${res.status} ${text.slice(0, 100)}`);
         continue;
       }
@@ -122,7 +143,7 @@ export async function freeChat(fetch, messages, onDelta, signal, { log } = {}) {
       }
       return text;
     } catch (err) {
-      if (signal?.aborted || started) throw err; // hers to stop, or words already shown
+      if (signal?.aborted || started) throw Object.assign(err, { started }); // hers to stop, or words already shown
       rest(route, 0, stuck ? 'timeout' : String(err?.message || ''));
       lastErr = Object.assign(new Error(stuck ? 'timeout' : String(err?.message || err)), { code: 'busy' });
       log?.(`free ${route.host} ${route.model}: ${stuck ? 'no first word in time' : lastErr.message.slice(0, 100)}`);
