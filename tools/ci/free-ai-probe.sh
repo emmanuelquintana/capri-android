@@ -26,18 +26,18 @@ r=lambda x: None if x is None else round(x,1)
 print(sys.argv[2], code, 'first byte', r(first), 'first word', r(words), 'total', round(time.time()-t0,1), '|', (text or head)[:140].replace('\n',' '))
 " "$start" "$1 $3"
 }
-echo "== pollinations aliases"
-for m in openai openai-fast gpt-oss gpt-oss-20b ""; do ask pollinations "https://text.pollinations.ai/openai/chat/completions" "$m"; done
-curl -s --max-time 60 -w '\nHTTP %{http_code}\n' "https://text.pollinations.ai/hola%20capri%20que%20haces" | head -c 300; echo
-echo "== blockrun free models, one each"
-for m in nvidia/nemotron-3.5-lightning nvidia/nemotron-3.5-bolt nvidia/minimax-m3.1-flash nvidia/nemotron-3-super-120b poolside/laguna-xs-2.1 stepfun/step-5-preview thinkingmachines/inkling-2-small nvidia/nemotron-3-nano-omni-30b-a3b-reasoning; do
-  ask blockrun https://blockrun.ai/api/v1/chat/completions $m; done
-echo "== blockrun burst x12 back to back"
-for i in $(seq 12); do ask blockrun https://blockrun.ai/api/v1/chat/completions nvidia/nemotron-3.5-lightning; done
-echo "== blockrun 6 at once"
-for i in $(seq 6); do ask blockrun https://blockrun.ai/api/v1/chat/completions nvidia/minimax-m3.1-flash & done; wait
-echo "== blockrun response model field"
-curl -s --max-time 60 -H 'content-type: application/json' -d '{"model":"nvidia/nemotron-3.5-lightning","messages":[{"role":"user","content":"di hola"}]}' https://blockrun.ai/api/v1/chat/completions | head -c 600; echo
+sleep 65
+echo "== blockrun raw (non-stream) per model: model field + raw content start"
+for m in nvidia/nemotron-3.5-lightning nvidia/nemotron-3.5-bolt nvidia/minimax-m3.1-flash nvidia/nemotron-3-super-120b poolside/laguna-xs-2.1 stepfun/step-5-preview thinkingmachines/inkling-2-small nvidia/nemotron-3-nano-omni-30b-a3b-reasoning nvidia/nemotron-3-ultra-550b; do
+  curl -s --max-time 60 -H 'content-type: application/json' -d "{\"model\":\"$m\",\"max_tokens\":300,\"messages\":[{\"role\":\"system\",\"content\":\"Eres Capri. Responde breve en español.\"},{\"role\":\"user\",\"content\":\"¿Cuánto es 17*23? y dime un dato curioso de Marte\"}]}" https://blockrun.ai/api/v1/chat/completions | python3 -c "
+import json,sys
+raw=sys.stdin.read()
+try:
+  d=json.loads(raw); c=d['choices'][0]['message']; print('$m ->', d.get('model'), '| reasoning:', bool(c.get('reasoning_content') or c.get('reasoning')), '|', repr((c.get('content') or '')[:260]))
+except Exception: print('$m RAW', raw[:300])"
+  sleep 7
+done
+sleep 30
 echo "== blockrun vision (red square)"
 img=$(python3 -c "
 import zlib,struct,base64
@@ -46,11 +46,16 @@ raw=b''.join(b'\x00'+b'\xdd\x11\x11'*w for _ in range(h))
 def chunk(t,d): return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
 png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b'')
 print(base64.b64encode(png).decode())")
-for m in nvidia/nemotron-3-nano-omni-30b-a3b-reasoning nvidia/minimax-m3.1-flash; do
+for m in nvidia/nemotron-3-nano-omni-30b-a3b-reasoning nvidia/minimax-m3.1-flash stepfun/step-5-preview thinkingmachines/inkling-2-small; do
 python3 -c "
 import json,sys
-print(json.dumps({'model':sys.argv[1],'messages':[{'role':'user','content':[{'type':'text','text':'What color is this image? One word.'},{'type':'image_url','image_url':{'url':'data:image/png;base64,'+sys.argv[2]}}]}]}))" $m "$img" > /tmp/v.json
-curl -s --max-time 90 -w '\nHTTP %{http_code}\n' -H 'content-type: application/json' -d @/tmp/v.json https://blockrun.ai/api/v1/chat/completions | head -c 700; echo
+print(json.dumps({'model':sys.argv[1],'max_tokens':300,'messages':[{'role':'user','content':[{'type':'text','text':'What color is this image? One word.'},{'type':'image_url','image_url':{'url':'data:image/png;base64,'+sys.argv[2]}}]}]}))" $m "$img" > /tmp/v.json
+echo "-- $m"; curl -s --max-time 90 -w '\nHTTP %{http_code}\n' -H 'content-type: application/json' -d @/tmp/v.json https://blockrun.ai/api/v1/chat/completions | head -c 500; echo
+sleep 7
 done
-echo "== llm7 models free tier"
-curl -s --max-time 20 -H "authorization: Bearer unused" https://api.llm7.io/v1/models | python3 -c "import json,sys; d=json.load(sys.stdin)['data']; print([ (m['id'],m.get('tier')) for m in d if m.get('tier')!='pro' or not m.get('usage_based_only')])"
+echo "== llm7 models (non-pro)"
+curl -s --max-time 20 -H "authorization: Bearer unused" https://api.llm7.io/v1/models > /tmp/l.json; python3 -c "
+import json
+d=json.load(open('/tmp/l.json'))['data']
+for m in d:
+  if m.get('model_type')=='chat': print(m['id'], m.get('tier'), m.get('usage_based_only'), m.get('capabilities',{}).get('vision'))" || head -c 300 /tmp/l.json
