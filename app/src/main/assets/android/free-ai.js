@@ -84,7 +84,7 @@ export async function freeChat(fetch, messages, onDelta, signal, { log } = {}) {
     // (a chatty minute: BlockRun takes 10 asks a minute per network) every one rests, but one is back in
     // a few seconds: she waits for it, once, instead of saying she's busy
     const until = freeRestingUntil(hasPicture(messages));
-    if (signal?.aborted || err.started || !until || until - Date.now() > WAIT_OUT_MS) throw err;
+    if (signal?.aborted || err.started || !until || until - Date.now() > (hasPicture(messages) ? 2 * WAIT_OUT_MS : WAIT_OUT_MS)) throw err; // (a look may wait a minute)
     log?.(`free: every one resting, waiting ${Math.ceil((until - Date.now()) / 1000)} s for the first back`);
     await new Promise((resolve) => {
       const t = setTimeout(resolve, until - Date.now() + 300);
