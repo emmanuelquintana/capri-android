@@ -1291,6 +1291,22 @@ class Ears(private val service: CapriService) {
             return RecognitionGate.isNameOnly(plain(s), NAME)
         }
 
+        private val SHORT_COMMAND = Regex("^(?:reproduce|pon|ponme|pausa|pausar|continua|siguiente|anterior|sube|baja|apaga|enciende|prende|abre|llama|silencio|que hora|play|pause|next|previous|open|call|turn|volume|mute|stop|what time)\\b")
+        private val OPEN_ENDING = Regex("\\b(?:y|a|de|del|el|la|los|las|que|con|para|mi|un|una|en|por|and|to|the|of|my|a|an|on|for|with)$")
+
+        /**
+         * (1.16.x, Emma: "respuestas rápidas") her name and a SHORT, known command (≤ 6 words, starting with one of her command verbs and
+         * not ending on a connector: "Capri, pon música", "Capri, sube el volumen"). Its end can be called sooner than free speech
+         * ([WakeWord] quick pause): a pause in the middle of a long request must still wait.
+         */
+        fun shortCommand(s: String): Boolean {
+            val p = plain(s)
+            val m = NAME.find(p) ?: return false
+            val rest = p.substring(m.range.last + 1).trim(' ', ',', '.', '!', '?')
+            val words = rest.split(Regex("\\s+")).filter { it.isNotEmpty() }
+            return words.size in 1..6 && SHORT_COMMAND.containsMatchIn(rest) && !OPEN_ENDING.containsMatchIn(rest)
+        }
+
         private fun plain(s: String) = java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
         /** Session-only: never restored automatically after the service ends. */
         @Volatile var conversation = false
