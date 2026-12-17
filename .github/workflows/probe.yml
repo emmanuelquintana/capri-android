@@ -1,6 +1,6 @@
 name: Prueba de la IA gratis
 
-# En ramas probe-*: cuánto tarda la IA gratis (Pollinations) en contestar, para elegir cómo pedirle.
+# En ramas probe-*: las IAs gratis sin clave (free-ai.js) contra los servicios reales: quién contesta y qué tan rápido.
 
 on:
   push:
@@ -12,4 +12,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: bash tools/ci/chat-probe.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/ci/free-ai-live.mjs

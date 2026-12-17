@@ -3,6 +3,13 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.4
+
+- **🛠️ Errores corregidos**
+- **IA gratis:** ya no dice «muy ocupada» y vuelve a contestar. Ahora son varias IAs gratis que se turnan solas: responde en uno o dos segundos y también puede ver tu pantalla.
+- **Entrar con correo:** al abrir la app por primera vez con «Ya tengo cuenta», si tu copia no puede llegar en ese momento (sin conexión o el servidor está al límite del día) ya no te quedas atorado en la bienvenida: te dice por qué y sigues con tu cuenta iniciada.
+- **Tu propia IA (Gemini, Groq…):** si tu modelo se queda sin cupo, Capri prueba más modelos de tu misma clave antes de rendirse, y la IA gratis ya no le quita el turno a tu IA. Si de verdad nadie puede contestar, te dice cuál IA está saturada en vez de culpar a la IA gratis.
+
 ## 1.16.1
 
 - **🛠️ Errores corregidos**

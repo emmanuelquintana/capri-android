@@ -2,6 +2,13 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.4
+
+- **🛠 Behobene Fehler**
+- **Kostenlose KI:** sagt nicht mehr «sehr beschäftigt» und antwortet wieder. Jetzt wechseln sich mehrere kostenlose KIs von selbst ab: Antwort in ein, zwei Sekunden, und sie kann auch deinen Bildschirm sehen.
+- **Anmelden mit E-Mail:** Wenn du die App zum ersten Mal mit «Ich habe schon ein Konto» öffnest und deine Kopie gerade nicht kommen kann (keine Verbindung oder der Server hat sein Tageslimit erreicht), bleibst du nicht mehr auf dem Begrüßungsbildschirm hängen: Sie sagt dir warum, und du machst angemeldet weiter.
+- **Deine eigene KI (Gemini, Groq…):** Wenn dein Modell sein Kontingent aufgebraucht hat, probiert Capri weitere Modelle mit demselben Schlüssel, bevor sie aufgibt, und die kostenlose KI nimmt deiner KI nicht mehr den Platz weg. Wenn wirklich keine antworten kann, sagt sie dir, welche KI überlastet ist, statt der kostenlosen KI die Schuld zu geben.
+
 ## 1.16.1
 
 - **🛠 Behobene Fehler**

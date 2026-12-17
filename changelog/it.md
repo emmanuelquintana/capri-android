@@ -2,6 +2,13 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.4
+
+- **🛠 Errori corretti**
+- **IA gratuita:** non dice più «molto occupata» e risponde di nuovo. Ora sono diverse IA gratuite che si danno il cambio da sole: risponde in un paio di secondi e può anche vedere il tuo schermo.
+- **Accesso con email:** aprendo l’app per la prima volta con «Ho già un account», se la tua copia non può arrivare subito (niente connessione o server al limite del giorno) non resti più bloccato sulla schermata di benvenuto: ti dice perché e prosegui con l’accesso fatto.
+- **La tua IA (Gemini, Groq…):** se il tuo modello finisce la quota, Capri prova altri modelli della stessa chiave prima di arrendersi, e l’IA gratuita non ruba più il turno alla tua IA. Se davvero nessuno può rispondere, ti dice quale IA è sovraccarica invece di dare la colpa all’IA gratuita.
+
 ## 1.16.1
 
 - **🛠 Errori corretti**
