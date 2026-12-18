@@ -491,7 +491,7 @@ const KEEP_MODELS = 10 * 60 * 1000;
 // (1.16.7) los modelos de siempre de cada servicio con clave, solo para cuando su lista no se pudo leer (ver refreshModels)
 const LAST_RESORT = {
   groq: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
-  gemini: ['gemini-2.5-flash', 'gemini-2.0-flash'],
+  gemini: ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'], // (1.16.8) Flash-Lite primero (el más ligero)
   openai: ['gpt-4o-mini', 'gpt-4.1-mini'],
   mistral: ['mistral-small-latest'],
   deepseek: ['deepseek-chat'],
@@ -600,9 +600,30 @@ const FALLBACK_NOTICE = {
   de: (from) => `${from} ist gerade beschäftigt, ich nutze eine andere KI.`,
   it: (from) => `${from} è occupato, uso un’altra IA.`,
 };
-function announceFallback(provider) {
+// (1.16.8) a key the service refused (401/403): said as its own notice, not as «busy», once every 10 minutes per service
+const KEY_NOTICE = {
+  es: (from) => `La clave de ${from} no funciona, uso otra IA. Revísala en Ajustes › IA.`,
+  en: (from) => `The ${from} key isn’t working, I’m using another AI. Check it in Settings › AI.`,
+  fr: (from) => `La clé de ${from} ne marche pas, j’utilise une autre IA. Vérifie-la dans Réglages › IA.`,
+  pt: (from) => `A chave do ${from} não funciona, vou usar outra IA. Confira em Ajustes › IA.`,
+  ru: (from) => `Ключ ${from} не работает, использую другой ИИ. Проверь его в Настройки › ИИ.`,
+  vi: (from) => `Khóa ${from} không dùng được, mình dùng AI khác. Hãy kiểm tra trong Cài đặt › AI.`,
+  ja: (from) => `${from}のキーが使えないので、別のAIを使うね。設定 › AI で確認してね。`,
+  de: (from) => `Der Schlüssel von ${from} funktioniert nicht, ich nutze eine andere KI. Prüf ihn unter Einstellungen › KI.`,
+  it: (from) => `La chiave di ${from} non funziona, uso un’altra IA. Controllala in Impostazioni › IA.`,
+};
+const keyNoticeAt = new Map(); // provider -> ms of the last key notice
+function announceFallback(provider, badKey = false) {
   const lang = resolveLang(cfg.lang);
   const name = llm.PROVIDERS[provider]?.label || provider;
+  if (badKey) {
+    const now = Date.now();
+    const last = keyNoticeAt.get(provider);
+    if (last && now - last < 10 * 60 * 1000) return;
+    keyNoticeAt.set(provider, now);
+    send('notify:wink', { line: (KEY_NOTICE[lang] || KEY_NOTICE.en)(name), face: 'aside' });
+    return;
+  }
   send('notify:wink', { line: (FALLBACK_NOTICE[lang] || FALLBACK_NOTICE.en)(name), face: 'aside' });
 }
 // (1.11.8) no new word for this long once her answer started: it stopped coming (chatSend); and no answer
@@ -624,7 +645,8 @@ async function chatWithFallback(c, messages, sendDelta, signal, streamed) {
     if (swamped?.provider === c.provider) swamped = null;
     return text;
   } catch (err) {
-    if (cfg.aiFallback === false || signal.aborted || streamed() || !['busy', 'gone'].includes(err.code)) throw err;
+    // (1.16.8) a refused key tries the other keys and the free AI too
+    if (cfg.aiFallback === false || signal.aborted || streamed() || !(['busy', 'gone'].includes(err.code) || err.badKey)) throw err;
     const conf = await llmConfig(c);
     const others = Object.keys(conf.apiKeys || {}).filter((id) => conf.apiKeys[id] && id !== c.provider && llm.PROVIDERS[id]?.url);
     if (c.provider !== 'pollinations') others.push('pollinations');
@@ -647,9 +669,10 @@ async function chatWithFallback(c, messages, sendDelta, signal, streamed) {
       try {
         const text = await inLane(id, () => llm.chat(id, conf, { model, messages }, sendDelta, inner.signal));
         send('log', { level: 'W', text: `${c.provider} busy: ${id} (${model}) answered instead` });
-        announceFallback(c.provider);
+        announceFallback(c.provider, err.badKey);
         // (1.16.3) the free AI answering once never puts your own AI aside: it's the shared, slower one
-        if (!err.skipped && id !== 'pollinations') swamped = { provider: c.provider, until: Date.now() + SWAMPED_MS, by: id };
+        // (1.16.8) a refused key is not «swamped»: it's back when the key is fixed
+        if (!err.skipped && id !== 'pollinations' && !err.badKey) swamped = { provider: c.provider, until: Date.now() + SWAMPED_MS, by: id };
         return text;
       } catch (e) {
         if (signal.aborted || streamed()) throw e;
@@ -714,6 +737,8 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       // a model the service retired, still on its list (NVIDIA says 410 Gone): the next one
       // (1.11.8) your next key of this service, when this one ran out (or was turned down): same model, at once
       if (!stuck && !signal.aborted && !streamed() && await swapKey(c, used, err)) continue;
+      // (1.16.8) a key the service refused (not the free AI, Ollama or Claude): chatWithFallback moves on to the other AIs
+      if (!['pollinations', 'ollama', 'claude'].includes(c.provider) && (Number(err.status) === 401 || Number(err.status) === 403 || /api[_ ]?key (is )?(not valid|invalid|expired)|API_KEY_INVALID|incorrect api key|invalid api key/i.test(String(err.message || '')))) err.badKey = true;
       if (err.status === 410 || /end of life|no longer available|terms acceptance|accept the terms|not have access to model|model_terms_required/i.test(err.message || '')) err.code = 'gone';
       // (1.12.0) closed for good: never asked again here, and the one it names instead goes next
       const after1 = err.code === 'gone' && (err.status === 410 || /end of life|no longer available/i.test(err.message || ''));
@@ -971,11 +996,19 @@ function busyText(provider) {
   return (BUSY_MINE[lang] || BUSY_MINE.en)(name);
 }
 
-function friendly(message) {
+// (1.16.8) err (optional: .status, .code) decides whether «la clave no funciona» is said: only for a refused key (401/403),
+// never for a busy service (429, 5xx, busy), and never for the free AI, which has no key
+function friendly(message, err) {
   const raw = String(message || '');
   send('log', { level: 'W', text: `AI: ${raw.slice(0, 300)}` });
   const lang = FRIENDLY[resolveLang(cfg.lang)] ? resolveLang(cfg.lang) : 'en';
-  const hit = FRIENDLY[lang].find(([re]) => re.test(raw));
+  const status = Number(err?.status) || 0;
+  let rows = FRIENDLY[lang];
+  const keyRow = rows.find(([re]) => re.source.startsWith('40[13]'));
+  if (status === 429 || status >= 500 || err?.code === 'busy') rows = rows.filter((row) => row !== keyRow);
+  if (cfg.provider === 'pollinations') rows = rows.filter((row) => row !== keyRow);
+  else if ((status === 401 || status === 403) && keyRow) return keyRow[1];
+  const hit = rows.find(([re]) => re.test(raw));
   return hit ? hit[1] : SOMETHING[lang];
 }
 
@@ -1135,7 +1168,7 @@ async function hearSound({ audio, format = 'wav', image = '', persona, prompt, h
       const text = await llm.chat('gemini', conf, { model, messages }, noop, AbortSignal.timeout(120000));
       return { ok: true, text, model };
     } catch (err) {
-      last = { ok: false, error: friendly(err.message), code: err.code || null, model };
+      last = { ok: false, error: friendly(err.message, err), code: err.code || null, model };
       if (err.code === 'busy') rest(model, err);
       if (err.status === 410 || /no longer available/i.test(err.message || '')) retire(model);
     }
@@ -1182,7 +1215,7 @@ async function sayAboutSnap({ id, persona, prompt, history = [] }) {
         return { ok: true, text, model };
       } catch (err) {
         const novision = /image|vision|multimodal|modalit|image_url|content.*(part|type)|must be a string|content.*string/i.test(err.message);
-        last = { ok: false, error: friendly(err.message), code: novision ? 'novision' : err.code || null, model };
+        last = { ok: false, error: friendly(err.message, err), code: novision ? 'novision' : err.code || null, model };
         if (novision) {
           markBlind(model); // and the next one that sees
           break;
@@ -1853,7 +1886,7 @@ window.host = {
       // (1.16.x) the AI refused the length of what was sent (a long message or file): said as that, never as a generic failure
       const tooLong = /context length|context window|maximum context|too many tokens|prompt is too long|input is too long|reduce the length|token limit/i.test(String(err?.message || ''));
       const code = tooLong ? 'too_long' : err.code || null;
-      return { ok: false, error: abort.signal.aborted ? 'stopped' : friendly(err.message), code, busyText: code === 'busy' ? busyText(cfg.provider) : null };
+      return { ok: false, error: abort.signal.aborted ? 'stopped' : friendly(err.message, err), code, busyText: code === 'busy' ? busyText(cfg.provider) : null };
     } finally {
       clearInterval(watch);
       chats.delete(id);
@@ -1889,7 +1922,7 @@ window.host = {
       setTimeout(() => snaps.delete(id), 120000);
       return { ok: true, id };
     } catch (err) {
-      return { ok: false, error: friendly(err.message) };
+      return { ok: false, error: friendly(err.message, err) };
     }
   }),
   chatLogAdd: (m) => send('chatlog:add', m), // (1.13.0) community.js: what she said about your screen

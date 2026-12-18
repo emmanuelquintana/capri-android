@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.8
+
+- **🛠️ Errores corregidos**
+- **Ya no dice «la clave no funciona» sin motivo:** una IA saturada o con límite ya no se confunde con una clave mala. Y si tu clave de verdad falla, Capri contesta con tus otras IAs o con la IA gratis y te avisa, en vez de quedarse callada.
+- **Oído en la nube con Gemini y Mistral:** en Ajustes de voz, «Oído más fino» ahora también funciona con tu clave de Gemini (gratis) o de Mistral, además de Groq y OpenAI. Si un servicio llega a su límite o falla, pasa al siguiente sin hacerte esperar.
+
 ## 1.16.7
 
 - **🛠️ Errores corregidos**

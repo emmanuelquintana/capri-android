@@ -1,10 +1,13 @@
 package io.github.emmanuelquintana.capri
 
 import android.content.Context
+import android.util.Base64
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Future
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
@@ -20,7 +23,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object CloudEar {
     private const val PREF = "cloudEars"
-    @Volatile private var pausedUntil = 0L
+    // (1.16.8) per provider: until when it rests (after a limit, a refused key or a failure); pick() skips it until then
+    private val rests = ConcurrentHashMap<String, Long>()
     @Volatile var lastError = ""
         private set
 
@@ -59,14 +63,22 @@ object CloudEar {
     }
 
     private class Service(val provider: String, val model: String)
-    private val SERVICES = listOf(Service("groq", "whisper-large-v3-turbo"), Service("openai", "gpt-4o-mini-transcribe"))
+    // (1.16.8) Mistral (voxtral) and Gemini (free key) join; when one is resting, the next one in the list is used
+    private val SERVICES = listOf(
+        Service("groq", "whisper-large-v3-turbo"),
+        Service("openai", "gpt-4o-mini-transcribe"),
+        Service("mistral", "voxtral-mini-latest"),
+        Service("gemini", "gemini-2.5-flash-lite"),
+    )
 
     fun enabled(context: Context) = Store(context).configFlag(PREF, false)
 
     private fun pick(context: Context): Pair<Service, String>? {
         val store = Store(context)
         val keys = runCatching { JSONObject(store.read(Store.CONFIG) ?: "{}").optJSONObject("apiKeys") }.getOrNull() ?: return null
+        val now = System.currentTimeMillis()
         for (s in SERVICES) {
+            if ((rests[s.provider] ?: 0L) > now) continue // (1.16.8) resting after a limit or a failure
             val sealed = keys.optString(s.provider)
             if (sealed.isEmpty()) continue
             val key = runCatching { store.open(sealed) }.getOrDefault("").split(Regex("[\\s,;]+")).firstOrNull { it.isNotBlank() } ?: continue
@@ -76,7 +88,7 @@ object CloudEar {
     }
 
     /** On, a key for a service that transcribes, and not resting after a limit. */
-    fun ready(context: Context) = enabled(context) && System.currentTimeMillis() >= pausedUntil && pick(context) != null
+    fun ready(context: Context) = enabled(context) && pick(context) != null
 
     /** Which service she would use now (for the settings screen), or "". */
     fun service(context: Context): String = pick(context)?.first?.provider ?: ""
@@ -109,21 +121,46 @@ object CloudEar {
 
     private fun run(context: Context, pcm: ByteArray, tag: String, hints: List<String>, request: Request): String? {
         val (service, key) = pick(context) ?: return null
+        try {
+            return if (service.provider == "gemini") runGemini(key, tag, pcm, hints, request)
+            else runWhisper(service, key, tag, pcm, hints, request)
+        } catch (e: Exception) {
+            // (1.16.8) any other failure (not a cancel) rests this service 30 s, so a broken one doesn't delay every command
+            if (!request.cancelled()) rest(service.provider, 30_000)
+            throw e
+        }
+    }
+
+    /** (1.16.8) Rests [provider] for [ms]: pick() skips it until then. A longer rest already set is kept. */
+    private fun rest(provider: String, ms: Long) {
+        rests.merge(provider, System.currentTimeMillis() + ms) { a, b -> maxOf(a, b) }
+    }
+
+    /** (1.16.8) Rests the provider and throws [why] (the message goes to lastError and Diag). */
+    private fun failed(provider: String, ms: Long, why: String): Nothing {
+        rest(provider, ms)
+        error(why)
+    }
+
+    /** Whisper-style multipart request (Groq, OpenAI, Mistral). */
+    private fun runWhisper(service: Service, key: String, tag: String, pcm: ByteArray, hints: List<String>, request: Request): String? {
         val base = CapriSettings.KEYED.first { it.id == service.provider }.url
         val boundary = "capri" + System.nanoTime()
         val body = ByteArrayOutputStream()
         fun field(name: String, value: String) {
             body.write("--$boundary\r\nContent-Disposition: form-data; name=\"$name\"\r\n\r\n$value\r\n".toByteArray())
         }
+        // (1.16.8) Mistral's endpoint may reject the extra fields: only model, language and file go to it
+        val mistral = service.provider == "mistral"
         field("model", service.model)
         field("language", tag.substringBefore('-').lowercase())
-        field("temperature", "0")
+        if (!mistral) field("temperature", "0")
         // (1.13.4) Groq says how sure it is that there was no speech in each part: those are dropped (OpenAI's model doesn't)
         val verbose = service.provider == "groq"
-        field("response_format", if (verbose) "verbose_json" else "json")
+        if (!mistral) field("response_format", if (verbose) "verbose_json" else "json")
         // her name and requests as people really say them: Whisper reads this as what came before, and the bench
         // (tools/ci/asr_bench.py) halves its mistakes with it (a bare list of words made it write the list back)
-        field("prompt", prompt(tag))
+        if (!mistral) field("prompt", prompt(tag))
         body.write("--$boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"said.wav\"\r\nContent-Type: audio/wav\r\n\r\n".toByteArray())
         body.write(wav(pcm))
         body.write("\r\n--$boundary--\r\n".toByteArray())
@@ -142,13 +179,68 @@ object CloudEar {
             conn.outputStream.use { it.write(body.toByteArray()) }
             if (request.cancelled()) return null
             val code = conn.responseCode
-            if (code == 429) { pausedUntil = System.currentTimeMillis() + 60_000; error("limit reached, resting 60 s") }
-            if (code == 401 || code == 403) { pausedUntil = System.currentTimeMillis() + 10 * 60_000; error("key refused ($code)") }
-            check(code == 200) { "HTTP $code" }
+            if (code == 429) failed(service.provider, 60_000, "limit reached, resting 60 s")
+            if (code == 401 || code == 403) failed(service.provider, 10 * 60_000, "key refused ($code)")
+            if (code != 200) failed(service.provider, 30_000, "HTTP $code") // (1.16.8) was check(code == 200): now it rests 30 s
             val answer = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
             val text = (if (verbose) answer.optJSONArray("segments")?.let { keep(it) } else null) ?: answer.optString("text").trim()
             lastError = ""
             return clean(text, hints, tag, pcm.size / 2 * 1000L / 16_000).also { if (it == null && text.isNotBlank()) Diag.add("I", "ears: cloud text discarded (no voice, a loop or her own prompt)") }
+        } finally { request.detached(conn); conn.disconnect() }
+    }
+
+    /**
+     * (1.16.8) Gemini (free key): the sound goes in a generateContent request with an instruction to write only what
+     * was said. The answer's text parts are the transcript; NOSPEECH or nothing means no voice.
+     */
+    private fun runGemini(key: String, tag: String, pcm: ByteArray, hints: List<String>, request: Request): String? {
+        val lang = tag.substringBefore('-').lowercase()
+        val instruction = "You are a speech-to-text engine. Transcribe exactly what the person says, in the language with code $lang, " +
+            "with no comments, no quotes, no translation and no answer to what they ask. The audio may start with the name Capri. " +
+            "If there is no clear human speech, answer with exactly NOSPEECH."
+        val json = JSONObject()
+            .put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", instruction))))
+            .put("contents", JSONArray().put(JSONObject()
+                .put("role", "user")
+                .put("parts", JSONArray()
+                    .put(JSONObject().put("inline_data", JSONObject()
+                        .put("mime_type", "audio/wav")
+                        .put("data", Base64.encodeToString(wav(pcm), Base64.NO_WRAP))))
+                    .put(JSONObject().put("text", "Transcribe.")))))
+            .put("generationConfig", JSONObject().put("temperature", 0).put("maxOutputTokens", 300))
+        val bytes = json.toString().toByteArray()
+        val conn = (URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent")
+            .openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            doOutput = true
+            connectTimeout = 4_000
+            readTimeout = 9_000
+            setRequestProperty("x-goog-api-key", key)
+            setRequestProperty("Content-Type", "application/json")
+            setFixedLengthStreamingMode(bytes.size)
+        }
+        if (!request.attach(conn)) { conn.disconnect(); return null }
+        try {
+            if (request.cancelled()) return null
+            conn.outputStream.use { it.write(bytes) }
+            if (request.cancelled()) return null
+            val code = conn.responseCode
+            if (code == 429) failed("gemini", 60_000, "limit reached, resting 60 s")
+            if (code == 401 || code == 403) failed("gemini", 10 * 60_000, "key refused ($code)")
+            // (1.16.8) Google answers a wrong key with 400 and "API key not valid": that is a refused key too
+            if (code == 400) {
+                val err = conn.errorStream?.bufferedReader()?.use { it.readText() } ?: ""
+                if (err.contains("API key")) failed("gemini", 10 * 60_000, "key refused (400)")
+            }
+            if (code != 200) failed("gemini", 30_000, "HTTP $code")
+            val answer = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
+            val parts = answer.optJSONArray("candidates")?.optJSONObject(0)?.optJSONObject("content")?.optJSONArray("parts")
+            val sb = StringBuilder()
+            if (parts != null) for (i in 0 until parts.length()) sb.append(parts.optJSONObject(i)?.optString("text") ?: "")
+            val text = sb.toString().trim()
+            if (text.isEmpty() || text.contains("NOSPEECH", ignoreCase = true)) return null
+            lastError = ""
+            return clean(text, hints, tag, pcm.size / 2 * 1000L / 16_000).also { if (it == null) Diag.add("I", "ears: cloud text discarded (no voice, a loop or her own prompt)") }
         } finally { request.detached(conn); conn.disconnect() }
     }
 
