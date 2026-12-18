@@ -2,6 +2,15 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.6
+
+- **🛠 Errori corretti**
+- **Risposte più veloci:** l’IA gratuita risponde ancora più in fretta (se una è lenta, subentra la successiva dopo 7 secondi), e le domande che richiedono ragionamento vanno ai modelli più grandi.
+- **Gemini:** le domande semplici le risolve Flash-Lite, quelle che richiedono ragionamento un modello Flash e quelle difficili il miglior modello della tua chiave (Pro), con gli altri di riserva.
+- **Ti capisce meglio a voce:** i comandi che il riconoscimento scriveva male («ferma la musica», «più volume», «apri la fotocamera», «che ore sono»…) ora vengono capiti senza passare dall’IA, e funzionano anche «spegni la musica», «continua la musica» e «volume su/giù».
+- **«Recupera…» non diventa più «ricordami…»:** le parole che somigliano a un comando ma significano altro (recupera, ripara, raccogli…) restano come le hai dette.
+- **Ti richiedeva la chiave:** se il tuo servizio di IA ci metteva a darti l’elenco dei modelli, Capri ti mandava a inserire la chiave anche se l’avevi già. Ora la usa e, se fallisce davvero, ti dice perché.
+
 ## 1.16.5
 
 - **🛠 Errori corretti**

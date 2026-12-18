@@ -65,3 +65,10 @@ for (const [said, who] of [['desde yama a mamá', 'mama'], ['ya llamale a Ana', 
 }
 test('alarma tras reparar', () => { assert.deepEqual(parseClock(tidy('desde despiertame a las 7')), { kind: 'alarm', hour: 7, minute: 0 }); });
 test('abrir tras reparar', () => { if (OPEN_ASK) assert.ok(OPEN_ASK.test(tidy('ya abri spotify'))); });
+
+test('«recupera» and other look-alikes are not turned into «recuérdame» (1.16.7)', async () => {
+  const { tidy } = await import('../../app/src/main/assets/capri/src/renderer/js/speech-clean.js');
+  const assert = (await import('node:assert/strict')).default;
+  for (const s of ['recupera mi contraseña', 'recuperar el archivo', 'repara el audio', 'recoge la mesa']) assert.equal(tidy(s), s);
+  assert.equal(tidy('recordame comprar pan'), 'recuerdame comprar pan');
+});

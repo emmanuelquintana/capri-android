@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { askWeight, LIGHT, THINK, HEAVY } from '../../app/src/main/assets/android/ask-weight.js';
+const w = (s) => askWeight([{ role: 'system', content: 'persona '.repeat(300) }, { role: 'user', content: s }]);
+assert.equal(w('hola capri'), LIGHT);
+assert.equal(w('¿cuánto es 17 por 23?'), LIGHT);
+assert.equal(w('explícame cómo funciona la fotosíntesis'), THINK);
+assert.equal(w('analiza paso a paso este algoritmo de ordenamiento y compáralo con quicksort'), HEAVY);
+assert.equal(w('x '.repeat(200)), HEAVY);
+assert.equal(askWeight([{ role: 'user', content: [{ type: 'text', text: 'hola' }, { type: 'image_url' }] }]), LIGHT);
+console.log('ask-weight ok');
