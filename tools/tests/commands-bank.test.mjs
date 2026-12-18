@@ -65,7 +65,7 @@ const BANK = [
   // ---- más: versiones mal oídas y formas indirectas
   ['es', 'oye pon música', 'ai'], ['es', 'ya reproduce algo de Enjambre', 'play'], ['es', 'a ver toca despacito', 'play'], ['es', 'pues pon la de Peso Pluma', 'play'], ['es', 'bueno abre youtube', 'open'],
   ['es', 'oye puedes abrir spotify por favor', 'open'], ['es', 'por favor qué hora es', 'time'], ['es', 'ya dime la hora', 'time'], ['es', 'oye qué noticias hay hoy', 'news'], ['es', 'a ver qué clima hace', 'weather'],
-  ['es', 'pausa la canción', 'media:pause'], ['es', 'para la música', 'ai'], ['es', 'más fuerte', 'ai'], ['es', 'pon la siguiente', 'media:next'], ['es', 'quita esa canción', 'ai'],
+  ['es', 'pausa la canción', 'media:pause'], ['es', 'para la música', 'media:pause'], ['es', 'más fuerte', 'ai'], ['es', 'pon la siguiente', 'media:next'], ['es', 'quita esa canción', 'media:next'],
   ['es', 'ya llama a mi hermana', 'call'], ['es', 'pues yama al doctor', 'call'], ['es', 'hazle una llamada a Pedro', 'call'], ['es', 'marca a Luis', 'call'],
   ['es', 'oye ponme una alarma a las siete de la mañana', 'clock'], ['es', 'a ver despiertame a las cinco', 'clock'], ['es', 'temporizador de media hora', 'clock'], ['es', 'alarma para las 8 y cuarto', 'clock'],
   ['es', 'prende el aire', 'home'], ['es', 'apaga el aire', 'home'], ['es', 'baja la luz', 'home'], ['es', 'pon la luz al 30', 'home'], ['es', 'cierra las cortinas', 'home'], ['es', 'prende la tele de la sala', 'home'],

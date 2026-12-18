@@ -488,6 +488,16 @@ function inLane(provider, run) {
 // network made her wait for it (or say she had no AI when it timed out once).
 let modelsFor = null; // { key, at, list }
 const KEEP_MODELS = 10 * 60 * 1000;
+// (1.16.7) los modelos de siempre de cada servicio con clave, solo para cuando su lista no se pudo leer (ver refreshModels)
+const LAST_RESORT = {
+  groq: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
+  gemini: ['gemini-2.5-flash', 'gemini-2.0-flash'],
+  openai: ['gpt-4o-mini', 'gpt-4.1-mini'],
+  mistral: ['mistral-small-latest'],
+  deepseek: ['deepseek-chat'],
+  openrouter: ['openrouter/auto'],
+  pollinations: ['openai-fast', 'openai'],
+};
 async function refreshModels({ fresh = false } = {}) {
   const key = JSON.stringify([cfg.provider, cfg.apiKeys?.[cfg.provider] || '', cfg.customUrl || '', cfg.ollamaHost || '']);
   if (!fresh && modelsFor?.key === key && Date.now() - modelsFor.at < KEEP_MODELS) {
@@ -496,14 +506,25 @@ async function refreshModels({ fresh = false } = {}) {
   }
   chatError = null;
   chatErrorCode = null;
+  let listStatus = 0;
   const list = await llm.models(cfg.provider, await llmConfig()).catch((err) => {
     chatError = err.message;
     chatErrorCode = err.code || null;
+    listStatus = Number(err.status) || 0;
     return null;
   });
   // a slow answer once (timed out): the list from a little while ago still holds
   if (!list && modelsFor?.key === key && Date.now() - modelsFor.at < 6 * KEEP_MODELS && !/40[13]|invalid|unauthor/i.test(chatError || '')) {
     chatModels = modelsFor.list;
+    return chatModels;
+  }
+  // (1.16.7, «le pongo la clave y no responde») el servicio no dejó ver su lista (tardó más de 5 s, un 5xx, 429…) pero la clave
+  // está puesta y no la rechazó: se prueba con sus modelos de siempre, en vez de mandarte otra vez a pedir la clave.
+  // El mensaje real, si falla, lo dice el chat. Una clave mala (401/403) o sin poner sí sigue a su configuración.
+  const authProblem = chatErrorCode === 'nokey' || chatErrorCode === 'nourl' || listStatus === 401 || listStatus === 403 || /40[13]|invalid|unauthor|no api key/i.test(chatError || '');
+  if ((!list || (cfg.provider === 'gemini' && !list.length)) && LAST_RESORT[cfg.provider] && !authProblem) {
+    chatModels = LAST_RESORT[cfg.provider].filter((m) => !retired.has(m));
+    if (!chatModels.length) chatModels = LAST_RESORT[cfg.provider];
     return chatModels;
   }
   chatModels = list && cfg.provider === 'nvidia' ? nvidiaModels(list) : list;

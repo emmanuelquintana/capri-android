@@ -2,6 +2,13 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.7
+
+- **🛠 Bugs corrigés**
+- **Elle te comprend mieux à la voix :** les ordres que le micro écrivait de travers («arrête la musique», «monte le son», «ouvre l’appareil photo», «quelle heure est-il»…) sont compris sans passer par l’IA, et «éteins la musique», «continue la musique», «volume plus/moins» marchent aussi.
+- **«Récupère…» ne devient plus «rappelle-moi…» :** les mots qui ressemblent à un ordre mais veulent dire autre chose (récupère, répare, ramasse…) restent comme tu les as dits.
+- **Elle te redemandait la clé :** si ton service d’IA tardait à donner sa liste de modèles, Capri te renvoyait saisir la clé alors que tu l’avais déjà. Maintenant elle l’utilise et, si ça échoue vraiment, te dit pourquoi.
+
 ## 1.16.6
 
 - **🛠 Bugs corrigés**
