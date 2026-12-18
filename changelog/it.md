@@ -2,6 +2,12 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.8
+
+- **🛠 Errori corretti**
+- **Basta «la chiave non funziona» senza motivo:** un'IA sovraccarica o con limite non viene più scambiata per una chiave sbagliata. E se la tua chiave fallisce davvero, Capri risponde con le tue altre IA o con l'IA gratuita e te lo dice, invece di restare in silenzio.
+- **Udito nel cloud con Gemini e Mistral:** nelle impostazioni vocali, «Udito più fine» ora funziona anche con la tua chiave Gemini (gratuita) o Mistral, oltre a Groq e OpenAI. Se un servizio raggiunge il limite o fallisce, subentra il successivo senza farti aspettare.
+
 ## 1.16.7
 
 - **🛠 Errori corretti**

@@ -2,6 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.8
+
+- **🛠 Bugs fixed**
+- **No more «the key doesn't work» for no reason:** a busy or rate-limited AI is no longer mistaken for a bad key. And if your key really fails, Capri answers with your other AIs or the free AI and tells you, instead of going quiet.
+- **Cloud hearing with Gemini and Mistral:** in voice settings, «Sharper hearing» now also works with your Gemini (free) or Mistral key, besides Groq and OpenAI. If a service hits its limit or fails, the next one takes over without making you wait.
+
 ## 1.16.7
 
 - **🛠 Bugs fixed**

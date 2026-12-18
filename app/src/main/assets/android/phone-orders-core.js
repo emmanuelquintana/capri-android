@@ -1,8 +1,8 @@
-// Jarvis on the phone (1.16.0, the PC's jarvis-voice.js of 1.15.0): what you ask of your phone, out loud ("Capri, …")
+// Voice orders on the phone (1.16.0, the PC’s pc-orders.js of 1.15.0): what you ask of your phone, out loud ("Capri, …")
 // or in her chat, answered at once without her AI: the volume to a number or a level ("volumen al 50", "sube un poco
 // el volumen"), how the phone is doing (battery, storage, memory), what you copied, a settings page ("abre el wifi"),
 // and orders chained in one sentence ("abre WhatsApp y sube el volumen"). Words only: no window, no bridge, so it runs
-// in Node too (tools/tests/jarvis-phone-core.test.mjs). listen.js does the phone part (pc:do, clipboard:read).
+// in Node too (tools/tests/phone-orders-core.test.mjs). listen.js does the phone part (pc:do, clipboard:read).
 //   askedPhone(raw):                 { what:'volume', level | delta } | { what:'status', info } | { what:'clipboard' }
 //                                    | { what:'settings', page } | null
 //   phoneLine(lang, result):         { line, face }: her line for what came back from the phone (or a miss)

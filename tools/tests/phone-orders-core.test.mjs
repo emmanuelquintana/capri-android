@@ -1,7 +1,7 @@
-// node tools/tests/jarvis-phone-core.test.mjs   (Jarvis on the phone: volume, status, clipboard, settings pages, chained orders)
+// node tools/tests/phone-orders-core.test.mjs   (Voice orders on the phone: volume, status, clipboard, settings pages, chained orders)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { askedPhone, phoneLine, splitPhoneChain } from '../../app/src/main/assets/android/jarvis-phone-core.js';
+import { askedPhone, phoneLine, splitPhoneChain } from '../../app/src/main/assets/android/phone-orders-core.js';
 
 // ---- volume: a number, a level, or a step ("un poco", "mucho")
 const VOLUME = [
