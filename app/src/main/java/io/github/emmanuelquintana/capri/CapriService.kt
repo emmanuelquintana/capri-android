@@ -46,9 +46,13 @@ class CapriService : Service() {
                     Sleep.screenOff(context) // (1.11.0) her sleep mode counts it
                     overlay?.pause()
                     shake?.set(false)
+                    // su mirada en vivo se para con la pantalla apagada (sin pantalla no hay nada que mirar, y la captura
+                    // gasta batería). No se reanuda al encenderla: volver a capturar pediría otra vez el permiso de Android
+                    if (eyesMade && eyes.live) { eyes.stopLive(); overlay?.emit("look:stopped", "{}") }
                 }
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
                     if (intent.action == Intent.ACTION_SCREEN_ON) Sleep.screenOn(context)
+                    if (intent.action == Intent.ACTION_USER_PRESENT) Zen.unlocked(context) // (Zen.kt) an unlock, counted in her zen mode
                     overlay?.resume()
                     shake?.set(true)
                     rebindNotes()
@@ -66,6 +70,11 @@ class CapriService : Service() {
 
     // the battery, as Android tells every app (no permission): her alerts when it's charged or low
     private var lastBattery = ""
+    /** La batería ahora mismo (-1 si Android no lo dice): sus oídos pasivos descansan con poca carga (Ears.update). */
+    @Volatile var batteryPercent = -1
+        private set
+    @Volatile var batteryCharging = false
+        private set
     private val battery = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val level = intent.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1)
@@ -75,9 +84,12 @@ class CapriService : Service() {
             val plugged = intent.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) != 0
             val percent = Math.round(level * 100f / scale)
             val charging = plugged || status == android.os.BatteryManager.BATTERY_STATUS_CHARGING
+            batteryPercent = percent
+            batteryCharging = charging
             val key = "$percent/$charging"
             if (key == lastBattery) return
             lastBattery = key
+            ears?.update() // (poca batería: sus oídos pasivos descansan, Ears.update)
             overlay?.emit("battery:update", JSONObject().put("percent", percent).put("charging", charging)
                 .put("full", status == android.os.BatteryManager.BATTERY_STATUS_FULL).toString())
         }
@@ -115,12 +127,13 @@ class CapriService : Service() {
     }
 
     // (1.12.0, Emma: "me decía que mi cpu estaba al 85") the phone getting warm (Android 10+): her page draws less
-    // often (saver.js) and her passive ears listen more lightly (WakeWord.kt) until it cools down
+    // often (saver.js), and her passive ears rest when it's very hot (Ears.update) until it cools down
     @Volatile var thermal = 0
         private set
     private fun hot(status: Int) {
         thermal = status
         overlay?.emit("phone:hot", JSONObject().put("level", status).toString())
+        ears?.update() // (muy caliente: sus oídos pasivos descansan)
     }
     private val thermalListener: Any? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
         android.os.PowerManager.OnThermalStatusChangedListener { st ->
@@ -136,10 +149,25 @@ class CapriService : Service() {
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         if (level >= TRIM_MEMORY_RUNNING_LOW) overlay?.trim()
+        // (1.15) the neural ears' engines (Parakeet alone is ~650 MB) go too: they load again when her ears need them
+        if (level >= TRIM_MEMORY_RUNNING_LOW && level != TRIM_MEMORY_UI_HIDDEN) runCatching { io.github.emmanuelquintana.capri.ears2.EngineCache.releaseAll() }
         // (1.11.0, V8.5) her neural voice's model (~1 GB) goes first; it loads again on her next answer.
         // (1.11.8) Not on TRIM_MEMORY_UI_HIDDEN (20): that only means the app's screens went to the background,
         // which happened every time you left the app, and her next answer had to load the model all over again.
         if (level >= TRIM_MEMORY_RUNNING_LOW && level != TRIM_MEMORY_UI_HIDDEN) CapriNeural.release("memory")
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+        overlay?.trim()
+        runCatching { io.github.emmanuelquintana.capri.ears2.EngineCache.releaseAll() }
+        CapriNeural.release("memory")
+    }
+
+    // (1.15) swiped away from the recent apps: some phones then stop her service. She asks to come back at once.
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        if (Watchdog.wanted(this)) Watchdog.comeBackSoon(this)
     }
 
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
@@ -153,18 +181,28 @@ class CapriService : Service() {
         Diag.init(this)
         running = true
         current = this
-        bridge = HostBridge(this)
-        visible = bridge.store.configFlag("visible", true)
+        // (1.16) the notification first: Android gives a few seconds after the start, and a slow first run after an
+        // update («la app no responde») must not use them up. «wanted» is set in onStartCommand, not here: a start
+        // nobody asked for (an alarm, the app's chat) must not turn her watchdog back on after a «Salir».
         createChannel()
-        checkUpdates()
         startForegroundCompat()
+        bridge = HostBridge(this)
+        // (1.14.x) keys saved before the Keystore fallback: sealed the new way, before her page reads them (small, quick)
+        runCatching { bridge.store.upgradeSecrets() }.onFailure { Diag.add("W", "key: upgrade failed (${it.javaClass.simpleName})") }
+        visible = bridge.store.configFlag("visible", true)
         Diag.add("I", "service started (Android ${Build.VERSION.RELEASE}, API ${Build.VERSION.SDK_INT})")
-        // (1.13.0) why the system closed her last time (memory, a crash, a restriction): in the log a bug report carries
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) runCatching {
-            getSystemService(android.app.ActivityManager::class.java)?.getHistoricalProcessExitReasons(packageName, 0, 2)?.forEach {
-                Diag.add("I", "last exit: reason ${it.reason} (${it.description ?: "-"}) importance ${it.importance}")
+        // (1.16) these ask the system (a binder call each): not on the screen's thread
+        Threads.make {
+            runCatching { Watchdog.schedule(this) }
+            runCatching { Watchdog.learnFromExit(this) }
+            // (1.13.0) why the system closed her last time (memory, a crash, a restriction): in the log a bug report carries
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) runCatching {
+                getSystemService(android.app.ActivityManager::class.java)?.getHistoricalProcessExitReasons(packageName, 0, 2)?.forEach {
+                    Diag.add("I", "last exit: reason ${it.reason} (${it.description ?: "-"}) importance ${it.importance}")
+                }
             }
-        }
+        }.start()
+        checkUpdates()
         CapriWidget.update(this, visible)
         if (!Settings.canDrawOverlays(this)) {
             Diag.add("E", "no permission to show over other apps")
@@ -182,7 +220,8 @@ class CapriService : Service() {
         // (1.12.0) a shake of the phone: she reacts (shake.js)
         shake = Shake(this) { overlay?.emit("phone:shaken", "{}") }.also { it.set(true) }
         games = GameWatch(this).also { it.start() }
-        hooks = HookServer(this) { evt -> overlay?.emit("claude:event", evt) }.also { it.start() }
+        Zen.resume(this) // (Zen.kt) a zen mode still on goes on where it was
+        hooks =HookServer(this) { evt -> overlay?.emit("claude:event", evt) }.also { it.start() }
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_SCREEN_ON)
@@ -204,6 +243,9 @@ class CapriService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // (1.16) she's «wanted» only when somebody asked for her (the app, her widget, a tile, boot): not for a quit,
+        // nor for a start the system made on its own (null intent) or an alarm/chat that only needed her page for a moment.
+        if (intent != null && intent.action != ACTION_QUIT && !intent.getBooleanExtra(EXTRA_AUTO, false)) Watchdog.setWanted(this, true)
         when (intent?.action) {
             ACTION_MENU -> command("menu")
             ACTION_TOGGLE -> command("toggle")
@@ -310,35 +352,42 @@ class CapriService : Service() {
     }
 
     fun quit() {
+        Watchdog.setWanted(this, false) // you closed her: nobody brings her back
+        Watchdog.cancelComeBack(this)
+        // (1.16) her window goes now, not only when Android gets to onDestroy
+        overlay?.destroy()
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
 
     override fun onDestroy() {
         running = false
-        CapriNeural.cancel()
-        CapriNeural.release("stop")
+        // (1.16) her window first, and every step on its own: one that threw left her invisible window over the screen,
+        // taking the taps of whatever was under it.
+        runCatching { overlay?.destroy() }
+        overlay = null
+        runCatching { CapriNeural.cancel() }
+        runCatching { CapriNeural.release("stop") }
         ticker.removeCallbacks(check)
+        ticker.removeCallbacks(newsTick)
         if (current === this) current = null
         Diag.add("I", "service stopped")
-        CapriWidget.update(this)
+        runCatching { CapriWidget.update(this) }
         try { unregisterReceiver(screen) } catch (_: Exception) {}
         try { unregisterReceiver(battery) } catch (_: Exception) {}
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) runCatching {
             getSystemService(android.os.PowerManager::class.java)!!.removeThermalStatusListener(thermalListener as android.os.PowerManager.OnThermalStatusChangedListener)
         }
         try { unregisterReceiver(removed) } catch (_: Exception) {}
-        hooks?.stop()
-        ears?.destroy()
+        runCatching { hooks?.stop() }
+        runCatching { ears?.destroy() }
         ears = null
-        shake?.set(false)
+        runCatching { shake?.set(false) }
         shake = null
-        games?.stop()
+        runCatching { games?.stop() }
         games = null
-        if (eyesMade) eyes.destroy()
-        overlay?.destroy()
-        overlay = null
-        if (::bridge.isInitialized) bridge.shutdown()
+        runCatching { if (eyesMade) eyes.destroy() }
+        if (::bridge.isInitialized) runCatching { bridge.shutdown() }
         super.onDestroy()
     }
 
@@ -397,15 +446,31 @@ class CapriService : Service() {
 
     private fun checkUpdates() {
         Updater.checkInBackground(this) { r -> newRelease(r) }
+        watchNews()
         UpdateJob.schedule(this)
         ticker.removeCallbacks(check)
         ticker.postDelayed(check, Updater.CHECK_EVERY + 60_000)
+    }
+
+    // (1.15.7) «Noticias y avances»: a notification and her word; a look every half hour while her service is up
+    private val newsTick = Runnable { watchNews() }
+
+    private fun watchNews() {
+        NewsWatch.check(this) { items -> newNews(items) }
+        ticker.removeCallbacks(newsTick)
+        ticker.postDelayed(newsTick, 30L * 60L * 1000L)
     }
 
     /** A newer release just found: she says so on screen too (host.js). */
     fun newRelease(r: Updater.Release) {
         val json = JSONObject().put("version", r.version).put("notes", r.notes).toString()
         ticker.postDelayed({ overlay?.emit("capri:update", json) }, if (pageReady) 0 else 20_000)
+    }
+
+    /** (1.15.7) New «Noticias y avances» just found: she says it on screen too (host.js: capri:news, her phrase news.new). */
+    fun newNews(items: List<NewsFeed.Item>) {
+        val json = org.json.JSONObject().put("count", items.size).put("title", items.firstOrNull()?.title.orEmpty()).toString()
+        ticker.postDelayed({ overlay?.emit("capri:news", json) }, if (pageReady) 0 else 20_000)
     }
 
     // her last word, for her notification (a wink in your notification shade): what she said, her face
@@ -483,6 +548,7 @@ class CapriService : Service() {
         const val ACTION_TOGGLE = "capri.TOGGLE"
         const val ACTION_SUMMON = "capri.SUMMON" // (1.10.0) Android's accessibility button: out of nowhere
         const val ACTION_QUIT = "capri.QUIT"
+        const val EXTRA_AUTO = "capri.auto"
         const val ACTION_SETUP = "capri.SETUP"
         const val ACTION_WARDROBE = "capri.WARDROBE" // the app's Settings: open her wardrobe on her
         const val ACTION_CHAT = "capri.CHAT"
@@ -496,8 +562,9 @@ class CapriService : Service() {
         const val ACTION_SHARE = "capri.SHARE"
         private val FACES = setOf("aside", "calm", "laugh", "look", "many", "smug", "wide")
 
-        fun start(context: Context, action: String? = null) {
-            context.startForegroundService(Intent(context, CapriService::class.java).setAction(action))
+        /** (1.16) [auto]: the start wasn't asked for by you (an alarm, a message in the app's Chat): she isn't «wanted» by it. */
+        fun start(context: Context, action: String? = null, auto: Boolean = false) {
+            context.startForegroundService(Intent(context, CapriService::class.java).setAction(action).putExtra(EXTRA_AUTO, auto))
         }
 
         fun send(context: Context, action: String) {

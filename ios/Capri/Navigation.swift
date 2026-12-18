@@ -5,6 +5,7 @@ import OSLog
 enum AppSheet: Identifiable, Equatable {
     case page(WebPage)
     case voice
+    case ai
     case sleep
 
     var id: String { String(describing: self) }
@@ -12,7 +13,7 @@ enum AppSheet: Identifiable, Equatable {
 
 /// Lo que en Android eran los Intent (PageActivity, CastActivity, ClosetActivity, EXTRA_TAB): los ajustes y las
 /// pantallas piden una pantalla por nombre y RootView cambia de pestaña o presenta la hoja.
-/// Nombres: chatlog, neuro, cast, closet (store=1 abre la tienda), games (game=id), voice (Ajustes › Voz).
+/// Nombres: chatlog, neuro, cast, closet (store=1 abre la tienda), games (game=id), voice (Ajustes › Voz), ai (Ajustes › Idioma y su IA).
 final class AppNavigator: ObservableObject {
     static let shared = AppNavigator()
 
@@ -31,6 +32,8 @@ final class AppNavigator: ObservableObject {
             sheet = .page(.neuro)
         case "cast":
             sheet = .page(.cast)
+        case "recap":
+            sheet = .page(.recap)
         case "closet":
             if extra["store"] == "1" {
                 sheet = .page(.closet(store: true))
@@ -47,6 +50,10 @@ final class AppNavigator: ObservableObject {
             // Ajustes › Voz: se muestra la pestaña de Ajustes y encima la pantalla de voz.
             requestedTab = .settings
             sheet = .voice
+        case "ai":
+            // Ajustes › Idioma y su IA: igual que Ajustes › Voz, la pestaña de Ajustes y encima la pantalla.
+            requestedTab = .settings
+            sheet = .ai
         default:
             log.info("pantalla desconocida: \(screen, privacy: .public)")
         }

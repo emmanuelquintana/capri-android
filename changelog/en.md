@@ -2,6 +2,84 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.6
+
+- **🛠 Bugs fixed**
+- **Faster answers:** the free AI now answers even faster (if one is slow, the next takes over after 7 seconds), and questions that need thought go to the biggest models.
+- **Gemini:** simple questions are answered by Flash-Lite, ones that need thought by a Flash model, and hard ones by the best model your key has (Pro), with the others as backup.
+- **She understands your voice better:** commands the recognizer wrote badly («stop the music», «volume up», «open the camera», «tell me the time»…) are now understood without going to the AI, and «quiet the music», «turn off the music», «keep playing» and «volume up/down» work too.
+- **«Recover…» no longer becomes «remind me…»:** words that look like a command but mean something else (recover, repair, pick up…) are left as you said them.
+- **Asking for your key again:** if your AI service was slow to give its list of models, Capri sent you to enter the key even though you had it. Now she uses it and, if it really fails, tells you why.
+
+## 1.16.5
+
+- **🛠 Bugs fixed**
+- **Gemini:** Capri now uses its fast models (Flash-Lite) first, which answer in seconds. The big Flash models took over 30 seconds or were overloaded, so it looked like she wasn’t answering.
+
+## 1.16.4
+
+- **🛠 Bugs fixed**
+- **Free AI:** no longer says «very busy» and answers again. It’s now several free AIs that take turns by themselves: it replies in a second or two and can also see your screen.
+- **Signing in with email:** when you open the app for the first time with «I already have an account», if your copy can't come right then (no connection or the server reached its daily limit) you no longer get stuck on the welcome screen: it tells you why and you go on signed in.
+- **Your own AI (Gemini, Groq…):** if your model runs out of quota, Capri tries more models of your same key before giving up, and the free AI no longer takes your AI’s turn. If really nobody can answer, she tells you which AI is overloaded instead of blaming the free AI.
+
+## 1.16.1
+
+- **🛠 Bugs fixed**
+- **Chat:** Capri no longer stops answering or leaves the chat stuck after updating. If an answer gets stuck, she tells you and your next message goes through.
+- **Music:** playing a song no longer freezes everything else while the music app wakes up.
+- **Connecting your AI:** a good key is no longer rejected with «That didn’t work» because one model was slow or busy; it is only rejected when the service says the key is wrong.
+
+## 1.16.0
+
+- **✨ What's new**
+- **Your recap:** your year with Capri in slides, ready to share: how many days we've been together, how much we've talked, what we've played and your type. Open it from What's new, the bell, or the offer after updating, and see «How we've grown» too. It all stays on your phone.
+- **Immersive voice:** when Capri looks at your screen her voice changes with what she sees (fear, sadness, joy, boredom). New option in Personality: «Talks as if she were real», so she doesn't mention screens or apps (if you ask her seriously, she tells the truth).
+- **More useful assistant:** ask «volume to 50», «how much battery do I have», «how much free space do I have», «what did I copy» or «open wifi» and Capri does it or answers instantly, even chained («open wifi and turn the volume up»).
+- **Your recap:** your year with Capri in slides, ready to share: how many days we've been together, how much we've talked, what we've played and your type. Open it from What's new, the bell, or the offer after updating, and see «How we've grown» too. It all stays on your phone.
+- **Several conversations:** you can now have as many conversations with Capri as you like, just like in an AI chat. Each one keeps its own history and its own context, so she never mixes what you talked about in one with another. Tap «💬» above the chat to start a new one, switch, rename or delete. Your usual chat stays as «Main chat». What Capri knows about you (your tastes, her personality) is the same in all of them.
+- **Memory:** Capri remembers when she saw you, greets you only once after an absence, and keeps recent chat after restarting.
+- **Player:** jump straight to the minute you want by entering a time (m:ss).
+- **Hangman:** play with Capri, get clues and keep your score.
+- **Tetris:** clear lines with touch or keyboard controls and keep your score.
+- **Pinball:** move the flippers, hit bumpers and keep your score.
+- **Chat:** long pasted text is kept in full as `pegado.txt` instead of being cut off.
+- **PDF:** Capri extracts text on the device page by page; image-only PDFs show a clear notice and a preview is used.
+- **Snooze your way:** when you snooze a reminder or an alarm you choose how long: 1, 5, 10, 15, 30 minutes or any time you like, and Capri remembers it.
+- **Minecraft:** a section of its own to start Bedrock addons, review your creations and open them in Minecraft.
+- **Banks:** Capri steps aside when you open your bank’s app: she turns accessibility and notification access off for a moment and back on when you leave (set up once from Permissions).
+- **«Capri's sleep» widget:** two buttons, «Go to sleep» and «I'm awake», right from your home screen.
+- **Activities and pomodoro:** your classes are now activities: study, work, gym or focus, with focus and break blocks. Capri tells you at every change, congratulates you when you finish, and you can start one right now.
+- **Zen mode:** Capri counts how many times you unlock your phone and tells you when you open the apps you chose to leave alone; if you manage, she congratulates you.
+- **Capri stops opening her app on her own:** new setting «Don't let Capri open her app on her own», on by default.
+- **Long messages and files:** write or paste much longer texts (code included) and send PDFs and text files more reliably; Capri can answer with whole files and code and tells you if something can't be read.
+- **New conversation at hand:** a «＋» button next to the conversation picker, and a Tutorials button that takes you to the TikTok videos.
+- **Games in sections:** the minigames are grouped in four foldable sections, and Brick Breaker, Neon Flight and Mini Sudoku arrive.
+- **Your week with Capri:** every Sunday at 8 PM she tells you how your week went (sleep, focus and streaks), and you can see it in Features.
+- **Study mode:** send a PDF or file and Capri quizzes you on it, with a grade at the end.
+- **Distraction-free focus:** during a focus block Capri stays quiet (and can silence your phone's notifications if you allow it). New «Capri's Pomodoro» widget with a countdown.
+- **Export conversations:** save one or all as Markdown, text or JSON and share them. You can also pin conversations and group them in folders.
+- **Battery:** Capri uses less battery: she calms down with the screen off, when the phone is hot, or when the battery is low.
+- **News your way:** in Settings › News pick the topics you care about (geek, movies & TV, anime, video games, music, K-pop and more), add what you follow yourself (like «Doomsday») and tick your favourite sources (IGN, The Verge, Variety, Crunchyroll and many more). You can also ask for one on the spot: «Capri, news about anime».
+
+- **Smoother, Edgerunners-style interface:** when you switch screens Capri's red lightning bolt crosses it and the screen comes in with a small glitch; the bottom bar has a sliding yellow capsule, and when you put your finger on it the button rises inside the bar (slide your finger to pick). Buttons bounce when tapped, the store reloads when you pull down, and tapping the tab you're already on takes you to the top. In Lite they get shorter and in Ultra lite they turn off, so it runs smoothly on any device.
+- **ZIP backup:** export and import your Capri copy from «Your account», no sign-in needed.
+- **AI settings in one tap:** the «Which AI answers her?» picker has a button that opens the AI settings.
+- **🛠 Bugs fixed**
+- In Music, sorting, shuffle and repeat are now at the top, before your playlists.
+- The bell no longer covers the search button in Music.
+- **Account:** «Save now» no longer fails with «Something went wrong» when your backup is big: if it doesn't fit, Capri keeps your newest chat and drops the oldest.
+- **Spontaneous thoughts:** Capri no longer starts a sentence and cuts it off; she waits for a complete sentence and leaves enough time to finish it.
+- **AI keys:** when connecting Gemini, Groq or NVIDIA, Capri checks the same model and route she will use to talk and explains whether permissions, quota, model or region caused the failure.
+- **Voice indicators:** the bars are no longer black or stuck on older WebViews.
+- **Sleep mode:** tapping Capri, using the wake button, or saying “I’m awake” reliably wakes her without putting her back to sleep.
+- **Minecraft addons:** what Capri makes now shows up: every item has its drawn icon (swords, axes, pickaxes, gems, potions…), appears in the creative menu, has its name and blocks have their texture. Recipes are checked before the addon is saved.
+- **Your keys, safe:** your keys are stored encrypted on your phone and are no longer lost when you close Capri.
+- **Capri no longer vanishes or opens by herself:** after «Quit» she doesn’t reopen on her own, no longer leaves an invisible layer that eats your taps, and starts lighter.
+- **Microphone:** headsets with a mic (Bluetooth or wired) and phones with a very quiet microphone, like some Redmi, are now heard properly.
+- **Spotify and YouTube Music:** they play from the player without opening their apps, and YouTube Music now plays the song.
+- **Account:** if the account server reaches its daily limit, Capri explains it and tries again on her own; she also saves less often so it doesn't run out.
+
 ## 1.15.13
 
 - **✨ What's new**
@@ -19,13 +97,34 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 
 ## 1.15.10
 
-- **✨ What's new**
-- **“Hey Capri” on iPhone:** Capri now hears her name while the chat is open, hands-free, with the new voice engine. Turn it on in Voice settings › Her ears (the neural ear is right below it); the app also offers it when you open it. The models don't come inside the app: they download over Wi-Fi only if you want them, in Spanish and English.
+- **🛠 Bugs fixed**
+- **Christmas mode:** with battery saver on, the snow and lights stayed frozen; now they keep moving (a bit slower to save power).
 
 ## 1.15.9
 
 - **✨ What's new**
 - **News alerts:** when new news or progress from Capri comes out you get a notification (tap it to open the bell) and, if Capri is on screen, she tells you out loud: «Emmanuel just posted news, check them out in the app».
+
+## 1.15.8
+
+- **✨ What's new**
+- **New voice engine, now in English too:** with the app in English it listens for «hey Capri» and understands what you ask without internet. It offers to download it when you open the app (optional download, not inside the app) and, if you already had voice recognition on, moves to the new engine by itself.
+
+## 1.15.6
+
+- **🛠 Bugs fixed**
+- **Voice settings:** the neural ears (optional) now sit right below «Passive listening», so both downloads are together, one under the other.
+
+## 1.15.5
+
+- **🛠 Bug fixes**
+- **Updates:** «Check for updates» said «offline» even when you had internet; it now always finds the latest Android version and, if it really fails, tells you why.
+- **Check for updates now:** a new button in What's new that checks right then and shows you the result.
+
+## 1.15.4
+
+- **✨ What's new**
+- **New voice engine:** when you open the app it offers to download the more accurate voice recognition (optional download, over Wi-Fi, not inside the app). If you already had voice recognition on, it moves to the new engine by itself.
 
 ## 1.15.3
 
@@ -38,12 +137,20 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **🛠 Bug fixes**
 - **Chat:** the header no longer gets squeezed on small screens: «CAPRI» and her status read in full, and the camera, file, search and help buttons move to a row of their own.
 
+## 1.15.1
+
+- **🛠️ Bugs fixed**
+- **Bell:** it now only brings Capri's news and progress; updates, the tour and what's new by version are back in the What's new tab.
+
 ## 1.15.0
 
 - **✨ What's new**
-- **News bell:** updates, what's new and news are now in a bell at the top right, with a number of what you haven't seen yet.
+- **News bell:** Capri's news and progress are now behind a bell at the top right, across the whole app, with a number of what you haven't seen yet.
+- **New minigames:** Three new minigames in the Games tab: Hack (crack Capri's code), Neural cable (snake) and Blackout (lights out puzzle).
+- **Community effects:** create your own on the website, share it in the store and put it on Capri.
 - **New animations:** Capri now gets angry, sad, bored or happy with drawings of her own; she jots down your reminders, lets you pet her, uses the phone for you, sets up the chess board, builds with blocks when you play Minecraft and peeks in from the edge of the screen.
 - **Moods:** Capri now has moods of her own (happy, angry, sad or bored) depending on how you treat her and how much you play with her; it changes how she talks and her colour, and you can turn it off in Settings.
+- **Capri understands the audio of videos:** say “listen to this video” while one plays (up to 60 s, or “to the end”) and she tells you what it's about and what they say, with a screenshot; if you share a video with Capri, its sound is heard too.
 - **More resilient AI:** when an AI is busy, Capri waits briefly and retries before looking for another one you have configured.
 - **Full reminders:** see, change or delete pending reminders in chat; notifications survive a restart.
 - **Your personality:** combine several traits at low, medium or high intensity and write your own.
@@ -52,10 +159,17 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Chess:** choose from six difficulty levels. Capri searches deeper as the level rises while keeping each move responsive.
 - **Gamer mode:** use an honest optimizer to lighten Capri and a quick notepad saved on your phone.
 - **AI images:** ask Capri to create a picture; it appears in chat and you can open it to save or share.
+- **Minecraft addons:** ask Capri “make me a Minecraft addon with a fire sword”; she creates it with your AI, checks that it’s well made, saves it in Downloads and opens it in Minecraft to import it.
 - **Local voice:** connect an OpenAI-compatible server in Settings › Voice and test it; the key stays on your device.
 - **Player:** sort music by name, date or artist, reverse the order, shuffle the list, and repeat one song or the whole list.
 - **Local music:** choose a complete folder, import up to 2,000 songs, and refresh the library when new files appear.
 - **Player:** add compatible videos and listen to them in audio-only mode, even with the screen off.
+- **Messages and searches:** ask “send Ana a WhatsApp that I’m on my way” or an SMS: she finds the person in your contacts, leaves the message written and asks whether to send it; without your yes she sends nothing. She also searches for you on Maps, Google Play, Wikipedia, Amazon, Instagram or TikTok.
+- **Music:** you can now ask Capri for songs on **YouTube Music** and **Apple Music** ("play X on Apple Music", "play X on YouTube Music"), and pick them as the app where your songs play in Settings. Works with the apps installed; if you don't have one, it opens on the web.
+- **Player:** Tidal, YouTube Music, Apple Music and Amazon Music now sit in the player next to Spotify: see what is playing, pause, skip and seek from Capri. With Tidal and YouTube Music you connect your account and see your playlists and songs; with Apple Music you search and save songs in Capri; with Amazon Music you open its search. To see and control what plays, allow Capri notification access.
+- **Music by voice:** you can now say “play X on Tidal” or “play X on Amazon Music”, and in Settings you choose the app used when you just say “play X” (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music or Spotify).
+- **News and progress:** in What’s new you can see Capri’s news and progress, published from the website.
+- **I already have an account:** when you open the app for the first time you can sign in, skip the tour and bring your backup.
 - **🛠️ Bugs fixed**
 - Capri no longer closes by herself after a while: an error in a background task (downloads, ears, voice) no longer takes the whole app down; when the phone frees memory Capri lets go of what she isn't using; if Android closes her she comes back within minutes (or a notification brings her back with one tap), and if memory closes her twice in a row she turns on Light mode by herself.
 - **Answers when an AI is overloaded:** if it still cannot answer, Capri lets you know and continues with another available AI or the free one.

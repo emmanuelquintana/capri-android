@@ -17,6 +17,8 @@ enum WebPage: Equatable {
     /// Su cara en otra pantalla (cast.html, CastActivity/CastScreen de Android). Sin objeto: la app le pasa la voz
     /// con window.capriCast.voice(estado, texto).
     case cast
+    /// Tu recap (recap.html, 1.16): sus diapositivas y su tarjeta. Objeto: window.CapriPage (info, recapSnapshot, recapSay…).
+    case recap
 
     /// Nombre del objeto puente que la página espera en window; nil si no tiene (el personaje y la cara de Cast).
     var bridgeGlobal: String? {
@@ -25,7 +27,7 @@ enum WebPage: Equatable {
             return nil
         case .closet:
             return "CapriCloset"
-        case .games, .chatlog, .neuro, .music:
+        case .games, .chatlog, .neuro, .music, .recap:
             return "CapriPage"
         }
     }
@@ -47,6 +49,8 @@ enum WebPage: Equatable {
             path = "android/music.html?embed=1"
         case .cast:
             path = "android/cast.html"
+        case .recap:
+            path = "android/recap.html"
         }
         return URL(string: "\(AssetSchemeHandler.scheme)://assets/\(path)")!
     }

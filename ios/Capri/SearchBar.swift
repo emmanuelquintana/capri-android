@@ -73,12 +73,8 @@ enum SearchIndex {
         hits.append(hit("Avisos de batería", "Ajustes › Funciones", .settings))
 
         // Juegos.
-        for game in [
-            "Ajedrez", "Buscaminas", "21", "Tres en raya", "Ping pong", "Piedra papel o tijera",
-            "Conecta 4", "Memorama", "Secuencia neural", "Reflejos", "Adivina el número",
-            "Mayor o menor", "Atrapa regalos", "Fusión", "Carrera de dados"
-        ] {
-            hits.append(hit(game, "Juegos", .games))
+        for game in GameCatalog.all {
+            hits.append(hit(game.name, "Juegos", .games))
         }
 
         // Funciones (pestaña Sueño).

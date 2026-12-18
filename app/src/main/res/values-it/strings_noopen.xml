@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ajustes › «Que Capri no abra su app sola» (CapriSettings.quietApp, MainActivity treat section) -->
+    <string name="noopen_title">Che Capri non apra la sua app da sola</string>
+    <string name="noopen_how">Attivo: non porta mai la sua app in primo piano da sola. Lo fa solo quando la apri tu, tocchi una sua notifica o le chiedi qualcosa che serve in quel momento (per esempio i contatti). Disattivo: ogni tanto può riaprire la app da sola.</string>
+</resources>

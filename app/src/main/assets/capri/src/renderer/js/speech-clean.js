@@ -128,7 +128,9 @@ const FORMS_BY_LEN = [...FORM.entries()];
 // words that are only noise before a command (never a verb): the recognizer's stray starts
 const JUNK = new Set(['desde', 'de', 'y', 'e', 'o', 'pues', 'ya', 'a', 'ver', 'entonces', 'oye', 'oiga', 'hey', 'ey', 'eh', 'ok', 'okay', 'okey', 'este', 'esto', 'mira', 'mm', 'mmm', 'um', 'uh', 'ah', 'bueno', 'vale', 'bien', 'pero', 'que', 'si', 'sí', 'no', 'ahora', 'ahorita', 'capri', 'chat', 'and', 'so', 'then', 'now', 'well', 'uh', 'hmm', 'the', 'et', 'alors', 'bon', 'ben', 'e', 'então', 'agora', 'olha', 'ahí', 'ahi', 'la', 'el', 'lo', 'un', 'una']);
 // near a verb but not one ("la llamada de ayer", "un apagón")
-const NOT_VERB = new Set(['llamada', 'llamadas', 'llamado', 'subida', 'bajada', 'tocado', 'marcas', 'marcos', 'apagon', 'apagones', 'ponencia', 'buscador', 'abrazo', 'abrigo', 'cerrado', 'cierres', 'opened', 'called', 'plays', 'turned', 'turns']);
+const NOT_VERB = new Set(['llamada', 'llamadas', 'llamado', 'subida', 'bajada', 'tocado', 'marcas', 'marcos', 'apagon', 'apagones', 'ponencia', 'buscador', 'abrazo', 'abrigo', 'cerrado', 'cierres', 'opened', 'called', 'plays', 'turned', 'turns',
+  // (1.16.7, «recupera» salía «recuérdame») verbs and words that sit a letter or two from a command verb and mean something else
+  'recupera', 'recuperar', 'recuperas', 'recupere', 'recuperen', 'recuperalo', 'recuperala', 'recuperame', 'recuperado', 'recuerdo', 'recuerdos', 'recorta', 'recortar', 'recoge', 'recoger', 'recorre', 'repara', 'reparar', 'reparame', 'reproche', 'repasa', 'repasar', 'repite', 'repetir', 'rebusca', 'rebuscar', 'toco', 'tocino', 'subo', 'bajo', 'apago', 'abro', 'cierro', 'llamo', 'busco', 'pongo', 'marco', 'sigo', 'salto', 'cambio', 'despierto', 'avisa', 'avisar', 'despide', 'despedir', 'pautas', 'pausado', 'pausada']);
 const plainWord = (w) => w.normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase();
 
 function lev(a, b, max) {

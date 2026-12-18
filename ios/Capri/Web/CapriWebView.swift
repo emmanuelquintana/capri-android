@@ -15,6 +15,8 @@ struct CapriWebView: UIViewRepresentable {
     /// porque su fetch pasa por el puente.
     static let bootstrapJS = #"""
     (function () {
+      // La capa web mira esta bandera para lo que iOS no puede (p. ej. zen.js no cuenta las apps abiertas).
+      window.capriPlatform = 'ios';
       const post = (msg) => window.webkit.messageHandlers.capri.postMessage(msg);
       window.CapriNative = {
         invoke(id, m, a) { post({ id: id, method: m, args: a }); },

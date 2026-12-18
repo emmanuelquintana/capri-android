@@ -9,6 +9,8 @@ enum GamesPage {
         // El último resultado (Android: SharedPreferences «games»). Lo muestra luego la app si hace falta.
         session.forward("played") { args in
             UserDefaults.standard.set(String(PageArgs.string(args, 0).prefix(400)), forKey: "games.last")
+            // (1.16.0) Tu recap: una partida más, del juego que sea
+            RecapStore.game(PageArgs.object(args, 0)["game"] as? String ?? "")
             return NSNull()
         }
     }

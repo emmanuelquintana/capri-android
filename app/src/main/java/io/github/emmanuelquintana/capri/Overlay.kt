@@ -7,6 +7,7 @@ import android.graphics.PixelFormat
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.util.Log
 import android.view.Gravity
 import android.view.KeyEvent
@@ -45,6 +46,8 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
     // (1.9.0) her page frozen (a half-drawn panel, nothing moving, "se me desapareció el chat"): fresh
     private val heartbeat = object : Runnable {
         override fun run() {
+            // (1.16) a missed SCREEN_ON left her page paused: frozen and invisible with the screen on. Back on here.
+            if (paused && context.getSystemService(android.os.PowerManager::class.java)?.isInteractive == true) resume()
             val now = System.currentTimeMillis()
             if (up && !paused && webView != null && aliveAt > 0 && now - aliveAt > FROZEN_MS) {
                 aliveAt = 0
@@ -65,7 +68,22 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
     /** (1.12.2, Emma: "en modo DeX está enorme") her page's scale: smaller on a DeX monitor, 1 everywhere else. */
     private var zoom = 1.0
 
+    /**
+     * (1.16) her window could not open (the WebView being updated, a bad token, the overlay permission
+     * blinking): what was half set is put away, and she tries again with the usual wait, instead of
+     * `webView` staying set and every later show() returning early.
+     */
     fun show() {
+        try { build() } catch (e: Throwable) {
+            bridge.log.add("E", "her window could not open: ${e.javaClass.simpleName} ${e.message}")
+            webView?.let { runCatching { wm.removeView(it) }; runCatching { it.destroy() } }
+            webView = null
+            pads.clear()
+            if (!closed && Settings.canDrawOverlays(context)) restart("her window could not open")
+        }
+    }
+
+    private fun build() {
         if (webView != null) return
         closed = false
         zoom = if (desktop(context)) DEX_ZOOM else 1.0
@@ -325,6 +343,9 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
     /** Where her page can be touched, in CSS px (touch.js): [[left, top, right, bottom], ...]. */
     fun setRegions(rects: JSONArray, dpr: Double) = main.post {
         Log.d("capri", "regions $dpr $rects") // logcat only: where she can be touched (CI taps her by it)
+        // (1.16) after she's closed (or while her page is being replaced) a late message from the old page used to add
+        // touch pads again, with nobody left to remove them: an invisible window eating the taps over other apps
+        if (closed || webView == null) { pads.clear(); return@post }
         pads.update(rects, dpr)
     }
 
@@ -377,9 +398,9 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
     }
 
     /** She's stopped: her window goes, and no restart brings it back. */
-    fun destroy() = main.post {
-        closed = true
-        drop()
+    fun destroy() {
+        closed = true // at once: whatever the old page still sends is ignored
+        main.post { closed = true; drop(); pads.clear() }
     }
 
     private fun drop() {

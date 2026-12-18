@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_export">Exportar</string>
+    <string name="cx_export_all">Exportar todas</string>
+    <string name="cx_fmt_md">Markdown (.md)</string>
+    <string name="cx_fmt_txt">Texto (.txt)</string>
+    <string name="cx_fmt_json">JSON (.json)</string>
+    <string name="cx_saved">Guardado en Descargas/Capri</string>
+    <string name="cx_saved_no">No pude guardarlo en Descargas, pero puedes compartirlo desde aquí.</string>
+    <string name="cx_export_empty">Todavía no hay nada que exportar.</string>
+    <string name="cx_export_error">No pude crear el archivo ahora. Inténtalo otra vez en un momento.</string>
+    <string name="cx_share">Compartir conversación</string>
+    <string name="cx_exported">Exportado desde Capri</string>
+    <string name="cx_you">Tú</string>
+    <string name="cx_pin">Fijar</string>
+    <string name="cx_unpin">Quitar fijado</string>
+    <string name="cx_pinned">Fijadas</string>
+    <string name="cx_move">Mover a carpeta…</string>
+    <string name="cx_new_folder">Nueva carpeta…</string>
+    <string name="cx_no_folder">Sin carpeta</string>
+    <string name="cx_rename_folder">Renombrar carpeta</string>
+    <string name="cx_delete_folder">Borrar carpeta</string>
+    <string name="cx_menu">Más opciones</string>
+</resources>

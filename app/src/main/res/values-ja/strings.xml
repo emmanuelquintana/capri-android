@@ -38,6 +38,8 @@
     <string name="update_checking">新しいバージョンを探しています…</string>
     <string name="update_latest">最新です · v%1$s</string>
     <string name="update_offline">確認できませんでした（オフライン？）· v%1$s</string>
+    <string name="update_check_now">今すぐアップデートを確認</string>
+    <string name="update_check_failed">確認できませんでした（GitHubの応答: %2$s）· v%1$s</string>
     <string name="update_new">新着：v%1$s（今はv%2$s）</string>
     <string name="update_go">アップデート</string>
     <string name="update_downloading">ダウンロード中… %1$d %%</string>
@@ -45,12 +47,20 @@
     <string name="update_allow">カプリにアプリのインストールを許可して、戻ってからアップデートをタップしてください。</string>
     <string name="update_failed">ここからはアップデートできませんでした。ダウンロードできるページを開きます。</string>
     <string name="update_conflict">このバージョンは別の署名です：一度カプリをアンインストールしてから入れ直してください。その後は上書きでアップデートできます。</string>
+    <string name="news_photo_show">写真を見る</string>
+    <string name="news_photo_hide">写真を隠す</string>
+    <string name="news_photo_error">写真を読み込めませんでした · タップして再試行</string>
+    <string name="news_refresh">お知らせを更新</string>
+    <string name="news_refreshing">お知らせを探しています…</string>
+    <string name="news_channel">お知らせと進捗</string>
+    <string name="news_notify_title">Emmanuelから新しいお知らせ</string>
     <string name="update_channel">アップデート</string>
     <string name="update_title">カプリ %1$s が出ました</string>
     <string name="update_text">タップでアップデート、アンインストール不要。</string>
     <string name="ob_linking">バイオチップに接続中…</string>
     <string name="ob_hello">やっほー、チューム。わたしはカプリ。アプリの上に住んで、おしゃべりして、あなたのAIが何をしてるか教えるね。まずは4つだけ。</string>
     <string name="ob_start">はじめる</string>
+    <string name="ob_have_account">アカウントをお持ちの方 · ログイン</string>
     <string name="ob_name_line">何て呼べばいい？</string>
     <string name="ob_name_how">名前かニックネーム。ときどき呼ぶね。あとで設定から変えられるよ。</string>
     <string name="ob_name_hint">名前かニックネーム</string>
@@ -184,11 +194,12 @@
         <item>それ以外はAIに届いて、声で答えます：「カプリ、ジョーク言って」「カプリ、猫ってスペイン語で何？」</item>
             <item>#ほかにお願いできること</item>
         <item>「Capri、囲んで検索」（画面で囲んだものが何か教えてくれます）</item>
-        <item>「Capri、この動画を聞いて」（流れている音を聞いて内容を教えてくれます）</item>
+        <item>「Capri、この動画を聞いて」（流れている音を聞いて内容を教えてくれます。最大60秒、または「最後まで」）</item>
         <item>「Capri、天気は？」・「明日は雨？」</item>
         <item>「Capri、ニュースを教えて」</item>
         <item>「Capri、お母さんに電話して」・「Capri、7時にアラームをセットして」</item>
         <item>「Capri、電気を消して」（Home Assistant と連携）</item>
+        <item>「Capri、火の剣のマイクラのアドオンを作って」（自分のAIで作って、マイクラで開く）</item>
         <item>「Capri、音楽を…に変えて」（ダウンロードした曲も）</item>
         <item>「Capri、バイブにして」・「通常の音に戻して」</item>
         <item>「Capri、アプリをチェックして」・「Capri、歌って」・「Capri、ショート」</item>
@@ -275,7 +286,7 @@
     <string name="cloud_ears_how">名前を呼んだ後のお願いは、クラウドのWhisperモデルが文字にします。スマホの小さなモデルよりずっと正確です。AI設定に保存したGroq（無料）またはOpenAIのキーを使います。送られるのはそのお願いの音声だけで、名前を呼んだ後に限ります。常時待機の聞き取りはスマホの外に出ません。オフ：すべてスマホの中（またはスマホ自身の音声認識）。</string>
     <string name="cloud_ears_nokey">先にAI設定でGroqまたはOpenAIのキーを保存してね。</string>
     <string name="neural_ears_title">ニューラル耳（任意）</string>
-    <string name="neural_ears_how">スマホの中で動く、より正確な耳です。約670MBの任意ダウンロードで、アプリには入っていません。ここで選んだ場合のみ、ボタンを押さない限りWi-Fi経由で取得します。聞き取りと理解はスマホ内で行われ、外部には何も送信されません。今はスペイン語のみです。</string>
+    <string name="neural_ears_how">スマホの中で動く、より正確な耳です。約670MBの任意ダウンロードで、アプリには入っていません。ここで選んだ場合のみ、ボタンを押さない限りWi-Fi経由で取得します。聞き取りと理解はスマホ内で行われ、外部には何も送信されません。スペイン語と英語に対応しています。</string>
     <string name="neural_ears_ready">インストール済み：ニューラル耳で聞き取っています。</string>
     <string name="neural_ears_busy">ダウンロード中… %1$d %%</string>
     <string name="neural_ears_on_busy">オン：ダウンロード中… %1$d %%</string>
@@ -446,9 +457,9 @@
     <string name="voice_speak_chat">チャットの返事を声で読む</string>
     <string name="voice_speak_chat_how">チャット（吹き出しとチャットタブ）での返事も声で話します。話しかけたときだけではありません。長い返事は最初の数文。</string>
     <string name="settings_musicapp">リクエストした曲</string>
-    <string name="settings_musicapp_how">曲を頼んだら、ここで再生されます（Spotifyはインストールされている場合のみ。なければWebで開きます）。</string>
+    <string name="settings_musicapp_how">曲を頼んだら、ここで再生されます。Spotify・YouTube Music・Apple Musicも使えます（インストールされている場合のみ。なければWebで開きます）。</string>
     <string name="control_title">スマホを代わりに操作</string>
-    <string name="control_how">「カプリ、戻って」「ホームへ」「通知を開いて」「下にスクロール」「設定をタップ」「ここにこんにちはって入力」と、声かチャットで頼んで。Androidではユーザー補助経由でしかできないので、そこでオンにします：ユーザー補助 › Capriがスマホを操作。頼まれたときだけ動き、そのときだけ画面を読んで名前の付いたものを探し、何も保存しません。銀行や支払いアプリの中では絶対に操作せず、パスワード欄には入力せず、ロック画面では何もしません。おまけ：これをオンにすると、Androidのユーザー補助ボタン（またはフローティングボタン）で、動画やゲームを含むどのアプリの上にもパッと現れ、また隠れます。</string>
+    <string name="control_how">「カプリ、戻って」「ホームへ」「通知を開いて」「下にスクロール」「設定をタップ」「ここにこんにちはって入力」と、声かチャットで頼んで。Androidではユーザー補助経由でしかできないので、そこでオンにします：ユーザー補助 › Capriがスマホを操作。頼まれたときだけ動き、そのときだけ画面を読んで名前の付いたものを探し、何も保存しません。銀行や支払いアプリの中では絶対に操作せず、パスワード欄には入力せず、ロック画面では何もしません。おまけ：これをオンにすると、Androidのユーザー補助ボタン（またはフローティングボタン）で、動画やゲームを含むどのアプリの上にもパッと現れ、また隠れます。 これをオンにすると、あなたが「はい」と答えた後に、カプリが書いたメッセージをメッセージアプリで「送信」をタップできます（例：「アナにWhatsAppで今行くって送って」）。あなたの「はい」なしには決して送りません。</string>
     <string name="control_bank">注意：一部の銀行アプリ（Nuなど）は、ユーザー補助がオンのアプリがあると開きません。文句を言われたら、開く前にこれをオフにして。</string>
     <string name="control_service_label">Capriがスマホを操作</string>
     <string name="control_service_desc">頼んだときだけ、カプリが頼んだことをします：戻る、ホーム、通知や最近のアプリを開く、スクロール、名前でボタンをタップ、今いる入力欄に入力。そのときだけ前面のアプリを読んで名前の付いたものを探し、何も保存しません。銀行や支払いアプリでは操作せず、パスワードは入力せず、ロック画面では何もしません。</string>
@@ -497,6 +508,9 @@
         <item>プレゼントキャッチ</item>
         <item>マージ</item>
         <item>ダイスレース</item>
+        <item>ハッキング</item>
+        <item>ニューラルケーブル</item>
+        <item>停電</item>
     </string-array>
     <string name="huawei_title">あなたのHuawei / Honor</string>
     <string name="huawei_how">これらのスマホはバックグラウンドのアプリを閉じ、Googleのサービスがない機種もあります。カプリを完全に動かす3ステップ：</string>
@@ -704,6 +718,7 @@
     <string name="ears_passive_failed">ダウンロードできませんでした(%1$s)。もう一度試してください。</string>
     <string name="chat_ai">AI · %1$s</string>
     <string name="chat_ai_pick">どのAIが返事をする?</string>
+    <string name="chat_ai_settings">AIの設定</string>
     <string name="chat_ai_free">無料AI</string>
     <string name="chat_ai_local">ローカル · Ollama(%1$s)</string>
     <string name="chat_ai_nolocal">ローカル(Ollama):先に設定してください</string>
@@ -740,6 +755,13 @@
     <string name="account_out">ログアウト</string>
     <string name="account_save">今すぐ保存</string>
     <string name="account_bring">コピーを戻す</string>
+    <string name="account_zip_export">コピーを書き出す（ZIP）</string>
+    <string name="account_zip_import">コピーを読み込む（ZIP）</string>
+    <string name="account_zip_done">コピーを書き出しました</string>
+    <string name="account_zip_fail">書き出せませんでした</string>
+    <string name="account_zip_ask">このコピーを読み込みますか？ここの記憶と設定が置き換わります。ここでの会話はそのまま残ります。</string>
+    <string name="account_zip_imported">読み込みました</string>
+    <string name="account_zip_not_capri">このファイルはCapriのコピーではありません</string>
     <string name="account_none">未ログイン</string>
     <string name="account_as">%1$s でログイン中</string>
     <string name="account_saved">保存: %1$s</string>
@@ -769,6 +791,7 @@
     <string name="account_err_none">まだコピーがありません。</string>
     <string name="account_err_big">記憶が大きすぎてクラウドに保存できません。</string>
     <string name="account_err_other">うまくいきませんでした。もう一度試してね。</string>
+    <string name="account_err_quota">アカウントのサーバーが本日の上限に達しました。コピーはスマホに安全に保存されています。Capriは後で再試行します。</string>
     <string name="settings_shake">スマホを振る</string>
     <string name="settings_shake_how">強く振ると目を回します。ゲーマーモード中やチャット中は反応しません。</string>
     <string name="skin_send">デザインを送る</string>
@@ -853,6 +876,7 @@
     <string name="profile_icons">または彼女のアイコン：</string>
     <string name="profile_photo_bad">その画像を読み込めませんでした。</string>
     <string name="ai_keys_saved">保存したキー：\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">これらのキーを削除</string>
     <string name="tab_funcs">機能</string>
     <string name="funcs_intro">毎日あなたのためにすること：一緒に眠り、授業を知らせ、あなたを気づかう。</string>
@@ -905,7 +929,7 @@
     <string name="settings_no_results">一致する設定がありません。</string>
     <!-- 1.13.0: community suggestions -->
     <string name="treat_title">彼女の接し方</string>
-    <string name="p_treat_how">あなたの代名詞、彼女の性格、ちょっとした設定</string>
+    <string name="p_treat_how">あなたの代名詞とちょっとした設定</string>
     <string name="pron_title">あなたの代名詞</string>
     <string name="pron_how">彼女があなたをどう呼ぶか。「決めつけない」は名前や声から推測しません。</string>
     <string name="pron_auto">決めつけない</string>
@@ -914,7 +938,7 @@
     <string name="pron_they">ノンバイナリー / they</string>
     <string name="pron_none">名前だけ</string>
     <string name="pers_title">彼女の性格</string>
-    <string name="pers_how">あなたへの接し方。もともとの性格に上乗せされます。</string>
+    <string name="pers_how">いくつでも選べて、混ざり合います。何も選ばなければいつもの彼女です。</string>
     <string name="pers_default">ふつう</string>
     <string name="pers_tender">やさしい</string>
     <string name="pers_tsundere">ツンデレ</string>
@@ -929,6 +953,8 @@
     <string name="news_feed_loading">お知らせを読み込み中…</string>
     <string name="news_feed_empty">まだお知らせはありません。またご確認ください。</string>
     <string name="feelings_how">彼女には彼女の気分があり、あなたの接し方で変わります。怒ったり、悲しんだり、退屈したりして、話し方や見た目に表れます。オフにすると、いつも同じです。</string>
+    <string name="real_mode_title">本物の人のように話す</string>
+    <string name="real_mode_how">カプリは本物の人のように話します。画面やアプリ、デジタルな存在であることには触れません（真剣に聞かれたら本当のことを答えます）。</string>
     <string name="lore_title">エッジランナーズの設定</string>
     <string name="lore_how">作品とキャラを知っていて、あなたが話したときだけ触れます。</string>
     <string name="settings_pref_apps">音楽と動画のアプリ</string>
@@ -1022,6 +1048,37 @@
     <string name="player_redirect">リダイレクト URI</string>
     <string name="player_services">他のサービス</string>
     <string name="player_err">操作を完了できませんでした。</string>
+    <string name="player_tidal_client">TIDAL の Client ID</string>
+    <string name="player_tidal_connect">TIDAL に接続</string>
+    <string name="player_tidal_wait">TIDAL を待っています…</string>
+    <string name="player_tidal_relink">TIDAL を再接続すると、プレイリストが表示されます。</string>
+    <string name="player_tidal_guide">TIDAL の接続方法</string>
+    <string name="player_tidal_step1">1. TIDAL の開発者ダッシュボードを開き、アプリを作成します。</string>
+    <string name="player_tidal_step2">2. Redirect URIs にこのアドレスを追加し、user.read、collection.read、playlists.read、search.read の権限を有効にして保存します。</string>
+    <string name="player_tidal_step3">3. アプリの Client ID をコピーして下に貼り付け、接続します。</string>
+    <string name="player_tidal_dashboard">TIDAL ダッシュボードを開く</string>
+    <string name="player_try_again">接続できませんでした。もう一度お試しください。</string>
+    <string name="player_ytm_client">Google の Client ID</string>
+    <string name="player_ytm_secret">Client secret</string>
+    <string name="player_ytm_connect">YouTube Music に接続</string>
+    <string name="player_ytm_wait">コードの入力を待っています…</string>
+    <string name="player_ytm_code">下のページを開いて、このコードを入力してください：</string>
+    <string name="player_open">開く</string>
+    <string name="player_ytm_guide">YouTube Music の接続方法</string>
+    <string name="player_ytm_step1">1. Google Cloud console を開き、プロジェクトを作成します。</string>
+    <string name="player_ytm_step2">2. そのプロジェクトで YouTube Data API v3 を有効にします。</string>
+    <string name="player_ytm_step3">3. OAuth 同意画面を「外部」に設定し、「アプリを公開」を押します。公開しないと、ログインは 7 日ごとに期限切れになります。</string>
+    <string name="player_ytm_step4">4. 認証情報で、種類が「TV と入力機能が制限されたデバイス」の OAuth クライアント ID を作成します。</string>
+    <string name="player_ytm_step5">5. Client ID と Client secret をコピーして下に貼り付け、接続します。その後、Capri に表示されたコードを google.com/device に入力します。</string>
+    <string name="player_ytm_console">Google Cloud console を開く</string>
+    <string name="player_av_title">Apple Music と Amazon Music</string>
+    <string name="player_av_note">Apple Music と Amazon Music には無料のライブラリ接続がないため、Capri は再生中の曲を表示して操作します。Apple Music の曲は Capri に保存できます。</string>
+    <string name="player_installed">インストール済み</string>
+    <string name="player_not_installed">未インストール</string>
+    <string name="player_listen_state">再生中の曲の表示と操作：%1$s</string>
+    <string name="player_allowed">許可済み</string>
+    <string name="player_not_allowed">未許可</string>
+    <string name="player_listen_open">アクセスを許可</string>
 
     <!-- (1.14.0) Casa inteligente: Home Assistant -->
     <string name="g_home">スマートホーム</string>
@@ -1121,6 +1178,7 @@
     <string name="scan_r_type_runs">これはプログラムです。入手元を信頼できる場合だけ開いてください</string>
     <string name="scan_r_type_disguised">名前が別の種類のファイルを装っています</string>
     <string name="music_search_unsupported">%1$sを開きましたが、ここからは曲を検索できません。そちらで「%2$s」を探してね。</string>
+    <string name="music_not_installed">%1$sはインストールされていないので、Webで開きました。</string>
     <string name="cast_mirror">彼女の顔がこの画面いっぱいに表示されます。スマホをミラーリングしているテレビ（Smart View、Chromecast など）にも映ります。「テレビに接続」を使ってね。</string>
     <string name="cast_connect">テレビに接続</string>
     <string name="circle_failed">画面を止められませんでした。Capriに画面の表示を許可して（システムの確認を承認）、もう一度お試しください。</string>
@@ -1130,4 +1188,54 @@
     <string name="ears_onlyme_nomodel">声のモデル（13MB）をダウンロード中…1分後にもう一度言ってね。</string>
     <string name="chat_generated_image">生成画像。タップして保存または共有。</string>
     <string name="local_voice_api">ローカル／自分の音声サーバー</string><string name="local_voice_api_how">任意のOpenAI互換音声サーバー。HTTPはこの端末（127.0.0.1）のみ、他の端末はHTTPSを使います。キーは端末内だけに保存します。</string><string name="local_voice_url_hint">サーバーURL</string><string name="local_voice_model_hint">モデル（任意）</string><string name="local_voice_key_hint">キー（任意）</string><string name="local_voice_save">この端末に保存</string><string name="local_voice_test">接続をテスト</string><string name="local_voice_saved">この端末に保存しました。</string><string name="local_voice_bad_url">HTTPSまたはhttp://127.0.0.1（パスなし）を使ってください。</string><string name="local_voice_ok">接続できます。</string>
+    <string name="watchdog_closed">カプリが終了しました。タップして呼び戻します。</string>
+    <string name="bell_title">新着</string>
+    <string name="bell_desc">新着とアップデート</string>
+    <string name="bell_none">今のところ新しいものはありません</string>
+    <string name="g_persona">カプリの性格</string>
+    <string name="g_persona_how">彼女の性格、気分、そして二人の距離</string>
+    <string name="persona_mood">いまの彼女の気分</string>
+    <string name="persona_mood_how">あなたの接し方に合わせてリアルタイムで動くバーです。</string>
+    <string name="mood_joy">喜び</string>
+    <string name="mood_anger">怒り</string>
+    <string name="mood_sad">悲しみ</string>
+    <string name="mood_bored">退屈</string>
+    <string name="mood_bond">あなたとのきずな</string>
+    <string name="mood_off">彼女自身の気分がオフです（下）：バーは動きません。</string>
+    <string name="pers_bossy">仕切りたがり</string>
+    <string name="pers_curious">詮索好き</string>
+    <string name="pers_jealous">やきもち</string>
+    <string name="pers_joker">おどけもの</string>
+    <string name="pers_dramatic">ドラマチック</string>
+    <string name="bond_title">きずな</string>
+    <string name="bond_how">時間とともに距離が縮まり、話し方にも表れます。</string>
+    <string name="spont_title">自分から話す</string>
+    <string name="spont_how">頼まなくても、ときどき自分から話しかけてきます。</string>
+    <string name="ears2_ask_title">新しい音声エンジン</string>
+    <string name="ears2_ask_how">より正確な音声認識エンジンが登場しました。スマホの中で聞いて理解します。約%1$d MBの任意ダウンロードで、アプリには含まれておらず、Wi-Fiでバックグラウンドにダウンロードされます。ダウンロードしますか？</string>
+    <string name="ears2_yes">はい、ダウンロード</string>
+    <string name="ears2_never">いいえ、結構です</string>
+    <string name="ears2_auto">音声認識を新しいエンジンに切り替えます。Wi-Fiでバックグラウンドにダウンロードされます（約%1$d MB）。</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">メインのチャット</string>
+    <string name="conv_untitled">会話 %1$d</string>
+    <string name="conv_open">会話</string>
+    <string name="conv_title">会話</string>
+    <string name="conv_new">新しい会話</string>
+    <string name="conv_rename">名前を変更</string>
+    <string name="conv_delete">削除</string>
+    <string name="conv_delete_ask">「%1$s」を削除する?その中の発言と、彼女がそれについて覚えていることが消えます。元に戻せません。</string>
+    <string name="conv_save">保存</string>
+    <string name="conv_busy">先に彼女の返事を待ってね。</string>
+    <string name="player_ytm_signin">Googleでログイン</string>
+    <string name="player_ytm_manual">または自分のGoogleクライアントIDで接続（手動）：</string>
+    <string name="player_ytm_signed">YouTube Musicに接続しました</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">あなたのリキャップ</string>
+    <string name="recap_card_how">Capriと過ごした時間を見て、シェアしよう。</string>
+    <string name="recap_ask_title">リキャップを見ますか？</string>
+    <string name="recap_ask_how">Capriと過ごした一年をスライドで。いつでも「新着」から見返せます。</string>
+    <string name="recap_yes">はい、見せて</string>
+    <string name="recap_open_button">リキャップを見る ›</string>
+    <string name="recap_top_button">あなたのリキャップ ›</string>
 </resources>

@@ -10,6 +10,7 @@ import { bothArms } from './arms.js';
 // (answered by window.__capriSkinDone(id, error)), skinDrop(id), device(), test() (a beta: also the
 // store's test skins).
 import { textIn } from './wardrobe.js';
+import './icons.js'; // line icons (the heart, the arrow out, the pen, the sparkle, the check)
 // (1.15.0, Emma: «que también puedan generar efectos… su sección en la tienda») the second tab: the effects the community
 // made (/api/effects). Same store, same way: a recipe (never code) drawn here, moving, with its credits and hearts. Added
 // it's kept as a recipe (Kotlin: fxAdd, fxList, fxDrop) and it's in her wardrobe under «De la comunidad».
@@ -18,15 +19,15 @@ import { makeFx, drawSample as drawRecipe } from './fx-community.js';
 const SITE = 'https://capri-web-sdkn.vercel.app';
 
 const WORDS = {
-  es: { refresh: 'Actualizar mis skins', refreshed: 'Skins actualizadas', submit: 'Subir mi skin', search: 'Buscar por nombre o autor', open: 'Tienda comunitaria', title: 'Tienda comunitaria', close: 'Cerrar', top: 'Más votadas', new: 'Más recientes', note: 'Skins hechas por la comunidad. Solo se descarga la que añades.', by: 'por', ia: 'Hecha con IA', mano: 'Dibujada a mano', add: 'Añadir', adding: 'Bajando…', wear: 'Ponérsela', worn: 'Puesta', drop: 'Quitar', empty: 'Aún no hay skins. ¡Pronto!', error: 'No se pudo abrir la tienda. Revisa tu conexión.', retry: 'Reintentar', failed: 'No se pudo bajar. Prueba otra vez.', hearts: 'corazones', mine: 'En tu vestuario', send: '¿Dibujaste una? Mándala en el Discord de Capri.', all: 'Todas', added: 'Añadida a su vestuario', heartsOff: 'Los corazones no están disponibles ahorita. Inténtalo más tarde.', heartFail: 'No se pudo guardar tu corazón.', noneHere: 'No hay skins en esta categoría todavía.', details: 'Ver', back: 'Volver', count: 'skins' },
-  en: { refresh: 'Refresh my skins', refreshed: 'Skins refreshed', submit: 'Submit my skin', search: 'Search by name or author', open: 'Community store', title: 'Community store', close: 'Close', top: 'Most loved', new: 'Newest', note: 'Skins made by the community. Only the one you add is downloaded.', by: 'by', ia: 'Made with AI', mano: 'Hand-drawn', add: 'Add', adding: 'Downloading…', wear: 'Put it on', worn: 'Wearing', drop: 'Remove', empty: 'No skins yet. Soon!', error: 'Couldn’t open the store. Check your connection.', retry: 'Try again', failed: 'Couldn’t download it. Try again.', hearts: 'hearts', mine: 'In your wardrobe', send: 'Drew one? Send it on Capri’s Discord.', all: 'All', added: 'Added to her wardrobe', heartsOff: 'Hearts aren’t available right now. Try again later.', heartFail: 'Couldn’t save your heart.', noneHere: 'No skins in this category yet.', details: 'View', back: 'Back', count: 'skins' },
-  fr: { refresh: 'Actualiser mes skins', refreshed: 'Skins actualisées', submit: 'Envoyer ma skin', search: 'Chercher par nom ou auteur', open: 'Boutique communautaire', title: 'Boutique communautaire', close: 'Fermer', top: 'Les plus aimées', new: 'Les plus récentes', note: 'Des skins faites par la communauté. Seule celle que tu ajoutes est téléchargée.', by: 'par', ia: 'Faite avec l’IA', mano: 'Dessinée à la main', add: 'Ajouter', adding: 'Téléchargement…', wear: 'La lui mettre', worn: 'Portée', drop: 'Retirer', empty: 'Pas encore de skins. Bientôt !', error: 'Impossible d’ouvrir la boutique. Vérifie ta connexion.', retry: 'Réessayer', failed: 'Téléchargement impossible. Réessaie.', hearts: 'cœurs', mine: 'Dans ta garde-robe', send: 'Tu en as dessiné une ? Envoie-la sur le Discord de Capri.', all: 'Toutes', added: 'Ajoutée à sa garde-robe', heartsOff: 'Les cœurs ne sont pas disponibles pour l’instant. Réessaie plus tard.', heartFail: 'Impossible d’enregistrer ton cœur.', noneHere: 'Pas encore de skins dans cette catégorie.', details: 'Voir', back: 'Retour', count: 'skins' },
-  pt: { refresh: 'Atualizar minhas skins', refreshed: 'Skins atualizadas', submit: 'Enviar minha skin', search: 'Buscar por nome ou autor', open: 'Loja da comunidade', title: 'Loja da comunidade', close: 'Fechar', top: 'Mais votadas', new: 'Mais recentes', note: 'Skins feitas pela comunidade. Só a que você adiciona é baixada.', by: 'por', ia: 'Feita com IA', mano: 'Desenhada à mão', add: 'Adicionar', adding: 'Baixando…', wear: 'Vestir', worn: 'Vestida', drop: 'Remover', empty: 'Ainda não há skins. Em breve!', error: 'Não deu para abrir a loja. Confira sua conexão.', retry: 'Tentar de novo', failed: 'Não deu para baixar. Tente de novo.', hearts: 'corações', mine: 'No seu guarda-roupa', send: 'Desenhou uma? Mande no Discord da Capri.', all: 'Todas', added: 'Adicionada ao guarda-roupa dela', heartsOff: 'Os corações não estão disponíveis agora. Tente mais tarde.', heartFail: 'Não deu para salvar seu coração.', noneHere: 'Ainda não há skins nesta categoria.', details: 'Ver', back: 'Voltar', count: 'skins' },
-  ru: { refresh: 'Обновить мои скины', refreshed: 'Скины обновлены', submit: 'Отправить свой скин', search: 'Поиск по названию или автору', open: 'Магазин сообщества', title: 'Магазин сообщества', close: 'Закрыть', top: 'Самые любимые', new: 'Новые', note: 'Скины от сообщества. Скачивается только тот, что ты добавишь.', by: 'автор', ia: 'Сделано с ИИ', mano: 'Нарисовано от руки', add: 'Добавить', adding: 'Скачиваю…', wear: 'Надеть', worn: 'Надето', drop: 'Удалить', empty: 'Скинов пока нет. Скоро!', error: 'Не удалось открыть магазин. Проверь подключение.', retry: 'Ещё раз', failed: 'Не удалось скачать. Попробуй ещё раз.', hearts: 'сердец', mine: 'В твоём гардеробе', send: 'Нарисовал(а) скин? Отправь его в Discord Капри.', all: 'Все', added: 'Добавлено в её гардероб', heartsOff: 'Сердца сейчас недоступны. Попробуй позже.', heartFail: 'Не удалось сохранить сердце.', noneHere: 'В этой категории пока нет скинов.', details: 'Открыть', back: 'Назад', count: 'скинов' },
-  vi: { refresh: 'Làm mới skin của tôi', refreshed: 'Đã làm mới skin', submit: 'Gửi skin của tôi', search: 'Tìm theo tên hoặc tác giả', open: 'Cửa hàng cộng đồng', title: 'Cửa hàng cộng đồng', close: 'Đóng', top: 'Được yêu thích nhất', new: 'Mới nhất', note: 'Skin do cộng đồng làm. Chỉ tải skin bạn thêm.', by: 'bởi', ia: 'Làm bằng AI', mano: 'Vẽ tay', add: 'Thêm', adding: 'Đang tải…', wear: 'Mặc cho cô ấy', worn: 'Đang mặc', drop: 'Gỡ', empty: 'Chưa có skin nào. Sắp có!', error: 'Không mở được cửa hàng. Kiểm tra kết nối.', retry: 'Thử lại', failed: 'Không tải được. Thử lại nhé.', hearts: 'tim', mine: 'Trong tủ đồ của bạn', send: 'Bạn vẽ một skin? Gửi lên Discord của Capri.', all: 'Tất cả', added: 'Đã thêm vào tủ đồ', heartsOff: 'Hiện chưa thả tim được. Thử lại sau nhé.', heartFail: 'Không lưu được tim của bạn.', noneHere: 'Chưa có skin trong mục này.', details: 'Xem', back: 'Quay lại', count: 'skin' },
-  ja: { refresh: 'マイスキンを更新', refreshed: 'スキンを更新しました', submit: 'スキンを投稿する', search: '名前や作者で検索', open: 'コミュニティストア', title: 'コミュニティストア', close: '閉じる', top: '人気順', new: '新着順', note: 'コミュニティが作ったスキン。追加したものだけダウンロードされます。', by: '作:', ia: 'AIで作成', mano: '手描き', add: '追加', adding: 'ダウンロード中…', wear: '着せる', worn: '着用中', drop: '削除', empty: 'まだスキンはありません。お楽しみに！', error: 'ストアを開けませんでした。接続を確認してね。', retry: '再試行', failed: 'ダウンロードできませんでした。もう一度試してね。', hearts: 'ハート', mine: 'ワードローブにあり', send: '描いた？ CapriのDiscordで送ってね。', all: 'すべて', added: 'ワードローブに追加しました', heartsOff: '今はハートを使えません。あとで試してね。', heartFail: 'ハートを保存できませんでした。', noneHere: 'このカテゴリにはまだスキンがありません。', details: '見る', back: '戻る', count: '件' },
-  de: { refresh: 'Meine Skins aktualisieren', refreshed: 'Skins aktualisiert', submit: 'Meinen Skin einsenden', search: 'Nach Name oder Autor suchen', open: 'Community-Shop', title: 'Community-Shop', close: 'Schließen', top: 'Beliebteste', new: 'Neueste', note: 'Skins aus der Community. Nur der, den du hinzufügst, wird geladen.', by: 'von', ia: 'Mit KI gemacht', mano: 'Handgezeichnet', add: 'Hinzufügen', adding: 'Wird geladen…', wear: 'Anziehen', worn: 'Getragen', drop: 'Entfernen', empty: 'Noch keine Skins. Bald!', error: 'Der Shop ließ sich nicht öffnen. Prüf deine Verbindung.', retry: 'Nochmal', failed: 'Download fehlgeschlagen. Versuch es nochmal.', hearts: 'Herzen', mine: 'In deinem Kleiderschrank', send: 'Einen gezeichnet? Schick ihn auf Capris Discord.', all: 'Alle', added: 'Zu ihrem Kleiderschrank hinzugefügt', heartsOff: 'Herzen sind gerade nicht verfügbar. Versuch es später.', heartFail: 'Dein Herz konnte nicht gespeichert werden.', noneHere: 'Noch keine Skins in dieser Kategorie.', details: 'Ansehen', back: 'Zurück', count: 'Skins' },
-  it: { refresh: 'Aggiorna le mie skin', refreshed: 'Skin aggiornate', submit: 'Invia la mia skin', search: 'Cerca per nome o autore', open: 'Negozio della community', title: 'Negozio della community', close: 'Chiudi', top: 'Più votate', new: 'Più recenti', note: 'Skin fatte dalla community. Si scarica solo quella che aggiungi.', by: 'di', ia: 'Fatta con l’IA', mano: 'Disegnata a mano', add: 'Aggiungi', adding: 'Scarico…', wear: 'Mettigliela', worn: 'Indossata', drop: 'Rimuovi', empty: 'Ancora nessuna skin. Presto!', error: 'Impossibile aprire il negozio. Controlla la connessione.', retry: 'Riprova', failed: 'Download non riuscito. Riprova.', hearts: 'cuori', mine: 'Nel tuo guardaroba', send: 'Ne hai disegnata una? Mandala sul Discord di Capri.', all: 'Tutte', added: 'Aggiunta al suo guardaroba', heartsOff: 'I cuori non sono disponibili ora. Riprova più tardi.', heartFail: 'Impossibile salvare il tuo cuore.', noneHere: 'Ancora nessuna skin in questa categoria.', details: 'Vedi', back: 'Indietro', count: 'skin' },
+  es: { refresh: 'Actualizar mis skins', refreshed: 'Skins actualizadas', submit: 'Subir mi skin', search: 'Buscar por nombre o autor', open: 'Tienda comunitaria', title: 'Tienda comunitaria', close: 'Cerrar', top: 'Más votadas', new: 'Más recientes', note: 'Skins hechas por la comunidad. Solo se descarga la que añades.', by: 'por', ia: 'Hecha con IA', mano: 'Dibujada a mano', add: 'Añadir', adding: 'Bajando…', wear: 'Ponérsela', worn: 'Puesta', drop: 'Quitar', empty: 'Aún no hay skins. ¡Pronto!', error: 'No se pudo abrir la tienda. Revisa tu conexión.', retry: 'Reintentar', failed: 'No se pudo bajar. Prueba otra vez.', hearts: 'corazones', mine: 'En tu vestuario', send: '¿Dibujaste una? Mándala en el Discord de Capri.', all: 'Todas', added: 'Añadida a su vestuario', heartsOff: 'Los corazones no están disponibles ahorita. Inténtalo más tarde.', heartFail: 'No se pudo guardar tu corazón.', noneHere: 'No hay skins en esta categoría todavía.', details: 'Ver', back: 'Volver', count: 'skins', pull: 'Desliza para recargar', release: 'Suelta para recargar', reloading: 'Recargando…' },
+  en: { refresh: 'Refresh my skins', refreshed: 'Skins refreshed', submit: 'Submit my skin', search: 'Search by name or author', open: 'Community store', title: 'Community store', close: 'Close', top: 'Most loved', new: 'Newest', note: 'Skins made by the community. Only the one you add is downloaded.', by: 'by', ia: 'Made with AI', mano: 'Hand-drawn', add: 'Add', adding: 'Downloading…', wear: 'Put it on', worn: 'Wearing', drop: 'Remove', empty: 'No skins yet. Soon!', error: 'Couldn’t open the store. Check your connection.', retry: 'Try again', failed: 'Couldn’t download it. Try again.', hearts: 'hearts', mine: 'In your wardrobe', send: 'Drew one? Send it on Capri’s Discord.', all: 'All', added: 'Added to her wardrobe', heartsOff: 'Hearts aren’t available right now. Try again later.', heartFail: 'Couldn’t save your heart.', noneHere: 'No skins in this category yet.', details: 'View', back: 'Back', count: 'skins', pull: 'Pull to reload', release: 'Release to reload', reloading: 'Reloading…' },
+  fr: { refresh: 'Actualiser mes skins', refreshed: 'Skins actualisées', submit: 'Envoyer ma skin', search: 'Chercher par nom ou auteur', open: 'Boutique communautaire', title: 'Boutique communautaire', close: 'Fermer', top: 'Les plus aimées', new: 'Les plus récentes', note: 'Des skins faites par la communauté. Seule celle que tu ajoutes est téléchargée.', by: 'par', ia: 'Faite avec l’IA', mano: 'Dessinée à la main', add: 'Ajouter', adding: 'Téléchargement…', wear: 'La lui mettre', worn: 'Portée', drop: 'Retirer', empty: 'Pas encore de skins. Bientôt !', error: 'Impossible d’ouvrir la boutique. Vérifie ta connexion.', retry: 'Réessayer', failed: 'Téléchargement impossible. Réessaie.', hearts: 'cœurs', mine: 'Dans ta garde-robe', send: 'Tu en as dessiné une ? Envoie-la sur le Discord de Capri.', all: 'Toutes', added: 'Ajoutée à sa garde-robe', heartsOff: 'Les cœurs ne sont pas disponibles pour l’instant. Réessaie plus tard.', heartFail: 'Impossible d’enregistrer ton cœur.', noneHere: 'Pas encore de skins dans cette catégorie.', details: 'Voir', back: 'Retour', count: 'skins', pull: 'Tire pour recharger', release: 'Relâche pour recharger', reloading: 'Rechargement…' },
+  pt: { refresh: 'Atualizar minhas skins', refreshed: 'Skins atualizadas', submit: 'Enviar minha skin', search: 'Buscar por nome ou autor', open: 'Loja da comunidade', title: 'Loja da comunidade', close: 'Fechar', top: 'Mais votadas', new: 'Mais recentes', note: 'Skins feitas pela comunidade. Só a que você adiciona é baixada.', by: 'por', ia: 'Feita com IA', mano: 'Desenhada à mão', add: 'Adicionar', adding: 'Baixando…', wear: 'Vestir', worn: 'Vestida', drop: 'Remover', empty: 'Ainda não há skins. Em breve!', error: 'Não deu para abrir a loja. Confira sua conexão.', retry: 'Tentar de novo', failed: 'Não deu para baixar. Tente de novo.', hearts: 'corações', mine: 'No seu guarda-roupa', send: 'Desenhou uma? Mande no Discord da Capri.', all: 'Todas', added: 'Adicionada ao guarda-roupa dela', heartsOff: 'Os corações não estão disponíveis agora. Tente mais tarde.', heartFail: 'Não deu para salvar seu coração.', noneHere: 'Ainda não há skins nesta categoria.', details: 'Ver', back: 'Voltar', count: 'skins', pull: 'Puxe para recarregar', release: 'Solte para recarregar', reloading: 'Recarregando…' },
+  ru: { refresh: 'Обновить мои скины', refreshed: 'Скины обновлены', submit: 'Отправить свой скин', search: 'Поиск по названию или автору', open: 'Магазин сообщества', title: 'Магазин сообщества', close: 'Закрыть', top: 'Самые любимые', new: 'Новые', note: 'Скины от сообщества. Скачивается только тот, что ты добавишь.', by: 'автор', ia: 'Сделано с ИИ', mano: 'Нарисовано от руки', add: 'Добавить', adding: 'Скачиваю…', wear: 'Надеть', worn: 'Надето', drop: 'Удалить', empty: 'Скинов пока нет. Скоро!', error: 'Не удалось открыть магазин. Проверь подключение.', retry: 'Ещё раз', failed: 'Не удалось скачать. Попробуй ещё раз.', hearts: 'сердец', mine: 'В твоём гардеробе', send: 'Нарисовал(а) скин? Отправь его в Discord Капри.', all: 'Все', added: 'Добавлено в её гардероб', heartsOff: 'Сердца сейчас недоступны. Попробуй позже.', heartFail: 'Не удалось сохранить сердце.', noneHere: 'В этой категории пока нет скинов.', details: 'Открыть', back: 'Назад', count: 'скинов', pull: 'Потяни, чтобы обновить', release: 'Отпусти, чтобы обновить', reloading: 'Обновляю…' },
+  vi: { refresh: 'Làm mới skin của tôi', refreshed: 'Đã làm mới skin', submit: 'Gửi skin của tôi', search: 'Tìm theo tên hoặc tác giả', open: 'Cửa hàng cộng đồng', title: 'Cửa hàng cộng đồng', close: 'Đóng', top: 'Được yêu thích nhất', new: 'Mới nhất', note: 'Skin do cộng đồng làm. Chỉ tải skin bạn thêm.', by: 'bởi', ia: 'Làm bằng AI', mano: 'Vẽ tay', add: 'Thêm', adding: 'Đang tải…', wear: 'Mặc cho cô ấy', worn: 'Đang mặc', drop: 'Gỡ', empty: 'Chưa có skin nào. Sắp có!', error: 'Không mở được cửa hàng. Kiểm tra kết nối.', retry: 'Thử lại', failed: 'Không tải được. Thử lại nhé.', hearts: 'tim', mine: 'Trong tủ đồ của bạn', send: 'Bạn vẽ một skin? Gửi lên Discord của Capri.', all: 'Tất cả', added: 'Đã thêm vào tủ đồ', heartsOff: 'Hiện chưa thả tim được. Thử lại sau nhé.', heartFail: 'Không lưu được tim của bạn.', noneHere: 'Chưa có skin trong mục này.', details: 'Xem', back: 'Quay lại', count: 'skin', pull: 'Kéo xuống để tải lại', release: 'Thả ra để tải lại', reloading: 'Đang tải lại…' },
+  ja: { refresh: 'マイスキンを更新', refreshed: 'スキンを更新しました', submit: 'スキンを投稿する', search: '名前や作者で検索', open: 'コミュニティストア', title: 'コミュニティストア', close: '閉じる', top: '人気順', new: '新着順', note: 'コミュニティが作ったスキン。追加したものだけダウンロードされます。', by: '作:', ia: 'AIで作成', mano: '手描き', add: '追加', adding: 'ダウンロード中…', wear: '着せる', worn: '着用中', drop: '削除', empty: 'まだスキンはありません。お楽しみに！', error: 'ストアを開けませんでした。接続を確認してね。', retry: '再試行', failed: 'ダウンロードできませんでした。もう一度試してね。', hearts: 'ハート', mine: 'ワードローブにあり', send: '描いた？ CapriのDiscordで送ってね。', all: 'すべて', added: 'ワードローブに追加しました', heartsOff: '今はハートを使えません。あとで試してね。', heartFail: 'ハートを保存できませんでした。', noneHere: 'このカテゴリにはまだスキンがありません。', details: '見る', back: '戻る', count: '件', pull: '引っ張って再読み込み', release: '離して再読み込み', reloading: '再読み込み中…' },
+  de: { refresh: 'Meine Skins aktualisieren', refreshed: 'Skins aktualisiert', submit: 'Meinen Skin einsenden', search: 'Nach Name oder Autor suchen', open: 'Community-Shop', title: 'Community-Shop', close: 'Schließen', top: 'Beliebteste', new: 'Neueste', note: 'Skins aus der Community. Nur der, den du hinzufügst, wird geladen.', by: 'von', ia: 'Mit KI gemacht', mano: 'Handgezeichnet', add: 'Hinzufügen', adding: 'Wird geladen…', wear: 'Anziehen', worn: 'Getragen', drop: 'Entfernen', empty: 'Noch keine Skins. Bald!', error: 'Der Shop ließ sich nicht öffnen. Prüf deine Verbindung.', retry: 'Nochmal', failed: 'Download fehlgeschlagen. Versuch es nochmal.', hearts: 'Herzen', mine: 'In deinem Kleiderschrank', send: 'Einen gezeichnet? Schick ihn auf Capris Discord.', all: 'Alle', added: 'Zu ihrem Kleiderschrank hinzugefügt', heartsOff: 'Herzen sind gerade nicht verfügbar. Versuch es später.', heartFail: 'Dein Herz konnte nicht gespeichert werden.', noneHere: 'Noch keine Skins in dieser Kategorie.', details: 'Ansehen', back: 'Zurück', count: 'Skins', pull: 'Zum Neuladen ziehen', release: 'Loslassen zum Neuladen', reloading: 'Wird neu geladen…' },
+  it: { refresh: 'Aggiorna le mie skin', refreshed: 'Skin aggiornate', submit: 'Invia la mia skin', search: 'Cerca per nome o autore', open: 'Negozio della community', title: 'Negozio della community', close: 'Chiudi', top: 'Più votate', new: 'Più recenti', note: 'Skin fatte dalla community. Si scarica solo quella che aggiungi.', by: 'di', ia: 'Fatta con l’IA', mano: 'Disegnata a mano', add: 'Aggiungi', adding: 'Scarico…', wear: 'Mettigliela', worn: 'Indossata', drop: 'Rimuovi', empty: 'Ancora nessuna skin. Presto!', error: 'Impossibile aprire il negozio. Controlla la connessione.', retry: 'Riprova', failed: 'Download non riuscito. Riprova.', hearts: 'cuori', mine: 'Nel tuo guardaroba', send: 'Ne hai disegnata una? Mandala sul Discord di Capri.', all: 'Tutte', added: 'Aggiunta al suo guardaroba', heartsOff: 'I cuori non sono disponibili ora. Riprova più tardi.', heartFail: 'Impossibile salvare il tuo cuore.', noneHere: 'Ancora nessuna skin in questa categoria.', details: 'Vedi', back: 'Indietro', count: 'skin', pull: 'Trascina per ricaricare', release: 'Rilascia per ricaricare', reloading: 'Ricaricamento…' },
 };
 
 // (1.15.0) the words that are the effects' own (the rest, as her skins', are WORDS above)
@@ -71,7 +72,7 @@ export function store({ bridge, closet, lang }) {
   const opener = document.createElement('button');
   opener.type = 'button';
   opener.id = 'store-open';
-  opener.textContent = `♥ ${w.open}`;
+  opener.replaceChildren(CapriIcons.el('heart', 16), ` ${w.open}`);
   opener.addEventListener('click', open);
 
   const panel = document.createElement('section');
@@ -88,6 +89,7 @@ export function store({ bridge, closet, lang }) {
     <nav class="store__sort" role="tablist"><button type="button" role="tab" data-sort="new"></button><button type="button" role="tab" data-sort="top"></button></nav>
     <input type="search" class="store__search" autocomplete="off" maxlength="40">
     <nav class="store__cats" aria-label="categories"></nav>
+    <div class="store__pull" aria-hidden="true"><div class="store__pull-in"><div class="store__pull-face"><span class="store__bolt"><svg viewBox="0 0 24 24"><path class="store__bolt-off" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><svg class="store__bolt-on" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="store__pull-txt"></span><i class="store__scan"></i></div></div></div>
     <div class="store__list" aria-live="polite"></div>
     <div class="store__sheet" hidden><div class="store__shade"></div><article class="store__detail" role="dialog"></article></div>
     <p class="store__toast" role="status" hidden></p>`;
@@ -98,7 +100,7 @@ export function store({ bridge, closet, lang }) {
   panel.querySelector('.store__note').textContent = w.note;
   // (1.13.0) sending a skin is a form on her website (it reaches Emma's panel; she only approves)
   const submit = panel.querySelector('.store__submit');
-  submit.textContent = `${w.submit} ↗`;
+  submit.replaceChildren(`${w.submit} `, CapriIcons.el('external', 14));
   submit.addEventListener('click', () => {
     const l = ['es', 'en', 'pt', 'fr'].includes(lang) ? lang : 'en';
     try { bridge?.openUrl?.(`${SITE}/${tab === 'fx' ? 'efectos' : 'skins'}/subir?lang=${l}`); } catch {}
@@ -213,7 +215,7 @@ export function store({ bridge, closet, lang }) {
     }
     const fx = tab === 'fx';
     panel.querySelector('.store__note').textContent = fx ? fxw.note : w.note;
-    submit.textContent = `${fx ? fxw.create : w.submit} ↗`;
+    submit.replaceChildren(`${fx ? fxw.create : w.submit} `, CapriIcons.el('external', 14));
     refreshBtn.hidden = fx; // (refreshing is for her skins)
   }
   // (1.15.0) the effects are moved on screen only while the store is open, and only the ones in view
@@ -231,13 +233,108 @@ export function store({ bridge, closet, lang }) {
     }
   }
   // (1.13.1) pull down at the top of the list: it loads again
+  // (1.16, Emma: «que en la tienda se baje el contenido cuando deslizo para recargar… más juice») now the list follows the
+  // finger (with resistance), a bolt charges in a plate above it, and past 72 px a release reloads this tab with the same
+  // load() as before, then the list springs back and the new cards glitch in. Only starts at the very top and only for a
+  // drag down, so normal scrolling and taps are left alone.
   {
-    let y0 = -1;
-    list.addEventListener('touchstart', (ev) => { y0 = list.scrollTop <= 0 ? ev.touches[0].clientY : -1; }, { passive: true });
-    list.addEventListener('touchend', (ev) => {
-      if (y0 >= 0 && ev.changedTouches[0].clientY - y0 > 90 && list.scrollTop <= 0) { skins = null; load(); }
+    const still = () => reduced() || document.documentElement.dataset.motion === 'off'; // (1.16) her animations off / ultra ligero too
+    const GO = 72; // px of pull (on screen) that counts as a release
+    const MAX = 120; // the list never moves further than this
+    const K = 0.45; // resistance: the list moves 45% of the finger
+    const pull = panel.querySelector('.store__pull');
+    const plate = pull.querySelector('.store__pull-in');
+    const bolt = pull.querySelector('.store__bolt-on');
+    const txt = pull.querySelector('.store__pull-txt');
+    let x0 = 0, y0 = -1, dist = 0, on = false, armed = false, reloading = false, timer = 0, glitchTimer = 0;
+
+    // the list and the plate follow the finger (transform only), the bolt is charged by the clip-path from below.
+    // With «reducir movimiento» nothing moves: the text and the bolt still show, and the reload runs.
+    const paint = (v) => {
+      dist = v;
+      if (!still()) {
+        list.style.transform = v ? `translateY(${v}px)` : '';
+        plate.style.transform = `translateY(${v - GO}px)`;
+      }
+      bolt.style.clipPath = `inset(${(1 - Math.min(1, v / GO)) * 100}% 0 0 0)`;
+    };
+    // the spring back (or the hold, while it reloads): a transition, then the classes go
+    const spring = (to) => {
+      list.classList.add('is-spring');
+      plate.classList.add('is-spring');
+      paint(to);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        list.classList.remove('is-spring');
+        plate.classList.remove('is-spring');
+        if (!to) pull.classList.remove('is-on', 'is-loading');
+      }, 380);
+    };
+    // the freshly drawn cards come in one after the other (the first ten)
+    const glitch = () => {
+      if (still() || document.documentElement.dataset.lite) return; // (modo ligero: no stagger)
+      const cards = list.querySelectorAll('.store__card');
+      for (let i = 0; i < cards.length && i < 10; i++) cards[i].style.setProperty('--i', i);
+      list.classList.add('is-glitch-in');
+      clearTimeout(glitchTimer);
+      glitchTimer = setTimeout(() => list.classList.remove('is-glitch-in'), 700);
+    };
+    const onStart = (ev) => {
+      if (reloading || ev.touches.length > 1 || list.scrollTop > 0) return;
+      x0 = ev.touches[0].clientX;
+      y0 = ev.touches[0].clientY;
+      on = false;
+      armed = false;
+      // (a move listener that can stop the page from bouncing: only for a touch that starts at the top)
+      list.addEventListener('touchmove', onMove, { passive: false });
+    };
+    function onMove(ev) {
+      if (y0 < 0) return;
+      const dy = ev.touches[0].clientY - y0;
+      const dx = ev.touches[0].clientX - x0;
+      if (!on) {
+        if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return; // a small move: still a tap or a scroll
+        if (dy <= 0 || Math.abs(dx) > dy || list.scrollTop > 0) { y0 = -1; return; } // up, sideways or scrolled: not ours
+        on = true;
+        clearTimeout(timer);
+        list.classList.remove('is-spring');
+        plate.classList.remove('is-spring');
+        pull.style.top = `${list.offsetTop}px`;
+        pull.classList.add('is-on');
+        txt.textContent = w.pull;
+      }
+      if (ev.cancelable) ev.preventDefault(); // (we are pulling: the page must not bounce under it)
+      const v = Math.min(MAX, Math.max(0, dy) * K);
+      paint(v);
+      const now = v >= GO;
+      if (now !== armed) {
+        armed = now;
+        if (now) navigator.vibrate?.(12); // (the bolt is charged: a short buzz, where the phone has one)
+        txt.textContent = now ? w.release : w.pull;
+      }
+    }
+    async function onEnd(ev) {
+      list.removeEventListener('touchmove', onMove);
       y0 = -1;
-    }, { passive: true });
+      if (!on) return;
+      const go = ev.type === 'touchend' && dist >= GO && !reloading;
+      on = false;
+      armed = false;
+      if (!go) return spring(0); // below the line (or cancelled): back to the top
+      reloading = true;
+      navigator.vibrate?.(12); // (on release too)
+      pull.classList.add('is-loading');
+      txt.textContent = w.reloading;
+      spring(GO); // (the list waits where the bolt is charged)
+      skins = null; // (as before: the tab's list is drawn again, from the server)
+      try { await load(); } catch (e) { bridge?.log?.(`store pull: ${e}`); }
+      reloading = false;
+      spring(0);
+      glitch();
+    }
+    list.addEventListener('touchstart', onStart, { passive: true });
+    list.addEventListener('touchend', onEnd, { passive: true });
+    list.addEventListener('touchcancel', onEnd, { passive: true });
   }
   function message(text) {
     const p = document.createElement('p');
@@ -284,7 +381,8 @@ export function store({ bridge, closet, lang }) {
     if (open1) showDetail(open1);
   }
 
-  const howText = (s) => (s.method === 'mano' ? `✎ ${w.mano}` : `✦ ${w.ia}`);
+  // the tag: a pen for a skin drawn by hand, a sparkle for one made with AI (a line icon, then its word)
+  const howText = (s) => [CapriIcons.el(s.method === 'mano' ? 'edit' : 'sparkle', 12), ` ${s.method === 'mano' ? w.mano : w.ia}`];
   // what she has on now, in the tab's own terms: her outfit, or her effect
   const wornNow = () => (tab === 'fx' ? closet?.look?.().fx : closet?.look?.().outfit);
   const catName = (s) => cats.find((c) => c.id === (s.category || 'otros'))?.name || '';
@@ -296,7 +394,7 @@ export function store({ bridge, closet, lang }) {
     const paint = () => {
       heart.classList.toggle('is-on', !!s.mine);
       heart.classList.toggle('is-off', !votes);
-      heart.textContent = `${s.mine ? '♥' : '♡'} ${s.hearts || 0}`;
+      heart.replaceChildren(CapriIcons.el('heart', 14, { fill: !!s.mine }), ` ${s.hearts || 0}`);
       heart.setAttribute('aria-label', `${s.hearts || 0} ${w.hearts}`);
       heart.setAttribute('aria-pressed', String(!!s.mine));
     };
@@ -337,7 +435,7 @@ export function store({ bridge, closet, lang }) {
     if (busy.has(s.id)) row.append(button(w.adding, null, true, 'is-main'));
     else if (!added) row.append(button(w.add, () => add(s), false, 'is-main'));
     else {
-      row.append(worn ? button(`✓ ${w.worn}`, null, true) : button(w.wear, () => wear(s), false, 'is-main'));
+      row.append(worn ? withIcon(button(w.worn, null, true), 'check') : button(w.wear, () => wear(s), false, 'is-main'));
       row.append(button(w.drop, () => drop(s)));
     }
     return row;
@@ -429,7 +527,7 @@ export function store({ bridge, closet, lang }) {
     if (added) {
       const tag = document.createElement('span');
       tag.className = 'store__tag';
-      tag.textContent = worn ? `✓ ${w.worn}` : '✓';
+      tag.replaceChildren(CapriIcons.el('check', 14), ...(worn ? [` ${w.worn}`] : []));
       frame.append(tag);
     }
     const name = document.createElement('h3');
@@ -440,7 +538,7 @@ export function store({ bridge, closet, lang }) {
     by.textContent = `${w.by} ${s.author || '?'}`;
     const how = document.createElement('span');
     how.className = `store__how is-${s.method === 'mano' ? 'mano' : 'ia'}`;
-    how.textContent = howText(s);
+    how.replaceChildren(...howText(s));
     const foot = document.createElement('div');
     foot.className = 'store__foot';
     foot.append(...(tab === 'fx' ? [] : [how]), heartButton(s)); // (an effect has no «1 mano / 2 manos»)
@@ -488,7 +586,7 @@ export function store({ bridge, closet, lang }) {
     tags.className = 'store__tags';
     const how = document.createElement('span');
     how.className = `store__how is-${s.method === 'mano' ? 'mano' : 'ia'}`;
-    how.textContent = howText(s);
+    how.replaceChildren(...howText(s));
     if (tab !== 'fx') tags.append(how);
     if (catName(s)) {
       const c = document.createElement('span');
@@ -521,6 +619,10 @@ export function store({ bridge, closet, lang }) {
     sheet.hidden = true;
   }
 
+  function withIcon(b, name) {
+    b.prepend(CapriIcons.el(name, 14), ' ');
+    return b;
+  }
   function button(label, click, disabled = false, cls = '') {
     const b = document.createElement('button');
     b.type = 'button';

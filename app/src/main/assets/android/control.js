@@ -27,52 +27,56 @@ const T = {
   es: {
     ok: { back: 'Atrás.', home: 'Al inicio.', recents: 'Tus apps recientes.', notifications: 'Tus notificaciones.', quick: 'Ajustes rápidos.', screenshot: 'Listo, captura.', down: 'Bajando.', up: 'Subiendo.', tap: 'Toco «{x}».', type: 'Escrito.' },
     off: 'Para eso necesito permiso: actívame en Accesibilidad › Capri usa tu celular. Te abro la pantalla.',
-    miss: { bank: 'Ahí no: es una app de banco o de pagos. Eso lo haces tú.', password: 'Contraseñas no. Esa escríbela tú.', locked: 'Primero desbloquea el celular.', notFound: 'No veo «{x}» en tu pantalla.', noField: 'No encuentro dónde escribir. Toca el campo primero.', nothing: 'No veo nada que pueda tocar ahí.', failed: 'No pude. Android no me dejó.', old: 'Tu Android no me deja hacer eso.', unknown: 'No sé hacer eso todavía.' },
+    miss: { noSend: 'No encuentro el botón de enviar. Tócalo tú.', notMessaging: 'Eso solo lo hago dentro de una app de mensajes.', bank: 'Ahí no: es una app de banco o de pagos. Eso lo haces tú.', password: 'Contraseñas no. Esa escríbela tú.', locked: 'Primero desbloquea el celular.', notFound: 'No veo «{x}» en tu pantalla.', noField: 'No encuentro dónde escribir. Toca el campo primero.', nothing: 'No veo nada que pueda tocar ahí.', failed: 'No pude. Android no me dejó.', old: 'Tu Android no me deja hacer eso.', unknown: 'No sé hacer eso todavía.' },
   },
   en: {
     ok: { back: 'Back.', home: 'Home.', recents: 'Your recent apps.', notifications: 'Your notifications.', quick: 'Quick settings.', screenshot: 'Done, screenshot.', down: 'Scrolling down.', up: 'Scrolling up.', tap: 'Tapping “{x}”.', type: 'Typed.' },
     off: 'I need permission for that: turn on Accessibility › Capri uses your phone. Opening it for you.',
-    miss: { bank: 'Not there: that’s a bank or payments app. You do that one.', password: 'No passwords. Type that one yourself.', locked: 'Unlock your phone first.', notFound: 'I don’t see “{x}” on your screen.', noField: 'I can’t find where to type. Tap the field first.', nothing: 'I don’t see anything to tap there.', failed: 'I couldn’t. Android didn’t let me.', old: 'Your Android doesn’t let me do that.', unknown: 'I don’t know how to do that yet.' },
+    miss: { noSend: 'I can’t find the send button. Tap it yourself.', notMessaging: 'I only do that inside a messaging app.', bank: 'Not there: that’s a bank or payments app. You do that one.', password: 'No passwords. Type that one yourself.', locked: 'Unlock your phone first.', notFound: 'I don’t see “{x}” on your screen.', noField: 'I can’t find where to type. Tap the field first.', nothing: 'I don’t see anything to tap there.', failed: 'I couldn’t. Android didn’t let me.', old: 'Your Android doesn’t let me do that.', unknown: 'I don’t know how to do that yet.' },
   },
   fr: {
     ok: { back: 'Retour.', home: 'Accueil.', recents: 'Tes apps récentes.', notifications: 'Tes notifications.', quick: 'Réglages rapides.', screenshot: 'C’est fait, capture.', down: 'Je descends.', up: 'Je remonte.', tap: 'Je touche « {x} ».', type: 'C’est écrit.' },
     off: 'Il me faut la permission : active Accessibilité › Capri utilise ton téléphone. Je t’ouvre l’écran.',
-    miss: { bank: 'Pas là : c’est une app de banque ou de paiement. Ça, c’est toi.', password: 'Pas les mots de passe. Celui-là, écris-le toi.', locked: 'Déverrouille d’abord ton téléphone.', notFound: 'Je ne vois pas « {x} » sur ton écran.', noField: 'Je ne trouve pas où écrire. Touche le champ d’abord.', nothing: 'Je ne vois rien à toucher là.', failed: 'Je n’ai pas pu. Android ne m’a pas laissée.', old: 'Ton Android ne me laisse pas faire ça.', unknown: 'Je ne sais pas encore faire ça.' },
+    miss: { noSend: 'Je ne trouve pas le bouton envoyer. Touche-le toi-même.', notMessaging: 'Ça, je ne le fais que dans une app de messagerie.', bank: 'Pas là : c’est une app de banque ou de paiement. Ça, c’est toi.', password: 'Pas les mots de passe. Celui-là, écris-le toi.', locked: 'Déverrouille d’abord ton téléphone.', notFound: 'Je ne vois pas « {x} » sur ton écran.', noField: 'Je ne trouve pas où écrire. Touche le champ d’abord.', nothing: 'Je ne vois rien à toucher là.', failed: 'Je n’ai pas pu. Android ne m’a pas laissée.', old: 'Ton Android ne me laisse pas faire ça.', unknown: 'Je ne sais pas encore faire ça.' },
   },
   pt: {
     ok: { back: 'Voltei.', home: 'Início.', recents: 'Seus apps recentes.', notifications: 'Suas notificações.', quick: 'Configurações rápidas.', screenshot: 'Pronto, print.', down: 'Descendo.', up: 'Subindo.', tap: 'Tocando em «{x}».', type: 'Escrito.' },
     off: 'Preciso de permissão pra isso: ativa em Acessibilidade › Capri usa seu celular. Vou abrir a tela pra você.',
-    miss: { bank: 'Aí não: é um app de banco ou de pagamento. Isso é com você.', password: 'Senha não. Essa você digita.', locked: 'Desbloqueia o celular primeiro.', notFound: 'Não vejo «{x}» na sua tela.', noField: 'Não acho onde escrever. Toca no campo primeiro.', nothing: 'Não vejo nada pra tocar aí.', failed: 'Não consegui. O Android não deixou.', old: 'Seu Android não me deixa fazer isso.', unknown: 'Ainda não sei fazer isso.' },
+    miss: { noSend: 'Não encontro o botão de enviar. Toca nele você.', notMessaging: 'Isso só faço dentro de um app de mensagens.', bank: 'Aí não: é um app de banco ou de pagamento. Isso é com você.', password: 'Senha não. Essa você digita.', locked: 'Desbloqueia o celular primeiro.', notFound: 'Não vejo «{x}» na sua tela.', noField: 'Não acho onde escrever. Toca no campo primeiro.', nothing: 'Não vejo nada pra tocar aí.', failed: 'Não consegui. O Android não deixou.', old: 'Seu Android não me deixa fazer isso.', unknown: 'Ainda não sei fazer isso.' },
   },
   ru: {
     ok: { back: 'Назад.', home: 'На главный.', recents: 'Твои недавние приложения.', notifications: 'Твои уведомления.', quick: 'Быстрые настройки.', screenshot: 'Готово, скриншот.', down: 'Листаю вниз.', up: 'Листаю вверх.', tap: 'Нажимаю «{x}».', type: 'Написала.' },
     off: 'Для этого нужно разрешение: включи Спецвозможности › Капри управляет телефоном. Открываю.',
-    miss: { bank: 'Только не там: это банк или платёжное приложение. Это делай сам(а).', password: 'Пароли — нет. Его введи сам(а).', locked: 'Сначала разблокируй телефон.', notFound: 'Не вижу «{x}» на экране.', noField: 'Не нахожу, куда писать. Сначала нажми на поле.', nothing: 'Не вижу, что там нажать.', failed: 'Не получилось. Android не дал.', old: 'Твой Android не даёт мне это сделать.', unknown: 'Я пока так не умею.' },
+    miss: { noSend: 'Не нахожу кнопку «отправить». Нажми её сам(а).', notMessaging: 'Это я делаю только в приложении для сообщений.', bank: 'Только не там: это банк или платёжное приложение. Это делай сам(а).', password: 'Пароли — нет. Его введи сам(а).', locked: 'Сначала разблокируй телефон.', notFound: 'Не вижу «{x}» на экране.', noField: 'Не нахожу, куда писать. Сначала нажми на поле.', nothing: 'Не вижу, что там нажать.', failed: 'Не получилось. Android не дал.', old: 'Твой Android не даёт мне это сделать.', unknown: 'Я пока так не умею.' },
   },
   vi: {
     ok: { back: 'Quay lại.', home: 'Màn hình chính.', recents: 'Ứng dụng gần đây.', notifications: 'Thông báo của bạn.', quick: 'Cài đặt nhanh.', screenshot: 'Xong, đã chụp màn hình.', down: 'Cuộn xuống.', up: 'Cuộn lên.', tap: 'Chạm “{x}”.', type: 'Đã gõ.' },
     off: 'Mình cần quyền để làm việc đó: bật Trợ năng › Capri dùng điện thoại của bạn. Mình mở cho bạn nhé.',
-    miss: { bank: 'Không được: đó là ứng dụng ngân hàng hoặc thanh toán. Bạn tự làm nhé.', password: 'Không đụng tới mật khẩu. Bạn tự gõ nhé.', locked: 'Mở khóa điện thoại trước đã.', notFound: 'Mình không thấy “{x}” trên màn hình.', noField: 'Mình không tìm thấy chỗ để gõ. Chạm vào ô trước đã.', nothing: 'Mình không thấy gì để chạm ở đó.', failed: 'Mình không làm được. Android không cho phép.', old: 'Android của bạn không cho mình làm vậy.', unknown: 'Mình chưa biết làm việc đó.' },
+    miss: { noSend: 'Mình không tìm thấy nút gửi. Bạn chạm vào nhé.', notMessaging: 'Việc đó mình chỉ làm trong ứng dụng nhắn tin.', bank: 'Không được: đó là ứng dụng ngân hàng hoặc thanh toán. Bạn tự làm nhé.', password: 'Không đụng tới mật khẩu. Bạn tự gõ nhé.', locked: 'Mở khóa điện thoại trước đã.', notFound: 'Mình không thấy “{x}” trên màn hình.', noField: 'Mình không tìm thấy chỗ để gõ. Chạm vào ô trước đã.', nothing: 'Mình không thấy gì để chạm ở đó.', failed: 'Mình không làm được. Android không cho phép.', old: 'Android của bạn không cho mình làm vậy.', unknown: 'Mình chưa biết làm việc đó.' },
   },
   ja: {
     ok: { back: '戻る。', home: 'ホーム。', recents: '最近のアプリ。', notifications: '通知だよ。', quick: 'クイック設定。', screenshot: 'スクショ撮ったよ。', down: '下にスクロール。', up: '上にスクロール。', tap: '「{x}」をタップ。', type: '入力したよ。' },
     off: 'それには許可が必要なの：ユーザー補助 › Capriがスマホを操作 をオンにして。開いてあげるね。',
-    miss: { bank: 'そこはダメ：銀行や支払いのアプリだから。それは自分でやってね。', password: 'パスワードは触らないよ。自分で入力してね。', locked: '先にスマホのロックを解除して。', notFound: '画面に「{x}」が見当たらないよ。', noField: '入力する場所が見つからない。先に入力欄をタップして。', nothing: 'そこにはタップできるものがないよ。', failed: 'できなかった。Androidが許してくれなかったの。', old: 'あなたのAndroidではそれができないの。', unknown: 'それはまだやり方がわからないな。' },
+    miss: { noSend: '送信ボタンが見つからない。自分でタップしてね。', notMessaging: 'それはメッセージアプリの中でだけやれるの。', bank: 'そこはダメ：銀行や支払いのアプリだから。それは自分でやってね。', password: 'パスワードは触らないよ。自分で入力してね。', locked: '先にスマホのロックを解除して。', notFound: '画面に「{x}」が見当たらないよ。', noField: '入力する場所が見つからない。先に入力欄をタップして。', nothing: 'そこにはタップできるものがないよ。', failed: 'できなかった。Androidが許してくれなかったの。', old: 'あなたのAndroidではそれができないの。', unknown: 'それはまだやり方がわからないな。' },
   },
   de: {
     ok: { back: 'Zurück.', home: 'Startbildschirm.', recents: 'Deine letzten Apps.', notifications: 'Deine Benachrichtigungen.', quick: 'Schnelleinstellungen.', screenshot: 'Fertig, Screenshot.', down: 'Scrolle runter.', up: 'Scrolle hoch.', tap: 'Tippe auf „{x}“.', type: 'Getippt.' },
     off: 'Dafür brauche ich eine Berechtigung: Schalte Bedienungshilfen › Capri bedient dein Handy ein. Ich öffne es dir.',
-    miss: { bank: 'Nicht dort: Das ist eine Bank- oder Bezahl-App. Das machst du selbst.', password: 'Keine Passwörter. Das tippst du selbst.', locked: 'Entsperr zuerst dein Handy.', notFound: 'Ich sehe „{x}“ nicht auf deinem Bildschirm.', noField: 'Ich finde nicht, wo ich tippen soll. Tipp zuerst auf das Feld.', nothing: 'Da sehe ich nichts zum Antippen.', failed: 'Ich konnte nicht. Android hat’s nicht erlaubt.', old: 'Dein Android lässt mich das nicht machen.', unknown: 'Das kann ich noch nicht.' },
+    miss: { noSend: 'Ich finde den Senden-Button nicht. Tipp du ihn an.', notMessaging: 'Das mache ich nur in einer Messenger-App.', bank: 'Nicht dort: Das ist eine Bank- oder Bezahl-App. Das machst du selbst.', password: 'Keine Passwörter. Das tippst du selbst.', locked: 'Entsperr zuerst dein Handy.', notFound: 'Ich sehe „{x}“ nicht auf deinem Bildschirm.', noField: 'Ich finde nicht, wo ich tippen soll. Tipp zuerst auf das Feld.', nothing: 'Da sehe ich nichts zum Antippen.', failed: 'Ich konnte nicht. Android hat’s nicht erlaubt.', old: 'Dein Android lässt mich das nicht machen.', unknown: 'Das kann ich noch nicht.' },
   },
   it: {
     ok: { back: 'Indietro.', home: 'Home.', recents: 'Le tue app recenti.', notifications: 'Le tue notifiche.', quick: 'Impostazioni rapide.', screenshot: 'Fatto, screenshot.', down: 'Scorro giù.', up: 'Scorro su.', tap: 'Tocco “{x}”.', type: 'Scritto.' },
     off: 'Per questo mi serve un permesso: attiva Accessibilità › Capri usa il tuo telefono. Te lo apro io.',
-    miss: { bank: 'Lì no: è un’app di banca o di pagamenti. Quella la fai tu.', password: 'Niente password. Quella scrivila tu.', locked: 'Prima sblocca il telefono.', notFound: 'Non vedo “{x}” sullo schermo.', noField: 'Non trovo dove scrivere. Tocca prima il campo.', nothing: 'Non vedo niente da toccare lì.', failed: 'Non ci sono riuscita. Android non me l’ha permesso.', old: 'Il tuo Android non me lo permette.', unknown: 'Non so ancora farlo.' },
+    miss: { noSend: 'Non trovo il pulsante invia. Toccalo tu.', notMessaging: 'Lo faccio solo dentro un’app di messaggi.', bank: 'Lì no: è un’app di banca o di pagamenti. Quella la fai tu.', password: 'Niente password. Quella scrivila tu.', locked: 'Prima sblocca il telefono.', notFound: 'Non vedo “{x}” sullo schermo.', noField: 'Non trovo dove scrivere. Tocca prima il campo.', nothing: 'Non vedo niente da toccare lì.', failed: 'Non ci sono riuscita. Android non me l’ha permesso.', old: 'Il tuo Android non me lo permette.', unknown: 'Non so ancora farlo.' },
   },
 };
 
 let isOn = false;
 let lang = 'es';
+/** Whether her accessibility service is on (as far as she knows: wire() keeps it up to date). */
+export function controlOn() { return isOn; }
+/** What she says when it is off (the same line as controlAsk's). */
+export function offLine(language) { return (T[language] || T.en).off; }
 let wired = false;
 export function wire() {
   if (wired) return;

@@ -102,6 +102,7 @@ export class Touch {
         // two fingers on her: a pointer passing over, no button (petting)
         this.drag = null;
         this.pet = true;
+        send('recap:bump', { k: 'pets' }); // (1.16.0) Tu recap: a pat
         // (1.10.0) …or pulled apart, and there are two of her (twin.js)
         const a = point(e.touches[0]), b = point(e.touches[1]);
         this.spread = { d: Math.hypot(a.x - b.x, a.y - b.y), at: performance.now() };
@@ -128,6 +129,10 @@ export class Touch {
       try {
         onHer = Boolean(inHandle || (capri && !capri.hidden && capri.hit(at.x, at.y)));
       } catch {}
+      // Waking her by touching her must also leave the persisted sleep mode. The
+      // renderer alone only brings the sprite back; without this signal Sleep.kt
+      // would restore the night and schedule another doze after the next launch.
+      if (onHer && capri?.dormant) window.dispatchEvent(new CustomEvent('capri:sleep-wake'));
       const d = { ...p, at, off, target, started: false, held: false, onHer };
       this.drag = d;
       if (!onHer) return;

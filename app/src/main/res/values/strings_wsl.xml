@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Capri’s sleep widget (SleepWidget.kt): two big buttons and a line of how the night is -->
+    <string name="wsl_label">Capri’s sleep</string>
+    <string name="wsl_desc">Sleep with her, and tell her when you wake up.</string>
+    <string name="wsl_go">Go to sleep</string>
+    <string name="wsl_woke">I’m awake</string>
+    <string name="wsl_sleeping">Sleeping since %1$s</string>
+    <string name="wsl_idle">Sleep mode, whenever you like.</string>
+</resources>

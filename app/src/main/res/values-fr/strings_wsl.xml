@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sommeil de Capri (SleepWidget.kt) : deux grands boutons et une ligne sur la nuit -->
+    <string name="wsl_label">Sommeil de Capri</string>
+    <string name="wsl_desc">Dormir avec elle, et lui dire quand tu te réveilles, depuis ton écran d’accueil.</string>
+    <string name="wsl_go">Dormir</string>
+    <string name="wsl_woke">Je suis réveillé·e</string>
+    <string name="wsl_sleeping">Endormie depuis %1$s</string>
+    <string name="wsl_idle">Mode sommeil, quand tu veux.</string>
+</resources>

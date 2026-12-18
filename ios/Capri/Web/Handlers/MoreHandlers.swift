@@ -14,6 +14,7 @@ enum MoreHandlers {
         "clock:set",
         "collections-load", "collections-save",
         "home:status", "home:request",
+        "focus:state", "zen:start", "zen:stop",
     ]
 }
 
@@ -21,6 +22,18 @@ enum MoreHandlers {
 func registerMoreHandlers(_ bridge: CapriBridge) {
     // Android vuelve a poner la alarma al arrancar (BootReceiver). En iOS no hay un arranque que atender.
     bridge.register("boot:set") { _ in NSNull() }
+
+    // Modo foco de tus actividades (HostBridge.kt "focus:state"): la bandera «focusOn» la escribe la parte de
+    // actividades. Sin esa bandera, Capri no se calla.
+    bridge.register("focus:state") { _ in
+        ["on": UserDefaults.standard.bool(forKey: "focusOn")]
+    }
+
+    // Modo Zen (Zen.kt) cuenta las apps que abres. iOS no puede ver ni vigilar otras apps (Apple lo prohíbe): aquí solo
+    // responde lo que Android responde (start → true; stop → null, sin resumen). zen.js ya no le pide nada en iOS.
+    // iOS: no disponible (no se ven las apps abiertas)
+    bridge.register("zen:start") { _ in true }
+    bridge.register("zen:stop") { _ in NSNull() }
 
     bridge.register("sleep:start") { args in
         await SleepStore.start(alarmMs: BridgeArgs.double(args, "alarm") ?? 0)
@@ -176,13 +189,15 @@ enum SleepStore {
 
     /// Buenas noches: la noche empieza ahora; la alarma a `alarmMs` (epoch en ms), o ninguna (0).
     static func start(alarmMs: Double) async -> Bool {
+        let startMs = Date().timeIntervalSince1970 * 1000
         lock.lock()
         var saved = load()
         saved["on"] = true
-        saved["start"] = Date().timeIntervalSince1970 * 1000
+        saved["start"] = startMs
         saved["alarm"] = alarmMs
         save(saved)
         lock.unlock()
+        WidgetSync.sleep(on: true, startMs: startMs)
 
         if alarmMs > 0 {
             let seconds = alarmMs / 1000 - Date().timeIntervalSince1970
@@ -197,6 +212,8 @@ enum SleepStore {
     /// Por la mañana: la alarma se quita y la noche se guarda. Nil si la noche no estaba encendida.
     static func stop() -> [String: Any]? {
         LocalNotice.cancel(alarmID)
+        // antes de tomar `lock` (WidgetSync no lo toca): la noche queda apagada para el widget
+        WidgetSync.sleep(on: false, startMs: 0)
         lock.lock()
         defer { lock.unlock() }
         var saved = load()

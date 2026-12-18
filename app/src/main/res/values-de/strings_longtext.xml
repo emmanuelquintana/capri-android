@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lt_chat_counter">%1$d Zeichen</string>
+</resources>

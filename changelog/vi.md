@@ -2,6 +2,84 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.6
+
+- **🛠 Đã sửa lỗi**
+- **Trả lời nhanh hơn:** AI miễn phí giờ trả lời nhanh hơn nữa (nếu một AI chậm, AI kế tiếp sẽ thay sau 7 giây), và câu hỏi cần suy nghĩ sẽ đến các mô hình lớn nhất.
+- **Gemini:** câu hỏi đơn giản do Flash-Lite trả lời, câu cần suy nghĩ do mô hình Flash, câu khó do mô hình tốt nhất của khóa bạn (Pro), các mô hình khác làm dự phòng.
+- **Capri hiểu giọng bạn tốt hơn:** những lệnh bị nhận dạng viết sai («dừng nhạc», «tăng âm lượng», «mở máy ảnh», «mấy giờ rồi»…) giờ được hiểu mà không cần qua AI; «tắt nhạc», «phát tiếp nhạc» và «âm lượng lên/xuống» cũng hoạt động.
+- **«Khôi phục…» không còn thành «nhắc tôi…»:** những từ giống một lệnh nhưng mang nghĩa khác (khôi phục, sửa, nhặt…) được giữ nguyên như bạn nói.
+- **Bị hỏi lại khóa:** nếu dịch vụ AI của bạn chậm trả danh sách mô hình, Capri bắt bạn nhập khóa dù bạn đã có. Giờ cô ấy dùng khóa đó và nếu thật sự lỗi thì sẽ nói lý do.
+
+## 1.16.5
+
+- **🛠 Lỗi đã sửa**
+- **Gemini:** Capri dùng trước các mô hình nhanh (Flash-Lite), trả lời trong vài giây. Các mô hình Flash lớn mất hơn 30 giây hoặc bị quá tải, nên trông như cô ấy không trả lời.
+
+## 1.16.4
+
+- **🛠 Lỗi đã sửa**
+- **AI miễn phí:** không còn báo «đang rất bận» và đã trả lời lại. Giờ là nhiều AI miễn phí tự thay phiên nhau: trả lời trong một hai giây và còn có thể nhìn màn hình của bạn.
+- **Đăng nhập bằng email:** khi mở ứng dụng lần đầu với «Tôi đã có tài khoản», nếu bản sao chưa thể tải về ngay (mất mạng hoặc máy chủ đã hết hạn mức trong ngày) bạn không còn bị kẹt ở màn hình chào: cô ấy nói lý do và bạn tiếp tục khi đã đăng nhập.
+- **AI riêng của bạn (Gemini, Groq…):** nếu mô hình hết hạn mức, Capri thử thêm các mô hình khác của cùng khóa trước khi bỏ cuộc, và AI miễn phí không còn chiếm lượt của AI bạn nữa. Nếu thật sự không ai trả lời được, cô ấy sẽ nói AI nào đang quá tải thay vì đổ cho AI miễn phí.
+
+## 1.16.1
+
+- **🛠 Lỗi đã sửa**
+- **Trò chuyện:** sau khi cập nhật, Capri không còn im lặng hay làm kẹt khung chat. Nếu một câu trả lời bị kẹt, cô ấy sẽ báo và tin nhắn tiếp theo vẫn được gửi.
+- **Nhạc:** bật một bài hát không còn làm đứng mọi thứ khác trong lúc ứng dụng nhạc khởi động.
+- **Kết nối AI:** khóa đúng không còn bị từ chối với «Không được» chỉ vì một mô hình chậm hoặc bận; chỉ bị từ chối khi dịch vụ nói khóa sai.
+
+## 1.16.0
+
+- **✨ Có gì mới**
+- **Tổng kết của bạn:** một năm của bạn với Capri trong các slide, sẵn sàng chia sẻ: bạn đã bên mình bao nhiêu ngày, đã trò chuyện bao nhiêu, đã chơi gì và kiểu của bạn. Mở từ Tin mới, chuông thông báo hoặc lời mời sau khi cập nhật, và xem thêm «Chúng ta đã lớn lên thế nào». Mọi thứ chỉ nằm trên điện thoại của bạn.
+- **Giọng nói nhập vai:** khi Capri nhìn màn hình của bạn, giọng cô ấy đổi theo điều cô ấy thấy (sợ, buồn, vui, chán). Tùy chọn mới trong Tính cách: «Nói như người thật», không nhắc đến màn hình hay ứng dụng (nếu bạn hỏi nghiêm túc, cô ấy nói thật).
+- **Trợ lý hữu ích hơn:** hãy nói «âm lượng 50», «còn bao nhiêu pin», «còn bao nhiêu dung lượng trống» hoặc «mở wifi», Capri làm hoặc trả lời ngay, kể cả nối nhiều lệnh.
+- **Tổng kết của bạn:** một năm của bạn với Capri trong các slide, sẵn sàng chia sẻ: bạn đã bên mình bao nhiêu ngày, đã trò chuyện bao nhiêu, đã chơi gì và kiểu của bạn. Mở từ Tin mới, chuông thông báo hoặc lời mời sau khi cập nhật, và xem thêm «Chúng ta đã lớn lên thế nào». Mọi thứ chỉ nằm trên điện thoại của bạn.
+- **Nhiều cuộc trò chuyện:** giờ bạn có thể có bao nhiêu cuộc trò chuyện với Capri tùy thích, như một chat AI. Mỗi cuộc có lịch sử và ngữ cảnh riêng, nên cô ấy không lẫn những gì đã nói ở cuộc này sang cuộc khác. Chạm «💬» phía trên khung chat để tạo mới, chuyển, đổi tên hoặc xóa. Cuộc trò chuyện cũ của bạn thành «Cuộc trò chuyện chính». Những gì Capri biết về bạn (sở thích, tính cách của cô ấy) vẫn giống nhau ở mọi cuộc.
+- **Bộ nhớ:** Capri nhớ lần cuối gặp bạn, chỉ chào một lần sau khi bạn vắng mặt và giữ cuộc trò chuyện gần đây sau khi khởi động lại.
+- **Trình phát:** nhập thời gian (m:ss) để chuyển thẳng đến phút bạn muốn.
+- **Treo cổ:** chơi cùng Capri, nhận gợi ý và lưu điểm.
+- **Tetris:** xóa hàng bằng cảm ứng hoặc bàn phím và lưu điểm.
+- **Pinball:** điều khiển thanh gạt, bật nảy bóng và lưu điểm.
+- **Chat:** văn bản dài được dán sẽ được giữ nguyên trong `pegado.txt`, không bị cắt.
+- **PDF:** Capri trích xuất văn bản trên thiết bị theo từng trang; PDF chỉ có ảnh sẽ hiện cảnh báo và dùng bản xem trước.
+- **Báo lại theo ý bạn:** khi báo lại lời nhắc hoặc báo thức, bạn chọn thời gian: 1, 5, 10, 15, 30 phút hoặc tùy ý, và Capri nhớ lựa chọn đó.
+- **Minecraft:** một mục riêng để bắt đầu addon Bedrock, xem lại sản phẩm của bạn và mở chúng trong Minecraft.
+- **Ngân hàng:** Capri tránh sang một bên khi bạn mở app ngân hàng: tạm tắt trợ năng và quyền truy cập thông báo, rồi bật lại khi bạn thoát (chỉ cần bật một lần trong Quyền).
+- **Widget «Giấc ngủ của Capri»:** hai nút, «Đi ngủ» và «Mình dậy rồi», ngay trên màn hình chính.
+- **Hoạt động và pomodoro:** các tiết học của bạn giờ là hoạt động: học, làm việc, tập gym hay tập trung, với các khối tập trung và nghỉ. Capri báo ở mỗi lần chuyển, chúc mừng khi xong, và bạn có thể bắt đầu ngay.
+- **Chế độ Zen:** Capri đếm số lần bạn mở khóa điện thoại và nhắc khi bạn mở những ứng dụng bạn muốn tránh; nếu làm được, cô ấy sẽ khen bạn.
+- **Capri không tự mở ứng dụng nữa:** thiết lập mới «Không để Capri tự mở ứng dụng», bật mặc định.
+- **Tin nhắn dài và tệp:** viết hoặc dán văn bản dài hơn nhiều (cả mã) và gửi PDF, tệp văn bản đáng tin cậy hơn; Capri có thể trả lời bằng cả tệp và mã đầy đủ, và báo nếu không đọc được.
+- **Cuộc trò chuyện mới ngay tầm tay:** nút «＋» cạnh bộ chọn cuộc trò chuyện và nút Hướng dẫn dẫn tới các video TikTok.
+- **Trò chơi theo mục:** các trò chơi được gom thành bốn mục có thể thu gọn, và có thêm Phá gạch, Bay neon và Sudoku mini.
+- **Tuần của bạn cùng Capri:** mỗi Chủ nhật lúc 20:00 cô ấy kể tuần của bạn thế nào (giấc ngủ, tập trung và chuỗi ngày), xem trong Tính năng.
+- **Chế độ học:** gửi PDF hoặc tệp và Capri sẽ hỏi bạn như thi, có điểm ở cuối.
+- **Tập trung không bị làm phiền:** trong khối tập trung Capri im lặng (và có thể tắt thông báo điện thoại nếu bạn cho phép). Widget mới «Pomodoro của Capri» có đếm ngược.
+- **Xuất cuộc trò chuyện:** lưu một hoặc tất cả thành Markdown, văn bản hoặc JSON rồi chia sẻ. Bạn cũng có thể ghim cuộc trò chuyện và gom vào thư mục.
+- **Pin:** Capri tiết kiệm pin hơn: tự nghỉ bớt khi màn hình tắt, khi máy nóng hoặc khi pin yếu.
+- **Tin tức theo ý bạn:** trong Cài đặt › Tin tức, chọn chủ đề bạn thích (geek, phim ảnh, anime, trò chơi, âm nhạc, K-pop và hơn nữa), thêm điều bạn theo dõi (ví dụ «Doomsday») và chọn nguồn yêu thích (IGN, VnExpress, Crunchyroll và nhiều nguồn khác). Bạn cũng có thể hỏi ngay một chủ đề: «Capri, tin về anime».
+
+- **Giao diện mượt hơn, phong cách Edgerunners:** khi chuyển màn hình, tia sét đỏ của Capri lướt qua và màn hình hiện ra với chút hiệu ứng glitch; thanh dưới có viên nang vàng trượt theo, và khi đặt ngón tay lên, nút sẽ nhô lên ngay trong thanh (trượt ngón tay để chọn). Các nút nảy nhẹ khi chạm, cửa hàng tải lại khi kéo xuống, và chạm vào thẻ đang mở sẽ đưa bạn lên đầu trang. Ở chế độ Nhẹ chúng ngắn hơn và ở Siêu nhẹ thì tắt hẳn, để mượt trên mọi thiết bị.
+- **Sao lưu ZIP:** xuất và nhập bản sao Capri của bạn trong «Tài khoản của bạn», không cần đăng nhập.
+- **Cài đặt AI chỉ một chạm:** bộ chọn «AI nào trả lời cô ấy?» có nút mở cài đặt AI.
+- **🛠 Lỗi đã sửa**
+- Trong Âm nhạc, sắp xếp, phát ngẫu nhiên và lặp lại giờ nằm ở trên cùng, trước danh sách của bạn.
+- Chiếc chuông không còn che nút tìm kiếm trong Âm nhạc.
+- **Tài khoản:** «Lưu ngay» không còn báo lỗi khi bản sao lưu lớn: nếu không vừa, Capri giữ cuộc trò chuyện mới nhất và bỏ phần cũ nhất.
+- **Suy nghĩ ngẫu hứng:** Capri không còn bắt đầu câu rồi ngắt giữa chừng; cô ấy chờ câu hoàn chỉnh và đủ thời gian để nói hết.
+- **Khóa AI:** khi kết nối Gemini, Groq hoặc NVIDIA, Capri kiểm tra đúng mô hình và đường dẫn sẽ dùng để trò chuyện, rồi giải thích lỗi do quyền, hạn mức, mô hình hay khu vực.
+- **Chỉ báo giọng nói:** thanh không còn đen hoặc đứng yên trên WebView cũ.
+- **Chế độ ngủ:** chạm vào Capri, dùng nút đánh thức hoặc nói «mình dậy rồi» sẽ đánh thức cô ấy ổn định và không ngủ lại ngay.
+- **Addon Minecraft:** giờ những gì Capri tạo ra đã hiển thị đúng: mỗi vật phẩm có biểu tượng được vẽ (kiếm, rìu, cuốc, đá quý, thuốc…), xuất hiện trong menu sáng tạo, có tên và khối có kết cấu. Công thức được kiểm tra trước khi lưu addon.
+- **Khóa của bạn được an toàn:** các khóa của bạn được lưu mã hóa trên điện thoại và không còn bị mất khi đóng Capri.
+- **Capri không còn biến mất hay tự mở:** sau khi «Thoát» cô ấy không tự mở lại, không còn để lại lớp vô hình nuốt các cú chạm của bạn và khởi động nhẹ hơn.
+- **Micro:** tai nghe có micro (Bluetooth hoặc có dây) và điện thoại có micro rất nhỏ, như một số máy Redmi, giờ đã nghe rõ.
+- **Spotify và YouTube Music:** phát ngay từ trình phát mà không mở ứng dụng của chúng, và YouTube Music giờ phát được bài hát.
+- **Tài khoản:** nếu máy chủ tài khoản đạt giới hạn trong ngày, Capri sẽ giải thích và tự thử lại; cô cũng lưu ít lần hơn để không cạn.
+
 ## 1.15.13
 
 - **✨ Có gì mới**
@@ -19,13 +97,34 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 ## 1.15.10
 
-- **✨ Có gì mới**
-- **“Này Capri” trên iPhone:** giờ Capri nghe được tên mình khi mở chat, không cần chạm gì, với công cụ giọng nói mới. Bật trong Cài đặt giọng nói › Đôi tai của cô ấy (tai thần kinh nằm ngay bên dưới); ứng dụng cũng gợi ý khi bạn mở. Mô hình không nằm trong ứng dụng: chỉ tải qua Wi-Fi khi bạn muốn, cho tiếng Tây Ban Nha và tiếng Anh.
+- **🛠 Đã sửa lỗi**
+- **Chế độ Giáng sinh:** khi bật tiết kiệm pin, tuyết và đèn bị đứng yên; giờ chúng vẫn chuyển động (chậm hơn một chút để tiết kiệm pin).
 
 ## 1.15.9
 
 - **✨ Có gì mới**
 - **Thông báo tin mới:** khi có tin tức hoặc tiến độ mới của Capri, bạn nhận được thông báo (chạm để mở chuông) và nếu Capri đang hiện trên màn hình, cô ấy sẽ nói: «Emmanuel vừa đăng tin mới, vào ứng dụng xem nhé».
+
+## 1.15.8
+
+- **✨ Có gì mới**
+- **Công cụ giọng nói mới, giờ có cả tiếng Anh:** khi ứng dụng ở tiếng Anh, nó nghe «hey Capri» và hiểu yêu cầu của bạn mà không cần internet. Khi mở ứng dụng, nó đề nghị tải về (tải tùy chọn, không có sẵn trong ứng dụng) và nếu bạn đã bật nhận dạng giọng nói, nó tự chuyển sang công cụ mới.
+
+## 1.15.6
+
+- **🛠 Đã sửa lỗi**
+- **Cài đặt giọng nói:** thính giác nơ-ron (tùy chọn) giờ nằm ngay dưới «Nghe thụ động», nên hai phần tải về nằm cạnh nhau, cái này dưới cái kia.
+
+## 1.15.5
+
+- **🛠 Sửa lỗi**
+- **Cập nhật:** «Tìm bản cập nhật» báo «mất mạng» dù có internet; giờ luôn tìm được bản Android mới nhất và nếu thật sự lỗi sẽ cho biết lý do.
+- **Tìm bản cập nhật ngay:** nút mới trong Có gì mới, kiểm tra ngay lúc đó và hiện kết quả.
+
+## 1.15.4
+
+- **✨ Có gì mới**
+- **Công cụ giọng nói mới:** khi mở ứng dụng, ứng dụng đề nghị tải bộ nhận dạng giọng nói chính xác hơn (tải tùy chọn qua Wi-Fi, không có sẵn trong ứng dụng). Nếu bạn đã bật nhận dạng giọng nói, nó tự chuyển sang công cụ mới.
 
 ## 1.15.3
 
@@ -38,12 +137,20 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **🛠 Lỗi đã sửa**
 - **Chat:** phần đầu trang không còn bị dồn chật trên màn hình nhỏ: «CAPRI» và trạng thái của cô ấy hiện đầy đủ, còn các nút máy ảnh, tệp, tìm kiếm và trợ giúp chuyển xuống một hàng riêng.
 
+## 1.15.1
+
+- **🛠️ Lỗi đã sửa**
+- **Chuông:** giờ chỉ hiện tin tức và tiến độ của Capri; cập nhật, chuyến tham quan và điểm mới theo phiên bản đã quay lại tab Có gì mới.
+
 ## 1.15.0
 
 - **✨ Có gì mới**
-- **Chuông thông báo:** cập nhật, có gì mới và tin tức giờ nằm trong chiếc chuông ở góc trên bên phải, kèm số lượng bạn chưa xem.
+- **Chuông tin tức:** tin tức và tiến độ của Capri giờ nằm trong chiếc chuông ở góc trên bên phải, trên toàn ứng dụng, kèm số lượng bạn chưa xem.
+- **Trò chơi nhỏ mới:** Thêm 3 trò chơi nhỏ mới ở tab Trò chơi: Xâm nhập (giải mã mã của Capri), Cáp thần kinh (rắn săn mồi) và Mất điện (câu đố đèn).
+- **Hiệu ứng cộng đồng:** tạo hiệu ứng của riêng bạn trên web, chia sẻ trong cửa hàng và áp dụng cho Capri.
 - **Hoạt ảnh mới:** Capri giận, buồn, chán hoặc vui bằng những hình vẽ riêng; ghi lại lời nhắc của bạn, để bạn vuốt ve, dùng điện thoại giúp bạn, bày bàn cờ vua, xây bằng khối khi bạn chơi Minecraft và ló đầu ra từ mép màn hình.
 - **Tâm trạng:** Capri giờ có tâm trạng riêng (vui, giận, buồn hoặc chán) tùy cách bạn đối xử và thời gian chơi cùng cô ấy; tâm trạng đổi cách nói chuyện và màu sắc của cô ấy, và bạn có thể tắt trong Cài đặt.
+- **Capri hiểu âm thanh của video:** nói «nghe video này» khi đang phát một video (tới 60 giây, hoặc «đến hết») và cô ấy sẽ kể video nói về gì và họ nói gì, kèm một ảnh chụp màn hình; nếu bạn chia sẻ video cho Capri, cô ấy cũng nghe âm thanh của nó.
 - **AI ổn định hơn:** khi một AI bận, Capri đợi một chút và thử lại trước khi tìm AI khác bạn đã cài đặt.
 - **Nhắc việc đầy đủ:** xem, đổi giờ hoặc xóa trong chat; thông báo vẫn còn sau khi khởi động lại.
 - **Tính cách của bạn:** kết hợp nhiều nét với mức thấp, vừa hoặc cao và viết tính cách riêng.
@@ -52,14 +159,22 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Cờ vua:** sáu mức độ khó. Capri tính sâu hơn ở mức cao nhưng vẫn phản hồi nhanh.
 - **Chế độ game:** trình tối ưu trung thực giúp Capri nhẹ hơn và sổ ghi chú nhanh được lưu trên điện thoại.
 - **Ảnh AI:** nhờ Capri tạo ảnh; ảnh hiện trong chat để bạn lưu hoặc chia sẻ.
+- **Addon Minecraft:** nhờ Capri “làm cho mình một addon Minecraft với thanh kiếm lửa”; cô ấy tạo bằng AI của bạn, kiểm tra xem đã làm đúng chưa, lưu vào Tải xuống và mở trong Minecraft để nhập.
 - **Giọng nói cục bộ:** kết nối máy chủ tương thích OpenAI trong Cài đặt › Giọng nói và kiểm tra; khóa chỉ ở thiết bị.
 - **Trình phát:** sắp xếp nhạc theo tên, ngày hoặc nghệ sĩ, đảo thứ tự, trộn danh sách và lặp một bài hoặc cả danh sách.
 - **Nhạc trong máy:** chọn cả thư mục, nhập tối đa 2.000 bài hát và tự cập nhật thư viện khi có tệp mới.
 - **Trình phát:** thêm video tương thích và nghe ở chế độ chỉ âm thanh ngay cả khi tắt màn hình.
+- **Tin nhắn và tìm kiếm:** nhờ «nhắn Ana qua WhatsApp là tôi đến ngay» hoặc gửi SMS: cô ấy tìm người đó trong danh bạ, để sẵn tin nhắn đã viết và hỏi bạn có gửi không; không có sự đồng ý của bạn thì không gửi gì. Cô ấy cũng tìm giúp bạn trên Maps, Google Play, Wikipedia, Amazon, Instagram hoặc TikTok.
+- **Âm nhạc:** giờ bạn có thể nhờ Capri phát bài hát trên **YouTube Music** và **Apple Music** ("phát X trên Apple Music", "phát X trên YouTube Music"), và chọn app phát nhạc của bạn trong Cài đặt. Hoạt động với các app đã cài; nếu chưa có, nó mở trên web.
+- **Trình phát:** Tidal, YouTube Music, Apple Music và Amazon Music nay có trong trình phát cùng Spotify: xem bài đang phát, tạm dừng, chuyển bài và tua ngay trong Capri. Với Tidal và YouTube Music, kết nối tài khoản để xem danh sách và bài hát; với Apple Music, tìm và lưu bài trong Capri; với Amazon Music, mở phần tìm kiếm. Để xem và điều khiển nhạc đang phát, hãy cho phép Capri truy cập thông báo.
+- **Nhạc bằng giọng nói:** giờ bạn có thể nói «mở X trên Tidal» hoặc «mở X trên Amazon Music», và trong Cài đặt chọn ứng dụng dùng khi bạn chỉ nói «mở X» (YouTube, YouTube Music, Apple Music, Tidal, Amazon Music hoặc Spotify).
+- **Tin tức và tiến độ:** trong mục Có gì mới bạn xem được tin tức và tiến độ của Capri, đăng từ trang web.
+- **Tôi đã có tài khoản:** lần đầu mở ứng dụng bạn có thể đăng nhập, bỏ qua phần giới thiệu và lấy lại bản sao của mình.
 - **🛠️ Lỗi đã sửa**
 - Capri không còn tự đóng sau một lúc: lỗi ở tác vụ nền (tải xuống, đôi tai, giọng nói) không làm sập cả ứng dụng; khi điện thoại giải phóng bộ nhớ, Capri bỏ những gì không dùng; nếu Android đóng cô ấy, cô ấy quay lại sau vài phút (hoặc một thông báo đưa cô ấy về chỉ với một chạm), và nếu bị đóng hai lần liên tiếp vì bộ nhớ, cô ấy tự bật Chế độ nhẹ.
 - **Trả lời khi AI quá tải:** nếu vẫn không trả lời, Capri sẽ báo và tiếp tục với AI khác hoặc AI miễn phí.
 - **Cài đặt giọng nói rõ ràng hơn:** Capri giải thích rằng “Rất nghiêm” và “Chỉ giọng của tôi” có thể không nhận ra bạn khi đổi giọng, khoảng cách, tai nghe hoặc có tiếng ồn, đồng thời cho phép trở về mức khuyên dùng chỉ với một chạm.
+- **✨ Tính năng mới**
 
 ## 1.13.11
 

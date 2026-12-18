@@ -67,6 +67,9 @@ targets:
       - framework: Frameworks/sherpa-onnx.xcframework
         embed: true
         codeSign: true
+      # widgets de pantalla de inicio (extensión PlugIns/CapriWidgets.appex). Sin firma como la app; ver CapriWidgets/
+      - target: CapriWidgets
+        embed: true
     settings:
       base:
         SWIFT_OBJC_BRIDGING_HEADER: Capri/Ears/Capri-Bridging-Header.h
@@ -91,6 +94,38 @@ targets:
           CODE_SIGNING_ALLOWED: NO
           CODE_SIGNING_REQUIRED: NO
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) STORE"
+
+  # Widgets (Sueño y Pomodoro). Sin App Group en el entitlement: el estado compartido puede no llegar (ver Capri/Widgets/WidgetShared.swift).
+  # Versión igual que la app: el CI la pasa por línea de comandos (MARKETING_VERSION / CURRENT_PROJECT_VERSION) a todos los targets.
+  CapriWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CapriWidgets
+        excludes:
+          - Info.plist
+          - PrivacyInfo.xcprivacy
+      - path: CapriWidgets/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      # el estado compartido se compila también aquí (lo escribe la app, lo lee el widget)
+      - path: Capri/Widgets/WidgetShared.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.emmanuelquintana.capri.ios.widgets
+        PRODUCT_NAME: CapriWidgets
+        INFOPLIST_FILE: CapriWidgets/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: 1.15.13
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1,2"
+      configs:
+        Release:
+          CODE_SIGNING_ALLOWED: NO
+          CODE_SIGNING_REQUIRED: NO
+        ReleaseStore:
+          CODE_SIGNING_ALLOWED: NO
+          CODE_SIGNING_REQUIRED: NO
 
   CapriTests:
     type: bundle.unit-test
@@ -134,6 +169,7 @@ schemes:
     build:
       targets:
         Capri: all
+        CapriWidgets: all
         CapriTests: [test]
         CapriUITests: [test]
     run:
@@ -152,6 +188,7 @@ schemes:
     build:
       targets:
         Capri: all
+        CapriWidgets: all
         CapriTests: [test]
         CapriUITests: [test]
     run:

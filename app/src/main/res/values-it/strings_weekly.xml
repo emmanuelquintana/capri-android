@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekly_channel">La tua settimana con Capri</string>
+    <string name="weekly_title">La tua settimana</string>
+    <string name="weekly_notice_title">La tua settimana con Capri</string>
+    <string name="weekly_how">Gli ultimi 7 giorni, solo su questo telefono: il tuo sonno, gli sblocchi zen, la concentrazione e le serie. Ogni domenica alle 20 te ne parlo io.</string>
+    <string name="weekly_remind">Avvisami ogni domenica</string>
+    <string name="weekly_sleep_avg">Sonno medio: %1$s h</string>
+    <string name="weekly_sleep_none">Nessuna notte registrata questa settimana.</string>
+    <string name="weekly_sleep_best">Notte migliore: %1$s h · peggiore: %2$s h</string>
+    <string name="weekly_zen_line">Sblocchi: %1$d (in media %2$s al giorno) · sessioni zen pulite: %3$d su %4$d</string>
+    <string name="weekly_focus_line">Concentrazione: %1$d min · attività finite: %2$d · giorni attivi: %3$d su 7</string>
+    <string name="weekly_kind_min">%1$s: %2$d min</string>
+    <string name="weekly_bars_title">Concentrazione per giorno (min)</string>
+    <string name="weekly_streaks_title">Serie</string>
+    <string name="weekly_k_act">Attività</string>
+    <string name="weekly_k_sleep">Dormire 7 h o più</string>
+    <string name="weekly_k_zen">Zen pulito</string>
+    <string name="weekly_streak_row">🔥 %1$s: %2$s (record: %3$s)</string>
+    <string name="weekly_good">Questa settimana hai dormito in media %1$s h, ti sei concentrato %2$d min, la tua serie: %3$s. Ritmo ottimo, choom!</string>
+    <string name="weekly_normal">Questa settimana hai dormito in media %1$s h, ti sei concentrato %2$d min, la tua serie: %3$s. Stiamo andando bene.</string>
+    <string name="weekly_low">Questa settimana hai dormito in media %1$s h, ti sei concentrato %2$d min, la tua serie: %3$s. Settimana tranquilla; ricominciamo domani.</string>
+    <string name="weekly_nonight">Nessuna notte registrata questa settimana. Ti sei concentrato %1$d min, la tua serie: %2$s.</string>
+    <plurals name="weekly_days">
+        <item quantity="one">%d giorno</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
+</resources>

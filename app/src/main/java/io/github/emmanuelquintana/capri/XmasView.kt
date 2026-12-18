@@ -14,7 +14,7 @@ import kotlin.math.sin
  * (1.13.0, Emma: "añade el modo Navidad que decore la app pero sea opcional") Christmas mode's look: snowflakes
  * falling over the app and a string of lights along the top. It never takes a tap, costs one light redraw about
  * 30 times a second only while it's on and on screen, and stands still (flakes where they are, lights lit) when
- * her animations are off (Ajustes › Ella), when the phone's animations are off, or when its battery saver is on.
+ * her animations are off (Ajustes › Ella), when the phone's animations are off, or when the phone's animations are off (battery saver only slows it).
  */
 class XmasView(context: Context) : View(context) {
     private class Flake(var x: Float, var y: Float, val r: Float, val v: Float, val sway: Float, val phase: Float)
@@ -45,9 +45,11 @@ class XmasView(context: Context) : View(context) {
         val motion = Store(context).configString("motion") ?: "auto"
         if (motion == "off" || motion == "reduced") return true
         val scale = runCatching { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) }.getOrDefault(1f)
-        if (scale == 0f) return true
-        return runCatching { context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true }.getOrDefault(false)
+        return scale == 0f
     }
+
+    /** (1.15.10) Battery saver no longer freezes the snow and lights (it looked like a bug): it only slows them to about 12 frames a second. */
+    private fun saver(): Boolean = runCatching { context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true }.getOrDefault(false)
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         flakes.clear()
@@ -61,7 +63,7 @@ class XmasView(context: Context) : View(context) {
     override fun onDraw(canvas: Canvas) {
         val now = System.nanoTime()
         val still = still()
-        val dt = if (last == 0L || still) 0f else ((now - last) / 1e9f).coerceAtMost(0.05f)
+        val dt = if (last == 0L || still) 0f else ((now - last) / 1e9f).coerceAtMost(0.12f)
         last = now
         val t = now / 1e9f
         paint.style = Paint.Style.FILL
@@ -92,6 +94,6 @@ class XmasView(context: Context) : View(context) {
             canvas.drawCircle(x, y, 3.6f * d, paint)
         }
         paint.clearShadowLayer()
-        if (!still) postInvalidateDelayed(33)
+        if (!still) postInvalidateDelayed(if (saver()) 80 else 33)
     }
 }

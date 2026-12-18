@@ -1,3 +1,6 @@
-**Noticias.** Las fotos de las noticias ahora vienen plegadas («Ver foto»): tócalas para desplegarlas y toca la foto para verla en grande.
-
-Lo que iOS no permite (como flotar sobre otras apps) está marcado en la propia app.
+- **🛠️ Errores corregidos**
+- **Respuestas más rápidas:** la IA gratis ahora contesta aún más rápido (si una tarda, pasa a la siguiente en 7 segundos), y las preguntas que piden pensar van a los modelos más grandes.
+- **Gemini:** las preguntas sencillas las contesta Flash-Lite, las que piden pensar un modelo Flash y las difíciles el mejor modelo que tu clave tenga (Pro), con los demás de respaldo.
+- **Te entiende mejor por voz:** órdenes que el reconocedor escribía mal («para la música», «más volumen», «abre la cámara», «dime la hora»…) ahora las entiende sin pasar por la IA, y funcionan también «quita la música», «apaga la música», «sigue la música» y «volumen arriba/abajo».
+- **«Recupera…» ya no se vuelve «recuérdame…»:** palabras parecidas a una orden pero que significan otra cosa (recupera, repara, recoge…) se dejan como las dijiste.
+- **Te pedía la clave otra vez:** si tu servicio de IA tardaba en dar su lista de modelos, Capri te mandaba a poner la clave aunque ya la tenías. Ahora la usa y, si de verdad falla, te dice por qué.

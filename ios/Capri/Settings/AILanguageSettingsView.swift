@@ -78,6 +78,14 @@ enum UnifiedAI {
         return splitKeys(BridgeStorage.open(sealed))
     }
 
+    /// Hay claves guardadas de un proveedor que no se pueden leer en este dispositivo (la Keychain cambió al re-firmar).
+    static func keysLost(_ provider: String) -> Bool {
+        let apiKeys = config["apiKeys"] as? [String: Any]
+        let sealed = (apiKeys?[provider] as? String) ?? ""
+        // Un valor sin sellar siempre se puede usar; solo cuenta lo sellado que no abre.
+        return !sealed.isEmpty && !BridgeStorage.canOpen(sealed)
+    }
+
     /// Guarda claves nuevas delante de las ya guardadas (hasta 8), selladas como Store.seal en Android.
     static func saveKeys(_ keys: [String], for provider: String) throws {
         let all = Array(unique(keys + savedKeys(provider)).prefix(8))
@@ -414,6 +422,12 @@ struct AILanguageSettingsView: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .hudUnderline()
+                if UnifiedAI.keysLost("custom") {
+                    Text("No se pudo leer tu clave guardada en este dispositivo. Pégala otra vez.")
+                        .font(HudFont.body(13))
+                        .foregroundStyle(Hud.yellow)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 SecureField("Clave (opcional)", text: $keyText)
                     .font(HudFont.body(16))
                     .foregroundStyle(Hud.paper)
@@ -433,10 +447,17 @@ struct AILanguageSettingsView: View {
 
     private func keyedForm(_ service: UnifiedAI.Service) -> some View {
         let saved = !UnifiedAI.savedKeys(service.id).isEmpty
+        let lost = UnifiedAI.keysLost(service.id)
         return VStack(alignment: .leading, spacing: 12) {
             HudSettingsHeading(
                 "Clave de \(service.name)",
                 how: "Toca «¿Dónde la consigo?», crea la clave en el navegador, cópiala y pégala aquí. La guardo cifrada en este teléfono.")
+            if lost {
+                Text("No se pudo leer tu clave guardada en este dispositivo. Pégala otra vez.")
+                    .font(HudFont.body(13))
+                    .foregroundStyle(Hud.yellow)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             SecureField(saved ? "Clave guardada (escribe para añadir otra)" : "Clave de API",
                         text: $keyText)
                 .font(HudFont.body(16))
@@ -452,7 +473,7 @@ struct AILanguageSettingsView: View {
             }
             .buttonStyle(HudButtonStyle(.line))
             connectButton
-            if saved {
+            if saved || lost {
                 Button("QUITAR CLAVES") {
                     UnifiedAI.forgetKeys(service.id)
                     if cfg.string("provider") == service.id {

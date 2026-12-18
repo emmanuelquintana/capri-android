@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pomodoro di Capri (PomodoroWidget.kt, Agenda.kt): il widget 2x1 e l’interruttore «Non disturbare» delle attività -->
+    <string name="pw_label">Pomodoro di Capri</string>
+    <string name="pw_desc">I tuoi blocchi di concentrazione e pausa sulla schermata Home, con il conto alla rovescia. Avvia o ferma uno.</string>
+    <string name="pw_start">Avvia</string>
+    <string name="pw_stop">Ferma</string>
+    <string name="pw_ready">Pronta a concentrarti</string>
+    <string name="pw_next">Prossima: %1$s alle %2$s</string>
+    <string name="pw_none">Niente in programma</string>
+    <string name="pw_focus">Concentrazione</string>
+    <string name="pw_break">Pausa</string>
+    <string name="pw_going">In corso</string>
+    <string name="pw_dnd_title">Silenzia le notifiche del telefono durante la concentrazione</string>
+    <string name="pw_dnd_how">Mentre c’è un blocco di concentrazione, il telefono lascia passare solo le notifiche prioritarie. Alla fine torna com’era.</string>
+    <string name="pw_dnd_need_title">Serve un permesso</string>
+    <string name="pw_dnd_need_how">Android ha bisogno del tuo permesso per cambiare «Non disturbare». Nella schermata successiva attiva Capri e torna qui.</string>
+    <string name="pw_dnd_open">Apri impostazioni</string>
+</resources>

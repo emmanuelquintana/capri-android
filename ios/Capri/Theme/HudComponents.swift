@@ -188,48 +188,166 @@ struct PillTab: Identifiable {
     let title: String
 }
 
+/// Marco de cada pestaña dentro de la barra (espacio «pillbar»): así se sabe qué pestaña queda bajo el dedo.
+private struct PillFramesKey: PreferenceKey {
+    static let defaultValue: [Int: CGRect] = [:]
+
+    static func reduce(value: inout [Int: CGRect], nextValue: () -> [Int: CGRect]) {
+        value.merge(nextValue()) { _, new in new }
+    }
+}
+
 /// Barra flotante en píldora: fondo ink, contorno rojo; la pestaña activa es una cápsula amarilla con icono y título.
+/// (1.16, Emma: «al poner el dedo sobre el menú se ponga arriba como que se alce pero dentro del mismo elemento»)
+/// Un solo gesto sobre la barra: el dedo levanta la pestaña bajo él DENTRO de la barra; al soltar, se elige.
 struct PillTabBar: View {
     let tabs: [PillTab]
     @Binding var selection: Int
+    /// (1.16) cuánto se mueve (HudMotion.level): 2 resortes, 1 corto, 0 nada (solo el tic).
+    var motionLevel: Int = 2
+
+    /// Un solo indicador amarillo que viaja entre pestañas (matchedGeometryEffect, no un salto).
+    @Namespace private var pillNamespace
+    /// La pestaña que se alza bajo el dedo (nil si ninguna).
+    @State private var lifted: Int?
+    /// Marcos de las pestañas en el espacio «pillbar» (los llena PillFramesKey).
+    @State private var frames: [Int: CGRect] = [:]
+    /// Destello rojo del borde al cambiar de pestaña (0,12 s).
+    @State private var flashOn = false
 
     var body: some View {
         // Con ocho pestañas (Chat … Ajustes) cabe: solo la activa lleva título, y este es más pequeño que antes.
         HStack(spacing: 2) {
             ForEach(tabs) { tab in
-                let active = tab.id == selection
-                Button {
-                    selection = tab.id
-                } label: {
-                    HStack(spacing: 5) {
-                        Image(systemName: tab.icon)
-                            .font(.system(size: 16, weight: .semibold))
-                        if active {
-                            Text(verbatim: tab.title)
-                                .font(HudFont.head(13))
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.6)
-                        }
-                    }
-                    .foregroundStyle(active ? Hud.ink : Hud.paper2)
-                    .padding(.horizontal, active ? 11 : 8)
-                    .frame(minHeight: 44)
-                    .background {
-                        if active {
-                            Capsule().fill(Hud.yellow)
-                        }
-                    }
-                    .contentShape(Capsule())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(tab.title)
-                .accessibilityAddTraits(active ? [.isButton, .isSelected] : .isButton)
+                pillItem(tab)
             }
         }
+        .onPreferenceChange(PillFramesKey.self) { frames = $0 }
         .padding(6)
+        // el área del gesto es toda la píldora, también el margen de 6 pt
+        .contentShape(Capsule())
+        .coordinateSpace(name: "pillbar")
+        .gesture(scrubGesture)
         .background(Capsule().fill(Hud.ink))
-        .overlay(Capsule().stroke(Hud.red, lineWidth: 2))
+        // el borde: más grueso y más brillante mientras el dedo está en la barra
+        .overlay(
+            Capsule()
+                .stroke(Hud.red.opacity(lifted == nil ? 0.8 : 1), lineWidth: lifted == nil ? 2 : 2.5)
+                .shadow(color: Hud.red.opacity(lifted == nil ? 0 : 0.9), radius: 5)
+        )
+        // destello rápido del borde al cambiar de pestaña
+        .overlay(
+            Capsule()
+                .stroke(Hud.red, lineWidth: 4)
+                .opacity(flashOn ? 1 : 0)
+                .animation(.easeOut(duration: 0.15), value: flashOn)
+        )
+        // la barra entera se alza 2 pt con el dedo encima
+        .offset(y: lifted == nil || motionLevel < 2 ? 0 : -3)
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
+        // muelle con un poco de rebote para el indicador (la selección llega desde RootView con su propia animación)
+        .animation(motionLevel == 2 ? .spring(response: 0.4, dampingFraction: 0.66) : motionLevel == 1 ? .easeOut(duration: 0.18) : nil, value: selection)
+        .onChange(of: selection) { _, _ in
+            flashBorder()
+        }
+    }
+
+    /// Una pestaña. Sin Button: los toques llegan por el gesto de la barra; VoiceOver usa la acción de accesibilidad.
+    private func pillItem(_ tab: PillTab) -> some View {
+        let active = tab.id == selection
+        let isLifted = lifted == tab.id
+        return HStack(spacing: 5) {
+            Image(systemName: tab.icon)
+                .font(.system(size: 16, weight: .semibold))
+            if active {
+                Text(verbatim: tab.title)
+                    .font(HudFont.head(13))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+            }
+        }
+        .foregroundStyle(active ? Hud.ink : Hud.paper2)
+        .padding(.horizontal, active ? 11 : 8)
+        .frame(minHeight: 44)
+        .background {
+            if active {
+                Capsule()
+                    .fill(Hud.yellow)
+                    .matchedGeometryEffect(id: "pill", in: pillNamespace)
+            }
+        }
+        // línea roja corta bajo el icono, dentro de la barra, solo mientras la pestaña está alzada
+        .overlay(alignment: .bottom) {
+            Capsule()
+                .fill(Hud.red)
+                .frame(width: 18, height: 2)
+                .shadow(color: Hud.red, radius: 4)
+                .padding(.bottom, 5)
+                .opacity(isLifted ? 1 : 0)
+        }
+        .background {
+            GeometryReader { proxy in
+                Color.clear.preference(key: PillFramesKey.self, value: [tab.id: proxy.frame(in: .named("pillbar"))])
+            }
+        }
+        .scaleEffect(isLifted && motionLevel > 0 ? 1.14 : 1)
+        .offset(y: isLifted && motionLevel > 0 ? -6 : 0)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(tab.title)
+        .accessibilityAddTraits(active ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAction(.default) { selection = tab.id }
+    }
+
+    /// Arrastrar por la barra: la pestaña bajo el dedo se alza (con tic háptico); soltar la elige.
+    private var scrubGesture: some Gesture {
+        DragGesture(minimumDistance: 0, coordinateSpace: .named("pillbar"))
+            .onChanged { value in
+                // más de 80 pt por encima de la barra: cancelar, sin cambiar de pestaña
+                if value.location.y < -80 {
+                    setLifted(nil)
+                } else {
+                    setLifted(tabID(atX: value.location.x))
+                }
+            }
+            .onEnded { _ in
+                guard let target = lifted else { return }
+                withAnimation(liftAnimation) { lifted = nil }
+                if target != selection { selection = target }
+            }
+    }
+
+    /// Cambia la pestaña alzada con un tic háptico y un muelle corto.
+    private func setLifted(_ id: Int?) {
+        guard id != lifted else { return }
+        if id != nil { Haptics.selection() }
+        withAnimation(liftAnimation) { lifted = id }
+    }
+
+    /// La pestaña cuyo marco contiene x; entre pestañas o al salirse por los lados, la más cercana.
+    private func tabID(atX x: CGFloat) -> Int? {
+        var nearest: (id: Int, dist: CGFloat)?
+        for tab in tabs {
+            guard let f = frames[tab.id] else { continue }
+            if x >= f.minX && x <= f.maxX { return tab.id }
+            let d = min(abs(x - f.minX), abs(x - f.maxX))
+            if let n = nearest, n.dist <= d { continue }
+            nearest = (tab.id, d)
+        }
+        return nearest?.id
+    }
+
+    /// (1.16) el alzarse: un resorte con rebote; en ligero, corto; en ultra ligero, sin animación.
+    private var liftAnimation: Animation? {
+        motionLevel == 2 ? .spring(response: 0.3, dampingFraction: 0.55) : motionLevel == 1 ? .easeOut(duration: 0.12) : nil
+    }
+
+    private func flashBorder() {
+        guard motionLevel == 2 else { return }
+        flashOn = true
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 120_000_000)
+            flashOn = false
+        }
     }
 }

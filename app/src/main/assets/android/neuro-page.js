@@ -1,4 +1,8 @@
 import { applyPageMotion } from './motion-page.js';
+import './icons.js';
+
+// the big button: a line icon (play, pause, again)
+const playIcon = (name) => { $('play').innerHTML = CapriIcons.svg(name, 22); };
 // Her neurodanzas, played back (1.11.0, neuro.html). See neuro.js for how she records them.
 
 applyPageMotion();
@@ -8,6 +12,7 @@ const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch
 const LANGS = ['es', 'en', 'fr', 'pt', 'ru', 'vi', 'ja', 'de', 'it'];
 const lang = LANGS.includes(info.lang) ? info.lang : 'es';
 const $ = (id) => document.getElementById(id);
+playIcon('pause'); // (the button starts on pause, as neuro.html had it)
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ANIMS = '../capri/assets/capri/anims/';
 const SCENE_MS = 5200;
@@ -176,7 +181,7 @@ function step() {
 
 function end() {
   playing = false;
-  $('play').textContent = '↺';
+  playIcon('again');
   $('vText').textContent = cur.opinion || '…';
   $('verdict').classList.add('is-on');
   setTimeout(() => $('verdict').scrollIntoView({ behavior: 'smooth', block: 'end' }), 100);
@@ -225,9 +230,9 @@ $('prev').addEventListener('click', () => show(at - 1));
 $('next').addEventListener('click', () => (at < cur.scenes.length - 1 ? show(at + 1) : end()));
 $('play').addEventListener('click', () => {
   if (!cur) return;
-  if (!playing && $('verdict').classList.contains('is-on')) { $('verdict').classList.remove('is-on'); playing = true; $('play').textContent = '⏸'; started = Date.now(); return show(0); }
+  if (!playing && $('verdict').classList.contains('is-on')) { $('verdict').classList.remove('is-on'); playing = true; playIcon('pause'); started = Date.now(); return show(0); }
   playing = !playing;
-  $('play').textContent = playing ? '⏸' : '▶';
+  playIcon(playing ? 'pause' : 'play');
   clearTimeout(timer);
   if (playing) timer = setTimeout(step, SCENE_MS);
 });

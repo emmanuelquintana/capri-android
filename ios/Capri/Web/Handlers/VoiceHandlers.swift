@@ -113,6 +113,11 @@ final class AudioSessionController {
         guard active else { return }
         active = false
         let session = AVAudioSession.sharedInstance()
+        if RecapAudio.held {
+            // Tu recap sigue abierto: su música (un <audio> de la página) necesita .playback, no .ambient.
+            try? session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+            return
+        }
         try? session.setActive(false, options: .notifyOthersOnDeactivation)
         try? session.setCategory(.ambient, mode: .default, options: [.mixWithOthers])
     }
@@ -216,7 +221,8 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         DiagLog.append(level: state.contains("ERROR") || state.contains("UNAVAILABLE") ? "W" : "I", text: "voz \(state) \(id)\(detail)")
         bridge?.emit("voice:event", payload)
         // La cara de Cast (CastPage) también sigue la voz, como CastScreen.voice en Android.
-        NotificationCenter.default.post(name: CastPage.voiceEvent, object: nil, userInfo: ["state": state])
+        // (1.16.3) «id» también: Tu recap espera a que acabe su frase antes de decir tu nombre.
+        NotificationCenter.default.post(name: CastPage.voiceEvent, object: nil, userInfo: ["state": state, "id": id])
     }
 
     private func begin(_ id: String, source: String, kind: String, info: [String: Any]) {
@@ -277,8 +283,8 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
             playClip(id, kind: kind, match: match)
             return
         }
-        if kind == "event" {
-            // Una frase suya sin su grabación: no se lee en otra voz.
+        if kind == "event" || (request["clipOnly"] as? Bool) == true {
+            // Una frase suya sin su grabación: no se lee en otra voz (kind event, o clipOnly del recap).
             event(id, "VOICE_UNAVAILABLE", ["why": "noclip"])
             return
         }

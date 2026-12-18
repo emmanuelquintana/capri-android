@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="act_t_class">Lớp học</string>
+    <string name="act_t_study">Học tập</string>
+    <string name="act_t_work">Làm việc</string>
+    <string name="act_t_gym">Tập gym</string>
+    <string name="act_t_focus">Tập trung</string>
+    <string name="act_t_other">Khác</string>
+    <string name="act_title">Hoạt động của bạn</string>
+    <string name="act_how">Lớp học, học tập, làm việc, tập gym hay tập trung: ngày và giờ. Với chế độ pomodoro, mình sẽ báo khi bắt đầu, mỗi lần chuyển giữa tập trung và nghỉ, và khi kết thúc. Mọi thứ đều ở trên điện thoại của bạn.</string>
+    <string name="act_kind_title">Loại hoạt động nào?</string>
+    <string name="act_other_name">Tên hoạt động</string>
+    <string name="act_length">Thời lượng (phút)</string>
+    <string name="act_length_title">Kéo dài bao lâu?</string>
+    <string name="act_no_length">Không có thời lượng</string>
+    <string name="act_pomo_title">Chế độ pomodoro</string>
+    <string name="act_pomo_how">Các khối tập trung và nghỉ. Đặt nghỉ là 0 để không dùng pomodoro.</string>
+    <string name="act_pomo_focus">Tập trung (phút)</string>
+    <string name="act_pomo_break">Nghỉ (phút)</string>
+    <string name="act_pomo_none">Không dùng pomodoro</string>
+    <string name="act_add">Thêm hoạt động</string>
+    <string name="act_edit">Sửa hoạt động</string>
+    <string name="act_now">Bắt đầu ngay</string>
+    <string name="act_now_stop">Dừng</string>
+    <string name="act_now_on">Đang có một phiên pomodoro. Mình sẽ báo mỗi lần chuyển.</string>
+    <string name="act_now_channel">Bộ đếm đang chạy</string>
+    <string name="act_now_focus">Tập trung · %1$s</string>
+    <string name="act_now_break">Nghỉ</string>
+    <string name="act_now_next_break">Tiếp theo: nghỉ</string>
+    <string name="act_now_next_focus">Tiếp theo: tập trung</string>
+    <string name="act_start_title">▶ Bắt đầu: %1$s</string>
+    <string name="act_start_pomo">Tập trung %1$d phút, rồi nghỉ %2$d phút. Bạn làm được mà, choom.</string>
+    <string name="act_start_text">%1$d phút. Không xao nhãng nhé.</string>
+    <string name="act_focus_title">🎯 Tập trung: %1$s</string>
+    <string name="act_focus_text">%1$d phút tập trung. Cố lên.</string>
+    <string name="act_break_title">☕ Nghỉ</string>
+    <string name="act_break_text">%1$d phút. Đứng dậy, uống nước đi.</string>
+    <string name="act_end_title">🏁 Xong rồi: %1$s</string>
+    <string name="act_end_text">Giỏi lắm, %1$s! Bạn đã làm được.</string>
+</resources>

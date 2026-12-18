@@ -8,6 +8,7 @@
 // in, once you give Capri notification access.
 
 import { call, send, on, emit } from './native.js';
+import './icons.js';
 
 const NOTE_FOR = 7000;        // how long a notice stays on screen
 const MUSIC_SPOT = 'capri.musicCard'; // where you left her music card, and if it's folded
@@ -155,8 +156,12 @@ export class Notes {
     el.innerHTML = (kind === 'music' ? '<div class="anote__grip" aria-hidden="true"></div>' : '')
       + `<div class="anote__body"><div class="anote__tag"></div><div class="anote__title"></div><div class="anote__sub"></div></div>`
       + (kind === 'music'
-        ? '<div class="anote__ctl"><button data-a="unfold" class="anote__open" aria-label="open">♪</button><button data-a="previous" aria-label="previous">⏮</button><button data-a="toggle" class="anote__play" aria-label="play">⏯</button><button data-a="next" aria-label="next">⏭</button><button data-a="fold" class="anote__fold" aria-label="fold">–</button></div>'
-        : '<button class="anote__x" data-a="dismiss" aria-label="dismiss">×</button>');
+        ? '<div class="anote__ctl"><button data-a="unfold" class="anote__open" aria-label="open">' + CapriIcons.svg('music', 16) + '</button>'
+          + '<button data-a="previous" aria-label="previous">' + CapriIcons.svg('prev', 16) + '</button>'
+          + '<button data-a="toggle" class="anote__play" aria-label="play">' + CapriIcons.svg('play', 16) + '</button>'
+          + '<button data-a="next" aria-label="next">' + CapriIcons.svg('next', 16) + '</button>'
+          + '<button data-a="fold" class="anote__fold" aria-label="fold">' + CapriIcons.svg('chev-down', 16) + '</button></div>'
+        : '<button class="anote__x" data-a="dismiss" aria-label="dismiss">' + CapriIcons.svg('close', 16) + '</button>');
     if (kind === 'music') this.movable(el);
     el.addEventListener('click', (e) => {
       if (kind === 'music') this.showMusicFor(); // in use: it stays a while longer

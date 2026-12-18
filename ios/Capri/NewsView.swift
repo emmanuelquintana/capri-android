@@ -31,6 +31,12 @@ struct NewsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     header
+                    // (1.16.3, Emma) Tu recap, justo bajo la cabecera: lo primero que se pulsa (como en Android)
+                    Button(RecapText.text(.button).uppercased() + " ›") {
+                        AppNavigator.shared.open("recap", extra: [:])
+                    }
+                    .buttonStyle(HudButtonStyle(.main))
+                    .frame(maxWidth: .infinity)
                     // Discord, donar y TikTok siempre arriba, justo bajo la cabecera
                     communityCard
                     #if !STORE
@@ -272,8 +278,10 @@ struct NewsView: View {
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("♥ DONAR") {
+            Button {
                 UIApplication.shared.open(donateURL)
+            } label: {
+                Label("DONAR", systemImage: "heart")
             }
             .buttonStyle(HudButtonStyle(.green))
             .frame(maxWidth: .infinity)

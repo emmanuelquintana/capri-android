@@ -23,10 +23,18 @@ struct ChatView: View {
     @State private var showSearch = false
     @State private var search = ""
     @FocusState private var searchFocused: Bool
+    /// Las conversaciones (la hoja con la lista) y el campo donde escribes (el «＋» lo enfoca).
+    @ObservedObject private var conversations = Conversations.shared
+    @State private var showConversations = false
+    /// El chip «IA · …»: al tocarlo, qué IA le contesta y el enlace a Ajustes › Idioma y su IA.
+    @State private var showProviderMenu = false
+    @FocusState private var inputFocused: Bool
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         VStack(spacing: 0) {
             header
+            conversationRow
             providerChip
             rule
             if showSearch {
@@ -75,6 +83,17 @@ struct ChatView: View {
             CommandsSheet()
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
+        }
+        .sheet(isPresented: $showConversations) {
+            ConversationSheet(vm: vm)
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
+        .confirmationDialog(ChatProviderText.text(.pick), isPresented: $showProviderMenu, titleVisibility: .visible) {
+            Button(ChatProviderText.text(.settings)) {
+                openAfterDialog { AppNavigator.shared.open("ai", extra: [:]) }
+            }
+            Button(ChatProviderText.text(.cancel), role: .cancel) {}
         }
         .confirmationDialog("Darle una foto a Capri", isPresented: $showSource, titleVisibility: .hidden) {
             Button("Cámara") {
@@ -140,8 +159,8 @@ struct ChatView: View {
                 Button {
                     showSource = true
                 } label: {
-                    squareBox(Image(systemName: "camera.fill")
-                        .font(.system(size: 15, weight: .semibold))
+                    squareBox(Image(systemName: "camera")
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(Hud.yellow))
                 }
                 .buttonStyle(.plain)
@@ -151,7 +170,7 @@ struct ChatView: View {
                     showFiles = true
                 } label: {
                     squareBox(Image(systemName: "paperclip")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(Hud.yellow))
                 }
                 .buttonStyle(.plain)
@@ -161,17 +180,28 @@ struct ChatView: View {
                     toggleSearch()
                 } label: {
                     squareBox(Image(systemName: "magnifyingglass")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(Hud.yellow))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Buscar en el chat")
 
+                // Sus tutoriales (TikTok), una toque desde el chat (como el 🎬 de ChatTab.kt).
+                Button {
+                    openURL(Tutorials.url)
+                } label: {
+                    squareBox(Image(systemName: "movieclapper")
+                        .font(.system(size: 15, weight: .regular))
+                        .foregroundStyle(Hud.yellow))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Tutoriales")
+
                 Button {
                     showCommands = true
                 } label: {
-                    squareBox(Text("?")
-                        .font(HudFont.head(19))
+                    squareBox(Image(systemName: "questionmark.circle")
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(Hud.yellow))
                 }
                 .buttonStyle(.plain)
@@ -258,7 +288,7 @@ struct ChatView: View {
     private var searchBar: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 14, weight: .semibold))
+                .font(.system(size: 14, weight: .regular))
                 .foregroundStyle(Hud.paper3)
                 .accessibilityHidden(true)
             TextField("Buscar en el chat", text: $search)
@@ -271,8 +301,8 @@ struct ChatView: View {
             Button {
                 closeSearch()
             } label: {
-                Image(systemName: "xmark.circle.fill")
-                    .font(.system(size: 16, weight: .semibold))
+                Image(systemName: "xmark.circle")
+                    .font(.system(size: 16, weight: .regular))
                     .foregroundStyle(Hud.paper3)
             }
             .buttonStyle(.plain)
@@ -286,18 +316,75 @@ struct ChatView: View {
         .padding(.bottom, 4)
     }
 
-    /// «IA · GEMINI ▾». Por ahora solo muestra el proveedor; tocarlo no abre nada.
+    /// La conversación abierta (tocarla abre la lista) y el «＋» de una nueva, junto a él (como ChatTab.kt).
+    private var conversationRow: some View {
+        HStack(spacing: 8) {
+            Button {
+                showConversations = true
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "bubble.left")
+                        .font(.system(size: 13, weight: .regular))
+                        .accessibilityHidden(true)
+                    Text("\(activeConvTitle.uppercased())  ▾")
+                        .font(HudFont.mono(13))
+                        .tracking(1.2)
+                        .lineLimit(1)
+                }
+                .foregroundStyle(Hud.green)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .hudPlate(frame: Hud.green, fill: Hud.ink, echo: nil, cut: 8, stroke: 1)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Conversaciones")
+
+            Button {
+                newConversation()
+            } label: {
+                squareBox(Image(systemName: "plus")
+                    .font(.system(size: 15, weight: .regular))
+                    .foregroundStyle(Hud.yellow))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Nueva conversación")
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 10)
+    }
+
+    /// El nombre de la conversación abierta («Chat principal», el suyo o «Conversación N»).
+    private var activeConvTitle: String {
+        guard let conv = conversations.active else { return Conversations.mainTitle }
+        return conversations.title(conv)
+    }
+
+    /// «＋»: una conversación nueva, vacía, y el cursor en la línea para escribir (como en Android).
+    private func newConversation() {
+        if vm.newConversation() {
+            inputFocused = true
+        }
+    }
+
+    /// «IA · GEMINI ▾». Al tocarlo abre la pregunta «¿Qué IA le contesta?» con el acceso a Ajustes › Idioma y su IA.
     private var providerChip: some View {
-        Text("IA · \(providerLabel) ▾")
-            .font(HudFont.mono(13))
-            .tracking(1.2)
-            .foregroundStyle(Hud.yellow)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .hudPlate(frame: Hud.yellow, fill: Hud.ink, echo: nil, cut: 8, stroke: 1)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16)
-            .padding(.bottom, 10)
+        Button {
+            showProviderMenu = true
+        } label: {
+            Text("IA · \(providerLabel) ▾")
+                .font(HudFont.mono(13))
+                .tracking(1.2)
+                .foregroundStyle(Hud.yellow)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .hudPlate(frame: Hud.yellow, fill: Hud.ink, echo: nil, cut: 8, stroke: 1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 10)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(ChatProviderText.text(.pick))
     }
 
     /// Nombre del proveedor elegido en Ajustes (UnifiedAI.provider); «pollinations» es la IA automática.
@@ -376,8 +463,8 @@ struct ChatView: View {
                 Button {
                     vm.toggleDictation(language: model.settings.language)
                 } label: {
-                    squareBox(Image(systemName: vm.isListening ? "mic.fill" : "mic")
-                        .font(.system(size: 18, weight: .semibold))
+                    squareBox(Image(systemName: "mic")
+                        .font(.system(size: 18, weight: .regular))
                         .foregroundStyle(vm.isListening ? Hud.red : Hud.yellow), size: 52)
                 }
                 .buttonStyle(.plain)
@@ -389,6 +476,7 @@ struct ChatView: View {
                 .foregroundStyle(Hud.paper)
                 .tint(Hud.yellow)
                 .lineLimit(1...4)
+                .focused($inputFocused)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -398,8 +486,8 @@ struct ChatView: View {
                 Button {
                     vm.cancelStreaming()
                 } label: {
-                    squareBox(Image(systemName: "stop.fill")
-                        .font(.system(size: 15, weight: .bold))
+                    squareBox(Image(systemName: "stop")
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(Hud.red), size: 52)
                 }
                 .buttonStyle(.plain)
@@ -408,8 +496,8 @@ struct ChatView: View {
                 Button {
                     vm.send()
                 } label: {
-                    Image(systemName: "paperplane.fill")
-                        .font(.system(size: 20, weight: .bold))
+                    Image(systemName: "paperplane")
+                        .font(.system(size: 20, weight: .regular))
                         .foregroundStyle(Hud.ink)
                         .frame(width: 56, height: 52)
                         .hudPlate(frame: Hud.yellow, fill: Hud.yellow, echo: Hud.mane, cut: 10, stroke: 0)
@@ -538,4 +626,39 @@ private struct UserAvatar: View {
         .frame(width: 30, height: 30)
         .accessibilityHidden(true)
     }
+}
+
+/// Los textos del chip de la IA («¿Qué IA le contesta?», «Ajustes de IA», «Cancelar») en los 9 idiomas de la app,
+/// con la misma tabla que RecapText: el idioma es el de la app (o el del teléfono) y sin traducción cae a inglés.
+enum ChatProviderText {
+    enum Key: String {
+        case pick
+        case settings
+        case cancel
+    }
+
+    static func lang() -> String {
+        BridgeLanguage.forHer(saved: BridgeStorage.readConfig()["lang"] as? String ?? "auto")
+    }
+
+    static func text(_ key: Key, lang: String = ChatProviderText.lang()) -> String {
+        guard let row = table[key] else { return "" }
+        return row[lang] ?? row["en"] ?? ""
+    }
+
+    private static let table: [Key: [String: String]] = [
+        .pick: [
+            "es": "¿Qué IA le contesta?", "en": "Which AI answers her?", "fr": "Quelle IA lui répond ?",
+            "pt": "Qual IA responde por ela?", "ru": "Какой ИИ ей отвечает?", "vi": "AI nào trả lời cho cô ấy?",
+            "ja": "どのAIが返事をする?", "de": "Welche KI antwortet für sie?", "it": "Quale IA le risponde?",
+        ],
+        .settings: [
+            "es": "Ajustes de IA", "en": "AI settings", "fr": "Réglages de l'IA", "pt": "Ajustes de IA",
+            "ru": "Настройки ИИ", "vi": "Cài đặt AI", "ja": "AIの設定", "de": "KI-Einstellungen", "it": "Impostazioni IA",
+        ],
+        .cancel: [
+            "es": "Cancelar", "en": "Cancel", "fr": "Annuler", "pt": "Cancelar", "ru": "Отмена", "vi": "Hủy",
+            "ja": "キャンセル", "de": "Abbrechen", "it": "Annulla",
+        ],
+    ]
 }

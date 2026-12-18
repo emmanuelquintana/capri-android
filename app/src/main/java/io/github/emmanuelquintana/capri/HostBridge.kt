@@ -19,10 +19,20 @@ class HostBridge(private val service: CapriService) {
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
     // her eyes wait on Android's dialog (up to a minute or so): never in the way of everything else
     private val slow = Executors.newSingleThreadExecutor(Threads.factory)
+    // (1.16.1, «no me responde y se quedó todo trabado») music that plays without opening its app waits for the app's
+    // session (several seconds) and Home Assistant waits on the network: on their own thread, so her settings, memory,
+    // keys and chat answers never queue behind them
+    private val media = Executors.newSingleThreadExecutor(Threads.factory)
 
     @JavascriptInterface
     fun invoke(id: String, method: String, argsJson: String) {
-        (if (method.startsWith("look:")) slow else worker).execute {
+        // (1.14.0) a recording (up to a minute) and her eyes wait on the slow thread: the others don't queue behind them
+        val lane = when {
+            method.startsWith("look:") || method == "audio:record" -> slow
+            method.startsWith("music:") || method == "home:request" -> media
+            else -> worker
+        }
+        lane.execute {
             try {
                 val args: Any? = if (argsJson.isEmpty() || argsJson == "null") null else JSONArray("[$argsJson]").get(0)
                 val result = handle(method, args)
@@ -81,6 +91,10 @@ class HostBridge(private val service: CapriService) {
         "apps:review" -> actions.appReview()
         "short:circuit" -> actions.shortCircuit().let { true }
         "msg:share" -> obj(args).let { actions.shareMessage(it.optString("app"), it.optString("pkg").takeIf { p -> p.isNotEmpty() && p != "null" }, it.optString("text")) }
+        // (1.14.0) "mándale a Ana por WhatsApp…": the chat opened with the text ("direct" / "share" / "none", Actions.compose)
+        "msg:compose" -> obj(args).let { actions.compose(it.optString("app"), it.optString("pkg").takeIf { p -> p.isNotEmpty() && p != "null" }, it.optString("number").takeIf { n -> n.isNotEmpty() && n != "null" }, it.optString("text")) }
+        // (1.14.0) "busca X en Amazon / en Google Maps / en la Play Store…" (Actions.search)
+        "search:do" -> obj(args).let { actions.search(it.optString("engine"), it.optString("query")) }
         "saver:set" -> service.setSaving(obj(args).optBoolean("on"))
         // (1.10.0) she uses your phone for you, if you turned it on (ControlService.kt)
         "control:state" -> ControlService.instance != null
@@ -96,10 +110,20 @@ class HostBridge(private val service: CapriService) {
         "sleep:start" -> Sleep.start(service, obj(args).optLong("alarm", 0L)).let { true }
         "sleep:stop" -> Sleep.stop(service) ?: JSONObject.NULL
         "sleep:state" -> JSONObject().put("on", Sleep.on(service)).put("start", Sleep.startedAt(service)).put("alarm", Sleep.alarmAt(service)).put("times", Sleep.wakes(service).length())
+        // (Agenda.kt) a focus block of your activities runs now (or is programmed): she keeps quiet (focus.js, "focus:set" follows)
+        "focus:state" -> JSONObject().put("on", Agenda.focusing(service))
+        // (Zen.kt) "Capri, modo zen / modo concentración / focus mode": her focus mode, by a time or until it's turned off
+        "zen:start" -> Zen.start(service, obj(args).optInt("minutes", 0)).let { true }
+        "zen:stop" -> Zen.stop(service) ?: JSONObject.NULL
+        "zen:state" -> JSONObject().put("on", Zen.on(service)).put("until", Zen.until(service))
         "neuro:add" -> Neuro.add(service, obj(args)) // (1.11.0) a braindance she recorded for you (neuro.js)
         "appchat:reply" -> AppChat.deliver(obj(args)) // (1.11.0) her answer for the app's Chat tab
         "appchat:partial" -> AppChat.partial(obj(args)) // (1.11.8) her answer as her AI writes it
-        "chatlog:add" -> obj(args).let { ChatLog.add(service, it.optString("q"), it.optString("a"), it.optLong("at", System.currentTimeMillis())) }
+        "chatlog:add" -> obj(args).let { ChatLog.add(service, it.optString("q"), it.optString("a"), it.optLong("at", System.currentTimeMillis()), it.optString("c")) }
+        // (1.16.0) Tu recap: a counter her page saw happen (voice commands, pats, songs); only the known ones (Recap.COUNTERS)
+        "recap:bump" -> obj(args).let { Recap.count(service, it.optString("k")) }
+        // (1.16.0) several conversations (Conversations.kt): which one is open and which exist, read by her page at start
+        "conv:state" -> Conversations.state(service)
         "keys:seal" -> store.seal(obj(args).optString("value"))
         "keys:open" -> store.open(obj(args).optString("value"))
         // "Pegar" for her key box: what you copied (Android lets her read it while you type in her panel)
@@ -157,12 +181,18 @@ class HostBridge(private val service: CapriService) {
         // (1.13.0) GPT Live: a real-time voice chat with your own OpenAI key (GptLive.kt); only when asked
         "live:toggle" -> GptLive.toggle(service, obj(args).optString("instructions"))
         "live:status" -> JSONObject().put("running", GptLive.running).put("status", GptLive.status).put("hasKey", GptLive.hasKey(service))
-        "look:snap" -> JSONObject().put("image", service.eyes.snap(obj(args).optLong("wait", 0).coerceIn(0, 10) * 1000))
+        "look:snap" -> JSONObject().put("image", service.eyes.snap(obj(args).optLong("wait", 0).coerceIn(0, 10) * 1000, auto = obj(args).optBoolean("auto", false)))
         "audio:record" -> obj(args).let { a ->
-            val seconds = a.optInt("seconds", 10).coerceIn(3, 15)
             // (1.13.0) "source": "system" = what's playing on the phone (a video), else the microphone
-            (if (a.optString("source") == "system") service.eyes.playbackAudio(seconds) else service.ears?.record(seconds))
-                ?.let { JSONObject().put("audio", it) } ?: JSONObject.NULL
+            // (1.14.0) a video can be listened to for up to a minute, and "frame" adds one picture of the screen at its end
+            val system = a.optString("source") == "system"
+            if (system) {
+                service.eyes.playbackAudio(a.optInt("seconds", 10).coerceIn(3, 60), a.optBoolean("frame"))?.let { h ->
+                    JSONObject().put("audio", h.audio).apply { h.image?.let { put("image", it) } }
+                } ?: JSONObject.NULL
+            } else {
+                service.ears?.record(a.optInt("seconds", 10).coerceIn(3, 15))?.let { JSONObject().put("audio", it) } ?: JSONObject.NULL
+            }
         } // (1.12.0) a song near you
         "look:live" -> if (obj(args).optBoolean("on")) service.eyes.startLive() else service.eyes.stopLive().let { false }
         "look:changed" -> service.eyes.changed()
@@ -170,6 +200,10 @@ class HostBridge(private val service: CapriService) {
         // (1.14.0) her house: Home Assistant's address and token are set in Ajustes › Casa inteligente (HomeAssistant.kt)
         "home:status" -> HomeAssistant.status(service)
         "home:request" -> obj(args).let { a -> HomeAssistant.request(service, a.optString("method", "GET"), a.optString("path"), a.optString("body").takeIf { b -> b.isNotEmpty() && b != "null" }) }
+
+        // (1.14.0) a Minecraft addon Capri made from your chat (minecraft.js): saved to Downloads and opened (Addons.kt)
+        "addon:save" -> obj(args).let { a -> Addons.save(service, a.optString("name"), a.optString("b64")) }
+        "addon:open" -> obj(args).let { a -> Addons.open(service, a.optString("name")) }
 
         // (1.14.0) "llama a mamá": the contacts (read here, decided in call-core.js) and the dialer (Contacts.kt)
         "contacts:status" -> Contacts.allowed(service)
@@ -185,7 +219,9 @@ class HostBridge(private val service: CapriService) {
         "open:url" -> actions.openUrl(obj(args).optString("url"))
         "music:explicit-spotify" -> obj(args).optString("query").let { query ->
             // (1.13.4) with another music app chosen, Spotify's account is not used behind its back
+            // (1.14.0) the Settings choice of YouTube Music / Apple Music counts as "other" too, even with no app picked
             val other = store.configString("musicPkg")?.takeIf { it.isNotEmpty() && it != Actions.SPOTIFY }
+                ?: store.configString("musicApp")?.takeIf { it in MusicApps.EXTERNAL }
             if (other == null && Spotify.connected(service)) {
                 val id = Spotify.search(service, query).optJSONObject(0)?.optString("id")
                 if (id.isNullOrEmpty()) false else {
@@ -206,6 +242,8 @@ class HostBridge(private val service: CapriService) {
         }
         "music:request" -> obj(args).let { MusicLibrary.perform(service, it.optString("query"), it.optBoolean("play")) }
         "music:external" -> obj(args).let { MusicLibrary.call(service, "open", it); true }
+        // (1.14.0, community: "YouTube Music y Apple Music") a song in that service's app (or its search, see Actions.playSong)
+        "music:app" -> obj(args).let { actions.playSong(it.optString("query"), it.optString("service")) }
         "app:open" -> actions.openApp()
 
         // the phone itself
@@ -247,5 +285,6 @@ class HostBridge(private val service: CapriService) {
         fetch.shutdown()
         worker.shutdownNow()
         slow.shutdownNow()
+        media.shutdownNow()
     }
 }

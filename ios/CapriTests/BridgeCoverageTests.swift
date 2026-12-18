@@ -1,7 +1,7 @@
 import XCTest
 @testable import Capri
 
-/// Cobertura del puente web: cada método de bridge-methods.txt (las 107 llamadas
+/// Cobertura del puente web: cada método de bridge-methods.txt (las 115 llamadas
 /// CapriNative.invoke de Android) debe tener un handler registrado en CapriBridge.makeDefault().
 ///
 /// Requisito para CapriBridge (no editado aquí): la instancia debe exponer
@@ -21,7 +21,7 @@ final class BridgeCoverageTests: XCTestCase {
 
     func testListHasExpectedSize() throws {
         let methods = try bridgeMethods()
-        XCTAssertEqual(methods.count, 107, "bridge-methods.txt cambió de tamaño: revisar la lista")
+        XCTAssertEqual(methods.count, 117, "bridge-methods.txt cambió de tamaño: revisar la lista")
         XCTAssertEqual(Set(methods).count, methods.count, "métodos duplicados en bridge-methods.txt")
     }
 

@@ -177,10 +177,31 @@ export function sleepMode({ cfg, lang }) {
     if (aloud) send('voice:say', { text: line, lang: { es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU', vi: 'vi-VN', ja: 'ja-JP', de: 'de-DE', it: 'it-IT' }[lang()] || 'es-MX' });
   };
   let ringing = 0;
+  let dozeTimer = 0;
+  let peekTimer = 0;
   const stopRing = () => { clearInterval(ringing); ringing = 0; };
-  const asleep = () => setTimeout(() => capri.doze?.(), 4500);
+  const cancelSleepTimers = () => {
+    clearTimeout(dozeTimer);
+    clearTimeout(peekTimer);
+    dozeTimer = peekTimer = 0;
+  };
+  const asleep = () => {
+    clearTimeout(dozeTimer);
+    dozeTimer = setTimeout(() => { dozeTimer = 0; capri.doze?.(); }, 4500);
+  };
+  // A visual wake (touch/hover) must also end the persisted night. Otherwise the old
+  // doze timer can put her back to sleep a few seconds later and the next launch restores
+  // the same stuck state. The native stop call is deliberately idempotent.
+  const wake = ({ stop = true } = {}) => {
+    cancelSleepTimers();
+    stopRing();
+    if (capri.dormant) capri.rouse?.();
+    if (stop) call('sleep:stop').catch(() => {});
+  };
+  window.addEventListener('capri:sleep-wake', () => wake());
 
   on('sleep:on', ({ alarm = 0 } = {}) => {
+    cancelSleepTimers();
     stopRing();
     // (1.11.0) without an alarm to tell you about: her recorded good night, when she has it (voicelines.js)
     const own = alarm ? null : window.dev?.voicelines?.moment('night', '');
@@ -189,13 +210,16 @@ export function sleepMode({ cfg, lang }) {
     asleep();
   });
   on('sleep:peek', ({ times = 1 } = {}) => {
-    setTimeout(async () => {
+    clearTimeout(peekTimer);
+    peekTimer = setTimeout(async () => {
+      peekTimer = 0;
       if (capri.dormant) await capri.rouse?.();
       say(fill(pick(t().peek), { time: clock(), n: times }), 'aside', 5500);
       asleep();
     }, 1200);
   });
   on('sleep:alarm', async () => {
+    cancelSleepTimers();
     if (capri.dormant) await capri.rouse?.();
     capri.perform?.('hop');
     const shout = () => {
@@ -209,11 +233,13 @@ export function sleepMode({ cfg, lang }) {
     setTimeout(stopRing, 15 * 60 * 1000); // (never forever)
   });
   on('sleep:snooze', () => {
+    cancelSleepTimers();
     stopRing();
     say(pick(t().snooze), 'smug', 4000);
     asleep();
   });
   on('sleep:report', async (night = {}) => {
+    cancelSleepTimers();
     stopRing();
     if (capri.dormant) await capri.rouse?.();
     const sleptMs = Math.max(0, (night.end || 0) - (night.start || 0) - (night.awakeMs || 0));
@@ -230,13 +256,17 @@ export function sleepMode({ cfg, lang }) {
     /** "Capri, modo sueño (despiértame a las 7)" / "ya desperté": done here, { line, face } or null. */
     ask(text) {
       if (WOKE_ASK.test(text)) {
+        wake({ stop: false });
         call('sleep:stop').then((night) => { if (!night) say(t().notOn, 'laugh', 4000); }).catch(() => {});
         return { line: t().stop, face: 'laugh' };
       }
       if (!SLEEP_ASK.test(text)) return null;
+      cancelSleepTimers();
       const alarm = alarmFrom(text);
       send('sleep:start', { alarm });
       return { line: fill(pick(t().night)) + (alarm ? ` ${fill(t().alarmSet, { time: clock(alarm) })}` : ''), face: 'calm' };
     },
+    /** Stop the persisted mode when a host button or a platform touch wakes her. */
+    wake,
   };
 }

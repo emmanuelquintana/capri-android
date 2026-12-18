@@ -151,8 +151,8 @@ struct NewsBell: View {
         Button {
             showPopup = true
         } label: {
-            Image(systemName: "bell.fill")
-                .font(.system(size: 20, weight: .semibold))
+            Image(systemName: "bell")
+                .font(.system(size: 20, weight: .regular))
                 .foregroundStyle(Hud.yellow)
                 .frame(width: 40, height: 40)
                 .contentShape(Rectangle())
@@ -196,12 +196,17 @@ struct NewsBell: View {
 struct NewsPopup: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var feed = NewsFeedStore.shared
+    /// (1.16.0) Tu recap: la primera tarjeta mientras no lo hayas abierto.
+    @State private var recapUnseen = RecapStore.unseen()
 
     var body: some View {
         HudScreen {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     header
+                    if recapUnseen {
+                        recapCard
+                    }
                     if feed.items.isEmpty {
                         Text(feed.loading ? "Cargando…" : "Nada nuevo por ahora")
                             .font(HudFont.body(14))
@@ -252,6 +257,25 @@ struct NewsPopup: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Cerrar")
+        }
+    }
+
+    /// (1.16.0) «Tu recap». Esta hoja se cierra y, ya cerrada, se abre la del recap (dos hojas a la vez no van).
+    private var recapCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(RecapText.text(.cardTitle))
+                .font(HudFont.body(16))
+                .foregroundStyle(Hud.yellow)
+            Text(RecapText.text(.cardText))
+                .font(HudFont.body(14))
+                .foregroundStyle(Hud.paper3)
+            Button(RecapText.text(.cardOpen)) {
+                dismiss()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    AppNavigator.shared.open("recap", extra: [:])
+                }
+            }
+            .buttonStyle(HudButtonStyle(.main))
         }
     }
 

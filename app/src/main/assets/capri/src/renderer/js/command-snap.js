@@ -24,15 +24,15 @@ function lev(a, b, max) {
 
 // the commands with no name or number in them, as she says them back (each one is understood by her local commands: the test checks)
 const PHRASES = {
-  es: ['qué hora es', 'qué día es hoy', 'qué fecha es hoy', 'pausa la música', 'continúa la música', 'siguiente canción', 'canción anterior', 'sube el volumen', 'baja el volumen', 'enciende la linterna', 'apaga la linterna', 'cómo está el clima', 'qué tiempo hace'],
-  en: ['what time is it', 'what day is it', 'what is the date', 'pause the music', 'resume the music', 'next song', 'previous song', 'turn up the volume', 'turn down the volume', 'turn on the flashlight', 'turn off the flashlight', 'what is the weather', 'how is the weather'],
+  es: ['qué hora es', 'qué día es hoy', 'qué fecha es hoy', 'pausa la música', 'continúa la música', 'siguiente canción', 'canción anterior', 'sube el volumen', 'baja el volumen', 'enciende la linterna', 'apaga la linterna', 'cómo está el clima', 'qué tiempo hace', 'para la música', 'quita la música', 'apaga la música', 'sigue la música', 'más volumen', 'menos volumen', 'dime la hora', 'dime la fecha', 'dime las noticias', 'qué noticias hay', 'silencia la música'],
+  en: ['what time is it', 'what day is it', 'what is the date', 'pause the music', 'resume the music', 'next song', 'previous song', 'turn up the volume', 'turn down the volume', 'turn on the flashlight', 'turn off the flashlight', 'what is the weather', 'how is the weather', 'stop the music', 'volume up', 'volume down', 'tell me the time', 'what are the news', 'mute the music'],
   fr: ['quelle heure est-il', 'quel jour sommes-nous', 'quel temps fait-il', 'chanson suivante', 'monte le son', 'baisse le son', 'coupe le son'],
   pt: ['que horas são', 'que dia é hoje', 'próxima música', 'pausa a música', 'aumenta o volume', 'abaixa o volume', 'liga a lanterna', 'desliga a lanterna'],
   de: ['wie spät ist es', 'welcher tag ist heute', 'nächstes lied', 'mach die musik lauter', 'mach die musik leiser', 'wie ist das wetter'],
   it: ['che ore sono', 'che giorno è oggi', 'canzone successiva', 'alza il volume', 'abbassa il volume', 'accendi la torcia', 'spegni la torcia'],
 };
 // the apps she opens by name ("abre spotify"), and what she is told to open them with
-const APPS = ['spotify', 'whatsapp', 'youtube', 'instagram', 'facebook', 'tiktok', 'discord', 'telegram', 'netflix', 'chrome', 'gmail', 'maps', 'twitch'];
+const APPS = ['spotify', 'whatsapp', 'youtube', 'instagram', 'facebook', 'tiktok', 'discord', 'telegram', 'netflix', 'chrome', 'gmail', 'maps', 'twitch', 'camara', 'calculadora', 'ajustes', 'wifi', 'bluetooth', 'snapchat', 'pinterest', 'reddit', 'twitter'];
 const OPEN = { es: 'abre', en: 'open', fr: 'ouvre', pt: 'abre', de: 'öffne', it: 'apri' };
 // short words the recognizer writes where "abre" was said, in front of an app's name ("alo whatsapp")
 const OPEN_JUNK = new Set(['alo', 'ala', 'al', 'ale', 'abe', 'abr', 'abri', 'ave', 'abrir', 'abra', 'ab', 'habre', 'obre']);

@@ -43,14 +43,16 @@ object CapriVoice {
         // 9.0.1, its own channel that never changes: a short breath before each phrase (some phones ate the
         // first syllable) and the 13 that sounded wrong recorded again, checked word by word
         // 9.2.0 (1.13.0): 100 new phrases per language on top of 9.1.0's 100 (25 + 30 of them Christmas, xmas.*): 300/302
-        Pack("es-MX", "capri-clips-es-MX-private-production", "capri-clips-es-MX.zip", 5_085_493,
-            "a8a5f9eb9526ffafcf0c55d48faadb505c60af417af83f4ff165b68cd9ec30df", 300, "9.2.0"),
-        Pack("en-US", "capri-clips-en-US-private-production", "capri-clips-en-US.zip", 4_710_546,
-            "7377e7c9b52dd96b43f62a3b46607104cea5310d68444bdca3290513688aeefe", 302, "9.2.0"),
+        // 9.4.0 (1.16.0): 60 more per language: her reactions to what she sees (look.*), focus timer (focus.*) and more of the usual
+        // 9.3.0 (1.15.7): 3 more per language, news.new.* («Emmanuel lanzó novedades, revísalas en la app»)
+        Pack("es-MX", "capri-clips-es-MX-private-production", "capri-clips-es-MX.zip", 6_674_802,
+            "80a22317a5350215b5313d68861ade4654b37ef35eab0cb038b663caf5cf3493", 380, "9.5.0"),
+        Pack("en-US", "capri-clips-en-US-private-production", "capri-clips-en-US.zip", 6_201_401,
+            "2bda1c19959b27bb384a4f65886eb408810d1f4d368efd292926837d1128f138", 382, "9.5.0"),
     )
 
     /** Where her packs and profiles are downloaded from (`<CHANNEL>/<file>`): a public GitHub pre-release. */
-    const val CHANNEL = "https://github.com/emmanuelquintana/capri-android/releases/download/capri-voz-9.2.0"
+    const val CHANNEL = "https://github.com/emmanuelquintana/capri-android/releases/download/capri-voz-9.5.0"
 
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
@@ -149,6 +151,23 @@ object CapriVoice {
             })
         }
         return out
+    }
+
+    /**
+     * (1.16.1) Tu recap's phrases (recap.*) are missing from the pack this phone has (none yet, or an older one): the
+     * current pack comes once per run, in the background, as the newer phrases do in [reload]. Never when the pack is
+     * the current one already (that would only repeat), and never while another job runs (it tries again next time).
+     */
+    fun ensureRecap(context: Context, tag: String) {
+        if (!clipsOn(context)) return
+        if (!loaded) reload(context)
+        val lib = libs[tag]
+        if (lib?.listClips()?.any { it.eventId.startsWith("recap.") } == true) return
+        val pack = PACKS.firstOrNull { it.lang == tag } ?: return
+        if (lib?.version == pack.version) { Diag.add("W", "voice: her $tag pack ${pack.version} has no recap phrases"); return }
+        if (busy.isNotEmpty() || !upgraded.add(tag)) return
+        Diag.add("I", "voice: her $tag pack has no recap phrases (installed: ${if (lib == null) "none" else lib.version}), getting ${pack.version}")
+        download(context, tag) { err -> Diag.add("I", "voice: her $tag phrases ${err ?: "updated to ${pack.version}"}") }
     }
 
     /** Reads what's installed again (on the packs' worker when called from the main thread). */

@@ -103,7 +103,7 @@ export function checkIn({ cfg, setConfig, lang, readMemory, saveMemory }) {
     if (h < 9 || h >= 23) return false; // (not too early, not too late)
     return Date.now() - (Number(c.checkInAt) || 0) > (5 + Math.random() * 4) * HOUR;
   };
-  const free = () => !capri.hidden && !capri.stowed && !capri.dormant && !capri.busy && !chat?.open && !panel.current && !dev.wardrobe?.isOpen && !cfg().gamer && !window.capriSaving;
+  const free = () => !capri.hidden && !capri.stowed && !capri.dormant && !capri.busy && !chat?.open && !panel.current && !dev.wardrobe?.isOpen && !cfg().gamer && !window.capriSaving && !dev.focus?.on();
 
   function ask() {
     const t = T[lang()] || T.en;

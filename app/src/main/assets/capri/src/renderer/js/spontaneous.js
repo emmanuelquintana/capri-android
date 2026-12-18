@@ -2,11 +2,13 @@
 // the microphone and battery are never used just to generate a surprise line. The user's
 // manually entered country/city is context only; no GPS permission or background location is used.
 export class Spontaneous {
-  constructor({ cfg, chat, panel, brain }) {
+  // quiet(): true while she keeps quiet on her own (Android: a focus block of your activities, Agenda.kt)
+  constructor({ cfg, chat, panel, brain, quiet = () => false }) {
     this.cfg = cfg;
     this.chat = chat;
     this.panel = panel;
     this.brain = brain;
+    this.quiet = quiet;
     this.last = 0;
     this.running = false;
     this.timer = setInterval(() => this.tick(), 30000);
@@ -16,7 +18,7 @@ export class Spontaneous {
 
   async tick() {
     const c = this.cfg();
-    if (!c.spontaneous || c.perfMode === 'lite' || this.running || this.chat.open || this.chat.turn) return;
+    if (!c.spontaneous || c.perfMode === 'lite' || this.running || this.chat.open || this.chat.turn || this.quiet()) return;
     const every = Math.max(5, Number(c.spontaneousEvery) || 30) * 60000;
     if (Date.now() - this.last < every) return;
     this.last = Date.now();

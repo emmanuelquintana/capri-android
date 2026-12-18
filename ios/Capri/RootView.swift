@@ -27,12 +27,12 @@ enum AppTab: Int, CaseIterable {
 
     var icon: String {
         switch self {
-        case .chat: return "bubble.left.and.bubble.right.fill"
+        case .chat: return "bubble.left.and.bubble.right"
         case .news: return "sparkles"
         case .capri: return "face.smiling"
-        case .games: return "gamecontroller.fill"
-        case .sleep: return "moon.zzz.fill"
-        case .closet: return "tshirt.fill"
+        case .games: return "gamecontroller"
+        case .sleep: return "moon.zzz"
+        case .closet: return "tshirt"
         case .music: return "music.note"
         case .settings: return "slider.horizontal.3"
         }
@@ -61,7 +61,23 @@ struct RootView: View {
     @State private var showWelcome = OnboardingView.shouldShow
     /// La oferta del oído neuronal («Oye Capri»), una vez al abrir si aún no lo tiene.
     @State private var showEarsOffer = false
+    /// (1.16.0) La oferta única de Tu recap tras actualizar a 1.16 («¿Quieres ver tu recap?», Sí / Luego).
+    @State private var showRecapOffer = false
+    /// Aviso breve tras una acción de un widget (capri://…, WidgetLinks.swift).
+    @State private var widgetNotice: String?
     @EnvironmentObject private var appModel: AppModel
+    /// Volver a la app: el modo zen cuenta la vuelta y las actividades anotan lo que terminó (Activities/).
+    @Environment(\.scenePhase) private var scenePhase
+    /// Movimiento reducido (Ajustes del sistema): sin rayo, solo fundido.
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Pestaña que ya se ve: va un paso por detrás de `selection` (se actualiza en onChange). Con ella se sabe
+    /// hacia dónde va el cambio en el momento en que la pestaña nueva entra.
+    @State private var shownTab: AppTab = .news
+    /// Progreso del rayo de transición (0 → 1; 1 = apagado) y su sentido (+1 hacia la derecha).
+    @State private var boltProgress: CGFloat = 1
+    @State private var boltDirection: CGFloat = 1
+    /// (1.16) cuánto se mueve la app (HudMotion): 2 todo, 1 ligero, 0 ultra ligero / animaciones desactivadas.
+    @State private var motionLevel = 2
 
     private var tabs: [PillTab] {
         AppTab.allCases.map { PillTab(id: $0.rawValue, icon: $0.icon, title: $0.title) }
@@ -70,8 +86,28 @@ struct RootView: View {
     private var selectionIndex: Binding<Int> {
         Binding(
             get: { selection.rawValue },
-            set: { selection = AppTab(rawValue: $0) ?? .news }
+            set: {
+                motionLevel = HudMotion.level(reduceMotion: reduceMotion) // (1.16) el modo de ahora, antes de moverse
+                selection = AppTab(rawValue: $0) ?? .news
+            }
         )
+    }
+
+    /// +1 si la pestaña nueva está a la derecha de la que se ve, -1 si a la izquierda.
+    private var travelDirection: CGFloat {
+        selection.rawValue >= shownTab.rawValue ? 1 : -1
+    }
+
+    /// La pestaña nueva entra desde 22 pt del lado del cambio (con fundido); la que sale solo se desvanece.
+    private var tabTransition: AnyTransition {
+        if motionLevel == 0 { return .identity }
+        if motionLevel == 1 { return .opacity }
+        let dir = travelDirection
+        return .asymmetric(
+            insertion: .modifier(
+                active: TabEnterOffset(x: 30 * dir, opacity: 0),
+                identity: TabEnterOffset(x: 0, opacity: 1)),
+            removal: .opacity)
     }
 
     var body: some View {
@@ -82,14 +118,61 @@ struct RootView: View {
                 CapriWebView(page: .renderer, bridge: CapriBridge.shared)
                     .ignoresSafeArea(edges: .top)
             }
+            // Solo la pestaña cambia (con transición). El WebView de arriba NO lleva .id: no se recrea.
             currentTab
-            PillTabBar(tabs: tabs, selection: selectionIndex)
+                .id(selection)
+                .transition(tabTransition)
+            // El rayo de la transición: encima del contenido, debajo de la píldora, sin tocar nada.
+            BoltWipe(progress: boltProgress, direction: boltDirection)
+            // (1.16, Emma: «mejora explícitamente la experiencia de usuario y la UI») un fundido oscuro detrás de la píldora:
+            // el texto de la pestaña ya no corre justo debajo de la barra. No toca nada.
+            LinearGradient(colors: [Hud.ink.opacity(0), Hud.ink.opacity(0.85), Hud.ink], startPoint: .top, endPoint: .bottom)
+                .frame(height: 84)
+                .ignoresSafeArea(edges: .bottom)
+                .allowsHitTesting(false)
+            PillTabBar(tabs: tabs, selection: selectionIndex, motionLevel: motionLevel)
+        }
+        // Un solo muelle para todo lo que cambia con la pestaña; la píldora tiene el suyo dentro (PillTabBar).
+        // (1.16, Emma: «más fluidas») un resorte suave que se asienta solo; en ligero, un fundido corto; en ultra ligero, nada
+        .animation(motionLevel == 2 ? .spring(response: 0.42, dampingFraction: 0.82) : motionLevel == 1 ? .easeOut(duration: 0.16) : nil, value: selection)
+        .onChange(of: selection) { old, new in
+            // el rayo va en el sentido del cambio; con movimiento reducido no hay rayo
+            let dir: CGFloat = new.rawValue >= old.rawValue ? 1 : -1
+            shownTab = new
+            guard motionLevel == 2 else { return } // el rayo solo con todo encendido
+            boltDirection = dir
+            boltProgress = 0
+            // un cuadro después, para que SwiftUI pinte el inicio y luego corra el recorrido
+            DispatchQueue.main.async {
+                withAnimation(.timingCurve(0.4, 0, 0.2, 1, duration: 0.34)) { boltProgress = 1 }
+            }
         }
         // La campanita de novedades: arriba a la derecha, en todas las pestañas (la franja del buscador).
         .overlay(alignment: .topTrailing) {
             NewsBell()
                 .padding(.top, 4)
                 .padding(.trailing, 12)
+        }
+        // el aviso de un botón de widget: discreto, arriba, se quita solo
+        .overlay(alignment: .top) {
+            if let widgetNotice {
+                Text(widgetNotice)
+                    .font(HudFont.body(14))
+                    .foregroundStyle(Hud.paper)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .hudPlate(frame: Hud.cyan, fill: Hud.ink2)
+                    .padding(.top, 56)
+                    .padding(.horizontal, 24)
+                    .transition(.opacity)
+            }
+        }
+        // iOS: capri://… lo mandan los botones de los widgets (WidgetLinks.swift); no hay otro esquema de la app
+        .onOpenURL { url in
+            WidgetLinks.handle(url) { text in
+                showWidgetNotice(text)
+            }
         }
         .onChange(of: navigator.requestedTab) { _, tab in
             guard let tab else { return }
@@ -104,12 +187,27 @@ struct RootView: View {
         .sheet(item: $navigator.sheet) { sheet in
             sheetContent(sheet)
         }
+        .onAppear { motionLevel = HudMotion.level(reduceMotion: reduceMotion) }
+        .onChange(of: scenePhase) { old, phase in
+            if phase == .active { motionLevel = HudMotion.level(reduceMotion: reduceMotion) }
+            guard phase == .active else { return }
+            Task {
+                await ActivityStore.shared.refresh()
+                await ZenStore.shared.didBecomeActive(fromBackground: old == .background)
+            }
+        }
         .task {
+            // al abrir la app: lo que terminó, el foco y el modo zen (si la sesión ya acabó)
+            await ActivityStore.shared.refresh()
+            await ZenStore.shared.didBecomeActive(fromBackground: false)
+            RecapStore.bumpDay() // (1.16.0) Tu recap: hoy usaste Capri
             // espera a que se cierre la bienvenida de la primera vez
             try? await Task.sleep(nanoseconds: 2_500_000_000)
             let ears = EarsController.shared
             ears.setAppLanguage(appModel.settings.language)
             if !showWelcome, ears.shouldOffer() { showEarsOffer = true }
+            // (1.16.0) la oferta de Tu recap, una vez tras actualizar, después de la del oído (nunca las dos a la vez)
+            if !showWelcome, !showEarsOffer, RecapStore.offerDue() { showRecapOffer = true }
         }
         .alert("Motor de voz nuevo", isPresented: $showEarsOffer) {
             Button("Sí, bajarlo") { EarsController.shared.offerAccepted() }
@@ -117,6 +215,28 @@ struct RootView: View {
             Button("No, gracias", role: .cancel) { EarsController.shared.offerNever() }
         } message: {
             Text("Capri ya puede oír su nombre sin que toques nada: dile «Oye Capri» con el chat abierto. Hay que bajar unos modelos con Wi-Fi (unos \(max(EarsController.shared.needMb, 1)) MB). ¿Lo bajo?")
+        }
+        .alert(RecapText.text(.offerTitle), isPresented: $showRecapOffer) {
+            Button(RecapText.text(.offerYes)) {
+                RecapStore.markOffered()
+                AppNavigator.shared.open("recap", extra: [:])
+            }
+            Button(RecapText.text(.offerLater), role: .cancel) {
+                RecapStore.markOffered()
+            }
+        } message: {
+            Text(RecapText.text(.offerText))
+        }
+    }
+
+    /// Muestra `text` unos segundos (el aviso de un widget).
+    private func showWidgetNotice(_ text: String) {
+        withAnimation { widgetNotice = text }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            if widgetNotice == text {
+                withAnimation { widgetNotice = nil }
+            }
         }
     }
 
@@ -131,6 +251,11 @@ struct RootView: View {
         case .voice:
             NavigationStack {
                 VoiceSettingsView()
+            }
+            .hudNavigationChrome()
+        case .ai:
+            NavigationStack {
+                AILanguageSettingsView()
             }
             .hudNavigationChrome()
         case .sleep:

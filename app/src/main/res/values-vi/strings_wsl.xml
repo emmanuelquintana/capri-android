@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Giấc ngủ của Capri (SleepWidget.kt): hai nút lớn và một dòng về đêm nay -->
+    <string name="wsl_label">Giấc ngủ của Capri</string>
+    <string name="wsl_desc">Ngủ cùng cô ấy và báo khi bạn thức dậy, ngay trên màn hình chính.</string>
+    <string name="wsl_go">Đi ngủ</string>
+    <string name="wsl_woke">Mình dậy rồi</string>
+    <string name="wsl_sleeping">Ngủ từ %1$s</string>
+    <string name="wsl_idle">Chế độ ngủ, khi nào bạn muốn.</string>
+</resources>

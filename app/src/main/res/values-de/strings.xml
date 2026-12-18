@@ -38,6 +38,8 @@
     <string name="update_checking">Suche nach einer neuen Version…</string>
     <string name="update_latest">Aktuell · v%1$s</string>
     <string name="update_offline">Konnte nicht prüfen (offline?) · v%1$s</string>
+    <string name="update_check_now">Jetzt nach Updates suchen</string>
+    <string name="update_check_failed">Konnte nicht prüfen (GitHub antwortete: %2$s) · v%1$s</string>
     <string name="update_new">Neu: v%1$s (du hast v%2$s)</string>
     <string name="update_go">Aktualisieren</string>
     <string name="update_downloading">Lädt herunter… %1$d %%</string>
@@ -45,12 +47,20 @@
     <string name="update_allow">Erlaube Capri, Apps zu installieren, komm dann zurück und tipp auf Aktualisieren.</string>
     <string name="update_failed">Das Update hat von hier nicht geklappt: Seine Seite öffnet sich, damit du es herunterladen kannst.</string>
     <string name="update_conflict">Diese Version wurde anders signiert: Deinstalliere Capri einmal und installiere sie neu. Danach installieren sich Updates darüber.</string>
+    <string name="news_photo_show">Foto anzeigen</string>
+    <string name="news_photo_hide">Foto ausblenden</string>
+    <string name="news_photo_error">Foto konnte nicht geladen werden · tippen zum Wiederholen</string>
+    <string name="news_refresh">Neuigkeiten aktualisieren</string>
+    <string name="news_refreshing">Suche nach Neuigkeiten…</string>
+    <string name="news_channel">Neuigkeiten und Fortschritte</string>
+    <string name="news_notify_title">Emmanuel hat Neuigkeiten veröffentlicht</string>
     <string name="update_channel">Updates</string>
     <string name="update_title">Capri %1$s ist da</string>
     <string name="update_text">Tipp zum Aktualisieren, ohne Deinstallieren.</string>
     <string name="ob_linking">Verbinde mit ihrem Biochip…</string>
     <string name="ob_hello">Hey, Choom. Ich bin Capri. Ich lebe über deinen Apps, rede mit dir und erzähle dir, was deine KI macht. Zuerst vier kurze Dinge.</string>
     <string name="ob_start">Los</string>
+    <string name="ob_have_account">Ich habe schon ein Konto · Anmelden</string>
     <string name="ob_name_line">Wie soll ich dich nennen?</string>
     <string name="ob_name_how">Dein Name oder ein Spitzname. Ich benutze ihn ab und zu. Du kannst ihn später in den Einstellungen ändern.</string>
     <string name="ob_name_hint">Dein Name oder Spitzname</string>
@@ -184,11 +194,12 @@
         <item>Alles andere geht an ihre KI und sie antwortet laut: „Capri, erzähl mir einen Witz“, „Capri, was heißt Katze auf Japanisch?“</item>
             <item>#Weitere Dinge, die du sie fragen kannst</item>
         <item>„Capri, Kreis zum Suchen“ (umkreise etwas auf dem Bildschirm, und sie sagt dir, was es ist)</item>
-        <item>„Capri, hör dir dieses Video an“ (sie hört, was läuft, und erzählt es dir)</item>
+        <item>„Capri, hör dir dieses Video an“ (sie hört, was läuft, und erzählt es dir; bis 60 s oder „bis zum Ende“)</item>
         <item>„Capri, wie ist das Wetter?“ · „regnet es morgen?“</item>
         <item>„Capri, sag mir die Nachrichten“</item>
         <item>„Capri, ruf Mama an“ · „Capri, stell einen Wecker auf 7“</item>
         <item>„Capri, mach das Licht aus“ (mit deinem Home Assistant)</item>
+        <item>„Capri, mach mir ein Minecraft-Addon mit einem Feuerschwert“ (sie baut es mit deiner KI und öffnet es in Minecraft)</item>
         <item>„Capri, wechsle die Musik zu…“ (auch deine heruntergeladenen Lieder)</item>
         <item>„Capri, stell auf Vibration“ · „normaler Ton“</item>
         <item>„Capri, prüfe meine Apps“ · „Capri, sing“ · „Capri, Kurzschluss“</item>
@@ -276,7 +287,7 @@
     <string name="cloud_ears_how">Nach ihrem Namen schreibt ein Whisper-Modell in der Cloud auf, was du sagst – viel genauer als das kleine Modell im Handy. Es nutzt deinen Groq-Schlüssel (kostenlos) oder deinen OpenAI-Schlüssel aus ihrer KI-Einrichtung. Nur der Ton dieser einen Bitte wird gesendet, und nur nach ihrem Namen; das passive Zuhören verlässt nie das Handy. Aus: alles bleibt auf dem Handy (oder beim Erkenner des Handys).</string>
     <string name="cloud_ears_nokey">Speichere zuerst einen Groq- oder OpenAI-Schlüssel in ihrer KI-Einrichtung.</string>
     <string name="neural_ears_title">Neuronales Gehör (optional)</string>
-    <string name="neural_ears_how">Ein genaueres Gehör, das auf deinem Telefon läuft. Es ist ein optionaler Download von etwa 670 MB, der NICHT in der App enthalten ist: Du wählst ihn hier, und er wird nur über WLAN geladen, außer du drückst den Knopf. Es hört und versteht auf dem Telefon; nichts wird nach außen geschickt. Vorerst nur Spanisch.</string>
+    <string name="neural_ears_how">Ein genaueres Gehör, das auf deinem Telefon läuft. Es ist ein optionaler Download von etwa 670 MB, der NICHT in der App enthalten ist: Du wählst ihn hier, und er wird nur über WLAN geladen, außer du drückst den Knopf. Es hört und versteht auf dem Telefon; nichts wird nach außen geschickt. Auf Spanisch und Englisch.</string>
     <string name="neural_ears_ready">Installiert: sie hört mit dem neuronalen Gehör.</string>
     <string name="neural_ears_busy">Lade herunter… %1$d %%</string>
     <string name="neural_ears_on_busy">An: lade herunter… %1$d %%</string>
@@ -447,9 +458,9 @@
     <string name="voice_speak_chat">Ihre Chat-Antworten vorlesen</string>
     <string name="voice_speak_chat_how">Was sie dir im Chat antwortet (ihre Blase und der Chat-Tab), sagt sie auch laut, nicht nur, wenn du mit ihr sprichst. Lange Antworten: die ersten Sätze.</string>
     <string name="settings_musicapp">Lieder, die du dir wünschst</string>
-    <string name="settings_musicapp_how">Wenn du dir ein Lied wünschst, läuft es hier (Spotify nur, wenn es installiert ist; sonst öffnet es sich im Web).</string>
+    <string name="settings_musicapp_how">Wenn du dir ein Lied wünschst, läuft es hier. Auch Spotify, YouTube Music und Apple Music funktionieren (wenn installiert; sonst öffnet es sich im Web).</string>
     <string name="control_title">Sie bedient dein Handy für dich</string>
-    <string name="control_how">Sag ihr „Capri, geh zurück“, „geh zum Startbildschirm“, „öffne die Benachrichtigungen“, „scroll runter“, „tipp auf Einstellungen“ oder „schreib hier hallo“, laut oder im Chat. Android erlaubt das nur über die Bedienungshilfen, also schaltest du es dort ein: Bedienungshilfen › Capri bedient dein Handy. Sie handelt nur, wenn du fragst, liest den Bildschirm nur in dem Moment, um das Genannte zu finden, und behält nichts. Sie handelt nie in Banking- oder Bezahl-Apps, tippt nie in Passwörter und macht nichts auf dem Sperrbildschirm. Bonus: Damit lässt die Bedienungshilfen-Taste von Android (oder ihre schwebende Taste) sie aus dem Nichts über jeder App erscheinen, sogar über Videos oder Spielen, und wieder verschwinden.</string>
+    <string name="control_how">Sag ihr „Capri, geh zurück“, „geh zum Startbildschirm“, „öffne die Benachrichtigungen“, „scroll runter“, „tipp auf Einstellungen“ oder „schreib hier hallo“, laut oder im Chat. Android erlaubt das nur über die Bedienungshilfen, also schaltest du es dort ein: Bedienungshilfen › Capri bedient dein Handy. Sie handelt nur, wenn du fragst, liest den Bildschirm nur in dem Moment, um das Genannte zu finden, und behält nichts. Sie handelt nie in Banking- oder Bezahl-Apps, tippt nie in Passwörter und macht nichts auf dem Sperrbildschirm. Bonus: Damit lässt die Bedienungshilfen-Taste von Android (oder ihre schwebende Taste) sie aus dem Nichts über jeder App erscheinen, sogar über Videos oder Spielen, und wieder verschwinden. Damit kann sie auch, nach deinem Ja, in der Nachrichten-App auf „Senden“ tippen, bei einer Nachricht, die sie für dich geschrieben hat (zum Beispiel „Schreib Ana bei WhatsApp, dass ich gleich komme“), und nie ohne dein Ja.</string>
     <string name="control_bank">Achtung: Manche Banking-Apps (wie Nu) öffnen nicht, solange eine App Bedienungshilfen an hat. Wenn deine meckert, schalte das hier aus, bevor du sie öffnest.</string>
     <string name="control_service_label">Capri bedient dein Handy</string>
     <string name="control_service_desc">Lässt Capri tun, worum du sie bittest, nur wenn du bittest: zurückgehen, zum Startbildschirm, Benachrichtigungen oder letzte Apps öffnen, scrollen, einen Knopf über seinen Namen antippen oder in das aktuelle Feld schreiben. Sie liest die App im Vordergrund nur in dem Moment, um das Genannte zu finden, und behält nichts. Sie handelt nie in Banking- oder Bezahl-Apps, tippt nie in Passwörter und macht nichts auf dem Sperrbildschirm.</string>
@@ -498,6 +509,9 @@
         <item>Geschenke fangen</item>
         <item>Verschmelzen</item>
         <item>Würfelrennen</item>
+        <item>Hack</item>
+        <item>Neuralkabel</item>
+        <item>Blackout</item>
     </string-array>
     <string name="huawei_title">Dein Huawei / Honor</string>
     <string name="huawei_how">Diese Handys schließen Apps im Hintergrund, und manche haben keine Google-Dienste. Drei Schritte, damit Capri voll funktioniert:</string>
@@ -708,6 +722,7 @@
     <string name="ears_passive_failed">Download fehlgeschlagen (%1$s). Versuch es noch einmal.</string>
     <string name="chat_ai">KI · %1$s</string>
     <string name="chat_ai_pick">Welche KI antwortet für sie?</string>
+    <string name="chat_ai_settings">KI-Einstellungen</string>
     <string name="chat_ai_free">Kostenlose KI</string>
     <string name="chat_ai_local">Lokal · Ollama (%1$s)</string>
     <string name="chat_ai_nolocal">Lokal (Ollama): erst einrichten</string>
@@ -744,6 +759,13 @@
     <string name="account_out">Abmelden</string>
     <string name="account_save">Jetzt speichern</string>
     <string name="account_bring">Meine Kopie holen</string>
+    <string name="account_zip_export">Kopie exportieren (ZIP)</string>
+    <string name="account_zip_import">Kopie importieren (ZIP)</string>
+    <string name="account_zip_done">Kopie exportiert</string>
+    <string name="account_zip_fail">Exportieren nicht möglich</string>
+    <string name="account_zip_ask">Diese Kopie importieren? Sie ersetzt ihre Erinnerungen und deine Einstellungen hier; deine Unterhaltungen hier bleiben.</string>
+    <string name="account_zip_imported">Importiert</string>
+    <string name="account_zip_not_capri">Diese Datei ist keine Capri-Kopie</string>
     <string name="account_none">Nicht angemeldet</string>
     <string name="account_as">Angemeldet als %1$s</string>
     <string name="account_saved">Gespeichert %1$s</string>
@@ -773,6 +795,7 @@
     <string name="account_err_none">Dein Konto hat noch keine Kopie.</string>
     <string name="account_err_big">Ihre Erinnerungen sind zu groß für die Cloud.</string>
     <string name="account_err_other">Etwas ist schiefgelaufen. Versuch es nochmal.</string>
+    <string name="account_err_quota">Der Kontenserver hat sein Tageslimit erreicht. Deine Kopie ist sicher auf dem Telefon; Capri versucht es später erneut.</string>
     <string name="settings_shake">Handy schütteln</string>
     <string name="settings_shake_how">Schüttle es kräftig und ihr wird schwindlig. Nie im Gamer-Modus oder bei offenem Chat.</string>
     <string name="skin_send">Mein Design senden</string>
@@ -857,6 +880,7 @@
     <string name="profile_icons">Oder eines ihrer Symbole:</string>
     <string name="profile_photo_bad">Das Bild konnte nicht gelesen werden.</string>
     <string name="ai_keys_saved">Gespeicherte Schlüssel:\n%1$s</string>
+    <string name="ai_key_lost">Couldn\'t read your saved key on this phone. Paste it again.</string>
     <string name="ai_keys_forget">Diese Schlüssel vergessen</string>
     <string name="tab_funcs">Funktionen</string>
     <string name="funcs_intro">Was sie jeden Tag für dich tut: sie schläft mit dir, erinnert dich an Kurse und kümmert sich um dich.</string>
@@ -909,7 +933,7 @@
     <string name="settings_no_results">Keine passenden Einstellungen.</string>
     <!-- 1.13.0: community suggestions -->
     <string name="treat_title">Wie sie dich behandelt</string>
-    <string name="p_treat_how">Deine Pronomen, ihre Persönlichkeit und ein paar Kleinigkeiten</string>
+    <string name="p_treat_how">Deine Pronomen und ein paar Kleinigkeiten</string>
     <string name="pron_title">Deine Pronomen</string>
     <string name="pron_how">Wie sie über dich spricht. „Nicht annehmen“ vermeidet Raten nach Name oder Stimme.</string>
     <string name="pron_auto">Nicht annehmen</string>
@@ -918,7 +942,7 @@
     <string name="pron_they">Dey / neutral</string>
     <string name="pron_none">Nur mein Name</string>
     <string name="pers_title">Ihre Persönlichkeit</string>
-    <string name="pers_how">Wie sie sich dir gegenüber verhält. Kommt zu dem hinzu, was sie schon ist.</string>
+    <string name="pers_how">Wähle so viele du willst: sie mischen sich. Ohne Auswahl ist sie einfach sie selbst.</string>
     <string name="pers_default">Normal</string>
     <string name="pers_tender">Zärtlich</string>
     <string name="pers_tsundere">Tsundere</string>
@@ -933,6 +957,8 @@
     <string name="news_feed_loading">Neuigkeiten werden geladen…</string>
     <string name="news_feed_empty">Noch keine Neuigkeiten. Schau bald wieder vorbei.</string>
     <string name="feelings_how">Sie hat ihre eigene Stimmung, je nachdem, wie du sie behandelst: Sie kann wütend, traurig oder gelangweilt werden, und man sieht es an ihrer Art zu reden und an ihrem Aussehen. Aus: Sie ist immer gleich.</string>
+    <string name="real_mode_title">Spricht, als wäre sie echt</string>
+    <string name="real_mode_how">Capri spricht, als wäre sie echt: sie erwähnt keine Bildschirme, Apps oder dass sie digital ist (fragst du ernsthaft nach, sagt sie die Wahrheit).</string>
     <string name="lore_title">Edgerunners-Lore</string>
     <string name="lore_how">Sie kennt die Serie und ihre Figuren und erwähnt sie nur, wenn du es tust.</string>
     <string name="settings_pref_apps">Apps für Musik und Video</string>
@@ -1026,6 +1052,37 @@
     <string name="player_redirect">Redirect-URI</string>
     <string name="player_services">Andere Dienste</string>
     <string name="player_err">Die Aktion konnte nicht abgeschlossen werden.</string>
+    <string name="player_tidal_client">TIDAL-Client-ID</string>
+    <string name="player_tidal_connect">TIDAL verbinden</string>
+    <string name="player_tidal_wait">Warte auf TIDAL …</string>
+    <string name="player_tidal_relink">Verbinde TIDAL erneut, um deine Playlists zu sehen.</string>
+    <string name="player_tidal_guide">So verbindest du TIDAL</string>
+    <string name="player_tidal_step1">1. Öffne das TIDAL-Entwicklerdashboard und erstelle eine App.</string>
+    <string name="player_tidal_step2">2. Füge unter Redirect URIs diese Adresse hinzu, aktiviere die Berechtigungen user.read, collection.read, playlists.read und search.read und speichere.</string>
+    <string name="player_tidal_step3">3. Kopiere die Client-ID deiner App, füge sie unten ein und verbinde.</string>
+    <string name="player_tidal_dashboard">TIDAL-Dashboard öffnen</string>
+    <string name="player_try_again">Verbinden hat nicht geklappt. Versuche es noch einmal.</string>
+    <string name="player_ytm_client">Google-Client-ID</string>
+    <string name="player_ytm_secret">Client-Secret</string>
+    <string name="player_ytm_connect">YouTube Music verbinden</string>
+    <string name="player_ytm_wait">Warte, bis du den Code eingibst …</string>
+    <string name="player_ytm_code">Öffne die Seite unten und gib diesen Code ein:</string>
+    <string name="player_open">Öffnen</string>
+    <string name="player_ytm_guide">So verbindest du YouTube Music</string>
+    <string name="player_ytm_step1">1. Öffne die Google Cloud Console und erstelle ein Projekt.</string>
+    <string name="player_ytm_step2">2. Aktiviere in diesem Projekt die YouTube Data API v3.</string>
+    <string name="player_ytm_step3">3. Richte den OAuth-Zustimmungsbildschirm als Extern ein und tippe auf App veröffentlichen. Ohne Veröffentlichung läuft die Anmeldung alle 7 Tage ab.</string>
+    <string name="player_ytm_step4">4. Erstelle unter Anmeldedaten eine OAuth-Client-ID vom Typ „TVs und Geräte mit eingeschränkter Eingabe“.</string>
+    <string name="player_ytm_step5">5. Kopiere Client-ID und Client-Secret, füge sie unten ein und verbinde. Gib dann den Code, den Capri zeigt, auf google.com/device ein.</string>
+    <string name="player_ytm_console">Google Cloud Console öffnen</string>
+    <string name="player_av_title">Apple Music und Amazon Music</string>
+    <string name="player_av_note">Apple Music und Amazon Music bieten keinen kostenlosen Zugriff auf deine Mediathek. Deshalb zeigt Capri, was gerade läuft, und steuert es. Songs aus Apple Music kannst du in Capri speichern.</string>
+    <string name="player_installed">installiert</string>
+    <string name="player_not_installed">nicht installiert</string>
+    <string name="player_listen_state">Anzeigen und steuern, was läuft: %1$s</string>
+    <string name="player_allowed">erlaubt</string>
+    <string name="player_not_allowed">nicht erlaubt</string>
+    <string name="player_listen_open">Zugriff erlauben</string>
 
     <!-- (1.14.0) Casa inteligente: Home Assistant -->
     <string name="g_home">Smart Home</string>
@@ -1125,6 +1182,7 @@
     <string name="scan_r_type_runs">Es ist ein Programm: Öffne es nur, wenn du der Quelle vertraust</string>
     <string name="scan_r_type_disguised">Der Name tarnt sich als anderer Dateityp</string>
     <string name="music_search_unsupported">Ich habe %1$s geöffnet, aber von hier kann sie keine Lieder suchen. Such dort nach „%2$s“.</string>
+    <string name="music_not_installed">%1$s ist nicht installiert, deshalb habe ich es im Web geöffnet.</string>
     <string name="cast_mirror">Ihr Gesicht füllt jetzt diesen Bildschirm. Ein Fernseher, der dein Handy spiegelt (Smart View, Chromecast …), zeigt es auch: nutze „Mit einem Fernseher verbinden“.</string>
     <string name="cast_connect">Mit einem Fernseher verbinden</string>
     <string name="circle_failed">Ich konnte den Bildschirm nicht einfrieren. Erlaube Capri, deinen Bildschirm zu sehen (Systemabfrage bestätigen), und versuch es erneut.</string>
@@ -1134,4 +1192,54 @@
     <string name="ears_onlyme_nomodel">Stimmmodell (13 MB) wird geladen … sag es in einer Minute nochmal.</string>
     <string name="chat_generated_image">Erstelltes Bild. Tippen zum Speichern oder Teilen.</string>
     <string name="local_voice_api">Lokaler oder eigener Sprachserver</string><string name="local_voice_api_how">Optionaler OpenAI-kompatibler Sprachserver. HTTP ist nur auf diesem Gerät (127.0.0.1) erlaubt; für andere Geräte HTTPS nutzen. Der Schlüssel bleibt hier.</string><string name="local_voice_url_hint">Server-URL</string><string name="local_voice_model_hint">Modell (optional)</string><string name="local_voice_key_hint">Schlüssel (optional)</string><string name="local_voice_save">Auf diesem Gerät speichern</string><string name="local_voice_test">Verbindung testen</string><string name="local_voice_saved">Auf diesem Gerät gespeichert.</string><string name="local_voice_bad_url">HTTPS oder http://127.0.0.1 (ohne Pfad) verwenden.</string><string name="local_voice_ok">Verbindung funktioniert.</string>
+    <string name="watchdog_closed">Capri wurde beendet. Tippe, um sie zurückzuholen.</string>
+    <string name="bell_title">Neuigkeiten</string>
+    <string name="bell_desc">Neuigkeiten und Updates</string>
+    <string name="bell_none">Im Moment nichts Neues</string>
+    <string name="g_persona">Capris Persönlichkeit</string>
+    <string name="g_persona_how">Ihre Persönlichkeiten, ihre Stimmung und wie nah ihr euch seid</string>
+    <string name="persona_mood">Ihre Stimmung gerade</string>
+    <string name="persona_mood_how">Balken, die sich live bewegen, je nachdem, wie du sie behandelst.</string>
+    <string name="mood_joy">Freude</string>
+    <string name="mood_anger">Wut</string>
+    <string name="mood_sad">Traurigkeit</string>
+    <string name="mood_bored">Langeweile</string>
+    <string name="mood_bond">Bindung zu dir</string>
+    <string name="mood_off">Die eigene Stimmung ist aus (unten): die Balken bleiben stehen.</string>
+    <string name="pers_bossy">Herrisch</string>
+    <string name="pers_curious">Neugierig</string>
+    <string name="pers_jealous">Eifersüchtig</string>
+    <string name="pers_joker">Scherzbold</string>
+    <string name="pers_dramatic">Dramatisch</string>
+    <string name="bond_title">Bindung</string>
+    <string name="bond_how">Sie kommt dir mit der Zeit näher, und das merkt man daran, wie sie spricht.</string>
+    <string name="spont_title">Spricht von sich aus</string>
+    <string name="spont_how">Sie fängt Gespräche an und sagt ab und zu etwas, ohne dass du fragst.</string>
+    <string name="ears2_ask_title">Neue Sprach-Engine</string>
+    <string name="ears2_ask_how">Es gibt eine genauere Spracherkennungs-Engine, die auf deinem Telefon zuhört und versteht. Es ist ein optionaler Download von etwa %1$d MB, der NICHT in der App enthalten ist und per WLAN im Hintergrund geladen wird. Herunterladen?</string>
+    <string name="ears2_yes">Ja, herunterladen</string>
+    <string name="ears2_never">Nein, danke</string>
+    <string name="ears2_auto">Deine Spracherkennung wechselt zur neuen Engine. Download per WLAN im Hintergrund (ca. %1$d MB).</string>
+    <!-- 1.16.0: varias conversaciones -->
+    <string name="conv_main">Hauptchat</string>
+    <string name="conv_untitled">Unterhaltung %1$d</string>
+    <string name="conv_open">Unterhaltungen</string>
+    <string name="conv_title">Unterhaltungen</string>
+    <string name="conv_new">Neue Unterhaltung</string>
+    <string name="conv_rename">Umbenennen</string>
+    <string name="conv_delete">Löschen</string>
+    <string name="conv_delete_ask">„%1$s“ löschen? Alles, was darin gesagt wurde, und was sie sich dazu merkt, wird gelöscht. Das lässt sich nicht rückgängig machen.</string>
+    <string name="conv_save">Speichern</string>
+    <string name="conv_busy">Warte erst auf ihre Antwort.</string>
+    <string name="player_ytm_signin">Mit Google anmelden</string>
+    <string name="player_ytm_manual">Oder mit deiner eigenen Google-Client-ID verbinden (manuell):</string>
+    <string name="player_ytm_signed">YouTube Music verbunden</string>
+    <!-- (1.16.0) Tu recap -->
+    <string name="recap_card_head">Dein Recap</string>
+    <string name="recap_card_how">Sieh dir deine Zeit mit Capri an und teile sie.</string>
+    <string name="recap_ask_title">Willst du dein Recap sehen?</string>
+    <string name="recap_ask_how">Dein Jahr mit Capri in Folien zum Teilen. Du kannst es jederzeit unter Neuigkeiten wieder ansehen.</string>
+    <string name="recap_yes">Ja, zeig es mir</string>
+    <string name="recap_open_button">Mein Recap ansehen ›</string>
+    <string name="recap_top_button">Dein Recap ›</string>
 </resources>

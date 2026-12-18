@@ -148,7 +148,7 @@ export function streaming({ cfg, setConfig }) {
   async function tick() {
     const c = cfg();
     if (!c.streaming || busy || look?.looking || document.hidden || Date.now() < next || chat.open) return;
-    if (look && c.provider === 'pollinations' && Date.now() - look.lastAt < 45000) return;
+    if (look && c.provider === 'pollinations' && Date.now() - look.lastAt < 20000) return;
     if (c.streamUrl && !tiktokUser(c.streamUrl)) {
       if (look) look.nextAt = Date.now() + 60000;
       busy = true;
@@ -167,7 +167,7 @@ export function streaming({ cfg, setConfig }) {
     busy = true;
     next = Date.now() + lookInterval(c.streamIntervalSec, c.provider, 45);
     try {
-      const snap = await window.host.lookSnap();
+      const snap = await window.host.lookSnap({ auto: true });
       if (!snap?.ok || snap.id === 'blind') return;
       if (look) look.lastAt = Date.now();
       const res = await window.host.lookSay({

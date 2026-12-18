@@ -167,7 +167,7 @@ export function iconMode({ cfg, onConfig, setConfig }) {
   // ---------- a word now and then, as she would out of her chip ----------
   let nextWord = Date.now() + rand(3, 6) * 60000;
   setInterval(() => {
-    if (!talking() || document.hidden || cfg().gamer) return;
+    if (!talking() || document.hidden || cfg().gamer || dev.focus?.on()) return; // (not during a focus block, Agenda.kt)
     if (Date.now() < nextWord) return;
     if (panel.current || chat?.open || guide?.running || look?.looking) return;
     nextWord = Date.now() + rand(5, 10) * 60000;

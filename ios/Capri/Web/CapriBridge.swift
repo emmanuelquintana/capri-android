@@ -36,6 +36,7 @@ final class CapriBridge: NSObject, WKScriptMessageHandler {
         registerMoreHandlers(bridge)
         registerAppChatHandlers(bridge)
         registerShareHandlers(bridge)
+        RecapPage.registerBridge(bridge) // (1.16.0) Tu recap: «recap:bump» antes de los no soportados
         registerUnsupportedHandlers(bridge)
         return bridge
     }

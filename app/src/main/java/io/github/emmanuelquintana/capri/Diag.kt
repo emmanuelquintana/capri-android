@@ -35,6 +35,19 @@ object Diag {
                 val trace = android.util.Log.getStackTraceString(e).lines().take(25).joinToString("\n")
                 file?.appendText("${time.format(Date())} E crash in ${t.name}: $trace\n")
             }
+            // (1.15, «se cierra sola después de un rato») an error in one of her background threads (a download, her ears,
+            // a voice) used to take the whole app down with it. Now that thread just ends, it's written in the log, and
+            // she stays; only the main thread's crashes still close the app (nothing sensible to do then).
+            if (t !== android.os.Looper.getMainLooper().thread) {
+                runCatching {
+                    if (e is OutOfMemoryError) {
+                        io.github.emmanuelquintana.capri.ears2.EngineCache.releaseAll()
+                        CapriNeural.release("oom")
+                    }
+                }
+                add("E", "thread ${t.name} ended by an error, she stays: ${e.javaClass.simpleName} ${e.message}")
+                return@setDefaultUncaughtExceptionHandler
+            }
             before?.uncaughtException(t, e)
         }
     }

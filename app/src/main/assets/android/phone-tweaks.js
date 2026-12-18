@@ -142,17 +142,6 @@ export function tweak({ cfg, onConfig }) {
       it: ['Fammi pensare…', 'Sto ancora pensando… quasi fatto.'],
     };
     // the free AI lets each phone have one answer every 45 seconds: said plainly
-    const FREE = {
-      es: ['Déjame pensarlo…', 'La IA gratis solo me deja contestar una vez cada 45 segundos… ya casi. Con una clave gratis de Gemini respondo al instante.'],
-      en: ['Let me think…', 'The free AI only lets me answer once every 45 seconds… almost there. With a free Gemini key I answer right away.'],
-      fr: ['Laisse-moi réfléchir…', 'L’IA gratuite ne me laisse répondre qu’une fois toutes les 45 secondes… presque. Avec une clé Gemini gratuite, je réponds tout de suite.'],
-      pt: ['Deixa eu pensar…', 'A IA grátis só me deixa responder uma vez a cada 45 segundos… quase lá. Com uma chave grátis do Gemini eu respondo na hora.'],
-      ru: ['Дай подумать…', 'Бесплатный ИИ даёт мне отвечать раз в 45 секунд… почти всё. С бесплатным ключом Gemini я отвечаю сразу.'],
-      vi: ['Để mình nghĩ…', 'AI miễn phí chỉ cho mình trả lời mỗi 45 giây… sắp xong rồi. Với khóa Gemini miễn phí mình trả lời ngay.'],
-      ja: ['ちょっと考えさせて…', '無料AIは45秒に1回しか答えさせてくれないの…もうすぐだよ。無料のGeminiキーがあればすぐ答えられるよ。'],
-      de: ['Lass mich nachdenken…', 'Die kostenlose KI lässt mich nur alle 45 Sekunden antworten… gleich geschafft. Mit einem kostenlosen Gemini-Schlüssel antworte ich sofort.'],
-      it: ['Fammi pensare…', 'L’IA gratuita mi fa rispondere solo una volta ogni 45 secondi… quasi fatto. Con una chiave Gemini gratuita rispondo subito.'],
-    };
     const send = chat.send.bind(chat);
     chat.send = (text) => {
       // "modo gamer" typed to her: on (or off, "sin modo gamer" / "quita el modo gamer")
@@ -170,7 +159,7 @@ export function tweak({ cfg, onConfig }) {
         window.host.setConfig({ icon: !iconOff(text) });
         return Promise.resolve();
       }
-      const words = cfg().provider === 'pollinations' ? FREE : THINKING;
+      const words = THINKING; // (1.16.2) the free AI answers in seconds now: no «once every 45 s» line
       const lines = words[dev.brain?.lang] || words.en;
       const timers = [6000, 20000].map((ms, i) => setTimeout(() => {
         if (chat.turn && !chat.answer && !chat.agent) chat.panel.stream(lines[i]);

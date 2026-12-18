@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekly_channel">Tuần của bạn với Capri</string>
+    <string name="weekly_title">Tuần của bạn</string>
+    <string name="weekly_notice_title">Tuần của bạn với Capri</string>
+    <string name="weekly_how">7 ngày gần nhất, chỉ trên điện thoại này: giấc ngủ, số lần mở khóa zen, sự tập trung và chuỗi ngày của bạn. Mỗi Chủ nhật lúc 20 giờ tôi sẽ kể cho bạn nghe.</string>
+    <string name="weekly_remind">Nhắc tôi mỗi Chủ nhật</string>
+    <string name="weekly_sleep_avg">Giấc ngủ trung bình: %1$s giờ</string>
+    <string name="weekly_sleep_none">Tuần này chưa ghi nhận đêm nào.</string>
+    <string name="weekly_sleep_best">Đêm tốt nhất: %1$s giờ · tệ nhất: %2$s giờ</string>
+    <string name="weekly_zen_line">Mở khóa: %1$d (trung bình %2$s mỗi ngày) · phiên zen sạch: %3$d/%4$d</string>
+    <string name="weekly_focus_line">Tập trung: %1$d phút · hoạt động đã xong: %2$d · ngày hoạt động: %3$d/7</string>
+    <string name="weekly_kind_min">%1$s: %2$d phút</string>
+    <string name="weekly_bars_title">Tập trung mỗi ngày (phút)</string>
+    <string name="weekly_streaks_title">Chuỗi ngày</string>
+    <string name="weekly_k_act">Hoạt động</string>
+    <string name="weekly_k_sleep">Ngủ từ 7 giờ</string>
+    <string name="weekly_k_zen">Zen sạch</string>
+    <string name="weekly_streak_row">🔥 %1$s: %2$s (kỷ lục: %3$s)</string>
+    <string name="weekly_good">Tuần này bạn ngủ trung bình %1$s giờ, tập trung %2$d phút, chuỗi của bạn: %3$s. Nhịp rất tốt, choom!</string>
+    <string name="weekly_normal">Tuần này bạn ngủ trung bình %1$s giờ, tập trung %2$d phút, chuỗi của bạn: %3$s. Vẫn ổn nhé.</string>
+    <string name="weekly_low">Tuần này bạn ngủ trung bình %1$s giờ, tập trung %2$d phút, chuỗi của bạn: %3$s. Tuần yên ắng; mai mình bắt đầu lại.</string>
+    <string name="weekly_nonight">Tuần này chưa ghi nhận đêm nào. Bạn tập trung %1$d phút, chuỗi của bạn: %2$s.</string>
+    <plurals name="weekly_days">
+        <item quantity="other">%d ngày</item>
+    </plurals>
+</resources>

@@ -131,6 +131,7 @@ class ClosetActivity : Activity() {
             val cfg = runCatching { JSONObject(Store(this@ClosetActivity).read(Store.CONFIG) ?: "{}") }.getOrElse { JSONObject() }
             val out = JSONObject().put("appLang", Lang.current(this@ClosetActivity))
                 .put("motion", cfg.optString("motion", "auto"))
+                .put("lite", Perf.lite(this@ClosetActivity)) // (1.16) modo ligero: the store's pull keeps its moves short
             cfg.optJSONObject("look")?.let { out.put("look", it) }
             cfg.optJSONArray("unlocked")?.let { out.put("unlocked", it) }
             return out.toString()

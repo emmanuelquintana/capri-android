@@ -1,0 +1,83 @@
+/* Tu recap (1.16.1): Stories in 9:16. Her palette: yellow, pink, ink. Her animations (recap-anim.js), no frames. Still for reduced motion (html[data-motion=off]). */
+html, body { margin: 0; height: 100%; background: #0d0c09; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+body { font-family: var(--font-display, 'Chakra Petch', sans-serif); color: #f3f2e9; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.recap { position: fixed; inset: 0; background: #0d0c09; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+
+/* the progress bars, one per slide (Stories) */
+.bars { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 5px; z-index: 5; }
+.bars .bar { flex: 1; height: 4px; background: rgba(243, 242, 233, 0.28); overflow: hidden; }
+.bars .bar i { display: block; height: 100%; width: 0; background: #fcee08; }
+
+.top { position: absolute; top: 30px; left: 16px; right: 12px; display: flex; align-items: center; justify-content: space-between; z-index: 5; }
+.brand { font-family: var(--font-mono, monospace); font-size: 12px; letter-spacing: 0.2em; color: #fcee08; }
+.tools { display: flex; gap: 8px; }
+.tool { width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid rgba(243, 242, 233, 0.6); background: rgba(13, 12, 9, 0.55); font-size: 18px; color: #f3f2e9; }
+.tool:focus-visible, .btn:focus-visible { outline: 3px solid #02f0ff; outline-offset: 2px; }
+
+/* the slides */
+.stage { position: absolute; inset: 0; }
+.slide {
+  position: absolute; inset: 0; box-sizing: border-box; padding: 110px 26px 96px;
+  display: flex; flex-direction: column; justify-content: center; gap: 16px; text-align: left;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(252, 238, 8, 0.7), transparent 62%),
+    linear-gradient(180deg, #ff3b7f 0%, #5b0d3c 55%, #0d0c09 100%);
+  animation: rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  overflow-y: auto;
+}
+.slide--persona { background: radial-gradient(120% 60% at 50% 0%, rgba(2, 240, 255, 0.6), transparent 62%), linear-gradient(180deg, #2b1cff 0%, #1b0d4a 55%, #0d0c09 100%); }
+.slide--share { justify-content: flex-start; }
+.slide__anim { flex: none; align-self: center; height: 40vh; max-height: 400px; width: auto; margin: 0 0 4px; }
+.slide__anim canvas { display: block; width: 100%; height: 100%; }
+.slide__mute { margin: 0; align-self: flex-start; padding: 6px 10px; font-size: 14px; line-height: 1.3; color: #fcee08; background: rgba(13, 12, 9, 0.6); }
+.slide__head { margin: 0; font-size: clamp(34px, 9.5vw, 52px); line-height: 1.08; font-weight: 700; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
+.slide__head .num { color: #fcee08; font-variant-numeric: tabular-nums; }
+.slide__name { margin: 0; font-size: 20px; color: #fcee08; letter-spacing: 0.04em; }
+.slide__sub { margin: 0; font-size: 19px; line-height: 1.3; color: #f3f2e9; opacity: 0.92; }
+.slide__say { margin: 8px 0 0; padding: 12px 14px; border-left: 3px solid #fcee08; font-size: 17px; line-height: 1.35; background: rgba(13, 12, 9, 0.4); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* share */
+.share { display: flex; flex-direction: column; gap: 14px; }
+.share__card { width: 100%; max-width: 330px; align-self: center; aspect-ratio: 9 / 16; object-fit: contain; }
+.share__reminder { margin: 0; padding: 12px 14px; background: #fcee08; color: #0d0c09; font-size: 16px; line-height: 1.3; font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { border: 2px solid #f3f2e9; background: rgba(13, 12, 9, 0.55); padding: 11px 14px; font-size: 15px; letter-spacing: 0.02em; }
+.btn--main { background: #fcee08; color: #0d0c09; border-color: #fcee08; font-weight: 700; }
+.btn--ghost { border-color: rgba(243, 242, 233, 0.45); font-size: 14px; }
+.share__targets .btn { flex: 1 1 42%; }
+
+/* growth: «Cómo hemos crecido» */
+.growth { position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: 100px 22px 48px; background: #0d0c09; z-index: 4; }
+.growth__head { margin: 0 0 6px; font-size: 26px; line-height: 1.15; font-weight: 700; }
+.growth__now { margin: 0 0 22px; font-family: var(--font-mono, monospace); font-size: 12px; letter-spacing: 0.12em; color: #fcee08; text-transform: uppercase; }
+.tl { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid #fcee08; }
+.tl__item { position: relative; margin: 0 0 18px; padding-left: 6px; opacity: 1; }
+.tl__item .tl__ico { position: absolute; left: -33px; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; background: #0d0c09; border: 2px solid #fcee08; font-size: 14px; }
+.tl__v { font-family: var(--font-mono, monospace); font-size: 12px; letter-spacing: 0.1em; color: #fcee08; }
+.tl__t { margin: 3px 0 0; font-size: 17px; line-height: 1.3; }
+.growth__next { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(243, 242, 233, 0.2); }
+.growth__next h2 { margin: 0 0 10px; font-size: 20px; }
+.growth__back { margin-bottom: 18px; }
+.reveal { opacity: 0; transform: translateY(10px); animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* the reminder to tag Emma, before you share (once; on the share slide always) */
+.notice { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: rgba(13, 12, 9, 0.84); }
+.notice__card { width: min(100%, 380px); padding: 20px; background: #0d0c09; border: 2px solid #fcee08; box-shadow: 8px 8px 0 #ff3b7f; display: flex; flex-direction: column; gap: 12px; }
+.notice__card h2 { margin: 0; font-size: 22px; color: #fcee08; }
+.notice__card p { margin: 0; font-size: 17px; line-height: 1.35; }
+/* (1.16.3) «¿Cómo te llamo?»: the name's field */
+.field { width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; font-size: 20px; color: #f3f2e9; background: rgba(243, 242, 233, 0.08); border: 2px solid #fcee08; border-radius: 0; }
+.field::placeholder { color: rgba(243, 242, 233, 0.5); }
+.field:focus-visible { outline: 3px solid #02f0ff; outline-offset: 2px; }
+
+.toast { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 10; padding: 10px 16px; background: #fcee08; color: #0d0c09; font-weight: 700; font-size: 15px; max-width: 86%; text-align: center; }
+
+/* still for «reducir movimiento» (Ajustes › Movimiento, or the system's): values at once, no bobbing or rising */
+html[data-motion='off'] .slide, html[data-motion='off'] .reveal { animation: none; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .slide, .reveal { animation: none; opacity: 1; transform: none; }
+}

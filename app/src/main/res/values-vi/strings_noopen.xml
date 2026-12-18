@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ajustes › «Que Capri no abra su app sola» (CapriSettings.quietApp, MainActivity treat section) -->
+    <string name="noopen_title">Capri không tự mở ứng dụng của cô ấy</string>
+    <string name="noopen_how">Bật: cô ấy không bao giờ tự đưa ứng dụng lên trước màn hình. Chỉ khi bạn mở ứng dụng, nhấn vào thông báo của cô ấy, hoặc nhờ cô ấy làm việc cần ngay lúc đó (như danh bạ). Tắt: thỉnh thoảng cô ấy có thể tự mở lại ứng dụng.</string>
+</resources>

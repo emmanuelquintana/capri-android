@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject private var cfg = AppConfig.shared
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         HudScreen {
@@ -25,15 +26,24 @@ struct SettingsView: View {
 
                     // Mismo orden que el menú de Ajustes de Android.
                     VStack(spacing: 10) {
+                        // Lo primero del menú: sus tutoriales (TikTok), igual que el botón 🎬 del chat.
+                        Button {
+                            openURL(Tutorials.url)
+                        } label: {
+                            HudSettingsEntry(title: "Tutoriales",
+                                             how: "Tutoriales de Capri en TikTok: cómo sacarle partido.",
+                                             icon: "movieclapper", color: Hud.red)
+                        }
+                        .buttonStyle(.plain)
                         link("Ajustes de voz",
                              how: "Su voz: bajarla, sus motores para respuestas nuevas (cada uno se añade o se quita, más o menos fiel), sus frases, sus oídos y la voz del teléfono.",
-                             icon: "mic.fill", color: Hud.mane, to: VoiceSettingsView())
+                             icon: "mic", color: Hud.mane, to: VoiceSettingsView())
                         link("Reproductor",
                              how: "Conecta Spotify y elige cómo suena la música.",
                              icon: "music.note", color: Hud.cyan, to: PlayerSettingsView())
                         link("Permisos",
                              how: "Lo que puede hacer en tu teléfono, y qué hacer si una app de banco se queja.",
-                             icon: "checkmark.shield.fill", color: Hud.green, to: PermissionsSettingsView())
+                             icon: "checkmark.shield", color: Hud.green, to: PermissionsSettingsView())
                         link("Idioma y su IA",
                              how: "El idioma de la app y el suyo, y qué IA te contesta.",
                              icon: "globe", color: Hud.cyan, to: AILanguageSettingsView())
@@ -54,25 +64,29 @@ struct SettingsView: View {
                              icon: "sparkles", color: Hud.mane, to: HerSettingsView())
                         link("Pantalla",
                              how: "Lo que ve en tu pantalla y su píldora junto a la hora.",
-                             icon: "eye.fill", color: Hud.green, to: ScreenSettingsView())
+                             icon: "eye", color: Hud.green, to: ScreenSettingsView())
                         link("Modos",
                              how: "Modo gamer, sus consejos mientras juegas y el modo streaming.",
-                             icon: "gamecontroller.fill", color: Hud.green, to: ModesSettingsView())
+                             icon: "gamecontroller", color: Hud.green, to: ModesSettingsView())
+                        // (1.16.0) los temas, lo que te importa y las fuentes de sus noticias
+                        link("Noticias",
+                             how: "Los temas y las fuentes de las noticias que te cuenta",
+                             icon: "newspaper", color: Hud.yellow, to: NewsSettingsView())
                         link("Rendimiento y teléfono",
                              how: "Modo ligero para teléfonos viejos, lo que tu teléfono necesita, estadísticas y la bienvenida.",
                              icon: "iphone", color: Hud.yellow, to: PhoneSettingsView())
                         link("Casa inteligente",
                              how: "Luces, aire, tele y más con tu voz (Home Assistant, Alexa, Google Home)",
-                             icon: "house.fill", color: Hud.cyan, to: HomeSettingsView())
+                             icon: "house", color: Hud.cyan, to: HomeSettingsView())
                         link("Reportar un fallo",
                              how: "Cuéntale a Emma qué pasó, directo a Discord.",
-                             icon: "exclamationmark.triangle.fill", color: Hud.red, to: ReportSettingsView())
+                             icon: "exclamationmark.triangle", color: Hud.red, to: ReportSettingsView())
                     }
 
                     // Extra de iOS: la comunidad sigue enlazada al final.
                     link("Comunidad",
                          how: "Novedades de Capri antes que nadie, ideas, bugs y gente que también la tiene en su teléfono. Ven al Discord y sígueme en TikTok.",
-                         icon: "person.3.fill", color: Hud.red, to: CommunitySettingsView())
+                         icon: "person.3", color: Hud.red, to: CommunitySettingsView())
 
                     DiagnosticsSection()
 

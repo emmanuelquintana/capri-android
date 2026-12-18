@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zen_title">禅モード</string>
+    <string name="zen_how">禅モードは好きなときにオンにしてね。スマホのロックを解除した回数を数えて、避けたいアプリを選んでおくと、開いたときに知らせるよ。オフの間は何も数えないし、何も調べないよ。このスマホの中だけ。</string>
+    <string name="zen_dur_30">30分</string>
+    <string name="zen_dur_60">1時間</string>
+    <string name="zen_dur_120">2時間</string>
+    <string name="zen_dur_none">オフにするまで</string>
+    <string name="zen_off">禅モードをオフ</string>
+    <string name="zen_apps">避けるアプリ（%1$d）</string>
+    <string name="zen_perm">使用状況へのアクセスを許可</string>
+    <string name="zen_perm_how">リストのアプリを開いたときに知らせるには、Androidの「使用状況へのアクセス」（設定にある特別な許可）がCapriに必要だよ。それまでは、ロック解除の回数だけ数えるね。</string>
+    <string name="zen_now_until">%1$sまでオン。ロック解除と起動を数えてるよ。</string>
+    <string name="zen_now">オン。ロック解除と起動を数えてるよ。</string>
+    <string name="zen_off_now">オフ。何も数えてないよ。</string>
+    <string name="zen_history">直近14日：ロック解除 %1$d回・避けたアプリを開いた %2$d回・セッション %3$d回</string>
+    <string name="zen_streak">きれいなセッションの連続：%1$d回</string>
+    <string name="zen_channel">禅モード</string>
+    <string name="zen_pick_title">避けるアプリ</string>
+    <string name="zen_notice_title">禅モード</string>
+    <string name="zen_end_title">禅モード終了</string>
+    <string-array name="zen_veto_lines">
+        <item>%1$sだって？禅モード中だよ、チューム。置いて。</item>
+        <item>あ、また%1$s。禅モードまだ続いてるからね。</item>
+        <item>%1$sを開いたね。責めないよ…数えるだけ。</item>
+        <item>%1$sはリストに入ってるよ。深呼吸して、戻ってきて。</item>
+    </string-array>
+    <string-array name="zen_clean_lines">
+        <item>避けたアプリ0個、ロック解除%1$d回。プリーム、チューム。それが禅だよ。</item>
+        <item>リストのアプリは一つも開かなかったね。えらい（ロック解除%1$d回）。</item>
+        <item>避けたアプリ0個、ロック解除%1$d回。あなたが誇らしいよ。</item>
+    </string-array>
+    <string-array name="zen_dirty_lines">
+        <item>リストのアプリを%1$d回開いたね、ロック解除は%2$d回。次はもっとうまくいくよ。</item>
+        <item>禅モード終了：リストのアプリ%1$d回・ロック解除%2$d回。それでも頑張ったよ。</item>
+        <item>リストのアプリ%1$d回、ロック解除%2$d回。明日はもっときれいにいこう。</item>
+    </string-array>
+</resources>
