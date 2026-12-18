@@ -1310,7 +1310,7 @@ function summon() {
 // Her menu's desktop words, the phone's way (the desktop-only entries are left out of it:
 // looking at your PC's screen, being jealous of other AIs' browser pages)
 // Emma's community: her Discord and her TikTok (also at the end of the app's Ajustes)
-const COMMUNITY = { discord: 'https://discord.gg/hmh783tfn', tiktok: 'https://www.tiktok.com/@emma180516_' };
+const COMMUNITY = { discord: 'https://discord.gg/AeS7ccArY', tiktok: 'https://www.tiktok.com/@emma180516_' };
 const SPONT_LABELS = { es: 'Charlas espontáneas', en: 'Spontaneous chats', fr: 'Discussions spontanées', pt: 'Conversas espontâneas', ru: 'Спонтанные разговоры', vi: 'Trò chuyện ngẫu nhiên', ja: 'ふとした会話', de: 'Spontane Gespräche', it: 'Conversazioni spontanee' };
 
 const PHONE_LABELS = {
