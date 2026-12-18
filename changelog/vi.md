@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.9
+
+- **🛠 Đã sửa lỗi**
+- **AI miễn phí không còn báo «quá bận» vô cớ:** khi một mô hình miễn phí bị đầy, nó coi cả dịch vụ là bận. Giờ nó thử ngay các mô hình miễn phí khác trước khi bỏ cuộc.
+
 ## 1.16.8
 
 - **🛠 Đã sửa lỗi**

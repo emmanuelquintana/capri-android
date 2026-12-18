@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.9
+
+- **🛠️ Errores corregidos**
+- **La IA gratis ya no dice «muy ocupada» por nada:** cuando uno de sus modelos gratis estaba lleno, daba por ocupado todo el servicio. Ahora prueba enseguida los demás modelos gratis antes de rendirse.
+
 ## 1.16.8
 
 - **🛠️ Errores corregidos**

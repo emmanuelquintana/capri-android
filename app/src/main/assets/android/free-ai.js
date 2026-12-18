@@ -71,6 +71,12 @@ function waitSeconds(text) {
 
 function rest(route, status, text) {
   const wait = waitSeconds(text);
+  // (1.16.9) «Free model capacity exhausted — retry shortly»: that ONE model is full right now, not the whole service
+  // (her log: it rested all of BlockRun for 30 s and the other four free models were never tried → «muy ocupada»)
+  if (/capacity (?:exhausted|reached)|model is (?:busy|overloaded)/i.test(text) && !/allowance|retry (?:after|in)\s*\d+\s*s/i.test(text)) {
+    resting.set(`${route.host}|${route.model}`, Date.now() + 45e3);
+    return;
+  }
   if (status === 429 || status === 402 || /rate limit|allowance|free limit/i.test(text)) {
     // the whole service (its limit is per network, every model): as long as it says, 10 min at most
     resting.set(route.host, Date.now() + Math.min((wait || 30) * 1000 + 1000, 10 * 60e3));

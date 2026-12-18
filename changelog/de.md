@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.9
+
+- **🛠 Behobene Fehler**
+- **Die kostenlose KI sagt nicht mehr grundlos «zu beschäftigt»:** War eines ihrer Gratis-Modelle voll, galt der ganze Dienst als belegt. Jetzt probiert sie sofort die anderen Gratis-Modelle, bevor sie aufgibt.
+
 ## 1.16.8
 
 - **🛠 Behobene Fehler**

@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.9
+
+- **🛠 Bugs fixed**
+- **The free AI no longer says «too busy» for nothing:** when one of its free models was full, it treated the whole service as busy. Now it tries the other free models right away before giving up.
+
 ## 1.16.8
 
 - **🛠 Bugs fixed**

@@ -2,6 +2,11 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.9
+
+- **🛠 Errori corretti**
+- **L'IA gratuita non dice più «troppo occupata» per niente:** quando uno dei suoi modelli gratuiti era pieno, considerava occupato l'intero servizio. Ora prova subito gli altri modelli gratuiti prima di arrendersi.
+
 ## 1.16.8
 
 - **🛠 Errori corretti**
