@@ -2,18 +2,14 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
-## 1.16.7
-
-- **🛠 Lỗi đã sửa**
-- **Capri hiểu giọng bạn tốt hơn:** những lệnh bị nhận dạng viết sai («dừng nhạc», «tăng âm lượng», «mở máy ảnh», «mấy giờ rồi»…) giờ được hiểu mà không cần qua AI; «tắt nhạc», «phát tiếp nhạc» và «âm lượng lên/xuống» cũng hoạt động.
-- **«Khôi phục…» không còn thành «nhắc tôi…»:** những từ giống một lệnh nhưng mang nghĩa khác (khôi phục, sửa, nhặt…) được giữ nguyên như bạn nói.
-- **Bị hỏi lại khóa:** nếu dịch vụ AI của bạn chậm trả danh sách mô hình, Capri bắt bạn nhập khóa dù bạn đã có. Giờ cô ấy dùng khóa đó và nếu thật sự lỗi thì sẽ nói lý do.
-
 ## 1.16.6
 
 - **🛠 Đã sửa lỗi**
 - **Trả lời nhanh hơn:** AI miễn phí giờ trả lời nhanh hơn nữa (nếu một AI chậm, AI kế tiếp sẽ thay sau 7 giây), và câu hỏi cần suy nghĩ sẽ đến các mô hình lớn nhất.
 - **Gemini:** câu hỏi đơn giản do Flash-Lite trả lời, câu cần suy nghĩ do mô hình Flash, câu khó do mô hình tốt nhất của khóa bạn (Pro), các mô hình khác làm dự phòng.
+- **Capri hiểu giọng bạn tốt hơn:** những lệnh bị nhận dạng viết sai («dừng nhạc», «tăng âm lượng», «mở máy ảnh», «mấy giờ rồi»…) giờ được hiểu mà không cần qua AI; «tắt nhạc», «phát tiếp nhạc» và «âm lượng lên/xuống» cũng hoạt động.
+- **«Khôi phục…» không còn thành «nhắc tôi…»:** những từ giống một lệnh nhưng mang nghĩa khác (khôi phục, sửa, nhặt…) được giữ nguyên như bạn nói.
+- **Bị hỏi lại khóa:** nếu dịch vụ AI của bạn chậm trả danh sách mô hình, Capri bắt bạn nhập khóa dù bạn đã có. Giờ cô ấy dùng khóa đó và nếu thật sự lỗi thì sẽ nói lý do.
 
 ## 1.16.5
 

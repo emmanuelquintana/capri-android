@@ -2,18 +2,14 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
-## 1.16.7
-
-- **🛠 Bugs fixed**
-- **She understands your voice better:** commands the recognizer wrote badly («stop the music», «volume up», «open the camera», «tell me the time»…) are now understood without going to the AI, and «quiet the music», «turn off the music», «keep playing» and «volume up/down» work too.
-- **«Recover…» no longer becomes «remind me…»:** words that look like a command but mean something else (recover, repair, pick up…) are left as you said them.
-- **Asking for your key again:** if your AI service was slow to give its list of models, Capri sent you to enter the key even though you had it. Now she uses it and, if it really fails, tells you why.
-
 ## 1.16.6
 
 - **🛠 Bugs fixed**
 - **Faster answers:** the free AI now answers even faster (if one is slow, the next takes over after 7 seconds), and questions that need thought go to the biggest models.
 - **Gemini:** simple questions are answered by Flash-Lite, ones that need thought by a Flash model, and hard ones by the best model your key has (Pro), with the others as backup.
+- **She understands your voice better:** commands the recognizer wrote badly («stop the music», «volume up», «open the camera», «tell me the time»…) are now understood without going to the AI, and «quiet the music», «turn off the music», «keep playing» and «volume up/down» work too.
+- **«Recover…» no longer becomes «remind me…»:** words that look like a command but mean something else (recover, repair, pick up…) are left as you said them.
+- **Asking for your key again:** if your AI service was slow to give its list of models, Capri sent you to enter the key even though you had it. Now she uses it and, if it really fails, tells you why.
 
 ## 1.16.5
 
