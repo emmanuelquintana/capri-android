@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.6
+
+- **🛠️ Errores corregidos**
+- **Respuestas más rápidas:** la IA gratis ahora contesta aún más rápido (si una tarda, pasa a la siguiente en 7 segundos), y las preguntas que piden pensar van a los modelos más grandes.
+- **Gemini:** las preguntas sencillas las contesta Flash-Lite, las que piden pensar un modelo Flash y las difíciles el mejor modelo que tu clave tenga (Pro), con los demás de respaldo.
+
 ## 1.16.5
 
 - **🛠️ Errores corregidos**

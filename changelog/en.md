@@ -2,6 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.6
+
+- **🛠 Bugs fixed**
+- **Faster answers:** the free AI now answers even faster (if one is slow, the next takes over after 7 seconds), and questions that need thought go to the biggest models.
+- **Gemini:** simple questions are answered by Flash-Lite, ones that need thought by a Flash model, and hard ones by the best model your key has (Pro), with the others as backup.
+
 ## 1.16.5
 
 - **🛠 Bugs fixed**

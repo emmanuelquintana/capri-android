@@ -2,6 +2,12 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.6
+
+- **🛠 Đã sửa lỗi**
+- **Trả lời nhanh hơn:** AI miễn phí giờ trả lời nhanh hơn nữa (nếu một AI chậm, AI kế tiếp sẽ thay sau 7 giây), và câu hỏi cần suy nghĩ sẽ đến các mô hình lớn nhất.
+- **Gemini:** câu hỏi đơn giản do Flash-Lite trả lời, câu cần suy nghĩ do mô hình Flash, câu khó do mô hình tốt nhất của khóa bạn (Pro), các mô hình khác làm dự phòng.
+
 ## 1.16.5
 
 - **🛠 Lỗi đã sửa**

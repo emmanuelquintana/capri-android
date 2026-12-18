@@ -2,6 +2,12 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.6
+
+- **🛠 Errori corretti**
+- **Risposte più veloci:** l’IA gratuita risponde ancora più in fretta (se una è lenta, subentra la successiva dopo 7 secondi), e le domande che richiedono ragionamento vanno ai modelli più grandi.
+- **Gemini:** le domande semplici le risolve Flash-Lite, quelle che richiedono ragionamento un modello Flash e quelle difficili il miglior modello della tua chiave (Pro), con gli altri di riserva.
+
 ## 1.16.5
 
 - **🛠 Errori corretti**

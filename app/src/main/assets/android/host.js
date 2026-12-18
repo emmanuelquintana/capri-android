@@ -13,6 +13,7 @@ import { chooseMusic } from '../capri/src/renderer/js/music-choice.js';
 import './compat.js'; // (first: what an old WebView lacks, before anything uses it)
 import { call, send, on, emit } from './native.js';
 import { nativeFetch } from './fetch.js';
+import { askWeight, LIGHT, THINK, HEAVY } from './ask-weight.js'; // (1.16.6) how heavy a question is
 import { freeChat, freeSees as freeCanSee, FREE_MODEL, FREE_WARM_URL } from './free-ai.js'; // (1.16.2) «IA gratis»: several free AIs taking turns
 import { load, env, electron } from './cjs.js';
 import './upstream/ollama.js';
@@ -380,6 +381,22 @@ function rankModels(list, provider = cfg.provider) {
   return (usable.length ? usable : list).slice().sort((a, b) => score(a) - score(b));
 }
 
+// (1.16.6, Emma: «preguntas simples para Flash, las complejas con los mejores modelos») Gemini with your own key,
+// no model picked by you: the lightest model that does the job answers first (quick chat: Flash-Lite; needs thought:
+// Flash; heavy: Pro, when your key has it), the others follow as backups when one is out of quota or slow.
+const geminiVer = (m) => Number(/gemini-(\d+(?:\.\d+)?)/.exec(m)?.[1] || 0);
+const geminiFamily = (m) => (/flash-lite/.test(m) ? 'lite' : /flash/.test(m) ? 'flash' : /pro/.test(m) ? 'pro' : 'other');
+function geminiRank(list, weight) {
+  const open = rankModels(list, 'gemini');
+  const order = weight >= HEAVY ? ['pro', 'flash', 'lite'] : weight === THINK ? ['flash', 'lite', 'pro'] : ['lite', 'flash', 'pro'];
+  const score = (m) => {
+    const f = order.indexOf(geminiFamily(m));
+    return (f < 0 ? 9 : f) * 100 - geminiVer(m) * 10 + (/preview|exp|latest/.test(m) ? 5 : 0);
+  };
+  return open.slice().sort((a, b) => score(a) - score(b));
+}
+const geminiAuto = (c) => c.provider === 'gemini' && !c.models?.gemini;
+
 function pickModel(c = cfg) {
   if (!chatModels?.length) return null;
   // (1.16.3) a Gemini Flash kept from before (the slow one, 30-40 s or «high demand»): once, back to the quick Flash-Lite
@@ -514,6 +531,9 @@ function refreshCloud(force = false) {
 // (the free online one is slow on long messages: it gets longer)
 // (1.9.0: 40 → 25 s, and 80 → 60 s for the free one, which holds a message up to 45 s for its turn)
 const FIRST_WORD_MS = 20000; // (1.12.0: 25 → 20 s, "tarda mucho en responder")
+const FIRST_WORD_GEMINI_MS = 10000; // (1.16.6) Flash-Lite/Flash say a first word in 1-3 s: slower than this, the next one
+const FIRST_WORD_FLASH_MS = 18000; // the big Flash can take 30 s on a free key: not for a quick chat
+const FIRST_WORD_PRO_MS = 35000; // Pro thinks first
 const FIRST_WORD_FREE_MS = 60000; // (1.16.2) the free AIs take turns inside it (free-ai.js), and may wait up to 30 s for one to be back
 
 // Models that ran out for now (429: too many asks a minute, or the free quota of the day, as
@@ -626,7 +646,9 @@ async function chatWithFallback(c, messages, sendDelta, signal, streamed) {
 }
 
 async function chatOnce(c, messages, sendDelta, signal, streamed) {
-  let model = pickModel(c);
+  const weight = geminiAuto(c) && chatModels?.length ? askWeight(messages) : null;
+  const ladder = weight == null ? null : geminiRank(chatModels, weight);
+  let model = ladder?.find((m) => !isTired(m)) || ladder?.[0] || pickModel(c);
   const tried = new Set();
   // her model is resting (it ran out a moment ago): another of the service's first, if one isn't
   if (isTired(model) && c.provider !== 'ollama' && c.provider !== 'claude') {
@@ -645,7 +667,7 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       if (streamed()) return;
       stuck = true;
       inner.abort();
-    }, c.provider === 'pollinations' ? FIRST_WORD_FREE_MS : FIRST_WORD_MS);
+    }, c.provider === 'pollinations' ? FIRST_WORD_FREE_MS : ladder ? (geminiFamily(model) === 'pro' ? FIRST_WORD_PRO_MS : geminiFamily(model) === 'flash' ? FIRST_WORD_FLASH_MS : FIRST_WORD_GEMINI_MS) : FIRST_WORD_MS);
     let used = '';
     try {
       const conf = await llmConfig(c);
@@ -655,7 +677,7 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       // of it spent thinking, or cut off): asked again, then another model, as if it were busy
       if (!String(text ?? '').trim() && !streamed()) throw Object.assign(new Error('empty answer'), { code: 'busy' });
       // (one that's only resting stays her model: it's back later)
-      if (model !== pickModel(c) && !isTired(pickModel(c))) updateConfig({ chatModel: model });
+      if (!ladder && model !== pickModel(c) && !isTired(pickModel(c))) updateConfig({ chatModel: model }); // (1.16.6: Gemini's tiers change per question, not kept)
       return text;
     } catch (err) {
       // A 429/5xx is usually a short outage. Retry this model at most twice with jitter,
@@ -694,7 +716,7 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       }
       if (err.code === 'busy' && !stuck) rest(model, err);
       tried.add(model);
-      const ranked = c.provider === 'ollama' ? chatModels || [] : rankModels(chatModels || []);
+      const ranked = c.provider === 'ollama' ? chatModels || [] : ladder || rankModels(chatModels || []);
       const fresh = (m) => !tried.has(m) && !isTired(m);
       const next = ranked.find((m) => fresh(m) && !ollama.isCloud(m)) || ranked.find(fresh);
       // (1.16.3, Emma: «tengo mi Gemini y dice IA gratis saturada») with your own key, up to 4 of its models

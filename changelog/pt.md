@@ -2,6 +2,12 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.6
+
+- **🛠 Erros corrigidos**
+- **Respostas mais rápidas:** a IA grátis agora responde ainda mais rápido (se uma demora, a próxima assume em 7 segundos), e as perguntas que pedem raciocínio vão para os maiores modelos.
+- **Gemini:** perguntas simples são respondidas pelo Flash-Lite, as que pedem raciocínio por um Flash e as difíceis pelo melhor modelo da sua chave (Pro), com os outros de reserva.
+
 ## 1.16.5
 
 - **🛠 Erros corrigidos**
