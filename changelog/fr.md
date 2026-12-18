@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.9
+
+- **🛠 Bugs corrigés**
+- **L'IA gratuite ne dit plus «trop occupée» pour rien :** quand l'un de ses modèles gratuits était plein, elle considérait tout le service comme occupé. Maintenant elle essaie aussitôt les autres modèles gratuits avant d'abandonner.
+
 ## 1.16.8
 
 - **🛠 Bugs corrigés**
