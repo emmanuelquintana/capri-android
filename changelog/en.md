@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.7
+
+- **🛠 Bugs fixed**
+- **She hears you again without Wi-Fi:** her quiet listening (no beeps) now also installs over mobile data when your phone has no other recognizer or its own keeps restarting. Before, she could go deaf or beep as the microphone turned on and off.
+
 ## 1.16.6
 
 - **🛠 Bugs fixed**

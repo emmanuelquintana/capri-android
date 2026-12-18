@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.16.7
+
+- **🛠 Bugs corrigés**
+- **Elle t'entend de nouveau sans Wi-Fi :** son écoute silencieuse (sans bips) s'installe maintenant aussi en données mobiles quand ton téléphone n'a pas d'autre reconnaissance ou que la sienne redémarre sans cesse. Avant, elle pouvait devenir sourde ou bipper à l'ouverture et à la fermeture du micro.
+
 ## 1.16.6
 
 - **🛠 Bugs corrigés**

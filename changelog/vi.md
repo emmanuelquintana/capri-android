@@ -2,6 +2,11 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.7
+
+- **🛠 Đã sửa lỗi**
+- **Cô ấy nghe bạn lại khi không có Wi-Fi:** tính năng nghe thầm lặng (không tiếng bíp) giờ cũng được cài qua dữ liệu di động khi điện thoại không có bộ nhận dạng khác hoặc bộ của nó cứ khởi động lại. Trước đây cô ấy có thể bị điếc hoặc bíp khi bật và tắt micro.
+
 ## 1.16.6
 
 - **🛠 Đã sửa lỗi**

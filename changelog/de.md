@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.7
+
+- **🛠 Fehler behoben**
+- **Sie hört dich wieder ohne WLAN:** Ihr leises Zuhören (ohne Pieptöne) wird jetzt auch über mobile Daten installiert, wenn dein Handy keine andere Erkennung hat oder sie ständig neu startet. Vorher konnte sie taub werden oder beim Ein- und Ausschalten des Mikrofons piepen.
+
 ## 1.16.6
 
 - **🛠 Fehler behoben**

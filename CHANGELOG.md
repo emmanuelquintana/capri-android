@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.16.7
+
+- **🛠️ Errores corregidos**
+- **Capri vuelve a escucharte sin Wi-Fi:** su escucha silenciosa (sin pitidos) ahora también se instala con datos móviles cuando tu teléfono no tiene otro reconocedor o el suyo se reinicia a cada rato. Antes podía quedarse sorda o pitar al activar y desactivar el micrófono.
+
 ## 1.16.6
 
 - **🛠️ Errores corregidos**
