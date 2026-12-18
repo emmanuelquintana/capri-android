@@ -11,6 +11,8 @@
 // one answers at once. Shared by Android, iOS (same page) and PC (web/android/free-ai.js).
 
 // her one «model» to the rest of the app (her config, menus): which AI answers is chosen here
+import { askWeight, LIGHT } from './ask-weight.js'; // (1.16.6) a quick chat goes to the quickest AI, a question that needs thought to the biggest
+
 export const FREE_MODEL = 'capri-gratis';
 
 // the way to the first one, opened while you type (host.js warmLink)
@@ -19,16 +21,17 @@ export const FREE_WARM_URL = 'https://blockrun.ai/api/v1/models';
 const ROUTES = [
   { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'nvidia/nemotron-3.5-bolt' },
   { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'nvidia/nemotron-3.5-lightning' },
-  { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'nvidia/nemotron-3-super-120b' },
+  { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'nvidia/nemotron-3-super-120b', big: true },
   { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'poolside/laguna-xs-2.1' },
   { host: 'blockrun', url: 'https://blockrun.ai/api/v1', model: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', sees: true },
-  { host: 'llm7', url: 'https://api.llm7.io/v1', key: 'unused', model: 'gpt-oss:20b' },
-  { host: 'llm7', url: 'https://api.llm7.io/v1', key: 'unused', model: 'gemma4:31b', sees: true },
+  { host: 'llm7', url: 'https://api.llm7.io/v1', key: 'unused', model: 'gpt-oss:20b', big: true },
+  { host: 'llm7', url: 'https://api.llm7.io/v1', key: 'unused', model: 'gemma4:31b', sees: true, big: true },
   { host: 'llm7', url: 'https://api.llm7.io/v1', key: 'unused', model: 'mistral-Nemo-Instruct-2407' },
   { host: 'pollinations', url: 'https://text.pollinations.ai/openai', model: 'openai-fast', single: true },
 ];
 
-const FIRST_WORD_MS = 12000; // no first word by then: the next one (BlockRun's slowest seen: 8 s)
+const FIRST_WORD_MS = 7000; // no first word by then: the next one (1.16.6: 12 → 7 s, they say it in 0.3-3 s; BlockRun's slowest seen: 8 s)
+const FIRST_WORD_BIG_MS = 12000; // a big model thinking over a harder question
 const FIRST_WORD_LAST_MS = 30000; // the last one left gets longer
 const MAX_TRIES = 5;
 const WAIT_OUT_MS = 30000; // every one resting, but one is back within this: she waits for it instead of giving up
@@ -50,12 +53,15 @@ export function freeRestingUntil(picture = false) {
   return Math.min(...routes.map((r) => Math.max(resting.get(r.host) || 0, resting.get(`${r.host}|${r.model}`) || 0)));
 }
 
-function order(picture) {
+function order(picture, weight = LIGHT) {
   const list = ROUTES.filter((r) => (!picture || r.sees) && usable(r) && !(r.single && singleBusy));
   // within a service, the quickest lately first; services keep their order
   const rank = new Map(ROUTES.map((r, i) => [r, i]));
   const ms = (r) => speed.get(`${r.host}|${r.model}`) ?? 4000;
-  return list.sort((a, b) => (a.host === b.host ? ms(a) - ms(b) || rank.get(a) - rank.get(b) : rank.get(a) - rank.get(b)));
+  // (1.16.6) a question that needs thought: the big models of a service first; a quick chat: the quickest
+  return list.sort((a, b) => (a.host === b.host
+    ? (weight > LIGHT ? (b.big ? 1 : 0) - (a.big ? 1 : 0) : 0) || ms(a) - ms(b) || rank.get(a) - rank.get(b)
+    : rank.get(a) - rank.get(b)));
 }
 
 function waitSeconds(text) {
@@ -97,19 +103,20 @@ export async function freeChat(fetch, messages, onDelta, signal, { log } = {}) {
 
 async function turns(fetch, messages, onDelta, signal, log) {
   const picture = hasPicture(messages);
+  const weight = askWeight(messages);
   const tried = [];
   let lastErr = null;
   for (let n = 0; n < MAX_TRIES && !signal?.aborted; n++) {
-    const route = order(picture).find((r) => !tried.includes(r));
+    const route = order(picture, weight).find((r) => !tried.includes(r));
     if (!route) break;
     tried.push(route);
-    const left = order(picture).filter((r) => !tried.includes(r)).length;
+    const left = order(picture, weight).filter((r) => !tried.includes(r)).length;
     const inner = new AbortController();
     const stop = () => inner.abort();
     signal?.addEventListener('abort', stop, { once: true });
     let started = false;
     let stuck = false;
-    const timer = setTimeout(() => { if (!started) { stuck = true; inner.abort(); } }, left ? FIRST_WORD_MS : FIRST_WORD_LAST_MS);
+    const timer = setTimeout(() => { if (!started) { stuck = true; inner.abort(); } }, left ? (route.big && weight > LIGHT ? FIRST_WORD_BIG_MS : FIRST_WORD_MS) : FIRST_WORD_LAST_MS);
     const t0 = Date.now();
     if (route.single) singleBusy = true;
     try {
