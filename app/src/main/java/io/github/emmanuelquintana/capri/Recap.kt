@@ -37,7 +37,7 @@ object Recap {
     val LINKS = mapOf(
         "tiktok" to "https://www.tiktok.com/@emma180516_",
         "instagram" to "https://www.instagram.com/emmanuel__torre",
-        "discord" to "https://discord.gg/hmh783tfn",
+        "discord" to "https://discord.gg/AeS7ccArY",
     )
 
     /** The app each share button goes to (when it's there; else the share sheet). */

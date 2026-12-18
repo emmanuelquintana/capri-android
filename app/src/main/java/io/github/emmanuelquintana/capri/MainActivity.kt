@@ -5222,7 +5222,7 @@ class MainActivity : Activity() {
         const val EXTRA_SUB = "sub"
         private const val TIKTOK = "https://www.tiktok.com/@emma180516_"
         private const val X = "https://x.com/kiritor23"
-        private const val DISCORD = "https://discord.gg/hmh783tfn"
+        private const val DISCORD = "https://discord.gg/AeS7ccArY"
         private const val PAYPAL = "https://paypal.me/Joseemmanuelq"
     }
 
