@@ -3,7 +3,7 @@
   "identifier": "io.github.emmanuelquintana.capri.ios",
   "subtitle": "Capri para iPhone y iPad, versiones de prueba",
   "description": "Capri para iPhone y iPad. Se instala con SideStore o AltStore usando tu propio Apple ID. Gratis, nunca a la venta (PolyForm Noncommercial 1.0.0).",
-  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/4bdda465fe46994af72a99995eb082261d239c70/app/src/main/assets/capri/assets/icons/capri.png",
+  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/8966532bc49287d4ba82fd61960a4952510dcd21/app/src/main/assets/capri/assets/icons/capri.png",
   "website": "https://github.com/emmanuelquintana/capri-android",
   "sourceURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/ios-source/ios-source.json",
   "apps": [
@@ -20,6 +20,16 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "1.16.6",
+          "buildVersion": "13",
+          "date": "2026-12-18T05:31:41Z",
+          "localizedDescription": "Capri para iPhone y iPad, versión 1.16.6.\n- **🛠️ Errores corregidos**\n- **Respuestas más rápidas:** la IA gratis ahora contesta aún más rápido (si una tarda, pasa a la siguiente en 7 segundos), y las preguntas que piden pensar van a los modelos más grandes.\n- **Gemini:** las preguntas sencillas las contesta Flash-Lite, las que piden pensar un modelo Flash y las difíciles el mejor modelo que tu clave tenga (Pro), con los demás de respaldo.\n- **Te entiende mejor por voz:** órdenes que el reconocedor escribía mal («para la música», «más volumen», «abre la cámara», «dime la hora»…) ahora las entiende sin pasar por la IA, y funcionan también «quita la música», «apaga la música», «sigue la música» y «volumen arriba/abajo».\n- **«Recupera…» ya no se vuelve «recuérdame…»:** palabras parecidas a una orden pero que significan otra cosa (recupera, repara, recoge…) se dejan como las dijiste.\n- **Te pedía la clave otra vez:** si tu servicio de IA tardaba en dar su lista de modelos, Capri te mandaba a poner la clave aunque ya la tenías. Ahora la usa y, si de verdad falla, te dice por qué.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+          "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.16.6/Capri-iOS-Sideload.ipa",
+          "size": 58270240,
+          "sha256": "065517ea1a57b5f14c025a71bb9276e3bc38e32026e8703a94303b5151e27fd0",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.16.5",
           "buildVersion": "12",
@@ -141,12 +151,12 @@
           "minOSVersion": "17.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/4bdda465fe46994af72a99995eb082261d239c70/app/src/main/assets/capri/assets/icons/capri.png",
-      "version": "1.16.5",
-      "versionDate": "2026-12-17T22:35:42Z",
-      "versionDescription": "Capri para iPhone y iPad, versión 1.16.5.\n**🛠 Errores corregidos**\n- **Gemini:** Capri usa primero sus modelos rápidos (Flash-Lite), que contestan en segundos. Los modelos Flash grandes tardaban más de 30 segundos o estaban saturados, y por eso parecía que no respondía.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
-      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.16.5/Capri-iOS-Sideload.ipa",
-      "size": 58266673
+      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/8966532bc49287d4ba82fd61960a4952510dcd21/app/src/main/assets/capri/assets/icons/capri.png",
+      "version": "1.16.6",
+      "versionDate": "2026-12-18T05:31:41Z",
+      "versionDescription": "Capri para iPhone y iPad, versión 1.16.6.\n- **🛠️ Errores corregidos**\n- **Respuestas más rápidas:** la IA gratis ahora contesta aún más rápido (si una tarda, pasa a la siguiente en 7 segundos), y las preguntas que piden pensar van a los modelos más grandes.\n- **Gemini:** las preguntas sencillas las contesta Flash-Lite, las que piden pensar un modelo Flash y las difíciles el mejor modelo que tu clave tenga (Pro), con los demás de respaldo.\n- **Te entiende mejor por voz:** órdenes que el reconocedor escribía mal («para la música», «más volumen», «abre la cámara», «dime la hora»…) ahora las entiende sin pasar por la IA, y funcionan también «quita la música», «apaga la música», «sigue la música» y «volumen arriba/abajo».\n- **«Recupera…» ya no se vuelve «recuérdame…»:** palabras parecidas a una orden pero que significan otra cosa (recupera, repara, recoge…) se dejan como las dijiste.\n- **Te pedía la clave otra vez:** si tu servicio de IA tardaba en dar su lista de modelos, Capri te mandaba a poner la clave aunque ya la tenías. Ahora la usa y, si de verdad falla, te dice por qué.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.16.6/Capri-iOS-Sideload.ipa",
+      "size": 58270240
     }
   ],
   "news": []
