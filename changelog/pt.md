@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.7
+
+- **🛠 Erros corrigidos**
+- **Ela volta a te ouvir sem Wi-Fi:** a escuta silenciosa (sem bipes) agora também é instalada com dados móveis quando o telefone não tem outro reconhecedor ou o dele reinicia toda hora. Antes ela podia ficar surda ou apitar ao ligar e desligar o microfone.
+
 ## 1.16.6
 
 - **🛠 Erros corrigidos**
