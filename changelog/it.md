@@ -2,6 +2,13 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.16.7
+
+- **🛠 Errori corretti**
+- **Ti capisce meglio a voce:** i comandi che il riconoscimento scriveva male («ferma la musica», «più volume», «apri la fotocamera», «che ore sono»…) ora vengono capiti senza passare dall’IA, e funzionano anche «spegni la musica», «continua la musica» e «volume su/giù».
+- **«Recupera…» non diventa più «ricordami…»:** le parole che somigliano a un comando ma significano altro (recupera, ripara, raccogli…) restano come le hai dette.
+- **Ti richiedeva la chiave:** se il tuo servizio di IA ci metteva a darti l’elenco dei modelli, Capri ti mandava a inserire la chiave anche se l’avevi già. Ora la usa e, se fallisce davvero, ti dice perché.
+
 ## 1.16.6
 
 - **🛠 Errori corretti**

@@ -13,6 +13,7 @@ const FIXES = [
   ['es', 'siguiente cancion', null], ['es', 'siguiente canción', null], ['es', 'siguiente cansion', 'siguiente canción'], ['es', 'pausa la musica', null], ['es', 'pausa la musika', 'pausa la música'],
   ['es', 'prende la linterna', null], ['es', 'enciende la linterma', 'enciende la linterna'], ['es', 'apaga la lintera', 'apaga la linterna'], ['es', 'como esta el clima', null], ['es', 'cómo está el clina', 'cómo está el clima'],
   ['es', 'alo whatsapp', 'abre whatsapp'], ['es', 'abri spotifi', 'abre spotify'], ['es', 'ala youtube', 'abre youtube'],
+  ['es', 'para la musika', 'para la música'], ['es', 'apaga la musia', 'apaga la música'], ['es', 'mas volumn', 'más volumen'], ['es', 'abre la camara', null],
   ['en', 'what time iz it', 'what time is it'], ['en', 'wat time is it', 'what time is it'], ['en', 'next song', null], ['en', 'turn of the flashlight', null], ['en', 'open spotify', null], ['en', 'opan spotify', 'open spotify'],
   ['fr', 'quelle heure est il', null], ['pt', 'que horas sao', null], ['it', 'che ore sono', null], ['de', 'wie spat ist es', null], ['de', 'wie spaet ist es', 'wie spät ist es'],
 ];

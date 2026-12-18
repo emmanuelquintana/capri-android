@@ -2,6 +2,13 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.7
+
+- **🛠 Behobene Fehler**
+- **Sie versteht dich per Sprache besser:** Befehle, die die Spracherkennung falsch schrieb («Musik stoppen», «lauter», «öffne die Kamera», «wie spät ist es»…), werden jetzt ohne die KI verstanden; auch «Musik ausmachen», «Musik weiter» und «Lautstärke hoch/runter» funktionieren.
+- **«Hol zurück…» wird nicht mehr zu «erinnere mich…»:** Wörter, die einem Befehl ähneln, aber etwas anderes bedeuten (wiederherstellen, reparieren, aufheben…), bleiben so, wie du sie gesagt hast.
+- **Sie fragte erneut nach dem Schlüssel:** Wenn dein KI-Dienst mit der Modellliste zu lange brauchte, schickte Capri dich zur Schlüsseleingabe, obwohl du ihn hattest. Jetzt nutzt sie ihn und sagt dir bei einem echten Fehler, warum.
+
 ## 1.16.6
 
 - **🛠 Fehler behoben**

@@ -43,13 +43,13 @@ const TAG = /\[\[\s*(open|music|media|site)\s*:\s*([^\]]*)\]\]/i;
 const OPEN_ASK = /\b(open|launch|start|run)\b|ouvr|lance|démarre|abre|abrir|inicia|ejecuta|executa|открой|запусти|mở|開いて|起動|öffne|starte|apri|avvia/i;
 // what to do with the music playing, said plainly (only when it's about music, or said in a few words)
 const MEDIA_ASK = [
-  ['pause', /\b(pause|pausa|pausar|pausiere|pausieren)\b|stop (the )?music|arrête la musique|пауз|tạm dừng|一時停止|ポーズ/i],
-  ['next', /\b(next|skip|suivante?|siguiente|próxima|proxima|successiv[oa]|prossim[oa]|n[äa]chste[sn]?|naechste[sn]?|überspringen|ueberspringen)\b|passe (à )?la suivante|salta|pula|следующ|bài tiếp|tiếp theo|次の曲|次へ|スキップ/i],
+  ['pause', /\b(pause|pausa|pausar|pausiere|pausieren)\b|stop (the )?(?:music|song)|turn off (the )?(?:music|song)|arrête la musique|(?:para|pare|det[eé]n|detenga|frena|apaga|corta|cala)\s+(?:ya\s+)?(?:la|esa|esta|el)\s+(?:m[uú]sica|canci[oó]n|tema|audio)|quita\s+(?:la\s+)?(?:m[uú]sica|audio)|(?:para|pare)\s+(?:a|essa)\s+m[uú]sica|пауз|tạm dừng|一時停止|ポーズ/i],
+  ['next', /\b(next|skip|suivante?|siguiente|próxima|proxima|successiv[oa]|prossim[oa]|n[äa]chste[sn]?|naechste[sn]?|überspringen|ueberspringen)\b|passe (à )?la suivante|salta|pula|quita\s+(?:esa|esta)\s+(?:canci[oó]n|tema)|следующ|bài tiếp|tiếp theo|次の曲|次へ|スキップ/i],
   ['previous', /\b(previous|précédente?|anterior|precedente|vorheriges?|vorige[sn]?|zur[üu]ck)\b|предыдущ|bài trước|前の曲/i],
   ['rewind', /\b(rewind|retrocede|retroceder|rebobina|recule|zurückspulen|indietro|tua lại)\b|перемотай|巻き戻/i],
-  ['play', /\b(resume|reprends|reanuda|retoma|contin[uú]a|riprendi|weiter ?spielen)\b|relance la musique|remets la musique|продолж|tiếp tục phát|再開/i],
-  ['volup', /\b(louder|plus fort|lauter|pi[uù] forte)\b|monte le son|turn (it )?up|sube el volumen|aumenta o volume|alza (?:il )?volume|громче|tăng âm lượng|音量を上げ|音量アップ|もっと大きく/i],
-  ['voldown', /\b(quieter|moins fort|leiser|pi[uù] piano)\b|baisse le son|turn (it )?down|baja el volumen|abaixa o volume|abbassa (?:il )?volume|тише|giảm âm lượng|音量を下げ|音量ダウン|もっと小さく/i],
+  ['play', /\b(resume|reprends|reanuda|retoma|contin[uú]a|riprendi|weiter ?spielen)\b|relance la musique|remets la musique|(?:dale|pon|ponle|dá|da)\s+play|sigue\s+(?:con\s+)?(?:la|esa|esta)\s+(?:m[uú]sica|canci[oó]n)|(?:vuelve|sigue)\s+(?:a\s+)?(?:poner|con)\s+(?:la\s+)?(?:m[uú]sica|canci[oó]n)|продолж|tiếp tục phát|再開/i],
+  ['volup', /\b(louder|m[aá]s volumen|volume up|volumen arriba|plus fort|lauter|pi[uù] forte)\b|monte le son|turn (it )?up|sube el volumen|aumenta o volume|alza (?:il )?volume|громче|tăng âm lượng|音量を上げ|音量アップ|もっと大きく/i],
+  ['voldown', /\b(quieter|menos volumen|volume down|volumen abajo|moins fort|leiser|pi[uù] piano)\b|baisse le son|turn (it )?down|baja el volumen|abaixa o volume|abbassa (?:il )?volume|тише|giảm âm lượng|音量を下げ|音量ダウン|もっと小さく/i],
   ['mute', /\bmute\b|coupe le son|silencia|sem som|выключи звук|stumm|zitto|tắt tiếng|ミュート|消音/i],
 ];
 const MUSIC_WORD = /musi|chanson|song|track|titre|morceau|spotify|canci|faixa|песн|музык|трек/i;
