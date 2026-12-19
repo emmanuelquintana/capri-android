@@ -716,10 +716,26 @@ class MainActivity : Activity() {
             val fromRight = i > previous
             if (i != previous && ui.motionLevel == 2) boltWipe.play(toRight = fromRight) // (only with everything on: not in modo ligero)
             ui.tabEnter(tabs[i].page, fromRight = fromRight)
+            if (i == TAB_NEWS && i != previous) cascade(tabs[i].page)
             content.removeCallbacks(refreshLater)
             // (1.16) the page brought up to date once its glide has ended, never in the middle of it (that hitch read as a stutter)
             content.postDelayed(refreshLater, if (ui.motionLevel == 2) 440L else 200L)
         } else refresh()
+    }
+
+    /** (1.17) Inicio's blocks rise in one after the other (a short, soft stagger; nothing in ultra ligero). */
+    private fun cascade(page: View) {
+        if (ui.motionLevel == 0) return
+        val col = (page as? ScrollView)?.getChildAt(0) as? LinearLayout ?: return
+        val rise = ui.dp(12f)
+        for (k in 0 until minOf(col.childCount, 8)) {
+            val v = col.getChildAt(k)
+            v.animate().cancel()
+            v.alpha = 0f
+            v.translationY = rise
+            v.animate().alpha(1f).translationY(0f).setStartDelay(60L + k * 40L).setDuration(300)
+                .setInterpolator(android.view.animation.DecelerateInterpolator(1.6f)).start()
+        }
     }
 
     /** (1.17) The bar button a tab lies under: 0 Chat, 1 Inicio, 2 Mi Capri, 3 Ocio, 4 Ajustes. */
@@ -893,6 +909,7 @@ class MainActivity : Activity() {
         if (madeIn != null && Lang.get(this) != madeIn) { recreate(); return }
         if (!::ui.isInitialized) return
         CapriVoice.keepFresh(this) // (1.17) her phrases, current, on their own in the background
+        gamesRecentRefresh?.invoke() // (1.17) «Seguir jugando» after coming back from a game
         ui.motionLevel = ui.motionFrom(this) // (1.16) ultra ligero / ligero / her animations: how much the app moves
         // back in the app: her service can take the microphone again if her ears are on (Android
         // only lets it while the app is in front)
@@ -1072,9 +1089,9 @@ class MainActivity : Activity() {
         statusWord = ui.text("", 13f, Hud.PAPER, ui.mono).apply { letterSpacing = 0.14f }
         statusRow.addView(statusWord)
         status.addView(statusRow)
+        // (1.17) the ON/OFF word says it all: the sentence under it is kept (refresh() fills it) but no longer shown
         statusText = ui.text("", 14f, Hud.PAPER_2, ui.body)
-        status.addView(statusText, ui.block(6))
-        addView(status, ui.block(20))
+        addView(status, ui.block(14))
         // (1.17) the overlay permission, right here while it is missing (refresh() hides it once granted)
         overlayBtn = ui.button(getString(R.string.home_perm_btn), Ui.Kind.MAIN) { Vendor.overlay(this@MainActivity) }
         addView(overlayBtn, ui.block(10))
@@ -1099,13 +1116,13 @@ class MainActivity : Activity() {
         // (1.17) Descubre: the things she can do, so people find the options they already have
         addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
 
-        // (1.13.0, Emma: "elimina del menú comandos y añade un botón que destaque en novedades que abra la pantalla de comandos")
-        addView(ui.card(Hud.GREEN, Hud.MANE).apply {
-            addView(ui.label(getString(R.string.tab_cmds), Hud.GREEN))
-            addView(ui.text(getString(R.string.news_cmds_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(ui.button(getString(R.string.news_cmds_open) + " ›", Ui.Kind.GREEN) { show(TAB_CMDS) }, ui.block(10))
-        }.also { spots["news:cmds"] = it }, ui.block(14))
-        addView(ui.button(getString(R.string.vt_open), Ui.Kind.LINE) { voiceTutorial() }, ui.block(16))
+        // (1.17) Comandos and the voice tutorial: one row of two quiet buttons instead of a card and a paragraph
+        addView(ui.row().apply {
+            addView(ui.button(getString(R.string.tab_cmds) + " ›", Ui.Kind.LINE) { show(TAB_CMDS) }.also { spots["news:cmds"] = it },
+                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(6) })
+            addView(ui.button(getString(R.string.vt_open_short), Ui.Kind.LINE) { voiceTutorial() },
+                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { leftMargin = ui.dpi(6) })
+        }, ui.block(16))
         updatesBody()
         // (1.8.2, Emma: no credit line here) the license and its Required Notice stay a tap away, as on the web
         addView(ui.text(getString(R.string.main_license_link), 11f, Hud.PAPER_3, ui.mono).apply {
@@ -1135,7 +1152,7 @@ class MainActivity : Activity() {
         fun redraw() {
             tipList.removeAllViews()
             val picked = if (showAll) tips.indices.toList() else (0 until 3).map { (start + it) % tips.size }
-            for (i in picked) tipList.addView(discoverRow(tips[i].first, tips[i].second, tips[i].third), ui.block(8))
+            for (i in picked) tipList.addView(discoverRow(tips[i].first, tips[i].second, tips[i].third, hint = false), ui.block(2))
             toggle.text = getString(if (showAll) R.string.discover_less else R.string.discover_more).uppercase()
         }
         return ui.card(Hud.CYAN).apply {
@@ -1163,16 +1180,18 @@ class MainActivity : Activity() {
     }
 
     /** (1.17) One row of Descubre: its title, one line of how, a chevron; a tap does its action. */
-    private fun discoverRow(title: Int, how: Int, act: () -> Unit): LinearLayout = ui.row().apply {
+    private fun discoverRow(title: Int, how: Int, act: () -> Unit, hint: Boolean = true): LinearLayout = ui.row().apply {
         isClickable = true
-        minimumHeight = ui.dpi(52) // a thumb-sized row
+        minimumHeight = ui.dpi(48) // a thumb-sized row
         gravity = Gravity.CENTER_VERTICAL
         setPadding(0, ui.dpi(6), 0, ui.dpi(6))
         ui.pressRow(this)
         setOnClickListener { act() }
         val texts = ui.col()
         texts.addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head))
-        texts.addView(ui.text(getString(how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(2))
+        if (hint) texts.addView(ui.text(getString(how), 12f, Hud.PAPER_2, ui.body).apply {
+            setLineSpacing(0f, 1.15f); maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END // (1.17) one line, never a paragraph
+        }, ui.block(2))
         addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         addView(ui.text("›", 20f, Hud.CYAN, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) })
     }
@@ -1440,45 +1459,82 @@ class MainActivity : Activity() {
     private var cmdsTop: View? = null
     private fun cmdsInto(box: LinearLayout) = box.run {
         // (1.13.0) not in the bar anymore: a way back to Novedades, where its button is
+        // (1.17) a thumb-sized target (48 dp tall), the title big and quiet under it
         addView(ui.text("‹ " + getString(R.string.tab_news).uppercase(), 13f, Hud.YELLOW, ui.mono).apply {
             letterSpacing = 0.1f
+            gravity = Gravity.CENTER_VERTICAL
+            minHeight = ui.dpi(48)
             isClickable = true
-            setPadding(0, ui.dpi(4), ui.dpi(16), ui.dpi(14))
+            setPadding(0, 0, ui.dpi(24), 0)
             setOnClickListener { show(TAB_NEWS) }
+            ui.pressRow(this)
         })
-        addView(ui.label(getString(R.string.tab_cmds)).also { cmdsTop = it }, ui.block(4))
-        addView(ui.text(getString(R.string.cmds_intro), 15f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(8))
+        addView(ui.text(getString(R.string.tab_cmds), 26f, Hud.PAPER, ui.head).also { cmdsTop = it }, ui.block(2))
+        addView(ui.text(getString(R.string.cmds_intro), 14f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
         // (1.11.0) her ears and her voice are one tap away: Ajustes › Ajustes de voz
-        addView(entry("mic", Hud.MANE, R.string.settings_voice_screen, R.string.cmds_voice_how) { openSub(voice) }, ui.block(14))
-        val colors = listOf(Hud.MANE, Hud.GREEN, Hud.YELLOW)
+        addView(entry("mic", Hud.MANE, R.string.settings_voice_screen, R.string.cmds_voice_how) { openSub(voice) }.also { ui.pressRow(it) }, ui.block(16))
+        // (1.17) the examples are tappable: one tap writes it in her chat, ready to send
+        addView(ui.text(getString(R.string.cmds_try), 12f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.04f }, ui.block(18))
         var card: LinearLayout? = null
         var n = 0
-        for (item in resources.getStringArray(R.array.cmds)) {
+        val quote = Regex("[«“\"]([^»”\"]+)[»”\"]")
+        val cmdItems = resources.getStringArray(R.array.cmds)
+        var opened = false
+        for ((at, item) in cmdItems.withIndex()) {
             if (item.startsWith("#")) {
-                // (1.12.0, Emma: "que sean colapsables para que se vean mejor organizados") a tap on its title opens it
-                val shell = ui.card(colors[n++ % colors.size])
-                val body = ui.col().apply { visibility = View.GONE }
-                val arrow = ui.text("▸", 16f, Hud.YELLOW, ui.mono)
-                body.tag = Fold { body.visibility = View.VISIBLE; arrow.text = "▾" }
+                // (1.12.0, Emma: "que sean colapsables…") a tap on its title opens it
+                // (1.17) one calm frame for all of them (the colors made it loud), the first one open, the arrow turns
+                n++
+                // the first group that has examples opens (a group of only a note stays closed)
+                val first = !opened && cmdItems.getOrNull(at + 1)?.let { quote.find(it) != null && (it.startsWith("«") || it.startsWith("“")) } == true
+                if (first) opened = true
+                val shell = ui.card(Hud.LINE_STRONG)
+                val body = ui.col().apply { visibility = if (first) View.VISIBLE else View.GONE }
+                val arrow = ui.text("›", 22f, Hud.YELLOW, ui.head).apply { rotation = if (first) 90f else 0f }
+                val count = ui.text("", 12f, Hud.PAPER_3, ui.mono).apply { setPadding(0, 0, ui.dpi(12), 0) }
+                body.tag = Fold { body.visibility = View.VISIBLE; arrow.rotation = 90f }
                 shell.addView(ui.row().apply {
                     gravity = Gravity.CENTER_VERTICAL
-                    addView(ui.label(item.removePrefix("#")), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    minimumHeight = ui.dpi(48)
+                    addView(ui.text(item.removePrefix("#"), 16f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    addView(count)
                     addView(arrow)
                     isClickable = true
                     setOnClickListener {
                         val open = body.visibility != View.VISIBLE
-                        body.visibility = if (open) View.VISIBLE else View.GONE
-                        arrow.text = if (open) "▾" else "▸"
+                        if (open) {
+                            body.visibility = View.VISIBLE
+                            if (ui.motionLevel > 0) { body.alpha = 0f; body.animate().alpha(1f).setDuration(180).start() }
+                        } else body.visibility = View.GONE
+                        if (ui.motionLevel > 0) arrow.animate().rotation(if (open) 90f else 0f).setDuration(160).start()
+                        else arrow.rotation = if (open) 90f else 0f
                     }
+                    ui.pressRow(this)
                 })
                 shell.addView(body, ui.block(4))
                 card = body
-                addView(shell, ui.block(if (n == 1) 18 else 12))
+                shell.tag = count
+                addView(shell, ui.block(10))
             } else {
-                val quoted = item.startsWith("«") || item.startsWith("“")
-                card?.addView(ui.text(item, if (quoted) 15f else 14f, if (quoted) Hud.PAPER else Hud.PAPER_2, if (quoted) ui.head else ui.body).apply {
-                    setLineSpacing(0f, 1.18f)
-                }, ui.block(8))
+                val m = quote.find(item)
+                val quoted = m != null && (item.startsWith("«") || item.startsWith("“"))
+                val holder = card ?: continue
+                val count = (holder.parent as? View)?.tag as? TextView
+                if (quoted) count?.let { it.text = ((it.text.toString().toIntOrNull() ?: 0) + 1).toString() }
+                if (quoted) {
+                    val phrase = m!!.groupValues[1].replace(Regex("^(?i)capri[,:]?\\s+"), "").trim()
+                    holder.addView(ui.row().apply {
+                        minimumHeight = ui.dpi(46)
+                        isClickable = true
+                        addView(ui.text("›", 16f, Hud.YELLOW, ui.mono).apply { setPadding(0, 0, ui.dpi(10), 0) })
+                        addView(ui.text(item, 15f, Hud.PAPER, ui.head).apply { setLineSpacing(0f, 1.15f) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                        setPadding(0, ui.dpi(6), 0, ui.dpi(6))
+                        setOnClickListener { show(TAB_CHAT); chat.prefill(phrase) }
+                        ui.pressRow(this)
+                    }, ui.block(2))
+                } else {
+                    holder.addView(ui.text(item, 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.18f) }, ui.block(8))
+                }
             }
         }
     }
@@ -5566,41 +5622,95 @@ class MainActivity : Activity() {
     /** (1.16.0) the games of this version: they carry NUEVO (1.15.0's hack, snake and lights are old now). */
     private val gameFresh = setOf("hangman", "tetris", "pinball", "breakout", "flap", "sudoku")
 
+    /** (1.17) the games you played last (ids, newest first, at most 3): kept on this phone, shown as a row at the top of Juegos. */
+    private fun recentGames(): List<String> =
+        getSharedPreferences("games_groups", MODE_PRIVATE).getString("recent", "").orEmpty().split(",").filter { it in gameName }
+
+    /** (1.17) opens a game of the Juegos tab and remembers it as the last one. */
+    private fun playGame(id: String) {
+        val prefs = getSharedPreferences("games_groups", MODE_PRIVATE)
+        prefs.edit().putString("recent", (listOf(id) + recentGames().filter { it != id }).take(3).joinToString(",")).apply()
+        PageActivity.open(this, "games", id)
+    }
+
+    /** (1.17) one tile of the grid: a quiet plate, her glyph and the name; new games wear green. Big enough for a thumb (88 dp). */
+    private fun gameTile(id: String, big: Boolean = false): LinearLayout {
+        val fresh = id in gameFresh
+        return ui.col().apply {
+            gravity = Gravity.CENTER
+            minimumHeight = ui.dpi(88)
+            background = ui.plate(if (fresh) Hud.GREEN else Hud.LINE, Hud.INK_2)
+            setPadding(ui.dpi(6), ui.dpi(12), ui.dpi(6), ui.dpi(10))
+            isClickable = true
+            isFocusable = true
+            contentDescription = getString(gameName.getValue(id))
+            setOnClickListener { playGame(id) }
+            ui.press(this)
+            addView(ui.text(gameIcon[id].orEmpty(), if (big) 28f else 24f, if (fresh) Hud.GREEN else Hud.YELLOW, ui.head).apply { gravity = Gravity.CENTER })
+            addView(ui.text(getString(gameName.getValue(id)), 12f, Hud.PAPER, ui.mono).apply { gravity = Gravity.CENTER; maxLines = 2 }, ui.block(6))
+            if (fresh) addView(ui.text(getString(R.string.games_new), 9f, Hud.GREEN, ui.mono).apply { gravity = Gravity.CENTER; letterSpacing = 0.12f }, ui.block(2))
+        }
+    }
+
+    /** (1.17) cells of a grid row: [cols] equal cells, the missing ones empty so a short last row doesn't stretch. */
+    private fun gridRows(into: LinearLayout, ids: List<String>, cols: Int = 3) {
+        for (chunk in ids.chunked(cols)) {
+            val row = ui.row().apply { weightSum = cols.toFloat() }
+            for (i in 0 until cols) {
+                val lp = LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { rightMargin = if (i < cols - 1) ui.dpi(8) else 0 }
+                val id = chunk.getOrNull(i)
+                if (id != null) row.addView(gameTile(id), lp) else row.addView(View(this), lp)
+            }
+            // equal height for every tile of the row
+            into.addView(row, ui.block(8))
+        }
+    }
+
     private fun gamesPage() = page {
+        val col = this
+        val total = gameGroups.sumOf { it.games.size }
         addView(ui.label(getString(R.string.tab_games)))
-        addView(ui.text(getString(R.string.you_games_how), 14f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.18f) }, ui.block(8))
-        addView(ui.button(getString(R.string.games_open), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "games") }, ui.block(16))
+        addView(ui.text(getString(R.string.games_sub, total), 14f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.18f) }, ui.block(6))
+        // the two things you want most: the arcade, and "surprise me"
+        val hero = ui.row().apply { weightSum = 3f }
+        hero.addView(ui.button(getString(R.string.games_open), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "games") },
+            LinearLayout.LayoutParams(0, WRAP_CONTENT, 2f).apply { rightMargin = ui.dpi(10) })
+        hero.addView(ui.button("⚄ " + getString(R.string.games_random), Ui.Kind.LINE) {
+            val last = recentGames().firstOrNull()
+            playGame(gameGroups.flatMap { it.games }.filter { it != last }.random())
+        }.apply { minimumHeight = ui.dpi(56) }, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f))
+        addView(hero, ui.block(16))
+        // (1.17) «Seguir jugando»: the last three, filled again each time the page is built or a game is picked
+        val recentBox = ui.col()
+        fun fillRecent() {
+            recentBox.removeAllViews()
+            val rec = recentGames()
+            if (rec.isEmpty()) { recentBox.visibility = View.GONE; return }
+            recentBox.visibility = View.VISIBLE
+            recentBox.addView(ui.text(getString(R.string.games_recent).uppercase(), 12f, Hud.GREEN, ui.mono).apply { letterSpacing = 0.12f })
+            gridRows(recentBox, rec)
+        }
+        fillRecent()
+        addView(recentBox, ui.block(20))
+        gamesRecentRefresh = { fillRecent() }
         // (1.16.0, Emma: "agrupa los minijuegos") each game in its section; a section folds on a tap, and the
-        // fold stays on this phone (its own prefs, not the account's)
+        // fold stays on this phone (its own prefs, not the account's). (1.17) quieter heads, a smooth fold.
         val folds = this@MainActivity.getSharedPreferences("games_groups", MODE_PRIVATE)
         for (group in gameGroups) {
             val shut = folds.getBoolean(group.id, false)
             val arrow = ui.text(if (shut) "▸" else "▾", 16f, Hud.YELLOW, ui.mono)
             val head = ui.row().apply {
                 isClickable = true
-                minimumHeight = ui.dpi(40)
+                isFocusable = true
+                minimumHeight = ui.dpi(48)
                 addView(ui.text(getString(group.title).uppercase(), 12f, Hud.CYAN, ui.mono).apply { letterSpacing = 0.12f },
                     LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-                addView(ui.text(group.games.size.toString(), 12f, Hud.PAPER_2, ui.mono))
+                addView(ui.text(group.games.size.toString(), 12f, Hud.PAPER_3, ui.mono))
                 addView(arrow, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { leftMargin = ui.dpi(10) })
             }
+            ui.pressRow(head)
             val body = ui.col()
-            var row: LinearLayout? = null
-            for ((i, id) in group.games.withIndex()) {
-                if (i % 3 == 0) row = ui.row().also { body.addView(it, ui.block(10)) }
-                val fresh = id in gameFresh
-                val cell = ui.col().apply {
-                    gravity = Gravity.CENTER
-                    background = ui.plate(if (fresh) Hud.GREEN else Hud.LINE_STRONG)
-                    setPadding(ui.dpi(6), ui.dpi(14), ui.dpi(6), ui.dpi(12))
-                    isClickable = true
-                    setOnClickListener { PageActivity.open(this@MainActivity, "games", id) }
-                    addView(ui.text(gameIcon[id].orEmpty(), 26f, if (fresh) Hud.GREEN else Hud.YELLOW, ui.head).apply { gravity = Gravity.CENTER })
-                    addView(ui.text(getString(gameName.getValue(id)), 12f, Hud.PAPER, ui.mono).apply { gravity = Gravity.CENTER; maxLines = 2 }, ui.block(6))
-                    if (fresh) addView(ui.text(getString(R.string.games_new), 9f, Hud.GREEN, ui.mono).apply { gravity = Gravity.CENTER; letterSpacing = 0.12f }, ui.block(2))
-                }
-                row?.addView(cell, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = if (i % 3 < 2) ui.dpi(8) else 0 })
-            }
+            gridRows(body, group.games)
             fun show(on: Boolean) {
                 body.visibility = if (on) View.VISIBLE else View.GONE
                 arrow.text = if (on) "▾" else "▸"
@@ -5608,20 +5718,29 @@ class MainActivity : Activity() {
             show(!shut)
             head.setOnClickListener {
                 val on = body.visibility != View.VISIBLE
+                if (ui.motionLevel > 0) android.transition.TransitionManager.beginDelayedTransition(col,
+                    android.transition.AutoTransition().apply { duration = 220 })
                 show(on)
                 folds.edit().putBoolean(group.id, !on).apply()
             }
-            addView(head, ui.block(14))
-            addView(body, ui.block(2))
+            addView(head, ui.block(10))
+            addView(body)
         }
-        // (1.11.0, Emma: "cuando juegues en la app debe desaparecer la Capri de encima, como opcional")
-        addView(ui.card(Hud.CYAN).apply {
-            addView(ui.label(getString(R.string.games_hide_title), Hud.CYAN))
-            addView(ui.text(getString(R.string.games_hide_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
-            addView(choice(listOf(R.string.games_hide_on to true, R.string.games_hide_off to false),
-                { PageActivity.hideWhilePlaying(this@MainActivity) }, { x, y -> x == y }) { PageActivity.setHideWhilePlaying(this@MainActivity, it) }, ui.block(10))
-        }, ui.block(18))
+        // (1.11.0, Emma: "cuando juegues en la app debe desaparecer la Capri de encima, como opcional"), (1.17) one quiet line
+        val hide = ui.row().apply { minimumHeight = ui.dpi(56) }
+        val hideText = ui.col().apply {
+            addView(ui.text(getString(R.string.games_hide_title), 14f, Hud.PAPER, ui.head))
+            addView(ui.text(getString(R.string.games_hide_how), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f); maxLines = 3 }, ui.block(2))
+        }
+        hide.addView(hideText, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(12) })
+        hide.addView(choice(listOf(R.string.games_hide_on to true, R.string.games_hide_off to false),
+            { PageActivity.hideWhilePlaying(this@MainActivity) }, { x, y -> x == y }) { PageActivity.setHideWhilePlaying(this@MainActivity, it) },
+            LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+        addView(hide, ui.block(22))
     }
+
+    /** (1.17) refills the «Seguir jugando» row of Juegos (set by gamesPage). */
+    private var gamesRecentRefresh: (() -> Unit)? = null
 
     // ---------- Comunidad (a tab again in 1.11.0): Discord, TikTok and supporting Capri ----------
 
@@ -5632,11 +5751,11 @@ class MainActivity : Activity() {
     // (1.12.0, Emma) Funciones: what she does for you every day, out of Ajustes: her sleep mode, your classes and
     // calendar, and her care (battery, breaks)
     private fun funcsPage() = page {
-        addView(ui.label(getString(R.string.tab_funcs)))
-        addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(4))
+        // (the section bar above already says «Funciones»: no second title, just the one line of what this is)
+        addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(4))
         // (1.17, Emma: "que no se vea tan cargada") two groups of calm rows: one line each, a tap opens it softly;
         // only the open one carries its colour
-        addView(groupTitle(getString(R.string.funcs_group_day)), ui.block(18))
+        addView(groupTitle(getString(R.string.funcs_group_day)), ui.block(20))
         addView(foldCalm(weeklyCard(), Hud.YELLOW).also { spots["funcs:weekly"] = it }, ui.block(8)) // (Weekly.kt) Tu semana con Capri
         addView(foldCalm(sleepCard(), Hud.CYAN), ui.block(8))
         addView(foldCalm(zenCard(), Hud.GREEN), ui.block(8)) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone

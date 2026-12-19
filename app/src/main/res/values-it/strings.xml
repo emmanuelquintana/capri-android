@@ -147,6 +147,7 @@
     <string name="voice_starting">Avvio… (Capri è accesa?)</string>
     <string name="tab_cmds">Comandi</string>
     <string name="cmds_intro">Cosa puoi chiederle, ad alta voce o scritto nella sua chat.</string>
+    <string name="cmds_try">Tocca un esempio per scriverlo nella sua chat.</string>
     <string-array name="cmds">
         <item>#Parlale</item>
         <item>Attivalo in Impostazioni → Parlale. Di’ “Capri” e quello che vuoi; se dici solo “Capri”, ascolta per qualche secondo. Tutto questo funziona anche scritto nella sua chat.</item>
@@ -488,6 +489,9 @@
     <string name="chat_voice_talk_pct">🔊 Sta parlando · %1$d%%</string>
     <string name="main_donate">Dona</string>
     <string name="games_open">Apri la sala giochi</string>
+    <string name="games_sub">%d giochi senza internet. Lei gioca con te.</string>
+    <string name="games_random">A caso</string>
+    <string name="games_recent">Continua a giocare</string>
     <string name="games_new">NUOVO</string>
     <string name="games_hide_title">Capri fluttuante mentre giochi</string>
     <string name="games_hide_how">Mentre giochi qui, la sua versione fluttuante sullo schermo può farsi da parte per non coprire il gioco. Ti guarda comunque dall’angolo del gioco.</string>
@@ -715,6 +719,7 @@
     <string name="cv_test_speakoff">La sua voce è spenta (La sua voce › Attivo).</string>
     <string name="cv_test_muted">Il volume multimediale è a 0: alzalo e riprova.</string>
     <string name="vt_open">Come le do la sua voce?</string>
+    <string name="vt_open_short">La sua voce ›</string>
     <string name="ears_passive">Ascolto passivo («Ehi Capri»)</string>
     <string name="ears_passive_how">Un piccolo modello sul telefono ascolta solo il suo nome: niente bip, niente microfono che si accende e si spegne. Si scarica una volta per lingua (circa 40 MB) con il Wi-Fi.</string>
     <string name="ears_passive_ready">Pronta: ti ascolta in sottofondo.</string>

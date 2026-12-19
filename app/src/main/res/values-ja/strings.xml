@@ -147,6 +147,7 @@
     <string name="voice_starting">起動中…（カプリはオン？）</string>
     <string name="tab_cmds">コマンド</string>
     <string name="cmds_intro">声で、またはチャットに書いて頼めること。</string>
+    <string name="cmds_try">例をタップすると、チャットに入力されます。</string>
     <string-array name="cmds">
         <item>#彼女と話す</item>
         <item>設定 → 彼女と話す でオンに。「カプリ」と言ってから用件を。「カプリ」だけなら数秒間聞いてくれます。全部チャットに書いても使えます。</item>
@@ -487,6 +488,9 @@
     <string name="chat_voice_talk_pct">🔊 話し中 · %1$d%%</string>
     <string name="main_donate">寄付</string>
     <string name="games_open">ゲームセンターを開く</string>
+    <string name="games_sub">ネット不要の%d個のゲーム。カプリが一緒に遊びます。</string>
+    <string name="games_random">おまかせ</string>
+    <string name="games_recent">続きから</string>
     <string name="games_new">NEW</string>
     <string name="games_hide_title">プレイ中の浮遊カプリ</string>
     <string name="games_hide_how">ここで遊んでいる間、画面の上に浮かんでいるカプリはゲームを隠さないように脇によけます。ゲームの隅からちゃんと見ています。</string>
@@ -711,6 +715,7 @@
     <string name="cv_test_speakoff">彼女の声がオフです（彼女の声 › オン）。</string>
     <string name="cv_test_muted">メディアの音量が0です：上げてからもう一度。</string>
     <string name="vt_open">どうやって声をあげるの？</string>
+    <string name="vt_open_short">彼女の声 ›</string>
     <string name="ears_passive">パッシブリスニング(「ねえ、カプリ」)</string>
     <string name="ears_passive_how">スマホ上の小さなモデルが彼女の名前だけを聞き取ります。ビープ音もマイクのオン・オフもありません。言語ごとに一度だけ(約40 MB)Wi-Fiでダウンロードします。</string>
     <string name="ears_passive_ready">準備完了:バックグラウンドで聞いています。</string>
