@@ -79,6 +79,8 @@ shot() {
 
 echo "Android $(adb shell getprop ro.build.version.release) · WebView: $(adb shell dumpsys webviewupdate | grep -m1 -o 'Current WebView package.*')"
 adb shell am start -n $PKG/.MainActivity >/dev/null
+# the emulator's launcher sometimes says it isn't responding and covers the app: keep waiting for it
+sleep 6; tap "wait"
 shot 01-boot-early 2
 shot 02-boot 7
 tap "empezar"
