@@ -909,6 +909,7 @@ class MainActivity : Activity() {
         if (madeIn != null && Lang.get(this) != madeIn) { recreate(); return }
         if (!::ui.isInitialized) return
         CapriVoice.keepFresh(this) // (1.17) her phrases, current, on their own in the background
+        gamesRecentRefresh?.invoke() // (1.17) «Seguir jugando» after coming back from a game
         ui.motionLevel = ui.motionFrom(this) // (1.16) ultra ligero / ligero / her animations: how much the app moves
         // back in the app: her service can take the microphone again if her ears are on (Android
         // only lets it while the app is in front)
@@ -5576,41 +5577,95 @@ class MainActivity : Activity() {
     /** (1.16.0) the games of this version: they carry NUEVO (1.15.0's hack, snake and lights are old now). */
     private val gameFresh = setOf("hangman", "tetris", "pinball", "breakout", "flap", "sudoku")
 
+    /** (1.17) the games you played last (ids, newest first, at most 3): kept on this phone, shown as a row at the top of Juegos. */
+    private fun recentGames(): List<String> =
+        getSharedPreferences("games_groups", MODE_PRIVATE).getString("recent", "").orEmpty().split(",").filter { it in gameName }
+
+    /** (1.17) opens a game of the Juegos tab and remembers it as the last one. */
+    private fun playGame(id: String) {
+        val prefs = getSharedPreferences("games_groups", MODE_PRIVATE)
+        prefs.edit().putString("recent", (listOf(id) + recentGames().filter { it != id }).take(3).joinToString(",")).apply()
+        PageActivity.open(this, "games", id)
+    }
+
+    /** (1.17) one tile of the grid: a quiet plate, her glyph and the name; new games wear green. Big enough for a thumb (88 dp). */
+    private fun gameTile(id: String, big: Boolean = false): LinearLayout {
+        val fresh = id in gameFresh
+        return ui.col().apply {
+            gravity = Gravity.CENTER
+            minimumHeight = ui.dpi(88)
+            background = ui.plate(if (fresh) Hud.GREEN else Hud.LINE, Hud.INK_2)
+            setPadding(ui.dpi(6), ui.dpi(12), ui.dpi(6), ui.dpi(10))
+            isClickable = true
+            isFocusable = true
+            contentDescription = getString(gameName.getValue(id))
+            setOnClickListener { playGame(id) }
+            ui.press(this)
+            addView(ui.text(gameIcon[id].orEmpty(), if (big) 28f else 24f, if (fresh) Hud.GREEN else Hud.YELLOW, ui.head).apply { gravity = Gravity.CENTER })
+            addView(ui.text(getString(gameName.getValue(id)), 12f, Hud.PAPER, ui.mono).apply { gravity = Gravity.CENTER; maxLines = 2 }, ui.block(6))
+            if (fresh) addView(ui.text(getString(R.string.games_new), 9f, Hud.GREEN, ui.mono).apply { gravity = Gravity.CENTER; letterSpacing = 0.12f }, ui.block(2))
+        }
+    }
+
+    /** (1.17) cells of a grid row: [cols] equal cells, the missing ones empty so a short last row doesn't stretch. */
+    private fun gridRows(into: LinearLayout, ids: List<String>, cols: Int = 3) {
+        for (chunk in ids.chunked(cols)) {
+            val row = ui.row().apply { weightSum = cols.toFloat() }
+            for (i in 0 until cols) {
+                val lp = LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { rightMargin = if (i < cols - 1) ui.dpi(8) else 0 }
+                val id = chunk.getOrNull(i)
+                if (id != null) row.addView(gameTile(id), lp) else row.addView(View(this), lp)
+            }
+            // equal height for every tile of the row
+            into.addView(row, ui.block(8))
+        }
+    }
+
     private fun gamesPage() = page {
+        val col = this
+        val total = gameGroups.sumOf { it.games.size }
         addView(ui.label(getString(R.string.tab_games)))
-        addView(ui.text(getString(R.string.you_games_how), 14f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.18f) }, ui.block(8))
-        addView(ui.button(getString(R.string.games_open), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "games") }, ui.block(16))
+        addView(ui.text(getString(R.string.games_sub, total), 14f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.18f) }, ui.block(6))
+        // the two things you want most: the arcade, and "surprise me"
+        val hero = ui.row().apply { weightSum = 3f }
+        hero.addView(ui.button(getString(R.string.games_open), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "games") },
+            LinearLayout.LayoutParams(0, WRAP_CONTENT, 2f).apply { rightMargin = ui.dpi(10) })
+        hero.addView(ui.button("⚄ " + getString(R.string.games_random), Ui.Kind.LINE) {
+            val last = recentGames().firstOrNull()
+            playGame(gameGroups.flatMap { it.games }.filter { it != last }.random())
+        }.apply { minimumHeight = ui.dpi(56) }, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f))
+        addView(hero, ui.block(16))
+        // (1.17) «Seguir jugando»: the last three, filled again each time the page is built or a game is picked
+        val recentBox = ui.col()
+        fun fillRecent() {
+            recentBox.removeAllViews()
+            val rec = recentGames()
+            if (rec.isEmpty()) { recentBox.visibility = View.GONE; return }
+            recentBox.visibility = View.VISIBLE
+            recentBox.addView(ui.text(getString(R.string.games_recent).uppercase(), 12f, Hud.GREEN, ui.mono).apply { letterSpacing = 0.12f })
+            gridRows(recentBox, rec)
+        }
+        fillRecent()
+        addView(recentBox, ui.block(20))
+        gamesRecentRefresh = { fillRecent() }
         // (1.16.0, Emma: "agrupa los minijuegos") each game in its section; a section folds on a tap, and the
-        // fold stays on this phone (its own prefs, not the account's)
+        // fold stays on this phone (its own prefs, not the account's). (1.17) quieter heads, a smooth fold.
         val folds = this@MainActivity.getSharedPreferences("games_groups", MODE_PRIVATE)
         for (group in gameGroups) {
             val shut = folds.getBoolean(group.id, false)
             val arrow = ui.text(if (shut) "▸" else "▾", 16f, Hud.YELLOW, ui.mono)
             val head = ui.row().apply {
                 isClickable = true
-                minimumHeight = ui.dpi(40)
+                isFocusable = true
+                minimumHeight = ui.dpi(48)
                 addView(ui.text(getString(group.title).uppercase(), 12f, Hud.CYAN, ui.mono).apply { letterSpacing = 0.12f },
                     LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-                addView(ui.text(group.games.size.toString(), 12f, Hud.PAPER_2, ui.mono))
+                addView(ui.text(group.games.size.toString(), 12f, Hud.PAPER_3, ui.mono))
                 addView(arrow, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { leftMargin = ui.dpi(10) })
             }
+            ui.pressRow(head)
             val body = ui.col()
-            var row: LinearLayout? = null
-            for ((i, id) in group.games.withIndex()) {
-                if (i % 3 == 0) row = ui.row().also { body.addView(it, ui.block(10)) }
-                val fresh = id in gameFresh
-                val cell = ui.col().apply {
-                    gravity = Gravity.CENTER
-                    background = ui.plate(if (fresh) Hud.GREEN else Hud.LINE_STRONG)
-                    setPadding(ui.dpi(6), ui.dpi(14), ui.dpi(6), ui.dpi(12))
-                    isClickable = true
-                    setOnClickListener { PageActivity.open(this@MainActivity, "games", id) }
-                    addView(ui.text(gameIcon[id].orEmpty(), 26f, if (fresh) Hud.GREEN else Hud.YELLOW, ui.head).apply { gravity = Gravity.CENTER })
-                    addView(ui.text(getString(gameName.getValue(id)), 12f, Hud.PAPER, ui.mono).apply { gravity = Gravity.CENTER; maxLines = 2 }, ui.block(6))
-                    if (fresh) addView(ui.text(getString(R.string.games_new), 9f, Hud.GREEN, ui.mono).apply { gravity = Gravity.CENTER; letterSpacing = 0.12f }, ui.block(2))
-                }
-                row?.addView(cell, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = if (i % 3 < 2) ui.dpi(8) else 0 })
-            }
+            gridRows(body, group.games)
             fun show(on: Boolean) {
                 body.visibility = if (on) View.VISIBLE else View.GONE
                 arrow.text = if (on) "▾" else "▸"
@@ -5618,20 +5673,29 @@ class MainActivity : Activity() {
             show(!shut)
             head.setOnClickListener {
                 val on = body.visibility != View.VISIBLE
+                if (ui.motionLevel > 0) android.transition.TransitionManager.beginDelayedTransition(col,
+                    android.transition.AutoTransition().apply { duration = 220 })
                 show(on)
                 folds.edit().putBoolean(group.id, !on).apply()
             }
-            addView(head, ui.block(14))
-            addView(body, ui.block(2))
+            addView(head, ui.block(10))
+            addView(body)
         }
-        // (1.11.0, Emma: "cuando juegues en la app debe desaparecer la Capri de encima, como opcional")
-        addView(ui.card(Hud.CYAN).apply {
-            addView(ui.label(getString(R.string.games_hide_title), Hud.CYAN))
-            addView(ui.text(getString(R.string.games_hide_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
-            addView(choice(listOf(R.string.games_hide_on to true, R.string.games_hide_off to false),
-                { PageActivity.hideWhilePlaying(this@MainActivity) }, { x, y -> x == y }) { PageActivity.setHideWhilePlaying(this@MainActivity, it) }, ui.block(10))
-        }, ui.block(18))
+        // (1.11.0, Emma: "cuando juegues en la app debe desaparecer la Capri de encima, como opcional"), (1.17) one quiet line
+        val hide = ui.row().apply { minimumHeight = ui.dpi(56) }
+        val hideText = ui.col().apply {
+            addView(ui.text(getString(R.string.games_hide_title), 14f, Hud.PAPER, ui.head))
+            addView(ui.text(getString(R.string.games_hide_how), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f); maxLines = 3 }, ui.block(2))
+        }
+        hide.addView(hideText, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(12) })
+        hide.addView(choice(listOf(R.string.games_hide_on to true, R.string.games_hide_off to false),
+            { PageActivity.hideWhilePlaying(this@MainActivity) }, { x, y -> x == y }) { PageActivity.setHideWhilePlaying(this@MainActivity, it) },
+            LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+        addView(hide, ui.block(22))
     }
+
+    /** (1.17) refills the «Seguir jugando» row of Juegos (set by gamesPage). */
+    private var gamesRecentRefresh: (() -> Unit)? = null
 
     // ---------- Comunidad (a tab again in 1.11.0): Discord, TikTok and supporting Capri ----------
 

@@ -486,6 +486,9 @@
     <string name="chat_voice_talk_pct">🔊 話し中 · %1$d%%</string>
     <string name="main_donate">寄付</string>
     <string name="games_open">ゲームセンターを開く</string>
+    <string name="games_sub">ネット不要の%d個のゲーム。カプリが一緒に遊びます。</string>
+    <string name="games_random">おまかせ</string>
+    <string name="games_recent">続きから</string>
     <string name="games_new">NEW</string>
     <string name="games_hide_title">プレイ中の浮遊カプリ</string>
     <string name="games_hide_how">ここで遊んでいる間、画面の上に浮かんでいるカプリはゲームを隠さないように脇によけます。ゲームの隅からちゃんと見ています。</string>

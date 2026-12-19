@@ -486,6 +486,9 @@
     <string name="chat_voice_talk_pct">🔊 Đang nói · %1$d%%</string>
     <string name="main_donate">Ủng hộ</string>
     <string name="games_open">Mở khu trò chơi</string>
+    <string name="games_sub">%d trò chơi không cần internet. Cô ấy chơi cùng bạn.</string>
+    <string name="games_random">Ngẫu nhiên</string>
+    <string name="games_recent">Chơi tiếp</string>
     <string name="games_new">MỚI</string>
     <string name="games_hide_title">Capri nổi khi bạn chơi</string>
     <string name="games_hide_how">Khi bạn chơi ở đây, Capri nổi trên màn hình có thể tránh sang một bên để không che trò chơi. Cô ấy vẫn xem từ góc của trò chơi.</string>

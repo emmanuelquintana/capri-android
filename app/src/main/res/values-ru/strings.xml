@@ -494,6 +494,9 @@
     <string name="chat_voice_talk_pct">🔊 Говорит · %1$d%%</string>
     <string name="main_donate">Поддержать</string>
     <string name="games_open">Открыть игровой зал</string>
+    <string name="games_sub">%d игр без интернета. Она играет с тобой.</string>
+    <string name="games_random">Случайно</string>
+    <string name="games_recent">Продолжить игру</string>
     <string name="games_new">НОВОЕ</string>
     <string name="games_hide_title">Летающая Капри во время игры</string>
     <string name="games_hide_how">Пока ты играешь здесь, Капри, парящая над экраном, может отойти, чтобы не закрывать игру. Она всё равно смотрит из угла игры.</string>
