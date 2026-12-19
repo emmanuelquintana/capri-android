@@ -1048,6 +1048,20 @@ class MainActivity : Activity() {
             }, ui.block(10))
         }, ui.block(16))
 
+        // (1.17) the community in ONE folded card, at the very top (Emma: «súbelo al principio»): Discord, Donar, TikTok, X
+        addView(fold(ui.card(Hud.RED).apply {
+            addView(ui.label(getString(R.string.community_title), Hud.RED))
+            addView(ui.text(getString(R.string.community_how_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
+            // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
+            if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
+                // the heart is a drawn icon on the button's left, not a glyph in its text
+                compoundDrawablePadding = ui.dpi(8)
+                setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
+            }, ui.block(8))
+            addView(ui.button(getString(R.string.community_tiktok) + " ↗", Ui.Kind.LINE) { openLink(TIKTOK) }, ui.block(8))
+            addView(ui.button(getString(R.string.community_x) + " ↗", Ui.Kind.LINE) { openLink(X) }, ui.block(8))
+        }), ui.block(14))
         // status and Start
         val status = ui.card()
         val statusRow = ui.row()
@@ -1090,20 +1104,6 @@ class MainActivity : Activity() {
         }.also { spots["news:cmds"] = it }, ui.block(14))
         addView(ui.button(getString(R.string.vt_open), Ui.Kind.LINE) { voiceTutorial() }, ui.block(16))
         updatesBody()
-        // (1.17) the community in ONE folded card at the bottom: Discord, Donar, TikTok, X
-        addView(fold(ui.card(Hud.RED).apply {
-            addView(ui.label(getString(R.string.community_title), Hud.RED))
-            addView(ui.text(getString(R.string.community_how_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
-            addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
-            // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
-            if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
-                // the heart is a drawn icon on the button's left, not a glyph in its text
-                compoundDrawablePadding = ui.dpi(8)
-                setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
-            }, ui.block(8))
-            addView(ui.button(getString(R.string.community_tiktok) + " ↗", Ui.Kind.LINE) { openLink(TIKTOK) }, ui.block(8))
-            addView(ui.button(getString(R.string.community_x) + " ↗", Ui.Kind.LINE) { openLink(X) }, ui.block(8))
-        }), ui.block(14))
         // (1.8.2, Emma: no credit line here) the license and its Required Notice stay a tap away, as on the web
         addView(ui.text(getString(R.string.main_license_link), 11f, Hud.PAPER_3, ui.mono).apply {
             letterSpacing = 0.08f
