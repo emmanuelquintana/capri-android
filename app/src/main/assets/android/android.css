@@ -1009,3 +1009,24 @@ body.is-quake { animation: capri-quake 420ms linear; }
 
 /* line icons (icons.js): inline, same baseline as the text */
 .ci{display:inline-block;vertical-align:-3px;}
+
+/* (1.17) wardrobe + store: thumb-sized targets, readable labels, soft edges on the chip rows, press feedback */
+.wardrobe__tab { min-height: 48px; font-size: 13px; transition: background 140ms ease-out, color 140ms ease-out; }
+.wardrobe__chip { min-height: 36px; padding: 0 13px; display: inline-flex; align-items: center; font-size: 12.5px; transition: background 140ms ease-out, color 140ms ease-out; }
+.wardrobe__chips, .store__cats {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 22px), transparent 100%);
+  padding-left: 8px;
+}
+.wardrobe__label { font-size: 12px; margin-top: 14px; }
+.wardrobe__hint { font-size: 12.5px; line-height: 1.4; }
+.wardrobe__tile { font-size: 12.5px; transition: transform 120ms ease-out, background 140ms ease-out; }
+.wardrobe__tile:active { transform: scale(0.97); }
+.wardrobe__done { min-height: 44px; min-width: 84px; }
+.store__card { transition: transform 120ms ease-out; }
+.store__card:active { transform: scale(0.985); }
+.store__note { font-size: 12.5px; }
+@media (prefers-reduced-motion: reduce) {
+  .wardrobe__tile, .wardrobe__tab, .wardrobe__chip, .store__card { transition: none; }
+  .wardrobe__tile:active, .store__card:active { transform: none; }
+}

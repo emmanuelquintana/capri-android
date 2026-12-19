@@ -151,7 +151,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or InputType.TYPE_TEXT_FLAG_MULTI_LINE
             imeOptions = EditorInfo.IME_ACTION_SEND
             background = Hud.Plate(Hud.INK_2, Hud.LINE_STRONG, cut = ui.dp(8f), stroke = ui.dp(1f), offset = 0f)
-            setPadding(ui.dpi(12), ui.dpi(10), ui.dpi(12), ui.dpi(10))
+            setPadding(ui.dpi(14), ui.dpi(11), ui.dpi(14), ui.dpi(11))
             setOnEditorActionListener { _, id, _ -> if (id == EditorInfo.IME_ACTION_SEND) { send(); true } else false }
         }
         // the file for her, one tap from the line to write in (the camera and the rest are in «⋯» up top)
@@ -185,6 +185,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             }
         }
         paintLive()
+        sendBtn.alpha = 0.45f
         input.addView(liveBtn, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(46)).apply { leftMargin = ui.dpi(8) })
         input.addView(sendBtn, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(46)).apply { leftMargin = ui.dpi(8) })
         // (1.13.0, community: "el png de Capri sentada en lateral sobre la barra de texto") she sits on the line to write in
@@ -208,6 +209,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
                 val n = s?.length ?: 0
                 counter.visibility = if (n > LONG_FROM) View.VISIBLE else View.GONE
                 counter.text = a.getString(R.string.lt_chat_counter, n)
+                sendBtn.animate().alpha(if (n == 0) 0.45f else 1f).setDuration(140).start()
             }
             override fun afterTextChanged(s: android.text.Editable?) {}
         })
@@ -217,6 +219,13 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     }
 
     /** Room under the line to write in: the pill bar, or the keyboard (then the bar is hidden). */
+    /** (1.17) A command tapped in Comandos: written in the line, ready to send (nothing is sent). */
+    fun prefill(text: String) {
+        field.setText(text)
+        field.setSelection(field.text.length)
+        field.requestFocus()
+    }
+
     fun setBottom(px: Int) = input.setPadding(ui.dpi(12), ui.dpi(8), ui.dpi(12), px)
 
     private lateinit var liveBtn: TextView
@@ -687,6 +696,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     /** Your history with her, the last of it (bubble chats over your screen too). */
     private fun load() {
         list.removeAllViews()
+        animateNew = false
         val log = ChatLog.forConv(a, Conversations.active(a))
         if (log.length() == 0) bubble(a.getString(R.string.chat_hello, CapriSettings.name(a).ifBlank { a.getString(R.string.chat_you) }).replace(", .", "."), false, "grin")
         var lastDay = ""
@@ -700,6 +710,17 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             bubble(e.optString("a"), false, null)
         }
         scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+        animateNew = true
+    }
+
+    private var animateNew = false
+
+    /** (1.17) Softly down to the newest line, instead of jumping. */
+    private fun toEnd() {
+        scroll.post {
+            val y = (list.height - scroll.height + scroll.paddingBottom).coerceAtLeast(0)
+            if (Math.abs(y - scroll.scrollY) > ui.dpi(900)) scroll.scrollTo(0, y) else scroll.smoothScrollTo(0, y)
+        }
     }
 
     private fun dayLine(d: String) {
@@ -715,18 +736,25 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             scaleType = ImageView.ScaleType.CENTER_CROP
             (face?.let { ui.face(it) } ?: ui.face("smug"))?.let { setImageBitmap(it) }
         }, LinearLayout.LayoutParams(ui.dpi(30), ui.dpi(30)).apply { rightMargin = ui.dpi(6) })
-        val t = ui.text(text, 15f, if (mine) Hud.INK else Hud.PAPER, ui.body).apply {
-            setLineSpacing(0f, 1.15f)
+        val t = ui.text(text, 15.5f, if (mine) Hud.INK else Hud.PAPER, ui.body).apply {
+            setLineSpacing(0f, 1.2f)
             setTextIsSelectable(true)
             background = if (mine) Hud.Plate(Hud.YELLOW, Hud.YELLOW, cut = ui.dp(8f), stroke = 0f, offset = 0f)
             else Hud.Plate(Hud.INK_2, Hud.MANE, cut = ui.dp(8f), stroke = ui.dp(1f), offset = 0f)
-            setPadding(ui.dpi(12), ui.dpi(9), ui.dpi(12), ui.dpi(10))
-            maxWidth = (a.resources.displayMetrics.widthPixels * 0.74).toInt()
+            setPadding(ui.dpi(14), ui.dpi(10), ui.dpi(14), ui.dpi(11))
+            maxWidth = (a.resources.displayMetrics.widthPixels * 0.78).toInt()
         }
         row.addView(t, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
         // (1.12.0, Emma) your picture next to yours, like hers next to hers
         if (mine) row.addView(Profile.Avatar(a), LinearLayout.LayoutParams(ui.dpi(30), ui.dpi(30)).apply { leftMargin = ui.dpi(6) })
-        list.addView(row, ui.block(8))
+        list.addView(row, ui.block(10))
+        // (1.17) a new line slides up 10 dp and fades in (160 ms), never the old history on opening
+        if (animateNew) {
+            row.alpha = 0f
+            row.translationY = ui.dp(10f)
+            row.animate().alpha(1f).translationY(0f).setDuration(160)
+                .setInterpolator(android.view.animation.DecelerateInterpolator(1.6f)).start()
+        }
         return t
     }
 
@@ -760,7 +788,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         typingBubble = bubble("•", false, "thinking").also { it.post(dots) }
         if (!wasOn) bubble(a.getString(R.string.chat_waking), false, "wide").alpha = 0.7f
         status()
-        scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+        toEnd()
         list.removeCallbacks(giveUp)
         list.postDelayed(giveUp, 150_000)
     }
@@ -773,7 +801,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         waiting = id
         typingBubble = bubble("•", false, "thinking").also { it.post(dots) }
         status()
-        scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+        toEnd()
         list.removeCallbacks(giveUp)
         list.postDelayed(giveUp, 150_000)
         return id
@@ -785,7 +813,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         val tb = typingBubble ?: return
         tb.removeCallbacks(dots)
         tb.text = text
-        scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+        toEnd()
     }
 
     private fun answered(r: AppChat.Reply) {
@@ -816,7 +844,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         typingBubble = null
         ui.face(r.face)?.let { headFace.setImageBitmap(it) }
         status()
-        scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+        toEnd()
     }
 
     /** Pollinations/custom image results are downloaded off the UI thread. Tapping opens the

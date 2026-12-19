@@ -98,6 +98,7 @@
     <string name="perm_install_why">Damit ich mich ohne Deinstallieren von GitHub aktualisieren kann. Android fragt dich trotzdem jedes Mal.</string>
     <string name="perm_required">NÖTIG</string>
     <string name="perm_optional">OPTIONAL</string>
+    <string name="perm_more">Optionale Berechtigungen (%1$d)</string>
     <string name="ob_done_line">Alles bereit, %1$s. Wir sehen uns über deinen Apps.</string>
     <string name="ob_done_how">Drück lange auf mich für mein Menü, zieh mich, um mich zu werfen, und streichle mich mit zwei Fingern.</string>
     <string name="ob_need_overlay">Lass sie zuerst über anderen Apps erscheinen.</string>
@@ -146,6 +147,7 @@
     <string name="voice_starting">Startet… (ist Capri an?)</string>
     <string name="tab_cmds">Befehle</string>
     <string name="cmds_intro">Was du sie fragen kannst, laut oder in ihrem Chat geschrieben.</string>
+    <string name="cmds_try">Tippe auf ein Beispiel, um es in ihren Chat zu schreiben.</string>
     <string-array name="cmds">
         <item>#Mit ihr reden</item>
         <item>Schalte es unter Einstellungen → Mit ihr reden ein. Sag „Capri“ und was du willst; sagst du nur „Capri“, hört sie ein paar Sekunden zu. Das alles funktioniert auch geschrieben in ihrem Chat.</item>
@@ -487,6 +489,9 @@
     <string name="chat_voice_talk_pct">🔊 Spricht · %1$d%%</string>
     <string name="main_donate">Spenden</string>
     <string name="games_open">Spielhalle öffnen</string>
+    <string name="games_sub">%d Spiele ohne Internet. Sie spielt mit dir.</string>
+    <string name="games_random">Zufall</string>
+    <string name="games_recent">Weiterspielen</string>
     <string name="games_new">NEU</string>
     <string name="games_hide_title">Schwebende Capri beim Spielen</string>
     <string name="games_hide_how">Während du hier spielst, kann ihre schwebende Version über deinem Bildschirm zur Seite gehen, damit sie das Spiel nicht verdeckt. Sie schaut trotzdem aus der Ecke des Spiels zu.</string>
@@ -714,6 +719,7 @@
     <string name="cv_test_speakoff">Ihre Stimme ist aus (Ihre Stimme › An).</string>
     <string name="cv_test_muted">Deine Medienlautstärke steht auf 0: Dreh sie auf und versuch es nochmal.</string>
     <string name="vt_open">Wie gebe ich ihr ihre Stimme?</string>
+    <string name="vt_open_short">Ihre Stimme ›</string>
     <string name="ears_passive">Passives Zuhören („Hey Capri“)</string>
     <string name="ears_passive_how">Ein kleines Modell auf deinem Handy hört nur auf ihren Namen: keine Pieptöne, kein Mikrofon, das ständig an- und ausgeht. Es wird einmal pro Sprache (etwa 40 MB) über WLAN geladen.</string>
     <string name="ears_passive_ready">Bereit: Sie hört im Hintergrund zu.</string>
@@ -884,6 +890,8 @@
     <string name="ai_keys_forget">Diese Schlüssel vergessen</string>
     <string name="tab_funcs">Funktionen</string>
     <string name="funcs_intro">Was sie jeden Tag für dich tut: sie schläft mit dir, erinnert dich an Kurse und kümmert sich um dich.</string>
+    <string name="funcs_group_day">Dein Tag</string>
+    <string name="funcs_group_care">Fürsorge</string>
     <string name="g_screen">Bildschirm</string>
     <string name="g_screen_how">Was sie auf deinem Bildschirm sieht, und ihre Pille neben der Uhr.</string>
     <string name="g_modes_only">Modi</string>

@@ -100,6 +100,7 @@
     <string name="perm_install_why">So I can update myself from GitHub without uninstalling. Android still asks you to confirm each time.</string>
     <string name="perm_required">NEEDED</string>
     <string name="perm_optional">OPTIONAL</string>
+    <string name="perm_more">Optional permissions (%1$d)</string>
     <string name="ob_done_line">All set, %1$s. See you on top of your apps.</string>
     <string name="ob_done_how">Long-press me for my menu, drag me to throw me, and pet me with two fingers.</string>
     <string name="ob_need_overlay">First let her show over other apps.</string>
@@ -148,6 +149,7 @@
     <string name="voice_starting">Starting… (is Capri on?)</string>
     <string name="tab_cmds">Commands</string>
     <string name="cmds_intro">What you can ask her, out loud or typed in her chat.</string>
+    <string name="cmds_try">Tap an example to write it in her chat.</string>
     <string-array name="cmds">
         <item>#Talk to her</item>
         <item>Turn it on in Settings → Talk to her. Say “Capri” and what you want; if you only say “Capri”, she listens for a few seconds. All of this also works typed in her chat.</item>
@@ -494,6 +496,9 @@
     <string name="chat_voice_talk_pct">🔊 Speaking · %1$d%%</string>
     <string name="main_donate">Donate</string>
     <string name="games_open">Open the arcade</string>
+    <string name="games_sub">%d games with no internet. She plays against you.</string>
+    <string name="games_random">Surprise me</string>
+    <string name="games_recent">Keep playing</string>
     <string name="games_new">NEW</string>
     <string name="games_hide_title">Floating Capri while you play</string>
     <string name="games_hide_how">While you play here, her floating self over your screen can step aside so it doesn’t cover the game. She still watches from the corner of the game.</string>
@@ -726,6 +731,7 @@
     <string name="cv_test_speakoff">Her voice is off (Her voice › On).</string>
     <string name="cv_test_muted">Your media volume is at 0: turn it up and try again.</string>
     <string name="vt_open">How do I give her her voice?</string>
+    <string name="vt_open_short">Her voice ›</string>
     <string name="ears_passive">Passive listening (\"Hey Capri\")</string>
     <string name="ears_passive_how">A small model on your phone listens only for her name: no beeps, no mic switching on and off. It downloads once per language (about 40 MB), on Wi-Fi.</string>
     <string name="ears_passive_ready">Ready: she listens in the background.</string>
@@ -896,6 +902,8 @@
     <string name="ai_keys_forget">Forget these keys</string>
     <string name="tab_funcs">Functions</string>
     <string name="funcs_intro">What she does for you every day: she sleeps with you, reminds you of your classes and looks after you.</string>
+    <string name="funcs_group_day">Your day</string>
+    <string name="funcs_group_care">Care</string>
     <string name="g_screen">Screen</string>
     <string name="g_screen_how">What she sees on your screen, and her pill by the clock.</string>
     <string name="g_modes_only">Modes</string>

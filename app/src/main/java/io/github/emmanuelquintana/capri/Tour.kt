@@ -164,7 +164,13 @@ class Tour(
     private fun fill(step: Step) {
         card.removeAllViews()
         card.addView(ui.label(a.getString(R.string.tour_step, at + 1, steps.size), Hud.YELLOW))
-        card.addView(ui.text(step.title, 18f, Hud.PAPER, ui.head), ui.block(6))
+        // (1.17) where you are in the tour, at a glance: one segment per step, lit up to this one
+        val dots = ui.row()
+        for (i in steps.indices) dots.addView(View(a).apply {
+            background = Hud.Plate(if (i <= at) Hud.YELLOW else Hud.LINE_STRONG, 0, cut = 0f, stroke = 0f, offset = 0f)
+        }, LinearLayout.LayoutParams(0, ui.dpi(3), 1f).apply { rightMargin = ui.dpi(3) })
+        card.addView(dots, ui.block(8))
+        card.addView(ui.text(step.title, 18f, Hud.PAPER, ui.head), ui.block(10))
         card.addView(ui.text(step.text, 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(4))
         val row = ui.row()
         val last = at == steps.size - 1
