@@ -674,6 +674,11 @@ class MainActivity : Activity() {
         sectionBar.animate().cancel()
         sectionBar.alpha = 1f
         sectionBar.visibility = if (sectionOn) View.VISIBLE else View.GONE
+        // (1.17) with no search bar above it (the player), the switch keeps clear of the campanita
+        (sectionBar.layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
+            val want = if (searchBar.visibility == View.VISIBLE) ui.dpi(20) else ui.dpi(64)
+            if (lp.rightMargin != want) { lp.rightMargin = want; sectionBar.layoutParams = lp }
+        }
         if (sectionOn) {
             val mine = i == TAB_STYLE || i == TAB_FUNCS
             val pair = if (mine) listOf(TAB_STYLE to R.string.tab_style, TAB_FUNCS to R.string.tab_funcs) else listOf(TAB_MUSIC to R.string.tab_music, TAB_GAMES to R.string.tab_games)
