@@ -33,4 +33,11 @@
     <string name="set_intro_short">Alles, gruppiert nach dem, was du tun willst. Tipp: oben suchen.</string>
     <string name="set_state_ok">Alles bereit</string>
     <string name="set_state_missing">Eine Berechtigung fehlt</string>
+    <string name="todo_title">Noch offen</string>
+    <string name="todo_ears">„Oye Capri“ einschalten</string>
+    <string name="todo_ears_how">Damit du sie ansprechen kannst, ohne das Handy anzufassen.</string>
+    <string name="todo_ai">Gib ihr deine eigene KI</string>
+    <string name="todo_ai_how">Sie nutzt gerade die kostenlose. Mit deinem Schlüssel antwortet sie schneller und besser.</string>
+    <string name="hint_section">Zwei Bildschirme hier: %1$s und %2$s. Oben umschalten.</string>
+    <string name="set_quick">Am häufigsten</string>
 </resources>

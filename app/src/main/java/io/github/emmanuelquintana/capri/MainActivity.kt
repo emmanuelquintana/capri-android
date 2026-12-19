@@ -691,6 +691,12 @@ class MainActivity : Activity() {
                 v.background = if (on) Hud.Plate(Hud.YELLOW, 0, cut = ui.dp(6f), stroke = 0f, offset = 0f)
                 else Hud.Plate(Hud.INK, Hud.LINE_STRONG, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             }
+            // first time on a screen with a second one beside it: say so, once
+            val hintPrefs = getSharedPreferences("app", MODE_PRIVATE)
+            if (!sectionWas && !hintPrefs.getBoolean("sectionHint", false)) {
+                hintPrefs.edit().putBoolean("sectionHint", true).apply()
+                Toast.makeText(this, getString(R.string.hint_section, getString(pair[0].second), getString(pair[1].second)), Toast.LENGTH_LONG).show()
+            }
             if (!sectionWas && animate && ui.motionLevel > 0) {
                 sectionBar.alpha = 0f
                 sectionBar.animate().alpha(1f).setDuration(220).start()
@@ -1042,6 +1048,20 @@ class MainActivity : Activity() {
             }, ui.block(10))
         }, ui.block(16))
 
+        // (1.17) the community in ONE folded card, at the very top (Emma: «súbelo al principio»): Discord, Donar, TikTok, X
+        addView(fold(ui.card(Hud.RED).apply {
+            addView(ui.label(getString(R.string.community_title), Hud.RED))
+            addView(ui.text(getString(R.string.community_how_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
+            // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
+            if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
+                // the heart is a drawn icon on the button's left, not a glyph in its text
+                compoundDrawablePadding = ui.dpi(8)
+                setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
+            }, ui.block(8))
+            addView(ui.button(getString(R.string.community_tiktok) + " ↗", Ui.Kind.LINE) { openLink(TIKTOK) }, ui.block(8))
+            addView(ui.button(getString(R.string.community_x) + " ↗", Ui.Kind.LINE) { openLink(X) }, ui.block(8))
+        }), ui.block(14))
         // status and Start
         val status = ui.card()
         val statusRow = ui.row()
@@ -1069,6 +1089,10 @@ class MainActivity : Activity() {
         addView(startBtn, ui.block(14))
         // (1.17) Tu recap, right under the Start button
         addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
+        // (1.17) Te falta: what is still not set up (her ears, her own AI), each one a tap away; gone when there is nothing
+        todoBox = ui.card(Hud.YELLOW)
+        addView(todoBox, ui.block(14))
+        drawTodo()
         // (1.17) Descubre: the things she can do, so people find the options they already have
         addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
 
@@ -1080,20 +1104,6 @@ class MainActivity : Activity() {
         }.also { spots["news:cmds"] = it }, ui.block(14))
         addView(ui.button(getString(R.string.vt_open), Ui.Kind.LINE) { voiceTutorial() }, ui.block(16))
         updatesBody()
-        // (1.17) the community in ONE folded card at the bottom: Discord, Donar, TikTok, X
-        addView(fold(ui.card(Hud.RED).apply {
-            addView(ui.label(getString(R.string.community_title), Hud.RED))
-            addView(ui.text(getString(R.string.community_how_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
-            addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
-            // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
-            if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
-                // the heart is a drawn icon on the button's left, not a glyph in its text
-                compoundDrawablePadding = ui.dpi(8)
-                setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
-            }, ui.block(8))
-            addView(ui.button(getString(R.string.community_tiktok) + " ↗", Ui.Kind.LINE) { openLink(TIKTOK) }, ui.block(8))
-            addView(ui.button(getString(R.string.community_x) + " ↗", Ui.Kind.LINE) { openLink(X) }, ui.block(8))
-        }), ui.block(14))
         // (1.8.2, Emma: no credit line here) the license and its Required Notice stay a tap away, as on the web
         addView(ui.text(getString(R.string.main_license_link), 11f, Hud.PAPER_3, ui.mono).apply {
             letterSpacing = 0.08f
@@ -1131,6 +1141,21 @@ class MainActivity : Activity() {
             toggle = ui.button(getString(R.string.discover_more), Ui.Kind.LINE) { showAll = !showAll; redraw() }
             addView(toggle, ui.block(8))
         }.also { redraw() }
+    }
+
+    private lateinit var todoBox: LinearLayout
+
+    /** (1.17) «Te falta»: the setup still undone, as tappable rows. Redrawn by refresh(); hidden when nothing is missing. */
+    private fun drawTodo() {
+        if (!::todoBox.isInitialized) return
+        todoBox.removeAllViews()
+        val items = ArrayList<Triple<Int, Int, () -> Unit>>()
+        if (!Ears.enabled(this)) items += Triple(R.string.todo_ears, R.string.todo_ears_how, { openGroup("voice") })
+        if (CapriSettings.provider(this) == "pollinations") items += Triple(R.string.todo_ai, R.string.todo_ai_how, { openGroup("ai") })
+        todoBox.visibility = if (items.isEmpty()) View.GONE else View.VISIBLE
+        if (items.isEmpty()) return
+        todoBox.addView(ui.label(getString(R.string.todo_title), Hud.YELLOW))
+        for ((t, h, a) in items) todoBox.addView(discoverRow(t, h, a), ui.block(8))
     }
 
     /** (1.17) One row of Descubre: its title, one line of how, a chevron; a tap does its action. */
@@ -4014,6 +4039,17 @@ class MainActivity : Activity() {
     private fun settingsPage() = page {
         addView(ui.label(getString(R.string.tab_settings)))
         addView(ui.text(getString(R.string.set_intro_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        // (1.17) the four most used, one tap from the top: voice, AI, account, permissions
+        val quick = ui.col()
+        fun quickBtn(title: Int, key: String) = ui.button(getString(title), Ui.Kind.LINE) { openGroup(key) }
+        val q1 = ui.row(); val q2 = ui.row()
+        q1.addView(quickBtn(R.string.settings_voice_screen, "voice"), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(6) })
+        q1.addView(quickBtn(R.string.g_ai, "ai"), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        q2.addView(quickBtn(R.string.settings_personal, "personal"), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(6) })
+        q2.addView(quickBtn(R.string.g_perms, "perms"), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        quick.addView(ui.label(getString(R.string.set_quick), Hud.CYAN))
+        quick.addView(q1, ui.block(8)); quick.addView(q2, ui.block(6))
+        addView(quick, ui.block(12))
         // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
         // (1.17) «You» is the profile card, first and unchanged, under its heading
         settingHeading(R.string.set_sec_you, 14)
@@ -5267,6 +5303,7 @@ class MainActivity : Activity() {
         else Hud.Plate(Hud.YELLOW, Hud.MANE, Hud.MANE, cut = ui.dp(14f), stroke = 0f, offset = ui.dp(5f))
         permRows.forEach { it() }
         settingStates.forEach { it() } // (1.17) the menu's live status lines (Listos, the AI, on or off)
+        drawTodo()
         aiText.text = getString(R.string.settings_ai_now, when (val p = CapriSettings.provider(this)) {
             "pollinations" -> getString(R.string.main_ai_free)
             "ollama" -> getString(R.string.main_ai_pc) + " · " + CapriSettings.ollamaHost(this)
