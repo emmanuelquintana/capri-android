@@ -27,14 +27,15 @@ jobs:
         run: python3 -u tools/video/voz_tutorial.py out
       - name: Guardar en la rama
         run: |
-          mkdir -p tools/video/voz-tutorial
-          cp out/informe.txt tools/video/voz-tutorial/
+          mkdir -p tools/video/voz-tutorial-v2
+          cp out/informe.txt tools/video/voz-tutorial-v2/
           for d in es-MX en-US; do
-            mkdir -p tools/video/voz-tutorial/$d
-            for f in out/$d/*.wav; do ffmpeg -v error -y -i "$f" -c:a flac "tools/video/voz-tutorial/$d/$(basename "${f%.wav}").flac"; done
+            mkdir -p tools/video/voz-tutorial-v2/$d
+            for f in out/$d/*.wav; do ffmpeg -v error -y -i "$f" -c:a flac "tools/video/voz-tutorial-v2/$d/$(basename "${f%.wav}").flac"; done
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/video/voz-tutorial
-          git commit -m "Voz del video tutorial (FLAC)"
+          git add tools/video/voz-tutorial-v2
+          git commit -m "Voz del video tutorial, versión 2 (FLAC)"
+          git pull --rebase origin claude/voz-video-tutorial
           git push

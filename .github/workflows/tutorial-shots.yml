@@ -46,4 +46,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/video/capturas-tutorial || true
-          git commit -m "Capturas reales para el video tutorial" && git push || echo "nada que guardar"
+          git commit -m "Capturas reales para el video tutorial" && git pull --rebase origin claude/voz-video-tutorial && git push || echo "nada que guardar"

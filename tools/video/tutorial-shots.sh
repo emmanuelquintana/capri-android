@@ -120,6 +120,15 @@ sub ai
 shot 11-set-ai 2
 adb shell input swipe 500 1700 500 900 600
 shot 12-set-ai-2 3
+# the same AI page, opened from Ajustes (its button says «Usar esta» instead of «Siguiente»)
+tapdown "$(S main_ai_pick)"
+shot 13-pick-ai 4
+tap "$(S ai_key_title)"
+tap "gemini"
+shot 14-pick-gemini 3
+adb shell input swipe 500 1700 500 1000 600
+shot 15-pick-gemini-key 3
+adb shell input keyevent KEYCODE_BACK; sleep 2
 sub voice
 shot 20-set-voice 2
 adb shell input swipe 500 1700 500 900 600
