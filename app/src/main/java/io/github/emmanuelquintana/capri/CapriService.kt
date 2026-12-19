@@ -181,6 +181,7 @@ class CapriService : Service() {
         Diag.init(this)
         running = true
         current = this
+        CapriVoice.keepFresh(this) // (1.17) her phrases up to date in the background, even with the app closed
         // (1.16) the notification first: Android gives a few seconds after the start, and a slow first run after an
         // update («la app no responde») must not use them up. «wanted» is set in onStartCommand, not here: a start
         // nobody asked for (an alarm, the app's chat) must not turn her watchdog back on after a «Salir».
