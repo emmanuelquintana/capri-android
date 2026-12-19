@@ -4049,6 +4049,18 @@ class MainActivity : Activity() {
         q2.addView(quickBtn(R.string.g_perms, "perms"), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         quick.addView(ui.label(getString(R.string.set_quick), Hud.CYAN))
         quick.addView(q1, ui.block(8)); quick.addView(q2, ui.block(6))
+        // two switches that change right here, no screen to open: her ears («Oye Capri») and her voice out loud
+        fun quickSwitch(label: String, sw: LinearLayout) = ui.row().apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(ui.text(label, 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(sw, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+        }
+        quick.addView(quickSwitch("«Oye Capri»", switchRow(true, false, { Ears.enabled(this@MainActivity) }) { want ->
+            if (want != Ears.enabled(this@MainActivity)) toggleVoice()
+        }), ui.block(10))
+        quick.addView(quickSwitch(getString(R.string.voice_speak), switchRow(true, false, { Store(this@MainActivity).configFlag("speak", true) }) {
+            CapriSettings.set(this@MainActivity, "speak", it)
+        }), ui.block(2))
         addView(quick, ui.block(12))
         // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
         // (1.17) «You» is the profile card, first and unchanged, under its heading
