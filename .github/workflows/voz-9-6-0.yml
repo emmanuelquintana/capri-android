@@ -8,9 +8,6 @@ name: Frases de voz 9.6.0
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-0pewgt]
-    paths: ['.github/workflows/voz-9-6-0.yml']
 
 permissions:
   contents: write
