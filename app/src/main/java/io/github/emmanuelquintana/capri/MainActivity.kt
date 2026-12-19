@@ -136,6 +136,10 @@ class MainActivity : Activity() {
 
     /** The same, with its labels as they are (a language's own name). */
     private fun <T> choiceText(options: List<Pair<String, T>>, current: () -> T, same: (T, T) -> Boolean, pick: (T) -> Unit): LinearLayout {
+        // (1.17) an on/off pair (true first, false second) is drawn as one line with a switch instead of two buttons
+        if (options.size == 2 && (options[0].second as? Boolean) == true && (options[1].second as? Boolean) == false) {
+            return switchRow(options[0].second, options[1].second, current, pick)
+        }
         val row = ui.row()
         val buttons = options.map { (label, value) ->
             ui.text(label.uppercase(), 11f, Hud.PAPER, ui.mono).apply {
@@ -163,6 +167,69 @@ class MainActivity : Activity() {
         choices.add(redraw)
         return row
     }
+
+    /**
+     * (1.17) An on/off choice as one line: the state word (On / Off) and a switch, the whole row a tap.
+     * The same pick and save as the two buttons; the thumb glides to its place on a spring (or a plain glide when
+     * the motion is lighter). Its redraw joins [choices], so refresh() keeps it true.
+     */
+    private fun <T> switchRow(onValue: T, offValue: T, current: () -> T, pick: (T) -> Unit): LinearLayout {
+        val row = ui.row().apply {
+            gravity = Gravity.END or Gravity.CENTER_VERTICAL
+            setPadding(0, ui.dpi(6), 0, ui.dpi(6))
+            isClickable = true
+            isFocusable = true
+            layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)
+        }
+        val word = ui.text("", 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }
+        row.addView(word, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = ui.dpi(10) })
+        val track = FrameLayout(this)
+        val thumb = View(this)
+        track.addView(thumb, FrameLayout.LayoutParams(ui.dpi(20), ui.dpi(20), Gravity.START or Gravity.CENTER_VERTICAL).apply { leftMargin = ui.dpi(3) })
+        row.addView(track, LinearLayout.LayoutParams(ui.dpi(46), ui.dpi(26)))
+        var shown: Boolean? = null // the state last drawn (null: not drawn yet, so the thumb is set, not glided)
+        val redraw = {
+            val on = (current() as? Boolean) == true
+            word.text = getString(if (on) R.string.on else R.string.off).uppercase()
+            word.setTextColor(if (on) Hud.GREEN else Hud.PAPER_3)
+            row.contentDescription = getString(if (on) R.string.on else R.string.off)
+            val track2 = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = ui.dp(13f)
+                if (on) setColor(Hud.GREEN)
+                else {
+                    setColor(Hud.INK)
+                    setStroke(ui.dp(1.5f).toInt(), Hud.LINE_STRONG)
+                }
+            }
+            track.background = track2
+            val knob = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(if (on) Hud.INK else Hud.PAPER_3)
+            }
+            thumb.background = knob
+            val target = if (on) ui.dp(20f) else 0f
+            val previous = shown
+            if (previous == null) {
+                thumb.translationX = target
+            } else if (previous != on) {
+                val glide: android.animation.TimeInterpolator =
+                    if (ui.motionLevel == 2) Ui.SPRING_SOFT else android.view.animation.LinearInterpolator()
+                thumb.animate().translationX(target).setDuration(180).setInterpolator(glide).start()
+            }
+            shown = on
+        }
+        redraw()
+        choices.add(redraw)
+        row.setOnClickListener {
+            val on = (current() as? Boolean) == true
+            row.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+            pick(if (on) offValue else onValue)
+            row.postDelayed({ choices.forEach { it() } }, 300)
+        }
+        return row
+    }
+
     private val ticker = android.os.Handler(android.os.Looper.getMainLooper())
     private val tick = object : Runnable {
         override fun run() {
@@ -3901,21 +3968,90 @@ class MainActivity : Activity() {
         }
     }
 
+    // (1.17) the menu's rows that show a live status (Listos, the AI's name, on or off), refreshed by refresh()
+    private val settingStates = ArrayList<() -> Unit>()
+
+    // (1.11.0, Emma: "en ajustes debe ser otro menú donde estén los ajustes agrupados en pantallas, clicables"):
+    // only the menu here; each group is its own screen, with its way back. (1.13.0: the search moved to the top
+    // of the whole app.) (1.17) the groups under seven headings, in this order; the keys stay the same for the tour and search.
     private fun settingsPage() = page {
         addView(ui.label(getString(R.string.tab_settings)))
-        // (1.11.0, Emma: "en ajustes debe ser otro menú donde estén los ajustes agrupados en pantallas, clicables"):
-        // only the menu here; each group is its own screen, with its way back. (1.13.0: the search moved to the top
-        // of the whole app.)
-        addView(ui.text(getString(R.string.settings_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        // (1.16.x, Emma: «un botón de tutoriales») the first row: her tutorials on TikTok
-        addView(ui.text(getString(R.string.ui16_tutorials_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
-        addView(ui.button(getString(R.string.ui16_tutorials) + " ↗", Ui.Kind.LINE) { openTutorials() }, ui.block(8))
+        addView(ui.text(getString(R.string.set_intro_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
         // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
-        addView(profileCard().also { entries["personal"] = it }, ui.block(14))
-        for (g in groups) if (g.key != "personal") addView(entry(g.icon, g.color, g.title, g.how) { openSub(g.page) }.also {
-            entries[g.key] = it
-            if (g.key == "persona") it.addView(moodBars(compact = true), ui.block(10)) // (1.15.3) her mood, live, in the main menu
-        }, ui.block(10))
+        // (1.17) «You» is the profile card, first and unchanged, under its heading
+        settingHeading(R.string.set_sec_you, 14)
+        addView(profileCard().also { entries["personal"] = it }, ui.block(10))
+        settingHeading(R.string.set_sec_voice)
+        settingCard(listOf("voice"))
+        settingHeading(R.string.set_sec_ai)
+        settingCard(listOf("ai", "persona"))
+        settingHeading(R.string.set_sec_screen)
+        settingCard(listOf("her", "screen", "modes"))
+        settingHeading(R.string.set_sec_phone)
+        settingCard(listOf("perms", "phone"))
+        settingHeading(R.string.set_sec_connect)
+        settingCard(listOf("player", "news", "home"))
+        settingHeading(R.string.set_sec_help)
+        // (1.16.x, Emma: «un botón de tutoriales») her tutorials on TikTok, now under Help
+        addView(ui.text(getString(R.string.ui16_tutorials_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(0))
+        addView(ui.button(getString(R.string.ui16_tutorials) + " ↗", Ui.Kind.LINE) { openTutorials() }, ui.block(8))
+        settingCard(listOf("report"))
+    }
+
+    /** (1.17) A section heading: a small mono label in cyan, uppercase. */
+    private fun LinearLayout.settingHeading(text: Int, top: Int = 18) {
+        addView(ui.text(getString(text).uppercase(), 11f, Hud.CYAN, ui.mono).apply { letterSpacing = 0.12f }, ui.block(top))
+    }
+
+    /** (1.17) One section's rows: stacked in one panel, a hairline between them, no plate on each row. */
+    private fun LinearLayout.settingCard(keys: List<String>) {
+        val panel = ui.card(Hud.LINE_STRONG)
+        val rows = keys.mapNotNull { k -> groups.firstOrNull { it.key == k } }
+        rows.forEachIndexed { i, g ->
+            if (i > 0) panel.addView(View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
+            panel.addView(settingRow(g).also { entries[g.key] = it })
+        }
+        addView(panel, ui.block(0))
+    }
+
+    /** (1.17) A compact menu row: the group's icon, its name, its status or how (one or two lines) and a chevron. */
+    private fun settingRow(g: Group): LinearLayout {
+        val wrap = ui.col()
+        val row = ui.row().apply {
+            minimumHeight = ui.dpi(52)
+            setPadding(0, ui.dpi(8), 0, ui.dpi(8))
+            isClickable = true
+            isFocusable = true
+        }
+        row.addView(View(this).apply { background = Ui.Icon(g.icon, g.color) }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply { rightMargin = ui.dpi(12) })
+        val texts = ui.col()
+        texts.addView(ui.text(getString(g.title), 15f, Hud.PAPER, ui.head))
+        val how = ui.text(getString(g.how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f); maxLines = 2 }
+        texts.addView(how, ui.block(2))
+        row.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        row.addView(ui.text("›", 22f, g.color, ui.head).apply { setPadding(ui.dpi(10), 0, 0, 0) })
+        row.setOnClickListener { openSub(g.page) }
+        wrap.addView(row)
+        // (1.17) the live state for three rows; the others keep their how
+        when (g.key) {
+            "perms" -> settingStates += { how.text = getString(if (Settings.canDrawOverlays(this)) R.string.set_state_ok else R.string.set_state_missing) }
+            "ai" -> settingStates += { how.text = getString(R.string.settings_ai_now, aiNowName()) }
+            "voice" -> settingStates += { how.text = getString(if (Ears.enabled(this)) R.string.settings_voice_on else R.string.settings_voice_off) }
+        }
+        // (1.15.3) her mood, live, in the main menu, under her personality row
+        if (g.key == "persona") wrap.addView(moodBars(compact = true), ui.block(10))
+        return wrap
+    }
+
+    /** (1.17) The AI she uses now, by name (the same names as the Language, AI line in refresh()). */
+    private fun aiNowName(): String {
+        val p = CapriSettings.provider(this)
+        return when (p) {
+            "pollinations" -> getString(R.string.main_ai_free)
+            "ollama" -> getString(R.string.main_ai_pc) + " · " + CapriSettings.ollamaHost(this)
+            "custom" -> getString(R.string.main_ai_custom)
+            else -> CapriSettings.KEYED.firstOrNull { it.id == p }?.name ?: p
+        }
     }
 
     // ---------- Personalidad de Capri (1.15.3) ----------
@@ -5093,6 +5229,7 @@ class MainActivity : Activity() {
         startBtn.background = if (running) Hud.Plate(Hud.INK, Hud.YELLOW, Hud.RED, cut = ui.dp(14f), stroke = ui.dp(2f), offset = ui.dp(5f))
         else Hud.Plate(Hud.YELLOW, Hud.MANE, Hud.MANE, cut = ui.dp(14f), stroke = 0f, offset = ui.dp(5f))
         permRows.forEach { it() }
+        settingStates.forEach { it() } // (1.17) the menu's live status lines (Listos, the AI, on or off)
         aiText.text = getString(R.string.settings_ai_now, when (val p = CapriSettings.provider(this)) {
             "pollinations" -> getString(R.string.main_ai_free)
             "ollama" -> getString(R.string.main_ai_pc) + " · " + CapriSettings.ollamaHost(this)

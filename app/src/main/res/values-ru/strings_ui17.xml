@@ -23,4 +23,14 @@
     <string name="d_games_how">Более 20 игр, без интернета.</string>
     <string name="d_home">Управляйте домом</string>
     <string name="d_home_how">Свет, кондиционер и не только через Home Assistant.</string>
+    <string name="set_sec_you">Вы</string>
+    <string name="set_sec_voice">Голос и уши</string>
+    <string name="set_sec_ai">Язык, ИИ и личность</string>
+    <string name="set_sec_screen">Capri на экране</string>
+    <string name="set_sec_phone">Телефон и разрешения</string>
+    <string name="set_sec_connect">Подключения</string>
+    <string name="set_sec_help">Помощь</string>
+    <string name="set_intro_short">Всё, сгруппировано по тому, что вы хотите сделать. Совет: ищите сверху.</string>
+    <string name="set_state_ok">Всё готово</string>
+    <string name="set_state_missing">Не хватает одного разрешения</string>
 </resources>

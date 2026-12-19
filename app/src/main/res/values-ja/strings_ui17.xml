@@ -23,4 +23,14 @@
     <string name="d_games_how">20以上のゲーム、インターネット不要。</string>
     <string name="d_home">家を操作する</string>
     <string name="d_home_how">Home Assistantで照明やエアコンなどを操作。</string>
+    <string name="set_sec_you">あなた</string>
+    <string name="set_sec_voice">声と耳</string>
+    <string name="set_sec_ai">言語・AI・性格</string>
+    <string name="set_sec_screen">画面のCapri</string>
+    <string name="set_sec_phone">電話と許可</string>
+    <string name="set_sec_connect">連携</string>
+    <string name="set_sec_help">ヘルプ</string>
+    <string name="set_intro_short">やりたいことごとにまとめてあります。ヒント：上で検索できます。</string>
+    <string name="set_state_ok">すべてOK</string>
+    <string name="set_state_missing">許可が1つ足りません</string>
 </resources>

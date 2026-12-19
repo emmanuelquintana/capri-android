@@ -23,4 +23,14 @@
     <string name="d_games_how">Mais de 20 jogos, sem internet.</string>
     <string name="d_home">Controle sua casa</string>
     <string name="d_home_how">Luzes, ar-condicionado e mais com o Home Assistant.</string>
+    <string name="set_sec_you">Você</string>
+    <string name="set_sec_voice">Voz e ouvidos</string>
+    <string name="set_sec_ai">Idioma, IA e personalidade</string>
+    <string name="set_sec_screen">Capri na tela</string>
+    <string name="set_sec_phone">Celular e permissões</string>
+    <string name="set_sec_connect">Conexões</string>
+    <string name="set_sec_help">Ajuda</string>
+    <string name="set_intro_short">Tudo, agrupado pelo que você quer fazer. Dica: pesquise acima.</string>
+    <string name="set_state_ok">Tudo certo</string>
+    <string name="set_state_missing">Falta uma permissão</string>
 </resources>

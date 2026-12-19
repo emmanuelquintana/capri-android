@@ -23,4 +23,14 @@
     <string name="d_games_how">Hơn 20 trò chơi, không cần internet.</string>
     <string name="d_home">Điều khiển ngôi nhà</string>
     <string name="d_home_how">Đèn, điều hòa và nhiều thứ khác với Home Assistant.</string>
+    <string name="set_sec_you">Bạn</string>
+    <string name="set_sec_voice">Giọng nói &amp; thính giác</string>
+    <string name="set_sec_ai">Ngôn ngữ, AI &amp; tính cách</string>
+    <string name="set_sec_screen">Capri trên màn hình</string>
+    <string name="set_sec_phone">Điện thoại &amp; quyền</string>
+    <string name="set_sec_connect">Kết nối</string>
+    <string name="set_sec_help">Trợ giúp</string>
+    <string name="set_intro_short">Mọi thứ, nhóm theo điều bạn muốn làm. Mẹo: tìm kiếm ở trên.</string>
+    <string name="set_state_ok">Đã sẵn sàng</string>
+    <string name="set_state_missing">Thiếu một quyền</string>
 </resources>
