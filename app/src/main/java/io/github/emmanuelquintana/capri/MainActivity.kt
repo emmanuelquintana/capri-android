@@ -3564,7 +3564,10 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.tour_ask_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
             addView(ui.button(getString(R.string.tour_yes), Ui.Kind.MAIN) {
                 dialog.dismiss()
-                tour = Tour(this@MainActivity, ui, shell, steps, ::tourTarget) { tour = null; show(TAB_CHAT); shell.postDelayed({ after() }, 400) }.also { it.start() }
+                tour = Tour(this@MainActivity, ui, shell, steps, ::tourTarget) { tour = null; show(TAB_CHAT); shell.postDelayed({ after() }, 400) }.also {
+                    it.speak = { id -> tourSay(id) } // (1.17.0) each step's phrase, out loud, when the voice pack has it
+                    it.start()
+                }
             }, ui.block(12))
             addView(ui.button(getString(R.string.community_later), Ui.Kind.LINE) { dialog.dismiss(); after() }, ui.block(8))
         }
@@ -3576,6 +3579,35 @@ class MainActivity : Activity() {
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
         return true
+    }
+
+    /**
+     * (1.17.0) A tour step's phrase out loud (eventId "tour.sN", clip id "tour.sN.<emotion>"), modeled on xmasSay.
+     * An empty prefix only stops the preview. Silent when the voice pack or the clip is missing: the text is always there.
+     */
+    private fun tourSay(prefix: String) {
+        if (prefix.isEmpty()) { preview?.let { runCatching { it.stop() } }; return }
+        val lang = CapriVoice.voiceLang(Lang.current(this)) ?: return
+        val lib = CapriVoice.installed(lang) ?: return
+        if (!CapriVoice.clipsOn(this) || !Store(this).configFlag("speak", true)) return
+        // "tour.s1" must not match "tour.s10": the event is exactly the prefix, or the prefix and a dot
+        val clip = lib.listClips().filter { it.eventId == prefix || it.eventId.startsWith("$prefix.") }.randomOrNull() ?: return
+        val ears = CapriService.current?.ears
+        if (ears != null) {
+            ears.say(clip.text, lang, org.json.JSONObject().put("id", "tour").put("clip", clip.id).put("kind", "event"))
+            return
+        }
+        preview?.let { runCatching { it.stop() } }
+        val store = Store(this)
+        val player = io.github.emmanuelquintana.voice.CapriVoiceClipPlayer(lib)
+        preview = player
+        runCatching {
+            player.playEvent("tour", clip.eventId, clip.language, clip.emotion,
+                volume = store.configNumber("voiceClipVolume", 1.0).toFloat().coerceIn(0f, 1f),
+                speed = store.configNumber("voiceClipSpeed", 1.0).toFloat().coerceIn(0.75f, 1.25f)) { ev ->
+                if (ev.state.name in setOf("VOICE_FINISHED", "VOICE_CANCELLED", "VOICE_ERROR") && preview === player) preview = null
+            }
+        }
     }
 
     // (1.11.3, Emma: "añade un tutorial específico… no entienden cómo ponerle voz a su Capri") the voice
