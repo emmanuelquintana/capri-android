@@ -5706,11 +5706,11 @@ class MainActivity : Activity() {
     // (1.12.0, Emma) Funciones: what she does for you every day, out of Ajustes: her sleep mode, your classes and
     // calendar, and her care (battery, breaks)
     private fun funcsPage() = page {
-        addView(ui.label(getString(R.string.tab_funcs)))
-        addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(4))
+        // (the section bar above already says «Funciones»: no second title, just the one line of what this is)
+        addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(4))
         // (1.17, Emma: "que no se vea tan cargada") two groups of calm rows: one line each, a tap opens it softly;
         // only the open one carries its colour
-        addView(groupTitle(getString(R.string.funcs_group_day)), ui.block(18))
+        addView(groupTitle(getString(R.string.funcs_group_day)), ui.block(20))
         addView(foldCalm(weeklyCard(), Hud.YELLOW).also { spots["funcs:weekly"] = it }, ui.block(8)) // (Weekly.kt) Tu semana con Capri
         addView(foldCalm(sleepCard(), Hud.CYAN), ui.block(8))
         addView(foldCalm(zenCard(), Hud.GREEN), ui.block(8)) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone
