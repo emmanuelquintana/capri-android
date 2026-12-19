@@ -2355,33 +2355,67 @@ class MainActivity : Activity() {
     private fun stylePage() = page {
         addView(ui.label(getString(R.string.tab_style)))
         addView(ui.text(getString(R.string.style_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        // (1.13.0, Emma: "haz más notorio lo de la tienda comunitaria") the community store of her skins (store.js in the
-        // Vestuario screen) goes first, big and marked new; her wardrobe right under it
-        addView(storeCard(big = true).also { spots["style:store"] = it }, ui.block(16))
+        // (1.17, Emma: «llevar Personalizar al 9») one hero (her wardrobe, one main button) and, under it, three quiet
+        // rows in one panel: the community store, your own skin and her dressing herself. Nothing shouts but the button.
         addView(wardrobeCard(), ui.block(16))
-        // (1.12.0, community + Emma: "otra pantalla que diga crea tu propia Capri") her template to draw on, and your
-        // drawing sent to Emma's channel: it only comes to the app if Emma and the Discord server approve it
-        addView(ui.card(Hud.MANE, Hud.CYAN).apply {
-            addView(ui.label(getString(R.string.skin_title), Hud.MANE))
-            addView(ui.text(getString(R.string.skin_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(ui.button(getString(R.string.skin_get) + " ›", Ui.Kind.GREEN) { skinSteps() }, ui.block(10))
-            addView(ui.button(getString(R.string.skin_send) + " ↗", Ui.Kind.LINE) { openSkinForm() }, ui.block(8))
-            addView(ui.text(getString(R.string.skin_approval), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
-        }.let { fold(it) }, ui.block(16))
-        // (1.10.0) she dresses herself now and then (autodress.js): her clothes, so it stays here
-        addView(ui.card(Hud.YELLOW).apply {
-            addView(ui.label(getString(R.string.settings_autodress)))
-            // (1.10.0) she dresses herself now and then (autodress.js): off, or every 6 h, 12 h, a day
-            addView(ui.text(getString(R.string.settings_autodress_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choiceText(listOf(getString(R.string.off) to 0.0, "6 h" to 6.0, "12 h" to 12.0, getString(R.string.autodress_day) to 24.0),
-                {
-                    val store = Store(this@MainActivity)
-                    if (!store.configFlag("autoDress", false)) 0.0 else store.configNumber("autoDressHours", 12.0)
-                }, { a, b -> Math.abs(a - b) < 0.5 }) {
-                if (it > 0) CapriSettings.set(this@MainActivity, "autoDressHours", it.toInt())
-                CapriSettings.set(this@MainActivity, "autoDress", it > 0)
-            }, ui.block(6))
-        }.let { fold(it) }, ui.block(16))
+        val panel = ui.card(Hud.LINE_STRONG)
+        fun row(icon: String, color: Int, title: Int, how: Int, tap: (() -> Unit)?): LinearLayout {
+            val r = ui.row().apply {
+                minimumHeight = ui.dpi(56)
+                setPadding(0, ui.dpi(8), 0, ui.dpi(8))
+                gravity = Gravity.CENTER_VERTICAL
+                isClickable = true
+                isFocusable = true
+            }
+            r.addView(View(this@MainActivity).apply { background = Ui.Icon(icon, color) }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply { rightMargin = ui.dpi(12) })
+            val texts = ui.col()
+            texts.addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head))
+            texts.addView(ui.text(getString(how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f); maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END }, ui.block(2))
+            r.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            r.addView(ui.text("›", 22f, color, ui.head).apply { setPadding(ui.dpi(10), 0, 0, 0) })
+            ui.pressRow(r)
+            if (tap != null) r.setOnClickListener { tap() }
+            return r
+        }
+        fun hair() = View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }
+        panel.addView(row("sparkle", Hud.CYAN, R.string.store_title, R.string.store_how) {
+            startActivity(android.content.Intent(this@MainActivity, ClosetActivity::class.java).putExtra(ClosetActivity.EXTRA_STORE, true))
+        }.also { spots["style:store"] = it })
+        panel.addView(hair(), LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
+        // (1.12.0, community + Emma) her template to draw on, and your drawing sent to Emma's channel: it only comes to
+        // the app if Emma and the Discord server approve it
+        panel.addView(row("edit", Hud.MANE, R.string.skin_title, R.string.skin_how) { skinSteps() })
+        panel.addView(hair(), LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
+        panel.addView(ui.row().apply {
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = ui.dpi(44)
+            addView(ui.text(getString(R.string.skin_send) + " ↗", 13f, Hud.YELLOW, ui.mono).apply {
+                setPadding(0, ui.dpi(12), 0, ui.dpi(12))
+                isClickable = true
+                setOnClickListener { openSkinForm() }
+            })
+        })
+        // (1.10.0) she dresses herself now and then (autodress.js): off, or every 6 h, 12 h, a day; opens in place
+        val auto = ui.col().apply { visibility = View.GONE }
+        auto.addView(choiceText(listOf(getString(R.string.off) to 0.0, "6 h" to 6.0, "12 h" to 12.0, getString(R.string.autodress_day) to 24.0),
+            {
+                val store = Store(this@MainActivity)
+                if (!store.configFlag("autoDress", false)) 0.0 else store.configNumber("autoDressHours", 12.0)
+            }, { a, b -> Math.abs(a - b) < 0.5 }) {
+            if (it > 0) CapriSettings.set(this@MainActivity, "autoDressHours", it.toInt())
+            CapriSettings.set(this@MainActivity, "autoDress", it > 0)
+        }, ui.block(0))
+        auto.setPadding(0, 0, 0, ui.dpi(8))
+        val autoRow = row("spark", Hud.YELLOW, R.string.settings_autodress, R.string.settings_autodress_how, null)
+        autoRow.setOnClickListener {
+            val open = auto.visibility != View.VISIBLE
+            auto.visibility = if (open) View.VISIBLE else View.GONE
+            (autoRow.getChildAt(2) as TextView).text = if (open) "▾" else "›"
+        }
+        panel.addView(hair(), LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
+        panel.addView(autoRow)
+        panel.addView(auto)
+        addView(panel, ui.block(0))
     }
 
     // (1.13.0, Emma: "todo lo que no es lo de las skins no debe ir ahí si no en ajustes… Capri en tu pantalla, se asoma en
@@ -5745,11 +5779,6 @@ class MainActivity : Activity() {
         val facts = closetFacts()
         val top = ui.row()
         top.addView(ui.label(getString(R.string.closet_tag), Hud.YELLOW), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        top.addView(ui.text(getString(R.string.closet_new, facts.since), 10f, Hud.INK, ui.mono).apply {
-            letterSpacing = 0.12f
-            background = Hud.Plate(Hud.GREEN, Hud.GREEN, cut = ui.dp(5f), stroke = 0f, offset = 0f)
-            setPadding(ui.dpi(8), ui.dpi(4), ui.dpi(10), ui.dpi(4))
-        })
         addView(top)
         addView(ui.text(getString(R.string.closet_title), 26f, Hud.PAPER, ui.head).apply { includeFontPadding = false }, ui.block(10))
 
@@ -5768,7 +5797,7 @@ class MainActivity : Activity() {
                     postConcat(android.graphics.ColorMatrix(floatArrayOf(1.3f, 0f, 0f, 0f, 0f, 0f, 1.3f, 0f, 0f, 0f, 0f, 0f, 1.3f, 0f, 0f, 0f, 0f, 0f, 1f, 0f)))
                 })
             }
-            stage.addView(pic, FrameLayout.LayoutParams(MATCH_PARENT, ui.dpi(250)))
+            stage.addView(pic, FrameLayout.LayoutParams(MATCH_PARENT, ui.dpi(230)))
             val count = ui.text("", 10f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.12f }
             stage.addView(count, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.END).apply {
                 rightMargin = ui.dpi(6); bottomMargin = ui.dpi(2)
@@ -5797,25 +5826,17 @@ class MainActivity : Activity() {
             addView(stage, ui.block(12))
         }
 
-        // what's in it, in three numbers
-        val stats = ui.row()
-        for ((n, word) in listOf(facts.outfits.size.toString() to R.string.closet_outfits, facts.things.toString() to R.string.closet_things, facts.anims.toString() to R.string.closet_anims)) {
-            stats.addView(ui.col().apply {
-                gravity = Gravity.CENTER_HORIZONTAL
-                background = Hud.Plate(Hud.INK_2, Hud.LINE_STRONG, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
-                setPadding(ui.dpi(4), ui.dpi(8), ui.dpi(4), ui.dpi(8))
-                addView(ui.text(n, 24f, Hud.YELLOW, ui.head).apply { gravity = Gravity.CENTER; includeFontPadding = false })
-                addView(ui.text(getString(word), 11f, Hud.PAPER_2, ui.mono).apply { gravity = Gravity.CENTER })
-            }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { if (stats.childCount > 0) leftMargin = ui.dpi(8) })
-        }
-        addView(stats, ui.block(12))
-
-        addView(ui.text(getString(R.string.closet_how), 14f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.18f) }, ui.block(12))
-        addView(ui.text(getString(R.string.closet_alive), 14f, Hud.GREEN, ui.body).apply { setLineSpacing(0f, 1.18f) }, ui.block(8))
-        addView(ui.text(getString(R.string.closet_where), 12f, Hud.YELLOW, ui.mono).apply { setLineSpacing(0f, 1.18f) }, ui.block(10))
+        // (1.17) what's in it, in one quiet line instead of three boxes and three paragraphs
+        addView(ui.text(listOf(facts.outfits.size to R.string.closet_outfits, facts.things to R.string.closet_things, facts.anims to R.string.closet_anims)
+            .joinToString("  ·  ") { (n, w) -> "$n ${getString(w).lowercase()}" }, 12f, Hud.PAPER_2, ui.mono), ui.block(2))
         // two ways to dress her (1.8.1): her own screen in the app, or over your screen as she is
         addView(ui.button(getString(R.string.closet_open) + " ›", Ui.Kind.MAIN) { startActivity(android.content.Intent(this@MainActivity, ClosetActivity::class.java)) }, ui.block(14))
-        addView(ui.button(getString(R.string.closet_on_screen), Ui.Kind.LINE) { openWardrobe() }, ui.block(8))
+        addView(ui.text(getString(R.string.closet_on_screen) + " ↗", 13f, Hud.YELLOW, ui.mono).apply {
+            gravity = Gravity.CENTER
+            minimumHeight = ui.dpi(48)
+            isClickable = true
+            setOnClickListener { openWardrobe() }
+        }, ui.block(2))
     }
 
     /** Her wardrobe, open on her over whatever is on screen: she starts first if she isn't on yet. */
