@@ -1470,11 +1470,16 @@ class MainActivity : Activity() {
         var card: LinearLayout? = null
         var n = 0
         val quote = Regex("[«“\"]([^»”\"]+)[»”\"]")
-        for (item in resources.getStringArray(R.array.cmds)) {
+        val cmdItems = resources.getStringArray(R.array.cmds)
+        var opened = false
+        for ((at, item) in cmdItems.withIndex()) {
             if (item.startsWith("#")) {
                 // (1.12.0, Emma: "que sean colapsables…") a tap on its title opens it
                 // (1.17) one calm frame for all of them (the colors made it loud), the first one open, the arrow turns
-                val first = n++ == 0
+                n++
+                // the first group that has examples opens (a group of only a note stays closed)
+                val first = !opened && cmdItems.getOrNull(at + 1)?.let { quote.find(it) != null && (it.startsWith("«") || it.startsWith("“")) } == true
+                if (first) opened = true
                 val shell = ui.card(Hud.LINE_STRONG)
                 val body = ui.col().apply { visibility = if (first) View.VISIBLE else View.GONE }
                 val arrow = ui.text("›", 22f, Hud.YELLOW, ui.head).apply { rotation = if (first) 90f else 0f }
