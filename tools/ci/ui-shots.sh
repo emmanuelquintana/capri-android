@@ -149,6 +149,8 @@ for k in perms ai persona screen modes phone news home player report; do
 done
 adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub voice >/dev/null
 shot 12j-set-voice 2
+adb shell input swipe 500 1800 500 900 300
+sleep 1
 tap "sus oídos"
 shot 12k-voice-ears 2
 adb shell input swipe 500 1800 500 700 300

@@ -421,8 +421,8 @@ class MainActivity : Activity() {
         groups += Group("ai", "globe", Hud.CYAN, R.string.g_ai, R.string.g_ai_how, foldAll(aiLangPage()))
         groups += Group("persona", "spark", Hud.RED, R.string.g_persona, R.string.g_persona_how, personaPage()) // (1.15.3) everything about her personality, with the live mood bars
         groups += Group("her", "spark", Hud.MANE, R.string.settings_her, R.string.g_her_how, foldAll(herPage()))
-        groups += Group("screen", "eye", Hud.GREEN, R.string.g_screen, R.string.g_screen_how, foldAll(screenPage()))
-        groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, foldAll(modesPage()))
+        groups += Group("screen", "eye", Hud.GREEN, R.string.g_screen, R.string.g_screen_how, sectionize(screenPage()))
+        groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, sectionize(modesPage()))
         groups += Group("news", "globe", Hud.YELLOW, R.string.g_news, R.string.g_news_how, newsPrefsPage()) // (1.16.0) the topics and sources of her news
         groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, foldAll(phonePage()))
         groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, foldAll(homePage())) // (1.14.0) Home Assistant: her house, by voice
@@ -4860,19 +4860,19 @@ class MainActivity : Activity() {
                 lookBtn.postDelayed({ refresh() }, 1500)
             }
             addView(lookBtn, ui.block(8))
-            addView(ui.text(getString(R.string.screen_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(secHead(getString(R.string.screen_interval)), ui.block(12))
             addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
             for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "30 s" to 30.0, "45 s" to 45.0), listOf("1 min" to 60.0, "2 min" to 120.0, "3 min" to 180.0, "5 min" to 300.0), listOf("10 min" to 600.0, "15 min" to 900.0, "30 min" to 1800.0, "1 h" to 3600.0))) {
                 addView(choiceText(row, { Store(this@MainActivity).configNumber("lookIntervalSec", 300.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "lookIntervalSec", it) }, ui.block(4))
             }
             // (1.12.0, community: "una opción para aumentar el delay… el teclado y el globo de Capri se quedan en medio
             // de la pantalla y el escaneo se toma de inmediato") a wait before she takes the picture (look, translate)
-            addView(ui.text(getString(R.string.settings_snap_delay), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(secHead(getString(R.string.settings_snap_delay)), ui.block(14))
             addView(ui.text(getString(R.string.settings_snap_delay_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choiceText(listOf("0 s" to 0.0, "1 s" to 1.0, "2 s" to 2.0, "3 s" to 3.0, "5 s" to 5.0, "7 s" to 7.0, "10 s" to 10.0),
                 { Store(this@MainActivity).configNumber("snapDelay", 0.0) }, { a, b -> Math.abs(a - b) < 0.5 }) { CapriSettings.set(this@MainActivity, "snapDelay", it) }, ui.block(6))
             // (1.12.0) you shake the phone: she gets dizzy (shake.js)
-            addView(ui.text(getString(R.string.settings_shake), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(secHead(getString(R.string.settings_shake)), ui.block(14))
             addView(ui.text(getString(R.string.settings_shake_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choiceText(listOf(getString(R.string.on) to true, getString(R.string.off) to false),
                 { Store(this@MainActivity).configFlag("shake", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "shake", it) }, ui.block(6))
@@ -4897,14 +4897,14 @@ class MainActivity : Activity() {
         addView(ui.card(Hud.GREEN).apply {
             addView(ui.label(getString(R.string.settings_modes)))
             // gamer mode: small in a corner, untouchable, no cards, no ears (only while she's on)
-            addView(ui.text(getString(R.string.settings_gamer), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(secHead(getString(R.string.settings_gamer)), ui.block(10))
             addView(ui.text(getString(R.string.settings_gamer_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { CapriService.gamer }, { a, b -> a == b }) {
                 if (!CapriSettings.tell(org.json.JSONObject().put("gamer", it))) Toast.makeText(this@MainActivity, R.string.settings_need_on, Toast.LENGTH_LONG).show()
             }, ui.block(6))
             // …or on its own when a game is in front (needs Android's "Acceso de uso"; off unless you want it)
-            addView(ui.text(getString(R.string.settings_gamer_auto), 13f, Hud.PAPER, ui.head), ui.block(12))
+            addView(secHead(getString(R.string.settings_gamer_auto)), ui.block(12))
             addView(ui.text(getString(R.string.settings_gamer_auto_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { GameWatch.enabled(this@MainActivity) && GameWatch.allowed(this@MainActivity) }, { a, b -> a == b }) {
@@ -4915,13 +4915,13 @@ class MainActivity : Activity() {
                 }
             }, ui.block(6))
             // her tips while you play (1.9.0: coach.js)
-            addView(ui.text(getString(R.string.settings_game_tips), 13f, Hud.PAPER, ui.head), ui.block(12))
+            addView(secHead(getString(R.string.settings_game_tips)), ui.block(12))
             addView(ui.text(getString(R.string.settings_game_tips_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { Store(this@MainActivity).configFlag("gameTips", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "gameTips", it) }, ui.block(6))
             // streaming mode: she reads your live's comments off your screen and answers them (1.9.0: stream.js)
             // (1.14.0, Emma: "que Capri siempre tenga noticias del día que dar con voz") her spontaneous remarks include the day's headlines
-            addView(ui.text(getString(R.string.settings_daily_news), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(secHead(getString(R.string.settings_daily_news)), ui.block(14))
             addView(ui.text(getString(R.string.settings_daily_news_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { Store(this@MainActivity).configFlag("dailyNews", true) }, { a, b -> a == b }) {
@@ -4929,14 +4929,14 @@ class MainActivity : Activity() {
             }, ui.block(6))
             // (1.16.0) what her news are about, and from where: Ajustes › Noticias
             addView(ui.button(getString(R.string.news_pick) + " ›", Ui.Kind.LINE) { groups.firstOrNull { it.key == "news" }?.let { openSub(it.page) } }, ui.block(8))
-            addView(ui.text(getString(R.string.settings_streaming), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(secHead(getString(R.string.settings_streaming)), ui.block(14))
             addView(ui.text(getString(R.string.settings_streaming_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { CapriService.running && Store(this@MainActivity).configFlag("streaming", false) }, { a, b -> a == b }) {
                 if (!CapriService.running) Toast.makeText(this@MainActivity, R.string.settings_streaming_start, Toast.LENGTH_LONG).show()
                 else CapriSettings.set(this@MainActivity, "streaming", it)
             }, ui.block(6))
-            addView(ui.text(getString(R.string.stream_interval), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(secHead(getString(R.string.stream_interval)), ui.block(12))
             addView(ui.text(getString(R.string.interval_free), 13f, Hud.PAPER_2, ui.body), ui.block(4))
             for (row in listOf(listOf("10 s" to 10.0, "20 s" to 20.0, "30 s" to 30.0, "45 s" to 45.0), listOf("1 min" to 60.0, "2 min" to 120.0, "3 min" to 180.0, "5 min" to 300.0), listOf("10 min" to 600.0, "15 min" to 900.0, "30 min" to 1800.0, "1 h" to 3600.0))) {
                 addView(choiceText(row, { Store(this@MainActivity).configNumber("streamIntervalSec", 45.0) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "streamIntervalSec", it) }, ui.block(4))
@@ -4972,7 +4972,7 @@ class MainActivity : Activity() {
                 Toast.makeText(this@MainActivity, R.string.live_link_saved, Toast.LENGTH_SHORT).show()
             }, ui.block(6))
             // (1.14.x, the community) who she answers: everyone, moderators, subscribers or followers; and a check of the connection
-            addView(ui.text(getString(R.string.live_audience), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(secHead(getString(R.string.live_audience)), ui.block(12))
             addView(choice(listOf(R.string.live_aud_all to "all", R.string.live_aud_mods to "mods", R.string.live_aud_subs to "subs", R.string.live_aud_followers to "followers"),
                 { Store(this@MainActivity).configString("streamAudience") ?: "all" }, { a, b -> a == b }) {
                 CapriSettings.set(this@MainActivity, "streamAudience", it)
