@@ -1,0 +1,43 @@
+name: Publicar voz 9.6.0 (ya grabada)
+
+# La grabación (voz-9-6-0.yml, corrida 50434450134) salió bien pero no pudo crear el release (403 con el commit de un workflow como destino).
+# Esto baja lo ya grabado (artefacto frases-9.6.0) y lo publica apuntando a main, sin volver a grabar.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-0pewgt]
+    paths: ['.github/workflows/voz-9-6-0-publicar.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: frases-9.6.0
+          path: out
+          run-id: 50434450134
+          github-token: ${{ github.token }}
+      - name: Publicar capri-voz-9.6.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: capri-voz-9.6.0
+        run: |
+          ls -la out
+          mkdir -p src
+          for f in capri-voice-profiles.zip capri-voice-pc-runtime.zip; do
+            curl -sSfL -o "src/$f" "https://github.com/${{ github.repository }}/releases/download/capri-voz-9.5.0/$f"
+          done
+          cp src/capri-voice-profiles.zip src/capri-voice-pc-runtime.zip out/
+          cd out
+          sha256sum capri-clips-es-MX.zip capri-clips-en-US.zip capri-voice-profiles.zip capri-voice-pc-runtime.zip > SHA256SUMS
+          cat packs.json
+          printf 'Datos opcionales de la voz de Capri (frases 9.6.0: las 11 de la vista guiada, en español e inglés). No es una versión de la app: Capri los baja sola desde Ajustes › Ajustes de voz.\n\nCada archivo se comprueba por SHA-256 (`SHA256SUMS`). Voz sin fines comerciales; úsala solo dentro de Capri.\n' > NOTAS.md
+          gh release create "$TAG" *.zip SHA256SUMS packs.json --prerelease --target main \
+            --title "Datos de voz de Capri 9.6.0" --notes-file NOTAS.md
