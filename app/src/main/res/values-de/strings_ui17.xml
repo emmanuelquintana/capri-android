@@ -40,4 +40,6 @@
     <string name="todo_ai_how">Sie nutzt gerade die kostenlose. Mit deinem Schlüssel antwortet sie schneller und besser.</string>
     <string name="hint_section">Zwei Bildschirme hier: %1$s und %2$s. Oben umschalten.</string>
     <string name="set_quick">Am häufigsten</string>
+    <string name="todo_account">Konto sichern</string>
+    <string name="todo_account_how">Melde dich an, damit deine Capri, Chats und Outfits gesichert sind und auf andere Handys mitkommen.</string>
 </resources>

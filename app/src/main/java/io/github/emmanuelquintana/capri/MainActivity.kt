@@ -1153,6 +1153,7 @@ class MainActivity : Activity() {
         todoBox.removeAllViews()
         val items = ArrayList<Triple<Int, Int, () -> Unit>>()
         if (!Ears.enabled(this)) items += Triple(R.string.todo_ears, R.string.todo_ears_how, { openGroup("voice") })
+        if (!Account.signedIn(this)) items += Triple(R.string.todo_account, R.string.todo_account_how, { openGroup("personal") })
         if (CapriSettings.provider(this) == "pollinations") items += Triple(R.string.todo_ai, R.string.todo_ai_how, { openGroup("ai") })
         todoBox.visibility = if (items.isEmpty()) View.GONE else View.VISIBLE
         if (items.isEmpty()) return

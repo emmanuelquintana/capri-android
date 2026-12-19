@@ -40,4 +40,6 @@
     <string name="todo_ai_how">She uses the free one now. With your key she answers faster and better.</string>
     <string name="hint_section">Two screens here: %1$s and %2$s. Switch with the toggle at the top.</string>
     <string name="set_quick">Most used</string>
+    <string name="todo_account">Save your account</string>
+    <string name="todo_account_how">Sign in so your Capri, chats and outfits are backed up and follow you to other phones.</string>
 </resources>
