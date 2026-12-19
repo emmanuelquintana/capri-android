@@ -487,6 +487,9 @@
     <string name="chat_voice_talk_pct">🔊 Spricht · %1$d%%</string>
     <string name="main_donate">Spenden</string>
     <string name="games_open">Spielhalle öffnen</string>
+    <string name="games_sub">%d Spiele ohne Internet. Sie spielt mit dir.</string>
+    <string name="games_random">Zufall</string>
+    <string name="games_recent">Weiterspielen</string>
     <string name="games_new">NEU</string>
     <string name="games_hide_title">Schwebende Capri beim Spielen</string>
     <string name="games_hide_how">Während du hier spielst, kann ihre schwebende Version über deinem Bildschirm zur Seite gehen, damit sie das Spiel nicht verdeckt. Sie schaut trotzdem aus der Ecke des Spiels zu.</string>

@@ -494,6 +494,9 @@
     <string name="chat_voice_talk_pct">🔊 Speaking · %1$d%%</string>
     <string name="main_donate">Donate</string>
     <string name="games_open">Open the arcade</string>
+    <string name="games_sub">%d games with no internet. She plays against you.</string>
+    <string name="games_random">Surprise me</string>
+    <string name="games_recent">Keep playing</string>
     <string name="games_new">NEW</string>
     <string name="games_hide_title">Floating Capri while you play</string>
     <string name="games_hide_how">While you play here, her floating self over your screen can step aside so it doesn’t cover the game. She still watches from the corner of the game.</string>

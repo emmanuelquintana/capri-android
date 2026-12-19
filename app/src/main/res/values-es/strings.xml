@@ -493,6 +493,9 @@
     <string name="chat_voice_talk_pct">🔊 Hablando · %1$d%%</string>
     <string name="main_donate">Donar</string>
     <string name="games_open">Abrir la sala de juegos</string>
+    <string name="games_sub">%d juegos sin internet. Ella juega contigo.</string>
+    <string name="games_random">Al azar</string>
+    <string name="games_recent">Seguir jugando</string>
     <string name="games_new">NUEVO</string>
     <string name="games_hide_title">Capri flotante mientras juegas</string>
     <string name="games_hide_how">Mientras juegas aquí, la Capri que flota sobre tu pantalla puede apartarse para no tapar el juego. Igual te mira desde la esquina del juego.</string>
