@@ -495,6 +495,9 @@
     <string name="chat_voice_talk_pct">🔊 Говорит · %1$d%%</string>
     <string name="main_donate">Поддержать</string>
     <string name="games_open">Открыть игровой зал</string>
+    <string name="games_sub">%d игр без интернета. Она играет с тобой.</string>
+    <string name="games_random">Случайно</string>
+    <string name="games_recent">Продолжить игру</string>
     <string name="games_new">НОВОЕ</string>
     <string name="games_hide_title">Летающая Капри во время игры</string>
     <string name="games_hide_how">Пока ты играешь здесь, Капри, парящая над экраном, может отойти, чтобы не закрывать игру. Она всё равно смотрит из угла игры.</string>
@@ -733,6 +736,7 @@
     <string name="cv_test_speakoff">Её голос выключен (Её голос › Вкл.).</string>
     <string name="cv_test_muted">Громкость мультимедиа на нуле: прибавь и попробуй ещё раз.</string>
     <string name="vt_open">Как дать ей её голос?</string>
+    <string name="vt_open_short">Её голос ›</string>
     <string name="ears_passive">Пассивное прослушивание («Эй, Капри»)</string>
     <string name="ears_passive_how">Небольшая модель на телефоне слушает только её имя: без сигналов и без постоянного включения микрофона. Скачивается один раз для языка (около 40 МБ) по Wi-Fi.</string>
     <string name="ears_passive_ready">Готово: она слушает в фоне.</string>
@@ -903,6 +907,8 @@
     <string name="ai_keys_forget">Забыть эти ключи</string>
     <string name="tab_funcs">Функции</string>
     <string name="funcs_intro">Что она делает для тебя каждый день: спит с тобой, напоминает о занятиях и заботится о тебе.</string>
+    <string name="funcs_group_day">Твой день</string>
+    <string name="funcs_group_care">Забота</string>
     <string name="g_screen">Экран</string>
     <string name="g_screen_how">Что она видит на экране и её пилюля у часов.</string>
     <string name="g_modes_only">Режимы</string>

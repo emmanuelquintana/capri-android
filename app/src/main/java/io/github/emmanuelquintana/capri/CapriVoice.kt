@@ -170,6 +170,28 @@ object CapriVoice {
         download(context, tag) { err -> Diag.add("I", "voice: her $tag phrases ${err ?: "updated to ${pack.version}"}") }
     }
 
+    private fun metered(c: Context) =
+        (c.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager)?.isActiveNetworkMetered ?: true
+
+    /**
+     * (1.17, Emma: «que se baje y se actualice solo en segundo plano») her phrases, always the current ones, with nobody
+     * touching anything: the pack of the app's language (about 7 MB) is downloaded when it was never installed, only on a
+     * connection that isn't metered, once per run, and never when you removed it yourself. A pack from an older recording
+     * is brought up to date by reload(), the same way. The big neural models are NOT touched here: those stay your choice.
+     */
+    fun keepFresh(context: Context) {
+        val app = context.applicationContext
+        if (!clipsOn(app)) return
+        if (!loaded) reload(app)
+        val lang = voiceLang(Lang.current(app)) ?: return
+        val pack = PACKS.firstOrNull { it.lang == lang } ?: return
+        if (libs[lang] != null) return // installed (an older one is updated by reload()) 
+        if (app.getSharedPreferences("app", Context.MODE_PRIVATE).getBoolean("voiceRemoved_$lang", false)) return
+        if (metered(app) || busy.isNotEmpty() || !upgraded.add(lang)) return
+        Diag.add("I", "voice: her $lang phrases are not on this phone, getting ${pack.version} in the background")
+        download(app, lang) { err -> Diag.add("I", "voice: her $lang phrases ${err ?: "installed (${pack.version})"}") }
+    }
+
     /** Reads what's installed again (on the packs' worker when called from the main thread). */
     fun reload(context: Context) {
         val app = context.applicationContext
@@ -224,6 +246,7 @@ object CapriVoice {
     fun download(context: Context, lang: String, done: (String?) -> Unit) = job(context, "download", done) { app ->
         require(CHANNEL.startsWith("https://")) { "nochannel" }
         val pack = PACKS.first { it.lang == lang }
+        app.getSharedPreferences("app", Context.MODE_PRIVATE).edit().putBoolean("voiceRemoved_$lang", false).apply() // (1.17) wanted again
         // (1.12.1) the part is tied to this exact pack: a half download of an older recording never gets mixed in
         File(app.cacheDir, "${pack.file}.part").delete()
         val part = File(app.cacheDir, "${pack.file}.${pack.sha.take(12)}.part")
@@ -282,6 +305,7 @@ object CapriVoice {
 
     fun remove(context: Context, lang: String, done: (String?) -> Unit) = job(context, "remove", done) { app ->
         val pack = PACKS.first { it.lang == lang }
+        app.getSharedPreferences("app", Context.MODE_PRIVATE).edit().putBoolean("voiceRemoved_$lang", true).apply() // (1.17) you removed it: it stays removed
         if (File(root(app), pack.id).exists()) manager(app).uninstall(pack.id)
         File(archives(app), pack.file).delete()
     }

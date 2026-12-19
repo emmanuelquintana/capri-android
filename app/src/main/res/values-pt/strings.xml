@@ -494,6 +494,9 @@
     <string name="chat_voice_talk_pct">🔊 Falando · %1$d%%</string>
     <string name="main_donate">Doar</string>
     <string name="games_open">Abrir a sala de jogos</string>
+    <string name="games_sub">%d jogos sem internet. Ela joga com você.</string>
+    <string name="games_random">Aleatório</string>
+    <string name="games_recent">Continuar jogando</string>
     <string name="games_new">NOVO</string>
     <string name="games_hide_title">Capri flutuante enquanto você joga</string>
     <string name="games_hide_how">Enquanto você joga aqui, a Capri que flutua na sua tela pode sair da frente pra não cobrir o jogo. Ela continua te olhando do canto do jogo.</string>
@@ -726,6 +729,7 @@
     <string name="cv_test_speakoff">A voz dela está desligada (Voz dela › Ativado).</string>
     <string name="cv_test_muted">Seu volume de mídia está em 0: aumente e tente de novo.</string>
     <string name="vt_open">Como coloco a voz dela?</string>
+    <string name="vt_open_short">A voz dela ›</string>
     <string name="ears_passive">Escuta passiva («Ei Capri»)</string>
     <string name="ears_passive_how">Um modelo pequeno no seu celular escuta só o nome dela: sem bipes e sem o microfone ligando e desligando. Baixa uma vez por idioma (uns 40 MB), no Wi-Fi.</string>
     <string name="ears_passive_ready">Pronta: ela te escuta em segundo plano.</string>
@@ -896,6 +900,8 @@
     <string name="ai_keys_forget">Esquecer estas chaves</string>
     <string name="tab_funcs">Funções</string>
     <string name="funcs_intro">O que ela faz por você todo dia: dorme com você, lembra suas aulas e cuida de você.</string>
+    <string name="funcs_group_day">Seu dia</string>
+    <string name="funcs_group_care">Cuidados</string>
     <string name="g_screen">Tela</string>
     <string name="g_screen_how">O que ela vê na sua tela e a pílula dela perto do relógio.</string>
     <string name="g_modes_only">Modos</string>

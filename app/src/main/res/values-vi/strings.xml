@@ -487,6 +487,9 @@
     <string name="chat_voice_talk_pct">🔊 Đang nói · %1$d%%</string>
     <string name="main_donate">Ủng hộ</string>
     <string name="games_open">Mở khu trò chơi</string>
+    <string name="games_sub">%d trò chơi không cần internet. Cô ấy chơi cùng bạn.</string>
+    <string name="games_random">Ngẫu nhiên</string>
+    <string name="games_recent">Chơi tiếp</string>
     <string name="games_new">MỚI</string>
     <string name="games_hide_title">Capri nổi khi bạn chơi</string>
     <string name="games_hide_how">Khi bạn chơi ở đây, Capri nổi trên màn hình có thể tránh sang một bên để không che trò chơi. Cô ấy vẫn xem từ góc của trò chơi.</string>
@@ -711,6 +714,7 @@
     <string name="cv_test_speakoff">Giọng cô ấy đang tắt (Giọng cô ấy › Bật).</string>
     <string name="cv_test_muted">Âm lượng phương tiện đang ở 0: tăng lên rồi thử lại.</string>
     <string name="vt_open">Làm sao để cho cô ấy giọng nói?</string>
+    <string name="vt_open_short">Giọng nói ›</string>
     <string name="ears_passive">Nghe thụ động («Này Capri»)</string>
     <string name="ears_passive_how">Một mô hình nhỏ trên điện thoại chỉ nghe tên cô ấy: không tiếng bíp, micro không bật tắt liên tục. Tải một lần cho mỗi ngôn ngữ (khoảng 40 MB) qua Wi-Fi.</string>
     <string name="ears_passive_ready">Sẵn sàng: cô ấy nghe bạn ở chế độ nền.</string>
@@ -881,6 +885,8 @@
     <string name="ai_keys_forget">Quên các khóa này</string>
     <string name="tab_funcs">Chức năng</string>
     <string name="funcs_intro">Những gì cô ấy làm cho bạn mỗi ngày: ngủ cùng bạn, nhắc lịch học và chăm sóc bạn.</string>
+    <string name="funcs_group_day">Ngày của bạn</string>
+    <string name="funcs_group_care">Chăm sóc</string>
     <string name="g_screen">Màn hình</string>
     <string name="g_screen_how">Những gì cô ấy thấy trên màn hình, và viên thuốc cạnh đồng hồ.</string>
     <string name="g_modes_only">Chế độ</string>
