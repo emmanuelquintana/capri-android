@@ -106,6 +106,17 @@ shot 11-main 3
 shot 11b-voice-offer 1
 tap "ahora no"
 sleep 1
+# 1.17: the redesigned tabs, straight by intent (tab numbers: 1 Inicio, 2 Juegos, 3 Funciones, 4 Personalizar, 5 Música, 6 Ajustes, 7 Comandos)
+for n in 1 3 4 5 2 6 7; do
+  adb shell am start -n $PKG/.MainActivity --ei tab $n >/dev/null
+  shot 17-tab-$n 3
+  adb shell input swipe 500 1700 500 700 500
+  shot 17-tab-$n-down 2
+done
+for sub in voice ai personal perms her phone; do
+  adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub $sub >/dev/null
+  shot 17-sub-$sub 3
+done
 # 1.11.0: the guided tour of what's new (tour.json), from Novedades › «Ver lo nuevo» (after an update it asks by itself)
 tap "novedades"
 tapdown "ver lo nuevo (recorrido)" 6

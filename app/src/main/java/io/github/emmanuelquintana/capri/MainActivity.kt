@@ -53,6 +53,7 @@ class MainActivity : Activity() {
     private lateinit var statusWord: TextView
     private lateinit var statusText: TextView
     private lateinit var startBtn: TextView
+    private lateinit var overlayBtn: TextView // (1.17) "Dar permiso" on Inicio, shown while the overlay permission is missing
     private lateinit var updateText: TextView
     private lateinit var updateBtn: TextView
     // Emma's beta channel (Beta.kt): only on a phone where her code was sent in the chat, hidden everywhere else
@@ -135,6 +136,10 @@ class MainActivity : Activity() {
 
     /** The same, with its labels as they are (a language's own name). */
     private fun <T> choiceText(options: List<Pair<String, T>>, current: () -> T, same: (T, T) -> Boolean, pick: (T) -> Unit): LinearLayout {
+        // (1.17) an on/off pair (true first, false second) is drawn as one line with a switch instead of two buttons
+        if (options.size == 2 && (options[0].second as? Boolean) == true && (options[1].second as? Boolean) == false) {
+            return switchRow(options[0].second, options[1].second, current, pick)
+        }
         val row = ui.row()
         val buttons = options.map { (label, value) ->
             ui.text(label.uppercase(), 11f, Hud.PAPER, ui.mono).apply {
@@ -162,6 +167,69 @@ class MainActivity : Activity() {
         choices.add(redraw)
         return row
     }
+
+    /**
+     * (1.17) An on/off choice as one line: the state word (On / Off) and a switch, the whole row a tap.
+     * The same pick and save as the two buttons; the thumb glides to its place on a spring (or a plain glide when
+     * the motion is lighter). Its redraw joins [choices], so refresh() keeps it true.
+     */
+    private fun <T> switchRow(onValue: T, offValue: T, current: () -> T, pick: (T) -> Unit): LinearLayout {
+        val row = ui.row().apply {
+            gravity = Gravity.END or Gravity.CENTER_VERTICAL
+            setPadding(0, ui.dpi(6), 0, ui.dpi(6))
+            isClickable = true
+            isFocusable = true
+            layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)
+        }
+        val word = ui.text("", 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }
+        row.addView(word, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = ui.dpi(10) })
+        val track = FrameLayout(this)
+        val thumb = View(this)
+        track.addView(thumb, FrameLayout.LayoutParams(ui.dpi(20), ui.dpi(20), Gravity.START or Gravity.CENTER_VERTICAL).apply { leftMargin = ui.dpi(3) })
+        row.addView(track, LinearLayout.LayoutParams(ui.dpi(46), ui.dpi(26)))
+        var shown: Boolean? = null // the state last drawn (null: not drawn yet, so the thumb is set, not glided)
+        val redraw = {
+            val on = (current() as? Boolean) == true
+            word.text = getString(if (on) R.string.on else R.string.off).uppercase()
+            word.setTextColor(if (on) Hud.GREEN else Hud.PAPER_3)
+            row.contentDescription = getString(if (on) R.string.on else R.string.off)
+            val track2 = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = ui.dp(13f)
+                if (on) setColor(Hud.GREEN)
+                else {
+                    setColor(Hud.INK)
+                    setStroke(ui.dp(1.5f).toInt(), Hud.LINE_STRONG)
+                }
+            }
+            track.background = track2
+            val knob = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(if (on) Hud.INK else Hud.PAPER_3)
+            }
+            thumb.background = knob
+            val target = if (on) ui.dp(20f) else 0f
+            val previous = shown
+            if (previous == null) {
+                thumb.translationX = target
+            } else if (previous != on) {
+                val glide: android.animation.TimeInterpolator =
+                    if (ui.motionLevel == 2) Ui.SPRING_SOFT else android.view.animation.LinearInterpolator()
+                thumb.animate().translationX(target).setDuration(180).setInterpolator(glide).start()
+            }
+            shown = on
+        }
+        redraw()
+        choices.add(redraw)
+        row.setOnClickListener {
+            val on = (current() as? Boolean) == true
+            row.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+            pick(if (on) offValue else onValue)
+            row.postDelayed({ choices.forEach { it() } }, 300)
+        }
+        return row
+    }
+
     private val ticker = android.os.Handler(android.os.Looper.getMainLooper())
     private val tick = object : Runnable {
         override fun run() {
@@ -174,7 +242,17 @@ class MainActivity : Activity() {
     private lateinit var chat: ChatTab
     private lateinit var music: MusicTab
 
-    private class Tab(val icon: Ui.Icon, val label: TextView, val button: LinearLayout, val page: View)
+    // (1.17) a page of the 8 tabs (the bar's buttons are in barBtns, see barOf and primaryTab)
+    private class Tab(val page: View)
+
+    // (1.17) one button of the bar: its icon, its label (always shown) and the view that holds them
+    private class BarBtn(val icon: Ui.Icon, val label: TextView, val button: LinearLayout)
+    private val barBtns = ArrayList<BarBtn>()
+    private val sectionViews = ArrayList<TextView>() // (1.17) the two segments of the section switch
+    private var lastMine = TAB_STYLE // (1.17) the last of Mi Capri's two screens (Estilo, Funciones)
+    private var lastFun = TAB_MUSIC // (1.17) the last of Ocio's two screens (Música, Juegos)
+    private lateinit var sectionBar: LinearLayout // (1.17) the section switch under the search
+    private lateinit var searchFab: FrameLayout // (1.17) the round search button of her chat
 
     // (1.11.0) the two screens of Ajustes, over the tabs, with their way back
     private lateinit var personal: View
@@ -246,7 +324,8 @@ class MainActivity : Activity() {
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         tour?.let { it.skip(); return }
-        if (searchField.text.isNotEmpty()) { closeSearch(); return }
+        // (1.17) the search open on her chat (from the round button) closes first, even with nothing typed
+        if (searchField.text.isNotEmpty() || (current == TAB_CHAT && searchBar.visibility == View.VISIBLE)) { closeSearch(); return }
         if (closeSub()) return
         if (current == TAB_CMDS) { show(TAB_NEWS); return }
         @Suppress("DEPRECATION")
@@ -305,8 +384,12 @@ class MainActivity : Activity() {
         // (1.13.0, Emma: "añade hasta arriba un buscador que pueda buscar cualquier cosa de la app") the search sits
         // above every screen; its results replace the screen while you type
         buildSearch()
+        sectionBar = buildSectionBar()
         mainCol = ui.col().apply {
             addView(searchBar, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(sectionBar, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply {
+                setMargins(ui.dpi(20), ui.dpi(6), ui.dpi(20), ui.dpi(6))
+            })
             addView(content, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
             addView(searchPanel, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         }
@@ -358,15 +441,18 @@ class MainActivity : Activity() {
         // tus clases y te cuida deben ser funciones… pon una pantalla nueva en el menú de píldora")
         // (1.13.0, Emma: "elimina del menú comandos… el reproductor ponlo antes de ajustes, ajustes debe estar al final siempre")
         // Comandos left the bar (a button in Novedades opens it); the player sits right before Ajustes
-        val labels = listOf(R.string.tab_chat to "chat", R.string.tab_news to "spark", R.string.tab_games to "pad",
-            R.string.tab_funcs to "moon", R.string.tab_style to "hanger", R.string.tab_music to "music", R.string.tab_settings to "sliders",
-            R.string.tab_cmds to "terminal")
-        for ((i, pair) in labels.withIndex()) {
+        // (1.17, Emma: "la gente no encuentra las opciones") five buttons, each with its name always shown: Chat, Inicio,
+        // Mi Capri (Estilo or Funciones) and Ocio (Música or Juegos) hold two screens each, switched by sectionBar;
+        // the eight pages are all still there (TAB_* constants), only the bar changed. Comandos is not in the bar.
+        val barSpec = listOf(R.string.tab_chat to "chat", R.string.tab_news to "home", R.string.tab_mycapri to "hanger",
+            R.string.tab_fun to "music", R.string.tab_settings to "sliders")
+        for ((i, pair) in barSpec.withIndex()) {
             val (label, kind) = pair
             val icon = Ui.Icon(kind, Hud.PAPER_2)
-            val btn = ui.row().apply {
-                gravity = Gravity.CENTER
-                setPadding(ui.dpi(6), ui.dpi(10), ui.dpi(6), ui.dpi(10))
+            val btn = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+                setPadding(ui.dpi(4), ui.dpi(6), ui.dpi(4), ui.dpi(6))
                 contentDescription = getString(label)
             }
             // (1.16) not clickable: the bar's touch picks the tab (barTouch), so the finger can slide along it.
@@ -379,16 +465,29 @@ class MainActivity : Activity() {
                 }
 
                 override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
-                    if (action == AccessibilityNodeInfo.ACTION_CLICK) { show(i); return true }
+                    if (action == AccessibilityNodeInfo.ACTION_CLICK) { show(primaryTab(i)); return true }
                     return super.performAccessibilityAction(host, action, args)
                 }
             }
-            btn.addView(View(this).apply { background = icon }, LinearLayout.LayoutParams(ui.dpi(20), ui.dpi(20)))
-            val text = ui.text(getString(label), 13f, Hud.PAPER_2, ui.head).apply { setPadding(ui.dpi(8), 0, 0, 0) }
-            btn.addView(text)
-            if (i != TAB_CMDS) bar.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
-            content.addView(pages[i], FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
-            tabs.add(Tab(icon, text, btn, pages[i]))
+            btn.addView(View(this).apply { background = icon }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+            })
+            // (1.17) the label is always shown (the bar used to show only the chosen one's name)
+            val text = ui.text(getString(label), 10.5f, Hud.PAPER_2, ui.head).apply {
+                maxLines = 1
+                gravity = Gravity.CENTER
+                minWidth = ui.dpi(56)
+            }
+            btn.addView(text, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
+                topMargin = ui.dpi(3)
+                gravity = Gravity.CENTER_HORIZONTAL
+            })
+            bar.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            barBtns.add(BarBtn(icon, text, btn))
+        }
+        for (page in pages) {
+            content.addView(page, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+            tabs.add(Tab(page))
         }
         for (sub in groups.map { it.page }) content.addView(sub.apply { visibility = View.GONE }, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         val barParams = FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
@@ -440,6 +539,20 @@ class MainActivity : Activity() {
             topMargin = ui.dpi(8)
             rightMargin = ui.dpi(12)
         })
+        // (1.17) the search from her chat: a round button beside the campanita (her chat has no search bar of its own)
+        searchFab = FrameLayout(this).apply {
+            background = Ui.Pill(Hud.INK, Hud.YELLOW, ui.dp(1.5f))
+            isClickable = true
+            contentDescription = getString(R.string.search_hint)
+            setOnClickListener { openSearchFromChat() }
+            addView(View(this@MainActivity).apply { background = Ui.Icon("search", Hud.YELLOW) },
+                FrameLayout.LayoutParams(ui.dpi(22), ui.dpi(22), Gravity.CENTER))
+            visibility = View.GONE
+        }
+        root.addView(searchFab, FrameLayout.LayoutParams(ui.dpi(44), ui.dpi(44), Gravity.TOP or Gravity.END).apply {
+            topMargin = ui.dpi(8)
+            rightMargin = ui.dpi(12) + ui.dpi(44) + ui.dpi(8) // beside the campanita
+        })
         bellPage = buildBellPage()
         refreshBell()
         shell = root
@@ -473,6 +586,8 @@ class MainActivity : Activity() {
             mainCol.setPadding(0, top, 0, 0)
             (bellBtn.layoutParams as FrameLayout.LayoutParams).topMargin = top + ui.dpi(8) // the campanita under the status bar
             bellBtn.requestLayout()
+            (searchFab.layoutParams as FrameLayout.LayoutParams).topMargin = top + ui.dpi(8) // (1.17) the search button beside it
+            searchFab.requestLayout()
             // (1.11.0) the keyboard up (writing to her): the pill bar steps aside, her chat sits right on it
             val typing = bottom > ui.dpi(160)
             if (top > 0 || bottom > 0) insetsSeen = true
@@ -533,19 +648,53 @@ class MainActivity : Activity() {
         while (closeSub(animate = false)) Unit
         if (searchField.text.isNotEmpty()) searchField.setText("")
         if (current == TAB_MUSIC && i != TAB_MUSIC) music.onHide()
+        if (i == TAB_STYLE || i == TAB_FUNCS) lastMine = i // (1.17) Mi Capri's last screen, for its button
+        if (i == TAB_MUSIC || i == TAB_GAMES) lastFun = i // (1.17) Ocio's last screen, for its button
         val previous = current
         current = i
         searchBar.visibility = if (i == TAB_CHAT || i == TAB_MUSIC) View.GONE else View.VISIBLE // (her chat and the player need the room)
+        searchFab.visibility = if (i == TAB_CHAT) View.VISIBLE else View.GONE // (1.17) her chat has the round search button instead
         hideKeyboard()
         for ((j, t) in tabs.withIndex()) {
-            val on = i == j
+            t.page.visibility = if (i == j) View.VISIBLE else View.GONE
+        }
+        // (1.17) the bar: every button shows its name; the one this tab lies under is ink, the others quiet
+        val slot = barOf(i)
+        for ((k, b) in barBtns.withIndex()) {
+            val on = k == slot
             // (1.16) no capsule on the button any more: the bar's indicator slides to the chosen one (placePill)
-            t.icon.color = if (on) Hud.INK else Hud.PAPER_2
-            t.icon.invalidateSelf()
-            t.label.setTextColor(if (on) Hud.INK else Hud.PAPER_2)
-            // only the chosen one shows its name: the pill stays short on a narrow phone
-            t.label.visibility = if (on) View.VISIBLE else View.GONE
-            t.page.visibility = if (on) View.VISIBLE else View.GONE
+            b.icon.color = if (on) Hud.INK else Hud.PAPER_2
+            b.icon.invalidateSelf()
+            b.label.setTextColor(if (on) Hud.INK else Hud.PAPER_2)
+            b.label.visibility = View.VISIBLE
+        }
+        // (1.17) the section switch: only on Mi Capri and Ocio, with their two screens (it fades in, not in modo ligero)
+        val sectionOn = i == TAB_STYLE || i == TAB_FUNCS || i == TAB_MUSIC || i == TAB_GAMES
+        val sectionWas = sectionBar.visibility == View.VISIBLE
+        sectionBar.animate().cancel()
+        sectionBar.alpha = 1f
+        sectionBar.visibility = if (sectionOn) View.VISIBLE else View.GONE
+        // (1.17) with no search bar above it (the player), the switch keeps clear of the campanita
+        (sectionBar.layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
+            val want = if (searchBar.visibility == View.VISIBLE) ui.dpi(20) else ui.dpi(64)
+            if (lp.rightMargin != want) { lp.rightMargin = want; sectionBar.layoutParams = lp }
+        }
+        if (sectionOn) {
+            val mine = i == TAB_STYLE || i == TAB_FUNCS
+            val pair = if (mine) listOf(TAB_STYLE to R.string.tab_style, TAB_FUNCS to R.string.tab_funcs) else listOf(TAB_MUSIC to R.string.tab_music, TAB_GAMES to R.string.tab_games)
+            for ((k, v) in sectionViews.withIndex()) {
+                val (tab, name) = pair[k]
+                val on = tab == i
+                v.tag = tab
+                v.text = getString(name).uppercase()
+                v.setTextColor(if (on) Hud.INK else Hud.PAPER_2)
+                v.background = if (on) Hud.Plate(Hud.YELLOW, 0, cut = ui.dp(6f), stroke = 0f, offset = 0f)
+                else Hud.Plate(Hud.INK, Hud.LINE_STRONG, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+            }
+            if (!sectionWas && animate && ui.motionLevel > 0) {
+                sectionBar.alpha = 0f
+                sectionBar.animate().alpha(1f).setDuration(220).start()
+            }
         }
         // 1.9.0 ("cuando cambio entre pestañas se traba un poco"): a short smooth slide on the GPU, and
         // the page brought up to date once it's in, not in the middle of it
@@ -554,7 +703,7 @@ class MainActivity : Activity() {
         if (i == TAB_MUSIC) music.onShow()
         // (1.16) the indicator goes to the tab once the labels have settled (the bar's layout); the bolt and the page come in
         // from the side the tab lies on, relative to the one we left
-        pillTo = i
+        pillTo = barOf(i) // (1.17) the indicator goes to the bar button this tab lies under
         pillAnimate = animate
         bar.requestLayout()
         if (animate) {
@@ -567,11 +716,29 @@ class MainActivity : Activity() {
         } else refresh()
     }
 
+    /** (1.17) The bar button a tab lies under: 0 Chat, 1 Inicio, 2 Mi Capri, 3 Ocio, 4 Ajustes. */
+    private fun barOf(tab: Int): Int = when (tab) {
+        TAB_CHAT -> 0
+        TAB_NEWS, TAB_CMDS -> 1
+        TAB_STYLE, TAB_FUNCS -> 2
+        TAB_MUSIC, TAB_GAMES -> 3
+        else -> 4
+    }
+
+    /** (1.17) The tab a bar button opens: Mi Capri and Ocio open the screen they were on last. */
+    private fun primaryTab(slot: Int): Int = when (slot) {
+        0 -> TAB_CHAT
+        1 -> TAB_NEWS
+        2 -> lastMine
+        3 -> lastFun
+        else -> TAB_SETTINGS
+    }
+
     /** (1.16) The indicator goes to the chosen tab's button: a spring that stretches (the leading edge runs a little ahead). */
     private fun placePill() {
         val i = pillTo
         pillTo = -1
-        val b = tabs[i].button
+        val b = barBtns[i].button
         val l = b.left.toFloat()
         val r = b.right.toFloat()
         val t = b.top.toFloat()
@@ -631,7 +798,7 @@ class MainActivity : Activity() {
         }
     }
 
-    /** (1.16) The tab under the finger on the bar: the nearest button to x (the bar's own padding counts as its edge). */
+    /** (1.16, 1.17) The bar button under the finger (its index in the bar): the nearest one to x (the bar's own padding counts as its edge). */
     private fun tabUnder(x: Float): Int {
         var best: View? = null
         var bestD = Float.MAX_VALUE
@@ -640,7 +807,7 @@ class MainActivity : Activity() {
             val d = if (x < b.left) b.left - x else if (x > b.right) x - b.right else 0f
             if (d < bestD) { bestD = d; best = b }
         }
-        return tabs.indexOfFirst { it.button === best }
+        return barBtns.indexOfFirst { it.button === best }
     }
 
     /**
@@ -657,8 +824,9 @@ class MainActivity : Activity() {
                 val pick = if (above) -1 else tabUnder(e.x)
                 dropLift()
                 // (1.16) the tab you're already on, tapped again: back to its top with a glide (no replay of its entrance)
-                if (pick >= 0 && pick == current && sub == null) toTop(pick)
-                else if (pick >= 0) show(pick)
+                // (1.17) Mi Capri or Ocio tapped again while on its other screen: that button's section goes to its top instead
+                if (pick >= 0 && pick == barOf(current) && sub == null) toTop(current)
+                else if (pick >= 0) show(primaryTab(pick))
             }
             MotionEvent.ACTION_CANCEL -> dropLift()
         }
@@ -676,7 +844,7 @@ class MainActivity : Activity() {
         if (t < 0 || t == lifted) return
         if (lifted >= 0) sinkTab(lifted)
         lifted = t
-        val btn = tabs[t].button
+        val btn = barBtns[t].button
         bar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
         val level = ui.motionLevel
         if (level == 0) return // ultra ligero: the tick, nothing moves
@@ -694,9 +862,9 @@ class MainActivity : Activity() {
     }
 
     private fun sinkTab(t: Int) {
-        tabs[t].button.animate().cancel()
+        barBtns[t].button.animate().cancel()
         val level = ui.motionLevel
-        tabs[t].button.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(if (level == 2) 420 else 140)
+        barBtns[t].button.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(if (level == 2) 420 else 140)
             .setInterpolator(if (level == 2) Ui.SPRING_BOUNCY else android.view.animation.DecelerateInterpolator(2f)).start()
     }
 
@@ -864,8 +1032,6 @@ class MainActivity : Activity() {
             addView(ui.text("ANDROID // v${Beta.shown(this@MainActivity)}", 10f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.1f })
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         addView(header)
-        // (1.16.3, Emma: "el botón de recap, momentáneamente aquí arriba") Tu recap, right under her header: the first thing to press
-        addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
         // a WebView too old for her page (1.9.0): she can't show up at all until it's updated
         if (Perf.webViewTooOld()) addView(ui.card(Hud.RED).apply {
             addView(ui.label(getString(R.string.webview_old_title), Hud.RED))
@@ -887,30 +1053,24 @@ class MainActivity : Activity() {
         statusText = ui.text("", 14f, Hud.PAPER_2, ui.body)
         status.addView(statusText, ui.block(6))
         addView(status, ui.block(20))
+        // (1.17) the overlay permission, right here while it is missing (refresh() hides it once granted)
+        overlayBtn = ui.button(getString(R.string.home_perm_btn), Ui.Kind.MAIN) { Vendor.overlay(this@MainActivity) }
+        addView(overlayBtn, ui.block(10))
         startBtn = ui.button("", Ui.Kind.MAIN) {
             if (!Settings.canDrawOverlays(this@MainActivity)) {
+                // (1.17) no detour through Ajustes: straight to Android's overlay screen
                 Toast.makeText(this@MainActivity, R.string.ob_need_overlay, Toast.LENGTH_LONG).show()
-                show(TAB_SETTINGS) // (its permissions, at the top)
+                Vendor.overlay(this@MainActivity)
                 return@button
             }
             if (CapriService.running) CapriService.send(this@MainActivity, CapriService.ACTION_QUIT) else CapriService.start(this@MainActivity)
             startBtn.postDelayed({ refresh() }, 700)
         }
         addView(startBtn, ui.block(14))
-        // her Discord, right under her button (1.9.0, the community asked); TikTok with it (1.11.0: the
-        // Comunidad tab went here) and DONAR (1.11.0, Emma: "debajo del botón de iniciar Capri y Discord que
-        // diga DONAR y abra el popup con el link de donar")
-        addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
-        // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
-        if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
-            // the heart is a drawn icon on the button's left, not a glyph in its text
-            compoundDrawablePadding = ui.dpi(8)
-            setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
-        }, ui.block(8))
-        // (1.12.0, Emma: "añade lo de seguir al tiktok al inicio abajo de donar")
-        addView(ui.button(getString(R.string.community_tiktok) + " ↗", Ui.Kind.LINE) { openLink(TIKTOK) }, ui.block(8))
-        // (1.12.0, Emma: "añade también mi Twitter")
-        addView(ui.button(getString(R.string.community_x) + " ↗", Ui.Kind.LINE) { openLink(X) }, ui.block(8))
+        // (1.17) Tu recap, right under the Start button
+        addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
+        // (1.17) Descubre: the things she can do, so people find the options they already have
+        addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
 
         // (1.13.0, Emma: "elimina del menú comandos y añade un botón que destaque en novedades que abra la pantalla de comandos")
         addView(ui.card(Hud.GREEN, Hud.MANE).apply {
@@ -918,10 +1078,22 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.news_cmds_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(ui.button(getString(R.string.news_cmds_open) + " ›", Ui.Kind.GREEN) { show(TAB_CMDS) }, ui.block(10))
         }.also { spots["news:cmds"] = it }, ui.block(14))
-        // (1.13.0, Emma: "haz más notorio lo de la tienda comunitaria") the store, here too
-        addView(storeCard(big = true).also { spots["news:store"] = it }, ui.block(14))
         addView(ui.button(getString(R.string.vt_open), Ui.Kind.LINE) { voiceTutorial() }, ui.block(16))
         updatesBody()
+        // (1.17) the community in ONE folded card at the bottom: Discord, Donar, TikTok, X
+        addView(fold(ui.card(Hud.RED).apply {
+            addView(ui.label(getString(R.string.community_title), Hud.RED))
+            addView(ui.text(getString(R.string.community_how_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
+            // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
+            if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
+                // the heart is a drawn icon on the button's left, not a glyph in its text
+                compoundDrawablePadding = ui.dpi(8)
+                setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
+            }, ui.block(8))
+            addView(ui.button(getString(R.string.community_tiktok) + " ↗", Ui.Kind.LINE) { openLink(TIKTOK) }, ui.block(8))
+            addView(ui.button(getString(R.string.community_x) + " ↗", Ui.Kind.LINE) { openLink(X) }, ui.block(8))
+        }), ui.block(14))
         // (1.8.2, Emma: no credit line here) the license and its Required Notice stay a tap away, as on the web
         addView(ui.text(getString(R.string.main_license_link), 11f, Hud.PAPER_3, ui.mono).apply {
             letterSpacing = 0.08f
@@ -929,6 +1101,53 @@ class MainActivity : Activity() {
             setPadding(0, ui.dpi(6), 0, ui.dpi(6))
             setOnClickListener { showLicense() }
         }, ui.block(24))
+    }
+
+    /** (1.17) Descubre: eight things she can do. Three show at a time (the day picks which), the rest a tap away. */
+    private fun discoverCard(): LinearLayout {
+        val tips = listOf(
+            Triple(R.string.d_voice, R.string.d_voice_how, { openGroup("voice") }),
+            Triple(R.string.d_ai, R.string.d_ai_how, { openGroup("ai") }),
+            Triple(R.string.d_account, R.string.d_account_how, { openGroup("personal") }),
+            Triple(R.string.d_news, R.string.d_news_how, { openGroup("news") }),
+            Triple(R.string.d_style, R.string.d_style_how, { show(TAB_STYLE) }),
+            Triple(R.string.d_cmds, R.string.d_cmds_how, { show(TAB_CMDS) }),
+            Triple(R.string.d_games, R.string.d_games_how, { show(TAB_GAMES) }),
+            Triple(R.string.d_home, R.string.d_home_how, { openGroup("home") })
+        )
+        val start = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR) % tips.size
+        var showAll = false
+        val tipList = ui.col()
+        lateinit var toggle: TextView
+        fun redraw() {
+            tipList.removeAllViews()
+            val picked = if (showAll) tips.indices.toList() else (0 until 3).map { (start + it) % tips.size }
+            for (i in picked) tipList.addView(discoverRow(tips[i].first, tips[i].second, tips[i].third), ui.block(8))
+            toggle.text = getString(if (showAll) R.string.discover_less else R.string.discover_more).uppercase()
+        }
+        return ui.card(Hud.CYAN).apply {
+            addView(ui.label(getString(R.string.discover_title), Hud.CYAN))
+            addView(tipList, ui.block(6))
+            toggle = ui.button(getString(R.string.discover_more), Ui.Kind.LINE) { showAll = !showAll; redraw() }
+            addView(toggle, ui.block(8))
+        }.also { redraw() }
+    }
+
+    /** (1.17) One row of Descubre: its title, one line of how, a chevron; a tap does its action. */
+    private fun discoverRow(title: Int, how: Int, act: () -> Unit): LinearLayout = ui.row().apply {
+        isClickable = true
+        setPadding(0, ui.dpi(6), 0, ui.dpi(6))
+        setOnClickListener { act() }
+        val texts = ui.col()
+        texts.addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head))
+        texts.addView(ui.text(getString(how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(2))
+        addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        addView(ui.text("›", 20f, Hud.CYAN, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) })
+    }
+
+    /** (1.17) Opens one of Ajustes' groups by its key (from Descubre). */
+    private fun openGroup(key: String) {
+        groups.firstOrNull { it.key == key }?.let { openSub(it.page) }
     }
 
     /** (1.15.0) The campanita's popup, built once (openBell shows it): the update card, the guided tour, what each
@@ -3341,14 +3560,19 @@ class MainActivity : Activity() {
         val (id, steps) = Tour.load(this) ?: return false
         if (!force && (wantsUpdate || prefs.getString("tourSeen", null) == id)) return false
         prefs.edit().putString("tourSeen", id).apply()
-        val after = { if (!isFinishing && !offerVoiceOnce() && !xmasAskOnce()) ears2AskOnce() }
+        // (1.17) one notice per opening: nothing is chained after the tour. The other asks (voice, xmas, ears2,
+        // recap, invite) each show on a later opening, and each marks itself as asked when it shows.
+        val after: () -> Unit = {}
         val dialog = android.app.Dialog(this)
         val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
             addView(ui.label(getString(R.string.tour_ask_title)))
             addView(ui.text(getString(R.string.tour_ask_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
             addView(ui.button(getString(R.string.tour_yes), Ui.Kind.MAIN) {
                 dialog.dismiss()
-                tour = Tour(this@MainActivity, ui, shell, steps, ::tourTarget) { tour = null; show(TAB_CHAT); shell.postDelayed({ after() }, 400) }.also { it.start() }
+                tour = Tour(this@MainActivity, ui, shell, steps, ::tourTarget) { tour = null; show(TAB_CHAT); shell.postDelayed({ after() }, 400) }.also {
+                    it.speak = { id -> tourSay(id) } // (1.17.0) each step's phrase, out loud, when the voice pack has it
+                    it.start()
+                }
             }, ui.block(12))
             addView(ui.button(getString(R.string.community_later), Ui.Kind.LINE) { dialog.dismiss(); after() }, ui.block(8))
         }
@@ -3360,6 +3584,35 @@ class MainActivity : Activity() {
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
         return true
+    }
+
+    /**
+     * (1.17.0) A tour step's phrase out loud (eventId "tour.sN", clip id "tour.sN.<emotion>"), modeled on xmasSay.
+     * An empty prefix only stops the preview. Silent when the voice pack or the clip is missing: the text is always there.
+     */
+    private fun tourSay(prefix: String) {
+        if (prefix.isEmpty()) { preview?.let { runCatching { it.stop() } }; return }
+        val lang = CapriVoice.voiceLang(Lang.current(this)) ?: return
+        val lib = CapriVoice.installed(lang) ?: return
+        if (!CapriVoice.clipsOn(this) || !Store(this).configFlag("speak", true)) return
+        // "tour.s1" must not match "tour.s10": the event is exactly the prefix, or the prefix and a dot
+        val clip = lib.listClips().filter { it.eventId == prefix || it.eventId.startsWith("$prefix.") }.randomOrNull() ?: return
+        val ears = CapriService.current?.ears
+        if (ears != null) {
+            ears.say(clip.text, lang, org.json.JSONObject().put("id", "tour").put("clip", clip.id).put("kind", "event"))
+            return
+        }
+        preview?.let { runCatching { it.stop() } }
+        val store = Store(this)
+        val player = io.github.emmanuelquintana.voice.CapriVoiceClipPlayer(lib)
+        preview = player
+        runCatching {
+            player.playEvent("tour", clip.eventId, clip.language, clip.emotion,
+                volume = store.configNumber("voiceClipVolume", 1.0).toFloat().coerceIn(0f, 1f),
+                speed = store.configNumber("voiceClipSpeed", 1.0).toFloat().coerceIn(0.75f, 1.25f)) { ev ->
+                if (ev.state.name in setOf("VOICE_FINISHED", "VOICE_CANCELLED", "VOICE_ERROR") && preview === player) preview = null
+            }
+        }
     }
 
     // (1.11.3, Emma: "añade un tutorial específico… no entienden cómo ponerle voz a su Capri") the voice
@@ -3380,7 +3633,7 @@ class MainActivity : Activity() {
         val tab = listOf("chat", "news", "games", "funcs", "style", "music", "settings")
         return when (kind) {
             "bar" -> pill
-            "tab" -> tab.indexOf(name).takeIf { it >= 0 }?.let { show(it, animate = false); tabs[it].button }
+            "tab" -> tab.indexOf(name).takeIf { it >= 0 }?.let { show(it, animate = false); barBtns[barOf(it)].button }
             // (1.13.0) a card or button of a tab: news:cmds, news:store, funcs:scan, style:store, search
             "news", "funcs", "style" -> { show(tab.indexOf(kind), animate = false); spots[key] }
             "search" -> { show(TAB_NEWS, animate = false); searchBar }
@@ -3752,21 +4005,90 @@ class MainActivity : Activity() {
         }
     }
 
+    // (1.17) the menu's rows that show a live status (Listos, the AI's name, on or off), refreshed by refresh()
+    private val settingStates = ArrayList<() -> Unit>()
+
+    // (1.11.0, Emma: "en ajustes debe ser otro menú donde estén los ajustes agrupados en pantallas, clicables"):
+    // only the menu here; each group is its own screen, with its way back. (1.13.0: the search moved to the top
+    // of the whole app.) (1.17) the groups under seven headings, in this order; the keys stay the same for the tour and search.
     private fun settingsPage() = page {
         addView(ui.label(getString(R.string.tab_settings)))
-        // (1.11.0, Emma: "en ajustes debe ser otro menú donde estén los ajustes agrupados en pantallas, clicables"):
-        // only the menu here; each group is its own screen, with its way back. (1.13.0: the search moved to the top
-        // of the whole app.)
-        addView(ui.text(getString(R.string.settings_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        // (1.16.x, Emma: «un botón de tutoriales») the first row: her tutorials on TikTok
-        addView(ui.text(getString(R.string.ui16_tutorials_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
-        addView(ui.button(getString(R.string.ui16_tutorials) + " ↗", Ui.Kind.LINE) { openTutorials() }, ui.block(8))
+        addView(ui.text(getString(R.string.set_intro_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
         // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
-        addView(profileCard().also { entries["personal"] = it }, ui.block(14))
-        for (g in groups) if (g.key != "personal") addView(entry(g.icon, g.color, g.title, g.how) { openSub(g.page) }.also {
-            entries[g.key] = it
-            if (g.key == "persona") it.addView(moodBars(compact = true), ui.block(10)) // (1.15.3) her mood, live, in the main menu
-        }, ui.block(10))
+        // (1.17) «You» is the profile card, first and unchanged, under its heading
+        settingHeading(R.string.set_sec_you, 14)
+        addView(profileCard().also { entries["personal"] = it }, ui.block(10))
+        settingHeading(R.string.set_sec_voice)
+        settingCard(listOf("voice"))
+        settingHeading(R.string.set_sec_ai)
+        settingCard(listOf("ai", "persona"))
+        settingHeading(R.string.set_sec_screen)
+        settingCard(listOf("her", "screen", "modes"))
+        settingHeading(R.string.set_sec_phone)
+        settingCard(listOf("perms", "phone"))
+        settingHeading(R.string.set_sec_connect)
+        settingCard(listOf("player", "news", "home"))
+        settingHeading(R.string.set_sec_help)
+        // (1.16.x, Emma: «un botón de tutoriales») her tutorials on TikTok, now under Help
+        addView(ui.text(getString(R.string.ui16_tutorials_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(0))
+        addView(ui.button(getString(R.string.ui16_tutorials) + " ↗", Ui.Kind.LINE) { openTutorials() }, ui.block(8))
+        settingCard(listOf("report"))
+    }
+
+    /** (1.17) A section heading: a small mono label in cyan, uppercase. */
+    private fun LinearLayout.settingHeading(text: Int, top: Int = 18) {
+        addView(ui.text(getString(text).uppercase(), 11f, Hud.CYAN, ui.mono).apply { letterSpacing = 0.12f }, ui.block(top))
+    }
+
+    /** (1.17) One section's rows: stacked in one panel, a hairline between them, no plate on each row. */
+    private fun LinearLayout.settingCard(keys: List<String>) {
+        val panel = ui.card(Hud.LINE_STRONG)
+        val rows = keys.mapNotNull { k -> groups.firstOrNull { it.key == k } }
+        rows.forEachIndexed { i, g ->
+            if (i > 0) panel.addView(View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
+            panel.addView(settingRow(g).also { entries[g.key] = it })
+        }
+        addView(panel, ui.block(0))
+    }
+
+    /** (1.17) A compact menu row: the group's icon, its name, its status or how (one or two lines) and a chevron. */
+    private fun settingRow(g: Group): LinearLayout {
+        val wrap = ui.col()
+        val row = ui.row().apply {
+            minimumHeight = ui.dpi(52)
+            setPadding(0, ui.dpi(8), 0, ui.dpi(8))
+            isClickable = true
+            isFocusable = true
+        }
+        row.addView(View(this).apply { background = Ui.Icon(g.icon, g.color) }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply { rightMargin = ui.dpi(12) })
+        val texts = ui.col()
+        texts.addView(ui.text(getString(g.title), 15f, Hud.PAPER, ui.head))
+        val how = ui.text(getString(g.how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f); maxLines = 2 }
+        texts.addView(how, ui.block(2))
+        row.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        row.addView(ui.text("›", 22f, g.color, ui.head).apply { setPadding(ui.dpi(10), 0, 0, 0) })
+        row.setOnClickListener { openSub(g.page) }
+        wrap.addView(row)
+        // (1.17) the live state for three rows; the others keep their how
+        when (g.key) {
+            "perms" -> settingStates += { how.text = getString(if (Settings.canDrawOverlays(this)) R.string.set_state_ok else R.string.set_state_missing) }
+            "ai" -> settingStates += { how.text = getString(R.string.settings_ai_now, aiNowName()) }
+            "voice" -> settingStates += { how.text = getString(if (Ears.enabled(this)) R.string.settings_voice_on else R.string.settings_voice_off) }
+        }
+        // (1.15.3) her mood, live, in the main menu, under her personality row
+        if (g.key == "persona") wrap.addView(moodBars(compact = true), ui.block(10))
+        return wrap
+    }
+
+    /** (1.17) The AI she uses now, by name (the same names as the Language, AI line in refresh()). */
+    private fun aiNowName(): String {
+        val p = CapriSettings.provider(this)
+        return when (p) {
+            "pollinations" -> getString(R.string.main_ai_free)
+            "ollama" -> getString(R.string.main_ai_pc) + " · " + CapriSettings.ollamaHost(this)
+            "custom" -> getString(R.string.main_ai_custom)
+            else -> CapriSettings.KEYED.firstOrNull { it.id == p }?.name ?: p
+        }
     }
 
     // ---------- Personalidad de Capri (1.15.3) ----------
@@ -4089,6 +4411,35 @@ class MainActivity : Activity() {
         searchField.setText("")
         searchField.clearFocus()
         hideKeyboard()
+        // (1.17) on her chat (and the player) the bar goes away again, and her chat gets its round button back
+        if (current == TAB_CHAT || current == TAB_MUSIC) searchBar.visibility = View.GONE
+        searchFab.visibility = if (current == TAB_CHAT) View.VISIBLE else View.GONE
+    }
+
+    /** (1.17) The round search button of her chat: the search bar comes down and takes the keyboard. */
+    private fun openSearchFromChat() {
+        searchBar.visibility = View.VISIBLE
+        searchFab.visibility = View.GONE
+        searchField.requestFocus()
+        val imm = getSystemService(InputMethodManager::class.java)
+        imm?.showSoftInput(searchField, InputMethodManager.SHOW_IMPLICIT)
+    }
+
+    /** (1.17) The section switch: two equal segments (Mi Capri: Estilo, Funciones; Ocio: Música, Juegos), shown by show(). */
+    private fun buildSectionBar(): LinearLayout {
+        val row = ui.row()
+        for (k in 0 until 2) {
+            val seg = ui.text("", 12f, Hud.PAPER_2, ui.mono).apply {
+                gravity = Gravity.CENTER
+                letterSpacing = 0.04f
+                isClickable = true
+                setPadding(ui.dpi(8), ui.dpi(8), ui.dpi(8), ui.dpi(8))
+                setOnClickListener { v -> show(v.tag as Int) }
+            }
+            sectionViews.add(seg)
+            row.addView(seg, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(4) })
+        }
+        return row
     }
 
     /** Takes you to what a result is: its screen, its folded card opened, scrolled to. */
@@ -4910,10 +5261,12 @@ class MainActivity : Activity() {
         statusText.text = getString(if (running) R.string.main_running else R.string.main_idle)
         startBtn.text = getString(if (running) R.string.main_stop else R.string.main_start).uppercase()
         startBtn.alpha = if (Settings.canDrawOverlays(this)) 1f else 0.5f
+        overlayBtn.visibility = if (Settings.canDrawOverlays(this)) View.GONE else View.VISIBLE // (1.17)
         startBtn.setTextColor(if (running) Hud.YELLOW else Hud.INK)
         startBtn.background = if (running) Hud.Plate(Hud.INK, Hud.YELLOW, Hud.RED, cut = ui.dp(14f), stroke = ui.dp(2f), offset = ui.dp(5f))
         else Hud.Plate(Hud.YELLOW, Hud.MANE, Hud.MANE, cut = ui.dp(14f), stroke = 0f, offset = ui.dp(5f))
         permRows.forEach { it() }
+        settingStates.forEach { it() } // (1.17) the menu's live status lines (Listos, the AI, on or off)
         aiText.text = getString(R.string.settings_ai_now, when (val p = CapriSettings.provider(this)) {
             "pollinations" -> getString(R.string.main_ai_free)
             "ollama" -> getString(R.string.main_ai_pc) + " · " + CapriSettings.ollamaHost(this)

@@ -34,6 +34,9 @@ class Tour(
 ) {
     class Step(val target: String, val title: String, val text: String)
 
+    /** (1.17.0) Says a step out loud: called with "tour.sN" when its card shows, and with "" to stop. Set after construction. */
+    var speak: ((String) -> Unit)? = null
+
     private var at = -1
     private val hole = RectF()
     private val shade = object : View(a) {
@@ -72,6 +75,7 @@ class Tour(
         over = true
         host.removeView(shade)
         host.removeView(card)
+        speak?.invoke("")
         done()
     }
 
@@ -146,11 +150,12 @@ class Tour(
                 if (hole.bottom - hole.top < ui.dp(24f)) hole.setEmpty()
             }
         }
-        if (!hole.isEmpty) { hole.top = maxOf(hole.top, top - ui.dp(6f)); hole.bottom = minOf(hole.bottom, bottom) }
+        if (!hole.isEmpty) { hole.top = maxOf(hole.top, top - ui.dp(6f)); hole.bottom = minOf(hole.bottom, bottom + ui.dp(10f)) } // (1.17) the bar sits low: its labels must not fall under the dim
         shade.invalidate()
         card.layoutParams = cardParams
         card.visibility = View.VISIBLE
         ui.slideIn(card)
+        speak?.invoke("tour.s${at + 1}")
     }
 
     /** (1.12.1) Back during the tour closes the tour, not the screen under it (it left the light on the wrong spot). */

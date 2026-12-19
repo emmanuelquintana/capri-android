@@ -101,7 +101,7 @@
     <string name="ob_done_line">Tutto pronto, %1$s. Ci vediamo sopra le tue app.</string>
     <string name="ob_done_how">Tienimi premuta per il mio menu, trascinami per lanciarmi e accarezzami con due dita.</string>
     <string name="ob_need_overlay">Prima lasciala comparire sopra le altre app.</string>
-    <string name="tab_news">Novità</string>
+    <string name="tab_news">Home</string>
     <string name="tab_perms">Permessi</string>
     <string name="tab_community">Community</string>
     <string name="tab_settings">Impostazioni</string>
@@ -252,7 +252,7 @@
     <string name="settings_look_now">Guarda il mio schermo adesso</string>
     <string name="settings_look_live_on">Guarda dal vivo</string>
     <string name="settings_look_live_off">Smetti di guardare dal vivo</string>
-    <string name="settings_need_on">Prima avvia Capri (in Novità).</string>
+    <string name="settings_need_on">Prima avvia Capri (in Home).</string>
     <string name="settings_memory">Cosa ricorda di te</string>
     <string name="settings_memory_how">Dopo una chat, Capri annota ciò che conta (cosa ti piace, le persone di cui parli, cosa ti succede) per ricordarlo la volta dopo. Resta solo su questo telefono; per annotarlo chiede alla sua IA una volta per chat.</string>
     <string name="settings_memory_none">Non ricorda ancora niente. Chiacchiera un po’ con lei.</string>
@@ -1028,7 +1028,7 @@
     <string name="xmas_title">Modalità Natale</string>
     <string name="xmas_how">Fiocchi di neve che cadono, lucine e le sue frasi di Natale. Opzionale: spenta finché non la attivi. Resta ferma se hai spento le sue animazioni o hai il risparmio batteria.</string>
     <string name="xmas_ask_title">Vuoi attivare la modalità Natale?</string>
-    <string name="xmas_ask_how">Fiocchi di neve, lucine e frasi di Natale da parte sua. Puoi cambiarla quando vuoi in Impostazioni › Lei.</string>
+    <string name="xmas_ask_how">Fiocchi di neve, lucine e frasi di Natale da parte sua. Puoi cambiarla quando vuoi in Impostazioni › Capri sul tuo schermo.</string>
     <string name="xmas_yes">Sì, attiva</string>
     <string name="xmas_no">No, grazie</string>
     <!-- (1.13.0) Ajustes › Reproductor -->
@@ -1238,7 +1238,7 @@
     <string name="recap_card_head">Il tuo recap</string>
     <string name="recap_card_how">Guarda il tuo tempo con Capri e condividilo.</string>
     <string name="recap_ask_title">Vuoi vedere il tuo recap?</string>
-    <string name="recap_ask_how">Il tuo anno con Capri in slide da condividere. Puoi rivederlo quando vuoi, in Novità.</string>
+    <string name="recap_ask_how">Il tuo anno con Capri in slide da condividere. Puoi rivederlo quando vuoi, in Home.</string>
     <string name="recap_yes">Sì, mostramelo</string>
     <string name="recap_open_button">Vedi il mio recap ›</string>
     <string name="recap_top_button">Il tuo recap ›</string>

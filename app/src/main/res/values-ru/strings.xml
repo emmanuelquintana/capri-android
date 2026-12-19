@@ -101,7 +101,7 @@
     <string name="ob_done_line">Всё готово, %1$s. Увидимся поверх твоих приложений.</string>
     <string name="ob_done_how">Удерживай меня для меню, тащи, чтобы бросить, и гладь двумя пальцами.</string>
     <string name="ob_need_overlay">Сначала разреши ей показываться поверх других приложений.</string>
-    <string name="tab_news">Новое</string>
+    <string name="tab_news">Главная</string>
     <string name="tab_perms">Разрешения</string>
     <string name="tab_community">Сообщество</string>
     <string name="tab_settings">Настройки</string>
@@ -254,7 +254,7 @@
     <string name="settings_look_now">Посмотри на мой экран сейчас</string>
     <string name="settings_look_live_on">Смотреть вживую</string>
     <string name="settings_look_live_off">Перестать смотреть вживую</string>
-    <string name="settings_need_on">Сначала включи Капри (на вкладке «Новое»).</string>
+    <string name="settings_need_on">Сначала включи Капри (на вкладке «Главная»).</string>
     <string name="settings_memory">Что она помнит о тебе</string>
     <string name="settings_memory_how">После разговора Капри записывает важное (что тебе нравится, о ком ты рассказываешь, что у тебя происходит), чтобы помнить это в следующий раз. Это остаётся только на этом телефоне; чтобы записать, она один раз за разговор спрашивает свой ИИ.</string>
     <string name="settings_memory_none">Она пока ничего не помнит. Поболтай с ней немного.</string>
@@ -1046,7 +1046,7 @@
     <string name="xmas_title">Новогодний режим</string>
     <string name="xmas_how">Падающий снег, гирлянда и её праздничные фразы. По желанию: выключен, пока не включишь. Замирает, если отключены её анимации или включена экономия заряда.</string>
     <string name="xmas_ask_title">Включить новогодний режим?</string>
-    <string name="xmas_ask_how">Снежинки, огоньки и праздничные фразы от неё. Можно изменить в любой момент: Настройки › Она.</string>
+    <string name="xmas_ask_how">Снежинки, огоньки и праздничные фразы от неё. Можно изменить в любой момент: Настройки › Капри на твоём экране.</string>
     <string name="xmas_yes">Да, включить</string>
     <string name="xmas_no">Нет, спасибо</string>
     <!-- (1.13.0) Ajustes › Reproductor -->
@@ -1256,7 +1256,7 @@
     <string name="recap_card_head">Твой рекап</string>
     <string name="recap_card_how">Посмотри, сколько времени ты провёл с Capri, и поделись.</string>
     <string name="recap_ask_title">Хочешь посмотреть свой рекап?</string>
-    <string name="recap_ask_how">Твой год с Capri в слайдах, чтобы поделиться. Смотреть можно сколько угодно в разделе «Новое».</string>
+    <string name="recap_ask_how">Твой год с Capri в слайдах, чтобы поделиться. Смотреть можно сколько угодно в разделе «Главная».</string>
     <string name="recap_yes">Да, показать</string>
     <string name="recap_open_button">Открыть мой рекап ›</string>
     <string name="recap_top_button">Твой рекап ›</string>
