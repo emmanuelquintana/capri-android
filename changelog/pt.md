@@ -2,6 +2,14 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.17.0
+
+- **✨ Novidades**
+- **Um app mais claro:** a barra de baixo agora tem 5 botões com nome: Chat, Início, Meu Capri, Lazer e Ajustes.
+- **Novo Início:** um botão direto para dar a permissão e o cartão «Descubra», que mostra todo dia algo que a Capri já sabe fazer.
+- **Ajustes em 7 seções**, com o estado de cada coisa à vista.
+- **Novo guia** que explica a voz, as chaves de IA e sua conta, passo a passo.
+
 ## 1.16.9
 
 - **🛠 Erros corrigidos**
