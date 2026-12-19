@@ -716,10 +716,26 @@ class MainActivity : Activity() {
             val fromRight = i > previous
             if (i != previous && ui.motionLevel == 2) boltWipe.play(toRight = fromRight) // (only with everything on: not in modo ligero)
             ui.tabEnter(tabs[i].page, fromRight = fromRight)
+            if (i == TAB_NEWS && i != previous) cascade(tabs[i].page)
             content.removeCallbacks(refreshLater)
             // (1.16) the page brought up to date once its glide has ended, never in the middle of it (that hitch read as a stutter)
             content.postDelayed(refreshLater, if (ui.motionLevel == 2) 440L else 200L)
         } else refresh()
+    }
+
+    /** (1.17) Inicio's blocks rise in one after the other (a short, soft stagger; nothing in ultra ligero). */
+    private fun cascade(page: View) {
+        if (ui.motionLevel == 0) return
+        val col = (page as? ScrollView)?.getChildAt(0) as? LinearLayout ?: return
+        val rise = ui.dp(12f)
+        for (k in 0 until minOf(col.childCount, 8)) {
+            val v = col.getChildAt(k)
+            v.animate().cancel()
+            v.alpha = 0f
+            v.translationY = rise
+            v.animate().alpha(1f).translationY(0f).setStartDelay(60L + k * 40L).setDuration(300)
+                .setInterpolator(android.view.animation.DecelerateInterpolator(1.6f)).start()
+        }
     }
 
     /** (1.17) The bar button a tab lies under: 0 Chat, 1 Inicio, 2 Mi Capri, 3 Ocio, 4 Ajustes. */
@@ -1072,9 +1088,9 @@ class MainActivity : Activity() {
         statusWord = ui.text("", 13f, Hud.PAPER, ui.mono).apply { letterSpacing = 0.14f }
         statusRow.addView(statusWord)
         status.addView(statusRow)
+        // (1.17) the ON/OFF word says it all: the sentence under it is kept (refresh() fills it) but no longer shown
         statusText = ui.text("", 14f, Hud.PAPER_2, ui.body)
-        status.addView(statusText, ui.block(6))
-        addView(status, ui.block(20))
+        addView(status, ui.block(14))
         // (1.17) the overlay permission, right here while it is missing (refresh() hides it once granted)
         overlayBtn = ui.button(getString(R.string.home_perm_btn), Ui.Kind.MAIN) { Vendor.overlay(this@MainActivity) }
         addView(overlayBtn, ui.block(10))
@@ -1099,13 +1115,13 @@ class MainActivity : Activity() {
         // (1.17) Descubre: the things she can do, so people find the options they already have
         addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
 
-        // (1.13.0, Emma: "elimina del menú comandos y añade un botón que destaque en novedades que abra la pantalla de comandos")
-        addView(ui.card(Hud.GREEN, Hud.MANE).apply {
-            addView(ui.label(getString(R.string.tab_cmds), Hud.GREEN))
-            addView(ui.text(getString(R.string.news_cmds_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(ui.button(getString(R.string.news_cmds_open) + " ›", Ui.Kind.GREEN) { show(TAB_CMDS) }, ui.block(10))
-        }.also { spots["news:cmds"] = it }, ui.block(14))
-        addView(ui.button(getString(R.string.vt_open), Ui.Kind.LINE) { voiceTutorial() }, ui.block(16))
+        // (1.17) Comandos and the voice tutorial: one row of two quiet buttons instead of a card and a paragraph
+        addView(ui.row().apply {
+            addView(ui.button(getString(R.string.tab_cmds) + " ›", Ui.Kind.LINE) { show(TAB_CMDS) }.also { spots["news:cmds"] = it },
+                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(6) })
+            addView(ui.button(getString(R.string.vt_open_short), Ui.Kind.LINE) { voiceTutorial() },
+                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { leftMargin = ui.dpi(6) })
+        }, ui.block(16))
         updatesBody()
         // (1.8.2, Emma: no credit line here) the license and its Required Notice stay a tap away, as on the web
         addView(ui.text(getString(R.string.main_license_link), 11f, Hud.PAPER_3, ui.mono).apply {
@@ -1135,7 +1151,7 @@ class MainActivity : Activity() {
         fun redraw() {
             tipList.removeAllViews()
             val picked = if (showAll) tips.indices.toList() else (0 until 3).map { (start + it) % tips.size }
-            for (i in picked) tipList.addView(discoverRow(tips[i].first, tips[i].second, tips[i].third), ui.block(8))
+            for (i in picked) tipList.addView(discoverRow(tips[i].first, tips[i].second, tips[i].third, hint = false), ui.block(2))
             toggle.text = getString(if (showAll) R.string.discover_less else R.string.discover_more).uppercase()
         }
         return ui.card(Hud.CYAN).apply {
@@ -1163,16 +1179,18 @@ class MainActivity : Activity() {
     }
 
     /** (1.17) One row of Descubre: its title, one line of how, a chevron; a tap does its action. */
-    private fun discoverRow(title: Int, how: Int, act: () -> Unit): LinearLayout = ui.row().apply {
+    private fun discoverRow(title: Int, how: Int, act: () -> Unit, hint: Boolean = true): LinearLayout = ui.row().apply {
         isClickable = true
-        minimumHeight = ui.dpi(52) // a thumb-sized row
+        minimumHeight = ui.dpi(48) // a thumb-sized row
         gravity = Gravity.CENTER_VERTICAL
         setPadding(0, ui.dpi(6), 0, ui.dpi(6))
         ui.pressRow(this)
         setOnClickListener { act() }
         val texts = ui.col()
         texts.addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head))
-        texts.addView(ui.text(getString(how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(2))
+        if (hint) texts.addView(ui.text(getString(how), 12f, Hud.PAPER_2, ui.body).apply {
+            setLineSpacing(0f, 1.15f); maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END // (1.17) one line, never a paragraph
+        }, ui.block(2))
         addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         addView(ui.text("›", 20f, Hud.CYAN, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) })
     }
