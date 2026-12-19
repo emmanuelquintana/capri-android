@@ -101,7 +101,7 @@
     <string name="ob_done_line">Tout est prêt, %1$s. On se voit par-dessus tes applis.</string>
     <string name="ob_done_how">Appui long sur moi pour mon menu, fais-moi glisser pour me lancer, et caresse-moi avec deux doigts.</string>
     <string name="ob_need_overlay">D’abord, laisse-la s’afficher par-dessus les autres applis.</string>
-    <string name="tab_news">Nouveautés</string>
+    <string name="tab_news">Accueil</string>
     <string name="tab_perms">Autorisations</string>
     <string name="tab_community">Communauté</string>
     <string name="tab_settings">Réglages</string>
@@ -253,7 +253,7 @@
     <string name="settings_look_now">Regarde mon écran maintenant</string>
     <string name="settings_look_live_on">Regarder en direct</string>
     <string name="settings_look_live_off">Arrêter le direct</string>
-    <string name="settings_need_on">Allume d’abord Capri (dans Nouveautés).</string>
+    <string name="settings_need_on">Allume d’abord Capri (dans Accueil).</string>
     <string name="settings_memory">Ce qu’elle retient de toi</string>
     <string name="settings_memory_how">Après une discussion, Capri note ce qui compte (ce que tu aimes, les gens dont tu parles, ce qui t’arrive) pour s’en souvenir la prochaine fois. Ça reste seulement sur ce téléphone ; pour le noter, elle demande à son IA une fois par discussion.</string>
     <string name="settings_memory_none">Elle ne retient encore rien. Discute un peu avec elle.</string>
@@ -285,8 +285,8 @@
     <string name="voice_pace_normal">Normal</string>
     <string name="voice_pace_slow">Posée</string>
     <string name="cloud_ears">Une ouïe plus fine avec ta propre clé</string>
-    <string name="cloud_ears_how">Après son nom, ce que tu demandes est écrit par un modèle Whisper dans le cloud, bien plus précis que le petit modèle du téléphone. Il utilise ta clé Groq (gratuite) ou OpenAI, enregistrée dans la configuration de son IA. Seul le son de cette demande est envoyé, et seulement après son nom ; l’écoute passive ne quitte jamais le téléphone. Désactivé : tout reste sur le téléphone (ou le reconnaisseur du téléphone).</string>
-    <string name="cloud_ears_nokey">Enregistre d’abord une clé Groq ou OpenAI dans la configuration de son IA.</string>
+    <string name="cloud_ears_how">Après son nom, ce que tu demandes est écrit par un modèle Whisper dans le cloud, bien plus précis que le petit modèle du téléphone. Il utilise ta clé Groq (gratuite), OpenAI, Mistral ou Gemini (gratuite), enregistrée dans la configuration de son IA. Seul le son de cette demande est envoyé, et seulement après son nom ; l’écoute passive ne quitte jamais le téléphone. Désactivé : tout reste sur le téléphone (ou le reconnaisseur du téléphone).</string>
+    <string name="cloud_ears_nokey">Enregistre d’abord une clé Groq, OpenAI, Mistral ou Gemini dans la configuration de son IA.</string>
     <string name="neural_ears_title">Oreille neuronale (facultative)</string>
     <string name="neural_ears_how">Une oreille plus précise qui tourne sur ton téléphone. C’est un téléchargement facultatif d’environ 670 Mo qui n’est PAS dans l’application : tu le choisis ici, et il ne se télécharge en Wi-Fi que si tu appuies sur le bouton. Elle écoute et comprend sur le téléphone ; rien n’est envoyé dehors. En espagnol et en anglais.</string>
     <string name="neural_ears_ready">Installée : elle entend avec l’oreille neuronale.</string>
@@ -1039,7 +1039,7 @@
     <string name="xmas_title">Mode Noël</string>
     <string name="xmas_how">Flocons qui tombent, guirlande lumineuse et ses phrases de Noël. Optionnel : désactivé tant que tu ne l\'actives pas. Tout reste immobile si tu as coupé ses animations ou activé l\'économie de batterie.</string>
     <string name="xmas_ask_title">Tu veux activer le mode Noël ?</string>
-    <string name="xmas_ask_how">Des flocons, des lumières et des phrases de Noël. Tu peux le changer quand tu veux dans Réglages › Elle.</string>
+    <string name="xmas_ask_how">Des flocons, des lumières et des phrases de Noël. Tu peux le changer quand tu veux dans Réglages › Capri sur ton écran.</string>
     <string name="xmas_yes">Oui, l\'activer</string>
     <string name="xmas_no">Non merci</string>
     <!-- (1.13.0) Ajustes › Reproductor -->
@@ -1249,7 +1249,7 @@
     <string name="recap_card_head">Ton recap</string>
     <string name="recap_card_how">Regarde ton temps avec Capri et partage-le.</string>
     <string name="recap_ask_title">Tu veux voir ton recap ?</string>
-    <string name="recap_ask_how">Ton année avec Capri en diapositives à partager. Tu peux le revoir quand tu veux, dans Nouveautés.</string>
+    <string name="recap_ask_how">Ton année avec Capri en diapositives à partager. Tu peux le revoir quand tu veux, dans Accueil.</string>
     <string name="recap_yes">Oui, montre-moi</string>
     <string name="recap_open_button">Voir mon recap ›</string>
     <string name="recap_top_button">Ton recap ›</string>

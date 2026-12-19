@@ -14,8 +14,11 @@ struct NewsView: View {
     private let releases = NewsChangelog.load()
     private let releasesURL = URL(string: "https://github.com/emmanuelquintana/capri-android/releases")!
     @FocusState private var searchFocused: Bool
+    /// (1.17) Descubre: «Ver todo» muestra los ocho consejos; por defecto, tres según el día.
+    @State private var showAllTips = false
+    /// (1.17) La comunidad plegada al final de Inicio.
+    @State private var showCommunity = false
 
-    private let storeURL = URL(string: "https://capri-web-sdkn.vercel.app/")!
     private let donateURL = URL(string: "https://paypal.me/Joseemmanuelq")!
     // Los mismos enlaces que la pestaña de novedades de Android (MainActivity.kt: DISCORD, TIKTOK, X).
     private let discordURL = URL(string: "https://discord.gg/hmh783tfn")!
@@ -37,13 +40,9 @@ struct NewsView: View {
                     }
                     .buttonStyle(HudButtonStyle(.main))
                     .frame(maxWidth: .infinity)
-                    // Discord, donar y TikTok siempre arriba, justo bajo la cabecera
-                    communityCard
-                    #if !STORE
-                    donateCard
-                    #endif
+                    // (1.17) Descubre: lo que Capri puede hacer, tres consejos al día (ocho en total)
+                    discoverCard
                     commandsCard
-                    storeCard
                     memoriesCard
 
                     // Igual que la búsqueda de «voz» (pestaña Ajustes).
@@ -64,6 +63,9 @@ struct NewsView: View {
                     .buttonStyle(HudButtonStyle(.line))
                     .frame(maxWidth: .infinity)
                     NewsReleaseList(releases: releases, openReleases: $openReleases)
+
+                    // (1.17) la comunidad, plegada en una sola tarjeta al final: Discord, donar, TikTok y X
+                    communitySection
 
                     licenseLink
                 }
@@ -188,29 +190,129 @@ struct NewsView: View {
         .hudPlate()
     }
 
-    /// Discord, TikTok y X (los textos de Android en español: community_discord, community_tiktok, community_x).
-    private var communityCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HudLabel("COMUNIDAD")
-            Button("Entrar al Discord ↗") {
-                UIApplication.shared.open(discordURL)
+    /// (1.17) Descubre: tres consejos (el día elige cuáles, como en Android) o los ocho con «Ver todo». Cada uno abre
+    /// lo que nombra.
+    private var discoverCard: some View {
+        let tips = DiscoverTip.all
+        let start = (Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1) % tips.count
+        let picked: [DiscoverTip] = showAllTips
+            ? tips
+            : (0..<3).map { tips[(start + $0) % tips.count] }
+        return VStack(alignment: .leading, spacing: 10) {
+            HudLabel(Ui17Text.text(.discoverTitle), color: Hud.cyan)
+            ForEach(picked) { tip in
+                discoverRow(tip)
             }
-            .buttonStyle(HudButtonStyle(.line))
-            .frame(maxWidth: .infinity)
-            Button("Seguir en TikTok ↗") {
-                UIApplication.shared.open(tiktokURL)
-            }
-            .buttonStyle(HudButtonStyle(.line))
-            .frame(maxWidth: .infinity)
-            Button("Seguir en X (Twitter) ↗") {
-                UIApplication.shared.open(xURL)
+            Button(Ui17Text.text(showAllTips ? .discoverLess : .discoverMore)) {
+                showAllTips.toggle()
             }
             .buttonStyle(HudButtonStyle(.line))
             .frame(maxWidth: .infinity)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .hudPlate()
+        .hudPlate(frame: Hud.cyan)
+    }
+
+    /// Una fila de Descubre: el título, una línea de cómo, y un chevron. Un toque hace su acción.
+    private func discoverRow(_ tip: DiscoverTip) -> some View {
+        Button {
+            openDiscover(tip.target)
+        } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(verbatim: Ui17Text.text(tip.title))
+                        .font(HudFont.head(15))
+                        .foregroundStyle(Hud.paper)
+                    Text(verbatim: Ui17Text.text(tip.how))
+                        .font(HudFont.body(12))
+                        .foregroundStyle(Hud.paper2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 8)
+                Text("›")
+                    .font(HudFont.head(20))
+                    .foregroundStyle(Hud.cyan)
+            }
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// (1.17) Abre lo que nombra un consejo: la hoja de voz o de IA, su pestaña, la lista de comandos o la pestaña de Ajustes.
+    private func openDiscover(_ target: DiscoverTip.Target) {
+        switch target {
+        case .voice:
+            AppNavigator.shared.open("voice", extra: [:])
+        case .ai:
+            AppNavigator.shared.open("ai", extra: [:])
+        case .settings:
+            AppNavigator.shared.requestedTab = .settings
+        case .style:
+            AppNavigator.shared.requestedTab = .closet
+        case .games:
+            AppNavigator.shared.requestedTab = .games
+        case .commands:
+            showCommands = true
+        }
+    }
+
+    /// (1.17) La comunidad plegada: un encabezado con + / –; abierta, Discord, donar (si la versión lo tiene), TikTok y X.
+    /// Los textos de Android: community_discord, community_tiktok, community_x.
+    private var communitySection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                withAnimation(.easeOut(duration: 0.2)) {
+                    showCommunity.toggle()
+                }
+            } label: {
+                HStack {
+                    HudLabel("COMUNIDAD", color: Hud.red)
+                    Spacer(minLength: 8)
+                    Text(showCommunity ? "–" : "+")
+                        .font(HudFont.head(20))
+                        .foregroundStyle(Hud.red)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            if showCommunity {
+                Text(verbatim: Ui17Text.text(.communityHow))
+                    .font(HudFont.body(14))
+                    .foregroundStyle(Hud.paper2)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Entrar al Discord ↗") {
+                    UIApplication.shared.open(discordURL)
+                }
+                .buttonStyle(HudButtonStyle(.line))
+                .frame(maxWidth: .infinity)
+                #if !STORE
+                // Solo fuera de la versión de la App Store (ReleaseStore define STORE), como en Android sin Play.
+                Button {
+                    UIApplication.shared.open(donateURL)
+                } label: {
+                    Label("DONAR", systemImage: "heart")
+                }
+                .buttonStyle(HudButtonStyle(.green))
+                .frame(maxWidth: .infinity)
+                #endif
+                Button("Seguir en TikTok ↗") {
+                    UIApplication.shared.open(tiktokURL)
+                }
+                .buttonStyle(HudButtonStyle(.line))
+                .frame(maxWidth: .infinity)
+                Button("Seguir en X (Twitter) ↗") {
+                    UIApplication.shared.open(xURL)
+                }
+                .buttonStyle(HudButtonStyle(.line))
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .hudPlate(frame: Hud.red)
     }
 
     /// Su historial de chat y sus neurodanzas (textos de values-es: p_chatlog_how, p_neuro_how).
@@ -241,56 +343,36 @@ struct NewsView: View {
         .hudPlate()
     }
 
-    private var storeCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
-                HudLabel("TIENDA COMUNITARIA")
-                Spacer(minLength: 8)
-                Text("NUEVO")
-                    .font(HudFont.mono(11))
-                    .tracking(1)
-                    .foregroundStyle(Hud.ink)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(Hud.green)
-            }
-            Text("Skins hechas por la comunidad, con el nombre de quien las dibujó. Se abre en tu navegador.")
-                .font(HudFont.body(15))
-                .foregroundStyle(Hud.paper2)
-                .fixedSize(horizontal: false, vertical: true)
-            Button("ABRIR LA TIENDA ›") {
-                UIApplication.shared.open(storeURL)
-            }
-            .buttonStyle(HudButtonStyle(.main))
-            .frame(maxWidth: .infinity)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .hudPlate()
+}
+
+/// (1.17) Un consejo de Descubre: su título y su línea de cómo (las claves de Ui17Text) y adónde lleva.
+struct DiscoverTip: Identifiable {
+    /// Adónde lleva el toque: una hoja (voz, IA), una pestaña o la lista de comandos.
+    enum Target {
+        case voice
+        case ai
+        case settings
+        case style
+        case games
+        case commands
     }
 
-    /// Solo fuera de la versión de la App Store (ReleaseStore define STORE), como en Android sin Play.
-    #if !STORE
-    private var donateCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HudLabel("APOYAR", color: Hud.yellow)
-            Text("Capri es gratis, sin anuncios y sin cuenta, y la hago yo. Si te gusta y puedes, una donación me ayuda a seguir mejorándola. Si no, no pasa nada: sigue igualita.")
-                .font(HudFont.body(15))
-                .foregroundStyle(Hud.paper2)
-                .fixedSize(horizontal: false, vertical: true)
-            Button {
-                UIApplication.shared.open(donateURL)
-            } label: {
-                Label("DONAR", systemImage: "heart")
-            }
-            .buttonStyle(HudButtonStyle(.green))
-            .frame(maxWidth: .infinity)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .hudPlate()
-    }
-    #endif
+    let id: Int
+    let title: Ui17Text.Key
+    let how: Ui17Text.Key
+    let target: Target
+
+    /// Los ocho consejos, en el orden de Android (d_voice … d_home).
+    static let all: [DiscoverTip] = [
+        DiscoverTip(id: 0, title: .dVoice, how: .dVoiceHow, target: .voice),
+        DiscoverTip(id: 1, title: .dAi, how: .dAiHow, target: .ai),
+        DiscoverTip(id: 2, title: .dAccount, how: .dAccountHow, target: .settings),
+        DiscoverTip(id: 3, title: .dNews, how: .dNewsHow, target: .settings),
+        DiscoverTip(id: 4, title: .dStyle, how: .dStyleHow, target: .style),
+        DiscoverTip(id: 5, title: .dCmds, how: .dCmdsHow, target: .commands),
+        DiscoverTip(id: 6, title: .dGames, how: .dGamesHow, target: .games),
+        DiscoverTip(id: 7, title: .dHome, how: .dHomeHow, target: .settings),
+    ]
 }
 
 /// «Licencia»: el texto de assets/capri/LICENSE del bundle, como en Android.

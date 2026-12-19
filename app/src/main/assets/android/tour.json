@@ -1,180 +1,280 @@
 {
-  "_como": "Vista guiada de lo nuevo (Tour.kt). Para una versión nueva: cambia el id (se muestra una vez por id) y los pasos. target: bar | tab:<chat|news|games|funcs|style|music|settings> | news:<cmds|store> | funcs:scan | style:store | search | settings:<personal|voice|perms|ai|modes|phone|report>. Textos en los 9 idiomas (es/en/fr/pt/ru/vi/ja/de/it) (si falta uno, va en español).",
-  "id": "1.15.0",
+  "_como": "Vista guiada de lo nuevo (Tour.kt). Para una versión nueva: cambia el id (se muestra una vez por id) y los pasos. Cada paso se dice en voz alta con su frase del paquete de voz (eventId tour.sN, ver tools/voz/frases_9_6_0.py) si la voz la tiene; si no, solo se lee. target: bar | tab:<chat|news|games|funcs|style|music|settings> | news:<cmds|store> (news:store = la tarjeta Descubre de Inicio) | funcs:scan | style:store | search | settings:<personal|voice|perms|ai|persona|her|screen|modes|news|phone|home|report|player> | voice:<get|test|engines|answers>. Textos en los 9 idiomas (es/en/fr/pt/ru/vi/ja/de/it) (si falta uno, va en español).",
+  "id": "1.17.0",
   "steps": [
+    {
+      "target": "bar",
+      "title": {
+        "es": "Una barra que se explica sola",
+        "en": "A bar that explains itself",
+        "fr": "Une barre qui s'explique toute seule",
+        "pt": "Uma barra que se explica sozinha",
+        "ru": "Панель, которая всё объясняет сама",
+        "vi": "Thanh tự giải thích",
+        "ja": "自分で説明してくれるバー",
+        "de": "Eine Leiste, die sich selbst erklärt",
+        "it": "Una barra che si spiega da sola"
+      },
+      "text": {
+        "es": "Cada botón ya muestra su nombre. Mi Capri y Ocio tienen dos pantallas: cámbialas con el selector de arriba.",
+        "en": "Every button now shows its name. Mi Capri and Ocio each have two screens: switch them with the selector at the top.",
+        "fr": "Chaque bouton affiche maintenant son nom. Mi Capri et Ocio ont chacun deux écrans : change-les avec le sélecteur du haut.",
+        "pt": "Cada botão agora mostra o nome. Mi Capri e Ocio têm duas telas cada: troque pelo seletor no topo.",
+        "ru": "Теперь у каждой кнопки есть название. У «Mi Capri» и «Ocio» по два экрана: переключай их сверху.",
+        "vi": "Mỗi nút giờ đều có tên. Mi Capri và Ocio đều có hai màn hình: đổi bằng bộ chọn ở trên cùng.",
+        "ja": "どのボタンにも名前が出るようになりました。Mi CapriとOcioにはそれぞれ2つの画面があり、上の切り替えで移れます。",
+        "de": "Jeder Knopf zeigt jetzt seinen Namen. Mi Capri und Ocio haben jeweils zwei Bildschirme: oben umschalten.",
+        "it": "Ogni pulsante ora mostra il suo nome. Mi Capri e Ocio hanno due schermate ciascuna: cambiale con il selettore in alto."
+      }
+    },
     {
       "target": "tab:news",
       "title": {
-        "es": "Noticias y avances",
-        "en": "News and roadmap",
-        "fr": "Actualités et avancées",
-        "pt": "Notícias e avanços",
-        "ru": "Новости и планы",
-        "vi": "Tin tức và tiến độ",
-        "ja": "お知らせと進捗",
-        "de": "Neuigkeiten und Fahrplan",
-        "it": "Novità e tabella di marcia"
+        "es": "Inicio",
+        "en": "Home",
+        "fr": "Accueil",
+        "pt": "Início",
+        "ru": "Главная",
+        "vi": "Trang chủ",
+        "ja": "ホーム",
+        "de": "Start",
+        "it": "Home"
       },
       "text": {
-        "es": "Aquí ves lo que viene y lo que ya salió, escrito por su creadora.",
-        "en": "Here you see what's coming and what just came out, written by her creator.",
-        "fr": "Ici, tu vois ce qui arrive et ce qui vient de sortir, écrit par sa créatrice.",
-        "pt": "Aqui você vê o que vem aí e o que acabou de sair, escrito pela criadora dela.",
-        "ru": "Здесь то, что скоро выйдет и что уже вышло, пишет её создательница.",
-        "vi": "Ở đây bạn thấy điều sắp ra mắt và điều vừa ra, do người tạo ra cô ấy viết.",
-        "ja": "これから来るものと出たばかりのことが、作者の言葉で載っています。",
-        "de": "Hier siehst du, was kommt und was gerade erschienen ist, geschrieben von ihrer Schöpferin.",
-        "it": "Qui vedi cosa arriverà e cosa è appena uscito, scritto dalla sua creatrice."
+        "es": "Empieza a hablar con Capri desde aquí. Si te falta un permiso, hay un botón para darlo con un toque.",
+        "en": "Start talking to Capri from here. If a permission is missing, there is a button to give it with one tap.",
+        "fr": "Commence à parler à Capri d'ici. Si une autorisation manque, un bouton permet de la donner d'une seule touche.",
+        "pt": "Comece a falar com a Capri daqui. Se falta uma permissão, há um botão para dá-la com um toque.",
+        "ru": "Начни разговор с Capri отсюда. Если не хватает разрешения, есть кнопка, чтобы дать его одним касанием.",
+        "vi": "Bắt đầu trò chuyện với Capri từ đây. Nếu thiếu quyền, có nút để cấp quyền chỉ với một chạm.",
+        "ja": "ここからCapriと話し始められます。許可が足りないときは、一度タップするだけで与えられるボタンがあります。",
+        "de": "Fang hier an, mit Capri zu sprechen. Fehlt eine Berechtigung, gibt es einen Knopf, um sie mit einem Tipp zu geben.",
+        "it": "Inizia a parlare con Capri da qui. Se manca un permesso, c'è un pulsante per darlo con un tocco."
       }
     },
     {
-      "target": "tab:chat",
+      "target": "news:store",
       "title": {
-        "es": "Addons de Minecraft",
-        "en": "Minecraft addons",
-        "fr": "Addons Minecraft",
-        "pt": "Addons de Minecraft",
-        "ru": "Аддоны для Minecraft",
-        "vi": "Addon Minecraft",
-        "ja": "Minecraftのアドオン",
-        "de": "Minecraft-Addons",
-        "it": "Addon di Minecraft"
+        "es": "Descubre",
+        "en": "Discover",
+        "fr": "Découvrir",
+        "pt": "Descubra",
+        "ru": "Открыть",
+        "vi": "Khám phá",
+        "ja": "発見",
+        "de": "Entdecken",
+        "it": "Scopri"
       },
       "text": {
-        "es": "Pídele en el chat un mob, un bloque o un objeto para Minecraft y te arma el addon listo para abrir en el juego.",
-        "en": "Ask in the chat for a mob, block or item for Minecraft and she builds the addon, ready to open in the game.",
-        "fr": "Demande dans le chat un mob, un bloc ou un objet pour Minecraft et elle crée l'addon, prêt à ouvrir dans le jeu.",
-        "pt": "Peça no chat um mob, bloco ou item para o Minecraft e ela monta o addon, pronto para abrir no jogo.",
-        "ru": "Попроси в чате моба, блок или предмет для Minecraft, и она соберёт аддон, готовый к открытию в игре.",
-        "vi": "Nhờ cô ấy trong chat tạo một mob, khối hoặc vật phẩm cho Minecraft, cô ấy sẽ làm addon sẵn sàng để mở trong game.",
-        "ja": "チャットでMinecraftのモブ・ブロック・アイテムを頼むと、ゲームで開けるアドオンを作ってくれます。",
-        "de": "Bitte im Chat um einen Mob, Block oder Gegenstand für Minecraft, und sie baut das Addon, bereit zum Öffnen im Spiel.",
-        "it": "Chiedile in chat un mob, un blocco o un oggetto per Minecraft e ti prepara l'addon, pronto da aprire nel gioco."
+        "es": "Consejos de lo que Capri puede hacer. Cambian cada día, así siempre hay algo nuevo que probar.",
+        "en": "Tips on what Capri can do. They change every day, so there is always something new to try.",
+        "fr": "Des astuces sur ce que Capri peut faire. Elles changent chaque jour, il y a toujours quelque chose de nouveau à essayer.",
+        "pt": "Dicas do que a Capri pode fazer. Elas mudam todo dia, então sempre há algo novo para testar.",
+        "ru": "Советы о том, что умеет Capri. Они меняются каждый день, так что всегда есть что-то новое.",
+        "vi": "Mẹo về những gì Capri làm được. Chúng đổi mỗi ngày, nên luôn có điều mới để thử.",
+        "ja": "Capriにできることのヒントです。毎日変わるので、試せることがいつも新しくあります。",
+        "de": "Tipps, was Capri alles kann. Sie wechseln jeden Tag, so gibt es immer etwas Neues zu probieren.",
+        "it": "Consigli su cosa può fare Capri. Cambiano ogni giorno, così c'è sempre qualcosa di nuovo da provare."
       }
     },
     {
-      "target": "tab:chat",
+      "target": "tab:style",
       "title": {
-        "es": "Mensajes y búsquedas por ti",
-        "en": "Messages and searches for you",
-        "fr": "Messages et recherches pour toi",
-        "pt": "Mensagens e buscas por você",
-        "ru": "Сообщения и поиск за тебя",
-        "vi": "Nhắn tin và tìm kiếm giúp bạn",
-        "ja": "メッセージと検索を代わりに",
-        "de": "Nachrichten und Suchen für dich",
-        "it": "Messaggi e ricerche al posto tuo"
+        "es": "Mi Capri",
+        "en": "Mi Capri",
+        "fr": "Mi Capri",
+        "pt": "Mi Capri",
+        "ru": "Mi Capri",
+        "vi": "Mi Capri",
+        "ja": "Mi Capri",
+        "de": "Mi Capri",
+        "it": "Mi Capri"
       },
       "text": {
-        "es": "Dile «mándale un mensaje a…» o «busca…» y lo hace por ti, con su dibujo usando el teléfono.",
-        "en": "Tell her \"send a message to…\" or \"search for…\" and she does it for you, drawn using the phone.",
-        "fr": "Dis-lui « envoie un message à… » ou « cherche… » et elle le fait pour toi, dessinée avec le téléphone.",
-        "pt": "Diga «mande uma mensagem para…» ou «busque…» e ela faz por você, desenhada usando o celular.",
-        "ru": "Скажи «отправь сообщение…» или «найди…», и она сделает это за тебя, а на рисунке будет с телефоном.",
-        "vi": "Nói «nhắn tin cho…» hoặc «tìm…» và cô ấy làm giúp bạn, hình vẽ đang dùng điện thoại.",
-        "ja": "「〜にメッセージを送って」「〜を検索して」と言うと代わりにやってくれます。スマホを使う絵付きです。",
-        "de": "Sag «schick … eine Nachricht» oder «suche …» und sie erledigt es für dich, gezeichnet mit dem Handy.",
-        "it": "Dille «manda un messaggio a…» o «cerca…» e lo fa per te, disegnata mentre usa il telefono."
-      }
-    },
-    {
-      "target": "tab:chat",
-      "title": {
-        "es": "Entiende el audio de videos",
-        "en": "She understands video audio",
-        "fr": "Elle comprend le son des vidéos",
-        "pt": "Ela entende o áudio de vídeos",
-        "ru": "Понимает звук видео",
-        "vi": "Hiểu âm thanh của video",
-        "ja": "動画の音声がわかる",
-        "de": "Sie versteht den Ton von Videos",
-        "it": "Capisce l'audio dei video"
-      },
-      "text": {
-        "es": "Mándale un video o un audio en el chat y te cuenta de qué trata y qué se dice.",
-        "en": "Send her a video or audio in the chat and she tells you what it's about and what's said.",
-        "fr": "Envoie-lui une vidéo ou un audio dans le chat et elle te dit de quoi ça parle et ce qui s'y dit.",
-        "pt": "Envie um vídeo ou áudio no chat e ela conta do que se trata e o que é dito.",
-        "ru": "Отправь ей видео или аудио в чате, и она расскажет, о чём оно и что в нём говорят.",
-        "vi": "Gửi cho cô ấy video hoặc âm thanh trong chat, cô ấy sẽ kể nội dung và những gì được nói.",
-        "ja": "チャットに動画や音声を送ると、内容と話されていることを教えてくれます。",
-        "de": "Schick ihr ein Video oder Audio im Chat und sie erzählt dir, worum es geht und was gesagt wird.",
-        "it": "Mandale un video o un audio in chat e ti racconta di cosa parla e cosa si dice."
+        "es": "Su guardarropa, la tienda de la comunidad y sus skins. El selector de arriba te lleva a Funciones: modo dormir, zen, clases y escáner.",
+        "en": "Her wardrobe, the community store and her skins. The selector at the top takes you to Functions: sleep mode, zen, classes and scanner.",
+        "fr": "Sa garde-robe, la boutique de la communauté et ses skins. Le sélecteur du haut mène aux Fonctions : mode sommeil, zen, cours et scanner.",
+        "pt": "O guarda-roupa dela, a loja da comunidade e as skins. O seletor no topo leva às Funções: modo dormir, zen, aulas e scanner.",
+        "ru": "Её гардероб, магазин сообщества и скины. Переключатель сверху ведёт к Функциям: режим сна, дзен, занятия и сканер.",
+        "vi": "Tủ đồ, cửa hàng cộng đồng và skin của cô ấy. Bộ chọn ở trên đưa bạn đến Tính năng: chế độ ngủ, thiền, lớp học và máy quét.",
+        "ja": "彼女の衣装、コミュニティストア、スキンです。上の切り替えでFunctions（おやすみモード、禅、クラス、スキャナー）へ移れます。",
+        "de": "Ihre Garderobe, der Community-Store und ihre Skins. Der Schalter oben führt zu Funktionen: Schlafmodus, Zen, Kurse und Scanner.",
+        "it": "Il suo guardaroba, il negozio della comunità e le sue skin. Il selettore in alto porta a Funzioni: modalità sonno, zen, lezioni e scanner."
       }
     },
     {
       "target": "tab:music",
       "title": {
-        "es": "Música como en Spotify",
-        "en": "Music like Spotify",
-        "fr": "La musique comme Spotify",
-        "pt": "Música como no Spotify",
-        "ru": "Музыка как в Spotify",
-        "vi": "Nhạc như Spotify",
-        "ja": "Spotifyのような音楽",
-        "de": "Musik wie bei Spotify",
-        "it": "Musica come su Spotify"
+        "es": "Ocio",
+        "en": "Ocio",
+        "fr": "Ocio",
+        "pt": "Ocio",
+        "ru": "Ocio",
+        "vi": "Ocio",
+        "ja": "Ocio",
+        "de": "Ocio",
+        "it": "Ocio"
       },
       "text": {
-        "es": "Aleatorio, repetir y anterior funcionan igual que en Spotify, y ahora también suena tu música de YouTube Music, Apple Music, Tidal y Amazon Music.",
-        "en": "Shuffle, repeat and previous work just like Spotify, and now your YouTube Music, Apple Music, Tidal and Amazon Music play here too.",
-        "fr": "Aléatoire, répétition et précédent marchent comme sur Spotify, et ta musique de YouTube Music, Apple Music, Tidal et Amazon Music passe aussi ici.",
-        "pt": "Aleatório, repetir e anterior funcionam como no Spotify, e agora sua música do YouTube Music, Apple Music, Tidal e Amazon Music também toca aqui.",
-        "ru": "Перемешивание, повтор и «назад» работают как в Spotify, а ещё здесь играет твоя музыка из YouTube Music, Apple Music, Tidal и Amazon Music.",
-        "vi": "Phát ngẫu nhiên, lặp lại và bài trước hoạt động như Spotify, và nhạc từ YouTube Music, Apple Music, Tidal, Amazon Music cũng phát ở đây.",
-        "ja": "シャッフル・リピート・前の曲はSpotifyと同じ動きで、YouTube Music・Apple Music・Tidal・Amazon Musicの曲もここで流れます。",
-        "de": "Zufall, Wiederholen und Zurück funktionieren wie bei Spotify, und jetzt spielen auch YouTube Music, Apple Music, Tidal und Amazon Music hier.",
-        "it": "Casuale, ripeti e precedente funzionano come su Spotify, e ora qui suona anche la tua musica di YouTube Music, Apple Music, Tidal e Amazon Music."
+        "es": "Música y juegos. El selector de arriba cambia entre uno y otro.",
+        "en": "Music and games. The selector at the top switches between the two.",
+        "fr": "Musique et jeux. Le sélecteur du haut passe de l'un à l'autre.",
+        "pt": "Música e jogos. O seletor no topo troca entre um e outro.",
+        "ru": "Музыка и игры. Переключатель сверху переходит между ними.",
+        "vi": "Nhạc và trò chơi. Bộ chọn ở trên đổi qua lại giữa hai mục.",
+        "ja": "音楽とゲーム。上の切り替えで2つを行き来できます。",
+        "de": "Musik und Spiele. Der Schalter oben wechselt zwischen beiden.",
+        "it": "Musica e giochi. Il selettore in alto passa dall'uno all'altro."
+      }
+    },
+    {
+      "target": "search",
+      "title": {
+        "es": "Encuentra cualquier cosa",
+        "en": "Find anything",
+        "fr": "Trouve n'importe quoi",
+        "pt": "Encontre qualquer coisa",
+        "ru": "Находи что угодно",
+        "vi": "Tìm bất cứ thứ gì",
+        "ja": "何でも見つかる",
+        "de": "Finde alles",
+        "it": "Trova qualsiasi cosa"
+      },
+      "text": {
+        "es": "Usa la lupa del chat, o la barra de arriba en las demás pantallas. Escribe «voz», «batería» o «Spotify».",
+        "en": "Use the magnifier in the chat, or the bar at the top of the other screens. Type \"voice\", \"battery\" or \"Spotify\".",
+        "fr": "Utilise la loupe du chat, ou la barre du haut sur les autres écrans. Tape « voix », « batterie » ou « Spotify ».",
+        "pt": "Use a lupa do chat, ou a barra no topo das outras telas. Digite «voz», «bateria» ou «Spotify».",
+        "ru": "Используй лупу в чате или строку сверху на других экранах. Напиши «голос», «батарея» или «Spotify».",
+        "vi": "Dùng kính lúp trong chat, hoặc thanh ở trên cùng của các màn hình khác. Gõ «giọng nói», «pin» hoặc «Spotify».",
+        "ja": "チャットの虫眼鏡、または他の画面の上のバーを使います。「声」「バッテリー」「Spotify」と入力してみてください。",
+        "de": "Nutze die Lupe im Chat oder die Leiste oben auf den anderen Bildschirmen. Tippe «Stimme», «Akku» oder «Spotify».",
+        "it": "Usa la lente della chat, o la barra in alto nelle altre schermate. Scrivi «voce», «batteria» o «Spotify»."
+      }
+    },
+    {
+      "target": "tab:settings",
+      "title": {
+        "es": "Ajustes, por objetivo",
+        "en": "Settings, by goal",
+        "fr": "Réglages, par objectif",
+        "pt": "Ajustes, por objetivo",
+        "ru": "Настройки по целям",
+        "vi": "Cài đặt, theo mục tiêu",
+        "ja": "目的別の設定",
+        "de": "Einstellungen, nach Ziel",
+        "it": "Impostazioni, per obiettivo"
+      },
+      "text": {
+        "es": "Están agrupados por lo que quieres hacer: tú, voz, idioma e IA, Capri en pantalla, teléfono, conexiones y ayuda.",
+        "en": "They are grouped by what you want to do: you, voice, language and AI, Capri on screen, phone, connections and help.",
+        "fr": "Ils sont groupés selon ce que tu veux faire : toi, voix, langue et IA, Capri à l'écran, téléphone, connexions et aide.",
+        "pt": "Estão agrupados pelo que você quer fazer: você, voz, idioma e IA, Capri na tela, celular, conexões e ajuda.",
+        "ru": "Они сгруппированы по тому, что ты хочешь сделать: ты, голос, язык и ИИ, Capri на экране, телефон, подключения и помощь.",
+        "vi": "Được nhóm theo việc bạn muốn làm: bạn, giọng nói, ngôn ngữ và AI, Capri trên màn hình, điện thoại, kết nối và trợ giúp.",
+        "ja": "やりたいことごとにまとまっています。あなた、音声、言語とAI、画面のCapri、スマホ、接続、ヘルプです。",
+        "de": "Sie sind nach dem gruppiert, was du tun willst: du, Stimme, Sprache und KI, Capri auf dem Bildschirm, Telefon, Verbindungen und Hilfe.",
+        "it": "Sono raggruppate per ciò che vuoi fare: tu, voce, lingua e IA, Capri sullo schermo, telefono, connessioni e aiuto."
+      }
+    },
+    {
+      "target": "settings:voice",
+      "title": {
+        "es": "Voz y oídos",
+        "en": "Voice and ears",
+        "fr": "Voix et oreilles",
+        "pt": "Voz e ouvidos",
+        "ru": "Голос и слух",
+        "vi": "Giọng nói và thính giác",
+        "ja": "声と耳",
+        "de": "Stimme und Ohren",
+        "it": "Voce e udito"
+      },
+      "text": {
+        "es": "Descarga su voz una vez, di «Oye Capri» y elige cómo suena. La voz no viene dentro de la app: es una descarga opcional.",
+        "en": "Download her voice once, say \"Hey Capri\" and choose how she sounds. The voice is not inside the app: it is an optional download.",
+        "fr": "Télécharge sa voix une fois, dis « Hé Capri » et choisis sa façon de parler. La voix n'est pas dans l'appli : c'est un téléchargement facultatif.",
+        "pt": "Baixe a voz dela uma vez, diga «Oi Capri» e escolha como ela soa. A voz não vem dentro do app: é um download opcional.",
+        "ru": "Скачай её голос один раз, скажи «Окей, Capri» и выбери, как она звучит. Голос не встроен в приложение, его можно скачать по желанию.",
+        "vi": "Tải giọng của cô ấy một lần, nói «Ê Capri» và chọn cách cô ấy phát âm. Giọng không nằm trong ứng dụng, đây là bản tải tùy chọn.",
+        "ja": "声は一度ダウンロードし、「ねえCapri」と言って話し方を選びます。声はアプリの中には入っておらず、任意のダウンロードです。",
+        "de": "Lade ihre Stimme einmal herunter, sag «Hey Capri» und wähle, wie sie klingt. Die Stimme ist nicht in der App, sondern ein optionaler Download.",
+        "it": "Scarica la sua voce una volta, di' «Ehi Capri» e scegli come suona. La voce non è dentro l'app: è un download facoltativo."
+      }
+    },
+    {
+      "target": "settings:ai",
+      "title": {
+        "es": "Idioma e IA",
+        "en": "Language and AI",
+        "fr": "Langue et IA",
+        "pt": "Idioma e IA",
+        "ru": "Язык и ИИ",
+        "vi": "Ngôn ngữ và AI",
+        "ja": "言語とAI",
+        "de": "Sprache und KI",
+        "it": "Lingua e IA"
+      },
+      "text": {
+        "es": "La IA gratis funciona sin configurar nada. Para respuestas más rápidas, puedes poner tu propia clave (API key): un código privado de Google u OpenAI, que solo es tuyo.",
+        "en": "Free AI works with no setup. For faster answers, you can add your own key (API key): a private code from Google or OpenAI that stays yours.",
+        "fr": "L'IA gratuite marche sans rien configurer. Pour des réponses plus rapides, tu peux mettre ta propre clé (API key) : un code privé de Google ou d'OpenAI, qui reste à toi.",
+        "pt": "A IA grátis funciona sem configurar nada. Para respostas mais rápidas, você pode colocar sua própria chave (API key): um código privado do Google ou da OpenAI, que continua sendo seu.",
+        "ru": "Бесплатный ИИ работает без настройки. Для более быстрых ответов можно добавить свой ключ (API key): личный код от Google или OpenAI, он остаётся твоим.",
+        "vi": "AI miễn phí dùng được mà không cần cài đặt. Để trả lời nhanh hơn, bạn có thể thêm khóa riêng (API key): mã riêng từ Google hoặc OpenAI, khóa đó vẫn là của bạn.",
+        "ja": "無料のAIは何も設定せずに使えます。より速い回答が必要なら、自分のキー（API key）を入れられます。GoogleやOpenAIが発行する非公開のコードで、あなたのものです。",
+        "de": "Die kostenlose KI funktioniert ohne Einrichtung. Für schnellere Antworten kannst du deinen eigenen Schlüssel (API key) eintragen: ein privater Code von Google oder OpenAI, der dir gehört.",
+        "it": "L'IA gratuita funziona senza configurare nulla. Per risposte più veloci puoi inserire la tua chiave (API key): un codice privato di Google o OpenAI, che resta tuo."
       }
     },
     {
       "target": "settings:personal",
       "title": {
-        "es": "Su propio ánimo",
-        "en": "Her own mood",
-        "fr": "Son propre humeur",
-        "pt": "O humor dela",
-        "ru": "Её собственное настроение",
-        "vi": "Tâm trạng riêng của cô ấy",
-        "ja": "彼女自身の気分",
-        "de": "Ihre eigene Stimmung",
-        "it": "Il suo umore"
+        "es": "Tu cuenta",
+        "en": "Your account",
+        "fr": "Ton compte",
+        "pt": "Sua conta",
+        "ru": "Твой аккаунт",
+        "vi": "Tài khoản của bạn",
+        "ja": "あなたのアカウント",
+        "de": "Dein Konto",
+        "it": "Il tuo account"
       },
       "text": {
-        "es": "Se alegra, se enoja, se pone triste o se aburre según cómo la trates, y lo actúa con dibujos nuevos. Aquí lo apagas.",
-        "en": "She gets happy, angry, sad or bored depending on how you treat her, and acts it out with new drawings. You can turn it off here.",
-        "fr": "Elle est joyeuse, fâchée, triste ou s'ennuie selon la façon dont tu la traites, avec de nouveaux dessins. Ici, tu peux le couper.",
-        "pt": "Ela fica feliz, brava, triste ou entediada conforme você a trata, com desenhos novos. Aqui você desliga.",
-        "ru": "Она радуется, злится, грустит или скучает в зависимости от того, как ты с ней обращаешься, с новыми рисунками. Здесь это можно выключить.",
-        "vi": "Cô ấy vui, giận, buồn hoặc chán tùy cách bạn đối xử, với hình vẽ mới. Bạn có thể tắt ở đây.",
-        "ja": "扱い方しだいで、嬉しがったり怒ったり悲しんだり退屈したりし、新しい絵で表現します。ここでオフにできます。",
-        "de": "Sie freut sich, ärgert sich, wird traurig oder langweilt sich, je nachdem, wie du sie behandelst, mit neuen Zeichnungen. Hier schaltest du es aus.",
-        "it": "È felice, arrabbiata, triste o si annoia a seconda di come la tratti, con nuovi disegni. Qui lo spegni."
+        "es": "Entra para guardar tu progreso en la nube y llevarlo a otro teléfono. Tu nombre, tu historial de chat y lo que ella recuerda también están aquí.",
+        "en": "Sign in to save your progress in the cloud and bring it to another phone. Your name, your chat history and what she remembers are here too.",
+        "fr": "Connecte-toi pour sauvegarder ta progression dans le cloud et la retrouver sur un autre téléphone. Ton nom, ton historique de chat et ce qu'elle retient sont aussi ici.",
+        "pt": "Entre para salvar seu progresso na nuvem e levá-lo para outro celular. Seu nome, seu histórico de chat e o que ela lembra também estão aqui.",
+        "ru": "Войди, чтобы сохранить прогресс в облаке и перенести его на другой телефон. Здесь же твоё имя, история чата и то, что она помнит.",
+        "vi": "Đăng nhập để lưu tiến độ lên đám mây và chuyển sang điện thoại khác. Tên bạn, lịch sử chat và những gì cô ấy nhớ cũng nằm ở đây.",
+        "ja": "ログインすると進み具合をクラウドに保存して、別のスマホに移せます。名前、チャットの履歴、彼女が覚えていることもここにあります。",
+        "de": "Melde dich an, um deinen Fortschritt in der Cloud zu speichern und auf ein anderes Handy zu bringen. Dein Name, dein Chatverlauf und was sie sich merkt, stehen hier ebenfalls.",
+        "it": "Accedi per salvare i tuoi progressi nel cloud e portarli su un altro telefono. Il tuo nome, la cronologia della chat e ciò che lei ricorda sono qui."
       }
     },
     {
-      "target": "style:store",
+      "target": "tab:chat",
       "title": {
-        "es": "Tienda de la comunidad: skins y efectos",
-        "en": "Community store: skins and effects",
-        "fr": "Boutique de la communauté : skins et effets",
-        "pt": "Loja da comunidade: skins e efeitos",
-        "ru": "Магазин сообщества: скины и эффекты",
-        "vi": "Cửa hàng cộng đồng: skin và hiệu ứng",
-        "ja": "コミュニティストア：スキンとエフェクト",
-        "de": "Community-Store: Skins und Effekte",
-        "it": "Negozio della comunità: skin ed effetti"
+        "es": "Y aquí vive ella",
+        "en": "And this is where she lives",
+        "fr": "Et c'est ici qu'elle vit",
+        "pt": "E é aqui que ela vive",
+        "ru": "А здесь живёт она",
+        "vi": "Và đây là nơi cô ấy sống",
+        "ja": "そして、ここに彼女がいます",
+        "de": "Und hier lebt sie",
+        "it": "E qui vive lei"
       },
       "text": {
-        "es": "Además de skins y accesorios, ahora hay una sección de efectos para Capri, hechos por la comunidad; descarga los que quieras.",
-        "en": "Besides skins and accessories, there's now an effects section for Capri, made by the community; download the ones you like.",
-        "fr": "En plus des skins et accessoires, il y a désormais une section d'effets pour Capri, faits par la communauté ; télécharge ceux que tu veux.",
-        "pt": "Além de skins e acessórios, agora há uma seção de efeitos para a Capri, feitos pela comunidade; baixe os que quiser.",
-        "ru": "Помимо скинов и аксессуаров, теперь есть раздел эффектов для Capri от сообщества; скачивай любые.",
-        "vi": "Ngoài skin và phụ kiện, giờ có mục hiệu ứng cho Capri do cộng đồng làm; tải những cái bạn thích.",
-        "ja": "スキンやアクセサリーに加え、コミュニティ製のエフェクトのコーナーができました。好きなものをダウンロードしましょう。",
-        "de": "Neben Skins und Accessoires gibt es jetzt einen Bereich mit Effekten für Capri, von der Community gemacht; lade herunter, was du magst.",
-        "it": "Oltre a skin e accessori, ora c'è una sezione di effetti per Capri, fatti dalla comunità; scarica quelli che vuoi."
+        "es": "Escríbele o háblale. Cuando quieras saber qué sabe hacer, pregúntale «¿qué puedes hacer?».",
+        "en": "Write to her or talk to her. Any time you want to know what she can do, ask \"what can you do?\".",
+        "fr": "Écris-lui ou parle-lui. Quand tu veux savoir ce qu'elle sait faire, demande « que peux-tu faire ? ».",
+        "pt": "Escreva para ela ou fale com ela. Sempre que quiser saber o que ela faz, pergunte «o que você pode fazer?».",
+        "ru": "Пиши ей или говори с ней. Когда захочешь узнать, что она умеет, спроси «что ты можешь?».",
+        "vi": "Nhắn cho cô ấy hoặc nói chuyện với cô ấy. Bất cứ lúc nào muốn biết cô ấy làm được gì, hãy hỏi «bạn làm được gì?».",
+        "ja": "文字で書いても話しかけてもOKです。できることを知りたいときは「何ができる？」と聞いてみてください。",
+        "de": "Schreib ihr oder sprich mit ihr. Wann immer du wissen willst, was sie kann, frag «was kannst du?».",
+        "it": "Scrivile o parlale. Quando vuoi sapere cosa sa fare, chiedile «cosa sai fare?»."
       }
     }
   ]

@@ -101,7 +101,7 @@
     <string name="ob_done_line">Xong hết rồi, %1$s. Hẹn gặp trên các ứng dụng của bạn.</string>
     <string name="ob_done_how">Nhấn giữ mình để mở menu, kéo mình để ném mình, và vuốt ve mình bằng hai ngón tay.</string>
     <string name="ob_need_overlay">Trước tiên hãy cho cô ấy hiển thị trên các ứng dụng khác.</string>
-    <string name="tab_news">Có gì mới</string>
+    <string name="tab_news">Trang chủ</string>
     <string name="tab_perms">Quyền</string>
     <string name="tab_community">Cộng đồng</string>
     <string name="tab_settings">Cài đặt</string>
@@ -251,7 +251,7 @@
     <string name="settings_look_now">Nhìn màn hình của mình ngay</string>
     <string name="settings_look_live_on">Xem trực tiếp</string>
     <string name="settings_look_live_off">Dừng xem trực tiếp</string>
-    <string name="settings_need_on">Bật Capri trước (trong Có gì mới).</string>
+    <string name="settings_need_on">Bật Capri trước (trong Trang chủ).</string>
     <string name="settings_memory">Những gì cô ấy nhớ về bạn</string>
     <string name="settings_memory_how">Sau mỗi lần chat, Capri ghi lại điều quan trọng (bạn thích gì, những người bạn nhắc đến, chuyện của bạn) để lần sau còn nhớ. Mọi thứ chỉ ở trên điện thoại này; để ghi lại, cô ấy hỏi AI của mình một lần mỗi cuộc chat.</string>
     <string name="settings_memory_none">Cô ấy chưa nhớ gì cả. Trò chuyện với cô ấy một lúc nhé.</string>
@@ -283,8 +283,8 @@
     <string name="voice_pace_normal">Bình thường</string>
     <string name="voice_pace_slow">Chậm</string>
     <string name="cloud_ears">Nghe rõ hơn với khóa của bạn</string>
-    <string name="cloud_ears_how">Sau khi gọi tên cô ấy, điều bạn nhờ được một mô hình Whisper trên đám mây ghi lại, chính xác hơn nhiều so với mô hình nhỏ trên điện thoại. Dùng khóa Groq (miễn phí) hoặc OpenAI của bạn, đã lưu trong phần AI của cô ấy. Chỉ âm thanh của yêu cầu đó được gửi đi, và chỉ sau khi gọi tên; việc nghe thụ động không bao giờ rời khỏi điện thoại. Tắt: mọi thứ ở lại trên điện thoại (hoặc trình nhận dạng của điện thoại).</string>
-    <string name="cloud_ears_nokey">Hãy lưu khóa Groq hoặc OpenAI trong phần AI của cô ấy trước.</string>
+    <string name="cloud_ears_how">Sau khi gọi tên cô ấy, điều bạn nhờ được một mô hình Whisper trên đám mây ghi lại, chính xác hơn nhiều so với mô hình nhỏ trên điện thoại. Dùng khóa Groq (miễn phí), OpenAI, Mistral hoặc Gemini (miễn phí) của bạn, đã lưu trong phần AI của cô ấy. Chỉ âm thanh của yêu cầu đó được gửi đi, và chỉ sau khi gọi tên; việc nghe thụ động không bao giờ rời khỏi điện thoại. Tắt: mọi thứ ở lại trên điện thoại (hoặc trình nhận dạng của điện thoại).</string>
+    <string name="cloud_ears_nokey">Hãy lưu khóa Groq, OpenAI, Mistral hoặc Gemini trong phần AI của cô ấy trước.</string>
     <string name="neural_ears_title">Thính giác thần kinh (tùy chọn)</string>
     <string name="neural_ears_how">Một bộ thính giác chính xác hơn, chạy ngay trên điện thoại. Đây là bản tải thêm tùy chọn khoảng 670 MB, KHÔNG có sẵn trong ứng dụng: bạn chọn ở đây, và chỉ tải qua Wi-Fi trừ khi bạn bấm nút. Việc nghe và hiểu diễn ra trên điện thoại; không có gì được gửi ra ngoài. Hỗ trợ tiếng Tây Ban Nha và tiếng Anh.</string>
     <string name="neural_ears_ready">Đã cài: cô ấy nghe bằng thính giác thần kinh.</string>
@@ -1024,7 +1024,7 @@
     <string name="xmas_title">Chế độ Giáng sinh</string>
     <string name="xmas_how">Tuyết rơi, dây đèn nhấp nháy và những câu nói Giáng sinh của cô ấy. Tùy chọn: tắt cho đến khi bạn bật. Đứng yên nếu bạn đã tắt hoạt ảnh của cô ấy hoặc bật tiết kiệm pin.</string>
     <string name="xmas_ask_title">Bạn muốn bật chế độ Giáng sinh không?</string>
-    <string name="xmas_ask_how">Tuyết, đèn và những câu nói Giáng sinh của cô ấy. Bạn có thể đổi bất cứ lúc nào trong Cài đặt › Cô ấy.</string>
+    <string name="xmas_ask_how">Tuyết, đèn và những câu nói Giáng sinh của cô ấy. Bạn có thể đổi bất cứ lúc nào trong Cài đặt › Capri trên màn hình của bạn.</string>
     <string name="xmas_yes">Có, bật lên</string>
     <string name="xmas_no">Không, cảm ơn</string>
     <!-- (1.13.0) Ajustes › Reproductor -->
@@ -1234,7 +1234,7 @@
     <string name="recap_card_head">Tổng kết của bạn</string>
     <string name="recap_card_how">Xem thời gian bạn đã dành cho Capri và chia sẻ nhé.</string>
     <string name="recap_ask_title">Bạn muốn xem tổng kết không?</string>
-    <string name="recap_ask_how">Một năm với Capri dưới dạng slide để chia sẻ. Bạn có thể xem lại bất cứ lúc nào trong Tin mới.</string>
+    <string name="recap_ask_how">Một năm với Capri dưới dạng slide để chia sẻ. Bạn có thể xem lại bất cứ lúc nào trong Trang chủ.</string>
     <string name="recap_yes">Có, cho mình xem</string>
     <string name="recap_open_button">Xem tổng kết ›</string>
     <string name="recap_top_button">Tổng kết của bạn ›</string>

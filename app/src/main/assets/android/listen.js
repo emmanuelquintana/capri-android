@@ -10,7 +10,7 @@ import { NEWS_ASK, newsLine } from './news.js';
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
 import { parseCall, decide } from './call-core.js';
-import { askedPhone, phoneLine, splitPhoneChain } from './jarvis-phone-core.js'; // (1.16.0) the phone's instant orders, no AI (volume, battery, clipboard, settings)
+import { askedPhone, phoneLine, splitPhoneChain } from './phone-orders-core.js'; // (1.16.0) the phone's instant orders, no AI (volume, battery, clipboard, settings)
 import { parseClock, timeLabel, durationLabel } from './clock-core.js'; // (1.14.0) alarms and timers // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
 // (1.12.0) answering a chat from its notification, without opening the app
@@ -537,7 +537,7 @@ export function callFromText(text, lang) {
   return placeCall(calling, WORDS[WORDS[lang] ? lang : 'en']);
 }
 
-// (1.16.0, Emma: Jarvis on the PC) the phone's instant orders, no AI (jarvis-phone-core.js): the phone part is here (pc:do,
+// (1.16.0, Emma: orders by voice on the PC) the phone's instant orders, no AI (phone-orders-core.js): the phone part is here (pc:do,
 // the clipboard); the rest is her chat's own instant commands ("abre WhatsApp", "sube el volumen"), as they are for a typed message
 const CHAT_SKIP = ['look', 'close', 'files', 'shot'];
 function chatKnows(part) {
@@ -809,7 +809,7 @@ async function handle(text, { toggleVisible, visible }) {
     const done = await placeCall(calling, t);
     return answer(done.line, done.face);
   }
-  // (1.16.0) "abre WhatsApp y sube el volumen": each part in turn, when every part is one of her instant orders (jarvis-phone-core.js)
+  // (1.16.0) "abre WhatsApp y sube el volumen": each part in turn, when every part is one of her instant orders (phone-orders-core.js)
   const chained = words <= 24 ? splitPhoneChain(text, (part) => Boolean(askedPhone(part)) || chatKnows(part)) : null;
   if (chained) {
     const said = [];

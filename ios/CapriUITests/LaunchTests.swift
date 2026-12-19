@@ -5,17 +5,20 @@ final class LaunchTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    // Las pestañas son una píldora propia (PillTabBar) con cada botón etiquetado por su título;
-    // se buscan como botones en cualquier parte de la pantalla. Novedades es la inicial (con su título visible).
+    // (1.17) La barra tiene cinco botones con nombre (PillTabBar): Chat, Inicio, Mi Capri, Ocio y Ajustes. El nombre sigue
+    // el idioma del simulador, así que se aceptan el español y el inglés.
     @MainActor
-    func testLaunchShowsEightTabs() throws {
+    func testLaunchShowsFiveTabs() throws {
         let app = XCUIApplication()
         app.launch()
 
-        let first = app.buttons["Novedades"].firstMatch
-        XCTAssertTrue(first.waitForExistence(timeout: 20), "No aparece la pestaña Novedades")
-        for title in ["Chat", "Capri", "Juegos", "Sueño", "Vestuario", "Música", "Ajustes"] {
-            XCTAssertTrue(app.buttons[title].firstMatch.exists, "Falta la pestaña \(title)")
+        func button(_ names: [String]) -> XCUIElement {
+            for n in names where app.buttons[n].firstMatch.exists { return app.buttons[n].firstMatch }
+            return app.buttons[names[0]].firstMatch
+        }
+        XCTAssertTrue(button(["Chat"]).waitForExistence(timeout: 20), "No aparece la pestaña Chat")
+        for names in [["Inicio", "Home"], ["Mi Capri", "My Capri"], ["Ocio", "Fun"], ["Ajustes", "Settings"]] {
+            XCTAssertTrue(button(names).exists, "Falta la pestaña \(names[0])")
         }
     }
 }

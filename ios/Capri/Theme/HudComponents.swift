@@ -216,7 +216,7 @@ struct PillTabBar: View {
     @State private var flashOn = false
 
     var body: some View {
-        // Con ocho pestañas (Chat … Ajustes) cabe: solo la activa lleva título, y este es más pequeño que antes.
+        // Cinco botones (Chat, Inicio, Mi Capri, Ocio, Ajustes), cada uno con su nombre; cabe en un teléfono estrecho.
         HStack(spacing: 2) {
             ForEach(tabs) { tab in
                 pillItem(tab)
@@ -257,19 +257,18 @@ struct PillTabBar: View {
     private func pillItem(_ tab: PillTab) -> some View {
         let active = tab.id == selection
         let isLifted = lifted == tab.id
-        return HStack(spacing: 5) {
+        // (1.17, Emma: «no encuentran las opciones») cada botón muestra su nombre siempre, debajo del icono
+        return VStack(spacing: 3) {
             Image(systemName: tab.icon)
                 .font(.system(size: 16, weight: .semibold))
-            if active {
-                Text(verbatim: tab.title)
-                    .font(HudFont.head(13))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-            }
+            Text(verbatim: tab.title)
+                .font(HudFont.head(11))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
         }
         .foregroundStyle(active ? Hud.ink : Hud.paper2)
-        .padding(.horizontal, active ? 11 : 8)
-        .frame(minHeight: 44)
+        .padding(.horizontal, 6)
+        .frame(minWidth: 58, minHeight: 50)
         .background {
             if active {
                 Capsule()
