@@ -42,4 +42,5 @@
     <string name="set_quick">Самое нужное</string>
     <string name="todo_account">Сохрани аккаунт</string>
     <string name="todo_account_how">Войди, и твоя Capri, чаты и наряды сохранятся и появятся на других телефонах.</string>
+    <string name="chat_more">Ещё</string>
 </resources>

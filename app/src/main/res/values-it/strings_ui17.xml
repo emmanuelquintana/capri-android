@@ -42,4 +42,5 @@
     <string name="set_quick">I più usati</string>
     <string name="todo_account">Salva il tuo account</string>
     <string name="todo_account_how">Accedi: la tua Capri, le chat e i look vengono salvati e ti seguono su altri telefoni.</string>
+    <string name="chat_more">Altro</string>
 </resources>

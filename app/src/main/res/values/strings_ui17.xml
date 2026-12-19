@@ -42,4 +42,5 @@
     <string name="set_quick">Most used</string>
     <string name="todo_account">Save your account</string>
     <string name="todo_account_how">Sign in so your Capri, chats and outfits are backed up and follow you to other phones.</string>
+    <string name="chat_more">More</string>
 </resources>
