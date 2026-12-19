@@ -140,19 +140,21 @@ tap "comandos"
 shot 12c-commands-tab 2
 tap "ajustes"
 shot 12d-settings-menu 2
-# 1.11.0 (Emma: "en ajustes otro menú con los ajustes agrupados en pantallas, clicables"): each group, then back
-for g in "permisos:12e-set-perms" "idioma y su ia:12f-set-ai" "pantalla y modos:12g-set-modes" "rendimiento y teléfono:12h-set-phone" "reportar un fallo:12i-set-report"; do
-  tap "${g%%:*}"
-  shot "${g##*:}" 2
-  adb shell input keyevent KEYCODE_BACK
-  sleep 1
+# 1.17: every screen of Ajustes by intent (the old taps looked for rows that moved), then the folded parts inside voice and account
+for k in perms ai persona screen modes phone news home player report; do
+  adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub $k >/dev/null
+  shot "12-set-$k" 2
 done
-tap "ajustes de voz"
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub voice >/dev/null
 shot 12j-set-voice 2
-adb shell input keyevent KEYCODE_BACK
-sleep 1
-tap "ajustes personales"
+tap "sus oídos"
+shot 12k-voice-ears 2
+adb shell input swipe 500 1800 500 700 300
+shot 12k2-voice-ears-down 2
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub personal >/dev/null
 shot 13-you-tab 2
+tap "cuenta"
+shot 13-account 2
 adb shell input swipe 500 1800 500 700 300
 shot 13a-you-more 2
 tap "personalizar"

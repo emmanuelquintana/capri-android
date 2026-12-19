@@ -3004,16 +3004,17 @@ class MainActivity : Activity() {
         addView(ui.card(Hud.MANE).apply {
             addView(ui.label(getString(R.string.settings_her_voice)))
             val store = Store(this@MainActivity)
-            // (1.10.0) her voice on or off: off, she answers in writing only
-            addView(secHead(getString(R.string.voice_speak)), ui.block(10))
-            addView(ui.text(getString(R.string.voice_speak_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choice(listOf(R.string.off to false, R.string.on to true),
-                { store.configFlag("speak", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "speak", it) }, ui.block(6))
-            // (1.11.7) her chat answers out loud too (chatvoice.js), not only when you talk to her
-            addView(secHead(getString(R.string.voice_speak_chat)), ui.block(10))
-            addView(ui.text(getString(R.string.voice_speak_chat_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choice(listOf(R.string.off to false, R.string.on to true),
-                { store.configFlag("speakChat", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "speakChat", it) }, ui.block(6))
+            // (1.17) two lines, each with its switch right there; the longer explanation is one small line under the name
+            fun switchLine(title: Int, how: Int, key: String, top: Int) {
+                addView(ui.row().apply {
+                    minimumHeight = ui.dpi(48)
+                    addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    addView(switchRow(true, false, { store.configFlag(key, true) }) { CapriSettings.set(this@MainActivity, key, it) }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+                }, ui.block(top))
+                addView(ui.text(getString(how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f); maxLines = 3 }, ui.block(0))
+            }
+            switchLine(R.string.voice_speak, R.string.voice_speak_how, "speak", 6)
+            switchLine(R.string.voice_speak_chat, R.string.voice_speak_chat_how, "speakChat", 10)
         }, ui.block(16))
             addView(entry("spark", Hud.YELLOW, R.string.vs_get, R.string.vs_get_how) { openSub(getPage) }, ui.block(10))
             addView(entry("globe", Hud.CYAN, R.string.vs_cloud, R.string.vs_cloud_how) { openSub(cloudPage) }, ui.block(10))
@@ -4712,15 +4713,34 @@ class MainActivity : Activity() {
     // your picture or one of her icons (Ajustes personales, at the top)
     private fun avatarPicker() = ui.card(Hud.YELLOW).apply {
         addView(ui.label(getString(R.string.profile_title)))
+        // (1.17) the picture and the photo button side by side; her icons fold under one line (eight big tiles were most of the screen)
         val big = Profile.Avatar(this@MainActivity).also { avatars += it }
-        addView(big, LinearLayout.LayoutParams(ui.dpi(96), ui.dpi(96)).apply { topMargin = ui.dpi(8); gravity = Gravity.CENTER_HORIZONTAL })
-        addView(ui.button(getString(R.string.profile_photo) + " ›", Ui.Kind.GREEN) {
+        val top = ui.row()
+        top.addView(big, LinearLayout.LayoutParams(ui.dpi(72), ui.dpi(72)).apply { rightMargin = ui.dpi(14) })
+        top.addView(ui.button(getString(R.string.profile_photo) + " ›", Ui.Kind.GREEN) {
             runCatching {
                 @Suppress("DEPRECATION")
                 startActivityForResult(Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE), PICK_AVATAR)
             }
-        }, ui.block(12))
-        addView(ui.text(getString(R.string.profile_icons), 13f, Hud.PAPER_2, ui.body), ui.block(12))
+        }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        addView(top, ui.block(8))
+        val icons = ui.col().apply { visibility = View.GONE }
+        val arrow = ui.text("▸", 16f, Hud.YELLOW, ui.mono)
+        val head = ui.row().apply {
+            isClickable = true
+            minimumHeight = ui.dpi(48)
+            addView(ui.text(getString(R.string.profile_icons), 13f, Hud.PAPER_2, ui.body), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(arrow)
+            setOnClickListener {
+                glide(this@apply)
+                val on = icons.visibility != View.VISIBLE
+                icons.visibility = if (on) View.VISIBLE else View.GONE
+                arrow.text = if (on) "▾" else "▸"
+            }
+            ui.pressRow(this)
+        }
+        addView(head, ui.block(6))
+        addView(icons)
         val picks = ArrayList<Profile.Avatar>()
         for (line in Profile.ICONS.indices.chunked(4)) {
             val r = ui.row()
@@ -4736,7 +4756,7 @@ class MainActivity : Activity() {
                 picks += a
                 r.addView(a, LinearLayout.LayoutParams(0, ui.dpi(56), 1f).apply { rightMargin = ui.dpi(6) })
             }
-            addView(r, ui.block(8))
+            icons.addView(r, ui.block(8))
         }
         val mark = { val c = Profile.choice(this@MainActivity).toIntOrNull(); picks.forEachIndexed { k, v -> v.picked = k == c } }
         mark()
