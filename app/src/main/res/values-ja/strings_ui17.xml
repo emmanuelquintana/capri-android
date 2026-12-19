@@ -2,4 +2,25 @@
 <resources>
     <string name="tab_mycapri">マイCapri</string>
     <string name="tab_fun">娯楽</string>
+    <string name="home_perm_btn">許可を与える</string>
+    <string name="discover_title">見つける</string>
+    <string name="discover_more">8つすべて見る</string>
+    <string name="discover_less">閉じる</string>
+    <string name="community_how_short">Discord、TikTok、X、そして Capri を応援する方法。</string>
+    <string name="d_voice">触らずに話しかける</string>
+    <string name="d_voice_how">名前を呼んで、頼みたいことを話すだけ。</string>
+    <string name="d_ai">AIと声を選ぶ</string>
+    <string name="d_ai_how">無料のAI、または自分のキーで。決めるのはあなた。</string>
+    <string name="d_account">アカウントとバックアップ</string>
+    <string name="d_account_how">進行状況を保存して、別の端末へ移せます。</string>
+    <string name="d_news">好みのニュース</string>
+    <string name="d_news_how">トピックと情報源を選ぶと、彼女が伝えてくれます。</string>
+    <string name="d_style">服を着替える</string>
+    <string name="d_style_how">衣装、コミュニティのスキン、ショップ。</string>
+    <string name="d_cmds">頼めることすべて</string>
+    <string name="d_cmds_how">アプリ起動、音楽、タイマー、家の操作など。</string>
+    <string name="d_games">一緒にゲーム</string>
+    <string name="d_games_how">20以上のゲーム、インターネット不要。</string>
+    <string name="d_home">家を操作する</string>
+    <string name="d_home_how">Home Assistantで照明やエアコンなどを操作。</string>
 </resources>

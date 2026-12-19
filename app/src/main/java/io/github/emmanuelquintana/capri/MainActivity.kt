@@ -53,6 +53,7 @@ class MainActivity : Activity() {
     private lateinit var statusWord: TextView
     private lateinit var statusText: TextView
     private lateinit var startBtn: TextView
+    private lateinit var overlayBtn: TextView // (1.17) "Dar permiso" on Inicio, shown while the overlay permission is missing
     private lateinit var updateText: TextView
     private lateinit var updateBtn: TextView
     // Emma's beta channel (Beta.kt): only on a phone where her code was sent in the chat, hidden everywhere else
@@ -959,8 +960,6 @@ class MainActivity : Activity() {
             addView(ui.text("ANDROID // v${Beta.shown(this@MainActivity)}", 10f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.1f })
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         addView(header)
-        // (1.16.3, Emma: "el botón de recap, momentáneamente aquí arriba") Tu recap, right under her header: the first thing to press
-        addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
         // a WebView too old for her page (1.9.0): she can't show up at all until it's updated
         if (Perf.webViewTooOld()) addView(ui.card(Hud.RED).apply {
             addView(ui.label(getString(R.string.webview_old_title), Hud.RED))
@@ -982,30 +981,24 @@ class MainActivity : Activity() {
         statusText = ui.text("", 14f, Hud.PAPER_2, ui.body)
         status.addView(statusText, ui.block(6))
         addView(status, ui.block(20))
+        // (1.17) the overlay permission, right here while it is missing (refresh() hides it once granted)
+        overlayBtn = ui.button(getString(R.string.home_perm_btn), Ui.Kind.MAIN) { Vendor.overlay(this@MainActivity) }
+        addView(overlayBtn, ui.block(10))
         startBtn = ui.button("", Ui.Kind.MAIN) {
             if (!Settings.canDrawOverlays(this@MainActivity)) {
+                // (1.17) no detour through Ajustes: straight to Android's overlay screen
                 Toast.makeText(this@MainActivity, R.string.ob_need_overlay, Toast.LENGTH_LONG).show()
-                show(TAB_SETTINGS) // (its permissions, at the top)
+                Vendor.overlay(this@MainActivity)
                 return@button
             }
             if (CapriService.running) CapriService.send(this@MainActivity, CapriService.ACTION_QUIT) else CapriService.start(this@MainActivity)
             startBtn.postDelayed({ refresh() }, 700)
         }
         addView(startBtn, ui.block(14))
-        // her Discord, right under her button (1.9.0, the community asked); TikTok with it (1.11.0: the
-        // Comunidad tab went here) and DONAR (1.11.0, Emma: "debajo del botón de iniciar Capri y Discord que
-        // diga DONAR y abra el popup con el link de donar")
-        addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
-        // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
-        if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
-            // the heart is a drawn icon on the button's left, not a glyph in its text
-            compoundDrawablePadding = ui.dpi(8)
-            setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
-        }, ui.block(8))
-        // (1.12.0, Emma: "añade lo de seguir al tiktok al inicio abajo de donar")
-        addView(ui.button(getString(R.string.community_tiktok) + " ↗", Ui.Kind.LINE) { openLink(TIKTOK) }, ui.block(8))
-        // (1.12.0, Emma: "añade también mi Twitter")
-        addView(ui.button(getString(R.string.community_x) + " ↗", Ui.Kind.LINE) { openLink(X) }, ui.block(8))
+        // (1.17) Tu recap, right under the Start button
+        addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
+        // (1.17) Descubre: the things she can do, so people find the options they already have
+        addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
 
         // (1.13.0, Emma: "elimina del menú comandos y añade un botón que destaque en novedades que abra la pantalla de comandos")
         addView(ui.card(Hud.GREEN, Hud.MANE).apply {
@@ -1013,10 +1006,22 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.news_cmds_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(ui.button(getString(R.string.news_cmds_open) + " ›", Ui.Kind.GREEN) { show(TAB_CMDS) }, ui.block(10))
         }.also { spots["news:cmds"] = it }, ui.block(14))
-        // (1.13.0, Emma: "haz más notorio lo de la tienda comunitaria") the store, here too
-        addView(storeCard(big = true).also { spots["news:store"] = it }, ui.block(14))
         addView(ui.button(getString(R.string.vt_open), Ui.Kind.LINE) { voiceTutorial() }, ui.block(16))
         updatesBody()
+        // (1.17) the community in ONE folded card at the bottom: Discord, Donar, TikTok, X
+        addView(fold(ui.card(Hud.RED).apply {
+            addView(ui.label(getString(R.string.community_title), Hud.RED))
+            addView(ui.text(getString(R.string.community_how_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
+            // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
+            if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
+                // the heart is a drawn icon on the button's left, not a glyph in its text
+                compoundDrawablePadding = ui.dpi(8)
+                setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
+            }, ui.block(8))
+            addView(ui.button(getString(R.string.community_tiktok) + " ↗", Ui.Kind.LINE) { openLink(TIKTOK) }, ui.block(8))
+            addView(ui.button(getString(R.string.community_x) + " ↗", Ui.Kind.LINE) { openLink(X) }, ui.block(8))
+        }), ui.block(14))
         // (1.8.2, Emma: no credit line here) the license and its Required Notice stay a tap away, as on the web
         addView(ui.text(getString(R.string.main_license_link), 11f, Hud.PAPER_3, ui.mono).apply {
             letterSpacing = 0.08f
@@ -1024,6 +1029,53 @@ class MainActivity : Activity() {
             setPadding(0, ui.dpi(6), 0, ui.dpi(6))
             setOnClickListener { showLicense() }
         }, ui.block(24))
+    }
+
+    /** (1.17) Descubre: eight things she can do. Three show at a time (the day picks which), the rest a tap away. */
+    private fun discoverCard(): LinearLayout {
+        val tips = listOf(
+            Triple(R.string.d_voice, R.string.d_voice_how, { openGroup("voice") }),
+            Triple(R.string.d_ai, R.string.d_ai_how, { openGroup("ai") }),
+            Triple(R.string.d_account, R.string.d_account_how, { openGroup("personal") }),
+            Triple(R.string.d_news, R.string.d_news_how, { openGroup("news") }),
+            Triple(R.string.d_style, R.string.d_style_how, { show(TAB_STYLE) }),
+            Triple(R.string.d_cmds, R.string.d_cmds_how, { show(TAB_CMDS) }),
+            Triple(R.string.d_games, R.string.d_games_how, { show(TAB_GAMES) }),
+            Triple(R.string.d_home, R.string.d_home_how, { openGroup("home") })
+        )
+        val start = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR) % tips.size
+        var showAll = false
+        val tipList = ui.col()
+        lateinit var toggle: TextView
+        fun redraw() {
+            tipList.removeAllViews()
+            val picked = if (showAll) tips.indices.toList() else (0 until 3).map { (start + it) % tips.size }
+            for (i in picked) tipList.addView(discoverRow(tips[i].first, tips[i].second, tips[i].third), ui.block(8))
+            toggle.text = getString(if (showAll) R.string.discover_less else R.string.discover_more).uppercase()
+        }
+        return ui.card(Hud.CYAN).apply {
+            addView(ui.label(getString(R.string.discover_title), Hud.CYAN))
+            addView(tipList, ui.block(6))
+            toggle = ui.button(getString(R.string.discover_more), Ui.Kind.LINE) { showAll = !showAll; redraw() }
+            addView(toggle, ui.block(8))
+        }.also { redraw() }
+    }
+
+    /** (1.17) One row of Descubre: its title, one line of how, a chevron; a tap does its action. */
+    private fun discoverRow(title: Int, how: Int, act: () -> Unit): LinearLayout = ui.row().apply {
+        isClickable = true
+        setPadding(0, ui.dpi(6), 0, ui.dpi(6))
+        setOnClickListener { act() }
+        val texts = ui.col()
+        texts.addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head))
+        texts.addView(ui.text(getString(how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(2))
+        addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        addView(ui.text("›", 20f, Hud.CYAN, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) })
+    }
+
+    /** (1.17) Opens one of Ajustes' groups by its key (from Descubre). */
+    private fun openGroup(key: String) {
+        groups.firstOrNull { it.key == key }?.let { openSub(it.page) }
     }
 
     /** (1.15.0) The campanita's popup, built once (openBell shows it): the update card, the guided tour, what each
@@ -3436,7 +3488,9 @@ class MainActivity : Activity() {
         val (id, steps) = Tour.load(this) ?: return false
         if (!force && (wantsUpdate || prefs.getString("tourSeen", null) == id)) return false
         prefs.edit().putString("tourSeen", id).apply()
-        val after = { if (!isFinishing && !offerVoiceOnce() && !xmasAskOnce()) ears2AskOnce() }
+        // (1.17) one notice per opening: nothing is chained after the tour. The other asks (voice, xmas, ears2,
+        // recap, invite) each show on a later opening, and each marks itself as asked when it shows.
+        val after: () -> Unit = {}
         val dialog = android.app.Dialog(this)
         val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
             addView(ui.label(getString(R.string.tour_ask_title)))
@@ -5034,6 +5088,7 @@ class MainActivity : Activity() {
         statusText.text = getString(if (running) R.string.main_running else R.string.main_idle)
         startBtn.text = getString(if (running) R.string.main_stop else R.string.main_start).uppercase()
         startBtn.alpha = if (Settings.canDrawOverlays(this)) 1f else 0.5f
+        overlayBtn.visibility = if (Settings.canDrawOverlays(this)) View.GONE else View.VISIBLE // (1.17)
         startBtn.setTextColor(if (running) Hud.YELLOW else Hud.INK)
         startBtn.background = if (running) Hud.Plate(Hud.INK, Hud.YELLOW, Hud.RED, cut = ui.dp(14f), stroke = ui.dp(2f), offset = ui.dp(5f))
         else Hud.Plate(Hud.YELLOW, Hud.MANE, Hud.MANE, cut = ui.dp(14f), stroke = 0f, offset = ui.dp(5f))

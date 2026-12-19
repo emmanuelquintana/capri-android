@@ -2,4 +2,25 @@
 <resources>
     <string name="tab_mycapri">Mein Capri</string>
     <string name="tab_fun">Freizeit</string>
+    <string name="home_perm_btn">Berechtigung erteilen</string>
+    <string name="discover_title">Entdecken</string>
+    <string name="discover_more">Alle 8 anzeigen</string>
+    <string name="discover_less">Weniger anzeigen</string>
+    <string name="community_how_short">Discord, TikTok, X und Wege, Capri zu unterstützen.</string>
+    <string name="d_voice">Sprich mit ihr, ohne etwas zu berühren</string>
+    <string name="d_voice_how">Sag ihren Namen und sag, was du brauchst.</string>
+    <string name="d_ai">Wähle ihre KI und ihre Stimme</string>
+    <string name="d_ai_how">Kostenlose KI oder dein eigener Schlüssel: du entscheidest.</string>
+    <string name="d_account">Dein Konto und deine Sicherungen</string>
+    <string name="d_account_how">Speichere deinen Fortschritt und nimm ihn mit auf ein anderes Handy.</string>
+    <string name="d_news">Nachrichten nach deinem Geschmack</string>
+    <string name="d_news_how">Wähle Themen und Quellen; sie erzählt sie dir.</string>
+    <string name="d_style">Zieh sie anders an</string>
+    <string name="d_style_how">Kleiderschrank, Community-Skins und ihr Shop.</string>
+    <string name="d_cmds">Alles, was du sie fragen kannst</string>
+    <string name="d_cmds_how">Apps öffnen, Musik, Timer, dein Zuhause und mehr.</string>
+    <string name="d_games">Spiel mit ihr</string>
+    <string name="d_games_how">Über 20 Spiele, ohne Internet.</string>
+    <string name="d_home">Steuere dein Zuhause</string>
+    <string name="d_home_how">Licht, Klima und mehr mit Home Assistant.</string>
 </resources>
