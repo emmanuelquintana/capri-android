@@ -194,7 +194,7 @@ struct NewsView: View {
     /// lo que nombra.
     private var discoverCard: some View {
         let tips = DiscoverTip.all
-        let start = Calendar.current.component(.dayOfYear, from: Date()) % tips.count
+        let start = (Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1) % tips.count
         let picked: [DiscoverTip] = showAllTips
             ? tips
             : (0..<3).map { tips[(start + $0) % tips.count] }
