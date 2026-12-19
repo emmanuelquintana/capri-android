@@ -448,3 +448,77 @@ html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='
 .music-order select { max-width: 10rem; min-height: 34px; padding: 6px 8px; background: var(--m-ink-2); color: var(--m-paper); border: 1px solid var(--m-line-strong); font: 600 11px/1 var(--m-mono); }
 .music-order .music-btn { min-width: 34px; min-height: 34px; padding: 5px 8px; }
 .music-order .music-btn.is-on { color: var(--m-green); border-color: var(--m-green); }
+
+/* ======================================================================
+   (1.17, Emma: «llévala al 9») less on screen, one thing in front, smoother
+   Header: a small face + the title, the beat only while something plays.
+   Chips: 40 px pills. Add buttons only on the local home, sort row only on a list.
+   Songs: plain rows with a hairline (no box each), the playing one has a green edge.
+   Motion: opacity/transform only, ease-out, no stepped frames.
+   ====================================================================== */
+.music-pane { gap: 12px; }
+.music-pane > * { animation: m-in 200ms var(--m-ease) both; }
+@keyframes m-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.music-pane .is-enter { animation: m-in 220ms var(--m-ease) both; }
+.music-pane > .music-echo { animation: m-fade 200ms var(--m-ease) both; } /* opacity only: the bar's own transform is its drag */
+@keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.music-header { gap: 12px; }
+.music-face { width: 56px; height: 56px; padding: 2px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.music-face::after { inset: 2px; }
+.music-face img { clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); }
+.music-pane h2 { font-size: 13px; }
+.music-live { min-height: 11px; }
+.is-playing .music-face img, .is-playing .music-her-face img { animation: m-bob 900ms ease-in-out infinite alternate; }
+@keyframes m-bob { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+.music-bars { height: 22px; opacity: 0; transition: opacity 200ms var(--m-ease); }
+.is-playing .music-bars { opacity: 1; }
+.music-bars i { height: 22px; transform: scaleY(0.2); transform-origin: bottom; will-change: transform; }
+.is-playing .music-bars i { animation: m-eq2 700ms ease-in-out infinite alternate; }
+.is-playing .music-bars i:nth-child(2) { animation-duration: 560ms; }
+.is-playing .music-bars i:nth-child(3) { animation-duration: 820ms; }
+.is-playing .music-bars i:nth-child(4) { animation-duration: 620ms; }
+@keyframes m-eq2 { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+.music-search-toggle { width: 44px; height: 44px; }
+
+/* the services: pills that scroll sideways, the chosen one in green */
+.music-chips { gap: 8px; padding-bottom: 2px; scroll-snap-type: x proximity; }
+.music-chips .music-chip { --m-frame: var(--m-line); min-height: 40px; padding: 8px 14px; scroll-snap-align: start; }
+.music-chips .music-chip[aria-pressed=true] { --m-frame: var(--m-green); }
+
+/* the add-files buttons: three quiet, equal buttons */
+.music-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.music-modes .music-btn { --m-frame: var(--m-line); color: var(--m-paper-2); padding: 8px 6px; font-size: 11px; }
+.music-order { margin: 0; }
+.music-order select, .music-order .music-btn { min-height: 40px; }
+.music-order .music-btn { min-width: 40px; }
+
+/* press feedback */
+.music-btn, .music-tile-card { transition: transform 120ms var(--m-ease), color 120ms var(--m-ease); }
+.music-btn:active { transform: scale(0.97); }
+
+/* the songs: plain rows */
+.music-tracks { gap: 0; }
+.music-tile { --m-frame: transparent; --m-fill: transparent; background: transparent; clip-path: none; border-bottom: 1px solid var(--m-line); }
+.music-tile::before { display: none; }
+.music-tile.is-on { background: rgba(54, 255, 122, 0.07); box-shadow: inset 3px 0 0 var(--m-green); }
+.music-track, .music-tile > .music-btn.music-track { min-height: 60px; padding: 8px 8px 8px 10px; }
+.music-tile > .music-btn:not(.music-track), .music-tile select { min-width: 44px; width: 44px; min-height: 48px; }
+.music-tile > .music-btn[aria-label^='×'], .music-tile > .music-btn:last-child:not(.music-track) { color: var(--m-paper-3); }
+.music-track-text strong { font-size: 15px; }
+@media (min-width: 700px) { .music-tracks { column-gap: 16px; } }
+
+/* the slim bar: a lighter shadow, thumb-sized controls */
+.music-echo { filter: drop-shadow(2px 2px 0 rgba(2, 240, 255, 0.45)); }
+.music-now.is-compact > .music-row .music-btn { min-width: 44px; min-height: 44px; }
+.music-big, .music-big.music-small { transition: transform 120ms var(--m-ease); }
+.music-big:active { transform: scale(0.94); }
+.music-big.music-main { box-shadow: 3px 3px 0 var(--m-red); }
+.music-full-art { transition: opacity 160ms var(--m-ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .music-pane .is-enter, .music-pane > * { animation: none; }
+  .is-playing .music-bars i, .is-playing .music-face img, .is-playing .music-her-face img { animation: none; }
+  .music-bars i { transform: none; }
+}
+html[data-motion='off'] .music-bars i { transform: none; }

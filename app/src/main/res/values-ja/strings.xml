@@ -880,6 +880,8 @@
     <string name="ai_keys_forget">これらのキーを削除</string>
     <string name="tab_funcs">機能</string>
     <string name="funcs_intro">毎日あなたのためにすること：一緒に眠り、授業を知らせ、あなたを気づかう。</string>
+    <string name="funcs_group_day">あなたの一日</string>
+    <string name="funcs_group_care">ケア</string>
     <string name="g_screen">画面</string>
     <string name="g_screen_how">画面で見るものと、時計の横のピル。</string>
     <string name="g_modes_only">モード</string>

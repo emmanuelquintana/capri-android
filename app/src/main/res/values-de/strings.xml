@@ -884,6 +884,8 @@
     <string name="ai_keys_forget">Diese Schlüssel vergessen</string>
     <string name="tab_funcs">Funktionen</string>
     <string name="funcs_intro">Was sie jeden Tag für dich tut: sie schläft mit dir, erinnert dich an Kurse und kümmert sich um dich.</string>
+    <string name="funcs_group_day">Dein Tag</string>
+    <string name="funcs_group_care">Fürsorge</string>
     <string name="g_screen">Bildschirm</string>
     <string name="g_screen_how">Was sie auf deinem Bildschirm sieht, und ihre Pille neben der Uhr.</string>
     <string name="g_modes_only">Modi</string>

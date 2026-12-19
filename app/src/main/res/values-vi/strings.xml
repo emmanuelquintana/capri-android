@@ -880,6 +880,8 @@
     <string name="ai_keys_forget">Quên các khóa này</string>
     <string name="tab_funcs">Chức năng</string>
     <string name="funcs_intro">Những gì cô ấy làm cho bạn mỗi ngày: ngủ cùng bạn, nhắc lịch học và chăm sóc bạn.</string>
+    <string name="funcs_group_day">Ngày của bạn</string>
+    <string name="funcs_group_care">Chăm sóc</string>
     <string name="g_screen">Màn hình</string>
     <string name="g_screen_how">Những gì cô ấy thấy trên màn hình, và viên thuốc cạnh đồng hồ.</string>
     <string name="g_modes_only">Chế độ</string>
