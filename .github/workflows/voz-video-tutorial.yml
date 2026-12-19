@@ -1,0 +1,40 @@
+name: Voz del video tutorial (IA y voz)
+
+# Narración con la voz de Capri (Fish Audio, modelo gratis) para el video tutorial «Su IA y su voz».
+# Guarda las frases como FLAC en esta misma rama. No publica nada y no toca main.
+
+on:
+  push:
+    branches: [claude/voz-video-tutorial]
+    paths: [tools/video/voz_tutorial.py, .github/workflows/voz-video-tutorial.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: pip install -q faster-whisper
+      - name: Frases
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          WHISPER: small
+        run: python3 -u tools/video/voz_tutorial.py out
+      - name: Guardar en la rama
+        run: |
+          mkdir -p tools/video/voz-tutorial
+          cp out/informe.txt tools/video/voz-tutorial/
+          for d in es-MX en-US; do
+            mkdir -p tools/video/voz-tutorial/$d
+            for f in out/$d/*.wav; do ffmpeg -v error -y -i "$f" -c:a flac "tools/video/voz-tutorial/$d/$(basename "${f%.wav}").flac"; done
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/video/voz-tutorial
+          git commit -m "Voz del video tutorial (FLAC)"
+          git push
