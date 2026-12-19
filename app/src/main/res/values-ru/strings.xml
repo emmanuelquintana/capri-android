@@ -98,6 +98,7 @@
     <string name="perm_install_why">Чтобы я обновлялась с GitHub без удаления. Android всё равно каждый раз просит подтвердить.</string>
     <string name="perm_required">НУЖНО</string>
     <string name="perm_optional">ПО ЖЕЛАНИЮ</string>
+    <string name="perm_more">Необязательные разрешения (%1$d)</string>
     <string name="ob_done_line">Всё готово, %1$s. Увидимся поверх твоих приложений.</string>
     <string name="ob_done_how">Удерживай меня для меню, тащи, чтобы бросить, и гладь двумя пальцами.</string>
     <string name="ob_need_overlay">Сначала разреши ей показываться поверх других приложений.</string>

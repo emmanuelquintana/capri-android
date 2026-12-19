@@ -98,6 +98,7 @@
     <string name="perm_install_why">Para eu me atualizar pelo GitHub sem desinstalar. O Android ainda pede para você confirmar toda vez.</string>
     <string name="perm_required">NECESSÁRIA</string>
     <string name="perm_optional">OPCIONAL</string>
+    <string name="perm_more">Permissões opcionais (%1$d)</string>
     <string name="ob_done_line">Tudo pronto, %1$s. A gente se vê por cima dos seus apps.</string>
     <string name="ob_done_how">Toque e segure em mim para o menu, me arraste para me jogar e me faça carinho com dois dedos.</string>
     <string name="ob_need_overlay">Primeiro deixe ela aparecer sobre outros apps.</string>

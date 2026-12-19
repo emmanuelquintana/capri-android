@@ -98,6 +98,7 @@
     <string name="perm_install_why">Così posso aggiornarmi da GitHub senza disinstallare. Android ti chiede comunque conferma ogni volta.</string>
     <string name="perm_required">NECESSARIO</string>
     <string name="perm_optional">FACOLTATIVO</string>
+    <string name="perm_more">Permessi facoltativi (%1$d)</string>
     <string name="ob_done_line">Tutto pronto, %1$s. Ci vediamo sopra le tue app.</string>
     <string name="ob_done_how">Tienimi premuta per il mio menu, trascinami per lanciarmi e accarezzami con due dita.</string>
     <string name="ob_need_overlay">Prima lasciala comparire sopra le altre app.</string>

@@ -123,6 +123,7 @@ class Ui(private val a: Activity) {
                 setPadding(dpi(12), dpi(10), dpi(12), dpi(10))
             }
         }
+        minimumHeight = dpi(if (kind == Kind.MAIN) 52 else 44) // (1.17) a thumb-sized target, even the small outlined ones
         setOnClickListener { onTap() }
         press(this) // (1.16) every HUD button sinks a little under the finger
     }

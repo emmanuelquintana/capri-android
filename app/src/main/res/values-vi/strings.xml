@@ -98,6 +98,7 @@
     <string name="perm_install_why">Để mình tự cập nhật từ GitHub mà không cần gỡ cài đặt. Android vẫn hỏi bạn xác nhận mỗi lần.</string>
     <string name="perm_required">CẦN THIẾT</string>
     <string name="perm_optional">TÙY CHỌN</string>
+    <string name="perm_more">Quyền tùy chọn (%1$d)</string>
     <string name="ob_done_line">Xong hết rồi, %1$s. Hẹn gặp trên các ứng dụng của bạn.</string>
     <string name="ob_done_how">Nhấn giữ mình để mở menu, kéo mình để ném mình, và vuốt ve mình bằng hai ngón tay.</string>
     <string name="ob_need_overlay">Trước tiên hãy cho cô ấy hiển thị trên các ứng dụng khác.</string>

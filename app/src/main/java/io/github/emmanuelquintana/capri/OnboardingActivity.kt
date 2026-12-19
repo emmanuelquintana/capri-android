@@ -125,6 +125,10 @@ class OnboardingActivity : Activity() {
         back.visibility = if (at > 0) View.VISIBLE else View.GONE
         next.text = getString(if (at == PAGES - 1) R.string.main_start else if (only >= 0) R.string.ai_use else R.string.ob_next).uppercase()
         scroll.scrollTo(0, 0)
+        if (at > 0 && Ui.motionLevel > 0) { // (1.17) each page glides in from the right, not a hard cut
+            page.alpha = 0f; page.translationX = ui.dp(20f)
+            page.animate().alpha(1f).translationX(0f).setDuration(220).setInterpolator(android.view.animation.DecelerateInterpolator(1.8f)).start()
+        } else { page.alpha = 1f; page.translationX = 0f }
         when (at) {
             0 -> boot()
             1 -> namePage()
@@ -335,8 +339,11 @@ class OnboardingActivity : Activity() {
         }
         draw()
         for (i in 0 until options.childCount) ui.glitchIn(options.getChildAt(i), 300L + i * 90)
-        val skip = ui.text(getString(R.string.ob_skip), 13f, Hud.PAPER_3, ui.mono).apply {
-            setPadding(0, ui.dpi(14), 0, ui.dpi(4))
+        val skip = ui.text(getString(R.string.ob_skip).uppercase(), 13f, Hud.PAPER_2, ui.mono).apply {
+            letterSpacing = 0.08f
+            gravity = Gravity.CENTER
+            minimumHeight = ui.dpi(48) // (1.17) thumb-sized
+            setPadding(0, ui.dpi(8), 0, ui.dpi(8))
             isClickable = true
             setOnClickListener { go(3) }
         }
@@ -503,12 +510,35 @@ class OnboardingActivity : Activity() {
     private fun permsPage() {
         page.gravity = Gravity.TOP
         says("wide", getString(R.string.ob_perm_line), getString(R.string.ob_perm_how))
-        val list = Permissions.all(this)
-        for ((i, p) in list.withIndex()) {
+        val all = Permissions.all(this)
+        val must = all.filter { it.required }
+        val extra = all.filter { !it.required }
+        for ((i, p) in must.withIndex()) {
             val (view, refresh) = Permissions.row(this, ui, p)
             page.addView(view, ui.block(if (i == 0) 20 else 12))
             ui.glitchIn(view, 300L + i * 110)
             permRows.add(refresh)
+        }
+        // (1.17) the optional ones fold under one line: two cards to decide, not seven
+        if (extra.isNotEmpty()) {
+            val box = ui.col().apply { visibility = View.GONE }
+            for (p in extra) {
+                val (view, refresh) = Permissions.row(this, ui, p)
+                box.addView(view, ui.block(12))
+                permRows.add(refresh)
+            }
+            var open = false
+            val more = ui.button("", Ui.Kind.LINE) { }
+            fun label() { more.text = (getString(R.string.perm_more, extra.size) + if (open) "  ▴" else "  ▾").uppercase() }
+            label()
+            more.setOnClickListener {
+                open = !open
+                box.visibility = if (open) View.VISIBLE else View.GONE
+                if (open) ui.glitchIn(box)
+                label()
+            }
+            page.addView(more, ui.block(16))
+            page.addView(box)
         }
     }
 

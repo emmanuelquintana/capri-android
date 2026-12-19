@@ -98,6 +98,7 @@
     <string name="perm_install_why">Damit ich mich ohne Deinstallieren von GitHub aktualisieren kann. Android fragt dich trotzdem jedes Mal.</string>
     <string name="perm_required">NÖTIG</string>
     <string name="perm_optional">OPTIONAL</string>
+    <string name="perm_more">Optionale Berechtigungen (%1$d)</string>
     <string name="ob_done_line">Alles bereit, %1$s. Wir sehen uns über deinen Apps.</string>
     <string name="ob_done_how">Drück lange auf mich für mein Menü, zieh mich, um mich zu werfen, und streichle mich mit zwei Fingern.</string>
     <string name="ob_need_overlay">Lass sie zuerst über anderen Apps erscheinen.</string>

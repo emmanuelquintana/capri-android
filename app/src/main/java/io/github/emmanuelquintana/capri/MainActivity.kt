@@ -1319,14 +1319,18 @@ class MainActivity : Activity() {
         refreshBell()
         val dialog = android.app.Dialog(this)
         val close = ui.iconText("close", Hud.PAPER_2, 18f).apply {
-            setPadding(ui.dpi(12), ui.dpi(4), ui.dpi(4), ui.dpi(4))
+            gravity = Gravity.CENTER
+            minimumWidth = ui.dpi(44); minimumHeight = ui.dpi(44) // (1.17) thumb-sized
+            setPadding(ui.dpi(8), ui.dpi(4), ui.dpi(8), ui.dpi(4))
             contentDescription = getString(android.R.string.cancel)
             isClickable = true
             setOnClickListener { dialog.dismiss() }
         }
         // (1.15.11, Emma: «añade un botón que refresque las noticias manualmente») looks at the website again right now
-        val refresh = ui.text("↻", 20f, Hud.YELLOW, ui.mono).apply {
-            setPadding(ui.dpi(12), ui.dpi(4), ui.dpi(4), ui.dpi(4))
+        val refresh = ui.text("↻", 22f, Hud.YELLOW, ui.mono).apply {
+            gravity = Gravity.CENTER
+            minimumWidth = ui.dpi(44); minimumHeight = ui.dpi(44)
+            setPadding(ui.dpi(8), ui.dpi(4), ui.dpi(8), ui.dpi(4))
             contentDescription = getString(R.string.news_refresh)
             isClickable = true
             setOnClickListener {
@@ -1357,6 +1361,10 @@ class MainActivity : Activity() {
         }
         bellDialog = dialog
         dialog.show()
+        if (Ui.motionLevel > 0) { // (1.17) it drops in from the bell: a short rise and fade, not a pop
+            pad.alpha = 0f; pad.translationY = -ui.dp(16f)
+            pad.animate().alpha(1f).translationY(0f).setDuration(200).setInterpolator(android.view.animation.DecelerateInterpolator(1.8f)).start()
+        }
         newsFeedBox?.let { NewsFeed.show(this, ui, it, force = true, onDone = { refreshBell() }) } // (1.15.11) always a fresh look when you open it
     }
 

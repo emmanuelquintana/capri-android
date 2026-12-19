@@ -98,6 +98,7 @@
     <string name="perm_install_why">アンインストールせずにGitHubから自分をアップデートできるように。毎回Androidが確認してくれるよ。</string>
     <string name="perm_required">必須</string>
     <string name="perm_optional">任意</string>
+    <string name="perm_more">任意の許可（%1$d）</string>
     <string name="ob_done_line">準備完了、%1$s。アプリの上で会おうね。</string>
     <string name="ob_done_how">長押しでメニュー、ドラッグで投げる、2本指でなでてね。</string>
     <string name="ob_need_overlay">まず他のアプリの上に表示できるようにして。</string>
