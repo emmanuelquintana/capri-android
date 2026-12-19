@@ -150,7 +150,7 @@ class Tour(
                 if (hole.bottom - hole.top < ui.dp(24f)) hole.setEmpty()
             }
         }
-        if (!hole.isEmpty) { hole.top = maxOf(hole.top, top - ui.dp(6f)); hole.bottom = minOf(hole.bottom, bottom) }
+        if (!hole.isEmpty) { hole.top = maxOf(hole.top, top - ui.dp(6f)); hole.bottom = minOf(hole.bottom, bottom + ui.dp(10f)) } // (1.17) the bar sits low: its labels must not fall under the dim
         shade.invalidate()
         card.layoutParams = cardParams
         card.visibility = View.VISIBLE
