@@ -33,4 +33,11 @@
     <string name="set_intro_short">Всё, сгруппировано по тому, что вы хотите сделать. Совет: ищите сверху.</string>
     <string name="set_state_ok">Всё готово</string>
     <string name="set_state_missing">Не хватает одного разрешения</string>
+    <string name="todo_title">Осталось</string>
+    <string name="todo_ears">Включи «Oye Capri»</string>
+    <string name="todo_ears_how">Чтобы говорить с ней, не трогая телефон.</string>
+    <string name="todo_ai">Подключи свой ИИ</string>
+    <string name="todo_ai_how">Сейчас она использует бесплатный. С твоим ключом отвечает быстрее и лучше.</string>
+    <string name="hint_section">Здесь два экрана: %1$s и %2$s. Переключай сверху.</string>
+    <string name="set_quick">Самое нужное</string>
 </resources>

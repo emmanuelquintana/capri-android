@@ -33,4 +33,11 @@
     <string name="set_intro_short">Mọi thứ, nhóm theo điều bạn muốn làm. Mẹo: tìm kiếm ở trên.</string>
     <string name="set_state_ok">Đã sẵn sàng</string>
     <string name="set_state_missing">Thiếu một quyền</string>
+    <string name="todo_title">Còn thiếu</string>
+    <string name="todo_ears">Bật «Oye Capri»</string>
+    <string name="todo_ears_how">Để nói chuyện mà không chạm vào điện thoại.</string>
+    <string name="todo_ai">Cho cô ấy AI của riêng bạn</string>
+    <string name="todo_ai_how">Hiện đang dùng AI miễn phí. Có khóa của bạn, cô ấy trả lời nhanh và tốt hơn.</string>
+    <string name="hint_section">Có hai màn hình: %1$s và %2$s. Chuyển bằng nút gạt ở trên.</string>
+    <string name="set_quick">Hay dùng nhất</string>
 </resources>
