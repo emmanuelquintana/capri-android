@@ -902,6 +902,8 @@
     <string name="ai_keys_forget">Забыть эти ключи</string>
     <string name="tab_funcs">Функции</string>
     <string name="funcs_intro">Что она делает для тебя каждый день: спит с тобой, напоминает о занятиях и заботится о тебе.</string>
+    <string name="funcs_group_day">Твой день</string>
+    <string name="funcs_group_care">Забота</string>
     <string name="g_screen">Экран</string>
     <string name="g_screen_how">Что она видит на экране и её пилюля у часов.</string>
     <string name="g_modes_only">Режимы</string>

@@ -1551,7 +1551,7 @@ class MainActivity : Activity() {
         // she looks after you: the battery (charged, low), the battery saver and a break now and then (phone-care.js)
         // (1.13.0) three cards, each folded
         val store = Store(this@MainActivity)
-        addView(fold(ui.card(Hud.YELLOW).apply {
+        addView(foldCalm(ui.card(Hud.YELLOW).apply {
             addView(ui.label(getString(R.string.settings_care)))
             addView(ui.text(getString(R.string.settings_battery_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(ui.text(getString(R.string.settings_battery), 14f, Hud.PAPER, ui.head), ui.block(10))
@@ -1563,9 +1563,9 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.settings_battery_low), 13f, Hud.PAPER_2, ui.mono), ui.block(10))
             addView(choiceText(listOf(5, 10, 15, 20, 30).map { "$it%" to it.toDouble() },
                 { store.configNumber("batteryLow", 15.0) }, { a, b -> Math.abs(a - b) < 0.5 }) { CapriSettings.set(this@MainActivity, "batteryLow", it) }, ui.block(6))
-        }), ui.block(16))
+        }, Hud.YELLOW), ui.block(8))
         // (1.10.0) battery saver: below your %, what costs the most battery rests (saver.js)
-        addView(fold(ui.card(Hud.YELLOW).apply {
+        addView(foldCalm(ui.card(Hud.YELLOW).apply {
             addView(ui.label(getString(R.string.settings_saver)))
             addView(ui.text(getString(R.string.settings_saver_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(choiceText(listOf(getString(R.string.off) to 0.0, "15%" to 15.0, "20%" to 20.0, "30%" to 30.0),
@@ -1573,8 +1573,8 @@ class MainActivity : Activity() {
                 CapriSettings.set(this@MainActivity, "saver", it > 0)
                 if (it > 0) CapriSettings.set(this@MainActivity, "saverAt", it.toInt())
             }, ui.block(6))
-        }), ui.block(16))
-        addView(fold(ui.card(Hud.YELLOW).apply {
+        }, Hud.YELLOW), ui.block(8))
+        addView(foldCalm(ui.card(Hud.YELLOW).apply {
             addView(ui.label(getString(R.string.settings_breaks)))
             addView(ui.text(getString(R.string.settings_breaks_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(choiceText(listOf(getString(R.string.off) to 0.0, "1 h" to 1.0, "2 h" to 2.0, "3 h" to 3.0),
@@ -1582,7 +1582,7 @@ class MainActivity : Activity() {
                 CapriSettings.set(this@MainActivity, "breaks", it > 0)
                 if (it > 0) CapriSettings.set(this@MainActivity, "breakHours", it)
             }, ui.block(6))
-        }), ui.block(16))
+        }, Hud.YELLOW), ui.block(8))
         }
         return page {
             addView(backRow())
@@ -4604,6 +4604,99 @@ class MainActivity : Activity() {
         return card
     }
 
+    /**
+     * (1.17) The calm fold, for Funciones: the same card (title, first line, the rest in a body that a tap opens), but
+     * quieter. Closed it is a plain row (neutral frame, no echo, the title, one line, a chevron, 56 dp to touch); open
+     * it takes its [accent] and the body slides down and fades in (ease-out, 220 ms; a bit quicker closing).
+     * The card's children stay [row, body] so «Tu semana» and the search can open it (Fold tag on the body).
+     */
+    private fun foldCalm(card: LinearLayout, accent: Int, open: Boolean = false): LinearLayout {
+        if (card.childCount < 3) return card
+        val title = card.getChildAt(0) as? TextView ?: return card
+        val rest = (1 until card.childCount).map { card.getChildAt(it) }
+        val line = rest.first() as? TextView
+        card.removeAllViews()
+        title.text = title.text.removePrefix("// ").toString().lowercase().replaceFirstChar { it.uppercase() }
+        title.setTextColor(Hud.PAPER)
+        title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 16f)
+        title.typeface = ui.head
+        title.letterSpacing = 0f
+        val head = ui.col().apply { addView(title) }
+        if (line != null) {
+            line.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13f)
+            line.setTextColor(Hud.PAPER_3)
+            head.addView(line, ui.block(2))
+        }
+        val body = ui.col().apply { setPadding(0, ui.dpi(10), 0, ui.dpi(12)) }
+        for (v in rest) if (v !== line) body.addView(v, v.layoutParams)
+        val chevron = ui.text("›", 22f, Hud.PAPER_3, ui.mono).apply { setPadding(ui.dpi(12), 0, ui.dpi(2), 0) }
+        val row = ui.row().apply {
+            isClickable = true
+            minimumHeight = ui.dpi(56)
+            addView(head, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(chevron)
+        }
+        ui.pressRow(row)
+        fun look(on: Boolean) {
+            card.background = ui.plate(if (on) accent else Hud.LINE_STRONG)
+            chevron.setTextColor(if (on) accent else Hud.PAPER_3)
+            line?.maxLines = if (on) Int.MAX_VALUE else 1
+            line?.ellipsize = if (on) null else android.text.TextUtils.TruncateAt.END
+        }
+        var shown = open
+        fun set(on: Boolean, animate: Boolean) {
+            if (on == shown && body.visibility == (if (on) View.VISIBLE else View.GONE)) return
+            shown = on
+            look(on)
+            val rot = if (on) 90f else 0f
+            if (!animate || ui.motionLevel == 0 || !card.isLaidOut) {
+                body.visibility = if (on) View.VISIBLE else View.GONE
+                body.alpha = 1f
+                body.layoutParams = body.layoutParams.apply { height = WRAP_CONTENT }
+                chevron.rotation = rot
+                return
+            }
+            chevron.animate().rotation(rot).setDuration(200).setInterpolator(android.view.animation.DecelerateInterpolator(2f)).start()
+            val lp = body.layoutParams
+            val from: Int
+            val to: Int
+            if (on) {
+                body.measure(View.MeasureSpec.makeMeasureSpec(maxOf(1, card.width - card.paddingLeft - card.paddingRight), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+                from = 0; to = body.measuredHeight
+                lp.height = 0; body.alpha = 0f; body.visibility = View.VISIBLE
+            } else { from = body.height; to = 0 }
+            body.layoutParams = lp
+            ValueAnimator.ofFloat(0f, 1f).apply {
+                duration = if (on) 220 else 170
+                interpolator = android.view.animation.DecelerateInterpolator(2f)
+                addUpdateListener {
+                    val f = it.animatedValue as Float
+                    body.layoutParams = body.layoutParams.apply { height = (from + (to - from) * f).toInt() }
+                    body.alpha = if (on) f else 1f - f
+                }
+                addListener(object : android.animation.AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: android.animation.Animator) {
+                        if (shown != on) return // a newer tap took over
+                        body.visibility = if (on) View.VISIBLE else View.GONE
+                        body.alpha = 1f
+                        body.layoutParams = body.layoutParams.apply { height = WRAP_CONTENT }
+                    }
+                })
+                start()
+            }
+        }
+        body.visibility = if (open) View.VISIBLE else View.GONE
+        look(open)
+        chevron.rotation = if (open) 90f else 0f
+        body.tag = Fold { set(true, false) }
+        row.setOnClickListener { set(!shown, true) }
+        card.setPadding(ui.dpi(14), ui.dpi(4), ui.dpi(14), ui.dpi(if (open) 14 else 4))
+        card.addView(row)
+        card.addView(body, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        return card
+    }
+
     /** A screen of Ajustes whose cards are long: each one folded (unless there are only a couple). */
     private fun foldAll(page: View): View {
         val col = (page as? ScrollView)?.getChildAt(0) as? LinearLayout ?: return page
@@ -5441,16 +5534,21 @@ class MainActivity : Activity() {
     // calendar, and her care (battery, breaks)
     private fun funcsPage() = page {
         addView(ui.label(getString(R.string.tab_funcs)))
-        addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        // (1.13.0, Emma: "colapsa todos para que la gente pueda tener visualización de lo que tenemos aquí") each card
-        // folded: its name and a line of what it does; a tap opens it
-        addView(fold(weeklyCard()).also { spots["funcs:weekly"] = it }, ui.block(14)) // (Weekly.kt) Tu semana con Capri
-        addView(fold(sleepCard()), ui.block(14))
-        addView(fold(zenCard()), ui.block(14)) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone
-        addView(fold(agendaCard()), ui.block(16))
-        addView(fold(scanCard()).also { spots["funcs:scan"] = it }, ui.block(16))
+        addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(4))
+        // (1.17, Emma: "que no se vea tan cargada") two groups of calm rows: one line each, a tap opens it softly;
+        // only the open one carries its colour
+        addView(groupTitle(getString(R.string.funcs_group_day)), ui.block(18))
+        addView(foldCalm(weeklyCard(), Hud.YELLOW).also { spots["funcs:weekly"] = it }, ui.block(8)) // (Weekly.kt) Tu semana con Capri
+        addView(foldCalm(sleepCard(), Hud.CYAN), ui.block(8))
+        addView(foldCalm(zenCard(), Hud.GREEN), ui.block(8)) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone
+        addView(foldCalm(agendaCard(), Hud.CYAN), ui.block(8))
+        addView(groupTitle(getString(R.string.funcs_group_care)), ui.block(22))
+        addView(foldCalm(scanCard(), Hud.GREEN).also { spots["funcs:scan"] = it }, ui.block(8))
         funcsCare()
     }
+
+    /** (1.17) A small quiet group title between rows of Funciones. */
+    private fun groupTitle(t: String) = ui.text(t.uppercase(), 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.16f }
 
     /** (1.12.0) The voice commands (their own tab), scrolled to. */
     private fun showCmds() {

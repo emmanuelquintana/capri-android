@@ -884,6 +884,8 @@
     <string name="ai_keys_forget">Dimentica queste chiavi</string>
     <string name="tab_funcs">Funzioni</string>
     <string name="funcs_intro">Cosa fa per te ogni giorno: dorme con te, ti ricorda le lezioni e si prende cura di te.</string>
+    <string name="funcs_group_day">La tua giornata</string>
+    <string name="funcs_group_care">Cura</string>
     <string name="g_screen">Schermo</string>
     <string name="g_screen_how">Cosa vede sul tuo schermo e la sua pillola vicino all’ora.</string>
     <string name="g_modes_only">Modalità</string>
