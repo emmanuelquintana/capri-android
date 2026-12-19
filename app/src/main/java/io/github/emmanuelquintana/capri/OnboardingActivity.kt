@@ -530,7 +530,7 @@ class OnboardingActivity : Activity() {
             }
             var open = false
             val more = ui.button("", Ui.Kind.LINE) { }
-            fun label() { more.text = (getString(R.string.perm_more, extra.size) + if (open) "  ▴" else "  ▾").uppercase() }
+            fun label() { more.text = (getString(R.string.perm_more, extra.size) + if (open) "  −" else "  +").uppercase() }
             label()
             more.setOnClickListener {
                 open = !open
