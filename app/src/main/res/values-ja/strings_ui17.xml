@@ -43,4 +43,5 @@
     <string name="todo_account">アカウントを保存</string>
     <string name="todo_account_how">ログインすると、Capri・チャット・コーデがバックアップされ、他のスマホにも引き継がれます。</string>
     <string name="chat_more">その他</string>
+    <string name="ui17_more">その他</string>
 </resources>

@@ -43,4 +43,5 @@
     <string name="todo_account">Konto sichern</string>
     <string name="todo_account_how">Melde dich an, damit deine Capri, Chats und Outfits gesichert sind und auf andere Handys mitkommen.</string>
     <string name="chat_more">Mehr</string>
+    <string name="ui17_more">Mehr</string>
 </resources>

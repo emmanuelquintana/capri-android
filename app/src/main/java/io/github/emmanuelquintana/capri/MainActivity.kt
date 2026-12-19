@@ -1947,7 +1947,26 @@ class MainActivity : Activity() {
                 }
                 .setNegativeButton(android.R.string.cancel, null).show()
         }
-        listOf(google, mail, save, bring, zipOut, zipIn, out, erase).forEach { addView(it, ui.block(8)) }
+        // (1.17) the two or three things you do each time stay in view; the file copy, signing out and deleting fold under «Más»
+        listOf(google, mail, save, bring).forEach { addView(it, ui.block(8)) }
+        val more = ui.col().apply { visibility = View.GONE }
+        listOf(zipOut, zipIn, out, erase).forEach { more.addView(it, ui.block(8)) }
+        val moreHead = ui.row().apply {
+            isClickable = true
+            minimumHeight = ui.dpi(48)
+            val arrow = ui.text("▸", 16f, Hud.YELLOW, ui.mono)
+            addView(ui.text(getString(R.string.ui17_more), 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(arrow)
+            setOnClickListener {
+                glide(this@apply)
+                val on = more.visibility != View.VISIBLE
+                more.visibility = if (on) View.VISIBLE else View.GONE
+                arrow.text = if (on) "▾" else "▸"
+            }
+            ui.pressRow(this)
+        }
+        addView(moreHead, ui.block(8))
+        addView(more)
         accountDraw = {
             val inside = Account.signedIn(this@MainActivity)
             val at = Account.lastSaved(this@MainActivity)
@@ -4769,21 +4788,6 @@ class MainActivity : Activity() {
         addView(backRow())
         addView(ui.label(getString(R.string.g_ai)))
         addView(ui.text(getString(R.string.g_ai_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        // the app's language, and hers (written in both, so it's found whatever the app is in)
-        addView(ui.card(Hud.MANE).apply {
-            addView(ui.label(getString(R.string.settings_lang)))
-            // "Automático", then each language in its own name (a new one: Lang.LANGS + its strings),
-            // three to a row so the names fit
-            val langs = listOf(getString(R.string.lang_auto) to "auto") + Lang.LANGS.map { Lang.name(it) to it }
-            for ((n, row) in langs.chunked(3).withIndex()) {
-                addView(choiceText(row, { Lang.get(this@MainActivity) }, { a, b -> a == b }) {
-                    if (it == Lang.get(this@MainActivity)) return@choiceText
-                    Lang.set(this@MainActivity, it)
-                    postDelayed({ recreate() }, 350)
-                }, ui.block(if (n == 0) 8 else 4))
-            }
-        }, ui.block(16))
-
         // her AI
         addView(ui.card(Hud.GREEN).apply {
             addView(ui.label(getString(R.string.settings_ai)))
@@ -4797,6 +4801,22 @@ class MainActivity : Activity() {
             }, ui.block(12))
             addView(ui.button(getString(R.string.settings_ai_panel) + " ›", Ui.Kind.LINE) { pickAi() }, ui.block(8))
         }, ui.block(16))
+        // the app's language, and hers (written in both, so it's found whatever the app is in)
+        addView(ui.card(Hud.MANE).apply {
+            addView(ui.label(getString(R.string.settings_lang)))
+            addView(ui.text(Lang.name(Lang.current(this@MainActivity)), 13f, Hud.PAPER_2, ui.body), ui.block(4))
+            // "Automático", then each language in its own name (a new one: Lang.LANGS + its strings),
+            // three to a row so the names fit
+            val langs = listOf(getString(R.string.lang_auto) to "auto") + Lang.LANGS.map { Lang.name(it) to it }
+            for ((n, row) in langs.chunked(3).withIndex()) {
+                addView(choiceText(row, { Lang.get(this@MainActivity) }, { a, b -> a == b }) {
+                    if (it == Lang.get(this@MainActivity)) return@choiceText
+                    Lang.set(this@MainActivity, it)
+                    postDelayed({ recreate() }, 350)
+                }, ui.block(if (n == 0) 8 else 4))
+            }
+        }.let { fold(it) }, ui.block(16))
+
 
     }
 
