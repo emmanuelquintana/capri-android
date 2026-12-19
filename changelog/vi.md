@@ -2,6 +2,14 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.17.0
+
+- **✨ Có gì mới**
+- **Ứng dụng rõ ràng hơn:** thanh dưới có 5 nút kèm tên: Chat, Trang chủ, Capri của tôi, Giải trí và Cài đặt.
+- **Trang chủ mới:** nút cấp quyền trực tiếp và thẻ «Khám phá» mỗi ngày giới thiệu một điều Capri đã làm được.
+- **Cài đặt chia 7 mục**, trạng thái từng thứ hiện rõ.
+- **Hướng dẫn mới** giải thích giọng nói, khóa AI và tài khoản từng bước.
+
 ## 1.16.9
 
 - **🛠 Đã sửa lỗi**

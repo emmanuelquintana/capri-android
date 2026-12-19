@@ -2,6 +2,14 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.17.0
+
+- **✨ Neu**
+- **Eine klarere App:** Die untere Leiste hat jetzt 5 beschriftete Tasten: Chat, Start, Mein Capri, Freizeit und Einstellungen.
+- **Neuer Start:** ein direkter Knopf für die Berechtigung und die Karte „Entdecke“, die dir täglich zeigt, was Capri schon kann.
+- **Einstellungen in 7 Bereichen**, mit sichtbarem Status.
+- **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
+
 ## 1.16.9
 
 - **🛠 Behobene Fehler**
