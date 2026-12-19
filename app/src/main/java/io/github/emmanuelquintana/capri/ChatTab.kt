@@ -101,17 +101,20 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         }
         // (1.16.x, Emma: «un botón para añadir nuevas conversaciones en paralelo») always in sight, right next to the selector;
         // it opens an empty conversation (as the list's «Nueva conversación» does) and puts the cursor in the line to write in
-        val newConv = ui.iconText("plus", Hud.YELLOW, 20f).apply {
+        val newConv = ui.iconText("plus", Hud.YELLOW, 28f).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
             contentDescription = a.getString(R.string.conv_new)
             isClickable = true
             setOnClickListener { openConversation(null); if (waiting == null) focusField() }
         }
-        val chips = ui.row().apply { setPadding(ui.dpi(20), 0, ui.dpi(20), ui.dpi(10)) }
-        chips.addView(convChip, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(8) })
-        chips.addView(newConv, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
-        chips.addView(aiChip, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+        // (1.17, Emma: «los dos botones IA y chat uno sobre el otro y el más más grande») two lines: the conversation with its
+        // big «+» and the «⋯», and under it the AI, each as wide as the screen
+        val chips = ui.col().apply { setPadding(ui.dpi(20), 0, ui.dpi(20), ui.dpi(10)) }
+        val line1 = ui.row().apply { gravity = Gravity.CENTER_VERTICAL }
+        line1.addView(convChip, LinearLayout.LayoutParams(0, ui.dpi(48), 1f).apply { rightMargin = ui.dpi(8) })
+        convChip.gravity = Gravity.CENTER_VERTICAL
+        line1.addView(newConv, LinearLayout.LayoutParams(ui.dpi(52), ui.dpi(52)).apply { rightMargin = ui.dpi(8) })
         val more = ui.iconText("more", Hud.YELLOW, 20f).apply {
             gravity = Gravity.CENTER
             background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
@@ -120,7 +123,11 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             ui.pressRow(this)
             setOnClickListener { showMore() }
         }
-        chips.addView(more, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { leftMargin = ui.dpi(8) })
+        line1.addView(more, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)))
+        chips.addView(line1, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        aiChip.maxWidth = Int.MAX_VALUE
+        aiChip.gravity = Gravity.CENTER_VERTICAL
+        chips.addView(aiChip, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(40)).apply { topMargin = ui.dpi(8) })
         root.addView(chips, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         showConv()
         root.addView(View(a).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
