@@ -148,6 +148,7 @@
     <string name="voice_starting">Starting… (is Capri on?)</string>
     <string name="tab_cmds">Commands</string>
     <string name="cmds_intro">What you can ask her, out loud or typed in her chat.</string>
+    <string name="cmds_try">Tap an example to write it in her chat.</string>
     <string-array name="cmds">
         <item>#Talk to her</item>
         <item>Turn it on in Settings → Talk to her. Say “Capri” and what you want; if you only say “Capri”, she listens for a few seconds. All of this also works typed in her chat.</item>

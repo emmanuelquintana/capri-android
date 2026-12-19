@@ -146,6 +146,7 @@
     <string name="voice_starting">起動中…（カプリはオン？）</string>
     <string name="tab_cmds">コマンド</string>
     <string name="cmds_intro">声で、またはチャットに書いて頼めること。</string>
+    <string name="cmds_try">例をタップすると、チャットに入力されます。</string>
     <string-array name="cmds">
         <item>#彼女と話す</item>
         <item>設定 → 彼女と話す でオンに。「カプリ」と言ってから用件を。「カプリ」だけなら数秒間聞いてくれます。全部チャットに書いても使えます。</item>

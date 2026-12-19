@@ -146,6 +146,7 @@
     <string name="voice_starting">Startet… (ist Capri an?)</string>
     <string name="tab_cmds">Befehle</string>
     <string name="cmds_intro">Was du sie fragen kannst, laut oder in ihrem Chat geschrieben.</string>
+    <string name="cmds_try">Tippe auf ein Beispiel, um es in ihren Chat zu schreiben.</string>
     <string-array name="cmds">
         <item>#Mit ihr reden</item>
         <item>Schalte es unter Einstellungen → Mit ihr reden ein. Sag „Capri“ und was du willst; sagst du nur „Capri“, hört sie ein paar Sekunden zu. Das alles funktioniert auch geschrieben in ihrem Chat.</item>
