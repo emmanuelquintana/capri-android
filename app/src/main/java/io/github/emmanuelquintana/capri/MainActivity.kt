@@ -892,6 +892,7 @@ class MainActivity : Activity() {
         // (1.12.2) the language changed while you were away (her own menu): the app in it now
         if (madeIn != null && Lang.get(this) != madeIn) { recreate(); return }
         if (!::ui.isInitialized) return
+        CapriVoice.keepFresh(this) // (1.17) her phrases, current, on their own in the background
         ui.motionLevel = ui.motionFrom(this) // (1.16) ultra ligero / ligero / her animations: how much the app moves
         // back in the app: her service can take the microphone again if her ears are on (Android
         // only lets it while the app is in front)
@@ -2551,7 +2552,7 @@ class MainActivity : Activity() {
             addView(ui.label(getString(title)))
             addView(ui.text(getString(how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             build()
-        }.also { voiceKids += it }
+        }.let { sectionize(it) }.also { voiceKids += it }
         val getPage = kid(R.string.vs_get, R.string.vs_get_how) {
             addView(voiceGetCard().also { voiceSpots["get"] = it }, ui.block(14))
         }
@@ -2566,16 +2567,16 @@ class MainActivity : Activity() {
         inner.addView(ui.card(Hud.MANE).apply {
             addView(ui.label(getString(R.string.vs_sound)))
             val store = Store(this@MainActivity)
-            addView(ui.text(getString(R.string.voice_pitch), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(secHead(getString(R.string.voice_pitch)), ui.block(10))
             addView(choice(listOf(R.string.voice_low to 0.8, R.string.voice_pace_normal to 1.0, R.string.voice_high to 1.3),
                 { store.configNumber("voicePitch", 1.0) }, { a, b -> Math.abs(a - b) < 0.05 }) { CapriSettings.set(this@MainActivity, "voicePitch", it) }, ui.block(6))
-            addView(ui.text(getString(R.string.voice_rate), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(secHead(getString(R.string.voice_rate)), ui.block(14))
             addView(choice(listOf(R.string.voice_slower to 0.85, R.string.voice_pace_normal to 1.0, R.string.voice_faster to 1.2),
                 { store.configNumber("voiceRate", 1.0) }, { a, b -> Math.abs(a - b) < 0.05 }) { CapriSettings.set(this@MainActivity, "voiceRate", it) }, ui.block(6))
             // her accent in the language she speaks (1.9.0): Mexico or Spain, the US or Britain, Brazil or Portugal…
             val lang = Lang.current(this@MainActivity)
             Ears.ACCENTS[lang]?.let { accents ->
-                addView(ui.text(getString(R.string.voice_accent), 14f, Hud.PAPER, ui.head), ui.block(14))
+                addView(secHead(getString(R.string.voice_accent)), ui.block(14))
                 addView(ui.text(getString(R.string.voice_accent_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
                 for (row in accents.chunked(3)) {
                     addView(choiceText(row.map { (tag, label) -> getString(label) to tag },
@@ -2584,7 +2585,7 @@ class MainActivity : Activity() {
             }
             // (1.12.0, community: "aparece otra voz de IA diferente") which of the phone's voices she uses when it's the
             // phone's voice: you hear each one and keep the one closest to her
-            addView(ui.text(getString(R.string.voice_phone), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(secHead(getString(R.string.voice_phone)), ui.block(14))
             addView(ui.text(getString(R.string.voice_phone_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(ui.button(getString(R.string.voice_phone_pick) + " ›", Ui.Kind.LINE) { pickPhoneVoice() }, ui.block(8))
         }, ui.block(14))
@@ -2602,7 +2603,7 @@ class MainActivity : Activity() {
             voiceBtn = ui.button("", Ui.Kind.GREEN) { toggleVoice() }
             addView(voiceBtn, ui.block(12))
             // (1.12.0) her passive ears ("Oye Capri"): their small model, downloaded once per language
-            addView(ui.text(getString(R.string.ears_passive), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(secHead(getString(R.string.ears_passive)), ui.block(16))
             addView(ui.text(getString(R.string.ears_passive_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             passiveState = ui.text("", 12f, Hud.YELLOW, ui.mono)
             addView(passiveState, ui.block(6))
@@ -2612,7 +2613,7 @@ class MainActivity : Activity() {
             }
             addView(passiveBtn, ui.block(8))
             // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
-            addView(ui.text(getString(R.string.neural_ears_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(secHead(getString(R.string.neural_ears_title)), ui.block(16))
             addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             // (on when the flag is on, or while a download runs: it's on for as long as the models are coming)
             addView(choice(listOf(R.string.off to false, R.string.on to true),
@@ -2644,7 +2645,7 @@ class MainActivity : Activity() {
             }
             addView(neuralDelete, ui.block(8))
             // (1.12.0) only your voice: her name in someone else's voice is ignored (VoiceId.kt, with her passive ears)
-            addView(ui.text(getString(R.string.ears_onlyme), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(secHead(getString(R.string.ears_onlyme)), ui.block(16))
             addView(ui.text(getString(R.string.ears_onlyme_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(ui.text(getString(R.string.ears_onlyme_warning), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             val onlyState = ui.text("", 12f, Hud.YELLOW, ui.mono)
@@ -2663,21 +2664,21 @@ class MainActivity : Activity() {
             showOnly()
             choices.add(showOnly)
             // (1.13.0) the same voiceprint on your other phones, through your account (off unless you turn it on)
-            addView(ui.text(getString(R.string.ears_sync), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(secHead(getString(R.string.ears_sync)), ui.block(12))
             addView(ui.text(getString(R.string.ears_sync_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choiceText(listOf(getString(R.string.on) to true, getString(R.string.off) to false),
                 { VoiceId.sync(this@MainActivity) }, { a, b -> a == b }) { VoiceId.setSync(this@MainActivity, it) }, ui.block(6))
             // (1.13.0) which microphone her ears use: automatic, the phone's, or the headset's
-            addView(ui.text(getString(R.string.ears_route), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(secHead(getString(R.string.ears_route)), ui.block(16))
             addView(ui.text(getString(R.string.ears_route_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choiceText(listOf(getString(R.string.ears_route_auto) to "auto", getString(R.string.ears_route_phone) to "phone", getString(R.string.ears_route_headset) to "headset"),
                 { AudioRoutes.route(this@MainActivity) }, { a, b -> a == b }) { AudioRoutes.setRoute(this@MainActivity, it); CapriService.current?.ears?.update() }, ui.block(6))
             // (1.13.0, Emma: "la salida también") where her voice comes out: automatic, the phone's speaker, or the headphones
-            addView(ui.text(getString(R.string.out_route), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(secHead(getString(R.string.out_route)), ui.block(16))
             addView(ui.text(getString(R.string.out_route_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choiceText(listOf(getString(R.string.ears_route_auto) to "auto", getString(R.string.ears_route_phone) to "phone", getString(R.string.ears_route_headset) to "headset"),
                 { AudioRoutes.outRoute(this@MainActivity) }, { a, b -> a == b }) { AudioRoutes.setOutRoute(this@MainActivity, it) }, ui.block(6))
-            addView(ui.text(getString(R.string.talk_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(secHead(getString(R.string.talk_title)), ui.block(16))
             addView(ui.text(getString(R.string.talk_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { Ears.conversation }, { a, b -> a == b }) { on ->
@@ -2685,7 +2686,7 @@ class MainActivity : Activity() {
                 if (on && !Ears.conversation) Toast.makeText(this@MainActivity, R.string.talk_need, Toast.LENGTH_LONG).show()
             }, ui.block(6))
             // (1.13.0, Emma: "proyectar Capri a otra pantalla") her face, big, on a TV or monitor
-            addView(ui.text(getString(R.string.cast_title), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(secHead(getString(R.string.cast_title)), ui.block(16))
             addView(ui.text(getString(R.string.cast_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             lateinit var castBtn: android.widget.TextView
             fun castLabel() = getString(if (CastScreen.active) R.string.cast_stop else R.string.cast_start).uppercase()
@@ -2706,7 +2707,7 @@ class MainActivity : Activity() {
 
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)
-            addView(ui.text(getString(R.string.voice_filter), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(secHead(getString(R.string.voice_filter)), ui.block(16))
             addView(ui.text(getString(R.string.voice_filter_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(ui.text(getString(R.string.voice_filter_warning), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.voice_filter_normal to "normal", R.string.voice_filter_strict to "strict", R.string.voice_filter_strictest to "strictest"),
@@ -2718,11 +2719,11 @@ class MainActivity : Activity() {
                 choices.forEach { it() }
                 Toast.makeText(this@MainActivity, R.string.voice_restored_recommended, Toast.LENGTH_SHORT).show()
             }, ui.block(8))
-            addView(ui.text(getString(R.string.voice_pace), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(secHead(getString(R.string.voice_pace)), ui.block(14))
             addView(choice(listOf(R.string.voice_pace_fast to "fast", R.string.voice_pace_normal to "normal", R.string.voice_pace_slow to "slow"),
                 { store.configString("voicePace") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voicePace", it) }, ui.block(6))
             // (1.14.0) the request after her name, written by Whisper in the cloud with your own key (CloudEar.kt)
-            addView(ui.text(getString(R.string.cloud_ears), 14f, Hud.PAPER, ui.head), ui.block(16))
+            addView(secHead(getString(R.string.cloud_ears)), ui.block(16))
             addView(ui.text(getString(R.string.cloud_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { CloudEar.enabled(this@MainActivity) }, { a, b -> a == b }) { on ->
@@ -2759,20 +2760,20 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.cv_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             val engineState = ui.text(getString(R.string.cv_engine_state), 12f, Hud.PAPER_2, ui.mono)
             addView(engineState, ui.block(8))
-            addView(ui.text(getString(R.string.cv_clips), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(secHead(getString(R.string.cv_clips)), ui.block(12))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { store.configFlag("voiceClips", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voiceClips", it) }, ui.block(6))
             // (V8.5) how she trades fidelity for performance. Every mode only picks among engines that really
             // work here; none switches her identity behind your back (an experimental engine is only used if
             // you choose it yourself, in Custom).
-            addView(ui.text(getString(R.string.cv_mode), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(secHead(getString(R.string.cv_mode)), ui.block(14))
             addView(choice(listOf(R.string.cv_mode_auto to "automatic", R.string.cv_mode_light to "light", R.string.cv_mode_balanced to "balanced"),
                 { store.configString("voiceMode") ?: "automatic" }, { a, b -> a == b }) { setVoiceMode(it) }, ui.block(6))
             addView(choice(listOf(R.string.cv_mode_fidelity to "fidelity", R.string.cv_mode_custom to "custom"),
                 { store.configString("voiceMode") ?: "automatic" }, { a, b -> a == b }) { setVoiceMode(it) }, ui.block(4))
             val why = ui.text("", 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
             addView(why, ui.block(6))
-            addView(ui.text(getString(R.string.cv_answers), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(secHead(getString(R.string.cv_answers)), ui.block(14))
             addView(ui.text(getString(R.string.cv_answers_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.cv_engine_system to "system", R.string.cv_engine_neural to CapriNeural.ID, R.string.cv_engine_text to "text"),
                 { CapriVoice.engine(this@MainActivity) }, { a, b -> a == b }) { pickEngine(it) }.also { voiceSpots["answers"] = it }, ui.block(6))
@@ -2787,10 +2788,10 @@ class MainActivity : Activity() {
             }
             showWhy()
             choices.add(showWhy)
-            addView(ui.text(getString(R.string.cv_volume), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(secHead(getString(R.string.cv_volume)), ui.block(14))
             addView(choice(listOf(R.string.cv_vol_low to 0.5, R.string.cv_vol_mid to 0.8, R.string.cv_vol_high to 1.0),
                 { store.configNumber("voiceClipVolume", 1.0) }, { a, b -> Math.abs(a - b) < 0.05 }) { CapriSettings.set(this@MainActivity, "voiceClipVolume", it) }, ui.block(6))
-            addView(ui.text(getString(R.string.cv_speed), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(secHead(getString(R.string.cv_speed)), ui.block(14))
             addView(choice(listOf(R.string.voice_slower to 0.9, R.string.voice_pace_normal to 1.0, R.string.voice_faster to 1.1),
                 { store.configNumber("voiceClipSpeed", 1.0) }, { a, b -> Math.abs(a - b) < 0.05 }) { CapriSettings.set(this@MainActivity, "voiceClipSpeed", it) }, ui.block(6))
             addView(ui.text(getString(R.string.cv_signature), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
@@ -2798,7 +2799,7 @@ class MainActivity : Activity() {
 
             // (1.11.0) her engines for new answers: each precision added or removed on its own (Emma: "que el usuario
             // pueda eliminar o añadir de nuestras opciones, cada una con mayor o menor fidelidad")
-            addView(ui.text(getString(R.string.cv_engines), 14f, Hud.PAPER, ui.head).also { voiceSpots["engines"] = it }, ui.block(16))
+            addView(secHead(getString(R.string.cv_engines)).also { voiceSpots["engines"] = it }, ui.block(16))
             addView(ui.text(getString(R.string.cv_engines_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(ui.text("", 13f, Hud.YELLOW, ui.mono).apply { visibility = View.GONE; dlViews += this }, ui.block(6))
             addView(ui.text(getString(R.string.voice_auto_space_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
@@ -2884,7 +2885,7 @@ class MainActivity : Activity() {
             }, ui.block(14))
             addView(advanced)
             advanced.apply {
-                addView(ui.text(getString(R.string.cv_neural_title), 14f, Hud.PAPER, ui.head), ui.block(10))
+                addView(secHead(getString(R.string.cv_neural_title)), ui.block(10))
                 addView(ui.text(getString(R.string.cv_neural_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
                 val nState = ui.text("", 12f, Hud.PAPER, ui.mono)
                 addView(nState, ui.block(8))
@@ -2985,12 +2986,12 @@ class MainActivity : Activity() {
             addView(ui.label(getString(R.string.settings_her_voice)))
             val store = Store(this@MainActivity)
             // (1.10.0) her voice on or off: off, she answers in writing only
-            addView(ui.text(getString(R.string.voice_speak), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(secHead(getString(R.string.voice_speak)), ui.block(10))
             addView(ui.text(getString(R.string.voice_speak_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { store.configFlag("speak", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "speak", it) }, ui.block(6))
             // (1.11.7) her chat answers out loud too (chatvoice.js), not only when you talk to her
-            addView(ui.text(getString(R.string.voice_speak_chat), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(secHead(getString(R.string.voice_speak_chat)), ui.block(10))
             addView(ui.text(getString(R.string.voice_speak_chat_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { store.configFlag("speakChat", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "speakChat", it) }, ui.block(6))
@@ -3669,7 +3670,12 @@ class MainActivity : Activity() {
             "news", "funcs", "style" -> { show(tab.indexOf(kind), animate = false); spots[key] }
             "search" -> { show(TAB_NEWS, animate = false); searchBar }
             "settings" -> { show(TAB_SETTINGS, animate = false); entries[name] }
-            "voice" -> { val pg = spotPage[name] ?: voice; if (sub !== pg) openSub(pg, animate = false); voiceSpots[name] }
+            "voice" -> {
+                val pg = spotPage[name] ?: voice
+                if (sub !== pg) openSub(pg, animate = false)
+                // (1.17) the spot may sit in a folded part of the screen: open it before the tour points at it
+                voiceSpots[name]?.also { v -> var up: android.view.ViewParent? = v.parent; while (up != null) { ((up as? View)?.tag as? Fold)?.open?.invoke(); up = up.parent } }
+            }
             else -> null
         }
     }
@@ -4045,28 +4051,22 @@ class MainActivity : Activity() {
     private fun settingsPage() = page {
         addView(ui.label(getString(R.string.tab_settings)))
         addView(ui.text(getString(R.string.set_intro_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-        // (1.17) the four most used, one tap from the top: voice, AI, account, permissions
-        val quick = ui.col()
-        fun quickBtn(title: Int, key: String) = ui.button(getString(title), Ui.Kind.LINE) { openGroup(key) }
-        val q1 = ui.row(); val q2 = ui.row()
-        q1.addView(quickBtn(R.string.settings_voice_screen, "voice"), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(6) })
-        q1.addView(quickBtn(R.string.g_ai, "ai"), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        q2.addView(quickBtn(R.string.settings_personal, "personal"), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(6) })
-        q2.addView(quickBtn(R.string.g_perms, "perms"), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        quick.addView(ui.label(getString(R.string.set_quick), Hud.CYAN))
-        quick.addView(q1, ui.block(8)); quick.addView(q2, ui.block(6))
-        // two switches that change right here, no screen to open: her ears («Oye Capri») and her voice out loud
+        // (1.17) the two things you change most, right here with no screen to open: her ears («Oye Capri») and her voice out loud.
+        // (The rows below already open voice, AI, account and permissions, so no second set of buttons.)
+        val quick = ui.card(Hud.LINE_STRONG)
         fun quickSwitch(label: String, sw: LinearLayout) = ui.row().apply {
             gravity = Gravity.CENTER_VERTICAL
-            addView(ui.text(label, 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            minimumHeight = ui.dpi(48)
+            addView(ui.text(label, 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
             addView(sw, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
         }
         quick.addView(quickSwitch("«Oye Capri»", switchRow(true, false, { Ears.enabled(this@MainActivity) }) { want ->
             if (want != Ears.enabled(this@MainActivity)) toggleVoice()
-        }), ui.block(10))
+        }))
+        quick.addView(View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
         quick.addView(quickSwitch(getString(R.string.voice_speak), switchRow(true, false, { Store(this@MainActivity).configFlag("speak", true) }) {
             CapriSettings.set(this@MainActivity, "speak", it)
-        }), ui.block(2))
+        }))
         addView(quick, ui.block(12))
         // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
         // (1.17) «You» is the profile card, first and unchanged, under its heading
@@ -4109,7 +4109,7 @@ class MainActivity : Activity() {
     private fun settingRow(g: Group): LinearLayout {
         val wrap = ui.col()
         val row = ui.row().apply {
-            minimumHeight = ui.dpi(52)
+            minimumHeight = ui.dpi(56)
             setPadding(0, ui.dpi(8), 0, ui.dpi(8))
             isClickable = true
             isFocusable = true
@@ -4586,7 +4586,7 @@ class MainActivity : Activity() {
         val arrow = ui.text(if (open) "▾" else "▸", 16f, Hud.YELLOW, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) }
         val row = ui.row().apply {
             isClickable = true
-            minimumHeight = ui.dpi(40)
+            minimumHeight = ui.dpi(48)
             addView(head, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
             addView(arrow)
         }
@@ -4598,7 +4598,8 @@ class MainActivity : Activity() {
         }
         set(open)
         body.tag = Fold { set(true) }
-        row.setOnClickListener { set(body.visibility != View.VISIBLE) }
+        row.setOnClickListener { glide(card); set(body.visibility != View.VISIBLE) }
+        ui.pressRow(row)
         card.addView(row)
         card.addView(body, ui.block(8))
         return card
@@ -4703,6 +4704,62 @@ class MainActivity : Activity() {
         val cards = (0 until col.childCount).map { col.getChildAt(it) }.filterIsInstance<LinearLayout>()
             .filter { it.childCount >= 3 && it.getChildAt(0) is TextView && it.background is Hud.Plate }
         if (cards.size >= 3) for (c in cards) fold(c)
+        return page
+    }
+
+    /** (1.17) A heading that opens and closes its part of a long card: sectionize() splits the card at these. */
+    private fun secHead(text: String): TextView = ui.text(text, 14f, Hud.PAPER, ui.head).also { it.tag = "sec" }
+
+    /** (1.17) A soft open/close: the card glides to its new height (nothing when the app's motion is off). */
+    private fun glide(host: ViewGroup) {
+        if (ui.motionLevel <= 0) return
+        android.transition.TransitionManager.beginDelayedTransition(host,
+            android.transition.AutoTransition().setDuration(if (ui.motionLevel > 1) 220L else 120L).setInterpolator(android.view.animation.DecelerateInterpolator(1.6f)))
+    }
+
+    /**
+     * (1.17, Emma: «las sub-pantallas siguen largas») a screen of Ajustes whose one big card holds many settings: it is cut at each
+     * heading made with secHead(). What comes before the first heading stays on top; each part becomes one line (title, arrow) of at
+     * least 48 dp that opens its settings in place; only the first part starts open. A card with fewer than three headings is left alone.
+     */
+    private fun sectionize(page: View): View {
+        val col = (page as? ScrollView)?.getChildAt(0) as? LinearLayout ?: return page
+        for (card in (0 until col.childCount).map { col.getChildAt(it) }.filterIsInstance<LinearLayout>()) {
+            if (card.background !is Hud.Plate) continue
+            val kids = (0 until card.childCount).map { card.getChildAt(it) }
+            if (kids.count { it.tag == "sec" } < 3) continue
+            val params = kids.map { it.layoutParams }
+            card.removeAllViews()
+            var body: LinearLayout? = null
+            var first = true
+            kids.forEachIndexed { i, v ->
+                if (v.tag == "sec") {
+                    val title = v as TextView
+                    val arrow = ui.text("▸", 16f, Hud.YELLOW, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) }
+                    val b = ui.col().apply { visibility = View.GONE }
+                    val head = ui.row().apply {
+                        isClickable = true
+                        minimumHeight = ui.dpi(48)
+                        addView(title, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                        addView(arrow)
+                    }
+                    fun set(on: Boolean) { b.visibility = if (on) View.VISIBLE else View.GONE; arrow.text = if (on) "▾" else "▸" }
+                    head.setOnClickListener { glide(card); set(b.visibility != View.VISIBLE) }
+                    ui.pressRow(head)
+                    b.tag = Fold { set(true) }
+                    // the hairline above each part but the first
+                    if (!first) card.addView(View(this).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)).apply { topMargin = ui.dpi(4) })
+                    card.addView(head, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+                    card.addView(b, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+                    if (first) set(true)
+                    first = false
+                    body = b
+                } else {
+                    val target = body ?: card
+                    target.addView(v, params[i])
+                }
+            }
+        }
         return page
     }
 
