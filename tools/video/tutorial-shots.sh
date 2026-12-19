@@ -25,6 +25,16 @@ dump() {
     adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
     adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+    if grep -q "isn't responding" /tmp/ui.xml 2>/dev/null; then
+      # an Android "isn't responding" box (the emulator's launcher, busy at boot): «Wait», then look again
+      local w; w=$(python3 -c "
+import re
+x=open('/tmp/ui.xml',encoding='utf-8').read()
+m=re.search(r'text=\"Wait\"[^>]*?bounds=\"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]', x)
+print((int(m.group(1))+int(m.group(3)))//2, (int(m.group(2))+int(m.group(4)))//2) if m else print('')")
+      [ -n "$w" ] && adb shell input tap $w && echo "dismissed an ANR box"
+      sleep 3; continue
+    fi
     grep -q '<hierarchy' /tmp/ui.xml 2>/dev/null && return 0
     sleep 2
   done
@@ -71,6 +81,7 @@ PY
 shot() {
   sleep "${2:-2}"
   if ! timeout 20 adb get-state >/dev/null 2>&1; then echo "!!! EL EMULADOR SE CAYÓ antes de $1"; exit 3; fi
+  dump >/dev/null
   adb exec-out screencap -p > "$OUT/$1.png"
   dump; cp /tmp/ui.xml "$OUT/$1.xml" 2>/dev/null || true
   echo "shot $1"
@@ -79,6 +90,9 @@ shot() {
 sub() { adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub "$1" >/dev/null; sleep 5; }
 up() { for i in 1 2 3 4; do adb shell input swipe 500 700 500 1900 150; done; sleep 1; }
 
+# let the emulator settle (its launcher is slow right after boot) and close any system box
+sleep 25
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1
 adb shell pm clear $PKG >/dev/null 2>&1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null
 adb shell cmd locale set-app-locales $PKG --locales "$LOC"
