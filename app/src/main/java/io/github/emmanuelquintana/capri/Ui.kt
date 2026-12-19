@@ -362,6 +362,22 @@ class Ui(private val a: Activity) {
     }
 
     /**
+     * (1.17) a list row's press: a quiet 98% under the finger (no bounce, no tap), back with an ease-out when it lifts.
+     * Rows are touched a lot and in a row, so they answer fast and calm; the HUD buttons keep their springy press().
+     */
+    fun pressRow(v: View) {
+        v.setOnTouchListener { view, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> if (motionLevel > 0) view.animate().scaleX(0.98f).scaleY(0.98f).setDuration(80)
+                    .setInterpolator(DecelerateInterpolator(2f)).start()
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (motionLevel > 0) view.animate().scaleX(1f).scaleY(1f)
+                    .setDuration(160).setInterpolator(DecelerateInterpolator(2f)).start()
+            }
+            false
+        }
+    }
+
+    /**
      * (1.16) a real spring as an interpolator (a damped oscillation that ends at 1): the fluid, alive feel of the app. damping
      * under 1 overshoots a little (0.5 bouncy, 0.8 soft); omega is how fast it rings over the animation's length.
      */

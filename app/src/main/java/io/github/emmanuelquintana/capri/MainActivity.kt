@@ -1089,7 +1089,8 @@ class MainActivity : Activity() {
         }
         addView(startBtn, ui.block(14))
         // (1.17) Tu recap, right under the Start button
-        addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.MAIN) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
+        // (one main button per screen: Iniciar is it; her recap is the second voice, an outline)
+        addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.LINE) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
         // (1.17) Te falta: what is still not set up (her ears, her own AI), each one a tap away; gone when there is nothing
         todoBox = ui.card(Hud.YELLOW)
         addView(todoBox, ui.block(14))
@@ -1162,7 +1163,10 @@ class MainActivity : Activity() {
     /** (1.17) One row of Descubre: its title, one line of how, a chevron; a tap does its action. */
     private fun discoverRow(title: Int, how: Int, act: () -> Unit): LinearLayout = ui.row().apply {
         isClickable = true
+        minimumHeight = ui.dpi(52) // a thumb-sized row
+        gravity = Gravity.CENTER_VERTICAL
         setPadding(0, ui.dpi(6), 0, ui.dpi(6))
+        ui.pressRow(this)
         setOnClickListener { act() }
         val texts = ui.col()
         texts.addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head))
@@ -4116,6 +4120,7 @@ class MainActivity : Activity() {
         texts.addView(how, ui.block(2))
         row.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         row.addView(ui.text("›", 22f, g.color, ui.head).apply { setPadding(ui.dpi(10), 0, 0, 0) })
+        ui.pressRow(row)
         row.setOnClickListener { openSub(g.page) }
         wrap.addView(row)
         // (1.17) the live state for three rows; the others keep their how
