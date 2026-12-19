@@ -262,21 +262,21 @@ class Ui(private val a: Activity) {
         val level = motionLevel
         if (level == 0) { rest(v); return }
         val native = v is ScrollView
-        val span = dp(if (level == 2) 28f else 12f) * (if (fromRight) 1f else -1f)
-        val curve: android.animation.TimeInterpolator = if (level == 2) SPRING_SOFT else DecelerateInterpolator(2f)
+        val span = dp(if (level == 2) 18f else 10f) * (if (fromRight) 1f else -1f) // (1.17) less travel: a page that comes in a little reads smoother than one that flies
+        val curve: android.animation.TimeInterpolator = if (level == 2) SPRING_PAGE else DecelerateInterpolator(2f)
         v.alpha = 0f
         v.translationX = span
-        if (level == 2) { v.scaleX = 0.985f; v.scaleY = 0.985f }
+        if (level == 2) { v.scaleX = 0.99f; v.scaleY = 0.99f }
         if (native) v.setLayerType(View.LAYER_TYPE_HARDWARE, null)
         val anim = ValueAnimator.ofFloat(0f, 1f).apply {
-            duration = if (level == 2) 420 else 170
+            duration = if (level == 2) 320 else 160 // (1.17) under a third of a second: the page is there when the eye arrives
             interpolator = LinearInterpolator()
             addUpdateListener { a ->
                 val t = a.animatedFraction
                 val k = curve.getInterpolation(t)
                 v.translationX = span * (1f - k)
                 v.alpha = minOf(1f, t / 0.4f) // in during the first 40%: the glide shows the page, not a ghost of it
-                if (level == 2) { val s = 0.985f + 0.015f * minOf(1f, k); v.scaleX = s; v.scaleY = s }
+                if (level == 2) { val s = 0.99f + 0.01f * minOf(1f, k); v.scaleX = s; v.scaleY = s }
             }
             addListener(object : android.animation.AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: android.animation.Animator) = leaveEnter(v)
@@ -391,6 +391,7 @@ class Ui(private val a: Activity) {
     }
 
     companion object {
+        val SPRING_PAGE = Spring(0.92f, 14f)   // a page coming in: lands almost without overshoot
         val SPRING_SOFT = Spring(0.78f, 12f)   // pages and blocks: settles with a hint of overshoot
         val SPRING_BOUNCY = Spring(0.5f, 13f)  // a button let go, a tab lifted: a little bounce
         val SPRING_PILL = Spring(0.62f, 12f)   // the bar's yellow capsule travelling between tabs
@@ -459,7 +460,7 @@ class Ui(private val a: Activity) {
         /** The line icons of icons-spec.md: drawn on a 24-unit grid, a thin round stroke, no fill (the help dot aside). */
         private val grid = setOf(
             "camera", "clip", "search", "clapper", "help", "send", "mic", "plus", "close", "check",
-            "pin", "edit", "trash", "folder", "heart", "sparkle", "bell")
+            "pin", "edit", "trash", "folder", "heart", "sparkle", "bell", "more")
 
         override fun draw(c: Canvas) {
             val b = RectF(bounds)
@@ -698,6 +699,11 @@ class Ui(private val a: Activity) {
                     c.drawPath(path, p)
                     poly(c, false, 12f, 18f, 12f, 21f)
                     poly(c, false, 9f, 21f, 15f, 21f)
+                }
+                "more" -> {
+                    p.style = Paint.Style.FILL
+                    c.drawCircle(5f, 12f, 1.7f, p); c.drawCircle(12f, 12f, 1.7f, p); c.drawCircle(19f, 12f, 1.7f, p)
+                    p.style = Paint.Style.STROKE
                 }
                 "plus" -> {
                     poly(c, false, 12f, 5f, 12f, 19f)

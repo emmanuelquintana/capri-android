@@ -55,17 +55,15 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         val root = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL }
         // her, at the top: face, name, how she is
         // (1.15.0) the right side is the campanita's: the buttons here stop before it
-        val head = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(18), ui.dpi(64), ui.dpi(10)) }
+        val head = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(18), ui.dpi(116), ui.dpi(10)) } // (1.17) clear of the search button and the campanita
         headFace = ImageView(a).apply {
             scaleType = ImageView.ScaleType.CENTER_CROP
             background = Hud.Plate(Hud.INK_2, Hud.YELLOW, Hud.MANE, cut = ui.dp(8f), stroke = ui.dp(1.5f), offset = ui.dp(3f))
             setPadding(ui.dpi(3), ui.dpi(3), ui.dpi(6), ui.dpi(6))
             ui.face("grin")?.let { setImageBitmap(it) }
         }
-        // (1.15.2, Emma: «CAPRI» one letter per line) the four buttons are 176 dp wide: on a phone they left the name
-        // almost nothing, so below 480 dp they go to a row of their own and the name, her state and the face keep the room
-        val btns = ui.row()
-        val narrow = a.resources.configuration.screenWidthDp < 480
+        // (1.17, Emma: «que no se vea tan cargada») the header is only her: face, name, how she is. The five tools it used to carry
+        // (camera, file, history, tutorials, help) live in the «⋯» of the row below; the clip beside the line to write in sends a file
         head.addView(headFace, LinearLayout.LayoutParams(ui.dpi(52), ui.dpi(52)))
         head.addView(ui.col().apply {
             setPadding(ui.dpi(12), 0, 0, 0)
@@ -76,58 +74,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             }
             addView(statusLine)
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        // (1.12.0, community: "subir archivos tipo PDF, Word…") a file for her: a PDF, a Word file, a picture, a video,
-        // a song; she opens her chat over your screen and answers about it
-        // (1.13.0, community: "una opción tipo Google Lens para el chat… tomar fotos, traducir") the camera: a picture taken now goes to her
-        // like any other, and she answers about it (what it is, a translation of what it says, how to solve it)
-        btns.addView(ui.iconText("camera", Hud.YELLOW, 20f).apply {
-            gravity = Gravity.CENTER
-            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
-            contentDescription = a.getString(R.string.chat_camera)
-            isClickable = true
-            setOnClickListener { (a as? MainActivity)?.takeForHer() }
-        }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
-        btns.addView(ui.iconText("clip", Hud.YELLOW, 20f).apply {
-            gravity = Gravity.CENTER
-            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
-            contentDescription = a.getString(R.string.chat_attach)
-            isClickable = true
-            setOnClickListener { (a as? MainActivity)?.pickForHer() }
-        }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
-        // (1.12.0, community: "que en el historial de chats pudieras buscar los mensajes, como WhatsApp") your history,
-        // with its search, one tap from her chat
-        btns.addView(ui.iconText("search", Hud.YELLOW, 20f).apply {
-            gravity = Gravity.CENTER
-            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
-            contentDescription = a.getString(R.string.you_chatlog_open)
-            isClickable = true
-            setOnClickListener { PageActivity.open(a, "chatlog") }
-        }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
-        // (1.16.x, Emma: «un botón de tutoriales en la UI principal») her TikTok with the tutorials, one tap from her chat
-        btns.addView(ui.iconText("clapper", Hud.YELLOW, 20f).apply {
-            gravity = Gravity.CENTER
-            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
-            contentDescription = a.getString(R.string.ui16_tutorials_open)
-            isClickable = true
-            setOnClickListener { (a as? MainActivity)?.openTutorials() }
-        }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
-        // what you can ask her (the old «Comandos» tab)
-        btns.addView(ui.iconText("help", Hud.YELLOW, 20f).apply {
-            gravity = Gravity.CENTER
-            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
-            contentDescription = a.getString(R.string.chat_help)
-            isClickable = true
-            setOnClickListener { help() }
-        }, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)))
-        if (narrow) {
-            root.addView(head)
-            root.addView(btns, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
-                leftMargin = ui.dpi(20); bottomMargin = ui.dpi(10)
-            })
-        } else {
-            head.addView(btns)
-            root.addView(head)
-        }
+        root.addView(head)
         // (1.12.0, Emma: "un select para saber si quiere que hable con la IA conectada o local") which AI answers her
         // here (the same one as her bubble chat): tap to pick another of the ones you set up
         aiChip = ui.text("", 11f, Hud.YELLOW, ui.mono).apply {
@@ -165,6 +112,15 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         chips.addView(convChip, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(8) })
         chips.addView(newConv, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { rightMargin = ui.dpi(8) })
         chips.addView(aiChip, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+        val more = ui.iconText("more", Hud.YELLOW, 20f).apply {
+            gravity = Gravity.CENTER
+            background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+            contentDescription = a.getString(R.string.chat_more)
+            isClickable = true
+            ui.pressRow(this)
+            setOnClickListener { showMore() }
+        }
+        chips.addView(more, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)).apply { leftMargin = ui.dpi(8) })
         root.addView(chips, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         showConv()
         root.addView(View(a).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
@@ -191,6 +147,16 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             setPadding(ui.dpi(12), ui.dpi(10), ui.dpi(12), ui.dpi(10))
             setOnEditorActionListener { _, id, _ -> if (id == EditorInfo.IME_ACTION_SEND) { send(); true } else false }
         }
+        // the file for her, one tap from the line to write in (the camera and the rest are in «⋯» up top)
+        val clipBtn = ui.iconText("clip", Hud.YELLOW, 20f).apply {
+            gravity = Gravity.CENTER
+            contentDescription = a.getString(R.string.chat_attach)
+            isClickable = true
+            background = Hud.Plate(Hud.INK, Hud.LINE_STRONG, cut = ui.dp(8f), stroke = ui.dp(1f), offset = 0f)
+            ui.pressRow(this)
+            setOnClickListener { (a as? MainActivity)?.pickForHer() }
+        }
+        input.addView(clipBtn, LinearLayout.LayoutParams(ui.dpi(44), ui.dpi(46)).apply { rightMargin = ui.dpi(8) })
         input.addView(field, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         sendBtn = ui.iconText("send", Hud.INK, 20f).apply {
             gravity = Gravity.CENTER
@@ -309,6 +275,30 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     }
 
     /** (1.17.0) The list: pinned first, then each folder (tap its line to fold it), then the rest. Each row's ⋯ is its menu. */
+    /** (1.17) The chat's tools in one place: camera, file, history, tutorials, help. */
+    private fun showMore() {
+        val dialog = android.app.Dialog(a)
+        fun row(icon: String, label: Int, act: () -> Unit) = ui.row().apply {
+            minimumHeight = ui.dpi(52)
+            gravity = Gravity.CENTER_VERTICAL
+            isClickable = true
+            ui.pressRow(this)
+            addView(ui.iconText(icon, Hud.YELLOW, 20f), LinearLayout.LayoutParams(ui.dpi(28), ui.dpi(28)).apply { rightMargin = ui.dpi(14) })
+            addView(ui.text(a.getString(label), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            setOnClickListener { dialog.dismiss(); act() }
+        }
+        val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
+            addView(ui.label(a.getString(R.string.chat_more)))
+            addView(row("camera", R.string.chat_camera) { (a as? MainActivity)?.takeForHer() }, ui.block(8))
+            addView(row("clip", R.string.chat_attach) { (a as? MainActivity)?.pickForHer() }, ui.block(2))
+            addView(row("search", R.string.you_chatlog_open) { PageActivity.open(a, "chatlog") }, ui.block(2))
+            addView(row("clapper", R.string.ui16_tutorials_open) { (a as? MainActivity)?.openTutorials() }, ui.block(2))
+            addView(row("help", R.string.chat_help) { help() }, ui.block(2))
+            addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(12))
+        }
+        showCard(dialog, card, 0.7)
+    }
+
     private fun pickConversation() {
         val dialog = android.app.Dialog(a)
         val card = ui.card(Hud.GREEN, Hud.MANE).apply {
