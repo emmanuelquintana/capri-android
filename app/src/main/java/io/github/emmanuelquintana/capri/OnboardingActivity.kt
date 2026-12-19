@@ -60,6 +60,7 @@ class OnboardingActivity : Activity() {
         window.statusBarColor = Hud.INK
         window.navigationBarColor = Hud.INK
         ui = Ui(this)
+        ui.motionLevel = ui.motionFrom(this)
         name = CapriSettings.name(this)
 
         val root = FrameLayout(this).apply { background = Hud.Backdrop(ui.dp(3f)) }
@@ -125,7 +126,7 @@ class OnboardingActivity : Activity() {
         back.visibility = if (at > 0) View.VISIBLE else View.GONE
         next.text = getString(if (at == PAGES - 1) R.string.main_start else if (only >= 0) R.string.ai_use else R.string.ob_next).uppercase()
         scroll.scrollTo(0, 0)
-        if (at > 0 && Ui.motionLevel > 0) { // (1.17) each page glides in from the right, not a hard cut
+        if (at > 0 && ui.motionLevel > 0) { // (1.17) each page glides in from the right, not a hard cut
             page.alpha = 0f; page.translationX = ui.dp(20f)
             page.animate().alpha(1f).translationX(0f).setDuration(220).setInterpolator(android.view.animation.DecelerateInterpolator(1.8f)).start()
         } else { page.alpha = 1f; page.translationX = 0f }

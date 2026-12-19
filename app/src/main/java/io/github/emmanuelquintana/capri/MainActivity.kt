@@ -377,7 +377,7 @@ class MainActivity : Activity() {
         window.statusBarColor = Hud.INK
         window.navigationBarColor = Hud.INK
         ui = Ui(this)
-        ui.motionLevel = ui.motionFrom(this) // (1.16) how much the app moves (Ui.motionLevel)
+        ui.motionLevel = ui.motionFrom(this) // (1.16) how much the app moves (ui.motionLevel)
 
         val root = FrameLayout(this).apply { background = Hud.Backdrop(ui.dp(3f)) }
         content = FrameLayout(this)
@@ -1361,7 +1361,7 @@ class MainActivity : Activity() {
         }
         bellDialog = dialog
         dialog.show()
-        if (Ui.motionLevel > 0) { // (1.17) it drops in from the bell: a short rise and fade, not a pop
+        if (ui.motionLevel > 0) { // (1.17) it drops in from the bell: a short rise and fade, not a pop
             pad.alpha = 0f; pad.translationY = -ui.dp(16f)
             pad.animate().alpha(1f).translationY(0f).setDuration(200).setInterpolator(android.view.animation.DecelerateInterpolator(1.8f)).start()
         }
