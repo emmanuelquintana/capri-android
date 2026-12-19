@@ -40,4 +40,6 @@
     <string name="todo_ai_how">Сейчас она использует бесплатный. С твоим ключом отвечает быстрее и лучше.</string>
     <string name="hint_section">Здесь два экрана: %1$s и %2$s. Переключай сверху.</string>
     <string name="set_quick">Самое нужное</string>
+    <string name="todo_account">Сохрани аккаунт</string>
+    <string name="todo_account_how">Войди, и твоя Capri, чаты и наряды сохранятся и появятся на других телефонах.</string>
 </resources>

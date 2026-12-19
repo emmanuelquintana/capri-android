@@ -40,4 +40,6 @@
     <string name="todo_ai_how">Ora usa quella gratis. Con la tua chiave risponde più veloce e meglio.</string>
     <string name="hint_section">Due schermate qui: %1$s e %2$s. Cambia con l\'interruttore in alto.</string>
     <string name="set_quick">I più usati</string>
+    <string name="todo_account">Salva il tuo account</string>
+    <string name="todo_account_how">Accedi: la tua Capri, le chat e i look vengono salvati e ti seguono su altri telefoni.</string>
 </resources>

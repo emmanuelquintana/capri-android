@@ -40,4 +40,6 @@
     <string name="todo_ai_how">今は無料のAIです。自分のキーなら、より速く賢く答えます。</string>
     <string name="hint_section">ここには2つの画面があります：%1$s と %2$s。上のスイッチで切り替え。</string>
     <string name="set_quick">よく使う</string>
+    <string name="todo_account">アカウントを保存</string>
+    <string name="todo_account_how">ログインすると、Capri・チャット・コーデがバックアップされ、他のスマホにも引き継がれます。</string>
 </resources>
