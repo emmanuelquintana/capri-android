@@ -174,7 +174,17 @@ class MainActivity : Activity() {
     private lateinit var chat: ChatTab
     private lateinit var music: MusicTab
 
-    private class Tab(val icon: Ui.Icon, val label: TextView, val button: LinearLayout, val page: View)
+    // (1.17) a page of the 8 tabs (the bar's buttons are in barBtns, see barOf and primaryTab)
+    private class Tab(val page: View)
+
+    // (1.17) one button of the bar: its icon, its label (always shown) and the view that holds them
+    private class BarBtn(val icon: Ui.Icon, val label: TextView, val button: LinearLayout)
+    private val barBtns = ArrayList<BarBtn>()
+    private val sectionViews = ArrayList<TextView>() // (1.17) the two segments of the section switch
+    private var lastMine = TAB_STYLE // (1.17) the last of Mi Capri's two screens (Estilo, Funciones)
+    private var lastFun = TAB_MUSIC // (1.17) the last of Ocio's two screens (Música, Juegos)
+    private lateinit var sectionBar: LinearLayout // (1.17) the section switch under the search
+    private lateinit var searchFab: FrameLayout // (1.17) the round search button of her chat
 
     // (1.11.0) the two screens of Ajustes, over the tabs, with their way back
     private lateinit var personal: View
@@ -246,7 +256,8 @@ class MainActivity : Activity() {
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         tour?.let { it.skip(); return }
-        if (searchField.text.isNotEmpty()) { closeSearch(); return }
+        // (1.17) the search open on her chat (from the round button) closes first, even with nothing typed
+        if (searchField.text.isNotEmpty() || (current == TAB_CHAT && searchBar.visibility == View.VISIBLE)) { closeSearch(); return }
         if (closeSub()) return
         if (current == TAB_CMDS) { show(TAB_NEWS); return }
         @Suppress("DEPRECATION")
@@ -305,8 +316,12 @@ class MainActivity : Activity() {
         // (1.13.0, Emma: "añade hasta arriba un buscador que pueda buscar cualquier cosa de la app") the search sits
         // above every screen; its results replace the screen while you type
         buildSearch()
+        sectionBar = buildSectionBar()
         mainCol = ui.col().apply {
             addView(searchBar, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(sectionBar, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply {
+                setMargins(ui.dpi(20), ui.dpi(6), ui.dpi(20), ui.dpi(6))
+            })
             addView(content, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
             addView(searchPanel, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         }
@@ -358,15 +373,18 @@ class MainActivity : Activity() {
         // tus clases y te cuida deben ser funciones… pon una pantalla nueva en el menú de píldora")
         // (1.13.0, Emma: "elimina del menú comandos… el reproductor ponlo antes de ajustes, ajustes debe estar al final siempre")
         // Comandos left the bar (a button in Novedades opens it); the player sits right before Ajustes
-        val labels = listOf(R.string.tab_chat to "chat", R.string.tab_news to "spark", R.string.tab_games to "pad",
-            R.string.tab_funcs to "moon", R.string.tab_style to "hanger", R.string.tab_music to "music", R.string.tab_settings to "sliders",
-            R.string.tab_cmds to "terminal")
-        for ((i, pair) in labels.withIndex()) {
+        // (1.17, Emma: "la gente no encuentra las opciones") five buttons, each with its name always shown: Chat, Inicio,
+        // Mi Capri (Estilo or Funciones) and Ocio (Música or Juegos) hold two screens each, switched by sectionBar;
+        // the eight pages are all still there (TAB_* constants), only the bar changed. Comandos is not in the bar.
+        val barSpec = listOf(R.string.tab_chat to "chat", R.string.tab_news to "home", R.string.tab_mycapri to "hanger",
+            R.string.tab_fun to "music", R.string.tab_settings to "sliders")
+        for ((i, pair) in barSpec.withIndex()) {
             val (label, kind) = pair
             val icon = Ui.Icon(kind, Hud.PAPER_2)
-            val btn = ui.row().apply {
-                gravity = Gravity.CENTER
-                setPadding(ui.dpi(6), ui.dpi(10), ui.dpi(6), ui.dpi(10))
+            val btn = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+                setPadding(ui.dpi(4), ui.dpi(6), ui.dpi(4), ui.dpi(6))
                 contentDescription = getString(label)
             }
             // (1.16) not clickable: the bar's touch picks the tab (barTouch), so the finger can slide along it.
@@ -379,16 +397,29 @@ class MainActivity : Activity() {
                 }
 
                 override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
-                    if (action == AccessibilityNodeInfo.ACTION_CLICK) { show(i); return true }
+                    if (action == AccessibilityNodeInfo.ACTION_CLICK) { show(primaryTab(i)); return true }
                     return super.performAccessibilityAction(host, action, args)
                 }
             }
-            btn.addView(View(this).apply { background = icon }, LinearLayout.LayoutParams(ui.dpi(20), ui.dpi(20)))
-            val text = ui.text(getString(label), 13f, Hud.PAPER_2, ui.head).apply { setPadding(ui.dpi(8), 0, 0, 0) }
-            btn.addView(text)
-            if (i != TAB_CMDS) bar.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
-            content.addView(pages[i], FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
-            tabs.add(Tab(icon, text, btn, pages[i]))
+            btn.addView(View(this).apply { background = icon }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+            })
+            // (1.17) the label is always shown (the bar used to show only the chosen one's name)
+            val text = ui.text(getString(label), 10.5f, Hud.PAPER_2, ui.head).apply {
+                maxLines = 1
+                gravity = Gravity.CENTER
+                minWidth = ui.dpi(56)
+            }
+            btn.addView(text, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
+                topMargin = ui.dpi(3)
+                gravity = Gravity.CENTER_HORIZONTAL
+            })
+            bar.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            barBtns.add(BarBtn(icon, text, btn))
+        }
+        for (page in pages) {
+            content.addView(page, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+            tabs.add(Tab(page))
         }
         for (sub in groups.map { it.page }) content.addView(sub.apply { visibility = View.GONE }, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         val barParams = FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
@@ -440,6 +471,20 @@ class MainActivity : Activity() {
             topMargin = ui.dpi(8)
             rightMargin = ui.dpi(12)
         })
+        // (1.17) the search from her chat: a round button beside the campanita (her chat has no search bar of its own)
+        searchFab = FrameLayout(this).apply {
+            background = Ui.Pill(Hud.INK, Hud.YELLOW, ui.dp(1.5f))
+            isClickable = true
+            contentDescription = getString(R.string.search_hint)
+            setOnClickListener { openSearchFromChat() }
+            addView(View(this@MainActivity).apply { background = Ui.Icon("search", Hud.YELLOW) },
+                FrameLayout.LayoutParams(ui.dpi(22), ui.dpi(22), Gravity.CENTER))
+            visibility = View.GONE
+        }
+        root.addView(searchFab, FrameLayout.LayoutParams(ui.dpi(44), ui.dpi(44), Gravity.TOP or Gravity.END).apply {
+            topMargin = ui.dpi(8)
+            rightMargin = ui.dpi(12) + ui.dpi(44) + ui.dpi(8) // beside the campanita
+        })
         bellPage = buildBellPage()
         refreshBell()
         shell = root
@@ -473,6 +518,8 @@ class MainActivity : Activity() {
             mainCol.setPadding(0, top, 0, 0)
             (bellBtn.layoutParams as FrameLayout.LayoutParams).topMargin = top + ui.dpi(8) // the campanita under the status bar
             bellBtn.requestLayout()
+            (searchFab.layoutParams as FrameLayout.LayoutParams).topMargin = top + ui.dpi(8) // (1.17) the search button beside it
+            searchFab.requestLayout()
             // (1.11.0) the keyboard up (writing to her): the pill bar steps aside, her chat sits right on it
             val typing = bottom > ui.dpi(160)
             if (top > 0 || bottom > 0) insetsSeen = true
@@ -533,19 +580,48 @@ class MainActivity : Activity() {
         while (closeSub(animate = false)) Unit
         if (searchField.text.isNotEmpty()) searchField.setText("")
         if (current == TAB_MUSIC && i != TAB_MUSIC) music.onHide()
+        if (i == TAB_STYLE || i == TAB_FUNCS) lastMine = i // (1.17) Mi Capri's last screen, for its button
+        if (i == TAB_MUSIC || i == TAB_GAMES) lastFun = i // (1.17) Ocio's last screen, for its button
         val previous = current
         current = i
         searchBar.visibility = if (i == TAB_CHAT || i == TAB_MUSIC) View.GONE else View.VISIBLE // (her chat and the player need the room)
+        searchFab.visibility = if (i == TAB_CHAT) View.VISIBLE else View.GONE // (1.17) her chat has the round search button instead
         hideKeyboard()
         for ((j, t) in tabs.withIndex()) {
-            val on = i == j
+            t.page.visibility = if (i == j) View.VISIBLE else View.GONE
+        }
+        // (1.17) the bar: every button shows its name; the one this tab lies under is ink, the others quiet
+        val slot = barOf(i)
+        for ((k, b) in barBtns.withIndex()) {
+            val on = k == slot
             // (1.16) no capsule on the button any more: the bar's indicator slides to the chosen one (placePill)
-            t.icon.color = if (on) Hud.INK else Hud.PAPER_2
-            t.icon.invalidateSelf()
-            t.label.setTextColor(if (on) Hud.INK else Hud.PAPER_2)
-            // only the chosen one shows its name: the pill stays short on a narrow phone
-            t.label.visibility = if (on) View.VISIBLE else View.GONE
-            t.page.visibility = if (on) View.VISIBLE else View.GONE
+            b.icon.color = if (on) Hud.INK else Hud.PAPER_2
+            b.icon.invalidateSelf()
+            b.label.setTextColor(if (on) Hud.INK else Hud.PAPER_2)
+            b.label.visibility = View.VISIBLE
+        }
+        // (1.17) the section switch: only on Mi Capri and Ocio, with their two screens (it fades in, not in modo ligero)
+        val sectionOn = i == TAB_STYLE || i == TAB_FUNCS || i == TAB_MUSIC || i == TAB_GAMES
+        val sectionWas = sectionBar.visibility == View.VISIBLE
+        sectionBar.animate().cancel()
+        sectionBar.alpha = 1f
+        sectionBar.visibility = if (sectionOn) View.VISIBLE else View.GONE
+        if (sectionOn) {
+            val mine = i == TAB_STYLE || i == TAB_FUNCS
+            val pair = if (mine) listOf(TAB_STYLE to R.string.tab_style, TAB_FUNCS to R.string.tab_funcs) else listOf(TAB_MUSIC to R.string.tab_music, TAB_GAMES to R.string.tab_games)
+            for ((k, v) in sectionViews.withIndex()) {
+                val (tab, name) = pair[k]
+                val on = tab == i
+                v.tag = tab
+                v.text = getString(name).uppercase()
+                v.setTextColor(if (on) Hud.INK else Hud.PAPER_2)
+                v.background = if (on) Hud.Plate(Hud.YELLOW, 0, cut = ui.dp(6f), stroke = 0f, offset = 0f)
+                else Hud.Plate(Hud.INK, Hud.LINE_STRONG, cut = ui.dp(6f), stroke = ui.dp(1f), offset = 0f)
+            }
+            if (!sectionWas && animate && ui.motionLevel > 0) {
+                sectionBar.alpha = 0f
+                sectionBar.animate().alpha(1f).setDuration(220).start()
+            }
         }
         // 1.9.0 ("cuando cambio entre pestañas se traba un poco"): a short smooth slide on the GPU, and
         // the page brought up to date once it's in, not in the middle of it
@@ -554,7 +630,7 @@ class MainActivity : Activity() {
         if (i == TAB_MUSIC) music.onShow()
         // (1.16) the indicator goes to the tab once the labels have settled (the bar's layout); the bolt and the page come in
         // from the side the tab lies on, relative to the one we left
-        pillTo = i
+        pillTo = barOf(i) // (1.17) the indicator goes to the bar button this tab lies under
         pillAnimate = animate
         bar.requestLayout()
         if (animate) {
@@ -567,11 +643,29 @@ class MainActivity : Activity() {
         } else refresh()
     }
 
+    /** (1.17) The bar button a tab lies under: 0 Chat, 1 Inicio, 2 Mi Capri, 3 Ocio, 4 Ajustes. */
+    private fun barOf(tab: Int): Int = when (tab) {
+        TAB_CHAT -> 0
+        TAB_NEWS, TAB_CMDS -> 1
+        TAB_STYLE, TAB_FUNCS -> 2
+        TAB_MUSIC, TAB_GAMES -> 3
+        else -> 4
+    }
+
+    /** (1.17) The tab a bar button opens: Mi Capri and Ocio open the screen they were on last. */
+    private fun primaryTab(slot: Int): Int = when (slot) {
+        0 -> TAB_CHAT
+        1 -> TAB_NEWS
+        2 -> lastMine
+        3 -> lastFun
+        else -> TAB_SETTINGS
+    }
+
     /** (1.16) The indicator goes to the chosen tab's button: a spring that stretches (the leading edge runs a little ahead). */
     private fun placePill() {
         val i = pillTo
         pillTo = -1
-        val b = tabs[i].button
+        val b = barBtns[i].button
         val l = b.left.toFloat()
         val r = b.right.toFloat()
         val t = b.top.toFloat()
@@ -631,7 +725,7 @@ class MainActivity : Activity() {
         }
     }
 
-    /** (1.16) The tab under the finger on the bar: the nearest button to x (the bar's own padding counts as its edge). */
+    /** (1.16, 1.17) The bar button under the finger (its index in the bar): the nearest one to x (the bar's own padding counts as its edge). */
     private fun tabUnder(x: Float): Int {
         var best: View? = null
         var bestD = Float.MAX_VALUE
@@ -640,7 +734,7 @@ class MainActivity : Activity() {
             val d = if (x < b.left) b.left - x else if (x > b.right) x - b.right else 0f
             if (d < bestD) { bestD = d; best = b }
         }
-        return tabs.indexOfFirst { it.button === best }
+        return barBtns.indexOfFirst { it.button === best }
     }
 
     /**
@@ -657,8 +751,9 @@ class MainActivity : Activity() {
                 val pick = if (above) -1 else tabUnder(e.x)
                 dropLift()
                 // (1.16) the tab you're already on, tapped again: back to its top with a glide (no replay of its entrance)
-                if (pick >= 0 && pick == current && sub == null) toTop(pick)
-                else if (pick >= 0) show(pick)
+                // (1.17) Mi Capri or Ocio tapped again while on its other screen: that button's section goes to its top instead
+                if (pick >= 0 && pick == barOf(current) && sub == null) toTop(current)
+                else if (pick >= 0) show(primaryTab(pick))
             }
             MotionEvent.ACTION_CANCEL -> dropLift()
         }
@@ -676,7 +771,7 @@ class MainActivity : Activity() {
         if (t < 0 || t == lifted) return
         if (lifted >= 0) sinkTab(lifted)
         lifted = t
-        val btn = tabs[t].button
+        val btn = barBtns[t].button
         bar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
         val level = ui.motionLevel
         if (level == 0) return // ultra ligero: the tick, nothing moves
@@ -694,9 +789,9 @@ class MainActivity : Activity() {
     }
 
     private fun sinkTab(t: Int) {
-        tabs[t].button.animate().cancel()
+        barBtns[t].button.animate().cancel()
         val level = ui.motionLevel
-        tabs[t].button.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(if (level == 2) 420 else 140)
+        barBtns[t].button.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(if (level == 2) 420 else 140)
             .setInterpolator(if (level == 2) Ui.SPRING_BOUNCY else android.view.animation.DecelerateInterpolator(2f)).start()
     }
 
@@ -3380,7 +3475,7 @@ class MainActivity : Activity() {
         val tab = listOf("chat", "news", "games", "funcs", "style", "music", "settings")
         return when (kind) {
             "bar" -> pill
-            "tab" -> tab.indexOf(name).takeIf { it >= 0 }?.let { show(it, animate = false); tabs[it].button }
+            "tab" -> tab.indexOf(name).takeIf { it >= 0 }?.let { show(it, animate = false); barBtns[barOf(it)].button }
             // (1.13.0) a card or button of a tab: news:cmds, news:store, funcs:scan, style:store, search
             "news", "funcs", "style" -> { show(tab.indexOf(kind), animate = false); spots[key] }
             "search" -> { show(TAB_NEWS, animate = false); searchBar }
@@ -4089,6 +4184,35 @@ class MainActivity : Activity() {
         searchField.setText("")
         searchField.clearFocus()
         hideKeyboard()
+        // (1.17) on her chat (and the player) the bar goes away again, and her chat gets its round button back
+        if (current == TAB_CHAT || current == TAB_MUSIC) searchBar.visibility = View.GONE
+        searchFab.visibility = if (current == TAB_CHAT) View.VISIBLE else View.GONE
+    }
+
+    /** (1.17) The round search button of her chat: the search bar comes down and takes the keyboard. */
+    private fun openSearchFromChat() {
+        searchBar.visibility = View.VISIBLE
+        searchFab.visibility = View.GONE
+        searchField.requestFocus()
+        val imm = getSystemService(InputMethodManager::class.java)
+        imm?.showSoftInput(searchField, InputMethodManager.SHOW_IMPLICIT)
+    }
+
+    /** (1.17) The section switch: two equal segments (Mi Capri: Estilo, Funciones; Ocio: Música, Juegos), shown by show(). */
+    private fun buildSectionBar(): LinearLayout {
+        val row = ui.row()
+        for (k in 0 until 2) {
+            val seg = ui.text("", 12f, Hud.PAPER_2, ui.mono).apply {
+                gravity = Gravity.CENTER
+                letterSpacing = 0.04f
+                isClickable = true
+                setPadding(ui.dpi(8), ui.dpi(8), ui.dpi(8), ui.dpi(8))
+                setOnClickListener { v -> show(v.tag as Int) }
+            }
+            sectionViews.add(seg)
+            row.addView(seg, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(4) })
+        }
+        return row
     }
 
     /** Takes you to what a result is: its screen, its folded card opened, scrolled to. */
