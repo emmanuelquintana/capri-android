@@ -714,6 +714,7 @@
     <string name="cv_test_speakoff">Ihre Stimme ist aus (Ihre Stimme › An).</string>
     <string name="cv_test_muted">Deine Medienlautstärke steht auf 0: Dreh sie auf und versuch es nochmal.</string>
     <string name="vt_open">Wie gebe ich ihr ihre Stimme?</string>
+    <string name="vt_open_short">Ihre Stimme ›</string>
     <string name="ears_passive">Passives Zuhören („Hey Capri“)</string>
     <string name="ears_passive_how">Ein kleines Modell auf deinem Handy hört nur auf ihren Namen: keine Pieptöne, kein Mikrofon, das ständig an- und ausgeht. Es wird einmal pro Sprache (etwa 40 MB) über WLAN geladen.</string>
     <string name="ears_passive_ready">Bereit: Sie hört im Hintergrund zu.</string>
@@ -884,6 +885,8 @@
     <string name="ai_keys_forget">Diese Schlüssel vergessen</string>
     <string name="tab_funcs">Funktionen</string>
     <string name="funcs_intro">Was sie jeden Tag für dich tut: sie schläft mit dir, erinnert dich an Kurse und kümmert sich um dich.</string>
+    <string name="funcs_group_day">Dein Tag</string>
+    <string name="funcs_group_care">Fürsorge</string>
     <string name="g_screen">Bildschirm</string>
     <string name="g_screen_how">Was sie auf deinem Bildschirm sieht, und ihre Pille neben der Uhr.</string>
     <string name="g_modes_only">Modi</string>

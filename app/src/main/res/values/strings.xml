@@ -726,6 +726,7 @@
     <string name="cv_test_speakoff">Her voice is off (Her voice › On).</string>
     <string name="cv_test_muted">Your media volume is at 0: turn it up and try again.</string>
     <string name="vt_open">How do I give her her voice?</string>
+    <string name="vt_open_short">Her voice ›</string>
     <string name="ears_passive">Passive listening (\"Hey Capri\")</string>
     <string name="ears_passive_how">A small model on your phone listens only for her name: no beeps, no mic switching on and off. It downloads once per language (about 40 MB), on Wi-Fi.</string>
     <string name="ears_passive_ready">Ready: she listens in the background.</string>
@@ -896,6 +897,8 @@
     <string name="ai_keys_forget">Forget these keys</string>
     <string name="tab_funcs">Functions</string>
     <string name="funcs_intro">What she does for you every day: she sleeps with you, reminds you of your classes and looks after you.</string>
+    <string name="funcs_group_day">Your day</string>
+    <string name="funcs_group_care">Care</string>
     <string name="g_screen">Screen</string>
     <string name="g_screen_how">What she sees on your screen, and her pill by the clock.</string>
     <string name="g_modes_only">Modes</string>

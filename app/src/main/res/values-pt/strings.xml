@@ -725,6 +725,7 @@
     <string name="cv_test_speakoff">A voz dela está desligada (Voz dela › Ativado).</string>
     <string name="cv_test_muted">Seu volume de mídia está em 0: aumente e tente de novo.</string>
     <string name="vt_open">Como coloco a voz dela?</string>
+    <string name="vt_open_short">A voz dela ›</string>
     <string name="ears_passive">Escuta passiva («Ei Capri»)</string>
     <string name="ears_passive_how">Um modelo pequeno no seu celular escuta só o nome dela: sem bipes e sem o microfone ligando e desligando. Baixa uma vez por idioma (uns 40 MB), no Wi-Fi.</string>
     <string name="ears_passive_ready">Pronta: ela te escuta em segundo plano.</string>
@@ -895,6 +896,8 @@
     <string name="ai_keys_forget">Esquecer estas chaves</string>
     <string name="tab_funcs">Funções</string>
     <string name="funcs_intro">O que ela faz por você todo dia: dorme com você, lembra suas aulas e cuida de você.</string>
+    <string name="funcs_group_day">Seu dia</string>
+    <string name="funcs_group_care">Cuidados</string>
     <string name="g_screen">Tela</string>
     <string name="g_screen_how">O que ela vê na sua tela e a pílula dela perto do relógio.</string>
     <string name="g_modes_only">Modos</string>
