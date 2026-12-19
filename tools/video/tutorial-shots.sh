@@ -75,7 +75,8 @@ shot() {
   dump; cp /tmp/ui.xml "$OUT/$1.xml" 2>/dev/null || true
   echo "shot $1"
 }
-sub() { adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub "$1" >/dev/null; sleep 4; }
+# a fresh start each time, so no offer, dialog or tour from before is left on top
+sub() { adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub "$1" >/dev/null; sleep 5; }
 up() { for i in 1 2 3 4; do adb shell input swipe 500 700 500 1900 150; done; sleep 1; }
 
 adb shell pm clear $PKG >/dev/null 2>&1
@@ -114,6 +115,8 @@ sleep 3
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
 tap "$(S main_start)"
 sleep 5
+# (the one-time offer of her voice shows now: it is marked as shown, so a fresh start goes without it)
+adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity --ei tab 6 >/dev/null
 shot 10-settings 5
 sub ai
