@@ -2,6 +2,22 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.16.9
+
+- **🛠 Đã sửa lỗi**
+- **AI miễn phí không còn báo «quá bận» vô cớ:** khi một mô hình miễn phí bị đầy, nó coi cả dịch vụ là bận. Giờ nó thử ngay các mô hình miễn phí khác trước khi bỏ cuộc.
+
+## 1.16.8
+
+- **🛠 Đã sửa lỗi**
+- **Hết báo «khóa không dùng được» vô cớ:** AI quá tải hoặc hết lượt không còn bị nhầm là khóa sai. Và nếu khóa của bạn thật sự lỗi, Capri sẽ trả lời bằng các AI khác của bạn hoặc AI miễn phí và báo cho bạn, thay vì im lặng.
+- **Nghe qua đám mây với Gemini và Mistral:** trong cài đặt giọng nói, «Nghe rõ hơn» giờ cũng dùng được với khóa Gemini (miễn phí) hoặc Mistral, ngoài Groq và OpenAI. Nếu một dịch vụ hết lượt hoặc lỗi, dịch vụ tiếp theo sẽ thay thế mà không bắt bạn chờ.
+
+## 1.16.7
+
+- **🛠 Đã sửa lỗi**
+- **Cô ấy nghe bạn lại khi không có Wi-Fi:** tính năng nghe thầm lặng (không tiếng bíp) giờ cũng được cài qua dữ liệu di động khi điện thoại không có bộ nhận dạng khác hoặc bộ của nó cứ khởi động lại. Trước đây cô ấy có thể bị điếc hoặc bíp khi bật và tắt micro.
+
 ## 1.16.6
 
 - **🛠 Đã sửa lỗi**

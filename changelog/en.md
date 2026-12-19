@@ -2,6 +2,22 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.16.9
+
+- **🛠 Bugs fixed**
+- **The free AI no longer says «too busy» for nothing:** when one of its free models was full, it treated the whole service as busy. Now it tries the other free models right away before giving up.
+
+## 1.16.8
+
+- **🛠 Bugs fixed**
+- **No more «the key doesn't work» for no reason:** a busy or rate-limited AI is no longer mistaken for a bad key. And if your key really fails, Capri answers with your other AIs or the free AI and tells you, instead of going quiet.
+- **Cloud hearing with Gemini and Mistral:** in voice settings, «Sharper hearing» now also works with your Gemini (free) or Mistral key, besides Groq and OpenAI. If a service hits its limit or fails, the next one takes over without making you wait.
+
+## 1.16.7
+
+- **🛠 Bugs fixed**
+- **She hears you again without Wi-Fi:** her quiet listening (no beeps) now also installs over mobile data when your phone has no other recognizer or its own keeps restarting. Before, she could go deaf or beep as the microphone turned on and off.
+
 ## 1.16.6
 
 - **🛠 Bugs fixed**

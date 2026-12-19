@@ -2,6 +2,22 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.16.9
+
+- **🛠 Erros corrigidos**
+- **A IA grátis não diz mais «muito ocupada» à toa:** quando um dos modelos grátis estava cheio, ela dava o serviço todo como ocupado. Agora tenta logo os outros modelos grátis antes de desistir.
+
+## 1.16.8
+
+- **🛠 Erros corrigidos**
+- **Chega de «a chave não funciona» sem motivo:** uma IA lotada ou com limite não é mais confundida com chave ruim. E se a sua chave realmente falhar, a Capri responde com suas outras IAs ou com a IA grátis e avisa, em vez de ficar calada.
+- **Audição na nuvem com Gemini e Mistral:** nos ajustes de voz, «Audição mais fina» agora também funciona com a sua chave do Gemini (grátis) ou da Mistral, além de Groq e OpenAI. Se um serviço chegar ao limite ou falhar, o próximo assume sem você esperar.
+
+## 1.16.7
+
+- **🛠 Erros corrigidos**
+- **Ela volta a te ouvir sem Wi-Fi:** a escuta silenciosa (sem bipes) agora também é instalada com dados móveis quando o telefone não tem outro reconhecedor ou o dele reinicia toda hora. Antes ela podia ficar surda ou apitar ao ligar e desligar o microfone.
+
 ## 1.16.6
 
 - **🛠 Erros corrigidos**

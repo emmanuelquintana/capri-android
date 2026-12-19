@@ -2,6 +2,22 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.16.9
+
+- **🛠 Behobene Fehler**
+- **Die kostenlose KI sagt nicht mehr grundlos «zu beschäftigt»:** War eines ihrer Gratis-Modelle voll, galt der ganze Dienst als belegt. Jetzt probiert sie sofort die anderen Gratis-Modelle, bevor sie aufgibt.
+
+## 1.16.8
+
+- **🛠 Behobene Fehler**
+- **Kein „Schlüssel funktioniert nicht“ mehr ohne Grund:** Eine überlastete oder begrenzte KI wird nicht mehr mit einem falschen Schlüssel verwechselt. Und wenn dein Schlüssel wirklich ausfällt, antwortet Capri mit deinen anderen KIs oder der kostenlosen KI und sagt es dir, statt zu schweigen.
+- **Cloud-Gehör mit Gemini und Mistral:** In den Spracheinstellungen funktioniert „Schärferes Gehör“ jetzt auch mit deinem Gemini- (kostenlos) oder Mistral-Schlüssel, zusätzlich zu Groq und OpenAI. Erreicht ein Dienst sein Limit oder fällt aus, übernimmt der nächste ohne Wartezeit.
+
+## 1.16.7
+
+- **🛠 Fehler behoben**
+- **Sie hört dich wieder ohne WLAN:** Ihr leises Zuhören (ohne Pieptöne) wird jetzt auch über mobile Daten installiert, wenn dein Handy keine andere Erkennung hat oder sie ständig neu startet. Vorher konnte sie taub werden oder beim Ein- und Ausschalten des Mikrofons piepen.
+
 ## 1.16.6
 
 - **🛠 Fehler behoben**

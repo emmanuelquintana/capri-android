@@ -101,7 +101,7 @@
     <string name="ob_done_line">Alles bereit, %1$s. Wir sehen uns über deinen Apps.</string>
     <string name="ob_done_how">Drück lange auf mich für mein Menü, zieh mich, um mich zu werfen, und streichle mich mit zwei Fingern.</string>
     <string name="ob_need_overlay">Lass sie zuerst über anderen Apps erscheinen.</string>
-    <string name="tab_news">Neues</string>
+    <string name="tab_news">Start</string>
     <string name="tab_perms">Berechtigungen</string>
     <string name="tab_community">Community</string>
     <string name="tab_settings">Einstellungen</string>
@@ -252,7 +252,7 @@
     <string name="settings_look_now">Jetzt auf meinen Bildschirm schauen</string>
     <string name="settings_look_live_on">Live zuschauen</string>
     <string name="settings_look_live_off">Live-Zuschauen beenden</string>
-    <string name="settings_need_on">Starte zuerst Capri (unter Neues).</string>
+    <string name="settings_need_on">Starte zuerst Capri (unter Start).</string>
     <string name="settings_memory">Was sie über dich weiß</string>
     <string name="settings_memory_how">Nach einem Chat notiert Capri, was wichtig ist (was du magst, die Leute, von denen du erzählst, was bei dir los ist), damit sie es beim nächsten Mal weiß. Es bleibt nur auf diesem Handy; zum Notieren fragt sie ihre KI einmal pro Chat.</string>
     <string name="settings_memory_none">Sie weiß noch nichts. Chatte eine Weile mit ihr.</string>
@@ -284,8 +284,8 @@
     <string name="voice_pace_normal">Normal</string>
     <string name="voice_pace_slow">Langsam</string>
     <string name="cloud_ears">Schärferes Gehör mit deinem eigenen Schlüssel</string>
-    <string name="cloud_ears_how">Nach ihrem Namen schreibt ein Whisper-Modell in der Cloud auf, was du sagst – viel genauer als das kleine Modell im Handy. Es nutzt deinen Groq-Schlüssel (kostenlos) oder deinen OpenAI-Schlüssel aus ihrer KI-Einrichtung. Nur der Ton dieser einen Bitte wird gesendet, und nur nach ihrem Namen; das passive Zuhören verlässt nie das Handy. Aus: alles bleibt auf dem Handy (oder beim Erkenner des Handys).</string>
-    <string name="cloud_ears_nokey">Speichere zuerst einen Groq- oder OpenAI-Schlüssel in ihrer KI-Einrichtung.</string>
+    <string name="cloud_ears_how">Nach ihrem Namen schreibt ein Whisper-Modell in der Cloud auf, was du sagst – viel genauer als das kleine Modell im Handy. Es nutzt deinen Groq-Schlüssel (kostenlos), OpenAI-, Mistral- oder Gemini-Schlüssel (kostenlos) aus ihrer KI-Einrichtung. Nur der Ton dieser einen Bitte wird gesendet, und nur nach ihrem Namen; das passive Zuhören verlässt nie das Handy. Aus: alles bleibt auf dem Handy (oder beim Erkenner des Handys).</string>
+    <string name="cloud_ears_nokey">Speichere zuerst einen Groq-, OpenAI-, Mistral- oder Gemini-Schlüssel in ihrer KI-Einrichtung.</string>
     <string name="neural_ears_title">Neuronales Gehör (optional)</string>
     <string name="neural_ears_how">Ein genaueres Gehör, das auf deinem Telefon läuft. Es ist ein optionaler Download von etwa 670 MB, der NICHT in der App enthalten ist: Du wählst ihn hier, und er wird nur über WLAN geladen, außer du drückst den Knopf. Es hört und versteht auf dem Telefon; nichts wird nach außen geschickt. Auf Spanisch und Englisch.</string>
     <string name="neural_ears_ready">Installiert: sie hört mit dem neuronalen Gehör.</string>
@@ -1028,7 +1028,7 @@
     <string name="xmas_title">Weihnachtsmodus</string>
     <string name="xmas_how">Fallender Schnee, Lichterkette und ihre Weihnachtssprüche. Optional: aus, bis du ihn einschaltest. Steht still, wenn du ihre Animationen ausgeschaltet hast oder der Energiesparmodus an ist.</string>
     <string name="xmas_ask_title">Willst du den Weihnachtsmodus aktivieren?</string>
-    <string name="xmas_ask_how">Schneeflocken, Lichter und Weihnachtssprüche von ihr. Du kannst es jederzeit unter Einstellungen › Sie ändern.</string>
+    <string name="xmas_ask_how">Schneeflocken, Lichter und Weihnachtssprüche von ihr. Du kannst es jederzeit unter Einstellungen › Capri auf deinem Bildschirm ändern.</string>
     <string name="xmas_yes">Ja, aktivieren</string>
     <string name="xmas_no">Nein, danke</string>
     <!-- (1.13.0) Ajustes › Reproductor -->
@@ -1238,7 +1238,7 @@
     <string name="recap_card_head">Dein Recap</string>
     <string name="recap_card_how">Sieh dir deine Zeit mit Capri an und teile sie.</string>
     <string name="recap_ask_title">Willst du dein Recap sehen?</string>
-    <string name="recap_ask_how">Dein Jahr mit Capri in Folien zum Teilen. Du kannst es jederzeit unter Neuigkeiten wieder ansehen.</string>
+    <string name="recap_ask_how">Dein Jahr mit Capri in Folien zum Teilen. Du kannst es jederzeit unter Start wieder ansehen.</string>
     <string name="recap_yes">Ja, zeig es mir</string>
     <string name="recap_open_button">Mein Recap ansehen ›</string>
     <string name="recap_top_button">Dein Recap ›</string>

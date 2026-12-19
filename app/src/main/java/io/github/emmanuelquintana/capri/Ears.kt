@@ -442,7 +442,7 @@ class Ears(private val service: CapriService) {
         }
         // (its model downloaded on Wi-Fi, once: until then, the old way)
         // (1.12.0) and on any network when the phone's own recognizer keeps failing here: her passive ears are the sure way
-        if (!passive.broken) WakeWord.Models.fetch(service, base, anyNetwork = failures >= 3 || service.getSystemService(AudioManager::class.java)?.isMusicActive == true) { if (it == null && wanted && !speaking && !listening) { passive.stop(); next(500) } }
+        if (!passive.broken) WakeWord.Models.fetch(service, base, anyNetwork = failures >= 3 || segmented == false || !onDeviceOk() || service.getSystemService(AudioManager::class.java)?.isMusicActive == true) { if (it == null && wanted && !speaking && !listening) { passive.stop(); next(500) } }
         if (!passive.idle()) return next(150) // (the recognizer only once her passive ears let go of the mic: else "error 5")
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(service) }.getOrDefault(false)) {
             status = if (passive.broken) "norecognizer" else "needmodel"
@@ -497,6 +497,11 @@ class Ears(private val service: CapriService) {
             failed(SpeechRecognizer.ERROR_CLIENT)
         }
     }
+
+    // (1.16.8, «no escucha» / «pitido»: with no on-device recognizer, or one that restarts (and beeps) every few seconds,
+    // her passive ears' small model is the only quiet way: it comes down on mobile data too, never leaving her deaf)
+    private fun onDeviceOk() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+        runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(service) }.getOrDefault(false)
 
     // a long session about to end on its own: her beep as it closes
     private val hushEnd = Runnable { if (listening && longNow) hush(4000L) }

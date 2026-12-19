@@ -1,4 +1,4 @@
-// (1.12.0, community: "que a Capri possa falar as notícias do dia, tipo um Jarvis do Tony Stark") "Capri, ¿qué
+// (1.12.0, community: "que a Capri possa falar as notícias do dia, tipo assistente de filme") "Capri, ¿qué
 // noticias hay?": the day's top headlines from Google News, in your language and country, said by her. Only the
 // headlines' list is asked for (no account, nothing of yours sent); a tap on her panel opens the full page.
 //

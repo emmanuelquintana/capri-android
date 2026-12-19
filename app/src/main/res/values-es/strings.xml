@@ -101,7 +101,7 @@
     <string name="ob_done_line">Todo listo, %1$s. Nos vemos encima de tus apps.</string>
     <string name="ob_done_how">Mantén pulsado sobre mí para abrir mi menú, arrástrame para lanzarme y acaríciame con dos dedos.</string>
     <string name="ob_need_overlay">Primero dale el permiso de mostrarse sobre otras apps.</string>
-    <string name="tab_news">Novedades</string>
+    <string name="tab_news">Inicio</string>
     <string name="tab_perms">Permisos</string>
     <string name="tab_community">Comunidad</string>
     <string name="tab_settings">Ajustes</string>
@@ -253,7 +253,7 @@
     <string name="settings_look_now">Mira mi pantalla ahora</string>
     <string name="settings_look_live_on">Ver en vivo</string>
     <string name="settings_look_live_off">Dejar de ver en vivo</string>
-    <string name="settings_need_on">Primero enciende a Capri (en Novedades).</string>
+    <string name="settings_need_on">Primero enciende a Capri (en Inicio).</string>
     <string name="settings_memory">Lo que recuerda de ti</string>
     <string name="settings_memory_how">Después de una charla, Capri apunta lo importante (lo que te gusta, la gente de la que hablas, lo que te pasa) para acordarse la próxima vez. Se queda solo en este teléfono; para apuntarlo le pregunta a su IA una vez por charla.</string>
     <string name="settings_memory_none">Aún no recuerda nada. Charla con ella un rato.</string>
@@ -285,8 +285,8 @@
     <string name="voice_pace_normal">Normal</string>
     <string name="voice_pace_slow">Pausado</string>
     <string name="cloud_ears">Oído más fino con tu propia clave</string>
-    <string name="cloud_ears_how">Después de decir su nombre, lo que le pides lo escribe un modelo Whisper en la nube, mucho más preciso que el pequeño del teléfono. Usa tu clave de Groq (gratis) o de OpenAI, guardada en la IA de Capri. Solo se envía el sonido de esa petición, y solo después de su nombre; su escucha pasiva nunca sale del teléfono. Apagado: todo se queda en el teléfono (o en el reconocedor del propio teléfono).</string>
-    <string name="cloud_ears_nokey">Primero guarda una clave de Groq o de OpenAI en la IA de Capri.</string>
+    <string name="cloud_ears_how">Después de decir su nombre, lo que le pides lo escribe un modelo Whisper en la nube, mucho más preciso que el pequeño del teléfono. Usa tu clave de Groq (gratis), OpenAI, Mistral o Gemini (gratis), guardada en la IA de Capri. Solo se envía el sonido de esa petición, y solo después de su nombre; su escucha pasiva nunca sale del teléfono. Apagado: todo se queda en el teléfono (o en el reconocedor del propio teléfono).</string>
+    <string name="cloud_ears_nokey">Primero guarda una clave de Groq, OpenAI, Mistral o Gemini en la IA de Capri.</string>
     <string name="neural_ears_title">Oído neuronal (opcional)</string>
     <string name="neural_ears_how">Un oído más preciso que funciona en tu teléfono. Es una descarga opcional de unos 670 MB que NO viene en la app: la eliges aquí, y solo se baja por Wi-Fi salvo que pulses el botón. Escucha y entiende en el teléfono; no se envía nada fuera. En español y en inglés.</string>
     <string name="neural_ears_ready">Instalado: ella oye con el oído neuronal.</string>
@@ -1039,7 +1039,7 @@
     <string name="xmas_title">Modo Navidad</string>
     <string name="xmas_how">Copos de nieve cayendo, lucecitas y sus frases navideñas. Es opcional: apagado hasta que lo enciendas. Se queda quieto si apagaste sus animaciones o tienes el ahorro de batería.</string>
     <string name="xmas_ask_title">¿Quieres activar el modo Navidad?</string>
-    <string name="xmas_ask_how">Copos de nieve, lucecitas y frases navideñas de ella. Lo puedes cambiar cuando quieras en Ajustes › Ella.</string>
+    <string name="xmas_ask_how">Copos de nieve, lucecitas y frases navideñas de ella. Lo puedes cambiar cuando quieras en Ajustes › Capri en tu pantalla.</string>
     <string name="xmas_yes">Sí, activar</string>
     <string name="xmas_no">No, gracias</string>
     <!-- (1.13.0) Ajustes › Reproductor -->
@@ -1263,7 +1263,7 @@
     <string name="recap_card_head">Tu recap</string>
     <string name="recap_card_how">Mira tu tiempo con Capri y compártelo.</string>
     <string name="recap_ask_title">¿Quieres ver tu recap?</string>
-    <string name="recap_ask_how">Tu año con Capri en diapositivas para compartir. Puedes volver a verlo cuando quieras, en Novedades.</string>
+    <string name="recap_ask_how">Tu año con Capri en diapositivas para compartir. Puedes volver a verlo cuando quieras, en Inicio.</string>
     <string name="recap_yes">Sí, verlo</string>
     <string name="recap_open_button">Ver mi recap ›</string>
     <string name="recap_top_button">Tu recap ›</string>

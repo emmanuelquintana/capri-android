@@ -101,7 +101,7 @@
     <string name="ob_done_line">準備完了、%1$s。アプリの上で会おうね。</string>
     <string name="ob_done_how">長押しでメニュー、ドラッグで投げる、2本指でなでてね。</string>
     <string name="ob_need_overlay">まず他のアプリの上に表示できるようにして。</string>
-    <string name="tab_news">新着</string>
+    <string name="tab_news">ホーム</string>
     <string name="tab_perms">権限</string>
     <string name="tab_community">コミュニティ</string>
     <string name="tab_settings">設定</string>
@@ -251,7 +251,7 @@
     <string name="settings_look_now">今すぐ画面を見て</string>
     <string name="settings_look_live_on">ライブで見る</string>
     <string name="settings_look_live_off">ライブをやめる</string>
-    <string name="settings_need_on">先にカプリを起動してください（新着から）。</string>
+    <string name="settings_need_on">先にカプリを起動してください（ホームから）。</string>
     <string name="settings_memory">あなたについて覚えていること</string>
     <string name="settings_memory_how">チャットのあと、カプリは大事なこと（好きなもの、話に出てくる人、あなたの近況）をメモして次回に覚えています。このスマホにだけ保存され、メモするためにチャットごとに一度AIに尋ねます。</string>
     <string name="settings_memory_none">まだ何も覚えていません。しばらくおしゃべりしてみて。</string>
@@ -283,8 +283,8 @@
     <string name="voice_pace_normal">普通</string>
     <string name="voice_pace_slow">ゆっくり</string>
     <string name="cloud_ears">自分のキーでもっと正確に聞き取る</string>
-    <string name="cloud_ears_how">名前を呼んだ後のお願いは、クラウドのWhisperモデルが文字にします。スマホの小さなモデルよりずっと正確です。AI設定に保存したGroq（無料）またはOpenAIのキーを使います。送られるのはそのお願いの音声だけで、名前を呼んだ後に限ります。常時待機の聞き取りはスマホの外に出ません。オフ：すべてスマホの中（またはスマホ自身の音声認識）。</string>
-    <string name="cloud_ears_nokey">先にAI設定でGroqまたはOpenAIのキーを保存してね。</string>
+    <string name="cloud_ears_how">名前を呼んだ後のお願いは、クラウドのWhisperモデルが文字にします。スマホの小さなモデルよりずっと正確です。AI設定に保存したGroq（無料）、OpenAI、Mistral、またはGemini（無料）のキーを使います。送られるのはそのお願いの音声だけで、名前を呼んだ後に限ります。常時待機の聞き取りはスマホの外に出ません。オフ：すべてスマホの中（またはスマホ自身の音声認識）。</string>
+    <string name="cloud_ears_nokey">先にAI設定でGroq、OpenAI、Mistral、またはGeminiのキーを保存してね。</string>
     <string name="neural_ears_title">ニューラル耳（任意）</string>
     <string name="neural_ears_how">スマホの中で動く、より正確な耳です。約670MBの任意ダウンロードで、アプリには入っていません。ここで選んだ場合のみ、ボタンを押さない限りWi-Fi経由で取得します。聞き取りと理解はスマホ内で行われ、外部には何も送信されません。スペイン語と英語に対応しています。</string>
     <string name="neural_ears_ready">インストール済み：ニューラル耳で聞き取っています。</string>
@@ -1024,7 +1024,7 @@
     <string name="xmas_title">クリスマスモード</string>
     <string name="xmas_how">降る雪、イルミネーション、彼女のクリスマスのセリフ。任意で、オンにするまでオフです。アニメーションをオフにしている場合や省電力中は動きません。</string>
     <string name="xmas_ask_title">クリスマスモードをオンにする？</string>
-    <string name="xmas_ask_how">雪、ライト、クリスマスのセリフ。設定 › 彼女 でいつでも変えられるよ。</string>
+    <string name="xmas_ask_how">雪、ライト、クリスマスのセリフ。設定 › 画面の上のカプリ でいつでも変えられるよ。</string>
     <string name="xmas_yes">はい、オンにする</string>
     <string name="xmas_no">いいえ</string>
     <!-- (1.13.0) Ajustes › Reproductor -->
@@ -1234,7 +1234,7 @@
     <string name="recap_card_head">あなたのリキャップ</string>
     <string name="recap_card_how">Capriと過ごした時間を見て、シェアしよう。</string>
     <string name="recap_ask_title">リキャップを見ますか？</string>
-    <string name="recap_ask_how">Capriと過ごした一年をスライドで。いつでも「新着」から見返せます。</string>
+    <string name="recap_ask_how">Capriと過ごした一年をスライドで。いつでも「ホーム」から見返せます。</string>
     <string name="recap_yes">はい、見せて</string>
     <string name="recap_open_button">リキャップを見る ›</string>
     <string name="recap_top_button">あなたのリキャップ ›</string>
