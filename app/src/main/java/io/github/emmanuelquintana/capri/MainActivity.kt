@@ -5410,12 +5410,11 @@ class MainActivity : Activity() {
         for (chunk in ids.chunked(cols)) {
             val row = ui.row().apply { weightSum = cols.toFloat() }
             for (i in 0 until cols) {
-                val lp = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = if (i < cols - 1) ui.dpi(8) else 0 }
+                val lp = LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { rightMargin = if (i < cols - 1) ui.dpi(8) else 0 }
                 val id = chunk.getOrNull(i)
                 if (id != null) row.addView(gameTile(id), lp) else row.addView(View(this), lp)
             }
             // equal height for every tile of the row
-            row.baselineAligned = false
             into.addView(row, ui.block(8))
         }
     }
