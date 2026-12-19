@@ -18,75 +18,78 @@ struct SettingsView: View {
                     HudLabel("AJUSTES")
                         .padding(.top, 12)
 
-                    Text("Lo general: sus permisos, el idioma, su IA, su oído, sus modos y cómo funciona la app.")
+                    Text(Ui17Text.text(.setIntro))
                         .font(HudFont.body(13))
                         .foregroundStyle(Hud.paper2)
 
-                    profileCard
-
-                    // Mismo orden que el menú de Ajustes de Android.
-                    VStack(spacing: 10) {
-                        // Lo primero del menú: sus tutoriales (TikTok), igual que el botón 🎬 del chat.
-                        Button {
-                            openURL(Tutorials.url)
-                        } label: {
-                            HudSettingsEntry(title: "Tutoriales",
-                                             how: "Tutoriales de Capri en TikTok: cómo sacarle partido.",
-                                             icon: "movieclapper", color: Hud.red)
-                        }
-                        .buttonStyle(.plain)
-                        link("Ajustes de voz",
-                             how: "Su voz: bajarla, sus motores para respuestas nuevas (cada uno se añade o se quita, más o menos fiel), sus frases, sus oídos y la voz del teléfono.",
-                             icon: "mic", color: Hud.mane, to: VoiceSettingsView())
-                        link("Reproductor",
-                             how: "Conecta Spotify y elige cómo suena la música.",
-                             icon: "music.note", color: Hud.cyan, to: PlayerSettingsView())
-                        link("Permisos",
-                             how: "Lo que puede hacer en tu teléfono, y qué hacer si una app de banco se queja.",
-                             icon: "checkmark.shield", color: Hud.green, to: PermissionsSettingsView())
-                        link("Idioma y su IA",
-                             how: "El idioma de la app y el suyo, y qué IA te contesta.",
-                             icon: "globe", color: Hud.cyan, to: AILanguageSettingsView())
-                        NavigationLink {
-                            PersonaSettingsView()
-                        } label: {
-                            VStack(alignment: .leading, spacing: 10) {
-                                HudSettingsEntry(title: "Personalidad de Capri",
-                                                 how: "Sus personalidades, su ánimo y qué tan unidos están",
-                                                 icon: "sparkles", color: Hud.red, framed: false)
-                                MoodBars(compact: true).padding(.horizontal, 14).padding(.bottom, 14)
-                            }
-                            .hudPlate(frame: Hud.red)
-                        }
-                        .buttonStyle(.plain)
-                        link("Capri en tu pantalla",
-                             how: "Su tamaño, cómo se mueve, el modo fantasma, cuando se asoma en tus notificaciones y cuando usa tu celular por ti.",
-                             icon: "sparkles", color: Hud.mane, to: HerSettingsView())
-                        link("Pantalla",
-                             how: "Lo que ve en tu pantalla y su píldora junto a la hora.",
-                             icon: "eye", color: Hud.green, to: ScreenSettingsView())
-                        link("Modos",
-                             how: "Modo gamer, sus consejos mientras juegas y el modo streaming.",
-                             icon: "gamecontroller", color: Hud.green, to: ModesSettingsView())
-                        // (1.16.0) los temas, lo que te importa y las fuentes de sus noticias
-                        link("Noticias",
-                             how: "Los temas y las fuentes de las noticias que te cuenta",
-                             icon: "newspaper", color: Hud.yellow, to: NewsSettingsView())
-                        link("Rendimiento y teléfono",
-                             how: "Modo ligero para teléfonos viejos, lo que tu teléfono necesita, estadísticas y la bienvenida.",
-                             icon: "iphone", color: Hud.yellow, to: PhoneSettingsView())
-                        link("Casa inteligente",
-                             how: "Luces, aire, tele y más con tu voz (Home Assistant, Alexa, Google Home)",
-                             icon: "house", color: Hud.cyan, to: HomeSettingsView())
-                        link("Reportar un fallo",
-                             how: "Cuéntale a Emma qué pasó, directo a Discord.",
-                             icon: "exclamationmark.triangle", color: Hud.red, to: ReportSettingsView())
+                    // (1.17) Tú: la tarjeta de tu nombre, primera y sin cambios (como en Android)
+                    VStack(alignment: .leading, spacing: 8) {
+                        sectionTitle(.secYou)
+                        profileCard
                     }
 
-                    // Extra de iOS: la comunidad sigue enlazada al final.
-                    link("Comunidad",
-                         how: "Novedades de Capri antes que nadie, ideas, bugs y gente que también la tiene en su teléfono. Ven al Discord y sígueme en TikTok.",
-                         icon: "person.3", color: Hud.red, to: CommunitySettingsView())
+                    // (1.17) Los siete grupos de Android, en su orden. Cada grupo es una sola placa con filas compactas.
+                    group(.secVoice) {
+                        row("Ajustes de voz",
+                            status: "Su voz, sus oídos y sus motores de voz",
+                            icon: "mic", color: Hud.mane, to: VoiceSettingsView())
+                    }
+                    group(.secAI) {
+                        row("Idioma y su IA",
+                            status: "El idioma de la app, su IA y tus claves",
+                            icon: "globe", color: Hud.cyan, to: AILanguageSettingsView())
+                        row("Personalidad de Capri",
+                            status: "Sus personalidades, su ánimo y qué tan unidos están",
+                            icon: "sparkles", color: Hud.red, to: PersonaSettingsView())
+                    }
+                    group(.secScreen) {
+                        row("Capri en tu pantalla",
+                            status: "Tamaño, modo fantasma y cuándo se asoma",
+                            icon: "face.smiling", color: Hud.mane, to: HerSettingsView())
+                        row("Pantalla",
+                            status: "Lo que ve en tu pantalla y su píldora",
+                            icon: "eye", color: Hud.green, to: ScreenSettingsView())
+                        row("Modos",
+                            status: "Gamer, consejos mientras juegas y streaming",
+                            icon: "gamecontroller", color: Hud.green, to: ModesSettingsView())
+                    }
+                    group(.secPhone) {
+                        row("Permisos",
+                            status: "Lo que puede hacer en tu teléfono",
+                            icon: "checkmark.shield", color: Hud.green, to: PermissionsSettingsView())
+                        row("Rendimiento y teléfono",
+                            status: "Modo ligero, estadísticas y la bienvenida",
+                            icon: "iphone", color: Hud.yellow, to: PhoneSettingsView())
+                    }
+                    group(.secConnect) {
+                        row("Reproductor",
+                            status: "Spotify y cómo suena la música",
+                            icon: "music.note", color: Hud.cyan, to: PlayerSettingsView())
+                        row("Noticias",
+                            status: "Temas y fuentes de lo que te cuenta",
+                            icon: "newspaper", color: Hud.yellow, to: NewsSettingsView())
+                        row("Casa inteligente",
+                            status: "Luces, aire y tele con tu voz",
+                            icon: "house", color: Hud.cyan, to: HomeSettingsView())
+                    }
+                    group(.secHelp) {
+                        actionRow("Tutoriales",
+                                  status: "Tutoriales de Capri en TikTok",
+                                  icon: "movieclapper", color: Hud.red) {
+                            openURL(Tutorials.url)
+                        }
+                        actionRow(Ui17Text.text(.guideAgain),
+                                  status: Ui17Text.text(.guideHow),
+                                  icon: "list.bullet.rectangle", color: Hud.yellow) {
+                            AppNavigator.shared.sheet = .tour
+                        }
+                        row("Comunidad",
+                            status: "Discord, TikTok y las novedades antes que nadie",
+                            icon: "person.3", color: Hud.red, to: CommunitySettingsView())
+                        row("Reportar un fallo",
+                            status: "Cuéntale a Emma qué pasó, directo a Discord",
+                            icon: "exclamationmark.triangle", color: Hud.red, to: ReportSettingsView())
+                    }
 
                     DiagnosticsSection()
 
@@ -136,10 +139,30 @@ struct SettingsView: View {
         .accessibilityLabel("Ajustes personales")
     }
 
-    /// Fila que abre una pantalla de Ajustes: icono, nombre, qué hay dentro y un chevron.
-    private func link<Destination: View>(
+    /// (1.17) Un encabezado de sección: «// TÚ», «// VOZ Y OÍDOS»… en cian, en mayúsculas.
+    private func sectionTitle(_ key: Ui17Text.Key) -> some View {
+        Text(verbatim: Ui17Text.text(key).uppercased())
+            .font(HudFont.mono(12))
+            .tracking(1.2)
+            .foregroundStyle(Hud.cyan)
+    }
+
+    /// (1.17) Un grupo: su encabezado y sus filas dentro de una sola placa (una raya fina separa cada fila).
+    private func group<Rows: View>(_ key: Ui17Text.Key, @ViewBuilder rows: () -> Rows) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            sectionTitle(key)
+            VStack(spacing: 0) {
+                rows()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .hudPlate(frame: Hud.lineStrong)
+        }
+    }
+
+    /// (1.17) Una fila que abre una pantalla de Ajustes: icono, nombre, una línea de estado y un chevron.
+    private func row<Destination: View>(
         _ title: String,
-        how: String?,
+        status: String,
         icon: String,
         color: Color,
         to destination: Destination
@@ -147,9 +170,56 @@ struct SettingsView: View {
         NavigationLink {
             destination
         } label: {
-            HudSettingsEntry(title: title, how: how, icon: icon, color: color)
+            compactLabel(title: title, status: status, icon: icon, color: color)
         }
         .buttonStyle(.plain)
+    }
+
+    /// (1.17) Una fila que hace algo al tocarla (abrir un enlace o la guía), con el mismo aspecto que `row`.
+    private func actionRow(
+        _ title: String,
+        status: String,
+        icon: String,
+        color: Color,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            compactLabel(title: title, status: status, icon: icon, color: color)
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// El contenido de una fila compacta, con una raya fina debajo.
+    private func compactLabel(title: String, status: String, icon: String, color: Color) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(color)
+                .frame(width: 24)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: title)
+                    .font(HudFont.head(15))
+                    .foregroundStyle(Hud.paper)
+                    .lineLimit(1)
+                Text(verbatim: status)
+                    .font(HudFont.body(12))
+                    .foregroundStyle(Hud.paper2)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            Text("›")
+                .font(HudFont.head(20))
+                .foregroundStyle(color)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(Hud.lineStrong)
+                .frame(height: 1)
+        }
     }
 }
 

@@ -7,6 +7,8 @@ enum AppSheet: Identifiable, Equatable {
     case voice
     case ai
     case sleep
+    /// (1.17) La vista guiada de lo nuevo (Tour.swift).
+    case tour
 
     var id: String { String(describing: self) }
 }

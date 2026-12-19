@@ -57,6 +57,9 @@ struct RootView: View {
     /// Vestuario nativo (la pantalla de antes). Por defecto, la página de Vestuario de Android (closet.html).
     @AppStorage("capri.nativeCloset") private var nativeCloset = false
     @AppStorage("capri.nativeStage") private var nativeStage = false
+    /// (1.17) El último segmento de Mi Capri (Personalizar o Funciones) y de Ocio (Música o Juegos), como AppTab.rawValue.
+    @AppStorage("capri.lastMine") private var lastMine = AppTab.closet.rawValue
+    @AppStorage("capri.lastFun") private var lastFun = AppTab.music.rawValue
     /// La bienvenida de la primera vez (como OnboardingActivity en Android).
     @State private var showWelcome = OnboardingView.shouldShow
     /// La oferta del oído neuronal («Oye Capri»), una vez al abrir si aún no lo tiene.
@@ -79,16 +82,46 @@ struct RootView: View {
     /// (1.16) cuánto se mueve la app (HudMotion): 2 todo, 1 ligero, 0 ultra ligero / animaciones desactivadas.
     @State private var motionLevel = 2
 
+    /// (1.17) La barra muestra cinco botones con nombre (como Android): Chat, Inicio, Mi Capri, Ocio y Ajustes.
+    /// Los ids son los de cada botón (0 … 4); las ocho pantallas (AppTab) siguen igual.
     private var tabs: [PillTab] {
-        AppTab.allCases.map { PillTab(id: $0.rawValue, icon: $0.icon, title: $0.title) }
+        [
+            PillTab(id: 0, icon: "bubble.left.and.bubble.right", title: Ui17Text.text(.tabChat)),
+            PillTab(id: 1, icon: "house", title: Ui17Text.text(.tabNews)),
+            PillTab(id: 2, icon: "tshirt", title: Ui17Text.text(.tabMine)),
+            PillTab(id: 3, icon: "music.note", title: Ui17Text.text(.tabFun)),
+            PillTab(id: 4, icon: "slider.horizontal.3", title: Ui17Text.text(.tabSettings)),
+        ]
+    }
+
+    /// El botón de la barra donde cae una pantalla (0 Chat, 1 Inicio, 2 Mi Capri, 3 Ocio, 4 Ajustes).
+    private func barSlot(for tab: AppTab) -> Int {
+        switch tab {
+        case .chat, .capri: return 0
+        case .news: return 1
+        case .closet, .sleep: return 2
+        case .music, .games: return 3
+        case .settings: return 4
+        }
+    }
+
+    /// La pantalla que abre un botón: Mi Capri y Ocio abren la pantalla de su segmento que se vio por última vez.
+    private func primaryTab(forSlot slot: Int) -> AppTab {
+        switch slot {
+        case 0: return .chat
+        case 1: return .news
+        case 2: return AppTab(rawValue: lastMine) ?? .closet
+        case 3: return AppTab(rawValue: lastFun) ?? .music
+        default: return .settings
+        }
     }
 
     private var selectionIndex: Binding<Int> {
         Binding(
-            get: { selection.rawValue },
-            set: {
+            get: { barSlot(for: selection) },
+            set: { slot in
                 motionLevel = HudMotion.level(reduceMotion: reduceMotion) // (1.16) el modo de ahora, antes de moverse
-                selection = AppTab(rawValue: $0) ?? .news
+                selection = primaryTab(forSlot: slot)
             }
         )
     }
@@ -136,6 +169,12 @@ struct RootView: View {
         // (1.16, Emma: «más fluidas») un resorte suave que se asienta solo; en ligero, un fundido corto; en ultra ligero, nada
         .animation(motionLevel == 2 ? .spring(response: 0.42, dampingFraction: 0.82) : motionLevel == 1 ? .easeOut(duration: 0.16) : nil, value: selection)
         .onChange(of: selection) { old, new in
+            // (1.17) recuerda el último segmento de Mi Capri y de Ocio
+            switch new {
+            case .closet, .sleep: lastMine = new.rawValue
+            case .music, .games: lastFun = new.rawValue
+            default: break
+            }
             // el rayo va en el sentido del cambio; con movimiento reducido no hay rayo
             let dir: CGFloat = new.rawValue >= old.rawValue ? 1 : -1
             shownTab = new
@@ -205,6 +244,11 @@ struct RootView: View {
             try? await Task.sleep(nanoseconds: 2_500_000_000)
             let ears = EarsController.shared
             ears.setAppLanguage(appModel.settings.language)
+            // (1.17) la vista guiada de lo nuevo, una vez por versión. Como en Android, no se suma ningún otro aviso esa vez.
+            if !showWelcome, Tour.due() {
+                AppNavigator.shared.sheet = .tour
+                return
+            }
             if !showWelcome, ears.shouldOffer() { showEarsOffer = true }
             // (1.16.0) la oferta de Tu recap, una vez tras actualizar, después de la del oído (nunca las dos a la vez)
             if !showWelcome, !showEarsOffer, RecapStore.offerDue() { showRecapOffer = true }
@@ -260,6 +304,8 @@ struct RootView: View {
             .hudNavigationChrome()
         case .sleep:
             SleepView()
+        case .tour:
+            TourView(onClose: { AppNavigator.shared.sheet = nil })
         }
     }
 
@@ -275,6 +321,26 @@ struct RootView: View {
         .padding(.top, 8)
         // Deja sitio a la campanita (40 pt más 12 pt de margen) para que el campo no quede debajo.
         .padding(.trailing, 48)
+    }
+
+    /// (1.17) El selector de Mi Capri: Personalizar (el vestuario) o Funciones (modo sueño, etc.).
+    private var mineSwitch: some View {
+        SectionSwitch(
+            first: Ui17Text.text(.tabStyle),
+            second: Ui17Text.text(.tabFuncs),
+            firstSelected: selection == .closet,
+            onFirst: { selection = .closet },
+            onSecond: { selection = .sleep })
+    }
+
+    /// (1.17) El selector de Ocio: Música o Juegos.
+    private var funSwitch: some View {
+        SectionSwitch(
+            first: Ui17Text.text(.tabMusic),
+            second: Ui17Text.text(.tabGames),
+            firstSelected: selection == .music,
+            onFirst: { selection = .music },
+            onSecond: { selection = .games })
     }
 
     /// Solo la pestaña elegida. Cada una va en HudScreen y deja ~90 pt abajo para la píldora.
@@ -310,6 +376,7 @@ struct RootView: View {
             HudScreen {
                 VStack(spacing: 0) {
                     searchBar
+                    funSwitch
                     GamesTabView(
                         openGame: { AppNavigator.shared.sheet = .page(.games(game: $0)) },
                         openRoom: { AppNavigator.shared.sheet = .page(.games(game: "")) })
@@ -320,6 +387,7 @@ struct RootView: View {
             HudScreen {
                 VStack(spacing: 0) {
                     searchBar
+                    mineSwitch
                     FunctionsTabView(openSleep: { AppNavigator.shared.sheet = .sleep })
                 }
                 .padding(.bottom, 90)
@@ -328,6 +396,7 @@ struct RootView: View {
             HudScreen {
                 VStack(spacing: 0) {
                     searchBar
+                    mineSwitch
                     if nativeCloset {
                         NavigationStack {
                             ClosetView()
@@ -343,8 +412,11 @@ struct RootView: View {
             }
         case .music:
             HudScreen {
-                MusicTabView()
-                    .padding(.bottom, 90)
+                VStack(spacing: 0) {
+                    funSwitch
+                    MusicTabView()
+                }
+                .padding(.bottom, 90)
             }
         case .settings:
             HudScreen {
