@@ -1431,45 +1431,77 @@ class MainActivity : Activity() {
     private var cmdsTop: View? = null
     private fun cmdsInto(box: LinearLayout) = box.run {
         // (1.13.0) not in the bar anymore: a way back to Novedades, where its button is
+        // (1.17) a thumb-sized target (48 dp tall), the title big and quiet under it
         addView(ui.text("‹ " + getString(R.string.tab_news).uppercase(), 13f, Hud.YELLOW, ui.mono).apply {
             letterSpacing = 0.1f
+            gravity = Gravity.CENTER_VERTICAL
+            minHeight = ui.dpi(48)
             isClickable = true
-            setPadding(0, ui.dpi(4), ui.dpi(16), ui.dpi(14))
+            setPadding(0, 0, ui.dpi(24), 0)
             setOnClickListener { show(TAB_NEWS) }
+            ui.pressRow(this)
         })
-        addView(ui.label(getString(R.string.tab_cmds)).also { cmdsTop = it }, ui.block(4))
-        addView(ui.text(getString(R.string.cmds_intro), 15f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(8))
+        addView(ui.text(getString(R.string.tab_cmds), 26f, Hud.PAPER, ui.head).also { cmdsTop = it }, ui.block(2))
+        addView(ui.text(getString(R.string.cmds_intro), 14f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
         // (1.11.0) her ears and her voice are one tap away: Ajustes › Ajustes de voz
-        addView(entry("mic", Hud.MANE, R.string.settings_voice_screen, R.string.cmds_voice_how) { openSub(voice) }, ui.block(14))
-        val colors = listOf(Hud.MANE, Hud.GREEN, Hud.YELLOW)
+        addView(entry("mic", Hud.MANE, R.string.settings_voice_screen, R.string.cmds_voice_how) { openSub(voice) }.also { ui.pressRow(it) }, ui.block(16))
+        // (1.17) the examples are tappable: one tap writes it in her chat, ready to send
+        addView(ui.text(getString(R.string.cmds_try), 12f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.04f }, ui.block(18))
         var card: LinearLayout? = null
         var n = 0
+        val quote = Regex("[«“\"]([^»”\"]+)[»”\"]")
         for (item in resources.getStringArray(R.array.cmds)) {
             if (item.startsWith("#")) {
-                // (1.12.0, Emma: "que sean colapsables para que se vean mejor organizados") a tap on its title opens it
-                val shell = ui.card(colors[n++ % colors.size])
-                val body = ui.col().apply { visibility = View.GONE }
-                val arrow = ui.text("▸", 16f, Hud.YELLOW, ui.mono)
-                body.tag = Fold { body.visibility = View.VISIBLE; arrow.text = "▾" }
+                // (1.12.0, Emma: "que sean colapsables…") a tap on its title opens it
+                // (1.17) one calm frame for all of them (the colors made it loud), the first one open, the arrow turns
+                val first = n++ == 0
+                val shell = ui.card(Hud.LINE_STRONG)
+                val body = ui.col().apply { visibility = if (first) View.VISIBLE else View.GONE }
+                val arrow = ui.text("›", 22f, Hud.YELLOW, ui.head).apply { rotation = if (first) 90f else 0f }
+                val count = ui.text("", 12f, Hud.PAPER_3, ui.mono).apply { setPadding(0, 0, ui.dpi(12), 0) }
+                body.tag = Fold { body.visibility = View.VISIBLE; arrow.rotation = 90f }
                 shell.addView(ui.row().apply {
                     gravity = Gravity.CENTER_VERTICAL
-                    addView(ui.label(item.removePrefix("#")), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    minimumHeight = ui.dpi(48)
+                    addView(ui.text(item.removePrefix("#"), 16f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    addView(count)
                     addView(arrow)
                     isClickable = true
                     setOnClickListener {
                         val open = body.visibility != View.VISIBLE
-                        body.visibility = if (open) View.VISIBLE else View.GONE
-                        arrow.text = if (open) "▾" else "▸"
+                        if (open) {
+                            body.visibility = View.VISIBLE
+                            if (ui.motionLevel > 0) { body.alpha = 0f; body.animate().alpha(1f).setDuration(180).start() }
+                        } else body.visibility = View.GONE
+                        if (ui.motionLevel > 0) arrow.animate().rotation(if (open) 90f else 0f).setDuration(160).start()
+                        else arrow.rotation = if (open) 90f else 0f
                     }
+                    ui.pressRow(this)
                 })
                 shell.addView(body, ui.block(4))
                 card = body
-                addView(shell, ui.block(if (n == 1) 18 else 12))
+                shell.tag = count
+                addView(shell, ui.block(10))
             } else {
-                val quoted = item.startsWith("«") || item.startsWith("“")
-                card?.addView(ui.text(item, if (quoted) 15f else 14f, if (quoted) Hud.PAPER else Hud.PAPER_2, if (quoted) ui.head else ui.body).apply {
-                    setLineSpacing(0f, 1.18f)
-                }, ui.block(8))
+                val m = quote.find(item)
+                val quoted = m != null && (item.startsWith("«") || item.startsWith("“"))
+                val holder = card ?: continue
+                val count = (holder.parent as? View)?.tag as? TextView
+                if (quoted) count?.let { it.text = ((it.text.toString().toIntOrNull() ?: 0) + 1).toString() }
+                if (quoted) {
+                    val phrase = m!!.groupValues[1].replace(Regex("^(?i)capri[,:]?\\s+"), "").trim()
+                    holder.addView(ui.row().apply {
+                        minimumHeight = ui.dpi(46)
+                        isClickable = true
+                        addView(ui.text("›", 16f, Hud.YELLOW, ui.mono).apply { setPadding(0, 0, ui.dpi(10), 0) })
+                        addView(ui.text(item, 15f, Hud.PAPER, ui.head).apply { setLineSpacing(0f, 1.15f) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                        setPadding(0, ui.dpi(6), 0, ui.dpi(6))
+                        setOnClickListener { show(TAB_CHAT); chat.prefill(phrase) }
+                        ui.pressRow(this)
+                    }, ui.block(2))
+                } else {
+                    holder.addView(ui.text(item, 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.18f) }, ui.block(8))
+                }
             }
         }
     }

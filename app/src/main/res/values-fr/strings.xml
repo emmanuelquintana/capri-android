@@ -146,6 +146,7 @@
     <string name="voice_starting">Démarrage… (Capri est allumée ?)</string>
     <string name="tab_cmds">Commandes</string>
     <string name="cmds_intro">Ce que tu peux lui demander, à voix haute ou par écrit dans son chat.</string>
+    <string name="cmds_try">Touche un exemple pour l’écrire dans son chat.</string>
     <string-array name="cmds">
         <item>#Lui parler</item>
         <item>Active-le dans Réglages → Lui parler. Dis « Capri » et ce que tu veux ; si tu dis seulement « Capri », elle écoute quelques secondes. Tout ça marche aussi par écrit dans son chat.</item>

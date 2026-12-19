@@ -146,6 +146,7 @@
     <string name="voice_starting">Đang khởi động… (Capri đã bật chưa?)</string>
     <string name="tab_cmds">Lệnh</string>
     <string name="cmds_intro">Những gì bạn có thể nhờ cô ấy, nói thành tiếng hoặc gõ trong chat.</string>
+    <string name="cmds_try">Chạm vào một ví dụ để gõ vào chat của cô ấy.</string>
     <string-array name="cmds">
         <item>#Nói chuyện với cô ấy</item>
         <item>Bật trong Cài đặt → Nói chuyện với cô ấy. Nói “Capri” và điều bạn muốn; nếu chỉ nói “Capri”, cô ấy sẽ nghe trong vài giây. Tất cả những điều này cũng dùng được khi gõ trong chat.</item>

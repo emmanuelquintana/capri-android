@@ -146,6 +146,7 @@
     <string name="voice_starting">Arrancando… (¿Capri está encendida?)</string>
     <string name="tab_cmds">Comandos</string>
     <string name="cmds_intro">Lo que le puedes pedir, en voz alta o escrito en su chat.</string>
+    <string name="cmds_try">Toca un ejemplo para escribirlo en su chat.</string>
     <string-array name="cmds">
         <item>#Háblale</item>
         <item>Actívalo en Ajustes → Háblale. Di «Capri» y lo que quieras; si solo dices «Capri», te escucha unos segundos. Todo esto también funciona escribiéndolo en su chat.</item>

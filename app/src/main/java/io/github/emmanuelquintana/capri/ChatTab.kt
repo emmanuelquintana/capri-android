@@ -217,6 +217,13 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     }
 
     /** Room under the line to write in: the pill bar, or the keyboard (then the bar is hidden). */
+    /** (1.17) A command tapped in Comandos: written in the line, ready to send (nothing is sent). */
+    fun prefill(text: String) {
+        field.setText(text)
+        field.setSelection(field.text.length)
+        field.requestFocus()
+    }
+
     fun setBottom(px: Int) = input.setPadding(ui.dpi(12), ui.dpi(8), ui.dpi(12), px)
 
     private lateinit var liveBtn: TextView
