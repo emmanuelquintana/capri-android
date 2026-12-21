@@ -8,13 +8,13 @@ struct EarsControlsBlock: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             VoiceTitle("Escucha pasiva («Oye Capri»)")
-            VoiceHow("Un modelo pequeño en tu teléfono escucha solo su nombre, sin pitidos y sin que el micrófono se prenda y se apague. Funciona con el chat abierto y la app al frente. Se baja una vez por idioma con Wi-Fi.")
+            VoiceHow("Un modelo pequeño en tu teléfono escucha solo su nombre, sin pitidos y sin que el micrófono se prenda y se apague. Funciona con el chat abierto y la app al frente. Al encenderlo se baja todo lo necesario, una vez por idioma.")
             if EarsController.supportedLang(language) == nil {
                 Text(verbatim: "Por ahora «Oye Capri» solo oye en español y en inglés.")
                     .font(HudFont.mono(12))
                     .foregroundStyle(Hud.yellow)
             } else {
-                VoiceChoice(options: VoiceOptions.onOff, selected: ears.enabled) { ears.setEnabled($0) }
+                VoiceChoice(options: VoiceOptions.onOff, selected: ears.enabled) { $0 ? ears.activate() : ears.setEnabled(false) }
                 if ears.enabled, ears.listening {
                     Text(verbatim: "Escuchando: dile «Capri, …» con el chat abierto.")
                         .font(HudFont.mono(12))

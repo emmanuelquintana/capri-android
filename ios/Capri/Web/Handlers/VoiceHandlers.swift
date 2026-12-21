@@ -340,6 +340,14 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
 
     // MARK: - Frases V8
 
+    /// (1.17) Una frase de su paquete por familia de evento («setup.s1» o «setup.s1.happy»), en voz alta. Calla si no hay paquete ni frase.
+    func sayEvent(prefix: String, lang: String) {
+        guard cfgFlag("voiceClips", true), let tag = packLanguage(lang) else { return }
+        reloadLibraries()
+        guard let clip = libraries[tag]?.clips.filter({ $0.eventId == prefix || $0.eventId.hasPrefix(prefix + ".") }).randomElement() else { return }
+        say(["text": clip.text, "lang": tag, "id": "setup", "clip": clip.id, "kind": "event"])
+    }
+
     /// Frase exacta por id, o por las mismas palabras (CapriVoice.clipFor).
     private func clipFor(lang: String, clipId: String, text: String) -> ClipMatch? {
         guard cfgFlag("voiceClips", true), let tag = packLanguage(lang) else { return nil }

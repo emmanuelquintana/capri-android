@@ -64,6 +64,8 @@ struct RootView: View {
     @State private var showWelcome = OnboardingView.shouldShow
     /// La oferta del oído neuronal («Oye Capri»), una vez al abrir si aún no lo tiene.
     @State private var showEarsOffer = false
+    /// (1.17) Para el aviso de datos del celular al activar la voz (EarsController.confirmCellular).
+    @ObservedObject private var ears = EarsController.shared
     /// (1.16.0) La oferta única de Tu recap tras actualizar a 1.16 («¿Quieres ver tu recap?», Sí / Luego).
     @State private var showRecapOffer = false
     /// Aviso breve tras una acción de un widget (capri://…, WidgetLinks.swift).
@@ -244,6 +246,16 @@ struct RootView: View {
             try? await Task.sleep(nanoseconds: 2_500_000_000)
             let ears = EarsController.shared
             ears.setAppLanguage(appModel.settings.language)
+            // (1.17) los ajustes recomendados para este teléfono, una vez por versión menor y antes que cualquier otro aviso
+            if !showWelcome, SetupVoice.due() {
+                let hasRows = !SetupVoice.rows().isEmpty
+                SetupVoice.markSeen()
+                if hasRows {
+                    SetupVoice.say("setup.s1")
+                    AppNavigator.shared.sheet = .recommended
+                    return
+                }
+            }
             // (1.17) la vista guiada de lo nuevo, una vez por versión. Como en Android, no se suma ningún otro aviso esa vez.
             if !showWelcome, Tour.due() {
                 AppNavigator.shared.sheet = .tour
@@ -259,6 +271,10 @@ struct RootView: View {
             Button("No, gracias", role: .cancel) { EarsController.shared.offerNever() }
         } message: {
             Text("Capri ya puede oír su nombre sin que toques nada: dile «Oye Capri» con el chat abierto. Hay que bajar unos modelos con Wi-Fi (unos \(max(EarsController.shared.needMb, 1)) MB). ¿Lo bajo?")
+        }
+        .alert(SetupText.text(.metered, mb: max(ears.needMb, 1)), isPresented: $ears.confirmCellular) {
+            Button(SetupText.text(.cont)) { EarsController.shared.continueOnCellular() }
+            Button(SetupText.text(.cancel), role: .cancel) { EarsController.shared.cancelCellular() }
         }
         .alert(RecapText.text(.offerTitle), isPresented: $showRecapOffer) {
             Button(RecapText.text(.offerYes)) {
@@ -306,6 +322,8 @@ struct RootView: View {
             SleepView()
         case .tour:
             TourView(onClose: { AppNavigator.shared.sheet = nil })
+        case .recommended:
+            RecommendedView(onClose: { AppNavigator.shared.sheet = nil })
         }
     }
 

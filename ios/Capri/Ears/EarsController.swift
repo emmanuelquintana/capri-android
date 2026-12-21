@@ -17,6 +17,10 @@ final class EarsController: ObservableObject {
     @Published private(set) var awake = false
     /// Cambia al bajar o borrar modelos: para que las vistas se repinten.
     @Published private(set) var revision = 0
+    /// (1.17) La red cuesta (datos del celular): se pregunta antes de bajar los modelos (RootView muestra el aviso).
+    @Published var confirmCellular = false
+    /// La bajada en curso la pidió «Activar»: dice sus frases (setup.s4 al empezar, s5 al terminar, s6 si falla).
+    private var announce = false
 
     private let defaults = UserDefaults.standard
     private static let onKey = "capri.ears2.on"
@@ -83,11 +87,40 @@ final class EarsController: ObservableObject {
         defaults.set(on, forKey: Self.onKey)
         if on {
             lastError = nil
-            if !ready { download(anyNetwork: false) }
             refresh()
         } else {
             stopEngine()
         }
+    }
+
+    /// (1.17) «Activar» de un solo toque: lo enciende y baja todo lo que necesita (el VAD, el detector de su nombre y, si el
+    /// teléfono aguanta, Parakeet; si no, el reconocimiento de Apple, que ya viene en iOS). Con datos del celular pregunta antes.
+    func activate() {
+        guard langSupported else { return }
+        setEnabled(true)
+        guard !ready, !busy else { return }
+        Task { [weak self] in
+            let expensive = await SetupVoice.isExpensive()
+            guard let self else { return }
+            if expensive { self.confirmCellular = true } else { self.startActivation() }
+        }
+    }
+
+    /// «Continuar» en el aviso de datos del celular.
+    func continueOnCellular() {
+        confirmCellular = false
+        startActivation()
+    }
+
+    /// «Cancelar»: se queda encendido y la bajada espera a tener Wi-Fi (desde Ajustes › Voz).
+    func cancelCellular() {
+        confirmCellular = false
+    }
+
+    private func startActivation() {
+        announce = true
+        SetupVoice.say("setup.s4")
+        download(anyNetwork: true)
     }
 
     /// Borra los modelos del teléfono y lo apaga.
@@ -145,6 +178,8 @@ final class EarsController: ObservableObject {
                     self.progress = 1
                     self.revision += 1
                     self.refresh()
+                    if self.announce { SetupVoice.say("setup.s5") }
+                    self.announce = false
                 }
             } catch {
                 await MainActor.run {
@@ -152,7 +187,9 @@ final class EarsController: ObservableObject {
                     self.busy = false
                     if !(error is CancellationError) {
                         self.lastError = error.localizedDescription
+                        if self.announce { SetupVoice.say("setup.s6") }
                     }
+                    self.announce = false
                     self.revision += 1
                 }
             }
@@ -264,8 +301,13 @@ final class EarsController: ObservableObject {
         defaults.set(true, forKey: Self.neverKey)
     }
 
-    /// «Sí, bajarlo»: lo enciende y baja con Wi-Fi.
+    /// «Sí, bajarlo»: lo enciende y baja todo (con aviso si es con datos del celular).
     func offerAccepted() {
-        setEnabled(true)
+        activate()
+    }
+
+    /// (1.17) ¿Se sugiere encenderlo en el aviso de ajustes recomendados? Idioma con oído, apagado y sin «No, gracias».
+    var recommendable: Bool {
+        langSupported && !enabled && !defaults.bool(forKey: Self.neverKey)
     }
 }
