@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Entiende más formas de hablarle:** «sube más el volumen», «bájale a la música», «cambia de canción», «quita el sonido» o «cronómetro de 3 minutos» ya se resuelven al momento.
 - **Llamadas con confirmación:** antes de llamar, Capri pregunta «¿Llamo a mamá?» y espera tu «sí». Con «no», «cancela» o «para» no llama.
 - **Resumen del día:** di «Capri, mi resumen del día» y te dice el saludo, la fecha, el clima y dos noticias de una vez.
 - **Una app más clara:** la barra de abajo ahora tiene 5 botones con su nombre: Chat, Inicio, Mi Capri, Ocio y Ajustes.
