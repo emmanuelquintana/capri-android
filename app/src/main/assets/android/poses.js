@@ -35,7 +35,8 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v)); // (1.14)
 // (1.14) how fast she crosses the screen, in her heights per second: a walk, and a run (1.4x the walk)
 const SPEED = { walk: 0.55, run: 0.77 };
 
-export function poses({ cfg, wardrobe }) {
+// (`community`, from a host with no /skins/ files, as the PC app: { animList() → Promise<[...]>, animPicture(id) → Promise<URL|null> })
+export function poses({ cfg, wardrobe, community = null }) {
   const dev = window.dev;
   const capri = dev?.capri;
   if (!capri) return null;
@@ -59,7 +60,7 @@ export function poses({ cfg, wardrobe }) {
   let communityAt = 0;
   const slotted = {}; // slot → ['c-an-…', …]
   const COMMUNITY = new URL('../skins/anims.json', import.meta.url).href;
-  const loadCommunity = () => fetch(COMMUNITY, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((list) => {
+  const loadCommunity = () => (community?.animList ? Promise.resolve(community.animList()) : fetch(COMMUNITY, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : []))).catch(() => []).then((list) => {
     for (const k of Object.keys(slotted)) delete slotted[k]; // (made again each time: one you added or took off shows at once)
     for (const k of Object.keys(anims)) if (anims[k]?.community) delete anims[k];
     communityAt = Date.now();
@@ -79,7 +80,10 @@ export function poses({ cfg, wardrobe }) {
     const all = anims[name] ? [name, ...mine] : mine;
     return all[Math.floor(Math.random() * all.length)];
   };
-  const urlOf = (key) => (anims[key]?.community ? new URL(`../skins/anim_${key.slice(2)}.png`, import.meta.url).href : `${ANIMS}${key}.png`);
+  const urlOf = async (key) => {
+    if (!anims[key]?.community) return `${ANIMS}${key}.png`;
+    return community?.animPicture ? community.animPicture(key.slice(2)) : new URL(`../skins/anim_${key.slice(2)}.png`, import.meta.url).href;
+  };
   const has = (name) => (Boolean(anims[name]) || Boolean(slotted[name]?.length)) && !animsOff();
 
   // (1.10.0) a phone that went down while she was in one of them: if it happens twice in a few
@@ -212,7 +216,7 @@ export function poses({ cfg, wardrobe }) {
     const key = base === name ? variant(name) : base; // (in an outfit with its own drawing of it: that one)
     const a = anims[key];
     if (!a || now || animsOff() || !free({ lying, chat, now: right })) return false;
-    const img = await load(urlOf(key));
+    const img = await load(await urlOf(key));
     if (!img || now || !free({ lying, chat, now: right })) return false;
     const made = canvasFor(a, name, at);
     if (!made) return false;
@@ -255,7 +259,7 @@ export function poses({ cfg, wardrobe }) {
       if (base === null) return false;
       const key = base === name ? variant(name) : base;
       const a = anims[key];
-      const img = await load(urlOf(key));
+      const img = await load(await urlOf(key));
       if (!a || !img || now || !free()) return false;
       const W = innerWidth;
       const cur = capri.pos.x;
