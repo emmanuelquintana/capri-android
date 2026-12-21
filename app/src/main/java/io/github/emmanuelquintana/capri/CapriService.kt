@@ -381,6 +381,7 @@ class CapriService : Service() {
         }
         try { unregisterReceiver(removed) } catch (_: Exception) {}
         runCatching { hooks?.stop() }
+        GptLive.stopFor(this)
         runCatching { ears?.destroy() }
         ears = null
         runCatching { shake?.set(false) }
@@ -416,7 +417,7 @@ class CapriService : Service() {
     private fun startForegroundTyped() {
         val n = buildNotification()
         // the microphone, only while her ears are on (and allowed): Android shows it's in use
-        val mic = Ears.requested(this) && Ears.allowed(this)
+        val mic = (Ears.requested(this) || ears?.held == true) && Ears.allowed(this)
         // and the screen capture, only while her eyes are open (Eyes.kt)
         val cast = if (Eyes.projecting && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION else 0
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {

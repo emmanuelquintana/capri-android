@@ -93,7 +93,7 @@ class WakeWordV2(
         val beforeBrain = brainThread
         val beforeRelease = releaser
         val mine = ++gen
-        val frames = ArrayBlockingQueue<ShortArray>(QUEUE_FRAMES)
+        val frames = ArrayBlockingQueue<AudioFrame>(QUEUE_FRAMES)
         val buffer = CircularAudioBuffer(RATE * BUFFER_SECONDS)
         capThread = Thread({
             runCatching { beforeCap?.join(1500) } // (the one before let go of the mic first)
@@ -171,9 +171,11 @@ class WakeWordV2(
         }
     }
 
+    private class AudioFrame(val pcm: ShortArray, val end: Long)
+
     /** Hilo de captura: el micrófono, igual que en v1, y cada fotograma al buffer y a la cola. Nunca espera. */
     @SuppressLint("MissingPermission")
-    private fun captureLoop(mine: Int, frames: ArrayBlockingQueue<ShortArray>, buffer: CircularAudioBuffer) {
+    private fun captureLoop(mine: Int, frames: ArrayBlockingQueue<AudioFrame>, buffer: CircularAudioBuffer) {
         var mic: AudioRecord? = null
         var echo: AcousticEchoCanceler? = null
         var noise: NoiseSuppressor? = null
@@ -209,9 +211,13 @@ class WakeWordV2(
             var silent = 0 // fotogramas seguidos a cero
             var silencedSaid = false
             while (running && mine == gen) {
-                val n = rec.read(buf, 0, FRAME)
-                if (n < 0) error("mic $n")
-                if (n == 0) continue
+                var n = 0
+                while (n < FRAME && running && mine == gen) {
+                    val read = rec.read(buf, n, FRAME - n)
+                    if (read <= 0) error("mic $read")
+                    n += read
+                }
+                if (n < FRAME) break
                 boost.apply(buf, n)
                 // cada ~320 ms: una llamada o otra app grabando, y se suelta el micrófono (como en v1)
                 if (++reads % 10 == 0 && othersNeedMic()) {
@@ -241,7 +247,7 @@ class WakeWordV2(
 
                 buffer.write(buf, n)
                 // la cola guarda copias; si está llena se pierde el fotograma más viejo, nunca se bloquea
-                val frame = buf.copyOf(n)
+                val frame = AudioFrame(buf.copyOf(), buffer.totalWritten())
                 if (!frames.offer(frame)) {
                     frames.poll()
                     frames.offer(frame)
@@ -265,7 +271,7 @@ class WakeWordV2(
      * petición completa. El VAD y el spotter se cierran aquí, al terminar; los motores son de [EngineCache] y se
      * reutilizan entre pasadas.
      */
-    private fun brainLoop(mine: Int, frames: ArrayBlockingQueue<ShortArray>, buffer: CircularAudioBuffer, lang: String) {
+    private fun brainLoop(mine: Int, frames: ArrayBlockingQueue<AudioFrame>, buffer: CircularAudioBuffer, lang: String) {
         var vad: SherpaVad? = null
         var spotter: SherpaNameSpotter? = null
         var req: Requests? = null
@@ -280,8 +286,20 @@ class WakeWordV2(
             var wasAwake = false
             var othersPlaying = false
             var lastHitAt = 0L
+            var previousEnd = 0L
+            var turnStart = 0L
+            val samples = FloatArray(FRAME)
             while (running && mine == gen) {
-                val frame = frames.poll(200, TimeUnit.MILLISECONDS) ?: continue
+                val packet = frames.poll(200, TimeUnit.MILLISECONDS) ?: continue
+                val frame = packet.pcm
+                if (packet.end != previousEnd + FRAME) {
+                    // An overloaded detector must not join two unrelated utterances.
+                    tracker.reset()
+                    v.reset()
+                    spot.reset()
+                    turnStart = packet.end - FRAME
+                }
+                previousEnd = packet.end
                 val tick = frameNo++
                 if (tick % 320 == 0L) {
                     tracker.setEndSilenceMs(endSilenceMs()) // cada ~10 s, por si cambió el ritmo
@@ -295,7 +313,7 @@ class WakeWordV2(
                         tracker.setMaxUtteranceMs(if (music) MUSIC_MAX_UTTERANCE_MS else MAX_UTTERANCE_MS)
                     }
                 }
-                val samples = FloatArray(frame.size) { frame[it] / 32768f }
+                for (i in frame.indices) samples[i] = frame[i] / 32768f
                 v.accept(samples)
                 val awake = isAwake()
                 // en reposo el spotter oye; despierta no hace falta (ahorra CPU), y al volver a reposo empieza limpio
@@ -310,7 +328,11 @@ class WakeWordV2(
                     }
                 }
                 val cmd = tracker.feed(v.speaking, keyword, awake)
-                if (cmd is UtteranceTracker.Cmd.Capture) ask(r, cmd, frames, buffer, mine, lang, othersPlaying)
+                if (cmd is UtteranceTracker.Cmd.Capture) {
+                    val pcm = buffer.utterance(turnStart, packet.end, cmd.framesAgo, FRAME)
+                    turnStart = packet.end
+                    if (pcm.isNotEmpty()) ask(r, cmd, pcm, mine, lang)
+                }
             }
         } catch (t: Throwable) {
             fail(mine, t)
@@ -342,25 +364,17 @@ class WakeWordV2(
     private fun ask(
         req: Requests,
         cmd: UtteranceTracker.Cmd.Capture,
-        frames: ArrayBlockingQueue<ShortArray>,
-        buffer: CircularAudioBuffer,
+        pcm: ShortArray,
         mine: Int,
         lang: String,
-        othersPlaying: Boolean,
     ) {
         val captureAt = SystemClock.elapsedRealtime()
-        // Los fotogramas de la cola ya están en el buffer pero aún no se procesaron: son el audio más nuevo.
-        // El último procesado es el fotograma actual, y "framesAgo" cuenta desde él, así que se suma 1.
-        val backlog = frames.size.toLong()
-        val total = buffer.totalWritten()
-        val from = total - (cmd.framesAgo + backlog + 1) * FRAME
-        val pcm = buffer.readRange(from, total)
-        if (pcm.isEmpty()) return
         val keyword = cmd.keyword
-        Diag.add("I", "ears2: capture ${pcm.size * 1000L / RATE} ms keyword=${keyword ?: "-"} music=$othersPlaying")
+        Diag.add("I", "ears2: capture ${pcm.size * 1000L / RATE} ms keyword=${keyword ?: "-"}")
         val primary = req.primary
         // una petición nueva deja sin efecto la de respaldo que pudiera seguir corriendo
         req.fallback?.cancel()
+        second?.cancel()
         val id = primary.begin()
         primary.recognize(id, pcm, RATE, lang) { sid, result ->
             val fallback = req.fallback

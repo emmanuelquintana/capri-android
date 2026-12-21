@@ -282,8 +282,40 @@ class Ears(private val service: CapriService) {
 
     /** (1.12.0) The mic lent to something else for a moment (a song she listens to): her ears step aside. */
     @Volatile var held = false
-    /** (1.13.0) GPT Live uses the mic: her ears rest until it ends. */
-    fun hold(on: Boolean) { held = on; update() }
+        private set
+    @Volatile private var handoff = java.util.concurrent.CountDownLatch(0)
+
+    /** The recorder for a song and the explicit realtime session share a single lease. */
+    @Synchronized fun reserveMic(): Boolean {
+        if (held || !allowed(service) || MicGuard.busy(service)) return false
+        val ready = java.util.concurrent.CountDownLatch(1)
+        handoff = ready
+        held = true
+        Handler(Looper.getMainLooper()).post {
+            if (held && handoff === ready && CapriService.current === service) {
+                disposePlatform()
+                passive.stop()
+                service.voiceChanged()
+                ready.countDown()
+            }
+        }
+        return true
+    }
+
+    /** Only on a worker thread. The AudioRecord must actually be released before reopening. */
+    fun awaitMic(): Boolean {
+        if (!handoff.await(1500, java.util.concurrent.TimeUnit.MILLISECONDS)) return false
+        val deadline = android.os.SystemClock.elapsedRealtime() + 1200
+        while (!passive.idle() && android.os.SystemClock.elapsedRealtime() < deadline) Thread.sleep(20)
+        return held && passive.idle() && CapriService.current === service && allowed(service) && !MicGuard.busy(service)
+    }
+
+    @Synchronized fun returnMic() {
+        held = false
+        Handler(Looper.getMainLooper()).post {
+            if (CapriService.current === service) service.voiceChanged()
+        }
+    }
 
     /**
      * (1.12.0) "¿Qué canción es esta?": [seconds] of what the mic hears, as a WAV (16 kHz mono) in base64, her ears
@@ -291,16 +323,16 @@ class Ears(private val service: CapriService) {
      */
     @android.annotation.SuppressLint("MissingPermission")
     fun record(seconds: Int): String? {
-        if (!allowed(service)) return null
-        held = true
-        update()
+        if (!reserveMic()) return null
+        var recorder: android.media.AudioRecord? = null
         try {
-            Thread.sleep(500) // (her recognizer lets go of the mic)
+            if (!awaitMic()) return null
             val rate = 16_000
             val min = android.media.AudioRecord.getMinBufferSize(rate, android.media.AudioFormat.CHANNEL_IN_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT)
             val mic = android.media.AudioRecord(android.media.MediaRecorder.AudioSource.MIC, rate, android.media.AudioFormat.CHANNEL_IN_MONO,
                 android.media.AudioFormat.ENCODING_PCM_16BIT, maxOf(min, rate))
-            if (mic.state != android.media.AudioRecord.STATE_INITIALIZED) { mic.release(); return null }
+            recorder = mic
+            if (mic.state != android.media.AudioRecord.STATE_INITIALIZED) return null
             AudioRoutes.preferHeadset(service, mic)
             val pcm = java.io.ByteArrayOutputStream()
             val buf = ByteArray(rate / 5)
@@ -308,12 +340,9 @@ class Ears(private val service: CapriService) {
             val end = System.currentTimeMillis() + seconds * 1000L
             while (System.currentTimeMillis() < end) {
                 val n = mic.read(buf, 0, buf.size)
-                if (n < 0) break
+                if (n <= 0 || MicGuard.busy(service) || CapriService.current !== service) return null
                 pcm.write(buf, 0, n)
             }
-            runCatching { mic.stop() }
-            mic.release()
-            AudioRoutes.closeHeadsetLink(service)
             val data = pcm.toByteArray()
             val head = java.nio.ByteBuffer.allocate(44).order(java.nio.ByteOrder.LITTLE_ENDIAN).apply {
                 put("RIFF".toByteArray()); putInt(36 + data.size); put("WAVE".toByteArray())
@@ -325,8 +354,10 @@ class Ears(private val service: CapriService) {
             Diag.add("W", "song: mic ${e.message}")
             return null
         } finally {
-            held = false
-            update()
+            runCatching { recorder?.stop() }
+            runCatching { recorder?.release() }
+            if (recorder != null) runCatching { AudioRoutes.closeHeadsetLink(service) }
+            returnMic()
         }
     }
 
@@ -342,6 +373,7 @@ class Ears(private val service: CapriService) {
     }
 
     fun update() = main.post {
+        if (CapriService.current !== service) return@post
         val pm = service.getSystemService(PowerManager::class.java)!!
         // The always-listening fallback must never send environmental audio to a network provider.
         val platformRecognizer = hasPlatformEngine(service) && !VoiceId.enabled(service)
@@ -1330,7 +1362,7 @@ class Ears(private val service: CapriService) {
             private set
         fun setConversation(context: Context, on: Boolean) {
             val svc = CapriService.current
-            val active = on && allowed(context) && svc?.ears != null && !GptLive.running &&
+            val active = on && allowed(context) && svc?.ears?.held == false && !GptLive.running &&
                 !CapriService.gamer && !CapriService.saving && !MicGuard.busy(context)
             if (conversation == active) return
             conversation = active
