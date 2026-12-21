@@ -50,6 +50,7 @@ import { streaming } from './stream.js';
 import { birthday } from './birthday.js';
 import { reading } from './reading.js';
 import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… by voice (Home Assistant)
+import * as imageCore from './image-core.js'; // (1.17.0) pictures from chat (image.js)
 import { minecraft } from './minecraft.js'; // (1.14.0) a Minecraft addon, made from a sentence (minecraft-core.js)
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
 import { feelings } from './feelings.js'; // (1.14.0) her moods from what you do: joy, anger, sadness, boredom (feelings-core.js)
@@ -1751,22 +1752,111 @@ function imagePrompt(value) {
   if (!prompt || IMAGE_BLOCKED.test(prompt)) return { ok: false, code: 'unsafe' };
   return { ok: true, prompt };
 }
+// (1.17.0) elaborate pictures: the picture AI of the key she gave (Gemini, then OpenAI), her own picture server if she set
+// one, and Pollinations (no key) last. The answer is the picture's bytes as base64 (image.js saves it for ibisPaint and the
+// gallery), never a link, so the file is hers and opens without a connection.
+const IMAGE_MODELS = ['gemini-2.5-flash-image', 'gemini-2.0-flash-preview-image-generation', 'gemini-2.5-flash-image-preview'];
+const imageRest = new Map();
+const b64Of = (bytes) => imageCore.toBase64(bytes);
 async function generateImage(value) {
   const clean = imagePrompt(value);
   if (!clean.ok) return clean;
+  const conf = await llmConfig();
+  const tried = [];
+  const done = (bytes, provider) => {
+    const kind = imageCore.sniff(bytes);
+    return kind ? { ok: true, b64: b64Of(bytes), kind, provider } : null;
+  };
+  // 1. Gemini (its free keys have no quota for pictures: the answer says so and the next way goes on)
+  const gem = conf.apiKeys?.gemini;
+  if (gem) {
+    for (const model of IMAGE_MODELS) {
+      if ((imageRest.get(model) || 0) > Date.now()) continue;
+      try {
+        const res = await nativeFetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': gem },
+          body: JSON.stringify({ contents: [{ parts: [{ text: clean.prompt }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } }),
+          signal: AbortSignal.timeout(90000),
+        });
+        if (!res.ok) {
+          tried.push(`gemini ${res.status}`);
+          if (res.status === 429) imageRest.set(model, Date.now() + 10 * 60 * 1000); // no quota for pictures (free keys): not again for a while
+          if (res.status === 404 || res.status === 410) imageRest.set(model, Date.now() + 60 * 60 * 1000);
+          await res.text().catch(noop);
+          if (res.status === 400 || res.status === 401 || res.status === 403) break; // the key, not the model
+          continue;
+        }
+        const parts = (await res.json())?.candidates?.[0]?.content?.parts || [];
+        const hit = parts.find((p) => (p.inlineData || p.inline_data)?.data);
+        const bytes = hit ? imageCore.fromBase64((hit.inlineData || hit.inline_data).data) : null;
+        const out = bytes && done(bytes, 'gemini');
+        if (out) return out;
+        tried.push('gemini empty');
+      } catch (err) {
+        tried.push(`gemini ${err.message}`);
+      }
+    }
+  }
+  // 2. OpenAI's picture model, with her OpenAI key
+  const oa = conf.apiKeys?.openai;
+  if (oa) {
+    try {
+      const res = await nativeFetch('https://api.openai.com/v1/images/generations', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${oa}` },
+        body: JSON.stringify({ model: 'gpt-image-1', prompt: clean.prompt, n: 1, size: '1024x1024' }),
+        signal: AbortSignal.timeout(120000),
+      });
+      if (res.ok) {
+        const item = (await res.json())?.data?.[0];
+        const out = item?.b64_json ? done(imageCore.fromBase64(item.b64_json), 'openai') : null;
+        if (out) return out;
+      } else {
+        tried.push(`openai ${res.status}`);
+        await res.text().catch(noop);
+      }
+    } catch (err) {
+      tried.push(`openai ${err.message}`);
+    }
+  }
+  // 3. her own OpenAI-compatible picture server (Ajustes › config imageUrl)
   const configured = String(cfg.imageUrl || '').trim();
   if (configured) {
-    const endpoint = `${configured.replace(/\/$/, '')}/images/generations`;
-    const headers = { 'content-type': 'application/json' };
-    const key = String(cfg.imageApiKey || '').trim();
-    if (key) headers.authorization = `Bearer ${key}`;
-    const res = await nativeFetch(endpoint, { method: 'POST', headers, body: JSON.stringify({ prompt: clean.prompt, n: 1, size: '1024x1024' }), signal: AbortSignal.timeout(90000) });
-    if (!res.ok) return { ok: false, code: 'server', status: res.status };
-    const item = (await res.json())?.data?.[0];
-    const url = item?.url || (item?.b64_json ? `data:image/png;base64,${item.b64_json}` : '');
-    return url ? { ok: true, url, provider: 'custom' } : { ok: false, code: 'empty' };
+    try {
+      const headers = { 'content-type': 'application/json' };
+      const key = String(cfg.imageApiKey || '').trim();
+      if (key) headers.authorization = `Bearer ${key}`;
+      const res = await nativeFetch(`${configured.replace(/\/$/, '')}/images/generations`, { method: 'POST', headers, body: JSON.stringify({ prompt: clean.prompt, n: 1, size: '1024x1024' }), signal: AbortSignal.timeout(90000) });
+      if (res.ok) {
+        const item = (await res.json())?.data?.[0];
+        let bytes = item?.b64_json ? imageCore.fromBase64(item.b64_json) : null;
+        if (!bytes && /^https:\/\//i.test(item?.url || '')) bytes = new Uint8Array(await (await nativeFetch(item.url, { signal: AbortSignal.timeout(60000) })).arrayBuffer());
+        const out = bytes && done(bytes, 'custom');
+        if (out) return out;
+      } else {
+        tried.push(`custom ${res.status}`);
+        await res.text().catch(noop);
+      }
+    } catch (err) {
+      tried.push(`custom ${err.message}`);
+    }
   }
-  return { ok: true, provider: 'pollinations', url: `https://image.pollinations.ai/prompt/${encodeURIComponent(clean.prompt)}?nologo=true&width=1024&height=1024` };
+  // 4. Pollinations, no key: simple and sometimes busy
+  try {
+    const res = await nativeFetch(`https://image.pollinations.ai/prompt/${encodeURIComponent(clean.prompt)}?nologo=true&width=1024&height=1024`, { signal: AbortSignal.timeout(75000) });
+    if (res.ok) {
+      const out = done(new Uint8Array(await res.arrayBuffer()), 'pollinations');
+      if (out) return out;
+    } else {
+      tried.push(`pollinations ${res.status}`);
+      await res.text().catch(noop);
+    }
+  } catch (err) {
+    tried.push(`pollinations ${err.message}`);
+  }
+  console.warn('[capri] image: no way worked', tried.join('; '));
+  return { ok: false, code: 'server', needKey: !gem && !oa };
 }
 
 const after = (fn) => (...args) => ready.then(() => fn(...args));

@@ -9,6 +9,7 @@ import { extraAsk } from './asks.js';
 import { clean as cleanMarks, mood } from '../capri/src/renderer/js/chat.js';
 import { LIMITS, storedText, fitHistory, parsePart, PartBuffer, RECEIVED, TOO_BIG, cleanKeepingCode } from './longtext.js';
 import { studyMode } from './study.js';
+import { imageMaker } from './image.js';
 
 // (1.16.x) her answer as she says it, but a code block in it stays as it was written (no `_`, `#` or `*` taken out of code)
 const clean = (text) => cleanKeepingCode(String(text).replace(/<think>[\s\S]*?(<\/think>|$)/g, ''), cleanMarks);
@@ -25,6 +26,7 @@ export function appChat({ lang }) {
   const pick = (dict) => dict[lang()] || dict.en;
   // (study) her exam over a document you shared (study.js): window.dev.study is also what share.js keeps the document in
   const study = studyMode({ lang });
+  const images = imageMaker({ lang }); // (1.17.0) pictures from chat, for the app and ibisPaint
   if (window.dev) window.dev.study = study;
   // (1.13.0) the live voice conversation (the Chat tab's call button) is on or off: her answers get short and spoken
   on('live:call', (msg = {}) => { window.capriLiveCall = Boolean(msg.on); });
@@ -100,13 +102,15 @@ export function appChat({ lang }) {
     // (1.16.x) the quick things (a picture, a game, an app, music) are asked in short messages only: a long text or a file
     // is for her to read, and words in it ("make", "crear"…) are not orders
     const short = !attach && text.length <= 400;
-    const requestedImage = short ? imageRequest(text) : '';
-    if (requestedImage) {
-      const made = await window.host.imageGenerate(requestedImage).catch(() => ({ ok: false, code: 'offline' }));
-      const words = IMAGE_LINES[lang()] || IMAGE_LINES.en;
-      if (!made?.ok) return reply(made?.code === 'unsafe' ? words.unsafe : words.failed, 'aside', false);
-      send('appchat:reply', { id, text: words.done, face: 'laugh', ok: true, image: made.url });
-      dev?.chatVoice?.say?.(words.done, `app-${id}`);
+    // (1.17.0) «dibuja un círculo azul», «crea una imagen de… para ibisPaint»: a simple shape she draws herself, the rest from
+    // the picture AI of your key; saved as PNG (and a layered PSD) in the gallery, opened in ibisPaint on tap (image.js)
+    const wantsImage = short ? images.ask(text) : null;
+    if (wantsImage) {
+      dev?.capri?.pulse?.();
+      const made = await images.run(wantsImage).catch(() => ({ line: (IMAGE_FAILED[lang()] || IMAGE_FAILED.en), face: 'aside' }));
+      send('appchat:reply', { id, text: made.line, face: made.face || 'smug', ok: Boolean(made.image), ...(made.image ? { image: made.image } : {}) });
+      if (made.image) dev?.chatVoice?.say?.(made.spoken || made.line, `app-${id}`);
+      else dev?.chatVoice?.end?.(`app-${id}`);
       return;
     }
     dev?.chatVoice?.warm?.(); // (1.11.8) her voice starts loading while her AI writes
@@ -163,23 +167,10 @@ export function appChat({ lang }) {
   }
 }
 
-function imageRequest(text) {
-  const value = String(text || '').trim();
-  if (!/\b(?:haz|genera|crea|dibuja|produce|make|create|generate|draw)\b/i.test(value)) return '';
-  const match = value.match(/(?:haz|genera|crea|dibuja|produce|make|create|generate|draw)(?:\s+(?:una?|an?|a)\s+)?(?:imagen|image|foto|picture|dibujo|drawing)?(?:\s+(?:de|of|about))?\s*(.+)$/i);
-  return match?.[1]?.trim() || value;
-}
-
-const IMAGE_LINES = {
-  es: { done: 'Listo: te preparé la imagen.', unsafe: 'No puedo crear esa imagen. Prueba con una idea apta para todo público.', failed: 'No pude crearla ahora. Comprueba tu conexión e inténtalo otra vez.' },
-  en: { done: 'Done — I made the picture for you.', unsafe: 'I can’t make that picture. Try a family-friendly idea.', failed: 'I couldn’t make it this time. Check your connection and try again.' },
-  fr: { done: 'Voilà, je t’ai préparé l’image.', unsafe: 'Je ne peux pas créer cette image. Essaie une idée tout public.', failed: 'Je n’ai pas pu la créer. Vérifie ta connexion et réessaie.' },
-  pt: { done: 'Pronto: preparei a imagem.', unsafe: 'Não posso criar essa imagem. Tente uma ideia para todos.', failed: 'Não consegui criar agora. Confira a conexão e tente de novo.' },
-  ru: { done: 'Готово — я создала картинку.', unsafe: 'Я не могу создать такую картинку. Попробуй безопасную идею.', failed: 'Не получилось создать. Проверь соединение и попробуй ещё раз.' },
-  vi: { done: 'Xong rồi, mình đã tạo ảnh cho bạn.', unsafe: 'Mình không thể tạo ảnh đó. Hãy thử ý tưởng phù hợp mọi người.', failed: 'Mình chưa tạo được. Kiểm tra mạng rồi thử lại nhé.' },
-  ja: { done: 'できたよ。画像を作ったの。', unsafe: 'その画像は作れないよ。みんな向けの案を試してね。', failed: '今は作れなかった。接続を確認してもう一度試してね。' },
-  de: { done: 'Fertig — ich habe das Bild erstellt.', unsafe: 'Dieses Bild kann ich nicht erstellen. Versuch eine jugendfreie Idee.', failed: 'Ich konnte es gerade nicht erstellen. Prüfe die Verbindung und versuch es erneut.' },
-  it: { done: 'Fatto: ho preparato l’immagine.', unsafe: 'Non posso creare quell’immagine. Prova un’idea adatta a tutti.', failed: 'Non sono riuscita a crearla. Controlla la connessione e riprova.' },
+const IMAGE_FAILED = {
+  es: 'No pude crearla ahora. Inténtalo otra vez.', en: 'I couldn’t make it this time. Try again.', fr: 'Je n’ai pas pu la créer. Réessaie.',
+  pt: 'Não consegui criar agora. Tente de novo.', ru: 'Не получилось создать. Попробуй ещё раз.', vi: 'Mình chưa tạo được. Thử lại nhé.',
+  ja: '今は作れなかった。もう一度試してね。', de: 'Ich konnte es gerade nicht erstellen. Versuch es erneut.', it: 'Non sono riuscita a crearla. Riprova.',
 };
 
 const WAIT = {

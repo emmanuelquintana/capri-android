@@ -206,6 +206,11 @@ class HostBridge(private val service: CapriService) {
         "addon:save" -> obj(args).let { a -> Addons.save(service, a.optString("name"), a.optString("b64")) }
         "addon:open" -> obj(args).let { a -> Addons.open(service, a.optString("name")) }
 
+        // (1.17.0) a picture Capri drew or asked an AI for (image.js): kept in the gallery, opened in ibisPaint (ImageFiles.kt)
+        "image:save" -> obj(args).let { a -> ImageFiles.save(service, a.optString("name"), a.optString("b64")) }
+        "image:open" -> obj(args).let { a -> ImageFiles.open(service, a.optString("name"), a.optBoolean("ibis")) }
+        "image:ibis" -> ImageFiles.ibisInstalled(service)
+
         // (1.14.0) "llama a mamá": the contacts (read here, decided in call-core.js) and the dialer (Contacts.kt)
         "contacts:status" -> Contacts.allowed(service)
         "contacts:list" -> Contacts.list(service)

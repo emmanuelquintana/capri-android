@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Capri makes pictures and files for ibisPaint:** ask «draw a blue circle» and she draws it herself, offline; for elaborate things («make a picture of a dragon») she uses the image AI of your Gemini or OpenAI key. It is saved in your gallery (Capri folder); say «for ibisPaint» or «with layers» and she also makes a layered .psd file, and tapping the picture in the chat opens it in ibisPaint.
 - **A clearer app:** the bottom bar now has 5 labeled buttons: Chat, Home, My Capri, Fun and Settings.
 - Neural recognition is the default for Spanish and English when listening is enabled.
 - **New Home:** a direct button to grant the permission and a «Discover» card that shows you something Capri can already do, every day.

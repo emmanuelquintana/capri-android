@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Capri tạo ảnh và tệp cho ibisPaint:** hãy nói «vẽ hình tròn xanh» và cô ấy tự vẽ, không cần mạng; với thứ phức tạp («tạo ảnh con rồng») cô ấy dùng AI ảnh từ khóa Gemini hoặc OpenAI của bạn. Ảnh lưu trong thư viện (thư mục Capri); nói «cho ibisPaint» hoặc «nhiều lớp» thì cô ấy làm thêm tệp .psd nhiều lớp, và chạm vào ảnh trong chat sẽ mở bằng ibisPaint.
 - **Ứng dụng rõ ràng hơn:** thanh dưới có 5 nút kèm tên: Chat, Trang chủ, Capri của tôi, Giải trí và Cài đặt.
 - Khi bật nghe, nhận dạng giọng nói bằng mạng nơ-ron là mặc định cho tiếng Tây Ban Nha và tiếng Anh.
 - **Trang chủ mới:** nút cấp quyền trực tiếp và thẻ «Khám phá» mỗi ngày giới thiệu một điều Capri đã làm được.

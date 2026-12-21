@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Capri crée des images et des fichiers pour ibisPaint :** demande « dessine un cercle bleu » et elle le dessine elle-même, hors ligne ; pour les choses élaborées (« crée une image d’un dragon ») elle utilise l’IA d’images de ta clé Gemini ou OpenAI. Elle est enregistrée dans ta galerie (dossier Capri) ; dis « pour ibisPaint » ou « avec des calques » et elle fait aussi un fichier .psd à calques ; toucher l’image dans le chat l’ouvre dans ibisPaint.
 - **Une appli plus claire :** la barre du bas a 5 boutons avec leur nom : Chat, Accueil, Mon Capri, Loisirs et Réglages.
 - La reconnaissance neuronale est activée par défaut pour l’espagnol et l’anglais lorsque vous activez l’écoute.
 - **Nouvel accueil :** un bouton direct pour donner l'autorisation et une carte « Découvre » qui te montre chaque jour ce que Capri sait déjà faire.

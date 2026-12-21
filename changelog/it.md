@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Capri crea immagini e file per ibisPaint:** chiedi «disegna un cerchio blu» e lo disegna lei, offline; per cose elaborate («crea un’immagine di un drago») usa l’IA di immagini della tua chiave Gemini o OpenAI. Viene salvata nella galleria (cartella Capri); di’ «per ibisPaint» o «con livelli» e crea anche un file .psd a livelli; toccando l’immagine nella chat si apre in ibisPaint.
 - **Un'app più chiara:** la barra in basso ha 5 pulsanti con il nome: Chat, Home, Il mio Capri, Svago e Impostazioni.
 - Quando attivi l’ascolto, il riconoscimento neurale è predefinito per spagnolo e inglese.
 - **Nuova Home:** un pulsante diretto per dare il permesso e la scheda «Scopri», che ogni giorno mostra qualcosa che Capri sa già fare.

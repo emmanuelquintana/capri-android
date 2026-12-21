@@ -1210,7 +1210,7 @@
     <string name="ears_onlyme_quiet">Está sonando algo más: espera a que haya silencio y dilo otra vez.</string>
     <string name="ears_onlyme_longer">Muy corto: di una frase más larga (2 segundos), como «Capri, quiero que aprendas mi voz».</string>
     <string name="ears_onlyme_nomodel">Descargando el modelo de voz (13 MB)… dilo otra vez en un minuto.</string>
-    <string name="chat_generated_image">Imagen generada. Toca para guardar o compartir.</string>
+    <string name="chat_generated_image">Imagen hecha por Capri. Toca para abrirla en ibisPaint o compartir.</string>
     <string name="local_voice_api">Servidor de voz local o propio</string>
     <string name="local_voice_api_how">Servidor opcional compatible con OpenAI para reconocer y sintetizar voz. HTTP solo se permite en este teléfono (127.0.0.1); usa HTTPS en otro dispositivo. La clave se queda aquí.</string>
     <string name="local_voice_url_hint">URL del servidor (por ejemplo https://voz.ejemplo)</string>

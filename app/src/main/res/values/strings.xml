@@ -1211,7 +1211,7 @@
     <string name="ears_onlyme_quiet">Something else is playing: wait for silence and say it again.</string>
     <string name="ears_onlyme_longer">Too short: say a longer sentence (2 seconds), like “Capri, I want you to learn my voice”.</string>
     <string name="ears_onlyme_nomodel">Downloading the voice model (13 MB)… say it again in a minute.</string>
-    <string name="chat_generated_image">Generated image. Tap to save or share.</string>
+    <string name="chat_generated_image">Picture made by Capri. Tap to open it in ibisPaint or share.</string>
     <string name="local_voice_api">Local or private voice server</string>
     <string name="local_voice_api_how">Optional OpenAI-compatible ASR/TTS server. HTTP is allowed only on this phone (127.0.0.1); use HTTPS for another device. The key stays here.</string>
     <string name="local_voice_url_hint">Server URL (for example https://voice.example)</string>
