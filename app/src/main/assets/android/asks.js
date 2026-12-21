@@ -13,6 +13,7 @@ import { SPLIT_ASK, MERGE_ASK } from './twin.js';
 import { controlAsk, wire as wireControl } from './control.js';
 import { messageAsk, confirmAsk, searchAsk } from './phone-act.js';
 import { confirmCall } from './call-confirm.js';
+import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { parseMessage } from './phone-act-core.js';
 
 const GAMES_ASK = /juguemos|jugar (?:algo|contigo|conmigo|ajedrez|buscaminas|cartas|al? (?:21|gato|ajedrez|buscaminas|blackjack|tres en raya|ping ?pong|piedra,? papel))|jugar (?:ping ?pong|piedra,? papel)|juega(?:s)? conmigo|quiero jugar (?:contigo|algo|ajedrez|buscaminas|cartas)|tus juegos|let'?s play|play (?:a game|with me|chess|minesweeper|cards|blackjack|tic.?tac.?toe|ping ?pong|rock,? paper)|your games|jouons|on joue|joue avec moi|jouer aux? (?:échecs|cartes|démineur|morpion)|vamos jogar|bora jogar|joga comigo|jogar (?:xadrez|cartas|campo minado|jogo da velha)|давай (?:сыграем|поиграем)|поиграй со мной|сыграем в/iu;
@@ -155,7 +156,7 @@ export function extraAsk(text, lang) {
   const said = String(text || '').trim();
   if (!said) return null;
   // (1.14.0) "sí" / "no" to "¿Lo envío?" (phone-act.js): first, so a yes is never read as anything else
-  const confirmed = confirmCall(said, lang) || confirmAsk(said, lang);
+  const confirmed = pilotAsk(said, lang) || confirmCall(said, lang) || confirmAsk(said, lang);
   if (confirmed) return confirmed;
   const words = said.split(/\s+/).length;
   // (1.10.0) "Capri, divídete" / "júntense": two of her, or one again (twin.js)

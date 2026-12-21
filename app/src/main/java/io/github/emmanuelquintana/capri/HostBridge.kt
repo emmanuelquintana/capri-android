@@ -98,6 +98,7 @@ class HostBridge(private val service: CapriService) {
         "saver:set" -> service.setSaving(obj(args).optBoolean("on"))
         // (1.10.0) she uses your phone for you, if you turned it on (ControlService.kt)
         "control:state" -> ControlService.instance != null
+        "pilot:state" -> BuildConfig.PILOT // (1.17.0) Pilot exists only in the APK, never in the Play build
         "control:do" -> obj(args).let { a ->
             val svc = ControlService.instance
             if (svc == null) false else { svc.act(a.optString("what"), a.optString("text")); true }
