@@ -1079,6 +1079,8 @@
     <string name="player_redirect">Адрес возврата (Redirect URI)</string>
     <string name="player_services">Другие сервисы</string>
     <string name="player_err">Не удалось выполнить действие.</string>
+    <string name="player_err_client">Client ID недействителен: это 32 буквы и цифры. Скопируй его из своего приложения в панели Spotify (не Client Secret).</string>
+    <string name="player_err_premium">Spotify не завершил подключение. С 2026 года для создания приложения в панели разработчика нужен Premium, а твой аккаунт должен быть в Users and Access.</string>
     <string name="player_tidal_client">Client ID TIDAL</string>
     <string name="player_tidal_connect">Подключить TIDAL</string>
     <string name="player_tidal_wait">Ждём TIDAL…</string>

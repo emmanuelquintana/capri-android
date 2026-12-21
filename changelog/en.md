@@ -14,6 +14,10 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Settings in 7 sections**, with the status of everything in view (permissions, AI, voice).
 - **New guided tour** that explains voice, AI keys and your account, step by step.
 
+- **🛠️ Bug fixes**
+- **Spotify tells you what’s wrong:** if the Client ID isn’t valid (32 letters and numbers) it says so, and if Spotify doesn’t finish connecting it reminds you its developer dashboard needs Premium.
+- **Your account saves the quota:** it saves at most once an hour, and a failed read can no longer overwrite your cloud copy.
+
 ## 1.16.9
 
 - **🛠 Bugs fixed**

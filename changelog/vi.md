@@ -14,6 +14,10 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Cài đặt chia 7 mục**, trạng thái từng thứ hiện rõ.
 - **Hướng dẫn mới** giải thích giọng nói, khóa AI và tài khoản từng bước.
 
+- **🛠️ Sửa lỗi**
+- **Spotify cho biết lỗi ở đâu:** nếu Client ID không hợp lệ (32 chữ cái và số) Capri sẽ nói rõ, và nếu Spotify không kết nối xong Capri nhắc rằng trang nhà phát triển cần Premium.
+- **Tài khoản tiết kiệm hạn mức:** lưu tối đa mỗi giờ một lần, và một lần đọc lỗi không còn ghi đè bản sao trên đám mây.
+
 ## 1.16.9
 
 - **🛠 Đã sửa lỗi**

@@ -14,6 +14,10 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Réglages en 7 sections**, avec l'état de chaque chose bien visible.
 - **Nouveau parcours guidé** qui explique la voix, les clés d'IA et ton compte, pas à pas.
 
+- **🛠️ Corrections**
+- **Spotify t’explique ce qui cloche :** si l’ID client n’est pas valide (32 lettres et chiffres) elle te le dit, et si Spotify ne termine pas la connexion elle rappelle que son tableau de bord développeur demande Premium.
+- **Ton compte ménage le quota :** une sauvegarde par heure au maximum, et une lecture ratée ne peut plus écraser ta copie dans le cloud.
+
 ## 1.16.9
 
 - **🛠 Bugs corrigés**

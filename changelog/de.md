@@ -14,6 +14,10 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Einstellungen in 7 Bereichen**, mit sichtbarem Status.
 - **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
 
+- **🛠️ Fehlerbehebungen**
+- **Spotify sagt, was nicht stimmt:** Ist die Client-ID ungültig (32 Buchstaben und Zahlen), sagt sie es, und schließt Spotify die Verbindung nicht ab, erinnert sie daran, dass das Entwickler-Dashboard Premium verlangt.
+- **Dein Konto schont das Kontingent:** höchstens ein Speichern pro Stunde, und ein fehlgeschlagenes Lesen überschreibt deine Cloud-Kopie nicht mehr.
+
 ## 1.16.9
 
 - **🛠 Behobene Fehler**

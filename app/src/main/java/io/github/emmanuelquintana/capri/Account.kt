@@ -29,9 +29,9 @@ object Account {
     private const val AUTH = "https://identitytoolkit.googleapis.com/v1/accounts"
     private const val DOC = "https://firestore.googleapis.com/v1/projects/$PROJECT/databases/(default)/documents/users"
     private const val CHATLOG_MAX = 1_500_000 // (gzipped it's a few hundred KB: a cloud copy holds up to 1 MB)
-    private const val QUIET_MS = 600_000L // (1.16.2) 10 min: the free Firestore quota ran out with a save every 90 s
-    private const val MIN_GAP_MS = 30 * 60_000L
-    private const val QUOTA_RETRY_MS = 30L * 60_000L // (1.16.1) the server's daily quota: try again in half an hour
+    private const val QUIET_MS = 900_000L // (1.17: 15 min; 1.16.2: 10 min): the free Firestore quota ran out with a save every 90 s
+    private const val MIN_GAP_MS = 60 * 60_000L // (1.17) one save an hour at most: the free daily quota is shared by every user
+    private const val QUOTA_RETRY_MS = 90L * 60_000L // (1.17: 90 min; 1.16.1: 30) the server's daily quota: try again later, the copy stays on the phone
 
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
     @Volatile private var pending = false
@@ -297,7 +297,9 @@ object Account {
             prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
             return
         }
-        val cloud = runCatching { download(c)?.third }.getOrNull()
+        // (1.17) a failed read (429 quota, no signal) is NOT «no copy yet»: it used to go on and write over the cloud copy
+        // without joining it, and it spent a second call of the shared daily quota. Only a 404 means there is no copy.
+        val cloud = download(c)?.third
         cloud?.optJSONArray("chatlog")?.let { ChatLog.merge(c, it) }
         cloud?.optJSONObject("convs")?.let { Conversations.merge(c, it) } // (1.16.0)
         val snap = snapshot(c)
@@ -372,7 +374,7 @@ object Account {
                 Diag.add("W", "account: autosave ${why ?: e.javaClass.simpleName}")
                 if (why == R.string.account_err_quota) {
                     again = true
-                    Diag.add("I", "account: quota reached, saving again in 30 min")
+                    Diag.add("I", "account: quota reached, saving again in 90 min")
                 }
             }
             if (again) changedIn(app, QUOTA_RETRY_MS)

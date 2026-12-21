@@ -14,6 +14,10 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Ajustes em 7 seções**, com o estado de cada coisa à vista.
 - **Novo guia** que explica a voz, as chaves de IA e sua conta, passo a passo.
 
+- **🛠️ Correções**
+- **O Spotify diz o que falha:** se o Client ID não for válido (32 letras e números) ela avisa, e se o Spotify não terminar de conectar lembra que o painel de desenvolvedores exige Premium.
+- **Sua conta poupa a cota:** salva no máximo uma vez por hora, e uma leitura que falha já não sobrescreve sua cópia na nuvem.
+
 ## 1.16.9
 
 - **🛠 Erros corrigidos**

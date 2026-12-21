@@ -15,6 +15,10 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Ajustes en 7 secciones**, con el estado de cada cosa a la vista (permisos, IA, voz).
 - **Vista guiada nueva** que te explica la voz, las claves de IA y tu cuenta, paso a paso.
 
+- **🛠️ Errores corregidos**
+- **Spotify te dice qué falla:** si el Client ID no es válido (son 32 letras y números), te lo explica, y si Spotify no termina de conectar te recuerda que su panel de desarrolladores pide Premium.
+- **Tu cuenta cuida el cupo:** se guarda como máximo una vez por hora y una lectura fallida ya no puede pisar tu copia en la nube.
+
 ## 1.16.9
 
 - **🛠️ Errores corregidos**

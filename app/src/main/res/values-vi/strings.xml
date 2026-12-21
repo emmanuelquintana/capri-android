@@ -1057,6 +1057,8 @@
     <string name="player_redirect">Địa chỉ chuyển hướng (Redirect URI)</string>
     <string name="player_services">Dịch vụ khác</string>
     <string name="player_err">Không thể hoàn tất thao tác.</string>
+    <string name="player_err_client">Client ID không hợp lệ: gồm 32 chữ cái và số. Hãy sao chép từ ứng dụng của bạn trong bảng điều khiển Spotify (không phải Client Secret).</string>
+    <string name="player_err_premium">Spotify chưa kết nối xong. Từ 2026, trang nhà phát triển yêu cầu tài khoản Premium để tạo ứng dụng, và tài khoản của bạn phải có trong Users and Access.</string>
     <string name="player_tidal_client">Client ID TIDAL</string>
     <string name="player_tidal_connect">Kết nối TIDAL</string>
     <string name="player_tidal_wait">Đang chờ TIDAL…</string>

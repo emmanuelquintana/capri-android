@@ -14,6 +14,10 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Impostazioni in 7 sezioni**, con lo stato di tutto ben visibile.
 - **Nuova guida** che spiega voce, chiavi IA e account, passo dopo passo.
 
+- **🛠️ Correzioni**
+- **Spotify ti dice cosa non va:** se il Client ID non è valido (32 lettere e numeri) lo spiega, e se Spotify non completa la connessione ricorda che il pannello sviluppatori richiede Premium.
+- **Il tuo account risparmia la quota:** salva al massimo una volta l’ora, e una lettura fallita non può più sovrascrivere la tua copia nel cloud.
+
 ## 1.16.9
 
 - **🛠 Errori corretti**
