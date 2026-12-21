@@ -214,6 +214,7 @@
     </plurals>
     <string name="settings_her">画面の上のカプリ</string>
     <string name="settings_size">サイズ</string>
+    <string name="her_screen_how">大きさ、元気さ、ゴーストモード。</string>
     <string name="size_xs">ミニ</string>
     <string name="size_s">小</string>
     <string name="size_m">普通</string>
