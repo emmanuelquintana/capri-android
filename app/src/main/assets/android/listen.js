@@ -470,7 +470,7 @@ export function listen({ toggleVisible, visible }) {
     if (cm?.heard(heard.text)) return;
     window.dev.voicelines?.stop(); // (1.11.0) whatever she was still saying: you're talking now
     window.dev.chatVoice?.warm?.(); // (1.11.8) her voice starts loading while she works out her answer
-    handle(pickHeard(heard), { toggleVisible, visible, live: heard.live, conv: heard.conv })
+    handle(pickHeard(heard), { toggleVisible, visible, live: heard.live || Boolean(globalThis.capriLiveCall), conv: heard.conv })
       .catch(() => console.error('[capri] voice request failed'));
   });
 }
