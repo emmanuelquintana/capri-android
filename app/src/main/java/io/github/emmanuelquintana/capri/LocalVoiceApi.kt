@@ -28,17 +28,15 @@ object LocalVoiceApi {
     }
 
     /** Solo después de confirmar el nombre localmente y comprobar la voz del propietario. */
-    fun refine(c: Context, pcm: ShortArray, lang: String, current: () -> Boolean): String? {
-        if (!active(c) || !current() || pcm.size !in 1600..320000) return null
+    fun refine(c: Context, pcm: ByteArray, lang: String, current: () -> Boolean): String? {
+        if (!active(c) || !current() || pcm.size !in 3200..640000) return null
         val base = valid(url(c)) ?: return null
         val id = model(c)
         if (id !in models) return null
         if (prefs(c).getString("host", null) != base || prefs(c).getString("model", null) != id) return null
         val secret = key(c)
         if (secret.isBlank()) return null
-        val bytes = java.nio.ByteBuffer.allocate(pcm.size * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN)
-        bytes.asShortBuffer().put(pcm)
-        val body = CloudEar.wav(bytes.array())
+        val body = CloudEar.wav(pcm)
         val conn = URL("$base/v1/capri/transcribe").openConnection() as HttpURLConnection
         try {
             conn.instanceFollowRedirects = false
@@ -59,7 +57,7 @@ object LocalVoiceApi {
             val response = ByteArray(size)
             java.io.DataInputStream(conn.inputStream).use { it.readFully(response) }
             val text = JSONObject(String(response, Charsets.UTF_8)).optString("text")
-            return CloudEar.clean(text, emptyList(), lang, pcm.size / 16L)
+            return CloudEar.clean(text, emptyList(), lang, pcm.size / 32L)
         } finally {
             conn.disconnect()
         }

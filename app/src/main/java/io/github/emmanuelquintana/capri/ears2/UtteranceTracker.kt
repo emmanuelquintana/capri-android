@@ -89,7 +89,10 @@ class UtteranceTracker(
         val closed = updateSpeechRun(now, speech)
         if (armed) return stepArmed(now, speech)
         if (keyword != null && !awake) {
-            arm(now, keyword, speech)
+            // A keyword can arrive during trailing silence or on the very frame closing the run.
+            if (closed != null && closed.speechMs >= minSpeechMs)
+                return Cmd.Capture(framesAgo(now, closed.start), keyword)
+            arm(now, keyword, speech || (runStart >= 0 && speechMs >= minSpeechMs))
             return Cmd.None
         }
         if (awake && closed != null && closed.speechMs >= minSpeechMs) {
@@ -149,7 +152,7 @@ class UtteranceTracker(
         if (speech) speechSinceArm = true
         val speechEnded = speechSinceArm && silentMs >= endSilence
         val tooLong = (now - armStart) * frameMs >= maxUtteranceMs
-        if (speechEnded || tooLong) {
+        if (speechEnded || (tooLong && speechSinceArm)) {
             val cmd = Cmd.Capture(framesAgo(now, armStart), armedKeyword)
             clearPending()
             return cmd

@@ -68,7 +68,6 @@ class WakeWordV2(
 
     override val on: Boolean get() = running
 
-    // (no se usan en v2: la segunda opinión y las alternativas son del oído v1)
     @Volatile override var second: SecondOpinion? = null
     @Volatile override var onAlts: ((List<String>) -> Unit)? = null
 
@@ -113,6 +112,7 @@ class WakeWordV2(
     override fun stop() {
         running = false
         recognitionGate.cancel()
+        second?.cancel()
         sessions?.cancel()
     }
 
@@ -412,7 +412,7 @@ class WakeWordV2(
         if (!running || mine != gen || !sess.isCurrent(sid)) return
         // (solo mi voz, VoiceId.kt) la misma regla que WakeWord.mine(): sin su nombre, ni conversación, ni enseñanza, todo pasa;
         // si no, la huella de esta petición tiene que ser la mía
-        if (VoiceId.enabled(context) && (Ears.namedIn(heard) || Ears.conversation || VoiceId.enrolling(context))) {
+        if (VoiceId.enabled(context) && (Ears.namedIn(heard) || isAwake() || VoiceId.enrolling(context))) {
             val othersPlaying = context.getSystemService(AudioManager::class.java)?.isMusicActive == true
             val ms = pcm.size * 1000L / RATE
             val print = EngineCache.voiceprint(context).of(pcm, RATE)
@@ -424,13 +424,20 @@ class WakeWordV2(
         }
         val token = recognitionGate.begin(named || keyword != null, isAwake()) ?: return
         fun current() = running && mine == gen && recognitionGate.isCurrent(token) && sess.isCurrent(sid)
-        val revised = if (named && keyword != null && current()) runCatching {
-            val lang = Ears2.appLang(context) ?: return@runCatching null
-            io.github.emmanuelquintana.capri.LocalVoiceApi.refine(context, pcm, lang, ::current)
-                ?.let { WhisperFilter.clean(it) }?.takeIf { Ears.namedIn(it) }
-        }.getOrNull() else null
+        val refinement = second
+        if (refinement == null || Ears.onlyName(heard) ||
+            (!io.github.emmanuelquintana.capri.LocalVoiceApi.active(context) &&
+             !io.github.emmanuelquintana.capri.CloudEar.ready(context))) {
+            main.post { if (current()) onHeard(heard) }
+            return
+        }
+        val bytes = java.nio.ByteBuffer.allocate(pcm.size * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        bytes.asShortBuffer().put(pcm)
         main.post {
-            if (current()) onHeard(revised ?: heard)
+            if (current()) refinement.ask(bytes.array(), heard, neural = true,
+                verifiedName = named && keyword != null, current = ::current) { alts ->
+                if (current()) onAlts?.invoke(alts) ?: onHeard(alts.first())
+            }
         }
     }
 
@@ -518,7 +525,10 @@ object Ears2 {
     fun langSupported(lang: String): Boolean = lang == "es" || lang == "en"
 
     /** El idioma del oído para este teléfono: el de la app si es español o inglés; si no, null (sigue el oído v1). */
-    fun appLang(context: Context): String? = io.github.emmanuelquintana.capri.Lang.current(context).substringBefore('-').takeIf { langSupported(it) }
+    fun appLang(context: Context): String? =
+        io.github.emmanuelquintana.capri.Lang.get(context).let {
+            if (it == "auto") java.util.Locale.getDefault().language else it.substringBefore('-')
+        }.takeIf { langSupported(it) }
 
     private fun kws(lang: String) = if (lang == "en") ModelPacks.Id.KWS_EN else ModelPacks.Id.KWS_ES
 

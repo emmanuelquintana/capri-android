@@ -1251,4 +1251,5 @@
     <string name="recap_open_button">Mein Recap ansehen ›</string>
     <string name="recap_top_button">Dein Recap ›</string>
     <string name="assistant_consent">Speichere zuerst Server und Modell. Bei Aktivierung sendet CapriAssistant Audio nach dem Erkennen des Weckworts. faster-whisper nutzt deinen Server, whisper-1 nutzt OpenAI und nova-2 nutzt Deepgram.</string>
+    <string name="chat_voice_start_capri">Schalte Capri für den Sprachchat ein.</string>
 </resources>

@@ -18,6 +18,15 @@ object AppChat {
     private val pending = mutableListOf<String>()
     @Volatile var listener: ((Reply) -> Unit)? = null
 
+    // UI only. Recognition already routed this turn, never submit it again as a typed command.
+    var spokenListener: ((String, String, String, String) -> Unit)? = null
+    fun spoken(json: JSONObject) {
+        val question = json.optString("q").trim()
+        val answer = json.optString("a").trim()
+        if (question.isEmpty() || answer.isEmpty()) return
+        main.post { spokenListener?.invoke(json.optString("conv"), question, answer, json.optString("face")) }
+    }
+
     fun ask(context: Context, text: String): String {
         val id = System.currentTimeMillis().toString()
         val json = JSONObject().put("id", id).put("text", text).put("conv", Conversations.active(context)).toString()

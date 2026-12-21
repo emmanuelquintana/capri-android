@@ -216,7 +216,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                     return
                 }
                 if (second != null && onAlts != null) main.post {
-                    if (running && mine == gen && recognitionGate.isCurrent(token)) second.ask(pcm, text) { alts ->
+                    if (running && mine == gen && recognitionGate.isCurrent(token)) second.ask(pcm, text,
+                        current = { running && mine == gen && recognitionGate.isCurrent(token) }) { alts ->
                         if (running && mine == gen && recognitionGate.isCurrent(token)) onAlts?.invoke(alts)
                     }
                 } else main.post { if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(text) }
@@ -389,7 +390,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
     /** Check the enrolled speaker for named commands and every continuous-conversation turn. */
     private fun mine(text: String, prints: List<DoubleArray>, ms: Long): Boolean {
         // (1.13.8) while you teach her your voice, whatever you say counts (any sentence, her name isn't needed)
-        if (!Ears.namedIn(text) && !Ears.conversation && !VoiceId.enrolling(context)) return true
+        if (!Ears.namedIn(text) && !isAwake() && !VoiceId.enrolling(context)) return true
         val mean = prints.takeIf { it.isNotEmpty() }?.let { all -> DoubleArray(all[0].size) { i -> all.filter { it.size == all[0].size }.map { it[i] }.average() } }
         return VoiceId.accept(context, mean?.let { m -> org.json.JSONArray().also { a -> m.forEach { a.put(it) } } }, ms, othersPlaying)
     }

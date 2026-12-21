@@ -648,6 +648,7 @@ class MainActivity : Activity() {
         while (closeSub(animate = false)) Unit
         if (searchField.text.isNotEmpty()) searchField.setText("")
         if (current == TAB_MUSIC && i != TAB_MUSIC) music.onHide()
+        if (i != TAB_CHAT) endChatSession()
         if (i == TAB_STYLE || i == TAB_FUNCS) lastMine = i // (1.17) Mi Capri's last screen, for its button
         if (i == TAB_MUSIC || i == TAB_GAMES) lastFun = i // (1.17) Ocio's last screen, for its button
         val previous = current
@@ -913,7 +914,7 @@ class MainActivity : Activity() {
         ui.motionLevel = ui.motionFrom(this) // (1.16) ultra ligero / ligero / her animations: how much the app moves
         // back in the app: her service can take the microphone again if her ears are on (Android
         // only lets it while the app is in front)
-        if (Ears.enabled(this)) CapriService.current?.voiceChanged()
+        if (Ears.requested(this)) CapriService.current?.voiceChanged()
         refresh()
         checkUpdate()
         newsFeedBox?.let { NewsFeed.show(this, ui, it, onDone = { refreshBell() }) } // (NewsFeed: at most once per 10 minutes)
@@ -927,6 +928,7 @@ class MainActivity : Activity() {
     override fun onPause() {
         super.onPause()
         inFront = false
+        endChatSession()
         ticker.removeCallbacks(tick)
         // (1.12.0) your classes, games, sleep… saved to your account too (only what changed goes up, a little later)
         if (Account.signedIn(this)) Account.changed(this)
@@ -957,6 +959,9 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         if (::music.isInitialized) music.destroy()
         AppChat.listener = null
+        AppChat.spokenListener = null
+        AppChat.partialListener = null
+        Ears.voiceListener = null
         super.onDestroy()
     }
 
@@ -967,8 +972,15 @@ class MainActivity : Activity() {
             return
         }
         // the microphone just allowed from "Turn on": her ears go on with it
-        if (requestCode == Permissions.MIC && wantVoice && Ears.allowed(this)) Ears.setEnabled(this, true)
-        wantVoice = false
+        if (requestCode == Permissions.MIC) {
+            if (wantVoice && Ears.allowed(this)) Ears.setEnabled(this, true)
+            if (wantChat && current == TAB_CHAT) {
+                if (Ears.allowed(this)) toggleChatSession()
+                else Toast.makeText(this, R.string.settings_voice_nomic, Toast.LENGTH_LONG).show()
+            }
+            wantVoice = false
+            wantChat = false
+        }
         // your calendar just allowed from «Tú»: her reminders from it go on with it
         if (requestCode == Permissions.CALENDAR) {
             Agenda.setCalendar(this, Agenda.calendarAllowed(this))
@@ -983,6 +995,33 @@ class MainActivity : Activity() {
     }
 
     private var wantVoice = false
+    private var wantChat = false
+    private var chatSession = false
+
+    private fun endChatSession() {
+        if (chatSession && Ears.conversation) Ears.setConversation(this, false)
+        chatSession = false
+    }
+
+    // A tap is permission for this conversation only. Never flip the persistent wake switch here.
+    fun toggleChatSession() {
+        when {
+            Ears.conversation -> {
+                Ears.setConversation(this, false)
+                chatSession = false
+            }
+            !CapriService.running -> Toast.makeText(this, R.string.chat_voice_start_capri, Toast.LENGTH_LONG).show()
+            !Ears.allowed(this) -> {
+                wantChat = true
+                requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), Permissions.MIC)
+            }
+            else -> {
+                Ears.setConversation(this, true)
+                chatSession = Ears.conversation
+                if (!chatSession) Toast.makeText(this, R.string.voice_busy, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
     /** (1.14.0) She wanted to call someone by name and can't see your contacts yet: Android's prompt, here. */
     private fun askContactsIfWanted(i: Intent?) {
         if (i?.getBooleanExtra(EXTRA_ASK_CONTACTS, false) != true) return
@@ -1014,7 +1053,9 @@ class MainActivity : Activity() {
 
     private fun toggleVoice() {
         if (Ears.enabled(this)) return Ears.setEnabled(this, false).also { refresh() }
-        if (!android.speech.SpeechRecognizer.isRecognitionAvailable(this)) {
+        // Los motores locales y sus descargas no dependen del servicio de voz del sistema.
+        if (Lang.current(this) !in WakeWord.Models.NAMES && !Ears2.wanted(this) &&
+            !Ears.hasPlatformEngine(this)) {
             Toast.makeText(this, if (Vendor.huawei) R.string.settings_voice_none_huawei else R.string.settings_voice_none, Toast.LENGTH_LONG).show()
             return
         }
