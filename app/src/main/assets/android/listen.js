@@ -7,6 +7,7 @@
 import { extraAsk } from './asks.js';
 import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
+import { holdCall, confirmCallsOn } from './call-confirm.js'; // (1.17.0) «¿Llamo a mamá?»: she asks before dialing
 import { BRIEF_ASK, briefLine } from './briefing.js'; // (1.17.0) «mi resumen del día»: greeting, date, weather and two headlines
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
@@ -489,7 +490,16 @@ function bareApp(text, lang) {
 }
 
 /** (1.14.0) "llama a mamá", spoken or typed: a number goes to the dialer; a name is found in your contacts first. { line, face } */
-export async function placeCall(calling, t) {
+export async function placeCall(calling, t, lang = 'es') {
+  // (1.17.0) she asks first ("¿Llamo a mamá?"): a call leaves your phone. The same call, once you say yes
+  if (confirmCallsOn() && (calling.number || calling.who)) {
+    const who = calling.number || calling.whoRaw || calling.who;
+    return { line: holdCall(who, lang, () => dial(calling, t)), face: 'smug' };
+  }
+  return dial(calling, t);
+}
+
+async function dial(calling, t) {
   if (calling.number) {
     const ok = await call('call:dial', { number: calling.number }).catch(() => null);
     if (ok === null) return { line: t.cant, face: 'aside' }; // a PC has no phone
@@ -537,7 +547,7 @@ export function clockFromText(text, lang) {
 export function callFromText(text, lang) {
   const calling = parseCall(text);
   if (!calling) return null;
-  return placeCall(calling, WORDS[WORDS[lang] ? lang : 'en']);
+  return placeCall(calling, WORDS[WORDS[lang] ? lang : 'en'], WORDS[lang] ? lang : 'en');
 }
 
 // (1.16.0, Emma: orders by voice on the PC) the phone's instant orders, no AI (phone-orders-core.js): the phone part is here (pc:do,
@@ -821,7 +831,7 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   }
   const calling = words <= 10 && parseCall(text);
   if (calling) {
-    const done = await placeCall(calling, t);
+    const done = await placeCall(calling, t, lang);
     return answer(done.line, done.face);
   }
   // (1.16.0) "abre WhatsApp y sube el volumen": each part in turn, when every part is one of her instant orders (phone-orders-core.js)

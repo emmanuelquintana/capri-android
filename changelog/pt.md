@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **Ligações com confirmação:** antes de ligar, a Capri pergunta «Ligo para a mamãe?» e espera o seu «sim». Com «não», «cancela» ou «para», ela não liga.
 - **Resumo do dia:** diga «Capri, meu resumo do dia» e ela fala a saudação, a data, o clima e duas notícias de uma vez.
 - **Um app mais claro:** a barra de baixo agora tem 5 botões com nome: Chat, Início, Meu Capri, Lazer e Ajustes.
 - O reconhecimento neural é o padrão em espanhol e inglês quando a escuta está ativa.

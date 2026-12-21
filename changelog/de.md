@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Anrufe mit Rückfrage:** Vor dem Anruf fragt Capri „Soll ich Mama anrufen?“ und wartet auf dein „Ja“. Bei „Nein“, „Abbrechen“ oder „Stopp“ ruft sie nicht an.
 - **Tagesübersicht:** Sag „Capri, meine Tagesübersicht“ und sie nennt Gruß, Datum, Wetter und zwei Nachrichten auf einmal.
 - **Eine klarere App:** Die untere Leiste hat jetzt 5 beschriftete Tasten: Chat, Start, Mein Capri, Freizeit und Einstellungen.
 - Bei aktivierter Spracherkennung ist für Spanisch und Englisch die neuronale Erkennung voreingestellt.

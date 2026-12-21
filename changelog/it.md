@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Chiamate con conferma:** prima di chiamare, Capri chiede «Chiamo mamma?» e aspetta il tuo «sì». Con «no», «annulla» o «ferma» non chiama.
 - **Riassunto del giorno:** di' «Capri, il mio riassunto del giorno» e lei dice saluto, data, meteo e due notizie in un colpo.
 - **Un'app più chiara:** la barra in basso ha 5 pulsanti con il nome: Chat, Home, Il mio Capri, Svago e Impostazioni.
 - Quando attivi l’ascolto, il riconoscimento neurale è predefinito per spagnolo e inglese.

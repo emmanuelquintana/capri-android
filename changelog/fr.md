@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Appels avec confirmation :** avant d’appeler, Capri demande « J’appelle maman ? » et attend ton « oui ». Avec « non », « annule » ou « stop », elle n’appelle pas.
 - **Ton résumé du jour :** dis « Capri, mon résumé du jour » et elle te donne le bonjour, la date, la météo et deux infos.
 - **Une appli plus claire :** la barre du bas a 5 boutons avec leur nom : Chat, Accueil, Mon Capri, Loisirs et Réglages.
 - La reconnaissance neuronale est activée par défaut pour l’espagnol et l’anglais lorsque vous activez l’écoute.

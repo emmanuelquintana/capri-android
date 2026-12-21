@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Gọi điện có xác nhận:** trước khi gọi, Capri hỏi «Mình gọi cho mẹ nhé?» và chờ bạn nói «có». Nói «không», «hủy» hoặc «dừng» thì cô ấy không gọi.
 - **Tóm tắt ngày:** nói «Capri, tóm tắt ngày» để nghe lời chào, ngày, thời tiết và hai tin tức cùng lúc.
 - **Ứng dụng rõ ràng hơn:** thanh dưới có 5 nút kèm tên: Chat, Trang chủ, Capri của tôi, Giải trí và Cài đặt.
 - Khi bật nghe, nhận dạng giọng nói bằng mạng nơ-ron là mặc định cho tiếng Tây Ban Nha và tiếng Anh.
