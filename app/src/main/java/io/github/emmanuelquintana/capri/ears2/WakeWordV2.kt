@@ -485,8 +485,14 @@ object Ears2 {
         return Build.SUPPORTED_ABIS.any { it == "arm64-v8a" || it == "armeabi-v7a" || it == "x86_64" }
     }
 
-    /** Se quiere (Ajustes › Oído neuronal, desactivado por defecto también en beta) y el teléfono puede. */
-    fun wanted(context: Context): Boolean = supported() && Store(context).configFlag("ears2", false)
+    /** Nunca cambia el permiso del micrófono ni una decisión anterior. */
+    fun wanted(context: Context): Boolean {
+        if (!supported() || appLang(context) == null) return false
+        val prefs = context.getSharedPreferences("app", Context.MODE_PRIVATE)
+        val defaultOn = !prefs.getBoolean("ears2Never", false) &&
+            prefs.getLong("ears2AskAfter", 0L) <= System.currentTimeMillis()
+        return Store(context).configFlag("ears2", defaultOn)
+    }
 
     /** El nivel de motor: la configuración "ears2Tier" si la hay, si no según memoria y arquitectura. */
     fun tier(context: Context): EngineTier {

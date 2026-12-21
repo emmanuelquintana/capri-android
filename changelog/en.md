@@ -6,6 +6,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 
 - **✨ What's new**
 - **A clearer app:** the bottom bar now has 5 labeled buttons: Chat, Home, My Capri, Fun and Settings.
+- Neural recognition is the default for Spanish and English when listening is enabled.
 - **New Home:** a direct button to grant the permission and a «Discover» card that shows you something Capri can already do, every day.
 - **Settings in 7 sections**, with the status of everything in view (permissions, AI, voice).
 - **New guided tour** that explains voice, AI keys and your account, step by step.
