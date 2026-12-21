@@ -13,6 +13,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Le micro du chat utilise la même reconnaissance que les commandes vocales, sans écoute permanente.
 - **Réglages en 7 sections**, avec l'état de chaque chose bien visible.
 - **Nouveau parcours guidé** qui explique la voix, les clés d'IA et ton compte, pas à pas.
+- **Routines nommées :** crée les tiennes et dis leur nom : « Capri, mode étude » baisse le volume, lance de la musique et un minuteur, l’un après l’autre. Crée-les à la voix (« Capri, crée la routine mode étude ») ou dans Mon Capri › Routines. Les étapes qui envoient, appellent, suppriment ou achètent demandent toujours ta permission.
 
 ## 1.16.9
 

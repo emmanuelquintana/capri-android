@@ -13,6 +13,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - The chat microphone uses the same recognition as voice commands and works without always-on listening.
 - **Settings in 7 sections**, with the status of everything in view (permissions, AI, voice).
 - **New guided tour** that explains voice, AI keys and your account, step by step.
+- **Routines with a name:** make your own and say its name: “Capri, study mode” lowers the volume, plays music and starts a timer, one after another. Create them by voice (“Capri, create the routine study mode”) or in My Capri › Routines. Steps that send, call, delete or buy always ask your permission.
 
 ## 1.16.9
 

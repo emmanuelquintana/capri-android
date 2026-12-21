@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="routines_title">ルーティン</string>
+    <string name="p_routines_how">自分だけのルーティン：名前を言うと、いくつかのことを続けてやるよ。</string>
+</resources>

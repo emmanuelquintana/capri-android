@@ -14,6 +14,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - El micrófono del chat usa el mismo reconocimiento que los comandos y funciona sin activar la escucha permanente.
 - **Ajustes en 7 secciones**, con el estado de cada cosa a la vista (permisos, IA, voz).
 - **Vista guiada nueva** que te explica la voz, las claves de IA y tu cuenta, paso a paso.
+- **Rutinas con nombre:** crea las tuyas y di su nombre: «Capri, modo estudio» baja el volumen, pone música y un temporizador, uno tras otro. Se crean por voz («Capri, crea la rutina modo estudio») o en Mi Capri › Rutinas. Los pasos que envían, llaman, borran o compran siempre te piden permiso.
 
 ## 1.16.9
 

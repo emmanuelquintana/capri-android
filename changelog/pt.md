@@ -13,6 +13,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - O microfone do chat usa o mesmo reconhecimento dos comandos de voz e funciona sem escuta contínua.
 - **Ajustes em 7 seções**, com o estado de cada coisa à vista.
 - **Novo guia** que explica a voz, as chaves de IA e sua conta, passo a passo.
+- **Rotinas com nome:** crie as suas e diga o nome: «Capri, modo estudo» abaixa o volume, toca música e liga um timer, um passo depois do outro. Crie por voz («Capri, crie a rotina modo estudo») ou em Meu Capri › Rotinas. Passos que enviam, ligam, apagam ou compram sempre pedem sua permissão.
 
 ## 1.16.9
 

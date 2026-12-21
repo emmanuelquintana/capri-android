@@ -13,6 +13,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Micrô trò chuyện dùng chung bộ nhận dạng với lệnh thoại mà không cần bật chế độ nghe liên tục.
 - **Cài đặt chia 7 mục**, trạng thái từng thứ hiện rõ.
 - **Hướng dẫn mới** giải thích giọng nói, khóa AI và tài khoản từng bước.
+- **Quy trình có tên:** tạo quy trình của riêng bạn và nói tên nó: «Capri, chế độ học» giảm âm lượng, mở nhạc và hẹn giờ, lần lượt từng bước. Tạo bằng giọng nói («Capri, tạo quy trình chế độ học») hoặc trong Capri của tôi › Quy trình. Bước gửi, gọi, xoá hoặc mua luôn hỏi phép bạn.
 
 ## 1.16.9
 

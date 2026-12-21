@@ -13,6 +13,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Das Chat-Mikrofon nutzt dieselbe Erkennung wie Sprachbefehle und funktioniert ohne dauerhaftes Zuhören.
 - **Einstellungen in 7 Bereichen**, mit sichtbarem Status.
 - **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
+- **Routinen mit Namen:** Erstelle eigene und sag ihren Namen: „Capri, Lernmodus“ senkt die Lautstärke, spielt Musik und startet einen Timer, einen Schritt nach dem anderen. Per Sprache („Capri, erstelle die Routine Lernmodus“) oder unter Mein Capri › Routinen. Schritte, die senden, anrufen, löschen oder kaufen, fragen immer um Erlaubnis.
 
 ## 1.16.9
 

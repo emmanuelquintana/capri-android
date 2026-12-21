@@ -5,6 +5,7 @@
 // her AI. She shows her answer in her panel and says it out loud.
 
 import { extraAsk } from './asks.js';
+import { ZEN_ASK } from './zen.js'; // (1.17.0) routines: «modo zen» as a step
 import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
@@ -595,6 +596,31 @@ async function instantLine(part, lang) {
   chat.listApps();
   const done = await chat.doNow(asked).catch(() => null);
   return done?.line ? { line: done.line, face: done.face || 'smug' } : null;
+}
+
+// (1.17.0, Emma: «rutinas con nombre») the steps of a routine (routines.js): each one is something she already does without her AI,
+// the same as a spoken command. Whether a sentence is one of those (so "pon Tusa y Karol G" isn't split at the "y")…
+export function routineKnows(step) {
+  const text = String(step || '');
+  try {
+    return Boolean(parseClock(text) || parseCall(text) || askedPhone(text) || ZEN_ASK.test(text) || chatKnows(text) || window.dev?.sleep?.wants?.(text));
+  } catch { return false; }
+}
+
+/** …and doing one step: { line, face }, or null when she doesn't know how (the routine says so and goes on). */
+export async function routineStep(step, lang) {
+  const l = WORDS[lang] ? lang : 'en';
+  const text = String(step || '').trim();
+  if (!text) return null;
+  const zen = window.dev?.zen?.ask(text);
+  if (zen) return zen;
+  const clock = parseClock(text);
+  if (clock) return placeClock(clock, WORDS[l], LOCALES[l]);
+  const calling = parseCall(text);
+  if (calling) return placeCall(calling, WORDS[l]);
+  const done = await instantLine(text, l);
+  if (done) return done;
+  return extraAsk(text, l); // sleep mode, messages ("¿Lo envío?"), search…: what she answers to it, or null
 }
 
 /**
