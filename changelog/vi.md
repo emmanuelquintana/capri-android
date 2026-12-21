@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Chế độ cuộc gọi:** nói «Capri, gọi cho tôi» và trò chuyện như một cuộc gọi thật: cô ấy nghe liên tục, chủ động khi bạn im lặng, không lặp lại cùng một câu và bạn cúp máy bằng «cúp máy» hoặc «tạm biệt».
 - **Hiểu nhiều cách nói hơn:** «tăng thêm âm lượng», «giảm nhạc», «đổi bài», «tắt tiếng» hay hẹn giờ 3 phút được xử lý ngay.
 - **Gọi điện có xác nhận:** trước khi gọi, Capri hỏi «Mình gọi cho mẹ nhé?» và chờ bạn nói «có». Nói «không», «hủy» hoặc «dừng» thì cô ấy không gọi.
 - **Tóm tắt ngày:** nói «Capri, tóm tắt ngày» để nghe lời chào, ngày, thời tiết và hai tin tức cùng lúc.

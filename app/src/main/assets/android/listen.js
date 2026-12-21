@@ -464,6 +464,10 @@ export function listen({ toggleVisible, visible }) {
     if (!window.dev || !heard?.text?.trim()) return;
     if (heard.conv && window.capriConv && heard.conv !== window.capriConv) return;
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
+    // (1.17) modo llamada: «llámame» starts it; in a call, «cuelga» ends it (she says bye)
+    const cm = window.dev.callmode;
+    if (cm && !cm.active && cm.wantsCall(heard.text)) { cm.start(); return; }
+    if (cm?.heard(heard.text)) return;
     window.dev.voicelines?.stop(); // (1.11.0) whatever she was still saying: you're talking now
     window.dev.chatVoice?.warm?.(); // (1.11.8) her voice starts loading while she works out her answer
     handle(pickHeard(heard), { toggleVisible, visible, live: heard.live, conv: heard.conv })
@@ -655,6 +659,7 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   const current = () => turn === turns && (!conv || !window.capriConv || window.capriConv === conv);
   const answer = (line, face = 'smug', quote = text, aloud = true, moment = null) => {
     if (!current()) return;
+    if (live && line && !t.wait.includes(line)) window.dev?.callmode?.answered(line); // (1.17) she doesn't repeat herself in a call
     if (live && text && line && !t.wait.includes(line)) {
       send('appchat:spoken', { conv, q: text, a: line, face });
     }
@@ -893,10 +898,11 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   const id = Date.now();
   const house = dev.home?.brainText || ''; // (1.14.0) her house, when it's connected: her AI may end with a [[home: …]] tag
   const note = `(Note for you, never repeat it: this was said out loud and your answer will be read out loud, so answer in one to three short sentences, plain words, no lists. ${chat.languageNote()}${house ? ` ${house}` : ''})`;
+  const callNote = live ? dev.callmode?.note() : '';
   const messages = [
     { role: 'system', content: chat.persona() },
     ...chat.history.slice(-20),
-    { role: 'user', content: `${text}\n\n${note}` },
+    { role: 'user', content: `${text}\n\n${callNote ? `(Note for you, never repeat it: ${callNote} ${chat.languageNote()})` : note}` },
   ];
   // a slow answer (the free AI gives one every 45 s): she says out loud that she heard you
   const waits = [5000, 22000].map((ms, i) => setTimeout(() => answer(t.wait[i], 'aside', text), ms));
