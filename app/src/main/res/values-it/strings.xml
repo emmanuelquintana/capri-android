@@ -1250,4 +1250,5 @@
     <string name="recap_yes">Sì, mostramelo</string>
     <string name="recap_open_button">Vedi il mio recap ›</string>
     <string name="recap_top_button">Il tuo recap ›</string>
+    <string name="assistant_consent">Salva prima server e modello. Se attivo, CapriAssistant invia l’audio dopo aver riconosciuto il richiamo. faster-whisper usa il tuo server, whisper-1 usa OpenAI e nova-2 usa Deepgram.</string>
 </resources>

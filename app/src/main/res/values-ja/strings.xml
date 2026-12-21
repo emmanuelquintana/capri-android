@@ -1246,4 +1246,5 @@
     <string name="recap_yes">はい、見せて</string>
     <string name="recap_open_button">リキャップを見る ›</string>
     <string name="recap_top_button">あなたのリキャップ ›</string>
+    <string name="assistant_consent">先にサーバーとモデルを保存してください。オンにすると呼びかけを認識後に音声を送信します。faster-whisper は自分のサーバー、whisper-1 は OpenAI、nova-2 は Deepgram を使います。</string>
 </resources>

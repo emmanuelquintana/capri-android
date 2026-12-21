@@ -8,6 +8,8 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Eine klarere App:** Die untere Leiste hat jetzt 5 beschriftete Tasten: Chat, Start, Mein Capri, Freizeit und Einstellungen.
 - Bei aktivierter Spracherkennung ist für Spanisch und Englisch die neuronale Erkennung voreingestellt.
 - **Neuer Start:** ein direkter Knopf für die Berechtigung und die Karte „Entdecke“, die dir täglich zeigt, was Capri schon kann.
+- Wähle Whisper Base oder Parakeet für die Offline-Spracherkennung.
+- Verbinde deinen Sprachserver mit CapriAssistant.
 - **Einstellungen in 7 Bereichen**, mit sichtbarem Status.
 - **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
 

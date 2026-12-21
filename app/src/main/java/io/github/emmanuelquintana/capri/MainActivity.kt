@@ -2732,7 +2732,17 @@ class MainActivity : Activity() {
             // Selección del motor, independiente del permiso de escucha.
             addView(secHead(getString(R.string.neural_ears_title)), ui.block(16))
             addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            // (on when the flag is on, or while a download runs: it's on for as long as the models are coming)
+            addView(choiceText(listOf("Parakeet" to ModelPacks.Id.PARAKEET, "Whisper Base" to ModelPacks.Id.WHISPER),
+                { Ears2.selected(this@MainActivity) }, { a, b -> a == b }) { pack ->
+                if (!Ears2.busy()) {
+                    Ears2.select(this@MainActivity, pack == ModelPacks.Id.WHISPER)
+                    CapriService.current?.ears?.restartPassive()
+                    if (Ears2.wanted(this@MainActivity) && !Ears2.installedAll(this@MainActivity)) {
+                        Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
+                    }
+                }
+                showNeural()
+            }, ui.block(6))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { Ears2.wanted(this@MainActivity) }, { a, b -> a == b }) { on ->
                 CapriSettings.set(this@MainActivity, "ears2", on)
@@ -2853,9 +2863,21 @@ class MainActivity : Activity() {
             addView(ui.card(Hud.MANE).apply {
                 addView(ui.label(getString(R.string.local_voice_api)))
                 addView(ui.text(getString(R.string.local_voice_api_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(5))
+                addView(ui.text(getString(R.string.assistant_consent), 13f, Hud.PAPER_2, ui.body), ui.block(6))
+                addView(choice(listOf(R.string.off to false, R.string.on to true),
+                    { LocalVoiceApi.active(this@MainActivity) }, { a, b -> a == b }) { on ->
+                    if (!LocalVoiceApi.enable(this@MainActivity, on))
+                        Toast.makeText(this@MainActivity, R.string.assistant_consent, Toast.LENGTH_LONG).show()
+                }, ui.block(6))
                 val endpoint = ui.field(getString(R.string.local_voice_url_hint)).apply { setText(LocalVoiceApi.url(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI }
                 val model = ui.field(getString(R.string.local_voice_model_hint)).apply { setText(LocalVoiceApi.model(this@MainActivity)) }
                 val key = ui.field(getString(R.string.local_voice_key_hint)).apply { setText(LocalVoiceApi.key(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD }
+                // No llevar la clave guardada a otro servidor al editar la URL.
+                endpoint.addTextChangedListener(object : android.text.TextWatcher {
+                    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                    override fun afterTextChanged(s: android.text.Editable?) { key.setText("") }
+                })
                 addView(endpoint, ui.block(7)); addView(model, ui.block(7)); addView(key, ui.block(7))
                 addView(ui.button(getString(R.string.local_voice_save), Ui.Kind.GREEN) {
                     if (!LocalVoiceApi.save(this@MainActivity, endpoint.text.toString(), model.text.toString(), key.text.toString())) Toast.makeText(this@MainActivity, R.string.local_voice_bad_url, Toast.LENGTH_LONG).show()
@@ -5473,7 +5495,7 @@ class MainActivity : Activity() {
         showNeural()
     }
 
-    private fun ears2Mb() = Ears2.sizeMb(Ears2.appLang(this) ?: "es")
+    private fun ears2Mb() = Ears2.sizeMb(this, Ears2.appLang(this) ?: "es")
 
     /** (1.14) El estado del oído neuronal (opcional, ears2/) en Ajustes. Lo llama showVoice() cada 1,5 s. */
     private fun showNeural() {

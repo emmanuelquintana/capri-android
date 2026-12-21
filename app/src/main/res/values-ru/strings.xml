@@ -1268,4 +1268,5 @@
     <string name="recap_yes">Да, показать</string>
     <string name="recap_open_button">Открыть мой рекап ›</string>
     <string name="recap_top_button">Твой рекап ›</string>
+    <string name="assistant_consent">Сначала сохраните сервер и модель. После включения CapriAssistant отправляет аудио при распознавании обращения. faster-whisper использует ваш сервер, whisper-1 — OpenAI, nova-2 — Deepgram.</string>
 </resources>
