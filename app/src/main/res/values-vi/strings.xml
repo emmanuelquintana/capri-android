@@ -214,6 +214,7 @@
     </plurals>
     <string name="settings_her">Capri trên màn hình của bạn</string>
     <string name="settings_size">Kích thước</string>
+    <string name="her_screen_how">Kích thước, độ năng động và chế độ bóng ma.</string>
     <string name="size_xs">Mini</string>
     <string name="size_s">Nhỏ</string>
     <string name="size_m">Bình thường</string>

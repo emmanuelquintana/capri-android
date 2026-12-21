@@ -217,6 +217,7 @@
     </plurals>
     <string name="settings_her">Капри на твоём экране</string>
     <string name="settings_size">Размер</string>
+    <string name="her_screen_how">Её размер, подвижность и режим призрака.</string>
     <string name="size_xs">Мини</string>
     <string name="size_s">Маленькая</string>
     <string name="size_m">Обычная</string>

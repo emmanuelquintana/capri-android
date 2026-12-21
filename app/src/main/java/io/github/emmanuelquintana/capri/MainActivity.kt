@@ -408,7 +408,7 @@ class MainActivity : Activity() {
         // Comandos are tabs again; Tú became Ajustes › Ajustes personales, her voice Ajustes › Ajustes de voz.
         chat = ChatTab(this, ui, { showCmds() }) { groups.firstOrNull { it.key == "ai" }?.let { openSub(it.page) } }
         personal = youPage()
-        voice = voicePage()
+        voice = foldAll(voicePage())
         for (k in voiceKids) child(k, voice)
         for (k in personalKids) child(k, personal)
         groups += Group("personal", "person", Hud.YELLOW, R.string.settings_personal, R.string.settings_personal_how, personal)
@@ -417,16 +417,16 @@ class MainActivity : Activity() {
         child(spotifyGuide, groups.last().page)
         child(tidalGuide, groups.last().page)
         child(ytmGuide, groups.last().page)
-        groups += Group("perms", "shield", Hud.GREEN, R.string.g_perms, R.string.g_perms_how, permsPage())
+        groups += Group("perms", "shield", Hud.GREEN, R.string.g_perms, R.string.g_perms_how, foldAll(permsPage()))
         groups += Group("ai", "globe", Hud.CYAN, R.string.g_ai, R.string.g_ai_how, foldAll(aiLangPage()))
-        groups += Group("persona", "spark", Hud.RED, R.string.g_persona, R.string.g_persona_how, personaPage()) // (1.15.3) everything about her personality, with the live mood bars
+        groups += Group("persona", "spark", Hud.RED, R.string.g_persona, R.string.g_persona_how, foldAll(personaPage(), openFirst = true)) // (1.15.3) everything about her personality, with the live mood bars
         groups += Group("her", "spark", Hud.MANE, R.string.settings_her, R.string.g_her_how, foldAll(herPage()))
         groups += Group("screen", "eye", Hud.GREEN, R.string.g_screen, R.string.g_screen_how, sectionize(screenPage()))
         groups += Group("modes", "pad", Hud.GREEN, R.string.g_modes_only, R.string.g_modes_only_how, sectionize(modesPage()))
-        groups += Group("news", "globe", Hud.YELLOW, R.string.g_news, R.string.g_news_how, newsPrefsPage()) // (1.16.0) the topics and sources of her news
+        groups += Group("news", "globe", Hud.YELLOW, R.string.g_news, R.string.g_news_how, foldAll(newsPrefsPage())) // (1.16.0) the topics and sources of her news
         groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, foldAll(phonePage()))
         groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, foldAll(homePage())) // (1.14.0) Home Assistant: her house, by voice
-        groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, reportPage())
+        groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, foldAll(reportPage()))
         music = MusicTab(this)
         val pages = listOf(chat.build(), newsPage(), gamesPage(), funcsPage(), stylePage(), musicPage(), settingsPage(), communityPage())
         // (1.16) the bar's capsule, its yellow indicator and the glow of the lift are one drawable (Ui.PillBar)
@@ -1612,6 +1612,7 @@ class MainActivity : Activity() {
             // (Emma: "que deje de abrir su app a cada rato") on: she only brings the app up when you open it or ask for it
             on("quietApp", true, R.string.noopen_title, R.string.noopen_how)
         }
+        foldAll(treat) // (1.17) its cards folded like the rest
         funcsCare = {
         // she looks after you: the battery (charged, low), the battery saver and a break now and then (phone-care.js)
         // (1.13.0) three cards, each folded
@@ -2517,7 +2518,10 @@ class MainActivity : Activity() {
         }, ui.block(10))
         // her on your screen: size, how lively, ghost mode
         addView(ui.card(Hud.YELLOW).apply {
-            addView(ui.text(getString(R.string.settings_size), 14f, Hud.PAPER, ui.head), ui.block(10))
+            // (1.17, Emma: «Tamaño no tiene descripción») a title and a line, so it folds like the others
+            addView(ui.label(getString(R.string.settings_size), Hud.YELLOW))
+            addView(ui.text(getString(R.string.her_screen_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.text(getString(R.string.settings_size), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(choice(listOf(R.string.size_xs to 0.35, R.string.size_s to 0.45, R.string.size_m to 0.6, R.string.size_l to 0.8, R.string.size_xl to 1.0),
                 { Store(this@MainActivity).configNumber("scale", 0.6) }, { a, b -> Math.abs(a - b) < 0.02 }) { CapriSettings.set(this@MainActivity, "scale", it) }, ui.block(6))
             addView(ui.text(getString(R.string.settings_lively), 14f, Hud.PAPER, ui.head), ui.block(14))
@@ -4817,11 +4821,11 @@ class MainActivity : Activity() {
     }
 
     /** A screen of Ajustes whose cards are long: each one folded (unless there are only a couple). */
-    private fun foldAll(page: View): View {
+    private fun foldAll(page: View, openFirst: Boolean = false): View {
         val col = (page as? ScrollView)?.getChildAt(0) as? LinearLayout ?: return page
         val cards = (0 until col.childCount).map { col.getChildAt(it) }.filterIsInstance<LinearLayout>()
             .filter { it.childCount >= 3 && it.getChildAt(0) is TextView && it.background is Hud.Plate }
-        if (cards.size >= 3) for (c in cards) fold(c)
+        if (cards.size >= 3) cards.forEachIndexed { i, c -> fold(c, open = openFirst && i == 0) }
         return page
     }
 

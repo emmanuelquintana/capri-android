@@ -215,6 +215,7 @@
     </plurals>
     <string name="settings_her">Capri auf deinem Bildschirm</string>
     <string name="settings_size">Größe</string>
+    <string name="her_screen_how">Wie groß sie ist, wie lebhaft und der Geistermodus.</string>
     <string name="size_xs">Mini</string>
     <string name="size_s">Klein</string>
     <string name="size_m">Normal</string>
