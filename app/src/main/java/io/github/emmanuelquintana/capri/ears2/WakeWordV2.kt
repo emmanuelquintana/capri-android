@@ -34,7 +34,7 @@ import java.util.concurrent.TimeUnit
  *
  * Tres hilos: la captura solo lee el micrófono y deja los fotogramas en una cola (nunca espera a la
  * inferencia); el cerebro toma fotogramas, decide cuándo empieza y acaba una petición; y los motores
- * transcriben en su propio pool ([SessionManager]). Nada sale del teléfono: esta clase no usa red.
+ * transcriben en su propio pool ([SessionManager]). La segunda opinión del servidor requiere autorización aparte.
  *
  * Si no está lista (paquetes de modelos sin bajar, otro idioma, voz personal activa, o un fallo), [start]
  * devuelve false y Ears sigue con el oído v1 (WakeWord).
@@ -423,8 +423,14 @@ class WakeWordV2(
             }
         }
         val token = recognitionGate.begin(named || keyword != null, isAwake()) ?: return
+        fun current() = running && mine == gen && recognitionGate.isCurrent(token) && sess.isCurrent(sid)
+        val revised = if (named && keyword != null && current()) runCatching {
+            val lang = Ears2.appLang(context) ?: return@runCatching null
+            io.github.emmanuelquintana.capri.LocalVoiceApi.refine(context, pcm, lang, ::current)
+                ?.let { WhisperFilter.clean(it) }?.takeIf { Ears.namedIn(it) }
+        }.getOrNull() else null
         main.post {
-            if (running && mine == gen && recognitionGate.isCurrent(token)) onHeard(heard)
+            if (current()) onHeard(revised ?: heard)
         }
     }
 

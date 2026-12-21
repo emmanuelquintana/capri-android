@@ -2862,6 +2862,11 @@ class MainActivity : Activity() {
             addView(ui.card(Hud.MANE).apply {
                 addView(ui.label(getString(R.string.local_voice_api)))
                 addView(ui.text(getString(R.string.local_voice_api_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(5))
+                addView(ui.text(getString(R.string.assistant_consent), 13f, Hud.PAPER_2, ui.body), ui.block(6))
+                addView(choice(listOf(R.string.off to false, R.string.on to true),
+                    { LocalVoiceApi.active(this@MainActivity) }, { a, b -> a == b }) { on ->
+                    LocalVoiceApi.enable(this@MainActivity, on)
+                }, ui.block(6))
                 val endpoint = ui.field(getString(R.string.local_voice_url_hint)).apply { setText(LocalVoiceApi.url(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI }
                 val model = ui.field(getString(R.string.local_voice_model_hint)).apply { setText(LocalVoiceApi.model(this@MainActivity)) }
                 val key = ui.field(getString(R.string.local_voice_key_hint)).apply { setText(LocalVoiceApi.key(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD }

@@ -1246,4 +1246,5 @@
     <string name="recap_yes">Có, cho mình xem</string>
     <string name="recap_open_button">Xem tổng kết ›</string>
     <string name="recap_top_button">Tổng kết của bạn ›</string>
+    <string name="assistant_consent">Lưu máy chủ và mô hình trước khi bật. CapriAssistant gửi âm thanh sau khi nhận ra lời gọi. faster-whisper dùng máy chủ của bạn, whisper-1 dùng OpenAI và nova-2 dùng Deepgram.</string>
 </resources>
