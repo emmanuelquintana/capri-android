@@ -6,7 +6,11 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 
 - **✨ Nouveautés**
 - **Une appli plus claire :** la barre du bas a 5 boutons avec leur nom : Chat, Accueil, Mon Capri, Loisirs et Réglages.
+- La reconnaissance neuronale est activée par défaut pour l’espagnol et l’anglais lorsque vous activez l’écoute.
 - **Nouvel accueil :** un bouton direct pour donner l'autorisation et une carte « Découvre » qui te montre chaque jour ce que Capri sait déjà faire.
+- Choisissez Whisper Base ou Parakeet pour la reconnaissance vocale hors ligne.
+- Connectez votre serveur vocal à CapriAssistant.
+- Le micro du chat utilise la même reconnaissance que les commandes vocales, sans écoute permanente.
 - **Réglages en 7 sections**, avec l'état de chaque chose bien visible.
 - **Nouveau parcours guidé** qui explique la voix, les clés d'IA et ton compte, pas à pas.
 

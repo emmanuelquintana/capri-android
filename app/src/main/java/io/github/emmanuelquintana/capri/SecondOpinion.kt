@@ -56,11 +56,37 @@ class SecondOpinion(private val context: Context, private val language: () -> St
     }
 
     /** Gives [done] the guesses once on the main thread, unless this turn is cancelled or superseded. */
-    fun ask(pcm: ByteArray, offline: String, done: (List<String>) -> Unit) {
+    fun ask(pcm: ByteArray, offline: String, neural: Boolean = false,
+            verifiedName: Boolean = Ears.namedIn(offline),
+            current: () -> Boolean = { true }, done: (List<String>) -> Unit) {
         active?.let { cancelTurn(it) }
         val turn = Turn()
         active = turn
-        // (1.14.0) your own Whisper key first, when you turned it on: the most accurate, on any Android; Google's way is the fallback
+        // Both local engines use the same consent, timeout and stale-turn checks.
+        if (!current() || Ears.onlyName(offline)) return finish(turn, listOf(offline), done)
+        val base = language().substringBefore('-')
+        if (LocalVoiceApi.active(context)) {
+            // Authorization covers named requests only. Never cascade to a different provider.
+            if (!verifiedName || base !in setOf("es", "en")) return finish(turn, listOf(offline), done)
+            main.postAtTime({ finish(turn, listOf(offline), done) }, turn.timer,
+                android.os.SystemClock.uptimeMillis() + 3600)
+            Threads.make {
+                val revised = runCatching {
+                    LocalVoiceApi.refine(context, pcm, base) { active === turn && current() }
+                        ?.let { io.github.emmanuelquintana.capri.ears2.WhisperFilter.clean(it) }
+                        ?.takeIf { Ears.namedIn(it) && !Ears.onlyName(it) && plausible(it, offline) }
+                }.getOrNull()
+                main.post {
+                    if (active === turn && current())
+                        finish(turn, listOfNotNull(revised, offline).distinct(), done)
+                }
+            }.start()
+            return
+        }
+        // The neural path already decoded the audio. Never add a redundant phone pass.
+        fun fallback() {
+            if (neural) finish(turn, listOf(offline), done) else askPhone(turn, pcm, offline, done)
+        }
         if (pcm.size >= SAMPLE && CloudEar.ready(context)) {
             val lang = language()
             turn.cloudPending = true
@@ -70,7 +96,7 @@ class SecondOpinion(private val context: Context, private val language: () -> St
                     turn.cloudPending = false
                     main.removeCallbacksAndMessages(turn.timer)
                     turn.cloud = null
-                    if (text == null || !plausible(text, offline)) { askPhone(turn, pcm, offline, done) } else {
+                    if (text == null || !plausible(text, offline)) { fallback() } else {
                         val named = Ears.namedIn(offline)
                         finish(turn, (listOf(if (named && !Ears.namedIn(text)) "Capri, $text" else text, offline)).distinct(), done)
                     }
@@ -81,12 +107,12 @@ class SecondOpinion(private val context: Context, private val language: () -> St
                     turn.cloudPending = false
                     turn.cloud?.cancel()
                     turn.cloud = null
-                    askPhone(turn, pcm, offline, done)
+                    fallback()
                 }
             }, turn.timer, android.os.SystemClock.uptimeMillis() + CLOUD_WAIT_MS)
             return
         }
-        askPhone(turn, pcm, offline, done)
+        fallback()
     }
 
     /** A cloud text that has nothing to do with what the offline model heard (3x as many words, say) is not trusted. */

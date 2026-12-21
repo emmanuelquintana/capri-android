@@ -290,7 +290,7 @@
     <string name="cloud_ears_how">Dopo il suo nome, ciò che chiedi viene scritto da un modello Whisper nel cloud, molto più preciso di quello piccolo del telefono. Usa la tua chiave Groq (gratuita), OpenAI, Mistral o Gemini (gratuita), salvata nella configurazione della sua IA. Viene inviato solo l’audio di quella richiesta, e solo dopo il suo nome; l’ascolto passivo non lascia mai il telefono. Spento: tutto resta sul telefono (o nel riconoscitore del telefono).</string>
     <string name="cloud_ears_nokey">Prima salva una chiave Groq, OpenAI, Mistral o Gemini nella configurazione della sua IA.</string>
     <string name="neural_ears_title">Udito neurale (facoltativo)</string>
-    <string name="neural_ears_how">Un orecchio più preciso che gira sul telefono. È un download facoltativo di circa 670 MB che NON è nell\'app: lo scegli qui, e si scarica solo con il Wi-Fi, a meno che non premi il pulsante. Ascolta e capisce sul telefono; non si invia niente all\'esterno. In spagnolo e inglese.</string>
+    <string name="neural_ears_how">Quando attivi l’ascolto, il riconoscimento neurale è predefinito per spagnolo e inglese. Elaborazione locale. Download tramite Wi-Fi salvo se scegli di scaricare subito.</string>
     <string name="neural_ears_ready">Installato: lei sente con l\'udito neurale.</string>
     <string name="neural_ears_busy">Download in corso… %1$d %%</string>
     <string name="neural_ears_on_busy">Attivo: download in corso… %1$d %%</string>
@@ -1251,4 +1251,6 @@
     <string name="recap_yes">Sì, mostramelo</string>
     <string name="recap_open_button">Vedi il mio recap ›</string>
     <string name="recap_top_button">Il tuo recap ›</string>
+    <string name="assistant_consent">Salva prima server e modello. Se attivo, CapriAssistant invia l’audio dopo aver riconosciuto il richiamo. faster-whisper usa il tuo server, whisper-1 usa OpenAI e nova-2 usa Deepgram.</string>
+    <string name="chat_voice_start_capri">Attiva Capri per parlare a voce.</string>
 </resources>

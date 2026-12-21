@@ -604,7 +604,7 @@ class MainActivity : Activity() {
         askContactsIfWanted(intent)
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
-        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !ears2AskOnce() && !recapOnce()) inviteOnce() }, 1500)
+        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !recapOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
         // (Weekly.kt) the Sunday note's tap: Funciones, «Tu semana» open
@@ -648,6 +648,7 @@ class MainActivity : Activity() {
         while (closeSub(animate = false)) Unit
         if (searchField.text.isNotEmpty()) searchField.setText("")
         if (current == TAB_MUSIC && i != TAB_MUSIC) music.onHide()
+        if (i != TAB_CHAT) endChatSession()
         if (i == TAB_STYLE || i == TAB_FUNCS) lastMine = i // (1.17) Mi Capri's last screen, for its button
         if (i == TAB_MUSIC || i == TAB_GAMES) lastFun = i // (1.17) Ocio's last screen, for its button
         val previous = current
@@ -913,7 +914,7 @@ class MainActivity : Activity() {
         ui.motionLevel = ui.motionFrom(this) // (1.16) ultra ligero / ligero / her animations: how much the app moves
         // back in the app: her service can take the microphone again if her ears are on (Android
         // only lets it while the app is in front)
-        if (Ears.enabled(this)) CapriService.current?.voiceChanged()
+        if (Ears.requested(this)) CapriService.current?.voiceChanged()
         refresh()
         checkUpdate()
         newsFeedBox?.let { NewsFeed.show(this, ui, it, onDone = { refreshBell() }) } // (NewsFeed: at most once per 10 minutes)
@@ -927,6 +928,7 @@ class MainActivity : Activity() {
     override fun onPause() {
         super.onPause()
         inFront = false
+        endChatSession()
         ticker.removeCallbacks(tick)
         // (1.12.0) your classes, games, sleep… saved to your account too (only what changed goes up, a little later)
         if (Account.signedIn(this)) Account.changed(this)
@@ -957,6 +959,9 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         if (::music.isInitialized) music.destroy()
         AppChat.listener = null
+        AppChat.spokenListener = null
+        AppChat.partialListener = null
+        Ears.voiceListener = null
         super.onDestroy()
     }
 
@@ -967,8 +972,15 @@ class MainActivity : Activity() {
             return
         }
         // the microphone just allowed from "Turn on": her ears go on with it
-        if (requestCode == Permissions.MIC && wantVoice && Ears.allowed(this)) Ears.setEnabled(this, true)
-        wantVoice = false
+        if (requestCode == Permissions.MIC) {
+            if (wantVoice && Ears.allowed(this)) Ears.setEnabled(this, true)
+            if (wantChat && current == TAB_CHAT) {
+                if (Ears.allowed(this)) toggleChatSession()
+                else Toast.makeText(this, R.string.settings_voice_nomic, Toast.LENGTH_LONG).show()
+            }
+            wantVoice = false
+            wantChat = false
+        }
         // your calendar just allowed from «Tú»: her reminders from it go on with it
         if (requestCode == Permissions.CALENDAR) {
             Agenda.setCalendar(this, Agenda.calendarAllowed(this))
@@ -983,6 +995,33 @@ class MainActivity : Activity() {
     }
 
     private var wantVoice = false
+    private var wantChat = false
+    private var chatSession = false
+
+    private fun endChatSession() {
+        if (chatSession && Ears.conversation) Ears.setConversation(this, false)
+        chatSession = false
+    }
+
+    // A tap is permission for this conversation only. Never flip the persistent wake switch here.
+    fun toggleChatSession() {
+        when {
+            Ears.conversation -> {
+                Ears.setConversation(this, false)
+                chatSession = false
+            }
+            !CapriService.running -> Toast.makeText(this, R.string.chat_voice_start_capri, Toast.LENGTH_LONG).show()
+            !Ears.allowed(this) -> {
+                wantChat = true
+                requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), Permissions.MIC)
+            }
+            else -> {
+                Ears.setConversation(this, true)
+                chatSession = Ears.conversation
+                if (!chatSession) Toast.makeText(this, R.string.voice_busy, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
     /** (1.14.0) She wanted to call someone by name and can't see your contacts yet: Android's prompt, here. */
     private fun askContactsIfWanted(i: Intent?) {
         if (i?.getBooleanExtra(EXTRA_ASK_CONTACTS, false) != true) return
@@ -1014,7 +1053,9 @@ class MainActivity : Activity() {
 
     private fun toggleVoice() {
         if (Ears.enabled(this)) return Ears.setEnabled(this, false).also { refresh() }
-        if (!android.speech.SpeechRecognizer.isRecognitionAvailable(this)) {
+        // Los motores locales y sus descargas no dependen del servicio de voz del sistema.
+        if (Lang.current(this) !in WakeWord.Models.NAMES && !Ears2.wanted(this) &&
+            !Ears.hasPlatformEngine(this)) {
             Toast.makeText(this, if (Vendor.huawei) R.string.settings_voice_none_huawei else R.string.settings_voice_none, Toast.LENGTH_LONG).show()
             return
         }
@@ -2733,12 +2774,22 @@ class MainActivity : Activity() {
                 showVoice()
             }
             addView(passiveBtn, ui.block(8))
-            // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
+            // Selección del motor, independiente del permiso de escucha.
             addView(secHead(getString(R.string.neural_ears_title)), ui.block(16))
             addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            // (on when the flag is on, or while a download runs: it's on for as long as the models are coming)
+            addView(choiceText(listOf("Parakeet" to ModelPacks.Id.PARAKEET, "Whisper Base" to ModelPacks.Id.WHISPER),
+                { Ears2.selected(this@MainActivity) }, { a, b -> a == b }) { pack ->
+                if (!Ears2.busy()) {
+                    Ears2.select(this@MainActivity, pack == ModelPacks.Id.WHISPER)
+                    CapriService.current?.ears?.restartPassive()
+                    if (Ears2.wanted(this@MainActivity) && !Ears2.installedAll(this@MainActivity)) {
+                        Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
+                    }
+                }
+                showNeural()
+            }, ui.block(6))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
-                { Store(this@MainActivity).configFlag("ears2", false) }, { a, b -> a == b }) { on ->
+                { Ears2.wanted(this@MainActivity) }, { a, b -> a == b }) { on ->
                 CapriSettings.set(this@MainActivity, "ears2", on)
                 CapriService.current?.ears?.restartPassive()
                 if (on && !Ears2.installedAll(this@MainActivity)) {
@@ -2759,6 +2810,7 @@ class MainActivity : Activity() {
             }
             addView(neuralBtn, ui.block(8))
             neuralDelete = ui.button(getString(R.string.neural_ears_delete), Ui.Kind.LINE) {
+                CapriSettings.set(this@MainActivity, "ears2", false)
                 ModelPacks.Id.values().forEach { ModelPacks.delete(this@MainActivity, it) }
                 CapriService.current?.ears?.restartPassive()
                 choices.forEach { it() }
@@ -2856,9 +2908,21 @@ class MainActivity : Activity() {
             addView(ui.card(Hud.MANE).apply {
                 addView(ui.label(getString(R.string.local_voice_api)))
                 addView(ui.text(getString(R.string.local_voice_api_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(5))
+                addView(ui.text(getString(R.string.assistant_consent), 13f, Hud.PAPER_2, ui.body), ui.block(6))
+                addView(choice(listOf(R.string.off to false, R.string.on to true),
+                    { LocalVoiceApi.active(this@MainActivity) }, { a, b -> a == b }) { on ->
+                    if (!LocalVoiceApi.enable(this@MainActivity, on))
+                        Toast.makeText(this@MainActivity, R.string.assistant_consent, Toast.LENGTH_LONG).show()
+                }, ui.block(6))
                 val endpoint = ui.field(getString(R.string.local_voice_url_hint)).apply { setText(LocalVoiceApi.url(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI }
                 val model = ui.field(getString(R.string.local_voice_model_hint)).apply { setText(LocalVoiceApi.model(this@MainActivity)) }
                 val key = ui.field(getString(R.string.local_voice_key_hint)).apply { setText(LocalVoiceApi.key(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD }
+                // No llevar la clave guardada a otro servidor al editar la URL.
+                endpoint.addTextChangedListener(object : android.text.TextWatcher {
+                    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                    override fun afterTextChanged(s: android.text.Editable?) { key.setText("") }
+                })
                 addView(endpoint, ui.block(7)); addView(model, ui.block(7)); addView(key, ui.block(7))
                 addView(ui.button(getString(R.string.local_voice_save), Ui.Kind.GREEN) {
                     if (!LocalVoiceApi.save(this@MainActivity, endpoint.text.toString(), model.text.toString(), key.text.toString())) Toast.makeText(this@MainActivity, R.string.local_voice_bad_url, Toast.LENGTH_LONG).show()
@@ -3627,55 +3691,7 @@ class MainActivity : Activity() {
         return true
     }
 
-    /**
-     * (1.15.4, Emma) El motor de reconocimiento nuevo («oído neuronal», ears2/): al iniciar, si no lo tienes, te ofrece bajarlo;
-     * y si ya tenías el reconocimiento de voz activado, se te pasa solo al nuevo (una vez; la descarga es dentro de la app y
-     * por Wi-Fi, nunca va en el APK). Si lo apagas después en Ajustes, se respeta.
-     */
-    private fun ears2AskOnce(): Boolean {
-        val prefs = getSharedPreferences("app", MODE_PRIVATE)
-        if (wantsUpdate || !Ears2.supported() || Ears2.appLang(this) == null) return false
-        val store = Store(this)
-        // 1) ya usaba el reconocimiento de voz: pasa al nuevo automáticamente (una sola vez)
-        if (!prefs.getBoolean("ears2Migrated", false)) {
-            prefs.edit().putBoolean("ears2Migrated", true).apply()
-            if (Ears.enabled(this)) {
-                if (!store.configFlag("ears2", false)) CapriSettings.set(this, "ears2", true)
-                CapriService.current?.ears?.restartPassive()
-                if (!Ears2.installedAll(this)) {
-                    Toast.makeText(this, getString(R.string.ears2_auto, ears2Mb()), Toast.LENGTH_LONG).show()
-                    Ears2.download(this, anyNetwork = false) { CapriService.current?.ears?.restartPassive(); runOnUiThread { showNeural() } }
-                }
-                return false
-            }
-        }
-        // 2) no lo tiene: la pregunta (más tarde la repite a la semana; «No, gracias» no vuelve)
-        if (Ears2.installedAll(this) || store.configFlag("ears2", false)) return false
-        val now = System.currentTimeMillis()
-        if (prefs.getBoolean("ears2Never", false) || now < prefs.getLong("ears2AskAfter", 0L)) return false
-        prefs.edit().putLong("ears2AskAfter", now + 7L * 24 * 3600 * 1000).apply()
-        val dialog = android.app.Dialog(this)
-        val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
-            addView(ui.label(getString(R.string.ears2_ask_title)))
-            addView(ui.text(getString(R.string.ears2_ask_how, ears2Mb()), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
-            addView(ui.button(getString(R.string.ears2_yes), Ui.Kind.MAIN) {
-                dialog.dismiss()
-                CapriSettings.set(this@MainActivity, "ears2", true)
-                CapriService.current?.ears?.restartPassive()
-                Toast.makeText(this@MainActivity, getString(R.string.neural_ears_size_toast, ears2Mb()), Toast.LENGTH_LONG).show()
-                Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive(); runOnUiThread { showNeural() } }
-            }, ui.block(12))
-            addView(ui.button(getString(R.string.community_later), Ui.Kind.LINE) { dialog.dismiss() }, ui.block(8))
-            addView(ui.button(getString(R.string.ears2_never), Ui.Kind.LINE) { dialog.dismiss(); prefs.edit().putBoolean("ears2Never", true).apply() }, ui.block(8))
-        }
-        val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
-        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
-        dialog.setContentView(pad)
-        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
-        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
-        dialog.show()
-        return true
-    }
+    // La escucha autorizada prepara los modelos al arrancar, sin volver a preguntar.
 
     /** (1.16.0) Tu recap, as the campanita's first card (until it's been opened once). */
     private fun recapCard(): View = ui.card(Hud.MANE, Hud.MANE).apply {
@@ -5524,14 +5540,14 @@ class MainActivity : Activity() {
         showNeural()
     }
 
-    private fun ears2Mb() = Ears2.sizeMb(Ears2.appLang(this) ?: "es")
+    private fun ears2Mb() = Ears2.sizeMb(this, Ears2.appLang(this) ?: "es")
 
     /** (1.14) El estado del oído neuronal (opcional, ears2/) en Ajustes. Lo llama showVoice() cada 1,5 s. */
     private fun showNeural() {
         if (!::neuralState.isInitialized) return
         val installed = Ears2.installedAll(this)
         val busy = Ears2.busy()
-        val on = Store(this).configFlag("ears2", false)
+        val on = Ears2.wanted(this)
         neuralState.text = when {
             installed -> getString(R.string.neural_ears_ready)
             busy && on -> getString(R.string.neural_ears_on_busy, maxOf(0, ModelPacks.progress))
