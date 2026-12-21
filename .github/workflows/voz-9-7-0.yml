@@ -9,6 +9,8 @@ name: Frases de voz 9.7.0
 
 on:
   workflow_dispatch:
+  push:
+    branches: [run/voz-9-7-0]  # disparo temporal de una sola vez; la rama se borra después
 
 permissions:
   contents: write
