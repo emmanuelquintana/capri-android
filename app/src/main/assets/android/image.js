@@ -66,7 +66,7 @@ const T = {
 const fill = (line, vars) => String(line || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 const WHITE_CAP = 4_000_000; // pixels: a bigger picture is not turned into a PSD (the phone's memory)
 
-export function imageMaker({ lang }) {
+export function imageMaker({ lang, preview = false }) {
   const t = () => T[lang()] || T.en;
 
   /** The request, or null when the message is not asking for a picture. */
@@ -138,7 +138,12 @@ export function imageMaker({ lang }) {
     const parts = [want.simple ? w.shape : w.ai, main.path ? fill(w.saved, { path: main.path }) : w.kept];
     if (psd?.ok && psd.path) parts.push(fill(w.psd, { path: psd.path }));
     if (want.ibis) parts.push(w.ibis);
-    return { line: parts.join(' '), spoken: want.simple ? w.shape : w.ai, face: 'laugh', image: `file:${main.name}` };
+    const mime = kind === 'jpg' ? 'image/jpeg' : `image/${kind}`;
+    return {
+      line: parts.join(' '), spoken: want.simple ? w.shape : w.ai, face: 'laugh', image: `file:${main.name}`, path: main.path,
+      // the PC page shows the picture itself (a data: URL); the phone's Chat tab reads the file from her cache
+      ...(preview ? { preview: `data:${mime};base64,${core.toBase64(png)}` } : {}),
+    };
   }
 
   return { ask, run };
