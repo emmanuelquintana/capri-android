@@ -179,8 +179,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             contentDescription = a.getString(R.string.chat_live)
             isClickable = true
             setOnClickListener {
-                Ears.setConversation(a, !Ears.conversation)
-                if (!Ears.conversation && !wasLive) android.widget.Toast.makeText(a, R.string.talk_need, android.widget.Toast.LENGTH_LONG).show()
+                (a as? MainActivity)?.toggleChatSession()
                 paintLive()
             }
         }
@@ -232,6 +231,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     private var wasLive = false
     private val liveTick = object : Runnable { override fun run() { paintLive(); liveBtn.postDelayed(this, 1500) } }
     private fun paintLive() {
+        if (wasLive != Ears.conversation || wasLive) status()
         wasLive = Ears.conversation
         liveBtn.background = if (wasLive) Hud.Plate(Hud.GREEN, Hud.MANE, Hud.MANE, cut = ui.dp(8f), stroke = 0f, offset = ui.dp(3f))
             else Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(8f), stroke = ui.dp(1f), offset = 0f)
@@ -243,6 +243,13 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     fun onShow() {
         liveBtn.removeCallbacks(liveTick); liveBtn.post(liveTick)
         if (waiting == null) { showConv(); load() }
+        AppChat.spokenListener = { conv, question, answer, face ->
+            if (list.isShown && conv == Conversations.active(a)) {
+                bubble(question, true, null)
+                bubble(answer, false, face)
+                toEnd()
+            }
+        }
         AppChat.listener = { answered(it) }
         AppChat.partialListener = { id, text -> partial(id, text) }
         Ears.voiceListener = { onVoice(it) }
@@ -689,7 +696,14 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
 
     fun status() {
         val on = CapriService.running
-        statusLine.text = a.getString(if (waiting != null) R.string.chat_typing else if (on) R.string.chat_online else R.string.chat_asleep).uppercase()
+        statusLine.text = a.getString(when {
+            waiting != null -> R.string.chat_typing
+            !on -> R.string.chat_asleep
+            !Ears.conversation -> R.string.chat_online
+            Ears.status == "busy" -> R.string.voice_busy
+            Ears.status == "needmodel" -> R.string.neural_ears_title
+            else -> R.string.chat_live
+        }).uppercase()
         statusLine.setTextColor(if (on || waiting != null) Hud.GREEN else Hud.PAPER_3)
     }
 

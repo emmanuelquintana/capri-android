@@ -289,7 +289,7 @@
     <string name="cloud_ears_how">名前を呼んだ後のお願いは、クラウドのWhisperモデルが文字にします。スマホの小さなモデルよりずっと正確です。AI設定に保存したGroq（無料）、OpenAI、Mistral、またはGemini（無料）のキーを使います。送られるのはそのお願いの音声だけで、名前を呼んだ後に限ります。常時待機の聞き取りはスマホの外に出ません。オフ：すべてスマホの中（またはスマホ自身の音声認識）。</string>
     <string name="cloud_ears_nokey">先にAI設定でGroq、OpenAI、Mistral、またはGeminiのキーを保存してね。</string>
     <string name="neural_ears_title">ニューラル耳（任意）</string>
-    <string name="neural_ears_how">スマホの中で動く、より正確な耳です。約670MBの任意ダウンロードで、アプリには入っていません。ここで選んだ場合のみ、ボタンを押さない限りWi-Fi経由で取得します。聞き取りと理解はスマホ内で行われ、外部には何も送信されません。スペイン語と英語に対応しています。</string>
+    <string name="neural_ears_how">聞き取りをオンにすると、スペイン語と英語ではニューラル音声認識が標準になります。 端末内で処理します。今すぐダウンロードを選ばない限り、Wi-Fiで取得します。</string>
     <string name="neural_ears_ready">インストール済み：ニューラル耳で聞き取っています。</string>
     <string name="neural_ears_busy">ダウンロード中… %1$d %%</string>
     <string name="neural_ears_on_busy">オン：ダウンロード中… %1$d %%</string>
@@ -1247,4 +1247,6 @@
     <string name="recap_yes">はい、見せて</string>
     <string name="recap_open_button">リキャップを見る ›</string>
     <string name="recap_top_button">あなたのリキャップ ›</string>
+    <string name="assistant_consent">先にサーバーとモデルを保存してください。オンにすると呼びかけを認識後に音声を送信します。faster-whisper は自分のサーバー、whisper-1 は OpenAI、nova-2 は Deepgram を使います。</string>
+    <string name="chat_voice_start_capri">音声で会話するにはCapriを起動してください。</string>
 </resources>

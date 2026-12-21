@@ -341,7 +341,7 @@ object CloudEar {
 
     private val HALLUCINATION = Regex("subt[ií]tulos|amara\\.org|gracias por ver|thanks for watching|thank you for watching|subtitles by|sous-titr|legendas pela|субтитр|ご視聴ありがとう|danke fürs zuschauen|untertitel|sottotitoli|cảm ơn các bạn đã")
 
-    private fun wav(pcm: ByteArray): ByteArray {
+    internal fun wav(pcm: ByteArray): ByteArray {
         val out = ByteArrayOutputStream()
         fun le(v: Int, n: Int) { for (i in 0 until n) out.write((v shr (8 * i)) and 0xff) }
         out.write("RIFF".toByteArray()); le(36 + pcm.size, 4); out.write("WAVEfmt ".toByteArray()); le(16, 4); le(1, 2); le(1, 2)

@@ -292,7 +292,7 @@
     <string name="cloud_ears_how">After her name, what you ask is written by a Whisper model in the cloud, far more accurate than the small one on the phone. It uses your Groq (free), OpenAI, Mistral or Gemini (free) key, saved in her AI setup. Only the sound of that request is sent, and only after her name; her passive listening never leaves the phone. Off: all stays on the phone (or the phone\'s own recognizer).</string>
     <string name="cloud_ears_nokey">Save a Groq, OpenAI, Mistral or Gemini key in her AI setup first.</string>
     <string name="neural_ears_title">Neural hearing (optional)</string>
-    <string name="neural_ears_how">A more accurate ear that runs on your phone. It is an optional download of about 670 MB that is NOT in the app: you choose it here, and it downloads only on Wi-Fi unless you press the button. It listens and understands on the phone; nothing is sent out. Spanish and English.</string>
+    <string name="neural_ears_how">Neural recognition is the default for Spanish and English when listening is enabled. Local processing. Downloads over Wi-Fi unless you choose to download now.</string>
     <string name="neural_ears_ready">Installed: she hears with the neural ears.</string>
     <string name="neural_ears_busy">Downloading… %1$d %%</string>
     <string name="neural_ears_on_busy">On: downloading… %1$d %%</string>
@@ -1277,4 +1277,6 @@
     <string name="recap_yes">Yes, show me</string>
     <string name="recap_open_button">See my recap ›</string>
     <string name="recap_top_button">Your recap ›</string>
+    <string name="assistant_consent">Save the server and model first. If enabled, CapriAssistant sends audio after recognizing your wake phrase. faster-whisper uses your server, whisper-1 uses OpenAI and nova-2 uses Deepgram.</string>
+    <string name="chat_voice_start_capri">Turn Capri on to talk by voice.</string>
 </resources>
