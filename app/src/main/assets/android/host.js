@@ -65,6 +65,7 @@ import { iconFaces } from './icon-faces.js';
 import { checkIn } from './checkin.js';
 import { typing } from './typing.js';
 import { appChat } from './appchat.js';
+import { callMode } from './callmode.js'; // (1.17) modo llamada
 import { sleepMode } from './sleep.js';
 import { zenMode } from './zen.js';
 import { reactMode } from './reactmode.js';
@@ -2343,6 +2344,7 @@ ready.then(() => {
     window.dev.wedding = wedding({ cfg: () => cfg, setConfig: updateConfig, wardrobe: closet });
     reactions({ cfg: () => cfg }); // her reactions to your music, videos, games (react.js)
     window.dev.hearing = hearing(); // she's listening: her sign while you talk to her
+    window.dev.callmode = callMode({ lang: () => resolveLang(cfg.lang) }); // (1.17) modo llamada: initiative, no repeats, hang up
     window.dev.agenda = agenda(); // your classes and your calendar: she says her reminder too (Agenda.kt)
     window.dev.circle = () => call('look:circle').catch(() => null); // (1.13.0) «círculo para buscar»: community.js's button
     window.dev.share = sharing(); // pictures, videos, documents and sounds shared with her from other apps (share.js)

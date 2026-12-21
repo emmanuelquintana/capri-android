@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **Modo chamada:** diga «Capri, me liga» e conversem como numa chamada de verdade: ela escuta sem parar, toma a iniciativa quando você fica quieto, não repete as mesmas frases e você desliga com «desliga» ou «tchau».
 - **Entende mais jeitos de falar com ela:** «aumenta mais o volume», «abaixa a música», «muda de música», «tira o som» ou um cronômetro de 3 minutos resolvem na hora.
 - **Ligações com confirmação:** antes de ligar, a Capri pergunta «Ligo para a mamãe?» e espera o seu «sim». Com «não», «cancela» ou «para», ela não liga.
 - **Resumo do dia:** diga «Capri, meu resumo do dia» e ela fala a saudação, a data, o clima e duas notícias de uma vez.
