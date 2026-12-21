@@ -13,6 +13,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - O microfone do chat usa o mesmo reconhecimento dos comandos de voz e funciona sem escuta contínua.
 - **Ajustes em 7 seções**, com o estado de cada coisa à vista.
 - **Novo guia** que explica a voz, as chaves de IA e sua conta, passo a passo.
+- **Animações da comunidade:** nova aba «Animações» na loja da comunidade. Desenhe suas próprias tiras da Capri, envie pelo site e, depois de aprovadas, elas se somam às que ela faz. Há também novos momentos para animar: flutuar sem gravidade, dar ordens à tela, bater no vidro e um joinha ao terminar.
 
 ## 1.16.9
 

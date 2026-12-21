@@ -13,6 +13,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - The chat microphone uses the same recognition as voice commands and works without always-on listening.
 - **Settings in 7 sections**, with the status of everything in view (permissions, AI, voice).
 - **New guided tour** that explains voice, AI keys and your account, step by step.
+- **Community animations:** a new «Animations» tab in the community store. Draw your own Capri strips, send them from the website and, once approved, they join the ones she does. There are also new moments to animate: floating without gravity, giving orders to the screen, tapping the glass and a thumbs up when she is done.
 
 ## 1.16.9
 

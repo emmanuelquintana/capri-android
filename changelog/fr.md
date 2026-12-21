@@ -13,6 +13,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Le micro du chat utilise la même reconnaissance que les commandes vocales, sans écoute permanente.
 - **Réglages en 7 sections**, avec l'état de chaque chose bien visible.
 - **Nouveau parcours guidé** qui explique la voix, les clés d'IA et ton compte, pas à pas.
+- **Animations de la communauté :** un nouvel onglet « Animations » dans la boutique de la communauté. Dessine tes propres bandes de Capri, envoie-les depuis le site et, une fois approuvées, elles s’ajoutent à celles qu’elle fait. De nouveaux moments à animer : flotter sans gravité, donner des ordres à l’écran, taper sur la vitre et un pouce levé à la fin.
 
 ## 1.16.9
 

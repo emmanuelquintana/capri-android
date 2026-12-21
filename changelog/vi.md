@@ -13,6 +13,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Micrô trò chuyện dùng chung bộ nhận dạng với lệnh thoại mà không cần bật chế độ nghe liên tục.
 - **Cài đặt chia 7 mục**, trạng thái từng thứ hiện rõ.
 - **Hướng dẫn mới** giải thích giọng nói, khóa AI và tài khoản từng bước.
+- **Hoạt ảnh của cộng đồng:** tab «Hoạt ảnh» mới trong cửa hàng cộng đồng. Tự vẽ dải khung hình của Capri, gửi từ trang web và khi được duyệt, chúng sẽ được thêm vào những gì cô ấy làm. Thêm các khoảnh khắc mới: bay lơ lửng không trọng lực, ra lệnh cho màn hình, gõ lên kính và giơ ngón cái khi xong.
 
 ## 1.16.9
 

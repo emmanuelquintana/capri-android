@@ -52,8 +52,35 @@ export function poses({ cfg, wardrobe }) {
   let anims = {};
   const ready = fetch(`${ANIMS}anims.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((list) => {
     anims = list || {};
+  }).then(() => loadCommunity());
+  // (1.17) the animations the community made (store.js, Skins.kt): each is for one situation (its slot) and, once added, joins
+  // the ones she does there (she picks one of them each time); in situations she has no drawing of her own for (floating
+  // without gravity, giving orders to the screen…) theirs are the only ones. Kept as `c-<id>` next to hers.
+  let communityAt = 0;
+  const slotted = {}; // slot → ['c-an-…', …]
+  const COMMUNITY = new URL('../skins/anims.json', import.meta.url).href;
+  const loadCommunity = () => fetch(COMMUNITY, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((list) => {
+    for (const k of Object.keys(slotted)) delete slotted[k]; // (made again each time: one you added or took off shows at once)
+    for (const k of Object.keys(anims)) if (anims[k]?.community) delete anims[k];
+    communityAt = Date.now();
+    for (const e of Array.isArray(list) ? list : []) {
+      if (!e || !/^an-[a-z0-9][a-z0-9-]{1,36}$/.test(e.id) || !/^[a-z][a-z-]{1,19}$/.test(e.slot)) continue;
+      const n = Number(e.n), w = Number(e.w), fps = Number(e.fps);
+      if (!(n >= 2 && n <= 12 && w >= 24 && w <= 480 && fps >= 2 && fps <= 12)) continue;
+      const key = `c-${e.id}`;
+      anims[key] = { n, w, h: 360, fps, loop: e.loop !== false, kind: ['stand', 'sit', 'lie', 'curl'].includes(e.kind) ? e.kind : 'stand', community: true };
+      (slotted[e.slot] = slotted[e.slot] || []).push(key);
+    }
   });
-  const has = (name) => Boolean(anims[name]) && !animsOff();
+  // her own drawing of the situation, or one of the community's (at random, her own among them when she has one)
+  const variant = (name) => {
+    const mine = slotted[name] || [];
+    if (!mine.length) return name;
+    const all = anims[name] ? [name, ...mine] : mine;
+    return all[Math.floor(Math.random() * all.length)];
+  };
+  const urlOf = (key) => (anims[key]?.community ? new URL(`../skins/anim_${key.slice(2)}.png`, import.meta.url).href : `${ANIMS}${key}.png`);
+  const has = (name) => (Boolean(anims[name]) || Boolean(slotted[name]?.length)) && !animsOff();
 
   // (1.10.0) a phone that went down while she was in one of them: if it happens twice in a few
   // hours, she does them no more there for 3 days (her plain self instead), rather than going down
@@ -179,11 +206,13 @@ export function poses({ cfg, wardrobe }) {
   }
   async function play(name, { hold = 0, times = 0, at = null, onEnd = null, lying = false, chat = false, now: right = false } = {}) {
     await ready;
-    const key = animKey(name);
-    if (key === null) return false;
+    if (Date.now() - communityAt > 60000) await loadCommunity(); // (what you added in the store since)
+    const base = animKey(name);
+    if (base === null) return false;
+    const key = base === name ? variant(name) : base; // (in an outfit with its own drawing of it: that one)
     const a = anims[key];
     if (!a || now || animsOff() || !free({ lying, chat, now: right })) return false;
-    const img = await load(`${ANIMS}${key}.png`);
+    const img = await load(urlOf(key));
     if (!img || now || !free({ lying, chat, now: right })) return false;
     const made = canvasFor(a, name, at);
     if (!made) return false;
@@ -222,10 +251,11 @@ export function poses({ cfg, wardrobe }) {
     try {
       await ready;
       if (!has(name) || !SPEED[name] || now || !free() || capri.stance !== 'stand') return false;
-      const key = animKey(name);
-      if (key === null) return false;
+      const base = animKey(name);
+      if (base === null) return false;
+      const key = base === name ? variant(name) : base;
       const a = anims[key];
-      const img = await load(`${ANIMS}${key}.png`);
+      const img = await load(urlOf(key));
       if (!a || !img || now || !free()) return false;
       const W = innerWidth;
       const cur = capri.pos.x;
@@ -343,6 +373,9 @@ export function poses({ cfg, wardrobe }) {
       else pose('gamer', { frames: ['prone-watch', 'prone-watch', 'prone-kick'], every: 700, at: 'top', hold: 60000, lying: true });
     } else if (capri.mode === 'sleep') {
       either('sleep', 'curl-sleep', { hold: 0, lying: true });
+    } else if (c.float && has('float') && capri.stance === 'stand') {
+      // (1.17) without gravity she hangs in the air: floating, until you touch her or ask her something
+      play('float', { hold: 0, chat: false });
     }
   }, 4000);
 
@@ -420,11 +453,21 @@ export function poses({ cfg, wardrobe }) {
     has,
     ready,
     get active() { return now?.name || null; },
+    // (1.17) she carries out what you asked on your phone: giving orders to the screen (or tapping her phone), then a thumbs up
+    order: () => {
+      const list = [...(has('command') ? ['command', 'command'] : []), ...['phone-control', 'hack'].filter(has)];
+      if (!list.length) return Promise.resolve(false);
+      return play(pick(list), {
+        times: 2,
+        now: true,
+        onEnd: () => { if (has('ok')) setTimeout(() => { if (Date.now() - lastEnd > 1500) cue('ok', { times: 1 }); }, 200); },
+      });
+    },
     // a wave, for a moment
     wave: () => either('wave', 'wave', { times: 3 }, { hold: 1800 }),
     // bored: sprawled, hugging her knees, leaning on the edge, on her phone… a while
     bored: (ms) => {
-      const list = ['bored-tap', 'hug-rock', 'lean-nails', 'phone', 'mood-bored', 'cling-left', 'cling-right'].filter(has);
+      const list = ['bored-tap', 'hug-rock', 'lean-nails', 'phone', 'mood-bored', 'cling-left', 'cling-right', 'tap-glass'].filter(has); // (1.17: tapping the glass of your screen)
       if (list.length && Math.random() < 0.8) return play(pick(list), { hold: ms });
       return pose(pick(['bored-back', 'hug-knees', 'lean']), { hold: ms });
     },

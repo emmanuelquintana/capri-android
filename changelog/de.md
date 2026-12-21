@@ -13,6 +13,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Das Chat-Mikrofon nutzt dieselbe Erkennung wie Sprachbefehle und funktioniert ohne dauerhaftes Zuhören.
 - **Einstellungen in 7 Bereichen**, mit sichtbarem Status.
 - **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
+- **Community-Animationen:** neuer Tab «Animationen» im Community-Shop. Zeichne eigene Capri-Streifen, schick sie über die Website, und nach der Freigabe kommen sie zu denen, die sie schon macht. Dazu neue Momente: schwerelos schweben, dem Bildschirm Befehle geben, ans Glas klopfen und ein Daumen hoch zum Schluss.
 
 ## 1.16.9
 

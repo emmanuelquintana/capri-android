@@ -14,6 +14,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - El micrófono del chat usa el mismo reconocimiento que los comandos y funciona sin activar la escucha permanente.
 - **Ajustes en 7 secciones**, con el estado de cada cosa a la vista (permisos, IA, voz).
 - **Vista guiada nueva** que te explica la voz, las claves de IA y tu cuenta, paso a paso.
+- **Animaciones de la comunidad:** nueva pestaña «Animaciones» en la tienda comunitaria. Dibuja tus propias tiras de Capri, mándalas desde la web y, cuando se aprueban, se suman a las que ella hace. Además, nuevos momentos para animar: flotar sin gravedad, dar órdenes a la pantalla, tocar el cristal y un pulgar arriba al terminar.
 
 ## 1.16.9
 

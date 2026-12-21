@@ -13,6 +13,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - Il microfono della chat usa lo stesso riconoscimento dei comandi vocali e funziona senza ascolto continuo.
 - **Impostazioni in 7 sezioni**, con lo stato di tutto ben visibile.
 - **Nuova guida** che spiega voce, chiavi IA e account, passo dopo passo.
+- **Animazioni della community:** nuova scheda «Animazioni» nel negozio della community. Disegna le tue strisce di Capri, inviale dal sito e, una volta approvate, si aggiungono a quelle che lei già fa. Nuovi momenti da animare: fluttuare senza gravità, dare ordini allo schermo, bussare al vetro e un pollice in su alla fine.
 
 ## 1.16.9
 
