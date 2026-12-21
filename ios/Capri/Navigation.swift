@@ -9,6 +9,8 @@ enum AppSheet: Identifiable, Equatable {
     case sleep
     /// (1.17) La vista guiada de lo nuevo (Tour.swift).
     case tour
+    /// (1.17) Ajustes recomendados para este teléfono, una vez por versión menor (Setup/RecommendedView.swift).
+    case recommended
 
     var id: String { String(describing: self) }
 }
