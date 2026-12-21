@@ -3,6 +3,7 @@
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
 ## 1.17.0
+- **Cobalto, um novo RPG cyberpunk** em Jogos: guie a Capri por 5 andares de neon, escolha seus golpes (corte, hack, escudo, sobrecarga) vendo o que cada inimigo prepara, melhore a Capri entre os andares e derrote o ORÁCULO-0. Com música própria.
 
 - **✨ Novidades**
 - **Um app mais claro:** a barra de baixo agora tem 5 botões com nome: Chat, Início, Meu Capri, Lazer e Ajustes.

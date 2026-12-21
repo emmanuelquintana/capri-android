@@ -3,6 +3,7 @@
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
 ## 1.17.0
+- **Kobalt, ein neues Cyberpunk-RPG** bei den Spielen: Führe Capri durch 5 Neon-Etagen, wähle deine Züge (Hieb, Hack, Schild, Überladung), indem du siehst, was jeder Gegner vorbereitet, verbessere Capri zwischen den Etagen und besiege ORAKEL-0. Mit eigener Musik.
 
 - **✨ Neu**
 - **Eine klarere App:** Die untere Leiste hat jetzt 5 beschriftete Tasten: Chat, Start, Mein Capri, Freizeit und Einstellungen.

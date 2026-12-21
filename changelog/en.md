@@ -3,6 +3,7 @@
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
 ## 1.17.0
+- **Cobalt, a new cyberpunk RPG** in Games: guide Capri up 5 neon floors, pick your moves (slash, hack, shield, surge) by seeing what each enemy is preparing, upgrade Capri between floors and take down ORACLE-0. With its own music.
 
 - **✨ What's new**
 - **A clearer app:** the bottom bar now has 5 labeled buttons: Chat, Home, My Capri, Fun and Settings.

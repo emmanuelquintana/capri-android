@@ -3,6 +3,7 @@
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
 ## 1.17.0
+- **Cobalt, RPG cyberpunk mới** trong Trò chơi: dẫn Capri qua 5 tầng neon, chọn đòn (chém, hack, khiên, quá tải) khi thấy địch đang chuẩn bị gì, nâng cấp Capri giữa các tầng và hạ gục ORACLE-0. Có nhạc riêng.
 
 - **✨ Có gì mới**
 - **Ứng dụng rõ ràng hơn:** thanh dưới có 5 nút kèm tên: Chat, Trang chủ, Capri của tôi, Giải trí và Cài đặt.
