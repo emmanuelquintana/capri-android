@@ -340,6 +340,12 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
 
     // MARK: - Frases V8
 
+    /// (1.17) La versión del paquete de frases instalado para un idioma de paquete («es-MX»), o nil si no hay.
+    func installedVersion(lang: String) -> String? {
+        reloadLibraries(force: true)
+        return libraries[lang]?.version
+    }
+
     /// (1.17) Una frase de su paquete por familia de evento («setup.s1» o «setup.s1.happy»), en voz alta. Calla si no hay paquete ni frase.
     func sayEvent(prefix: String, lang: String) {
         guard cfgFlag("voiceClips", true), let tag = packLanguage(lang) else { return }

@@ -99,6 +99,7 @@ final class VoiceService: ObservableObject {
                 try manager.install(archive: tempURL, expectedSha256: expected)
             }.value
             libraries[library.id] = library
+            SetupVoice.markRemoved(pack.lang, false)
             VoiceHandlers.speaker.refreshPacks()
         } catch {
             lastError = error.localizedDescription
@@ -108,6 +109,7 @@ final class VoiceService: ObservableObject {
     func uninstall(_ id: String) {
         do {
             try manager.uninstall(id: id)
+            if let lang = VoiceCatalog.packs.first(where: { $0.id == id })?.lang { SetupVoice.markRemoved(lang, true) } // (1.17) no se baja sola otra vez
             libraries[id] = nil
             VoiceHandlers.speaker.refreshPacks()
         } catch {

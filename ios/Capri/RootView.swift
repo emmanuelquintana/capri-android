@@ -246,6 +246,7 @@ struct RootView: View {
             try? await Task.sleep(nanoseconds: 2_500_000_000)
             let ears = EarsController.shared
             ears.setAppLanguage(appModel.settings.language)
+            SetupVoice.keepFresh() // (1.17) sus frases al día sin que nadie toque nada
             // (1.17) los ajustes recomendados para este teléfono, una vez por versión menor y antes que cualquier otro aviso
             if !showWelcome, SetupVoice.due() {
                 let hasRows = !SetupVoice.rows().isEmpty
