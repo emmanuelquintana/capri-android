@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **«Capri, ¿qué me perdí?»:** al salir de un juego, del modo estudio o de dormir te resume los avisos que llegaron y te dice cuáles importan. Es opcional y viene apagado (Ajustes › Notificaciones), nunca guarda avisos de bancos y el resumen se escribe en tu teléfono; solo si tú lo activas, una IA puede redactarlo con una copia limpia.
 - **Una app más clara:** la barra de abajo ahora tiene 5 botones con su nombre: Chat, Inicio, Mi Capri, Ocio y Ajustes.
 - El oído neuronal se usa por defecto en español e inglés si activas la escucha.
 - **Inicio nuevo:** un botón directo para dar el permiso y la tarjeta «Descubre», que te enseña cada día algo que Capri ya sabe hacer.

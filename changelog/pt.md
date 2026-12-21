@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **«Capri, o que perdi?»:** ao sair de um jogo, do modo estudo ou do sono ela resume os avisos que chegaram e diz quais importam. Opcional e desligado por padrão (Ajustes › Notificações), nunca guarda avisos de bancos e o resumo é escrito no seu celular; só se você ativar, uma IA pode redigi-lo com uma cópia limpa.
 - **Um app mais claro:** a barra de baixo agora tem 5 botões com nome: Chat, Início, Meu Capri, Lazer e Ajustes.
 - O reconhecimento neural é o padrão em espanhol e inglês quando a escuta está ativa.
 - **Novo Início:** um botão direto para dar a permissão e o cartão «Descubra», que mostra todo dia algo que a Capri já sabe fazer.

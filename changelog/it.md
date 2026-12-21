@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **«Capri, cosa mi sono persa?»:** dopo un gioco, la modalità studio o il sonno riassume le notifiche arrivate e dice quali contano. Opzionale e spento di default (Impostazioni › Notifiche), non conserva mai quelle delle banche e il riassunto è scritto sul telefono; solo se lo attivi, un’IA può scriverlo da una copia ripulita.
 - **Un'app più chiara:** la barra in basso ha 5 pulsanti con il nome: Chat, Home, Il mio Capri, Svago e Impostazioni.
 - Quando attivi l’ascolto, il riconoscimento neurale è predefinito per spagnolo e inglese.
 - **Nuova Home:** un pulsante diretto per dare il permesso e la scheda «Scopri», che ogni giorno mostra qualcosa che Capri sa già fare.

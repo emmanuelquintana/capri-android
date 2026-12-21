@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **« Capri, qu’ai-je raté ? » :** en sortant d’un jeu, du mode étude ou du sommeil, elle résume les notifications reçues et dit lesquelles comptent. Optionnel et désactivé par défaut (Réglages › Notifications), jamais celles des banques, et le résumé est écrit sur ton téléphone ; seulement si tu l’actives, une IA peut le rédiger à partir d’une copie nettoyée.
 - **Une appli plus claire :** la barre du bas a 5 boutons avec leur nom : Chat, Accueil, Mon Capri, Loisirs et Réglages.
 - La reconnaissance neuronale est activée par défaut pour l’espagnol et l’anglais lorsque vous activez l’écoute.
 - **Nouvel accueil :** un bouton direct pour donner l'autorisation et une carte « Découvre » qui te montre chaque jour ce que Capri sait déjà faire.

@@ -1249,4 +1249,8 @@
     <string name="recap_top_button">あなたのリキャップ ›</string>
     <string name="assistant_consent">先にサーバーとモデルを保存してください。オンにすると呼びかけを認識後に音声を送信します。faster-whisper は自分のサーバー、whisper-1 は OpenAI、nova-2 は Deepgram を使います。</string>
     <string name="chat_voice_start_capri">音声で会話するにはCapriを起動してください。</string>
+    <string name="missed_title">何を見逃した？</string>
+    <string name="missed_how">Capriは届いた通知を（メモリ内のみ、ディスクには保存せず、銀行のものは除いて）覚えておき、「何を見逃した？」と聞くと、またはゲーム・試験・睡眠のあとに要約を教えるよ。要約は端末内で作り、大事なものを伝えるよ。通知へのアクセスが必要。</string>
+    <string name="missed_ai">AIに要約させる</string>
+    <string name="missed_ai_how">オンにした場合のみ、整えたコピー（アプリ、送信者、長い数字を除いた短い本文）をいつものAIに送るよ。オフなら何も端末の外に出ない。</string>
 </resources>

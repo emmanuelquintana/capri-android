@@ -114,7 +114,7 @@ export function appChat({ lang }) {
       dev.capri?.pulse?.(); // (over your screen too: she heard you)
       // what she does right away (games, history, a WhatsApp message, music, an app…), not asked to her AI
       const did = short ? extraAsk(text, lang()) : null;
-      if (did) return reply(did.line, did.face);
+      if (did) return reply(did.later ? await did.later : did.line, did.face);
       const asked = short ? chat.asked?.(text) : null;
       if (asked && !['look', 'close', 'files', 'shot'].includes(asked.kind)) {
         chat.listApps?.();

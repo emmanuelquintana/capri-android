@@ -87,9 +87,12 @@ class PageActivity : Activity() {
 
     // (1.11.0, Emma: "cuando juegues en la app debe desaparecer la capri de encima, como opcional"): while
     // the games are in front, her floating self steps aside (Juegos › «Capri flotante mientras juegas»)
+    private var gameFrom = 0L
+
     override fun onResume() {
         super.onResume()
         if (page == "games" && hideWhilePlaying(this)) CapriService.current?.overlay?.shy(true, "games")
+        if (page == "games") gameFrom = android.os.SystemClock.elapsedRealtime()
         resumed = true // (1.16.2) the recap's music goes on again when you come back
         bedSync()
     }
@@ -97,6 +100,11 @@ class PageActivity : Activity() {
     override fun onPause() {
         super.onPause()
         CapriService.current?.overlay?.shy(false, "games")
+        // (1.17) «¿qué me perdí?»: leaving the games, her overlay may offer the summary (missed.js; nothing if you left it off)
+        if (page == "games" && gameFrom > 0L) {
+            CapriService.current?.overlay?.emit("missed:offer", org.json.JSONObject().put("kind", "game").put("ms", android.os.SystemClock.elapsedRealtime() - gameFrom).toString())
+            gameFrom = 0L
+        }
         resumed = false // (1.16.2) the recap's music pauses and her phrase stops when you leave
         recapStopPhrase()
         bedSync()

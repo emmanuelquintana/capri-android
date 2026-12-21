@@ -1253,4 +1253,8 @@
     <string name="recap_top_button">Dein Recap ›</string>
     <string name="assistant_consent">Speichere zuerst Server und Modell. Bei Aktivierung sendet CapriAssistant Audio nach dem Erkennen des Weckworts. faster-whisper nutzt deinen Server, whisper-1 nutzt OpenAI und nova-2 nutzt Deepgram.</string>
     <string name="chat_voice_start_capri">Schalte Capri für den Sprachchat ein.</string>
+    <string name="missed_title">Was habe ich verpasst?</string>
+    <string name="missed_how">Capri behält eingehende Meldungen (nur im Speicher, nie auf dem Datenträger, nie von Banken), damit du „Was habe ich verpasst?“ sagen kannst oder nach einem Spiel, der Prüfung oder dem Schlaf eine Zusammenfassung bekommst. Sie entsteht auf deinem Handy und sagt, welche wichtig sind. Braucht Zugriff auf Benachrichtigungen.</string>
+    <string name="missed_ai">Eine KI formulieren lassen</string>
+    <string name="missed_ai_how">Nur wenn du das einschaltest, geht eine bereinigte Kopie (App, Absender und kurzer Text ohne lange Zahlen) an die KI, die du schon nutzt. Aus: nichts verlässt dein Handy.</string>
 </resources>

@@ -742,7 +742,7 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   }
   // (1.10.0) games, your chat history, a message by WhatsApp… (asks.js)
   const did = extraAsk(text, lang);
-  if (did) return answer(did.line, did.face);
+  if (did) return answer(did.later ? await did.later : did.line, did.face);
   if (CHAT_ASK.test(text)) return chat.start();
   if (HELP_ASK.test(text)) return answer(t.help, 'smug');
   if (WARDROBE_ASK.test(text) && dev.wardrobe) {

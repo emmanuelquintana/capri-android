@@ -52,6 +52,7 @@ class CapriNotifications : NotificationListenerService() {
     }
 
     override fun onListenerDisconnected() {
+        clearMissed()
         sessions?.removeOnActiveSessionsChangedListener(changed)
         synchronized(lock) {
             controllers.forEach { it.unregisterCallback(callback) }
@@ -218,6 +219,7 @@ class CapriNotifications : NotificationListenerService() {
         if (seen.size > 200) seen.remove(seen.first())
         posted[sbn.key] = sbn
         if (posted.size > 100) posted.remove(posted.keys.first())
+        keepForMissed(sbn)
         // Do not forward the title or trigger a spoken line for filtered notifications.
         // Retaining the notification above keeps an explicitly requested reply working.
         if (!NoticePolicy(this).permits(sbn.packageName)) return
@@ -231,6 +233,42 @@ class CapriNotifications : NotificationListenerService() {
         CapriService.current?.overlay?.emit("note:posted", json.toString())
         speak(sbn, label(sbn.packageName), title?.toString().orEmpty())
     }
+
+    // ---- (1.17, «Capri, ¿qué me perdí?») what came in, for a summary you ask for. Only in memory, only if you turned it on ----
+
+    private val missedLog = ArrayList<JSONObject>()
+
+    /** Keeps one notice for the summary: never a bank's, never one that hides its content, text cut short. */
+    private fun keepForMissed(sbn: StatusBarNotification) {
+        if (!NoticePolicy(this).missed) return
+        if (GameWatch.looksLikeBank(this, sbn.packageName)) return
+        val n = sbn.notification
+        val hidden = n.visibility == Notification.VISIBILITY_SECRET
+        val title = (n.extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) ?: n.extras.getCharSequence(Notification.EXTRA_TITLE))?.toString().orEmpty()
+        val text = if (hidden) "" else n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.replace(Regex("\\s+"), " ")?.take(200).orEmpty()
+        val item = JSONObject()
+            .put("key", sbn.key)
+            .put("app", label(sbn.packageName))
+            .put("pkg", sbn.packageName)
+            .put("title", if (hidden) "" else title.take(80))
+            .put("text", text)
+            .put("category", n.category ?: "")
+            .put("at", System.currentTimeMillis())
+        synchronized(missedLog) {
+            missedLog.removeAll { it.optString("key") == sbn.key }
+            missedLog.add(item)
+            while (missedLog.size > 80) missedLog.removeAt(0)
+        }
+    }
+
+    /** What was kept after [since] (ms since 1970), oldest first. */
+    fun missed(since: Long): org.json.JSONArray {
+        val out = org.json.JSONArray()
+        synchronized(missedLog) { missedLog.filter { it.optLong("at") >= since }.forEach { out.put(it) } }
+        return out
+    }
+
+    fun clearMissed() = synchronized(missedLog) { missedLog.clear() }
 
     private var spokeAt = 0L
 

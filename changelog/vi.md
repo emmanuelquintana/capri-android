@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **«Capri, mình đã bỏ lỡ gì?»:** sau khi chơi, học hay ngủ, cô tóm tắt các thông báo đến và nói cái nào quan trọng. Tùy chọn, mặc định tắt (Cài đặt › Thông báo), không bao giờ giữ thông báo ngân hàng và bản tóm tắt được viết ngay trên điện thoại; chỉ khi bạn bật, AI mới viết từ một bản đã làm sạch.
 - **Ứng dụng rõ ràng hơn:** thanh dưới có 5 nút kèm tên: Chat, Trang chủ, Capri của tôi, Giải trí và Cài đặt.
 - Khi bật nghe, nhận dạng giọng nói bằng mạng nơ-ron là mặc định cho tiếng Tây Ban Nha và tiếng Anh.
 - **Trang chủ mới:** nút cấp quyền trực tiếp và thẻ «Khám phá» mỗi ngày giới thiệu một điều Capri đã làm được.

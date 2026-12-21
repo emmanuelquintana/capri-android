@@ -1264,4 +1264,8 @@
     <string name="recap_top_button">Seu recap ›</string>
     <string name="assistant_consent">Salve o servidor e o modelo antes de ativar. CapriAssistant envia áudio após reconhecer o chamado. faster-whisper usa seu servidor, whisper-1 usa OpenAI e nova-2 usa Deepgram.</string>
     <string name="chat_voice_start_capri">Ative a Capri para conversar por voz.</string>
+    <string name="missed_title">O que perdi?</string>
+    <string name="missed_how">A Capri guarda os avisos que chegam (só na memória, nunca no disco, nunca os de bancos) para você dizer «o que perdi?» ou ouvir um resumo ao sair de um jogo, da prova ou do sono. Ela escreve no seu celular e diz quais importam. Precisa do acesso às notificações.</string>
+    <string name="missed_ai">Deixar uma IA redigir</string>
+    <string name="missed_ai_how">Só se você ativar, uma cópia limpa (app, quem escreve e um texto curto sem números longos) vai para a IA que você já usa. Desligado: nada sai do seu celular.</string>
 </resources>

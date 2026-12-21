@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **„Capri, was habe ich verpasst?“:** Nach einem Spiel, dem Lernmodus oder dem Schlaf fasst sie die eingegangenen Meldungen zusammen und sagt, welche wichtig sind. Optional und standardmäßig aus (Einstellungen › Benachrichtigungen), Bankmeldungen werden nie gespeichert, die Zusammenfassung entsteht auf deinem Handy; nur wenn du es einschaltest, kann eine KI sie aus einer bereinigten Kopie formulieren.
 - **Eine klarere App:** Die untere Leiste hat jetzt 5 beschriftete Tasten: Chat, Start, Mein Capri, Freizeit und Einstellungen.
 - Bei aktivierter Spracherkennung ist für Spanisch und Englisch die neuronale Erkennung voreingestellt.
 - **Neuer Start:** ein direkter Knopf für die Berechtigung und die Karte „Entdecke“, die dir täglich zeigt, was Capri schon kann.

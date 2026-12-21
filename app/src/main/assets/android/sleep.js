@@ -195,12 +195,13 @@ export function sleepMode({ cfg, lang }) {
   const wake = ({ stop = true } = {}) => {
     cancelSleepTimers();
     stopRing();
-    if (capri.dormant) capri.rouse?.();
+    if (capri.dormant) { capri.rouse?.(); window.dispatchEvent(new CustomEvent('capri:activity-end', { detail: { kind: 'sleep' } })); }
     if (stop) call('sleep:stop').catch(() => {});
   };
   window.addEventListener('capri:sleep-wake', () => wake());
 
   on('sleep:on', ({ alarm = 0 } = {}) => {
+    window.dispatchEvent(new CustomEvent('capri:away')); // «¿qué me perdí?» counts from here (missed.js)
     cancelSleepTimers();
     stopRing();
     // (1.11.0) without an alarm to tell you about: her recorded good night, when she has it (voicelines.js)

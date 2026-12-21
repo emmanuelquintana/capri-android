@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **“Capri, what did I miss?”:** after a game, study mode or sleep she sums up the notices that came in and tells you which ones matter. Optional and off by default (Settings › Notifications), it never keeps bank notices and the summary is written on your phone; only if you turn it on can an AI word it, from a cleaned copy.
 - **A clearer app:** the bottom bar now has 5 labeled buttons: Chat, Home, My Capri, Fun and Settings.
 - Neural recognition is the default for Spanish and English when listening is enabled.
 - **New Home:** a direct button to grant the permission and a «Discover» card that shows you something Capri can already do, every day.
