@@ -7,6 +7,7 @@
 import { extraAsk } from './asks.js';
 import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
+import { BRIEF_ASK, briefLine } from './briefing.js'; // (1.17.0) «mi resumen del día»: greeting, date, weather and two headlines
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
 import { parseCall, decide } from './call-core.js';
@@ -616,7 +617,7 @@ function pickHeard(heard) {
     if (!t) return 0;
     try {
       if (parseClock(t) || parseCall(t) || askedPhone(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
-      if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t)) return 3; // (1.14.0) her own quick answers
+      if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t) || BRIEF_ASK.test(t)) return 3; // (1.14.0) her own quick answers
       return repair(t).verb ? 1 : 0;
     } catch { return 0; }
   };
@@ -782,6 +783,12 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   if (SING_ASK.test(text) && words <= 5) { const set = SING[lang] || SING.en; return answer(set[Math.floor(Math.random() * set.length)], 'laugh'); }
   if (VIDEO_ASK.test(text) && words <= 14 && dev.share?.video) return dev.share.video(text);
   if (SONG_ASK.test(text) && words <= 10 && dev.share?.song) return dev.share.song(text);
+  // (1.17.0) «mi resumen del día»: the greeting, the date, the weather and two headlines, said in one go (briefing.js)
+  if (BRIEF_ASK.test(text) && words <= 8) {
+    answer(t.wait[0], 'aside', text, false);
+    const day = await briefLine(lang, locale);
+    return answer(day.line, day.ok ? 'smug' : 'aside');
+  }
   // (1.12.0) the day's news, said by her (news.js)
   if (NEWS_ASK.test(text) && words <= 10) {
     const news = await newsLine(lang, text); // (1.16.0) «noticias de anime»: that one; else your Ajustes › Noticias

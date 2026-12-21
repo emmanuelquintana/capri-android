@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Resumen del día:** di «Capri, mi resumen del día» y te dice el saludo, la fecha, el clima y dos noticias de una vez.
 - **Una app más clara:** la barra de abajo ahora tiene 5 botones con su nombre: Chat, Inicio, Mi Capri, Ocio y Ajustes.
 - El oído neuronal se usa por defecto en español e inglés si activas la escucha.
 - **Inicio nuevo:** un botón directo para dar el permiso y la tarjeta «Descubre», que te enseña cada día algo que Capri ya sabe hacer.

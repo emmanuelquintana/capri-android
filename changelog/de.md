@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Tagesübersicht:** Sag „Capri, meine Tagesübersicht“ und sie nennt Gruß, Datum, Wetter und zwei Nachrichten auf einmal.
 - **Eine klarere App:** Die untere Leiste hat jetzt 5 beschriftete Tasten: Chat, Start, Mein Capri, Freizeit und Einstellungen.
 - Bei aktivierter Spracherkennung ist für Spanisch und Englisch die neuronale Erkennung voreingestellt.
 - **Neuer Start:** ein direkter Knopf für die Berechtigung und die Karte „Entdecke“, die dir täglich zeigt, was Capri schon kann.
