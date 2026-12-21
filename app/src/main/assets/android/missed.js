@@ -69,7 +69,7 @@ export function missedMode({ lang }) {
   return {
     /** "¿qué me perdí?" -> { line, face, later } or null; the callers wait for `later` (the summary) and say that. */
     ask(text) {
-      if (!MISSED_ASK.test(text)) return null;
+      if (window.capriDesktop || !MISSED_ASK.test(text)) return null; // the PC has no way to read other apps' notices (Windows/macOS don't let a plain app)
       return { line: '…', face: 'look', later: summarize() };
     },
   };
