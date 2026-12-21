@@ -13,6 +13,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Das Chat-Mikrofon nutzt dieselbe Erkennung wie Sprachbefehle und funktioniert ohne dauerhaftes Zuhören.
 - **Einstellungen in 7 Bereichen**, mit sichtbarem Status.
 - **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
+- **Deine Woche zum Teilen:** ein Bild mit dem, was ihr zusammen gemacht habt (Nachrichten, Gespräche, Spiele, Musik, Fokus), ihrer Stimmung und ihrem Skin. Teile oder speichere es unter Funktionen › Deine Woche; nichts aus deinen Chats ist darauf.
 
 ## 1.16.9
 

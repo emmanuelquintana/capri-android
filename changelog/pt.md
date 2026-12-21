@@ -13,6 +13,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - O microfone do chat usa o mesmo reconhecimento dos comandos de voz e funciona sem escuta contínua.
 - **Ajustes em 7 seções**, com o estado de cada coisa à vista.
 - **Novo guia** que explica a voz, as chaves de IA e sua conta, passo a passo.
+- **Sua semana, para compartilhar:** uma imagem com o que vocês fizeram juntas (mensagens, conversas, jogos, música, foco), o humor dela e a skin. Compartilhe ou salve em Funções › Sua semana; nada dos seus chats vai nela.
 
 ## 1.16.9
 

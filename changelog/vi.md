@@ -13,6 +13,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Micrô trò chuyện dùng chung bộ nhận dạng với lệnh thoại mà không cần bật chế độ nghe liên tục.
 - **Cài đặt chia 7 mục**, trạng thái từng thứ hiện rõ.
 - **Hướng dẫn mới** giải thích giọng nói, khóa AI và tài khoản từng bước.
+- **Tuần của bạn, để chia sẻ:** một bức ảnh về những gì hai bạn đã làm cùng nhau (tin nhắn, trò chuyện, trò chơi, nhạc, tập trung), tâm trạng và skin của cô ấy. Chia sẻ hoặc lưu trong Chức năng › Tuần của bạn; không có gì từ cuộc trò chuyện của bạn.
 
 ## 1.16.9
 

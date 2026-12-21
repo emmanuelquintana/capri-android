@@ -14,6 +14,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - El micrófono del chat usa el mismo reconocimiento que los comandos y funciona sin activar la escucha permanente.
 - **Ajustes en 7 secciones**, con el estado de cada cosa a la vista (permisos, IA, voz).
 - **Vista guiada nueva** que te explica la voz, las claves de IA y tu cuenta, paso a paso.
+- **Tu semana, para compartir:** una imagen con lo que hicieron juntas (mensajes, charlas, juegos, música, foco), su ánimo y su skin. La compartes o la guardas desde Funciones › Tu semana; no lleva nada de tus chats.
 
 ## 1.16.9
 

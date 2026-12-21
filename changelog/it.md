@@ -13,6 +13,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - Il microfono della chat usa lo stesso riconoscimento dei comandi vocali e funziona senza ascolto continuo.
 - **Impostazioni in 7 sezioni**, con lo stato di tutto ben visibile.
 - **Nuova guida** che spiega voce, chiavi IA e account, passo dopo passo.
+- **La tua settimana, da condividere:** un’immagine con quello che avete fatto insieme (messaggi, chiacchierate, giochi, musica, focus), il suo umore e la sua skin. Condividila o salvala da Funzioni › La tua settimana; niente delle tue chat ci finisce.
 
 ## 1.16.9
 

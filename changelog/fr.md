@@ -13,6 +13,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Le micro du chat utilise la même reconnaissance que les commandes vocales, sans écoute permanente.
 - **Réglages en 7 sections**, avec l'état de chaque chose bien visible.
 - **Nouveau parcours guidé** qui explique la voix, les clés d'IA et ton compte, pas à pas.
+- **Ta semaine, à partager :** une image avec ce que vous avez fait ensemble (messages, discussions, jeux, musique, focus), son humeur et sa tenue. Partage-la ou enregistre-la depuis Fonctions › Ta semaine ; rien de tes chats n’y figure.
 
 ## 1.16.9
 
