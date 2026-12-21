@@ -31,6 +31,7 @@ async function factsNow() {
   if (e?.on) {
     if (e.status === 'nomic') facts.noDevice = true;
     else if (e.ready === false && !e.busy) facts.noModel = true;
+    else if (e.status === 'silent') facts.silent = true;
     else if (!EARS_OK.includes(String(e.status)) && !e.busy) facts.ears = 'error:' + e.status;
   }
   return facts;

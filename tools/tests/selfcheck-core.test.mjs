@@ -49,6 +49,12 @@ test('quota, and a voice model never downloaded', () => {
   assert.deepEqual(problems({ mic: false, noModel: true }, null).map((p) => p.id), ['mic']); // one cause at a time
 });
 
+test('a microphone that only sends silence', () => {
+  assert.deepEqual(problems({ mic: true, ears: 'silenced' }, null), [{ id: 'silence', fix: 'mic' }]);
+  assert.deepEqual(problems({ mic: true, silent: true }, null).map((p) => p.id), ['silence']);
+  for (const l of LANGS) assert.ok(compose(l, [{ id: 'silence', fix: 'mic' }]).offer?.fix === 'mic', l);
+});
+
 test('free AI failing has nothing to switch to', () => {
   const list = problems({ online: true }, { ok: false, error: 'busy', provider: 'pollinations' });
   assert.deepEqual(list, [{ id: 'ai_down', fix: '' }]);
