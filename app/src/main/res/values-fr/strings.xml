@@ -1264,4 +1264,6 @@
     <string name="recap_top_button">Ton recap ›</string>
     <string name="assistant_consent">Enregistrez le serveur et le modèle avant activation. CapriAssistant envoie l’audio après détection du mot d’éveil. faster-whisper utilise votre serveur, whisper-1 utilise OpenAI et nova-2 utilise Deepgram.</string>
     <string name="chat_voice_start_capri">Activez Capri pour discuter à voix haute.</string>
+    <string name="selfcheck_button">Vérifier Capri ›</string>
+    <string name="selfcheck_ask">Capri, vérifie-toi</string>
 </resources>

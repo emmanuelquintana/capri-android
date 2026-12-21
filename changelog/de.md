@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **„Capri, überprüf dich“:** Sie testet Mikrofon, Berechtigungen, Internet und KI, sagt dir in einfachen Worten, was nicht stimmt, und behebt es mit deinem „Ja“. Auf dem Start gibt es auch den Button „Capri prüfen“.
 - **Versteht mehr Formulierungen:** „lauter“, „Musik leiser“, „anderes Lied“, „Ton aus“ oder ein 3-Minuten-Timer klappen sofort.
 - **Anrufe mit Rückfrage:** Vor dem Anruf fragt Capri „Soll ich Mama anrufen?“ und wartet auf dein „Ja“. Bei „Nein“, „Abbrechen“ oder „Stopp“ ruft sie nicht an.
 - **Tagesübersicht:** Sag „Capri, meine Tagesübersicht“ und sie nennt Gruß, Datum, Wetter und zwei Nachrichten auf einmal.

@@ -1249,4 +1249,6 @@
     <string name="recap_top_button">あなたのリキャップ ›</string>
     <string name="assistant_consent">先にサーバーとモデルを保存してください。オンにすると呼びかけを認識後に音声を送信します。faster-whisper は自分のサーバー、whisper-1 は OpenAI、nova-2 は Deepgram を使います。</string>
     <string name="chat_voice_start_capri">音声で会話するにはCapriを起動してください。</string>
+    <string name="selfcheck_button">カプリをチェック ›</string>
+    <string name="selfcheck_ask">カプリ、チェックして</string>
 </resources>

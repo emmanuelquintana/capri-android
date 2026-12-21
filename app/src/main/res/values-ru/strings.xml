@@ -1271,4 +1271,6 @@
     <string name="recap_top_button">Твой рекап ›</string>
     <string name="assistant_consent">Сначала сохраните сервер и модель. После включения CapriAssistant отправляет аудио при распознавании обращения. faster-whisper использует ваш сервер, whisper-1 — OpenAI, nova-2 — Deepgram.</string>
     <string name="chat_voice_start_capri">Включите Капри для голосового общения.</string>
+    <string name="selfcheck_button">Проверить Капри ›</string>
+    <string name="selfcheck_ask">Капри, проверь себя</string>
 </resources>

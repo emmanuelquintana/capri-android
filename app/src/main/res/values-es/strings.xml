@@ -1278,4 +1278,6 @@
     <string name="recap_top_button">Tu recap ›</string>
     <string name="assistant_consent">Guarda primero el servidor y modelo. Si activas CapriAssistant, enviará el audio tras reconocer tu llamada. faster-whisper usa tu servidor, whisper-1 usa OpenAI y nova-2 usa Deepgram.</string>
     <string name="chat_voice_start_capri">Enciende Capri para conversar por voz.</string>
+    <string name="selfcheck_button">Revisar a Capri ›</string>
+    <string name="selfcheck_ask">Capri, revísate</string>
 </resources>

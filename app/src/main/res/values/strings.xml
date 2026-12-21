@@ -1279,4 +1279,6 @@
     <string name="recap_top_button">Your recap ›</string>
     <string name="assistant_consent">Save the server and model first. If enabled, CapriAssistant sends audio after recognizing your wake phrase. faster-whisper uses your server, whisper-1 uses OpenAI and nova-2 uses Deepgram.</string>
     <string name="chat_voice_start_capri">Turn Capri on to talk by voice.</string>
+    <string name="selfcheck_button">Check Capri ›</string>
+    <string name="selfcheck_ask">Capri, check yourself</string>
 </resources>
