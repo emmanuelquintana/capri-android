@@ -154,7 +154,7 @@ class WakeWordV2(
         val now = System.currentTimeMillis()
         if (now - lastKickAt < PACK_RETRY_MS) return
         lastKickAt = now
-        Diag.add("I", "ears2: downloading the models (SILERO, KWS $lang, PARAKEET)")
+        Diag.add("I", "ears2: downloading the models (SILERO, KWS $lang, ${Ears2.selected(context)})")
         // al terminar (bien o mal) se reinicia el oído: si ya están todos, pasa al v2
         Ears2.download(context, anyNetwork = false, lang = lang) { CapriService.current?.ears?.restartPassive() }
     }
@@ -329,7 +329,7 @@ class WakeWordV2(
      * existe si la principal es Parakeet y Vosk está listo: se usa cuando Parakeet no da texto.
      */
     private fun buildRequests(): Requests {
-        val pk = EngineCache.parakeet(context)
+        val pk = EngineCache.neural(context)
         val vs = EngineCache.vosk(context)
         return if (pk.isReady()) {
             Requests(SessionManager(listOf(pk)), if (vs.isReady()) SessionManager(listOf(vs)) else null)
@@ -510,10 +510,22 @@ object Ears2 {
 
     private fun kws(lang: String) = if (lang == "en") ModelPacks.Id.KWS_EN else ModelPacks.Id.KWS_ES
 
-    private fun packs(lang: String) = listOf(ModelPacks.Id.SILERO, kws(lang), ModelPacks.Id.PARAKEET)
+    private fun settings(context: Context) = context.getSharedPreferences("app", Context.MODE_PRIVATE)
 
-    /** Están los tres paquetes de [lang]: VAD, palabra clave y Parakeet. */
-    fun ready(context: Context, lang: String = appLang(context) ?: "es"): Boolean = packs(lang).all { ModelPacks.installed(context, it) }
+    fun selected(context: Context): ModelPacks.Id {
+        val choice = settings(context).getString("assistantAsr", null)
+        return if (choice == "parakeet" || (choice == null && ModelPacks.installed(context, ModelPacks.Id.PARAKEET)))
+            ModelPacks.Id.PARAKEET else ModelPacks.Id.WHISPER
+    }
+
+    fun select(context: Context, whisper: Boolean) {
+        settings(context).edit().putString("assistantAsr", if (whisper) "whisper" else "parakeet").apply()
+    }
+
+    private fun packs(context: Context, lang: String) = listOf(ModelPacks.Id.SILERO, kws(lang), selected(context))
+
+    /** Están los tres paquetes de [lang]: VAD, palabra clave y reconocimiento. */
+    fun ready(context: Context, lang: String = appLang(context) ?: "es"): Boolean = packs(context, lang).all { ModelPacks.installed(context, it) }
 
     /** Los tres paquetes instalados (lo mismo que [ready]; nombre para Ajustes). */
     fun installedAll(context: Context): Boolean = ready(context)
@@ -522,7 +534,7 @@ object Ears2 {
     fun busy(): Boolean = ModelPacks.busy.isNotEmpty()
 
     /** Lo que ocupan los tres paquetes, en MB (para avisar antes de bajarlos). */
-    fun sizeMb(lang: String = "es"): Int = (ModelPacks.totalBytes(packs(lang)) / 1_000_000L).toInt()
+    fun sizeMb(context: Context, lang: String = "es"): Int = (ModelPacks.totalBytes(packs(context, lang)) / 1_000_000L).toInt()
 
     /**
      * Baja, uno detrás de otro, los tres paquetes que falten (los que ya están se saltan). Por defecto solo en
@@ -530,7 +542,7 @@ object Ears2 {
      * cadena para ahí. [done] se llama al terminar, bien o mal.
      */
     fun download(context: Context, anyNetwork: Boolean, lang: String = appLang(context) ?: "es", done: () -> Unit = {}) {
-        val list = packs(lang)
+        val list = packs(context, lang)
         fun step(i: Int) {
             if (i >= list.size) return done()
             val id = list[i]

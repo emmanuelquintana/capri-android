@@ -2732,7 +2732,17 @@ class MainActivity : Activity() {
             // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
             addView(secHead(getString(R.string.neural_ears_title)), ui.block(16))
             addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            // (on when the flag is on, or while a download runs: it's on for as long as the models are coming)
+            addView(choiceText(listOf("Whisper Base" to true, "Parakeet" to false),
+                { Ears2.selected(this@MainActivity) == ModelPacks.Id.WHISPER }, { a, b -> a == b }) { whisper ->
+                if (!Ears2.busy()) {
+                    Ears2.select(this@MainActivity, whisper)
+                    CapriService.current?.ears?.restartPassive()
+                    if (Ears2.wanted(this@MainActivity) && !Ears2.installedAll(this@MainActivity)) {
+                        Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
+                    }
+                }
+                showNeural()
+            }, ui.block(6))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { Store(this@MainActivity).configFlag("ears2", false) }, { a, b -> a == b }) { on ->
                 CapriSettings.set(this@MainActivity, "ears2", on)
@@ -5520,7 +5530,7 @@ class MainActivity : Activity() {
         showNeural()
     }
 
-    private fun ears2Mb() = Ears2.sizeMb(Ears2.appLang(this) ?: "es")
+    private fun ears2Mb() = Ears2.sizeMb(this, Ears2.appLang(this) ?: "es")
 
     /** (1.14) El estado del oído neuronal (opcional, ears2/) en Ajustes. Lo llama showVoice() cada 1,5 s. */
     private fun showNeural() {

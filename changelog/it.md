@@ -7,6 +7,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **✨ Novità**
 - **Un'app più chiara:** la barra in basso ha 5 pulsanti con il nome: Chat, Home, Il mio Capri, Svago e Impostazioni.
 - **Nuova Home:** un pulsante diretto per dare il permesso e la scheda «Scopri», che ogni giorno mostra qualcosa che Capri sa già fare.
+- Scegli Whisper Base o Parakeet per il riconoscimento vocale offline.
 - **Impostazioni in 7 sezioni**, con lo stato di tutto ben visibile.
 - **Nuova guida** che spiega voce, chiavi IA e account, passo dopo passo.
 
