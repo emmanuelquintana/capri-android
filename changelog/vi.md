@@ -16,6 +16,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Micrô trò chuyện dùng chung bộ nhận dạng với lệnh thoại mà không cần bật chế độ nghe liên tục.
 - **Cài đặt chia 7 mục**, trạng thái từng thứ hiện rõ.
 - **Hướng dẫn mới** giải thích giọng nói, khóa AI và tài khoản từng bước.
+- **Ghi chi tiêu bằng giọng nói:** nói «Capri, tôi đã tiêu 120 cho đồ ăn» là cô ấy ghi lại; hỏi «tháng này tôi đã chi bao nhiêu?» hoặc đặt hạn mức («đặt hạn mức của tôi là 3000») và cô ấy sẽ báo khi bạn gần chạm hoặc vượt. Mọi thứ chỉ được hiểu và lưu trên điện thoại của bạn: không dùng AI và không đi theo tài khoản.
 
 ## 1.16.9
 

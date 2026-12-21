@@ -16,6 +16,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - O microfone do chat usa o mesmo reconhecimento dos comandos de voz e funciona sem escuta contínua.
 - **Ajustes em 7 seções**, com o estado de cada coisa à vista.
 - **Novo guia** que explica a voz, as chaves de IA e sua conta, passo a passo.
+- **Anote seus gastos falando:** diga «Capri, gastei 120 em comida» e ela anota; pergunte «quanto gastei este mês?» ou defina um limite («define meu limite em 3000») e ela avisa quando você chegar perto ou passar. Tudo é entendido e guardado só no seu celular: sem IA e sem viajar com a sua conta.
 
 ## 1.16.9
 

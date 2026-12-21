@@ -16,6 +16,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Das Chat-Mikrofon nutzt dieselbe Erkennung wie Sprachbefehle und funktioniert ohne dauerhaftes Zuhören.
 - **Einstellungen in 7 Bereichen**, mit sichtbarem Status.
 - **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
+- **Ausgaben per Sprache notieren:** Sag „Capri, ich habe 120 für Essen ausgegeben“ und sie notiert es; frag „wie viel habe ich diesen Monat ausgegeben?“ oder setze ein Limit („setze mein Limit auf 3000“), und sie warnt dich, wenn du nah dran bist oder drüber liegst. Alles wird nur auf deinem Handy verstanden und gespeichert: ohne KI und ohne Mitnahme im Konto.
 
 ## 1.16.9
 

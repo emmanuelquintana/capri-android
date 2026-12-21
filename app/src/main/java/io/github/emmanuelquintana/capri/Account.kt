@@ -169,7 +169,7 @@ object Account {
         store.memory()?.let { out.put("memory", it) }
         // (1.12.0, community: "guardar todas sus conversaciones") all of it; a very long one keeps its newest part
         runCatching {
-            val all = ChatLog.all(c)
+            val all = ChatLog.shareable(c) // (1.17.0) what is private to this phone (expenses) stays
             var from = all.length()
             var size = 0
             while (from > 0) {

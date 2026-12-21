@@ -114,7 +114,11 @@ export function appChat({ lang }) {
       dev.capri?.pulse?.(); // (over your screen too: she heard you)
       // what she does right away (games, history, a WhatsApp message, music, an app…), not asked to her AI
       const did = short ? extraAsk(text, lang()) : null;
-      if (did) return reply(did.line, did.face);
+      if (did) {
+        // (1.17.0) expenses: in this phone's history (to read again), but never in the account copy
+        if (did.private) send('chatlog:add', { q: text, a: did.line, at: Date.now(), c: window.capriConv, p: true });
+        return reply(did.line, did.face);
+      }
       const asked = short ? chat.asked?.(text) : null;
       if (asked && !['look', 'close', 'files', 'shot'].includes(asked.kind)) {
         chat.listApps?.();

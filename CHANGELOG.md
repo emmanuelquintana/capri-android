@@ -17,6 +17,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - El micrófono del chat usa el mismo reconocimiento que los comandos y funciona sin activar la escucha permanente.
 - **Ajustes en 7 secciones**, con el estado de cada cosa a la vista (permisos, IA, voz).
 - **Vista guiada nueva** que te explica la voz, las claves de IA y tu cuenta, paso a paso.
+- **Apunta tus gastos hablando:** di «Capri, gasté 120 en comida» y lo anota; pregúntale «¿cuánto llevo este mes?» o ponle un límite («pon mi límite en 3000») y te avisa cuando te acerques o te pases. Todo se entiende y se guarda solo en tu teléfono: no usa IA y no viaja con tu cuenta.
 
 ## 1.16.9
 
