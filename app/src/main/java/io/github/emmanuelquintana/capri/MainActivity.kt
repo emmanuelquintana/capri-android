@@ -2732,10 +2732,10 @@ class MainActivity : Activity() {
             // (1.14) the optional neural ears (ears2/): ~670 MB of models, NOT in the app; only if you turn them on
             addView(secHead(getString(R.string.neural_ears_title)), ui.block(16))
             addView(ui.text(getString(R.string.neural_ears_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choiceText(listOf("Whisper Base" to true, "Parakeet" to false),
-                { Ears2.selected(this@MainActivity) == ModelPacks.Id.WHISPER }, { a, b -> a == b }) { whisper ->
+            addView(choiceText(listOf("Parakeet" to ModelPacks.Id.PARAKEET, "Whisper Base" to ModelPacks.Id.WHISPER),
+                { Ears2.selected(this@MainActivity) }, { a, b -> a == b }) { pack ->
                 if (!Ears2.busy()) {
-                    Ears2.select(this@MainActivity, whisper)
+                    Ears2.select(this@MainActivity, pack == ModelPacks.Id.WHISPER)
                     CapriService.current?.ears?.restartPassive()
                     if (Ears2.wanted(this@MainActivity) && !Ears2.installedAll(this@MainActivity)) {
                         Ears2.download(this@MainActivity, anyNetwork = false) { CapriService.current?.ears?.restartPassive() }
@@ -2865,11 +2865,18 @@ class MainActivity : Activity() {
                 addView(ui.text(getString(R.string.assistant_consent), 13f, Hud.PAPER_2, ui.body), ui.block(6))
                 addView(choice(listOf(R.string.off to false, R.string.on to true),
                     { LocalVoiceApi.active(this@MainActivity) }, { a, b -> a == b }) { on ->
-                    LocalVoiceApi.enable(this@MainActivity, on)
+                    if (!LocalVoiceApi.enable(this@MainActivity, on))
+                        Toast.makeText(this@MainActivity, R.string.assistant_consent, Toast.LENGTH_LONG).show()
                 }, ui.block(6))
                 val endpoint = ui.field(getString(R.string.local_voice_url_hint)).apply { setText(LocalVoiceApi.url(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI }
                 val model = ui.field(getString(R.string.local_voice_model_hint)).apply { setText(LocalVoiceApi.model(this@MainActivity)) }
                 val key = ui.field(getString(R.string.local_voice_key_hint)).apply { setText(LocalVoiceApi.key(this@MainActivity)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD }
+                // No llevar la clave guardada a otro servidor al editar la URL.
+                endpoint.addTextChangedListener(object : android.text.TextWatcher {
+                    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                    override fun afterTextChanged(s: android.text.Editable?) { key.setText("") }
+                })
                 addView(endpoint, ui.block(7)); addView(model, ui.block(7)); addView(key, ui.block(7))
                 addView(ui.button(getString(R.string.local_voice_save), Ui.Kind.GREEN) {
                     if (!LocalVoiceApi.save(this@MainActivity, endpoint.text.toString(), model.text.toString(), key.text.toString())) Toast.makeText(this@MainActivity, R.string.local_voice_bad_url, Toast.LENGTH_LONG).show()

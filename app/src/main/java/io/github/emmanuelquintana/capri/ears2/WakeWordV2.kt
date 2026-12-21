@@ -520,8 +520,7 @@ object Ears2 {
 
     fun selected(context: Context): ModelPacks.Id {
         val choice = settings(context).getString("assistantAsr", null)
-        return if (choice == "parakeet" || (choice == null && ModelPacks.installed(context, ModelPacks.Id.PARAKEET)))
-            ModelPacks.Id.PARAKEET else ModelPacks.Id.WHISPER
+        return if (choice == "whisper") ModelPacks.Id.WHISPER else ModelPacks.Id.PARAKEET
     }
 
     fun select(context: Context, whisper: Boolean) {

@@ -18,9 +18,13 @@ object LocalVoiceApi {
     private fun prefs(c: Context) = c.getSharedPreferences("assistant", Context.MODE_PRIVATE)
     fun active(c: Context) = prefs(c).getBoolean("active", false)
 
-    fun enable(c: Context, on: Boolean) {
+    private val models = setOf("faster-whisper", "whisper-1", "nova-2")
+
+    fun enable(c: Context, on: Boolean): Boolean {
+        if (on && (valid(url(c)) == null || model(c) !in models || key(c).isBlank())) return false
         prefs(c).edit().putBoolean("active", on)
             .putString("host", url(c)).putString("model", model(c)).apply()
+        return true
     }
 
     /** Solo después de confirmar el nombre localmente y comprobar la voz del propietario. */
@@ -28,7 +32,7 @@ object LocalVoiceApi {
         if (!active(c) || !current() || pcm.size !in 1600..320000) return null
         val base = valid(url(c)) ?: return null
         val id = model(c)
-        if (id !in setOf("faster-whisper", "whisper-1", "nova-2")) return null
+        if (id !in models) return null
         if (prefs(c).getString("host", null) != base || prefs(c).getString("model", null) != id) return null
         val secret = key(c)
         if (secret.isBlank()) return null
@@ -87,7 +91,14 @@ object LocalVoiceApi {
         key(c).takeIf { it.isNotEmpty() }?.let { conn.setRequestProperty("Authorization", "Bearer $it") }
         return try {
             val code = conn.responseCode
-            if (code in 200..299) null else "HTTP $code"
+            if (code !in 200..299) return "HTTP $code"
+            if (model(c) in models) {
+                if (conn.contentLength !in 1..16384) return "HTTP $code · /v1/models"
+                val data = JSONObject(conn.inputStream.bufferedReader().use { it.readText() }).getJSONArray("data")
+                if ((0 until data.length()).none { data.optJSONObject(it)?.optString("id") == model(c) })
+                    return "HTTP $code · /v1/models"
+            }
+            null
         } catch (e: Exception) { e.message ?: "sin conexión" } finally { conn.disconnect() }
     }
 }
