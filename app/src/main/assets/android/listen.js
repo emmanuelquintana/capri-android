@@ -639,6 +639,7 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   // her answer: in her panel, and out loud. (1.11.0) Exactly as written (Ears.kt plays one of her recorded
   // phrases only when it's word for word the same), and never one that came too late: a newer request
   // makes an older answer silent (Capri Voice V8).
+  window.dev?.callOnly?.called(); // (1.17) «solo cuando la llamo»: called, she's out for it
   const turn = ++turns;
   if (live) liveTurn = turn;
   const current = () => turn === turns && (!conv || !window.capriConv || window.capriConv === conv);

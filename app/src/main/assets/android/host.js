@@ -1,4 +1,5 @@
 import { musicLink } from './music-link.js';
+import { callOnly } from './call-only.js'; // (1.17) she only shows up when you call her
 import { chooseMusic } from '../capri/src/renderer/js/music-choice.js';
 // window.host for Android: what preload.js + main.js give her renderer on the desktop, here.
 //
@@ -2132,13 +2133,13 @@ function gamerMode(on) {
   if (on) {
     dev.chat?.close?.();
     setTimeout(() => cutin('gamer'), 300);
-    // in her corner, sitting down to watch you play
-    if (!capri.hidden && !capri.busy) {
+    // in her corner, sitting down to watch you play (1.17: without gravity she stays right where you put her)
+    if (!cfg.float && !capri.hidden && !capri.busy) {
       Promise.resolve(capri.teleport(capri.spot('post'))).then(() => {
         setTimeout(() => cfg.gamer && !capri.busy && capri.perform?.('plop', capri.towardCenter?.() || 1), 600);
       }).catch(noop);
     }
-  } else if (!capri.hidden && !capri.busy) capri.teleport(capri.spot('random'));
+  } else if (!cfg.float && !capri.hidden && !capri.busy) capri.teleport(capri.spot('random'));
   dev.panel?.say({ kind: 'info', face: on ? 'smug' : 'laugh', line: pick(on ? lines.on : lines.off), hold: 3500 });
 }
 
@@ -2165,6 +2166,11 @@ on('settings:apply', async (p = {}) => {
   if ('quietApp' in p) updateConfig({ quietApp: Boolean(p.quietApp) });
   if (typeof p.lang === 'string') updateConfig({ lang: p.lang }); // Ajustes › Idioma (Lang.kt)
   if ('float' in p) updateConfig({ float: Boolean(p.float) });
+  if ('gamerBubbles' in p) updateConfig({ gamerBubbles: Boolean(p.gamerBubbles) });
+  // (1.17) hidden until you call her ('hide') or only her eyes ('eyes'): call-only.js
+  if (['off', 'hide', 'eyes'].includes(p.callOnly)) updateConfig({ callOnly: p.callOnly });
+  // (1.17) what you are to her: she acts accordingly (community.js)
+  if (['auto', 'friend', 'best', 'partner', 'spouse'].includes(p.relation)) updateConfig({ relation: p.relation });
   if ('longMemory' in p) updateConfig({ longMemory: Boolean(p.longMemory) });
   // (1.13.0) community.js
   for (const key of ['musicPkg', 'videoPkg']) if (typeof p[key] === 'string' && /^[\w.]{0,200}$/.test(p[key])) updateConfig({ [key]: p[key] }); // the apps you chose for music and video (Actions.kt)
@@ -2172,7 +2178,7 @@ on('settings:apply', async (p = {}) => {
   if (['default', 'tender', 'tsundere', 'calm', 'playful'].includes(p.personality)) updateConfig({ personality: p.personality });
   // (1.15.3) several personalities at once (Ajustes › Personalidad de Capri); `personality` keeps the first one for older readers
   if (Array.isArray(p.personalityModes)) {
-    const ids = ['tender', 'tsundere', 'calm', 'playful', 'bossy', 'curious', 'jealous', 'joker', 'dramatic'];
+    const ids = ['tender', 'tsundere', 'calm', 'playful', 'bossy', 'curious', 'jealous', 'joker', 'dramatic', 'relaxed'];
     const modes = [...new Set(p.personalityModes.filter((id) => ids.includes(id)))];
     updateConfig({ personalityModes: modes, personality: ['tender', 'tsundere', 'calm', 'playful'].find((id) => modes.includes(id)) || 'default' });
   }
@@ -2330,6 +2336,9 @@ ready.then(() => {
     iconMode({ cfg: () => cfg, onConfig: (fn) => listeners.config.add(fn), setConfig: updateConfig });
     iconFaces({ cfg: () => cfg }); // (1.10.0) her icon, with more feelings
     floatMode({ cfg: () => cfg, setConfig: updateConfig });
+    window.dev.callOnly = callOnly({ cfg: () => cfg, setConfig: updateConfig, toggleVisible, onConfig: (fn) => listeners.config.add(fn) });
+    // (1.17, community) gamer mode with her bubbles off: she's only heard (never an answer's, a prompt's or a chat's own panel)
+    window.dev.panel.quiet = (msg) => cfg.gamer === true && cfg.gamerBubbles === false && !(msg.chat || msg.actions?.length || msg.report || msg.guide || msg.progress !== undefined);
     longMemory({ cfg: () => cfg, readMemory, saveMemory });
     phoneCare({ cfg: () => cfg });
     window.dev.focus = focusMode(); // (Agenda.kt) her quiet while a focus block runs (moods.js, voicelines.js, spontaneous)

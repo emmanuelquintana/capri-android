@@ -13,6 +13,11 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Micrô trò chuyện dùng chung bộ nhận dạng với lệnh thoại mà không cần bật chế độ nghe liên tục.
 - **Cài đặt chia 7 mục**, trạng thái từng thứ hiện rõ.
 - **Hướng dẫn mới** giải thích giọng nói, khóa AI và tài khoản từng bước.
+- **Chỉ khi bạn gọi:** tùy chọn mới để Capri ẩn đi (hoặc chỉ còn đôi mắt) và chỉ xuất hiện khi bạn gọi.
+- **Bạn là gì với cô ấy:** chọn bạn, bạn thân, người yêu hoặc vợ/chồng và cô ấy sẽ đối xử như vậy (tùy chọn).
+- Tính cách mới **Thoải mái**.
+- Chế độ game: có thể tắt bong bóng thoại để chỉ nghe cô ấy.
+- «Không trọng lực» giờ hoạt động cùng chế độ game: cô ấy ở yên chỗ bạn đặt.
 
 ## 1.16.9
 

@@ -13,6 +13,11 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Das Chat-Mikrofon nutzt dieselbe Erkennung wie Sprachbefehle und funktioniert ohne dauerhaftes Zuhören.
 - **Einstellungen in 7 Bereichen**, mit sichtbarem Status.
 - **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
+- **Nur wenn du sie rufst:** neue Einstellung: Capri bleibt versteckt (oder nur ihre Augen) und erscheint nur, wenn du sie rufst.
+- **Was du für sie bist:** wähle Freund, besten Freund, Partner oder Ehepartner und sie behandelt dich so (optional).
+- Neue Persönlichkeit **Entspannt**.
+- Gamer-Modus: ihre Sprechblasen lassen sich ausschalten, sodass du sie nur hörst.
+- Schwerelos funktioniert jetzt zusammen mit dem Gamer-Modus: sie bleibt, wo du sie hinsetzt.
 
 ## 1.16.9
 

@@ -13,6 +13,11 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Le micro du chat utilise la même reconnaissance que les commandes vocales, sans écoute permanente.
 - **Réglages en 7 sections**, avec l'état de chaque chose bien visible.
 - **Nouveau parcours guidé** qui explique la voix, les clés d'IA et ton compte, pas à pas.
+- **Seulement quand tu l’appelles :** un nouveau réglage pour que Capri reste cachée (ou juste ses yeux) et n’apparaisse que quand tu l’appelles.
+- **Ce que tu es pour elle :** choisis ami, meilleur ami, partenaire ou époux et elle te traite ainsi (optionnel).
+- Nouvelle personnalité **Détendue**.
+- Mode gamer : tu peux désactiver ses bulles pour ne que l’entendre.
+- Sans gravité fonctionne maintenant avec le mode gamer : elle reste où tu la poses.
 
 ## 1.16.9
 

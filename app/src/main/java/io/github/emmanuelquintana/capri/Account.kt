@@ -218,7 +218,7 @@ object Account {
         "voiceDsp", "voiceFallback", "welcomed", "hooksCopied", "models",
         // (1.13.0) per device too: the apps you picked for music and video (another phone may not have them), her pause
         // timer, her next self-dressing, and your YouTube stream key (sealed to this phone)
-        "musicPkg", "videoPkg", "pausedUntil", "autoDressAt", "streamYoutubeKey",
+        "musicPkg", "videoPkg", "callOnly", "pausedUntil", "autoDressAt", "streamYoutubeKey",
     )
     private fun local(key: String) = key in LOCAL || key.startsWith("phoneVoice_")
 

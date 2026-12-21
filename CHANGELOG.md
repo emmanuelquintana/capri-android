@@ -14,6 +14,11 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - El micrófono del chat usa el mismo reconocimiento que los comandos y funciona sin activar la escucha permanente.
 - **Ajustes en 7 secciones**, con el estado de cada cosa a la vista (permisos, IA, voz).
 - **Vista guiada nueva** que te explica la voz, las claves de IA y tu cuenta, paso a paso.
+- **Solo cuando la llamas:** nuevo modo en Ajustes para que Capri se quede oculta (o solo sus ojos) y aparezca únicamente cuando la llamas o le pides algo.
+- **Qué eres para ella:** elige si eres su amigo, mejor amigo, pareja o esposo y te trata así (opcional).
+- Nueva personalidad **Relajada**.
+- Modo gamer: puedes apagar sus globos de diálogo para que solo la oigas.
+- Sin gravedad ya funciona junto con el modo gamer: se queda donde la pongas.
 
 ## 1.16.9
 

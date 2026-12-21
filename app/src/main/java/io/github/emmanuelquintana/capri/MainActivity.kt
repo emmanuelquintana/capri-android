@@ -2597,6 +2597,11 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.settings_icon_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { Store(this@MainActivity).configFlag("icon", false) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "icon", it) }, ui.block(6))
+            // (1.17, community) she only shows up when you call her: hidden, or just her eyes while she rests
+            addView(ui.text(getString(R.string.call_title), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(ui.text(getString(R.string.call_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choiceText(listOf(getString(R.string.call_off) to "off", getString(R.string.call_hide) to "hide", getString(R.string.call_eyes) to "eyes"),
+                { Store(this@MainActivity).configString("callOnly") ?: "off" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "callOnly", it) }, ui.block(6))
             // her music card: always while a song plays, a while after each change, or never
             addView(ui.text(getString(R.string.settings_music), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(choice(listOf(R.string.music_always to "always", R.string.music_while to "while", R.string.music_off to "off"),
@@ -4289,7 +4294,7 @@ class MainActivity : Activity() {
     private val moodUpdaters = ArrayList<() -> Unit>()
     private val personaIds = listOf("tender" to R.string.pers_tender, "tsundere" to R.string.pers_tsundere, "calm" to R.string.pers_calm,
         "playful" to R.string.pers_playful, "bossy" to R.string.pers_bossy, "curious" to R.string.pers_curious,
-        "jealous" to R.string.pers_jealous, "joker" to R.string.pers_joker, "dramatic" to R.string.pers_dramatic)
+        "jealous" to R.string.pers_jealous, "joker" to R.string.pers_joker, "dramatic" to R.string.pers_dramatic, "relaxed" to R.string.pers_relaxed)
 
     /** Four bars (joy, anger, sadness, boredom) and, unless compact, her bond with you; they follow her saved feelings. */
     private fun moodBars(compact: Boolean): View {
@@ -4398,6 +4403,14 @@ class MainActivity : Activity() {
             }
             draw()
             choices.add { if (System.currentTimeMillis() - editedAt > 3000) { picked = read(); draw() } }
+        }, ui.block(12))
+        // (1.17, community) what you are to her: she treats you that way, optional
+        addView(ui.card(Hud.RED).apply {
+            addView(ui.label(getString(R.string.rel_title)))
+            addView(ui.text(getString(R.string.rel_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choiceText(listOf(getString(R.string.rel_auto) to "auto", getString(R.string.rel_friend) to "friend", getString(R.string.rel_best) to "best",
+                getString(R.string.rel_partner) to "partner", getString(R.string.rel_spouse) to "spouse"),
+                { store.configString("relation") ?: "auto" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "relation", it) }, ui.block(8))
         }, ui.block(12))
         on("awayJealous", true, R.string.away_title, R.string.away_how, Hud.RED)
         on("bondEnabled", true, R.string.bond_title, R.string.bond_how, Hud.GREEN)
@@ -5114,6 +5127,11 @@ class MainActivity : Activity() {
                 { CapriService.gamer }, { a, b -> a == b }) {
                 if (!CapriSettings.tell(org.json.JSONObject().put("gamer", it))) Toast.makeText(this@MainActivity, R.string.settings_need_on, Toast.LENGTH_LONG).show()
             }, ui.block(6))
+            // (1.17, community) her speech bubbles while gamer mode is on: off = only heard, never covering the game
+            addView(secHead(getString(R.string.settings_gamer_bubbles)), ui.block(12))
+            addView(ui.text(getString(R.string.settings_gamer_bubbles_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("gamerBubbles", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "gamerBubbles", it) }, ui.block(6))
             // …or on its own when a game is in front (needs Android's "Acceso de uso"; off unless you want it)
             addView(secHead(getString(R.string.settings_gamer_auto)), ui.block(12))
             addView(ui.text(getString(R.string.settings_gamer_auto_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))

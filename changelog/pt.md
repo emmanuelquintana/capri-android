@@ -13,6 +13,11 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - O microfone do chat usa o mesmo reconhecimento dos comandos de voz e funciona sem escuta contínua.
 - **Ajustes em 7 seções**, com o estado de cada coisa à vista.
 - **Novo guia** que explica a voz, as chaves de IA e sua conta, passo a passo.
+- **Só quando você chama:** nova opção para a Capri ficar escondida (ou só os olhos) e aparecer apenas quando você a chama.
+- **O que você é para ela:** escolha amigo, melhor amigo, par ou cônjuge e ela te trata assim (opcional).
+- Nova personalidade **Tranquila**.
+- Modo gamer: dá para desligar os balões de fala e só ouvi-la.
+- Sem gravidade agora funciona junto com o modo gamer: ela fica onde você a colocar.
 
 ## 1.16.9
 

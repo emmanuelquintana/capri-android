@@ -127,6 +127,7 @@ export class Panel {
     clearTimeout(this.hideTimer);
 
     this.el.dataset.kind = msg.kind;
+    this.el.classList.toggle('is-quiet', Boolean(this.quiet?.(msg))); // (1.17) gamer mode without bubbles: heard, not shown
     this.setFace(msg.face || KIND_FACE[msg.kind] || 'grin');
     this.tag.textContent = msg.tag || '';
     this.state.textContent = msg.badge || this.labels.state[msg.kind] || '';

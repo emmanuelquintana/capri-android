@@ -13,6 +13,11 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - The chat microphone uses the same recognition as voice commands and works without always-on listening.
 - **Settings in 7 sections**, with the status of everything in view (permissions, AI, voice).
 - **New guided tour** that explains voice, AI keys and your account, step by step.
+- **Only when you call her:** a new setting so Capri stays hidden (or just her eyes) and only shows up when you call her or ask for something.
+- **What you are to her:** pick friend, best friend, partner or spouse and she treats you that way (optional).
+- New **Relaxed** personality.
+- Gamer mode: you can turn off her speech bubbles so you only hear her.
+- No gravity now works together with gamer mode: she stays where you put her.
 
 ## 1.16.9
 

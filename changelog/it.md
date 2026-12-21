@@ -13,6 +13,11 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - Il microfono della chat usa lo stesso riconoscimento dei comandi vocali e funziona senza ascolto continuo.
 - **Impostazioni in 7 sezioni**, con lo stato di tutto ben visibile.
 - **Nuova guida** che spiega voce, chiavi IA e account, passo dopo passo.
+- **Solo quando la chiami:** nuova opzione: Capri resta nascosta (o solo gli occhi) e compare solo quando la chiami.
+- **Cosa sei per lei:** scegli amico, migliore amico, partner o coniuge e lei ti tratta così (facoltativo).
+- Nuova personalità **Rilassata**.
+- Modalità gamer: puoi disattivare le sue nuvolette e sentirla soltanto.
+- Senza gravità ora funziona insieme alla modalità gamer: resta dove la metti.
 
 ## 1.16.9
 
