@@ -438,7 +438,7 @@ const HELP_ASK = /^(?:qu[ée] (?:puedes|sabes) hacer|ayuda|comandos|what can you
 // (and whatever came before it: "oye Capri", "ok Kapri")
 const NAME = /^.*?(?<![\p{L}])(?:[ck]a ?[pb]r[iíy]s?|[ck]a[pb][ií]|ка[пб]р[иы]|ка[пб]и|カプリ|かぷり)(?![\p{L}])[\s,.!?:、。！？]*/iu;
 
-let busy = 0;
+let liveTurn = 0;
 let turns = 0; // (1.11.0) each request of yours: an answer to an older one stays silent
 
 // (1.12.0, community: "cuando le pido a Capri que haga algo sin decir su nombre, no lo hace… podría decir «di mi
@@ -454,16 +454,18 @@ export function listen({ toggleVisible, visible }) {
     dev.panel?.say({ kind: 'info', face: 'smug', line, quote: '', hold: 6000 });
     send('voice:say', { id: `hint-${hinted}`, kind: 'answer', text: line, lang: LOCALES[lang] });
   });
+  on('live:call', ({ on } = {}) => {
+    if (!on && liveTurn === turns) ++turns;
+  });
   on('capri:heard', (heard) => {
-    // one at a time, but never stuck on one that never finished
-    if (!window.dev || (busy && Date.now() - busy < 20000)) return;
-    busy = Date.now();
+    // A slow AI request must not block the next local command.
+    if (!window.dev || !heard?.text?.trim()) return;
+    if (heard.conv && window.capriConv && heard.conv !== window.capriConv) return;
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
     window.dev.voicelines?.stop(); // (1.11.0) whatever she was still saying: you're talking now
     window.dev.chatVoice?.warm?.(); // (1.11.8) her voice starts loading while she works out her answer
-    handle(pickHeard(heard), { toggleVisible, visible })
-      .catch((err) => console.error('[capri] voice', err))
-      .finally(() => { busy = 0; });
+    handle(pickHeard(heard), { toggleVisible, visible, live: heard.live, conv: heard.conv })
+      .catch(() => console.error('[capri] voice request failed'));
   });
 }
 
@@ -627,7 +629,7 @@ function pickHeard(heard) {
   return cleaned[best];
 }
 
-async function handle(text, { toggleVisible, visible }) {
+async function handle(text, { toggleVisible, visible, live, conv }) {
   const dev = window.dev;
   const { capri, panel, chat, brain } = dev;
   const lang = WORDS[brain.lang] ? brain.lang : 'en';
@@ -638,8 +640,13 @@ async function handle(text, { toggleVisible, visible }) {
   // phrases only when it's word for word the same), and never one that came too late: a newer request
   // makes an older answer silent (Capri Voice V8).
   const turn = ++turns;
+  if (live) liveTurn = turn;
+  const current = () => turn === turns && (!conv || !window.capriConv || window.capriConv === conv);
   const answer = (line, face = 'smug', quote = text, aloud = true, moment = null) => {
-    if (turn !== turns) return;
+    if (!current()) return;
+    if (live && text && line && !t.wait.includes(line)) {
+      send('appchat:spoken', { conv, q: text, a: line, face });
+    }
     send('recap:bump', { k: 'voice' }); // (1.16.0) Tu recap: a voice command attended
     // a spoken moment of hers (a goodbye, she's back): her recorded phrase for it, when she has one
     const own = moment && aloud ? dev.voicelines?.moment(moment, line) : null;
@@ -664,6 +671,7 @@ async function handle(text, { toggleVisible, visible }) {
   if (!visible()) {
     toggleVisible(true);
     await new Promise((r) => setTimeout(r, 900));
+    if (!current()) return;
     if (!text || SHOW_ASK.test(text)) return answer(t.back, 'laugh', '');
   }
   const dozing = Boolean(capri.dormant);
@@ -862,6 +870,7 @@ async function handle(text, { toggleVisible, visible }) {
 
   // anything else: a question for her AI, answered short, to be said out loud
   const status = await window.host.chatStatus().catch(() => ({ ok: false }));
+  if (!current()) return;
   if (!status.ok) return chat.start(); // nothing to talk with yet: her setup
   panel.say({ kind: 'info', face: 'aside', line: t.thinking, quote: text, hold: null });
   const id = Date.now();
@@ -881,9 +890,11 @@ async function handle(text, { toggleVisible, visible }) {
     window.host.chatSend({ id, messages }).catch((err) => ({ ok: false, error: err.message })),
     timedOut,
   ]).finally(() => { clearTimeout(guard); waits.forEach(clearTimeout); });
+  if (!current()) return;
   if (!res?.ok) return answer(t.failed, 'wide');
   // (1.14.0) what her AI turned on or off at home with its tag: done (clean() drops the tag from what's said)
   const acted = house ? await dev.home.fromAnswer(res.text).catch(() => null) : null;
+  if (!current()) return;
   if (acted?.line) return answer(acted.line, acted.face);
   const said = clean(res.text) || '…';
   chat.history.push({ role: 'user', content: text });

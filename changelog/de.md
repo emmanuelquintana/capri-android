@@ -10,6 +10,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Neuer Start:** ein direkter Knopf für die Berechtigung und die Karte „Entdecke“, die dir täglich zeigt, was Capri schon kann.
 - Wähle Whisper Base oder Parakeet für die Offline-Spracherkennung.
 - Verbinde deinen Sprachserver mit CapriAssistant.
+- Das Chat-Mikrofon nutzt dieselbe Erkennung wie Sprachbefehle und funktioniert ohne dauerhaftes Zuhören.
 - **Einstellungen in 7 Bereichen**, mit sichtbarem Status.
 - **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
 

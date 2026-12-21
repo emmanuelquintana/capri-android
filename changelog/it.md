@@ -10,6 +10,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Nuova Home:** un pulsante diretto per dare il permesso e la scheda «Scopri», che ogni giorno mostra qualcosa che Capri sa già fare.
 - Scegli Whisper Base o Parakeet per il riconoscimento vocale offline.
 - Collega il tuo server di riconoscimento a CapriAssistant.
+- Il microfono della chat usa lo stesso riconoscimento dei comandi vocali e funziona senza ascolto continuo.
 - **Impostazioni in 7 sezioni**, con lo stato di tutto ben visibile.
 - **Nuova guida** che spiega voce, chiavi IA e account, passo dopo passo.
 
