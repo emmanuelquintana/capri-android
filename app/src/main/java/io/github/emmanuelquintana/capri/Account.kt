@@ -30,7 +30,7 @@ object Account {
     private const val DOC = "https://firestore.googleapis.com/v1/projects/$PROJECT/databases/(default)/documents/users"
     private const val CHATLOG_MAX = 1_500_000 // (gzipped it's a few hundred KB: a cloud copy holds up to 1 MB)
     private const val QUIET_MS = 900_000L // (1.17: 15 min; 1.16.2: 10 min): the free Firestore quota ran out with a save every 90 s
-    private const val MIN_GAP_MS = 60 * 60_000L // (1.17) one save an hour at most: the free daily quota is shared by every user
+    private const val MIN_GAP_MS = 2 * 60 * 60_000L // (1.17) one save every 2 hours at most (12 a day): the free daily quota is shared by every user
     private const val QUOTA_RETRY_MS = 90L * 60_000L // (1.17: 90 min; 1.16.1: 30) the server's daily quota: try again later, the copy stays on the phone
 
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
@@ -325,14 +325,28 @@ object Account {
             prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
             return
         }
-        val body = JSONObject().put("fields", JSONObject()
+        val fields = JSONObject()
             .put("data", JSONObject().put("bytesValue", Base64.encodeToString(gz, Base64.NO_WRAP)))
             .put("at", JSONObject().put("integerValue", snap.getLong("at").toString()))
-            .put("device", JSONObject().put("stringValue", android.os.Build.MODEL.take(40))))
+            .put("device", JSONObject().put("stringValue", android.os.Build.MODEL.take(40)))
+        // (1.17) «Guardar ahora» marks its write, so a server rule that limits saves to one an hour can let it through
+        if (force) fields.put("manual", JSONObject().put("booleanValue", true))
+        val body = JSONObject().put("fields", fields)
         val conn = URL(docUrl(c)).openConnection() as HttpURLConnection
         conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
         send(conn, "PATCH", "application/json", body.toString())
+        tally(c, "w")
         prefs(c).edit().putLong("up", System.currentTimeMillis()).putString("uph", hash).putString("uphl", localHash).apply()
+    }
+
+    /** (1.17) What this phone spends of the server's free daily quota (50k reads, 20k writes a day for ALL users): counted per day
+     *  and written to the report log, so a bug report says how many reads and writes one user really costs. */
+    private fun tally(c: Context, kind: String) {
+        val day = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(java.util.Date())
+        val p = prefs(c)
+        if (p.getString("tday", "") != day) p.edit().putString("tday", day).putInt("tr", 0).putInt("tw", 0).apply()
+        p.edit().putInt("t$kind", p.getInt("t$kind", 0) + 1).apply()
+        if (kind == "w") Diag.add("I", "account: today ${p.getInt("tr", 0)} reads, ${p.getInt("tw", 0)} writes")
     }
 
     /** The saved copy (when it was made, on which phone, and the snapshot), or null when there's none yet. */
@@ -340,9 +354,9 @@ object Account {
         val conn = URL(docUrl(c)).openConnection() as HttpURLConnection
         conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
         val r = try {
-            send(conn, "GET", null, null)
+            send(conn, "GET", null, null).also { tally(c, "r") }
         } catch (f: Failed) {
-            if (f.why == R.string.account_err_none) return null else throw f
+            if (f.why == R.string.account_err_none) { tally(c, "r"); return null } else throw f
         }
         val f = r.optJSONObject("fields") ?: return null
         val raw = Base64.decode(f.optJSONObject("data")?.optString("bytesValue") ?: return null, Base64.DEFAULT)
