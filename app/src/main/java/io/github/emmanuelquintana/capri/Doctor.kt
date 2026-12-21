@@ -28,6 +28,8 @@ object Doctor {
             .put("voiceOn", Ears.enabled(context))
             .put("ears", Ears.status)
             .put("busy", MicGuard.reason(context)) // "call", "car" or ""
+            // her voice model (never in the APK): asked for, and not downloaded yet (no Wi-Fi, a cut download)
+            .put("noModel", Ears.enabled(context) && runCatching { !io.github.emmanuelquintana.capri.ears2.Ears2.ready(context) && !WakeWord.Models.installed(context, java.util.Locale.getDefault().language) && WakeWord.Models.busy.isEmpty() && !io.github.emmanuelquintana.capri.ears2.Ears2.busy() }.getOrDefault(false))
             .put("volume", if (max > 0) vol.toDouble() / max else 1.0)
             .put("online", online(context))
             .put("overlay", Settings.canDrawOverlays(context))

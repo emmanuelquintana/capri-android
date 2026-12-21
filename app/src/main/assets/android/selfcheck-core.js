@@ -20,11 +20,13 @@ const S = {
       offline: ['No tengo internet.', '¿Te abro los ajustes de Wi-Fi?'],
       mic: ['No tengo permiso para usar el micrófono, por eso no te oigo.', '¿Te abro la pantalla para que me lo des?'],
       nomic: ['No encuentro un micrófono conectado, por eso no te oigo. Revisa que esté conectado y elegido en Ajustes › Voz.', ''],
+      model: ['Mi modelo de voz todavía no está descargado, por eso no te oigo. Conéctate a Wi-Fi y bájalo en Ajustes › Voz.', ''],
       busy: ['El micrófono está ocupado con una llamada o con el coche, y por eso no te oigo.', ''],
       ears: ['Mis oídos están apagados o se trabaron.', '¿Los vuelvo a encender?'],
       mute: ['El volumen del teléfono está en cero y no te oirías mi voz.', '¿Lo subo un poco?'],
       overlay: ['No puedo aparecer sobre tus apps: me falta ese permiso.', '¿Te abro la pantalla para dármelo?'],
       ai_key: ['Mi IA no tiene una clave que funcione.', '¿Uso la IA gratis mientras tanto?'],
+      ai_quota: ['La clave de mi IA se quedó sin cuota por ahora.', '¿Uso la IA gratis mientras tanto?'],
       ai_down: ['Mi IA no está respondiendo ahora.', '¿Uso la IA gratis mientras tanto?'],
       saver: ['El ahorro de batería puede dormirme.', '¿Te abro la pantalla para dejarme sin restricciones?'],
     },
@@ -38,11 +40,13 @@ const S = {
       offline: ["I have no internet.", 'Want me to open the Wi-Fi settings?'],
       mic: ["I don't have permission to use the microphone, so I can't hear you.", 'Shall I open the screen so you can give it to me?'],
       nomic: ["I can't find a connected microphone, so I can't hear you. Check it is plugged in and chosen in Settings › Voice.", ''],
+      model: ["My voice model isn't downloaded yet, so I can't hear you. Connect to Wi-Fi and download it in Settings › Voice.", ''],
       busy: ['The microphone is busy with a call or the car, so I can’t hear you.', ''],
       ears: ['My ears are off or got stuck.', 'Should I turn them back on?'],
       mute: ["The phone's volume is at zero and you wouldn't hear me.", 'Should I turn it up a bit?'],
       overlay: ["I can't show up over your apps: I'm missing that permission.", 'Shall I open the screen so you can give it to me?'],
       ai_key: ["My AI doesn't have a key that works.", 'Should I use the free AI for now?'],
+      ai_quota: ['My AI key ran out of quota for now.', 'Should I use the free AI meanwhile?'],
       ai_down: ["My AI isn't answering right now.", 'Should I use the free AI for now?'],
       saver: ['Battery saver can put me to sleep.', 'Shall I open the screen so you can set me to unrestricted?'],
     },
@@ -56,11 +60,13 @@ const S = {
       offline: ['Je n’ai pas internet.', 'Je t’ouvre les réglages Wi-Fi ?'],
       mic: ['Je n’ai pas l’autorisation d’utiliser le micro, donc je ne t’entends pas.', 'Je t’ouvre l’écran pour que tu me la donnes ?'],
       nomic: ['Je ne trouve pas de micro branché, donc je ne t’entends pas. Vérifie qu’il est branché et choisi dans Réglages › Voix.', ''],
+      model: ['Mon modèle de voix n’est pas encore téléchargé, donc je ne t’entends pas. Connecte-toi au Wi-Fi et télécharge-le dans Réglages › Voix.', ''],
       busy: ['Le micro est occupé par un appel ou la voiture, donc je ne t’entends pas.', ''],
       ears: ['Mes oreilles sont éteintes ou bloquées.', 'Je les rallume ?'],
       mute: ['Le volume du téléphone est à zéro, tu ne m’entendrais pas.', 'Je le monte un peu ?'],
       overlay: ['Je ne peux pas apparaître sur tes applis : il me manque cette autorisation.', 'Je t’ouvre l’écran pour que tu me la donnes ?'],
       ai_key: ['Mon IA n’a pas de clé qui marche.', 'J’utilise l’IA gratuite en attendant ?'],
+      ai_quota: ['La clé de mon IA n’a plus de quota pour le moment.', 'J’utilise l’IA gratuite en attendant ?'],
       ai_down: ['Mon IA ne répond pas en ce moment.', 'J’utilise l’IA gratuite en attendant ?'],
       saver: ['L’économiseur de batterie peut m’endormir.', 'Je t’ouvre l’écran pour me mettre sans restriction ?'],
     },
@@ -74,11 +80,13 @@ const S = {
       offline: ['Estou sem internet.', 'Abro os ajustes de Wi-Fi?'],
       mic: ['Não tenho permissão para usar o microfone, por isso não te ouço.', 'Abro a tela para você me dar?'],
       nomic: ['Não encontro um microfone conectado, por isso não te ouço. Confira se está conectado e escolhido em Ajustes › Voz.', ''],
+      model: ['Meu modelo de voz ainda não foi baixado, por isso não te ouço. Conecte ao Wi-Fi e baixe em Ajustes › Voz.', ''],
       busy: ['O microfone está ocupado com uma chamada ou o carro, por isso não te ouço.', ''],
       ears: ['Meus ouvidos estão desligados ou travaram.', 'Ligo de novo?'],
       mute: ['O volume do telefone está no zero e você não ouviria minha voz.', 'Aumento um pouco?'],
       overlay: ['Não consigo aparecer sobre seus apps: falta essa permissão.', 'Abro a tela para você me dar?'],
       ai_key: ['Minha IA não tem uma chave que funcione.', 'Uso a IA grátis por enquanto?'],
+      ai_quota: ['A chave da minha IA ficou sem cota por enquanto.', 'Uso a IA grátis nesse meio tempo?'],
       ai_down: ['Minha IA não está respondendo agora.', 'Uso a IA grátis por enquanto?'],
       saver: ['A economia de bateria pode me adormecer.', 'Abro a tela para me deixar sem restrições?'],
     },
@@ -92,11 +100,13 @@ const S = {
       offline: ['У меня нет интернета.', 'Открыть настройки Wi-Fi?'],
       mic: ['У меня нет разрешения на микрофон, поэтому я тебя не слышу.', 'Открыть экран, чтобы ты мне его дал(а)?'],
       nomic: ['Я не нахожу подключённый микрофон, поэтому не слышу тебя. Проверь, что он подключён и выбран в Настройки › Голос.', ''],
+      model: ['Моя голосовая модель ещё не скачана, поэтому я тебя не слышу. Подключись к Wi-Fi и скачай её в Настройки › Голос.', ''],
       busy: ['Микрофон занят звонком или авто, поэтому я тебя не слышу.', ''],
       ears: ['Мои уши выключены или зависли.', 'Включить их снова?'],
       mute: ['Громкость телефона на нуле, ты бы меня не услышал(а).', 'Сделать погромче?'],
       overlay: ['Я не могу появляться поверх приложений: нет этого разрешения.', 'Открыть экран, чтобы ты мне его дал(а)?'],
       ai_key: ['У моего ИИ нет рабочего ключа.', 'Пока использовать бесплатный ИИ?'],
+      ai_quota: ['У ключа моего ИИ закончилась квота.', 'Пока использовать бесплатный ИИ?'],
       ai_down: ['Мой ИИ сейчас не отвечает.', 'Пока использовать бесплатный ИИ?'],
       saver: ['Экономия заряда может меня усыпить.', 'Открыть экран, чтобы снять ограничения?'],
     },
@@ -110,11 +120,13 @@ const S = {
       offline: ['Mình không có internet.', 'Mình mở cài đặt Wi-Fi nhé?'],
       mic: ['Mình chưa có quyền dùng micro nên không nghe thấy bạn.', 'Mình mở màn hình để bạn cấp quyền nhé?'],
       nomic: ['Mình không tìm thấy micro nào đang kết nối nên không nghe thấy bạn. Hãy kiểm tra micro đã cắm và được chọn trong Cài đặt › Giọng nói.', ''],
+      model: ['Mô hình giọng nói của mình chưa được tải nên không nghe thấy bạn. Hãy kết nối Wi-Fi và tải trong Cài đặt › Giọng nói.', ''],
       busy: ['Micro đang bận vì cuộc gọi hoặc xe hơi nên mình không nghe thấy bạn.', ''],
       ears: ['Tai của mình đang tắt hoặc bị treo.', 'Mình bật lại nhé?'],
       mute: ['Âm lượng điện thoại đang bằng 0, bạn sẽ không nghe thấy mình.', 'Mình tăng lên một chút nhé?'],
       overlay: ['Mình không thể hiện trên các ứng dụng: thiếu quyền đó.', 'Mình mở màn hình để bạn cấp quyền nhé?'],
       ai_key: ['AI của mình không có khóa dùng được.', 'Tạm thời dùng AI miễn phí nhé?'],
+      ai_quota: ['Khóa AI của mình tạm hết hạn mức.', 'Tạm thời dùng AI miễn phí nhé?'],
       ai_down: ['AI của mình đang không trả lời.', 'Tạm thời dùng AI miễn phí nhé?'],
       saver: ['Chế độ tiết kiệm pin có thể làm mình ngủ.', 'Mình mở màn hình để đặt không hạn chế nhé?'],
     },
@@ -128,11 +140,13 @@ const S = {
       offline: ['インターネットにつながってないよ。', 'Wi-Fiの設定を開く？'],
       mic: ['マイクの許可がないから、声が聞こえないよ。', '許可してもらうために画面を開く？'],
       nomic: ['つながっているマイクが見つからないから、声が聞こえないよ。マイクが接続されていて、設定 › 音声 で選ばれているか確認してね。', ''],
+      model: ['音声モデルがまだダウンロードされてないから、声が聞こえないよ。Wi-Fiにつないで、設定 › 音声 でダウンロードしてね。', ''],
       busy: ['マイクが通話か車で使われてるから、声が聞こえないよ。', ''],
       ears: ['耳がオフか、止まってるよ。', 'もう一度オンにする？'],
       mute: ['スマホの音量がゼロで、私の声が聞こえないよ。', '少し上げる？'],
       overlay: ['ほかのアプリの上に出られないよ。その許可がないの。', '許可してもらうために画面を開く？'],
       ai_key: ['私のAIに使えるキーがないよ。', 'とりあえず無料のAIを使う？'],
+      ai_quota: ['私のAIのキーは今、割り当てを使い切ったよ。', 'とりあえず無料のAIを使う？'],
       ai_down: ['今、私のAIが答えてないよ。', 'とりあえず無料のAIを使う？'],
       saver: ['バッテリーセーバーで私が眠っちゃうかも。', '制限なしにするために画面を開く？'],
     },
@@ -146,11 +160,13 @@ const S = {
       offline: ['Ich habe kein Internet.', 'Soll ich die WLAN-Einstellungen öffnen?'],
       mic: ['Ich darf das Mikrofon nicht benutzen, deshalb höre ich dich nicht.', 'Soll ich den Bildschirm öffnen, damit du es mir erlaubst?'],
       nomic: ['Ich finde kein angeschlossenes Mikrofon, deshalb höre ich dich nicht. Prüf, ob es angeschlossen und unter Einstellungen › Stimme gewählt ist.', ''],
+      model: ['Mein Stimmmodell ist noch nicht heruntergeladen, deshalb höre ich dich nicht. Verbinde dich mit WLAN und lade es unter Einstellungen › Stimme herunter.', ''],
       busy: ['Das Mikrofon ist durch einen Anruf oder das Auto belegt, deshalb höre ich dich nicht.', ''],
       ears: ['Meine Ohren sind aus oder hängen.', 'Soll ich sie wieder anschalten?'],
       mute: ['Die Lautstärke des Handys steht auf null, du würdest mich nicht hören.', 'Soll ich sie etwas hochdrehen?'],
       overlay: ['Ich kann nicht über deinen Apps erscheinen: Diese Berechtigung fehlt.', 'Soll ich den Bildschirm öffnen, damit du sie mir gibst?'],
       ai_key: ['Meine KI hat keinen funktionierenden Schlüssel.', 'Soll ich vorerst die kostenlose KI nutzen?'],
+      ai_quota: ['Das Kontingent meines KI-Schlüssels ist vorerst aufgebraucht.', 'Soll ich solange die kostenlose KI nutzen?'],
       ai_down: ['Meine KI antwortet gerade nicht.', 'Soll ich vorerst die kostenlose KI nutzen?'],
       saver: ['Der Energiesparmodus kann mich einschlafen lassen.', 'Soll ich den Bildschirm öffnen, um mich uneingeschränkt zu setzen?'],
     },
@@ -164,11 +180,13 @@ const S = {
       offline: ['Non ho internet.', 'Apro le impostazioni Wi-Fi?'],
       mic: ['Non ho il permesso di usare il microfono, quindi non ti sento.', 'Apro la schermata così me lo dai?'],
       nomic: ['Non trovo un microfono collegato, quindi non ti sento. Controlla che sia collegato e scelto in Impostazioni › Voce.', ''],
+      model: ['Il mio modello vocale non è ancora scaricato, quindi non ti sento. Collegati al Wi-Fi e scaricalo in Impostazioni › Voce.', ''],
       busy: ['Il microfono è occupato da una chiamata o dall’auto, quindi non ti sento.', ''],
       ears: ['Le mie orecchie sono spente o bloccate.', 'Le riaccendo?'],
       mute: ['Il volume del telefono è a zero e non mi sentiresti.', 'Lo alzo un po’?'],
       overlay: ['Non posso apparire sopra le tue app: mi manca quel permesso.', 'Apro la schermata così me lo dai?'],
       ai_key: ['La mia IA non ha una chiave che funzioni.', 'Uso l’IA gratuita per ora?'],
+      ai_quota: ['La chiave della mia IA ha esaurito la quota per ora.', 'Uso l’IA gratuita nel frattempo?'],
       ai_down: ['La mia IA non risponde in questo momento.', 'Uso l’IA gratuita per ora?'],
       saver: ['Il risparmio batteria può farmi addormentare.', 'Apro la schermata per impostarmi senza restrizioni?'],
     },
@@ -176,11 +194,12 @@ const S = {
 };
 
 // the fix each problem asks for (Doctor.kt's closed list, plus «ai_free», which selfcheck.js does)
-const FIX = { offline: 'wifi', mic: 'mic', nomic: '', busy: '', ears: 'voice_on', mute: 'volume', overlay: 'overlay', ai_key: 'ai_free', ai_down: 'ai_free', saver: 'battery' };
+const FIX = { offline: 'wifi', mic: 'mic', nomic: '', model: '', busy: '', ears: 'voice_on', mute: 'volume', overlay: 'overlay', ai_key: 'ai_free', ai_quota: 'ai_free', ai_down: 'ai_free', saver: 'battery' };
 const OPENS = new Set(['wifi', 'mic', 'overlay', 'battery']);
 
 export const kindOf = (fix) => (OPENS.has(fix) ? 'opens' : 'does');
 
+const QUOTA = /\b429\b|quota|exhausted|rate.?limit|billing|too many requests|resource.?exhausted/i;
 const AUTH = /\b40[13]\b|invalid|unauthor|incorrect|api key|nokey|nourl/i;
 
 /**
@@ -194,14 +213,15 @@ export function problems(facts = {}, ai = null) {
   if (!online) add('offline');
   if (facts.noDevice) add('nomic'); // (PC: no microphone found)
   else if (facts.mic === false) add('mic');
+  else if (facts.noModel) add('model'); // (the voice model was never downloaded, e.g. no Wi-Fi)
   else if (facts.busy) add('busy');
   else if (facts.mic !== false && (facts.voiceOn === false || /^error/.test(String(facts.ears || '')))) add('ears');
   if (typeof facts.volume === 'number' && facts.volume < 0.04) add('mute');
   if (facts.overlay === false) add('overlay');
   if (online && ai && !ai.ok) {
     const free = ai.provider === 'pollinations';
-    const bad = AUTH.test(`${ai.error || ''} ${ai.code || ''}`);
-    add(bad ? 'ai_key' : 'ai_down');
+    const text = `${ai.error || ''} ${ai.code || ''}`;
+    add(AUTH.test(text) ? 'ai_key' : QUOTA.test(text) ? 'ai_quota' : 'ai_down');
     if (free) out[out.length - 1].fix = ''; // the free AI is already what she uses: nothing to switch to
   }
   if (facts.saver === true && facts.unrestricted === false) add('saver');

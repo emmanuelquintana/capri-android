@@ -39,6 +39,16 @@ test('PC: no microphone found says so and offers nothing', () => {
   for (const l of LANGS) assert.ok(compose(l, list).line.length > 30, l);
 });
 
+test('quota, and a voice model never downloaded', () => {
+  const q = problems({ online: true }, { ok: false, error: '429 RESOURCE_EXHAUSTED quota', provider: 'gemini' });
+  assert.deepEqual(q, [{ id: 'ai_quota', fix: 'ai_free' }]);
+  assert.match(compose('es', q).line, /cuota/);
+  const m = problems({ online: true, mic: true, noModel: true }, null);
+  assert.deepEqual(m, [{ id: 'model', fix: '' }]);
+  for (const l of LANGS) assert.ok(compose(l, m).line.length > 30 && compose(l, q).offer?.fix === 'ai_free', l);
+  assert.deepEqual(problems({ mic: false, noModel: true }, null).map((p) => p.id), ['mic']); // one cause at a time
+});
+
 test('free AI failing has nothing to switch to', () => {
   const list = problems({ online: true }, { ok: false, error: 'busy', provider: 'pollinations' });
   assert.deepEqual(list, [{ id: 'ai_down', fix: '' }]);
