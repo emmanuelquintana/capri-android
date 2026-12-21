@@ -16,6 +16,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - Il microfono della chat usa lo stesso riconoscimento dei comandi vocali e funziona senza ascolto continuo.
 - **Impostazioni in 7 sezioni**, con lo stato di tutto ben visibile.
 - **Nuova guida** che spiega voce, chiavi IA e account, passo dopo passo.
+- **Segna le spese a voce:** di' «Capri, ho speso 120 per il cibo» e lei lo annota; chiedi «quanto ho speso questo mese?» o imposta un limite («metti il mio limite a 3000») e ti avvisa quando ti avvicini o lo superi. Tutto viene capito e conservato solo sul tuo telefono: niente IA e non viaggia con il tuo account.
 
 ## 1.16.9
 

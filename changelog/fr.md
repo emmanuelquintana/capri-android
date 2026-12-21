@@ -16,6 +16,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Le micro du chat utilise la même reconnaissance que les commandes vocales, sans écoute permanente.
 - **Réglages en 7 sections**, avec l'état de chaque chose bien visible.
 - **Nouveau parcours guidé** qui explique la voix, les clés d'IA et ton compte, pas à pas.
+- **Note tes dépenses à la voix :** dis « Capri, j'ai dépensé 120 en nourriture » et elle le note ; demande « combien j'ai dépensé ce mois-ci ? » ou fixe une limite (« mets ma limite à 3000 ») et elle te prévient quand tu t'en approches ou la dépasses. Tout est compris et gardé uniquement sur ton téléphone : pas d'IA, et rien ne voyage avec ton compte.
 
 ## 1.16.9
 

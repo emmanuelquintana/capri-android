@@ -16,6 +16,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - The chat microphone uses the same recognition as voice commands and works without always-on listening.
 - **Settings in 7 sections**, with the status of everything in view (permissions, AI, voice).
 - **New guided tour** that explains voice, AI keys and your account, step by step.
+- **Log your spending by voice:** say "Capri, I spent 120 on food" and she notes it; ask "how much have I spent this month?" or set a limit ("set my limit to 3000") and she warns you when you get close or go over. It's all understood and kept only on your phone: no AI, and it doesn't travel with your account.
 
 ## 1.16.9
 
