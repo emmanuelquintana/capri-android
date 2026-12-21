@@ -469,7 +469,7 @@
     <string name="control_service_desc">Permette a Capri di fare ciò che le chiedi, solo quando glielo chiedi: tornare indietro, andare alla home, aprire le notifiche o le app recenti, scorrere, toccare un pulsante per nome o scrivere nel campo in cui sei. Legge l’app in primo piano solo in quel momento, per trovare ciò che hai nominato, e non tiene niente. Non agisce mai in app bancarie o di pagamento, non scrive mai nelle password e non fa niente sulla schermata di blocco.</string>
     <string name="control_service_summary">Capri torna indietro, scorre, tocca e scrive quando glielo chiedi</string>
     <string name="support_title">Vuoi sostenere Capri?</string>
-    <string name="support_text">Capri è gratis, senza pubblicità e senza account, e la creo da sola. Se ti piace e puoi, una donazione su PayPal mi aiuta a continuare a migliorarla. Se no, nessun problema: resta esattamente uguale.</string>
+    <string name="support_text">Capri è gratis, senza pubblicità e senza account, e la creo da sola. Se ti piace e puoi, una donazione mi aiuta a continuare a migliorarla. Se no, nessun problema: resta esattamente uguale.</string>
     <string name="support_paypal">Sostieni su PayPal</string>
     <string name="support_never">Non mostrare più</string>
     <string name="tab_chat">Chat</string>

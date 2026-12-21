@@ -468,7 +468,7 @@
     <string name="control_service_desc">Cho Capri làm điều bạn nhờ, chỉ khi bạn nhờ: quay lại, về màn hình chính, mở thông báo hoặc ứng dụng gần đây, cuộn, chạm một nút theo tên hoặc gõ vào ô bạn đang ở. Cô ấy chỉ đọc ứng dụng phía trước lúc đó để tìm thứ bạn nói, và không giữ lại gì. Cô ấy không bao giờ thao tác trong ứng dụng ngân hàng hay thanh toán, không bao giờ gõ vào mật khẩu và không làm gì trên màn hình khóa.</string>
     <string name="control_service_summary">Capri quay lại, cuộn, chạm và gõ khi bạn nhờ</string>
     <string name="support_title">Muốn ủng hộ Capri?</string>
-    <string name="support_text">Capri miễn phí, không quảng cáo và không cần tài khoản, và mình làm cô ấy một mình. Nếu bạn thích và có thể, một khoản ủng hộ qua PayPal giúp mình tiếp tục cải thiện cô ấy. Nếu không, không sao cả: cô ấy vẫn y như vậy.</string>
+    <string name="support_text">Capri miễn phí, không quảng cáo và không cần tài khoản, và mình làm cô ấy một mình. Nếu bạn thích và có thể, một khoản ủng hộ giúp mình tiếp tục cải thiện cô ấy. Nếu không, không sao cả: cô ấy vẫn y như vậy.</string>
     <string name="support_paypal">Ủng hộ qua PayPal</string>
     <string name="support_never">Không hiện lại</string>
     <string name="tab_chat">Chat</string>
