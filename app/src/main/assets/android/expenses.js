@@ -15,6 +15,11 @@ const fill = (tpl, o) => tpl.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
 
 /** What she does for an expense sentence, or null when it is anything else: { line, face }. Called from extraAsk (asks.js). */
 export function expenseAsk(text, lang) {
+  const did = expenseTurn(text, lang);
+  return did && { ...did, private: true }; // private: kept only in this device's chat history, never in the account copy or her AI's context
+}
+
+function expenseTurn(text, lang) {
   const said = String(text || '').trim();
   if (!said) return null;
   const s = words_(lang);

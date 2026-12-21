@@ -247,6 +247,13 @@ export function chatAsks({ lang }) {
     if (this.turn || !this.open || this.agent) return ask(text, ...rest);
     const did = extraAsk(text, lang());
     if (!did) return ask(text, ...rest);
+    if (did.private) { // (1.17.0) expenses: shown here and kept in this device's history only; never her AI's context nor the account copy
+      this.panel.chatTurn?.({ quote: text, face: did.face });
+      this.panel.stream(did.line, { done: true });
+      this.panel.setFace(did.face);
+      send('chatlog:add', { q: text, a: did.line, at: Date.now(), c: window.capriConv, p: true });
+      return undefined;
+    }
     this.history.push({ role: 'user', content: text });
     this.panel.chatTurn?.({ quote: text, face: did.face });
     this.panel.stream(did.line, { done: true });

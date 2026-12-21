@@ -13,7 +13,9 @@ test('apunta, suma, avisa del límite y no sale a la red', () => {
   assert.match(expenseAsk('pon mi límite de gastos en 1000', 'es').line, /\$1,000/);
   assert.match(expenseAsk('gasté 120 en comida', 'es').line, /Anotado: \$120 en comida\. Este mes llevas \$120/);
   assert.match(expenseAsk('gasté 700 en el súper', 'es').line, /82% de tu límite/);
-  assert.match(expenseAsk('pagué 300 de uber', 'es').line, /te pasaste/);
+  const over = expenseAsk('pagué 300 de uber', 'es');
+  assert.match(over.line, /te pasaste/);
+  assert.equal(over.private, true); // shown here only: never her AI's context nor the account copy
   const q = expenseAsk('¿cuánto llevo este mes?', 'es').line;
   assert.match(q, /\$1,120/);
   assert.match(q, /Te pasaste \$120/);
