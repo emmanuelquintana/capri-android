@@ -288,7 +288,7 @@ object Account {
 
     /** Saves this phone's snapshot. Blocking. [force] (the "Guardar ahora" button) saves even when nothing changed;
      *  otherwise an identical snapshot (same hash as the last save, without its time) only moves the "saved" mark. */
-    fun upload(c: Context, force: Boolean = false) {
+    fun upload(c: Context, force: Boolean = false, auto: Boolean = false) {
         // (1.12.0) the cloud copy first: chats from your other devices (the PC too) joined into this one, and what
         // only they save kept as it is, so a save from here never wipes theirs
         // (1.16.3) nothing of this phone changed since the last save: not even a read of the cloud copy (Spark quota: 50k reads a day)
@@ -329,8 +329,9 @@ object Account {
             .put("data", JSONObject().put("bytesValue", Base64.encodeToString(gz, Base64.NO_WRAP)))
             .put("at", JSONObject().put("integerValue", snap.getLong("at").toString()))
             .put("device", JSONObject().put("stringValue", android.os.Build.MODEL.take(40)))
-        // (1.17) «Guardar ahora» marks its write, so a server rule that limits saves to one an hour can let it through
-        if (force) fields.put("manual", JSONObject().put("booleanValue", true))
+        // (1.17) every save a person asked for («Guardar ahora», «conservar la de aquí», first sign-in) is marked, so a server rule
+        // that limits the automatic saves can let it through
+        if (force || !auto) fields.put("manual", JSONObject().put("booleanValue", true))
         val body = JSONObject().put("fields", fields)
         val conn = URL(docUrl(c)).openConnection() as HttpURLConnection
         conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
@@ -381,7 +382,7 @@ object Account {
             try {
                 Thread.sleep(delay)
                 pending = false
-                if (signedIn(app)) upload(app)
+                if (signedIn(app)) upload(app, auto = true)
             } catch (e: Exception) {
                 pending = false
                 val why = (e as? Failed)?.why
