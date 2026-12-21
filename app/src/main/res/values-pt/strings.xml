@@ -1253,4 +1253,8 @@
     <string name="recap_yes">Sim, mostra</string>
     <string name="recap_open_button">Ver meu recap ›</string>
     <string name="recap_top_button">Seu recap ›</string>
+    <string name="mail_alerts">Avisos de e-mail</string>
+    <string name="mail_alerts_how">A Capri avisa sobre e-mails que parecem importantes (urgentes, pagamentos, códigos, prazos, compromissos), do Gmail e de outros apps. Ela só olha o remetente e o assunto da notificação no seu celular: sem login no Google, nada é enviado e ela nunca responde nem envia e-mails. Desligado até você ligar.</string>
+    <string name="mail_alert_who">E-mail importante de %1$s.</string>
+    <string name="mail_alert_full">E-mail importante de %1$s: %2$s</string>
 </resources>

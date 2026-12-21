@@ -1253,4 +1253,8 @@
     <string name="recap_yes">Oui, montre-moi</string>
     <string name="recap_open_button">Voir mon recap ›</string>
     <string name="recap_top_button">Ton recap ›</string>
+    <string name="mail_alerts">Alertes e-mail</string>
+    <string name="mail_alerts_how">Capri te prévient des e-mails qui semblent importants (urgents, paiements, codes, échéances, rendez-vous), depuis Gmail et d’autres applis. Elle ne regarde que l’expéditeur et l’objet de la notification sur ton téléphone : pas de connexion Google, rien n’est envoyé, et elle ne répond ni n’envoie jamais d’e-mail. Désactivé tant que tu ne l’actives pas.</string>
+    <string name="mail_alert_who">E-mail important de %1$s.</string>
+    <string name="mail_alert_full">E-mail important de %1$s : %2$s</string>
 </resources>

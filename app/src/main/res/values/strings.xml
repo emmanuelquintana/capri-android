@@ -1268,4 +1268,8 @@
     <string name="recap_yes">Yes, show me</string>
     <string name="recap_open_button">See my recap ›</string>
     <string name="recap_top_button">Your recap ›</string>
+    <string name="mail_alerts">Mail alerts</string>
+    <string name="mail_alerts_how">Capri tells you about mail that sounds important (urgent, payments, codes, deadlines, appointments), from Gmail and other mail apps. She only looks at the sender and subject of the notice on your phone: no Google sign-in, nothing is sent anywhere, and she never answers or sends mail. Off unless you turn it on.</string>
+    <string name="mail_alert_who">Important mail from %1$s.</string>
+    <string name="mail_alert_full">Important mail from %1$s: %2$s</string>
 </resources>

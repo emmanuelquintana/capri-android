@@ -1260,4 +1260,8 @@
     <string name="recap_yes">Да, показать</string>
     <string name="recap_open_button">Открыть мой рекап ›</string>
     <string name="recap_top_button">Твой рекап ›</string>
+    <string name="mail_alerts">Уведомления о почте</string>
+    <string name="mail_alerts_how">Capri сообщает о важных письмах (срочные, платежи, коды, сроки, встречи) из Gmail и других почтовых приложений. Она смотрит только на отправителя и тему уведомления на телефоне: без входа в Google, ничего не отправляется, письма она не отправляет и не отвечает. Выключено, пока не включишь.</string>
+    <string name="mail_alert_who">Важное письмо от %1$s.</string>
+    <string name="mail_alert_full">Важное письмо от %1$s: %2$s</string>
 </resources>
