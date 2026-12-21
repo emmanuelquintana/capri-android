@@ -33,6 +33,12 @@ test('offline hides AI complaints; busy mic has no fix; stuck ears', () => {
   assert.deepEqual(problems({ mic: true, voiceOn: true, ears: 'error:7' }, null).map((p) => p.id), ['ears']);
 });
 
+test('PC: no microphone found says so and offers nothing', () => {
+  const list = problems({ online: true, noDevice: true }, null);
+  assert.deepEqual(list, [{ id: 'nomic', fix: '' }]);
+  for (const l of LANGS) assert.ok(compose(l, list).line.length > 30, l);
+});
+
 test('free AI failing has nothing to switch to', () => {
   const list = problems({ online: true }, { ok: false, error: 'busy', provider: 'pollinations' });
   assert.deepEqual(list, [{ id: 'ai_down', fix: '' }]);

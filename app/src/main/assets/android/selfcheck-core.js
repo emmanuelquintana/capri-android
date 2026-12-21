@@ -19,6 +19,7 @@ const S = {
     p: {
       offline: ['No tengo internet.', '¿Te abro los ajustes de Wi-Fi?'],
       mic: ['No tengo permiso para usar el micrófono, por eso no te oigo.', '¿Te abro la pantalla para que me lo des?'],
+      nomic: ['No encuentro un micrófono conectado, por eso no te oigo. Revisa que esté conectado y elegido en Ajustes › Voz.', ''],
       busy: ['El micrófono está ocupado con una llamada o con el coche, y por eso no te oigo.', ''],
       ears: ['Mis oídos están apagados o se trabaron.', '¿Los vuelvo a encender?'],
       mute: ['El volumen del teléfono está en cero y no te oirías mi voz.', '¿Lo subo un poco?'],
@@ -36,6 +37,7 @@ const S = {
     p: {
       offline: ["I have no internet.", 'Want me to open the Wi-Fi settings?'],
       mic: ["I don't have permission to use the microphone, so I can't hear you.", 'Shall I open the screen so you can give it to me?'],
+      nomic: ["I can't find a connected microphone, so I can't hear you. Check it is plugged in and chosen in Settings › Voice.", ''],
       busy: ['The microphone is busy with a call or the car, so I can’t hear you.', ''],
       ears: ['My ears are off or got stuck.', 'Should I turn them back on?'],
       mute: ["The phone's volume is at zero and you wouldn't hear me.", 'Should I turn it up a bit?'],
@@ -53,6 +55,7 @@ const S = {
     p: {
       offline: ['Je n’ai pas internet.', 'Je t’ouvre les réglages Wi-Fi ?'],
       mic: ['Je n’ai pas l’autorisation d’utiliser le micro, donc je ne t’entends pas.', 'Je t’ouvre l’écran pour que tu me la donnes ?'],
+      nomic: ['Je ne trouve pas de micro branché, donc je ne t’entends pas. Vérifie qu’il est branché et choisi dans Réglages › Voix.', ''],
       busy: ['Le micro est occupé par un appel ou la voiture, donc je ne t’entends pas.', ''],
       ears: ['Mes oreilles sont éteintes ou bloquées.', 'Je les rallume ?'],
       mute: ['Le volume du téléphone est à zéro, tu ne m’entendrais pas.', 'Je le monte un peu ?'],
@@ -70,6 +73,7 @@ const S = {
     p: {
       offline: ['Estou sem internet.', 'Abro os ajustes de Wi-Fi?'],
       mic: ['Não tenho permissão para usar o microfone, por isso não te ouço.', 'Abro a tela para você me dar?'],
+      nomic: ['Não encontro um microfone conectado, por isso não te ouço. Confira se está conectado e escolhido em Ajustes › Voz.', ''],
       busy: ['O microfone está ocupado com uma chamada ou o carro, por isso não te ouço.', ''],
       ears: ['Meus ouvidos estão desligados ou travaram.', 'Ligo de novo?'],
       mute: ['O volume do telefone está no zero e você não ouviria minha voz.', 'Aumento um pouco?'],
@@ -87,6 +91,7 @@ const S = {
     p: {
       offline: ['У меня нет интернета.', 'Открыть настройки Wi-Fi?'],
       mic: ['У меня нет разрешения на микрофон, поэтому я тебя не слышу.', 'Открыть экран, чтобы ты мне его дал(а)?'],
+      nomic: ['Я не нахожу подключённый микрофон, поэтому не слышу тебя. Проверь, что он подключён и выбран в Настройки › Голос.', ''],
       busy: ['Микрофон занят звонком или авто, поэтому я тебя не слышу.', ''],
       ears: ['Мои уши выключены или зависли.', 'Включить их снова?'],
       mute: ['Громкость телефона на нуле, ты бы меня не услышал(а).', 'Сделать погромче?'],
@@ -104,6 +109,7 @@ const S = {
     p: {
       offline: ['Mình không có internet.', 'Mình mở cài đặt Wi-Fi nhé?'],
       mic: ['Mình chưa có quyền dùng micro nên không nghe thấy bạn.', 'Mình mở màn hình để bạn cấp quyền nhé?'],
+      nomic: ['Mình không tìm thấy micro nào đang kết nối nên không nghe thấy bạn. Hãy kiểm tra micro đã cắm và được chọn trong Cài đặt › Giọng nói.', ''],
       busy: ['Micro đang bận vì cuộc gọi hoặc xe hơi nên mình không nghe thấy bạn.', ''],
       ears: ['Tai của mình đang tắt hoặc bị treo.', 'Mình bật lại nhé?'],
       mute: ['Âm lượng điện thoại đang bằng 0, bạn sẽ không nghe thấy mình.', 'Mình tăng lên một chút nhé?'],
@@ -121,6 +127,7 @@ const S = {
     p: {
       offline: ['インターネットにつながってないよ。', 'Wi-Fiの設定を開く？'],
       mic: ['マイクの許可がないから、声が聞こえないよ。', '許可してもらうために画面を開く？'],
+      nomic: ['つながっているマイクが見つからないから、声が聞こえないよ。マイクが接続されていて、設定 › 音声 で選ばれているか確認してね。', ''],
       busy: ['マイクが通話か車で使われてるから、声が聞こえないよ。', ''],
       ears: ['耳がオフか、止まってるよ。', 'もう一度オンにする？'],
       mute: ['スマホの音量がゼロで、私の声が聞こえないよ。', '少し上げる？'],
@@ -138,6 +145,7 @@ const S = {
     p: {
       offline: ['Ich habe kein Internet.', 'Soll ich die WLAN-Einstellungen öffnen?'],
       mic: ['Ich darf das Mikrofon nicht benutzen, deshalb höre ich dich nicht.', 'Soll ich den Bildschirm öffnen, damit du es mir erlaubst?'],
+      nomic: ['Ich finde kein angeschlossenes Mikrofon, deshalb höre ich dich nicht. Prüf, ob es angeschlossen und unter Einstellungen › Stimme gewählt ist.', ''],
       busy: ['Das Mikrofon ist durch einen Anruf oder das Auto belegt, deshalb höre ich dich nicht.', ''],
       ears: ['Meine Ohren sind aus oder hängen.', 'Soll ich sie wieder anschalten?'],
       mute: ['Die Lautstärke des Handys steht auf null, du würdest mich nicht hören.', 'Soll ich sie etwas hochdrehen?'],
@@ -155,6 +163,7 @@ const S = {
     p: {
       offline: ['Non ho internet.', 'Apro le impostazioni Wi-Fi?'],
       mic: ['Non ho il permesso di usare il microfono, quindi non ti sento.', 'Apro la schermata così me lo dai?'],
+      nomic: ['Non trovo un microfono collegato, quindi non ti sento. Controlla che sia collegato e scelto in Impostazioni › Voce.', ''],
       busy: ['Il microfono è occupato da una chiamata o dall’auto, quindi non ti sento.', ''],
       ears: ['Le mie orecchie sono spente o bloccate.', 'Le riaccendo?'],
       mute: ['Il volume del telefono è a zero e non mi sentiresti.', 'Lo alzo un po’?'],
@@ -167,7 +176,7 @@ const S = {
 };
 
 // the fix each problem asks for (Doctor.kt's closed list, plus «ai_free», which selfcheck.js does)
-const FIX = { offline: 'wifi', mic: 'mic', busy: '', ears: 'voice_on', mute: 'volume', overlay: 'overlay', ai_key: 'ai_free', ai_down: 'ai_free', saver: 'battery' };
+const FIX = { offline: 'wifi', mic: 'mic', nomic: '', busy: '', ears: 'voice_on', mute: 'volume', overlay: 'overlay', ai_key: 'ai_free', ai_down: 'ai_free', saver: 'battery' };
 const OPENS = new Set(['wifi', 'mic', 'overlay', 'battery']);
 
 export const kindOf = (fix) => (OPENS.has(fix) ? 'opens' : 'does');
@@ -183,7 +192,8 @@ export function problems(facts = {}, ai = null) {
   const add = (id) => out.push({ id, fix: FIX[id] });
   const online = facts.online !== false && !(ai && !ai.ok && /offline|network|fetch|timeout/i.test(String(ai.error || '')));
   if (!online) add('offline');
-  if (facts.mic === false) add('mic');
+  if (facts.noDevice) add('nomic'); // (PC: no microphone found)
+  else if (facts.mic === false) add('mic');
   else if (facts.busy) add('busy');
   else if (facts.mic !== false && (facts.voiceOn === false || /^error/.test(String(facts.ears || '')))) add('ears');
   if (typeof facts.volume === 'number' && facts.volume < 0.04) add('mute');

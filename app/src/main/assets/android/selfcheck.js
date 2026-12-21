@@ -13,17 +13,34 @@ let pending = null; // { fix, until }
 /** What is wrong right now: [{ id, fix }]. Each part she cannot look at is simply not counted against her. */
 export async function look() {
   const [facts, ai] = await Promise.all([
-    call('doctor:facts').catch(() => ({})),
-    Promise.race([window.dev?.chatStatus?.() ?? null, new Promise((r) => setTimeout(() => r({ ok: false, error: 'timeout' }), 12000))]).catch(() => null),
+    factsNow(),
+    Promise.race([window.host?.chatStatus?.() ?? null, new Promise((r) => setTimeout(() => r({ ok: false, error: 'timeout' }), 12000))]).catch(() => null),
   ]);
-  return problems(facts || {}, ai);
+  const list = problems(facts || {}, ai);
+  // the PC can't open the system's pages for her: what only a system page fixes is said, not offered
+  if (window.capriDesktop) for (const p of list) if (p.fix !== 'voice_on' && p.fix !== 'ai_free') p.fix = '';
+  return list;
+}
+
+// what she sees in herself: the phone through Doctor.kt; the PC through her ears (ears.rs) and the network
+const EARS_OK = ['listening', 'silent', 'locked', 'paused', 'nomic', 'heard', 'speaking', ''];
+async function factsNow() {
+  if (!window.capriDesktop) return call('doctor:facts').catch(() => ({}));
+  const e = await call('ears:state').catch(() => null);
+  const facts = { online: navigator.onLine !== false };
+  if (e?.on) {
+    if (e.status === 'nomic') facts.noDevice = true;
+    else if (!EARS_OK.includes(String(e.status)) && !e.busy) facts.ears = 'error:' + e.status;
+  }
+  return facts;
 }
 
 async function run(fix) {
   if (fix === 'ai_free') {
-    const res = await window.dev?.useProvider?.({ provider: 'pollinations' }).catch(() => null);
+    const res = await window.host?.useProvider?.({ provider: 'pollinations' }).catch(() => null);
     return Boolean(res?.ok);
   }
+  if (window.capriDesktop) return Boolean(fix === 'voice_on' && window.capriEarsOn?.());
   return Boolean(await call('doctor:fix', { id: fix }).catch(() => false));
 }
 
