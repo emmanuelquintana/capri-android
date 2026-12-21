@@ -1249,4 +1249,22 @@
     <string name="recap_top_button">あなたのリキャップ ›</string>
     <string name="assistant_consent">先にサーバーとモデルを保存してください。オンにすると呼びかけを認識後に音声を送信します。faster-whisper は自分のサーバー、whisper-1 は OpenAI、nova-2 は Deepgram を使います。</string>
     <string name="chat_voice_start_capri">音声で会話するにはCapriを起動してください。</string>
+
+    <!-- (1.17) Ajustes recomendados y voz al activar -->
+    <string name="rec_title">スマホに合わせた設定</string>
+    <string name="rec_how">スマホを確認しました。Capriを快適に動かすために、このスマホに最適な設定です。ここで変更できます。ただし一部をオフにすると、Capriが遅くなったり、固まったり、バッテリーを多く消費することがあります。手動で変更したい場合は設定画面にあります。</string>
+    <string name="rec_warn">この設定をオフにすると、このスマホではCapriが正常に動かないことがあります。</string>
+    <string name="rec_apply">適用</string>
+    <string name="rec_keep">このままにする</string>
+    <string name="rec_open_settings">設定を開く</string>
+    <string name="rec_applied">おすすめの設定を適用しました</string>
+    <string name="rec_perf_lite">パフォーマンス: 軽量モード</string>
+    <string name="rec_perf_ultra">パフォーマンス: 超軽量（アニメーションなし）</string>
+    <string name="rec_perf_auto">パフォーマンス: 自動</string>
+    <string name="rec_ears_parakeet">聞き取り: Parakeet（最も正確）</string>
+    <string name="rec_ears_whisper">聞き取り: Whisper Base（このスマホでより軽い）</string>
+    <string name="voice_dl_metered">モバイルデータ通信中です。Capriがよく聞き取れるように、約%1$d MBをダウンロードします。続けますか？</string>
+    <string name="voice_dl_continue">続ける</string>
+    <string name="voice_dl_start">聞き取りに必要なものをダウンロード中（%1$d MB）…</string>
+    <string name="voice_dl_fail">すべてをダウンロードできませんでした。接続を確認して、もう一度お試しください。</string>
 </resources>

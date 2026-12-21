@@ -1249,4 +1249,22 @@
     <string name="recap_top_button">Tổng kết của bạn ›</string>
     <string name="assistant_consent">Lưu máy chủ và mô hình trước khi bật. CapriAssistant gửi âm thanh sau khi nhận ra lời gọi. faster-whisper dùng máy chủ của bạn, whisper-1 dùng OpenAI và nova-2 dùng Deepgram.</string>
     <string name="chat_voice_start_capri">Bật Capri để trò chuyện bằng giọng nói.</string>
+
+    <!-- (1.17) Ajustes recomendados y voz al activar -->
+    <string name="rec_title">Cài đặt cho điện thoại của bạn</string>
+    <string name="rec_how">Capri đã kiểm tra điện thoại của bạn và đây là những cài đặt phù hợp nhất để Capri chạy mượt. Bạn có thể đổi ngay tại đây, nhưng nếu tắt một mục nào đó, Capri có thể chậm, đơ hoặc tốn pin. Khi muốn đổi thủ công, bạn tìm thấy trong Cài đặt.</string>
+    <string name="rec_warn">Nếu không bật cài đặt này, Capri có thể hoạt động không tốt trên điện thoại này.</string>
+    <string name="rec_apply">Áp dụng</string>
+    <string name="rec_keep">Giữ nguyên</string>
+    <string name="rec_open_settings">Đến Cài đặt</string>
+    <string name="rec_applied">Đã áp dụng cài đặt được đề xuất</string>
+    <string name="rec_perf_lite">Hiệu năng: chế độ nhẹ</string>
+    <string name="rec_perf_ultra">Hiệu năng: siêu nhẹ (tắt hoạt ảnh)</string>
+    <string name="rec_perf_auto">Hiệu năng: tự động</string>
+    <string name="rec_ears_parakeet">Nghe: Parakeet (chính xác nhất)</string>
+    <string name="rec_ears_whisper">Nghe: Whisper Base (nhẹ hơn cho điện thoại của bạn)</string>
+    <string name="voice_dl_metered">Bạn đang dùng dữ liệu di động. Capri sẽ tải khoảng %1$d MB để nghe bạn tốt hơn. Tiếp tục?</string>
+    <string name="voice_dl_continue">Tiếp tục</string>
+    <string name="voice_dl_start">Đang tải những gì cần thiết để nghe bạn (%1$d MB)…</string>
+    <string name="voice_dl_fail">Không tải được đầy đủ. Hãy kiểm tra kết nối và thử lại.</string>
 </resources>

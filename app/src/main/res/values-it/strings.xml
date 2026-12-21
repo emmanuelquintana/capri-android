@@ -1253,4 +1253,22 @@
     <string name="recap_top_button">Il tuo recap ›</string>
     <string name="assistant_consent">Salva prima server e modello. Se attivo, CapriAssistant invia l’audio dopo aver riconosciuto il richiamo. faster-whisper usa il tuo server, whisper-1 usa OpenAI e nova-2 usa Deepgram.</string>
     <string name="chat_voice_start_capri">Attiva Capri per parlare a voce.</string>
+
+    <!-- (1.17) Ajustes recomendados y voz al activar -->
+    <string name="rec_title">Impostazioni per il tuo telefono</string>
+    <string name="rec_how">Ho controllato il tuo telefono: queste sono le impostazioni più adatte per far funzionare Capri in modo fluido. Puoi cambiarle qui, ma se ne disattivi qualcuna Capri potrebbe rallentare, bloccarsi o consumare molta batteria. Per cambiarle a mano le trovi in Impostazioni.</string>
+    <string name="rec_warn">Senza questa impostazione Capri potrebbe funzionare male su questo telefono.</string>
+    <string name="rec_apply">Applica</string>
+    <string name="rec_keep">Lascia così</string>
+    <string name="rec_open_settings">Vai alle Impostazioni</string>
+    <string name="rec_applied">Impostazioni consigliate applicate</string>
+    <string name="rec_perf_lite">Prestazioni: modalità leggera</string>
+    <string name="rec_perf_ultra">Prestazioni: ultra leggera (senza animazioni)</string>
+    <string name="rec_perf_auto">Prestazioni: automatiche</string>
+    <string name="rec_ears_parakeet">Ascolto: Parakeet (il più preciso)</string>
+    <string name="rec_ears_whisper">Ascolto: Whisper Base (più leggero per il tuo telefono)</string>
+    <string name="voice_dl_metered">Sei con i dati mobili. Capri scaricherà circa %1$d MB per sentirti bene. Continuare?</string>
+    <string name="voice_dl_continue">Continua</string>
+    <string name="voice_dl_start">Scarico quello che serve per sentirti (%1$d MB)…</string>
+    <string name="voice_dl_fail">Non è stato possibile scaricare tutto. Controlla la connessione e riprova.</string>
 </resources>

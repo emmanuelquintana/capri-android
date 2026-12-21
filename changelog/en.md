@@ -13,6 +13,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - The chat microphone uses the same recognition as voice commands and works without always-on listening.
 - **Settings in 7 sections**, with the status of everything in view (permissions, AI, voice).
 - **New guided tour** that explains voice, AI keys and your account, step by step.
+- **Easier voice:** when you turn on the voice, Capri downloads everything it needs by itself and picks the best engine for your phone. When you install or update, it suggests the recommended settings so it doesn't run slow, and you can change them right there.
 
 ## 1.16.9
 

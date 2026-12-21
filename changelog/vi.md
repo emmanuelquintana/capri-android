@@ -13,6 +13,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Micrô trò chuyện dùng chung bộ nhận dạng với lệnh thoại mà không cần bật chế độ nghe liên tục.
 - **Cài đặt chia 7 mục**, trạng thái từng thứ hiện rõ.
 - **Hướng dẫn mới** giải thích giọng nói, khóa AI và tài khoản từng bước.
+- **Giọng nói dễ dùng hơn:** khi bật giọng nói, Capri tự tải mọi thứ cần thiết và chọn công cụ tốt nhất cho điện thoại của bạn. Khi cài đặt hoặc cập nhật, Capri đề xuất các cài đặt phù hợp để không bị chậm, và bạn có thể đổi ngay tại đó.
 
 ## 1.16.9
 

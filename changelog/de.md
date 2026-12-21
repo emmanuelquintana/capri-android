@@ -13,6 +13,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Das Chat-Mikrofon nutzt dieselbe Erkennung wie Sprachbefehle und funktioniert ohne dauerhaftes Zuhören.
 - **Einstellungen in 7 Bereichen**, mit sichtbarem Status.
 - **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
+- **Einfachere Stimme:** Wenn du die Stimme einschaltest, lädt Capri alles Nötige selbst herunter und wählt die beste Engine für dein Telefon. Beim Installieren oder Aktualisieren schlägt Capri die empfohlenen Einstellungen vor, damit sie nicht langsam läuft, und du kannst sie direkt dort ändern.
 
 ## 1.16.9
 

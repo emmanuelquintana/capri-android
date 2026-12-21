@@ -13,6 +13,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - O microfone do chat usa o mesmo reconhecimento dos comandos de voz e funciona sem escuta contínua.
 - **Ajustes em 7 seções**, com o estado de cada coisa à vista.
 - **Novo guia** que explica a voz, as chaves de IA e sua conta, passo a passo.
+- **Voz mais fácil:** ao ativar a voz, a Capri baixa sozinha tudo o que precisa e escolhe o melhor motor para o seu celular. Ao instalar ou atualizar, ela sugere os ajustes recomendados para não ficar lenta, e você pode mudá-los ali mesmo.
 
 ## 1.16.9
 

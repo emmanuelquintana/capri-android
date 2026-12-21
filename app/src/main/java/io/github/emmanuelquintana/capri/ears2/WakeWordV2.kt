@@ -588,4 +588,26 @@ object Ears2 {
         }
         step(0)
     }
+
+    /**
+     * (1.17) Voice on in one go: neural ears wanted, best engine for this phone, every missing pack (VAD, keyword,
+     * recognizer) downloaded on any network. [done] gets true when the three packs are ready, false otherwise.
+     * The app's own voice pack (Vosk, for the fallback ears) is fetched too, fire-and-forget.
+     */
+    fun enableAll(context: Context, done: (ok: Boolean) -> Unit) {
+        io.github.emmanuelquintana.capri.CapriSettings.set(context, "ears2", true)
+        settings(context).edit().remove("ears2Never").remove("ears2AskAfter").apply()
+        if (settings(context).getString("assistantAsr", null) == null) {
+            select(context, whisper = Recommended.forDevice(context).asr == ModelPacks.Id.WHISPER)
+        }
+        // fallback for phones where the neural ears fail: the app language's Vosk model, if it is not there yet
+        val lang = io.github.emmanuelquintana.capri.Lang.get(context).let {
+            if (it == "auto") java.util.Locale.getDefault().language else it.substringBefore('-')
+        }
+        if (lang in WakeWord.Models.NAMES && !WakeWord.Models.installed(context, lang)) {
+            WakeWord.Models.fetch(context, lang, anyNetwork = true)
+        }
+        if (ready(context)) return done(true)
+        download(context, anyNetwork = true, done = { done(ready(context)) })
+    }
 }
