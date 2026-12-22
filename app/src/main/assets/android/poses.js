@@ -75,8 +75,8 @@ export function poses({ cfg, wardrobe, community = null }) {
   });
   // her own drawing of the situation, or one of the community's (at random, her own among them when she has one)
   const variant = (name) => {
-    // (1.17) her own second and third drawing of the same moment (anims/<name>~b.png, ~c): the same situation, a little different each time
-    const own = [name, `${name}~b`, `${name}~c`].filter((k) => anims[k]);
+    // (1.17) her own second and third drawing of the same moment (anims/<name>-b.png, -c): the same situation, a little different each time
+    const own = [name, `${name}-b`, `${name}-c`].filter((k) => anims[k]);
     const mine = slotted[name] || [];
     if (!mine.length && own.length < 2) return name;
     const all = [...own, ...mine];
