@@ -470,6 +470,34 @@ object Agenda {
         return out
     }
 
+    // ---------- (1.17.0) Mi agenda: el calendario del teléfono, solo para leer ----------
+
+    /** Lo que hay en tu calendario entre `from` y `to` (ms): título, at, end, allDay; nunca uno que dijiste que no. Vacío salvo que
+     *  lo hayas encendido (Ajustes › Agenda). Solo lectura: ella nunca escribe ahí, y los títulos se quedan en este teléfono. */
+    fun eventsBetween(c: Context, from: Long, to: Long): JSONArray {
+        val out = JSONArray()
+        if (!calendarOn(c) || to <= from) return out
+        val uri = CalendarContract.Instances.CONTENT_URI.buildUpon().also {
+            ContentUris.appendId(it, from)
+            ContentUris.appendId(it, to)
+        }.build()
+        val cols = arrayOf(CalendarContract.Instances.TITLE, CalendarContract.Instances.BEGIN, CalendarContract.Instances.END,
+            CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.SELF_ATTENDEE_STATUS)
+        try {
+            c.contentResolver.query(uri, cols, "${CalendarContract.Instances.VISIBLE} = 1", null, null)?.use { q ->
+                while (q.moveToNext() && out.length() < 60) {
+                    if (q.getInt(4) == CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED) continue
+                    val title = (q.getString(0) ?: "").trim().take(80)
+                    if (title.isEmpty()) continue
+                    out.put(JSONObject().put("title", title).put("at", q.getLong(1)).put("end", q.getLong(2)).put("allDay", q.getInt(3) == 1))
+                }
+            }
+        } catch (e: Exception) {
+            Diag.add("W", "agenda: ${e.javaClass.simpleName}") // (no titles in her log)
+        }
+        return out
+    }
+
     // ---------- repeating reminders (1.17) ----------
 
     /** The first round of a repeating reminder strictly after `after`: `rep` as reminders-plus-core.js saves it

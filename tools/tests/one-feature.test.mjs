@@ -12,6 +12,7 @@ const mr = await m('mail-reply-core');
 const ha = await m('habits-words');
 const lc = await m('lists-core');
 const bl = await m('bills-core');
+const cal = await m('calendar-core');
 const { route } = await import('./route.mjs');
 
 const ROUTINES = [{ name: 'modo estudio', steps: ['abre spotify'] }, { name: 'study mode', steps: ['open spotify'] }];
@@ -39,6 +40,7 @@ const DETECT = {
   mailReply: (t) => mr.MAIL_REPLY_ASK.test(t),
   habits: (t) => ha.parse(t, HABITS, 'es'),
   lists: (t) => lc.parse(t, 'es'),
+  agenda: (t) => cal.parse(t, { now: FIXED_NOW, lang: 'es' }),
   reminderExtras: (t) => { if (!/^(?:capri[, ]+)?(?:recu[eé]rda|remind|rappelle|lembra|erinnere|ricordami|напомни|nhắc|リマインド)/iu.test(t)) return false; const x = rp.parseExtras(t); return x && (x.rep || x.insist); },
 };
 const who = (t) => Object.keys(DETECT).filter((k) => safe(() => DETECT[k](t)));
@@ -72,6 +74,8 @@ const ONE = [
   ['qué pagos fijos tengo', 'bills'], ['mis pagos fijos', 'bills'], ['cuándo cobran Netflix', 'bills'], ['quita el pago de Netflix', 'bills'],
   ['ya pagué la luz', 'bills'], ['Netflix ahora cuesta 249', 'bills'], ['avísame 3 días antes de la renta', 'bills'], ['abre mis pagos fijos', 'bills'],
   ['cuál es mi próximo pago', 'bills'], ['my fixed payments', 'bills'], ['what\'s due this week', 'bills'],
+  ['ponme dentista el jueves a las 5', 'agenda'], ['qué tengo mañana', 'agenda'], ['planea mi día', 'agenda'], ['cancela el dentista', 'agenda'],
+  ['agéndame una reunión el lunes a las 10', 'agenda'], ['what do I have on thursday', 'agenda'],
 ];
 for (const [said, only] of ONE) {
   test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));
@@ -93,7 +97,7 @@ test('la lista de comandos de siempre no la toma ninguna función nueva (salvo e
   assert.ok(rows.length > 100);
   const bad = [];
   for (const [, lang, said, kind] of rows) {
-    const got = who(said).filter((k) => !(kind === 'brief' && k === 'brief'));
+    const got = who(said).filter((k) => !(kind === 'brief' && k === 'brief') && !(kind === 'agenda' && k === 'agenda'));
     if (got.length) bad.push(`${lang}: ${said} → ${got.join(',')} (era ${kind})`);
   }
   assert.deepEqual(bad, []);

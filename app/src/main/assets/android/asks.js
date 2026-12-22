@@ -18,6 +18,7 @@ import { receiptAsk } from './receipt.js'; // (1.17.0) «foto del ticket»: what
 import { expenseAsk } from './expenses.js'; // (1.17.0) «gasté 120 en comida»: her expense book, all on the device
 import { placeAsk } from './place.js'; // (1.17.0) «guardé el pasaporte en el cajón», «¿dónde dejé…?»: where things are, on the device only
 import { listAsk } from './lists.js'; // (1.17) «agrega leche al súper», «¿qué me falta?»: your lists, on the device and in your account copy
+import { calendarAsk } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana», «planea mi día»: tu agenda, solo en este aparato
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
 import { parseMessage } from './phone-act-core.js';
@@ -185,6 +186,10 @@ export function extraAsk(text, lang) {
   // (1.17) your lists by voice: «agrega leche al súper», «¿qué me falta?», «ya compré la leche» (lists.js)
   const listed = listAsk(said, lang);
   if (listed) return listed;
+  // (1.17.0) tu agenda: «ponme dentista el jueves a las 5», «muévelo al viernes», «cancela…», «¿estoy libre…?», «planea mi día»
+  // (calendar.js; el mismo archivo en la PC). Va antes que las rutinas; la casa, la hora y la linterna se preguntan antes (listen.js)
+  const agenda = calendarAsk(said, lang);
+  if (agenda) return agenda;
   // (1.17.0) «manda esto a mi compu», «vincula mi compu» and the 24-letter code it shows: the link to your other device (link.js)
   const linked = linkAsk(said, lang);
   if (linked) return linked;

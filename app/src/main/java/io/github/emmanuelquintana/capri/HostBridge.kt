@@ -134,7 +134,7 @@ class HostBridge(private val service: CapriService) {
         "control:settings" -> runCatching {
             service.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess
-        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "places" || it == "habits" || it == "lists" || it == "bills") PageActivity.open(service, it) }
+        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "places" || it == "habits" || it == "lists" || it == "bills" || it == "calendar") PageActivity.open(service, it) }
         // (1.11.0) her sleep mode (Sleep.kt): "Capri, modo sueño / despiértame a las 7", and its state
         "sleep:start" -> Sleep.start(service, obj(args).optLong("alarm", 0L)).let { true }
         "sleep:stop" -> Sleep.stop(service) ?: JSONObject.NULL
@@ -143,6 +143,9 @@ class HostBridge(private val service: CapriService) {
         "focus:state" -> JSONObject().put("on", Agenda.focusing(service))
         // (1.17) what on your calendar just ended, for her follow-up questions (initiative.js); empty without the calendar switch
         "agenda:recent" -> Agenda.recentEvents(service)
+        // (1.17.0) Mi agenda y «qué tengo mañana»: el calendario del teléfono entre dos horas, solo para leer (calendar.js)
+        "calendar:between" -> obj(args).let { Agenda.eventsBetween(service, it.optLong("from"), it.optLong("to")) }
+        "calendar:state" -> JSONObject().put("on", Agenda.calendarOn(service))
         // (Zen.kt) "Capri, modo zen / modo concentración / focus mode": her focus mode, by a time or until it's turned off
         "zen:start" -> Zen.start(service, obj(args).optInt("minutes", 0)).let { true }
         "zen:stop" -> Zen.stop(service) ?: JSONObject.NULL

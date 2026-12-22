@@ -36,6 +36,7 @@ import { habits } from './habits.js'; // (1.17.0) your habits with streaks: «to
 import { initLists } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
 import { bills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
 import { addFixed } from './expenses.js'; // (1.17.0) a fixed payment that charged goes into the expense book (once)
+import { calendarMode } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «planea mi día», «Mi agenda»: tu agenda, solo en este aparato
 import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
@@ -2540,6 +2541,7 @@ ready.then(() => {
       setInterval(billsCheck, 30 * 60 * 1000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) billsCheck(); });
     }
+    window.dev.calendar = calendarMode({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) tu agenda: los recordatorios de tus eventos con hora, «qué tengo mañana» (calendar.js)
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

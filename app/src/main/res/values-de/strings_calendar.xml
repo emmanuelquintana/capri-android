@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_title">Meine Agenda</string>
+    <string name="p_calendar_how">Deine Termine und dein Kalender nach Tag, und plane deinen Tag.</string>
+</resources>
