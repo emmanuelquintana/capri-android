@@ -180,16 +180,16 @@ export function extraAsk(text, lang) {
   // (1.17.0) «gasté 120 en comida», «¿cuánto llevo este mes?», «pon mi límite en 3000»: understood here, never sent to an AI
   const spent = expenseAsk(said, lang);
   if (spent) return spent;
+  // (1.17.0) tu agenda: «ponme dentista el jueves a las 5», «muévelo al viernes», «cancela…», «¿estoy libre…?», «planea mi día»
+  // (calendar.js; el mismo archivo en la PC). Va antes que las rutinas; la casa, la hora y la linterna se preguntan antes (listen.js)
+  const agenda = calendarAsk(said, lang);
+  if (agenda) return agenda;
   // (1.17.0) "guardé el pasaporte en el cajón", "¿dónde dejé el pasaporte?": where things are (place.js), before her memory's "recuerda que…" (memory.js)
   const placed = placeAsk(said, lang);
   if (placed) return placed;
   // (1.17) your lists by voice: «agrega leche al súper», «¿qué me falta?», «ya compré la leche» (lists.js)
   const listed = listAsk(said, lang);
   if (listed) return listed;
-  // (1.17.0) tu agenda: «ponme dentista el jueves a las 5», «muévelo al viernes», «cancela…», «¿estoy libre…?», «planea mi día»
-  // (calendar.js; el mismo archivo en la PC). Va antes que las rutinas; la casa, la hora y la linterna se preguntan antes (listen.js)
-  const agenda = calendarAsk(said, lang);
-  if (agenda) return agenda;
   // (1.17.0) «manda esto a mi compu», «vincula mi compu» and the 24-letter code it shows: the link to your other device (link.js)
   const linked = linkAsk(said, lang);
   if (linked) return linked;

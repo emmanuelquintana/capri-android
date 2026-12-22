@@ -3,6 +3,7 @@
 // this device's chat history only, never in her AI's context nor in the account copy. The rules are in habits-core.js; the page
 // to see and edit them is habits.html. It is a help to keep your own count, not a medical device: it never gives health advice.
 import { readBook, emptyBook, makeHabit, logHabit, undoLast, summary, countOn, metOn, dayKey, TEMPLATES, MAX_HABITS, MAX_NAME } from './habits-core.js';
+import { lockedLine } from './lock.js'; // (1.17) the app lock
 import { parse, lineCreated, lineLog, lineAsk, lineNone, lineDeleteAsk, lineDeleted, lineUndo, lineOfferCreate, lineMax, lineExists } from './habits-words.js';
 import { yesNo } from './phone-act-core.js';
 
@@ -148,6 +149,7 @@ export function habits({ lang }) {
 
     /** A reminder of a habit was done («ya lo hice»): the habit counts it too. Her line goes to her panel, not to the chat. */
     logFromReminder(id) {
+      if (lockedLine()) return null; // (1.17) the app is locked: no streak shown or counted until it's opened
       const h = loadBook().habits.find((x) => x.id === id);
       if (!h) return null;
       const now = Date.now();
