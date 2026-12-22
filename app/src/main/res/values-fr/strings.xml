@@ -1340,4 +1340,16 @@
     <string name="missed_how">Capri garde les notifications reçues (en mémoire seulement, jamais sur disque, jamais celles des banques) pour que tu dises « qu’ai-je raté ? » ou entendes un résumé en quittant un jeu, l’examen ou le sommeil. Elle le rédige sur ton téléphone et dit lesquelles comptent. Nécessite l’accès aux notifications.</string>
     <string name="missed_ai">Laisser une IA le rédiger</string>
     <string name="missed_ai_how">Seulement si tu l’actives, une copie nettoyée (appli, expéditeur et court texte sans longs nombres) part vers l’IA que tu utilises déjà. Désactivé : rien ne quitte ton téléphone.</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">Lien avec ton PC</string>
+    <string name="link_got_file">%1$s t’a envoyé un fichier</string>
+    <string name="link_got_link">%1$s t’a envoyé un lien</string>
+    <string name="link_got_text">%1$s t’a envoyé un texte</string>
+    <string name="link_copied">Copié</string>
+    <string name="link_share_label">Envoyer à mon PC</string>
+    <string name="link_share_sending">Envoi vers ton PC…</string>
+    <string name="link_share_sent">Envoyé à %1$s</string>
+    <string name="link_share_notpaired">Associe d’abord ton PC : dis à Capri « associe mon PC ».</string>
+    <string name="link_share_notfound">Je n’ai pas trouvé ton PC sur ce Wi-Fi.</string>
+    <string name="link_share_failed">Impossible de l’envoyer.</string>
 </resources>

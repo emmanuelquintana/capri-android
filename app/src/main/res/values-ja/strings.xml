@@ -1325,4 +1325,16 @@
     <string name="missed_how">Capriは届いた通知を（メモリ内のみ、ディスクには保存せず、銀行のものは除いて）覚えておき、「何を見逃した？」と聞くと、またはゲーム・試験・睡眠のあとに要約を教えるよ。要約は端末内で作り、大事なものを伝えるよ。通知へのアクセスが必要。</string>
     <string name="missed_ai">AIに要約させる</string>
     <string name="missed_ai_how">オンにした場合のみ、整えたコピー（アプリ、送信者、長い数字を除いた短い本文）をいつものAIに送るよ。オフなら何も端末の外に出ない。</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">PCとのリンク</string>
+    <string name="link_got_file">%1$sからファイルが届いたよ</string>
+    <string name="link_got_link">%1$sからリンクが届いたよ</string>
+    <string name="link_got_text">%1$sからテキストが届いたよ</string>
+    <string name="link_copied">コピーしたよ</string>
+    <string name="link_share_label">PCに送る</string>
+    <string name="link_share_sending">PCに送信中…</string>
+    <string name="link_share_sent">%1$sに送ったよ</string>
+    <string name="link_share_notpaired">まずPCと連携してね。Capriに「PCと連携して」と言ってね。</string>
+    <string name="link_share_notfound">このWi-FiでPCが見つからなかったよ。</string>
+    <string name="link_share_failed">送れなかったよ。</string>
 </resources>

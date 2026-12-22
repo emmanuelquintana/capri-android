@@ -29,7 +29,7 @@ class HostBridge(private val service: CapriService) {
         // (1.14.0) a recording (up to a minute) and her eyes wait on the slow thread: the others don't queue behind them
         val lane = when {
             method.startsWith("look:") || method == "audio:record" -> slow
-            method.startsWith("music:") || method == "home:request" -> media
+            method.startsWith("music:") || method == "home:request" || method.startsWith("link:") -> media
             else -> worker
         }
         lane.execute {
@@ -126,6 +126,17 @@ class HostBridge(private val service: CapriService) {
         "recap:bump" -> obj(args).let { Recap.count(service, it.optString("k")) }
         // (1.16.0) several conversations (Conversations.kt): which one is open and which exist, read by her page at start
         "conv:state" -> Conversations.state(service)
+        // (1.17.0) «Capri, manda esto a mi compu»: pair, send, ask the PC for what it has for you, look for it on the Wi-Fi (Link.kt)
+        "link:state" -> Link.state(service)
+        "link:pair" -> JSONObject().put("name", Link.pair(service, obj(args).optString("code")))
+        "link:send" -> obj(args).let { a ->
+            val text = a.optString("text").trim()
+            val kind = if ((text.startsWith("http://") || text.startsWith("https://")) && text.none { it.isWhitespace() }) "link" else "text"
+            JSONObject().put("name", Link.send(service, kind, "", text.toByteArray()))
+        }
+        "link:forget" -> Link.unpair(service).let { true }
+        "link:ping" -> JSONObject().put("found", Link.ping(service))
+        "link:pull" -> JSONObject().put("got", Link.pull(service, force = true))
         "keys:seal" -> store.seal(obj(args).optString("value"))
         "keys:open" -> store.open(obj(args).optString("value"))
         // "Pegar" for her key box: what you copied (Android lets her read it while you type in her panel)

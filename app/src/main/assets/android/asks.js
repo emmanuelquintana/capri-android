@@ -15,6 +15,7 @@ import { messageAsk, confirmAsk, searchAsk } from './phone-act.js';
 import { confirmCall } from './call-confirm.js';
 import { expenseAsk } from './expenses.js'; // (1.17.0) «gasté 120 en comida»: her expense book, all on the device
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
+import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
 import { parseMessage } from './phone-act-core.js';
 
 const GAMES_ASK = /juguemos|jugar (?:algo|contigo|conmigo|ajedrez|buscaminas|cartas|al? (?:21|gato|ajedrez|buscaminas|blackjack|tres en raya|ping ?pong|piedra,? papel))|jugar (?:ping ?pong|piedra,? papel)|juega(?:s)? conmigo|quiero jugar (?:contigo|algo|ajedrez|buscaminas|cartas)|tus juegos|let'?s play|play (?:a game|with me|chess|minesweeper|cards|blackjack|tic.?tac.?toe|ping ?pong|rock,? paper)|your games|jouons|on joue|joue avec moi|jouer aux? (?:échecs|cartes|démineur|morpion)|vamos jogar|bora jogar|joga comigo|jogar (?:xadrez|cartas|campo minado|jogo da velha)|давай (?:сыграем|поиграем)|поиграй со мной|сыграем в/iu;
@@ -162,6 +163,9 @@ export function extraAsk(text, lang) {
   // (1.17.0) «gasté 120 en comida», «¿cuánto llevo este mes?», «pon mi límite en 3000»: understood here, never sent to an AI
   const spent = expenseAsk(said, lang);
   if (spent) return spent;
+  // (1.17.0) «manda esto a mi compu», «vincula mi compu» and the 24-letter code it shows: the link to your other device (link.js)
+  const linked = linkAsk(said, lang);
+  if (linked) return linked;
   const words = said.split(/\s+/).length;
   // (1.17.0) your own routines by name: "crea la rutina modo estudio: …", "modo estudio", "mis rutinas", "para" (routines.js)
   if (words <= 40) {

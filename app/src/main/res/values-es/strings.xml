@@ -1355,4 +1355,16 @@
     <string name="missed_how">Capri guarda los avisos que llegan (solo en memoria, nunca en disco, nunca los de bancos) para que digas «¿qué me perdí?» o te ofrezca un resumen al salir de un juego, del examen o de dormir. Lo redacta en tu teléfono y te dice cuáles importan. Necesita el acceso a notificaciones.</string>
     <string name="missed_ai">Que una IA lo redacte</string>
     <string name="missed_ai_how">Solo si lo activas, una copia limpia (app, quién escribe y un texto corto sin números largos) va a la IA que ya usas para redactar el resumen. Apagado: nada sale de tu teléfono.</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">Enlace con tu compu</string>
+    <string name="link_got_file">%1$s te mandó un archivo</string>
+    <string name="link_got_link">%1$s te mandó un enlace</string>
+    <string name="link_got_text">%1$s te mandó un texto</string>
+    <string name="link_copied">Copiado</string>
+    <string name="link_share_label">Enviar a mi compu</string>
+    <string name="link_share_sending">Enviando a tu compu…</string>
+    <string name="link_share_sent">Enviado a %1$s</string>
+    <string name="link_share_notpaired">Primero vincula tu compu: dile a Capri «vincula mi compu».</string>
+    <string name="link_share_notfound">No encontré tu compu en este Wi-Fi.</string>
+    <string name="link_share_failed">No pude enviarlo.</string>
 </resources>

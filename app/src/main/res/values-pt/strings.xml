@@ -1340,4 +1340,16 @@
     <string name="missed_how">A Capri guarda os avisos que chegam (só na memória, nunca no disco, nunca os de bancos) para você dizer «o que perdi?» ou ouvir um resumo ao sair de um jogo, da prova ou do sono. Ela escreve no seu celular e diz quais importam. Precisa do acesso às notificações.</string>
     <string name="missed_ai">Deixar uma IA redigir</string>
     <string name="missed_ai_how">Só se você ativar, uma cópia limpa (app, quem escreve e um texto curto sem números longos) vai para a IA que você já usa. Desligado: nada sai do seu celular.</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">Link com seu PC</string>
+    <string name="link_got_file">%1$s te mandou um arquivo</string>
+    <string name="link_got_link">%1$s te mandou um link</string>
+    <string name="link_got_text">%1$s te mandou um texto</string>
+    <string name="link_copied">Copiado</string>
+    <string name="link_share_label">Enviar ao meu PC</string>
+    <string name="link_share_sending">Enviando ao seu PC…</string>
+    <string name="link_share_sent">Enviado para %1$s</string>
+    <string name="link_share_notpaired">Vincule seu PC primeiro: diga à Capri «vincula meu PC».</string>
+    <string name="link_share_notfound">Não achei seu PC neste Wi-Fi.</string>
+    <string name="link_share_failed">Não consegui enviar.</string>
 </resources>

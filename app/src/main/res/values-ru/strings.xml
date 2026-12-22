@@ -1347,4 +1347,16 @@
     <string name="missed_how">Capri хранит поступившие уведомления (только в памяти, никогда на диске и никогда от банков), чтобы ты мог спросить «что я пропустил?» или получить сводку после игры, экзамена или сна. Она пишется на телефоне и говорит, какие важны. Нужен доступ к уведомлениям.</string>
     <string name="missed_ai">Пусть ИИ напишет сводку</string>
     <string name="missed_ai_how">Только если включишь: очищенная копия (приложение, отправитель, короткий текст без длинных чисел) уйдёт ИИ, которым ты уже пользуешься. Выключено: ничего не покидает телефон.</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">Связь с компьютером</string>
+    <string name="link_got_file">%1$s прислал файл</string>
+    <string name="link_got_link">%1$s прислал ссылку</string>
+    <string name="link_got_text">%1$s прислал текст</string>
+    <string name="link_copied">Скопировано</string>
+    <string name="link_share_label">Отправить на мой компьютер</string>
+    <string name="link_share_sending">Отправляю на компьютер…</string>
+    <string name="link_share_sent">Отправлено на %1$s</string>
+    <string name="link_share_notpaired">Сначала свяжи компьютер: скажи Capri «свяжи мой компьютер».</string>
+    <string name="link_share_notfound">Не нашла компьютер в этом Wi-Fi.</string>
+    <string name="link_share_failed">Не удалось отправить.</string>
 </resources>

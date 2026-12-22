@@ -1329,4 +1329,16 @@
     <string name="missed_how">Capri behält eingehende Meldungen (nur im Speicher, nie auf dem Datenträger, nie von Banken), damit du „Was habe ich verpasst?“ sagen kannst oder nach einem Spiel, der Prüfung oder dem Schlaf eine Zusammenfassung bekommst. Sie entsteht auf deinem Handy und sagt, welche wichtig sind. Braucht Zugriff auf Benachrichtigungen.</string>
     <string name="missed_ai">Eine KI formulieren lassen</string>
     <string name="missed_ai_how">Nur wenn du das einschaltest, geht eine bereinigte Kopie (App, Absender und kurzer Text ohne lange Zahlen) an die KI, die du schon nutzt. Aus: nichts verlässt dein Handy.</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">Verbindung zum PC</string>
+    <string name="link_got_file">%1$s hat dir eine Datei geschickt</string>
+    <string name="link_got_link">%1$s hat dir einen Link geschickt</string>
+    <string name="link_got_text">%1$s hat dir einen Text geschickt</string>
+    <string name="link_copied">Kopiert</string>
+    <string name="link_share_label">An meinen PC senden</string>
+    <string name="link_share_sending">Wird an deinen PC gesendet…</string>
+    <string name="link_share_sent">An %1$s gesendet</string>
+    <string name="link_share_notpaired">Koppel zuerst deinen PC: sag Capri „koppel meinen PC“.</string>
+    <string name="link_share_notfound">Ich habe deinen PC in diesem WLAN nicht gefunden.</string>
+    <string name="link_share_failed">Senden fehlgeschlagen.</string>
 </resources>

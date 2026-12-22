@@ -162,6 +162,26 @@
             android:noHistory="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
+        <!-- (1.17.0) Compartir → Enviar a mi compu: any app's photo, file, link or text to your paired PC (Link.kt). Off until a PC is
+             paired: Link.refreshShareEntry turns it on and off, so with no PC it isn't in the share sheet at all -->
+        <activity
+            android:name=".LinkShareActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:label="@string/link_share_label"
+            android:icon="@mipmap/ic_launcher"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".LinkCopyReceiver"
+            android:exported="false" />
+
         <!-- Compartir → Capri: a picture, a video or a text from any app, to her chat -->
         <activity
             android:name=".ShareActivity"

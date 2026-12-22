@@ -1356,4 +1356,16 @@
     <string name="missed_how">Capri keeps the notices that arrive (only in memory, never on disk, never from banks) so you can say “what did I miss?” or hear a summary when you leave a game, the exam or sleep. She writes it on your phone and tells you which ones matter. Needs notification access.</string>
     <string name="missed_ai">Let an AI write it</string>
     <string name="missed_ai_how">Only if you turn this on, a cleaned copy (app, who it is from and a short text without long numbers) goes to the AI you already use, to word the summary. Off: nothing leaves your phone.</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">Capri link (PC)</string>
+    <string name="link_got_file">%1$s sent you a file</string>
+    <string name="link_got_link">%1$s sent you a link</string>
+    <string name="link_got_text">%1$s sent you a text</string>
+    <string name="link_copied">Copied</string>
+    <string name="link_share_label">Send to my PC</string>
+    <string name="link_share_sending">Sending to your PC…</string>
+    <string name="link_share_sent">Sent to %1$s</string>
+    <string name="link_share_notpaired">Pair your PC first: tell Capri “pair my PC”.</string>
+    <string name="link_share_notfound">Couldn’t find your PC on this Wi-Fi.</string>
+    <string name="link_share_failed">Couldn’t send it.</string>
 </resources>

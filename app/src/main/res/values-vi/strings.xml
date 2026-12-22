@@ -1325,4 +1325,16 @@
     <string name="missed_how">Capri giữ các thông báo đến (chỉ trong bộ nhớ, không bao giờ lên ổ đĩa, không bao giờ của ngân hàng) để bạn nói «mình đã bỏ lỡ gì?» hoặc nghe tóm tắt khi rời trò chơi, bài kiểm tra hay giấc ngủ. Cô viết ngay trên điện thoại và nói cái nào quan trọng. Cần quyền truy cập thông báo.</string>
     <string name="missed_ai">Để AI viết tóm tắt</string>
     <string name="missed_ai_how">Chỉ khi bạn bật, một bản đã làm sạch (ứng dụng, người gửi và đoạn ngắn không có số dài) được gửi cho AI bạn đang dùng. Tắt: không gì rời khỏi điện thoại.</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">Liên kết với máy tính</string>
+    <string name="link_got_file">%1$s đã gửi một tệp</string>
+    <string name="link_got_link">%1$s đã gửi một liên kết</string>
+    <string name="link_got_text">%1$s đã gửi một đoạn văn bản</string>
+    <string name="link_copied">Đã sao chép</string>
+    <string name="link_share_label">Gửi sang máy tính</string>
+    <string name="link_share_sending">Đang gửi sang máy tính…</string>
+    <string name="link_share_sent">Đã gửi tới %1$s</string>
+    <string name="link_share_notpaired">Hãy liên kết máy tính trước: nói với Capri «liên kết máy tính».</string>
+    <string name="link_share_notfound">Không thấy máy tính trong Wi-Fi này.</string>
+    <string name="link_share_failed">Không gửi được.</string>
 </resources>
