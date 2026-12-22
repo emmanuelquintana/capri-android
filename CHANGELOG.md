@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Más accesible:** los botones tienen nombre para los lectores de pantalla (TalkBack), los interruptores dicen su nombre y si están activados, y las pantallas de Capri respetan el tamaño de letra y «quitar animaciones» de tu teléfono. Además, la lista de widgets queda más corta: Capri, Tu día y Pomodoro; si ya tenías otro puesto, sigue funcionando.
 - **Cobalto, un RPG cyberpunk nuevo** en Juegos: guía a Capri por 5 pisos de neón, elige tus ataques (corte, hackeo, escudo, sobrecarga) viendo qué prepara cada enemigo, mejora a Capri entre pisos y vence a ORÁCULO-0. Con música propia.
 - **Modo llamada:** di «Capri, llámame» y hablan como en una llamada real: te escucha sin parar, tiene iniciativa cuando te quedas callado, no repite las mismas frases y la cuelgas con «cuelga» o «adiós».
 - **«Capri, revísate»:** ella prueba su micrófono, sus permisos, el internet y su IA, te dice en palabras simples qué falla y lo arregla con tu «sí». También tienes el botón «Revisar a Capri» en Inicio.

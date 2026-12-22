@@ -1277,6 +1277,11 @@
     <string name="conv_delete_ask">Supprimer « %1$s » ? Ce qui s’y est dit et ce qu’elle en retient seront effacés. Impossible d’annuler.</string>
     <string name="conv_save">Enregistrer</string>
     <string name="conv_busy">Attends d’abord sa réponse.</string>
+    <string name="perm_bank_title">Me mettre de côté avec les apps bancaires</string>
+    <string name="perm_bank_why">Des banques comme Nu refusent de s’ouvrir si une app a l’Accessibilité ou l’accès aux notifications activés. Je les coupe pendant que ta banque est ouverte et je les rallume en la quittant, sans que tu aies à me désinstaller. Sans ordinateur : utilise l’app gratuite Shizuku, lancée depuis ton téléphone via le « Débogage sans fil » d’Android. Nécessite l’« Accès à l’utilisation ».</string>
+    <string name="perm_bank_install">Installe Shizuku (gratuit), lance-le avec le « Débogage sans fil » en suivant ses étapes, puis reviens et touche à nouveau.</string>
+    <string name="perm_bank_start">Ouvre Shizuku et démarre-le (« Démarrer via le débogage sans fil »), puis reviens et touche à nouveau.</string>
+    <string name="perm_bank_ask">Accepte la demande de Shizuku. Si rien ne change, touche à nouveau.</string>
     <string name="player_ytm_signin">Se connecter avec Google</string>
     <string name="player_ytm_manual">Ou connecte avec ton propre Client ID Google (manuel) :</string>
     <string name="player_ytm_signed">YouTube Music connecté</string>

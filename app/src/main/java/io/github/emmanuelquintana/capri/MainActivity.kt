@@ -188,12 +188,34 @@ class MainActivity : Activity() {
         val thumb = View(this)
         track.addView(thumb, FrameLayout.LayoutParams(ui.dpi(20), ui.dpi(20), Gravity.START or Gravity.CENTER_VERTICAL).apply { leftMargin = ui.dpi(3) })
         row.addView(track, LinearLayout.LayoutParams(ui.dpi(46), ui.dpi(26)))
+        // (1.17, accesibilidad) a screen reader hears a switch with its name and state ("Voz de Capri, interruptor, activado"), not
+        // just "On": the name is the nearest text beside the row (its label sits next to it, in the row or the card above)
+        row.accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = "android.widget.Switch"
+                info.isCheckable = true
+                info.isChecked = (current() as? Boolean) == true
+                var v: View = host
+                var name = ""
+                for (up in 0 until 3) {
+                    val parent = v.parent as? ViewGroup ?: break
+                    for (i in 0 until parent.childCount) {
+                        val kid = parent.getChildAt(i)
+                        if (kid === v) break
+                        if (kid is TextView && kid.text.isNotBlank()) name = kid.text.toString()
+                    }
+                    if (name.isNotEmpty()) break
+                    v = parent
+                }
+                if (name.isNotEmpty()) info.text = name
+            }
+        }
         var shown: Boolean? = null // the state last drawn (null: not drawn yet, so the thumb is set, not glided)
         val redraw = {
             val on = (current() as? Boolean) == true
             word.text = getString(if (on) R.string.on else R.string.off).uppercase()
             word.setTextColor(if (on) Hud.GREEN else Hud.PAPER_3)
-            row.contentDescription = getString(if (on) R.string.on else R.string.off)
             val track2 = android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.RECTANGLE
                 cornerRadius = ui.dp(13f)
@@ -217,6 +239,7 @@ class MainActivity : Activity() {
                 val glide: android.animation.TimeInterpolator =
                     if (ui.motionLevel == 2) Ui.SPRING_SOFT else android.view.animation.LinearInterpolator()
                 thumb.animate().translationX(target).setDuration(180).setInterpolator(glide).start()
+                row.announceForAccessibility(word.text)
             }
             shown = on
         }
@@ -463,6 +486,7 @@ class MainActivity : Activity() {
                     super.onInitializeAccessibilityNodeInfo(host, info)
                     info.isClickable = true
                     info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
+                    info.isSelected = barOf(current) == i // (1.17) a screen reader says which one is open
                 }
 
                 override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
@@ -470,7 +494,7 @@ class MainActivity : Activity() {
                     return super.performAccessibilityAction(host, action, args)
                 }
             }
-            btn.addView(View(this).apply { background = icon }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply {
+            btn.addView(View(this).apply { background = icon; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply {
                 gravity = Gravity.CENTER_HORIZONTAL
             })
             // (1.17) the label is always shown (the bar used to show only the chosen one's name)
@@ -4847,7 +4871,7 @@ class MainActivity : Activity() {
         }
         // (1.15.0) the right side is the campanita's (the field stops before it)
         searchBar = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(64), ui.dpi(4)) }
-        searchBar.addView(ui.iconText("search", Hud.YELLOW, 22f).apply { setPadding(0, 0, ui.dpi(10), 0) })
+        searchBar.addView(ui.iconText("search", Hud.YELLOW, 22f).apply { setPadding(0, 0, ui.dpi(10), 0); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
         searchBar.addView(searchField, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         searchBar.addView(clear)
         searchList = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(10), ui.dpi(20), ui.dpi(110)) }

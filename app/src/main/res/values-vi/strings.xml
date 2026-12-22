@@ -1262,6 +1262,11 @@
     <string name="conv_delete_ask">Xóa “%1$s”? Mọi điều đã nói trong đó và những gì cô ấy nhớ về nó sẽ bị xóa. Không thể hoàn tác.</string>
     <string name="conv_save">Lưu</string>
     <string name="conv_busy">Hãy chờ cô ấy trả lời đã.</string>
+    <string name="perm_bank_title">Nhường chỗ cho ứng dụng ngân hàng</string>
+    <string name="perm_bank_why">Các ngân hàng như Nu không mở được nếu một ứng dụng đang bật Trợ năng hoặc quyền truy cập thông báo. Mình tắt chúng khi ngân hàng của bạn đang mở và bật lại khi bạn thoát, nên bạn không cần gỡ mình. Không cần máy tính: dùng ứng dụng miễn phí Shizuku, khởi động ngay từ điện thoại bằng “Gỡ lỗi không dây” của Android. Cần “Quyền truy cập sử dụng”.</string>
+    <string name="perm_bank_install">Cài Shizuku (miễn phí), khởi động bằng “Gỡ lỗi không dây” theo các bước của nó, rồi quay lại và chạm lần nữa.</string>
+    <string name="perm_bank_start">Mở Shizuku và khởi động (“Bắt đầu qua gỡ lỗi không dây”), rồi quay lại và chạm lần nữa.</string>
+    <string name="perm_bank_ask">Chấp nhận thông báo của Shizuku. Nếu không có gì thay đổi, hãy chạm lần nữa.</string>
     <string name="player_ytm_signin">Đăng nhập bằng Google</string>
     <string name="player_ytm_manual">Hoặc kết nối bằng Client ID Google của bạn (thủ công):</string>
     <string name="player_ytm_signed">Đã kết nối YouTube Music</string>

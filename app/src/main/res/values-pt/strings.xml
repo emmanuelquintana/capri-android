@@ -1277,6 +1277,11 @@
     <string name="conv_delete_ask">Apagar “%1$s”? O que foi dito nela e o que ela lembra dessa conversa serão apagados. Não dá para desfazer.</string>
     <string name="conv_save">Salvar</string>
     <string name="conv_busy">Espere a resposta dela primeiro.</string>
+    <string name="perm_bank_title">Sair da frente dos apps de banco</string>
+    <string name="perm_bank_why">Bancos como o Nu não abrem se um app tem Acessibilidade ou acesso às notificações ativos. Com isso eu desligo essas opções enquanto seu banco está aberto e volto a ligá-las quando você sai, então você nunca precisa me desinstalar. Sem computador: usa o app grátis Shizuku, iniciado pelo celular com a «Depuração sem fio» do Android. Precisa de «Acesso de uso».</string>
+    <string name="perm_bank_install">Instale o Shizuku (grátis), inicie-o com a «Depuração sem fio» seguindo os passos dele, volte e toque de novo.</string>
+    <string name="perm_bank_start">Abra o Shizuku e inicie-o («Iniciar por depuração sem fio»), depois volte e toque de novo.</string>
+    <string name="perm_bank_ask">Aceite o aviso do Shizuku. Se nada mudar, toque de novo.</string>
     <string name="player_ytm_signin">Entrar com o Google</string>
     <string name="player_ytm_manual">Ou conecte com o seu próprio Client ID do Google (manual):</string>
     <string name="player_ytm_signed">YouTube Music conectado</string>

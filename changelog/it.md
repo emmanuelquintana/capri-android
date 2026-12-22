@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Più accessibile:** i pulsanti hanno un nome per gli screen reader (TalkBack), gli interruttori dicono il loro nome e se sono attivi, e le schermate di Capri rispettano la dimensione del testo e «rimuovi animazioni» del telefono. Anche l’elenco dei widget è più corto: Capri, La tua giornata e Pomodoro; quelli già messi continuano a funzionare.
 - **Cobalto, un nuovo RPG cyberpunk** nei Giochi: guida Capri per 5 piani di neon, scegli le mosse (fendente, hack, scudo, sovraccarico) vedendo cosa prepara ogni nemico, potenzia Capri tra i piani e sconfiggi ORACOLO-0. Con musica propria.
 - **Modalità chiamata:** di' «Capri, chiamami» e parlate come in una vera chiamata: ascolta di continuo, prende l'iniziativa quando taci, non ripete le stesse frasi e chiudi con «riaggancia» o «ciao».
 - **«Capri, controllati»:** lei prova microfono, permessi, internet e IA, ti dice in parole semplici cosa non va e lo sistema con il tuo «sì». C’è anche il pulsante «Controlla Capri» nella Home.

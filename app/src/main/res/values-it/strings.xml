@@ -1266,6 +1266,11 @@
     <string name="conv_delete_ask">Eliminare «%1$s»? Ciò che è stato detto e ciò che lei ricorda di quella conversazione verranno cancellati. Non si può annullare.</string>
     <string name="conv_save">Salva</string>
     <string name="conv_busy">Aspetta prima la sua risposta.</string>
+    <string name="perm_bank_title">Farmi da parte con le app bancarie</string>
+    <string name="perm_bank_why">Banche come Nu non si aprono se un’app ha Accessibilità o accesso alle notifiche attivi. Li spengo mentre la tua banca è aperta e li riaccendo quando esci, così non devi mai disinstallarmi. Senza computer: usa l’app gratuita Shizuku, avviata dal telefono con il «Debug wireless» di Android. Richiede l’«Accesso all’utilizzo».</string>
+    <string name="perm_bank_install">Installa Shizuku (gratis), avvialo con il «Debug wireless» seguendo i suoi passaggi, poi torna e tocca di nuovo.</string>
+    <string name="perm_bank_start">Apri Shizuku e avvialo («Avvia tramite debug wireless»), poi torna e tocca di nuovo.</string>
+    <string name="perm_bank_ask">Accetta la richiesta di Shizuku. Se non cambia nulla, tocca di nuovo.</string>
     <string name="player_ytm_signin">Accedi con Google</string>
     <string name="player_ytm_manual">Oppure collega con il tuo Client ID Google (manuale):</string>
     <string name="player_ytm_signed">YouTube Music collegato</string>

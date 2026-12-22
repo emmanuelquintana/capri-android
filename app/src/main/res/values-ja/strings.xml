@@ -1262,6 +1262,11 @@
     <string name="conv_delete_ask">「%1$s」を削除する?その中の発言と、彼女がそれについて覚えていることが消えます。元に戻せません。</string>
     <string name="conv_save">保存</string>
     <string name="conv_busy">先に彼女の返事を待ってね。</string>
+    <string name="perm_bank_title">銀行アプリのときは身を引く</string>
+    <string name="perm_bank_why">Nu などの銀行は、アプリがユーザー補助や通知へのアクセスを有効にしていると開けません。銀行アプリを開いている間はそれらをオフにし、閉じたら戻すので、アンインストールは不要です。パソコン不要：無料アプリ Shizuku を、Android の「ワイヤレスデバッグ」でスマホだけで起動して使います。「使用状況へのアクセス」が必要です。</string>
+    <string name="perm_bank_install">Shizuku（無料）をインストールし、手順に従って「ワイヤレスデバッグ」で起動してから戻り、もう一度タップしてください。</string>
+    <string name="perm_bank_start">Shizuku を開いて起動（「ワイヤレスデバッグで開始」）し、戻ってもう一度タップしてください。</string>
+    <string name="perm_bank_ask">Shizuku の確認を許可してください。変わらなければもう一度タップしてください。</string>
     <string name="player_ytm_signin">Googleでログイン</string>
     <string name="player_ytm_manual">または自分のGoogleクライアントIDで接続（手動）：</string>
     <string name="player_ytm_signed">YouTube Musicに接続しました</string>

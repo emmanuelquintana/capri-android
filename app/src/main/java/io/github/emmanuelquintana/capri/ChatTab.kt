@@ -112,7 +112,8 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         // big «+» and the «⋯», and under it the AI, each as wide as the screen
         val chips = ui.col().apply { setPadding(ui.dpi(20), 0, ui.dpi(20), ui.dpi(10)) }
         val line1 = ui.row().apply { gravity = Gravity.CENTER_VERTICAL }
-        line1.addView(convChip, LinearLayout.LayoutParams(0, ui.dpi(48), 1f).apply { rightMargin = ui.dpi(8) })
+        convChip.minimumHeight = ui.dpi(48) // (1.17, accesibilidad) grows with the text size instead of cutting it
+        line1.addView(convChip, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(8) })
         convChip.gravity = Gravity.CENTER_VERTICAL
         line1.addView(newConv, LinearLayout.LayoutParams(ui.dpi(52), ui.dpi(52)).apply { rightMargin = ui.dpi(8) })
         val more = ui.iconText("more", Hud.YELLOW, 20f).apply {
@@ -123,11 +124,12 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             ui.pressRow(this)
             setOnClickListener { showMore() }
         }
-        line1.addView(more, LinearLayout.LayoutParams(ui.dpi(40), ui.dpi(40)))
+        line1.addView(more, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(48)))
         chips.addView(line1, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         aiChip.maxWidth = Int.MAX_VALUE
         aiChip.gravity = Gravity.CENTER_VERTICAL
-        chips.addView(aiChip, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(40)).apply { topMargin = ui.dpi(8) })
+        aiChip.minimumHeight = ui.dpi(44)
+        chips.addView(aiChip, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = ui.dpi(8) })
         root.addView(chips, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         showConv()
         root.addView(View(a).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
