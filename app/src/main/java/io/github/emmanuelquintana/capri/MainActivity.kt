@@ -6135,6 +6135,8 @@ class MainActivity : Activity() {
             addView(ui.label(getString(R.string.support_title), Hud.YELLOW))
             addView(ui.text(getString(R.string.support_text), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(ui.button(getString(R.string.support_paypal) + " ↗", Ui.Kind.MAIN) { never(); dialog.dismiss(); openLink(PAYPAL) }, ui.block(12))
+            addView(ui.button("Buy Me a Coffee ↗", Ui.Kind.LINE) { never(); dialog.dismiss(); openLink(COFFEE) }, ui.block(8)) // (brand names, same in every language)
+            addView(ui.button("Patreon ↗", Ui.Kind.LINE) { never(); dialog.dismiss(); openLink(PATREON) }, ui.block(8))
             if (!asked) addView(ui.button(getString(R.string.support_never), Ui.Kind.GREEN) { never(); dialog.dismiss() }.apply { textSize = 17f }, ui.block(10)) // (in big letters)
             addView(ui.button(getString(R.string.community_later), Ui.Kind.LINE) { dialog.dismiss() }, ui.block(8))
         }
@@ -6251,6 +6253,8 @@ class MainActivity : Activity() {
         private const val X = "https://x.com/kiritor23"
         private const val DISCORD = "https://discord.gg/AeS7ccArY"
         private const val PAYPAL = "https://paypal.me/Joseemmanuelq"
+        private const val COFFEE = "https://buymeacoffee.com/capri_emma"
+        private const val PATREON = "https://www.patreon.com/cw/capriapp"
     }
 
     /** Download it and hand it to Android's installer (after letting Capri install apps, once). */

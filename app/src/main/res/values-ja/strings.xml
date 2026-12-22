@@ -468,7 +468,7 @@
     <string name="control_service_desc">頼んだときだけ、カプリが頼んだことをします：戻る、ホーム、通知や最近のアプリを開く、スクロール、名前でボタンをタップ、今いる入力欄に入力。そのときだけ前面のアプリを読んで名前の付いたものを探し、何も保存しません。銀行や支払いアプリでは操作せず、パスワードは入力せず、ロック画面では何もしません。</string>
     <string name="control_service_summary">頼まれたらカプリが戻る・スクロール・タップ・入力をします</string>
     <string name="support_title">カプリを応援する？</string>
-    <string name="support_text">カプリは無料で、広告もアカウントもなく、わたしひとりで作っています。気に入ってくれて余裕があれば、PayPalでの寄付が改善を続ける助けになります。なくても大丈夫：カプリはまったく同じままです。</string>
+    <string name="support_text">カプリは無料で、広告もアカウントもなく、わたしひとりで作っています。気に入ってくれて余裕があれば、寄付が改善を続ける助けになります。なくても大丈夫：カプリはまったく同じままです。</string>
     <string name="support_paypal">PayPalで応援</string>
     <string name="support_never">今後表示しない</string>
     <string name="tab_chat">チャット</string>

@@ -469,7 +469,7 @@
     <string name="control_service_desc">Lässt Capri tun, worum du sie bittest, nur wenn du bittest: zurückgehen, zum Startbildschirm, Benachrichtigungen oder letzte Apps öffnen, scrollen, einen Knopf über seinen Namen antippen oder in das aktuelle Feld schreiben. Sie liest die App im Vordergrund nur in dem Moment, um das Genannte zu finden, und behält nichts. Sie handelt nie in Banking- oder Bezahl-Apps, tippt nie in Passwörter und macht nichts auf dem Sperrbildschirm.</string>
     <string name="control_service_summary">Capri geht zurück, scrollt, tippt und schreibt, wenn du sie bittest</string>
     <string name="support_title">Willst du Capri unterstützen?</string>
-    <string name="support_text">Capri ist kostenlos, ohne Werbung und ohne Konto, und ich mache sie allein. Wenn du sie magst und kannst, hilft mir eine Spende über PayPal, sie weiter zu verbessern. Wenn nicht, kein Problem: Sie bleibt genau gleich.</string>
+    <string name="support_text">Capri ist kostenlos, ohne Werbung und ohne Konto, und ich mache sie allein. Wenn du sie magst und kannst, hilft mir eine Spende, sie weiter zu verbessern. Wenn nicht, kein Problem: Sie bleibt genau gleich.</string>
     <string name="support_paypal">Über PayPal unterstützen</string>
     <string name="support_never">Nicht mehr anzeigen</string>
     <string name="tab_chat">Chat</string>
