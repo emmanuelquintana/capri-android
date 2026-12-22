@@ -78,3 +78,8 @@ test('a send order reaches the existing message flow (who and app), the body is 
     assert.ok(p, said); assert.equal(p.who, who, said); assert.equal(p.app, app, said);
   }
 });
+
+test('«escríbelo aquí» (PC) is its own word', () => {
+  for (const s of ['escríbelo aquí', 'pégalo', 'paste it', 'type it here', 'cole aqui', 'вставь', 'füge es ein']) assert.equal(control(s, 'ready'), 'paste', s);
+  assert.equal(control('escríbelo aquí', 'listening'), null);
+});

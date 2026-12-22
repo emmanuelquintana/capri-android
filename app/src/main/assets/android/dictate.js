@@ -15,6 +15,7 @@ const T = {
   es: {
     listen: 'Te escucho. Habla con calma, hago pausas largas. Di «listo» cuando termines.', ready: 'Así quedó tu mensaje. Cámbialo con los botones o dime «más corto», «más formal»…', working: 'Puliendo tu mensaje…',
     done: 'Listo', cancel: 'Cancelar', copy: 'Copiar', copied: 'Copiado', share: 'Compartir', more: 'Seguir dictando', close: 'Cerrar',
+    paste: 'Escribir en la ventana', pasted: 'Escrito', pasteBlocked: 'Ahí no escribo: parece un campo de contraseña, un banco o un pago.', pasteFail: 'No pude escribir ahí. Haz clic en el campo donde va el mensaje y pídemelo otra vez.',
     tones: { asis: 'Tal cual', clean: 'Pulido', formal: 'Formal', short: 'Corto', friendly: 'Amigable' },
     noai: 'Sin IA conectada: te dejé lo que dijiste, solo ordenado. Para cambiar el tono conecta una en Ajustes › Su IA.', noaiTone: 'Sin IA no puedo cambiar el tono; te dejé lo que dijiste, ordenado.', rejected: 'Mi IA cambió datos de tu mensaje, así que lo dejé como dijiste, ordenado.',
     empty: 'No oí nada para dictar. Cuando quieras, di «dicta un mensaje».', nomic: 'No puedo abrir el micrófono ahora (¿otra app lo usa, una llamada o el modo llamada?). En el chat escribe «dicta: » y tu mensaje, y lo pulo igual.', ended: 'La escucha terminó por inactividad. Lo que dijiste sigue aquí.',
@@ -23,6 +24,7 @@ const T = {
   en: {
     listen: 'I’m listening. Take your time, I wait through long pauses. Say “done” when you finish.', ready: 'Here’s your message. Change it with the buttons or say “shorter”, “more formal”…', working: 'Polishing your message…',
     done: 'Done', cancel: 'Cancel', copy: 'Copy', copied: 'Copied', share: 'Share', more: 'Keep dictating', close: 'Close',
+    paste: 'Type in the window', pasted: 'Typed', pasteBlocked: 'I won’t type there: it looks like a password field, a bank or a payment.', pasteFail: 'I couldn’t type there. Click the field where the message goes and ask me again.',
     tones: { asis: 'As is', clean: 'Polished', formal: 'Formal', short: 'Short', friendly: 'Friendly' },
     noai: 'No AI connected: I left what you said, just tidied. To change the tone connect one in Settings › Her AI.', noaiTone: 'Without an AI I can’t change the tone; I left what you said, tidied.', rejected: 'My AI changed details of your message, so I left it as you said it, tidied.',
     empty: 'I didn’t hear anything to dictate. Whenever you want, say “dictate a message”.', nomic: 'I can’t open the microphone now (another app, a call or call mode?). In the chat type “dictate: ” and your message and I’ll polish it anyway.', ended: 'Listening stopped after a while of quiet. What you said is still here.',
@@ -31,6 +33,7 @@ const T = {
   fr: {
     listen: 'Je t’écoute. Prends ton temps, j’attends pendant les longues pauses. Dis « terminé » quand tu as fini.', ready: 'Voici ton message. Change-le avec les boutons ou dis « plus court », « plus formel »…', working: 'Je peaufine ton message…',
     done: 'Terminé', cancel: 'Annuler', copy: 'Copier', copied: 'Copié', share: 'Partager', more: 'Continuer', close: 'Fermer',
+    paste: 'Écrire dans la fenêtre', pasted: 'Écrit', pasteBlocked: 'Je n’écris pas là : on dirait un champ de mot de passe, une banque ou un paiement.', pasteFail: 'Je n’ai pas pu écrire là. Clique dans le champ du message et redemande-moi.',
     tones: { asis: 'Tel quel', clean: 'Soigné', formal: 'Formel', short: 'Court', friendly: 'Amical' },
     noai: 'Pas d’IA connectée : je te laisse ce que tu as dit, juste rangé. Pour changer le ton, connecte-en une dans Réglages › Son IA.', noaiTone: 'Sans IA je ne peux pas changer le ton ; je te laisse ce que tu as dit, rangé.', rejected: 'Mon IA a changé des détails de ton message, donc je l’ai laissé comme dit, rangé.',
     empty: 'Je n’ai rien entendu à dicter. Quand tu veux, dis « dicte un message ».', nomic: 'Je ne peux pas ouvrir le micro maintenant (une autre appli, un appel ?). Dans le chat écris « dicte : » puis ton message et je le peaufine quand même.', ended: 'L’écoute s’est arrêtée faute de bruit. Ce que tu as dit est toujours là.',
@@ -39,6 +42,7 @@ const T = {
   pt: {
     listen: 'Estou ouvindo. Fale com calma, espero nas pausas longas. Diga «pronto» quando terminar.', ready: 'Assim ficou sua mensagem. Mude com os botões ou diga «mais curto», «mais formal»…', working: 'Lapidando sua mensagem…',
     done: 'Pronto', cancel: 'Cancelar', copy: 'Copiar', copied: 'Copiado', share: 'Compartilhar', more: 'Continuar', close: 'Fechar',
+    paste: 'Escrever na janela', pasted: 'Escrito', pasteBlocked: 'Ali eu não escrevo: parece um campo de senha, um banco ou um pagamento.', pasteFail: 'Não consegui escrever ali. Clique no campo da mensagem e peça de novo.',
     tones: { asis: 'Como está', clean: 'Lapidado', formal: 'Formal', short: 'Curto', friendly: 'Amigável' },
     noai: 'Sem IA conectada: deixei o que você disse, só organizado. Para mudar o tom, conecte uma em Ajustes › A IA dela.', noaiTone: 'Sem IA não consigo mudar o tom; deixei o que você disse, organizado.', rejected: 'Minha IA mudou detalhes da sua mensagem, então deixei como você disse, organizado.',
     empty: 'Não ouvi nada para ditar. Quando quiser, diga «dita uma mensagem».', nomic: 'Não consigo abrir o microfone agora (outro app, uma ligação?). No chat escreva «dita: » e a mensagem, e eu lapido do mesmo jeito.', ended: 'A escuta parou por falta de som. O que você disse continua aqui.',
@@ -47,6 +51,7 @@ const T = {
   ru: {
     listen: 'Слушаю. Не торопись, я жду во время долгих пауз. Скажи «готово», когда закончишь.', ready: 'Вот твоё сообщение. Измени кнопками или скажи «короче», «официальнее»…', working: 'Улучшаю сообщение…',
     done: 'Готово', cancel: 'Отмена', copy: 'Копировать', copied: 'Скопировано', share: 'Поделиться', more: 'Продолжить', close: 'Закрыть',
+    paste: 'Написать в окне', pasted: 'Написано', pasteBlocked: 'Туда я не пишу: похоже на поле пароля, банк или платёж.', pasteFail: 'Не получилось написать туда. Щёлкни в поле сообщения и попроси ещё раз.',
     tones: { asis: 'Как есть', clean: 'Аккуратно', formal: 'Официально', short: 'Коротко', friendly: 'Дружески' },
     noai: 'ИИ не подключён: оставила сказанное, только в порядке. Чтобы менять тон, подключи ИИ в Настройках › Её ИИ.', noaiTone: 'Без ИИ я не могу менять тон; оставила сказанное в порядке.', rejected: 'Мой ИИ изменил детали сообщения, поэтому я оставила как ты сказал(а), в порядке.',
     empty: 'Я ничего не услышала. Когда захочешь, скажи «продиктую сообщение».', nomic: 'Сейчас не могу открыть микрофон (другое приложение, звонок?). Напиши в чате «продиктую: » и сообщение, и я его всё равно улучшу.', ended: 'Прослушивание остановилось из-за тишины. Сказанное осталось здесь.',
@@ -55,6 +60,7 @@ const T = {
   vi: {
     listen: 'Mình đang nghe. Cứ thong thả, mình chờ cả khi bạn ngừng lâu. Nói «xong» khi bạn nói hết.', ready: 'Đây là tin nhắn của bạn. Đổi bằng các nút hoặc nói «ngắn hơn», «trang trọng hơn»…', working: 'Đang trau chuốt tin nhắn…',
     done: 'Xong', cancel: 'Hủy', copy: 'Sao chép', copied: 'Đã chép', share: 'Chia sẻ', more: 'Nói tiếp', close: 'Đóng',
+    paste: 'Gõ vào cửa sổ', pasted: 'Đã gõ', pasteBlocked: 'Mình không gõ ở đó: có vẻ là ô mật khẩu, ngân hàng hoặc thanh toán.', pasteFail: 'Mình không gõ được ở đó. Bấm vào ô nhập tin nhắn rồi nhờ mình lần nữa.',
     tones: { asis: 'Nguyên văn', clean: 'Gọn gàng', formal: 'Trang trọng', short: 'Ngắn', friendly: 'Thân thiện' },
     noai: 'Chưa nối AI: mình giữ nguyên lời bạn, chỉ sắp xếp lại. Muốn đổi giọng điệu hãy nối AI trong Cài đặt › AI của cô ấy.', noaiTone: 'Không có AI thì mình không đổi giọng điệu được; mình giữ lời bạn, đã sắp xếp.', rejected: 'AI của mình đã đổi chi tiết trong tin nhắn, nên mình giữ như bạn nói, đã sắp xếp.',
     empty: 'Mình chưa nghe gì để ghi. Khi muốn, hãy nói «đọc cho mình viết».', nomic: 'Bây giờ mình không mở được micro (app khác, cuộc gọi?). Trong chat hãy gõ «đọc cho mình viết: » rồi tin nhắn, mình vẫn trau chuốt cho.', ended: 'Mình ngừng nghe vì yên lặng quá lâu. Lời bạn nói vẫn còn đây.',
@@ -63,6 +69,7 @@ const T = {
   ja: {
     listen: '聞いてるよ。ゆっくりで大丈夫、長い間も待つね。終わったら「おわり」と言ってね。', ready: 'メッセージができたよ。ボタンで変えるか、「短く」「丁寧に」と言ってね。', working: 'メッセージを整えてるよ…',
     done: 'おわり', cancel: 'キャンセル', copy: 'コピー', copied: 'コピーした', share: '共有', more: '続ける', close: '閉じる',
+    paste: 'ウィンドウに入力', pasted: '入力した', pasteBlocked: 'そこには入力しないよ。パスワード欄や銀行、支払いに見えるから。', pasteFail: 'そこに入力できなかった。メッセージの欄をクリックして、もう一度頼んでね。',
     tones: { asis: 'そのまま', clean: '整える', formal: '丁寧', short: '短く', friendly: 'フレンドリー' },
     noai: 'AIがつながってないから、言ったことを整えただけだよ。トーンを変えるには、設定›彼女のAIでつないでね。', noaiTone: 'AIがないとトーンは変えられないよ。言ったことを整えて残したよ。', rejected: 'AIが内容を変えちゃったから、言った通りに整えて残したよ。',
     empty: '何も聞こえなかったよ。いつでも「口述して」と言ってね。', nomic: '今はマイクを開けないよ（他のアプリや通話中かも）。チャットで「口述して: 」に続けてメッセージを書けば、整えるよ。', ended: '静かな時間が続いたので聞くのをやめたよ。言ったことはここにあるよ。',
@@ -71,6 +78,7 @@ const T = {
   de: {
     listen: 'Ich höre zu. Lass dir Zeit, ich warte auch bei langen Pausen. Sag „fertig“, wenn du aufhörst.', ready: 'So sieht deine Nachricht aus. Ändere sie mit den Tasten oder sag „kürzer“, „förmlicher“…', working: 'Ich feile an deiner Nachricht…',
     done: 'Fertig', cancel: 'Abbrechen', copy: 'Kopieren', copied: 'Kopiert', share: 'Teilen', more: 'Weiter diktieren', close: 'Schließen',
+    paste: 'Ins Fenster schreiben', pasted: 'Geschrieben', pasteBlocked: 'Dort schreibe ich nicht: es sieht nach Passwortfeld, Bank oder Zahlung aus.', pasteFail: 'Ich konnte dort nicht schreiben. Klick ins Nachrichtenfeld und frag mich nochmal.',
     tones: { asis: 'Unverändert', clean: 'Sauber', formal: 'Förmlich', short: 'Kurz', friendly: 'Freundlich' },
     noai: 'Keine KI verbunden: Ich lasse, was du gesagt hast, nur geordnet. Für den Ton verbinde eine in Einstellungen › Ihre KI.', noaiTone: 'Ohne KI kann ich den Ton nicht ändern; ich lasse, was du gesagt hast, geordnet.', rejected: 'Meine KI hat Details deiner Nachricht geändert, also habe ich sie so gelassen, wie du sie gesagt hast, geordnet.',
     empty: 'Ich habe nichts zum Diktieren gehört. Sag einfach „diktiere eine Nachricht“.', nomic: 'Ich kann das Mikrofon gerade nicht öffnen (andere App, ein Anruf?). Schreib im Chat „diktiere: “ und deine Nachricht, ich feile trotzdem daran.', ended: 'Das Zuhören endete nach langer Stille. Was du gesagt hast, ist noch da.',
@@ -79,6 +87,7 @@ const T = {
   it: {
     listen: 'Ti ascolto. Fai con calma, aspetto anche nelle pause lunghe. Di’ «fatto» quando finisci.', ready: 'Ecco il tuo messaggio. Cambialo con i pulsanti o di’ «più corto», «più formale»…', working: 'Sistemo il tuo messaggio…',
     done: 'Fatto', cancel: 'Annulla', copy: 'Copia', copied: 'Copiato', share: 'Condividi', more: 'Continua', close: 'Chiudi',
+    paste: 'Scrivi nella finestra', pasted: 'Scritto', pasteBlocked: 'Lì non scrivo: sembra un campo password, una banca o un pagamento.', pasteFail: 'Non sono riuscita a scrivere lì. Clicca nel campo del messaggio e chiedimelo di nuovo.',
     tones: { asis: 'Così com’è', clean: 'Pulito', formal: 'Formale', short: 'Corto', friendly: 'Amichevole' },
     noai: 'Nessuna IA collegata: ti lascio quello che hai detto, solo in ordine. Per cambiare il tono collegane una in Impostazioni › La sua IA.', noaiTone: 'Senza IA non posso cambiare il tono; ti lascio quello che hai detto, in ordine.', rejected: 'La mia IA ha cambiato dei dettagli del messaggio, quindi l’ho lasciato come l’hai detto, in ordine.',
     empty: 'Non ho sentito niente da dettare. Quando vuoi, di’ «detta un messaggio».', nomic: 'Ora non riesco ad aprire il microfono (un’altra app, una chiamata?). In chat scrivi «detta: » e il messaggio, e lo sistemo lo stesso.', ended: 'L’ascolto si è fermato per il troppo silenzio. Quello che hai detto è ancora qui.',
@@ -118,7 +127,9 @@ export function dictateMode({ lang }) {
     const tt = t();
     if (state === 'listening') return [{ id: 'done', label: tt.done, primary: true }, { id: 'cancel', label: tt.cancel }];
     const tones = K.TONES.map((id) => ({ id: `tone:${id}`, label: tt.tones[id], primary: id === tone }));
-    return [{ id: 'copy', label: tt.copy, primary: true }, { id: 'share', label: tt.share }, ...tones, { id: 'more', label: tt.more }, { id: 'close', label: tt.close }];
+    // phone: Copy and Share; PC: Copy and «Escribir en la ventana» (Share would be the same as Copy there)
+    const out = window.capriDesktop ? { id: 'paste', label: tt.paste } : { id: 'share', label: tt.share };
+    return [{ id: 'copy', label: tt.copy, primary: true }, out, ...tones, { id: 'more', label: tt.more }, { id: 'close', label: tt.close }];
   }
   const inChat = () => Boolean(chat()?.open && chat()?.panel?.current?.chat);
   function show(line, body = '', { face = 'smug' } = {}) {
@@ -220,6 +231,7 @@ export function dictateMode({ lang }) {
     if (id === 'more') return more();
     if (id === 'copy') return copy();
     if (id === 'share') return share();
+    if (id === 'paste') return paste();
     if (id.startsWith('tone:')) return polish(id.slice(5));
   };
   async function more() {
@@ -236,6 +248,23 @@ export function dictateMode({ lang }) {
     const ok = await call('clipboard:write', { text }).catch(() => false);
     if (ok) panel()?.relabel?.('copy', t().copied);
   }
+  /**
+   * (PC) «Escribir en la ventana»: types the message in the window in front, only when you tap it or say «escríbelo aquí».
+   * It goes through Pilot's own typing (pilot.rs): never into a password field, a password manager, a bank or a payment page.
+   */
+  let pasteUntil = 0;
+  function paste() {
+    const text = result?.text;
+    if (!text || !window.capriDesktop) return;
+    pasteUntil = Date.now() + 6000;
+    send('control:do', { what: 'type', text: text.slice(0, 1500) });
+    setTimeout(() => { if (pasteUntil && Date.now() < pasteUntil) { pasteUntil = 0; panel()?.relabel?.('paste', t().pasted); } }, 1500);
+  }
+  on('control:miss', (m = {}) => {
+    if (!pasteUntil || Date.now() > pasteUntil || state === 'off') return;
+    pasteUntil = 0;
+    show(['bank', 'secret'].includes(m.reason) ? t().pasteBlocked : t().pasteFail, result?.text || '', { face: 'aside' });
+  });
   function share() {
     const text = result?.text;
     if (!text) return;
@@ -277,6 +306,7 @@ export function dictateMode({ lang }) {
     if (cmd === 'more') { more(); return true; }
     if (cmd === 'copy') { copy(); return true; }
     if (cmd === 'share') { share(); return true; }
+    if (cmd === 'paste') { paste(); return true; }
     if (cmd === 'send') { sendTo(said); return true; }
     return true;
   }

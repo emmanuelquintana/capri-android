@@ -45,6 +45,8 @@ const CMD = {
   more: /^(?:sigue|sigue dictando|continua|continua dictando|agrega|agrega algo|agrega mas|anade|anade algo|keep (?:going|dictating)|continue|continue dictating|add (?:more|something)|ajoute|ajoute quelque chose|continue a dicter|adiciona|continua ditando|продолжай|продолжить|tiep tuc|続き|続けて|weiter|weiter diktieren|fuge hinzu|fuege hinzu|continua a dettare|aggiungi|aggiungi altro)$/u,
   again: /^(?:empieza de nuevo|empezar de nuevo|desde cero|borra todo|borralo todo|start over|from scratch|begin again|erase everything|recommence|efface tout|do zero|comece de novo|apague tudo|заново|начни заново|lam lai|最初から|von vorne|ganz neu|ricomincia|cancella tutto)$/u,
   copy: /^(?:copia|copialo|copiar|copiala|copy|copy it|copie|copie le|copie la|copia isso|copiar isso|скопируй|скопировать|sao chep|コピー|コピーして|kopiere|kopiere es|copia lo|copialo)$/u,
+  // (PC) «escríbelo aquí»: types it into the window in front, only when you ask
+  paste: /^(?:escribelo(?: aqui| ahi| en la ventana)?|pegalo(?: aqui| ahi)?|pega(?:lo)? en la ventana|paste(?: it)?(?: here)?|type it(?: here| in)?|write it here|colle(?:-le)?(?: ici)?|ecris le ici|cole(?: aqui| isso)?|escreve aqui|вставь(?: сюда)?|напиши здесь|dan vao day|viet vao day|ここに貼り付けて|貼り付けて|fue?ge es ein|fue?ge es hier ein|schreib es hier|incollalo|scrivilo qui)$/u,
   share: /^(?:comparte|compartelo|compartir|compartela|share|share it|partage|partage le|compartilha|compartilhar|поделись|chia se|共有|共有して|teile|teile es|teilen|condividi|condividilo)$/u,
 };
 // «mándaselo a Ana por WhatsApp», «envíaselo a mamá», «send it to Ana on WhatsApp», «dile esto a Pedro»
@@ -55,7 +57,7 @@ const flat = (s) => norm(s).replace(/['’]/g, '').replace(/[^\p{L}\p{N}\s]/gu, 
 
 /**
  * What a short thing you said means for the dictation, or null (then it is just more text to write):
- * 'done' | 'cancel' | 'asis'|'clean'|'formal'|'short'|'friendly' (a tone) | 'removeLast' | 'more' | 'again' | 'copy' | 'share' | 'send'.
+ * 'done' | 'cancel' | 'asis'|'clean'|'formal'|'short'|'friendly' (a tone) | 'removeLast' | 'more' | 'again' | 'copy' | 'paste' | 'share' | 'send'.
  * Only a whole short utterance counts (at most 6 words; «listo»/«cancela» at most 4), so a sentence that merely
  * contains «listo» or «más corto» stays text. `state`: 'listening' (only done, cancel, removeLast, again) or 'ready' (all).
  */
@@ -70,7 +72,7 @@ export function control(text, state = 'listening') {
   if (CMD.removeLast.test(f)) return 'removeLast';
   if (CMD.again.test(f)) return 'again';
   if (state !== 'ready') return null;
-  for (const k of ['asis', 'clean', 'formal', 'short', 'friendly', 'more', 'copy', 'share']) if (CMD[k].test(f)) return k;
+  for (const k of ['asis', 'clean', 'formal', 'short', 'friendly', 'more', 'copy', 'paste', 'share']) if (CMD[k].test(f)) return k;
   if (words(raw) <= 9 && SEND.test(raw.replace(/[¡!¿?.,;]/g, ' ').replace(/\s+/g, ' ').trim())) return 'send';
   return null;
 }
