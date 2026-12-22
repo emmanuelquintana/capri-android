@@ -29,4 +29,6 @@
     <string name="g16_game_breakout">Casse-briques</string>
     <string name="g16_game_flap">Vol néon</string>
     <string name="g16_game_sudoku">Sudoku mini</string>
+    <!-- 1.17: Cobalto, the cyberpunk RPG -->
+    <string name="g16_game_rpg">Cobalt</string>
 </resources>

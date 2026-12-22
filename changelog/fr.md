@@ -5,6 +5,16 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Cobalt, un nouveau RPG cyberpunk** dans Jeux : guide Capri sur 5 étages de néon, choisis tes coups (entaille, piratage, bouclier, surcharge) en voyant ce que prépare chaque ennemi, améliore Capri entre les étages et bats ORACLE-0. Avec sa propre musique.
+- **Mode appel :** dis « Capri, appelle-moi » et parlez comme lors d'un vrai appel : elle écoute en continu, prend l'initiative quand tu te tais, ne répète pas les mêmes phrases, et tu raccroches avec « raccroche » ou « au revoir ».
+- **« Capri, vérifie-toi » :** elle teste son micro, ses autorisations, internet et son IA, te dit simplement ce qui ne va pas et le répare avec ton « oui ». Il y a aussi un bouton « Vérifier Capri » sur l’accueil.
+- **Elle comprend plus de façons de parler :** « monte plus le son », « baisse la musique », « change de chanson », « coupe le son » ou un minuteur de 3 minutes passent tout de suite.
+- **Appels avec confirmation :** avant d’appeler, Capri demande « J’appelle maman ? » et attend ton « oui ». Avec « non », « annule » ou « stop », elle n’appelle pas.
+- **Ton résumé du jour :** dis « Capri, mon résumé du jour » et elle te donne le bonjour, la date, la météo et deux infos.
+- **Tes clés, à l'abri dans ton compte (facultatif) :** garde tes clés d'IA et de voix dans ton compte, chiffrées avec un code que toi seul as, et retrouve-les sur un autre appareil. Même Capri ne peut pas les lire ; si tu perds le code, elles sont irrécupérables.
+- **Capri crée des images et des fichiers pour ibisPaint :** demande « dessine un cercle bleu » et elle le dessine elle-même, hors ligne ; pour les choses élaborées (« crée une image d’un dragon ») elle utilise l’IA d’images de ta clé Gemini ou OpenAI. Elle est enregistrée dans ta galerie (dossier Capri) ; dis « pour ibisPaint » ou « avec des calques » et elle fait aussi un fichier .psd à calques ; toucher l’image dans le chat l’ouvre dans ibisPaint.
+- **« Capri, qu’ai-je raté ? » :** en sortant d’un jeu, du mode étude ou du sommeil, elle résume les notifications reçues et dit lesquelles comptent. Optionnel et désactivé par défaut (Réglages › Notifications), jamais celles des banques, et le résumé est écrit sur ton téléphone ; seulement si tu l’actives, une IA peut le rédiger à partir d’une copie nettoyée.
+- **Ton téléphone et ton PC, connectés :** associe-les avec un code et dis « Capri, envoie ça à mon PC » pour passer photos, liens, textes et fichiers par ton Wi-Fi, chiffrés et sans serveur (aussi via Partager › Envoyer à mon PC). Ça ne marche qu’avec ce que tu associes et rien de ce qui arrive ne s’ouvre tout seul.
 - **Une appli plus claire :** la barre du bas a 5 boutons avec leur nom : Chat, Accueil, Mon Capri, Loisirs et Réglages.
 - La reconnaissance neuronale est activée par défaut pour l’espagnol et l’anglais lorsque vous activez l’écoute.
 - **Nouvel accueil :** un bouton direct pour donner l'autorisation et une carte « Découvre » qui te montre chaque jour ce que Capri sait déjà faire.
@@ -13,6 +23,20 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Le micro du chat utilise la même reconnaissance que les commandes vocales, sans écoute permanente.
 - **Réglages en 7 sections**, avec l'état de chaque chose bien visible.
 - **Nouveau parcours guidé** qui explique la voix, les clés d'IA et ton compte, pas à pas.
+- **Voix plus simple :** quand tu actives la voix, Capri télécharge toute seule ce dont elle a besoin et choisit le meilleur moteur pour ton téléphone. À l'installation ou à la mise à jour, elle te propose les réglages recommandés pour ne pas ralentir, et tu peux les changer sur place.
+- **Note tes dépenses à la voix :** dis « Capri, j'ai dépensé 120 en nourriture » et elle le note ; demande « combien j'ai dépensé ce mois-ci ? » ou fixe une limite (« mets ma limite à 3000 ») et elle te prévient quand tu t'en approches ou la dépasses. Tout est compris et gardé uniquement sur ton téléphone : pas d'IA, et rien ne voyage avec ton compte.
+- **Seulement quand tu l’appelles :** un nouveau réglage pour que Capri reste cachée (ou juste ses yeux) et n’apparaisse que quand tu l’appelles.
+- **Ce que tu es pour elle :** choisis ami, meilleur ami, partenaire ou époux et elle te traite ainsi (optionnel).
+- Nouvelle personnalité **Détendue**.
+- Mode gamer : tu peux désactiver ses bulles pour ne que l’entendre.
+- Sans gravité fonctionne maintenant avec le mode gamer : elle reste où tu la poses.
+- **Routines nommées :** crée les tiennes et dis leur nom : « Capri, mode étude » baisse le volume, lance de la musique et un minuteur, l’un après l’autre. Crée-les à la voix (« Capri, crée la routine mode étude ») ou dans Mon Capri › Routines. Les étapes qui envoient, appellent, suppriment ou achètent demandent toujours ta permission.
+- **Ta semaine, à partager :** une image avec ce que vous avez fait ensemble (messages, discussions, jeux, musique, focus), son humeur et sa tenue. Partage-la ou enregistre-la depuis Fonctions › Ta semaine ; rien de tes chats n’y figure.
+- **Animations de la communauté :** un nouvel onglet « Animations » dans la boutique de la communauté. Dessine tes propres bandes de Capri, envoie-les depuis le site et, une fois approuvées, elles s’ajoutent à celles qu’elle fait. De nouveaux moments à animer : flotter sans gravité, donner des ordres à l’écran, taper sur la vitre et un pouce levé à la fin.
+
+- **🛠️ Corrections**
+- **Spotify t’explique ce qui cloche :** si l’ID client n’est pas valide (32 lettres et chiffres) elle te le dit, et si Spotify ne termine pas la connexion elle rappelle que son tableau de bord développeur demande Premium.
+- **Ton compte ménage le quota :** une sauvegarde par heure au maximum, et une lecture ratée ne peut plus écraser ta copie dans le cloud.
 
 ## 1.16.9
 

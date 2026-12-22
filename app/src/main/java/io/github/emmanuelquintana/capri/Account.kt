@@ -29,9 +29,9 @@ object Account {
     private const val AUTH = "https://identitytoolkit.googleapis.com/v1/accounts"
     private const val DOC = "https://firestore.googleapis.com/v1/projects/$PROJECT/databases/(default)/documents/users"
     private const val CHATLOG_MAX = 1_500_000 // (gzipped it's a few hundred KB: a cloud copy holds up to 1 MB)
-    private const val QUIET_MS = 600_000L // (1.16.2) 10 min: the free Firestore quota ran out with a save every 90 s
-    private const val MIN_GAP_MS = 30 * 60_000L
-    private const val QUOTA_RETRY_MS = 30L * 60_000L // (1.16.1) the server's daily quota: try again in half an hour
+    private const val QUIET_MS = 900_000L // (1.17: 15 min; 1.16.2: 10 min): the free Firestore quota ran out with a save every 90 s
+    private const val MIN_GAP_MS = 2 * 60 * 60_000L // (1.17) one save every 2 hours at most (12 a day): the free daily quota is shared by every user
+    private const val QUOTA_RETRY_MS = 90L * 60_000L // (1.17: 90 min; 1.16.1: 30) the server's daily quota: try again later, the copy stays on the phone
 
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
     @Volatile private var pending = false
@@ -115,6 +115,7 @@ object Account {
         } catch (f: Failed) {
             if (f.why != R.string.account_err_none) throw f
         }
+        runCatching { vaultDrop(c) } // (1.17) the locked keys go with the account
         try {
             post("$AUTH:delete?key=$KEY", JSONObject().put("idToken", id))
         } catch (f: Failed) {
@@ -169,7 +170,7 @@ object Account {
         store.memory()?.let { out.put("memory", it) }
         // (1.12.0, community: "guardar todas sus conversaciones") all of it; a very long one keeps its newest part
         runCatching {
-            val all = ChatLog.all(c)
+            val all = ChatLog.shareable(c) // (1.17.0) what is private to this phone (expenses) stays
             var from = all.length()
             var size = 0
             while (from > 0) {
@@ -203,6 +204,7 @@ object Account {
         out.put("skins", Skins.list(c))
         // (1.15.0) the community effects you added: their recipes (drawn here, no picture to bring back)
         out.put("fx", Skins.fxList(c))
+        out.put("anims", Skins.animList(c)) // (1.17) the community animations (their strips come from the store again)
         // (1.13.0) your voiceprint, only if you turned that on (Ajustes > Oídos)
         VoiceId.export(c)?.let { out.put("voiceprint", it) }
         return out
@@ -218,7 +220,7 @@ object Account {
         "voiceDsp", "voiceFallback", "welcomed", "hooksCopied", "models",
         // (1.13.0) per device too: the apps you picked for music and video (another phone may not have them), her pause
         // timer, her next self-dressing, and your YouTube stream key (sealed to this phone)
-        "musicPkg", "videoPkg", "pausedUntil", "autoDressAt", "streamYoutubeKey",
+        "musicPkg", "videoPkg", "callOnly", "pausedUntil", "autoDressAt", "streamYoutubeKey",
     )
     private fun local(key: String) = key in LOCAL || key.startsWith("phoneVoice_")
 
@@ -268,6 +270,7 @@ object Account {
         snap.optJSONObject("profile")?.let { Profile.import(c, it) }
         snap.optJSONArray("skins")?.let { Skins.restore(c, it) }
         snap.optJSONArray("fx")?.let { Skins.fxRestore(c, it) } // (1.15.0)
+        snap.optJSONArray("anims")?.let { Skins.animRestore(c, it) } // (1.17)
         snap.optJSONObject("voiceprint")?.let { runCatching { VoiceId.import(c, it) } }
         runCatching { Agenda.plan(c) }
         prefs(c).edit().putLong("up", maxOf(lastSaved(c), snap.optLong("at"))).apply() // (not offered again)
@@ -288,7 +291,7 @@ object Account {
 
     /** Saves this phone's snapshot. Blocking. [force] (the "Guardar ahora" button) saves even when nothing changed;
      *  otherwise an identical snapshot (same hash as the last save, without its time) only moves the "saved" mark. */
-    fun upload(c: Context, force: Boolean = false) {
+    fun upload(c: Context, force: Boolean = false, auto: Boolean = false) {
         // (1.12.0) the cloud copy first: chats from your other devices (the PC too) joined into this one, and what
         // only they save kept as it is, so a save from here never wipes theirs
         // (1.16.3) nothing of this phone changed since the last save: not even a read of the cloud copy (Spark quota: 50k reads a day)
@@ -297,7 +300,9 @@ object Account {
             prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
             return
         }
-        val cloud = runCatching { download(c)?.third }.getOrNull()
+        // (1.17) a failed read (429 quota, no signal) is NOT «no copy yet»: it used to go on and write over the cloud copy
+        // without joining it, and it spent a second call of the shared daily quota. Only a 404 means there is no copy.
+        val cloud = download(c)?.third
         cloud?.optJSONArray("chatlog")?.let { ChatLog.merge(c, it) }
         cloud?.optJSONObject("convs")?.let { Conversations.merge(c, it) } // (1.16.0)
         val snap = snapshot(c)
@@ -323,14 +328,29 @@ object Account {
             prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
             return
         }
-        val body = JSONObject().put("fields", JSONObject()
+        val fields = JSONObject()
             .put("data", JSONObject().put("bytesValue", Base64.encodeToString(gz, Base64.NO_WRAP)))
             .put("at", JSONObject().put("integerValue", snap.getLong("at").toString()))
-            .put("device", JSONObject().put("stringValue", android.os.Build.MODEL.take(40))))
+            .put("device", JSONObject().put("stringValue", android.os.Build.MODEL.take(40)))
+        // (1.17) every save a person asked for («Guardar ahora», «conservar la de aquí», first sign-in) is marked, so a server rule
+        // that limits the automatic saves can let it through
+        if (force || !auto) fields.put("manual", JSONObject().put("booleanValue", true))
+        val body = JSONObject().put("fields", fields)
         val conn = URL(docUrl(c)).openConnection() as HttpURLConnection
         conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
         send(conn, "PATCH", "application/json", body.toString())
+        tally(c, "w")
         prefs(c).edit().putLong("up", System.currentTimeMillis()).putString("uph", hash).putString("uphl", localHash).apply()
+    }
+
+    /** (1.17) What this phone spends of the server's free daily quota (50k reads, 20k writes a day for ALL users): counted per day
+     *  and written to the report log, so a bug report says how many reads and writes one user really costs. */
+    private fun tally(c: Context, kind: String) {
+        val day = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(java.util.Date())
+        val p = prefs(c)
+        if (p.getString("tday", "") != day) p.edit().putString("tday", day).putInt("tr", 0).putInt("tw", 0).apply()
+        p.edit().putInt("t$kind", p.getInt("t$kind", 0) + 1).apply()
+        if (kind == "w") Diag.add("I", "account: today ${p.getInt("tr", 0)} reads, ${p.getInt("tw", 0)} writes")
     }
 
     /** The saved copy (when it was made, on which phone, and the snapshot), or null when there's none yet. */
@@ -338,15 +358,60 @@ object Account {
         val conn = URL(docUrl(c)).openConnection() as HttpURLConnection
         conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
         val r = try {
-            send(conn, "GET", null, null)
+            send(conn, "GET", null, null).also { tally(c, "r") }
         } catch (f: Failed) {
-            if (f.why == R.string.account_err_none) return null else throw f
+            if (f.why == R.string.account_err_none) { tally(c, "r"); return null } else throw f
         }
         val f = r.optJSONObject("fields") ?: return null
         val raw = Base64.decode(f.optJSONObject("data")?.optString("bytesValue") ?: return null, Base64.DEFAULT)
         val text = GZIPInputStream(ByteArrayInputStream(raw)).use { it.readBytes().toString(Charsets.UTF_8) }
         return Triple(f.optJSONObject("at")?.optString("integerValue")?.toLongOrNull() ?: 0L,
             f.optJSONObject("device")?.optString("stringValue") ?: "", JSONObject(text))
+    }
+
+    // ---------- (1.17) the keys you chose to keep, locked on this phone (Vault.kt) ----------
+    // A document of their own (users/{uid}/data/vault), written only when you ask, never by the automatic save, and never read
+    // unless you open that card: so it adds no daily quota use, and a Capri that doesn't know it leaves it untouched.
+
+    private fun vaultUrl(c: Context) = "$DOC/${prefs(c).getString("uid", "")}/data/vault"
+    fun uid(c: Context): String = prefs(c).getString("uid", "") ?: ""
+
+    /** The locked blob in the account and when it was saved, or null when there is none. */
+    fun vaultGet(c: Context): Pair<String, Long>? {
+        val conn = URL(vaultUrl(c)).openConnection() as HttpURLConnection
+        conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
+        val r = try {
+            send(conn, "GET", null, null).also { tally(c, "r") }
+        } catch (f: Failed) {
+            if (f.why == R.string.account_err_none) { tally(c, "r"); return null } else throw f
+        }
+        val f = r.optJSONObject("fields") ?: return null
+        val blob = f.optJSONObject("blob")?.optString("stringValue").orEmpty().ifEmpty { return null }
+        return blob to (f.optJSONObject("at")?.optString("integerValue")?.toLongOrNull() ?: 0L)
+    }
+
+    fun vaultPut(c: Context, blob: String) {
+        val body = JSONObject().put("fields", JSONObject()
+            .put("blob", JSONObject().put("stringValue", blob))
+            .put("at", JSONObject().put("integerValue", System.currentTimeMillis().toString()))
+            .put("device", JSONObject().put("stringValue", android.os.Build.MODEL.take(40)))
+            .put("manual", JSONObject().put("booleanValue", true)))
+        val conn = URL(vaultUrl(c)).openConnection() as HttpURLConnection
+        conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
+        send(conn, "PATCH", "application/json", body.toString())
+        tally(c, "w")
+    }
+
+    /** Erases the locked copy from the account (nothing here is told apart from «there was none»). */
+    fun vaultDrop(c: Context) {
+        val conn = URL(vaultUrl(c)).openConnection() as HttpURLConnection
+        conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
+        try {
+            send(conn, "DELETE", null, null)
+        } catch (f: Failed) {
+            if (f.why != R.string.account_err_none) throw f
+        }
+        tally(c, "w")
     }
 
     /** Something of hers changed (Store.write): saved to the cloud a little later, once things are quiet. */
@@ -365,14 +430,14 @@ object Account {
             try {
                 Thread.sleep(delay)
                 pending = false
-                if (signedIn(app)) upload(app)
+                if (signedIn(app)) upload(app, auto = true)
             } catch (e: Exception) {
                 pending = false
                 val why = (e as? Failed)?.why
                 Diag.add("W", "account: autosave ${why ?: e.javaClass.simpleName}")
                 if (why == R.string.account_err_quota) {
                     again = true
-                    Diag.add("I", "account: quota reached, saving again in 30 min")
+                    Diag.add("I", "account: quota reached, saving again in 90 min")
                 }
             }
             if (again) changedIn(app, QUOTA_RETRY_MS)

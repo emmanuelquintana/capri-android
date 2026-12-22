@@ -29,4 +29,6 @@
     <string name="g16_game_breakout">ブロック崩し</string>
     <string name="g16_game_flap">ネオンフライト</string>
     <string name="g16_game_sudoku">ミニ数独</string>
+    <!-- 1.17: Cobalto, the cyberpunk RPG -->
+    <string name="g16_game_rpg">コバルト</string>
 </resources>

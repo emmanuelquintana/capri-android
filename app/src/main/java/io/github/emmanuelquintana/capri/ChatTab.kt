@@ -772,6 +772,12 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         return t
     }
 
+    /** (1.17.0) A message from a button of the app («Revisar a Capri»): written and sent as if you typed it. */
+    fun say(text: String) {
+        field.setText(text)
+        send()
+    }
+
     private fun send() {
         val text = field.text.toString().trim()
         if (text.isEmpty() || waiting != null) return
@@ -864,6 +870,28 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     /** Pollinations/custom image results are downloaded off the UI thread. Tapping opens the
      * system viewer, which provides the standard save/share actions without extra permissions. */
     private fun showGeneratedImage(url: String, row: LinearLayout?) {
+        // (1.17.0) a picture Capri drew or asked an AI for is a file in her cache ("file:<name>", ImageFiles.kt): tap opens it in ibisPaint (or the chooser)
+        if (row != null && url.startsWith("file:")) {
+            val name = url.removePrefix("file:")
+            val file = ImageFiles.file(a, name) ?: return
+            val image = ImageView(a).apply {
+                adjustViewBounds = true
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                contentDescription = a.getString(R.string.chat_generated_image)
+                setPadding(ui.dpi(6), ui.dpi(6), ui.dpi(6), ui.dpi(6))
+                setOnClickListener { ImageFiles.open(a, name, ImageFiles.ibisInstalled(a)) }
+            }
+            row.addView(image, 0, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(260)))
+            Threads.make {
+                runCatching {
+                    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    BitmapFactory.decodeFile(file.path, bounds)
+                    val opts = BitmapFactory.Options().apply { inSampleSize = (maxOf(bounds.outWidth, bounds.outHeight) / 1024).coerceAtLeast(1) }
+                    BitmapFactory.decodeFile(file.path, opts)
+                }.getOrNull()?.let { bitmap -> a.runOnUiThread { image.setImageBitmap(bitmap) } }
+            }.start()
+            return
+        }
         if (row == null || !url.startsWith("https://", true)) return
         val image = ImageView(a).apply {
             adjustViewBounds = true

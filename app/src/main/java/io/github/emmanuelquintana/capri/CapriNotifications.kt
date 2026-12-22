@@ -52,6 +52,7 @@ class CapriNotifications : NotificationListenerService() {
     }
 
     override fun onListenerDisconnected() {
+        clearMissed()
         sessions?.removeOnActiveSessionsChangedListener(changed)
         synchronized(lock) {
             controllers.forEach { it.unregisterCallback(callback) }
@@ -218,6 +219,8 @@ class CapriNotifications : NotificationListenerService() {
         if (seen.size > 200) seen.remove(seen.first())
         posted[sbn.key] = sbn
         if (posted.size > 100) posted.remove(posted.keys.first())
+        keepForMissed(sbn)
+        if (mailAlert(sbn)) return
         // Do not forward the title or trigger a spoken line for filtered notifications.
         // Retaining the notification above keeps an explicitly requested reply working.
         if (!NoticePolicy(this).permits(sbn.packageName)) return
@@ -232,7 +235,67 @@ class CapriNotifications : NotificationListenerService() {
         speak(sbn, label(sbn.packageName), title?.toString().orEmpty())
     }
 
+    // ---- (1.17, «Capri, ¿qué me perdí?») what came in, for a summary you ask for. Only in memory, only if you turned it on ----
+
+    private val missedLog = ArrayList<JSONObject>()
+
+    /** Keeps one notice for the summary: never a bank's, never one that hides its content, text cut short. */
+    private fun keepForMissed(sbn: StatusBarNotification) {
+        if (!NoticePolicy(this).missed) return
+        if (GameWatch.looksLikeBank(this, sbn.packageName)) return
+        val n = sbn.notification
+        val hidden = n.visibility == Notification.VISIBILITY_SECRET
+        val title = (n.extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) ?: n.extras.getCharSequence(Notification.EXTRA_TITLE))?.toString().orEmpty()
+        val text = if (hidden) "" else n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.replace(Regex("\\s+"), " ")?.take(200).orEmpty()
+        val item = JSONObject()
+            .put("key", sbn.key)
+            .put("app", label(sbn.packageName))
+            .put("pkg", sbn.packageName)
+            .put("title", if (hidden) "" else title.take(80))
+            .put("text", text)
+            .put("category", n.category ?: "")
+            .put("at", System.currentTimeMillis())
+        synchronized(missedLog) {
+            missedLog.removeAll { it.optString("key") == sbn.key }
+            missedLog.add(item)
+            while (missedLog.size > 80) missedLog.removeAt(0)
+        }
+    }
+
+    /** What was kept after [since] (ms since 1970), oldest first. */
+    fun missed(since: Long): org.json.JSONArray {
+        val out = org.json.JSONArray()
+        synchronized(missedLog) { missedLog.filter { it.optLong("at") >= since }.forEach { out.put(it) } }
+        return out
+    }
+
+    fun clearMissed() = synchronized(missedLog) { missedLog.clear() }
+
     private var spokeAt = 0L
+    private var mailAt = 0L
+
+    /**
+     * (1.17, Emma: "que Capri avise de los correos importantes") With "Avisos de correo" on (off by default): a notice from
+     * a mail app (Gmail…) whose sender or subject sounds important is announced, not more than one every 20 s, never in
+     * Do not disturb. Reads only the notice (no Google permission, no mailbox access, nothing sent); never sends or answers mail.
+     * Returns true when it took the notice.
+     */
+    private fun mailAlert(sbn: StatusBarNotification): Boolean {
+        val policy = NoticePolicy(this)
+        if (!policy.mail || policy.quiet || sbn.packageName !in MailImportance.MAIL_APPS) return false
+        val n = sbn.notification
+        val sender = (n.extras.getCharSequence(Notification.EXTRA_TITLE) ?: "").toString().take(80)
+        val subject = (n.extras.getCharSequence(Notification.EXTRA_TEXT) ?: "").toString().replace(Regex("\\s+"), " ").take(120)
+        if (!MailImportance.isImportant(sender, subject)) return false
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - mailAt < 20_000) return true
+        mailAt = now
+        val line = if (n.visibility == Notification.VISIBILITY_SECRET || subject.isBlank())
+            getString(R.string.mail_alert_who, sender.ifBlank { label(sbn.packageName) })
+        else getString(R.string.mail_alert_full, sender.ifBlank { label(sbn.packageName) }, subject)
+        CapriService.current?.ears?.say(line, Lang.current(this), JSONObject().put("id", "mail-$now").put("kind", "answer"))
+        return true
+    }
 
     /**
      * (1.13.0, Emma: "que Capri lea tus notificaciones") with "Leer en voz alta" on (Ajustes): she says who it is from

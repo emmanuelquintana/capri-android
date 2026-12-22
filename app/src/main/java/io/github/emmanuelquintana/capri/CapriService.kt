@@ -449,6 +449,8 @@ class CapriService : Service() {
     private fun checkUpdates() {
         Updater.checkInBackground(this) { r -> newRelease(r) }
         watchNews()
+        Link.refreshShareEntry(this)
+        watchLink()
         UpdateJob.schedule(this)
         ticker.removeCallbacks(check)
         ticker.postDelayed(check, Updater.CHECK_EVERY + 60_000)
@@ -461,6 +463,15 @@ class CapriService : Service() {
         NewsWatch.check(this) { items -> newNews(items) }
         ticker.removeCallbacks(newsTick)
         ticker.postDelayed(newsTick, 30L * 60L * 1000L)
+    }
+
+    // (1.17.0) your paired PC: does it have something for this phone? Cheap (it backs off to 10 min when the PC is off)
+    private val linkTick = Runnable { watchLink() }
+
+    private fun watchLink() {
+        Link.poll(this)
+        ticker.removeCallbacks(linkTick)
+        ticker.postDelayed(linkTick, 45_000L)
     }
 
     /** A newer release just found: she says so on screen too (host.js). */

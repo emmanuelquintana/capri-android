@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Rutinas</title>
+  <link rel="stylesheet" href="../capri/src/renderer/styles/capri.css">
+  <style>
+    :root { --m-green:#36ff7a; --m-cyan:#00f0ff; --m-pink:#ff2052; --m-panel:rgba(17,16,22,.94); }
+    html,body { margin:0; min-height:100%; background:#07060a; color:var(--paper); }
+    body { padding:18px 16px 90px; box-sizing:border-box; font-family:var(--font-display); background:repeating-linear-gradient(0deg,rgba(242,241,232,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 70% at 50% 0,rgba(54,255,122,.08),transparent 60%); }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+    header h1 { flex:1; margin:0; color:var(--m-green); font:700 20px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; }
+    button { font:inherit; color:inherit; cursor:pointer; }
+    .btn { border:1px solid var(--m-cyan); background:var(--m-panel); padding:11px 14px; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+    .btn.primary { color:#07060a; border-color:var(--m-green); background:var(--m-green); font-weight:700; }
+    .btn.danger { border-color:var(--m-pink); color:var(--m-pink); }
+    .lead,.card { background:var(--m-panel); border:1px solid rgba(0,240,255,.35); padding:16px; margin:0 0 14px; }
+    .lead p,.card p { margin:8px 0; line-height:1.45; }
+    .tag { color:var(--m-cyan); font:600 11px var(--font-mono); letter-spacing:.16em; text-transform:uppercase; }
+    label { display:block; margin:10px 0 4px; color:var(--m-cyan); font:600 11px var(--font-mono); letter-spacing:.12em; text-transform:uppercase; }
+    input,textarea { width:100%; box-sizing:border-box; background:#0d0c12; color:var(--paper); border:1px solid rgba(0,240,255,.35); padding:10px; font:inherit; }
+    textarea { min-height:120px; resize:vertical; line-height:1.45; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { border:1px solid rgba(54,255,122,.5); background:rgba(54,255,122,.06); padding:9px 12px; }
+    .warn { color:#ffcf40; font-size:13px; min-height:1em; }
+    #notice { min-height:1.4em; color:var(--m-green); }
+    .muted { color:var(--paper-2,#cfcec5); opacity:.85; }
+  </style>
+</head>
+<body>
+  <header><button id="back" class="btn" type="button">‹</button><h1 id="title">Rutinas</h1></header>
+  <section class="lead"><div class="tag" id="kicker"></div><p id="intro"></p><p class="muted" id="how"></p><div class="actions"><button id="add" class="btn primary" type="button"></button></div></section>
+  <div id="notice" role="status"></div>
+  <section id="list"></section>
+  <section style="margin-top:22px"><div class="tag" id="examplesTitle"></div><div id="examples" class="chips" style="margin-top:10px"></div></section>
+  <script type="module" src="routines-page.js"></script>
+</body>
+</html>

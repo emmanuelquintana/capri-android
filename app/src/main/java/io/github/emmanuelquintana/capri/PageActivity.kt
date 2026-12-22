@@ -31,6 +31,7 @@ import org.json.JSONObject
  * - "chatlog": your chat history with her (ChatLog.kt), to read again or empty.
  * - "games": games with her (assets/android/games.html): chess, minesweeper, 21, tic-tac-toe, ping pong, rock-paper-scissors.
  * - "neuro": her neurodanzas (1.11.0, Neuro.kt, assets/android/neuro.html), to watch and rate.
+ * - "routines": your own routines by name (1.17.0, assets/android/routines.html), kept in localStorage capri.routines.
  * - "recap": Tu recap (1.16.0, Recap.kt, assets/android/recap.html), your year with her in slides to share.
  * Only her own files are served; nothing here goes on the internet.
  */
@@ -87,9 +88,12 @@ class PageActivity : Activity() {
 
     // (1.11.0, Emma: "cuando juegues en la app debe desaparecer la capri de encima, como opcional"): while
     // the games are in front, her floating self steps aside (Juegos › «Capri flotante mientras juegas»)
+    private var gameFrom = 0L
+
     override fun onResume() {
         super.onResume()
         if (page == "games" && hideWhilePlaying(this)) CapriService.current?.overlay?.shy(true, "games")
+        if (page == "games") gameFrom = android.os.SystemClock.elapsedRealtime()
         resumed = true // (1.16.2) the recap's music goes on again when you come back
         bedSync()
     }
@@ -97,6 +101,11 @@ class PageActivity : Activity() {
     override fun onPause() {
         super.onPause()
         CapriService.current?.overlay?.shy(false, "games")
+        // (1.17) «¿qué me perdí?»: leaving the games, her overlay may offer the summary (missed.js; nothing if you left it off)
+        if (page == "games" && gameFrom > 0L) {
+            CapriService.current?.overlay?.emit("missed:offer", org.json.JSONObject().put("kind", "game").put("ms", android.os.SystemClock.elapsedRealtime() - gameFrom).toString())
+            gameFrom = 0L
+        }
         resumed = false // (1.16.2) the recap's music pauses and her phrase stops when you leave
         recapStopPhrase()
         bedSync()
@@ -526,7 +535,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null

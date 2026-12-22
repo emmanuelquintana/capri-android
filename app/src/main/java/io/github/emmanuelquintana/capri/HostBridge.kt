@@ -29,7 +29,7 @@ class HostBridge(private val service: CapriService) {
         // (1.14.0) a recording (up to a minute) and her eyes wait on the slow thread: the others don't queue behind them
         val lane = when {
             method.startsWith("look:") || method == "audio:record" -> slow
-            method.startsWith("music:") || method == "home:request" -> media
+            method.startsWith("music:") || method == "home:request" || method.startsWith("link:") -> media
             else -> worker
         }
         lane.execute {
@@ -98,6 +98,7 @@ class HostBridge(private val service: CapriService) {
         "saver:set" -> service.setSaving(obj(args).optBoolean("on"))
         // (1.10.0) she uses your phone for you, if you turned it on (ControlService.kt)
         "control:state" -> ControlService.instance != null
+        "pilot:state" -> BuildConfig.PILOT // (1.17.0) Pilot exists only in the APK, never in the Play build
         "control:do" -> obj(args).let { a ->
             val svc = ControlService.instance
             if (svc == null) false else { svc.act(a.optString("what"), a.optString("text")); true }
@@ -105,7 +106,7 @@ class HostBridge(private val service: CapriService) {
         "control:settings" -> runCatching {
             service.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess
-        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro") PageActivity.open(service, it) }
+        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines") PageActivity.open(service, it) }
         // (1.11.0) her sleep mode (Sleep.kt): "Capri, modo sueño / despiértame a las 7", and its state
         "sleep:start" -> Sleep.start(service, obj(args).optLong("alarm", 0L)).let { true }
         "sleep:stop" -> Sleep.stop(service) ?: JSONObject.NULL
@@ -120,16 +121,30 @@ class HostBridge(private val service: CapriService) {
         "appchat:spoken" -> AppChat.spoken(obj(args))
         "appchat:reply" -> AppChat.deliver(obj(args)) // (1.11.0) her answer for the app's Chat tab
         "appchat:partial" -> AppChat.partial(obj(args)) // (1.11.8) her answer as her AI writes it
-        "chatlog:add" -> obj(args).let { ChatLog.add(service, it.optString("q"), it.optString("a"), it.optLong("at", System.currentTimeMillis()), it.optString("c")) }
+        "chatlog:add" -> obj(args).let { ChatLog.add(service, it.optString("q"), it.optString("a"), it.optLong("at", System.currentTimeMillis()), it.optString("c"), it.optBoolean("p", false)) }
         // (1.16.0) Tu recap: a counter her page saw happen (voice commands, pats, songs); only the known ones (Recap.COUNTERS)
         "recap:bump" -> obj(args).let { Recap.count(service, it.optString("k")) }
         // (1.16.0) several conversations (Conversations.kt): which one is open and which exist, read by her page at start
         "conv:state" -> Conversations.state(service)
+        // (1.17.0) «Capri, manda esto a mi compu»: pair, send, ask the PC for what it has for you, look for it on the Wi-Fi (Link.kt)
+        "link:state" -> Link.state(service)
+        "link:pair" -> JSONObject().put("name", Link.pair(service, obj(args).optString("code")))
+        "link:send" -> obj(args).let { a ->
+            val text = a.optString("text").trim()
+            val kind = if ((text.startsWith("http://") || text.startsWith("https://")) && text.none { it.isWhitespace() }) "link" else "text"
+            JSONObject().put("name", Link.send(service, kind, "", text.toByteArray()))
+        }
+        "link:forget" -> Link.unpair(service).let { true }
+        "link:ping" -> JSONObject().put("found", Link.ping(service))
+        "link:pull" -> JSONObject().put("got", Link.pull(service, force = true))
         "keys:seal" -> store.seal(obj(args).optString("value"))
         "keys:open" -> store.open(obj(args).optString("value"))
         // "Pegar" for her key box: what you copied (Android lets her read it while you type in her panel)
         "clipboard:read" -> clipboard()
         "device:info" -> actions.deviceInfo()
+        // (1.17.0) «Capri, revísate»: what she sees in herself (Doctor.kt), and one small fix from a closed list
+        "doctor:facts" -> Doctor.facts(service)
+        "doctor:fix" -> Doctor.fix(service, obj(args).optString("id"))
 
         // her window
         "overlay:ready" -> { service.overlay?.ready(); service.onPageReady() }
@@ -157,6 +172,8 @@ class HostBridge(private val service: CapriService) {
         "voice:packs" -> CapriVoice.catalog(service)
         "voice:torch" -> service.ears?.torch(if (obj(args).isNull("on")) null else obj(args).optBoolean("on")) ?: JSONObject.NULL
         "voice:off" -> Ears.setEnabled(service, false)
+        // (1.17) modo llamada: «llámame» / «cuelga» start and end the live conversation (callmode.js); Ears decides if the mic is free
+        "voice:call" -> { Ears.setConversation(service, obj(args).optBoolean("on")); Ears.conversation }
         "voice:sound" -> service.ears?.sound()
 
         // her look at your screen (Eyes.kt): one picture, live on or off, how much it changed
@@ -205,6 +222,11 @@ class HostBridge(private val service: CapriService) {
         // (1.14.0) a Minecraft addon Capri made from your chat (minecraft.js): saved to Downloads and opened (Addons.kt)
         "addon:save" -> obj(args).let { a -> Addons.save(service, a.optString("name"), a.optString("b64")) }
         "addon:open" -> obj(args).let { a -> Addons.open(service, a.optString("name")) }
+
+        // (1.17.0) a picture Capri drew or asked an AI for (image.js): kept in the gallery, opened in ibisPaint (ImageFiles.kt)
+        "image:save" -> obj(args).let { a -> ImageFiles.save(service, a.optString("name"), a.optString("b64")) }
+        "image:open" -> obj(args).let { a -> ImageFiles.open(service, a.optString("name"), a.optBoolean("ibis")) }
+        "image:ibis" -> ImageFiles.ibisInstalled(service)
 
         // (1.14.0) "llama a mamá": the contacts (read here, decided in call-core.js) and the dialer (Contacts.kt)
         "contacts:status" -> Contacts.allowed(service)
@@ -264,6 +286,10 @@ class HostBridge(private val service: CapriService) {
             MusicLibrary.command(service, it) || CapriNotifications.instance?.control(it) == true || actions.media(it)
         }
         "media:open" -> CapriNotifications.instance?.openPlayer() ?: false
+        // (1.17) «¿qué me perdí?»: the summary's notices (kept in memory only when you turned it on, never a bank's)
+        "missed:state" -> NoticePolicy(service).let { JSONObject().put("on", it.missed).put("ai", it.missed && it.missedAi).put("allowed", CapriNotifications.allowed(service)) }
+        "missed:get" -> if (NoticePolicy(service).missed) CapriNotifications.instance?.missed(obj(args).optLong("since")) ?: JSONArray() else JSONArray()
+        "missed:clear" -> { CapriNotifications.instance?.clearMissed(); true }
         "note:open" -> CapriNotifications.instance?.open(obj(args).optString("key")) ?: false
         "note:reply" -> obj(args).let { a -> CapriNotifications.instance?.reply(a.optString("who"), a.optString("text").take(1000)) } ?: JSONObject.NULL // (1.12.0)
 

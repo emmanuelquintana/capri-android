@@ -71,7 +71,24 @@ object Recap {
     fun bump(c: Context, key: String, n: Int = 1) = synchronized(lock) {
         if (n <= 0) return@synchronized
         val p = prefs(c)
-        p.edit().putLong(key, p.getLong(key, 0L) + n).apply()
+        val ed = p.edit().putLong(key, p.getLong(key, 0L) + n)
+        // (1.17) «Tu semana»: the same count per day (counts only, no text), the last 14 days kept
+        if (key in COUNTERS) {
+            val now = System.currentTimeMillis()
+            val dk = "wk:" + today(now) + ":" + key
+            ed.putLong(dk, p.getLong(dk, 0L) + n)
+            val old = "wk:" + today(now - 15 * DAY_MS) + ":" + key
+            if (p.contains(old)) ed.remove(old)
+        }
+        ed.apply()
+    }
+
+    /** (1.17) [key] counted in the last 7 days (today included): what «Tu semana» shows. */
+    fun weekCount(c: Context, key: String, now: Long = System.currentTimeMillis()): Long {
+        val p = prefs(c)
+        var sum = 0L
+        for (i in 0..6) sum += p.getLong("wk:" + today(now - i * DAY_MS) + ":" + key, 0L)
+        return sum
     }
 
     /** From her page (HostBridge "recap:bump"): only the counters of [COUNTERS]. */
