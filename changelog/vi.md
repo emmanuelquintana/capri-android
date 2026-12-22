@@ -34,6 +34,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - «Không trọng lực» giờ hoạt động cùng chế độ game: cô ấy ở yên chỗ bạn đặt.
 - **Quy trình có tên:** tạo quy trình của riêng bạn và nói tên nó: «Capri, chế độ học» giảm âm lượng, mở nhạc và hẹn giờ, lần lượt từng bước. Tạo bằng giọng nói («Capri, tạo quy trình chế độ học») hoặc trong Capri của tôi › Quy trình. Bước gửi, gọi, xoá hoặc mua luôn hỏi phép bạn.
 - **Tuần của bạn, để chia sẻ:** một bức ảnh về những gì hai bạn đã làm cùng nhau (tin nhắn, trò chuyện, trò chơi, nhạc, tập trung), tâm trạng và skin của cô ấy. Chia sẻ hoặc lưu trong Chức năng › Tuần của bạn; không có gì từ cuộc trò chuyện của bạn.
+- **Hoạt ảnh của cộng đồng:** tab «Hoạt ảnh» mới trong cửa hàng cộng đồng. Tự vẽ dải khung hình của Capri, gửi từ trang web và khi được duyệt, chúng sẽ được thêm vào những gì cô ấy làm. Thêm các khoảnh khắc mới: bay lơ lửng không trọng lực, ra lệnh cho màn hình, gõ lên kính và giơ ngón cái khi xong.
 
 ## 1.16.9
 

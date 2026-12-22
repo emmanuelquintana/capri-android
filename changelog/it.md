@@ -34,6 +34,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - Senza gravità ora funziona insieme alla modalità gamer: resta dove la metti.
 - **Routine con nome:** crea le tue e di’ il nome: «Capri, modalità studio» abbassa il volume, mette musica e un timer, un passo dopo l’altro. Creale a voce («Capri, crea la routine modalità studio») o in Il mio Capri › Routine. I passi che inviano, chiamano, cancellano o comprano chiedono sempre il tuo permesso.
 - **La tua settimana, da condividere:** un’immagine con quello che avete fatto insieme (messaggi, chiacchierate, giochi, musica, focus), il suo umore e la sua skin. Condividila o salvala da Funzioni › La tua settimana; niente delle tue chat ci finisce.
+- **Animazioni della community:** nuova scheda «Animazioni» nel negozio della community. Disegna le tue strisce di Capri, inviale dal sito e, una volta approvate, si aggiungono a quelle che lei già fa. Nuovi momenti da animare: fluttuare senza gravità, dare ordini allo schermo, bussare al vetro e un pollice in su alla fine.
 
 ## 1.16.9
 

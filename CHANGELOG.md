@@ -35,6 +35,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - Sin gravedad ya funciona junto con el modo gamer: se queda donde la pongas.
 - **Rutinas con nombre:** crea las tuyas y di su nombre: «Capri, modo estudio» baja el volumen, pone música y un temporizador, uno tras otro. Se crean por voz («Capri, crea la rutina modo estudio») o en Mi Capri › Rutinas. Los pasos que envían, llaman, borran o compran siempre te piden permiso.
 - **Tu semana, para compartir:** una imagen con lo que hicieron juntas (mensajes, charlas, juegos, música, foco), su ánimo y su skin. La compartes o la guardas desde Funciones › Tu semana; no lleva nada de tus chats.
+- **Animaciones de la comunidad:** nueva pestaña «Animaciones» en la tienda comunitaria. Dibuja tus propias tiras de Capri, mándalas desde la web y, cuando se aprueban, se suman a las que ella hace. Además, nuevos momentos para animar: flotar sin gravedad, dar órdenes a la pantalla, tocar el cristal y un pulgar arriba al terminar.
 
 ## 1.16.9
 

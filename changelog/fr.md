@@ -34,6 +34,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Sans gravité fonctionne maintenant avec le mode gamer : elle reste où tu la poses.
 - **Routines nommées :** crée les tiennes et dis leur nom : « Capri, mode étude » baisse le volume, lance de la musique et un minuteur, l’un après l’autre. Crée-les à la voix (« Capri, crée la routine mode étude ») ou dans Mon Capri › Routines. Les étapes qui envoient, appellent, suppriment ou achètent demandent toujours ta permission.
 - **Ta semaine, à partager :** une image avec ce que vous avez fait ensemble (messages, discussions, jeux, musique, focus), son humeur et sa tenue. Partage-la ou enregistre-la depuis Fonctions › Ta semaine ; rien de tes chats n’y figure.
+- **Animations de la communauté :** un nouvel onglet « Animations » dans la boutique de la communauté. Dessine tes propres bandes de Capri, envoie-les depuis le site et, une fois approuvées, elles s’ajoutent à celles qu’elle fait. De nouveaux moments à animer : flotter sans gravité, donner des ordres à l’écran, taper sur la vitre et un pouce levé à la fin.
 
 ## 1.16.9
 

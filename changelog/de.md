@@ -34,6 +34,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Schwerelos funktioniert jetzt zusammen mit dem Gamer-Modus: sie bleibt, wo du sie hinsetzt.
 - **Routinen mit Namen:** Erstelle eigene und sag ihren Namen: „Capri, Lernmodus“ senkt die Lautstärke, spielt Musik und startet einen Timer, einen Schritt nach dem anderen. Per Sprache („Capri, erstelle die Routine Lernmodus“) oder unter Mein Capri › Routinen. Schritte, die senden, anrufen, löschen oder kaufen, fragen immer um Erlaubnis.
 - **Deine Woche zum Teilen:** ein Bild mit dem, was ihr zusammen gemacht habt (Nachrichten, Gespräche, Spiele, Musik, Fokus), ihrer Stimmung und ihrem Skin. Teile oder speichere es unter Funktionen › Deine Woche; nichts aus deinen Chats ist darauf.
+- **Community-Animationen:** neuer Tab «Animationen» im Community-Shop. Zeichne eigene Capri-Streifen, schick sie über die Website, und nach der Freigabe kommen sie zu denen, die sie schon macht. Dazu neue Momente: schwerelos schweben, dem Bildschirm Befehle geben, ans Glas klopfen und ein Daumen hoch zum Schluss.
 
 ## 1.16.9
 
