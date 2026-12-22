@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Điện thoại và máy tính kết nối với nhau:** liên kết bằng một mã rồi nói «Capri, gửi cái này sang máy tính» để chuyển ảnh, liên kết, văn bản và tệp qua Wi-Fi, có mã hóa và không cần máy chủ (cũng có ở Chia sẻ › Gửi sang máy tính). Chỉ hoạt động với thiết bị bạn liên kết và không gì nhận được tự mở.
 - **Ứng dụng rõ ràng hơn:** thanh dưới có 5 nút kèm tên: Chat, Trang chủ, Capri của tôi, Giải trí và Cài đặt.
 - Khi bật nghe, nhận dạng giọng nói bằng mạng nơ-ron là mặc định cho tiếng Tây Ban Nha và tiếng Anh.
 - **Trang chủ mới:** nút cấp quyền trực tiếp và thẻ «Khám phá» mỗi ngày giới thiệu một điều Capri đã làm được.

@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Tu celular y tu compu, conectados:** vincúlalos con un código y dile «Capri, manda esto a mi compu» para pasar fotos, enlaces, textos y archivos por tu Wi-Fi, cifrado y sin servidores (también con Compartir › Enviar a mi compu). Solo funciona con lo que tú vincules y nada de lo que llega se abre solo.
 - **Una app más clara:** la barra de abajo ahora tiene 5 botones con su nombre: Chat, Inicio, Mi Capri, Ocio y Ajustes.
 - El oído neuronal se usa por defecto en español e inglés si activas la escucha.
 - **Inicio nuevo:** un botón directo para dar el permiso y la tarjeta «Descubre», que te enseña cada día algo que Capri ya sabe hacer.

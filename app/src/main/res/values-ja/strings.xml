@@ -1249,4 +1249,16 @@
     <string name="recap_top_button">あなたのリキャップ ›</string>
     <string name="assistant_consent">先にサーバーとモデルを保存してください。オンにすると呼びかけを認識後に音声を送信します。faster-whisper は自分のサーバー、whisper-1 は OpenAI、nova-2 は Deepgram を使います。</string>
     <string name="chat_voice_start_capri">音声で会話するにはCapriを起動してください。</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">PCとのリンク</string>
+    <string name="link_got_file">%1$sからファイルが届いたよ</string>
+    <string name="link_got_link">%1$sからリンクが届いたよ</string>
+    <string name="link_got_text">%1$sからテキストが届いたよ</string>
+    <string name="link_copied">コピーしたよ</string>
+    <string name="link_share_label">PCに送る</string>
+    <string name="link_share_sending">PCに送信中…</string>
+    <string name="link_share_sent">%1$sに送ったよ</string>
+    <string name="link_share_notpaired">まずPCと連携してね。Capriに「PCと連携して」と言ってね。</string>
+    <string name="link_share_notfound">このWi-FiでPCが見つからなかったよ。</string>
+    <string name="link_share_failed">送れなかったよ。</string>
 </resources>

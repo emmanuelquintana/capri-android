@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Your phone and your PC, connected:** pair them with a code and tell her “Capri, send this to my PC” to move photos, links, texts and files over your Wi-Fi, encrypted and with no servers (also from Share › Send to my PC). It only works with what you pair, and nothing that arrives opens by itself.
 - **A clearer app:** the bottom bar now has 5 labeled buttons: Chat, Home, My Capri, Fun and Settings.
 - Neural recognition is the default for Spanish and English when listening is enabled.
 - **New Home:** a direct button to grant the permission and a «Discover» card that shows you something Capri can already do, every day.

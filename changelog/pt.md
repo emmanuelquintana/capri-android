@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **Seu celular e seu PC, conectados:** vincule os dois com um código e diga «Capri, manda isso pro meu PC» para passar fotos, links, textos e arquivos pelo seu Wi-Fi, criptografado e sem servidores (também em Compartilhar › Enviar ao meu PC). Só funciona com o que você vincular e nada do que chega abre sozinho.
 - **Um app mais claro:** a barra de baixo agora tem 5 botões com nome: Chat, Início, Meu Capri, Lazer e Ajustes.
 - O reconhecimento neural é o padrão em espanhol e inglês quando a escuta está ativa.
 - **Novo Início:** um botão direto para dar a permissão e o cartão «Descubra», que mostra todo dia algo que a Capri já sabe fazer.

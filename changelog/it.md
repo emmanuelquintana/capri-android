@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Telefono e PC collegati:** collegali con un codice e di’ «Capri, manda questo al mio PC» per passare foto, link, testi e file sul tuo Wi-Fi, cifrati e senza server (anche da Condividi › Invia al mio PC). Funziona solo con ciò che colleghi e nulla di ciò che arriva si apre da solo.
 - **Un'app più chiara:** la barra in basso ha 5 pulsanti con il nome: Chat, Home, Il mio Capri, Svago e Impostazioni.
 - Quando attivi l’ascolto, il riconoscimento neurale è predefinito per spagnolo e inglese.
 - **Nuova Home:** un pulsante diretto per dare il permesso e la scheda «Scopri», che ogni giorno mostra qualcosa che Capri sa già fare.

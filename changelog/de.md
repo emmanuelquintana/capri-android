@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Handy und PC verbunden:** koppel sie mit einem Code und sag „Capri, schick das an meinen PC“, um Fotos, Links, Texte und Dateien über dein WLAN zu schicken, verschlüsselt und ohne Server (auch über Teilen › An meinen PC). Es funktioniert nur mit dem, was du koppelst, und nichts, was ankommt, öffnet sich von selbst.
 - **Eine klarere App:** Die untere Leiste hat jetzt 5 beschriftete Tasten: Chat, Start, Mein Capri, Freizeit und Einstellungen.
 - Bei aktivierter Spracherkennung ist für Spanisch und Englisch die neuronale Erkennung voreingestellt.
 - **Neuer Start:** ein direkter Knopf für die Berechtigung und die Karte „Entdecke“, die dir täglich zeigt, was Capri schon kann.

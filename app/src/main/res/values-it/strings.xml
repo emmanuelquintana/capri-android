@@ -1253,4 +1253,16 @@
     <string name="recap_top_button">Il tuo recap ›</string>
     <string name="assistant_consent">Salva prima server e modello. Se attivo, CapriAssistant invia l’audio dopo aver riconosciuto il richiamo. faster-whisper usa il tuo server, whisper-1 usa OpenAI e nova-2 usa Deepgram.</string>
     <string name="chat_voice_start_capri">Attiva Capri per parlare a voce.</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">Collegamento con il PC</string>
+    <string name="link_got_file">%1$s ti ha mandato un file</string>
+    <string name="link_got_link">%1$s ti ha mandato un link</string>
+    <string name="link_got_text">%1$s ti ha mandato un testo</string>
+    <string name="link_copied">Copiato</string>
+    <string name="link_share_label">Invia al mio PC</string>
+    <string name="link_share_sending">Invio al tuo PC…</string>
+    <string name="link_share_sent">Inviato a %1$s</string>
+    <string name="link_share_notpaired">Prima collega il PC: di’ a Capri «collega il mio PC».</string>
+    <string name="link_share_notfound">Non ho trovato il PC su questo Wi-Fi.</string>
+    <string name="link_share_failed">Impossibile inviarlo.</string>
 </resources>

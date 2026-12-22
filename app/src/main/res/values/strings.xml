@@ -1279,4 +1279,16 @@
     <string name="recap_top_button">Your recap ›</string>
     <string name="assistant_consent">Save the server and model first. If enabled, CapriAssistant sends audio after recognizing your wake phrase. faster-whisper uses your server, whisper-1 uses OpenAI and nova-2 uses Deepgram.</string>
     <string name="chat_voice_start_capri">Turn Capri on to talk by voice.</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">Capri link (PC)</string>
+    <string name="link_got_file">%1$s sent you a file</string>
+    <string name="link_got_link">%1$s sent you a link</string>
+    <string name="link_got_text">%1$s sent you a text</string>
+    <string name="link_copied">Copied</string>
+    <string name="link_share_label">Send to my PC</string>
+    <string name="link_share_sending">Sending to your PC…</string>
+    <string name="link_share_sent">Sent to %1$s</string>
+    <string name="link_share_notpaired">Pair your PC first: tell Capri “pair my PC”.</string>
+    <string name="link_share_notfound">Couldn’t find your PC on this Wi-Fi.</string>
+    <string name="link_share_failed">Couldn’t send it.</string>
 </resources>

@@ -1271,4 +1271,16 @@
     <string name="recap_top_button">Твой рекап ›</string>
     <string name="assistant_consent">Сначала сохраните сервер и модель. После включения CapriAssistant отправляет аудио при распознавании обращения. faster-whisper использует ваш сервер, whisper-1 — OpenAI, nova-2 — Deepgram.</string>
     <string name="chat_voice_start_capri">Включите Капри для голосового общения.</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">Связь с компьютером</string>
+    <string name="link_got_file">%1$s прислал файл</string>
+    <string name="link_got_link">%1$s прислал ссылку</string>
+    <string name="link_got_text">%1$s прислал текст</string>
+    <string name="link_copied">Скопировано</string>
+    <string name="link_share_label">Отправить на мой компьютер</string>
+    <string name="link_share_sending">Отправляю на компьютер…</string>
+    <string name="link_share_sent">Отправлено на %1$s</string>
+    <string name="link_share_notpaired">Сначала свяжи компьютер: скажи Capri «свяжи мой компьютер».</string>
+    <string name="link_share_notfound">Не нашла компьютер в этом Wi-Fi.</string>
+    <string name="link_share_failed">Не удалось отправить.</string>
 </resources>

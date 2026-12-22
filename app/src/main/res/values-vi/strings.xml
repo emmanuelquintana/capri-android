@@ -1249,4 +1249,16 @@
     <string name="recap_top_button">Tổng kết của bạn ›</string>
     <string name="assistant_consent">Lưu máy chủ và mô hình trước khi bật. CapriAssistant gửi âm thanh sau khi nhận ra lời gọi. faster-whisper dùng máy chủ của bạn, whisper-1 dùng OpenAI và nova-2 dùng Deepgram.</string>
     <string name="chat_voice_start_capri">Bật Capri để trò chuyện bằng giọng nói.</string>
+    <!-- (1.17.0) celular ↔ PC (Link.kt) -->
+    <string name="link_channel">Liên kết với máy tính</string>
+    <string name="link_got_file">%1$s đã gửi một tệp</string>
+    <string name="link_got_link">%1$s đã gửi một liên kết</string>
+    <string name="link_got_text">%1$s đã gửi một đoạn văn bản</string>
+    <string name="link_copied">Đã sao chép</string>
+    <string name="link_share_label">Gửi sang máy tính</string>
+    <string name="link_share_sending">Đang gửi sang máy tính…</string>
+    <string name="link_share_sent">Đã gửi tới %1$s</string>
+    <string name="link_share_notpaired">Hãy liên kết máy tính trước: nói với Capri «liên kết máy tính».</string>
+    <string name="link_share_notfound">Không thấy máy tính trong Wi-Fi này.</string>
+    <string name="link_share_failed">Không gửi được.</string>
 </resources>
