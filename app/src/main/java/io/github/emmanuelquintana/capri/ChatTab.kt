@@ -772,6 +772,12 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         return t
     }
 
+    /** (1.17.0) A message from a button of the app («Revisar a Capri»): written and sent as if you typed it. */
+    fun say(text: String) {
+        field.setText(text)
+        send()
+    }
+
     private fun send() {
         val text = field.text.toString().trim()
         if (text.isEmpty() || waiting != null) return

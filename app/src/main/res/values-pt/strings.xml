@@ -1282,4 +1282,6 @@
     <string name="voice_dl_continue">Continuar</string>
     <string name="voice_dl_start">Baixando o necessário para ouvir você (%1$d MB)…</string>
     <string name="voice_dl_fail">Não foi possível baixar tudo. Verifique sua conexão e tente de novo.</string>
+    <string name="selfcheck_button">Verificar a Capri ›</string>
+    <string name="selfcheck_ask">Capri, verifique-se</string>
 </resources>

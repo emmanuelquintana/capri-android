@@ -1196,6 +1196,11 @@ class MainActivity : Activity() {
         // (1.17) Descubre: the things she can do, so people find the options they already have
         addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
 
+        // (1.17.0) «Capri, revísate»: she looks at her mic, ears, permissions, internet and AI, says what fails and offers the fix
+        addView(ui.button(getString(R.string.selfcheck_button), Ui.Kind.LINE) {
+            show(TAB_CHAT)
+            chat.say(getString(R.string.selfcheck_ask))
+        }, ui.block(14))
         // (1.17) Comandos and the voice tutorial: one row of two quiet buttons instead of a card and a paragraph
         addView(ui.row().apply {
             addView(ui.button(getString(R.string.tab_cmds) + " ›", Ui.Kind.LINE) { show(TAB_CMDS) }.also { spots["news:cmds"] = it },

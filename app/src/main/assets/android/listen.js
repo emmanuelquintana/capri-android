@@ -8,6 +8,7 @@ import { extraAsk } from './asks.js';
 import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
 import { holdCall, confirmCallsOn } from './call-confirm.js'; // (1.17.0) «¿Llamo a mamá?»: she asks before dialing
+import { SELF_ASK, selfAsk } from './selfcheck.js'; // (1.17.0) «revísate»: her mic, ears, permissions, internet and AI, with a fix on your «sí»
 import { BRIEF_ASK, briefLine } from './briefing.js'; // (1.17.0) «mi resumen del día»: greeting, date, weather and two headlines
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
@@ -631,7 +632,7 @@ function pickHeard(heard) {
     if (!t) return 0;
     try {
       if (parseClock(t) || parseCall(t) || askedPhone(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
-      if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t) || BRIEF_ASK.test(t)) return 3; // (1.14.0) her own quick answers
+      if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t) || BRIEF_ASK.test(t) || SELF_ASK.test(t)) return 3; // (1.14.0) her own quick answers
       return repair(t).verb ? 1 : 0;
     } catch { return 0; }
   };
@@ -690,6 +691,9 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
     if (!current()) return;
     if (!text || SHOW_ASK.test(text)) return answer(t.back, 'laugh', '');
   }
+  // (1.17.0) «Capri, revísate» and your «sí» to her offer to fix what she found (selfcheck.js)
+  const checked = await selfAsk(text, lang);
+  if (checked) return answer(checked.line, checked.face);
   const dozing = Boolean(capri.dormant);
   capri.wake?.();
 

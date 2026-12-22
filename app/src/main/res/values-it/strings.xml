@@ -1271,4 +1271,6 @@
     <string name="voice_dl_continue">Continua</string>
     <string name="voice_dl_start">Scarico quello che serve per sentirti (%1$d MB)…</string>
     <string name="voice_dl_fail">Non è stato possibile scaricare tutto. Controlla la connessione e riprova.</string>
+    <string name="selfcheck_button">Controlla Capri ›</string>
+    <string name="selfcheck_ask">Capri, controllati</string>
 </resources>

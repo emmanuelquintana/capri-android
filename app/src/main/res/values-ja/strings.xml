@@ -1267,4 +1267,6 @@
     <string name="voice_dl_continue">続ける</string>
     <string name="voice_dl_start">聞き取りに必要なものをダウンロード中（%1$d MB）…</string>
     <string name="voice_dl_fail">すべてをダウンロードできませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="selfcheck_button">カプリをチェック ›</string>
+    <string name="selfcheck_ask">カプリ、チェックして</string>
 </resources>

@@ -1271,4 +1271,6 @@
     <string name="voice_dl_continue">Fortfahren</string>
     <string name="voice_dl_start">Lade herunter, was zum Hören nötig ist (%1$d MB)…</string>
     <string name="voice_dl_fail">Nicht alles konnte geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="selfcheck_button">Capri prüfen ›</string>
+    <string name="selfcheck_ask">Capri, überprüf dich</string>
 </resources>

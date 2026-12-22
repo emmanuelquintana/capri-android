@@ -9,6 +9,7 @@ import { extraAsk } from './asks.js';
 import { clean as cleanMarks, mood } from '../capri/src/renderer/js/chat.js';
 import { LIMITS, storedText, fitHistory, parsePart, PartBuffer, RECEIVED, TOO_BIG, cleanKeepingCode } from './longtext.js';
 import { studyMode } from './study.js';
+import { selfAsk } from './selfcheck.js'; // (1.17.0) «revísate»: her mic, ears, permissions, internet and AI, with a fix on your «sí»
 
 // (1.16.x) her answer as she says it, but a code block in it stays as it was written (no `_`, `#` or `*` taken out of code)
 const clean = (text) => cleanKeepingCode(String(text).replace(/<think>[\s\S]*?(<\/think>|$)/g, ''), cleanMarks);
@@ -113,6 +114,8 @@ export function appChat({ lang }) {
     try {
       dev.capri?.pulse?.(); // (over your screen too: she heard you)
       // what she does right away (games, history, a WhatsApp message, music, an app…), not asked to her AI
+      const checked = short ? await selfAsk(text, lang()) : null;
+      if (checked) return reply(checked.line, checked.face);
       const did = short ? extraAsk(text, lang()) : null;
       if (did) {
         // (1.17.0) expenses: in this phone's history (to read again), but never in the account copy

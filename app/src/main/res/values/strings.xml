@@ -1297,4 +1297,6 @@
     <string name="voice_dl_continue">Continue</string>
     <string name="voice_dl_start">Downloading what it needs to hear you (%1$d MB)…</string>
     <string name="voice_dl_fail">Could not download everything. Check your connection and try again.</string>
+    <string name="selfcheck_button">Check Capri ›</string>
+    <string name="selfcheck_ask">Capri, check yourself</string>
 </resources>

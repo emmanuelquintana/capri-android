@@ -6,6 +6,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 
 - **✨ What's new**
 - **Call mode:** say "Capri, call me" and talk like on a real call: she keeps listening, takes the initiative when you go quiet, never repeats the same lines, and you hang up with "hang up" or "bye".
+- **"Capri, check yourself":** she tests her microphone, permissions, internet and AI, tells you in plain words what's wrong and fixes it with your "yes". There is also a "Check Capri" button on Home.
 - **Understands more ways of talking to her:** "louder", "turn the music down", "change the song", "mute" or a 3-minute timer are handled instantly.
 - **Calls ask first:** before dialing, Capri asks "Should I call Mom?" and waits for your "yes". "No", "cancel" or "stop" and she doesn't call.
 - **Your day in one go:** say "Capri, my daily brief" and she gives you the greeting, the date, the weather and two headlines.

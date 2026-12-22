@@ -1289,4 +1289,6 @@
     <string name="voice_dl_continue">Продолжить</string>
     <string name="voice_dl_start">Загружаю всё необходимое, чтобы слышать вас (%1$d МБ)…</string>
     <string name="voice_dl_fail">Не удалось загрузить всё. Проверьте подключение и попробуйте снова.</string>
+    <string name="selfcheck_button">Проверить Капри ›</string>
+    <string name="selfcheck_ask">Капри, проверь себя</string>
 </resources>

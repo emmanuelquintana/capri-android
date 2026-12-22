@@ -131,6 +131,9 @@ class HostBridge(private val service: CapriService) {
         // "Pegar" for her key box: what you copied (Android lets her read it while you type in her panel)
         "clipboard:read" -> clipboard()
         "device:info" -> actions.deviceInfo()
+        // (1.17.0) «Capri, revísate»: what she sees in herself (Doctor.kt), and one small fix from a closed list
+        "doctor:facts" -> Doctor.facts(service)
+        "doctor:fix" -> Doctor.fix(service, obj(args).optString("id"))
 
         // her window
         "overlay:ready" -> { service.overlay?.ready(); service.onPageReady() }
