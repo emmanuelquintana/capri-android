@@ -2226,6 +2226,12 @@ on('settings:apply', async (p = {}) => {
     delete apiKeys[p.forgetKey];
     updateConfig({ apiKeys, ...(cfg.provider === p.forgetKey ? { provider: 'pollinations' } : {}) });
   }
+  // (1.17) keys brought back from the account's vault (Vault.kt): sealed to this phone already, only for the services that had none
+  if (p.restoreKeys && typeof p.restoreKeys === 'object') {
+    const apiKeys = { ...cfg.apiKeys };
+    for (const [id, v] of Object.entries(p.restoreKeys)) if (/^[a-z0-9_-]{1,40}$/.test(id) && typeof v === 'string' && v) apiKeys[id] = v;
+    updateConfig({ apiKeys });
+  }
   if ('voiceCloud' in p) updateConfig({ voiceCloud: Boolean(p.voiceCloud) }); // (1.12.0) her voice in the cloud (Fish) or local (CapriVoice.answerEngine)
   if ('speakChat' in p) updateConfig({ speakChat: Boolean(p.speakChat) }); // (1.11.7) her chat answers out loud (chatvoice.js)
   // (1.11.0) Capri Voice V8 (CapriVoice.kt, voicelines.js): her recorded phrases, what says her new answers,

@@ -10,6 +10,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Entende mais jeitos de falar com ela:** «aumenta mais o volume», «abaixa a música», «muda de música», «tira o som» ou um cronômetro de 3 minutos resolvem na hora.
 - **Ligações com confirmação:** antes de ligar, a Capri pergunta «Ligo para a mamãe?» e espera o seu «sim». Com «não», «cancela» ou «para», ela não liga.
 - **Resumo do dia:** diga «Capri, meu resumo do dia» e ela fala a saudação, a data, o clima e duas notícias de uma vez.
+- **Suas chaves, seguras na sua conta (opcional):** guarde suas chaves de IA e de voz na conta, cifradas com um código que só você tem, e recupere-as em outro dispositivo. Nem a Capri consegue lê-las; se perder o código, não dá para recuperá-las.
 - **Um app mais claro:** a barra de baixo agora tem 5 botões com nome: Chat, Início, Meu Capri, Lazer e Ajustes.
 - O reconhecimento neural é o padrão em espanhol e inglês quando a escuta está ativa.
 - **Novo Início:** um botão direto para dar a permissão e o cartão «Descubra», que mostra todo dia algo que a Capri já sabe fazer.

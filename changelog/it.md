@@ -10,6 +10,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Capisce più modi di parlarle:** «alza ancora il volume», «abbassa la musica», «cambia canzone», «togli l'audio» o un timer di 3 minuti vanno subito.
 - **Chiamate con conferma:** prima di chiamare, Capri chiede «Chiamo mamma?» e aspetta il tuo «sì». Con «no», «annulla» o «ferma» non chiama.
 - **Riassunto del giorno:** di' «Capri, il mio riassunto del giorno» e lei dice saluto, data, meteo e due notizie in un colpo.
+- **Le tue chiavi al sicuro nel tuo account (facoltativo):** conserva le chiavi di IA e voce nel tuo account, cifrate con un codice che hai solo tu, e recuperale su un altro dispositivo. Nemmeno Capri può leggerle; se perdi il codice non si possono recuperare.
 - **Un'app più chiara:** la barra in basso ha 5 pulsanti con il nome: Chat, Home, Il mio Capri, Svago e Impostazioni.
 - Quando attivi l’ascolto, il riconoscimento neurale è predefinito per spagnolo e inglese.
 - **Nuova Home:** un pulsante diretto per dare il permesso e la scheda «Scopri», che ogni giorno mostra qualcosa che Capri sa già fare.

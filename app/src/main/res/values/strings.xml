@@ -1301,4 +1301,36 @@
     <string name="voice_dl_fail">Could not download everything. Check your connection and try again.</string>
     <string name="selfcheck_button">Check Capri ›</string>
     <string name="selfcheck_ask">Capri, check yourself</string>
+    <!-- (1.17) Keys in your account, locked with a secret only you have -->
+    <string name="vault_title">My keys in my account</string>
+    <string name="vault_how">Optional. Keeps your AI and voice keys in your account, locked with a code only you have: not even Capri can read them. That way you get them back on another phone or on the PC.</string>
+    <string name="vault_save">Save my keys</string>
+    <string name="vault_update">Update saved keys</string>
+    <string name="vault_bring">Bring my keys here</string>
+    <string name="vault_change">Change code or password</string>
+    <string name="vault_erase">Erase keys from the account</string>
+    <string name="vault_erase_sure">Erase the locked copy of your keys from your account? The keys on this phone stay.</string>
+    <string name="vault_explain">This is your recovery code. Write it down somewhere safe: it is the only thing that opens your saved keys. If you lose it, those keys CANNOT be recovered (you would have to paste them again). Capri can\'t help you get them back.</string>
+    <string name="vault_copy">Copy code</string>
+    <string name="vault_copied">Code copied</string>
+    <string name="vault_noted">I wrote it down</string>
+    <string name="vault_own">Use my own password</string>
+    <string name="vault_own_how">Pick a long password (at least 10 characters) you don\'t use anywhere else. If you forget it, your saved keys can\'t be recovered.</string>
+    <string name="vault_own_hint">Password</string>
+    <string name="vault_own_again">Repeat the password</string>
+    <string name="vault_confirm">Type the code again to confirm you wrote it down.</string>
+    <string name="vault_secret_hint">Code or password</string>
+    <string name="vault_mismatch">They don\'t match.</string>
+    <string name="vault_change_how">Your saved keys are locked again with a new code (the one Capri gives you) or a password of yours. The old one stops working.</string>
+    <string name="vault_new_code">New code</string>
+    <string name="vault_ok_saved">Done: %1$d keys saved and locked in your account.</string>
+    <string name="vault_ok_brought">Done: %1$d keys brought back.</string>
+    <string name="vault_ok_none">This phone already had all your saved keys.</string>
+    <string name="vault_ok_changed">Done: your saved keys now use the new code.</string>
+    <string name="vault_ok_erased">The keys copy was erased from your account.</string>
+    <string name="vault_err_wrong">That code or password doesn\'t open your saved keys.</string>
+    <string name="vault_err_new">Those keys were saved by a newer Capri: update the app.</string>
+    <string name="vault_err_none">There are no saved keys in your account.</string>
+    <string name="vault_err_short">The password must be at least 10 characters.</string>
+    <string name="vault_err_empty">This phone has no keys to save.</string>
 </resources>

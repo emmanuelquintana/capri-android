@@ -10,6 +10,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Elle comprend plus de façons de parler :** « monte plus le son », « baisse la musique », « change de chanson », « coupe le son » ou un minuteur de 3 minutes passent tout de suite.
 - **Appels avec confirmation :** avant d’appeler, Capri demande « J’appelle maman ? » et attend ton « oui ». Avec « non », « annule » ou « stop », elle n’appelle pas.
 - **Ton résumé du jour :** dis « Capri, mon résumé du jour » et elle te donne le bonjour, la date, la météo et deux infos.
+- **Tes clés, à l'abri dans ton compte (facultatif) :** garde tes clés d'IA et de voix dans ton compte, chiffrées avec un code que toi seul as, et retrouve-les sur un autre appareil. Même Capri ne peut pas les lire ; si tu perds le code, elles sont irrécupérables.
 - **Une appli plus claire :** la barre du bas a 5 boutons avec leur nom : Chat, Accueil, Mon Capri, Loisirs et Réglages.
 - La reconnaissance neuronale est activée par défaut pour l’espagnol et l’anglais lorsque vous activez l’écoute.
 - **Nouvel accueil :** un bouton direct pour donner l'autorisation et une carte « Découvre » qui te montre chaque jour ce que Capri sait déjà faire.

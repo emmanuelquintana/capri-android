@@ -11,6 +11,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Entiende más formas de hablarle:** «sube más el volumen», «bájale a la música», «cambia de canción», «quita el sonido» o «cronómetro de 3 minutos» ya se resuelven al momento.
 - **Llamadas con confirmación:** antes de llamar, Capri pregunta «¿Llamo a mamá?» y espera tu «sí». Con «no», «cancela» o «para» no llama.
 - **Resumen del día:** di «Capri, mi resumen del día» y te dice el saludo, la fecha, el clima y dos noticias de una vez.
+- **Tus claves, a salvo en tu cuenta (opcional):** guarda tus claves de IA y de voz en tu cuenta, cifradas con un código que solo tú tienes, y recupéralas en otro dispositivo. Ni Capri puede leerlas; si pierdes el código no se pueden recuperar.
 - **Una app más clara:** la barra de abajo ahora tiene 5 botones con su nombre: Chat, Inicio, Mi Capri, Ocio y Ajustes.
 - El oído neuronal se usa por defecto en español e inglés si activas la escucha.
 - **Inicio nuevo:** un botón directo para dar el permiso y la tarjeta «Descubre», que te enseña cada día algo que Capri ya sabe hacer.

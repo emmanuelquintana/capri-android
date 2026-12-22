@@ -1300,4 +1300,36 @@
     <string name="voice_dl_fail">No se pudo bajar todo. Revisa tu conexión e inténtalo otra vez.</string>
     <string name="selfcheck_button">Revisar a Capri ›</string>
     <string name="selfcheck_ask">Capri, revísate</string>
+    <!-- (1.17) Claves en la cuenta, cifradas con un secreto que solo tienes tú -->
+    <string name="vault_title">Mis claves en la cuenta</string>
+    <string name="vault_how">Opcional. Guarda tus claves de IA y de voz en tu cuenta, cifradas con un código que solo tú tienes: ni Capri puede leerlas. Así las recuperas en otro teléfono o en la PC.</string>
+    <string name="vault_save">Guardar mis claves</string>
+    <string name="vault_update">Actualizar claves guardadas</string>
+    <string name="vault_bring">Traer mis claves aquí</string>
+    <string name="vault_change">Cambiar código o contraseña</string>
+    <string name="vault_erase">Borrar claves de la cuenta</string>
+    <string name="vault_erase_sure">¿Borrar de tu cuenta la copia cifrada de tus claves? Las claves de este teléfono se quedan.</string>
+    <string name="vault_explain">Este es tu código de recuperación. Anótalo en un lugar seguro: es lo único que abre tus claves guardadas. Si lo pierdes, esas claves NO se pueden recuperar (tendrías que volver a pegarlas). Capri no puede ayudarte a recuperarlas.</string>
+    <string name="vault_copy">Copiar código</string>
+    <string name="vault_copied">Código copiado</string>
+    <string name="vault_noted">Ya lo anoté</string>
+    <string name="vault_own">Usar mi propia contraseña</string>
+    <string name="vault_own_how">Elige una contraseña larga (mínimo 10 caracteres) que no uses en otro lado. Si la olvidas, tus claves guardadas no se pueden recuperar.</string>
+    <string name="vault_own_hint">Contraseña</string>
+    <string name="vault_own_again">Repite la contraseña</string>
+    <string name="vault_confirm">Escribe el código otra vez para confirmar que lo anotaste.</string>
+    <string name="vault_secret_hint">Código o contraseña</string>
+    <string name="vault_mismatch">No coinciden.</string>
+    <string name="vault_change_how">Se vuelven a cifrar tus claves guardadas con un código nuevo (el que Capri te dé) o con una contraseña tuya. El anterior deja de servir.</string>
+    <string name="vault_new_code">Código nuevo</string>
+    <string name="vault_ok_saved">Listo: %1$d claves guardadas y cifradas en tu cuenta.</string>
+    <string name="vault_ok_brought">Listo: %1$d claves recuperadas.</string>
+    <string name="vault_ok_none">Este teléfono ya tenía todas tus claves guardadas.</string>
+    <string name="vault_ok_changed">Listo: tus claves guardadas ahora usan el código nuevo.</string>
+    <string name="vault_ok_erased">Se borró la copia de claves de tu cuenta.</string>
+    <string name="vault_err_wrong">Ese código o contraseña no abre tus claves guardadas.</string>
+    <string name="vault_err_new">Esas claves las guardó una versión más nueva de Capri: actualiza la app.</string>
+    <string name="vault_err_none">No hay claves guardadas en tu cuenta.</string>
+    <string name="vault_err_short">La contraseña debe tener al menos 10 caracteres.</string>
+    <string name="vault_err_empty">Este teléfono no tiene claves que guardar.</string>
 </resources>
