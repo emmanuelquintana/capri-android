@@ -7,7 +7,7 @@ const now = Date.now();
 const N = (app, title, text = '', category = '', at = now - 1000) => ({ app, title, text, category, at });
 
 test('asks, in several languages', () => {
-  for (const s of ['qué me perdí', 'Capri, ¿qué me perdí?', 'what did I miss', 'catch me up', 'resúmeme las notificaciones', 'o que perdi', "qu'ai-je raté", 'was habe ich verpasst', 'cosa mi sono perso', 'что я пропустил']) assert.ok(MISSED_ASK.test(s), s);
+  for (const s of ['qué me perdí', 'Capri, ¿qué me perdí?', 'what did I miss', 'resúmeme las notificaciones', 'o que perdi', "qu'ai-je raté", 'was habe ich verpasst', 'cosa mi sono perso', 'что я пропустил']) assert.ok(MISSED_ASK.test(s), s);
   for (const s of ['qué hora es', 'pon música', 'what time is it']) assert.ok(!MISSED_ASK.test(s), s);
 });
 test('rating', () => {

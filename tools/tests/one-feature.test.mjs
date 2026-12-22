@@ -1,0 +1,73 @@
+// One spoken phrase must make exactly ONE feature answer (routines, Pilot, call mode, expenses, images, phone link, «revísate»,
+// «qué me perdí», dictate, receipts, the daily brief, links, memory, repeating reminders). Each line asks every detector at once.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const A = '../../app/src/main/assets/android/';
+const m = (n) => import(A + n + '.js');
+const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp] = await Promise.all(
+  ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core'].map(m));
+const { route } = await import('./route.mjs');
+
+const ROUTINES = [{ name: 'modo estudio', steps: ['abre spotify'] }, { name: 'study mode', steps: ['open spotify'] }];
+const safe = (fn) => { try { return !!fn(); } catch { return false; } };
+const DETECT = {
+  expenses: (t) => ex.parse(t),
+  routineCreate: (t) => ro.parseCreate(t),
+  routineManage: (t) => ro.parseManage(t),
+  routineRun: (t) => ro.matchRoutine(t, ROUTINES),
+  call: (t) => cm.wantsCall(t),
+  hangUp: (t) => cm.wantsHangUp(t),
+  selfCheck: (t) => sc.SELF_ASK.test(t),
+  missed: (t) => mi.MISSED_ASK.test(t),
+  phoneLink: (t) => li.askLink(t),
+  images: (t) => im.parse(t),
+  brief: (t) => br.BRIEF_ASK.test(t),
+  dictate: (t) => di.DICTATE_ASK.test(t),
+  receipt: (t) => re.wantsReceipt(t),
+  pilot: (t) => pi.PILOT_ASK.test(t) || pi.PILOT_ON.test(t) || pi.PILOT_OFF.test(t),
+  memory: (t) => me.understand(t),
+  pageLink: (t) => pg.wantsLink(t),
+  reminderExtras: (t) => { if (!/^(?:capri[, ]+)?(?:recu[eé]rda|remind|rappelle|lembra|erinnere|ricordami|напомни|nhắc|リマインド)/iu.test(t)) return false; const x = rp.parseExtras(t); return x && (x.rep || x.insist); },
+};
+const who = (t) => Object.keys(DETECT).filter((k) => safe(() => DETECT[k](t)));
+
+// [phrase, the only feature that must answer]
+const ONE = [
+  ['gasté 120 en comida', 'expenses'], ['cuánto llevo este mes', 'expenses'], ['pon mi límite en 3000', 'expenses'], ['I spent 40 on food', 'expenses'],
+  ['crea la rutina modo estudio: abre spotify', 'routineCreate'], ['modo estudio', 'routineRun'], ['study mode', 'routineRun'],
+  ['llámame', 'call'], ['capri llámame', 'call'], ['cuelga', 'hangUp'],
+  ['revísate', 'selfCheck'], ['capri revísate', 'selfCheck'],
+  ['qué me perdí', 'missed'], ['qué me perdí mientras jugaba', 'missed'],
+  ['manda esto a mi compu', 'phoneLink'], ['send this to my pc', 'phoneLink'],
+  ['dibuja un círculo azul', 'images'],
+  ['mi resumen del día', 'brief'], ['give me my morning briefing', 'brief'],
+  ['dicta un mensaje', 'dictate'],
+  ['foto del ticket', 'receipt'],
+  ['piloto abre ajustes', 'pilot'],
+  ['resume este enlace https://a.com', 'pageLink'],
+  ['recuérdame tomar agua cada día a las 8', 'reminderExtras'],
+];
+for (const [said, only] of ONE) {
+  test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));
+}
+
+// ordinary commands never go to any of the 1.17 features
+const NONE = ['pon dulce soledad', 'qué hora es', 'llama a mamá', 'pon una alarma a las 7', 'apaga las luces', 'abre spotify', 'qué clima hace', 'dame las noticias',
+  'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody'];
+for (const said of NONE) {
+  test(`«${said}» no es de ninguna función nueva`, () => assert.deepEqual(who(said), []));
+}
+
+// every phrase of the commands bank keeps its route and no new feature takes it
+const bank = readFileSync(new URL('./commands-bank.test.mjs', import.meta.url), 'utf8');
+test('la lista de comandos de siempre no la toma ninguna función nueva (salvo el resumen del día, que es suyo)', () => {
+  const rows = [...bank.matchAll(/\['(es|en|fr|pt|ru|vi|ja|de|it)', '((?:[^'\\]|\\.)*)', '([^']+)'\]/g)];
+  assert.ok(rows.length > 100);
+  const bad = [];
+  for (const [, lang, said, kind] of rows) {
+    const got = who(said).filter((k) => !(kind === 'brief' && k === 'brief'));
+    if (got.length) bad.push(`${lang}: ${said} → ${got.join(',')} (era ${kind})`);
+  }
+  assert.deepEqual(bad, []);
+});

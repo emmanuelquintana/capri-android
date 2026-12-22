@@ -25,7 +25,7 @@ export const wantsHangUp = (text) => {
 };
 
 // "llámame" / "modo llamada" / "hablemos en llamada": asks for the call mode
-const START = /(?:modo llamada|llamada contigo|llamame|hablemos por llamada|hablemos como en una llamada|call mode|call me|let s have a call|let s talk like a call|mode appel|appelle moi|modo chamada|me liga|ligue pra mim|anrufmodus|ruf mich an|modalita chiamata|chiamami|режим звонка|позвони мне|chế độ gọi|gọi cho tôi|通話モード|電話して)/u;
+const START = /(?:modo llamada|llamada contigo|llamame|hablemos por llamada|hablemos como en una llamada|call mode|call me|let s have a call|let s talk like a call|mode appel|appelle moi|modo chamada|me liga|ligue pra mim|anrufmodus|ruf mich an|modalita chiamata|chiamami|режим звонка|позвони мне|chế độ gọi|gọi cho tôi|通話モード|私に電話して|電話で話そう)/u;
 export const wantsCall = (text) => START.test(norm(text)) && !/^(?:llama|call|appelle|liga|ruf|chiama|позвони)\s+(?:a|al|to|au)\s/.test(norm(text));
 
 // ---- she never says the same thing twice in a row -------------------------------------------------------------------

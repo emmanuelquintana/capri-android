@@ -264,6 +264,15 @@
     <string name="settings_memory_forget">Забыть всё</string>
     <string name="settings_memory_forget_one">Забыть это</string>
     <string name="settings_memory_forgot">Забыто.</string>
+    <string name="settings_memory_add">Добавить заметку</string>
+    <string name="settings_memory_edit">Исправить заметку</string>
+    <string name="settings_memory_hint">Что-то, что она должна помнить о тебе</string>
+    <string name="settings_memory_tap">Нажми на заметку, чтобы исправить её. Написанное тобой остаётся как есть, а забытое не возвращается.</string>
+    <string name="initiative_title">Её инициатива</string>
+    <string name="initiative_how">Время от времени она спрашивает о настоящих делах в твоей жизни, например «как прошёл экзамен?», один раз и в подходящий момент. Она опирается на то, что помнит о тебе, и, только если ты разрешил(а), на календарь. Она никогда не заговаривает о здоровье, утратах, деньгах и расставаниях и молчит в режимах гейм, фокус и дзен.</string>
+    <string name="initiative_low">Немного</string>
+    <string name="initiative_normal">Обычно</string>
+    <string name="initiative_high">Часто</string>
     <string name="ai_key_saved_hint">Оставь пустым, чтобы сохранить ключи, или вставь ещё один, чтобы добавить</string>
     <string name="settings_intro_again_how">Это только повторит её приветствие. Твой ИИ, ключ и её настройки останутся как есть; на шаге с ИИ просто нажми «Далее».</string>
     <string name="settings_intro_again_go">Повторить</string>
@@ -439,6 +448,8 @@
     <string name="agenda_soon_text">Уже скоро, чум. Говорю заранее, чтобы не пришлось бежать.</string>
     <string name="reminder_title">⏰ Напоминание Капри</string>
     <string name="reminder_default">Ты просил напомнить тебе об этом.</string>
+    <string name="reminder_nag">Я всё ещё здесь: %1$s. Скажи «готово», когда закончишь.</string>
+    <string name="reminder_done_action">Готово</string>
     <!-- 1.9.0: report a bug (Report.kt) -->
     <string name="settings_report">Сообщить об ошибке</string>
     <string name="settings_report_how">Расскажи, что случилось, и это придёт Эмме в Discord. Вместе с этим уходят версия приложения, твой Android и модель телефона, и внутренний журнал ошибок Капри — без твоего имени, сообщений и ключей.</string>
@@ -1275,6 +1286,11 @@
     <string name="conv_delete_ask">Удалить «%1$s»? Всё, что в нём сказано, и то, что она помнит из него, будет стёрто. Это нельзя отменить.</string>
     <string name="conv_save">Сохранить</string>
     <string name="conv_busy">Сначала дождись её ответа.</string>
+    <string name="perm_bank_title">Уступать место банковским приложениям</string>
+    <string name="perm_bank_why">Банки вроде Nu не открываются, если у приложения включены «Специальные возможности» или доступ к уведомлениям. Я отключаю их, пока открыт банк, и включаю снова, когда ты выходишь, так что удалять меня не нужно. Без компьютера: используется бесплатное приложение Shizuku, запускаемое с телефона через «Отладку по Wi-Fi». Нужен «Доступ к данным об использовании».</string>
+    <string name="perm_bank_install">Установи Shizuku (бесплатно), запусти его через «Отладку по Wi-Fi» по его шагам, вернись и нажми снова.</string>
+    <string name="perm_bank_start">Открой Shizuku и запусти его («Запуск через беспроводную отладку»), затем вернись и нажми снова.</string>
+    <string name="perm_bank_ask">Прими запрос Shizuku. Если ничего не изменилось, нажми снова.</string>
     <string name="player_ytm_signin">Войти через Google</string>
     <string name="player_ytm_manual">Или подключите со своим Google Client ID (вручную):</string>
     <string name="player_ytm_signed">YouTube Music подключён</string>
@@ -1359,4 +1375,44 @@
     <string name="link_share_notpaired">Сначала свяжи компьютер: скажи Capri «свяжи мой компьютер».</string>
     <string name="link_share_notfound">Не нашла компьютер в этом Wi-Fi.</string>
     <string name="link_share_failed">Не удалось отправить.</string>
+
+    <!-- (1.17) cuenta privada y bloqueo con huella/PIN -->
+    <string name="private_title">Приватный аккаунт</string>
+    <string name="private_how">По желанию. Чат, память и настройки сохраняются в аккаунте, зашифрованные тем же секретом, что и ключи: даже Capri не может их прочитать. То, что на этом телефоне, не меняется.</string>
+    <string name="private_state_on">Аккаунт приватный: копия в облаке зашифрована.</string>
+    <string name="private_state_off">Копия в облаке обычная (не зашифрована).</string>
+    <string name="private_enable">Включить приватный аккаунт</string>
+    <string name="private_open">Открыть мою приватную копию</string>
+    <string name="private_disable">Выключить приватный аккаунт</string>
+    <string name="private_disable_sure">Копия в облаке снова будет сохраняться без шифрования, а приватная будет удалена. То, что на этом телефоне, не меняется. Продолжить?</string>
+    <string name="private_lost">Я потерял(а) секрет</string>
+    <string name="private_lost_sure">Без секрета приватную копию в облаке открыть нельзя: она будет удалена, а то, что на ЭТОМ телефоне, сохранится заново без шифрования. Всё, что было только в облаке, будет потеряно. Продолжить?</string>
+    <string name="private_warn">Если ты потеряешь секрет, копию в облаке не восстановить: ни ты, ни Capri не сможете её открыть. То, что на этом телефоне, никогда не затрагивается, а обычная копия заменяется только после того, как приватная сохранена и проверена. Старые версии Capri не смогут прочитать эту копию и не перезапишут её. Храни секрет в надёжном месте.</string>
+    <string name="private_understood">Понятно</string>
+    <string name="private_ok_on">Приватный аккаунт включён. Копия в облаке теперь зашифрована.</string>
+    <string name="private_ok_off">Приватный аккаунт выключен. Копия снова сохраняется как обычно.</string>
+    <string name="private_err_secret">Аккаунт приватный. В «Твоём аккаунте» нажми «Открыть мою приватную копию» и введи секрет.</string>
+    <string name="private_err_wrong">Этот секрет не открывает приватную копию.</string>
+    <string name="private_err_new">Приватная копия создана более новой версией Capri. Обнови приложение, чтобы открыть её.</string>
+    <string name="private_err_check">Не удалось проверить приватную копию, поэтому ничего не изменилось. Попробуй ещё раз.</string>
+    <string name="lock_title">Блокировка по отпечатку или PIN</string>
+    <string name="lock_how">По желанию. Чат, расходы и ключи запрашивают отпечаток, лицо или PIN телефона. Capri ничего из этого не хранит и не видит: используется собственная блокировка телефона. Пока она заблокирована, музыка, громкость, таймеры, погода и движения продолжают работать; её чат, расходы, история, то, что она помнит о тебе, уведомления, сообщения, звонки и скопированное ждут разблокировки. При включённой блокировке скриншоты приложения недоступны.</string>
+    <string name="lock_state_on">Блокировка включена.</string>
+    <string name="lock_state_off">Блокировка выключена.</string>
+    <string name="lock_enable">Включить блокировку</string>
+    <string name="lock_disable">Выключить блокировку</string>
+    <string name="lock_need_secure">Сначала задай PIN, графический ключ или отпечаток в телефоне (Настройки › Безопасность).</string>
+    <string name="lock_on_done">Блокировка включена.</string>
+    <string name="lock_grace">Запрашивать после выхода: %1$s</string>
+    <string name="lock_g0">сразу</string>
+    <string name="lock_g1">через 1 минуту</string>
+    <string name="lock_g5">через 5 минут</string>
+    <string name="lock_g15">через 15 минут</string>
+    <string name="lock_screen_title">Capri заблокирована</string>
+    <string name="lock_screen_how">Разблокируй отпечатком, лицом или PIN телефона.</string>
+    <string name="lock_unlock">Разблокировать</string>
+    <string name="lock_lost">У телефона больше нет блокировки, поэтому блокировка Capri выключена.</string>
+    <string name="lock_prompt_title">Разблокировать Capri</string>
+    <string name="lock_prompt_sub">Используй отпечаток или PIN телефона</string>
+    <string name="lock_voice_line">Я заблокирована. Открой приложение и разблокируй меня отпечатком или PIN.</string>
 </resources>

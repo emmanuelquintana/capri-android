@@ -113,6 +113,7 @@ export function callMode({ lang }) {
   }
 
   on('live:call', ({ on: now } = {}) => {
+    if (now && window.capriDictating) return; // (1.17) the mic is open for «Dictar y pulir», not a call
     if (now) start();
     else stop();
   });

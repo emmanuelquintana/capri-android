@@ -13,6 +13,8 @@ import { SPLIT_ASK, MERGE_ASK } from './twin.js';
 import { controlAsk, wire as wireControl } from './control.js';
 import { messageAsk, confirmAsk, searchAsk } from './phone-act.js';
 import { confirmCall } from './call-confirm.js';
+import { lockedLine } from './lock.js'; // (1.17) the app lock
+import { receiptAsk } from './receipt.js'; // (1.17.0) «foto del ticket»: what she answers while a receipt waits for your yes
 import { expenseAsk } from './expenses.js'; // (1.17.0) «gasté 120 en comida»: her expense book, all on the device
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
@@ -160,6 +162,12 @@ export function extraAsk(text, lang) {
   // (1.14.0) "sí" / "no" to "¿Lo envío?" (phone-act.js): first, so a yes is never read as anything else
   const confirmed = pilotAsk(said, lang) || confirmCall(said, lang) || confirmAsk(said, lang);
   if (confirmed) return confirmed;
+  // (1.17.0) «dicta un mensaje» / «dicta: …»: she writes it well (dictate.js); what you dictate is never a command nor her memory
+  const dictated = window.dev?.dictate?.ask(said);
+  if (dictated) return dictated;
+  // (1.17.0) a receipt photo waits for your «sí», or a fix («son 115», «es de comida», «fue ayer»), or you ask how to send one
+  const receipt = receiptAsk(said, lang);
+  if (receipt) return receipt;
   // (1.17.0) «gasté 120 en comida», «¿cuánto llevo este mes?», «pon mi límite en 3000»: understood here, never sent to an AI
   const spent = expenseAsk(said, lang);
   if (spent) return spent;
@@ -257,7 +265,22 @@ export function chatAsks({ lang }) {
   const chat = window.dev?.chat;
   if (!chat) return;
   const ask = chat.send.bind(chat);
+  // (1.17) locked: tapping «Hablar» says so instead of opening her chat and its history; what is typed or said to it waits too
+  const start = chat.start?.bind(chat);
+  if (start) chat.start = function (...a) {
+    const held = lockedLine();
+    if (!held) return start(...a);
+    this.panel?.say?.({ kind: 'info', face: 'aside', line: held, quote: '', hold: 6000 });
+    return undefined;
+  };
   chat.send = async function (text, ...rest) {
+    const held = lockedLine();
+    if (held) {
+      this.panel.chatTurn?.({ quote: text, face: 'aside' });
+      this.panel.stream(held, { done: true });
+      this.panel.setFace('aside');
+      return undefined;
+    }
     if (this.turn || !this.open || this.agent) return ask(text, ...rest);
     const did = extraAsk(text, lang());
     if (!did) return ask(text, ...rest);

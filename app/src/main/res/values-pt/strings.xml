@@ -263,6 +263,15 @@
     <string name="settings_memory_forget">Esquecer tudo</string>
     <string name="settings_memory_forget_one">Esquecer isto</string>
     <string name="settings_memory_forgot">Esquecido.</string>
+    <string name="settings_memory_add">Adicionar uma nota</string>
+    <string name="settings_memory_edit">Corrigir esta nota</string>
+    <string name="settings_memory_hint">Algo que ela deve lembrar sobre você</string>
+    <string name="settings_memory_tap">Toque numa nota para corrigi-la. O que você escreve fica como escreveu e o que esquece não volta.</string>
+    <string name="initiative_title">Iniciativa dela</string>
+    <string name="initiative_how">De vez em quando ela pergunta sobre coisas reais da sua vida, como «como foi a prova?», uma vez por assunto e na hora certa. Usa o que lembra de você e, só se você permitiu, a sua agenda. Nunca puxa saúde, luto, dinheiro nem términos, e fica quieta nos modos gamer, foco e zen.</string>
+    <string name="initiative_low">Pouca</string>
+    <string name="initiative_normal">Normal</string>
+    <string name="initiative_high">Muita</string>
     <string name="ai_key_saved_hint">Deixe vazio para manter suas chaves, ou cole outra para adicioná-la</string>
     <string name="settings_intro_again_how">Só repete a apresentação dela. Sua IA, sua chave e os ajustes dela continuam iguais; no passo da IA, é só tocar em Próximo.</string>
     <string name="settings_intro_again_go">Repetir</string>
@@ -438,6 +447,8 @@
     <string name="agenda_soon_text">Já quase, choom. Te aviso com tempo pra você não ter que correr.</string>
     <string name="reminder_title">⏰ Lembrete da Capri</string>
     <string name="reminder_default">Você me pediu para lembrar disso.</string>
+    <string name="reminder_nag">Continuo aqui: %1$s. Diga «já fiz» quando terminar.</string>
+    <string name="reminder_done_action">Já fiz</string>
     <!-- 1.9.0: report a bug (Report.kt) -->
     <string name="settings_report">Reportar um erro</string>
     <string name="settings_report_how">Conta o que aconteceu e chega pra Emma no Discord. Junto vai a versão do app, seu Android e modelo do celular, e o registro interno de erros da Capri, sem seu nome, suas mensagens nem suas chaves.</string>
@@ -1268,6 +1279,11 @@
     <string name="conv_delete_ask">Apagar “%1$s”? O que foi dito nela e o que ela lembra dessa conversa serão apagados. Não dá para desfazer.</string>
     <string name="conv_save">Salvar</string>
     <string name="conv_busy">Espere a resposta dela primeiro.</string>
+    <string name="perm_bank_title">Sair da frente dos apps de banco</string>
+    <string name="perm_bank_why">Bancos como o Nu não abrem se um app tem Acessibilidade ou acesso às notificações ativos. Com isso eu desligo essas opções enquanto seu banco está aberto e volto a ligá-las quando você sai, então você nunca precisa me desinstalar. Sem computador: usa o app grátis Shizuku, iniciado pelo celular com a «Depuração sem fio» do Android. Precisa de «Acesso de uso».</string>
+    <string name="perm_bank_install">Instale o Shizuku (grátis), inicie-o com a «Depuração sem fio» seguindo os passos dele, volte e toque de novo.</string>
+    <string name="perm_bank_start">Abra o Shizuku e inicie-o («Iniciar por depuração sem fio»), depois volte e toque de novo.</string>
+    <string name="perm_bank_ask">Aceite o aviso do Shizuku. Se nada mudar, toque de novo.</string>
     <string name="player_ytm_signin">Entrar com o Google</string>
     <string name="player_ytm_manual">Ou conecte com o seu próprio Client ID do Google (manual):</string>
     <string name="player_ytm_signed">YouTube Music conectado</string>
@@ -1352,4 +1368,44 @@
     <string name="link_share_notpaired">Vincule seu PC primeiro: diga à Capri «vincula meu PC».</string>
     <string name="link_share_notfound">Não achei seu PC neste Wi-Fi.</string>
     <string name="link_share_failed">Não consegui enviar.</string>
+
+    <!-- (1.17) cuenta privada y bloqueo con huella/PIN -->
+    <string name="private_title">Conta privada</string>
+    <string name="private_how">Opcional. Seu chat, sua memória e suas configurações ficam na sua conta cifrados com o mesmo segredo das suas chaves: nem a Capri consegue ler. O que está neste celular não muda.</string>
+    <string name="private_state_on">Sua conta é privada: a cópia na nuvem está cifrada.</string>
+    <string name="private_state_off">Sua cópia na nuvem é normal (sem cifrar).</string>
+    <string name="private_enable">Ativar conta privada</string>
+    <string name="private_open">Abrir minha cópia privada</string>
+    <string name="private_disable">Desativar conta privada</string>
+    <string name="private_disable_sure">A cópia na nuvem voltará a ser salva sem cifrar e a privada será apagada. O que está neste celular não muda. Continuar?</string>
+    <string name="private_lost">Perdi meu segredo</string>
+    <string name="private_lost_sure">Sem o segredo a cópia privada da nuvem não pode ser aberta: ela será apagada e o que está NESTE celular será salvo de novo, sem cifrar. O que estava só na nuvem e não está aqui será perdido. Continuar?</string>
+    <string name="private_warn">Se você perder seu segredo, a cópia na nuvem não poderá ser recuperada: nem você nem a Capri conseguirão abri-la. O que está neste celular nunca é tocado, e a cópia normal só é substituída depois que a privada foi salva e comprovadamente abre. Versões antigas da Capri não leem esta cópia nem a sobrescrevem. Guarde seu segredo em um lugar seguro.</string>
+    <string name="private_understood">Entendi</string>
+    <string name="private_ok_on">Conta privada ativada. A cópia na nuvem agora está cifrada.</string>
+    <string name="private_ok_off">Conta privada desativada. A cópia volta a ser salva normalmente.</string>
+    <string name="private_err_secret">Sua conta é privada. Em Sua conta, toque em «Abrir minha cópia privada» e digite seu segredo.</string>
+    <string name="private_err_wrong">Esse segredo não abre sua cópia privada.</string>
+    <string name="private_err_new">Sua cópia privada é de uma versão mais nova da Capri. Atualize o app para abri-la.</string>
+    <string name="private_err_check">Não consegui verificar a cópia privada, então nada mudou. Tente de novo.</string>
+    <string name="lock_title">Bloqueio por digital ou PIN</string>
+    <string name="lock_how">Opcional. Seu chat, seus gastos e suas chaves pedem sua digital, seu rosto ou o PIN do celular. A Capri não guarda nem vê nada disso: usa o bloqueio do próprio celular. Enquanto está bloqueada, música, volume, timers, clima e seus movimentos continuam; o chat dela, seus gastos, seu histórico, o que ela lembra de você, seus avisos, suas mensagens, suas ligações e o que você copiou esperam o desbloqueio. Com o bloqueio ativo, não dá para tirar print do app.</string>
+    <string name="lock_state_on">O bloqueio está ativado.</string>
+    <string name="lock_state_off">O bloqueio está desativado.</string>
+    <string name="lock_enable">Ativar bloqueio</string>
+    <string name="lock_disable">Desativar bloqueio</string>
+    <string name="lock_need_secure">Primeiro defina um PIN, padrão ou digital no celular (Configurações › Segurança).</string>
+    <string name="lock_on_done">Bloqueio ativado.</string>
+    <string name="lock_grace">Pedir ao voltar: %1$s</string>
+    <string name="lock_g0">ao sair</string>
+    <string name="lock_g1">após 1 minuto</string>
+    <string name="lock_g5">após 5 minutos</string>
+    <string name="lock_g15">após 15 minutos</string>
+    <string name="lock_screen_title">A Capri está bloqueada</string>
+    <string name="lock_screen_how">Desbloqueie com sua digital, seu rosto ou o PIN do celular.</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_lost">Seu celular não tem mais bloqueio, então o da Capri foi desativado.</string>
+    <string name="lock_prompt_title">Desbloquear a Capri</string>
+    <string name="lock_prompt_sub">Use sua digital ou o PIN do celular</string>
+    <string name="lock_voice_line">Estou bloqueada. Abra o app e me desbloqueie com sua digital ou seu PIN.</string>
 </resources>

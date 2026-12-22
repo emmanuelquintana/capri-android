@@ -36,6 +36,8 @@ import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
 import { longMemory } from './memory.js';
+import { initiative } from './initiative.js'; // (1.17) she asks about real things in your life
+import { forgetPatch, addPatch, editPatch } from './memory-core.js'; // (1.17) editing what she remembers
 import { phoneCare } from './phone-care.js';
 import { moods, cutin } from './moods.js';
 import { useNewsPrefs, cleanNewsPrefs } from './news.js'; // (1.16.0) Ajustes › Noticias: your topics and sources
@@ -70,7 +72,9 @@ import { typing } from './typing.js';
 import { appChat } from './appchat.js';
 import { callMode } from './callmode.js'; // (1.17) modo llamada
 import { sleepMode } from './sleep.js';
+import { words as remindWords, labelOf as remindLabel, INSIST_DEFAULT } from './reminders-plus-core.js'; // (1.17) repeating and insisting reminders
 import { missedMode } from './missed.js';
+import { dictateMode } from './dictate.js'; // (1.17.0) «dicta un mensaje»: she gives it back well written
 import { zenMode } from './zen.js';
 import { reactMode } from './reactmode.js';
 import { neuroDances } from './neuro.js';
@@ -112,7 +116,7 @@ const DEFAULTS = {
   welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {}, aiFallback: true,
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
-  jealous: true, closePages: true, reminders: [], snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
+  jealous: true, closePages: true, reminders: [], remindQuiet: 'wait', snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
   spontaneous: false, spontaneousEvery: 30, location: '',
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
@@ -315,7 +319,7 @@ async function loadMemory() {
 }
 function forgetChats() {
   llm.resetClaude();
-  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], phrases: [], feeling: null, last: null, seen: null });
+  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], mine: [], gone: [], phrases: [], feeling: null, last: null, seen: null });
   sendCommand('forget');
 }
 
@@ -1487,6 +1491,10 @@ function menuTemplate() {
     return new Intl.DateTimeFormat(resolveLang(cfg.lang), sameDay ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
   };
   const cancelReminder = (id) => updateConfig({ reminders: (cfg.reminders || []).filter((r) => r.id !== id) });
+  // (1.17) insist until «ya lo hice» on or off, from her menu
+  const toggleInsist = (id) => updateConfig({ reminders: (cfg.reminders || []).map((r) => (r.id !== id ? r : { ...r, insist: r.insist ? null : { ...INSIST_DEFAULT }, nags: 0 })) });
+  const rw = remindWords(resolveLang(cfg.lang));
+  const timeOf = (ms) => new Intl.DateTimeFormat(resolveLang(cfg.lang), { hour: '2-digit', minute: '2-digit' }).format(new Date(ms));
   const setSnooze = (minutes) => {
     const value = Math.round(Number(minutes));
     if (Number.isFinite(value) && value >= 1 && value <= 24 * 60) updateConfig({ snoozeMinutes: value });
@@ -1554,11 +1562,21 @@ function menuTemplate() {
     {
       label: t.reminders,
       submenu: reminders.length
-        ? reminders.map((r) => ({
-          label: `${when(r.at)} · ${(r.text || '…').slice(0, 50)}`,
-          submenu: [{ label: t.cancelReminder, click: () => cancelReminder(r.id) }],
-        }))
-        : [{ label: t.noReminders, enabled: false }],
+        ? [
+          ...reminders.map((r) => ({
+            label: `${when(r.at)} · ${(r.text || '…').slice(0, 50)}${r.rep ? ' ↻' : ''}${r.insist ? ' ❗' : ''}`,
+            submenu: [
+              ...(r.rep || r.insist ? [{ label: remindLabel(r, resolveLang(cfg.lang), timeOf), enabled: false }] : []),
+              { label: r.insist ? rw.insistOff : rw.insistOn, click: () => toggleInsist(r.id) },
+              { label: r.rep ? rw.cancelAll : t.cancelReminder, click: () => cancelReminder(r.id) },
+            ],
+          })),
+          { type: 'separator' },
+          { label: rw.quietLabel, type: 'checkbox', checked: cfg.remindQuiet === 'always', click: (item) => updateConfig({ remindQuiet: item.checked ? 'always' : 'wait' }) },
+          { label: rw.quietNote, enabled: false },
+          { label: `${rw.noteTitle}: ${rw.note}`, enabled: false },
+        ]
+        : [{ label: t.noReminders, enabled: false }, { type: 'separator' }, { label: `${rw.noteTitle}: ${rw.note}`, enabled: false }],
     },
     { label: bondText.on, type: 'checkbox', checked: cfg.bondEnabled !== false, click: (item) => {
       updateConfig({ bondEnabled: item.checked });
@@ -2278,6 +2296,7 @@ on('settings:apply', async (p = {}) => {
   }
   if ('bondEnabled' in p) { updateConfig({ bondEnabled: Boolean(p.bondEnabled) }); window.dev?.bond?.setEnabled?.(Boolean(p.bondEnabled)); }
   if ('spontaneous' in p) updateConfig({ spontaneous: Boolean(p.spontaneous) });
+  if (['off', 'low', 'normal', 'high'].includes(p.initiative)) updateConfig({ initiative: p.initiative }); // (1.17) how often she asks about your life (initiative.js)
   for (const key of ['petDouble', 'awayJealous', 'lore', 'feelings', 'realMode']) if (key in p) updateConfig({ [key]: Boolean(p[key]) }); // realMode (1.16.0): talks as if she were real
   if (typeof p.pauseMinutes === 'number') window.dev?.community?.pause(Math.min(240, Math.max(1, Math.round(p.pauseMinutes))));
   // her battery alerts and breaks (the app's Settings)
@@ -2292,11 +2311,16 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.batteryLow === 'number') updateConfig({ batteryLow: Math.min(50, Math.max(5, Math.round(p.batteryLow))) });
   if (typeof p.breakHours === 'number') updateConfig({ breakHours: Math.min(6, Math.max(0.5, p.breakHours)) });
   // the app's Settings: one thing she remembers about you, or all of it, forgotten
-  if (typeof p.forgetFact === 'string') saveMemory({ facts: (readMemory().facts || []).filter((f) => f !== p.forgetFact) });
+  // (1.17) what you forget never comes back from her AI (memory-core.js: `gone`), and what you write or correct stays as you wrote it (`mine`)
+  if (typeof p.forgetFact === 'string') saveMemory(forgetPatch(readMemory(), p.forgetFact));
+  if (typeof p.addFact === 'string') { const patch = addPatch(readMemory(), p.addFact); if (patch) saveMemory(patch); }
+  if (p.editFact && typeof p.editFact.from === 'string' && typeof p.editFact.to === 'string') { const patch = editPatch(readMemory(), p.editFact.from, p.editFact.to); if (patch) saveMemory(patch); }
   if (p.forgetFacts) {
     // and what you'd talked about so far isn't noted down again
     const said = (readMemory().history || []).at(-1)?.content;
-    saveMemory({ facts: [], phrases: [], feeling: null, last: null, seen: said ? String(said).slice(0, 200) : null });
+    let gone = readMemory().gone || [];
+    for (const f of readMemory().facts || []) gone = forgetPatch({ gone }, f).gone;
+    saveMemory({ facts: [], mine: [], gone, phrases: [], feeling: null, last: null, seen: said ? String(said).slice(0, 200) : null });
   }
   if ('icon' in p) updateConfig({ icon: Boolean(p.icon), ...(p.icon && { visible: true }) });
   // the app's own Vestuario screen (ClosetActivity): what you picked there, on her now
@@ -2442,6 +2466,15 @@ ready.then(() => {
     longMemory({ cfg: () => cfg, readMemory, saveMemory });
     phoneCare({ cfg: () => cfg });
     window.dev.focus = focusMode(); // (Agenda.kt) her quiet while a focus block runs (moods.js, voicelines.js, spontaneous)
+    // (1.17) her sleep mode, her zen mode or a focus block: a reminder that insists waits for them to end (unless the person chose otherwise)
+    {
+      let quietNow = false;
+      const askQuiet = () => Promise.all([call('sleep:state').catch(() => null), call('zen:state').catch(() => null)])
+        .then(([sl, zn]) => { quietNow = Boolean(sl?.on || zn?.on); }).catch(() => {});
+      askQuiet();
+      setInterval(askQuiet, 30000);
+      window.dev.quietNow = () => quietNow || Boolean(window.dev.focus?.on?.());
+    }
     useNewsPrefs(() => cfg.news); // (1.16.0) her news follow Ajustes › Noticias (news.js)
     moods({ cfg: () => cfg });
     window.dev.voicelines = voiceLines({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (after moods: her phrase gets its face too)
@@ -2475,6 +2508,7 @@ ready.then(() => {
     chatAsks({ lang: () => resolveLang(cfg.lang) }); // games, history, a message by WhatsApp: done, not asked to her AI
     laser({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // an app uninstalled: her beam
     window.dev.autoDress = autoDress({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she dresses herself
+    window.dev.initiative = initiative({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory }); // (1.17) «¿cómo te fue en el examen?», once per thing
     window.dev.checkIn = checkIn({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory }); // she asks how you are
     typing({ cfg: () => cfg }); // you type: she lies on top of the keyboard (in a game: on her phone)
     window.dev.twin = twins({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // two of her (two fingers pulled apart)
@@ -2482,6 +2516,7 @@ ready.then(() => {
     // 1.11.0
     appChat({ lang: () => resolveLang(cfg.lang) }); // her chat inside the app (its Chat tab)
     window.dev.sleep = sleepMode({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // she sleeps with you (Sleep.kt)
+    window.dev.dictate = dictateMode({ lang: () => resolveLang(cfg.lang) }); // «Dictar y pulir» (1.17)
     window.dev.missed = missedMode({ lang: () => resolveLang(cfg.lang) }); // «¿qué me perdí?» (1.17, optional)
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
     window.dev.routines = routines({ lang: () => resolveLang(cfg.lang), run: routineStep, knows: routineKnows, openPage: () => send('page:open', { page: 'routines' }) }); // (1.17.0) «Capri, modo estudio»: your steps, one after another

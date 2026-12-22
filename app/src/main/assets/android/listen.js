@@ -5,6 +5,7 @@
 // her AI. She shows her answer in her panel and says it out loud.
 
 import { extraAsk } from './asks.js';
+import { lockedLine } from './lock.js'; // (1.17) the app lock: what hands something of yours over waits for it
 import { ZEN_ASK } from './zen.js'; // (1.17.0) routines: «modo zen» as a step
 import { PICK_ASK } from '../capri/src/renderer/js/music-choice.js';
 import { NEWS_ASK, newsLine } from './news.js';
@@ -466,6 +467,8 @@ export function listen({ toggleVisible, visible }) {
     if (!window.dev || !heard?.text?.trim()) return;
     if (heard.conv && window.capriConv && heard.conv !== window.capriConv) return;
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
+    // (1.17) «Dictar y pulir»: while she's taking a dictation, what the mic hears is the message (or its edit words), never an order nor memory
+    if (window.dev.dictate?.heard(heard.text)) return;
     // (1.17) modo llamada: «llámame» starts it; in a call, «cuelga» ends it (she says bye)
     const cm = window.dev.callmode;
     if (cm && !cm.active && cm.wantsCall(heard.text)) { cm.start(); return; }
@@ -721,6 +724,7 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   // (1.17.0) «Capri, revísate» and your «sí» to her offer to fix what she found (selfcheck.js)
   const checked = await selfAsk(text, lang);
   if (checked) return answer(checked.line, checked.face);
+  const held = lockedLine(); // (1.17) the app is locked: no expenses, memory, notices, messages, calls, clipboard, screen or AI until it's opened
   const dozing = Boolean(capri.dormant);
   capri.wake?.();
 
@@ -788,9 +792,9 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
     return answer(res ? t.torchOn : t.torchOff, 'smug');
   }
   // (1.10.0) games, your chat history, a message by WhatsApp… (asks.js)
-  const did = extraAsk(text, lang);
+  const did = held ? null : extraAsk(text, lang);
   if (did) return answer(did.later ? await did.later : did.line, did.face);
-  if (CHAT_ASK.test(text)) return chat.start();
+  if (!held && CHAT_ASK.test(text)) return chat.start();
   if (HELP_ASK.test(text)) return answer(t.help, 'smug');
   if (WARDROBE_ASK.test(text) && dev.wardrobe) {
     dev.wardrobe.open();
@@ -812,7 +816,7 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
     return answer(ok ? t.play : t.cant, ok ? 'laugh' : 'aside');
   }
   // (1.12.0) "contesta a Ana que ya voy": the reply box of that chat's notification, sent (CapriNotifications.kt)
-  const replying = REPLY_ASK.exec(text);
+  const replying = held ? null : REPLY_ASK.exec(text);
   if (replying) {
     const who = (replying[1] || '').trim();
     const said = (replying[2] || '').trim();
@@ -865,13 +869,13 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
     const done = await placeClock(clock, t, locale);
     return answer(done.line, done.face);
   }
-  const calling = words <= 10 && parseCall(text);
+  const calling = !held && words <= 10 && parseCall(text);
   if (calling) {
     const done = await placeCall(calling, t, lang);
     return answer(done.line, done.face);
   }
   // (1.16.0) "abre WhatsApp y sube el volumen": each part in turn, when every part is one of her instant orders (phone-orders-core.js)
-  const chained = words <= 24 ? splitPhoneChain(text, (part) => Boolean(askedPhone(part)) || chatKnows(part)) : null;
+  const chained = words <= 24 && !held ? splitPhoneChain(text, (part) => Boolean(askedPhone(part)) || chatKnows(part)) : null;
   if (chained) {
     const said = [];
     let face = 'smug';
@@ -884,7 +888,8 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
     return answer(said.join(' '), face);
   }
   // (1.16.0) "volumen al 50", "cuánta batería me queda", "qué copié", "abre el wifi": at once, not her AI
-  const phone = words <= 9 ? askedPhone(text) : null;
+  const phone0 = words <= 9 ? askedPhone(text) : null;
+  const phone = held && phone0?.what === 'clipboard' ? null : phone0; // what you copied is yours
   if (phone) {
     const done = await phoneOrder(phone, lang);
     return answer(done.line, done.face);
@@ -909,7 +914,7 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   const asking = bareApp(text, lang) || text;
   const asked = chat.asked(asking);
   // "Capri, mira mi pantalla": her look (Android asks first)
-  if (asked?.kind === 'look' || LOOK_ASK.test(text)) {
+  if (!held && (asked?.kind === 'look' || LOOK_ASK.test(text))) {
     return dev.look?.once();
   }
   if (asked && !['look', 'close', 'files', 'shot'].includes(asked.kind)) {
@@ -921,6 +926,8 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
     if (['media', 'music', 'youtube', 'pc', 'open'].includes(asked.kind)) return answer(t.cant, 'aside');
   }
 
+  // locked: her AI knows your memory and your chat, so it waits for the lock
+  if (held) return answer(held, 'aside');
   // anything else: a question for her AI, answered short, to be said out loud
   const status = await window.host.chatStatus().catch(() => ({ ok: false }));
   if (!current()) return;

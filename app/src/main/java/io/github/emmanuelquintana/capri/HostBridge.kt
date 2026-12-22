@@ -23,12 +23,15 @@ class HostBridge(private val service: CapriService) {
     // session (several seconds) and Home Assistant waits on the network: on their own thread, so her settings, memory,
     // keys and chat answers never queue behind them
     private val media = Executors.newSingleThreadExecutor(Threads.factory)
+    private val reading = Executors.newSingleThreadExecutor(Threads.factory) // (1.17.0) links and voice notes (page.js, note.js)
 
     @JavascriptInterface
     fun invoke(id: String, method: String, argsJson: String) {
         // (1.14.0) a recording (up to a minute) and her eyes wait on the slow thread: the others don't queue behind them
         val lane = when {
             method.startsWith("look:") || method == "audio:record" -> slow
+            // (1.17.0) a page being read and a voice note being written down take their time: on their own thread too
+            method.startsWith("voicenote:") || method == "page:read" -> reading
             method.startsWith("music:") || method == "home:request" || method.startsWith("link:") -> media
             else -> worker
         }
@@ -54,6 +57,13 @@ class HostBridge(private val service: CapriService) {
     fun fetchAbort(id: String) = fetch.abort(id)
 
     /** Modo ligero (Perf.kt), asked by her page as it starts (compat.js), before it draws anything. */
+    /** (1.17) The app lock (AppLock.kt): her page asks, at each thing she'd say that hands something of yours over. */
+    @JavascriptInterface
+    fun locked(): Boolean = AppLock.isLocked(service)
+
+    @JavascriptInterface
+    fun lockLine(): String = Lang.wrap(service).getString(R.string.lock_voice_line)
+
     @JavascriptInterface
     fun lite(): Boolean = Perf.lite(service)
 
@@ -75,6 +85,23 @@ class HostBridge(private val service: CapriService) {
         }
         latch.await(3, java.util.concurrent.TimeUnit.SECONDS)
         return text.trim()
+    }
+
+    /** (1.17, «Dictar y pulir») The polished message on the clipboard, only when you tap Copy or say «copia». */
+    private fun clipboardWrite(text: String): Boolean {
+        if (text.isBlank() || text.length > 20_000) return false
+        val latch = java.util.concurrent.CountDownLatch(1)
+        var ok = false
+        android.os.Handler(service.mainLooper).post {
+            runCatching {
+                service.getSystemService(android.content.ClipboardManager::class.java)
+                    ?.setPrimaryClip(android.content.ClipData.newPlainText("Capri", text))
+                ok = true
+            }.onFailure { log.add("W", "clipboard: ${it.message}") }
+            latch.countDown()
+        }
+        latch.await(3, java.util.concurrent.TimeUnit.SECONDS)
+        return ok
     }
 
     private fun handle(method: String, args: Any?): Any? = when (method) {
@@ -113,6 +140,8 @@ class HostBridge(private val service: CapriService) {
         "sleep:state" -> JSONObject().put("on", Sleep.on(service)).put("start", Sleep.startedAt(service)).put("alarm", Sleep.alarmAt(service)).put("times", Sleep.wakes(service).length())
         // (Agenda.kt) a focus block of your activities runs now (or is programmed): she keeps quiet (focus.js, "focus:set" follows)
         "focus:state" -> JSONObject().put("on", Agenda.focusing(service))
+        // (1.17) what on your calendar just ended, for her follow-up questions (initiative.js); empty without the calendar switch
+        "agenda:recent" -> Agenda.recentEvents(service)
         // (Zen.kt) "Capri, modo zen / modo concentración / focus mode": her focus mode, by a time or until it's turned off
         "zen:start" -> Zen.start(service, obj(args).optInt("minutes", 0)).let { true }
         "zen:stop" -> Zen.stop(service) ?: JSONObject.NULL
@@ -141,6 +170,7 @@ class HostBridge(private val service: CapriService) {
         "keys:open" -> store.open(obj(args).optString("value"))
         // "Pegar" for her key box: what you copied (Android lets her read it while you type in her panel)
         "clipboard:read" -> clipboard()
+        "clipboard:write" -> clipboardWrite(obj(args).optString("text"))
         "device:info" -> actions.deviceInfo()
         // (1.17.0) «Capri, revísate»: what she sees in herself (Doctor.kt), and one small fix from a closed list
         "doctor:facts" -> Doctor.facts(service)
@@ -150,6 +180,13 @@ class HostBridge(private val service: CapriService) {
         "overlay:ready" -> { service.overlay?.ready(); service.onPageReady() }
         "overlay:alive" -> service.overlay?.alive()
         "share:take" -> ShareActivity.take() ?: JSONObject.NULL
+        // (1.17.0) «Resume este enlace» (PageReader.kt: public pages only) and «resume esta nota de voz» (VoiceNote.kt: her ears, then her page asks)
+        "page:read" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else PageReader.read(obj(args).optString("url"))
+        "voicenote:read" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else VoiceNote.read(service, obj(args).optBoolean("rough"))
+        "voicenote:wav" -> VoiceNote.wav()
+        "voicenote:drop" -> VoiceNote.drop()
+        // (1.17.0) «foto del ticket»: the words of a receipt photo, read on the phone (Receipt.kt, receipt.js)
+        "receipt:ocr" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "error") else Receipt.read(obj(args).optString("image"))
         "overlay:restart" -> service.overlay?.restart(obj(args).optString("why", "her page asked"))
         "gpu:lost" -> Perf.gpuLost(service)
         "log" -> log.add(obj(args).optString("level", "E"), obj(args).optString("text"))
@@ -174,6 +211,8 @@ class HostBridge(private val service: CapriService) {
         "voice:off" -> Ears.setEnabled(service, false)
         // (1.17) modo llamada: «llámame» / «cuelga» start and end the live conversation (callmode.js); Ears decides if the mic is free
         "voice:call" -> { Ears.setConversation(service, obj(args).optBoolean("on")); Ears.conversation }
+        // (1.17) «Dictar y pulir» (dictate.js): the mic open for a long message, her page keeps what it hears to itself
+        "voice:dictate" -> Ears.setDictating(service, obj(args).optBoolean("on"))
         "voice:sound" -> service.ears?.sound()
 
         // her look at your screen (Eyes.kt): one picture, live on or off, how much it changed
@@ -313,5 +352,6 @@ class HostBridge(private val service: CapriService) {
         worker.shutdownNow()
         slow.shutdownNow()
         media.shutdownNow()
+        reading.shutdownNow()
     }
 }

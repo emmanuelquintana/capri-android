@@ -42,6 +42,17 @@ export function currencyIn(text, own = 'USD') {
   return null;
 }
 
+const ISO = /(?<![A-Za-z])(MXN|USD|EUR|GBP|BRL|JPY|RUB|VND|CAD|AUD|NZD|CHF|ARS|COP|CLP|PEN|UYU|BOB|PYG|VES|GTQ|CRC|DOP|HNL|NIO|CUP|KRW|CNY|INR|UAH|KZT|BYN)(?![A-Za-z])/g;
+/** Every currency the text names (symbols, words and ISO codes), for a receipt that may show two ("USD 10 / MXN 180"). A bare "$" is yours. */
+export function currenciesIn(text, own = 'USD') {
+  const s = String(text || '');
+  const out = new Set();
+  for (const m of s.matchAll(ISO)) out.add(m[1]);
+  for (const [re, cur] of CUR_WORDS) if (re.test(s)) out.add(typeof cur === 'function' ? cur(own) : cur);
+  if (/\$/.test(s) && (DOLLARS.has(own) || PESOS.has(own))) out.add(own);
+  return out;
+}
+
 // ---- the amount
 const TIME_AFTER = /^\s*(?:horas?|hrs?|min(?:utos?)?|d[ií]as?|veces|a[ñn]os|semanas?|meses|segundos?|hours?|hrs?|minutes?|mins?|days?|times|years?|weeks?|months?|seconds?|heures?|jours?|ans|fois|semaines?|mois|dias?|vezes|anos|semanas|часа?|час[ов]*|мин(?:ут\p{L}*)?|д[её]н\p{L}*|раз\p{L}*|лет|года?|giờ|phút|ngày|lần|năm|時間|分|日間|年|回|Stunden?|Minuten|Tage[ns]?|Mal|Jahre?n?|ore|minuti|giorni|volte|anni|%|por ciento|percent|pour cent|por cento|процент)/iu;
 const SPELLED = [
@@ -99,6 +110,11 @@ export function categoryOf(text) {
   const s = String(text || '');
   for (const c of CATS) if (c !== 'other' && CAT_RX[c].test(s)) return c;
   return 'other';
+}
+/** Every one of CATS the words fit (for a receipt: a shop and its items may fit several; the caller asks when they disagree). */
+export function categoriesIn(text) {
+  const s = String(text || '');
+  return CATS.filter((c) => c !== 'other' && CAT_RX[c].test(s));
 }
 const CAT_NAME = {
   es: { food: 'comida', transport: 'transporte', bills: 'recibos', fun: 'diversión', health: 'salud', shopping: 'compras', other: 'otros' },
@@ -245,8 +261,9 @@ export function readBook(raw) {
   } catch { return emptyBook(); }
 }
 
-export function addItem(book, { amount, currency, cat }, now = Date.now()) {
-  const items = [...book.items, { id: `${now.toString(36)}${book.items.length}`, t: now, a: amount, c: currency, k: CATS.includes(cat) ? cat : 'other' }];
+export function addItem(book, { amount, currency, cat, shop }, now = Date.now()) {
+  const n = typeof shop === 'string' ? shop.replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+  const items = [...book.items, { id: `${now.toString(36)}${book.items.length}`, t: now, a: amount, c: currency, k: CATS.includes(cat) ? cat : 'other', ...(n ? { n } : {}) }];
   return { ...book, items: items.slice(-MAX_ITEMS) };
 }
 

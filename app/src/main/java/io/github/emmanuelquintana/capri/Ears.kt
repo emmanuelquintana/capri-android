@@ -434,6 +434,7 @@ class Ears(private val service: CapriService) {
         watchDevices(false)
         wanted = false
         conversation = false
+        dictating = false
         stop()
         stopVoice()
         tts?.shutdown()
@@ -509,7 +510,8 @@ class Ears(private val service: CapriService) {
             ?: return next(5000)
         val lang = language()
         // how you talk (the app's Settings › Her ears): a slow talker gets longer pauses
-        val pause = when (Store(service).configString("voicePace")) { "slow" -> 2600L; "fast" -> 1000L; else -> 1500L }
+        // (1.17, «Dictar y pulir») dictating: she waits much longer, so thinking out loud never cuts the message in half
+        val pause = if (dictating) 4500L else when (Store(service).configString("voicePace")) { "slow" -> 2600L; "fast" -> 1000L; else -> 1500L }
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .apply { if (langStep < 3) putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (langStep >= 2) lang.substringBefore('-') else lang) }
@@ -1366,11 +1368,32 @@ class Ears(private val service: CapriService) {
                 !CapriService.gamer && !CapriService.saving && !MicGuard.busy(context)
             if (conversation == active) return
             conversation = active
+            if (!active) { dictating = false; dictatingOwnsConversation = false } // (the conversation ended: so did the dictation's mic)
             svc?.ears?.conversationChanged()
             svc?.voiceChanged()
         }
 
         fun requested(context: Context) = conversation || enabled(context)
+
+        /**
+         * (1.17, «Dictar y pulir») The live conversation used to take a long message: longer pauses, and her page (dictate.js)
+         * keeps what is heard to itself: no commands, no chat, no memory. Only a person's own tap or request starts it.
+         */
+        @Volatile var dictating = false
+            private set
+        private var dictatingOwnsConversation = false
+        fun setDictating(context: Context, on: Boolean): Boolean {
+            if (on) {
+                if (conversation && !dictating) return false // a live call is on: the mic is already that conversation's
+                dictating = true
+                if (!conversation) { setConversation(context, true); dictatingOwnsConversation = conversation }
+                if (!conversation) dictating = false
+                return dictating
+            }
+            dictating = false
+            if (dictatingOwnsConversation) { dictatingOwnsConversation = false; setConversation(context, false) }
+            return false
+        }
 
         fun hasPlatformEngine(context: Context) = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)
