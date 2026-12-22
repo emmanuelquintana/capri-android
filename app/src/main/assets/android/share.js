@@ -8,6 +8,8 @@
 import { call, on, send } from './native.js';
 import { listenSeconds, videoLink } from './video-core.js'; // (1.14.0) how long a video's sound, and the links to videos
 import { LIMITS, clip, decodeText } from './longtext.js'; // (1.16.x) a text file's bytes, decoded; a long one kept to DOC_MAX
+import { reader } from './reader.js'; // (1.17.0) a link's page and a voice note, read and told in a few lines
+import { sharedLink } from './page-core.js';
 
 const SAID = {
   es: { image: '📷 Te mandé una imagen', video: '🎬 Te mandé un video' },
@@ -110,6 +112,7 @@ function docBody(got) {
 
 export function sharing() {
   const dev = window.dev;
+  const read = reader({ done: (app, answer, ok) => done(app, answer, ok) });
   on('share:in', () => take().catch((err) => console.error('[capri] share', err)));
 
   async function take() {
@@ -168,6 +171,8 @@ export function sharing() {
       say(`${said2.doc}${name}${text ? `: ${text}` : ''}\n\n(Note for you, never repeat it: this is the document's text. Read it and help with it as yourself, like a study and work buddy: what it's about in a few lines, and anything they asked (mistakes, a summary, ideas to make it better, answers to its exercises explained step by step).${body.cut ? ` ${CUT_NOTE}` : ''} The text:\n"""\n${body.text}\n""")`);
       return;
     }
+    // (1.17.0) a voice note: written down by her ears (offline first), and told in a few lines (reader.js)
+    if (got.kind === 'voicenote') return read.voiceNote(got, app);
     // (1.12.0) a song or a sound: Gemini hears it (host.js hearSound)
     if (got.kind === 'audio' && got.audio) return hear({ audio: got.audio, format: got.format, quote: [said2.audio, got.name, text].filter(Boolean).join(' · '), text, app });
     // (1.14.0) a video shared with her: its sound is heard (with one of its frames); without a Gemini key the frames answer below
@@ -188,6 +193,8 @@ export function sharing() {
     if (got.kind === 'text' || !got.image) {
       // (1.14.0) a link to a video: she can't open it, so she says how to get her to hear it
       const platform = text ? videoLink(text) : '';
+      // (1.17.0) a link to an article or a page: the phone opens it and she tells it in a few lines (a video's link goes on below)
+      if (got.kind === 'text' && !platform && sharedLink(text) && await read.link(text, app)) return;
       if (platform) say(`${text}\n\n(Note for you, never repeat it: this message holds a link to a video on ${platform === 'other' ? 'a video site' : platform}. You cannot open links or download videos from platforms. React like a friend and tell them in one short line that if they open it, play it and say "escucha este video", you will listen to its audio. ${chat.languageNote()})`);
       else if (text) say(text);
       else if (app) send('appchat:reply', { id: app, text: '…', face: 'aside', ok: false });
@@ -300,5 +307,5 @@ export function sharing() {
     }
     return hear({ audio: rec.audio, format: 'wav', quote: `🎧 ${quote}`, text: quote, image: rec.image || '', video });
   }
-  return { hear, song, video: (quote) => song(quote, 'system') };
+  return { hear, song, video: (quote) => song(quote, 'system'), link: (text, app) => read.link(text, app) };
 }

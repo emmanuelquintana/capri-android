@@ -23,12 +23,15 @@ class HostBridge(private val service: CapriService) {
     // session (several seconds) and Home Assistant waits on the network: on their own thread, so her settings, memory,
     // keys and chat answers never queue behind them
     private val media = Executors.newSingleThreadExecutor(Threads.factory)
+    private val reading = Executors.newSingleThreadExecutor(Threads.factory) // (1.17.0) links and voice notes (page.js, note.js)
 
     @JavascriptInterface
     fun invoke(id: String, method: String, argsJson: String) {
         // (1.14.0) a recording (up to a minute) and her eyes wait on the slow thread: the others don't queue behind them
         val lane = when {
             method.startsWith("look:") || method == "audio:record" -> slow
+            // (1.17.0) a page being read and a voice note being written down take their time: on their own thread too
+            method.startsWith("voicenote:") || method == "page:read" -> reading
             method.startsWith("music:") || method == "home:request" || method.startsWith("link:") -> media
             else -> worker
         }
@@ -152,6 +155,11 @@ class HostBridge(private val service: CapriService) {
         "overlay:ready" -> { service.overlay?.ready(); service.onPageReady() }
         "overlay:alive" -> service.overlay?.alive()
         "share:take" -> ShareActivity.take() ?: JSONObject.NULL
+        // (1.17.0) «Resume este enlace» (PageReader.kt: public pages only) and «resume esta nota de voz» (VoiceNote.kt: her ears, then her page asks)
+        "page:read" -> PageReader.read(obj(args).optString("url"))
+        "voicenote:read" -> VoiceNote.read(service, obj(args).optBoolean("rough"))
+        "voicenote:wav" -> VoiceNote.wav()
+        "voicenote:drop" -> VoiceNote.drop()
         "overlay:restart" -> service.overlay?.restart(obj(args).optString("why", "her page asked"))
         "gpu:lost" -> Perf.gpuLost(service)
         "log" -> log.add(obj(args).optString("level", "E"), obj(args).optString("text"))
@@ -315,5 +323,6 @@ class HostBridge(private val service: CapriService) {
         worker.shutdownNow()
         slow.shutdownNow()
         media.shutdownNow()
+        reading.shutdownNow()
     }
 }

@@ -68,6 +68,7 @@ class ShareActivity : Activity() {
             var pdfRead = PdfRead("", "", false)
             var audio: Pair<String, String>? = null
             var clip: String? = null // (1.14.0) a video's sound, as a WAV (its first 75 s)
+            var note = false // (1.17.0) a voice note: decoded from its start (up to 5 min) and held in VoiceNote, written down on her page's ask
             val image = runCatching {
                 when (kind) {
                     "video" -> { clip = videoSound(uri!!); frames(uri!!) }
@@ -87,7 +88,15 @@ class ShareActivity : Activity() {
                         else plainBytes(uri!!).let { raw = it.first; rawCut = it.second }
                         null
                     }
-                    "audio" -> { audio = sound(uri!!, type, name); null }
+                    "audio" -> {
+                        // (1.17.0) a voice note (WhatsApp, Telegram…): from its start, up to five minutes, held here and written down by her ears
+                        // (note.js); a song or any other sound goes as before, to Gemini
+                        val size = sizeOf(uri!!)
+                        val wav = if (VoiceNote.looksLike(name, type, size)) runCatching { wavOf(uri, fromStart = true, seconds = VoiceNote.MAX_SECONDS) }
+                            .onFailure { Diag.add("W", "share: voice note ${it.message}") }.getOrNull() else null
+                        if (wav != null) { VoiceNote.hold(wav); note = true } else audio = sound(uri, type, name)
+                        null
+                    }
                     "apk" -> { words = apkFacts(uri!!, name); null }
                     "file" -> { words = fileFacts(uri!!, name, type); null }
                     else -> null
@@ -120,8 +129,8 @@ class ShareActivity : Activity() {
                 return@make
             }
             val rawText = !raw.isNullOrEmpty()
-            if ((kind == "doc" && (words.isNotBlank() || rawText)) || ((kind == "apk" || kind == "file") && words.isNotBlank()) || kind == "audio" && audio != null) {
-                pending = JSONObject().put("kind", kind).put("text", text).put("name", name).apply {
+            if ((kind == "doc" && (words.isNotBlank() || rawText)) || ((kind == "apk" || kind == "file") && words.isNotBlank()) || kind == "audio" && (audio != null || note)) {
+                pending = JSONObject().put("kind", if (note) "voicenote" else kind).put("text", text).put("name", name).apply {
                     if (app != null) put("app", app)
                     if (kind == "doc" || kind == "apk" || kind == "file") put("doc", words)
                     if (kind == "doc" && rawText) put("raw", raw)
@@ -591,7 +600,7 @@ class ShareActivity : Activity() {
     }
 
     /** A song decoded to 16 kHz mono 16-bit WAV: up to 75 s, from its middle when it is long (or from its start: fromStart, a video). Null if Android can't read it. */
-    private fun wavOf(uri: Uri, fromStart: Boolean = false): ByteArray? {
+    private fun wavOf(uri: Uri, fromStart: Boolean = false, seconds: Int = 75): ByteArray? {
         val extractor = android.media.MediaExtractor()
         var codec: android.media.MediaCodec? = null
         try {
@@ -609,7 +618,7 @@ class ShareActivity : Activity() {
             codec.start()
             var rate = format.getInteger(android.media.MediaFormat.KEY_SAMPLE_RATE)
             var channels = format.getInteger(android.media.MediaFormat.KEY_CHANNEL_COUNT).coerceAtLeast(1)
-            var mono = ShortArray(rate * 75)
+            var mono = ShortArray(rate * seconds)
             var count = 0
             val info = android.media.MediaCodec.BufferInfo()
             var inputDone = false
@@ -630,7 +639,7 @@ class ShareActivity : Activity() {
                     val f = codec.outputFormat
                     if (f.containsKey(android.media.MediaFormat.KEY_SAMPLE_RATE)) rate = f.getInteger(android.media.MediaFormat.KEY_SAMPLE_RATE)
                     if (f.containsKey(android.media.MediaFormat.KEY_CHANNEL_COUNT)) channels = f.getInteger(android.media.MediaFormat.KEY_CHANNEL_COUNT).coerceAtLeast(1)
-                    if (mono.size < rate * 75) mono = mono.copyOf(rate * 75)
+                    if (mono.size < rate * seconds) mono = mono.copyOf(rate * seconds)
                 } else if (o >= 0) {
                     val raw = codec.getOutputBuffer(o)!!
                     raw.position(info.offset)
