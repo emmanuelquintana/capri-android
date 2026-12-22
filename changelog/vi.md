@@ -32,6 +32,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Tính cách mới **Thoải mái**.
 - Chế độ game: có thể tắt bong bóng thoại để chỉ nghe cô ấy.
 - «Không trọng lực» giờ hoạt động cùng chế độ game: cô ấy ở yên chỗ bạn đặt.
+- **Quy trình có tên:** tạo quy trình của riêng bạn và nói tên nó: «Capri, chế độ học» giảm âm lượng, mở nhạc và hẹn giờ, lần lượt từng bước. Tạo bằng giọng nói («Capri, tạo quy trình chế độ học») hoặc trong Capri của tôi › Quy trình. Bước gửi, gọi, xoá hoặc mua luôn hỏi phép bạn.
 
 ## 1.16.9
 

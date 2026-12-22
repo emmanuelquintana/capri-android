@@ -33,6 +33,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - Nueva personalidad **Relajada**.
 - Modo gamer: puedes apagar sus globos de diálogo para que solo la oigas.
 - Sin gravedad ya funciona junto con el modo gamer: se queda donde la pongas.
+- **Rutinas con nombre:** crea las tuyas y di su nombre: «Capri, modo estudio» baja el volumen, pone música y un temporizador, uno tras otro. Se crean por voz («Capri, crea la rutina modo estudio») o en Mi Capri › Rutinas. Los pasos que envían, llaman, borran o compran siempre te piden permiso.
 
 ## 1.16.9
 

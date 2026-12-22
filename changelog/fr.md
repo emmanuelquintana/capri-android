@@ -32,6 +32,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Nouvelle personnalité **Détendue**.
 - Mode gamer : tu peux désactiver ses bulles pour ne que l’entendre.
 - Sans gravité fonctionne maintenant avec le mode gamer : elle reste où tu la poses.
+- **Routines nommées :** crée les tiennes et dis leur nom : « Capri, mode étude » baisse le volume, lance de la musique et un minuteur, l’un après l’autre. Crée-les à la voix (« Capri, crée la routine mode étude ») ou dans Mon Capri › Routines. Les étapes qui envoient, appellent, suppriment ou achètent demandent toujours ta permission.
 
 ## 1.16.9
 

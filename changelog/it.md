@@ -32,6 +32,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - Nuova personalità **Rilassata**.
 - Modalità gamer: puoi disattivare le sue nuvolette e sentirla soltanto.
 - Senza gravità ora funziona insieme alla modalità gamer: resta dove la metti.
+- **Routine con nome:** crea le tue e di’ il nome: «Capri, modalità studio» abbassa il volume, mette musica e un timer, un passo dopo l’altro. Creale a voce («Capri, crea la routine modalità studio») o in Il mio Capri › Routine. I passi che inviano, chiamano, cancellano o comprano chiedono sempre il tuo permesso.
 
 ## 1.16.9
 

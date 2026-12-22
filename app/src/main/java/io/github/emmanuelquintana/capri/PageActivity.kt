@@ -31,6 +31,7 @@ import org.json.JSONObject
  * - "chatlog": your chat history with her (ChatLog.kt), to read again or empty.
  * - "games": games with her (assets/android/games.html): chess, minesweeper, 21, tic-tac-toe, ping pong, rock-paper-scissors.
  * - "neuro": her neurodanzas (1.11.0, Neuro.kt, assets/android/neuro.html), to watch and rate.
+ * - "routines": your own routines by name (1.17.0, assets/android/routines.html), kept in localStorage capri.routines.
  * - "recap": Tu recap (1.16.0, Recap.kt, assets/android/recap.html), your year with her in slides to share.
  * Only her own files are served; nothing here goes on the internet.
  */
@@ -526,7 +527,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null

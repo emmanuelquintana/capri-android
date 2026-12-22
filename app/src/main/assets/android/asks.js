@@ -163,6 +163,11 @@ export function extraAsk(text, lang) {
   const spent = expenseAsk(said, lang);
   if (spent) return spent;
   const words = said.split(/\s+/).length;
+  // (1.17.0) your own routines by name: "crea la rutina modo estudio: …", "modo estudio", "mis rutinas", "para" (routines.js)
+  if (words <= 40) {
+    const routine = window.dev?.routines?.ask(said);
+    if (routine) return routine;
+  }
   // (1.10.0) "Capri, divídete" / "júntense": two of her, or one again (twin.js)
   const twin = window.dev?.twin;
   if (twin && words <= 8 && SPLIT_ASK.test(said)) {
