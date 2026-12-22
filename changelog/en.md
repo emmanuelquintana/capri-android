@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Reminders that repeat and insist:** say “remind me every day at 8 to take my pill and keep reminding me until I say I did it” (or “every 2 hours”, “every Monday and Thursday”, “weekdays”). If you don't answer, she nudges you again every few minutes until you say “I did it” or tap the button; she gives up after a sensible limit and waits while you sleep or are in zen mode (your choice, in the reminders menu). It's only a memory aid, not a medical device: Capri gives no medical advice and never changes a dose.
 - **Cobalt, a new cyberpunk RPG** in Games: guide Capri up 5 neon floors, pick your moves (slash, hack, shield, surge) by seeing what each enemy is preparing, upgrade Capri between floors and take down ORACLE-0. With its own music.
 - **Call mode:** say "Capri, call me" and talk like on a real call: she keeps listening, takes the initiative when you go quiet, never repeats the same lines, and you hang up with "hang up" or "bye".
 - **"Capri, check yourself":** she tests her microphone, permissions, internet and AI, tells you in plain words what's wrong and fixes it with your "yes". There is also a "Check Capri" button on Home.

@@ -4,6 +4,8 @@
 // the smallest model. They're kept in her settings and survive a restart; one that came due while
 // she was off, she brings up when she's back.
 
+import { parseExtras, withExtras, normalize, onDone, onUnanswered, refresh, mayNag, pastWindow } from '../../../../android/reminders-plus-core.js';
+
 const TRIGGER = /(rappelle[- ]?(?:moi|nous)|fais[- ]moi penser|pense à me (?:le )?(?:rappeler|dire)|n['’]oublie pas de me (?:le )?(?:rappeler|dire)|mets[- ]moi un rappel|remind me|set (?:a|an) (?:reminder|alarm)|recu[eé]rd(?:a|e)me|recordarme|av[ií]same|pon(?:me)? un recordatorio|pon(?:me)? (?:una )?alarma|pon(?:me)? (?:un )?(?:despertador|temporizador)|programa (?:una )?alarma|set (?:the )?timer|me lembr[ae]|lembr[ae][- ]me|me avis[ae]|cri[ae] um lembrete|напомни(?:те)?(?: мне)?|поставь напоминание)/i;
 
 // small numbers said in words (in 5 of her languages)
@@ -123,13 +125,22 @@ export function parseWhen(text, now = Date.now()) {
 export function parseReminder(text, now = Date.now()) {
   const trigger = TRIGGER.exec(text);
   if (!trigger) return null;
-  const when = parseWhen(text, now);
-  let what = text;
-  for (const m of [trigger, ...(when?.spans || [])]) what = what.replace(m[0], ' ');
+  // (1.17) «todos los días», «cada 2 horas», «insiste hasta que diga ya lo hice»: read first, then taken out of the text
+  const extras = parseExtras(text);
+  const body = extras ? extras.text : text;
+  const when = parseWhen(body, now);
+  let what = body;
+  const t2 = TRIGGER.exec(body);
+  for (const m of [t2 || trigger, ...(when?.spans || [])]) what = what.replace(m[0], ' ');
   what = what.replace(PM, ' ').replace(AM, ' ').replace(TOMORROW, ' ').replace(POLITE, ' ');
   what = what.replace(/\s+/g, ' ').replace(LEAD, '').replace(/[\s,;:.!?]+$/, '').trim().slice(0, 140);
-  const at = when && when.at - now >= 5000 && when.at - now <= MAX_MS ? when.at : null;
-  return { at, text: what };
+  let at = when && when.at - now >= 5000 && when.at - now <= MAX_MS ? when.at : null;
+  // «cada 2 horas» doesn't need a time of day: the first one is that long from now
+  if (!at && extras?.rep?.k === 'every') at = now + extras.rep.ms;
+  const out = { at, text: what };
+  if (extras?.rep) out.rep = extras.rep;
+  if (extras?.insist) out.insist = extras.insist;
+  return out;
 }
 
 // When a reminder is for, as she says it: the time, with the day if it isn't today.
@@ -144,24 +155,35 @@ export function clock(at, lang = 'en') {
 export class Reminders {
   constructor({ host, list = [] }) {
     this.host = host;
-    this.list = Array.isArray(list) ? list : [];
+    // (1.17) repeating ones are put back by today's wall clock (a changed time zone must not move «at 8»)
+    this.list = refresh(Array.isArray(list) ? list.map(normalize) : [], Date.now()).list;
     this.onDue = null;
+    this.onGaveUp = null; // (r, nextAt|null) she stopped insisting
+    this.isQuiet = () => false; // her sleep, zen or focus (set by app.js)
+    this.quietPolicy = () => 'wait'; // 'wait' | 'always' (what the person chose, in her menu)
     this.firing = new Set(); // ids being shown right now
     setInterval(() => this.check(), 5000);
   }
 
   // the list as saved (after one was cancelled from her menu)
   sync(list) {
-    if (Array.isArray(list)) this.list = list;
+    if (Array.isArray(list)) this.list = list.map(normalize);
   }
 
   get upcoming() {
     return [...this.list].sort((a, b) => a.at - b.at);
   }
 
-  // extra: { timer: true } for a timer from her chat (its countdown shows in her ticker)
+  // The ones that are insisting right now (rang and she is waiting for «ya lo hice»)
+  get insisting() {
+    return this.upcoming.filter((r) => r.insist && (r.nags > 0 || this.firing.has(r.id)));
+  }
+
+  // extra: { timer: true } for a timer from her chat (its countdown shows in her ticker);
+  // { rep, insist } for one that repeats or insists (reminders-plus-core.js)
   add(at, text, extra = {}) {
-    const r = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, at, text, made: Date.now(), ...extra };
+    let r = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, at, text, made: Date.now(), ...extra };
+    if (extra.rep || extra.insist) r = withExtras(r, { rep: extra.rep, insist: extra.insist });
     this.list = [...this.list, r];
     this.save();
     if (!extra.timer) { try { window.dev?.poses?.cue('notes', { times: 1 }); } catch { /* no drawing: nothing */ } } // (1.14) she jots it down
@@ -177,7 +199,7 @@ export class Reminders {
   edit(id, patch = {}) {
     const current = this.list.find((r) => r.id === id);
     if (!current) return null;
-    this.list = this.list.map((r) => (r.id === id ? { ...r, ...patch } : r));
+    this.list = this.list.map((r) => (r.id === id ? normalize({ ...r, ...patch, due0: patch.at ?? r.due0 }) : r));
     this.save();
     return this.list.find((r) => r.id === id) || current;
   }
@@ -188,15 +210,59 @@ export class Reminders {
     this.save();
   }
 
+  // (1.17) «ya lo hice»: it goes away, or the next round of a repeating one is set
+  done(id) {
+    this.firing.delete(id);
+    const r = this.list.find((x) => x.id === id);
+    if (!r) return null;
+    const d = onDone(r);
+    this.list = d.remove ? this.list.filter((x) => x.id !== id) : this.list.map((x) => (x.id === id ? { ...x, ...d.patch } : x));
+    this.save();
+    return d;
+  }
+
+  // (1.17) it rang and nobody answered: it insists (up to its limit), or it lets go
+  unanswered(id) {
+    this.firing.delete(id);
+    const r = this.list.find((x) => x.id === id);
+    if (!r) return null;
+    const d = onUnanswered(r);
+    this.list = d.remove ? this.list.filter((x) => x.id !== id) : this.list.map((x) => (x.id === id ? { ...x, ...d.patch } : x));
+    this.save();
+    if (d.gaveUp) this.onGaveUp?.(r, d.patch?.at ?? null);
+    return d;
+  }
+
+  // «deja de insistir»: it stays (and repeats), but it no longer nags
+  stopInsisting(id) {
+    this.firing.delete(id);
+    const r = this.list.find((x) => x.id === id);
+    if (!r) return null;
+    const d = onDone({ ...r, rep: r.rep }); // the round counts as seen
+    const base = { ...r, insist: null, nags: 0 };
+    this.list = d.remove ? this.list.filter((x) => x.id !== id) : this.list.map((x) => (x.id === id ? { ...base, ...d.patch } : x));
+    this.save();
+    return d;
+  }
+
   save() {
     this.host.setConfig({ reminders: this.list });
   }
 
   check() {
     if (this.firing.size || !this.onDue) return;
-    const due = this.upcoming.find((r) => r.at <= Date.now());
-    if (!due) return;
-    this.firing.add(due.id);
-    this.onDue(due);
+    const now = Date.now();
+    const quiet = this.isQuiet();
+    const policy = this.quietPolicy();
+    for (const due of this.upcoming) {
+      if (due.at > now) break;
+      if (!mayNag(due, { quiet, policy, now })) {
+        if (pastWindow(due, now)) { this.unanswered(due.id); return; } // the wait outlasted its window: it lets go
+        continue; // she is asleep / in zen: the nag waits for her to wake
+      }
+      this.firing.add(due.id);
+      this.onDue(due);
+      return;
+    }
   }
 }

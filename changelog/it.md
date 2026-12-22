@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Promemoria che si ripetono e insistono:** di’ «ricordami ogni giorno alle 8 di prendere la pastiglia e insisti finché non dico fatto» (oppure «ogni 2 ore», «ogni lunedì e giovedì», «nei giorni feriali»). Se non rispondi, ti avvisa di nuovo ogni pochi minuti finché non dici «fatto» o tocchi il pulsante; dopo un limite ragionevole smette da sola e aspetta se dormi o sei in modalità zen (scegli tu, nel menu dei promemoria). È solo un aiuto per ricordare, non un dispositivo medico: Capri non dà consigli medici e non cambia mai una dose.
 - **Cobalto, un nuovo RPG cyberpunk** nei Giochi: guida Capri per 5 piani di neon, scegli le mosse (fendente, hack, scudo, sovraccarico) vedendo cosa prepara ogni nemico, potenzia Capri tra i piani e sconfiggi ORACOLO-0. Con musica propria.
 - **Modalità chiamata:** di' «Capri, chiamami» e parlate come in una vera chiamata: ascolta di continuo, prende l'iniziativa quando taci, non ripete le stesse frasi e chiudi con «riaggancia» o «ciao».
 - **«Capri, controllati»:** lei prova microfono, permessi, internet e IA, ti dice in parole semplici cosa non va e lo sistema con il tuo «sì». C’è anche il pulsante «Controlla Capri» nella Home.

@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **Lembretes que se repetem e insistem:** diga «me lembra todo dia às 8 de tomar meu remédio e insiste até eu dizer que já fiz» (ou «a cada 2 horas», «toda segunda e quinta», «de segunda a sexta»). Se você não responder, ela avisa de novo a cada poucos minutos até você dizer «já fiz» ou tocar no botão; desiste após um limite razoável e espera se você estiver dormindo ou no modo zen (você escolhe, no menu de lembretes). É só uma ajuda para lembrar, não um dispositivo médico: a Capri não dá conselhos médicos nem muda doses.
 - **Cobalto, um novo RPG cyberpunk** em Jogos: guie a Capri por 5 andares de neon, escolha seus golpes (corte, hack, escudo, sobrecarga) vendo o que cada inimigo prepara, melhore a Capri entre os andares e derrote o ORÁCULO-0. Com música própria.
 - **Modo chamada:** diga «Capri, me liga» e conversem como numa chamada de verdade: ela escuta sem parar, toma a iniciativa quando você fica quieto, não repete as mesmas frases e você desliga com «desliga» ou «tchau».
 - **«Capri, verifique-se»:** ela testa o microfone, as permissões, a internet e a IA, diz em palavras simples o que falha e corrige com o seu «sim». Também há o botão «Verificar a Capri» no Início.

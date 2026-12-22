@@ -439,6 +439,7 @@
     <string name="agenda_soon_text">Уже скоро, чум. Говорю заранее, чтобы не пришлось бежать.</string>
     <string name="reminder_title">⏰ Напоминание Капри</string>
     <string name="reminder_default">Ты просил напомнить тебе об этом.</string>
+    <string name="reminder_nag">Я всё ещё здесь: %1$s. Скажи «готово», когда закончишь.</string>
     <!-- 1.9.0: report a bug (Report.kt) -->
     <string name="settings_report">Сообщить об ошибке</string>
     <string name="settings_report_how">Расскажи, что случилось, и это придёт Эмме в Discord. Вместе с этим уходят версия приложения, твой Android и модель телефона, и внутренний журнал ошибок Капри — без твоего имени, сообщений и ключей.</string>
