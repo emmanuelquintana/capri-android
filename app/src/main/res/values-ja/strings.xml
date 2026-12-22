@@ -261,6 +261,15 @@
     <string name="settings_memory_forget">全部忘れる</string>
     <string name="settings_memory_forget_one">これを忘れる</string>
     <string name="settings_memory_forgot">忘れました。</string>
+    <string name="settings_memory_add">メモを追加</string>
+    <string name="settings_memory_edit">このメモを直す</string>
+    <string name="settings_memory_hint">あなたについて覚えておいてほしいこと</string>
+    <string name="settings_memory_tap">メモをタップして直せます。書いたことはそのまま残り、忘れたことは戻りません。</string>
+    <string name="initiative_title">彼女の気配り</string>
+    <string name="initiative_how">ときどき「試験どうだった？」のように、あなたの生活の実際のことを、一つにつき一回、ちょうどいいタイミングで聞きます。覚えていることと、許可した場合だけカレンダーを使います。健康・悲しみ・お金・別れの話は自分からしません。ゲーム・集中・禅モードでは静かにします。</string>
+    <string name="initiative_low">少なめ</string>
+    <string name="initiative_normal">ふつう</string>
+    <string name="initiative_high">多め</string>
     <string name="ai_key_saved_hint">空のままなら保存済みのキーを使います。別のキーを貼ると追加されます</string>
     <string name="settings_intro_again_how">ウェルカムをもう一度見るだけです。AI、キー、設定はそのまま。AIのステップでは「次へ」をタップしてください。</string>
     <string name="settings_intro_again_go">もう一度</string>

@@ -4679,6 +4679,11 @@ class MainActivity : Activity() {
         on("awayJealous", true, R.string.away_title, R.string.away_how, Hud.RED)
         on("bondEnabled", true, R.string.bond_title, R.string.bond_how, Hud.GREEN)
         on("spontaneous", false, R.string.spont_title, R.string.spont_how, Hud.CYAN)
+        // (1.17) she asks about real things in your life ("¿cómo te fue en el examen?"): how often, or never (initiative.js)
+        addView(ui.text(getString(R.string.initiative_title), 14f, Hud.PAPER, ui.head), ui.block(14))
+        addView(ui.text(getString(R.string.initiative_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        addView(choice(listOf(R.string.off to "off", R.string.initiative_low to "low", R.string.initiative_normal to "normal", R.string.initiative_high to "high"),
+            { Store(this@MainActivity).configString("initiative") ?: "low" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "initiative", it) }, ui.block(6))
     }
 
     // ---------- Ajustes › Noticias (1.16.0) ----------
@@ -5861,14 +5866,33 @@ class MainActivity : Activity() {
         if (!fresh && facts == shownFacts) return
         shownFacts = facts
         memoryBox.removeAllViews()
+        val later = { memoryBox.postDelayed({ showMemory(true) }, 500) } // her page saves it first
+        // (1.17) correct one of her notes, or write one yourself: it stays as you wrote it and the old one never comes back
+        fun edit(old: String?) {
+            val field = ui.field(getString(R.string.settings_memory_hint)).apply { setText(old.orEmpty()); setSelection(text.length) }
+            val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0); addView(field) }
+            android.app.AlertDialog.Builder(this)
+                .setTitle(if (old == null) R.string.settings_memory_add else R.string.settings_memory_edit)
+                .setView(box)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok) { _, _ ->
+                    CapriSettings.editFact(this, old, field.text.toString())
+                    later()
+                }.show()
+        }
         if (facts.isEmpty()) {
             memoryBox.addView(ui.text(getString(R.string.settings_memory_none), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) })
+            memoryBox.addView(ui.button(getString(R.string.settings_memory_add), Ui.Kind.LINE) { edit(null) }, ui.block(12))
             return
         }
-        val later = { memoryBox.postDelayed({ showMemory(true) }, 500) } // her page saves it first
         for (fact in facts) {
             val row = ui.row()
-            row.addView(ui.text("• $fact", 13f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            row.addView(ui.text("• $fact", 13f, Hud.PAPER, ui.body).apply {
+                setLineSpacing(0f, 1.15f)
+                setPadding(0, ui.dpi(6), 0, ui.dpi(6))
+                contentDescription = "$fact. ${getString(R.string.settings_memory_edit)}"
+                setOnClickListener { edit(fact) }
+            }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
             row.addView(ui.iconText("close", Hud.RED, 15f).apply {
                 setPadding(ui.dpi(14), ui.dpi(6), ui.dpi(4), ui.dpi(6))
                 contentDescription = getString(R.string.settings_memory_forget_one)
@@ -5880,6 +5904,8 @@ class MainActivity : Activity() {
             })
             memoryBox.addView(row, ui.block(6))
         }
+        memoryBox.addView(ui.text(getString(R.string.settings_memory_tap), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        memoryBox.addView(ui.button(getString(R.string.settings_memory_add), Ui.Kind.LINE) { edit(null) }, ui.block(10))
         memoryBox.addView(ui.button(getString(R.string.settings_memory_forget), Ui.Kind.LINE) {
             // (1.12.0, community: "que salga una confirmación al tocar el botón de borrar los recuerdos")
             android.app.AlertDialog.Builder(this).setMessage(R.string.settings_memory_forget_sure)

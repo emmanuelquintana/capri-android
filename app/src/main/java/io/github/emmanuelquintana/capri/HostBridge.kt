@@ -113,6 +113,8 @@ class HostBridge(private val service: CapriService) {
         "sleep:state" -> JSONObject().put("on", Sleep.on(service)).put("start", Sleep.startedAt(service)).put("alarm", Sleep.alarmAt(service)).put("times", Sleep.wakes(service).length())
         // (Agenda.kt) a focus block of your activities runs now (or is programmed): she keeps quiet (focus.js, "focus:set" follows)
         "focus:state" -> JSONObject().put("on", Agenda.focusing(service))
+        // (1.17) what on your calendar just ended, for her follow-up questions (initiative.js); empty without the calendar switch
+        "agenda:recent" -> Agenda.recentEvents(service)
         // (Zen.kt) "Capri, modo zen / modo concentración / focus mode": her focus mode, by a time or until it's turned off
         "zen:start" -> Zen.start(service, obj(args).optInt("minutes", 0)).let { true }
         "zen:stop" -> Zen.stop(service) ?: JSONObject.NULL
