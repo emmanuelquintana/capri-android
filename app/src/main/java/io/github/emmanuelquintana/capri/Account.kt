@@ -226,6 +226,8 @@ object Account {
         // (1.13.0) per device too: the apps you picked for music and video (another phone may not have them), her pause
         // timer, her next self-dressing, and your YouTube stream key (sealed to this phone)
         "musicPkg", "videoPkg", "callOnly", "pausedUntil", "autoDressAt", "streamYoutubeKey",
+        // (1.17.0) your fixed payments: this phone only (Bills.kt), never in the account copy
+        "bills",
     )
     private fun local(key: String) = key in LOCAL || key.startsWith("phoneVoice_")
 

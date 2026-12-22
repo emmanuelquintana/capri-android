@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bills_title">支払いと予算</string>
+    <string name="p_bills_how">毎月の固定の支払いと、カテゴリごとの予算だよ。引き落としの前にCapriが知らせるよ。</string>
+    <string name="bill_title">💳 固定の支払い</string>
+    <string name="bill_today">今日、%1$sが引き落とされるよ。</string>
+    <string name="bill_tomorrow">明日、%1$sが引き落とされるよ。</string>
+    <string name="bill_in_days">%2$d日後に%1$sが引き落とされるよ。</string>
+    <string name="bill_text_amount">%1$s（%2$s）</string>
+</resources>

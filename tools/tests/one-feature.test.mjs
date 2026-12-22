@@ -11,6 +11,7 @@ const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp, pl] = await Promi
 const mr = await m('mail-reply-core');
 const ha = await m('habits-words');
 const lc = await m('lists-core');
+const bl = await m('bills-core');
 const { route } = await import('./route.mjs');
 
 const ROUTINES = [{ name: 'modo estudio', steps: ['abre spotify'] }, { name: 'study mode', steps: ['open spotify'] }];
@@ -19,6 +20,7 @@ const safe = (fn) => { try { return !!fn(); } catch { return false; } };
 const DETECT = {
   expenses: (t) => ex.parse(t),
   places: (t) => pl.parse(t),
+  bills: (t) => bl.parse(t, 'MXN'), // (1.17.0) pagos fijos: «Netflix cobra 199 cada mes el día 5» (bills-core.js)
   routineCreate: (t) => ro.parseCreate(t),
   routineManage: (t) => ro.parseManage(t),
   routineRun: (t) => ro.matchRoutine(t, ROUTINES),
@@ -64,6 +66,12 @@ const ONE = [
   ['añade leche, huevos y pan a la lista', 'lists'], ['pon pan en mi lista de compras', 'lists'], ['ya compré la leche', 'lists'], ['tacha leche', 'lists'],
   ['quita leche de la lista', 'lists'], ['limpia lo comprado', 'lists'], ['crea una lista de regalos', 'lists'], ['qué listas tengo', 'lists'],
   ['lee mi lista de pendientes', 'lists'], ['got the milk', 'lists'], ['me falta leche', 'lists'],
+  ['pon presupuesto de comida 3000', 'expenses'], ['mis presupuestos', 'expenses'], ['quita el presupuesto de comida', 'expenses'], ['set a food budget of 3000', 'expenses'],
+  ['Netflix cobra 199 el día 5 de cada mes', 'bills'], ['pago de la luz 450 cada mes el 20', 'bills'], ['apunta un pago fijo: renta 8000 el día 1', 'bills'],
+  ['Spotify 129 cada mes', 'bills'], ['add a monthly payment Netflix 15 on the 5th', 'bills'], ['pay rent 800 on the 1st every month', 'bills'],
+  ['qué pagos fijos tengo', 'bills'], ['mis pagos fijos', 'bills'], ['cuándo cobran Netflix', 'bills'], ['quita el pago de Netflix', 'bills'],
+  ['ya pagué la luz', 'bills'], ['Netflix ahora cuesta 249', 'bills'], ['avísame 3 días antes de la renta', 'bills'], ['abre mis pagos fijos', 'bills'],
+  ['cuál es mi próximo pago', 'bills'], ['my fixed payments', 'bills'], ['what\'s due this week', 'bills'],
 ];
 for (const [said, only] of ONE) {
   test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));

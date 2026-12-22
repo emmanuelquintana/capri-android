@@ -100,8 +100,8 @@ export const CATS = ['food', 'transport', 'bills', 'fun', 'health', 'shopping', 
 const CAT_RX = {
   food: words(['comida', 'comer', 'com[ií]', 'desayun', 'almuerz', 'cena', 'cenar', 'restaurante', 'tacos?', 'pizza', 'caf[eé]', 's[uú]per(?:mercado)?', 'despensa', 'antojo', 'food', 'lunch', 'dinner', 'breakfast', 'grocer', 'coffee', 'restaurant', 'snack', 'meal', 'nourriture', 'repas', 'd[eé]jeuner', 'd[iî]ner', 'courses', 'almo[cç]o', 'jantar', 'mercado', 'comid', 'еда', 'еду', 'обед', 'ужин', 'завтрак', 'продукт', 'кафе', 'đồ ăn', 'bữa', 'cà phê', 'ăn ', '食', 'ランチ', 'ごはん', 'ご飯', '夕食', '朝食', 'カフェ', 'Essen', 'Mittag', 'Abendessen', 'Frühst', 'Lebensmittel', 'Kaffee', 'cibo', 'pranzo', 'colazione', 'cenare'], ['ăn']),
   transport: words(['transporte', 'uber', 'didi', 'taxi', 'gasolina', 'combustible', 'cami[oó]n', 'autob[uú]s', 'metro', 'pasaje', 'boleto', 'estacionamiento', 'parking', 'transport', 'fuel', 'train', 'ticket', 'fare', 'essence', 'carburant', '[oô]nibus', 'passagem', 'combust[ií]vel', 'транспорт', 'бензин', 'такси', 'метро', 'xăng', 'xe ', '交通', '電車', 'バス', 'ガソリン', 'タクシー', 'Benzin', 'Fahrt', 'Bahn', 'Tankstelle', 'trasporto', 'benzina', 'treno', 'biglietto'], ['bus', 'gas', 'gasoline', 'xe']),
-  bills: words(['recibo', 'factura', 'luz(?![\\p{L}])', 'agua', 'internet', 'tel[eé]fono', 'renta', 'alquiler', 'servicio', 'suscripci', 'netflix', 'spotify', 'bill', 'rent(?![\\p{L}])', 'electric', 'water', 'subscription', 'facture', 'loyer', 'abonnement', 'conta', 'aluguel', 'assinatura', 'счёт', 'счет', 'аренд', 'подписк', 'hóa đơn', 'tiền nhà', 'điện', 'nước', '家賃', '光熱費', '請求', 'サブスク', 'Rechnung', 'Miete', 'Abo', 'bolletta', 'affitto', 'abbonamento'], []),
-  fun: words(['cine', 'pel[ií]cula', 'videojuego', 'fiesta', 'antro', 'concierto', 'salida', 'movie', 'cinema', 'party', 'concert', 'beer', 'drinks', 'cerveza', 'chelas', 'soir[eé]e', 'sortie', 'festa', 'кино', 'игр', 'вечеринк', 'концерт', 'phim', 'đi chơi', '映画', 'ゲーム', '飲み会', 'ライブ', 'Kino', 'Spiel', 'Party', 'Konzert', 'gioco', 'birra', 'fun'], ['bar', 'game', 'games', 'juego', 'jeu', 'jogo', 'club', 'бар', 'quán']),
+  bills: words(['recibo', 'factura', 'luz(?![\\p{L}])', 'agua', 'internet', 'tel[eé]fono', 'renta', 'alquiler', 'servicio', 'seguro', 'hipoteca', 'pagos? fijos?', 'suscripci', 'netflix', 'spotify', 'bill', 'rent(?![\\p{L}])', 'electric', 'water', 'subscription', 'facture', 'loyer', 'abonnement', 'conta', 'aluguel', 'assinatura', 'счёт', 'счет', 'аренд', 'подписк', 'hóa đơn', 'tiền nhà', 'điện', 'nước', '家賃', '光熱費', '請求', 'サブスク', 'Rechnung', 'Miete', 'Abo', 'bolletta', 'affitto', 'abbonamento'], []),
+  fun: words(['cine', 'pel[ií]cula', 'videojuego', 'fiesta', 'antro', 'concierto', 'salida', 'movie', 'cinema', 'party', 'concert', 'beer', 'drinks', 'cerveza', 'chelas', 'soir[eé]e', 'sortie', 'festa', 'diversi[oó]n', 'entretenim', 'ocio', 'loisir', 'lazer', 'svago', 'giải trí', '娯楽', 'Freizeit', 'развлеч', 'кино', 'игр', 'вечеринк', 'концерт', 'phim', 'đi chơi', '映画', 'ゲーム', '飲み会', 'ライブ', 'Kino', 'Spiel', 'Party', 'Konzert', 'gioco', 'birra', 'fun'], ['bar', 'game', 'games', 'juego', 'jeu', 'jogo', 'club', 'бар', 'quán']),
   health: words(['medicin', 'doctor', 'm[eé]dico', 'farmacia', 'dentista', 'consulta', 'gimnasio', 'pharmacy', 'dentist', 'health', 'salud', 'pharmacie', 'm[eé]decin', 'farm[aá]cia', 'лекарств', 'аптек', 'врач', 'thuốc', 'bác sĩ', '薬', '病院', '歯医者', 'ジム', 'Arzt', 'Apotheke', 'Medikament', 'medico', 'gym'], ['gym']),
   shopping: words(['ropa', 'zapatos', 'tenis', 'compras', 'tienda', 'amazon', 'mercado libre', 'regalo', 'clothes', 'shoes', 'shopping', 'gift', 'v[eê]tements', 'chaussures', 'cadeau', 'roupa', 'sapato', 'presente', 'одежд', 'обув', 'подар', 'магазин', 'quần áo', 'giày', 'quà', '服', '靴', '買い物', 'プレゼント', 'Kleidung', 'Schuhe', 'Geschenk', 'vestiti', 'scarpe', 'store'], []),
 };
@@ -205,20 +205,52 @@ const PERIODS = [
 ];
 const periodOf = (s) => PERIODS.find(([, re]) => re.test(s))?.[0] || 'month';
 
+// a recurrence marker («cada mes», «monthly», «chaque mois», «毎月»…): a payment that repeats is a fixed payment (bills-core.js), not an expense
+export const RECUR_MARK = new RegExp([
+  `${WORD}(?:cada (?:mes|a[ñn]o|semana)|todos los meses|mensual(?:mente)?|anual(?:mente)?|semanal(?:mente)?|quincenal)${END}`,
+  `${WORD}(?:every (?:month|year|week)|monthly|yearly|annually|weekly|each (?:month|year|week))${END}`,
+  `${WORD}(?:chaque (?:mois|ann[ée]e|semaine)|tous les (?:mois|ans)|mensuel(?:le)?|annuel(?:le)?|hebdomadaire)${END}`,
+  `${WORD}(?:todo (?:m[eê]s|ano|semana)|todos os meses|cada (?:m[eê]s|ano|semana)|mensal(?:mente)?|anual(?:mente)?|semanal(?:mente)?)${END}`,
+  `${WORD}(?:ежемесячно|ежегодно|еженедельно|каждый (?:месяц|год)|каждую неделю|раз в месяц)`,
+  '(?:hàng tháng|mỗi tháng|hằng tháng|hàng năm|mỗi năm|hằng năm|hàng tuần|mỗi tuần)',
+  '毎月|毎年|毎週',
+  `${WORD}(?:jeden (?:Monat|Jahr|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)|jede Woche|jedes Jahr|monatlich|j[äa]hrlich|w[öo]chentlich)${END}`,
+  `${WORD}(?:ogni (?:mese|anno|settimana)|mensile|mensilmente|annuale|annualmente|settimanale)${END}`,
+].join('|'), 'iu');
+
+// «pago fijo», «fixed payment»: a fixed payment is bills' too, even said as «apunta un pago fijo» (bills-core.js)
+const FIXED_MARK = /(?<![\p{L}])(?:pagos? fijos?|pagos? recurrentes?|fixed (?:payments?|bills?)|paiements? fixes?|pagamentos? fixos?|pagamenti fissi|feste Zahlung|Fixkosten|фиксированн\p{L}* платеж\p{L}*|cố định|固定支払い|固定の支払い)(?![\p{L}])/iu;
+
+// a past spending verb («gasté 500 en pagos fijos») is an expense even with the words of a fixed payment
+const PAST_SPEND = /(?:gast[eé]|pagu[eé]|spent|paid|gastei|paguei|потратил|заплатил|tiêu|đã trả|使った|払った|ausgegeben|bezahlt|speso|pagato|dépens[eé]|j'ai payé)/iu;
+
+// «mis presupuestos», «my budgets»: the list of category budgets (a sentence with an amount is a budget to set)
+const BUDGETS_ASK = new RegExp([
+  `${WORD}(?:mis|los) presupuestos${END}`, `${WORD}presupuestos${END}`, `${WORD}(?:my|the) budgets${END}`, `${WORD}budgets${END}`,
+  `${WORD}(?:mes|les) (?:budgets|plafonds|enveloppes)${END}`, `${WORD}meus (?:or[cç]amentos|presupuestos)${END}`, `${WORD}or[cç]amentos${END}`,
+  `${WORD}бюджет(?:ы|ов)${END}`, `${WORD}мои бюджет\\p{L}*`, '(?:các|những) ngân sách|ngân sách (?:của (?:tôi|mình)|theo)', '予算(?:一覧|の一覧)|カテゴリ別の予算|各カテゴリの予算',
+  `${WORD}(?:meine|die) Budgets${END}`, `${WORD}Budgets${END}`, `${WORD}i miei budget${END}`, `${WORD}budget (?:per categoria|mensili)${END}`,
+].join('|'), 'iu');
+
 /**
  * What a sentence means for the expense book, or null (then it is anything else).
  *   { kind: 'add', amount, currency, cat }
  *   { kind: 'ask', period, cat }  { kind: 'limit', amount }  { kind: 'nolimit' }
  *   { kind: 'undo' }  { kind: 'reset' }  { kind: 'currency', currency }
+ *   { kind: 'budget', cat, amount }  { kind: 'nobudget', cat }  { kind: 'budgets' }
  */
 export function parse(text, own = 'USD') {
   const s = String(text || '').trim();
   if (!s || s.length > 160 || s.split(/\s+/).length > 20) return null;
   if (RESET.test(s)) return { kind: 'reset' };
   if (UNDO_VERB.test(s) && LAST.test(s) && SPEND_NOUN.test(s)) return { kind: 'undo' };
+  if (BUDGETS_ASK.test(s) && !amountIn(s)) return { kind: 'budgets' };
   if (LIMIT_WORD.test(s)) {
     const amount = amountIn(s);
-    if (LIMIT_OFF.test(s) && !amount) return { kind: 'nolimit' };
+    // a category named with the word ("presupuesto de comida 3000") is that category's budget; without one it is the global limit
+    const cat = categoryOf(s);
+    if (LIMIT_OFF.test(s) && !amount) return cat !== 'other' ? { kind: 'nobudget', cat } : { kind: 'nolimit' };
+    if (amount && cat !== 'other' && !ASK.test(s)) return { kind: 'budget', cat, amount };
     if (amount && (LIMIT_SET.test(s) || /(?:^|[^\p{L}])(?:es|is|は|là|é|ist|è|est)(?![\p{L}])/iu.test(s))) {
       return { kind: 'limit', amount, currency: currencyIn(s, own) };
     }
@@ -233,6 +265,7 @@ export function parse(text, own = 'USD') {
     const c = categoryOf(s);
     return { kind: 'ask', period: periodOf(s), cat: c === 'other' ? null : c };
   }
+  if (RECUR_MARK.test(s) || (FIXED_MARK.test(s) && !PAST_SPEND.test(s))) return null; // a repeating or fixed payment is bills' (bills-core.js)
   if (ADD_VERB.test(s)) {
     const amount = amountIn(s);
     if (!amount) return null;
@@ -245,8 +278,15 @@ export function parse(text, own = 'USD') {
 }
 
 // ---- the book: { v, currency, limit, items: [{ id, t, a, c, k }] }, the numbers
-export const emptyBook = () => ({ v: 1, currency: null, limit: null, items: [] });
+export const emptyBook = () => ({ v: 1, currency: null, limit: null, items: [], budgets: {} });
 const MAX_ITEMS = 4000;
+
+/** { cat: amount } in the book's own currency: positive numbers under a category (old books have none: {}). */
+function cleanBudgets(raw) {
+  const out = {};
+  if (raw && typeof raw === 'object') for (const c of CATS) if (Number.isFinite(raw[c]) && raw[c] > 0) out[c] = raw[c];
+  return out;
+}
 
 export function readBook(raw) {
   try {
@@ -257,6 +297,7 @@ export function readBook(raw) {
       currency: typeof b.currency === 'string' ? b.currency : null,
       limit: Number.isFinite(b.limit) && b.limit > 0 ? b.limit : null,
       items: b.items.filter((i) => i && Number.isFinite(i.a) && Number.isFinite(i.t) && typeof i.c === 'string').slice(-MAX_ITEMS),
+      budgets: cleanBudgets(b.budgets),
     };
   } catch { return emptyBook(); }
 }
@@ -305,6 +346,9 @@ const S = {
     undo: 'Listo, borré el último gasto: {money} en {cat}.', undoNone: 'No tengo gastos que borrar.',
     resetAsk: '¿Borro todos tus gastos? Di «sí» para confirmar.', resetDone: 'Listo, borré todos tus gastos.', resetNo: 'Va, no borro nada.',
     currency: 'Listo, apunto tus gastos en {cur}.', others: 'Aparte: {list}.',
+    budgetSet: 'Listo, tu presupuesto de {cat} es {money} al mes.', budgetOff: 'Quité el presupuesto de {cat}.', budgetNone: 'No tenías presupuesto de {cat}.',
+    budgetNear: 'Ojo: ya vas en el {pct}% de tu presupuesto de {cat}.', budgetOver: 'Ojo: ya te pasaste de tu presupuesto de {cat} ({limit}).', budgetHead: 'Así vas con tus presupuestos: {list}.',
+    budgetEmpty: 'Todavía no tienes presupuestos. Di «pon presupuesto de comida 3000» y lo llevo.', budgetItem: '{cat} {used} de {budget} ({pct}%){flag}', flagNear: ', ojo', flagOver: ', te pasaste',
   },
   en: {
     added: 'Logged: {money} on {cat}.', month: 'This month you’re at {money}.', week: 'This week you’re at {money}.', today: 'Today you’re at {money}.',
@@ -314,6 +358,9 @@ const S = {
     undo: 'Done, I deleted the last expense: {money} on {cat}.', undoNone: 'I have no expenses to delete.',
     resetAsk: 'Delete all your expenses? Say “yes” to confirm.', resetDone: 'Done, I deleted all your expenses.', resetNo: 'Okay, I’m not deleting anything.',
     currency: 'Done, I’ll log your expenses in {cur}.', others: 'Besides: {list}.',
+    budgetSet: 'Done, your {cat} budget is {money} a month.', budgetOff: 'I removed your {cat} budget.', budgetNone: 'You didn’t have a {cat} budget.',
+    budgetNear: 'Heads up: you’re at {pct}% of your {cat} budget.', budgetOver: 'Heads up: you’re over your {cat} budget ({limit}).', budgetHead: 'Here’s how your budgets are going: {list}.',
+    budgetEmpty: 'You don’t have any budgets yet. Say “set a food budget of 3000” and I’ll keep track.', budgetItem: '{cat} {used} of {budget} ({pct}%){flag}', flagNear: ', heads up', flagOver: ', over',
   },
   fr: {
     added: 'Noté : {money} pour {cat}.', month: 'Ce mois-ci tu en es à {money}.', week: 'Cette semaine tu en es à {money}.', today: 'Aujourd’hui tu en es à {money}.',
@@ -323,6 +370,9 @@ const S = {
     undo: 'C’est fait, j’ai supprimé la dernière dépense : {money} pour {cat}.', undoNone: 'Je n’ai aucune dépense à supprimer.',
     resetAsk: 'J’efface toutes tes dépenses ? Dis « oui » pour confirmer.', resetDone: 'C’est fait, j’ai tout effacé.', resetNo: 'D’accord, je n’efface rien.',
     currency: 'C’est fait, je note tes dépenses en {cur}.', others: 'En plus : {list}.',
+    budgetSet: 'C’est fait, ton budget {cat} est de {money} par mois.', budgetOff: 'J’ai retiré ton budget {cat}.', budgetNone: 'Tu n’avais pas de budget {cat}.',
+    budgetNear: 'Attention : tu es à {pct} % de ton budget {cat}.', budgetOver: 'Attention : tu as dépassé ton budget {cat} ({limit}).', budgetHead: 'Voici où en sont tes budgets : {list}.',
+    budgetEmpty: 'Tu n’as pas encore de budget. Dis « budget nourriture 3000 » et je m’en occupe.', budgetItem: '{cat} {used} sur {budget} ({pct} %){flag}', flagNear: ', attention', flagOver: ', dépassé',
   },
   pt: {
     added: 'Anotado: {money} em {cat}.', month: 'Este mês você está em {money}.', week: 'Esta semana você está em {money}.', today: 'Hoje você está em {money}.',
@@ -332,6 +382,9 @@ const S = {
     undo: 'Pronto, apaguei o último gasto: {money} em {cat}.', undoNone: 'Não tenho gastos para apagar.',
     resetAsk: 'Apago todos os seus gastos? Diga «sim» para confirmar.', resetDone: 'Pronto, apaguei todos os seus gastos.', resetNo: 'Certo, não apago nada.',
     currency: 'Pronto, anoto seus gastos em {cur}.', others: 'À parte: {list}.',
+    budgetSet: 'Pronto, seu orçamento de {cat} é {money} por mês.', budgetOff: 'Tirei seu orçamento de {cat}.', budgetNone: 'Você não tinha orçamento de {cat}.',
+    budgetNear: 'Atenção: você já está em {pct}% do seu orçamento de {cat}.', budgetOver: 'Atenção: você passou do seu orçamento de {cat} ({limit}).', budgetHead: 'Assim estão seus orçamentos: {list}.',
+    budgetEmpty: 'Você ainda não tem orçamentos. Diga «orçamento de comida 3000» e eu acompanho.', budgetItem: '{cat} {used} de {budget} ({pct}%){flag}', flagNear: ', atenção', flagOver: ', passou',
   },
   ru: {
     added: 'Записала: {money} — {cat}.', month: 'В этом месяце ты потратил(а) {money}.', week: 'На этой неделе ты потратил(а) {money}.', today: 'Сегодня ты потратил(а) {money}.',
@@ -341,6 +394,9 @@ const S = {
     undo: 'Готово, удалила последний расход: {money} — {cat}.', undoNone: 'Удалять нечего.',
     resetAsk: 'Удалить все расходы? Скажи «да», чтобы подтвердить.', resetDone: 'Готово, все расходы удалены.', resetNo: 'Хорошо, ничего не удаляю.',
     currency: 'Готово, веду расходы в {cur}.', others: 'Кроме того: {list}.',
+    budgetSet: 'Готово, бюджет на «{cat}» — {money} в месяц.', budgetOff: 'Убрала бюджет на «{cat}».', budgetNone: 'Бюджета на «{cat}» и не было.',
+    budgetNear: 'Внимание: ты уже на {pct}% бюджета «{cat}».', budgetOver: 'Внимание: ты превысил(а) бюджет «{cat}» ({limit}).', budgetHead: 'Так идут твои бюджеты: {list}.',
+    budgetEmpty: 'Бюджетов пока нет. Скажи «бюджет на еду 3000», и я буду следить.', budgetItem: '{cat} {used} из {budget} ({pct}%){flag}', flagNear: ', внимание', flagOver: ', превышен',
   },
   vi: {
     added: 'Mình ghi rồi: {money} cho {cat}.', month: 'Tháng này bạn đã chi {money}.', week: 'Tuần này bạn đã chi {money}.', today: 'Hôm nay bạn đã chi {money}.',
@@ -350,6 +406,9 @@ const S = {
     undo: 'Xong, mình đã xóa khoản chi cuối: {money} cho {cat}.', undoNone: 'Không có khoản chi nào để xóa.',
     resetAsk: 'Xóa hết các khoản chi nhé? Nói «có» để xác nhận.', resetDone: 'Xong, mình đã xóa hết.', resetNo: 'Ok, mình không xóa gì.',
     currency: 'Xong, mình ghi chi tiêu bằng {cur}.', others: 'Ngoài ra: {list}.',
+    budgetSet: 'Xong, ngân sách {cat} là {money} mỗi tháng.', budgetOff: 'Mình đã bỏ ngân sách {cat}.', budgetNone: 'Bạn chưa đặt ngân sách {cat}.',
+    budgetNear: 'Chú ý: bạn đã dùng {pct}% ngân sách {cat}.', budgetOver: 'Chú ý: bạn đã vượt ngân sách {cat} ({limit}).', budgetHead: 'Các ngân sách đang thế này: {list}.',
+    budgetEmpty: 'Bạn chưa có ngân sách nào. Hãy nói «ngân sách ăn uống 3000» nhé.', budgetItem: '{cat} {used}/{budget} ({pct}%){flag}', flagNear: ', chú ý', flagOver: ', vượt',
   },
   ja: {
     added: '記録したよ：{cat}に{money}。', month: '今月は{money}使ってるよ。', week: '今週は{money}使ってるよ。', today: '今日は{money}使ってるよ。',
@@ -359,6 +418,9 @@ const S = {
     undo: '最後の支出を消したよ：{cat}に{money}。', undoNone: '消せる支出がないよ。',
     resetAsk: '支出を全部消す？「うん」と言って確認してね。', resetDone: '支出を全部消したよ。', resetNo: 'わかった、消さないよ。',
     currency: '了解、{cur}で記録するね。', others: '別に：{list}。',
+    budgetSet: '了解、{cat}の予算は月{money}だね。', budgetOff: '{cat}の予算を外したよ。', budgetNone: '{cat}の予算は設定されてなかったよ。',
+    budgetNear: '気をつけて：{cat}の予算の{pct}%まで来てるよ。', budgetOver: '気をつけて：{cat}の予算（{limit}）を超えたよ。', budgetHead: '予算の状況：{list}。',
+    budgetEmpty: 'まだ予算はないよ。「食費の予算は3000」と言ってくれたら管理するね。', budgetItem: '{cat} {used}／{budget}（{pct}%）{flag}', flagNear: '、気をつけて', flagOver: '、超過',
   },
   de: {
     added: 'Notiert: {money} für {cat}.', month: 'Diesen Monat bist du bei {money}.', week: 'Diese Woche bist du bei {money}.', today: 'Heute bist du bei {money}.',
@@ -368,6 +430,9 @@ const S = {
     undo: 'Erledigt, die letzte Ausgabe ist gelöscht: {money} für {cat}.', undoNone: 'Es gibt keine Ausgaben zum Löschen.',
     resetAsk: 'Soll ich alle Ausgaben löschen? Sag „ja“ zur Bestätigung.', resetDone: 'Erledigt, alle Ausgaben sind gelöscht.', resetNo: 'Okay, ich lösche nichts.',
     currency: 'Erledigt, ich notiere deine Ausgaben in {cur}.', others: 'Außerdem: {list}.',
+    budgetSet: 'Erledigt, dein Budget für {cat} liegt bei {money} im Monat.', budgetOff: 'Ich habe dein Budget für {cat} entfernt.', budgetNone: 'Du hattest kein Budget für {cat}.',
+    budgetNear: 'Achtung: Du bist bei {pct} % deines Budgets für {cat}.', budgetOver: 'Achtung: Du hast dein Budget für {cat} überschritten ({limit}).', budgetHead: 'So stehen deine Budgets: {list}.',
+    budgetEmpty: 'Du hast noch keine Budgets. Sag „Budget Essen 3000“ und ich behalte es im Blick.', budgetItem: '{cat} {used} von {budget} ({pct} %){flag}', flagNear: ', Achtung', flagOver: ', überschritten',
   },
   it: {
     added: 'Segnato: {money} per {cat}.', month: 'Questo mese sei a {money}.', week: 'Questa settimana sei a {money}.', today: 'Oggi sei a {money}.',
@@ -377,26 +442,80 @@ const S = {
     undo: 'Fatto, ho cancellato l’ultima spesa: {money} per {cat}.', undoNone: 'Non ho spese da cancellare.',
     resetAsk: 'Cancello tutte le tue spese? Di’ «sì» per confermare.', resetDone: 'Fatto, ho cancellato tutte le spese.', resetNo: 'Ok, non cancello niente.',
     currency: 'Fatto, segno le tue spese in {cur}.', others: 'In più: {list}.',
+    budgetSet: 'Fatto, il tuo budget per {cat} è di {money} al mese.', budgetOff: 'Ho tolto il budget per {cat}.', budgetNone: 'Non avevi un budget per {cat}.',
+    budgetNear: 'Attenzione: sei al {pct}% del tuo budget per {cat}.', budgetOver: 'Attenzione: hai superato il budget per {cat} ({limit}).', budgetHead: 'Ecco come vanno i tuoi budget: {list}.',
+    budgetEmpty: 'Non hai ancora budget. Dimmi «budget cibo 3000» e lo tengo d’occhio.', budgetItem: '{cat} {used} di {budget} ({pct}%){flag}', flagNear: ', attenzione', flagOver: ', superato',
   },
 };
 export const words_ = (lang) => S[lang] || S.en;
 const fill = (tpl, o) => tpl.replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ''));
 
-/** Her answer to an add: the note, and a warning when the month's limit is near (80%) or passed. [before] is the month total before this one. */
+const cents = (n) => Math.round(n * 100);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+
+/** The budget warning for an item just added (its category's month total is over, or just passed 80%), or null. Only this month's items, own currency. */
+function budgetWarn(lang, locale, book, own, item, now) {
+  const s = words_(lang);
+  const limit = book.budgets?.[item.cat];
+  if (!limit || item.currency !== own || (item.t ?? now) < since('month', now)) return null;
+  const used = totals(book, own, 'month', item.cat, now).total;
+  const U = cents(used), B = cents(limit);
+  if (U > B) return fill(s.budgetOver, { cat: catName(lang, item.cat), limit: money(limit, own, locale) });
+  if (U * 5 >= B * 4 && (U - cents(item.amount)) * 5 < B * 4) return fill(s.budgetNear, { pct: Math.floor((U * 100) / B), cat: catName(lang, item.cat) });
+  return null;
+}
+
+/** The warnings for an item just added: the month's limit near (80%) or passed, and its category's budget. [] when none. [before] is the month total before this one. */
+export function warningsFor(lang, locale, book, own, item, before) {
+  const s = words_(lang);
+  const out = [];
+  const now = Date.now();
+  const inMonth = (item.t ?? now) >= since('month', now);
+  if (book.limit && item.currency === own && inMonth) {
+    const total = totals(book, own, 'month').total;
+    const lim = money(book.limit, own, locale);
+    if (total > book.limit) out.push(fill(s.overWarn, { limit: lim }));
+    else if (total >= book.limit * 0.8 && before < book.limit * 0.8) out.push(fill(s.nearWarn, { pct: Math.floor((total / book.limit) * 100), limit: lim }));
+  }
+  const budget = inMonth ? budgetWarn(lang, locale, book, own, item, now) : null;
+  if (budget) out.push(budget);
+  return out;
+}
+
+/** Her answer to an add: the note, then the warnings (at most two: the limit's and the budget's), or the month's total when there is none. [before] is the month total before this one. */
 export function addLine(lang, locale, book, own, item, before) {
   const s = words_(lang);
   const m = (n) => money(n, item.currency, locale);
   const out = [fill(s.added, { money: m(item.amount), cat: catName(lang, item.cat) })];
-  if (book.limit && item.currency === own) {
-    const now = totals(book, own, 'month').total;
-    const lim = money(book.limit, own, locale);
-    if (now > book.limit) out.push(fill(s.overWarn, { limit: lim }));
-    else if (now >= book.limit * 0.8 && before < book.limit * 0.8) out.push(fill(s.nearWarn, { pct: Math.floor((now / book.limit) * 100), limit: lim }));
-    else out.push(fill(s.month, { money: money(now, own, locale) }));
-  } else if (item.currency === own) {
-    out.push(fill(s.month, { money: money(totals(book, own, 'month').total, own, locale) }));
-  }
+  const warns = warningsFor(lang, locale, book, own, item, before);
+  const inMonth = (item.t ?? Date.now()) >= since('month', Date.now());
+  if (warns.length) out.push(...warns);
+  else if (item.currency === own && inMonth) out.push(fill(s.month, { money: money(totals(book, own, 'month').total, own, locale) }));
   return out.join(' ');
+}
+
+/** The state of each budget this month: [{ cat, budget, used, pct, state: 'ok'|'near'|'over' }] in CATS order (near = 80% or more, over = more than 100%). */
+export function budgetState(book, own, now = Date.now()) {
+  const budgets = book.budgets || {};
+  return CATS.filter((c) => budgets[c] > 0).map((cat) => {
+    const budget = budgets[cat];
+    const used = totals(book, own, 'month', cat, now).total;
+    const U = cents(used), B = cents(budget);
+    const state = U > B ? 'over' : U * 5 >= B * 4 ? 'near' : 'ok';
+    return { cat, budget, used, pct: Math.floor((U * 100) / B), state };
+  });
+}
+
+/** Her answer to "mis presupuestos": every budget, the biggest use first, the ones near or over flagged. */
+export function budgetLine(lang, locale, book, own, now = Date.now()) {
+  const s = words_(lang);
+  const states = budgetState(book, own, now);
+  if (!states.length) return s.budgetEmpty;
+  const items = states.sort((a, b) => b.pct - a.pct).map((x) => fill(s.budgetItem, {
+    cat: cap(catName(lang, x.cat)), used: money(x.used, own, locale), budget: money(x.budget, own, locale), pct: x.pct,
+    flag: x.state === 'over' ? s.flagOver : x.state === 'near' ? s.flagNear : '',
+  }));
+  return fill(s.budgetHead, { list: items.join('; ') });
 }
 
 /** Her answer to "¿cuánto llevo?": the total, the biggest categories, and what is left of the limit (only the month's total has a limit). */
