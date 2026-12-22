@@ -32,6 +32,7 @@ import './wink.js'; // what she says, also in her notification
 import { followTurns } from './turn.js';
 import { listen, callFromText, clockFromText, routineStep, routineKnows } from './listen.js';
 import { routines } from './routines.js'; // (1.17.0) your own routines by name
+import { calendarMode } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «planea mi día», «Mi agenda»: tu agenda, solo en este aparato
 import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
@@ -2520,6 +2521,7 @@ ready.then(() => {
     window.dev.missed = missedMode({ lang: () => resolveLang(cfg.lang) }); // «¿qué me perdí?» (1.17, optional)
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
     window.dev.routines = routines({ lang: () => resolveLang(cfg.lang), run: routineStep, knows: routineKnows, openPage: () => send('page:open', { page: 'routines' }) }); // (1.17.0) «Capri, modo estudio»: your steps, one after another
+    window.dev.calendar = calendarMode({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) tu agenda: los recordatorios de tus eventos con hora, «qué tengo mañana» (calendar.js)
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

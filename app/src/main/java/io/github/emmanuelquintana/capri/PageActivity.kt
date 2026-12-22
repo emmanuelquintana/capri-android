@@ -32,6 +32,7 @@ import org.json.JSONObject
  * - "games": games with her (assets/android/games.html): chess, minesweeper, 21, tic-tac-toe, ping pong, rock-paper-scissors.
  * - "neuro": her neurodanzas (1.11.0, Neuro.kt, assets/android/neuro.html), to watch and rate.
  * - "routines": your own routines by name (1.17.0, assets/android/routines.html), kept in localStorage capri.routines.
+ * - "calendar": Mi agenda (1.17.0, assets/android/calendar.html): tus eventos, el calendario del teléfono (solo lectura) y el plan del día.
  * - "recap": Tu recap (1.16.0, Recap.kt, assets/android/recap.html), your year with her in slides to share.
  * Only her own files are served; nothing here goes on the internet.
  */
@@ -417,6 +418,14 @@ class PageActivity : Activity() {
         @JavascriptInterface
         fun done() = runOnUiThread { finish() }
 
+        /** (1.17.0) Mi agenda: el calendario del teléfono entre dos horas, solo para leer ("[]" salvo que lo hayas encendido). */
+        @JavascriptInterface
+        fun calendarBetween(from: Double, to: Double): String = Agenda.eventsBetween(this@PageActivity, from.toLong(), to.toLong()).toString()
+
+        /** (1.17.0) si el interruptor del calendario está encendido (Ajustes › Agenda). */
+        @JavascriptInterface
+        fun calendarOn(): Boolean = Agenda.calendarOn(this@PageActivity)
+
         /** (1.16.0) Tu recap (recap.js): your numbers, the ones of this phone, and your name (for the slides). */
         @JavascriptInterface
         fun recapSnapshot(): String {
@@ -548,7 +557,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "calendar")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null

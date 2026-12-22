@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_title">La mia agenda</string>
+    <string name="p_calendar_how">Eventi e calendario per giorno, e pianifica la tua giornata.</string>
+</resources>

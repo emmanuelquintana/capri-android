@@ -5,8 +5,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const A = '../../app/src/main/assets/android/';
 const m = (n) => import(A + n + '.js');
-const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp] = await Promise.all(
-  ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core'].map(m));
+const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp, cal] = await Promise.all(
+  ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core', 'calendar-core'].map(m));
+// la hora fija de la agenda: miércoles 23 de diciembre de 2026, 10:00 local
+const FIXED_NOW = new Date(2026, 11, 23, 10, 0).getTime();
 const { route } = await import('./route.mjs');
 
 const ROUTINES = [{ name: 'modo estudio', steps: ['abre spotify'] }, { name: 'study mode', steps: ['open spotify'] }];
@@ -28,6 +30,7 @@ const DETECT = {
   pilot: (t) => pi.PILOT_ASK.test(t) || pi.PILOT_ON.test(t) || pi.PILOT_OFF.test(t),
   memory: (t) => me.understand(t),
   pageLink: (t) => pg.wantsLink(t),
+  agenda: (t) => cal.parse(t, { now: FIXED_NOW, lang: 'es' }),
   reminderExtras: (t) => { if (!/^(?:capri[, ]+)?(?:recu[eé]rda|remind|rappelle|lembra|erinnere|ricordami|напомни|nhắc|リマインド)/iu.test(t)) return false; const x = rp.parseExtras(t); return x && (x.rep || x.insist); },
 };
 const who = (t) => Object.keys(DETECT).filter((k) => safe(() => DETECT[k](t)));
@@ -47,6 +50,8 @@ const ONE = [
   ['piloto abre ajustes', 'pilot'],
   ['resume este enlace https://a.com', 'pageLink'],
   ['recuérdame tomar agua cada día a las 8', 'reminderExtras'],
+  ['ponme dentista el jueves a las 5', 'agenda'], ['qué tengo mañana', 'agenda'], ['planea mi día', 'agenda'], ['cancela el dentista', 'agenda'],
+  ['agéndame una reunión el lunes a las 10', 'agenda'], ['what do I have on thursday', 'agenda'],
 ];
 for (const [said, only] of ONE) {
   test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));
@@ -66,7 +71,7 @@ test('la lista de comandos de siempre no la toma ninguna función nueva (salvo e
   assert.ok(rows.length > 100);
   const bad = [];
   for (const [, lang, said, kind] of rows) {
-    const got = who(said).filter((k) => !(kind === 'brief' && k === 'brief'));
+    const got = who(said).filter((k) => !(kind === 'brief' && k === 'brief') && !(kind === 'agenda' && k === 'agenda'));
     if (got.length) bad.push(`${lang}: ${said} → ${got.join(',')} (era ${kind})`);
   }
   assert.deepEqual(bad, []);

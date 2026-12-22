@@ -1,0 +1,91 @@
+<!doctype html>
+<html data-a11y-motion lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mi agenda</title>
+  <link rel="stylesheet" href="../capri/src/renderer/styles/capri.css">
+  <style>
+    :root { --m-green:#36ff7a; --m-cyan:#00f0ff; --m-pink:#ff2052; --m-red:#ff5a6e; --m-panel:rgba(17,16,22,.94); }
+    html,body { margin:0; min-height:100%; background:#07060a; color:var(--paper); }
+    body { padding:18px 16px 90px; box-sizing:border-box; font-family:var(--font-display); background:repeating-linear-gradient(0deg,rgba(242,241,232,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 70% at 50% 0,rgba(0,240,255,.08),transparent 60%); }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+    header h1 { flex:1; margin:0; color:var(--m-cyan); font:700 20px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; }
+    button,input,select { font:inherit; color:inherit; }
+    button { cursor:pointer; min-height:44px; min-width:44px; }
+    button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid var(--m-green); outline-offset:2px; }
+    .btn { border:1px solid var(--m-cyan); background:var(--m-panel); padding:11px 14px; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+    .btn.primary { color:#07060a; border-color:var(--m-green); background:var(--m-green); font-weight:700; }
+    .btn.danger { border-color:var(--m-pink); color:var(--m-pink); }
+    .lead,.card,.ev { background:var(--m-panel); border:1px solid rgba(0,240,255,.35); padding:16px; margin:0 0 14px; }
+    .lead p,.card p { margin:8px 0; line-height:1.45; }
+    .tag { color:var(--m-cyan); font:600 11px var(--font-mono); letter-spacing:.16em; text-transform:uppercase; }
+    label { display:block; margin:10px 0 4px; color:var(--m-cyan); font:600 11px var(--font-mono); letter-spacing:.12em; text-transform:uppercase; }
+    input,textarea { width:100%; box-sizing:border-box; background:#0d0c12; color:var(--paper); border:1px solid rgba(0,240,255,.35); padding:10px; min-height:44px; }
+    .row { display:flex; flex-wrap:wrap; gap:8px; }
+    .row > * { flex:1 1 140px; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { border:1px solid rgba(54,255,122,.5); background:rgba(54,255,122,.06); padding:9px 12px; min-height:44px; }
+    .chip[aria-pressed="true"] { background:var(--m-green); color:#07060a; font-weight:700; }
+    .ev { display:flex; gap:12px; align-items:flex-start; }
+    .ev .time { min-width:74px; color:var(--m-green); font:600 13px var(--font-mono); }
+    .ev .what { flex:1; }
+    .ev .title { font-size:17px; font-weight:600; }
+    .src { display:inline-block; margin-top:4px; padding:2px 8px; border:1px solid rgba(0,240,255,.5); color:var(--m-cyan); font:600 10px var(--font-mono); letter-spacing:.1em; text-transform:uppercase; }
+    .clash { margin-top:6px; color:var(--m-red); font-weight:600; }
+    .clash::before { content:"⚠ "; }
+    .muted { color:var(--paper-2,#cfcec5); opacity:.85; }
+    .notice { min-height:1.4em; color:var(--m-green); }
+    .plan { white-space:pre-line; line-height:1.5; }
+    .edit { margin-top:10px; padding-top:10px; border-top:1px dashed rgba(0,240,255,.35); }
+    .empty { color:var(--paper-2,#cfcec5); }
+    @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+  </style>
+</head>
+<body>
+  <header><button id="back" class="btn" type="button">‹</button><h1 id="title">Mi agenda</h1></header>
+  <section class="lead">
+    <div class="tag" id="kicker"></div>
+    <p id="intro"></p>
+    <p class="muted" id="how"></p>
+  </section>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+  <section aria-labelledby="daysTitle">
+    <div class="tag" id="daysTitle"></div>
+    <div id="days" class="chips" role="group" style="margin:10px 0 14px"></div>
+  </section>
+
+  <section id="list" aria-live="polite"></section>
+
+  <section>
+    <button id="planBtn" class="btn primary" type="button"></button>
+    <div id="plan" class="card plan" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="addTitleTag">
+    <div class="tag" id="addTitleTag"></div>
+    <label for="addTitle" id="lblTitle"></label>
+    <input id="addTitle" type="text" maxlength="120" autocomplete="off">
+    <div class="row">
+      <div><label for="addDay" id="lblDay"></label><input id="addDay" type="date"></div>
+      <div><label for="addTime" id="lblTime"></label><input id="addTime" type="time"></div>
+    </div>
+    <div class="actions"><button id="addBtn" class="btn primary" type="button"></button></div>
+  </section>
+
+  <section class="card" aria-labelledby="importTag">
+    <div class="tag" id="importTag"></div>
+    <p id="phoneNote" class="muted"></p>
+    <div id="importBox" hidden>
+      <label for="icsFile" id="lblFile"></label>
+      <input id="icsFile" type="file" accept=".ics,text/calendar">
+      <p class="muted" id="importNote"></p>
+    </div>
+  </section>
+
+  <script src="a11y.js"></script>
+  <script type="module" src="calendar-page.js"></script>
+</body>
+</html>
