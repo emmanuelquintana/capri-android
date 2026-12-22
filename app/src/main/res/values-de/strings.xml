@@ -1341,6 +1341,11 @@
     <string name="mail_alerts_how">Capri meldet dir E-Mails, die wichtig klingen (dringend, Zahlungen, Codes, Fristen, Termine), aus Gmail und anderen Mail-Apps. Sie sieht nur Absender und Betreff der Benachrichtigung auf deinem Handy: kein Google-Login, nichts wird gesendet, und sie antwortet oder sendet nie E-Mails. Aus, bis du es einschaltest.</string>
     <string name="mail_alert_who">Wichtige Mail von %1$s.</string>
     <string name="mail_alert_full">Wichtige Mail von %1$s: %2$s</string>
+    <string name="mail_reply_title">E-Mails beantworten</string>
+    <string name="mail_reply_sub">Capri entwirft eine Antwort auf eine wichtige E-Mail, von der sie dir erzählt hat, und legt sie in deiner Mail-App bereit. Gesendet wird nichts, bis du Ja sagst (oder selbst auf Senden tippst). Aus, bis du es einschaltest.</string>
+    <string name="mail_reply_ai_title">Eine KI die Antwort formulieren lassen</string>
+    <string name="mail_reply_ai_sub">Nur wenn du das einschaltest, geht eine bereinigte Kopie (Absender, Betreff und kurzer Text ohne lange Zahlen) an die KI, die du schon nutzt, um die Antwort zu formulieren. Aus: nichts verlässt dein Handy.</string>
+    <string name="mail_reply_need_alerts">Schalte zuerst die Mail-Hinweise oben ein.</string>
     <string name="missed_title">Was habe ich verpasst?</string>
     <string name="missed_how">Capri behält eingehende Meldungen (nur im Speicher, nie auf dem Datenträger, nie von Banken), damit du „Was habe ich verpasst?“ sagen kannst oder nach einem Spiel, der Prüfung oder dem Schlaf eine Zusammenfassung bekommst. Sie entsteht auf deinem Handy und sagt, welche wichtig sind. Braucht Zugriff auf Benachrichtigungen.</string>
     <string name="missed_ai">Eine KI formulieren lassen</string>

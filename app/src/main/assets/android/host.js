@@ -74,6 +74,7 @@ import { callMode } from './callmode.js'; // (1.17) modo llamada
 import { sleepMode } from './sleep.js';
 import { words as remindWords, labelOf as remindLabel, INSIST_DEFAULT } from './reminders-plus-core.js'; // (1.17) repeating and insisting reminders
 import { missedMode } from './missed.js';
+import { mailReplyMode } from './mail-reply.js'; // (1.17.0) «contesta ese correo»: a draft in your mail app, sent only with your yes
 import { dictateMode } from './dictate.js'; // (1.17.0) «dicta un mensaje»: she gives it back well written
 import { zenMode } from './zen.js';
 import { reactMode } from './reactmode.js';
@@ -2518,6 +2519,7 @@ ready.then(() => {
     window.dev.sleep = sleepMode({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // she sleeps with you (Sleep.kt)
     window.dev.dictate = dictateMode({ lang: () => resolveLang(cfg.lang) }); // «Dictar y pulir» (1.17)
     window.dev.missed = missedMode({ lang: () => resolveLang(cfg.lang) }); // «¿qué me perdí?» (1.17, optional)
+    window.dev.mailReply = mailReplyMode({ lang: () => resolveLang(cfg.lang) }); // «Contestar correos» (1.17, optional: Ajustes › Notificaciones)
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
     window.dev.routines = routines({ lang: () => resolveLang(cfg.lang), run: routineStep, knows: routineKnows, openPage: () => send('page:open', { page: 'routines' }) }); // (1.17.0) «Capri, modo estudio»: your steps, one after another
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you

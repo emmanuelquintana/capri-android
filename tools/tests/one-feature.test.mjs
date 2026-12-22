@@ -1,12 +1,12 @@
 // One spoken phrase must make exactly ONE feature answer (routines, Pilot, call mode, expenses, images, phone link, «revísate»,
-// «qué me perdí», dictate, receipts, the daily brief, links, memory, repeating reminders). Each line asks every detector at once.
+// «qué me perdí», dictate, receipts, the daily brief, links, memory, repeating reminders, «contestar correos»). Each line asks every detector at once.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const A = '../../app/src/main/assets/android/';
 const m = (n) => import(A + n + '.js');
-const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp] = await Promise.all(
-  ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core'].map(m));
+const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp, mr] = await Promise.all(
+  ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core', 'mail-reply-core'].map(m));
 const { route } = await import('./route.mjs');
 
 const ROUTINES = [{ name: 'modo estudio', steps: ['abre spotify'] }, { name: 'study mode', steps: ['open spotify'] }];
@@ -28,6 +28,7 @@ const DETECT = {
   pilot: (t) => pi.PILOT_ASK.test(t) || pi.PILOT_ON.test(t) || pi.PILOT_OFF.test(t),
   memory: (t) => me.understand(t),
   pageLink: (t) => pg.wantsLink(t),
+  mailReply: (t) => mr.MAIL_REPLY_ASK.test(t),
   reminderExtras: (t) => { if (!/^(?:capri[, ]+)?(?:recu[eé]rda|remind|rappelle|lembra|erinnere|ricordami|напомни|nhắc|リマインド)/iu.test(t)) return false; const x = rp.parseExtras(t); return x && (x.rep || x.insist); },
 };
 const who = (t) => Object.keys(DETECT).filter((k) => safe(() => DETECT[k](t)));
@@ -47,6 +48,7 @@ const ONE = [
   ['piloto abre ajustes', 'pilot'],
   ['resume este enlace https://a.com', 'pageLink'],
   ['recuérdame tomar agua cada día a las 8', 'reminderExtras'],
+  ['contesta ese correo', 'mailReply'], ['reply to that email', 'mailReply'], ['responde el correo de Ana que sí', 'mailReply'], ['contesta mi último mail', 'mailReply'],
 ];
 for (const [said, only] of ONE) {
   test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));

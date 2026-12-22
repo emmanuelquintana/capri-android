@@ -2945,6 +2945,30 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.mail_alerts_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { NoticePolicy(this@MainActivity).mail }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).mail = it }, ui.block(6))
+            // (1.17, «Responder correos») Capri drafts a reply to a mail, left ready in your mail app; off unless you choose. Needs the mail alerts above
+            val replyHint = ui.text(getString(R.string.mail_reply_need_alerts), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+            addView(ui.text(getString(R.string.mail_reply_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.mail_reply_sub), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(replyHint, ui.block(4))
+            val replyRow = switchRow(true, false, { NoticePolicy(this@MainActivity).mailReply }) { NoticePolicy(this@MainActivity).mailReply = it }
+            addView(replyRow, ui.block(6))
+            // (1.17) «Que una IA redacte la respuesta»: only when «Responder correos» is on
+            addView(ui.text(getString(R.string.mail_reply_ai_title), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.mail_reply_ai_sub), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val aiRow = switchRow(true, false, { NoticePolicy(this@MainActivity).mailReplyAi }) { NoticePolicy(this@MainActivity).mailReplyAi = it }
+            addView(aiRow, ui.block(6))
+            // greyed out (with the hint) until the mail alerts are on; the AI switch waits for «Responder correos» too
+            val gate = {
+                val alerts = NoticePolicy(this@MainActivity).mail
+                val reply = alerts && NoticePolicy(this@MainActivity).mailReply
+                replyRow.isEnabled = alerts
+                replyRow.alpha = if (alerts) 1f else 0.4f
+                replyHint.visibility = if (alerts) View.GONE else View.VISIBLE
+                aiRow.isEnabled = reply
+                aiRow.alpha = if (reply) 1f else 0.4f
+            }
+            gate()
+            choices.add(gate)
             // (1.17) «Capri, ¿qué me perdí?»: sums up what came in while you played, studied or slept. Off unless you choose; banks never kept
             addView(ui.text(getString(R.string.missed_title), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.missed_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))

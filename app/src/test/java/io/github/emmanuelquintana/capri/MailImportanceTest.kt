@@ -22,4 +22,17 @@ class MailImportanceTest {
     @Test fun accents() {
         assertTrue(MailImportance.isImportant("Luz", "Factura próxima a vencer"))
     }
+
+    @Test fun banksAreFlagged() {
+        assertTrue(MailImportance.looksBanky("Banco Nu", "Hola"))
+        assertTrue(MailImportance.looksBanky("Ana", "Transferencia recibida"))
+        assertTrue(MailImportance.looksBanky("BBVA", "Tu estado de cuenta"))
+        assertTrue(MailImportance.looksBanky("Tu tarjeta", "Compra aprobada"))
+    }
+
+    @Test fun ordinaryMailIsNotBanky() {
+        assertFalse(MailImportance.looksBanky("Ana", "Nos vemos mañana"))
+        assertFalse(MailImportance.looksBanky("Amazon", "Your order has shipped"))
+        assertFalse(MailImportance.looksBanky("", ""))
+    }
 }

@@ -35,5 +35,13 @@ internal class NoticePolicy(context: Context) {
     var missedAi: Boolean
         get() = prefs.getBoolean("missed_ai", false)
         set(value) { prefs.edit().putBoolean("missed_ai", value).apply() }
+    /** (1.17, «Responder correos») keep the important mail notices in memory (never on disk) so she can draft a reply you ask for. Needs the mail alerts. Off unless you choose. */
+    var mailReply: Boolean
+        get() = prefs.getBoolean("mail_reply", false)
+        set(value) { prefs.edit().putBoolean("mail_reply", value).apply() }
+    /** (1.17) also let the AI you already use word that reply, from a cleaned copy of the mail's sender and subject. Off unless you choose. */
+    var mailReplyAi: Boolean
+        get() = prefs.getBoolean("mail_reply_ai", false)
+        set(value) { prefs.edit().putBoolean("mail_reply_ai", value).apply() }
     fun permits(pkg: String) = NoticeFilter.permits(pkg, quiet, selectedOnly, selected)
 }

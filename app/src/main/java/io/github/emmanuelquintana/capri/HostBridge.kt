@@ -128,7 +128,8 @@ class HostBridge(private val service: CapriService) {
         "pilot:state" -> BuildConfig.PILOT // (1.17.0) Pilot exists only in the APK, never in the Play build
         "control:do" -> obj(args).let { a ->
             val svc = ControlService.instance
-            if (svc == null) false else { svc.act(a.optString("what"), a.optString("text")); true }
+            // (1.17, «Responder correos») mail = true: the Send of a mail app (ControlService.sendMessage), never another app's
+            if (svc == null) false else { svc.act(a.optString("what"), a.optString("text"), a.optBoolean("mail")); true }
         }
         "control:settings" -> runCatching {
             service.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -329,6 +330,12 @@ class HostBridge(private val service: CapriService) {
         "missed:state" -> NoticePolicy(service).let { JSONObject().put("on", it.missed).put("ai", it.missed && it.missedAi).put("allowed", CapriNotifications.allowed(service)) }
         "missed:get" -> if (NoticePolicy(service).missed) CapriNotifications.instance?.missed(obj(args).optLong("since")) ?: JSONArray() else JSONArray()
         "missed:clear" -> { CapriNotifications.instance?.clearMissed(); true }
+        // (1.17, «Responder correos») the last mail notices (kept in memory, never a bank's) and the draft in the mail app (Actions.composeMail)
+        "mail:state" -> NoticePolicy(service).let { JSONObject().put("supported", true).put("on", it.mail).put("reply", it.mailReply).put("ai", it.mailReply && it.mailReplyAi).put("allowed", CapriNotifications.allowed(service)).put("control", ControlService.instance != null) }
+        "mail:last" -> if (AppLock.isLocked(service) || !NoticePolicy(service).mailReply) JSONArray() else CapriNotifications.instance?.mailBox() ?: JSONArray()
+        "mail:compose" -> if (AppLock.isLocked(service)) "none" else obj(args).let { a ->
+            actions.composeMail(a.optString("to"), a.optString("subject"), a.optString("body"), a.optString("pkg").takeIf { p -> p.isNotEmpty() && p != "null" })
+        }
         "note:open" -> CapriNotifications.instance?.open(obj(args).optString("key")) ?: false
         "note:reply" -> obj(args).let { a -> CapriNotifications.instance?.reply(a.optString("who"), a.optString("text").take(1000)) } ?: JSONObject.NULL // (1.12.0)
 
