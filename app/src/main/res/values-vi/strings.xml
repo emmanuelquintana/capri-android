@@ -1337,4 +1337,44 @@
     <string name="link_share_notpaired">Hãy liên kết máy tính trước: nói với Capri «liên kết máy tính».</string>
     <string name="link_share_notfound">Không thấy máy tính trong Wi-Fi này.</string>
     <string name="link_share_failed">Không gửi được.</string>
+
+    <!-- (1.17) cuenta privada y bloqueo con huella/PIN -->
+    <string name="private_title">Tài khoản riêng tư</string>
+    <string name="private_how">Tùy chọn. Cuộc trò chuyện, bộ nhớ và cài đặt được lưu trong tài khoản, mã hóa bằng cùng bí mật với các khóa của bạn: ngay cả Capri cũng không đọc được. Dữ liệu trên điện thoại này không đổi.</string>
+    <string name="private_state_on">Tài khoản của bạn là riêng tư: bản sao trên đám mây đã được mã hóa.</string>
+    <string name="private_state_off">Bản sao trên đám mây là bình thường (chưa mã hóa).</string>
+    <string name="private_enable">Bật tài khoản riêng tư</string>
+    <string name="private_open">Mở bản sao riêng tư của tôi</string>
+    <string name="private_disable">Tắt tài khoản riêng tư</string>
+    <string name="private_disable_sure">Bản sao trên đám mây sẽ được lưu lại không mã hóa và bản riêng tư sẽ bị xóa. Dữ liệu trên điện thoại này không đổi. Tiếp tục?</string>
+    <string name="private_lost">Tôi mất bí mật</string>
+    <string name="private_lost_sure">Không có bí mật thì không mở được bản sao riêng tư trên đám mây: nó sẽ bị xóa và dữ liệu trên điện thoại NÀY sẽ được lưu lại, không mã hóa. Những gì chỉ có trên đám mây mà không có ở đây sẽ mất. Tiếp tục?</string>
+    <string name="private_warn">Nếu bạn mất bí mật, bản sao trên đám mây không thể khôi phục: cả bạn lẫn Capri đều không mở được. Dữ liệu trên điện thoại này không bao giờ bị động đến, và bản sao thường chỉ được thay sau khi bản riêng tư đã lưu và được kiểm tra là mở được. Các phiên bản Capri cũ không đọc được bản này và sẽ không ghi đè lên nó. Hãy giữ bí mật ở nơi an toàn.</string>
+    <string name="private_understood">Tôi hiểu</string>
+    <string name="private_ok_on">Đã bật tài khoản riêng tư. Bản sao trên đám mây giờ đã được mã hóa.</string>
+    <string name="private_ok_off">Đã tắt tài khoản riêng tư. Bản sao lại được lưu bình thường.</string>
+    <string name="private_err_secret">Tài khoản của bạn là riêng tư. Trong Tài khoản của bạn, chạm «Mở bản sao riêng tư của tôi» và nhập bí mật.</string>
+    <string name="private_err_wrong">Bí mật đó không mở được bản sao riêng tư của bạn.</string>
+    <string name="private_err_new">Bản sao riêng tư của bạn đến từ phiên bản Capri mới hơn. Hãy cập nhật ứng dụng để mở.</string>
+    <string name="private_err_check">Không kiểm tra được bản sao riêng tư nên chưa thay đổi gì. Hãy thử lại.</string>
+    <string name="lock_title">Khóa bằng vân tay hoặc PIN</string>
+    <string name="lock_how">Tùy chọn. Trò chuyện, chi tiêu và khóa của bạn sẽ yêu cầu vân tay, khuôn mặt hoặc PIN của điện thoại. Capri không lưu và không thấy gì trong đó: dùng chính khóa của điện thoại. Khi bị khóa, nhạc, âm lượng, hẹn giờ, thời tiết và các chuyển động vẫn chạy; trò chuyện, chi tiêu, lịch sử, những gì cô ấy nhớ về bạn, thông báo, tin nhắn, cuộc gọi và nội dung bạn đã sao chép sẽ chờ đến khi bạn mở khóa. Khi bật khóa, không thể chụp màn hình ứng dụng.</string>
+    <string name="lock_state_on">Khóa đã bật.</string>
+    <string name="lock_state_off">Khóa đang tắt.</string>
+    <string name="lock_enable">Bật khóa</string>
+    <string name="lock_disable">Tắt khóa</string>
+    <string name="lock_need_secure">Trước tiên hãy đặt PIN, hình mở khóa hoặc vân tay cho điện thoại (Cài đặt › Bảo mật).</string>
+    <string name="lock_on_done">Đã bật khóa.</string>
+    <string name="lock_grace">Hỏi lại sau khi thoát: %1$s</string>
+    <string name="lock_g0">ngay lập tức</string>
+    <string name="lock_g1">sau 1 phút</string>
+    <string name="lock_g5">sau 5 phút</string>
+    <string name="lock_g15">sau 15 phút</string>
+    <string name="lock_screen_title">Capri đang bị khóa</string>
+    <string name="lock_screen_how">Mở khóa bằng vân tay, khuôn mặt hoặc PIN của điện thoại.</string>
+    <string name="lock_unlock">Mở khóa</string>
+    <string name="lock_lost">Điện thoại không còn khóa nên khóa của Capri đã tắt.</string>
+    <string name="lock_prompt_title">Mở khóa Capri</string>
+    <string name="lock_prompt_sub">Dùng vân tay hoặc PIN của điện thoại</string>
+    <string name="lock_voice_line">Tôi đang bị khóa. Hãy mở ứng dụng và mở khóa cho tôi bằng vân tay hoặc PIN.</string>
 </resources>

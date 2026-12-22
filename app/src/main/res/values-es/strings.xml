@@ -1367,4 +1367,44 @@
     <string name="link_share_notpaired">Primero vincula tu compu: dile a Capri «vincula mi compu».</string>
     <string name="link_share_notfound">No encontré tu compu en este Wi-Fi.</string>
     <string name="link_share_failed">No pude enviarlo.</string>
+
+    <!-- (1.17) cuenta privada y bloqueo con huella/PIN -->
+    <string name="private_title">Cuenta privada</string>
+    <string name="private_how">Opcional. Tu chat, tu memoria y tus ajustes se guardan en tu cuenta cifrados con el mismo secreto de tus claves: ni Capri puede leerlos. Lo de este teléfono no cambia.</string>
+    <string name="private_state_on">Tu cuenta es privada: la copia en la nube está cifrada.</string>
+    <string name="private_state_off">Tu copia en la nube es normal (sin cifrar).</string>
+    <string name="private_enable">Activar cuenta privada</string>
+    <string name="private_open">Abrir mi copia privada</string>
+    <string name="private_disable">Desactivar cuenta privada</string>
+    <string name="private_disable_sure">La copia en la nube volverá a guardarse sin cifrar y la privada se borrará. Lo de este teléfono no cambia. ¿Seguimos?</string>
+    <string name="private_lost">Perdí mi secreto</string>
+    <string name="private_lost_sure">Sin el secreto la copia privada de la nube no se puede abrir: se borrará y se guardará de nuevo, sin cifrar, lo que hay en ESTE teléfono. Lo que solo estaba en la nube y no está aquí se pierde. ¿Seguimos?</string>
+    <string name="private_warn">Si pierdes tu secreto, la copia en la nube no se podrá recuperar: ni tú ni Capri podrán abrirla. Lo que tienes en este teléfono no se toca, y la copia normal solo se reemplaza cuando la privada ya se guardó y se comprobó que abre. Las versiones viejas de Capri no podrán leer esta copia ni la sobrescribirán. Guarda tu secreto en un lugar seguro.</string>
+    <string name="private_understood">Entiendo</string>
+    <string name="private_ok_on">Cuenta privada activada. La copia en la nube ya está cifrada.</string>
+    <string name="private_ok_off">Cuenta privada desactivada. La copia vuelve a guardarse normal.</string>
+    <string name="private_err_secret">Tu cuenta es privada. En Tu cuenta, toca «Abrir mi copia privada» y escribe tu secreto.</string>
+    <string name="private_err_wrong">Ese secreto no abre tu copia privada.</string>
+    <string name="private_err_new">Tu copia privada es de una versión más nueva de Capri. Actualiza la app para abrirla.</string>
+    <string name="private_err_check">No pude comprobar la copia privada, así que no cambié nada. Intenta de nuevo.</string>
+    <string name="lock_title">Bloqueo con huella o PIN</string>
+    <string name="lock_how">Opcional. Tu chat, tus gastos y tus claves piden tu huella, tu cara o el PIN del teléfono. Capri no guarda ni ve nada de eso: usa el bloqueo del propio teléfono. Mientras está bloqueada, la música, el volumen, los temporizadores, el clima y sus movimientos siguen; su chat, tus gastos, tu historial, lo que recuerda de ti, tus avisos, tus mensajes, tus llamadas y lo que copiaste esperan a que desbloquees. Con el bloqueo activo no se pueden hacer capturas de pantalla de la app.</string>
+    <string name="lock_state_on">El bloqueo está activado.</string>
+    <string name="lock_state_off">El bloqueo está apagado.</string>
+    <string name="lock_enable">Activar bloqueo</string>
+    <string name="lock_disable">Desactivar bloqueo</string>
+    <string name="lock_need_secure">Primero pon un PIN, patrón o huella en tu teléfono (Ajustes del teléfono › Seguridad).</string>
+    <string name="lock_on_done">Bloqueo activado.</string>
+    <string name="lock_grace">Pedirlo al volver: %1$s</string>
+    <string name="lock_g0">al salir</string>
+    <string name="lock_g1">tras 1 minuto</string>
+    <string name="lock_g5">tras 5 minutos</string>
+    <string name="lock_g15">tras 15 minutos</string>
+    <string name="lock_screen_title">Capri está bloqueada</string>
+    <string name="lock_screen_how">Desbloquea con tu huella, tu cara o el PIN del teléfono.</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_lost">Tu teléfono ya no tiene bloqueo, así que el de Capri se apagó.</string>
+    <string name="lock_prompt_title">Desbloquear Capri</string>
+    <string name="lock_prompt_sub">Usa tu huella o el PIN del teléfono</string>
+    <string name="lock_voice_line">Estoy bloqueada. Abre la app y desbloquéame con tu huella o tu PIN.</string>
 </resources>

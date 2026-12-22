@@ -1368,4 +1368,44 @@
     <string name="link_share_notpaired">Pair your PC first: tell Capri “pair my PC”.</string>
     <string name="link_share_notfound">Couldn’t find your PC on this Wi-Fi.</string>
     <string name="link_share_failed">Couldn’t send it.</string>
+
+    <!-- (1.17) cuenta privada y bloqueo con huella/PIN -->
+    <string name="private_title">Private account</string>
+    <string name="private_how">Optional. Your chat, memory and settings are saved in your account locked with the same secret as your keys: not even Capri can read them. What is on this phone doesn\'t change.</string>
+    <string name="private_state_on">Your account is private: the cloud copy is locked.</string>
+    <string name="private_state_off">Your cloud copy is normal (not locked).</string>
+    <string name="private_enable">Turn on private account</string>
+    <string name="private_open">Open my private copy</string>
+    <string name="private_disable">Turn off private account</string>
+    <string name="private_disable_sure">The cloud copy will be saved unlocked again and the private one will be erased. What is on this phone doesn\'t change. Continue?</string>
+    <string name="private_lost">I lost my secret</string>
+    <string name="private_lost_sure">Without the secret the private cloud copy can\'t be opened: it will be erased and what is on THIS phone will be saved again, unlocked. Anything that was only in the cloud and isn\'t here is lost. Continue?</string>
+    <string name="private_warn">If you lose your secret, the cloud copy can\'t be recovered: neither you nor Capri can open it. What is on this phone is never touched, and the normal copy is only replaced after the private one was saved and proven to open. Older versions of Capri can\'t read this copy and won\'t overwrite it. Keep your secret somewhere safe.</string>
+    <string name="private_understood">I understand</string>
+    <string name="private_ok_on">Private account is on. The cloud copy is locked now.</string>
+    <string name="private_ok_off">Private account is off. The copy is saved normally again.</string>
+    <string name="private_err_secret">Your account is private. In Your account, tap «Open my private copy» and type your secret.</string>
+    <string name="private_err_wrong">That secret doesn\'t open your private copy.</string>
+    <string name="private_err_new">Your private copy comes from a newer Capri. Update the app to open it.</string>
+    <string name="private_err_check">I couldn\'t check the private copy, so nothing was changed. Try again.</string>
+    <string name="lock_title">Fingerprint or PIN lock</string>
+    <string name="lock_how">Optional. Your chat, expenses and keys ask for your fingerprint, your face or the phone\'s PIN. Capri stores and sees none of it: it uses the phone\'s own lock. While locked, music, volume, timers, the weather and her moves carry on; her chat, your expenses, your history, what she remembers about you, your notices, your messages, your calls and what you copied wait until you unlock. With the lock on, the app can\'t be screenshotted.</string>
+    <string name="lock_state_on">The lock is on.</string>
+    <string name="lock_state_off">The lock is off.</string>
+    <string name="lock_enable">Turn on lock</string>
+    <string name="lock_disable">Turn off lock</string>
+    <string name="lock_need_secure">First set a PIN, pattern or fingerprint on your phone (phone Settings › Security).</string>
+    <string name="lock_on_done">Lock is on.</string>
+    <string name="lock_grace">Ask again after leaving: %1$s</string>
+    <string name="lock_g0">right away</string>
+    <string name="lock_g1">after 1 minute</string>
+    <string name="lock_g5">after 5 minutes</string>
+    <string name="lock_g15">after 15 minutes</string>
+    <string name="lock_screen_title">Capri is locked</string>
+    <string name="lock_screen_how">Unlock with your fingerprint, your face or the phone\'s PIN.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_lost">Your phone no longer has a lock, so Capri\'s lock turned off.</string>
+    <string name="lock_prompt_title">Unlock Capri</string>
+    <string name="lock_prompt_sub">Use your fingerprint or the phone\'s PIN</string>
+    <string name="lock_voice_line">I\'m locked. Open the app and unlock me with your fingerprint or PIN.</string>
 </resources>

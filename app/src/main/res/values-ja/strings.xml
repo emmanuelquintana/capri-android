@@ -1337,4 +1337,44 @@
     <string name="link_share_notpaired">まずPCと連携してね。Capriに「PCと連携して」と言ってね。</string>
     <string name="link_share_notfound">このWi-FiでPCが見つからなかったよ。</string>
     <string name="link_share_failed">送れなかったよ。</string>
+
+    <!-- (1.17) cuenta privada y bloqueo con huella/PIN -->
+    <string name="private_title">プライベートアカウント</string>
+    <string name="private_how">任意です。チャット、記憶、設定を、キーと同じ秘密でロックしてアカウントに保存します。Capriでさえ読むことはできません。このスマホの中身は変わりません。</string>
+    <string name="private_state_on">アカウントはプライベートです。クラウドのコピーはロックされています。</string>
+    <string name="private_state_off">クラウドのコピーは通常のもの(ロックなし)です。</string>
+    <string name="private_enable">プライベートアカウントをオンにする</string>
+    <string name="private_open">プライベートコピーを開く</string>
+    <string name="private_disable">プライベートアカウントをオフにする</string>
+    <string name="private_disable_sure">クラウドのコピーはロックなしで保存し直され、プライベートのコピーは消去されます。このスマホの中身は変わりません。続けますか?</string>
+    <string name="private_lost">秘密をなくした</string>
+    <string name="private_lost_sure">秘密がないとクラウドのプライベートコピーは開けません。消去して、このスマホにあるものをロックなしで保存し直します。クラウドにだけあってここにないものは失われます。続けますか?</string>
+    <string name="private_warn">秘密をなくすと、クラウドのコピーは復元できません。あなたもCapriも開けなくなります。このスマホの中身には一切触れず、通常のコピーは、プライベートのコピーを保存して開けると確認できた後にだけ置き換えます。古いバージョンのCapriはこのコピーを読めず、上書きもしません。秘密は安全な場所に保管してください。</string>
+    <string name="private_understood">わかりました</string>
+    <string name="private_ok_on">プライベートアカウントをオンにしました。クラウドのコピーはロックされています。</string>
+    <string name="private_ok_off">プライベートアカウントをオフにしました。コピーは通常どおり保存されます。</string>
+    <string name="private_err_secret">アカウントはプライベートです。「アカウント」で「プライベートコピーを開く」をタップし、秘密を入力してください。</string>
+    <string name="private_err_wrong">その秘密ではプライベートコピーを開けません。</string>
+    <string name="private_err_new">プライベートコピーはより新しいCapriのものです。アプリを更新して開いてください。</string>
+    <string name="private_err_check">プライベートコピーを確認できなかったため、何も変更していません。もう一度お試しください。</string>
+    <string name="lock_title">指紋またはPINでロック</string>
+    <string name="lock_how">任意です。チャット、支出、キーを開くとき、指紋、顔、またはスマホのPINを求めます。Capriはそれらを保存も確認もせず、スマホ自体のロックを使います。ロック中も、音楽、音量、タイマー、天気、動きは動き続けます。チャット、支出、履歴、あなたについての記憶、通知、メッセージ、通話、コピーした内容は、ロック解除まで待ちます。ロックをオンにすると、アプリのスクリーンショットは撮れません。</string>
+    <string name="lock_state_on">ロックはオンです。</string>
+    <string name="lock_state_off">ロックはオフです。</string>
+    <string name="lock_enable">ロックをオンにする</string>
+    <string name="lock_disable">ロックをオフにする</string>
+    <string name="lock_need_secure">先にスマホでPIN、パターン、または指紋を設定してください(設定 › セキュリティ)。</string>
+    <string name="lock_on_done">ロックをオンにしました。</string>
+    <string name="lock_grace">アプリを離れたあと再度求める:%1$s</string>
+    <string name="lock_g0">すぐ</string>
+    <string name="lock_g1">1分後</string>
+    <string name="lock_g5">5分後</string>
+    <string name="lock_g15">15分後</string>
+    <string name="lock_screen_title">Capriはロックされています</string>
+    <string name="lock_screen_how">指紋、顔、またはスマホのPINで解除してください。</string>
+    <string name="lock_unlock">ロック解除</string>
+    <string name="lock_lost">スマホのロックがなくなったため、Capriのロックはオフになりました。</string>
+    <string name="lock_prompt_title">Capriのロックを解除</string>
+    <string name="lock_prompt_sub">指紋またはスマホのPINを使ってください</string>
+    <string name="lock_voice_line">ロック中です。アプリを開いて、指紋かPINで解除してね。</string>
 </resources>
