@@ -466,6 +466,8 @@ export function listen({ toggleVisible, visible }) {
     if (!window.dev || !heard?.text?.trim()) return;
     if (heard.conv && window.capriConv && heard.conv !== window.capriConv) return;
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
+    // (1.17) «Dictar y pulir»: while she's taking a dictation, what the mic hears is the message (or its edit words), never an order nor memory
+    if (window.dev.dictate?.heard(heard.text)) return;
     // (1.17) modo llamada: «llámame» starts it; in a call, «cuelga» ends it (she says bye)
     const cm = window.dev.callmode;
     if (cm && !cm.active && cm.wantsCall(heard.text)) { cm.start(); return; }
