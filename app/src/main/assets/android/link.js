@@ -105,6 +105,7 @@ export function linkAsk(text, lang) {
 
 // something arrived from the other device (Link.kt / link.rs emit it): she says it, and the PC also shows a system notification
 on('link:received', (item) => {
+  if (item?.k === 'lists') return; // (1.17) your lists come silently (lists.js): no bubble, no notification
   const lang = lastLang;
   const line = say(lang, DESKTOP ? 'gotPc' : 'got', { what: describeItem(item, lang) });
   deliver(line, 'smug');

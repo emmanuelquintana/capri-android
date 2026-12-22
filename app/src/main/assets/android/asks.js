@@ -16,6 +16,7 @@ import { confirmCall } from './call-confirm.js';
 import { lockedLine } from './lock.js'; // (1.17) the app lock
 import { receiptAsk } from './receipt.js'; // (1.17.0) «foto del ticket»: what she answers while a receipt waits for your yes
 import { expenseAsk } from './expenses.js'; // (1.17.0) «gasté 120 en comida»: her expense book, all on the device
+import { listAsk } from './lists.js'; // (1.17) «agrega leche al súper», «¿qué me falta?»: your lists, on the device and in your account copy
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
 import { parseMessage } from './phone-act-core.js';
@@ -171,6 +172,9 @@ export function extraAsk(text, lang) {
   // (1.17.0) «gasté 120 en comida», «¿cuánto llevo este mes?», «pon mi límite en 3000»: understood here, never sent to an AI
   const spent = expenseAsk(said, lang);
   if (spent) return spent;
+  // (1.17) your lists by voice: «agrega leche al súper», «¿qué me falta?», «ya compré la leche» (lists.js)
+  const listed = listAsk(said, lang);
+  if (listed) return listed;
   // (1.17.0) «manda esto a mi compu», «vincula mi compu» and the 24-letter code it shows: the link to your other device (link.js)
   const linked = linkAsk(said, lang);
   if (linked) return linked;

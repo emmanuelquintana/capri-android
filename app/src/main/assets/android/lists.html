@@ -1,0 +1,67 @@
+<!doctype html>
+<html data-a11y-motion lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Listas</title>
+  <link rel="stylesheet" href="../capri/src/renderer/styles/capri.css">
+  <style>
+    :root { --m-green:#36ff7a; --m-cyan:#00f0ff; --m-pink:#ff2052; --m-panel:rgba(17,16,22,.94); }
+    html,body { margin:0; min-height:100%; background:#07060a; color:var(--paper); }
+    body { padding:18px 16px 90px; box-sizing:border-box; font-family:var(--font-display); background:repeating-linear-gradient(0deg,rgba(242,241,232,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 70% at 50% 0,rgba(54,255,122,.08),transparent 60%); }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+    header h1 { flex:1; margin:0; color:var(--m-green); font:700 20px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; }
+    button,input { font:inherit; color:inherit; }
+    button { cursor:pointer; min-height:44px; min-width:44px; }
+    input { background:#0d0c12; border:1px solid rgba(0,240,255,.35); padding:10px; box-sizing:border-box; min-height:44px; }
+    input:focus-visible,button:focus-visible { outline:2px solid var(--m-cyan); outline-offset:2px; }
+    .btn { border:1px solid var(--m-cyan); background:var(--m-panel); padding:10px 14px; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+    .btn.primary { color:#07060a; border-color:var(--m-green); background:var(--m-green); font-weight:700; }
+    .btn.danger { border-color:var(--m-pink); color:var(--m-pink); }
+    .lead,.card { background:var(--m-panel); border:1px solid rgba(0,240,255,.35); padding:16px; margin:0 0 14px; }
+    .lead p,.card p { margin:8px 0; line-height:1.45; }
+    .tag { color:var(--m-cyan); font:600 11px var(--font-mono); letter-spacing:.16em; text-transform:uppercase; }
+    .head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .head input { flex:1; min-width:160px; }
+    .listname { flex:1; margin:0; color:var(--m-green); font:700 16px var(--font-mono); letter-spacing:.08em; text-transform:uppercase; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { border:1px solid rgba(54,255,122,.5); background:rgba(54,255,122,.06); padding:9px 12px; min-height:44px; }
+    .chip.on { background:var(--m-green); color:#07060a; font-weight:700; }
+    .rows { list-style:none; margin:10px 0 0; padding:0; }
+    .row { display:flex; align-items:center; gap:8px; border-bottom:1px solid rgba(0,240,255,.15); padding:4px 0; }
+    .tick { flex:1; display:flex; align-items:center; gap:12px; background:none; border:0; text-align:left; padding:8px 4px; min-height:44px; }
+    .mark { display:inline-grid; place-items:center; width:24px; height:24px; border:2px solid var(--m-cyan); flex:none; color:#07060a; }
+    .tick.done .mark { background:var(--m-green); border-color:var(--m-green); }
+    .tick.done .word { color:var(--paper-2,#cfcec5); text-decoration:line-through; opacity:.7; }
+    .word { overflow-wrap:anywhere; }
+    .x { border:0; background:none; color:var(--m-pink); font-size:18px; min-width:44px; min-height:44px; }
+    .addform { display:flex; gap:8px; margin-top:12px; }
+    .addform input { flex:1; }
+    .warn,.muted { color:var(--paper-2,#cfcec5); opacity:.85; }
+    #notice { min-height:1.4em; color:var(--m-green); }
+    #lock { color:#ffcf40; line-height:1.45; }
+    [hidden] { display:none !important; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; } }
+  </style>
+</head>
+<body>
+  <header><button id="back" class="btn" type="button">‹</button><h1 id="title">Listas</h1></header>
+  <p id="lock" role="status" hidden></p>
+  <div id="main">
+    <section class="lead"><div class="tag" id="kicker"></div><p id="intro"></p><p class="muted" id="how"></p></section>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section class="lead">
+      <div class="chips" id="chips" role="group"></div>
+      <div class="actions"><button id="newList" class="btn primary" type="button"></button></div>
+      <form id="newForm" class="addform" hidden><input id="newName" maxlength="40" aria-label="Nombre"><button id="newSave" class="btn primary" type="submit">Guardar</button></form>
+    </section>
+    <p id="empty" class="muted"></p>
+    <section id="board"></section>
+    <form id="addForm" class="addform" hidden><input id="add" maxlength="400" aria-label="Agregar" autocomplete="off"><button id="addBtn" class="btn primary" type="submit"></button></form>
+    <section style="margin-top:22px"><div class="tag" id="examplesTitle"></div><div id="examples" class="chips" style="margin-top:10px"></div></section>
+  </div>
+  <script src="a11y.js"></script>
+  <script type="module" src="lists-page.js"></script>
+</body>
+</html>
