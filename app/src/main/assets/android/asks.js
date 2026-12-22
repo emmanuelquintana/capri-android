@@ -180,6 +180,11 @@ export function extraAsk(text, lang) {
     const routine = window.dev?.routines?.ask(said);
     if (routine) return routine;
   }
+  // (1.17.0) «tomé un vaso de agua», «hice ejercicio», «mis hábitos», «deshaz el hábito»: your habits and streaks (habits.js, private)
+  if (words <= 30) {
+    const habit = window.dev?.habits?.ask(said);
+    if (habit) return habit;
+  }
   // (1.10.0) "Capri, divídete" / "júntense": two of her, or one again (twin.js)
   const twin = window.dev?.twin;
   if (twin && words <= 8 && SPLIT_ASK.test(said)) {
