@@ -263,6 +263,15 @@
     <string name="settings_memory_forget">Olvidar todo</string>
     <string name="settings_memory_forget_one">Olvidar esto</string>
     <string name="settings_memory_forgot">Olvidado.</string>
+    <string name="settings_memory_add">Añadir un dato</string>
+    <string name="settings_memory_edit">Corregir este dato</string>
+    <string name="settings_memory_hint">Algo que debe recordar de ti</string>
+    <string name="settings_memory_tap">Toca un dato para corregirlo. Lo que escribas queda tal cual y lo que olvides no vuelve.</string>
+    <string name="initiative_title">Su iniciativa</string>
+    <string name="initiative_how">De vez en cuando te pregunta por cosas reales de tu vida, como «¿cómo te fue en el examen?», una vez por cosa y en buen momento. Usa lo que recuerda de ti y, solo si lo permitiste, tu calendario. Nunca saca salud, duelos, dinero ni rupturas, y se calla en modo gamer, foco y zen.</string>
+    <string name="initiative_low">Poco</string>
+    <string name="initiative_normal">Normal</string>
+    <string name="initiative_high">Mucho</string>
     <string name="ai_key_saved_hint">Déjalo vacío para seguir con tus claves, o pega otra para añadirla</string>
     <string name="settings_intro_again_how">Solo repite su presentación. Tu IA, tu clave y sus ajustes se quedan igual; en el paso de la IA, solo dale a Siguiente.</string>
     <string name="settings_intro_again_go">Repetir</string>

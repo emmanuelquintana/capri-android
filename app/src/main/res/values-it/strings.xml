@@ -262,6 +262,15 @@
     <string name="settings_memory_forget">Dimentica tutto</string>
     <string name="settings_memory_forget_one">Dimentica questo</string>
     <string name="settings_memory_forgot">Dimenticato.</string>
+    <string name="settings_memory_add">Aggiungi una nota</string>
+    <string name="settings_memory_edit">Correggi questa nota</string>
+    <string name="settings_memory_hint">Qualcosa che deve ricordare di te</string>
+    <string name="settings_memory_tap">Tocca una nota per correggerla. Ciò che scrivi resta com’è e ciò che dimentichi non torna.</string>
+    <string name="initiative_title">La sua iniziativa</string>
+    <string name="initiative_how">Ogni tanto ti chiede di cose reali della tua vita, come «com’è andato l’esame?», una volta per cosa e al momento giusto. Usa ciò che ricorda di te e, solo se lo permetti, il tuo calendario. Non tira mai fuori salute, lutti, soldi o rotture, e sta zitta nelle modalità gamer, focus e zen.</string>
+    <string name="initiative_low">Poco</string>
+    <string name="initiative_normal">Normale</string>
+    <string name="initiative_high">Molto</string>
     <string name="ai_key_saved_hint">Lascialo vuoto per tenere le tue chiavi, o incollane un’altra per aggiungerla</string>
     <string name="settings_intro_again_how">Rivede solo il suo benvenuto. La tua IA, la tua chiave e le sue impostazioni restano come sono; al passaggio dell’IA, tocca semplicemente Avanti.</string>
     <string name="settings_intro_again_go">Rivedi</string>

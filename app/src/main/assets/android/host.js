@@ -36,6 +36,8 @@ import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
 import { longMemory } from './memory.js';
+import { initiative } from './initiative.js'; // (1.17) she asks about real things in your life
+import { forgetPatch, addPatch, editPatch } from './memory-core.js'; // (1.17) editing what she remembers
 import { phoneCare } from './phone-care.js';
 import { moods, cutin } from './moods.js';
 import { useNewsPrefs, cleanNewsPrefs } from './news.js'; // (1.16.0) Ajustes › Noticias: your topics and sources
@@ -315,7 +317,7 @@ async function loadMemory() {
 }
 function forgetChats() {
   llm.resetClaude();
-  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], phrases: [], feeling: null, last: null, seen: null });
+  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], mine: [], gone: [], phrases: [], feeling: null, last: null, seen: null });
   sendCommand('forget');
 }
 
@@ -2278,6 +2280,7 @@ on('settings:apply', async (p = {}) => {
   }
   if ('bondEnabled' in p) { updateConfig({ bondEnabled: Boolean(p.bondEnabled) }); window.dev?.bond?.setEnabled?.(Boolean(p.bondEnabled)); }
   if ('spontaneous' in p) updateConfig({ spontaneous: Boolean(p.spontaneous) });
+  if (['off', 'low', 'normal', 'high'].includes(p.initiative)) updateConfig({ initiative: p.initiative }); // (1.17) how often she asks about your life (initiative.js)
   for (const key of ['petDouble', 'awayJealous', 'lore', 'feelings', 'realMode']) if (key in p) updateConfig({ [key]: Boolean(p[key]) }); // realMode (1.16.0): talks as if she were real
   if (typeof p.pauseMinutes === 'number') window.dev?.community?.pause(Math.min(240, Math.max(1, Math.round(p.pauseMinutes))));
   // her battery alerts and breaks (the app's Settings)
@@ -2292,11 +2295,16 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.batteryLow === 'number') updateConfig({ batteryLow: Math.min(50, Math.max(5, Math.round(p.batteryLow))) });
   if (typeof p.breakHours === 'number') updateConfig({ breakHours: Math.min(6, Math.max(0.5, p.breakHours)) });
   // the app's Settings: one thing she remembers about you, or all of it, forgotten
-  if (typeof p.forgetFact === 'string') saveMemory({ facts: (readMemory().facts || []).filter((f) => f !== p.forgetFact) });
+  // (1.17) what you forget never comes back from her AI (memory-core.js: `gone`), and what you write or correct stays as you wrote it (`mine`)
+  if (typeof p.forgetFact === 'string') saveMemory(forgetPatch(readMemory(), p.forgetFact));
+  if (typeof p.addFact === 'string') { const patch = addPatch(readMemory(), p.addFact); if (patch) saveMemory(patch); }
+  if (p.editFact && typeof p.editFact.from === 'string' && typeof p.editFact.to === 'string') { const patch = editPatch(readMemory(), p.editFact.from, p.editFact.to); if (patch) saveMemory(patch); }
   if (p.forgetFacts) {
     // and what you'd talked about so far isn't noted down again
     const said = (readMemory().history || []).at(-1)?.content;
-    saveMemory({ facts: [], phrases: [], feeling: null, last: null, seen: said ? String(said).slice(0, 200) : null });
+    let gone = readMemory().gone || [];
+    for (const f of readMemory().facts || []) gone = forgetPatch({ gone }, f).gone;
+    saveMemory({ facts: [], mine: [], gone, phrases: [], feeling: null, last: null, seen: said ? String(said).slice(0, 200) : null });
   }
   if ('icon' in p) updateConfig({ icon: Boolean(p.icon), ...(p.icon && { visible: true }) });
   // the app's own Vestuario screen (ClosetActivity): what you picked there, on her now
@@ -2475,6 +2483,7 @@ ready.then(() => {
     chatAsks({ lang: () => resolveLang(cfg.lang) }); // games, history, a message by WhatsApp: done, not asked to her AI
     laser({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // an app uninstalled: her beam
     window.dev.autoDress = autoDress({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she dresses herself
+    window.dev.initiative = initiative({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory }); // (1.17) «¿cómo te fue en el examen?», once per thing
     window.dev.checkIn = checkIn({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory }); // she asks how you are
     typing({ cfg: () => cfg }); // you type: she lies on top of the keyboard (in a game: on her phone)
     window.dev.twin = twins({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // two of her (two fingers pulled apart)
