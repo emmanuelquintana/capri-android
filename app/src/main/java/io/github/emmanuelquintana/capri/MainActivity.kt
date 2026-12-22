@@ -1272,7 +1272,8 @@ class MainActivity : Activity() {
         fun redraw() {
             tipList.removeAllViews()
             val picked = if (showAll) tips.indices.toList() else (0 until 3).map { (start + it) % tips.size }
-            for (i in picked) tipList.addView(discoverRow(tips[i].first, tips[i].second, tips[i].third, hint = false), ui.block(2))
+            val tipIcons = listOf("mic" to Hud.MANE, "globe" to Hud.GREEN, "person" to Hud.CYAN, "bell" to Hud.YELLOW, "hanger" to Hud.RED, "terminal" to Hud.GREEN, "pad" to Hud.MANE, "home" to Hud.YELLOW)
+            for (i in picked) tipList.addView(discoverRow(tips[i].first, tips[i].second, tips[i].third, hint = false, icon = tipIcons[i].first, color = tipIcons[i].second), ui.block(2))
             toggle.text = getString(if (showAll) R.string.discover_less else R.string.discover_more).uppercase()
         }
         return ui.card(Hud.CYAN).apply {
@@ -1296,24 +1297,28 @@ class MainActivity : Activity() {
         todoBox.visibility = if (items.isEmpty()) View.GONE else View.VISIBLE
         if (items.isEmpty()) return
         todoBox.addView(ui.label(getString(R.string.todo_title), Hud.YELLOW))
-        for ((t, h, a) in items) todoBox.addView(discoverRow(t, h, a), ui.block(8))
+        for ((t, h, a) in items) {
+            val ic = when (t) { R.string.todo_ears -> "mic" to Hud.MANE; R.string.todo_account -> "person" to Hud.CYAN; else -> "globe" to Hud.GREEN }
+            todoBox.addView(discoverRow(t, h, a, icon = ic.first, color = ic.second), ui.block(8))
+        }
     }
 
     /** (1.17) One row of Descubre: its title, one line of how, a chevron; a tap does its action. */
-    private fun discoverRow(title: Int, how: Int, act: () -> Unit, hint: Boolean = true): LinearLayout = ui.row().apply {
+    private fun discoverRow(title: Int, how: Int, act: () -> Unit, hint: Boolean = true, icon: String = "spark", color: Int = Hud.CYAN): LinearLayout = ui.row().apply {
         isClickable = true
         minimumHeight = ui.dpi(48) // a thumb-sized row
         gravity = Gravity.CENTER_VERTICAL
         setPadding(0, ui.dpi(6), 0, ui.dpi(6))
         ui.pressRow(this)
         setOnClickListener { act() }
+        addView(View(this@MainActivity).apply { background = Ui.Icon(icon, color) }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply { rightMargin = ui.dpi(12) }) // (1.17 audit) coloured icon, like Ajustes
         val texts = ui.col()
         texts.addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head))
         if (hint) texts.addView(ui.text(getString(how), 12f, Hud.PAPER_2, ui.body).apply {
-            setLineSpacing(0f, 1.15f); maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END // (1.17) one line, never a paragraph
+            setLineSpacing(0f, 1.15f); maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END // (1.17) two lines at most (audit: one line cut the sentence mid-word)
         }, ui.block(2))
         addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        addView(ui.text("›", 20f, Hud.CYAN, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) })
+        addView(ui.text("›", 20f, color, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) })
     }
 
     /** (1.17) Opens one of Ajustes' groups by its key (from Descubre). */
@@ -1600,6 +1605,7 @@ class MainActivity : Activity() {
         val quote = Regex("[«“\"]([^»”\"]+)[»”\"]")
         val cmdItems = resources.getStringArray(R.array.cmds)
         var opened = false
+        var groupColor = Hud.YELLOW
         for ((at, item) in cmdItems.withIndex()) {
             if (item.startsWith("#")) {
                 // (1.12.0, Emma: "que sean colapsables…") a tap on its title opens it
@@ -1610,12 +1616,17 @@ class MainActivity : Activity() {
                 if (first) opened = true
                 val shell = ui.card(Hud.LINE_STRONG)
                 val body = ui.col().apply { visibility = if (first) View.VISIBLE else View.GONE }
-                val arrow = ui.text("›", 22f, Hud.YELLOW, ui.head).apply { rotation = if (first) 90f else 0f }
+                // (1.17 audit, Emma: «en todos lados debe haber colores, como en Ajustes») one icon and one colour per group
+                val gIcon = listOf("mic", "moon", "music", "pad", "phone", "globe", "heart", "eye").getOrElse(n - 1) { "spark" }
+                val gColor = listOf(Hud.MANE, Hud.CYAN, Hud.GREEN, Hud.YELLOW, Hud.CYAN, Hud.GREEN, Hud.RED, Hud.GREEN).getOrElse(n - 1) { Hud.CYAN }
+                groupColor = gColor
+                val arrow = ui.text("›", 22f, gColor, ui.head).apply { rotation = if (first) 90f else 0f }
                 val count = ui.text("", 12f, Hud.PAPER_3, ui.mono).apply { setPadding(0, 0, ui.dpi(12), 0) }
                 body.tag = Fold { body.visibility = View.VISIBLE; arrow.rotation = 90f }
                 shell.addView(ui.row().apply {
                     gravity = Gravity.CENTER_VERTICAL
                     minimumHeight = ui.dpi(48)
+                    addView(View(this@MainActivity).apply { background = Ui.Icon(gIcon, gColor) }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply { rightMargin = ui.dpi(12) })
                     addView(ui.text(item.removePrefix("#"), 16f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
                     addView(count)
                     addView(arrow)
@@ -1646,7 +1657,7 @@ class MainActivity : Activity() {
                     holder.addView(ui.row().apply {
                         minimumHeight = ui.dpi(46)
                         isClickable = true
-                        addView(ui.text("›", 16f, Hud.YELLOW, ui.mono).apply { setPadding(0, 0, ui.dpi(10), 0) })
+                        addView(ui.text("›", 16f, groupColor, ui.mono).apply { setPadding(0, 0, ui.dpi(10), 0) })
                         addView(ui.text(item, 15f, Hud.PAPER, ui.head).apply { setLineSpacing(0f, 1.15f) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
                         setPadding(0, ui.dpi(6), 0, ui.dpi(6))
                         setOnClickListener { show(TAB_CHAT); chat.prefill(phrase) }
@@ -1749,7 +1760,7 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.settings_battery_low), 13f, Hud.PAPER_2, ui.mono), ui.block(10))
             addView(choiceText(listOf(5, 10, 15, 20, 30).map { "$it%" to it.toDouble() },
                 { store.configNumber("batteryLow", 15.0) }, { a, b -> Math.abs(a - b) < 0.5 }) { CapriSettings.set(this@MainActivity, "batteryLow", it) }, ui.block(6))
-        }, Hud.YELLOW), ui.block(8))
+        }, Hud.GREEN, icon = "heart"), ui.block(8))
         // (1.10.0) battery saver: below your %, what costs the most battery rests (saver.js)
         addView(foldCalm(ui.card(Hud.YELLOW).apply {
             addView(ui.label(getString(R.string.settings_saver)))
@@ -1759,7 +1770,7 @@ class MainActivity : Activity() {
                 CapriSettings.set(this@MainActivity, "saver", it > 0)
                 if (it > 0) CapriSettings.set(this@MainActivity, "saverAt", it.toInt())
             }, ui.block(6))
-        }, Hud.YELLOW), ui.block(8))
+        }, Hud.CYAN, icon = "phone"), ui.block(8))
         addView(foldCalm(ui.card(Hud.YELLOW).apply {
             addView(ui.label(getString(R.string.settings_breaks)))
             addView(ui.text(getString(R.string.settings_breaks_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
@@ -1768,7 +1779,7 @@ class MainActivity : Activity() {
                 CapriSettings.set(this@MainActivity, "breaks", it > 0)
                 if (it > 0) CapriSettings.set(this@MainActivity, "breakHours", it)
             }, ui.block(6))
-        }, Hud.YELLOW), ui.block(8))
+        }, Hud.MANE, icon = "bell"), ui.block(8))
         }
         return page {
             addView(backRow())
@@ -4671,7 +4682,7 @@ class MainActivity : Activity() {
         row.addView(View(this).apply { background = Ui.Icon(g.icon, g.color) }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply { rightMargin = ui.dpi(12) })
         val texts = ui.col()
         texts.addView(ui.text(getString(g.title), 15f, Hud.PAPER, ui.head))
-        val how = ui.text(getString(g.how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f); maxLines = 2 }
+        val how = ui.text(getString(g.how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) } // (1.17 audit) whole sentence, no hard cut at two lines
         texts.addView(how, ui.block(2))
         row.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         row.addView(ui.text("›", 22f, g.color, ui.head).apply { setPadding(ui.dpi(10), 0, 0, 0) })
@@ -5178,7 +5189,7 @@ class MainActivity : Activity() {
      * it takes its [accent] and the body slides down and fades in (ease-out, 220 ms; a bit quicker closing).
      * The card's children stay [row, body] so «Tu semana» and the search can open it (Fold tag on the body).
      */
-    private fun foldCalm(card: LinearLayout, accent: Int, open: Boolean = false): LinearLayout {
+    private fun foldCalm(card: LinearLayout, accent: Int, open: Boolean = false, icon: String = "spark"): LinearLayout {
         if (card.childCount < 3) return card
         val title = card.getChildAt(0) as? TextView ?: return card
         val rest = (1 until card.childCount).map { card.getChildAt(it) }
@@ -5192,23 +5203,26 @@ class MainActivity : Activity() {
         val head = ui.col().apply { addView(title) }
         if (line != null) {
             line.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13f)
-            line.setTextColor(Hud.PAPER_3)
+            line.setTextColor(Hud.PAPER_2)
+            line.maxLines = 2 // (1.17 audit) two lines of how, never cut mid-word with «…»
             head.addView(line, ui.block(2))
         }
         val body = ui.col().apply { setPadding(0, ui.dpi(10), 0, ui.dpi(12)) }
         for (v in rest) if (v !== line) body.addView(v, v.layoutParams)
-        val chevron = ui.text("›", 22f, Hud.PAPER_3, ui.mono).apply { setPadding(ui.dpi(12), 0, ui.dpi(2), 0) }
+        val chevron = ui.text("›", 22f, accent, ui.mono).apply { setPadding(ui.dpi(12), 0, ui.dpi(2), 0) } // (1.17 audit) coloured like Ajustes
         val row = ui.row().apply {
             isClickable = true
             minimumHeight = ui.dpi(56)
+            gravity = Gravity.CENTER_VERTICAL
+            addView(View(this@MainActivity).apply { background = Ui.Icon(icon, accent) }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply { rightMargin = ui.dpi(12) })
             addView(head, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
             addView(chevron)
         }
         ui.pressRow(row)
         fun look(on: Boolean) {
             card.background = ui.plate(if (on) accent else Hud.LINE_STRONG)
-            chevron.setTextColor(if (on) accent else Hud.PAPER_3)
-            line?.maxLines = if (on) Int.MAX_VALUE else 1
+            chevron.setTextColor(accent)
+            line?.maxLines = if (on) Int.MAX_VALUE else 2
             line?.ellipsize = if (on) null else android.text.TextUtils.TruncateAt.END
         }
         var shown = open
@@ -6296,17 +6310,17 @@ class MainActivity : Activity() {
         // (1.17, Emma: "que no se vea tan cargada") two groups of calm rows: one line each, a tap opens it softly;
         // only the open one carries its colour
         addView(groupTitle(getString(R.string.funcs_group_day)), ui.block(20))
-        addView(foldCalm(weeklyCard(), Hud.YELLOW).also { spots["funcs:weekly"] = it }, ui.block(8)) // (Weekly.kt) Tu semana con Capri
-        addView(foldCalm(sleepCard(), Hud.CYAN), ui.block(8))
-        addView(foldCalm(zenCard(), Hud.GREEN), ui.block(8)) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone
-        addView(foldCalm(agendaCard(), Hud.CYAN), ui.block(8))
+        addView(foldCalm(weeklyCard(), Hud.YELLOW, icon = "spark").also { spots["funcs:weekly"] = it }, ui.block(8)) // (Weekly.kt) Tu semana con Capri
+        addView(foldCalm(sleepCard(), Hud.CYAN, icon = "moon"), ui.block(8))
+        addView(foldCalm(zenCard(), Hud.GREEN, icon = "heart"), ui.block(8)) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone
+        addView(foldCalm(agendaCard(), Hud.CYAN, icon = "pin"), ui.block(8))
         addView(groupTitle(getString(R.string.funcs_group_care)), ui.block(22))
-        addView(foldCalm(scanCard(), Hud.GREEN).also { spots["funcs:scan"] = it }, ui.block(8))
+        addView(foldCalm(scanCard(), Hud.GREEN, icon = "shield").also { spots["funcs:scan"] = it }, ui.block(8))
         funcsCare()
     }
 
     /** (1.17) A small quiet group title between rows of Funciones. */
-    private fun groupTitle(t: String) = ui.text(t.uppercase(), 11f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.16f }
+    private fun groupTitle(t: String) = ui.text(t.uppercase(), 11f, Hud.CYAN, ui.mono).apply { letterSpacing = 0.16f }
 
     /** (1.12.0) The voice commands (their own tab), scrolled to. */
     private fun showCmds() {
