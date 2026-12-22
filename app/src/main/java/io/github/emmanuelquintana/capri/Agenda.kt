@@ -66,7 +66,7 @@ object Agenda {
     /** act, mins: for an activity's moments, its kind and its minutes of focus (noted when its end comes). */
     private class Due(val key: String, val at: Long, val until: Long, val kind: String, val title: String, val text: String,
                       val event: Long = 0, val phase: String = "", val act: String = "", val mins: Int = 0,
-                      val nag: Boolean = false)
+                      val nag: Boolean = false, val rid: String = "", val insists: Boolean = false)
 
     /** What's on now: the activity, its phase ("start", "focus", "break", or "start" with no pomodoro), whether it's a
      *  focus block, and when the phase changes next (epoch ms). */
@@ -321,10 +321,10 @@ object Agenda {
                     for (k in 1..left) {
                         val n = t + k * every
                         if (n - due0 > NAG_WINDOW) break
-                        out += Due("r:$id:$n", n, n + 15 * MIN, "reminder", title, c.getString(R.string.reminder_nag, text), nag = true)
+                        out += Due("r:$id:$n", n, n + 15 * MIN, "reminder", title, c.getString(R.string.reminder_nag, text), nag = true, rid = id, insists = true)
                     }
                 }
-                out += Due("r:$id", at, at + 15 * MIN, "reminder", title, text)
+                out += Due("r:$id", at, at + 15 * MIN, "reminder", title, text, rid = id, insists = ins != null)
                 val due0 = r.optLong("due0", at)
                 nagsAfter(at, due0, ins?.optInt("max", 6)?.coerceIn(1, 12)?.minus(nags) ?: 0)
                 // a repeating one her page didn't get to (closed): the rounds after, by the wall clock of today
@@ -332,7 +332,7 @@ object Agenda {
                     var t = repeatAfter(rep, at, now - 15 * MIN - 1)
                     repeat(2) {
                         val round = t ?: return@repeat
-                        out += Due("r:$id:$round", round, round + 15 * MIN, "reminder", title, text)
+                        out += Due("r:$id:$round", round, round + 15 * MIN, "reminder", title, text, rid = id, insists = ins != null)
                         nagsAfter(round, round, ins?.optInt("max", 6)?.coerceIn(1, 12) ?: 0)
                         t = repeatAfter(rep, at, round)
                     }
@@ -540,6 +540,45 @@ object Agenda {
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
     }
 
+    /** «Ya lo hice» on a reminder's notification (1.17): it goes away, or a repeating one sets its next round (as
+     *  reminders-plus-core.js onDone does), and her page, if it is open, hears the new list. */
+    class Done : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val id = intent.getStringExtra("id") ?: return
+            val nid = intent.getIntExtra("nid", 0)
+            val pending = goAsync()
+            val app = context.applicationContext
+            Threads.make {
+                try {
+                    markDone(app, id)
+                    app.getSystemService(NotificationManager::class.java)?.cancel(nid)
+                } catch (e: Exception) { Diag.add("W", "reminder done: ${e.message}") } finally { pending.finish() }
+            }.start()
+        }
+    }
+
+    private fun markDone(c: Context, id: String) {
+        val store = Store(c)
+        val cfg = JSONObject(store.read(Store.CONFIG) ?: "{}")
+        val list = cfg.optJSONArray("reminders") ?: return
+        val out = JSONArray()
+        var changed = false
+        val now = System.currentTimeMillis()
+        for (i in 0 until list.length()) {
+            val r = list.optJSONObject(i) ?: continue
+            if (r.optString("id") != id) { out.put(r); continue }
+            changed = true
+            val rep = r.optJSONObject("rep") ?: continue // a one-time reminder: gone
+            val next = repeatAfter(rep, r.optLong("due0", r.optLong("at")), now) ?: continue
+            out.put(r.put("at", next).put("due0", next).put("nags", 0))
+        }
+        if (!changed) return
+        cfg.put("reminders", out)
+        store.write(Store.CONFIG, cfg.toString())
+        CapriService.current?.onConfig(cfg)
+        plan(c)
+    }
+
     class Fire : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val done = goAsync()
@@ -572,6 +611,8 @@ object Agenda {
         val open = if (d.event > 0) Intent(Intent.ACTION_VIEW, ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, d.event))
         else Intent(c, MainActivity::class.java)
         open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // (1.17) a reminder keeps ONE notification: each nag replaces the one before, and «Ya lo hice» clears it
+        val nid = (if (d.rid.isNotEmpty()) "r:${d.rid}" else d.key).hashCode()
         val tap = PendingIntent.getActivity(c, d.key.hashCode(), open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val face = face(c)
         val b = Notification.Builder(c, CHANNEL)
@@ -584,6 +625,12 @@ object Agenda {
             .setContentIntent(tap)
             .setAutoCancel(true)
             .setTimeoutAfter(maxOf(d.until - System.currentTimeMillis(), 15 * 60_000L) + HOUR)
+        if (d.insists && d.rid.isNotEmpty()) {
+            // «Ya lo hice» right on the notification, also from the lock screen (a broadcast: it needs no unlocking)
+            val done = PendingIntent.getBroadcast(c, nid, Intent(c, Done::class.java).putExtra("id", d.rid).putExtra("nid", nid),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            b.addAction(Notification.Action.Builder(null, c.getString(R.string.reminder_done_action), done).build())
+        }
         if (d.kind == "class") {
             // her special one: her ink card, her yellow echo, her face (on it, so no second face beside it);
             // folded, a line of each so it fits; open, all of it
@@ -598,7 +645,7 @@ object Agenda {
             }
             b.setStyle(Notification.DecoratedCustomViewStyle()).setCustomContentView(card(1)).setCustomBigContentView(card(0))
         } else if (face != null) b.setLargeIcon(face)
-        runCatching { nm.notify(d.key.hashCode(), b.build()) }.onFailure { Diag.add("W", "agenda notify: ${it.message}") }
+        runCatching { nm.notify(nid, b.build()) }.onFailure { Diag.add("W", "agenda notify: ${it.message}") }
         // and she says it herself when she's on your screen
         CapriService.current?.overlay?.emit("agenda:remind", JSONObject().put("kind", d.kind).put("phase", d.phase)
             .put("title", d.title).put("text", d.text).toString())

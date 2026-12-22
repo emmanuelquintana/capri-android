@@ -225,7 +225,7 @@ export class Reminders {
   unanswered(id) {
     this.firing.delete(id);
     const r = this.list.find((x) => x.id === id);
-    if (!r) return null;
+    if (!r || r.at > Date.now() + 1000) return null; // (gone, or already answered elsewhere: the notification's «Ya lo hice» moved it on)
     const d = onUnanswered(r);
     this.list = d.remove ? this.list.filter((x) => x.id !== id) : this.list.map((x) => (x.id === id ? { ...x, ...d.patch } : x));
     this.save();

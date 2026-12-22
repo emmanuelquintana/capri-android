@@ -435,6 +435,7 @@
     <string name="reminder_title">⏰ Capri nhắc bạn</string>
     <string name="reminder_default">Bạn đã nhờ mình nhắc việc này.</string>
     <string name="reminder_nag">Mình vẫn ở đây: %1$s. Nói «xong rồi» khi bạn làm xong nhé.</string>
+    <string name="reminder_done_action">Xong rồi</string>
     <string name="settings_report">Báo lỗi</string>
     <string name="settings_report_how">Kể cho chúng mình chuyện gì đã xảy ra và nó sẽ đến Emma trên Discord. Kèm theo là phiên bản ứng dụng, Android và mẫu điện thoại, và nhật ký lỗi nội bộ của Capri, không có tên, tin nhắn hay khóa của bạn.</string>
     <string name="settings_report_hint">Chuyện gì đã xảy ra? Lúc đó bạn đang làm gì?</string>

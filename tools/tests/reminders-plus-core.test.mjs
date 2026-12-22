@@ -168,6 +168,7 @@ test('Reminders: insiste, «ya lo hice» pasa a la siguiente vuelta y se guarda'
   const x = r.add(at, 'pastilla', { rep: { k: 'day' }, insist: { every: 10, max: 2 } });
   assert.equal(x.rep.k, 'day');
   assert.equal(r.insisting.length, 0); // aún no sonó
+  r.list[0].at = Date.now() - 1000; // ya le toca
   r.unanswered(x.id);
   assert.equal(r.list[0].nags, 1);
   assert.equal(r.insisting.length, 1);
@@ -181,7 +182,13 @@ test('Reminders: sin repetir ni insistir, todo como antes', () => {
   const { r } = mk();
   const x = r.add(Date.now() + 60000, 'llamar');
   assert.equal(x.rep, undefined);
+  r.list[0].at = Date.now() - 1000;
   r.unanswered(x.id);
+  assert.equal(r.list.length, 0);
+  const y = r.add(Date.now() + 60000, 'otro');
+  r.unanswered(y.id); // contestó en otro lado y ya no le toca: no pasa nada
+  assert.equal(r.list.length, 1);
+  r.list.length = 0;
   assert.equal(r.list.length, 0);
 });
 test('Reminders: al llegar al límite avisa que lo deja', () => {
@@ -190,6 +197,7 @@ test('Reminders: al llegar al límite avisa que lo deja', () => {
   let gave = 0;
   r.onGaveUp = () => { gave++; };
   r.unanswered(x.id); // aviso 1
+  r.list[0].at = Date.now() - 1000;
   r.unanswered(x.id); // se acabó
   assert.equal(gave, 1);
   assert.equal(r.list.length, 0);
