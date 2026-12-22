@@ -447,6 +447,8 @@
     <string name="agenda_soon_text">Ya casi, choom. Te aviso con tiempo para que no corras.</string>
     <string name="reminder_title">⏰ Recordatorio de Capri</string>
     <string name="reminder_default">Me pediste que te lo recordara.</string>
+    <string name="reminder_nag">Sigo aquí: %1$s. Dime «ya lo hice» cuando termines.</string>
+    <string name="reminder_done_action">Ya lo hice</string>
     <!-- 1.9.0: report a bug (Report.kt) -->
     <string name="settings_report">Reportar un fallo</string>
     <string name="settings_report_how">Cuéntanos qué pasó y le llega a Emma por Discord. Con eso va la versión de la app, tu Android y modelo de teléfono, y el registro interno de errores de Capri, sin tu nombre, tus mensajes ni tus claves.</string>

@@ -390,6 +390,10 @@
         <receiver
             android:name=".Agenda$Fire"
             android:exported="false" />
+        <!-- (1.17) «Ya lo hice» on a reminder that insists -->
+        <receiver
+            android:name=".Agenda$Done"
+            android:exported="false" />
 
         <!-- (1.11.0) her sleep mode: her alarm and its buttons, her screen over the lock screen -->
         <receiver
@@ -420,6 +424,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
     </application>

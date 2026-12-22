@@ -6,6 +6,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 - **✨ Có gì mới**
 - **Dễ tiếp cận hơn:** các nút có tên cho trình đọc màn hình (TalkBack), công tắc đọc tên và trạng thái bật/tắt, và các màn hình của Capri theo cỡ chữ và “xóa hoạt ảnh” của điện thoại. Danh sách widget cũng gọn hơn: Capri, Ngày của bạn và Pomodoro; widget bạn đã đặt vẫn hoạt động.
+- **Lời nhắc lặp lại và nhắc đến khi xong:** hãy nói «nhắc mình mỗi ngày lúc 8 giờ uống thuốc và nhắc đến khi mình nói xong rồi» (hoặc «mỗi 2 giờ», «thứ Hai và thứ Năm hằng tuần», «các ngày trong tuần»). Nếu bạn không trả lời, cô ấy nhắc lại sau vài phút cho đến khi bạn nói «xong rồi» hoặc chạm nút; cô ấy dừng sau một giới hạn hợp lý và chờ khi bạn đang ngủ hoặc ở chế độ zen (bạn chọn trong menu lời nhắc). Đây chỉ là công cụ giúp nhớ, không phải thiết bị y tế: Capri không đưa ra lời khuyên y tế và không đổi liều.
 - **Cobalt, RPG cyberpunk mới** trong Trò chơi: dẫn Capri qua 5 tầng neon, chọn đòn (chém, hack, khiên, quá tải) khi thấy địch đang chuẩn bị gì, nâng cấp Capri giữa các tầng và hạ gục ORACLE-0. Có nhạc riêng.
 - **Chế độ cuộc gọi:** nói «Capri, gọi cho tôi» và trò chuyện như một cuộc gọi thật: cô ấy nghe liên tục, chủ động khi bạn im lặng, không lặp lại cùng một câu và bạn cúp máy bằng «cúp máy» hoặc «tạm biệt».
 - **«Capri, tự kiểm tra»:** cô ấy thử micro, quyền, internet và AI, nói bằng lời đơn giản điều gì đang lỗi và sửa khi bạn nói «có». Cũng có nút «Kiểm tra Capri» ở Trang chủ.

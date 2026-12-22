@@ -72,6 +72,7 @@ import { typing } from './typing.js';
 import { appChat } from './appchat.js';
 import { callMode } from './callmode.js'; // (1.17) modo llamada
 import { sleepMode } from './sleep.js';
+import { words as remindWords, labelOf as remindLabel, INSIST_DEFAULT } from './reminders-plus-core.js'; // (1.17) repeating and insisting reminders
 import { missedMode } from './missed.js';
 import { zenMode } from './zen.js';
 import { reactMode } from './reactmode.js';
@@ -114,7 +115,7 @@ const DEFAULTS = {
   welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {}, aiFallback: true,
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
-  jealous: true, closePages: true, reminders: [], snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
+  jealous: true, closePages: true, reminders: [], remindQuiet: 'wait', snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
   spontaneous: false, spontaneousEvery: 30, location: '',
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
@@ -1489,6 +1490,10 @@ function menuTemplate() {
     return new Intl.DateTimeFormat(resolveLang(cfg.lang), sameDay ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
   };
   const cancelReminder = (id) => updateConfig({ reminders: (cfg.reminders || []).filter((r) => r.id !== id) });
+  // (1.17) insist until «ya lo hice» on or off, from her menu
+  const toggleInsist = (id) => updateConfig({ reminders: (cfg.reminders || []).map((r) => (r.id !== id ? r : { ...r, insist: r.insist ? null : { ...INSIST_DEFAULT }, nags: 0 })) });
+  const rw = remindWords(resolveLang(cfg.lang));
+  const timeOf = (ms) => new Intl.DateTimeFormat(resolveLang(cfg.lang), { hour: '2-digit', minute: '2-digit' }).format(new Date(ms));
   const setSnooze = (minutes) => {
     const value = Math.round(Number(minutes));
     if (Number.isFinite(value) && value >= 1 && value <= 24 * 60) updateConfig({ snoozeMinutes: value });
@@ -1556,11 +1561,21 @@ function menuTemplate() {
     {
       label: t.reminders,
       submenu: reminders.length
-        ? reminders.map((r) => ({
-          label: `${when(r.at)} · ${(r.text || '…').slice(0, 50)}`,
-          submenu: [{ label: t.cancelReminder, click: () => cancelReminder(r.id) }],
-        }))
-        : [{ label: t.noReminders, enabled: false }],
+        ? [
+          ...reminders.map((r) => ({
+            label: `${when(r.at)} · ${(r.text || '…').slice(0, 50)}${r.rep ? ' ↻' : ''}${r.insist ? ' ❗' : ''}`,
+            submenu: [
+              ...(r.rep || r.insist ? [{ label: remindLabel(r, resolveLang(cfg.lang), timeOf), enabled: false }] : []),
+              { label: r.insist ? rw.insistOff : rw.insistOn, click: () => toggleInsist(r.id) },
+              { label: r.rep ? rw.cancelAll : t.cancelReminder, click: () => cancelReminder(r.id) },
+            ],
+          })),
+          { type: 'separator' },
+          { label: rw.quietLabel, type: 'checkbox', checked: cfg.remindQuiet === 'always', click: (item) => updateConfig({ remindQuiet: item.checked ? 'always' : 'wait' }) },
+          { label: rw.quietNote, enabled: false },
+          { label: `${rw.noteTitle}: ${rw.note}`, enabled: false },
+        ]
+        : [{ label: t.noReminders, enabled: false }, { type: 'separator' }, { label: `${rw.noteTitle}: ${rw.note}`, enabled: false }],
     },
     { label: bondText.on, type: 'checkbox', checked: cfg.bondEnabled !== false, click: (item) => {
       updateConfig({ bondEnabled: item.checked });
@@ -2450,6 +2465,15 @@ ready.then(() => {
     longMemory({ cfg: () => cfg, readMemory, saveMemory });
     phoneCare({ cfg: () => cfg });
     window.dev.focus = focusMode(); // (Agenda.kt) her quiet while a focus block runs (moods.js, voicelines.js, spontaneous)
+    // (1.17) her sleep mode, her zen mode or a focus block: a reminder that insists waits for them to end (unless the person chose otherwise)
+    {
+      let quietNow = false;
+      const askQuiet = () => Promise.all([call('sleep:state').catch(() => null), call('zen:state').catch(() => null)])
+        .then(([sl, zn]) => { quietNow = Boolean(sl?.on || zn?.on); }).catch(() => {});
+      askQuiet();
+      setInterval(askQuiet, 30000);
+      window.dev.quietNow = () => quietNow || Boolean(window.dev.focus?.on?.());
+    }
     useNewsPrefs(() => cfg.news); // (1.16.0) her news follow Ajustes › Noticias (news.js)
     moods({ cfg: () => cfg });
     window.dev.voicelines = voiceLines({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (after moods: her phrase gets its face too)
