@@ -5156,6 +5156,7 @@ class MainActivity : Activity() {
         val title = card.getChildAt(0) as? TextView ?: return card
         val rest = (1 until card.childCount).map { card.getChildAt(it) }
         val line = rest.first() as? TextView
+        val fullHow = line?.text?.toString() ?: ""
         card.removeAllViews()
         val head = ui.col().apply { addView(title) }
         if (line != null) head.addView(line, ui.block(6))
@@ -5171,8 +5172,10 @@ class MainActivity : Activity() {
         fun set(on: Boolean) {
             body.visibility = if (on) View.VISIBLE else View.GONE
             arrow.text = if (on) "▾" else "▸"
-            line?.maxLines = Int.MAX_VALUE // (1.17 audit, Emma: descriptions cut with «…») the whole sentence, open or closed
-            line?.ellipsize = null
+            // (1.17 audit, Emma: descriptions cut with «…») closed: the first whole sentence (a wall of text made rows huge); open: all
+            line?.text = if (on) fullHow else shortHow(fullHow)
+            line?.maxLines = if (on) Int.MAX_VALUE else 3
+            line?.ellipsize = if (on) null else android.text.TextUtils.TruncateAt.END
         }
         set(open)
         body.tag = Fold { set(true) }
@@ -5194,6 +5197,7 @@ class MainActivity : Activity() {
         val title = card.getChildAt(0) as? TextView ?: return card
         val rest = (1 until card.childCount).map { card.getChildAt(it) }
         val line = rest.first() as? TextView
+        val fullHow = line?.text?.toString() ?: ""
         card.removeAllViews()
         title.text = title.text.removePrefix("// ").toString().lowercase().replaceFirstChar { it.uppercase() }
         title.setTextColor(Hud.PAPER)
@@ -5221,8 +5225,10 @@ class MainActivity : Activity() {
         fun look(on: Boolean) {
             card.background = if (on) ui.plate(accent) else null // (1.17 audit) closed: just a row inside its panel
             chevron.setTextColor(accent)
-            line?.maxLines = Int.MAX_VALUE // (1.17 audit, Emma: descriptions cut with «…») the whole sentence, open or closed
-            line?.ellipsize = null
+            // (1.17 audit, Emma: descriptions cut with «…») closed: the first whole sentence (a wall of text made rows huge); open: all
+            line?.text = if (on) fullHow else shortHow(fullHow)
+            line?.maxLines = if (on) Int.MAX_VALUE else 3
+            line?.ellipsize = if (on) null else android.text.TextUtils.TruncateAt.END
         }
         var shown = open
         fun set(on: Boolean, animate: Boolean) {
@@ -6322,6 +6328,9 @@ class MainActivity : Activity() {
             funcsCare()
         }, ui.block(6))
     }
+
+    /** (1.17 audit) The first whole sentence of a description (what a closed row shows instead of a cut «…»). */
+    private fun shortHow(full: String): String = Regex("^(.+?[.!?])(\\s|$)").find(full)?.groupValues?.get(1) ?: full
 
     /** (1.17 audit) The rows built by [build] in one panel with a hairline between them (the look of Ajustes' sections). */
     private fun groupPanel(build: LinearLayout.() -> Unit): LinearLayout {
