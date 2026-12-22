@@ -185,6 +185,8 @@ class HostBridge(private val service: CapriService) {
         "voicenote:read" -> VoiceNote.read(service, obj(args).optBoolean("rough"))
         "voicenote:wav" -> VoiceNote.wav()
         "voicenote:drop" -> VoiceNote.drop()
+        // (1.17.0) «foto del ticket»: the words of a receipt photo, read on the phone (Receipt.kt, receipt.js)
+        "receipt:ocr" -> Receipt.read(obj(args).optString("image"))
         "overlay:restart" -> service.overlay?.restart(obj(args).optString("why", "her page asked"))
         "gpu:lost" -> Perf.gpuLost(service)
         "log" -> log.add(obj(args).optString("level", "E"), obj(args).optString("text"))

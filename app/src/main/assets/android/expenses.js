@@ -13,6 +13,26 @@ const save = (book) => { try { localStorage.setItem(KEY, JSON.stringify(book)); 
 const place = () => { try { return navigator.language || ''; } catch { return ''; } };
 const fill = (tpl, o) => tpl.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
 
+/** The person's currency and locale for the book (receipt.js asks for them before it proposes anything). */
+export function bookFacts(lang) {
+  const book = load();
+  return { own: book.currency || defaultCurrency(place(), lang), locale: place() || lang, limit: book.limit };
+}
+
+/**
+ * A receipt the person confirmed (receipt.js): { amount, currency, cat, shop, at }. Saved in the same book as the spoken expenses (never the photo),
+ * with the same limit warnings. Returns her line.
+ */
+export function addReceipt(item, lang) {
+  const book = load();
+  const { own, locale } = bookFacts(lang);
+  const before = askLineTotal(book, own);
+  const at = Number.isFinite(item.at) && item.at > 0 ? item.at : Date.now();
+  const next = addItem(book, { amount: item.amount, currency: item.currency, cat: item.cat, shop: item.shop }, at);
+  save(next);
+  return addLine(lang, locale, next, own, { amount: item.amount, currency: item.currency, cat: item.cat }, before);
+}
+
 /** What she does for an expense sentence, or null when it is anything else: { line, face }. Called from extraAsk (asks.js). */
 export function expenseAsk(text, lang) {
   const did = expenseTurn(text, lang);

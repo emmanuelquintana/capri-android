@@ -72,7 +72,8 @@ class ShareActivity : Activity() {
             val image = runCatching {
                 when (kind) {
                     "video" -> { clip = videoSound(uri!!); frames(uri!!) }
-                    "image" -> picture(uri!!)
+                    // (1.17.0) a picture sent with words («ticket») keeps more pixels: a receipt is long and narrow, and its letters need them
+                    "image" -> picture(uri!!, if (text.isNotBlank()) RECEIPT_MAX else MAX)
                     // Keep the rendered preview for image-only PDFs, and extract text locally
                     // when it is present. Extraction is paginated and bounded so a large PDF
                     // cannot block the app or consume unbounded memory.
@@ -176,15 +177,15 @@ class ShareActivity : Activity() {
     }
 
     /** A picture, at most MAX px on its long side, as a JPEG in base64. */
-    private fun picture(uri: Uri): String? {
+    private fun picture(uri: Uri, max: Int = MAX): String? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
         var sample = 1
-        while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= MAX) sample *= 2
+        while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= max) sample *= 2
         val bmp = contentResolver.openInputStream(uri)?.use {
             BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
         } ?: return null
-        return jpeg(fit(bmp, MAX))
+        return jpeg(fit(bmp, max))
     }
 
     /** Three frames of a video (a bit in, the middle, near the end), side by side in one picture. */
@@ -692,6 +693,7 @@ class ShareActivity : Activity() {
 
     companion object {
         private const val MAX = 1280
+        private const val RECEIPT_MAX = 2200
         private const val FRAME = 640
         private const val GAP = 8
         private const val PAGE = 900

@@ -14,6 +14,7 @@ import { controlAsk, wire as wireControl } from './control.js';
 import { messageAsk, confirmAsk, searchAsk } from './phone-act.js';
 import { confirmCall } from './call-confirm.js';
 import { lockedLine } from './lock.js'; // (1.17) the app lock
+import { receiptAsk } from './receipt.js'; // (1.17.0) «foto del ticket»: what she answers while a receipt waits for your yes
 import { expenseAsk } from './expenses.js'; // (1.17.0) «gasté 120 en comida»: her expense book, all on the device
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
@@ -164,6 +165,9 @@ export function extraAsk(text, lang) {
   // (1.17.0) «dicta un mensaje» / «dicta: …»: she writes it well (dictate.js); what you dictate is never a command nor her memory
   const dictated = window.dev?.dictate?.ask(said);
   if (dictated) return dictated;
+  // (1.17.0) a receipt photo waits for your «sí», or a fix («son 115», «es de comida», «fue ayer»), or you ask how to send one
+  const receipt = receiptAsk(said, lang);
+  if (receipt) return receipt;
   // (1.17.0) «gasté 120 en comida», «¿cuánto llevo este mes?», «pon mi límite en 3000»: understood here, never sent to an AI
   const spent = expenseAsk(said, lang);
   if (spent) return spent;
