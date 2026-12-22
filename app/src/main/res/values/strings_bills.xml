@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bills_title">Bills and budget</string>
+    <string name="p_bills_how">Your fixed payments and your budget by category. Capri warns you before a charge.</string>
+    <string name="bill_title">💳 Fixed payment</string>
+    <string name="bill_today">Today %1$s is charged.</string>
+    <string name="bill_tomorrow">Tomorrow %1$s is charged.</string>
+    <string name="bill_in_days">In %2$d days %1$s is charged.</string>
+    <string name="bill_text_amount">%1$s (%2$s)</string>
+</resources>

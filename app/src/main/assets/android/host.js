@@ -32,6 +32,11 @@ import './wink.js'; // what she says, also in her notification
 import { followTurns } from './turn.js';
 import { listen, callFromText, clockFromText, routineStep, routineKnows } from './listen.js';
 import { routines } from './routines.js'; // (1.17.0) your own routines by name
+import { habits } from './habits.js'; // (1.17.0) your habits with streaks: «tomé un vaso de agua» (kept on this phone)
+import { initLists } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
+import { bills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
+import { addFixed } from './expenses.js'; // (1.17.0) a fixed payment that charged goes into the expense book (once)
+import { calendarMode } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «planea mi día», «Mi agenda»: tu agenda, solo en este aparato
 import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
@@ -74,6 +79,7 @@ import { callMode } from './callmode.js'; // (1.17) modo llamada
 import { sleepMode } from './sleep.js';
 import { words as remindWords, labelOf as remindLabel, INSIST_DEFAULT } from './reminders-plus-core.js'; // (1.17) repeating and insisting reminders
 import { missedMode } from './missed.js';
+import { mailReplyMode } from './mail-reply.js'; // (1.17.0) «contesta ese correo»: a draft in your mail app, sent only with your yes
 import { dictateMode } from './dictate.js'; // (1.17.0) «dicta un mensaje»: she gives it back well written
 import { zenMode } from './zen.js';
 import { reactMode } from './reactmode.js';
@@ -2518,8 +2524,24 @@ ready.then(() => {
     window.dev.sleep = sleepMode({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // she sleeps with you (Sleep.kt)
     window.dev.dictate = dictateMode({ lang: () => resolveLang(cfg.lang) }); // «Dictar y pulir» (1.17)
     window.dev.missed = missedMode({ lang: () => resolveLang(cfg.lang) }); // «¿qué me perdí?» (1.17, optional)
+    window.dev.mailReply = mailReplyMode({ lang: () => resolveLang(cfg.lang) }); // «Contestar correos» (1.17, optional: Ajustes › Notificaciones)
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
     window.dev.routines = routines({ lang: () => resolveLang(cfg.lang), run: routineStep, knows: routineKnows, openPage: () => send('page:open', { page: 'routines' }) }); // (1.17.0) «Capri, modo estudio»: your steps, one after another
+    window.dev.habits = habits({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) your habits and streaks (habits.html)
+    window.dev.lists = initLists({ readMemory, saveMemory, lang: () => resolveLang(cfg.lang), call, on, openPage: () => send('page:open', { page: 'lists' }) }); // (1.17) your lists: window.dev.lists.openItems() is sync
+    window.dev.bills = bills({
+      lang: () => resolveLang(cfg.lang), notifyHere: false, sync: (list) => send('bills:sync', { list }),
+      say: (line, face) => window.dev.panel?.say({ kind: 'info', face: face || 'smug', line, hold: 6000 }), addExpense: addFixed,
+      openPage: () => send('page:open', { page: 'bills' }),
+    }); // (1.17.0) your fixed payments: she warns a day before (Agenda.kt rings it) and notes each charge in your book
+    window.dev.bills.mirrorNow(); // the phone keeps its copy for the warnings while the app is closed
+    {
+      const billsCheck = () => window.dev.bills.reconcile(Date.now()); // the charges that came due, once each
+      billsCheck();
+      setInterval(billsCheck, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) billsCheck(); });
+    }
+    window.dev.calendar = calendarMode({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) tu agenda: los recordatorios de tus eventos con hora, «qué tengo mañana» (calendar.js)
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

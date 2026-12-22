@@ -1341,6 +1341,11 @@
     <string name="mail_alerts_how">Capri ti avvisa delle e-mail che sembrano importanti (urgenti, pagamenti, codici, scadenze, appuntamenti), da Gmail e altre app. Guarda solo mittente e oggetto della notifica sul telefono: nessun accesso a Google, non viene inviato nulla e non risponde né invia mai e-mail. Disattivato finché non lo attivi.</string>
     <string name="mail_alert_who">E-mail importante da %1$s.</string>
     <string name="mail_alert_full">E-mail importante da %1$s: %2$s</string>
+    <string name="mail_reply_title">Rispondere alle e-mail</string>
+    <string name="mail_reply_sub">Capri prepara una risposta a un’e-mail importante di cui ti ha avvisato e la lascia pronta nell’app di posta. Non si invia nulla finché non dici sì (o non tocchi Invia tu). Spento finché non lo attivi.</string>
+    <string name="mail_reply_ai_title">Fai scrivere la risposta a un’IA</string>
+    <string name="mail_reply_ai_sub">Solo se lo attivi, una copia ripulita (mittente, oggetto e un breve testo senza numeri lunghi) va all’IA che già usi per scrivere la risposta. Spento: niente lascia il telefono.</string>
+    <string name="mail_reply_need_alerts">Prima attiva gli avvisi e-mail qui sopra.</string>
     <string name="missed_title">Cosa mi sono persa?</string>
     <string name="missed_how">Capri conserva le notifiche in arrivo (solo in memoria, mai su disco, mai quelle delle banche) per farti dire «cosa mi sono persa?» o darti un riassunto quando esci da un gioco, dall’esame o dal sonno. Lo scrive sul telefono e dice quali contano. Serve l’accesso alle notifiche.</string>
     <string name="missed_ai">Fallo scrivere a un’IA</string>

@@ -96,16 +96,16 @@ class ControlService : AccessibilityService() {
         return false
     }
 
-    fun act(what: String, text: String) {
+    fun act(what: String, text: String, mail: Boolean = false) {
         main.post {
-            runCatching { doIt(what, text.trim()) }.onFailure {
+            runCatching { doIt(what, text.trim(), mail) }.onFailure {
                 Diag.add("W", "control: $what: ${it.message}")
                 miss("failed", what)
             }
         }
     }
 
-    private fun doIt(what: String, text: String) {
+    private fun doIt(what: String, text: String, mail: Boolean) {
         when (what) {
             "back" -> global(GLOBAL_ACTION_BACK)
             "home" -> global(GLOBAL_ACTION_HOME)
@@ -139,7 +139,7 @@ class ControlService : AccessibilityService() {
             "send" -> {
                 val root = target() ?: return miss("nothing")
                 if (blocked(root)) return
-                sendMessage(root)
+                sendMessage(root, mail) // (1.17, «Responder correos») mail = true: a mail app only (mailing), else a messaging app
             }
             else -> miss("unknown", what)
         }
@@ -224,8 +224,9 @@ class ControlService : AccessibilityService() {
      * (1.14.0, "sí, envíalo") the Send button of a messaging app, the one you'd press yourself: the lowest on screen,
      * since the composer sits at the bottom. Only in messaging apps; never the attach, voice, photo or sticker buttons.
      */
-    private fun sendMessage(root: AccessibilityNodeInfo) {
-        if (!MESSAGING.containsMatchIn(root.packageName?.toString().orEmpty())) return miss("notMessaging")
+    private fun sendMessage(root: AccessibilityNodeInfo, mail: Boolean) {
+        val pkg = root.packageName?.toString().orEmpty()
+        if (!(if (mail) mailing(pkg) else MESSAGING.containsMatchIn(pkg))) return miss("notMessaging")
         val all = mutableListOf<AccessibilityNodeInfo>().also { walk(root, it) }
         // (an input field is never the button, even if its hint says "send")
         val found = all.filter { it.isVisibleToUser && !it.isPassword && !(Build.VERSION.SDK_INT >= 28 && it.isEditable) && isSendLabel(label(it)) }
@@ -267,6 +268,9 @@ class ControlService : AccessibilityService() {
 
         /** (1.14.0) The messaging apps "send" works in (by package name); any other app is left alone. */
         private val MESSAGING = Regex("whatsapp|telegram|messag|mms|sms|signal|viber|line\\.android|kakao|threema|discord|instagram|facebook\\.orca|snapchat|zalo|mensaj|samsung\\.android\\.messaging|google\\.android\\.apps\\.messaging", RegexOption.IGNORE_CASE)
+
+        /** (1.17, «Responder correos») the mail apps "send" works in with mail = true: exactly the ones MailImportance knows. */
+        private fun mailing(pkg: String) = pkg in MailImportance.MAIL_APPS
 
         /** (1.14.0) Labels that mean "send", in her languages (plain: no accents, lowercase). */
         private val SEND_WORDS = listOf(

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bills_title">Contas e orçamento</string>
+    <string name="p_bills_how">Seus pagamentos fixos e seu orçamento por categoria. A Capri avisa antes de cobrar.</string>
+    <string name="bill_title">💳 Pagamento fixo</string>
+    <string name="bill_today">Hoje cobram %1$s.</string>
+    <string name="bill_tomorrow">Amanhã cobram %1$s.</string>
+    <string name="bill_in_days">Em %2$d dias cobram %1$s.</string>
+    <string name="bill_text_amount">%1$s (%2$s)</string>
+</resources>

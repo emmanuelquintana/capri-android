@@ -1787,11 +1787,20 @@ class MainActivity : Activity() {
             addView(ui.button(getString(R.string.settings_save), Ui.Kind.GREEN) { saveName() }, ui.block(12))
         }, ui.block(16))
 
+            addView(ui.label(getString(R.string.you_g_self)), ui.block(6))
             addView(entry("person", Hud.CYAN, R.string.account_title, R.string.p_account_how) { openSub(account) }, ui.block(10))
             addView(entry("eye", Hud.MANE, R.string.settings_memory, R.string.p_memory_how) { openSub(memoryPage) }, ui.block(10))
             addView(entry("chat", Hud.GREEN, R.string.you_chatlog_title, R.string.p_chatlog_how) { PageActivity.open(this@MainActivity, "chatlog") }, ui.block(10))
+            addView(ui.label(getString(R.string.you_g_day)), ui.block(6))
+            addView(entry("spark", Hud.CYAN, R.string.calendar_title, R.string.p_calendar_how) { PageActivity.open(this@MainActivity, "calendar") }, ui.block(10)) // (1.17.0) Mi agenda: tus eventos y tu calendario por día
+            addView(entry("chat", Hud.CYAN, R.string.lists_title, R.string.p_lists_how) { PageActivity.open(this@MainActivity, "lists") }, ui.block(10)) // (1.17.0) your voice lists
+            addView(entry("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how) { PageActivity.open(this@MainActivity, "bills") }, ui.block(10)) // (1.17.0) fixed payments and budgets
+            addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks
             addView(entry("spark", Hud.GREEN, R.string.routines_title, R.string.p_routines_how) { PageActivity.open(this@MainActivity, "routines") }, ui.block(10)) // (1.17.0) your own routines by name
+            addView(ui.label(getString(R.string.you_g_things)), ui.block(6))
+            addView(entry("eye", Hud.CYAN, R.string.places_title, R.string.p_places_how) { PageActivity.open(this@MainActivity, "places") }, ui.block(10)) // (1.17.0) where you left things
             addView(entry("spark", Hud.MANE, R.string.neuro_title, R.string.p_neuro_how) { openSub(neuroPage) }, ui.block(10))
+            addView(ui.label(getString(R.string.you_g_you)), ui.block(6))
             addView(entry("spark", Hud.RED, R.string.you_birthday, R.string.p_birthday_how) { openSub(birthday) }, ui.block(10))
             addView(entry("person", Hud.CYAN, R.string.treat_title, R.string.p_treat_how) { openSub(treat) }, ui.block(10))
         }
@@ -2945,6 +2954,30 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.mail_alerts_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { NoticePolicy(this@MainActivity).mail }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).mail = it }, ui.block(6))
+            // (1.17, «Responder correos») Capri drafts a reply to a mail, left ready in your mail app; off unless you choose. Needs the mail alerts above
+            val replyHint = ui.text(getString(R.string.mail_reply_need_alerts), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+            addView(ui.text(getString(R.string.mail_reply_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.mail_reply_sub), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(replyHint, ui.block(4))
+            val replyRow = switchRow(true, false, { NoticePolicy(this@MainActivity).mailReply }) { NoticePolicy(this@MainActivity).mailReply = it }
+            addView(replyRow, ui.block(6))
+            // (1.17) «Que una IA redacte la respuesta»: only when «Responder correos» is on
+            addView(ui.text(getString(R.string.mail_reply_ai_title), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.mail_reply_ai_sub), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val aiRow = switchRow(true, false, { NoticePolicy(this@MainActivity).mailReplyAi }) { NoticePolicy(this@MainActivity).mailReplyAi = it }
+            addView(aiRow, ui.block(6))
+            // greyed out (with the hint) until the mail alerts are on; the AI switch waits for «Responder correos» too
+            val gate = {
+                val alerts = NoticePolicy(this@MainActivity).mail
+                val reply = alerts && NoticePolicy(this@MainActivity).mailReply
+                replyRow.isEnabled = alerts
+                replyRow.alpha = if (alerts) 1f else 0.4f
+                replyHint.visibility = if (alerts) View.GONE else View.VISIBLE
+                aiRow.isEnabled = reply
+                aiRow.alpha = if (reply) 1f else 0.4f
+            }
+            gate()
+            choices.add(gate)
             // (1.17) «Capri, ¿qué me perdí?»: sums up what came in while you played, studied or slept. Off unless you choose; banks never kept
             addView(ui.text(getString(R.string.missed_title), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.missed_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))

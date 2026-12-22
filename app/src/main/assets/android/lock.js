@@ -1,5 +1,5 @@
-// (1.17) The app lock, seen from her page (AppLock.kt): while the app is locked, what hands something of yours over (her chat, expenses, history,
-// memory, notices, messages, calls, clipboard, her AI) answers one line instead; music, volume, timers, the weather and her moves go on.
+// (1.17) The app lock, seen from her page (AppLock.kt): while the app is locked, what hands something of yours over (her chat, expenses, your agenda
+// (calendar.js), history, memory, notices, messages, calls, clipboard, her AI) answers one line instead; music, volume, timers, the weather and her moves go on.
 // The phone answers synchronously (CapriNative.locked), so there is nothing to keep in sync.
 
 /** Her line when the app is locked, or null when it isn't (the PC keeps its own state, lock.rs). */

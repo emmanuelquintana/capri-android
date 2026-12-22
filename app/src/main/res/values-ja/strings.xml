@@ -1337,6 +1337,11 @@
     <string name="mail_alerts_how">Gmailなどのメールアプリから、重要そうなメール（緊急、支払い、コード、期限、予定）をCapriが知らせます。スマホの通知の送信者と件名だけを見ます。Googleへのログインは不要で、何も送信せず、メールの返信や送信は一切しません。オンにするまでオフです。</string>
     <string name="mail_alert_who">%1$sから重要なメールです。</string>
     <string name="mail_alert_full">%1$sから重要なメール：%2$s</string>
+    <string name="mail_reply_title">メールに返信</string>
+    <string name="mail_reply_sub">Capriは知らせた重要なメールへの返信を下書きし、メールアプリに用意しておきます。「はい」と言うか、自分で送信を押すまで送られません。オンにするまでオフです。</string>
+    <string name="mail_reply_ai_title">AIに返信を書かせる</string>
+    <string name="mail_reply_ai_sub">オンにした場合のみ、整えたコピー（送信者、件名、長い数字を除いた短い本文）をいつものAIに送って返信を書いてもらいます。オフなら何も端末の外に出ません。</string>
+    <string name="mail_reply_need_alerts">まず上のメール通知をオンにしてください。</string>
     <string name="missed_title">何を見逃した？</string>
     <string name="missed_how">Capriは届いた通知を（メモリ内のみ、ディスクには保存せず、銀行のものは除いて）覚えておき、「何を見逃した？」と聞くと、またはゲーム・試験・睡眠のあとに要約を教えるよ。要約は端末内で作り、大事なものを伝えるよ。通知へのアクセスが必要。</string>
     <string name="missed_ai">AIに要約させる</string>

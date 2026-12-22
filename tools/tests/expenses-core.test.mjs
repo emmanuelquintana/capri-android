@@ -1,7 +1,7 @@
 // «Gastos por voz»: lo que se entiende, las cuentas y lo que dice Capri (assets/android/expenses-core.js), en los 9 idiomas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parse, defaultCurrency, toNumber, amountIn, categoryOf, emptyBook, addItem, readBook, totals, since, addLine, askLine, money, catName, CATS } from '../../app/src/main/assets/android/expenses-core.js';
+import { parse, defaultCurrency, toNumber, amountIn, categoryOf, emptyBook, addItem, readBook, totals, since, addLine, askLine, money, catName, CATS, budgetState, budgetLine, warningsFor, RECUR_MARK } from '../../app/src/main/assets/android/expenses-core.js';
 
 const LANGS = ['es', 'en', 'fr', 'pt', 'ru', 'vi', 'ja', 'de', 'it'];
 const add = (t, own = 'MXN') => { const p = parse(t, own); return p?.kind === 'add' ? p : null; };
@@ -129,4 +129,106 @@ test('sus palabras existen en los 9 idiomas y se llenan', () => {
     for (const c of CATS) assert.ok(catName(l, c), `${l}.${c}`);
   }
   assert.equal(money(1200, 'MXN', 'es-MX'), '$1,200');
+});
+
+// ---- presupuestos por categoría (1.17.0): lo que se dice, el estado y los avisos
+const BUD = {
+  es: ['pon presupuesto de comida 3000', 'food', 3000], en: ['set a food budget of 3000', 'food', 3000], fr: ['budget nourriture 3000', 'food', 3000],
+  pt: ['orçamento de comida 3000', 'food', 3000], ru: ['бюджет на еду 3000', 'food', 3000], de: ['Budget Essen 3000', 'food', 3000], it: ['budget cibo 3000', 'food', 3000],
+};
+for (const l of Object.keys(BUD)) {
+  test(`presupuesto de comida en ${l}: «${BUD[l][0]}»`, () => {
+    assert.deepEqual(parse(BUD[l][0], 'MXN'), { kind: 'budget', cat: BUD[l][1], amount: BUD[l][2] });
+  });
+}
+test('presupuesto de transporte y de diversión, con el artículo que sea', () => {
+  assert.deepEqual(parse('mi presupuesto de transporte es 800', 'MXN'), { kind: 'budget', cat: 'transport', amount: 800 });
+  assert.deepEqual(parse('límite de diversión 500', 'MXN'), { kind: 'budget', cat: 'fun', amount: 500 });
+  assert.equal(parse('pon mi límite en 3000', 'MXN').kind, 'limit'); // sin categoría sigue siendo el límite de siempre
+});
+test('quitar un presupuesto, y pedir la lista de presupuestos', () => {
+  assert.deepEqual(parse('quita el presupuesto de comida', 'MXN'), { kind: 'nobudget', cat: 'food' });
+  assert.deepEqual(parse('quita mi límite de gastos', 'MXN'), { kind: 'nolimit' });
+  assert.deepEqual(parse('mis presupuestos', 'MXN'), { kind: 'budgets' });
+  assert.deepEqual(parse('cómo voy con mis presupuestos', 'MXN'), { kind: 'budgets' });
+  assert.deepEqual(parse('my budgets', 'MXN'), { kind: 'budgets' });
+});
+test('un libro viejo, sin presupuestos, sigue funcionando (budgets = {})', () => {
+  assert.deepEqual(emptyBook().budgets, {});
+  assert.deepEqual(readBook({ v: 1, currency: 'MXN', limit: 500, items: [] }).budgets, {});
+  assert.deepEqual(readBook({ v: 1, items: [], budgets: { food: 300, fun: -5, other: 'x', health: 0 } }).budgets, { food: 300 });
+  assert.equal(readBook('{"v":1,"items":[]}').limit, null);
+});
+test('el estado de cada presupuesto: 79 %, 80 %, 100 % y 101 %', () => {
+  const now = Date.now();
+  const at = (amount) => addItem({ ...emptyBook(), budgets: { food: 1000 } }, { amount, currency: 'MXN', cat: 'food' }, now);
+  const st = (amount) => budgetState(at(amount), 'MXN', now)[0];
+  assert.deepEqual(st(790), { cat: 'food', budget: 1000, used: 790, pct: 79, state: 'ok' });
+  assert.equal(st(800).state, 'near');
+  assert.equal(st(800).pct, 80);
+  assert.equal(st(1000).state, 'near');
+  assert.equal(st(1000).pct, 100);
+  assert.equal(st(1010).state, 'over');
+  assert.equal(st(1010).pct, 101);
+  assert.deepEqual(budgetState({ ...emptyBook(), budgets: {} }, 'MXN', now), []);
+});
+test('la lista de presupuestos: el que más se usa primero, y los que van al límite se marcan', () => {
+  const now = Date.now();
+  let b = { ...emptyBook(), budgets: { food: 1000, fun: 500, shopping: 800 } };
+  b = addItem(b, { amount: 950, currency: 'MXN', cat: 'food' }, now);
+  b = addItem(b, { amount: 100, currency: 'MXN', cat: 'fun' }, now);
+  const line = budgetLine('es', 'es-MX', b, 'MXN', now);
+  assert.match(line, /^Así vas con tus presupuestos: Comida \$950 de \$1,000 \(95%\), ojo; Diversión \$100 de \$500 \(20%\); Compras \$0 de \$800 \(0%\)\.$/);
+  assert.match(budgetLine('es', 'es-MX', emptyBook(), 'MXN', now), /Todavía no tienes presupuestos/);
+});
+test('el aviso del presupuesto: al pasar el 80 % (una vez), y al pasarse; y como mucho dos avisos', () => {
+  const now = Date.now();
+  let b = { ...emptyBook(), budgets: { food: 1000 } };
+  const eight = { amount: 850, currency: 'MXN', cat: 'food' };
+  b = addItem(b, eight, now);
+  assert.match(addLine('es', 'es-MX', b, 'MXN', eight, 0), /Ojo: ya vas en el 85% de tu presupuesto de comida\./);
+  const more = { amount: 200, currency: 'MXN', cat: 'food' };
+  b = addItem(b, more, now);
+  assert.match(addLine('es', 'es-MX', b, 'MXN', more, 850), /Ojo: ya te pasaste de tu presupuesto de comida \(\$1,000\)\./);
+  const small = { amount: 5, currency: 'MXN', cat: 'food' };
+  const b2 = addItem({ ...emptyBook(), budgets: { food: 1000 } }, { amount: 700, currency: 'MXN', cat: 'food' }, now);
+  assert.doesNotMatch(addLine('es', 'es-MX', addItem(b2, small, now), 'MXN', small, 700), /Ojo/, 'ya estaba en el 70 %: sin aviso');
+  const both = { ...emptyBook(), limit: 900, budgets: { food: 1000 } };
+  const one = { amount: 850, currency: 'MXN', cat: 'food' };
+  const warns = warningsFor('es', 'es-MX', addItem(both, one, now), 'MXN', one, 0);
+  assert.equal(warns.length, 2);
+  assert.match(warns[0], /límite/);
+  assert.match(warns[1], /presupuesto de comida/);
+  assert.doesNotMatch(addLine('es', 'es-MX', { ...emptyBook(), budgets: { food: 5000 } }, 'MXN', one, 0), /Ojo/);
+});
+test('el aviso de presupuesto solo cuenta lo de esta moneda y este mes', () => {
+  const now = Date.now();
+  const foreign = { amount: 900, currency: 'EUR', cat: 'food' };
+  const b = addItem({ ...emptyBook(), budgets: { food: 1000 } }, foreign, now);
+  assert.equal(warningsFor('es', 'es-MX', b, 'MXN', foreign, 0).length, 0);
+  const lastMonth = { amount: 900, currency: 'MXN', cat: 'food', t: new Date(new Date(now).getFullYear(), new Date(now).getMonth() - 1, 15).getTime() };
+  assert.equal(warningsFor('es', 'es-MX', addItem({ ...emptyBook(), budgets: { food: 1000 } }, lastMonth, lastMonth.t), 'MXN', lastMonth, 0).length, 0);
+});
+test('los presupuestos y sus avisos existen en los 9 idiomas y se llenan', () => {
+  const now = Date.now();
+  let b = { ...emptyBook(), limit: 500, budgets: { food: 1000, fun: 200 } };
+  const it = { amount: 850, currency: 'MXN', cat: 'food' };
+  b = addItem(b, it, now);
+  b = addItem(b, { amount: 300, currency: 'MXN', cat: 'fun' }, now);
+  const es = budgetLine('es', 'es', b, 'MXN', now);
+  const esEmpty = budgetLine('es', 'es', emptyBook(), 'MXN', now);
+  for (const l of LANGS) {
+    const lines = [budgetLine(l, l, b, 'MXN', now), budgetLine(l, l, emptyBook(), 'MXN', now), addLine(l, l, b, 'MXN', it, 0)];
+    for (const line of lines) { assert.ok(line.length > 8, l); assert.doesNotMatch(line, /\{\w+\}|undefined|NaN/, `${l}: ${line}`); }
+    if (l !== 'es') {
+      assert.notEqual(lines[0], es, `${l}: la lista sin traducir`);
+      assert.notEqual(lines[1], esEmpty, `${l}: el vacío sin traducir`);
+    }
+  }
+  assert.ok(RECUR_MARK.test('cada mes'));
+});
+test('un gasto que dice «pagos fijos» sigue siendo un gasto; un pago fijo por anotar no', () => {
+  assert.deepEqual(add('gasté 500 en pagos fijos'), { kind: 'add', amount: 500, currency: 'MXN', cat: 'bills' });
+  assert.equal(parse('apunta un pago fijo: renta 8000 el día 1', 'MXN'), null);
+  assert.equal(parse('Netflix cobra 199 cada mes', 'MXN'), null);
 });

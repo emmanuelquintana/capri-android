@@ -3,13 +3,16 @@
 // backup, no cloud copy, no server. The same file runs on the phone and on the PC.
 
 import { yesNo } from './phone-act-core.js';
-import { parse, readBook, emptyBook, addItem, addLine, askLine, defaultCurrency, money, words_, totals, catName } from './expenses-core.js';
+import { parse, readBook, emptyBook, addItem, addLine, warningsFor, askLine, budgetLine, defaultCurrency, money, words_, totals, catName } from './expenses-core.js';
 
 const KEY = 'capri.expenses';
 let pendingReset = 0; // until when a "¿borro todo?" waits for its "sí"
 
 const load = () => { try { return readBook(localStorage.getItem(KEY)); } catch { return emptyBook(); } };
 const save = (book) => { try { localStorage.setItem(KEY, JSON.stringify(book)); } catch { /* full or private: it is simply not kept */ } };
+/** The whole expense book (the page and bills.js read and write it through these). */
+export const loadBook = () => load();
+export const saveBook = (book) => save(book);
 const place = () => { try { return navigator.language || ''; } catch { return ''; } };
 const fill = (tpl, o) => tpl.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
 
@@ -30,7 +33,24 @@ export function addReceipt(item, lang) {
   const at = Number.isFinite(item.at) && item.at > 0 ? item.at : Date.now();
   const next = addItem(book, { amount: item.amount, currency: item.currency, cat: item.cat, shop: item.shop }, at);
   save(next);
-  return addLine(lang, locale, next, own, { amount: item.amount, currency: item.currency, cat: item.cat }, before);
+  return addLine(lang, locale, next, own, { amount: item.amount, currency: item.currency, cat: item.cat, t: at }, before);
+}
+
+/**
+ * A fixed payment that charged (bills.js, on its day or when you say you paid it): ONE item in the book, dated at noon of that day (or now, for today before noon).
+ * Returns the limit and budget warnings it causes ([] when none), which bills.js says after «Anoté tu pago de …».
+ */
+export function addFixed(bill, key, lang = 'es') {
+  const book = load();
+  const { own, locale } = bookFacts(lang);
+  const y = Math.floor(key / 10000), mo = Math.floor(key / 100) % 100, d = key % 100;
+  const noon = new Date(y, mo - 1, d, 12).getTime();
+  const at = Math.min(noon, Date.now()); // today's charge is counted now (the book leaves out the next hour's items)
+  const item = { amount: bill.amount, currency: bill.cur, cat: bill.cat, t: at };
+  const before = askLineTotal(book, own);
+  const next = addItem(book, { amount: item.amount, currency: item.currency, cat: item.cat, shop: bill.name }, at);
+  save(next);
+  return warningsFor(lang, locale, next, own, item, before);
 }
 
 /** What she does for an expense sentence, or null when it is anything else: { line, face }. Called from extraAsk (asks.js). */
@@ -86,6 +106,18 @@ function expenseTurn(text, lang) {
     case 'currency':
       save({ ...book, currency: want.currency });
       return { line: fill(s.currency, { cur: want.currency }), face: 'smug' };
+    case 'budget':
+      save({ ...book, budgets: { ...book.budgets, [want.cat]: want.amount } });
+      return { line: fill(s.budgetSet, { cat: catName(lang, want.cat), money: money(want.amount, own, locale) }), face: 'smug' };
+    case 'nobudget': {
+      if (!book.budgets?.[want.cat]) return { line: fill(s.budgetNone, { cat: catName(lang, want.cat) }), face: 'aside' };
+      const rest = { ...book.budgets };
+      delete rest[want.cat];
+      save({ ...book, budgets: rest });
+      return { line: fill(s.budgetOff, { cat: catName(lang, want.cat) }), face: 'smug' };
+    }
+    case 'budgets':
+      return { line: budgetLine(lang, locale, book, own), face: 'smug' };
     default:
       return null;
   }

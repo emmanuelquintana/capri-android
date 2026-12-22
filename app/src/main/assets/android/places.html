@@ -1,0 +1,52 @@
+<!doctype html>
+<html data-a11y-motion lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dónde dejé mis cosas</title>
+  <link rel="stylesheet" href="../capri/src/renderer/styles/capri.css">
+  <style>
+    :root { --m-green:#36ff7a; --m-cyan:#00f0ff; --m-pink:#ff2052; --m-panel:rgba(17,16,22,.94); }
+    html,body { margin:0; min-height:100%; background:#07060a; color:var(--paper); }
+    [hidden] { display:none !important; }
+    body { padding:18px 16px 90px; box-sizing:border-box; font-family:var(--font-display); background:repeating-linear-gradient(0deg,rgba(242,241,232,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 70% at 50% 0,rgba(54,255,122,.08),transparent 60%); }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+    header h1 { flex:1; margin:0; color:var(--m-green); font:700 20px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; }
+    button { font:inherit; color:inherit; cursor:pointer; }
+    button:focus-visible, input:focus-visible { outline:2px solid var(--m-cyan); outline-offset:2px; }
+    .btn { min-height:44px; min-width:44px; box-sizing:border-box; border:1px solid var(--m-cyan); background:var(--m-panel); padding:11px 14px; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); transition:opacity .15s ease; }
+    .btn.primary { color:#07060a; border-color:var(--m-green); background:var(--m-green); font-weight:700; }
+    .btn.danger { border-color:var(--m-pink); color:var(--m-pink); }
+    .lead,.card,#addBox { background:var(--m-panel); border:1px solid rgba(0,240,255,.35); padding:16px; margin:0 0 14px; }
+    .lead p,.card p { margin:8px 0; line-height:1.45; }
+    .card h2 { margin:0 0 6px; font:600 17px var(--font-display); color:var(--paper); overflow-wrap:anywhere; }
+    .tag { color:var(--m-cyan); font:600 11px var(--font-mono); letter-spacing:.16em; text-transform:uppercase; }
+    label { display:block; margin:10px 0 4px; color:var(--m-cyan); font:600 11px var(--font-mono); letter-spacing:.12em; text-transform:uppercase; }
+    input { width:100%; min-height:44px; box-sizing:border-box; background:#0d0c12; color:var(--paper); border:1px solid rgba(0,240,255,.35); padding:10px; font:inherit; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { display:flex; align-items:center; min-height:44px; box-sizing:border-box; border:1px solid rgba(54,255,122,.5); background:rgba(54,255,122,.06); padding:9px 12px; margin:0; line-height:1.3; }
+    .warn { color:#ffcf40; font-size:13px; min-height:1em; }
+    #notice { min-height:1.4em; color:var(--m-green); margin:0 0 12px; }
+    .muted { color:var(--paper-2,#cfcec5); opacity:.85; }
+    .editing { border-top:1px dashed rgba(0,240,255,.35); margin-top:12px; }
+    @media (prefers-reduced-motion: reduce) { .btn { transition:none; } }
+  </style>
+</head>
+<body>
+  <header><button id="back" class="btn" type="button">‹</button><h1 id="title"></h1></header>
+  <section class="lead"><div class="tag" id="kicker"></div><p id="intro"></p><p class="muted" id="how"></p><div class="actions"><button id="addToggle" class="btn primary" type="button" aria-expanded="false" aria-controls="addBox"></button></div></section>
+  <section id="searchBox" hidden><label for="search" id="searchLbl"></label><input id="search" type="search" autocomplete="off"></section>
+  <div id="notice" role="status"></div>
+  <section id="addBox" class="card" hidden>
+    <label for="addThing" id="addThingLbl"></label><input id="addThing" type="text" maxlength="80" autocomplete="off">
+    <label for="addWhere" id="addWhereLbl"></label><input id="addWhere" type="text" maxlength="80" autocomplete="off">
+    <div class="actions"><button id="addSave" class="btn primary" type="button"></button></div>
+  </section>
+  <section id="list"></section>
+  <p id="noMatch" class="muted" hidden></p>
+  <section id="examplesBox" hidden><div class="tag" id="examplesTitle"></div><div id="examples" class="chips" style="margin-top:10px"></div></section>
+  <script src="a11y.js"></script>
+  <script type="module" src="places-page.js"></script>
+</body>
+</html>

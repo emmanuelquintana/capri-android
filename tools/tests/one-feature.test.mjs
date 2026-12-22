@@ -1,18 +1,28 @@
 // One spoken phrase must make exactly ONE feature answer (routines, Pilot, call mode, expenses, images, phone link, «revísate»,
-// «qué me perdí», dictate, receipts, the daily brief, links, memory, repeating reminders). Each line asks every detector at once.
+// «qué me perdí», dictate, receipts, the daily brief, links, memory, repeating reminders, «contestar correos»). Each line asks every detector at once.
+// «qué me perdí», dictate, receipts, the daily brief, links, memory, repeating reminders, habits). Each line asks every detector at once.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const A = '../../app/src/main/assets/android/';
 const m = (n) => import(A + n + '.js');
-const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp] = await Promise.all(
-  ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core'].map(m));
+const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp, pl] = await Promise.all(
+  ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core', 'place-core'].map(m));
+const mr = await m('mail-reply-core');
+const ha = await m('habits-words');
+const lc = await m('lists-core');
+const bl = await m('bills-core');
+const cal = await m('calendar-core');
+const FIXED_NOW = new Date(2026, 11, 23, 10, 0).getTime();
 const { route } = await import('./route.mjs');
 
 const ROUTINES = [{ name: 'modo estudio', steps: ['abre spotify'] }, { name: 'study mode', steps: ['open spotify'] }];
+const HABITS = [{ id: 'w1', name: 'Agua', key: 'water', kind: 'count', goal: 8, unit: 'vasos', days: null, made: 0, log: {}, best: 0 }];
 const safe = (fn) => { try { return !!fn(); } catch { return false; } };
 const DETECT = {
   expenses: (t) => ex.parse(t),
+  places: (t) => pl.parse(t),
+  bills: (t) => bl.parse(t, 'MXN'), // (1.17.0) pagos fijos: «Netflix cobra 199 cada mes el día 5» (bills-core.js)
   routineCreate: (t) => ro.parseCreate(t),
   routineManage: (t) => ro.parseManage(t),
   routineRun: (t) => ro.matchRoutine(t, ROUTINES),
@@ -28,6 +38,10 @@ const DETECT = {
   pilot: (t) => pi.PILOT_ASK.test(t) || pi.PILOT_ON.test(t) || pi.PILOT_OFF.test(t),
   memory: (t) => me.understand(t),
   pageLink: (t) => pg.wantsLink(t),
+  mailReply: (t) => mr.MAIL_REPLY_ASK.test(t),
+  habits: (t) => ha.parse(t, HABITS, 'es'),
+  lists: (t) => lc.parse(t, 'es'),
+  agenda: (t) => cal.parse(t, { now: FIXED_NOW, lang: 'es' }),
   reminderExtras: (t) => { if (!/^(?:capri[, ]+)?(?:recu[eé]rda|remind|rappelle|lembra|erinnere|ricordami|напомни|nhắc|リマインド)/iu.test(t)) return false; const x = rp.parseExtras(t); return x && (x.rep || x.insist); },
 };
 const who = (t) => Object.keys(DETECT).filter((k) => safe(() => DETECT[k](t)));
@@ -47,6 +61,29 @@ const ONE = [
   ['piloto abre ajustes', 'pilot'],
   ['resume este enlace https://a.com', 'pageLink'],
   ['recuérdame tomar agua cada día a las 8', 'reminderExtras'],
+  ['guardé el pasaporte en el cajón', 'places'], ['¿dónde dejé las llaves?', 'places'], ['where did I put my passport', 'places'],
+  ['I left my keys under the plant', 'places'], ['qué cosas guardé', 'places'],
+  ['contesta ese correo', 'mailReply'], ['reply to that email', 'mailReply'], ['responde el correo de Ana que sí', 'mailReply'], ['contesta mi último mail', 'mailReply'],
+  ['tomé un vaso de agua', 'habits'], ['hice ejercicio', 'habits'], ['mis hábitos', 'habits'], ['i drank water', 'habits'],
+  ['agrega leche al súper', 'lists'], ['¿qué me falta?', 'lists'], ['add milk to the shopping list', 'lists'], ['apunta tortillas', 'lists'],
+  ['añade leche, huevos y pan a la lista', 'lists'], ['pon pan en mi lista de compras', 'lists'], ['ya compré la leche', 'lists'], ['tacha leche', 'lists'],
+  ['quita leche de la lista', 'lists'], ['limpia lo comprado', 'lists'], ['crea una lista de regalos', 'lists'], ['qué listas tengo', 'lists'],
+  ['lee mi lista de pendientes', 'lists'], ['got the milk', 'lists'], ['me falta leche', 'lists'],
+  ['pon presupuesto de comida 3000', 'expenses'], ['mis presupuestos', 'expenses'], ['quita el presupuesto de comida', 'expenses'], ['set a food budget of 3000', 'expenses'],
+  ['Netflix cobra 199 el día 5 de cada mes', 'bills'], ['pago de la luz 450 cada mes el 20', 'bills'], ['apunta un pago fijo: renta 8000 el día 1', 'bills'],
+  ['Spotify 129 cada mes', 'bills'], ['add a monthly payment Netflix 15 on the 5th', 'bills'], ['pay rent 800 on the 1st every month', 'bills'],
+  ['qué pagos fijos tengo', 'bills'], ['mis pagos fijos', 'bills'], ['cuándo cobran Netflix', 'bills'], ['quita el pago de Netflix', 'bills'],
+  ['já paguei a luz', 'bills'], ['ich habe den Strom bezahlt', 'bills'], ['j ai payé la lumière', 'bills'], ['Netflix kostet 199 jeden Monat am 5.', 'bills'], ['Netflix tính 199 mỗi tháng vào ngày 5', 'bills'],
+  ['ya pagué la luz', 'bills'], ['Netflix ahora cuesta 249', 'bills'], ['avísame 3 días antes de la renta', 'bills'], ['abre mis pagos fijos', 'bills'],
+  ['cuál es mi próximo pago', 'bills'], ['my fixed payments', 'bills'], ['what\'s due this week', 'bills'],
+  ['ponme dentista el jueves a las 5', 'agenda'], ['qué tengo mañana', 'agenda'], ['planea mi día', 'agenda'], ['cancela el dentista', 'agenda'],
+  ['agéndame una reunión el lunes a las 10', 'agenda'], ['what do I have on thursday', 'agenda'],
+  // (batch 3) the words several features share: agrega, quita, borra, ya pagué, guardé, qué tengo hoy
+  ['agrega leche al súper', 'lists'], ['quita la leche de la lista', 'lists'], ['borra la lista del súper', 'lists'], ['ya compré la leche', 'lists'], ['add milk to the shopping list', 'lists'],
+  ['borra el dentista', 'agenda'], ['delete the dentist', 'agenda'], ['qué tengo hoy', 'agenda'], ['what do I have today', 'agenda'],
+  ['ya pagué la luz', 'bills'], ['I paid the rent', 'bills'], ['mi renta es 5000 el día 1', 'bills'],
+  ['tomé un vaso de agua', 'habits'], ['quita el hábito de correr', 'habits'], 
+  ['I put the passport in the drawer', 'places'], ['borra la rutina modo estudio', 'routineManage'], ['guardé el recibo', 'receipt'],
 ];
 for (const [said, only] of ONE) {
   test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));
@@ -54,7 +91,8 @@ for (const [said, only] of ONE) {
 
 // ordinary commands never go to any of the 1.17 features
 const NONE = ['pon dulce soledad', 'qué hora es', 'llama a mamá', 'pon una alarma a las 7', 'apaga las luces', 'abre spotify', 'qué clima hace', 'dame las noticias',
-  'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody'];
+  'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody', 'ya lo hice', 'listo',
+  'recuérdame comprar leche', 'pon música en la lista de reproducción', 'apunta 120 en comida', 'me falta tiempo', 'quita la alarma', 'agrega una alarma a las 7', 'borra mi memoria de ayer', 'agrega dentista el jueves', 'agrega correr a mis hábitos']; // (they go to her AI, never to a list)
 for (const said of NONE) {
   test(`«${said}» no es de ninguna función nueva`, () => assert.deepEqual(who(said), []));
 }
@@ -66,7 +104,7 @@ test('la lista de comandos de siempre no la toma ninguna función nueva (salvo e
   assert.ok(rows.length > 100);
   const bad = [];
   for (const [, lang, said, kind] of rows) {
-    const got = who(said).filter((k) => !(kind === 'brief' && k === 'brief'));
+    const got = who(said).filter((k) => !(kind === 'brief' && k === 'brief') && !(kind === 'agenda' && k === 'agenda'));
     if (got.length) bad.push(`${lang}: ${said} → ${got.join(',')} (era ${kind})`);
   }
   assert.deepEqual(bad, []);

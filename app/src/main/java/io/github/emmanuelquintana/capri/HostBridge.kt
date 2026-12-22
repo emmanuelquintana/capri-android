@@ -128,12 +128,13 @@ class HostBridge(private val service: CapriService) {
         "pilot:state" -> BuildConfig.PILOT // (1.17.0) Pilot exists only in the APK, never in the Play build
         "control:do" -> obj(args).let { a ->
             val svc = ControlService.instance
-            if (svc == null) false else { svc.act(a.optString("what"), a.optString("text")); true }
+            // (1.17, «Responder correos») mail = true: the Send of a mail app (ControlService.sendMessage), never another app's
+            if (svc == null) false else { svc.act(a.optString("what"), a.optString("text"), a.optBoolean("mail")); true }
         }
         "control:settings" -> runCatching {
             service.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess
-        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines") PageActivity.open(service, it) }
+        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "places" || it == "habits" || it == "lists" || it == "bills" || it == "calendar") PageActivity.open(service, it) }
         // (1.11.0) her sleep mode (Sleep.kt): "Capri, modo sueño / despiértame a las 7", and its state
         "sleep:start" -> Sleep.start(service, obj(args).optLong("alarm", 0L)).let { true }
         "sleep:stop" -> Sleep.stop(service) ?: JSONObject.NULL
@@ -142,6 +143,9 @@ class HostBridge(private val service: CapriService) {
         "focus:state" -> JSONObject().put("on", Agenda.focusing(service))
         // (1.17) what on your calendar just ended, for her follow-up questions (initiative.js); empty without the calendar switch
         "agenda:recent" -> Agenda.recentEvents(service)
+        // (1.17.0) Mi agenda y «qué tengo mañana»: el calendario del teléfono entre dos horas, solo para leer (calendar.js)
+        "calendar:between" -> obj(args).let { Agenda.eventsBetween(service, it.optLong("from"), it.optLong("to")) }
+        "calendar:state" -> JSONObject().put("on", Agenda.calendarOn(service))
         // (Zen.kt) "Capri, modo zen / modo concentración / focus mode": her focus mode, by a time or until it's turned off
         "zen:start" -> Zen.start(service, obj(args).optInt("minutes", 0)).let { true }
         "zen:stop" -> Zen.stop(service) ?: JSONObject.NULL
@@ -153,6 +157,8 @@ class HostBridge(private val service: CapriService) {
         "chatlog:add" -> obj(args).let { ChatLog.add(service, it.optString("q"), it.optString("a"), it.optLong("at", System.currentTimeMillis()), it.optString("c"), it.optBoolean("p", false)) }
         // (1.16.0) Tu recap: a counter her page saw happen (voice commands, pats, songs); only the known ones (Recap.COUNTERS)
         "recap:bump" -> obj(args).let { Recap.count(service, it.optString("k")) }
+        // (1.17.0) your fixed payments (bills.js) mirrored for her warnings with the app closed (Bills.kt, Agenda.kt)
+        "bills:sync" -> Bills.sync(service, obj(args).optJSONArray("list")?.toString() ?: "[]")
         // (1.16.0) several conversations (Conversations.kt): which one is open and which exist, read by her page at start
         "conv:state" -> Conversations.state(service)
         // (1.17.0) «Capri, manda esto a mi compu»: pair, send, ask the PC for what it has for you, look for it on the Wi-Fi (Link.kt)
@@ -329,6 +335,12 @@ class HostBridge(private val service: CapriService) {
         "missed:state" -> NoticePolicy(service).let { JSONObject().put("on", it.missed).put("ai", it.missed && it.missedAi).put("allowed", CapriNotifications.allowed(service)) }
         "missed:get" -> if (NoticePolicy(service).missed) CapriNotifications.instance?.missed(obj(args).optLong("since")) ?: JSONArray() else JSONArray()
         "missed:clear" -> { CapriNotifications.instance?.clearMissed(); true }
+        // (1.17, «Responder correos») the last mail notices (kept in memory, never a bank's) and the draft in the mail app (Actions.composeMail)
+        "mail:state" -> NoticePolicy(service).let { JSONObject().put("supported", true).put("on", it.mail).put("reply", it.mailReply).put("ai", it.mailReply && it.mailReplyAi).put("allowed", CapriNotifications.allowed(service)).put("control", ControlService.instance != null) }
+        "mail:last" -> if (AppLock.isLocked(service) || !NoticePolicy(service).mailReply) JSONArray() else CapriNotifications.instance?.mailBox() ?: JSONArray()
+        "mail:compose" -> if (AppLock.isLocked(service)) "none" else obj(args).let { a ->
+            actions.composeMail(a.optString("to"), a.optString("subject"), a.optString("body"), a.optString("pkg").takeIf { p -> p.isNotEmpty() && p != "null" })
+        }
         "note:open" -> CapriNotifications.instance?.open(obj(args).optString("key")) ?: false
         "note:reply" -> obj(args).let { a -> CapriNotifications.instance?.reply(a.optString("who"), a.optString("text").take(1000)) } ?: JSONObject.NULL // (1.12.0)
 
