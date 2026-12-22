@@ -121,7 +121,7 @@ object Vault {
         if (!acceptable(new)) throw Account.Failed(R.string.vault_err_short)
         val hasKeys = Account.vaultGet(c) != null
         if (Account.privateOn(c)) Account.privateChange(c, old, new)
-        if (hasKeys) change(c, old, new) else remember(new)
+        if (hasKeys) change(c, old, new) else remember(c, new)
     }
 
     /** Erases the locked copy from the account and forgets the secret on this phone (unless the private account still needs it). The keys on this phone stay. Blocking. */
