@@ -32,6 +32,7 @@ ANIMS_DIR = os.path.join(ROOT, 'anims')
 ANIMS = {
     # (1.17) her new moments (poses.js): floating without gravity, giving orders to the screen, tapping the glass, a thumbs up
     'float': (4, 1, 5, True, 'stand'),
+    'talk~b': (4, 1, 6, True, 'stand'), # (1.17) a second way of talking (she mixes it with talk)
     'command': (4, 1, 6, True, 'stand'),
     'tap-glass': (4, 1, 4, True, 'stand'),
     'ok': (4, 1, 6, False, 'stand'),
