@@ -207,7 +207,7 @@ test('«qué tengo mañana» junta los tuyos y los del teléfono', async () => {
   assert.ok(chat.includes('Reunión') && chat.includes('Ir al banco'), chat);
 });
 test('«planea mi día» da el plan para el chat y una frase para decir', async () => {
-  reset([ev('p1', 'Clase', hour(NOW, 15), 90)]);
+  reset([ev('p1', 'Clase', NOW + 120000, 30)]); // a little ahead of now: a fixed 15:00 had already passed when CI ran in the evening
   const out = cal.calendarAsk('planea mi día', 'es');
   const chat = await out.later;
   const said = await out.say;
