@@ -1617,7 +1617,7 @@ class MainActivity : Activity() {
                 val shell = ui.card(Hud.LINE_STRONG)
                 val body = ui.col().apply { visibility = if (first) View.VISIBLE else View.GONE }
                 // (1.17 audit, Emma: «en todos lados debe haber colores, como en Ajustes») one icon and one colour per group
-                val gIcon = listOf("mic", "moon", "music", "pad", "phone", "globe", "heart", "eye").getOrElse(n - 1) { "spark" }
+                val gIcon = listOf("mic", "moon", "music", "home", "phone", "globe", "heart", "eye").getOrElse(n - 1) { "spark" }
                 val gColor = listOf(Hud.MANE, Hud.CYAN, Hud.GREEN, Hud.YELLOW, Hud.CYAN, Hud.GREEN, Hud.RED, Hud.GREEN).getOrElse(n - 1) { Hud.CYAN }
                 groupColor = gColor
                 val arrow = ui.text("›", 22f, gColor, ui.head).apply { rotation = if (first) 90f else 0f }
@@ -5171,8 +5171,8 @@ class MainActivity : Activity() {
         fun set(on: Boolean) {
             body.visibility = if (on) View.VISIBLE else View.GONE
             arrow.text = if (on) "▾" else "▸"
-            line?.maxLines = if (on) Int.MAX_VALUE else 2
-            line?.ellipsize = if (on) null else android.text.TextUtils.TruncateAt.END
+            line?.maxLines = Int.MAX_VALUE // (1.17 audit, Emma: descriptions cut with «…») the whole sentence, open or closed
+            line?.ellipsize = null
         }
         set(open)
         body.tag = Fold { set(true) }
@@ -5204,7 +5204,6 @@ class MainActivity : Activity() {
         if (line != null) {
             line.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12f)
             line.setTextColor(Hud.PAPER_2)
-            line.maxLines = 2 // (1.17 audit) two lines of how, never cut mid-word with «…»
             head.addView(line, ui.block(2))
         }
         val body = ui.col().apply { setPadding(0, ui.dpi(10), 0, ui.dpi(12)) }
@@ -5222,8 +5221,8 @@ class MainActivity : Activity() {
         fun look(on: Boolean) {
             card.background = if (on) ui.plate(accent) else null // (1.17 audit) closed: just a row inside its panel
             chevron.setTextColor(accent)
-            line?.maxLines = if (on) Int.MAX_VALUE else 2
-            line?.ellipsize = if (on) null else android.text.TextUtils.TruncateAt.END
+            line?.maxLines = Int.MAX_VALUE // (1.17 audit, Emma: descriptions cut with «…») the whole sentence, open or closed
+            line?.ellipsize = null
         }
         var shown = open
         fun set(on: Boolean, animate: Boolean) {
