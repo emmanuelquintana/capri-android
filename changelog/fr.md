@@ -25,6 +25,11 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **🛠️ Corrections**
 - **Spotify t’explique ce qui cloche :** si l’ID client n’est pas valide (32 lettres et chiffres) elle te le dit, et si Spotify ne termine pas la connexion elle rappelle que son tableau de bord développeur demande Premium.
 - **Ton compte ménage le quota :** une sauvegarde par heure au maximum, et une lecture ratée ne peut plus écraser ta copie dans le cloud.
+- **Seulement quand tu l’appelles :** un nouveau réglage pour que Capri reste cachée (ou juste ses yeux) et n’apparaisse que quand tu l’appelles.
+- **Ce que tu es pour elle :** choisis ami, meilleur ami, partenaire ou époux et elle te traite ainsi (optionnel).
+- Nouvelle personnalité **Détendue**.
+- Mode gamer : tu peux désactiver ses bulles pour ne que l’entendre.
+- Sans gravité fonctionne maintenant avec le mode gamer : elle reste où tu la poses.
 
 ## 1.16.9
 

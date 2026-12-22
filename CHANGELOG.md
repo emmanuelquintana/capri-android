@@ -26,6 +26,11 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **🛠️ Errores corregidos**
 - **Spotify te dice qué falla:** si el Client ID no es válido (son 32 letras y números), te lo explica, y si Spotify no termina de conectar te recuerda que su panel de desarrolladores pide Premium.
 - **Tu cuenta cuida el cupo:** se guarda como máximo una vez por hora y una lectura fallida ya no puede pisar tu copia en la nube.
+- **Solo cuando la llamas:** nuevo modo en Ajustes para que Capri se quede oculta (o solo sus ojos) y aparezca únicamente cuando la llamas o le pides algo.
+- **Qué eres para ella:** elige si eres su amigo, mejor amigo, pareja o esposo y te trata así (opcional).
+- Nueva personalidad **Relajada**.
+- Modo gamer: puedes apagar sus globos de diálogo para que solo la oigas.
+- Sin gravedad ya funciona junto con el modo gamer: se queda donde la pongas.
 
 ## 1.16.9
 

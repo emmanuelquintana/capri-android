@@ -25,6 +25,11 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **🛠️ Correções**
 - **O Spotify diz o que falha:** se o Client ID não for válido (32 letras e números) ela avisa, e se o Spotify não terminar de conectar lembra que o painel de desenvolvedores exige Premium.
 - **Sua conta poupa a cota:** salva no máximo uma vez por hora, e uma leitura que falha já não sobrescreve sua cópia na nuvem.
+- **Só quando você chama:** nova opção para a Capri ficar escondida (ou só os olhos) e aparecer apenas quando você a chama.
+- **O que você é para ela:** escolha amigo, melhor amigo, par ou cônjuge e ela te trata assim (opcional).
+- Nova personalidade **Tranquila**.
+- Modo gamer: dá para desligar os balões de fala e só ouvi-la.
+- Sem gravidade agora funciona junto com o modo gamer: ela fica onde você a colocar.
 
 ## 1.16.9
 

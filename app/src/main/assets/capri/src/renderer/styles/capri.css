@@ -135,6 +135,9 @@ body {
 
 /* ---------- transmission panel ---------- */
 
+/* gamer mode without her bubbles (gamerBubbles off): what she says is still said out loud, but not drawn */
+.panel.is-quiet { visibility: hidden !important; pointer-events: none !important; }
+
 .panel {
   --accent: var(--yellow); /* her badge, the main button, what you type */
   --frame: var(--yellow);  /* the outline round the plate and its tail */

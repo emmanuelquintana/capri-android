@@ -25,6 +25,11 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **🛠️ Bug fixes**
 - **Spotify tells you what’s wrong:** if the Client ID isn’t valid (32 letters and numbers) it says so, and if Spotify doesn’t finish connecting it reminds you its developer dashboard needs Premium.
 - **Your account saves the quota:** it saves at most once an hour, and a failed read can no longer overwrite your cloud copy.
+- **Only when you call her:** a new setting so Capri stays hidden (or just her eyes) and only shows up when you call her or ask for something.
+- **What you are to her:** pick friend, best friend, partner or spouse and she treats you that way (optional).
+- New **Relaxed** personality.
+- Gamer mode: you can turn off her speech bubbles so you only hear her.
+- No gravity now works together with gamer mode: she stays where you put her.
 
 ## 1.16.9
 

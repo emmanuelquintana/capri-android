@@ -25,6 +25,11 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **🛠️ Sửa lỗi**
 - **Spotify cho biết lỗi ở đâu:** nếu Client ID không hợp lệ (32 chữ cái và số) Capri sẽ nói rõ, và nếu Spotify không kết nối xong Capri nhắc rằng trang nhà phát triển cần Premium.
 - **Tài khoản tiết kiệm hạn mức:** lưu tối đa mỗi giờ một lần, và một lần đọc lỗi không còn ghi đè bản sao trên đám mây.
+- **Chỉ khi bạn gọi:** tùy chọn mới để Capri ẩn đi (hoặc chỉ còn đôi mắt) và chỉ xuất hiện khi bạn gọi.
+- **Bạn là gì với cô ấy:** chọn bạn, bạn thân, người yêu hoặc vợ/chồng và cô ấy sẽ đối xử như vậy (tùy chọn).
+- Tính cách mới **Thoải mái**.
+- Chế độ game: có thể tắt bong bóng thoại để chỉ nghe cô ấy.
+- «Không trọng lực» giờ hoạt động cùng chế độ game: cô ấy ở yên chỗ bạn đặt.
 
 ## 1.16.9
 

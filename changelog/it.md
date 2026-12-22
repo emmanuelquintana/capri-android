@@ -25,6 +25,11 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **🛠️ Correzioni**
 - **Spotify ti dice cosa non va:** se il Client ID non è valido (32 lettere e numeri) lo spiega, e se Spotify non completa la connessione ricorda che il pannello sviluppatori richiede Premium.
 - **Il tuo account risparmia la quota:** salva al massimo una volta l’ora, e una lettura fallita non può più sovrascrivere la tua copia nel cloud.
+- **Solo quando la chiami:** nuova opzione: Capri resta nascosta (o solo gli occhi) e compare solo quando la chiami.
+- **Cosa sei per lei:** scegli amico, migliore amico, partner o coniuge e lei ti tratta così (facoltativo).
+- Nuova personalità **Rilassata**.
+- Modalità gamer: puoi disattivare le sue nuvolette e sentirla soltanto.
+- Senza gravità ora funziona insieme alla modalità gamer: resta dove la metti.
 
 ## 1.16.9
 
