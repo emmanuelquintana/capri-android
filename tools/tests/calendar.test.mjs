@@ -208,9 +208,14 @@ test('«qué tengo mañana» junta los tuyos y los del teléfono', async () => {
 });
 test('«planea mi día» da el plan para el chat y una frase para decir', async () => {
   reset([ev('p1', 'Clase', hour(NOW, 15), 90)]);
-  const out = cal.calendarAsk('planea mi día', 'es');
-  const chat = await out.later;
-  const said = await out.say;
+  const realNow = Date.now;
+  Date.now = () => hour(NOW, 9); // her plan skips what already passed: at 9 am the 3 pm class is still ahead, whatever time the test runs
+  let chat, said;
+  try {
+    const out = cal.calendarAsk('planea mi día', 'es');
+    chat = await out.later;
+    said = await out.say;
+  } finally { Date.now = realNow; }
   assert.ok(chat.includes('Clase'), chat);
   assert.ok(typeof said === 'string' && said.length > 0, 'hay frase para voz');
 });
