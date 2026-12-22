@@ -295,7 +295,7 @@ export function ageText(lang, ts, now = Date.now()) {
   } catch { return ''; }
 }
 
-const IS = { es: ['está', 'están'], pt: ['está', 'estão'], fr: ['est', 'sont'], en: ['is', 'are'], it: ['è', 'sono'], de: ['ist', 'ist'], vi: ['nằm', 'nằm'] };
+const IS = { es: ['está', 'están'], pt: ['está', 'estão'], fr: ['est', 'sont'], en: ['is', 'are'], it: ['è', 'sono'], de: ['ist', 'ist'], vi: ['nằm', 'nằm'], ru: ['', ''], ja: ['', ''] };
 function isPlural(lang, what) {
   const words = normalize(what).split(' ').filter(Boolean);
   const head = words[words.length - 1] || '';
@@ -322,7 +322,7 @@ export function itemText(lang, it) {
   if (lang === 'ru') return `${it.what} — ${it.where}`;
   return `${it.what} ${it.where}`;
 }
-const NUM = { es: ['', '', 'dos', 'tres'], en: ['', '', 'two', 'three'], fr: ['', '', 'deux', 'trois'], pt: ['', '', 'dois', 'três'], de: ['', '', 'zwei', 'drei'], it: ['', '', 'due', 'tre'] };
+const NUM = { es: ['', '', 'dos', 'tres'], en: ['', '', 'two', 'three'], fr: ['', '', 'deux', 'trois'], pt: ['', '', 'dois', 'três'], de: ['', '', 'zwei', 'drei'], it: ['', '', 'due', 'tre'], ru: ['', '', 'две', 'три'], vi: ['', '', 'hai', 'ba'], ja: ['', '', '2', '3'] };
 export const countWord = (lang, n) => NUM[lang]?.[n] || String(n);
 
 const S = {
