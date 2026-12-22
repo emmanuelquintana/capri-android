@@ -1275,6 +1275,11 @@
     <string name="conv_delete_ask">Удалить «%1$s»? Всё, что в нём сказано, и то, что она помнит из него, будет стёрто. Это нельзя отменить.</string>
     <string name="conv_save">Сохранить</string>
     <string name="conv_busy">Сначала дождись её ответа.</string>
+    <string name="perm_bank_title">Уступать место банковским приложениям</string>
+    <string name="perm_bank_why">Банки вроде Nu не открываются, если у приложения включены «Специальные возможности» или доступ к уведомлениям. Я отключаю их, пока открыт банк, и включаю снова, когда ты выходишь, так что удалять меня не нужно. Без компьютера: используется бесплатное приложение Shizuku, запускаемое с телефона через «Отладку по Wi-Fi». Нужен «Доступ к данным об использовании».</string>
+    <string name="perm_bank_install">Установи Shizuku (бесплатно), запусти его через «Отладку по Wi-Fi» по его шагам, вернись и нажми снова.</string>
+    <string name="perm_bank_start">Открой Shizuku и запусти его («Запуск через беспроводную отладку»), затем вернись и нажми снова.</string>
+    <string name="perm_bank_ask">Прими запрос Shizuku. Если ничего не изменилось, нажми снова.</string>
     <string name="player_ytm_signin">Войти через Google</string>
     <string name="player_ytm_manual">Или подключите со своим Google Client ID (вручную):</string>
     <string name="player_ytm_signed">YouTube Music подключён</string>

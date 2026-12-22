@@ -91,6 +91,9 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         webView = web
         if (Skins.newBuild(context, "overlay", false)) web.clearCache(true) // (1.13.11) a new build: no old page kept from the last one
         web.setBackgroundColor(Color.TRANSPARENT)
+        // (1.17, accesibilidad) her floating page is a picture over other apps: a screen reader skips it (it would otherwise
+        // read her sprite's page over every app); it listens again only while she takes the keyboard (setFocusable)
+        web.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         // (1.9.0) no layer of its own: on a screen-sized window that was a whole extra copy of the screen
         // in the GPU's memory, redrawn at every frame of hers. Short of that memory, some phones stopped
         // drawing parts of her page (grey boxes where her panel and she were) and its renderer was
@@ -293,6 +296,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         val alt = WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM
         p.flags = if (on) p.flags and touch.inv() and focus.inv() and alt.inv() else p.flags or touch or focus or alt
         typing = on
+        web.importantForAccessibility = if (on) View.IMPORTANT_FOR_ACCESSIBILITY_AUTO else View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         wm.updateViewLayout(web, p)
         pads.reapply()
         if (on) web.requestFocus()
@@ -528,6 +532,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         private fun add() {
             val v = View(context)
             v.setOnTouchListener { pad, ev -> forward(pad, ev) }
+            v.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO // (1.17) touch pads, nothing for a screen reader to land on
             val p = baseParams(1, 1).apply {
                 flags = flags or WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
             }

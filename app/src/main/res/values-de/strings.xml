@@ -1257,6 +1257,11 @@
     <string name="conv_delete_ask">„%1$s“ löschen? Alles, was darin gesagt wurde, und was sie sich dazu merkt, wird gelöscht. Das lässt sich nicht rückgängig machen.</string>
     <string name="conv_save">Speichern</string>
     <string name="conv_busy">Warte erst auf ihre Antwort.</string>
+    <string name="perm_bank_title">Bankingapps nicht stören</string>
+    <string name="perm_bank_why">Banken wie Nu öffnen sich nicht, wenn eine App Bedienungshilfen oder Benachrichtigungszugriff hat. Damit schalte ich das aus, solange deine Bank offen ist, und danach wieder ein – du musst mich nie deinstallieren. Ohne Computer: nutzt die kostenlose App Shizuku, gestartet vom Handy über Androids „Kabelloses Debugging“. Braucht „Nutzungszugriff“.</string>
+    <string name="perm_bank_install">Installiere Shizuku (kostenlos), starte es mit „Kabelloses Debugging“ nach seinen Schritten, komm zurück und tippe erneut.</string>
+    <string name="perm_bank_start">Öffne Shizuku und starte es („Über kabelloses Debugging starten“), komm zurück und tippe erneut.</string>
+    <string name="perm_bank_ask">Bestätige die Shizuku-Abfrage. Ändert sich nichts, tippe erneut.</string>
     <string name="player_ytm_signin">Mit Google anmelden</string>
     <string name="player_ytm_manual">Oder mit deiner eigenen Google-Client-ID verbinden (manuell):</string>
     <string name="player_ytm_signed">YouTube Music verbunden</string>

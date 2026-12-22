@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **Mais acessível:** os botões têm nome para leitores de tela (TalkBack), os interruptores dizem seu nome e se estão ligados, e as telas da Capri respeitam o tamanho do texto e «remover animações» do seu celular. A lista de widgets também ficou menor: Capri, Seu dia e Pomodoro; os que você já colocou continuam funcionando.
 - **Cobalto, um novo RPG cyberpunk** em Jogos: guie a Capri por 5 andares de neon, escolha seus golpes (corte, hack, escudo, sobrecarga) vendo o que cada inimigo prepara, melhore a Capri entre os andares e derrote o ORÁCULO-0. Com música própria.
 - **Modo chamada:** diga «Capri, me liga» e conversem como numa chamada de verdade: ela escuta sem parar, toma a iniciativa quando você fica quieto, não repete as mesmas frases e você desliga com «desliga» ou «tchau».
 - **«Capri, verifique-se»:** ela testa o microfone, as permissões, a internet e a IA, diz em palavras simples o que falha e corrige com o seu «sim». Também há o botão «Verificar a Capri» no Início.

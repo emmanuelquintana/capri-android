@@ -50,6 +50,9 @@ class Ui(private val a: Activity) {
         textSize = size
         setTextColor(color)
         typeface = face
+        // (1.17, accesibilidad) a row's «›» / «▸» / «▾» is decoration (the row itself is the button): a screen reader would say
+        // «right-pointing angle quotation mark» after every setting
+        if (t.length == 1 && t[0] in "›▸▾‹") importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
 
     /** A line icon as a drawable, for a text view's compound drawable or an ImageSpan (the glyphs that were icons). */
@@ -71,6 +74,12 @@ class Ui(private val a: Activity) {
      * a compound drawable with no text sits at the left edge of a fixed-size box.
      */
     class IconBox(c: Activity) : TextView(c) {
+        // (1.17, accesibilidad) an icon with no text is read as a button (its name is the contentDescription each one sets)
+        override fun onInitializeAccessibilityNodeInfo(info: android.view.accessibility.AccessibilityNodeInfo) {
+            super.onInitializeAccessibilityNodeInfo(info)
+            if (isClickable) info.className = android.widget.Button::class.java.name
+        }
+
         override fun onDraw(canvas: Canvas) {
             val icon = compoundDrawables[0] ?: return
             val w = icon.intrinsicWidth
@@ -124,6 +133,13 @@ class Ui(private val a: Activity) {
             }
         }
         minimumHeight = dpi(if (kind == Kind.MAIN) 52 else 44) // (1.17) a thumb-sized target, even the small outlined ones
+        // (1.17, accesibilidad) a screen reader says "button" (it is a text view that draws like one)
+        accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = android.widget.Button::class.java.name
+            }
+        }
         setOnClickListener { onTap() }
         press(this) // (1.16) every HUD button sinks a little under the finger
     }
