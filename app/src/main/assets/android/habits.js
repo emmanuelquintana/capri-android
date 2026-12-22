@@ -17,6 +17,7 @@ export const TEMPLATE_TEXT = {
   reading: { name: { es: 'Lectura', en: 'Reading', fr: 'Lecture', pt: 'Leitura', ru: 'Чтение', vi: 'Đọc sách', ja: '読書', de: 'Lesen', it: 'Lettura' }, unit: {} },
 };
 // the two short answers to a «no» that the words file does not have (asked to delete, or to add a template)
+const SEEN_KEY = 'capri.habits.seen'; // notification taps already counted
 const CONFIRM = {
   kept: { es: 'Vale, lo dejo.', en: 'Okay, I’ll keep it.', fr: 'D’accord, je le garde.', pt: 'Certo, eu deixo.', ru: 'Ладно, оставлю.', vi: 'Được, mình giữ nó.', ja: 'うん、そのままにしておくね。', de: 'Okay, ich behalte es.', it: 'Va bene, lo tengo.' },
   skipped: { es: 'Vale, no lo creo.', en: 'Okay, I won’t make it.', fr: 'D’accord, je ne le crée pas.', pt: 'Certo, não vou criar.', ru: 'Ладно, не буду создавать.', vi: 'Được, mình không tạo nữa.', ja: 'うん、作らないでおくね。', de: 'Okay, ich lege es nicht an.', it: 'Va bene, non lo creo.' },
@@ -155,6 +156,26 @@ export function habits({ lang }) {
       const line = lineLog(L(), h, after, now);
       try { window.dev?.panel?.say({ kind: 'info', face, line, hold: 5000 }); } catch { /* no panel here: the line is only returned */ }
       return line;
+    },
+
+    /**
+     * «Ya lo hice» tapped on the notification (Agenda.kt cannot touch this page's storage): it leaves { h: habit id, k: unique key }
+     * in the config's `habitsDone`. Each key counts once, ever (the last 60 are remembered), then the list is emptied via `clear`.
+     */
+    drain(list, clear) {
+      if (!Array.isArray(list) || !list.length) return 0;
+      let seen = [];
+      try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); if (!Array.isArray(seen)) seen = []; } catch { seen = []; }
+      let n = 0;
+      for (const e of list) {
+        const key = String(e?.k || '');
+        if (!key || seen.includes(key)) continue;
+        seen.push(key);
+        if (this.logFromReminder(String(e.h))) n++;
+      }
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen.slice(-60))); } catch { /* full: the config list is still emptied */ }
+      try { clear?.(); } catch { /* the next config tells her again; the keys keep it from counting twice */ }
+      return n;
     },
 
     /** Does a reminder's text name one of your habits (by its name, or a sentence that logs it)? The habit, or null. */

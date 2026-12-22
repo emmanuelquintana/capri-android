@@ -599,6 +599,12 @@ object Agenda {
             val r = list.optJSONObject(i) ?: continue
             if (r.optString("id") != id) { out.put(r); continue }
             changed = true
+            // (1.17) a reminder of a habit: her page counts it once (habits.js drain), as the voice «ya lo hice» does
+            r.optString("habit").takeIf { it.isNotEmpty() }?.let { h ->
+                val k = "$id:${r.optLong("due0", r.optLong("at"))}"
+                val done = cfg.optJSONArray("habitsDone") ?: JSONArray().also { cfg.put("habitsDone", it) }
+                if ((0 until done.length()).none { done.optJSONObject(it)?.optString("k") == k }) done.put(JSONObject().put("h", h).put("k", k))
+            }
             val rep = r.optJSONObject("rep") ?: continue // a one-time reminder: gone
             val next = repeatAfter(rep, r.optLong("due0", r.optLong("at")), now) ?: continue
             out.put(r.put("at", next).put("due0", next).put("nags", 0))
