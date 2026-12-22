@@ -71,6 +71,7 @@ import { appChat } from './appchat.js';
 import { callMode } from './callmode.js'; // (1.17) modo llamada
 import { sleepMode } from './sleep.js';
 import { missedMode } from './missed.js';
+import { dictateMode } from './dictate.js'; // (1.17.0) «dicta un mensaje»: she gives it back well written
 import { zenMode } from './zen.js';
 import { reactMode } from './reactmode.js';
 import { neuroDances } from './neuro.js';
@@ -2482,6 +2483,7 @@ ready.then(() => {
     // 1.11.0
     appChat({ lang: () => resolveLang(cfg.lang) }); // her chat inside the app (its Chat tab)
     window.dev.sleep = sleepMode({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // she sleeps with you (Sleep.kt)
+    window.dev.dictate = dictateMode({ lang: () => resolveLang(cfg.lang) }); // «Dictar y pulir» (1.17)
     window.dev.missed = missedMode({ lang: () => resolveLang(cfg.lang) }); // «¿qué me perdí?» (1.17, optional)
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
     window.dev.routines = routines({ lang: () => resolveLang(cfg.lang), run: routineStep, knows: routineKnows, openPage: () => send('page:open', { page: 'routines' }) }); // (1.17.0) «Capri, modo estudio»: your steps, one after another

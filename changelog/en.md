@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Dictate and polish:** say “Capri, dictate a message” and talk calmly (it waits through long pauses): she gives it back well written, in your language and your way of talking, without inventing anything. Change it with buttons or your voice: “as is”, “more formal”, “shorter”, “friendlier”, “remove the last part”, “keep dictating”. Copy it, share it, or say “send it to Ana on WhatsApp” (she asks before sending). What you dictate isn’t saved and is never taken as a command. With no AI connected she just tidies it and tells you.
 - **Cobalt, a new cyberpunk RPG** in Games: guide Capri up 5 neon floors, pick your moves (slash, hack, shield, surge) by seeing what each enemy is preparing, upgrade Capri between floors and take down ORACLE-0. With its own music.
 - **Call mode:** say "Capri, call me" and talk like on a real call: she keeps listening, takes the initiative when you go quiet, never repeats the same lines, and you hang up with "hang up" or "bye".
 - **"Capri, check yourself":** she tests her microphone, permissions, internet and AI, tells you in plain words what's wrong and fixes it with your "yes". There is also a "Check Capri" button on Home.

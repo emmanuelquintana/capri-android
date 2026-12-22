@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Dicter et peaufiner :** dis « Capri, dicte un message » et parle tranquillement (elle attend pendant les longues pauses) : elle te le rend bien écrit, dans ta langue et à ta façon de parler, sans rien inventer. Change-le avec les boutons ou la voix : « tel quel », « plus formel », « plus court », « plus amical », « retire la fin », « continue ». Copie-le, partage-le ou dis « envoie-le à Ana sur WhatsApp » (elle demande avant d’envoyer). Ce que tu dictes n’est pas enregistré et n’est jamais pris pour une commande. Sans IA connectée, elle le range simplement et te le dit.
 - **Cobalt, un nouveau RPG cyberpunk** dans Jeux : guide Capri sur 5 étages de néon, choisis tes coups (entaille, piratage, bouclier, surcharge) en voyant ce que prépare chaque ennemi, améliore Capri entre les étages et bats ORACLE-0. Avec sa propre musique.
 - **Mode appel :** dis « Capri, appelle-moi » et parlez comme lors d'un vrai appel : elle écoute en continu, prend l'initiative quand tu te tais, ne répète pas les mêmes phrases, et tu raccroches avec « raccroche » ou « au revoir ».
 - **« Capri, vérifie-toi » :** elle teste son micro, ses autorisations, internet et son IA, te dit simplement ce qui ne va pas et le répare avec ton « oui ». Il y a aussi un bouton « Vérifier Capri » sur l’accueil.

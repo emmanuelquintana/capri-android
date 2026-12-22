@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Đọc và trau chuốt tin nhắn:** nói «Capri, đọc cho mình viết» và cứ thong thả nói (cô ấy chờ cả khi bạn ngừng lâu): cô ấy trả lại tin nhắn viết gọn, đúng ngôn ngữ và cách nói của bạn, không bịa gì thêm. Đổi bằng nút hoặc giọng nói: «nguyên văn», «trang trọng hơn», «ngắn hơn», «thân thiện hơn», «bỏ phần cuối», «nói tiếp». Sao chép, chia sẻ hoặc nói «gửi cho Ana qua WhatsApp» (cô ấy hỏi trước khi gửi). Điều bạn đọc không được lưu và không bao giờ bị coi là lệnh. Chưa nối AI thì cô ấy chỉ sắp xếp lại và cho bạn biết.
 - **Cobalt, RPG cyberpunk mới** trong Trò chơi: dẫn Capri qua 5 tầng neon, chọn đòn (chém, hack, khiên, quá tải) khi thấy địch đang chuẩn bị gì, nâng cấp Capri giữa các tầng và hạ gục ORACLE-0. Có nhạc riêng.
 - **Chế độ cuộc gọi:** nói «Capri, gọi cho tôi» và trò chuyện như một cuộc gọi thật: cô ấy nghe liên tục, chủ động khi bạn im lặng, không lặp lại cùng một câu và bạn cúp máy bằng «cúp máy» hoặc «tạm biệt».
 - **«Capri, tự kiểm tra»:** cô ấy thử micro, quyền, internet và AI, nói bằng lời đơn giản điều gì đang lỗi và sửa khi bạn nói «có». Cũng có nút «Kiểm tra Capri» ở Trang chủ.

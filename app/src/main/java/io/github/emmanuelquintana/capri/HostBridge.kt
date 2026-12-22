@@ -77,6 +77,23 @@ class HostBridge(private val service: CapriService) {
         return text.trim()
     }
 
+    /** (1.17, «Dictar y pulir») The polished message on the clipboard, only when you tap Copy or say «copia». */
+    private fun clipboardWrite(text: String): Boolean {
+        if (text.isBlank() || text.length > 20_000) return false
+        val latch = java.util.concurrent.CountDownLatch(1)
+        var ok = false
+        android.os.Handler(service.mainLooper).post {
+            runCatching {
+                service.getSystemService(android.content.ClipboardManager::class.java)
+                    ?.setPrimaryClip(android.content.ClipData.newPlainText("Capri", text))
+                ok = true
+            }.onFailure { log.add("W", "clipboard: ${it.message}") }
+            latch.countDown()
+        }
+        latch.await(3, java.util.concurrent.TimeUnit.SECONDS)
+        return ok
+    }
+
     private fun handle(method: String, args: Any?): Any? = when (method) {
         // her settings and her memory (config.js, main.js)
         // (1.12.2, Emma: "de la nada seleccionó el inglés") her language is always the app's (Ajustes › Idioma):
@@ -141,6 +158,7 @@ class HostBridge(private val service: CapriService) {
         "keys:open" -> store.open(obj(args).optString("value"))
         // "Pegar" for her key box: what you copied (Android lets her read it while you type in her panel)
         "clipboard:read" -> clipboard()
+        "clipboard:write" -> clipboardWrite(obj(args).optString("text"))
         "device:info" -> actions.deviceInfo()
         // (1.17.0) «Capri, revísate»: what she sees in herself (Doctor.kt), and one small fix from a closed list
         "doctor:facts" -> Doctor.facts(service)
@@ -174,6 +192,8 @@ class HostBridge(private val service: CapriService) {
         "voice:off" -> Ears.setEnabled(service, false)
         // (1.17) modo llamada: «llámame» / «cuelga» start and end the live conversation (callmode.js); Ears decides if the mic is free
         "voice:call" -> { Ears.setConversation(service, obj(args).optBoolean("on")); Ears.conversation }
+        // (1.17) «Dictar y pulir» (dictate.js): the mic open for a long message, her page keeps what it hears to itself
+        "voice:dictate" -> Ears.setDictating(service, obj(args).optBoolean("on"))
         "voice:sound" -> service.ears?.sound()
 
         // her look at your screen (Eyes.kt): one picture, live on or off, how much it changed

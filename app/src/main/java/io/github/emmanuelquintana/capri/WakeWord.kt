@@ -267,7 +267,8 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
                 hush = if (sound) 0 else hush + 1
                 val now = android.os.SystemClock.elapsedRealtime()
                 val complete = fragments.isNotEmpty() && Ears.namedIn(fragments.toString()) && fragments.trim().split(Regex("\\s+")).size >= 4
-                if (hush > (if (complete) quickPause else endPause) || (start > 0 && now - start > 18_000)) {
+                // (1.17, «Dictar y pulir») dictating: 4 s of quiet end a piece, and a piece may last a minute; dictate.js joins the pieces
+                if (hush > (if (Ears.dictating) 40 else if (complete) quickPause else endPause) || (start > 0 && now - start > (if (Ears.dictating) 60_000 else 18_000))) {
                     if (feeding) collect(JSONObject(rec.finalResult))
                     feeding = false
                     deliver()

@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Detta e rifinisci:** di’ «Capri, detta un messaggio» e parla con calma (aspetta anche nelle pause lunghe): te lo restituisce ben scritto, nella tua lingua e col tuo modo di parlare, senza inventare nulla. Cambialo con i pulsanti o con la voce: «così com’è», «più formale», «più corto», «più amichevole», «togli l’ultima parte», «continua». Copialo, condividilo o di’ «mandalo ad Ana su WhatsApp» (chiede prima di inviare). Ciò che detti non viene salvato né preso come comando. Senza IA collegata lo mette solo in ordine e te lo dice.
 - **Cobalto, un nuovo RPG cyberpunk** nei Giochi: guida Capri per 5 piani di neon, scegli le mosse (fendente, hack, scudo, sovraccarico) vedendo cosa prepara ogni nemico, potenzia Capri tra i piani e sconfiggi ORACOLO-0. Con musica propria.
 - **Modalità chiamata:** di' «Capri, chiamami» e parlate come in una vera chiamata: ascolta di continuo, prende l'iniziativa quando taci, non ripete le stesse frasi e chiudi con «riaggancia» o «ciao».
 - **«Capri, controllati»:** lei prova microfono, permessi, internet e IA, ti dice in parole semplici cosa non va e lo sistema con il tuo «sì». C’è anche il pulsante «Controlla Capri» nella Home.

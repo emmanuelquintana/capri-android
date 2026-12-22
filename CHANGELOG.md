@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Dictar y pulir:** di «Capri, dicta un mensaje» y habla con calma (aguanta pausas largas): te lo devuelve bien escrito, en tu idioma y con tu forma de hablar, sin inventar nada. Cámbialo con botones o con la voz: «tal cual», «más formal», «más corto», «más amigable», «quita lo último», «sigue dictando». Cópialo, compártelo o di «mándaselo a Ana por WhatsApp» (te pregunta antes de enviar). Lo que dictas no se guarda ni se toma como orden. Sin IA conectada te lo deja ordenado y te lo dice.
 - **Cobalto, un RPG cyberpunk nuevo** en Juegos: guía a Capri por 5 pisos de neón, elige tus ataques (corte, hackeo, escudo, sobrecarga) viendo qué prepara cada enemigo, mejora a Capri entre pisos y vence a ORÁCULO-0. Con música propia.
 - **Modo llamada:** di «Capri, llámame» y hablan como en una llamada real: te escucha sin parar, tiene iniciativa cuando te quedas callado, no repite las mismas frases y la cuelgas con «cuelga» o «adiós».
 - **«Capri, revísate»:** ella prueba su micrófono, sus permisos, el internet y su IA, te dice en palabras simples qué falla y lo arregla con tu «sí». También tienes el botón «Revisar a Capri» en Inicio.
