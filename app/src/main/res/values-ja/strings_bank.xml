@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="perm_bank_title">銀行アプリのじゃまをしない</string>
-    <string name="perm_bank_why">Nuなどの銀行は、アプリのユーザー補助や通知へのアクセスがオンだと開けません。銀行アプリを開いている間はそれらをオフにして、閉じたらオンに戻すので、私をアンインストールする必要はありません。パソコンは不要で、無料のShizukuアプリをスマホから「ワイヤレスデバッグ」で起動して使います。「使用状況へのアクセス」が必要です。</string>
-    <string name="perm_bank_install">Shizukuを（無料）インストールし、手順に沿って「ワイヤレスデバッグ」で起動してから、ここに戻ってもう一度タップしてください。</string>
-    <string name="perm_bank_start">Shizukuを開いて起動（「ワイヤレスデバッグで開始」）し、戻ってもう一度タップしてください。</string>
-    <string name="perm_bank_ask">Shizukuの確認を許可してください。変わらなければ、もう一度タップしてください。</string>
-</resources>

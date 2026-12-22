@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="perm_bank_title">Tránh đường cho ứng dụng ngân hàng</string>
-    <string name="perm_bank_why">Các ngân hàng như Nu không chịu mở nếu một ứng dụng đang bật Trợ năng hoặc quyền truy cập thông báo. Mình sẽ tắt chúng khi ngân hàng của bạn đang mở và bật lại khi bạn thoát, nên bạn không cần gỡ mình. Không cần máy tính: dùng ứng dụng Shizuku miễn phí, khởi động từ điện thoại bằng “Gỡ lỗi không dây” của Android. Cần “Quyền truy cập sử dụng”.</string>
-    <string name="perm_bank_install">Cài Shizuku (miễn phí), khởi động bằng “Gỡ lỗi không dây” theo các bước của nó, rồi quay lại và chạm vào đây.</string>
-    <string name="perm_bank_start">Mở Shizuku và khởi động (“Bắt đầu qua gỡ lỗi không dây”), rồi quay lại và chạm lần nữa.</string>
-    <string name="perm_bank_ask">Chấp nhận thông báo của Shizuku. Nếu không có gì thay đổi, chạm lại.</string>
-</resources>
