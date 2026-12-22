@@ -7,6 +7,8 @@ import { applyPageMotion } from './motion-page.js';
 
 import './icons.js';
 import { rival, record } from './brain.js';
+import { rpgGame } from './rpg.js';
+import { RPG_TEXT } from './rpg-text.js';
 import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games-core.js';
 
 applyPageMotion();
@@ -949,6 +951,7 @@ const GAMES = [
   { id: 'gifts', icon: 'gift', how: 'giftsHow', run: giftCatch },
   { id: 'merge', icon: 'quad', how: 'mergeHow', run: mergeGame },
   { id: 'dice', icon: 'die', how: 'diceHow', run: diceRace },
+  { id: 'rpg', icon: 'blade', how: 'rpgHow', run: (box) => rpgGame(box, rpgHelpers()) },
   { id: 'hack', icon: 'brackets', how: 'hackHow', run: hackGame },
   { id: 'snake', icon: 'wave', how: 'snakeHow', run: snakeGame },
   { id: 'lights', icon: 'sun', how: 'lightsHow', run: lightsGame },
@@ -962,12 +965,12 @@ const GAMES = [
 // (1.16.0, Emma: "agrupa los minijuegos") the menu's sections, in order; every game of GAMES is in one.
 // Each section folds on a tap (kept on this device); NEW_GAMES carry the NUEVO mark (this version).
 const GROUPS = [
-  { id: 'strategy', title: 'grpStrategy', ids: ['chess', 'c4', 'ttt', 'cards', 'merge'] },
+  { id: 'strategy', title: 'grpStrategy', ids: ['rpg', 'chess', 'c4', 'ttt', 'cards', 'merge'] },
   { id: 'arcade', title: 'grpArcade', ids: ['pong', 'snake', 'tetris', 'pinball', 'breakout', 'flap', 'gifts'] },
   { id: 'mind', title: 'grpMind', ids: ['mines', 'memo', 'simon', 'guess', 'hack', 'lights', 'sudoku', 'hangman'] },
   { id: 'quick', title: 'grpQuick', ids: ['rps', 'dice', 'react', 'hilo'] },
 ];
-const NEW_GAMES = new Set(['hangman', 'tetris', 'pinball', 'breakout', 'flap', 'sudoku']);
+const NEW_GAMES = new Set(['rpg']);
 const FOLDED_KEY = 'capri.games.folded';
 let folded = (() => { try { return JSON.parse(localStorage.getItem(FOLDED_KEY) || '[]'); } catch { return []; } })();
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
@@ -977,6 +980,12 @@ let current = null;
 let stopGame = null; // a game with its own loop leaves this to stop it
 let brain = null; // her, as your rival in the game that's open (brain.js)
 const halt = () => { try { stopGame?.(); } catch {} stopGame = null; brain?.stop(); brain = null; };
+
+// (1.17) what Cobalto (rpg.js) borrows from this page
+const rpgHelpers = () => ({
+  el, iconSpan, buzz, say, fill, pick, level, lang, FACES, played, stillMotion,
+  setStop: (fn) => { stopGame = fn; },
+});
 
 function menu() {
   halt();
@@ -2806,6 +2815,8 @@ fr: { hack: 'Piratage', hackHow: 'Déchiffre le code à 4 symboles. ● bien pla
     lightsGo: ['Spegnile tutte.', 'Pensa prima di toccare.', 'Un puzzle di luci. Facile… o no.'], lightsNear: ['Quasi tutte spente.', 'Ci sei quasi, {name}.', 'Ancora una e finito.'], lightsLose: ['Nessuna mossa. Restano {n} luci accese.', 'Finito. Ancora {n} accese.'] },
 };
 Object.assign(W, W_115[lang] || W_115.es);
+// (1.17) Cobalto, the cyberpunk RPG: its name and one line for the menu (the rest of its words are rpg-text.js)
+Object.assign(W, { rpg: (RPG_TEXT[lang] || RPG_TEXT.es).name, rpgHow: (RPG_TEXT[lang] || RPG_TEXT.es).how });
 
 // (1.16.0, Emma: "agrupa los minijuegos, añade 3 más") the menu's sections and Rompe-muros, Vuelo neón, Sudoku mini.
 // {n} and {name} are filled in as in the other games.

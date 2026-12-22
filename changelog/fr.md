@@ -3,6 +3,7 @@
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
 ## 1.17.0
+- **Cobalt, un nouveau RPG cyberpunk** dans Jeux : guide Capri sur 5 étages de néon, choisis tes coups (entaille, piratage, bouclier, surcharge) en voyant ce que prépare chaque ennemi, améliore Capri entre les étages et bats ORACLE-0. Avec sa propre musique.
 
 - **✨ Nouveautés**
 - **Mode appel :** dis « Capri, appelle-moi » et parlez comme lors d'un vrai appel : elle écoute en continu, prend l'initiative quand tu te tais, ne répète pas les mêmes phrases, et tu raccroches avec « raccroche » ou « au revoir ».

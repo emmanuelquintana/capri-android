@@ -4,6 +4,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 *Releases* y en el aviso de actualización de la app.
 
 ## 1.17.0
+- **Cobalto, un RPG cyberpunk nuevo** en Juegos: guía a Capri por 5 pisos de neón, elige tus ataques (corte, hackeo, escudo, sobrecarga) viendo qué prepara cada enemigo, mejora a Capri entre pisos y vence a ORÁCULO-0. Con música propia.
 
 - **✨ Novedades**
 - **Modo llamada:** di «Capri, llámame» y hablan como en una llamada real: te escucha sin parar, tiene iniciativa cuando te quedas callado, no repite las mismas frases y la cuelgas con «cuelga» o «adiós».
