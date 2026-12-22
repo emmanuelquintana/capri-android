@@ -6,6 +6,8 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Corrige lo que recuerda de ti:** en Ajustes puedes tocar un dato para corregirlo o añadir uno tú; también lo puedes decir («olvida que…», «ya no trabajo ahí»). Lo que escribas queda tal cual y lo que olvides no vuelve.
+- **Más iniciativa:** de vez en cuando te pregunta por cosas reales de tu vida, como «¿cómo te fue en el examen?», una vez por cosa y en buen momento (con tu calendario solo si lo permitiste). Tú eliges cuánto en Personalidad, y nunca saca salud, duelos, dinero ni rupturas.
 - **Una app más clara:** la barra de abajo ahora tiene 5 botones con su nombre: Chat, Inicio, Mi Capri, Ocio y Ajustes.
 - El oído neuronal se usa por defecto en español e inglés si activas la escucha.
 - **Inicio nuevo:** un botón directo para dar el permiso y la tarjeta «Descubre», que te enseña cada día algo que Capri ya sabe hacer.

@@ -261,6 +261,15 @@
     <string name="settings_memory_forget">Quên hết</string>
     <string name="settings_memory_forget_one">Quên điều này</string>
     <string name="settings_memory_forgot">Đã quên.</string>
+    <string name="settings_memory_add">Thêm ghi chú</string>
+    <string name="settings_memory_edit">Sửa ghi chú này</string>
+    <string name="settings_memory_hint">Điều cô ấy nên nhớ về bạn</string>
+    <string name="settings_memory_tap">Chạm vào ghi chú để sửa. Điều bạn viết được giữ nguyên, điều đã quên sẽ không quay lại.</string>
+    <string name="initiative_title">Sự chủ động của cô ấy</string>
+    <string name="initiative_how">Thỉnh thoảng cô ấy hỏi về những chuyện thật trong đời bạn, như “kỳ thi thế nào rồi?”, mỗi chuyện một lần và đúng lúc. Cô ấy dùng những gì nhớ về bạn và, chỉ khi bạn cho phép, lịch của bạn. Cô ấy không bao giờ nhắc tới sức khỏe, mất mát, tiền bạc hay chia tay, và im lặng ở chế độ game, tập trung và zen.</string>
+    <string name="initiative_low">Ít</string>
+    <string name="initiative_normal">Vừa</string>
+    <string name="initiative_high">Nhiều</string>
     <string name="ai_key_saved_hint">Để trống để giữ các khóa đã lưu, hoặc dán thêm một khóa khác</string>
     <string name="settings_intro_again_how">Việc này chỉ phát lại phần chào mừng. AI, khóa và cài đặt của cô ấy giữ nguyên; ở bước AI, chỉ cần chạm Tiếp.</string>
     <string name="settings_intro_again_go">Phát lại</string>

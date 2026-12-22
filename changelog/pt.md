@@ -5,6 +5,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **Corrija o que ela lembra de você:** em Ajustes, toque numa nota para corrigi-la ou adicione a sua; também dá para dizer («esquece que…», «não trabalho mais lá»). O que você escreve fica como escreveu e o que esquece não volta.
+- **Mais iniciativa:** de vez em quando ela pergunta sobre coisas reais da sua vida, como «como foi a prova?», uma vez por assunto e na hora certa (com a sua agenda só se você permitiu). Você escolhe a frequência em Personalidade, e ela nunca puxa saúde, luto, dinheiro nem términos.
 - **Um app mais claro:** a barra de baixo agora tem 5 botões com nome: Chat, Início, Meu Capri, Lazer e Ajustes.
 - O reconhecimento neural é o padrão em espanhol e inglês quando a escuta está ativa.
 - **Novo Início:** um botão direto para dar a permissão e o cartão «Descubra», que mostra todo dia algo que a Capri já sabe fazer.

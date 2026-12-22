@@ -262,6 +262,15 @@
     <string name="settings_memory_forget">Alles vergessen</string>
     <string name="settings_memory_forget_one">Das vergessen</string>
     <string name="settings_memory_forgot">Vergessen.</string>
+    <string name="settings_memory_add">Notiz hinzufügen</string>
+    <string name="settings_memory_edit">Diese Notiz korrigieren</string>
+    <string name="settings_memory_hint">Etwas, das sie sich über dich merken soll</string>
+    <string name="settings_memory_tap">Tippe auf eine Notiz, um sie zu korrigieren. Was du schreibst, bleibt so stehen, und was du vergisst, kommt nicht zurück.</string>
+    <string name="initiative_title">Ihre Initiative</string>
+    <string name="initiative_how">Ab und zu fragt sie nach echten Dingen in deinem Leben, etwa „Wie lief die Prüfung?“, einmal pro Sache und zur passenden Zeit. Sie nutzt, was sie über dich weiß, und nur mit deiner Erlaubnis deinen Kalender. Gesundheit, Trauer, Geld und Trennungen spricht sie nie von sich aus an, und im Gamer-, Fokus- und Zen-Modus bleibt sie still.</string>
+    <string name="initiative_low">Wenig</string>
+    <string name="initiative_normal">Normal</string>
+    <string name="initiative_high">Viel</string>
     <string name="ai_key_saved_hint">Leer lassen, um deine Schlüssel zu behalten, oder einen weiteren einfügen, um ihn hinzuzufügen</string>
     <string name="settings_intro_again_how">Das wiederholt nur ihre Begrüßung. Deine KI, dein Schlüssel und ihre Einstellungen bleiben, wie sie sind; beim KI-Schritt tipp einfach auf Weiter.</string>
     <string name="settings_intro_again_go">Wiederholen</string>

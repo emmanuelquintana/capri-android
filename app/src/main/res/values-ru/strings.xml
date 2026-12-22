@@ -264,6 +264,15 @@
     <string name="settings_memory_forget">Забыть всё</string>
     <string name="settings_memory_forget_one">Забыть это</string>
     <string name="settings_memory_forgot">Забыто.</string>
+    <string name="settings_memory_add">Добавить заметку</string>
+    <string name="settings_memory_edit">Исправить заметку</string>
+    <string name="settings_memory_hint">Что-то, что она должна помнить о тебе</string>
+    <string name="settings_memory_tap">Нажми на заметку, чтобы исправить её. Написанное тобой остаётся как есть, а забытое не возвращается.</string>
+    <string name="initiative_title">Её инициатива</string>
+    <string name="initiative_how">Время от времени она спрашивает о настоящих делах в твоей жизни, например «как прошёл экзамен?», один раз и в подходящий момент. Она опирается на то, что помнит о тебе, и, только если ты разрешил(а), на календарь. Она никогда не заговаривает о здоровье, утратах, деньгах и расставаниях и молчит в режимах гейм, фокус и дзен.</string>
+    <string name="initiative_low">Немного</string>
+    <string name="initiative_normal">Обычно</string>
+    <string name="initiative_high">Часто</string>
     <string name="ai_key_saved_hint">Оставь пустым, чтобы сохранить ключи, или вставь ещё один, чтобы добавить</string>
     <string name="settings_intro_again_how">Это только повторит её приветствие. Твой ИИ, ключ и её настройки останутся как есть; на шаге с ИИ просто нажми «Далее».</string>
     <string name="settings_intro_again_go">Повторить</string>

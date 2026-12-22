@@ -264,6 +264,15 @@
     <string name="settings_memory_forget">Forget everything</string>
     <string name="settings_memory_forget_one">Forget this</string>
     <string name="settings_memory_forgot">Forgotten.</string>
+    <string name="settings_memory_add">Add a note</string>
+    <string name="settings_memory_edit">Edit this note</string>
+    <string name="settings_memory_hint">Something she should remember about you</string>
+    <string name="settings_memory_tap">Tap a note to correct it. What you write stays as you wrote it, and what you forget doesn’t come back.</string>
+    <string name="initiative_title">Her initiative</string>
+    <string name="initiative_how">Now and then she asks about real things in your life, like “how did the exam go?”, once per thing and at a good moment. She uses what she remembers about you and, only if you allowed it, your calendar. She never brings up health, grief, money or breakups, and she stays quiet in gamer, focus and zen modes.</string>
+    <string name="initiative_low">A little</string>
+    <string name="initiative_normal">Normal</string>
+    <string name="initiative_high">A lot</string>
     <string name="ai_key_saved_hint">Leave it empty to keep your keys, or paste another to add it</string>
     <string name="settings_intro_again_how">This only replays her welcome. Your AI, your key and her settings stay as they are; on the AI step, just tap Next.</string>
     <string name="settings_intro_again_go">Replay</string>

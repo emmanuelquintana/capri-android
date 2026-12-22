@@ -406,6 +406,37 @@ object Agenda {
         return out
     }
 
+    /**
+     * (1.17) What on your calendar just ended (between 1 and 30 hours ago, not all-day, not one you declined), so she can
+     * ask how it went. Only with the calendar permission and switch you already gave (never asks for them); titles go
+     * to her page only, which uses them in one local sentence (initiative.js) and never sends them anywhere.
+     */
+    fun recentEvents(c: Context, now: Long = System.currentTimeMillis()): JSONArray {
+        val out = JSONArray()
+        if (!calendarOn(c)) return out
+        val uri = CalendarContract.Instances.CONTENT_URI.buildUpon().also {
+            ContentUris.appendId(it, now - 30 * HOUR)
+            ContentUris.appendId(it, now)
+        }.build()
+        val cols = arrayOf(CalendarContract.Instances.EVENT_ID, CalendarContract.Instances.TITLE, CalendarContract.Instances.BEGIN,
+            CalendarContract.Instances.END, CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.SELF_ATTENDEE_STATUS)
+        try {
+            c.contentResolver.query(uri, cols, "${CalendarContract.Instances.VISIBLE} = 1", null, null)?.use { q ->
+                while (q.moveToNext() && out.length() < 20) {
+                    val end = q.getLong(3)
+                    if (q.getInt(4) == 1 || end > now - HOUR || end < now - 30 * HOUR) continue
+                    if (q.getInt(5) == CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED) continue
+                    val title = (q.getString(1) ?: "").trim().take(80)
+                    if (title.isEmpty()) continue
+                    out.put(JSONObject().put("id", q.getLong(0)).put("title", title).put("begin", q.getLong(2)).put("end", end))
+                }
+            }
+        } catch (e: Exception) {
+            Diag.add("W", "agenda: ${e.javaClass.simpleName}") // (no titles in her log)
+        }
+        return out
+    }
+
     // ---------- the alarm ----------
 
     /** Sends what's due now (once each), then sets the alarm for the next one. Off the main thread. */

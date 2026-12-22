@@ -263,6 +263,15 @@
     <string name="settings_memory_forget">Esquecer tudo</string>
     <string name="settings_memory_forget_one">Esquecer isto</string>
     <string name="settings_memory_forgot">Esquecido.</string>
+    <string name="settings_memory_add">Adicionar uma nota</string>
+    <string name="settings_memory_edit">Corrigir esta nota</string>
+    <string name="settings_memory_hint">Algo que ela deve lembrar sobre você</string>
+    <string name="settings_memory_tap">Toque numa nota para corrigi-la. O que você escreve fica como escreveu e o que esquece não volta.</string>
+    <string name="initiative_title">Iniciativa dela</string>
+    <string name="initiative_how">De vez em quando ela pergunta sobre coisas reais da sua vida, como «como foi a prova?», uma vez por assunto e na hora certa. Usa o que lembra de você e, só se você permitiu, a sua agenda. Nunca puxa saúde, luto, dinheiro nem términos, e fica quieta nos modos gamer, foco e zen.</string>
+    <string name="initiative_low">Pouca</string>
+    <string name="initiative_normal">Normal</string>
+    <string name="initiative_high">Muita</string>
     <string name="ai_key_saved_hint">Deixe vazio para manter suas chaves, ou cole outra para adicioná-la</string>
     <string name="settings_intro_again_how">Só repete a apresentação dela. Sua IA, sua chave e os ajustes dela continuam iguais; no passo da IA, é só tocar em Próximo.</string>
     <string name="settings_intro_again_go">Repetir</string>

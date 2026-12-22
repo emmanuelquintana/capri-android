@@ -5,6 +5,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Correggi ciò che ricorda di te:** nelle Impostazioni tocca una nota per correggerla o aggiungine una tua; puoi anche dirlo («dimentica che…», «non lavoro più lì»). Ciò che scrivi resta com’è e ciò che dimentichi non torna.
+- **Più iniziativa:** ogni tanto ti chiede di cose reali della tua vita, come «com’è andato l’esame?», una volta per cosa e al momento giusto (il calendario solo se lo permetti). Scegli la frequenza in Personalità; non parla mai di salute, lutti, soldi o rotture.
 - **Un'app più chiara:** la barra in basso ha 5 pulsanti con il nome: Chat, Home, Il mio Capri, Svago e Impostazioni.
 - Quando attivi l’ascolto, il riconoscimento neurale è predefinito per spagnolo e inglese.
 - **Nuova Home:** un pulsante diretto per dare il permesso e la scheda «Scopri», che ogni giorno mostra qualcosa che Capri sa già fare.

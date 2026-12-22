@@ -5,6 +5,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Sửa những gì cô ấy nhớ về bạn:** trong Cài đặt, chạm vào một ghi chú để sửa hoặc tự thêm; bạn cũng có thể nói («quên là…», «mình không còn làm ở đó nữa»). Điều bạn viết được giữ nguyên, điều đã quên sẽ không quay lại.
+- **Chủ động hơn:** thỉnh thoảng cô ấy hỏi về những chuyện thật trong đời bạn, như «kỳ thi thế nào rồi?», mỗi chuyện một lần và đúng lúc (chỉ dùng lịch nếu bạn cho phép). Bạn chọn mức độ trong Tính cách; cô ấy không bao giờ nhắc tới sức khỏe, mất mát, tiền bạc hay chia tay.
 - **Ứng dụng rõ ràng hơn:** thanh dưới có 5 nút kèm tên: Chat, Trang chủ, Capri của tôi, Giải trí và Cài đặt.
 - Khi bật nghe, nhận dạng giọng nói bằng mạng nơ-ron là mặc định cho tiếng Tây Ban Nha và tiếng Anh.
 - **Trang chủ mới:** nút cấp quyền trực tiếp và thẻ «Khám phá» mỗi ngày giới thiệu một điều Capri đã làm được.
