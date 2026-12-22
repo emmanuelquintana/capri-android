@@ -656,6 +656,10 @@ object Agenda {
             .setContentIntent(tap)
             .setAutoCancel(true)
             .setTimeoutAfter(maxOf(d.until - System.currentTimeMillis(), 15 * 60_000L) + HOUR)
+        if (AppLock.enabled(c)) { // (1.17) with the app lock on, a locked phone's screen shows that something is due, not what
+            b.setVisibility(Notification.VISIBILITY_PRIVATE)
+            b.setPublicVersion(Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_notify).setContentTitle(c.getString(R.string.agenda_channel)).build())
+        }
         if (d.insists && d.rid.isNotEmpty()) {
             // «Ya lo hice» right on the notification, also from the lock screen (a broadcast: it needs no unlocking)
             val done = PendingIntent.getBroadcast(c, nid, Intent(c, Done::class.java).putExtra("id", d.rid).putExtra("nid", nid),

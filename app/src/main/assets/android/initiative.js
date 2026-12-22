@@ -10,6 +10,7 @@
 
 import { call } from './native.js';
 import * as K from './initiative-core.js';
+import { lockedLine } from './lock.js'; // (1.17) the app lock
 
 const T = {
   es: { how: '¿Cómo te fue en «{title}»?', talk: 'Te cuento', later: 'Luego' },
@@ -33,7 +34,8 @@ export function initiative({ cfg, setConfig, lang, readMemory, saveMemory }) {
 
   const free = () => !capri.hidden && !capri.stowed && !capri.dormant && !capri.busy && !chat.open && !chat.turn && !panel.current
     && !dev.wardrobe?.isOpen && !cfg().gamer && !cfg().streaming && cfg().perfMode !== 'lite' && !window.capriSaving
-    && !dev.focus?.on() && !dev.callmode?.active;
+    && !dev.focus?.on() && !dev.callmode?.active
+    && !lockedLine(); // (1.17) locked: she asks nothing from your memory or calendar
 
   const ask = (line, key) => {
     setConfig({ initiativeAt: Date.now() });

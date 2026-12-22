@@ -12,6 +12,7 @@ import { wantsReceipt } from './receipt-core.js';
 import { LIMITS, clip, decodeText } from './longtext.js'; // (1.16.x) a text file's bytes, decoded; a long one kept to DOC_MAX
 import { reader } from './reader.js'; // (1.17.0) a link's page and a voice note, read and told in a few lines
 import { sharedLink } from './page-core.js';
+import { lockedLine } from './lock.js'; // (1.17) the app lock
 
 const SAID = {
   es: { image: '📷 Te mandé una imagen', video: '🎬 Te mandé un video' },
@@ -143,6 +144,9 @@ export function sharing() {
       panel.setFace('aside');
       panel.stream(line, { done: true });
     };
+    // (1.17) the app is locked: nothing shared is read (receipts, links, voice notes, files) until it's opened
+    const held = lockedLine();
+    if (held) return notice(held);
     // (1.13.0) an APK or a file she doesn't read: the facts go in, she explains them like a friend who knows phones
     if ((got.kind === 'apk' || got.kind === 'file') && got.doc) {
       const said3 = SAID3[brain?.lang] || SAID3.en;
