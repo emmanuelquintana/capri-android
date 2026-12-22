@@ -4050,7 +4050,7 @@ class MainActivity : Activity() {
         val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         dialog.setContentView(pad)
-        dialog.setCancelable(false)
+        dialog.setCancelable(true) // (1.17 audit) back = later: a startup ask is never a trap
         dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
@@ -4086,7 +4086,7 @@ class MainActivity : Activity() {
         val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         dialog.setContentView(pad)
-        dialog.setCancelable(false)
+        dialog.setCancelable(true) // (1.17 audit) back = later: a startup ask is never a trap
         dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
@@ -4143,7 +4143,8 @@ class MainActivity : Activity() {
         val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         dialog.setContentView(pad)
-        dialog.setCancelable(false)
+        dialog.setCancelable(true) // (1.17 audit) back = leave things as they are, never a trap
+        dialog.setOnCancelListener { setupSay("setup.s3") }
         dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
@@ -4175,7 +4176,7 @@ class MainActivity : Activity() {
         val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         dialog.setContentView(pad)
-        dialog.setCancelable(false)
+        dialog.setCancelable(true) // (1.17 audit) back = later: a startup ask is never a trap
         dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
