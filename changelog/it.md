@@ -16,6 +16,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - Il microfono della chat usa lo stesso riconoscimento dei comandi vocali e funziona senza ascolto continuo.
 - **Impostazioni in 7 sezioni**, con lo stato di tutto ben visibile.
 - **Nuova guida** che spiega voce, chiavi IA e account, passo dopo passo.
+- **Voce più semplice:** quando attivi la voce, Capri scarica da sola tutto il necessario e sceglie il motore migliore per il tuo telefono. All'installazione o all'aggiornamento ti propone le impostazioni consigliate perché non vada lenta, e puoi cambiarle lì stesso.
 
 ## 1.16.9
 

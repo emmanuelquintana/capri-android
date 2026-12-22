@@ -17,6 +17,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - El micrófono del chat usa el mismo reconocimiento que los comandos y funciona sin activar la escucha permanente.
 - **Ajustes en 7 secciones**, con el estado de cada cosa a la vista (permisos, IA, voz).
 - **Vista guiada nueva** que te explica la voz, las claves de IA y tu cuenta, paso a paso.
+- **Voz más fácil:** al activar la voz, Capri baja sola todo lo necesario y elige el mejor motor para tu teléfono. Al instalar o actualizar, te propone los ajustes recomendados para que no vaya lenta, y puedes cambiarlos ahí mismo.
 
 ## 1.16.9
 

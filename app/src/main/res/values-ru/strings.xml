@@ -1271,4 +1271,22 @@
     <string name="recap_top_button">Твой рекап ›</string>
     <string name="assistant_consent">Сначала сохраните сервер и модель. После включения CapriAssistant отправляет аудио при распознавании обращения. faster-whisper использует ваш сервер, whisper-1 — OpenAI, nova-2 — Deepgram.</string>
     <string name="chat_voice_start_capri">Включите Капри для голосового общения.</string>
+
+    <!-- (1.17) Ajustes recomendados y voz al activar -->
+    <string name="rec_title">Настройки для вашего телефона</string>
+    <string name="rec_how">Телефон проверен: вот настройки, которые подходят ему лучше всего, чтобы Capri работала плавно. Их можно изменить прямо здесь, но если отключить какую-то из них, Capri может тормозить, зависать или быстрее разряжать батарею. Изменить всё вручную можно в Настройках.</string>
+    <string name="rec_warn">Без этой настройки Capri может плохо работать на этом телефоне.</string>
+    <string name="rec_apply">Применить</string>
+    <string name="rec_keep">Оставить как есть</string>
+    <string name="rec_open_settings">Перейти в Настройки</string>
+    <string name="rec_applied">Рекомендуемые настройки применены</string>
+    <string name="rec_perf_lite">Производительность: облегчённый режим</string>
+    <string name="rec_perf_ultra">Производительность: сверхлёгкий режим (без анимаций)</string>
+    <string name="rec_perf_auto">Производительность: автоматически</string>
+    <string name="rec_ears_parakeet">Слух: Parakeet (самый точный)</string>
+    <string name="rec_ears_whisper">Слух: Whisper Base (легче для вашего телефона)</string>
+    <string name="voice_dl_metered">Вы используете мобильную сеть. Capri загрузит около %1$d МБ, чтобы хорошо вас слышать. Продолжить?</string>
+    <string name="voice_dl_continue">Продолжить</string>
+    <string name="voice_dl_start">Загружаю всё необходимое, чтобы слышать вас (%1$d МБ)…</string>
+    <string name="voice_dl_fail">Не удалось загрузить всё. Проверьте подключение и попробуйте снова.</string>
 </resources>

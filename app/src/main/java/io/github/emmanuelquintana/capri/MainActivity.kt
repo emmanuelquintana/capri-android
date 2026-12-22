@@ -34,6 +34,7 @@ import android.widget.TextView
 import android.widget.Toast
 import io.github.emmanuelquintana.capri.ears2.Ears2
 import io.github.emmanuelquintana.capri.ears2.ModelPacks
+import io.github.emmanuelquintana.capri.ears2.Recommended
 
 /**
  * The app's screen, dressed as her HUD, with a pill bar at the bottom: What's new (her status,
@@ -604,7 +605,7 @@ class MainActivity : Activity() {
         askContactsIfWanted(intent)
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
-        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !recapOnce()) inviteOnce() }, 1500)
+        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !recommendedOnce() && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !recapOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
         // (Weekly.kt) the Sunday note's tap: Funciones, «Tu semana» open
@@ -973,7 +974,7 @@ class MainActivity : Activity() {
         }
         // the microphone just allowed from "Turn on": her ears go on with it
         if (requestCode == Permissions.MIC) {
-            if (wantVoice && Ears.allowed(this)) Ears.setEnabled(this, true)
+            if (wantVoice && Ears.allowed(this)) turnVoiceOn()
             if (wantChat && current == TAB_CHAT) {
                 if (Ears.allowed(this)) toggleChatSession()
                 else Toast.makeText(this, R.string.settings_voice_nomic, Toast.LENGTH_LONG).show()
@@ -1064,8 +1065,46 @@ class MainActivity : Activity() {
             requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), Permissions.MIC)
             return
         }
+        turnVoiceOn()
+    }
+
+    /** The voice switch goes on. (1.17) On phones with the neural ears, the packs come down with it (startVoiceDownload). */
+    private fun turnVoiceOn() {
         Ears.setEnabled(this, true)
         refresh()
+        if (Ears2.supported() && Ears2.appLang(this) != null) startVoiceDownload()
+    }
+
+    /** (1.17) Everything the voice needs, the best engine for this phone: ready already, or asked on mobile data, or downloaded now. */
+    private fun startVoiceDownload() {
+        if (Ears2.ready(this)) {
+            CapriService.current?.ears?.restartPassive()
+            return
+        }
+        val cm = getSystemService(android.net.ConnectivityManager::class.java)
+        if (cm?.isActiveNetworkMetered == true) {
+            // mobile data: she asks first; Cancelar keeps the switch on, and the Wi-Fi-only download comes later
+            android.app.AlertDialog.Builder(this).setMessage(getString(R.string.voice_dl_metered, ears2Mb()))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.voice_dl_continue) { _, _ -> runVoiceDownload() }
+                .show()
+            return
+        }
+        runVoiceDownload()
+    }
+
+    private fun runVoiceDownload() {
+        setupSay("setup.s4")
+        Toast.makeText(this, getString(R.string.voice_dl_start, ears2Mb()), Toast.LENGTH_LONG).show()
+        showVoice()
+        Ears2.enableAll(this) { ok ->
+            CapriService.current?.ears?.restartPassive()
+            showNeural()
+            if (ok) setupSay("setup.s5") else {
+                setupSay("setup.s6")
+                Toast.makeText(this, R.string.voice_dl_fail, Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     private fun page(build: LinearLayout.() -> Unit): View {
@@ -3724,6 +3763,63 @@ class MainActivity : Activity() {
         return true
     }
 
+    /**
+     * (1.17) Once per version (Recommended.due), first of the startup asks: the settings that suit this phone, one switch per
+     * row (on by default) to change them right here. A row off shows the warning. Nothing shows when the saved ones suit it.
+     */
+    private fun recommendedOnce(): Boolean {
+        if (wantsUpdate || !Recommended.due(this)) return false
+        val rows = Recommended.rows(this)
+        Recommended.markSeen(this)
+        if (rows.isEmpty()) return false
+        setupSay("setup.s1")
+        val checked = HashMap<Recommended.Key, Boolean>().apply { rows.forEach { put(it.key, true) } }
+        val warn = ui.text(getString(R.string.rec_warn), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f); visibility = View.GONE }
+        fun labelOf(r: Recommended.Row): Int = when (r.key) {
+            Recommended.Key.PERF -> when (r.recommended) {
+                "ultra" -> R.string.rec_perf_ultra
+                "lite" -> R.string.rec_perf_lite
+                else -> R.string.rec_perf_auto
+            }
+            Recommended.Key.EARS -> if (r.recommended == "whisper") R.string.rec_ears_whisper else R.string.rec_ears_parakeet
+        }
+        val dialog = android.app.Dialog(this)
+        val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
+            addView(ui.label(getString(R.string.rec_title)))
+            addView(ui.text(getString(R.string.rec_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+            rows.forEach { r ->
+                addView(ui.row().apply {
+                    minimumHeight = ui.dpi(48)
+                    addView(ui.text(getString(labelOf(r)), 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    addView(switchRow(true, false, { checked[r.key] == true }) { on ->
+                        checked[r.key] = on
+                        warn.visibility = if (checked.values.all { it }) View.GONE else View.VISIBLE
+                    }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+                }, ui.block(6))
+            }
+            addView(warn, ui.block(8))
+            addView(ui.button(getString(R.string.rec_apply), Ui.Kind.MAIN) {
+                dialog.dismiss()
+                val applied = rows.filter { checked[it.key] == true }
+                applied.forEach { Recommended.apply(this@MainActivity, it.key) }
+                if (applied.any { it.key == Recommended.Key.EARS }) CapriService.current?.ears?.restartPassive()
+                setupSay(if (applied.isEmpty()) "setup.s3" else "setup.s2")
+                Toast.makeText(this@MainActivity, R.string.rec_applied, Toast.LENGTH_SHORT).show()
+                refresh()
+            }, ui.block(12))
+            addView(ui.button(getString(R.string.rec_keep), Ui.Kind.LINE) { dialog.dismiss(); setupSay("setup.s3") }, ui.block(8))
+            addView(ui.button(getString(R.string.rec_open_settings), Ui.Kind.LINE) { dialog.dismiss(); show(TAB_SETTINGS) }, ui.block(8))
+        }
+        val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(pad)
+        dialog.setCancelable(false)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
+        dialog.show()
+        return true
+    }
+
     /** (1.11.0) Once per tour (its id in tour.json), after an update: "¿Quieres conocer lo nuevo?", then her tour. */
     private fun tourOnce(force: Boolean = false): Boolean {
         val prefs = getSharedPreferences("app", MODE_PRIVATE)
@@ -3760,7 +3856,12 @@ class MainActivity : Activity() {
      * (1.17.0) A tour step's phrase out loud (eventId "tour.sN", clip id "tour.sN.<emotion>"), modeled on xmasSay.
      * An empty prefix only stops the preview. Silent when the voice pack or the clip is missing: the text is always there.
      */
-    private fun tourSay(prefix: String) {
+    private fun tourSay(prefix: String) = clipSay(prefix, "tour")
+
+    /** (1.17) The setup phrases (the startup popup, the voice download): "setup.s1".."setup.s6" out loud, with her pack. */
+    private fun setupSay(prefix: String) = clipSay(prefix, "setup")
+
+    private fun clipSay(prefix: String, id: String) {
         if (prefix.isEmpty()) { preview?.let { runCatching { it.stop() } }; return }
         val lang = CapriVoice.voiceLang(Lang.current(this)) ?: return
         val lib = CapriVoice.installed(lang) ?: return
@@ -3769,7 +3870,7 @@ class MainActivity : Activity() {
         val clip = lib.listClips().filter { it.eventId == prefix || it.eventId.startsWith("$prefix.") }.randomOrNull() ?: return
         val ears = CapriService.current?.ears
         if (ears != null) {
-            ears.say(clip.text, lang, org.json.JSONObject().put("id", "tour").put("clip", clip.id).put("kind", "event"))
+            ears.say(clip.text, lang, org.json.JSONObject().put("id", id).put("clip", clip.id).put("kind", "event"))
             return
         }
         preview?.let { runCatching { it.stop() } }
@@ -3777,7 +3878,7 @@ class MainActivity : Activity() {
         val player = io.github.emmanuelquintana.voice.CapriVoiceClipPlayer(lib)
         preview = player
         runCatching {
-            player.playEvent("tour", clip.eventId, clip.language, clip.emotion,
+            player.playEvent(id, clip.eventId, clip.language, clip.emotion,
                 volume = store.configNumber("voiceClipVolume", 1.0).toFloat().coerceIn(0f, 1f),
                 speed = store.configNumber("voiceClipSpeed", 1.0).toFloat().coerceIn(0.75f, 1.25f)) { ev ->
                 if (ev.state.name in setOf("VOICE_FINISHED", "VOICE_CANCELLED", "VOICE_ERROR") && preview === player) preview = null
