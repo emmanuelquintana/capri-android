@@ -182,6 +182,8 @@ export class Reminders {
   // extra: { timer: true } for a timer from her chat (its countdown shows in her ticker);
   // { rep, insist } for one that repeats or insists (reminders-plus-core.js)
   add(at, text, extra = {}) {
+    // (1.17.0) a reminder that names one of your habits («tomar agua a las 8») counts toward it when you say «ya lo hice»
+    if (!extra.habit) { const hb = globalThis.window?.dev?.habits?.match(text); if (hb) extra = { ...extra, habit: hb.id }; }
     let r = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, at, text, made: Date.now(), ...extra };
     if (extra.rep || extra.insist) r = withExtras(r, { rep: extra.rep, insist: extra.insist });
     this.list = [...this.list, r];
@@ -218,6 +220,8 @@ export class Reminders {
     const d = onDone(r);
     this.list = d.remove ? this.list.filter((x) => x.id !== id) : this.list.map((x) => (x.id === id ? { ...x, ...d.patch } : x));
     this.save();
+    // (1.17.0) a habit's reminder: «ya lo hice» also counts it in the habit (this is still only what it insisted on)
+    if (r.habit) globalThis.window?.dev?.habits?.logFromReminder(r.habit);
     return d;
   }
 

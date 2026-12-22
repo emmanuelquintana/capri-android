@@ -1,5 +1,6 @@
 // One spoken phrase must make exactly ONE feature answer (routines, Pilot, call mode, expenses, images, phone link, «revísate»,
 // «qué me perdí», dictate, receipts, the daily brief, links, memory, repeating reminders, «contestar correos»). Each line asks every detector at once.
+// «qué me perdí», dictate, receipts, the daily brief, links, memory, repeating reminders, habits). Each line asks every detector at once.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,9 +9,11 @@ const m = (n) => import(A + n + '.js');
 const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp, pl] = await Promise.all(
   ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core', 'place-core'].map(m));
 const mr = await m('mail-reply-core');
+const ha = await m('habits-words');
 const { route } = await import('./route.mjs');
 
 const ROUTINES = [{ name: 'modo estudio', steps: ['abre spotify'] }, { name: 'study mode', steps: ['open spotify'] }];
+const HABITS = [{ id: 'w1', name: 'Agua', key: 'water', kind: 'count', goal: 8, unit: 'vasos', days: null, made: 0, log: {}, best: 0 }];
 const safe = (fn) => { try { return !!fn(); } catch { return false; } };
 const DETECT = {
   expenses: (t) => ex.parse(t),
@@ -31,6 +34,7 @@ const DETECT = {
   memory: (t) => me.understand(t),
   pageLink: (t) => pg.wantsLink(t),
   mailReply: (t) => mr.MAIL_REPLY_ASK.test(t),
+  habits: (t) => ha.parse(t, HABITS, 'es'),
   reminderExtras: (t) => { if (!/^(?:capri[, ]+)?(?:recu[eé]rda|remind|rappelle|lembra|erinnere|ricordami|напомни|nhắc|リマインド)/iu.test(t)) return false; const x = rp.parseExtras(t); return x && (x.rep || x.insist); },
 };
 const who = (t) => Object.keys(DETECT).filter((k) => safe(() => DETECT[k](t)));
@@ -53,6 +57,7 @@ const ONE = [
   ['guardé el pasaporte en el cajón', 'places'], ['¿dónde dejé las llaves?', 'places'], ['where did I put my passport', 'places'],
   ['I left my keys under the plant', 'places'], ['qué cosas guardé', 'places'],
   ['contesta ese correo', 'mailReply'], ['reply to that email', 'mailReply'], ['responde el correo de Ana que sí', 'mailReply'], ['contesta mi último mail', 'mailReply'],
+  ['tomé un vaso de agua', 'habits'], ['hice ejercicio', 'habits'], ['mis hábitos', 'habits'], ['i drank water', 'habits'],
 ];
 for (const [said, only] of ONE) {
   test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));
@@ -60,7 +65,7 @@ for (const [said, only] of ONE) {
 
 // ordinary commands never go to any of the 1.17 features
 const NONE = ['pon dulce soledad', 'qué hora es', 'llama a mamá', 'pon una alarma a las 7', 'apaga las luces', 'abre spotify', 'qué clima hace', 'dame las noticias',
-  'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody'];
+  'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody', 'ya lo hice', 'listo'];
 for (const said of NONE) {
   test(`«${said}» no es de ninguna función nueva`, () => assert.deepEqual(who(said), []));
 }
