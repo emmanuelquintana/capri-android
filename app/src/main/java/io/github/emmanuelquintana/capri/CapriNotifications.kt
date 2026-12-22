@@ -218,6 +218,7 @@ class CapriNotifications : NotificationListenerService() {
         if (seen.size > 200) seen.remove(seen.first())
         posted[sbn.key] = sbn
         if (posted.size > 100) posted.remove(posted.keys.first())
+        if (mailAlert(sbn)) return
         // Do not forward the title or trigger a spoken line for filtered notifications.
         // Retaining the notification above keeps an explicitly requested reply working.
         if (!NoticePolicy(this).permits(sbn.packageName)) return
@@ -233,6 +234,30 @@ class CapriNotifications : NotificationListenerService() {
     }
 
     private var spokeAt = 0L
+    private var mailAt = 0L
+
+    /**
+     * (1.17, Emma: "que Capri avise de los correos importantes") With "Avisos de correo" on (off by default): a notice from
+     * a mail app (Gmail…) whose sender or subject sounds important is announced, not more than one every 20 s, never in
+     * Do not disturb. Reads only the notice (no Google permission, no mailbox access, nothing sent); never sends or answers mail.
+     * Returns true when it took the notice.
+     */
+    private fun mailAlert(sbn: StatusBarNotification): Boolean {
+        val policy = NoticePolicy(this)
+        if (!policy.mail || policy.quiet || sbn.packageName !in MailImportance.MAIL_APPS) return false
+        val n = sbn.notification
+        val sender = (n.extras.getCharSequence(Notification.EXTRA_TITLE) ?: "").toString().take(80)
+        val subject = (n.extras.getCharSequence(Notification.EXTRA_TEXT) ?: "").toString().replace(Regex("\\s+"), " ").take(120)
+        if (!MailImportance.isImportant(sender, subject)) return false
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - mailAt < 20_000) return true
+        mailAt = now
+        val line = if (n.visibility == Notification.VISIBILITY_SECRET || subject.isBlank())
+            getString(R.string.mail_alert_who, sender.ifBlank { label(sbn.packageName) })
+        else getString(R.string.mail_alert_full, sender.ifBlank { label(sbn.packageName) }, subject)
+        CapriService.current?.ears?.say(line, Lang.current(this), JSONObject().put("id", "mail-$now").put("kind", "answer"))
+        return true
+    }
 
     /**
      * (1.13.0, Emma: "que Capri lea tus notificaciones") with "Leer en voz alta" on (Ajustes): she says who it is from

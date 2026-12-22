@@ -1348,4 +1348,8 @@
     <string name="vault_err_none">There are no saved keys in your account.</string>
     <string name="vault_err_short">The password must be at least 10 characters.</string>
     <string name="vault_err_empty">This phone has no keys to save.</string>
+    <string name="mail_alerts">Mail alerts</string>
+    <string name="mail_alerts_how">Capri tells you about mail that sounds important (urgent, payments, codes, deadlines, appointments), from Gmail and other mail apps. She only looks at the sender and subject of the notice on your phone: no Google sign-in, nothing is sent anywhere, and she never answers or sends mail. Off unless you turn it on.</string>
+    <string name="mail_alert_who">Important mail from %1$s.</string>
+    <string name="mail_alert_full">Important mail from %1$s: %2$s</string>
 </resources>

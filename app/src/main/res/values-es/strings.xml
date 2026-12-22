@@ -1347,4 +1347,8 @@
     <string name="vault_err_none">No hay claves guardadas en tu cuenta.</string>
     <string name="vault_err_short">La contraseña debe tener al menos 10 caracteres.</string>
     <string name="vault_err_empty">Este teléfono no tiene claves que guardar.</string>
+    <string name="mail_alerts">Avisos de correo</string>
+    <string name="mail_alerts_how">Capri te avisa de los correos que suenan importantes (urgentes, pagos, códigos, fechas límite, citas), de Gmail y otras apps de correo. Solo mira el remitente y el asunto del aviso en tu teléfono: sin iniciar sesión en Google, no se envía nada y nunca contesta ni manda correos. Apagado hasta que lo enciendas.</string>
+    <string name="mail_alert_who">Correo importante de %1$s.</string>
+    <string name="mail_alert_full">Correo importante de %1$s: %2$s</string>
 </resources>

@@ -1317,4 +1317,8 @@
     <string name="vault_err_none">Tài khoản của bạn chưa có khóa nào được lưu.</string>
     <string name="vault_err_short">Mật khẩu phải có ít nhất 10 ký tự.</string>
     <string name="vault_err_empty">Điện thoại này không có khóa nào để lưu.</string>
+    <string name="mail_alerts">Báo thư quan trọng</string>
+    <string name="mail_alerts_how">Capri báo cho bạn những email có vẻ quan trọng (khẩn cấp, thanh toán, mã, hạn chót, lịch hẹn) từ Gmail và các ứng dụng thư khác. Cô ấy chỉ xem người gửi và tiêu đề của thông báo trên điện thoại: không đăng nhập Google, không gửi gì đi, và không bao giờ trả lời hay gửi thư. Tắt cho đến khi bạn bật.</string>
+    <string name="mail_alert_who">Thư quan trọng từ %1$s.</string>
+    <string name="mail_alert_full">Thư quan trọng từ %1$s: %2$s</string>
 </resources>

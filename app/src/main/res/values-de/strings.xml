@@ -1321,4 +1321,8 @@
     <string name="vault_err_none">In deinem Konto sind keine Schlüssel gespeichert.</string>
     <string name="vault_err_short">Das Passwort muss mindestens 10 Zeichen haben.</string>
     <string name="vault_err_empty">Dieses Handy hat keine Schlüssel zum Speichern.</string>
+    <string name="mail_alerts">Mail-Hinweise</string>
+    <string name="mail_alerts_how">Capri meldet dir E-Mails, die wichtig klingen (dringend, Zahlungen, Codes, Fristen, Termine), aus Gmail und anderen Mail-Apps. Sie sieht nur Absender und Betreff der Benachrichtigung auf deinem Handy: kein Google-Login, nichts wird gesendet, und sie antwortet oder sendet nie E-Mails. Aus, bis du es einschaltest.</string>
+    <string name="mail_alert_who">Wichtige Mail von %1$s.</string>
+    <string name="mail_alert_full">Wichtige Mail von %1$s: %2$s</string>
 </resources>

@@ -1321,4 +1321,8 @@
     <string name="vault_err_none">Nel tuo account non ci sono chiavi salvate.</string>
     <string name="vault_err_short">La password deve avere almeno 10 caratteri.</string>
     <string name="vault_err_empty">Questo telefono non ha chiavi da salvare.</string>
+    <string name="mail_alerts">Avvisi e-mail</string>
+    <string name="mail_alerts_how">Capri ti avvisa delle e-mail che sembrano importanti (urgenti, pagamenti, codici, scadenze, appuntamenti), da Gmail e altre app. Guarda solo mittente e oggetto della notifica sul telefono: nessun accesso a Google, non viene inviato nulla e non risponde né invia mai e-mail. Disattivato finché non lo attivi.</string>
+    <string name="mail_alert_who">E-mail importante da %1$s.</string>
+    <string name="mail_alert_full">E-mail importante da %1$s: %2$s</string>
 </resources>

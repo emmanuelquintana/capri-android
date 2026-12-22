@@ -1332,4 +1332,8 @@
     <string name="vault_err_none">Não há chaves salvas na sua conta.</string>
     <string name="vault_err_short">A senha precisa ter pelo menos 10 caracteres.</string>
     <string name="vault_err_empty">Este celular não tem chaves para salvar.</string>
+    <string name="mail_alerts">Avisos de e-mail</string>
+    <string name="mail_alerts_how">A Capri avisa sobre e-mails que parecem importantes (urgentes, pagamentos, códigos, prazos, compromissos), do Gmail e de outros apps. Ela só olha o remetente e o assunto da notificação no seu celular: sem login no Google, nada é enviado e ela nunca responde nem envia e-mails. Desligado até você ligar.</string>
+    <string name="mail_alert_who">E-mail importante de %1$s.</string>
+    <string name="mail_alert_full">E-mail importante de %1$s: %2$s</string>
 </resources>

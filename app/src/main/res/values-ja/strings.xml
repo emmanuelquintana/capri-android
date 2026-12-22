@@ -1317,4 +1317,8 @@
     <string name="vault_err_none">アカウントに保存されたキーはありません。</string>
     <string name="vault_err_short">パスワードは10文字以上にしてください。</string>
     <string name="vault_err_empty">このスマホには保存するキーがありません。</string>
+    <string name="mail_alerts">メール通知</string>
+    <string name="mail_alerts_how">Gmailなどのメールアプリから、重要そうなメール（緊急、支払い、コード、期限、予定）をCapriが知らせます。スマホの通知の送信者と件名だけを見ます。Googleへのログインは不要で、何も送信せず、メールの返信や送信は一切しません。オンにするまでオフです。</string>
+    <string name="mail_alert_who">%1$sから重要なメールです。</string>
+    <string name="mail_alert_full">%1$sから重要なメール：%2$s</string>
 </resources>

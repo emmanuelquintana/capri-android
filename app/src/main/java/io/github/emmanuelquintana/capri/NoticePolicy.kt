@@ -23,5 +23,9 @@ internal class NoticePolicy(context: Context) {
     var read: String
         get() = prefs.getString("read", "off") ?: "off"
         set(value) { prefs.edit().putString("read", if (value == "who" || value == "full") value else "off").apply() }
+    /** (1.17, Emma: "avisa de los correos importantes de Gmail") Off unless you turn it on; reads only the notice's sender and subject. */
+    var mail: Boolean
+        get() = prefs.getBoolean("mail", false)
+        set(value) { prefs.edit().putBoolean("mail", value).apply() }
     fun permits(pkg: String) = NoticeFilter.permits(pkg, quiet, selectedOnly, selected)
 }

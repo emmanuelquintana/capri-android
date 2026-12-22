@@ -1339,4 +1339,8 @@
     <string name="vault_err_none">В твоём аккаунте нет сохранённых ключей.</string>
     <string name="vault_err_short">Пароль должен быть не короче 10 символов.</string>
     <string name="vault_err_empty">На этом телефоне нет ключей для сохранения.</string>
+    <string name="mail_alerts">Уведомления о почте</string>
+    <string name="mail_alerts_how">Capri сообщает о важных письмах (срочные, платежи, коды, сроки, встречи) из Gmail и других почтовых приложений. Она смотрит только на отправителя и тему уведомления на телефоне: без входа в Google, ничего не отправляется, письма она не отправляет и не отвечает. Выключено, пока не включишь.</string>
+    <string name="mail_alert_who">Важное письмо от %1$s.</string>
+    <string name="mail_alert_full">Важное письмо от %1$s: %2$s</string>
 </resources>
