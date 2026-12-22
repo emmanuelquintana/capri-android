@@ -9,8 +9,12 @@ import { parse, readBook, emptyBook, putItem, removeItem, bestMatch, sensitive, 
 const KEY = 'capri.places';
 let pendingForgetAll = 0; // until when a "¿borro todo?" waits for its "sí"
 
-const load = () => { try { return readBook(localStorage.getItem(KEY)); } catch { return emptyBook(); } };
-const save = (book) => { try { localStorage.setItem(KEY, JSON.stringify(book)); } catch { /* full or private: it is simply not kept */ } };
+/** The book as kept (the same one the voice uses; the places page reads and writes it too). */
+export const loadPlaces = () => { try { return readBook(localStorage.getItem(KEY)); } catch { return emptyBook(); } };
+/** Writes the whole book; storage full or blocked: it is simply not kept. */
+export const savePlaces = (book) => { try { localStorage.setItem(KEY, JSON.stringify(book)); } catch { /* full or private: it is simply not kept */ } };
+const load = loadPlaces;
+const save = savePlaces;
 
 /** What she does for a sentence about where things are, or null (then it is anything else): { line, face, private: true }. Called from extraAsk (asks.js). */
 export function placeAsk(text, lang) {

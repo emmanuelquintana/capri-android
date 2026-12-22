@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="places_title">Where I left things</string>
+    <string name="p_places_how">Where you left things, as you told me. It stays on this phone.</string>
+</resources>
