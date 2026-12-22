@@ -18,6 +18,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Settings in 7 sections**, with the status of everything in view (permissions, AI, voice).
 - **New guided tour** that explains voice, AI keys and your account, step by step.
 - **Easier voice:** when you turn on the voice, Capri downloads everything it needs by itself and picks the best engine for your phone. When you install or update, it suggests the recommended settings so it doesn't run slow, and you can change them right there.
+- **Log your spending by voice:** say "Capri, I spent 120 on food" and she notes it; ask "how much have I spent this month?" or set a limit ("set my limit to 3000") and she warns you when you get close or go over. It's all understood and kept only on your phone: no AI, and it doesn't travel with your account.
 
 ## 1.16.9
 
