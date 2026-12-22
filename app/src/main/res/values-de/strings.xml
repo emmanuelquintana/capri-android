@@ -1357,4 +1357,44 @@
     <string name="link_share_notpaired">Koppel zuerst deinen PC: sag Capri „koppel meinen PC“.</string>
     <string name="link_share_notfound">Ich habe deinen PC in diesem WLAN nicht gefunden.</string>
     <string name="link_share_failed">Senden fehlgeschlagen.</string>
+
+    <!-- (1.17) cuenta privada y bloqueo con huella/PIN -->
+    <string name="private_title">Privates Konto</string>
+    <string name="private_how">Optional. Dein Chat, dein Gedächtnis und deine Einstellungen werden verschlüsselt mit demselben Geheimnis wie deine Schlüssel im Konto gespeichert: nicht einmal Capri kann sie lesen. Was auf diesem Handy ist, ändert sich nicht.</string>
+    <string name="private_state_on">Dein Konto ist privat: Die Kopie in der Cloud ist verschlüsselt.</string>
+    <string name="private_state_off">Deine Kopie in der Cloud ist normal (unverschlüsselt).</string>
+    <string name="private_enable">Privates Konto aktivieren</string>
+    <string name="private_open">Meine private Kopie öffnen</string>
+    <string name="private_disable">Privates Konto deaktivieren</string>
+    <string name="private_disable_sure">Die Kopie in der Cloud wird wieder unverschlüsselt gespeichert und die private wird gelöscht. Was auf diesem Handy ist, ändert sich nicht. Weiter?</string>
+    <string name="private_lost">Ich habe mein Geheimnis verloren</string>
+    <string name="private_lost_sure">Ohne das Geheimnis lässt sich die private Kopie in der Cloud nicht öffnen: Sie wird gelöscht und das, was auf DIESEM Handy ist, wird neu unverschlüsselt gespeichert. Was nur in der Cloud war und hier fehlt, geht verloren. Weiter?</string>
+    <string name="private_warn">Wenn du dein Geheimnis verlierst, lässt sich die Kopie in der Cloud nicht wiederherstellen: Weder du noch Capri können sie öffnen. Was auf diesem Handy ist, wird nie angetastet, und die normale Kopie wird erst ersetzt, nachdem die private gespeichert und als lesbar geprüft wurde. Ältere Capri-Versionen können diese Kopie nicht lesen und überschreiben sie nicht. Bewahre dein Geheimnis sicher auf.</string>
+    <string name="private_understood">Verstanden</string>
+    <string name="private_ok_on">Privates Konto aktiviert. Die Kopie in der Cloud ist jetzt verschlüsselt.</string>
+    <string name="private_ok_off">Privates Konto deaktiviert. Die Kopie wird wieder normal gespeichert.</string>
+    <string name="private_err_secret">Dein Konto ist privat. Tippe in Dein Konto auf „Meine private Kopie öffnen“ und gib dein Geheimnis ein.</string>
+    <string name="private_err_wrong">Dieses Geheimnis öffnet deine private Kopie nicht.</string>
+    <string name="private_err_new">Deine private Kopie stammt von einer neueren Capri-Version. Aktualisiere die App, um sie zu öffnen.</string>
+    <string name="private_err_check">Ich konnte die private Kopie nicht prüfen, deshalb wurde nichts geändert. Versuche es erneut.</string>
+    <string name="lock_title">Sperre mit Fingerabdruck oder PIN</string>
+    <string name="lock_how">Optional. Dein Chat, deine Ausgaben und deine Schlüssel verlangen deinen Fingerabdruck, dein Gesicht oder die PIN des Handys. Capri speichert und sieht nichts davon: Sie nutzt die Sperre des Handys selbst. Solange gesperrt, laufen Musik, Lautstärke, Timer, Wetter und ihre Bewegungen weiter; ihr Chat, deine Ausgaben, dein Verlauf, was sie über dich weiß, deine Hinweise, deine Nachrichten, deine Anrufe und das Kopierte warten bis zum Entsperren. Bei aktiver Sperre sind keine Screenshots der App möglich.</string>
+    <string name="lock_state_on">Die Sperre ist aktiv.</string>
+    <string name="lock_state_off">Die Sperre ist aus.</string>
+    <string name="lock_enable">Sperre aktivieren</string>
+    <string name="lock_disable">Sperre deaktivieren</string>
+    <string name="lock_need_secure">Richte zuerst eine PIN, ein Muster oder einen Fingerabdruck auf deinem Handy ein (Einstellungen › Sicherheit).</string>
+    <string name="lock_on_done">Sperre aktiviert.</string>
+    <string name="lock_grace">Nach dem Verlassen erneut fragen: %1$s</string>
+    <string name="lock_g0">sofort</string>
+    <string name="lock_g1">nach 1 Minute</string>
+    <string name="lock_g5">nach 5 Minuten</string>
+    <string name="lock_g15">nach 15 Minuten</string>
+    <string name="lock_screen_title">Capri ist gesperrt</string>
+    <string name="lock_screen_how">Entsperre mit Fingerabdruck, Gesicht oder der PIN des Handys.</string>
+    <string name="lock_unlock">Entsperren</string>
+    <string name="lock_lost">Dein Handy hat keine Sperre mehr, deshalb wurde die von Capri ausgeschaltet.</string>
+    <string name="lock_prompt_title">Capri entsperren</string>
+    <string name="lock_prompt_sub">Nutze deinen Fingerabdruck oder die PIN des Handys</string>
+    <string name="lock_voice_line">Ich bin gesperrt. Öffne die App und entsperre mich mit Fingerabdruck oder PIN.</string>
 </resources>

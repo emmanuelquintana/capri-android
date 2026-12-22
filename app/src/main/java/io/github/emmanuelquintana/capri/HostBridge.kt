@@ -57,6 +57,13 @@ class HostBridge(private val service: CapriService) {
     fun fetchAbort(id: String) = fetch.abort(id)
 
     /** Modo ligero (Perf.kt), asked by her page as it starts (compat.js), before it draws anything. */
+    /** (1.17) The app lock (AppLock.kt): her page asks, at each thing she'd say that hands something of yours over. */
+    @JavascriptInterface
+    fun locked(): Boolean = AppLock.isLocked(service)
+
+    @JavascriptInterface
+    fun lockLine(): String = Lang.wrap(service).getString(R.string.lock_voice_line)
+
     @JavascriptInterface
     fun lite(): Boolean = Perf.lite(service)
 

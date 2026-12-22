@@ -60,7 +60,7 @@ object VaultCrypto {
         return out.chunked(4).joinToString("-")
     }
 
-    private fun key(secret: String, salt: ByteArray, iterations: Int): SecretKeySpec {
+    internal fun key(secret: String, salt: ByteArray, iterations: Int): SecretKeySpec {
         val spec = PBEKeySpec(canon(secret).toCharArray(), salt, iterations, 256)
         try {
             return SecretKeySpec(SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded, "AES")
@@ -94,5 +94,50 @@ object VaultCrypto {
         c.init(Cipher.DECRYPT_MODE, key(secret, salt, iterations), GCMParameterSpec(128, nonce))
         c.updateAAD(aad(uid))
         try { return c.doFinal(ct) } catch (_: AEADBadTagException) { throw Wrong() } catch (_: javax.crypto.BadPaddingException) { throw Wrong() }
+    }
+}
+
+/**
+ * (1.17) The private account: the whole cloud copy (chat, memory, settings) locked with the same secret as the saved keys.
+ * Same key derivation as the vault (VaultCrypto), another purpose string, and raw bytes instead of text (the copy is big):
+ *
+ *   bytes = "CP1" | iterations (4 bytes, big endian) | salt (16) | nonce (12) | AES-256-GCM ciphertext + tag (16)
+ *   AAD   = "capri-private/1/" + account uid
+ *
+ * The PC (private.rs) does exactly the same; see docs/private-account.md.
+ */
+object PrivateCrypto {
+    private val MAGIC = byteArrayOf('C'.code.toByte(), 'P'.code.toByte(), '1'.code.toByte())
+    private const val HEAD = 3 + 4 + 16 + 12
+    private val rng = SecureRandom()
+
+    private fun aad(uid: String) = "capri-private/1/$uid".toByteArray(Charsets.UTF_8)
+
+    /** True when [bytes] look like something this version made (the magic and a plausible size). */
+    fun looks(bytes: ByteArray) = bytes.size >= HEAD + 16 && bytes[0] == MAGIC[0] && bytes[1] == MAGIC[1] && bytes[2] == MAGIC[2]
+
+    fun seal(secret: String, uid: String, plain: ByteArray, iterations: Int = VaultCrypto.ITERATIONS,
+             salt: ByteArray = ByteArray(16).also { rng.nextBytes(it) }, nonce: ByteArray = ByteArray(12).also { rng.nextBytes(it) }): ByteArray {
+        val c = Cipher.getInstance("AES/GCM/NoPadding")
+        c.init(Cipher.ENCRYPT_MODE, VaultCrypto.key(secret, salt, iterations), GCMParameterSpec(128, nonce))
+        c.updateAAD(aad(uid))
+        val ct = c.doFinal(plain)
+        val head = java.nio.ByteBuffer.allocate(HEAD).put(MAGIC).putInt(iterations).put(salt).put(nonce).array()
+        return head + ct
+    }
+
+    /** Opens [bytes]; [VaultCrypto.Wrong] for a wrong secret or a changed copy, [VaultCrypto.Unknown] for something this version can't read. */
+    fun open(secret: String, uid: String, bytes: ByteArray): ByteArray {
+        if (!looks(bytes)) throw VaultCrypto.Unknown()
+        val b = java.nio.ByteBuffer.wrap(bytes)
+        b.position(3)
+        val iterations = b.getInt().takeIf { it in 100_000..5_000_000 } ?: throw VaultCrypto.Unknown()
+        val salt = ByteArray(16).also { b.get(it) }
+        val nonce = ByteArray(12).also { b.get(it) }
+        val ct = ByteArray(b.remaining()).also { b.get(it) }
+        val c = Cipher.getInstance("AES/GCM/NoPadding")
+        c.init(Cipher.DECRYPT_MODE, VaultCrypto.key(secret, salt, iterations), GCMParameterSpec(128, nonce))
+        c.updateAAD(aad(uid))
+        try { return c.doFinal(ct) } catch (_: AEADBadTagException) { throw VaultCrypto.Wrong() } catch (_: javax.crypto.BadPaddingException) { throw VaultCrypto.Wrong() }
     }
 }

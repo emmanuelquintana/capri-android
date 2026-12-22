@@ -928,6 +928,17 @@ class MainActivity : Activity() {
     }
     private val refreshLater = Runnable { if (!isFinishing) refresh() }
 
+    override fun onStart() {
+        super.onStart()
+        AppLock.secure(window, this)
+        AppLock.onStart(this) // (1.17) the lock screen goes over her if the lock is on and the grace has run out
+    }
+
+    override fun onStop() {
+        AppLock.onStop(this)
+        super.onStop()
+    }
+
     override fun onResume() {
         super.onResume()
         inFront = true
@@ -1664,7 +1675,7 @@ class MainActivity : Activity() {
             })
             build()
         }.also { personalKids += it }
-        val account = kid { addView(accountCard(), ui.block(4)); addView(vaultCard(), ui.block(12)) }
+        val account = kid { addView(accountCard(), ui.block(4)); addView(vaultCard(), ui.block(12)); addView(privateCard(), ui.block(12)); addView(lockCard(), ui.block(12)) }
         val memoryPage = kid {
         // what she remembers about you from her chats (memory.js): on or off, and each thing, to forget
         addView(ui.card(Hud.MANE).apply {
@@ -2201,6 +2212,91 @@ class MainActivity : Activity() {
         accountDraw()
     }
 
+
+    // ---------- (1.17) private account: the whole copy in your account locked with your secret (Account.kt, PrivateCrypto) ----------
+
+    private fun privateCard() = ui.card(Hud.YELLOW).apply {
+        addView(ui.label(getString(R.string.private_title), Hud.YELLOW))
+        addView(ui.text(getString(R.string.private_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val state = ui.text("", 13f, Hud.PAPER, ui.body)
+        addView(state, ui.block(6))
+        val enable = ui.button(getString(R.string.private_enable), Ui.Kind.GREEN) { privateEnableAsk() }
+        val open = ui.button(getString(R.string.private_open), Ui.Kind.LINE) { privateOpen() }
+        val change = ui.button(getString(R.string.vault_change), Ui.Kind.LINE) { privateChange() }
+        val off = ui.button(getString(R.string.private_disable), Ui.Kind.LINE) {
+            android.app.AlertDialog.Builder(this@MainActivity).setMessage(R.string.private_disable_sure)
+                .setPositiveButton(R.string.private_disable) { _, _ -> vaultRun({ Account.privateDisable(this@MainActivity); 0 }) { say(R.string.private_ok_off) } }
+                .setNegativeButton(android.R.string.cancel, null).show()
+        }
+        val lost = ui.button(getString(R.string.private_lost), Ui.Kind.LINE) {
+            android.app.AlertDialog.Builder(this@MainActivity).setMessage(R.string.private_lost_sure)
+                .setPositiveButton(R.string.private_lost) { _, _ -> vaultRun({ Account.privateDisable(this@MainActivity, lost = true); 0 }) { say(R.string.private_ok_off) } }
+                .setNegativeButton(android.R.string.cancel, null).show()
+        }
+        listOf(enable, open, change, off, lost).forEach { addView(it, ui.block(8)) }
+        val previous = accountDraw
+        accountDraw = {
+            previous()
+            val on = Account.privateOn(this@MainActivity)
+            visibility = if (Account.signedIn(this@MainActivity)) View.VISIBLE else View.GONE
+            state.text = getString(if (on) R.string.private_state_on else R.string.private_state_off)
+            enable.visibility = if (on) View.GONE else View.VISIBLE
+            open.visibility = if (on) View.GONE else View.VISIBLE
+            listOf(change, off, lost).forEach { it.visibility = if (on) View.VISIBLE else View.GONE }
+        }
+        accountDraw()
+    }
+
+    /** The warning first (a lost secret is a lost cloud copy), then the secret (the one already used for the keys, or a new one), then the move. */
+    private fun privateEnableAsk() {
+        android.app.AlertDialog.Builder(this).setTitle(R.string.private_title).setMessage(R.string.private_warn)
+            .setPositiveButton(R.string.private_understood) { _, _ ->
+                vaultSave { secret -> vaultRun({ Account.privateEnable(this, secret); 0 }) { say(R.string.private_ok_on) } }
+            }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    /** This phone has no secret for a private copy (a new phone, or after signing out): typed once, the copy opens and comes here. */
+    private fun privateOpen() = vaultAsk(R.string.private_open) { secret ->
+        say(R.string.account_working)
+        var copy: Triple<Long, String, org.json.JSONObject>? = null
+        inBackground({
+            copy = Account.download(this, secret)
+            if (copy != null) Vault.keep(this, secret)
+        }) {
+            val c = copy
+            if (c == null) say(R.string.account_empty) else restoreCopy(c.third)
+        }
+    }
+
+    private fun privateChange() = vaultChange()
+
+    // ---------- (1.17) lock with your fingerprint, face or the phone's PIN (AppLock.kt) ----------
+
+    private fun lockCard() = ui.card(Hud.CYAN).apply {
+        addView(ui.label(getString(R.string.lock_title), Hud.CYAN))
+        addView(ui.text(getString(R.string.lock_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val state = ui.text("", 13f, Hud.PAPER, ui.body)
+        addView(state, ui.block(6))
+        val toggle = ui.button("", Ui.Kind.GREEN) {
+            if (AppLock.enabled(this@MainActivity)) AppLock.confirm(this@MainActivity) { AppLock.setEnabled(this@MainActivity, false); lockDraw() }
+            else if (!AppLock.canLock(this@MainActivity)) say(R.string.lock_need_secure)
+            else AppLock.confirm(this@MainActivity) { AppLock.setEnabled(this@MainActivity, true); AppLock.unlockNow(); lockDraw(); say(R.string.lock_on_done) }
+        }
+        val grace = ui.button("", Ui.Kind.LINE) { AppLock.nextGrace(this@MainActivity); lockDraw() }
+        addView(toggle, ui.block(8))
+        addView(grace, ui.block(8))
+        lockDraw = {
+            val on = AppLock.enabled(this@MainActivity)
+            state.text = getString(if (on) R.string.lock_state_on else R.string.lock_state_off)
+            toggle.text = getString(if (on) R.string.lock_disable else R.string.lock_enable).uppercase()
+            grace.visibility = if (on) View.VISIBLE else View.GONE
+            grace.text = getString(R.string.lock_grace, AppLock.graceLabel(this@MainActivity))
+        }
+        lockDraw()
+    }
+    private var lockDraw: () -> Unit = {}
+
     private fun say(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
 
     /** Account work with a number to tell (how many keys); a failure shows its reason like the rest of the account card. */
@@ -2221,8 +2317,9 @@ class MainActivity : Activity() {
     }
 
     /** Lock and save. With a secret remembered on this phone it's one tap; the first time Capri makes a recovery code (or you give your own). */
-    private fun vaultSave() {
-        Vault.remembered(this)?.let { secret ->
+    private fun vaultSave(fresh: Boolean = false, use: ((String) -> Unit)? = null) {
+        (if (fresh) null else Vault.remembered(this))?.let { secret ->
+            if (use != null) { use(secret); return }
             vaultRun({ Vault.save(this, secret) }) { n -> say(getString(R.string.vault_ok_saved, n)) }
             return
         }
@@ -2238,13 +2335,13 @@ class MainActivity : Activity() {
             say(R.string.vault_copied)
         }, ui.block(4))
         android.app.AlertDialog.Builder(this).setTitle(R.string.vault_save).setView(box)
-            .setPositiveButton(R.string.vault_noted) { _, _ -> vaultConfirm(code) }
-            .setNeutralButton(R.string.vault_own) { _, _ -> vaultOwn() }
+            .setPositiveButton(R.string.vault_noted) { _, _ -> vaultConfirm(code, use) }
+            .setNeutralButton(R.string.vault_own) { _, _ -> vaultOwn(use) }
             .setNegativeButton(android.R.string.cancel, null).show()
     }
 
     /** The code typed back once, so it's really been written down. */
-    private fun vaultConfirm(code: String) {
+    private fun vaultConfirm(code: String, use: ((String) -> Unit)? = null) {
         val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
         val field = ui.field(getString(R.string.vault_secret_hint), secret = true)
         box.addView(ui.text(getString(R.string.vault_confirm), 14f, Hud.PAPER, ui.body), ui.block(8))
@@ -2252,6 +2349,7 @@ class MainActivity : Activity() {
         android.app.AlertDialog.Builder(this).setTitle(R.string.vault_save).setView(box)
             .setPositiveButton(R.string.vault_save) { _, _ ->
                 if (VaultCrypto.canon(field.text.toString()) != VaultCrypto.canon(code)) say(R.string.vault_mismatch)
+                else if (use != null) use(code)
                 else vaultRun({ Vault.save(this, code) }) { n -> say(getString(R.string.vault_ok_saved, n)) }
             }
             .setNegativeButton(android.R.string.cancel, null).show()
@@ -2286,10 +2384,10 @@ class MainActivity : Activity() {
                 box.addView(ui.text(getString(R.string.vault_explain), 14f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
                 box.addView(ui.text(code, 18f, Hud.YELLOW, ui.mono).apply { setTextIsSelectable(true) }, ui.block(8))
                 android.app.AlertDialog.Builder(this).setTitle(R.string.vault_new_code).setView(box)
-                    .setPositiveButton(R.string.vault_noted) { _, _ -> vaultRun({ Vault.change(this, old, code); 0 }) { say(R.string.vault_ok_changed) } }
+                    .setPositiveButton(R.string.vault_noted) { _, _ -> vaultRun({ Vault.changeAll(this, old, code); 0 }) { say(R.string.vault_ok_changed) } }
                     .setNegativeButton(android.R.string.cancel, null).show()
             }
-            .setNeutralButton(R.string.vault_own) { _, _ -> vaultOwn { new -> vaultRun({ Vault.change(this, old, new); 0 }) { say(R.string.vault_ok_changed) } } }
+            .setNeutralButton(R.string.vault_own) { _, _ -> vaultOwn { new -> vaultRun({ Vault.changeAll(this, old, new); 0 }) { say(R.string.vault_ok_changed) } } }
             .setNegativeButton(android.R.string.cancel, null).show()
     }
 
@@ -2330,10 +2428,13 @@ class MainActivity : Activity() {
     private fun offerCopy(askFirst: Boolean) {
         say(R.string.account_working)
         var found: Triple<Long, String, org.json.JSONObject>? = null
+        var needSecret = false
         inBackground({
-            found = Account.download(this)
+            // (1.17) a private account: this phone doesn't have the secret yet, it's asked for (nothing is saved over the private copy)
+            try { found = Account.download(this) } catch (f: Account.Failed) { if (f.why == R.string.private_err_secret) { needSecret = true; return@inBackground } else throw f }
             if (found == null) Account.upload(this)
         }) {
+            if (needSecret) { privateOpen(); return@inBackground }
             val copy = found
             if (copy == null) { say(R.string.account_empty); accountDraw(); return@inBackground }
             val day = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(copy.first))
@@ -3642,6 +3743,13 @@ class MainActivity : Activity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == AppLock.REQ_CONFIRM) { // (1.17)
+            AppLock.confirmed() // the lock was turned on or off: the system's prompt was answered
+            val next = AppLock.pending
+            AppLock.pending = null
+            if (resultCode == RESULT_OK) { next?.invoke(); AppLock.secure(window, this) }
+            return
+        }
         if (resultCode != RESULT_OK) return
         if (requestCode == PageActivity.PICK_MUSIC) { data?.let { music.picked(it) }; return }
         if (requestCode == PageActivity.PICK_MUSIC_FOLDER) { data?.let { music.folderPicked(it) }; return }

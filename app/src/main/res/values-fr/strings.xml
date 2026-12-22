@@ -1368,4 +1368,44 @@
     <string name="link_share_notpaired">Associe d’abord ton PC : dis à Capri « associe mon PC ».</string>
     <string name="link_share_notfound">Je n’ai pas trouvé ton PC sur ce Wi-Fi.</string>
     <string name="link_share_failed">Impossible de l’envoyer.</string>
+
+    <!-- (1.17) cuenta privada y bloqueo con huella/PIN -->
+    <string name="private_title">Compte privé</string>
+    <string name="private_how">Facultatif. Ton chat, ta mémoire et tes réglages sont enregistrés dans ton compte, chiffrés avec le même secret que tes clés : même Capri ne peut pas les lire. Ce qui est sur ce téléphone ne change pas.</string>
+    <string name="private_state_on">Ton compte est privé : la copie en ligne est chiffrée.</string>
+    <string name="private_state_off">Ta copie en ligne est normale (non chiffrée).</string>
+    <string name="private_enable">Activer le compte privé</string>
+    <string name="private_open">Ouvrir ma copie privée</string>
+    <string name="private_disable">Désactiver le compte privé</string>
+    <string name="private_disable_sure">La copie en ligne sera de nouveau enregistrée sans chiffrement et la copie privée sera effacée. Ce qui est sur ce téléphone ne change pas. Continuer ?</string>
+    <string name="private_lost">J\'ai perdu mon secret</string>
+    <string name="private_lost_sure">Sans le secret, la copie privée en ligne ne peut pas être ouverte : elle sera effacée et ce qui est sur CE téléphone sera de nouveau enregistré, sans chiffrement. Ce qui n\'était que dans le cloud et pas ici est perdu. Continuer ?</string>
+    <string name="private_warn">Si tu perds ton secret, la copie en ligne est irrécupérable : ni toi ni Capri ne pourrez l\'ouvrir. Ce qui est sur ce téléphone n\'est jamais touché, et la copie normale n\'est remplacée qu\'une fois la copie privée enregistrée et vérifiée. Les anciennes versions de Capri ne peuvent pas lire cette copie et ne l\'écraseront pas. Garde ton secret en lieu sûr.</string>
+    <string name="private_understood">Compris</string>
+    <string name="private_ok_on">Compte privé activé. La copie en ligne est maintenant chiffrée.</string>
+    <string name="private_ok_off">Compte privé désactivé. La copie est de nouveau enregistrée normalement.</string>
+    <string name="private_err_secret">Ton compte est privé. Dans Ton compte, touche « Ouvrir ma copie privée » et saisis ton secret.</string>
+    <string name="private_err_wrong">Ce secret n\'ouvre pas ta copie privée.</string>
+    <string name="private_err_new">Ta copie privée vient d\'une version plus récente de Capri. Mets l\'appli à jour pour l\'ouvrir.</string>
+    <string name="private_err_check">Je n\'ai pas pu vérifier la copie privée, donc rien n\'a changé. Réessaie.</string>
+    <string name="lock_title">Verrouillage par empreinte ou code</string>
+    <string name="lock_how">Facultatif. Ton chat, tes dépenses et tes clés demandent ton empreinte, ton visage ou le code du téléphone. Capri ne stocke ni ne voit rien de cela : elle utilise le verrouillage du téléphone. Tant qu\'elle est verrouillée, la musique, le volume, les minuteurs, la météo et ses mouvements continuent ; son chat, tes dépenses, ton historique, ce qu\'elle retient de toi, tes notifications, tes messages, tes appels et ce que tu as copié attendent le déverrouillage. Avec le verrouillage, l\'appli ne peut pas être capturée en image.</string>
+    <string name="lock_state_on">Le verrouillage est activé.</string>
+    <string name="lock_state_off">Le verrouillage est désactivé.</string>
+    <string name="lock_enable">Activer le verrouillage</string>
+    <string name="lock_disable">Désactiver le verrouillage</string>
+    <string name="lock_need_secure">Configure d\'abord un code, un schéma ou une empreinte sur ton téléphone (Réglages › Sécurité).</string>
+    <string name="lock_on_done">Verrouillage activé.</string>
+    <string name="lock_grace">Redemander après la sortie : %1$s</string>
+    <string name="lock_g0">tout de suite</string>
+    <string name="lock_g1">après 1 minute</string>
+    <string name="lock_g5">après 5 minutes</string>
+    <string name="lock_g15">après 15 minutes</string>
+    <string name="lock_screen_title">Capri est verrouillée</string>
+    <string name="lock_screen_how">Déverrouille avec ton empreinte, ton visage ou le code du téléphone.</string>
+    <string name="lock_unlock">Déverrouiller</string>
+    <string name="lock_lost">Ton téléphone n\'a plus de verrouillage, donc celui de Capri s\'est désactivé.</string>
+    <string name="lock_prompt_title">Déverrouiller Capri</string>
+    <string name="lock_prompt_sub">Utilise ton empreinte ou le code du téléphone</string>
+    <string name="lock_voice_line">Je suis verrouillée. Ouvre l\'appli et déverrouille-moi avec ton empreinte ou ton code.</string>
 </resources>

@@ -113,16 +113,29 @@ object Vault {
         Diag.add("I", "vault: secret changed")
     }
 
-    /** Erases the locked copy from the account and forgets the secret on this phone. The keys on this phone stay. Blocking. */
+    /**
+     * (1.17) One secret for the keys and the private account: a new one re-locks both (the private copy first, proven to open, then the keys).
+     * Whatever isn't in use is skipped. Blocking.
+     */
+    fun changeAll(c: Context, old: String, new: String) {
+        if (!acceptable(new)) throw Account.Failed(R.string.vault_err_short)
+        val hasKeys = Account.vaultGet(c) != null
+        if (Account.privateOn(c)) Account.privateChange(c, old, new)
+        if (hasKeys) change(c, old, new) else remember(new)
+    }
+
+    /** Erases the locked copy from the account and forgets the secret on this phone (unless the private account still needs it). The keys on this phone stay. Blocking. */
     fun remove(c: Context) {
         Account.vaultDrop(c)
-        forget(c)
+        if (!Account.privateOn(c)) forget(c)
         Diag.add("I", "vault: erased")
     }
 
     // ---- «update with one tap»: the secret kept sealed in this phone's Keystore, only after you saved or opened with it ----
 
     private fun prefs(c: Context) = c.getSharedPreferences("account", Context.MODE_PRIVATE)
+    /** The secret, kept sealed on this phone (also used by the private account: one secret for keys, chat and memory). */
+    fun keep(c: Context, secret: String) = remember(c, secret)
     private fun remember(c: Context, secret: String) { prefs(c).edit().putString("vsec", Store(c).seal(VaultCrypto.canon(secret))).apply() }
     fun forget(c: Context) { prefs(c).edit().remove("vsec").apply() }
     fun remembered(c: Context): String? = prefs(c).getString("vsec", null)?.let { Store(c).open(it) }?.ifEmpty { null }

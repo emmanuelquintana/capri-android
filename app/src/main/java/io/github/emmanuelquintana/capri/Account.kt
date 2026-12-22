@@ -116,6 +116,11 @@ object Account {
             if (f.why != R.string.account_err_none) throw f
         }
         runCatching { vaultDrop(c) } // (1.17) the locked keys go with the account
+        runCatching { // (1.17) and so does the private copy
+            val k = URL(privUrl(c)).openConnection() as HttpURLConnection
+            k.setRequestProperty("Authorization", "Bearer $id")
+            send(k, "DELETE", null, null)
+        }
         try {
             post("$AUTH:delete?key=$KEY", JSONObject().put("idToken", id))
         } catch (f: Failed) {
@@ -289,24 +294,14 @@ object Account {
         java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8))
             .joinToString("") { "%02x".format(it.toInt() and 0xff) }
 
-    /** Saves this phone's snapshot. Blocking. [force] (the "Guardar ahora" button) saves even when nothing changed;
-     *  otherwise an identical snapshot (same hash as the last save, without its time) only moves the "saved" mark. */
-    fun upload(c: Context, force: Boolean = false, auto: Boolean = false) {
-        // (1.12.0) the cloud copy first: chats from your other devices (the PC too) joined into this one, and what
-        // only they save kept as it is, so a save from here never wipes theirs
-        // (1.16.3) nothing of this phone changed since the last save: not even a read of the cloud copy (Spark quota: 50k reads a day)
-        val localHash = sha256Hex(JSONObject(snapshot(c).toString()).apply { remove("at") }.toString())
-        if (!force && localHash == prefs(c).getString("uphl", null)) {
-            prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
-            return
-        }
-        // (1.17) a failed read (429 quota, no signal) is NOT «no copy yet»: it used to go on and write over the cloud copy
-        // without joining it, and it spent a second call of the shared daily quota. Only a 404 means there is no copy.
-        val cloud = download(c)?.third
+    /** The cloud copy joined with this phone's, packed: chats from your other devices joined into this one's, what only they save
+     *  kept as it is, and small enough for one document. Shared by every kind of save (plain, private, switching between them). */
+    private fun joinAndPack(c: Context, cloud: JSONObject?): Pair<JSONObject, ByteArray> {
         cloud?.optJSONArray("chatlog")?.let { ChatLog.merge(c, it) }
         cloud?.optJSONObject("convs")?.let { Conversations.merge(c, it) } // (1.16.0)
         val snap = snapshot(c)
         cloud?.keys()?.forEach { k -> if (!snap.has(k)) snap.put(k, cloud.get(k)) }
+        snap.remove("pv") // (1.17) the mark of the stand-in copy never travels inside a real one
         // (1.15.14) Firestore refuses a document over 1 MiB, and the copy travels as base64 (a third bigger): so the gzip
         // must stay under ~750 KB, not 900 KB. Too big no longer stops saving: the oldest chat goes first, then the photo.
         var gz = pack(snap)
@@ -321,25 +316,56 @@ object Account {
             gz = pack(snap)
         }
         if (gz.size > MAX_GZ) throw Failed(R.string.account_err_big)
-        // (1.16.2) same as the last save (the time aside): nothing to write, the server quota is saved for real changes.
-        // With no cloud copy yet, or when forced, it always goes up.
-        val hash = sha256Hex(JSONObject(snap.toString()).apply { remove("at") }.toString())
-        if (!force && cloud != null && hash == prefs(c).getString("uph", null)) {
+        return snap to gz
+    }
+
+    private fun plainFields(snap: JSONObject, gz: ByteArray, manual: Boolean) = JSONObject()
+        .put("data", JSONObject().put("bytesValue", Base64.encodeToString(gz, Base64.NO_WRAP)))
+        .put("at", JSONObject().put("integerValue", snap.getLong("at").toString()))
+        .put("device", JSONObject().put("stringValue", android.os.Build.MODEL.take(40)))
+        .also { if (manual) it.put("manual", JSONObject().put("booleanValue", true)) }
+
+    private fun patch(c: Context, url: String, fields: JSONObject) {
+        val conn = URL(url).openConnection() as HttpURLConnection
+        conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
+        send(conn, "PATCH", "application/json", JSONObject().put("fields", fields).toString())
+        tally(c, "w")
+    }
+
+    /** Saves this phone's snapshot. Blocking. [force] (the "Guardar ahora" button) saves even when nothing changed;
+     *  otherwise an identical snapshot (same hash as the last save, without its time) only moves the "saved" mark. */
+    fun upload(c: Context, force: Boolean = false, auto: Boolean = false) {
+        // (1.12.0) the cloud copy first: chats from your other devices (the PC too) joined into this one, and what
+        // only they save kept as it is, so a save from here never wipes theirs
+        // (1.16.3) nothing of this phone changed since the last save: not even a read of the cloud copy (Spark quota: 50k reads a day)
+        val localHash = sha256Hex(JSONObject(snapshot(c).toString()).apply { remove("at") }.toString())
+        if (!force && localHash == prefs(c).getString("uphl", null) && !prefs(c).getBoolean("restub", false)) {
             prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
             return
         }
-        val fields = JSONObject()
-            .put("data", JSONObject().put("bytesValue", Base64.encodeToString(gz, Base64.NO_WRAP)))
-            .put("at", JSONObject().put("integerValue", snap.getLong("at").toString()))
-            .put("device", JSONObject().put("stringValue", android.os.Build.MODEL.take(40)))
+        // (1.17) a failed read (429 quota, no signal) is NOT «no copy yet»: it used to go on and write over the cloud copy
+        // without joining it, and it spent a second call of the shared daily quota. Only a 404 means there is no copy.
+        // (1.17) a private copy that can't be opened (no secret on this phone) stops here: nothing is written over it.
+        val cloud = download(c)?.third
+        val (snap, gz) = joinAndPack(c, cloud)
+        // (1.16.2) same as the last save (the time aside): nothing to write, the server quota is saved for real changes.
+        // With no cloud copy yet, or when forced, it always goes up.
+        val hash = sha256Hex(JSONObject(snap.toString()).apply { remove("at") }.toString())
+        val priv = privateOn(c)
+        if (!force && cloud != null && hash == prefs(c).getString("uph", null) && !prefs(c).getBoolean("restub", false)) {
+            prefs(c).edit().putLong("up", System.currentTimeMillis()).apply()
+            return
+        }
         // (1.17) every save a person asked for («Guardar ahora», «conservar la de aquí», first sign-in) is marked, so a server rule
         // that limits the automatic saves can let it through
-        if (force || !auto) fields.put("manual", JSONObject().put("booleanValue", true))
-        val body = JSONObject().put("fields", fields)
-        val conn = URL(docUrl(c)).openConnection() as HttpURLConnection
-        conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
-        send(conn, "PATCH", "application/json", body.toString())
-        tally(c, "w")
+        val manual = force || !auto
+        if (priv) {
+            // (1.17) private account: the copy goes up locked, in its own document; the plain document only holds a stand-in
+            patch(c, privUrl(c), privateFields(PrivateCrypto.seal(secret(c), uid(c), gz), snap, manual))
+            if (prefs(c).getBoolean("restub", false)) { writeStub(c); prefs(c).edit().putBoolean("restub", false).apply() }
+        } else {
+            patch(c, docUrl(c), plainFields(snap, gz, manual))
+        }
         prefs(c).edit().putLong("up", System.currentTimeMillis()).putString("uph", hash).putString("uphl", localHash).apply()
     }
 
@@ -353,20 +379,155 @@ object Account {
         if (kind == "w") Diag.add("I", "account: today ${p.getInt("tr", 0)} reads, ${p.getInt("tw", 0)} writes")
     }
 
-    /** The saved copy (when it was made, on which phone, and the snapshot), or null when there's none yet. */
-    fun download(c: Context): Triple<Long, String, JSONObject>? {
-        val conn = URL(docUrl(c)).openConnection() as HttpURLConnection
+    /** The plain document's fields, or null when there is none (404). */
+    private fun readFields(c: Context, url: String): JSONObject? {
+        val conn = URL(url).openConnection() as HttpURLConnection
         conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
         val r = try {
             send(conn, "GET", null, null).also { tally(c, "r") }
         } catch (f: Failed) {
             if (f.why == R.string.account_err_none) { tally(c, "r"); return null } else throw f
         }
-        val f = r.optJSONObject("fields") ?: return null
+        return r.optJSONObject("fields")
+    }
+
+    private fun meta(f: JSONObject) = f.optJSONObject("at")?.optString("integerValue")?.toLongOrNull() to (f.optJSONObject("device")?.optString("stringValue") ?: "")
+
+    private fun gunzip(raw: ByteArray) = JSONObject(GZIPInputStream(ByteArrayInputStream(raw)).use { it.readBytes().toString(Charsets.UTF_8) })
+
+    private fun plainRead(c: Context): Triple<Long, String, JSONObject>? {
+        val f = readFields(c, docUrl(c)) ?: return null
         val raw = Base64.decode(f.optJSONObject("data")?.optString("bytesValue") ?: return null, Base64.DEFAULT)
-        val text = GZIPInputStream(ByteArrayInputStream(raw)).use { it.readBytes().toString(Charsets.UTF_8) }
-        return Triple(f.optJSONObject("at")?.optString("integerValue")?.toLongOrNull() ?: 0L,
-            f.optJSONObject("device")?.optString("stringValue") ?: "", JSONObject(text))
+        val (at, device) = meta(f)
+        return Triple(at ?: 0L, device, gunzip(raw))
+    }
+
+    /** The saved copy (when it was made, on which phone, and the snapshot), or null when there's none yet.
+     *  (1.17) A private copy is opened with the secret this phone remembers, or with [with] (what was just typed). */
+    fun download(c: Context, with: String? = null): Triple<Long, String, JSONObject>? {
+        val priv = privateOn(c)
+        // a private account reads only its own document; the plain one is looked at once a day, in case an older Capri wrote over it
+        val day = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(java.util.Date())
+        val checkPlain = !priv || prefs(c).getString("pchk", "") != day
+        val plain = if (checkPlain) plainRead(c) else null
+        val stubbed = plain != null && isStub(plain.third)
+        if (!priv && !stubbed) return plain
+        val locked = privateRead(c, with)
+        if (checkPlain) prefs(c).edit().putString("pchk", day).apply()
+        if (stubbed || locked != null) prefs(c).edit().putBoolean("priv", true).apply() // this phone keeps the copy private from now on
+        if (plain != null && !stubbed) {
+            // (1.17) an older Capri saved a plain copy next to the private one: both are joined, nothing of either is lost, and the
+            // next save puts it back under lock
+            prefs(c).edit().putBoolean("restub", true).apply()
+            val p = locked?.third
+            p?.optJSONArray("chatlog")?.let { ChatLog.merge(c, it) }
+            p?.optJSONObject("convs")?.let { Conversations.merge(c, it) }
+            p?.keys()?.forEach { k -> if (!plain.third.has(k)) plain.third.put(k, p.get(k)) }
+            return plain
+        }
+        return locked
+    }
+
+    // ---------- (1.17) the private account: the whole copy locked with the same secret as the saved keys ----------
+    // The copy lives in its own document (users/{uid}/data/private) as locked bytes (PrivateCrypto). The usual document stays, holding only a
+    // small stand-in ("pv": 1) so a Capri that doesn't know this finds a copy that says nothing, instead of nothing: it can't open the private
+    // one and never writes to it. If such a Capri saves its own plain copy over the stand-in, this one notices, joins both and locks again.
+
+    private fun privUrl(c: Context) = "$DOC/${prefs(c).getString("uid", "")}/data/private"
+    fun privateOn(c: Context) = prefs(c).getBoolean("priv", false)
+
+    private fun isStub(j: JSONObject) = j.optInt("pv") == 1 && !j.has("config") && !j.has("memory") && !j.has("chatlog") && !j.has("convs")
+
+    private fun secret(c: Context): String = Vault.remembered(c) ?: throw Failed(R.string.private_err_secret)
+
+    private fun privateFields(bytes: ByteArray, snap: JSONObject, manual: Boolean) = JSONObject()
+        .put("data", JSONObject().put("bytesValue", Base64.encodeToString(bytes, Base64.NO_WRAP)))
+        .put("at", JSONObject().put("integerValue", snap.getLong("at").toString()))
+        .put("device", JSONObject().put("stringValue", android.os.Build.MODEL.take(40)))
+        .put("alg", JSONObject().put("stringValue", "cp1"))
+        .also { if (manual) it.put("manual", JSONObject().put("booleanValue", true)) }
+
+    /** The locked bytes in the account, with when and from which phone, or null when there are none. */
+    private fun privateRaw(c: Context): Triple<Long, String, ByteArray>? {
+        val f = readFields(c, privUrl(c)) ?: return null
+        val raw = Base64.decode(f.optJSONObject("data")?.optString("bytesValue") ?: return null, Base64.DEFAULT)
+        val (at, device) = meta(f)
+        return Triple(at ?: 0L, device, raw)
+    }
+
+    private fun privateRead(c: Context, with: String? = null): Triple<Long, String, JSONObject>? {
+        val raw = privateRaw(c) ?: return null
+        val sec = with ?: secret(c)
+        try {
+            return Triple(raw.first, raw.second, gunzip(PrivateCrypto.open(sec, uid(c), raw.third)))
+        } catch (_: VaultCrypto.Wrong) {
+            throw Failed(R.string.private_err_wrong)
+        } catch (_: VaultCrypto.Unknown) {
+            throw Failed(R.string.private_err_new)
+        } catch (_: Exception) {
+            throw Failed(R.string.private_err_new)
+        }
+    }
+
+    /** The stand-in in the plain document: a valid, empty-looking copy that only says «this account is private». */
+    private fun writeStub(c: Context) {
+        val stub = JSONObject().put("v", 1).put("pv", 1).put("at", 1L).put("app", BuildConfig.VERSION_NAME)
+        val fields = JSONObject()
+            .put("data", JSONObject().put("bytesValue", Base64.encodeToString(pack(stub), Base64.NO_WRAP)))
+            .put("at", JSONObject().put("integerValue", "1"))
+            .put("device", JSONObject().put("stringValue", "Capri (cuenta privada)"))
+            .put("manual", JSONObject().put("booleanValue", true))
+        patch(c, docUrl(c), fields)
+    }
+
+    /**
+     * Turns the private account on with [secret]. Blocking. The plain copy is only replaced by the stand-in after the locked one has been
+     * written, read back from the server and opened with the secret: if any step fails the plain copy is exactly as it was. This phone's own
+     * data is never touched.
+     */
+    fun privateEnable(c: Context, secret: String) {
+        if (!Vault.acceptable(secret)) throw Failed(R.string.vault_err_short)
+        val cloud = download(c, VaultCrypto.canon(secret))?.third // a copy already private is opened with this secret (wrong one: stops here)
+        val (snap, gz) = joinAndPack(c, cloud)
+        patch(c, privUrl(c), privateFields(PrivateCrypto.seal(secret, uid(c), gz), snap, true))
+        val back = privateRaw(c) ?: throw Failed(R.string.private_err_check)
+        val same = try { PrivateCrypto.open(secret, uid(c), back.third).contentEquals(gz) } catch (_: Exception) { false }
+        if (!same) throw Failed(R.string.private_err_check)
+        writeStub(c)
+        Vault.keep(c, secret)
+        val hash = sha256Hex(JSONObject(snap.toString()).apply { remove("at") }.toString())
+        prefs(c).edit().putBoolean("priv", true).putBoolean("restub", false).putLong("up", System.currentTimeMillis())
+            .putString("uph", hash).putString("uphl", sha256Hex(JSONObject(snapshot(c).toString()).apply { remove("at") }.toString())).apply()
+        Diag.add("I", "account: private on")
+    }
+
+    /**
+     * Turns it off: the copy goes back to the usual document first, and only then is the locked one erased. With [lost] (the secret is gone)
+     * the copy that comes back is this phone's own data, because the locked one can't be opened.
+     */
+    fun privateDisable(c: Context, lost: Boolean = false) {
+        val cloud = if (lost) null else privateRead(c)?.third
+        val (snap, gz) = joinAndPack(c, cloud)
+        patch(c, docUrl(c), plainFields(snap, gz, true))
+        val conn = URL(privUrl(c)).openConnection() as HttpURLConnection
+        conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
+        try { send(conn, "DELETE", null, null) } catch (f: Failed) { if (f.why != R.string.account_err_none) throw f }
+        tally(c, "w")
+        val hash = sha256Hex(JSONObject(snap.toString()).apply { remove("at") }.toString())
+        prefs(c).edit().putBoolean("priv", false).putBoolean("restub", false).putLong("up", System.currentTimeMillis()).putString("uph", hash).apply()
+        Diag.add("I", "account: private off${if (lost) " (secret lost, copy rebuilt from this phone)" else ""}")
+    }
+
+    /** A new secret for the locked copy; the old one must open it first. Blocking. */
+    fun privateChange(c: Context, old: String, new: String) {
+        if (!Vault.acceptable(new)) throw Failed(R.string.vault_err_short)
+        val cloud = privateRead(c, VaultCrypto.canon(old))?.third ?: throw Failed(R.string.private_err_check)
+        val (snap, gz) = joinAndPack(c, cloud)
+        patch(c, privUrl(c), privateFields(PrivateCrypto.seal(new, uid(c), gz), snap, true))
+        val back = privateRaw(c) ?: throw Failed(R.string.private_err_check)
+        val same = try { PrivateCrypto.open(new, uid(c), back.third).contentEquals(gz) } catch (_: Exception) { false }
+        if (!same) throw Failed(R.string.private_err_check)
+        Vault.keep(c, new)
     }
 
     // ---------- (1.17) the keys you chose to keep, locked on this phone (Vault.kt) ----------
