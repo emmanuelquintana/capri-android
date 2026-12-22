@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Note tes dépenses avec une photo du ticket :** partage-la avec Capri, ou ajoute-la avec le 📎 du chat et écris « ticket » : elle lit la photo sur ton téléphone, te propose magasin, total, date et catégorie, et ne le note que quand tu dis « oui » ou que tu corriges (« c’est 115 », « c’est de la nourriture », « c’était hier »). S’il y a deux totaux, une autre monnaie ou une date incertaine, elle te demande au lieu de deviner. La photo n’est pas gardée et ne quitte pas ton téléphone ; si ton téléphone ne peut pas la lire, elle te demande ta permission (à chaque fois) avant de l’envoyer à ton IA.
 - **Cobalt, un nouveau RPG cyberpunk** dans Jeux : guide Capri sur 5 étages de néon, choisis tes coups (entaille, piratage, bouclier, surcharge) en voyant ce que prépare chaque ennemi, améliore Capri entre les étages et bats ORACLE-0. Avec sa propre musique.
 - **Mode appel :** dis « Capri, appelle-moi » et parlez comme lors d'un vrai appel : elle écoute en continu, prend l'initiative quand tu te tais, ne répète pas les mêmes phrases, et tu raccroches avec « raccroche » ou « au revoir ».
 - **« Capri, vérifie-toi » :** elle teste son micro, ses autorisations, internet et son IA, te dit simplement ce qui ne va pas et le répare avec ton « oui ». Il y a aussi un bouton « Vérifier Capri » sur l’accueil.

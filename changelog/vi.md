@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Ghi chi tiêu bằng ảnh hóa đơn:** chia sẻ ảnh cho Capri, hoặc thêm bằng 📎 trong chat và viết «hóa đơn»: cô ấy đọc ảnh ngay trên điện thoại, đề xuất cửa hàng, tổng tiền, ngày và danh mục, và chỉ ghi khi bạn nói «có» hoặc sửa («là 115», «là đồ ăn», «là hôm qua»). Nếu có hai tổng, một loại tiền khác hoặc ngày không rõ, cô ấy sẽ hỏi thay vì đoán. Ảnh không được lưu và không rời khỏi điện thoại; nếu điện thoại không đọc được, cô ấy xin phép bạn (mỗi lần) trước khi gửi cho AI của bạn.
 - **Cobalt, RPG cyberpunk mới** trong Trò chơi: dẫn Capri qua 5 tầng neon, chọn đòn (chém, hack, khiên, quá tải) khi thấy địch đang chuẩn bị gì, nâng cấp Capri giữa các tầng và hạ gục ORACLE-0. Có nhạc riêng.
 - **Chế độ cuộc gọi:** nói «Capri, gọi cho tôi» và trò chuyện như một cuộc gọi thật: cô ấy nghe liên tục, chủ động khi bạn im lặng, không lặp lại cùng một câu và bạn cúp máy bằng «cúp máy» hoặc «tạm biệt».
 - **«Capri, tự kiểm tra»:** cô ấy thử micro, quyền, internet và AI, nói bằng lời đơn giản điều gì đang lỗi và sửa khi bạn nói «có». Cũng có nút «Kiểm tra Capri» ở Trang chủ.

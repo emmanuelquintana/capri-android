@@ -150,6 +150,8 @@ class HostBridge(private val service: CapriService) {
         "overlay:ready" -> { service.overlay?.ready(); service.onPageReady() }
         "overlay:alive" -> service.overlay?.alive()
         "share:take" -> ShareActivity.take() ?: JSONObject.NULL
+        // (1.17.0) «foto del ticket»: the words of a receipt photo, read on the phone (Receipt.kt, receipt.js)
+        "receipt:ocr" -> Receipt.read(obj(args).optString("image"))
         "overlay:restart" -> service.overlay?.restart(obj(args).optString("why", "her page asked"))
         "gpu:lost" -> Perf.gpuLost(service)
         "log" -> log.add(obj(args).optString("level", "E"), obj(args).optString("text"))

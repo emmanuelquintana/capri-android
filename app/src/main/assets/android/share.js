@@ -7,6 +7,8 @@
 
 import { call, on, send } from './native.js';
 import { listenSeconds, videoLink } from './video-core.js'; // (1.14.0) how long a video's sound, and the links to videos
+import { receiptPhoto } from './receipt.js'; // (1.17.0) «foto del ticket»: read on the device, proposed, saved only after your yes
+import { wantsReceipt } from './receipt-core.js';
 import { LIMITS, clip, decodeText } from './longtext.js'; // (1.16.x) a text file's bytes, decoded; a long one kept to DOC_MAX
 
 const SAID = {
@@ -191,6 +193,24 @@ export function sharing() {
       if (platform) say(`${text}\n\n(Note for you, never repeat it: this message holds a link to a video on ${platform === 'other' ? 'a video site' : platform}. You cannot open links or download videos from platforms. React like a friend and tell them in one short line that if they open it, play it and say "escucha este video", you will listen to its audio. ${chat.languageNote()})`);
       else if (text) say(text);
       else if (app) send('appchat:reply', { id: app, text: '…', face: 'aside', ok: false });
+      return;
+    }
+    // (1.17.0) a receipt: the photo is read on the device and she proposes the expense; nothing is saved without your yes, and the
+    // photo goes nowhere (unless her AI must read it and you say so, each time). All of it stays private (not her AI's context, not the account copy)
+    if (got.kind === 'image' && got.image && wantsReceipt(text)) {
+      const quote = [SAID[lang].image, text].filter(Boolean).join(': ');
+      const first = await receiptPhoto({ image: got.image, lang });
+      if (app) {
+        send('appchat:reply', { id: app, text: first.line, face: first.face, ok: true });
+        dev.chatVoice?.say?.(first.line, `app-${app}`);
+      } else {
+        panel.setActions?.([]);
+        panel.chatTurn({ quote, face: 'surprised' });
+        panel.setChatBusy(false);
+        panel.setFace(first.face);
+        panel.stream(first.line, { done: true });
+      }
+      send('chatlog:add', { q: quote, a: first.line, at: Date.now(), c: window.capriConv, p: true });
       return;
     }
     const id = Date.now();

@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Log expenses with a photo of the receipt:** share it with Capri, or add it with the 📎 in the chat and write "receipt": she reads the photo on your phone, proposes shop, total, date and category, and only logs it when you say "yes" or correct it ("it's 115", "it's food", "it was yesterday"). If there are two totals, another currency or an unclear date, she asks instead of guessing. The photo isn't kept and doesn't leave your phone; if your phone can't read it, she asks your permission (every time) before sending it to your AI.
 - **Cobalt, a new cyberpunk RPG** in Games: guide Capri up 5 neon floors, pick your moves (slash, hack, shield, surge) by seeing what each enemy is preparing, upgrade Capri between floors and take down ORACLE-0. With its own music.
 - **Call mode:** say "Capri, call me" and talk like on a real call: she keeps listening, takes the initiative when you go quiet, never repeats the same lines, and you hang up with "hang up" or "bye".
 - **"Capri, check yourself":** she tests her microphone, permissions, internet and AI, tells you in plain words what's wrong and fixes it with your "yes". There is also a "Check Capri" button on Home.
