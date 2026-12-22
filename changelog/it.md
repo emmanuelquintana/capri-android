@@ -11,6 +11,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Chiamate con conferma:** prima di chiamare, Capri chiede «Chiamo mamma?» e aspetta il tuo «sì». Con «no», «annulla» o «ferma» non chiama.
 - **Riassunto del giorno:** di' «Capri, il mio riassunto del giorno» e lei dice saluto, data, meteo e due notizie in un colpo.
 - **Le tue chiavi al sicuro nel tuo account (facoltativo):** conserva le chiavi di IA e voce nel tuo account, cifrate con un codice che hai solo tu, e recuperale su un altro dispositivo. Nemmeno Capri può leggerle; se perdi il codice non si possono recuperare.
+- **Capri crea immagini e file per ibisPaint:** chiedi «disegna un cerchio blu» e lo disegna lei, offline; per cose elaborate («crea un’immagine di un drago») usa l’IA di immagini della tua chiave Gemini o OpenAI. Viene salvata nella galleria (cartella Capri); di’ «per ibisPaint» o «con livelli» e crea anche un file .psd a livelli; toccando l’immagine nella chat si apre in ibisPaint.
 - **Un'app più chiara:** la barra in basso ha 5 pulsanti con il nome: Chat, Home, Il mio Capri, Svago e Impostazioni.
 - Quando attivi l’ascolto, il riconoscimento neurale è predefinito per spagnolo e inglese.
 - **Nuova Home:** un pulsante diretto per dare il permesso e la scheda «Scopri», che ogni giorno mostra qualcosa che Capri sa già fare.

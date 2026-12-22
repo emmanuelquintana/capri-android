@@ -12,6 +12,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Llamadas con confirmación:** antes de llamar, Capri pregunta «¿Llamo a mamá?» y espera tu «sí». Con «no», «cancela» o «para» no llama.
 - **Resumen del día:** di «Capri, mi resumen del día» y te dice el saludo, la fecha, el clima y dos noticias de una vez.
 - **Tus claves, a salvo en tu cuenta (opcional):** guarda tus claves de IA y de voz en tu cuenta, cifradas con un código que solo tú tienes, y recupéralas en otro dispositivo. Ni Capri puede leerlas; si pierdes el código no se pueden recuperar.
+- **Capri crea imágenes y archivos para ibisPaint:** pídele «dibuja un círculo azul» y lo dibuja ella misma, sin conexión; para cosas elaboradas («crea una imagen de un dragón») usa la IA de imágenes de tu clave de Gemini u OpenAI. Se guarda en tu galería (carpeta Capri); si dices «para ibisPaint» o «con capas», también hace un archivo .psd con capas, y al tocar la imagen en el chat se abre en ibisPaint.
 - **Una app más clara:** la barra de abajo ahora tiene 5 botones con su nombre: Chat, Inicio, Mi Capri, Ocio y Ajustes.
 - El oído neuronal se usa por defecto en español e inglés si activas la escucha.
 - **Inicio nuevo:** un botón directo para dar el permiso y la tarjeta «Descubre», que te enseña cada día algo que Capri ya sabe hacer.
