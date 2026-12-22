@@ -115,6 +115,7 @@ object Account {
         } catch (f: Failed) {
             if (f.why != R.string.account_err_none) throw f
         }
+        runCatching { vaultDrop(c) } // (1.17) the locked keys go with the account
         try {
             post("$AUTH:delete?key=$KEY", JSONObject().put("idToken", id))
         } catch (f: Failed) {
@@ -364,6 +365,51 @@ object Account {
         val text = GZIPInputStream(ByteArrayInputStream(raw)).use { it.readBytes().toString(Charsets.UTF_8) }
         return Triple(f.optJSONObject("at")?.optString("integerValue")?.toLongOrNull() ?: 0L,
             f.optJSONObject("device")?.optString("stringValue") ?: "", JSONObject(text))
+    }
+
+    // ---------- (1.17) the keys you chose to keep, locked on this phone (Vault.kt) ----------
+    // A document of their own (users/{uid}/data/vault), written only when you ask, never by the automatic save, and never read
+    // unless you open that card: so it adds no daily quota use, and a Capri that doesn't know it leaves it untouched.
+
+    private fun vaultUrl(c: Context) = "$DOC/${prefs(c).getString("uid", "")}/data/vault"
+    fun uid(c: Context): String = prefs(c).getString("uid", "") ?: ""
+
+    /** The locked blob in the account and when it was saved, or null when there is none. */
+    fun vaultGet(c: Context): Pair<String, Long>? {
+        val conn = URL(vaultUrl(c)).openConnection() as HttpURLConnection
+        conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
+        val r = try {
+            send(conn, "GET", null, null).also { tally(c, "r") }
+        } catch (f: Failed) {
+            if (f.why == R.string.account_err_none) { tally(c, "r"); return null } else throw f
+        }
+        val f = r.optJSONObject("fields") ?: return null
+        val blob = f.optJSONObject("blob")?.optString("stringValue").orEmpty().ifEmpty { return null }
+        return blob to (f.optJSONObject("at")?.optString("integerValue")?.toLongOrNull() ?: 0L)
+    }
+
+    fun vaultPut(c: Context, blob: String) {
+        val body = JSONObject().put("fields", JSONObject()
+            .put("blob", JSONObject().put("stringValue", blob))
+            .put("at", JSONObject().put("integerValue", System.currentTimeMillis().toString()))
+            .put("device", JSONObject().put("stringValue", android.os.Build.MODEL.take(40)))
+            .put("manual", JSONObject().put("booleanValue", true)))
+        val conn = URL(vaultUrl(c)).openConnection() as HttpURLConnection
+        conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
+        send(conn, "PATCH", "application/json", body.toString())
+        tally(c, "w")
+    }
+
+    /** Erases the locked copy from the account (nothing here is told apart from «there was none»). */
+    fun vaultDrop(c: Context) {
+        val conn = URL(vaultUrl(c)).openConnection() as HttpURLConnection
+        conn.setRequestProperty("Authorization", "Bearer ${token(c)}")
+        try {
+            send(conn, "DELETE", null, null)
+        } catch (f: Failed) {
+            if (f.why != R.string.account_err_none) throw f
+        }
+        tally(c, "w")
     }
 
     /** Something of hers changed (Store.write): saved to the cloud a little later, once things are quiet. */

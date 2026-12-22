@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Your keys, safe in your account (optional):** keep your AI and voice keys in your account, locked with a code only you have, and get them back on another device. Not even Capri can read them; if you lose the code they can't be recovered.
 - **A clearer app:** the bottom bar now has 5 labeled buttons: Chat, Home, My Capri, Fun and Settings.
 - Neural recognition is the default for Spanish and English when listening is enabled.
 - **New Home:** a direct button to grant the permission and a «Discover» card that shows you something Capri can already do, every day.

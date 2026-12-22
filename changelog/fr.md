@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Tes clés, à l'abri dans ton compte (facultatif) :** garde tes clés d'IA et de voix dans ton compte, chiffrées avec un code que toi seul as, et retrouve-les sur un autre appareil. Même Capri ne peut pas les lire ; si tu perds le code, elles sont irrécupérables.
 - **Une appli plus claire :** la barre du bas a 5 boutons avec leur nom : Chat, Accueil, Mon Capri, Loisirs et Réglages.
 - La reconnaissance neuronale est activée par défaut pour l’espagnol et l’anglais lorsque vous activez l’écoute.
 - **Nouvel accueil :** un bouton direct pour donner l'autorisation et une carte « Découvre » qui te montre chaque jour ce que Capri sait déjà faire.

@@ -1596,7 +1596,7 @@ class MainActivity : Activity() {
             })
             build()
         }.also { personalKids += it }
-        val account = kid { addView(accountCard(), ui.block(4)) }
+        val account = kid { addView(accountCard(), ui.block(4)); addView(vaultCard(), ui.block(12)) }
         val memoryPage = kid {
         // what she remembers about you from her chats (memory.js): on or off, and each thing, to forget
         addView(ui.card(Hud.MANE).apply {
@@ -2086,6 +2086,121 @@ class MainActivity : Activity() {
         choices.add { accountDraw() }
     }
     private var accountDraw: () -> Unit = {}
+
+    // ---------- (1.17) your keys in your account, locked with a secret only you have (Vault.kt) ----------
+
+    private fun vaultCard() = ui.card(Hud.YELLOW).apply {
+        addView(ui.label(getString(R.string.vault_title), Hud.YELLOW))
+        addView(ui.text(getString(R.string.vault_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val save = ui.button(getString(R.string.vault_save), Ui.Kind.GREEN) { vaultSave() }
+        val bring = ui.button(getString(R.string.vault_bring), Ui.Kind.LINE) { vaultAsk(R.string.vault_bring) { secret -> vaultRun({ Vault.bring(this@MainActivity, secret) }) { n -> say(if (n > 0) getString(R.string.vault_ok_brought, n) else getString(R.string.vault_ok_none)) } } }
+        val change = ui.button(getString(R.string.vault_change), Ui.Kind.LINE) { vaultChange() }
+        val erase = ui.button(getString(R.string.vault_erase), Ui.Kind.LINE) {
+            android.app.AlertDialog.Builder(this@MainActivity).setMessage(R.string.vault_erase_sure)
+                .setPositiveButton(R.string.vault_erase) { _, _ -> vaultRun({ Vault.remove(this@MainActivity); 0 }) { say(getString(R.string.vault_ok_erased)) } }
+                .setNegativeButton(android.R.string.cancel, null).show()
+        }
+        listOf(save, bring, change, erase).forEach { addView(it, ui.block(8)) }
+        val previous = accountDraw
+        accountDraw = {
+            previous()
+            visibility = if (Account.signedIn(this@MainActivity)) View.VISIBLE else View.GONE
+            save.text = getString(if (Vault.remembered(this@MainActivity) != null) R.string.vault_update else R.string.vault_save).uppercase()
+        }
+        accountDraw()
+    }
+
+    private fun say(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+
+    /** Account work with a number to tell (how many keys); a failure shows its reason like the rest of the account card. */
+    private fun vaultRun(work: () -> Int, then: (Int) -> Unit) {
+        say(R.string.account_working)
+        var n = 0
+        inBackground({ n = work() }) { then(n) }
+    }
+
+    /** One secret, typed (to open what is saved). */
+    private fun vaultAsk(title: Int, go: (String) -> Unit) {
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        val field = ui.field(getString(R.string.vault_secret_hint), secret = true)
+        box.addView(field, ui.block(8))
+        android.app.AlertDialog.Builder(this).setTitle(title).setView(box)
+            .setPositiveButton(android.R.string.ok) { _, _ -> go(field.text.toString()) }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    /** Lock and save. With a secret remembered on this phone it's one tap; the first time Capri makes a recovery code (or you give your own). */
+    private fun vaultSave() {
+        Vault.remembered(this)?.let { secret ->
+            vaultRun({ Vault.save(this, secret) }) { n -> say(getString(R.string.vault_ok_saved, n)) }
+            return
+        }
+        val code = VaultCrypto.newCode()
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        box.addView(ui.text(getString(R.string.vault_explain), 14f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+        box.addView(ui.text(code, 18f, Hud.YELLOW, ui.mono).apply { setTextIsSelectable(true) }, ui.block(8))
+        box.addView(ui.button(getString(R.string.vault_copy), Ui.Kind.LINE) {
+            val cm = getSystemService(android.content.ClipboardManager::class.java)
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("Capri", code).apply {
+                description.extras = android.os.PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
+            })
+            say(R.string.vault_copied)
+        }, ui.block(4))
+        android.app.AlertDialog.Builder(this).setTitle(R.string.vault_save).setView(box)
+            .setPositiveButton(R.string.vault_noted) { _, _ -> vaultConfirm(code) }
+            .setNeutralButton(R.string.vault_own) { _, _ -> vaultOwn() }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    /** The code typed back once, so it's really been written down. */
+    private fun vaultConfirm(code: String) {
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        val field = ui.field(getString(R.string.vault_secret_hint), secret = true)
+        box.addView(ui.text(getString(R.string.vault_confirm), 14f, Hud.PAPER, ui.body), ui.block(8))
+        box.addView(field, ui.block(8))
+        android.app.AlertDialog.Builder(this).setTitle(R.string.vault_save).setView(box)
+            .setPositiveButton(R.string.vault_save) { _, _ ->
+                if (VaultCrypto.canon(field.text.toString()) != VaultCrypto.canon(code)) say(R.string.vault_mismatch)
+                else vaultRun({ Vault.save(this, code) }) { n -> say(getString(R.string.vault_ok_saved, n)) }
+            }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    /** Your own password (at least 10 characters), typed twice. */
+    private fun vaultOwn(after: ((String) -> Unit)? = null) {
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        val a = ui.field(getString(R.string.vault_own_hint), secret = true)
+        val b = ui.field(getString(R.string.vault_own_again), secret = true)
+        box.addView(ui.text(getString(R.string.vault_own_how), 14f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+        box.addView(a, ui.block(4)); box.addView(b, ui.block(8))
+        android.app.AlertDialog.Builder(this).setTitle(R.string.vault_own).setView(box)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                val x = a.text.toString()
+                when {
+                    x != b.text.toString() -> say(R.string.vault_mismatch)
+                    !Vault.acceptable(x) -> say(R.string.vault_err_short)
+                    after != null -> after(x)
+                    else -> vaultRun({ Vault.save(this, x) }) { n -> say(getString(R.string.vault_ok_saved, n)) }
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    /** The current secret, then a new one of your own, or a new recovery code. */
+    private fun vaultChange() = vaultAsk(R.string.vault_change) { old ->
+        android.app.AlertDialog.Builder(this).setTitle(R.string.vault_change).setMessage(R.string.vault_change_how)
+            .setPositiveButton(R.string.vault_new_code) { _, _ ->
+                val code = VaultCrypto.newCode()
+                val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+                box.addView(ui.text(getString(R.string.vault_explain), 14f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+                box.addView(ui.text(code, 18f, Hud.YELLOW, ui.mono).apply { setTextIsSelectable(true) }, ui.block(8))
+                android.app.AlertDialog.Builder(this).setTitle(R.string.vault_new_code).setView(box)
+                    .setPositiveButton(R.string.vault_noted) { _, _ -> vaultRun({ Vault.change(this, old, code); 0 }) { say(R.string.vault_ok_changed) } }
+                    .setNegativeButton(android.R.string.cancel, null).show()
+            }
+            .setNeutralButton(R.string.vault_own) { _, _ -> vaultOwn { new -> vaultRun({ Vault.change(this, old, new); 0 }) { say(R.string.vault_ok_changed) } } }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
 
     private fun say(what: Int) = Toast.makeText(this, what, Toast.LENGTH_LONG).show()
 
