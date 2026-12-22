@@ -4192,6 +4192,8 @@ class MainActivity : Activity() {
                 connected && !st.optBoolean("lists") -> getString(R.string.player_on) + " · " + getString(R.string.player_relink)
                 connected -> getString(R.string.player_on)
                 wait -> getString(R.string.player_wait)
+                // (1.17) Spotify sent you back but the connection didn't finish: the usual reason, said out loud
+                st.optString("error").isNotEmpty() -> getString(R.string.player_off) + "\n" + getString(R.string.player_err_premium)
                 else -> getString(R.string.player_off)
             }
             state.setTextColor(if (connected) Hud.GREEN else Hud.PAPER_2)
@@ -4209,7 +4211,8 @@ class MainActivity : Activity() {
                 Threads.make {
                     val why = runCatching { Spotify.connect(this@MainActivity, id) }.exceptionOrNull()
                     runOnUiThread {
-                        if (why != null) Toast.makeText(this@MainActivity, R.string.player_err, Toast.LENGTH_LONG).show()
+                        // (1.17, «me sale "no se ha podido completar"») a Client ID that isn't 32 letters/numbers says so
+                        if (why != null) Toast.makeText(this@MainActivity, if (why.message == "client") R.string.player_err_client else R.string.player_err, Toast.LENGTH_LONG).show()
                         draw()
                     }
                 }.start()

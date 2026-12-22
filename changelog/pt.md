@@ -21,6 +21,10 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Voz mais fácil:** ao ativar a voz, a Capri baixa sozinha tudo o que precisa e escolhe o melhor motor para o seu celular. Ao instalar ou atualizar, ela sugere os ajustes recomendados para não ficar lenta, e você pode mudá-los ali mesmo.
 - **Anote seus gastos falando:** diga «Capri, gastei 120 em comida» e ela anota; pergunte «quanto gastei este mês?» ou defina um limite («define meu limite em 3000») e ela avisa quando você chegar perto ou passar. Tudo é entendido e guardado só no seu celular: sem IA e sem viajar com a sua conta.
 
+- **🛠️ Correções**
+- **O Spotify diz o que falha:** se o Client ID não for válido (32 letras e números) ela avisa, e se o Spotify não terminar de conectar lembra que o painel de desenvolvedores exige Premium.
+- **Sua conta poupa a cota:** salva no máximo uma vez por hora, e uma leitura que falha já não sobrescreve sua cópia na nuvem.
+
 ## 1.16.9
 
 - **🛠 Erros corrigidos**

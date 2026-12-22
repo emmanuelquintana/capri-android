@@ -22,6 +22,10 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Voz más fácil:** al activar la voz, Capri baja sola todo lo necesario y elige el mejor motor para tu teléfono. Al instalar o actualizar, te propone los ajustes recomendados para que no vaya lenta, y puedes cambiarlos ahí mismo.
 - **Apunta tus gastos hablando:** di «Capri, gasté 120 en comida» y lo anota; pregúntale «¿cuánto llevo este mes?» o ponle un límite («pon mi límite en 3000») y te avisa cuando te acerques o te pases. Todo se entiende y se guarda solo en tu teléfono: no usa IA y no viaja con tu cuenta.
 
+- **🛠️ Errores corregidos**
+- **Spotify te dice qué falla:** si el Client ID no es válido (son 32 letras y números), te lo explica, y si Spotify no termina de conectar te recuerda que su panel de desarrolladores pide Premium.
+- **Tu cuenta cuida el cupo:** se guarda como máximo una vez por hora y una lectura fallida ya no puede pisar tu copia en la nube.
+
 ## 1.16.9
 
 - **🛠️ Errores corregidos**

@@ -21,6 +21,10 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Voix plus simple :** quand tu actives la voix, Capri télécharge toute seule ce dont elle a besoin et choisit le meilleur moteur pour ton téléphone. À l'installation ou à la mise à jour, elle te propose les réglages recommandés pour ne pas ralentir, et tu peux les changer sur place.
 - **Note tes dépenses à la voix :** dis « Capri, j'ai dépensé 120 en nourriture » et elle le note ; demande « combien j'ai dépensé ce mois-ci ? » ou fixe une limite (« mets ma limite à 3000 ») et elle te prévient quand tu t'en approches ou la dépasses. Tout est compris et gardé uniquement sur ton téléphone : pas d'IA, et rien ne voyage avec ton compte.
 
+- **🛠️ Corrections**
+- **Spotify t’explique ce qui cloche :** si l’ID client n’est pas valide (32 lettres et chiffres) elle te le dit, et si Spotify ne termine pas la connexion elle rappelle que son tableau de bord développeur demande Premium.
+- **Ton compte ménage le quota :** une sauvegarde par heure au maximum, et une lecture ratée ne peut plus écraser ta copie dans le cloud.
+
 ## 1.16.9
 
 - **🛠 Bugs corrigés**

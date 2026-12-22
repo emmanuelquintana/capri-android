@@ -1057,6 +1057,8 @@
     <string name="player_redirect">リダイレクト URI</string>
     <string name="player_services">他のサービス</string>
     <string name="player_err">操作を完了できませんでした。</string>
+    <string name="player_err_client">Client IDが正しくありません。英数字32文字です。Spotifyのダッシュボードにある自分のアプリからコピーしてね（Client Secretではなく）。</string>
+    <string name="player_err_premium">Spotifyとの接続が完了しませんでした。2026年からデベロッパー用ダッシュボードでアプリを作るにはPremiumが必要で、自分のアカウントをUsers and Accessに追加しておく必要があります。</string>
     <string name="player_tidal_client">TIDAL の Client ID</string>
     <string name="player_tidal_connect">TIDAL に接続</string>
     <string name="player_tidal_wait">TIDAL を待っています…</string>

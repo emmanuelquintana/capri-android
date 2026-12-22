@@ -1061,6 +1061,8 @@
     <string name="player_redirect">Redirect-URI</string>
     <string name="player_services">Andere Dienste</string>
     <string name="player_err">Die Aktion konnte nicht abgeschlossen werden.</string>
+    <string name="player_err_client">Die Client-ID ist ungültig: 32 Buchstaben und Zahlen. Kopiere sie aus deiner App im Spotify-Dashboard (nicht das Client Secret).</string>
+    <string name="player_err_premium">Spotify hat die Verbindung nicht abgeschlossen. Seit 2026 verlangt das Entwickler-Dashboard ein Premium-Konto für die App, und dein Konto muss unter Users and Access stehen.</string>
     <string name="player_tidal_client">TIDAL-Client-ID</string>
     <string name="player_tidal_connect">TIDAL verbinden</string>
     <string name="player_tidal_wait">Warte auf TIDAL …</string>

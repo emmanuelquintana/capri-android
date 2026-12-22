@@ -21,6 +21,10 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Voce più semplice:** quando attivi la voce, Capri scarica da sola tutto il necessario e sceglie il motore migliore per il tuo telefono. All'installazione o all'aggiornamento ti propone le impostazioni consigliate perché non vada lenta, e puoi cambiarle lì stesso.
 - **Segna le spese a voce:** di' «Capri, ho speso 120 per il cibo» e lei lo annota; chiedi «quanto ho speso questo mese?» o imposta un limite («metti il mio limite a 3000») e ti avvisa quando ti avvicini o lo superi. Tutto viene capito e conservato solo sul tuo telefono: niente IA e non viaggia con il tuo account.
 
+- **🛠️ Correzioni**
+- **Spotify ti dice cosa non va:** se il Client ID non è valido (32 lettere e numeri) lo spiega, e se Spotify non completa la connessione ricorda che il pannello sviluppatori richiede Premium.
+- **Il tuo account risparmia la quota:** salva al massimo una volta l’ora, e una lettura fallita non può più sovrascrivere la tua copia nel cloud.
+
 ## 1.16.9
 
 - **🛠 Errori corretti**
