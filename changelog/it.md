@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Modalità chiamata:** di' «Capri, chiamami» e parlate come in una vera chiamata: ascolta di continuo, prende l'iniziativa quando taci, non ripete le stesse frasi e chiudi con «riaggancia» o «ciao».
 - **Capisce più modi di parlarle:** «alza ancora il volume», «abbassa la musica», «cambia canzone», «togli l'audio» o un timer di 3 minuti vanno subito.
 - **Chiamate con conferma:** prima di chiamare, Capri chiede «Chiamo mamma?» e aspetta il tuo «sì». Con «no», «annulla» o «ferma» non chiama.
 - **Riassunto del giorno:** di' «Capri, il mio riassunto del giorno» e lei dice saluto, data, meteo e due notizie in un colpo.

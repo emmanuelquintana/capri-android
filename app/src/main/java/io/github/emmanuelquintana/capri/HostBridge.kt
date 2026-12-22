@@ -158,6 +158,8 @@ class HostBridge(private val service: CapriService) {
         "voice:packs" -> CapriVoice.catalog(service)
         "voice:torch" -> service.ears?.torch(if (obj(args).isNull("on")) null else obj(args).optBoolean("on")) ?: JSONObject.NULL
         "voice:off" -> Ears.setEnabled(service, false)
+        // (1.17) modo llamada: «llámame» / «cuelga» start and end the live conversation (callmode.js); Ears decides if the mic is free
+        "voice:call" -> { Ears.setConversation(service, obj(args).optBoolean("on")); Ears.conversation }
         "voice:sound" -> service.ears?.sound()
 
         // her look at your screen (Eyes.kt): one picture, live on or off, how much it changed

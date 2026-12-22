@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Mode appel :** dis « Capri, appelle-moi » et parlez comme lors d'un vrai appel : elle écoute en continu, prend l'initiative quand tu te tais, ne répète pas les mêmes phrases, et tu raccroches avec « raccroche » ou « au revoir ».
 - **Elle comprend plus de façons de parler :** « monte plus le son », « baisse la musique », « change de chanson », « coupe le son » ou un minuteur de 3 minutes passent tout de suite.
 - **Appels avec confirmation :** avant d’appeler, Capri demande « J’appelle maman ? » et attend ton « oui ». Avec « non », « annule » ou « stop », elle n’appelle pas.
 - **Ton résumé du jour :** dis « Capri, mon résumé du jour » et elle te donne le bonjour, la date, la météo et deux infos.
