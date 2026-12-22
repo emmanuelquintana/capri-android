@@ -5,14 +5,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const A = '../../app/src/main/assets/android/';
 const m = (n) => import(A + n + '.js');
-const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp] = await Promise.all(
-  ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core'].map(m));
+const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp, pl] = await Promise.all(
+  ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core', 'place-core'].map(m));
 const { route } = await import('./route.mjs');
 
 const ROUTINES = [{ name: 'modo estudio', steps: ['abre spotify'] }, { name: 'study mode', steps: ['open spotify'] }];
 const safe = (fn) => { try { return !!fn(); } catch { return false; } };
 const DETECT = {
   expenses: (t) => ex.parse(t),
+  places: (t) => pl.parse(t),
   routineCreate: (t) => ro.parseCreate(t),
   routineManage: (t) => ro.parseManage(t),
   routineRun: (t) => ro.matchRoutine(t, ROUTINES),
@@ -47,6 +48,8 @@ const ONE = [
   ['piloto abre ajustes', 'pilot'],
   ['resume este enlace https://a.com', 'pageLink'],
   ['recuérdame tomar agua cada día a las 8', 'reminderExtras'],
+  ['guardé el pasaporte en el cajón', 'places'], ['¿dónde dejé las llaves?', 'places'], ['where did I put my passport', 'places'],
+  ['I left my keys under the plant', 'places'], ['qué cosas guardé', 'places'],
 ];
 for (const [said, only] of ONE) {
   test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));
