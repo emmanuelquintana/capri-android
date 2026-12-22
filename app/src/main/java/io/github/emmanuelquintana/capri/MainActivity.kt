@@ -3220,25 +3220,6 @@ class MainActivity : Activity() {
                 Ears.setConversation(this@MainActivity, on)
                 if (on && !Ears.conversation) Toast.makeText(this@MainActivity, R.string.talk_need, Toast.LENGTH_LONG).show()
             }, ui.block(6))
-            // (1.13.0, Emma: "proyectar Capri a otra pantalla") her face, big, on a TV or monitor
-            addView(secHead(getString(R.string.cast_title)), ui.block(16))
-            addView(ui.text(getString(R.string.cast_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            lateinit var castBtn: android.widget.TextView
-            fun castLabel() = getString(if (CastScreen.active) R.string.cast_stop else R.string.cast_start).uppercase()
-            castBtn = ui.button(getString(R.string.cast_start), Ui.Kind.LINE) {
-                val svc = CapriService.current
-                if (svc == null) Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
-                else when (CastScreen.toggle(svc, this@MainActivity)) {
-                    "mirror" -> Toast.makeText(this@MainActivity, R.string.cast_mirror, Toast.LENGTH_LONG).show() // her face fills this screen (and a mirroring TV)
-                    "fail" -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
-                }
-                castBtn.postDelayed({ castBtn.text = castLabel() }, 300)
-            }
-            addView(castBtn, ui.block(6))
-            // (1.13.4) the system's own screen to connect a TV (Smart View, Chromecast…)
-            addView(ui.button(getString(R.string.cast_connect), Ui.Kind.LINE) {
-                if (!CastScreen.openConnect(this@MainActivity)) Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
-            }, ui.block(6))
 
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)
@@ -5552,6 +5533,25 @@ class MainActivity : Activity() {
             }, ui.block(10))
             addView(ui.button(getString(R.string.live_allow) + " ›", Ui.Kind.LINE) { LiveBar.settings(this@MainActivity) }, ui.block(10))
         }, ui.block(16))
+            // (1.17.0, Emma: projecting is about the screen, not the voice) moved here from Voz: her face, big, on a TV or monitor
+            addView(secHead(getString(R.string.cast_title)), ui.block(16))
+            addView(ui.text(getString(R.string.cast_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            lateinit var castBtn: android.widget.TextView
+            fun castLabel() = getString(if (CastScreen.active) R.string.cast_stop else R.string.cast_start).uppercase()
+            castBtn = ui.button(getString(R.string.cast_start), Ui.Kind.LINE) {
+                val svc = CapriService.current
+                if (svc == null) Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
+                else when (CastScreen.toggle(svc, this@MainActivity)) {
+                    "mirror" -> Toast.makeText(this@MainActivity, R.string.cast_mirror, Toast.LENGTH_LONG).show() // her face fills this screen (and a mirroring TV)
+                    "fail" -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+                }
+                castBtn.postDelayed({ castBtn.text = castLabel() }, 300)
+            }
+            addView(castBtn, ui.block(6))
+            // (1.13.4) the system's own screen to connect a TV (Smart View, Chromecast…)
+            addView(ui.button(getString(R.string.cast_connect), Ui.Kind.LINE) {
+                if (!CastScreen.openConnect(this@MainActivity)) Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+            }, ui.block(6))
     }
 
     private fun modesPage() = page {
