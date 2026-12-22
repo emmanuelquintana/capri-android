@@ -11,23 +11,42 @@ import {
 } from './lists-core.js';
 
 export const KEY = 'capri.lists';
+// Two flags in localStorage keep the sync from losing anything when the other device is off:
+//  DIRTY: a change hasn't reached the other device yet. Set on every change; cleared only when link:send succeeds.
+//  UNCONFIRMED (PC only): the phone hasn't answered the PC's book yet. Set on every PC change and at start; cleared when a
+//    'lists' message arrives from the phone. While set, the PC queues its book again (the queue lasts 24 h).
+const DIRTY_KEY = 'capri.lists.dirty';
+const UNCONFIRMED_KEY = 'capri.lists.unconfirmed';
 const SYNC_MS = 1500;
 const CONFIRM_MS = 60000;
+const FIRST_PUSH_MS = 6000; // (PC) the unconfirmed book goes once, a little after start
+const RETRY_MS = 2 * 60000; // while dirty: sent again every 2 min
+const REQUEUE_MS = 15 * 60000; // (PC) while unconfirmed: queued again every 15 min
 
 let deps = null; // { readMemory, saveMemory, lang, call, on, openPage } (initLists)
+let pc = false; // this is the PC's page (window.capriDesktop), set by initLists
 let pendingClear = null; // { key, name, until }: a "¿borro toda la lista?" waiting for her «sí»
 let timer = 0;
+
+const flagOn = (k) => { try { return localStorage.getItem(k) === '1'; } catch { return false; } };
+const flag = (k, on) => { try { if (on) localStorage.setItem(k, '1'); else localStorage.removeItem(k); } catch { /* private: nothing is kept */ } };
 
 /** The book kept on this phone (never throws: a broken copy is an empty book). */
 export function load() {
   try { return readBook(localStorage.getItem(KEY)); } catch { return emptyBook(); }
 }
-/** Writes the book here and in the account copy, and (when it changed) sends it to the PC if the link is on. */
+/** Writes the book here and in the account copy, and (when it changed) sends it to the other device. */
 export function save(book, { send = true } = {}) {
   const clean = prune(book);
   try { localStorage.setItem(KEY, JSON.stringify(clean)); } catch { /* full or private: nothing is kept */ }
   try { deps?.saveMemory?.({ lists: clean }); } catch { /* memory not read yet: it's written after it is */ }
-  if (send) scheduleSend();
+  if (send) localChanged();
+}
+/** This device changed the book: it's dirty until the link takes it; on the PC the phone has to confirm it. */
+function localChanged() {
+  flag(DIRTY_KEY, true);
+  if (pc) flag(UNCONFIRMED_KEY, true);
+  scheduleSend();
 }
 
 async function linked() {
@@ -36,13 +55,26 @@ async function linked() {
     return !!(s?.on ?? s?.devices?.[0]);
   } catch { return false; }
 }
+/** Sends the book now. Dirty is cleared only if the link took it and nothing changed while it was on its way. */
+async function pushNow() {
+  if (!deps || !(await linked())) return false;
+  const before = JSON.stringify(load());
+  try { await deps.call('link:send', { text: packLink(load()) }); } catch { return false; /* the PC is away: dirty stays, the retry sends it */ }
+  if (JSON.stringify(load()) === before) flag(DIRTY_KEY, false);
+  return true;
+}
 function scheduleSend() {
   if (!deps) return;
   clearTimeout(timer);
-  timer = setTimeout(async () => {
-    if (!(await linked())) return;
-    try { await deps.call('link:send', { text: packLink(load()) }); } catch { /* the PC is away: the next change sends it */ }
-  }, SYNC_MS);
+  timer = setTimeout(() => { pushNow().catch(() => {}); }, SYNC_MS);
+}
+/** Dirty: try again now, on the 2-min tick, and when this screen is back. */
+function retryDirty() {
+  if (deps && flagOn(DIRTY_KEY)) scheduleSend();
+}
+/** (PC) Not yet confirmed by the phone: the book is queued again, so a phone that was off for a day still gets it. */
+function requeueUnconfirmed() {
+  if (pc && deps && flagOn(UNCONFIRMED_KEY)) pushNow().catch(() => {});
 }
 
 /** Puts the account copy and this phone's copy together (the last change wins, per list and per item). */
@@ -163,31 +195,45 @@ export function listAsk(text, lang) {
   }
 }
 
-/** Something came over the link from the other device: merged in silently; sent back only if the merge changed this phone's copy. */
+/**
+ * Something came over the link from the other device: merged in silently. The phone always answers with its merged book (that
+ * answer is the PC's confirmation). The PC answers only when the merge changed its copy, so the exchange stops by itself.
+ */
 function received(p) {
   if (p?.k !== 'lists') return;
   const incoming = unpackLink(p.text);
   if (!incoming) return;
+  if (pc) flag(UNCONFIRMED_KEY, false); // the phone has this PC's book
   const local = load();
   const merged = prune(merge(local, incoming));
-  if (JSON.stringify(merged) === JSON.stringify(local)) return;
-  save(merged, { send: true });
+  const changed = JSON.stringify(merged) !== JSON.stringify(local);
+  if (changed) save(merged, { send: false });
+  if (!pc || changed) { flag(DIRTY_KEY, true); scheduleSend(); }
 }
 
 /**
- * Starts the lists: the account copy and this phone's copy are put together, the link brings the PC's, and window.dev.lists
+ * Starts the lists: the account copy and this phone's copy are put together, the link brings the other device's, and window.dev.lists
  * (host.js) gets { ask, openItems, book, change, openPage }. deps: readMemory, saveMemory, lang, call, on, openPage.
  */
 export function initLists(d) {
   deps = d;
+  pc = globalThis.window?.capriDesktop === true;
   sync();
+  if (pc) flag(UNCONFIRMED_KEY, true); // (PC) whatever it has may be new to a phone that was off: it's confirmed only by the phone's answer
+  retryDirty(); // a change from before the app was closed
   deps.on?.('link:received', received);
   // the page (lists.html) changes the same copy: when this screen is back, or the copy changed, it's put together again
-  globalThis.document?.addEventListener?.('visibilitychange', () => { if (!globalThis.document.hidden) sync(); });
-  globalThis.addEventListener?.('storage', (e) => { if (e.key === KEY) sync(); });
+  globalThis.document?.addEventListener?.('visibilitychange', () => { if (!globalThis.document.hidden) { sync(); retryDirty(); } });
+  // a change made in the page (another document on this device) is news for the other device too
+  globalThis.addEventListener?.('storage', (e) => { if (e.key === KEY) { sync(); localChanged(); } });
   // the account copy may not be read yet on the first tick: once more, a little later
-  const later = [setTimeout(() => sync(), 4000), setTimeout(async () => { if (await linked()) deps.call('link:pull').catch(() => {}); }, 6000)];
-  for (const t of later) t?.unref?.(); // (node tests only: a browser has no unref)
+  const timers = [
+    setTimeout(() => sync(), 4000),
+    setTimeout(async () => { if (await linked()) deps.call('link:pull').catch(() => {}); requeueUnconfirmed(); }, FIRST_PUSH_MS),
+    setInterval(retryDirty, RETRY_MS),
+    setInterval(requeueUnconfirmed, REQUEUE_MS),
+  ];
+  for (const t of timers) t?.unref?.(); // (node tests only: a browser has no unref)
   return {
     ask: (text) => listAsk(text, deps?.lang?.() || 'en'),
     /** Sync (another thread depends on this name and shape): the open, un-ticked items as [{ list, text }]. */

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const mem = new Map();
 globalThis.window = {};
-globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)) };
+globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
 Object.defineProperty(globalThis, 'navigator', { value: { language: 'es-MX' }, configurable: true });
 let fetched = 0;
 globalThis.fetch = () => { fetched++; throw new Error('sin red'); };
@@ -135,4 +135,156 @@ test('la copia del chat y de la memoria: forgetPatch deja `lists` como estaba', 
 test('link.js no anuncia lo de las listas (la guarda está en el archivo)', () => {
   const src = readFileSync(new URL('../../app/src/main/assets/android/link.js', import.meta.url), 'utf8');
   assert.match(src, /item\?\.k === 'lists'\) return;/);
+});
+
+// ---- dos aparatos (el celular y la PC) con reloj virtual, cola de la PC y enlace de mentira ----
+// Cada aparato es una instancia propia de lists.js (import con ?boot=). Los temporizadores son de un reloj virtual, y la
+// cola de la PC se vacía cada 45 s como el celular la pide (y como link.rs la reemplaza: un solo libro por celular).
+const MIN = 60000;
+const HOUR = 60 * MIN;
+const DAY = 24 * HOUR;
+const LISTS_HEAD = 'capri-lists/1\n';
+
+async function world() {
+  const real = { now: Date.now, st: globalThis.setTimeout, si: globalThis.setInterval, ct: globalThis.clearTimeout, ci: globalThis.clearInterval, ls: globalThis.localStorage };
+  const w = { now: real.now(), tasks: [], cur: null, seq: 0, boots: 0, devs: {}, outbox: [], sends: 0 };
+  const add = (dev, ms, fn, every = 0) => { const t = { id: ++w.seq, at: w.now + ms, every, fn, dev, dead: false }; w.tasks.push(t); return t; };
+  const store = () => w.devs[w.cur].store;
+  globalThis.setTimeout = (fn, ms = 0) => add(w.cur, ms, fn);
+  globalThis.setInterval = (fn, ms = 0) => add(w.cur, ms, fn, ms);
+  globalThis.clearTimeout = globalThis.clearInterval = (t) => { if (t && typeof t === 'object') t.dead = true; };
+  Date.now = () => w.now;
+  globalThis.localStorage = {
+    getItem: (k) => store().get(k) ?? null,
+    setItem: (k, v) => { store().set(k, String(v)); },
+    removeItem: (k) => { store().delete(k); },
+  };
+  w.restore = () => {
+    globalThis.setTimeout = real.st; globalThis.setInterval = real.si;
+    globalThis.clearTimeout = real.ct; globalThis.clearInterval = real.ci;
+    Date.now = real.now; globalThis.localStorage = real.ls;
+  };
+  w.as = (name, fn) => { const prev = w.cur; w.cur = name; try { return fn(); } finally { w.cur = prev; } };
+  w.deliver = (name, text) => w.as(name, () => w.devs[name].receive?.({ k: 'lists', text }));
+  const callFor = (name) => async (fn, payload) => {
+    if (fn === 'link:state') return { on: true, devices: [{ name: 'x' }] };
+    if (fn === 'link:pull') return { got: false };
+    if (fn !== 'link:send') return null;
+    w.sends++;
+    if (name === 'pc') { // la PC lo pone en su cola para el celular: reemplaza al libro que esperaba (como link.rs)
+      w.outbox = w.outbox.filter((o) => !o.text.startsWith(LISTS_HEAD));
+      w.outbox.push({ at: w.now, text: payload.text });
+      return { queued: 1 };
+    }
+    if (!w.devs.pc?.up) throw new Error('la PC está apagada'); // el celular manda directo a la PC
+    w.deliver('pc', payload.text);
+    return { name: 'PC' };
+  };
+  w.boot = async (name, pc = false) => {
+    const dev = w.devs[name] || (w.devs[name] = { name, store: new Map(), mem: {}, handlers: {}, api: null, receive: null });
+    dev.up = true;
+    dev.receive = (p) => dev.handlers['link:received']?.(p);
+    const mod = await import(`../../app/src/main/assets/android/lists.js?boot=${name}-${++w.boots}`);
+    w.as(name, () => {
+      globalThis.window.capriDesktop = pc;
+      dev.api = mod.initLists({
+        readMemory: () => dev.mem, saveMemory: (patch) => Object.assign(dev.mem, patch), lang: () => 'es',
+        call: callFor(name), on: (ev, fn) => { dev.handlers[ev] = fn; }, openPage: () => null,
+      });
+    });
+    return dev;
+  };
+  w.down = (name) => { w.devs[name].up = false; w.devs[name].receive = null; for (const t of w.tasks) if (t.dev === name) t.dead = true; };
+  w.flag = (name, key) => w.devs[name].store.get(key) ?? null;
+  w.items = (name) => w.as(name, () => w.devs[name].api.openItems().map((i) => `${i.list}:${i.text}`).sort());
+  w.run = async (ms) => {
+    const end = w.now + ms;
+    for (;;) {
+      w.tasks = w.tasks.filter((t) => !t.dead);
+      const due = w.tasks.filter((t) => t.at <= end).sort((a, b) => a.at - b.at || a.id - b.id)[0];
+      if (!due) break;
+      w.now = Math.max(w.now, due.at);
+      if (due.every) due.at = w.now + due.every; else due.dead = true;
+      const prev = w.cur; w.cur = due.dev;
+      try { due.fn(); await new Promise((r) => setImmediate(r)); } finally { w.cur = prev; }
+    }
+    w.now = end;
+  };
+  // el enlace: la cola de la PC se vacía cada 45 s si el celular está encendido; lo que pasa de un día se pierde
+  add('net', 45 * 1000, () => {
+    w.outbox = w.outbox.filter((o) => w.now - o.at < DAY);
+    if (!w.devs.phone?.up) return;
+    const items = w.outbox;
+    w.outbox = [];
+    for (const it of items) w.deliver('phone', it.text);
+  }, 45 * 1000);
+  return w;
+}
+
+test('celular y PC convergen: nada se pierde si uno está apagado, y al final ya no se manda nada', async () => {
+  const w = await world();
+  try {
+    await w.boot('phone');
+    w.as('phone', () => w.devs.phone.api.ask('agrega leche'));
+    await w.run(5 * MIN); // la PC está apagada: el cambio queda pendiente (dirty) y se reintenta
+    assert.equal(w.flag('phone', 'capri.lists.dirty'), '1');
+    await w.boot('pc', true);
+    await w.run(10 * MIN);
+    assert.equal(w.flag('phone', 'capri.lists.dirty'), null);
+    assert.equal(w.flag('pc', 'capri.lists.dirty'), null);
+    assert.equal(w.flag('pc', 'capri.lists.unconfirmed'), null, 'el celular contestó lo de la PC');
+    assert.deepEqual(w.items('phone'), ['Súper:leche']);
+    assert.deepEqual(w.items('pc'), ['Súper:leche']);
+    const settled = w.sends;
+    await w.run(2 * HOUR);
+    assert.equal(w.sends, settled, 'ya convergieron: no vuelven a mandar');
+    assert.ok(settled < 20, `pocos mensajes para converger (${settled})`);
+
+    // la PC cambia mientras el celular está apagado más de un día: la PC la vuelve a poner en la cola cada 15 min
+    w.down('phone');
+    w.as('pc', () => w.devs.pc.api.ask('agrega pan'));
+    await w.run(30 * HOUR);
+    await w.boot('phone');
+    await w.run(10 * MIN);
+    assert.deepEqual(w.items('phone'), ['Súper:leche', 'Súper:pan']);
+    assert.equal(w.flag('pc', 'capri.lists.unconfirmed'), null);
+    const again = w.sends;
+    await w.run(2 * HOUR);
+    assert.equal(w.sends, again, 'otra vez en silencio');
+
+    // los dos cambian a la vez
+    w.as('phone', () => w.devs.phone.api.ask('agrega huevos'));
+    w.as('pc', () => w.devs.pc.api.ask('agrega cebolla'));
+    await w.run(10 * MIN);
+    const want = ['Súper:cebolla', 'Súper:huevos', 'Súper:leche', 'Súper:pan'];
+    assert.deepEqual(w.items('phone'), want);
+    assert.deepEqual(w.items('pc'), want);
+    const last = w.sends;
+    await w.run(2 * HOUR);
+    assert.equal(w.sends, last);
+    assert.ok(w.sends - again < 30, `pocos mensajes en total (${w.sends - again} para dos cambios)`);
+  } finally {
+    w.restore();
+  }
+});
+
+test('lo que llega y no cambia nada: la PC se calla; el celular contesta igual (esa respuesta es la confirmación)', async () => {
+  const w = await world();
+  try {
+    await w.boot('phone');
+    await w.boot('pc', true);
+    w.as('phone', () => w.devs.phone.api.ask('agrega leche'));
+    await w.run(10 * MIN);
+    assert.equal(w.flag('pc', 'capri.lists.unconfirmed'), null);
+    const text = LISTS_HEAD + JSON.stringify(JSON.parse(w.devs.pc.store.get('capri.lists')));
+    const before = w.sends;
+    w.deliver('pc', text);
+    await w.run(10 * MIN);
+    assert.equal(w.sends, before, 'la PC no contesta lo que no le cambia nada');
+    w.deliver('phone', text);
+    await w.run(10 * MIN);
+    assert.equal(w.sends, before + 1, 'el celular contesta siempre');
+  } finally {
+    w.restore();
+  }
 });
