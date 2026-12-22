@@ -168,6 +168,9 @@ export function extraAsk(text, lang) {
   // (1.17.0) a receipt photo waits for your «sí», or a fix («son 115», «es de comida», «fue ayer»), or you ask how to send one
   const receipt = receiptAsk(said, lang);
   if (receipt) return receipt;
+  // (1.17.0) «Netflix cobra 199 cada mes el día 5», «qué pagos fijos tengo»: fixed payments (bills.js), before the expenses: they answer only what is theirs
+  const fixed = window.dev?.bills?.ask(said);
+  if (fixed) return fixed;
   // (1.17.0) «gasté 120 en comida», «¿cuánto llevo este mes?», «pon mi límite en 3000»: understood here, never sent to an AI
   const spent = expenseAsk(said, lang);
   if (spent) return spent;

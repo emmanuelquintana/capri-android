@@ -32,6 +32,8 @@ import './wink.js'; // what she says, also in her notification
 import { followTurns } from './turn.js';
 import { listen, callFromText, clockFromText, routineStep, routineKnows } from './listen.js';
 import { routines } from './routines.js'; // (1.17.0) your own routines by name
+import { bills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
+import { addFixed } from './expenses.js'; // (1.17.0) a fixed payment that charged goes into the expense book (once)
 import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
@@ -2520,6 +2522,18 @@ ready.then(() => {
     window.dev.missed = missedMode({ lang: () => resolveLang(cfg.lang) }); // «¿qué me perdí?» (1.17, optional)
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
     window.dev.routines = routines({ lang: () => resolveLang(cfg.lang), run: routineStep, knows: routineKnows, openPage: () => send('page:open', { page: 'routines' }) }); // (1.17.0) «Capri, modo estudio»: your steps, one after another
+    window.dev.bills = bills({
+      lang: () => resolveLang(cfg.lang), notifyHere: false, sync: (list) => send('bills:sync', { list }),
+      say: (line, face) => window.dev.panel?.say({ kind: 'info', face: face || 'smug', line, hold: 6000 }), addExpense: addFixed,
+      openPage: () => send('page:open', { page: 'bills' }),
+    }); // (1.17.0) your fixed payments: she warns a day before (Agenda.kt rings it) and notes each charge in your book
+    window.dev.bills.mirrorNow(); // the phone keeps its copy for the warnings while the app is closed
+    {
+      const billsCheck = () => window.dev.bills.reconcile(Date.now()); // the charges that came due, once each
+      billsCheck();
+      setInterval(billsCheck, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) billsCheck(); });
+    }
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

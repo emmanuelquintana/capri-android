@@ -5,14 +5,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const A = '../../app/src/main/assets/android/';
 const m = (n) => import(A + n + '.js');
-const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp] = await Promise.all(
-  ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core'].map(m));
+const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp, bl] = await Promise.all(
+  ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core', 'bills-core'].map(m));
 const { route } = await import('./route.mjs');
 
 const ROUTINES = [{ name: 'modo estudio', steps: ['abre spotify'] }, { name: 'study mode', steps: ['open spotify'] }];
 const safe = (fn) => { try { return !!fn(); } catch { return false; } };
 const DETECT = {
   expenses: (t) => ex.parse(t),
+  bills: (t) => bl.parse(t, 'MXN'), // (1.17.0) pagos fijos: «Netflix cobra 199 cada mes el día 5» (bills-core.js)
   routineCreate: (t) => ro.parseCreate(t),
   routineManage: (t) => ro.parseManage(t),
   routineRun: (t) => ro.matchRoutine(t, ROUTINES),
@@ -47,6 +48,12 @@ const ONE = [
   ['piloto abre ajustes', 'pilot'],
   ['resume este enlace https://a.com', 'pageLink'],
   ['recuérdame tomar agua cada día a las 8', 'reminderExtras'],
+  ['pon presupuesto de comida 3000', 'expenses'], ['mis presupuestos', 'expenses'], ['quita el presupuesto de comida', 'expenses'], ['set a food budget of 3000', 'expenses'],
+  ['Netflix cobra 199 el día 5 de cada mes', 'bills'], ['pago de la luz 450 cada mes el 20', 'bills'], ['apunta un pago fijo: renta 8000 el día 1', 'bills'],
+  ['Spotify 129 cada mes', 'bills'], ['add a monthly payment Netflix 15 on the 5th', 'bills'], ['pay rent 800 on the 1st every month', 'bills'],
+  ['qué pagos fijos tengo', 'bills'], ['mis pagos fijos', 'bills'], ['cuándo cobran Netflix', 'bills'], ['quita el pago de Netflix', 'bills'],
+  ['ya pagué la luz', 'bills'], ['Netflix ahora cuesta 249', 'bills'], ['avísame 3 días antes de la renta', 'bills'], ['abre mis pagos fijos', 'bills'],
+  ['cuál es mi próximo pago', 'bills'], ['my fixed payments', 'bills'], ['what\'s due this week', 'bills'],
 ];
 for (const [said, only] of ONE) {
   test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));
