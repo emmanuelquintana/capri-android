@@ -1787,16 +1787,20 @@ class MainActivity : Activity() {
             addView(ui.button(getString(R.string.settings_save), Ui.Kind.GREEN) { saveName() }, ui.block(12))
         }, ui.block(16))
 
+            addView(ui.label(getString(R.string.you_g_self)), ui.block(6))
             addView(entry("person", Hud.CYAN, R.string.account_title, R.string.p_account_how) { openSub(account) }, ui.block(10))
             addView(entry("eye", Hud.MANE, R.string.settings_memory, R.string.p_memory_how) { openSub(memoryPage) }, ui.block(10))
             addView(entry("chat", Hud.GREEN, R.string.you_chatlog_title, R.string.p_chatlog_how) { PageActivity.open(this@MainActivity, "chatlog") }, ui.block(10))
-            addView(entry("spark", Hud.GREEN, R.string.routines_title, R.string.p_routines_how) { PageActivity.open(this@MainActivity, "routines") }, ui.block(10)) // (1.17.0) your own routines by name
-            addView(entry("eye", Hud.CYAN, R.string.places_title, R.string.p_places_how) { PageActivity.open(this@MainActivity, "places") }, ui.block(10)) // (1.17.0) where you left things
-            addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks
+            addView(ui.label(getString(R.string.you_g_day)), ui.block(6))
+            addView(entry("spark", Hud.CYAN, R.string.calendar_title, R.string.p_calendar_how) { PageActivity.open(this@MainActivity, "calendar") }, ui.block(10)) // (1.17.0) Mi agenda: tus eventos y tu calendario por día
             addView(entry("chat", Hud.CYAN, R.string.lists_title, R.string.p_lists_how) { PageActivity.open(this@MainActivity, "lists") }, ui.block(10)) // (1.17.0) your voice lists
             addView(entry("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how) { PageActivity.open(this@MainActivity, "bills") }, ui.block(10)) // (1.17.0) fixed payments and budgets
-            addView(entry("spark", Hud.CYAN, R.string.calendar_title, R.string.p_calendar_how) { PageActivity.open(this@MainActivity, "calendar") }, ui.block(10)) // (1.17.0) Mi agenda: tus eventos y tu calendario por día
+            addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks
+            addView(entry("spark", Hud.GREEN, R.string.routines_title, R.string.p_routines_how) { PageActivity.open(this@MainActivity, "routines") }, ui.block(10)) // (1.17.0) your own routines by name
+            addView(ui.label(getString(R.string.you_g_things)), ui.block(6))
+            addView(entry("eye", Hud.CYAN, R.string.places_title, R.string.p_places_how) { PageActivity.open(this@MainActivity, "places") }, ui.block(10)) // (1.17.0) where you left things
             addView(entry("spark", Hud.MANE, R.string.neuro_title, R.string.p_neuro_how) { openSub(neuroPage) }, ui.block(10))
+            addView(ui.label(getString(R.string.you_g_you)), ui.block(6))
             addView(entry("spark", Hud.RED, R.string.you_birthday, R.string.p_birthday_how) { openSub(birthday) }, ui.block(10))
             addView(entry("person", Hud.CYAN, R.string.treat_title, R.string.p_treat_how) { openSub(treat) }, ui.block(10))
         }

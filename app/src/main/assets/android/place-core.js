@@ -142,7 +142,7 @@ const FORGET_STATEMENT = [
   R`^(?:ya\s+)?(?:saqu[eé]|quit[eé]|sac[eé])\s+(?<what>${ART(DET_ES)})(?:\s+(?:de|del|de la|de los|de las)\s.+)?$`,
   R`^(?:ya\s+)?no\s+(?:est[aá]n?)\s+(?<what>${ART(DET_ES)})(?:\s+(?:en|dentro de|debajo de|bajo|encima de|sobre|con)\s.+)?$`,
   R`^(?<what>${ART(DET_ES)})\s+ya no\s+(?:est[aá]n?)(?:\s.+)?$`,
-  R`^(?:i\s+)?(?:already\s+)?(?:took|pulled|removed|got)\s+(?:out\s+)?(?<what>(?:the|my|our|your|his|her|their|a|an)\s.+?)(?:\s+out)?(?:\s+of\s.+)?$`,
+  R`^(?:i\s+)?(?:already\s+)?(?:took|pulled|removed)\s+(?:out\s+)?(?<what>(?:the|my|our|your|his|her|their|a|an)\s.+?)(?:\s+out)?(?:\s+of\s.+)?$`,
   R`^(?<what>(?:the|my|our|your|his|her|their|a|an)\s.+?)\s+(?:is|are)\s+no longer\s+.+$`,
   R`^(?:j['’]ai\s+)?(?:d[ée]j[aà]\s+)?(?:sorti|retir[eé]|pris)\s+(?<what>${ART(DET_FR)})(?:\s+d[eu]s?\s.+)?$`,
   R`^(?<what>${ART(DET_FR)})\s+n['’]est (?:plus|pas)\s+.+$`,

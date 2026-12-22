@@ -13,6 +13,7 @@ const ha = await m('habits-words');
 const lc = await m('lists-core');
 const bl = await m('bills-core');
 const cal = await m('calendar-core');
+const FIXED_NOW = new Date(2026, 11, 23, 10, 0).getTime();
 const { route } = await import('./route.mjs');
 
 const ROUTINES = [{ name: 'modo estudio', steps: ['abre spotify'] }, { name: 'study mode', steps: ['open spotify'] }];
@@ -72,10 +73,17 @@ const ONE = [
   ['Netflix cobra 199 el día 5 de cada mes', 'bills'], ['pago de la luz 450 cada mes el 20', 'bills'], ['apunta un pago fijo: renta 8000 el día 1', 'bills'],
   ['Spotify 129 cada mes', 'bills'], ['add a monthly payment Netflix 15 on the 5th', 'bills'], ['pay rent 800 on the 1st every month', 'bills'],
   ['qué pagos fijos tengo', 'bills'], ['mis pagos fijos', 'bills'], ['cuándo cobran Netflix', 'bills'], ['quita el pago de Netflix', 'bills'],
+  ['já paguei a luz', 'bills'], ['ich habe den Strom bezahlt', 'bills'], ['j ai payé la lumière', 'bills'], ['Netflix kostet 199 jeden Monat am 5.', 'bills'], ['Netflix tính 199 mỗi tháng vào ngày 5', 'bills'],
   ['ya pagué la luz', 'bills'], ['Netflix ahora cuesta 249', 'bills'], ['avísame 3 días antes de la renta', 'bills'], ['abre mis pagos fijos', 'bills'],
   ['cuál es mi próximo pago', 'bills'], ['my fixed payments', 'bills'], ['what\'s due this week', 'bills'],
   ['ponme dentista el jueves a las 5', 'agenda'], ['qué tengo mañana', 'agenda'], ['planea mi día', 'agenda'], ['cancela el dentista', 'agenda'],
   ['agéndame una reunión el lunes a las 10', 'agenda'], ['what do I have on thursday', 'agenda'],
+  // (batch 3) the words several features share: agrega, quita, borra, ya pagué, guardé, qué tengo hoy
+  ['agrega leche al súper', 'lists'], ['quita la leche de la lista', 'lists'], ['borra la lista del súper', 'lists'], ['ya compré la leche', 'lists'], ['add milk to the shopping list', 'lists'],
+  ['borra el dentista', 'agenda'], ['delete the dentist', 'agenda'], ['qué tengo hoy', 'agenda'], ['what do I have today', 'agenda'],
+  ['ya pagué la luz', 'bills'], ['I paid the rent', 'bills'], ['mi renta es 5000 el día 1', 'bills'],
+  ['tomé un vaso de agua', 'habits'], ['quita el hábito de correr', 'habits'], 
+  ['I put the passport in the drawer', 'places'], ['borra la rutina modo estudio', 'routineManage'], ['guardé el recibo', 'receipt'],
 ];
 for (const [said, only] of ONE) {
   test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));
@@ -83,9 +91,8 @@ for (const [said, only] of ONE) {
 
 // ordinary commands never go to any of the 1.17 features
 const NONE = ['pon dulce soledad', 'qué hora es', 'llama a mamá', 'pon una alarma a las 7', 'apaga las luces', 'abre spotify', 'qué clima hace', 'dame las noticias',
-  'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody', 'ya lo hice', 'listo'];
-  'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody',
-  'recuérdame comprar leche', 'pon música en la lista de reproducción', 'apunta 120 en comida', 'me falta tiempo'];
+  'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody', 'ya lo hice', 'listo',
+  'recuérdame comprar leche', 'pon música en la lista de reproducción', 'apunta 120 en comida', 'me falta tiempo', 'quita la alarma', 'agrega una alarma a las 7', 'borra mi memoria de ayer', 'agrega dentista el jueves', 'agrega correr a mis hábitos']; // (they go to her AI, never to a list)
 for (const said of NONE) {
   test(`«${said}» no es de ninguna función nueva`, () => assert.deepEqual(who(said), []));
 }

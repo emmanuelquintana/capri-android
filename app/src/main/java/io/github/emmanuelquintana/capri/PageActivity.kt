@@ -96,7 +96,7 @@ class PageActivity : Activity() {
     private var gameFrom = 0L
 
     // (1.17) the pages that show what you said to her or your year with her ask for the lock like the app does
-    private val sensitive get() = page in setOf("chatlog", "recap", "places", "habits", "lists", "bills")
+    private val sensitive get() = page in setOf("chatlog", "recap", "places", "habits", "lists", "bills", "calendar")
     private var counted = false
     override fun onStart() {
         super.onStart()
