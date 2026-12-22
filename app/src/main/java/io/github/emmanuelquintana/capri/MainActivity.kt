@@ -3220,25 +3220,6 @@ class MainActivity : Activity() {
                 Ears.setConversation(this@MainActivity, on)
                 if (on && !Ears.conversation) Toast.makeText(this@MainActivity, R.string.talk_need, Toast.LENGTH_LONG).show()
             }, ui.block(6))
-            // (1.13.0, Emma: "proyectar Capri a otra pantalla") her face, big, on a TV or monitor
-            addView(secHead(getString(R.string.cast_title)), ui.block(16))
-            addView(ui.text(getString(R.string.cast_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            lateinit var castBtn: android.widget.TextView
-            fun castLabel() = getString(if (CastScreen.active) R.string.cast_stop else R.string.cast_start).uppercase()
-            castBtn = ui.button(getString(R.string.cast_start), Ui.Kind.LINE) {
-                val svc = CapriService.current
-                if (svc == null) Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
-                else when (CastScreen.toggle(svc, this@MainActivity)) {
-                    "mirror" -> Toast.makeText(this@MainActivity, R.string.cast_mirror, Toast.LENGTH_LONG).show() // her face fills this screen (and a mirroring TV)
-                    "fail" -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
-                }
-                castBtn.postDelayed({ castBtn.text = castLabel() }, 300)
-            }
-            addView(castBtn, ui.block(6))
-            // (1.13.4) the system's own screen to connect a TV (Smart View, Chromecast…)
-            addView(ui.button(getString(R.string.cast_connect), Ui.Kind.LINE) {
-                if (!CastScreen.openConnect(this@MainActivity)) Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
-            }, ui.block(6))
 
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)
@@ -4050,7 +4031,7 @@ class MainActivity : Activity() {
         val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         dialog.setContentView(pad)
-        dialog.setCancelable(false)
+        dialog.setCancelable(true) // (1.17 audit) back = later: a startup ask is never a trap
         dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
@@ -4086,7 +4067,7 @@ class MainActivity : Activity() {
         val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         dialog.setContentView(pad)
-        dialog.setCancelable(false)
+        dialog.setCancelable(true) // (1.17 audit) back = later: a startup ask is never a trap
         dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
@@ -4143,7 +4124,8 @@ class MainActivity : Activity() {
         val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         dialog.setContentView(pad)
-        dialog.setCancelable(false)
+        dialog.setCancelable(true) // (1.17 audit) back = leave things as they are, never a trap
+        dialog.setOnCancelListener { setupSay("setup.s3") }
         dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
@@ -4175,7 +4157,7 @@ class MainActivity : Activity() {
         val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         dialog.setContentView(pad)
-        dialog.setCancelable(false)
+        dialog.setCancelable(true) // (1.17 audit) back = later: a startup ask is never a trap
         dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
@@ -5284,6 +5266,12 @@ class MainActivity : Activity() {
     }
 
     /** A screen of Ajustes whose cards are long: each one folded (unless there are only a couple). */
+    /** (1.17.0) A long note shows two lines and opens on tap (less wall of text in settings). */
+    private fun foldNote(t: TextView) {
+        t.maxLines = 2; t.ellipsize = android.text.TextUtils.TruncateAt.END
+        t.setOnClickListener { val open = t.maxLines != 2; t.maxLines = if (open) 2 else 40; t.ellipsize = if (open) android.text.TextUtils.TruncateAt.END else null }
+    }
+
     private fun foldAll(page: View, openFirst: Boolean = false): View {
         val col = (page as? ScrollView)?.getChildAt(0) as? LinearLayout ?: return page
         val cards = (0 until col.childCount).map { col.getChildAt(it) }.filterIsInstance<LinearLayout>()
@@ -5473,7 +5461,7 @@ class MainActivity : Activity() {
             addView(aiText, ui.block(6))
             addView(ui.text(getString(R.string.main_ai_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             // which of them can look at your screen: the question everyone asks
-            addView(ui.text(getString(R.string.ai_sees), 13f, Hud.GREEN, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            addView(ui.text(getString(R.string.ai_sees), 13f, Hud.GREEN, ui.body).apply { setLineSpacing(0f, 1.15f); foldNote(this) }, ui.block(8))
             addView(ui.button(getString(R.string.main_ai_pick) + " ›", Ui.Kind.GREEN) {
                 startActivity(Intent(this@MainActivity, OnboardingActivity::class.java).putExtra(OnboardingActivity.EXTRA_ONLY, OnboardingActivity.PAGE_AI))
             }, ui.block(12))
@@ -5507,7 +5495,7 @@ class MainActivity : Activity() {
         addView(ui.card(Hud.GREEN).apply {
             addView(ui.label(getString(R.string.settings_look)))
             addView(ui.text(getString(R.string.settings_look_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
-            addView(ui.text(getString(R.string.ai_sees), 13f, Hud.GREEN, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.text(getString(R.string.ai_sees), 13f, Hud.GREEN, ui.body).apply { setLineSpacing(0f, 1.15f); foldNote(this) }, ui.block(6))
             addView(ui.button(getString(R.string.settings_look_now) + " ›", Ui.Kind.GREEN) {
                 if (!CapriSettings.tell(org.json.JSONObject().put("look", true))) Toast.makeText(this@MainActivity, R.string.settings_need_on, Toast.LENGTH_LONG).show()
                 else moveTaskToBack(true) // out of the way: it's your screen she looks at
@@ -5545,6 +5533,25 @@ class MainActivity : Activity() {
             }, ui.block(10))
             addView(ui.button(getString(R.string.live_allow) + " ›", Ui.Kind.LINE) { LiveBar.settings(this@MainActivity) }, ui.block(10))
         }, ui.block(16))
+            // (1.17.0, Emma: projecting is about the screen, not the voice) moved here from Voz: her face, big, on a TV or monitor
+            addView(secHead(getString(R.string.cast_title)), ui.block(16))
+            addView(ui.text(getString(R.string.cast_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            lateinit var castBtn: android.widget.TextView
+            fun castLabel() = getString(if (CastScreen.active) R.string.cast_stop else R.string.cast_start).uppercase()
+            castBtn = ui.button(getString(R.string.cast_start), Ui.Kind.LINE) {
+                val svc = CapriService.current
+                if (svc == null) Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
+                else when (CastScreen.toggle(svc, this@MainActivity)) {
+                    "mirror" -> Toast.makeText(this@MainActivity, R.string.cast_mirror, Toast.LENGTH_LONG).show() // her face fills this screen (and a mirroring TV)
+                    "fail" -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+                }
+                castBtn.postDelayed({ castBtn.text = castLabel() }, 300)
+            }
+            addView(castBtn, ui.block(6))
+            // (1.13.4) the system's own screen to connect a TV (Smart View, Chromecast…)
+            addView(ui.button(getString(R.string.cast_connect), Ui.Kind.LINE) {
+                if (!CastScreen.openConnect(this@MainActivity)) Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+            }, ui.block(6))
     }
 
     private fun modesPage() = page {
