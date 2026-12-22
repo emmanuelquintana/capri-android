@@ -163,6 +163,9 @@ export function extraAsk(text, lang) {
   // (1.14.0) "sí" / "no" to "¿Lo envío?" (phone-act.js): first, so a yes is never read as anything else
   const confirmed = pilotAsk(said, lang) || confirmCall(said, lang) || confirmAsk(said, lang);
   if (confirmed) return confirmed;
+  // (1.17.0) «contesta ese correo»: your «sí» / «no» / «más corto» / «cámbialo: …» after her draft (mail-reply.js); null otherwise
+  const replied = window.dev?.mailReply?.answer(said);
+  if (replied) return replied;
   // (1.17.0) «dicta un mensaje» / «dicta: …»: she writes it well (dictate.js); what you dictate is never a command nor her memory
   const dictated = window.dev?.dictate?.ask(said);
   if (dictated) return dictated;
@@ -223,6 +226,11 @@ export function extraAsk(text, lang) {
   if (words <= 12) {
     const missed = window.dev?.missed?.ask(said);
     if (missed) return missed;
+  }
+  // (1.17.0) "contesta ese correo", "responde al correo de Ana que sí": she drafts it and leaves it in your mail app (mail-reply.js; the caller waits for `later`)
+  if (words <= 14) {
+    const mailAsk = window.dev?.mailReply?.ask(said);
+    if (mailAsk) return mailAsk;
   }
   // (1.10.0) "ve atrás", "baja", "toca Ajustes", "escribe aquí hola": she uses your phone (control.js)
   const acted = controlAsk(said, lang);

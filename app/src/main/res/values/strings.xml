@@ -1363,6 +1363,11 @@
     <string name="mail_alerts_how">Capri tells you about mail that sounds important (urgent, payments, codes, deadlines, appointments), from Gmail and other mail apps. She only looks at the sender and subject of the notice on your phone: no Google sign-in, nothing is sent anywhere, and she never answers or sends mail. Off unless you turn it on.</string>
     <string name="mail_alert_who">Important mail from %1$s.</string>
     <string name="mail_alert_full">Important mail from %1$s: %2$s</string>
+    <string name="mail_reply_title">Reply to mail</string>
+    <string name="mail_reply_sub">Capri writes a reply to an important mail she told you about, and leaves it ready in your mail app. Nothing is sent until you say yes (or you press Send yourself). Off unless you turn it on.</string>
+    <string name="mail_reply_ai_title">Let an AI word the reply</string>
+    <string name="mail_reply_ai_sub">Only if you turn this on, a cleaned copy (who it is from, the subject and a short text without long numbers) goes to the AI you already use, to word the reply. Off: nothing leaves your phone.</string>
+    <string name="mail_reply_need_alerts">Turn on the mail alerts above first.</string>
     <string name="missed_title">What did I miss?</string>
     <string name="missed_how">Capri keeps the notices that arrive (only in memory, never on disk, never from banks) so you can say “what did I miss?” or hear a summary when you leave a game, the exam or sleep. She writes it on your phone and tells you which ones matter. Needs notification access.</string>
     <string name="missed_ai">Let an AI write it</string>

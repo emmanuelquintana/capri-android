@@ -53,6 +53,7 @@ class CapriNotifications : NotificationListenerService() {
 
     override fun onListenerDisconnected() {
         clearMissed()
+        clearMailBox()
         sessions?.removeOnActiveSessionsChangedListener(changed)
         synchronized(lock) {
             controllers.forEach { it.unregisterCallback(callback) }
@@ -271,6 +272,49 @@ class CapriNotifications : NotificationListenerService() {
 
     fun clearMissed() = synchronized(missedLog) { missedLog.clear() }
 
+    // ---- (1.17, «Responder correos») the last mail notices, so she can draft a reply you ask for. Only in memory, 5 at most, gone after 6 hours ----
+
+    private val mailLog = ArrayList<JSONObject>()
+
+    /** Keeps one mail notice for a reply: never a bank's, and no text when the phone hides it on the lock screen. */
+    private fun keepForMailReply(sbn: StatusBarNotification, sender: String, subject: String) {
+        val policy = NoticePolicy(this)
+        if (!policy.mail || !policy.mailReply) return
+        if (GameWatch.looksLikeBank(this, sbn.packageName) || MailImportance.looksBanky(sender, subject)) return
+        val n = sbn.notification
+        val hidden = n.visibility == Notification.VISIBILITY_SECRET
+        val preview = (n.extras.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: n.extras.getCharSequence(Notification.EXTRA_TEXT))
+            ?.toString()?.replace(Regex("\\s+"), " ")?.take(300).orEmpty()
+        val item = JSONObject()
+            .put("key", sbn.key)
+            .put("app", label(sbn.packageName))
+            .put("pkg", sbn.packageName)
+            .put("sender", sender)
+            .put("subject", subject)
+            .put("text", if (hidden) "" else preview)
+            .put("at", System.currentTimeMillis())
+        synchronized(mailLog) {
+            mailLog.removeAll { it.optString("key") == sbn.key }
+            mailLog.add(item)
+            while (mailLog.size > MAIL_MAX) mailLog.removeAt(0)
+        }
+    }
+
+    /** The mail notices kept for a reply (oldest first), those from the last 6 hours only; [] when the setting is off. */
+    fun mailBox(): org.json.JSONArray {
+        val out = org.json.JSONArray()
+        val policy = NoticePolicy(this)
+        val since = System.currentTimeMillis() - MAIL_TTL
+        synchronized(mailLog) {
+            if (!policy.mail || !policy.mailReply) mailLog.clear()
+            mailLog.removeAll { it.optLong("at") < since }
+            mailLog.forEach { out.put(it) }
+        }
+        return out
+    }
+
+    fun clearMailBox() = synchronized(mailLog) { mailLog.clear() }
+
     private var spokeAt = 0L
     private var mailAt = 0L
 
@@ -282,11 +326,13 @@ class CapriNotifications : NotificationListenerService() {
      */
     private fun mailAlert(sbn: StatusBarNotification): Boolean {
         val policy = NoticePolicy(this)
-        if (!policy.mail || policy.quiet || sbn.packageName !in MailImportance.MAIL_APPS) return false
+        if (!policy.mail || sbn.packageName !in MailImportance.MAIL_APPS) return false
         val n = sbn.notification
         val sender = (n.extras.getCharSequence(Notification.EXTRA_TITLE) ?: "").toString().take(80)
         val subject = (n.extras.getCharSequence(Notification.EXTRA_TEXT) ?: "").toString().replace(Regex("\\s+"), " ").take(120)
-        if (!MailImportance.isImportant(sender, subject)) return false
+        // (1.17, «Responder correos») kept before the importance check, so any mail that came in can be answered
+        keepForMailReply(sbn, sender, subject)
+        if (policy.quiet || !MailImportance.isImportant(sender, subject)) return false
         val now = android.os.SystemClock.elapsedRealtime()
         if (now - mailAt < 20_000) return true
         mailAt = now
@@ -382,6 +428,10 @@ class CapriNotifications : NotificationListenerService() {
             Notification.CATEGORY_SERVICE, Notification.CATEGORY_PROGRESS, Notification.CATEGORY_SYSTEM,
             Notification.CATEGORY_STATUS, Notification.CATEGORY_TRANSPORT,
         )
+
+        /** (1.17, «Responder correos») how many mail notices are kept, and for how long (6 hours). */
+        private const val MAIL_MAX = 5
+        private const val MAIL_TTL = 6L * 60 * 60 * 1000
 
         /** Has Capri been given notification access (Settings › Notification access)? */
         fun allowed(context: Context): Boolean {

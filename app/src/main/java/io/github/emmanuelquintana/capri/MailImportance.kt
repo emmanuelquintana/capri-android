@@ -38,6 +38,14 @@ internal object MailImportance {
         "hoja de vida", "oferta de trabajo", "job offer", "tu solicitud", "your application", "aplicacion",
     )
 
+    /** Money words of a bank (plain): a mail that sounds like one is never kept for a reply (CapriNotifications.keepForMailReply). */
+    private val BANKY = listOf(
+        "banco", "bank", "banca", "banque", "bancaria", "bancario", "bbva", "santander", "bancolombia", "bancomer",
+        "banorte", "nubank", "iban", "tarjeta", "credit", "debit", "saldo", "balance", "transferencia", "transfer",
+        "cajero", "cuenta bancaria", "bank account", "deposito", "deposit", "retiro", "withdraw", "virement",
+        "bonifico", "uberweisung", "kontoauszug", "банк", "перевод", "銀行", "振込",
+    )
+
     /** Lower case without accents, so «Código» matches «codigo». */
     fun plain(text: String): String =
         Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
@@ -50,5 +58,11 @@ internal object MailImportance {
         val promo = PROMO.any { text.contains(it) }
         // «Pedido enviado» next to «20% off»: an ad shouting; a payment word alone beats a promo word
         return important && !promo
+    }
+
+    /** True when the sender or the subject has a bank's words (see BANKY): such a mail is never kept for a reply. */
+    fun looksBanky(sender: String, subject: String): Boolean {
+        val text = plain("$sender $subject")
+        return BANKY.any { text.contains(it) }
     }
 }
