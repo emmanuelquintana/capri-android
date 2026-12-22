@@ -33,6 +33,7 @@ import { followTurns } from './turn.js';
 import { listen, callFromText, clockFromText, routineStep, routineKnows } from './listen.js';
 import { routines } from './routines.js'; // (1.17.0) your own routines by name
 import { habits } from './habits.js'; // (1.17.0) your habits with streaks: «tomé un vaso de agua» (kept on this phone)
+import { initLists } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
 import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
@@ -2524,6 +2525,7 @@ ready.then(() => {
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
     window.dev.routines = routines({ lang: () => resolveLang(cfg.lang), run: routineStep, knows: routineKnows, openPage: () => send('page:open', { page: 'routines' }) }); // (1.17.0) «Capri, modo estudio»: your steps, one after another
     window.dev.habits = habits({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) your habits and streaks (habits.html)
+    window.dev.lists = initLists({ readMemory, saveMemory, lang: () => resolveLang(cfg.lang), call, on, openPage: () => send('page:open', { page: 'lists' }) }); // (1.17) your lists: window.dev.lists.openItems() is sync
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

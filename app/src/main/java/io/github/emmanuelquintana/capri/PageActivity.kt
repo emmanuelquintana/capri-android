@@ -34,6 +34,7 @@ import org.json.JSONObject
  * - "routines": your own routines by name (1.17.0, assets/android/routines.html), kept in localStorage capri.routines.
  * - "places": where you left things, as you told her (1.17.0, assets/android/places.html), kept in localStorage capri.places.
  * - "habits": your habits with streaks (1.17.0, assets/android/habits.html), kept in localStorage capri.habits.
+ * - "lists": your voice lists (1.17.0, assets/android/lists.html), kept in localStorage capri.lists.
  * - "recap": Tu recap (1.16.0, Recap.kt, assets/android/recap.html), your year with her in slides to share.
  * Only her own files are served; nothing here goes on the internet.
  */
@@ -93,7 +94,7 @@ class PageActivity : Activity() {
     private var gameFrom = 0L
 
     // (1.17) the pages that show what you said to her or your year with her ask for the lock like the app does
-    private val sensitive get() = page in setOf("chatlog", "recap", "places", "habits")
+    private val sensitive get() = page in setOf("chatlog", "recap", "places", "habits", "lists")
     private var counted = false
     override fun onStart() {
         super.onStart()
@@ -550,7 +551,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "places", "habits")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "places", "habits", "lists")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null

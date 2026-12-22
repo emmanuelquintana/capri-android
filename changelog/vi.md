@@ -45,6 +45,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Tuần của bạn, để chia sẻ:** một bức ảnh về những gì hai bạn đã làm cùng nhau (tin nhắn, trò chuyện, trò chơi, nhạc, tập trung), tâm trạng và skin của cô ấy. Chia sẻ hoặc lưu trong Chức năng › Tuần của bạn; không có gì từ cuộc trò chuyện của bạn.
 - **Hoạt ảnh của cộng đồng:** tab «Hoạt ảnh» mới trong cửa hàng cộng đồng. Tự vẽ dải khung hình của Capri, gửi từ trang web và khi được duyệt, chúng sẽ được thêm vào những gì cô ấy làm. Thêm các khoảnh khắc mới: bay lơ lửng không trọng lực, ra lệnh cho màn hình, gõ lên kính và giơ ngón cái khi xong.
 - **Tóm tắt liên kết và tin nhắn thoại:** chia sẻ hoặc dán liên kết bài viết, Capri sẽ mở trang trên điện thoại của bạn (chỉ trang công khai) và kể ngắn gọn nội dung; nếu cần đăng nhập, cô ấy sẽ nói. Chia sẻ tin nhắn thoại (WhatsApp, Telegram…) và cô ấy cho biết nội dung mà bạn không cần nghe; ưu tiên dùng tai ngoại tuyến của bạn và luôn báo nếu âm thanh rời khỏi điện thoại đến một dịch vụ. Nếu không hiểu âm thanh, cô ấy sẽ nói thật thay vì bịa.
+- **Danh sách bằng giọng nói:** nói «thêm sữa vào danh sách mua sắm» hoặc «còn thiếu gì?», cô ấy sẽ giữ các danh sách của bạn (mua sắm, việc cần làm hoặc danh sách bạn tạo). Chạm để đánh dấu những gì đã có; nếu bạn ghép nối PC, danh sách sẽ giống nhau trên điện thoại và PC.
 
 - **🛠️ Sửa lỗi**
 - **Spotify cho biết lỗi ở đâu:** nếu Client ID không hợp lệ (32 chữ cái và số) Capri sẽ nói rõ, và nếu Spotify không kết nối xong Capri nhắc rằng trang nhà phát triển cần Premium.

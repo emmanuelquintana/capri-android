@@ -10,6 +10,7 @@ const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp, pl] = await Promi
   ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core', 'place-core'].map(m));
 const mr = await m('mail-reply-core');
 const ha = await m('habits-words');
+const lc = await m('lists-core');
 const { route } = await import('./route.mjs');
 
 const ROUTINES = [{ name: 'modo estudio', steps: ['abre spotify'] }, { name: 'study mode', steps: ['open spotify'] }];
@@ -35,6 +36,7 @@ const DETECT = {
   pageLink: (t) => pg.wantsLink(t),
   mailReply: (t) => mr.MAIL_REPLY_ASK.test(t),
   habits: (t) => ha.parse(t, HABITS, 'es'),
+  lists: (t) => lc.parse(t, 'es'),
   reminderExtras: (t) => { if (!/^(?:capri[, ]+)?(?:recu[eé]rda|remind|rappelle|lembra|erinnere|ricordami|напомни|nhắc|リマインド)/iu.test(t)) return false; const x = rp.parseExtras(t); return x && (x.rep || x.insist); },
 };
 const who = (t) => Object.keys(DETECT).filter((k) => safe(() => DETECT[k](t)));
@@ -58,6 +60,10 @@ const ONE = [
   ['I left my keys under the plant', 'places'], ['qué cosas guardé', 'places'],
   ['contesta ese correo', 'mailReply'], ['reply to that email', 'mailReply'], ['responde el correo de Ana que sí', 'mailReply'], ['contesta mi último mail', 'mailReply'],
   ['tomé un vaso de agua', 'habits'], ['hice ejercicio', 'habits'], ['mis hábitos', 'habits'], ['i drank water', 'habits'],
+  ['agrega leche al súper', 'lists'], ['¿qué me falta?', 'lists'], ['add milk to the shopping list', 'lists'], ['apunta tortillas', 'lists'],
+  ['añade leche, huevos y pan a la lista', 'lists'], ['pon pan en mi lista de compras', 'lists'], ['ya compré la leche', 'lists'], ['tacha leche', 'lists'],
+  ['quita leche de la lista', 'lists'], ['limpia lo comprado', 'lists'], ['crea una lista de regalos', 'lists'], ['qué listas tengo', 'lists'],
+  ['lee mi lista de pendientes', 'lists'], ['got the milk', 'lists'], ['me falta leche', 'lists'],
 ];
 for (const [said, only] of ONE) {
   test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));
@@ -66,6 +72,8 @@ for (const [said, only] of ONE) {
 // ordinary commands never go to any of the 1.17 features
 const NONE = ['pon dulce soledad', 'qué hora es', 'llama a mamá', 'pon una alarma a las 7', 'apaga las luces', 'abre spotify', 'qué clima hace', 'dame las noticias',
   'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody', 'ya lo hice', 'listo'];
+  'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody',
+  'recuérdame comprar leche', 'pon música en la lista de reproducción', 'apunta 120 en comida', 'me falta tiempo'];
 for (const said of NONE) {
   test(`«${said}» no es de ninguna función nueva`, () => assert.deepEqual(who(said), []));
 }

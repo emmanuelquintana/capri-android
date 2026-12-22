@@ -303,6 +303,14 @@ object Link {
 
     private fun receive(c: Context, kind: String, name: String, data: ByteArray) {
         val from = prefs(c).getString("pcName", "PC") ?: "PC"
+        // (1.17) the lists book from your PC (lists.js): the page applies it quietly, so nothing is announced here
+        if (kind != "file") {
+            val full = String(data.copyOf(minOf(data.size, MAX_TEXT)))
+            if (full.startsWith("capri-lists/1\n")) {
+                CapriService.current?.overlay?.emit("link:received", JSONObject().put("from", from).put("k", "lists").put("text", full).toString())
+                return
+            }
+        }
         val event = JSONObject().put("from", from)
         val nm = c.getSystemService(NotificationManager::class.java)
         nm?.createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.link_channel), NotificationManager.IMPORTANCE_DEFAULT))

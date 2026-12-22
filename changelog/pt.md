@@ -45,6 +45,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Sua semana, para compartilhar:** uma imagem com o que vocês fizeram juntas (mensagens, conversas, jogos, música, foco), o humor dela e a skin. Compartilhe ou salve em Funções › Sua semana; nada dos seus chats vai nela.
 - **Animações da comunidade:** nova aba «Animações» na loja da comunidade. Desenhe suas próprias tiras da Capri, envie pelo site e, depois de aprovadas, elas se somam às que ela faz. Há também novos momentos para animar: flutuar sem gravidade, dar ordens à tela, bater no vidro e um joinha ao terminar.
 - **Resume links e áudios de voz:** compartilhe ou cole o link de um artigo e a Capri abre a página no seu celular (só páginas públicas) e conta em poucas linhas do que trata; se pedir login, ela avisa. Compartilhe um áudio de voz (WhatsApp, Telegram…) e ela diz o que ele fala, sem você ouvir; usa primeiro seus ouvidos offline e sempre avisa se o áudio saiu do celular para um serviço. Se não entender o áudio, ela diz em vez de inventar.
+- **Listas por voz:** diga «adiciona leite na lista do mercado» ou «o que me falta?» e ela guarda suas listas (do mercado, de compras, pendências ou as que você criar). Marque o que já tem com um toque; se você vincular seu PC, as listas ficam iguais no celular e no PC.
 
 - **🛠️ Correções**
 - **O Spotify diz o que falha:** se o Client ID não for válido (32 letras e números) ela avisa, e se o Spotify não terminar de conectar lembra que o painel de desenvolvedores exige Premium.

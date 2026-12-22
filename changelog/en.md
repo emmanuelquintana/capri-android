@@ -45,6 +45,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Your week, to share:** a picture with what you did together (messages, chats, games, music, focus), her mood and her skin. Share or save it from Features › Your week; nothing from your chats goes on it.
 - **Community animations:** a new «Animations» tab in the community store. Draw your own Capri strips, send them from the website and, once approved, they join the ones she does. There are also new moments to animate: floating without gravity, giving orders to the screen, tapping the glass and a thumbs up when she is done.
 - **Summarize links and voice notes:** share or paste an article's link and Capri opens the page on your phone (public pages only) and tells you what it says in a few lines; if it needs a login, she says so. Share a voice note (WhatsApp, Telegram…) and she tells you what it says, without you listening; she uses your offline ears first and always tells you if the audio left the phone for a service. If she can't understand the audio, she says so instead of making it up.
+- **Voice lists:** say “add milk to the shopping list” or “what do I need?” and she keeps your lists (the grocery one, shopping, to-dos or any you make). Tick off what you have with a tap; if you pair your PC, the lists match on your phone and PC.
 
 - **🛠️ Bug fixes**
 - **Spotify tells you what’s wrong:** if the Client ID isn’t valid (32 letters and numbers) it says so, and if Spotify doesn’t finish connecting it reminds you its developer dashboard needs Premium.
