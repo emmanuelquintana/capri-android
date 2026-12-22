@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="perm_bank_title">Me mettre de côté avec les banques</string>
+    <string name="perm_bank_why">Des banques comme Nu refusent de s’ouvrir si une appli a l’Accessibilité ou l’accès aux notifications activés. Avec ça, je les coupe pendant que ta banque est ouverte et je les réactive quand tu la quittes, donc tu n’as jamais à me désinstaller. Pas besoin d’ordinateur : ça utilise l’appli gratuite Shizuku, lancée depuis ton téléphone avec le « Débogage sans fil » d’Android. Nécessite « Accès à l’utilisation ».</string>
+    <string name="perm_bank_install">Installe Shizuku (gratuit), lance-le avec « Débogage sans fil » en suivant ses étapes, puis reviens appuyer ici.</string>
+    <string name="perm_bank_start">Ouvre Shizuku et lance-le (« Démarrer via le débogage sans fil »), puis reviens appuyer à nouveau.</string>
+    <string name="perm_bank_ask">Accepte la demande de Shizuku. Si rien ne change, appuie à nouveau.</string>
+</resources>
