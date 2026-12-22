@@ -3,9 +3,9 @@
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
 ## 1.17.0
-- **Cobalt, un nouveau RPG cyberpunk** dans Jeux : guide Capri sur 5 étages de néon, choisis tes coups (entaille, piratage, bouclier, surcharge) en voyant ce que prépare chaque ennemi, améliore Capri entre les étages et bats ORACLE-0. Avec sa propre musique.
 
 - **✨ Nouveautés**
+- **Cobalt, un nouveau RPG cyberpunk** dans Jeux : guide Capri sur 5 étages de néon, choisis tes coups (entaille, piratage, bouclier, surcharge) en voyant ce que prépare chaque ennemi, améliore Capri entre les étages et bats ORACLE-0. Avec sa propre musique.
 - **Mode appel :** dis « Capri, appelle-moi » et parlez comme lors d'un vrai appel : elle écoute en continu, prend l'initiative quand tu te tais, ne répète pas les mêmes phrases, et tu raccroches avec « raccroche » ou « au revoir ».
 - **« Capri, vérifie-toi » :** elle teste son micro, ses autorisations, internet et son IA, te dit simplement ce qui ne va pas et le répare avec ton « oui ». Il y a aussi un bouton « Vérifier Capri » sur l’accueil.
 - **Elle comprend plus de façons de parler :** « monte plus le son », « baisse la musique », « change de chanson », « coupe le son » ou un minuteur de 3 minutes passent tout de suite.
@@ -25,10 +25,6 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Nouveau parcours guidé** qui explique la voix, les clés d'IA et ton compte, pas à pas.
 - **Voix plus simple :** quand tu actives la voix, Capri télécharge toute seule ce dont elle a besoin et choisit le meilleur moteur pour ton téléphone. À l'installation ou à la mise à jour, elle te propose les réglages recommandés pour ne pas ralentir, et tu peux les changer sur place.
 - **Note tes dépenses à la voix :** dis « Capri, j'ai dépensé 120 en nourriture » et elle le note ; demande « combien j'ai dépensé ce mois-ci ? » ou fixe une limite (« mets ma limite à 3000 ») et elle te prévient quand tu t'en approches ou la dépasses. Tout est compris et gardé uniquement sur ton téléphone : pas d'IA, et rien ne voyage avec ton compte.
-
-- **🛠️ Corrections**
-- **Spotify t’explique ce qui cloche :** si l’ID client n’est pas valide (32 lettres et chiffres) elle te le dit, et si Spotify ne termine pas la connexion elle rappelle que son tableau de bord développeur demande Premium.
-- **Ton compte ménage le quota :** une sauvegarde par heure au maximum, et une lecture ratée ne peut plus écraser ta copie dans le cloud.
 - **Seulement quand tu l’appelles :** un nouveau réglage pour que Capri reste cachée (ou juste ses yeux) et n’apparaisse que quand tu l’appelles.
 - **Ce que tu es pour elle :** choisis ami, meilleur ami, partenaire ou époux et elle te traite ainsi (optionnel).
 - Nouvelle personnalité **Détendue**.
@@ -37,6 +33,10 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Routines nommées :** crée les tiennes et dis leur nom : « Capri, mode étude » baisse le volume, lance de la musique et un minuteur, l’un après l’autre. Crée-les à la voix (« Capri, crée la routine mode étude ») ou dans Mon Capri › Routines. Les étapes qui envoient, appellent, suppriment ou achètent demandent toujours ta permission.
 - **Ta semaine, à partager :** une image avec ce que vous avez fait ensemble (messages, discussions, jeux, musique, focus), son humeur et sa tenue. Partage-la ou enregistre-la depuis Fonctions › Ta semaine ; rien de tes chats n’y figure.
 - **Animations de la communauté :** un nouvel onglet « Animations » dans la boutique de la communauté. Dessine tes propres bandes de Capri, envoie-les depuis le site et, une fois approuvées, elles s’ajoutent à celles qu’elle fait. De nouveaux moments à animer : flotter sans gravité, donner des ordres à l’écran, taper sur la vitre et un pouce levé à la fin.
+
+- **🛠️ Corrections**
+- **Spotify t’explique ce qui cloche :** si l’ID client n’est pas valide (32 lettres et chiffres) elle te le dit, et si Spotify ne termine pas la connexion elle rappelle que son tableau de bord développeur demande Premium.
+- **Ton compte ménage le quota :** une sauvegarde par heure au maximum, et une lecture ratée ne peut plus écraser ta copie dans le cloud.
 
 ## 1.16.9
 

@@ -3,9 +3,9 @@
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
 ## 1.17.0
-- **Cobalt, a new cyberpunk RPG** in Games: guide Capri up 5 neon floors, pick your moves (slash, hack, shield, surge) by seeing what each enemy is preparing, upgrade Capri between floors and take down ORACLE-0. With its own music.
 
 - **✨ What's new**
+- **Cobalt, a new cyberpunk RPG** in Games: guide Capri up 5 neon floors, pick your moves (slash, hack, shield, surge) by seeing what each enemy is preparing, upgrade Capri between floors and take down ORACLE-0. With its own music.
 - **Call mode:** say "Capri, call me" and talk like on a real call: she keeps listening, takes the initiative when you go quiet, never repeats the same lines, and you hang up with "hang up" or "bye".
 - **"Capri, check yourself":** she tests her microphone, permissions, internet and AI, tells you in plain words what's wrong and fixes it with your "yes". There is also a "Check Capri" button on Home.
 - **Understands more ways of talking to her:** "louder", "turn the music down", "change the song", "mute" or a 3-minute timer are handled instantly.
@@ -25,10 +25,6 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **New guided tour** that explains voice, AI keys and your account, step by step.
 - **Easier voice:** when you turn on the voice, Capri downloads everything it needs by itself and picks the best engine for your phone. When you install or update, it suggests the recommended settings so it doesn't run slow, and you can change them right there.
 - **Log your spending by voice:** say "Capri, I spent 120 on food" and she notes it; ask "how much have I spent this month?" or set a limit ("set my limit to 3000") and she warns you when you get close or go over. It's all understood and kept only on your phone: no AI, and it doesn't travel with your account.
-
-- **🛠️ Bug fixes**
-- **Spotify tells you what’s wrong:** if the Client ID isn’t valid (32 letters and numbers) it says so, and if Spotify doesn’t finish connecting it reminds you its developer dashboard needs Premium.
-- **Your account saves the quota:** it saves at most once an hour, and a failed read can no longer overwrite your cloud copy.
 - **Only when you call her:** a new setting so Capri stays hidden (or just her eyes) and only shows up when you call her or ask for something.
 - **What you are to her:** pick friend, best friend, partner or spouse and she treats you that way (optional).
 - New **Relaxed** personality.
@@ -37,6 +33,10 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Routines with a name:** make your own and say its name: “Capri, study mode” lowers the volume, plays music and starts a timer, one after another. Create them by voice (“Capri, create the routine study mode”) or in My Capri › Routines. Steps that send, call, delete or buy always ask your permission.
 - **Your week, to share:** a picture with what you did together (messages, chats, games, music, focus), her mood and her skin. Share or save it from Features › Your week; nothing from your chats goes on it.
 - **Community animations:** a new «Animations» tab in the community store. Draw your own Capri strips, send them from the website and, once approved, they join the ones she does. There are also new moments to animate: floating without gravity, giving orders to the screen, tapping the glass and a thumbs up when she is done.
+
+- **🛠️ Bug fixes**
+- **Spotify tells you what’s wrong:** if the Client ID isn’t valid (32 letters and numbers) it says so, and if Spotify doesn’t finish connecting it reminds you its developer dashboard needs Premium.
+- **Your account saves the quota:** it saves at most once an hour, and a failed read can no longer overwrite your cloud copy.
 
 ## 1.16.9
 

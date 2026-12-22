@@ -4,9 +4,9 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 *Releases* y en el aviso de actualización de la app.
 
 ## 1.17.0
-- **Cobalto, un RPG cyberpunk nuevo** en Juegos: guía a Capri por 5 pisos de neón, elige tus ataques (corte, hackeo, escudo, sobrecarga) viendo qué prepara cada enemigo, mejora a Capri entre pisos y vence a ORÁCULO-0. Con música propia.
 
 - **✨ Novedades**
+- **Cobalto, un RPG cyberpunk nuevo** en Juegos: guía a Capri por 5 pisos de neón, elige tus ataques (corte, hackeo, escudo, sobrecarga) viendo qué prepara cada enemigo, mejora a Capri entre pisos y vence a ORÁCULO-0. Con música propia.
 - **Modo llamada:** di «Capri, llámame» y hablan como en una llamada real: te escucha sin parar, tiene iniciativa cuando te quedas callado, no repite las mismas frases y la cuelgas con «cuelga» o «adiós».
 - **«Capri, revísate»:** ella prueba su micrófono, sus permisos, el internet y su IA, te dice en palabras simples qué falla y lo arregla con tu «sí». También tienes el botón «Revisar a Capri» en Inicio.
 - **Entiende más formas de hablarle:** «sube más el volumen», «bájale a la música», «cambia de canción», «quita el sonido» o «cronómetro de 3 minutos» ya se resuelven al momento.
@@ -26,10 +26,6 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Vista guiada nueva** que te explica la voz, las claves de IA y tu cuenta, paso a paso.
 - **Voz más fácil:** al activar la voz, Capri baja sola todo lo necesario y elige el mejor motor para tu teléfono. Al instalar o actualizar, te propone los ajustes recomendados para que no vaya lenta, y puedes cambiarlos ahí mismo.
 - **Apunta tus gastos hablando:** di «Capri, gasté 120 en comida» y lo anota; pregúntale «¿cuánto llevo este mes?» o ponle un límite («pon mi límite en 3000») y te avisa cuando te acerques o te pases. Todo se entiende y se guarda solo en tu teléfono: no usa IA y no viaja con tu cuenta.
-
-- **🛠️ Errores corregidos**
-- **Spotify te dice qué falla:** si el Client ID no es válido (son 32 letras y números), te lo explica, y si Spotify no termina de conectar te recuerda que su panel de desarrolladores pide Premium.
-- **Tu cuenta cuida el cupo:** se guarda como máximo una vez por hora y una lectura fallida ya no puede pisar tu copia en la nube.
 - **Solo cuando la llamas:** nuevo modo en Ajustes para que Capri se quede oculta (o solo sus ojos) y aparezca únicamente cuando la llamas o le pides algo.
 - **Qué eres para ella:** elige si eres su amigo, mejor amigo, pareja o esposo y te trata así (opcional).
 - Nueva personalidad **Relajada**.
@@ -38,6 +34,10 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Rutinas con nombre:** crea las tuyas y di su nombre: «Capri, modo estudio» baja el volumen, pone música y un temporizador, uno tras otro. Se crean por voz («Capri, crea la rutina modo estudio») o en Mi Capri › Rutinas. Los pasos que envían, llaman, borran o compran siempre te piden permiso.
 - **Tu semana, para compartir:** una imagen con lo que hicieron juntas (mensajes, charlas, juegos, música, foco), su ánimo y su skin. La compartes o la guardas desde Funciones › Tu semana; no lleva nada de tus chats.
 - **Animaciones de la comunidad:** nueva pestaña «Animaciones» en la tienda comunitaria. Dibuja tus propias tiras de Capri, mándalas desde la web y, cuando se aprueban, se suman a las que ella hace. Además, nuevos momentos para animar: flotar sin gravedad, dar órdenes a la pantalla, tocar el cristal y un pulgar arriba al terminar.
+
+- **🛠️ Errores corregidos**
+- **Spotify te dice qué falla:** si el Client ID no es válido (son 32 letras y números), te lo explica, y si Spotify no termina de conectar te recuerda que su panel de desarrolladores pide Premium.
+- **Tu cuenta cuida el cupo:** se guarda como máximo una vez por hora y una lectura fallida ya no puede pisar tu copia en la nube.
 
 ## 1.16.9
 

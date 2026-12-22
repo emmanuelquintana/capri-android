@@ -3,9 +3,9 @@
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
 ## 1.17.0
-- **Kobalt, ein neues Cyberpunk-RPG** bei den Spielen: Führe Capri durch 5 Neon-Etagen, wähle deine Züge (Hieb, Hack, Schild, Überladung), indem du siehst, was jeder Gegner vorbereitet, verbessere Capri zwischen den Etagen und besiege ORAKEL-0. Mit eigener Musik.
 
 - **✨ Neu**
+- **Kobalt, ein neues Cyberpunk-RPG** bei den Spielen: Führe Capri durch 5 Neon-Etagen, wähle deine Züge (Hieb, Hack, Schild, Überladung), indem du siehst, was jeder Gegner vorbereitet, verbessere Capri zwischen den Etagen und besiege ORAKEL-0. Mit eigener Musik.
 - **Anrufmodus:** sag „Capri, ruf mich an“ und redet wie in einem echten Anruf: Sie hört durchgehend zu, ergreift die Initiative, wenn du still wirst, wiederholt nicht dieselben Sätze, und mit „auflegen“ oder „tschüss“ beendest du ihn.
 - **„Capri, überprüf dich“:** Sie testet Mikrofon, Berechtigungen, Internet und KI, sagt dir in einfachen Worten, was nicht stimmt, und behebt es mit deinem „Ja“. Auf dem Start gibt es auch den Button „Capri prüfen“.
 - **Versteht mehr Formulierungen:** „lauter“, „Musik leiser“, „anderes Lied“, „Ton aus“ oder ein 3-Minuten-Timer klappen sofort.
@@ -25,10 +25,6 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
 - **Einfachere Stimme:** Wenn du die Stimme einschaltest, lädt Capri alles Nötige selbst herunter und wählt die beste Engine für dein Telefon. Beim Installieren oder Aktualisieren schlägt Capri die empfohlenen Einstellungen vor, damit sie nicht langsam läuft, und du kannst sie direkt dort ändern.
 - **Ausgaben per Sprache notieren:** Sag „Capri, ich habe 120 für Essen ausgegeben“ und sie notiert es; frag „wie viel habe ich diesen Monat ausgegeben?“ oder setze ein Limit („setze mein Limit auf 3000“), und sie warnt dich, wenn du nah dran bist oder drüber liegst. Alles wird nur auf deinem Handy verstanden und gespeichert: ohne KI und ohne Mitnahme im Konto.
-
-- **🛠️ Fehlerbehebungen**
-- **Spotify sagt, was nicht stimmt:** Ist die Client-ID ungültig (32 Buchstaben und Zahlen), sagt sie es, und schließt Spotify die Verbindung nicht ab, erinnert sie daran, dass das Entwickler-Dashboard Premium verlangt.
-- **Dein Konto schont das Kontingent:** höchstens ein Speichern pro Stunde, und ein fehlgeschlagenes Lesen überschreibt deine Cloud-Kopie nicht mehr.
 - **Nur wenn du sie rufst:** neue Einstellung: Capri bleibt versteckt (oder nur ihre Augen) und erscheint nur, wenn du sie rufst.
 - **Was du für sie bist:** wähle Freund, besten Freund, Partner oder Ehepartner und sie behandelt dich so (optional).
 - Neue Persönlichkeit **Entspannt**.
@@ -37,6 +33,10 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Routinen mit Namen:** Erstelle eigene und sag ihren Namen: „Capri, Lernmodus“ senkt die Lautstärke, spielt Musik und startet einen Timer, einen Schritt nach dem anderen. Per Sprache („Capri, erstelle die Routine Lernmodus“) oder unter Mein Capri › Routinen. Schritte, die senden, anrufen, löschen oder kaufen, fragen immer um Erlaubnis.
 - **Deine Woche zum Teilen:** ein Bild mit dem, was ihr zusammen gemacht habt (Nachrichten, Gespräche, Spiele, Musik, Fokus), ihrer Stimmung und ihrem Skin. Teile oder speichere es unter Funktionen › Deine Woche; nichts aus deinen Chats ist darauf.
 - **Community-Animationen:** neuer Tab «Animationen» im Community-Shop. Zeichne eigene Capri-Streifen, schick sie über die Website, und nach der Freigabe kommen sie zu denen, die sie schon macht. Dazu neue Momente: schwerelos schweben, dem Bildschirm Befehle geben, ans Glas klopfen und ein Daumen hoch zum Schluss.
+
+- **🛠️ Fehlerbehebungen**
+- **Spotify sagt, was nicht stimmt:** Ist die Client-ID ungültig (32 Buchstaben und Zahlen), sagt sie es, und schließt Spotify die Verbindung nicht ab, erinnert sie daran, dass das Entwickler-Dashboard Premium verlangt.
+- **Dein Konto schont das Kontingent:** höchstens ein Speichern pro Stunde, und ein fehlgeschlagenes Lesen überschreibt deine Cloud-Kopie nicht mehr.
 
 ## 1.16.9
 
