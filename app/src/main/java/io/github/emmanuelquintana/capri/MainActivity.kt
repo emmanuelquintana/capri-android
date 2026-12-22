@@ -5197,12 +5197,12 @@ class MainActivity : Activity() {
         card.removeAllViews()
         title.text = title.text.removePrefix("// ").toString().lowercase().replaceFirstChar { it.uppercase() }
         title.setTextColor(Hud.PAPER)
-        title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 16f)
+        title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15f) // (1.17 audit) the same 15/12 as Ajustes' rows
         title.typeface = ui.head
         title.letterSpacing = 0f
         val head = ui.col().apply { addView(title) }
         if (line != null) {
-            line.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13f)
+            line.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12f)
             line.setTextColor(Hud.PAPER_2)
             line.maxLines = 2 // (1.17 audit) two lines of how, never cut mid-word with «…»
             head.addView(line, ui.block(2))
@@ -5220,7 +5220,7 @@ class MainActivity : Activity() {
         }
         ui.pressRow(row)
         fun look(on: Boolean) {
-            card.background = ui.plate(if (on) accent else Hud.LINE_STRONG)
+            card.background = if (on) ui.plate(accent) else null // (1.17 audit) closed: just a row inside its panel
             chevron.setTextColor(accent)
             line?.maxLines = if (on) Int.MAX_VALUE else 2
             line?.ellipsize = if (on) null else android.text.TextUtils.TruncateAt.END
@@ -6306,17 +6306,36 @@ class MainActivity : Activity() {
     // calendar, and her care (battery, breaks)
     private fun funcsPage() = page {
         // (the section bar above already says «Funciones»: no second title, just the one line of what this is)
-        addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(4))
+        addView(ui.text(getString(R.string.funcs_intro), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(4))
         // (1.17, Emma: "que no se vea tan cargada") two groups of calm rows: one line each, a tap opens it softly;
         // only the open one carries its colour
+        // (1.17 audit, Emma: «revisa que toda la UI sea consistente») like Ajustes: one panel per group, rows split by a hairline
         addView(groupTitle(getString(R.string.funcs_group_day)), ui.block(20))
-        addView(foldCalm(weeklyCard(), Hud.YELLOW, icon = "spark").also { spots["funcs:weekly"] = it }, ui.block(8)) // (Weekly.kt) Tu semana con Capri
-        addView(foldCalm(sleepCard(), Hud.CYAN, icon = "moon"), ui.block(8))
-        addView(foldCalm(zenCard(), Hud.GREEN, icon = "heart"), ui.block(8)) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone
-        addView(foldCalm(agendaCard(), Hud.CYAN, icon = "pin"), ui.block(8))
+        addView(groupPanel {
+            addView(foldCalm(weeklyCard(), Hud.YELLOW, icon = "spark").also { spots["funcs:weekly"] = it }) // (Weekly.kt) Tu semana con Capri
+            addView(foldCalm(sleepCard(), Hud.CYAN, icon = "moon"))
+            addView(foldCalm(zenCard(), Hud.GREEN, icon = "heart")) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone
+            addView(foldCalm(agendaCard(), Hud.CYAN, icon = "pin"))
+        }, ui.block(6))
         addView(groupTitle(getString(R.string.funcs_group_care)), ui.block(22))
-        addView(foldCalm(scanCard(), Hud.GREEN, icon = "shield").also { spots["funcs:scan"] = it }, ui.block(8))
-        funcsCare()
+        addView(groupPanel {
+            addView(foldCalm(scanCard(), Hud.GREEN, icon = "shield").also { spots["funcs:scan"] = it })
+            funcsCare()
+        }, ui.block(6))
+    }
+
+    /** (1.17 audit) The rows built by [build] in one panel with a hairline between them (the look of Ajustes' sections). */
+    private fun groupPanel(build: LinearLayout.() -> Unit): LinearLayout {
+        val tmp = ui.col().apply(build)
+        val kids = (0 until tmp.childCount).map { tmp.getChildAt(it) }
+        tmp.removeAllViews()
+        return ui.card(Hud.LINE_STRONG).apply {
+            setPadding(ui.dpi(2), ui.dpi(2), ui.dpi(2), ui.dpi(2))
+            kids.forEachIndexed { i, v ->
+                if (i > 0) addView(View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)).apply { setMargins(ui.dpi(12), 0, ui.dpi(12), 0) })
+                addView(v, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            }
+        }
     }
 
     /** (1.17) A small quiet group title between rows of Funciones. */
