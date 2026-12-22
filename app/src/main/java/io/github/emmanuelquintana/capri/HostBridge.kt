@@ -275,6 +275,10 @@ class HostBridge(private val service: CapriService) {
             MusicLibrary.command(service, it) || CapriNotifications.instance?.control(it) == true || actions.media(it)
         }
         "media:open" -> CapriNotifications.instance?.openPlayer() ?: false
+        // (1.17) «¿qué me perdí?»: the summary's notices (kept in memory only when you turned it on, never a bank's)
+        "missed:state" -> NoticePolicy(service).let { JSONObject().put("on", it.missed).put("ai", it.missed && it.missedAi).put("allowed", CapriNotifications.allowed(service)) }
+        "missed:get" -> if (NoticePolicy(service).missed) CapriNotifications.instance?.missed(obj(args).optLong("since")) ?: JSONArray() else JSONArray()
+        "missed:clear" -> { CapriNotifications.instance?.clearMissed(); true }
         "note:open" -> CapriNotifications.instance?.open(obj(args).optString("key")) ?: false
         "note:reply" -> obj(args).let { a -> CapriNotifications.instance?.reply(a.optString("who"), a.optString("text").take(1000)) } ?: JSONObject.NULL // (1.12.0)
 

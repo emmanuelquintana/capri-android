@@ -1336,4 +1336,8 @@
     <string name="mail_alerts_how">A Capri avisa sobre e-mails que parecem importantes (urgentes, pagamentos, códigos, prazos, compromissos), do Gmail e de outros apps. Ela só olha o remetente e o assunto da notificação no seu celular: sem login no Google, nada é enviado e ela nunca responde nem envia e-mails. Desligado até você ligar.</string>
     <string name="mail_alert_who">E-mail importante de %1$s.</string>
     <string name="mail_alert_full">E-mail importante de %1$s: %2$s</string>
+    <string name="missed_title">O que perdi?</string>
+    <string name="missed_how">A Capri guarda os avisos que chegam (só na memória, nunca no disco, nunca os de bancos) para você dizer «o que perdi?» ou ouvir um resumo ao sair de um jogo, da prova ou do sono. Ela escreve no seu celular e diz quais importam. Precisa do acesso às notificações.</string>
+    <string name="missed_ai">Deixar uma IA redigir</string>
+    <string name="missed_ai_how">Só se você ativar, uma cópia limpa (app, quem escreve e um texto curto sem números longos) vai para a IA que você já usa. Desligado: nada sai do seu celular.</string>
 </resources>

@@ -203,6 +203,11 @@ export function extraAsk(text, lang) {
     const read = window.dev?.reading?.ask(said, lang);
     if (read) return read;
   }
+  // (1.17.0) "¿qué me perdí?": the notices that came while you were away, summed up (missed.js; the caller waits for `later`)
+  if (words <= 12) {
+    const missed = window.dev?.missed?.ask(said);
+    if (missed) return missed;
+  }
   // (1.10.0) "ve atrás", "baja", "toca Ajustes", "escribe aquí hola": she uses your phone (control.js)
   const acted = controlAsk(said, lang);
   if (acted) return acted;
@@ -252,6 +257,7 @@ export function chatAsks({ lang }) {
     if (this.turn || !this.open || this.agent) return ask(text, ...rest);
     const did = extraAsk(text, lang());
     if (!did) return ask(text, ...rest);
+    if (did.later) { did.line = await did.later; delete did.later; did.private = true; } // «¿qué me perdí?»: what your notices said stays out of her AI's context and the account copy
     if (did.private) { // (1.17.0) expenses: shown here and kept in this device's history only; never her AI's context nor the account copy
       this.panel.chatTurn?.({ quote: text, face: did.face });
       this.panel.stream(did.line, { done: true });

@@ -1321,4 +1321,8 @@
     <string name="mail_alerts_how">Capri báo cho bạn những email có vẻ quan trọng (khẩn cấp, thanh toán, mã, hạn chót, lịch hẹn) từ Gmail và các ứng dụng thư khác. Cô ấy chỉ xem người gửi và tiêu đề của thông báo trên điện thoại: không đăng nhập Google, không gửi gì đi, và không bao giờ trả lời hay gửi thư. Tắt cho đến khi bạn bật.</string>
     <string name="mail_alert_who">Thư quan trọng từ %1$s.</string>
     <string name="mail_alert_full">Thư quan trọng từ %1$s: %2$s</string>
+    <string name="missed_title">Mình đã bỏ lỡ gì?</string>
+    <string name="missed_how">Capri giữ các thông báo đến (chỉ trong bộ nhớ, không bao giờ lên ổ đĩa, không bao giờ của ngân hàng) để bạn nói «mình đã bỏ lỡ gì?» hoặc nghe tóm tắt khi rời trò chơi, bài kiểm tra hay giấc ngủ. Cô viết ngay trên điện thoại và nói cái nào quan trọng. Cần quyền truy cập thông báo.</string>
+    <string name="missed_ai">Để AI viết tóm tắt</string>
+    <string name="missed_ai_how">Chỉ khi bạn bật, một bản đã làm sạch (ứng dụng, người gửi và đoạn ngắn không có số dài) được gửi cho AI bạn đang dùng. Tắt: không gì rời khỏi điện thoại.</string>
 </resources>

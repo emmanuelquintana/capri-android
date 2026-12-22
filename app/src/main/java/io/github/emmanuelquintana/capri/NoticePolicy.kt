@@ -27,5 +27,13 @@ internal class NoticePolicy(context: Context) {
     var mail: Boolean
         get() = prefs.getBoolean("mail", false)
         set(value) { prefs.edit().putBoolean("mail", value).apply() }
+    /** (1.17, «¿qué me perdí?») keep the notices in memory (never on disk) so she can sum them up when you ask. Off unless you choose. */
+    var missed: Boolean
+        get() = prefs.getBoolean("missed", false)
+        set(value) { prefs.edit().putBoolean("missed", value).apply() }
+    /** (1.17) also let the AI you already use write that summary, from a cleaned copy (app, who, short text without long numbers). Off unless you choose. */
+    var missedAi: Boolean
+        get() = prefs.getBoolean("missed_ai", false)
+        set(value) { prefs.edit().putBoolean("missed_ai", value).apply() }
     fun permits(pkg: String) = NoticeFilter.permits(pkg, quiet, selectedOnly, selected)
 }
