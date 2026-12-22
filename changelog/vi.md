@@ -5,6 +5,16 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Cobalt, RPG cyberpunk mới** trong Trò chơi: dẫn Capri qua 5 tầng neon, chọn đòn (chém, hack, khiên, quá tải) khi thấy địch đang chuẩn bị gì, nâng cấp Capri giữa các tầng và hạ gục ORACLE-0. Có nhạc riêng.
+- **Chế độ cuộc gọi:** nói «Capri, gọi cho tôi» và trò chuyện như một cuộc gọi thật: cô ấy nghe liên tục, chủ động khi bạn im lặng, không lặp lại cùng một câu và bạn cúp máy bằng «cúp máy» hoặc «tạm biệt».
+- **«Capri, tự kiểm tra»:** cô ấy thử micro, quyền, internet và AI, nói bằng lời đơn giản điều gì đang lỗi và sửa khi bạn nói «có». Cũng có nút «Kiểm tra Capri» ở Trang chủ.
+- **Hiểu nhiều cách nói hơn:** «tăng thêm âm lượng», «giảm nhạc», «đổi bài», «tắt tiếng» hay hẹn giờ 3 phút được xử lý ngay.
+- **Gọi điện có xác nhận:** trước khi gọi, Capri hỏi «Mình gọi cho mẹ nhé?» và chờ bạn nói «có». Nói «không», «hủy» hoặc «dừng» thì cô ấy không gọi.
+- **Tóm tắt ngày:** nói «Capri, tóm tắt ngày» để nghe lời chào, ngày, thời tiết và hai tin tức cùng lúc.
+- **Khóa của bạn được cất an toàn trong tài khoản (tùy chọn):** lưu khóa AI và giọng nói vào tài khoản, mã hóa bằng mã chỉ mình bạn có, rồi lấy lại trên thiết bị khác. Ngay cả Capri cũng không đọc được; mất mã thì không khôi phục được.
+- **Capri tạo ảnh và tệp cho ibisPaint:** hãy nói «vẽ hình tròn xanh» và cô ấy tự vẽ, không cần mạng; với thứ phức tạp («tạo ảnh con rồng») cô ấy dùng AI ảnh từ khóa Gemini hoặc OpenAI của bạn. Ảnh lưu trong thư viện (thư mục Capri); nói «cho ibisPaint» hoặc «nhiều lớp» thì cô ấy làm thêm tệp .psd nhiều lớp, và chạm vào ảnh trong chat sẽ mở bằng ibisPaint.
+- **«Capri, mình đã bỏ lỡ gì?»:** sau khi chơi, học hay ngủ, cô tóm tắt các thông báo đến và nói cái nào quan trọng. Tùy chọn, mặc định tắt (Cài đặt › Thông báo), không bao giờ giữ thông báo ngân hàng và bản tóm tắt được viết ngay trên điện thoại; chỉ khi bạn bật, AI mới viết từ một bản đã làm sạch.
+- **Điện thoại và máy tính kết nối với nhau:** liên kết bằng một mã rồi nói «Capri, gửi cái này sang máy tính» để chuyển ảnh, liên kết, văn bản và tệp qua Wi-Fi, có mã hóa và không cần máy chủ (cũng có ở Chia sẻ › Gửi sang máy tính). Chỉ hoạt động với thiết bị bạn liên kết và không gì nhận được tự mở.
 - **Sửa những gì cô ấy nhớ về bạn:** trong Cài đặt, chạm vào một ghi chú để sửa hoặc tự thêm; bạn cũng có thể nói («quên là…», «mình không còn làm ở đó nữa»). Điều bạn viết được giữ nguyên, điều đã quên sẽ không quay lại.
 - **Chủ động hơn:** thỉnh thoảng cô ấy hỏi về những chuyện thật trong đời bạn, như «kỳ thi thế nào rồi?», mỗi chuyện một lần và đúng lúc (chỉ dùng lịch nếu bạn cho phép). Bạn chọn mức độ trong Tính cách; cô ấy không bao giờ nhắc tới sức khỏe, mất mát, tiền bạc hay chia tay.
 - **Ứng dụng rõ ràng hơn:** thanh dưới có 5 nút kèm tên: Chat, Trang chủ, Capri của tôi, Giải trí và Cài đặt.
@@ -15,6 +25,20 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - Micrô trò chuyện dùng chung bộ nhận dạng với lệnh thoại mà không cần bật chế độ nghe liên tục.
 - **Cài đặt chia 7 mục**, trạng thái từng thứ hiện rõ.
 - **Hướng dẫn mới** giải thích giọng nói, khóa AI và tài khoản từng bước.
+- **Giọng nói dễ dùng hơn:** khi bật giọng nói, Capri tự tải mọi thứ cần thiết và chọn công cụ tốt nhất cho điện thoại của bạn. Khi cài đặt hoặc cập nhật, Capri đề xuất các cài đặt phù hợp để không bị chậm, và bạn có thể đổi ngay tại đó.
+- **Ghi chi tiêu bằng giọng nói:** nói «Capri, tôi đã tiêu 120 cho đồ ăn» là cô ấy ghi lại; hỏi «tháng này tôi đã chi bao nhiêu?» hoặc đặt hạn mức («đặt hạn mức của tôi là 3000») và cô ấy sẽ báo khi bạn gần chạm hoặc vượt. Mọi thứ chỉ được hiểu và lưu trên điện thoại của bạn: không dùng AI và không đi theo tài khoản.
+- **Chỉ khi bạn gọi:** tùy chọn mới để Capri ẩn đi (hoặc chỉ còn đôi mắt) và chỉ xuất hiện khi bạn gọi.
+- **Bạn là gì với cô ấy:** chọn bạn, bạn thân, người yêu hoặc vợ/chồng và cô ấy sẽ đối xử như vậy (tùy chọn).
+- Tính cách mới **Thoải mái**.
+- Chế độ game: có thể tắt bong bóng thoại để chỉ nghe cô ấy.
+- «Không trọng lực» giờ hoạt động cùng chế độ game: cô ấy ở yên chỗ bạn đặt.
+- **Quy trình có tên:** tạo quy trình của riêng bạn và nói tên nó: «Capri, chế độ học» giảm âm lượng, mở nhạc và hẹn giờ, lần lượt từng bước. Tạo bằng giọng nói («Capri, tạo quy trình chế độ học») hoặc trong Capri của tôi › Quy trình. Bước gửi, gọi, xoá hoặc mua luôn hỏi phép bạn.
+- **Tuần của bạn, để chia sẻ:** một bức ảnh về những gì hai bạn đã làm cùng nhau (tin nhắn, trò chuyện, trò chơi, nhạc, tập trung), tâm trạng và skin của cô ấy. Chia sẻ hoặc lưu trong Chức năng › Tuần của bạn; không có gì từ cuộc trò chuyện của bạn.
+- **Hoạt ảnh của cộng đồng:** tab «Hoạt ảnh» mới trong cửa hàng cộng đồng. Tự vẽ dải khung hình của Capri, gửi từ trang web và khi được duyệt, chúng sẽ được thêm vào những gì cô ấy làm. Thêm các khoảnh khắc mới: bay lơ lửng không trọng lực, ra lệnh cho màn hình, gõ lên kính và giơ ngón cái khi xong.
+
+- **🛠️ Sửa lỗi**
+- **Spotify cho biết lỗi ở đâu:** nếu Client ID không hợp lệ (32 chữ cái và số) Capri sẽ nói rõ, và nếu Spotify không kết nối xong Capri nhắc rằng trang nhà phát triển cần Premium.
+- **Tài khoản tiết kiệm hạn mức:** lưu tối đa mỗi giờ một lần, và một lần đọc lỗi không còn ghi đè bản sao trên đám mây.
 
 ## 1.16.9
 

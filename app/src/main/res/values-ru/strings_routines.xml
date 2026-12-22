@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="routines_title">Рутины</string>
+    <string name="p_routines_how">Твои рутины: называешь имя, и она делает несколько действий подряд.</string>
+</resources>

@@ -5,6 +5,16 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Cobalt, a new cyberpunk RPG** in Games: guide Capri up 5 neon floors, pick your moves (slash, hack, shield, surge) by seeing what each enemy is preparing, upgrade Capri between floors and take down ORACLE-0. With its own music.
+- **Call mode:** say "Capri, call me" and talk like on a real call: she keeps listening, takes the initiative when you go quiet, never repeats the same lines, and you hang up with "hang up" or "bye".
+- **"Capri, check yourself":** she tests her microphone, permissions, internet and AI, tells you in plain words what's wrong and fixes it with your "yes". There is also a "Check Capri" button on Home.
+- **Understands more ways of talking to her:** "louder", "turn the music down", "change the song", "mute" or a 3-minute timer are handled instantly.
+- **Calls ask first:** before dialing, Capri asks "Should I call Mom?" and waits for your "yes". "No", "cancel" or "stop" and she doesn't call.
+- **Your day in one go:** say "Capri, my daily brief" and she gives you the greeting, the date, the weather and two headlines.
+- **Your keys, safe in your account (optional):** keep your AI and voice keys in your account, locked with a code only you have, and get them back on another device. Not even Capri can read them; if you lose the code they can't be recovered.
+- **Capri makes pictures and files for ibisPaint:** ask «draw a blue circle» and she draws it herself, offline; for elaborate things («make a picture of a dragon») she uses the image AI of your Gemini or OpenAI key. It is saved in your gallery (Capri folder); say «for ibisPaint» or «with layers» and she also makes a layered .psd file, and tapping the picture in the chat opens it in ibisPaint.
+- **“Capri, what did I miss?”:** after a game, study mode or sleep she sums up the notices that came in and tells you which ones matter. Optional and off by default (Settings › Notifications), it never keeps bank notices and the summary is written on your phone; only if you turn it on can an AI word it, from a cleaned copy.
+- **Your phone and your PC, connected:** pair them with a code and tell her “Capri, send this to my PC” to move photos, links, texts and files over your Wi-Fi, encrypted and with no servers (also from Share › Send to my PC). It only works with what you pair, and nothing that arrives opens by itself.
 - **Fix what she remembers about you:** in Settings tap a note to correct it, or add your own; you can also say it («forget that…», «I don't work there anymore»). What you write stays as you wrote it and what you forget doesn't come back.
 - **More initiative:** now and then she asks about real things in your life, like «how did the exam go?», once per thing and at a good moment (using your calendar only if you allowed it). You choose how often in Personality, and she never brings up health, grief, money or breakups.
 - **A clearer app:** the bottom bar now has 5 labeled buttons: Chat, Home, My Capri, Fun and Settings.
@@ -15,6 +25,20 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - The chat microphone uses the same recognition as voice commands and works without always-on listening.
 - **Settings in 7 sections**, with the status of everything in view (permissions, AI, voice).
 - **New guided tour** that explains voice, AI keys and your account, step by step.
+- **Easier voice:** when you turn on the voice, Capri downloads everything it needs by itself and picks the best engine for your phone. When you install or update, it suggests the recommended settings so it doesn't run slow, and you can change them right there.
+- **Log your spending by voice:** say "Capri, I spent 120 on food" and she notes it; ask "how much have I spent this month?" or set a limit ("set my limit to 3000") and she warns you when you get close or go over. It's all understood and kept only on your phone: no AI, and it doesn't travel with your account.
+- **Only when you call her:** a new setting so Capri stays hidden (or just her eyes) and only shows up when you call her or ask for something.
+- **What you are to her:** pick friend, best friend, partner or spouse and she treats you that way (optional).
+- New **Relaxed** personality.
+- Gamer mode: you can turn off her speech bubbles so you only hear her.
+- No gravity now works together with gamer mode: she stays where you put her.
+- **Routines with a name:** make your own and say its name: “Capri, study mode” lowers the volume, plays music and starts a timer, one after another. Create them by voice (“Capri, create the routine study mode”) or in My Capri › Routines. Steps that send, call, delete or buy always ask your permission.
+- **Your week, to share:** a picture with what you did together (messages, chats, games, music, focus), her mood and her skin. Share or save it from Features › Your week; nothing from your chats goes on it.
+- **Community animations:** a new «Animations» tab in the community store. Draw your own Capri strips, send them from the website and, once approved, they join the ones she does. There are also new moments to animate: floating without gravity, giving orders to the screen, tapping the glass and a thumbs up when she is done.
+
+- **🛠️ Bug fixes**
+- **Spotify tells you what’s wrong:** if the Client ID isn’t valid (32 letters and numbers) it says so, and if Spotify doesn’t finish connecting it reminds you its developer dashboard needs Premium.
+- **Your account saves the quota:** it saves at most once an hour, and a failed read can no longer overwrite your cloud copy.
 
 ## 1.16.9
 

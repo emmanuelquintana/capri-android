@@ -34,6 +34,7 @@ android {
             dimension = "store"
             buildConfigField("boolean", "SELF_UPDATE", "true")
             buildConfigField("boolean", "PEEK", "true")
+            buildConfigField("boolean", "PILOT", "true")
             buildConfigField("boolean", "DONATE", "true")
         }
         create("play") {
@@ -41,6 +42,7 @@ android {
             targetSdk = 36
             buildConfigField("boolean", "SELF_UPDATE", "false")
             buildConfigField("boolean", "PEEK", "false")
+            buildConfigField("boolean", "PILOT", "false")
             buildConfigField("boolean", "DONATE", "false")
         }
     }

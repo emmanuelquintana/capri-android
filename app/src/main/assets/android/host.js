@@ -1,4 +1,5 @@
 import { musicLink } from './music-link.js';
+import { callOnly } from './call-only.js'; // (1.17) she only shows up when you call her
 import { chooseMusic } from '../capri/src/renderer/js/music-choice.js';
 // window.host for Android: what preload.js + main.js give her renderer on the desktop, here.
 //
@@ -29,7 +30,8 @@ import './setup.js'; // her setup without a terminal (before app.js builds it)
 import { Notes } from './notes.js';
 import './wink.js'; // what she says, also in her notification
 import { followTurns } from './turn.js';
-import { listen, callFromText, clockFromText } from './listen.js';
+import { listen, callFromText, clockFromText, routineStep, routineKnows } from './listen.js';
+import { routines } from './routines.js'; // (1.17.0) your own routines by name
 import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
@@ -52,6 +54,7 @@ import { streaming } from './stream.js';
 import { birthday } from './birthday.js';
 import { reading } from './reading.js';
 import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… by voice (Home Assistant)
+import * as imageCore from './image-core.js'; // (1.17.0) pictures from chat (image.js)
 import { minecraft } from './minecraft.js'; // (1.14.0) a Minecraft addon, made from a sentence (minecraft-core.js)
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
 import { feelings } from './feelings.js'; // (1.14.0) her moods from what you do: joy, anger, sadness, boredom (feelings-core.js)
@@ -67,7 +70,9 @@ import { iconFaces } from './icon-faces.js';
 import { checkIn } from './checkin.js';
 import { typing } from './typing.js';
 import { appChat } from './appchat.js';
+import { callMode } from './callmode.js'; // (1.17) modo llamada
 import { sleepMode } from './sleep.js';
+import { missedMode } from './missed.js';
 import { zenMode } from './zen.js';
 import { reactMode } from './reactmode.js';
 import { neuroDances } from './neuro.js';
@@ -1143,7 +1148,8 @@ async function hideSelf(b64, rects) {
 // opening something on your phone for you: a moment of her netrunning (poses.js), when it's drawn
 function hack() {
   const p = window.dev?.poses;
-  if (p?.has('phone-control')) p.cue('phone-control', { times: 2 }); // (1.14) her phone, tapping it for you
+  if (p?.order) p.order(); // (1.17) giving orders to the screen, then a thumbs up, when they're drawn (else her phone, below)
+  else if (p?.has('phone-control')) p.cue('phone-control', { times: 2 }); // (1.14) her phone, tapping it for you
   else p?.cue('hack', { times: 2 });
   return true;
 }
@@ -1753,22 +1759,111 @@ function imagePrompt(value) {
   if (!prompt || IMAGE_BLOCKED.test(prompt)) return { ok: false, code: 'unsafe' };
   return { ok: true, prompt };
 }
+// (1.17.0) elaborate pictures: the picture AI of the key she gave (Gemini, then OpenAI), her own picture server if she set
+// one, and Pollinations (no key) last. The answer is the picture's bytes as base64 (image.js saves it for ibisPaint and the
+// gallery), never a link, so the file is hers and opens without a connection.
+const IMAGE_MODELS = ['gemini-2.5-flash-image', 'gemini-2.0-flash-preview-image-generation', 'gemini-2.5-flash-image-preview'];
+const imageRest = new Map();
+const b64Of = (bytes) => imageCore.toBase64(bytes);
 async function generateImage(value) {
   const clean = imagePrompt(value);
   if (!clean.ok) return clean;
+  const conf = await llmConfig();
+  const tried = [];
+  const done = (bytes, provider) => {
+    const kind = imageCore.sniff(bytes);
+    return kind ? { ok: true, b64: b64Of(bytes), kind, provider } : null;
+  };
+  // 1. Gemini (its free keys have no quota for pictures: the answer says so and the next way goes on)
+  const gem = conf.apiKeys?.gemini;
+  if (gem) {
+    for (const model of IMAGE_MODELS) {
+      if ((imageRest.get(model) || 0) > Date.now()) continue;
+      try {
+        const res = await nativeFetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': gem },
+          body: JSON.stringify({ contents: [{ parts: [{ text: clean.prompt }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } }),
+          signal: AbortSignal.timeout(90000),
+        });
+        if (!res.ok) {
+          tried.push(`gemini ${res.status}`);
+          if (res.status === 429) imageRest.set(model, Date.now() + 10 * 60 * 1000); // no quota for pictures (free keys): not again for a while
+          if (res.status === 404 || res.status === 410) imageRest.set(model, Date.now() + 60 * 60 * 1000);
+          await res.text().catch(noop);
+          if (res.status === 400 || res.status === 401 || res.status === 403) break; // the key, not the model
+          continue;
+        }
+        const parts = (await res.json())?.candidates?.[0]?.content?.parts || [];
+        const hit = parts.find((p) => (p.inlineData || p.inline_data)?.data);
+        const bytes = hit ? imageCore.fromBase64((hit.inlineData || hit.inline_data).data) : null;
+        const out = bytes && done(bytes, 'gemini');
+        if (out) return out;
+        tried.push('gemini empty');
+      } catch (err) {
+        tried.push(`gemini ${err.message}`);
+      }
+    }
+  }
+  // 2. OpenAI's picture model, with her OpenAI key
+  const oa = conf.apiKeys?.openai;
+  if (oa) {
+    try {
+      const res = await nativeFetch('https://api.openai.com/v1/images/generations', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${oa}` },
+        body: JSON.stringify({ model: 'gpt-image-1', prompt: clean.prompt, n: 1, size: '1024x1024' }),
+        signal: AbortSignal.timeout(120000),
+      });
+      if (res.ok) {
+        const item = (await res.json())?.data?.[0];
+        const out = item?.b64_json ? done(imageCore.fromBase64(item.b64_json), 'openai') : null;
+        if (out) return out;
+      } else {
+        tried.push(`openai ${res.status}`);
+        await res.text().catch(noop);
+      }
+    } catch (err) {
+      tried.push(`openai ${err.message}`);
+    }
+  }
+  // 3. her own OpenAI-compatible picture server (Ajustes › config imageUrl)
   const configured = String(cfg.imageUrl || '').trim();
   if (configured) {
-    const endpoint = `${configured.replace(/\/$/, '')}/images/generations`;
-    const headers = { 'content-type': 'application/json' };
-    const key = String(cfg.imageApiKey || '').trim();
-    if (key) headers.authorization = `Bearer ${key}`;
-    const res = await nativeFetch(endpoint, { method: 'POST', headers, body: JSON.stringify({ prompt: clean.prompt, n: 1, size: '1024x1024' }), signal: AbortSignal.timeout(90000) });
-    if (!res.ok) return { ok: false, code: 'server', status: res.status };
-    const item = (await res.json())?.data?.[0];
-    const url = item?.url || (item?.b64_json ? `data:image/png;base64,${item.b64_json}` : '');
-    return url ? { ok: true, url, provider: 'custom' } : { ok: false, code: 'empty' };
+    try {
+      const headers = { 'content-type': 'application/json' };
+      const key = String(cfg.imageApiKey || '').trim();
+      if (key) headers.authorization = `Bearer ${key}`;
+      const res = await nativeFetch(`${configured.replace(/\/$/, '')}/images/generations`, { method: 'POST', headers, body: JSON.stringify({ prompt: clean.prompt, n: 1, size: '1024x1024' }), signal: AbortSignal.timeout(90000) });
+      if (res.ok) {
+        const item = (await res.json())?.data?.[0];
+        let bytes = item?.b64_json ? imageCore.fromBase64(item.b64_json) : null;
+        if (!bytes && /^https:\/\//i.test(item?.url || '')) bytes = new Uint8Array(await (await nativeFetch(item.url, { signal: AbortSignal.timeout(60000) })).arrayBuffer());
+        const out = bytes && done(bytes, 'custom');
+        if (out) return out;
+      } else {
+        tried.push(`custom ${res.status}`);
+        await res.text().catch(noop);
+      }
+    } catch (err) {
+      tried.push(`custom ${err.message}`);
+    }
   }
-  return { ok: true, provider: 'pollinations', url: `https://image.pollinations.ai/prompt/${encodeURIComponent(clean.prompt)}?nologo=true&width=1024&height=1024` };
+  // 4. Pollinations, no key: simple and sometimes busy
+  try {
+    const res = await nativeFetch(`https://image.pollinations.ai/prompt/${encodeURIComponent(clean.prompt)}?nologo=true&width=1024&height=1024`, { signal: AbortSignal.timeout(75000) });
+    if (res.ok) {
+      const out = done(new Uint8Array(await res.arrayBuffer()), 'pollinations');
+      if (out) return out;
+    } else {
+      tried.push(`pollinations ${res.status}`);
+      await res.text().catch(noop);
+    }
+  } catch (err) {
+    tried.push(`pollinations ${err.message}`);
+  }
+  console.warn('[capri] image: no way worked', tried.join('; '));
+  return { ok: false, code: 'server', needKey: !gem && !oa };
 }
 
 const after = (fn) => (...args) => ready.then(() => fn(...args));
@@ -2134,13 +2229,13 @@ function gamerMode(on) {
   if (on) {
     dev.chat?.close?.();
     setTimeout(() => cutin('gamer'), 300);
-    // in her corner, sitting down to watch you play
-    if (!capri.hidden && !capri.busy) {
+    // in her corner, sitting down to watch you play (1.17: without gravity she stays right where you put her)
+    if (!cfg.float && !capri.hidden && !capri.busy) {
       Promise.resolve(capri.teleport(capri.spot('post'))).then(() => {
         setTimeout(() => cfg.gamer && !capri.busy && capri.perform?.('plop', capri.towardCenter?.() || 1), 600);
       }).catch(noop);
     }
-  } else if (!capri.hidden && !capri.busy) capri.teleport(capri.spot('random'));
+  } else if (!cfg.float && !capri.hidden && !capri.busy) capri.teleport(capri.spot('random'));
   dev.panel?.say({ kind: 'info', face: on ? 'smug' : 'laugh', line: pick(on ? lines.on : lines.off), hold: 3500 });
 }
 
@@ -2167,6 +2262,11 @@ on('settings:apply', async (p = {}) => {
   if ('quietApp' in p) updateConfig({ quietApp: Boolean(p.quietApp) });
   if (typeof p.lang === 'string') updateConfig({ lang: p.lang }); // Ajustes › Idioma (Lang.kt)
   if ('float' in p) updateConfig({ float: Boolean(p.float) });
+  if ('gamerBubbles' in p) updateConfig({ gamerBubbles: Boolean(p.gamerBubbles) });
+  // (1.17) hidden until you call her ('hide') or only her eyes ('eyes'): call-only.js
+  if (['off', 'hide', 'eyes'].includes(p.callOnly)) updateConfig({ callOnly: p.callOnly });
+  // (1.17) what you are to her: she acts accordingly (community.js)
+  if (['auto', 'friend', 'best', 'partner', 'spouse'].includes(p.relation)) updateConfig({ relation: p.relation });
   if ('longMemory' in p) updateConfig({ longMemory: Boolean(p.longMemory) });
   // (1.13.0) community.js
   for (const key of ['musicPkg', 'videoPkg']) if (typeof p[key] === 'string' && /^[\w.]{0,200}$/.test(p[key])) updateConfig({ [key]: p[key] }); // the apps you chose for music and video (Actions.kt)
@@ -2174,7 +2274,7 @@ on('settings:apply', async (p = {}) => {
   if (['default', 'tender', 'tsundere', 'calm', 'playful'].includes(p.personality)) updateConfig({ personality: p.personality });
   // (1.15.3) several personalities at once (Ajustes › Personalidad de Capri); `personality` keeps the first one for older readers
   if (Array.isArray(p.personalityModes)) {
-    const ids = ['tender', 'tsundere', 'calm', 'playful', 'bossy', 'curious', 'jealous', 'joker', 'dramatic'];
+    const ids = ['tender', 'tsundere', 'calm', 'playful', 'bossy', 'curious', 'jealous', 'joker', 'dramatic', 'relaxed'];
     const modes = [...new Set(p.personalityModes.filter((id) => ids.includes(id)))];
     updateConfig({ personalityModes: modes, personality: ['tender', 'tsundere', 'calm', 'playful'].find((id) => modes.includes(id)) || 'default' });
   }
@@ -2232,6 +2332,12 @@ on('settings:apply', async (p = {}) => {
     const apiKeys = { ...cfg.apiKeys };
     delete apiKeys[p.forgetKey];
     updateConfig({ apiKeys, ...(cfg.provider === p.forgetKey ? { provider: 'pollinations' } : {}) });
+  }
+  // (1.17) keys brought back from the account's vault (Vault.kt): sealed to this phone already, only for the services that had none
+  if (p.restoreKeys && typeof p.restoreKeys === 'object') {
+    const apiKeys = { ...cfg.apiKeys };
+    for (const [id, v] of Object.entries(p.restoreKeys)) if (/^[a-z0-9_-]{1,40}$/.test(id) && typeof v === 'string' && v) apiKeys[id] = v;
+    updateConfig({ apiKeys });
   }
   if ('voiceCloud' in p) updateConfig({ voiceCloud: Boolean(p.voiceCloud) }); // (1.12.0) her voice in the cloud (Fish) or local (CapriVoice.answerEngine)
   if ('speakChat' in p) updateConfig({ speakChat: Boolean(p.speakChat) }); // (1.11.7) her chat answers out loud (chatvoice.js)
@@ -2338,6 +2444,9 @@ ready.then(() => {
     iconMode({ cfg: () => cfg, onConfig: (fn) => listeners.config.add(fn), setConfig: updateConfig });
     iconFaces({ cfg: () => cfg }); // (1.10.0) her icon, with more feelings
     floatMode({ cfg: () => cfg, setConfig: updateConfig });
+    window.dev.callOnly = callOnly({ cfg: () => cfg, setConfig: updateConfig, toggleVisible, onConfig: (fn) => listeners.config.add(fn) });
+    // (1.17, community) gamer mode with her bubbles off: she's only heard (never an answer's, a prompt's or a chat's own panel)
+    window.dev.panel.quiet = (msg) => cfg.gamer === true && cfg.gamerBubbles === false && !(msg.chat || msg.actions?.length || msg.report || msg.guide || msg.progress !== undefined);
     longMemory({ cfg: () => cfg, readMemory, saveMemory });
     phoneCare({ cfg: () => cfg });
     window.dev.focus = focusMode(); // (Agenda.kt) her quiet while a focus block runs (moods.js, voicelines.js, spontaneous)
@@ -2351,6 +2460,7 @@ ready.then(() => {
     window.dev.wedding = wedding({ cfg: () => cfg, setConfig: updateConfig, wardrobe: closet });
     reactions({ cfg: () => cfg }); // her reactions to your music, videos, games (react.js)
     window.dev.hearing = hearing(); // she's listening: her sign while you talk to her
+    window.dev.callmode = callMode({ lang: () => resolveLang(cfg.lang) }); // (1.17) modo llamada: initiative, no repeats, hang up
     window.dev.agenda = agenda(); // your classes and your calendar: she says her reminder too (Agenda.kt)
     window.dev.circle = () => call('look:circle').catch(() => null); // (1.13.0) «círculo para buscar»: community.js's button
     window.dev.share = sharing(); // pictures, videos, documents and sounds shared with her from other apps (share.js)
@@ -2381,7 +2491,9 @@ ready.then(() => {
     // 1.11.0
     appChat({ lang: () => resolveLang(cfg.lang) }); // her chat inside the app (its Chat tab)
     window.dev.sleep = sleepMode({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // she sleeps with you (Sleep.kt)
+    window.dev.missed = missedMode({ lang: () => resolveLang(cfg.lang) }); // «¿qué me perdí?» (1.17, optional)
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
+    window.dev.routines = routines({ lang: () => resolveLang(cfg.lang), run: routineStep, knows: routineKnows, openPage: () => send('page:open', { page: 'routines' }) }); // (1.17.0) «Capri, modo estudio»: your steps, one after another
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

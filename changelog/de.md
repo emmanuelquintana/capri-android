@@ -5,6 +5,16 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Kobalt, ein neues Cyberpunk-RPG** bei den Spielen: Führe Capri durch 5 Neon-Etagen, wähle deine Züge (Hieb, Hack, Schild, Überladung), indem du siehst, was jeder Gegner vorbereitet, verbessere Capri zwischen den Etagen und besiege ORAKEL-0. Mit eigener Musik.
+- **Anrufmodus:** sag „Capri, ruf mich an“ und redet wie in einem echten Anruf: Sie hört durchgehend zu, ergreift die Initiative, wenn du still wirst, wiederholt nicht dieselben Sätze, und mit „auflegen“ oder „tschüss“ beendest du ihn.
+- **„Capri, überprüf dich“:** Sie testet Mikrofon, Berechtigungen, Internet und KI, sagt dir in einfachen Worten, was nicht stimmt, und behebt es mit deinem „Ja“. Auf dem Start gibt es auch den Button „Capri prüfen“.
+- **Versteht mehr Formulierungen:** „lauter“, „Musik leiser“, „anderes Lied“, „Ton aus“ oder ein 3-Minuten-Timer klappen sofort.
+- **Anrufe mit Rückfrage:** Vor dem Anruf fragt Capri „Soll ich Mama anrufen?“ und wartet auf dein „Ja“. Bei „Nein“, „Abbrechen“ oder „Stopp“ ruft sie nicht an.
+- **Tagesübersicht:** Sag „Capri, meine Tagesübersicht“ und sie nennt Gruß, Datum, Wetter und zwei Nachrichten auf einmal.
+- **Deine Schlüssel sicher im Konto (optional):** Speichere deine KI- und Sprachschlüssel im Konto, verschlüsselt mit einem Code, den nur du hast, und hol sie auf einem anderen Gerät zurück. Nicht einmal Capri kann sie lesen; ohne den Code sind sie nicht wiederherstellbar.
+- **Capri erstellt Bilder und Dateien für ibisPaint:** Sag «zeichne einen blauen Kreis», und sie zeichnet ihn selbst, offline; für Aufwendiges («erstelle ein Bild von einem Drachen») nutzt sie die Bild-KI deines Gemini- oder OpenAI-Schlüssels. Gespeichert wird in deiner Galerie (Ordner Capri); sagst du «für ibisPaint» oder «mit Ebenen», macht sie auch eine .psd-Datei mit Ebenen, und ein Tipp aufs Bild im Chat öffnet es in ibisPaint.
+- **„Capri, was habe ich verpasst?“:** Nach einem Spiel, dem Lernmodus oder dem Schlaf fasst sie die eingegangenen Meldungen zusammen und sagt, welche wichtig sind. Optional und standardmäßig aus (Einstellungen › Benachrichtigungen), Bankmeldungen werden nie gespeichert, die Zusammenfassung entsteht auf deinem Handy; nur wenn du es einschaltest, kann eine KI sie aus einer bereinigten Kopie formulieren.
+- **Handy und PC verbunden:** koppel sie mit einem Code und sag „Capri, schick das an meinen PC“, um Fotos, Links, Texte und Dateien über dein WLAN zu schicken, verschlüsselt und ohne Server (auch über Teilen › An meinen PC). Es funktioniert nur mit dem, was du koppelst, und nichts, was ankommt, öffnet sich von selbst.
 - **Korrigiere, was sie über dich weiß:** Tippe in den Einstellungen auf eine Notiz, um sie zu korrigieren, oder füge eigene hinzu; du kannst es auch sagen („vergiss, dass…“, „ich arbeite dort nicht mehr“). Was du schreibst, bleibt so stehen, und was du vergisst, kommt nicht zurück.
 - **Mehr Initiative:** ab und zu fragt sie nach echten Dingen in deinem Leben, etwa „Wie lief die Prüfung?“, einmal pro Sache und zur passenden Zeit (deinen Kalender nutzt sie nur mit Erlaubnis). Wie oft, stellst du unter Persönlichkeit ein; Gesundheit, Trauer, Geld und Trennungen spricht sie nie an.
 - **Eine klarere App:** Die untere Leiste hat jetzt 5 beschriftete Tasten: Chat, Start, Mein Capri, Freizeit und Einstellungen.
@@ -15,6 +25,20 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Das Chat-Mikrofon nutzt dieselbe Erkennung wie Sprachbefehle und funktioniert ohne dauerhaftes Zuhören.
 - **Einstellungen in 7 Bereichen**, mit sichtbarem Status.
 - **Neue Führung**, die Stimme, KI-Schlüssel und Konto Schritt für Schritt erklärt.
+- **Einfachere Stimme:** Wenn du die Stimme einschaltest, lädt Capri alles Nötige selbst herunter und wählt die beste Engine für dein Telefon. Beim Installieren oder Aktualisieren schlägt Capri die empfohlenen Einstellungen vor, damit sie nicht langsam läuft, und du kannst sie direkt dort ändern.
+- **Ausgaben per Sprache notieren:** Sag „Capri, ich habe 120 für Essen ausgegeben“ und sie notiert es; frag „wie viel habe ich diesen Monat ausgegeben?“ oder setze ein Limit („setze mein Limit auf 3000“), und sie warnt dich, wenn du nah dran bist oder drüber liegst. Alles wird nur auf deinem Handy verstanden und gespeichert: ohne KI und ohne Mitnahme im Konto.
+- **Nur wenn du sie rufst:** neue Einstellung: Capri bleibt versteckt (oder nur ihre Augen) und erscheint nur, wenn du sie rufst.
+- **Was du für sie bist:** wähle Freund, besten Freund, Partner oder Ehepartner und sie behandelt dich so (optional).
+- Neue Persönlichkeit **Entspannt**.
+- Gamer-Modus: ihre Sprechblasen lassen sich ausschalten, sodass du sie nur hörst.
+- Schwerelos funktioniert jetzt zusammen mit dem Gamer-Modus: sie bleibt, wo du sie hinsetzt.
+- **Routinen mit Namen:** Erstelle eigene und sag ihren Namen: „Capri, Lernmodus“ senkt die Lautstärke, spielt Musik und startet einen Timer, einen Schritt nach dem anderen. Per Sprache („Capri, erstelle die Routine Lernmodus“) oder unter Mein Capri › Routinen. Schritte, die senden, anrufen, löschen oder kaufen, fragen immer um Erlaubnis.
+- **Deine Woche zum Teilen:** ein Bild mit dem, was ihr zusammen gemacht habt (Nachrichten, Gespräche, Spiele, Musik, Fokus), ihrer Stimmung und ihrem Skin. Teile oder speichere es unter Funktionen › Deine Woche; nichts aus deinen Chats ist darauf.
+- **Community-Animationen:** neuer Tab «Animationen» im Community-Shop. Zeichne eigene Capri-Streifen, schick sie über die Website, und nach der Freigabe kommen sie zu denen, die sie schon macht. Dazu neue Momente: schwerelos schweben, dem Bildschirm Befehle geben, ans Glas klopfen und ein Daumen hoch zum Schluss.
+
+- **🛠️ Fehlerbehebungen**
+- **Spotify sagt, was nicht stimmt:** Ist die Client-ID ungültig (32 Buchstaben und Zahlen), sagt sie es, und schließt Spotify die Verbindung nicht ab, erinnert sie daran, dass das Entwickler-Dashboard Premium verlangt.
+- **Dein Konto schont das Kontingent:** höchstens ein Speichern pro Stunde, und ein fehlgeschlagenes Lesen überschreibt deine Cloud-Kopie nicht mehr.
 
 ## 1.16.9
 

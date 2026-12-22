@@ -34,6 +34,7 @@ import android.widget.TextView
 import android.widget.Toast
 import io.github.emmanuelquintana.capri.ears2.Ears2
 import io.github.emmanuelquintana.capri.ears2.ModelPacks
+import io.github.emmanuelquintana.capri.ears2.Recommended
 
 /**
  * The app's screen, dressed as her HUD, with a pill bar at the bottom: What's new (her status,
@@ -604,7 +605,7 @@ class MainActivity : Activity() {
         askContactsIfWanted(intent)
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
-        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !recapOnce()) inviteOnce() }, 1500)
+        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !recommendedOnce() && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !recapOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
         // (Weekly.kt) the Sunday note's tap: Funciones, «Tu semana» open
@@ -973,7 +974,7 @@ class MainActivity : Activity() {
         }
         // the microphone just allowed from "Turn on": her ears go on with it
         if (requestCode == Permissions.MIC) {
-            if (wantVoice && Ears.allowed(this)) Ears.setEnabled(this, true)
+            if (wantVoice && Ears.allowed(this)) turnVoiceOn()
             if (wantChat && current == TAB_CHAT) {
                 if (Ears.allowed(this)) toggleChatSession()
                 else Toast.makeText(this, R.string.settings_voice_nomic, Toast.LENGTH_LONG).show()
@@ -1064,8 +1065,46 @@ class MainActivity : Activity() {
             requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), Permissions.MIC)
             return
         }
+        turnVoiceOn()
+    }
+
+    /** The voice switch goes on. (1.17) On phones with the neural ears, the packs come down with it (startVoiceDownload). */
+    private fun turnVoiceOn() {
         Ears.setEnabled(this, true)
         refresh()
+        if (Ears2.supported() && Ears2.appLang(this) != null) startVoiceDownload()
+    }
+
+    /** (1.17) Everything the voice needs, the best engine for this phone: ready already, or asked on mobile data, or downloaded now. */
+    private fun startVoiceDownload() {
+        if (Ears2.ready(this)) {
+            CapriService.current?.ears?.restartPassive()
+            return
+        }
+        val cm = getSystemService(android.net.ConnectivityManager::class.java)
+        if (cm?.isActiveNetworkMetered == true) {
+            // mobile data: she asks first; Cancelar keeps the switch on, and the Wi-Fi-only download comes later
+            android.app.AlertDialog.Builder(this).setMessage(getString(R.string.voice_dl_metered, ears2Mb()))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.voice_dl_continue) { _, _ -> runVoiceDownload() }
+                .show()
+            return
+        }
+        runVoiceDownload()
+    }
+
+    private fun runVoiceDownload() {
+        setupSay("setup.s4")
+        Toast.makeText(this, getString(R.string.voice_dl_start, ears2Mb()), Toast.LENGTH_LONG).show()
+        showVoice()
+        Ears2.enableAll(this) { ok ->
+            CapriService.current?.ears?.restartPassive()
+            showNeural()
+            if (ok) setupSay("setup.s5") else {
+                setupSay("setup.s6")
+                Toast.makeText(this, R.string.voice_dl_fail, Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     private fun page(build: LinearLayout.() -> Unit): View {
@@ -1157,6 +1196,11 @@ class MainActivity : Activity() {
         // (1.17) Descubre: the things she can do, so people find the options they already have
         addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
 
+        // (1.17.0) «Capri, revísate»: she looks at her mic, ears, permissions, internet and AI, says what fails and offers the fix
+        addView(ui.button(getString(R.string.selfcheck_button), Ui.Kind.LINE) {
+            show(TAB_CHAT)
+            chat.say(getString(R.string.selfcheck_ask))
+        }, ui.block(14))
         // (1.17) Comandos and the voice tutorial: one row of two quiet buttons instead of a card and a paragraph
         addView(ui.row().apply {
             addView(ui.button(getString(R.string.tab_cmds) + " ›", Ui.Kind.LINE) { show(TAB_CMDS) }.also { spots["news:cmds"] = it },
@@ -1596,7 +1640,7 @@ class MainActivity : Activity() {
             })
             build()
         }.also { personalKids += it }
-        val account = kid { addView(accountCard(), ui.block(4)) }
+        val account = kid { addView(accountCard(), ui.block(4)); addView(vaultCard(), ui.block(12)) }
         val memoryPage = kid {
         // what she remembers about you from her chats (memory.js): on or off, and each thing, to forget
         addView(ui.card(Hud.MANE).apply {
@@ -1711,6 +1755,7 @@ class MainActivity : Activity() {
             addView(entry("person", Hud.CYAN, R.string.account_title, R.string.p_account_how) { openSub(account) }, ui.block(10))
             addView(entry("eye", Hud.MANE, R.string.settings_memory, R.string.p_memory_how) { openSub(memoryPage) }, ui.block(10))
             addView(entry("chat", Hud.GREEN, R.string.you_chatlog_title, R.string.p_chatlog_how) { PageActivity.open(this@MainActivity, "chatlog") }, ui.block(10))
+            addView(entry("spark", Hud.GREEN, R.string.routines_title, R.string.p_routines_how) { PageActivity.open(this@MainActivity, "routines") }, ui.block(10)) // (1.17.0) your own routines by name
             addView(entry("spark", Hud.MANE, R.string.neuro_title, R.string.p_neuro_how) { openSub(neuroPage) }, ui.block(10))
             addView(entry("spark", Hud.RED, R.string.you_birthday, R.string.p_birthday_how) { openSub(birthday) }, ui.block(10))
             addView(entry("person", Hud.CYAN, R.string.treat_title, R.string.p_treat_how) { openSub(treat) }, ui.block(10))
@@ -1979,6 +2024,16 @@ class MainActivity : Activity() {
         addView(ui.text(getString(R.string.weekly_streaks_title), 14f, Hud.PAPER, ui.head), ui.block(14))
         val streaks = ui.col()
         addView(streaks, ui.block(4))
+        // (1.17) the week as a picture to share: numbers, her mood and her skin only (WeekCard.kt)
+        val preview = ImageView(this@MainActivity).apply { adjustViewBounds = true; scaleType = ImageView.ScaleType.FIT_CENTER }
+        addView(preview, LinearLayout.LayoutParams(ui.dpi(180), ui.dpi(320)).apply { topMargin = ui.dpi(16); gravity = android.view.Gravity.CENTER_HORIZONTAL })
+        addView(ui.text(getString(R.string.weekcard_priv), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        addView(ui.button(getString(R.string.weekcard_share), Ui.Kind.GREEN) {
+            weekWork({ WeekCard.share(this@MainActivity) }) { ok -> if (!ok) say(R.string.weekcard_fail) }
+        }, ui.block(8))
+        addView(ui.button(getString(R.string.weekcard_save), Ui.Kind.LINE) {
+            weekWork({ WeekCard.save(this@MainActivity) }) { ok -> say(if (ok) R.string.weekcard_saved else R.string.weekcard_fail) }
+        }, ui.block(8))
         addView(ui.text(getString(R.string.weekly_remind), 14f, Hud.PAPER, ui.head), ui.block(18))
         addView(choice(listOf(R.string.off to false, R.string.on to true), { Weekly.on(this@MainActivity) }, { a, b -> a == b }) { on ->
             Weekly.setRemind(this@MainActivity, on)
@@ -2007,8 +2062,20 @@ class MainActivity : Activity() {
                     .apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             }
             bars.set(s.days.map { it.focusMin }, s.days.map { Weekly.dayLabel(c, it.key) })
+            Threads.make {
+                val small = runCatching { WeekCard.render(c, WeekCard.data(c)).let { b -> android.graphics.Bitmap.createScaledBitmap(b, 360, 640, true).also { b.recycle() } } }.getOrNull()
+                runOnUiThread { if (!isFinishing && small != null) preview.setImageBitmap(small) }
+            }.start()
         }
         draw()
+    }
+
+    /** (1.17) the weekly picture's work (drawing, saving, sharing) off the main thread; [then] runs back on it with the result. */
+    private fun weekWork(work: () -> Boolean, then: (Boolean) -> Unit) {
+        Threads.make {
+            val ok = runCatching(work).getOrDefault(false)
+            runOnUiThread { if (!isFinishing) then(ok) }
+        }.start()
     }
 
     /** The Sunday note's tap (or the card's own): Funciones, with «Tu semana» open. */
@@ -2086,6 +2153,121 @@ class MainActivity : Activity() {
         choices.add { accountDraw() }
     }
     private var accountDraw: () -> Unit = {}
+
+    // ---------- (1.17) your keys in your account, locked with a secret only you have (Vault.kt) ----------
+
+    private fun vaultCard() = ui.card(Hud.YELLOW).apply {
+        addView(ui.label(getString(R.string.vault_title), Hud.YELLOW))
+        addView(ui.text(getString(R.string.vault_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val save = ui.button(getString(R.string.vault_save), Ui.Kind.GREEN) { vaultSave() }
+        val bring = ui.button(getString(R.string.vault_bring), Ui.Kind.LINE) { vaultAsk(R.string.vault_bring) { secret -> vaultRun({ Vault.bring(this@MainActivity, secret) }) { n -> say(if (n > 0) getString(R.string.vault_ok_brought, n) else getString(R.string.vault_ok_none)) } } }
+        val change = ui.button(getString(R.string.vault_change), Ui.Kind.LINE) { vaultChange() }
+        val erase = ui.button(getString(R.string.vault_erase), Ui.Kind.LINE) {
+            android.app.AlertDialog.Builder(this@MainActivity).setMessage(R.string.vault_erase_sure)
+                .setPositiveButton(R.string.vault_erase) { _, _ -> vaultRun({ Vault.remove(this@MainActivity); 0 }) { say(getString(R.string.vault_ok_erased)) } }
+                .setNegativeButton(android.R.string.cancel, null).show()
+        }
+        listOf(save, bring, change, erase).forEach { addView(it, ui.block(8)) }
+        val previous = accountDraw
+        accountDraw = {
+            previous()
+            visibility = if (Account.signedIn(this@MainActivity)) View.VISIBLE else View.GONE
+            save.text = getString(if (Vault.remembered(this@MainActivity) != null) R.string.vault_update else R.string.vault_save).uppercase()
+        }
+        accountDraw()
+    }
+
+    private fun say(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+
+    /** Account work with a number to tell (how many keys); a failure shows its reason like the rest of the account card. */
+    private fun vaultRun(work: () -> Int, then: (Int) -> Unit) {
+        say(R.string.account_working)
+        var n = 0
+        inBackground({ n = work() }) { then(n) }
+    }
+
+    /** One secret, typed (to open what is saved). */
+    private fun vaultAsk(title: Int, go: (String) -> Unit) {
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        val field = ui.field(getString(R.string.vault_secret_hint), secret = true)
+        box.addView(field, ui.block(8))
+        android.app.AlertDialog.Builder(this).setTitle(title).setView(box)
+            .setPositiveButton(android.R.string.ok) { _, _ -> go(field.text.toString()) }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    /** Lock and save. With a secret remembered on this phone it's one tap; the first time Capri makes a recovery code (or you give your own). */
+    private fun vaultSave() {
+        Vault.remembered(this)?.let { secret ->
+            vaultRun({ Vault.save(this, secret) }) { n -> say(getString(R.string.vault_ok_saved, n)) }
+            return
+        }
+        val code = VaultCrypto.newCode()
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        box.addView(ui.text(getString(R.string.vault_explain), 14f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+        box.addView(ui.text(code, 18f, Hud.YELLOW, ui.mono).apply { setTextIsSelectable(true) }, ui.block(8))
+        box.addView(ui.button(getString(R.string.vault_copy), Ui.Kind.LINE) {
+            val cm = getSystemService(android.content.ClipboardManager::class.java)
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("Capri", code).apply {
+                description.extras = android.os.PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
+            })
+            say(R.string.vault_copied)
+        }, ui.block(4))
+        android.app.AlertDialog.Builder(this).setTitle(R.string.vault_save).setView(box)
+            .setPositiveButton(R.string.vault_noted) { _, _ -> vaultConfirm(code) }
+            .setNeutralButton(R.string.vault_own) { _, _ -> vaultOwn() }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    /** The code typed back once, so it's really been written down. */
+    private fun vaultConfirm(code: String) {
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        val field = ui.field(getString(R.string.vault_secret_hint), secret = true)
+        box.addView(ui.text(getString(R.string.vault_confirm), 14f, Hud.PAPER, ui.body), ui.block(8))
+        box.addView(field, ui.block(8))
+        android.app.AlertDialog.Builder(this).setTitle(R.string.vault_save).setView(box)
+            .setPositiveButton(R.string.vault_save) { _, _ ->
+                if (VaultCrypto.canon(field.text.toString()) != VaultCrypto.canon(code)) say(R.string.vault_mismatch)
+                else vaultRun({ Vault.save(this, code) }) { n -> say(getString(R.string.vault_ok_saved, n)) }
+            }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    /** Your own password (at least 10 characters), typed twice. */
+    private fun vaultOwn(after: ((String) -> Unit)? = null) {
+        val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+        val a = ui.field(getString(R.string.vault_own_hint), secret = true)
+        val b = ui.field(getString(R.string.vault_own_again), secret = true)
+        box.addView(ui.text(getString(R.string.vault_own_how), 14f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+        box.addView(a, ui.block(4)); box.addView(b, ui.block(8))
+        android.app.AlertDialog.Builder(this).setTitle(R.string.vault_own).setView(box)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                val x = a.text.toString()
+                when {
+                    x != b.text.toString() -> say(R.string.vault_mismatch)
+                    !Vault.acceptable(x) -> say(R.string.vault_err_short)
+                    after != null -> after(x)
+                    else -> vaultRun({ Vault.save(this, x) }) { n -> say(getString(R.string.vault_ok_saved, n)) }
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    /** The current secret, then a new one of your own, or a new recovery code. */
+    private fun vaultChange() = vaultAsk(R.string.vault_change) { old ->
+        android.app.AlertDialog.Builder(this).setTitle(R.string.vault_change).setMessage(R.string.vault_change_how)
+            .setPositiveButton(R.string.vault_new_code) { _, _ ->
+                val code = VaultCrypto.newCode()
+                val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+                box.addView(ui.text(getString(R.string.vault_explain), 14f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+                box.addView(ui.text(code, 18f, Hud.YELLOW, ui.mono).apply { setTextIsSelectable(true) }, ui.block(8))
+                android.app.AlertDialog.Builder(this).setTitle(R.string.vault_new_code).setView(box)
+                    .setPositiveButton(R.string.vault_noted) { _, _ -> vaultRun({ Vault.change(this, old, code); 0 }) { say(R.string.vault_ok_changed) } }
+                    .setNegativeButton(android.R.string.cancel, null).show()
+            }
+            .setNeutralButton(R.string.vault_own) { _, _ -> vaultOwn { new -> vaultRun({ Vault.change(this, old, new); 0 }) { say(R.string.vault_ok_changed) } } }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
 
     private fun say(what: Int) = Toast.makeText(this, what, Toast.LENGTH_LONG).show()
 
@@ -2597,6 +2779,11 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.settings_icon_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { Store(this@MainActivity).configFlag("icon", false) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "icon", it) }, ui.block(6))
+            // (1.17, community) she only shows up when you call her: hidden, or just her eyes while she rests
+            addView(ui.text(getString(R.string.call_title), 14f, Hud.PAPER, ui.head), ui.block(14))
+            addView(ui.text(getString(R.string.call_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choiceText(listOf(getString(R.string.call_off) to "off", getString(R.string.call_hide) to "hide", getString(R.string.call_eyes) to "eyes"),
+                { Store(this@MainActivity).configString("callOnly") ?: "off" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "callOnly", it) }, ui.block(6))
             // her music card: always while a song plays, a while after each change, or never
             addView(ui.text(getString(R.string.settings_music), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(choice(listOf(R.string.music_always to "always", R.string.music_while to "while", R.string.music_off to "off"),
@@ -2628,6 +2815,23 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.notice_read_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to "off", R.string.notice_read_whoopt to "who", R.string.notice_read_fullopt to "full"),
                 { NoticePolicy(this@MainActivity).read }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).read = it }, ui.block(6))
+            // (1.17) important mail from Gmail & co, from its notices only (needs the access above)
+            addView(ui.text(getString(R.string.mail_alerts), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.mail_alerts_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { NoticePolicy(this@MainActivity).mail }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).mail = it }, ui.block(6))
+            // (1.17) «Capri, ¿qué me perdí?»: sums up what came in while you played, studied or slept. Off unless you choose; banks never kept
+            addView(ui.text(getString(R.string.missed_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.missed_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { NoticePolicy(this@MainActivity).missed }, { a, b -> a == b }) {
+                NoticePolicy(this@MainActivity).missed = it
+                if (!it) CapriNotifications.instance?.clearMissed()
+            }, ui.block(6))
+            addView(ui.text(getString(R.string.missed_ai), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.missed_ai_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { NoticePolicy(this@MainActivity).missedAi }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).missedAi = it }, ui.block(6))
         }, ui.block(16))
 
         // peeking in your notification panel (1.9.0, PeekService.kt): only with Android's Accessibility,
@@ -3724,6 +3928,63 @@ class MainActivity : Activity() {
         return true
     }
 
+    /**
+     * (1.17) Once per version (Recommended.due), first of the startup asks: the settings that suit this phone, one switch per
+     * row (on by default) to change them right here. A row off shows the warning. Nothing shows when the saved ones suit it.
+     */
+    private fun recommendedOnce(): Boolean {
+        if (wantsUpdate || !Recommended.due(this)) return false
+        val rows = Recommended.rows(this)
+        Recommended.markSeen(this)
+        if (rows.isEmpty()) return false
+        setupSay("setup.s1")
+        val checked = HashMap<Recommended.Key, Boolean>().apply { rows.forEach { put(it.key, true) } }
+        val warn = ui.text(getString(R.string.rec_warn), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f); visibility = View.GONE }
+        fun labelOf(r: Recommended.Row): Int = when (r.key) {
+            Recommended.Key.PERF -> when (r.recommended) {
+                "ultra" -> R.string.rec_perf_ultra
+                "lite" -> R.string.rec_perf_lite
+                else -> R.string.rec_perf_auto
+            }
+            Recommended.Key.EARS -> if (r.recommended == "whisper") R.string.rec_ears_whisper else R.string.rec_ears_parakeet
+        }
+        val dialog = android.app.Dialog(this)
+        val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
+            addView(ui.label(getString(R.string.rec_title)))
+            addView(ui.text(getString(R.string.rec_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+            rows.forEach { r ->
+                addView(ui.row().apply {
+                    minimumHeight = ui.dpi(48)
+                    addView(ui.text(getString(labelOf(r)), 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    addView(switchRow(true, false, { checked[r.key] == true }) { on ->
+                        checked[r.key] = on
+                        warn.visibility = if (checked.values.all { it }) View.GONE else View.VISIBLE
+                    }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+                }, ui.block(6))
+            }
+            addView(warn, ui.block(8))
+            addView(ui.button(getString(R.string.rec_apply), Ui.Kind.MAIN) {
+                dialog.dismiss()
+                val applied = rows.filter { checked[it.key] == true }
+                applied.forEach { Recommended.apply(this@MainActivity, it.key) }
+                if (applied.any { it.key == Recommended.Key.EARS }) CapriService.current?.ears?.restartPassive()
+                setupSay(if (applied.isEmpty()) "setup.s3" else "setup.s2")
+                Toast.makeText(this@MainActivity, R.string.rec_applied, Toast.LENGTH_SHORT).show()
+                refresh()
+            }, ui.block(12))
+            addView(ui.button(getString(R.string.rec_keep), Ui.Kind.LINE) { dialog.dismiss(); setupSay("setup.s3") }, ui.block(8))
+            addView(ui.button(getString(R.string.rec_open_settings), Ui.Kind.LINE) { dialog.dismiss(); show(TAB_SETTINGS) }, ui.block(8))
+        }
+        val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(pad)
+        dialog.setCancelable(false)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
+        dialog.show()
+        return true
+    }
+
     /** (1.11.0) Once per tour (its id in tour.json), after an update: "¿Quieres conocer lo nuevo?", then her tour. */
     private fun tourOnce(force: Boolean = false): Boolean {
         val prefs = getSharedPreferences("app", MODE_PRIVATE)
@@ -3760,7 +4021,12 @@ class MainActivity : Activity() {
      * (1.17.0) A tour step's phrase out loud (eventId "tour.sN", clip id "tour.sN.<emotion>"), modeled on xmasSay.
      * An empty prefix only stops the preview. Silent when the voice pack or the clip is missing: the text is always there.
      */
-    private fun tourSay(prefix: String) {
+    private fun tourSay(prefix: String) = clipSay(prefix, "tour")
+
+    /** (1.17) The setup phrases (the startup popup, the voice download): "setup.s1".."setup.s6" out loud, with her pack. */
+    private fun setupSay(prefix: String) = clipSay(prefix, "setup")
+
+    private fun clipSay(prefix: String, id: String) {
         if (prefix.isEmpty()) { preview?.let { runCatching { it.stop() } }; return }
         val lang = CapriVoice.voiceLang(Lang.current(this)) ?: return
         val lib = CapriVoice.installed(lang) ?: return
@@ -3769,7 +4035,7 @@ class MainActivity : Activity() {
         val clip = lib.listClips().filter { it.eventId == prefix || it.eventId.startsWith("$prefix.") }.randomOrNull() ?: return
         val ears = CapriService.current?.ears
         if (ears != null) {
-            ears.say(clip.text, lang, org.json.JSONObject().put("id", "tour").put("clip", clip.id).put("kind", "event"))
+            ears.say(clip.text, lang, org.json.JSONObject().put("id", id).put("clip", clip.id).put("kind", "event"))
             return
         }
         preview?.let { runCatching { it.stop() } }
@@ -3777,7 +4043,7 @@ class MainActivity : Activity() {
         val player = io.github.emmanuelquintana.voice.CapriVoiceClipPlayer(lib)
         preview = player
         runCatching {
-            player.playEvent("tour", clip.eventId, clip.language, clip.emotion,
+            player.playEvent(id, clip.eventId, clip.language, clip.emotion,
                 volume = store.configNumber("voiceClipVolume", 1.0).toFloat().coerceIn(0f, 1f),
                 speed = store.configNumber("voiceClipSpeed", 1.0).toFloat().coerceIn(0.75f, 1.25f)) { ev ->
                 if (ev.state.name in setOf("VOICE_FINISHED", "VOICE_CANCELLED", "VOICE_ERROR") && preview === player) preview = null
@@ -4086,6 +4352,8 @@ class MainActivity : Activity() {
                 connected && !st.optBoolean("lists") -> getString(R.string.player_on) + " · " + getString(R.string.player_relink)
                 connected -> getString(R.string.player_on)
                 wait -> getString(R.string.player_wait)
+                // (1.17) Spotify sent you back but the connection didn't finish: the usual reason, said out loud
+                st.optString("error").isNotEmpty() -> getString(R.string.player_off) + "\n" + getString(R.string.player_err_premium)
                 else -> getString(R.string.player_off)
             }
             state.setTextColor(if (connected) Hud.GREEN else Hud.PAPER_2)
@@ -4103,7 +4371,8 @@ class MainActivity : Activity() {
                 Threads.make {
                     val why = runCatching { Spotify.connect(this@MainActivity, id) }.exceptionOrNull()
                     runOnUiThread {
-                        if (why != null) Toast.makeText(this@MainActivity, R.string.player_err, Toast.LENGTH_LONG).show()
+                        // (1.17, «me sale "no se ha podido completar"») a Client ID that isn't 32 letters/numbers says so
+                        if (why != null) Toast.makeText(this@MainActivity, if (why.message == "client") R.string.player_err_client else R.string.player_err, Toast.LENGTH_LONG).show()
                         draw()
                     }
                 }.start()
@@ -4289,7 +4558,7 @@ class MainActivity : Activity() {
     private val moodUpdaters = ArrayList<() -> Unit>()
     private val personaIds = listOf("tender" to R.string.pers_tender, "tsundere" to R.string.pers_tsundere, "calm" to R.string.pers_calm,
         "playful" to R.string.pers_playful, "bossy" to R.string.pers_bossy, "curious" to R.string.pers_curious,
-        "jealous" to R.string.pers_jealous, "joker" to R.string.pers_joker, "dramatic" to R.string.pers_dramatic)
+        "jealous" to R.string.pers_jealous, "joker" to R.string.pers_joker, "dramatic" to R.string.pers_dramatic, "relaxed" to R.string.pers_relaxed)
 
     /** Four bars (joy, anger, sadness, boredom) and, unless compact, her bond with you; they follow her saved feelings. */
     private fun moodBars(compact: Boolean): View {
@@ -4398,6 +4667,14 @@ class MainActivity : Activity() {
             }
             draw()
             choices.add { if (System.currentTimeMillis() - editedAt > 3000) { picked = read(); draw() } }
+        }, ui.block(12))
+        // (1.17, community) what you are to her: she treats you that way, optional
+        addView(ui.card(Hud.RED).apply {
+            addView(ui.label(getString(R.string.rel_title)))
+            addView(ui.text(getString(R.string.rel_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choiceText(listOf(getString(R.string.rel_auto) to "auto", getString(R.string.rel_friend) to "friend", getString(R.string.rel_best) to "best",
+                getString(R.string.rel_partner) to "partner", getString(R.string.rel_spouse) to "spouse"),
+                { store.configString("relation") ?: "auto" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "relation", it) }, ui.block(8))
         }, ui.block(12))
         on("awayJealous", true, R.string.away_title, R.string.away_how, Hud.RED)
         on("bondEnabled", true, R.string.bond_title, R.string.bond_how, Hud.GREEN)
@@ -5119,6 +5396,11 @@ class MainActivity : Activity() {
                 { CapriService.gamer }, { a, b -> a == b }) {
                 if (!CapriSettings.tell(org.json.JSONObject().put("gamer", it))) Toast.makeText(this@MainActivity, R.string.settings_need_on, Toast.LENGTH_LONG).show()
             }, ui.block(6))
+            // (1.17, community) her speech bubbles while gamer mode is on: off = only heard, never covering the game
+            addView(secHead(getString(R.string.settings_gamer_bubbles)), ui.block(12))
+            addView(ui.text(getString(R.string.settings_gamer_bubbles_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { Store(this@MainActivity).configFlag("gamerBubbles", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "gamerBubbles", it) }, ui.block(6))
             // …or on its own when a game is in front (needs Android's "Acceso de uso"; off unless you want it)
             addView(secHead(getString(R.string.settings_gamer_auto)), ui.block(12))
             addView(ui.text(getString(R.string.settings_gamer_auto_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
@@ -5686,7 +5968,7 @@ class MainActivity : Activity() {
 
     // (1.16.0) every game of games.js has a tile here (the same ids as its GAMES list)
     private val gameGroups = listOf(
-        GameGroup("strategy", R.string.g16_group_strategy, listOf("chess", "c4", "ttt", "cards", "merge")),
+        GameGroup("strategy", R.string.g16_group_strategy, listOf("rpg", "chess", "c4", "ttt", "cards", "merge")),
         GameGroup("arcade", R.string.g16_group_arcade, listOf("pong", "snake", "tetris", "pinball", "breakout", "flap", "gifts")),
         GameGroup("mind", R.string.g16_group_mind, listOf("mines", "memo", "simon", "guess", "hack", "lights", "sudoku", "hangman")),
         GameGroup("quick", R.string.g16_group_quick, listOf("rps", "dice", "react", "hilo")),
@@ -5694,7 +5976,7 @@ class MainActivity : Activity() {
     private val gameIcon = mapOf(
         "chess" to "♞", "mines" to "✹", "cards" to "♠", "ttt" to "✕", "pong" to "◐", "rps" to "✊", "c4" to "◉", "memo" to "▣",
         "simon" to "◈", "react" to "⚡", "guess" to "#", "hilo" to "⇅", "gifts" to "✦", "merge" to "▦", "dice" to "⚄", "hack" to "⌬",
-        "snake" to "∿", "lights" to "☼", "hangman" to "⌁", "tetris" to "▤", "pinball" to "●", "breakout" to "▭", "flap" to "≋", "sudoku" to "⊞",
+        "snake" to "∿", "lights" to "☼", "hangman" to "⌁", "tetris" to "▤", "pinball" to "●", "breakout" to "▭", "flap" to "≋", "sudoku" to "⊞", "rpg" to "⚔",
     )
     private val gameName = mapOf(
         "chess" to R.string.g16_game_chess, "mines" to R.string.g16_game_mines, "cards" to R.string.g16_game_cards, "ttt" to R.string.g16_game_ttt,
@@ -5703,10 +5985,10 @@ class MainActivity : Activity() {
         "gifts" to R.string.g16_game_gifts, "merge" to R.string.g16_game_merge, "dice" to R.string.g16_game_dice, "hack" to R.string.g16_game_hack,
         "snake" to R.string.g16_game_snake, "lights" to R.string.g16_game_lights, "hangman" to R.string.g16_game_hangman,
         "tetris" to R.string.g16_game_tetris, "pinball" to R.string.g16_game_pinball, "breakout" to R.string.g16_game_breakout,
-        "flap" to R.string.g16_game_flap, "sudoku" to R.string.g16_game_sudoku,
+        "flap" to R.string.g16_game_flap, "sudoku" to R.string.g16_game_sudoku, "rpg" to R.string.g16_game_rpg,
     )
     /** (1.16.0) the games of this version: they carry NUEVO (1.15.0's hack, snake and lights are old now). */
-    private val gameFresh = setOf("hangman", "tetris", "pinball", "breakout", "flap", "sudoku")
+    private val gameFresh = setOf("rpg")
 
     /** (1.17) the games you played last (ids, newest first, at most 3): kept on this phone, shown as a row at the top of Juegos. */
     private fun recentGames(): List<String> =
@@ -5919,6 +6201,8 @@ class MainActivity : Activity() {
             addView(ui.label(getString(R.string.support_title), Hud.YELLOW))
             addView(ui.text(getString(R.string.support_text), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(ui.button(getString(R.string.support_paypal) + " ↗", Ui.Kind.MAIN) { never(); dialog.dismiss(); openLink(PAYPAL) }, ui.block(12))
+            addView(ui.button("Buy Me a Coffee ↗", Ui.Kind.LINE) { never(); dialog.dismiss(); openLink(COFFEE) }, ui.block(8)) // (brand names, same in every language)
+            addView(ui.button("Patreon ↗", Ui.Kind.LINE) { never(); dialog.dismiss(); openLink(PATREON) }, ui.block(8))
             if (!asked) addView(ui.button(getString(R.string.support_never), Ui.Kind.GREEN) { never(); dialog.dismiss() }.apply { textSize = 17f }, ui.block(10)) // (in big letters)
             addView(ui.button(getString(R.string.community_later), Ui.Kind.LINE) { dialog.dismiss() }, ui.block(8))
         }
@@ -6035,6 +6319,8 @@ class MainActivity : Activity() {
         private const val X = "https://x.com/kiritor23"
         private const val DISCORD = "https://discord.gg/AeS7ccArY"
         private const val PAYPAL = "https://paypal.me/Joseemmanuelq"
+        private const val COFFEE = "https://buymeacoffee.com/capri_emma"
+        private const val PATREON = "https://www.patreon.com/cw/capriapp"
     }
 
     /** Download it and hand it to Android's installer (after letting Capri install apps, once). */

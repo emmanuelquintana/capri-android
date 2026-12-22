@@ -12,6 +12,10 @@ import { send, call } from './native.js';
 import { SPLIT_ASK, MERGE_ASK } from './twin.js';
 import { controlAsk, wire as wireControl } from './control.js';
 import { messageAsk, confirmAsk, searchAsk } from './phone-act.js';
+import { confirmCall } from './call-confirm.js';
+import { expenseAsk } from './expenses.js'; // (1.17.0) «gasté 120 en comida»: her expense book, all on the device
+import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
+import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
 import { parseMessage } from './phone-act-core.js';
 
 const GAMES_ASK = /juguemos|jugar (?:algo|contigo|conmigo|ajedrez|buscaminas|cartas|al? (?:21|gato|ajedrez|buscaminas|blackjack|tres en raya|ping ?pong|piedra,? papel))|jugar (?:ping ?pong|piedra,? papel)|juega(?:s)? conmigo|quiero jugar (?:contigo|algo|ajedrez|buscaminas|cartas)|tus juegos|let'?s play|play (?:a game|with me|chess|minesweeper|cards|blackjack|tic.?tac.?toe|ping ?pong|rock,? paper)|your games|jouons|on joue|joue avec moi|jouer aux? (?:échecs|cartes|démineur|morpion)|vamos jogar|bora jogar|joga comigo|jogar (?:xadrez|cartas|campo minado|jogo da velha)|давай (?:сыграем|поиграем)|поиграй со мной|сыграем в/iu;
@@ -154,9 +158,20 @@ export function extraAsk(text, lang) {
   const said = String(text || '').trim();
   if (!said) return null;
   // (1.14.0) "sí" / "no" to "¿Lo envío?" (phone-act.js): first, so a yes is never read as anything else
-  const confirmed = confirmAsk(said, lang);
+  const confirmed = pilotAsk(said, lang) || confirmCall(said, lang) || confirmAsk(said, lang);
   if (confirmed) return confirmed;
+  // (1.17.0) «gasté 120 en comida», «¿cuánto llevo este mes?», «pon mi límite en 3000»: understood here, never sent to an AI
+  const spent = expenseAsk(said, lang);
+  if (spent) return spent;
+  // (1.17.0) «manda esto a mi compu», «vincula mi compu» and the 24-letter code it shows: the link to your other device (link.js)
+  const linked = linkAsk(said, lang);
+  if (linked) return linked;
   const words = said.split(/\s+/).length;
+  // (1.17.0) your own routines by name: "crea la rutina modo estudio: …", "modo estudio", "mis rutinas", "para" (routines.js)
+  if (words <= 40) {
+    const routine = window.dev?.routines?.ask(said);
+    if (routine) return routine;
+  }
   // (1.10.0) "Capri, divídete" / "júntense": two of her, or one again (twin.js)
   const twin = window.dev?.twin;
   if (twin && words <= 8 && SPLIT_ASK.test(said)) {
@@ -191,6 +206,11 @@ export function extraAsk(text, lang) {
   if (words <= 16) {
     const read = window.dev?.reading?.ask(said, lang);
     if (read) return read;
+  }
+  // (1.17.0) "¿qué me perdí?": the notices that came while you were away, summed up (missed.js; the caller waits for `later`)
+  if (words <= 12) {
+    const missed = window.dev?.missed?.ask(said);
+    if (missed) return missed;
   }
   // (1.10.0) "ve atrás", "baja", "toca Ajustes", "escribe aquí hola": she uses your phone (control.js)
   const acted = controlAsk(said, lang);
@@ -241,6 +261,14 @@ export function chatAsks({ lang }) {
     if (this.turn || !this.open || this.agent) return ask(text, ...rest);
     const did = extraAsk(text, lang());
     if (!did) return ask(text, ...rest);
+    if (did.later) { did.line = await did.later; delete did.later; did.private = true; } // «¿qué me perdí?»: what your notices said stays out of her AI's context and the account copy
+    if (did.private) { // (1.17.0) expenses: shown here and kept in this device's history only; never her AI's context nor the account copy
+      this.panel.chatTurn?.({ quote: text, face: did.face });
+      this.panel.stream(did.line, { done: true });
+      this.panel.setFace(did.face);
+      send('chatlog:add', { q: text, a: did.line, at: Date.now(), c: window.capriConv, p: true });
+      return undefined;
+    }
     this.history.push({ role: 'user', content: text });
     this.panel.chatTurn?.({ quote: text, face: did.face });
     this.panel.stream(did.line, { done: true });

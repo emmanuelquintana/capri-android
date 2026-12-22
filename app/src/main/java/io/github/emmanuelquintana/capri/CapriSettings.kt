@@ -166,6 +166,16 @@ object CapriSettings {
         return null
     }
 
+    /** (1.17) Keys brought back from your account (Vault.kt), already sealed to this phone: to her page if she's on, and into config.json. */
+    fun restoreKeys(context: Context, sealed: Map<String, String>) {
+        if (sealed.isEmpty()) return
+        val live = JSONObject().put("restoreKeys", JSONObject().also { o -> sealed.forEach { (k, v) -> o.put(k, v) } })
+        apply(context, live) { cfg ->
+            val keys = cfg.optJSONObject("apiKeys") ?: JSONObject().also { cfg.put("apiKeys", it) }
+            sealed.forEach { (k, v) -> keys.put(k, v) }
+        }
+    }
+
     /** One of her settings (size, ghost, lively): to her page if she's on, else into config.json. */
     fun set(context: Context, key: String, value: Any) {
         apply(context, JSONObject().put(key, value)) { it.put(key, value) }

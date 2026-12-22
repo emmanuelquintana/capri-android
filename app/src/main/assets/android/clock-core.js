@@ -7,7 +7,7 @@
 import { norm } from './home-core.js';
 
 const ALARM = /(?:alarma|despiert|despert|wake me|wake up|alarm|reveil|reveille|acorda|desperta|alarme|будильник|разбуди|bao thuc|danh thuc|goi toi day|アラーム|起こして|目覚まし|wecker|weck|wach|sveglia|svegli)/u;
-const TIMER = /(?:temporizador|timer|minuteur|minuterie|таймер|dat gio|hen gio|bam gio|タイマー|kurzzeitwecker|cuenta atras|countdown|conto alla rovescia|compte a rebours|contagem regressiva)/u;
+const TIMER = /(?:temporizador|cron[oó]metro|timer|minuteur|minuterie|таймер|dat gio|hen gio|bam gio|タイマー|kurzzeitwecker|cuenta atras|countdown|conto alla rovescia|compte a rebours|contagem regressiva)/u;
 const VERB_SET = /(?:pon|ponme|poner|programa|programame|activa|crea|configura|set|put|create|start|make|mets|mettre|programme|lance|metti|imposta|avvia|stell|stelle|starte|setz|coloca|coloque|define|inicia|ligue|ajuste|поставь|установи|запусти|включи|đặt|hẹn|cài|bat|セット|設定|かけて|して|ちょうだい)/u;
 
 // number words (0-60 where it matters) per language, to digits

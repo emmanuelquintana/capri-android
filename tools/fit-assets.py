@@ -30,6 +30,11 @@ POSES = os.path.join(ROOT, 'poses')
 ANIMS_DIR = os.path.join(ROOT, 'anims')
 # name: (columns, rows, cels per second, loops, how she is in it: stand / sit / lie)
 ANIMS = {
+    # (1.17) her new moments (poses.js): floating without gravity, giving orders to the screen, tapping the glass, a thumbs up
+    'float': (4, 1, 5, True, 'stand'),
+    'command': (4, 1, 6, True, 'stand'),
+    'tap-glass': (4, 1, 4, True, 'stand'),
+    'ok': (4, 1, 6, False, 'stand'),
     # (1.10.0) her games (games.js ACTS): her body in the corner while she plays with you
     'game-hello': (4, 1, 8, True, 'stand'),
     'game-watch': (2, 2, 4, True, 'lie'),
