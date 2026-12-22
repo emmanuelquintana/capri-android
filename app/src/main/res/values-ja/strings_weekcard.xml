@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekcard_head">カプリとの1週間</string>
+    <string name="weekcard_sub">いっしょにしたこと · 直近7日</string>
+    <string name="weekcard_mood">彼女の気分：%1$s</string>
+    <string name="weekcard_skin">彼女のスキン：%1$s</string>
+    <string name="weekcard_skin_community">コミュニティスキン</string>
+    <string name="weekcard_messages">メッセージ</string>
+    <string name="weekcard_voice">音声での会話</string>
+    <string name="weekcard_games">ゲーム</string>
+    <string name="weekcard_music">曲</string>
+    <string name="weekcard_focus">集中（分）</string>
+    <string name="weekcard_days">アクティブな日</string>
+    <string name="weekcard_text">カプリとの1週間 💛 #Capri</string>
+    <string name="weekcard_share">1週間をシェア</string>
+    <string name="weekcard_save">画像を保存</string>
+    <string name="weekcard_saved">ダウンロード › Capri に保存したよ</string>
+    <string name="weekcard_fail">画像を作れなかった</string>
+    <string name="weekcard_priv">画像には数字、彼女の気分とスキンだけ。チャットやデータは入らないよ。</string>
+    <plurals name="weekcard_streak">
+        <item quantity="other">%d日連続</item>
+    </plurals>
+</resources>

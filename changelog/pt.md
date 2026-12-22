@@ -33,6 +33,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - Modo gamer: dá para desligar os balões de fala e só ouvi-la.
 - Sem gravidade agora funciona junto com o modo gamer: ela fica onde você a colocar.
 - **Rotinas com nome:** crie as suas e diga o nome: «Capri, modo estudo» abaixa o volume, toca música e liga um timer, um passo depois do outro. Crie por voz («Capri, crie a rotina modo estudo») ou em Meu Capri › Rotinas. Passos que enviam, ligam, apagam ou compram sempre pedem sua permissão.
+- **Sua semana, para compartilhar:** uma imagem com o que vocês fizeram juntas (mensagens, conversas, jogos, música, foco), o humor dela e a skin. Compartilhe ou salve em Funções › Sua semana; nada dos seus chats vai nela.
 
 ## 1.16.9
 

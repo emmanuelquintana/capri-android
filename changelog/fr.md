@@ -33,6 +33,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - Mode gamer : tu peux désactiver ses bulles pour ne que l’entendre.
 - Sans gravité fonctionne maintenant avec le mode gamer : elle reste où tu la poses.
 - **Routines nommées :** crée les tiennes et dis leur nom : « Capri, mode étude » baisse le volume, lance de la musique et un minuteur, l’un après l’autre. Crée-les à la voix (« Capri, crée la routine mode étude ») ou dans Mon Capri › Routines. Les étapes qui envoient, appellent, suppriment ou achètent demandent toujours ta permission.
+- **Ta semaine, à partager :** une image avec ce que vous avez fait ensemble (messages, discussions, jeux, musique, focus), son humeur et sa tenue. Partage-la ou enregistre-la depuis Fonctions › Ta semaine ; rien de tes chats n’y figure.
 
 ## 1.16.9
 

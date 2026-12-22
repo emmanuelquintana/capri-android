@@ -33,6 +33,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - Gamer-Modus: ihre Sprechblasen lassen sich ausschalten, sodass du sie nur hörst.
 - Schwerelos funktioniert jetzt zusammen mit dem Gamer-Modus: sie bleibt, wo du sie hinsetzt.
 - **Routinen mit Namen:** Erstelle eigene und sag ihren Namen: „Capri, Lernmodus“ senkt die Lautstärke, spielt Musik und startet einen Timer, einen Schritt nach dem anderen. Per Sprache („Capri, erstelle die Routine Lernmodus“) oder unter Mein Capri › Routinen. Schritte, die senden, anrufen, löschen oder kaufen, fragen immer um Erlaubnis.
+- **Deine Woche zum Teilen:** ein Bild mit dem, was ihr zusammen gemacht habt (Nachrichten, Gespräche, Spiele, Musik, Fokus), ihrer Stimmung und ihrem Skin. Teile oder speichere es unter Funktionen › Deine Woche; nichts aus deinen Chats ist darauf.
 
 ## 1.16.9
 

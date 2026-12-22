@@ -33,6 +33,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - Gamer mode: you can turn off her speech bubbles so you only hear her.
 - No gravity now works together with gamer mode: she stays where you put her.
 - **Routines with a name:** make your own and say its name: “Capri, study mode” lowers the volume, plays music and starts a timer, one after another. Create them by voice (“Capri, create the routine study mode”) or in My Capri › Routines. Steps that send, call, delete or buy always ask your permission.
+- **Your week, to share:** a picture with what you did together (messages, chats, games, music, focus), her mood and her skin. Share or save it from Features › Your week; nothing from your chats goes on it.
 
 ## 1.16.9
 

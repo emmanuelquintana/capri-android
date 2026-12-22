@@ -2024,6 +2024,16 @@ class MainActivity : Activity() {
         addView(ui.text(getString(R.string.weekly_streaks_title), 14f, Hud.PAPER, ui.head), ui.block(14))
         val streaks = ui.col()
         addView(streaks, ui.block(4))
+        // (1.17) the week as a picture to share: numbers, her mood and her skin only (WeekCard.kt)
+        val preview = ImageView(this@MainActivity).apply { adjustViewBounds = true; scaleType = ImageView.ScaleType.FIT_CENTER }
+        addView(preview, LinearLayout.LayoutParams(ui.dpi(180), ui.dpi(320)).apply { topMargin = ui.dpi(16); gravity = android.view.Gravity.CENTER_HORIZONTAL })
+        addView(ui.text(getString(R.string.weekcard_priv), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        addView(ui.button(getString(R.string.weekcard_share), Ui.Kind.GREEN) {
+            weekWork({ WeekCard.share(this@MainActivity) }) { ok -> if (!ok) say(R.string.weekcard_fail) }
+        }, ui.block(8))
+        addView(ui.button(getString(R.string.weekcard_save), Ui.Kind.LINE) {
+            weekWork({ WeekCard.save(this@MainActivity) }) { ok -> say(if (ok) R.string.weekcard_saved else R.string.weekcard_fail) }
+        }, ui.block(8))
         addView(ui.text(getString(R.string.weekly_remind), 14f, Hud.PAPER, ui.head), ui.block(18))
         addView(choice(listOf(R.string.off to false, R.string.on to true), { Weekly.on(this@MainActivity) }, { a, b -> a == b }) { on ->
             Weekly.setRemind(this@MainActivity, on)
@@ -2052,8 +2062,20 @@ class MainActivity : Activity() {
                     .apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             }
             bars.set(s.days.map { it.focusMin }, s.days.map { Weekly.dayLabel(c, it.key) })
+            Threads.make {
+                val small = runCatching { WeekCard.render(c, WeekCard.data(c)).let { b -> android.graphics.Bitmap.createScaledBitmap(b, 360, 640, true).also { b.recycle() } } }.getOrNull()
+                runOnUiThread { if (!isFinishing && small != null) preview.setImageBitmap(small) }
+            }.start()
         }
         draw()
+    }
+
+    /** (1.17) the weekly picture's work (drawing, saving, sharing) off the main thread; [then] runs back on it with the result. */
+    private fun weekWork(work: () -> Boolean, then: (Boolean) -> Unit) {
+        Threads.make {
+            val ok = runCatching(work).getOrDefault(false)
+            runOnUiThread { if (!isFinishing) then(ok) }
+        }.start()
     }
 
     /** The Sunday note's tap (or the card's own): Funciones, with «Tu semana» open. */
