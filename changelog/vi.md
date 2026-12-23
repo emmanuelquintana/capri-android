@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Texture thật cho addon Minecraft:** mỗi vật phẩm, khối và sinh vật đều có texture pixel art riêng, không còn là ô vuông trơn. Có thể nhờ riêng một texture (“làm texture một thanh kiếm lửa”), xem trong chat và đổi bằng “đỏ hơn”, “tối hơn” hoặc “phiên bản khác”.
 - **Quyền không còn im lặng:** nếu bạn đã từ chối micro hoặc thông báo hai lần, nút «Cấp quyền» sẽ mở cài đặt của Capri; các câu ghi âm tự tải lại nếu lúc đầu không có mạng.
 - **Chọn micro của bạn:** trong Cài đặt › Đôi tai của Capri, bạn thấy các micro đang kết nối (tai nghe, USB, Bluetooth) và chọn một. Nếu nó biến mất, cô ấy dùng micro tự động.
 - **Chạy tốt hơn trên điện thoại mạnh:** Capri không còn bật nhầm «Chế độ nhẹ» trên điện thoại nhiều nhân, và đổi micro trong Cài đặt có hiệu lực ngay.

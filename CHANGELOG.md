@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Texturas de verdad en los addons de Minecraft:** cada objeto, bloque y criatura sale con su textura en pixel art, no con un cuadro liso. Pídela sola («hazme una textura de espada de fuego»), mírala en el chat y cámbiala con «más roja», «más oscura» o «otra versión».
 - **Permisos que no se quedan mudos:** si ya negaste el micrófono o los avisos dos veces, el botón «Conceder» te lleva a los ajustes de Capri; y sus frases grabadas se vuelven a intentar solas si al inicio no había internet.
 - **Elige tu micrófono:** en Ajustes › Oídos de Capri ahora ves los micrófonos conectados (audífonos, USB, Bluetooth) y eliges uno. Si ya no está, usa el automático.
 - **Mejor rendimiento en teléfonos potentes:** Capri ya no activa «Modo ligero» por error en teléfonos con muchos núcleos, y al cambiar de micrófono en Ajustes el cambio se aplica al momento.

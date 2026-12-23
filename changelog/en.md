@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Real textures in Minecraft addons:** every item, block and creature comes out with its own pixel-art texture, not a flat square. Ask for one alone ("make a texture of a fire sword"), see it in the chat and change it with “more red”, “darker” or “another version”.
 - **Permissions that never go silent:** if you already refused the microphone or notifications twice, the “Grant” button takes you to Capri's settings; and her recorded phrases retry on their own if there was no internet at the start.
 - **Pick your microphone:** in Settings › Capri's ears you now see the connected microphones (headset, USB, Bluetooth) and pick one. If it's gone, she uses the automatic one.
 - **Better performance on powerful phones:** Capri no longer switches on “Light mode” by mistake on phones with many cores, and changing the microphone in Settings now applies right away.
