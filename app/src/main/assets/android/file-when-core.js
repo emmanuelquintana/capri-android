@@ -9,6 +9,9 @@ const MONTHS = {
   fr: ['janvier', 'f[ée]vrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'ao[uû]t', 'septembre', 'octobre', 'novembre', 'd[ée]cembre'],
   pt: ['janeiro', 'fevereiro', 'mar[cç]o', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
   de: ['januar', 'februar', 'm[äa]rz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember'],
+  ru: ['январ[ьяе]', 'феврал[ьяе]', 'март[аe]?', 'апрел[ьяе]', 'ма[йяе]', 'июн[ьяе]', 'июл[ьяе]', 'август[аe]?', 'сентябр[ьяе]', 'октябр[ьяе]', 'ноябр[ьяе]', 'декабр[ьяе]'],
+  vi: ['tháng 1(?!\\d)', 'tháng 2(?!\\d)', 'tháng 3(?!\\d)', 'tháng 4(?!\\d)', 'tháng 5(?!\\d)', 'tháng 6(?!\\d)', 'tháng 7(?!\\d)', 'tháng 8(?!\\d)', 'tháng 9(?!\\d)', 'tháng 10', 'tháng 11', 'tháng 12'],
+  ja: ['(?<!\\d)1月', '(?<!\\d)2月', '(?<!\\d)3月', '(?<!\\d)4月', '(?<!\\d)5月', '(?<!\\d)6月', '(?<!\\d)7月', '(?<!\\d)8月', '(?<!\\d)9月', '10月', '11月', '12月'],
   it: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
 };
 const monthRx = (i) => Object.values(MONTHS).map((m) => m[i]).join('|');
