@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Example routines:** say "give me some routines" and Capri adds ready-made Study, Work and Break routines (volume and timer), so "study mode" works right away.
 - **Guides de configuration avec la voix :** pas à pas pour l’IA, la voix, les autorisations, la musique et le compte.
 - **Au démarrage, Capri t’explique comment mettre ta clé d’IA et celle de Fish (optionnelles) pour lui donner une voix :** pas à pas, à voix haute, et tu peux passer.
 - **« Où ai-je rangé… ? » :** dis « j’ai mis mon passeport dans le tiroir », puis des mois plus tard demande « où ai-je mis mon passeport ? ». Ça reste uniquement sur ton téléphone, jamais envoyé à une IA ni à ton compte, et avec le verrouillage elle ne répond qu’après ouverture de l’appli. « Qu’est-ce que j’ai rangé » donne la liste, « oublie où j’ai mis mon passeport » en retire un ; elle ne retient jamais de mots de passe ni de numéros. Tu peux aussi le voir et le modifier dans Mon Capri › Où j’ai rangé mes affaires.
