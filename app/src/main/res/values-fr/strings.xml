@@ -607,6 +607,11 @@
     <string name="cv_mode_custom">Perso</string>
     <string name="cv_volume">Volume de ses phrases</string>
     <string name="cv_speed">Débit de ses phrases</string>
+    <string name="cv_talk">Combien Capri parle</string>
+    <string name="cv_talk_how">Peu : elle dit ses phrases enregistrées moins souvent. Normal : un peu plus qu\'avant. Beaucoup : plus souvent. Ce qu\'elle dit toute seule ne se joue pas quand elle dort, pendant un appel, quand elle est cachée ou en Ne pas déranger.</string>
+    <string name="cv_talk_low">Peu</string>
+    <string name="cv_talk_normal">Normal</string>
+    <string name="cv_talk_high">Beaucoup</string>
     <string name="cv_vol_low">Bas</string>
     <string name="cv_vol_mid">Moyen</string>
     <string name="cv_vol_high">Fort</string>

@@ -592,6 +592,11 @@
     <string name="cv_mode_custom">カスタム</string>
     <string name="cv_volume">フレーズの音量</string>
     <string name="cv_speed">フレーズの速さ</string>
+    <string name="cv_talk">Capriの話す量</string>
+    <string name="cv_talk_how">少なめ：録音したフレーズを少なく、間を長くします。ふつう：以前より少し多め。多め：よく話します。自分から話す言葉は、寝ている時、通話中、隠れている時、おやすみモード中は鳴りません。</string>
+    <string name="cv_talk_low">少なめ</string>
+    <string name="cv_talk_normal">ふつう</string>
+    <string name="cv_talk_high">多め</string>
     <string name="cv_vol_low">小</string>
     <string name="cv_vol_mid">中</string>
     <string name="cv_vol_high">大</string>

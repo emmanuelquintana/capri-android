@@ -3368,6 +3368,11 @@ class MainActivity : Activity() {
             addView(secHead(getString(R.string.cv_clips)), ui.block(12))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { store.configFlag("voiceClips", true) }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voiceClips", it) }, ui.block(6))
+            // (1.17, «Capri habla más (tú eliges cuánto)») how often she says her phrases: Less / Normal / More (voicelines-core.js)
+            addView(secHead(getString(R.string.cv_talk)), ui.block(14))
+            addView(choice(listOf(R.string.cv_talk_low to "low", R.string.cv_talk_normal to "normal", R.string.cv_talk_high to "high"),
+                { store.configString("talk") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "talk", it) }, ui.block(6))
+            addView(ui.text(getString(R.string.cv_talk_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             // (V8.5) how she trades fidelity for performance. Every mode only picks among engines that really
             // work here; none switches her identity behind your back (an experimental engine is only used if
             // you choose it yourself, in Custom).

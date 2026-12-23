@@ -608,6 +608,11 @@
     <string name="cv_mode_custom">Custom</string>
     <string name="cv_volume">Her phrases\' volume</string>
     <string name="cv_speed">Her phrases\' pace</string>
+    <string name="cv_talk">How much Capri talks</string>
+    <string name="cv_talk_how">Less: she says her recorded phrases less often and waits longer. Normal: a bit more than before. More: she says them more often. What she says on her own never plays while she sleeps, during a call, when she is hidden or on Do not disturb.</string>
+    <string name="cv_talk_low">Less</string>
+    <string name="cv_talk_normal">Normal</string>
+    <string name="cv_talk_high">More</string>
     <string name="cv_vol_low">Low</string>
     <string name="cv_vol_mid">Medium</string>
     <string name="cv_vol_high">High</string>

@@ -614,6 +614,11 @@
     <string name="cv_mode_custom">Своё</string>
     <string name="cv_volume">Громкость фраз</string>
     <string name="cv_speed">Темп фраз</string>
+    <string name="cv_talk">Как много говорит Capri</string>
+    <string name="cv_talk_how">Мало: записанные фразы звучат реже. Обычно: чуть чаще, чем раньше. Много: чаще. То, что Capri говорит сама, не звучит, когда она спит, во время звонка, когда она скрыта или включён режим «Не беспокоить».</string>
+    <string name="cv_talk_low">Мало</string>
+    <string name="cv_talk_normal">Обычно</string>
+    <string name="cv_talk_high">Много</string>
     <string name="cv_vol_low">Тихо</string>
     <string name="cv_vol_mid">Средне</string>
     <string name="cv_vol_high">Громко</string>

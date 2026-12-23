@@ -596,6 +596,11 @@
     <string name="cv_mode_custom">Personalizzata</string>
     <string name="cv_volume">Volume delle sue frasi</string>
     <string name="cv_speed">Ritmo delle sue frasi</string>
+    <string name="cv_talk">Quanto parla Capri</string>
+    <string name="cv_talk_how">Poco: le frasi registrate arrivano meno spesso. Normale: un po\' più di prima. Molto: più spesso. Quello che dice di sua iniziativa non si sente quando dorme, durante una chiamata, quando è nascosta o con Non disturbare.</string>
+    <string name="cv_talk_low">Poco</string>
+    <string name="cv_talk_normal">Normale</string>
+    <string name="cv_talk_high">Molto</string>
     <string name="cv_vol_low">Basso</string>
     <string name="cv_vol_mid">Medio</string>
     <string name="cv_vol_high">Alto</string>
