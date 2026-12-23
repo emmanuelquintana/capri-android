@@ -11,6 +11,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Tra cứu và kể cho bạn:** «tìm Frida Kahlo trên Wikipedia» hay «tra cứu quang hợp» và Capri đọc câu trả lời, kèm nguồn, thay vì mở trình duyệt.
 - **Mở thư mục của bạn:** «mở tải xuống», «ảnh của tôi» hay «tệp của tôi» mở ngay, trên điện thoại và máy tính.
 - **Tính toán và đổi đơn vị tức thì:** «15% của 340 là bao nhiêu», «12 nhân 8», «đổi 10 dặm sang km», «tung xúc xắc» hay «tung đồng xu», không cần AI hay mạng. Tóm tắt ngày giờ cũng đếm các khoản sắp trừ và thói quen còn thiếu.
+- **Explain this error:** with an error on screen, say "explain this error" and Capri looks at it (it asks you first) and tells you what it means and how to fix it.
 - **Hướng dẫn cài đặt có giọng nói:** từng bước cho AI, giọng nói, quyền, nhạc và tài khoản.
 - **Khi bắt đầu, Capri hướng dẫn bạn nhập khóa AI và khóa Fish (không bắt buộc) để cô ấy có giọng nói:** từng bước, có đọc to, và bạn có thể bỏ qua.
 - **«Mình để … ở đâu?»:** nói «mình để hộ chiếu trong ngăn kéo», vài tháng sau hỏi «hộ chiếu của mình để ở đâu?». Chỉ lưu trên điện thoại, không gửi cho AI hay tài khoản, và khi bật khóa Capri chỉ trả lời sau khi bạn mở ứng dụng. Nói «mình đã cất gì» để xem danh sách, «quên chỗ mình để hộ chiếu» để xóa; Capri không bao giờ lưu mật khẩu hay số. Bạn cũng có thể xem và sửa trong Capri của tôi › Mình để đồ ở đâu.
