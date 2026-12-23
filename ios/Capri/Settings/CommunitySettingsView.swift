@@ -6,7 +6,7 @@ import SwiftUI
 struct CommunitySettingsView: View {
     @State private var opened: Set<Int> = []
 
-    private static let discord = "https://discord.gg/hmh783tfn"
+    private static let discord = "https://discord.gg/AeS7ccArY"
     private static let tiktok = "https://www.tiktok.com/@emma180516_"
     private static let x = "https://x.com/kiritor23"
 

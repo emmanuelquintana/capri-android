@@ -20,8 +20,10 @@ struct NewsView: View {
     @State private var showCommunity = false
 
     private let donateURL = URL(string: "https://paypal.me/Joseemmanuelq")!
+    private let coffeeURL = URL(string: "https://buymeacoffee.com/capri_emma")!
+    private let patreonURL = URL(string: "https://www.patreon.com/cw/capriapp")!
     // Los mismos enlaces que la pestaña de novedades de Android (MainActivity.kt: DISCORD, TIKTOK, X).
-    private let discordURL = URL(string: "https://discord.gg/hmh783tfn")!
+    private let discordURL = URL(string: "https://discord.gg/AeS7ccArY")!
     private let tiktokURL = URL(string: "https://www.tiktok.com/@emma180516_")!
     private let xURL = URL(string: "https://x.com/kiritor23")!
 
@@ -296,6 +298,17 @@ struct NewsView: View {
                     Label("DONAR", systemImage: "heart")
                 }
                 .buttonStyle(HudButtonStyle(.green))
+                .frame(maxWidth: .infinity)
+                // (1.17, Emma) además de PayPal: Buy Me a Coffee y Patreon (nombres de marca, iguales en todo idioma)
+                Button("Buy Me a Coffee ↗") {
+                    UIApplication.shared.open(coffeeURL)
+                }
+                .buttonStyle(HudButtonStyle(.line))
+                .frame(maxWidth: .infinity)
+                Button("Patreon ↗") {
+                    UIApplication.shared.open(patreonURL)
+                }
+                .buttonStyle(HudButtonStyle(.line))
                 .frame(maxWidth: .infinity)
                 #endif
                 Button("Seguir en TikTok ↗") {
