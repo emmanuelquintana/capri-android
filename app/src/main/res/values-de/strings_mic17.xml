@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ears_route_devices">Oder ein verbundenes Mikrofon wählen</string>
+    <string name="ears_route_devices_none">Gerade ist kein anderes Mikrofon verbunden. Schließ ein Headset an, dann erscheint es hier.</string>
+</resources>

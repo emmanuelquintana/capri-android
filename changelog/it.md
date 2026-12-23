@@ -5,6 +5,9 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Permessi che non restano muti:** se hai già rifiutato il microfono o gli avvisi due volte, il pulsante «Concedi» apre le impostazioni di Capri; e le frasi registrate riprovano da sole se all'inizio non c'era internet.
+- **Scegli il tuo microfono:** in Impostazioni › Orecchie di Capri vedi i microfoni collegati (cuffie, USB, Bluetooth) e ne scegli uno. Se sparisce, usa quello automatico.
+- **Prestazioni migliori sui telefoni potenti:** Capri non attiva più per errore la «Modalità leggera» sui telefoni con molti core, e cambiare microfono nelle Impostazioni vale subito.
 - **Cerca e ti racconta:** «cerca Frida Kahlo su Wikipedia» o «ricerca la fotosintesi» e Capri legge la risposta, con la fonte, invece di aprire il browser.
 - **Apri le tue cartelle:** «apri i miei download», «le mie foto» o «i miei file» le apre subito, sul telefono e sul PC.
 - **Conti e conversioni al volo:** «quanto fa il 15% di 340», «12 per 8», «converti 10 miglia in chilometri», «tira un dado» o «testa o croce», senza IA e senza connessione. Il riassunto del giorno conta anche gli addebiti in arrivo e le abitudini mancanti.

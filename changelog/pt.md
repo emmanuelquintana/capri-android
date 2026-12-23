@@ -5,6 +5,9 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **Permissões que não ficam mudas:** se você já negou o microfone ou os avisos duas vezes, o botão «Conceder» leva aos ajustes da Capri; e as frases gravadas tentam de novo sozinhas se não havia internet no início.
+- **Escolha seu microfone:** em Ajustes › Ouvidos da Capri você vê os microfones conectados (fone, USB, Bluetooth) e escolhe um. Se ele sumir, ela usa o automático.
+- **Melhor desempenho em celulares potentes:** a Capri já não ativa o «Modo leve» por engano em celulares com muitos núcleos, e trocar o microfone nos Ajustes agora vale na hora.
 - **Busca e conta pra você:** «procura Frida Kahlo na Wikipédia» ou «pesquisa fotossíntese» e a Capri lê a resposta, com a fonte, em vez de abrir o navegador.
 - **Abra suas pastas:** «abre meus downloads», «minhas fotos» ou «meus arquivos» abre na hora, no celular e no PC.
 - **Contas e conversões na hora:** «quanto é 15% de 340», «12 vezes 8», «converte 10 milhas para quilômetros», «joga um dado» ou «cara ou coroa», sem IA e sem conexão. O resumo do dia também conta suas cobranças próximas e os hábitos que faltam.

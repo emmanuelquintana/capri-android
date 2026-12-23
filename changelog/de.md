@@ -5,6 +5,9 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Berechtigungen bleiben nicht stumm:** Hast du Mikrofon oder Hinweise schon zweimal abgelehnt, öffnet „Erlauben“ die Einstellungen von Capri; ihre aufgenommenen Sätze laden sich selbst nach, wenn am Anfang kein Internet da war.
+- **Mikrofon wählen:** In Einstellungen › Capris Ohren siehst du die verbundenen Mikrofone (Headset, USB, Bluetooth) und wählst eins. Ist es weg, nimmt sie das automatische.
+- **Bessere Leistung auf starken Handys:** Capri schaltet den „Leichtmodus“ auf Handys mit vielen Kernen nicht mehr fälschlich ein, und ein Mikrofonwechsel in den Einstellungen gilt sofort.
 - **Nachschlagen und erzählen:** „suche bei Wikipedia nach Frida Kahlo“ oder „recherchiere Photosynthese“ und Capri liest dir die Antwort samt Quelle vor, statt den Browser zu öffnen.
 - **Deine Ordner öffnen:** „öffne meine Downloads“, „meine Fotos“ oder „meine Dateien“ öffnet sie sofort, am Handy und am PC.
 - **Rechnen und Umrechnen sofort:** „wie viel sind 15 % von 340“, „12 mal 8“, „rechne 10 Meilen in Kilometer um“, „würfle“ oder „Kopf oder Zahl“, ohne KI und ohne Verbindung. Die Tagesübersicht zählt jetzt auch bald fällige Abbuchungen und offene Gewohnheiten.

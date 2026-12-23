@@ -6,6 +6,9 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Permisos que no se quedan mudos:** si ya negaste el micrófono o los avisos dos veces, el botón «Conceder» te lleva a los ajustes de Capri; y sus frases grabadas se vuelven a intentar solas si al inicio no había internet.
+- **Elige tu micrófono:** en Ajustes › Oídos de Capri ahora ves los micrófonos conectados (audífonos, USB, Bluetooth) y eliges uno. Si ya no está, usa el automático.
+- **Mejor rendimiento en teléfonos potentes:** Capri ya no activa «Modo ligero» por error en teléfonos con muchos núcleos, y al cambiar de micrófono en Ajustes el cambio se aplica al momento.
 - **Busca y te lo cuenta:** «busca en Wikipedia a Frida Kahlo» o «investiga la fotosíntesis» y Capri lee la respuesta en voz alta, con su fuente, en vez de abrir el navegador.
 - **Abre tus carpetas:** «abre mis descargas», «mis fotos» o «mis archivos» las abre directo, en el teléfono y en la compu.
 - **Cuentas y conversiones al momento:** «cuánto es el 15% de 340», «12 por 8», «convierte 10 millas a kilómetros», «tira un dado» o «cara o cruz», sin IA y sin conexión. El resumen del día ahora también cuenta tus pagos próximos y los hábitos que faltan.
