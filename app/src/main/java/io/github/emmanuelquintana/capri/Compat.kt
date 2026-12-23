@@ -61,6 +61,11 @@ object Compat {
     fun isEditable(n: AccessibilityNodeInfo): Boolean =
         if (Build.VERSION.SDK_INT >= 28) n.isEditable else n.className?.contains("EditText") == true
 
+    /** ValueAnimator.areAnimatorsEnabled (26+); on 7 the system's animator scale setting says the same. */
+    fun animatorsEnabled(c: Context): Boolean =
+        if (Build.VERSION.SDK_INT >= 26) android.animation.ValueAnimator.areAnimatorsEnabled()
+        else android.provider.Settings.Global.getFloat(c.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f
+
     /** AccessibilityNodeInfo.getHintText (26+). */
     fun hintText(n: AccessibilityNodeInfo): CharSequence? = if (Build.VERSION.SDK_INT >= 26) n.hintText else null
 

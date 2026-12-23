@@ -261,7 +261,7 @@ class Ui(private val a: Activity) {
     @Volatile var motionLevel = 2
 
     fun motionFrom(ctx: android.content.Context): Int {
-        if (!ValueAnimator.areAnimatorsEnabled()) return 0
+        if (!Compat.animatorsEnabled(ctx)) return 0
         val mode = Perf.mode(ctx)
         val motion = Store(ctx).configString("motion") ?: "auto"
         if (mode == "ultra" || motion == "off") return 0
@@ -963,7 +963,7 @@ class BoltWipe(c: Context) : View(c) {
     fun play(toRight: Boolean) {
         anim?.cancel()
         goRight = toRight
-        if (!ValueAnimator.areAnimatorsEnabled()) { // system animations off: nothing to show
+        if (!Compat.animatorsEnabled(context)) { // system animations off: nothing to show
             progress = -1f
             invalidate()
             return
