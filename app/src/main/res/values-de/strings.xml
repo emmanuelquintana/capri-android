@@ -1445,5 +1445,8 @@
     <string name="selftest_r_ears_err">sie starten nicht: schalte sie unter Einstellungen › Stimme aus und wieder ein.</string>
     <string name="selftest_r_ai_skip">deine KI ist lokal oder eigen: probiere sie im Gespräch mit mir (hier verbrauche ich nichts).</string>
     <string name="selftest_all_ok">Alles gut: deine Einrichtung funktioniert.</string>
-    <string name="selftest_some">%1$d Sache(n) zu prüfen.</string>
+    <string name="selftest_some">%1$d Dinge zu prüfen.</string>
+    <string name="selftest_some_one">1 Ding zu prüfen.</string>
+    <string name="selftest_r_mic_busy">etwas anderes nutzt das Mikrofon (ein Anruf, das Auto oder ein Song): versuch es gleich noch einmal.</string>
+    <string name="selftest_r_mic_perm">die Mikrofon-Berechtigung fehlt: erteile sie in den Handy-Einstellungen.</string>
 </resources>

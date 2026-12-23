@@ -1442,4 +1442,7 @@
     <string name="selftest_r_ai_skip">AIはローカルか独自のものだよ：私と話して試してね（ここでは何も使わないよ）。</string>
     <string name="selftest_all_ok">全部だいじょうぶ：設定はちゃんと動いてるよ。</string>
     <string name="selftest_some">確認することが%1$dつあるよ。</string>
+    <string name="selftest_some_one">確認することが1つあるよ。</string>
+    <string name="selftest_r_mic_busy">ほかのものがマイクを使ってるよ（通話、車、曲）：少ししてからもう一度ね。</string>
+    <string name="selftest_r_mic_perm">マイクの許可がないよ：スマホの設定で許可してね。</string>
 </resources>

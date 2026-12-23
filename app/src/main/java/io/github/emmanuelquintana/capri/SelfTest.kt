@@ -38,7 +38,7 @@ object SelfTest {
     }
 
     private fun text(key: String): Int = when (key) {
-        "mic.ok" -> R.string.selftest_r_mic_ok; "mic.quiet" -> R.string.selftest_r_mic_quiet
+        "mic.ok" -> R.string.selftest_r_mic_ok; "mic.busy" -> R.string.selftest_r_mic_busy; "mic.perm" -> R.string.selftest_r_mic_perm; "mic.quiet" -> R.string.selftest_r_mic_quiet
         "mic.silent" -> R.string.selftest_r_mic_silent; "mic.none" -> R.string.selftest_r_mic_none
         "ears.ok" -> R.string.selftest_r_ears_ok; "ears.off" -> R.string.selftest_r_ears_off
         "ears.model" -> R.string.selftest_r_ears_model; "ears.busy" -> R.string.selftest_r_ears_busy
@@ -133,7 +133,7 @@ object SelfTest {
                 if (!gone) {
                     title.text = "// " + a.getString(R.string.selfcheck_button).uppercase()
                     if ("fish.none" in results) fishBtn.visibility = View.VISIBLE
-                    head.text = if (bad == 0) a.getString(R.string.selftest_all_ok) else a.getString(R.string.selftest_some, bad)
+                    head.text = if (bad == 0) a.getString(R.string.selftest_all_ok) else if (bad == 1) a.getString(R.string.selftest_some_one) else a.getString(R.string.selftest_some, bad)
                     head.setTextColor(if (bad == 0) Hud.GREEN else Hud.MANE)
                 }
             }
@@ -142,13 +142,22 @@ object SelfTest {
 
     /** 3 s of the microphone: [level] 0..1 as it comes, and the verdict (silent: only zeros; quiet: never louder than about -31 dBFS). */
     private fun listen(app: android.content.Context, level: (Float, Int) -> Unit): String {
-        if (!Ears.allowed(app) || MicGuard.reason(app).isNotEmpty()) return "mic.none"
+        if (!Ears.allowed(app)) return "mic.perm"
+        if (MicGuard.reason(app).isNotEmpty()) return "mic.busy"
+        // her ears hold the microphone while she is on: they step aside for the test (the same lease a song uses), and come back
+        val ears = CapriService.current?.ears
+        var lent = false
+        if (ears != null) {
+            if (!ears.reserveMic()) return "mic.busy"
+            lent = true
+            if (!ears.awaitMic()) { ears.returnMic(); return "mic.busy" }
+        }
         val rate = 16_000
         val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val rec = try {
             AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, rate))
-        } catch (e: Exception) { return "mic.none" }
-        if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return "mic.none" }
+        } catch (e: Exception) { if (lent) ears?.returnMic(); return "mic.none" }
+        if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); if (lent) ears?.returnMic(); return "mic.none" }
         return try {
             val buf = ShortArray(rate / 10)
             var peak = 0
@@ -167,7 +176,7 @@ object SelfTest {
                 level(shown, ((System.currentTimeMillis() - start) / 1000).toInt())
             }
             if (total < rate / 2) "mic.none" else if (peak <= 2) "mic.silent" else if (peak < 1200) "mic.quiet" else "mic.ok"
-        } catch (e: Exception) { "mic.none" } finally { runCatching { rec.stop() }; rec.release() }
+        } catch (e: Exception) { "mic.none" } finally { runCatching { rec.stop() }; rec.release(); if (lent) ears?.returnMic() }
     }
 
     private fun ears(app: android.content.Context): String {

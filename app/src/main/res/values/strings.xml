@@ -1467,5 +1467,8 @@
     <string name="selftest_r_ears_err">they do not start: turn them off and on again in Settings › Voice.</string>
     <string name="selftest_r_ai_skip">your AI is local or custom: try it by talking to me (I spend nothing here).</string>
     <string name="selftest_all_ok">All good: your setup works.</string>
-    <string name="selftest_some">%1$d thing(s) to check.</string>
+    <string name="selftest_some">%1$d things to check.</string>
+    <string name="selftest_some_one">1 thing to check.</string>
+    <string name="selftest_r_mic_busy">something else has the microphone (a call, the car or a song): try again in a moment.</string>
+    <string name="selftest_r_mic_perm">the microphone permission is missing: give it in the phone\'s Settings.</string>
 </resources>

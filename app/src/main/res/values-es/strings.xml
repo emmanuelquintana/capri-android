@@ -1466,5 +1466,8 @@
     <string name="selftest_r_ears_err">no arrancan: apágalos y vuélvelos a encender en Ajustes › Voz.</string>
     <string name="selftest_r_ai_skip">tu IA es local o propia: pruébala hablando conmigo (aquí no gasto nada).</string>
     <string name="selftest_all_ok">Todo bien: tu configuración funciona.</string>
-    <string name="selftest_some">Hay %1$d cosa(s) por revisar.</string>
+    <string name="selftest_some">Hay %1$d cosas por revisar.</string>
+    <string name="selftest_some_one">Hay 1 cosa por revisar.</string>
+    <string name="selftest_r_mic_busy">otra cosa tiene el micrófono (una llamada, el coche o una canción): inténtalo en un momento.</string>
+    <string name="selftest_r_mic_perm">falta el permiso del micrófono: dáselo en Ajustes del teléfono.</string>
 </resources>
