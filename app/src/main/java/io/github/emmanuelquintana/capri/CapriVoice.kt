@@ -171,14 +171,15 @@ object CapriVoice {
         download(context, tag) { err -> Diag.add("I", "voice: her $tag phrases ${err ?: "updated to ${pack.version}"}") }
     }
 
-    private fun metered(c: Context) =
-        (c.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager)?.isActiveNetworkMetered ?: true
+    @Volatile private var lastTry = 0L
 
     /**
-     * (1.17, Emma: «que se baje y se actualice solo en segundo plano») her phrases, always the current ones, with nobody
-     * touching anything: the pack of the app's language (about 7 MB) is downloaded when it was never installed, only on a
-     * connection that isn't metered, once per run, and never when you removed it yourself. A pack from an older recording
-     * is brought up to date by reload(), the same way. The big neural models are NOT touched here: those stay your choice.
+     * (1.17, Emma: «que las voces se descarguen con la actualización, que dejen de ser opcionales… en segundo plano, que sea
+     * lo primero que se revise») her phrases are part of the app now: the pack of the app's language (about 7 MB) is
+     * downloaded when it is missing and brought up to date when it comes from an older recording, with nobody touching anything,
+     * on any connection (Wi-Fi or data) unless Android's Data Saver is on, and only if the phone has room. It is the first thing
+     * the app and her service check. Offline or short of room: it tries again on the next opening, no sooner than every 5 minutes.
+     * The big neural models are NOT touched here: those stay your choice. Nothing ships inside the APK.
      */
     fun keepFresh(context: Context) {
         val app = context.applicationContext
@@ -186,12 +187,31 @@ object CapriVoice {
         if (!loaded) reload(app)
         val lang = voiceLang(Lang.current(app)) ?: return
         val pack = PACKS.firstOrNull { it.lang == lang } ?: return
-        if (libs[lang] != null) return // installed (an older one is updated by reload()) 
-        if (app.getSharedPreferences("app", Context.MODE_PRIVATE).getBoolean("voiceRemoved_$lang", false)) return
-        if (metered(app) || busy.isNotEmpty() || !upgraded.add(lang)) return
-        Diag.add("I", "voice: her $lang phrases are not on this phone, getting ${pack.version} in the background")
-        download(app, lang) { err -> Diag.add("I", "voice: her $lang phrases ${err ?: "installed (${pack.version})"}") }
+        if (libs[lang]?.version == pack.version) return // current
+        if (busy.isNotEmpty()) return
+        val now = System.currentTimeMillis()
+        if (now - lastTry < 5 * 60_000L) return
+        why(app)?.let { lastTry = now; if (it != lastWhy) { lastWhy = it; Diag.add("W", "voice: her $lang phrases wait: $it") }; return }
+        lastTry = now
+        upgraded.add(lang)
+        Diag.add("I", "voice: her $lang phrases ${if (libs[lang] == null) "are not on this phone" else "are from an older recording"}, getting ${pack.version} in the background")
+        download(app, lang) { err -> Diag.add("I", "voice: her $lang phrases ${err ?: "ready (${pack.version})"}") }
     }
+
+    @Volatile private var lastWhy = ""
+
+    /** Why the background download can't start now (null: it can). */
+    private fun why(app: Context): String? {
+        val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager
+        val online = cm?.activeNetwork?.let { cm.getNetworkCapabilities(it)?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET) } ?: false
+        if (!online) return "offline"
+        if (cm != null && cm.isActiveNetworkMetered && cm.restrictBackgroundStatus == android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED) return "data saver"
+        if (app.filesDir.usableSpace < 60L * 1024 * 1024) return "low space"
+        return null
+    }
+
+    /** What stops her phrases from arriving on their own right now: "offline", "data saver", "low space" or "" (nothing). */
+    fun waiting(context: Context): String = if (!clipsOn(context)) "" else why(context.applicationContext) ?: ""
 
     /** Reads what's installed again (on the packs' worker when called from the main thread). */
     fun reload(context: Context) {
@@ -247,7 +267,6 @@ object CapriVoice {
     fun download(context: Context, lang: String, done: (String?) -> Unit) = job(context, "download", done) { app ->
         require(CHANNEL.startsWith("https://")) { "nochannel" }
         val pack = PACKS.first { it.lang == lang }
-        app.getSharedPreferences("app", Context.MODE_PRIVATE).edit().putBoolean("voiceRemoved_$lang", false).apply() // (1.17) wanted again
         // (1.12.1) the part is tied to this exact pack: a half download of an older recording never gets mixed in
         File(app.cacheDir, "${pack.file}.part").delete()
         val part = File(app.cacheDir, "${pack.file}.${pack.sha.take(12)}.part")
@@ -306,7 +325,6 @@ object CapriVoice {
 
     fun remove(context: Context, lang: String, done: (String?) -> Unit) = job(context, "remove", done) { app ->
         val pack = PACKS.first { it.lang == lang }
-        app.getSharedPreferences("app", Context.MODE_PRIVATE).edit().putBoolean("voiceRemoved_$lang", true).apply() // (1.17) you removed it: it stays removed
         if (File(root(app), pack.id).exists()) manager(app).uninstall(pack.id)
         File(archives(app), pack.file).delete()
     }

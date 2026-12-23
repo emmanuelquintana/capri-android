@@ -3491,7 +3491,7 @@ class MainActivity : Activity() {
                 }, lp())
                 row2.addView(ui.button(getString(R.string.cv_verify), Ui.Kind.LINE) { voiceJob { CapriVoice.verify(this@MainActivity, pack.lang, it) } }, lp())
                 row2.addView(ui.button(getString(R.string.cv_repair), Ui.Kind.LINE) { voiceJob { CapriVoice.repair(this@MainActivity, pack.lang, it) } }, lp())
-                row2.addView(ui.button(getString(R.string.cv_remove), Ui.Kind.LINE) { voiceJob { CapriVoice.remove(this@MainActivity, pack.lang, it) } }, lp())
+                // (1.17, Emma) her phrases are no longer optional: no «Quitar»; they update on their own and here only when you ask
                 addView(row1, ui.block(6))
                 addView(row2, ui.block(4))
                 val show = {
