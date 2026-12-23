@@ -1398,6 +1398,10 @@ class MainActivity : Activity() {
     }
 
     private fun LinearLayout.bellBody() {
+        // (1.17, Emma: «cuando salga una update debe marcar la campanita e indicar que haya update y llevar al apartado de siempre»)
+        bellUpdateBox = ui.col()
+        addView(bellUpdateBox)
+        fillBellUpdate()
         // (1.16.0) Tu recap: the first card, until you've opened it once (Recap.kt)
         if (Recap.unseen(this@MainActivity)) addView(recapCard(), ui.block(14))
         // "Noticias y avances": Emma's announcements and roadmap, from the website (NewsFeed.kt)
@@ -1413,7 +1417,7 @@ class MainActivity : Activity() {
         updateText = ui.text("", 13f, Hud.PAPER_2, ui.mono).apply { letterSpacing = 0.02f; setLineSpacing(0f, 1.15f) }
         updateBtn = ui.button(getString(R.string.update_go), Ui.Kind.GREEN) { update() }.apply { visibility = View.GONE }
         // (la versión de Play se actualiza desde la tienda: sin esta placa)
-        if (Updater.ENABLED) addView(ui.card().apply {
+        if (Updater.ENABLED) addView(ui.card().also { spots["news:updates"] = it }.apply {
             addView(ui.label(getString(R.string.update_head)))
             addView(updateText, ui.block(6))
             addView(updateBtn, ui.block(10))
@@ -1503,6 +1507,31 @@ class MainActivity : Activity() {
     private lateinit var bellBadge: TextView
     private lateinit var bellPage: ScrollView
     private var bellDialog: android.app.Dialog? = null
+    private var bellUpdateBox: LinearLayout? = null
+
+    /** (1.17) The campanita's first card while a newer version is waiting: says so, and the button goes to Inicio › Actualizaciones. */
+    private fun fillBellUpdate() {
+        val box = bellUpdateBox ?: return
+        box.removeAllViews()
+        val v = Updater.pendingVersion(this) ?: return
+        box.addView(ui.card(Hud.GREEN, Hud.MANE).apply {
+            addView(ui.label(getString(R.string.bell_update_title, v), Hud.GREEN))
+            addView(ui.button(getString(R.string.bell_update_go).uppercase() + " ›", Ui.Kind.GREEN) { goToUpdates() }, ui.block(10))
+        }, ui.block(14))
+    }
+
+    /** (1.17) Closes the campanita and shows Inicio at its «Actualizaciones» card (the update button is there). */
+    private fun goToUpdates() {
+        bellDialog?.dismiss()
+        show(TAB_NEWS)
+        val card = spots["news:updates"] ?: return
+        val page = tabs[TAB_NEWS].page as? ScrollView ?: return
+        page.post {
+            val r = android.graphics.Rect(0, 0, card.width, card.height)
+            page.offsetDescendantRectToMyCoords(card, r)
+            page.smoothScrollTo(0, (r.top - ui.dpi(70)).coerceAtLeast(0))
+        }
+    }
 
     /** The changelog's versions shown, newest first: the campanita counts the ones newer than the last you saw. */
     private fun bellVersions(): List<String> = changelog().take(8).map { it.first }
@@ -1510,7 +1539,7 @@ class MainActivity : Activity() {
     /** The campanita's number: what you haven't seen yet (Bell.kt). No number, no badge. */
     private fun refreshBell() {
         if (!::bellBadge.isInitialized) return
-        val n = Bell.unseen(this, emptyList(), NewsFeed.items(this), null)
+        val n = Bell.unseen(this, emptyList(), NewsFeed.items(this), Updater.pendingVersion(this))
         bellBadge.text = if (n > 9) "9+" else n.toString()
         bellBadge.visibility = if (n > 0) View.VISIBLE else View.GONE
     }
@@ -1525,6 +1554,7 @@ class MainActivity : Activity() {
         Bell.unseen(this, emptyList(), news, null) // (1.16.1) counted here for its side effect only: the "nothing new" line went (it showed before the feed loaded)
         Bell.markSeen(this, emptyList(), news, null)
         refreshBell()
+        fillBellUpdate()
         val dialog = android.app.Dialog(this)
         val close = ui.iconText("close", Hud.PAPER_2, 18f).apply {
             gravity = Gravity.CENTER

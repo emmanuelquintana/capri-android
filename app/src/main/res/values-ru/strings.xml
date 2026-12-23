@@ -42,6 +42,8 @@
     <string name="update_check_failed">Не удалось проверить (GitHub ответил: %2$s) · v%1$s</string>
     <string name="update_new">Новая: v%1$s (у тебя v%2$s)</string>
     <string name="update_go">Обновить</string>
+    <string name="bell_update_title">Доступно обновление · v%1$s</string>
+    <string name="bell_update_go">К обновлениям</string>
     <string name="update_downloading">Загрузка… %1$d %%</string>
     <string name="update_installing">Подтверди на экране, который покажет Android</string>
     <string name="update_allow">Разреши Капри устанавливать приложения, потом вернись и нажми «Обновить».</string>

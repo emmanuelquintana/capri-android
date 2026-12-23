@@ -42,6 +42,8 @@
     <string name="update_check_failed">Impossibile controllare (GitHub ha risposto: %2$s) · v%1$s</string>
     <string name="update_new">Nuova: v%1$s (hai la v%2$s)</string>
     <string name="update_go">Aggiorna</string>
+    <string name="bell_update_title">Aggiornamento disponibile · v%1$s</string>
+    <string name="bell_update_go">Vai agli aggiornamenti</string>
     <string name="update_downloading">Download… %1$d %%</string>
     <string name="update_installing">Confermalo nella schermata che mostra Android</string>
     <string name="update_allow">Consenti a Capri di installare app, poi torna e tocca Aggiorna.</string>
