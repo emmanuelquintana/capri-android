@@ -568,7 +568,10 @@ class MainActivity : Activity() {
                 FrameLayout.LayoutParams(ui.dpi(24), ui.dpi(24), Gravity.CENTER))
             addView(bellBadge, FrameLayout.LayoutParams(WRAP_CONTENT, ui.dpi(18), Gravity.TOP or Gravity.END))
         }
-        root.addView(bellBtn, FrameLayout.LayoutParams(ui.dpi(44), ui.dpi(44), Gravity.TOP or Gravity.END).apply {
+        // (1.17) three round buttons now (call, search, campanita): a little smaller and closer on narrow screens, so the title keeps its room
+        val fab = ui.dpi(if (resources.configuration.screenWidthDp < 360) 40 else 44)
+        val fabGap = ui.dpi(if (resources.configuration.screenWidthDp < 360) 6 else 8)
+        root.addView(bellBtn, FrameLayout.LayoutParams(fab, fab, Gravity.TOP or Gravity.END).apply {
             topMargin = ui.dpi(8)
             rightMargin = ui.dpi(12)
         })
@@ -582,9 +585,9 @@ class MainActivity : Activity() {
                 FrameLayout.LayoutParams(ui.dpi(22), ui.dpi(22), Gravity.CENTER))
             visibility = View.GONE
         }
-        root.addView(searchFab, FrameLayout.LayoutParams(ui.dpi(44), ui.dpi(44), Gravity.TOP or Gravity.END).apply {
+        root.addView(searchFab, FrameLayout.LayoutParams(fab, fab, Gravity.TOP or Gravity.END).apply {
             topMargin = ui.dpi(8)
-            rightMargin = ui.dpi(12) + ui.dpi(44) + ui.dpi(8) // beside the campanita
+            rightMargin = ui.dpi(12) + fab + fabGap // beside the campanita
         })
         // (1.17, Emma: "un botón para el modo llamada") the call: one tap talks to her out loud, green while it lasts (tap again to hang up)
         callIcon = View(this).apply { background = Ui.Icon("call", Hud.YELLOW) }
@@ -594,9 +597,9 @@ class MainActivity : Activity() {
             addView(callIcon, FrameLayout.LayoutParams(ui.dpi(22), ui.dpi(22), Gravity.CENTER))
             visibility = View.GONE
         }
-        root.addView(callFab, FrameLayout.LayoutParams(ui.dpi(44), ui.dpi(44), Gravity.TOP or Gravity.END).apply {
+        root.addView(callFab, FrameLayout.LayoutParams(fab, fab, Gravity.TOP or Gravity.END).apply {
             topMargin = ui.dpi(8)
-            rightMargin = ui.dpi(12) + (ui.dpi(44) + ui.dpi(8)) * 2 // beside the search
+            rightMargin = ui.dpi(12) + (fab + fabGap) * 2 // beside the search
         })
         paintCallBtn()
         bellPage = buildBellPage()

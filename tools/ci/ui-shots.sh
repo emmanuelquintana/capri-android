@@ -394,6 +394,16 @@ adb shell dumpsys window windows | grep -E "Window #|mFrame=|mAttrs=.*ty=" | gre
 adb shell wm size; adb shell wm density
 adb logcat -d -s capri capri-js chromium | grep -v "regions" | tail -80
 adb logcat -d -s capri | grep -E "keyboard|size|regions" | tail -30
+# (1.17) the chat's header with its three round buttons (call, search, campanita): at this width, then on a narrow screen (320 dp) in German
+# (the longest words), the call button and the title and «Dormida · escríbele para despertarla» must not crowd each other
+adb shell am start -n $PKG/.MainActivity --ei tab 0 >/dev/null
+shot 19-chat-header 3
+adb shell cmd locale set-app-locales $PKG --locales de-DE
+adb shell wm size 640x1138; adb shell wm density 320
+adb shell am start -n $PKG/.MainActivity --ei tab 0 >/dev/null
+shot 19-chat-header-de-narrow 5
+adb shell wm size reset; adb shell wm density reset
+adb shell cmd locale set-app-locales $PKG --locales es-ES
 # her memory: idle on the home screen for a while, then what Android says she uses (PSS, MB)
 adb shell input keyevent KEYCODE_HOME
 sleep 45

@@ -55,7 +55,9 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         val root = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL }
         // her, at the top: face, name, how she is
         // (1.15.0) the right side is the campanita's: the buttons here stop before it
-        val head = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(18), ui.dpi(116), ui.dpi(10)) } // (1.17) clear of the search button and the campanita
+        // (1.17) clear of the call and search buttons and the campanita (three round buttons; a little smaller on narrow screens, see MainActivity)
+        val narrow = a.resources.configuration.screenWidthDp < 360
+        val head = ui.row().apply { setPadding(ui.dpi(if (narrow) 14 else 20), ui.dpi(18), ui.dpi(if (narrow) 150 else 168), ui.dpi(10)) }
         headFace = ImageView(a).apply {
             scaleType = ImageView.ScaleType.CENTER_CROP
             background = Hud.Plate(Hud.INK_2, Hud.YELLOW, Hud.MANE, cut = ui.dp(8f), stroke = ui.dp(1.5f), offset = ui.dp(3f))
@@ -64,13 +66,13 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         }
         // (1.17, Emma: «que no se vea tan cargada») the header is only her: face, name, how she is. The five tools it used to carry
         // (camera, file, history, tutorials, help) live in the «⋯» of the row below; the clip beside the line to write in sends a file
-        head.addView(headFace, LinearLayout.LayoutParams(ui.dpi(52), ui.dpi(52)))
+        head.addView(headFace, LinearLayout.LayoutParams(ui.dpi(if (narrow) 44 else 52), ui.dpi(if (narrow) 44 else 52)))
         head.addView(ui.col().apply {
-            setPadding(ui.dpi(12), 0, 0, 0)
-            minimumWidth = ui.dpi(96)
-            addView(ui.text("CAPRI", 26f, Hud.YELLOW, ui.head).apply { letterSpacing = 0.06f; includeFontPadding = false; setSingleLine(true) })
+            setPadding(ui.dpi(if (narrow) 8 else 12), 0, 0, 0)
+            minimumWidth = ui.dpi(if (narrow) 80 else 96)
+            addView(ui.text("CAPRI", if (narrow) 22f else 26f, Hud.YELLOW, ui.head).apply { letterSpacing = 0.06f; includeFontPadding = false; setSingleLine(true) })
             statusLine = ui.text("", 11f, Hud.GREEN, ui.mono).apply {
-                letterSpacing = 0.1f; maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END
+                letterSpacing = if (narrow) 0.04f else 0.1f; maxLines = 3; ellipsize = android.text.TextUtils.TruncateAt.END
             }
             addView(statusLine)
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
@@ -816,6 +818,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         Conversations.autoName(a, Conversations.active(a), text)
         showConv()
         val wasOn = CapriService.running
+        if (!wasOn) Overlay.quietIntro = true // (1.17) she wakes at her normal size, not the huge intro over the messages
         waiting = AppChat.ask(a, text)
         typingBubble = bubble("•", false, "thinking").also { it.post(dots) }
         if (!wasOn) bubble(a.getString(R.string.chat_waking), false, "wide").alpha = 0.7f
