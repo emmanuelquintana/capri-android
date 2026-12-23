@@ -24,6 +24,7 @@ import { lookupAsk } from './lookup.js'; // (1.17.0) «busca en Wikipedia…»: 
 import { quick } from './utility-core.js'; // (1.17.0) cuentas, conversiones, dado y moneda al momento
 import { slowAsk } from './slow.js'; // (1.17.0) «¿por qué va lenta mi compu / mi celular?»
 import { docAsk } from './docsum.js'; // (1.17.0) «resume el último PDF que bajé» (PC)
+import './selection.js'; // (1.17.0) texto seleccionado en cualquier programa: corregir, traducir, resumir, contestar
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
 import { parseMessage } from './phone-act-core.js';

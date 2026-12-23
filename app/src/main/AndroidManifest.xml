@@ -178,6 +178,21 @@
                 <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
+        <!-- (1.17.0) Select text in any app → Capri: fix, translate, summarize or answer it (ProcessTextActivity.kt; no permission) -->
+        <activity
+            android:name=".ProcessTextActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:label="Capri"
+            android:icon="@mipmap/ic_launcher"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
         <receiver
             android:name=".LinkCopyReceiver"
             android:exported="false" />
