@@ -138,6 +138,7 @@ internal object AudioRoutes {
 
     /** Her streamed voice (Fish, ElevenLabs, local neural) goes where it was asked to; "auto" leaves it to Android. */
     fun preferOutput(track: AudioTrack) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
         val d = runCatching { outputDevice() }.getOrNull() ?: return
         if (!runCatching { track.setPreferredDevice(d) }.getOrDefault(false)) Diag.add("W", "voice: output device unavailable; using system route")
     }

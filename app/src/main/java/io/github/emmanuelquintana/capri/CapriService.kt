@@ -1,7 +1,6 @@
 package io.github.emmanuelquintana.capri
 
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
@@ -397,10 +396,10 @@ class CapriService : Service() {
 
     private fun createChannel() {
         val nm = getSystemService(NotificationManager::class.java)!!
-        val ch = NotificationChannel(CHANNEL, getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW)
-        ch.description = getString(R.string.channel_desc)
-        ch.setShowBadge(false)
-        nm.createNotificationChannel(ch)
+        Compat.channel(nm, CHANNEL, getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW) {
+            description = getString(R.string.channel_desc)
+            setShowBadge(false)
+        }
     }
 
     /** (1.13.0, community: "la app se cierra sola") Android may refuse a foreground start (a restart from the background,
@@ -430,7 +429,7 @@ class CapriService : Service() {
             }
         } else if ((mic || cast != 0) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             startForeground(NOTIFICATION_ID, n, (if (mic) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0) or cast)
-        } else if (cast != 0) {
+        } else if (cast != 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(NOTIFICATION_ID, n, cast)
         } else {
             startForeground(NOTIFICATION_ID, n)
@@ -511,7 +510,7 @@ class CapriService : Service() {
 
     private fun buildNotification(): Notification {
         val said = wink?.takeIf { visible }
-        return Notification.Builder(this, CHANNEL)
+        return Compat.builder(this, CHANNEL, NotificationManager.IMPORTANCE_LOW)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(if (said != null) "Capri" else getString(R.string.notify_title))
             .setContentText(said ?: if (visible) getString(R.string.notify_text) else getString(R.string.notify_text_hidden))
@@ -577,7 +576,7 @@ class CapriService : Service() {
 
         /** (1.16) [auto]: the start wasn't asked for by you (an alarm, a message in the app's Chat): she isn't «wanted» by it. */
         fun start(context: Context, action: String? = null, auto: Boolean = false) {
-            context.startForegroundService(Intent(context, CapriService::class.java).setAction(action).putExtra(EXTRA_AUTO, auto))
+            Compat.startForeground(context, Intent(context, CapriService::class.java).setAction(action).putExtra(EXTRA_AUTO, auto))
         }
 
         fun send(context: Context, action: String) {

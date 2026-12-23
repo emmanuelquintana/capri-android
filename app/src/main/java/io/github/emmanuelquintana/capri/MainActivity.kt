@@ -6752,7 +6752,7 @@ class MainActivity : Activity() {
     private fun update() {
         val r = release ?: return
         if (downloading || Updater.downloading) return
-        if (!packageManager.canRequestPackageInstalls()) {
+        if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
             Toast.makeText(this, R.string.update_allow, Toast.LENGTH_LONG).show()
             startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
             return

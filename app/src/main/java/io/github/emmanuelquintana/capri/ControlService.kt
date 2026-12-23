@@ -153,8 +153,8 @@ class ControlService : AccessibilityService() {
         for (n in all) {
             if (items.length() >= 60) break
             if (!n.isVisibleToUser || n.isPassword) continue
-            val raw = listOfNotNull(n.text, n.contentDescription, n.hintText).joinToString(" ").trim()
-            val editable = n.isEditable
+            val raw = listOfNotNull(n.text, n.contentDescription, Compat.hintText(n)).joinToString(" ").trim()
+            val editable = Compat.isEditable(n)
             if (raw.isEmpty() && !editable) continue
             val text = raw.take(60)
             if (!seen.add("$text|$editable")) continue
@@ -211,7 +211,7 @@ class ControlService : AccessibilityService() {
     }
 
     /** What a control says, as tap() and send() compare it: its text, its description and its hint, plain. */
-    private fun label(n: AccessibilityNodeInfo) = plain(listOfNotNull(n.text, n.contentDescription, n.hintText).joinToString(" "))
+    private fun label(n: AccessibilityNodeInfo) = plain(listOfNotNull(n.text, n.contentDescription, Compat.hintText(n)).joinToString(" "))
 
     /** The control itself, or the clickable one it sits in (null when nothing there can be pressed). */
     private fun clickableOf(node: AccessibilityNodeInfo): AccessibilityNodeInfo? {
@@ -249,8 +249,8 @@ class ControlService : AccessibilityService() {
     private fun type(root: AccessibilityNodeInfo, text: String) {
         if (text.isEmpty()) return miss("nothing")
         val all = mutableListOf<AccessibilityNodeInfo>().also { walk(root, it) }
-        val field = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.takeIf { it.isEditable }
-            ?: all.firstOrNull { it.isEditable && it.isVisibleToUser }
+        val field = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.takeIf { Compat.isEditable(it) }
+            ?: all.firstOrNull { Compat.isEditable(it) && it.isVisibleToUser }
             ?: return miss("noField")
         if (field.isPassword) return miss("password")
         val before = field.text?.toString().orEmpty().takeUnless { Build.VERSION.SDK_INT >= 26 && field.isShowingHintText }.orEmpty()

@@ -420,7 +420,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
 
     private fun baseParams(w: Int, h: Int) = WindowManager.LayoutParams(
         w, h,
-        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+        Compat.overlayType(),
         WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
             WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED or

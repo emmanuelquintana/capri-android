@@ -36,9 +36,9 @@ import android.widget.TextView
  * (typed out letter by letter, glitched in).
  */
 class Ui(private val a: Activity) {
-    val head: Typeface = a.resources.getFont(R.font.chakrapetch_bold)
-    val body: Typeface = a.resources.getFont(R.font.chakrapetch_semibold)
-    val mono: Typeface = a.resources.getFont(R.font.jetbrains_mono)
+    val head: Typeface = Compat.font(a, R.font.chakrapetch_bold, Typeface.DEFAULT_BOLD)
+    val body: Typeface = Compat.font(a, R.font.chakrapetch_semibold, Typeface.DEFAULT)
+    val mono: Typeface = Compat.font(a, R.font.jetbrains_mono, Typeface.MONOSPACE)
     private val density = a.resources.displayMetrics.density
     private val main = Handler(Looper.getMainLooper())
 

@@ -13,7 +13,6 @@ import android.hardware.SensorManager
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.media.AudioAttributes
-import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
@@ -840,7 +839,7 @@ class Ears(private val service: CapriService) {
     private var sayId = ""
     private var said = 0
     private var clipPlayer: CapriVoiceClipPlayer? = null
-    private var focus: AudioFocusRequest? = null
+    private var focus: Compat.Focus? = null
 
     private var sayKind = ""
 
@@ -857,21 +856,19 @@ class Ears(private val service: CapriService) {
     private fun takeFocus(): Boolean {
         val audio = service.getSystemService(AudioManager::class.java) ?: return true
         dropFocus() // (1.13.4) never leave an earlier request hanging: others would stay lowered
-        val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)/* (1.12.0, Emma: "en las grabaciones no se escucha") the assistant usage is left out of screen recordings */
-                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
-            .setOnAudioFocusChangeListener({ change ->
+        val req = Compat.Focus(audio, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK,
+            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)/* (1.12.0, Emma: "en las grabaciones no se escucha") the assistant usage is left out of screen recordings */
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(), main, AudioManager.OnAudioFocusChangeListener { change ->
                 if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) hushVoice()
-            }, main)
-            .build()
+            })
         focus = req
-        return audio.requestAudioFocus(req) != AudioManager.AUDIOFOCUS_REQUEST_FAILED
+        return req.request() != AudioManager.AUDIOFOCUS_REQUEST_FAILED
     }
 
     private fun dropFocus() {
         val req = focus ?: return
         focus = null
-        service.getSystemService(AudioManager::class.java)?.abandonAudioFocusRequest(req)
+        req.abandon()
     }
 
     /** Whatever she's saying stops now (a newer answer, you asked, her page closed it). */

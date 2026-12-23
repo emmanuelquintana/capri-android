@@ -103,6 +103,23 @@ jobs:
           [ -n "$KEY_PASSWORD_SECRET" ] && export CAPRI_KEYSTORE_PASSWORD="$KEY_PASSWORD_SECRET" CAPRI_KEY_ALIAS="$KEY_ALIAS_SECRET" CAPRI_KEY_PASSWORD="$KEY_PASS_SECRET"
           ./gradlew --no-daemon assembleGithubRelease lintGithubRelease bundlePlayRelease
 
+      # Android 7 (API 24) no tiene las APIs nuevas: cada una tiene que ir tras una comprobación de Build.VERSION.SDK_INT.
+      # Lint (NewApi) las marca como Error; el build no se para por eso, aquí sí: se listan y se falla el job.
+      - name: "Lint: APIs que Android 7 no tiene (sin comprobar la versión)"
+        run: |
+          r=app/build/reports/lint-results-githubRelease.xml
+          [ -f "$r" ] || { echo "::error::no hay informe de lint ($r)"; exit 1; }
+          awk '
+            /<issue /  { keep = ($0 ~ /id="(NewApi|InlinedApi)"/ && $0 ~ /severity="(Error|Fatal)"/)
+                         if (keep) { m = $0; sub(/.*message="/, "", m); sub(/".*/, "", m); print "- " m } }
+            keep && /<location / { f = $0; sub(/.*file="/, "", f); sub(/".*/, "", f)
+                                   l = $0; sub(/.*line="/, "", l); sub(/".*/, "", l); print "  " f ":" l }
+          ' "$r" > lint-newapi.txt
+          n=$(grep -c '^- ' lint-newapi.txt || true)
+          { echo "### Lint: APIs que Android 7 no tiene ($n)"; echo '```'; cat lint-newapi.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat lint-newapi.txt
+          [ "$n" -eq 0 ] || { echo "::error::$n uso(s) de APIs nuevas sin comprobar la versión (NewApi): ver el resumen"; exit 1; }
+
       - name: La versión de Play sin lo que la tienda no permite
         run: |
           m=$(find app/build/intermediates -path '*playRelease*' -name AndroidManifest.xml | grep -i merged | head -1)

@@ -1,7 +1,6 @@
 package io.github.emmanuelquintana.capri
 
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -370,11 +369,11 @@ object Updater {
 
     private fun notifyNew(context: Context, release: Release) {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.update_channel), NotificationManager.IMPORTANCE_DEFAULT))
+        Compat.channel(nm, CHANNEL, context.getString(R.string.update_channel), NotificationManager.IMPORTANCE_DEFAULT)
         // a tap: the app, straight into the update
         val open = PendingIntent.getActivity(context, 10, Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_UPDATE, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val n = Notification.Builder(context, CHANNEL)
+        val n = Compat.builder(context, CHANNEL, NotificationManager.IMPORTANCE_DEFAULT)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(context.getString(R.string.update_title, release.version))
             .setContentText(release.notes.lineSequence().firstOrNull()?.removePrefix("• ") ?: context.getString(R.string.update_text))
