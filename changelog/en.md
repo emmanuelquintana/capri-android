@@ -8,6 +8,9 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Permissions that never go silent:** if you already refused the microphone or notifications twice, the “Grant” button takes you to Capri's settings; and her recorded phrases retry on their own if there was no internet at the start.
 - **Pick your microphone:** in Settings › Capri's ears you now see the connected microphones (headset, USB, Bluetooth) and pick one. If it's gone, she uses the automatic one.
 - **Better performance on powerful phones:** Capri no longer switches on “Light mode” by mistake on phones with many cores, and changing the microphone in Settings now applies right away.
+- **Looks it up and tells you:** "look up the Eiffel Tower on Wikipedia" or "research photosynthesis" and Capri reads you the answer, with its source, instead of opening the browser.
+- **Open your folders:** "open my downloads", "my photos" or "my files" opens them right away, on the phone and the PC.
+- **Quick math and conversions:** "what is 15% of 340", "12 times 8", "convert 10 miles to kilometers", "roll a die" or "flip a coin", no AI and no connection. Your daily brief now also counts upcoming charges and open habits.
 - **Setup guides with voice:** step by step for AI, voice, permissions, music and your account.
 - **When you start, Capri explains how to add your AI key and your Fish key (both optional) to give her a voice:** step by step, read aloud, and you can skip it.
 - **“Where did I leave…?”:** tell her “I put my passport in the drawer” or “I left my keys in the blue bag” and months later ask “where did I put my passport?”. It is kept only on your phone, never sent to any AI or to your account, and while the lock is on she won’t answer until you open the app. Say “what did I put away” for the list, “forget where I put my passport” to remove one; she never saves passwords or numbers. You can also see and edit it in My Capri › Where I left things.
