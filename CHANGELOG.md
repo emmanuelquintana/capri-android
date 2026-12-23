@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Explícame este error:** ante un mensaje de error en pantalla, di «explícame este error» y Capri lo mira (te pregunta primero) y te dice qué significa y cómo arreglarlo.
 - **Guías de configuración con voz:** paso a paso para IA, voz, permisos, música y cuenta.
 - **Al empezar, Capri te explica cómo poner tu clave de IA y la de Fish (opcionales) para darle voz:** paso a paso, con su voz, y puedes saltarlo.
 - **«¿Dónde dejé…?»:** dile «guardé el pasaporte en el cajón» o «dejé las llaves en la bolsa azul» y meses después pregúntale «¿dónde dejé el pasaporte?». Lo apunta solo en tu teléfono, no lo manda a ninguna IA ni a tu cuenta, y con el bloqueo activado no responde hasta que lo abras. Di «qué cosas guardé» para ver la lista, «olvida dónde dejé el pasaporte» para quitar una, y no anota contraseñas ni números. También la ves y la editas en Mi Capri › Dónde dejé mis cosas.
