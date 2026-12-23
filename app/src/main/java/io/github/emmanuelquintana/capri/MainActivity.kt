@@ -3284,7 +3284,7 @@ class MainActivity : Activity() {
             addView(secHead(getString(R.string.ears_route)), ui.block(16))
             addView(ui.text(getString(R.string.ears_route_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choiceText(listOf(getString(R.string.ears_route_auto) to "auto", getString(R.string.ears_route_phone) to "phone", getString(R.string.ears_route_headset) to "headset"),
-                { AudioRoutes.route(this@MainActivity) }, { a, b -> a == b }) { AudioRoutes.setRoute(this@MainActivity, it); CapriService.current?.ears?.update() }, ui.block(6))
+                { AudioRoutes.route(this@MainActivity) }, { a, b -> a == b }) { AudioRoutes.setRoute(this@MainActivity, it); CapriService.current?.ears?.update(); CapriService.current?.ears?.restartPassive() }, ui.block(6))
             // (1.13.0, Emma: "la salida también") where her voice comes out: automatic, the phone's speaker, or the headphones
             addView(secHead(getString(R.string.out_route)), ui.block(16))
             addView(ui.text(getString(R.string.out_route_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))

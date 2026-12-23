@@ -25,12 +25,27 @@ object Perf {
         else -> modest(context)
     }
 
+    /**
+     * The phone's real core count. availableProcessors() follows the process's CPU affinity: while Android keeps her in the
+     * background it can be limited to the 4 little cores, and a flagship (8 cores) then looked «modest», so «Modo ligero»
+     * turned on by itself after two system closes. /sys/.../possible lists every core whatever the process may use.
+     */
+    fun cores(): Int {
+        val seen = Runtime.getRuntime().availableProcessors()
+        val all = runCatching {
+            java.io.File("/sys/devices/system/cpu/possible").readText().trim().split(',').sumOf { part ->
+                val r = part.split('-'); if (r.size == 2) r[1].toInt() - r[0].toInt() + 1 else 1
+            }
+        }.getOrDefault(0)
+        return maxOf(seen, all)
+    }
+
     /** A phone that does better with less: little memory, Android 8, (1.12.0) a 32-bit-only phone or 4 cores or fewer. */
     fun modest(context: Context): Boolean = modest ?: run {
         val am = context.getSystemService(ActivityManager::class.java)
         val mem = ActivityManager.MemoryInfo().also { am?.getMemoryInfo(it) }
         val low = am?.isLowRamDevice == true || (mem.totalMem in 1 until LOW_RAM) || Build.VERSION.SDK_INT < Build.VERSION_CODES.P ||
-            Build.SUPPORTED_64_BIT_ABIS.isEmpty() || Runtime.getRuntime().availableProcessors() <= 4
+            Build.SUPPORTED_64_BIT_ABIS.isEmpty() || cores() <= 4
         modest = low
         low
     }
@@ -41,7 +56,7 @@ object Perf {
         val am = context.getSystemService(ActivityManager::class.java)
         val mem = ActivityManager.MemoryInfo().also { am?.getMemoryInfo(it) }
         return am?.isLowRamDevice == true || (mem.totalMem in 1 until 2_200_000_000L) ||
-            (Build.SUPPORTED_64_BIT_ABIS.isEmpty() && Runtime.getRuntime().availableProcessors() <= 4)
+            (Build.SUPPORTED_64_BIT_ABIS.isEmpty() && cores() <= 4)
     }
 
     /**

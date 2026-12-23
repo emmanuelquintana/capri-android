@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Prestazioni migliori sui telefoni potenti:** Capri non attiva più per errore la «Modalità leggera» sui telefoni con molti core, e cambiare microfono nelle Impostazioni vale subito.
 - **Guide di configurazione con la voce:** passo dopo passo per IA, voce, permessi, musica e account.
 - **All’avvio, Capri ti spiega come inserire la tua chiave IA e quella di Fish (opzionali) per darle una voce:** passo dopo passo, letto ad alta voce, e puoi saltarlo.
 - **«Dove ho lasciato…?»:** dille «ho messo il passaporto nel cassetto» e mesi dopo chiedi «dove ho messo il passaporto?». Resta solo sul tuo telefono, mai inviato a un’IA né al tuo account, e con il blocco attivo risponde solo dopo che apri l’app. «Cosa ho riposto» mostra l’elenco, «dimentica dove ho messo il passaporto» ne toglie uno; non salva mai password né numeri. Puoi anche vederlo e modificarlo in Il mio Capri › Dove ho lasciato le cose.
