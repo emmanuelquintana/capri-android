@@ -93,7 +93,9 @@ tap "con una clave"
 shot 06-ai-key 2
 tap "ollama"
 shot 07-ai-pc 2
-tap "gratis"
+tap "sin cuenta"
+tap "siguiente"
+shot 07b-voice 3
 tap "siguiente"
 shot 08-perms 5
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
