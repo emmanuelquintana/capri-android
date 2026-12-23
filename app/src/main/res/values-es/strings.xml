@@ -1487,4 +1487,11 @@
     <string name="selftest_some_one">Hay 1 cosa por revisar.</string>
     <string name="selftest_r_mic_busy">otra cosa tiene el micrófono (una llamada, el coche o una canción): inténtalo en un momento.</string>
     <string name="selftest_r_mic_perm">falta el permiso del micrófono: dáselo en Ajustes del teléfono.</string>
+    <string name="chat_call_btn">Llamar a Capri</string>
+    <string name="chat_call_hang">Colgar</string>
+    <string name="chat_in_call">En llamada</string>
+    <string name="chat_call_voice_on">Encendí su voz para la llamada.</string>
+    <string name="chat_call_starting">Encendiendo a Capri para la llamada…</string>
+    <string name="chat_hide_title">Sin Capri en el chat</string>
+    <string name="chat_hide_how">Mientras usas el chat ella no aparece en pantalla (ni sentada junto a la caja de texto ni a pantalla completa). Te contesta por escrito, y con voz si la tienes activada. Fuera del chat sigue igual.</string>
 </resources>

@@ -768,6 +768,17 @@ class Ui(private val a: Activity) {
                     path.arcTo(RectF(10f, 18f, 14f, 22f), 180f, -180f, false)
                     c.drawPath(path, p)
                 }
+                "call" -> { // (1.17) her call button: a handset
+                    path.reset()
+                    path.moveTo(5f, 4f); path.lineTo(8.5f, 4f); path.lineTo(10.1f, 8f); path.lineTo(7.9f, 9.4f)
+                    path.cubicTo(9.3f, 12.3f, 11.7f, 14.7f, 14.6f, 16.1f)
+                    path.lineTo(16f, 13.9f); path.lineTo(20f, 15.5f); path.lineTo(20f, 19f)
+                    path.cubicTo(20f, 20.1f, 19.1f, 21f, 18f, 21f)
+                    path.cubicTo(9.7f, 21f, 3f, 14.3f, 3f, 6f)
+                    path.cubicTo(3f, 4.9f, 3.9f, 4f, 5f, 4f)
+                    path.close()
+                    c.drawPath(path, p)
+                }
             }
             c.restore()
         }

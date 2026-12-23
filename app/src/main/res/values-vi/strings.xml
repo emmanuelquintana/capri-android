@@ -1462,4 +1462,11 @@
     <string name="selftest_some_one">Có 1 điều cần kiểm tra.</string>
     <string name="selftest_r_mic_busy">có thứ khác đang dùng micro (cuộc gọi, xe hoặc một bài hát): thử lại sau một lát.</string>
     <string name="selftest_r_mic_perm">thiếu quyền micro: hãy cấp trong Cài đặt của điện thoại.</string>
+    <string name="chat_call_btn">Gọi cho Capri</string>
+    <string name="chat_call_hang">Cúp máy</string>
+    <string name="chat_in_call">Đang gọi</string>
+    <string name="chat_call_voice_on">Đã bật giọng nói của cô ấy cho cuộc gọi.</string>
+    <string name="chat_call_starting">Đang bật Capri cho cuộc gọi…</string>
+    <string name="chat_hide_title">Không có Capri trong chat</string>
+    <string name="chat_hide_how">Khi bạn dùng chat, cô ấy không hiện trên màn hình (không ngồi cạnh ô nhập, không toàn màn hình). Cô ấy vẫn trả lời bằng chữ, và bằng giọng nói nếu đã bật. Ngoài chat mọi thứ vẫn như cũ.</string>
 </resources>

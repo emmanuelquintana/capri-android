@@ -169,7 +169,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         // shown from the start: a hidden WebView gets no animation frames, and her page waits on them
         wm.addView(web, p)
         watchKeyboard(web)
-        web.loadUrl("https://$HOST/capri/src/renderer/index.html")
+        web.loadUrl("https://$HOST/capri/src/renderer/index.html" + if (quietIntro) "?quiet=1" else "")
         // (1.9.0) her page never came up (stuck on start): once more, fresh
         up = false
         val page = web
@@ -195,6 +195,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
 
     fun ready() {
         up = true
+        quietIntro = false
         aliveAt = System.currentTimeMillis()
         main.removeCallbacks(heartbeat)
         main.postDelayed(heartbeat, 10_000)
@@ -202,6 +203,8 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         // (1.12.0, Emma's screenshot: her, glitching, over Conecta 4) a fresh page (hers crashed or stopped
         // answering) came up shown, even while she was stepping aside for a game or a bank: it goes too,
         // once it's up (a hidden page gets no frames to come up with)
+        // (1.17) her chat with «Sin Capri en el chat» on: a page that comes up while it's in front stays out of sight too
+        if (chatShy) shy(true, "chat")
         main.post { if (shyNow) webView?.visibility = View.GONE }
     }
 
@@ -582,6 +585,12 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
     }
 
     companion object {
+        /** (1.17) The app's Chat tab is in front with «Sin Capri en el chat» on (MainActivity.syncChatShy). */
+        @Volatile var chatShy = false
+
+        /** (1.17) She starts because you wrote to her in the app's chat: no giant intro over your messages (the page gets ?quiet=1). */
+        @Volatile var quietIntro = false
+
         /** (1.12.2) her page's scale on a DeX monitor (her own Tamaño setting still applies on top). */
         private const val DEX_ZOOM = 0.6
 

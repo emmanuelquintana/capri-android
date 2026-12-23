@@ -282,6 +282,8 @@ class MainActivity : Activity() {
     private var lastFun = TAB_MUSIC // (1.17) the last of Ocio's two screens (Música, Juegos)
     private lateinit var sectionBar: LinearLayout // (1.17) the section switch under the search
     private lateinit var searchFab: FrameLayout // (1.17) the round search button of her chat
+    private lateinit var callFab: FrameLayout // (1.17) the call button of her chat, beside the search
+    private lateinit var callIcon: View
 
     // (1.11.0) the two screens of Ajustes, over the tabs, with their way back
     private lateinit var personal: View
@@ -566,7 +568,10 @@ class MainActivity : Activity() {
                 FrameLayout.LayoutParams(ui.dpi(24), ui.dpi(24), Gravity.CENTER))
             addView(bellBadge, FrameLayout.LayoutParams(WRAP_CONTENT, ui.dpi(18), Gravity.TOP or Gravity.END))
         }
-        root.addView(bellBtn, FrameLayout.LayoutParams(ui.dpi(44), ui.dpi(44), Gravity.TOP or Gravity.END).apply {
+        // (1.17) three round buttons now (call, search, campanita): a little smaller and closer on narrow screens, so the title keeps its room
+        val fab = ui.dpi(if (resources.configuration.screenWidthDp < 360) 40 else 44)
+        val fabGap = ui.dpi(if (resources.configuration.screenWidthDp < 360) 6 else 8)
+        root.addView(bellBtn, FrameLayout.LayoutParams(fab, fab, Gravity.TOP or Gravity.END).apply {
             topMargin = ui.dpi(8)
             rightMargin = ui.dpi(12)
         })
@@ -580,10 +585,23 @@ class MainActivity : Activity() {
                 FrameLayout.LayoutParams(ui.dpi(22), ui.dpi(22), Gravity.CENTER))
             visibility = View.GONE
         }
-        root.addView(searchFab, FrameLayout.LayoutParams(ui.dpi(44), ui.dpi(44), Gravity.TOP or Gravity.END).apply {
+        root.addView(searchFab, FrameLayout.LayoutParams(fab, fab, Gravity.TOP or Gravity.END).apply {
             topMargin = ui.dpi(8)
-            rightMargin = ui.dpi(12) + ui.dpi(44) + ui.dpi(8) // beside the campanita
+            rightMargin = ui.dpi(12) + fab + fabGap // beside the campanita
         })
+        // (1.17, Emma: "un botón para el modo llamada") the call: one tap talks to her out loud, green while it lasts (tap again to hang up)
+        callIcon = View(this).apply { background = Ui.Icon("call", Hud.YELLOW) }
+        callFab = FrameLayout(this).apply {
+            isClickable = true
+            setOnClickListener { callFromHeader() }
+            addView(callIcon, FrameLayout.LayoutParams(ui.dpi(22), ui.dpi(22), Gravity.CENTER))
+            visibility = View.GONE
+        }
+        root.addView(callFab, FrameLayout.LayoutParams(fab, fab, Gravity.TOP or Gravity.END).apply {
+            topMargin = ui.dpi(8)
+            rightMargin = ui.dpi(12) + (fab + fabGap) * 2 // beside the search
+        })
+        paintCallBtn()
         bellPage = buildBellPage()
         refreshBell()
         shell = root
@@ -619,6 +637,8 @@ class MainActivity : Activity() {
             bellBtn.requestLayout()
             (searchFab.layoutParams as FrameLayout.LayoutParams).topMargin = top + ui.dpi(8) // (1.17) the search button beside it
             searchFab.requestLayout()
+            (callFab.layoutParams as FrameLayout.LayoutParams).topMargin = top + ui.dpi(8) // (1.17) and the call button
+            callFab.requestLayout()
             // (1.11.0) the keyboard up (writing to her): the pill bar steps aside, her chat sits right on it
             val typing = bottom > ui.dpi(160)
             if (top > 0 || bottom > 0) insetsSeen = true
@@ -658,7 +678,12 @@ class MainActivity : Activity() {
     }
 
     // a tab to open on ("tab", 0..4): the emulator's screenshots ask for one
-    private fun tabAsked(intent: Intent?) = intent?.getIntExtra(EXTRA_TAB, -1)?.takeIf { it in 0 until TABS }
+    private fun tabAsked(intent: Intent?): Int? {
+        // (1.17) the emulator's screenshots of «Sin Capri en el chat»: `--ez chatHide true|false`, only in a debug build
+        if (intent?.hasExtra("chatHide") == true && applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0)
+            CapriSettings.set(this, "chatHide", intent.getBooleanExtra("chatHide", false))
+        return intent?.getIntExtra(EXTRA_TAB, -1)?.takeIf { it in 0 until TABS }
+    }
 
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
         if (event.action == android.view.KeyEvent.ACTION_DOWN && event.isCtrlPressed && !event.isAltPressed &&
@@ -688,6 +713,8 @@ class MainActivity : Activity() {
         current = i
         searchBar.visibility = if (i == TAB_CHAT || i == TAB_MUSIC) View.GONE else View.VISIBLE // (her chat and the player need the room)
         searchFab.visibility = if (i == TAB_CHAT) View.VISIBLE else View.GONE // (1.17) her chat has the round search button instead
+        callFab.visibility = searchFab.visibility // (1.17) and the call button
+        syncChatShy()
         hideKeyboard()
         for ((j, t) in tabs.withIndex()) {
             t.page.visibility = if (i == j) View.VISIBLE else View.GONE
@@ -950,6 +977,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         inFront = true
+        if (::callFab.isInitialized) { paintCallBtn(); syncChatShy() }
         // (1.12.2) the language changed while you were away (her own menu): the app in it now
         if (madeIn != null && Lang.get(this) != madeIn) { recreate(); return }
         if (!::ui.isInitialized) return
@@ -972,6 +1000,7 @@ class MainActivity : Activity() {
     override fun onPause() {
         super.onPause()
         inFront = false
+        syncChatShy() // (1.17) out of the app she's back
         endChatSession()
         ticker.removeCallbacks(tick)
         // (1.12.0) your classes, games, sleep… saved to your account too (only what changed goes up, a little later)
@@ -1068,6 +1097,56 @@ class MainActivity : Activity() {
             }
         }
     }
+    /**
+     * (1.17, Emma) The call button of her chat. Whatever is missing, it helps instead of failing: her voice off turns on
+     * (a call is spoken), her service off starts (when Android lets her draw), the microphone is asked right there.
+     * Tapped again while it lasts, it hangs up.
+     */
+    private fun callFromHeader() {
+        if (Ears.conversation) { toggleChatSession(); paintCallBtn(); return }
+        if (!Store(this).configFlag("speak", true)) {
+            CapriSettings.set(this, "speak", true)
+            Toast.makeText(this, R.string.chat_call_voice_on, Toast.LENGTH_SHORT).show()
+        }
+        if (!CapriService.running) {
+            if (!Settings.canDrawOverlays(this)) {
+                Toast.makeText(this, R.string.ob_need_overlay, Toast.LENGTH_LONG).show()
+                Vendor.overlay(this)
+                return
+            }
+            Toast.makeText(this, R.string.chat_call_starting, Toast.LENGTH_SHORT).show()
+            CapriService.start(this)
+            shell.postDelayed({
+                if (CapriService.running) toggleChatSession() else Toast.makeText(this, R.string.chat_voice_start_capri, Toast.LENGTH_LONG).show()
+                paintCallBtn()
+            }, 2000)
+            return
+        }
+        toggleChatSession()
+        callFab.postDelayed({ paintCallBtn() }, 400)
+    }
+
+    /** (1.17) The call button: yellow outline at rest, a green plate while in the call (the chat's line says «En llamada» too). */
+    fun paintCallBtn() {
+        if (!::callFab.isInitialized) return
+        val live = Ears.conversation
+        callFab.background = if (live) Ui.Pill(Hud.GREEN, Hud.GREEN, ui.dp(1.5f))
+            else Ui.Pill(Hud.INK, Hud.YELLOW, ui.dp(1.5f))
+        (callIcon.background as? Ui.Icon)?.color = if (live) Hud.INK else Hud.YELLOW
+        callIcon.invalidate()
+        callFab.contentDescription = getString(if (live) R.string.chat_call_hang else R.string.chat_call_btn)
+    }
+
+    /**
+     * (1.17, Emma: "que no aparezca el avatar mientras usamos el chat") with the switch on, her window steps aside while
+     * the Chat tab is in front (she goes on answering, in writing and with her voice); anywhere else she's as ever.
+     */
+    fun syncChatShy() {
+        val want = inFront && current == TAB_CHAT && Store(this).configFlag("chatHide", false)
+        Overlay.chatShy = want
+        CapriService.current?.overlay?.shy(want, "chat")
+    }
+
     /** (1.14.0) She wanted to call someone by name and can't see your contacts yet: Android's prompt, here. */
     private fun askContactsIfWanted(i: Intent?) {
         if (i?.getBooleanExtra(EXTRA_ASK_CONTACTS, false) != true) return
@@ -2996,6 +3075,17 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.call_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choiceText(listOf(getString(R.string.call_off) to "off", getString(R.string.call_hide) to "hide", getString(R.string.call_eyes) to "eyes"),
                 { Store(this@MainActivity).configString("callOnly") ?: "off" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "callOnly", it) }, ui.block(6))
+            // (1.17, Emma) no avatar over her chat: a switch
+            addView(ui.row().apply {
+                minimumHeight = ui.dpi(48)
+                addView(ui.text(getString(R.string.chat_hide_title), 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(switchRow(true, false, { Store(this@MainActivity).configFlag("chatHide", false) }) { on ->
+                    CapriSettings.set(this@MainActivity, "chatHide", on)
+                    syncChatShy()
+                    if (::chat.isInitialized) chat.applyHide()
+                }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            }, ui.block(14))
+            addView(ui.text(getString(R.string.chat_hide_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(0))
             // her music card: always while a song plays, a while after each change, or never
             addView(ui.text(getString(R.string.settings_music), 14f, Hud.PAPER, ui.head), ui.block(14))
             addView(choice(listOf(R.string.music_always to "always", R.string.music_while to "while", R.string.music_off to "off"),
@@ -5309,12 +5399,14 @@ class MainActivity : Activity() {
         // (1.17) on her chat (and the player) the bar goes away again, and her chat gets its round button back
         if (current == TAB_CHAT || current == TAB_MUSIC) searchBar.visibility = View.GONE
         searchFab.visibility = if (current == TAB_CHAT) View.VISIBLE else View.GONE
+        callFab.visibility = searchFab.visibility
     }
 
     /** (1.17) The round search button of her chat: the search bar comes down and takes the keyboard. */
     private fun openSearchFromChat() {
         searchBar.visibility = View.VISIBLE
         searchFab.visibility = View.GONE
+        callFab.visibility = View.GONE
         searchField.requestFocus()
         val imm = getSystemService(InputMethodManager::class.java)
         imm?.showSoftInput(searchField, InputMethodManager.SHOW_IMPLICIT)

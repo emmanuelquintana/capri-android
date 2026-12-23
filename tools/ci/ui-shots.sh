@@ -73,6 +73,8 @@ shot() {
     exit 3
   fi
   adb exec-out screencap -p > "shots/$1.png"
+  # (1.17) an empty file (the screen was changing): once more, up to three times
+  for _ in 1 2 3; do [ -s "shots/$1.png" ] && break; sleep 2; adb exec-out screencap -p > "shots/$1.png"; done
   convert "shots/$1.png" -resize 400x "shots/$1.small.png" 2>/dev/null || cp "shots/$1.png" "shots/$1.small.png"
   echo "===SHOT $1==="; base64 -w0 "shots/$1.small.png"; echo; echo "===END $1==="
 }
@@ -394,6 +396,26 @@ adb shell dumpsys window windows | grep -E "Window #|mFrame=|mAttrs=.*ty=" | gre
 adb shell wm size; adb shell wm density
 adb logcat -d -s capri capri-js chromium | grep -v "regions" | tail -80
 adb logcat -d -s capri | grep -E "keyboard|size|regions" | tail -30
+# (1.17) the chat's header with its three round buttons (call, search, campanita): at this width, then on a narrow screen (320 dp) in German
+# (the longest words), the call button and the title and «Dormida · escríbele para despertarla» must not crowd each other
+chatopen() { # $1: extra args; a fresh process, straight on her chat, given time to settle
+  adb shell am force-stop $PKG
+  sleep 2
+  adb shell am start -n $PKG/.MainActivity --ei tab 0 $1 >/dev/null
+  sleep 3
+}
+chatopen "--ez chatHide false"
+shot 19-chat-header 2
+adb shell cmd locale set-app-locales $PKG --locales de-DE
+adb shell wm size 640x1138; adb shell wm density 320
+chatopen "--ez chatHide false"
+shot 19-chat-header-de-narrow 2
+adb shell wm size reset; adb shell wm density reset
+adb shell cmd locale set-app-locales $PKG --locales es-ES
+# «Sin Capri en el chat» on: no Capri sitting by the line to write in
+chatopen "--ez chatHide true"
+shot 19-chat-header-hide-on 2
+chatopen "--ez chatHide false"
 # her memory: idle on the home screen for a while, then what Android says she uses (PSS, MB)
 adb shell input keyevent KEYCODE_HOME
 sleep 45
