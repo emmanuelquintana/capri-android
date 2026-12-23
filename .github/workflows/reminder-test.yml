@@ -1,9 +1,12 @@
 name: Prueba de recordatorios
 
 # ¿Suena de verdad un recordatorio con la app cerrada, sin el permiso de alarmas exactas y tras reiniciar? Compila la versión de
-# depuración, la abre en un emulador y mira que su notificación llegue (tools/ci/reminder-test.sh). A mano, hasta que se vea estable.
+# depuración, la abre en un emulador y mira que su notificación llegue (tools/ci/reminder-test.sh). Solo corre al cambiar esta prueba o a mano, hasta que se vea estable (no bloquea nada).
 
 on:
+  push:
+    branches: ['claude/**', next]
+    paths: ['.github/workflows/reminder-test.yml', 'tools/ci/reminder-test.sh']
   workflow_dispatch:
     inputs:
       api:
