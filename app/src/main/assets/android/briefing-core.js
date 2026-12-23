@@ -21,16 +21,28 @@ const AGENDA = {
 
 // Pagos fijos que vencen en los próximos días y hábitos que faltan hoy (los pone briefing.js desde bills-core.js y habits-core.js).
 const DUE = {
-  es: (b) => `Pronto cobran: ${b}.`, en: (b) => `Charges coming up: ${b}.`, fr: (b) => `Prélèvements à venir : ${b}.`, pt: (b) => `Cobranças chegando: ${b}.`,
-  ru: (b) => `Скоро спишут: ${b}.`, vi: (b) => `Sắp trừ tiền: ${b}.`, ja: (b) => `もうすぐ引き落とし: ${b}。`, de: (b) => `Bald abgebucht: ${b}.`, it: (b) => `Addebiti in arrivo: ${b}.`,
+  es: (b) => `Pronto cobran: ${b}.`,
+  en: (b) => `Charges coming up: ${b}.`,
+  fr: (b) => `Prélèvements à venir : ${b}.`,
+  pt: (b) => `Cobranças chegando: ${b}.`,
+  ru: (b) => `Скоро спишут: ${b}.`,
+  vi: (b) => `Sắp trừ tiền: ${b}.`,
+  ja: (b) => `もうすぐ引き落とし: ${b}。`,
+  de: (b) => `Bald abgebucht: ${b}.`,
+  it: (b) => `Addebiti in arrivo: ${b}.`,
 };
 const TODAY_WORD = { es: 'hoy', en: 'today', fr: "aujourd'hui", pt: 'hoje', ru: 'сегодня', vi: 'hôm nay', ja: '今日', de: 'heute', it: 'oggi' };
 const TOMORROW_WORD = { es: 'mañana', en: 'tomorrow', fr: 'demain', pt: 'amanhã', ru: 'завтра', vi: 'ngày mai', ja: '明日', de: 'morgen', it: 'domani' };
 const HABITS = {
-  es: (n) => `Te faltan ${n} hábito${n > 1 ? 's' : ''} por hacer hoy.`, en: (n) => `You have ${n} habit${n > 1 ? 's' : ''} left today.`,
-  fr: (n) => `Il te reste ${n} habitude${n > 1 ? 's' : ''} aujourd'hui.`, pt: (n) => `Faltam ${n} hábito${n > 1 ? 's' : ''} hoje.`,
-  ru: (n) => `Сегодня осталось привычек: ${n}.`, vi: (n) => `Hôm nay còn ${n} thói quen chưa làm.`, ja: (n) => `今日はあと${n}個の習慣が残ってるよ。`,
-  de: (n) => `Heute fehlen dir noch ${n} Gewohnheit${n > 1 ? 'en' : ''}.`, it: (n) => `Oggi ti mancano ${n} abitudin${n > 1 ? 'i' : 'e'}.`,
+  es: (n) => `Te faltan ${n} hábito${n > 1 ? 's' : ''} por hacer hoy.`,
+  en: (n) => `You have ${n} habit${n > 1 ? 's' : ''} left today.`,
+  fr: (n) => `Il te reste ${n} habitude${n > 1 ? 's' : ''} aujourd'hui.`,
+  pt: (n) => `Faltam ${n} hábito${n > 1 ? 's' : ''} hoje.`,
+  ru: (n) => `Сегодня осталось привычек: ${n}.`,
+  vi: (n) => `Hôm nay còn ${n} thói quen chưa làm.`,
+  ja: (n) => `今日はあと${n}個の習慣が残ってるよ。`,
+  de: (n) => `Heute fehlen dir noch ${n} ${n > 1 ? 'Gewohnheiten' : 'Gewohnheit'}.`,
+  it: (n) => `Oggi ti mancano ${n} abitudin${n > 1 ? 'i' : 'e'}.`,
 };
 const dueText = (lang, name, left) => `${name}${left <= 0 ? ` (${TODAY_WORD[lang] || TODAY_WORD.en})` : left === 1 ? ` (${TOMORROW_WORD[lang] || TOMORROW_WORD.en})` : ''}`;
 
