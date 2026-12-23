@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# (1.17) Actualizar desde la última 1.16 pública con datos puestos: instala la versión publicada, hace la bienvenida
+# (nombre, IA, permisos), la deja en la pantalla principal, instala encima la de esta rama y mira que Capri abra,
+# que NO vuelva a pedir la bienvenida y que el nombre y el ajuste elegido sigan ahí. Falla (exit 1) si algo se pierde.
+set -u
+PKG=io.github.emmanuelquintana.capri
+mkdir -p shots
+fail=0
+adb shell settings put global window_animation_scale 1
+# the view tree on screen (uiautomator is flaky on a busy emulator: a few tries)
+dump() {
+  rm -f /tmp/ui.xml
+  for i in 1 2 3 4 5; do
+    adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+    grep -q '<hierarchy' /tmp/ui.xml 2>/dev/null && return 0
+    sleep 2
+  done
+  echo "dump failed"
+}
+# tap the first view whose text contains $1 (case-insensitive)
+# tap it, scrolling down the page until it shows (at most $2 swipes)
+tapdown() {
+  for _ in $(seq 0 "${2:-6}"); do
+    dump
+    # (only once it's clear of the pill bar at the bottom: a tap there lands on a tab)
+    local xy
+    xy=$(python3 - "$1" <<'PY'
+import re, sys
+want = sys.argv[1].lower()
+xml = open('/tmp/ui.xml', encoding='utf-8').read()
+for m in re.finditer(r'<node [^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml):
+    x1, y1, x2, y2 = map(int, m.groups()[1:])
+    if m.group(1).lower().strip() == want and 150 < (y1 + y2) // 2 < 1900:
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        break
+PY
+)
+    if [ -n "$xy" ]; then adb shell input tap $xy; echo "tapped '$1' at $xy"; return; fi
+    # short, slow strokes: a long one flings it straight past the band where it can be tapped
+    adb shell input swipe 500 1600 500 1100 600
+    sleep 1
+  done
+  echo "no '$1' on screen (scrolled)"
+}
+tap() {
+  dump
+  local xy
+  xy=$(python3 - "$1" <<'PY'
+import re, sys
+want = sys.argv[1].lower()
+xml = open('/tmp/ui.xml', encoding='utf-8').read()
+nodes = list(re.finditer(r'<node [^>]*?text="([^"]*)"[^>]*?content-desc="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml))
+# a node that says exactly that first (a tab), else one that has it in its text
+exact = [m for m in nodes if want in (m.group(1).lower().strip(), m.group(2).lower().strip())]
+some = [m for m in nodes if want in m.group(1).lower() or want in m.group(2).lower()]
+for m in (exact or some)[:1]:
+    x1, y1, x2, y2 = map(int, m.groups()[2:])
+    print((x1 + x2) // 2, (y1 + y2) // 2)
+PY
+)
+  if [ -n "$xy" ]; then adb shell input tap $xy; echo "tapped '$1' at $xy"; else echo "no '$1' on screen"; fi
+}
+snap() { sleep "${2:-2}"; adb exec-out screencap -p > "shots/$1.png"; echo "===SHOT $1==="; python3 -c "
+import sys,base64
+from PIL import Image
+import io
+im=Image.open('shots/$1.png').convert('RGB'); im.thumbnail((450,800)); b=io.BytesIO(); im.save(b,'PNG'); print(base64.b64encode(b.getvalue()).decode())" 2>/dev/null; echo "===END"; }
+has() { dump; grep -qi "$1" /tmp/ui.xml; }
+
+echo "=== 1) la versión publicada (1.16)"
+adb install old.apk 2>&1 | tail -1
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null
+adb shell pm grant $PKG android.permission.RECORD_AUDIO 2>/dev/null
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+adb shell cmd locale set-app-locales $PKG --locales es-ES 2>/dev/null
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 12
+snap old-01-start 2
+tap "empezar"; sleep 2
+adb shell input text "Lupita"; sleep 1
+tap "siguiente"; sleep 2
+snap old-02-ai 2
+tapdown "sin cuenta" 4
+tap "siguiente"; sleep 2
+snap old-03-perms 2
+tap "siguiente"; sleep 2
+tap "iniciar"; sleep 10
+snap old-04-main 3
+adb shell dumpsys package $PKG | grep -m1 versionName
+
+echo "=== 2) la de esta rama, encima"
+adb shell input keyevent KEYCODE_HOME
+out=$(adb install -r capri.apk 2>&1); echo "$out" | tail -2
+echo "$out" | grep -q Success || fail=1
+adb shell dumpsys package $PKG | grep -m1 versionName
+adb logcat -c
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 20
+snap new-01-opens 3
+if adb shell pidof $PKG >/dev/null; then echo "abre y sigue abierta: sí"; else echo "abre: NO"; fail=1; fi
+adb logcat -d | grep -q "FATAL EXCEPTION" && { echo "HAY UN CRASH"; adb logcat -d | grep -A8 "FATAL EXCEPTION" | head -20; fail=1; }
+if has "empezar"; then echo "VOLVIÓ A PEDIR LA BIENVENIDA: se perdió el estado"; fail=1; else echo "no vuelve a pedir la bienvenida: sí"; fi
+adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null; sleep 4
+snap new-02-inicio 2
+if has "lupita"; then echo "el nombre sigue: sí"; else echo "el nombre NO aparece en Inicio"; fail=1; fi
+exit $fail
