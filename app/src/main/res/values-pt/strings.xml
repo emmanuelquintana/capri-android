@@ -1456,5 +1456,8 @@
     <string name="selftest_r_ears_err">não iniciam: desligue e ligue de novo em Ajustes › Voz.</string>
     <string name="selftest_r_ai_skip">sua IA é local ou própria: teste falando comigo (aqui não gasto nada).</string>
     <string name="selftest_all_ok">Tudo certo: sua configuração funciona.</string>
-    <string name="selftest_some">%1$d coisa(s) para conferir.</string>
+    <string name="selftest_some">%1$d coisas para conferir.</string>
+    <string name="selftest_some_one">1 coisa para conferir.</string>
+    <string name="selftest_r_mic_busy">outra coisa está com o microfone (uma chamada, o carro ou uma música): tente de novo em um instante.</string>
+    <string name="selftest_r_mic_perm">falta a permissão do microfone: dê nos Ajustes do telefone.</string>
 </resources>

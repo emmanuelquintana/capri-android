@@ -1464,4 +1464,7 @@
     <string name="selftest_r_ai_skip">твой ИИ локальный или свой: проверь, поговорив со мной (здесь я ничего не трачу).</string>
     <string name="selftest_all_ok">Всё хорошо: твоя настройка работает.</string>
     <string name="selftest_some">Нужно проверить: %1$d.</string>
+    <string name="selftest_some_one">Нужно проверить: 1.</string>
+    <string name="selftest_r_mic_busy">микрофон занят (звонок, машина или песня): попробуй ещё раз чуть позже.</string>
+    <string name="selftest_r_mic_perm">нет разрешения на микрофон: дай его в настройках телефона.</string>
 </resources>
