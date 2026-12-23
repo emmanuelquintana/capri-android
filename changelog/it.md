@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Selected text:** select text in any program and press Ctrl+Alt+T (on the phone, "Capri" in the menu when you select) to fix, translate, summarize or answer it. The text goes to your AI only when you pick an option.
 - **Guide di configurazione con la voce:** passo dopo passo per IA, voce, permessi, musica e account.
 - **All’avvio, Capri ti spiega come inserire la tua chiave IA e quella di Fish (opzionali) per darle una voce:** passo dopo passo, letto ad alta voce, e puoi saltarlo.
 - **«Dove ho lasciato…?»:** dille «ho messo il passaporto nel cassetto» e mesi dopo chiedi «dove ho messo il passaporto?». Resta solo sul tuo telefono, mai inviato a un’IA né al tuo account, e con il blocco attivo risponde solo dopo che apri l’app. «Cosa ho riposto» mostra l’elenco, «dimentica dove ho messo il passaporto» ne toglie uno; non salva mai password né numeri. Puoi anche vederlo e modificarlo in Il mio Capri › Dove ho lasciato le cose.

@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Selected text:** select text in any program and press Ctrl+Alt+T (on the phone, "Capri" in the menu when you select) to fix, translate, summarize or answer it. The text goes to your AI only when you pick an option.
 - **Setup guides with voice:** step by step for AI, voice, permissions, music and your account.
 - **When you start, Capri explains how to add your AI key and your Fish key (both optional) to give her a voice:** step by step, read aloud, and you can skip it.
 - **“Where did I leave…?”:** tell her “I put my passport in the drawer” or “I left my keys in the blue bag” and months later ask “where did I put my passport?”. It is kept only on your phone, never sent to any AI or to your account, and while the lock is on she won’t answer until you open the app. Say “what did I put away” for the list, “forget where I put my passport” to remove one; she never saves passwords or numbers. You can also see and edit it in My Capri › Where I left things.

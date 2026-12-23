@@ -19,6 +19,7 @@ import { expenseAsk } from './expenses.js'; // (1.17.0) «gasté 120 en comida»
 import { placeAsk } from './place.js'; // (1.17.0) «guardé el pasaporte en el cajón», «¿dónde dejé…?»: where things are, on the device only
 import { listAsk } from './lists.js'; // (1.17) «agrega leche al súper», «¿qué me falta?»: your lists, on the device and in your account copy
 import { calendarAsk } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana», «planea mi día»: tu agenda, solo en este aparato
+import './selection.js'; // (1.17.0) texto seleccionado en cualquier programa: corregir, traducir, resumir, contestar
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
 import { parseMessage } from './phone-act-core.js';
