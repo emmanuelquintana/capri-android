@@ -68,10 +68,13 @@ class Actions(private val context: Context, private val store: Store) {
                 val h = req.optInt("hour", -1)
                 val m = req.optInt("minute", -1)
                 if (h !in 0..23 || m !in 0..59) return false
+                // (1.17 audit) «de lunes a viernes» / «todos los días»: 0 = domingo … 6 = sábado → Calendar.SUNDAY (1) … SATURDAY (7)
+                val days = req.optJSONArray("days")?.let { a -> ArrayList<Int>().apply { for (i in 0 until a.length()) { val d = a.optInt(i, -1); if (d in 0..6) add(d + 1) } } }
                 Intent(android.provider.AlarmClock.ACTION_SET_ALARM)
                     .putExtra(android.provider.AlarmClock.EXTRA_HOUR, h)
                     .putExtra(android.provider.AlarmClock.EXTRA_MINUTES, m)
                     .putExtra(android.provider.AlarmClock.EXTRA_MESSAGE, "Capri")
+                    .apply { if (!days.isNullOrEmpty()) putIntegerArrayListExtra(android.provider.AlarmClock.EXTRA_DAYS, days) }
             }
             "timer" -> {
                 val sec = req.optInt("seconds", 0)

@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **More faithful reminders, alarms and habits:** “remind me on Friday at 3” is that Friday (not today), “in 2 days” works, “every Monday and Thursday…” no longer leaves stray words, the “weekdays” alarm repeats, and “I didn't work out today” no longer counts as done (“I didn't drink that glass” undoes the last one).
 - **“What e-mails do I have?”:** ask and she tells you who wrote and the subject of the latest ones (never the text; sensitive ones are only counted). It uses the notices she already sees with “Reply to e-mails” on, with no new permissions.
 - **Fewer misheard orders:** “when is my next class?” no longer skips the song, “remind me to pay the light bill” no longer moves your home lights, and “what bills do I have this month” now answers.
 - **Permissions that never go silent:** if you already refused the microphone or notifications twice, the “Grant” button takes you to Capri's settings; and her recorded phrases retry on their own if there was no internet at the start.

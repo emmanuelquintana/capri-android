@@ -40,3 +40,10 @@ test('la lista dice remitente y asunto, nunca el texto, y los sensibles solo se 
   assert.match(line, /Ana/); assert.doesNotMatch(line, /SECRETO|123456/); assert.match(line, /prefiero no leerte/);
   assert.match(MR.listLine([], 'es'), /No he visto/);
 });
+
+import { parseClock } from '../../app/src/main/assets/android/clock-core.js';
+test('una alarma «de lunes a viernes» o «todos los días» se repite', () => {
+  assert.deepEqual(parseClock('alarma a las 7 de lunes a viernes').days, [1, 2, 3, 4, 5]);
+  assert.equal(parseClock('pon una alarma a las 6 todos los días').days.length, 7);
+  assert.equal(parseClock('pon una alarma a las 7').days, undefined);
+});

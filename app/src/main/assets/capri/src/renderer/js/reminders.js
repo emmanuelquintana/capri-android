@@ -4,7 +4,7 @@
 // the smallest model. They're kept in her settings and survive a restart; one that came due while
 // she was off, she brings up when she's back.
 
-import { parseExtras, withExtras, normalize, onDone, onUnanswered, refresh, mayNag, pastWindow } from '../../../../android/reminders-plus-core.js';
+import { weekdayIn, parseExtras, withExtras, normalize, onDone, onUnanswered, refresh, mayNag, pastWindow } from '../../../../android/reminders-plus-core.js';
 
 const TRIGGER = /(rappelle[- ]?(?:moi|nous)|fais[- ]moi penser|pense à me (?:le )?(?:rappeler|dire)|n['’]oublie pas de me (?:le )?(?:rappeler|dire)|mets[- ]moi un rappel|remind me|set (?:a|an) (?:reminder|alarm)|recu[eé]rd(?:a|e)me|recordarme|av[ií]same|pon(?:me)? un recordatorio|pon(?:me)? (?:una )?alarma|pon(?:me)? (?:un )?(?:despertador|temporizador)|programa (?:una )?alarma|set (?:the )?timer|me lembr[ae]|lembr[ae][- ]me|me avis[ae]|cri[ae] um lembrete|напомни(?:те)?(?: мне)?|поставь напоминание)/i;
 
@@ -23,7 +23,7 @@ const WORDS = {
   cinquante: 50, fifty: 50, cincuenta: 50, cinquenta: 50, пятьдесят: 50,
 };
 const NUM = `(\\d+(?:[.,]\\d+)?|${Object.keys(WORDS).sort((a, b) => b.length - a.length).join('|')})`;
-const UNIT = '(secondes?|seconds?|secs?|segundos?|секунд[уы]?|сек|s|minutes?|minutos?|mins?|mn|минут[уы]?|мин|m|heures?|hours?|hrs?|horas?|час(?:а|ов)?|ч|h)';
+const UNIT = '(d[ií]as?|days?|jours?|дн(?:я|ей)|день|secondes?|seconds?|secs?|segundos?|секунд[уы]?|сек|s|minutes?|minutos?|mins?|mn|минут[уы]?|мин|m|heures?|hours?|hrs?|horas?|час(?:а|ов)?|ч|h)';
 const SOON = '(?<![\\p{L}])(?:dans|in|en|em|daqui a|dentro de|через)';
 // "dans 20 min", "in 1 hour and 30 minutes", "через 2 часа"
 const IN = new RegExp(`${SOON}\\s+${NUM}\\s*${UNIT}(?![\\p{L}])(?:\\s*(?:et|and|y|e|и)?\\s*${NUM}\\s*${UNIT}(?![\\p{L}]))?`, 'iu');
@@ -57,6 +57,7 @@ function number(word) {
 function unitMs(unit) {
   const u = unit.toLowerCase();
   if (/^(s|sec|secs|seconde|secondes|second|seconds|segundo|segundos|секунд|секунду|секунды|сек)$/.test(u)) return 1000;
+  if (/^(dia|dias|día|días|day|days|jour|jours|дня|дней|день)$/.test(u)) return 24 * 3600 * 1000;
   if (/^(h|hr|hrs|heure|heures|hour|hours|hora|horas|час|часа|часов|ч)$/.test(u)) return 3600 * 1000;
   return 60 * 1000;
 }
@@ -111,7 +112,14 @@ export function parseWhen(text, now = Date.now()) {
   const d = new Date(now);
   d.setHours(h, min, 0, 0);
   const tomorrow = TOMORROW.exec(text);
-  if (tomorrow) {
+  // (1.17 audit) «el viernes a las 3»: that weekday (today's own time if it is still ahead), never «today at 3»
+  const wd = tomorrow ? null : weekdayIn(text);
+  if (wd) {
+    let add = (wd.d - d.getDay() + 7) % 7;
+    if (add === 0 && d.getTime() <= now) add = 7;
+    d.setDate(d.getDate() + add);
+    spans.push(wd.match);
+  } else if (tomorrow) {
     d.setDate(d.getDate() + 1);
     spans.push(tomorrow);
   } else if (d.getTime() <= now) {
