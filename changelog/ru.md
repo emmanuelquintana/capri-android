@@ -14,6 +14,7 @@
 - **Explain this error:** with an error on screen, say "explain this error" and Capri looks at it (it asks you first) and tells you what it means and how to fix it.
 - **Find your files by date:** "find the invoice PDF from October", "yesterday's files" or "open the latest PDF I downloaded". On the PC, with the newest result or the month you say.
 - **"Why is it slow?":** ask why your computer or phone is slow and she tells you which program uses the most processor and memory, how much space is left and what to do. She closes nothing on her own: closing something asks first.
+- **Summarize your documents:** on the PC say "summarize the latest PDF I downloaded". Capri finds it in your folders, tells you first and asks your AI for the summary; the text goes out only for that.
 - **Руководства по настройке с голосом:** пошагово для ИИ, голоса, разрешений, музыки и аккаунта.
 - **При первом запуске Capri объясняет, как добавить ключ ИИ и ключ Fish (необязательные), чтобы у неё появился голос:** пошагово, вслух, и можно пропустить.
 - **«Где я оставила…?»:** скажи «я положил паспорт в ящик», а через месяцы спроси «где мой паспорт?». Это хранится только на твоём телефоне, не уходит ни в ИИ, ни в аккаунт, а при включённой блокировке Капри ответит, только когда ты откроешь приложение. «Что я убрал» покажет список, «забудь, где я оставил паспорт» удалит запись; пароли и номера она не сохраняет. Их можно посмотреть и изменить в «Моя Capri › Где я оставил вещи».
