@@ -226,6 +226,10 @@
     <string name="size_m">Normal</string>
     <string name="size_l">Groß</string>
     <string name="size_xl">Riesig</string>
+    <string name="ob_size_line">Wie groß soll ich auf deinem Bildschirm sein?</string>
+    <string name="ob_size_how">Wähle eine Größe, dann siehst du mich hier gleich in dieser Größe. Später kannst du sie unter Einstellungen › Größe ändern.</string>
+    <string name="size_pick_hint">Vorschau deines Bildschirms: So groß wird Capri angezeigt.</string>
+    <string name="size_pick_now">Im Moment: %1$s</string>
     <string name="community_title">Tritt der Community bei</string>
     <string name="community_how">Capri-News vor allen anderen, Ideen, Bugs und Leute, die sie auch auf dem Handy haben. Komm in den Discord und folge mir auf TikTok.</string>
     <string name="community_discord">Dem Discord beitreten</string>

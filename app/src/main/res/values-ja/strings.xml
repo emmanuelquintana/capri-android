@@ -225,6 +225,10 @@
     <string name="size_m">普通</string>
     <string name="size_l">大</string>
     <string name="size_xl">特大</string>
+    <string name="ob_size_line">画面の中の私は、どれくらいの大きさがいい？</string>
+    <string name="ob_size_how">サイズを選ぶと、ここでそのサイズの私が見られます。あとから設定 › サイズで変えられます。</string>
+    <string name="size_pick_hint">画面のプレビュー：この大きさで Capri が表示されます。</string>
+    <string name="size_pick_now">現在：%1$s</string>
     <string name="community_title">コミュニティに参加</string>
     <string name="community_how">カプリのニュースを誰より早く、アイデア、バグ報告、そして同じくスマホにカプリがいる仲間。Discordに来て、TikTokもフォローしてね。</string>
     <string name="community_discord">Discordに参加</string>

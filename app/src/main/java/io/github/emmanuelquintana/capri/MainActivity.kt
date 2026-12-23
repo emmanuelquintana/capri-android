@@ -4330,15 +4330,19 @@ class MainActivity : Activity() {
      * «Aplicar». [force] (Ajustes › Rendimiento) shows it at any time and does not mark it as seen.
      */
     private fun recommendedOnce(force: Boolean = false): Boolean {
-        if (!force && (wantsUpdate || !Recommended.due(this))) return false
+        if (!force && (wantsUpdate || !(Recommended.due(this) || SizePicker.due(this)))) return false
         val profile = Recommended.forDevice(this)
         val earsRow = Recommended.rows(this).firstOrNull { it.key == Recommended.Key.EARS }
+        // (1.17) her size, once: for whoever updates (the page of the welcome asks it to the new users)
+        val sizeShown = !force && SizePicker.due(this)
+        if (sizeShown) SizePicker.markAsked(this)
         if (!force) Recommended.markSeen(this)
         setupSay("setup.s1")
         val savedPerf = Store(this).configString("perfMode") ?: "auto"
         // the selector always opens on the recommended mode (not on the saved one): what she uses now is shown under it
         var perfChoice = profile.perfMode
         var earsOn = true
+        var sizeChoice = Store(this).configNumber("scale", 0.6) // nothing is saved until «Aplicar»
         val warn = ui.text(getString(R.string.rec_warn), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f); visibility = View.GONE }
         fun updateWarn() { warn.visibility = if (perfChoice == profile.perfMode && earsOn) View.GONE else View.VISIBLE }
         fun perfName(mode: String): String = getString(when (mode) {
@@ -4376,6 +4380,11 @@ class MainActivity : Activity() {
                     }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
                 }, ui.block(6))
             }
+            // (1.17) her size, for whoever updates: the picker, with the size saved now said under it
+            if (sizeShown) {
+                addView(ui.text(getString(R.string.settings_size), 14f, Hud.PAPER, ui.head), ui.block(14))
+                addView(SizePicker.build(this@MainActivity, ui, sizeChoice, showNow = true) { sizeChoice = it }, ui.block(6))
+            }
             addView(warn, ui.block(8))
             addView(ui.button(getString(R.string.rec_apply), Ui.Kind.MAIN) {
                 dialog.dismiss()
@@ -4385,6 +4394,9 @@ class MainActivity : Activity() {
                     Recommended.apply(this@MainActivity, earsRow.key, profile)
                     CapriService.current?.ears?.restartPassive()
                 }
+                if (sizeShown && !SizePicker.sameSize(sizeChoice, Store(this@MainActivity).configNumber("scale", 0.6))) {
+                    CapriSettings.set(this@MainActivity, "scale", sizeChoice)
+                }
                 setupSay("setup.s2")
                 Toast.makeText(this@MainActivity, R.string.rec_applied, Toast.LENGTH_SHORT).show()
                 refresh()
@@ -4393,8 +4405,10 @@ class MainActivity : Activity() {
             addView(ui.button(getString(R.string.rec_open_settings), Ui.Kind.LINE) { dialog.dismiss(); show(TAB_SETTINGS) }, ui.block(8))
         }
         val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+        // (1.17) on a small screen the popup scrolls instead of running off the bottom
+        val scrollBox = MaxHeightScroll(this, (resources.displayMetrics.heightPixels * 0.88).toInt()).apply { addView(pad) }
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
-        dialog.setContentView(pad)
+        dialog.setContentView(scrollBox)
         dialog.setCancelable(true) // (1.17 audit) back = leave things as they are, never a trap
         dialog.setOnCancelListener { setupSay("setup.s3") }
         dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))

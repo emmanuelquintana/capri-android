@@ -17,6 +17,7 @@ import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.1
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
 import { parseCall, decide } from './call-core.js';
 import { askedPhone, phoneLine, splitPhoneChain } from './phone-orders-core.js'; // (1.16.0) the phone's instant orders, no AI (volume, battery, clipboard, settings)
+import { sizeResult, sizeLine } from './size-order-core.js'; // (1.17) «hazte más grande»: her own size, set by the same setConfig Settings uses
 import { parseClock, timeLabel, durationLabel } from './clock-core.js'; // (1.14.0) alarms and timers // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
 // (1.12.0) answering a chat from its notification, without opening the app
@@ -570,6 +571,13 @@ function chatKnows(part) {
 
 /** What the phone said back for one of these orders: { line, face } (a miss says so). */
 async function phoneOrder(order, lang) {
+  if (order.what === 'size') {
+    // her size (config scale): the same save as the app's Settings; at the biggest or smallest she says so and stays
+    const now = await window.host.getConfig().catch(() => null);
+    const result = sizeResult(typeof now?.scale === 'number' ? now.scale : 0.6, order);
+    if (result.scale != null) await window.host.setConfig({ scale: result.scale }).catch(() => null);
+    return sizeLine(lang, result);
+  }
   if (order.what === 'volume') {
     let level = order.level;
     if (level == null) {
