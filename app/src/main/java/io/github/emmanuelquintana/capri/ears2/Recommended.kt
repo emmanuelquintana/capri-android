@@ -43,7 +43,7 @@ object Recommended {
         val ramMb = (mem.totalMem / (1024L * 1024L)).toInt()
         return compute(
             ramMb = ramMb,
-            cores = Runtime.getRuntime().availableProcessors(),
+            cores = Perf.cores(),
             sdk = Build.VERSION.SDK_INT,
             is64Bit = Build.SUPPORTED_64_BIT_ABIS.isNotEmpty(),
             veryModest = Perf.veryModest(context),

@@ -5,6 +5,12 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **Permissões que não ficam mudas:** se você já negou o microfone ou os avisos duas vezes, o botão «Conceder» leva aos ajustes da Capri; e as frases gravadas tentam de novo sozinhas se não havia internet no início.
+- **Escolha seu microfone:** em Ajustes › Ouvidos da Capri você vê os microfones conectados (fone, USB, Bluetooth) e escolhe um. Se ele sumir, ela usa o automático.
+- **Melhor desempenho em celulares potentes:** a Capri já não ativa o «Modo leve» por engano em celulares com muitos núcleos, e trocar o microfone nos Ajustes agora vale na hora.
+- **Busca e conta pra você:** «procura Frida Kahlo na Wikipédia» ou «pesquisa fotossíntese» e a Capri lê a resposta, com a fonte, em vez de abrir o navegador.
+- **Abra suas pastas:** «abre meus downloads», «minhas fotos» ou «meus arquivos» abre na hora, no celular e no PC.
+- **Contas e conversões na hora:** «quanto é 15% de 340», «12 vezes 8», «converte 10 milhas para quilômetros», «joga um dado» ou «cara ou coroa», sem IA e sem conexão. O resumo do dia também conta suas cobranças próximas e os hábitos que faltam.
 - **Guias de configuração com voz:** passo a passo para IA, voz, permissões, música e conta.
 - **Ao começar, a Capri explica como colocar sua chave de IA e a da Fish (opcionais) para dar voz a ela:** passo a passo, lido em voz alta, e você pode pular.
 - **«Onde deixei…?»:** diga «guardei o passaporte na gaveta» e meses depois pergunte «onde deixei o passaporte?». Fica só no seu celular, nunca vai para uma IA nem para a sua conta, e com o bloqueio ativo ela só responde depois de você abrir o app. «O que eu guardei» mostra a lista, «esqueça onde deixei o passaporte» tira um; ela nunca guarda senhas nem números. Você também vê e edita em Meu Capri › Onde deixei minhas coisas.
@@ -50,6 +56,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Animações da comunidade:** nova aba «Animações» na loja da comunidade. Desenhe suas próprias tiras da Capri, envie pelo site e, depois de aprovadas, elas se somam às que ela faz. Há também novos momentos para animar: flutuar sem gravidade, dar ordens à tela, bater no vidro e um joinha ao terminar.
 - **Resume links e áudios de voz:** compartilhe ou cole o link de um artigo e a Capri abre a página no seu celular (só páginas públicas) e conta em poucas linhas do que trata; se pedir login, ela avisa. Compartilhe um áudio de voz (WhatsApp, Telegram…) e ela diz o que ele fala, sem você ouvir; usa primeiro seus ouvidos offline e sempre avisa se o áudio saiu do celular para um serviço. Se não entender o áudio, ela diz em vez de inventar.
 - **Listas por voz:** diga «adiciona leite na lista do mercado» ou «o que me falta?» e ela guarda suas listas (do mercado, de compras, pendências ou as que você criar). Marque o que já tem com um toque; se você vincular seu PC, as listas ficam iguais no celular e no PC.
+- **A Capri fala mais (você escolhe quanto):** nas configurações de voz escolha Pouco, Normal ou Muito. E quando ela dorme, durante uma chamada, escondida ou em Não perturbe, o que ela diz por conta própria não toca.
+- **A Capri avisa quando te ligam:** quando chega uma ligação ela avisa em voz alta, e você pode escolher se ela diz quem está ligando. Usa o acesso às notificações que você já deu: não pede o seu celular nem os contatos. É opcional, e você também pode mandar o aviso para o PC.
 
 - **🛠️ Correções**
 - **O Spotify diz o que falha:** se o Client ID não for válido (32 letras e números) ela avisa, e se o Spotify não terminar de conectar lembra que o painel de desenvolvedores exige Premium.

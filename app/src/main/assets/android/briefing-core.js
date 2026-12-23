@@ -19,6 +19,33 @@ const AGENDA = {
   it: (n) => `Oggi hai ${n} in agenda; dì «organizza la mia giornata».`,
 };
 
+// Pagos fijos que vencen en los próximos días y hábitos que faltan hoy (los pone briefing.js desde bills-core.js y habits-core.js).
+const DUE = {
+  es: (b) => `Pronto cobran: ${b}.`,
+  en: (b) => `Charges coming up: ${b}.`,
+  fr: (b) => `Prélèvements à venir : ${b}.`,
+  pt: (b) => `Cobranças chegando: ${b}.`,
+  ru: (b) => `Скоро спишут: ${b}.`,
+  vi: (b) => `Sắp trừ tiền: ${b}.`,
+  ja: (b) => `もうすぐ引き落とし: ${b}。`,
+  de: (b) => `Bald abgebucht: ${b}.`,
+  it: (b) => `Addebiti in arrivo: ${b}.`,
+};
+const TODAY_WORD = { es: 'hoy', en: 'today', fr: "aujourd'hui", pt: 'hoje', ru: 'сегодня', vi: 'hôm nay', ja: '今日', de: 'heute', it: 'oggi' };
+const TOMORROW_WORD = { es: 'mañana', en: 'tomorrow', fr: 'demain', pt: 'amanhã', ru: 'завтра', vi: 'ngày mai', ja: '明日', de: 'morgen', it: 'domani' };
+const HABITS = {
+  es: (n) => `Te faltan ${n} hábito${n > 1 ? 's' : ''} por hacer hoy.`,
+  en: (n) => `You have ${n} habit${n > 1 ? 's' : ''} left today.`,
+  fr: (n) => `Il te reste ${n} habitude${n > 1 ? 's' : ''} aujourd'hui.`,
+  pt: (n) => `Faltam ${n} hábito${n > 1 ? 's' : ''} hoje.`,
+  ru: (n) => `Сегодня осталось привычек: ${n}.`,
+  vi: (n) => `Hôm nay còn ${n} thói quen chưa làm.`,
+  ja: (n) => `今日はあと${n}個の習慣が残ってるよ。`,
+  de: (n) => `Heute fehlen dir noch ${n} ${n > 1 ? 'Gewohnheiten' : 'Gewohnheit'}.`,
+  it: (n) => `Oggi ti mancano ${n} abitudin${n > 1 ? 'i' : 'e'}.`,
+};
+const dueText = (lang, name, left) => `${name}${left <= 0 ? ` (${TODAY_WORD[lang] || TODAY_WORD.en})` : left === 1 ? ` (${TOMORROW_WORD[lang] || TOMORROW_WORD.en})` : ''}`;
+
 const S = {
   es: { morning: 'Buenos días', afternoon: 'Buenas tardes', night: 'Buenas noches', today: 'Hoy es {date}.', news: 'En las noticias:', none: 'No pude traer el clima ni las noticias ahora.' },
   en: { morning: 'Good morning', afternoon: 'Good afternoon', night: 'Good evening', today: 'Today is {date}.', news: 'In the news:', none: "I couldn't get the weather or the news right now." },
@@ -41,7 +68,7 @@ export function part(hour) {
  * Her line. [weather] and [news] are the lines the other modules already say (null when they failed);
  * [news] is a list of headlines. At most two headlines. [agenda] is how many things she has today (0 or missing: nothing said).
  */
-export function compose(lang, { hour, date = '', weather = '', news = [], name = '', agenda = 0 } = {}) {
+export function compose(lang, { hour, date = '', weather = '', news = [], name = '', agenda = 0, bills = [], habits = 0 } = {}) {
   const s = S[lang] || S.en;
   const hello = `${s[part(hour)]}${name ? `, ${name}` : ''}.`;
   const out = [hello];
@@ -50,8 +77,12 @@ export function compose(lang, { hour, date = '', weather = '', news = [], name =
   if (w) out.push(w);
   const n = Math.floor(Number(agenda));
   if (n > 0) out.push((AGENDA[lang] || AGENDA.en)(n));
+  const due = (Array.isArray(bills) ? bills : []).filter((b) => b && b.name).slice(0, 3).map((b) => dueText(lang, String(b.name).slice(0, 30), Number(b.left)));
+  if (due.length) out.push((DUE[lang] || DUE.en)(due.join(', ')));
+  const h = Math.floor(Number(habits));
+  if (h > 0) out.push((HABITS[lang] || HABITS.en)(h));
   const heads = (Array.isArray(news) ? news : []).map((h) => String(h).trim()).filter(Boolean).slice(0, 2);
   if (heads.length) out.push(`${s.news} ${heads.map((h) => h.replace(/[.!?]+$/, '')).join('. ')}.`);
-  if (!w && !heads.length) out.push(s.none);
+  if (!w && !heads.length && !due.length && !h) out.push(s.none);
   return out.join(' ');
 }
