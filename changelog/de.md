@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Mikrofon wählen:** In Einstellungen › Capris Ohren siehst du die verbundenen Mikrofone (Headset, USB, Bluetooth) und wählst eins. Ist es weg, nimmt sie das automatische.
 - **Bessere Leistung auf starken Handys:** Capri schaltet den „Leichtmodus“ auf Handys mit vielen Kernen nicht mehr fälschlich ein, und ein Mikrofonwechsel in den Einstellungen gilt sofort.
 - **Einrichtungsanleitungen mit Stimme:** Schritt für Schritt für KI, Stimme, Berechtigungen, Musik und Konto.
 - **Beim Start erklärt dir Capri, wie du deinen KI-Schlüssel und den von Fish (beide optional) einträgst, damit sie eine Stimme bekommt:** Schritt für Schritt, mit Vorlesen, und du kannst es überspringen.

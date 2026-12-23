@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Scegli il tuo microfono:** in Impostazioni › Orecchie di Capri vedi i microfoni collegati (cuffie, USB, Bluetooth) e ne scegli uno. Se sparisce, usa quello automatico.
 - **Prestazioni migliori sui telefoni potenti:** Capri non attiva più per errore la «Modalità leggera» sui telefoni con molti core, e cambiare microfono nelle Impostazioni vale subito.
 - **Guide di configurazione con la voce:** passo dopo passo per IA, voce, permessi, musica e account.
 - **All’avvio, Capri ti spiega come inserire la tua chiave IA e quella di Fish (opzionali) per darle una voce:** passo dopo passo, letto ad alta voce, e puoi saltarlo.

@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Elige tu micrófono:** en Ajustes › Oídos de Capri ahora ves los micrófonos conectados (audífonos, USB, Bluetooth) y eliges uno. Si ya no está, usa el automático.
 - **Mejor rendimiento en teléfonos potentes:** Capri ya no activa «Modo ligero» por error en teléfonos con muchos núcleos, y al cambiar de micrófono en Ajustes el cambio se aplica al momento.
 - **Guías de configuración con voz:** paso a paso para IA, voz, permisos, música y cuenta.
 - **Al empezar, Capri te explica cómo poner tu clave de IA y la de Fish (opcionales) para darle voz:** paso a paso, con su voz, y puedes saltarlo.

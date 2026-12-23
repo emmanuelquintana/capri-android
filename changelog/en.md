@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Pick your microphone:** in Settings › Capri's ears you now see the connected microphones (headset, USB, Bluetooth) and pick one. If it's gone, she uses the automatic one.
 - **Better performance on powerful phones:** Capri no longer switches on “Light mode” by mistake on phones with many cores, and changing the microphone in Settings now applies right away.
 - **Setup guides with voice:** step by step for AI, voice, permissions, music and your account.
 - **When you start, Capri explains how to add your AI key and your Fish key (both optional) to give her a voice:** step by step, read aloud, and you can skip it.
