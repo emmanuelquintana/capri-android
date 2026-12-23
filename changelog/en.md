@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Looks it up and tells you:** "look up the Eiffel Tower on Wikipedia" or "research photosynthesis" and Capri reads you the answer, with its source, instead of opening the browser.
 - **Open your folders:** "open my downloads", "my photos" or "my files" opens them right away, on the phone and the PC.
 - **Quick math and conversions:** "what is 15% of 340", "12 times 8", "convert 10 miles to kilometers", "roll a die" or "flip a coin", no AI and no connection. Your daily brief now also counts upcoming charges and open habits.
 - **Setup guides with voice:** step by step for AI, voice, permissions, music and your account.

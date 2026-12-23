@@ -20,6 +20,7 @@ import { placeAsk } from './place.js'; // (1.17.0) «guardé el pasaporte en el 
 import { listAsk } from './lists.js'; // (1.17) «agrega leche al súper», «¿qué me falta?»: your lists, on the device and in your account copy
 import { calendarAsk } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana», «planea mi día»: tu agenda, solo en este aparato
 import { askedFolder, folderLine } from './folders-core.js'; // (1.17.0) «abre mis descargas / fotos / archivos»
+import { lookupAsk } from './lookup.js'; // (1.17.0) «busca en Wikipedia…»: reads the answer
 import { quick } from './utility-core.js'; // (1.17.0) cuentas, conversiones, dado y moneda al momento
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
@@ -204,6 +205,8 @@ export function extraAsk(text, lang) {
       .catch(() => window.dev?.panel?.say({ kind: 'info', face: 'aside', line: folderLine(lang, false), hold: 6000 }));
     return { line: folderLine(lang, true), face: 'smug' };
   }
+  const looked = lookupAsk(said, lang);
+  if (looked) return looked;
   const fast = quick(said, lang);
   if (fast) return { line: fast.line, face: 'smug' };
   // (1.17.0) your own routines by name: "crea la rutina modo estudio: …", "modo estudio", "mis rutinas", "para" (routines.js)

@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Nachschlagen und erzählen:** „suche bei Wikipedia nach Frida Kahlo“ oder „recherchiere Photosynthese“ und Capri liest dir die Antwort samt Quelle vor, statt den Browser zu öffnen.
 - **Deine Ordner öffnen:** „öffne meine Downloads“, „meine Fotos“ oder „meine Dateien“ öffnet sie sofort, am Handy und am PC.
 - **Rechnen und Umrechnen sofort:** „wie viel sind 15 % von 340“, „12 mal 8“, „rechne 10 Meilen in Kilometer um“, „würfle“ oder „Kopf oder Zahl“, ohne KI und ohne Verbindung. Die Tagesübersicht zählt jetzt auch bald fällige Abbuchungen und offene Gewohnheiten.
 - **Einrichtungsanleitungen mit Stimme:** Schritt für Schritt für KI, Stimme, Berechtigungen, Musik und Konto.

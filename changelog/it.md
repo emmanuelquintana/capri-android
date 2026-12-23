@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Cerca e ti racconta:** «cerca Frida Kahlo su Wikipedia» o «ricerca la fotosintesi» e Capri legge la risposta, con la fonte, invece di aprire il browser.
 - **Apri le tue cartelle:** «apri i miei download», «le mie foto» o «i miei file» le apre subito, sul telefono e sul PC.
 - **Conti e conversioni al volo:** «quanto fa il 15% di 340», «12 per 8», «converti 10 miglia in chilometri», «tira un dado» o «testa o croce», senza IA e senza connessione. Il riassunto del giorno conta anche gli addebiti in arrivo e le abitudini mancanti.
 - **Guide di configurazione con la voce:** passo dopo passo per IA, voce, permessi, musica e account.
