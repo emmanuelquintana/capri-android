@@ -65,7 +65,7 @@ export function fishState(state) {
 
 const S = {
   es: {
-    title: '¿Probamos tu configuración?', body: 'Voy a escuchar tu micrófono 3 segundos (di algo en voz alta) y probar tu IA y tu voz de Fish con una sola palabra, si tienes claves propias. Casi no gasta nada.',
+    btn: 'Probar mi configuración', title: '¿Probamos tu configuración?', body: 'Voy a escuchar tu micrófono 3 segundos (di algo en voz alta) y probar tu IA y tu voz de Fish con una sola palabra, si tienes claves propias. Casi no gasta nada.',
     go: 'Probar', later: 'Ahora no', running: 'Probando… di algo en voz alta.', close: 'Cerrar', allOk: 'Todo bien: tu configuración funciona.', some: 'Hay {n} cosa(s) por revisar.',
     mic: 'Micrófono', ears: 'Oídos', ai: 'IA', fish: 'Voz de Fish',
     r: { 'mic.ok': 'te oigo bien.', 'mic.quiet': 'te oí muy bajito: acércate o sube el micrófono.', 'mic.silent': 'solo recibo silencio: otra app lo usa, está silenciado o falta el permiso.', 'mic.none': 'no pude abrirlo (¿permiso, llamada o sin micrófono?).',
@@ -74,7 +74,7 @@ const S = {
       'fish.ok': 'tu clave funciona.', 'fish.none': 'sin clave: uso otra voz (opcional).', 'fish.badkey': 'la clave fue rechazada.', 'fish.credit': 'sin saldo.', 'fish.net': 'no pude conectar.' },
   },
   en: {
-    title: 'Shall we test your setup?', body: 'I will listen to your microphone for 3 seconds (say something out loud) and try your AI and your Fish voice with a single word, if you have your own keys. It costs almost nothing.',
+    btn: 'Test my setup', title: 'Shall we test your setup?', body: 'I will listen to your microphone for 3 seconds (say something out loud) and try your AI and your Fish voice with a single word, if you have your own keys. It costs almost nothing.',
     go: 'Test', later: 'Not now', running: 'Testing… say something out loud.', close: 'Close', allOk: 'All good: your setup works.', some: '{n} thing(s) to check.',
     mic: 'Microphone', ears: 'Ears', ai: 'AI', fish: 'Fish voice',
     r: { 'mic.ok': 'I hear you fine.', 'mic.quiet': 'I heard you very quietly: get closer or turn the microphone up.', 'mic.silent': 'I only get silence: another app has it, it is muted or the permission is missing.', 'mic.none': 'I could not open it (permission, a call or no microphone?).',
@@ -83,7 +83,7 @@ const S = {
       'fish.ok': 'your key works.', 'fish.none': 'no key: I use another voice (optional).', 'fish.badkey': 'the key was rejected.', 'fish.credit': 'no balance.', 'fish.net': 'I could not connect.' },
   },
   fr: {
-    title: 'On teste ta configuration ?', body: 'Je vais écouter ton micro 3 secondes (dis quelque chose à voix haute) et tester ton IA et ta voix Fish avec un seul mot, si tu as tes propres clés. Ça ne coûte presque rien.',
+    btn: 'Tester ma configuration', title: 'On teste ta configuration ?', body: 'Je vais écouter ton micro 3 secondes (dis quelque chose à voix haute) et tester ton IA et ta voix Fish avec un seul mot, si tu as tes propres clés. Ça ne coûte presque rien.',
     go: 'Tester', later: 'Pas maintenant', running: 'Test… dis quelque chose à voix haute.', close: 'Fermer', allOk: 'Tout va bien : ta configuration fonctionne.', some: '{n} point(s) à vérifier.',
     mic: 'Micro', ears: 'Oreilles', ai: 'IA', fish: 'Voix Fish',
     r: { 'mic.ok': 'je t’entends bien.', 'mic.quiet': 'je t’ai entendu très bas : rapproche-toi ou monte le micro.', 'mic.silent': 'je ne reçois que du silence : une autre appli l’utilise, il est coupé ou l’autorisation manque.', 'mic.none': 'je n’ai pas pu l’ouvrir (autorisation, appel ou pas de micro ?).',
@@ -92,7 +92,7 @@ const S = {
       'fish.ok': 'ta clé fonctionne.', 'fish.none': 'pas de clé : j’utilise une autre voix (facultatif).', 'fish.badkey': 'la clé a été refusée.', 'fish.credit': 'plus de solde.', 'fish.net': 'je n’ai pas pu me connecter.' },
   },
   pt: {
-    title: 'Testamos sua configuração?', body: 'Vou ouvir seu microfone por 3 segundos (diga algo em voz alta) e testar sua IA e sua voz Fish com uma só palavra, se você tem chaves próprias. Quase não gasta nada.',
+    btn: 'Testar minha configuração', title: 'Testamos sua configuração?', body: 'Vou ouvir seu microfone por 3 segundos (diga algo em voz alta) e testar sua IA e sua voz Fish com uma só palavra, se você tem chaves próprias. Quase não gasta nada.',
     go: 'Testar', later: 'Agora não', running: 'Testando… diga algo em voz alta.', close: 'Fechar', allOk: 'Tudo certo: sua configuração funciona.', some: '{n} coisa(s) para conferir.',
     mic: 'Microfone', ears: 'Ouvidos', ai: 'IA', fish: 'Voz Fish',
     r: { 'mic.ok': 'te ouço bem.', 'mic.quiet': 'te ouvi muito baixinho: chegue mais perto ou aumente o microfone.', 'mic.silent': 'só recebo silêncio: outro app usa, está mudo ou falta a permissão.', 'mic.none': 'não consegui abrir (permissão, chamada ou sem microfone?).',
@@ -101,7 +101,7 @@ const S = {
       'fish.ok': 'sua chave funciona.', 'fish.none': 'sem chave: uso outra voz (opcional).', 'fish.badkey': 'a chave foi recusada.', 'fish.credit': 'sem saldo.', 'fish.net': 'não consegui conectar.' },
   },
   ru: {
-    title: 'Проверим твою настройку?', body: 'Я послушаю микрофон 3 секунды (скажи что-нибудь вслух) и проверю твой ИИ и голос Fish одним словом, если у тебя есть свои ключи. Это почти ничего не стоит.',
+    btn: 'Проверить мою настройку', title: 'Проверим твою настройку?', body: 'Я послушаю микрофон 3 секунды (скажи что-нибудь вслух) и проверю твой ИИ и голос Fish одним словом, если у тебя есть свои ключи. Это почти ничего не стоит.',
     go: 'Проверить', later: 'Не сейчас', running: 'Проверяю… скажи что-нибудь вслух.', close: 'Закрыть', allOk: 'Всё хорошо: твоя настройка работает.', some: 'Нужно проверить: {n}.',
     mic: 'Микрофон', ears: 'Уши', ai: 'ИИ', fish: 'Голос Fish',
     r: { 'mic.ok': 'я тебя хорошо слышу.', 'mic.quiet': 'я слышу тебя очень тихо: подойди ближе или сделай микрофон громче.', 'mic.silent': 'я получаю только тишину: его занимает другое приложение, он выключен или нет разрешения.', 'mic.none': 'не удалось открыть (разрешение, звонок или нет микрофона?).',
@@ -110,7 +110,7 @@ const S = {
       'fish.ok': 'твой ключ работает.', 'fish.none': 'нет ключа: использую другой голос (необязательно).', 'fish.badkey': 'ключ отклонён.', 'fish.credit': 'нет баланса.', 'fish.net': 'не удалось подключиться.' },
   },
   vi: {
-    title: 'Mình thử cấu hình của bạn nhé?', body: 'Mình sẽ nghe micro của bạn 3 giây (hãy nói gì đó thành tiếng) và thử AI cùng giọng Fish bằng đúng một từ, nếu bạn có khóa riêng. Gần như không tốn gì.',
+    btn: 'Thử cấu hình của tôi', title: 'Mình thử cấu hình của bạn nhé?', body: 'Mình sẽ nghe micro của bạn 3 giây (hãy nói gì đó thành tiếng) và thử AI cùng giọng Fish bằng đúng một từ, nếu bạn có khóa riêng. Gần như không tốn gì.',
     go: 'Thử', later: 'Để sau', running: 'Đang thử… hãy nói gì đó thành tiếng.', close: 'Đóng', allOk: 'Tất cả ổn: cấu hình của bạn hoạt động.', some: 'Có {n} điều cần kiểm tra.',
     mic: 'Micro', ears: 'Đôi tai', ai: 'AI', fish: 'Giọng Fish',
     r: { 'mic.ok': 'mình nghe bạn rõ.', 'mic.quiet': 'mình nghe bạn rất nhỏ: hãy lại gần hoặc tăng micro.', 'mic.silent': 'mình chỉ nhận được im lặng: ứng dụng khác đang dùng, bị tắt tiếng hoặc thiếu quyền.', 'mic.none': 'mình không mở được (quyền, cuộc gọi hay không có micro?).',
@@ -119,7 +119,7 @@ const S = {
       'fish.ok': 'khóa của bạn dùng được.', 'fish.none': 'không có khóa: mình dùng giọng khác (tùy chọn).', 'fish.badkey': 'khóa bị từ chối.', 'fish.credit': 'hết số dư.', 'fish.net': 'mình không kết nối được.' },
   },
   ja: {
-    title: '設定をテストする？', body: 'マイクを3秒聞いて（声に出して何か言ってね）、自分のキーがあればAIとFishの声を一言でテストするよ。ほとんどお金はかからないよ。',
+    btn: '設定をテスト', title: '設定をテストする？', body: 'マイクを3秒聞いて（声に出して何か言ってね）、自分のキーがあればAIとFishの声を一言でテストするよ。ほとんどお金はかからないよ。',
     go: 'テスト', later: '今はいい', running: 'テスト中… 声に出して何か言ってね。', close: '閉じる', allOk: '全部だいじょうぶ：設定はちゃんと動いてるよ。', some: '確認することが{n}つあるよ。',
     mic: 'マイク', ears: '耳', ai: 'AI', fish: 'Fishの声',
     r: { 'mic.ok': 'ちゃんと聞こえるよ。', 'mic.quiet': '声がとても小さいよ：近づくかマイクを上げてね。', 'mic.silent': '無音しか届かないよ：ほかのアプリが使ってるか、ミュートか、許可がないよ。', 'mic.none': '開けなかったよ（許可、通話、マイクなし？）。',
@@ -128,7 +128,7 @@ const S = {
       'fish.ok': 'キーは使えるよ。', 'fish.none': 'キーなし：別の声を使うよ（任意）。', 'fish.badkey': 'キーが拒否されたよ。', 'fish.credit': '残高がないよ。', 'fish.net': 'つながらなかったよ。' },
   },
   de: {
-    title: 'Sollen wir deine Einrichtung testen?', body: 'Ich höre 3 Sekunden auf dein Mikrofon (sag etwas laut) und teste deine KI und deine Fish-Stimme mit einem einzigen Wort, falls du eigene Schlüssel hast. Das kostet fast nichts.',
+    btn: 'Meine Einrichtung testen', title: 'Sollen wir deine Einrichtung testen?', body: 'Ich höre 3 Sekunden auf dein Mikrofon (sag etwas laut) und teste deine KI und deine Fish-Stimme mit einem einzigen Wort, falls du eigene Schlüssel hast. Das kostet fast nichts.',
     go: 'Testen', later: 'Jetzt nicht', running: 'Teste… sag etwas laut.', close: 'Schließen', allOk: 'Alles gut: deine Einrichtung funktioniert.', some: '{n} Sache(n) zu prüfen.',
     mic: 'Mikrofon', ears: 'Ohren', ai: 'KI', fish: 'Fish-Stimme',
     r: { 'mic.ok': 'ich höre dich gut.', 'mic.quiet': 'ich höre dich sehr leise: komm näher oder dreh das Mikrofon auf.', 'mic.silent': 'ich bekomme nur Stille: eine andere App nutzt es, es ist stumm oder die Berechtigung fehlt.', 'mic.none': 'ich konnte es nicht öffnen (Berechtigung, Anruf oder kein Mikrofon?).',
@@ -137,7 +137,7 @@ const S = {
       'fish.ok': 'dein Schlüssel funktioniert.', 'fish.none': 'kein Schlüssel: ich nutze eine andere Stimme (optional).', 'fish.badkey': 'der Schlüssel wurde abgelehnt.', 'fish.credit': 'kein Guthaben.', 'fish.net': 'ich konnte mich nicht verbinden.' },
   },
   it: {
-    title: 'Proviamo la tua configurazione?', body: 'Ascolterò il tuo microfono per 3 secondi (di’ qualcosa ad alta voce) e proverò la tua IA e la tua voce Fish con una sola parola, se hai chiavi tue. Non costa quasi nulla.',
+    btn: 'Prova la mia configurazione', title: 'Proviamo la tua configurazione?', body: 'Ascolterò il tuo microfono per 3 secondi (di’ qualcosa ad alta voce) e proverò la tua IA e la tua voce Fish con una sola parola, se hai chiavi tue. Non costa quasi nulla.',
     go: 'Prova', later: 'Non ora', running: 'Provo… di’ qualcosa ad alta voce.', close: 'Chiudi', allOk: 'Tutto bene: la tua configurazione funziona.', some: '{n} cosa/e da controllare.',
     mic: 'Microfono', ears: 'Orecchie', ai: 'IA', fish: 'Voce Fish',
     r: { 'mic.ok': 'ti sento bene.', 'mic.quiet': 'ti sento molto piano: avvicinati o alza il microfono.', 'mic.silent': 'ricevo solo silenzio: un’altra app lo usa, è disattivato o manca il permesso.', 'mic.none': 'non sono riuscita ad aprirlo (permesso, chiamata o nessun microfono?).',
@@ -154,7 +154,7 @@ const GOOD = new Set(['mic.ok', 'ears.ok', 'ai.ok', 'ai.free', 'fish.ok', 'fish.
 /** The popup's words. */
 export function offer(lang) {
   const s = S[lang] || S.en;
-  return { title: s.title, body: s.body, go: s.go, later: s.later, running: s.running, close: s.close };
+  return { btn: s.btn, title: s.title, body: s.body, go: s.go, later: s.later, running: s.running, close: s.close };
 }
 
 /**

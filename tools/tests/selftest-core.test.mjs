@@ -43,7 +43,7 @@ test('report in every language', () => {
     for (const k of ['mic.ok', 'mic.quiet', 'mic.silent', 'mic.none', 'ears.ok', 'ears.off', 'ai.ok', 'ai.free', 'ai.key', 'ai.quota', 'ai.down', 'ai.offline', 'fish.ok', 'fish.none', 'fish.badkey', 'fish.credit', 'fish.net'])
       assert.ok(report(l, [{ id: k.split('.')[0], key: k }]).lines[0].text.length > 6, `${l} ${k}`);
     const o = offer(l);
-    for (const f of ['title', 'body', 'go', 'later', 'running', 'close']) assert.ok(o[f]?.length > 1, `${l} ${f}`);
+    for (const f of ['btn', 'title', 'body', 'go', 'later', 'running', 'close']) assert.ok(o[f]?.length > 1, `${l} ${f}`);
   }
   assert.match(report('es', [{ id: 'mic', key: 'mic.silent' }]).line, /^Hay 1 cosa/);
 });
