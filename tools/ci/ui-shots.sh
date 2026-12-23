@@ -100,6 +100,12 @@ tap "siguiente"
 shot 08-perms 5
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
 tap "siguiente"
+# (1.17) her size, picked in the welcome (SizePicker): the page before the last one
+shot 09-size 3
+tap "grande"
+shot 09b-size-large 2
+tap "normal"
+tap "siguiente"
 shot 10-done 3
 # before she starts (her page animates forever, and the hierarchy dump waits for stillness):
 # where the pill bar's tabs are, from the main screen
@@ -112,6 +118,9 @@ tap "ahora no"
 sleep 1
 # 1.17: the redesigned tabs, straight by intent (tab numbers: 1 Inicio, 2 Juegos, 3 Funciones, 4 Personalizar, 5 Música, 6 Ajustes, 7 Comandos)
 # (1.17) the «Ajustes para tu teléfono» card asks once after the first opening: leave things as they are, so it doesn't cover every shot below
+# (1.17) the same popup also asks her size once (people who update): the new-user flow above already marked it as asked,
+# so this shot is the popup as it looks to them; the small-screen version is shot at the very end of this script
+shot 11e-update-popup 1
 tap "dejar como está"
 sleep 1
 for n in 1 3 4 5 2 6 7; do
@@ -417,3 +426,37 @@ sleep 20
 echo "frames drawn in 20 s idle:"; adb shell dumpsys gfxinfo $PKG | grep -E "Total frames" | head -2
 adb shell top -b -n 1 -H -p $app | head -20
 echo "===END MEMINFO==="
+# (1.17) the welcome's size page and the update popup on a SMALL screen (720x1280 at 240 dpi): fresh data, same walk as above
+adb shell wm size 720x1280; adb shell wm density 240
+adb shell pm clear $PKG >/dev/null
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null
+adb shell cmd locale set-app-locales $PKG --locales es-ES
+adb shell am start -n $PKG/.MainActivity >/dev/null
+sleep 8; tap "wait"
+tap "empezar"
+adb shell input text "Emma"
+tap "siguiente"
+tap "con una clave"
+tap "sin cuenta"
+tap "siguiente"
+tap "siguiente"
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+tap "siguiente"
+shot 19-small-size 3
+tap "mini"
+shot 19b-small-size-mini 2
+tap "siguiente"
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
+tap "iniciar"
+shot 19c-small-main 3
+tap "ahora no"
+tap "dejar como está"
+# as for someone who UPDATES: she has never been asked her size (the app is stopped first: prefs are cached while it runs)
+adb shell am force-stop $PKG
+adb shell run-as $PKG sed -i '/sizeAsked/d' shared_prefs/app.xml
+adb shell am start -n $PKG/.MainActivity >/dev/null
+sleep 8
+shot 19d-small-popup 2
+adb shell input swipe 360 900 360 500 300
+shot 19e-small-popup-down 1
+adb shell wm size reset; adb shell wm density reset
