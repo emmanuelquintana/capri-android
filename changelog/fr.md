@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **« Quels mails ai-je ? » :** demande-lui et elle te dit qui a écrit et l'objet des derniers (jamais le texte ; les sensibles sont seulement comptés). Elle utilise les notifications déjà visibles avec « Répondre aux mails », sans nouvelle permission.
 - **Moins d'ordres mal compris :** « quand est mon prochain cours ? » ne passe plus la chanson, « rappelle-moi de payer la lumière » ne touche plus aux lumières de la maison, et « quels paiements ce mois-ci » répond.
 - **Des permissions qui ne restent plus muettes :** si tu as déjà refusé le micro ou les notifications deux fois, le bouton « Accorder » t'ouvre les réglages de Capri ; ses phrases enregistrées se retéléchargent seules s'il n'y avait pas d'internet au départ.
 - **Choisis ton micro :** dans Réglages › Oreilles de Capri, tu vois les micros connectés (casque, USB, Bluetooth) et tu en choisis un. S'il n'est plus là, elle utilise l'automatique.

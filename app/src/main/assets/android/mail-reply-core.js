@@ -244,3 +244,47 @@ export function checkDraft(out) {
   if (/[<>]/.test(t)) return false;
   return true;
 }
+
+// ---- (1.17 audit) «¿qué correos tengo?»: only the sender and the subject of the notices she already keeps (never the text)
+const LIST_RX = [
+  /(?:qu[eé] (?:correos|mails|emails?)|cu[aá]ntos (?:correos|mails|emails?)|tengo (?:correos|mails|emails?)(?: nuevos)?|(?:hay|llegaron|lleg[oó]) (?:alg[uú]n |nuevos? )?(?:correos?|mails?|emails?)|l[eé]eme (?:mis |los )?(?:correos|mails|emails)|revisa (?:mis |los )?(?:correos|mails|emails)|(?:correos|mails|emails) nuevos)/iu,
+  /(?:do i have (?:any )?(?:new )?(?:e-?mails?|mail)|any (?:new )?(?:e-?mails?|mail)\b|(?:what|which) e-?mails|read (?:me )?my e-?mails|check my (?:e-?mails?|mail)\b|new e-?mails)/iu,
+  /(?:quels? (?:mails|e-?mails|courriels)|ai-je (?:des |de nouveaux )?(?:mails|e-?mails|courriels)|lis[- ]moi mes (?:mails|e-?mails|courriels)|nouveaux (?:mails|e-?mails|courriels))/iu,
+  /(?:que e-?mails|quais e-?mails|tenho (?:e-?mails|emails)(?: novos)?|(?:l[eê]|leia) meus e-?mails|e-?mails novos|chegou algum e-?mail)/iu,
+  /(?:какие (?:письма|почта)|есть (?:новые )?письма|новые письма|прочитай (?:мои )?письма|проверь (?:почту|письма))/iu,
+  /(?:có (?:email|thư|mail) mới|(?:email|thư|mail) nào|đọc (?:email|thư|mail)|kiểm tra (?:email|thư|mail))/iu,
+  /(?:メール(?:は|が)?(?:来て|届いて|きて)|新しいメール|メールを(?:読んで|確認)|どんなメール)/u,
+  /(?:welche (?:e-?mails|mails)|habe ich (?:neue )?(?:e-?mails|mails)|neue (?:e-?mails|mails)|lies (?:mir )?(?:meine )?(?:e-?mails|mails) vor|(?:e-?mails|mails) checken|pr[uü]fe? meine (?:e-?mails|mails))/iu,
+  /(?:che mail|quali mail|ho (?:nuove )?(?:mail|e-?mail)|nuove (?:mail|e-?mail)|leggi(?:mi)? le mie (?:mail|e-?mail)|controlla (?:le )?(?:mail|e-?mail))/iu,
+];
+/** «qué correos tengo», «do I have new e-mails»: never a reply ask, never a reminder. */
+export const wantsMailList = (text) => { const s = String(text || ''); return !MAIL_REPLY_ASK.test(s) && !new RegExp(NOT_A_REPLY, 'iu').test(s) && LIST_RX.some((r) => r.test(s)); };
+
+const LIST_T = {
+  es: { none: 'No he visto correos nuevos. Solo veo los avisos que llegan con «Responder correos» encendido.', head: (n) => `Tienes ${n} ${n === 1 ? 'correo reciente' : 'correos recientes'}:`, from: 'de', about: 'sobre', hid: (n) => `y ${n} que prefiero no leerte`, more: (n) => `y ${n} más` },
+  en: { none: 'I haven’t seen new e-mails. I only see the notices that come while «Reply to e-mails» is on.', head: (n) => `You have ${n} recent ${n === 1 ? 'e-mail' : 'e-mails'}:`, from: 'from', about: 'about', hid: (n) => `and ${n} I’d rather not read out`, more: (n) => `and ${n} more` },
+  fr: { none: 'Je n’ai pas vu de nouveaux mails. Je ne vois que les notifications reçues quand « Répondre aux mails » est activé.', head: (n) => `Tu as ${n} ${n === 1 ? 'mail récent' : 'mails récents'} :`, from: 'de', about: 'à propos de', hid: (n) => `et ${n} que je préfère ne pas lire`, more: (n) => `et ${n} de plus` },
+  pt: { none: 'Não vi e-mails novos. Só vejo os avisos que chegam com «Responder e-mails» ligado.', head: (n) => `Você tem ${n} ${n === 1 ? 'e-mail recente' : 'e-mails recentes'}:`, from: 'de', about: 'sobre', hid: (n) => `e ${n} que prefiro não ler`, more: (n) => `e mais ${n}` },
+  ru: { none: 'Новых писем я не видела. Я вижу только уведомления, пока включено «Отвечать на письма».', head: (n) => `Недавних писем: ${n}.`, from: 'от', about: 'тема', hid: (n) => `и ещё ${n}, которые я не буду зачитывать`, more: (n) => `и ещё ${n}` },
+  vi: { none: 'Mình chưa thấy email mới. Mình chỉ thấy thông báo khi «Trả lời email» đang bật.', head: (n) => `Bạn có ${n} email gần đây:`, from: 'từ', about: 'về', hid: (n) => `và ${n} email mình không muốn đọc to`, more: (n) => `và ${n} email nữa` },
+  ja: { none: '新しいメールは見ていないよ。「メールに返信」がオンのときの通知だけ見えるの。', head: (n) => `最近のメールが${n}件あるよ。`, from: '差出人', about: '件名', hid: (n) => `読み上げないものが${n}件`, more: (n) => `ほかに${n}件` },
+  de: { none: 'Ich habe keine neuen E-Mails gesehen. Ich sehe nur die Hinweise, solange „E-Mails beantworten“ an ist.', head: (n) => `Du hast ${n} ${n === 1 ? 'neue E-Mail' : 'neue E-Mails'}:`, from: 'von', about: 'zu', hid: (n) => `und ${n}, die ich lieber nicht vorlese`, more: (n) => `und ${n} weitere` },
+  it: { none: 'Non ho visto nuove mail. Vedo solo gli avvisi che arrivano con «Rispondi alle mail» attivo.', head: (n) => `Hai ${n} ${n === 1 ? 'mail recente' : 'mail recenti'}:`, from: 'da', about: 'su', hid: (n) => `e ${n} che preferisco non leggere`, more: (n) => `e altre ${n}` },
+};
+/** What she says: the newest three (sender and subject), the sensitive ones only counted. */
+export function listLine(mails, lang) {
+  const t = LIST_T[lang] || LIST_T.en;
+  const all = (Array.isArray(mails) ? mails : []).filter((m) => m && (m.sender || m.subject));
+  if (!all.length) return t.none;
+  const open = all.filter((m) => !isSensitive(m)).reverse();
+  const hidden = all.length - open.length;
+  const shown = open.slice(0, 3);
+  const parts = shown.map((m) => {
+    const who = firstName(m.sender);
+    const subj = String(m.subject || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    return [who ? `${t.from} ${who}` : '', subj ? `${t.about} «${subj}»` : ''].filter(Boolean).join(' ');
+  });
+  if (open.length > shown.length) parts.push(t.more(open.length - shown.length));
+  if (hidden > 0) parts.push(t.hid(hidden));
+  return `${t.head(all.length)} ${parts.join('; ')}.`;
+}

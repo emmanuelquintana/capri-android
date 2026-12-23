@@ -29,3 +29,14 @@ test('preguntas de pagos fijos dichas de varias maneras', () => {
     assert.equal(parseBill(t, 'MXN')?.kind, 'list', t);
   }
 });
+
+import * as MR from '../../app/src/main/assets/android/mail-reply-core.js';
+test('«qué correos tengo» lista (sin contestar) y «contesta ese correo» no lista', () => {
+  for (const t of ['qué correos tengo', 'tengo correos nuevos', 'léeme mis correos', 'do I have new e-mails', 'quels mails ai-je', 'welche E-Mails habe ich', 'какие письма', 'che mail ho', 'メールが来てる？']) assert.ok(MR.wantsMailList(t), t);
+  for (const t of ['contesta ese correo', 'responde al correo de Ana que sí', 'recuérdame revisar mis correos']) assert.ok(!MR.wantsMailList(t), t);
+});
+test('la lista dice remitente y asunto, nunca el texto, y los sensibles solo se cuentan', () => {
+  const line = MR.listLine([{ sender: 'Ana <a@x.com>', subject: 'Reunión', text: 'SECRETO' }, { sender: 'Banco', subject: 'Tu código 123456' }], 'es');
+  assert.match(line, /Ana/); assert.doesNotMatch(line, /SECRETO|123456/); assert.match(line, /prefiero no leerte/);
+  assert.match(MR.listLine([], 'es'), /No he visto/);
+});

@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **“What e-mails do I have?”:** ask and she tells you who wrote and the subject of the latest ones (never the text; sensitive ones are only counted). It uses the notices she already sees with “Reply to e-mails” on, with no new permissions.
 - **Fewer misheard orders:** “when is my next class?” no longer skips the song, “remind me to pay the light bill” no longer moves your home lights, and “what bills do I have this month” now answers.
 - **Permissions that never go silent:** if you already refused the microphone or notifications twice, the “Grant” button takes you to Capri's settings; and her recorded phrases retry on their own if there was no internet at the start.
 - **Pick your microphone:** in Settings › Capri's ears you now see the connected microphones (headset, USB, Bluetooth) and pick one. If it's gone, she uses the automatic one.
