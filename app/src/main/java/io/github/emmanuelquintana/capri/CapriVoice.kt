@@ -236,7 +236,7 @@ object CapriVoice {
                 main.post { download(app, pack.lang) { err -> Diag.add("I", "voice: her ${pack.lang} phrases ${err ?: "updated to ${pack.version}"}") } }
             // (1.17.x) a name clip is never played for a line of hers that only happens to be the same words: names have their own paths
             byText = map.mapValues { (_, lib) -> lib.listClips().filter { !isName(it) }.groupBy { plain(it.text) }.mapValues { it.value.first() } }
-            nameText = map.mapValues { (_, lib) -> lib.listClips().filter { isName(it) }.associateBy { plain(it.text) } }
+            nameText = map.mapValues { (tag, lib) -> lib.listClips().filter { isName(it) && plain(it.text) !in (NAME_HOLD[tag] ?: emptySet()) }.associateBy { plain(it.text) } }
             hiText = map.mapValues { (_, lib) -> lib.listClips().filter { it.eventId.startsWith("hi.") }.associateBy { plain(it.text) } }
             loaded = true
             CapriService.current?.overlay?.emit("voice:packs", catalog(app).toString())
@@ -389,6 +389,16 @@ object CapriVoice {
     fun plain(s: String): String = VoiceCompose.plain(s)
 
     private fun isName(c: VoiceClip) = c.eventId.startsWith("name.")
+
+    /**
+     * Names whose recording did not come out clearly in the 9.11.0 check (Whisper heard something else): her page and her calls
+     * say them as before, with the usual voice, until Emma approves their recording. Per language tag, words as [plain] writes them.
+     */
+    private val NAME_HOLD = mapOf(
+        "es-MX" to setOf("jorge", "xavi", "kike", "teo", "gil", "lu", "miriam", "xochitl", "itziar", "leire", "odette", "lulu", "ivonne", "yazmin"),
+        "en-US" to setOf("paul", "willie", "juan", "ben", "ed", "chuy", "enrique", "lalo", "chino", "dom", "kathryn", "abigail", "ginny", "dale",
+            "hugh", "otis", "hal", "wyatt", "annette", "erin", "hospital"),
+    )
 
     /** What the log may say about a phrase: a name's clip id carries the name, so only its kind is written. */
     fun logId(clip: VoiceClip): String = if (isName(clip)) "name" else clip.id
