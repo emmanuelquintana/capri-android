@@ -122,12 +122,16 @@ for n in 1 3 4 5 2 6 7; do
     shot 17-tab-$n-d$d 1
   done
 done
-for sub in voice ai personal perms her phone persona screen modes player news home report; do
+for sub in voice ai personal perms her phone persona screen modes player news home guides report; do
   adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub $sub >/dev/null
   shot 17-sub-$sub 3
   adb shell input swipe 500 1700 500 700 500
   shot 17-sub-$sub-d1 1
 done
+# (1.17) a guide open on its first step (the Guías page itself is shot above, with its scroll)
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub guides --es guide ia >/dev/null
+shot 17-guide-open 4
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub guides >/dev/null
 # 1.11.0: the guided tour of what's new (tour.json), from Novedades › «Ver lo nuevo» (after an update it asks by itself)
 tap "novedades"
 tapdown "ver lo nuevo (recorrido)" 6
