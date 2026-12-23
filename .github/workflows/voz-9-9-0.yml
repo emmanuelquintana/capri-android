@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Comprobar la tabla (sin red)
-        run: python3 tools/voz/frases_9_8_0.py --check
+        run: python3 tools/voz/frases_9_9_0.py --check
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
       - run: pip install -q faster-whisper
       - name: Bajar 9.8.0
@@ -40,7 +40,7 @@ jobs:
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
           WHISPER: small
-        run: python3 -u tools/voz/frases_9_8_0.py src out
+        run: python3 -u tools/voz/frases_9_9_0.py src out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
