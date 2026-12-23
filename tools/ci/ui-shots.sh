@@ -417,6 +417,9 @@ chatopen "--ez chatHide false"
 shot 19-chat-sit-visible 2
 chatopen "--ez chatHide true"
 shot 19-chat-sit-hidden 2
+# the setting must stay after closing and opening the app: a fresh process, no extra, still without her
+chatopen ""
+shot 19-chat-sit-hidden-after-restart 2
 chatopen "--ez chatHide false"
 # her memory: idle on the home screen for a while, then what Android says she uses (PSS, MB)
 adb shell input keyevent KEYCODE_HOME
