@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Rechnen und Umrechnen sofort:** „wie viel sind 15 % von 340“, „12 mal 8“, „rechne 10 Meilen in Kilometer um“, „würfle“ oder „Kopf oder Zahl“, ohne KI und ohne Verbindung. Die Tagesübersicht zählt jetzt auch bald fällige Abbuchungen und offene Gewohnheiten.
 - **Einrichtungsanleitungen mit Stimme:** Schritt für Schritt für KI, Stimme, Berechtigungen, Musik und Konto.
 - **Beim Start erklärt dir Capri, wie du deinen KI-Schlüssel und den von Fish (beide optional) einträgst, damit sie eine Stimme bekommt:** Schritt für Schritt, mit Vorlesen, und du kannst es überspringen.
 - **„Wo habe ich … hingelegt?“:** Sag „Ich habe den Pass in die Schublade gelegt“ und frag Monate später „Wo habe ich den Pass hingelegt?“. Das bleibt nur auf deinem Handy, geht an keine KI und nicht in dein Konto; bei aktiver Sperre antwortet sie erst, wenn du die App öffnest. „Was habe ich weggelegt“ zeigt die Liste, „vergiss, wo ich den Pass hingelegt habe“ entfernt einen Eintrag. Passwörter und Zahlen speichert sie nie. Du kannst es auch unter Mein Capri › Wo ich Dinge hingelegt habe ansehen und bearbeiten.
