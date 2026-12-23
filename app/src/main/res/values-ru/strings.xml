@@ -225,6 +225,10 @@
     <string name="size_m">Обычная</string>
     <string name="size_l">Большая</string>
     <string name="size_xl">Огромная</string>
+    <string name="ob_size_line">Какой размер мне лучше занять на твоём экране?</string>
+    <string name="ob_size_how">Выбери размер, и я сразу покажусь в нём здесь. Потом его можно поменять в Настройках › Размер.</string>
+    <string name="size_pick_hint">Превью твоего экрана: вот каким будет размер Capri.</string>
+    <string name="size_pick_now">Сейчас: %1$s</string>
     <string name="community_title">Присоединяйся к сообществу</string>
     <string name="community_how">Новости Капри раньше всех, идеи, баги и люди, у которых она тоже есть на телефоне. Заходи в Discord и подписывайся на мой TikTok.</string>
     <string name="community_discord">Зайти в Discord</string>

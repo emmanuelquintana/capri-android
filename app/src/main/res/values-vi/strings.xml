@@ -222,6 +222,10 @@
     <string name="size_m">Bình thường</string>
     <string name="size_l">Lớn</string>
     <string name="size_xl">Rất lớn</string>
+    <string name="ob_size_line">Bạn muốn tôi hiển thị lớn cỡ nào trên màn hình?</string>
+    <string name="ob_size_how">Chọn một cỡ và bạn sẽ thấy tôi ở cỡ đó ngay tại đây. Bạn có thể đổi sau trong Cài đặt › Kích thước.</string>
+    <string name="size_pick_hint">Xem trước màn hình của bạn: đây là kích thước Capri sẽ hiển thị.</string>
+    <string name="size_pick_now">Hiện tại: %1$s</string>
     <string name="community_title">Tham gia cộng đồng</string>
     <string name="community_how">Tin tức về Capri trước mọi người, ý tưởng, lỗi, và những người cũng có cô ấy trên điện thoại. Vào Discord và theo dõi mình trên TikTok.</string>
     <string name="community_discord">Vào Discord</string>

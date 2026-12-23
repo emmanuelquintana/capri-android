@@ -223,6 +223,10 @@
     <string name="size_m">Normale</string>
     <string name="size_l">Grande</string>
     <string name="size_xl">Enorme</string>
+    <string name="ob_size_line">Quanto grande vuoi che sia sul tuo schermo?</string>
+    <string name="ob_size_how">Scegli una dimensione e mi vedrai già a quella dimensione qui. Puoi cambiarla dopo in Impostazioni › Dimensione.</string>
+    <string name="size_pick_hint">Anteprima del tuo schermo: ecco quanto sarà grande Capri.</string>
+    <string name="size_pick_now">Adesso: %1$s</string>
     <string name="community_title">Unisciti alla community</string>
     <string name="community_how">Le novità di Capri prima di tutti, idee, bug e persone che ce l’hanno anche loro sul telefono. Vieni su Discord e seguimi su TikTok.</string>
     <string name="community_discord">Entra nel Discord</string>

@@ -225,6 +225,10 @@
     <string name="size_m">Normal</string>
     <string name="size_l">Large</string>
     <string name="size_xl">Huge</string>
+    <string name="ob_size_line">How big do you want me on your screen?</string>
+    <string name="ob_size_how">Pick a size and you\'ll see me at that size right here. You can change it later in Settings › Size.</string>
+    <string name="size_pick_hint">Preview of your screen: this is how big Capri will look.</string>
+    <string name="size_pick_now">Right now: %1$s</string>
     <string name="community_title">Join the community</string>
     <string name="community_how">Capri news before anyone else, ideas, bugs, and people who have her on their phone too. Come to the Discord and follow me on TikTok.</string>
     <string name="community_discord">Join the Discord</string>
