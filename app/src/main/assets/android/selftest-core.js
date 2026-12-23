@@ -187,5 +187,5 @@ export function report(lang, results = []) {
   });
   const bad = lines.filter((l) => !l.good).length;
   const head = bad ? s.some.replace('{n}', bad) : s.allOk;
-  return { ok: bad === 0, bad, lines, line: [head, ...lines.map((l) => `${l.mark} ${l.text}`)].join('\n') };
+  return { ok: bad === 0, bad, keys: results.map((r) => r.key), lines, line: [head, ...lines.map((l) => `${l.mark} ${l.text}`)].join('\n') };
 }
