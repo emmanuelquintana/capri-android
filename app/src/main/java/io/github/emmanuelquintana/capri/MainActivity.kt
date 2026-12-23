@@ -635,7 +635,7 @@ class MainActivity : Activity() {
         askContactsIfWanted(intent)
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
-        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !recommendedOnce() && !selfTestOnce() && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !recapOnce()) inviteOnce() }, 1500)
+        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !recommendedOnce() && !selfTestOnce() && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !android7Once() && !recapOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
         // (emulator screenshots) a guide to open on top of its screen: --es guide <id>
@@ -1291,6 +1291,30 @@ class MainActivity : Activity() {
     }
 
     private lateinit var todoBox: LinearLayout
+
+    /**
+     * Once, on Android 7 (below 26): the few things that are simpler there, said plainly. Only what Capri really changes:
+     * modo ligero by itself (Perf.modest), no screenshot command below 9 (ControlService), no neural voice below 10 (CapriNeural).
+     */
+    private fun android7Once(): Boolean {
+        val prefs = getSharedPreferences("app", MODE_PRIVATE)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O || wantsUpdate || prefs.getBoolean("android7Told", false) || OnboardingActivity.needed(this)) return false
+        prefs.edit().putBoolean("android7Told", true).apply()
+        val dialog = android.app.Dialog(this)
+        val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
+            addView(ui.label(getString(R.string.android7_title)))
+            addView(ui.text(getString(R.string.android7_body), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+            addView(ui.button(getString(R.string.main_ok), Ui.Kind.MAIN) { dialog.dismiss() }, ui.block(12))
+        }
+        val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(pad)
+        dialog.setCancelable(true)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
+        dialog.show()
+        return true
+    }
 
     /**
      * (1.17.0) Once, on the opening after the recommended settings (and so after the keys of the welcome): she offers to test the

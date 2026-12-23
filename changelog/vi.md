@@ -52,6 +52,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Danh sách bằng giọng nói:** nói «thêm sữa vào danh sách mua sắm» hoặc «còn thiếu gì?», cô ấy sẽ giữ các danh sách của bạn (mua sắm, việc cần làm hoặc danh sách bạn tạo). Chạm để đánh dấu những gì đã có; nếu bạn ghép nối PC, danh sách sẽ giống nhau trên điện thoại và PC.
 
 - **🛠️ Sửa lỗi**
+- Capri giờ đã cài đặt và chạy được trên Android 7 và 7.1 (trước đây báo «gói không hợp lệ»).
 - **Spotify cho biết lỗi ở đâu:** nếu Client ID không hợp lệ (32 chữ cái và số) Capri sẽ nói rõ, và nếu Spotify không kết nối xong Capri nhắc rằng trang nhà phát triển cần Premium.
 - **Tài khoản tiết kiệm hạn mức:** lưu tối đa mỗi giờ một lần, và một lần đọc lỗi không còn ghi đè bản sao trên đám mây.
 

@@ -52,6 +52,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Listas por voz:** diga «adiciona leite na lista do mercado» ou «o que me falta?» e ela guarda suas listas (do mercado, de compras, pendências ou as que você criar). Marque o que já tem com um toque; se você vincular seu PC, as listas ficam iguais no celular e no PC.
 
 - **🛠️ Correções**
+- A Capri agora se instala e funciona no Android 7 e 7.1 (antes dizia «pacote inválido»).
 - **O Spotify diz o que falha:** se o Client ID não for válido (32 letras e números) ela avisa, e se o Spotify não terminar de conectar lembra que o painel de desenvolvedores exige Premium.
 - **Sua conta poupa a cota:** salva no máximo uma vez por hora, e uma leitura que falha já não sobrescreve sua cópia na nuvem.
 

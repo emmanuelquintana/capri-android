@@ -52,6 +52,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Sprachlisten:** sag „Capri, setz Milch auf die Einkaufsliste“ oder „Was fehlt mir noch?“, und sie führt deine Listen (Einkauf, Besorgungen, To-dos oder eigene). Erledigtes hakst du mit einem Tipp ab; wenn du deinen PC koppelst, sind die Listen auf Handy und PC gleich.
 
 - **🛠️ Fehlerbehebungen**
+- Capri lässt sich jetzt auf Android 7 und 7.1 installieren und läuft dort (vorher hieß es „Paket ungültig“).
 - **Spotify sagt, was nicht stimmt:** Ist die Client-ID ungültig (32 Buchstaben und Zahlen), sagt sie es, und schließt Spotify die Verbindung nicht ab, erinnert sie daran, dass das Entwickler-Dashboard Premium verlangt.
 - **Dein Konto schont das Kontingent:** höchstens ein Speichern pro Stunde, und ein fehlgeschlagenes Lesen überschreibt deine Cloud-Kopie nicht mehr.
 

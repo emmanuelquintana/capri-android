@@ -53,6 +53,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Listas por voz:** di «Capri, agrega leche al súper» o «¿qué me falta?» y ella lleva tus listas (la del súper, compras, pendientes o las que crees). Tacha lo que ya tienes con un toque; si vinculas tu compu, las listas quedan iguales en el celular y en la PC.
 
 - **🛠️ Errores corregidos**
+- Capri ya se instala y funciona en Android 7 y 7.1 (antes decía “paquete no válido”).
 - **Spotify te dice qué falla:** si el Client ID no es válido (son 32 letras y números), te lo explica, y si Spotify no termina de conectar te recuerda que su panel de desarrolladores pide Premium.
 - **Tu cuenta cuida el cupo:** se guarda como máximo una vez por hora y una lectura fallida ya no puede pisar tu copia en la nube.
 

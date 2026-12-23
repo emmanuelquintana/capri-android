@@ -52,6 +52,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Listes à la voix :** dis « ajoute du lait à la liste de courses » ou « qu’est-ce qu’il me faut ? » et elle tient tes listes (courses, achats, à faire ou celles que tu crées). Coche ce que tu as d’un geste ; si tu relies ton PC, les listes sont les mêmes sur ton téléphone et sur le PC.
 
 - **🛠️ Corrections**
+- Capri s’installe et fonctionne désormais sur Android 7 et 7.1 (avant, ça disait « paquet non valide »).
 - **Spotify t’explique ce qui cloche :** si l’ID client n’est pas valide (32 lettres et chiffres) elle te le dit, et si Spotify ne termine pas la connexion elle rappelle que son tableau de bord développeur demande Premium.
 - **Ton compte ménage le quota :** une sauvegarde par heure au maximum, et une lecture ratée ne peut plus écraser ta copie dans le cloud.
 

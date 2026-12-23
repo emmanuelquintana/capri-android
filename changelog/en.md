@@ -52,6 +52,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Voice lists:** say “add milk to the shopping list” or “what do I need?” and she keeps your lists (the grocery one, shopping, to-dos or any you make). Tick off what you have with a tap; if you pair your PC, the lists match on your phone and PC.
 
 - **🛠️ Bug fixes**
+- Capri now installs and works on Android 7 and 7.1 (it used to say “invalid package”).
 - **Spotify tells you what’s wrong:** if the Client ID isn’t valid (32 letters and numbers) it says so, and if Spotify doesn’t finish connecting it reminds you its developer dashboard needs Premium.
 - **Your account saves the quota:** it saves at most once an hour, and a failed read can no longer overwrite your cloud copy.
 

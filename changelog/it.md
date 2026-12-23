@@ -52,6 +52,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Liste a voce:** di’ «Capri, aggiungi latte alla lista della spesa» o «cosa mi manca?» e lei tiene le tue liste (la spesa, le compere, le cose da fare o quelle che crei). Spunta con un tocco ciò che hai già; se abbini il PC, le liste restano uguali sul telefono e sul PC.
 
 - **🛠️ Correzioni**
+- Capri ora si installa e funziona su Android 7 e 7.1 (prima diceva «pacchetto non valido»).
 - **Spotify ti dice cosa non va:** se il Client ID non è valido (32 lettere e numeri) lo spiega, e se Spotify non completa la connessione ricorda che il pannello sviluppatori richiede Premium.
 - **Il tuo account risparmia la quota:** salva al massimo una volta l’ora, e una lettura fallita non può più sovrascrivere la tua copia nel cloud.
 

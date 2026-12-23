@@ -398,8 +398,11 @@ object Updater {
                 else -> {
                     val why = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "status $status"
                     Diag.add("E", "update failed: $why")
-                    val msg = if (status == PackageInstaller.STATUS_FAILURE_CONFLICT || status == PackageInstaller.STATUS_FAILURE_INCOMPATIBLE)
-                        R.string.update_conflict else R.string.update_failed
+                    val msg = when (status) {
+                        PackageInstaller.STATUS_FAILURE_STORAGE -> R.string.update_storage
+                        PackageInstaller.STATUS_FAILURE_CONFLICT, PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> R.string.update_conflict
+                        else -> R.string.update_failed
+                    }
                     Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                     // its page, to download it there instead
                     runCatching {
