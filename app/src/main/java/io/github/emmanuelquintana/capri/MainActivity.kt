@@ -999,7 +999,6 @@ class MainActivity : Activity() {
         AppChat.spokenListener = null
         AppChat.partialListener = null
         Ears.voiceListener = null
-        guideVoice.shutdown()
         super.onDestroy()
     }
 
@@ -4186,7 +4185,7 @@ class MainActivity : Activity() {
     /** (1.17) The setup phrases (the startup popup, the voice download): "setup.s1".."setup.s6" out loud, with her pack. */
     private fun setupSay(prefix: String) = clipSay(prefix, "setup")
 
-    /** Returns true when a clip of her pack was sent to be said (so the phone's voice stays quiet); false when there is none. */
+    /** Returns true when a clip of her pack was sent to be said; false when there is none (then only the text shows, never the phone's voice). */
     private fun clipSay(prefix: String, id: String): Boolean {
         if (prefix.isEmpty()) { preview?.let { runCatching { it.stop() } }; return false }
         val lang = CapriVoice.voiceLang(Lang.current(this)) ?: return false
@@ -4218,7 +4217,6 @@ class MainActivity : Activity() {
     // Novedades and the offer to get her voice
     private val voiceSpots = HashMap<String, View>()
     private var tour: Tour? = null // (1.12.1) the guided view on screen, so Back closes it first
-    private val guideVoice = GuideVoice(this) // (1.17) a guide's step read aloud with the phone's voice, when there is no clip
 
     private fun voiceTutorial() {
         val (_, steps) = Tour.load(this, "android/tour-voz.json") ?: return
@@ -4293,8 +4291,8 @@ class MainActivity : Activity() {
     }
 
     /**
-     * (1.17) A guide from guides.json, started only by its «Empezar». Each step's phrase out loud: her clip when her pack
-     * has it, else the phone's voice (when «Leer en voz alta» and «Hablar» are on). Ticked when its last step is done.
+     * (1.17) A guide from guides.json, started only by its «Empezar». Each step's phrase out loud with her clip, when her
+     * pack has it and «Leer en voz alta» and «Hablar» are on; no clip, no voice: the step is only text. Ticked when its last step is done.
      */
     private fun guideTour(id: String) {
         if (tour != null) return
@@ -4302,21 +4300,18 @@ class MainActivity : Activity() {
         tour = Tour(this, ui, shell, steps, ::tourTarget) {
             if (tour?.finished == true) markGuideDone(id)
             tour = null
-            guideVoice.stop()
+            clipSay("", "guide") // silences the step's clip
             drawGuides()
         }.also {
-            it.speak = { say, text -> guideSpeak(say, text) }
+            it.speak = { say, _ -> guideSpeak(say) }
             it.go = { key -> openGroup(key) } // «Abrir ahora»: the guide closes and its screen opens
             it.start()
         }
     }
 
-    /** A guide step's phrase: her clip, else the phone's voice when it is allowed; "" stops both. */
-    private fun guideSpeak(say: String, text: String) {
-        guideVoice.stop()
-        if (say.isEmpty()) { clipSay("", "guide"); return }
-        if (clipSay(say, "guide")) return
-        if (guideSpeakOn() && Store(this).configFlag("speak", true)) guideVoice.say(text)
+    /** A guide step's clip out loud, only with «Leer en voz alta» on; "" or no clip silences it (the text stays). */
+    private fun guideSpeak(say: String) {
+        if (say.isEmpty() || !guideSpeakOn() || !clipSay(say, "guide")) clipSay("", "guide")
     }
 
     private fun markGuideDone(id: String) {

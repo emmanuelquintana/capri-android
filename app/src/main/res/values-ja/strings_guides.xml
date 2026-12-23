@@ -4,7 +4,7 @@
     <string name="guides_row_how">AI・音声・許可・音楽・アカウントを、声で案内しながら一歩ずつ。</string>
     <string name="guides_title">設定ガイド</string>
     <string name="guides_how">各ガイドはCapriの一部を案内します。自動では始まりません。始めるタイミングはあなたが決めます。</string>
-    <string name="guides_speak">読み上げる</string>
+    <string name="guides_speak">Capriの声で読み上げる</string>
     <string name="guides_minutes">%d分</string>
     <string name="guides_done">完了</string>
     <string name="guides_start">はじめる</string>

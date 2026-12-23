@@ -27,7 +27,7 @@ import android.widget.Toast
  * Her welcome, the first time the app opens: she boots up, says hello, asks what to call you,
  * which AI answers her, and walks through each permission saying what it's for. Then she starts.
  * Six pages, each arriving with a glitch and her line typed out as on her panel. (1.17) Her AI and her voice (Fish)
- * are optional and explained step by step; each of those pages reads its explanation aloud (GuideVoice).
+ * are optional and explained step by step; each of those pages reads its explanation aloud with her clips (ClipSay).
  */
 class OnboardingActivity : Activity() {
     override fun attachBaseContext(newBase: android.content.Context) = super.attachBaseContext(Lang.wrap(newBase))
@@ -58,7 +58,7 @@ class OnboardingActivity : Activity() {
     private var fishChecking = false
 
     // (1.17) read aloud with the phone's voice, on the pages that explain something
-    private val guideVoice = GuideVoice(this)
+    private val clips = ClipSay(this)
     private var reading = false
 
     // her permissions page, refreshed when you come back from Android's settings
@@ -110,7 +110,7 @@ class OnboardingActivity : Activity() {
     }
 
     override fun onDestroy() {
-        guideVoice.shutdown()
+        clips.stop()
         super.onDestroy()
     }
 
@@ -132,7 +132,7 @@ class OnboardingActivity : Activity() {
         }
         if (to < 0 || to >= PAGES) return
         hideKeyboard()
-        guideVoice.stop() // (1.17) a page's voice stops when you change page
+        clips.stop() // (1.17) a page's voice stops when you change page
         reading = false
         at = to
         page.removeAllViews()
@@ -346,7 +346,7 @@ class OnboardingActivity : Activity() {
         val line = getString(R.string.ob_ai_line, callMe)
         val how = getString(R.string.ob_ai_how)
         says("smug", line, how)
-        listen("$line $how ${getString(R.string.ob_ai_help)}")
+        listen("guide.ob.s1")
         // (1.17, Emma) the answer for whoever doesn't know which to pick, above the options
         val help = ui.card(Hud.CYAN).apply {
             addView(ui.text(getString(R.string.ob_ai_help), 14f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) })
@@ -385,7 +385,7 @@ class OnboardingActivity : Activity() {
         val line = getString(R.string.ob_voice_line)
         val how = getString(R.string.ob_voice_how)
         says("thinking", line, how)
-        listen("$line $how ${getString(R.string.ob_voice_optional)}")
+        listen("guide.ob.s2")
         // the three steps, numbered, in plain words
         page.addView(ui.card(Hud.CYAN).apply {
             addView(ui.text(getString(R.string.ob_voice_steps), 16f, Hud.PAPER, ui.head).apply { setLineSpacing(0f, 1.3f) })
@@ -442,14 +442,17 @@ class OnboardingActivity : Activity() {
 
     // ---------- (1.17) read aloud: the page's explanation with the phone's voice, and a 🔊 to hear it again or silence it ----------
 
-    /** Her voice on this phone only when «Leer en voz alta» and «Hablar» are on: the same rule as the guides (MainActivity.guideSpeak). */
+    /** Her voice only when «Leer en voz alta» and «Hablar» are on: the same rule as the guides (MainActivity.guideSpeak). */
     private fun speakOn() = getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean("guideSpeak", true) && Store(this).configFlag("speak", true)
 
-    /** Reads [words] now and adds the 🔊 under the page's words. Tap it while it talks to silence it, tap again to hear it. */
-    private fun listen(words: String) {
-        guideVoice.stop()
+    /**
+     * Says the page's clip of her pack now (eventId [prefix]) and adds the 🔊 under the words, only when that clip exists.
+     * Tap it while she talks to silence her, tap again to hear her. Without a clip (pack not downloaded) there is no 🔊 and nothing sounds.
+     */
+    private fun listen(prefix: String) {
+        clips.stop()
         reading = false
-        if (!speakOn()) return
+        if (!speakOn() || !clips.has(prefix)) return
         val btn = ui.text("🔊", 20f, Hud.GREEN, ui.body).apply {
             gravity = Gravity.CENTER
             minimumWidth = ui.dpi(52)
@@ -457,13 +460,18 @@ class OnboardingActivity : Activity() {
             contentDescription = getString(R.string.ob_listen)
             isClickable = true
             setOnClickListener {
-                if (reading) guideVoice.stop() else guideVoice.say(words)
-                reading = !reading
+                if (reading) {
+                    clips.stop()
+                    reading = false
+                } else {
+                    reading = true
+                    clips.say(prefix, "guide") { reading = false }
+                }
             }
         }
         page.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = ui.dpi(12) })
         reading = true
-        guideVoice.say(words)
+        clips.say(prefix, "guide") { reading = false }
     }
 
     private fun isKeyed(id: String) = CapriSettings.KEYED.any { it.id == id }
@@ -630,7 +638,7 @@ class OnboardingActivity : Activity() {
     private fun permsPage() {
         page.gravity = Gravity.TOP
         says("wide", getString(R.string.ob_perm_line), getString(R.string.ob_perm_how))
-        listen("${getString(R.string.ob_perm_line)} ${getString(R.string.ob_perm_how)}")
+        listen("guide.ob.s3")
         val all = Permissions.all(this)
         val must = all.filter { it.required }
         val extra = all.filter { !it.required }

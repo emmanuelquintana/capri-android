@@ -32,7 +32,16 @@ def _rows():
     return rows
 
 
-GENERAL = _rows()
+# frases de la bienvenida de Android (guide.ob.sN: IA, su voz, permisos) y del primer arranque de PC (guide.keys.sN: IA, Fish, listo)
+EXTRA = [
+    ("guide.ob.s1", "happy", "guide", "Elige con qué IA hablo. La gratis no pide clave; la tuya es opcional y más rápida.", "Pick which AI I use. The free one needs no key; yours is optional and faster."),
+    ("guide.ob.s2", "happy", "guide", "Para oírme con mi voz, pega tu clave de Fish. Es opcional: sin ella uso mi voz local.", "To hear my voice, paste your Fish key. It's optional: without it I use my local voice."),
+    ("guide.ob.s3", "soft", "guide", "Estos permisos me dejan aparecer en tu pantalla. Solo el primero es necesario.", "These let me appear on your screen. Only the first one is required."),
+    ("guide.keys.s1", "happy", "guide", "Elige tu IA. La gratis no pide clave; la tuya es opcional y más rápida.", "Choose your AI. The free one needs no key; yours is optional and faster."),
+    ("guide.keys.s2", "happy", "guide", "Pega tu clave de Fish para oírme con mi voz. Es opcional.", "Paste your Fish key to hear me in my own voice. It's optional."),
+    ("guide.keys.s3", "playful", "guide", "Listo, ya quedó todo. Puedes cambiarlo cuando quieras en Ajustes.", "All set. You can change it any time in Settings."),
+]
+GENERAL = _rows() + EXTRA
 NAVIDAD = []
 f.GENERAL, f.NAVIDAD = GENERAL, NAVIDAD
 
