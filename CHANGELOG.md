@@ -66,6 +66,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Capri te avisa cuando te llaman:** cuando entra una llamada te lo dice en voz alta, y puedes elegir si dice quién llama. Usa el acceso a notificaciones que ya diste: no pide tu teléfono ni tus contactos. Es opcional, y también puedes mandar el aviso a tu PC.
 
 - **🛠️ Errores corregidos**
+- Capri ya se instala y funciona en Android 7 y 7.1 (antes decía “paquete no válido”).
 - **Spotify te dice qué falla:** si el Client ID no es válido (son 32 letras y números), te lo explica, y si Spotify no termina de conectar te recuerda que su panel de desarrolladores pide Premium.
 - **Tu cuenta cuida el cupo:** se guarda como máximo una vez por hora y una lectura fallida ya no puede pisar tu copia en la nube.
 

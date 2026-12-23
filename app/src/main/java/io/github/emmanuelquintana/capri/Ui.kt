@@ -36,9 +36,9 @@ import android.widget.TextView
  * (typed out letter by letter, glitched in).
  */
 class Ui(private val a: Activity) {
-    val head: Typeface = a.resources.getFont(R.font.chakrapetch_bold)
-    val body: Typeface = a.resources.getFont(R.font.chakrapetch_semibold)
-    val mono: Typeface = a.resources.getFont(R.font.jetbrains_mono)
+    val head: Typeface = Compat.font(a, R.font.chakrapetch_bold, Typeface.DEFAULT_BOLD)
+    val body: Typeface = Compat.font(a, R.font.chakrapetch_semibold, Typeface.DEFAULT)
+    val mono: Typeface = Compat.font(a, R.font.jetbrains_mono, Typeface.MONOSPACE)
     private val density = a.resources.displayMetrics.density
     private val main = Handler(Looper.getMainLooper())
 
@@ -261,7 +261,7 @@ class Ui(private val a: Activity) {
     @Volatile var motionLevel = 2
 
     fun motionFrom(ctx: android.content.Context): Int {
-        if (!ValueAnimator.areAnimatorsEnabled()) return 0
+        if (!Compat.animatorsEnabled(ctx)) return 0
         val mode = Perf.mode(ctx)
         val motion = Store(ctx).configString("motion") ?: "auto"
         if (mode == "ultra" || motion == "off") return 0
@@ -974,7 +974,7 @@ class BoltWipe(c: Context) : View(c) {
     fun play(toRight: Boolean) {
         anim?.cancel()
         goRight = toRight
-        if (!ValueAnimator.areAnimatorsEnabled()) { // system animations off: nothing to show
+        if (!Compat.animatorsEnabled(context)) { // system animations off: nothing to show
             progress = -1f
             invalidate()
             return

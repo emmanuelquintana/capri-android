@@ -65,6 +65,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Capri sagt dir Bescheid, wenn du angerufen wirst:** wenn ein Anruf kommt, sagt sie es laut, und du kannst wählen, ob sie sagt, wer anruft. Sie nutzt den Benachrichtigungszugriff, den du schon gegeben hast, nicht dein Telefon oder deine Kontakte. Es ist optional, und du kannst die Meldung auch an deinen PC schicken.
 
 - **🛠️ Fehlerbehebungen**
+- Capri lässt sich jetzt auf Android 7 und 7.1 installieren und läuft dort (vorher hieß es „Paket ungültig“).
 - **Spotify sagt, was nicht stimmt:** Ist die Client-ID ungültig (32 Buchstaben und Zahlen), sagt sie es, und schließt Spotify die Verbindung nicht ab, erinnert sie daran, dass das Entwickler-Dashboard Premium verlangt.
 - **Dein Konto schont das Kontingent:** höchstens ein Speichern pro Stunde, und ein fehlgeschlagenes Lesen überschreibt deine Cloud-Kopie nicht mehr.
 

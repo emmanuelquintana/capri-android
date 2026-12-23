@@ -47,8 +47,11 @@
     <string name="update_downloading">Lädt herunter… %1$d %%</string>
     <string name="update_installing">Bestätige es auf dem Bildschirm, den Android zeigt</string>
     <string name="update_allow">Erlaube Capri, Apps zu installieren, komm dann zurück und tipp auf Aktualisieren.</string>
-    <string name="update_failed">Das Update hat von hier nicht geklappt: Seine Seite öffnet sich, damit du es herunterladen kannst.</string>
+    <string name="update_failed">Das Update ließ sich von hier nicht installieren. Seine Seite öffnet sich: Lade es in Chrome erneut herunter und öffne die Datei, um es zu installieren.</string>
     <string name="update_conflict">Diese Version wurde anders signiert: Deinstalliere Capri einmal und installiere sie neu. Danach installieren sich Updates darüber.</string>
+    <string name="update_storage">Nicht genug freier Speicher, um das Update zu installieren: Gib auf deinem Handy etwas Platz frei und versuche es noch einmal.</string>
+    <string name="android7_title">Capri auf Android 7</string>
+    <string name="android7_body">Du bist auf Android 7: Capri funktioniert, aber ein paar Dinge laufen einfacher, damit sie flüssig bleibt:\n• Sie wird von selbst im Leichtmodus gezeichnet (weniger Effekte, ohne Unschärfe), außer du änderst es unter Einstellungen.\n• Der Befehl „Bildschirmfoto machen“ ist nicht verfügbar (er beginnt bei Android 9).\n• Die neuronale Stimme, die auf dem Handy läuft, ist nicht verfügbar; sie nutzt deine anderen Stimmen.</string>
     <string name="news_photo_show">Foto anzeigen</string>
     <string name="news_photo_hide">Foto ausblenden</string>
     <string name="news_photo_error">Foto konnte nicht geladen werden · tippen zum Wiederholen</string>

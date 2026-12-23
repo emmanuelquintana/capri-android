@@ -643,7 +643,7 @@ class ShareActivity : Activity() {
                     if (mono.size < rate * seconds) mono = mono.copyOf(rate * seconds)
                 } else if (o >= 0) {
                     val raw = codec.getOutputBuffer(o)!!
-                    raw.position(info.offset)
+                    (raw as java.nio.Buffer).position(info.offset)
                     val out = raw.order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()
                     val frames = info.size / 2 / channels
                     var f = 0

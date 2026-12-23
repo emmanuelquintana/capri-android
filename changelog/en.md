@@ -65,6 +65,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Capri tells you when someone calls:** when a call comes in she says so out loud, and you can choose whether she says who is calling. It uses the notification access you already gave: it doesn't ask for your phone or your contacts. It's optional, and you can also send the alert to your PC.
 
 - **🛠️ Bug fixes**
+- Capri now installs and works on Android 7 and 7.1 (it used to say “invalid package”).
 - **Spotify tells you what’s wrong:** if the Client ID isn’t valid (32 letters and numbers) it says so, and if Spotify doesn’t finish connecting it reminds you its developer dashboard needs Premium.
 - **Your account saves the quota:** it saves at most once an hour, and a failed read can no longer overwrite your cloud copy.
 

@@ -65,6 +65,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Capri báo cho bạn khi có cuộc gọi đến:** khi có cuộc gọi, bạn ấy nói to lên, và bạn có thể chọn có nói ai đang gọi hay không. Dùng quyền truy cập thông báo bạn đã cấp: không hỏi điện thoại hay danh bạ. Đây là tùy chọn, và bạn cũng có thể gửi thông báo sang PC.
 
 - **🛠️ Sửa lỗi**
+- Capri giờ đã cài đặt và chạy được trên Android 7 và 7.1 (trước đây báo «gói không hợp lệ»).
 - **Spotify cho biết lỗi ở đâu:** nếu Client ID không hợp lệ (32 chữ cái và số) Capri sẽ nói rõ, và nếu Spotify không kết nối xong Capri nhắc rằng trang nhà phát triển cần Premium.
 - **Tài khoản tiết kiệm hạn mức:** lưu tối đa mỗi giờ một lần, và một lần đọc lỗi không còn ghi đè bản sao trên đám mây.
 

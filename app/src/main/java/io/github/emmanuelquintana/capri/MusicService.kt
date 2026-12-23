@@ -1,7 +1,6 @@
 package io.github.emmanuelquintana.capri
 
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
@@ -10,7 +9,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.media.AudioAttributes
-import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaMetadata
 import android.media.MediaPlayer
@@ -37,17 +35,16 @@ class MusicService : Service() {
     private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
     private val focus by lazy {
-        AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(attributes)
-            .setOnAudioFocusChangeListener { change ->
-                when (change) {
-                    AudioManager.AUDIOFOCUS_GAIN -> if (resumeOnFocus) { resumeOnFocus = false; resume() }
-                    AudioManager.AUDIOFOCUS_LOSS_TRANSIENT, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
-                        resumeOnFocus = playing
-                        pause(keepFocus = true)
-                    }
-                    AudioManager.AUDIOFOCUS_LOSS -> pause()
+        Compat.Focus(audio, AudioManager.AUDIOFOCUS_GAIN, attributes, null, AudioManager.OnAudioFocusChangeListener { change ->
+            when (change) {
+                AudioManager.AUDIOFOCUS_GAIN -> if (resumeOnFocus) { resumeOnFocus = false; resume() }
+                AudioManager.AUDIOFOCUS_LOSS_TRANSIENT, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
+                    resumeOnFocus = playing
+                    pause(keepFocus = true)
                 }
-            }.build()
+                AudioManager.AUDIOFOCUS_LOSS -> pause()
+            }
+        })
     }
     private val noisy = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -66,7 +63,7 @@ class MusicService : Service() {
         super.onCreate()
         live = this
         val manager = getSystemService(NotificationManager::class.java)!!
-        manager.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.tab_music), NotificationManager.IMPORTANCE_LOW))
+        Compat.channel(manager, CHANNEL, getString(R.string.tab_music), NotificationManager.IMPORTANCE_LOW)
         session = MediaSession(this, "Capri").apply {
             setSessionActivity(open())
             setCallback(object : MediaSession.Callback() {
@@ -147,7 +144,7 @@ class MusicService : Service() {
         error = "audio"
         player?.release()
         player = null
-        audio.abandonAudioFocusRequest(focus)
+        focus.abandon()
         update()
     }
 
@@ -158,7 +155,7 @@ class MusicService : Service() {
             return
         }
         if (!prepared || playing) return
-        if (audio.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+        if (focus.request() != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
             error = "focus"
             return update()
         }
@@ -170,7 +167,7 @@ class MusicService : Service() {
         playing = false
         if (!keepFocus) {
             resumeOnFocus = false
-            audio.abandonAudioFocusRequest(focus)
+            focus.abandon()
         }
         update()
     }
@@ -228,7 +225,7 @@ class MusicService : Service() {
         Notification.Action.Builder(null, getString(title), PendingIntent.getService(this, code,
             Intent(this, MusicService::class.java).setAction(name), PendingIntent.FLAG_IMMUTABLE)).build()
 
-    private fun notification() = Notification.Builder(this, CHANNEL)
+    private fun notification() = Compat.builder(this, CHANNEL, NotificationManager.IMPORTANCE_LOW)
         .setContentTitle(track?.title ?: getString(R.string.tab_music))
         .setSmallIcon(R.drawable.ic_notify).setContentIntent(open()).setOnlyAlertOnce(true)
         .setOngoing(playing).setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -243,7 +240,7 @@ class MusicService : Service() {
         ticker.removeCallbacksAndMessages(null)
         unregisterReceiver(noisy)
         player?.release()
-        audio.abandonAudioFocusRequest(focus)
+        focus.abandon()
         session.release()
         snapshot = JSONObject()
         if (live === this) live = null
@@ -267,7 +264,7 @@ class MusicService : Service() {
                 val intent = Intent(c, MusicService::class.java).setAction(action).putExtra("id", id).putExtra("ms", ms)
                 if (queue != null) intent.putStringArrayListExtra("queue", ArrayList(queue))
                 if (repeat != null) intent.putExtra("repeat", repeat)
-                c.startForegroundService(intent)
+                Compat.startForeground(c, intent)
             }.isSuccess
         }
     }

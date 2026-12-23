@@ -47,8 +47,11 @@
     <string name="update_downloading">Đang tải… %1$d %%</string>
     <string name="update_installing">Xác nhận trên màn hình Android hiện ra</string>
     <string name="update_allow">Cho phép Capri cài đặt ứng dụng, rồi quay lại và chạm Cập nhật.</string>
-    <string name="update_failed">Không cập nhật được từ đây: trang của bản cập nhật sẽ mở để bạn tải về.</string>
+    <string name="update_failed">Không cài được bản cập nhật từ đây. Trang của bản cập nhật sẽ mở: hãy tải lại từ Chrome và mở tệp để cài.</string>
     <string name="update_conflict">Phiên bản này được ký khác: gỡ Capri một lần rồi cài lại. Sau đó các bản cập nhật sẽ cài đè lên.</string>
+    <string name="update_storage">Không đủ dung lượng trống để cài bản cập nhật: hãy giải phóng bớt dung lượng trên điện thoại rồi thử lại.</string>
+    <string name="android7_title">Capri trên Android 7</string>
+    <string name="android7_body">Bạn đang dùng Android 7: Capri vẫn chạy, nhưng một vài thứ được đơn giản hóa để Capri chạy mượt hơn:\n• Capri tự vẽ ở chế độ nhẹ (ít hiệu ứng, không làm mờ), trừ khi bạn đổi trong Cài đặt.\n• Lệnh «chụp màn hình» không dùng được (có từ Android 9).\n• Giọng thần kinh chạy trên điện thoại không dùng được; Capri dùng các giọng khác của bạn.</string>
     <string name="news_photo_show">Xem ảnh</string>
     <string name="news_photo_hide">Ẩn ảnh</string>
     <string name="news_photo_error">Không tải được ảnh · chạm để thử lại</string>

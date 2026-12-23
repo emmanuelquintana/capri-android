@@ -65,6 +65,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Capri te prévient quand on t'appelle :** quand un appel arrive, elle le dit à voix haute, et tu peux choisir si elle dit qui appelle. Elle utilise l'accès aux notifications que tu as déjà donné : elle ne demande ni ton téléphone ni tes contacts. C'est facultatif, et tu peux aussi envoyer l'alerte à ton PC.
 
 - **🛠️ Corrections**
+- Capri s’installe et fonctionne désormais sur Android 7 et 7.1 (avant, ça disait « paquet non valide »).
 - **Spotify t’explique ce qui cloche :** si l’ID client n’est pas valide (32 lettres et chiffres) elle te le dit, et si Spotify ne termine pas la connexion elle rappelle que son tableau de bord développeur demande Premium.
 - **Ton compte ménage le quota :** une sauvegarde par heure au maximum, et une lecture ratée ne peut plus écraser ta copie dans le cloud.
 

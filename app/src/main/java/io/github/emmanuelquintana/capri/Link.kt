@@ -1,7 +1,6 @@
 package io.github.emmanuelquintana.capri
 
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -315,9 +314,9 @@ object Link {
         }
         val event = JSONObject().put("from", from)
         val nm = c.getSystemService(NotificationManager::class.java)
-        nm?.createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.link_channel), NotificationManager.IMPORTANCE_DEFAULT))
+        Compat.channel(nm, CHANNEL, c.getString(R.string.link_channel), NotificationManager.IMPORTANCE_DEFAULT)
         val id = (System.currentTimeMillis() % 100000).toInt() + 5000
-        val b = Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_notify).setColor(Hud.YELLOW).setAutoCancel(true)
+        val b = Compat.builder(c, CHANNEL, NotificationManager.IMPORTANCE_DEFAULT).setSmallIcon(R.drawable.ic_notify).setColor(Hud.YELLOW).setAutoCancel(true)
         if (kind == "file") {
             if (data.size > MAX_ITEM) return
             val saved = saveFile(c, LinkCrypto.safeName(name), data)

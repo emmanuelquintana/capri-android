@@ -65,6 +65,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **A Capri avisa quando te ligam:** quando chega uma ligação ela avisa em voz alta, e você pode escolher se ela diz quem está ligando. Usa o acesso às notificações que você já deu: não pede o seu celular nem os contatos. É opcional, e você também pode mandar o aviso para o PC.
 
 - **🛠️ Correções**
+- A Capri agora se instala e funciona no Android 7 e 7.1 (antes dizia «pacote inválido»).
 - **O Spotify diz o que falha:** se o Client ID não for válido (32 letras e números) ela avisa, e se o Spotify não terminar de conectar lembra que o painel de desenvolvedores exige Premium.
 - **Sua conta poupa a cota:** salva no máximo uma vez por hora, e uma leitura que falha já não sobrescreve sua cópia na nuvem.
 

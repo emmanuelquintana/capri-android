@@ -9,7 +9,8 @@ android {
 
     defaultConfig {
         applicationId = "io.github.emmanuelquintana.capri"
-        minSdk = 26
+        // Android 7.0 (API 24): los «paquete no válido» de los teléfonos viejos eran por minSdk 26
+        minSdk = 24
         targetSdk = 35
         // Capri Android's own numbering (MAJOR.MINOR.PATCH), not the desktop's;
         // versionCode = MAJOR*10000 + MINOR*100 + PATCH, always above the old 5xx builds
@@ -89,6 +90,9 @@ android {
     lint {
         // the report is kept as a CI artifact; a warning doesn't stop the APK
         abortOnError = false
+        // el informe en XML: android.yml busca ahí las APIs que Android 7 no tiene (NewApi) sin comprobar la versión
+        xmlReport = true
+        enable += listOf("NewApi")
     }
 
     packaging {
@@ -136,6 +140,7 @@ dependencies {
     implementation("com.alphacephei:vosk-android:0.3.75@aar")
     implementation("net.java.dev.jna:jna:5.18.1@aar")
     // (1.16) BankGuard: Shizuku lets her give herself the one permission that steps her aside from banks, with no computer
+    implementation("androidx.core:core-ktx:1.13.1") // (1.17) ResourcesCompat: her fonts on Android 7
     implementation("dev.rikka.shizuku:api:13.1.5")
     implementation("dev.rikka.shizuku:provider:13.1.5")
     implementation("com.squareup.okhttp3:okhttp:4.12.0") // GPT Live (GptLive.kt): the Realtime API speaks WebSocket
