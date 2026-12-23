@@ -12,6 +12,7 @@ CHANGELOG.md（スペイン語の原文）と同じ内容の日本語版です�
 - **フォルダをすぐ開く:** 「ダウンロードを開いて」「写真を開いて」「ファイルを開いて」で、スマホでもPCでもすぐ開くよ。
 - **計算と単位換算がその場で:** 「340の15%は」「12かける8」「10マイルをキロに」「サイコロ振って」「コイン投げて」がAIもネットもなしで通るよ。今日のまとめに、近い引き落としと残りの習慣も入ったよ。
 - **Explain this error:** with an error on screen, say "explain this error" and Capri looks at it (it asks you first) and tells you what it means and how to fix it.
+- **Find your files by date:** "find the invoice PDF from October", "yesterday's files" or "open the latest PDF I downloaded". On the PC, with the newest result or the month you say.
 - **音声つきの設定ガイド:** AI・音声・許可・音楽・アカウントを一歩ずつ。
 - **はじめに、Capriに声をつけるためのAIキーとFishキー（どちらも任意）の入れ方を説明します：** 一歩ずつ、読み上げつき。飛ばしても大丈夫です。
 - **「どこに置いたっけ？」:** 「パスポートは引き出しに入れた」と伝えれば、何か月後でも「パスポートどこに置いたっけ？」で答えます。保存はこのスマホの中だけで、AIにもアカウントにも送らず、ロック中はアプリを開くまで答えません。「しまったものの一覧」で確認、「パスポートの場所を忘れて」で削除。パスワードや番号は保存しません。 「マイCapri › どこに置いたっけ」で一覧・編集もできます。
