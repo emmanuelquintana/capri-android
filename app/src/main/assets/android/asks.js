@@ -22,6 +22,7 @@ import { calendarAsk } from './calendar.js'; // (1.17.0) «ponme dentista el jue
 import { askedFolder, folderLine } from './folders-core.js'; // (1.17.0) «abre mis descargas / fotos / archivos»
 import { lookupAsk } from './lookup.js'; // (1.17.0) «busca en Wikipedia…»: reads the answer
 import { quick } from './utility-core.js'; // (1.17.0) cuentas, conversiones, dado y moneda al momento
+import { slowAsk } from './slow.js'; // (1.17.0) «¿por qué va lenta mi compu / mi celular?»
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
 import { parseMessage } from './phone-act-core.js';
@@ -209,6 +210,8 @@ export function extraAsk(text, lang) {
   if (looked) return looked;
   const fast = quick(said, lang);
   if (fast) return { line: fast.line, face: 'smug' };
+  const slow = slowAsk(said, lang);
+  if (slow) return slow;
   // (1.17.0) your own routines by name: "crea la rutina modo estudio: …", "modo estudio", "mis rutinas", "para" (routines.js)
   if (words <= 40) {
     const routine = window.dev?.routines?.ask(said);
