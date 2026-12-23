@@ -477,7 +477,7 @@ class Ui(private val a: Activity) {
         /** The line icons of icons-spec.md: drawn on a 24-unit grid, a thin round stroke, no fill (the help dot aside). */
         private val grid = setOf(
             "camera", "clip", "search", "clapper", "help", "send", "mic", "plus", "close", "check",
-            "pin", "edit", "trash", "folder", "heart", "sparkle", "bell", "more")
+            "pin", "edit", "trash", "folder", "heart", "sparkle", "bell", "more", "call", "hangup")
 
         override fun draw(c: Canvas) {
             val b = RectF(bounds)
@@ -768,7 +768,8 @@ class Ui(private val a: Activity) {
                     path.arcTo(RectF(10f, 18f, 14f, 22f), 180f, -180f, false)
                     c.drawPath(path, p)
                 }
-                "call" -> { // (1.17) her call button: a handset
+                "call", "hangup" -> { // (1.17) her call button: a handset; the same one laid down (hung up) while in the call
+                    if (kind == "hangup") { c.save(); c.rotate(135f, 12f, 12f) }
                     path.reset()
                     path.moveTo(5f, 4f); path.lineTo(8.5f, 4f); path.lineTo(10.1f, 8f); path.lineTo(7.9f, 9.4f)
                     path.cubicTo(9.3f, 12.3f, 11.7f, 14.7f, 14.6f, 16.1f)
@@ -778,6 +779,7 @@ class Ui(private val a: Activity) {
                     path.cubicTo(3f, 4.9f, 3.9f, 4f, 5f, 4f)
                     path.close()
                     c.drawPath(path, p)
+                    if (kind == "hangup") c.restore()
                 }
             }
             c.restore()

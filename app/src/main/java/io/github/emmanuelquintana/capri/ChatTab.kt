@@ -331,6 +331,25 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             addView(row("search", R.string.you_chatlog_open) { PageActivity.open(a, "chatlog") }, ui.block(2))
             addView(row("clapper", R.string.ui16_tutorials_open) { (a as? MainActivity)?.openTutorials() }, ui.block(2))
             addView(row("help", R.string.chat_help) { help() }, ui.block(2))
+            // (1.17, Emma: «el interruptor para quitar a Capri del chat») here too, easy to find: tap flips it right in the menu
+            addView(ui.row().apply {
+                minimumHeight = ui.dpi(52)
+                gravity = Gravity.CENTER_VERTICAL
+                isClickable = true
+                ui.pressRow(this)
+                addView(ui.iconText("eye", Hud.YELLOW, 20f), LinearLayout.LayoutParams(ui.dpi(28), ui.dpi(28)).apply { rightMargin = ui.dpi(14) })
+                addView(ui.text(a.getString(R.string.chat_hide_title), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                val state = ui.text("", 11f, Hud.GREEN, ui.mono)
+                val paint = { state.text = a.getString(if (Store(a).configFlag("chatHide", false)) R.string.on else R.string.off).uppercase() }
+                paint()
+                addView(state)
+                setOnClickListener {
+                    CapriSettings.set(a, "chatHide", !Store(a).configFlag("chatHide", false))
+                    (a as? MainActivity)?.syncChatShy()
+                    applyHide()
+                    paint()
+                }
+            }, ui.block(2))
             addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(12))
         }
         showCard(dialog, card, 0.7)
