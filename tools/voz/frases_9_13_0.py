@@ -30,7 +30,7 @@ LANGS = ("es-MX", "en-US")
 IDX = {"es-MX": 3, "en-US": 4}
 LAX_MIN = 0.6
 MAX_CHARS = 90
-MAX_FIJAS = 60
+MAX_FIJAS = 110  # tope de frases fijas nuevas por idioma (filas de FIJAS)
 KB_FRASE, KB_NOMBRE = 18, 6
 ENVIADOS = {"chars": 0, "llamadas": 0, "por_idioma": {"es-MX": 0, "en-US": 0}}
 NOMBRES_ESPERADOS = {"es-MX": 7, "en-US": 11}
@@ -46,6 +46,10 @@ FIJAS = [
     ('say.n1713-04', 'neutral', 'say', 'Sonido normal otra vez.', 'Normal sound again.'),  # RINGER_SAY.normal
     ('say.n1713-05', 'sad', 'say', 'No pude cambiarlo.', 'I couldn’t change it.'),  # RINGER_SAY.fail
     ('say.n1713-06', 'happy', 'say', 'Listo, en vibración.', 'Done, on vibrate.'),  # RINGER_SAY.vibrate
+    # PC (web/desktop/words-lock.js:4-5, LOCK_LINE): lo que dice con la app bloqueada (listen.js → answer, con voz)
+    ('say.n1713-07', 'soft', 'say', 'Estoy bloqueada. Abre la app y escribe tu código para desbloquearme.', 'I\'m locked. Open the app and type your code to unlock me.'),  # words-lock.js LOCK_LINE
+    # PC (web/desktop/host.js:2348, voiceTest sin clip): «probar mi voz» cuando no hay frase grabada para la prueba
+    ('say.n1713-08', 'happy', 'say', 'Esta es mi voz, aquí en tu computadora.', 'This is my voice, right here on your computer.'),  # host.js voiceTest (voice:say kind answer)
 ]
 EMOCIONES = {"playful", "happy", "soft", "surprised", "angry", "neutral", "scared", "sad", "bored"}
 FAMILIAS = set(p911.FAMILIAS) | {"hi", "name", "callmode", "cmd", "say"}

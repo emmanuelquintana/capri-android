@@ -65,3 +65,16 @@ se graban en este paquete. Quedan para una auditoría de la ruta de voz si se qu
 ## 4. Plantillas del asistente y de PC: pendiente
 
 No se auditó `desktop/words.js`, `capri/src/renderer/js/` ni `app/` de PC con la misma regla (ruta de voz).
+
+## 5. Auditoría de la PC (web/, 9.13.0): plantillas con {} que se dicen con voz (no se graban)
+
+Ruta comprobada: solo lo que llega a `voice:say` (host.js, android/chatvoice.js, android/listen.js, link.js) se dice.
+Lo que va solo a `panel.say` o a la burbuja del chat (words.js, pc-orders.js, chat.js, bridge.js avisos de Fish,
+lines.js, custom.js, GAMER/BATTERY/UPDATE/CIRCLE) NO se dice con voz y no entra en la lista.
+
+- `desktop/host.js` NOTICE_SAY (avisos de notificaciones, con `noticesSay`, chatVoice): «{app}: {title}» (who) y
+  «Te llegó algo en {app}.» / «You got something on {app}.» (app).
+- `desktop/mail-core.js` MAIL_LINES (correo importante, chatVoice): «Correo importante de {who}.» / «Important mail
+  from {who}.» y su forma con asunto «Correo importante de {who}: {subject}».
+- `desktop/link-call-core.js` WORDS (llamada entrante, callWhoLine): «Es {name}.» / «It’s {name}.», dicho con la voz del sistema tras la línea de la llamada. Hay que grabar el nombre con su clip (nombre), no la frase con un nombre fijo.
+- `desktop/host.js` 2147 gamerMode, 2487 battery, 2647 update: solo panel (no se dicen); con {p} y {v}. No se graban.
