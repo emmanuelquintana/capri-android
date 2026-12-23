@@ -1300,6 +1300,9 @@
     <string name="rec_perf_auto">Prestazioni: automatiche</string>
     <string name="rec_ears_parakeet">Ascolto: Parakeet (il più preciso)</string>
     <string name="rec_ears_whisper">Ascolto: Whisper Base (più leggero per il tuo telefono)</string>
+    <string name="rec_perf_title">Prestazioni</string>
+    <string name="rec_perf_recommended">Consigliato per il tuo telefono: %1$s</string>
+    <string name="rec_open_again">Vedi le impostazioni consigliate</string>
     <string name="voice_dl_metered">Sei con i dati mobili. Capri scaricherà circa %1$d MB per sentirti bene. Continuare?</string>
     <string name="voice_dl_continue">Continua</string>
     <string name="voice_dl_start">Scarico quello che serve per sentirti (%1$d MB)…</string>

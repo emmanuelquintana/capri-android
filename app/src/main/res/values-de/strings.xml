@@ -1300,6 +1300,9 @@
     <string name="rec_perf_auto">Leistung: automatisch</string>
     <string name="rec_ears_parakeet">Gehör: Parakeet (am genauesten)</string>
     <string name="rec_ears_whisper">Gehör: Whisper Base (leichter für dein Telefon)</string>
+    <string name="rec_perf_title">Leistung</string>
+    <string name="rec_perf_recommended">Empfohlen für dein Telefon: %1$s</string>
+    <string name="rec_open_again">Empfohlene Einstellungen anzeigen</string>
     <string name="voice_dl_metered">Du bist im Mobilfunknetz. Capri lädt etwa %1$d MB herunter, damit es dich gut hört. Fortfahren?</string>
     <string name="voice_dl_continue">Fortfahren</string>
     <string name="voice_dl_start">Lade herunter, was zum Hören nötig ist (%1$d MB)…</string>

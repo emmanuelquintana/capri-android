@@ -1318,6 +1318,9 @@
     <string name="rec_perf_auto">Производительность: автоматически</string>
     <string name="rec_ears_parakeet">Слух: Parakeet (самый точный)</string>
     <string name="rec_ears_whisper">Слух: Whisper Base (легче для вашего телефона)</string>
+    <string name="rec_perf_title">Производительность</string>
+    <string name="rec_perf_recommended">Рекомендуется для вашего телефона: %1$s</string>
+    <string name="rec_open_again">Показать рекомендуемые настройки</string>
     <string name="voice_dl_metered">Вы используете мобильную сеть. Capri загрузит около %1$d МБ, чтобы хорошо вас слышать. Продолжить?</string>
     <string name="voice_dl_continue">Продолжить</string>
     <string name="voice_dl_start">Загружаю всё необходимое, чтобы слышать вас (%1$d МБ)…</string>

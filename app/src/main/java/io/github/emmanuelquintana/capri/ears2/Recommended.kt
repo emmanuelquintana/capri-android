@@ -87,9 +87,12 @@ object Recommended {
     private fun settings(context: Context) = context.getSharedPreferences("app", Context.MODE_PRIVATE)
 
     /** The popup is due once per major.minor version: never seen yet, or seen in an older one. */
-    fun due(context: Context): Boolean = settings(context).getString("recommendedSeen", null) != currentVersion(context)
+    fun due(context: Context): Boolean = settings(context).getString(SEEN_KEY, null) != currentVersion(context)
 
     fun markSeen(context: Context) {
-        settings(context).edit().putString("recommendedSeen", currentVersion(context)).apply()
+        settings(context).edit().putString(SEEN_KEY, currentVersion(context)).apply()
     }
+
+    /** "recommendedSeen2": the first key was marked silently for phones with nothing to change, so it shows again once. */
+    private const val SEEN_KEY = "recommendedSeen2"
 }

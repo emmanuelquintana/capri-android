@@ -1296,6 +1296,9 @@
     <string name="rec_perf_auto">Hiệu năng: tự động</string>
     <string name="rec_ears_parakeet">Nghe: Parakeet (chính xác nhất)</string>
     <string name="rec_ears_whisper">Nghe: Whisper Base (nhẹ hơn cho điện thoại của bạn)</string>
+    <string name="rec_perf_title">Hiệu năng</string>
+    <string name="rec_perf_recommended">Đề xuất cho điện thoại của bạn: %1$s</string>
+    <string name="rec_open_again">Xem cài đặt được đề xuất</string>
     <string name="voice_dl_metered">Bạn đang dùng dữ liệu di động. Capri sẽ tải khoảng %1$d MB để nghe bạn tốt hơn. Tiếp tục?</string>
     <string name="voice_dl_continue">Tiếp tục</string>
     <string name="voice_dl_start">Đang tải những gì cần thiết để nghe bạn (%1$d MB)…</string>
