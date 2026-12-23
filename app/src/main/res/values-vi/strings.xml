@@ -1442,4 +1442,7 @@
     <string name="selftest_r_ai_skip">AI của bạn là cục bộ hoặc riêng: hãy thử bằng cách nói chuyện với mình (ở đây mình không tốn gì).</string>
     <string name="selftest_all_ok">Tất cả ổn: cấu hình của bạn hoạt động.</string>
     <string name="selftest_some">Có %1$d điều cần kiểm tra.</string>
+    <string name="selftest_some_one">Có 1 điều cần kiểm tra.</string>
+    <string name="selftest_r_mic_busy">có thứ khác đang dùng micro (cuộc gọi, xe hoặc một bài hát): thử lại sau một lát.</string>
+    <string name="selftest_r_mic_perm">thiếu quyền micro: hãy cấp trong Cài đặt của điện thoại.</string>
 </resources>

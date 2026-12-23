@@ -1912,6 +1912,9 @@ on('claude:event', (evt) => {
 on('capri:command', (cmd) => {
   if (cmd?.name === 'menu') return openMenu();
   if (cmd?.name === 'toggle' || cmd?.name === 'summon') return summon();
+  // (1.17.0) the app's test window asks her to step aside while it is open, and back after it
+  if (cmd?.name === 'stow') return cfg.visible !== false ? toggleVisible(false) : undefined;
+  if (cmd?.name === 'unstow') return cfg.visible === false ? toggleVisible(true) : undefined;
   if (cmd?.name === 'demo') return playDemo();
   // the app's Settings (its wardrobe card): out if she's put away, then her wardrobe on her
   if (cmd?.name === 'wardrobe') {

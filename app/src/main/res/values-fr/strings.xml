@@ -1456,5 +1456,8 @@
     <string name="selftest_r_ears_err">elles ne démarrent pas : éteins-les et rallume-les dans Réglages › Voix.</string>
     <string name="selftest_r_ai_skip">ton IA est locale ou perso : essaie-la en me parlant (ici je ne dépense rien).</string>
     <string name="selftest_all_ok">Tout va bien : ta configuration fonctionne.</string>
-    <string name="selftest_some">%1$d point(s) à vérifier.</string>
+    <string name="selftest_some">%1$d points à vérifier.</string>
+    <string name="selftest_some_one">1 point à vérifier.</string>
+    <string name="selftest_r_mic_busy">autre chose utilise le micro (un appel, la voiture ou une chanson) : réessaie dans un instant.</string>
+    <string name="selftest_r_mic_perm">l’autorisation du micro manque : donne-la dans les Réglages du téléphone.</string>
 </resources>
