@@ -678,7 +678,12 @@ class MainActivity : Activity() {
     }
 
     // a tab to open on ("tab", 0..4): the emulator's screenshots ask for one
-    private fun tabAsked(intent: Intent?) = intent?.getIntExtra(EXTRA_TAB, -1)?.takeIf { it in 0 until TABS }
+    private fun tabAsked(intent: Intent?): Int? {
+        // (1.17) the emulator's screenshots of «Sin Capri en el chat»: `--ez chatHide true|false`, only in a debug build
+        if (intent?.hasExtra("chatHide") == true && applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0)
+            CapriSettings.set(this, "chatHide", intent.getBooleanExtra("chatHide", false))
+        return intent?.getIntExtra(EXTRA_TAB, -1)?.takeIf { it in 0 until TABS }
+    }
 
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
         if (event.action == android.view.KeyEvent.ACTION_DOWN && event.isCtrlPressed && !event.isAltPressed &&
