@@ -255,6 +255,19 @@ tap "iniciar capri"
 shot 15-capri-on 14
 adb shell input keyevent KEYCODE_HOME
 shot 16-capri-home 6
+# 1.17.0: «Probar mi configuración» with Capri ON: she steps aside (no greeting over the test), the bars fill in the app's window
+adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null
+sleep 3
+tapdown "probar mi configuración" 14
+shot 19-selftest-on-ask 1
+shot 19-selftest-on-mic 1
+sleep 4
+shot 19-selftest-on-ai 1
+sleep 8
+shot 19-selftest-on-done 2
+tap "cerrar"
+adb shell input keyevent KEYCODE_HOME
+sleep 2
 # her quick menu (as holding her, or her notification's "menu"), all her settings, her AI in two steps
 adb shell am start-foreground-service -n $PKG/.CapriService -a capri.MENU
 shot 16b-quick-menu 4
