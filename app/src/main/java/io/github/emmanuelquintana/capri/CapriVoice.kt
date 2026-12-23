@@ -392,13 +392,12 @@ object CapriVoice {
     private fun isName(c: VoiceClip) = c.eventId.startsWith("name.")
 
     /**
-     * Names whose recording did not come out clearly in the 9.11.0 check (Whisper heard something else): her page and her calls
+     * Names whose recording still did not come out clearly in the 9.12.0 check (the other 17 were fixed there) (Whisper heard something else): her page and her calls
      * say them as before, with the usual voice, until Emma approves their recording. Per language tag, words as [plain] writes them.
      */
     private val NAME_HOLD = mapOf(
-        "es-MX" to setOf("jorge", "xavi", "kike", "teo", "gil", "lu", "miriam", "xochitl", "itziar", "leire", "odette", "lulu", "ivonne", "yazmin"),
-        "en-US" to setOf("paul", "willie", "juan", "ben", "ed", "chuy", "enrique", "lalo", "chino", "dom", "kathryn", "abigail", "ginny", "dale",
-            "hugh", "otis", "hal", "wyatt", "annette", "erin", "hospital"),
+        "es-MX" to setOf("xavi", "kike", "xochitl", "itziar", "leire", "odette", "ivonne"),
+        "en-US" to setOf("paul", "willie", "juan", "ben", "lalo", "dom", "kathryn", "abigail", "dale", "hugh", "hal"),
     )
 
     /** What the log may say about a phrase: a name's clip id carries the name, so only its kind is written. */
