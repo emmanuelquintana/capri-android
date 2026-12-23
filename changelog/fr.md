@@ -5,6 +5,8 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Guides de configuration avec la voix :** pas à pas pour l’IA, la voix, les autorisations, la musique et le compte.
+- **Au démarrage, Capri t’explique comment mettre ta clé d’IA et celle de Fish (optionnelles) pour lui donner une voix :** pas à pas, à voix haute, et tu peux passer.
 - **« Où ai-je rangé… ? » :** dis « j’ai mis mon passeport dans le tiroir », puis des mois plus tard demande « où ai-je mis mon passeport ? ». Ça reste uniquement sur ton téléphone, jamais envoyé à une IA ni à ton compte, et avec le verrouillage elle ne répond qu’après ouverture de l’appli. « Qu’est-ce que j’ai rangé » donne la liste, « oublie où j’ai mis mon passeport » en retire un ; elle ne retient jamais de mots de passe ni de numéros. Tu peux aussi le voir et le modifier dans Mon Capri › Où j’ai rangé mes affaires.
 - **Paiements fixes et budget :** dis à Capri « Netflix coûte 199 chaque mois le 5 » et elle te prévient un jour avant (tu choisis combien de jours et à quelle heure) ; le jour du prélèvement, elle peut aussi le noter dans tes dépenses. Mets un budget par catégorie (« budget nourriture 3000 ») et elle te prévient à 80 % et quand tu le dépasses. Tout reste sur ton téléphone : Capri ne lit ni ta banque, ni tes SMS, ni tes notifications pour ça.
 - **Agenda :** dis « Capri, mets dentiste jeudi à 5 h » et elle te prévient 30 minutes avant, te dit si deux choses se chevauchent, « qu’est-ce que j’ai demain » et « suis-je libre… ? » répondent avec ton agenda et l’agenda de ton téléphone (lecture seule, si tu l’actives), et « planifie ma journée » met ton agenda, tes rappels et tes tâches en ordre. Tes événements restent sur ton téléphone.

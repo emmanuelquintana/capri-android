@@ -451,6 +451,7 @@ class MainActivity : Activity() {
         groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, foldAll(phonePage()))
         groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, foldAll(homePage())) // (1.14.0) Home Assistant: her house, by voice
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, foldAll(reportPage()))
+        groups += Group("guides", "spark", Hud.CYAN, R.string.guides_row, R.string.guides_row_how, guidesPage()) // (1.17) Ayuda: the setup guides, started by a tap only
         music = MusicTab(this)
         val pages = listOf(chat.build(), newsPage(), gamesPage(), funcsPage(), stylePage(), musicPage(), settingsPage(), communityPage())
         // (1.16) the bar's capsule, its yellow indicator and the glow of the lift are one drawable (Ui.PillBar)
@@ -998,6 +999,7 @@ class MainActivity : Activity() {
         AppChat.spokenListener = null
         AppChat.partialListener = null
         Ears.voiceListener = null
+        guideVoice.shutdown()
         super.onDestroy()
     }
 
@@ -4159,7 +4161,7 @@ class MainActivity : Activity() {
             addView(ui.button(getString(R.string.tour_yes), Ui.Kind.MAIN) {
                 dialog.dismiss()
                 tour = Tour(this@MainActivity, ui, shell, steps, ::tourTarget) { tour = null; show(TAB_CHAT); shell.postDelayed({ after() }, 400) }.also {
-                    it.speak = { id -> tourSay(id) } // (1.17.0) each step's phrase, out loud, when the voice pack has it
+                    it.speak = { id, _ -> tourSay(id) } // (1.17.0) each step's phrase, out loud, when the voice pack has it
                     it.start()
                 }
             }, ui.block(12))
@@ -4184,17 +4186,18 @@ class MainActivity : Activity() {
     /** (1.17) The setup phrases (the startup popup, the voice download): "setup.s1".."setup.s6" out loud, with her pack. */
     private fun setupSay(prefix: String) = clipSay(prefix, "setup")
 
-    private fun clipSay(prefix: String, id: String) {
-        if (prefix.isEmpty()) { preview?.let { runCatching { it.stop() } }; return }
-        val lang = CapriVoice.voiceLang(Lang.current(this)) ?: return
-        val lib = CapriVoice.installed(lang) ?: return
-        if (!CapriVoice.clipsOn(this) || !Store(this).configFlag("speak", true)) return
+    /** Returns true when a clip of her pack was sent to be said (so the phone's voice stays quiet); false when there is none. */
+    private fun clipSay(prefix: String, id: String): Boolean {
+        if (prefix.isEmpty()) { preview?.let { runCatching { it.stop() } }; return false }
+        val lang = CapriVoice.voiceLang(Lang.current(this)) ?: return false
+        val lib = CapriVoice.installed(lang) ?: return false
+        if (!CapriVoice.clipsOn(this) || !Store(this).configFlag("speak", true)) return false
         // "tour.s1" must not match "tour.s10": the event is exactly the prefix, or the prefix and a dot
-        val clip = lib.listClips().filter { it.eventId == prefix || it.eventId.startsWith("$prefix.") }.randomOrNull() ?: return
+        val clip = lib.listClips().filter { it.eventId == prefix || it.eventId.startsWith("$prefix.") }.randomOrNull() ?: return false
         val ears = CapriService.current?.ears
         if (ears != null) {
             ears.say(clip.text, lang, org.json.JSONObject().put("id", id).put("clip", clip.id).put("kind", "event"))
-            return
+            return true
         }
         preview?.let { runCatching { it.stop() } }
         val store = Store(this)
@@ -4207,6 +4210,7 @@ class MainActivity : Activity() {
                 if (ev.state.name in setOf("VOICE_FINISHED", "VOICE_CANCELLED", "VOICE_ERROR") && preview === player) preview = null
             }
         }
+        return true
     }
 
     // (1.11.3, Emma: "añade un tutorial específico… no entienden cómo ponerle voz a su Capri") the voice
@@ -4214,6 +4218,7 @@ class MainActivity : Activity() {
     // Novedades and the offer to get her voice
     private val voiceSpots = HashMap<String, View>()
     private var tour: Tour? = null // (1.12.1) the guided view on screen, so Back closes it first
+    private val guideVoice = GuideVoice(this) // (1.17) a guide's step read aloud with the phone's voice, when there is no clip
 
     private fun voiceTutorial() {
         val (_, steps) = Tour.load(this, "android/tour-voz.json") ?: return
@@ -4240,6 +4245,85 @@ class MainActivity : Activity() {
             }
             else -> null
         }
+    }
+
+    // ---------- Guías de configuración (1.17) ----------
+
+    private var guidesList: LinearLayout? = null
+
+    private fun guideSpeakOn(): Boolean = getSharedPreferences("app", MODE_PRIVATE).getBoolean("guideSpeak", true)
+
+    /** Ajustes › Ayuda › Guías de configuración: the switch to read aloud, then one card per guide. Nothing starts by itself. */
+    private fun guidesPage(): View = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.guides_title)))
+        addView(ui.text(getString(R.string.guides_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        addView(ui.card(Hud.LINE_STRONG).apply {
+            addView(ui.row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = ui.dpi(48)
+                addView(ui.text(getString(R.string.guides_speak), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(switchRow(true, false, { guideSpeakOn() }) {
+                    getSharedPreferences("app", MODE_PRIVATE).edit().putBoolean("guideSpeak", it).apply()
+                })
+            })
+        }, ui.block(14))
+        guidesList = ui.col().also { addView(it, ui.block(14)) }
+        drawGuides()
+    }
+
+    /** (1.17) The guides' cards: icon in its colour, title, how, minutes, a tick when done, and «Empezar». */
+    private fun drawGuides() {
+        val box = guidesList ?: return
+        box.removeAllViews()
+        val done = getSharedPreferences("app", MODE_PRIVATE).getStringSet("guidesDone", emptySet()).orEmpty()
+        for (g in Tour.guideList(this)) {
+            val color = when (g.color) { "YELLOW" -> Hud.YELLOW; "MANE" -> Hud.MANE; "GREEN" -> Hud.GREEN; "RED" -> Hud.RED; else -> Hud.CYAN }
+            box.addView(ui.card(color).apply {
+                val head = ui.row().apply { gravity = Gravity.CENTER_VERTICAL }
+                head.addView(View(this@MainActivity).apply { background = Ui.Icon(g.icon, color) }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply { rightMargin = ui.dpi(12) })
+                head.addView(ui.text(g.title, 16f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                head.addView(ui.text(getString(R.string.guides_minutes, g.minutes), 11f, Hud.PAPER_2, ui.mono))
+                addView(head)
+                if (g.id in done) addView(ui.text("✓ " + getString(R.string.guides_done), 12f, Hud.GREEN, ui.mono), ui.block(4))
+                addView(ui.text(g.how, 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+                addView(ui.button(getString(R.string.guides_start), Ui.Kind.LINE) { guideTour(g.id) }, ui.block(10))
+            }, ui.block(12))
+        }
+    }
+
+    /**
+     * (1.17) A guide from guides.json, started only by its «Empezar». Each step's phrase out loud: her clip when her pack
+     * has it, else the phone's voice (when «Leer en voz alta» and «Hablar» are on). Ticked when its last step is done.
+     */
+    private fun guideTour(id: String) {
+        if (tour != null) return
+        val steps = Tour.loadGuide(this, id) ?: return
+        tour = Tour(this, ui, shell, steps, ::tourTarget) {
+            if (tour?.finished == true) markGuideDone(id)
+            tour = null
+            guideVoice.stop()
+            drawGuides()
+        }.also {
+            it.speak = { say, text -> guideSpeak(say, text) }
+            it.go = { key -> openGroup(key) } // «Abrir ahora»: the guide closes and its screen opens
+            it.start()
+        }
+    }
+
+    /** A guide step's phrase: her clip, else the phone's voice when it is allowed; "" stops both. */
+    private fun guideSpeak(say: String, text: String) {
+        guideVoice.stop()
+        if (say.isEmpty()) { clipSay("", "guide"); return }
+        if (clipSay(say, "guide")) return
+        if (guideSpeakOn() && Store(this).configFlag("speak", true)) guideVoice.say(text)
+    }
+
+    private fun markGuideDone(id: String) {
+        val prefs = getSharedPreferences("app", MODE_PRIVATE)
+        val done = prefs.getStringSet("guidesDone", emptySet()).orEmpty().toMutableSet()
+        done += id
+        prefs.edit().putStringSet("guidesDone", done).apply()
     }
 
     private fun offerVoiceOnce(): Boolean {
@@ -4651,7 +4735,7 @@ class MainActivity : Activity() {
         // (1.16.x, Emma: «un botón de tutoriales») her tutorials on TikTok, now under Help
         addView(ui.text(getString(R.string.ui16_tutorials_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(0))
         addView(ui.button(getString(R.string.ui16_tutorials) + " ↗", Ui.Kind.LINE) { openTutorials() }, ui.block(8))
-        settingCard(listOf("report"))
+        settingCard(listOf("guides", "report"))
     }
 
     /** (1.17) A section heading: a small mono label in cyan, uppercase. */

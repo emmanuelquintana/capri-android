@@ -26,7 +26,8 @@ import android.widget.Toast
 /**
  * Her welcome, the first time the app opens: she boots up, says hello, asks what to call you,
  * which AI answers her, and walks through each permission saying what it's for. Then she starts.
- * Five pages, each arriving with a glitch and her line typed out as on her panel.
+ * Six pages, each arriving with a glitch and her line typed out as on her panel. (1.17) Her AI and her voice (Fish)
+ * are optional and explained step by step; each of those pages reads its explanation aloud (GuideVoice).
  */
 class OnboardingActivity : Activity() {
     override fun attachBaseContext(newBase: android.content.Context) = super.attachBaseContext(Lang.wrap(newBase))
@@ -51,6 +52,15 @@ class OnboardingActivity : Activity() {
     private var aiStatus: TextView? = null
     private var checking = false
 
+    // (1.17) her voice page: the Fish key, optional
+    private var fishField: EditText? = null
+    private var fishStatus: TextView? = null
+    private var fishChecking = false
+
+    // (1.17) read aloud with the phone's voice, on the pages that explain something
+    private val guideVoice = GuideVoice(this)
+    private var reading = false
+
     // her permissions page, refreshed when you come back from Android's settings
     private val permRows = mutableListOf<() -> Unit>()
 
@@ -66,7 +76,7 @@ class OnboardingActivity : Activity() {
         val root = FrameLayout(this).apply { background = Hud.Backdrop(ui.dp(3f)) }
         val frame = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
 
-        // where you are: five segments and 01/05
+        // where you are: six segments and 01/06
         val top = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(20), ui.dpi(20), ui.dpi(4)) }
         steps = ui.row()
         for (i in 0 until PAGES) steps.addView(View(this), LinearLayout.LayoutParams(0, ui.dpi(4), 1f).apply { rightMargin = ui.dpi(4) })
@@ -99,6 +109,11 @@ class OnboardingActivity : Activity() {
         permRows.forEach { it() }
     }
 
+    override fun onDestroy() {
+        guideVoice.shutdown()
+        super.onDestroy()
+    }
+
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         permRows.forEach { it() }
     }
@@ -117,6 +132,8 @@ class OnboardingActivity : Activity() {
         }
         if (to < 0 || to >= PAGES) return
         hideKeyboard()
+        guideVoice.stop() // (1.17) a page's voice stops when you change page
+        reading = false
         at = to
         page.removeAllViews()
         permRows.clear()
@@ -134,8 +151,9 @@ class OnboardingActivity : Activity() {
             0 -> boot()
             1 -> namePage()
             2 -> aiPage()
-            3 -> permsPage()
-            4 -> donePage()
+            3 -> voicePage()
+            4 -> permsPage()
+            5 -> donePage()
         }
     }
 
@@ -150,8 +168,9 @@ class OnboardingActivity : Activity() {
                 go(2)
             }
             2 -> useAi()
-            3 -> if (Settings.canDrawOverlays(this)) go(4) else Toast.makeText(this, R.string.ob_need_overlay, Toast.LENGTH_LONG).show()
-            4 -> finishAndStart()
+            3 -> saveFishKey { go(4) } // (1.17) her voice: a typed key is checked and kept; blank, it just goes on
+            4 -> if (Settings.canDrawOverlays(this)) go(5) else Toast.makeText(this, R.string.ob_need_overlay, Toast.LENGTH_LONG).show()
+            5 -> finishAndStart()
             else -> go(at + 1)
         }
     }
@@ -324,9 +343,17 @@ class OnboardingActivity : Activity() {
         page.gravity = Gravity.TOP
         aiChoice = CapriSettings.provider(this).let { if (it == "ollama" || it == "pollinations" || CapriSettings.KEYED.any { k -> k.id == it }) it else "pollinations" }
         CapriSettings.KEYED.firstOrNull { it.id == aiChoice }?.let { aiKeyed = it }
-        says("smug", getString(R.string.ob_ai_line, callMe), getString(R.string.ob_ai_how))
+        val line = getString(R.string.ob_ai_line, callMe)
+        val how = getString(R.string.ob_ai_how)
+        says("smug", line, how)
+        listen("$line $how ${getString(R.string.ob_ai_help)}")
+        // (1.17, Emma) the answer for whoever doesn't know which to pick, above the options
+        val help = ui.card(Hud.CYAN).apply {
+            addView(ui.text(getString(R.string.ob_ai_help), 14f, Hud.PAPER, ui.body).apply { setLineSpacing(0f, 1.15f) })
+        }
+        page.addView(help, ui.block(18))
         val options = ui.col()
-        page.addView(options, ui.block(18))
+        page.addView(options, ui.block(14))
         aiStatus = ui.text("", 14f, Hud.GREEN, ui.mono)
         fun draw() {
             options.removeAllViews()
@@ -351,11 +378,101 @@ class OnboardingActivity : Activity() {
         page.addView(skip)
     }
 
+    // ---------- (1.17) 04: her voice, from Fish Audio (optional) ----------
+
+    private fun voicePage() {
+        page.gravity = Gravity.TOP
+        val line = getString(R.string.ob_voice_line)
+        val how = getString(R.string.ob_voice_how)
+        says("thinking", line, how)
+        listen("$line $how ${getString(R.string.ob_voice_optional)}")
+        // the three steps, numbered, in plain words
+        page.addView(ui.card(Hud.CYAN).apply {
+            addView(ui.text(getString(R.string.ob_voice_steps), 16f, Hud.PAPER, ui.head).apply { setLineSpacing(0f, 1.3f) })
+        }, ui.block(18))
+        page.addView(ui.text(getString(R.string.ob_voice_optional), 14f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(14))
+        page.addView(ui.button(getString(R.string.ob_voice_get) + " ↗", Ui.Kind.LINE) {
+            runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FISH_KEYS))) }
+        }, ui.block(12))
+        val f = ui.field(getString(R.string.fish_key_hint), secret = true).apply {
+            setOnEditorActionListener { _, _, _ -> saveFishKey { go(4) }; true }
+        }
+        fishField = f
+        page.addView(ui.withPaste(f), ui.block(12))
+        val status = ui.text(if (FishVoice.hasKey(this)) getString(R.string.ob_voice_have) else "", 14f, Hud.GREEN, ui.mono).apply { setLineSpacing(0f, 1.15f) }
+        fishStatus = status
+        page.addView(status, ui.block(8))
+        page.addView(ui.button(getString(R.string.ob_voice_save), Ui.Kind.GREEN) { saveFishKey { go(4) } }, ui.block(10))
+        // the way out, as big as the next button: no key is fine
+        page.addView(ui.button(getString(R.string.ob_voice_skip)) { go(4) }, ui.block(18))
+    }
+
+    /**
+     * (1.17) Her Fish key, typed here: checked and kept the same way as «Poner mi clave» in Ajustes (FishVoice.setKey,
+     * on a thread). Blank, nothing to check: [then] at once. Good key: its line shows, then [then]. Bad: why, and it stays.
+     */
+    private fun saveFishKey(then: () -> Unit) {
+        if (fishChecking) return
+        val typed = fishField?.text?.toString()?.trim().orEmpty()
+        if (typed.isEmpty()) { then(); return }
+        hideKeyboard()
+        fishChecking = true
+        fishStatus?.setTextColor(Hud.GREEN)
+        fishStatus?.text = getString(R.string.ai_checking)
+        Threads.make {
+            val why = FishVoice.setKey(this, typed)
+            runOnUiThread {
+                fishChecking = false
+                if (isFinishing || at != 3) return@runOnUiThread
+                if (why == null) {
+                    fishStatus?.setTextColor(Hud.GREEN)
+                    fishStatus?.text = getString(R.string.fish_key_ok)
+                    fishStatus?.postDelayed({ if (at == 3) then() }, 900)
+                } else {
+                    fishStatus?.setTextColor(Hud.RED)
+                    fishStatus?.text = when (why) {
+                        "badkey" -> getString(R.string.fish_key_bad)
+                        "credit" -> getString(R.string.fish_key_credit)
+                        else -> getString(R.string.fish_key_err, why)
+                    }
+                }
+            }
+        }.start()
+    }
+
+    // ---------- (1.17) read aloud: the page's explanation with the phone's voice, and a 🔊 to hear it again or silence it ----------
+
+    /** Her voice on this phone only when «Leer en voz alta» and «Hablar» are on: the same rule as the guides (MainActivity.guideSpeak). */
+    private fun speakOn() = getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean("guideSpeak", true) && Store(this).configFlag("speak", true)
+
+    /** Reads [words] now and adds the 🔊 under the page's words. Tap it while it talks to silence it, tap again to hear it. */
+    private fun listen(words: String) {
+        guideVoice.stop()
+        reading = false
+        if (!speakOn()) return
+        val btn = ui.text("🔊", 20f, Hud.GREEN, ui.body).apply {
+            gravity = Gravity.CENTER
+            minimumWidth = ui.dpi(52)
+            minimumHeight = ui.dpi(52)
+            contentDescription = getString(R.string.ob_listen)
+            isClickable = true
+            setOnClickListener {
+                if (reading) guideVoice.stop() else guideVoice.say(words)
+                reading = !reading
+            }
+        }
+        page.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = ui.dpi(12) })
+        reading = true
+        guideVoice.say(words)
+    }
+
     private fun isKeyed(id: String) = CapriSettings.KEYED.any { it.id == id }
 
     private fun aiOption(id: String, title: Int, how: Int, redraw: () -> Unit): View {
         val chosen = if (id == "keyed") isKeyed(aiChoice) else aiChoice == id
         val card = ui.card(if (chosen) Hud.YELLOW else Hud.LINE_STRONG, if (chosen) Hud.MANE else 0)
+        // (1.17, Emma) the one to start with: free, no key, no account
+        if (id == "pollinations") card.addView(ui.text(getString(R.string.ob_ai_recommended).uppercase(), 11f, Hud.YELLOW, ui.mono).apply { letterSpacing = 0.12f })
         val head = ui.row()
         head.addView(ui.text(if (chosen) "◆" else "◇", 16f, if (chosen) Hud.YELLOW else Hud.PAPER_3, ui.mono).apply { setPadding(0, 0, ui.dpi(10), 0) })
         head.addView(ui.text(getString(title), 17f, if (chosen) Hud.PAPER else Hud.PAPER_2, ui.head))
@@ -394,6 +511,8 @@ class OnboardingActivity : Activity() {
             if (CapriSettings.keyLost(this, aiKeyed.id)) {
                 card.addView(ui.text(getString(R.string.ai_key_lost), 13f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
             }
+            // (1.17) the same three numbered steps as the voice page, then the link and the line
+            card.addView(ui.text(getString(R.string.ob_ai_key_steps, aiKeyed.name), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(10))
             val f = ui.field(getString(if (saved) R.string.ai_key_saved_hint else R.string.ai_key_hint), secret = true)
             keyField?.text?.let { if (it.isNotEmpty()) f.setText(it) }
             keyField = f
@@ -506,11 +625,12 @@ class OnboardingActivity : Activity() {
         else -> CapriSettings.KEYED.firstOrNull { it.id == id }?.name ?: id
     }
 
-    // ---------- 04: permissions, and why ----------
+    // ---------- 05: permissions, and why ----------
 
     private fun permsPage() {
         page.gravity = Gravity.TOP
         says("wide", getString(R.string.ob_perm_line), getString(R.string.ob_perm_how))
+        listen("${getString(R.string.ob_perm_line)} ${getString(R.string.ob_perm_how)}")
         val all = Permissions.all(this)
         val must = all.filter { it.required }
         val extra = all.filter { !it.required }
@@ -543,7 +663,7 @@ class OnboardingActivity : Activity() {
         }
     }
 
-    // ---------- 05: ready ----------
+    // ---------- 06: ready ----------
 
     private fun donePage() {
         page.gravity = Gravity.TOP
@@ -563,10 +683,11 @@ class OnboardingActivity : Activity() {
     }
 
     companion object {
-        private const val PAGES = 5
+        private const val PAGES = 6 // (1.17) her voice page is the 4th
         const val EXTRA_ONLY = "only"
         const val PAGE_AI = 2
         private const val PREFS = "app"
+        private const val FISH_KEYS = "https://fish.audio/app/api-keys/"
 
         fun needed(context: Context) = !context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("welcomed", false)
         fun done(context: Context) { context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("welcomed", true).apply(); Tour.seen(context) }

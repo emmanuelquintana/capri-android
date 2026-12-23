@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob_voice_line">Giờ là giọng của cô ấy. Nếu bạn muốn Capri nói bằng giọng thật, cô ấy cần một khóa Fish Audio.</string>
+    <string name="ob_voice_how">Làm theo 3 bước. Không muốn thì bỏ qua, không sao cả.</string>
+    <string name="ob_voice_optional">Không bắt buộc: không có khóa thì Capri nói bằng giọng trên máy.</string>
+    <string name="ob_voice_steps">1  Tạo tài khoản miễn phí tại fish.audio
+2  Sao chép khóa API
+3  Dán vào đây</string>
+    <string name="ob_voice_get">Lấy khóa của tôi</string>
+    <string name="ob_voice_save">Lưu khóa</string>
+    <string name="ob_voice_skip">Bỏ qua: tiếp tục không có khóa</string>
+    <string name="ob_voice_have">Bạn đã lưu một khóa rồi.</string>
+    <string name="ob_ai_help">Chưa biết chọn cái nào? AI miễn phí dùng được mà không cần gì; khóa riêng nhanh hơn và không bắt buộc.</string>
+    <string name="ob_ai_recommended">Nên dùng để bắt đầu</string>
+    <string name="ob_ai_key_steps">1  Vào %1$s và tạo khóa
+2  Sao chép toàn bộ
+3  Dán vào đây</string>
+    <string name="ob_listen">Đọc to</string>
+</resources>

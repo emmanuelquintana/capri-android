@@ -5,6 +5,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Hướng dẫn cài đặt có giọng nói:** từng bước cho AI, giọng nói, quyền, nhạc và tài khoản.
+- **Khi bắt đầu, Capri hướng dẫn bạn nhập khóa AI và khóa Fish (không bắt buộc) để cô ấy có giọng nói:** từng bước, có đọc to, và bạn có thể bỏ qua.
 - **«Mình để … ở đâu?»:** nói «mình để hộ chiếu trong ngăn kéo», vài tháng sau hỏi «hộ chiếu của mình để ở đâu?». Chỉ lưu trên điện thoại, không gửi cho AI hay tài khoản, và khi bật khóa Capri chỉ trả lời sau khi bạn mở ứng dụng. Nói «mình đã cất gì» để xem danh sách, «quên chỗ mình để hộ chiếu» để xóa; Capri không bao giờ lưu mật khẩu hay số. Bạn cũng có thể xem và sửa trong Capri của tôi › Mình để đồ ở đâu.
 - **Khoản thanh toán cố định và ngân sách:** nói với Capri «Netflix trừ 199 mỗi tháng ngày 5», cô ấy sẽ báo trước một ngày (bạn chọn trước mấy ngày và mấy giờ); đúng ngày trừ tiền, cô ấy cũng có thể ghi vào chi tiêu của bạn. Đặt ngân sách cho từng danh mục («ngân sách ăn uống 3000») và cô ấy báo khi đạt 80% và khi vượt quá. Mọi thứ chỉ nằm trên điện thoại của bạn: Capri không đọc ngân hàng, tin nhắn hay thông báo của bạn để làm việc này.
 - **Lịch:** nói «Capri, đặt nha sĩ thứ năm lúc 5 giờ», bạn sẽ được nhắc trước 30 phút và được báo nếu hai việc trùng nhau. «Mai tôi có gì» và «mình có rảnh…?» trả lời theo lịch của bạn và lịch điện thoại (chỉ đọc, nếu bạn bật), còn «lên kế hoạch cho ngày của tôi» sắp xếp lịch, nhắc nhở và việc cần làm. Việc của bạn chỉ nằm trên điện thoại.

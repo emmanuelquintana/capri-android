@@ -5,6 +5,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Setup guides with voice:** step by step for AI, voice, permissions, music and your account.
+- **When you start, Capri explains how to add your AI key and your Fish key (both optional) to give her a voice:** step by step, read aloud, and you can skip it.
 - **“Where did I leave…?”:** tell her “I put my passport in the drawer” or “I left my keys in the blue bag” and months later ask “where did I put my passport?”. It is kept only on your phone, never sent to any AI or to your account, and while the lock is on she won’t answer until you open the app. Say “what did I put away” for the list, “forget where I put my passport” to remove one; she never saves passwords or numbers. You can also see and edit it in My Capri › Where I left things.
 - **Fixed payments and budget:** tell Capri “Netflix costs 199 every month on the 5th” and she warns you a day before (you choose how many days and at what hour); on the day it's charged she can also note it in your expenses. Set a budget per category (“food budget 3000”) and she warns you at 80% and when you go over. It all stays on your phone: Capri doesn't read your bank, your texts or your notifications for this.
 - **Agenda:** say “Capri, put dentist on Thursday at 5” and she reminds you 30 minutes before, tells you if two things overlap, “what do I have tomorrow” and “am I free…?” answer from your agenda and your phone’s calendar (read only, if you turn it on), and “plan my day” puts your agenda, reminders and to-dos in order. Your events stay on your phone.

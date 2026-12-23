@@ -6,6 +6,8 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Guías de configuración con voz:** paso a paso para IA, voz, permisos, música y cuenta.
+- **Al empezar, Capri te explica cómo poner tu clave de IA y la de Fish (opcionales) para darle voz:** paso a paso, con su voz, y puedes saltarlo.
 - **«¿Dónde dejé…?»:** dile «guardé el pasaporte en el cajón» o «dejé las llaves en la bolsa azul» y meses después pregúntale «¿dónde dejé el pasaporte?». Lo apunta solo en tu teléfono, no lo manda a ninguna IA ni a tu cuenta, y con el bloqueo activado no responde hasta que lo abras. Di «qué cosas guardé» para ver la lista, «olvida dónde dejé el pasaporte» para quitar una, y no anota contraseñas ni números. También la ves y la editas en Mi Capri › Dónde dejé mis cosas.
 - **Pagos fijos y presupuesto:** dile a Capri «Netflix cobra 199 cada mes el día 5» y te avisa un día antes (tú eliges cuántos días y a qué hora); el día del cobro también puede anotarlo en tus gastos. Pon un presupuesto por categoría («presupuesto de comida 3000») y te avisa al 80 % y cuando te pasas. Todo se queda en tu teléfono: Capri no lee tu banco, tus mensajes ni tus notificaciones para esto.
 - **Agenda:** dile «ponme dentista el jueves a las 5» y te avisa 30 minutos antes; te dice si dos cosas se encimen; «qué tengo mañana» y «¿estoy libre…?» responden con tu agenda y tu calendario del teléfono (solo lectura, si lo activas); y «planea mi día» ordena tu agenda, tus recordatorios y tus pendientes. Tus eventos se quedan en tu teléfono.

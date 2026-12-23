@@ -32,10 +32,23 @@ class Tour(
     private val find: (String) -> View?,
     private val done: () -> Unit,
 ) {
-    class Step(val target: String, val title: String, val text: String)
+    /**
+     * (1.17) A guide's step (guides.json) also names the Ajustes group that «Abrir ahora» opens (go), and its id
+     * ("guide.<id>.sN"); say is the phrase id it is spoken under (the id, unless it is given).
+     */
+    class Step(val target: String, val title: String, val text: String, val go: String? = null, val id: String = "", val say: String = id)
 
-    /** (1.17.0) Says a step out loud: called with "tour.sN" when its card shows, and with "" to stop. Set after construction. */
-    var speak: ((String) -> Unit)? = null
+    /**
+     * (1.17.0) Says a step out loud: called with the step's phrase id (its say, or "tour.sN") and its text when its card
+     * shows, and with "" and "" to stop. Set after construction.
+     */
+    var speak: ((String, String) -> Unit)? = null
+
+    /** (1.17) Opens an Ajustes group by its key: the guide's «Abrir ahora». Set after construction. */
+    var go: ((String) -> Unit)? = null
+
+    /** (1.17) True once the last step's «Listo» was pressed (a skipped tour is not finished). */
+    val finished: Boolean get() = at >= steps.size
 
     private var at = -1
     private val hole = RectF()
@@ -75,7 +88,7 @@ class Tour(
         over = true
         host.removeView(shade)
         host.removeView(card)
-        speak?.invoke("")
+        speak?.invoke("", "")
         done()
     }
 
@@ -155,7 +168,7 @@ class Tour(
         card.layoutParams = cardParams
         card.visibility = View.VISIBLE
         ui.slideIn(card)
-        speak?.invoke("tour.s${at + 1}")
+        speak?.invoke(step.say.ifEmpty { "tour.s${at + 1}" }, step.text)
     }
 
     /** (1.12.1) Back during the tour closes the tour, not the screen under it (it left the light on the wrong spot). */
@@ -174,6 +187,8 @@ class Tour(
         card.addView(ui.text(step.text, 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(4))
         val row = ui.row()
         val last = at == steps.size - 1
+        // (1.17) a guide's step can open the screen it talks about, then the guide closes
+        step.go?.let { key -> card.addView(ui.button(a.getString(R.string.guide_open_now), Ui.Kind.LINE) { end(); go?.invoke(key) }, ui.block(10)) }
         if (!last) row.addView(ui.button(a.getString(R.string.tour_skip), Ui.Kind.LINE) { end() }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(10) })
         row.addView(ui.button(a.getString(if (last) R.string.tour_done else R.string.tour_next), Ui.Kind.MAIN) { next() }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         card.addView(row, ui.block(14))
@@ -194,6 +209,38 @@ class Tour(
                 Step(s.getString("target"), word(s.getJSONObject("title")), word(s.getJSONObject("text")))
             }
         }.getOrNull()?.takeIf { it.second.isNotEmpty() }
+
+        /** (1.17) A guide: its id, icon, color, minutes, and its title and «cómo» in the app's language (es when missing). */
+        class Guide(val id: String, val icon: String, val color: String, val minutes: Int, val title: String, val how: String)
+
+        private fun guidesJson(a: android.content.Context) =
+            JSONObject(a.assets.open("android/guides.json").bufferedReader().use { it.readText() }).getJSONArray("guides")
+
+        private fun guideWord(lang: String, o: JSONObject) = o.optString(lang).ifEmpty { o.optString("en") }.ifEmpty { o.optString("es") }
+
+        /** All the guides (assets/android/guides.json), in their order, in the app's language. Empty when unreadable. */
+        fun guideList(a: android.content.Context): List<Guide> = runCatching {
+            val all = guidesJson(a)
+            val lang = Lang.current(a).take(2)
+            (0 until all.length()).map { i ->
+                val g = all.getJSONObject(i)
+                Guide(g.getString("id"), g.optString("icon", "spark"), g.optString("color", "CYAN"), g.optInt("time", 0),
+                    guideWord(lang, g.getJSONObject("title")), guideWord(lang, g.getJSONObject("how")))
+            }
+        }.getOrDefault(emptyList())
+
+        /** One guide's steps (guides.json, by id) in the app's language, each with its id "guide.<id>.sN"; null if unknown. */
+        fun loadGuide(a: android.content.Context, id: String): List<Step>? = runCatching<List<Step>?> {
+            val all = guidesJson(a)
+            val lang = Lang.current(a).take(2)
+            val g = (0 until all.length()).map { all.getJSONObject(it) }.firstOrNull { it.optString("id") == id } ?: return@runCatching null
+            val list = g.getJSONArray("steps")
+            (0 until list.length()).map { i ->
+                val s = list.getJSONObject(i)
+                Step(s.getString("target"), guideWord(lang, s.getJSONObject("title")), guideWord(lang, s.getJSONObject("text")),
+                    go = s.optString("go").ifEmpty { null }, id = "guide.$id.s${i + 1}")
+            }
+        }.getOrNull()?.takeIf { it.isNotEmpty() }
 
         /** A new install already sees everything in her welcome: this version's tour counts as seen. */
         fun seen(context: android.content.Context) {

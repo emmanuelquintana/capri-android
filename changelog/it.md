@@ -5,6 +5,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Guide di configurazione con la voce:** passo dopo passo per IA, voce, permessi, musica e account.
+- **All’avvio, Capri ti spiega come inserire la tua chiave IA e quella di Fish (opzionali) per darle una voce:** passo dopo passo, letto ad alta voce, e puoi saltarlo.
 - **«Dove ho lasciato…?»:** dille «ho messo il passaporto nel cassetto» e mesi dopo chiedi «dove ho messo il passaporto?». Resta solo sul tuo telefono, mai inviato a un’IA né al tuo account, e con il blocco attivo risponde solo dopo che apri l’app. «Cosa ho riposto» mostra l’elenco, «dimentica dove ho messo il passaporto» ne toglie uno; non salva mai password né numeri. Puoi anche vederlo e modificarlo in Il mio Capri › Dove ho lasciato le cose.
 - **Pagamenti fissi e budget:** dì a Capri «Netflix costa 199 ogni mese il giorno 5» e ti avvisa un giorno prima (scegli quanti giorni e a che ora); il giorno dell’addebito può anche segnarlo nelle tue spese. Imposta un budget per categoria («budget cibo 3000») e ti avvisa all’80% e quando lo superi. Tutto resta sul tuo telefono: Capri non legge la tua banca, i tuoi SMS né le tue notifiche per questo.
 - **Agenda:** dì «Capri, metti dentista giovedì alle 5» e ti avvisa 30 minuti prima, ti dice se due cose si sovrappongono. «Cosa ho domani» e «sono libero…?» rispondono con la tua agenda e il calendario del telefono (solo lettura, se lo attivi), e «pianifica la mia giornata» mette in ordine agenda, promemoria e cose da fare. I tuoi eventi restano sul telefono.
