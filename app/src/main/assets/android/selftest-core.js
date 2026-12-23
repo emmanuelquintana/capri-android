@@ -147,6 +147,23 @@ const S = {
   },
 };
 
+
+// (1.17.0) what the app's own test screen (SelfTest.kt) can also say; the same words for the phone and the PC
+const EXTRA = {
+  es: { 'ears.model': 'falta descargar su modelo de voz (Ajustes › Voz, con Wi-Fi).', 'ears.busy': 'ocupados: una llamada o el coche tienen el micrófono.', 'ears.err': 'no arrancan: apágalos y vuélvelos a encender en Ajustes › Voz.', 'ai.skip': 'tu IA es local o propia: pruébala hablando conmigo (aquí no gasto nada).' },
+  en: { 'ears.model': 'their voice model is not downloaded yet (Settings › Voice, on Wi-Fi).', 'ears.busy': 'busy: a call or the car has the microphone.', 'ears.err': 'they do not start: turn them off and on again in Settings › Voice.', 'ai.skip': 'your AI is local or custom: try it by talking to me (I spend nothing here).' },
+  fr: { 'ears.model': 'leur modèle de voix n’est pas encore téléchargé (Réglages › Voix, en Wi-Fi).', 'ears.busy': 'occupées : un appel ou la voiture ont le micro.', 'ears.err': 'elles ne démarrent pas : éteins-les et rallume-les dans Réglages › Voix.', 'ai.skip': 'ton IA est locale ou perso : essaie-la en me parlant (ici je ne dépense rien).' },
+  pt: { 'ears.model': 'falta baixar o modelo de voz (Ajustes › Voz, no Wi-Fi).', 'ears.busy': 'ocupados: uma chamada ou o carro estão com o microfone.', 'ears.err': 'não iniciam: desligue e ligue de novo em Ajustes › Voz.', 'ai.skip': 'sua IA é local ou própria: teste falando comigo (aqui não gasto nada).' },
+  ru: { 'ears.model': 'не скачана модель голоса (Настройки › Голос, по Wi-Fi).', 'ears.busy': 'заняты: микрофон у звонка или у машины.', 'ears.err': 'не запускаются: выключи и снова включи в Настройки › Голос.', 'ai.skip': 'твой ИИ локальный или свой: проверь, поговорив со мной (здесь я ничего не трачу).' },
+  vi: { 'ears.model': 'chưa tải mô hình giọng nói (Cài đặt › Giọng nói, qua Wi-Fi).', 'ears.busy': 'đang bận: cuộc gọi hoặc xe đang dùng micro.', 'ears.err': 'không khởi động được: tắt rồi bật lại trong Cài đặt › Giọng nói.', 'ai.skip': 'AI của bạn là cục bộ hoặc riêng: hãy thử bằng cách nói chuyện với mình (ở đây mình không tốn gì).' },
+  ja: { 'ears.model': '音声モデルがまだダウンロードされてないよ（設定 › 音声、Wi-Fiで）。', 'ears.busy': '使用中：通話か車がマイクを使ってるよ。', 'ears.err': '起動しないよ：設定 › 音声 でオフにしてからオンにしてね。', 'ai.skip': 'AIはローカルか独自のものだよ：私と話して試してね（ここでは何も使わないよ）。' },
+  de: { 'ears.model': 'ihr Stimmmodell ist noch nicht geladen (Einstellungen › Stimme, per WLAN).', 'ears.busy': 'belegt: ein Anruf oder das Auto hat das Mikrofon.', 'ears.err': 'sie starten nicht: schalte sie unter Einstellungen › Stimme aus und wieder ein.', 'ai.skip': 'deine KI ist lokal oder eigen: probiere sie im Gespräch mit mir (hier verbrauche ich nichts).' },
+  it: { 'ears.model': 'manca il modello vocale (Impostazioni › Voce, con il Wi-Fi).', 'ears.busy': 'occupate: una chiamata o l’auto hanno il microfono.', 'ears.err': 'non partono: spegnile e riaccendile in Impostazioni › Voce.', 'ai.skip': 'la tua IA è locale o personale: provala parlando con me (qui non consumo nulla).' },
+};
+for (const l of Object.keys(EXTRA)) Object.assign(S[l].r, EXTRA[l]);
+
+export const WORDS = S;
+
 export const LANGS = Object.keys(S);
 export const STEP_IDS = ['mic', 'ears', 'ai', 'fish'];
 const GOOD = new Set(['mic.ok', 'ears.ok', 'ai.ok', 'ai.free', 'fish.ok', 'fish.none']);
@@ -154,7 +171,7 @@ const GOOD = new Set(['mic.ok', 'ears.ok', 'ai.ok', 'ai.free', 'fish.ok', 'fish.
 /** The popup's words. */
 export function offer(lang) {
   const s = S[lang] || S.en;
-  return { btn: s.btn, title: s.title, body: s.body, go: s.go, later: s.later, running: s.running, close: s.close };
+  return { btn: s.btn, title: s.title, body: s.body, go: s.go, later: s.later, running: s.running, close: s.close, mic: s.mic, ears: s.ears, ai: s.ai, fish: s.fish, allOk: s.allOk, some: s.some };
 }
 
 /**
@@ -170,5 +187,5 @@ export function report(lang, results = []) {
   });
   const bad = lines.filter((l) => !l.good).length;
   const head = bad ? s.some.replace('{n}', bad) : s.allOk;
-  return { ok: bad === 0, bad, lines, line: [head, ...lines.map((l) => `${l.mark} ${l.text}`)].join('\n') };
+  return { ok: bad === 0, bad, keys: results.map((r) => r.key), lines, line: [head, ...lines.map((l) => `${l.mark} ${l.text}`)].join('\n') };
 }
