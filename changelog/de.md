@@ -5,6 +5,10 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Ausgaben und Zahlungen verneint:** „Ich habe die Miete nicht bezahlt“ oder „Ich habe nichts für 200 ausgegeben“ werden nicht mehr gebucht, und „Mach nicht…“ wird nicht mehr als „Mach…“ verstanden. Und „Korrigiere die letzte Ausgabe auf 300“ ändert den Betrag, ohne eine neue anzulegen.
+- **Treuere Erinnerungen, Wecker und Gewohnheiten:** „erinnere mich am Freitag um 3“ meint genau diesen Freitag (nicht heute), „in 2 Tagen“ geht, der Wecker „werktags“ wiederholt sich, und „ich habe heute kein Training gemacht“ zählt nicht mehr als erledigt.
+- **„Welche E-Mails habe ich?“:** Frag sie, und sie nennt Absender und Betreff der letzten (nie den Text; sensible werden nur gezählt). Sie nutzt die Hinweise, die sie mit „E-Mails beantworten“ schon sieht, ohne neue Berechtigungen.
+- **Weniger missverstandene Befehle:** „Wann ist mein nächster Kurs?“ überspringt keinen Song mehr, „erinnere mich, den Strom zu bezahlen“ schaltet kein Licht mehr, und „welche Zahlungen habe ich diesen Monat“ wird beantwortet.
 - **Berechtigungen bleiben nicht stumm:** Hast du Mikrofon oder Hinweise schon zweimal abgelehnt, öffnet „Erlauben“ die Einstellungen von Capri; ihre aufgenommenen Sätze laden sich selbst nach, wenn am Anfang kein Internet da war.
 - **Mikrofon wählen:** In Einstellungen › Capris Ohren siehst du die verbundenen Mikrofone (Headset, USB, Bluetooth) und wählst eins. Ist es weg, nimmt sie das automatische.
 - **Bessere Leistung auf starken Handys:** Capri schaltet den „Leichtmodus“ auf Handys mit vielen Kernen nicht mehr fälschlich ein, und ein Mikrofonwechsel in den Einstellungen gilt sofort.

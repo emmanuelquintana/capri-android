@@ -183,6 +183,8 @@ const LIMIT_SET = new RegExp([
 const LIMIT_OFF = /(?:^|[^\p{L}])(?:quita|quitar|elimina|eliminar|borra|borrar|sin|desactiva|apaga|remove|delete|clear|turn off|no more|supprime|retire|enl[eè]ve|remova|tira|apague|убери|удали|отключи|bỏ|xóa|tắt|解除|消して|削除|やめて|entferne|lösche|deaktiviere|rimuovi|elimina|togli|disattiva)(?![\p{L}])/iu;
 const UNDO_VERB = /(?:^|[^\p{L}])(?:borra|borrar|elimina|eliminar|quita|quitar|cancela|cancelar|deshaz|undo|delete|remove|cancel|supprime|annule|retire|apaga|apague|remova|cancele|desfaz|удали|убери|отмени|xóa|bỏ|hủy|消して|削除|取り消し|löschen?|entferne|lösche|storniere|elimina|cancella|annulla|togli)(?![\p{L}])|消|削除|取り消/iu;
 const LAST = /(?:[uú]ltim[oa]|previous|last|derni[eè]re?|[uú]ltimo|последн|предыдущ|cuối|gần nhất|vừa rồi|最後|直前|さっき|letzte[nrs]?|ultim[oa]|appena)/iu;
+const FIX_VERB = /(?:^|[^\p{L}])(?:corrige|corregir|cambia|cambiar|modifica|modificar|arregla|ajusta|change|fix|correct|edit|update|corrige|modifie|corrigez|modifiez|changez|corrija|altere|ändere|aendere|korrigiere|korrigier|cambia|correggi|modifica|исправь|измени|поменяй|sửa|đổi|chỉnh|直して|変えて|修正)(?![\p{L}])/iu;
+const FIX_WERE = /(?:^|[^\p{L}])(?:fueron|fue|was|were|c['’]?[ée]tait|[ée]tait|foram|foi|war|waren|era|erano|было|были|là)(?![\p{L}])/iu;
 const SPEND_NOUN = /(?:gasto|pago|expense|spend|payment|d[eé]pense|gasto|pagamento|расход|трат|khoản chi|chi tiêu|支出|出費|ausgabe|spesa|pagamento)/iu;
 const RESET = new RegExp([
   `${WORD}(?:borra|elimina|reinicia|vac[ií]a|empieza de cero|limpia)(?:me)? (?:todos |todo )?(?:mis |el |los |la |mi )?(?:gastos|historial de gastos|libreta de gastos|cuenta de gastos)`,
@@ -239,11 +241,25 @@ const BUDGETS_ASK = new RegExp([
  *   { kind: 'undo' }  { kind: 'reset' }  { kind: 'currency', currency }
  *   { kind: 'budget', cat, amount }  { kind: 'nobudget', cat }  { kind: 'budgets' }
  */
+
+// (1.17 audit) «no pagué la luz» / «no gasté 200» say the opposite: nothing is marked paid or spent (9 languages)
+const NEGATED_DONE = /(?:^|[\s,;])(?:no|nunca|todav[ií]a no|aun no|aún no|not|never|haven'?t|hasn'?t|didn'?t|did not|don'?t|do not|pas|jamais|n[aã]o|nunca|nicht|nie|kein|non|mai|не|ещё не|еще не|ch[uư]a|kh[oô]ng|なかった|ません|してない|ていない)\s+(?:he |has |ha |hemos |have |had |ho |abbiamo |haben |habe |hab |j'ai |je n'ai |ai |tenho |tem |te[nm]os |я |)?(?:pag|gast|compr|pay|paid|spen|buy|bought|pagu|pai|acab|d[eé]pens|achet|bezahl|ausgeg|gekauft|spes|pagat|comprat|speso|оплат|потрат|купил|thanh to[aá]n|tr[aả]|ti[eê]u|mua|支払|払|使|買)/iu;
+const NEG_FR = /\bn['’]ai pas (?:pay|d[eé]pens|achet)/iu;
 export function parse(text, own = 'USD') {
+  const _s = String(text || '');
+  if ((NEGATED_DONE.test(_s) || NEG_FR.test(_s) || /(?:払|支払|使|買)(?:って|わ|い)?(?:な[いか]|ません)/u.test(_s)) && !/[?¿？]|^\s*(?:qu[eé]|cu[aá]l|cu[aá]nto|what|which|how|quel|quoi|combien|que|qual|quanto|was|welche|wie|cosa|quale|quanti|что|какие|сколько|g[iì]|bao|何|どれ)/iu.test(_s)) return null;
+  return parseInner(text, own);
+}
+function parseInner(text, own = 'USD') {
   const s = String(text || '').trim();
   if (!s || s.length > 160 || s.split(/\s+/).length > 20) return null;
   if (RESET.test(s)) return { kind: 'reset' };
   if (UNDO_VERB.test(s) && LAST.test(s) && SPEND_NOUN.test(s)) return { kind: 'undo' };
+  // (1.17 audit) «corrige el último gasto a 300» / «el último gasto fueron 300»: the amount of the last one changes
+  if (LAST.test(s) && SPEND_NOUN.test(s) && (FIX_VERB.test(s) || FIX_WERE.test(s)) && !UNDO_VERB.test(s)) {
+    const amount = amountIn(s);
+    if (amount) return { kind: 'fix', amount };
+  }
   if (BUDGETS_ASK.test(s) && !amountIn(s)) return { kind: 'budgets' };
   if (LIMIT_WORD.test(s)) {
     const amount = amountIn(s);
@@ -343,7 +359,7 @@ const S = {
     inCat: ' en {cat}', top: 'Lo que más: {list}.', none: 'Todavía no tengo gastos {when}. Dime «gasté 120 en comida» y lo apunto.', whenToday: 'de hoy', whenWeek: 'de esta semana', whenMonth: 'de este mes',
     left: 'Te quedan {money} de tu límite de {limit}.', over: 'Te pasaste {money} de tu límite de {limit}.', nearWarn: 'Ojo: ya vas en el {pct}% de tu límite de {limit}.', overWarn: 'Ojo: ya te pasaste de tu límite de {limit}.',
     limitSet: 'Listo, tu límite de gastos al mes es {money}. Te aviso cuando te acerques.', limitOff: 'Quité tu límite de gastos.', limitNone: 'No tenías un límite puesto.',
-    undo: 'Listo, borré el último gasto: {money} en {cat}.', undoNone: 'No tengo gastos que borrar.',
+    fixed: 'Listo, corregí el último gasto: ahora son {money} en {cat}.', undo: 'Listo, borré el último gasto: {money} en {cat}.', undoNone: 'No tengo gastos que borrar.',
     resetAsk: '¿Borro todos tus gastos? Di «sí» para confirmar.', resetDone: 'Listo, borré todos tus gastos.', resetNo: 'Va, no borro nada.',
     currency: 'Listo, apunto tus gastos en {cur}.', others: 'Aparte: {list}.',
     budgetSet: 'Listo, tu presupuesto de {cat} es {money} al mes.', budgetOff: 'Quité el presupuesto de {cat}.', budgetNone: 'No tenías presupuesto de {cat}.',
@@ -355,7 +371,7 @@ const S = {
     inCat: ' on {cat}', top: 'Mostly: {list}.', none: 'I have no expenses {when} yet. Tell me “I spent 120 on food” and I’ll note it.', whenToday: 'for today', whenWeek: 'for this week', whenMonth: 'for this month',
     left: 'You have {money} left of your {limit} limit.', over: 'You’re {money} over your {limit} limit.', nearWarn: 'Heads up: you’re at {pct}% of your {limit} limit.', overWarn: 'Heads up: you’re over your {limit} limit.',
     limitSet: 'Done, your monthly spending limit is {money}. I’ll warn you when you get close.', limitOff: 'I removed your spending limit.', limitNone: 'You didn’t have a limit set.',
-    undo: 'Done, I deleted the last expense: {money} on {cat}.', undoNone: 'I have no expenses to delete.',
+    fixed: 'Done, I fixed the last expense: now {money} on {cat}.', undo: 'Done, I deleted the last expense: {money} on {cat}.', undoNone: 'I have no expenses to delete.',
     resetAsk: 'Delete all your expenses? Say “yes” to confirm.', resetDone: 'Done, I deleted all your expenses.', resetNo: 'Okay, I’m not deleting anything.',
     currency: 'Done, I’ll log your expenses in {cur}.', others: 'Besides: {list}.',
     budgetSet: 'Done, your {cat} budget is {money} a month.', budgetOff: 'I removed your {cat} budget.', budgetNone: 'You didn’t have a {cat} budget.',
@@ -367,7 +383,7 @@ const S = {
     inCat: ' pour {cat}', top: 'Surtout : {list}.', none: 'Je n’ai pas encore de dépenses {when}. Dis-moi « j’ai dépensé 120 en nourriture » et je note.', whenToday: 'pour aujourd’hui', whenWeek: 'pour cette semaine', whenMonth: 'pour ce mois',
     left: 'Il te reste {money} sur ta limite de {limit}.', over: 'Tu dépasses ta limite de {limit} de {money}.', nearWarn: 'Attention : tu es à {pct} % de ta limite de {limit}.', overWarn: 'Attention : tu as dépassé ta limite de {limit}.',
     limitSet: 'C’est fait, ta limite mensuelle est de {money}. Je te préviens quand tu t’en approches.', limitOff: 'J’ai retiré ta limite de dépenses.', limitNone: 'Tu n’avais pas de limite.',
-    undo: 'C’est fait, j’ai supprimé la dernière dépense : {money} pour {cat}.', undoNone: 'Je n’ai aucune dépense à supprimer.',
+    fixed: 'C’est fait, j’ai corrigé la dernière dépense : {money} pour {cat}.', undo: 'C’est fait, j’ai supprimé la dernière dépense : {money} pour {cat}.', undoNone: 'Je n’ai aucune dépense à supprimer.',
     resetAsk: 'J’efface toutes tes dépenses ? Dis « oui » pour confirmer.', resetDone: 'C’est fait, j’ai tout effacé.', resetNo: 'D’accord, je n’efface rien.',
     currency: 'C’est fait, je note tes dépenses en {cur}.', others: 'En plus : {list}.',
     budgetSet: 'C’est fait, ton budget {cat} est de {money} par mois.', budgetOff: 'J’ai retiré ton budget {cat}.', budgetNone: 'Tu n’avais pas de budget {cat}.',
@@ -379,7 +395,7 @@ const S = {
     inCat: ' em {cat}', top: 'Mais: {list}.', none: 'Ainda não tenho gastos {when}. Diga «gastei 120 em comida» e eu anoto.', whenToday: 'de hoje', whenWeek: 'desta semana', whenMonth: 'deste mês',
     left: 'Faltam {money} do seu limite de {limit}.', over: 'Você passou {money} do seu limite de {limit}.', nearWarn: 'Atenção: você já está em {pct}% do seu limite de {limit}.', overWarn: 'Atenção: você passou do seu limite de {limit}.',
     limitSet: 'Pronto, seu limite mensal de gastos é {money}. Aviso quando chegar perto.', limitOff: 'Tirei seu limite de gastos.', limitNone: 'Você não tinha limite.',
-    undo: 'Pronto, apaguei o último gasto: {money} em {cat}.', undoNone: 'Não tenho gastos para apagar.',
+    fixed: 'Pronto, corrigi o último gasto: agora {money} em {cat}.', undo: 'Pronto, apaguei o último gasto: {money} em {cat}.', undoNone: 'Não tenho gastos para apagar.',
     resetAsk: 'Apago todos os seus gastos? Diga «sim» para confirmar.', resetDone: 'Pronto, apaguei todos os seus gastos.', resetNo: 'Certo, não apago nada.',
     currency: 'Pronto, anoto seus gastos em {cur}.', others: 'À parte: {list}.',
     budgetSet: 'Pronto, seu orçamento de {cat} é {money} por mês.', budgetOff: 'Tirei seu orçamento de {cat}.', budgetNone: 'Você não tinha orçamento de {cat}.',
@@ -391,7 +407,7 @@ const S = {
     inCat: ' — {cat}', top: 'Больше всего: {list}.', none: 'Расходов {when} пока нет. Скажи «потратила 120 на еду», и я запишу.', whenToday: 'за сегодня', whenWeek: 'за эту неделю', whenMonth: 'за этот месяц',
     left: 'До лимита {limit} осталось {money}.', over: 'Ты превысил(а) лимит {limit} на {money}.', nearWarn: 'Внимание: ты уже на {pct}% от лимита {limit}.', overWarn: 'Внимание: ты превысил(а) лимит {limit}.',
     limitSet: 'Готово, месячный лимит расходов — {money}. Предупрежу, когда приблизишься.', limitOff: 'Убрала твой лимит расходов.', limitNone: 'Лимита и не было.',
-    undo: 'Готово, удалила последний расход: {money} — {cat}.', undoNone: 'Удалять нечего.',
+    fixed: 'Готово, исправила последний расход: {money} — {cat}.', undo: 'Готово, удалила последний расход: {money} — {cat}.', undoNone: 'Удалять нечего.',
     resetAsk: 'Удалить все расходы? Скажи «да», чтобы подтвердить.', resetDone: 'Готово, все расходы удалены.', resetNo: 'Хорошо, ничего не удаляю.',
     currency: 'Готово, веду расходы в {cur}.', others: 'Кроме того: {list}.',
     budgetSet: 'Готово, бюджет на «{cat}» — {money} в месяц.', budgetOff: 'Убрала бюджет на «{cat}».', budgetNone: 'Бюджета на «{cat}» и не было.',
@@ -403,7 +419,7 @@ const S = {
     inCat: ' cho {cat}', top: 'Nhiều nhất: {list}.', none: 'Mình chưa có khoản chi nào {when}. Hãy nói «tôi tiêu 120 cho đồ ăn» là mình ghi.', whenToday: 'hôm nay', whenWeek: 'tuần này', whenMonth: 'tháng này',
     left: 'Bạn còn {money} trong hạn mức {limit}.', over: 'Bạn đã vượt hạn mức {limit} là {money}.', nearWarn: 'Chú ý: bạn đã dùng {pct}% hạn mức {limit}.', overWarn: 'Chú ý: bạn đã vượt hạn mức {limit}.',
     limitSet: 'Xong, hạn mức chi tiêu hằng tháng là {money}. Mình sẽ báo khi bạn gần chạm.', limitOff: 'Mình đã bỏ hạn mức chi tiêu.', limitNone: 'Bạn chưa đặt hạn mức.',
-    undo: 'Xong, mình đã xóa khoản chi cuối: {money} cho {cat}.', undoNone: 'Không có khoản chi nào để xóa.',
+    fixed: 'Xong, mình đã sửa khoản chi cuối: {money} cho {cat}.', undo: 'Xong, mình đã xóa khoản chi cuối: {money} cho {cat}.', undoNone: 'Không có khoản chi nào để xóa.',
     resetAsk: 'Xóa hết các khoản chi nhé? Nói «có» để xác nhận.', resetDone: 'Xong, mình đã xóa hết.', resetNo: 'Ok, mình không xóa gì.',
     currency: 'Xong, mình ghi chi tiêu bằng {cur}.', others: 'Ngoài ra: {list}.',
     budgetSet: 'Xong, ngân sách {cat} là {money} mỗi tháng.', budgetOff: 'Mình đã bỏ ngân sách {cat}.', budgetNone: 'Bạn chưa đặt ngân sách {cat}.',
@@ -415,7 +431,7 @@ const S = {
     inCat: '（{cat}）', top: '多いのは：{list}。', none: '{when}の支出はまだないよ。「食費に1200円使った」って言ってくれたら記録するね。', whenToday: '今日', whenWeek: '今週', whenMonth: '今月',
     left: '上限{limit}まであと{money}だよ。', over: '上限{limit}を{money}超えてるよ。', nearWarn: '気をつけて：上限{limit}の{pct}%まで来てるよ。', overWarn: '気をつけて：上限{limit}を超えたよ。',
     limitSet: '了解、月の支出上限は{money}にしたよ。近づいたら知らせるね。', limitOff: '支出の上限を外したよ。', limitNone: '上限は設定されてなかったよ。',
-    undo: '最後の支出を消したよ：{cat}に{money}。', undoNone: '消せる支出がないよ。',
+    fixed: '最後の支出を直したよ：{cat}に{money}。', undo: '最後の支出を消したよ：{cat}に{money}。', undoNone: '消せる支出がないよ。',
     resetAsk: '支出を全部消す？「うん」と言って確認してね。', resetDone: '支出を全部消したよ。', resetNo: 'わかった、消さないよ。',
     currency: '了解、{cur}で記録するね。', others: '別に：{list}。',
     budgetSet: '了解、{cat}の予算は月{money}だね。', budgetOff: '{cat}の予算を外したよ。', budgetNone: '{cat}の予算は設定されてなかったよ。',
@@ -427,7 +443,7 @@ const S = {
     inCat: ' für {cat}', top: 'Am meisten: {list}.', none: 'Ich habe noch keine Ausgaben {when}. Sag „ich habe 120 für Essen ausgegeben“ und ich notiere es.', whenToday: 'für heute', whenWeek: 'für diese Woche', whenMonth: 'für diesen Monat',
     left: 'Von deinem Limit {limit} bleiben dir {money}.', over: 'Du liegst {money} über deinem Limit von {limit}.', nearWarn: 'Achtung: Du bist bei {pct} % deines Limits von {limit}.', overWarn: 'Achtung: Du hast dein Limit von {limit} überschritten.',
     limitSet: 'Erledigt, dein monatliches Ausgabenlimit ist {money}. Ich warne dich, wenn du nah dran bist.', limitOff: 'Ich habe dein Ausgabenlimit entfernt.', limitNone: 'Du hattest kein Limit gesetzt.',
-    undo: 'Erledigt, die letzte Ausgabe ist gelöscht: {money} für {cat}.', undoNone: 'Es gibt keine Ausgaben zum Löschen.',
+    fixed: 'Erledigt, die letzte Ausgabe ist korrigiert: {money} für {cat}.', undo: 'Erledigt, die letzte Ausgabe ist gelöscht: {money} für {cat}.', undoNone: 'Es gibt keine Ausgaben zum Löschen.',
     resetAsk: 'Soll ich alle Ausgaben löschen? Sag „ja“ zur Bestätigung.', resetDone: 'Erledigt, alle Ausgaben sind gelöscht.', resetNo: 'Okay, ich lösche nichts.',
     currency: 'Erledigt, ich notiere deine Ausgaben in {cur}.', others: 'Außerdem: {list}.',
     budgetSet: 'Erledigt, dein Budget für {cat} liegt bei {money} im Monat.', budgetOff: 'Ich habe dein Budget für {cat} entfernt.', budgetNone: 'Du hattest kein Budget für {cat}.',
@@ -439,7 +455,7 @@ const S = {
     inCat: ' per {cat}', top: 'Soprattutto: {list}.', none: 'Non ho ancora spese {when}. Dimmi «ho speso 120 per il cibo» e le segno.', whenToday: 'di oggi', whenWeek: 'di questa settimana', whenMonth: 'di questo mese',
     left: 'Ti restano {money} del tuo limite di {limit}.', over: 'Hai superato il tuo limite di {limit} di {money}.', nearWarn: 'Attenzione: sei al {pct}% del tuo limite di {limit}.', overWarn: 'Attenzione: hai superato il tuo limite di {limit}.',
     limitSet: 'Fatto, il tuo limite di spesa mensile è {money}. Ti avviso quando ti avvicini.', limitOff: 'Ho tolto il tuo limite di spesa.', limitNone: 'Non avevi un limite.',
-    undo: 'Fatto, ho cancellato l’ultima spesa: {money} per {cat}.', undoNone: 'Non ho spese da cancellare.',
+    fixed: 'Fatto, ho corretto l’ultima spesa: {money} per {cat}.', undo: 'Fatto, ho cancellato l’ultima spesa: {money} per {cat}.', undoNone: 'Non ho spese da cancellare.',
     resetAsk: 'Cancello tutte le tue spese? Di’ «sì» per confermare.', resetDone: 'Fatto, ho cancellato tutte le spese.', resetNo: 'Ok, non cancello niente.',
     currency: 'Fatto, segno le tue spese in {cur}.', others: 'In più: {list}.',
     budgetSet: 'Fatto, il tuo budget per {cat} è di {money} al mese.', budgetOff: 'Ho tolto il budget per {cat}.', budgetNone: 'Non avevi un budget per {cat}.',

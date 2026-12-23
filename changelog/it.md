@@ -5,6 +5,10 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Spese e pagamenti detti al contrario:** «non ho pagato l’affitto» o «non ho speso 200» non vengono più registrati, e «non mettere…» non è più scambiato per «metti…». E «correggi l’ultima spesa a 300» cambia l’importo senza crearne un’altra.
+- **Promemoria, sveglie e abitudini più fedeli:** «ricordami venerdì alle 3» è quel venerdì (non oggi), «tra 2 giorni» funziona, la sveglia «nei giorni feriali» si ripete, e «oggi non ho fatto sport» non conta più come fatto.
+- **«Che mail ho?»:** chiedilo e ti dice chi ha scritto e l'oggetto delle ultime (mai il testo; quelle sensibili vengono solo contate). Usa gli avvisi che già vede con «Rispondi alle mail» attivo, senza nuovi permessi.
+- **Meno ordini fraintesi:** «quando è la mia prossima lezione?» non salta più la canzone, «ricordami di pagare la luce» non muove più le luci di casa e «che pagamenti ho questo mese» ora risponde.
 - **Permessi che non restano muti:** se hai già rifiutato il microfono o gli avvisi due volte, il pulsante «Concedi» apre le impostazioni di Capri; e le frasi registrate riprovano da sole se all'inizio non c'era internet.
 - **Scegli il tuo microfono:** in Impostazioni › Orecchie di Capri vedi i microfoni collegati (cuffie, USB, Bluetooth) e ne scegli uno. Se sparisce, usa quello automatico.
 - **Prestazioni migliori sui telefoni potenti:** Capri non attiva più per errore la «Modalità leggera» sui telefoni con molti core, e cambiare microfono nelle Impostazioni vale subito.
