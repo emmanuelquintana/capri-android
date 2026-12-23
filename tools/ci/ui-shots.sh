@@ -128,7 +128,7 @@ adb shell am force-stop $PKG
 sleep 2
 adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null
 sleep 3
-tapdown "probar mi configuraci" 8
+tapdown "probar mi configuración" 14
 shot 18-selftest-ask 1
 shot 18-selftest-mic 1
 sleep 1
