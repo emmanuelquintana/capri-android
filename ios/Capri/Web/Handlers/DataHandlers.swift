@@ -356,7 +356,7 @@ enum CalendarReader {
             let item: [String: Any] = [
                 "title": title,
                 "at": millis(event.startDate),
-                "end": millis(event.endDate ?? event.startDate),
+                "end": millis(event.endDate ?? event.startDate ?? Date()),
                 "allDay": event.isAllDay,
             ]
             out.append(item)
@@ -372,7 +372,7 @@ enum CalendarReader {
         var out: [[String: Any]] = []
         for event in sortedEvents(store.events(matching: predicate)) {
             if out.count >= 20 { break }
-            let end = event.endDate ?? event.startDate
+            let end: Date = event.endDate ?? event.startDate ?? now
             // Todo día no cuenta; y lo que acaba en la última hora todavía no ha terminado para ella.
             if event.isAllDay || end > now.addingTimeInterval(-3600) || end < windowStart { continue }
             if isDeclined(event) { continue }
@@ -381,7 +381,7 @@ enum CalendarReader {
             let item: [String: Any] = [
                 "id": event.eventIdentifier ?? "",
                 "title": title,
-                "begin": millis(event.startDate),
+                "begin": millis(event.startDate ?? now),
                 "end": millis(end),
             ]
             out.append(item)
