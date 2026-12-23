@@ -13,7 +13,6 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
-import java.text.Normalizer
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -62,6 +61,9 @@ object CapriVoice {
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
     @Volatile private var libs: Map<String, VoiceClipLibrary> = emptyMap()
     @Volatile private var byText: Map<String, Map<String, VoiceClip>> = emptyMap()
+    // (1.17.x) her names (name.*, «Ana.») and her greetings (hi.*, «Hola,») by their words, per language
+    @Volatile private var nameText: Map<String, Map<String, VoiceClip>> = emptyMap()
+    @Volatile private var hiText: Map<String, Map<String, VoiceClip>> = emptyMap()
     @Volatile private var loaded = false
     @Volatile var busy = ""          // what the packs' worker is doing, for the app's screen
         private set
@@ -149,8 +151,9 @@ object CapriVoice {
         val out = JSONObject()
         if (!clipsOn(context)) return out
         for ((lang, lib) in libs) {
+            // (1.17.x) the names are left out: there are 500 per language and only «is there a clip for this name» is asked (voice:hasName)
             out.put(lang, JSONArray().apply {
-                for (c in lib.listClips()) put(JSONObject().put("id", c.id).put("eventId", c.eventId).put("emotion", c.emotion)
+                for (c in lib.listClips()) if (!isName(c)) put(JSONObject().put("id", c.id).put("eventId", c.eventId).put("emotion", c.emotion)
                     .put("text", c.text).put("ms", c.durationMs).put("hint", c.animationHint))
             })
         }
@@ -230,7 +233,10 @@ object CapriVoice {
             // (1.12.0) her phrases from an older recording (8.0.0): the new ones come on their own, a pack at a time
             for (pack in PACKS) if (map[pack.lang]?.version.let { it != null && it != pack.version } && busy.isEmpty() && upgraded.add(pack.lang))
                 main.post { download(app, pack.lang) { err -> Diag.add("I", "voice: her ${pack.lang} phrases ${err ?: "updated to ${pack.version}"}") } }
-            byText = map.mapValues { (_, lib) -> lib.listClips().groupBy { plain(it.text) }.mapValues { it.value.first() } }
+            // (1.17.x) a name clip is never played for a line of hers that only happens to be the same words: names have their own paths
+            byText = map.mapValues { (_, lib) -> lib.listClips().filter { !isName(it) }.groupBy { plain(it.text) }.mapValues { it.value.first() } }
+            nameText = map.mapValues { (_, lib) -> lib.listClips().filter { isName(it) }.associateBy { plain(it.text) } }
+            hiText = map.mapValues { (_, lib) -> lib.listClips().filter { it.eventId.startsWith("hi.") }.associateBy { plain(it.text) } }
             loaded = true
             CapriService.current?.overlay?.emit("voice:packs", catalog(app).toString())
         }
@@ -378,9 +384,38 @@ object CapriVoice {
         return d.digest().joinToString("") { "%02x".format(it) }
     }
 
-    /** Words only: lower case, no accents, no punctuation or emoji ("¡Hola!" is "hola"). */
-    fun plain(s: String): String = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
-        .replace(Regex("\\p{M}+"), "").replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+    /** Words only: lower case, no accents, no punctuation or emoji ("¡Hola!" is "hola"). (VoiceCompose.kt, the pure part) */
+    fun plain(s: String): String = VoiceCompose.plain(s)
+
+    private fun isName(c: VoiceClip) = c.eventId.startsWith("name.")
+
+    /** What the log may say about a phrase: a name's clip id carries the name, so only its kind is written. */
+    fun logId(clip: VoiceClip): String = if (isName(clip)) "name" else clip.id
+
+    /** (1.17.x) Her recorded clip for a name («Ana»), or null when the pack has none for it. Only the name, nothing else. */
+    fun nameClip(context: Context, lang: String, name: String): VoiceClip? {
+        if (!loaded) reload(context)
+        if (!clipsOn(context)) return null
+        val tag = voiceLang(lang) ?: return null
+        return nameText[tag]?.get(plain(name))
+    }
+
+    /**
+     * (1.17.x, «Hola, Ana.») her recorded greeting and her recorded name for the exact text [text], in that order (two pieces
+     * at most), or null. The greeting is a hi.* clip (its words end in a comma), the rest a name clip. Ears.kt plays them.
+     */
+    fun compose(context: Context, lang: String, text: String): List<Pair<VoiceClipLibrary, VoiceClip>>? {
+        if (!loaded) reload(context)
+        if (!clipsOn(context)) return null
+        val tag = voiceLang(lang) ?: return null
+        val lib = libs[tag] ?: return null
+        val hi = hiText[tag] ?: return null
+        val names = nameText[tag] ?: return null
+        val (prefix, name) = VoiceCompose.splitHi(plain(text), hi.keys) { names.containsKey(it) } ?: return null
+        val greeting = hi[prefix] ?: return null
+        val named = names[name] ?: return null
+        return listOf(lib to greeting, lib to named)
+    }
 
     private fun same(a: String, b: String) = plain(a) == plain(b)
 }

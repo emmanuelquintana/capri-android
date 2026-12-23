@@ -883,6 +883,9 @@ class Ears(private val service: CapriService) {
     }
 
     private fun stopVoice() {
+        // (1.17.x) the second piece of a greeting and her name is not started once something else stops or replaces it
+        queued?.let { main.removeCallbacks(it) }
+        queued = null
         if (neuralId.isNotEmpty()) {
             val was = neuralId
             neuralId = ""
@@ -944,6 +947,9 @@ class Ears(private val service: CapriService) {
         if (streamNeural || last) sayNow(text, lang, whole, streaming = streamNeural && !last)
     }
 
+    // (1.17.x) the second piece of a two-piece line (her greeting, then the name): started after CLIP_GAP_MS, see playClip
+    private var queued: Runnable? = null
+
     private fun sayNow(raw: String, lang: String, opts: JSONObject, streaming: Boolean = false) = run sayNow@{
         val text = SpeechText.numbers(raw, lang)
         val id = opts.optString("id").ifEmpty { "say-${++said}" }
@@ -979,11 +985,17 @@ class Ears(private val service: CapriService) {
         // (1.16.0) a toned answer is never swapped for a recorded phrase: the recording has its own voice and no feeling
         val tone = opts.optString("tone")
         val found = if (streaming || tone.isNotEmpty()) null else runCatching { CapriVoice.clipFor(service, lang, opts.optString("clip"), text) }.getOrNull()
-        if (found != null) { if (kind == "event") phraseWhy("plays ${found.second.id}"); return@sayNow playClip(id, found.first, found.second) }
+        if (found != null) { if (kind == "event") phraseWhy("plays ${CapriVoice.logId(found.second)}"); return@sayNow playClip(id, found.first, found.second) }
+        // (1.17.x, «Hola, Ana.») her greeting and her recorded name, one after the other: the exact words only, never toned
+        val pieces = if (streaming || tone.isNotEmpty()) null else runCatching { CapriVoice.compose(service, lang, text) }.getOrNull()
+        if (pieces != null && pieces.size == 2) {
+            if (kind == "event") phraseWhy("plays greeting + name")
+            return@sayNow playClip(id, pieces[0].first, pieces[0].second, then = pieces[1])
+        }
         // (1.16.1, Tu recap) "clipOnly": one of her recorded phrases or nothing; a phrase is never read in another voice
         if (opts.optBoolean("clipOnly")) return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "noclip") }
         // one of her phrases without its recording: she doesn't read it out in another voice
-        if (kind == "event") { phraseWhy("noclip ${opts.optString("clip")}"); return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "noclip") } }
+        if (kind == "event") { phraseWhy("noclip ${opts.optString("clip").takeUnless { it.startsWith("name.") } ?: "name"}"); return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "noclip") } }
         // her new answers: in the voice you picked (the phone's, as before), or in writing only
         // (V8.5) the A/B comparison asks for one engine by name (only for tests, never for her answers)
         val engine = opts.optString("engine").takeIf { kind == "test" && it in CapriVoice.ENGINES } ?: CapriVoice.answerEngine(service, lang)
@@ -1140,8 +1152,13 @@ class Ears(private val service: CapriService) {
     // (1.12.0, Emma: "sigo sin escuchar las frases pregrabadas") what happened to each of her phrases, in her log
     private fun phraseWhy(what: String) = Diag.add("I", "voice: phrase $what")
 
-    private fun playClip(id: String, lib: VoiceClipLibrary, clip: VoiceClip) {
+    // (1.17.x) the silence between two pieces of one line (her greeting, then the name): short, so it reads as one breath
+    private val CLIP_GAP_MS = 90L
+
+    /** [then]: a second piece said right after this one ended (not when it was stopped or failed; then nothing more is said). */
+    private fun playClip(id: String, lib: VoiceClipLibrary, clip: VoiceClip, then: Pair<VoiceClipLibrary, VoiceClip>? = null) {
         val store = Store(service)
+        val named = clip.eventId.startsWith("name.") // (a name is never in a log or in her page's events)
         val player = CapriVoiceClipPlayer(lib)
         clipPlayer = player
         speaking = true
@@ -1160,20 +1177,29 @@ class Ears(private val service: CapriService) {
                 if (state == "VOICE_REQUESTED") return@playEvent // (already said, above)
                 if (state == "VOICE_PROGRESS" && ev.positionMs % 500 >= 100) return@playEvent // (every half second is plenty)
                 voiceEvent(ev.requestId, state) {
-                    put("source", "clip").put("clip", clip.id).put("ms", ev.positionMs).put("duration", clip.durationMs)
-                        .put("hint", clip.animationHint).put("text", clip.text)
+                    put("source", "clip").put("clip", if (named) "" else clip.id).put("ms", ev.positionMs).put("duration", clip.durationMs)
+                        .put("hint", clip.animationHint).put("text", if (named) "" else clip.text)
                     ev.error?.let { put("error", it) }
                 }
                 // (stopped by a newer one: that one goes on, her ears don't open in between)
                 if (state in END && clipPlayer === player) {
                     clipPlayer = null
+                    val next = then
+                    if (next != null && state == "VOICE_FINISHED") {
+                        // (1.17.x) her name follows her greeting: still «speaking» meanwhile, so her ears stay shut; the
+                        // focus is kept too (the next piece takes it over). stopVoice() cancels this.
+                        val go = Runnable { queued = null; playClip(id, next.first, next.second) }
+                        queued = go
+                        main.postDelayed(go, CLIP_GAP_MS)
+                        return@playEvent
+                    }
                     dropFocus()
-                    if (state == "VOICE_ERROR") Diag.add("W", "voice clip ${clip.id}: ${ev.error}")
+                    if (state == "VOICE_ERROR") Diag.add("W", "voice clip ${CapriVoice.logId(clip)}: ${ev.error}")
                     spoke()
                 }
             }
         }.getOrElse {
-            Diag.add("W", "voice clip ${clip.id}: ${it.message}")
+            Diag.add("W", "voice clip ${CapriVoice.logId(clip)}: ${it.message}")
             null
         }
         if (res != ClipPlaybackResult.QUEUED) {

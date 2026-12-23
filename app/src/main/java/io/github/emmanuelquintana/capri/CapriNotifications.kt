@@ -392,13 +392,15 @@ class CapriNotifications : NotificationListenerService() {
         calls[key] = 0
         if (calls.size > 20) calls.remove(calls.keys.first())
         val n = sbn.notification
-        val who = CallAlert.callWho(n.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty(), n.visibility == Notification.VISIBILITY_SECRET)
+        val title = n.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
+        val secret = n.visibility == Notification.VISIBILITY_SECRET
+        val who = CallAlert.callWho(title, secret)
         // her page knows the call is ringing (call-alert-core.js, voicelines.js) whatever the settings say
         CapriService.current?.overlay?.emit("call:incoming", JSONObject().put("key", key).put("name", who).toString())
         val policy = NoticePolicy(this)
         if (policy.callPc) sendCallToPc(who)
         if (!policy.call || callQuiet()) return
-        sayCall(key, who, withName = policy.callName)
+        sayCall(key, title, secret, withName = policy.callName)
         main.postDelayed({ repeatCall(key) }, 12_000L)
     }
 
@@ -420,20 +422,30 @@ class CapriNotifications : NotificationListenerService() {
 
     private var lastCallLine = ""
 
-    private fun sayCall(key: String, who: String, withName: Boolean) {
+    private fun sayCall(key: String, title: String, secret: Boolean, withName: Boolean) {
         val ears = CapriService.current?.ears ?: return
         val lang = Lang.current(this)
         val playable = packLines(lang)
         val said = calls[key] ?: 0
         calls[key] = said + 1
+        val who = CallAlert.callWho(title, secret)
         if (playable.isNotEmpty()) {
             // her recorded line (kind "event": Ears plays it by its words, or says nothing); the name after it, once it ends
             val line = CallAlert.pickCallLine(playable.map { it.first }, lastCallLine)
             lastCallLine = line
             val ms = playable.firstOrNull { it.first == line }?.second ?: 2_000L
             ears.say(line, lang, JSONObject().put("id", "call-$said-${key.hashCode()}").put("kind", "event"))
-            if (withName && who.isNotEmpty() && said == 0) {
-                main.postDelayed({ ears.say(getString(R.string.call_who, who), lang, JSONObject().put("id", "call-name-${key.hashCode()}").put("kind", "answer")) }, ms + 400L)
+            if (withName && said == 0) {
+                val name = CallAlert.nameSpeech(title, secret) { CapriVoice.nameClip(this, lang, it) != null }
+                if (name != null && name.recorded) {
+                    // (1.17.x) her recorded clip of the name, only the name, right after her line (a short breath after its end);
+                    // the clip's own id goes along so the phrase is found by it (the name is never logged)
+                    val clip = CapriVoice.nameClip(this, lang, name.word)
+                    if (clip != null) main.postDelayed({ ears.say(name.word, lang, JSONObject().put("id", "call-name-${key.hashCode()}").put("kind", "event").put("clip", clip.id)) }, ms + 120L)
+                } else if (who.isNotEmpty()) {
+                    // no clip for this name: the phone's voice says «Es …» with the whole name, as before
+                    main.postDelayed({ ears.say(getString(R.string.call_who, who), lang, JSONObject().put("id", "call-name-${key.hashCode()}").put("kind", "answer")) }, ms + 400L)
+                }
             }
             return
         }
@@ -449,7 +461,7 @@ class CapriNotifications : NotificationListenerService() {
     private fun repeatCall(key: String) {
         val said = calls[key] ?: return
         if (!CallAlert.shouldRepeat(said, isRinging(key)) || callQuiet()) return
-        sayCall(key, "", withName = false)
+        sayCall(key, "", secret = true, withName = false)
     }
 
     private fun isRinging(key: String): Boolean = runCatching { activeNotifications?.any { it.key == key } == true }.getOrDefault(false)
