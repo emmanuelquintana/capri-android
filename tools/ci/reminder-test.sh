@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# ¿Suena de verdad un recordatorio? En un emulador, con la app de depuración: se escribe un recordatorio en su configuración,
+# la app se cierra, y se mira que su notificación llegue a la hora. Casos: (A) app cerrada, (B) sin el permiso de alarmas exactas,
+# (C) tras reiniciar el emulador, (D) mañana, adelantando el reloj (este no hace fallar la prueba).
+pkg=io.github.emmanuelquintana.capri
+apk=app/build/outputs/apk/github/debug/app-github-debug.apk
+fail=0
+sh() { adb shell "$@" | tr -d '\r'; }
+
+echo "=== Android $(sh getprop ro.build.version.release) (API $(sh getprop ro.build.version.sdk))"
+adb install -r -g "$apk" | tail -1
+sh pm grant $pkg android.permission.POST_NOTIFICATIONS 2>/dev/null
+sh appops set $pkg SCHEDULE_EXACT_ALARM allow 2>/dev/null
+adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 25   # abre una vez: así Android no la trata como «detenida» y le llegan sus avisos
+
+# reminder <id> <texto> <segundos desde ahora | epoch en ms si es >1e12>: lo escribe en su configuración privada, con la app cerrada
+reminder() {
+  local id=$1 text=$2 at=$3
+  if [ "$at" -lt 1000000000000 ]; then at=$(( ($(sh date +%s) + at) * 1000 )); fi
+  sh am kill $pkg; sh am force-stop $pkg >/dev/null 2>&1; sleep 1
+  adb shell "run-as $pkg cat files/config.json" 2>/dev/null | tr -d '\r' > cfg.json
+  python3 - "$id" "$text" "$at" <<'PY'
+import json,sys
+i,t,at=sys.argv[1],sys.argv[2],int(sys.argv[3])
+try: c=json.load(open('cfg.json'))
+except Exception: c={}
+c['reminders']=[{'id':i,'at':at,'text':t,'made':at-60000}]
+json.dump(c,open('cfg.json','w'))
+PY
+  adb push cfg.json /data/local/tmp/cfg.json >/dev/null
+  adb shell "run-as $pkg sh -c 'cat /data/local/tmp/cfg.json > files/config.json'"
+  # se abre (al abrirse recalcula su próxima alarma, MainActivity) y se cierra otra vez: la alarma queda con la app cerrada
+  adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+  sleep 15
+  sh input keyevent KEYCODE_HOME; sleep 2; sh am kill $pkg
+  echo "alarmas de Capri: $(sh dumpsys alarm | grep -c "$pkg")"
+}
+# rang <texto> <segundos máximos de espera>: ¿está su aviso en las notificaciones?
+rang() {
+  local text=$1 wait=$2 t=0
+  while [ $t -lt $wait ]; do
+    if sh dumpsys notification --noredact | grep -q "$text"; then echo "SUENA: «$text» a los ${t}s"; return 0; fi
+    sleep 5; t=$((t+5))
+  done
+  echo "NO LLEGÓ: «$text» en ${wait}s"; sh dumpsys notification --noredact | grep -i "$pkg" | head -5; return 1
+}
+
+echo "=== A) app cerrada, recordatorio a 2 minutos"
+reminder a "PRUEBA-A-cerrada" 120
+rang "PRUEBA-A-cerrada" 200 || fail=1
+
+echo "=== B) sin el permiso de alarmas exactas: debe sonar igual"
+sh appops set $pkg SCHEDULE_EXACT_ALARM deny 2>/dev/null
+reminder b "PRUEBA-B-sin-exactas" 120
+rang "PRUEBA-B-sin-exactas" 400 || fail=1
+sh appops set $pkg SCHEDULE_EXACT_ALARM allow 2>/dev/null
+
+echo "=== C) tras reiniciar el emulador"
+reminder c "PRUEBA-C-reinicio" 270
+adb reboot
+adb wait-for-device
+until [ "$(sh getprop sys.boot_completed)" = "1" ]; do sleep 3; done
+echo "reiniciado; alarmas de Capri: $(sh dumpsys alarm | grep -c "$pkg")"
+rang "PRUEBA-C-reinicio" 300 || fail=1
+
+echo "=== D) mañana, adelantando el reloj (no bloquea)"
+if adb root >/dev/null 2>&1; then
+  sleep 3
+  tomorrow=$(( ($(sh date +%s) + 86400) * 1000 ))
+  reminder d "PRUEBA-D-manana" $tomorrow
+  sh settings put global auto_time 0
+  target=$(( $(sh date +%s) + 86400 - 40 ))
+  adb shell "date @$target" >/dev/null 2>&1 || adb shell "toybox date -s @$target" >/dev/null 2>&1
+  sh am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1
+  rang "PRUEBA-D-manana" 150 || echo "D no sonó (informativo)"
+else
+  echo "D omitido: este emulador no deja adb root"
+fi
+
+adb exec-out screencap -p > shot-recordatorio.png 2>/dev/null
+adb logcat -d | grep -E "agenda:|reminders:|AndroidRuntime: FATAL" | head -10
+exit $fail
