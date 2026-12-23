@@ -8,6 +8,9 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Permessi che non restano muti:** se hai già rifiutato il microfono o gli avvisi due volte, il pulsante «Concedi» apre le impostazioni di Capri; e le frasi registrate riprovano da sole se all'inizio non c'era internet.
 - **Scegli il tuo microfono:** in Impostazioni › Orecchie di Capri vedi i microfoni collegati (cuffie, USB, Bluetooth) e ne scegli uno. Se sparisce, usa quello automatico.
 - **Prestazioni migliori sui telefoni potenti:** Capri non attiva più per errore la «Modalità leggera» sui telefoni con molti core, e cambiare microfono nelle Impostazioni vale subito.
+- **Cerca e ti racconta:** «cerca Frida Kahlo su Wikipedia» o «ricerca la fotosintesi» e Capri legge la risposta, con la fonte, invece di aprire il browser.
+- **Apri le tue cartelle:** «apri i miei download», «le mie foto» o «i miei file» le apre subito, sul telefono e sul PC.
+- **Conti e conversioni al volo:** «quanto fa il 15% di 340», «12 per 8», «converti 10 miglia in chilometri», «tira un dado» o «testa o croce», senza IA e senza connessione. Il riassunto del giorno conta anche gli addebiti in arrivo e le abitudini mancanti.
 - **Guide di configurazione con la voce:** passo dopo passo per IA, voce, permessi, musica e account.
 - **All’avvio, Capri ti spiega come inserire la tua chiave IA e quella di Fish (opzionali) per darle una voce:** passo dopo passo, letto ad alta voce, e puoi saltarlo.
 - **«Dove ho lasciato…?»:** dille «ho messo il passaporto nel cassetto» e mesi dopo chiedi «dove ho messo il passaporto?». Resta solo sul tuo telefono, mai inviato a un’IA né al tuo account, e con il blocco attivo risponde solo dopo che apri l’app. «Cosa ho riposto» mostra l’elenco, «dimentica dove ho messo il passaporto» ne toglie uno; non salva mai password né numeri. Puoi anche vederlo e modificarlo in Il mio Capri › Dove ho lasciato le cose.
@@ -53,6 +56,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Animazioni della community:** nuova scheda «Animazioni» nel negozio della community. Disegna le tue strisce di Capri, inviale dal sito e, una volta approvate, si aggiungono a quelle che lei già fa. Nuovi momenti da animare: fluttuare senza gravità, dare ordini allo schermo, bussare al vetro e un pollice in su alla fine.
 - **Riassumi link e vocali:** condividi o incolla il link di un articolo e Capri apre la pagina sul tuo telefono (solo pagine pubbliche) e ti racconta in poche righe di cosa parla; se serve un accesso, te lo dice. Condividi un vocale (WhatsApp, Telegram…) e ti dice cosa dice, senza che tu lo ascolti; usa prima le tue orecchie offline e ti avvisa sempre se l'audio è uscito dal telefono verso un servizio. Se non capisce l'audio, lo dice invece di inventare.
 - **Liste a voce:** di’ «Capri, aggiungi latte alla lista della spesa» o «cosa mi manca?» e lei tiene le tue liste (la spesa, le compere, le cose da fare o quelle che crei). Spunta con un tocco ciò che hai già; se abbini il PC, le liste restano uguali sul telefono e sul PC.
+- **Capri parla di più (scegli quanto):** nelle impostazioni della voce scegli Poco, Normale o Molto. E quando dorme, durante una chiamata, nascosta o con Non disturbare, quello che dice di sua iniziativa non si sente.
+- **Capri ti avvisa quando ti chiamano:** quando arriva una chiamata lo dice ad alta voce, e puoi scegliere se dice chi chiama. Usa l'accesso alle notifiche che hai già dato: non chiede il telefono né i contatti. È facoltativo, e puoi anche mandare l'avviso al PC.
 
 - **🛠️ Correzioni**
 - **Spotify ti dice cosa non va:** se il Client ID non è valido (32 lettere e numeri) lo spiega, e se Spotify non completa la connessione ricorda che il pannello sviluppatori richiede Premium.

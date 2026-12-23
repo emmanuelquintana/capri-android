@@ -8,6 +8,9 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Quyền không còn im lặng:** nếu bạn đã từ chối micro hoặc thông báo hai lần, nút «Cấp quyền» sẽ mở cài đặt của Capri; các câu ghi âm tự tải lại nếu lúc đầu không có mạng.
 - **Chọn micro của bạn:** trong Cài đặt › Đôi tai của Capri, bạn thấy các micro đang kết nối (tai nghe, USB, Bluetooth) và chọn một. Nếu nó biến mất, cô ấy dùng micro tự động.
 - **Chạy tốt hơn trên điện thoại mạnh:** Capri không còn bật nhầm «Chế độ nhẹ» trên điện thoại nhiều nhân, và đổi micro trong Cài đặt có hiệu lực ngay.
+- **Tra cứu và kể cho bạn:** «tìm Frida Kahlo trên Wikipedia» hay «tra cứu quang hợp» và Capri đọc câu trả lời, kèm nguồn, thay vì mở trình duyệt.
+- **Mở thư mục của bạn:** «mở tải xuống», «ảnh của tôi» hay «tệp của tôi» mở ngay, trên điện thoại và máy tính.
+- **Tính toán và đổi đơn vị tức thì:** «15% của 340 là bao nhiêu», «12 nhân 8», «đổi 10 dặm sang km», «tung xúc xắc» hay «tung đồng xu», không cần AI hay mạng. Tóm tắt ngày giờ cũng đếm các khoản sắp trừ và thói quen còn thiếu.
 - **Hướng dẫn cài đặt có giọng nói:** từng bước cho AI, giọng nói, quyền, nhạc và tài khoản.
 - **Khi bắt đầu, Capri hướng dẫn bạn nhập khóa AI và khóa Fish (không bắt buộc) để cô ấy có giọng nói:** từng bước, có đọc to, và bạn có thể bỏ qua.
 - **«Mình để … ở đâu?»:** nói «mình để hộ chiếu trong ngăn kéo», vài tháng sau hỏi «hộ chiếu của mình để ở đâu?». Chỉ lưu trên điện thoại, không gửi cho AI hay tài khoản, và khi bật khóa Capri chỉ trả lời sau khi bạn mở ứng dụng. Nói «mình đã cất gì» để xem danh sách, «quên chỗ mình để hộ chiếu» để xóa; Capri không bao giờ lưu mật khẩu hay số. Bạn cũng có thể xem và sửa trong Capri của tôi › Mình để đồ ở đâu.
@@ -53,6 +56,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Hoạt ảnh của cộng đồng:** tab «Hoạt ảnh» mới trong cửa hàng cộng đồng. Tự vẽ dải khung hình của Capri, gửi từ trang web và khi được duyệt, chúng sẽ được thêm vào những gì cô ấy làm. Thêm các khoảnh khắc mới: bay lơ lửng không trọng lực, ra lệnh cho màn hình, gõ lên kính và giơ ngón cái khi xong.
 - **Tóm tắt liên kết và tin nhắn thoại:** chia sẻ hoặc dán liên kết bài viết, Capri sẽ mở trang trên điện thoại của bạn (chỉ trang công khai) và kể ngắn gọn nội dung; nếu cần đăng nhập, cô ấy sẽ nói. Chia sẻ tin nhắn thoại (WhatsApp, Telegram…) và cô ấy cho biết nội dung mà bạn không cần nghe; ưu tiên dùng tai ngoại tuyến của bạn và luôn báo nếu âm thanh rời khỏi điện thoại đến một dịch vụ. Nếu không hiểu âm thanh, cô ấy sẽ nói thật thay vì bịa.
 - **Danh sách bằng giọng nói:** nói «thêm sữa vào danh sách mua sắm» hoặc «còn thiếu gì?», cô ấy sẽ giữ các danh sách của bạn (mua sắm, việc cần làm hoặc danh sách bạn tạo). Chạm để đánh dấu những gì đã có; nếu bạn ghép nối PC, danh sách sẽ giống nhau trên điện thoại và PC.
+- **Capri nói nhiều hơn (bạn chọn mức):** trong cài đặt giọng nói, chọn Ít, Bình thường hoặc Nhiều. Khi bạn ấy đang ngủ, trong cuộc gọi, bị ẩn hoặc bật Không làm phiền, những gì bạn ấy tự nói sẽ không phát.
+- **Capri báo cho bạn khi có cuộc gọi đến:** khi có cuộc gọi, bạn ấy nói to lên, và bạn có thể chọn có nói ai đang gọi hay không. Dùng quyền truy cập thông báo bạn đã cấp: không hỏi điện thoại hay danh bạ. Đây là tùy chọn, và bạn cũng có thể gửi thông báo sang PC.
 
 - **🛠️ Sửa lỗi**
 - **Spotify cho biết lỗi ở đâu:** nếu Client ID không hợp lệ (32 chữ cái và số) Capri sẽ nói rõ, và nếu Spotify không kết nối xong Capri nhắc rằng trang nhà phát triển cần Premium.

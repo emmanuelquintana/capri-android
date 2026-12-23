@@ -475,6 +475,16 @@ class Actions(private val context: Context, private val store: Store) {
             audio.ringerMode = if (req.optString("mode") == "vibrate") AudioManager.RINGER_MODE_VIBRATE else AudioManager.RINGER_MODE_NORMAL
             true
         }.getOrDefault(false)
+        // (1.17.0) "abre mis descargas / mis fotos / mis archivos": the phone's own apps for them (no storage permission needed)
+        "folder" -> runCatching {
+            val intent = when (req.optString("name")) {
+                "downloads" -> Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS)
+                "pictures" -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_GALLERY)
+                "documents" -> Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE)
+                else -> null
+            }
+            if (intent == null) false else { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true }
+        }.getOrDefault(false)
         // no snipping tool, no windows to sweep aside or arrange, no theme or power switch for an app
         "snip", "tidy", "theme", "power" -> false
         "arrange" -> JSONObject().put("found", false)
