@@ -7,6 +7,7 @@
 
 import { parseCall } from '../../../../android/call-core.js';
 import { parseClock } from '../../../../android/clock-core.js';
+import { whenOf } from '../../../../android/file-when-core.js'; // (1.17) «el PDF de la factura de octubre», «el último»
 import { tidy } from './speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { REAL_HONESTY, REAL_IDENTITY, realPlaceLines } from './real-mode.js'; // (1.16.0) realMode: talks as if she were real
 import { stripTone } from './tone.js'; // (1.16.0) her tone tag, taken out of anything she says
@@ -551,9 +552,10 @@ export class Chat {
     if (SEARCH_VERB.test(text) && WEB_WORD.test(text) && searched(text)) return { kind: 'web', query: searched(text) };
     const exts = fileTypes(text);
     if (SEARCH_VERB.test(text) && (FILE_WORD.test(text) || exts.length)) {
-      const query = searched(text).split(' ').filter((w) => w && !NOT_A_NAME.has(w)).join(' ');
+      const when = whenOf(text); // (1.17) a month, «ayer», «esta semana» or «el último»: the date part is not part of the name
+      const query = searched(when.rest).split(' ').filter((w) => w && !NOT_A_NAME.has(w)).join(' ');
       const then = THEN_FOLDER.test(text) ? 'folder' : THEN_OPEN.test(text) ? 'open' : null;
-      if (query || exts.length) return { kind: 'files', query, exts, then };
+      if (query || exts.length || when.since != null || when.newest) return { kind: 'files', query, exts, then, since: when.since, until: when.until, newest: when.newest };
     }
     if (PICK_ASK.test(text.trim())) return { kind: 'music-pick' };
     const service = MUSIC_SERVICE.exec(text.trim());
@@ -828,7 +830,8 @@ export class Chat {
       return (await this.host.webSearch(asked.query)) ? { line: fmt(t.web, { query: asked.query }), face: 'smug' } : null;
     }
     if (asked.kind === 'files') {
-      const results = await this.host.searchFiles({ query: asked.query, exts: asked.exts });
+      let results = await this.host.searchFiles({ query: asked.query, exts: asked.exts, since: asked.since ?? null, until: asked.until ?? null });
+      if (asked.newest) results = results.slice(0, 1); // «el último»: the newest one only (the list comes newest first)
       const asking = asked.query || asked.exts.map((e) => `.${e}`).join(' ');
       if (!results.length) return { line: fmt(t.filesNone, { query: asking }), face: 'aside' };
       const list = results.slice(0, 3).map((f) => `${f.name} (${f.folder})`).join(', ');
