@@ -83,8 +83,16 @@ object SelfTest {
         dialog.window?.setLayout((a.resources.displayMetrics.widthPixels * 0.92).toInt(), WRAP_CONTENT)
         dialog.show()
 
+        // (she's on screen: she steps aside while this window is open, and comes back when it closes; she never covers the result)
+        val svc = CapriService.current
+        val stowed = svc != null && svc.pageReady && svc.onScreen
+        if (stowed) svc?.overlay?.emit("capri:command", JSONObject().put("name", "stow").toString())
         var gone = false
-        dialog.setOnDismissListener { gone = true; main.post(done) }
+        dialog.setOnDismissListener {
+            gone = true
+            if (stowed) CapriService.current?.overlay?.emit("capri:command", JSONObject().put("name", "unstow").toString())
+            main.post(done)
+        }
         val app = a.applicationContext
         kotlin.concurrent.thread(name = "capri-selftest") {
             val results = mutableListOf<String>()

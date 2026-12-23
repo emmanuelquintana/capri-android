@@ -889,8 +889,11 @@ async function boot() {
     });
   }
   const hooks = await host.hooksStatus();
-  // her welcome: the first time, or while she's meant to watch Claude Code and isn't plugged into it
-  if (!config.welcomed || (config.claude && !hooks.installed)) guide.welcome();
+  // her welcome: only the first time. (1.17.0) Not again just because Claude Code isn't connected (her menu connects it any time),
+  // and never to someone who is already using her: a name, a linked Claude or a finished first run count as having met her
+  const met = config.welcomed || config.linked || Boolean(config.userName);
+  if (met && !config.welcomed) host.setConfig({ welcomed: true });
+  if (!met) guide.welcome();
   else panel.say({ kind: 'info', line: brain.onlineLine(), hold: 4000 });
 
   // In the evening, after a real day's work, she brings you her report card once, on her own,
