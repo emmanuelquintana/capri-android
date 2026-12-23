@@ -39,6 +39,20 @@ object Doctor {
             .put("sdk", Build.VERSION.SDK_INT)
     }
 
+    /** (1.17.0, «prueba mi configuración») the Fish / ElevenLabs key tried with one word: { state } (FishVoice.testKey). Not on the main thread. */
+    fun fish(context: Context): JSONObject = JSONObject().put("state", FishVoice.testKey(context))
+
+    /** The report the page sends back when the tests finish ("selftest:result"): the app's popup waits for it. */
+    @Volatile var listener: ((JSONObject) -> Unit)? = null
+    fun deliver(report: JSONObject) {
+        val fn = listener ?: return
+        listener = null
+        android.os.Handler(android.os.Looper.getMainLooper()).post { fn(report) }
+    }
+    private const val TESTED = "selftestDone"
+    fun tested(context: Context) = context.getSharedPreferences("app", Context.MODE_PRIVATE).getBoolean(TESTED, false)
+    fun markTested(context: Context) = context.getSharedPreferences("app", Context.MODE_PRIVATE).edit().putBoolean(TESTED, true).apply()
+
     private fun online(context: Context): Boolean {
         val cm = context.getSystemService(ConnectivityManager::class.java) ?: return true
         val caps = cm.getNetworkCapabilities(cm.activeNetwork ?: return false) ?: return false

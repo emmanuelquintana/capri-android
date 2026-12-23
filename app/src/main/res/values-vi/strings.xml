@@ -1398,4 +1398,14 @@
     <string name="lock_prompt_title">Mở khóa Capri</string>
     <string name="lock_prompt_sub">Dùng vân tay hoặc PIN của điện thoại</string>
     <string name="lock_voice_line">Tôi đang bị khóa. Hãy mở ứng dụng và mở khóa cho tôi bằng vân tay hoặc PIN.</string>
+    <string name="selftest_title">Mình thử cấu hình của bạn nhé?</string>
+    <string name="selftest_body">Mình sẽ nghe micro của bạn 3 giây (hãy nói gì đó thành tiếng) và thử AI cùng giọng Fish bằng đúng một từ, nếu bạn có khóa riêng. Gần như không tốn gì.</string>
+    <string name="selftest_go">Thử</string>
+    <string name="selftest_later">Để sau</string>
+    <string name="selftest_running">Đang thử… hãy nói gì đó thành tiếng.</string>
+    <string name="selftest_close">Đóng</string>
+    <string name="selftest_check_only">Chỉ kiểm tra</string>
+    <string name="todo_test">Thử cấu hình của tôi</string>
+    <string name="todo_test_how">Nghe micro và thử AI cùng giọng nói một lượt.</string>
+    <string name="selftest_timeout">Không có phản hồi. Hãy mở Capri và thử lại.</string>
 </resources>

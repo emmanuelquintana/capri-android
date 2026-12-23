@@ -2,11 +2,13 @@
 // with ONE fix at a time that waits for your «sí» (90 s). Voice, her chat bubble and the app's Chat tab all come through
 // selfAsk(); the words and the order of the checks are in selfcheck-core.js, what is seen on the phone is Doctor.kt.
 
-import { call } from './native.js';
+import { call, send, on } from './native.js';
 import { yesNo } from './phone-act-core.js';
-import { SELF_ASK, problems, compose, fixLine, kindOf } from './selfcheck-core.js';
+import { SELF_ASK, TEST_ASK, problems, compose, fixLine, kindOf } from './selfcheck-core.js';
+import { runTests } from './selftest.js';
+import { LANGS } from './selftest-core.js';
 
-export { SELF_ASK } from './selfcheck-core.js';
+export { SELF_ASK, TEST_ASK } from './selfcheck-core.js';
 
 let pending = null; // { fix, until }
 
@@ -72,6 +74,19 @@ export async function selfAsk(text, lang) {
       }
     }
   }
+  // «prueba mi configuración»: the real tests (microphone, AI, Fish), then her report
+  if (said.split(/\s+/).length <= 8 && TEST_ASK.test(said)) {
+    const done = await runTests(lang);
+    return { line: done.line, face: done.ok ? 'smug' : 'aside' };
+  }
   if (said.split(/\s+/).length <= 8 && SELF_ASK.test(said)) return report(lang);
   return null;
 }
+
+// the app's «Probar» (Android: MainActivity's popup; the PC app does it through a patch in desktop/host.js): the tests run here
+// and the report goes back as «selftest:result»
+on('selftest:run', async (msg = {}) => {
+  const lang = LANGS.includes(msg?.lang) ? msg.lang : LANGS.includes(window.dev?.brain?.lang) ? window.dev.brain.lang : 'en';
+  const done = await runTests(lang).catch((err) => ({ ok: false, bad: 1, lines: [], line: String(err?.message || err) }));
+  send('selftest:result', done);
+});

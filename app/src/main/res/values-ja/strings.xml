@@ -1398,4 +1398,14 @@
     <string name="lock_prompt_title">Capriのロックを解除</string>
     <string name="lock_prompt_sub">指紋またはスマホのPINを使ってください</string>
     <string name="lock_voice_line">ロック中です。アプリを開いて、指紋かPINで解除してね。</string>
+    <string name="selftest_title">設定をテストする？</string>
+    <string name="selftest_body">マイクを3秒聞いて（声に出して何か言ってね）、自分のキーがあればAIとFishの声を一言でテストするよ。ほとんどお金はかからないよ。</string>
+    <string name="selftest_go">テスト</string>
+    <string name="selftest_later">今はいい</string>
+    <string name="selftest_running">テスト中… 声に出して何か言ってね。</string>
+    <string name="selftest_close">閉じる</string>
+    <string name="selftest_check_only">確認だけ</string>
+    <string name="todo_test">設定をテスト</string>
+    <string name="todo_test_how">マイクを聞いて、AIと声を一度にテストするよ。</string>
+    <string name="selftest_timeout">応答がなかったよ。Capriを開いてもう一度試してね。</string>
 </resources>

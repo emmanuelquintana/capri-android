@@ -1420,4 +1420,14 @@
     <string name="lock_prompt_title">Разблокировать Capri</string>
     <string name="lock_prompt_sub">Используй отпечаток или PIN телефона</string>
     <string name="lock_voice_line">Я заблокирована. Открой приложение и разблокируй меня отпечатком или PIN.</string>
+    <string name="selftest_title">Проверим твою настройку?</string>
+    <string name="selftest_body">Я послушаю микрофон 3 секунды (скажи что-нибудь вслух) и проверю твой ИИ и голос Fish одним словом, если у тебя есть свои ключи. Это почти ничего не стоит.</string>
+    <string name="selftest_go">Проверить</string>
+    <string name="selftest_later">Не сейчас</string>
+    <string name="selftest_running">Проверяю… скажи что-нибудь вслух.</string>
+    <string name="selftest_close">Закрыть</string>
+    <string name="selftest_check_only">Только проверить</string>
+    <string name="todo_test">Проверить мою настройку</string>
+    <string name="todo_test_how">Слушает микрофон и проверяет ИИ и голос за раз.</string>
+    <string name="selftest_timeout">Нет ответа. Открой Капри и попробуй снова.</string>
 </resources>

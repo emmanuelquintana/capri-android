@@ -1232,10 +1232,7 @@ class MainActivity : Activity() {
         addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
 
         // (1.17.0) «Capri, revísate»: she looks at her mic, ears, permissions, internet and AI, says what fails and offers the fix
-        addView(ui.button(getString(R.string.selfcheck_button), Ui.Kind.LINE) {
-            show(TAB_CHAT)
-            chat.say(getString(R.string.selfcheck_ask))
-        }, ui.block(14))
+        addView(ui.button(getString(R.string.selfcheck_button), Ui.Kind.LINE) { offerSelfTest() }, ui.block(14))
         // (1.17) Comandos and the voice tutorial: one row of two quiet buttons instead of a card and a paragraph
         addView(ui.row().apply {
             addView(ui.button(getString(R.string.tab_cmds) + " ›", Ui.Kind.LINE) { show(TAB_CMDS) }.also { spots["news:cmds"] = it },
@@ -1286,6 +1283,40 @@ class MainActivity : Activity() {
 
     private lateinit var todoBox: LinearLayout
 
+    /** (1.17.0) «¿Probamos tu configuración?»: the popup that offers the real tests (microphone, AI, Fish), or only the look of «revísate». */
+    private fun offerSelfTest() {
+        android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(R.string.selftest_title).setMessage(R.string.selftest_body)
+            .setPositiveButton(R.string.selftest_go) { _, _ -> runSelfTest() }
+            .setNeutralButton(R.string.selftest_check_only) { _, _ -> show(TAB_CHAT); chat.say(getString(R.string.selfcheck_ask)) }
+            .setNegativeButton(R.string.selftest_later, null)
+            .show()
+    }
+
+    /** The tests run in her page (selftest.js); this popup shows «Probando…» and then her report. */
+    private fun runSelfTest() {
+        val svc = CapriService.current
+        if (svc == null || !svc.pageReady) {
+            Toast.makeText(this, R.string.chat_waking, Toast.LENGTH_LONG).show()
+            if (!CapriService.running) CapriService.start(applicationContext, auto = true)
+            return
+        }
+        val dlg = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(R.string.selftest_title).setMessage(R.string.selftest_running)
+            .setPositiveButton(R.string.selftest_close, null)
+            .show()
+        Doctor.listener = { report ->
+            Doctor.markTested(this)
+            if (dlg.isShowing) dlg.setMessage(report.optString("line"))
+            refresh()
+        }
+        svc.overlay?.emit("selftest:run", "{}")
+        // no report in 50 s: her page was busy or gone
+        window.decorView.postDelayed({
+            if (Doctor.listener != null) { Doctor.listener = null; if (dlg.isShowing) dlg.setMessage(getString(R.string.selftest_timeout)) }
+        }, 50_000)
+    }
+
     /** (1.17) «Te falta»: the setup still undone, as tappable rows. Redrawn by refresh(); hidden when nothing is missing. */
     private fun drawTodo() {
         if (!::todoBox.isInitialized) return
@@ -1294,11 +1325,12 @@ class MainActivity : Activity() {
         if (!Ears.enabled(this)) items += Triple(R.string.todo_ears, R.string.todo_ears_how, { openGroup("voice") })
         if (!Account.signedIn(this)) items += Triple(R.string.todo_account, R.string.todo_account_how, { openGroup("personal") })
         if (CapriSettings.provider(this) == "pollinations") items += Triple(R.string.todo_ai, R.string.todo_ai_how, { openGroup("ai") })
+        if (!Doctor.tested(this)) items += Triple(R.string.todo_test, R.string.todo_test_how, { offerSelfTest() }) // (1.17.0) offered until you've run it once
         todoBox.visibility = if (items.isEmpty()) View.GONE else View.VISIBLE
         if (items.isEmpty()) return
         todoBox.addView(ui.label(getString(R.string.todo_title), Hud.YELLOW))
         for ((t, h, a) in items) {
-            val ic = when (t) { R.string.todo_ears -> "mic" to Hud.MANE; R.string.todo_account -> "person" to Hud.CYAN; else -> "globe" to Hud.GREEN }
+            val ic = when (t) { R.string.todo_ears -> "mic" to Hud.MANE; R.string.todo_account -> "person" to Hud.CYAN; R.string.todo_test -> "mic" to Hud.GREEN; else -> "globe" to Hud.GREEN }
             todoBox.addView(discoverRow(t, h, a, icon = ic.first, color = ic.second), ui.block(8))
         }
     }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SELF_ASK, problems, compose, fixLine, kindOf, LANGS } from '../../app/src/main/assets/android/selfcheck-core.js';
+import { TEST_ASK, SELF_ASK, problems, compose, fixLine, kindOf, LANGS } from '../../app/src/main/assets/android/selfcheck-core.js';
 
 test('asks', () => {
   for (const t of ['revísate', 'capri revísate', 'haz un diagnóstico', 'por qué no me escuchas', 'no me escuchas', 'check yourself', 'run a self check', 'why can\'t you hear me', 'vérifie-toi', 'verifique-se', 'проверь себя', 'tự kiểm tra', 'カプリ、チェックして', 'überprüf dich', 'controllati'])
@@ -70,4 +70,9 @@ test('every language says everything', () => {
     for (const id of ['offline', 'mic', 'ears', 'mute', 'overlay', 'ai_key', 'ai_down', 'saver']) assert.match(compose(l, [{ id, fix: 'x' }]).line, /[?？]/, `${l} ${id}`);
   }
   assert.equal(kindOf('mic'), 'opens'); assert.equal(kindOf('volume'), 'does');
+});
+
+test('«prueba mi configuración» asks', () => {
+  for (const t of ['prueba mi configuración', 'prueba mi micrófono', 'haz las pruebas', 'test my setup', 'run the tests', 'teste ma configuration', 'teste minha configuração', 'проверь мою настройку', 'kiểm tra cấu hình', '設定をテスト', 'teste meine Einstellungen', 'prova la mia configurazione']) assert.ok(TEST_ASK.test(t), t);
+  for (const t of ['revísate', 'qué hora es', 'prueba esta canción']) assert.ok(!TEST_ASK.test(t), t);
 });

@@ -29,7 +29,7 @@ class HostBridge(private val service: CapriService) {
     fun invoke(id: String, method: String, argsJson: String) {
         // (1.14.0) a recording (up to a minute) and her eyes wait on the slow thread: the others don't queue behind them
         val lane = when {
-            method.startsWith("look:") || method == "audio:record" -> slow
+            method.startsWith("look:") || method == "audio:record" || method == "doctor:fish" -> slow
             // (1.17.0) a page being read and a voice note being written down take their time: on their own thread too
             method.startsWith("voicenote:") || method == "page:read" -> reading
             method.startsWith("music:") || method == "home:request" || method.startsWith("link:") -> media
@@ -180,6 +180,8 @@ class HostBridge(private val service: CapriService) {
         "device:info" -> actions.deviceInfo()
         // (1.17.0) «Capri, revísate»: what she sees in herself (Doctor.kt), and one small fix from a closed list
         "doctor:facts" -> Doctor.facts(service)
+        "doctor:fish" -> Doctor.fish(service) // (1.17.0) «prueba mi configuración»: your Fish key tried with one word
+        "selftest:result" -> Doctor.deliver(obj(args)).let { true }
         "doctor:fix" -> Doctor.fix(service, obj(args).optString("id"))
 
         // her window

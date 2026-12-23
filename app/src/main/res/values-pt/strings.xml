@@ -1413,4 +1413,14 @@
     <string name="lock_prompt_title">Desbloquear a Capri</string>
     <string name="lock_prompt_sub">Use sua digital ou o PIN do celular</string>
     <string name="lock_voice_line">Estou bloqueada. Abra o app e me desbloqueie com sua digital ou seu PIN.</string>
+    <string name="selftest_title">Testamos sua configuração?</string>
+    <string name="selftest_body">Vou ouvir seu microfone por 3 segundos (diga algo em voz alta) e testar sua IA e sua voz Fish com uma só palavra, se você tem chaves próprias. Quase não gasta nada.</string>
+    <string name="selftest_go">Testar</string>
+    <string name="selftest_later">Agora não</string>
+    <string name="selftest_running">Testando… diga algo em voz alta.</string>
+    <string name="selftest_close">Fechar</string>
+    <string name="selftest_check_only">Só conferir</string>
+    <string name="todo_test">Testar minha configuração</string>
+    <string name="todo_test_how">Escuta seu microfone e testa sua IA e sua voz de uma vez.</string>
+    <string name="selftest_timeout">Sem resposta. Abra a Capri e tente de novo.</string>
 </resources>

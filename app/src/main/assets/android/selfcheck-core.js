@@ -9,6 +9,9 @@
 
 export const SELF_ASK = /(?:^|[^\p{L}])(?:rev[ií]sate|chequeate|ch[eé]cate|haz(?:te)? (?:un )?(?:diagn[oó]stico|chequeo|autodiagn[oó]stico)|(?:un )?autodiagn[oó]stico|revisa (?:que )?(?:todo )?(?:funcione|est[eé] bien)|(?:por ?qu[eé]|porque) no (?:me )?(?:escuch|oy|respond|contest|funcion)\w*|no (?:me )?(?:escuchas|oyes|entiendes|respondes|contestas)|check yourself|self[- ]?check|run (?:a )?(?:self[- ]?)?(?:check|diagnostic)s?|diagnose yourself|why (?:can'?t|don'?t|won'?t) you (?:hear|answer|respond|listen)|are you (?:ok|working)|v[ée]rifie[- ]toi|auto[- ]?diagnostic|fais (?:un )?(?:diagnostic|autodiagnostic)|pourquoi tu (?:ne )?(?:m'?[ée]coutes|r[ée]ponds|m'?entends)|verifique-se|se verifica|faz (?:um )?(?:diagn[oó]stico|autodiagn[oó]stico)|por ?que voc[eê] n[aã]o (?:me )?(?:ouve|escuta|responde)|проверь себя|диагностик\w*|почему ты (?:меня )?не (?:слышишь|отвечаешь)|t[ưự] ki[eể]m tra|ki[eể]m tra l[aạ]i b[aạ]n|sao b[aạ]n kh[oô]ng (?:nghe|tr[aả] l[oờ]i)|自己診断|自分をチェック|チェックして|どうして聞こえない|überprüf dich|selbsttest|(?:mach|führ)\w* (?:eine |einen )?(?:diagnose|selbsttest)|warum (?:hörst|antwortest) du (?:mich )?nicht|controllati|fai (?:una )?(?:diagnosi|autodiagnosi)|perch[eé] non (?:mi )?(?:senti|ascolti|rispondi))(?![\p{L}])/iu;
 
+/** «prueba mi configuración» (1.17.0): the real tests (selftest.js), not only a look at what is saved. */
+export const TEST_ASK = /(?:^|[^\p{L}])(?:prueba(?:s)? (?:mi|tu|la|el) (?:configuraci[oó]n|micr[oó]fono|mic|setup)|prob(?:ar|emos) (?:mi|tu|la|el) (?:configuraci[oó]n|micr[oó]fono)|pon(?:te)? a prueba (?:mi|tu) (?:configuraci[oó]n)|haz (?:las |unas )?pruebas|test (?:my|your|the) (?:setup|configuration|config|mic(?:rophone)?|keys?)|run (?:the |a )?tests?|teste? ma configuration|teste (?:minha|sua) configura[cç][aã]o|testar (?:minha|a) configura[cç][aã]o|проверь (?:мою )?настройк\p{L}*|протестируй (?:мои )?настройк\p{L}*|ki[eể]m tra c[aấ]u h[iì]nh|設定をテスト|設定をチェック|(?:meine |die )?(?:einstellungen|konfiguration) testen|teste (?:meine )?(?:einstellungen|konfiguration)|prova (?:la mia |la )?configurazione|testa (?:la mia )?configurazione)(?![\p{L}])/iu;
+
 // What each thing is called, in the order she'd mention it. [what she says is wrong, her offer (when she can fix it)]
 const S = {
   es: {
@@ -247,6 +250,11 @@ export function compose(lang, list = []) {
   // only the thing she offers to fix gets its question; the rest are said, then she asks about that one
   const line = [s.head, ...parts, withFix ? s.p[withFix.id][1] : ''].filter(Boolean).join(' ');
   return { line, offer: withFix ? { id: withFix.id, fix: withFix.fix } : null };
+}
+
+/** What she says is wrong for one problem id (no question), for the tests' report. */
+export function problemText(lang, id) {
+  return ((S[lang] || S.en).p[id] || [''])[0];
 }
 
 export function fixLine(lang, kind) {
