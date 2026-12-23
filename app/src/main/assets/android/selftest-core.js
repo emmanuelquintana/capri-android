@@ -171,7 +171,7 @@ const GOOD = new Set(['mic.ok', 'ears.ok', 'ai.ok', 'ai.free', 'fish.ok', 'fish.
 /** The popup's words. */
 export function offer(lang) {
   const s = S[lang] || S.en;
-  return { btn: s.btn, title: s.title, body: s.body, go: s.go, later: s.later, running: s.running, close: s.close };
+  return { btn: s.btn, title: s.title, body: s.body, go: s.go, later: s.later, running: s.running, close: s.close, mic: s.mic, ears: s.ears, ai: s.ai, fish: s.fish, allOk: s.allOk, some: s.some };
 }
 
 /**
