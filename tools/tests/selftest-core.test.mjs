@@ -47,3 +47,10 @@ test('report in every language', () => {
   }
   assert.match(report('es', [{ id: 'mic', key: 'mic.silent' }]).line, /^Hay 1 cosa/);
 });
+
+test('the app\'s own test screen has every verdict word in all 9 languages', async () => {
+  const { WORDS, LANGS } = await import('../../app/src/main/assets/android/selftest-core.js');
+  const keys = Object.keys(WORDS.es.r);
+  for (const l of LANGS) for (const k of keys) assert.ok(WORDS[l].r[k], `${l} ${k}`);
+  for (const k of ['ears.model', 'ears.busy', 'ears.err', 'ai.skip']) assert.ok(keys.includes(k));
+});
