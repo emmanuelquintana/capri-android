@@ -123,7 +123,7 @@ const DEFAULTS = {
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
   jealous: true, closePages: true, reminders: [], remindQuiet: 'wait', snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
-  spontaneous: false, spontaneousEvery: 30, location: '',
+  spontaneous: false, spontaneousEvery: 30, talk: 'normal', location: '',
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
   hooksCopied: false,            // the Termux command to plug her in was handed to you
@@ -2364,6 +2364,8 @@ on('settings:apply', async (p = {}) => {
     for (const [id, v] of Object.entries(p.restoreKeys)) if (/^[a-z0-9_-]{1,40}$/.test(id) && typeof v === 'string' && v) apiKeys[id] = v;
     updateConfig({ apiKeys });
   }
+  // (1.17) how much she talks (voicelines-core.js): 'low' | 'normal' | 'high'
+  if (['low', 'normal', 'high'].includes(p.talk)) updateConfig({ talk: p.talk });
   if ('voiceCloud' in p) updateConfig({ voiceCloud: Boolean(p.voiceCloud) }); // (1.12.0) her voice in the cloud (Fish) or local (CapriVoice.answerEngine)
   if ('speakChat' in p) updateConfig({ speakChat: Boolean(p.speakChat) }); // (1.11.7) her chat answers out loud (chatvoice.js)
   // (1.11.0) Capri Voice V8 (CapriVoice.kt, voicelines.js): her recorded phrases, what says her new answers,
