@@ -19,6 +19,7 @@ const P = {
   spotify: rx(chat, 'SPOTIFY_ASK'), youtube: rx(chat, 'YOUTUBE_ASK'),
 };
 const MEDIA = arr(chat, 'MEDIA_ASK');
+const NOT_A_SONG = rx(chat, 'NOT_A_SONG'), MUSIC_WORD = rx(chat, 'MUSIC_WORD');
 
 /** Where a request ends up, in the order listen.js and chat.js try them. */
 /** As listen.js decides it: the text as written first; a nearby closed command only when that isn't understood. */
@@ -47,7 +48,7 @@ function routeAsWritten(said, lang) {
   if (P.news.test(t)) return 'news';
   if (parseCall(t)) return 'call';
   if (P.volume.test(t) && words <= 10 && /\d/.test(t) && !/musi|canci|song/iu.test(t)) return 'volume';
-  const media = MEDIA.find(([, re]) => re.test(t))?.[0];
+  const media = MEDIA.find(([name, re]) => re.test(t) && !(['next', 'previous'].includes(name) && NOT_A_SONG.test(t) && !MUSIC_WORD.test(t)))?.[0];
   if (media && words <= 5) return `media:${media}`;
   const m = P.play.exec(t);
   if (m && !P.vague.test(m[1]) && !P.herPick.test(m[1])) return 'play';

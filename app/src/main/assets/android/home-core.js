@@ -330,9 +330,13 @@ const near = (a, b) => {
 };
 
 /** What was meant: null when it isn't about the house, else { action, domains, all, brightness, color, temp, rest… }. */
+// (1.17 audit) «recuérdame apagar la luz» / «recuérdame pagar la luz el 15» is a reminder (or a payment), not an order for the lights
+const REMINDER_START = /^(?:(?:capri|oye capri|hey capri)[ ,]+)?(?:por favor[ ,]+)?(?:recu[eé]rda(?:me|nos)?|remind me|rappelle[- ]moi|lembra(?:-me| me)?|erinnere mich|ricordami|напомни(?:ть)?(?: мне)?|nhắc tôi|nhắc mình|リマインド)\b/iu;
+const PAYING = /\b(?:pagar|pago|pagu[eé]|pay|paid|payer|payé|bezahl\w*|pagare)\b/iu;
 export function parse(text, lang = 'es') {
   const raw = String(text ?? '').trim();
   if (!raw) return null;
+  if (REMINDER_START.test(raw) || PAYING.test(raw)) return null;
   const order = [lang, ...Object.keys(LEX).filter((l) => l !== lang)];
   let best = null;
   for (const l of order) {
