@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Des permissions qui ne restent plus muettes :** si tu as déjà refusé le micro ou les notifications deux fois, le bouton « Accorder » t'ouvre les réglages de Capri ; ses phrases enregistrées se retéléchargent seules s'il n'y avait pas d'internet au départ.
 - **Choisis ton micro :** dans Réglages › Oreilles de Capri, tu vois les micros connectés (casque, USB, Bluetooth) et tu en choisis un. S'il n'est plus là, elle utilise l'automatique.
 - **Meilleures performances sur les téléphones puissants :** Capri n'active plus le « Mode léger » par erreur sur les téléphones à nombreux cœurs, et changer de micro dans les Réglages s'applique tout de suite.
 - **Guides de configuration avec la voix :** pas à pas pour l’IA, la voix, les autorisations, la musique et le compte.

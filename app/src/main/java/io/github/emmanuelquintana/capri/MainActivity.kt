@@ -1023,6 +1023,7 @@ class MainActivity : Activity() {
                 if (Ears.allowed(this)) toggleChatSession()
                 else Toast.makeText(this, R.string.settings_voice_nomic, Toast.LENGTH_LONG).show()
             }
+            if (wantVoice && !Ears.allowed(this)) Toast.makeText(this, R.string.settings_voice_nomic, Toast.LENGTH_LONG).show()
             wantVoice = false
             wantChat = false
         }
@@ -1058,7 +1059,7 @@ class MainActivity : Activity() {
             !CapriService.running -> Toast.makeText(this, R.string.chat_voice_start_capri, Toast.LENGTH_LONG).show()
             !Ears.allowed(this) -> {
                 wantChat = true
-                requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), Permissions.MIC)
+                Permissions.ask(this, android.Manifest.permission.RECORD_AUDIO, Permissions.MIC)
             }
             else -> {
                 Ears.setConversation(this, true)
@@ -1106,7 +1107,7 @@ class MainActivity : Activity() {
         }
         if (!Ears.allowed(this)) {
             wantVoice = true
-            requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), Permissions.MIC)
+            Permissions.ask(this, android.Manifest.permission.RECORD_AUDIO, Permissions.MIC)
             return
         }
         turnVoiceOn()
@@ -3751,7 +3752,7 @@ class MainActivity : Activity() {
                 val svc = CapriService.current
                 if (svc == null) { Toast.makeText(this@MainActivity, R.string.gl_no_service, Toast.LENGTH_LONG).show(); return@button }
                 if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                    requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 4716)
+                    Permissions.ask(this@MainActivity, android.Manifest.permission.RECORD_AUDIO, 4716)
                     return@button
                 }
                 GptLive.toggle(svc)

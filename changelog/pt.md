@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **Permissões que não ficam mudas:** se você já negou o microfone ou os avisos duas vezes, o botão «Conceder» leva aos ajustes da Capri; e as frases gravadas tentam de novo sozinhas se não havia internet no início.
 - **Escolha seu microfone:** em Ajustes › Ouvidos da Capri você vê os microfones conectados (fone, USB, Bluetooth) e escolhe um. Se ele sumir, ela usa o automático.
 - **Melhor desempenho em celulares potentes:** a Capri já não ativa o «Modo leve» por engano em celulares com muitos núcleos, e trocar o microfone nos Ajustes agora vale na hora.
 - **Guias de configuração com voz:** passo a passo para IA, voz, permissões, música e conta.

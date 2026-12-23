@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Permessi che non restano muti:** se hai già rifiutato il microfono o gli avvisi due volte, il pulsante «Concedi» apre le impostazioni di Capri; e le frasi registrate riprovano da sole se all'inizio non c'era internet.
 - **Scegli il tuo microfono:** in Impostazioni › Orecchie di Capri vedi i microfoni collegati (cuffie, USB, Bluetooth) e ne scegli uno. Se sparisce, usa quello automatico.
 - **Prestazioni migliori sui telefoni potenti:** Capri non attiva più per errore la «Modalità leggera» sui telefoni con molti core, e cambiare microfono nelle Impostazioni vale subito.
 - **Guide di configurazione con la voce:** passo dopo passo per IA, voce, permessi, musica e account.

@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Berechtigungen bleiben nicht stumm:** Hast du Mikrofon oder Hinweise schon zweimal abgelehnt, öffnet „Erlauben“ die Einstellungen von Capri; ihre aufgenommenen Sätze laden sich selbst nach, wenn am Anfang kein Internet da war.
 - **Mikrofon wählen:** In Einstellungen › Capris Ohren siehst du die verbundenen Mikrofone (Headset, USB, Bluetooth) und wählst eins. Ist es weg, nimmt sie das automatische.
 - **Bessere Leistung auf starken Handys:** Capri schaltet den „Leichtmodus“ auf Handys mit vielen Kernen nicht mehr fälschlich ein, und ein Mikrofonwechsel in den Einstellungen gilt sofort.
 - **Einrichtungsanleitungen mit Stimme:** Schritt für Schritt für KI, Stimme, Berechtigungen, Musik und Konto.
