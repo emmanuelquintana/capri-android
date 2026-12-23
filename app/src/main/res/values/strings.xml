@@ -1321,6 +1321,9 @@
     <string name="rec_perf_auto">Performance: automatic</string>
     <string name="rec_ears_parakeet">Hearing: Parakeet (the most accurate)</string>
     <string name="rec_ears_whisper">Hearing: Whisper Base (lighter for your phone)</string>
+    <string name="rec_perf_title">Performance</string>
+    <string name="rec_perf_recommended">Recommended for your phone: %1$s</string>
+    <string name="rec_open_again">See recommended settings</string>
     <string name="voice_dl_metered">You are on mobile data. Capri will download about %1$d MB so it can hear you well. Continue?</string>
     <string name="voice_dl_continue">Continue</string>
     <string name="voice_dl_start">Downloading what it needs to hear you (%1$d MB)…</string>

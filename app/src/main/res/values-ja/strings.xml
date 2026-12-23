@@ -1296,6 +1296,9 @@
     <string name="rec_perf_auto">パフォーマンス: 自動</string>
     <string name="rec_ears_parakeet">聞き取り: Parakeet（最も正確）</string>
     <string name="rec_ears_whisper">聞き取り: Whisper Base（このスマホでより軽い）</string>
+    <string name="rec_perf_title">パフォーマンス</string>
+    <string name="rec_perf_recommended">このスマホにおすすめ: %1$s</string>
+    <string name="rec_open_again">おすすめの設定を見る</string>
     <string name="voice_dl_metered">モバイルデータ通信中です。Capriがよく聞き取れるように、約%1$d MBをダウンロードします。続けますか？</string>
     <string name="voice_dl_continue">続ける</string>
     <string name="voice_dl_start">聞き取りに必要なものをダウンロード中（%1$d MB）…</string>

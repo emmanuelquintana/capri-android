@@ -4086,46 +4086,61 @@ class MainActivity : Activity() {
     }
 
     /**
-     * (1.17) Once per version (Recommended.due), first of the startup asks: the settings that suit this phone, one switch per
-     * row (on by default) to change them right here. A row off shows the warning. Nothing shows when the saved ones suit it.
+     * (1.17) Once per version (Recommended.due), first of the startup asks: the performance mode that suits this phone
+     * (a selector, on the recommended one to start) and, only when the engine differs, one switch to change it right here.
+     * The popup always shows when due, also when the saved settings already suit the phone. Nothing is saved until
+     * «Aplicar». [force] (Ajustes › Rendimiento) shows it at any time and does not mark it as seen.
      */
-    private fun recommendedOnce(): Boolean {
-        if (wantsUpdate || !Recommended.due(this)) return false
-        val rows = Recommended.rows(this)
-        Recommended.markSeen(this)
-        if (rows.isEmpty()) return false
+    private fun recommendedOnce(force: Boolean = false): Boolean {
+        if (!force && (wantsUpdate || !Recommended.due(this))) return false
+        val profile = Recommended.forDevice(this)
+        val earsRow = Recommended.rows(this).firstOrNull { it.key == Recommended.Key.EARS }
+        if (!force) Recommended.markSeen(this)
         setupSay("setup.s1")
-        val checked = HashMap<Recommended.Key, Boolean>().apply { rows.forEach { put(it.key, true) } }
+        val savedPerf = Store(this).configString("perfMode") ?: "auto"
+        var perfChoice = if (savedPerf != "auto") savedPerf else profile.perfMode
+        var earsOn = true
         val warn = ui.text(getString(R.string.rec_warn), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f); visibility = View.GONE }
-        fun labelOf(r: Recommended.Row): Int = when (r.key) {
-            Recommended.Key.PERF -> when (r.recommended) {
-                "ultra" -> R.string.rec_perf_ultra
-                "lite" -> R.string.rec_perf_lite
-                else -> R.string.rec_perf_auto
-            }
-            Recommended.Key.EARS -> if (r.recommended == "whisper") R.string.rec_ears_whisper else R.string.rec_ears_parakeet
-        }
+        fun updateWarn() { warn.visibility = if (perfChoice == profile.perfMode && earsOn) View.GONE else View.VISIBLE }
+        fun perfName(mode: String): String = getString(when (mode) {
+            "ultra" -> R.string.perf_ultra
+            "lite" -> R.string.perf_lite
+            "full" -> R.string.perf_full
+            else -> R.string.perf_auto
+        })
+        fun earsLabel(r: Recommended.Row): Int = if (r.recommended == "whisper") R.string.rec_ears_whisper else R.string.rec_ears_parakeet
         val dialog = android.app.Dialog(this)
         val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
             addView(ui.label(getString(R.string.rec_title)))
             addView(ui.text(getString(R.string.rec_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
-            rows.forEach { r ->
+            // the performance selector: starts on what she saved (if not auto), else on the one that suits this phone
+            addView(ui.text(getString(R.string.rec_perf_title), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.rec_perf_recommended, perfName(profile.perfMode)), 12f, Hud.PAPER_3, ui.mono), ui.block(4))
+            addView(choice(listOf(R.string.perf_auto to "auto", R.string.perf_lite to "lite", R.string.perf_full to "full", R.string.perf_ultra to "ultra"),
+                { perfChoice }, { a, b -> a == b }) {
+                perfChoice = it // nothing is saved until «Aplicar»
+                updateWarn()
+            }, ui.block(8))
+            earsRow?.let { r ->
                 addView(ui.row().apply {
                     minimumHeight = ui.dpi(48)
-                    addView(ui.text(getString(labelOf(r)), 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-                    addView(switchRow(true, false, { checked[r.key] == true }) { on ->
-                        checked[r.key] = on
-                        warn.visibility = if (checked.values.all { it }) View.GONE else View.VISIBLE
+                    addView(ui.text(getString(earsLabel(r)), 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    addView(switchRow(true, false, { earsOn }) { on ->
+                        earsOn = on
+                        updateWarn()
                     }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
                 }, ui.block(6))
             }
             addView(warn, ui.block(8))
             addView(ui.button(getString(R.string.rec_apply), Ui.Kind.MAIN) {
                 dialog.dismiss()
-                val applied = rows.filter { checked[it.key] == true }
-                applied.forEach { Recommended.apply(this@MainActivity, it.key) }
-                if (applied.any { it.key == Recommended.Key.EARS }) CapriService.current?.ears?.restartPassive()
-                setupSay(if (applied.isEmpty()) "setup.s3" else "setup.s2")
+                val savedNow = Store(this@MainActivity).configString("perfMode") ?: "auto"
+                if (perfChoice != savedNow) applyPerfMode(perfChoice)
+                if (earsRow != null && earsOn) {
+                    Recommended.apply(this@MainActivity, earsRow.key, profile)
+                    CapriService.current?.ears?.restartPassive()
+                }
+                setupSay("setup.s2")
                 Toast.makeText(this@MainActivity, R.string.rec_applied, Toast.LENGTH_SHORT).show()
                 refresh()
             }, ui.block(12))
@@ -4141,6 +4156,22 @@ class MainActivity : Activity() {
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
         return true
+    }
+
+    /**
+     * (1.9.0, 1.17) Saves the performance mode: ultra light turns the animations off, leaving it brings them back, and the
+     * overlay is reloaded when the light mode changes. The same for Ajustes › Rendimiento and the startup popup.
+     */
+    private fun applyPerfMode(mode: String) {
+        val was = Perf.lite(this)
+        val wasUltra = Perf.mode(this) == "ultra"
+        CapriSettings.set(this, "perfMode", mode)
+        // ultra ligero = ligero + animaciones desactivadas; al salir de él, las animaciones vuelven
+        if (mode == "ultra") CapriSettings.set(this, "motion", "off")
+        else if (wasUltra) CapriSettings.set(this, "motion", "auto")
+        // her picture's pixels are set as her page starts: a fresh one, if it changes anything
+        if (Perf.lite(this, mode) != was) shell.postDelayed({ CapriService.current?.overlay?.reload() }, 800)
+        ui.motionLevel = ui.motionFrom(this) // (1.16) the app's own moves follow the mode at once
     }
 
     /** (1.11.0) Once per tour (its id in tour.json), after an update: "¿Quieres conocer lo nuevo?", then her tour. */
@@ -5779,17 +5810,8 @@ class MainActivity : Activity() {
             showNow()
             addView(choice(listOf(R.string.perf_auto to "auto", R.string.perf_lite to "lite", R.string.perf_full to "full", R.string.perf_ultra to "ultra"),
                 { Perf.mode(this@MainActivity) }, { a, b -> a == b }) {
-                val was = Perf.lite(this@MainActivity)
-                val wasUltra = Perf.mode(this@MainActivity) == "ultra"
-                CapriSettings.set(this@MainActivity, "perfMode", it)
-                // ultra ligero = ligero + animaciones desactivadas; al salir de él, las animaciones vuelven
-                if (it == "ultra") CapriSettings.set(this@MainActivity, "motion", "off")
-                else if (wasUltra) CapriSettings.set(this@MainActivity, "motion", "auto")
-                // her picture's pixels are set as her page starts: a fresh one, if it changes anything
-                // (once her page has saved it: it's what the new one reads)
-                if (Perf.lite(this@MainActivity, it) != was) now.postDelayed({ CapriService.current?.overlay?.reload() }, 800)
+                applyPerfMode(it) // (once her page has saved it: it's what the new one reads)
                 now.postDelayed({ showNow() }, 400)
-                ui.motionLevel = ui.motionFrom(this@MainActivity) // (1.16) the app's own moves follow the mode at once
             }, ui.block(8))
             addView(now, ui.block(8))
             addView(ui.text(getString(R.string.still_motion), 14f, Hud.PAPER, ui.head), ui.block(16))
@@ -5800,6 +5822,7 @@ class MainActivity : Activity() {
                     ui.motionLevel = ui.motionFrom(this@MainActivity) // (1.16) and the app's own moves with it
                 }, ui.block(6))
             addView(ui.text(getString(R.string.perf_ultra_hint), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(10))
+            addView(ui.button(getString(R.string.rec_open_again), Ui.Kind.LINE) { recommendedOnce(force = true) }, ui.block(8))
         }, ui.block(16))
 
         // (1.11.0) on a Huawei or Honor: what those phones need for her to work well (Vendor.kt)

@@ -1320,6 +1320,9 @@
     <string name="rec_perf_auto">Rendimiento: automático</string>
     <string name="rec_ears_parakeet">Oído: Parakeet (el más preciso)</string>
     <string name="rec_ears_whisper">Oído: Whisper Base (más ligero para tu teléfono)</string>
+    <string name="rec_perf_title">Rendimiento</string>
+    <string name="rec_perf_recommended">Recomendado para tu teléfono: %1$s</string>
+    <string name="rec_open_again">Ver ajustes recomendados</string>
     <string name="voice_dl_metered">Estás con datos móviles. Capri va a bajar unos %1$d MB para oírte bien. ¿Continuar?</string>
     <string name="voice_dl_continue">Continuar</string>
     <string name="voice_dl_start">Bajando lo necesario para oírte (%1$d MB)…</string>
