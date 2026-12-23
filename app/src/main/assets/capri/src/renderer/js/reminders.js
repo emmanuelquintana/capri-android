@@ -4,9 +4,10 @@
 // the smallest model. They're kept in her settings and survive a restart; one that came due while
 // she was off, she brings up when she's back.
 
+import { whenIn } from '../../../../android/calendar-core.js';
 import { weekdayIn, parseExtras, withExtras, normalize, onDone, onUnanswered, refresh, mayNag, pastWindow } from '../../../../android/reminders-plus-core.js';
 
-const TRIGGER = /(rappelle[- ]?(?:moi|nous)|fais[- ]moi penser|pense à me (?:le )?(?:rappeler|dire)|n['’]oublie pas de me (?:le )?(?:rappeler|dire)|mets[- ]moi un rappel|remind me|set (?:a|an) (?:reminder|alarm)|recu[eé]rd(?:a|e)me|recordarme|av[ií]same|pon(?:me)? un recordatorio|pon(?:me)? (?:una )?alarma|pon(?:me)? (?:un )?(?:despertador|temporizador)|programa (?:una )?alarma|set (?:the )?timer|me lembr[ae]|lembr[ae][- ]me|me avis[ae]|cri[ae] um lembrete|напомни(?:те)?(?: мне)?|поставь напоминание)/i;
+const TRIGGER = /(rappelle[- ]?(?:moi|nous)|fais[- ]moi penser|pense à me (?:le )?(?:rappeler|dire)|n['’]oublie pas de me (?:le )?(?:rappeler|dire)|mets[- ]moi un rappel|remind me|set (?:a|an) (?:reminder|alarm)|recu[eé]rd(?:a|e)me|recordarme|av[ií]same|pon(?:me)? un recordatorio|pon(?:me)? (?:una )?alarma|pon(?:me)? (?:un )?(?:despertador|temporizador)|programa (?:una )?alarma|set (?:the )?timer|me lembr[ae]|lembr[ae][- ]me|me avis[ae]|cri[ae] um lembrete|напомни(?:те)?(?: мне)?|поставь напоминание|(?<![\\p{L}])lembr[ae](?![\\p{L}-])|erinner[et]? mich|erinnere? mich|stell(?:e)? (?:mir )?eine erinnerung|ricordami|ricorda(?:mi)?(?= (?:di|che|domani|alle|fra|tra))|mettimi un promemoria|nhắc (?:tôi|mình|nhở tôi|giúp)|đặt nhắc nhở|リマインド|リマインダー|思い出させて)/iu;
 
 // small numbers said in words (in 5 of her languages)
 const WORDS = {
@@ -23,8 +24,8 @@ const WORDS = {
   cinquante: 50, fifty: 50, cincuenta: 50, cinquenta: 50, пятьдесят: 50,
 };
 const NUM = `(\\d+(?:[.,]\\d+)?|${Object.keys(WORDS).sort((a, b) => b.length - a.length).join('|')})`;
-const UNIT = '(d[ií]as?|days?|jours?|дн(?:я|ей)|день|secondes?|seconds?|secs?|segundos?|секунд[уы]?|сек|s|minutes?|minutos?|mins?|mn|минут[уы]?|мин|m|heures?|hours?|hrs?|horas?|час(?:а|ов)?|ч|h)';
-const SOON = '(?<![\\p{L}])(?:dans|in|en|em|daqui a|dentro de|через)';
+const UNIT = '(d[ií]as?|days?|jours?|дн(?:я|ей)|день|tage?n?|minuten?|stunden?|sekunden?|std|giorn[oi]|minut[oi]|or[ae]|second[oi]|ngày|phút|giờ|giây|secondes?|seconds?|secs?|segundos?|секунд[уы]?|сек|s|minutes?|minutos?|mins?|mn|минут[уы]?|мин|m|heures?|hours?|hrs?|horas?|час(?:а|ов)?|ч|h)';
+const SOON = '(?<![\\p{L}])(?:dans|in|en|em|daqui a|dentro de|через|tra|fra|sau|trong)';
 // "dans 20 min", "in 1 hour and 30 minutes", "через 2 часа"
 const IN = new RegExp(`${SOON}\\s+${NUM}\\s*${UNIT}(?![\\p{L}])(?:\\s*(?:et|and|y|e|и)?\\s*${NUM}\\s*${UNIT}(?![\\p{L}]))?`, 'iu');
 // "dans 1h30"
@@ -57,7 +58,10 @@ function number(word) {
 function unitMs(unit) {
   const u = unit.toLowerCase();
   if (/^(s|sec|secs|seconde|secondes|second|seconds|segundo|segundos|секунд|секунду|секунды|сек)$/.test(u)) return 1000;
-  if (/^(dia|dias|día|días|day|days|jour|jours|дня|дней|день)$/.test(u)) return 24 * 3600 * 1000;
+  if (/^(dia|dias|día|días|day|days|jour|jours|дня|дней|день|tag|tage|tagen|giorno|giorni|ngày)$/.test(u)) return 24 * 3600 * 1000;
+  if (/^(minute|minuten|minuto|minuti|phút)$/.test(u)) return 60 * 1000;
+  if (/^(stunde|stunden|std|ora|ore|giờ)$/.test(u)) return 3600 * 1000;
+  if (/^(sekunde|sekunden|secondo|secondi|giây)$/.test(u)) return 1000;
   if (/^(h|hr|hrs|heure|heures|hour|hours|hora|horas|час|часа|часов|ч)$/.test(u)) return 3600 * 1000;
   return 60 * 1000;
 }
@@ -65,17 +69,17 @@ function unitMs(unit) {
 // When, read off text: { at (ms), spans: the parts of the text that said it }, or null.
 export function parseWhen(text, now = Date.now()) {
   let m = IN_HM.exec(text);
-  if (m) return { at: now + (Number(m[1]) * 60 + Number(m[2])) * 60000, spans: [m] };
+  if (m) return { at: now + (Number(m[1]) * 60 + Number(m[2])) * 60000, spans: [m], rel: true };
   m = IN.exec(text);
   if (m) {
     let ms = number(m[1]) * unitMs(m[2]);
     if (m[3] && m[4]) ms += number(m[3]) * unitMs(m[4]);
-    if (Number.isFinite(ms) && ms > 0) return { at: now + ms, spans: [m] };
+    if (Number.isFinite(ms) && ms > 0) return { at: now + ms, spans: [m], rel: true };
   }
   m = IN_HALF.exec(text);
-  if (m) return { at: now + (/quart|quarter|cuarto|четверть/i.test(m[1]) ? 15 : 30) * 60000, spans: [m] };
+  if (m) return { at: now + (/quart|quarter|cuarto|четверть/i.test(m[1]) ? 15 : 30) * 60000, spans: [m], rel: true };
   m = IN_ONE.exec(text);
-  if (m) return { at: now + (/час/i.test(m[1]) ? 60 : 1) * 60000, spans: [m] };
+  if (m) return { at: now + (/час/i.test(m[1]) ? 60 : 1) * 60000, spans: [m], rel: true };
 
   // a time of day, today or tomorrow
   const spans = [];
@@ -145,6 +149,26 @@ export function parseReminder(text, now = Date.now()) {
   let at = when && when.at - now >= 5000 && when.at - now <= MAX_MS ? when.at : null;
   // «cada 2 horas» doesn't need a time of day: the first one is that long from now
   if (!at && extras?.rep?.k === 'every') at = now + extras.rep.ms;
+  // (1.17 audit) a day said as a date («pasado mañana», «el 15», «el 5 de enero», «fin de mes», «el próximo viernes») in the 9 languages of the agenda:
+  // that day, at the time said (none: she asks when). A relative time («en 10 minutos») is left as it was.
+  if (!when?.rel) {
+    const cal = whenIn(body, now);
+    if (cal) {
+      const base = when ? new Date(when.at) : null;
+      const h = cal.h ?? (base ? base.getHours() : null);
+      const m = cal.h != null ? cal.m : base ? base.getMinutes() : 0;
+      if (h == null) at = null;
+      else {
+        const d = new Date(cal.day);
+        d.setHours(h, m, 0, 0);
+        at = d.getTime() - now >= 5000 && d.getTime() - now <= 400 * 24 * 3600 * 1000 ? d.getTime() : null;
+      }
+      // the words: from the calendar's own cut when it took the time too; else the time was cut above, so only the day is left to take
+      const left = cal.h != null || !when ? cal.rest : (whenIn(what, now)?.rest ?? what);
+      what = left.replace(TRIGGER, ' ').replace(POLITE, ' ').replace(/\s+/g, ' ').replace(LEAD, '').replace(/[\s,;:.!?]+$/, '').trim().slice(0, 140);
+    }
+  }
+  if (!at && extras?.rep?.k === 'every' && !when) at = now + extras.rep.ms;
   const out = { at, text: what };
   if (extras?.rep) out.rep = extras.rep;
   if (extras?.insist) out.insist = extras.insist;
