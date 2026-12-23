@@ -5,6 +5,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Erinnerungen auf die Minute genau:** Bei geschlossener App klingelt die Meldung zur genannten Zeit, nicht Minuten später (wenn Android „Wecker und Erinnerungen“ für Capri erlaubt).
 - **Ausgaben und Zahlungen verneint:** „Ich habe die Miete nicht bezahlt“ oder „Ich habe nichts für 200 ausgegeben“ werden nicht mehr gebucht, und „Mach nicht…“ wird nicht mehr als „Mach…“ verstanden. Und „Korrigiere die letzte Ausgabe auf 300“ ändert den Betrag, ohne eine neue anzulegen.
 - **Treuere Erinnerungen, Wecker und Gewohnheiten:** „erinnere mich am Freitag um 3“ meint genau diesen Freitag (nicht heute), „in 2 Tagen“ geht, der Wecker „werktags“ wiederholt sich, und „ich habe heute kein Training gemacht“ zählt nicht mehr als erledigt.
 - **„Welche E-Mails habe ich?“:** Frag sie, und sie nennt Absender und Betreff der letzten (nie den Text; sensible werden nur gezählt). Sie nutzt die Hinweise, die sie mit „E-Mails beantworten“ schon sieht, ohne neue Berechtigungen.

@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Rappels à la minute près :** appli fermée, l’alerte sonne à l’heure dite, pas avec quelques minutes de retard (si Android autorise « Alarmes et rappels » pour Capri).
 - **Dépenses et paiements dits à l’envers :** « je n’ai pas payé le loyer » ou « je n’ai pas dépensé 200 » ne sont plus notés, et « ne mets pas… » n’est plus compris comme « mets… ». Et « corrige la dernière dépense à 300 » change le montant sans en ajouter une autre.
 - **Rappels, alarmes et habitudes plus fidèles :** « rappelle-moi vendredi à 15 h » est ce vendredi (pas aujourd'hui), « dans 2 jours » marche, « tous les lundis et jeudis… » ne laisse plus de mots perdus, l'alarme « en semaine » se répète, et « je n'ai pas fait de sport » ne compte plus comme fait.
 - **« Quels mails ai-je ? » :** demande-lui et elle te dit qui a écrit et l'objet des derniers (jamais le texte ; les sensibles sont seulement comptés). Elle utilise les notifications déjà visibles avec « Répondre aux mails », sans nouvelle permission.
