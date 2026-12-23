@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **Gastos e pagamentos ditos ao contrário:** «não paguei a luz» ou «não gastei 200» já não são anotados, e «não ponha…» não é confundido com «ponha…». E «corrige o último gasto para 300» muda o valor sem criar outro.
 - **Lembretes, alarmes e hábitos mais fiéis:** «lembra na sexta às 3» é aquela sexta (não hoje), «em 2 dias» funciona, «toda segunda e quinta…» não deixa palavras soltas, o alarme «de segunda a sexta» se repete, e «não fiz exercício hoje» não conta mais como feito.
 - **«Que e-mails tenho?»:** pergunte e ela diz quem escreveu e o assunto dos últimos (nunca o texto; os sensíveis só são contados). Usa os avisos que já vê com «Responder e-mails» ligado, sem novas permissões.
 - **Menos ordens mal entendidas:** «quando é minha próxima aula?» não pula mais a música, «lembra de pagar a luz» não mexe mais nas luzes da casa e «que pagamentos tenho este mês» agora responde.

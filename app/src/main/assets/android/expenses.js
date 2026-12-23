@@ -99,6 +99,13 @@ function expenseTurn(text, lang) {
       save({ ...book, items: book.items.slice(0, -1) });
       return { line: askUndo(lang, locale, last), face: 'smug' };
     }
+    case 'fix': {
+      const last = book.items[book.items.length - 1];
+      if (!last) return { line: s.undoNone, face: 'aside' };
+      const items = book.items.slice(0, -1).concat([{ ...last, a: want.amount }]);
+      save({ ...book, items });
+      return { line: fill(s.fixed, { money: money(want.amount, last.c, locale), cat: catName(lang, last.k) }), face: 'smug' };
+    }
     case 'reset':
       if (!book.items.length) return { line: s.undoNone, face: 'aside' };
       pendingReset = Date.now() + 60_000;
