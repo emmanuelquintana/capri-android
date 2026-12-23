@@ -42,6 +42,8 @@
     <string name="update_check_failed">Không kiểm tra được (GitHub trả lời: %2$s) · v%1$s</string>
     <string name="update_new">Mới: v%1$s (bạn đang có v%2$s)</string>
     <string name="update_go">Cập nhật</string>
+    <string name="bell_update_title">Có bản cập nhật · v%1$s</string>
+    <string name="bell_update_go">Đến phần cập nhật</string>
     <string name="update_downloading">Đang tải… %1$d %%</string>
     <string name="update_installing">Xác nhận trên màn hình Android hiện ra</string>
     <string name="update_allow">Cho phép Capri cài đặt ứng dụng, rồi quay lại và chạm Cập nhật.</string>

@@ -42,6 +42,8 @@
     <string name="update_check_failed">No pude comprobarlo (GitHub respondió: %2$s) · v%1$s</string>
     <string name="update_new">Nueva: v%1$s (tienes v%2$s)</string>
     <string name="update_go">Actualizar</string>
+    <string name="bell_update_title">Hay una actualización · v%1$s</string>
+    <string name="bell_update_go">Ir a actualizar</string>
     <string name="update_downloading">Descargando… %1$d %%</string>
     <string name="update_installing">Confírmalo en la pantalla que muestra Android</string>
     <string name="update_allow">Deja que Capri instale apps, vuelve y toca Actualizar.</string>
