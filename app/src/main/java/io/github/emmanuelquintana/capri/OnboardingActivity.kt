@@ -729,7 +729,7 @@ object Permissions {
         Perm(R.string.perm_notify_title, R.string.perm_notify_why, true, {
             Build.VERSION.SDK_INT < 33 || a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         }) {
-            if (Build.VERSION.SDK_INT >= 33) a.requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+            if (Build.VERSION.SDK_INT >= 33) ask(a, Manifest.permission.POST_NOTIFICATIONS, 1)
         },
         Perm(R.string.perm_notes_title, R.string.perm_notes_why, false, { CapriNotifications.allowed(a) }) {
             Vendor.notificationAccess(a)
@@ -745,13 +745,31 @@ object Permissions {
             android.widget.Toast.makeText(a, msg, android.widget.Toast.LENGTH_LONG).show()
         } else null,
         Perm(R.string.perm_mic_title, R.string.perm_mic_why, false, { Ears.allowed(a) }) {
-            a.requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), MIC)
+            ask(a, Manifest.permission.RECORD_AUDIO, MIC)
         },
         // (1.14.0) «Capri, llama a mamá»: only to look the name up; she never places the call herself
         Perm(R.string.perm_contacts_title, R.string.perm_contacts_why, false, { Contacts.allowed(a) }) {
             a.requestPermissions(arrayOf(Manifest.permission.READ_CONTACTS), CONTACTS)
         },
     )
+
+    /**
+     * (1.17 audit) Android stops showing its prompt after two refusals, and then requestPermissions() answers «no» at once
+     * with nothing on the screen: the «Conceder» button looked dead. From the second ask on it opens this app's page in the
+     * system settings instead (where the permission can be switched on).
+     */
+    fun ask(a: Activity, permission: String, code: Int) {
+        val prefs = a.getSharedPreferences("app", Context.MODE_PRIVATE)
+        val key = "asked_$permission"
+        if (prefs.getBoolean(key, false) && !a.shouldShowRequestPermissionRationale(permission)) {
+            runCatching {
+                a.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${a.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+            return
+        }
+        prefs.edit().putBoolean(key, true).apply()
+        a.requestPermissions(arrayOf(permission), code)
+    }
 
     const val MIC = 2
     const val CONTACTS = 5 // (1.14.0: only if you want to say «llama a mamá»)

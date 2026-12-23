@@ -1023,6 +1023,7 @@ class MainActivity : Activity() {
                 if (Ears.allowed(this)) toggleChatSession()
                 else Toast.makeText(this, R.string.settings_voice_nomic, Toast.LENGTH_LONG).show()
             }
+            if (wantVoice && !Ears.allowed(this)) Toast.makeText(this, R.string.settings_voice_nomic, Toast.LENGTH_LONG).show()
             wantVoice = false
             wantChat = false
         }
@@ -1058,7 +1059,7 @@ class MainActivity : Activity() {
             !CapriService.running -> Toast.makeText(this, R.string.chat_voice_start_capri, Toast.LENGTH_LONG).show()
             !Ears.allowed(this) -> {
                 wantChat = true
-                requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), Permissions.MIC)
+                Permissions.ask(this, android.Manifest.permission.RECORD_AUDIO, Permissions.MIC)
             }
             else -> {
                 Ears.setConversation(this, true)
@@ -1106,7 +1107,7 @@ class MainActivity : Activity() {
         }
         if (!Ears.allowed(this)) {
             wantVoice = true
-            requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), Permissions.MIC)
+            Permissions.ask(this, android.Manifest.permission.RECORD_AUDIO, Permissions.MIC)
             return
         }
         turnVoiceOn()
@@ -3309,8 +3310,35 @@ class MainActivity : Activity() {
             // (1.13.0) which microphone her ears use: automatic, the phone's, or the headset's
             addView(secHead(getString(R.string.ears_route)), ui.block(16))
             addView(ui.text(getString(R.string.ears_route_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            addView(choiceText(listOf(getString(R.string.ears_route_auto) to "auto", getString(R.string.ears_route_phone) to "phone", getString(R.string.ears_route_headset) to "headset"),
-                { AudioRoutes.route(this@MainActivity) }, { a, b -> a == b }) { AudioRoutes.setRoute(this@MainActivity, it); CapriService.current?.ears?.update() }, ui.block(6))
+            val routeRow = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL }
+            lateinit var fillRoute: () -> Unit
+            lateinit var fillMics: () -> Unit
+            fillRoute = {
+                routeRow.removeAllViews()
+                routeRow.addView(choiceText(listOf(getString(R.string.ears_route_auto) to "auto", getString(R.string.ears_route_phone) to "phone", getString(R.string.ears_route_headset) to "headset"),
+                    { AudioRoutes.route(this@MainActivity) }, { a, b -> a == b }) {
+                    AudioRoutes.setRoute(this@MainActivity, it); CapriService.current?.ears?.update(); CapriService.current?.ears?.restartPassive(); fillMics()
+                }, ui.block(0))
+            }
+            addView(routeRow, ui.block(6))
+            // (1.17) or one concrete microphone among the connected ones (a headset, a USB mic, a car kit…)
+            val micList = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL }
+            fillMics = {
+                micList.removeAllViews()
+                val mics = AudioRoutes.connectedInputs(this@MainActivity).filter { it.type != android.media.AudioDeviceInfo.TYPE_BUILTIN_MIC }
+                if (mics.isEmpty()) micList.addView(ui.text(getString(R.string.ears_route_devices_none), 12f, Hud.PAPER_3, ui.body), ui.block(4))
+                else {
+                    micList.addView(ui.text(getString(R.string.ears_route_devices), 12f, Hud.PAPER_2, ui.mono), ui.block(4))
+                    mics.chunked(2).forEach { part ->
+                        micList.addView(choiceText(part.map { (it.productName?.toString()?.takeIf { n -> n.isNotBlank() } ?: "USB") to AudioRoutes.deviceKey(it) },
+                            { AudioRoutes.route(this@MainActivity) }, { a, b -> a == b }) {
+                            AudioRoutes.setRoute(this@MainActivity, it); CapriService.current?.ears?.update(); CapriService.current?.ears?.restartPassive(); fillRoute(); fillMics()
+                        }, ui.block(4))
+                    }
+                }
+            }
+            fillRoute(); fillMics()
+            addView(micList, ui.block(4))
             // (1.13.0, Emma: "la salida también") where her voice comes out: automatic, the phone's speaker, or the headphones
             addView(secHead(getString(R.string.out_route)), ui.block(16))
             addView(ui.text(getString(R.string.out_route_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
@@ -3755,7 +3783,7 @@ class MainActivity : Activity() {
                 val svc = CapriService.current
                 if (svc == null) { Toast.makeText(this@MainActivity, R.string.gl_no_service, Toast.LENGTH_LONG).show(); return@button }
                 if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                    requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 4716)
+                    Permissions.ask(this@MainActivity, android.Manifest.permission.RECORD_AUDIO, 4716)
                     return@button
                 }
                 GptLive.toggle(svc)

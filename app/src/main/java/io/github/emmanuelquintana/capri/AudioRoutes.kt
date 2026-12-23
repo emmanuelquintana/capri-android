@@ -24,6 +24,26 @@ internal object AudioRoutes {
     fun route(c: Context): String = prefs(c).getString("micRoute", "auto") ?: "auto"
     fun setRoute(c: Context, value: String) { prefs(c).edit().putString("micRoute", value).apply() }
 
+    // (1.17, Emma: "que funcione seleccionar micrófono") one concrete microphone from the list of connected ones. Saved as
+    // "dev:<type>|<name>" (Android's device ids change on every reconnect). If it isn't connected now, she listens as in "auto".
+    fun deviceKey(d: AudioDeviceInfo): String = "dev:${d.type}|${d.productName}"
+    /** The microphones Android shows right now (one per type and name), the phone's own first. */
+    fun connectedInputs(c: Context): List<AudioDeviceInfo> {
+        val audio = c.getSystemService(AudioManager::class.java) ?: return emptyList()
+        return runCatching { audio.getDevices(AudioManager.GET_DEVICES_INPUTS).filter { it.isSource } }.getOrDefault(emptyList())
+            .distinctBy { deviceKey(it) }.sortedBy { if (it.type == AudioDeviceInfo.TYPE_BUILTIN_MIC) 0 else 1 }
+    }
+    private fun chosen(c: Context, inputs: List<AudioDeviceInfo>): AudioDeviceInfo? {
+        val r = route(c)
+        return if (r.startsWith("dev:")) inputs.firstOrNull { deviceKey(it) == r } else null
+    }
+    private fun wantsBluetoothLink(c: Context): Boolean {
+        val r = route(c)
+        if (r == "headset") return true
+        val t = r.removePrefix("dev:").substringBefore('|').toIntOrNull() ?: return false
+        return r.startsWith("dev:") && (t == AudioDeviceInfo.TYPE_BLUETOOTH_SCO || t == AudioDeviceInfo.TYPE_BLE_HEADSET)
+    }
+
     /**
      * (1.16, community: "el micrófono de los audífonos casi no se oye, el del teléfono sí") the source her passive ears record
      * from. A call-type source only in a conversation. If the usual one only ever gave silence (some Redmi/MIUI updates do that
@@ -59,10 +79,10 @@ internal object AudioRoutes {
      * "headset", it lowers the headset's music quality while listening) and closed with [closeHeadsetLink].
      */
     fun openHeadsetLink(context: Context) {
-        if (route(context) != "headset") return
+        if (!wantsBluetoothLink(context)) return
         val audio = context.getSystemService(AudioManager::class.java) ?: return
         runCatching {
-            if (audio.getDevices(AudioManager.GET_DEVICES_INPUTS).any { it.isSource && priority(it.type) > 0 }) return
+            if (route(context) == "headset" && audio.getDevices(AudioManager.GET_DEVICES_INPUTS).any { it.isSource && priority(it.type) > 0 }) return
             val bluetooth = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any {
                 it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO || it.type == AudioDeviceInfo.TYPE_BLE_HEADSET
             }
@@ -101,6 +121,15 @@ internal object AudioRoutes {
         openHeadsetLink(context)
         runCatching {
             val inputs = audio.getDevices(AudioManager.GET_DEVICES_INPUTS).filter { it.isSource }
+            if (way.startsWith("dev:")) {
+                val pick = chosen(context, inputs)
+                if (pick != null) {
+                    if (!mic.setPreferredDevice(pick)) Diag.add("W", "ears: chosen microphone unavailable; using system route")
+                    else Diag.add("I", "ears: chosen microphone type ${pick.type}")
+                    return
+                }
+                Diag.add("W", "ears: chosen microphone not connected; automatic")
+            }
             if (way == "phone") {
                 val own = inputs.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_MIC } ?: return
                 if (!mic.setPreferredDevice(own)) Diag.add("W", "ears: phone microphone unavailable; using system route")
