@@ -5,6 +5,7 @@ CHANGELOG.md（スペイン語の原文）と同じ内容の日本語版です�
 ## 1.17.0
 
 - **✨ 新機能**
+- **Summarize your documents:** on the PC say "summarize the latest PDF I downloaded". Capri finds it in your folders, tells you first and asks your AI for the summary; the text goes out only for that.
 - **音声つきの設定ガイド:** AI・音声・許可・音楽・アカウントを一歩ずつ。
 - **はじめに、Capriに声をつけるためのAIキーとFishキー（どちらも任意）の入れ方を説明します：** 一歩ずつ、読み上げつき。飛ばしても大丈夫です。
 - **「どこに置いたっけ？」:** 「パスポートは引き出しに入れた」と伝えれば、何か月後でも「パスポートどこに置いたっけ？」で答えます。保存はこのスマホの中だけで、AIにもアカウントにも送らず、ロック中はアプリを開くまで答えません。「しまったものの一覧」で確認、「パスポートの場所を忘れて」で削除。パスワードや番号は保存しません。 「マイCapri › どこに置いたっけ」で一覧・編集もできます。
