@@ -202,6 +202,8 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         // (1.12.0, Emma's screenshot: her, glitching, over Conecta 4) a fresh page (hers crashed or stopped
         // answering) came up shown, even while she was stepping aside for a game or a bank: it goes too,
         // once it's up (a hidden page gets no frames to come up with)
+        // (1.17) her chat with «Sin Capri en el chat» on: a page that comes up while it's in front stays out of sight too
+        if (chatShy) shy(true, "chat")
         main.post { if (shyNow) webView?.visibility = View.GONE }
     }
 
@@ -582,6 +584,9 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
     }
 
     companion object {
+        /** (1.17) The app's Chat tab is in front with «Sin Capri en el chat» on (MainActivity.syncChatShy). */
+        @Volatile var chatShy = false
+
         /** (1.12.2) her page's scale on a DeX monitor (her own Tamaño setting still applies on top). */
         private const val DEX_ZOOM = 0.6
 

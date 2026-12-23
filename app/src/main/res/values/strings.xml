@@ -1471,4 +1471,11 @@
     <string name="selftest_some_one">1 thing to check.</string>
     <string name="selftest_r_mic_busy">something else has the microphone (a call, the car or a song): try again in a moment.</string>
     <string name="selftest_r_mic_perm">the microphone permission is missing: give it in the phone\'s Settings.</string>
+    <string name="chat_call_btn">Call Capri</string>
+    <string name="chat_call_hang">Hang up</string>
+    <string name="chat_in_call">In a call</string>
+    <string name="chat_call_voice_on">Her voice is on for the call.</string>
+    <string name="chat_call_starting">Starting Capri for the call…</string>
+    <string name="chat_hide_title">No Capri in the chat</string>
+    <string name="chat_hide_how">While you use the chat she doesn\'t appear on screen (not sitting by the text box, not full screen). She still answers in writing, and out loud if her voice is on. Everywhere else she\'s as ever.</string>
 </resources>

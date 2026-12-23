@@ -190,13 +190,15 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         input.addView(liveBtn, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(46)).apply { leftMargin = ui.dpi(8) })
         input.addView(sendBtn, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(46)).apply { leftMargin = ui.dpi(8) })
         // (1.13.0, community: "el png de Capri sentada en lateral sobre la barra de texto") she sits on the line to write in
-        root.addView(ImageView(a).apply {
+        sitter = ImageView(a).apply {
             setImageResource(R.drawable.capri_sit)
             adjustViewBounds = true
             scaleType = ImageView.ScaleType.FIT_END
             contentDescription = null
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }, LinearLayout.LayoutParams(WRAP_CONTENT, ui.dpi(84)).apply { gravity = Gravity.END; rightMargin = ui.dpi(18); bottomMargin = -ui.dpi(7) })
+        }
+        root.addView(sitter, LinearLayout.LayoutParams(WRAP_CONTENT, ui.dpi(84)).apply { gravity = Gravity.END; rightMargin = ui.dpi(18); bottomMargin = -ui.dpi(7) })
+        applyHide()
         // (1.16.x, community: "mensajes mucho más largos") a small count above the line once a message passes 2000 characters
         counter = ui.text("", 11f, Hud.PAPER_3, ui.mono).apply {
             gravity = Gravity.END
@@ -230,11 +232,18 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     fun setBottom(px: Int) = input.setPadding(ui.dpi(12), ui.dpi(8), ui.dpi(12), px)
 
     private lateinit var liveBtn: TextView
+    private lateinit var sitter: ImageView
+
+    /** (1.17) The switch «Sin Capri en el chat»: she doesn't sit on the line to write in. */
+    fun applyHide() {
+        sitter.visibility = if (Store(a).configFlag("chatHide", false)) View.GONE else View.VISIBLE
+    }
     private var wasLive = false
     private val liveTick = object : Runnable { override fun run() { paintLive(); liveBtn.postDelayed(this, 1500) } }
     private fun paintLive() {
         if (wasLive != Ears.conversation || wasLive) status()
         wasLive = Ears.conversation
+        (a as? MainActivity)?.paintCallBtn()
         liveBtn.background = if (wasLive) Hud.Plate(Hud.GREEN, Hud.MANE, Hud.MANE, cut = ui.dp(8f), stroke = 0f, offset = ui.dp(3f))
             else Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(8f), stroke = ui.dp(1f), offset = 0f)
         liveBtn.setTextColor(if (wasLive) Hud.INK else Hud.YELLOW)
@@ -243,6 +252,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     }
 
     fun onShow() {
+        applyHide()
         liveBtn.removeCallbacks(liveTick); liveBtn.post(liveTick)
         if (waiting == null) { showConv(); load() }
         AppChat.spokenListener = { conv, question, answer, face ->
@@ -704,7 +714,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             !Ears.conversation -> R.string.chat_online
             Ears.status == "busy" -> R.string.voice_busy
             Ears.status == "needmodel" -> R.string.neural_ears_title
-            else -> R.string.chat_live
+            else -> R.string.chat_in_call
         }).uppercase()
         statusLine.setTextColor(if (on || waiting != null) Hud.GREEN else Hud.PAPER_3)
     }

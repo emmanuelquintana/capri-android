@@ -1445,4 +1445,11 @@
     <string name="selftest_some_one">確認することが1つあるよ。</string>
     <string name="selftest_r_mic_busy">ほかのものがマイクを使ってるよ（通話、車、曲）：少ししてからもう一度ね。</string>
     <string name="selftest_r_mic_perm">マイクの許可がないよ：スマホの設定で許可してね。</string>
+    <string name="chat_call_btn">Capriに電話</string>
+    <string name="chat_call_hang">切る</string>
+    <string name="chat_in_call">通話中</string>
+    <string name="chat_call_voice_on">通話のために声をオンにしたよ。</string>
+    <string name="chat_call_starting">通話のためにCapriを起動中…</string>
+    <string name="chat_hide_title">チャットにCapriを出さない</string>
+    <string name="chat_hide_how">チャットを使っている間、彼女は画面に出ません（入力欄の横に座ることも、全画面になることもありません）。返事は文字で、声がオンなら声でも返します。チャット以外はいつも通りです。</string>
 </resources>

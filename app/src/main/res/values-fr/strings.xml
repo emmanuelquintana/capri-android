@@ -1460,4 +1460,11 @@
     <string name="selftest_some_one">1 point à vérifier.</string>
     <string name="selftest_r_mic_busy">autre chose utilise le micro (un appel, la voiture ou une chanson) : réessaie dans un instant.</string>
     <string name="selftest_r_mic_perm">l’autorisation du micro manque : donne-la dans les Réglages du téléphone.</string>
+    <string name="chat_call_btn">Appeler Capri</string>
+    <string name="chat_call_hang">Raccrocher</string>
+    <string name="chat_in_call">En appel</string>
+    <string name="chat_call_voice_on">Sa voix est activée pour l’appel.</string>
+    <string name="chat_call_starting">Je démarre Capri pour l’appel…</string>
+    <string name="chat_hide_title">Pas de Capri dans le chat</string>
+    <string name="chat_hide_how">Pendant que tu utilises le chat, elle n’apparaît pas à l’écran (ni assise près de la zone de texte, ni en plein écran). Elle répond par écrit, et à voix haute si sa voix est activée. Ailleurs, rien ne change.</string>
 </resources>

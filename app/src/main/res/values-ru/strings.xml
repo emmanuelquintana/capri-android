@@ -1467,4 +1467,11 @@
     <string name="selftest_some_one">Нужно проверить: 1.</string>
     <string name="selftest_r_mic_busy">микрофон занят (звонок, машина или песня): попробуй ещё раз чуть позже.</string>
     <string name="selftest_r_mic_perm">нет разрешения на микрофон: дай его в настройках телефона.</string>
+    <string name="chat_call_btn">Позвонить Капри</string>
+    <string name="chat_call_hang">Завершить</string>
+    <string name="chat_in_call">В звонке</string>
+    <string name="chat_call_voice_on">Её голос включён для звонка.</string>
+    <string name="chat_call_starting">Запускаю Капри для звонка…</string>
+    <string name="chat_hide_title">Без Капри в чате</string>
+    <string name="chat_hide_how">Пока ты пользуешься чатом, её нет на экране (ни рядом с полем ввода, ни на весь экран). Она отвечает письменно, а если голос включён, то и вслух. Вне чата всё как обычно.</string>
 </resources>
