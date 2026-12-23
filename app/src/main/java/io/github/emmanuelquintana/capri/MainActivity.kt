@@ -6338,7 +6338,15 @@ class MainActivity : Activity() {
         // a long first sentence: stop at the last clause break inside 90 characters, so it never ends in a cut «…»
         val head = first.substring(0, 90)
         val cut = listOf(", ", ": ", "; ", " (").maxOf { head.lastIndexOf(it) }
-        return if (cut >= 25) head.substring(0, cut).trimEnd(',', ':', ';', ' ') else first
+        if (cut < 25) return first
+        var out = head.substring(0, cut).trimEnd(',', ':', ';', ' ')
+        // never end on a dangling little word («…el móvil y»)
+        val dangling = setOf("y", "o", "e", "u", "de", "del", "la", "el", "en", "con", "que", "a", "al", "se", "si", "tu", "tus", "sus", "su")
+        while (true) {
+            val last = out.substringAfterLast(' ', "")
+            if (last.lowercase() in dangling && out.length > 25) out = out.substring(0, out.length - last.length).trimEnd(',', ':', ';', ' ') else break
+        }
+        return out
     }
 
     /** (1.17 audit) The rows built by [build] in one panel with a hairline between them (the look of Ajustes' sections). */
