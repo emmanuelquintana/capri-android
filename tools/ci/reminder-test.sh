@@ -5,6 +5,7 @@
 pkg=io.github.emmanuelquintana.capri
 apk=app/build/outputs/apk/github/debug/app-github-debug.apk
 fail=0
+adb root >/dev/null 2>&1; adb wait-for-device
 sh() { adb shell "$@" | tr -d '\r'; }
 
 echo "=== Android $(sh getprop ro.build.version.release) (API $(sh getprop ro.build.version.sdk))"
@@ -18,7 +19,7 @@ sleep 25   # abre una vez: así Android no la trata como «detenida» y le llega
 reminder() {
   local id=$1 text=$2 at=$3
   if [ "$at" -lt 1000000000000 ]; then at=$(( ($(sh date +%s) + at) * 1000 )); fi
-  sh am kill $pkg; sh am force-stop $pkg >/dev/null 2>&1; sleep 1
+  sh am kill $pkg; sleep 1   # (nunca force-stop: dejaría la app «detenida» y no le llegaría el aviso de encendido)
   adb shell "run-as $pkg cat files/config.json" 2>/dev/null | tr -d '\r' > cfg.json
   python3 - "$id" "$text" "$at" <<'PY'
 import json,sys
@@ -30,10 +31,9 @@ json.dump(c,open('cfg.json','w'))
 PY
   adb push cfg.json /data/local/tmp/cfg.json >/dev/null
   adb shell "run-as $pkg sh -c 'cat /data/local/tmp/cfg.json > files/config.json'"
-  # se abre (al abrirse recalcula su próxima alarma, MainActivity) y se cierra otra vez: la alarma queda con la app cerrada
-  adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-  sleep 15
-  sh input keyevent KEYCODE_HOME; sleep 2; sh am kill $pkg
+  # lo que hace el teléfono al encender: la app recalcula su próxima alarma sin abrirse (la bienvenida no deja que lo haga al abrirla)
+  sh am broadcast -a android.intent.action.BOOT_COMPLETED -n $pkg/.BootReceiver >/dev/null
+  sleep 8
   echo "alarmas de Capri: $(sh dumpsys alarm | grep -c "$pkg")"
 }
 # rang <texto> <segundos máximos de espera>: ¿está su aviso en las notificaciones?
@@ -61,12 +61,12 @@ reminder c "PRUEBA-C-reinicio" 270
 adb reboot
 adb wait-for-device
 until [ "$(sh getprop sys.boot_completed)" = "1" ]; do sleep 3; done
+adb root >/dev/null 2>&1; adb wait-for-device; sleep 5
 echo "reiniciado; alarmas de Capri: $(sh dumpsys alarm | grep -c "$pkg")"
 rang "PRUEBA-C-reinicio" 300 || fail=1
 
 echo "=== D) mañana, adelantando el reloj (no bloquea)"
-if adb root >/dev/null 2>&1; then
-  sleep 3
+if [ "$(adb shell id -u | tr -d '\r')" = 0 ]; then
   tomorrow=$(( ($(sh date +%s) + 86400) * 1000 ))
   reminder d "PRUEBA-D-manana" $tomorrow
   sh settings put global auto_time 0
