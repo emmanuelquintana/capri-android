@@ -104,14 +104,26 @@ final class AudioSessionController {
 
     func begin() throws {
         let session = AVAudioSession.sharedInstance()
-        try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
-        try session.setActive(true)
+        if EarsSession.active {
+            // Sus oídos tienen el micro abierto: su voz sale por la misma sesión, sin soltarlo.
+            try session.setCategory(.playAndRecord, mode: .spokenAudio, options: [.defaultToSpeaker, .allowBluetooth, .duckOthers])
+            try session.setActive(true)
+            MicInput.apply()
+        } else {
+            try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+            try session.setActive(true)
+        }
         active = true
     }
 
     func end() {
         guard active else { return }
         active = false
+        if EarsSession.active {
+            // Sus oídos siguen escuchando: vuelve a su sesión, no a .ambient (que soltaría el micro).
+            EarsSession.restoreIfActive()
+            return
+        }
         let session = AVAudioSession.sharedInstance()
         if RecapAudio.held {
             // Tu recap sigue abierto: su música (un <audio> de la página) necesita .playback, no .ambient.

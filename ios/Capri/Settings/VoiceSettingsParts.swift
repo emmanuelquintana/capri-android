@@ -22,7 +22,7 @@ enum VoiceText {
     static let fidelityNote = "En iPhone, su voz neuronal llega pronto: por ahora este modo responde por escrito."
     /// Lo que de verdad hace hoy el motor de iPhone para sus respuestas.
     static let answerNote = "En iPhone hoy dice sus frases grabadas, habla con la voz de la nube si la pones, o con la voz del teléfono."
-    static let earsNote = "«Oye Capri» ya funciona en iPhone con el chat abierto. Lo demás de sus oídos (solo mi voz, micrófono, ruido) llega pronto y por ahora está apagado."
+    static let earsNote = "«Oye Capri» ya funciona en iPhone con el chat abierto. Lo demás de sus oídos (solo mi voz, ruido) llega pronto y por ahora está apagado."
 }
 
 /// Una opción de una elección en chips.
@@ -651,6 +651,82 @@ struct PhoneVoicePicker: View {
         .onDisappear {
             preview.stop()
         }
+    }
+}
+
+// MARK: - Micrófono de sus oídos
+
+/// Qué micrófono escucha: Automático, o uno de los que iOS tiene conectados (con su tipo y la marca de la elección).
+struct MicInputCard: View {
+    @State private var ports: [MicPort] = []
+    @State private var saved: String? = nil
+    @State private var permission: AVAudioApplication.recordPermission = .undetermined
+    @State private var current = "Automático"
+
+    private var selected: MicPort? {
+        MicChoice.resolve(saved: saved, available: ports)
+    }
+
+    var body: some View {
+        VoiceCard(accent: Hud.green) {
+            VoiceTitle("Micrófono")
+            VoiceHow("Qué micrófono usan sus oídos. Automático usa los audífonos si hay unos conectados.")
+            micRow("Automático (recomendado)", kind: "", isOn: selected == nil) {
+                MicInput.choose(nil)
+            }
+            ForEach(ports, id: \.uid) { port in
+                micRow(port.name, kind: port.kind, isOn: selected == port) {
+                    MicInput.choose(port.uid)
+                }
+            }
+            VoiceNote("Ahora oye por: \(current)", color: Hud.paper2)
+            if permission == .denied {
+                VoiceNote("Capri no tiene permiso del micrófono. Actívalo en Ajustes de iPhone › Capri.")
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                } label: {
+                    Text(verbatim: "Abrir Ajustes")
+                }
+                .buttonStyle(HudButtonStyle(.line))
+            }
+        }
+        .onAppear { reload() }
+        .onReceive(NotificationCenter.default.publisher(for: MicInput.changed)) { _ in reload() }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification)) { _ in reload() }
+    }
+
+    private func reload() {
+        ports = MicInput.ports()
+        saved = MicInput.savedUID
+        permission = MicInput.permission()
+        current = MicInput.currentName()
+    }
+
+    private func micRow(_ title: String, kind: String, isOn: Bool, pick: @escaping () -> Void) -> some View {
+        Button {
+            pick()
+            reload()
+        } label: {
+            HStack(spacing: 8) {
+                Text(verbatim: isOn ? "✓" : " ")
+                    .font(HudFont.mono(13))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: title)
+                        .font(HudFont.head(14))
+                    if !kind.isEmpty {
+                        Text(verbatim: kind)
+                            .font(HudFont.mono(11))
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .buttonStyle(HudButtonStyle(isOn ? .green : .line))
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
     }
 }
 

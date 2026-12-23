@@ -212,6 +212,8 @@ final class EarsController: ObservableObject {
     func setChatBusy(_ value: Bool) {
         if chatBusy && !value {
             holdUntil = Date().addingTimeInterval(6)
+            // Capri (o el dictado) soltó la sesión de audio: el oído la vuelve a tomar.
+            engine?.refreshSession()
             resumeTask?.cancel()
             resumeTask = Task { [weak self] in
                 try? await Task.sleep(nanoseconds: 6_200_000_000)
@@ -252,6 +254,15 @@ final class EarsController: ObservableObject {
                 guard let self else { return }
                 self.awake = false
                 self.onHeard?(text)
+            }
+        }
+        engine.onFailed = { [weak self, weak engine] message in
+            Task { @MainActor in
+                guard let self, let engine, self.engine === engine else { return }
+                self.listening = false
+                self.awake = false
+                self.lastError = message
+                self.engine = nil
             }
         }
         self.engine = engine

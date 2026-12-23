@@ -347,6 +347,7 @@ struct VoiceSettingsView: View {
     private var earsPage: some View {
         VStack(alignment: .leading, spacing: 18) {
             pageHeader("Sus oídos", "«Capri, …», solo tu voz y el ruido de tu alrededor.")
+            MicInputCard()
             VoiceCard(accent: Hud.green) {
                 VoiceHow(VoiceText.earsNote)
                 EarsControlsBlock(language: language)
@@ -355,9 +356,6 @@ struct VoiceSettingsView: View {
                 }
                 VoiceSoonBlock("Recordar mi voz en mis otros teléfonos", "Tu huella de voz (solo una lista de números, nunca grabaciones) se guarda con tu cuenta. Apagado por defecto.") {
                     VoiceChoice(options: VoiceOptions.onOff, selected: false) { _ in }
-                }
-                VoiceSoonBlock("Micrófono", "Qué micrófono usan sus oídos. Automático usa los audífonos si hay unos conectados.") {
-                    VoiceChoice(options: VoiceOptions.routes, selected: "auto") { _ in }
                 }
                 VoiceSoonBlock("Salida de su voz", "Por dónde suena su voz: automático (lo decide el sistema), la bocina del teléfono o los audífonos.") {
                     VoiceChoice(options: VoiceOptions.routes, selected: "auto") { _ in }

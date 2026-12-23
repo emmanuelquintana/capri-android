@@ -23,6 +23,8 @@ final class EarsEngine {
     var onHeard: ((String) -> Void)?
     /// Se oyó el nombre (antes de que acabe de pedir): para mostrar que está atenta.
     var onWake: (() -> Void)?
+    /// El motor se apagó porque no pudo volver a abrir el micrófono (en el hilo principal).
+    var onFailed: ((String) -> Void)?
 
     private let lang: String
     private let useParakeet: Bool
@@ -31,6 +33,9 @@ final class EarsEngine {
     private var converter: AVAudioConverter?
     private var running = false
     private var paused = false
+    private var observers: [NSObjectProtocol] = []
+    /// Solo en `queue`: verdadero mientras se reabre el micro.
+    private var reopening = false
 
     private var vad: SherpaOnnxVoiceActivityDetectorWrapper?
     private var spotter: SherpaOnnxKeywordSpotterWrapper?
@@ -67,15 +72,48 @@ final class EarsEngine {
     func start() throws {
         guard !running else { return }
         guard let kws = EarsPacks.kws(for: lang), EarsPacks.installed(.silero), EarsPacks.installed(kws) else { throw Failure.notReady }
+        if MicInput.permission() == .denied { throw Failure.micDenied }
         try loadModels(kws: kws)
 
-        let session = AVAudioSession.sharedInstance()
         do {
-            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth, .mixWithOthers])
-            try session.setActive(true)
+            try EarsSession.configure()
         } catch {
             throw Failure.audio(error.localizedDescription)
         }
+        try installTap()
+        running = true
+        EarsSession.active = true
+        observeRoute()
+        queue.async { [weak self] in self?.resetState() }
+    }
+
+    func stop() {
+        guard running else { return }
+        running = false
+        removeObservers()
+        audio.inputNode.removeTap(onBus: 0)
+        audio.stop()
+        EarsSession.active = false
+        // el audio de la app vuelve a ser el de antes (solo sonar, mezclándose con lo demás)
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        queue.async { [weak self] in
+            self?.vad = nil
+            self?.spotter = nil
+            self?.parakeet = nil
+        }
+    }
+
+    /// Vuelve a dejar la sesión de escucha (tras hablar Capri o dictar) y reabre el micro si se cayó.
+    func refreshSession() {
+        EarsSession.restoreIfActive()
+        queue.async { [weak self] in
+            guard let self, self.running, !self.audio.isRunning else { return }
+            self.recover()
+        }
+    }
+
+    /// Lee el formato del micro, pone el conversor y el tap, y arranca el motor de audio.
+    private func installTap() throws {
         let input = audio.inputNode
         let format = input.outputFormat(forBus: 0)
         guard format.sampleRate > 0, let target = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(Self.rate), channels: 1, interleaved: false),
@@ -92,22 +130,82 @@ final class EarsEngine {
             input.removeTap(onBus: 0)
             throw Failure.audio(error.localizedDescription)
         }
-        running = true
-        queue.async { [weak self] in self?.resetState() }
     }
 
-    func stop() {
-        guard running else { return }
-        running = false
+    // MARK: - Interrupciones y cambios de micro
+
+    /// Llamadas, Siri, audífonos que se conectan o se van: iOS para el motor, y aquí se vuelve a abrir.
+    private func observeRoute() {
+        removeObservers()
+        let center = NotificationCenter.default
+        observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: nil) { [weak self] note in
+            guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  AVAudioSession.InterruptionType(rawValue: raw) == .ended else { return }
+            self?.queue.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.recover() }
+        })
+        observers.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: nil) { [weak self] note in
+            guard let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
+                  let reason = AVAudioSession.RouteChangeReason(rawValue: raw) else { return }
+            let relevant: [AVAudioSession.RouteChangeReason] = [.newDeviceAvailable, .oldDeviceUnavailable, .override, .categoryChange, .routeConfigurationChange]
+            guard relevant.contains(reason) else { return }
+            MicInput.apply()
+            self?.queue.async { [weak self] in
+                guard let self, self.running, !self.audio.isRunning else { return }
+                self.recover()
+            }
+        })
+        observers.append(center.addObserver(forName: AVAudioSession.mediaServicesWereResetNotification, object: nil, queue: nil) { [weak self] _ in
+            self?.queue.async { [weak self] in self?.recover() }
+        })
+        observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: audio, queue: nil) { [weak self] _ in
+            self?.queue.async { [weak self] in self?.recover() }
+        })
+    }
+
+    private func removeObservers() {
+        for token in observers {
+            NotificationCenter.default.removeObserver(token)
+        }
+        observers.removeAll()
+    }
+
+    /// Vuelve a abrir el micro (solo en `queue`). Si ya lo está reabriendo, no hace nada.
+    private func recover() {
+        guard running, !reopening else { return }
+        reopening = true
+        reopen(attempt: 1)
+    }
+
+    private func reopen(attempt: Int) {
+        guard running else {
+            reopening = false
+            return
+        }
         audio.inputNode.removeTap(onBus: 0)
         audio.stop()
-        // el audio de la app vuelve a ser el de antes (solo sonar, mezclándose con lo demás)
-        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
-        queue.async { [weak self] in
-            self?.vad = nil
-            self?.spotter = nil
-            self?.parakeet = nil
+        do {
+            try EarsSession.configure()
+            try installTap()
+            reopening = false
+        } catch {
+            if attempt < 3 {
+                queue.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.reopen(attempt: attempt + 1) }
+            } else {
+                reopening = false
+                fail()
+            }
         }
+    }
+
+    /// No se pudo volver a abrir el micro: se apaga y se avisa (en el hilo principal).
+    private func fail() {
+        running = false
+        removeObservers()
+        audio.inputNode.removeTap(onBus: 0)
+        audio.stop()
+        EarsSession.active = false
+        let message = "No pude volver a abrir el micrófono"
+        DispatchQueue.main.async { [weak self] in self?.onFailed?(message) }
     }
 
     /// En pausa no oye (Capri está hablando o escribiendo, o hay dictado): se descarta lo que llega.

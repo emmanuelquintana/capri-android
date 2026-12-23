@@ -55,8 +55,9 @@ final class AppleSpeechRecognizer: SpeechRecognizing {
 
         do {
             let audioSession = AVAudioSession.sharedInstance()
-            try audioSession.setCategory(.record, mode: .measurement, options: [.duckOthers])
+            try audioSession.setCategory(.record, mode: .measurement, options: [.duckOthers, .allowBluetooth])
             try audioSession.setActive(true, options: .notifyOthersOnDeactivation)
+            MicInput.apply()
 
             let input = audioEngine.inputNode
             let format = input.outputFormat(forBus: 0)
@@ -106,7 +107,12 @@ final class AppleSpeechRecognizer: SpeechRecognizing {
         task = nil
         request = nil
         recognizer = nil
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        if EarsSession.active {
+            // Sus oídos siguen escuchando: vuelve a su sesión en vez de soltar el micro.
+            EarsSession.restoreIfActive()
+        } else {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
     }
 
     static func requestSpeechAuthorization() async -> Bool {
