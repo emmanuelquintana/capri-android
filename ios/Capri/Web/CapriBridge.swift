@@ -34,6 +34,8 @@ final class CapriBridge: NSObject, WKScriptMessageHandler {
         registerFetchHandler(bridge)
         registerVoiceHandlers(bridge)
         registerMoreHandlers(bridge)
+        registerDoctorHandlers(bridge)  // (1.17) revísate, prueba de configuración, estados
+        registerDataHandlers(bridge)    // (1.17) portapapeles, leer enlaces, OCR de tickets, agenda, imágenes
         registerAppChatHandlers(bridge)
         registerShareHandlers(bridge)
         RecapPage.registerBridge(bridge) // (1.16.0) Tu recap: «recap:bump» antes de los no soportados
