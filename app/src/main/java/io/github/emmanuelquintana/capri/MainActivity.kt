@@ -638,6 +638,8 @@ class MainActivity : Activity() {
         if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !recommendedOnce() && !selfTestOnce() && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !recapOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
+        // (emulator screenshots) a guide to open on top of its screen: --es guide <id>
+        intent?.getStringExtra("guide")?.let { g -> root.postDelayed({ if (!isFinishing) guideTour(g) }, 600) }
         // (Weekly.kt) the Sunday note's tap: Funciones, «Tu semana» open
         if (intent?.getBooleanExtra(EXTRA_WEEKLY, false) == true) root.postDelayed({ if (!isFinishing) openWeekly() }, 400)
     }
@@ -4364,10 +4366,11 @@ class MainActivity : Activity() {
                 gravity = Gravity.CENTER_VERTICAL
                 minimumHeight = ui.dpi(48)
                 addView(ui.text(getString(R.string.guides_speak), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                // (1.17 fix) explicit sizes, like the quick switches: without them the switch took the whole card and the title got no width
                 addView(switchRow(true, false, { guideSpeakOn() }) {
                     getSharedPreferences("app", MODE_PRIVATE).edit().putBoolean("guideSpeak", it).apply()
-                })
-            })
+                }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         }, ui.block(14))
         guidesList = ui.col().also { addView(it, ui.block(14)) }
         drawGuides()
