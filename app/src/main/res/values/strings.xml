@@ -1427,4 +1427,14 @@
     <string name="lock_prompt_title">Unlock Capri</string>
     <string name="lock_prompt_sub">Use your fingerprint or the phone\'s PIN</string>
     <string name="lock_voice_line">I\'m locked. Open the app and unlock me with your fingerprint or PIN.</string>
+    <string name="selftest_title">Shall we test your setup?</string>
+    <string name="selftest_body">I will listen to your microphone for 3 seconds (say something out loud) and try your AI and your Fish voice with a single word, if you have your own keys. It costs almost nothing.</string>
+    <string name="selftest_go">Test</string>
+    <string name="selftest_later">Not now</string>
+    <string name="selftest_running">Testing… say something out loud.</string>
+    <string name="selftest_close">Close</string>
+    <string name="selftest_check_only">Only check</string>
+    <string name="todo_test">Test my setup</string>
+    <string name="todo_test_how">Listens to your microphone and tries your AI and voice at once.</string>
+    <string name="selftest_timeout">No answer. Open Capri and try again.</string>
 </resources>

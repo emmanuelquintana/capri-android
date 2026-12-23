@@ -1405,4 +1405,14 @@
     <string name="lock_prompt_title">Capri entsperren</string>
     <string name="lock_prompt_sub">Nutze deinen Fingerabdruck oder die PIN des Handys</string>
     <string name="lock_voice_line">Ich bin gesperrt. Öffne die App und entsperre mich mit Fingerabdruck oder PIN.</string>
+    <string name="selftest_title">Sollen wir deine Einrichtung testen?</string>
+    <string name="selftest_body">Ich höre 3 Sekunden auf dein Mikrofon (sag etwas laut) und teste deine KI und deine Fish-Stimme mit einem einzigen Wort, falls du eigene Schlüssel hast. Das kostet fast nichts.</string>
+    <string name="selftest_go">Testen</string>
+    <string name="selftest_later">Jetzt nicht</string>
+    <string name="selftest_running">Teste… sag etwas laut.</string>
+    <string name="selftest_close">Schließen</string>
+    <string name="selftest_check_only">Nur prüfen</string>
+    <string name="todo_test">Meine Einrichtung testen</string>
+    <string name="todo_test_how">Hört auf dein Mikrofon und testet KI und Stimme auf einmal.</string>
+    <string name="selftest_timeout">Keine Antwort. Öffne Capri und versuch es noch einmal.</string>
 </resources>

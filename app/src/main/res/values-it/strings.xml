@@ -1405,4 +1405,14 @@
     <string name="lock_prompt_title">Sblocca Capri</string>
     <string name="lock_prompt_sub">Usa la tua impronta o il PIN del telefono</string>
     <string name="lock_voice_line">Sono bloccata. Apri l\'app e sbloccami con la tua impronta o il PIN.</string>
+    <string name="selftest_title">Proviamo la tua configurazione?</string>
+    <string name="selftest_body">Ascolterò il tuo microfono per 3 secondi (di’ qualcosa ad alta voce) e proverò la tua IA e la tua voce Fish con una sola parola, se hai chiavi tue. Non costa quasi nulla.</string>
+    <string name="selftest_go">Prova</string>
+    <string name="selftest_later">Non ora</string>
+    <string name="selftest_running">Provo… di’ qualcosa ad alta voce.</string>
+    <string name="selftest_close">Chiudi</string>
+    <string name="selftest_check_only">Solo controllare</string>
+    <string name="todo_test">Prova la mia configurazione</string>
+    <string name="todo_test_how">Ascolta il microfono e prova IA e voce in un colpo solo.</string>
+    <string name="selftest_timeout">Nessuna risposta. Apri Capri e riprova.</string>
 </resources>

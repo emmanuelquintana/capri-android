@@ -1416,4 +1416,14 @@
     <string name="lock_prompt_title">Déverrouiller Capri</string>
     <string name="lock_prompt_sub">Utilise ton empreinte ou le code du téléphone</string>
     <string name="lock_voice_line">Je suis verrouillée. Ouvre l\'appli et déverrouille-moi avec ton empreinte ou ton code.</string>
+    <string name="selftest_title">On teste ta configuration ?</string>
+    <string name="selftest_body">Je vais écouter ton micro 3 secondes (dis quelque chose à voix haute) et tester ton IA et ta voix Fish avec un seul mot, si tu as tes propres clés. Ça ne coûte presque rien.</string>
+    <string name="selftest_go">Tester</string>
+    <string name="selftest_later">Pas maintenant</string>
+    <string name="selftest_running">Test… dis quelque chose à voix haute.</string>
+    <string name="selftest_close">Fermer</string>
+    <string name="selftest_check_only">Seulement vérifier</string>
+    <string name="todo_test">Tester ma configuration</string>
+    <string name="todo_test_how">Écoute ton micro et teste ton IA et ta voix d’un coup.</string>
+    <string name="selftest_timeout">Pas de réponse. Ouvre Capri et réessaie.</string>
 </resources>
