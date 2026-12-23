@@ -19,6 +19,7 @@ import { expenseAsk } from './expenses.js'; // (1.17.0) «gasté 120 en comida»
 import { placeAsk } from './place.js'; // (1.17.0) «guardé el pasaporte en el cajón», «¿dónde dejé…?»: where things are, on the device only
 import { listAsk } from './lists.js'; // (1.17) «agrega leche al súper», «¿qué me falta?»: your lists, on the device and in your account copy
 import { calendarAsk } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana», «planea mi día»: tu agenda, solo en este aparato
+import { slowAsk } from './slow.js'; // (1.17.0) «¿por qué va lenta mi compu / mi celular?»
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
 import { parseMessage } from './phone-act-core.js';
@@ -194,6 +195,8 @@ export function extraAsk(text, lang) {
   const linked = linkAsk(said, lang);
   if (linked) return linked;
   const words = said.split(/\s+/).length;
+  const slow = slowAsk(said, lang);
+  if (slow) return slow;
   // (1.17.0) your own routines by name: "crea la rutina modo estudio: …", "modo estudio", "mis rutinas", "para" (routines.js)
   if (words <= 40) {
     const routine = window.dev?.routines?.ask(said);

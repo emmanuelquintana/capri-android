@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **"Why is it slow?":** ask why your computer or phone is slow and she tells you which program uses the most processor and memory, how much space is left and what to do. She closes nothing on her own: closing something asks first.
 - **Guias de configuração com voz:** passo a passo para IA, voz, permissões, música e conta.
 - **Ao começar, a Capri explica como colocar sua chave de IA e a da Fish (opcionais) para dar voz a ela:** passo a passo, lido em voz alta, e você pode pular.
 - **«Onde deixei…?»:** diga «guardei o passaporte na gaveta» e meses depois pergunte «onde deixei o passaporte?». Fica só no seu celular, nunca vai para uma IA nem para a sua conta, e com o bloqueio ativo ela só responde depois de você abrir o app. «O que eu guardei» mostra a lista, «esqueça onde deixei o passaporte» tira um; ela nunca guarda senhas nem números. Você também vê e edita em Meu Capri › Onde deixei minhas coisas.
