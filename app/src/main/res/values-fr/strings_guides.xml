@@ -4,7 +4,7 @@
     <string name="guides_row_how">Pas à pas, avec sa voix : IA, voix, autorisations, musique et ton compte.</string>
     <string name="guides_title">Guides de configuration</string>
     <string name="guides_how">Chaque guide te fait parcourir une partie de Capri. Rien ne démarre seul : c\'est toi qui choisis quand.</string>
-    <string name="guides_speak">Lire à voix haute avec la voix de Capri</string>
+    <string name="guides_speak">Lire à voix haute</string>
     <string name="guides_minutes">%d min</string>
     <string name="guides_done">Faite</string>
     <string name="guides_start">Commencer</string>

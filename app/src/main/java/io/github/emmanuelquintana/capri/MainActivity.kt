@@ -995,6 +995,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         if (::music.isInitialized) music.destroy()
+        guideVoice.shutdown() // (1.17) the phone's voice for the guides
         AppChat.listener = null
         AppChat.spokenListener = null
         AppChat.partialListener = null
@@ -4216,6 +4217,7 @@ class MainActivity : Activity() {
     // tutorial: the same guided view as the tour, its steps in assets/android/tour-voz.json, from Ajustes de voz,
     // Novedades and the offer to get her voice
     private val voiceSpots = HashMap<String, View>()
+    private val guideVoice = GuideVoice(this) // (1.17) a guide step read with the phone's voice, only where the app's language has no recorded voice
     private var tour: Tour? = null // (1.12.1) the guided view on screen, so Back closes it first
 
     private fun voiceTutorial() {
@@ -4291,8 +4293,9 @@ class MainActivity : Activity() {
     }
 
     /**
-     * (1.17) A guide from guides.json, started only by its «Empezar». Each step's phrase out loud with her clip, when her
-     * pack has it and «Leer en voz alta» and «Hablar» are on; no clip, no voice: the step is only text. Ticked when its last step is done.
+     * (1.17) A guide from guides.json, started only by its «Empezar». Each step's phrase out loud with «Leer en voz alta»
+     * and «Hablar» on: her recorded clip in es and en; in the other 7 languages (no recorded voice) the phone's voice reads
+     * the step's text. Ticked when its last step is done.
      */
     private fun guideTour(id: String) {
         if (tour != null) return
@@ -4300,18 +4303,35 @@ class MainActivity : Activity() {
         tour = Tour(this, ui, shell, steps, ::tourTarget) {
             if (tour?.finished == true) markGuideDone(id)
             tour = null
-            clipSay("", "guide") // silences the step's clip
+            silenceGuide()
             drawGuides()
         }.also {
-            it.speak = { say, _ -> guideSpeak(say) }
+            it.speak = { say, text -> guideSpeak(say, text) }
             it.go = { key -> openGroup(key) } // «Abrir ahora»: the guide closes and its screen opens
             it.start()
         }
     }
 
-    /** A guide step's clip out loud, only with «Leer en voz alta» on; "" or no clip silences it (the text stays). */
-    private fun guideSpeak(say: String) {
-        if (say.isEmpty() || !guideSpeakOn() || !clipSay(say, "guide")) clipSay("", "guide")
+    /**
+     * A guide step out loud. Her recorded clip first (es and en). Only a language with no recorded voice falls back to the
+     * phone's voice (GuideVoice), and only with «Leer en voz alta» and «Hablar» on. "" or nothing to say silences both.
+     */
+    private fun guideSpeak(say: String, text: String) {
+        if (say.isEmpty() || !guideSpeakOn()) {
+            silenceGuide()
+            return
+        }
+        if (clipSay(say, "guide")) return
+        if (CapriVoice.voiceLang(Lang.current(this)) == null && Store(this).configFlag("speak", true)) {
+            guideVoice.say(text)
+        } else {
+            silenceGuide()
+        }
+    }
+
+    private fun silenceGuide() {
+        clipSay("", "guide") // her clip
+        guideVoice.stop() // the phone's voice
     }
 
     private fun markGuideDone(id: String) {
