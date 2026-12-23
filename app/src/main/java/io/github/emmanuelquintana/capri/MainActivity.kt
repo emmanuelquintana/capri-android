@@ -629,7 +629,7 @@ class MainActivity : Activity() {
         askContactsIfWanted(intent)
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
-        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !recommendedOnce() && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !recapOnce()) inviteOnce() }, 1500)
+        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !recommendedOnce() && !selfTestOnce() && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !recapOnce()) inviteOnce() }, 1500)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
         // (Weekly.kt) the Sunday note's tap: Funciones, «Tu semana» open
@@ -1282,6 +1282,31 @@ class MainActivity : Activity() {
     }
 
     private lateinit var todoBox: LinearLayout
+
+    /**
+     * (1.17.0) Once, on the opening after the recommended settings (and so after the keys of the welcome): she offers to test the
+     * setup herself, in the same card style as the other asks. «Ahora no» leaves it on Inicio («Te falta») and the button.
+     */
+    private fun selfTestOnce(): Boolean {
+        val prefs = getSharedPreferences("app", MODE_PRIVATE)
+        if (wantsUpdate || Doctor.tested(this) || prefs.getBoolean("selftestOffered", false) || OnboardingActivity.needed(this)) return false
+        prefs.edit().putBoolean("selftestOffered", true).apply()
+        val dialog = android.app.Dialog(this)
+        val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
+            addView(ui.label(getString(R.string.selftest_title)))
+            addView(ui.text(getString(R.string.selftest_body), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+            addView(ui.button(getString(R.string.selftest_go), Ui.Kind.MAIN) { dialog.dismiss(); runSelfTest() }, ui.block(12))
+            addView(ui.button(getString(R.string.selftest_later), Ui.Kind.LINE) { dialog.dismiss() }, ui.block(8))
+        }
+        val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(pad)
+        dialog.setCancelable(true) // back = leave things as they are
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
+        dialog.show()
+        return true
+    }
 
     /** (1.17.0) «¿Probamos tu configuración?»: the popup that offers the real tests (microphone, AI, Fish), or only the look of «revísate». */
     private fun offerSelfTest() {
