@@ -122,6 +122,24 @@ for n in 1 3 4 5 2 6 7; do
     shot 17-tab-$n-d$d 1
   done
 done
+# 1.17.0: «Probar mi configuración» with Capri OFF (her service stopped): the bars must fill in the app's own window, and she must not start
+adb shell pm grant $PKG android.permission.RECORD_AUDIO 2>/dev/null
+adb shell am force-stop $PKG
+sleep 2
+adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null
+sleep 3
+tapdown "probar mi configuraci" 8
+shot 18-selftest-ask 2
+tap "probar"
+shot 18-selftest-mic 1
+sleep 1
+shot 18-selftest-mic2 1
+sleep 3
+shot 18-selftest-ai 1
+sleep 8
+shot 18-selftest-done 2
+adb shell dumpsys activity services $PKG | grep -c "CapriService" | sed 's/^/capri service lines after the test (0 = she stayed off): /'
+tap "cerrar"
 for sub in voice ai personal perms her phone persona screen modes player news home report; do
   adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub $sub >/dev/null
   shot 17-sub-$sub 3

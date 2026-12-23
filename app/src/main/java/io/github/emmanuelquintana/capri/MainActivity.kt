@@ -1320,29 +1320,8 @@ class MainActivity : Activity() {
             .show()
     }
 
-    /** The tests run in her page (selftest.js); this popup shows «Probando…» and then her report. */
-    private fun runSelfTest() {
-        val svc = CapriService.current
-        if (svc == null || !svc.pageReady) {
-            Toast.makeText(this, R.string.chat_waking, Toast.LENGTH_LONG).show()
-            if (!CapriService.running) CapriService.start(applicationContext, auto = true)
-            return
-        }
-        val dlg = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle(R.string.selftest_title).setMessage(R.string.selftest_running)
-            .setPositiveButton(R.string.selftest_close, null)
-            .show()
-        Doctor.listener = { report ->
-            Doctor.markTested(this)
-            if (dlg.isShowing) dlg.setMessage(report.optString("line"))
-            refresh()
-        }
-        svc.overlay?.emit("selftest:run", "{}")
-        // no report in 50 s: her page was busy or gone
-        window.decorView.postDelayed({
-            if (Doctor.listener != null) { Doctor.listener = null; if (dlg.isShowing) dlg.setMessage(getString(R.string.selftest_timeout)) }
-        }, 50_000)
-    }
+    /** (1.17.0) The tests, in this window with a bar each (SelfTest.kt): nothing needs her service, so Capri stays off. */
+    private fun runSelfTest() = SelfTest.show(this, ui) { refresh() }
 
     /** (1.17) «Te falta»: the setup still undone, as tappable rows. Redrawn by refresh(); hidden when nothing is missing. */
     private fun drawTodo() {
