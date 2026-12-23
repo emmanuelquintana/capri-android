@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Mở thư mục của bạn:** «mở tải xuống», «ảnh của tôi» hay «tệp của tôi» mở ngay, trên điện thoại và máy tính.
 - **Tính toán và đổi đơn vị tức thì:** «15% của 340 là bao nhiêu», «12 nhân 8», «đổi 10 dặm sang km», «tung xúc xắc» hay «tung đồng xu», không cần AI hay mạng. Tóm tắt ngày giờ cũng đếm các khoản sắp trừ và thói quen còn thiếu.
 - **Hướng dẫn cài đặt có giọng nói:** từng bước cho AI, giọng nói, quyền, nhạc và tài khoản.
 - **Khi bắt đầu, Capri hướng dẫn bạn nhập khóa AI và khóa Fish (không bắt buộc) để cô ấy có giọng nói:** từng bước, có đọc to, và bạn có thể bỏ qua.

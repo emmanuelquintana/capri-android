@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Abre tus carpetas:** «abre mis descargas», «mis fotos» o «mis archivos» las abre directo, en el teléfono y en la compu.
 - **Cuentas y conversiones al momento:** «cuánto es el 15% de 340», «12 por 8», «convierte 10 millas a kilómetros», «tira un dado» o «cara o cruz», sin IA y sin conexión. El resumen del día ahora también cuenta tus pagos próximos y los hábitos que faltan.
 - **Guías de configuración con voz:** paso a paso para IA, voz, permisos, música y cuenta.
 - **Al empezar, Capri te explica cómo poner tu clave de IA y la de Fish (opcionales) para darle voz:** paso a paso, con su voz, y puedes saltarlo.

@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Apri le tue cartelle:** «apri i miei download», «le mie foto» o «i miei file» le apre subito, sul telefono e sul PC.
 - **Conti e conversioni al volo:** «quanto fa il 15% di 340», «12 per 8», «converti 10 miglia in chilometri», «tira un dado» o «testa o croce», senza IA e senza connessione. Il riassunto del giorno conta anche gli addebiti in arrivo e le abitudini mancanti.
 - **Guide di configurazione con la voce:** passo dopo passo per IA, voce, permessi, musica e account.
 - **All’avvio, Capri ti spiega come inserire la tua chiave IA e quella di Fish (opzionali) per darle una voce:** passo dopo passo, letto ad alta voce, e puoi saltarlo.
