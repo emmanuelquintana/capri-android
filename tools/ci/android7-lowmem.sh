@@ -214,5 +214,5 @@ echo "=== registro: los fallos de la app"
 adb logcat -d -b all 2>/dev/null | tr -d '\r' > capri-logcat-$TAG.txt
 grep -aE "FATAL|AndroidRuntime|capri-js.*E |\[capri\] app chat" capri-logcat-$TAG.txt | tail -20
 echo "--- todo lo que dice el sistema de Capri (proceso muerto, servicio, memoria)"
-grep -aE "$PKG|ActivityManager.*(Capri|capri)|Force finishing|Killing|lowmemorykiller|ANR|StrictMode|Exception|Error" capri-logcat-$TAG.txt | grep -av "chatty" | head -80
+grep -aiE "emmanuelquintana|capri|am_proc|am_kill|am_crash|Process .* has died|Force finishing|lowmemorykiller|lmkd" capri-logcat-$TAG.txt | grep -avE "RilRequest|uiautomator" | head -150
 exit $fail
