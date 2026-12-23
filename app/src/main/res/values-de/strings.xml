@@ -1302,6 +1302,8 @@
     <string name="rec_ears_whisper">Gehör: Whisper Base (leichter für dein Telefon)</string>
     <string name="rec_perf_title">Leistung</string>
     <string name="rec_perf_recommended">Empfohlen für dein Telefon: %1$s</string>
+    <string name="rec_perf_now">Aktuell aktiv: %1$s</string>
+    <string name="rec_perf_auto_set">Capri hat es selbst eingestellt, weil Android die App mehrmals geschlossen hat.</string>
     <string name="rec_open_again">Empfohlene Einstellungen anzeigen</string>
     <string name="voice_dl_metered">Du bist im Mobilfunknetz. Capri lädt etwa %1$d MB herunter, damit es dich gut hört. Fortfahren?</string>
     <string name="voice_dl_continue">Fortfahren</string>

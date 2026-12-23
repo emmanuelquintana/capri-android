@@ -1322,6 +1322,8 @@
     <string name="rec_ears_whisper">Oído: Whisper Base (más ligero para tu teléfono)</string>
     <string name="rec_perf_title">Rendimiento</string>
     <string name="rec_perf_recommended">Recomendado para tu teléfono: %1$s</string>
+    <string name="rec_perf_now">Ahora usas: %1$s</string>
+    <string name="rec_perf_auto_set">Capri lo puso sola porque Android la cerró varias veces.</string>
     <string name="rec_open_again">Ver ajustes recomendados</string>
     <string name="voice_dl_metered">Estás con datos móviles. Capri va a bajar unos %1$d MB para oírte bien. ¿Continuar?</string>
     <string name="voice_dl_continue">Continuar</string>

@@ -1302,6 +1302,8 @@
     <string name="rec_ears_whisper">Ascolto: Whisper Base (più leggero per il tuo telefono)</string>
     <string name="rec_perf_title">Prestazioni</string>
     <string name="rec_perf_recommended">Consigliato per il tuo telefono: %1$s</string>
+    <string name="rec_perf_now">Ora usi: %1$s</string>
+    <string name="rec_perf_auto_set">Capri l\'ha impostato da sola perché Android ha chiuso più volte l\'app.</string>
     <string name="rec_open_again">Vedi le impostazioni consigliate</string>
     <string name="voice_dl_metered">Sei con i dati mobili. Capri scaricherà circa %1$d MB per sentirti bene. Continuare?</string>
     <string name="voice_dl_continue">Continua</string>

@@ -145,7 +145,12 @@ class MainActivity : Activity() {
         val buttons = options.map { (label, value) ->
             ui.text(label.uppercase(), 11f, Hud.PAPER, ui.mono).apply {
                 gravity = Gravity.CENTER
-                letterSpacing = 0.04f
+                letterSpacing = 0.02f
+                // one line, equally tall: a long word («AUTOMÁTICO») shrinks instead of breaking in two
+                maxLines = 1
+                ellipsize = null
+                setAutoSizeTextTypeUniformWithConfiguration(8, 11, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+                minHeight = ui.dpi(40)
                 isClickable = true
                 setPadding(ui.dpi(4), ui.dpi(10), ui.dpi(4), ui.dpi(10))
                 setOnClickListener {
@@ -4100,7 +4105,8 @@ class MainActivity : Activity() {
         if (!force) Recommended.markSeen(this)
         setupSay("setup.s1")
         val savedPerf = Store(this).configString("perfMode") ?: "auto"
-        var perfChoice = if (savedPerf != "auto") savedPerf else profile.perfMode
+        // the selector always opens on the recommended mode (not on the saved one): what she uses now is shown under it
+        var perfChoice = profile.perfMode
         var earsOn = true
         val warn = ui.text(getString(R.string.rec_warn), 12f, Hud.YELLOW, ui.body).apply { setLineSpacing(0f, 1.15f); visibility = View.GONE }
         fun updateWarn() { warn.visibility = if (perfChoice == profile.perfMode && earsOn) View.GONE else View.VISIBLE }
@@ -4115,9 +4121,15 @@ class MainActivity : Activity() {
         val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
             addView(ui.label(getString(R.string.rec_title)))
             addView(ui.text(getString(R.string.rec_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
-            // the performance selector: starts on what she saved (if not auto), else on the one that suits this phone
+            // the performance selector: starts on the one that suits this phone; what is saved now is said under it
             addView(ui.text(getString(R.string.rec_perf_title), 14f, Hud.PAPER, ui.head), ui.block(10))
             addView(ui.text(getString(R.string.rec_perf_recommended, perfName(profile.perfMode)), 12f, Hud.PAPER_3, ui.mono), ui.block(4))
+            if (savedPerf != profile.perfMode) {
+                addView(ui.text(getString(R.string.rec_perf_now, perfName(savedPerf)), 12f, Hud.YELLOW, ui.mono), ui.block(4))
+                if (savedPerf == "lite" && Watchdog.autoLite(this@MainActivity)) {
+                    addView(ui.text(getString(R.string.rec_perf_auto_set), 12f, Hud.YELLOW, ui.mono), ui.block(4))
+                }
+            }
             addView(choice(listOf(R.string.perf_auto to "auto", R.string.perf_lite to "lite", R.string.perf_full to "full", R.string.perf_ultra to "ultra"),
                 { perfChoice }, { a, b -> a == b }) {
                 perfChoice = it // nothing is saved until «Aplicar»
@@ -4168,6 +4180,7 @@ class MainActivity : Activity() {
         val was = Perf.lite(this)
         val wasUltra = Perf.mode(this) == "ultra"
         CapriSettings.set(this, "perfMode", mode)
+        Watchdog.clearAutoLite(this)
         // ultra ligero = ligero + animaciones desactivadas; al salir de él, las animaciones vuelven
         if (mode == "ultra") CapriSettings.set(this, "motion", "off")
         else if (wasUltra) CapriSettings.set(this, "motion", "auto")
