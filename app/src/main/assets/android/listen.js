@@ -789,6 +789,12 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
       if (done?.line) return answer(done.line, done.face);
     }
   }
+  // (1.17.x) "hazme una textura de espada de fuego" (texture.js): a PNG texture; "más roja" right after one changes it
+  const tx = dev.texture?.asked?.(text);
+  if (tx) {
+    const drawn = await dev.texture.run(tx).catch(() => null);
+    if (drawn?.line) return answer(drawn.line, drawn.face);
+  }
   // (1.14.0) "hazme un addon de Minecraft con una espada de fuego": she builds it with your AI (minecraft.js)
   const mc = dev.minecraft?.asked?.(text);
   if (mc) {
