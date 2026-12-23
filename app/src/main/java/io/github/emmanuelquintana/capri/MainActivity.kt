@@ -5552,25 +5552,27 @@ class MainActivity : Activity() {
             }, ui.block(10))
             addView(ui.button(getString(R.string.live_allow) + " ›", Ui.Kind.LINE) { LiveBar.settings(this@MainActivity) }, ui.block(10))
         }, ui.block(16))
+            addView(ui.card(Hud.CYAN).apply {
             // (1.17.0, Emma: projecting is about the screen, not the voice) moved here from Voz: her face, big, on a TV or monitor
-            addView(secHead(getString(R.string.cast_title)), ui.block(16))
-            addView(ui.text(getString(R.string.cast_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
-            lateinit var castBtn: android.widget.TextView
-            fun castLabel() = getString(if (CastScreen.active) R.string.cast_stop else R.string.cast_start).uppercase()
-            castBtn = ui.button(getString(R.string.cast_start), Ui.Kind.LINE) {
-                val svc = CapriService.current
-                if (svc == null) Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
-                else when (CastScreen.toggle(svc, this@MainActivity)) {
-                    "mirror" -> Toast.makeText(this@MainActivity, R.string.cast_mirror, Toast.LENGTH_LONG).show() // her face fills this screen (and a mirroring TV)
-                    "fail" -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+                addView(ui.label(getString(R.string.cast_title), Hud.CYAN))
+                addView(ui.text(getString(R.string.cast_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+                lateinit var castBtn: android.widget.TextView
+                fun castLabel() = getString(if (CastScreen.active) R.string.cast_stop else R.string.cast_start).uppercase()
+                castBtn = ui.button(getString(R.string.cast_start), Ui.Kind.LINE) {
+                    val svc = CapriService.current
+                    if (svc == null) Toast.makeText(this@MainActivity, R.string.cast_need_capri, Toast.LENGTH_LONG).show()
+                    else when (CastScreen.toggle(svc, this@MainActivity)) {
+                        "mirror" -> Toast.makeText(this@MainActivity, R.string.cast_mirror, Toast.LENGTH_LONG).show() // her face fills this screen (and a mirroring TV)
+                        "fail" -> Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+                    }
+                    castBtn.postDelayed({ castBtn.text = castLabel() }, 300)
                 }
-                castBtn.postDelayed({ castBtn.text = castLabel() }, 300)
-            }
-            addView(castBtn, ui.block(6))
-            // (1.13.4) the system's own screen to connect a TV (Smart View, Chromecast…)
-            addView(ui.button(getString(R.string.cast_connect), Ui.Kind.LINE) {
-                if (!CastScreen.openConnect(this@MainActivity)) Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
-            }, ui.block(6))
+                addView(castBtn, ui.block(6))
+                // (1.13.4) the system's own screen to connect a TV (Smart View, Chromecast…)
+                addView(ui.button(getString(R.string.cast_connect), Ui.Kind.LINE) {
+                    if (!CastScreen.openConnect(this@MainActivity)) Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+                }, ui.block(6))
+        }, ui.block(16))
     }
 
     private fun modesPage() = page {
@@ -6330,7 +6332,14 @@ class MainActivity : Activity() {
     }
 
     /** (1.17 audit) The first whole sentence of a description (what a closed row shows instead of a cut «…»). */
-    private fun shortHow(full: String): String = Regex("^(.+?[.!?])(\\s|$)").find(full)?.groupValues?.get(1) ?: full
+    private fun shortHow(full: String): String {
+        val first = Regex("^(.+?[.!?])(\\s|$)").find(full)?.groupValues?.get(1) ?: full
+        if (first.length <= 90) return first
+        // a long first sentence: stop at the last clause break inside 90 characters, so it never ends in a cut «…»
+        val head = first.substring(0, 90)
+        val cut = listOf(", ", ": ", "; ", " (").maxOf { head.lastIndexOf(it) }
+        return if (cut >= 25) head.substring(0, cut).trimEnd(',', ':', ';', ' ') else first
+    }
 
     /** (1.17 audit) The rows built by [build] in one panel with a hairline between them (the look of Ajustes' sections). */
     private fun groupPanel(build: LinearLayout.() -> Unit): LinearLayout {
