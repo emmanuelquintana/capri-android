@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guides_row">Setup guides</string>
+    <string name="guides_row_how">Step by step, with her voice: AI, voice, permissions, music and your account.</string>
+    <string name="guides_title">Setup guides</string>
+    <string name="guides_how">Each guide takes you through one part of Capri. Nothing starts on its own: you choose when.</string>
+    <string name="guides_speak">Read aloud</string>
+    <string name="guides_minutes">%d min</string>
+    <string name="guides_done">Done</string>
+    <string name="guides_start">Start</string>
+    <string name="guide_open_now">Open now</string>
+</resources>

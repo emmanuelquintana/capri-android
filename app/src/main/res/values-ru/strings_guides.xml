@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guides_row">Руководства по настройке</string>
+    <string name="guides_row_how">Пошагово, с её голосом: ИИ, голос, разрешения, музыка и аккаунт.</string>
+    <string name="guides_title">Руководства по настройке</string>
+    <string name="guides_how">Каждое руководство проводит по одной части Capri. Ничего не запускается само: решаешь ты.</string>
+    <string name="guides_speak">Читать вслух</string>
+    <string name="guides_minutes">%d мин</string>
+    <string name="guides_done">Пройдено</string>
+    <string name="guides_start">Начать</string>
+    <string name="guide_open_now">Открыть сейчас</string>
+</resources>
