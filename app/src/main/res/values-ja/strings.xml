@@ -1307,7 +1307,7 @@
     <string name="voice_dl_continue">続ける</string>
     <string name="voice_dl_start">聞き取りに必要なものをダウンロード中（%1$d MB）…</string>
     <string name="voice_dl_fail">すべてをダウンロードできませんでした。接続を確認して、もう一度お試しください。</string>
-    <string name="selfcheck_button">カプリをチェック ›</string>
+    <string name="selfcheck_button">設定をテスト</string>
     <string name="selfcheck_ask">カプリ、チェックして</string>
     <string name="vault_title">アカウントに保存したキー</string>
     <string name="vault_how">任意です。AIと音声のキーを、あなただけが持つコードでロックしてアカウントに保存します。Capriでさえ読むことはできません。これにより、別のスマホやPCでも取り戻せます。</string>

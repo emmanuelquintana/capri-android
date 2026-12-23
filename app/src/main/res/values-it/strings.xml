@@ -1311,7 +1311,7 @@
     <string name="voice_dl_continue">Continua</string>
     <string name="voice_dl_start">Scarico quello che serve per sentirti (%1$d MB)…</string>
     <string name="voice_dl_fail">Non è stato possibile scaricare tutto. Controlla la connessione e riprova.</string>
-    <string name="selfcheck_button">Controlla Capri ›</string>
+    <string name="selfcheck_button">Prova la mia configurazione</string>
     <string name="selfcheck_ask">Capri, controllati</string>
     <string name="vault_title">Le tue chiavi nell\'account</string>
     <string name="vault_how">Facoltativo. Tiene le tue chiavi IA e vocali nel tuo account, bloccate con un codice che solo tu hai: nemmeno Capri può leggerle. Così le ritrovi su un altro telefono o sul PC.</string>

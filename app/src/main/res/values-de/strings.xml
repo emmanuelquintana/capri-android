@@ -1311,7 +1311,7 @@
     <string name="voice_dl_continue">Fortfahren</string>
     <string name="voice_dl_start">Lade herunter, was zum Hören nötig ist (%1$d MB)…</string>
     <string name="voice_dl_fail">Nicht alles konnte geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
-    <string name="selfcheck_button">Capri prüfen ›</string>
+    <string name="selfcheck_button">Meine Einrichtung testen</string>
     <string name="selfcheck_ask">Capri, überprüf dich</string>
     <string name="vault_title">Deine Schlüssel im Konto</string>
     <string name="vault_how">Optional. Speichert deine KI- und Sprachschlüssel in deinem Konto, verschlossen mit einem Code, den nur du hast: nicht einmal Capri kann sie lesen. So bekommst du sie auf einem anderen Handy oder am PC zurück.</string>

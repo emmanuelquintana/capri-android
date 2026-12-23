@@ -1307,7 +1307,7 @@
     <string name="voice_dl_continue">Tiếp tục</string>
     <string name="voice_dl_start">Đang tải những gì cần thiết để nghe bạn (%1$d MB)…</string>
     <string name="voice_dl_fail">Không tải được đầy đủ. Hãy kiểm tra kết nối và thử lại.</string>
-    <string name="selfcheck_button">Kiểm tra Capri ›</string>
+    <string name="selfcheck_button">Thử cấu hình của tôi</string>
     <string name="selfcheck_ask">Capri, tự kiểm tra</string>
     <string name="vault_title">Khóa của bạn trong tài khoản</string>
     <string name="vault_how">Không bắt buộc. Lưu khóa AI và khóa giọng nói của bạn trong tài khoản, khóa bằng một mã chỉ bạn có: ngay cả Capri cũng không đọc được. Nhờ vậy bạn lấy lại được trên điện thoại khác hoặc trên PC.</string>

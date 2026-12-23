@@ -1322,7 +1322,7 @@
     <string name="voice_dl_continue">Continuar</string>
     <string name="voice_dl_start">Baixando o necessário para ouvir você (%1$d MB)…</string>
     <string name="voice_dl_fail">Não foi possível baixar tudo. Verifique sua conexão e tente de novo.</string>
-    <string name="selfcheck_button">Verificar a Capri ›</string>
+    <string name="selfcheck_button">Testar minha configuração</string>
     <string name="selfcheck_ask">Capri, verifique-se</string>
     <string name="vault_title">Minhas chaves na conta</string>
     <string name="vault_how">Opcional. Guarda suas chaves de IA e de voz na sua conta, trancadas com um código que só você tem: nem a Capri consegue lê-las. Assim você as recupera em outro celular ou no PC.</string>

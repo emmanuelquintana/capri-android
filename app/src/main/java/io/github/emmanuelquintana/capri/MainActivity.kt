@@ -1239,7 +1239,7 @@ class MainActivity : Activity() {
         addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
 
         // (1.17.0) «Capri, revísate»: she looks at her mic, ears, permissions, internet and AI, says what fails and offers the fix
-        addView(ui.button(getString(R.string.selfcheck_button), Ui.Kind.LINE) { offerSelfTest() }, ui.block(14))
+        addView(ui.button(getString(R.string.selfcheck_button), Ui.Kind.LINE) { runSelfTest() }, ui.block(14))
         // (1.17) Comandos and the voice tutorial: one row of two quiet buttons instead of a card and a paragraph
         addView(ui.row().apply {
             addView(ui.button(getString(R.string.tab_cmds) + " ›", Ui.Kind.LINE) { show(TAB_CMDS) }.also { spots["news:cmds"] = it },
@@ -1315,18 +1315,10 @@ class MainActivity : Activity() {
         return true
     }
 
-    /** (1.17.0) «¿Probamos tu configuración?»: the popup that offers the real tests (microphone, AI, Fish), or only the look of «revísate». */
-    private fun offerSelfTest() {
-        android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle(R.string.selftest_title).setMessage(R.string.selftest_body)
-            .setPositiveButton(R.string.selftest_go) { _, _ -> runSelfTest() }
-            .setNeutralButton(R.string.selftest_check_only) { _, _ -> show(TAB_CHAT); chat.say(getString(R.string.selfcheck_ask)) }
-            .setNegativeButton(R.string.selftest_later, null)
-            .show()
-    }
-
     /** (1.17.0) The tests, in this window with a bar each (SelfTest.kt): nothing needs her service, so Capri stays off. */
-    private fun runSelfTest() = SelfTest.show(this, ui) { refresh() }
+    private fun runSelfTest() = SelfTest.show(this, ui, onFish = {
+        startActivity(Intent(this, MainActivity::class.java).putExtra("tab", 6).putExtra(EXTRA_SUB, "voice"))
+    }) { refresh() }
 
     /** (1.17) «Te falta»: the setup still undone, as tappable rows. Redrawn by refresh(); hidden when nothing is missing. */
     private fun drawTodo() {
@@ -1336,7 +1328,6 @@ class MainActivity : Activity() {
         if (!Ears.enabled(this)) items += Triple(R.string.todo_ears, R.string.todo_ears_how, { openGroup("voice") })
         if (!Account.signedIn(this)) items += Triple(R.string.todo_account, R.string.todo_account_how, { openGroup("personal") })
         if (CapriSettings.provider(this) == "pollinations") items += Triple(R.string.todo_ai, R.string.todo_ai_how, { openGroup("ai") })
-        if (!Doctor.tested(this)) items += Triple(R.string.todo_test, R.string.todo_test_how, { offerSelfTest() }) // (1.17.0) offered until you've run it once
         todoBox.visibility = if (items.isEmpty()) View.GONE else View.VISIBLE
         if (items.isEmpty()) return
         todoBox.addView(ui.label(getString(R.string.todo_title), Hud.YELLOW))

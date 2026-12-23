@@ -1329,7 +1329,7 @@
     <string name="voice_dl_continue">Продолжить</string>
     <string name="voice_dl_start">Загружаю всё необходимое, чтобы слышать вас (%1$d МБ)…</string>
     <string name="voice_dl_fail">Не удалось загрузить всё. Проверьте подключение и попробуйте снова.</string>
-    <string name="selfcheck_button">Проверить Капри ›</string>
+    <string name="selfcheck_button">Проверить мою настройку</string>
     <string name="selfcheck_ask">Капри, проверь себя</string>
     <string name="vault_title">Мои ключи в аккаунте</string>
     <string name="vault_how">Необязательно. Хранит твои ключи ИИ и голоса в аккаунте, закрытые кодом, который знаешь только ты: даже Capri не может их прочитать. Так ты вернёшь их на другом телефоне или на ПК.</string>

@@ -26,6 +26,8 @@ import java.net.URL
 object SelfTest {
     private val main = Handler(Looper.getMainLooper())
     private val GOOD = setOf("mic.ok", "ears.ok", "ai.ok", "ai.free", "ai.skip", "fish.ok", "fish.none")
+    // optional and not set up: not a problem, but not a tick either
+    private val OPTIONAL = setOf("fish.none")
 
     private class Row(val name: Int, val bar: View, val msg: TextView) {
         var k = 0f
@@ -51,7 +53,7 @@ object SelfTest {
     }
 
     /** The window with the four bars; [done] runs when it has finished (or was closed). */
-    fun show(a: Activity, ui: Ui, done: () -> Unit) {
+    fun show(a: Activity, ui: Ui, onFish: () -> Unit = {}, done: () -> Unit) {
         val dialog = Dialog(a)
         val rows = listOf(R.string.selftest_step_mic, R.string.selftest_step_ears, R.string.selftest_step_ai, R.string.selftest_step_fish).map { name ->
             val msg = ui.text("", 12f, Hud.PAPER_2, ui.body)
@@ -59,16 +61,19 @@ object SelfTest {
             Row(name, bar, msg).also { it.draw(Hud.YELLOW, 0f) }
         }
         val head = ui.text(a.getString(R.string.selftest_running), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }
+        val title = ui.label(a.getString(R.string.selftest_title))
+        val fishBtn = ui.button(a.getString(R.string.fish_key), Ui.Kind.GREEN) { dialog.dismiss(); onFish() }.apply { visibility = View.GONE }
         val close = ui.button(a.getString(R.string.selftest_close), Ui.Kind.LINE) { dialog.dismiss() }
         val card = ui.card(Hud.YELLOW, Hud.MANE).apply {
-            addView(ui.label(a.getString(R.string.selftest_title)))
+            addView(title)
             addView(head, ui.block(6))
             rows.forEach { r ->
                 addView(ui.text(a.getString(r.name).uppercase(), 12f, Hud.PAPER, ui.mono).apply { letterSpacing = 0.1f }, ui.block(14))
                 addView(r.bar, LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, ui.dpi(10)).apply { topMargin = ui.dpi(5) })
                 addView(r.msg, ui.block(4))
             }
-            addView(close, ui.block(16))
+            addView(fishBtn, ui.block(12))
+            addView(close, ui.block(if (fishBtn.visibility == View.GONE) 16 else 8))
         }
         val pad = FrameLayout(a).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
@@ -86,7 +91,7 @@ object SelfTest {
             // finishes one row: its bar full, in her green or her red, and what it found
             fun end(row: Row, key: String) {
                 results.add(key)
-                main.post { row.draw(if (key in GOOD) Hud.GREEN else Hud.MANE, 1f); row.msg.setTextColor(if (key in GOOD) Hud.GREEN else Hud.MANE); row.msg.text = a.getString(text(key)) }
+                main.post { val c = if (key in OPTIONAL) Hud.PAPER_3 else if (key in GOOD) Hud.GREEN else Hud.MANE; row.draw(c, 1f); row.msg.setTextColor(c); row.msg.text = a.getString(text(key)) }
             }
             // a bar that creeps along while something waits for the network
             fun waiting(row: Row, work: () -> String) {
@@ -118,6 +123,8 @@ object SelfTest {
             val bad = results.count { it !in GOOD }
             main.post {
                 if (!gone) {
+                    title.text = "// " + a.getString(R.string.selfcheck_button).uppercase()
+                    if ("fish.none" in results) fishBtn.visibility = View.VISIBLE
                     head.text = if (bad == 0) a.getString(R.string.selftest_all_ok) else a.getString(R.string.selftest_some, bad)
                     head.setTextColor(if (bad == 0) Hud.GREEN else Hud.MANE)
                 }

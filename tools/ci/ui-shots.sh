@@ -129,8 +129,7 @@ sleep 2
 adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null
 sleep 3
 tapdown "probar mi configuraci" 8
-shot 18-selftest-ask 2
-tap "probar"
+shot 18-selftest-ask 1
 shot 18-selftest-mic 1
 sleep 1
 shot 18-selftest-mic2 1
