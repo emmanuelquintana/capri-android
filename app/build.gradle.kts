@@ -13,8 +13,8 @@ android {
         targetSdk = 35
         // Capri Android's own numbering (MAJOR.MINOR.PATCH), not the desktop's;
         // versionCode = MAJOR*10000 + MINOR*100 + PATCH, always above the old 5xx builds
-        versionCode = 11609
-        versionName = "1.16.9"
+        versionCode = 11700
+        versionName = "1.17.0"
         // Emma's beta channel (.github/workflows/beta.yml, Beta.kt): -PcapriBeta=N makes "<version>-beta.N",
         // same versionCode, so the release of that version later installs over it
         (project.findProperty("capriBeta") as String?)?.let { versionName += "-beta.$it" }
@@ -34,6 +34,7 @@ android {
             dimension = "store"
             buildConfigField("boolean", "SELF_UPDATE", "true")
             buildConfigField("boolean", "PEEK", "true")
+            buildConfigField("boolean", "PILOT", "true")
             buildConfigField("boolean", "DONATE", "true")
         }
         create("play") {
@@ -41,6 +42,7 @@ android {
             targetSdk = 36
             buildConfigField("boolean", "SELF_UPDATE", "false")
             buildConfigField("boolean", "PEEK", "false")
+            buildConfigField("boolean", "PILOT", "false")
             buildConfigField("boolean", "DONATE", "false")
         }
     }
@@ -141,4 +143,6 @@ dependencies {
     implementation("androidx.credentials:credentials:1.3.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
+    // (1.17.0) «foto del ticket» (Receipt.kt): the text reader of Google Play services (unbundled: the model is not in the app)
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
 }

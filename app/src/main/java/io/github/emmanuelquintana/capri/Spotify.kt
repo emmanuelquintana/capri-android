@@ -41,7 +41,8 @@ object Spotify {
 
     @Synchronized
     fun connect(c: Context, id: String) {
-        val client = id.trim()
+        // (1.17) pasted IDs often carry spaces, line breaks or invisible characters: cleaned before checking
+        val client = id.replace(Regex("[\\s\\u200B-\\u200D\\uFEFF]"), "")
         require(client.matches(Regex("[a-fA-F0-9]{32}"))) { "client" }
         issue = ""
         val state = randomKey()

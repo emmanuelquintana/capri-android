@@ -85,9 +85,15 @@ object Watchdog {
         runCatching { nm.notify(NOTE_ID, n) }
     }
 
+    /** Whether «Modo ligero» was turned on by herself (learnFromExit), so the startup popup can say so. */
+    fun autoLite(c: Context): Boolean = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("lite", false)
+    /** She picked a mode by hand: the «put on by itself» mark no longer applies. */
+    fun clearAutoLite(c: Context) { c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("lite", false).apply() }
+
     /**
-     * Why Android closed her last times (API 30+). Memory or a crash twice in 12 hours on a phone left on «Automático»:
-     * «Modo ligero» turns on by itself (once), which draws her with fewer pixels and uses less memory.
+     * Why Android closed her last times (API 30+). Memory or a crash twice in 12 hours on a modest phone (Perf.modest)
+     * left on «Automático»: «Modo ligero» turns on by itself (once), which draws her with fewer pixels and uses less memory.
+     * Flagships are never moved to lite: a crash there is a bug, not a speed problem.
      */
     fun learnFromExit(c: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
@@ -99,7 +105,7 @@ object Watchdog {
                     it.reason == android.app.ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE || it.reason == android.app.ApplicationExitInfo.REASON_SIGNALED)
             } ?: 0
             val p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            if (bad >= 2 && !p.getBoolean("lite", false) && Perf.mode(c) == "auto" && !Perf.lite(c)) {
+            if (bad >= 2 && !p.getBoolean("lite", false) && Perf.mode(c) == "auto" && !Perf.lite(c) && Perf.modest(c)) {
                 p.edit().putBoolean("lite", true).apply()
                 CapriSettings.set(c, "perfMode", "lite")
                 Diag.add("W", "closed $bad times lately by the system: «Modo ligero» turned on by itself")

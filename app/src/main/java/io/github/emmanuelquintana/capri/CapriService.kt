@@ -181,6 +181,7 @@ class CapriService : Service() {
         Diag.init(this)
         running = true
         current = this
+        CapriVoice.keepFresh(this) // (1.17) her phrases up to date in the background, even with the app closed
         // (1.16) the notification first: Android gives a few seconds after the start, and a slow first run after an
         // update («la app no responde») must not use them up. «wanted» is set in onStartCommand, not here: a start
         // nobody asked for (an alarm, the app's chat) must not turn her watchdog back on after a «Salir».
@@ -380,6 +381,7 @@ class CapriService : Service() {
         }
         try { unregisterReceiver(removed) } catch (_: Exception) {}
         runCatching { hooks?.stop() }
+        GptLive.stopFor(this)
         runCatching { ears?.destroy() }
         ears = null
         runCatching { shake?.set(false) }
@@ -415,7 +417,7 @@ class CapriService : Service() {
     private fun startForegroundTyped() {
         val n = buildNotification()
         // the microphone, only while her ears are on (and allowed): Android shows it's in use
-        val mic = Ears.enabled(this) && Ears.allowed(this)
+        val mic = (Ears.requested(this) || ears?.held == true) && Ears.allowed(this)
         // and the screen capture, only while her eyes are open (Eyes.kt)
         val cast = if (Eyes.projecting && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION else 0
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -447,6 +449,8 @@ class CapriService : Service() {
     private fun checkUpdates() {
         Updater.checkInBackground(this) { r -> newRelease(r) }
         watchNews()
+        Link.refreshShareEntry(this)
+        watchLink()
         UpdateJob.schedule(this)
         ticker.removeCallbacks(check)
         ticker.postDelayed(check, Updater.CHECK_EVERY + 60_000)
@@ -459,6 +463,15 @@ class CapriService : Service() {
         NewsWatch.check(this) { items -> newNews(items) }
         ticker.removeCallbacks(newsTick)
         ticker.postDelayed(newsTick, 30L * 60L * 1000L)
+    }
+
+    // (1.17.0) your paired PC: does it have something for this phone? Cheap (it backs off to 10 min when the PC is off)
+    private val linkTick = Runnable { watchLink() }
+
+    private fun watchLink() {
+        Link.poll(this)
+        ticker.removeCallbacks(linkTick)
+        ticker.postDelayed(linkTick, 45_000L)
     }
 
     /** A newer release just found: she says so on screen too (host.js). */

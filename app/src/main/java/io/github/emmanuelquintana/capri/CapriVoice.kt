@@ -44,15 +44,18 @@ object CapriVoice {
         // first syllable) and the 13 that sounded wrong recorded again, checked word by word
         // 9.2.0 (1.13.0): 100 new phrases per language on top of 9.1.0's 100 (25 + 30 of them Christmas, xmas.*): 300/302
         // 9.4.0 (1.16.0): 60 more per language: her reactions to what she sees (look.*), focus timer (focus.*) and more of the usual
+        // 9.9.0 (1.17.0): fixed lines that used the phone's voice: voice commands (cmd.*), streaming mode (stream.*), sleep mode (sleepmode.*): 43 more per language
+        // 9.8.0 (1.17.0): guide.* (guides, welcome, keys: 38 more per language)
+        // 9.7.0 (1.17.0): setup.s1 … s6, the startup popup and the voice download phrases
         // 9.3.0 (1.15.7): 3 more per language, news.new.* («Emmanuel lanzó novedades, revísalas en la app»)
-        Pack("es-MX", "capri-clips-es-MX-private-production", "capri-clips-es-MX.zip", 6_674_802,
-            "80a22317a5350215b5313d68861ade4654b37ef35eab0cb038b663caf5cf3493", 380, "9.5.0"),
-        Pack("en-US", "capri-clips-en-US-private-production", "capri-clips-en-US.zip", 6_201_401,
-            "2bda1c19959b27bb384a4f65886eb408810d1f4d368efd292926837d1128f138", 382, "9.5.0"),
+        Pack("es-MX", "capri-clips-es-MX-private-production", "capri-clips-es-MX.zip", 8_917_933,
+            "1ec016a63e6cbfdbe97f69bc39bf201730d3f8802f748d31dee21616271c6b88", 478, "9.9.0"),
+        Pack("en-US", "capri-clips-en-US-private-production", "capri-clips-en-US.zip", 8_146_555,
+            "742476332711d133c33ade68660b0823690f56860d5c162cf54a80aa4c1d10c1", 480, "9.9.0"),
     )
 
     /** Where her packs and profiles are downloaded from (`<CHANNEL>/<file>`): a public GitHub pre-release. */
-    const val CHANNEL = "https://github.com/emmanuelquintana/capri-android/releases/download/capri-voz-9.5.0"
+    const val CHANNEL = "https://github.com/emmanuelquintana/capri-android/releases/download/capri-voz-9.9.0"
 
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)
@@ -169,6 +172,48 @@ object CapriVoice {
         Diag.add("I", "voice: her $tag pack has no recap phrases (installed: ${if (lib == null) "none" else lib.version}), getting ${pack.version}")
         download(context, tag) { err -> Diag.add("I", "voice: her $tag phrases ${err ?: "updated to ${pack.version}"}") }
     }
+
+    @Volatile private var lastTry = 0L
+
+    /**
+     * (1.17, Emma: «que las voces se descarguen con la actualización, que dejen de ser opcionales… en segundo plano, que sea
+     * lo primero que se revise») her phrases are part of the app now: the pack of the app's language (about 7 MB) is
+     * downloaded when it is missing and brought up to date when it comes from an older recording, with nobody touching anything,
+     * on any connection (Wi-Fi or data) unless Android's Data Saver is on, and only if the phone has room. It is the first thing
+     * the app and her service check. Offline or short of room: it tries again on the next opening, no sooner than every 5 minutes.
+     * The big neural models are NOT touched here: those stay your choice. Nothing ships inside the APK.
+     */
+    fun keepFresh(context: Context) {
+        val app = context.applicationContext
+        if (!clipsOn(app)) return
+        if (!loaded) reload(app)
+        val lang = voiceLang(Lang.current(app)) ?: return
+        val pack = PACKS.firstOrNull { it.lang == lang } ?: return
+        if (libs[lang]?.version == pack.version) return // current
+        if (busy.isNotEmpty()) return
+        val now = System.currentTimeMillis()
+        if (now - lastTry < 5 * 60_000L) return
+        why(app)?.let { lastTry = now; if (it != lastWhy) { lastWhy = it; Diag.add("W", "voice: her $lang phrases wait: $it") }; return }
+        lastTry = now
+        upgraded.add(lang)
+        Diag.add("I", "voice: her $lang phrases ${if (libs[lang] == null) "are not on this phone" else "are from an older recording"}, getting ${pack.version} in the background")
+        download(app, lang) { err -> Diag.add("I", "voice: her $lang phrases ${err ?: "ready (${pack.version})"}") }
+    }
+
+    @Volatile private var lastWhy = ""
+
+    /** Why the background download can't start now (null: it can). */
+    private fun why(app: Context): String? {
+        val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager
+        val online = cm?.activeNetwork?.let { cm.getNetworkCapabilities(it)?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET) } ?: false
+        if (!online) return "offline"
+        if (cm != null && cm.isActiveNetworkMetered && cm.restrictBackgroundStatus == android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED) return "data saver"
+        if (app.filesDir.usableSpace < 60L * 1024 * 1024) return "low space"
+        return null
+    }
+
+    /** What stops her phrases from arriving on their own right now: "offline", "data saver", "low space" or "" (nothing). */
+    fun waiting(context: Context): String = if (!clipsOn(context)) "" else why(context.applicationContext) ?: ""
 
     /** Reads what's installed again (on the packs' worker when called from the main thread). */
     fun reload(context: Context) {

@@ -47,6 +47,7 @@ object Agenda {
     private const val WINDOW = 10 * MIN       // a moment (start, focus, break, end) goes out within this long after it's due
     private const val RUSH_ID = 7311          // her ongoing notification of «Empezar ahora»
     private const val RUSH_CHANNEL = "act_now"
+    private const val NAG_WINDOW = 3 * HOUR   // (1.17) a reminder that insists gives up after this long
     private const val LOG_MAX = 400           // what you finished, kept for the weekly summary: the newest 400
 
     /** Your activities: a class (k absent = a class, as always), or study, work, gym, focus, other. dur: minutes (0 = none;
@@ -64,7 +65,8 @@ object Agenda {
 
     /** act, mins: for an activity's moments, its kind and its minutes of focus (noted when its end comes). */
     private class Due(val key: String, val at: Long, val until: Long, val kind: String, val title: String, val text: String,
-                      val event: Long = 0, val phase: String = "", val act: String = "", val mins: Int = 0)
+                      val event: Long = 0, val phase: String = "", val act: String = "", val mins: Int = 0,
+                      val nag: Boolean = false, val rid: String = "", val insists: Boolean = false)
 
     /** What's on now: the activity, its phase ("start", "focus", "break", or "start" with no pomodoro), whether it's a
      *  focus block, and when the phase changes next (epoch ms). */
@@ -296,18 +298,49 @@ object Agenda {
         // this alarm queue so they still fire when Capri's overlay is not running or after a
         // reboot.  The renderer removes/edits them from config; the next plan() then replaces
         // the pending alarm.
+        // (1.17) Repeating ones («todos los días a las 8») and insisting ones («hasta que digas ya lo hice») come
+        // with `rep` and `insist` (reminders-plus-core.js keeps `at` as the next time it rings). With her page
+        // closed, the rounds it missed and the nags after each ring are worked out here from those two; with her
+        // page open, her page does the nagging (its `at` moves on by itself), so nothing doubles.
         runCatching {
             val reminders = Store(c).configObjectArray("reminders")
+            val pageOpen = CapriService.current != null
             for (i in 0 until reminders.length()) {
                 val r = reminders.optJSONObject(i) ?: continue
                 val at = r.optLong("at", 0L)
                 if (at <= 0L) continue
                 val id = r.optString("id").takeIf { it.isNotBlank() } ?: "${at}:$i"
                 val text = r.optString("text").trim().take(140).ifBlank { c.getString(R.string.reminder_default) }
-                out += Due("r:$id", at, at + 15 * 60 * 1000L, "reminder",
-                    c.getString(R.string.reminder_title), text)
+                val title = c.getString(R.string.reminder_title)
+                val rep = r.optJSONObject("rep")
+                val ins = r.optJSONObject("insist")
+                val nags = r.optInt("nags", 0).coerceAtLeast(0)
+                fun nagsAfter(t: Long, due0: Long, left: Int) {
+                    if (ins == null || pageOpen || left <= 0) return
+                    val every = ins.optInt("every", 10).coerceIn(2, 60) * MIN
+                    for (k in 1..left) {
+                        val n = t + k * every
+                        if (n - due0 > NAG_WINDOW) break
+                        out += Due("r:$id:$n", n, n + 15 * MIN, "reminder", title, c.getString(R.string.reminder_nag, text), nag = true, rid = id, insists = true)
+                    }
+                }
+                out += Due("r:$id", at, at + 15 * MIN, "reminder", title, text, rid = id, insists = ins != null)
+                val due0 = r.optLong("due0", at)
+                nagsAfter(at, due0, ins?.optInt("max", 6)?.coerceIn(1, 12)?.minus(nags) ?: 0)
+                // a repeating one her page didn't get to (closed): the rounds after, by the wall clock of today
+                if (rep != null && at < now - 15 * MIN) {
+                    var t = repeatAfter(rep, at, now - 15 * MIN - 1)
+                    repeat(2) {
+                        val round = t ?: return@repeat
+                        out += Due("r:$id:$round", round, round + 15 * MIN, "reminder", title, text, rid = id, insists = ins != null)
+                        nagsAfter(round, round, ins?.optInt("max", 6)?.coerceIn(1, 12) ?: 0)
+                        t = repeatAfter(rep, at, round)
+                    }
+                }
             }
         }.onFailure { Diag.add("W", "reminders: ${it.message}") }
+        // (1.17.0) your fixed payments (Bills.kt): their next charges, warned before them
+        runCatching { out += billDues(c, now) }.onFailure { Diag.add("W", "bills: ${it.message}") }
         // activities: today, tomorrow and the day after (a class: its hour before, as always; and its end, if it has a length)
         val today = Calendar.getInstance().apply { timeInMillis = now }
         for (plus in 0..2) {
@@ -406,6 +439,170 @@ object Agenda {
         return out
     }
 
+    /**
+     * (1.17) What on your calendar just ended (between 1 and 30 hours ago, not all-day, not one you declined), so she can
+     * ask how it went. Only with the calendar permission and switch you already gave (never asks for them); titles go
+     * to her page only, which uses them in one local sentence (initiative.js) and never sends them anywhere.
+     */
+    fun recentEvents(c: Context, now: Long = System.currentTimeMillis()): JSONArray {
+        val out = JSONArray()
+        if (!calendarOn(c)) return out
+        val uri = CalendarContract.Instances.CONTENT_URI.buildUpon().also {
+            ContentUris.appendId(it, now - 30 * HOUR)
+            ContentUris.appendId(it, now)
+        }.build()
+        val cols = arrayOf(CalendarContract.Instances.EVENT_ID, CalendarContract.Instances.TITLE, CalendarContract.Instances.BEGIN,
+            CalendarContract.Instances.END, CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.SELF_ATTENDEE_STATUS)
+        try {
+            c.contentResolver.query(uri, cols, "${CalendarContract.Instances.VISIBLE} = 1", null, null)?.use { q ->
+                while (q.moveToNext() && out.length() < 20) {
+                    val end = q.getLong(3)
+                    if (q.getInt(4) == 1 || end > now - HOUR || end < now - 30 * HOUR) continue
+                    if (q.getInt(5) == CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED) continue
+                    val title = (q.getString(1) ?: "").trim().take(80)
+                    if (title.isEmpty()) continue
+                    out.put(JSONObject().put("id", q.getLong(0)).put("title", title).put("begin", q.getLong(2)).put("end", end))
+                }
+            }
+        } catch (e: Exception) {
+            Diag.add("W", "agenda: ${e.javaClass.simpleName}") // (no titles in her log)
+        }
+        return out
+    }
+
+    // ---------- (1.17.0) Mi agenda: el calendario del teléfono, solo para leer ----------
+
+    /** Lo que hay en tu calendario entre `from` y `to` (ms): título, at, end, allDay; nunca uno que dijiste que no. Vacío salvo que
+     *  lo hayas encendido (Ajustes › Agenda). Solo lectura: ella nunca escribe ahí, y los títulos se quedan en este teléfono. */
+    fun eventsBetween(c: Context, from: Long, to: Long): JSONArray {
+        val out = JSONArray()
+        if (!calendarOn(c) || to <= from) return out
+        val uri = CalendarContract.Instances.CONTENT_URI.buildUpon().also {
+            ContentUris.appendId(it, from)
+            ContentUris.appendId(it, to)
+        }.build()
+        val cols = arrayOf(CalendarContract.Instances.TITLE, CalendarContract.Instances.BEGIN, CalendarContract.Instances.END,
+            CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.SELF_ATTENDEE_STATUS)
+        try {
+            c.contentResolver.query(uri, cols, "${CalendarContract.Instances.VISIBLE} = 1", null, null)?.use { q ->
+                while (q.moveToNext() && out.length() < 60) {
+                    if (q.getInt(4) == CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED) continue
+                    val title = (q.getString(0) ?: "").trim().take(80)
+                    if (title.isEmpty()) continue
+                    out.put(JSONObject().put("title", title).put("at", q.getLong(1)).put("end", q.getLong(2)).put("allDay", q.getInt(3) == 1))
+                }
+            }
+        } catch (e: Exception) {
+            Diag.add("W", "agenda: ${e.javaClass.simpleName}") // (no titles in her log)
+        }
+        return out
+    }
+
+    // ---------- repeating reminders (1.17) ----------
+
+    /** The first round of a repeating reminder strictly after `after`: `rep` as reminders-plus-core.js saves it
+     *  ({ k: "day" | "days" | "every", h, m, days (0 = Sunday), ms }). By the wall clock of today, so a new time zone or
+     *  daylight saving never moves «at 8». */
+    private fun repeatAfter(rep: JSONObject, at: Long, after: Long): Long? {
+        if (rep.optString("k") == "every") {
+            val ms = rep.optLong("ms", 0L)
+            if (ms < MIN) return null
+            return if (after < at) at else at + ((after - at) / ms + 1) * ms
+        }
+        if (!rep.has("h") || !rep.has("m")) return null
+        val days = rep.optJSONArray("days")?.let { a -> (0 until a.length()).map { a.optInt(it) }.toSet() }
+        val base = Calendar.getInstance().apply { timeInMillis = after }
+        for (i in 0..14) {
+            val c = (base.clone() as Calendar).apply {
+                add(Calendar.DAY_OF_YEAR, i)
+                set(Calendar.HOUR_OF_DAY, rep.optInt("h")); set(Calendar.MINUTE, rep.optInt("m")); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+            }
+            if (c.timeInMillis <= after) continue
+            if (days != null && (c.get(Calendar.DAY_OF_WEEK) - 1) !in days) continue
+            return c.timeInMillis
+        }
+        return null
+    }
+
+    /** Her sleep mode, her zen mode or a focus block: a reminder that insists waits for it to end, unless the person chose «always». */
+    private fun nagsWait(c: Context, now: Long): Boolean {
+        if (Store(c).configString("remindQuiet") == "always") return false
+        return Sleep.on(c) || Zen.on(c) || focusing(c, now)
+    }
+
+    private fun hasReminders(c: Context): Boolean = runCatching { Store(c).configObjectArray("reminders").length() > 0 }.getOrDefault(false)
+    private fun hasBills(c: Context): Boolean = runCatching { Store(c).configObjectArray("bills").length() > 0 }.getOrDefault(false)
+
+    /** (1.17.0) Your fixed payments (Bills.kt; bills-core.js has the same rules): the next two charges of each, warned the lead
+     *  days before at the hour the page keeps. A paused one, or a charge you already paid by hand, is left out. Days are the
+     *  phone's own calendar (a month day past the month's end is its last day). */
+    private fun billDues(c: Context, now: Long): List<Due> {
+        val out = mutableListOf<Due>()
+        val list = Store(c).configObjectArray("bills")
+        val today = Calendar.getInstance().apply {
+            timeInMillis = now
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+        }
+        for (i in 0 until list.length()) {
+            val b = list.optJSONObject(i) ?: continue
+            if (b.optBoolean("paused", false)) continue
+            val id = b.optString("id").takeIf { it.isNotBlank() } ?: continue
+            val name = b.optString("name").trim().take(40)
+            val rep = b.optJSONObject("rep") ?: continue
+            if (name.isEmpty()) continue
+            val lead = b.optInt("lead", 1).coerceIn(0, 14)
+            val hour = b.optInt("h", 9).coerceIn(0, 23)
+            val paidFor = b.optInt("paidFor", 0)
+            val amount = if (b.isNull("amount")) null else b.optDouble("amount", Double.NaN).takeIf { it.isFinite() && it > 0 }
+            val cur = b.optString("cur", "")
+            val probe = today.clone() as Calendar
+            var found = 0
+            var guard = 0
+            while (found < 2 && guard < 800) { // (two years of days: a yearly charge on the 29th of February is found too)
+                guard++
+                if (billOn(rep, probe)) {
+                    val key = probe.get(Calendar.YEAR) * 10000 + (probe.get(Calendar.MONTH) + 1) * 100 + probe.get(Calendar.DAY_OF_MONTH)
+                    if (key != paidFor) {
+                        found++
+                        val left = Math.round((probe.timeInMillis - today.timeInMillis).toDouble() / DAY).toInt()
+                        val warnDay = probe.clone() as Calendar
+                        warnDay.add(Calendar.DAY_OF_YEAR, -lead)
+                        val label = if (amount == null) name else c.getString(R.string.bill_text_amount, name, billMoney(amount, cur))
+                        val text = when (left) {
+                            0 -> c.getString(R.string.bill_today, label)
+                            1 -> c.getString(R.string.bill_tomorrow, label)
+                            else -> c.getString(R.string.bill_in_days, label, left)
+                        }
+                        val until = (probe.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, 1) }.timeInMillis
+                        out += Due("b:$id:$key", at(warnDay, hour), until, "bill", c.getString(R.string.bill_title), text)
+                    }
+                }
+                probe.add(Calendar.DAY_OF_YEAR, 1)
+            }
+        }
+        return out
+    }
+
+    /** Does a charge fall on this day: a week day (dow, 0 = Sunday), a month day (d) or a year's (mo, d), clamped to the month's last day. */
+    private fun billOn(rep: JSONObject, day: Calendar): Boolean {
+        val dom = day.get(Calendar.DAY_OF_MONTH)
+        val last = day.getActualMaximum(Calendar.DAY_OF_MONTH)
+        val month = day.get(Calendar.MONTH) + 1
+        val d = rep.optInt("d", -1)
+        return when (rep.optString("k")) {
+            "week" -> day.get(Calendar.DAY_OF_WEEK) - 1 == rep.optInt("dow", -1)
+            "month" -> dom == d || (d > last && dom == last)
+            "year" -> month == rep.optInt("mo", -1) && (dom == d || (d > last && dom == last))
+            else -> false
+        }
+    }
+
+    private fun billMoney(amount: Double, cur: String): String = runCatching {
+        java.text.NumberFormat.getCurrencyInstance(java.util.Locale.getDefault()).apply {
+            if (cur.length == 3) currency = java.util.Currency.getInstance(cur)
+        }.format(amount)
+    }.getOrDefault(java.math.BigDecimal.valueOf(amount).stripTrailingZeros().toPlainString())
+
     // ---------- the alarm ----------
 
     /** Sends what's due now (once each), then sets the alarm for the next one. Off the main thread. */
@@ -420,6 +617,7 @@ object Agenda {
             if (d.at > now) continue
             val mark = "${d.key}@${d.until}"
             if (mark in sent) continue
+            if (d.nag && now < d.until && nagsWait(c, now)) continue // (1.17) not marked: it goes out once she wakes, if it is still in its window
             // (an activity's end is noted once, even when her alarm came late: the window below is for her words only)
             if (d.phase == "end" && d.act.isNotEmpty()) logDone(c, d.act, d.mins, d.at)
             sent += mark
@@ -469,9 +667,54 @@ object Agenda {
     private fun schedule(c: Context, next: Long?, now: Long) {
         val am = c.getSystemService(AlarmManager::class.java) ?: return
         val pi = PendingIntent.getBroadcast(c, 0, Intent(c, Fire::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        if (lessons(c).isEmpty() && !calendarOn(c) && !rushing(c)) return am.cancel(pi)
+        if (lessons(c).isEmpty() && !calendarOn(c) && !rushing(c) && !hasReminders(c) && !hasBills(c)) return am.cancel(pi) // (1.17) chat reminders too: they were left without an alarm when there were no classes
         val at = minOf(next ?: Long.MAX_VALUE, now + LOOK_AGAIN).coerceAtLeast(now + 60_000)
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+    }
+
+    /** «Ya lo hice» on a reminder's notification (1.17): it goes away, or a repeating one sets its next round (as
+     *  reminders-plus-core.js onDone does), and her page, if it is open, hears the new list. */
+    class Done : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val id = intent.getStringExtra("id") ?: return
+            val nid = intent.getIntExtra("nid", 0)
+            val pending = goAsync()
+            val app = context.applicationContext
+            Threads.make {
+                try {
+                    markDone(app, id)
+                    app.getSystemService(NotificationManager::class.java)?.cancel(nid)
+                } catch (e: Exception) { Diag.add("W", "reminder done: ${e.message}") } finally { pending.finish() }
+            }.start()
+        }
+    }
+
+    private fun markDone(c: Context, id: String) {
+        val store = Store(c)
+        val cfg = JSONObject(store.read(Store.CONFIG) ?: "{}")
+        val list = cfg.optJSONArray("reminders") ?: return
+        val out = JSONArray()
+        var changed = false
+        val now = System.currentTimeMillis()
+        for (i in 0 until list.length()) {
+            val r = list.optJSONObject(i) ?: continue
+            if (r.optString("id") != id) { out.put(r); continue }
+            changed = true
+            // (1.17) a reminder of a habit: her page counts it once (habits.js drain), as the voice «ya lo hice» does
+            r.optString("habit").takeIf { it.isNotEmpty() }?.let { h ->
+                val k = "$id:${r.optLong("due0", r.optLong("at"))}"
+                val done = cfg.optJSONArray("habitsDone") ?: JSONArray().also { cfg.put("habitsDone", it) }
+                if ((0 until done.length()).none { done.optJSONObject(it)?.optString("k") == k }) done.put(JSONObject().put("h", h).put("k", k))
+            }
+            val rep = r.optJSONObject("rep") ?: continue // a one-time reminder: gone
+            val next = repeatAfter(rep, r.optLong("due0", r.optLong("at")), now) ?: continue
+            out.put(r.put("at", next).put("due0", next).put("nags", 0))
+        }
+        if (!changed) return
+        cfg.put("reminders", out)
+        store.write(Store.CONFIG, cfg.toString())
+        CapriService.current?.onConfig(cfg)
+        plan(c)
     }
 
     class Fire : BroadcastReceiver() {
@@ -506,6 +749,8 @@ object Agenda {
         val open = if (d.event > 0) Intent(Intent.ACTION_VIEW, ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, d.event))
         else Intent(c, MainActivity::class.java)
         open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // (1.17) a reminder keeps ONE notification: each nag replaces the one before, and «Ya lo hice» clears it
+        val nid = (if (d.rid.isNotEmpty()) "r:${d.rid}" else d.key).hashCode()
         val tap = PendingIntent.getActivity(c, d.key.hashCode(), open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val face = face(c)
         val b = Notification.Builder(c, CHANNEL)
@@ -514,10 +759,20 @@ object Agenda {
             .setContentTitle(d.title)
             .setContentText(d.text)
             .setStyle(Notification.BigTextStyle().bigText(d.text))
-            .setCategory(if (d.kind == "class" || d.kind == "reminder") Notification.CATEGORY_REMINDER else Notification.CATEGORY_EVENT)
+            .setCategory(if (d.kind == "class" || d.kind == "reminder" || d.kind == "bill") Notification.CATEGORY_REMINDER else Notification.CATEGORY_EVENT)
             .setContentIntent(tap)
             .setAutoCancel(true)
             .setTimeoutAfter(maxOf(d.until - System.currentTimeMillis(), 15 * 60_000L) + HOUR)
+        if (AppLock.enabled(c)) { // (1.17) with the app lock on, a locked phone's screen shows that something is due, not what
+            b.setVisibility(Notification.VISIBILITY_PRIVATE)
+            b.setPublicVersion(Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_notify).setContentTitle(c.getString(R.string.agenda_channel)).build())
+        }
+        if (d.insists && d.rid.isNotEmpty()) {
+            // «Ya lo hice» right on the notification, also from the lock screen (a broadcast: it needs no unlocking)
+            val done = PendingIntent.getBroadcast(c, nid, Intent(c, Done::class.java).putExtra("id", d.rid).putExtra("nid", nid),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            b.addAction(Notification.Action.Builder(null, c.getString(R.string.reminder_done_action), done).build())
+        }
         if (d.kind == "class") {
             // her special one: her ink card, her yellow echo, her face (on it, so no second face beside it);
             // folded, a line of each so it fits; open, all of it
@@ -532,7 +787,7 @@ object Agenda {
             }
             b.setStyle(Notification.DecoratedCustomViewStyle()).setCustomContentView(card(1)).setCustomBigContentView(card(0))
         } else if (face != null) b.setLargeIcon(face)
-        runCatching { nm.notify(d.key.hashCode(), b.build()) }.onFailure { Diag.add("W", "agenda notify: ${it.message}") }
+        runCatching { nm.notify(nid, b.build()) }.onFailure { Diag.add("W", "agenda notify: ${it.message}") }
         // and she says it herself when she's on your screen
         CapriService.current?.overlay?.emit("agenda:remind", JSONObject().put("kind", d.kind).put("phase", d.phase)
             .put("title", d.title).put("text", d.text).toString())

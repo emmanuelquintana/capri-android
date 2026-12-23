@@ -1,0 +1,38 @@
+{
+ "format": "cv1",
+ "cases": [
+  {
+   "name": "recovery code, lower case and dashes in input",
+   "secretInput": "abcd-efgh-ijkl-mnop-qrst-uvwx-yz",
+   "canonical": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+   "uid": "uid-0001",
+   "plaintextB64": "eyJrZXlzIjp7ImFpOm9wZW5haSI6InNrLXRlc3QtMTIzIn19",
+   "saltB64": "AAECAwQFBgcICQoLDA0ODw",
+   "nonceB64": "ZGVmZ2hpamtsbW5v",
+   "iterations": 600000,
+   "blob": "cv1.600000.AAECAwQFBgcICQoLDA0ODw.ZGVmZ2hpamtsbW5v.XajIgQqA0IEPtdXFwdb-Uu_O-xYHOeI3pP0sgdK09yk1oCh8yk4MWd9XwjpIuYJuDg8U_A"
+  },
+  {
+   "name": "passphrase with accents (NFKC)",
+   "secretInput": "Contraseña larga ñandú 123",
+   "canonical": "Contraseña larga ñandú 123",
+   "uid": "uid-0002",
+   "plaintextB64": "eyJrZXlzIjp7ImZpc2giOiJjbGF2ZS3DsS3ml6XmnKwifX0",
+   "saltB64": "EBESExQVFhcYGRobHB0eHw",
+   "nonceB64": "MjM0NTY3ODk6Ozw9",
+   "iterations": 600000,
+   "blob": "cv1.600000.EBESExQVFhcYGRobHB0eHw.MjM0NTY3ODk6Ozw9.Rd7fZ6nsC0-plRTiXiK3SGmteqVAiKfpMJsnn29i6ZV3ZvRBzfxCY8THThG6IezsUqnp"
+  },
+  {
+   "name": "fullwidth passphrase normalises",
+   "secretInput": "ｐａｓｓｗｏｒｄ－１２３４５６",
+   "canonical": "password-123456",
+   "uid": "uid-0003",
+   "plaintextB64": "eyJrZXlzIjp7fX0",
+   "saltB64": "BwcHBwcHBwcHBwcHBwcHBw",
+   "nonceB64": "CQkJCQkJCQkJCQkJ",
+   "iterations": 600000,
+   "blob": "cv1.600000.BwcHBwcHBwcHBwcHBwcHBw.CQkJCQkJCQkJCQkJ.5tHKfQM9vufeh2Nf5jTD1yxZkBQq_A0jMAIJ"
+  }
+ ]
+}

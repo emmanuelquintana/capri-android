@@ -12,6 +12,15 @@ import { send, call } from './native.js';
 import { SPLIT_ASK, MERGE_ASK } from './twin.js';
 import { controlAsk, wire as wireControl } from './control.js';
 import { messageAsk, confirmAsk, searchAsk } from './phone-act.js';
+import { confirmCall } from './call-confirm.js';
+import { lockedLine } from './lock.js'; // (1.17) the app lock
+import { receiptAsk } from './receipt.js'; // (1.17.0) «foto del ticket»: what she answers while a receipt waits for your yes
+import { expenseAsk } from './expenses.js'; // (1.17.0) «gasté 120 en comida»: her expense book, all on the device
+import { placeAsk } from './place.js'; // (1.17.0) «guardé el pasaporte en el cajón», «¿dónde dejé…?»: where things are, on the device only
+import { listAsk } from './lists.js'; // (1.17) «agrega leche al súper», «¿qué me falta?»: your lists, on the device and in your account copy
+import { calendarAsk } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana», «planea mi día»: tu agenda, solo en este aparato
+import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
+import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
 import { parseMessage } from './phone-act-core.js';
 
 const GAMES_ASK = /juguemos|jugar (?:algo|contigo|conmigo|ajedrez|buscaminas|cartas|al? (?:21|gato|ajedrez|buscaminas|blackjack|tres en raya|ping ?pong|piedra,? papel))|jugar (?:ping ?pong|piedra,? papel)|juega(?:s)? conmigo|quiero jugar (?:contigo|algo|ajedrez|buscaminas|cartas)|tus juegos|let'?s play|play (?:a game|with me|chess|minesweeper|cards|blackjack|tic.?tac.?toe|ping ?pong|rock,? paper)|your games|jouons|on joue|joue avec moi|jouer aux? (?:échecs|cartes|démineur|morpion)|vamos jogar|bora jogar|joga comigo|jogar (?:xadrez|cartas|campo minado|jogo da velha)|давай (?:сыграем|поиграем)|поиграй со мной|сыграем в/iu;
@@ -154,9 +163,47 @@ export function extraAsk(text, lang) {
   const said = String(text || '').trim();
   if (!said) return null;
   // (1.14.0) "sí" / "no" to "¿Lo envío?" (phone-act.js): first, so a yes is never read as anything else
-  const confirmed = confirmAsk(said, lang);
+  const confirmed = pilotAsk(said, lang) || confirmCall(said, lang) || confirmAsk(said, lang);
   if (confirmed) return confirmed;
+  // (1.17.0) «contesta ese correo»: your «sí» / «no» / «más corto» / «cámbialo: …» after her draft (mail-reply.js); null otherwise
+  const replied = window.dev?.mailReply?.answer(said);
+  if (replied) return replied;
+  // (1.17.0) «dicta un mensaje» / «dicta: …»: she writes it well (dictate.js); what you dictate is never a command nor her memory
+  const dictated = window.dev?.dictate?.ask(said);
+  if (dictated) return dictated;
+  // (1.17.0) a receipt photo waits for your «sí», or a fix («son 115», «es de comida», «fue ayer»), or you ask how to send one
+  const receipt = receiptAsk(said, lang);
+  if (receipt) return receipt;
+  // (1.17.0) «Netflix cobra 199 cada mes el día 5», «qué pagos fijos tengo»: fixed payments (bills.js), before the expenses: they answer only what is theirs
+  const fixed = window.dev?.bills?.ask(said);
+  if (fixed) return fixed;
+  // (1.17.0) «gasté 120 en comida», «¿cuánto llevo este mes?», «pon mi límite en 3000»: understood here, never sent to an AI
+  const spent = expenseAsk(said, lang);
+  if (spent) return spent;
+  // (1.17.0) tu agenda: «ponme dentista el jueves a las 5», «muévelo al viernes», «cancela…», «¿estoy libre…?», «planea mi día»
+  // (calendar.js; el mismo archivo en la PC). Va antes que las rutinas; la casa, la hora y la linterna se preguntan antes (listen.js)
+  const agenda = calendarAsk(said, lang);
+  if (agenda) return agenda;
+  // (1.17.0) "guardé el pasaporte en el cajón", "¿dónde dejé el pasaporte?": where things are (place.js), before her memory's "recuerda que…" (memory.js)
+  const placed = placeAsk(said, lang);
+  if (placed) return placed;
+  // (1.17) your lists by voice: «agrega leche al súper», «¿qué me falta?», «ya compré la leche» (lists.js)
+  const listed = listAsk(said, lang);
+  if (listed) return listed;
+  // (1.17.0) «manda esto a mi compu», «vincula mi compu» and the 24-letter code it shows: the link to your other device (link.js)
+  const linked = linkAsk(said, lang);
+  if (linked) return linked;
   const words = said.split(/\s+/).length;
+  // (1.17.0) your own routines by name: "crea la rutina modo estudio: …", "modo estudio", "mis rutinas", "para" (routines.js)
+  if (words <= 40) {
+    const routine = window.dev?.routines?.ask(said);
+    if (routine) return routine;
+  }
+  // (1.17.0) «tomé un vaso de agua», «hice ejercicio», «mis hábitos», «deshaz el hábito»: your habits and streaks (habits.js, private)
+  if (words <= 30) {
+    const habit = window.dev?.habits?.ask(said);
+    if (habit) return habit;
+  }
   // (1.10.0) "Capri, divídete" / "júntense": two of her, or one again (twin.js)
   const twin = window.dev?.twin;
   if (twin && words <= 8 && SPLIT_ASK.test(said)) {
@@ -191,6 +238,16 @@ export function extraAsk(text, lang) {
   if (words <= 16) {
     const read = window.dev?.reading?.ask(said, lang);
     if (read) return read;
+  }
+  // (1.17.0) "¿qué me perdí?": the notices that came while you were away, summed up (missed.js; the caller waits for `later`)
+  if (words <= 12) {
+    const missed = window.dev?.missed?.ask(said);
+    if (missed) return missed;
+  }
+  // (1.17.0) "contesta ese correo", "responde al correo de Ana que sí": she drafts it and leaves it in your mail app (mail-reply.js; the caller waits for `later`)
+  if (words <= 14) {
+    const mailAsk = window.dev?.mailReply?.ask(said);
+    if (mailAsk) return mailAsk;
   }
   // (1.10.0) "ve atrás", "baja", "toca Ajustes", "escribe aquí hola": she uses your phone (control.js)
   const acted = controlAsk(said, lang);
@@ -237,10 +294,33 @@ export function chatAsks({ lang }) {
   const chat = window.dev?.chat;
   if (!chat) return;
   const ask = chat.send.bind(chat);
+  // (1.17) locked: tapping «Hablar» says so instead of opening her chat and its history; what is typed or said to it waits too
+  const start = chat.start?.bind(chat);
+  if (start) chat.start = function (...a) {
+    const held = lockedLine();
+    if (!held) return start(...a);
+    this.panel?.say?.({ kind: 'info', face: 'aside', line: held, quote: '', hold: 6000 });
+    return undefined;
+  };
   chat.send = async function (text, ...rest) {
+    const held = lockedLine();
+    if (held) {
+      this.panel.chatTurn?.({ quote: text, face: 'aside' });
+      this.panel.stream(held, { done: true });
+      this.panel.setFace('aside');
+      return undefined;
+    }
     if (this.turn || !this.open || this.agent) return ask(text, ...rest);
     const did = extraAsk(text, lang());
     if (!did) return ask(text, ...rest);
+    if (did.later) { did.line = await did.later; delete did.later; did.private = true; } // «¿qué me perdí?»: what your notices said stays out of her AI's context and the account copy
+    if (did.private) { // (1.17.0) expenses: shown here and kept in this device's history only; never her AI's context nor the account copy
+      this.panel.chatTurn?.({ quote: text, face: did.face });
+      this.panel.stream(did.line, { done: true });
+      this.panel.setFace(did.face);
+      send('chatlog:add', { q: text, a: did.line, at: Date.now(), c: window.capriConv, p: true });
+      return undefined;
+    }
     this.history.push({ role: 'user', content: text });
     this.panel.chatTurn?.({ quote: text, face: did.face });
     this.panel.stream(did.line, { done: true });

@@ -218,6 +218,27 @@ class ClosetActivity : Activity() {
         @JavascriptInterface
         fun fxDrop(id: String) = Skins.fxDrop(this@ClosetActivity, id)
 
+        // ---- (1.17) the community animations (store.js, Skins.kt): a strip each ----
+
+        @JavascriptInterface
+        fun animList(): String = Skins.animList(this@ClosetActivity).toString()
+
+        /** Downloads and keeps one the store listed; answers window.__capriAnimDone(id, error). */
+        @JavascriptInterface
+        fun animAdd(entry: String) {
+            val meta = runCatching { JSONObject(entry) }.getOrNull() ?: return
+            val id = meta.optString("id")
+            Threads.make {
+                val error = runCatching { Skins.animAdd(this@ClosetActivity, meta) }.getOrElse { "error" }
+                runOnUiThread {
+                    web?.evaluateJavascript("window.__capriAnimDone && window.__capriAnimDone(${JSONObject.quote(id)}, ${if (error == null) "null" else JSONObject.quote(error)})", null)
+                }
+            }.start()
+        }
+
+        @JavascriptInterface
+        fun animDrop(id: String) = Skins.animDrop(this@ClosetActivity, id)
+
         /** The installation's id for the hearts (not the phone's). */
         @JavascriptInterface
         fun device(): String = Skins.device(this@ClosetActivity)

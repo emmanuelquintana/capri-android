@@ -219,6 +219,35 @@ class Actions(private val context: Context, private val store: Store) {
         return if (shareMessage(app, pkg, text)) "share" else "none"
     }
 
+    /**
+     * (1.17, «Responder correos») the reply written in a mail app: the recipient, the subject and the body (cut to 1500
+     * characters) filled in, and the body also on your clipboard. Nothing is sent here: you see it and press Send, or say
+     * yes to her "¿Lo envío?" (ControlService, "send" with mail). "direct": opened with the recipient filled; "open": opened
+     * without one; "none": no app took it. The mail app she names is tried first, then any mail app.
+     */
+    fun composeMail(to: String, subject: String, body: String, pkg: String?): String {
+        // a plain address, or a contact's name looked up in her contacts (Contacts.emailFor: exact, unique, only if allowed)
+        val typed = to.trim()
+        val address = when {
+            EMAIL.matches(typed) -> typed
+            typed.isNotEmpty() -> Contacts.emailFor(context, typed).orEmpty().takeIf { EMAIL.matches(it) }.orEmpty()
+            else -> ""
+        }
+        val text = body.take(1500)
+        val uri = Uri.parse(
+            "mailto:$address?subject=${Uri.encode(subject.take(200))}&body=${Uri.encode(text)}",
+        )
+        runCatching {
+            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Capri", text))
+        }.onFailure { Diag.add("W", "mail: clipboard ${it.message}") }
+        fun open(i: Intent) = runCatching { context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+        val intent = Intent(Intent.ACTION_SENDTO, uri)
+        val inApp = if (!pkg.isNullOrEmpty() && pkg in MailImportance.MAIL_APPS) Intent(intent).setPackage(pkg) else null
+        val opened = (inApp != null && open(inApp)) || open(Intent(intent))
+        if (!opened) return "none"
+        return if (address.isEmpty()) "open" else "direct"
+    }
+
     /** A phone number as an international one ("+52 55 1234 5678", "0052…"): "+" and 8 to 15 digits, or null. */
     private fun intlNumber(raw: String?): String? {
         if (raw.isNullOrBlank()) return null
@@ -535,5 +564,7 @@ class Actions(private val context: Context, private val store: Store) {
         const val SPOTIFY = "com.spotify.music"
         const val TERMUX = "com.termux"
         private val SOUND_EXT = Regex("\\.(mp3|wav|ogg|m4a)$", RegexOption.IGNORE_CASE)
+        /** (1.17) a plain e-mail address, the only recipient she writes in a mail app */
+        private val EMAIL = Regex("[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}")
     }
 }

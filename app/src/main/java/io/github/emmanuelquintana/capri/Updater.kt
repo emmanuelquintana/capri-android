@@ -47,8 +47,34 @@ object Updater {
     /** Off in the Play version: Google Play updates it, and it may not update itself. */
     val ENABLED = BuildConfig.SELF_UPDATE
 
+    /**
+     * (1.17) What the campanita marks: the version a look found newer than this one (public release, or the beta channel's build
+     * when it's unlocked), kept until it's installed. A look that got no answer (offline) doesn't change it; one that
+     * found nothing newer clears it. Same rule for the public versions and the beta channel.
+     */
+    fun pendingVersion(context: Context): String? {
+        if (!ENABLED) return null
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val tag = p.getString("pendingTag", null) ?: return null
+        return if (p.getBoolean("pendingSwitch", false) || isNewer(tag)) tag.removePrefix("v") else null
+    }
+
+    private fun rememberPending(context: Context, r: Release?) {
+        val e = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+        if (r != null && (r.branchSwitch || isNewer(r.tag))) e.putString("pendingTag", r.tag).putBoolean("pendingSwitch", r.branchSwitch)
+        else e.remove("pendingTag").remove("pendingSwitch")
+        e.apply()
+    }
+
+    /** latest() that also records it for the campanita (pendingVersion): the app's look, the job's and the service's all go through here. */
     fun latest(context: Context): Release? {
         if (!ENABLED) return null
+        val r = lookup(context)
+        if (problem == null || r != null) rememberPending(context, r) // offline / refused: keep what was known
+        return r
+    }
+
+    private fun lookup(context: Context): Release? {
         val public = latestSpanish()?.let { r -> localNotes(context, r)?.let { r.copy(notes = it) } ?: r }
         // (Emma's phones only, once unlocked) her beta channel: its build when it's the newest of the two
         val beta = Beta.latest(context) ?: return public

@@ -31,9 +31,12 @@ jobs:
           node-version: '22'
       - name: Check the Android page scripts parse
         run: for f in app/src/main/assets/android/*.js app/src/main/assets/android/upstream/*.js; do node --check --input-type=module < "$f" || exit 1; done
-      # her house, said out loud: what home-core.js understands in her 9 languages (120+ sentences) and which device it picks
-      - name: Check her house commands
-        run: node --test tools/tests/home-core.test.mjs tools/tests/minecraft-core.test.mjs tools/tests/call-core.test.mjs tools/tests/twitch-chat.test.mjs tools/tests/speech-clean.test.mjs tools/tests/clock-core.test.mjs tools/tests/commands-bank.test.mjs tools/tests/command-snap.test.mjs tools/tests/feelings.test.mjs tools/tests/video-core.test.mjs tools/tests/weekly-core.test.mjs
+      # every test in tools/tests (house commands, call, clock, news, games, chat…): a new *.test.mjs runs by itself
+      - name: Run all automatic tests
+        run: node --test tools/tests/*.test.mjs
+      # a text that exists in one language must exist in the 9 (es en fr pt ru vi ja de it)
+      - name: Check no text is missing in any of the 9 languages
+        run: node tools/i18n-check.mjs --strict
       # older Android WebViews drop oklch() colors (her panels lose their background): plain sRGB only
       - name: Check her colors work on older phones
         run: |
@@ -108,6 +111,17 @@ jobs:
             echo "::error::La versión de Play todavía trae algo que Google Play no acepta"; exit 1
           fi
 
+      - name: Librerías de 64 bits alineadas a 16 kB (lo exige Google Play)
+        run: |
+          rm -rf /tmp/aab16 && mkdir /tmp/aab16 && unzip -q app/build/outputs/bundle/playRelease/app-play-release.aab 'base/lib/arm64-v8a/*' 'base/lib/x86_64/*' -d /tmp/aab16
+          bad=0
+          for f in $(find /tmp/aab16 -name '*.so'); do
+            a=$(readelf -lW "$f" | awk '$1=="LOAD"{print $NF}' | sort -u | tr '\n' ' ')
+            echo "$f: $a"
+            for x in $a; do [ $((x % 16384)) -eq 0 ] || bad=1; done
+          done
+          [ $bad -eq 0 ] || { echo "::error::Hay librerías de 64 bits sin alinear a 16 kB: Google Play rechazaría la versión"; exit 1; }
+
       - name: Name the APK
         id: apk
         run: |
@@ -157,6 +171,18 @@ jobs:
         with:
           name: Capri-Play
           path: Capri-Play-*.aab
+
+      # a mano (Actions > Run workflow): deja el AAB de Play en una versión preliminar «play-<versión>» para bajarlo
+      # desde el celular. Es preliminar y no es la última, así que ni la app ni la web la toman como actualización.
+      - name: AAB de Play en una versión preliminar
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=${{ steps.apk.outputs.version }}
+          gh release delete "play-$v" --cleanup-tag --yes 2>/dev/null || true
+          gh release create "play-$v" "Capri-Play-$v.aab" --target "${{ github.sha }}" --prerelease --latest=false \
+            --title "Google Play $v (solo para subir a Play Console)" --notes "Archivo para Google Play. No es una actualización de la app."
 
       - uses: actions/upload-artifact@v4
         if: always()

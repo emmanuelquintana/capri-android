@@ -1009,3 +1009,37 @@ body.is-quake { animation: capri-quake 420ms linear; }
 
 /* line icons (icons.js): inline, same baseline as the text */
 .ci{display:inline-block;vertical-align:-3px;}
+
+/* (1.17) wardrobe + store: thumb-sized targets, readable labels, soft edges on the chip rows, press feedback */
+.wardrobe__tab { min-height: 48px; font-size: 13px; transition: background 140ms ease-out, color 140ms ease-out; }
+.wardrobe__chip { min-height: 36px; padding: 0 13px; display: inline-flex; align-items: center; font-size: 12.5px; transition: background 140ms ease-out, color 140ms ease-out; }
+.wardrobe__chips, .store__cats {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 22px), transparent 100%);
+  padding-left: 8px;
+}
+.wardrobe__label { font-size: 12px; margin-top: 14px; }
+.wardrobe__hint { font-size: 12.5px; line-height: 1.4; }
+.wardrobe__tile { font-size: 12.5px; transition: transform 120ms ease-out, background 140ms ease-out; }
+.wardrobe__tile:active { transform: scale(0.97); }
+.wardrobe__done { min-height: 44px; min-width: 84px; }
+.store__card { transition: transform 120ms ease-out; }
+.store__card:active { transform: scale(0.985); }
+.store__note { font-size: 12.5px; }
+@media (prefers-reduced-motion: reduce) {
+  .wardrobe__tile, .wardrobe__tab, .wardrobe__chip, .store__card { transition: none; }
+  .wardrobe__tile:active, .store__card:active { transform: none; }
+}
+
+/* modo llamada (callmode.js): «En llamada 02:13», un aviso pequeño arriba, sin tocar */
+.capri-call {
+  position: fixed; z-index: 26; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px; padding: 3px 10px; pointer-events: none;
+  font: 600 11px/1.2 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--cyan);
+  background: rgba(10, 8, 14, 0.82); border: 1px solid var(--cyan); box-shadow: 2px 2px 0 var(--yellow);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+}
+.capri-call[hidden] { display: none; }
+.capri-call .dot { width: 7px; height: 7px; border-radius: 50%; background: #ff2d55; animation: capri-call-dot 1.2s steps(2, end) infinite; }
+@keyframes capri-call-dot { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .capri-call .dot { animation: none; } }

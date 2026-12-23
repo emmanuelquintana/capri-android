@@ -79,6 +79,8 @@ shot() {
 
 echo "Android $(adb shell getprop ro.build.version.release) · WebView: $(adb shell dumpsys webviewupdate | grep -m1 -o 'Current WebView package.*')"
 adb shell am start -n $PKG/.MainActivity >/dev/null
+# the emulator's launcher sometimes says it isn't responding and covers the app: keep waiting for it
+sleep 6; tap "wait"
 shot 01-boot-early 2
 shot 02-boot 7
 tap "empezar"
@@ -91,7 +93,9 @@ tap "con una clave"
 shot 06-ai-key 2
 tap "ollama"
 shot 07-ai-pc 2
-tap "gratis"
+tap "sin cuenta"
+tap "siguiente"
+shot 07b-voice 3
 tap "siguiente"
 shot 08-perms 5
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
@@ -106,6 +110,45 @@ shot 11-main 3
 shot 11b-voice-offer 1
 tap "ahora no"
 sleep 1
+# 1.17: the redesigned tabs, straight by intent (tab numbers: 1 Inicio, 2 Juegos, 3 Funciones, 4 Personalizar, 5 Música, 6 Ajustes, 7 Comandos)
+# (1.17) the «Ajustes para tu teléfono» card asks once after the first opening: leave things as they are, so it doesn't cover every shot below
+tap "dejar como está"
+sleep 1
+for n in 1 3 4 5 2 6 7; do
+  adb shell am start -n $PKG/.MainActivity --ei tab $n >/dev/null
+  shot 17-tab-$n 3
+  for d in 1 2 3; do
+    adb shell input swipe 500 1700 500 600 500
+    shot 17-tab-$n-d$d 1
+  done
+done
+# 1.17.0: «Probar mi configuración» with Capri OFF (her service stopped): the bars must fill in the app's own window, and she must not start
+adb shell pm grant $PKG android.permission.RECORD_AUDIO 2>/dev/null
+adb shell am force-stop $PKG
+sleep 2
+adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null
+sleep 3
+tapdown "probar mi configuración" 14
+shot 18-selftest-ask 1
+shot 18-selftest-mic 1
+sleep 1
+shot 18-selftest-mic2 1
+sleep 3
+shot 18-selftest-ai 1
+sleep 8
+shot 18-selftest-done 2
+adb shell dumpsys activity services $PKG | grep -c "CapriService" | sed 's/^/capri service lines after the test (0 = she stayed off): /'
+tap "cerrar"
+for sub in voice ai personal perms her phone persona screen modes player news home guides report; do
+  adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub $sub >/dev/null
+  shot 17-sub-$sub 3
+  adb shell input swipe 500 1700 500 700 500
+  shot 17-sub-$sub-d1 1
+done
+# (1.17) a guide open on its first step (the Guías page itself is shot above, with its scroll)
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub guides --es guide ia >/dev/null
+shot 17-guide-open 4
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub guides >/dev/null
 # 1.11.0: the guided tour of what's new (tour.json), from Novedades › «Ver lo nuevo» (after an update it asks by itself)
 tap "novedades"
 tapdown "ver lo nuevo (recorrido)" 6
@@ -129,19 +172,23 @@ tap "comandos"
 shot 12c-commands-tab 2
 tap "ajustes"
 shot 12d-settings-menu 2
-# 1.11.0 (Emma: "en ajustes otro menú con los ajustes agrupados en pantallas, clicables"): each group, then back
-for g in "permisos:12e-set-perms" "idioma y su ia:12f-set-ai" "pantalla y modos:12g-set-modes" "rendimiento y teléfono:12h-set-phone" "reportar un fallo:12i-set-report"; do
-  tap "${g%%:*}"
-  shot "${g##*:}" 2
-  adb shell input keyevent KEYCODE_BACK
-  sleep 1
+# 1.17: every screen of Ajustes by intent (the old taps looked for rows that moved), then the folded parts inside voice and account
+for k in perms ai persona screen modes phone news home player report; do
+  adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub $k >/dev/null
+  shot "12-set-$k" 2
 done
-tap "ajustes de voz"
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub voice >/dev/null
 shot 12j-set-voice 2
-adb shell input keyevent KEYCODE_BACK
+adb shell input swipe 500 1800 500 900 300
 sleep 1
-tap "ajustes personales"
+tap "sus oídos"
+shot 12k-voice-ears 2
+adb shell input swipe 500 1800 500 700 300
+shot 12k2-voice-ears-down 2
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub personal >/dev/null
 shot 13-you-tab 2
+tap "cuenta"
+shot 13-account 2
 adb shell input swipe 500 1800 500 700 300
 shot 13a-you-more 2
 tap "personalizar"

@@ -17,7 +17,7 @@ object EngineCache {
 
     private val main = Handler(Looper.getMainLooper())
     private val lock = Any()
-    private var parakeetEngine: ParakeetEngine? = null
+    private var neuralEngine: NeuralRecognizer? = null
     private var voskEngine: VoskEngine? = null
     private var voiceprintEngine: Voiceprint? = null
 
@@ -30,10 +30,16 @@ object EngineCache {
         main.postDelayed(idleRelease, IDLE_RELEASE_MS)
     }
 
-    /** El motor Parakeet del proceso (se crea sin cargar el modelo; eso lo hace [ParakeetEngine.warm] o la primera vez). */
-    fun parakeet(context: Context): ParakeetEngine = synchronized(lock) {
+    /** Una instancia por perfil activo. Nunca se crea desde el hilo de captura. */
+    fun neural(context: Context): NeuralRecognizer = synchronized(lock) {
         touch()
-        parakeetEngine ?: ParakeetEngine(context.applicationContext).also { parakeetEngine = it }
+        val pack = Ears2.selected(context)
+        val language = Ears2.appLang(context) ?: "es"
+        neuralEngine?.let {
+            if (it.pack == pack && it.language == language) return@synchronized it
+            it.release()
+        }
+        NeuralRecognizer(context.applicationContext, pack, language).also { neuralEngine = it }
     }
 
     /** El motor Vosk del proceso. Sus modelos se cargan la primera vez que transcribe. */
@@ -49,22 +55,22 @@ object EngineCache {
     }
 
     /**
-     * Calienta Parakeet en segundo plano (crea el reconocedor, que es lo que tarda) para que la primera petición
+     * Calienta el modelo elegido en segundo plano (crea el reconocedor, que es lo que tarda) para que la primera petición
      * no espere. Si el paquete no está, no hace nada.
      */
     fun warm(context: Context) {
         val app = context.applicationContext
-        Thread({ runCatching { parakeet(app).warm() } }, "capri-ears2-warm").start()
+        Thread({ runCatching { neural(app).warm() } }, "capri-ears2-warm").start()
     }
 
     /** Suelta y olvida los tres motores. Lo llama el oído al apagarse (pantalla apagada, sin micrófono). */
     fun releaseAll() {
         main.removeCallbacks(idleRelease)
         synchronized(lock) {
-            runCatching { parakeetEngine?.release() }
+            runCatching { neuralEngine?.release() }
             runCatching { voskEngine?.release() }
             runCatching { voiceprintEngine?.release() }
-            parakeetEngine = null
+            neuralEngine = null
             voskEngine = null
             voiceprintEngine = null
         }

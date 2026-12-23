@@ -7,7 +7,12 @@
 
 import { call, on, send } from './native.js';
 import { listenSeconds, videoLink } from './video-core.js'; // (1.14.0) how long a video's sound, and the links to videos
+import { receiptPhoto } from './receipt.js'; // (1.17.0) «foto del ticket»: read on the device, proposed, saved only after your yes
+import { wantsReceipt } from './receipt-core.js';
 import { LIMITS, clip, decodeText } from './longtext.js'; // (1.16.x) a text file's bytes, decoded; a long one kept to DOC_MAX
+import { reader } from './reader.js'; // (1.17.0) a link's page and a voice note, read and told in a few lines
+import { sharedLink } from './page-core.js';
+import { lockedLine } from './lock.js'; // (1.17) the app lock
 
 const SAID = {
   es: { image: '📷 Te mandé una imagen', video: '🎬 Te mandé un video' },
@@ -110,6 +115,7 @@ function docBody(got) {
 
 export function sharing() {
   const dev = window.dev;
+  const read = reader({ done: (app, answer, ok) => done(app, answer, ok) });
   on('share:in', () => take().catch((err) => console.error('[capri] share', err)));
 
   async function take() {
@@ -138,6 +144,9 @@ export function sharing() {
       panel.setFace('aside');
       panel.stream(line, { done: true });
     };
+    // (1.17) the app is locked: nothing shared is read (receipts, links, voice notes, files) until it's opened
+    const held = lockedLine();
+    if (held) return notice(held);
     // (1.13.0) an APK or a file she doesn't read: the facts go in, she explains them like a friend who knows phones
     if ((got.kind === 'apk' || got.kind === 'file') && got.doc) {
       const said3 = SAID3[brain?.lang] || SAID3.en;
@@ -168,6 +177,8 @@ export function sharing() {
       say(`${said2.doc}${name}${text ? `: ${text}` : ''}\n\n(Note for you, never repeat it: this is the document's text. Read it and help with it as yourself, like a study and work buddy: what it's about in a few lines, and anything they asked (mistakes, a summary, ideas to make it better, answers to its exercises explained step by step).${body.cut ? ` ${CUT_NOTE}` : ''} The text:\n"""\n${body.text}\n""")`);
       return;
     }
+    // (1.17.0) a voice note: written down by her ears (offline first), and told in a few lines (reader.js)
+    if (got.kind === 'voicenote') return read.voiceNote(got, app);
     // (1.12.0) a song or a sound: Gemini hears it (host.js hearSound)
     if (got.kind === 'audio' && got.audio) return hear({ audio: got.audio, format: got.format, quote: [said2.audio, got.name, text].filter(Boolean).join(' · '), text, app });
     // (1.14.0) a video shared with her: its sound is heard (with one of its frames); without a Gemini key the frames answer below
@@ -188,9 +199,29 @@ export function sharing() {
     if (got.kind === 'text' || !got.image) {
       // (1.14.0) a link to a video: she can't open it, so she says how to get her to hear it
       const platform = text ? videoLink(text) : '';
+      // (1.17.0) a link to an article or a page: the phone opens it and she tells it in a few lines (a video's link goes on below)
+      if (got.kind === 'text' && !platform && sharedLink(text) && await read.link(text, app)) return;
       if (platform) say(`${text}\n\n(Note for you, never repeat it: this message holds a link to a video on ${platform === 'other' ? 'a video site' : platform}. You cannot open links or download videos from platforms. React like a friend and tell them in one short line that if they open it, play it and say "escucha este video", you will listen to its audio. ${chat.languageNote()})`);
       else if (text) say(text);
       else if (app) send('appchat:reply', { id: app, text: '…', face: 'aside', ok: false });
+      return;
+    }
+    // (1.17.0) a receipt: the photo is read on the device and she proposes the expense; nothing is saved without your yes, and the
+    // photo goes nowhere (unless her AI must read it and you say so, each time). All of it stays private (not her AI's context, not the account copy)
+    if (got.kind === 'image' && got.image && wantsReceipt(text)) {
+      const quote = [SAID[lang].image, text].filter(Boolean).join(': ');
+      const first = await receiptPhoto({ image: got.image, lang });
+      if (app) {
+        send('appchat:reply', { id: app, text: first.line, face: first.face, ok: true });
+        dev.chatVoice?.say?.(first.line, `app-${app}`);
+      } else {
+        panel.setActions?.([]);
+        panel.chatTurn({ quote, face: 'surprised' });
+        panel.setChatBusy(false);
+        panel.setFace(first.face);
+        panel.stream(first.line, { done: true });
+      }
+      send('chatlog:add', { q: quote, a: first.line, at: Date.now(), c: window.capriConv, p: true });
       return;
     }
     const id = Date.now();
@@ -300,5 +331,5 @@ export function sharing() {
     }
     return hear({ audio: rec.audio, format: 'wav', quote: `🎧 ${quote}`, text: quote, image: rec.image || '', video });
   }
-  return { hear, song, video: (quote) => song(quote, 'system') };
+  return { hear, song, video: (quote) => song(quote, 'system'), link: (text, app) => read.link(text, app) };
 }

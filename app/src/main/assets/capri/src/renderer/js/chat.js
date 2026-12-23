@@ -14,6 +14,7 @@ import { pick, fmt } from './util.js';
 import { PICK_ASK, changeSong } from './music-choice.js';
 import { ASSISTANT_NAMES } from './lines.js';
 import { parseReminder, parseWhen, clock } from './reminders.js';
+import { DONE_WORDS, STOP_NAG_WORDS, bindTime, labelOf, setLine, words as remindWords } from '../../../../android/reminders-plus-core.js'; // (1.17) repeating and insisting reminders
 
 const REMEMBER = 20; // messages she has in mind when answering
 const KEEP = 60;     // messages she remembers across restarts (memory.json)
@@ -44,13 +45,13 @@ const OPEN_ASK = /\b(open|launch|start|run)\b|ouvr|lance|démarre|abre|abrir|ini
 // what to do with the music playing, said plainly (only when it's about music, or said in a few words)
 const MEDIA_ASK = [
   ['pause', /\b(pause|pausa|pausar|pausiere|pausieren)\b|stop (the )?(?:music|song)|turn off (the )?(?:music|song)|arrête la musique|(?:para|pare|det[eé]n|detenga|frena|apaga|corta|cala)\s+(?:ya\s+)?(?:la|esa|esta|el)\s+(?:m[uú]sica|canci[oó]n|tema|audio)|quita\s+(?:la\s+)?(?:m[uú]sica|audio)|(?:para|pare)\s+(?:a|essa)\s+m[uú]sica|пауз|tạm dừng|一時停止|ポーズ/i],
-  ['next', /\b(next|skip|suivante?|siguiente|próxima|proxima|successiv[oa]|prossim[oa]|n[äa]chste[sn]?|naechste[sn]?|überspringen|ueberspringen)\b|passe (à )?la suivante|salta|pula|quita\s+(?:esa|esta)\s+(?:canci[oó]n|tema)|следующ|bài tiếp|tiếp theo|次の曲|次へ|スキップ/i],
-  ['previous', /\b(previous|précédente?|anterior|precedente|vorheriges?|vorige[sn]?|zur[üu]ck)\b|предыдущ|bài trước|前の曲/i],
+  ['next', /cambia\s+(?:de\s+|la\s+|esta\s+|esa\s+)?(?:canci[oó]n|tema)|otra\s+canci[oó]n|change\s+(?:the\s+)?song|\b(next|skip|suivante?|siguiente|próxima|proxima|successiv[oa]|prossim[oa]|n[äa]chste[sn]?|naechste[sn]?|überspringen|ueberspringen)\b|passe (à )?la suivante|salta|pula|quita\s+(?:esa|esta)\s+(?:canci[oó]n|tema)|следующ|bài tiếp|tiếp theo|次の曲|次へ|スキップ/i],
+  ['previous', /regresa\s+(?:a\s+)?(?:la\s+)?canci[oó]n|la\s+de\s+antes|\b(previous|précédente?|anterior|precedente|vorheriges?|vorige[sn]?|zur[üu]ck)\b|предыдущ|bài trước|前の曲/i],
   ['rewind', /\b(rewind|retrocede|retroceder|rebobina|recule|zurückspulen|indietro|tua lại)\b|перемотай|巻き戻/i],
   ['play', /\b(resume|reprends|reanuda|retoma|contin[uú]a|riprendi|weiter ?spielen)\b|relance la musique|remets la musique|(?:dale|pon|ponle|dá|da)\s+play|sigue\s+(?:con\s+)?(?:la|esa|esta)\s+(?:m[uú]sica|canci[oó]n)|(?:vuelve|sigue)\s+(?:a\s+)?(?:poner|con)\s+(?:la\s+)?(?:m[uú]sica|canci[oó]n)|продолж|tiếp tục phát|再開/i],
-  ['volup', /\b(louder|m[aá]s volumen|volume up|volumen arriba|plus fort|lauter|pi[uù] forte)\b|monte le son|turn (it )?up|sube el volumen|aumenta o volume|alza (?:il )?volume|громче|tăng âm lượng|音量を上げ|音量アップ|もっと大きく/i],
-  ['voldown', /\b(quieter|menos volumen|volume down|volumen abajo|moins fort|leiser|pi[uù] piano)\b|baisse le son|turn (it )?down|baja el volumen|abaixa o volume|abbassa (?:il )?volume|тише|giảm âm lượng|音量を下げ|音量ダウン|もっと小さく/i],
-  ['mute', /\bmute\b|coupe le son|silencia|sem som|выключи звук|stumm|zitto|tắt tiếng|ミュート|消音/i],
+  ['volup', /sube\s+(?:m[aá]s\s+)?a\s+la\s+m[uú]sica|s[uú]be(?:le)?\s+(?:m[aá]s\s+)?(?:el\s+)?(?:volumen|sonido|la\s+m[uú]sica)|s[uú]bele\s+(?:m[aá]s\s+)?(?:a\s+la\s+m[uú]sica|al\s+volumen)|\b(louder|m[aá]s volumen|volume up|volumen arriba|plus fort|lauter|pi[uù] forte)\b|monte le son|turn (it )?up|sube el volumen|aumenta o volume|alza (?:il )?volume|громче|tăng âm lượng|音量を上げ|音量アップ|もっと大きく/i],
+  ['voldown', /baja\s+(?:m[aá]s\s+)?a\s+la\s+m[uú]sica|baja(?:le)?\s+(?:m[aá]s\s+)?(?:el\s+)?(?:volumen|sonido|la\s+m[uú]sica)|b[aá]jale\s+(?:m[aá]s\s+)?(?:a\s+la\s+m[uú]sica|al\s+volumen)|\b(quieter|menos volumen|volume down|volumen abajo|moins fort|leiser|pi[uù] piano)\b|baisse le son|turn (it )?down|baja el volumen|abaixa o volume|abbassa (?:il )?volume|тише|giảm âm lượng|音量を下げ|音量ダウン|もっと小さく/i],
+  ['mute', /quita(?:le)?\s+(?:el\s+)?(?:sonido|audio)|\bmute\b|coupe le son|silencia|sem som|выключи звук|stumm|zitto|tắt tiếng|ミュート|消音/i],
 ];
 const MUSIC_WORD = /musi|chanson|song|track|titre|morceau|spotify|canci|faixa|песн|музык|трек/i;
 // "put X on Spotify", "mets X sur Spotify", "pon X en Spotify", "coloca X no Spotify", "включи X в Spotify"
@@ -509,6 +510,11 @@ export class Chat {
     text = tidy(text);
     const count = text.trim().split(/\s+/).length;
     if (this.reminders) {
+      // (1.17) «ya lo hice»: only while one is insisting (so «listo» never collides with a timer, an alarm or a routine)
+      if (this.reminders.insisting.length) {
+        if (DONE_WORDS.test(text.trim())) return { kind: 'reminder-done' };
+        if (STOP_NAG_WORDS.test(text)) return { kind: 'reminder-stop-insist' };
+      } else if (STOP_NAG_WORDS.test(text)) return { kind: 'reminder-stop-insist' };
       if (REMINDER_LIST_ASK.test(text)) return { kind: 'reminders-list' };
       if (REMINDER_DELETE_ASK.test(text)) return { kind: 'reminder-delete', query: text.replace(REMINDER_DELETE_ASK, '').replace(/^[\s:,-]+/, '').replace(/^(?:de|del|about|for|sur|sobre|о|об)\s+/iu, '').trim() };
       if (REMINDER_EDIT_ASK.test(text)) {
@@ -520,7 +526,7 @@ export class Chat {
       // the time, said after she asked when ("dans 10 min")
       const w = this.waitingWhen;
       const when = w && Date.now() < w.until && count <= 6 && parseWhen(text);
-      if (when && when.at > Date.now()) return { kind: 'remind', at: when.at, text: w.text };
+      if (when && when.at > Date.now()) return { kind: 'remind', at: when.at, text: w.text, rep: w.rep, insist: w.insist };
     }
     // (after a reminder: "recuérdame apagar la luz" is that) (1.14.0) her house, said plainly: the lights, the fan, the AC, the TV, the blinds (home.js)
     const house = window.dev?.home?.asked?.(text);
@@ -749,9 +755,18 @@ export class Chat {
     const { t } = this;
     const custom = this.brain.custom;
     const reminderText = reminderLines(this.brain.lang);
+    if (asked.kind === 'reminder-done' || asked.kind === 'reminder-stop-insist') {
+      const w = remindWords(this.brain.lang);
+      const active = this.reminders.insisting[0];
+      if (!active) return { line: w.nothing, face: 'aside' };
+      if (asked.kind === 'reminder-done') { this.reminders.done(active.id); window.dev?.remindDone?.(active.id); return { line: w.doneAll, face: 'smug' }; }
+      this.reminders.stopInsisting(active.id);
+      window.dev?.remindDone?.(active.id);
+      return { line: w.stopped, face: 'smug' };
+    }
     if (asked.kind === 'reminders-list') {
       const list = this.reminders.upcoming.filter((r) => !r.timer).slice(0, 8);
-      const text = list.length ? list.map((r) => `${clock(r.at, this.brain.lang)}${r.text ? `: ${r.text}` : ''}`).join('\n') : reminderText.empty;
+      const text = list.length ? list.map((r) => `${clock(r.at, this.brain.lang)}${r.text ? `: ${r.text}` : ''}${r.rep || r.insist ? `  (${labelOf(r, this.brain.lang, (ms) => clock(ms, this.brain.lang))})` : ''}`).join('\n') : reminderText.empty;
       return { line: text, face: list.length ? 'look' : 'aside' };
     }
     if (asked.kind === 'reminder-delete' || asked.kind === 'reminder-edit') {
@@ -762,17 +777,20 @@ export class Chat {
         this.reminders.remove(match.id);
         return { line: reminderText.deleted, face: 'smug' };
       }
-      this.reminders.edit(match.id, { at: asked.at });
+      const patch = { at: asked.at };
+      if (match.rep && match.rep.k !== 'every') patch.rep = bindTime(match.rep, asked.at); // (1.17) a repeating one moves its hour too
+      this.reminders.edit(match.id, patch);
       return { line: reminderText.edited(clock(asked.at, this.brain.lang)), face: 'smug' };
     }
     if (asked.kind === 'remind') {
       if (!asked.at) {
-        this.waitingWhen = { text: asked.text, until: Date.now() + 3 * 60 * 1000 }; // her answer asks when
+        this.waitingWhen = { text: asked.text, rep: asked.rep, insist: asked.insist, until: Date.now() + 3 * 60 * 1000 }; // her answer asks when
         return null;
       }
       this.waitingWhen = null;
-      const r = this.reminders.add(asked.at, asked.text); // set before her answer is asked for: she knows
+      const r = this.reminders.add(asked.at, asked.text, { ...(asked.rep ? { rep: asked.rep } : {}), ...(asked.insist ? { insist: asked.insist } : {}) }); // set before her answer is asked for: she knows
       const tr = this.brain.t.remind;
+      if (r.rep || r.insist) return { line: setLine(r, this.brain.lang, (ms) => clock(ms, this.brain.lang)), face: 'smug', reminder: r.id }; // (1.17)
       return { line: fmt(r.text ? tr.set : tr.setBare, { time: clock(r.at, this.brain.lang), text: r.text }), face: 'smug', reminder: r.id };
     }
     if (asked.kind === 'name') {
@@ -1086,7 +1104,7 @@ export class Chat {
       lines.push(`You can also close an app that's open, only when they ask you to: end your answer with [[close: NAME]], NAME being the exact name from this list (the part before the parentheses). They get a button to confirm it. Apps open right now: ${open}.`);
     }
     if (this.reminders) {
-      lines.push('You keep reminders for the user: when they ask you to remind them of something at a given time, your system sets it from their message as they send it (a line under your answer shows it). Just confirm it in a few words, in character, and never say you can\'t. If they didn\'t say when, ask them when.');
+      lines.push('You keep reminders for the user: when they ask you to remind them of something at a given time, your system sets it from their message as they send it (a line under your answer shows it). Just confirm it in a few words, in character, and never say you can\'t. If they didn\'t say when, ask them when. Your system also repeats them (every day, some weekdays, every N hours) and insists on one until the user says they did it; you never give medical advice or change a dose, even for medicines: you only remind.');
       const soon = this.reminders.upcoming.slice(0, 6);
       if (soon.length) lines.push(`Reminders you're keeping for them: ${soon.map((r) => `${clock(r.at, this.brain.lang)}${r.text ? ` (${r.text})` : ''}`).join('; ')}.`);
     }

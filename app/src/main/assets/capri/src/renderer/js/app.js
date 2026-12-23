@@ -11,6 +11,7 @@ import { Setup } from './setup.js';
 import { Custom } from './custom.js';
 import { Bond, Jealousy } from './bond.js';
 import { Reminders, clock } from './reminders.js';
+import { words as remindWords, nagLine, gaveUpLine } from '../../../../android/reminders-plus-core.js'; // (1.17)
 import { Spontaneous } from './spontaneous.js';
 import { Look } from './look.js';
 import { Pc } from './pc.js';
@@ -264,6 +265,9 @@ async function boot() {
   brain.onRival = (key) => jealousy.onRivalEvent(key);
   const reminders = new Reminders({ host, list: config.reminders || [] });
   let selectedSnoozeMinutes = snoozeMinutes(config.snoozeMinutes);
+  let remindQuiet = config.remindQuiet === 'always' ? 'always' : 'wait'; // (1.17) insist while she sleeps? the person chooses (menu)
+  reminders.isQuiet = () => Boolean(window.dev?.quietNow ? window.dev.quietNow() : window.dev?.focus?.on?.());
+  reminders.quietPolicy = () => remindQuiet;
   chat.reminders = reminders;
   chat.onMessage = () => bond.add('chat', 2);
   // looking at your screen (look.js): when you ask, or now and then if you turned it on
@@ -403,16 +407,22 @@ async function boot() {
   // you say it's done or ask for ten more minutes. One that came due while she was off, she brings
   // up when she's back. Talking with her, it comes in the chat.
   const startedAt = Date.now();
+  let remindNow = null; // the one on screen right now: { id, finish }
   const remind = async (r) => {
     const t = brain.t.remind;
+    const w = remindWords(brain.lang);
     const time = clock(r.at, brain.lang);
-    const missed = r.at < startedAt - 60000;
-    const line = missed
-      ? fmt(r.text ? t.missed : t.missedBare, { text: r.text, time })
-      : fmt(pick(r.text ? t.now : t.nowBare), { text: r.text });
+    const missed = r.at < startedAt - 60000 && !(r.nags > 0);
+    const nagging = r.nags > 0;
+    const line = nagging
+      ? nagLine(r, brain.lang, pick)
+      : missed
+        ? fmt(r.text ? t.missed : t.missedBare, { text: r.text, time })
+        : fmt(pick(r.text ? t.now : t.nowBare), { text: r.text });
     let answered = false;
     const onAction = (id) => {
       answered = true;
+      remindNow = null;
       if (id === 'snooze') {
         const minutes = selectedSnoozeMinutes;
         reminders.snooze(r.id, minutes * 60 * 1000);
@@ -422,20 +432,27 @@ async function boot() {
         else panel.say({ kind: 'info', face: 'smug', line: snoozed, hold: 2500 });
         return;
       }
-      reminders.remove(r.id);
+      // (1.17) «ya lo hice» ends the insisting; a repeating one sets its next round
+      const stop = id === 'stop';
+      if (stop) reminders.stopInsisting(r.id);
+      else reminders.done(r.id);
       bond.add('remind', 2);
       panel.setActions([]);
-      if (chat.open) chat.interject(pick(t.doneLine), [], null);
-      else panel.say({ kind: 'info', face: 'smug', line: pick(t.doneLine), hold: 2500 });
+      const said = stop ? w.stopped : pick(t.doneLine);
+      if (chat.open) chat.interject(said, [], null);
+      else panel.say({ kind: 'info', face: 'smug', line: said, hold: 2500 });
     };
     const snoozeLabel = String(t.snooze).replace(/10/g, String(selectedSnoozeMinutes));
-    const actions = [{ id: 'done', label: t.done, primary: true }, { id: 'snooze', label: snoozeLabel }];
+    const actions = [{ id: 'done', label: r.insist ? w.noInsist : t.done, primary: true }, { id: 'snooze', label: snoozeLabel }];
+    if (r.insist) actions.push({ id: 'stop', label: w.stopBtn });
+    // «ya lo hice» said out loud or typed (chat.js): the prompt goes away
+    remindNow = { id: r.id, finish: () => { answered = true; remindNow = null; panel.setActions([]); } };
     voice.play('remind');
     for (let i = 0; chat.open && chat.turn && i < 60; i++) await wait(500); // her answer first
     if (chat.open && chat.interject(line, actions, onAction)) {
-      // read in the chat: closed (or talked over) without a button, it counts as seen
+      // read in the chat: closed (or talked over) without a button, it counts as seen (and an insisting one tries again)
       while (!answered && chat.open) await wait(1000);
-      if (!answered) reminders.remove(r.id);
+      if (!answered) { remindNow = null; reminders.unanswered(r.id); }
       return;
     }
     if (capri.stowed) {
@@ -448,15 +465,23 @@ async function boot() {
     capri.perform('hop');
     const shownAt = performance.now();
     const shown = panel.say({
-      kind: 'remind', face: 'look', line, quote: missed ? '' : fmt(t.asked, { time }), actions, onAction, hold: null,
-      // closed without an answer: seen, if it was up long enough to read; else back in a couple of minutes
+      kind: 'remind', face: 'look', line, quote: missed || nagging ? '' : fmt(t.asked, { time }), actions, onAction, hold: null,
+      // closed without an answer: seen, if it was up long enough to read (it insists, if it was asked to); else back in a couple of minutes
       onLeave: () => {
         if (answered) return;
-        if (performance.now() - shownAt > 2500) reminders.remove(r.id);
+        remindNow = null;
+        if (performance.now() - shownAt > 2500) reminders.unanswered(r.id);
         else reminders.snooze(r.id, 2 * 60 * 1000);
       },
     });
-    if (!shown) reminders.snooze(r.id, 60 * 1000); // something more important on: in a minute
+    if (!shown) { remindNow = null; reminders.snooze(r.id, 60 * 1000); } // something more important on: in a minute
+  };
+  // she stopped insisting (its limit): she says so once, and when it comes back if it repeats
+  reminders.onGaveUp = (r, nextAt) => {
+    const next = nextAt ? `${clock(nextAt, brain.lang)}` : '';
+    const line = gaveUpLine(r, brain.lang, next);
+    if (chat.open) chat.interject(line, [], null);
+    else panel.say({ kind: 'info', face: 'aside', line, hold: 5000 });
   };
   reminders.onDue = (r) => remind(r).catch((err) => {
     console.error('[capri] reminder', err);
@@ -549,7 +574,7 @@ async function boot() {
   // what's in here, for --dev scripts (debug route `eval`)
   let runtimeConfig = { ...config };
   const spontaneous = new Spontaneous({ cfg: () => runtimeConfig, chat, panel, brain, quiet: () => Boolean(window.dev?.focus?.on()) });
-  window.dev = { capri, brain, panel, chat, guide, fx, voice, bond, jealousy, reminders, spontaneous, look, pc, setup, chip, mask, screens: () => screens };
+  window.dev = { capri, brain, panel, chat, guide, fx, voice, bond, jealousy, reminders, spontaneous, look, pc, setup, chip, mask, screens: () => screens, remindDone: (id) => { if (remindNow?.id === id) remindNow.finish(); } };
 
   host.onClaudeEvent((evt) => brain.handle(evt));
   host.onWindows((data) => {
@@ -649,6 +674,8 @@ async function boot() {
     pc.enabled = cfg.pcReact !== false;
     wantsOut = cfg.visible !== false;
     reminders.sync(cfg.reminders); // one may have been cancelled from her menu
+    if (Array.isArray(cfg.habitsDone) && cfg.habitsDone.length) window.dev?.habits?.drain(cfg.habitsDone, () => host.setConfig({ habitsDone: [] })); // (1.17) «Ya lo hice» from the notification counts the habit once
+    remindQuiet = cfg.remindQuiet === 'always' ? 'always' : 'wait';
     selectedSnoozeMinutes = snoozeMinutes(cfg.snoozeMinutes);
     capri.wander = cfg.wander;
     capri.possessWindows = cfg.possess;
@@ -862,8 +889,11 @@ async function boot() {
     });
   }
   const hooks = await host.hooksStatus();
-  // her welcome: the first time, or while she's meant to watch Claude Code and isn't plugged into it
-  if (!config.welcomed || (config.claude && !hooks.installed)) guide.welcome();
+  // her welcome: only the first time. (1.17.0) Not again just because Claude Code isn't connected (her menu connects it any time),
+  // and never to someone who is already using her: a name, a linked Claude or a finished first run count as having met her
+  const met = config.welcomed || config.linked || Boolean(config.userName);
+  if (met && !config.welcomed) host.setConfig({ welcomed: true });
+  if (!met) guide.welcome();
   else panel.say({ kind: 'info', line: brain.onlineLine(), hold: 4000 });
 
   // In the evening, after a real day's work, she brings you her report card once, on her own,

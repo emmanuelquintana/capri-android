@@ -1,5 +1,6 @@
 package io.github.emmanuelquintana.capri
 
+import io.github.emmanuelquintana.capri.ears2.Ears2
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -95,8 +96,7 @@ class Ears(private val service: CapriService) {
                     if (MicGuard.blockingMode(mode)) {
                         Diag.add("I", "ears: a call started, the mic is let go")
                         passive.stop()
-                        recognizer?.let { r -> runCatching { r.cancel() } }
-                        listening = false
+                        disposePlatform()
                         if (wanted) status = "busy"
                     } else if (wanted && !speaking) next(1500)
                 }
@@ -110,7 +110,7 @@ class Ears(private val service: CapriService) {
         if (conversation && text.isNotEmpty()) conversationAt = android.os.SystemClock.elapsedRealtime()
         // (it stopped working: the old way from now on)
         if (text.isEmpty()) { if (wanted && !speaking) next(300); return }
-        if (!wanted) return
+        if (!wanted || held || !requested(service)) return
         if (speaking) {
             // Without the platform's effect, fall back to listening after her voice finishes.
             if (!ConversationEcho.mayInterrupt(conversation, passive.echoCancellation,
@@ -282,8 +282,40 @@ class Ears(private val service: CapriService) {
 
     /** (1.12.0) The mic lent to something else for a moment (a song she listens to): her ears step aside. */
     @Volatile var held = false
-    /** (1.13.0) GPT Live uses the mic: her ears rest until it ends. */
-    fun hold(on: Boolean) { held = on; update() }
+        private set
+    @Volatile private var handoff = java.util.concurrent.CountDownLatch(0)
+
+    /** The recorder for a song and the explicit realtime session share a single lease. */
+    @Synchronized fun reserveMic(): Boolean {
+        if (held || !allowed(service) || MicGuard.busy(service)) return false
+        val ready = java.util.concurrent.CountDownLatch(1)
+        handoff = ready
+        held = true
+        Handler(Looper.getMainLooper()).post {
+            if (held && handoff === ready && CapriService.current === service) {
+                disposePlatform()
+                passive.stop()
+                service.voiceChanged()
+                ready.countDown()
+            }
+        }
+        return true
+    }
+
+    /** Only on a worker thread. The AudioRecord must actually be released before reopening. */
+    fun awaitMic(): Boolean {
+        if (!handoff.await(1500, java.util.concurrent.TimeUnit.MILLISECONDS)) return false
+        val deadline = android.os.SystemClock.elapsedRealtime() + 1200
+        while (!passive.idle() && android.os.SystemClock.elapsedRealtime() < deadline) Thread.sleep(20)
+        return held && passive.idle() && CapriService.current === service && allowed(service) && !MicGuard.busy(service)
+    }
+
+    @Synchronized fun returnMic() {
+        held = false
+        Handler(Looper.getMainLooper()).post {
+            if (CapriService.current === service) service.voiceChanged()
+        }
+    }
 
     /**
      * (1.12.0) "¿Qué canción es esta?": [seconds] of what the mic hears, as a WAV (16 kHz mono) in base64, her ears
@@ -291,16 +323,16 @@ class Ears(private val service: CapriService) {
      */
     @android.annotation.SuppressLint("MissingPermission")
     fun record(seconds: Int): String? {
-        if (!allowed(service)) return null
-        held = true
-        update()
+        if (!reserveMic()) return null
+        var recorder: android.media.AudioRecord? = null
         try {
-            Thread.sleep(500) // (her recognizer lets go of the mic)
+            if (!awaitMic()) return null
             val rate = 16_000
             val min = android.media.AudioRecord.getMinBufferSize(rate, android.media.AudioFormat.CHANNEL_IN_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT)
             val mic = android.media.AudioRecord(android.media.MediaRecorder.AudioSource.MIC, rate, android.media.AudioFormat.CHANNEL_IN_MONO,
                 android.media.AudioFormat.ENCODING_PCM_16BIT, maxOf(min, rate))
-            if (mic.state != android.media.AudioRecord.STATE_INITIALIZED) { mic.release(); return null }
+            recorder = mic
+            if (mic.state != android.media.AudioRecord.STATE_INITIALIZED) return null
             AudioRoutes.preferHeadset(service, mic)
             val pcm = java.io.ByteArrayOutputStream()
             val buf = ByteArray(rate / 5)
@@ -308,12 +340,9 @@ class Ears(private val service: CapriService) {
             val end = System.currentTimeMillis() + seconds * 1000L
             while (System.currentTimeMillis() < end) {
                 val n = mic.read(buf, 0, buf.size)
-                if (n < 0) break
+                if (n <= 0 || MicGuard.busy(service) || CapriService.current !== service) return null
                 pcm.write(buf, 0, n)
             }
-            runCatching { mic.stop() }
-            mic.release()
-            AudioRoutes.closeHeadsetLink(service)
             val data = pcm.toByteArray()
             val head = java.nio.ByteBuffer.allocate(44).order(java.nio.ByteOrder.LITTLE_ENDIAN).apply {
                 put("RIFF".toByteArray()); putInt(36 + data.size); put("WAVE".toByteArray())
@@ -325,33 +354,40 @@ class Ears(private val service: CapriService) {
             Diag.add("W", "song: mic ${e.message}")
             return null
         } finally {
-            held = false
-            update()
+            runCatching { recorder?.stop() }
+            runCatching { recorder?.release() }
+            if (recorder != null) runCatching { AudioRoutes.closeHeadsetLink(service) }
+            returnMic()
         }
     }
 
     /** Switched on or off, the screen on or off, the mic allowed or not: listening or not. */
     /** (1.12.0) Her passive ears again from scratch (only your voice was turned on or off). */
     fun restartPassive() = main.post {
-        if (!passive.on) return@post
-        passive.release()
+        if (!wanted) { update(); return@post }
+        // A model can finish while the platform recognizer is running or no engine is ready.
+        disposePlatform()
+        passive.stop()
         main.removeCallbacks(go)
         main.postDelayed(go, 800)
     }
 
     fun update() = main.post {
+        if (CapriService.current !== service) return@post
         val pm = service.getSystemService(PowerManager::class.java)!!
         // The always-listening fallback must never send environmental audio to a network provider.
-        val platformRecognizer = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-            runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(service) }.getOrDefault(false)
-        val offlineRecognizer = !passive.broken && WakeWord.Models.installed(service, language().substringBefore('-'))
+        val platformRecognizer = hasPlatformEngine(service) && !VoiceId.enabled(service)
+        val lang = language().substringBefore('-')
+        val neural = Ears2.wanted(service) && Ears2.langSupported(lang)
+        val offlineRecognizer = (neural && Ears2.ready(service, lang)) ||
+            (!passive.broken && WakeWord.Models.installed(service, lang))
         // (el teléfono muy caliente, o con poca batería y sin cargar: los oídos pasivos descansan; con calor moderado siguen)
         val cs = CapriService.current
         val rest = (cs?.thermal ?: 0) >= PowerManager.THERMAL_STATUS_SEVERE ||
             ((cs?.batteryPercent ?: -1) in 0..15 && cs?.batteryCharging == false)
-        val should = enabled(service) && allowed(service) && pm.isInteractive && (platformRecognizer || offlineRecognizer || !passive.broken) && !CapriService.gamer && !CapriService.saving && !held && !rest
+        val should = requested(service) && allowed(service) && pm.isInteractive && (platformRecognizer || neural || !passive.broken) && !CapriService.gamer && !CapriService.saving && !held && !rest
         status = when {
-            !enabled(service) -> ""
+            !requested(service) -> ""
             !allowed(service) -> "nomic"
             !platformRecognizer && !offlineRecognizer -> if (passive.broken) "norecognizer" else "needmodel"
             !pm.isInteractive -> "screenoff"
@@ -359,6 +395,9 @@ class Ears(private val service: CapriService) {
             CapriService.saving -> "saver"
             rest -> "" // (sin texto: ni escucha ni dice por qué)
             else -> status
+        }
+        if (conversation && (!pm.isInteractive || !allowed(service) || rest || CapriService.gamer || CapriService.saving)) {
+            setConversation(service, false)
         }
         if (should == wanted) return@post
         wanted = should
@@ -372,13 +411,21 @@ class Ears(private val service: CapriService) {
         } else stop()
     }
 
+    private fun disposePlatform() {
+        val old = recognizer
+        recognizer = null
+        listening = false
+        main.removeCallbacks(mediaCheck)
+        old?.let { runCatching { it.cancel() }; runCatching { it.destroy() } }
+        unhush()
+    }
+
     private fun stop() {
+        awakeUntil = 0L
         main.removeCallbacksAndMessages(null)
         passive.release()
-        listening = false
-        recognizer?.let { runCatching { it.cancel() }; runCatching { it.destroy() } }
-        recognizer = null
-        unhush()
+        disposePlatform()
+        if (conversation) main.postDelayed(conversationIdle, 20_000)
     }
 
     fun destroy() {
@@ -387,6 +434,7 @@ class Ears(private val service: CapriService) {
         watchDevices(false)
         wanted = false
         conversation = false
+        dictating = false
         stop()
         stopVoice()
         tts?.shutdown()
@@ -413,6 +461,8 @@ class Ears(private val service: CapriService) {
         conversationAt = android.os.SystemClock.elapsedRealtime()
         main.removeCallbacks(conversationIdle)
         if (conversation) main.postDelayed(conversationIdle, 20_000)
+        awakeUntil = 0L
+        disposePlatform()
         passive.stop()
         if (wanted && !speaking) next(300)
     }
@@ -425,7 +475,7 @@ class Ears(private val service: CapriService) {
     private val go = Runnable { start() }
 
     private fun start() {
-        if (!wanted || speaking || listening) return
+        if (!wanted || speaking || listening || held || !requested(service)) return
         // a call, a voice note, another app recording: the mic is theirs
         val audio = service.getSystemService(AudioManager::class.java)!!
         if (audio.mode != AudioManager.MODE_NORMAL || MicGuard.busy(service) || (!passive.on && passive.othersNeedMic())) {
@@ -436,6 +486,7 @@ class Ears(private val service: CapriService) {
         // (1.12.0) her passive ears, when their model is here: her name and what you say after it (they don't take
         // the sound from a video or a song either: they listen while it plays)
         val base = language().substringBefore('-')
+        if (!passive.on && !passive.idle()) return next(150)
         if (passive.start(base)) {
             status = "listening"
             return
@@ -444,7 +495,8 @@ class Ears(private val service: CapriService) {
         // (1.12.0) and on any network when the phone's own recognizer keeps failing here: her passive ears are the sure way
         if (!passive.broken) WakeWord.Models.fetch(service, base, anyNetwork = failures >= 3 || segmented == false || !onDeviceOk() || service.getSystemService(AudioManager::class.java)?.isMusicActive == true) { if (it == null && wanted && !speaking && !listening) { passive.stop(); next(500) } }
         if (!passive.idle()) return next(150) // (the recognizer only once her passive ears let go of the mic: else "error 5")
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(service) }.getOrDefault(false)) {
+        // The platform recognizer cannot supply speaker embeddings.
+        if (VoiceId.enabled(service) || !hasPlatformEngine(service)) {
             status = if (passive.broken) "norecognizer" else "needmodel"
             return next(30_000)
         }
@@ -454,10 +506,12 @@ class Ears(private val service: CapriService) {
             status = "media"
             return next(700) // (1.9.0: was 3 s, so after you paused a video she was deaf for up to 3 s)
         }
-        val r = recognizer ?: create().also { recognizer = it }
+        val r = recognizer ?: runCatching { create() }.getOrNull()?.also { recognizer = it }
+            ?: return next(5000)
         val lang = language()
         // how you talk (the app's Settings › Her ears): a slow talker gets longer pauses
-        val pause = when (Store(service).configString("voicePace")) { "slow" -> 2600L; "fast" -> 1000L; else -> 1500L }
+        // (1.17, «Dictar y pulir») dictating: she waits much longer, so thinking out loud never cuts the message in half
+        val pause = if (dictating) 4500L else when (Store(service).configString("voicePace")) { "slow" -> 2600L; "fast" -> 1000L; else -> 1500L }
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .apply { if (langStep < 3) putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (langStep >= 2) lang.substringBefore('-') else lang) }
@@ -549,7 +603,9 @@ class Ears(private val service: CapriService) {
         // it could upload audio before any wake word was detected.
         val r = SpeechRecognizer.createOnDeviceSpeechRecognizer(service)
         r.setRecognitionListener(object : RecognitionListener {
+            private fun current() = recognizer === r && listening && wanted && !held && !speaking && requested(service)
             override fun onResults(results: Bundle?) {
+                if (!current()) return
                 listening = false
                 failures = 0
                 permMiss = 0
@@ -557,42 +613,49 @@ class Ears(private val service: CapriService) {
                 hush(800) // (her closing beep; the next session starts before it ends)
                 val words = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty()
                 ended(words.isNotEmpty())
-                heard(words, results?.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES))
+                if (segments == 0 && words.any { it.isNotBlank() }) heard(words, results?.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES))
                 next(150)
             }
             // a long session: each thing said, as it ends, and she keeps listening
             override fun onSegmentResults(segmentResults: Bundle) {
-                segments++
+                if (!current()) return
                 failures = 0
                 val words = segmentResults.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty()
-                if (words.any { it.isNotBlank() }) heard(words, segmentResults.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES))
+                if (words.any { it.isNotBlank() }) {
+                    segments++
+                    heard(words, segmentResults.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES))
+                }
                 peak = NO_RMS
                 if (status != "heard" && status != "moved" && status != "other" && status != "far") status = "listening"
             }
             override fun onEndOfSegmentedSession() {
+                if (!current()) return
                 listening = false
                 hush(800)
                 ended(true)
                 next(150)
             }
             override fun onError(error: Int) {
+                if (!current()) return
                 listening = false
                 hush(800)
                 failed(error)
             }
             override fun onReadyForSpeech(params: Bundle?) {
+                if (!current()) return
                 status = "listening"
                 // the mic is open, its beep played: a long session gives your sounds back now
                 if (longNow) hush(400)
             }
             // you started or stopped talking: her sign that she's listening (hearing.js), only
             // shown right after her name
-            override fun onBeginningOfSpeech() = speech(true)
+            override fun onBeginningOfSpeech() { if (current()) speech(true) }
             override fun onRmsChanged(rmsdB: Float) {
+                if (!current()) return
                 if (rmsdB > peak) peak = rmsdB
             }
             override fun onBufferReceived(buffer: ByteArray?) {}
-            override fun onEndOfSpeech() = speech(false)
+            override fun onEndOfSpeech() { if (current()) speech(false) }
             override fun onPartialResults(partialResults: Bundle?) {}
             override fun onEvent(eventType: Int, params: Bundle?) {}
         })
@@ -703,6 +766,8 @@ class Ears(private val service: CapriService) {
     }
 
     private fun heard(options: List<String>, scores: FloatArray? = null) {
+        if (options.none { it.isNotBlank() } || held || !wanted || !requested(service)) return
+        if (conversation) conversationAt = android.os.SystemClock.elapsedRealtime()
         val now = System.currentTimeMillis()
         val plain = options.map { plain(it) }
         // her noise filter (the app's Settings › Her ears): stricter, she only answers to her name
@@ -759,8 +824,13 @@ class Ears(private val service: CapriService) {
         // just her name: what you say in the next few seconds is for her too
         awakeUntil = if (rest.isEmpty() && named != null) now + 10_000 else 0L
         // (1.14.0) all the recognizer's guesses, not only the first: her page picks the one that is a command
-        val guesses = org.json.JSONArray().apply { options.take(5).forEach { put(it) } }
-        service.overlay?.emit("capri:heard", JSONObject().put("text", text).put("alts", guesses).toString())
+        val guesses = org.json.JSONArray()
+        if (rest.isNotEmpty()) options.indices.filter { i ->
+            clear(i) && (named == null || (NAME.containsMatchIn(plain[i]) && (filter == "normal" || first(plain[i]))))
+        }.take(5).forEach { guesses.put(options[it]) }
+        val event = JSONObject().put("text", text).put("alts", guesses)
+            .put("live", conversation).put("conv", Conversations.active(service))
+        service.overlay?.emit("capri:heard", event.toString())
     }
 
     // (1.11.0) Capri Voice V8 (CapriVoice.kt): one voice at a time, her recorded phrase when there's one for
@@ -1203,7 +1273,7 @@ class Ears(private val service: CapriService) {
     }
 
     private fun language(): String {
-        val lang = Store(service).configString("lang")?.takeIf { it != "auto" } ?: Locale.getDefault().language
+        val lang = Lang.get(service).takeIf { it != "auto" } ?: Locale.getDefault().language
         return when (lang.substringBefore('-')) {
             "es" -> accent("es-MX")
             "en" -> accent("en-US")
@@ -1293,9 +1363,40 @@ class Ears(private val service: CapriService) {
         @Volatile var conversation = false
             private set
         fun setConversation(context: Context, on: Boolean) {
-            conversation = on && enabled(context) && allowed(context) && CapriService.running
-            CapriService.current?.ears?.conversationChanged()
+            val svc = CapriService.current
+            val active = on && allowed(context) && svc?.ears?.held == false && !GptLive.running &&
+                !CapriService.gamer && !CapriService.saving && !MicGuard.busy(context)
+            if (conversation == active) return
+            conversation = active
+            if (!active) { dictating = false; dictatingOwnsConversation = false } // (the conversation ended: so did the dictation's mic)
+            svc?.ears?.conversationChanged()
+            svc?.voiceChanged()
         }
+
+        fun requested(context: Context) = conversation || enabled(context)
+
+        /**
+         * (1.17, «Dictar y pulir») The live conversation used to take a long message: longer pauses, and her page (dictate.js)
+         * keeps what is heard to itself: no commands, no chat, no memory. Only a person's own tap or request starts it.
+         */
+        @Volatile var dictating = false
+            private set
+        private var dictatingOwnsConversation = false
+        fun setDictating(context: Context, on: Boolean): Boolean {
+            if (on) {
+                if (conversation && !dictating) return false // a live call is on: the mic is already that conversation's
+                dictating = true
+                if (!conversation) { setConversation(context, true); dictatingOwnsConversation = conversation }
+                if (!conversation) dictating = false
+                return dictating
+            }
+            dictating = false
+            if (dictatingOwnsConversation) { dictatingOwnsConversation = false; setConversation(context, false) }
+            return false
+        }
+
+        fun hasPlatformEngine(context: Context) = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)
 
         private const val PREF = "voice"
 
@@ -1304,7 +1405,7 @@ class Ears(private val service: CapriService) {
         fun allowed(context: Context) = context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
         fun setEnabled(context: Context, on: Boolean) {
-            if (!on) conversation = false
+            if (!on && conversation) setConversation(context, false)
             context.getSharedPreferences("app", Context.MODE_PRIVATE).edit().putBoolean(PREF, on).apply()
             CapriService.current?.voiceChanged()
         }

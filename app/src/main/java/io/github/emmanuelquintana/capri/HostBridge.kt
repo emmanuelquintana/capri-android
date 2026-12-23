@@ -23,13 +23,16 @@ class HostBridge(private val service: CapriService) {
     // session (several seconds) and Home Assistant waits on the network: on their own thread, so her settings, memory,
     // keys and chat answers never queue behind them
     private val media = Executors.newSingleThreadExecutor(Threads.factory)
+    private val reading = Executors.newSingleThreadExecutor(Threads.factory) // (1.17.0) links and voice notes (page.js, note.js)
 
     @JavascriptInterface
     fun invoke(id: String, method: String, argsJson: String) {
         // (1.14.0) a recording (up to a minute) and her eyes wait on the slow thread: the others don't queue behind them
         val lane = when {
-            method.startsWith("look:") || method == "audio:record" -> slow
-            method.startsWith("music:") || method == "home:request" -> media
+            method.startsWith("look:") || method == "audio:record" || method == "doctor:fish" -> slow
+            // (1.17.0) a page being read and a voice note being written down take their time: on their own thread too
+            method.startsWith("voicenote:") || method == "page:read" -> reading
+            method.startsWith("music:") || method == "home:request" || method.startsWith("link:") -> media
             else -> worker
         }
         lane.execute {
@@ -54,6 +57,13 @@ class HostBridge(private val service: CapriService) {
     fun fetchAbort(id: String) = fetch.abort(id)
 
     /** Modo ligero (Perf.kt), asked by her page as it starts (compat.js), before it draws anything. */
+    /** (1.17) The app lock (AppLock.kt): her page asks, at each thing she'd say that hands something of yours over. */
+    @JavascriptInterface
+    fun locked(): Boolean = AppLock.isLocked(service)
+
+    @JavascriptInterface
+    fun lockLine(): String = Lang.wrap(service).getString(R.string.lock_voice_line)
+
     @JavascriptInterface
     fun lite(): Boolean = Perf.lite(service)
 
@@ -77,6 +87,23 @@ class HostBridge(private val service: CapriService) {
         return text.trim()
     }
 
+    /** (1.17, «Dictar y pulir») The polished message on the clipboard, only when you tap Copy or say «copia». */
+    private fun clipboardWrite(text: String): Boolean {
+        if (text.isBlank() || text.length > 20_000) return false
+        val latch = java.util.concurrent.CountDownLatch(1)
+        var ok = false
+        android.os.Handler(service.mainLooper).post {
+            runCatching {
+                service.getSystemService(android.content.ClipboardManager::class.java)
+                    ?.setPrimaryClip(android.content.ClipData.newPlainText("Capri", text))
+                ok = true
+            }.onFailure { log.add("W", "clipboard: ${it.message}") }
+            latch.countDown()
+        }
+        latch.await(3, java.util.concurrent.TimeUnit.SECONDS)
+        return ok
+    }
+
     private fun handle(method: String, args: Any?): Any? = when (method) {
         // her settings and her memory (config.js, main.js)
         // (1.12.2, Emma: "de la nada seleccionó el inglés") her language is always the app's (Ajustes › Idioma):
@@ -98,42 +125,76 @@ class HostBridge(private val service: CapriService) {
         "saver:set" -> service.setSaving(obj(args).optBoolean("on"))
         // (1.10.0) she uses your phone for you, if you turned it on (ControlService.kt)
         "control:state" -> ControlService.instance != null
+        "pilot:state" -> BuildConfig.PILOT // (1.17.0) Pilot exists only in the APK, never in the Play build
         "control:do" -> obj(args).let { a ->
             val svc = ControlService.instance
-            if (svc == null) false else { svc.act(a.optString("what"), a.optString("text")); true }
+            // (1.17, «Responder correos») mail = true: the Send of a mail app (ControlService.sendMessage), never another app's
+            if (svc == null) false else { svc.act(a.optString("what"), a.optString("text"), a.optBoolean("mail")); true }
         }
         "control:settings" -> runCatching {
             service.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess
-        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro") PageActivity.open(service, it) }
+        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "places" || it == "habits" || it == "lists" || it == "bills" || it == "calendar") PageActivity.open(service, it) }
         // (1.11.0) her sleep mode (Sleep.kt): "Capri, modo sueño / despiértame a las 7", and its state
         "sleep:start" -> Sleep.start(service, obj(args).optLong("alarm", 0L)).let { true }
         "sleep:stop" -> Sleep.stop(service) ?: JSONObject.NULL
         "sleep:state" -> JSONObject().put("on", Sleep.on(service)).put("start", Sleep.startedAt(service)).put("alarm", Sleep.alarmAt(service)).put("times", Sleep.wakes(service).length())
         // (Agenda.kt) a focus block of your activities runs now (or is programmed): she keeps quiet (focus.js, "focus:set" follows)
         "focus:state" -> JSONObject().put("on", Agenda.focusing(service))
+        // (1.17) what on your calendar just ended, for her follow-up questions (initiative.js); empty without the calendar switch
+        "agenda:recent" -> Agenda.recentEvents(service)
+        // (1.17.0) Mi agenda y «qué tengo mañana»: el calendario del teléfono entre dos horas, solo para leer (calendar.js)
+        "calendar:between" -> obj(args).let { Agenda.eventsBetween(service, it.optLong("from"), it.optLong("to")) }
+        "calendar:state" -> JSONObject().put("on", Agenda.calendarOn(service))
         // (Zen.kt) "Capri, modo zen / modo concentración / focus mode": her focus mode, by a time or until it's turned off
         "zen:start" -> Zen.start(service, obj(args).optInt("minutes", 0)).let { true }
         "zen:stop" -> Zen.stop(service) ?: JSONObject.NULL
         "zen:state" -> JSONObject().put("on", Zen.on(service)).put("until", Zen.until(service))
         "neuro:add" -> Neuro.add(service, obj(args)) // (1.11.0) a braindance she recorded for you (neuro.js)
+        "appchat:spoken" -> AppChat.spoken(obj(args))
         "appchat:reply" -> AppChat.deliver(obj(args)) // (1.11.0) her answer for the app's Chat tab
         "appchat:partial" -> AppChat.partial(obj(args)) // (1.11.8) her answer as her AI writes it
-        "chatlog:add" -> obj(args).let { ChatLog.add(service, it.optString("q"), it.optString("a"), it.optLong("at", System.currentTimeMillis()), it.optString("c")) }
+        "chatlog:add" -> obj(args).let { ChatLog.add(service, it.optString("q"), it.optString("a"), it.optLong("at", System.currentTimeMillis()), it.optString("c"), it.optBoolean("p", false)) }
         // (1.16.0) Tu recap: a counter her page saw happen (voice commands, pats, songs); only the known ones (Recap.COUNTERS)
         "recap:bump" -> obj(args).let { Recap.count(service, it.optString("k")) }
+        // (1.17.0) your fixed payments (bills.js) mirrored for her warnings with the app closed (Bills.kt, Agenda.kt)
+        "bills:sync" -> Bills.sync(service, obj(args).optJSONArray("list")?.toString() ?: "[]")
         // (1.16.0) several conversations (Conversations.kt): which one is open and which exist, read by her page at start
         "conv:state" -> Conversations.state(service)
+        // (1.17.0) «Capri, manda esto a mi compu»: pair, send, ask the PC for what it has for you, look for it on the Wi-Fi (Link.kt)
+        "link:state" -> Link.state(service)
+        "link:pair" -> JSONObject().put("name", Link.pair(service, obj(args).optString("code")))
+        "link:send" -> obj(args).let { a ->
+            val text = a.optString("text").trim()
+            val kind = if ((text.startsWith("http://") || text.startsWith("https://")) && text.none { it.isWhitespace() }) "link" else "text"
+            JSONObject().put("name", Link.send(service, kind, "", text.toByteArray()))
+        }
+        "link:forget" -> Link.unpair(service).let { true }
+        "link:ping" -> JSONObject().put("found", Link.ping(service))
+        "link:pull" -> JSONObject().put("got", Link.pull(service, force = true))
         "keys:seal" -> store.seal(obj(args).optString("value"))
         "keys:open" -> store.open(obj(args).optString("value"))
         // "Pegar" for her key box: what you copied (Android lets her read it while you type in her panel)
         "clipboard:read" -> clipboard()
+        "clipboard:write" -> clipboardWrite(obj(args).optString("text"))
         "device:info" -> actions.deviceInfo()
+        // (1.17.0) «Capri, revísate»: what she sees in herself (Doctor.kt), and one small fix from a closed list
+        "doctor:facts" -> Doctor.facts(service)
+        "doctor:fish" -> Doctor.fish(service) // (1.17.0) «prueba mi configuración»: your Fish key tried with one word
+        "selftest:result" -> Doctor.deliver(obj(args)).let { true }
+        "doctor:fix" -> Doctor.fix(service, obj(args).optString("id"))
 
         // her window
         "overlay:ready" -> { service.overlay?.ready(); service.onPageReady() }
         "overlay:alive" -> service.overlay?.alive()
         "share:take" -> ShareActivity.take() ?: JSONObject.NULL
+        // (1.17.0) «Resume este enlace» (PageReader.kt: public pages only) and «resume esta nota de voz» (VoiceNote.kt: her ears, then her page asks)
+        "page:read" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else PageReader.read(obj(args).optString("url"))
+        "voicenote:read" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else VoiceNote.read(service, obj(args).optBoolean("rough"))
+        "voicenote:wav" -> VoiceNote.wav()
+        "voicenote:drop" -> VoiceNote.drop()
+        // (1.17.0) «foto del ticket»: the words of a receipt photo, read on the phone (Receipt.kt, receipt.js)
+        "receipt:ocr" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "error") else Receipt.read(obj(args).optString("image"))
         "overlay:restart" -> service.overlay?.restart(obj(args).optString("why", "her page asked"))
         "gpu:lost" -> Perf.gpuLost(service)
         "log" -> log.add(obj(args).optString("level", "E"), obj(args).optString("text"))
@@ -156,6 +217,10 @@ class HostBridge(private val service: CapriService) {
         "voice:packs" -> CapriVoice.catalog(service)
         "voice:torch" -> service.ears?.torch(if (obj(args).isNull("on")) null else obj(args).optBoolean("on")) ?: JSONObject.NULL
         "voice:off" -> Ears.setEnabled(service, false)
+        // (1.17) modo llamada: «llámame» / «cuelga» start and end the live conversation (callmode.js); Ears decides if the mic is free
+        "voice:call" -> { Ears.setConversation(service, obj(args).optBoolean("on")); Ears.conversation }
+        // (1.17) «Dictar y pulir» (dictate.js): the mic open for a long message, her page keeps what it hears to itself
+        "voice:dictate" -> Ears.setDictating(service, obj(args).optBoolean("on"))
         "voice:sound" -> service.ears?.sound()
 
         // her look at your screen (Eyes.kt): one picture, live on or off, how much it changed
@@ -204,6 +269,11 @@ class HostBridge(private val service: CapriService) {
         // (1.14.0) a Minecraft addon Capri made from your chat (minecraft.js): saved to Downloads and opened (Addons.kt)
         "addon:save" -> obj(args).let { a -> Addons.save(service, a.optString("name"), a.optString("b64")) }
         "addon:open" -> obj(args).let { a -> Addons.open(service, a.optString("name")) }
+
+        // (1.17.0) a picture Capri drew or asked an AI for (image.js): kept in the gallery, opened in ibisPaint (ImageFiles.kt)
+        "image:save" -> obj(args).let { a -> ImageFiles.save(service, a.optString("name"), a.optString("b64")) }
+        "image:open" -> obj(args).let { a -> ImageFiles.open(service, a.optString("name"), a.optBoolean("ibis")) }
+        "image:ibis" -> ImageFiles.ibisInstalled(service)
 
         // (1.14.0) "llama a mamá": the contacts (read here, decided in call-core.js) and the dialer (Contacts.kt)
         "contacts:status" -> Contacts.allowed(service)
@@ -263,6 +333,16 @@ class HostBridge(private val service: CapriService) {
             MusicLibrary.command(service, it) || CapriNotifications.instance?.control(it) == true || actions.media(it)
         }
         "media:open" -> CapriNotifications.instance?.openPlayer() ?: false
+        // (1.17) «¿qué me perdí?»: the summary's notices (kept in memory only when you turned it on, never a bank's)
+        "missed:state" -> NoticePolicy(service).let { JSONObject().put("on", it.missed).put("ai", it.missed && it.missedAi).put("allowed", CapriNotifications.allowed(service)) }
+        "missed:get" -> if (NoticePolicy(service).missed) CapriNotifications.instance?.missed(obj(args).optLong("since")) ?: JSONArray() else JSONArray()
+        "missed:clear" -> { CapriNotifications.instance?.clearMissed(); true }
+        // (1.17, «Responder correos») the last mail notices (kept in memory, never a bank's) and the draft in the mail app (Actions.composeMail)
+        "mail:state" -> NoticePolicy(service).let { JSONObject().put("supported", true).put("on", it.mail).put("reply", it.mailReply).put("ai", it.mailReply && it.mailReplyAi).put("allowed", CapriNotifications.allowed(service)).put("control", ControlService.instance != null) }
+        "mail:last" -> if (AppLock.isLocked(service) || !NoticePolicy(service).mailReply) JSONArray() else CapriNotifications.instance?.mailBox() ?: JSONArray()
+        "mail:compose" -> if (AppLock.isLocked(service)) "none" else obj(args).let { a ->
+            actions.composeMail(a.optString("to"), a.optString("subject"), a.optString("body"), a.optString("pkg").takeIf { p -> p.isNotEmpty() && p != "null" })
+        }
         "note:open" -> CapriNotifications.instance?.open(obj(args).optString("key")) ?: false
         "note:reply" -> obj(args).let { a -> CapriNotifications.instance?.reply(a.optString("who"), a.optString("text").take(1000)) } ?: JSONObject.NULL // (1.12.0)
 
@@ -286,5 +366,6 @@ class HostBridge(private val service: CapriService) {
         worker.shutdownNow()
         slow.shutdownNow()
         media.shutdownNow()
+        reading.shutdownNow()
     }
 }

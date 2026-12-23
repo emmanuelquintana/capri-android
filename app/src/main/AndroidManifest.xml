@@ -64,6 +64,8 @@
         <package android:name="com.google.android.apps.youtube.music" />
         <package android:name="com.apple.android.music" />
         <package android:name="com.amazon.mp3" />
+        <!-- (1.17.0) ibisPaint X: a picture Capri made is handed to it (ImageFiles.kt) -->
+        <package android:name="jp.ne.ibis.ibispaintx.app" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
@@ -160,6 +162,26 @@
             android:noHistory="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
+        <!-- (1.17.0) Compartir → Enviar a mi compu: any app's photo, file, link or text to your paired PC (Link.kt). Off until a PC is
+             paired: Link.refreshShareEntry turns it on and off, so with no PC it isn't in the share sheet at all -->
+        <activity
+            android:name=".LinkShareActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:label="@string/link_share_label"
+            android:icon="@mipmap/ic_launcher"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".LinkCopyReceiver"
+            android:exported="false" />
+
         <!-- Compartir → Capri: a picture, a video or a text from any app, to her chat -->
         <activity
             android:name=".ShareActivity"
@@ -188,6 +210,12 @@
         <activity
             android:name=".ClosetActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".UnlockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
         <activity
             android:name=".PageActivity"
@@ -368,6 +396,10 @@
         <receiver
             android:name=".Agenda$Fire"
             android:exported="false" />
+        <!-- (1.17) «Ya lo hice» on a reminder that insists -->
+        <receiver
+            android:name=".Agenda$Done"
+            android:exported="false" />
 
         <!-- (1.11.0) her sleep mode: her alarm and its buttons, her screen over the lock screen -->
         <receiver
@@ -398,6 +430,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
     </application>

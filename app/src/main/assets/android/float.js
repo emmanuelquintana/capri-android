@@ -8,7 +8,8 @@ const SAVE_EVERY = 5000;
 export function floatMode({ cfg, setConfig }) {
   const capri = window.dev?.capri;
   if (!capri) return;
-  const on = () => Boolean(cfg().float) && !cfg().gamer;
+  // (1.17) also in gamer mode: she stays in the corner you put her in, instead of falling when a game opens
+  const on = () => Boolean(cfg().float);
 
   // let go of her, fast or not: she stays right there
   const throwHer = capri.throwHer.bind(capri);

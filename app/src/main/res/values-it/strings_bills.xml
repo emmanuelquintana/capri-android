@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bills_title">Pagamenti e budget</string>
+    <string name="p_bills_how">I tuoi pagamenti fissi e il budget per categoria. Capri ti avvisa prima dell’addebito.</string>
+    <string name="bill_title">💳 Pagamento fisso</string>
+    <string name="bill_today">Oggi addebitano %1$s.</string>
+    <string name="bill_tomorrow">Domani addebitano %1$s.</string>
+    <string name="bill_in_days">Tra %2$d giorni addebitano %1$s.</string>
+    <string name="bill_text_amount">%1$s (%2$s)</string>
+</resources>
