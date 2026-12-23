@@ -3,17 +3,13 @@
     <string name="ob_voice_line">Теперь её голос. Если хочешь, чтобы Capri говорила настоящим голосом, ей нужен ключ Fish Audio.</string>
     <string name="ob_voice_how">Пройди 3 шага. Не хочешь — пропусти, ничего страшного.</string>
     <string name="ob_voice_optional">Это необязательно: без ключа Capri говорит своим локальным голосом.</string>
-    <string name="ob_voice_steps">1  Создай бесплатный аккаунт на fish.audio
-2  Скопируй свой API-ключ
-3  Вставь его здесь</string>
+    <string name="ob_voice_steps">1. Создай бесплатный аккаунт на fish.audio\n2. Скопируй свой API-ключ\n3. Вставь его здесь</string>
     <string name="ob_voice_get">Получить ключ</string>
     <string name="ob_voice_save">Сохранить ключ</string>
     <string name="ob_voice_skip">Пропустить: продолжить без ключа</string>
     <string name="ob_voice_have">Ключ уже сохранён.</string>
     <string name="ob_ai_help">Не знаешь, что выбрать? Бесплатный ИИ работает без всего; свой ключ быстрее и необязателен.</string>
     <string name="ob_ai_recommended">Рекомендуем для начала</string>
-    <string name="ob_ai_key_steps">1  Зайди на %1$s и создай ключ
-2  Скопируй его целиком
-3  Вставь его здесь</string>
+    <string name="ob_ai_key_steps">1. Зайди на %1$s и создай ключ\n2. Скопируй его целиком\n3. Вставь его здесь</string>
     <string name="ob_listen">Читать вслух</string>
 </resources>

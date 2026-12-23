@@ -3,17 +3,13 @@
     <string name="ob_voice_line">Jetzt ihre Stimme. Wenn Capri mit einer echten Stimme sprechen soll, braucht sie einen Fish-Audio-Schlüssel.</string>
     <string name="ob_voice_how">Folge den 3 Schritten. Wenn nicht, überspring es einfach: Das ist kein Problem.</string>
     <string name="ob_voice_optional">Optional: Ohne Schlüssel spricht Capri mit ihrer lokalen Stimme.</string>
-    <string name="ob_voice_steps">1  Kostenloses Konto auf fish.audio erstellen
-2  API-Schlüssel kopieren
-3  Hier einfügen</string>
+    <string name="ob_voice_steps">1. Kostenloses Konto auf fish.audio erstellen\n2. API-Schlüssel kopieren\n3. Hier einfügen</string>
     <string name="ob_voice_get">Meinen Schlüssel holen</string>
     <string name="ob_voice_save">Schlüssel speichern</string>
     <string name="ob_voice_skip">Überspringen: ohne Schlüssel weiter</string>
     <string name="ob_voice_have">Du hast schon einen Schlüssel gespeichert.</string>
     <string name="ob_ai_help">Nicht sicher, was du wählen sollst? Die kostenlose KI funktioniert ohne alles; ein eigener Schlüssel ist schneller und optional.</string>
     <string name="ob_ai_recommended">Zum Einstieg empfohlen</string>
-    <string name="ob_ai_key_steps">1  Auf %1$s gehen und einen Schlüssel erstellen
-2  Ganz kopieren
-3  Hier einfügen</string>
+    <string name="ob_ai_key_steps">1. Auf %1$s gehen und einen Schlüssel erstellen\n2. Ganz kopieren\n3. Hier einfügen</string>
     <string name="ob_listen">Vorlesen</string>
 </resources>

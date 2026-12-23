@@ -3,17 +3,13 @@
     <string name="ob_voice_line">次は声です。Capriに本物の声で話してほしいなら、Fish Audioのキーが必要です。</string>
     <string name="ob_voice_how">3つのステップに沿ってください。いらなければ飛ばして大丈夫です。</string>
     <string name="ob_voice_optional">任意です。キーがなければ、Capriは端末の声で話します。</string>
-    <string name="ob_voice_steps">1  fish.audioで無料アカウントを作る
-2  APIキーをコピーする
-3  ここに貼る</string>
+    <string name="ob_voice_steps">1. fish.audioで無料アカウントを作る\n2. APIキーをコピーする\n3. ここに貼る</string>
     <string name="ob_voice_get">キーを取得する</string>
     <string name="ob_voice_save">キーを保存</string>
     <string name="ob_voice_skip">スキップ：キーなしで続ける</string>
     <string name="ob_voice_have">キーはすでに保存されています。</string>
     <string name="ob_ai_help">どれを選べばいいか迷ったら？無料のAIは何も用意しなくても使えます。自分のキーは速く、任意です。</string>
     <string name="ob_ai_recommended">はじめにおすすめ</string>
-    <string name="ob_ai_key_steps">1  %1$sのページでキーを作る
-2  全部コピーする
-3  ここに貼る</string>
+    <string name="ob_ai_key_steps">1. %1$sのページでキーを作る\n2. 全部コピーする\n3. ここに貼る</string>
     <string name="ob_listen">読み上げる</string>
 </resources>
