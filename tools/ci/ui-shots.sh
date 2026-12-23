@@ -413,8 +413,10 @@ shot 19-chat-header-de-narrow 2
 adb shell wm size reset; adb shell wm density reset
 adb shell cmd locale set-app-locales $PKG --locales es-ES
 # «Sin Capri en el chat» on: no Capri sitting by the line to write in
+chatopen "--ez chatHide false"
+shot 19-chat-sit-visible 2
 chatopen "--ez chatHide true"
-shot 19-chat-header-hide-on 2
+shot 19-chat-sit-hidden 2
 chatopen "--ez chatHide false"
 # her memory: idle on the home screen for a while, then what Android says she uses (PSS, MB)
 adb shell input keyevent KEYCODE_HOME

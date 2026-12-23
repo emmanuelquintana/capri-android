@@ -2290,6 +2290,7 @@ on('settings:apply', async (p = {}) => {
   if ('gamerBubbles' in p) updateConfig({ gamerBubbles: Boolean(p.gamerBubbles) });
   // (1.17) hidden until you call her ('hide') or only her eyes ('eyes'): call-only.js
   if (['off', 'hide', 'eyes'].includes(p.callOnly)) updateConfig({ callOnly: p.callOnly });
+  if ('chatHide' in p) updateConfig({ chatHide: Boolean(p.chatHide) }); // (1.17) «Sin Capri en el chat»: the app reads it; her page keeps it when it saves
   // (1.17) what you are to her: she acts accordingly (community.js)
   if (['auto', 'friend', 'best', 'partner', 'spouse'].includes(p.relation)) updateConfig({ relation: p.relation });
   if ('longMemory' in p) updateConfig({ longMemory: Boolean(p.longMemory) });

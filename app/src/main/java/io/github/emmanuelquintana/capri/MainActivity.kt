@@ -1131,8 +1131,7 @@ class MainActivity : Activity() {
         val live = Ears.conversation
         callFab.background = if (live) Ui.Pill(Hud.GREEN, Hud.GREEN, ui.dp(1.5f))
             else Ui.Pill(Hud.INK, Hud.YELLOW, ui.dp(1.5f))
-        (callIcon.background as? Ui.Icon)?.color = if (live) Hud.INK else Hud.YELLOW
-        callIcon.invalidate()
+        callIcon.background = Ui.Icon(if (live) "hangup" else "call", if (live) Hud.INK else Hud.YELLOW) // the handset, laid down while in the call
         callFab.contentDescription = getString(if (live) R.string.chat_call_hang else R.string.chat_call_btn)
     }
 
