@@ -43,5 +43,17 @@ internal class NoticePolicy(context: Context) {
     var mailReplyAi: Boolean
         get() = prefs.getBoolean("mail_reply_ai", false)
         set(value) { prefs.edit().putBoolean("mail_reply_ai", value).apply() }
+    /** (1.17, «Capri te avisa cuando te llaman») she says a line when a call rings (CapriNotifications, the notice's access). On by default. */
+    var call: Boolean
+        get() = prefs.getBoolean("call", true)
+        set(value) { prefs.edit().putBoolean("call", value).apply() }
+    /** (1.17) and says who calls, by the title of the call's notice (never when hidden on the lock screen). On by default. */
+    var callName: Boolean
+        get() = prefs.getBoolean("call_name", true)
+        set(value) { prefs.edit().putBoolean("call_name", value).apply() }
+    /** (1.17, «Avisar también en la PC») the call goes to your PC over the link (Link.kt). Off unless you choose. */
+    var callPc: Boolean
+        get() = prefs.getBoolean("call_pc", false)
+        set(value) { prefs.edit().putBoolean("call_pc", value).apply() }
     fun permits(pkg: String) = NoticeFilter.permits(pkg, quiet, selectedOnly, selected)
 }

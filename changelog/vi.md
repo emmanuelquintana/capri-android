@@ -56,6 +56,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Hoạt ảnh của cộng đồng:** tab «Hoạt ảnh» mới trong cửa hàng cộng đồng. Tự vẽ dải khung hình của Capri, gửi từ trang web và khi được duyệt, chúng sẽ được thêm vào những gì cô ấy làm. Thêm các khoảnh khắc mới: bay lơ lửng không trọng lực, ra lệnh cho màn hình, gõ lên kính và giơ ngón cái khi xong.
 - **Tóm tắt liên kết và tin nhắn thoại:** chia sẻ hoặc dán liên kết bài viết, Capri sẽ mở trang trên điện thoại của bạn (chỉ trang công khai) và kể ngắn gọn nội dung; nếu cần đăng nhập, cô ấy sẽ nói. Chia sẻ tin nhắn thoại (WhatsApp, Telegram…) và cô ấy cho biết nội dung mà bạn không cần nghe; ưu tiên dùng tai ngoại tuyến của bạn và luôn báo nếu âm thanh rời khỏi điện thoại đến một dịch vụ. Nếu không hiểu âm thanh, cô ấy sẽ nói thật thay vì bịa.
 - **Danh sách bằng giọng nói:** nói «thêm sữa vào danh sách mua sắm» hoặc «còn thiếu gì?», cô ấy sẽ giữ các danh sách của bạn (mua sắm, việc cần làm hoặc danh sách bạn tạo). Chạm để đánh dấu những gì đã có; nếu bạn ghép nối PC, danh sách sẽ giống nhau trên điện thoại và PC.
+- **Capri nói nhiều hơn (bạn chọn mức):** trong cài đặt giọng nói, chọn Ít, Bình thường hoặc Nhiều. Khi bạn ấy đang ngủ, trong cuộc gọi, bị ẩn hoặc bật Không làm phiền, những gì bạn ấy tự nói sẽ không phát.
+- **Capri báo cho bạn khi có cuộc gọi đến:** khi có cuộc gọi, bạn ấy nói to lên, và bạn có thể chọn có nói ai đang gọi hay không. Dùng quyền truy cập thông báo bạn đã cấp: không hỏi điện thoại hay danh bạ. Đây là tùy chọn, và bạn cũng có thể gửi thông báo sang PC.
 
 - **🛠️ Sửa lỗi**
 - **Spotify cho biết lỗi ở đâu:** nếu Client ID không hợp lệ (32 chữ cái và số) Capri sẽ nói rõ, và nếu Spotify không kết nối xong Capri nhắc rằng trang nhà phát triển cần Premium.

@@ -197,7 +197,7 @@ object Link {
 
     // ---------- phone → PC ----------
 
-    /** Sends one thing and returns the PC's name. [kind]: "text", "link" or "file". */
+    /** Sends one thing and returns the PC's name. [kind]: "text", "link", "file" or "call" (1.17: an incoming call, the name in [name], blank when hidden; data is the name or "-"). */
     fun send(c: Context, kind: String, name: String, data: ByteArray): String {
         if (!paired(c)) throw Failure("not-paired")
         if (data.isEmpty()) throw Failure("empty")
@@ -302,6 +302,8 @@ object Link {
     // ---------- what arrives ----------
 
     private fun receive(c: Context, kind: String, name: String, data: ByteArray) {
+        // (1.17) "call" is the phone's call alert going to the PC (CapriNotifications.sendCallToPc): never from the PC, nothing to show here
+        if (kind == "call") return
         val from = prefs(c).getString("pcName", "PC") ?: "PC"
         // (1.17) the lists book from your PC (lists.js): the page applies it quietly, so nothing is announced here
         if (kind != "file") {

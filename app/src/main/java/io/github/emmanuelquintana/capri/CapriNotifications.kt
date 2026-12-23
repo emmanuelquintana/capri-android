@@ -7,6 +7,7 @@ import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -209,7 +210,14 @@ class CapriNotifications : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         val n = sbn.notification
-        if (sbn.packageName == packageName || sbn.isOngoing || n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
+        if (sbn.packageName == packageName) return
+        // (1.17, «Capri te avisa cuando te llaman») an incoming call is ringing: said once (it is ongoing, so it's checked first)
+        if (CallAlert.isIncoming(n.category, n.extras.getInt(CallAlert.EXTRA_CALL_TYPE, -1), Build.VERSION.SDK_INT,
+                n.fullScreenIntent != null, sbn.isOngoing, n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER))) {
+            onIncomingCall(sbn)
+            return
+        }
+        if (sbn.isOngoing || n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
         if (n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) return // the music: its own card
         if (n.category in QUIET) return
         // only what would make a sound or pop up: no silent ones, no updates of the same notice
@@ -367,6 +375,94 @@ class CapriNotifications : NotificationListenerService() {
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
         posted.remove(sbn.key)
         CapriService.current?.overlay?.emit("note:removed", JSONObject().put("key", sbn.key).toString())
+        // (1.17) the call is over (answered, missed or declined): she stops counting it as ringing
+        if (calls.remove(sbn.key) != null) CapriService.current?.overlay?.emit("call:ended", JSONObject().put("key", sbn.key).toString())
+    }
+
+    // ---- (1.17, «Capri te avisa cuando te llaman») an incoming call: one line from her call pack (or the phone's voice when
+    // the pack has none), the name said after it when you want. Once per call, at most twice (the second, 12 s later, short).
+    // Nothing is asked beyond the notification access; never in Do not disturb, asleep, hidden, or in focus. ----
+
+    /** Calls alerted, by their notice's key: how many times she said it (2 at most). 20 at most, oldest out first. */
+    private val calls = LinkedHashMap<String, Int>()
+
+    private fun onIncomingCall(sbn: StatusBarNotification) {
+        val key = sbn.key
+        if (calls.containsKey(key)) return
+        calls[key] = 0
+        if (calls.size > 20) calls.remove(calls.keys.first())
+        val n = sbn.notification
+        val who = CallAlert.callWho(n.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty(), n.visibility == Notification.VISIBILITY_SECRET)
+        // her page knows the call is ringing (call-alert-core.js, voicelines.js) whatever the settings say
+        CapriService.current?.overlay?.emit("call:incoming", JSONObject().put("key", key).put("name", who).toString())
+        val policy = NoticePolicy(this)
+        if (policy.callPc) sendCallToPc(who)
+        if (!policy.call || callQuiet()) return
+        sayCall(key, who, withName = policy.callName)
+        main.postDelayed({ repeatCall(key) }, 12_000L)
+    }
+
+    /** No alert now: Do not disturb, asleep, in focus, or she is hidden (or not running). */
+    private fun callQuiet(): Boolean {
+        val nm = getSystemService(android.app.NotificationManager::class.java)
+        val dnd = nm != null && nm.currentInterruptionFilter != android.app.NotificationManager.INTERRUPTION_FILTER_ALL
+        val c = CapriService.current
+        return dnd || Sleep.on(this) || Agenda.focusing(this) || c == null || c.ears == null || !c.onScreen
+    }
+
+    /** Her recorded call lines that are on this phone's pack for [lang] (text → clip), in order. */
+    private fun packLines(lang: String): List<Pair<String, Long>> {
+        val lines = CallAlert.PACK[lang] ?: return emptyList()
+        return lines.mapNotNull { t ->
+            runCatching { CapriVoice.clipFor(this, lang, "", t) }.getOrNull()?.let { t to it.second.durationMs.toLong() }
+        }
+    }
+
+    private var lastCallLine = ""
+
+    private fun sayCall(key: String, who: String, withName: Boolean) {
+        val ears = CapriService.current?.ears ?: return
+        val lang = Lang.current(this)
+        val playable = packLines(lang)
+        val said = calls[key] ?: 0
+        calls[key] = said + 1
+        if (playable.isNotEmpty()) {
+            // her recorded line (kind "event": Ears plays it by its words, or says nothing); the name after it, once it ends
+            val line = CallAlert.pickCallLine(playable.map { it.first }, lastCallLine)
+            lastCallLine = line
+            val ms = playable.firstOrNull { it.first == line }?.second ?: 2_000L
+            ears.say(line, lang, JSONObject().put("id", "call-$said-${key.hashCode()}").put("kind", "event"))
+            if (withName && who.isNotEmpty() && said == 0) {
+                main.postDelayed({ ears.say(getString(R.string.call_who, who), lang, JSONObject().put("id", "call-name-${key.hashCode()}").put("kind", "answer")) }, ms + 400L)
+            }
+            return
+        }
+        // no pack for this language (or it isn't on the phone): her short line in the phone's voice, the name in the same breath
+        val fallback = listOf(R.string.call_incoming_1, R.string.call_incoming_2, R.string.call_incoming_3, R.string.call_incoming_4).map { getString(it) }
+        val line = CallAlert.pickCallLine(fallback, lastCallLine)
+        lastCallLine = line
+        val text = if (withName && who.isNotEmpty() && said == 0) "$line ${getString(R.string.call_who, who)}" else line
+        ears.say(text, lang, JSONObject().put("id", "call-$said-${key.hashCode()}").put("kind", "answer"))
+    }
+
+    /** The second time, 12 s later, if the call still rings: the short line only, never twice more. */
+    private fun repeatCall(key: String) {
+        val said = calls[key] ?: return
+        if (!CallAlert.shouldRepeat(said, isRinging(key)) || callQuiet()) return
+        sayCall(key, "", withName = false)
+    }
+
+    private fun isRinging(key: String): Boolean = runCatching { activeNotifications?.any { it.key == key } == true }.getOrDefault(false)
+
+    /**
+     * (1.17, «Avisar también en la PC», off unless you choose) the call goes to your PC over the link you already made.
+     * Protocol: kind "call", the name as the name (blank when hidden), the data the name too, or "-" when it's blank.
+     * Nothing comes back from the PC for it; the phone ignores a "call" it receives (Link.kt).
+     */
+    private fun sendCallToPc(who: String) {
+        if (!Link.paired(this)) return
+        val app = applicationContext
+        Thread { runCatching { Link.send(app, "call", who, who.ifEmpty { "-" }.toByteArray()) } }.start()
     }
 
     /**
