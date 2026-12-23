@@ -3055,6 +3055,32 @@ class MainActivity : Activity() {
             }
             gate()
             choices.add(gate)
+            // (1.17, «Capri te avisa cuando te llaman») she says when a call rings, from your notification access only (CallAlert.kt);
+            // on by default, the name and the PC are yours to choose. Greyed out until the access is given above.
+            addView(ui.text(getString(R.string.call_alert), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.call_alert_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val callHint = ui.text(getString(R.string.call_need_access), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+            addView(callHint, ui.block(4))
+            val callRow = switchRow(true, false, { NoticePolicy(this@MainActivity).call }) { NoticePolicy(this@MainActivity).call = it }
+            addView(callRow, ui.block(6))
+            addView(ui.text(getString(R.string.call_name), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.call_name_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val callNameRow = switchRow(true, false, { NoticePolicy(this@MainActivity).callName }) { NoticePolicy(this@MainActivity).callName = it }
+            addView(callNameRow, ui.block(6))
+            addView(ui.text(getString(R.string.call_pc), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.call_pc_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val callPcRow = switchRow(true, false, { NoticePolicy(this@MainActivity).callPc }) { NoticePolicy(this@MainActivity).callPc = it }
+            addView(callPcRow, ui.block(6))
+            val callGate = {
+                val access = CapriNotifications.allowed(this@MainActivity)
+                for (row in listOf(callRow, callNameRow, callPcRow)) {
+                    row.isEnabled = access
+                    row.alpha = if (access) 1f else 0.4f
+                }
+                callHint.visibility = if (access) View.GONE else View.VISIBLE
+            }
+            callGate()
+            choices.add(callGate)
             // (1.17) «Capri, ¿qué me perdí?»: sums up what came in while you played, studied or slept. Off unless you choose; banks never kept
             addView(ui.text(getString(R.string.missed_title), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.missed_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
