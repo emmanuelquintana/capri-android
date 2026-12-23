@@ -62,11 +62,13 @@ PY
 )
   if [ -n "$xy" ]; then adb shell input tap $xy; echo "tapped '$1' at $xy"; else echo "no '$1' on screen"; fi
 }
-snap() { sleep "${2:-2}"; adb exec-out screencap -p > "shots/$1.png"; echo "===SHOT $1==="; python3 -c "
-import sys,base64
-from PIL import Image
-import io
-im=Image.open('shots/$1.png').convert('RGB'); im.thumbnail((450,800)); b=io.BytesIO(); im.save(b,'PNG'); print(base64.b64encode(b.getvalue()).decode())" 2>/dev/null; echo "===END"; }
+snap() {
+  sleep "${2:-2}"
+  adb exec-out screencap -p > "shots/$1.png"
+  for _ in 1 2 3; do [ -s "shots/$1.png" ] && break; sleep 2; adb exec-out screencap -p > "shots/$1.png"; done
+  convert "shots/$1.png" -resize 400x "shots/$1.small.png" 2>/dev/null || cp "shots/$1.png" "shots/$1.small.png"
+  echo "===SHOT $1==="; base64 -w0 "shots/$1.small.png"; echo; echo "===END $1==="
+}
 has() { dump; grep -qi "$1" /tmp/ui.xml; }
 
 echo "=== 1) la versión publicada (1.16)"
