@@ -1313,6 +1313,8 @@
     <string name="rec_ears_whisper">Audição: Whisper Base (mais leve para o seu celular)</string>
     <string name="rec_perf_title">Desempenho</string>
     <string name="rec_perf_recommended">Recomendado para o seu celular: %1$s</string>
+    <string name="rec_perf_now">Agora em uso: %1$s</string>
+    <string name="rec_perf_auto_set">A Capri ativou sozinha porque o Android fechou o app várias vezes.</string>
     <string name="rec_open_again">Ver ajustes recomendados</string>
     <string name="voice_dl_metered">Você está usando dados móveis. A Capri vai baixar cerca de %1$d MB para ouvir você bem. Continuar?</string>
     <string name="voice_dl_continue">Continuar</string>
