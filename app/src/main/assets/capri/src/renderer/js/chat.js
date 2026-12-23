@@ -396,7 +396,7 @@ export class Chat {
     if (asked?.kind === 'look') return this.sendLook(text, id);
     const early = asked && asked.kind !== 'close' ? this.doNow(asked) : null;
     this.bond?.heard(text); // "sorry": she lets it go
-    await Promise.race([this.appsReady, new Promise((r) => setTimeout(r, 1500))]);
+    await Promise.race([this.appsReady, new Promise((r) => setTimeout(r, 150))]); // (slow: the last list she knows does)
     // what she greeted you with (angry, sulking…), in the conversation before your message, so her
     // answer carries on from it (after another answer of hers: added to that one, never two in a row)
     if (this.opening) {

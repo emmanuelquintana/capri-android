@@ -900,8 +900,9 @@ class Ears(private val service: CapriService) {
      *  [opts]: id (to follow or cancel it), kind ("answer": her words as written; "event": one of her
      *  phrases, shown only if it can't play), clip (that phrase's id). */
     fun say(text: String, lang: String, opts: JSONObject = JSONObject()) = main.post {
-        spokenText = text.take(2000)
         val part = opts.optString("part")
+        // (what she's saying, for the echo check: all of an answer that comes in parts, not only its last sentence)
+        spokenText = (if (part.isNotEmpty() && streamId.isNotEmpty() && opts.optString("id") == streamId) "$spokenText $text" else text).takeLast(2000)
         if (part.isNotEmpty()) sayPart(text, lang, opts, part == "last") else sayNow(text, lang, opts)
     }
 
