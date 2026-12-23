@@ -104,7 +104,10 @@ snap new-01-opens 3
 if adb shell pidof $PKG >/dev/null; then echo "abre y sigue abierta: sí"; else echo "abre: NO"; fail=1; fi
 adb logcat -d | grep -q "FATAL EXCEPTION" && { echo "HAY UN CRASH"; adb logcat -d | grep -A8 "FATAL EXCEPTION" | head -20; fail=1; }
 if has "empezar"; then echo "VOLVIÓ A PEDIR LA BIENVENIDA: se perdió el estado"; fail=1; else echo "no vuelve a pedir la bienvenida: sí"; fi
-adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null; sleep 4
-snap new-02-inicio 2
-if has "lupita"; then echo "el nombre sigue: sí"; else echo "el nombre NO aparece en Inicio"; fail=1; fi
+for sub in personal her; do
+  adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub $sub >/dev/null; sleep 4
+  snap new-02-$sub 2
+  if has "lupita"; then echo "el nombre sigue (Ajustes › $sub): sí"; found=1; break; fi
+done
+[ "${found:-0}" = 1 ] || { echo "el nombre NO aparece en Ajustes"; fail=1; }
 exit $fail
