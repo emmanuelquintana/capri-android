@@ -42,13 +42,20 @@ const ev = (expression) => new Promise((ok, no) => {
 });
 
 await connect();
-for (let i = 0; i < 40; i++) {
-  if (await ev('const c = window.dev?.capri; return Boolean(window.dev?.poses && c && !c.hidden && c.p.alpha === 1 && !c.busy)').catch(() => false)) break;
-  await wait(2000);
-}
+const up = async () => {
+  for (let i = 0; i < 40; i++) {
+    if (await ev('const c = window.dev?.capri; return Boolean(window.dev?.poses && c && !c.hidden && c.p.alpha === 1 && !c.busy)').catch(() => false)) return;
+    await wait(2000);
+  }
+};
+await up();
+// past her welcome, and nothing on her own mind: a fresh page
+await ev('window.host.setConfig({ welcomed: true, spontaneous: false, wander: false }); await new Promise((r) => setTimeout(r, 2500)); setTimeout(() => location.reload(), 200)');
+await wait(6000);
+await up();
 console.log('screen', await ev('return [innerWidth, innerHeight, window.screenDpr?.() || devicePixelRatio].join(" ")'), '·', sh('getprop ro.build.version.release').trim());
 
-const reset = () => ev(`
+const place = () => ev(`
   const { capri, panel, poses, guide, chat } = window.dev;
   document.querySelector('.qmenu-shade')?.click();
   poses.end();
@@ -74,8 +81,16 @@ const reset = () => ev(`
   const h = capri.head(), s = capri.scale, k = window.screenDpr?.() || devicePixelRatio;
   let legs = null;
   for (let d = 0; d < 40 && !legs; d += 2) for (const m of [1, -1]) if (!legs && capri.hit(capri.pos.x + m * d, capri.pos.y - 60 * s)) legs = [capri.pos.x + m * d, capri.pos.y - 60 * s];
+  if (!legs || !capri.hit(h.x, h.y) || capri.busy || poses.active) return null; // (she was up to something)
   return { head: [h.x * k, h.y * k].map(Math.round), legs: legs.map((v) => Math.round(v * k)), k };
 `);
+const reset = async () => {
+  for (let i = 0; i < 10; i++) {
+    const at = await place();
+    if (at) return at;
+  }
+  throw new Error('she never stood still');
+};
 const got = () => ev('return { ...window.__g, menu: !document.querySelector(".qmenu").hidden, x: Math.round(window.dev.capri.pos.x - innerWidth / 2) }');
 const hold = ([x, y]) => sh(`input swipe ${x} ${y} ${x} ${y} 1300`);
 const drag = ([x, y]) => sh(`input swipe ${x} ${y} ${x + 250} ${y - 300} 900`);
