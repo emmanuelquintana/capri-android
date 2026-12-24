@@ -232,7 +232,7 @@ export class Touch {
         window.dev?.petting?.stroke(p);
       } else if (!d.started) {
         let is = null;
-        for (const q of this.path.splice(0)) if (!is && q.t < e.timeStamp) is = d.finger.move(q.x, q.y, q.t);
+        for (const q of this.path.splice(0)) is ||= d.finger.move(q.x, q.y, q.t);
         is ||= d.finger.move(p.x, p.y, e.timeStamp);
         d.lag = performance.now() - e.timeStamp; // (how late her page hears of the finger: on a slow phone, a lot)
         if (d.finger.moving) clearTimeout(this.holdTimer);

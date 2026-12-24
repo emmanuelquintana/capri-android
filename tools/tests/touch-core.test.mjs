@@ -70,3 +70,21 @@ test('held, but it was wide strokes heard late (a slow phone): petting', () => {
   f.held = true;
   assert.equal(run(f, rub(22, 6)), 'pet');
 });
+
+// a slow phone hands her page the moves out of order: from the emulator, 24-12
+test('moves heard out of order: still petting', () => {
+  const f = new Finger({ x: 199, y: 100, reach: 60 });
+  const all = [];
+  for (let i = 1; i <= 60; i++) all.push([199 + Math.sin((i / 8) * Math.PI) * 24, 100, 61840 + i * 30]);
+  let is = null;
+  for (let i = 0; i < all.length && !is; i += 12) for (const m of all.slice(i, i + 12).reverse()) is ||= f.move(...m);
+  assert.equal(is, 'pet');
+});
+
+test('a gap in what is heard is not time spent going one way', () => {
+  const f = new Finger({ x: 199, y: 100, reach: 60 });
+  assert.equal(f.move(179, 100, 60), null);
+  assert.equal(f.move(177, 100, 1031), null);
+  assert.equal(f.move(208, 100, 1430), null);
+  assert.equal(f.move(182, 100, 1560), 'pet');
+});

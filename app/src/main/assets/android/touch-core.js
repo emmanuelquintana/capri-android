@@ -10,6 +10,7 @@ export const HELD_RUN = 16; // the same once she's held: more than a finger that
 export const TURNS = 2; // times it turns back before it's petting
 export const FIRST_MS = 320; // one way only for this long: moving her, slowly
 export const NEXT_MS = 700; // after a stroke, this long for the next one
+export const GAP_MS = 150; // a finger that moves is heard more often than this: more, and what it did in between was lost
 
 // Strokes: how many times a finger turned back, whichever way it goes (across her hair, or down it).
 export class Strokes {
@@ -44,13 +45,34 @@ export class Finger {
     this.y = y;
     this.reach = reach;
     this.held = false;
-    this.moving = 0; // when it began to move
-    this.strokes = new Strokes(x, y);
     this.is = null; // 'pet' | 'drag', once it's known
+    this.path = []; // { x, y, t }, in the order the finger made them
+    this.begin();
   }
 
+  begin() {
+    this.moving = 0; // when it began to move
+    this.at = 0;
+    this.strokes = new Strokes(this.x, this.y);
+  }
+
+  // A phone that falls behind may tell of a move after a later one: put where it goes, and all of it looked at again.
   move(x, y, t) {
     if (this.is) return this.is;
+    const p = { x, y, t };
+    let i = this.path.length;
+    while (i > 0 && this.path[i - 1].t > t) i -= 1;
+    this.path.splice(i, 0, p);
+    if (i === this.path.length - 1) return this.step(p);
+    this.begin();
+    for (const q of this.path) if (this.step(q)) break;
+    return this.is;
+  }
+
+  step({ x, y, t }) {
+    // (time nobody heard anything of doesn't count: touch.js looks after a finger that stops)
+    if (this.moving && t - this.at > GAP_MS) this.moving += t - this.at;
+    this.at = t;
     const d = Math.hypot(x - this.x, y - this.y);
     if (this.held) {
       // (wide strokes after all: petting that her page heard late, on a slow phone)

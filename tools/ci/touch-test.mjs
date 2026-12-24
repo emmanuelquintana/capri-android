@@ -30,6 +30,11 @@ const connect = async () => {
       if (!page) continue;
       ws = new WebSocket(page.webSocketDebuggerUrl);
       await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
+      ws.onclose = () => { // (her page is gone: why, before giving up)
+        console.log('her page went away');
+        try { console.log(sh('logcat -d -v time').split('\n').filter((l) => /AndroidRuntime|DEBUG  |ActivityManager: (Process|Killing)|ANR|chromium|D\/capri|lowmemory/.test(l)).slice(-50).join('\n')); } catch {}
+        process.exit(1);
+      };
       ws.onmessage = (m) => { const r = JSON.parse(m.data); calls.get(r.id)?.(r); calls.delete(r.id); };
       return;
     } catch (err) { if (i % 5 === 0) console.log('waiting for her page:', err.message?.split('\n')[0]); }
@@ -76,7 +81,10 @@ const place = () => ev(`
     capri.__spied = true;
     const pet = capri.onPet; capri.onPet = (p, ...a) => { if (p === 'start') window.__g.pets += 1; return pet?.call(capri, p, ...a); };
     const up = capri.pickUp.bind(capri); capri.pickUp = (...a) => { window.__g.grabs += 1; return up(...a); };
-    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, (e) => window.__g.touch.push(t.slice(5) + '@' + Math.round(performance.now()) + ' ' + Math.round(e.timeStamp)), true);
+    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, (e) => {
+      if (t === 'touchstart') window.__g.on = [e.target.tagName, e.target.className, capri.hit(e.touches[0].clientX, e.touches[0].clientY), capri.p?.alpha, capri.stance, capri.mode, poses.active, capri.busy].join(' ');
+      window.__g.touch.push(t.slice(5) + '@' + Math.round(performance.now()) + ' ' + Math.round(e.timeStamp));
+    }, true);
     window.addEventListener('touchmove', (e) => window.__g.heard.push([Math.round(performance.now()), Math.round(e.timeStamp), Math.round(e.touches[0].clientX)].join(' ')), true);
   }
   window.__g = { pets: 0, grabs: 0, touch: [], heard: [] };
@@ -96,7 +104,7 @@ const reset = async () => {
   }
   throw new Error('she never stood still');
 };
-const got = () => ev('return { ...window.__g, heard: undefined, menu: !document.querySelector(".qmenu").hidden, x: Math.round(window.dev.capri.pos.x - innerWidth / 2) }');
+const got = () => ev('return { ...window.__g, heard: undefined, on: undefined, menu: !document.querySelector(".qmenu").hidden, x: Math.round(window.dev.capri.pos.x - innerWidth / 2) }');
 const hold = ([x, y]) => sh(`input swipe ${x} ${y} ${x} ${y} 1300`);
 const drag = ([x, y]) => sh(`input swipe ${x} ${y} ${x + 250} ${y - 300} 900`);
 // (a move per `input` command takes too long here: one script, replayed at its own pace)
@@ -131,6 +139,8 @@ const check = async (name, run, ok, lasts = 0) => {
     bad += 1;
     console.log(JSON.stringify(at));
     console.log('moves heard (at, made, x):', await ev('return window.__g.heard.join(" · ")'));
+    console.log('under the finger:', await ev('return window.__g.on'));
+    console.log(sh('dumpsys window | grep -E "mCurrentFocus|Not Responding|mInputMethodTarget" | head -5; logcat -d -v time | grep -E "ANR in|Skipped|E/AndroidRuntime" | tail -5; true'));
     console.log(sh('logcat -d -v time capri:D *:S').split('\n').slice(-8).join('\n'));
   }
   console.log(`${ok(g) ? 'ok  ' : 'FAIL'} ${name}  ${JSON.stringify(g)}`);
