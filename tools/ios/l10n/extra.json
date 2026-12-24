@@ -1,0 +1,2242 @@
+{
+" · con otra voz": {
+"de": " · mit einer anderen Stimme",
+"en": " · with another voice",
+"fr": " · avec une autre voix",
+"it": " · con un'altra voce",
+"ja": " · 別の声で",
+"pt": " · com outra voz",
+"ru": " · с другим голосом",
+"vi": " · với giọng khác"
+},
+" · en este idioma usa su voz de otro idioma": {
+"de": " · in dieser Sprache nutzt sie die Stimme einer anderen Sprache",
+"en": " · in this language, it uses her voice from another language",
+"fr": " · dans cette langue, elle utilise sa voix d'une autre langue",
+"it": " · in questa lingua usa la sua voce di un'altra lingua",
+"ja": " · この言語では別の言語の声を使います",
+"pt": " · neste idioma usa a voz dela de outro idioma",
+"ru": " · на этом языке использует голос другого языка",
+"vi": " · với ngôn ngữ này dùng giọng của ngôn ngữ khác"
+},
+"1 min": {
+"de": "1 Min.",
+"en": "1 min",
+"fr": "1 min",
+"it": "1 min",
+"ja": "1分",
+"pt": "1 min",
+"ru": "1 мин",
+"vi": "1 phút"
+},
+"1. Abre Home Assistant (en tu navegador o su app).\\n2. Toca tu nombre abajo a la izquierda › Seguridad › Tokens de acceso de larga duración › Crear token.\\n3. Cópialo, vuelve aquí, pégalo arriba junto con la dirección y toca Conectar.\\nSi estás en tu Wi-Fi usa la dirección de tu red (http://192.168.x.x:8123 o http://homeassistant.local:8123). Para usarla desde fuera de casa necesitas una dirección https (por ejemplo Nabu Casa). Una dirección http solo se acepta dentro de tu propia red.": {
+"de": "1. Öffne Home Assistant (im Browser oder in der App).\\n2. Tippe unten links auf deinen Namen › Sicherheit › Langlebige Zugriffstoken › Token erstellen.\\n3. Kopiere es, komm hierher zurück, füge es oben zusammen mit der Adresse ein und tippe auf Verbinden.\\nWenn du in deinem WLAN bist, nutze die Adresse deines Netzwerks (http://192.168.x.x:8123 oder http://homeassistant.local:8123). Um es von außerhalb zu nutzen, brauchst du eine https-Adresse (z. B. Nabu Casa). Eine http-Adresse wird nur in deinem eigenen Netzwerk akzeptiert.",
+"en": "1. Open Home Assistant (in your browser or its app).\\n2. Tap your name at the bottom left › Security › Long-lived access tokens › Create token.\\n3. Copy it, come back here, paste it above along with the address and tap Connect.\\nIf you're on your Wi-Fi, use your network's address (http://192.168.x.x:8123 or http://homeassistant.local:8123). To use it from outside home you need an https address (for example Nabu Casa). An http address is only accepted inside your own network.",
+"fr": "1. Ouvre Home Assistant (dans ton navigateur ou son app).\\n2. Touche ton nom en bas à gauche › Sécurité › Jetons d'accès de longue durée › Créer un jeton.\\n3. Copie-le, reviens ici, colle-le ci-dessus avec l'adresse et touche Connecter.\\nSi tu es sur ton Wi-Fi, utilise l'adresse de ton réseau (http://192.168.x.x:8123 ou http://homeassistant.local:8123). Pour l'utiliser depuis l'extérieur de la maison, il te faut une adresse https (par exemple Nabu Casa). Une adresse http n'est acceptée que dans ton propre réseau.",
+"it": "1. Apri Home Assistant (nel browser o nella sua app).\\n2. Tocca il tuo nome in basso a sinistra › Sicurezza › Token di accesso a lunga durata › Crea token.\\n3. Copialo, torna qui, incollalo sopra insieme all'indirizzo e tocca Connetti.\\nSe sei sul tuo Wi-Fi usa l'indirizzo della tua rete (http://192.168.x.x:8123 o http://homeassistant.local:8123). Per usarlo fuori casa serve un indirizzo https (per esempio Nabu Casa). Un indirizzo http viene accettato solo nella tua rete.",
+"ja": "1. Home Assistantを開く（ブラウザまたはアプリ）。\\n2. 左下の自分の名前をタップ › セキュリティ › 長期間有効なアクセストークン › トークンを作成。\\n3. コピーしてここに戻り、上の欄にアドレスと一緒に貼り付けて「接続」をタップしてください。\\nご自宅のWi-Fiでは、ネットワークのアドレスを使ってください（http://192.168.x.x:8123 または http://homeassistant.local:8123）。自宅の外から使うにはhttpsのアドレスが必要です（例：Nabu Casa）。httpのアドレスは自分のネットワーク内でのみ受け付けます。",
+"pt": "1. Abra o Home Assistant (no navegador ou no app dele).\\n2. Toque no seu nome embaixo à esquerda › Segurança › Tokens de acesso de longa duração › Criar token.\\n3. Copie, volte aqui, cole acima junto com o endereço e toque em Conectar.\\nSe estiver no seu Wi-Fi, use o endereço da sua rede (http://192.168.x.x:8123 ou http://homeassistant.local:8123). Para usar de fora de casa, você precisa de um endereço https (por exemplo, Nabu Casa). Um endereço http só é aceito dentro da sua própria rede.",
+"ru": "1. Открой Home Assistant (в браузере или в его приложении).\\n2. Нажми на своё имя внизу слева › Безопасность › Долгоживущие токены доступа › Создать токен.\\n3. Скопируй его, вернись сюда, вставь выше вместе с адресом и нажми Подключить.\\nЕсли ты в своей Wi-Fi сети, используй адрес сети (http://192.168.x.x:8123 или http://homeassistant.local:8123). Чтобы использовать вне дома, нужен адрес https (например, Nabu Casa). Адрес http принимается только в твоей собственной сети.",
+"vi": "1. Mở Home Assistant (trên trình duyệt hoặc ứng dụng của nó).\\n2. Nhấn vào tên của bạn ở góc dưới bên trái › Bảo mật › Mã truy cập tồn tại lâu dài › Tạo mã.\\n3. Sao chép mã, quay lại đây, dán vào ô phía trên cùng địa chỉ rồi nhấn Kết nối.\\nNếu bạn đang ở trong mạng Wi-Fi nhà, hãy dùng địa chỉ mạng của bạn (http://192.168.x.x:8123 hoặc http://homeassistant.local:8123). Để dùng từ bên ngoài nhà, bạn cần địa chỉ https (ví dụ Nabu Casa). Địa chỉ http chỉ được chấp nhận trong mạng riêng của bạn."
+},
+"10 min": {
+"de": "10 Min.",
+"en": "10 min",
+"fr": "10 min",
+"it": "10 min",
+"ja": "10分",
+"pt": "10 min",
+"ru": "10 мин",
+"vi": "10 phút"
+},
+"15 min": {
+"de": "15 Min.",
+"en": "15 min",
+"fr": "15 min",
+"it": "15 min",
+"ja": "15分",
+"pt": "15 min",
+"ru": "15 мин",
+"vi": "15 phút"
+},
+"2 min": {
+"de": "2 Min.",
+"en": "2 min",
+"fr": "2 min",
+"it": "2 min",
+"ja": "2分",
+"pt": "2 min",
+"ru": "2 мин",
+"vi": "2 phút"
+},
+"3 min": {
+"de": "3 Min.",
+"en": "3 min",
+"fr": "3 min",
+"it": "3 min",
+"ja": "3分",
+"pt": "3 min",
+"ru": "3 мин",
+"vi": "3 phút"
+},
+"5 min": {
+"de": "5 Min.",
+"en": "5 min",
+"fr": "5 min",
+"it": "5 min",
+"ja": "5分",
+"pt": "5 min",
+"ru": "5 мин",
+"vi": "5 phút"
+},
+"ABRIR MODO SUEÑO ›": {
+"de": "SCHLAFMODUS ÖFFNEN ›",
+"en": "OPEN SLEEP MODE ›",
+"fr": "OUVRIR LE MODE SOMMEIL ›",
+"it": "APRI MODALITÀ SONNO ›",
+"ja": "スリープモードを開く ›",
+"pt": "ABRIR MODO SONO ›",
+"ru": "ОТКРЫТЬ РЕЖИМ СНА ›",
+"vi": "MỞ CHẾ ĐỘ NGỦ ›"
+},
+"Abrir ajustes de voz ›": {
+"de": "Spracheinstellungen öffnen ›",
+"en": "Open voice settings ›",
+"fr": "Ouvrir les réglages vocaux ›",
+"it": "Apri impostazioni vocali ›",
+"ja": "音声設定を開く ›",
+"pt": "Abrir configurações de voz ›",
+"ru": "Открыть настройки голоса ›",
+"vi": "Mở cài đặt giọng nói ›"
+},
+"Abrir la sala de juegos ›": {
+"de": "Spielraum öffnen ›",
+"en": "Open the game room ›",
+"fr": "Ouvrir la salle de jeux ›",
+"it": "Apri la sala giochi ›",
+"ja": "ゲームルームを開く ›",
+"pt": "Abrir a sala de jogos ›",
+"ru": "Открыть игровую комнату ›",
+"vi": "Mở phòng trò chơi ›"
+},
+"Abrir la tienda ›": {
+"de": "Shop öffnen ›",
+"en": "Open the store ›",
+"fr": "Ouvrir la boutique ›",
+"it": "Apri lo shop ›",
+"ja": "ストアを開く ›",
+"pt": "Abrir a loja ›",
+"ru": "Открыть магазин ›",
+"vi": "Mở cửa hàng ›"
+},
+"Abrir su vestuario ›": {
+"de": "Garderobe öffnen ›",
+"en": "Open her wardrobe ›",
+"fr": "Ouvrir sa garde-robe ›",
+"it": "Apri il suo guardaroba ›",
+"ja": "衣装を開く ›",
+"pt": "Abrir o guarda-roupa dela ›",
+"ru": "Открыть её гардероб ›",
+"vi": "Mở tủ đồ của cô ấy ›"
+},
+"Abrir tus actividades": {
+"de": "Aktivitäten öffnen",
+"en": "Open your activities",
+"fr": "Ouvrir tes activités",
+"it": "Apri le tue attività",
+"ja": "アクティビティを開く",
+"pt": "Abrir suas atividades",
+"ru": "Открыть твои занятия",
+"vi": "Mở các hoạt động của bạn"
+},
+"Actívalo en Ajustes → Háblale. Di «Capri» y lo que quieras; si solo dices «Capri», te escucha unos segundos. Todo esto también funciona escribiéndolo en su chat.": {
+"de": "Aktiviere es unter Einstellungen → Mit ihr reden. Sag «Capri» und was du willst; wenn du nur «Capri» sagst, hört sie ein paar Sekunden zu. All das funktioniert auch, wenn du es in ihrem Chat schreibst.",
+"en": "Turn it on in Settings → Talk to her. Say «Capri» and whatever you want; if you only say «Capri», she listens for a few seconds. All of this also works by typing it in her chat.",
+"fr": "Active-le dans Réglages → Parle-lui. Dis «Capri» suivi de ce que tu veux ; si tu dis seulement «Capri», elle t'écoute quelques secondes. Tout ça marche aussi en l'écrivant dans son chat.",
+"it": "Attivalo in Impostazioni → Parlale. Di «Capri» e quello che vuoi; se dici solo «Capri», ti ascolta per qualche secondo. Tutto questo funziona anche scrivendolo nella sua chat.",
+"ja": "設定 → 話しかけるでオンにしてください。「Capri」と言ってから話したいことを言えます。「Capri」だけ言うと、数秒間聞き取ります。これらはすべて、チャットに入力しても使えます。",
+"pt": "Ative em Configurações → Fale com ela. Diga «Capri» e o que quiser; se disser só «Capri», ela escuta por alguns segundos. Tudo isso também funciona digitando no chat dela.",
+"ru": "Включи в Настройках → Поговори с ней. Скажи «Capri» и что угодно; если скажешь только «Capri», она будет слушать несколько секунд. Всё это работает и если написать в её чате.",
+"vi": "Bật trong Cài đặt → Nói chuyện với cô ấy. Nói «Capri» rồi nói điều bạn muốn; nếu chỉ nói «Capri», cô ấy sẽ lắng nghe vài giây. Tất cả cũng hoạt động khi bạn gõ trong chat của cô ấy."
+},
+"Actívalo primero: Ajustes → Capri en tu pantalla → Usa tu celular por ti": {
+"de": "Aktiviere es zuerst: Einstellungen → Capri auf dem Bildschirm → Dein Handy für dich bedienen",
+"en": "Turn it on first: Settings → Capri on your screen → Use your phone for you",
+"fr": "Active-le d'abord : Réglages → Capri sur ton écran → Utilise ton téléphone à ta place",
+"it": "Attivalo prima: Impostazioni → Capri sullo schermo → Usa il telefono al posto tuo",
+"ja": "先にオンにしてください：設定 → 画面上のCapri → スマホを代わりに操作",
+"pt": "Ative primeiro: Configurações → Capri na sua tela → Usar seu celular por você",
+"ru": "Сначала включи: Настройки → Capri на твоём экране → Управлять телефоном за тебя",
+"vi": "Hãy bật trước: Cài đặt → Capri trên màn hình → Dùng điện thoại thay bạn"
+},
+"Ajedrez, buscaminas, 21, tres en raya, ping pong, piedra papel o tijera, Conecta 4, memorama y la secuencia neural, aquí en tu teléfono y sin internet. Ella juega contra ti y te dice lo que piensa.": {
+"de": "Schach, Minesweeper, 21, Tic-Tac-Toe, Ping-Pong, Schere-Stein-Papier, Vier gewinnt, Memory und die neuronale Sequenz, direkt auf deinem Handy und ohne Internet. Sie spielt gegen dich und sagt dir, was sie denkt.",
+"en": "Chess, minesweeper, 21, tic-tac-toe, ping pong, rock paper scissors, Connect 4, memory and the neural sequence, right here on your phone and without internet. She plays against you and tells you what she thinks.",
+"fr": "Échecs, démineur, 21, morpion, ping-pong, pierre-feuille-ciseaux, Puissance 4, memory et la séquence neuronale, ici sur ton téléphone et sans internet. Elle joue contre toi et te dit ce qu'elle pense.",
+"it": "Scacchi, campo minato, 21, tris, ping pong, sasso carta forbice, Forza 4, memory e la sequenza neurale, qui sul tuo telefono e senza internet. Gioca contro di te e ti dice cosa pensa.",
+"ja": "チェス、マインスイーパー、21、三目並べ、卓球、じゃんけん、コネクト4、神経衰弱、ニューラルシーケンス。すべてスマホ上でインターネット不要で遊べます。Capriが対戦相手になり、考えていることも話してくれます。",
+"pt": "Xadrez, campo minado, 21, jogo da velha, ping pong, pedra-papel-tesoura, Conecta 4, jogo da memória e a sequência neural, aqui no seu celular e sem internet. Ela joga contra você e diz o que pensa.",
+"ru": "Шахматы, сапёр, 21, крестики-нолики, пинг-понг, камень-ножницы-бумага, Connect 4, memory и нейронная последовательность — прямо на телефоне и без интернета. Она играет против тебя и говорит, что думает.",
+"vi": "Cờ vua, dò mìn, 21, cờ ca-rô, bóng bàn, oẳn tù tì, Connect 4, trò lật hình và chuỗi thần kinh, ngay trên điện thoại và không cần internet. Cô ấy chơi với bạn và nói cho bạn biết cô ấy nghĩ gì."
+},
+"Ajustes del sistema ›": {
+"de": "Systemeinstellungen ›",
+"en": "System settings ›",
+"fr": "Réglages système ›",
+"it": "Impostazioni di sistema ›",
+"ja": "システム設定 ›",
+"pt": "Ajustes do sistema ›",
+"ru": "Системные настройки ›",
+"vi": "Cài đặt hệ thống ›"
+},
+"Al activarlo aprende tu voz: dile «Capri, hola» 3 veces, cerca del teléfono y sin tele ni videos sonando. Hasta que te conozca, ignora a todos. Se queda en tu teléfono.": {
+"de": "Beim Einschalten lernt sie deine Stimme: Sag „Capri, hallo“ 3-mal, nah am Telefon und ohne Fernseher oder Videos im Hintergrund. Bis sie dich kennt, ignoriert sie alle. Sie bleibt auf deinem Telefon.",
+"en": "When you turn it on it learns your voice: say “Capri, hi” 3 times, close to the phone and with no TV or videos playing. Until it knows you, it ignores everyone. It stays on your phone.",
+"fr": "Quand tu l'actives, elle apprend ta voix : dis « Capri, salut » 3 fois, près du téléphone et sans TV ni vidéos en fond. Tant qu'elle ne te connaît pas, elle ignore tout le monde. Ça reste sur ton téléphone.",
+"it": "All'attivazione impara la tua voce: dille «Capri, ciao» 3 volte, vicino al telefono e senza TV o video in riproduzione. Finché non ti riconosce, ignora tutti. Resta sul tuo telefono.",
+"ja": "オンにすると、あなたの声を覚えます。電話の近くで、テレビや動画を流さずに「Capri、こんにちは」と3回言ってください。覚えるまでは、どの声にも反応しません。データは端末内に残ります。",
+"pt": "Ao ativar, ela aprende a sua voz: diga «Capri, oi» 3 vezes, perto do celular e sem TV ou vídeos tocando. Até conhecer você, ela ignora todo mundo. Fica no seu celular.",
+"ru": "Когда включаешь, она учится твоему голосу: скажи «Capri, привет» 3 раза, рядом с телефоном и без телевизора или видео на фоне. Пока она тебя не узнает, игнорирует всех. Всё остаётся на твоём телефоне.",
+"vi": "Khi bật, cô ấy sẽ học giọng của bạn: hãy nói “Capri, chào” 3 lần, gần điện thoại và không có TV hay video đang phát. Cho đến khi cô ấy nhận ra bạn, cô ấy sẽ bỏ qua mọi người. Dữ liệu ở lại trên điện thoại của bạn."
+},
+"Alarma": {
+"de": "Wecker",
+"en": "Alarm",
+"fr": "Alarme",
+"it": "Sveglia",
+"ja": "アラーム",
+"pt": "Alarme",
+"ru": "Будильник",
+"vi": "Báo thức"
+},
+"Apple Music ↗": {
+"de": "Apple Music ↗",
+"en": "Apple Music ↗",
+"fr": "Apple Music ↗",
+"it": "Apple Music ↗",
+"ja": "Apple Music ↗",
+"pt": "Apple Music ↗",
+"ru": "Apple Music ↗",
+"vi": "Apple Music ↗"
+},
+"Apps": {
+"de": "Apps",
+"en": "Apps",
+"fr": "Apps",
+"it": "Apps",
+"ja": "Apps",
+"pt": "Apps",
+"ru": "Apps",
+"vi": "Apps"
+},
+"Authorization": {
+"de": "Authorization",
+"en": "Authorization",
+"fr": "Authorization",
+"it": "Authorization",
+"ja": "Authorization",
+"pt": "Authorization",
+"ru": "Authorization",
+"vi": "Authorization"
+},
+"Automático/Equilibrado: sus frases para sus momentos; las respuestas nuevas con la voz de la nube si la tienes puesta, si no con la voz del teléfono.\\n": {
+"de": "Automatisch/Ausgewogen: ihre aufgenommenen Sätze für ihre Momente; neue Antworten mit der Cloud-Stimme, wenn du sie eingerichtet hast, sonst mit der Stimme des Telefons.\\n",
+"en": "Automatic/Balanced: her recorded phrases for her moments; new replies use the cloud voice if you have it set up, otherwise the phone's voice.\\n",
+"fr": "Automatique/Équilibré : ses phrases pour ses moments ; les nouvelles réponses avec la voix du cloud si tu l'as activée, sinon avec la voix du téléphone.\\n",
+"it": "Automatico/Bilanciato: le sue frasi per i suoi momenti; le risposte nuove con la voce cloud se la tieni attiva, altrimenti con la voce del telefono.\\n",
+"ja": "自動／バランス：場面ごとの録音済みフレーズを使います。新しい返答は、クラウド音声を設定していればそれで、そうでなければ端末の音声で話します。\\n",
+"pt": "Automático/Equilibrado: as frases dela para os momentos dela; as respostas novas com a voz da nuvem se você a tiver configurada, se não, com a voz do celular.\\n",
+"ru": "Автоматический/Сбалансированный: её записанные фразы для её моментов; новые ответы — голосом из облака, если он у тебя включён, иначе голосом телефона.\\n",
+"vi": "Tự động/Cân bằng: các câu đã ghi âm cho từng thời điểm; các câu trả lời mới dùng giọng đám mây nếu bạn đã cài, nếu không thì dùng giọng điện thoại.\\n"
+},
+"Avisos de la alarma, el temporizador y las neurodanzas.": {
+"de": "Hinweise für Wecker, Timer und Neurodances.",
+"en": "Alerts for the alarm, the timer and the neurodances.",
+"fr": "Alertes de l'alarme, du minuteur et des neurodanses.",
+"it": "Avvisi di sveglia, timer e neurodanze.",
+"ja": "アラーム、タイマー、ニューロダンスの通知。",
+"pt": "Avisos do alarme, do temporizador e das neurodanças.",
+"ru": "Уведомления от будильника, таймера и нейротанцев.",
+"vi": "Thông báo từ báo thức, hẹn giờ và neurodance."
+},
+"Añadir, editar o quitar, y Empezar ahora.": {
+"de": "Hinzufügen, bearbeiten oder entfernen, und Jetzt starten.",
+"en": "Add, edit or remove, and Start now.",
+"fr": "Ajouter, modifier ou supprimer, et Commencer maintenant.",
+"it": "Aggiungi, modifica o rimuovi, e Inizia ora.",
+"ja": "追加・編集・削除、そして「今すぐ開始」。",
+"pt": "Adicionar, editar ou remover, e Começar agora.",
+"ru": "Добавить, изменить или удалить, и Начать сейчас.",
+"vi": "Thêm, sửa hoặc xóa, và Bắt đầu ngay."
+},
+"Borrar los modelos del teléfono": {
+"de": "Modelle vom Handy löschen",
+"en": "Delete the models from the phone",
+"fr": "Supprimer les modèles du téléphone",
+"it": "Elimina i modelli dal telefono",
+"ja": "スマホからモデルを削除",
+"pt": "Apagar os modelos do celular",
+"ru": "Удалить модели с телефона",
+"vi": "Xóa các mô hình khỏi điện thoại"
+},
+"CANCIONES Y MÚSICA": {
+"de": "SONGS UND MUSIK",
+"en": "SONGS AND MUSIC",
+"fr": "CHANSONS ET MUSIQUE",
+"it": "CANZONI E MUSICA",
+"ja": "曲と音楽",
+"pt": "CANÇÕES E MÚSICA",
+"ru": "ПЕСНИ И МУЗЫКА",
+"vi": "BÀI HÁT VÀ ÂM NHẠC"
+},
+"Capri duerme contigo y, si quieres, te despierta.": {
+"de": "Capri schläft mit dir und weckt dich, wenn du willst.",
+"en": "Capri sleeps with you and, if you want, wakes you up.",
+"fr": "Capri dort avec toi et, si tu veux, te réveille.",
+"it": "Capri dorme con te e, se vuoi, ti sveglia.",
+"ja": "Capri はあなたと一緒に眠り、お望みならあなたを起こします。",
+"pt": "A Capri dorme com você e, se quiser, acorda você.",
+"ru": "Capri спит вместе с тобой и, если хочешь, будит тебя.",
+"vi": "Capri ngủ cùng bạn và, nếu bạn muốn, đánh thức bạn dậy."
+},
+"Capri no tiene permiso del micrófono. Actívalo en Ajustes de iPhone › Capri.": {
+"de": "Capri hat keine Mikrofon-Berechtigung. Aktiviere sie unter Einstellungen des iPhones › Capri.",
+"en": "Capri doesn't have microphone permission. Turn it on in iPhone Settings › Capri.",
+"fr": "Capri n'a pas l'autorisation du micro. Active-la dans Réglages de l'iPhone › Capri.",
+"it": "Capri non ha il permesso del microfono. Attivalo in Impostazioni di iPhone › Capri.",
+"ja": "Capri にはマイクの許可がありません。iPhone の設定 › Capri で許可してください。",
+"pt": "A Capri não tem permissão do microfone. Ative em Ajustes do iPhone › Capri.",
+"ru": "У Capri нет разрешения на микрофон. Включи его в Настройках iPhone › Capri.",
+"vi": "Capri chưa được cấp quyền micro. Hãy bật trong Cài đặt iPhone › Capri."
+},
+"Claude (Anthropic)": {
+"de": "Claude (Anthropic)",
+"en": "Claude (Anthropic)",
+"fr": "Claude (Anthropic)",
+"it": "Claude (Anthropic)",
+"ja": "Claude (Anthropic)",
+"pt": "Claude (Anthropic)",
+"ru": "Claude (Anthropic)",
+"vi": "Claude (Anthropic)"
+},
+"Clave de API": {
+"de": "API-Schlüssel",
+"en": "API key",
+"fr": "Clé d'API",
+"it": "Chiave API",
+"ja": "APIキー",
+"pt": "Chave de API",
+"ru": "API-ключ",
+"vi": "Khóa API"
+},
+"Clave guardada (escribe para añadir otra)": {
+"de": "Gespeicherter Schlüssel (schreibe, um einen weiteren hinzuzufügen)",
+"en": "Saved key (type to add another)",
+"fr": "Clé enregistrée (écris pour en ajouter une autre)",
+"it": "Chiave salvata (scrivi per aggiungerne un'altra)",
+"ja": "保存済みのキー（入力すると追加できます）",
+"pt": "Chave salva (digite para adicionar outra)",
+"ru": "Сохранённый ключ (введи, чтобы добавить другой)",
+"vi": "Khóa đã lưu (nhập để thêm khóa khác)"
+},
+"Clave quitada.": {
+"de": "Schlüssel entfernt.",
+"en": "Key removed.",
+"fr": "Clé supprimée.",
+"it": "Chiave rimossa.",
+"ja": "キーを削除しました。",
+"pt": "Chave removida.",
+"ru": "Ключ удалён.",
+"vi": "Đã xóa khóa."
+},
+"Claves quitadas.": {
+"de": "Schlüssel entfernt.",
+"en": "Keys removed.",
+"fr": "Clés supprimées.",
+"it": "Chiavi rimosse.",
+"ja": "キーを削除しました。",
+"pt": "Chaves removidas.",
+"ru": "Ключи удалены.",
+"vi": "Đã xóa khóa."
+},
+"Client ID de Spotify": {
+"de": "Spotify-Client-ID",
+"en": "Spotify Client ID",
+"fr": "Client ID Spotify",
+"it": "Client ID di Spotify",
+"ja": "Spotify の Client ID",
+"pt": "Client ID do Spotify",
+"ru": "Client ID Spotify",
+"vi": "Client ID của Spotify"
+},
+"Comandos y comunidad": {
+"de": "Befehle und Community",
+"en": "Commands and community",
+"fr": "Commandes et communauté",
+"it": "Comandi e comunità",
+"ja": "コマンドとコミュニティ",
+"pt": "Comandos e comunidade",
+"ru": "Команды и сообщество",
+"vi": "Lệnh và cộng đồng"
+},
+"Con alarma": {
+"de": "Mit Wecker",
+"en": "With alarm",
+"fr": "Avec alarme",
+"it": "Con sveglia",
+"ja": "アラーム付き",
+"pt": "Com alarme",
+"ru": "С будильником",
+"vi": "Có báo thức"
+},
+"Con el oído neuronal, Capri entiende lo que le pides en español o en inglés sin mandar tu voz a ningún lado. En teléfonos con poca memoria escribe lo que dices con el reconocimiento de Apple. Los modelos no vienen en la app: se bajan aquí.": {
+"de": "Mit dem neuronalen Gehör versteht Capri, was du auf Spanisch oder Englisch sagst, ohne deine Stimme irgendwohin zu senden. Auf Handys mit wenig Speicher schreibt sie, was du sagst, mit der Spracherkennung von Apple. Die Modelle sind nicht in der App enthalten: Sie werden hier heruntergeladen.",
+"en": "With neural hearing, Capri understands what you ask in Spanish or English without sending your voice anywhere. On phones with little memory it writes what you say using Apple's speech recognition. The models don't come with the app: they're downloaded here.",
+"fr": "Avec l'ouïe neuronale, Capri comprend ce que tu lui demandes en espagnol ou en anglais sans envoyer ta voix ailleurs. Sur les téléphones à peu de mémoire, elle écrit ce que tu dis avec la reconnaissance vocale d'Apple. Les modèles ne sont pas inclus dans l'app : ils se téléchargent ici.",
+"it": "Con l'udito neurale, Capri capisce quello che le chiedi in spagnolo o in inglese senza inviare la tua voce da nessuna parte. Sui telefoni con poca memoria scrive quello che dici con il riconoscimento vocale di Apple. I modelli non sono nell'app: si scaricano qui.",
+"ja": "ニューラル聴覚により、Capriはスペイン語か英語でのお願いを理解します。音声は外部に送信されません。メモリの少ないスマホでは、Appleの音声認識で話した内容を文字にします。モデルはアプリに含まれておらず、ここからダウンロードします。",
+"pt": "Com a audição neural, a Capri entende o que você pede em espanhol ou inglês sem enviar sua voz para lugar nenhum. Em celulares com pouca memória, ela escreve o que você diz com o reconhecimento de voz da Apple. Os modelos não vêm no app: eles são baixados aqui.",
+"ru": "С нейронным слухом Capri понимает, что ты просишь, на испанском или английском, и не отправляет твой голос никуда. На телефонах с малой памятью она записывает твои слова через распознавание речи Apple. Модели не входят в приложение: их можно скачать здесь.",
+"vi": "Với thính giác thần kinh, Capri hiểu những gì bạn yêu cầu bằng tiếng Tây Ban Nha hoặc tiếng Anh mà không gửi giọng nói của bạn đi đâu. Trên điện thoại ít bộ nhớ, cô ấy sẽ ghi lại những gì bạn nói bằng nhận dạng giọng nói của Apple. Các mô hình không có sẵn trong ứng dụng: bạn tải chúng xuống tại đây."
+},
+"Con tu propia clave de Fish Audio, habla con su voz en tiempo real en cada respuesta: empieza a sonar en medio segundo, mientras su IA todavía escribe. Necesita internet; sin él, o si tu clave se queda sin saldo, usa su voz del teléfono. Tu clave se guarda solo en este teléfono, cifrada.": {
+"de": "Mit deinem eigenen Fish-Audio-Schlüssel spricht sie bei jeder Antwort in Echtzeit: Die Wiedergabe beginnt nach einer halben Sekunde, während ihre KI noch schreibt. Dafür braucht es Internet; ohne Internet oder wenn dein Schlüssel kein Guthaben mehr hat, nutzt sie die Stimme des Telefons. Dein Schlüssel wird nur auf diesem Telefon verschlüsselt gespeichert.",
+"en": "With your own Fish Audio key, she speaks in real time in every reply: it starts playing in half a second, while her AI is still writing. It needs internet; without it, or if your key runs out of credit, she uses the phone's voice. Your key is stored only on this phone, encrypted.",
+"fr": "Avec ta propre clé Fish Audio, elle parle en temps réel à chaque réponse : la voix commence en une demi-seconde, pendant que son IA écrit encore. Il faut une connexion internet ; sans elle, ou si ta clé n'a plus de crédit, elle utilise la voix du téléphone. Ta clé n'est stockée que sur ce téléphone, chiffrée.",
+"it": "Con la tua chiave di Fish Audio, parla in tempo reale in ogni risposta: inizia a suonare in mezzo secondo, mentre la sua IA sta ancora scrivendo. Serve internet; senza, o se la tua chiave finisce il credito, usa la voce del telefono. La tua chiave viene salvata solo su questo telefono, cifrata.",
+"ja": "ご自身の Fish Audio キーを使うと、どの返答も彼女がリアルタイムで話します。AI がまだ書いている途中で、0.5 秒後には再生が始まります。インターネットが必要です。接続がない場合や、キーの残高がなくなった場合は端末の音声を使います。キーはこの端末にのみ暗号化して保存されます。",
+"pt": "Com a sua própria chave da Fish Audio, ela fala em tempo real em cada resposta: começa a tocar em meio segundo, enquanto a IA dela ainda está escrevendo. Precisa de internet; sem ela, ou se a sua chave ficar sem saldo, usa a voz do celular. Sua chave fica salva só neste celular, criptografada.",
+"ru": "С твоим собственным ключом Fish Audio она говорит в реальном времени в каждом ответе: звук начинается через полсекунды, пока её ИИ ещё пишет. Нужен интернет; без него или если на ключе закончился баланс, используется голос телефона. Твой ключ хранится только на этом телефоне, в зашифрованном виде.",
+"vi": "Với khóa Fish Audio của riêng bạn, cô ấy nói theo thời gian thực trong mỗi câu trả lời: bắt đầu phát sau nửa giây, khi AI của cô ấy vẫn đang viết. Cần có internet; không có, hoặc nếu khóa của bạn hết số dư, cô ấy sẽ dùng giọng của điện thoại. Khóa của bạn chỉ được lưu trên điện thoại này, đã mã hóa."
+},
+"Conectar Spotify ›": {
+"de": "Spotify verbinden ›",
+"en": "Connect Spotify ›",
+"fr": "Connecter Spotify ›",
+"it": "Collega Spotify ›",
+"ja": "Spotify に接続 ›",
+"pt": "Conectar o Spotify ›",
+"ru": "Подключить Spotify ›",
+"vi": "Kết nối Spotify ›"
+},
+"Conectar ›": {
+"de": "Verbinden ›",
+"en": "Connect ›",
+"fr": "Connecter ›",
+"it": "Connetti ›",
+"ja": "接続 ›",
+"pt": "Conectar ›",
+"ru": "Подключить ›",
+"vi": "Kết nối ›"
+},
+"Conjuntos para cada ánimo, de diario, de Cyberpunk: Edgerunners, de Navidad y de la comunidad. Accesorios que se ponen sobre cualquier conjunto, auras y efectos con movimiento, y filtros por categoría para encontrar lo que buscas.": {
+"de": "Outfits für jede Stimmung: Alltag, Cyberpunk: Edgerunners, Weihnachten und aus der Community. Accessoires, die über jedes Outfit getragen werden, Auren und bewegte Effekte sowie Filter nach Kategorie, um genau das Richtige zu finden.",
+"en": "Outfits for every mood: everyday, Cyberpunk: Edgerunners, Christmas and community ones. Accessories you can wear over any outfit, auras and animated effects, and category filters to find what you're looking for.",
+"fr": "Tenues pour toutes les humeurs : de tous les jours, Cyberpunk: Edgerunners, de Noël et de la communauté. Accessoires à porter sur n'importe quelle tenue, auras et effets animés, et filtres par catégorie pour trouver ce que tu cherches.",
+"it": "Outfit per ogni umore: di tutti i giorni, di Cyberpunk: Edgerunners, di Natale e della community. Accessori da mettere sopra qualsiasi outfit, aure ed effetti animati, e filtri per categoria per trovare quello che cerchi.",
+"ja": "気分に合わせた衣装：普段着、Cyberpunk: Edgerunners、クリスマス、コミュニティ製。どの衣装にも重ねられるアクセサリー、動くオーラやエフェクト、カテゴリで絞り込めるフィルターがあります。",
+"pt": "Looks para cada humor: do dia a dia, de Cyberpunk: Edgerunners, de Natal e da comunidade. Acessórios que vão por cima de qualquer look, auras e efeitos com movimento, e filtros por categoria para achar o que você procura.",
+"ru": "Наряды на любое настроение: повседневные, из Cyberpunk: Edgerunners, новогодние и от сообщества. Аксессуары, которые надеваются поверх любого наряда, ауры и анимированные эффекты, а также фильтры по категориям, чтобы найти нужное.",
+"vi": "Bộ trang phục cho mọi tâm trạng: hằng ngày, Cyberpunk: Edgerunners, Giáng sinh và từ cộng đồng. Phụ kiện mặc được trên bất kỳ bộ nào, hào quang và hiệu ứng chuyển động, cùng bộ lọc theo danh mục để tìm thứ bạn cần."
+},
+"Conseguir una clave ↗": {
+"de": "Schlüssel holen ↗",
+"en": "Get a key ↗",
+"fr": "Obtenir une clé ↗",
+"it": "Ottieni una chiave ↗",
+"ja": "キーを取得 ↗",
+"pt": "Conseguir uma chave ↗",
+"ru": "Получить ключ ↗",
+"vi": "Lấy khóa ↗"
+},
+"Convierte tu voz en texto para escribir en el chat. Si el dispositivo lo permite, el reconocimiento se hace en el propio iPhone.": {
+"de": "Wandelt deine Stimme in Text um, um im Chat zu schreiben. Wenn das Gerät es erlaubt, erfolgt die Erkennung direkt auf dem iPhone.",
+"en": "Turns your voice into text to write in the chat. If the device allows it, recognition happens on the iPhone itself.",
+"fr": "Transforme ta voix en texte pour écrire dans le chat. Si l'appareil le permet, la reconnaissance se fait sur l'iPhone lui-même.",
+"it": "Converte la tua voce in testo da scrivere in chat. Se il dispositivo lo consente, il riconoscimento avviene sull'iPhone stesso.",
+"ja": "声をチャットの文字に変換します。端末が対応していれば、認識は iPhone 上で行われます。",
+"pt": "Converte sua voz em texto para escrever no chat. Se o dispositivo permitir, o reconhecimento é feito no próprio iPhone.",
+"ru": "Превращает твой голос в текст для чата. Если устройство позволяет, распознавание происходит прямо на iPhone.",
+"vi": "Chuyển giọng nói của bạn thành văn bản để nhập vào chat. Nếu thiết bị cho phép, việc nhận dạng sẽ diễn ra ngay trên iPhone."
+},
+"Cualquier otra cosa se la pregunta a su IA y te contesta en voz alta: «Capri, cuéntame un chiste», «Capri, ¿cómo se dice gato en japonés?»": {
+"de": "Alles andere fragt sie ihre KI und antwortet dir laut: «Capri, erzähl mir einen Witz», «Capri, wie sagt man Katze auf Japanisch?»",
+"en": "Anything else she asks her AI and answers you out loud: «Capri, tell me a joke», «Capri, how do you say cat in Japanese?»",
+"fr": "Tout le reste, elle le demande à son IA et te répond à voix haute : «Capri, raconte-moi une blague», «Capri, comment dit-on chat en japonais ?»",
+"it": "Tutto il resto lo chiede alla sua IA e ti risponde ad alta voce: «Capri, raccontami una barzelletta», «Capri, come si dice gatto in giapponese?»",
+"ja": "それ以外は、Capriが自分のAIに聞いて声に出して答えます：「Capri、ジョークを言って」「Capri、猫は日本語で何て言う？」",
+"pt": "Qualquer outra coisa ela pergunta para a IA dela e responde em voz alta: «Capri, me conta uma piada», «Capri, como se diz gato em japonês?»",
+"ru": "Всё остальное она спрашивает у своего ИИ и отвечает тебе вслух: «Capri, расскажи шутку», «Capri, как по-японски будет кошка?»",
+"vi": "Mọi thứ khác cô ấy hỏi AI của mình và trả lời bạn thành tiếng: «Capri, kể tôi nghe một câu đùa», «Capri, con mèo tiếng Nhật nói thế nào?»"
+},
+"Cuando le pides una canción, suena aquí (Spotify solo si lo tienes instalado; si no, se abre en la web).": {
+"de": "Wenn du einen Song verlangst, wird er hier abgespielt (Spotify nur, wenn du es installiert hast; sonst öffnet er sich im Web).",
+"en": "When you ask for a song, it plays here (Spotify only if you have it installed; otherwise it opens on the web).",
+"fr": "Quand tu lui demandes une chanson, elle joue ici (Spotify seulement si tu l'as installé ; sinon, ça s'ouvre sur le web).",
+"it": "Quando le chiedi una canzone, suona qui (Spotify solo se lo hai installato; altrimenti si apre sul web).",
+"ja": "曲をリクエストすると、ここで再生されます（Spotifyはインストール済みの場合のみ。そうでなければWebで開きます）。",
+"pt": "Quando você pede uma música, ela toca aqui (Spotify só se você tiver instalado; se não, abre na web).",
+"ru": "Когда ты просишь песню, она играет здесь (Spotify — только если он установлен; иначе откроется в браузере).",
+"vi": "Khi bạn yêu cầu một bài hát, bài đó sẽ phát ở đây (Spotify chỉ khi bạn đã cài đặt; nếu không, nó sẽ mở trên web)."
+},
+"Cuéntanos qué pasó y le llega a Emma por Discord. Con el texto van la versión de la app, tu iPhone y tu versión de iOS. Los correos se quitan antes de enviarlo.": {
+"de": "Erzähl uns, was passiert ist. Es geht über Discord an Emma. Zusammen mit dem Text werden die App-Version, dein iPhone und deine iOS-Version mitgesendet. E-Mail-Adressen werden vor dem Senden entfernt.",
+"en": "Tell us what happened and it reaches Emma through Discord. The app version, your iPhone and your iOS version are sent with the text. Email addresses are removed before sending.",
+"fr": "Dis-nous ce qui s'est passé, ça arrive à Emma via Discord. Avec le texte, on envoie la version de l'app, ton iPhone et ta version d'iOS. Les adresses e-mail sont supprimées avant l'envoi.",
+"it": "Raccontaci cosa è successo: arriva a Emma tramite Discord. Insieme al testo vanno la versione dell'app, il tuo iPhone e la tua versione di iOS. Le email vengono rimosse prima dell'invio.",
+"ja": "何が起きたか教えてください。Discord 経由で Emma に届きます。文章と一緒に、アプリのバージョン、iPhone、iOS のバージョンが送られます。メールアドレスは送信前に削除されます。",
+"pt": "Conte o que aconteceu e chega à Emma pelo Discord. Junto com o texto vão a versão do app, seu iPhone e sua versão do iOS. Os e-mails são removidos antes de enviar.",
+"ru": "Расскажи, что случилось, и это уйдёт Emma через Discord. Вместе с текстом отправляются версия приложения, твой iPhone и версия iOS. Адреса почты удаляются перед отправкой.",
+"vi": "Hãy cho chúng tôi biết chuyện gì đã xảy ra, và nó sẽ đến tay Emma qua Discord. Cùng với nội dung là phiên bản ứng dụng, iPhone và phiên bản iOS của bạn. Địa chỉ email sẽ được xóa trước khi gửi."
+},
+"Deezer ↗": {
+"de": "Deezer ↗",
+"en": "Deezer ↗",
+"fr": "Deezer ↗",
+"it": "Deezer ↗",
+"ja": "Deezer ↗",
+"pt": "Deezer ↗",
+"ru": "Deezer ↗",
+"vi": "Deezer ↗"
+},
+"Después de decir su nombre, lo que le pides lo escribe un modelo Whisper en la nube, con tu clave de Groq (gratis) o de OpenAI. Solo se envía el sonido de esa petición, y solo después de su nombre.": {
+"de": "Nachdem du ihren Namen gesagt hast, wird deine Anfrage von einem Whisper-Modell in der Cloud transkribiert, mit deinem Groq-Schlüssel (kostenlos) oder OpenAI-Schlüssel. Nur der Ton dieser Anfrage wird gesendet, und nur nach ihrem Namen.",
+"en": "After you say her name, what you ask is transcribed by a Whisper model in the cloud, using your Groq key (free) or OpenAI key. Only the audio of that request is sent, and only after her name.",
+"fr": "Après avoir dit son nom, ce que tu demandes est transcrit par un modèle Whisper dans le cloud, avec ta clé Groq (gratuite) ou OpenAI. Seul le son de cette demande est envoyé, et uniquement après son nom.",
+"it": "Dopo che dici il suo nome, ciò che le chiedi viene trascritto da un modello Whisper nel cloud, con la tua chiave Groq (gratis) o OpenAI. Viene inviato solo l'audio di quella richiesta, e solo dopo il suo nome.",
+"ja": "彼女の名前を呼んだあと、頼んだ内容はクラウド上の Whisper モデルが文字に変換します。ご自身の Groq キー（無料）か OpenAI キーを使います。送信されるのは、その依頼の音声だけで、名前を呼んだ後に限ります。",
+"pt": "Depois de dizer o nome dela, o que você pede é transcrito por um modelo Whisper na nuvem, com a sua chave do Groq (grátis) ou da OpenAI. Só o som desse pedido é enviado, e só depois do nome dela.",
+"ru": "После её имени то, что ты просишь, расшифровывает модель Whisper в облаке, с твоим ключом Groq (бесплатно) или OpenAI. Отправляется только звук этого запроса и только после её имени.",
+"vi": "Sau khi bạn gọi tên cô ấy, nội dung bạn yêu cầu sẽ được chuyển thành văn bản bằng mô hình Whisper trên đám mây, dùng khóa Groq (miễn phí) hoặc OpenAI của bạn. Chỉ âm thanh của yêu cầu đó được gửi đi, và chỉ sau khi gọi tên cô ấy."
+},
+"Dime qué días tienes clase y a qué hora: una hora antes te llega mi aviso. También puedes anotar estudio, trabajo, gym o concentración. Todo se queda en tu teléfono.": {
+"de": "Sag mir, an welchen Tagen und zu welcher Uhrzeit du Unterricht hast: Eine Stunde vorher bekommst du meinen Hinweis. Du kannst auch Lernen, Arbeit, Training oder Konzentration eintragen. Alles bleibt auf deinem Telefon.",
+"en": "Tell me which days you have class and at what time: an hour before, my reminder reaches you. You can also note study, work, gym or focus time. Everything stays on your phone.",
+"fr": "Dis-moi quels jours tu as cours et à quelle heure : une heure avant, mon rappel t'arrive. Tu peux aussi noter études, travail, gym ou concentration. Tout reste sur ton téléphone.",
+"it": "Dimmi che giorni hai lezione e a che ora: un'ora prima ti arriva il mio avviso. Puoi anche segnare studio, lavoro, palestra o concentrazione. Tutto resta sul tuo telefono.",
+"ja": "授業のある曜日と時間を教えてください。1時間前にお知らせします。勉強、仕事、ジム、集中の予定も登録できます。すべてこの端末に保存されます。",
+"pt": "Me diga em quais dias você tem aula e em que horário: uma hora antes, meu aviso chega até você. Você também pode anotar estudo, trabalho, academia ou concentração. Tudo fica no seu celular.",
+"ru": "Скажи, в какие дни у тебя занятия и во сколько: за час до этого придёт моё напоминание. Также можно отметить учёбу, работу, зал или концентрацию. Всё остаётся на твоём телефоне.",
+"vi": "Hãy cho tôi biết những ngày nào bạn có lớp và vào giờ nào: trước một giờ, lời nhắc của tôi sẽ đến bạn. Bạn cũng có thể ghi chú việc học, làm việc, tập gym hoặc tập trung. Mọi thứ đều ở lại trên điện thoại của bạn."
+},
+"Dirección de tu servidor": {
+"de": "Adresse deines Servers",
+"en": "Your server address",
+"fr": "Adresse de ton serveur",
+"it": "Indirizzo del tuo server",
+"ja": "サーバーのアドレス",
+"pt": "Endereço do seu servidor",
+"ru": "Адрес твоего сервера",
+"vi": "Địa chỉ máy chủ của bạn"
+},
+"Discord, TikTok y las novedades antes que nadie": {
+"de": "Discord, TikTok und Neuigkeiten vor allen anderen",
+"en": "Discord, TikTok and news before anyone else",
+"fr": "Discord, TikTok et les nouveautés avant tout le monde",
+"it": "Discord, TikTok e le novità prima di tutti",
+"ja": "Discord、TikTok、新機能をいち早く",
+"pt": "Discord, TikTok e as novidades antes de todo mundo",
+"ru": "Discord, TikTok и новости раньше всех",
+"vi": "Discord, TikTok và tin mới trước tiên"
+},
+"EDITAR PERFIL ›": {
+"de": "PROFIL BEARBEITEN ›",
+"en": "EDIT PROFILE ›",
+"fr": "MODIFIER LE PROFIL ›",
+"it": "MODIFICA PROFILO ›",
+"ja": "プロフィールを編集 ›",
+"pt": "EDITAR PERFIL ›",
+"ru": "РЕДАКТИРОВАТЬ ПРОФИЛЬ ›",
+"vi": "CHỈNH SỬA HỒ SƠ ›"
+},
+"El escáner revisa las apps instaladas y sus permisos de Android. iPhone no deja a una app ver las demás apps ni sus permisos, así que aquí no hay nada que escanear.": {
+"de": "Der Scanner prüft installierte Apps und deren Android-Berechtigungen. Das iPhone erlaubt einer App nicht, andere Apps oder deren Berechtigungen zu sehen. Hier gibt es also nichts zu scannen.",
+"en": "The scanner checks installed apps and their Android permissions. iPhone doesn't let an app see other apps or their permissions, so there's nothing to scan here.",
+"fr": "Le scanner vérifie les apps installées et leurs autorisations Android. L'iPhone ne permet pas à une app de voir les autres apps ni leurs autorisations, donc il n'y a rien à scanner ici.",
+"it": "Lo scanner controlla le app installate e i loro permessi Android. L'iPhone non permette a un'app di vedere le altre app o i loro permessi, quindi qui non c'è nulla da scansionare.",
+"ja": "スキャナーは、インストール済みアプリと Android の権限を確認します。iPhone ではアプリが他のアプリや権限を見られないため、ここにスキャンする対象はありません。",
+"pt": "O scanner verifica os apps instalados e as permissões deles no Android. O iPhone não deixa um app ver os outros apps nem as permissões deles, então não há nada para escanear aqui.",
+"ru": "Сканер проверяет установленные приложения и их разрешения в Android. iPhone не позволяет приложению видеть другие приложения и их разрешения, поэтому здесь сканировать нечего.",
+"vi": "Trình quét kiểm tra các ứng dụng đã cài và quyền của chúng trên Android. iPhone không cho ứng dụng xem ứng dụng khác hay quyền của chúng, nên ở đây không có gì để quét."
+},
+"El idioma de la app, su IA y tus claves": {
+"de": "App-Sprache, ihre KI und deine Schlüssel",
+"en": "The app language, her AI and your keys",
+"fr": "La langue de l'app, son IA et tes clés",
+"it": "La lingua dell'app, la sua IA e le tue chiavi",
+"ja": "アプリの言語、彼女の AI、あなたのキー",
+"pt": "O idioma do app, a IA dela e suas chaves",
+"ru": "Язык приложения, её ИИ и твои ключи",
+"vi": "Ngôn ngữ ứng dụng, AI của cô ấy và khóa của bạn"
+},
+"El modelo pequeño de sus oídos, que escucha su nombre sin conexión. Se baja una vez por idioma, si lo quieres.": {
+"de": "Das kleine Modell für ihre Ohren, das offline auf ihren Namen hört. Wird einmal pro Sprache heruntergeladen, falls du es willst.",
+"en": "The small model for her ears that listens for her name offline. Downloaded once per language, if you want it.",
+"fr": "Le petit modèle de ses oreilles, qui écoute son nom hors ligne. Téléchargé une fois par langue, si tu le veux.",
+"it": "Il piccolo modello delle sue orecchie che ascolta il suo nome offline. Si scarica una volta per lingua, se lo vuoi.",
+"ja": "彼女の耳の小さなモデルで、名前をオフラインで聞き取ります。希望すれば、言語ごとに一度ダウンロードされます。",
+"pt": "O modelo pequeno dos ouvidos dela, que escuta o nome dela sem conexão. Baixado uma vez por idioma, se você quiser.",
+"ru": "Небольшая модель её слуха, которая слушает её имя офлайн. Скачивается один раз для каждого языка, если хочешь.",
+"vi": "Mô hình nhỏ cho đôi tai của cô ấy, lắng nghe tên cô ấy khi ngoại tuyến. Tải về một lần cho mỗi ngôn ngữ, nếu bạn muốn."
+},
+"El modo ligero la dibuja con menos píxeles y quita el desenfoque detrás de sus menús: va más fluida en teléfonos viejos y gasta menos batería. En automático se activa sola en teléfonos con poca memoria o un sistema antiguo.": {
+"de": "Der Schlankmodus zeichnet sie mit weniger Pixeln und entfernt die Unschärfe hinter ihren Menüs: Sie läuft auf älteren Handys flüssiger und verbraucht weniger Akku. Auf „Automatisch“ schaltet er sich bei Handys mit wenig Arbeitsspeicher oder altem System von selbst ein.",
+"en": "Lite mode draws her with fewer pixels and removes the blur behind her menus: she runs smoother on older phones and uses less battery. On Automatic it turns on by itself on phones with little memory or an old system.",
+"fr": "Le mode léger la dessine avec moins de pixels et retire le flou derrière ses menus : elle est plus fluide sur les vieux téléphones et consomme moins de batterie. En automatique, il s'active tout seul sur les téléphones à peu de mémoire ou avec un système ancien.",
+"it": "La modalità leggera la disegna con meno pixel e toglie la sfocatura dietro i suoi menu: va più fluida sui telefoni vecchi e consuma meno batteria. In automatico si attiva da sola sui telefoni con poca memoria o un sistema vecchio.",
+"ja": "軽量モードでは、ピクセル数を減らして描画し、メニュー背面のぼかしを取り除きます。古い端末でも滑らかに動き、バッテリーの消費も抑えられます。自動では、メモリが少ない端末や古いシステムの端末で自動的にオンになります。",
+"pt": "O modo leve a desenha com menos pixels e tira o desfoque atrás dos menus dela: ela fica mais fluida em celulares antigos e gasta menos bateria. No automático, ele se ativa sozinho em celulares com pouca memória ou sistema antigo.",
+"ru": "Облегчённый режим рисует её меньшим количеством пикселей и убирает размытие за её меню: на старых телефонах она работает плавнее и меньше расходует батарею. В автоматическом режиме он включается сам на телефонах с малым объёмом памяти или старой системой.",
+"vi": "Chế độ nhẹ vẽ cô ấy bằng ít điểm ảnh hơn và bỏ hiệu ứng mờ phía sau menu của cô ấy: chạy mượt hơn trên điện thoại cũ và tiết kiệm pin hơn. Ở chế độ tự động, chế độ này tự bật trên điện thoại ít bộ nhớ hoặc hệ thống cũ."
+},
+"El permiso de calendario todavía no está disponible en esta versión de la app.": {
+"de": "Die Kalender-Berechtigung ist in dieser App-Version noch nicht verfügbar.",
+"en": "The calendar permission isn't available in this version of the app yet.",
+"fr": "L'autorisation du calendrier n'est pas encore disponible dans cette version de l'app.",
+"it": "Il permesso del calendario non è ancora disponibile in questa versione dell'app.",
+"ja": "カレンダーの許可は、このバージョンのアプリではまだ利用できません。",
+"pt": "A permissão de agenda ainda não está disponível nesta versão do app.",
+"ru": "Разрешение на календарь пока недоступно в этой версии приложения.",
+"vi": "Quyền truy cập lịch chưa có trong phiên bản ứng dụng này."
+},
+"El ritmo con el que hablas, para que sus oídos te entiendan mejor.": {
+"de": "Dein Sprechtempo, damit ihre Ohren dich besser verstehen.",
+"en": "The pace you speak at, so her ears understand you better.",
+"fr": "Le rythme auquel tu parles, pour qu'elle te comprenne mieux.",
+"it": "Il ritmo con cui parli, così le sue orecchie ti capiscono meglio.",
+"ja": "話す速さ。彼女の耳があなたの話をよりよく聞き取れるようにします。",
+"pt": "O ritmo com que você fala, para que os ouvidos dela entendam você melhor.",
+"ru": "Темп твоей речи, чтобы её слух лучше тебя понимал.",
+"vi": "Tốc độ bạn nói, để đôi tai của cô ấy hiểu bạn tốt hơn."
+},
+"Elegir": {
+"de": "Wählen",
+"en": "Choose",
+"fr": "Choisir",
+"it": "Scegli",
+"ja": "選ぶ",
+"pt": "Escolher",
+"ru": "Выбрать",
+"vi": "Chọn"
+},
+"Elegir la fecha ›": {
+"de": "Datum wählen ›",
+"en": "Choose the date ›",
+"fr": "Choisir la date ›",
+"it": "Scegli la data ›",
+"ja": "日付を選ぶ ›",
+"pt": "Escolher a data ›",
+"ru": "Выбрать дату ›",
+"vi": "Chọn ngày ›"
+},
+"Elige el que usa Capri con esta IA. Sin elegir, ella escoge.": {
+"de": "Wähle aus, was Capri mit dieser KI verwendet. Ohne Auswahl wählt sie selbst.",
+"en": "Pick the one Capri uses with this AI. If you don't pick, she chooses.",
+"fr": "Choisis celui que Capri utilise avec cette IA. Sans choix, c'est elle qui décide.",
+"it": "Scegli quello che Capri usa con questa IA. Se non scegli, sceglie lei.",
+"ja": "このAIでCapriが使うモデルを選んでください。選ばない場合は、Capriが自分で選びます。",
+"pt": "Escolha o que a Capri usa com esta IA. Sem escolher, ela escolhe.",
+"ru": "Выбери, какой Capri будет использовать с этим ИИ. Если не выбрать, она выберет сама.",
+"vi": "Chọn mô hình Capri dùng với AI này. Nếu không chọn, cô ấy sẽ tự chọn."
+},
+"En Ajustes › Oídos puedes activar «Recordar mi voz en mis otros teléfonos» (viene apagado).": {
+"de": "Unter Einstellungen › Ohren kannst du «Meine Stimme auf meinen anderen Handys merken» aktivieren (ist standardmäßig aus).",
+"en": "In Settings › Ears you can turn on «Remember my voice on my other phones» (it's off by default).",
+"fr": "Dans Réglages › Oreilles, tu peux activer «Retenir ma voix sur mes autres téléphones» (désactivé par défaut).",
+"it": "In Impostazioni › Orecchie puoi attivare «Ricorda la mia voce sugli altri miei telefoni» (è disattivato).",
+"ja": "設定 › 耳で「他のスマホでも自分の声を覚える」をオンにできます（初期値はオフ）。",
+"pt": "Em Configurações › Ouvidos você pode ativar «Lembrar minha voz nos meus outros celulares» (vem desativado).",
+"ru": "В Настройках › Слух можно включить «Запоминать мой голос на других телефонах» (по умолчанию выключено).",
+"vi": "Trong Cài đặt › Tai, bạn có thể bật «Ghi nhớ giọng nói của tôi trên các điện thoại khác» (mặc định đang tắt)."
+},
+"En iPhone hoy dice sus frases grabadas, habla con la voz de la nube si la pones, o con la voz del teléfono.": {
+"de": "Auf dem iPhone sagt sie heute ihre aufgenommenen Sätze, spricht mit der Cloud-Stimme, wenn du eine eingestellt hast, oder mit der Stimme des Telefons.",
+"en": "On iPhone today she says her recorded phrases, speaks with the cloud voice if you set one, or with the phone's voice.",
+"fr": "Sur iPhone, elle dit aujourd'hui ses phrases enregistrées, parle avec la voix du cloud si tu l'as activée, ou avec la voix du téléphone.",
+"it": "Su iPhone oggi dice le sue frasi registrate, parla con la voce cloud se la imposti, o con la voce del telefono.",
+"ja": "iPhone では今、録音済みのフレーズを話し、クラウド音声を設定していればそれで、そうでなければ端末の音声で話します。",
+"pt": "No iPhone, hoje ela fala as frases gravadas, usa a voz da nuvem se você a configurar, ou a voz do celular.",
+"ru": "На iPhone сегодня она произносит свои записанные фразы, говорит голосом из облака, если ты его включил, или голосом телефона.",
+"vi": "Trên iPhone hôm nay, cô ấy nói các câu đã ghi âm, nói bằng giọng đám mây nếu bạn đã cài, hoặc bằng giọng của điện thoại."
+},
+"En iPhone y iPad Capri no puede ver ni capturar otras apps, así que «Que vea tu pantalla» y su píldora solo existen en la versión de Android.": {
+"de": "Auf iPhone und iPad kann Capri andere Apps weder sehen noch aufnehmen. Deshalb gibt es „Sieh dir meinen Bildschirm an“ und ihre Pille nur in der Android-Version.",
+"en": "On iPhone and iPad, Capri can't see or capture other apps, so “Let her see your screen” and its pill only exist in the Android version.",
+"fr": "Sur iPhone et iPad, Capri ne peut pas voir ni capturer d'autres apps, donc « Qu'elle voie ton écran » et sa pastille n'existent que dans la version Android.",
+"it": "Su iPhone e iPad Capri non può vedere né catturare altre app, quindi «Guarda il mio schermo» e la sua pillola esistono solo nella versione Android.",
+"ja": "iPhone と iPad では Capri は他のアプリを見たりキャプチャしたりできないため、「画面を見せて」とそのピルは Android 版でのみ使えます。",
+"pt": "No iPhone e no iPad, a Capri não consegue ver nem capturar outros apps, então « Deixa ela ver sua tela » e a pílula dela só existem na versão para Android.",
+"ru": "На iPhone и iPad Capri не может видеть и снимать другие приложения, поэтому «Пусть она увидит твой экран» и её плашка есть только в версии для Android.",
+"vi": "Trên iPhone và iPad, Capri không thể xem hay ghi lại ứng dụng khác, nên “Để cô ấy xem màn hình của bạn” và nút hiển thị của cô ấy chỉ có trong phiên bản Android."
+},
+"En iPhone, su voz neuronal llega pronto: por ahora este modo responde por escrito.": {
+"de": "Auf dem iPhone kommt ihre neuronale Stimme bald: Vorerst antwortet dieser Modus schriftlich.",
+"en": "On iPhone, her neural voice is coming soon: for now this mode replies in writing.",
+"fr": "Sur iPhone, sa voix neuronale arrive bientôt : pour l'instant, ce mode répond par écrit.",
+"it": "Su iPhone, la sua voce neurale arriverà presto: per ora questa modalità risponde per iscritto.",
+"ja": "iPhone では、ニューラルボイスは近日対応予定です。当面このモードは文字で応答します。",
+"pt": "No iPhone, a voz neural dela chega em breve: por enquanto, este modo responde por escrito.",
+"ru": "На iPhone её нейроголос скоро появится: пока этот режим отвечает текстом.",
+"vi": "Trên iPhone, giọng nói thần kinh của cô ấy sắp có: hiện tại chế độ này trả lời bằng văn bản."
+},
+"En tu PC: abre Ollama, en sus ajustes activa «Expose Ollama to the network», y escribe aquí la IP del PC. Los dos en el mismo Wi-Fi. La IP sale en el PC en Configuración › Red. Algo como 192.168.1.20.": {
+"de": "Auf deinem PC: Öffne Ollama, aktiviere in den Einstellungen «Expose Ollama to the network» und gib hier die IP des PCs ein. Beide im selben WLAN. Die IP steht am PC unter Einstellungen › Netzwerk. Etwa so: 192.168.1.20.",
+"en": "On your PC: open Ollama, in its settings turn on «Expose Ollama to the network», and type the PC's IP here. Both on the same Wi-Fi. The IP is shown on the PC under Settings › Network. Something like 192.168.1.20.",
+"fr": "Sur ton PC : ouvre Ollama, dans ses réglages active «Expose Ollama to the network», et saisis ici l'IP du PC. Les deux sur le même Wi-Fi. L'IP s'affiche sur le PC dans Paramètres › Réseau. Quelque chose comme 192.168.1.20.",
+"it": "Sul tuo PC: apri Ollama, nelle sue impostazioni attiva «Expose Ollama to the network» e scrivi qui l'IP del PC. Entrambi sulla stessa Wi-Fi. L'IP si trova sul PC in Impostazioni › Rete. Tipo 192.168.1.20.",
+"ja": "PCで：Ollamaを開き、設定で「Expose Ollama to the network」をオンにして、PCのIPをここに入力してください。両方とも同じWi-Fiに接続します。IPはPCの設定 › ネットワークに表示されます。例：192.168.1.20",
+"pt": "No seu PC: abra o Ollama, nas configurações ative «Expose Ollama to the network» e digite aqui o IP do PC. Os dois no mesmo Wi-Fi. O IP aparece no PC em Configurações › Rede. Algo como 192.168.1.20.",
+"ru": "На ПК: открой Ollama, в её настройках включи «Expose Ollama to the network» и введи здесь IP ПК. Оба устройства должны быть в одной Wi-Fi сети. IP указан на ПК в Настройки › Сеть. Что-то вроде 192.168.1.20.",
+"vi": "Trên PC: mở Ollama, trong phần cài đặt bật «Expose Ollama to the network», rồi nhập IP của PC vào đây. Cả hai phải cùng Wi-Fi. IP hiển thị trên PC ở Cài đặt › Mạng. Ví dụ như 192.168.1.20."
+},
+"En vivo: Ajustes → Que vea tu pantalla → Ver en vivo": {
+"de": "Live: Einstellungen → Sie soll deinen Bildschirm sehen → Live ansehen",
+"en": "Live: Settings → Let her see your screen → Live view",
+"fr": "En direct : Réglages → Qu'elle voie ton écran → Voir en direct",
+"it": "In diretta: Impostazioni → Che veda il tuo schermo → Vedi in diretta",
+"ja": "ライブ：設定 → 画面を見せる → ライブ表示",
+"pt": "Ao vivo: Configurações → Que ela veja sua tela → Ver ao vivo",
+"ru": "В реальном времени: Настройки → Пусть видит твой экран → Смотреть в реальном времени",
+"vi": "Trực tiếp: Cài đặt → Cho cô ấy xem màn hình → Xem trực tiếp"
+},
+"Enlace de tu directo": {
+"de": "Link zu deinem Livestream",
+"en": "Your live stream link",
+"fr": "Lien de ton direct",
+"it": "Link della tua diretta",
+"ja": "ライブ配信のリンク",
+"pt": "Link da sua transmissão ao vivo",
+"ru": "Ссылка на твой стрим",
+"vi": "Liên kết phát trực tiếp của bạn"
+},
+"Entrar al Discord ↗": {
+"de": "Discord beitreten ↗",
+"en": "Join the Discord ↗",
+"fr": "Rejoindre le Discord ↗",
+"it": "Entra nel Discord ↗",
+"ja": "Discordに参加 ↗",
+"pt": "Entrar no Discord ↗",
+"ru": "Войти в Discord ↗",
+"vi": "Vào Discord ↗"
+},
+"Enviar mi diseño ↗": {
+"de": "Meinen Entwurf senden ↗",
+"en": "Send my design ↗",
+"fr": "Envoyer mon design ↗",
+"it": "Invia il mio design ↗",
+"ja": "自分のデザインを送る ↗",
+"pt": "Enviar meu design ↗",
+"ru": "Отправить мой дизайн ↗",
+"vi": "Gửi thiết kế của tôi ↗"
+},
+"Enviar ›": {
+"de": "Senden ›",
+"en": "Send ›",
+"fr": "Envoyer ›",
+"it": "Invia ›",
+"ja": "送信 ›",
+"pt": "Enviar ›",
+"ru": "Отправить ›",
+"vi": "Gửi ›"
+},
+"Esa clave no funciona.": {
+"de": "Dieser Schlüssel funktioniert nicht.",
+"en": "That key doesn't work.",
+"fr": "Cette clé ne fonctionne pas.",
+"it": "Questa chiave non funziona.",
+"ja": "そのキーは使えません。",
+"pt": "Essa chave não funciona.",
+"ru": "Этот ключ не работает.",
+"vi": "Khóa đó không hoạt động."
+},
+"Escuchando: dile «Capri, …» con el chat abierto.": {
+"de": "Hört zu: Sag «Capri, …», während der Chat offen ist.",
+"en": "Listening: say «Capri, …» with the chat open.",
+"fr": "À l'écoute : dis «Capri, …» avec le chat ouvert.",
+"it": "In ascolto: dì «Capri, …» con la chat aperta.",
+"ja": "聞いています：チャットを開いた状態で「Capri、…」と言ってください。",
+"pt": "Ouvindo: diga «Capri, …» com o chat aberto.",
+"ru": "Слушаю: скажи «Capri, …» при открытом чате.",
+"vi": "Đang lắng nghe: hãy nói «Capri, …» khi chat đang mở."
+},
+"Escuchar y elegir ›": {
+"de": "Anhören und auswählen ›",
+"en": "Listen and choose ›",
+"fr": "Écouter et choisir ›",
+"it": "Ascolta e scegli ›",
+"ja": "聞いて選ぶ ›",
+"pt": "Ouvir e escolher ›",
+"ru": "Слушать и выбрать ›",
+"vi": "Nghe và chọn ›"
+},
+"Ese ID no parece válido.": {
+"de": "Diese ID scheint ungültig zu sein.",
+"en": "That ID doesn't look valid.",
+"fr": "Cet ID ne semble pas valide.",
+"it": "Questo ID non sembra valido.",
+"ja": "そのIDは有効ではないようです。",
+"pt": "Esse ID não parece válido.",
+"ru": "Этот ID, похоже, недействителен.",
+"vi": "ID này có vẻ không hợp lệ."
+},
+"Español": {
+"de": "Spanisch",
+"en": "Spanish",
+"fr": "Espagnol",
+"it": "Spagnolo",
+"ja": "スペイン語",
+"pt": "Espanhol",
+"ru": "Испанский",
+"vi": "Tiếng Tây Ban Nha"
+},
+"Esta lista es la de Android. Los comandos que abren apps, prenden la linterna, cambian el volumen o usan tu celular por ti todavía no funcionan en iPhone.": {
+"de": "Diese Liste gilt für Android. Die Befehle, die Apps öffnen, die Taschenlampe einschalten, die Lautstärke ändern oder dein Handy für dich bedienen, funktionieren auf dem iPhone noch nicht.",
+"en": "This list is for Android. The commands that open apps, turn on the flashlight, change the volume or use your phone for you don't work on iPhone yet.",
+"fr": "Cette liste est celle d'Android. Les commandes qui ouvrent des apps, allument la lampe, changent le volume ou utilisent ton téléphone à ta place ne fonctionnent pas encore sur iPhone.",
+"it": "Questa lista è quella di Android. I comandi che aprono app, accendono la torcia, cambiano il volume o usano il telefono al posto tuo non funzionano ancora su iPhone.",
+"ja": "このリストはAndroid向けです。アプリを開く、ライトをつける、音量を変える、スマホを代わりに操作するコマンドは、iPhoneではまだ使えません。",
+"pt": "Esta lista é a do Android. Os comandos que abrem apps, acendem a lanterna, mudam o volume ou usam seu celular por você ainda não funcionam no iPhone.",
+"ru": "Этот список для Android. Команды, которые открывают приложения, включают фонарик, меняют громкость или управляют телефоном за тебя, пока не работают на iPhone.",
+"vi": "Danh sách này dành cho Android. Các lệnh mở ứng dụng, bật đèn pin, đổi âm lượng hoặc dùng điện thoại thay bạn hiện chưa chạy trên iPhone."
+},
+"FANTASMA Y GRAVEDAD": {
+"de": "GEIST UND SCHWERKRAFT",
+"en": "GHOST AND GRAVITY",
+"fr": "FANTÔME ET GRAVITÉ",
+"it": "FANTASMA E GRAVITÀ",
+"ja": "ゴーストと重力",
+"pt": "FANTASMA E GRAVIDADE",
+"ru": "ПРИЗРАК И ГРАВИТАЦИЯ",
+"vi": "BÓNG MA VÀ TRỌNG LỰC"
+},
+"Fecha": {
+"de": "Datum",
+"en": "Date",
+"fr": "Date",
+"it": "Data",
+"ja": "日付",
+"pt": "Data",
+"ru": "Дата",
+"vi": "Ngày"
+},
+"Fish Audio": {
+"de": "Fish Audio",
+"en": "Fish Audio",
+"fr": "Fish Audio",
+"it": "Fish Audio",
+"ja": "Fish Audio",
+"pt": "Fish Audio",
+"ru": "Fish Audio",
+"vi": "Fish Audio"
+},
+"Gamer, consejos mientras juegas y streaming": {
+"de": "Gamer, Tipps beim Spielen und Streaming",
+"en": "Gamer, tips while you play and streaming",
+"fr": "Gamer, conseils pendant que tu joues et streaming",
+"it": "Gamer, consigli mentre giochi e streaming",
+"ja": "ゲーマー、プレイ中のヒント、配信",
+"pt": "Gamer, dicas enquanto você joga e streaming",
+"ru": "Геймер, советы во время игры и стриминг",
+"vi": "Gamer, mẹo khi chơi game và phát trực tiếp"
+},
+"Gemini": {
+"de": "Gemini",
+"en": "Gemini",
+"fr": "Gemini",
+"it": "Gemini",
+"ja": "Gemini",
+"pt": "Gemini",
+"ru": "Gemini",
+"vi": "Gemini"
+},
+"Groq": {
+"de": "Groq",
+"en": "Groq",
+"fr": "Groq",
+"it": "Groq",
+"ja": "Groq",
+"pt": "Groq",
+"ru": "Groq",
+"vi": "Groq"
+},
+"Guardar de nuevo ›": {
+"de": "Erneut speichern ›",
+"en": "Save again ›",
+"fr": "Enregistrer à nouveau ›",
+"it": "Salva di nuovo ›",
+"ja": "もう一度保存 ›",
+"pt": "Salvar de novo ›",
+"ru": "Сохранить снова ›",
+"vi": "Lưu lại ›"
+},
+"Guardar fecha": {
+"de": "Datum speichern",
+"en": "Save date",
+"fr": "Enregistrer la date",
+"it": "Salva data",
+"ja": "日付を保存",
+"pt": "Salvar data",
+"ru": "Сохранить дату",
+"vi": "Lưu ngày"
+},
+"Guardar voz": {
+"de": "Stimme speichern",
+"en": "Save voice",
+"fr": "Enregistrer la voix",
+"it": "Salva voce",
+"ja": "音声を保存",
+"pt": "Salvar voz",
+"ru": "Сохранить голос",
+"vi": "Lưu giọng nói"
+},
+"Habla con ella en voz alta y en tiempo real (API Realtime de OpenAI) y interrúmpela cuando quieras. Usa tu propia clave de OpenAI.": {
+"de": "Sprich in Echtzeit laut mit ihr (OpenAI Realtime API) und unterbrich sie, wann immer du willst. Nutzt deinen eigenen OpenAI-Schlüssel.",
+"en": "Talk to her out loud in real time (OpenAI Realtime API) and interrupt her whenever you want. Uses your own OpenAI key.",
+"fr": "Parle-lui à voix haute en temps réel (API Realtime d'OpenAI) et interromps-la quand tu veux. Utilise ta propre clé OpenAI.",
+"it": "Parlale ad alta voce in tempo reale (API Realtime di OpenAI) e interrompila quando vuoi. Usa la tua chiave OpenAI.",
+"ja": "音声でリアルタイムに会話できます（OpenAI Realtime API）。いつでも割り込めます。ご自身の OpenAI キーを使います。",
+"pt": "Fale com ela em voz alta e em tempo real (API Realtime da OpenAI) e interrompa quando quiser. Usa sua própria chave da OpenAI.",
+"ru": "Говори с ней вслух в реальном времени (OpenAI Realtime API) и перебивай, когда хочешь. Использует твой собственный ключ OpenAI.",
+"vi": "Nói chuyện với cô ấy thành tiếng theo thời gian thực (API Realtime của OpenAI) và ngắt lời cô ấy bất cứ lúc nào. Dùng khóa OpenAI của riêng bạn."
+},
+"Hora y fecha": {
+"de": "Uhrzeit und Datum",
+"en": "Time and date",
+"fr": "Heure et date",
+"it": "Ora e data",
+"ja": "時刻と日付",
+"pt": "Hora e data",
+"ru": "Время и дата",
+"vi": "Giờ và ngày"
+},
+"ID de la voz": {
+"de": "Stimmen-ID",
+"en": "Voice ID",
+"fr": "ID de la voix",
+"it": "ID della voce",
+"ja": "音声ID",
+"pt": "ID da voz",
+"ru": "ID голоса",
+"vi": "ID giọng nói"
+},
+"Instalar Home Assistant ↗": {
+"de": "Home Assistant installieren ↗",
+"en": "Install Home Assistant ↗",
+"fr": "Installer Home Assistant ↗",
+"it": "Installa Home Assistant ↗",
+"ja": "Home Assistantをインストール ↗",
+"pt": "Instalar o Home Assistant ↗",
+"ru": "Установить Home Assistant ↗",
+"vi": "Cài đặt Home Assistant ↗"
+},
+"La cuenta todavía no está en iPhone. Por ahora tu memoria, tus ajustes y tus clases se quedan en este teléfono.": {
+"de": "Das Konto gibt es auf dem iPhone noch nicht. Vorerst bleiben deine Erinnerungen, Einstellungen und Kurse auf diesem Telefon.",
+"en": "The account isn't on iPhone yet. For now your memory, settings and classes stay on this phone.",
+"fr": "Le compte n'est pas encore sur iPhone. Pour l'instant, ta mémoire, tes réglages et tes cours restent sur ce téléphone.",
+"it": "L'account non è ancora su iPhone. Per ora la tua memoria, le tue impostazioni e le tue lezioni restano su questo telefono.",
+"ja": "アカウントはまだ iPhone に対応していません。当面、メモリー、設定、授業はこの端末に保存されます。",
+"pt": "A conta ainda não está no iPhone. Por enquanto, sua memória, seus ajustes e suas aulas ficam neste celular.",
+"ru": "Аккаунта пока нет на iPhone. Пока что твоя память, настройки и занятия остаются на этом телефоне.",
+"vi": "Tài khoản chưa có trên iPhone. Hiện tại, bộ nhớ, cài đặt và lớp học của bạn vẫn ở trên điện thoại này."
+},
+"La dirección no es válida.": {
+"de": "Die Adresse ist ungültig.",
+"en": "The address is not valid.",
+"fr": "L'adresse n'est pas valide.",
+"it": "L'indirizzo non è valido.",
+"ja": "アドレスが正しくありません。",
+"pt": "O endereço não é válido.",
+"ru": "Адрес недействителен.",
+"vi": "Địa chỉ không hợp lệ."
+},
+"La plantilla para descargar su diseño todavía no está en la app de iPhone.": {
+"de": "Die Vorlage zum Herunterladen ihres Designs gibt es in der iPhone-App noch nicht.",
+"en": "The template to download her design isn't in the iPhone app yet.",
+"fr": "Le modèle pour télécharger son design n'est pas encore dans l'app iPhone.",
+"it": "Il modello per scaricare il suo design non è ancora nell'app per iPhone.",
+"ja": "デザインをダウンロードするためのテンプレートは、まだ iPhone アプリにありません。",
+"pt": "O modelo para baixar o design dela ainda não está no app do iPhone.",
+"ru": "Шаблона для скачивания её дизайна пока нет в приложении для iPhone.",
+"vi": "Mẫu để tải thiết kế của cô ấy chưa có trong ứng dụng iPhone."
+},
+"Las estadísticas anónimas todavía no se envían desde el iPhone.": {
+"de": "Anonyme Statistiken werden auf dem iPhone noch nicht gesendet.",
+"en": "Anonymous statistics aren't sent from iPhone yet.",
+"fr": "Les statistiques anonymes ne sont pas encore envoyées depuis l'iPhone.",
+"it": "Le statistiche anonime non vengono ancora inviate dall'iPhone.",
+"ja": "匿名の統計情報はまだ iPhone から送信されません。",
+"pt": "As estatísticas anônimas ainda não são enviadas pelo iPhone.",
+"ru": "Анонимная статистика пока не отправляется с iPhone.",
+"vi": "Thống kê ẩn danh chưa được gửi từ iPhone."
+},
+"Las respuestas de su IA (Gemini, Grok…) siempre se dicen tal cual: con la voz del teléfono o solo por escrito.": {
+"de": "Die Antworten ihrer KI (Gemini, Grok…) werden immer unverändert vorgelesen: mit der Stimme des Telefons oder nur schriftlich.",
+"en": "Her AI's replies (Gemini, Grok…) are always read out as they are: with the phone's voice or only in writing.",
+"fr": "Les réponses de son IA (Gemini, Grok…) sont toujours dites telles quelles : avec la voix du téléphone ou seulement par écrit.",
+"it": "Le risposte della sua IA (Gemini, Grok…) vengono sempre dette così come sono: con la voce del telefono o solo per iscritto.",
+"ja": "彼女の AI（Gemini、Grok など）の返答は、そのまま読み上げられます。端末の音声か、文字だけで表示されます。",
+"pt": "As respostas da IA dela (Gemini, Grok…) são sempre ditas como estão: com a voz do celular ou só por escrito.",
+"ru": "Ответы её ИИ (Gemini, Grok…) всегда произносятся как есть: голосом телефона или только текстом.",
+"vi": "Câu trả lời của AI cô ấy (Gemini, Grok…) luôn được đọc nguyên văn: bằng giọng điện thoại hoặc chỉ bằng văn bản."
+},
+"Lee tu biblioteca de música para poder ponerte tus canciones.": {
+"de": "Liest deine Musikbibliothek, damit sie deine Songs abspielen kann.",
+"en": "Reads your music library so it can play your songs.",
+"fr": "Lit ta bibliothèque musicale pour pouvoir jouer tes chansons.",
+"it": "Legge la tua libreria musicale per poter riprodurre le tue canzoni.",
+"ja": "音楽ライブラリを読み取り、あなたの曲を再生できるようにします。",
+"pt": "Lê sua biblioteca de músicas para poder tocar suas músicas.",
+"ru": "Читает твою медиатеку, чтобы включать твои песни.",
+"vi": "Đọc thư viện nhạc của bạn để phát các bài hát của bạn."
+},
+"Listo: el Ollama de tu PC responde.": {
+"de": "Fertig: Das Ollama auf deinem PC antwortet.",
+"en": "Done: your PC's Ollama is responding.",
+"fr": "C'est prêt : l'Ollama de ton PC répond.",
+"it": "Fatto: l'Ollama del tuo PC risponde.",
+"ja": "完了：PCのOllamaが応答しています。",
+"pt": "Pronto: o Ollama do seu PC está respondendo.",
+"ru": "Готово: Ollama на твоём ПК отвечает.",
+"vi": "Xong: Ollama trên PC của bạn đang phản hồi."
+},
+"Listo: los modelos están en tu teléfono.": {
+"de": "Fertig: Die Modelle sind auf deinem Handy.",
+"en": "Done: the models are on your phone.",
+"fr": "C'est prêt : les modèles sont sur ton téléphone.",
+"it": "Fatto: i modelli sono sul tuo telefono.",
+"ja": "完了：モデルがスマホに入りました。",
+"pt": "Pronto: os modelos estão no seu celular.",
+"ru": "Готово: модели есть на твоём телефоне.",
+"vi": "Xong: các mô hình đã có trên điện thoại của bạn."
+},
+"Listo: tu servidor responde.": {
+"de": "Fertig: Dein Server antwortet.",
+"en": "Done: your server is responding.",
+"fr": "C'est prêt : ton serveur répond.",
+"it": "Fatto: il tuo server risponde.",
+"ja": "完了：サーバーが応答しています。",
+"pt": "Pronto: seu servidor está respondendo.",
+"ru": "Готово: твой сервер отвечает.",
+"vi": "Xong: máy chủ của bạn đang phản hồi."
+},
+"Listo: usas la IA gratis.": {
+"de": "Fertig: Du nutzt die KI kostenlos.",
+"en": "Done: you're using AI for free.",
+"fr": "C'est prêt : tu utilises l'IA gratuitement.",
+"it": "Fatto: usi l'IA gratis.",
+"ja": "完了：無料でAIを使っています。",
+"pt": "Pronto: você está usando a IA grátis.",
+"ru": "Готово: ты используешь ИИ бесплатно.",
+"vi": "Xong: bạn đang dùng AI miễn phí."
+},
+"Lo demás": {
+"de": "Sonstiges",
+"en": "Everything else",
+"fr": "Le reste",
+"it": "Il resto",
+"ja": "その他",
+"pt": "O resto",
+"ru": "Остальное",
+"vi": "Những thứ khác"
+},
+"Lo que Capri puede hacer en tu iPhone y por qué lo necesita.": {
+"de": "Was Capri auf deinem iPhone kann und warum sie es braucht.",
+"en": "What Capri can do on your iPhone and why it needs it.",
+"fr": "Ce que Capri peut faire sur ton iPhone et pourquoi elle en a besoin.",
+"it": "Cosa può fare Capri sul tuo iPhone e perché ne ha bisogno.",
+"ja": "Capriが iPhone でできることと、その理由。",
+"pt": "O que a Capri pode fazer no seu iPhone e por que ela precisa disso.",
+"ru": "Что Capri может делать на твоём iPhone и зачем ей это нужно.",
+"vi": "Capri có thể làm gì trên iPhone của bạn và vì sao cần quyền này."
+},
+"Lo que puede hacer en tu teléfono": {
+"de": "Was sie auf deinem Handy kann",
+"en": "What she can do on your phone",
+"fr": "Ce qu'elle peut faire sur ton téléphone",
+"it": "Cosa può fare sul tuo telefono",
+"ja": "電話でできること",
+"pt": "O que ela pode fazer no seu celular",
+"ru": "Что она может делать на твоём телефоне",
+"vi": "Những việc cô ấy có thể làm trên điện thoại của bạn"
+},
+"Lo que ve en tu pantalla y su píldora": {
+"de": "Was sie auf deinem Bildschirm sieht und ihre Pille",
+"en": "What she sees on your screen and her pill",
+"fr": "Ce qu'elle voit sur ton écran et sa pastille",
+"it": "Cosa vede sul tuo schermo e la sua pillola",
+"ja": "画面で見ているものと、そのピル",
+"pt": "O que ela vê na sua tela e a pílula dela",
+"ru": "Что она видит на экране, и её плашка",
+"vi": "Những gì cô ấy thấy trên màn hình và nút hiển thị của cô ấy"
+},
+"Los permisos de superposición, de accesibilidad, de acceso a las notificaciones de otras apps y de uso de apps son de Android. iPhone no deja a una app hacer eso, así que Capri no los pide.": {
+"de": "Die Berechtigungen für Überlagerung, Bedienungshilfen, Zugriff auf Benachrichtigungen anderer Apps und Nutzungsdaten gibt es nur bei Android. Das iPhone erlaubt einer App das nicht, daher fragt Capri sie nicht ab.",
+"en": "Overlay, accessibility, access to other apps' notifications and app usage permissions are Android-only. iPhone doesn't let an app do that, so Capri doesn't ask for them.",
+"fr": "Les autorisations de superposition, d'accessibilité, d'accès aux notifications d'autres apps et d'utilisation des apps sont propres à Android. L'iPhone ne permet pas à une app de faire ça, donc Capri ne les demande pas.",
+"it": "I permessi di sovrapposizione, accessibilità, accesso alle notifiche di altre app e uso delle app sono di Android. L'iPhone non permette a un'app di farlo, quindi Capri non li chiede.",
+"ja": "オーバーレイ、アクセシビリティ、他のアプリの通知へのアクセス、アプリの使用状況の権限は Android のものです。iPhone ではアプリがそれを行えないため、Capri はこれらを求めません。",
+"pt": "As permissões de sobreposição, de acessibilidade, de acesso às notificações de outros apps e de uso de apps são do Android. O iPhone não deixa um app fazer isso, então a Capri não as pede.",
+"ru": "Разрешения на наложение поверх окон, специальные возможности, доступ к уведомлениям других приложений и использование приложений есть только в Android. iPhone не позволяет приложению делать это, поэтому Capri их не запрашивает.",
+"vi": "Quyền hiển thị trên ứng dụng khác, trợ năng, truy cập thông báo của ứng dụng khác và quyền sử dụng ứng dụng chỉ có trên Android. iPhone không cho ứng dụng làm việc này, nên Capri không yêu cầu chúng."
+},
+"Luces, aire y tele con tu voz": {
+"de": "Licht, Klima und Fernseher mit deiner Stimme",
+"en": "Lights, AC and TV with your voice",
+"fr": "Lumières, clim et TV avec ta voix",
+"it": "Luci, aria condizionata e TV con la tua voce",
+"ja": "声で操作する照明、エアコン、テレビ",
+"pt": "Luzes, ar-condicionado e TV com a sua voz",
+"ru": "Свет, кондиционер и телевизор голосом",
+"vi": "Đèn, điều hòa và TV bằng giọng nói"
+},
+"Mientras esté activa, Capri escucha sin esperar su nombre. Puede haber activaciones por su propia voz o por ruido. Apágala cuando termines.": {
+"de": "Solange sie aktiv ist, hört Capri zu, ohne auf ihren Namen zu warten. Es kann durch ihre eigene Stimme oder durch Geräusche ausgelöst werden. Schalte sie aus, wenn du fertig bist.",
+"en": "While it's on, Capri listens without waiting for her name. It may activate on her own voice or on noise. Turn it off when you're done.",
+"fr": "Tant qu'elle est active, Capri écoute sans attendre son nom. Elle peut se déclencher sur sa propre voix ou sur du bruit. Désactive-la quand tu as fini.",
+"it": "Mentre è attiva, Capri ascolta senza aspettare il suo nome. Può attivarsi con la sua stessa voce o con rumori. Spegnila quando hai finito.",
+"ja": "オンの間、Capri は名前を呼ばれなくても聞き続けます。彼女自身の声やノイズで反応することがあります。使い終わったらオフにしてください。",
+"pt": "Enquanto estiver ativa, a Capri escuta sem esperar o nome dela. Pode ativar com a própria voz dela ou com ruído. Desligue quando terminar.",
+"ru": "Пока это включено, Capri слушает, не дожидаясь своего имени. Может срабатывать от её собственного голоса или от шума. Выключи, когда закончишь.",
+"vi": "Khi đang bật, Capri lắng nghe mà không cần chờ tên cô ấy. Có thể kích hoạt bởi chính giọng của cô ấy hoặc tiếng ồn. Tắt khi bạn dùng xong."
+},
+"Mientras suena algo no te escucha (te lo pausaría): usa su barra de música o escríbeselo en su chat.": {
+"de": "Solange etwas läuft, hört sie dir nicht zu (sie würde es pausieren): nutze ihre Musikleiste oder schreib es in ihrem Chat.",
+"en": "While something is playing she doesn't listen to you (she'd pause it): use her music bar or type it in her chat.",
+"fr": "Pendant qu'un son joue, elle ne t'écoute pas (elle le mettrait en pause) : utilise sa barre de musique ou écris-lui dans son chat.",
+"it": "Mentre suona qualcosa non ti ascolta (metterebbe in pausa la musica): usa la sua barra musicale o scrivilo nella sua chat.",
+"ja": "何かが再生中は、Capriは音声を聞き取りません（再生を止めてしまうため）。音楽バーを使うか、チャットに入力してください。",
+"pt": "Enquanto algo está tocando, ela não te escuta (pausaria a música): use a barra de música dela ou escreva no chat dela.",
+"ru": "Пока что-то играет, она тебя не слушает (иначе поставит музыку на паузу): используй её панель музыки или напиши в её чат.",
+"vi": "Khi đang có âm thanh phát, cô ấy không nghe bạn (nếu không sẽ tạm dừng nhạc): hãy dùng thanh nhạc của cô ấy hoặc nhắn trong chat."
+},
+"Mistral": {
+"de": "Mistral",
+"en": "Mistral",
+"fr": "Mistral",
+"it": "Mistral",
+"ja": "Mistral",
+"pt": "Mistral",
+"ru": "Mistral",
+"vi": "Mistral"
+},
+"Modelo": {
+"de": "Modell",
+"en": "Model",
+"fr": "Modèle",
+"it": "Modello",
+"ja": "モデル",
+"pt": "Modelo",
+"ru": "Модель",
+"vi": "Mô hình"
+},
+"Modo ligero para teléfonos viejos y las animaciones de Capri.": {
+"de": "Schlankmodus für ältere Handys und Capris Animationen.",
+"en": "Lite mode for older phones and Capri's animations.",
+"fr": "Mode léger pour les vieux téléphones et les animations de Capri.",
+"it": "Modalità leggera per i telefoni vecchi e le animazioni di Capri.",
+"ja": "古い端末向けの軽量モードと Capri のアニメーション。",
+"pt": "Modo leve para celulares antigos e as animações da Capri.",
+"ru": "Облегчённый режим для старых телефонов и анимаций Capri.",
+"vi": "Chế độ nhẹ cho điện thoại cũ và hoạt ảnh của Capri."
+},
+"Modo ligero, estadísticas y la bienvenida": {
+"de": "Schlankmodus, Statistik und Willkommen",
+"en": "Lite mode, statistics and the welcome",
+"fr": "Mode léger, statistiques et l'accueil",
+"it": "Modalità leggera, statistiche e il benvenuto",
+"ja": "軽量モード、統計、ウェルカム画面",
+"pt": "Modo leve, estatísticas e a boas-vindas",
+"ru": "Облегчённый режим, статистика и приветствие",
+"vi": "Chế độ nhẹ, thống kê và lời chào"
+},
+"Más cosas que puedes pedirle": {
+"de": "Weitere Dinge, die du sie fragen kannst",
+"en": "More things you can ask her",
+"fr": "D'autres choses que tu peux lui demander",
+"it": "Altre cose che puoi chiederle",
+"ja": "ほかにできること",
+"pt": "Mais coisas que você pode pedir a ela",
+"ru": "Что ещё можно попросить",
+"vi": "Thêm những điều bạn có thể nhờ cô ấy"
+},
+"Máxima fidelidad: solo su voz. Las respuestas nuevas con su voz si tienes uno de sus motores; si no, por escrito.\\n": {
+"de": "Maximale Treue: nur ihre Stimme. Neue Antworten mit ihrer Stimme, wenn du eine ihrer Engines hast; sonst schriftlich.\\n",
+"en": "Maximum fidelity: only her voice. New replies use her voice if you have one of her engines; otherwise, in writing.\\n",
+"fr": "Fidélité maximale : sa voix uniquement. Les nouvelles réponses avec sa voix si tu as un de ses moteurs ; sinon, par écrit.\\n",
+"it": "Massima fedeltà: solo la sua voce. Le risposte nuove con la sua voce se hai uno dei suoi motori; altrimenti per iscritto.\\n",
+"ja": "最高の忠実度：彼女の声だけを使います。彼女のエンジンのいずれかがあれば新しい返答も彼女の声で話し、なければ文字で返答します。\\n",
+"pt": "Fidelidade máxima: só a voz dela. As respostas novas com a voz dela se você tiver um dos motores dela; se não, por escrito.\\n",
+"ru": "Максимальная точность: только её голос. Новые ответы — её голосом, если у тебя есть один из её движков; если нет, текстом.\\n",
+"vi": "Độ trung thực tối đa: chỉ giọng của cô ấy. Các câu trả lời mới dùng giọng cô ấy nếu bạn có một trong các công cụ của cô ấy; nếu không thì bằng văn bản.\\n"
+},
+"Máximo 20 fuentes.": {
+"de": "Maximal 20 Quellen.",
+"en": "Up to 20 sources.",
+"fr": "20 sources maximum.",
+"it": "Massimo 20 fonti.",
+"ja": "最大20件のソース。",
+"pt": "Máximo de 20 fontes.",
+"ru": "Не более 20 источников.",
+"vi": "Tối đa 20 nguồn."
+},
+"NO DISPONIBLE EN IPHONE": {
+"de": "AUF DEM IPHONE NICHT VERFÜGBAR",
+"en": "NOT AVAILABLE ON IPHONE",
+"fr": "NON DISPONIBLE SUR IPHONE",
+"it": "NON DISPONIBILE SU IPHONE",
+"ja": "iPhone では利用できません",
+"pt": "NÃO DISPONÍVEL NO IPHONE",
+"ru": "НЕДОСТУПНО НА IPHONE",
+"vi": "KHÔNG CÓ TRÊN IPHONE"
+},
+"No conectado": {
+"de": "Nicht verbunden",
+"en": "Not connected",
+"fr": "Non connecté",
+"it": "Non connesso",
+"ja": "未接続",
+"pt": "Não conectado",
+"ru": "Не подключено",
+"vi": "Chưa kết nối"
+},
+"No contesta en esa dirección.": {
+"de": "Unter dieser Adresse antwortet niemand.",
+"en": "It doesn't respond at that address.",
+"fr": "Pas de réponse à cette adresse.",
+"it": "Non risponde a quell'indirizzo.",
+"ja": "そのアドレスからは応答がありません。",
+"pt": "Não responde nesse endereço.",
+"ru": "По этому адресу не отвечает.",
+"vi": "Không có phản hồi ở địa chỉ đó."
+},
+"No se pudo conectar con Spotify. Revisa el Client ID (32 letras o números) y vuelve a intentarlo.": {
+"de": "Verbindung mit Spotify fehlgeschlagen. Prüfe die Client-ID (32 Buchstaben oder Ziffern) und versuche es erneut.",
+"en": "Couldn't connect to Spotify. Check the Client ID (32 letters or numbers) and try again.",
+"fr": "Impossible de se connecter à Spotify. Vérifie le Client ID (32 lettres ou chiffres) et réessaie.",
+"it": "Impossibile connettersi a Spotify. Controlla il Client ID (32 lettere o numeri) e riprova.",
+"ja": "Spotify に接続できませんでした。Client ID（英数字32文字）を確認して、もう一度お試しください。",
+"pt": "Não foi possível conectar ao Spotify. Confira o Client ID (32 letras ou números) e tente de novo.",
+"ru": "Не удалось подключиться к Spotify. Проверь Client ID (32 буквы или цифры) и попробуй ещё раз.",
+"vi": "Không thể kết nối với Spotify. Kiểm tra Client ID (32 chữ cái hoặc số) rồi thử lại."
+},
+"No se pudo guardar la clave en este iPhone.": {
+"de": "Der Schlüssel konnte auf diesem iPhone nicht gespeichert werden.",
+"en": "Couldn't save the key on this iPhone.",
+"fr": "Impossible d'enregistrer la clé sur cet iPhone.",
+"it": "Impossibile salvare la chiave su questo iPhone.",
+"ja": "この iPhone にキーを保存できませんでした。",
+"pt": "Não foi possível salvar a chave neste iPhone.",
+"ru": "Не удалось сохранить ключ на этом iPhone.",
+"vi": "Không thể lưu khóa trên iPhone này."
+},
+"No se pudo leer tu clave guardada en este dispositivo. Pégala otra vez.": {
+"de": "Dein gespeicherter Schlüssel auf diesem Gerät konnte nicht gelesen werden. Füge ihn erneut ein.",
+"en": "Couldn't read your saved key on this device. Paste it again.",
+"fr": "Impossible de lire ta clé enregistrée sur cet appareil. Colle-la à nouveau.",
+"it": "Impossibile leggere la chiave salvata su questo dispositivo. Incollala di nuovo.",
+"ja": "この端末に保存されたキーを読み取れませんでした。もう一度貼り付けてください。",
+"pt": "Não foi possível ler sua chave salva neste dispositivo. Cole-a novamente.",
+"ru": "Не удалось прочитать сохранённый ключ на этом устройстве. Вставь его ещё раз.",
+"vi": "Không đọc được khóa đã lưu trên thiết bị này. Hãy dán lại."
+},
+"Notificaciones": {
+"de": "Benachrichtigungen",
+"en": "Notifications",
+"fr": "Notifications",
+"it": "Notifiche",
+"ja": "通知",
+"pt": "Notificações",
+"ru": "Уведомления",
+"vi": "Thông báo"
+},
+"Ollama responde, pero aún no tiene ningún modelo.": {
+"de": "Ollama antwortet, hat aber noch kein Modell.",
+"en": "Ollama responds, but it has no models yet.",
+"fr": "Ollama répond, mais n'a encore aucun modèle.",
+"it": "Ollama risponde, ma non ha ancora nessun modello.",
+"ja": "Ollamaは応答していますが、まだモデルがありません。",
+"pt": "O Ollama responde, mas ainda não tem nenhum modelo.",
+"ru": "Ollama отвечает, но моделей пока нет.",
+"vi": "Ollama có phản hồi, nhưng chưa có mô hình nào."
+},
+"Oído neuronal opcional": {
+"de": "Optionales neuronales Gehör",
+"en": "Optional neural ear",
+"fr": "Oreille neuronale optionnelle",
+"it": "Orecchio neurale opzionale",
+"ja": "オプションのニューラル聴覚",
+"pt": "Ouvido neural opcional",
+"ru": "Необязательный нейрослух",
+"vi": "Đôi tai thần kinh tùy chọn"
+},
+"PROBAR Y USAR": {
+"de": "TESTEN UND VERWENDEN",
+"en": "TEST AND USE",
+"fr": "TESTER ET UTILISER",
+"it": "PROVA E USA",
+"ja": "テストして使う",
+"pt": "TESTAR E USAR",
+"ru": "ПРОВЕРИТЬ И ИСПОЛЬЗОВАТЬ",
+"vi": "THỬ VÀ DÙNG"
+},
+"Para que diga todo con su voz, también las respuestas de su IA, sin internet. Se bajan de Hugging Face y se comprueban por SHA-256.": {
+"de": "Damit sie alles mit ihrer Stimme sagt, auch die Antworten ihrer KI, ohne Internet. Wird von Hugging Face heruntergeladen und per SHA-256 geprüft.",
+"en": "So she says everything in her voice, including her AI's replies, offline. Downloaded from Hugging Face and verified with SHA-256.",
+"fr": "Pour qu'elle dise tout avec sa voix, y compris les réponses de son IA, sans internet. Téléchargés depuis Hugging Face et vérifiés par SHA-256.",
+"it": "Perché dica tutto con la sua voce, anche le risposte della sua IA, senza internet. Si scarica da Hugging Face e si verifica con SHA-256.",
+"ja": "AI の返答も含め、すべてを彼女の声で話せるようにします。インターネット不要。Hugging Face からダウンロードされ、SHA-256 で検証されます。",
+"pt": "Para que ela diga tudo com a voz dela, também as respostas da IA dela, sem internet. São baixados do Hugging Face e verificados por SHA-256.",
+"ru": "Чтобы она всё произносила своим голосом, включая ответы своего ИИ, без интернета. Скачиваются с Hugging Face и проверяются по SHA-256.",
+"vi": "Để cô ấy nói mọi thứ bằng giọng của mình, kể cả câu trả lời của AI, không cần internet. Được tải từ Hugging Face và kiểm tra bằng SHA-256."
+},
+"Pega una clave primero.": {
+"de": "Füge zuerst einen Schlüssel ein.",
+"en": "Paste a key first.",
+"fr": "Colle d'abord une clé.",
+"it": "Incolla prima una chiave.",
+"ja": "先にキーを貼り付けてください。",
+"pt": "Cole uma chave primeiro.",
+"ru": "Сначала вставь ключ.",
+"vi": "Dán khóa trước đã."
+},
+"Permitir ›": {
+"de": "Erlauben ›",
+"en": "Allow ›",
+"fr": "Autoriser ›",
+"it": "Consenti ›",
+"ja": "許可 ›",
+"pt": "Permitir ›",
+"ru": "Разрешить ›",
+"vi": "Cho phép ›"
+},
+"Personalizado: tú eliges el motor abajo.\\n": {
+"de": "Benutzerdefiniert: Du wählst unten die Engine.\\n",
+"en": "Custom: you choose the engine below.\\n",
+"fr": "Personnalisé : tu choisis le moteur ci-dessous.\\n",
+"it": "Personalizzato: scegli tu il motore qui sotto.\\n",
+"ja": "カスタム：下のエンジンを自分で選びます。\\n",
+"pt": "Personalizado: você escolhe o motor abaixo.\\n",
+"ru": "Настраиваемый: ты выбираешь движок ниже.\\n",
+"vi": "Tùy chỉnh: bạn chọn công cụ bên dưới.\\n"
+},
+"Por ahora «Oye Capri» solo oye en español y en inglés.": {
+"de": "Im Moment hört «Hey Capri» nur auf Spanisch und Englisch.",
+"en": "For now «Hey Capri» only listens in Spanish and English.",
+"fr": "Pour l'instant, «Hé Capri» n'écoute qu'en espagnol et en anglais.",
+"it": "Per ora «Ehi Capri» ascolta solo in spagnolo e in inglese.",
+"ja": "現時点では「ねえCapri」はスペイン語と英語でのみ聞き取ります。",
+"pt": "Por enquanto, «Ei Capri» só escuta em espanhol e inglês.",
+"ru": "Пока «Эй, Capri» слушает только на испанском и английском.",
+"vi": "Hiện tại «Này Capri» chỉ nghe được tiếng Tây Ban Nha và tiếng Anh."
+},
+"Por dónde suena su voz: automático (lo decide el sistema), la bocina del teléfono o los audífonos.": {
+"de": "Wo ihre Stimme ausgegeben wird: automatisch (das System entscheidet), der Lautsprecher des Telefons oder Kopfhörer.",
+"en": "Where her voice plays: automatic (the system decides), the phone speaker or headphones.",
+"fr": "Où sa voix sort : automatique (le système décide), le haut-parleur du téléphone ou les écouteurs.",
+"it": "Da dove esce la sua voce: automatico (decide il sistema), l'altoparlante del telefono o le cuffie.",
+"ja": "声の出力先：自動（システムが決定）、端末のスピーカー、またはイヤホン。",
+"pt": "Por onde a voz dela toca: automático (o sistema decide), o alto-falante do celular ou os fones.",
+"ru": "Через что звучит её голос: автоматически (решает система), динамик телефона или наушники.",
+"vi": "Giọng cô ấy phát qua đâu: tự động (hệ thống quyết định), loa điện thoại hoặc tai nghe."
+},
+"Probar ▶": {
+"de": "Testen ▶",
+"en": "Test ▶",
+"fr": "Tester ▶",
+"it": "Prova ▶",
+"ja": "テスト ▶",
+"pt": "Testar ▶",
+"ru": "Проверить ▶",
+"vi": "Thử ▶"
+},
+"QUITAR CLAVES": {
+"de": "SCHLÜSSEL ENTFERNEN",
+"en": "REMOVE KEYS",
+"fr": "SUPPRIMER LES CLÉS",
+"it": "RIMUOVI CHIAVI",
+"ja": "キーを削除",
+"pt": "REMOVER CHAVES",
+"ru": "УДАЛИТЬ КЛЮЧИ",
+"vi": "XÓA KHÓA"
+},
+"Qué micrófono usan sus oídos. Automático usa los audífonos si hay unos conectados.": {
+"de": "Welches Mikrofon ihre Ohren nutzen. Automatisch nutzt Kopfhörer, wenn welche verbunden sind.",
+"en": "Which microphone her ears use. Automatic uses the headphones if any are connected.",
+"fr": "Quel micro utilisent ses oreilles. Automatique utilise les écouteurs s'il y en a de connectés.",
+"it": "Quale microfono usano le sue orecchie. Automatico usa le cuffie se ce ne sono collegate.",
+"ja": "耳が使うマイクを選びます。自動は、接続されたイヤホンがあればそれを使います。",
+"pt": "Qual microfone os ouvidos dela usam. Automático usa os fones se houver algum conectado.",
+"ru": "Какой микрофон использует её слух. Автоматический режим использует наушники, если они подключены.",
+"vi": "Đôi tai của cô ấy dùng micro nào. Tự động sẽ dùng tai nghe nếu có tai nghe đang kết nối."
+},
+"Qué pasó": {
+"de": "Was ist passiert",
+"en": "What happened",
+"fr": "Ce qui s'est passé",
+"it": "Cosa è successo",
+"ja": "何が起きたか",
+"pt": "O que aconteceu",
+"ru": "Что случилось",
+"vi": "Chuyện gì đã xảy ra"
+},
+"Reconocimiento de voz": {
+"de": "Spracherkennung",
+"en": "Speech recognition",
+"fr": "Reconnaissance vocale",
+"it": "Riconoscimento vocale",
+"ja": "音声認識",
+"pt": "Reconhecimento de voz",
+"ru": "Распознавание речи",
+"vi": "Nhận dạng giọng nói"
+},
+"Red local": {
+"de": "Lokales Netzwerk",
+"en": "Local network",
+"fr": "Réseau local",
+"it": "Rete locale",
+"ja": "ローカルネットワーク",
+"pt": "Rede local",
+"ru": "Локальная сеть",
+"vi": "Mạng cục bộ"
+},
+"Revisa tus apps y archivos buscando señales de alerta.": {
+"de": "Prüft deine Apps und Dateien auf Warnsignale.",
+"en": "Checks your apps and files for warning signs.",
+"fr": "Vérifie tes apps et fichiers à la recherche de signes d'alerte.",
+"it": "Controlla le tue app e i tuoi file alla ricerca di segnali d'allarme.",
+"ja": "アプリやファイルに警告サインがないか確認します。",
+"pt": "Verifica seus apps e arquivos em busca de sinais de alerta.",
+"ru": "Проверяет твои приложения и файлы на признаки тревоги.",
+"vi": "Kiểm tra ứng dụng và tệp của bạn để tìm dấu hiệu cảnh báo."
+},
+"SE PIDE AL USAR": {
+"de": "WIRD BEI NUTZUNG ABGEFRAGT",
+"en": "ASKED WHEN IN USE",
+"fr": "SE DEMANDE À L'UTILISATION",
+"it": "SI CHIEDE ALL'USO",
+"ja": "使用時に確認",
+"pt": "SE PEDE AO USAR",
+"ru": "ЗАПРАШИВАЕТСЯ ПРИ ИСПОЛЬЗОВАНИИ",
+"vi": "CHỈ HỎI KHI SỬ DỤNG"
+},
+"SOLO EN ANDROID": {
+"de": "NUR ANDROID",
+"en": "ANDROID ONLY",
+"fr": "ANDROID UNIQUEMENT",
+"it": "SOLO SU ANDROID",
+"ja": "ANDROID のみ",
+"pt": "SOMENTE NO ANDROID",
+"ru": "ТОЛЬКО НА ANDROID",
+"vi": "CHỈ TRÊN ANDROID"
+},
+"Se pide la primera vez que Capri habla con Ollama en tu PC o con tu Home Assistant por el Wi-Fi. iPhone no deja a la app consultar este permiso: si lo quitaste, vuelve a dártelo en Ajustes.": {
+"de": "Wird beim ersten Mal abgefragt, wenn Capri über WLAN mit Ollama auf deinem PC oder mit deinem Home Assistant spricht. Das iPhone erlaubt der App nicht, diese Berechtigung abzufragen: Wenn du sie entfernt hast, aktiviere sie in den Einstellungen wieder.",
+"en": "Asked the first time Capri talks to Ollama on your PC or to your Home Assistant over Wi-Fi. iPhone doesn't let the app check this permission: if you removed it, turn it back on in Settings.",
+"fr": "Demandée la première fois que Capri parle à Ollama sur ton PC ou à ton Home Assistant via le Wi-Fi. L'iPhone ne laisse pas l'app vérifier cette autorisation : si tu l'as retirée, réactive-la dans Réglages.",
+"it": "Viene chiesto la prima volta che Capri parla con Ollama sul tuo PC o con il tuo Home Assistant tramite Wi-Fi. L'iPhone non permette all'app di verificare questo permesso: se l'hai rimosso, riattivalo nelle Impostazioni.",
+"ja": "Capri が PC 上の Ollama や Wi-Fi 経由の Home Assistant と初めて通信するときに求められます。iPhone ではアプリがこの許可を確認できません。許可をオフにした場合は、設定から再度オンにしてください。",
+"pt": "Pedida na primeira vez que a Capri fala com o Ollama no seu PC ou com o seu Home Assistant pelo Wi-Fi. O iPhone não deixa o app consultar essa permissão: se você a removeu, dê de novo em Ajustes.",
+"ru": "Запрашивается при первом обращении Capri к Ollama на твоём ПК или к Home Assistant по Wi-Fi. iPhone не позволяет приложению проверять это разрешение: если ты его убрал, включи обратно в Настройках.",
+"vi": "Được hỏi lần đầu Capri nói chuyện với Ollama trên PC hoặc Home Assistant của bạn qua Wi-Fi. iPhone không cho ứng dụng kiểm tra quyền này: nếu bạn đã tắt, hãy bật lại trong Cài đặt."
+},
+"Seguir en TikTok ↗": {
+"de": "Auf TikTok folgen ↗",
+"en": "Follow on TikTok ↗",
+"fr": "Suivre sur TikTok ↗",
+"it": "Segui su TikTok ↗",
+"ja": "TikTokでフォロー ↗",
+"pt": "Seguir no TikTok ↗",
+"ru": "Подписаться в TikTok ↗",
+"vi": "Theo dõi trên TikTok ↗"
+},
+"Seguir en X (Twitter) ↗": {
+"de": "Auf X (Twitter) folgen ↗",
+"en": "Follow on X (Twitter) ↗",
+"fr": "Suivre sur X (Twitter) ↗",
+"it": "Segui su X (Twitter) ↗",
+"ja": "X (Twitter)でフォロー ↗",
+"pt": "Seguir no X (Twitter) ↗",
+"ru": "Подписаться в X (Twitter) ↗",
+"vi": "Theo dõi trên X (Twitter) ↗"
+},
+"Si quieres, leo tu calendario para recordarte lo que se acerca. Solo lo leo, nunca cambio nada, y nada sale de tu teléfono.": {
+"de": "Wenn du willst, lese ich deinen Kalender, um dich an Anstehendes zu erinnern. Ich lese ihn nur, ändere nie etwas, und nichts verlässt dein Telefon.",
+"en": "If you want, I read your calendar to remind you of what's coming up. I only read it, never change anything, and nothing leaves your phone.",
+"fr": "Si tu veux, je lis ton calendrier pour te rappeler ce qui approche. Je le lis seulement, je ne modifie jamais rien, et rien ne quitte ton téléphone.",
+"it": "Se vuoi, leggo il tuo calendario per ricordarti ciò che sta arrivando. Lo leggo soltanto, non cambio mai nulla e niente lascia il tuo telefono.",
+"ja": "お望みなら、カレンダーを読んで直近の予定をお知らせします。読み取るだけで、何も変更せず、データが端末の外に出ることもありません。",
+"pt": "Se você quiser, eu leio sua agenda para lembrar do que está por vir. Só leio, nunca altero nada, e nada sai do seu celular.",
+"ru": "Если хочешь, я читаю твой календарь, чтобы напоминать о предстоящем. Я только читаю, ничего не меняю, и ничего не покидает твой телефон.",
+"vi": "Nếu bạn muốn, tôi sẽ đọc lịch của bạn để nhắc những việc sắp tới. Tôi chỉ đọc, không bao giờ thay đổi gì, và không có gì rời khỏi điện thoại của bạn."
+},
+"Sin permiso no puedo leer tu calendario. Puedes darlo en Ajustes del iPhone.": {
+"de": "Ohne Berechtigung kann ich deinen Kalender nicht lesen. Du kannst sie in den Einstellungen des iPhones erteilen.",
+"en": "Without permission I can't read your calendar. You can allow it in iPhone Settings.",
+"fr": "Sans autorisation, je ne peux pas lire ton calendrier. Tu peux l'accorder dans les Réglages de l'iPhone.",
+"it": "Senza permesso non posso leggere il tuo calendario. Puoi concederlo nelle Impostazioni dell'iPhone.",
+"ja": "許可がないとカレンダーを読めません。iPhone の設定で許可できます。",
+"pt": "Sem permissão, não consigo ler sua agenda. Você pode dar a permissão em Ajustes do iPhone.",
+"ru": "Без разрешения я не могу читать твой календарь. Его можно выдать в Настройках iPhone.",
+"vi": "Không có quyền thì tôi không thể đọc lịch của bạn. Bạn có thể cấp quyền trong Cài đặt iPhone."
+},
+"Solo en Android": {
+"de": "Nur Android",
+"en": "Android only",
+"fr": "Android uniquement",
+"it": "Solo su Android",
+"ja": "Android のみ",
+"pt": "Somente no Android",
+"ru": "Только на Android",
+"vi": "Chỉ trên Android"
+},
+"Solo mientras mantienes pulsado el botón de dictado del chat.": {
+"de": "Nur solange du die Diktier-Taste im Chat gedrückt hältst.",
+"en": "Only while you hold the chat's dictation button.",
+"fr": "Seulement pendant que tu maintiens le bouton de dictée du chat.",
+"it": "Solo mentre tieni premuto il pulsante di dettatura della chat.",
+"ja": "チャットの音声入力ボタンを押している間だけ。",
+"pt": "Só enquanto você mantém pressionado o botão de ditado do chat.",
+"ru": "Только пока ты удерживаешь кнопку диктовки в чате.",
+"vi": "Chỉ khi bạn giữ nút đọc chính tả trong chat."
+},
+"Spotify": {
+"de": "Spotify",
+"en": "Spotify",
+"fr": "Spotify",
+"it": "Spotify",
+"ja": "Spotify",
+"pt": "Spotify",
+"ru": "Spotify",
+"vi": "Spotify"
+},
+"Spotify y cómo suena la música": {
+"de": "Spotify und wie die Musik klingt",
+"en": "Spotify and how the music sounds",
+"fr": "Spotify et le son de la musique",
+"it": "Spotify e come suona la musica",
+"ja": "Spotify と音楽の聞こえ方",
+"pt": "Spotify e como a música soa",
+"ru": "Spotify и звучание музыки",
+"vi": "Spotify và cách nhạc phát ra"
+},
+"Su voz (próximamente en iPhone)": {
+"de": "Ihre Stimme (bald auf dem iPhone)",
+"en": "Her voice (coming soon on iPhone)",
+"fr": "Sa voix (bientôt sur iPhone)",
+"it": "La sua voce (prossimamente su iPhone)",
+"ja": "彼女の声（iPhone で近日対応）",
+"pt": "A voz dela (em breve no iPhone)",
+"ru": "Её голос (скоро на iPhone)",
+"vi": "Giọng nói của cô ấy (sắp có trên iPhone)"
+},
+"Su voz, sus oídos y sus motores de voz": {
+"de": "Ihre Stimme, ihre Ohren und ihre Stimm-Engines",
+"en": "Her voice, her ears and her voice engines",
+"fr": "Sa voix, ses oreilles et ses moteurs vocaux",
+"it": "La sua voce, le sue orecchie e i suoi motori vocali",
+"ja": "声、耳、音声エンジン",
+"pt": "A voz, os ouvidos e os motores de voz dela",
+"ru": "Её голос, её слух и её голосовые движки",
+"vi": "Giọng nói, đôi tai và công cụ giọng nói của cô ấy"
+},
+"Su voz: bajarla, sus motores para respuestas nuevas, sus frases, sus oídos y la voz del teléfono.": {
+"de": "Ihre Stimme: herunterladen, ihre Engines für neue Antworten, ihre Sätze, ihre Ohren und die Stimme des Telefons.",
+"en": "Her voice: download it, her engines for new replies, her phrases, her ears and the phone's voice.",
+"fr": "Sa voix : la télécharger, ses moteurs pour les nouvelles réponses, ses phrases, ses oreilles et la voix du téléphone.",
+"it": "La sua voce: scaricarla, i suoi motori per le risposte nuove, le sue frasi, le sue orecchie e la voce del telefono.",
+"ja": "彼女の声：ダウンロード、新しい返答用のエンジン、フレーズ、耳、端末の音声。",
+"pt": "A voz dela: baixar, os motores dela para respostas novas, as frases dela, os ouvidos dela e a voz do celular.",
+"ru": "Её голос: скачать, её движки для новых ответов, её фразы, её слух и голос телефона.",
+"vi": "Giọng nói của cô ấy: tải xuống, công cụ của cô ấy cho câu trả lời mới, các câu của cô ấy, đôi tai và giọng điện thoại."
+},
+"Sus motores (voz neuronal)": {
+"de": "Ihre Engines (neuronale Stimme)",
+"en": "Her engines (neural voice)",
+"fr": "Ses moteurs (voix neuronale)",
+"it": "I suoi motori (voce neurale)",
+"ja": "エンジン（ニューラルボイス）",
+"pt": "Os motores dela (voz neural)",
+"ru": "Её движки (нейроголос)",
+"vi": "Công cụ của cô ấy (giọng thần kinh)"
+},
+"Sus paquetes vienen del canal público de Capri en GitHub y se comprueban byte a byte antes de abrirlos.": {
+"de": "Ihre Pakete stammen vom öffentlichen Capri-Kanal auf GitHub und werden vor dem Öffnen Byte für Byte geprüft.",
+"en": "Her packages come from Capri's public channel on GitHub and are checked byte by byte before opening.",
+"fr": "Ses paquets viennent du canal public de Capri sur GitHub et sont vérifiés octet par octet avant d'être ouverts.",
+"it": "I suoi pacchetti arrivano dal canale pubblico di Capri su GitHub e vengono verificati byte per byte prima di essere aperti.",
+"ja": "パッケージは GitHub の Capri 公式公開チャンネルから届き、開く前にバイト単位で検証されます。",
+"pt": "Os pacotes dela vêm do canal público da Capri no GitHub e são verificados byte a byte antes de abrir.",
+"ru": "Её пакеты берутся из публичного канала Capri на GitHub и проверяются побайтно перед открытием.",
+"vi": "Các gói của cô ấy được lấy từ kênh công khai của Capri trên GitHub và được kiểm tra từng byte trước khi mở."
+},
+"TAMAÑO Y MOVIMIENTO": {
+"de": "GRÖSSE UND BEWEGUNG",
+"en": "SIZE AND MOVEMENT",
+"fr": "TAILLE ET MOUVEMENT",
+"it": "DIMENSIONI E MOVIMENTO",
+"ja": "サイズと動き",
+"pt": "TAMANHO E MOVIMENTO",
+"ru": "РАЗМЕР И ДВИЖЕНИЕ",
+"vi": "KÍCH THƯỚC VÀ CHUYỂN ĐỘNG"
+},
+"Tamaño, modo fantasma y cuándo se asoma": {
+"de": "Größe, Geistermodus und wann sie erscheint",
+"en": "Size, ghost mode and when she peeks out",
+"fr": "Taille, mode fantôme et quand elle apparaît",
+"it": "Dimensione, modalità fantasma e quando si affaccia",
+"ja": "サイズ、ゴーストモード、表示するタイミング",
+"pt": "Tamanho, modo fantasma e quando ela aparece",
+"ru": "Размер, призрачный режим и когда она появляется",
+"vi": "Kích thước, chế độ bóng ma và lúc cô ấy xuất hiện"
+},
+"Temas y fuentes de lo que te cuenta": {
+"de": "Themen und Quellen dessen, was sie dir erzählt",
+"en": "Topics and sources of what she tells you",
+"fr": "Sujets et sources de ce qu'elle te raconte",
+"it": "Argomenti e fonti di ciò che ti racconta",
+"ja": "話題と情報源",
+"pt": "Temas e fontes do que ela te conta",
+"ru": "Темы и источники того, что она тебе рассказывает",
+"vi": "Chủ đề và nguồn thông tin cô ấy kể cho bạn"
+},
+"Tidal ↗": {
+"de": "Tidal ↗",
+"en": "Tidal ↗",
+"fr": "Tidal ↗",
+"it": "Tidal ↗",
+"ja": "Tidal ↗",
+"pt": "Tidal ↗",
+"ru": "Tidal ↗",
+"vi": "Tidal ↗"
+},
+"Tiempo": {
+"de": "Zeit",
+"en": "Time",
+"fr": "Temps",
+"it": "Tempo",
+"ja": "時間",
+"pt": "Tempo",
+"ru": "Время",
+"vi": "Thời gian"
+},
+"Toca «¿Dónde la consigo?», crea la clave en el navegador, cópiala y pégala aquí. La guardo cifrada en este teléfono.": {
+"de": "Tippe auf «Wo bekomme ich ihn?», erstelle den Schlüssel im Browser, kopiere ihn und füge ihn hier ein. Ich speichere ihn verschlüsselt auf diesem Telefon.",
+"en": "Tap «Where do I get it?», create the key in the browser, copy it and paste it here. I save it encrypted on this phone.",
+"fr": "Touche «Où je la trouve ?», crée la clé dans le navigateur, copie-la et colle-la ici. Je la garde chiffrée sur ce téléphone.",
+"it": "Tocca «Dove lo trovo?», crea la chiave nel browser, copiala e incollala qui. La salvo cifrata su questo telefono.",
+"ja": "「キーはどこで取得？」をタップして、ブラウザでキーを作成し、コピーしてここに貼り付けてください。このスマホに暗号化して保存します。",
+"pt": "Toque em «Onde consigo?», crie a chave no navegador, copie e cole aqui. Eu guardo ela criptografada neste celular.",
+"ru": "Нажми «Где её взять?», создай ключ в браузере, скопируй и вставь сюда. Я сохраню его в зашифрованном виде на этом телефоне.",
+"vi": "Nhấn «Lấy khóa ở đâu?», tạo khóa trên trình duyệt, sao chép rồi dán vào đây. Mình lưu khóa được mã hóa trên điện thoại này."
+},
+"Toca 🎙 en su chat para hablar en vivo con ella, como en una llamada.": {
+"de": "Tippe in ihrem Chat auf 🎙, um live mit ihr zu sprechen, wie bei einem Anruf.",
+"en": "Tap 🎙 in her chat to talk to her live, like on a call.",
+"fr": "Touche 🎙 dans son chat pour lui parler en direct, comme dans un appel.",
+"it": "Tocca 🎙 nella sua chat per parlarle dal vivo, come in una chiamata.",
+"ja": "チャットの🎙をタップすると、通話のようにリアルタイムで話せます。",
+"pt": "Toque em 🎙 no chat dela para falar com ela ao vivo, como numa ligação.",
+"ru": "Нажми 🎙 в её чате, чтобы говорить с ней в реальном времени, как в звонке.",
+"vi": "Nhấn 🎙 trong chat của cô ấy để nói chuyện trực tiếp, như gọi điện."
+},
+"Tu celular": {
+"de": "Dein Handy",
+"en": "Your phone",
+"fr": "Ton téléphone",
+"it": "Il tuo telefono",
+"ja": "スマホ",
+"pt": "Seu celular",
+"ru": "Твой телефон",
+"vi": "Điện thoại của bạn"
+},
+"Tu huella de voz (solo una lista de números, nunca grabaciones) se guarda con tu cuenta. Apagado por defecto.": {
+"de": "Dein Stimmabdruck (nur eine Zahlenliste, nie Aufnahmen) wird mit deinem Konto gespeichert. Standardmäßig aus.",
+"en": "Your voice fingerprint (just a list of numbers, never recordings) is saved with your account. Off by default.",
+"fr": "Ton empreinte vocale (juste une liste de nombres, jamais d'enregistrements) est enregistrée avec ton compte. Désactivé par défaut.",
+"it": "La tua impronta vocale (solo un elenco di numeri, mai registrazioni) viene salvata con il tuo account. Disattivata di default.",
+"ja": "声の指紋（数値のリストのみ、録音は一切なし）はアカウントに保存されます。初期設定はオフです。",
+"pt": "Sua impressão de voz (só uma lista de números, nunca gravações) é salva na sua conta. Desligado por padrão.",
+"ru": "Твой голосовой отпечаток (только список чисел, никаких записей) сохраняется в твоём аккаунте. По умолчанию выключено.",
+"vi": "Dấu vân giọng nói của bạn (chỉ là danh sách số, không bao giờ là bản ghi âm) được lưu cùng tài khoản. Mặc định là tắt."
+},
+"Tu pantalla": {
+"de": "Dein Bildschirm",
+"en": "Your screen",
+"fr": "Ton écran",
+"it": "Il tuo schermo",
+"ja": "画面",
+"pt": "Sua tela",
+"ru": "Твой экран",
+"vi": "Màn hình của bạn"
+},
+"Tu teléfono": {
+"de": "Dein Handy",
+"en": "Your phone",
+"fr": "Ton téléphone",
+"it": "Il tuo telefono",
+"ja": "スマホ",
+"pt": "Seu celular",
+"ru": "Твой телефон",
+"vi": "Điện thoại của bạn"
+},
+"Tus clases y tu calendario": {
+"de": "Deine Kurse und dein Kalender",
+"en": "Your classes and your calendar",
+"fr": "Tes cours et ton calendrier",
+"it": "Le tue lezioni e il tuo calendario",
+"ja": "授業とカレンダー",
+"pt": "Suas aulas e seu calendário",
+"ru": "Твои занятия и календарь",
+"vi": "Lớp học và lịch của bạn"
+},
+"Tus clases y, si quieres, tu calendario.": {
+"de": "Deine Kurse und, wenn du willst, dein Kalender.",
+"en": "Your classes and, if you want, your calendar.",
+"fr": "Tes cours et, si tu veux, ton calendrier.",
+"it": "Le tue lezioni e, se vuoi, il tuo calendario.",
+"ja": "授業と、必要であればカレンダー。",
+"pt": "Suas aulas e, se quiser, seu calendário.",
+"ru": "Твои занятия и, если хочешь, календарь.",
+"vi": "Lớp học của bạn và, nếu muốn, lịch của bạn."
+},
+"Tutoriales de Capri en TikTok": {
+"de": "Capri-Tutorials auf TikTok",
+"en": "Capri tutorials on TikTok",
+"fr": "Tutoriels de Capri sur TikTok",
+"it": "Tutorial di Capri su TikTok",
+"ja": "TikTok の Capri チュートリアル",
+"pt": "Tutoriais da Capri no TikTok",
+"ru": "Туториалы по Capri в TikTok",
+"vi": "Hướng dẫn Capri trên TikTok"
+},
+"USAR LA IA GRATIS": {
+"de": "KI KOSTENLOS NUTZEN",
+"en": "USE AI FOR FREE",
+"fr": "UTILISER L'IA GRATUITEMENT",
+"it": "USA L'IA GRATIS",
+"ja": "AIを無料で使う",
+"pt": "USAR A IA GRÁTIS",
+"ru": "ИСПОЛЬЗОВАТЬ ИИ БЕСПЛАТНО",
+"vi": "DÙNG AI MIỄN PHÍ"
+},
+"Un modelo pequeño en tu teléfono escucha solo su nombre, sin pitidos y sin que el micrófono se prenda y se apague. Funciona con el chat abierto y la app al frente. Al encenderlo se baja todo lo necesario, una vez por idioma.": {
+"de": "Ein kleines Modell auf deinem Handy hört nur auf ihren Namen, ohne Pieptöne und ohne dass sich das Mikrofon ständig ein- und ausschaltet. Es funktioniert, wenn der Chat offen und die App im Vordergrund ist. Beim Einschalten wird alles Nötige geladen, einmal pro Sprache.",
+"en": "A small model on your phone listens only for her name, with no beeps and without the mic switching on and off. It works with the chat open and the app in front. When you turn it on, everything needed is downloaded, once per language.",
+"fr": "Un petit modèle sur ton téléphone n'écoute que son nom, sans bips et sans que le micro s'allume et s'éteigne. Ça marche avec le chat ouvert et l'app au premier plan. À l'activation, tout ce qu'il faut se télécharge, une fois par langue.",
+"it": "Un piccolo modello sul tuo telefono ascolta solo il suo nome, senza bip e senza che il microfono si accenda e spenga. Funziona con la chat aperta e l'app in primo piano. Quando lo accendi, si scarica tutto il necessario, una volta per lingua.",
+"ja": "スマホ上の小さなモデルが名前だけを聞き取ります。ピッという音もなく、マイクのオン・オフも繰り返しません。チャットを開いてアプリが前面にあるときに動作します。オンにすると必要なデータがダウンロードされます（言語ごとに1回）。",
+"pt": "Um modelo pequeno no seu celular escuta só o nome dela, sem bipes e sem o microfone ligando e desligando. Funciona com o chat aberto e o app em primeiro plano. Ao ligar, tudo o que for necessário é baixado, uma vez por idioma.",
+"ru": "Небольшая модель на телефоне слушает только её имя, без сигналов и без включения и выключения микрофона. Работает, когда открыт чат и приложение на переднем плане. При включении всё необходимое загружается один раз для каждого языка.",
+"vi": "Một mô hình nhỏ trên điện thoại chỉ lắng nghe tên cô ấy, không có tiếng bíp và micro không bật tắt liên tục. Hoạt động khi chat đang mở và ứng dụng ở trên cùng. Khi bật, mọi thứ cần thiết sẽ được tải xuống, mỗi ngôn ngữ một lần."
+},
+"Una dirección compatible con OpenAI, como https://tu-servidor/v1. Si necesita clave, ponla abajo.": {
+"de": "Eine OpenAI-kompatible Adresse, z. B. https://dein-server/v1. Falls ein Schlüssel nötig ist, gib ihn unten ein.",
+"en": "An OpenAI-compatible address, like https://your-server/v1. If it needs a key, enter it below.",
+"fr": "Une adresse compatible OpenAI, comme https://ton-serveur/v1. Si elle demande une clé, saisis-la ci-dessous.",
+"it": "Un indirizzo compatibile con OpenAI, come https://tuo-server/v1. Se serve una chiave, mettila qui sotto.",
+"ja": "https://your-server/v1 のようなOpenAI互換のアドレスです。キーが必要な場合は下に入力してください。",
+"pt": "Um endereço compatível com a OpenAI, como https://seu-servidor/v1. Se precisar de chave, coloque abaixo.",
+"ru": "Адрес, совместимый с OpenAI, например https://твой-сервер/v1. Если нужен ключ, введи его ниже.",
+"vi": "Địa chỉ tương thích OpenAI, như https://may-chu-cua-ban/v1. Nếu cần khóa, hãy nhập bên dưới."
+},
+"Ver sus neurodanzas ›": {
+"de": "Ihre Neurodances ansehen ›",
+"en": "See her neurodances ›",
+"fr": "Voir ses neurodanses ›",
+"it": "Vedi le sue neurodanze ›",
+"ja": "ニューロダンスを見る ›",
+"pt": "Ver as neurodanças dela ›",
+"ru": "Посмотреть её нейротанцы ›",
+"vi": "Xem neurodance của cô ấy ›"
+},
+"Vestirla sobre tu pantalla necesita la superposición de Android. En iPhone se viste dentro de la app.": {
+"de": "Sie über deinem Bildschirm anzuziehen braucht die Überlagerungs-Berechtigung von Android. Auf dem iPhone wird sie in der App angezogen.",
+"en": "Dressing her over your screen needs Android's overlay permission. On iPhone she's dressed inside the app.",
+"fr": "L'habiller sur ton écran nécessite la superposition d'Android. Sur iPhone, on l'habille dans l'app.",
+"it": "Vestirla sopra il tuo schermo richiede la sovrapposizione di Android. Su iPhone si veste dentro l'app.",
+"ja": "画面上で着せ替えするには Android のオーバーレイ権限が必要です。iPhone ではアプリ内で着せ替えします。",
+"pt": "Vesti-la sobre a sua tela precisa da sobreposição do Android. No iPhone ela é vestida dentro do app.",
+"ru": "Чтобы одевать её поверх экрана, нужно разрешение на наложение Android. На iPhone её одевают внутри приложения.",
+"vi": "Để mặc đồ cho cô ấy trên màn hình cần quyền hiển thị trên ứng dụng khác của Android. Trên iPhone, cô ấy được mặc đồ trong ứng dụng."
+},
+"YouTube Music": {
+"de": "YouTube Music",
+"en": "YouTube Music",
+"fr": "YouTube Music",
+"it": "YouTube Music",
+"ja": "YouTube Music",
+"pt": "YouTube Music",
+"ru": "YouTube Music",
+"vi": "YouTube Music"
+},
+"YouTube Music ↗": {
+"de": "YouTube Music ↗",
+"en": "YouTube Music ↗",
+"fr": "YouTube Music ↗",
+"it": "YouTube Music ↗",
+"ja": "YouTube Music ↗",
+"pt": "YouTube Music ↗",
+"ru": "YouTube Music ↗",
+"vi": "YouTube Music ↗"
+},
+"próximamente en iPhone": {
+"de": "bald auf dem iPhone",
+"en": "coming soon on iPhone",
+"fr": "bientôt sur iPhone",
+"it": "prossimamente su iPhone",
+"ja": "iPhone で近日対応",
+"pt": "em breve no iPhone",
+"ru": "скоро на iPhone",
+"vi": "sắp có trên iPhone"
+},
+"«Capri, abre WhatsApp»": {
+"de": "«Capri, öffne WhatsApp»",
+"en": "«Capri, open WhatsApp»",
+"fr": "«Capri, ouvre WhatsApp»",
+"it": "«Capri, apri WhatsApp»",
+"ja": "「Capri、WhatsAppを開いて」",
+"pt": "«Capri, abra o WhatsApp»",
+"ru": "«Capri, открой WhatsApp»",
+"vi": "«Capri, mở WhatsApp»"
+},
+"«Capri, abre el chat»": {
+"de": "«Capri, öffne den Chat»",
+"en": "«Capri, open the chat»",
+"fr": "«Capri, ouvre le chat»",
+"it": "«Capri, apri la chat»",
+"ja": "「Capri、チャットを開いて」",
+"pt": "«Capri, abra o chat»",
+"ru": "«Capri, открой чат»",
+"vi": "«Capri, mở chat»"
+},
+"«Capri, abre los ajustes de wifi» (o bluetooth, sonido, pantalla…)": {
+"de": "«Capri, öffne die Wi-Fi-Einstellungen» (oder Bluetooth, Ton, Display…)",
+"en": "«Capri, open the Wi-Fi settings» (or Bluetooth, sound, display…)",
+"fr": "«Capri, ouvre les réglages Wi-Fi» (ou Bluetooth, son, écran…)",
+"it": "«Capri, apri le impostazioni del Wi-Fi» (o Bluetooth, suono, schermo…)",
+"ja": "「Capri、Wi-Fiの設定を開いて」（Bluetooth、サウンド、ディスプレイなども可）",
+"pt": "«Capri, abra as configurações de wifi» (ou bluetooth, som, tela…)",
+"ru": "«Capri, открой настройки Wi-Fi» (или Bluetooth, звук, экран…)",
+"vi": "«Capri, mở cài đặt Wi-Fi» (hoặc Bluetooth, âm thanh, màn hình…)"
+},
+"«Capri, abre youtube.com»": {
+"de": "«Capri, öffne youtube.com»",
+"en": "«Capri, open youtube.com»",
+"fr": "«Capri, ouvre youtube.com»",
+"it": "«Capri, apri youtube.com»",
+"ja": "「Capri、youtube.comを開いて」",
+"pt": "«Capri, abra youtube.com»",
+"ru": "«Capri, открой youtube.com»",
+"vi": "«Capri, mở youtube.com»"
+},
+"«Capri, apaga las luces» (con tu Home Assistant)": {
+"de": "«Capri, mach das Licht aus» (mit deinem Home Assistant)",
+"en": "«Capri, turn off the lights» (with your Home Assistant)",
+"fr": "«Capri, éteins les lumières» (avec ton Home Assistant)",
+"it": "«Capri, spegni le luci» (con il tuo Home Assistant)",
+"ja": "「Capri、電気を消して」（Home Assistantを使用）",
+"pt": "«Capri, apague as luzes» (com seu Home Assistant)",
+"ru": "«Capri, выключи свет» (с твоим Home Assistant)",
+"vi": "«Capri, tắt đèn» (với Home Assistant của bạn)"
+},
+"«Capri, ayúdame a jugar» (te aconseja sobre lo que ve en tu pantalla; no toca nada por ti)": {
+"de": "«Capri, hilf mir beim Spielen» (sie gibt dir Tipps zu dem, was sie auf deinem Bildschirm sieht; sie tippt nichts für dich an)",
+"en": "«Capri, help me play» (she gives you advice on what she sees on your screen; she doesn't touch anything for you)",
+"fr": "«Capri, aide-moi à jouer» (elle te conseille sur ce qu'elle voit à l'écran ; elle ne touche à rien à ta place)",
+"it": "«Capri, aiutami a giocare» (ti dà consigli su quello che vede sul tuo schermo; non tocca nulla al posto tuo)",
+"ja": "「Capri、ゲームを手伝って」（画面に見えるものをアドバイスします。代わりに操作はしません）",
+"pt": "«Capri, me ajuda a jogar» (ela te aconselha sobre o que vê na sua tela; não toca em nada por você)",
+"ru": "«Capri, помоги мне поиграть» (она даёт советы по тому, что видит на экране; ничего за тебя не нажимает)",
+"vi": "«Capri, giúp tôi chơi» (cô ấy đưa lời khuyên về những gì thấy trên màn hình; cô ấy không chạm vào gì thay bạn)"
+},
+"«Capri, cambia la música a…» (también tus canciones descargadas)": {
+"de": "«Capri, wechsle die Musik zu…» (auch deine heruntergeladenen Songs)",
+"en": "«Capri, change the music to…» (also your downloaded songs)",
+"fr": "«Capri, mets la musique sur…» (aussi tes chansons téléchargées)",
+"it": "«Capri, cambia la musica a…» (anche le tue canzoni scaricate)",
+"ja": "「Capri、音楽を…に変えて」（ダウンロードした曲も可）",
+"pt": "«Capri, troque a música para…» (também suas músicas baixadas)",
+"ru": "«Capri, включи другую музыку: …» (также твои скачанные песни)",
+"vi": "«Capri, đổi nhạc sang…» (cả các bài hát đã tải về của bạn)"
+},
+"«Capri, círculo para buscar» (encierras algo en tu pantalla y te dice qué es)": {
+"de": "«Capri, einkreisen zum Suchen» (du umkreist etwas auf deinem Bildschirm und sie sagt dir, was es ist)",
+"en": "«Capri, circle to search» (you circle something on your screen and she tells you what it is)",
+"fr": "«Capri, cercle pour rechercher» (tu encadres quelque chose sur ton écran et elle te dit ce que c'est)",
+"it": "«Capri, cerchia per cercare» (cerchi qualcosa sullo schermo e ti dice cos'è)",
+"ja": "「Capri、かこんで検索」（画面上の対象を囲むと、何か教えてくれます）",
+"pt": "«Capri, círculo para pesquisar» (você circula algo na sua tela e ela diz o que é)",
+"ru": "«Capri, обведи, чтобы найти» (обведи что-нибудь на экране, и она скажет, что это)",
+"vi": "«Capri, khoanh để tìm kiếm» (khoanh vùng thứ gì đó trên màn hình và cô ấy sẽ cho bạn biết đó là gì)"
+},
+"«Capri, dame un consejo» (para el juego en tu pantalla)": {
+"de": "«Capri, gib mir einen Tipp» (zum Spiel auf deinem Bildschirm)",
+"en": "«Capri, give me a tip» (for the game on your screen)",
+"fr": "«Capri, donne-moi un conseil» (pour le jeu sur ton écran)",
+"it": "«Capri, dammi un consiglio» (per il gioco sul tuo schermo)",
+"ja": "「Capri、アドバイスをちょうだい」（画面のゲームについて）",
+"pt": "«Capri, me dê uma dica» (para o jogo na sua tela)",
+"ru": "«Capri, дай совет» (для игры на твоём экране)",
+"vi": "«Capri, cho tôi một lời khuyên» (cho trò chơi trên màn hình của bạn)"
+},
+"«Capri, deja de escuchar»": {
+"de": "«Capri, hör auf zuzuhören»",
+"en": "«Capri, stop listening»",
+"fr": "«Capri, arrête d'écouter»",
+"it": "«Capri, smetti di ascoltare»",
+"ja": "「Capri、聞くのをやめて」",
+"pt": "«Capri, pare de ouvir»",
+"ru": "«Capri, перестань слушать»",
+"vi": "«Capri, ngừng lắng nghe»"
+},
+"«Capri, dime las noticias»": {
+"de": "«Capri, sag mir die Nachrichten»",
+"en": "«Capri, tell me the news»",
+"fr": "«Capri, dis-moi les infos»",
+"it": "«Capri, dimmi le notizie»",
+"ja": "「Capri、ニュースを教えて」",
+"pt": "«Capri, me diga as notícias»",
+"ru": "«Capri, расскажи новости»",
+"vi": "«Capri, đọc tin tức cho tôi»"
+},
+"«Capri, divídete» (o abre dos dedos sobre ella) · «júntense»": {
+"de": "«Capri, teile dich» (oder mit zwei Fingern auf ihr auseinanderziehen) · «vereinigt euch»",
+"en": "«Capri, split yourself» (or pinch open with two fingers on her) · «come back together»",
+"fr": "«Capri, divise-toi» (ou écarte deux doigts sur elle) · «réunissez-vous»",
+"it": "«Capri, dividiti» (o allarga due dita su di lei) · «riunitevi»",
+"ja": "「Capri、分身して」（またはCapriを2本指で広げる）・「合体して」",
+"pt": "«Capri, se divida» (ou abra dois dedos sobre ela) · «se juntem»",
+"ru": "«Capri, раздвойся» (или разведи два пальца на ней) · «соединитесь»",
+"vi": "«Capri, tách ra» (hoặc dang hai ngón tay trên cô ấy) · «hợp lại»"
+},
+"«Capri, escucha este video» (oye lo que suena y te cuenta)": {
+"de": "«Capri, hör dir dieses Video an» (sie hört, was läuft, und erzählt dir davon)",
+"en": "«Capri, listen to this video» (she hears what's playing and tells you about it)",
+"fr": "«Capri, écoute cette vidéo» (elle entend ce qui joue et te raconte)",
+"it": "«Capri, ascolta questo video» (sente quello che suona e te lo racconta)",
+"ja": "「Capri、この動画を聞いて」（再生中の音声を聞いて教えてくれます）",
+"pt": "«Capri, escute esse vídeo» (ela ouve o que está tocando e te conta)",
+"ru": "«Capri, послушай это видео» (она слышит, что играет, и рассказывает)",
+"vi": "«Capri, nghe video này» (cô ấy nghe âm thanh đang phát và kể cho bạn)"
+},
+"«Capri, escóndete» · «Capri, ven»": {
+"de": "«Capri, versteck dich» · «Capri, komm»",
+"en": "«Capri, hide» · «Capri, come here»",
+"fr": "«Capri, cache-toi» · «Capri, viens»",
+"it": "«Capri, nasconditi» · «Capri, vieni»",
+"ja": "「Capri、隠れて」・「Capri、おいで」",
+"pt": "«Capri, esconda-se» · «Capri, venha»",
+"ru": "«Capri, спрячься» · «Capri, иди сюда»",
+"vi": "«Capri, trốn đi» · «Capri, lại đây»"
+},
+"«Capri, llama a mamá» busca el nombre en tus contactos de Android y abre el teléfono con el número listo. En iPhone no está disponible.": {
+"de": "„Capri, ruf Mama an“ sucht den Namen in deinen Android-Kontakten und öffnet das Telefon mit der fertigen Nummer. Auf dem iPhone nicht verfügbar.",
+"en": "“Capri, call mom” looks up the name in your Android contacts and opens the phone with the number ready. Not available on iPhone.",
+"fr": "« Capri, appelle maman » cherche le nom dans tes contacts Android et ouvre le téléphone avec le numéro prêt. Non disponible sur iPhone.",
+"it": "«Capri, chiama mamma» cerca il nome nei tuoi contatti Android e apre il telefono con il numero pronto. Non disponibile su iPhone.",
+"ja": "「Capri、ママに電話して」と言うと、Android の連絡先から名前を探し、番号を入れた状態で電話アプリを開きます。iPhone では利用できません。",
+"pt": "«Capri, liga pra mamãe» busca o nome nos seus contatos do Android e abre o telefone com o número pronto. No iPhone não está disponível.",
+"ru": "«Capri, позвони маме» ищет имя в контактах Android и открывает звонилку с готовым номером. На iPhone недоступно.",
+"vi": "“Capri, gọi mẹ” tìm tên trong danh bạ Android và mở điện thoại với số đã sẵn sàng. Không có trên iPhone."
+},
+"«Capri, llama a mamá» · «Capri, ponme una alarma a las 7»": {
+"de": "«Capri, ruf Mama an» · «Capri, stell mir einen Wecker auf 7»",
+"en": "«Capri, call Mom» · «Capri, set an alarm for 7»",
+"fr": "«Capri, appelle maman» · «Capri, mets-moi une alarme à 7 h»",
+"it": "«Capri, chiama mamma» · «Capri, mettimi una sveglia alle 7»",
+"ja": "「Capri、お母さんに電話して」・「Capri、7時にアラームをセットして」",
+"pt": "«Capri, ligue pra mãe» · «Capri, me coloque um alarme às 7»",
+"ru": "«Capri, позвони маме» · «Capri, поставь будильник на 7»",
+"vi": "«Capri, gọi mẹ» · «Capri, đặt báo thức 7 giờ cho tôi»"
+},
+"«Capri, llámame Emma»": {
+"de": "«Capri, nenn mich Emma»",
+"en": "«Capri, call me Emma»",
+"fr": "«Capri, appelle-moi Emma»",
+"it": "«Capri, chiamami Emma»",
+"ja": "「Capri、私のことはエマと呼んで」",
+"pt": "«Capri, me chame de Emma»",
+"ru": "«Capri, называй меня Эмма»",
+"vi": "«Capri, gọi tôi là Emma»"
+},
+"«Capri, mira mi pantalla» (Android te pide permiso; necesita una IA que vea imágenes, como Gemini)": {
+"de": "«Capri, sieh dir meinen Bildschirm an» (Android fragt dich nach Erlaubnis; du brauchst eine KI, die Bilder sehen kann, z. B. Gemini)",
+"en": "«Capri, look at my screen» (Android asks you for permission; it needs an AI that can see images, like Gemini)",
+"fr": "«Capri, regarde mon écran» (Android te demande la permission ; il faut une IA qui voit les images, comme Gemini)",
+"it": "«Capri, guarda il mio schermo» (Android ti chiede il permesso; serve un'IA che vede le immagini, come Gemini)",
+"ja": "「Capri、画面を見て」（Androidで許可を求められます。Geminiなど画像を認識できるAIが必要です）",
+"pt": "«Capri, olha minha tela» (o Android pede sua permissão; precisa de uma IA que veja imagens, como o Gemini)",
+"ru": "«Capri, посмотри на мой экран» (Android попросит разрешение; нужен ИИ, который видит изображения, например Gemini)",
+"vi": "«Capri, nhìn màn hình của tôi» (Android sẽ xin quyền; cần một AI có thể xem hình ảnh, như Gemini)"
+},
+"«Capri, modo gamer» (se quita en Ajustes o en su menú)": {
+"de": "«Capri, Gaming-Modus» (wird in den Einstellungen oder in ihrem Menü beendet)",
+"en": "«Capri, gaming mode» (turn it off in Settings or in her menu)",
+"fr": "«Capri, mode gamer» (on le désactive dans Réglages ou dans son menu)",
+"it": "«Capri, modalità gamer» (si disattiva nelle Impostazioni o nel suo menu)",
+"ja": "「Capri、ゲームモード」（設定またはメニューから解除）",
+"pt": "«Capri, modo gamer» (desative nas Configurações ou no menu dela)",
+"ru": "«Capri, игровой режим» (выключается в Настройках или в её меню)",
+"vi": "«Capri, chế độ game» (tắt trong Cài đặt hoặc trong menu của cô ấy)"
+},
+"«Capri, modo streaming» / «Capri, quita el modo streaming»": {
+"de": "«Capri, Streaming-Modus» / «Capri, Streaming-Modus beenden»",
+"en": "«Capri, streaming mode» / «Capri, turn off streaming mode»",
+"fr": "«Capri, mode streaming» / «Capri, désactive le mode streaming»",
+"it": "«Capri, modalità streaming» / «Capri, disattiva la modalità streaming»",
+"ja": "「Capri、配信モード」／「Capri、配信モードを解除」",
+"pt": "«Capri, modo streaming» / «Capri, desative o modo streaming»",
+"ru": "«Capri, режим стриминга» / «Capri, выключи режим стриминга»",
+"vi": "«Capri, chế độ streaming» / «Capri, tắt chế độ streaming»"
+},
+"«Capri, modo ícono» / «Capri, sal del ícono»": {
+"de": "«Capri, Symbolmodus» / «Capri, Symbolmodus beenden»",
+"en": "«Capri, icon mode» / «Capri, exit icon mode»",
+"fr": "«Capri, mode icône» / «Capri, quitte le mode icône»",
+"it": "«Capri, modalità icona» / «Capri, esci dalla modalità icona»",
+"ja": "「Capri、アイコンモード」／「Capri、アイコンモードを終了」",
+"pt": "«Capri, modo ícone» / «Capri, saia do ícone»",
+"ru": "«Capri, режим значка» / «Capri, выйди из режима значка»",
+"vi": "«Capri, chế độ biểu tượng» / «Capri, thoát chế độ biểu tượng»"
+},
+"«Capri, pausa» · «siguiente» · «anterior»": {
+"de": "«Capri, Pause» · «nächster» · «vorheriger»",
+"en": "«Capri, pause» · «next» · «previous»",
+"fr": "«Capri, pause» · «suivant» · «précédent»",
+"it": "«Capri, pausa» · «successiva» · «precedente»",
+"ja": "「Capri、一時停止」・「次」・「前」",
+"pt": "«Capri, pause» · «próxima» · «anterior»",
+"ru": "«Capri, пауза» · «следующая» · «предыдущая»",
+"vi": "«Capri, tạm dừng» · «bài tiếp» · «bài trước»"
+},
+"«Capri, pon Bad Bunny en Spotify»": {
+"de": "«Capri, spiel Bad Bunny auf Spotify»",
+"en": "«Capri, play Bad Bunny on Spotify»",
+"fr": "«Capri, mets Bad Bunny sur Spotify»",
+"it": "«Capri, metti Bad Bunny su Spotify»",
+"ja": "「Capri、Spotifyで Bad Bunny をかけて」",
+"pt": "«Capri, coloque Bad Bunny no Spotify»",
+"ru": "«Capri, включи Bad Bunny в Spotify»",
+"vi": "«Capri, mở Bad Bunny trên Spotify»"
+},
+"«Capri, pon Never Fade Away en YouTube»": {
+"de": "«Capri, spiel Never Fade Away auf YouTube»",
+"en": "«Capri, play Never Fade Away on YouTube»",
+"fr": "«Capri, mets Never Fade Away sur YouTube»",
+"it": "«Capri, metti Never Fade Away su YouTube»",
+"ja": "「Capri、YouTubeで Never Fade Away をかけて」",
+"pt": "«Capri, coloque Never Fade Away no YouTube»",
+"ru": "«Capri, включи Never Fade Away на YouTube»",
+"vi": "«Capri, mở Never Fade Away trên YouTube»"
+},
+"«Capri, pon un temporizador de 10 minutos»": {
+"de": "«Capri, stell einen Timer auf 10 Minuten»",
+"en": "«Capri, set a 10-minute timer»",
+"fr": "«Capri, mets un minuteur de 10 minutes»",
+"it": "«Capri, imposta un timer di 10 minuti»",
+"ja": "「Capri、10分のタイマーをセットして」",
+"pt": "«Capri, coloque um timer de 10 minutos»",
+"ru": "«Capri, поставь таймер на 10 минут»",
+"vi": "«Capri, đặt hẹn giờ 10 phút»"
+},
+"«Capri, ponte en vibración» · «sonido normal»": {
+"de": "«Capri, auf Vibration stellen» · «normaler Ton»",
+"en": "«Capri, set to vibrate» · «normal sound»",
+"fr": "«Capri, passe en vibreur» · «son normal»",
+"it": "«Capri, metti in vibrazione» · «suono normale»",
+"ja": "「Capri、バイブにして」・「通常の音に戻して」",
+"pt": "«Capri, coloque em vibração» · «som normal»",
+"ru": "«Capri, включи вибрацию» · «обычный звук»",
+"vi": "«Capri, chuyển sang rung» · «âm thanh bình thường»"
+},
+"«Capri, prende la linterna» · «apaga la linterna»": {
+"de": "«Capri, Taschenlampe an» · «Taschenlampe aus»",
+"en": "«Capri, turn on the flashlight» · «turn off the flashlight»",
+"fr": "«Capri, allume la lampe» · «éteins la lampe»",
+"it": "«Capri, accendi la torcia» · «spegni la torcia»",
+"ja": "「Capri、ライトをつけて」・「ライトを消して」",
+"pt": "«Capri, acenda a lanterna» · «apague a lanterna»",
+"ru": "«Capri, включи фонарик» · «выключи фонарик»",
+"vi": "«Capri, bật đèn pin» · «tắt đèn pin»"
+},
+"«Capri, recuerda que me gusta el café»": {
+"de": "«Capri, merk dir, dass ich Kaffee mag»",
+"en": "«Capri, remember that I like coffee»",
+"fr": "«Capri, retiens que j'aime le café»",
+"it": "«Capri, ricorda che mi piace il caffè»",
+"ja": "「Capri、私はコーヒーが好きだと覚えておいて」",
+"pt": "«Capri, lembre que eu gosto de café»",
+"ru": "«Capri, запомни, что я люблю кофе»",
+"vi": "«Capri, nhớ là tôi thích cà phê»"
+},
+"«Capri, recuérdame llamar a mamá en 1 hora»": {
+"de": "«Capri, erinnere mich in 1 Stunde daran, Mama anzurufen»",
+"en": "«Capri, remind me to call Mom in 1 hour»",
+"fr": "«Capri, rappelle-moi d'appeler maman dans 1 heure»",
+"it": "«Capri, ricordami di chiamare mamma tra 1 ora»",
+"ja": "「Capri、1時間後にお母さんに電話するよう教えて」",
+"pt": "«Capri, me lembre de ligar pra mãe em 1 hora»",
+"ru": "«Capri, напомни мне позвонить маме через 1 час»",
+"vi": "«Capri, nhắc tôi gọi cho mẹ sau 1 giờ»"
+},
+"«Capri, recuérdame mañana a las 9 sacar la basura»": {
+"de": "«Capri, erinnere mich morgen um 9 daran, den Müll rauszubringen»",
+"en": "«Capri, remind me tomorrow at 9 to take out the trash»",
+"fr": "«Capri, rappelle-moi demain à 9 h de sortir les poubelles»",
+"it": "«Capri, ricordami domani alle 9 di portare fuori la spazzatura»",
+"ja": "「Capri、明日の9時にゴミを出すよう教えて」",
+"pt": "«Capri, me lembre amanhã às 9 de tirar o lixo»",
+"ru": "«Capri, напомни завтра в 9 вынести мусор»",
+"vi": "«Capri, nhắc tôi 9 giờ sáng mai đổ rác»"
+},
+"«Capri, revisa mis apps» · «Capri, canta» · «Capri, cortocircuito»": {
+"de": "«Capri, check meine Apps» · «Capri, sing» · «Capri, Kurzschluss»",
+"en": "«Capri, check my apps» · «Capri, sing» · «Capri, short circuit»",
+"fr": "«Capri, vérifie mes applis» · «Capri, chante» · «Capri, court-circuit»",
+"it": "«Capri, controlla le mie app» · «Capri, canta» · «Capri, cortocircuito»",
+"ja": "「Capri、アプリをチェックして」・「Capri、歌って」・「Capri、ショート」",
+"pt": "«Capri, verifique meus apps» · «Capri, cante» · «Capri, curto-circuito»",
+"ru": "«Capri, проверь мои приложения» · «Capri, спой» · «Capri, короткое замыкание»",
+"vi": "«Capri, kiểm tra các ứng dụng của tôi» · «Capri, hát đi» · «Capri, chập mạch»"
+},
+"«Capri, sube el volumen» · «baja el volumen»": {
+"de": "«Capri, lauter» · «leiser»",
+"en": "«Capri, turn up the volume» · «turn down the volume»",
+"fr": "«Capri, monte le volume» · «baisse le volume»",
+"it": "«Capri, alza il volume» · «abbassa il volume»",
+"ja": "「Capri、音量を上げて」・「音量を下げて」",
+"pt": "«Capri, aumente o volume» · «diminua o volume»",
+"ru": "«Capri, сделай громче» · «сделай тише»",
+"vi": "«Capri, tăng âm lượng» · «giảm âm lượng»"
+},
+"«Capri, toca Ajustes», «escribe aquí hola»": {
+"de": "«Capri, tipp auf Einstellungen», «schreib hier hallo»",
+"en": "«Capri, tap Settings», «type hi here»",
+"fr": "«Capri, touche Réglages», «écris ici salut»",
+"it": "«Capri, tocca Impostazioni», «scrivi qui ciao»",
+"ja": "「Capri、設定をタップ」「ここに こんにちは と入力」",
+"pt": "«Capri, toque em Configurações», «escreva aqui oi»",
+"ru": "«Capri, нажми Настройки», «напиши здесь привет»",
+"vi": "«Capri, nhấn Cài đặt», «gõ ở đây xin chào»"
+},
+"«Capri, tradúceme esto al inglés» (lo que hay en tu pantalla)": {
+"de": "«Capri, übersetz mir das ins Englische» (was auf deinem Bildschirm ist)",
+"en": "«Capri, translate this into English» (what's on your screen)",
+"fr": "«Capri, traduis-moi ça en anglais» (ce qui est sur ton écran)",
+"it": "«Capri, traducimi questo in inglese» (quello che c'è sul tuo schermo)",
+"ja": "「Capri、これを英語に訳して」（画面に表示されているもの）",
+"pt": "«Capri, traduza isso pra inglês» (o que está na sua tela)",
+"ru": "«Capri, переведи это на английский» (то, что на твоём экране)",
+"vi": "«Capri, dịch cái này sang tiếng Anh» (nội dung trên màn hình của bạn)"
+},
+"«Capri, ve atrás», «ve al inicio», «baja»": {
+"de": "«Capri, zurück», «zum Startbildschirm», «runter»",
+"en": "«Capri, go back», «go home», «scroll down»",
+"fr": "«Capri, reviens en arrière», «va à l'accueil», «descends»",
+"it": "«Capri, torna indietro», «vai alla home», «scorri giù»",
+"ja": "「Capri、戻って」・「ホームへ」・「下へ」",
+"pt": "«Capri, volte», «vá para o início», «desça»",
+"ru": "«Capri, назад», «домой», «вниз»",
+"vi": "«Capri, quay lại», «về màn hình chính», «cuộn xuống»"
+},
+"«Capri, volumen al 30» · «silencia»": {
+"de": "«Capri, Lautstärke auf 30» · «stumm»",
+"en": "«Capri, volume to 30» · «mute»",
+"fr": "«Capri, volume à 30» · «coupe le son»",
+"it": "«Capri, volume al 30» · «silenzia»",
+"ja": "「Capri、音量を30に」・「ミュート」",
+"pt": "«Capri, volume em 30» · «silencie»",
+"ru": "«Capri, громкость 30» · «выключи звук»",
+"vi": "«Capri, âm lượng 30» · «tắt tiếng»"
+},
+"«Capri, ¿cuánta batería tengo?»": {
+"de": "«Capri, wie viel Akku habe ich?»",
+"en": "«Capri, how much battery do I have?»",
+"fr": "«Capri, il me reste combien de batterie ?»",
+"it": "«Capri, quanta batteria ho?»",
+"ja": "「Capri、バッテリーは何％？」",
+"pt": "«Capri, quanta bateria eu tenho?»",
+"ru": "«Capri, сколько у меня заряда?»",
+"vi": "«Capri, tôi còn bao nhiêu pin?»"
+},
+"«Capri, ¿cuánto espacio libre hay?»": {
+"de": "«Capri, wie viel freier Speicher ist da?»",
+"en": "«Capri, how much free space is there?»",
+"fr": "«Capri, il reste combien d'espace libre ?»",
+"it": "«Capri, quanto spazio libero c'è?»",
+"ja": "「Capri、空き容量はどれくらい？」",
+"pt": "«Capri, quanto espaço livre tem?»",
+"ru": "«Capri, сколько свободного места?»",
+"vi": "«Capri, còn bao nhiêu dung lượng trống?»"
+},
+"«Capri, ¿qué clima hace?» · «¿va a llover mañana?»": {
+"de": "«Capri, wie ist das Wetter?» · «regnet es morgen?»",
+"en": "«Capri, what's the weather like?» · «is it going to rain tomorrow?»",
+"fr": "«Capri, quel temps fait-il ?» · «est-ce qu'il va pleuvoir demain ?»",
+"it": "«Capri, che tempo fa?» · «domani piove?»",
+"ja": "「Capri、今日の天気は？」・「明日雨降る？」",
+"pt": "«Capri, como está o tempo?» · «vai chover amanhã?»",
+"ru": "«Capri, какая погода?» · «завтра будет дождь?»",
+"vi": "«Capri, thời tiết thế nào?» · «ngày mai có mưa không?»"
+},
+"«Capri, ¿qué día es hoy?»": {
+"de": "«Capri, welcher Tag ist heute?»",
+"en": "«Capri, what day is it today?»",
+"fr": "«Capri, quel jour sommes-nous ?»",
+"it": "«Capri, che giorno è oggi?»",
+"ja": "「Capri、今日は何日？」",
+"pt": "«Capri, que dia é hoje?»",
+"ru": "«Capri, какой сегодня день?»",
+"vi": "«Capri, hôm nay là ngày gì?»"
+},
+"«Capri, ¿qué hora es?»": {
+"de": "«Capri, wie spät ist es?»",
+"en": "«Capri, what time is it?»",
+"fr": "«Capri, quelle heure est-il ?»",
+"it": "«Capri, che ore sono?»",
+"ja": "「Capri、今何時？」",
+"pt": "«Capri, que horas são?»",
+"ru": "«Capri, который сейчас час?»",
+"vi": "«Capri, bây giờ là mấy giờ?»"
+},
+"«Oye Capri» ya funciona en iPhone con el chat abierto. Lo demás de sus oídos (solo mi voz, ruido) llega pronto y por ahora está apagado.": {
+"de": "„Hey Capri“ funktioniert auf dem iPhone bereits, wenn der Chat geöffnet ist. Der Rest ihrer Ohren (nur meine Stimme, Geräusche) kommt bald und ist vorerst ausgeschaltet.",
+"en": "“Hey Capri” already works on iPhone with the chat open. The rest of her ears (only my voice, noise) is coming soon and is off for now.",
+"fr": "« Hé Capri » fonctionne déjà sur iPhone avec le chat ouvert. Le reste de ses oreilles (seulement ma voix, bruit) arrive bientôt et est désactivé pour l'instant.",
+"it": "«Ehi Capri» funziona già su iPhone con la chat aperta. Il resto delle sue orecchie (solo la mia voce, rumore) arriva presto e per ora è disattivato.",
+"ja": "チャットを開いている間は「オーイ Capri」が iPhone でも使えます。その他の聞き取り機能（自分の声だけ、ノイズ）は近日対応予定で、現在はオフです。",
+"pt": "«Oi Capri» já funciona no iPhone com o chat aberto. O resto dos ouvidos dela (só a minha voz, ruído) chega em breve e por enquanto está desligado.",
+"ru": "«Эй, Capri» уже работает на iPhone, когда открыт чат. Остальное в её слухе (только мой голос, шум) скоро появится, а пока выключено.",
+"vi": "«Này Capri» đã hoạt động trên iPhone khi chat đang mở. Phần còn lại của đôi tai cô ấy (chỉ giọng tôi, tiếng ồn) sắp có và hiện đang tắt."
+},
+"¿Cuál es la IP de tu PC?": {
+"de": "Wie lautet die IP deines PCs?",
+"en": "What's your PC's IP?",
+"fr": "Quelle est l'IP de ton PC ?",
+"it": "Qual è l'IP del tuo PC?",
+"ja": "PCのIPアドレスは？",
+"pt": "Qual é o IP do seu PC?",
+"ru": "Какой IP у твоего ПК?",
+"vi": "IP của PC bạn là gì?"
+},
+"¿DÓNDE LA CONSIGO?": {
+"de": "WO BEKOMME ICH IHN?",
+"en": "WHERE DO I GET IT?",
+"fr": "OÙ LA TROUVER ?",
+"it": "DOVE LA TROVO?",
+"ja": "キーはどこで取得？",
+"pt": "ONDE CONSIGO?",
+"ru": "ГДЕ ЕЁ ВЗЯТЬ?",
+"vi": "LẤY KHÓA Ở ĐÂU?"
+},
+"• «Capri, apaga las luces» / «enciende la luz de la sala»\\n• «pon la luz al 40 %» / «ponla roja» / «más luz»\\n• «pon el aire a 22 grados»\\n• «apaga la tele» / «abre las persianas»\\n• «activa la escena cine»\\n• «¿está prendida la luz del cuarto?»\\nLos nombres de los cuartos son los que tienes en Home Assistant.": {
+"de": "• «Capri, mach das Licht aus» / «schalte das Licht im Wohnzimmer ein»\\n• «stell das Licht auf 40 %» / «mach es rot» / «mehr Licht»\\n• «stell die Klimaanlage auf 22 Grad»\\n• «schalte den Fernseher aus» / «öffne die Rollläden»\\n• «aktiviere die Szene Kino»\\n• «ist das Licht im Schlafzimmer an?»\\nDie Raumnamen sind die, die du in Home Assistant hast.",
+"en": "• «Capri, turn off the lights» / «turn on the living room light»\\n• «set the light to 40 %» / «make it red» / «more light»\\n• «set the AC to 22 degrees»\\n• «turn off the TV» / «open the blinds»\\n• «activate the cinema scene»\\n• «is the bedroom light on?»\\nRoom names are the ones you have in Home Assistant.",
+"fr": "• «Capri, éteins les lumières» / «allume la lumière du salon»\\n• «mets la lumière à 40 %» / «mets-la en rouge» / «plus de lumière»\\n• «mets la clim à 22 degrés»\\n• «éteins la télé» / «ouvre les volets»\\n• «active la scène cinéma»\\n• «la lumière de la chambre est allumée ?»\\nLes noms des pièces sont ceux que tu as dans Home Assistant.",
+"it": "• «Capri, spegni le luci» / «accendi la luce del soggiorno»\\n• «metti la luce al 40 %» / «mettila rossa» / «più luce»\\n• «metti il condizionatore a 22 gradi»\\n• «spegni la TV» / «apri le tapparelle»\\n• «attiva la scena cinema»\\n• «la luce della camera è accesa?»\\nI nomi delle stanze sono quelli che hai in Home Assistant.",
+"ja": "• 「Capri、電気を消して」／「リビングの電気をつけて」\\n• 「照明を40%にして」／「赤くして」／「もっと明るく」\\n• 「エアコンを22度にして」\\n• 「テレビを消して」／「ブラインドを開けて」\\n• 「シアターシーンを発動して」\\n• 「寝室の電気はついてる？」\\n部屋の名前は Home Assistant に登録されているものです。",
+"pt": "• «Capri, apague as luzes» / «acenda a luz da sala»\\n• «coloque a luz em 40 %» / «deixe ela vermelha» / «mais luz»\\n• «coloque o ar-condicionado em 22 graus»\\n• «apague a TV» / «abra as persianas»\\n• «ative a cena cinema»\\n• «a luz do quarto está acesa?»\\nOs nomes dos cômodos são os que você tem no Home Assistant.",
+"ru": "• «Capri, выключи свет» / «включи свет в гостиной»\\n• «сделай свет на 40 %» / «сделай его красным» / «больше света»\\n• «поставь кондиционер на 22 градуса»\\n• «выключи телевизор» / «открой жалюзи»\\n• «активируй сцену Кино»\\n• «свет в спальне включён?»\\nНазвания комнат такие же, как в Home Assistant.",
+"vi": "• «Capri, tắt đèn» / «bật đèn phòng khách»\\n• «chỉnh đèn 40 %» / «đổi đèn sang màu đỏ» / «sáng hơn»\\n• «chỉnh điều hòa 22 độ»\\n• «tắt tivi» / «mở rèm»\\n• «kích hoạt cảnh rạp phim»\\n• «đèn phòng ngủ có đang bật không?»\\nTên các phòng là tên bạn đã đặt trong Home Assistant."
+}
+}

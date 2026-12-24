@@ -11,20 +11,20 @@ struct PlayerSettingsView: View {
     @State private var problem = ""
 
     private static let services: [(String, String)] = [
-        ("YouTube Music ↗", "https://music.youtube.com"),
-        ("Apple Music ↗", "https://music.apple.com"),
-        ("Tidal ↗", "https://tidal.com"),
-        ("Deezer ↗", "https://www.deezer.com"),
+        (T("YouTube Music ↗"), "https://music.youtube.com"),
+        (T("Apple Music ↗"), "https://music.apple.com"),
+        (T("Tidal ↗"), "https://tidal.com"),
+        (T("Deezer ↗"), "https://www.deezer.com"),
     ]
 
     var body: some View {
         HudScreen {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    HudLabel("Reproductor")
+                    HudLabel(T("Reproductor"))
                         .padding(.top, 12)
 
-                    Text("Conecta Spotify y elige cómo suena la música.")
+                    Text(T("Conecta Spotify y elige cómo suena la música."))
                         .font(HudFont.body(13))
                         .foregroundStyle(Hud.paper2)
 
@@ -37,7 +37,7 @@ struct PlayerSettingsView: View {
             }
             .scrollIndicators(.hidden)
         }
-        .navigationTitle("Reproductor")
+        .navigationTitle(T("Reproductor"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             connected = SpotifyClient.connected
@@ -46,13 +46,13 @@ struct PlayerSettingsView: View {
 
     /// Tarjeta verde: estado, conectar, desconectar, Client ID y la dirección de retorno.
     private var spotifyCard: some View {
-        HudSettingsSection("Spotify", color: Hud.green) {
-            Text(connected ? "Conectado" : "No conectado")
+        HudSettingsSection(T("Spotify"), color: Hud.green) {
+            Text(connected ? T("Conectado") : T("No conectado"))
                 .font(HudFont.mono(15))
                 .foregroundStyle(connected ? Hud.green : Hud.paper2)
 
             if !connected {
-                TextField("Client ID de Spotify", text: $clientID)
+                TextField(T("Client ID de Spotify"), text: $clientID)
                     .font(HudFont.mono(13))
                     .foregroundStyle(Hud.paper)
                     .textInputAutocapitalization(.never)
@@ -64,7 +64,7 @@ struct PlayerSettingsView: View {
             Button {
                 connect()
             } label: {
-                Text("Conectar Spotify ›")
+                Text(T("Conectar Spotify ›"))
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(HudButtonStyle(.green))
@@ -75,7 +75,7 @@ struct PlayerSettingsView: View {
                 connected = SpotifyClient.connected
                 problem = ""
             } label: {
-                Text("Desconectar")
+                Text(T("Desconectar"))
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(HudButtonStyle(.line))
@@ -88,7 +88,7 @@ struct PlayerSettingsView: View {
             }
 
             VStack(alignment: .leading, spacing: 6) {
-                Text("Dirección de retorno (Redirect URI)")
+                Text(T("Dirección de retorno (Redirect URI)"))
                     .font(HudFont.head(14))
                     .foregroundStyle(Hud.paper)
                 Text(verbatim: SpotifyClient.redirect)
@@ -99,7 +99,7 @@ struct PlayerSettingsView: View {
             Button {
                 UIPasteboard.general.string = SpotifyClient.redirect
             } label: {
-                Text("Copiar dirección")
+                Text(T("Copiar dirección"))
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(HudButtonStyle(.line))
@@ -108,7 +108,7 @@ struct PlayerSettingsView: View {
 
     /// Tarjeta amarilla con los otros servicios: se abren en su web (o en su app, si la tienes).
     private var servicesCard: some View {
-        HudSettingsSection("Otros servicios", color: Hud.yellow) {
+        HudSettingsSection(T("Otros servicios"), color: Hud.yellow) {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
                 ForEach(0..<Self.services.count, id: \.self) { index in
                     Button {
@@ -137,7 +137,7 @@ struct PlayerSettingsView: View {
                 try await SpotifyClient.connect(clientID: clientID)
                 connected = SpotifyClient.connected
             } catch {
-                problem = "No se pudo conectar con Spotify. Revisa el Client ID (32 letras o números) y vuelve a intentarlo."
+                problem = T("No se pudo conectar con Spotify. Revisa el Client ID (32 letras o números) y vuelve a intentarlo.")
             }
             busy = false
         }

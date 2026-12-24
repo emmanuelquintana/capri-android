@@ -24,39 +24,39 @@ struct PhoneSettingsView: View {
     }
 
     var body: some View {
-        SettingsScreen(title: "Rendimiento y teléfono", intro: "Modo ligero para teléfonos viejos y las animaciones de Capri.") {
+        SettingsScreen(title: T("Rendimiento y teléfono"), intro: T("Modo ligero para teléfonos viejos y las animaciones de Capri.")) {
             SettingsCard(frame: Hud.green) {
-                SettingsTitle(text: "Rendimiento")
-                SettingsBody(text: "El modo ligero la dibuja con menos píxeles y quita el desenfoque detrás de sus menús: va más fluida en teléfonos viejos y gasta menos batería. En automático se activa sola en teléfonos con poca memoria o un sistema antiguo.")
+                SettingsTitle(text: T("Rendimiento"))
+                SettingsBody(text: T("El modo ligero la dibuja con menos píxeles y quita el desenfoque detrás de sus menús: va más fluida en teléfonos viejos y gasta menos batería. En automático se activa sola en teléfonos con poca memoria o un sistema antiguo."))
                 SettingsChoice(
                     options: [
-                        (label: "Automático", value: "auto"),
-                        (label: "Ligero", value: "lite"),
-                        (label: "Completo", value: "full"),
-                        (label: "Ultra ligero", value: "ultra"),
+                        (label: T("Automático"), value: "auto"),
+                        (label: T("Ligero"), value: "lite"),
+                        (label: T("Completo"), value: "full"),
+                        (label: T("Ultra ligero"), value: "ultra"),
                     ],
                     selection: performance
                 )
-                SettingsBody(text: "Modo ultra ligero (teléfonos muy modestos): Ligero + Animaciones desactivadas. Capri se queda quieta y habla por diálogos.", color: Hud.paper3, size: 12)
+                SettingsBody(text: T("Modo ultra ligero (teléfonos muy modestos): Ligero + Animaciones desactivadas. Capri se queda quieta y habla por diálogos."), color: Hud.paper3, size: 12)
             }
 
             SettingsCard(frame: Hud.yellow) {
-                SettingsTitle(text: "Animaciones")
-                SettingsBody(text: "Desactivadas mantiene a Capri quieta y oculta los efectos visuales; sus diálogos y controles siguen disponibles.")
+                SettingsTitle(text: T("Animaciones"))
+                SettingsBody(text: T("Desactivadas mantiene a Capri quieta y oculta los efectos visuales; sus diálogos y controles siguen disponibles."))
                 SettingsChoice(
                     options: [
-                        (label: "Sistema", value: "auto"),
-                        (label: "Completas", value: "full"),
-                        (label: "Reducidas", value: "reduced"),
-                        (label: "Desactivadas", value: "off"),
+                        (label: T("Sistema"), value: "auto"),
+                        (label: T("Completas"), value: "full"),
+                        (label: T("Reducidas"), value: "reduced"),
+                        (label: T("Desactivadas"), value: "off"),
                     ],
                     selection: AppConfig.shared.stringBinding("motion", default: "auto")
                 )
             }
 
             SettingsCard(frame: Hud.lineStrong) {
-                SettingsTitle(text: "Estadísticas anónimas")
-                SettingsUnavailable(text: "Las estadísticas anónimas todavía no se envían desde el iPhone.")
+                SettingsTitle(text: T("Estadísticas anónimas"))
+                SettingsUnavailable(text: T("Las estadísticas anónimas todavía no se envían desde el iPhone."))
             }
         }
     }

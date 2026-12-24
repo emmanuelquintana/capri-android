@@ -25,52 +25,52 @@ struct FunctionsSettingsView: View {
         HudScreen {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    HudLabel("Funciones")
+                    HudLabel(T("Funciones"))
                         .padding(.top, 12)
 
-                    Text("Lo que hace por ti cada día: duerme contigo, te recuerda tus clases y te cuida.")
+                    Text(T("Lo que hace por ti cada día: duerme contigo, te recuerda tus clases y te cuida."))
                         .font(HudFont.body(13))
                         .foregroundStyle(Hud.paper2)
 
-                    HudSettingsSection("MODO SUEÑO", color: Hud.cyan, echo: Hud.mane) {
+                    HudSettingsSection(T("MODO SUEÑO"), color: Hud.cyan, echo: Hud.mane) {
                         HudSettingsHeading(
-                            "Modo sueño",
-                            how: "Capri duerme contigo: se acurruca en tu pantalla, cuenta cuántas veces la prendes en la noche y, si quieres, te despierta con su alarma (y no para hasta que la apagues). Tus noches se quedan solo en este teléfono.")
+                            T("Modo sueño"),
+                            how: T("Capri duerme contigo: se acurruca en tu pantalla, cuenta cuántas veces la prendes en la noche y, si quieres, te despierta con su alarma (y no para hasta que la apagues). Tus noches se quedan solo en este teléfono."))
                         NavigationLink {
                             SleepView()
                         } label: {
-                            Text("ABRIR MODO SUEÑO ›")
+                            Text(T("ABRIR MODO SUEÑO ›"))
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(HudButtonStyle(.main))
                     }
 
-                    HudSettingsSection("TE CUIDA", color: Hud.yellow) {
+                    HudSettingsSection(T("TE CUIDA"), color: Hud.yellow) {
                         HudSettingsHeading(
-                            "Avisos de batería",
-                            how: "Te avisa cuando tu teléfono se carga al porcentaje que elijas y cuando se está quedando sin pila. Android le dice la batería; no necesita permisos.")
+                            T("Avisos de batería"),
+                            how: T("Te avisa cuando tu teléfono se carga al porcentaje que elijas y cuando se está quedando sin pila. Android le dice la batería; no necesita permisos."))
                         HudSettingsToggle("Activado", isOn: cfg.binding("batteryAlerts", default: true))
 
-                        HudSettingsHeading("Avisarme al cargar hasta")
+                        HudSettingsHeading(T("Avisarme al cargar hasta"))
                         HudSettingsChoice(Self.fullLevels, selected: cfg.double("batteryFull", 100)) { value in
                             cfg.set("batteryFull", value)
                         }
 
-                        HudSettingsHeading("Avisarme cuando baje a")
+                        HudSettingsHeading(T("Avisarme cuando baje a"))
                         HudSettingsChoice(Self.lowLevels, selected: cfg.double("batteryLow", 15)) { value in
                             cfg.set("batteryLow", value)
                         }
 
                         HudSettingsHeading(
-                            "Ahorro de batería",
-                            how: "Cuando la batería baje a este nivel (y no esté cargando), lo que más batería gasta descansa hasta que cargues: sus oídos, su mirada en vivo a tu pantalla, sus animaciones y reacciones, y se dibuja menos veces.")
+                            T("Ahorro de batería"),
+                            how: T("Cuando la batería baje a este nivel (y no esté cargando), lo que más batería gasta descansa hasta que cargues: sus oídos, su mirada en vivo a tu pantalla, sus animaciones y reacciones, y se dibuja menos veces."))
                         HudSettingsChoice(Self.saverLevels, selected: saverValue) { value in
                             setSaver(value)
                         }
 
                         HudSettingsHeading(
-                            "Descansos",
-                            how: "Después de este rato en el teléfono sin soltarlo, te dice que descanses la vista. Apagar la pantalla cinco minutos cuenta como descanso.")
+                            T("Descansos"),
+                            how: T("Después de este rato en el teléfono sin soltarlo, te dice que descanses la vista. Apagar la pantalla cinco minutos cuenta como descanso."))
                         HudSettingsChoice(Self.breakLevels, selected: breaksValue) { value in
                             setBreaks(value)
                         }
@@ -81,7 +81,7 @@ struct FunctionsSettingsView: View {
             }
             .scrollIndicators(.hidden)
         }
-        .navigationTitle("Funciones")
+        .navigationTitle(T("Funciones"))
         .navigationBarTitleDisplayMode(.inline)
     }
 

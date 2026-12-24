@@ -1,2 +1,3 @@
 - **🛠️ Errores corregidos**
-- **Activado y Desactivado en tu idioma:** los interruptores de Ajustes y de los ajustes recomendados ya salen en el idioma de la app, no siempre en español.
+- **Ajustes en tu idioma:** las pantallas de Ajustes de iPhone ya salen completas en el idioma de la app (los 9 idiomas), no solo en español; los textos largos se ajustan sin cortarse.
+- **Activado y Desactivado en tu idioma:** los interruptores de Ajustes y de los ajustes recomendados ya salen en el idioma de la app.

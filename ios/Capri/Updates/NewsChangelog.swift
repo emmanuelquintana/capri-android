@@ -58,11 +58,24 @@ enum NewsChangelog {
             "de": "**An und Aus in deiner Sprache:** Die Schalter in den Einstellungen und in den empfohlenen Einstellungen erscheinen jetzt in der Sprache der App, nicht mehr immer auf Spanisch.",
             "it": "**Attivo e Spento nella tua lingua:** gli interruttori delle Impostazioni e delle impostazioni consigliate ora compaiono nella lingua dell'app, non sempre in spagnolo.",
         ]
+        let items2 = [
+            "es": "**Ajustes en tu idioma:** las pantallas de Ajustes de iPhone ya salen completas en el idioma de la app (los 9 idiomas), no solo en español.",
+            "en": "**Settings in your language:** the iPhone Settings screens now show fully in the app's language (all 9 languages), not just in Spanish.",
+            "fr": "**Réglages dans ta langue :** les écrans de Réglages de l'iPhone s'affichent désormais entièrement dans la langue de l'app (les 9 langues), plus seulement en espagnol.",
+            "pt": "**Ajustes no seu idioma:** as telas de Ajustes do iPhone agora aparecem completas no idioma do app (os 9 idiomas), não só em espanhol.",
+            "ru": "**Настройки на твоём языке:** экраны настроек на iPhone теперь полностью на языке приложения (все 9 языков), а не только на испанском.",
+            "vi": "**Cài đặt theo ngôn ngữ của bạn:** các màn hình Cài đặt trên iPhone giờ hiện đầy đủ theo ngôn ngữ của ứng dụng (cả 9 ngôn ngữ), không chỉ tiếng Tây Ban Nha.",
+            "ja": "**設定があなたの言語で表示されます:** iPhoneの設定画面が、スペイン語だけでなくアプリの言語（9言語すべて）で完全に表示されます。",
+            "de": "**Einstellungen in deiner Sprache:** Die Einstellungsbildschirme auf dem iPhone erscheinen jetzt vollständig in der Sprache der App (alle 9 Sprachen), nicht nur auf Spanisch.",
+            "it": "**Impostazioni nella tua lingua:** le schermate delle Impostazioni su iPhone ora compaiono per intero nella lingua dell'app (tutte e 9 le lingue), non solo in spagnolo.",
+        ]
         let head = heads[lang] ?? heads["en"] ?? ""
         let item = items[lang] ?? items["en"] ?? ""
-        return NewsRelease(id: "1.17.1", lines: [
+        let item2 = items2[lang] ?? items2["en"] ?? ""
+        return NewsRelease(id: "1.17.2", lines: [
             NewsChange(id: 0, text: "**\(head)**", isHeading: true),
-            NewsChange(id: 1, text: item, isHeading: false),
+            NewsChange(id: 1, text: item2, isHeading: false),
+            NewsChange(id: 2, text: item, isHeading: false),
         ])
     }
 

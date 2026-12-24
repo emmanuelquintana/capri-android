@@ -41,13 +41,13 @@ struct NewsSettingsView: View {
     // MARK: - Pantalla
 
     var body: some View {
-        SettingsScreen(title: "Noticias",
-                       intro: "Elige de qué quieres que te hable Capri cuando le pides las noticias («Capri, ¿qué noticias hay?») y en sus titulares del día. También puedes pedir uno solo: «Capri, noticias de anime». Se guarda al tocar.") {
+        SettingsScreen(title: T("Noticias"),
+                       intro: T("Elige de qué quieres que te hable Capri cuando le pides las noticias («Capri, ¿qué noticias hay?») y en sus titulares del día. También puedes pedir uno solo: «Capri, noticias de anime». Se guarda al tocar.")) {
             let p = prefs
 
             SettingsCard(frame: Hud.yellow) {
-                SettingsTitle(text: "Temas")
-                SettingsBody(text: "Marca todos los que quieras. Sin ninguno: lo más importante del día.")
+                SettingsTitle(text: T("Temas"))
+                SettingsBody(text: T("Marca todos los que quieras. Sin ninguno: lo más importante del día."))
                 grid(catalog.topics.map { ($0.label, $0.id) as (String, String) }, on: { p.topics.contains($0) }, color: Hud.yellow) { id in
                     var next = p
                     if let i = next.topics.firstIndex(of: id) { next.topics.remove(at: i) } else { next.topics.append(id) }
@@ -56,9 +56,9 @@ struct NewsSettingsView: View {
             }
 
             SettingsCard(frame: Hud.cyan) {
-                SettingsTitle(text: "Lo que te importa a ti")
-                SettingsBody(text: "Cualquier cosa que sigas: una película, un juego, una serie, un artista. Por ejemplo: Doomsday, One Piece, GTA 6.")
-                adder("Escribe algo que te interese", text: $interestDraft) {
+                SettingsTitle(text: T("Lo que te importa a ti"))
+                SettingsBody(text: T("Cualquier cosa que sigas: una película, un juego, una serie, un artista. Por ejemplo: Doomsday, One Piece, GTA 6."))
+                adder(T("Escribe algo que te interese"), text: $interestDraft) {
                     let x = NewsCatalog.cleanInterest(interestDraft)
                     guard !x.isEmpty, p.interests.count < 10 else { return false }
                     var next = p
@@ -74,9 +74,9 @@ struct NewsSettingsView: View {
             }
 
             SettingsCard(frame: Hud.green) {
-                SettingsTitle(text: "Fuentes")
-                SettingsBody(text: "Sin ninguna marcada, trae noticias de todas las fuentes de Google Noticias. Si marcas algunas, solo de esas.")
-                grid([("Todas las fuentes", "")], on: { _ in p.sources.isEmpty }, color: Hud.green) { _ in
+                SettingsTitle(text: T("Fuentes"))
+                SettingsBody(text: T("Sin ninguna marcada, trae noticias de todas las fuentes de Google Noticias. Si marcas algunas, solo de esas."))
+                grid([(T("Todas las fuentes"), "")], on: { _ in p.sources.isEmpty }, color: Hud.green) { _ in
                     var next = p
                     next.sources = []
                     save(next)
@@ -92,16 +92,16 @@ struct NewsSettingsView: View {
                             var next = p
                             if let i = next.sources.firstIndex(of: site) { next.sources.remove(at: i) }
                             else if next.sources.count < 20 { next.sources.append(site) }
-                            else { problem = "Máximo 20 fuentes."; return }
+                            else { problem = T("Máximo 20 fuentes."); return }
                             save(next)
                         }
                     }
                 }
-                Text("OTRA FUENTE")
+                Text(T("OTRA FUENTE"))
                     .font(HudFont.head(13))
                     .foregroundStyle(Hud.paper)
                     .padding(.top, 10)
-                adder("Su dirección, por ejemplo: tumedio.com", text: $siteDraft, url: true) {
+                adder(T("Su dirección, por ejemplo: tumedio.com"), text: $siteDraft, url: true) {
                     let site = NewsCatalog.cleanSite(siteDraft)
                     guard !site.isEmpty, p.sources.count < 20 || p.sources.contains(site) else { return false }
                     var next = p
@@ -155,7 +155,7 @@ struct NewsSettingsView: View {
         let go = {
             guard !text.wrappedValue.trimmingCharacters(in: .whitespaces).isEmpty else { return }
             if add() { text.wrappedValue = ""; problem = nil }
-            else { problem = "No se pudo añadir (revisa lo que escribiste; máximo 10 intereses y 20 fuentes)." }
+            else { problem = T("No se pudo añadir (revisa lo que escribiste; máximo 10 intereses y 20 fuentes).") }
         }
         return HStack(spacing: 8) {
             TextField(hint, text: text)

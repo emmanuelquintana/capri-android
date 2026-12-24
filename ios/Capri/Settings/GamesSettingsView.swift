@@ -24,16 +24,16 @@ struct GamesSettingsView: View {
 
     /// Los nombres en el orden de los juegos (string-array game_names).
     private static let names = [
-        "Ajedrez", "Buscaminas", "21", "Tres en raya", "Ping pong", "Piedra, papel o tijera", "Conecta 4",
-        "Memorama", "Secuencia neural", "Reflejos", "Adivina el número", "Mayor o menor", "Atrapa regalos",
-        "Fusión", "Carrera de dados",
+        T("Ajedrez"), T("Buscaminas"), "21", T("Tres en raya"), T("Ping pong"), T("Piedra, papel o tijera"), T("Conecta 4"),
+        T("Memorama"), T("Secuencia neural"), T("Reflejos"), T("Adivina el número"), T("Mayor o menor"), T("Atrapa regalos"),
+        T("Fusión"), T("Carrera de dados"),
     ]
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 3)
 
     var body: some View {
-        SettingsScreen(title: "Juegos", intro: "Ajedrez, buscaminas, 21, tres en raya, ping pong, piedra papel o tijera, Conecta 4, memorama y la secuencia neural, aquí en tu teléfono y sin internet. Ella juega contra ti y te dice lo que piensa.") {
-            Button("Abrir la sala de juegos ›") {
+        SettingsScreen(title: T("Juegos"), intro: T("Ajedrez, buscaminas, 21, tres en raya, ping pong, piedra papel o tijera, Conecta 4, memorama y la secuencia neural, aquí en tu teléfono y sin internet. Ella juega contra ti y te dice lo que piensa.")) {
+            Button(T("Abrir la sala de juegos ›")) {
                 SettingsKit.open("games")
             }
             .buttonStyle(HudButtonStyle(.main))
@@ -45,10 +45,10 @@ struct GamesSettingsView: View {
             }
 
             SettingsCard(frame: Hud.cyan) {
-                SettingsTitle(text: "Capri flotante mientras juegas", color: Hud.cyan)
-                SettingsBody(text: "Mientras juegas aquí, la Capri que flota sobre tu pantalla puede apartarse para no tapar el juego. Igual te mira desde la esquina del juego.")
+                SettingsTitle(text: T("Capri flotante mientras juegas"), color: Hud.cyan)
+                SettingsBody(text: T("Mientras juegas aquí, la Capri que flota sobre tu pantalla puede apartarse para no tapar el juego. Igual te mira desde la esquina del juego."))
                 SettingsChoice(
-                    options: [(label: "Ocultarla", value: true), (label: "Dejarla", value: false)],
+                    options: [(label: T("Ocultarla"), value: true), (label: T("Dejarla"), value: false)],
                     selection: AppConfig.shared.binding("hideCapri", default: true)
                 )
             }

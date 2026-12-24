@@ -15,45 +15,45 @@ struct PermissionsSettingsView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        SettingsScreen(title: "Permisos", intro: "Lo que Capri puede hacer en tu iPhone y por qué lo necesita.") {
+        SettingsScreen(title: T("Permisos"), intro: T("Lo que Capri puede hacer en tu iPhone y por qué lo necesita.")) {
             SettingsCard(frame: Hud.green) {
                 SettingsTitle(text: "\(grantedCount) de 4 concedidos", color: grantedCount == 4 ? Hud.green : Hud.yellow)
 
                 PermissionRow(
-                    title: "Micrófono",
-                    how: "Solo mientras mantienes pulsado el botón de dictado del chat.",
+                    title: T("Micrófono"),
+                    how: T("Solo mientras mantienes pulsado el botón de dictado del chat."),
                     status: microphone,
                     request: requestMicrophone
                 )
                 PermissionRow(
-                    title: "Reconocimiento de voz",
-                    how: "Convierte tu voz en texto para escribir en el chat. Si el dispositivo lo permite, el reconocimiento se hace en el propio iPhone.",
+                    title: T("Reconocimiento de voz"),
+                    how: T("Convierte tu voz en texto para escribir en el chat. Si el dispositivo lo permite, el reconocimiento se hace en el propio iPhone."),
                     status: speech,
                     request: requestSpeech
                 )
                 PermissionRow(
-                    title: "Notificaciones",
-                    how: "Avisos de la alarma, el temporizador y las neurodanzas.",
+                    title: T("Notificaciones"),
+                    how: T("Avisos de la alarma, el temporizador y las neurodanzas."),
                     status: notifications,
                     request: requestNotifications
                 )
                 PermissionRow(
-                    title: "Música",
-                    how: "Lee tu biblioteca de música para poder ponerte tus canciones.",
+                    title: T("Música"),
+                    how: T("Lee tu biblioteca de música para poder ponerte tus canciones."),
                     status: music,
                     request: requestMusic
                 )
                 PermissionRow(
-                    title: "Red local",
-                    how: "Se pide la primera vez que Capri habla con Ollama en tu PC o con tu Home Assistant por el Wi-Fi. iPhone no deja a la app consultar este permiso: si lo quitaste, vuelve a dártelo en Ajustes.",
+                    title: T("Red local"),
+                    how: T("Se pide la primera vez que Capri habla con Ollama en tu PC o con tu Home Assistant por el Wi-Fi. iPhone no deja a la app consultar este permiso: si lo quitaste, vuelve a dártelo en Ajustes."),
                     status: nil,
                     request: nil
                 )
             }
 
             SettingsCard(frame: Hud.lineStrong) {
-                SettingsTitle(text: "Solo en Android")
-                SettingsUnavailable(text: "Los permisos de superposición, de accesibilidad, de acceso a las notificaciones de otras apps y de uso de apps son de Android. iPhone no deja a una app hacer eso, así que Capri no los pide.")
+                SettingsTitle(text: T("Solo en Android"))
+                SettingsUnavailable(text: T("Los permisos de superposición, de accesibilidad, de acceso a las notificaciones de otras apps y de uso de apps son de Android. iPhone no deja a una app hacer eso, así que Capri no los pide."))
             }
         }
         .task {
@@ -179,13 +179,13 @@ private struct PermissionRow: View {
             SettingsBody(text: how, color: Hud.paper2, size: 13)
 
             if let status = status, status == .pending, let request = request {
-                Button("Permitir ›") {
+                Button(T("Permitir ›")) {
                     request()
                 }
                 .buttonStyle(HudButtonStyle(.green))
             }
 
-            Button("Ajustes del sistema ›") {
+            Button(T("Ajustes del sistema ›")) {
                 SettingsKit.openAppSettings()
             }
             .buttonStyle(HudButtonStyle(.line))
@@ -202,7 +202,7 @@ private struct PermissionRow: View {
         case .pending:
             return "PENDIENTE"
         case .none:
-            return "SE PIDE AL USAR"
+            return T("SE PIDE AL USAR")
         }
     }
 

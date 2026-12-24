@@ -18,8 +18,8 @@ struct MoodBars: View {
     }
 
     private var rows: [(String, Color)] {
-        var list: [(String, Color)] = [("Alegría", Hud.yellow), ("Enojo", Hud.red), ("Tristeza", Hud.cyan), ("Aburrimiento", Hud.mane)]
-        if !compact { list.append(("Vínculo contigo", Hud.green)) }
+        var list: [(String, Color)] = [(T("Alegría"), Hud.yellow), (T("Enojo"), Hud.red), (T("Tristeza"), Hud.cyan), (T("Aburrimiento"), Hud.mane)]
+        if !compact { list.append((T("Vínculo contigo"), Hud.green)) }
         return list
     }
 
@@ -53,8 +53,8 @@ struct PersonaSettingsView: View {
     @ObservedObject private var config = AppConfig.shared
 
     private static let all: [(label: String, value: String)] = [
-        ("Cariñosa", "tender"), ("Sarcástica", "tsundere"), ("Tímida y tranquila", "calm"), ("Enérgica", "playful"),
-        ("Mandona", "bossy"), ("Preguntona", "curious"), ("Celosa", "jealous"), ("Bromista", "joker"), ("Dramática", "dramatic"),
+        (T("Cariñosa"), "tender"), (T("Sarcástica"), "tsundere"), (T("Tímida y tranquila"), "calm"), (T("Enérgica"), "playful"),
+        (T("Mandona"), "bossy"), (T("Preguntona"), "curious"), (T("Celosa"), "jealous"), (T("Bromista"), "joker"), (T("Dramática"), "dramatic"),
     ]
 
     /// Las elegidas: la lista nueva, o la personalidad única de antes si todavía no hay lista.
@@ -72,18 +72,18 @@ struct PersonaSettingsView: View {
     }
 
     var body: some View {
-        SettingsScreen(title: "Personalidad de Capri") {
+        SettingsScreen(title: T("Personalidad de Capri")) {
             SettingsCard(frame: Hud.red) {
-                SettingsTitle(text: "Su ánimo ahora")
-                SettingsBody(text: "Barras que se mueven en vivo según cómo la trates.")
+                SettingsTitle(text: T("Su ánimo ahora"))
+                SettingsBody(text: T("Barras que se mueven en vivo según cómo la trates."))
                 MoodBars()
             }
 
-            toggleCard("Ánimo propio", "Capri tiene su propio ánimo según cómo la tratas: puede enojarse, ponerse triste o aburrirse, y se nota en cómo habla y en cómo se ve. Apagado: siempre igual.", key: "feelings", def: true, frame: Hud.mane)
+            toggleCard(T("Ánimo propio"), T("Capri tiene su propio ánimo según cómo la tratas: puede enojarse, ponerse triste o aburrirse, y se nota en cómo habla y en cómo se ve. Apagado: siempre igual."), key: "feelings", def: true, frame: Hud.mane)
 
             SettingsCard(frame: Hud.mane) {
-                SettingsTitle(text: "Su personalidad")
-                SettingsBody(text: "Elige las que quieras: se mezclan. Sin ninguna, es ella misma.")
+                SettingsTitle(text: T("Su personalidad"))
+                SettingsBody(text: T("Elige las que quieras: se mezclan. Sin ninguna, es ella misma."))
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 6)], alignment: .leading, spacing: 6) {
                     ForEach(Self.all.indices, id: \.self) { i in
                         let item = Self.all[i]
@@ -106,9 +106,9 @@ struct PersonaSettingsView: View {
                 }
             }
 
-            toggleCard("Te extraña", "Si pasas días sin hablarle, se pone un poco celosa cuando vuelves.", key: "awayJealous", def: true, frame: Hud.red)
-            toggleCard("Vínculo", "Se va acercando a ti con el tiempo y se nota en cómo te habla.", key: "bondEnabled", def: true, frame: Hud.green)
-            toggleCard("Habla por su cuenta", "Te inicia pláticas y dice cosas de vez en cuando sin que se lo pidas.", key: "spontaneous", def: false, frame: Hud.cyan)
+            toggleCard(T("Te extraña"), T("Si pasas días sin hablarle, se pone un poco celosa cuando vuelves."), key: "awayJealous", def: true, frame: Hud.red)
+            toggleCard(T("Vínculo"), T("Se va acercando a ti con el tiempo y se nota en cómo te habla."), key: "bondEnabled", def: true, frame: Hud.green)
+            toggleCard(T("Habla por su cuenta"), T("Te inicia pláticas y dice cosas de vez en cuando sin que se lo pidas."), key: "spontaneous", def: false, frame: Hud.cyan)
         }
     }
 
