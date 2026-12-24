@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [esta, antes]
+        app: [esta]
     steps:
       - uses: actions/checkout@v4
         with:

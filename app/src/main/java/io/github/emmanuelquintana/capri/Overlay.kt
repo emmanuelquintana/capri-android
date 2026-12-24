@@ -503,6 +503,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
             last = given
             lastDpr = dpr
             lastRegions = given
+            android.util.Log.i("CapriTouch", "regions down=$fingerDown shy=$shyNow typing=$typing $given") // TEMP
             if (fingerDown && !shyNow && !typing) return
             val list = if (shyNow) JSONArray() else given // (1.10.0) out of a bank's way: nothing of hers
             // the keyboard's top, in screen px: nothing of hers is touchable below it
@@ -555,6 +556,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         // The finger on a pad, handed to her page at the same place on screen. Placed from the
         // event's raw position, so a pad that moves under the finger mid-drag changes nothing.
         private fun forward(pad: View, ev: MotionEvent): Boolean {
+            if (ev.actionMasked != MotionEvent.ACTION_MOVE) android.util.Log.i("CapriTouch", "pad ${views.indexOf(pad)} action ${ev.actionMasked} at ${ev.rawX},${ev.rawY}") // TEMP
             when (ev.actionMasked) {
                 MotionEvent.ACTION_DOWN -> fingerDown = true
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {

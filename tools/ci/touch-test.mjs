@@ -13,7 +13,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 adb('install', '-r', process.argv[2]);
 sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS || true`);
 sh(`appops set ${PKG} SYSTEM_ALERT_WINDOW allow`);
-sh('input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; input keyevent KEYCODE_HOME');
+sh('setprop persist.log.tag.InputDispatcher VERBOSE; input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; input keyevent KEYCODE_HOME');
 sh(`am start-foreground-service -n ${PKG}/.CapriService -a capri.MENU`);
 
 let ws, id = 0;
@@ -67,7 +67,7 @@ const reset = () => ev(`
     capri.__spied = true;
     const pet = capri.onPet; capri.onPet = (p, ...a) => { if (p === 'start') window.__g.pets += 1; return pet?.call(capri, p, ...a); };
     const up = capri.pickUp.bind(capri); capri.pickUp = (...a) => { window.__g.grabs += 1; return up(...a); };
-    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, () => window.__g.touch.push(t.slice(5)), true);
+    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, () => window.__g.touch.push(`${t.slice(5)}@${Math.round(performance.now())}`), true);
   }
   window.__g = { pets: 0, grabs: 0, touch: [] };
   await new Promise((r) => setTimeout(r, 1500));
@@ -87,11 +87,13 @@ const rub = ([x, y], k) => {
 let bad = 0;
 const check = async (name, run, ok) => {
   const at = await reset();
+  sh('logcat -c');
   await run(at);
   await wait(1000);
   const g = await got();
   if (!ok(g)) bad += 1;
   console.log(`${ok(g) ? 'ok  ' : 'FAIL'} ${name}  ${JSON.stringify(g)}`);
+  if (!ok(g)) console.log(JSON.stringify(at), '\n' + sh('logcat -d -v time CapriTouch:V InputDispatcher:V InputManager:V WindowManager:W ViewRootImpl:W chromium:V cr_:V *:S').split('\n').slice(-60).join('\n'));
 };
 await check('held by the head: her menu', (p) => hold(p.head), (g) => g.menu);
 await check('held by the legs: her menu', (p) => hold(p.legs), (g) => g.menu);
