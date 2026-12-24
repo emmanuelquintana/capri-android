@@ -90,25 +90,26 @@ shot 03-name 3
 adb shell input text "Emma"
 shot 04-name-typed 1
 tap "siguiente"
-shot 05-ai 3
-tap "con una clave"
-shot 06-ai-key 2
-tap "ollama"
-shot 07-ai-pc 2
-tap "sin cuenta"
-tap "siguiente"
-shot 07b-voice 3
-tap "siguiente"
-shot 08-perms 5
-adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
-tap "siguiente"
-# (1.17) her size, picked in the welcome (SizePicker): the page before the last one
+# (1.17) the welcome is now: name, size, voice, permissions, ready (the AI page only opens from «Poner mi propia IA» on the last one)
 shot 09-size 3
 tap "grande"
 shot 09b-size-large 2
 tap "normal"
 tap "siguiente"
+shot 07b-voice 3
+tap "omitir"
+shot 08-perms 5
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+tap "siguiente"
 shot 10-done 3
+tap "poner mi propia ia"
+shot 05-ai 3
+tap "con una clave"
+shot 06-ai-key 2
+tap "ollama"
+shot 07-ai-pc 2
+tap "ahora no"
+shot 10b-done-again 2
 # before she starts (her page animates forever, and the hierarchy dump waits for stillness):
 # where the pill bar's tabs are, from the main screen
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
@@ -160,6 +161,12 @@ done
 adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub guides --es guide ia >/dev/null
 shot 17-guide-open 4
 adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub guides >/dev/null
+# (1.17) Ajustes with «Avanzado» open (the card folded by default): its rows, and the one below
+adb shell am start -n $PKG/.MainActivity --ei tab 6 >/dev/null
+tapdown "más ajustes" 6
+shot 17-advanced-open 2
+adb shell input swipe 500 1700 500 900 500
+shot 17-advanced-open-d1 1
 # 1.11.0: the guided tour of what's new (tour.json), from Novedades › «Ver lo nuevo» (after an update it asks by itself)
 tap "novedades"
 tapdown "ver lo nuevo (recorrido)" 6
@@ -463,15 +470,12 @@ sleep 8; tap "wait"
 tap "empezar"
 adb shell input text "Emma"
 tap "siguiente"
-tap "con una clave"
-tap "sin cuenta"
-tap "siguiente"
-tap "siguiente"
-adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
-tap "siguiente"
 shot 19-small-size 3
 tap "mini"
 shot 19b-small-size-mini 2
+tap "siguiente"
+tap "omitir"
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
 tap "siguiente"
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
 tap "iniciar"
@@ -487,3 +491,31 @@ shot 19d-small-popup 2
 adb shell input swipe 360 900 360 500 300
 shot 19e-small-popup-down 1
 adb shell wm size reset; adb shell wm density reset
+# (1.17) the whole welcome in German and Russian (the longest texts) on the small screen, fresh data each time
+for loc in de-DE ru-RU; do
+  case $loc in
+    de-DE) START="los"; NEXT="weiter"; SKIP="überspringen";;
+    ru-RU) START="начать"; NEXT="далее"; SKIP="пропустить";;
+  esac
+  adb shell wm size 720x1280; adb shell wm density 240
+  adb shell pm clear $PKG >/dev/null
+  adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null
+  adb shell cmd locale set-app-locales $PKG --locales $loc
+  adb shell am start -n $PKG/.MainActivity >/dev/null
+  sleep 8; tap "wait"
+  shot "20-$loc-boot" 8
+  tap "$START"
+  shot "20-$loc-name" 5
+  tap "$NEXT"
+  shot "20-$loc-size" 4
+  tap "$NEXT"
+  shot "20-$loc-voice" 4
+  tap "$SKIP"
+  shot "20-$loc-perms" 4
+  adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+  tap "$NEXT"
+  shot "20-$loc-done" 5
+  adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
+done
+adb shell wm size reset; adb shell wm density reset
+adb shell cmd locale set-app-locales $PKG --locales es-ES
