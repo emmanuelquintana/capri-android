@@ -735,7 +735,7 @@ object Permissions {
             Vendor.notificationAccess(a)
         },
         // (the Play version updates from the store: no installing APKs)
-        if (Updater.ENABLED) Perm(R.string.perm_install_title, R.string.perm_install_why, false, { a.packageManager.canRequestPackageInstalls() }) {
+        if (Updater.ENABLED) Perm(R.string.perm_install_title, R.string.perm_install_why, false, { Build.VERSION.SDK_INT < 26 || a.packageManager.canRequestPackageInstalls() }) {
             Vendor.open(a, Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${a.packageName}")), Intent(Settings.ACTION_SECURITY_SETTINGS))
         } else null,
         // (1.16) banks: she steps aside from them on her own; the key is given once from a computer (BankGuard.kt)
