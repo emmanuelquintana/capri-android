@@ -55,7 +55,9 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         val root = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL }
         // her, at the top: face, name, how she is
         // (1.15.0) the right side is the campanita's: the buttons here stop before it
-        val head = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(18), ui.dpi(116), ui.dpi(10)) } // (1.17) clear of the search button and the campanita
+        // (1.17) clear of the call and search buttons and the campanita (three round buttons; a little smaller on narrow screens, see MainActivity)
+        val narrow = a.resources.configuration.screenWidthDp < 360
+        val head = ui.row().apply { setPadding(ui.dpi(if (narrow) 14 else 20), ui.dpi(18), ui.dpi(if (narrow) 150 else 168), ui.dpi(10)) }
         headFace = ImageView(a).apply {
             scaleType = ImageView.ScaleType.CENTER_CROP
             background = Hud.Plate(Hud.INK_2, Hud.YELLOW, Hud.MANE, cut = ui.dp(8f), stroke = ui.dp(1.5f), offset = ui.dp(3f))
@@ -64,13 +66,13 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         }
         // (1.17, Emma: «que no se vea tan cargada») the header is only her: face, name, how she is. The five tools it used to carry
         // (camera, file, history, tutorials, help) live in the «⋯» of the row below; the clip beside the line to write in sends a file
-        head.addView(headFace, LinearLayout.LayoutParams(ui.dpi(52), ui.dpi(52)))
+        head.addView(headFace, LinearLayout.LayoutParams(ui.dpi(if (narrow) 44 else 52), ui.dpi(if (narrow) 44 else 52)))
         head.addView(ui.col().apply {
-            setPadding(ui.dpi(12), 0, 0, 0)
-            minimumWidth = ui.dpi(96)
-            addView(ui.text("CAPRI", 26f, Hud.YELLOW, ui.head).apply { letterSpacing = 0.06f; includeFontPadding = false; setSingleLine(true) })
+            setPadding(ui.dpi(if (narrow) 8 else 12), 0, 0, 0)
+            minimumWidth = ui.dpi(if (narrow) 80 else 96)
+            addView(ui.text("CAPRI", if (narrow) 22f else 26f, Hud.YELLOW, ui.head).apply { letterSpacing = 0.06f; includeFontPadding = false; setSingleLine(true) })
             statusLine = ui.text("", 11f, Hud.GREEN, ui.mono).apply {
-                letterSpacing = 0.1f; maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END
+                letterSpacing = if (narrow) 0.04f else 0.1f; maxLines = 3; ellipsize = android.text.TextUtils.TruncateAt.END
             }
             addView(statusLine)
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
@@ -190,13 +192,15 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         input.addView(liveBtn, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(46)).apply { leftMargin = ui.dpi(8) })
         input.addView(sendBtn, LinearLayout.LayoutParams(ui.dpi(48), ui.dpi(46)).apply { leftMargin = ui.dpi(8) })
         // (1.13.0, community: "el png de Capri sentada en lateral sobre la barra de texto") she sits on the line to write in
-        root.addView(ImageView(a).apply {
+        sitter = ImageView(a).apply {
             setImageResource(R.drawable.capri_sit)
             adjustViewBounds = true
             scaleType = ImageView.ScaleType.FIT_END
             contentDescription = null
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }, LinearLayout.LayoutParams(WRAP_CONTENT, ui.dpi(84)).apply { gravity = Gravity.END; rightMargin = ui.dpi(18); bottomMargin = -ui.dpi(7) })
+        }
+        root.addView(sitter, LinearLayout.LayoutParams(WRAP_CONTENT, ui.dpi(84)).apply { gravity = Gravity.END; rightMargin = ui.dpi(18); bottomMargin = -ui.dpi(7) })
+        applyHide()
         // (1.16.x, community: "mensajes mucho más largos") a small count above the line once a message passes 2000 characters
         counter = ui.text("", 11f, Hud.PAPER_3, ui.mono).apply {
             gravity = Gravity.END
@@ -230,11 +234,18 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     fun setBottom(px: Int) = input.setPadding(ui.dpi(12), ui.dpi(8), ui.dpi(12), px)
 
     private lateinit var liveBtn: TextView
+    private lateinit var sitter: ImageView
+
+    /** (1.17) The switch «Sin Capri en el chat»: she doesn't sit on the line to write in. */
+    fun applyHide() {
+        sitter.visibility = if (Store(a).configFlag("chatHide", false)) View.GONE else View.VISIBLE
+    }
     private var wasLive = false
     private val liveTick = object : Runnable { override fun run() { paintLive(); liveBtn.postDelayed(this, 1500) } }
     private fun paintLive() {
         if (wasLive != Ears.conversation || wasLive) status()
         wasLive = Ears.conversation
+        (a as? MainActivity)?.paintCallBtn()
         liveBtn.background = if (wasLive) Hud.Plate(Hud.GREEN, Hud.MANE, Hud.MANE, cut = ui.dp(8f), stroke = 0f, offset = ui.dp(3f))
             else Hud.Plate(Hud.INK, Hud.YELLOW, cut = ui.dp(8f), stroke = ui.dp(1f), offset = 0f)
         liveBtn.setTextColor(if (wasLive) Hud.INK else Hud.YELLOW)
@@ -243,6 +254,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     }
 
     fun onShow() {
+        applyHide()
         liveBtn.removeCallbacks(liveTick); liveBtn.post(liveTick)
         if (waiting == null) { showConv(); load() }
         AppChat.spokenListener = { conv, question, answer, face ->
@@ -319,6 +331,25 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             addView(row("search", R.string.you_chatlog_open) { PageActivity.open(a, "chatlog") }, ui.block(2))
             addView(row("clapper", R.string.ui16_tutorials_open) { (a as? MainActivity)?.openTutorials() }, ui.block(2))
             addView(row("help", R.string.chat_help) { help() }, ui.block(2))
+            // (1.17, Emma: «el interruptor para quitar a Capri del chat») here too, easy to find: tap flips it right in the menu
+            addView(ui.row().apply {
+                minimumHeight = ui.dpi(52)
+                gravity = Gravity.CENTER_VERTICAL
+                isClickable = true
+                ui.pressRow(this)
+                addView(ui.iconText("eye", Hud.YELLOW, 20f), LinearLayout.LayoutParams(ui.dpi(28), ui.dpi(28)).apply { rightMargin = ui.dpi(14) })
+                addView(ui.text(a.getString(R.string.chat_hide_title), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                val state = ui.text("", 11f, Hud.GREEN, ui.mono)
+                val paint = { state.text = a.getString(if (Store(a).configFlag("chatHide", false)) R.string.on else R.string.off).uppercase() }
+                paint()
+                addView(state)
+                setOnClickListener {
+                    CapriSettings.set(a, "chatHide", !Store(a).configFlag("chatHide", false))
+                    (a as? MainActivity)?.syncChatShy()
+                    applyHide()
+                    paint()
+                }
+            }, ui.block(2))
             addView(ui.button(a.getString(android.R.string.cancel), Ui.Kind.LINE) { dialog.dismiss() }.apply { alpha = 0.7f }, ui.block(12))
         }
         showCard(dialog, card, 0.7)
@@ -704,7 +735,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             !Ears.conversation -> R.string.chat_online
             Ears.status == "busy" -> R.string.voice_busy
             Ears.status == "needmodel" -> R.string.neural_ears_title
-            else -> R.string.chat_live
+            else -> R.string.chat_in_call
         }).uppercase()
         statusLine.setTextColor(if (on || waiting != null) Hud.GREEN else Hud.PAPER_3)
     }
@@ -806,6 +837,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         Conversations.autoName(a, Conversations.active(a), text)
         showConv()
         val wasOn = CapriService.running
+        if (!wasOn) Overlay.quietIntro = true // (1.17) she wakes at her normal size, not the huge intro over the messages
         waiting = AppChat.ask(a, text)
         typingBubble = bubble("•", false, "thinking").also { it.post(dots) }
         if (!wasOn) bubble(a.getString(R.string.chat_waking), false, "wide").alpha = 0.7f

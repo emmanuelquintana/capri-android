@@ -7,6 +7,7 @@
 
 import { parseCall } from '../../../../android/call-core.js';
 import { parseClock } from '../../../../android/clock-core.js';
+import { whenOf } from '../../../../android/file-when-core.js'; // (1.17) «el PDF de la factura de octubre», «el último»
 import { tidy } from './speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { REAL_HONESTY, REAL_IDENTITY, realPlaceLines } from './real-mode.js'; // (1.16.0) realMode: talks as if she were real
 import { stripTone } from './tone.js'; // (1.16.0) her tone tag, taken out of anything she says
@@ -48,11 +49,12 @@ const MEDIA_ASK = [
   ['next', /cambia\s+(?:de\s+|la\s+|esta\s+|esa\s+)?(?:canci[oó]n|tema)|otra\s+canci[oó]n|change\s+(?:the\s+)?song|\b(next|skip|suivante?|siguiente|próxima|proxima|successiv[oa]|prossim[oa]|n[äa]chste[sn]?|naechste[sn]?|überspringen|ueberspringen)\b|passe (à )?la suivante|salta|pula|quita\s+(?:esa|esta)\s+(?:canci[oó]n|tema)|следующ|bài tiếp|tiếp theo|次の曲|次へ|スキップ/i],
   ['previous', /regresa\s+(?:a\s+)?(?:la\s+)?canci[oó]n|la\s+de\s+antes|\b(previous|précédente?|anterior|precedente|vorheriges?|vorige[sn]?|zur[üu]ck)\b|предыдущ|bài trước|前の曲/i],
   ['rewind', /\b(rewind|retrocede|retroceder|rebobina|recule|zurückspulen|indietro|tua lại)\b|перемотай|巻き戻/i],
-  ['play', /\b(resume|reprends|reanuda|retoma|contin[uú]a|riprendi|weiter ?spielen)\b|relance la musique|remets la musique|(?:dale|pon|ponle|dá|da)\s+play|sigue\s+(?:con\s+)?(?:la|esa|esta)\s+(?:m[uú]sica|canci[oó]n)|(?:vuelve|sigue)\s+(?:a\s+)?(?:poner|con)\s+(?:la\s+)?(?:m[uú]sica|canci[oó]n)|продолж|tiếp tục phát|再開/i],
-  ['volup', /sube\s+(?:m[aá]s\s+)?a\s+la\s+m[uú]sica|s[uú]be(?:le)?\s+(?:m[aá]s\s+)?(?:el\s+)?(?:volumen|sonido|la\s+m[uú]sica)|s[uú]bele\s+(?:m[aá]s\s+)?(?:a\s+la\s+m[uú]sica|al\s+volumen)|\b(louder|m[aá]s volumen|volume up|volumen arriba|plus fort|lauter|pi[uù] forte)\b|monte le son|turn (it )?up|sube el volumen|aumenta o volume|alza (?:il )?volume|громче|tăng âm lượng|音量を上げ|音量アップ|もっと大きく/i],
-  ['voldown', /baja\s+(?:m[aá]s\s+)?a\s+la\s+m[uú]sica|baja(?:le)?\s+(?:m[aá]s\s+)?(?:el\s+)?(?:volumen|sonido|la\s+m[uú]sica)|b[aá]jale\s+(?:m[aá]s\s+)?(?:a\s+la\s+m[uú]sica|al\s+volumen)|\b(quieter|menos volumen|volume down|volumen abajo|moins fort|leiser|pi[uù] piano)\b|baisse le son|turn (it )?down|baja el volumen|abaixa o volume|abbassa (?:il )?volume|тише|giảm âm lượng|音量を下げ|音量ダウン|もっと小さく/i],
+  ['play', /\b(resume(?!\s+(?:este|esta|ese|esa|esto|el|la|los|las|mi|mis|un|una|lo|nota|enlace|link|art[ií]culo)\b(?!\s+(?:m[uú]sica|canci[oó]n|tema|audio)))|reprends|reanuda|retoma|contin[uú]a|riprendi|weiter ?spielen)\b|relance la musique|remets la musique|(?:dale|pon|ponle|dá|da)\s+play|sigue\s+(?:con\s+)?(?:la|esa|esta)\s+(?:m[uú]sica|canci[oó]n)|(?:vuelve|sigue)\s+(?:a\s+)?(?:poner|con)\s+(?:la\s+)?(?:m[uú]sica|canci[oó]n)|продолж|tiếp tục phát|再開/i],
+  ['volup', /sube\s+(?:m[aá]s\s+)?a\s+la\s+m[uú]sica|s[uú]be(?:le)?\s+(?:m[aá]s\s+)?(?:el\s+)?(?:volumen|sonido|la\s+m[uú]sica)|s[uú]bele\s+(?:m[aá]s\s+)?(?:a\s+la\s+m[uú]sica|al\s+volumen)|\b(louder|m[aá]s volumen|volume up|volumen arriba|plus fort|lauter|pi[uù] forte)\b|monte le son|(?:monte|augmente) (?:un peu )?(?:le )?volume|monte la musique|turn (it )?up|sube el volumen|aumenta o volume|alza (?:il )?volume|громче|tăng âm lượng|音量を上げ|音量アップ|もっと大きく/i],
+  ['voldown', /baja\s+(?:m[aá]s\s+)?a\s+la\s+m[uú]sica|baja(?:le)?\s+(?:m[aá]s\s+)?(?:el\s+)?(?:volumen|sonido|la\s+m[uú]sica)|b[aá]jale\s+(?:m[aá]s\s+)?(?:a\s+la\s+m[uú]sica|al\s+volumen)|\b(quieter|menos volumen|volume down|volumen abajo|moins fort|leiser|pi[uù] piano)\b|baisse le son|(?:baisse|diminue) (?:un peu )?(?:le )?volume|baisse la musique|turn (it )?down|baja el volumen|abaixa o volume|abbassa (?:il )?volume|тише|giảm âm lượng|音量を下げ|音量ダウン|もっと小さく/i],
   ['mute', /quita(?:le)?\s+(?:el\s+)?(?:sonido|audio)|\bmute\b|coupe le son|silencia|sem som|выключи звук|stumm|zitto|tắt tiếng|ミュート|消音/i],
 ];
+const NOT_A_SONG = /\b(?:clase|clases|reuni[oó]n|cita|evento|pago|examen|tarea|d[ií]a|semana|mes|vez|parada|class|classes|meeting|appointment|event|payment|exam|week|month|time|stop|rendez-vous|r[ée]union|cours|aula|compromisso|termin)\b/i;
 const MUSIC_WORD = /musi|chanson|song|track|titre|morceau|spotify|canci|faixa|песн|музык|трек/i;
 // "put X on Spotify", "mets X sur Spotify", "pon X en Spotify", "coloca X no Spotify", "включи X в Spotify"
 const SPOTIFY_ASK = /(?:play|put on|put|mets|joue|lance|écoute|pon|toca|reproduce|coloca|toque|включи|поставь)\s+(?:moi\s+|me\s+)?(.+?)\s+(?:on|sur|en|no|na|в)\s+spotify/i;
@@ -60,7 +62,7 @@ const MUSIC_SERVICE = /^(?:capri,?\s+)?(?:busca(?:r|me)?|play|search(?: for)?|po
 const LIBRARY_SEARCH = /^(?:capri,?\s+)?(?:busca(?:r|me)?|search(?: for)?|find|cherche|procura|such(?:e)?|cerca)\s+(?:(?:la|una|a|the|une|uma)\s+)?(?:canci[oó]n|song|track|chanson|musik|m[uú]sica|brano)\s+(.+?)[.!?]*$/iu;
 const MEDIA_ACTIONS = new Set(MEDIA_ASK.map(([action]) => action));
 // "mets Bohemian Rhapsody sur YouTube", "play Daft Punk on youtube"
-const YOUTUBE_ASK = /(?:play|put on|put|mets|met|joue|lance|écoute|pon|toca|reproduce|coloca|bota|toque|включи|поставь)(?:[- ]moi|[- ]me|me)?\s+(.+?)\s+(?:on|sur|en|no|na|в)\s+youtube/i;
+const YOUTUBE_ASK = /(?:play|put on|put|mets|met|joue|lance|écoute|pon|toca|reproduce|coloca|bota|toque|включи|поставь|phát(?: bài| nhạc)?)(?:[- ]moi|[- ]me|me)?\s+(.+?)\s+(?:on|sur|en|no|na|в)\s+youtube/i;
 // "mets Bohemian Rhapsody", "joue-moi du Daft Punk", "play some Queen": a song, or a game to play
 const PLAY_ASK = /^(?:capri,?\s+)?(?:quiero (?:escuchar|o[ií]r)|vamos a escuchar|i want to (?:listen to|hear)|i wanna hear|je veux [ée]couter|quero (?:ouvir|escutar)|ich m[oö]chte (?:h[oö]ren)?|spiele?|metti(?: su)?|mettimi|suona|riproduci|fai partire|mets|met|joue|play|put on|pon|toca|reproduce|coloca|bota|toque|включи|поставь)(?:[- ]moi|[- ]me|me)?\s+(.{2,100})$/iu;
 // "joue à Brawlhalla", "play the game…": a game, not a song
@@ -229,7 +231,7 @@ function robloxGame(text) {
   return name.length >= 2 ? name : null;
 }
 // "regarde mon écran", "tu vois quoi ?", "what's on my screen?", "что ты видишь?"
-const LOOK_ASK = /regarde (?:mon|l['’]|ce que)|(?:jette|jeter) un (?:œil|oeil)|tu vois quoi|qu['’]est[- ]ce que tu vois|look at (?:my|the|this) screen|what(?:'s| is) on my screen|what do you see|take a look|mira (?:mi|la) pantalla|qu[ée] ves|olha (?:minha|a) tela|o que voc[êe] v[êe]|посмотри на (?:мой )?экран|что ты видишь/i;
+const LOOK_ASK = /regarde (?:mon|l['’]|ce que)|(?:jette|jeter) un (?:œil|oeil)|tu vois quoi|qu['’]est[- ]ce que tu vois|look at (?:my|the|this) screen|what(?:'s| is) on my screen|what do you see|take a look|mira (?:mi|la) pantalla|qu[ée] ves|olha (?:minha|a) tela|o que voc[êe] v[êe]|посмотри на (?:мой )?экран|что ты видишь|(?:expl[ií]ca(?:me)?|qu[eé] significa|qu[eé] quiere decir|ay[uú]dame con) (?:este|esta|ese|esa|el|la) (?:error|mensaje|aviso|problema)|explain (?:this|the|that) (?:error|message|warning|problem)|what does this (?:error|message|warning) mean|expliqu(?:e|ez)[- ]moi (?:cette|cet|ce) (?:erreur|message|probl[èe]me)|explica (?:este|esse) (?:erro|problema|aviso)|erkl[äa]r(?:e)? (?:mir )?(?:diesen|diese|dieses) (?:fehler|meldung|problem)|spiega(?:mi)? (?:questo|quest') ?(?:errore|messaggio|problema)|объясни (?:эту|этот) (?:ошибку|сообщение)|giải thích lỗi này|このエラーを説明して/i;
 // what her tag needs to find in your message before it does anything: a small model tags answers about
 // anything ("[[music: synthwave]]" under a film tip), and music and the media keys act right away
 const LISTEN = /[ée]cout|listen|escuch|\bouv(ir|e)\b|слуша|playlist|album|\b(play|joue|mets|pon|toca|coloca)\b|включи|поставь/i;
@@ -396,7 +398,7 @@ export class Chat {
     if (asked?.kind === 'look') return this.sendLook(text, id);
     const early = asked && asked.kind !== 'close' ? this.doNow(asked) : null;
     this.bond?.heard(text); // "sorry": she lets it go
-    await Promise.race([this.appsReady, new Promise((r) => setTimeout(r, 1500))]);
+    await Promise.race([this.appsReady, new Promise((r) => setTimeout(r, 150))]); // (slow: the last list she knows does)
     // what she greeted you with (angry, sulking…), in the conversation before your message, so her
     // answer carries on from it (after another answer of hers: added to that one, never two in a row)
     if (this.opening) {
@@ -551,9 +553,10 @@ export class Chat {
     if (SEARCH_VERB.test(text) && WEB_WORD.test(text) && searched(text)) return { kind: 'web', query: searched(text) };
     const exts = fileTypes(text);
     if (SEARCH_VERB.test(text) && (FILE_WORD.test(text) || exts.length)) {
-      const query = searched(text).split(' ').filter((w) => w && !NOT_A_NAME.has(w)).join(' ');
+      const when = whenOf(text); // (1.17) a month, «ayer», «esta semana» or «el último»: the date part is not part of the name
+      const query = searched(when.rest).split(' ').filter((w) => w && !NOT_A_NAME.has(w)).join(' ');
       const then = THEN_FOLDER.test(text) ? 'folder' : THEN_OPEN.test(text) ? 'open' : null;
-      if (query || exts.length) return { kind: 'files', query, exts, then };
+      if (query || exts.length || when.since != null || when.newest) return { kind: 'files', query, exts, then, since: when.since, until: when.until, newest: when.newest };
     }
     if (PICK_ASK.test(text.trim())) return { kind: 'music-pick' };
     const service = MUSIC_SERVICE.exec(text.trim());
@@ -565,7 +568,8 @@ export class Chat {
     }
     const library = LIBRARY_SEARCH.exec(text.trim());
     if (library) return { kind: 'music-search', song: songOf(library[1]) };
-    const media = MEDIA_ASK.find(([, re]) => re.test(text))?.[0];
+    // (1.17 audit) «¿cuándo es mi próxima clase?» is not «next song»: an event word with no music word is a question about your day
+    const media = MEDIA_ASK.find(([name, re]) => re.test(text) && !(['next', 'previous'].includes(name) && NOT_A_SONG.test(text) && !MUSIC_WORD.test(text)))?.[0];
     if (media && (count <= 5 || MUSIC_WORD.test(text))) return { kind: 'media', action: media };
     const song = SPOTIFY_ASK.exec(text)?.[1];
     if (song) return { kind: 'music', song };
@@ -828,7 +832,8 @@ export class Chat {
       return (await this.host.webSearch(asked.query)) ? { line: fmt(t.web, { query: asked.query }), face: 'smug' } : null;
     }
     if (asked.kind === 'files') {
-      const results = await this.host.searchFiles({ query: asked.query, exts: asked.exts });
+      let results = await this.host.searchFiles({ query: asked.query, exts: asked.exts, since: asked.since ?? null, until: asked.until ?? null });
+      if (asked.newest) results = results.slice(0, 1); // «el último»: the newest one only (the list comes newest first)
       const asking = asked.query || asked.exts.map((e) => `.${e}`).join(' ');
       if (!results.length) return { line: fmt(t.filesNone, { query: asking }), face: 'aside' };
       const list = results.slice(0, 3).map((f) => `${f.name} (${f.folder})`).join(', ');

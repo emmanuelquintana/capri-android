@@ -47,8 +47,11 @@
     <string name="update_downloading">Загрузка… %1$d %%</string>
     <string name="update_installing">Подтверди на экране, который покажет Android</string>
     <string name="update_allow">Разреши Капри устанавливать приложения, потом вернись и нажми «Обновить».</string>
-    <string name="update_failed">Обновление отсюда не сработало: откроется его страница, чтобы ты скачал его.</string>
-    <string name="update_conflict">Эта версия подписана по-другому: удали Капри один раз и установи заново. После этого обновления ставятся поверх.</string>
+    <string name="update_failed">Обновление отсюда установить не получилось. Откроется его страница: скачай заново через Chrome и открой файл, чтобы установить.</string>
+    <string name="update_conflict">Установлена другая версия Капри, подписанная иначе (например, из Google Play или с GitHub). Прежде чем удалить её, открой эту Капри и сохрани данные: войди в аккаунт (Настройки > Личные настройки > Твой аккаунт) или используй «Экспорт копии (ZIP)». Затем удали её, установи эту и используй «Вернуть мою копию» или «Импорт копии (ZIP)». То, что есть только на телефоне и не сохранено, будет потеряно.</string>
+    <string name="update_storage">Недостаточно свободного места, чтобы установить обновление: освободи место на телефоне и попробуй ещё раз.</string>
+    <string name="android7_title">Капри на Android 7</string>
+    <string name="android7_body">У тебя Android 7: Капри работает, но некоторые вещи упрощены, чтобы она шла плавно:\n• Она сама рисуется в облегчённом режиме (меньше эффектов, без размытия), если ты не поменяешь это в Настройках.\n• Команда «сделай скриншот» недоступна (она начинается с Android 9).\n• Нейронный голос, который работает на телефоне, недоступен; используются твои другие голоса.</string>
     <string name="news_photo_show">Показать фото</string>
     <string name="news_photo_hide">Скрыть фото</string>
     <string name="news_photo_error">Не удалось загрузить фото · нажмите, чтобы повторить</string>
@@ -225,6 +228,10 @@
     <string name="size_m">Обычная</string>
     <string name="size_l">Большая</string>
     <string name="size_xl">Огромная</string>
+    <string name="ob_size_line">Какой размер мне лучше занять на твоём экране?</string>
+    <string name="ob_size_how">Выбери размер, и я сразу покажусь в нём здесь. Потом его можно поменять в Настройках › Размер.</string>
+    <string name="size_pick_hint">Превью твоего экрана: вот каким будет размер Capri.</string>
+    <string name="size_pick_now">Сейчас: %1$s</string>
     <string name="community_title">Присоединяйся к сообществу</string>
     <string name="community_how">Новости Капри раньше всех, идеи, баги и люди, у которых она тоже есть на телефоне. Заходи в Discord и подписывайся на мой TikTok.</string>
     <string name="community_discord">Зайти в Discord</string>
@@ -614,6 +621,11 @@
     <string name="cv_mode_custom">Своё</string>
     <string name="cv_volume">Громкость фраз</string>
     <string name="cv_speed">Темп фраз</string>
+    <string name="cv_talk">Как много говорит Capri</string>
+    <string name="cv_talk_how">Мало: записанные фразы звучат реже. Обычно: чуть чаще, чем раньше. Много: чаще. То, что Capri говорит сама, не звучит, когда она спит, во время звонка, когда она скрыта или включён режим «Не беспокоить».</string>
+    <string name="cv_talk_low">Мало</string>
+    <string name="cv_talk_normal">Обычно</string>
+    <string name="cv_talk_high">Много</string>
     <string name="cv_vol_low">Тихо</string>
     <string name="cv_vol_mid">Средне</string>
     <string name="cv_vol_high">Громко</string>
@@ -1364,6 +1376,18 @@
     <string name="vault_err_empty">На этом телефоне нет ключей для сохранения.</string>
     <string name="mail_alerts">Уведомления о почте</string>
     <string name="mail_alerts_how">Capri сообщает о важных письмах (срочные, платежи, коды, сроки, встречи) из Gmail и других почтовых приложений. Она смотрит только на отправителя и тему уведомления на телефоне: без входа в Google, ничего не отправляется, письма она не отправляет и не отвечает. Выключено, пока не включишь.</string>
+    <string name="call_who">Это %s.</string>
+    <string name="call_incoming_1">Тебе звонят, choom.</string>
+    <string name="call_incoming_2">Эй, звонок пришёл.</string>
+    <string name="call_incoming_3">Телефон звонит. Ответишь?</string>
+    <string name="call_incoming_4">Входящий звонок.</string>
+    <string name="call_alert">Сообщать, когда звонят</string>
+    <string name="call_alert_how">Capri говорит об этом вслух, когда приходит звонок. Используется доступ к уведомлениям, который вы уже дали, а не телефон и не контакты. Не звучит в режиме «Не беспокоить», пока она спит, в режиме фокуса или когда она скрыта.</string>
+    <string name="call_name">Называть, кто звонит</string>
+    <string name="call_name_how">Имя то, что показывает приложение звонков. Если экран блокировки его скрывает или это только номер, Capri его не называет.</string>
+    <string name="call_pc">Сообщать и на ПК</string>
+    <string name="call_pc_how">Необязательно: по уже настроенной связи отправляет на ПК, что звонят. Это уходит с телефона.</string>
+    <string name="call_need_access">Нужен доступ к уведомлениям выше.</string>
     <string name="mail_alert_who">Важное письмо от %1$s.</string>
     <string name="mail_alert_full">Важное письмо от %1$s: %2$s</string>
     <string name="mail_reply_title">Ответы на письма</string>
@@ -1467,4 +1491,11 @@
     <string name="selftest_some_one">Нужно проверить: 1.</string>
     <string name="selftest_r_mic_busy">микрофон занят (звонок, машина или песня): попробуй ещё раз чуть позже.</string>
     <string name="selftest_r_mic_perm">нет разрешения на микрофон: дай его в настройках телефона.</string>
+    <string name="chat_call_btn">Позвонить Капри</string>
+    <string name="chat_call_hang">Завершить</string>
+    <string name="chat_in_call">В звонке</string>
+    <string name="chat_call_voice_on">Её голос включён для звонка.</string>
+    <string name="chat_call_starting">Запускаю Капри для звонка…</string>
+    <string name="chat_hide_title">Без Капри в чате</string>
+    <string name="chat_hide_how">Пока ты пользуешься чатом, её нет на экране (ни рядом с полем ввода, ни на весь экран). Она отвечает письменно, а если голос включён, то и вслух. Вне чата всё как обычно.</string>
 </resources>

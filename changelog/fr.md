@@ -5,6 +5,24 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Dépenses et paiements dits à l’envers :** « je n’ai pas payé le loyer » ou « je n’ai pas dépensé 200 » ne sont plus notés, et « ne mets pas… » n’est plus compris comme « mets… ». Et « corrige la dernière dépense à 300 » change le montant sans en ajouter une autre.
+- **Rappels, alarmes et habitudes plus fidèles :** « rappelle-moi vendredi à 15 h » est ce vendredi (pas aujourd'hui), « dans 2 jours » marche, « tous les lundis et jeudis… » ne laisse plus de mots perdus, l'alarme « en semaine » se répète, et « je n'ai pas fait de sport » ne compte plus comme fait.
+- **« Quels mails ai-je ? » :** demande-lui et elle te dit qui a écrit et l'objet des derniers (jamais le texte ; les sensibles sont seulement comptés). Elle utilise les notifications déjà visibles avec « Répondre aux mails », sans nouvelle permission.
+- **Moins d'ordres mal compris :** « quand est mon prochain cours ? » ne passe plus la chanson, « rappelle-moi de payer la lumière » ne touche plus aux lumières de la maison, et « quels paiements ce mois-ci » répond.
+- **De vraies textures dans les addons Minecraft :** chaque objet, bloc et créature sort avec sa propre texture en pixel art, et non avec un carré uni. Demande-en une seule (« fais-moi une texture d’épée de feu »), regarde-la dans le chat et change-la avec « plus rouge », « plus sombre » ou « une autre version ».
+- **Réponses vocales plus rapides :** la réponse s'affiche pendant qu'elle s'écrit, sans attendre la fin. Si une IA est occupée, elle passe plus vite à la suivante.
+- **Des permissions qui ne restent plus muettes :** si tu as déjà refusé le micro ou les notifications deux fois, le bouton « Accorder » t'ouvre les réglages de Capri ; ses phrases enregistrées se retéléchargent seules s'il n'y avait pas d'internet au départ.
+- **Choisis ton micro :** dans Réglages › Oreilles de Capri, tu vois les micros connectés (casque, USB, Bluetooth) et tu en choisis un. S'il n'est plus là, elle utilise l'automatique.
+- **Meilleures performances sur les téléphones puissants :** Capri n'active plus le « Mode léger » par erreur sur les téléphones à nombreux cœurs, et changer de micro dans les Réglages s'applique tout de suite.
+- **Elle cherche et te raconte :** « cherche Frida Kahlo sur Wikipédia » ou « recherche la photosynthèse » et Capri lit la réponse, avec sa source, au lieu d’ouvrir le navigateur.
+- **Ouvre tes dossiers :** « ouvre mes téléchargements », « mes photos » ou « mes fichiers » les ouvre aussitôt, sur le téléphone et sur le PC.
+- **Calculs et conversions instantanés :** « combien font 15 % de 340 », « 12 fois 8 », « convertis 10 miles en kilomètres », « lance un dé » ou « pile ou face », sans IA ni connexion. Le résumé du jour compte aussi tes prélèvements proches et les habitudes restantes.
+- **Explain this error:** with an error on screen, say "explain this error" and Capri looks at it (it asks you first) and tells you what it means and how to fix it.
+- **Find your files by date:** "find the invoice PDF from October", "yesterday's files" or "open the latest PDF I downloaded". On the PC, with the newest result or the month you say.
+- **"Why is it slow?":** ask why your computer or phone is slow and she tells you which program uses the most processor and memory, how much space is left and what to do. She closes nothing on her own: closing something asks first.
+- **Summarize your documents:** on the PC say "summarize the latest PDF I downloaded". Capri finds it in your folders, tells you first and asks your AI for the summary; the text goes out only for that.
+- **Selected text:** select text in any program and press Ctrl+Alt+T (on the phone, "Capri" in the menu when you select) to fix, translate, summarize or answer it. The text goes to your AI only when you pick an option.
+- **Example routines:** say "give me some routines" and Capri adds ready-made Study, Work and Break routines (volume and timer), so "study mode" works right away.
 - **Guides de configuration avec la voix :** pas à pas pour l’IA, la voix, les autorisations, la musique et le compte.
 - **Au démarrage, Capri t’explique comment mettre ta clé d’IA et celle de Fish (optionnelles) pour lui donner une voix :** pas à pas, à voix haute, et tu peux passer.
 - **« Où ai-je rangé… ? » :** dis « j’ai mis mon passeport dans le tiroir », puis des mois plus tard demande « où ai-je mis mon passeport ? ». Ça reste uniquement sur ton téléphone, jamais envoyé à une IA ni à ton compte, et avec le verrouillage elle ne répond qu’après ouverture de l’appli. « Qu’est-ce que j’ai rangé » donne la liste, « oublie où j’ai mis mon passeport » en retire un ; elle ne retient jamais de mots de passe ni de numéros. Tu peux aussi le voir et le modifier dans Mon Capri › Où j’ai rangé mes affaires.
@@ -50,8 +68,11 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Animations de la communauté :** un nouvel onglet « Animations » dans la boutique de la communauté. Dessine tes propres bandes de Capri, envoie-les depuis le site et, une fois approuvées, elles s’ajoutent à celles qu’elle fait. De nouveaux moments à animer : flotter sans gravité, donner des ordres à l’écran, taper sur la vitre et un pouce levé à la fin.
 - **Résume les liens et les messages vocaux :** partage ou colle le lien d'un article et Capri ouvre la page sur ton téléphone (pages publiques seulement) et te dit en quelques lignes de quoi il parle ; si une connexion est nécessaire, elle te le dit. Partage un message vocal (WhatsApp, Telegram…) et elle te dit ce qu'il raconte, sans que tu l'écoutes ; elle utilise d'abord tes oreilles hors ligne et te prévient toujours si l'audio est sorti du téléphone vers un service. Si elle ne comprend pas l'audio, elle le dit au lieu d'inventer.
 - **Listes à la voix :** dis « ajoute du lait à la liste de courses » ou « qu’est-ce qu’il me faut ? » et elle tient tes listes (courses, achats, à faire ou celles que tu crées). Coche ce que tu as d’un geste ; si tu relies ton PC, les listes sont les mêmes sur ton téléphone et sur le PC.
+- **Capri parle davantage (tu choisis combien) :** dans les réglages de voix, choisis Peu, Normal ou Beaucoup. Et quand elle dort, pendant un appel, cachée ou en Ne pas déranger, ce qu'elle dit toute seule ne se joue pas.
+- **Capri te prévient quand on t'appelle :** quand un appel arrive, elle le dit à voix haute, et tu peux choisir si elle dit qui appelle. Elle utilise l'accès aux notifications que tu as déjà donné : elle ne demande ni ton téléphone ni tes contacts. C'est facultatif, et tu peux aussi envoyer l'alerte à ton PC.
 
 - **🛠️ Corrections**
+- Capri s’installe et fonctionne désormais sur Android 7 et 7.1 (avant, ça disait « paquet non valide »).
 - **Spotify t’explique ce qui cloche :** si l’ID client n’est pas valide (32 lettres et chiffres) elle te le dit, et si Spotify ne termine pas la connexion elle rappelle que son tableau de bord développeur demande Premium.
 - **Ton compte ménage le quota :** une sauvegarde par heure au maximum, et une lecture ratée ne peut plus écraser ta copie dans le cloud.
 

@@ -2,7 +2,6 @@ package io.github.emmanuelquintana.capri
 
 import android.app.ActivityManager
 import android.app.AlarmManager
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.job.JobInfo
@@ -77,10 +76,10 @@ object Watchdog {
 
     private fun notify(c: Context) {
         val nm = c.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW))
+        Compat.channel(nm, CHANNEL, c.getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW)
         val open = PendingIntent.getActivity(c, 78, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val n = Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_notify)
+        val n = Compat.builder(c, CHANNEL, NotificationManager.IMPORTANCE_LOW).setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(c.getString(R.string.watchdog_closed)).setContentIntent(open).setAutoCancel(true).build()
         runCatching { nm.notify(NOTE_ID, n) }
     }

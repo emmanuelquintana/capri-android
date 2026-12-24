@@ -2,7 +2,6 @@ package io.github.emmanuelquintana.capri
 
 import java.security.SecureRandom
 import java.text.Normalizer
-import java.util.Base64
 import javax.crypto.AEADBadTagException
 import javax.crypto.Cipher
 import javax.crypto.SecretKeyFactory
@@ -33,8 +32,43 @@ object VaultCrypto {
     class Unknown : Exception()
 
     private val rng = SecureRandom()
-    private val b64e = Base64.getUrlEncoder().withoutPadding()
-    private val b64d = Base64.getUrlDecoder()
+
+    // base64url without padding, written out here: java.util.Base64 is an Android 8 class (this must run on 7.x),
+    // and android.util.Base64 can't run in the plain JVM unit tests. Same bytes as java.util.Base64.getUrlEncoder().withoutPadding().
+    private const val B64URL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+
+    private fun b64e(bytes: ByteArray): String {
+        val out = StringBuilder((bytes.size + 2) / 3 * 4)
+        var i = 0
+        while (i < bytes.size) {
+            val b0 = bytes[i].toInt() and 0xff
+            val b1 = if (i + 1 < bytes.size) bytes[i + 1].toInt() and 0xff else 0
+            val b2 = if (i + 2 < bytes.size) bytes[i + 2].toInt() and 0xff else 0
+            val n = (b0 shl 16) or (b1 shl 8) or b2
+            out.append(B64URL[(n shr 18) and 63]).append(B64URL[(n shr 12) and 63])
+            if (i + 1 < bytes.size) out.append(B64URL[(n shr 6) and 63])
+            if (i + 2 < bytes.size) out.append(B64URL[n and 63])
+            i += 3
+        }
+        return out.toString()
+    }
+
+    /** Decodes base64url (padding optional). Anything else throws IllegalArgumentException, as java.util.Base64 did. */
+    private fun b64d(text: String): ByteArray {
+        val body = text.trimEnd('=')
+        if (text.length - body.length > 2 || body.length % 4 == 1) throw IllegalArgumentException("bad base64url length")
+        val out = java.io.ByteArrayOutputStream(body.length * 3 / 4)
+        var buf = 0
+        var bits = 0
+        for (ch in body) {
+            val v = B64URL.indexOf(ch)
+            if (v < 0) throw IllegalArgumentException("bad base64url character")
+            buf = (buf shl 6) or v
+            bits += 6
+            if (bits >= 8) { bits -= 8; out.write((buf shr bits) and 0xff) }
+        }
+        return out.toByteArray()
+    }
 
     /** What was typed, as it's used: Unicode-normalised and trimmed; a recovery code (26 letters/digits 2-7, with or without dashes, any case) is upper-cased and de-dashed. */
     fun canon(input: String): String {
@@ -78,7 +112,7 @@ object VaultCrypto {
         c.init(Cipher.ENCRYPT_MODE, key(secret, salt, iterations), GCMParameterSpec(128, nonce))
         c.updateAAD(aad(uid))
         val ct = c.doFinal(plain)
-        return "cv1.$iterations.${b64e.encodeToString(salt)}.${b64e.encodeToString(nonce)}.${b64e.encodeToString(ct)}"
+        return "cv1.$iterations.${b64e(salt)}.${b64e(nonce)}.${b64e(ct)}"
     }
 
     fun open(secret: String, uid: String, blob: String): ByteArray {
@@ -88,7 +122,7 @@ object VaultCrypto {
         val salt: ByteArray
         val nonce: ByteArray
         val ct: ByteArray
-        try { salt = b64d.decode(p[2]); nonce = b64d.decode(p[3]); ct = b64d.decode(p[4]) } catch (_: IllegalArgumentException) { throw Unknown() }
+        try { salt = b64d(p[2]); nonce = b64d(p[3]); ct = b64d(p[4]) } catch (_: IllegalArgumentException) { throw Unknown() }
         if (salt.size != SALT || nonce.size != NONCE || ct.size < 16) throw Unknown()
         val c = Cipher.getInstance("AES/GCM/NoPadding")
         c.init(Cipher.DECRYPT_MODE, key(secret, salt, iterations), GCMParameterSpec(128, nonce))

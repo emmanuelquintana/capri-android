@@ -26,7 +26,7 @@ import android.widget.Toast
 /**
  * Her welcome, the first time the app opens: she boots up, says hello, asks what to call you,
  * which AI answers her, and walks through each permission saying what it's for. Then she starts.
- * Six pages, each arriving with a glitch and her line typed out as on her panel. (1.17) Her AI and her voice (Fish)
+ * Seven pages, each arriving with a glitch and her line typed out as on her panel. (1.17) Her AI and her voice (Fish)
  * are optional and explained step by step; each of those pages reads its explanation aloud: with her clips (ClipSay) in
  * es and en, and with the phone's voice (GuideVoice) in the other 7 languages, which have no recorded voice.
  */
@@ -157,7 +157,8 @@ class OnboardingActivity : Activity() {
             2 -> aiPage()
             3 -> voicePage()
             4 -> permsPage()
-            5 -> donePage()
+            5 -> sizePage()
+            6 -> donePage()
         }
     }
 
@@ -174,7 +175,8 @@ class OnboardingActivity : Activity() {
             2 -> useAi()
             3 -> saveFishKey { go(4) } // (1.17) her voice: a typed key is checked and kept; blank, it just goes on
             4 -> if (Settings.canDrawOverlays(this)) go(5) else Toast.makeText(this, R.string.ob_need_overlay, Toast.LENGTH_LONG).show()
-            5 -> finishAndStart()
+            5 -> go(6)
+            6 -> finishAndStart()
             else -> go(at + 1)
         }
     }
@@ -687,7 +689,16 @@ class OnboardingActivity : Activity() {
         }
     }
 
-    // ---------- 06: ready ----------
+    // ---------- (1.17) 06: her size on the screen, picked here (SizePicker); the same is in Ajustes › Tamaño ----------
+
+    private fun sizePage() {
+        page.gravity = Gravity.TOP
+        says("grin", getString(R.string.ob_size_line), getString(R.string.ob_size_how))
+        page.addView(SizePicker.build(this, ui, Store(this).configNumber("scale", 0.6), showNow = false) { CapriSettings.set(this, "scale", it) }, ui.block(18))
+        SizePicker.markAsked(this) // (no listen() here: there is no recorded clip for this page)
+    }
+
+    // ---------- 07: ready ----------
 
     private fun donePage() {
         page.gravity = Gravity.TOP
@@ -707,7 +718,7 @@ class OnboardingActivity : Activity() {
     }
 
     companion object {
-        private const val PAGES = 6 // (1.17) her voice page is the 4th
+        private const val PAGES = 7 // (1.17) her voice page is the 4th; her size page (SizePicker) is the 6th, before ready
         const val EXTRA_ONLY = "only"
         const val PAGE_AI = 2
         private const val PREFS = "app"
@@ -729,13 +740,13 @@ object Permissions {
         Perm(R.string.perm_notify_title, R.string.perm_notify_why, true, {
             Build.VERSION.SDK_INT < 33 || a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         }) {
-            if (Build.VERSION.SDK_INT >= 33) a.requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+            if (Build.VERSION.SDK_INT >= 33) ask(a, Manifest.permission.POST_NOTIFICATIONS, 1)
         },
         Perm(R.string.perm_notes_title, R.string.perm_notes_why, false, { CapriNotifications.allowed(a) }) {
             Vendor.notificationAccess(a)
         },
         // (the Play version updates from the store: no installing APKs)
-        if (Updater.ENABLED) Perm(R.string.perm_install_title, R.string.perm_install_why, false, { a.packageManager.canRequestPackageInstalls() }) {
+        if (Updater.ENABLED) Perm(R.string.perm_install_title, R.string.perm_install_why, false, { Build.VERSION.SDK_INT < 26 || a.packageManager.canRequestPackageInstalls() }) {
             Vendor.open(a, Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${a.packageName}")), Intent(Settings.ACTION_SECURITY_SETTINGS))
         } else null,
         // (1.16) banks: she steps aside from them on her own; the key is given once from a computer (BankGuard.kt)
@@ -745,13 +756,31 @@ object Permissions {
             android.widget.Toast.makeText(a, msg, android.widget.Toast.LENGTH_LONG).show()
         } else null,
         Perm(R.string.perm_mic_title, R.string.perm_mic_why, false, { Ears.allowed(a) }) {
-            a.requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), MIC)
+            ask(a, Manifest.permission.RECORD_AUDIO, MIC)
         },
         // (1.14.0) «Capri, llama a mamá»: only to look the name up; she never places the call herself
         Perm(R.string.perm_contacts_title, R.string.perm_contacts_why, false, { Contacts.allowed(a) }) {
             a.requestPermissions(arrayOf(Manifest.permission.READ_CONTACTS), CONTACTS)
         },
     )
+
+    /**
+     * (1.17 audit) Android stops showing its prompt after two refusals, and then requestPermissions() answers «no» at once
+     * with nothing on the screen: the «Conceder» button looked dead. From the second ask on it opens this app's page in the
+     * system settings instead (where the permission can be switched on).
+     */
+    fun ask(a: Activity, permission: String, code: Int) {
+        val prefs = a.getSharedPreferences("app", Context.MODE_PRIVATE)
+        val key = "asked_$permission"
+        if (prefs.getBoolean(key, false) && !a.shouldShowRequestPermissionRationale(permission)) {
+            runCatching {
+                a.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${a.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+            return
+        }
+        prefs.edit().putBoolean(key, true).apply()
+        a.requestPermissions(arrayOf(permission), code)
+    }
 
     const val MIC = 2
     const val CONTACTS = 5 // (1.14.0: only if you want to say «llama a mamá»)

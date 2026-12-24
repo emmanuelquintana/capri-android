@@ -5,6 +5,24 @@ CHANGELOG.md（スペイン語の原文）と同じ内容の日本語版です�
 ## 1.17.0
 
 - **✨ 新機能**
+- **逆の言い方の支出・支払い：** 「電気代を払ってない」「200使ってない」は記録されなくなり、「〜しないで」が「〜して」と聞き間違えられなくなったよ。「最後の支出を300に直して」で、新しく増やさず金額だけ直せる。
+- **リマインダー・アラーム・習慣がより正確に:** 「金曜の3時にリマインド」はその金曜（今日ではない）、「2日後」も使え、「平日」のアラームは繰り返し、「今日は運動しなかった」は達成に数えません。
+- **「どんなメールが来てる？」:** 聞くと、最近のメールの差出人と件名を教えます（本文は読みません。重要な内容は件数だけ）。「メールに返信」をオンにしたときに見える通知を使い、新しい権限は不要です。
+- **聞き間違いが減りました:** 「次の授業はいつ？」で曲が飛ばなくなり、「電気代を払うようリマインド」で家の照明が動かなくなり、「今月の支払いは？」に答えます。
+- **アドオンに本物のテクスチャ：** アイテム、ブロック、モブがそれぞれドット絵のテクスチャで出るようになったよ。単品でも頼めて（「火の剣のテクスチャを作って」）、チャットで見て「もっと赤く」「暗く」「別のバージョン」で変えられるよ。
+- **音声での返事が早く:** 書き終わるのを待たず、書きながら返事を表示します。AIが混んでいるときは、より早く次のAIに切り替えます。
+- **許可が無反応にならない:** マイクや通知を2回断っていても、「許可する」ボタンでCapriの設定が開きます。最初にネットがなくても、録音フレーズは自動で再試行します。
+- **マイクを選べます:** 設定 › Capriの耳 に接続中のマイク（ヘッドセット、USB、Bluetooth）が表示され、1つ選べます。外れたら自動に戻ります。
+- **高性能スマホでの動作を改善:** コア数の多いスマホで「ライトモード」が誤ってオンになることがなくなり、設定でマイクを変えるとすぐ反映されます。
+- **調べて教えてくれる:** 「ウィキペディアでフリーダ・カーロを調べて」と言うと、ブラウザを開かずに答えを出典つきで読み上げるよ。
+- **フォルダをすぐ開く:** 「ダウンロードを開いて」「写真を開いて」「ファイルを開いて」で、スマホでもPCでもすぐ開くよ。
+- **計算と単位換算がその場で:** 「340の15%は」「12かける8」「10マイルをキロに」「サイコロ振って」「コイン投げて」がAIもネットもなしで通るよ。今日のまとめに、近い引き落としと残りの習慣も入ったよ。
+- **Explain this error:** with an error on screen, say "explain this error" and Capri looks at it (it asks you first) and tells you what it means and how to fix it.
+- **Find your files by date:** "find the invoice PDF from October", "yesterday's files" or "open the latest PDF I downloaded". On the PC, with the newest result or the month you say.
+- **"Why is it slow?":** ask why your computer or phone is slow and she tells you which program uses the most processor and memory, how much space is left and what to do. She closes nothing on her own: closing something asks first.
+- **Summarize your documents:** on the PC say "summarize the latest PDF I downloaded". Capri finds it in your folders, tells you first and asks your AI for the summary; the text goes out only for that.
+- **Selected text:** select text in any program and press Ctrl+Alt+T (on the phone, "Capri" in the menu when you select) to fix, translate, summarize or answer it. The text goes to your AI only when you pick an option.
+- **Example routines:** say "give me some routines" and Capri adds ready-made Study, Work and Break routines (volume and timer), so "study mode" works right away.
 - **音声つきの設定ガイド:** AI・音声・許可・音楽・アカウントを一歩ずつ。
 - **はじめに、Capriに声をつけるためのAIキーとFishキー（どちらも任意）の入れ方を説明します：** 一歩ずつ、読み上げつき。飛ばしても大丈夫です。
 - **「どこに置いたっけ？」:** 「パスポートは引き出しに入れた」と伝えれば、何か月後でも「パスポートどこに置いたっけ？」で答えます。保存はこのスマホの中だけで、AIにもアカウントにも送らず、ロック中はアプリを開くまで答えません。「しまったものの一覧」で確認、「パスポートの場所を忘れて」で削除。パスワードや番号は保存しません。 「マイCapri › どこに置いたっけ」で一覧・編集もできます。
@@ -50,8 +68,11 @@ CHANGELOG.md（スペイン語の原文）と同じ内容の日本語版です�
 - **コミュニティのアニメーション:** コミュニティストアに新しい「アニメーション」タブ。Capriのコマ画像を自分で描いてウェブから送ると、承認後に彼女の動きに加わります。新しい場面も追加：無重力で浮かぶ、画面に命令する、ガラスをたたく、終わったらサムズアップ。
 - **リンクとボイスメッセージを要約：** 記事のリンクを共有または貼り付けると、カプリがスマホでページを開いて（公開ページのみ）、内容を数行で教えるよ。ログインが必要なら、そう伝える。ボイスメッセージ（WhatsApp、Telegramなど）を共有すると、聞かなくても内容を教えてくれる。まずオフラインの耳を使い、音声がスマホの外のサービスに送られたときは必ず知らせる。聞き取れないときは、作り話をせずにそう言うよ。
 - **声で作るリスト：**「カプリ、牛乳を買い物リストに追加して」や「何が足りない？」と言えば、買い物リストやToDoなど、あなたのリストを覚えておくよ。タップで済んだものにチェックを付けられて、PCと連携すればスマホとPCで同じリストになるよ。
+- **Capriがよく話すように（量は選べます）：** 音声の設定で「少なめ」「ふつう」「多め」から選べます。寝ている時、通話中、隠れている時、おやすみモード中は、自分から話す言葉は鳴りません。
+- **電話がかかってきたら知らせます：** 着信があると声で知らせます。かけてきた人の名前を言うかどうかも選べます。すでに許可した通知へのアクセスを使い、電話や連絡先は使いません。任意で、PCにも知らせられます。
 
 - **🛠️ 修正**
+- Android 7・7.1でもカプリをインストールして使えるようになりました（以前は「パッケージが無効です」と表示されていました）。
 - **Spotifyの失敗理由がわかる:** Client IDが正しくない（英数字32文字）ときは教えてくれて、Spotifyが接続を終えないときはデベロッパー用ダッシュボードにPremiumが必要だと知らせるよ。
 - **アカウントが割り当てを節約:** 保存は最大でも1時間に1回で、読み込みに失敗してもクラウドのコピーを上書きしなくなったよ。
 

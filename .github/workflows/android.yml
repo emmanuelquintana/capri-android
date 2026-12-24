@@ -103,6 +103,29 @@ jobs:
           [ -n "$KEY_PASSWORD_SECRET" ] && export CAPRI_KEYSTORE_PASSWORD="$KEY_PASSWORD_SECRET" CAPRI_KEY_ALIAS="$KEY_ALIAS_SECRET" CAPRI_KEY_PASSWORD="$KEY_PASS_SECRET"
           ./gradlew --no-daemon assembleGithubRelease lintGithubRelease bundlePlayRelease
 
+      # Android 7 (API 24) no tiene las APIs nuevas: cada una tiene que ir tras una comprobación de Build.VERSION.SDK_INT.
+      # Lint (NewApi) las marca como Error; el build no se para por eso, aquí sí: se listan y se falla el job.
+      - name: "Lint: APIs que Android 7 no tiene (sin comprobar la versión)"
+        run: |
+          python3 - <<'PY'
+          import sys, os, xml.etree.ElementTree as ET
+          r = "app/build/reports/lint-results-githubRelease.xml"
+          if not os.path.exists(r):
+              print("::error::no hay informe de lint (%s)" % r); sys.exit(1)
+          new, inl = [], []
+          for i in ET.parse(r).getroot().iter("issue"):
+              if i.get("id") not in ("NewApi", "InlinedApi"):
+                  continue
+              loc = i.find("location")
+              line = "%s:%s %s" % ((loc.get("file") if loc is not None else "?").split("app/src/")[-1], loc.get("line") if loc is not None else "?", i.get("message"))
+              (new if i.get("id") == "NewApi" else inl).append(line)
+          out = "### Lint: APIs que Android 7 no tiene (NewApi: %d, InlinedApi: %d, estas últimas no rompen)\n```\n%s\n--- InlinedApi\n%s\n```\n" % (len(new), len(inl), "\n".join(new), "\n".join(inl))
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(out)
+          print(out)
+          if new:
+              print("::error::%d uso(s) de APIs nuevas sin comprobar la versión (NewApi): ver el resumen" % len(new)); sys.exit(1)
+          PY
+
       - name: La versión de Play sin lo que la tienda no permite
         run: |
           m=$(find app/build/intermediates -path '*playRelease*' -name AndroidManifest.xml | grep -i merged | head -1)

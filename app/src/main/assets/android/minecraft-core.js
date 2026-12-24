@@ -732,7 +732,7 @@ const CRC_TABLE = (() => {
   return t;
 })();
 
-function crc32(bytes) {
+export function crc32(bytes) {
   let c = 0xffffffff;
   for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
   return (c ^ 0xffffffff) >>> 0;
@@ -748,7 +748,7 @@ function adler32(bytes) {
   return ((b << 16) | a) >>> 0;
 }
 
-function concat(parts) {
+export function concat(parts) {
   const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
   let o = 0;
   for (const p of parts) { out.set(p, o); o += p.length; }
@@ -756,7 +756,7 @@ function concat(parts) {
 }
 
 // zlib stream made of stored (uncompressed) blocks: small images, no deflate needed
-function zlibStored(raw) {
+export function zlibStored(raw) {
   const blocks = Math.max(1, Math.ceil(raw.length / 65535));
   const out = new Uint8Array(2 + blocks * 5 + raw.length + 4);
   const dv = new DataView(out.buffer);
@@ -777,7 +777,7 @@ function zlibStored(raw) {
   return out;
 }
 
-function pngChunk(type, data) {
+export function pngChunk(type, data) {
   const out = new Uint8Array(12 + data.length);
   const dv = new DataView(out.buffer);
   dv.setUint32(0, data.length);
@@ -794,7 +794,7 @@ const hexRgba = (hex) => {
 };
 
 /** A PNG (RGBA, 8 bit) of a `png` object from validate(): a solid color, or rows of palette characters. */
-function renderPng(p) {
+export function renderPng(p) {
   if (p.shape !== undefined) p = { ...drawShape(p.shape, p.colors) };
   let w;
   let h;

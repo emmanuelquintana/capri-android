@@ -1,0 +1,98 @@
+name: Frases de voz 9.13.0
+
+# Parte de capri-voz-9.12.0 (sus clips quedan igual, mismos bytes) y hace tres cosas (tools/voz/frases_9_13_0.py):
+#  a) REGRABA los 18 nombres que siguen dudosos tras 9.12.0 (7 es-MX y 11 en-US, tools/voz/nombres_9_13_0.py) con
+#     8 a 10 candidatos nuevos cada uno. Mismo id y mismo texto («Kike.»); Whisper los compara con el nombre original.
+#  b) AÑADE las frases fijas que la app dice con la voz del sistema y que no estaban grabadas (say.n1713-*, 6 por idioma).
+#  c) REPARTE las peticiones entre DOS claves de Fish: FISH_API_KEY (clave 1) y FISH_API_KEY_2 (clave 2), por turnos.
+#     Si una clave se queda sin saldo o es inválida, sigue con la otra (tools/voz/frases_9_0_1.py).
+# Publica la pre-release NUEVA capri-voz-9.13.0 (la 9.12.0 no se toca). Solo lo lanza Emma a mano (workflow_dispatch;
+# el push a run/voz-9-13-0 es para pruebas). Las claves van SOLO en env; ningún comando las interpola ni se imprimen.
+# El saldo de cada clave se imprime solo como aviso: nunca falla el trabajo.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [run/voz-9-13-0]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voz-9-13-0
+  cancel-in-progress: false
+
+jobs:
+  frases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar la tabla (sin red)
+        run: python3 -I tools/voz/frases_9_13_0.py --check
+      - name: Probar las dos claves de Fish (una petición por clave; falla solo si fallan las dos)
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          FISH_API_KEY_2: ${{ secrets.FISH_API_KEY_2 }}
+        run: python3 -I tools/voz/frases_9_13_0.py --keys-check
+      - name: Saldo de cada clave antes de grabar (aviso, no falla)
+        env:
+          CLAVE_1: ${{ secrets.FISH_API_KEY }}
+          CLAVE_2: ${{ secrets.FISH_API_KEY_2 }}
+        run: |
+          for n in 1 2; do
+            if [ "$n" = 1 ]; then K="$CLAVE_1"; else K="$CLAVE_2"; fi
+            curl -s -H "Authorization: Bearer $K" https://api.fish.audio/wallet/self/api-credit \
+              | python3 -c 'import json,sys; d=json.load(sys.stdin); print("clave '"$n"' saldo antes:", {k: v for k, v in d.items() if "credit" in k.lower()} if isinstance(d, dict) else d)' \
+              || echo "clave $n saldo antes: no se pudo leer"
+          done
+          echo
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: pip install -q faster-whisper
+      - name: Bajar 9.12.0
+        run: |
+          mkdir -p src && cd src
+          for f in capri-clips-es-MX.zip capri-clips-en-US.zip capri-voice-profiles.zip capri-voice-pc-runtime.zip SHA256SUMS; do
+            curl -sSfL -o "$f" "https://github.com/${{ github.repository }}/releases/download/capri-voz-9.12.0/$f"
+          done
+          sha256sum -c SHA256SUMS
+      - name: Frases 9.13.0 (las peticiones se reparten entre clave 1 y clave 2)
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          FISH_API_KEY_2: ${{ secrets.FISH_API_KEY_2 }}
+          WHISPER: small
+        run: python3 -u tools/voz/frases_9_13_0.py src out
+      - name: Saldo de cada clave después de grabar (aviso, no falla)
+        if: always()
+        env:
+          CLAVE_1: ${{ secrets.FISH_API_KEY }}
+          CLAVE_2: ${{ secrets.FISH_API_KEY_2 }}
+        run: |
+          for n in 1 2; do
+            if [ "$n" = 1 ]; then K="$CLAVE_1"; else K="$CLAVE_2"; fi
+            curl -s -H "Authorization: Bearer $K" https://api.fish.audio/wallet/self/api-credit \
+              | python3 -c 'import json,sys; d=json.load(sys.stdin); print("clave '"$n"' saldo después:", {k: v for k, v in d.items() if "credit" in k.lower()} if isinstance(d, dict) else d)' \
+              || echo "clave $n saldo después: no se pudo leer"
+          done
+          echo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frases-9.13.0
+          path: out
+      - name: Publicar capri-voz-9.13.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: capri-voz-9.13.0
+        run: |
+          cp src/capri-voice-profiles.zip src/capri-voice-pc-runtime.zip out/
+          cd out
+          sha256sum capri-clips-es-MX.zip capri-clips-en-US.zip capri-voice-profiles.zip capri-voice-pc-runtime.zip > SHA256SUMS
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat packs.json informe.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+          printf 'Datos opcionales de la voz de Capri (frases 9.13.0: 18 nombres comunes regrabados con más intentos, y frases fijas nuevas que la app dice con la voz, en español e inglés). No es una versión de la app: Capri los baja sola desde Ajustes › Ajustes de voz.\n\nCada archivo se comprueba por SHA-256 (`SHA256SUMS`). Voz sin fines comerciales; úsala solo dentro de Capri.\n' > NOTAS.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" *.zip SHA256SUMS packs.json --clobber
+          else
+            gh release create "$TAG" *.zip SHA256SUMS packs.json --prerelease --target main \
+              --title "Datos de voz de Capri 9.13.0" --notes-file NOTAS.md
+          fi

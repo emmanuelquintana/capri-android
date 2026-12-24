@@ -3,10 +3,12 @@
 // el volumen"), how the phone is doing (battery, storage, memory), what you copied, a settings page ("abre el wifi"),
 // and orders chained in one sentence ("abre WhatsApp y sube el volumen"). Words only: no window, no bridge, so it runs
 // in Node too (tools/tests/phone-orders-core.test.mjs). listen.js does the phone part (pc:do, clipboard:read).
-//   askedPhone(raw):                 { what:'volume', level | delta } | { what:'status', info } | { what:'clipboard' }
-//                                    | { what:'settings', page } | null
+//   askedPhone(raw):                 { what:'volume', level | delta } | { what:'size', dir, steps | level } | { what:'status', info }
+//                                    | { what:'clipboard' } | { what:'settings', page } | null
 //   phoneLine(lang, result):         { line, face }: her line for what came back from the phone (or a miss)
 //   splitPhoneChain(text, isCommand): the 2 or 3 parts of a chained order, when every part is an order; else null
+
+import { askedSize } from './size-order-core.js'; // (1.17) «hazte más grande»: her own size (Mini…Enorme), after the volume ("sube el volumen" is never a size)
 
 // ---------- the words, as the recognizer writes them: accents and capitals folded away (Latin, Cyrillic, Vietnamese) ----------
 // (Japanese, Chinese characters and kana are kept as they are: the CJK alternatives come after each boundary group)
@@ -135,6 +137,11 @@ function volumeOf(t, count) {
   return { what: 'volume', delta: up ? size : -size };
 }
 
+function sizeOf(raw) {
+  const o = askedSize(raw);
+  return o ? { what: 'size', ...o } : null;
+}
+
 function clipboardOf(t, count) {
   if (PASTE.test(t) || DEF.test(t)) return null;
   if (count <= 9 && CLIP_NOUN.test(t)) return { what: 'clipboard' };
@@ -167,7 +174,7 @@ export function askedPhone(raw) {
   const count = t.split(' ').length;
   // "fecha y hora" is one settings page, not two orders
   if (count > 9 || CHAIN_WORD.test(t.replace(/(?:fecha|date|datum|data) (?:y|and|und|e) (?:hora|time|uhrzeit)/g, 'fecha'))) return null;
-  return volumeOf(t, count) || clipboardOf(t, count) || settingsOf(t, count) || statusOf(t, count) || null;
+  return volumeOf(t, count) || sizeOf(raw) || clipboardOf(t, count) || settingsOf(t, count) || statusOf(t, count) || null;
 }
 
 // ---------- her line for it ----------

@@ -3,7 +3,6 @@ package io.github.emmanuelquintana.capri
 import android.app.Activity
 import android.app.AlarmManager
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -139,23 +138,27 @@ object Sleep {
 
     /** Her alarm going off: the loud notification, her over the lock screen, and her awake on your screen. */
     class Ring : BroadcastReceiver() {
+        // Only ever run from Compat.ensureChannel, which calls its configure lambda on 26+ only (channel setters are Android 8 API).
+        @android.annotation.TargetApi(26)
+        private fun alarmChannel(ch: android.app.NotificationChannel, sound: android.net.Uri?) {
+            ch.setSound(sound, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+            ch.enableVibration(true)
+            ch.vibrationPattern = longArrayOf(0, 600, 400, 600, 400, 600)
+            ch.setBypassDnd(true)
+        }
+
         override fun onReceive(c: Context, intent: Intent) {
             if (!on(c)) return
             val nm = c.getSystemService(NotificationManager::class.java) ?: return
             val sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
-            if (nm.getNotificationChannel(CHANNEL) == null) {
-                nm.createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.sleep_channel), NotificationManager.IMPORTANCE_HIGH).apply {
-                    setSound(sound, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
-                    enableVibration(true)
-                    vibrationPattern = longArrayOf(0, 600, 400, 600, 400, 600)
-                    setBypassDnd(true)
-                })
+            Compat.ensureChannel(nm, CHANNEL, c.getString(R.string.sleep_channel), NotificationManager.IMPORTANCE_HIGH) {
+                alarmChannel(this, sound)
             }
             val wake = PendingIntent.getActivity(c, 72, Intent(c, WakeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val off = PendingIntent.getBroadcast(c, 73, Intent(c, Act::class.java).setAction("off"), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val later = PendingIntent.getBroadcast(c, 74, Intent(c, Act::class.java).setAction("snooze"), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val name = CapriSettings.name(c)
-            val n = Notification.Builder(c, CHANNEL)
+            val n = Compat.builder(c, CHANNEL, NotificationManager.IMPORTANCE_HIGH)
                 .setSmallIcon(R.drawable.ic_notify)
                 .setContentTitle(c.getString(R.string.sleep_ring_title))
                 .setContentText(if (name.isNotBlank()) c.getString(R.string.sleep_ring_text_name, name) else c.getString(R.string.sleep_ring_text))

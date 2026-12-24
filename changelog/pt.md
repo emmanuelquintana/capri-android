@@ -5,6 +5,24 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **Gastos e pagamentos ditos ao contrário:** «não paguei a luz» ou «não gastei 200» já não são anotados, e «não ponha…» não é confundido com «ponha…». E «corrige o último gasto para 300» muda o valor sem criar outro.
+- **Lembretes, alarmes e hábitos mais fiéis:** «lembra na sexta às 3» é aquela sexta (não hoje), «em 2 dias» funciona, «toda segunda e quinta…» não deixa palavras soltas, o alarme «de segunda a sexta» se repete, e «não fiz exercício hoje» não conta mais como feito.
+- **«Que e-mails tenho?»:** pergunte e ela diz quem escreveu e o assunto dos últimos (nunca o texto; os sensíveis só são contados). Usa os avisos que já vê com «Responder e-mails» ligado, sem novas permissões.
+- **Menos ordens mal entendidas:** «quando é minha próxima aula?» não pula mais a música, «lembra de pagar a luz» não mexe mais nas luzes da casa e «que pagamentos tenho este mês» agora responde.
+- **Texturas de verdade nos addons de Minecraft:** cada objeto, bloco e criatura sai com a sua textura em pixel art, e não com um quadrado liso. Peça uma sozinha (“faz uma textura de espada de fogo”), veja no chat e mude com “mais vermelha”, “mais escura” ou “outra versão”.
+- **Responde antes por voz:** a resposta aparece enquanto é escrita, sem esperar o final. Se uma IA está ocupada, ela passa antes para a próxima.
+- **Permissões que não ficam mudas:** se você já negou o microfone ou os avisos duas vezes, o botão «Conceder» leva aos ajustes da Capri; e as frases gravadas tentam de novo sozinhas se não havia internet no início.
+- **Escolha seu microfone:** em Ajustes › Ouvidos da Capri você vê os microfones conectados (fone, USB, Bluetooth) e escolhe um. Se ele sumir, ela usa o automático.
+- **Melhor desempenho em celulares potentes:** a Capri já não ativa o «Modo leve» por engano em celulares com muitos núcleos, e trocar o microfone nos Ajustes agora vale na hora.
+- **Busca e conta pra você:** «procura Frida Kahlo na Wikipédia» ou «pesquisa fotossíntese» e a Capri lê a resposta, com a fonte, em vez de abrir o navegador.
+- **Abra suas pastas:** «abre meus downloads», «minhas fotos» ou «meus arquivos» abre na hora, no celular e no PC.
+- **Contas e conversões na hora:** «quanto é 15% de 340», «12 vezes 8», «converte 10 milhas para quilômetros», «joga um dado» ou «cara ou coroa», sem IA e sem conexão. O resumo do dia também conta suas cobranças próximas e os hábitos que faltam.
+- **Explain this error:** with an error on screen, say "explain this error" and Capri looks at it (it asks you first) and tells you what it means and how to fix it.
+- **Find your files by date:** "find the invoice PDF from October", "yesterday's files" or "open the latest PDF I downloaded". On the PC, with the newest result or the month you say.
+- **"Why is it slow?":** ask why your computer or phone is slow and she tells you which program uses the most processor and memory, how much space is left and what to do. She closes nothing on her own: closing something asks first.
+- **Summarize your documents:** on the PC say "summarize the latest PDF I downloaded". Capri finds it in your folders, tells you first and asks your AI for the summary; the text goes out only for that.
+- **Selected text:** select text in any program and press Ctrl+Alt+T (on the phone, "Capri" in the menu when you select) to fix, translate, summarize or answer it. The text goes to your AI only when you pick an option.
+- **Example routines:** say "give me some routines" and Capri adds ready-made Study, Work and Break routines (volume and timer), so "study mode" works right away.
 - **Guias de configuração com voz:** passo a passo para IA, voz, permissões, música e conta.
 - **Ao começar, a Capri explica como colocar sua chave de IA e a da Fish (opcionais) para dar voz a ela:** passo a passo, lido em voz alta, e você pode pular.
 - **«Onde deixei…?»:** diga «guardei o passaporte na gaveta» e meses depois pergunte «onde deixei o passaporte?». Fica só no seu celular, nunca vai para uma IA nem para a sua conta, e com o bloqueio ativo ela só responde depois de você abrir o app. «O que eu guardei» mostra a lista, «esqueça onde deixei o passaporte» tira um; ela nunca guarda senhas nem números. Você também vê e edita em Meu Capri › Onde deixei minhas coisas.
@@ -50,8 +68,11 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Animações da comunidade:** nova aba «Animações» na loja da comunidade. Desenhe suas próprias tiras da Capri, envie pelo site e, depois de aprovadas, elas se somam às que ela faz. Há também novos momentos para animar: flutuar sem gravidade, dar ordens à tela, bater no vidro e um joinha ao terminar.
 - **Resume links e áudios de voz:** compartilhe ou cole o link de um artigo e a Capri abre a página no seu celular (só páginas públicas) e conta em poucas linhas do que trata; se pedir login, ela avisa. Compartilhe um áudio de voz (WhatsApp, Telegram…) e ela diz o que ele fala, sem você ouvir; usa primeiro seus ouvidos offline e sempre avisa se o áudio saiu do celular para um serviço. Se não entender o áudio, ela diz em vez de inventar.
 - **Listas por voz:** diga «adiciona leite na lista do mercado» ou «o que me falta?» e ela guarda suas listas (do mercado, de compras, pendências ou as que você criar). Marque o que já tem com um toque; se você vincular seu PC, as listas ficam iguais no celular e no PC.
+- **A Capri fala mais (você escolhe quanto):** nas configurações de voz escolha Pouco, Normal ou Muito. E quando ela dorme, durante uma chamada, escondida ou em Não perturbe, o que ela diz por conta própria não toca.
+- **A Capri avisa quando te ligam:** quando chega uma ligação ela avisa em voz alta, e você pode escolher se ela diz quem está ligando. Usa o acesso às notificações que você já deu: não pede o seu celular nem os contatos. É opcional, e você também pode mandar o aviso para o PC.
 
 - **🛠️ Correções**
+- A Capri agora se instala e funciona no Android 7 e 7.1 (antes dizia «pacote inválido»).
 - **O Spotify diz o que falha:** se o Client ID não for válido (32 letras e números) ela avisa, e se o Spotify não terminar de conectar lembra que o painel de desenvolvedores exige Premium.
 - **Sua conta poupa a cota:** salva no máximo uma vez por hora, e uma leitura que falha já não sobrescreve sua cópia na nuvem.
 

@@ -47,8 +47,11 @@
     <string name="update_downloading">ダウンロード中… %1$d %%</string>
     <string name="update_installing">Androidが表示する画面で確認してください</string>
     <string name="update_allow">カプリにアプリのインストールを許可して、戻ってからアップデートをタップしてください。</string>
-    <string name="update_failed">ここからはアップデートできませんでした。ダウンロードできるページを開きます。</string>
-    <string name="update_conflict">このバージョンは別の署名です：一度カプリをアンインストールしてから入れ直してください。その後は上書きでアップデートできます。</string>
+    <string name="update_failed">ここからはアップデートをインストールできませんでした。ページが開くので、Chromeからもう一度ダウンロードして開き、インストールしてください。</string>
+    <string name="update_conflict">ほかの署名のカプリがインストールされています（たとえば Google Play や GitHub から入れたもの）。アンインストールする前に、そのカプリを開いてデータを保存してください。アカウントにログインする（設定 > 個人設定 > あなたのアカウント）か、「コピーを書き出す（ZIP）」を使います。そのあとアンインストールしてこのバージョンを入れ、「コピーを戻す」または「コピーを読み込む（ZIP）」を使ってください。スマホにしかなく、保存していないものは失われます。</string>
+    <string name="update_storage">アップデートをインストールするための空き容量が足りません。スマホの空き容量を増やしてから、もう一度お試しください。</string>
+    <string name="android7_title">Android 7のカプリ</string>
+    <string name="android7_body">Android 7で使っています。カプリは動きますが、なめらかに動くように一部の機能を軽くしています：\n• 軽量モードで自動的に描画されます（エフェクトが少なく、ぼかしなし）。設定で変更できます。\n• 「スクリーンショットを撮って」コマンドは使えません（Android 9から使えます）。\n• スマホ内で動くニューラル音声は使えません。ほかの音声を使います。</string>
     <string name="news_photo_show">写真を見る</string>
     <string name="news_photo_hide">写真を隠す</string>
     <string name="news_photo_error">写真を読み込めませんでした · タップして再試行</string>
@@ -222,6 +225,10 @@
     <string name="size_m">普通</string>
     <string name="size_l">大</string>
     <string name="size_xl">特大</string>
+    <string name="ob_size_line">画面の中の私は、どれくらいの大きさがいい？</string>
+    <string name="ob_size_how">サイズを選ぶと、ここでそのサイズの私が見られます。あとから設定 › サイズで変えられます。</string>
+    <string name="size_pick_hint">画面のプレビュー：この大きさで Capri が表示されます。</string>
+    <string name="size_pick_now">現在：%1$s</string>
     <string name="community_title">コミュニティに参加</string>
     <string name="community_how">カプリのニュースを誰より早く、アイデア、バグ報告、そして同じくスマホにカプリがいる仲間。Discordに来て、TikTokもフォローしてね。</string>
     <string name="community_discord">Discordに参加</string>
@@ -592,6 +599,11 @@
     <string name="cv_mode_custom">カスタム</string>
     <string name="cv_volume">フレーズの音量</string>
     <string name="cv_speed">フレーズの速さ</string>
+    <string name="cv_talk">Capriの話す量</string>
+    <string name="cv_talk_how">少なめ：録音したフレーズを少なく、間を長くします。ふつう：以前より少し多め。多め：よく話します。自分から話す言葉は、寝ている時、通話中、隠れている時、おやすみモード中は鳴りません。</string>
+    <string name="cv_talk_low">少なめ</string>
+    <string name="cv_talk_normal">ふつう</string>
+    <string name="cv_talk_high">多め</string>
     <string name="cv_vol_low">小</string>
     <string name="cv_vol_mid">中</string>
     <string name="cv_vol_high">大</string>
@@ -1342,6 +1354,18 @@
     <string name="vault_err_empty">このスマホには保存するキーがありません。</string>
     <string name="mail_alerts">メール通知</string>
     <string name="mail_alerts_how">Gmailなどのメールアプリから、重要そうなメール（緊急、支払い、コード、期限、予定）をCapriが知らせます。スマホの通知の送信者と件名だけを見ます。Googleへのログインは不要で、何も送信せず、メールの返信や送信は一切しません。オンにするまでオフです。</string>
+    <string name="call_who">%sだよ。</string>
+    <string name="call_incoming_1">電話がかかってきてるよ、choom。</string>
+    <string name="call_incoming_2">ねえ、電話が来たよ。</string>
+    <string name="call_incoming_3">電話が鳴ってるよ。出る？</string>
+    <string name="call_incoming_4">着信だよ。</string>
+    <string name="call_alert">電話がかかってきたら知らせる</string>
+    <string name="call_alert_how">電話がかかってくると、Capriが声で知らせます。すでに許可した通知へのアクセスを使うだけで、電話や連絡先は使いません。おやすみモード、寝ている時、集中モード、隠れている時は鳴りません。</string>
+    <string name="call_name">かけてきた人の名前を言う</string>
+    <string name="call_name_how">名前は通話アプリに表示されるものです。ロック画面で隠れている場合や数字だけの場合は言いません。</string>
+    <string name="call_pc">PCにも知らせる</string>
+    <string name="call_pc_how">任意：すでにあるリンクで、着信中であることをPCに送ります。電話の外に出ます。</string>
+    <string name="call_need_access">これには上のお知らせへのアクセスが必要です。</string>
     <string name="mail_alert_who">%1$sから重要なメールです。</string>
     <string name="mail_alert_full">%1$sから重要なメール：%2$s</string>
     <string name="mail_reply_title">メールに返信</string>
@@ -1445,4 +1469,11 @@
     <string name="selftest_some_one">確認することが1つあるよ。</string>
     <string name="selftest_r_mic_busy">ほかのものがマイクを使ってるよ（通話、車、曲）：少ししてからもう一度ね。</string>
     <string name="selftest_r_mic_perm">マイクの許可がないよ：スマホの設定で許可してね。</string>
+    <string name="chat_call_btn">Capriに電話</string>
+    <string name="chat_call_hang">切る</string>
+    <string name="chat_in_call">通話中</string>
+    <string name="chat_call_voice_on">通話のために声をオンにしたよ。</string>
+    <string name="chat_call_starting">通話のためにCapriを起動中…</string>
+    <string name="chat_hide_title">チャットにCapriを出さない</string>
+    <string name="chat_hide_how">チャットを使っている間、彼女は画面に出ません（入力欄の横に座ることも、全画面になることもありません）。返事は文字で、声がオンなら声でも返します。チャット以外はいつも通りです。</string>
 </resources>

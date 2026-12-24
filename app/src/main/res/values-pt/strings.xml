@@ -47,8 +47,11 @@
     <string name="update_downloading">Baixando… %1$d %%</string>
     <string name="update_installing">Confirme na tela que o Android mostrar</string>
     <string name="update_allow">Permita que a Capri instale apps, depois volte e toque em Atualizar.</string>
-    <string name="update_failed">A atualização não funcionou daqui: a página dela abre para você baixar.</string>
-    <string name="update_conflict">Esta versão foi assinada de outro jeito: desinstale a Capri uma vez e instale de novo. Depois disso, as atualizações instalam por cima.</string>
+    <string name="update_failed">A atualização não pôde ser instalada daqui. A página dela abre: baixe de novo pelo Chrome e abra o arquivo para instalar.</string>
+    <string name="update_conflict">Há outra versão da Capri instalada, com outra assinatura (por exemplo, da Google Play ou do GitHub). Antes de desinstalá-la, abra essa Capri e salve seus dados: entre na sua conta (Ajustes > Ajustes pessoais > Sua conta) ou use «Exportar cópia (ZIP)». Depois, desinstale-a, instale esta e use «Trazer minha cópia» ou «Importar cópia (ZIP)». O que só está no celular e você não salvou, se perde.</string>
+    <string name="update_storage">Não há espaço livre suficiente para instalar a atualização: libere um pouco de espaço no celular e tente de novo.</string>
+    <string name="android7_title">Capri no Android 7</string>
+    <string name="android7_body">Você está no Android 7: a Capri funciona, mas algumas coisas ficam mais simples para ela ficar fluida:\n• Ela se desenha sozinha no modo leve (menos efeitos e sem desfoque), a não ser que você mude em Ajustes.\n• O comando «tira uma captura de tela» não está disponível (começa no Android 9).\n• A voz neural que roda no celular não está disponível; ela usa suas outras vozes.</string>
     <string name="news_photo_show">Ver foto</string>
     <string name="news_photo_hide">Ocultar foto</string>
     <string name="news_photo_error">Não foi possível carregar a foto · toque para tentar de novo</string>
@@ -224,6 +227,10 @@
     <string name="size_m">Normal</string>
     <string name="size_l">Grande</string>
     <string name="size_xl">Enorme</string>
+    <string name="ob_size_line">Que tamanho você quer que eu tenha na sua tela?</string>
+    <string name="ob_size_how">Escolha um tamanho e você me verá nesse tamanho aqui mesmo. Você pode mudar depois em Configurações › Tamanho.</string>
+    <string name="size_pick_hint">Prévia da sua tela: é assim que a Capri ficará de tamanho.</string>
+    <string name="size_pick_now">Agora: %1$s</string>
     <string name="community_title">Entre na comunidade</string>
     <string name="community_how">Novidades da Capri antes de todo mundo, ideias, bugs e gente que também tem ela no celular. Vem pro Discord e me segue no TikTok.</string>
     <string name="community_discord">Entrar no Discord</string>
@@ -607,6 +614,11 @@
     <string name="cv_mode_custom">Personalizado</string>
     <string name="cv_volume">Volume das frases</string>
     <string name="cv_speed">Velocidade das frases</string>
+    <string name="cv_talk">Quanto a Capri fala</string>
+    <string name="cv_talk_how">Pouco: ela diz as frases gravadas com menos frequência. Normal: um pouco mais que antes. Muito: com mais frequência. O que ela diz por conta própria não toca quando dorme, durante uma chamada, escondida ou em Não perturbe.</string>
+    <string name="cv_talk_low">Pouco</string>
+    <string name="cv_talk_normal">Normal</string>
+    <string name="cv_talk_high">Muito</string>
     <string name="cv_vol_low">Baixo</string>
     <string name="cv_vol_mid">Médio</string>
     <string name="cv_vol_high">Alto</string>
@@ -1357,6 +1369,18 @@
     <string name="vault_err_empty">Este celular não tem chaves para salvar.</string>
     <string name="mail_alerts">Avisos de e-mail</string>
     <string name="mail_alerts_how">A Capri avisa sobre e-mails que parecem importantes (urgentes, pagamentos, códigos, prazos, compromissos), do Gmail e de outros apps. Ela só olha o remetente e o assunto da notificação no seu celular: sem login no Google, nada é enviado e ela nunca responde nem envia e-mails. Desligado até você ligar.</string>
+    <string name="call_who">É %s.</string>
+    <string name="call_incoming_1">Tem uma ligação chegando, choom.</string>
+    <string name="call_incoming_2">Ei, acabou de chegar uma ligação.</string>
+    <string name="call_incoming_3">Seu telefone está tocando. Vai atender?</string>
+    <string name="call_incoming_4">Ligação recebida.</string>
+    <string name="call_alert">Avisar quando te ligarem</string>
+    <string name="call_alert_how">A Capri avisa em voz alta quando chega uma ligação. Usa o acesso às notificações que você já deu, não o telefone nem os contatos. Nunca toca em Não perturbe, enquanto ela dorme, em foco ou quando ela está escondida.</string>
+    <string name="call_name">Dizer quem está ligando</string>
+    <string name="call_name_how">O nome é o que o seu app de ligações mostra. Se a tela de bloqueio o oculta, ou se é só um número, ela não diz.</string>
+    <string name="call_pc">Avisar também no PC</string>
+    <string name="call_pc_how">Opcional: envia ao PC, pelo vínculo que você já tem, que uma ligação está tocando. Isso sai do celular.</string>
+    <string name="call_need_access">Isto precisa do acesso às notificações acima.</string>
     <string name="mail_alert_who">E-mail importante de %1$s.</string>
     <string name="mail_alert_full">E-mail importante de %1$s: %2$s</string>
     <string name="mail_reply_title">Responder e-mails</string>
@@ -1460,4 +1484,11 @@
     <string name="selftest_some_one">1 coisa para conferir.</string>
     <string name="selftest_r_mic_busy">outra coisa está com o microfone (uma chamada, o carro ou uma música): tente de novo em um instante.</string>
     <string name="selftest_r_mic_perm">falta a permissão do microfone: dê nos Ajustes do telefone.</string>
+    <string name="chat_call_btn">Ligar para a Capri</string>
+    <string name="chat_call_hang">Desligar</string>
+    <string name="chat_in_call">Em chamada</string>
+    <string name="chat_call_voice_on">Liguei a voz dela para a chamada.</string>
+    <string name="chat_call_starting">Ligando a Capri para a chamada…</string>
+    <string name="chat_hide_title">Sem a Capri no chat</string>
+    <string name="chat_hide_how">Enquanto você usa o chat, ela não aparece na tela (nem sentada ao lado da caixa de texto, nem em tela cheia). Ela responde por escrito, e em voz alta se a voz dela estiver ativada. Fora do chat, tudo igual.</string>
 </resources>

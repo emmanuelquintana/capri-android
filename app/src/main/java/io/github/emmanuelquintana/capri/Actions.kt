@@ -68,10 +68,13 @@ class Actions(private val context: Context, private val store: Store) {
                 val h = req.optInt("hour", -1)
                 val m = req.optInt("minute", -1)
                 if (h !in 0..23 || m !in 0..59) return false
+                // (1.17 audit) «de lunes a viernes» / «todos los días»: 0 = domingo … 6 = sábado → Calendar.SUNDAY (1) … SATURDAY (7)
+                val days = req.optJSONArray("days")?.let { a -> ArrayList<Int>().apply { for (i in 0 until a.length()) { val d = a.optInt(i, -1); if (d in 0..6) add(d + 1) } } }
                 Intent(android.provider.AlarmClock.ACTION_SET_ALARM)
                     .putExtra(android.provider.AlarmClock.EXTRA_HOUR, h)
                     .putExtra(android.provider.AlarmClock.EXTRA_MINUTES, m)
                     .putExtra(android.provider.AlarmClock.EXTRA_MESSAGE, "Capri")
+                    .apply { if (!days.isNullOrEmpty()) putIntegerArrayListExtra(android.provider.AlarmClock.EXTRA_DAYS, days) }
             }
             "timer" -> {
                 val sec = req.optInt("seconds", 0)
@@ -474,6 +477,16 @@ class Actions(private val context: Context, private val store: Store) {
             val audio = context.getSystemService(AudioManager::class.java)!!
             audio.ringerMode = if (req.optString("mode") == "vibrate") AudioManager.RINGER_MODE_VIBRATE else AudioManager.RINGER_MODE_NORMAL
             true
+        }.getOrDefault(false)
+        // (1.17.0) "abre mis descargas / mis fotos / mis archivos": the phone's own apps for them (no storage permission needed)
+        "folder" -> runCatching {
+            val intent = when (req.optString("name")) {
+                "downloads" -> Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS)
+                "pictures" -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_GALLERY)
+                "documents" -> Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE)
+                else -> null
+            }
+            if (intent == null) false else { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true }
         }.getOrDefault(false)
         // no snipping tool, no windows to sweep aside or arrange, no theme or power switch for an app
         "snip", "tidy", "theme", "power" -> false

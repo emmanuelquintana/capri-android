@@ -7,6 +7,8 @@ import {
   MAX_ROUTINES, MAX_STEPS, MAX_NAME,
 } from './routines-core.js';
 
+import { TEMPLATES_ASK, templatesFor, say as templateSay } from './routine-templates-core.js'; // (1.17.0) «ponme rutinas de ejemplo»
+
 export const KEY = 'capri.routines';
 
 /** The routines kept: [{ id, name, steps[], at }] (cleaned, at most MAX_ROUTINES). */
@@ -122,6 +124,19 @@ export function routines({ lang, run, knows, openPage }) {
       if (pending) {
         const answered = answerPending(text);
         if (answered) return answered;
+      }
+      // (1.17.0) «ponme rutinas de ejemplo»: study, work and rest, ready to use (only her instant orders)
+      if (TEMPLATES_ASK.test(text) && text.split(/\s+/).length <= 8) {
+        const have = loadRoutines();
+        const made = [];
+        for (const tpl of templatesFor(lang())) {
+          if (have.some((r) => nameKey(r.name) === nameKey(tpl.name)) || have.length + made.length >= MAX_ROUTINES) continue;
+          made.push({ id: `r${Date.now().toString(36)}${made.length}`, name: tpl.name, steps: tpl.steps, at: Date.now() });
+        }
+        const S = templateSay(lang());
+        if (!made.length) return { line: S.none, face: 'smug' };
+        saveRoutines([...have, ...made]);
+        return { line: S.done.replace('{n}', String(made.length)).replace('{names}', made.map((r) => r.name).join(', ')), face: 'laugh' };
       }
       const manage = parseManage(text, { running: Boolean(running) });
       if (manage) {

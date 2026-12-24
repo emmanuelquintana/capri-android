@@ -5,7 +5,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
-import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Bundle
@@ -68,6 +67,7 @@ class PageActivity : Activity() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
 
                 // its page crashed or was killed for memory: this screen closes, not the whole app
+                @android.annotation.TargetApi(26) // Android only calls this on 26+ (RenderProcessGoneDetail is an Android 8 class)
                 override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
                     Diag.add("W", "$page: page gone (crash: ${detail.didCrash()})")
                     if (web === view) web = null
@@ -153,7 +153,7 @@ class PageActivity : Activity() {
 
     // ---- (1.16.2, Tu recap) her recorded phrases, played here on the UI thread (a player per phrase, as the app's voice)
     private var recapPhrase: CapriVoiceClipPlayer? = null
-    private var recapFocus: AudioFocusRequest? = null
+    private var recapFocus: Compat.Focus? = null
     private var phraseSounding = false // her phrase is being said: the recap's music goes lower meanwhile
     // (1.16.3) your name, said right after her phrase (the intro's order): it waits for the phrase's end, 15 s at most
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -234,21 +234,19 @@ class PageActivity : Activity() {
     private fun recapTakeFocus() {
         val audio = getSystemService(AudioManager::class.java) ?: return
         recapDropFocus()
-        val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
-            .setOnAudioFocusChangeListener({ change ->
+        val req = Compat.Focus(audio, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK,
+            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(), Handler(Looper.getMainLooper()), AudioManager.OnAudioFocusChangeListener { change ->
                 if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) recapStopPhrase()
-            }, Handler(Looper.getMainLooper()))
-            .build()
+            })
         recapFocus = req
-        audio.requestAudioFocus(req)
+        req.request()
     }
 
     private fun recapDropFocus() {
         val req = recapFocus ?: return
         recapFocus = null
-        getSystemService(AudioManager::class.java)?.abandonAudioFocusRequest(req)
+        req.abandon()
     }
 
     // ---- (1.16.2, Tu recap) the music under the slides: assets android/recap-bed.m4a, looping, lower while she talks.
