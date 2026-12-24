@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob_done_ai">Set up my own AI or key</string>
+    <string name="ob_try">Try something now</string>
+    <string name="ob_try1">What can you do?</string>
+    <string name="ob_try2">Remind me in 10 minutes</string>
+    <string name="ob_try3">Tell me a joke</string>
+</resources>

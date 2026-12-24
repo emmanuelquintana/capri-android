@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob_done_ai">自分のAIかキーを設定</string>
+    <string name="ob_try">今すぐ試してみる</string>
+    <string name="ob_try1">何ができる？</string>
+    <string name="ob_try2">10分後にリマインドして</string>
+    <string name="ob_try3">冗談を言って</string>
+</resources>
