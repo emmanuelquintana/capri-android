@@ -209,7 +209,7 @@ class OnboardingActivity : Activity() {
         row.addView(words, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         page.addView(row)
         ui.glitchIn(row)
-        ui.type(said, line)
+        typeReserved(said, line)
         if (quote != null) {
             val q = ui.text(quote, 15f, Hud.PAPER_2, ui.body).apply {
                 setLineSpacing(0f, 1.2f)
@@ -219,6 +219,30 @@ class OnboardingActivity : Activity() {
             page.addView(q, ui.block(16))
             ui.glitchIn(q, 250)
         }
+    }
+
+    /**
+     * (1.17) Her line typed out, with its whole height kept from the first letter: the rest is drawn transparent, so the
+     * title never grows (or reads cut: «¿Cómo quieres que te») while it is still being typed, in any language.
+     */
+    private fun typeReserved(view: TextView, line: String) {
+        view.tag = line
+        var i = 0
+        fun paint() {
+            val sp = android.text.SpannableString(line)
+            if (i < line.length) sp.setSpan(android.text.style.ForegroundColorSpan(android.graphics.Color.TRANSPARENT), i, line.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            view.text = sp
+        }
+        paint()
+        val tick = object : Runnable {
+            override fun run() {
+                if (view.tag !== line || isFinishing) return
+                i = minOf(line.length, i + 1)
+                paint()
+                if (i < line.length) view.postDelayed(this, 22L)
+            }
+        }
+        view.postDelayed(tick, 22L)
     }
 
     /** The cyan rule down the left of her quotes. */
