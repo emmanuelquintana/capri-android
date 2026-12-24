@@ -52,9 +52,30 @@ final class ChatViewModel: ObservableObject {
         center.onUndone = { [weak self] id, text, _ in
             self?.receiveUndone(id: id, text: text)
         }
-        if pendingId == nil {
+        // (debug de capturas) Con «-capriShots» solo se muestra la conversación de ejemplo, en memoria.
+        if Self.shotSeed {
+            if messages.isEmpty { seedForShots() }
+        } else if pendingId == nil {
             messages = Self.messagesFromLog()
         }
+    }
+
+    /// (debug de capturas) Solo con el argumento «-capriShots» (UI test ShotsTests y el CI ios-shots).
+    static var shotSeed: Bool { CommandLine.arguments.contains("-capriShots") }
+
+    /// (debug de capturas) Una conversación de ejemplo solo en memoria: no lee ni escribe chatlog.json ni pide nada a la página.
+    /// Termina con el globo de espera de una respuesta que no llega nunca (no hay plazo ni petición).
+    private func seedForShots() {
+        messages = [
+            ChatMessage(role: "user", content: "Gasté 120 en comida"),
+            ChatMessage(role: "assistant", content: "Listo, anoté 120 en comida."),
+            ChatMessage(role: "user", content: "¿Cuánto llevo en comida este mes?"),
+            ChatMessage(role: "assistant", content: ""),
+        ]
+        undo = (label: "Deshacer", id: "shot")
+        pendingId = "shot"
+        placeholderIndex = messages.count - 1
+        isStreaming = true
     }
 
     /// Lo que oyó el oído neuronal («Capri, …»): se manda como si lo hubieras escrito. Vacío = solo dijo su nombre.
