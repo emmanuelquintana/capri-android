@@ -149,6 +149,16 @@ await check('held just as one of her drawings comes in: her menu', async (p) => 
   await page.evaluate(() => document.querySelector('.capri-pose').classList.remove('is-in')); // (as it is on its first frame)
   await hold(p.legs);
 }, (g) => g.menu);
+for (const by of ['head', 'legs']) {
+  await check(`dragged by the ${by} as one of her drawings begins under the finger`, async (p) => {
+    const [x, y] = p[by];
+    await send('touchStart', [x, y]);
+    await inPose('music');
+    for (let i = 1; i <= 10; i++) { await send('touchMove', [x + i * 10, y - i * 20]); await wait(16); }
+    await send('touchEnd');
+    await wait(300);
+  }, (g) => g.grabs === 1 && !g.menu && Math.abs(g.pos.x - 200) > 50);
+}
 await check('petted in one of her drawings', async (p) => { await inPose(); await rub(p.head); }, (g) => g.pets === 1 && !g.grabs);
 await check('two fingers: petted', (p) => rub(p.head, { two: true }), (g) => g.pets === 1 && !g.grabs);
 await check('two taps: petted', async (p) => { await tap(p.head); await wait(140); await tap(p.head); await wait(2400); }, (g) => g.pets === 1);

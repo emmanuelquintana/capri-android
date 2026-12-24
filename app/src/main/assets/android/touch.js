@@ -364,7 +364,7 @@ export class Touch {
     clearTimeout(this.lateTimer);
     this.unring();
     window.dev?.petting?.end(); // (from two taps a moment ago)
-    if (d.pose) this.outOfPose(d);
+    if (d.pose || window.dev?.poses?.active) this.outOfPose(d); // (or one that began with the finger already on her)
     else if (d.onHer) this.under(d);
     this.mouse('mousedown', d.at.x, d.at.y, d.target, 1);
   }
