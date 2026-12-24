@@ -136,6 +136,9 @@ class HostBridge(private val service: CapriService) {
         }.isSuccess
         "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "places" || it == "habits" || it == "lists" || it == "bills" || it == "calendar") PageActivity.open(service, it) }
         // (1.11.0) her sleep mode (Sleep.kt): "Capri, modo sueño / despiértame a las 7", and its state
+        // (1.17 audit) whether Android lets her ring a reminder on the exact minute («Alarmas y recordatorios»), and the screen to turn it on
+        "alarm:exact" -> Sleep.exact(service)
+        "alarm:askExact" -> { Sleep.askExact(service); true }
         "sleep:start" -> Sleep.start(service, obj(args).optLong("alarm", 0L)).let { true }
         "sleep:stop" -> Sleep.stop(service) ?: JSONObject.NULL
         "sleep:state" -> JSONObject().put("on", Sleep.on(service)).put("start", Sleep.startedAt(service)).put("alarm", Sleep.alarmAt(service)).put("times", Sleep.wakes(service).length())

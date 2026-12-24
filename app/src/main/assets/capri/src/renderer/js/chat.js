@@ -794,8 +794,9 @@ export class Chat {
       this.waitingWhen = null;
       const r = this.reminders.add(asked.at, asked.text, { ...(asked.rep ? { rep: asked.rep } : {}), ...(asked.insist ? { insist: asked.insist } : {}) }); // set before her answer is asked for: she knows
       const tr = this.brain.t.remind;
-      if (r.rep || r.insist) return { line: setLine(r, this.brain.lang, (ms) => clock(ms, this.brain.lang)), face: 'smug', reminder: r.id }; // (1.17)
-      return { line: fmt(r.text ? tr.set : tr.setBare, { time: clock(r.at, this.brain.lang), text: r.text }), face: 'smug', reminder: r.id };
+      const late = await this.exactNotice(r.at); // (1.17 audit) Android with «Alarmas y recordatorios» off: once, she says it may come a few minutes late, and offers the setting
+      if (r.rep || r.insist) return { line: setLine(r, this.brain.lang, (ms) => clock(ms, this.brain.lang)) + late, face: 'smug', reminder: r.id }; // (1.17)
+      return { line: fmt(r.text ? tr.set : tr.setBare, { time: clock(r.at, this.brain.lang), text: r.text }) + late, face: 'smug', reminder: r.id };
     }
     if (asked.kind === 'name') {
       custom.userName = asked.name; // her answer, being written now, already knows it
@@ -1122,6 +1123,22 @@ export class Chat {
 
   // Something of hers that can't wait (a reminder), said right in the chat, with its buttons.
   // False if she's in the middle of an answer.
+  /** (1.17 audit) Only on Android, only when the phone does not let her ring on the exact minute, and only the first time: the sentence for the end of her answer ('' when nothing is said). «No» keeps the reminder and she never asks again. */
+  async exactNotice(at) {
+    try {
+      if (!this.host.exactAlarm || at - Date.now() < 2 * 60 * 1000 || localStorage.getItem('capri.exactAsked')) return '';
+      if (await this.host.exactAlarm()) return '';
+      localStorage.setItem('capri.exactAsked', '1');
+      const tr = this.brain.t.remind;
+      if (!tr.exactLate) return '';
+      this.panel?.setActions?.([{ id: 'yes', label: tr.exactOpen, primary: true }, { id: 'no', label: tr.exactSkip }], async (choice) => {
+        this.panel.setActions([]);
+        if (choice === 'yes') await this.host.exactOpen?.();
+      });
+      return ` ${tr.exactLate}`;
+    } catch { return ''; }
+  }
+
   interject(line, actions, onAction) {
     if (!this.open || this.turn) return false;
     this.panel.setFace('look');
