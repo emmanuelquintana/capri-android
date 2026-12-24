@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **«Annulla» dopo ogni azione:** se ha capito male una spesa, una lista, un promemoria, un pagamento fisso, un’abitudine o un impegno, di’ «annulla» o tocca il pulsante che appare, e l’ultima cosa torna com’era. Quello che non si può annullare (un’e-mail, un messaggio o una chiamata già inviati) te lo dice.
 - **Spese e pagamenti detti al contrario:** «non ho pagato l’affitto» o «non ho speso 200» non vengono più registrati, e «non mettere…» non è più scambiato per «metti…». E «correggi l’ultima spesa a 300» cambia l’importo senza crearne un’altra.
 - **Promemoria, sveglie e abitudini più fedeli:** «ricordami venerdì alle 3» è quel venerdì (non oggi), «tra 2 giorni» funziona, la sveglia «nei giorni feriali» si ripete, e «oggi non ho fatto sport» non conta più come fatto.
 - **«Che mail ho?»:** chiedilo e ti dice chi ha scritto e l'oggetto delle ultime (mai il testo; quelle sensibili vengono solo contate). Usa gli avvisi che già vede con «Rispondi alle mail» attivo, senza nuovi permessi.

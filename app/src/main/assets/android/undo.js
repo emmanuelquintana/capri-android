@@ -23,7 +23,7 @@ const parseList = (raw) => {
 /**
  * lang: a function (or a string) with her language; storage: localStorage; getReminders(): the reminders object (its list, sync, save,
  * remove); restore: { [storeId](raw) } writes a store back through its module (so the screen and the phone see it), and after() runs
- * once after a restore. now(): the clock. Returns { begin, end, ask, takeFresh, final, clear, undoNow }.
+ * once after a restore. now(): the clock. Returns { begin, end, ask, takeFresh, final, clear, undoNow, undoById }.
  */
 export function createUndo({
   lang, storage = globalThis.localStorage, getReminders = () => globalThis.window?.dev?.chat?.reminders ?? null,
@@ -118,6 +118,19 @@ export function createUndo({
     return { line: undoneLine(L(), entry.kind), face: 'smug' };
   }
 
+  /**
+   * (1.17) The native Chat tab's «Deshacer» button: undoes the change only when it is the top of the stack and its id is `id`.
+   * Returns { line, face } (the same as undoNow), or null when the id is not the top change (nothing is restored then).
+   */
+  function undoById(id) {
+    try {
+      const top = stack.top();
+      if (!top || String(top.id) !== String(id)) return null;
+      const r = undoNow() || {};
+      return { line: String(r.line || ''), face: r.face || 'aside' };
+    } catch { return null; }
+  }
+
   /** What she does for a sentence: { line, face, private: true } for «deshacer», otherwise null. */
   function ask(text) {
     let said = false;
@@ -171,5 +184,5 @@ export function createUndo({
     fresh = null;
   }
 
-  return { begin, end, ask, takeFresh, final, clear, undoNow };
+  return { begin, end, ask, takeFresh, final, clear, undoNow, undoById };
 }

@@ -249,3 +249,43 @@ test('mail, message and call: one guarded line each at the success point', () =>
   assert.match(read('phone-act.js'), /undo\?\.final\?\.\('message'\)/);
   assert.match(read('listen.js'), /undo\?\.final\?\.\('call'\)/);
 });
+test('undoById (1.17, the native Chat tab button): the top change is undone by its id; an older or other id restores nothing', () => {
+  mem.clear();
+  const { undo } = setup();
+  const before = mem.get('capri.expenses') ?? null;
+  change(undo, () => expenseAsk('gasté 120 en comida', 'es'));
+  const with120 = mem.get('capri.expenses');
+  change(undo, () => expenseAsk('gasté 50 en café', 'es'));
+  const withBoth = mem.get('capri.expenses');
+  const offer = undo.takeFresh();
+  assert.equal(offer.entry.id, '2');
+  // the first change is not on top: its id does nothing and the book stays as it is
+  assert.equal(undo.undoById('1'), null);
+  assert.equal(mem.get('capri.expenses'), withBoth);
+  assert.equal(undo.undoById('nope'), null);
+  assert.equal(mem.get('capri.expenses'), withBoth);
+  // the top one: undone, and she says so
+  const r = undo.undoById(offer.entry.id);
+  assert.deepEqual(r, { line: LINE('es', 'expenses'), face: 'smug' });
+  assert.equal(mem.get('capri.expenses'), with120);
+  // once taken back, the same id is no longer on top
+  assert.equal(undo.undoById('2'), null);
+  // the one before is now on top and can be taken back by its own id
+  assert.equal(undo.undoById('1').line, LINE('es', 'expenses'));
+  assert.equal(mem.get('capri.expenses') ?? null, before);
+  assert.ok(Object.keys(undo).includes('undoById'));
+});
+test('the native Chat tab undo is wired: appchat.js, the bridge, AppChat.kt and ChatTab.kt', () => {
+  const ac = read('appchat.js');
+  assert.match(ac, /undoId/);
+  assert.match(ac, /on\('app:undo'/);
+  assert.match(ac, /appchat:undone/);
+  assert.match(ac, /takeFresh\?\.\(\)/);
+  const kt = (f) => readFileSync(new URL('../../app/src/main/java/io/github/emmanuelquintana/capri/' + f, import.meta.url), 'utf8');
+  assert.match(kt('HostBridge.kt'), /"appchat:undone" -> AppChat\.undone\(obj\(args\)\)/);
+  assert.match(kt('AppChat.kt'), /undoneListener/);
+  assert.match(kt('AppChat.kt'), /"app:undo"/);
+  assert.match(kt('ChatTab.kt'), /undoneListener/);
+  assert.match(kt('ChatTab.kt'), /undoRow/);
+  assert.match(kt('MainActivity.kt'), /AppChat\.undoneListener = null/);
+});

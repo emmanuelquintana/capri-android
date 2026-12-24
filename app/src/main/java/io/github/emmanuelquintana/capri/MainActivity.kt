@@ -1037,6 +1037,7 @@ class MainActivity : Activity() {
         AppChat.listener = null
         AppChat.spokenListener = null
         AppChat.partialListener = null
+        AppChat.undoneListener = null
         Ears.voiceListener = null
         super.onDestroy()
     }

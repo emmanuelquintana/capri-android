@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.17.0
 
 - **✨ Novidades**
+- **«Desfazer» depois de cada ação:** se ela entendeu errado um gasto, uma lista, um lembrete, um pagamento fixo, um hábito ou algo da agenda, diga «desfaz isso» ou toque no botão que aparece, e a última coisa volta como estava. O que não dá para desfazer (um e-mail, mensagem ou chamada já enviados) ela te avisa.
 - **Gastos e pagamentos ditos ao contrário:** «não paguei a luz» ou «não gastei 200» já não são anotados, e «não ponha…» não é confundido com «ponha…». E «corrige o último gasto para 300» muda o valor sem criar outro.
 - **Lembretes, alarmes e hábitos mais fiéis:** «lembra na sexta às 3» é aquela sexta (não hoje), «em 2 dias» funciona, «toda segunda e quinta…» não deixa palavras soltas, o alarme «de segunda a sexta» se repete, e «não fiz exercício hoje» não conta mais como feito.
 - **«Que e-mails tenho?»:** pergunte e ela diz quem escreveu e o assunto dos últimos (nunca o texto; os sensíveis só são contados). Usa os avisos que já vê com «Responder e-mails» ligado, sem novas permissões.
