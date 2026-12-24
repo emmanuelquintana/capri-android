@@ -9,7 +9,7 @@
 - **Lee un enlace y te lo resume**, y copia al portapapeles lo que le pidas.
 - **Imágenes y archivos:** guarda y comparte lo que Capri crea desde el chat.
 - **La IA gratis contesta mucho antes** y, si una está ocupada, pasa a la siguiente; los mensajes sencillos empiezan a responderse en alrededor de un segundo.
-- **Una app más clara:** inicio nuevo, Ajustes en secciones y vista guiada nueva.
+- **Una app más clara:** un Inicio nuevo con consejos del día y la comunidad a mano.
 - **Más formas de apoyar:** Buy Me a Coffee y Patreon, además de PayPal.
 - **🛠️ Errores corregidos**
 - **Discord:** la invitación de la comunidad ya es la nueva.
