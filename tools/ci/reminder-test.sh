@@ -62,7 +62,10 @@ adb reboot
 adb wait-for-device
 until [ "$(sh getprop sys.boot_completed)" = "1" ]; do sleep 3; done
 adb root >/dev/null 2>&1; adb wait-for-device; sleep 5
-echo "reiniciado; alarmas de Capri: $(sh dumpsys alarm | grep -c "$pkg")"
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do n=$(sh dumpsys alarm | grep -c "$pkg"); [ "$n" -gt 0 ] && break; sleep 5; done
+echo "reiniciado; alarmas de Capri a los $((i*5))s: $n"
+echo "diagnóstico: $(sh dumpsys package $pkg | grep -E 'stopped=|firstInstallTime' | tr -s ' ' | tr '\n' ' ')"
+adb logcat -d | grep -E "BOOT_COMPLETED|BootReceiver|Agenda|agenda:" | head -8
 rang "PRUEBA-C-reinicio" 300 || fail=1
 
 echo "=== D) mañana, adelantando el reloj (no bloquea)"
