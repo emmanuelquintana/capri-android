@@ -66,7 +66,13 @@ for i in 1 2 3 4 5 6 7 8 9 10 11 12; do n=$(sh dumpsys alarm | grep -c "$pkg"); 
 echo "reiniciado; alarmas de Capri a los $((i*5))s: $n"
 echo "diagnóstico: $(sh dumpsys package $pkg | grep -E 'stopped=|firstInstallTime' | tr -s ' ' | tr '\n' ' ')"
 adb logcat -d | grep -E "BOOT_COMPLETED|BootReceiver|Agenda|agenda:" | head -8
-rang "PRUEBA-C-reinicio" 300 || fail=1
+if ! rang "PRUEBA-C-reinicio" 300; then
+  fail=1
+  echo "hora del teléfono: $(sh date) (epoch $(sh date +%s)); el recordatorio era para epoch $(sh grep -o '"at":[0-9]*' /dev/null 2>/dev/null)"
+  adb shell "run-as $pkg cat files/config.json" | head -c 400; echo
+  sh dumpsys alarm | grep -B1 -A4 "$pkg" | head -40
+  adb logcat -d | grep -iE "capri|agenda|Fire" | grep -viE "BootReceiver: (Copy|Check)|NotificationService" | tail -25
+fi
 
 echo "=== D) mañana, adelantando el reloj (no bloquea)"
 if [ "$(adb shell id -u | tr -d '\r')" = 0 ]; then
