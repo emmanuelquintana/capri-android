@@ -64,3 +64,9 @@ test('strokes: a finger that only goes one way never turns back', () => {
   for (let i = 1; i < 50; i++) assert.equal(s.move(i * 4, i), false);
   assert.equal(s.turns, 0);
 });
+
+test('held, but it was wide strokes heard late (a slow phone): petting', () => {
+  const f = new Finger({ x: 100, y: 100, reach: 60 });
+  f.held = true;
+  assert.equal(run(f, rub(22, 6)), 'pet');
+});

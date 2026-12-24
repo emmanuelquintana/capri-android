@@ -169,7 +169,7 @@ export class Touch {
         this.ring(this.last || p);
         send('overlay:haptic');
         this.holdTimer = setTimeout(() => {
-          if (this.drag !== d || d.started) return;
+          if (this.drag !== d || d.started || d.petting) return;
           this.unring();
           this.menu(d);
         }, MENU_MS - HOLD_MS);
@@ -218,6 +218,8 @@ export class Touch {
         if (d.finger.moving) clearTimeout(this.holdTimer);
         if (is === 'pet') {
           clearTimeout(this.lateTimer);
+          clearTimeout(this.holdTimer);
+          this.unring();
           d.petting = true;
           this.petStart(p);
         } else if (is === 'drag') {
@@ -330,7 +332,16 @@ export class Touch {
     this.unring();
     window.dev?.petting?.end(); // (from two taps a moment ago)
     if (d.pose) this.outOfPose(d);
+    else if (d.onHer) this.under(d);
     this.mouse('mousedown', d.at.x, d.at.y, d.target, 1);
+  }
+
+  // She may have moved under the finger since it came down (she breathes, sits, turns): pressed where she is now.
+  under(d) {
+    const { capri } = window.dev;
+    const at = nearest(capri, d.at.x, d.at.y) || capri.head();
+    d.at = at;
+    d.off = { x: at.x - d.x, y: at.y - d.y };
   }
 
   outOfPose(d) {

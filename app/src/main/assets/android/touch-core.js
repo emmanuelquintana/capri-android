@@ -6,6 +6,7 @@
 export const SLOP = 10; // px a finger moves before it means something (Chromium's tap stops there too)
 export const HELD_SLOP = 24; // once she's held, a thumb rolls more than that before it means to move her
 export const RUN = 12; // px one way before turning back counts as a stroke
+export const HELD_RUN = 16; // the same once she's held: more than a finger that trembles
 export const TURNS = 2; // times it turns back before it's petting
 export const FIRST_MS = 320; // one way only for this long: moving her, slowly
 export const NEXT_MS = 700; // after a stroke, this long for the next one
@@ -19,12 +20,12 @@ export class Strokes {
   }
 
   // true when this move turned back
-  move(x, y) {
+  move(x, y, least = RUN) {
     const ax = this.far.x - this.from.x, ay = this.far.y - this.from.y;
     const run = Math.hypot(ax, ay);
     const total = Math.hypot(x - this.from.x, y - this.from.y);
     const bx = x - this.far.x, by = y - this.far.y;
-    if (run >= RUN && Math.hypot(bx, by) >= RUN / 2 && ax * bx + ay * by < 0) {
+    if (run >= least && Math.hypot(bx, by) >= least / 2 && ax * bx + ay * by < 0) {
       this.from = this.far;
       this.far = { x, y };
       this.turns += 1;
@@ -51,7 +52,11 @@ export class Finger {
   move(x, y, t) {
     if (this.is) return this.is;
     const d = Math.hypot(x - this.x, y - this.y);
-    if (this.held) return d >= HELD_SLOP ? (this.is = 'drag') : null;
+    if (this.held) {
+      // (wide strokes after all: petting that her page heard late, on a slow phone)
+      if (this.strokes.move(x, y, HELD_RUN) && this.reach && this.strokes.turns > TURNS) return (this.is = 'pet');
+      return d >= (this.reach && this.strokes.turns ? this.reach : HELD_SLOP) ? (this.is = 'drag') : null;
+    }
     if (this.strokes.move(x, y)) {
       this.moving = t;
       if (this.reach && this.strokes.turns >= TURNS) return (this.is = 'pet');
