@@ -269,3 +269,4 @@ grep -aE "FATAL|AndroidRuntime|capri-js.*E |\[capri\] app chat" capri-logcat-$TA
 echo "--- todo lo que dice el sistema de Capri (proceso muerto, servicio, memoria)"
 grep -aiE "emmanuelquintana|capri|am_proc|am_kill|am_crash|Process .* has died|Force finishing|lowmemorykiller|lmkd" capri-logcat-$TAG.txt | grep -avE "RilRequest|uiautomator|Unknown permission|PackageParser|PackageManager|am_proc_bound|am_proc_start: \[0,[0-9]+,10[0-9]+,com\.(android|svox)|dexopt" | tail -120
 exit $fail
+# (relanzada sobre la candidata con el arreglo de SizePicker)
