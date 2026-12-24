@@ -95,12 +95,24 @@ const place = () => ev(`
   if (!legs || !capri.hit(h.x, h.y) || capri.busy || poses.active) return { not: { legs, head: capri.hit(h.x, h.y), at: h, busy: capri.busy, pose: poses.active, hidden: capri.hidden, alpha: capri.p?.alpha, dormant: capri.dormant, stowed: capri.stowed, lounge: capri.lounge, mode: capri.mode, stance: capri.stance } }; // (she was up to something)
   return { head: [h.x * k, h.y * k].map(Math.round), legs: legs.map((v) => Math.round(v * k)), k };
 `);
+// Are her touch windows where she is? Her page says where, and Android moves them after: on this emulator that can take two
+// seconds, and a finger that comes down before lands on the home screen under her, as it should. It has to happen, though.
+const PADS = `dumpsys input | grep -E "name=.*${PKG}"`;
+const covered = async (...points) => {
+  for (let i = 0; i < 30; i++) {
+    const pads = sh(`${PADS}; true`).split('\n').filter((l) => !/NOT_TOUCHABLE|NOT_VISIBLE/.test(l))
+      .map((l) => l.match(/touchableRegion=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]/)?.slice(1).map(Number)).filter(Boolean);
+    if (points.every(([x, y]) => pads.some(([l, t, rr, b]) => x > l && x < rr && y > t && y < b))) return true;
+    await wait(300);
+  }
+  return false;
+};
 const reset = async () => {
   // (only getting ready, nothing is tried yet: just after the emulator starts she can take a good while)
   for (let i = 0; i < 25; i++) {
     const at = await place();
-    if (!at.not) return at;
-    if (i % 4 === 3) console.log('     (not standing still yet)', JSON.stringify(at.not));
+    if (!at.not && await covered(at.head, at.legs)) return at;
+    if (at.not ? i % 4 === 3 : true) console.log('     (not ready yet)', JSON.stringify(at.not || 'her touch windows are not on her'));
   }
   throw new Error('she never stood still');
 };
@@ -142,14 +154,14 @@ const check = async (name, run, ok, lasts = 0) => {
     console.log('moves heard (at, made, x):', await ev('return window.__g.heard.join(" · ")'));
     console.log('began', began, '· under the finger:', await ev('return window.__g.on'));
     console.log(sh('dumpsys window | grep -E "mCurrentFocus|Not Responding|mInputMethodTarget" | head -5; logcat -d -v time | grep -E "ANR in|E/AndroidRuntime|InputDispatcher|InputReader|WindowManager" | tail -12; date +%T.%N; true'));
-    console.log('her windows:', sh(`dumpsys input | grep -E "name=.*${PKG}" | grep -oE "name='[^']*'|flags=[A-Z_| ]*|frame=[^ ]*|touchableRegion=[^ ]*|inputConfig=[A-Z_| ]*|visible=[a-z]*" | head -60; true`).replace(/\n(?!name)/g, ' '));
+    console.log('her windows:', sh(`${PADS} | grep -oE "name='[^']*'|flags=[A-Z_| ]*|frame=[^ ]*|touchableRegion=[^ ]*|inputConfig=[A-Z_| ]*|visible=[a-z]*" | head -60; true`).replace(/\n(?!name)/g, ' '));
     console.log(sh('logcat -d -v time capri:D *:S').split('\n').slice(-8).join('\n'));
   }
   console.log(`${ok(g) ? 'ok  ' : 'FAIL'} ${name}  ${JSON.stringify(g)}`);
 };
 await check('held by the head: her menu', (p) => hold(p.head), (g) => g.menu, 1300);
 await check('held by the legs: her menu', (p) => hold(p.legs), (g) => g.menu, 1300);
-await check('held while she floats: her menu', async (p) => { await ev('return window.dev.poses.play("float", { hold: 0, now: true, chat: true })'); await wait(1500); hold(p.head); }, (g) => g.menu, 1300);
+await check('held while she floats: her menu', async (p) => { await ev('return window.dev.poses.play("float", { hold: 0, now: true, chat: true })'); await wait(1500); if (!await covered(p.head)) throw new Error('no touch window on her drawing'); hold(p.head); }, (g) => g.menu, 1300);
 await check('a finger back and forth on her head: petted', (p) => rub(p.head, p.k), (g) => g.pets === 1 && !g.grabs, 1830);
 await check('dragged by the head', (p) => drag(p.head), (g) => g.grabs === 1 && g.x > 40);
 await check('dragged by the legs', (p) => drag(p.legs), (g) => g.grabs === 1 && g.x > 40);
