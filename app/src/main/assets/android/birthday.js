@@ -111,7 +111,8 @@ export function birthday({ cfg, setConfig }) {
     const line = fill(LINES[lang()].party, { name: name() });
     capri.wake?.();
     panel.say({ kind: 'done', face: 'laugh', line, hold: 9000 });
-    send('voice:say', { text: line.replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, ''), lang: LOCALES[lang()] });
+    // (1.17.x) said by voice: «Feliz cumpleaños, Ana.» from her recordings when her pack has them, else the party line as before
+    sayParty(c.userName, line);
     confetti();
     try { dev.fx?.cutin?.(...capri.cutinAt(-(capri.towardCenter?.() || 1)), { kind: 'laugh', life: 900 }); } catch {}
     const poses = dev.poses;
@@ -120,6 +121,11 @@ export function birthday({ cfg, setConfig }) {
       if (first === 'birthday' && poses.has('party')) setTimeout(() => poses.cue('party', { hold: 8000 }), 8400);
     } else capri.perform?.('victory', capri.towardCenter?.() || 1);
     void c;
+  }
+  async function sayParty(who, line) {
+    let said = false;
+    try { said = await dev.voicelines?.birthday?.(who); } catch {}
+    if (!said) send('voice:say', { text: line.replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, ''), lang: LOCALES[lang()] });
   }
   function confetti() {
     const colors = ['#fcee08', '#02f0ff', '#ff1744', '#08f467', '#8a3cff', '#ffffff'];

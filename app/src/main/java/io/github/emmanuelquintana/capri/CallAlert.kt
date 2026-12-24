@@ -36,6 +36,37 @@ internal object CallAlert {
         return t.take(40)
     }
 
+    /** Titles that come before a name, not part of it (Dr. López, Mr. Smith). Compared without the dot, in lower case. */
+    private val HONORIFICS = setOf("dr", "dra", "sr", "sra", "lic", "ing", "mr", "mrs", "ms")
+    private val NOT_NAME_CHARS = Regex("[^\\p{L}\\p{M}\\p{N}'’.\\- ]")
+
+    /**
+     * The first name in the caller's title, for her recorded name clip: the first word with letters, without emojis, symbols
+     * and honorifics ("mamá ❤" → "mamá", "Ana García Trabajo" → "Ana", "Dr. López" → "López", "+52 55 1234" → ""). When the whole
+     * title is a name clip ([isNameClip] takes the words as they are), the whole title is it ("María José", if she has that one).
+     */
+    fun firstName(title: String, isNameClip: (String) -> Boolean = { false }): String {
+        val clean = title.replace(NOT_NAME_CHARS, " ").replace(Regex("\\s+"), " ").trim()
+        if (clean.isEmpty()) return ""
+        if (isNameClip(clean)) return clean.take(40)
+        return clean.split(' ')
+            .map { it.trim('.', '-', '\'', '’') }
+            .firstOrNull { it.any { c -> c.isLetter() } && it.lowercase() !in HONORIFICS }
+            .orEmpty()
+    }
+
+    /** What she says after her call line: [word] as her recorded name ([recorded]) when she has a clip for it, else the whole
+     *  name in the phone's voice ("Es …"), as before. Null when the name must not be said at all (see [callWho]). */
+    data class NameSpeech(val word: String, val recorded: Boolean)
+
+    fun nameSpeech(title: String, secret: Boolean, isNameClip: (String) -> Boolean): NameSpeech? {
+        if (secret) return null
+        val first = firstName(title, isNameClip)
+        if (first.isNotEmpty() && isNameClip(first)) return NameSpeech(first, recorded = true)
+        val who = callWho(title, secret = false)
+        return if (who.isEmpty()) null else NameSpeech(who, recorded = false)
+    }
+
     /** The next line to say: one of [lines], never the same as [last] when there is another one. "" when there are none. */
     fun pickCallLine(lines: List<String>, last: String, random: (Int) -> Int = { n -> kotlin.random.Random.nextInt(n) }): String {
         if (lines.isEmpty()) return ""
