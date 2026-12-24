@@ -5,6 +5,11 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Nhắc nhở đúng phút:** khi ứng dụng đã đóng, thông báo vang đúng giờ bạn nói, không trễ vài phút (nếu Android cho phép «Báo thức và lời nhắc» cho Capri).
+- **Chi tiêu và thanh toán nói ngược:** «chưa trả tiền điện» hay «không tiêu 200» không còn bị ghi lại, và «đừng bật…» không bị hiểu thành «bật…». Còn «sửa khoản chi cuối thành 300» đổi số tiền mà không tạo khoản mới.
+- **Nhắc nhở, báo thức và thói quen chính xác hơn:** «nhắc tôi thứ Sáu lúc 3 giờ» là đúng thứ Sáu đó (không phải hôm nay), «sau 2 ngày» dùng được, báo thức «các ngày trong tuần» lặp lại, và «hôm nay tôi không tập» không còn tính là đã làm.
+- **«Tôi có email nào?»:** hỏi là cô ấy cho biết ai gửi và tiêu đề của các email gần nhất (không bao giờ đọc nội dung; email nhạy cảm chỉ đếm). Dùng các thông báo cô ấy đã thấy khi bật «Trả lời email», không cần quyền mới.
+- **Ít hiểu nhầm lệnh hơn:** «buổi học tiếp theo khi nào?» không còn chuyển bài, «nhắc tôi trả tiền điện» không còn đụng đèn trong nhà, và «tháng này có khoản thanh toán nào» đã trả lời được.
 - **Quyền không còn im lặng:** nếu bạn đã từ chối micro hoặc thông báo hai lần, nút «Cấp quyền» sẽ mở cài đặt của Capri; các câu ghi âm tự tải lại nếu lúc đầu không có mạng.
 - **Chọn micro của bạn:** trong Cài đặt › Đôi tai của Capri, bạn thấy các micro đang kết nối (tai nghe, USB, Bluetooth) và chọn một. Nếu nó biến mất, cô ấy dùng micro tự động.
 - **Chạy tốt hơn trên điện thoại mạnh:** Capri không còn bật nhầm «Chế độ nhẹ» trên điện thoại nhiều nhân, và đổi micro trong Cài đặt có hiệu lực ngay.

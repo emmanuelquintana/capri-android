@@ -36,8 +36,16 @@ const DAY_NAMES = [
   's[áa]bados?|saturdays?|samedis?|s[áa]bados?|суббот\\p{L}*|samstags?|sonnabends?|sabati?|thứ bảy|土曜日?',
 ];
 const DAY_RES = DAY_NAMES.map((n) => re(n));
+const DAY_ONE = DAY_NAMES.map((n) => new RegExp(`(?:(?<![\\p{L}])(?:el|este|pr[oó]ximo|next|on|this|le|am|no|nel|в|во)\\s+)?(?<![\\p{L}])(?:${n})(?![\\p{L}])`, 'iu'));
+/** (1.17 audit) «el viernes a las 3»: one weekday (not «los viernes») with the article before it: { d: 0..6, match } or null. */
+export function weekdayIn(text) {
+  const src = String(text || '');
+  for (let d = 0; d < 7; d++) { const m = DAY_ONE[d].exec(src); if (m) return { d, match: m }; }
+  return null;
+}
 // lo que hace que «el lunes» sea «todos los lunes»
-const DAYS_MARK = /(?<![\p{L}])(?:cada|todos|todas|los|every|each|chaque|tous|toutes|toda|todo|por|по|каждый|каждую|каждое|jeden|jede|ogni|mỗi)(?![\p{L}])|毎|(?:lunes|martes|mi[ée]rcoles|jueves|viernes|s[áa]bados|domingos|mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays|montags|dienstags|mittwochs|donnerstags|freitags|samstags|sonntags)(?![\p{L}])/iu;
+const DAYS_MARK_WORDS = 'cada|todos|todas|los|every|each|chaque|tous|toutes|toda|todo|por|по|каждый|каждую|каждое|jeden|jede|ogni|mỗi';
+const DAYS_MARK = /(?<![\p{L}])(?:cada|todos|todas|los|every|each|chaque|tous|toutes|toda|todo|por|по|каждый|каждую|каждое|jeden|jede|ogni|mỗi)(?![\p{L}])|毎|(?:s[áa]bados|domingos|mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays|montags|dienstags|mittwochs|donnerstags|freitags|samstags|sonntags)(?![\p{L}])/iu;
 
 const NUMW = {
   un: 1, una: 1, uno: 1, one: 1, a: 1, an: 1, une: 1, um: 1, uma: 1, один: 1, одну: 1, ein: 1, eine: 1,
@@ -127,6 +135,16 @@ export function parseExtras(text) {
       if (found.length && (DAYS_MARK.test(src) || weekly)) {
         rep = { k: 'days', days: found.map(([d]) => d).sort((a, b) => a - b) };
         for (const [, m] of found) spans.push(m);
+        // (1.17 audit) the marks («todos los», «cada», «every») and the «y» / «and» between days leave with the rest: no «cada la junta»
+        const sorted = found.map(([, m]) => m).sort((a, b) => a.index - b.index);
+        const head = src.slice(0, sorted[0].index);
+        const lead = new RegExp(`(?:(?<![\\p{L}])(?:${DAYS_MARK_WORDS})\\s+){1,3}$`, 'iu').exec(head);
+        if (lead) spans.push(Object.assign([lead[0]], { index: lead.index }));
+        for (let i = 1; i < sorted.length; i++) {
+          const gapStart = sorted[i - 1].index + sorted[i - 1][0].length;
+          const gap = src.slice(gapStart, sorted[i].index);
+          if (/^\s*(?:y|e|and|et|und|&|,|и)\s*$/iu.test(gap)) spans.push(Object.assign([gap], { index: gapStart }));
+        }
         // «y», «and», «et»… entre los días y la marca («todos los lunes y miércoles») se van con el resto del texto
       } else if (weekly) {
         rep = { k: 'weekly' }; // el día de la semana lo da la hora que dijo

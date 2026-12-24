@@ -143,6 +143,21 @@ export function mailReplyMode({ lang }) {
     get active() { return phase !== 'off'; },
     /** «contesta ese correo»: { line, face, private, later } (the caller awaits `later`), or null when it is not an ask. */
     ask(text) {
+      if (C.wantsMailList(text)) {
+        const held = lockedLine();
+        if (held) return { line: held, face: 'aside', private: true };
+        clear();
+        return {
+          line: '…', face: 'look', private: true,
+          later: safe((async () => {
+            const s = await state();
+            if (s.supported === false) return t().nosys;
+            if (!s.on || !s.reply) return t().on;
+            if (!s.allowed) return t().noaccess;
+            return C.listLine(await call('mail:last').catch(() => []), L());
+          })()),
+        };
+      }
       if (!C.MAIL_REPLY_ASK.test(text)) return null;
       const held = lockedLine();
       if (held) return { line: held, face: 'aside', private: true };
