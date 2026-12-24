@@ -14,6 +14,8 @@ enum DoctorHandlers {
         "voice:call", "voice:dictate",
         "zen:state", "pilot:state", "sounds:list", "look:changed",
         "appchat:spoken", "pc:cpu",
+        // (1.17 candidata 11)
+        "alarm:exact", "alarm:askExact", "appchat:undone", "voice:hasName", "voice:quiet",
     ]
 
     /// El último informe de «Probar mi configuración» (selftest:result). Solo lo escribe el puente, en el hilo del puente.
@@ -61,6 +63,15 @@ func registerDoctorHandlers(_ bridge: CapriBridge) {
     bridge.register("zen:state") { _ in
         return ["on": false, "until": 0] as [String: Any]
     }
+
+    // Los avisos de iOS salen por notificación, sin el permiso de «alarma exacta» de Android: siempre «a la hora».
+    bridge.register("alarm:exact") { _ in true }
+    bridge.register("alarm:askExact") { _ in false }
+    // Lo que «Deshacer» deshizo: el chat nativo aún no lo muestra bajo la respuesta (pendiente), se acepta sin error.
+    bridge.register("appchat:undone") { _ in NSNull() }
+    // Sin clip grabado de su nombre en iPhone todavía: no saluda por nombre (la página lo salta). Y iOS no deja leer «No molestar».
+    bridge.register("voice:hasName") { _ in false }
+    bridge.register("voice:quiet") { _ in false }
 
     // Pilot existe solo en la APK de Android.
     bridge.register("pilot:state") { _ in

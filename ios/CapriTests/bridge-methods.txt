@@ -155,3 +155,8 @@ voicenote:drop
 voicenote:read
 voicenote:wav
 zen:state
+alarm:askExact
+alarm:exact
+appchat:undone
+voice:hasName
+voice:quiet
