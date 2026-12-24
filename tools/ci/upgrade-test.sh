@@ -112,3 +112,4 @@ done
 [ "${found:-0}" = 1 ] || echo "(el nombre solo sale en la bienvenida; no se exige en Ajustes)"
 exit $fail
 # (relanzada sobre la candidata con el arreglo de SizePicker)
+# (otra vez, sobre la cabeza con el chequeo corregido de Android 7)
