@@ -3,7 +3,7 @@
   "identifier": "io.github.emmanuelquintana.capri.ios",
   "subtitle": "Capri para iPhone y iPad, versiones de prueba",
   "description": "Capri para iPhone y iPad. Se instala con SideStore o AltStore usando tu propio Apple ID. Gratis, nunca a la venta (PolyForm Noncommercial 1.0.0).",
-  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/84541401154fe3c571a11983f4b2ee8eb8112eba/app/src/main/assets/capri/assets/icons/capri.png",
+  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/aa96327525a2b01b96f51fb3e234bab233a2a97e/app/src/main/assets/capri/assets/icons/capri.png",
   "website": "https://github.com/emmanuelquintana/capri-android",
   "sourceURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/ios-source/ios-source.json",
   "apps": [
@@ -20,6 +20,16 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "1.17.1",
+          "buildVersion": "15",
+          "date": "2026-12-24T19:13:08Z",
+          "localizedDescription": "Capri para iPhone y iPad, versión 1.17.1.\n- **🛠️ Errores corregidos**\n- **Activado y Desactivado en tu idioma:** los interruptores de Ajustes y de los ajustes recomendados ya salen en el idioma de la app, no siempre en español.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+          "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.17.1/Capri-iOS-Sideload.ipa",
+          "size": 60181944,
+          "sha256": "869d86afaa2601161c2eccffa82fac9861c0fa2d6ca39f186c6353bb33b700dc",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.17.0",
           "buildVersion": "14",
@@ -161,12 +171,12 @@
           "minOSVersion": "17.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/84541401154fe3c571a11983f4b2ee8eb8112eba/app/src/main/assets/capri/assets/icons/capri.png",
-      "version": "1.17.0",
-      "versionDate": "2026-12-24T17:41:18Z",
-      "versionDescription": "Capri para iPhone y iPad, versión 1.17.0.\n- **✨ Novedades**\n- **Elige tu micrófono:** en Ajustes › Voz › Oídos ves los micrófonos conectados (audífonos, Bluetooth, USB) y eliges uno. Si ya no está, usa el automático.\n- **Te sigue oyendo:** después de una llamada, de Siri, o al conectar o quitar audífonos, «Oye Capri» vuelve a escuchar sola. Y si falta el permiso del micrófono, te lo dice y te lleva a Ajustes.\n- **Voz y frases grabadas:** las frases con su voz se bajan solas en segundo plano con la actualización, y ahora son muchas más (más de mil por idioma).\n- **«Deshacer» después de cada acción:** si entendió mal un gasto, una lista, un recordatorio o algo de tu agenda, toca el botón que aparece bajo su respuesta y lo último se revierte.\n- **Guías con voz y prueba de configuración:** Capri te explica paso a paso cómo ponerle voz y tu clave de IA (opcionales), y «Capri, revísate» te dice qué te falta.\n- **Apunta tus gastos con una foto del ticket:** el ticket se lee en tu iPhone, sin mandarlo a ningún lado.\n- **Agenda y planear el día:** si le das permiso, Capri lee tu calendario para planear tu día y avisarte de tus eventos.\n- **Lee un enlace y te lo resume**, y copia al portapapeles lo que le pidas.\n- **Imágenes y archivos:** guarda y comparte lo que Capri crea desde el chat.\n- **La IA gratis contesta mucho antes** y, si una está ocupada, pasa a la siguiente; los mensajes sencillos empiezan a responderse en alrededor de un segundo.\n- **Una app más clara:** un Inicio nuevo con consejos del día y la comunidad a mano.\n- **Más formas de apoyar:** Buy Me a Coffee y Patreon, además de PayPal.\n- **🛠️ Errores corregidos**\n- **Discord:** la invitación de la comunidad ya es la nueva.\n- **Buscar actualización:** ahora siempre encuentra la versión de iPhone, aunque se publiquen varias de Android seguidas.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
-      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.17.0/Capri-iOS-Sideload.ipa",
-      "size": 60178259
+      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/aa96327525a2b01b96f51fb3e234bab233a2a97e/app/src/main/assets/capri/assets/icons/capri.png",
+      "version": "1.17.1",
+      "versionDate": "2026-12-24T19:13:08Z",
+      "versionDescription": "Capri para iPhone y iPad, versión 1.17.1.\n- **🛠️ Errores corregidos**\n- **Activado y Desactivado en tu idioma:** los interruptores de Ajustes y de los ajustes recomendados ya salen en el idioma de la app, no siempre en español.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.17.1/Capri-iOS-Sideload.ipa",
+      "size": 60181944
     }
   ],
   "news": []
