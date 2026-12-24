@@ -239,6 +239,14 @@ export class Touch {
         if (e.touches.length === 0) this.pet = null;
       }
       const d = this.drag;
+      if (d && e.type === 'touchend' && !d.started && !d.petting && !d.menu && !d.finger.moving) {
+        // a phone short of breath: the finger came down, went and left before her page heard of it moving
+        const t = e.changedTouches[0];
+        if (d.finger.move(t.clientX, t.clientY, performance.now()) === 'drag') {
+          this.grab(d);
+          this.mouse('mousemove', t.clientX + d.off.x, t.clientY + d.off.y, null, 1);
+        }
+      }
       if (d && (d.started || d.petting) && e.type === 'touchend' && [...e.touches].some((t) => t.identifier === d.id)) return; // (another finger let go, not hers)
       this.drag = null;
       clearTimeout(this.holdTimer);

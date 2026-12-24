@@ -4,6 +4,7 @@
 //   node tools/ci/touch-test.mjs app.apk
 
 import { execFileSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
 
 const PKG = 'io.github.emmanuelquintana.capri';
 const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', timeout: 90000 });
@@ -67,6 +68,7 @@ const place = () => ev(`
   capri.endAct?.(false);
   capri.setStance('stand');
   capri.fall = () => {};
+  if (!capri.__still) { capri.__still = true; const p = capri.perform.bind(capri); capri.perform = (n, ...a) => (['grabbed', 'petted'].includes(n) ? p(n, ...a) : Promise.resolve()); }
   capri.throwHer = () => capri.setStance('stand');
   capri.pos = { x: innerWidth / 2, y: innerHeight * 0.7 };
   capri.place();
@@ -94,9 +96,16 @@ const reset = async () => {
 const got = () => ev('return { ...window.__g, menu: !document.querySelector(".qmenu").hidden, x: Math.round(window.dev.capri.pos.x - innerWidth / 2) }');
 const hold = ([x, y]) => sh(`input swipe ${x} ${y} ${x} ${y} 1300`);
 const drag = ([x, y]) => sh(`input swipe ${x} ${y} ${x + 250} ${y - 300} 900`);
+// (a move per `input` command takes too long here: one script, replayed at its own pace)
 const rub = ([x, y], k) => {
-  const d = Math.round(20 * k);
-  sh([`input motionevent DOWN ${x} ${y}`, ...Array.from({ length: 12 }, (_, i) => `input motionevent MOVE ${x + (i % 2 ? -d : d)} ${y}`), `input motionevent UP ${x} ${y}`].join('; '));
+  const d = Math.round(24 * k);
+  const line = (action, t, px) => `DispatchPointer(1000,${1000 + t},${action},${px},${y},1.0,1.0,0,1.0,1.0,0,0)`;
+  const out = ['type= raw events', 'count= 1', 'speed= 1.0', 'start data >>', line(0, 0, x)];
+  for (let i = 1; i <= 60; i++) out.push(line(2, i * 30, Math.round(x + Math.sin((i / 8) * Math.PI) * d)));
+  out.push(line(1, 1830, x));
+  writeFileSync('/tmp/rub.txt', `${out.join('\n')}\n`);
+  adb('push', '/tmp/rub.txt', '/data/local/tmp/rub.txt');
+  sh('monkey -f /data/local/tmp/rub.txt 1');
 };
 
 let bad = 0;

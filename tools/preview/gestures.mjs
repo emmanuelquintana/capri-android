@@ -151,6 +151,13 @@ await check('two taps in one of her drawings: petted', async (p) => { await inPo
 await check('one tap: what she has to say', async (p) => { await tap(p.head); await wait(700); }, (g) => g.says === 1 && !g.pets && !g.menu);
 await check('dragged by the head', (p) => drag(p.head, [300, 300]), (g) => g.grabs === 1 && !g.pets && Math.abs(g.pos.x - 200) > 50);
 await check('dragged by the legs', (p) => drag(p.legs, [300, 300]), (g) => g.grabs === 1 && Math.abs(g.pos.x - 200) > 50);
+await check('dragged so fast that only the lift is heard', async (p) => page.evaluate(([x, y]) => {
+  const el = document.elementFromPoint(x, y);
+  const t = (cx, cy) => new Touch({ identifier: 7, target: el, clientX: cx, clientY: cy });
+  const go = (type, on, ch) => el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: on, changedTouches: ch }));
+  go('touchstart', [t(x, y)], [t(x, y)]);
+  go('touchend', [], [t(x + 90, y - 110)]);
+}, p.legs), (g) => g.grabs === 1 && Math.abs(g.pos.x - 200) > 50);
 await check('held and then dragged: moved, no menu', (p) => drag(p.head, [300, 300], 520), (g) => g.grabs === 1 && !g.menu);
 await check('dragged out of one of her drawings', async (p) => { await inPose(); await drag(p.head, [300, 300]); }, (g) => g.grabs === 1 && Math.abs(g.pos.x - 200) > 50);
 if (errors.length) console.log('errors:', [...new Set(errors)].join(' | '));
