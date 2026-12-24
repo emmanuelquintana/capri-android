@@ -67,6 +67,13 @@ object Hints {
     }
 
     /** Remember that the tip [id] was shown: it is never shown again, and the next one waits 20 hours. */
+    /** (1.17) A tip tied to what she is doing right now: only if it was never shown, and not right after another tip (2 min). */
+    fun moment(ctx: Context, id: String, now: Long = System.currentTimeMillis()): Boolean {
+        val prefs = ctx.getSharedPreferences("app", Context.MODE_PRIVATE)
+        if (id in (prefs.getStringSet(KEY_SEEN, emptySet()) ?: emptySet())) return false
+        return now - prefs.getLong("hintsLast", 0L) >= 2 * 60 * 1000L
+    }
+
     fun markShown(ctx: Context, id: String) {
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val seen = HashSet<String>(prefs.getStringSet(KEY_SEEN, emptySet()) ?: emptySet())

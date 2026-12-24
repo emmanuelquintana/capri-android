@@ -771,6 +771,8 @@ class MainActivity : Activity() {
         // 1.9.0 ("cuando cambio entre pestañas se traba un poco"): a short smooth slide on the GPU, and
         // the page brought up to date once it's in, not in the middle of it
         if (i == TAB_SETTINGS) (tabs[i].page as? ScrollView)?.scrollTo(0, 0)
+        // (1.17) the tip that belongs to this moment, once: her settings have the search above them
+        if (i == TAB_SETTINGS && animate && !OnboardingActivity.needed(this)) tabs[i].page.postDelayed({ if (current == TAB_SETTINGS && !isFinishing) hintOnce("search") }, 1200)
         if (i == TAB_CHAT) chat.onShow()
         if (i == TAB_MUSIC) music.onShow()
         // (1.16) the indicator goes to the tab once the labels have settled (the bar's layout); the bolt and the page come in
@@ -1404,7 +1406,7 @@ class MainActivity : Activity() {
      * (1.17) One small tip, once ever, a day apart (Hints picks it). A small card low on the screen that does not block
      * anything: it goes away by itself after 12 s, and «Entendido» or its button closes it too. Never throws.
      */
-    private fun hintOnce() {
+    private fun hintOnce(moment: String? = null) {
         if (wantsUpdate || OnboardingActivity.needed(this) || !window.decorView.hasWindowFocus()) return
         runCatching {
             val c = Hints.Ctx(
@@ -1414,7 +1416,7 @@ class MainActivity : Activity() {
                 notifyMissing = Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED,
                 searchSeen = false
             )
-            val id = Hints.next(this, c) ?: return@runCatching
+            val id = (if (moment != null) moment.takeIf { Hints.moment(this, it) } else Hints.next(this, c)) ?: return@runCatching
             Hints.markShown(this, id)
             val action = Hints.actionOf(id)
             val dialog = android.app.Dialog(this)
