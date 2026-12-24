@@ -29,7 +29,7 @@ const connect = async () => {
       const page = pages.find((p) => p.url.includes('/capri/src/renderer/'));
       if (!page) continue;
       ws = new WebSocket(page.webSocketDebuggerUrl);
-      await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
+      await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = ws.onclose = () => no(new Error('no line to her page')); setTimeout(ws.onclose, 10000); });
       app ||= pid;
       if (pid !== app) throw Object.assign(new Error('her app went down and came back'), { fatal: true });
       ws.onclose = () => { // (the line to her page, cut: what was going on, and what was asked fails)
