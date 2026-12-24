@@ -10,7 +10,7 @@ globalThis.requestAnimationFrame = (fn) => raf.push(fn);
 const ctx = new Proxy({}, { get: (t, k) => (k in t ? t[k] : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
 const canvas = { getContext: () => ctx, style: {}, width: 100, height: 100 };
 
-const { FxLayer } = await import('../../web/capri/src/renderer/js/fx.js');
+const { FxLayer } = await import('../../app/src/main/assets/capri/src/renderer/js/fx.js');
 
 test('a drawing that throws is dropped, its done() runs and the loop keeps going', () => {
   const fx = new FxLayer(canvas);
