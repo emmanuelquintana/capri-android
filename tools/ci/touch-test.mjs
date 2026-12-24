@@ -84,13 +84,15 @@ const place = () => ev(`
   const h = capri.head(), s = capri.scale, k = window.screenDpr?.() || devicePixelRatio;
   let legs = null;
   for (let d = 0; d < 40 && !legs; d += 2) for (const m of [1, -1]) if (!legs && capri.hit(capri.pos.x + m * d, capri.pos.y - 60 * s)) legs = [capri.pos.x + m * d, capri.pos.y - 60 * s];
-  if (!legs || !capri.hit(h.x, h.y) || capri.busy || poses.active) return null; // (she was up to something)
+  if (!legs || !capri.hit(h.x, h.y) || capri.busy || poses.active) return { not: { legs, head: capri.hit(h.x, h.y), at: h, busy: capri.busy, pose: poses.active, hidden: capri.hidden, alpha: capri.p?.alpha, dormant: capri.dormant, stowed: capri.stowed, lounge: capri.lounge, mode: capri.mode, stance: capri.stance } }; // (she was up to something)
   return { head: [h.x * k, h.y * k].map(Math.round), legs: legs.map((v) => Math.round(v * k)), k };
 `);
 const reset = async () => {
-  for (let i = 0; i < 10; i++) {
+  // (only getting ready, nothing is tried yet: just after the emulator starts she can take a good while)
+  for (let i = 0; i < 25; i++) {
     const at = await place();
-    if (at) return at;
+    if (!at.not) return at;
+    if (i % 4 === 3) console.log('     (not standing still yet)', JSON.stringify(at.not));
   }
   throw new Error('she never stood still');
 };
