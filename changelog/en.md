@@ -2,6 +2,13 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.17.1
+
+- **🛠 Bugs fixed**
+- **Voices no longer fail with “error 416”:** when downloading or updating her recorded phrases, the download could get stuck. Now it recovers by itself and picks up where it left off.
+- **Capri recovers if an animation fails:** if something went wrong drawing an animation or moving from one place to another, she could end up invisible or with a broken animation. Now she recovers by herself.
+- **The free AI no longer makes you wait too long:** if all its models were hanging, the chat could take forever. Now it tells you it is too busy in under a minute.
+
 ## 1.17.0
 
 - **✨ What's new**

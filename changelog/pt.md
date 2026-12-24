@@ -2,6 +2,13 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.17.1
+
+- **🛠 Erros corrigidos**
+- **As vozes não falham mais com «erro 416»:** ao baixar ou atualizar suas frases gravadas, o download podia travar. Agora ele se recupera sozinho e continua de onde parou.
+- **A Capri se recupera se uma animação falhar:** se algo desse errado ao desenhar uma animação ou ao ir de um lugar a outro, ela podia ficar invisível ou com a animação quebrada. Agora ela se recupera sozinha.
+- **A IA grátis não faz mais você esperar demais:** se todos os seus modelos estivessem travados, o chat podia demorar uma eternidade. Agora ela avisa que está ocupada em menos de um minuto.
+
 ## 1.17.0
 
 - **✨ Novidades**

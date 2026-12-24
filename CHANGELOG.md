@@ -3,6 +3,13 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.17.1
+
+- **🛠️ Errores corregidos**
+- **Las voces ya no fallan con «error 416»:** al bajar o actualizar sus frases grabadas, la descarga podía atascarse. Ahora se recupera sola y sigue donde se quedó.
+- **Capri se recupera si una animación falla:** si algo salía mal al dibujar una animación o al moverse de un lugar a otro, podía quedar invisible o con la animación rara. Ahora se recupera sola.
+- **La IA gratis ya no te hace esperar de más:** si todos sus modelos estaban colgados, el chat podía tardar muchísimo. Ahora avisa que está muy ocupada en menos de un minuto.
+
 ## 1.17.0
 
 - **✨ Novedades**
