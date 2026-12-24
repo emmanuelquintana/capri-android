@@ -14,6 +14,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 adb('install', '-r', process.argv[2]);
 sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS || true`);
 sh(`appops set ${PKG} SYSTEM_ALERT_WINDOW allow`);
+sh('settings put global hide_error_dialogs 1'); // (the home screen here stops answering now and then: Android's notice about it sits on top of her)
 sh('input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; input keyevent KEYCODE_HOME');
 sh(`am start-foreground-service -n ${PKG}/.CapriService -a capri.MENU`);
 
