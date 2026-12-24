@@ -178,6 +178,7 @@ class CapriService : Service() {
         super.onCreate()
         AudioRoutes.loadOut(this)
         Diag.init(this)
+        Perf.noteWebView(this) // (1.17) Android 7: the WebView's version and package, read once
         running = true
         current = this
         CapriVoice.keepFresh(this) // (1.17) her phrases up to date in the background, even with the app closed

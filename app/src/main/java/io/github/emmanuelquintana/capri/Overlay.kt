@@ -128,6 +128,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = request.url.host != HOST
 
             override fun onPageFinished(view: WebView, url: String) {
+                Perf.noteWebView(context) // (1.17) Android 7: the WebView's version for this log
                 bridge.log.add("I", "page loaded (WebView ${Perf.webView()}${if (Perf.lite(context)) ", modo ligero" else ""})")
             }
 

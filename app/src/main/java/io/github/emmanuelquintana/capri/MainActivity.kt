@@ -391,6 +391,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         madeIn = Lang.get(this)
         Diag.init(this)
+        Perf.noteWebView(this) // (1.17) Android 7: her WebView's version, before the card and the modes read it
         Recap.bumpDay(this) // (1.16.0) Tu recap: one more day with Capri
         Perf.autoUltraOnce(this)
         AudioRoutes.loadOut(this)
