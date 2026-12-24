@@ -44,18 +44,19 @@ object CapriVoice {
         // first syllable) and the 13 that sounded wrong recorded again, checked word by word
         // 9.2.0 (1.13.0): 100 new phrases per language on top of 9.1.0's 100 (25 + 30 of them Christmas, xmas.*): 300/302
         // 9.4.0 (1.16.0): 60 more per language: her reactions to what she sees (look.*), focus timer (focus.*) and more of the usual
+        // 9.10.0 (1.17.0): 56 more per language: call.* (incoming call), more spontaneous/company/pet/greeting/chat/task lines
         // 9.9.0 (1.17.0): fixed lines that used the phone's voice: voice commands (cmd.*), streaming mode (stream.*), sleep mode (sleepmode.*): 43 more per language
         // 9.8.0 (1.17.0): guide.* (guides, welcome, keys: 38 more per language)
         // 9.7.0 (1.17.0): setup.s1 … s6, the startup popup and the voice download phrases
         // 9.3.0 (1.15.7): 3 more per language, news.new.* («Emmanuel lanzó novedades, revísalas en la app»)
-        Pack("es-MX", "capri-clips-es-MX-private-production", "capri-clips-es-MX.zip", 8_917_933,
-            "1ec016a63e6cbfdbe97f69bc39bf201730d3f8802f748d31dee21616271c6b88", 478, "9.9.0"),
-        Pack("en-US", "capri-clips-en-US-private-production", "capri-clips-en-US.zip", 8_146_555,
-            "742476332711d133c33ade68660b0823690f56860d5c162cf54a80aa4c1d10c1", 480, "9.9.0"),
+        Pack("es-MX", "capri-clips-es-MX-private-production", "capri-clips-es-MX.zip", 9_982_481,
+            "7c01e9ac6b27cb71deec00fe85850cb9524108260ff7d5da6de4802b03cea70b", 534, "9.10.0"),
+        Pack("en-US", "capri-clips-en-US-private-production", "capri-clips-en-US.zip", 9_116_913,
+            "c4b8c182b14d916cbd27a8d0c5f592dc1f24af024b034d4bd6000837b8bf9a3e", 536, "9.10.0"),
     )
 
     /** Where her packs and profiles are downloaded from (`<CHANNEL>/<file>`): a public GitHub pre-release. */
-    const val CHANNEL = "https://github.com/emmanuelquintana/capri-android/releases/download/capri-voz-9.9.0"
+    const val CHANNEL = "https://github.com/emmanuelquintana/capri-android/releases/download/capri-voz-9.10.0"
 
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor(Threads.factory)

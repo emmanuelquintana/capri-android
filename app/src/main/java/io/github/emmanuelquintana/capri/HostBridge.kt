@@ -215,6 +215,9 @@ class HostBridge(private val service: CapriService) {
         // (1.11.8) her neural voice loaded ahead, while her AI writes the answer
         "voice:warm" -> { CapriNeural.warm(service, obj(args).optString("lang", "es-MX")); FishVoice.warm(service) }
         "voice:packs" -> CapriVoice.catalog(service)
+        // (1.17, «Capri habla más») her phone's «No molestar» is on (voicelines-core.js: she says nothing of her own then)
+        "voice:quiet" -> service.getSystemService(android.app.NotificationManager::class.java)
+            ?.let { it.currentInterruptionFilter != android.app.NotificationManager.INTERRUPTION_FILTER_ALL } ?: false
         "voice:torch" -> service.ears?.torch(if (obj(args).isNull("on")) null else obj(args).optBoolean("on")) ?: JSONObject.NULL
         "voice:off" -> Ears.setEnabled(service, false)
         // (1.17) modo llamada: «llámame» / «cuelga» start and end the live conversation (callmode.js); Ears decides if the mic is free

@@ -5,6 +5,12 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Permissions that never go silent:** if you already refused the microphone or notifications twice, the “Grant” button takes you to Capri's settings; and her recorded phrases retry on their own if there was no internet at the start.
+- **Pick your microphone:** in Settings › Capri's ears you now see the connected microphones (headset, USB, Bluetooth) and pick one. If it's gone, she uses the automatic one.
+- **Better performance on powerful phones:** Capri no longer switches on “Light mode” by mistake on phones with many cores, and changing the microphone in Settings now applies right away.
+- **Looks it up and tells you:** "look up the Eiffel Tower on Wikipedia" or "research photosynthesis" and Capri reads you the answer, with its source, instead of opening the browser.
+- **Open your folders:** "open my downloads", "my photos" or "my files" opens them right away, on the phone and the PC.
+- **Quick math and conversions:** "what is 15% of 340", "12 times 8", "convert 10 miles to kilometers", "roll a die" or "flip a coin", no AI and no connection. Your daily brief now also counts upcoming charges and open habits.
 - **Setup guides with voice:** step by step for AI, voice, permissions, music and your account.
 - **When you start, Capri explains how to add your AI key and your Fish key (both optional) to give her a voice:** step by step, read aloud, and you can skip it.
 - **“Where did I leave…?”:** tell her “I put my passport in the drawer” or “I left my keys in the blue bag” and months later ask “where did I put my passport?”. It is kept only on your phone, never sent to any AI or to your account, and while the lock is on she won’t answer until you open the app. Say “what did I put away” for the list, “forget where I put my passport” to remove one; she never saves passwords or numbers. You can also see and edit it in My Capri › Where I left things.
@@ -50,6 +56,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Community animations:** a new «Animations» tab in the community store. Draw your own Capri strips, send them from the website and, once approved, they join the ones she does. There are also new moments to animate: floating without gravity, giving orders to the screen, tapping the glass and a thumbs up when she is done.
 - **Summarize links and voice notes:** share or paste an article's link and Capri opens the page on your phone (public pages only) and tells you what it says in a few lines; if it needs a login, she says so. Share a voice note (WhatsApp, Telegram…) and she tells you what it says, without you listening; she uses your offline ears first and always tells you if the audio left the phone for a service. If she can't understand the audio, she says so instead of making it up.
 - **Voice lists:** say “add milk to the shopping list” or “what do I need?” and she keeps your lists (the grocery one, shopping, to-dos or any you make). Tick off what you have with a tap; if you pair your PC, the lists match on your phone and PC.
+- **Capri talks more (you choose how much):** in the voice settings choose Less, Normal or More. And when she is asleep, in a call, hidden or on Do not disturb, what she says on her own doesn't play.
+- **Capri tells you when someone calls:** when a call comes in she says so out loud, and you can choose whether she says who is calling. It uses the notification access you already gave: it doesn't ask for your phone or your contacts. It's optional, and you can also send the alert to your PC.
 
 - **🛠️ Bug fixes**
 - **Spotify tells you what’s wrong:** if the Client ID isn’t valid (32 letters and numbers) it says so, and if Spotify doesn’t finish connecting it reminds you its developer dashboard needs Premium.
