@@ -697,7 +697,7 @@ class OnboardingActivity : Activity() {
         if (extra.isNotEmpty()) {
             val box = ui.col().apply { visibility = View.GONE }
             for (p in extra) {
-                val (view, refresh) = Permissions.row(this, ui, p)
+                val (view, refresh) = Permissions.row(this, ui, p, softened = true)
                 box.addView(view, ui.block(12))
                 permRows.add(refresh)
             }
@@ -825,13 +825,14 @@ object Permissions {
     const val CALENDAR = 3 // (1.9.0: only from «Tú», if you want her to read your calendar)
 
     /** Its card (tag, title, why, and a GRANT plate or a mark) and how to redraw it. */
-    fun row(a: Activity, ui: Ui, p: Perm): Pair<View, () -> Unit> {
+    fun row(a: Activity, ui: Ui, p: Perm, softened: Boolean = false): Pair<View, () -> Unit> {
+        val req = p.required && !softened // (1.17) the welcome's folded ones read «opcional» even if the Permissions tab calls them required
         val card = ui.card()
         val top = ui.row()
-        val tag = ui.text(a.getString(if (p.required) R.string.perm_required else R.string.perm_optional), 10f, Hud.INK, ui.mono).apply {
+        val tag = ui.text(a.getString(if (req) R.string.perm_required else R.string.perm_optional), 10f, Hud.INK, ui.mono).apply {
             letterSpacing = 0.12f
             setPadding(ui.dpi(6), ui.dpi(2), ui.dpi(6), ui.dpi(2))
-            background = Hud.Plate(if (p.required) Hud.YELLOW else Hud.PAPER_3, 0, cut = 0f, stroke = 0f, offset = 0f)
+            background = Hud.Plate(if (req) Hud.YELLOW else Hud.PAPER_3, 0, cut = 0f, stroke = 0f, offset = 0f)
         }
         top.addView(tag)
         top.addView(View(a), LinearLayout.LayoutParams(0, 1, 1f))
@@ -847,7 +848,7 @@ object Permissions {
             val ok = p.granted()
             mark.text = if (ok) "✓ " + a.getString(R.string.main_granted) else ""
             grant.visibility = if (ok) View.GONE else View.VISIBLE
-            card.background = ui.plate(if (ok) Hud.LINE_STRONG else if (p.required) Hud.YELLOW else Hud.LINE_STRONG)
+            card.background = ui.plate(if (ok) Hud.LINE_STRONG else if (req) Hud.YELLOW else Hud.LINE_STRONG)
         }
         refresh()
         return card to refresh
