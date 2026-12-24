@@ -22,6 +22,20 @@ export function lastAsk(messages) {
 export const NOTE = /(?:\n\n|^)\(Note for you, never repeat it:[\s\S]*$/;
 const asked = (text) => text.replace(NOTE, (note) => (/"""|<<</.test(note) ? note : ''));
 
+// counting days or working out a date («¿cuántos días faltan para…?»): short, but the small quick AIs get it wrong
+const DATES = new RegExp([
+  'cu[aá]nt[oa]s\\s+(?:d[ií]as|semanas|meses|horas|a[nñ]os)', '(?:qu[eé]|cu[aá]l)\\s+(?:es\\s+la\\s+)?(?:d[ií]a|fecha)', 'cu[aá]nto\\s+(?:falta|tiempo)', 'dentro de \\d+ d[ií]as',
+  'how many\\s+(?:days|weeks|months|hours|years)', 'how long\\s+(?:until|till|since)', '(?:what|which)\\s+(?:day|date)', '(?:days|weeks|months) (?:until|till|left|between|from now)',
+  'combien de\\s+(?:jours|semaines|mois|temps|heures)', "combien d['’](?:heures|ann[eé]es)", 'quel(?:le)?\\s+(?:jour|date)',
+  'quant[oa]s\\s+(?:dias|semanas|meses|horas|anos)', 'que\\s+dia', 'quanto\\s+(?:falta|tempo)',
+  'сколько\\s+(?:осталось|дн|недел|месяц|час|лет|времени)', 'как(?:ой|ого)\\s+(?:день|дня|числ)', 'какое\\s+число',
+  '(?:bao nhiêu|mấy)\\s+(?:ngày|tuần|tháng|năm|giờ)', 'còn bao lâu', 'ngày (?:mấy|nào|bao nhiêu)', 'thứ mấy',
+  '何日|何曜日|何週間|何か月|何ヶ月|何時間|あと何|いつまで',
+  'wie\\s*viele\\s+(?:tage|wochen|monate|stunden|jahre)', 'wie lange', 'welche[rs]?\\s+(?:tag|datum|wochentag)', 'wievielte',
+  'quant[ie]\\s+(?:giorni|settimane|mesi|ore|anni)', 'che\\s+(?:giorno|data)', 'quanto\\s+manca',
+].join('|'), 'iu');
+export const asksDates = (messages) => DATES.test(asked(lastAsk(messages)));
+
 export function askWeight(messages) {
   const text = asked(lastAsk(messages).trim()).trim();
   if (!text) return LIGHT;
@@ -29,6 +43,6 @@ export function askWeight(messages) {
   const words = text.split(/\s+/).length;
   const steps = (text.match(/\?|\n\s*(?:\d+[.)]|[-*])/g) || []).length;
   if (words > 180 || text.length > 1200 || (HEAVYWORDS.test(text) && words > 8) || steps >= 4) return HEAVY;
-  if (words > 28 || THINKING.test(text) || steps >= 2) return THINK;
+  if (words > 28 || (THINKING.test(text) || DATES.test(text)) || steps >= 2) return THINK;
   return LIGHT;
 }

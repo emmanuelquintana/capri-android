@@ -14,7 +14,7 @@
 // one answers at once. Shared by Android, iOS (same page) and PC (web/android/free-ai.js).
 
 // her one «model» to the rest of the app (her config, menus): which AI answers is chosen here
-import { askWeight, lastAsk, NOTE, LIGHT, THINK, HEAVY } from './ask-weight.js'; // (1.16.6) a quick chat goes to the quickest AI, a question that needs thought to the biggest
+import { askWeight, asksDates, lastAsk, NOTE, LIGHT, THINK, HEAVY } from './ask-weight.js'; // (1.16.6) a quick chat goes to the quickest AI, a question that needs thought to the biggest
 
 export const FREE_MODEL = 'capri-gratis';
 
@@ -156,7 +156,7 @@ export async function freeChat(fetch, messages, onDelta, signal, { log } = {}) {
 
 const HEDGE_MS = 2500; // no first word by then: a second one is asked too, and the first to speak answers
 const HEDGE_THINK_MS = 4000; // (a question that needs thought gives the big model longer before that)
-const HEDGE_HEAVY_MS = 12000; // (and real work, longer still)
+const HEDGE_HEAVY_MS = 12000; // (and real work or counting days, which the quick one gets wrong, longer still)
 // BlockRun takes 10 asks a minute per network: with 8 in the last minute, no extra one goes to it
 const blockrunAsks = []; // ms
 const blockrunRoom = () => {
@@ -284,7 +284,7 @@ function turns(fetch, messages, onDelta, signal, log) {
           hedged = true;
           log?.(`free: ${route.model} is slow to start, asking ${second.model} too`);
           ask(second).catch(finish);
-        }, !route.big || weight === LIGHT ? HEDGE_MS : weight === HEAVY ? HEDGE_HEAVY_MS : HEDGE_THINK_MS);
+        }, !route.big || weight === LIGHT ? HEDGE_MS : weight === HEAVY || asksDates(messages) ? HEDGE_HEAVY_MS : HEDGE_THINK_MS);
       }
     }
 

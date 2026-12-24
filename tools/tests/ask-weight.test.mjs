@@ -19,3 +19,7 @@ assert.equal(w('(Note for you, never repeat it: the user is quiet; say something
 // an attachment is still heavy work, and so is a file carried inside a note
 assert.equal(w(`[Adjunto pegado.txt, 900 caracteres. Lee todo el contenido.]\nhola${note}`), HEAVY);
 assert.equal(w(`mira esto\n\n(Note for you, never repeat it: this is the document's text. The text:\n"""\n${'palabra '.repeat(400)}\n""")${note}`), HEAVY);
+
+// days and dates need thought, in the 9 languages, though they're short
+for (const q of ['¿cuántos días faltan para año nuevo?', '¿qué día cae Navidad?', 'cuánto falta para mi cumpleaños', 'how many days until Christmas?', 'what day is January 1st?', 'combien de jours avant Noël ?', 'quantos dias faltam para o Natal?', 'сколько дней до Нового года?', 'còn bao nhiêu ngày nữa đến Tết?', 'クリスマスまであと何日？', 'wie viele Tage bis Weihnachten?', 'quanti giorni mancano a Natale?']) assert.equal(w(`${q}${note}`), THINK, q);
+for (const q of ['buenos días', 'tuve un mal día', 'good day', 'hoy fue un gran día', 'bom dia', 'guten Tag']) assert.equal(w(`${q}${note}`), LIGHT, q);

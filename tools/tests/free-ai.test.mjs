@@ -140,3 +140,21 @@ test('the quick one hangs: asked again, not one that thinks', async (t) => {
   assert.equal(r.asks[0].aborted, true);
   assert.deepEqual(r.pieces, [`hi from ${QUICK}`]);
 });
+
+test('counting days: the big one gets 12 s, the quick one gets those wrong', async (t) => {
+  const r = await run(t, (n, model) => ({ first: model === BIG ? 10000 : 300 }), 11000, undefined, '¿cuántos días faltan para año nuevo?');
+  assert.deepEqual(r.asks.map((a) => a.model), [BIG]);
+  assert.equal(r.result().text, `hi from ${BIG}`);
+});
+
+test('cancelled with both asked: neither answers, and no other is asked', async (t) => {
+  const stop = new AbortController();
+  const r = await run(t, () => ({ first: 6000 }), 5000, stop.signal, '¿por qué el cielo es azul?');
+  assert.deepEqual(r.asks.map((a) => a.model), [BIG, QUICK]);
+  stop.abort();
+  for (let i = 0; i < 200; i++) { await flush(); t.mock.timers.tick(100); }
+  assert.ok(r.asks.every((a) => a.aborted));
+  assert.equal(r.asks.length, 2);
+  assert.deepEqual(r.pieces, []);
+  assert.equal(r.result().error.name, 'AbortError');
+});
