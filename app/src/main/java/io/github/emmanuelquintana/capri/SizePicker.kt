@@ -82,7 +82,8 @@ object SizePicker {
                 // one line, equally tall: a long word shrinks instead of breaking in two, so it fits a 320 dp phone
                 maxLines = 1
                 ellipsize = null
-                setAutoSizeTextTypeUniformWithConfiguration(8, 11, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+                // (auto-size text is Android 8+; Android 7 keeps the smallest size, so a long word still fits one line)
+                if (android.os.Build.VERSION.SDK_INT >= 26) setAutoSizeTextTypeUniformWithConfiguration(8, 11, 1, android.util.TypedValue.COMPLEX_UNIT_SP) else textSize = 9f
                 minHeight = ui.dpi(40)
                 isClickable = true
                 setPadding(ui.dpi(4), ui.dpi(10), ui.dpi(4), ui.dpi(10))
