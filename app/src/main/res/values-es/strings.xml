@@ -48,7 +48,7 @@
     <string name="update_installing">Confírmalo en la pantalla que muestra Android</string>
     <string name="update_allow">Deja que Capri instale apps, vuelve y toca Actualizar.</string>
     <string name="update_failed">La actualización no se pudo instalar desde aquí. Se abre su página: descárgala de nuevo desde Chrome y ábrela para instalarla.</string>
-    <string name="update_conflict">Esta versión tiene otra firma: desinstala Capri una vez y vuelve a instalarla. Desde ahí, se actualiza encima.</string>
+    <string name="update_conflict">Hay otra versión de Capri instalada, con otra firma (por ejemplo, de Google Play o de GitHub). Antes de desinstalarla, abre esa Capri y guarda tus datos: entra a tu cuenta (Ajustes > Ajustes personales > Tu cuenta) o usa «Exportar copia (ZIP)». Luego desinstálala, instala esta y usa «Traer mi copia» o «Importar copia (ZIP)». Lo que solo está en el teléfono y no guardaste, se pierde.</string>
     <string name="update_storage">No hay espacio libre suficiente para instalar la actualización: libera un poco de espacio en tu teléfono y vuelve a intentarlo.</string>
     <string name="android7_title">Capri en Android 7</string>
     <string name="android7_body">Estás en Android 7: Capri funciona, pero algunas cosas van más sencillas para que vaya fluida:\n• Se dibuja en modo ligero por sí sola (menos efectos y sin desenfoque), salvo que lo cambies en Ajustes.\n• El comando «haz una captura de pantalla» no está disponible (empieza en Android 9).\n• La voz neuronal que corre dentro del teléfono no está disponible; usa tus otras voces.</string>

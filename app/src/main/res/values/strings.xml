@@ -50,7 +50,7 @@
     <string name="update_installing">Confirm it on the screen Android shows</string>
     <string name="update_allow">Allow Capri to install apps, then come back and tap Update.</string>
     <string name="update_failed">The update couldn\'t be installed from here. Its page opens: download it again from Chrome and open the file to install it.</string>
-    <string name="update_conflict">This version was signed differently: uninstall Capri once and install it again. After that, updates install over.</string>
+    <string name="update_conflict">Another version of Capri is installed, signed differently (for example, from Google Play or GitHub). Before uninstalling it, open that Capri and save your data: sign in to your account (Settings > Personal settings > Your account) or use “Export copy (ZIP)”. Then uninstall it, install this one, and use “Bring back my copy” or “Import copy (ZIP)”. Anything that’s only on the phone and wasn’t saved is lost.</string>
     <string name="update_storage">There isn\'t enough free space to install the update: free up some space on your phone and try again.</string>
     <string name="android7_title">Capri on Android 7</string>
     <string name="android7_body">You\'re on Android 7: Capri works, but a few things are simpler so she runs smoothly:\n• She is drawn in lite mode by herself (fewer effects, no blur), unless you change it in Settings.\n• The «take a screenshot» command isn\'t available (it starts on Android 9).\n• The neural voice that runs on the phone isn\'t available; she uses your other voices.</string>

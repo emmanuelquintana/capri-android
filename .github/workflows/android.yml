@@ -107,18 +107,24 @@ jobs:
       # Lint (NewApi) las marca como Error; el build no se para por eso, aquí sí: se listan y se falla el job.
       - name: "Lint: APIs que Android 7 no tiene (sin comprobar la versión)"
         run: |
-          r=app/build/reports/lint-results-githubRelease.xml
-          [ -f "$r" ] || { echo "::error::no hay informe de lint ($r)"; exit 1; }
-          awk '
-            /<issue /  { keep = ($0 ~ /id="(NewApi|InlinedApi)"/ && $0 ~ /severity="(Error|Fatal)"/)
-                         if (keep) { m = $0; sub(/.*message="/, "", m); sub(/".*/, "", m); print "- " m } }
-            keep && /<location / { f = $0; sub(/.*file="/, "", f); sub(/".*/, "", f)
-                                   l = $0; sub(/.*line="/, "", l); sub(/".*/, "", l); print "  " f ":" l }
-          ' "$r" > lint-newapi.txt
-          n=$(grep -c '^- ' lint-newapi.txt || true)
-          { echo "### Lint: APIs que Android 7 no tiene ($n)"; echo '```'; cat lint-newapi.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          cat lint-newapi.txt
-          [ "$n" -eq 0 ] || { echo "::error::$n uso(s) de APIs nuevas sin comprobar la versión (NewApi): ver el resumen"; exit 1; }
+          python3 - <<'PY'
+          import sys, os, xml.etree.ElementTree as ET
+          r = "app/build/reports/lint-results-githubRelease.xml"
+          if not os.path.exists(r):
+              print("::error::no hay informe de lint (%s)" % r); sys.exit(1)
+          new, inl = [], []
+          for i in ET.parse(r).getroot().iter("issue"):
+              if i.get("id") not in ("NewApi", "InlinedApi"):
+                  continue
+              loc = i.find("location")
+              line = "%s:%s %s" % ((loc.get("file") if loc is not None else "?").split("app/src/")[-1], loc.get("line") if loc is not None else "?", i.get("message"))
+              (new if i.get("id") == "NewApi" else inl).append(line)
+          out = "### Lint: APIs que Android 7 no tiene (NewApi: %d, InlinedApi: %d, estas últimas no rompen)\n```\n%s\n--- InlinedApi\n%s\n```\n" % (len(new), len(inl), "\n".join(new), "\n".join(inl))
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(out)
+          print(out)
+          if new:
+              print("::error::%d uso(s) de APIs nuevas sin comprobar la versión (NewApi): ver el resumen" % len(new)); sys.exit(1)
+          PY
 
       - name: La versión de Play sin lo que la tienda no permite
         run: |
