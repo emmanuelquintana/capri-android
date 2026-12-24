@@ -107,67 +107,134 @@ export async function freeChat(fetch, messages, onDelta, signal, { log } = {}) {
   }
 }
 
-async function turns(fetch, messages, onDelta, signal, log) {
+const HEDGE_MS = 2500; // no first word by then: a second one is asked too, and the first to speak answers
+const HEDGE_BIG_MS = 5000; // (a big model thinking over a harder question gets longer before that)
+// BlockRun takes 10 asks a minute per network: with 8 in the last minute, no extra one goes to it
+const blockrunAsks = []; // ms
+const blockrunRoom = () => {
+  while (blockrunAsks.length && Date.now() - blockrunAsks[0] >= 60e3) blockrunAsks.shift();
+  return blockrunAsks.length < 8;
+};
+const heard = (route, ms) => {
+  const key = `${route.host}|${route.model}`;
+  speed.set(key, speed.has(key) ? Math.round(speed.get(key) * 0.6 + ms * 0.4) : ms);
+};
+
+function turns(fetch, messages, onDelta, signal, log) {
   const picture = hasPicture(messages);
   const weight = askWeight(messages);
   const tried = [];
+  const running = new Set(); // one, or two while hedged
+  let winner = null; // the one whose words reach her bubble
   let lastErr = null;
-  for (let n = 0; n < MAX_TRIES && !signal?.aborted; n++) {
-    const route = order(picture, weight).find((r) => !tried.includes(r));
-    if (!route) break;
-    tried.push(route);
-    const left = order(picture, weight).filter((r) => !tried.includes(r)).length;
-    const inner = new AbortController();
-    const stop = () => inner.abort();
-    signal?.addEventListener('abort', stop, { once: true });
-    let started = false;
-    let stuck = false;
-    const timer = setTimeout(() => { if (!started) { stuck = true; inner.abort(); } }, left ? (route.big && weight > LIGHT ? FIRST_WORD_BIG_MS : FIRST_WORD_MS) : FIRST_WORD_LAST_MS);
-    const t0 = Date.now();
-    if (route.single) singleBusy = true;
-    try {
-      const res = await fetch(`${route.url}/chat/completions`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', ...(route.key && { authorization: `Bearer ${route.key}` }) },
-        body: JSON.stringify({ model: route.model, messages, stream: true, max_tokens: 1500 }),
-        signal: inner.signal,
-      });
-      if (!res.ok) {
-        const text = await res.text().catch(() => '');
-        rest(route, res.status, text);
-        // (no status: host.js mustn't ask again as if it were one service's hiccup; the others were tried here)
-        lastErr = Object.assign(new Error(text.slice(0, 200) || `answered ${res.status}`), { code: 'busy' });
-        log?.(`free ${route.host} ${route.model}: ${res.status} ${text.slice(0, 100)}`);
-        continue;
-      }
-      const text = await readStream(res, (piece) => {
-        if (!started) {
-          started = true;
-          const key = `${route.host}|${route.model}`;
-          const ms = Date.now() - t0;
-          speed.set(key, speed.has(key) ? Math.round(speed.get(key) * 0.6 + ms * 0.4) : ms);
+  let hedged = false;
+  let hedge = null; // its timer
+  let settled = false;
+  const aborted = () => Object.assign(new Error('aborted'), { name: 'AbortError' });
+  if (signal?.aborted) return Promise.reject(aborted());
+
+  return new Promise((resolve, reject) => {
+    const drop = (one) => { // the slower of the two: stopped, not counted against it
+      one.lost = true;
+      running.delete(one);
+      clearTimeout(one.timer);
+      const ms = Date.now() - one.at;
+      if (ms >= HEDGE_MS) heard(one.route, ms); // (that slow lately: not the first one asked next time)
+      one.inner.abort();
+    };
+    const onAbort = () => { clearTimeout(hedge); for (const one of running) one.inner.abort(); };
+    const finish = (err, text) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(hedge);
+      signal?.removeEventListener('abort', onAbort);
+      for (const one of [...running]) if (one !== winner) drop(one);
+      if (err) reject(err); else resolve(text);
+    };
+    const next = (extra = false) => (tried.length >= MAX_TRIES ? null : order(picture, weight).find((r) => !tried.includes(r)
+      && !(extra && (r.single || (r.host === 'blockrun' && !blockrunRoom())))));
+    const giveUp = () => finish(lastErr || Object.assign(new Error(picture ? 'no free AI can see right now' : 'every free AI is busy'), { code: picture ? 'novision' : 'busy' }));
+
+    async function ask(route) {
+      tried.push(route);
+      const left = order(picture, weight).filter((r) => !tried.includes(r)).length;
+      const me = { route, inner: new AbortController(), at: Date.now(), lost: false, started: false, stuck: false, timer: null };
+      running.add(me);
+      me.timer = setTimeout(() => { if (!me.started) { me.stuck = true; me.inner.abort(); } }, left ? (route.big && weight > LIGHT ? FIRST_WORD_BIG_MS : FIRST_WORD_MS) : FIRST_WORD_LAST_MS);
+      if (route.single) singleBusy = true;
+      if (route.host === 'blockrun') blockrunAsks.push(Date.now());
+      let failed = null;
+      try {
+        const res = await fetch(`${route.url}/chat/completions`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', ...(route.key && { authorization: `Bearer ${route.key}` }) },
+          body: JSON.stringify({ model: route.model, messages, stream: true, max_tokens: 1500 }),
+          signal: me.inner.signal,
+        });
+        if (!res.ok) {
+          const text = await res.text().catch(() => '');
+          if (me.lost) return;
+          rest(route, res.status, text);
+          // (no status: host.js mustn't ask again as if it were one service's hiccup; the others were tried here)
+          failed = Object.assign(new Error(text.slice(0, 200) || `answered ${res.status}`), { code: 'busy' });
+          log?.(`free ${route.host} ${route.model}: ${res.status} ${text.slice(0, 100)}`);
+        } else {
+          const text = await readStream(res, (piece) => {
+            if (me.lost || signal?.aborted || (winner && winner !== me)) return;
+            if (!winner) {
+              winner = me;
+              me.started = true;
+              clearTimeout(hedge);
+              heard(route, Date.now() - me.at);
+              for (const other of [...running]) if (other !== me) drop(other);
+            }
+            onDelta(piece);
+          });
+          if (me.lost) return;
+          if (signal?.aborted) return finish(aborted());
+          if (text.trim()) return finish(null, text);
+          rest(route, 0, 'empty');
+          failed = Object.assign(new Error('empty answer'), { code: 'busy' });
         }
-        onDelta(piece);
-      });
-      if (!text.trim()) {
-        rest(route, 0, 'empty');
-        lastErr = Object.assign(new Error('empty answer'), { code: 'busy' });
-        continue;
+      } catch (err) {
+        if (me.lost) return;
+        if (signal?.aborted || me.started) return finish(Object.assign(err, { started: me.started })); // hers to stop, or words already shown
+        rest(route, 0, me.stuck ? 'timeout' : String(err?.message || ''));
+        failed = Object.assign(new Error(me.stuck ? 'timeout' : String(err?.message || err)), { code: 'busy' });
+        log?.(`free ${route.host} ${route.model}: ${me.stuck ? 'no first word in time' : failed.message.slice(0, 100)}`);
+      } finally {
+        clearTimeout(me.timer);
+        if (route.single) singleBusy = false;
       }
-      return text;
-    } catch (err) {
-      if (signal?.aborted || started) throw Object.assign(err, { started }); // hers to stop, or words already shown
-      rest(route, 0, stuck ? 'timeout' : String(err?.message || ''));
-      lastErr = Object.assign(new Error(stuck ? 'timeout' : String(err?.message || err)), { code: 'busy' });
-      log?.(`free ${route.host} ${route.model}: ${stuck ? 'no first word in time' : lastErr.message.slice(0, 100)}`);
-    } finally {
-      clearTimeout(timer);
-      signal?.removeEventListener('abort', stop);
-      if (route.single) singleBusy = false;
+      // this one failed: the other of the pair goes on; alone, the next one at once
+      running.delete(me);
+      lastErr = failed;
+      if (settled || running.size) return;
+      clearTimeout(hedge);
+      if (signal?.aborted) return finish(aborted());
+      start();
     }
-  }
-  if (signal?.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
-  throw lastErr || Object.assign(new Error(picture ? 'no free AI can see right now' : 'every free AI is busy'), { code: picture ? 'novision' : 'busy' });
+
+    function start() {
+      const route = next();
+      if (!route) return giveUp();
+      ask(route).catch(finish);
+      // at most one extra ask per message
+      if (!hedged) {
+        hedge = setTimeout(() => {
+          if (settled || winner || signal?.aborted) return;
+          const second = next(true);
+          if (!second) return;
+          hedged = true;
+          log?.(`free: ${route.model} is slow to start, asking ${second.model} too`);
+          ask(second).catch(finish);
+        }, route.big && weight > LIGHT ? HEDGE_BIG_MS : HEDGE_MS);
+      }
+    }
+
+    signal?.addEventListener('abort', onAbort, { once: true });
+    start();
+  });
 }
 
 // OpenAI-style server-sent events; thinking (reasoning_content) is left out, and so is a <think> block

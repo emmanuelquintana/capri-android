@@ -883,6 +883,11 @@ class Ears(private val service: CapriService) {
     }
 
     private fun stopVoice() {
+        // the phone voice's answer: told here (it may be waiting for its next sentence, with nothing to stop)
+        phone?.let { a ->
+            phone = null
+            if (a.cancel()) voiceEvent(a.id, "VOICE_CANCELLED") { put("source", "system") }
+        }
         if (neuralId.isNotEmpty()) {
             val was = neuralId
             neuralId = ""
@@ -901,16 +906,20 @@ class Ears(private val service: CapriService) {
      *  phrases, shown only if it can't play), clip (that phrase's id). */
     fun say(text: String, lang: String, opts: JSONObject = JSONObject()) = main.post {
         val part = opts.optString("part")
-        // (what she's saying, for the echo check: all of an answer that comes in parts, not only its last sentence)
-        spokenText = (if (part.isNotEmpty() && streamId.isNotEmpty() && opts.optString("id") == streamId) "$spokenText $text" else text).takeLast(2000)
-        if (part.isNotEmpty()) sayPart(text, lang, opts, part == "last") else sayNow(text, lang, opts)
+        val id = opts.optString("id")
+        // (what she's saying, for the echo check: all of an answer that comes in parts)
+        spokenText = (if (part.isNotEmpty() && id.isNotEmpty() && id == streamId) "$spokenText $text" else text).takeLast(2000)
+        if (part.isNotEmpty()) return@post sayPart(text, lang, opts, part == "last")
+        if (id == streamId) streamId = "" // (said whole instead)
+        sayNow(text, lang, opts)
     }
 
     // ---- (1.11.8) her answer said while her AI is still writing it (chatvoice.js sends it sentence by sentence:
-    // part "more", then "last"). Her neural voice starts on the first sentence; any other voice waits for the
-    // whole answer, as before.
+    // part "more", then "last"). Her neural voices and the phone's start on the first sentence; any other voice (and
+    // the one that replaces a neural one that couldn't) waits for the whole answer.
     private var streamId = ""
     private var streamNeural = false
+    private var streamPhone = false // the voice being fed is the phone's own (TextToSpeech)
     private var streamFish = false // (1.12.0) the voice being fed is her cloud one (FishVoice)
     private val streamText = StringBuilder()
 
@@ -928,6 +937,15 @@ class Ears(private val service: CapriService) {
                 if (last) streamId = ""
                 return
             }
+            if (streamPhone) {
+                // (stopped meanwhile: the rest isn't said)
+                phone?.takeIf { it.id == id }?.let { a ->
+                    phoneAdd(a, text)
+                    if (last) phoneClose(a)
+                }
+                if (last) streamId = ""
+                return
+            }
             if (last) {
                 // not her neural voice (or it couldn't): the whole answer now, in the voice that says it
                 streamId = ""
@@ -935,14 +953,17 @@ class Ears(private val service: CapriService) {
             }
             return
         }
+        if (last && raw.isBlank()) return // (the end of one that isn't being said any more)
         streamId = id
         streamText.setLength(0)
         streamText.append(text)
         val eng = CapriVoice.answerEngine(service, lang)
         streamNeural = eng == CapriNeural.ID || eng == FishVoice.ID
         streamFish = eng == FishVoice.ID
+        streamPhone = eng == "system"
+        val more = (streamNeural || streamPhone) && !last
         if (last) streamId = ""
-        if (streamNeural || last) sayNow(text, lang, whole, streaming = streamNeural && !last)
+        if (more || streamNeural || last) sayNow(text, lang, whole, streaming = more)
     }
 
     private fun sayNow(raw: String, lang: String, opts: JSONObject, streaming: Boolean = false) = run sayNow@{
@@ -991,17 +1012,17 @@ class Ears(private val service: CapriService) {
         if (engine == "text") return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "text") }
         // (1.12.0) her neural voice stuck on something it never finishes: the phone's voice now, not silence
         if (engine == CapriNeural.ID && CapriNeural.wedged()) {
-            if (streaming) streamNeural = false
+            if (streaming) { streamNeural = false; streamPhone = true }
             Diag.add("W", "voice: her voice engine is stuck, phone's voice this time")
-            if (!streaming) systemVoice(id, text, lang)
+            systemVoice(id, text, lang, more = streaming)
             return@sayNow
         }
         // (1.16.0) her feeling for this answer goes to her cloud voice only (the phone's and CapriNeural ignore it)
         if (engine == FishVoice.ID) return@sayNow neuralVoice(id, text, lang, streaming, fish = true, tone = tone)
         if (engine == CapriNeural.ID) return@sayNow neuralVoice(id, text, lang, streaming)
-        if (streaming) streamNeural = false
+        if (streaming) { streamNeural = false; streamPhone = true }
         if (engine == "system") phoneVoiceWhy(lang)
-        systemVoice(id, text, lang)
+        systemVoice(id, text, lang, more = streaming)
     }
 
     // (1.12.0, community: "aparece otra voz de IA diferente", "su voz no se escucha") why her answer is in the phone's
@@ -1185,7 +1206,67 @@ class Ears(private val service: CapriService) {
         }
     }
 
-    private fun systemVoice(id: String, text: String, lang: String) {
+    // the phone voice's answer being said, its pieces waiting for the engine, and the number of its next utterance
+    private var phone: PhoneAnswer? = null
+    private val phoneQueue = mutableListOf<Pair<String, String>>() // (utterance id, text) not handed to it yet
+    private var phoneStarted = false
+    private var phoneReady: (() -> Unit)? = null // says it, once the engine has started
+    private var phoneNumber = 0
+    private var phoneChars = 0
+
+    /** [text] in pieces of whole sentences, after what this answer already has. */
+    private fun phoneAdd(a: PhoneAnswer, text: String) {
+        if (text.isBlank()) return
+        // (1.12.0, community: "el sonido se corta a la mitad") the whole answer: it was cut at 600 characters
+        val whole = text.take(8000) // (1.13.7: was 4000)
+        val pieces = CapriNeural.split(whole, shortFirst = false).fold(mutableListOf<String>()) { acc, p ->
+            if (acc.isNotEmpty() && acc.last().length + p.length < 480) acc[acc.lastIndex] = acc.last() + " " + p else acc += p
+            acc
+        }.ifEmpty { listOf(whole) }
+        pieces.forEach { phoneQueue += a.add() to it }
+        phoneNumber = a.next
+        phoneChars += whole.length
+        if (phoneStarted) phoneFlush(a)
+    }
+
+    private fun phoneFlush(a: PhoneAnswer) {
+        val waiting = phoneQueue.toList()
+        phoneQueue.clear()
+        for ((utterance, text) in waiting) {
+            val n = PhoneAnswer.number(utterance)
+            val queued = tts?.speak(text, if (a.isFirst(n)) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, utterance)
+            if (queued != TextToSpeech.SUCCESS) a.done(n, ok = false)?.let { phoneEnd(a, it) }
+        }
+        // never deaf for good if the voice engine forgets to say it's done (longer for a longer answer)
+        if (phone === a) {
+            main.removeCallbacks(unstuck)
+            main.postDelayed(unstuck, 30_000L + phoneChars * 90L)
+        }
+    }
+
+    /** No more of it is coming: its end, now if all of it was heard already. */
+    private fun phoneClose(a: PhoneAnswer) {
+        a.close()?.let { phoneEnd(a, it) }
+    }
+
+    private fun phoneEnd(a: PhoneAnswer, state: String) {
+        if (phone !== a) return
+        phone = null
+        phoneQueue.clear()
+        ttsEnded(a.id, state)
+    }
+
+    /** [more]: her AI is still writing it (sayPart adds the rest). */
+    private fun systemVoice(id: String, text: String, lang: String, more: Boolean = false) {
+        // (an earlier one still here ends as cancelled, never silently)
+        phone?.let { old -> phone = null; if (old.cancel()) voiceEvent(old.id, "VOICE_CANCELLED") { put("source", "system") } }
+        phoneQueue.clear()
+        phoneStarted = false
+        phoneChars = 0
+        val a = PhoneAnswer(id, phoneNumber)
+        phone = a
+        phoneAdd(a, text)
+        if (!more) a.close()
         val speak = {
             voice(accent(lang))
             // her voice as you set it (the app's Settings › Her ears)
@@ -1198,22 +1279,10 @@ class Ears(private val service: CapriService) {
             recognizer?.let { runCatching { it.cancel() } }
             listening = false
             voiceEvent(id, "VOICE_PREPARING") { put("source", "system") }
-            // (1.12.0, community: "el sonido se corta a la mitad") the whole answer: it was cut at 600 characters. In
-            // pieces of whole sentences, one after another; only the last one carries the answer's id (its end)
-            val whole = text.take(8000) // (1.13.7: was 4000)
-            val pieces = CapriNeural.split(whole, shortFirst = false).fold(mutableListOf<String>()) { acc, p ->
-                if (acc.isNotEmpty() && acc.last().length + p.length < 480) acc[acc.lastIndex] = acc.last() + " " + p else acc += p
-                acc
-            }.ifEmpty { listOf(whole) }
-            pieces.forEachIndexed { i, p ->
-                val last = i == pieces.lastIndex
-                tts?.speak(p, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, if (last) id else "$id#$i")
-            }
-            // never deaf for good if the voice engine forgets to say it's done (longer for a longer answer)
-            main.removeCallbacks(unstuck)
-            main.postDelayed(unstuck, 30_000L + whole.length * 90L)
-            Unit
+            phoneStarted = true
+            phoneFlush(a)
         }
+        phoneReady = { if (phone === a && sayId == id) speak() }
         if (tts != null && ttsReady) {
             speak()
             return
@@ -1222,23 +1291,36 @@ class Ears(private val service: CapriService) {
             tts = TextToSpeech(service) { status ->
                 main.post {
                     ttsReady = status == TextToSpeech.SUCCESS
-                    if (ttsReady && sayId == id) speak()
-                    else if (!ttsReady) voiceEvent(id, "VOICE_ERROR") { put("source", "system").put("error", "tts") }
+                    // (the answer that's waiting now, which may not be the one that started the engine)
+                    if (ttsReady) phoneReady?.invoke()
+                    else {
+                        phone?.let { if (it.cancel()) voiceEvent(it.id, "VOICE_ERROR") { put("source", "system").put("error", "tts") } }
+                        phone = null
+                    }
                 }
             }.apply {
                 setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                    // (each piece is "id#n": PhoneAnswer says when the whole answer is over)
                     override fun onStart(utteranceId: String?) = main.post {
-                        val u = utteranceId.orEmpty()
-                        if (u.substringAfterLast('#', "").let { it.isNotEmpty() && it != "0" }) return@post // (a later piece of the same answer)
-                        voiceEvent(u.substringBefore('#'), "VOICE_STARTED") { put("source", "system") }
+                        val a = phone ?: return@post
+                        if (a.isFirst(PhoneAnswer.number(utteranceId.orEmpty()))) voiceEvent(a.id, "VOICE_STARTED") { put("source", "system") }
                     }.let {}
-                    override fun onDone(utteranceId: String?) = main.post { if ('#' !in utteranceId.orEmpty()) ttsEnded(utteranceId.orEmpty(), "VOICE_FINISHED") }.let {}
+                    override fun onDone(utteranceId: String?) = main.post { pieceOver(utteranceId.orEmpty(), true) }.let {}
                     @Deprecated("Deprecated in Java")
-                    override fun onError(utteranceId: String?) = main.post { ttsEnded(utteranceId.orEmpty().substringBefore('#'), "VOICE_ERROR") }.let {}
-                    override fun onStop(utteranceId: String?, interrupted: Boolean) = main.post { ttsEnded(utteranceId.orEmpty().substringBefore('#'), "VOICE_CANCELLED") }.let {}
+                    override fun onError(utteranceId: String?) = main.post { pieceOver(utteranceId.orEmpty(), false) }.let {}
+                    override fun onStop(utteranceId: String?, interrupted: Boolean) = main.post {
+                        val a = phone ?: return@post
+                        if (!a.has(PhoneAnswer.number(utteranceId.orEmpty())) || !a.cancel()) return@post
+                        phoneEnd(a, "VOICE_CANCELLED")
+                    }.let {}
                 })
             }
         }
+    }
+
+    private fun pieceOver(utterance: String, ok: Boolean) {
+        val a = phone ?: return
+        a.done(PhoneAnswer.number(utterance), ok)?.let { phoneEnd(a, it) }
     }
 
     private fun ttsEnded(id: String, state: String) {

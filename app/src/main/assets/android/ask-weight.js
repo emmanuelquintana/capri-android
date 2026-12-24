@@ -16,9 +16,16 @@ export function lastAsk(messages) {
   return '';
 }
 
+// The hidden «(Note for you, …)» the chat code adds after what she was told (mood, language, «read out
+// loud»…) isn't her question: with it, every message weighed THINK. A note that carries a file, a page or
+// a transcript (between """ or <<< marks) is work to do, and still counts.
+const NOTE = /(?:\n\n|^)\(Note for you, never repeat it:[\s\S]*$/;
+const asked = (text) => text.replace(NOTE, (note) => (/"""|<<</.test(note) ? note : ''));
+
 export function askWeight(messages) {
-  const text = lastAsk(messages).trim();
+  const text = asked(lastAsk(messages).trim()).trim();
   if (!text) return LIGHT;
+  if (/^\[Adjunto /.test(text)) return HEAVY; // a file to read, all of it
   const words = text.split(/\s+/).length;
   const steps = (text.match(/\?|\n\s*(?:\d+[.)]|[-*])/g) || []).length;
   if (words > 180 || text.length > 1200 || (HEAVYWORDS.test(text) && words > 8) || steps >= 4) return HEAVY;

@@ -1602,7 +1602,7 @@ function menuTemplate() {
       const models = current && chatModels?.length
         ? chatModels.map((name) => ({
           label: (cloud.free.includes(name) ? `${short(name)} · ${t.cloudFree}` : short(name)) + eye(name),
-          type: 'radio', checked: name === pickModel(cfg), click: () => updateConfig({ chatModel: name }),
+          type: 'radio', checked: name === pickModel(cfg), click: () => updateConfig({ chatModel: name, ...(provider === 'gemini' && { models: { ...cfg.models, gemini: name } }) }), // (Gemini picked here: that one answers, not the one for each question)
         }))
         : [{ label: current && chatError ? chatError.slice(0, 80) : t.noModels, enabled: false }];
       const sees = SERVICE_SEES.has(provider) ? ' 👁' : '';
