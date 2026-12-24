@@ -169,6 +169,8 @@ for _ in 1 2 3 4 5 6; do
   if dump; then
     # (el texto puede salir en mayúsculas o con otras comillas: sin distinguir)
     if grep -qiE "Actualiza .{1,3}Android System WebView" /tmp/ui.xml; then card=1; break; fi
+    # el aviso «Ajustes para tu teléfono» (recomienda Ultra ligero) tapa la pantalla: se aplica, como haría ella
+    if grep -qE 'text="APLICAR"' /tmp/ui.xml; then echo "aplicando los ajustes recomendados"; tap "aplicar"; sleep 3; fi
   else
     card=dump
   fi
