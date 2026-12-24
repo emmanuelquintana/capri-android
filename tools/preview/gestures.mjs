@@ -158,6 +158,13 @@ await check('dragged so fast that only the lift is heard', async (p) => page.eva
   go('touchstart', [t(x, y)], [t(x, y)]);
   go('touchend', [], [t(x + 90, y - 110)]);
 }, p.legs), (g) => g.grabs === 1 && Math.abs(g.pos.x - 200) > 50);
+await check('held while the phone is stuck, heard all at once: her menu', async (p) => {
+  const t = Date.now() / 1000;
+  const [x, y] = p.head;
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }], timestamp: t });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [], timestamp: t + 1.3 });
+  await wait(400);
+}, (g) => g.menu && !g.says);
 await check('held and then dragged: moved, no menu', (p) => drag(p.head, [300, 300], 520), (g) => g.grabs === 1 && !g.menu);
 await check('dragged out of one of her drawings', async (p) => { await inPose(); await drag(p.head, [300, 300]); }, (g) => g.grabs === 1 && Math.abs(g.pos.x - 200) > 50);
 if (errors.length) console.log('errors:', [...new Set(errors)].join(' | '));

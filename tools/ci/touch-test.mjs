@@ -76,7 +76,7 @@ const place = () => ev(`
     capri.__spied = true;
     const pet = capri.onPet; capri.onPet = (p, ...a) => { if (p === 'start') window.__g.pets += 1; return pet?.call(capri, p, ...a); };
     const up = capri.pickUp.bind(capri); capri.pickUp = (...a) => { window.__g.grabs += 1; return up(...a); };
-    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, (e) => window.__g.touch.push(t.slice(5) + '@' + Math.round(performance.now())), true);
+    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, (e) => window.__g.touch.push(t.slice(5) + '@' + Math.round(performance.now()) + ' ' + Math.round(e.timeStamp)), true);
   }
   window.__g = { pets: 0, grabs: 0, touch: [] };
   await new Promise((r) => setTimeout(r, 1500));
@@ -101,7 +101,7 @@ const rub = ([x, y], k) => {
   const d = Math.round(24 * k);
   const line = (action, t, px) => `DispatchPointer(1000,${1000 + t},${action},${px},${y},1.0,1.0,0,1.0,1.0,0,0)`;
   const out = ['type= raw events', 'count= 1', 'speed= 1.0', 'start data >>', line(0, 0, x)];
-  for (let i = 1; i <= 60; i++) out.push(line(2, i * 30, Math.round(x + Math.sin((i / 8) * Math.PI) * d)));
+  for (let i = 1; i <= 60; i++) out.push('UserWait(30)', line(2, i * 30, Math.round(x + Math.sin((i / 8) * Math.PI) * d)));
   out.push(line(1, 1830, x));
   writeFileSync('/tmp/rub.txt', `${out.join('\n')}\n`);
   adb('push', '/tmp/rub.txt', '/data/local/tmp/rub.txt');
@@ -112,17 +112,22 @@ let bad = 0;
 // `lasts`: ms the finger is down. This emulator sometimes stops for a second and hands the whole gesture over at once:
 // a rub or a hold that reached her page in a fraction of its time says nothing, so it's done again (and it says so).
 const check = async (name, run, ok, lasts = 0) => {
-  let g;
+  let g, at;
   for (let i = 0; i < 6; i++) {
-    const at = await reset();
+    at = await reset();
+    sh('logcat -c');
     await run(at);
     await wait(1000);
     g = await got();
-    const [from, to] = [g.touch[0], g.touch.at(-1)].map((t) => Number(t?.split('@')[1]));
+    const [from, to] = [g.touch[0], g.touch.at(-1)].map((t) => Number(t?.split('@')[1].split(' ')[0]));
     if (ok(g) || !lasts || !(to - from < lasts * 0.7)) break;
-    console.log(`     (the emulator stalled: ${lasts} ms of finger in ${to - from}; again)`);
+    console.log(`     (the emulator stalled: ${lasts} ms of finger in ${to - from}; again) ${JSON.stringify(g)}`);
   }
-  if (!ok(g)) bad += 1;
+  if (!ok(g)) {
+    bad += 1;
+    console.log(JSON.stringify(at), sh('dumpsys input').split('\n').filter((l) => /capri|frame=.*touchableRegion|Notification|name=/.test(l) && /name=/.test(l)).slice(0, 14).map((l) => l.trim().slice(0, 330)).join('\n'));
+    console.log(sh('logcat -d -v time capri:D *:S').split('\n').slice(-8).join('\n'));
+  }
   console.log(`${ok(g) ? 'ok  ' : 'FAIL'} ${name}  ${JSON.stringify(g)}`);
 };
 await check('held by the head: her menu', (p) => hold(p.head), (g) => g.menu, 1300);
