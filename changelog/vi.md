@@ -5,12 +5,24 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Chi tiêu và thanh toán nói ngược:** «chưa trả tiền điện» hay «không tiêu 200» không còn bị ghi lại, và «đừng bật…» không bị hiểu thành «bật…». Còn «sửa khoản chi cuối thành 300» đổi số tiền mà không tạo khoản mới.
+- **Nhắc nhở, báo thức và thói quen chính xác hơn:** «nhắc tôi thứ Sáu lúc 3 giờ» là đúng thứ Sáu đó (không phải hôm nay), «sau 2 ngày» dùng được, báo thức «các ngày trong tuần» lặp lại, và «hôm nay tôi không tập» không còn tính là đã làm.
+- **«Tôi có email nào?»:** hỏi là cô ấy cho biết ai gửi và tiêu đề của các email gần nhất (không bao giờ đọc nội dung; email nhạy cảm chỉ đếm). Dùng các thông báo cô ấy đã thấy khi bật «Trả lời email», không cần quyền mới.
+- **Ít hiểu nhầm lệnh hơn:** «buổi học tiếp theo khi nào?» không còn chuyển bài, «nhắc tôi trả tiền điện» không còn đụng đèn trong nhà, và «tháng này có khoản thanh toán nào» đã trả lời được.
+- **Texture thật cho addon Minecraft:** mỗi vật phẩm, khối và sinh vật đều có texture pixel art riêng, không còn là ô vuông trơn. Có thể nhờ riêng một texture (“làm texture một thanh kiếm lửa”), xem trong chat và đổi bằng “đỏ hơn”, “tối hơn” hoặc “phiên bản khác”.
+- **Trả lời bằng giọng nói nhanh hơn:** câu trả lời hiện ra ngay khi đang được viết, không cần chờ hết. Nếu một AI đang bận, cô ấy chuyển sang AI tiếp theo sớm hơn.
 - **Quyền không còn im lặng:** nếu bạn đã từ chối micro hoặc thông báo hai lần, nút «Cấp quyền» sẽ mở cài đặt của Capri; các câu ghi âm tự tải lại nếu lúc đầu không có mạng.
 - **Chọn micro của bạn:** trong Cài đặt › Đôi tai của Capri, bạn thấy các micro đang kết nối (tai nghe, USB, Bluetooth) và chọn một. Nếu nó biến mất, cô ấy dùng micro tự động.
 - **Chạy tốt hơn trên điện thoại mạnh:** Capri không còn bật nhầm «Chế độ nhẹ» trên điện thoại nhiều nhân, và đổi micro trong Cài đặt có hiệu lực ngay.
 - **Tra cứu và kể cho bạn:** «tìm Frida Kahlo trên Wikipedia» hay «tra cứu quang hợp» và Capri đọc câu trả lời, kèm nguồn, thay vì mở trình duyệt.
 - **Mở thư mục của bạn:** «mở tải xuống», «ảnh của tôi» hay «tệp của tôi» mở ngay, trên điện thoại và máy tính.
 - **Tính toán và đổi đơn vị tức thì:** «15% của 340 là bao nhiêu», «12 nhân 8», «đổi 10 dặm sang km», «tung xúc xắc» hay «tung đồng xu», không cần AI hay mạng. Tóm tắt ngày giờ cũng đếm các khoản sắp trừ và thói quen còn thiếu.
+- **Explain this error:** with an error on screen, say "explain this error" and Capri looks at it (it asks you first) and tells you what it means and how to fix it.
+- **Find your files by date:** "find the invoice PDF from October", "yesterday's files" or "open the latest PDF I downloaded". On the PC, with the newest result or the month you say.
+- **"Why is it slow?":** ask why your computer or phone is slow and she tells you which program uses the most processor and memory, how much space is left and what to do. She closes nothing on her own: closing something asks first.
+- **Summarize your documents:** on the PC say "summarize the latest PDF I downloaded". Capri finds it in your folders, tells you first and asks your AI for the summary; the text goes out only for that.
+- **Selected text:** select text in any program and press Ctrl+Alt+T (on the phone, "Capri" in the menu when you select) to fix, translate, summarize or answer it. The text goes to your AI only when you pick an option.
+- **Example routines:** say "give me some routines" and Capri adds ready-made Study, Work and Break routines (volume and timer), so "study mode" works right away.
 - **Hướng dẫn cài đặt có giọng nói:** từng bước cho AI, giọng nói, quyền, nhạc và tài khoản.
 - **Khi bắt đầu, Capri hướng dẫn bạn nhập khóa AI và khóa Fish (không bắt buộc) để cô ấy có giọng nói:** từng bước, có đọc to, và bạn có thể bỏ qua.
 - **«Mình để … ở đâu?»:** nói «mình để hộ chiếu trong ngăn kéo», vài tháng sau hỏi «hộ chiếu của mình để ở đâu?». Chỉ lưu trên điện thoại, không gửi cho AI hay tài khoản, và khi bật khóa Capri chỉ trả lời sau khi bạn mở ứng dụng. Nói «mình đã cất gì» để xem danh sách, «quên chỗ mình để hộ chiếu» để xóa; Capri không bao giờ lưu mật khẩu hay số. Bạn cũng có thể xem và sửa trong Capri của tôi › Mình để đồ ở đâu.
@@ -60,6 +72,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Capri báo cho bạn khi có cuộc gọi đến:** khi có cuộc gọi, bạn ấy nói to lên, và bạn có thể chọn có nói ai đang gọi hay không. Dùng quyền truy cập thông báo bạn đã cấp: không hỏi điện thoại hay danh bạ. Đây là tùy chọn, và bạn cũng có thể gửi thông báo sang PC.
 
 - **🛠️ Sửa lỗi**
+- Capri giờ đã cài đặt và chạy được trên Android 7 và 7.1 (trước đây báo «gói không hợp lệ»).
 - **Spotify cho biết lỗi ở đâu:** nếu Client ID không hợp lệ (32 chữ cái và số) Capri sẽ nói rõ, và nếu Spotify không kết nối xong Capri nhắc rằng trang nhà phát triển cần Premium.
 - **Tài khoản tiết kiệm hạn mức:** lưu tối đa mỗi giờ một lần, và một lần đọc lỗi không còn ghi đè bản sao trên đám mây.
 

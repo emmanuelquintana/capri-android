@@ -3,7 +3,6 @@ package io.github.emmanuelquintana.capri
 import android.Manifest
 import android.app.AlarmManager
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -13,6 +12,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.os.Build
 import android.provider.CalendarContract
 import android.widget.RemoteViews
 import org.json.JSONArray
@@ -643,11 +643,11 @@ object Agenda {
     /** Her ongoing one while you're in «Empezar ahora»: the phase, and a countdown to the next change. */
     private fun showRush(c: Context, name: String, phase: String, until: Long) {
         val nm = c.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel(RUSH_CHANNEL, c.getString(R.string.act_now_channel), NotificationManager.IMPORTANCE_LOW))
+        Compat.channel(nm, RUSH_CHANNEL, c.getString(R.string.act_now_channel), NotificationManager.IMPORTANCE_LOW)
         val focus = phase == "start" || phase == "focus"
         val tap = PendingIntent.getActivity(c, RUSH_ID, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        val b = Notification.Builder(c, RUSH_CHANNEL)
+        val b = Compat.builder(c, RUSH_CHANNEL, NotificationManager.IMPORTANCE_LOW)
             .setSmallIcon(R.drawable.ic_notify)
             .setColor(if (focus) Hud.GREEN else Hud.CYAN)
             .setContentTitle(if (focus) c.getString(R.string.act_now_focus, name) else c.getString(R.string.act_now_break))
@@ -737,15 +737,21 @@ object Agenda {
 
     // ---------- her notification ----------
 
+    // Only ever run from Compat.channel, which calls its configure lambda on 26+ only (NotificationChannel is an Android 8 class).
+    @android.annotation.TargetApi(26)
+    private fun describeChannel(ch: android.app.NotificationChannel, c: Context) {
+        ch.description = c.getString(R.string.agenda_channel_how)
+    }
+
     private fun face(c: Context): Bitmap? = runCatching {
         c.assets.open("capri/assets/capri/capri-face.png").use { BitmapFactory.decodeStream(it) }?.let { Bitmap.createScaledBitmap(it, 144, 144, true) }
     }.getOrNull()
 
     private fun notify(c: Context, d: Due) {
         val nm = c.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.agenda_channel), NotificationManager.IMPORTANCE_HIGH).apply {
-            description = c.getString(R.string.agenda_channel_how)
-        })
+        Compat.channel(nm, CHANNEL, c.getString(R.string.agenda_channel), NotificationManager.IMPORTANCE_HIGH) {
+            describeChannel(this, c)
+        }
         val open = if (d.event > 0) Intent(Intent.ACTION_VIEW, ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, d.event))
         else Intent(c, MainActivity::class.java)
         open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -753,7 +759,7 @@ object Agenda {
         val nid = (if (d.rid.isNotEmpty()) "r:${d.rid}" else d.key).hashCode()
         val tap = PendingIntent.getActivity(c, d.key.hashCode(), open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val face = face(c)
-        val b = Notification.Builder(c, CHANNEL)
+        val b = Compat.builder(c, CHANNEL, NotificationManager.IMPORTANCE_HIGH)
             .setSmallIcon(R.drawable.ic_notify)
             .setColor(if (d.kind == "class") Hud.YELLOW else Hud.GREEN)
             .setContentTitle(d.title)
@@ -762,10 +768,10 @@ object Agenda {
             .setCategory(if (d.kind == "class" || d.kind == "reminder" || d.kind == "bill") Notification.CATEGORY_REMINDER else Notification.CATEGORY_EVENT)
             .setContentIntent(tap)
             .setAutoCancel(true)
-            .setTimeoutAfter(maxOf(d.until - System.currentTimeMillis(), 15 * 60_000L) + HOUR)
+        if (Build.VERSION.SDK_INT >= 26) b.setTimeoutAfter(maxOf(d.until - System.currentTimeMillis(), 15 * 60_000L) + HOUR)
         if (AppLock.enabled(c)) { // (1.17) with the app lock on, a locked phone's screen shows that something is due, not what
             b.setVisibility(Notification.VISIBILITY_PRIVATE)
-            b.setPublicVersion(Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_notify).setContentTitle(c.getString(R.string.agenda_channel)).build())
+            b.setPublicVersion(Compat.builder(c, CHANNEL, NotificationManager.IMPORTANCE_HIGH).setSmallIcon(R.drawable.ic_notify).setContentTitle(c.getString(R.string.agenda_channel)).build())
         }
         if (d.insists && d.rid.isNotEmpty()) {
             // «Ya lo hice» right on the notification, also from the lock screen (a broadcast: it needs no unlocking)

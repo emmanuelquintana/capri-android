@@ -47,8 +47,11 @@
     <string name="update_downloading">Download… %1$d %%</string>
     <string name="update_installing">Confermalo nella schermata che mostra Android</string>
     <string name="update_allow">Consenti a Capri di installare app, poi torna e tocca Aggiorna.</string>
-    <string name="update_failed">L’aggiornamento non ha funzionato da qui: si apre la sua pagina per scaricarlo.</string>
-    <string name="update_conflict">Questa versione è stata firmata diversamente: disinstalla Capri una volta e reinstallala. Dopo, gli aggiornamenti si installano sopra.</string>
+    <string name="update_failed">L’aggiornamento non si è potuto installare da qui. Si apre la sua pagina: scaricalo di nuovo da Chrome e aprilo per installarlo.</string>
+    <string name="update_conflict">C’è un’altra versione di Capri installata, con una firma diversa (per esempio da Google Play o GitHub). Prima di disinstallarla, apri quella Capri e salva i tuoi dati: accedi al tuo account (Impostazioni > Impostazioni personali > Il tuo account) oppure usa «Esporta copia (ZIP)». Poi disinstallala, installa questa e usa «Riprendi la mia copia» o «Importa copia (ZIP)». Ciò che è solo sul telefono e non hai salvato, va perso.</string>
+    <string name="update_storage">Spazio libero insufficiente per installare l’aggiornamento: libera un po’ di spazio sul telefono e riprova.</string>
+    <string name="android7_title">Capri su Android 7</string>
+    <string name="android7_body">Sei su Android 7: Capri funziona, ma alcune cose sono più semplici per tenerla fluida:\n• Si disegna da sola in modalità leggera (meno effetti, niente sfocatura), a meno che tu non la cambi nelle Impostazioni.\n• Il comando «fai uno screenshot» non è disponibile (parte da Android 9).\n• La voce neurale che gira sul telefono non è disponibile; usa le tue altre voci.</string>
     <string name="news_photo_show">Mostra foto</string>
     <string name="news_photo_hide">Nascondi foto</string>
     <string name="news_photo_error">Impossibile caricare la foto · tocca per riprovare</string>
@@ -223,6 +226,10 @@
     <string name="size_m">Normale</string>
     <string name="size_l">Grande</string>
     <string name="size_xl">Enorme</string>
+    <string name="ob_size_line">Quanto grande vuoi che sia sul tuo schermo?</string>
+    <string name="ob_size_how">Scegli una dimensione e mi vedrai già a quella dimensione qui. Puoi cambiarla dopo in Impostazioni › Dimensione.</string>
+    <string name="size_pick_hint">Anteprima del tuo schermo: ecco quanto sarà grande Capri.</string>
+    <string name="size_pick_now">Adesso: %1$s</string>
     <string name="community_title">Unisciti alla community</string>
     <string name="community_how">Le novità di Capri prima di tutti, idee, bug e persone che ce l’hanno anche loro sul telefono. Vieni su Discord e seguimi su TikTok.</string>
     <string name="community_discord">Entra nel Discord</string>
@@ -1466,4 +1473,11 @@
     <string name="selftest_some_one">1 cosa da controllare.</string>
     <string name="selftest_r_mic_busy">qualcos’altro usa il microfono (una chiamata, l’auto o una canzone): riprova tra un attimo.</string>
     <string name="selftest_r_mic_perm">manca il permesso del microfono: dallo nelle Impostazioni del telefono.</string>
+    <string name="chat_call_btn">Chiama Capri</string>
+    <string name="chat_call_hang">Riattacca</string>
+    <string name="chat_in_call">In chiamata</string>
+    <string name="chat_call_voice_on">Ho attivato la sua voce per la chiamata.</string>
+    <string name="chat_call_starting">Avvio Capri per la chiamata…</string>
+    <string name="chat_hide_title">Niente Capri nella chat</string>
+    <string name="chat_hide_how">Mentre usi la chat lei non appare sullo schermo (né seduta accanto al campo di testo, né a schermo intero). Risponde per iscritto, e a voce se la sua voce è attiva. Fuori dalla chat resta tutto come sempre.</string>
 </resources>

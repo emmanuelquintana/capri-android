@@ -30,3 +30,50 @@ export function tuned(rule, level) {
   if (chance === 1 && every === 0) return { ...rule };
   return { ...rule, every: every * f.every, chance: Math.min(1, chance * f.chance) };
 }
+
+// (1.17.x, «saluda por su nombre») her greeting with a name: «Buenos días, Ana.» = her recorded greeting (hi.* in her pack,
+// its words end in a comma) and her recorded name (name.*). Kotlin joins the two pieces (CapriVoice.compose); here only the
+// text: which greeting fits the hour, and the line the two make. Node tests: tools/tests/voicelines-hi.test.mjs.
+
+// the greetings of a birthday or a holiday: not for a plain hello on another day
+const SPECIAL_GREETING = /cumplea|birthday|navidad|christmas|ano nuevo|new year|aniversario/;
+// the greetings of one part of the day
+const MORNING = /buenos dias|good morning/;
+const AFTERNOON = /buenas tardes|good afternoon|good evening/;
+const NIGHT = /buenas noches|good night/;
+
+/** Her greeting's words without accents, capitals or punctuation ("¡Buenos días,!" → "buenos dias"). */
+export function greetingWords(text) {
+  return String(text ?? '').normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+/** The part of the day an hour is: 'morning' (5 to 11), 'afternoon' (12 to 19), else 'night'. */
+export function dayPart(hour) {
+  return hour >= 5 && hour < 12 ? 'morning' : hour >= 12 && hour < 20 ? 'afternoon' : 'night';
+}
+
+/**
+ * Does greeting [text] fit the hour [hour]? A birthday or holiday greeting never does (it's said on its day only, by its own
+ * path). The greeting of this part of the day does; the other parts' don't; the ones that aren't for a time fit any hour.
+ */
+export function greetingFits(text, hour) {
+  const w = greetingWords(text);
+  if (!w || SPECIAL_GREETING.test(w)) return false;
+  const part = dayPart(hour);
+  if (MORNING.test(w)) return part === 'morning';
+  if (AFTERNOON.test(w)) return part === 'afternoon';
+  if (NIGHT.test(w)) return part === 'night';
+  return true;
+}
+
+/** The birthday greeting of her pack («Feliz cumpleaños,», «Happy birthday,»), or false. */
+export function isBirthdayGreeting(text) {
+  return /feliz cumplea|happy birthday/.test(greetingWords(text));
+}
+
+/** The line the greeting and the name make: «Buenos días,» + «Ana» → «Buenos días, Ana.». Empty when either is empty. */
+export function hiLine(greeting, name) {
+  const g = String(greeting ?? '').trim().replace(/[,，]\s*$/, '').trim();
+  const n = String(name ?? '').replace(/\s+/g, ' ').trim();
+  return g && n ? `${g}, ${n}.` : '';
+}

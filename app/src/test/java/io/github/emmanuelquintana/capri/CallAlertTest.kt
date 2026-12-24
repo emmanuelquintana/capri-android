@@ -2,6 +2,7 @@ package io.github.emmanuelquintana.capri
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -59,5 +60,42 @@ class CallAlertTest {
     @Test fun packHasEightLinesInEnglishAndSpanish() {
         assertEquals(8, CallAlert.PACK["es"]?.size)
         assertEquals(8, CallAlert.PACK["en"]?.size)
+    }
+
+    private val names = setOf("Ana", "mamá", "López", "María José", "mom")
+    private val isName: (String) -> Boolean = { it in names }
+
+    @Test fun firstNameIsTheFirstWordWithLetters() {
+        assertEquals("Ana", CallAlert.firstName("Ana García Trabajo"))
+        assertEquals("mamá", CallAlert.firstName("mamá ❤"))
+        assertEquals("López", CallAlert.firstName("Dr. López"))
+        assertEquals("López", CallAlert.firstName("Dra López"))
+        assertEquals("Smith", CallAlert.firstName("Mr. Smith"))
+        assertEquals("", CallAlert.firstName("+52 55 1234 5678"))
+        assertEquals("", CallAlert.firstName("🙂🙂"))
+        assertEquals("", CallAlert.firstName(""))
+    }
+
+    @Test fun wholeTitleWinsWhenItIsANameClip() {
+        assertEquals("María José", CallAlert.firstName("María José", isName))
+        assertEquals("María", CallAlert.firstName("María José Pérez", isName))
+        assertEquals("Ana", CallAlert.firstName("Ana García", isName))
+    }
+
+    @Test fun nameSpeechRecordedWhenThereIsAClip() {
+        assertEquals(CallAlert.NameSpeech("Ana", true), CallAlert.nameSpeech("Ana García Trabajo", false, isName))
+        assertEquals(CallAlert.NameSpeech("mamá", true), CallAlert.nameSpeech("mamá ❤", false, isName))
+        assertEquals(CallAlert.NameSpeech("López", true), CallAlert.nameSpeech("Dr. López", false, isName))
+    }
+
+    @Test fun nameSpeechFallsBackToTheWholeNameWithoutAClip() {
+        assertEquals(CallAlert.NameSpeech("Xóchitl Ruiz", false), CallAlert.nameSpeech("Xóchitl Ruiz", false, isName))
+        assertEquals(CallAlert.NameSpeech("Dr. Zapata", false), CallAlert.nameSpeech("Dr. Zapata", false, isName))
+    }
+
+    @Test fun nameSpeechNeverForHiddenOrNumbers() {
+        assertNull(CallAlert.nameSpeech("Ana", true, isName))
+        assertNull(CallAlert.nameSpeech("+52 55 1234 5678", false, isName))
+        assertNull(CallAlert.nameSpeech("", false, isName))
     }
 }

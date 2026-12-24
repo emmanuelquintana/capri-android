@@ -49,8 +49,11 @@
     <string name="update_downloading">Downloading… %1$d %%</string>
     <string name="update_installing">Confirm it on the screen Android shows</string>
     <string name="update_allow">Allow Capri to install apps, then come back and tap Update.</string>
-    <string name="update_failed">The update didn\'t work from here: its page opens so you can download it.</string>
-    <string name="update_conflict">This version was signed differently: uninstall Capri once and install it again. After that, updates install over.</string>
+    <string name="update_failed">The update couldn\'t be installed from here. Its page opens: download it again from Chrome and open the file to install it.</string>
+    <string name="update_conflict">Another version of Capri is installed, signed differently (for example, from Google Play or GitHub). Before uninstalling it, open that Capri and save your data: sign in to your account (Settings > Personal settings > Your account) or use “Export copy (ZIP)”. Then uninstall it, install this one, and use “Bring back my copy” or “Import copy (ZIP)”. Anything that’s only on the phone and wasn’t saved is lost.</string>
+    <string name="update_storage">There isn\'t enough free space to install the update: free up some space on your phone and try again.</string>
+    <string name="android7_title">Capri on Android 7</string>
+    <string name="android7_body">You\'re on Android 7: Capri works, but a few things are simpler so she runs smoothly:\n• She is drawn in lite mode by herself (fewer effects, no blur), unless you change it in Settings.\n• The «take a screenshot» command isn\'t available (it starts on Android 9).\n• The neural voice that runs on the phone isn\'t available; she uses your other voices.</string>
     <string name="news_photo_show">Show photo</string>
     <string name="news_photo_hide">Hide photo</string>
     <string name="news_photo_error">Couldn\'t load the photo · tap to retry</string>
@@ -225,6 +228,10 @@
     <string name="size_m">Normal</string>
     <string name="size_l">Large</string>
     <string name="size_xl">Huge</string>
+    <string name="ob_size_line">How big do you want me on your screen?</string>
+    <string name="ob_size_how">Pick a size and you\'ll see me at that size right here. You can change it later in Settings › Size.</string>
+    <string name="size_pick_hint">Preview of your screen: this is how big Capri will look.</string>
+    <string name="size_pick_now">Right now: %1$s</string>
     <string name="community_title">Join the community</string>
     <string name="community_how">Capri news before anyone else, ideas, bugs, and people who have her on their phone too. Come to the Discord and follow me on TikTok.</string>
     <string name="community_discord">Join the Discord</string>
@@ -1488,4 +1495,11 @@
     <string name="selftest_some_one">1 thing to check.</string>
     <string name="selftest_r_mic_busy">something else has the microphone (a call, the car or a song): try again in a moment.</string>
     <string name="selftest_r_mic_perm">the microphone permission is missing: give it in the phone\'s Settings.</string>
+    <string name="chat_call_btn">Call Capri</string>
+    <string name="chat_call_hang">Hang up</string>
+    <string name="chat_in_call">In a call</string>
+    <string name="chat_call_voice_on">Her voice is on for the call.</string>
+    <string name="chat_call_starting">Starting Capri for the call…</string>
+    <string name="chat_hide_title">No Capri in the chat</string>
+    <string name="chat_hide_how">While you use the chat she doesn\'t appear on screen (not sitting by the text box, not full screen). She still answers in writing, and out loud if her voice is on. Everywhere else she\'s as ever.</string>
 </resources>

@@ -17,6 +17,7 @@ import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.1
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
 import { parseCall, decide } from './call-core.js';
 import { askedPhone, phoneLine, splitPhoneChain } from './phone-orders-core.js'; // (1.16.0) the phone's instant orders, no AI (volume, battery, clipboard, settings)
+import { sizeResult, sizeLine } from './size-order-core.js'; // (1.17) «hazte más grande»: her own size, set by the same setConfig Settings uses
 import { parseClock, timeLabel, durationLabel } from './clock-core.js'; // (1.14.0) alarms and timers // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
 // (1.12.0) answering a chat from its notification, without opening the app
@@ -415,7 +416,7 @@ export const ICON_ASK = /modo [ií]cono|hazte (?:un )?[ií]cono|en (?:tu )?[ií]
 export const OFF_ASK = /quita|apaga|sin |desactiva|salir|sal |sal$|sal del|off|stop|leave|exit|d[ée]sactive|quitte|sors|desativa|desliga|sai |sai$|sai do|выключи|выйди|убери|tắt|thoát|bỏ|やめて|オフ|解除|(?<![\p{L}])aus(?![\p{L}])|beende|verlass|spegni|esci|togli/iu;
 export const iconOff = (text) => OFF_ASK.test(text);
 const CHAT_ASK = /^(?:abre (?:el |tu )?chat|hablemos|quiero hablar|platiquemos|open (?:the |your )?chat|let'?s talk|ouvre (?:le |ton )?chat|parlons|abre o chat|vamos conversar|открой чат|давай поговорим|mở chat|nói chuyện nào|nói chuyện đi|チャットを開いて|話そう|öffne (?:den |deinen )?chat|lass uns reden|apri (?:la |la tua )?chat|parliamo)(?![\p{L}])/iu;
-const LOOK_ASK = /mira (?:mi|la) pantalla|qu[ée] (?:ves|hay en mi pantalla)|look at my screen|what do you see|regarde (?:mon|l[’']) ?[ée]cran|olha (?:minha|a) tela|посмотри на (?:мой )?экран|nhìn màn hình|xem màn hình|画面を見て|何が見える|schau auf meinen bildschirm|was siehst du|guarda (?:il mio |lo )?schermo|cosa vedi/iu;
+const LOOK_ASK = /mira (?:mi|la) pantalla|qu[ée] (?:ves|hay en mi pantalla)|look at my screen|what do you see|regarde (?:mon|l[’']) ?[ée]cran|olha (?:minha|a) tela|посмотри на (?:мой )?экран|nhìn màn hình|xem màn hình|画面を見て|何が見える|schau auf meinen bildschirm|was siehst du|guarda (?:il mio |lo )?schermo|cosa vedi|(?:expl[ií]ca(?:me)?|qu[eé] significa|qu[eé] quiere decir|ay[uú]dame con) (?:este|esta|ese|esa|el|la) (?:error|mensaje|aviso|problema)|explain (?:this|the|that) (?:error|message|warning|problem)|what does this (?:error|message|warning) mean|expliqu(?:e|ez)[- ]moi (?:cette|cet|ce) (?:erreur|message|probl[èe]me)|explica (?:este|esse) (?:erro|problema|aviso)|erkl[äa]r(?:e)? (?:mir )?(?:diesen|diese|dieses) (?:fehler|meldung|problem)|spiega(?:mi)? (?:questo|quest') ?(?:errore|messaggio|problema)|объясни (?:эту|этот) (?:ошибку|сообщение)|giải thích lỗi này|このエラーを説明して/iu;
 // her own moves, asked plainly ("Capri, baila"): only when that's about all you said
 const MOVES = [
   ['dance', /^(?:baila|bailemos|ponte a bailar|dance|let'?s dance|danse|dan[çc]a|танцуй|потанцуй|nhảy đi|nhảy nào|踊って|踊ろう|tanz|tanzen|lass uns tanzen|balla|balliamo)(?![\p{L}])/iu],
@@ -446,6 +447,15 @@ const NAME = /^.*?(?<![\p{L}])(?:[ck]a ?[pb]r[iíy]s?|[ck]a[pb][ií]|ка[пб]�
 
 let liveTurn = 0;
 let turns = 0; // (1.11.0) each request of yours: an answer to an older one stays silent
+let inFlight = null; // the question her AI is on: { id, voiceId }
+function stopAsking() {
+  if (!inFlight) return;
+  const { id, voiceId } = inFlight;
+  inFlight = null;
+  window.host.chatStop?.(id);
+  window.dev?.chatVoice?.drop?.(voiceId);
+  send('voice:stop', { id: voiceId });
+}
 
 // (1.12.0, community: "cuando le pido a Capri que haga algo sin decir su nombre, no lo hace… podría decir «di mi
 // nombre primero»") something that sounded like a request, without her name (Ears.kt): she says how, now and then
@@ -461,7 +471,10 @@ export function listen({ toggleVisible, visible }) {
     send('voice:say', { id: `hint-${hinted}`, kind: 'answer', text: line, lang: LOCALES[lang] });
   });
   on('live:call', ({ on } = {}) => {
-    if (!on && liveTurn === turns) ++turns;
+    if (!on && liveTurn === turns) {
+      ++turns;
+      stopAsking();
+    }
   });
   on('capri:heard', (heard) => {
     // A slow AI request must not block the next local command.
@@ -570,6 +583,13 @@ function chatKnows(part) {
 
 /** What the phone said back for one of these orders: { line, face } (a miss says so). */
 async function phoneOrder(order, lang) {
+  if (order.what === 'size') {
+    // her size (config scale): the same save as the app's Settings; at the biggest or smallest she says so and stays
+    const now = await window.host.getConfig().catch(() => null);
+    const result = sizeResult(typeof now?.scale === 'number' ? now.scale : 0.6, order);
+    if (result.scale != null) await window.host.setConfig({ scale: result.scale }).catch(() => null);
+    return sizeLine(lang, result);
+  }
   if (order.what === 'volume') {
     let level = order.level;
     if (level == null) {
@@ -690,19 +710,39 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   const turn = ++turns;
   if (live) liveTurn = turn;
   const current = () => turn === turns && (!conv || !window.capriConv || window.capriConv === conv);
+  stopAsking(); // a newer request: the one still being asked stops, and so does what was being said of it
+  let shown = null; // her panel's message while her AI's answer is still being written
+  const write = (line) => {
+    clearInterval(panel.decodeTimer);
+    panel.onTalk?.(false);
+    panel.line.textContent = line;
+    panel.place?.();
+  };
   // (1.17.0) `say`: lo que dice en voz alta cuando el chat trae más (el plan del día, calendar.js); el panel muestra todo `line`
-  const answer = (line, face = 'smug', quote = text, aloud = true, moment = null, say = null) => {
+  // `voice`: { id } of another voice for it, or { via } that says it (chatvoice.js, what's left of it)
+  const answer = (line, face = 'smug', quote = text, aloud = true, moment = null, say = null, voice = {}) => {
     if (!current()) return;
     if (live && line && !t.wait.includes(line)) window.dev?.callmode?.answered(line); // (1.17) she doesn't repeat herself in a call
     if (live && text && line && !t.wait.includes(line)) {
       send('appchat:spoken', { conv, q: text, a: line, face });
     }
-    send('recap:bump', { k: 'voice' }); // (1.16.0) Tu recap: a voice command attended
+    if (!t.wait.includes(line)) send('recap:bump', { k: 'voice' }); // (1.16.0) Tu recap: a voice command attended
     // a spoken moment of hers (a goodbye, she's back): her recorded phrase for it, when she has one
     const own = moment && aloud ? dev.voicelines?.moment(moment, line) : null;
     if (own?.spoken) line = own.line;
-    if (!chat.open) panel.say({ kind: 'info', face, line, quote: quote || '', hold: Math.max(5000 + line.length * 45, (own?.ms || 0) + 1500) });
-    if (aloud && !own?.spoken) send('voice:say', { id: `answer-${turn}`, kind: 'answer', text: spoken(say || line), lang: locale });
+    const hold = Math.max(5000 + line.length * 45, (own?.ms || 0) + 1500);
+    if (!chat.open) {
+      // already on screen as it was written: finished in place, not typed out again
+      if (shown && panel.current === shown) {
+        write(line);
+        panel.setFace(face);
+        clearTimeout(panel.hideTimer);
+        panel.hideTimer = setTimeout(() => panel.hide(), hold);
+      } else panel.say({ kind: 'info', face, line, quote: quote || '', hold });
+    }
+    if (!aloud || own?.spoken) return;
+    if (voice.via) voice.via(spoken(say || line));
+    else send('voice:say', { id: voice.id || `answer-${turn}`, kind: 'answer', text: spoken(say || line), lang: locale });
   };
 
   if (HIDE_ASK.test(text)) {
@@ -780,6 +820,12 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
       const done = await dev.home.run(house).catch(() => null);
       if (done?.line) return answer(done.line, done.face);
     }
+  }
+  // (1.17.x) "hazme una textura de espada de fuego" (texture.js): a PNG texture; "más roja" right after one changes it
+  const tx = dev.texture?.asked?.(text);
+  if (tx) {
+    const drawn = await dev.texture.run(tx).catch(() => null);
+    if (drawn?.line) return answer(drawn.line, drawn.face);
   }
   // (1.14.0) "hazme un addon de Minecraft con una espada de fuego": she builds it with your AI (minecraft.js)
   const mc = dev.minecraft?.asked?.(text);
@@ -946,25 +992,54 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
     { role: 'user', content: `${text}\n\n${callNote ? `(Note for you, never repeat it: ${callNote} ${chat.languageNote()})` : note}` },
   ];
   // a slow answer (the free AI gives one every 45 s): she says out loud that she heard you
-  const waits = [5000, 22000].map((ms, i) => setTimeout(() => answer(t.wait[i], 'aside', text), ms));
+  const waits = [5000, 22000].map((ms, i) => setTimeout(() => answer(t.wait[i], 'aside', text, true, null, null, { id: `wait-${turn}-${i}` }), ms));
   // (Emma: the panel stayed on «…» forever) no answer in 40 s: a failure, and the panel says so
   let guard;
   const timedOut = new Promise((r) => { guard = setTimeout(() => r({ ok: false, error: 'timeout' }), 40000); });
-  const res = await Promise.race([
+  // her voice starts on her answer's first sentence, and her panel shows it, while her AI writes the rest
+  const voiceId = `answer-${turn}`;
+  inFlight = { id, voiceId };
+  // (not with her house connected: what it did may replace the answer, so that one is said whole, at the end)
+  const aloud = !house && dev.chatVoice;
+  if (aloud) aloud.follow(id, voiceId, true);
+  let written = '';
+  const off = on('chat:delta', ({ id: sid, text: piece } = {}) => {
+    if (sid !== id || !current()) return;
+    written += String(piece || '');
+    const now = clean(written).replace(/\[+$/, '').trim(); // (no tag of hers, not even half of one)
+    if (!now) return;
+    // she's answering: no «let me think» over it, and no 40 s limit (host.js watches an answer that stops)
+    clearTimeout(guard);
+    waits.forEach(clearTimeout);
+    if (chat.open) return;
+    if (shown && panel.current === shown) write(now);
+    else if (panel.say({ kind: 'info', face: 'aside', line: now, quote: text, hold: null })) shown = panel.current;
+  });
+  let res = await Promise.race([
     window.host.chatSend({ id, messages }).catch((err) => ({ ok: false, error: err.message })),
     timedOut,
-  ]).finally(() => { clearTimeout(guard); waits.forEach(clearTimeout); });
-  if (!current()) return;
-  if (!res?.ok) return answer(t.failed, 'wide');
+  ]).finally(() => { clearTimeout(guard); waits.forEach(clearTimeout); off?.(); });
+  if (res?.error === 'timeout') window.host.chatStop?.(id); // given up on: not left running
+  // (another conversation meanwhile: stopped too; a newer request or the call ending already did)
+  if (!current()) return inFlight?.id === id ? stopAsking() : undefined;
+  if (inFlight?.id === id) inFlight = null;
+  // (what she already wrote stays her answer, even if the end of it didn't come)
+  if (!res?.ok && clean(written)) res = { ok: true, text: written };
+  if (!res?.ok) {
+    dev.chatVoice?.end?.(voiceId);
+    return answer(t.failed, 'wide');
+  }
   // (1.14.0) what her AI turned on or off at home with its tag: done (clean() drops the tag from what's said)
   const acted = house ? await dev.home.fromAnswer(res.text).catch(() => null) : null;
   if (!current()) return;
-  if (acted?.line) return answer(acted.line, acted.face);
+  if (acted?.line) {
+    return answer(acted.line, acted.face);
+  }
   const said = clean(res.text) || '…';
   chat.history.push({ role: 'user', content: text });
   window.dev.chatVoiceSkip = true; // (said by answer(), not again by chatvoice.js)
   try { chat.remember({ role: 'assistant', content: said }); } finally { window.dev.chatVoiceSkip = false; }
-  answer(said, mood(said));
+  answer(said, mood(said), text, true, null, null, { via: aloud && ((line) => aloud.say(line, voiceId)) });
 }
 
 const WEATHER_SEARCH = { es: 'clima hoy', en: 'weather today', fr: 'météo aujourd’hui', pt: 'previsão do tempo hoje', ru: 'погода сегодня', vi: 'thời tiết hôm nay', ja: '今日の天気', de: 'Wetter heute', it: 'meteo oggi' };

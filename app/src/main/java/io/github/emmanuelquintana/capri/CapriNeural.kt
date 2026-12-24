@@ -795,9 +795,9 @@ object CapriNeural {
         var start = 0
         while (start < pcm.size) {
             val frames = minOf(chunk, pcm.size - start)
-            floats.clear(); floats.put(pcm, start, frames)
+            (floats as java.nio.Buffer).clear(); floats.put(pcm, start, frames)
             fx.process(buffer, frames)
-            floats.flip(); floats.get(out, start, frames)
+            (floats as java.nio.Buffer).flip(); floats.get(out, start, frames)
             start += frames
         }
         return out

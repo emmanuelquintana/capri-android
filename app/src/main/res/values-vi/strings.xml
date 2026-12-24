@@ -47,8 +47,11 @@
     <string name="update_downloading">Đang tải… %1$d %%</string>
     <string name="update_installing">Xác nhận trên màn hình Android hiện ra</string>
     <string name="update_allow">Cho phép Capri cài đặt ứng dụng, rồi quay lại và chạm Cập nhật.</string>
-    <string name="update_failed">Không cập nhật được từ đây: trang của bản cập nhật sẽ mở để bạn tải về.</string>
-    <string name="update_conflict">Phiên bản này được ký khác: gỡ Capri một lần rồi cài lại. Sau đó các bản cập nhật sẽ cài đè lên.</string>
+    <string name="update_failed">Không cài được bản cập nhật từ đây. Trang của bản cập nhật sẽ mở: hãy tải lại từ Chrome và mở tệp để cài.</string>
+    <string name="update_conflict">Đang cài một bản Capri khác, ký bằng chữ ký khác (ví dụ từ Google Play hoặc GitHub). Trước khi gỡ bản đó, hãy mở Capri đó và lưu dữ liệu: đăng nhập tài khoản (Cài đặt > Cài đặt cá nhân > Tài khoản của bạn) hoặc dùng «Xuất bản sao (ZIP)». Sau đó gỡ bản đó, cài bản này và dùng «Lấy lại bản sao» hoặc «Nhập bản sao (ZIP)». Những gì chỉ có trên điện thoại mà chưa lưu sẽ bị mất.</string>
+    <string name="update_storage">Không đủ dung lượng trống để cài bản cập nhật: hãy giải phóng bớt dung lượng trên điện thoại rồi thử lại.</string>
+    <string name="android7_title">Capri trên Android 7</string>
+    <string name="android7_body">Bạn đang dùng Android 7: Capri vẫn chạy, nhưng một vài thứ được đơn giản hóa để Capri chạy mượt hơn:\n• Capri tự vẽ ở chế độ nhẹ (ít hiệu ứng, không làm mờ), trừ khi bạn đổi trong Cài đặt.\n• Lệnh «chụp màn hình» không dùng được (có từ Android 9).\n• Giọng thần kinh chạy trên điện thoại không dùng được; Capri dùng các giọng khác của bạn.</string>
     <string name="news_photo_show">Xem ảnh</string>
     <string name="news_photo_hide">Ẩn ảnh</string>
     <string name="news_photo_error">Không tải được ảnh · chạm để thử lại</string>
@@ -222,6 +225,10 @@
     <string name="size_m">Bình thường</string>
     <string name="size_l">Lớn</string>
     <string name="size_xl">Rất lớn</string>
+    <string name="ob_size_line">Bạn muốn tôi hiển thị lớn cỡ nào trên màn hình?</string>
+    <string name="ob_size_how">Chọn một cỡ và bạn sẽ thấy tôi ở cỡ đó ngay tại đây. Bạn có thể đổi sau trong Cài đặt › Kích thước.</string>
+    <string name="size_pick_hint">Xem trước màn hình của bạn: đây là kích thước Capri sẽ hiển thị.</string>
+    <string name="size_pick_now">Hiện tại: %1$s</string>
     <string name="community_title">Tham gia cộng đồng</string>
     <string name="community_how">Tin tức về Capri trước mọi người, ý tưởng, lỗi, và những người cũng có cô ấy trên điện thoại. Vào Discord và theo dõi mình trên TikTok.</string>
     <string name="community_discord">Vào Discord</string>
@@ -1462,4 +1469,11 @@
     <string name="selftest_some_one">Có 1 điều cần kiểm tra.</string>
     <string name="selftest_r_mic_busy">có thứ khác đang dùng micro (cuộc gọi, xe hoặc một bài hát): thử lại sau một lát.</string>
     <string name="selftest_r_mic_perm">thiếu quyền micro: hãy cấp trong Cài đặt của điện thoại.</string>
+    <string name="chat_call_btn">Gọi cho Capri</string>
+    <string name="chat_call_hang">Cúp máy</string>
+    <string name="chat_in_call">Đang gọi</string>
+    <string name="chat_call_voice_on">Đã bật giọng nói của cô ấy cho cuộc gọi.</string>
+    <string name="chat_call_starting">Đang bật Capri cho cuộc gọi…</string>
+    <string name="chat_hide_title">Không có Capri trong chat</string>
+    <string name="chat_hide_how">Khi bạn dùng chat, cô ấy không hiện trên màn hình (không ngồi cạnh ô nhập, không toàn màn hình). Cô ấy vẫn trả lời bằng chữ, và bằng giọng nói nếu đã bật. Ngoài chat mọi thứ vẫn như cũ.</string>
 </resources>

@@ -5,12 +5,24 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 ## 1.17.0
 
 - **✨ Neu**
+- **Ausgaben und Zahlungen verneint:** „Ich habe die Miete nicht bezahlt“ oder „Ich habe nichts für 200 ausgegeben“ werden nicht mehr gebucht, und „Mach nicht…“ wird nicht mehr als „Mach…“ verstanden. Und „Korrigiere die letzte Ausgabe auf 300“ ändert den Betrag, ohne eine neue anzulegen.
+- **Treuere Erinnerungen, Wecker und Gewohnheiten:** „erinnere mich am Freitag um 3“ meint genau diesen Freitag (nicht heute), „in 2 Tagen“ geht, der Wecker „werktags“ wiederholt sich, und „ich habe heute kein Training gemacht“ zählt nicht mehr als erledigt.
+- **„Welche E-Mails habe ich?“:** Frag sie, und sie nennt Absender und Betreff der letzten (nie den Text; sensible werden nur gezählt). Sie nutzt die Hinweise, die sie mit „E-Mails beantworten“ schon sieht, ohne neue Berechtigungen.
+- **Weniger missverstandene Befehle:** „Wann ist mein nächster Kurs?“ überspringt keinen Song mehr, „erinnere mich, den Strom zu bezahlen“ schaltet kein Licht mehr, und „welche Zahlungen habe ich diesen Monat“ wird beantwortet.
+- **Echte Texturen in Minecraft-Add-ons:** jeder Gegenstand, Block und jede Kreatur bekommt eine eigene Pixel-Art-Textur statt eines einfarbigen Quadrats. Bitte einzeln darum („mach eine Textur für ein Feuerschwert“), schau sie dir im Chat an und ändere sie mit „roter“, „dunkler“ oder „andere Version“.
+- **Schnellere Antworten per Sprache:** Die Antwort erscheint schon, während sie geschrieben wird. Ist eine KI beschäftigt, wechselt sie früher zur nächsten.
 - **Berechtigungen bleiben nicht stumm:** Hast du Mikrofon oder Hinweise schon zweimal abgelehnt, öffnet „Erlauben“ die Einstellungen von Capri; ihre aufgenommenen Sätze laden sich selbst nach, wenn am Anfang kein Internet da war.
 - **Mikrofon wählen:** In Einstellungen › Capris Ohren siehst du die verbundenen Mikrofone (Headset, USB, Bluetooth) und wählst eins. Ist es weg, nimmt sie das automatische.
 - **Bessere Leistung auf starken Handys:** Capri schaltet den „Leichtmodus“ auf Handys mit vielen Kernen nicht mehr fälschlich ein, und ein Mikrofonwechsel in den Einstellungen gilt sofort.
 - **Nachschlagen und erzählen:** „suche bei Wikipedia nach Frida Kahlo“ oder „recherchiere Photosynthese“ und Capri liest dir die Antwort samt Quelle vor, statt den Browser zu öffnen.
 - **Deine Ordner öffnen:** „öffne meine Downloads“, „meine Fotos“ oder „meine Dateien“ öffnet sie sofort, am Handy und am PC.
 - **Rechnen und Umrechnen sofort:** „wie viel sind 15 % von 340“, „12 mal 8“, „rechne 10 Meilen in Kilometer um“, „würfle“ oder „Kopf oder Zahl“, ohne KI und ohne Verbindung. Die Tagesübersicht zählt jetzt auch bald fällige Abbuchungen und offene Gewohnheiten.
+- **Explain this error:** with an error on screen, say "explain this error" and Capri looks at it (it asks you first) and tells you what it means and how to fix it.
+- **Find your files by date:** "find the invoice PDF from October", "yesterday's files" or "open the latest PDF I downloaded". On the PC, with the newest result or the month you say.
+- **"Why is it slow?":** ask why your computer or phone is slow and she tells you which program uses the most processor and memory, how much space is left and what to do. She closes nothing on her own: closing something asks first.
+- **Summarize your documents:** on the PC say "summarize the latest PDF I downloaded". Capri finds it in your folders, tells you first and asks your AI for the summary; the text goes out only for that.
+- **Selected text:** select text in any program and press Ctrl+Alt+T (on the phone, "Capri" in the menu when you select) to fix, translate, summarize or answer it. The text goes to your AI only when you pick an option.
+- **Example routines:** say "give me some routines" and Capri adds ready-made Study, Work and Break routines (volume and timer), so "study mode" works right away.
 - **Einrichtungsanleitungen mit Stimme:** Schritt für Schritt für KI, Stimme, Berechtigungen, Musik und Konto.
 - **Beim Start erklärt dir Capri, wie du deinen KI-Schlüssel und den von Fish (beide optional) einträgst, damit sie eine Stimme bekommt:** Schritt für Schritt, mit Vorlesen, und du kannst es überspringen.
 - **„Wo habe ich … hingelegt?“:** Sag „Ich habe den Pass in die Schublade gelegt“ und frag Monate später „Wo habe ich den Pass hingelegt?“. Das bleibt nur auf deinem Handy, geht an keine KI und nicht in dein Konto; bei aktiver Sperre antwortet sie erst, wenn du die App öffnest. „Was habe ich weggelegt“ zeigt die Liste, „vergiss, wo ich den Pass hingelegt habe“ entfernt einen Eintrag. Passwörter und Zahlen speichert sie nie. Du kannst es auch unter Mein Capri › Wo ich Dinge hingelegt habe ansehen und bearbeiten.
@@ -60,6 +72,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Capri sagt dir Bescheid, wenn du angerufen wirst:** wenn ein Anruf kommt, sagt sie es laut, und du kannst wählen, ob sie sagt, wer anruft. Sie nutzt den Benachrichtigungszugriff, den du schon gegeben hast, nicht dein Telefon oder deine Kontakte. Es ist optional, und du kannst die Meldung auch an deinen PC schicken.
 
 - **🛠️ Fehlerbehebungen**
+- Capri lässt sich jetzt auf Android 7 und 7.1 installieren und läuft dort (vorher hieß es „Paket ungültig“).
 - **Spotify sagt, was nicht stimmt:** Ist die Client-ID ungültig (32 Buchstaben und Zahlen), sagt sie es, und schließt Spotify die Verbindung nicht ab, erinnert sie daran, dass das Entwickler-Dashboard Premium verlangt.
 - **Dein Konto schont das Kontingent:** höchstens ein Speichern pro Stunde, und ein fehlgeschlagenes Lesen überschreibt deine Cloud-Kopie nicht mehr.
 

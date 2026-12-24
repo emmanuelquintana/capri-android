@@ -65,6 +65,15 @@ const OWN_DONE = RX(
   'やった|完了|記録|チェック',
 );
 
+// (1.17 audit) said with a «no»: the habit was not done
+const NEGATED = RX(
+  String.raw`no|nunca|jamas|non|never|not|didnt|didn t|did not|havent|haven t|hasnt|ne|pas|jamais|nao|nicht|nie|kein|keine|не|ни|khong|chua`,
+  String.raw`ない|なかった|てない|ません`,
+);
+const LAST_ONE = RX(
+  String.raw`ese|esa|eso|este|esta|ultimo|ultima|lo anterior|that|that last|last one|esse|essa|cet|cette|dernier|derniere|diesen|dieses|letzte|letzten|этот|эту|последн\p{L}*|cai do|cai nay|ultimo|quel|quella`,
+  String.raw`それ|最後`,
+);
 // words for undoing a mistake; the word after it says which habit
 const UNDO_V = RX(
   String.raw`deshaz|deshac\p{L}*|undo|undid|annul\p{L}*|desfaz\p{L}*|desfac\p{L}*|ruckgangig|отмен\p{L}*|hoan tac|hoan lai|me equivoqu\p{L}*|equivoqu\p{L}*|me enganei|enganei|trompe\p{L}*|nham|sbagliat\p{L}*|ошиб\p{L}*|vertan|mistake|made a mistake`,
@@ -348,6 +357,11 @@ export function parse(text, habits = [], lang = 'es') {
   const own = ownMatch(f, list);
   const kw = keyWordIn(f);
 
+  // «quita el último vaso de agua»: the last entry, not the habit
+  if (!hab && DEL_V.test(f) && LAST_ONE.test(f) && (kw || own) && !CREATE_V.test(f)) {
+    const h = own || (kw && list.find((x) => x.key === kw)) || null;
+    return { kind: 'undo', id: h ? h.id : null, key: h ? h.key : kw };
+  }
   if (UNDO_V.test(f) && (hab || kw || own)) {
     const h = own || (kw && list.find((x) => x.key === kw)) || null;
     return { kind: 'undo', id: h ? h.id : null, key: h ? h.key : kw };
@@ -372,6 +386,11 @@ export function parse(text, habits = [], lang = 'es') {
     }
   }
   const lg = logIn(f, list);
+  if (lg && NEGATED.test(f)) {
+    // (1.17 audit) «no hice ejercicio hoy» / «no tomé ese vaso»: it was NOT done. Never counted as done; «ese / el último» takes the last one back.
+    if (LAST_ONE.test(f) && lg.id) return { kind: 'undo', id: lg.id, key: lg.key };
+    return null;
+  }
   if (lg) return lg;
   if (hab || STREAK.test(f)) {
     const h = own || (kw && list.find((x) => x.key === kw)) || null;

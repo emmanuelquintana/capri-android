@@ -215,6 +215,8 @@ class HostBridge(private val service: CapriService) {
         // (1.11.8) her neural voice loaded ahead, while her AI writes the answer
         "voice:warm" -> { CapriNeural.warm(service, obj(args).optString("lang", "es-MX")); FishVoice.warm(service) }
         "voice:packs" -> CapriVoice.catalog(service)
+        // (1.17.x, «saluda por su nombre») is there a recorded clip for that name (its words only; the names are not in the catalog)
+        "voice:hasName" -> CapriVoice.nameClip(service, obj(args).optString("lang", "es-MX"), obj(args).optString("name")) != null
         // (1.17, «Capri habla más») her phone's «No molestar» is on (voicelines-core.js: she says nothing of her own then)
         "voice:quiet" -> service.getSystemService(android.app.NotificationManager::class.java)
             ?.let { it.currentInterruptionFilter != android.app.NotificationManager.INTERRUPTION_FILTER_ALL } ?: false

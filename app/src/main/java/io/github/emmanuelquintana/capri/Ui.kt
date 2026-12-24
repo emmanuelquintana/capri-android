@@ -36,9 +36,9 @@ import android.widget.TextView
  * (typed out letter by letter, glitched in).
  */
 class Ui(private val a: Activity) {
-    val head: Typeface = a.resources.getFont(R.font.chakrapetch_bold)
-    val body: Typeface = a.resources.getFont(R.font.chakrapetch_semibold)
-    val mono: Typeface = a.resources.getFont(R.font.jetbrains_mono)
+    val head: Typeface = Compat.font(a, R.font.chakrapetch_bold, Typeface.DEFAULT_BOLD)
+    val body: Typeface = Compat.font(a, R.font.chakrapetch_semibold, Typeface.DEFAULT)
+    val mono: Typeface = Compat.font(a, R.font.jetbrains_mono, Typeface.MONOSPACE)
     private val density = a.resources.displayMetrics.density
     private val main = Handler(Looper.getMainLooper())
 
@@ -261,7 +261,7 @@ class Ui(private val a: Activity) {
     @Volatile var motionLevel = 2
 
     fun motionFrom(ctx: android.content.Context): Int {
-        if (!ValueAnimator.areAnimatorsEnabled()) return 0
+        if (!Compat.animatorsEnabled(ctx)) return 0
         val mode = Perf.mode(ctx)
         val motion = Store(ctx).configString("motion") ?: "auto"
         if (mode == "ultra" || motion == "off") return 0
@@ -477,7 +477,7 @@ class Ui(private val a: Activity) {
         /** The line icons of icons-spec.md: drawn on a 24-unit grid, a thin round stroke, no fill (the help dot aside). */
         private val grid = setOf(
             "camera", "clip", "search", "clapper", "help", "send", "mic", "plus", "close", "check",
-            "pin", "edit", "trash", "folder", "heart", "sparkle", "bell", "more")
+            "pin", "edit", "trash", "folder", "heart", "sparkle", "bell", "more", "call", "hangup")
 
         override fun draw(c: Canvas) {
             val b = RectF(bounds)
@@ -768,6 +768,19 @@ class Ui(private val a: Activity) {
                     path.arcTo(RectF(10f, 18f, 14f, 22f), 180f, -180f, false)
                     c.drawPath(path, p)
                 }
+                "call", "hangup" -> { // (1.17) her call button: a handset; the same one laid down (hung up) while in the call
+                    if (kind == "hangup") { c.save(); c.rotate(135f, 12f, 12f) }
+                    path.reset()
+                    path.moveTo(5f, 4f); path.lineTo(8.5f, 4f); path.lineTo(10.1f, 8f); path.lineTo(7.9f, 9.4f)
+                    path.cubicTo(9.3f, 12.3f, 11.7f, 14.7f, 14.6f, 16.1f)
+                    path.lineTo(16f, 13.9f); path.lineTo(20f, 15.5f); path.lineTo(20f, 19f)
+                    path.cubicTo(20f, 20.1f, 19.1f, 21f, 18f, 21f)
+                    path.cubicTo(9.7f, 21f, 3f, 14.3f, 3f, 6f)
+                    path.cubicTo(3f, 4.9f, 3.9f, 4f, 5f, 4f)
+                    path.close()
+                    c.drawPath(path, p)
+                    if (kind == "hangup") c.restore()
+                }
             }
             c.restore()
         }
@@ -963,7 +976,7 @@ class BoltWipe(c: Context) : View(c) {
     fun play(toRight: Boolean) {
         anim?.cancel()
         goRight = toRight
-        if (!ValueAnimator.areAnimatorsEnabled()) { // system animations off: nothing to show
+        if (!Compat.animatorsEnabled(context)) { // system animations off: nothing to show
             progress = -1f
             invalidate()
             return

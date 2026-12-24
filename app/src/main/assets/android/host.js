@@ -61,6 +61,7 @@ import { reading } from './reading.js';
 import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… by voice (Home Assistant)
 import * as imageCore from './image-core.js'; // (1.17.0) pictures from chat (image.js)
 import { minecraft } from './minecraft.js'; // (1.14.0) a Minecraft addon, made from a sentence (minecraft-core.js)
+import { textureMaker } from './texture.js'; // (1.17.x) a Minecraft texture, drawn as PNG (texture-core.js); the addons use it too
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
 import { feelings } from './feelings.js'; // (1.14.0) her moods from what you do: joy, anger, sadness, boredom (feelings-core.js)
 import { keepAsking } from './away.js';
@@ -513,21 +514,94 @@ const LAST_RESORT = {
   openrouter: ['openrouter/auto'],
   pollinations: ['openai-fast', 'openai'],
 };
+// (a list older than that no longer holds her message up: it's used at once and asked again behind it)
+const listKey = () => JSON.stringify([cfg.provider, cfg.apiKeys?.[cfg.provider] || '', cfg.customUrl || '', cfg.ollamaHost || '']);
+let listing = null; // { key, promise }: one refresh behind her at a time
+let refusedList = ''; // the key whose list was turned down: asked again before anything, as before
+// the last list of each service, for the next start (the sealed key only as a hash)
+const LISTS = 'capri.modelLists';
+const hashOf = (text) => [...text].reduce((h, ch) => Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0, 2166136261).toString(36);
+const savedLists = () => {
+  try { return JSON.parse(localStorage.getItem(LISTS)) || {}; } catch { return {}; }
+};
+function saveList(key, list) {
+  if (cfg.provider === 'ollama') return; // (what's on your own machine is asked)
+  const all = savedLists();
+  if (list) all[cfg.provider] = { h: hashOf(key), list };
+  else delete all[cfg.provider];
+  try { localStorage.setItem(LISTS, JSON.stringify(all)); } catch {}
+}
+const lastResort = () => {
+  const usual = LAST_RESORT[cfg.provider];
+  if (!usual) return null;
+  const open = usual.filter((m) => !retired.has(m));
+  return open.length ? open : usual;
+};
+// a list to talk with right now, without the network (null: it has to be asked)
+function knownList(key) {
+  // (Ollama is on your own machine, and may have been switched off: an old list of it is asked again first)
+  if (modelsFor?.key === key && (cfg.provider !== 'ollama' || Date.now() - modelsFor.at < KEEP_MODELS)) return modelsFor.list;
+  if (cfg.provider === 'ollama') return null;
+  const saved = savedLists()[cfg.provider];
+  if (saved?.h === hashOf(key) && saved.list?.length) return saved.list;
+  // (your own key, first time: its real list is waited for, or the model you picked could be missing from it)
+  return cfg.provider === 'pollinations' ? lastResort() : null;
+}
 async function refreshModels({ fresh = false } = {}) {
-  const key = JSON.stringify([cfg.provider, cfg.apiKeys?.[cfg.provider] || '', cfg.customUrl || '', cfg.ollamaHost || '']);
-  if (!fresh && modelsFor?.key === key && Date.now() - modelsFor.at < KEEP_MODELS) {
-    chatModels = modelsFor.list;
-    return chatModels;
+  const key = listKey();
+  if (!fresh && key !== refusedList) {
+    const list = knownList(key);
+    if (list) {
+      chatModels = list;
+      chatError = null;
+      chatErrorCode = null;
+      if (modelsFor?.key !== key || Date.now() - modelsFor.at >= KEEP_MODELS) {
+        if (listing?.key !== key) {
+          const run = { key, promise: fetchModels(key, true).catch(noop).finally(() => { if (listing === run) listing = null; }) };
+          listing = run;
+        }
+      }
+      return chatModels;
+    }
   }
-  chatError = null;
-  chatErrorCode = null;
+  return fetchModels(key, false);
+}
+// asks the service. `behind`: her message isn't waiting, so only good news (or a refused key) changes anything
+async function fetchModels(key, behind) {
+  if (!behind) {
+    chatError = null;
+    chatErrorCode = null;
+  }
+  let error = '';
+  let code = null;
   let listStatus = 0;
-  const list = await llm.models(cfg.provider, await llmConfig()).catch((err) => {
-    chatError = err.message;
-    chatErrorCode = err.code || null;
+  const provider = cfg.provider;
+  const list = await llm.models(provider, await llmConfig()).catch((err) => {
+    error = err.message;
+    code = err.code || null;
     listStatus = Number(err.status) || 0;
     return null;
   });
+  const authProblem = code === 'nokey' || code === 'nourl' || listStatus === 401 || listStatus === 403 || /40[13]|invalid|unauthor|no api key/i.test(error);
+  // (you changed service or key meanwhile: this answer isn't about the one she has now)
+  if (listKey() !== key) return chatModels;
+  if (authProblem) {
+    refusedList = key;
+    if (modelsFor?.key === key) modelsFor = null;
+    saveList(key, null);
+  } else if (list) refusedList = '';
+  const usable = list && provider === 'nvidia' ? nvidiaModels(list) : list;
+  if (behind) {
+    if (usable?.length) {
+      chatModels = usable;
+      modelsFor = { key, at: Date.now(), list: usable };
+      saveList(key, usable);
+      if (provider === 'ollama') refreshCloud();
+    }
+    return chatModels;
+  }
+  chatError = error || null;
+  chatErrorCode = code;
   // a slow answer once (timed out): the list from a little while ago still holds
   if (!list && modelsFor?.key === key && Date.now() - modelsFor.at < 6 * KEEP_MODELS && !/40[13]|invalid|unauthor/i.test(chatError || '')) {
     chatModels = modelsFor.list;
@@ -536,15 +610,16 @@ async function refreshModels({ fresh = false } = {}) {
   // (1.16.7, «le pongo la clave y no responde») el servicio no dejó ver su lista (tardó más de 5 s, un 5xx, 429…) pero la clave
   // está puesta y no la rechazó: se prueba con sus modelos de siempre, en vez de mandarte otra vez a pedir la clave.
   // El mensaje real, si falla, lo dice el chat. Una clave mala (401/403) o sin poner sí sigue a su configuración.
-  const authProblem = chatErrorCode === 'nokey' || chatErrorCode === 'nourl' || listStatus === 401 || listStatus === 403 || /40[13]|invalid|unauthor|no api key/i.test(chatError || '');
-  if ((!list || (cfg.provider === 'gemini' && !list.length)) && LAST_RESORT[cfg.provider] && !authProblem) {
-    chatModels = LAST_RESORT[cfg.provider].filter((m) => !retired.has(m));
-    if (!chatModels.length) chatModels = LAST_RESORT[cfg.provider];
+  if ((!list || (provider === 'gemini' && !list.length)) && LAST_RESORT[provider] && !authProblem) {
+    chatModels = lastResort();
     return chatModels;
   }
-  chatModels = list && cfg.provider === 'nvidia' ? nvidiaModels(list) : list;
-  if (chatModels?.length) modelsFor = { key, at: Date.now(), list: chatModels };
-  if (cfg.provider === 'ollama' && chatModels) refreshCloud();
+  chatModels = usable;
+  if (chatModels?.length) {
+    modelsFor = { key, at: Date.now(), list: chatModels };
+    saveList(key, chatModels);
+  }
+  if (provider === 'ollama' && chatModels) refreshCloud();
   return chatModels;
 }
 
@@ -714,8 +789,8 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
     const fresh = rankModels(chatModels || []).find((m) => !isTired(m));
     if (fresh) model = fresh;
   }
-  let busy = 0;
-  let transientRetries = 0;
+  let retried = false; // one short retry per model, never more
+  let waited = false; // a 429 waited out: once
   const watched = c.provider !== 'ollama' && c.provider !== 'claude';
   for (;;) {
     const inner = new AbortController();
@@ -739,12 +814,15 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       if (!ladder && model !== pickModel(c) && !isTired(pickModel(c))) updateConfig({ chatModel: model }); // (1.16.6: Gemini's tiers change per question, not kept)
       return text;
     } catch (err) {
-      // A 429/5xx is usually a short outage. Retry this model at most twice with jitter,
-      // then let the existing model/provider fallback take over.
-      if (cfg.aiFallback !== false && !stuck && !signal.aborted && !streamed() && transientError(err) && transientRetries < 2) {
-        const delay = Math.min(1800, 350 * (2 ** transientRetries)) + Math.floor(Math.random() * 250);
-        transientRetries++;
-        await waitAbortable(delay, signal);
+      // a spent quota or a 429 isn't back in a moment (the next key or model at once); a 5xx may be
+      const spent = Number(err?.status) === 429 || /quota|exhausted|billing|rate.?limit|too many requests/i.test(String(err?.message || ''));
+      // too many asks a second (Mistral's free key takes one), with quota left: the same model again in a second, so the
+      // one you picked still answers. Not when the service says to wait longer than that
+      const msg = String(err?.message || '');
+      const longer = Number(/retry(?:[ _-]?delay|[ _-]?after| in)["'\s:]*([\d.]+)\s*s/i.exec(msg)?.[1]) > 2;
+      if (cfg.aiFallback !== false && spent && !waited && !longer && !/quota|exhausted|billing/i.test(msg) && !stuck && !signal.aborted && !streamed()) {
+        waited = true;
+        await waitAbortable(1000, signal);
         if (!signal.aborted) continue;
       }
       if (transientError(err) && !err.code) err.code = 'busy';
@@ -763,18 +841,15 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
         if (instead && !tried.has(instead) && !signal.aborted && !streamed()) {
           tried.add(model);
           model = instead;
+          retried = false;
           continue;
         }
       }
       // (1.16.2) the free AI no longer waits out 45 s here: free-ai.js already tried its other AIs
       if (stuck && !signal.aborted) err = Object.assign(new Error('timeout'), { code: 'busy' });
-      if (stuck && !signal.aborted) busy = 1; // straight to another model
       if (signal.aborted || streamed() || !['busy', 'gone', 'signin'].includes(err.code)) throw err;
-      // (a spent quota isn't back in 1.5 s: the next model at once)
-      if (err.code === 'busy' && !/quota|exhausted|billing/i.test(err.message || '') && busy++ === 0) {
-        await new Promise((r) => setTimeout(r, 1500));
-        continue;
-      }
+      const again = async () => { retried = true; await waitAbortable(350, signal); if (signal.aborted) throw err; return true; };
+      if (err.code === 'busy' && !stuck && !spent && !retried && await again()) continue;
       if (err.code === 'busy' && !stuck) rest(model, err);
       tried.add(model);
       const ranked = c.provider === 'ollama' ? chatModels || [] : ladder || rankModels(chatModels || []);
@@ -782,9 +857,19 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       const next = ranked.find((m) => fresh(m) && !ollama.isCloud(m)) || ranked.find(fresh);
       // (1.16.3, Emma: «tengo mi Gemini y dice IA gratis saturada») with your own key, up to 4 of its models
       // when they're out of quota (each Gemini model has its own), before another AI; a slow one, 2 as before
-      if (!next || tried.size >= (c.provider !== 'pollinations' && !stuck ? 4 : 2)) throw err;
+      if (!next || tried.size >= (c.provider !== 'pollinations' && !stuck ? 4 : 2)) {
+        // (the free AI has no other model or AI behind it: one short retry)
+        if (spent && c.provider === 'pollinations' && !stuck && !waited) {
+          waited = true;
+          await waitAbortable(350, signal);
+          if (signal.aborted) throw err;
+          tried.delete(model);
+          continue;
+        }
+        throw err;
+      }
       model = next;
-      busy = 0;
+      retried = false;
     } finally {
       clearTimeout(timer);
       signal.removeEventListener('abort', stop);
@@ -824,7 +909,7 @@ async function pullModel(name, onProgress, signal) {
 async function fetchModel(name, onProgress, signal) {
   await pullModel(name, onProgress, signal);
   updateConfig({ provider: 'ollama' });
-  await refreshModels();
+  await refreshModels({ fresh: true });
   const model = chatModels?.find((m) => m === name || m.startsWith(`${name}:`));
   if (model) updateConfig({ chatModel: model });
   return model;
@@ -832,7 +917,7 @@ async function fetchModel(name, onProgress, signal) {
 
 async function pickProvider(provider) {
   updateConfig({ provider });
-  await refreshModels();
+  await refreshModels({ fresh: true });
   if (chatErrorCode) sendCommand('setupKey');
 }
 
@@ -2016,6 +2101,11 @@ window.host = {
       linkUsed.set(cfg.provider, Date.now());
     }
   }),
+  // (1.17.x) is there a picture key of yours (Gemini, OpenAI or your own picture server)? texture.js asks the picture AI only then
+  imageKeyOn: after(async () => {
+    const conf = await llmConfig();
+    return Boolean(conf.apiKeys?.gemini || conf.apiKeys?.openai || String(cfg.imageUrl || '').trim());
+  }),
   imageGenerate: after((prompt) => generateImage(prompt)),
   chatStop: (id) => chats.get(id)?.abort(),
   chatMemory: after(() => histOf(convId)),
@@ -2096,7 +2186,7 @@ window.host = {
   installOllama: ask('ollama:install', (err) => ({ ok: false, error: err.message })),
   startOllama: after(async () => {
     const res = await call('ollama:start').catch((err) => ({ ok: false, error: err.message }));
-    await refreshModels();
+    await refreshModels({ fresh: true });
     return res;
   }),
   pullModel: after(async (name) => {
@@ -2290,6 +2380,7 @@ on('settings:apply', async (p = {}) => {
   if ('gamerBubbles' in p) updateConfig({ gamerBubbles: Boolean(p.gamerBubbles) });
   // (1.17) hidden until you call her ('hide') or only her eyes ('eyes'): call-only.js
   if (['off', 'hide', 'eyes'].includes(p.callOnly)) updateConfig({ callOnly: p.callOnly });
+  if ('chatHide' in p) updateConfig({ chatHide: Boolean(p.chatHide) }); // (1.17) «Sin Capri en el chat»: the app reads it; her page keeps it when it saves
   // (1.17) what you are to her: she acts accordingly (community.js)
   if (['auto', 'friend', 'best', 'partner', 'spouse'].includes(p.relation)) updateConfig({ relation: p.relation });
   if ('longMemory' in p) updateConfig({ longMemory: Boolean(p.longMemory) });
@@ -2512,6 +2603,7 @@ ready.then(() => {
     window.dev.reading = reading(window.dev); // (1.12.0) the book you're reading: recaps without spoilers
     window.dev.home = home(window.dev); // (1.14.0) "apaga las luces": Home Assistant, so Alexa, Google Home, Hue… too
     window.dev.minecraft = minecraft(window.dev); // (1.14.0) "hazme un addon de Minecraft": the addon, saved and opened for Minecraft
+    window.dev.texture = textureMaker(window.dev); // (1.17.x) "hazme una textura de espada de fuego": a PNG, and "más roja" for it
     window.dev.clockFromText = clockFromText; // (1.14.0) an alarm or a timer typed in her chat
     window.dev.callFromText = callFromText; // (1.14.0) "llama a mamá" typed in her chat
     window.dev.community = community({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), setVisible: (v) => toggleVisible(v) }); // (1.13.0)

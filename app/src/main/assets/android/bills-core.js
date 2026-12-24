@@ -420,7 +420,7 @@ const LEAD_ASK = rx(`av[ií]s\\p{L}*|avis\\p{L}*|warn me|let me know|pr[ée]vien
 const LEAD_BEFORE = '(?:antes|before|avant|vor|prima|раньше|trước|前|d\'avance)';
 const LEAD_DAYS = rx(`(\\d{1,2}|${Object.keys(NUMW).join('|')})\\s*(?:d[ií]as?|days?|jours?|dias?|tage?n?|giorni?|giorno|дн\\p{L}*|ngày)\\s*${LEAD_BEFORE}`);
 const LIST_TERM = rx(`pagos fijos|fixed payments|fixed bills|paiements fixes|pagamentos fixos|pagamenti fissi|Fixkosten|Daueraufträge|фиксированные платежи|khoản thanh toán cố định|thanh toán cố định|固定支払い|定期支払い|定期的な支払い|cobros fijos|pagos recurrentes|suscripciones|pagos y presupuesto`);
-const LIST_ASK = rx(`${LIST_TERM.source}|qu[ée] (?:cobran|se paga|vence|toca pagar|debo pagar|tengo que pagar)|cu[aá]l es mi (?:pr[oó]ximo|siguiente) (?:pago|cobro)|pr[oó]ximo (?:pago|cobro)|cu[aá]nto (?:pago|me cobran|se paga)|what'?s due|what do i (?:pay|owe)|how much do i pay|next (?:payment|charge|bill)|what'?s (?:next|coming)|quels? (?:paiements|pr[eé]l[eè]vements)|qu'est-ce qui (?:est d[uû]|se pr[eé]l[eè]ve)|o que (?:vence|cobra)|quanto pago|quais (?:pagamentos|cobran[cç]as)|welche (?:Zahlungen|Abbuchungen)|was (?:ist|wird) (?:f[äa]llig|abgebucht)|quali (?:pagamenti|addebiti)|(?:что|какие) (?:платежи|списани\\p{L}*)|(?:各|次の|今月の|今週の)?(?:支払い|引き落とし)(?:の一覧|は何|一覧|予定)?`);
+const LIST_ASK = rx(`${LIST_TERM.source}|qu[ée] pagos? (?:tengo|hay|vienen|me tocan)|qu[ée] pago(?= (?:este|esta|en|el|la) )|(?:cu[aá]les|que) son mis pagos|what bills (?:do i (?:have|owe)|are due|are coming)|qu[ée] (?:cobran|se paga|vence|toca pagar|debo pagar|tengo que pagar)|cu[aá]l es mi (?:pr[oó]ximo|siguiente) (?:pago|cobro)|pr[oó]ximo (?:pago|cobro)|cu[aá]nto (?:pago|me cobran|se paga)|what'?s due|what do i (?:pay|owe)|how much do i pay|next (?:payment|charge|bill)|what'?s (?:next|coming)|quels? (?:paiements|pr[eé]l[eè]vements)|qu'est-ce qui (?:est d[uû]|se pr[eé]l[eè]ve)|o que (?:vence|cobra)|quanto pago|quais (?:pagamentos|cobran[cç]as)|welche (?:Zahlungen|Abbuchungen)|was (?:ist|wird) (?:f[äa]llig|abgebucht)|quali (?:pagamenti|addebiti)|(?:что|какие) (?:платежи|списани\\p{L}*)|(?:各|次の|今月の|今週の)?(?:支払い|引き落とし)(?:の一覧|は何|一覧|予定)?`);
 const LIST_ADD = rx(`${WORD}(?:apunta|anota|añade|agrega|registra|crea|apúntame|anótame|add|note|enregistre|ajoute|inscris|adicione|registre|aggiungi|segna|annota|trag|notier|hinzufüge|добавь|запиши|thêm|ghi|追加|登録|記録)${END}`);
 const OPEN_VERB = rx(`${WORD}(?:abre|abrir|ábreme|abreme|muéstrame|enséñame|open|show|ouvre|ouvrir|affiche|montre|abra|mostra|mostrar|apri|открой|открыть|покажи|mở|hiện|開いて|開く|見せて|öffne|zeig)${END}`);
 const REMOVE_RX = rx(`^(?:capri[,\\s]+)?(?:quita|quitar|qu[ií]tame|borra|borrar|b[oó]rrame|elimina|eliminar|saca|s[aá]came|cancela|cancelar|c[aá]ncela|remove|delete|cancel|supprime|supprimer|retire|enl[eè]ve|annule|remova|tira|удали|убери|отмени|xóa|bỏ|hủy|削除|消して|解約|entferne|lösche|kündige|rimuovi|elimina|togli|cancella|annulla)${END}`);
@@ -489,7 +489,16 @@ function repOf(s, dated, now) {
  *   { kind:'lead', name|null, days }   { kind:'open' }
  * Names are only words; bills.js decides whether a bill has that name.
  */
+
+// (1.17 audit) «no pagué la luz» / «no gasté 200» say the opposite: nothing is marked paid or spent (9 languages)
+const NEGATED_DONE = /(?:^|[\s,;])(?:no|nunca|todav[ií]a no|aun no|aún no|not|never|haven'?t|hasn'?t|didn'?t|did not|don'?t|do not|pas|jamais|n[aã]o|nunca|nicht|nie|kein|non|mai|не|ещё не|еще не|ch[uư]a|kh[oô]ng|なかった|ません|してない|ていない)\s+(?:he |has |ha |hemos |have |had |ho |abbiamo |haben |habe |hab |j'ai |je n'ai |ai |tenho |tem |te[nm]os |я |)?(?:pag|gast|compr|pay|paid|spen|buy|bought|pagu|pai|acab|d[eé]pens|achet|bezahl|ausgeg|gekauft|spes|pagat|comprat|speso|оплат|потрат|купил|thanh to[aá]n|tr[aả]|ti[eê]u|mua|支払|払|使|買)/iu;
+const NEG_FR = /\bn['’]ai pas (?:pay|d[eé]pens|achet)/iu;
 export function parse(text, own = 'MXN', now = Date.now()) {
+  const _s = String(text || '');
+  if ((NEGATED_DONE.test(_s) || NEG_FR.test(_s) || /(?:払|支払|使|買)(?:って|わ|い)?(?:な[いか]|ません)/u.test(_s)) && !/[?¿？]|^\s*(?:qu[eé]|cu[aá]l|cu[aá]nto|what|which|how|quel|quoi|combien|que|qual|quanto|was|welche|wie|cosa|quale|quanti|что|какие|сколько|g[iì]|bao|何|どれ)/iu.test(_s)) return null;
+  return parseInner(text, own, now);
+}
+function parseInner(text, own = 'MXN', now = Date.now()) {
   const s = String(text || '').replace(/\s+/g, ' ').trim();
   if (!s || s.length > 200 || s.split(' ').length > 26) return null;
   if (REMINDER_START.test(s) || ALARM.test(s)) return null; // a reminder or an alarm is theirs

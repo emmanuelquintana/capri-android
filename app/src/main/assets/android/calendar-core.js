@@ -216,9 +216,10 @@ const NOON = word('a mediodia|al mediodia|mediodia|a medio dia|medio dia|midi|a 
 const MIDNIGHT = word('medianoche|midnight|minuit|mezzanotte|полночь|nua dem|真夜中');
 
 // «el 15», «15 de enero», «enero 15», «en 3 días», «mañana», «el jueves»…
-const MONTH_A = new RegExp(`${B}(\\d{1,2})\\s*(?:de |of |du |di )?(${MONTH_ALT})${E}`, 'u');
+const MONTH_A = new RegExp(`${B}(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:de |of |du |di )?(${MONTH_ALT})${E}`, 'u');
 const MONTH_B = new RegExp(`${B}(${MONTH_ALT})\\s+(\\d{1,2})(?![\\d:])`, 'u');
 const IN_DAYS = new RegExp(`${B}(?:en|dentro de|in|dans|em|tra|vor|sau|trong|nach)\\s+(\\d{1,2}|${NUMALT})\\s+(?:dias?|days?|jours?|tage|giorni|дн\\p{L}*|ngay|日)${E}`, 'u');
+const END_MONTH = word('fin de mes|final de mes|a fin de mes|a finales de mes|end of (?:the )?month|fin du mois|fim do mes|no fim do mes|в конце месяца|конец месяца|cuoi thang|月末|ende des monats|zum monatsende|fine mese|fine del mese');
 const PASADO = word('pasado manana|dia despues de manana|day after tomorrow|apres.?demain|depois de amanha|послезавтра|ngay kia|dopodomani|ubermorgen|overmorgen|明後日');
 const MANANA = word('manana|tomorrow|demain|amanha|завтра|ngay mai|domani|morgen|明日');
 const HOY = word('hoy|today|aujourd.?hui|hoje|сегодня|hom nay|oggi|heute|今日|esta noche|esta tarde|tonight|this afternoon|this evening|this morning|ce soir|ce matin|cet apres.?midi|stasera|今夜|今晩');
@@ -339,6 +340,15 @@ function takeTime(st) {
   return null;
 }
 
+/** (1.17 audit) Japanese has no spaces: the date and time words get their own, so the word patterns of the other languages see them. */
+const JA_MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const jaPad = (t) => String(t ?? '')
+  .replace(/(\d{1,2})月(\d{1,2})日/gu, (_, m, d) => ` ${d} ${JA_MONTHS[Number(m) - 1] || ''} `)
+  .replace(/(\d{1,2})日/gu, ' el $1 ')
+  .replace(/([月火水木金土日])曜日?/gu, ' $1曜 ')
+  .replace(/(明後日|明日(?!の?予定)|今日(?!の?予定)|今夜|今晩|来週|今週|月末|真夜中|正午|終日|全日|\d{1,2}時半|\d{1,2}時(?:\d{1,2}分?)?)/gu, ' $1 ')
+  .replace(/\s+/g, ' ');
+
 /** El día dicho: { ms (inicio del día), label: 'today'|'tomorrow'|'day'|'week' } o null. Quita lo que usó. */
 function takeDay(st, now) {
   const t0 = startOfDay(now);
@@ -365,6 +375,10 @@ function takeDay(st, now) {
   if (r) {
     const n = /^\d/.test(r[1]) ? Number(r[1]) : NUMW[r[1]];
     return n ? { ms: addDays(t0, n), label: labelOf(addDays(t0, n)) } : null;
+  }
+  if (take(st, END_MONTH)) { // (1.17 audit) «fin de mes»: the last day of this month (today if it is the last one)
+    const last = new Date(y0.getFullYear(), y0.getMonth() + 1, 0).getTime();
+    return { ms: last, label: labelOf(last) };
   }
   if (take(st, PASADO)) return { ms: addDays(t0, 2), label: 'day' };
   if (take(st, MANANA)) return { ms: addDays(t0, 1), label: 'tomorrow' };
@@ -415,7 +429,7 @@ function dateOfMonth(now, day) {
 /** Lo que dice el usuario, en una sola lectura. Ver el encabezado del archivo. */
 export function parse(text, { now = Date.now(), lang = 'es' } = {}) {
   void lang; // los patrones oyen los 9 idiomas; el idioma solo importa al contestar (addLine…)
-  const raw = String(text ?? '');
+  const raw = jaPad(text);
   const N = fold(raw);
   if (!N.trim() || EXCLUDE.test(N)) return null;
   const t0 = startOfDay(now);
@@ -597,3 +611,26 @@ export function clashLine(lang, locale, a, b) {
 export const noneFound = (lang) => endDot(words_(lang).noneFound);
 export const needTime = (lang) => endDot(words_(lang).needTime);
 export const needDay = (lang) => endDot(words_(lang).needDay);
+
+/**
+ * (1.17 audit) The day and the time inside a sentence, for a reminder («el viernes a las 3», «pasado mañana», «el 15», «fin de mes»,
+ * the 9 languages of the agenda): { day (ms, start of that day) | null, h, m (or null), rest (the text without them) }, or null when it says no day.
+ */
+export function whenIn(text, now = Date.now()) {
+  const raw = jaPad(text);
+  const N = fold(raw);
+  if (!N.trim()) return null;
+  const st = { raw, N, work: N };
+  const t = takeTime(st);
+  const d = takeDay(st, now);
+  if (!d) return null;
+  // what is left, with the little words that hung on the day or the time («el», «on», «à», «giờ») gone with them
+  let marked = '';
+  for (let i = 0; i < raw.length; i++) marked += st.work[i] === st.N[i] ? raw[i] : '\u0001';
+  const PART = '(?:el|la|los|las|on|at|a|à|al|um|em|am|le|the|next|proximo|próximo|prochain|prochaine|de|of|en|in|vao|lúc|в|o|y|and|alle|als|für)';
+  marked = marked
+    .replace(new RegExp(`(?:(?<![\\p{L}])${PART}\\s+)+(?=\u0001)`, 'giu'), '')
+    .replace(new RegExp(`(?<=\u0001)\\s*(?:(?<![\\p{L}])(?:of|de|giờ|giờ|h|uhr)(?![\\p{L}])\\s*)+`, 'giu'), ' ')
+    .replace(/\u0001/g, ' ');
+  return { day: d.ms, h: t ? t.h : null, m: t ? t.m : null, rest: marked.replace(/\s+/g, ' ').trim() };
+}

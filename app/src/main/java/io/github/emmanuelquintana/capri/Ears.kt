@@ -13,7 +13,6 @@ import android.hardware.SensorManager
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.media.AudioAttributes
-import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
@@ -205,7 +204,10 @@ class Ears(private val service: CapriService) {
     // (1.9.0) "pongo el video en pausa para hablar con Capri y no me escucha o solo la mitad": she waited
     // for the sound to stop by checking every 3 s. Android now tells her the moment a player stops, and
     // she starts listening right then.
-    private val players = object : AudioManager.AudioPlaybackCallback() {
+    // AudioPlaybackCallback is an Android 8 class: it is only created on 26+ (never loaded on 7.x), see watchPlayers
+    private var players: AudioManager.AudioPlaybackCallback? = null
+    @android.annotation.TargetApi(26)
+    private fun newPlayersCallback(): AudioManager.AudioPlaybackCallback = object : AudioManager.AudioPlaybackCallback() {
         override fun onPlaybackConfigChanged(configs: MutableList<android.media.AudioPlaybackConfiguration>?) {
             if (!wanted || listening || speaking) return
             main.removeCallbacks(quietNow)
@@ -222,11 +224,14 @@ class Ears(private val service: CapriService) {
         if (wanted && !listening && !speaking && !audio.isMusicActive) next(0)
     }
     private var watchingPlayers = false
+    @android.annotation.TargetApi(26)
     private fun watchPlayers(on: Boolean) {
         if (on == watchingPlayers) return
+        if (android.os.Build.VERSION.SDK_INT < 26) return // no playback callbacks below Android 8: the feature just stays off there
         val audio = service.getSystemService(AudioManager::class.java) ?: return
         watchingPlayers = on
-        runCatching { if (on) audio.registerAudioPlaybackCallback(players, main) else audio.unregisterAudioPlaybackCallback(players) }
+        val cb = players ?: newPlayersCallback().also { players = it }
+        runCatching { if (on) audio.registerAudioPlaybackCallback(cb, main) else audio.unregisterAudioPlaybackCallback(cb) }
     }
 
     private var watchingDevices = false
@@ -840,7 +845,7 @@ class Ears(private val service: CapriService) {
     private var sayId = ""
     private var said = 0
     private var clipPlayer: CapriVoiceClipPlayer? = null
-    private var focus: AudioFocusRequest? = null
+    private var focus: Compat.Focus? = null
 
     private var sayKind = ""
 
@@ -857,21 +862,19 @@ class Ears(private val service: CapriService) {
     private fun takeFocus(): Boolean {
         val audio = service.getSystemService(AudioManager::class.java) ?: return true
         dropFocus() // (1.13.4) never leave an earlier request hanging: others would stay lowered
-        val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)/* (1.12.0, Emma: "en las grabaciones no se escucha") the assistant usage is left out of screen recordings */
-                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
-            .setOnAudioFocusChangeListener({ change ->
+        val req = Compat.Focus(audio, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK,
+            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)/* (1.12.0, Emma: "en las grabaciones no se escucha") the assistant usage is left out of screen recordings */
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(), main, AudioManager.OnAudioFocusChangeListener { change ->
                 if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) hushVoice()
-            }, main)
-            .build()
+            })
         focus = req
-        return audio.requestAudioFocus(req) != AudioManager.AUDIOFOCUS_REQUEST_FAILED
+        return req.request() != AudioManager.AUDIOFOCUS_REQUEST_FAILED
     }
 
     private fun dropFocus() {
         val req = focus ?: return
         focus = null
-        service.getSystemService(AudioManager::class.java)?.abandonAudioFocusRequest(req)
+        req.abandon()
     }
 
     /** Whatever she's saying stops now (a newer answer, you asked, her page closed it). */
@@ -883,6 +886,9 @@ class Ears(private val service: CapriService) {
     }
 
     private fun stopVoice() {
+        // (1.17.x) the second piece of a greeting and her name is not started once something else stops or replaces it
+        queued?.let { main.removeCallbacks(it) }
+        queued = null
         if (neuralId.isNotEmpty()) {
             val was = neuralId
             neuralId = ""
@@ -900,8 +906,9 @@ class Ears(private val service: CapriService) {
      *  [opts]: id (to follow or cancel it), kind ("answer": her words as written; "event": one of her
      *  phrases, shown only if it can't play), clip (that phrase's id). */
     fun say(text: String, lang: String, opts: JSONObject = JSONObject()) = main.post {
-        spokenText = text.take(2000)
         val part = opts.optString("part")
+        // (what she's saying, for the echo check: all of an answer that comes in parts, not only its last sentence)
+        spokenText = (if (part.isNotEmpty() && streamId.isNotEmpty() && opts.optString("id") == streamId) "$spokenText $text" else text).takeLast(2000)
         if (part.isNotEmpty()) sayPart(text, lang, opts, part == "last") else sayNow(text, lang, opts)
     }
 
@@ -944,6 +951,9 @@ class Ears(private val service: CapriService) {
         if (streamNeural || last) sayNow(text, lang, whole, streaming = streamNeural && !last)
     }
 
+    // (1.17.x) the second piece of a two-piece line (her greeting, then the name): started after CLIP_GAP_MS, see playClip
+    private var queued: Runnable? = null
+
     private fun sayNow(raw: String, lang: String, opts: JSONObject, streaming: Boolean = false) = run sayNow@{
         val text = SpeechText.numbers(raw, lang)
         val id = opts.optString("id").ifEmpty { "say-${++said}" }
@@ -979,11 +989,17 @@ class Ears(private val service: CapriService) {
         // (1.16.0) a toned answer is never swapped for a recorded phrase: the recording has its own voice and no feeling
         val tone = opts.optString("tone")
         val found = if (streaming || tone.isNotEmpty()) null else runCatching { CapriVoice.clipFor(service, lang, opts.optString("clip"), text) }.getOrNull()
-        if (found != null) { if (kind == "event") phraseWhy("plays ${found.second.id}"); return@sayNow playClip(id, found.first, found.second) }
+        if (found != null) { if (kind == "event") phraseWhy("plays ${CapriVoice.logId(found.second)}"); return@sayNow playClip(id, found.first, found.second) }
+        // (1.17.x, «Hola, Ana.») her greeting and her recorded name, one after the other: the exact words only, never toned
+        val pieces = if (streaming || tone.isNotEmpty()) null else runCatching { CapriVoice.compose(service, lang, text) }.getOrNull()
+        if (pieces != null && pieces.size == 2) {
+            if (kind == "event") phraseWhy("plays greeting + name")
+            return@sayNow playClip(id, pieces[0].first, pieces[0].second, then = pieces[1])
+        }
         // (1.16.1, Tu recap) "clipOnly": one of her recorded phrases or nothing; a phrase is never read in another voice
         if (opts.optBoolean("clipOnly")) return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "noclip") }
         // one of her phrases without its recording: she doesn't read it out in another voice
-        if (kind == "event") { phraseWhy("noclip ${opts.optString("clip")}"); return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "noclip") } }
+        if (kind == "event") { phraseWhy("noclip ${opts.optString("clip").takeUnless { it.startsWith("name.") } ?: "name"}"); return@sayNow voiceEvent(id, "VOICE_UNAVAILABLE") { put("why", "noclip") } }
         // her new answers: in the voice you picked (the phone's, as before), or in writing only
         // (V8.5) the A/B comparison asks for one engine by name (only for tests, never for her answers)
         val engine = opts.optString("engine").takeIf { kind == "test" && it in CapriVoice.ENGINES } ?: CapriVoice.answerEngine(service, lang)
@@ -1140,8 +1156,13 @@ class Ears(private val service: CapriService) {
     // (1.12.0, Emma: "sigo sin escuchar las frases pregrabadas") what happened to each of her phrases, in her log
     private fun phraseWhy(what: String) = Diag.add("I", "voice: phrase $what")
 
-    private fun playClip(id: String, lib: VoiceClipLibrary, clip: VoiceClip) {
+    // (1.17.x) the silence between two pieces of one line (her greeting, then the name): short, so it reads as one breath
+    private val CLIP_GAP_MS = 90L
+
+    /** [then]: a second piece said right after this one ended (not when it was stopped or failed; then nothing more is said). */
+    private fun playClip(id: String, lib: VoiceClipLibrary, clip: VoiceClip, then: Pair<VoiceClipLibrary, VoiceClip>? = null) {
         val store = Store(service)
+        val named = clip.eventId.startsWith("name.") // (a name is never in a log or in her page's events)
         val player = CapriVoiceClipPlayer(lib)
         clipPlayer = player
         speaking = true
@@ -1160,20 +1181,29 @@ class Ears(private val service: CapriService) {
                 if (state == "VOICE_REQUESTED") return@playEvent // (already said, above)
                 if (state == "VOICE_PROGRESS" && ev.positionMs % 500 >= 100) return@playEvent // (every half second is plenty)
                 voiceEvent(ev.requestId, state) {
-                    put("source", "clip").put("clip", clip.id).put("ms", ev.positionMs).put("duration", clip.durationMs)
-                        .put("hint", clip.animationHint).put("text", clip.text)
+                    put("source", "clip").put("clip", if (named) "" else clip.id).put("ms", ev.positionMs).put("duration", clip.durationMs)
+                        .put("hint", clip.animationHint).put("text", if (named) "" else clip.text)
                     ev.error?.let { put("error", it) }
                 }
                 // (stopped by a newer one: that one goes on, her ears don't open in between)
                 if (state in END && clipPlayer === player) {
                     clipPlayer = null
+                    val next = then
+                    if (next != null && state == "VOICE_FINISHED") {
+                        // (1.17.x) her name follows her greeting: still «speaking» meanwhile, so her ears stay shut; the
+                        // focus is kept too (the next piece takes it over). stopVoice() cancels this.
+                        val go = Runnable { queued = null; playClip(id, next.first, next.second) }
+                        queued = go
+                        main.postDelayed(go, CLIP_GAP_MS)
+                        return@playEvent
+                    }
                     dropFocus()
-                    if (state == "VOICE_ERROR") Diag.add("W", "voice clip ${clip.id}: ${ev.error}")
+                    if (state == "VOICE_ERROR") Diag.add("W", "voice clip ${CapriVoice.logId(clip)}: ${ev.error}")
                     spoke()
                 }
             }
         }.getOrElse {
-            Diag.add("W", "voice clip ${clip.id}: ${it.message}")
+            Diag.add("W", "voice clip ${CapriVoice.logId(clip)}: ${it.message}")
             null
         }
         if (res != ClipPlaybackResult.QUEUED) {

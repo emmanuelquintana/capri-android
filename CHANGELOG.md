@@ -6,12 +6,24 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Gastos y pagos al revés:** «no pagué la luz» o «no gasté 200» ya no se anotan; «no pongas…» no se confunde con «pon…». Y «corrige el último gasto a 300» cambia el importe sin crear otro.
+- **Recordatorios, alarmas y hábitos más fieles:** «recuérdame el viernes a las 3» es ese viernes (no hoy), «en 2 días» funciona, «todos los lunes y jueves…» ya no deja palabras sueltas, la alarma «de lunes a viernes» se repite, y «no hice ejercicio hoy» ya no cuenta como hecho (con «no tomé ese vaso» deshace el último).
+- **«¿Qué correos tengo?»:** pregúntaselo y te dice quién te escribió y el asunto de los últimos (nunca el texto; los sensibles solo los cuenta). Usa los avisos que ya ve con «Responder correos» encendido, sin permisos nuevos.
+- **Menos órdenes mal entendidas:** «¿cuándo es mi próxima clase?» ya no salta la canción, «recuérdame pagar la luz» ya no mueve las luces de casa y «qué pagos tengo este mes» ya responde.
+- **Texturas de verdad en los addons de Minecraft:** cada objeto, bloque y criatura sale con su textura en pixel art, no con un cuadro liso. Pídela sola («hazme una textura de espada de fuego»), mírala en el chat y cámbiala con «más roja», «más oscura» o «otra versión».
+- **Contesta antes por voz:** la respuesta aparece mientras se escribe, sin esperar a que termine. Si una IA está ocupada, pasa antes a la siguiente.
 - **Permisos que no se quedan mudos:** si ya negaste el micrófono o los avisos dos veces, el botón «Conceder» te lleva a los ajustes de Capri; y sus frases grabadas se vuelven a intentar solas si al inicio no había internet.
 - **Elige tu micrófono:** en Ajustes › Oídos de Capri ahora ves los micrófonos conectados (audífonos, USB, Bluetooth) y eliges uno. Si ya no está, usa el automático.
 - **Mejor rendimiento en teléfonos potentes:** Capri ya no activa «Modo ligero» por error en teléfonos con muchos núcleos, y al cambiar de micrófono en Ajustes el cambio se aplica al momento.
 - **Busca y te lo cuenta:** «busca en Wikipedia a Frida Kahlo» o «investiga la fotosíntesis» y Capri lee la respuesta en voz alta, con su fuente, en vez de abrir el navegador.
 - **Abre tus carpetas:** «abre mis descargas», «mis fotos» o «mis archivos» las abre directo, en el teléfono y en la compu.
 - **Cuentas y conversiones al momento:** «cuánto es el 15% de 340», «12 por 8», «convierte 10 millas a kilómetros», «tira un dado» o «cara o cruz», sin IA y sin conexión. El resumen del día ahora también cuenta tus pagos próximos y los hábitos que faltan.
+- **Explícame este error:** ante un mensaje de error en pantalla, di «explícame este error» y Capri lo mira (te pregunta primero) y te dice qué significa y cómo arreglarlo.
+- **Encuentra tus archivos por fecha:** «encuentra el PDF de la factura de octubre», «los archivos de ayer» o «abre el último PDF que bajé». En la PC, con el último resultado o el mes que digas.
+- **«¿Por qué va lenta?»:** pregúntale por qué va lenta tu compu o tu celular y te dice qué programa gasta más procesador y memoria, cuánto espacio queda y qué hacer. No cierra nada sola: si quieres cerrar algo, te pregunta antes.
+- **Resume tus documentos:** en la PC di «resume el último PDF que bajé» o «resume el Word de la factura». Capri lo busca en tus carpetas, te avisa y le pide el resumen a tu IA; el texto solo sale para eso.
+- **Texto seleccionado:** selecciona texto en cualquier programa y aprieta Ctrl+Alt+T (en el celular, «Capri» en el menú al seleccionar) para corregirlo, traducirlo, resumirlo o contestarlo. El texto solo va a tu IA cuando eliges una opción.
+- **Rutinas de ejemplo:** di «ponme rutinas de ejemplo» y Capri te deja listas Estudio, Trabajo y Descanso (volumen y temporizador), para que «modo estudio» funcione al instante.
 - **Guías de configuración con voz:** paso a paso para IA, voz, permisos, música y cuenta.
 - **Al empezar, Capri te explica cómo poner tu clave de IA y la de Fish (opcionales) para darle voz:** paso a paso, con su voz, y puedes saltarlo.
 - **«¿Dónde dejé…?»:** dile «guardé el pasaporte en el cajón» o «dejé las llaves en la bolsa azul» y meses después pregúntale «¿dónde dejé el pasaporte?». Lo apunta solo en tu teléfono, no lo manda a ninguna IA ni a tu cuenta, y con el bloqueo activado no responde hasta que lo abras. Di «qué cosas guardé» para ver la lista, «olvida dónde dejé el pasaporte» para quitar una, y no anota contraseñas ni números. También la ves y la editas en Mi Capri › Dónde dejé mis cosas.
@@ -61,6 +73,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Capri te avisa cuando te llaman:** cuando entra una llamada te lo dice en voz alta, y puedes elegir si dice quién llama. Usa el acceso a notificaciones que ya diste: no pide tu teléfono ni tus contactos. Es opcional, y también puedes mandar el aviso a tu PC.
 
 - **🛠️ Errores corregidos**
+- Capri ya se instala y funciona en Android 7 y 7.1 (antes decía “paquete no válido”).
 - **Spotify te dice qué falla:** si el Client ID no es válido (son 32 letras y números), te lo explica, y si Spotify no termina de conectar te recuerda que su panel de desarrolladores pide Premium.
 - **Tu cuenta cuida el cupo:** se guarda como máximo una vez por hora y una lectura fallida ya no puede pisar tu copia en la nube.
 

@@ -47,8 +47,11 @@
     <string name="update_downloading">ダウンロード中… %1$d %%</string>
     <string name="update_installing">Androidが表示する画面で確認してください</string>
     <string name="update_allow">カプリにアプリのインストールを許可して、戻ってからアップデートをタップしてください。</string>
-    <string name="update_failed">ここからはアップデートできませんでした。ダウンロードできるページを開きます。</string>
-    <string name="update_conflict">このバージョンは別の署名です：一度カプリをアンインストールしてから入れ直してください。その後は上書きでアップデートできます。</string>
+    <string name="update_failed">ここからはアップデートをインストールできませんでした。ページが開くので、Chromeからもう一度ダウンロードして開き、インストールしてください。</string>
+    <string name="update_conflict">ほかの署名のカプリがインストールされています（たとえば Google Play や GitHub から入れたもの）。アンインストールする前に、そのカプリを開いてデータを保存してください。アカウントにログインする（設定 > 個人設定 > あなたのアカウント）か、「コピーを書き出す（ZIP）」を使います。そのあとアンインストールしてこのバージョンを入れ、「コピーを戻す」または「コピーを読み込む（ZIP）」を使ってください。スマホにしかなく、保存していないものは失われます。</string>
+    <string name="update_storage">アップデートをインストールするための空き容量が足りません。スマホの空き容量を増やしてから、もう一度お試しください。</string>
+    <string name="android7_title">Android 7のカプリ</string>
+    <string name="android7_body">Android 7で使っています。カプリは動きますが、なめらかに動くように一部の機能を軽くしています：\n• 軽量モードで自動的に描画されます（エフェクトが少なく、ぼかしなし）。設定で変更できます。\n• 「スクリーンショットを撮って」コマンドは使えません（Android 9から使えます）。\n• スマホ内で動くニューラル音声は使えません。ほかの音声を使います。</string>
     <string name="news_photo_show">写真を見る</string>
     <string name="news_photo_hide">写真を隠す</string>
     <string name="news_photo_error">写真を読み込めませんでした · タップして再試行</string>
@@ -222,6 +225,10 @@
     <string name="size_m">普通</string>
     <string name="size_l">大</string>
     <string name="size_xl">特大</string>
+    <string name="ob_size_line">画面の中の私は、どれくらいの大きさがいい？</string>
+    <string name="ob_size_how">サイズを選ぶと、ここでそのサイズの私が見られます。あとから設定 › サイズで変えられます。</string>
+    <string name="size_pick_hint">画面のプレビュー：この大きさで Capri が表示されます。</string>
+    <string name="size_pick_now">現在：%1$s</string>
     <string name="community_title">コミュニティに参加</string>
     <string name="community_how">カプリのニュースを誰より早く、アイデア、バグ報告、そして同じくスマホにカプリがいる仲間。Discordに来て、TikTokもフォローしてね。</string>
     <string name="community_discord">Discordに参加</string>
@@ -1462,4 +1469,11 @@
     <string name="selftest_some_one">確認することが1つあるよ。</string>
     <string name="selftest_r_mic_busy">ほかのものがマイクを使ってるよ（通話、車、曲）：少ししてからもう一度ね。</string>
     <string name="selftest_r_mic_perm">マイクの許可がないよ：スマホの設定で許可してね。</string>
+    <string name="chat_call_btn">Capriに電話</string>
+    <string name="chat_call_hang">切る</string>
+    <string name="chat_in_call">通話中</string>
+    <string name="chat_call_voice_on">通話のために声をオンにしたよ。</string>
+    <string name="chat_call_starting">通話のためにCapriを起動中…</string>
+    <string name="chat_hide_title">チャットにCapriを出さない</string>
+    <string name="chat_hide_how">チャットを使っている間、彼女は画面に出ません（入力欄の横に座ることも、全画面になることもありません）。返事は文字で、声がオンなら声でも返します。チャット以外はいつも通りです。</string>
 </resources>

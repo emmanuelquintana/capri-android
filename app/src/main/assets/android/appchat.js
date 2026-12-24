@@ -111,6 +111,16 @@ export function appChat({ lang }) {
       const taken = await Promise.resolve(dev?.share?.link(text, id)).catch(() => false);
       if (taken) return;
     }
+    // (1.17.x) «hazme una textura de espada de fuego»: a pixel-art PNG (texture.js); «más roja» changes the last one
+    const wantsTexture = short ? window.dev?.texture?.asked?.(text) : null;
+    if (wantsTexture) {
+      dev?.capri?.pulse?.();
+      const made = await window.dev.texture.run(wantsTexture).catch(() => ({ line: (IMAGE_FAILED[lang()] || IMAGE_FAILED.en), face: 'aside' }));
+      send('appchat:reply', { id, text: made.line, face: made.face || 'smug', ok: Boolean(made.image), ...(made.image ? { image: made.image } : {}) });
+      if (made.image) dev?.chatVoice?.say?.(made.spoken || made.line, `app-${id}`);
+      else dev?.chatVoice?.end?.(`app-${id}`);
+      return;
+    }
     // (1.17.0) «dibuja un círculo azul», «crea una imagen de… para ibisPaint»: a simple shape she draws herself, the rest from
     // the picture AI of your key; saved as PNG (and a layered PSD) in the gallery, opened in ibisPaint on tap (image.js)
     const wantsImage = short ? images.ask(text) : null;
