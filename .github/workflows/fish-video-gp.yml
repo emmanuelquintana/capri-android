@@ -1,11 +1,11 @@
-name: Voz de Fish para el video 1.17
+name: Voz de Fish para el video Google Play 1.17
 
 # Solo en esta rama: genera las frases del video con la voz de Fish de Capri (tools/fishvid/lines.json)
 # y las deja en la rama (fishvid-out/voz).
 on:
   push:
-    branches: [claude/project-thread-sbm0uc]
-    paths: ['tools/fishvid/**', '.github/workflows/fish-video-117.yml']
+    branches: [claude/project-thread-ejkevg]
+    paths: ['tools/fishvid/**', '.github/workflows/fish-video-gp.yml']
 
 permissions:
   contents: write

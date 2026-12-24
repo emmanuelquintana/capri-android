@@ -1,204 +1,36 @@
 [
  {
-  "id": "v117-es-01-intro",
+  "id": "vgp-es-01-intro",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "¡Choom! Llegó Capri uno punto diecisiete, en Android y PC. Es la actualización más grande hasta hoy."
+  "text": "¡Choom! La actualización uno punto diecisiete de Capri ya está en Google Play."
  },
  {
-  "id": "v117-es-02-espera",
+  "id": "vgp-es-02-pasos",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Nunca parezco trabada: te digo qué pasa, te dejo cancelar, y si algo falla pongo el botón que lo arregla."
+  "text": "Abre Play Store, busca Capri y toca Actualizar. Así de fácil."
  },
  {
-  "id": "v117-es-03-deshacer",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Y si te entendí mal, di deshacer."
- },
- {
-  "id": "v117-es-04-caricias",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Mantén el dedo sobre mí para mi menú rápido, o acaríciame y ronroneo."
- },
- {
-  "id": "v117-es-05-gastos",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Gastos por voz o con foto del ticket, pagos fijos y presupuestos, todo en tu teléfono."
- },
- {
-  "id": "v117-es-06-agenda",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Agenda, hábitos, listas y dónde dejaste tus cosas, con solo decírmelo."
- },
- {
-  "id": "v117-es-07-correos",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Pregúntame qué correos tienes o qué te perdiste. Te aviso cuando te llaman y te ayudo a contestar, siempre con tu permiso."
- },
- {
-  "id": "v117-es-08-llamada",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Modo llamada: di Capri, llámame, y hablamos como en una llamada de verdad."
- },
- {
-  "id": "v117-es-09-privacidad",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Tu cuenta puede ser privada: claves y chat cifrados, con huella o PIN."
- },
- {
-  "id": "v117-es-10-enlace",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Conecta tu celular y tu compu por Wi-Fi y pásame fotos, enlaces y archivos."
- },
- {
-  "id": "v117-es-11-crear",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Creo imágenes para ibisPaint y texturas de verdad para Minecraft."
- },
- {
-  "id": "v117-es-12-cobalto",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Nuevo juego: Cobalto, un RPG cyberpunk de cinco pisos."
- },
- {
-  "id": "v117-es-13-orden",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Acomodamos toda la interfaz, hay más guías con voz, y un modo de pruebas: di Capri, revísate, y te digo qué te falta configurar."
- },
- {
-  "id": "v117-es-14-animaciones",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Y ahora puedes subir tus propias animaciones en la web. Emma las aprueba, y las descargas en la tienda de la comunidad."
- },
- {
-  "id": "v117-es-15-rapida",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Además contesto mucho más rápido, y eliges tu micrófono."
- },
- {
-  "id": "v117-es-16-cta",
-  "lang": "es",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Actualiza ya. Es gratis, y lo encuentras en la web de Capri."
- },
- {
-  "id": "v117-es-17-follow",
+  "id": "vgp-es-03-follow",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
   "text": "Sígueme para no perderte nada. ¡Nos vemos en Night City!"
  },
  {
-  "id": "v117-en-01-intro",
+  "id": "vgp-en-01-intro",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Hey choom! Capri one point seventeen is here, on Android and PC. It's our biggest update yet."
+  "text": "Choom! Capri update one point seventeen is now on Google Play."
  },
  {
-  "id": "v117-en-02-espera",
+  "id": "vgp-en-02-pasos",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "I never look stuck: I tell you what's happening, let you cancel, and if something fails I put the fix button right there."
+  "text": "Open the Play Store, search for Capri and tap Update. That easy."
  },
  {
-  "id": "v117-en-03-deshacer",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "And if I got it wrong, just say undo."
- },
- {
-  "id": "v117-en-04-caricias",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Hold your finger on me for my quick menu, or pet me and I purr."
- },
- {
-  "id": "v117-en-05-gastos",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Expenses by voice or receipt photo, fixed payments and budgets, all on your phone."
- },
- {
-  "id": "v117-en-06-agenda",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Agenda, habits, lists and where you left your things, just by telling me."
- },
- {
-  "id": "v117-en-07-correos",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Ask me what emails you have or what you missed. I tell you when someone calls and help you reply, always with your permission."
- },
- {
-  "id": "v117-en-08-llamada",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Call mode: say Capri, call me, and we talk like a real phone call."
- },
- {
-  "id": "v117-en-09-privacidad",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Your account can be private: keys and chat encrypted, with fingerprint or PIN."
- },
- {
-  "id": "v117-en-10-enlace",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Link your phone and your computer over Wi-Fi and send me photos, links and files."
- },
- {
-  "id": "v117-en-11-crear",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "I make images for ibisPaint and real textures for Minecraft."
- },
- {
-  "id": "v117-en-12-cobalto",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "New game: Cobalt, a five-floor cyberpunk RPG."
- },
- {
-  "id": "v117-en-13-orden",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "We tidied up the whole interface, added more voice guides, and a test mode: say Capri, check yourself, and I'll tell you what's left to set up."
- },
- {
-  "id": "v117-en-14-animaciones",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "And now you can upload your own animations on the website. Emma approves them, and you download them in the community store."
- },
- {
-  "id": "v117-en-15-rapida",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Plus I answer much faster, and you pick your microphone."
- },
- {
-  "id": "v117-en-16-cta",
-  "lang": "en",
-  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Update now. It's free, and you'll find it on the Capri website."
- },
- {
-  "id": "v117-en-17-follow",
+  "id": "vgp-en-03-follow",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
   "text": "Follow me so you don't miss anything. See you in Night City!"
