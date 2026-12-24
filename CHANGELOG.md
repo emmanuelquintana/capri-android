@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.17.0
 
 - **✨ Novedades**
+- **Contesta antes por voz:** la respuesta aparece mientras se escribe, sin esperar a que termine. Si una IA está ocupada, pasa antes a la siguiente.
 - **Permisos que no se quedan mudos:** si ya negaste el micrófono o los avisos dos veces, el botón «Conceder» te lleva a los ajustes de Capri; y sus frases grabadas se vuelven a intentar solas si al inicio no había internet.
 - **Elige tu micrófono:** en Ajustes › Oídos de Capri ahora ves los micrófonos conectados (audífonos, USB, Bluetooth) y eliges uno. Si ya no está, usa el automático.
 - **Mejor rendimiento en teléfonos potentes:** Capri ya no activa «Modo ligero» por error en teléfonos con muchos núcleos, y al cambiar de micrófono en Ajustes el cambio se aplica al momento.
