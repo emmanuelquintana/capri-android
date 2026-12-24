@@ -18,7 +18,7 @@
 // gamer mode) touches go through her, all but her face: a handle to move her or open her menu.
 
 import { send } from './native.js';
-import { Finger, Strokes, TURNS, NEAR, nearest, outOfDrawing } from './touch-core.js';
+import { Finger, Strokes, SLOP, TURNS, NEAR, nearest, outOfDrawing } from './touch-core.js';
 
 const RECENT_MS = 4000; // a touch this recent still counts as "the pointer is here"
 const HOLD_MS = 420; // held still this long: let go for her menu
@@ -159,7 +159,7 @@ export class Touch {
       if (onHer && capri?.dormant) window.dispatchEvent(new CustomEvent('capri:sleep-wake'));
       let reach = 0;
       try { if (onHer) reach = this.reach(capri, at, pose); } catch {}
-      const d = { ...p, id: e.touches[0].identifier, at, off, target, pose, started: false, petting: false, menu: false, onHer, finger: new Finger({ ...p, reach }) };
+      const d = { ...p, t: e.timeStamp, id: e.touches[0].identifier, at, off, target, pose, started: false, petting: false, menu: false, onHer, chip, finger: new Finger({ ...p, reach }) };
       this.drag = d;
       if (!onHer && !chip) return;
       this.ours = performance.now();
@@ -213,7 +213,7 @@ export class Touch {
       } else if (d.petting) {
         window.dev?.petting?.stroke(p);
       } else if (!d.started) {
-        const is = d.finger.move(p.x, p.y, performance.now());
+        const is = d.finger.move(p.x, p.y, e.timeStamp);
         if (d.finger.moving) clearTimeout(this.holdTimer);
         if (is === 'pet') {
           clearTimeout(this.lateTimer);
@@ -240,9 +240,10 @@ export class Touch {
       }
       const d = this.drag;
       if (d && e.type === 'touchend' && !d.started && !d.petting && !d.menu && !d.finger.moving) {
-        // a phone short of breath: the finger came down, went and left before her page heard of it moving
+        // a phone short of breath: the finger came down, went (or stayed a while) and left before her page heard of it
         const t = e.changedTouches[0];
-        if (d.finger.move(t.clientX, t.clientY, performance.now()) === 'drag') {
+        if ((d.onHer || d.chip) && e.timeStamp - d.t >= HOLD_MS && Math.hypot(t.clientX - d.x, t.clientY - d.y) < SLOP) d.finger.held = true;
+        else if (d.finger.move(t.clientX, t.clientY, e.timeStamp) === 'drag') {
           this.grab(d);
           this.mouse('mousemove', t.clientX + d.off.x, t.clientY + d.off.y, null, 1);
         }

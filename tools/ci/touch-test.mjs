@@ -14,7 +14,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 adb('install', '-r', process.argv[2]);
 sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS || true`);
 sh(`appops set ${PKG} SYSTEM_ALERT_WINDOW allow`);
-sh('setprop persist.log.tag.InputDispatcher VERBOSE; input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; input keyevent KEYCODE_HOME');
+sh('input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; input keyevent KEYCODE_HOME');
 sh(`am start-foreground-service -n ${PKG}/.CapriService -a capri.MENU`);
 
 let ws, id = 0;
@@ -76,7 +76,7 @@ const place = () => ev(`
     capri.__spied = true;
     const pet = capri.onPet; capri.onPet = (p, ...a) => { if (p === 'start') window.__g.pets += 1; return pet?.call(capri, p, ...a); };
     const up = capri.pickUp.bind(capri); capri.pickUp = (...a) => { window.__g.grabs += 1; return up(...a); };
-    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, () => window.__g.touch.push(t.slice(5) + '@' + Math.round(performance.now())), true);
+    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, (e) => window.__g.touch.push(t.slice(5) + '@' + Math.round(performance.now())), true);
   }
   window.__g = { pets: 0, grabs: 0, touch: [] };
   await new Promise((r) => setTimeout(r, 1500));
@@ -105,24 +105,30 @@ const rub = ([x, y], k) => {
   out.push(line(1, 1830, x));
   writeFileSync('/tmp/rub.txt', `${out.join('\n')}\n`);
   adb('push', '/tmp/rub.txt', '/data/local/tmp/rub.txt');
-  sh('monkey -f /data/local/tmp/rub.txt 1');
+  sh('monkey -f /data/local/tmp/rub.txt 1 >/dev/null');
 };
 
 let bad = 0;
-const check = async (name, run, ok) => {
-  const at = await reset();
-  sh('logcat -c');
-  await run(at);
-  await wait(1000);
-  const g = await got();
+// `lasts`: ms the finger is down. This emulator sometimes stops for a second and hands the whole gesture over at once:
+// a rub or a hold that reached her page in a fraction of its time says nothing, so it's done again (and it says so).
+const check = async (name, run, ok, lasts = 0) => {
+  let g;
+  for (let i = 0; i < 6; i++) {
+    const at = await reset();
+    await run(at);
+    await wait(1000);
+    g = await got();
+    const [from, to] = [g.touch[0], g.touch.at(-1)].map((t) => Number(t?.split('@')[1]));
+    if (ok(g) || !lasts || !(to - from < lasts * 0.7)) break;
+    console.log(`     (the emulator stalled: ${lasts} ms of finger in ${to - from}; again)`);
+  }
   if (!ok(g)) bad += 1;
   console.log(`${ok(g) ? 'ok  ' : 'FAIL'} ${name}  ${JSON.stringify(g)}`);
-  if (!ok(g)) console.log(JSON.stringify(at), '\n' + sh('logcat -d -v time CapriTouch:V InputDispatcher:V InputManager:V WindowManager:W ViewRootImpl:W chromium:V cr_:V *:S').split('\n').slice(-60).join('\n'));
 };
-await check('held by the head: her menu', (p) => hold(p.head), (g) => g.menu);
-await check('held by the legs: her menu', (p) => hold(p.legs), (g) => g.menu);
-await check('held while she floats: her menu', async (p) => { await ev('return window.dev.poses.play("float", { hold: 0, now: true, chat: true })'); await wait(1500); hold(p.head); }, (g) => g.menu);
-await check('a finger back and forth on her head: petted', (p) => rub(p.head, p.k), (g) => g.pets === 1 && !g.grabs);
+await check('held by the head: her menu', (p) => hold(p.head), (g) => g.menu, 1300);
+await check('held by the legs: her menu', (p) => hold(p.legs), (g) => g.menu, 1300);
+await check('held while she floats: her menu', async (p) => { await ev('return window.dev.poses.play("float", { hold: 0, now: true, chat: true })'); await wait(1500); hold(p.head); }, (g) => g.menu, 1300);
+await check('a finger back and forth on her head: petted', (p) => rub(p.head, p.k), (g) => g.pets === 1 && !g.grabs, 1830);
 await check('dragged by the head', (p) => drag(p.head), (g) => g.grabs === 1 && g.x > 40);
 await check('dragged by the legs', (p) => drag(p.legs), (g) => g.grabs === 1 && g.x > 40);
 console.log(bad ? `${bad} failed` : 'all passed');
