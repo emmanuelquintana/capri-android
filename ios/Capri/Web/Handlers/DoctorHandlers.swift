@@ -49,8 +49,10 @@ func registerDoctorHandlers(_ bridge: CapriBridge) {
 
     // Como Ears.setConversation: devuelve lo que quedó, aquí lo que se pidió (no hay modo llamada en iOS todavía).
     bridge.register("voice:call") { args in
-        DoctorHandlers.callOn = BridgeArgs.bool(args, "on")
-        return DoctorHandlers.callOn
+        // El oído de iPhone solo atiende cuando dices su nombre: el modo llamada (hablar seguido) aún no existe aquí.
+        // Se responde «no» para que la página lo diga («ahora no puedo») en vez de fingir que empezó.
+        DoctorHandlers.callOn = false
+        return false
     }
 
     // Como Ears.setDictating: true si el dictado quedó encendido.

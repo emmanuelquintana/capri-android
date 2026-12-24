@@ -46,6 +46,10 @@ targets:
           - PrivacyInfo.xcprivacy
       - path: ../CHANGELOG.md
         buildPhase: resources
+      # (1.17) El registro en los otros 8 idiomas (changelog/en.md, fr.md…): la lista de Novedades sale en el idioma de la app.
+      - path: ../changelog
+        type: folder
+        buildPhase: resources
       - path: Capri/PrivacyInfo.xcprivacy
         buildPhase: resources
       # Todo app/src/main/assets como carpeta «assets» del bundle (Capri.app/assets/…).
