@@ -456,11 +456,20 @@ function stopAsking() {
   window.dev?.chatVoice?.drop?.(voiceId);
   send('voice:stop', { id: voiceId });
 }
+// (1.17) the Cancel button or «cancela» while she is still thinking: the ask stops and nothing she answers later is said or done
+// (turns moves on, so the answer that may still arrive is dropped by current(); stopAsking() aborts the request and her voice)
+function cancelAsking() {
+  if (!inFlight) return false;
+  ++turns;
+  stopAsking();
+  return true;
+}
 
 // (1.12.0, community: "cuando le pido a Capri que haga algo sin decir su nombre, no lo hace… podría decir «di mi
 // nombre primero»") something that sounded like a request, without her name (Ears.kt): she says how, now and then
 let hinted = 0;
 export function listen({ toggleVisible, visible }) {
+  if (window.dev) { window.dev.cancelAsking = cancelAsking; window.dev.asking = () => inFlight; }
   on('capri:unnamed', () => {
     const dev = window.dev;
     if (!dev?.brain || Date.now() - hinted < 10 * 60 * 1000 || dev.chat?.open) return;
@@ -483,6 +492,7 @@ export function listen({ toggleVisible, visible }) {
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
     // (1.17) «Dictar y pulir»: while she's taking a dictation, what the mic hears is the message (or its edit words), never an order nor memory
     if (window.dev.dictate?.heard(heard.text)) return;
+    if (window.dev.waiting?.heard(heard.text)) return; // (1.17) «cancela» while she is still thinking
     // (1.17) modo llamada: «llámame» starts it; in a call, «cuelga» ends it (she says bye)
     const cm = window.dev.callmode;
     if (cm && !cm.active && cm.wantsCall(heard.text)) { cm.start(); return; }

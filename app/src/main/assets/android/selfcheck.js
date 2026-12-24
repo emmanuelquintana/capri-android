@@ -39,7 +39,7 @@ async function factsNow() {
   return facts;
 }
 
-async function run(fix) {
+export async function run(fix) {
   if (fix === 'ai_free') {
     const res = await window.host?.useProvider?.({ provider: 'pollinations' }).catch(() => null);
     return Boolean(res?.ok);

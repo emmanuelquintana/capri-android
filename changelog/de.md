@@ -6,6 +6,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 
 - **✨ Neu**
 - **Erinnerungen: Hinweis, wenn sie sich verspäten können:** Lässt dein Handy Capri nicht auf die Minute klingeln, sagt sie es dir einmal beim Anlegen einer Erinnerung und bietet an, „Wecker und Erinnerungen“ zu öffnen. Sagst du nein, wird sie trotzdem gespeichert und sie fragt nicht wieder.
+- **Sie wirkt nie festgefahren:** Während sie auf die KI wartet, sagt Capri, was los ist („ich denke nach“, „die KI ist beschäftigt, ich probiere eine andere“), und du kannst abbrechen. Bei Fehlern (Schlüssel, Internet, Mikrofon) sagt sie es in einem Satz und zeigt gleich den Button zur Lösung.
 - **Ausgaben und Zahlungen verneint:** „Ich habe die Miete nicht bezahlt“ oder „Ich habe nichts für 200 ausgegeben“ werden nicht mehr gebucht, und „Mach nicht…“ wird nicht mehr als „Mach…“ verstanden. Und „Korrigiere die letzte Ausgabe auf 300“ ändert den Betrag, ohne eine neue anzulegen.
 - **Treuere Erinnerungen, Wecker und Gewohnheiten:** „erinnere mich am Freitag um 3“ meint genau diesen Freitag (nicht heute), „in 2 Tagen“ geht, der Wecker „werktags“ wiederholt sich, und „ich habe heute kein Training gemacht“ zählt nicht mehr als erledigt.
 - **„Welche E-Mails habe ich?“:** Frag sie, und sie nennt Absender und Betreff der letzten (nie den Text; sensible werden nur gezählt). Sie nutzt die Hinweise, die sie mit „E-Mails beantworten“ schon sieht, ohne neue Berechtigungen.
