@@ -270,6 +270,15 @@ export class Touch {
           this.grab(d);
           this.mouse('mousemove', t.clientX + d.off.x, t.clientY + d.off.y, null, 1);
         }
+      } else if (d?.onHer && e.type === 'touchend' && !d.started && !d.petting && (d.menu || d.finger.held)) {
+        // the same, thought held still (her menu maybe open already) until the lift said how far it had gone: moved
+        const t = e.changedTouches[0];
+        if (d.menu ? Math.hypot(t.clientX - d.x, t.clientY - d.y) > MENU_SLOP : d.finger.move(t.clientX, t.clientY, e.timeStamp) === 'drag') {
+          if (d.menu) window.host?.closeMenu?.();
+          d.menu = false;
+          this.grab(d);
+          this.mouse('mousemove', t.clientX + d.off.x, t.clientY + d.off.y, null, 1);
+        }
       }
       if (d && (d.started || d.petting) && e.type === 'touchend' && [...e.touches].some((t) => t.identifier === d.id)) return; // (another finger let go, not hers)
       this.drag = null;

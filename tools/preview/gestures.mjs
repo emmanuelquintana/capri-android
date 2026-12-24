@@ -158,6 +158,19 @@ await check('dragged so fast that only the lift is heard', async (p) => page.eva
   go('touchstart', [t(x, y)], [t(x, y)]);
   go('touchend', [], [t(x + 90, y - 110)]);
 }, p.legs), (g) => g.grabs === 1 && Math.abs(g.pos.x - 200) > 50);
+for (const ms of [550, 1000]) {
+  await check(`dragged, but only the lift is heard, ${ms} ms later: moved, no menu`, async (p) => {
+    await page.evaluate(async ([x, y, still]) => {
+      const el = document.elementFromPoint(x, y);
+      const t = (cx, cy) => new Touch({ identifier: 7, target: el, clientX: cx, clientY: cy });
+      const go = (type, on, ch) => el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: on, changedTouches: ch }));
+      go('touchstart', [t(x, y)], [t(x, y)]);
+      await new Promise((r) => setTimeout(r, still));
+      go('touchend', [], [t(x + 90, y - 110)]);
+    }, [...p.head, ms]);
+    await wait(400);
+  }, (g) => g.grabs === 1 && !g.menu && Math.abs(g.pos.x - 200) > 50);
+}
 await check('held while the phone is stuck, heard all at once: her menu', async (p) => {
   const t = Date.now() / 1000;
   const [x, y] = p.head;
