@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ¿Suena de verdad un recordatorio? En un emulador, con la app de depuración: se escribe un recordatorio en su configuración,
 # la app se cierra, y se mira que su notificación llegue a la hora. Casos: (A) app cerrada, (B) sin el permiso de alarmas exactas,
-# (C) tras reiniciar el emulador, (D) mañana, adelantando el reloj (este no hace fallar la prueba).
+# (C) tras reiniciar el emulador (Android 14 quita el permiso de alarmas exactas al reiniciar: la alarma es inexacta y puede llegar casi 3 min tarde), (D) mañana, adelantando el reloj (este no hace fallar la prueba).
 pkg=io.github.emmanuelquintana.capri
 apk=app/build/outputs/apk/github/debug/app-github-debug.apk
 fail=0
@@ -66,7 +66,7 @@ for i in 1 2 3 4 5 6 7 8 9 10 11 12; do n=$(sh dumpsys alarm | grep -c "$pkg"); 
 echo "reiniciado; alarmas de Capri a los $((i*5))s: $n"
 echo "diagnóstico: $(sh dumpsys package $pkg | grep -E 'stopped=|firstInstallTime' | tr -s ' ' | tr '\n' ' ')"
 adb logcat -d | grep -E "BOOT_COMPLETED|BootReceiver|Agenda|agenda:" | head -8
-if ! rang "PRUEBA-C-reinicio" 300; then
+if ! rang "PRUEBA-C-reinicio" 480; then
   fail=1
   echo "hora del teléfono: $(sh date) (epoch $(sh date +%s)); el recordatorio era para epoch $(sh grep -o '"at":[0-9]*' /dev/null 2>/dev/null)"
   adb shell "run-as $pkg cat files/config.json" | head -c 400; echo
