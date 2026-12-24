@@ -2144,6 +2144,9 @@ window.host = {
   hearRecord: (seconds, source = 'mic', frame = false) => call('audio:record', { seconds: Math.min(60, Math.max(3, Number(seconds) || 10)), source, frame: !!frame }).catch(() => null),
   // until when every model she looks with is resting (ran out): her live looks wait till then
   lookResting: () => aiResting(lookModels()),
+  // (1.17 audit) Android only: can she ring a reminder on the exact minute? and the phone's screen to allow it
+  exactAlarm: () => call('alarm:exact').catch(() => true),
+  exactOpen: () => call('alarm:askExact').catch(() => false),
   lookWhere: after(() => {
     const model = ['ollama', 'pollinations', 'custom'].includes(cfg.provider) ? pickModel(cfg) : lookModel() || pickModel(cfg);
     const provider = cfg.provider === 'ollama' && ollama.isCloud(model) ? 'Ollama' : llm.PROVIDERS[cfg.provider]?.label || cfg.provider;
