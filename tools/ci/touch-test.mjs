@@ -3,7 +3,7 @@
 //
 //   node tools/ci/touch-test.mjs app.apk
 
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 const PKG = 'io.github.emmanuelquintana.capri';
@@ -14,6 +14,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 adb('install', '-r', process.argv[2]);
 sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS || true`);
 sh(`appops set ${PKG} SYSTEM_ALERT_WINDOW allow`);
+sh('settings put global hide_error_dialogs 1'); // (the home screen here stops answering now and then: Android's notice about it sits on top of her)
 sh('input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; input keyevent KEYCODE_HOME');
 sh(`am start-foreground-service -n ${PKG}/.CapriService -a capri.MENU`);
 
@@ -31,7 +32,17 @@ const connect = async () => {
       ws = new WebSocket(page.webSocketDebuggerUrl);
       await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = ws.onclose = () => no(new Error('no line to her page')); setTimeout(ws.onclose, 10000); });
       app ||= pid;
-      if (pid !== app) throw Object.assign(new Error('her app went down and came back'), { fatal: true });
+      if (pid !== app) {
+        // Android takes her down with Google Play services when those restart on their own, as they do on a new emulator:
+        // all of it again, once. Any other reason is hers, and a failure.
+        const why = sh(`dumpsys activity exit-info ${PKG} | grep -E "pid=${app} |reason=|description=|trace=" | head -6; true`).trim();
+        console.log('     (her app went down)', why);
+        console.log(sh('logcat -d -v time | grep -E "F/DEBUG|E/AndroidRuntime|F/libc|lowmemorykiller|has died|Killing" | tail -60; logcat -b crash -d -v time | tail -40; free -m; true'));
+        if (/reason=12 |DEPENDENCY DIED/.test(why) && !process.env.AGAIN) {
+          process.exit(spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit', env: { ...process.env, AGAIN: '1' } }).status ?? 1);
+        }
+        throw Object.assign(new Error('her app went down and came back'), { fatal: true });
+      }
       ws.onclose = () => { // (the line to her page, cut: what was going on, and what was asked fails)
         lost += 1;
         console.log('     (the line to her page was cut)');
@@ -69,6 +80,21 @@ const up = async () => {
   }
 };
 await up();
+// Before giving up: is her page alive (drawing, seen, its effects going), and who else is on the screen.
+const state = async () => {
+  try {
+    console.log('her page:', JSON.stringify(await ev(`
+      let n = 0, on = true;
+      const f = () => { n += 1; if (on) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+      await new Promise((r) => setTimeout(r, 2000));
+      on = false;
+      const c = window.dev?.capri;
+      return { frames: n, visible: document.visibilityState, hidden: c?.hidden, alpha: c?.p.alpha, busy: c?.busy, pose: window.dev?.poses?.active, fx: c?.fx?.running, items: c?.fx?.items?.map((i) => i.type + ' ' + Math.round(performance.now() - i.born) + '/' + Math.round(i.life)), touch: window.__g?.touch };
+    `)));
+    console.log(sh(`dumpsys window | grep -E "mCurrentFocus|Not Responding|Application Error" | head; logcat -d -v time | grep -E "capri-js|ANR|InputDispatcher|AndroidRuntime|Killing" | tail -25; true`));
+  } catch (err) { console.log(err.message); }
+};
 // past her welcome, and nothing on her own mind: a fresh page
 await ev('window.host.setConfig({ welcomed: true, spontaneous: false, wander: false }); await new Promise((r) => setTimeout(r, 2500)); setTimeout(() => location.reload(), 200)');
 await wait(6000);
@@ -132,6 +158,7 @@ const reset = async () => {
     if (!at.not && await covered(at.head, at.legs)) return at;
     if (at.not ? i % 4 === 3 : true) console.log('     (not ready yet)', JSON.stringify(at.not || 'her touch windows are not on her'));
   }
+  await state();
   throw new Error('she never stood still');
 };
 const got = () => ev('return { ...window.__g, heard: undefined, on: undefined, menu: !document.querySelector(".qmenu").hidden, x: Math.round(window.dev.capri.pos.x - innerWidth / 2) }');
@@ -185,6 +212,7 @@ for (let i = 1; ; i++) {
   let heard = false;
   for (let k = 0; k < 16 && !heard; k++) { await wait(500); heard = await ev('return window.__g.touch.some((t) => t.startsWith("end"))'); }
   if (heard) { console.log(`ready: tap ${i} reached her`); break; }
+  await state();
   if (i === 5) throw new Error('five taps and none reached her');
 }
 await wait(3000); // (what she says to a tap)

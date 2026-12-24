@@ -24,6 +24,7 @@ const RECENT_MS = 4000; // a touch this recent still counts as "the pointer is h
 const HOLD_MS = 420; // held still this long: let go for her menu
 const MENU_MS = 750; // …or keep holding: it opens by itself
 const MENU_SLOP = 36; // her menu open and the finger still down: this far and it meant to move her
+const FLING_MS = 300; // a drag heard all at once in the lift: longer than this, she isn't thrown
 const QUIET_MS = 120; // how often a finger that began to move and stopped is looked at…
 const QUIETS = 8; // …and how many times in a row with nothing new from it, before time alone says it's moving her (a slow
 // phone goes half a second without a word of a finger that is petting her; one that moves on, or away, is known at once)
@@ -230,6 +231,17 @@ export class Touch {
           d.menu = false;
           window.host?.closeMenu?.();
           this.grab(d);
+        } else if (d.onHer) {
+          // or it was petting, heard so late that it looked like a finger held still
+          let is = null;
+          for (const q of this.path.splice(0)) is ||= d.finger.move(q.x, q.y, q.t);
+          is ||= d.finger.move(p.x, p.y, e.timeStamp);
+          if (is === 'pet') {
+            d.menu = false;
+            window.host?.closeMenu?.();
+            d.petting = true;
+            this.petStart(p);
+          }
         }
       } else if (d.petting) {
         window.dev?.petting?.stroke(p);
@@ -265,12 +277,14 @@ export class Touch {
         if (e.touches.length === 0) this.pet = null;
       }
       const d = this.drag;
-      if (d && e.type === 'touchend' && !d.started && !d.petting && !d.menu && !d.finger.moving) {
+      const off = (t) => Math.hypot(t.clientX - d.x, t.clientY - d.y) > d.finger.reach; // (off her head by the time it left)
+      if (d && e.type === 'touchend' && !d.started && !d.petting && !d.menu && (!d.finger.moving || off(e.changedTouches[0]))) {
         // a phone short of breath: the finger came down, went (or stayed a while) and left before her page heard of it
         const t = e.changedTouches[0];
         if ((d.onHer || d.chip) && e.timeStamp - d.t >= HOLD_MS && Math.hypot(t.clientX - d.x, t.clientY - d.y) < SLOP) d.finger.held = true;
         else if (d.finger.move(t.clientX, t.clientY, e.timeStamp) === 'drag') {
           this.grab(d);
+          d.whole = true;
           this.mouse('mousemove', t.clientX + d.off.x, t.clientY + d.off.y, null, 1);
         }
       } else if (d?.onHer && e.type === 'touchend' && !d.started && !d.petting && (d.menu || d.finger.held)) {
@@ -280,6 +294,7 @@ export class Touch {
           if (d.menu) window.host?.closeMenu?.();
           d.menu = false;
           this.grab(d);
+          d.whole = true;
           this.mouse('mousemove', t.clientX + d.off.x, t.clientY + d.off.y, null, 1);
         }
       }
@@ -317,6 +332,10 @@ export class Touch {
         return; // a tap: Chromium's own mousedown, mouseup and click
       }
       const t = e.changedTouches[0];
+      // (a slow phone: the last stretch of the drag, only heard of in the lift: she's left where the finger left her)
+      if (e.type === 'touchend' && Math.hypot(t.clientX - this.last.x, t.clientY - this.last.y) > 1) this.mouse('mousemove', t.clientX + d.off.x, t.clientY + d.off.y, null, 1);
+      // (pressed, moved and let go all in this instant, for a finger that took its time: moved, not thrown)
+      if (d.whole && e.timeStamp - d.t > FLING_MS && window.dev?.capri) window.dev.capri.track = [];
       this.mouse('mouseup', t.clientX + d.off.x, t.clientY + d.off.y, null, 0);
       if (e.cancelable) e.preventDefault();
     };
@@ -364,7 +383,7 @@ export class Touch {
     clearTimeout(this.lateTimer);
     this.unring();
     window.dev?.petting?.end(); // (from two taps a moment ago)
-    if (d.pose) this.outOfPose(d);
+    if (d.pose || window.dev?.poses?.active) this.outOfPose(d); // (or one that began with the finger already on her)
     else if (d.onHer) this.under(d);
     this.mouse('mousedown', d.at.x, d.at.y, d.target, 1);
   }
