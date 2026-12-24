@@ -174,7 +174,7 @@ export function poses({ cfg, wardrobe, community = null }) {
     capri.busy = true;
     const sprite = document.getElementById('sprite');
     if (sprite) sprite.style.visibility = 'hidden';
-    el.addEventListener('click', () => { end(); lastEnd = Date.now(); capri.wake?.(); });
+    el.addEventListener('click', () => { release(); dev.poseTap = performance.now(); capri.wake?.(); }); // (poseTap: community.js, the first of two taps)
     now = { name, el, onEnd, at, since: Date.now(), timer: null, until: hold ? setTimeout(() => end(), hold) : null };
   }
 
@@ -359,6 +359,12 @@ export function poses({ cfg, wardrobe, community = null }) {
     onEnd?.();
   }
 
+  // you touched her out of it: a while before the next one
+  function release() {
+    end();
+    lastEnd = Date.now();
+  }
+
   // gamer mode: on top of your screen, watching you play (and now and then playing along);
   // asleep: curled up, breathing (and a stretch when she wakes)
   let gamerTurns = 0;
@@ -456,6 +462,7 @@ export function poses({ cfg, wardrobe, community = null }) {
     pose,
     cue,
     end,
+    release, // (1.17) petted, held or moved while in one (touch.js, petting.js)
     has,
     ready,
     get active() { return now?.name || null; },

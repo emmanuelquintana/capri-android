@@ -312,10 +312,10 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
      * Her menus up: the screen behind them blurred, where the phone can (Android 12 and later, with
      * window blur on: not in battery saver, not on every phone). Her page dims it either way.
      */
-    /** A little buzz under the finger (holding her long enough for her menu). No permission needed. */
-    fun haptic() = main.post {
+    /** A little buzz under the finger (holding her long enough for her menu; `soft`: petting her). No permission needed. */
+    fun haptic(soft: Boolean = false) = main.post {
         webView?.performHapticFeedback(
-            android.view.HapticFeedbackConstants.LONG_PRESS,
+            if (soft) android.view.HapticFeedbackConstants.KEYBOARD_TAP else android.view.HapticFeedbackConstants.LONG_PRESS,
             android.view.HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING,
         )
     }
@@ -492,12 +492,18 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
 
         private var last: JSONArray = JSONArray()
 
+        // (1.17) a finger is down on one of the pads: they stay as they are until it's up. While she's touched
+        // her page asks for one pad instead of three (mane, waist, legs), and the other two went away: Android
+        // cancels a touch whose window goes, so holding or moving her by the waist or the legs did nothing.
+        private var fingerDown = false
+
         fun reapply() = update(last, lastDpr)
 
         fun update(given: JSONArray, dpr: Double) {
             last = given
             lastDpr = dpr
             lastRegions = given
+            if (fingerDown && !shyNow && !typing) return
             val list = if (shyNow) JSONArray() else given // (1.10.0) out of a bank's way: nothing of hers
             // the keyboard's top, in screen px: nothing of hers is touchable below it
             val floor = if (ime > 0) maxOf(context.resources.displayMetrics.heightPixels, webView?.height ?: 0) - ime else Int.MAX_VALUE
@@ -549,6 +555,13 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         // The finger on a pad, handed to her page at the same place on screen. Placed from the
         // event's raw position, so a pad that moves under the finger mid-drag changes nothing.
         private fun forward(pad: View, ev: MotionEvent): Boolean {
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_DOWN -> fingerDown = true
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    fingerDown = false
+                    pad.post { reapply() } // where she is now (after her page got this one)
+                }
+            }
             val web = webView ?: return false
             val at = IntArray(2)
             web.getLocationOnScreen(at)
@@ -583,6 +596,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
             for (v in views) try { wm.removeView(v) } catch (_: Exception) {}
             views.clear()
             rects.clear()
+            fingerDown = false
         }
     }
 

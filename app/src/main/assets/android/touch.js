@@ -5,20 +5,26 @@
 //   - tap          -> the WebView's own mouse events and click (Chromium sends them after a tap)
 //   - drag         -> mousedown where the finger came down, then mousemove / mouseup (made here:
 //                     Chromium sends no mouse events for a finger that moves). Right away, or
-//                     after holding her still a while: either way she's grabbed, never her menu.
-//   - long press   -> held still, a buzz and a ring under the finger; let go without moving and
-//                     her quick menu opens. (Chromium's own long press, its contextmenu, is
-//                     swallowed on her: it opened the menu under a finger that meant to drag her.)
-//   - two fingers  -> mouse moves with no button: the pointer passing over her, to pet her mane
+//                     after holding her still a while: either way she's grabbed.
+//   - long press   -> held still, a buzz and a ring under the finger; let go, or keep holding, and
+//                     her quick menu opens. Move after all and she's grabbed, the menu gone.
+//                     (Chromium's own long press, its contextmenu, is swallowed on her.)
+//   - back and forth on her head, with one finger or two -> petted (petting.js). touch-core.js
+//                     tells it from a drag.
+// (1.17) All of it also while she's in one of her drawings (poses.js: floating, sitting, on her
+// phone…): before, a finger on those did nothing but a tap, and she's in them a good part of the day.
 // Kotlin only lets touches reach the page where she is (TouchPads.kt), so the rest of the phone
 // stays yours: this file tells it where that is, every frame something moved. As a ghost (or in
 // gamer mode) touches go through her, all but her face: a handle to move her or open her menu.
 
 import { send } from './native.js';
+import { Finger, Strokes, TURNS } from './touch-core.js';
 
-const SLOP = 10; // px a finger moves before it's a drag (Chromium's tap stops there too)
 const RECENT_MS = 4000; // a touch this recent still counts as "the pointer is here"
 const HOLD_MS = 420; // held still this long: let go for her menu
+const MENU_MS = 750; // …or keep holding: it opens by itself
+const MENU_SLOP = 36; // her menu open and the finger still down: this far and it meant to move her
+const NEAR = 22; // px beside her that still count as her: a fingertip is wider than her arm
 const HANDLE = 34; // half the side of her face's handle as a ghost, in px
 
 export class Touch {
@@ -80,6 +86,26 @@ export class Touch {
     el.classList.add('is-on');
   }
 
+  // The point of her nearest to (x, y), a fingertip away at most, or null.
+  nearest(capri, x, y) {
+    if (capri.hit(x, y)) return { x, y };
+    for (let r = 5; r <= NEAR; r += 5) {
+      for (let i = 0; i < 12; i++) {
+        const px = x + r * Math.cos((i * Math.PI) / 6), py = y + r * Math.sin((i * Math.PI) / 6);
+        if (capri.hit(px, py)) return { x: px, y: py };
+      }
+    }
+    return null;
+  }
+
+  // How far a finger that came down at `at` can go back and forth and still be petting her: a bit
+  // more than her head. 0 off her head: moving there is moving her.
+  reach(capri, at, pose) {
+    const s = capri.scale || 1;
+    if (!pose && at.y > capri.head().y + Math.max(40 * s, NEAR)) return 0;
+    return Math.max(44, Math.min(72, 80 * s));
+  }
+
   unring() {
     this.ringEl?.classList.remove('is-on');
   }
@@ -96,22 +122,24 @@ export class Touch {
     window.addEventListener('touchstart', (e) => {
       const p = point(e.touches[0]);
       this.last = { ...p, at: performance.now() };
+      const was = this.drag;
+      if (e.touches.length >= 2 && (was?.started || was?.petting || was?.menu)) return; // (another finger while she's moved or petted: nothing new)
       clearTimeout(this.holdTimer);
+      clearTimeout(this.lateTimer);
       this.unring();
       if (e.touches.length >= 2) {
-        // two fingers on her: a pointer passing over, no button (petting)
+        // two fingers, the first of them on her: petting
         this.drag = null;
-        this.pet = true;
-        send('recap:bump', { k: 'pets' }); // (1.16.0) Tu recap: a pat
+        this.pet = { strokes: null, onHer: Boolean(was?.onHer) };
         // (1.10.0) …or pulled apart, and there are two of her (twin.js)
         const a = point(e.touches[0]), b = point(e.touches[1]);
         this.spread = { d: Math.hypot(a.x - b.x, a.y - b.y), at: performance.now() };
         return;
       }
-      this.pet = false;
+      this.pet = null;
       this.ours = 0;
       // on her panel or her menu, the finger scrolls and taps them as any page: nothing to make up
-      if (e.target.closest?.('#panel, .cmenu, .cmenu-shade, .anote, .wardrobe, .capri-pose, .capri-twin, .twin-say')) {
+      if (e.target.closest?.('#panel, .cmenu, .cmenu-shade, .anote, .wardrobe, .capri-twin, .twin-say')) {
         this.drag = null;
         return;
       }
@@ -120,32 +148,48 @@ export class Touch {
       // offset kept so she doesn't jump to it
       const h = this.handle();
       const inHandle = h && p.x >= h.rect[0] && p.x <= h.rect[2] && p.y >= h.rect[1] && p.y <= h.rect[3];
-      const off = inHandle ? { x: h.x - p.x, y: h.y - p.y } : { x: 0, y: 0 };
+      // one of her drawings under the finger: it's her
+      const pose = Boolean(e.target.closest?.('.capri-pose'));
+      if (pose) this.follow(e.target);
+      // (her biochip, or her mask while she sleeps: held, her menu too)
+      const chip = [window.dev?.chip, window.dev?.mask].some((c) => c?.visible && c.contains(p.x, p.y, 6));
+      // beside her by less than a fingertip, with nothing else there: her, pressed at her nearest point
+      let near = null;
+      try {
+        const el = e.target;
+        const bare = !el.closest || el === document.documentElement || el === document.body || el.tagName === 'CANVAS';
+        if (!inHandle && !pose && !chip && bare && capri && !capri.hidden) near = this.nearest(capri, p.x, p.y);
+      } catch {}
+      const off = inHandle ? { x: h.x - p.x, y: h.y - p.y } : near ? { x: near.x - p.x, y: near.y - p.y } : { x: 0, y: 0 };
       const at = { x: p.x + off.x, y: p.y + off.y };
       // the pointer arrives over her first, as a mouse would
       this.mouse('mousemove', at.x, at.y);
       const target = document.elementFromPoint(at.x, at.y);
-      let onHer = false;
-      try {
-        onHer = Boolean(inHandle || (capri && !capri.hidden && capri.hit(at.x, at.y)));
-      } catch {}
+      const onHer = Boolean(inHandle || pose || near);
       // Waking her by touching her must also leave the persisted sleep mode. The
       // renderer alone only brings the sprite back; without this signal Sleep.kt
       // would restore the night and schedule another doze after the next launch.
       if (onHer && capri?.dormant) window.dispatchEvent(new CustomEvent('capri:sleep-wake'));
-      const d = { ...p, at, off, target, started: false, held: false, onHer };
+      let reach = 0;
+      try { if (onHer) reach = this.reach(capri, at, pose); } catch {}
+      const d = { ...p, id: e.touches[0].identifier, at, off, target, pose, started: false, petting: false, menu: false, onHer, finger: new Finger({ ...p, reach }) };
       this.drag = d;
-      if (!onHer) return;
+      if (!onHer && !chip) return;
       this.ours = performance.now();
       this.holdTimer = setTimeout(() => {
-        if (this.drag !== d || d.started) return;
-        d.held = true;
+        if (this.drag !== d || d.started || d.petting || d.finger.moving) return;
+        d.finger.held = true;
         this.ring(this.last || p);
         send('overlay:haptic');
+        this.holdTimer = setTimeout(() => {
+          if (this.drag !== d || d.started) return;
+          this.unring();
+          this.menu(d);
+        }, MENU_MS - HOLD_MS);
       }, HOLD_MS);
     }, { passive: true });
 
-    window.addEventListener('touchmove', (e) => {
+    const move = (e) => {
       const p = point(e.touches[0]);
       this.last = { ...p, at: performance.now() };
       if (this.pet) {
@@ -156,40 +200,84 @@ export class Touch {
           this.spread = null;
           window.dispatchEvent(new CustomEvent('capri:split', { detail: { a: point(a), b: point(b) } }));
         }
-        this.mouse('mousemove', (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+        const mid = { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
+        const pet = this.pet;
+        if (pet.on) window.dev?.petting?.stroke(mid);
+        else if (pet.onHer && !pet.refused && e.touches.length >= 2) {
+          pet.strokes ||= new Strokes(mid.x, mid.y);
+          if (pet.strokes.move(mid.x, mid.y) && pet.strokes.turns >= TURNS) {
+            pet.on = this.petStart(mid);
+            pet.refused = !pet.on;
+          }
+        }
         if (e.cancelable) e.preventDefault();
         return;
       }
       const d = this.drag;
       if (!d) return;
       if (d.onHer) this.ours = performance.now();
-      if (!d.started && Math.hypot(p.x - d.x, p.y - d.y) < SLOP) return;
-      if (!d.started) {
-        d.started = true;
-        clearTimeout(this.holdTimer);
-        this.unring();
-        this.mouse('mousedown', d.at.x, d.at.y, d.target, 1);
+      if (d.menu) {
+        // her menu came up under a finger that meant to move her: she's grabbed after all
+        if (d.onHer && Math.hypot(p.x - d.x, p.y - d.y) > MENU_SLOP) {
+          d.menu = false;
+          window.host?.closeMenu?.();
+          this.grab(d);
+        }
+      } else if (d.petting) {
+        window.dev?.petting?.stroke(p);
+      } else if (!d.started) {
+        const is = d.finger.move(p.x, p.y, performance.now());
+        if (d.finger.moving) clearTimeout(this.holdTimer);
+        if (is === 'pet') {
+          clearTimeout(this.lateTimer);
+          d.petting = true;
+          this.petStart(p);
+        } else if (is === 'drag') {
+          this.grab(d);
+        } else {
+          if (d.finger.moving) this.wait(d);
+          if (d.finger.moving && e.cancelable) e.preventDefault();
+          return;
+        }
       }
-      this.mouse('mousemove', p.x + d.off.x, p.y + d.off.y, null, 1);
+      if (d.started) this.mouse('mousemove', p.x + d.off.x, p.y + d.off.y, null, 1);
       if (e.cancelable) e.preventDefault();
-    }, { passive: false });
+    };
+    window.addEventListener('touchmove', move, { passive: false });
 
     const end = (e) => {
+      if (this.pet) {
+        if (this.pet.on && e.touches.length < 2) window.dev?.petting?.end();
+        if (e.touches.length < 2) this.pet.onHer = false;
+        if (e.touches.length === 0) this.pet = null;
+      }
       const d = this.drag;
+      if (d && (d.started || d.petting) && e.type === 'touchend' && [...e.touches].some((t) => t.identifier === d.id)) return; // (another finger let go, not hers)
       this.drag = null;
       clearTimeout(this.holdTimer);
+      clearTimeout(this.lateTimer);
       this.unring();
-      if (e.touches?.length === 0) this.pet = false;
       if (!d) return;
       if (d.onHer) this.ours = performance.now();
-      if (d.held && !d.started) {
-        // held still and let go: her menu, where the finger was
-        if (e.type === 'touchend') window.host?.openMenu?.();
+      if (d.petting) {
+        window.dev?.petting?.end();
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
+      if (d.menu || (d.finger.held && !d.started)) {
+        // held still and let go: her menu, where the finger was (or it's already open)
+        if (!d.menu && e.type === 'touchend') this.menu(d);
         if (e.cancelable) e.preventDefault();
         return;
       }
       if (!d.started) {
-        // a tap on her face as a ghost: Chromium's own click would land on what's under it, not her
+        if (e.type !== 'touchend') return;
+        if (d.finger.moving) {
+          // on her head, a short move and gone: neither a tap nor a drag
+          if (e.cancelable) e.preventDefault();
+          return;
+        }
+        // a tap on her face as a ghost, or just beside her: Chromium's own click would land on what's under it, not her
         if (d.off.x || d.off.y) {
           this.mouse('mousedown', d.at.x, d.at.y, d.target, 1);
           this.mouse('mouseup', d.at.x, d.at.y, null, 0);
@@ -203,6 +291,65 @@ export class Touch {
     };
     window.addEventListener('touchend', end, { passive: false });
     window.addEventListener('touchcancel', end, { passive: false });
+    // A touch's events go to what it began on, to its end: her drawing, gone by then when she was petted or
+    // moved out of it, and out of the page nothing bubbles up to the window. Heard on it, once it's out.
+    const gone = (fn) => (e) => { if (!e.currentTarget.isConnected) fn(e); };
+    this.follow = (el) => {
+      if (el.dataset.touch) return;
+      el.dataset.touch = '1';
+      el.addEventListener('touchmove', gone(move), { passive: false });
+      el.addEventListener('touchend', gone(end), { passive: false });
+      el.addEventListener('touchcancel', gone(end), { passive: false });
+    };
+  }
+
+  menu(d) {
+    d.menu = true;
+    window.host?.openMenu?.();
+  }
+
+  petStart(at) {
+    if (!window.dev?.petting?.start(at)) return false;
+    send('overlay:haptic', { soft: true });
+    return true;
+  }
+
+  // One way on her head and then still: she's being moved, slowly. Nothing says so but time.
+  wait(d) {
+    clearTimeout(this.lateTimer);
+    this.lateTimer = setTimeout(() => {
+      if (this.drag !== d || d.started || d.petting) return;
+      if (d.finger.late(performance.now()) !== 'drag') return this.wait(d);
+      this.grab(d);
+      this.mouse('mousemove', this.last.x + d.off.x, this.last.y + d.off.y, null, 1);
+    }, 120);
+  }
+
+  // The finger moves her: pressed where it came down. Out of a drawing first, when she's in one.
+  grab(d) {
+    d.started = true;
+    clearTimeout(this.holdTimer);
+    clearTimeout(this.lateTimer);
+    this.unring();
+    if (d.pose) this.outOfPose(d);
+    this.mouse('mousedown', d.at.x, d.at.y, d.target, 1);
+  }
+
+  // Her drawing gone, she's back where she really stands: under the finger, if the drawing was
+  // somewhere else (on top of the screen, against its edge).
+  outOfPose(d) {
+    const { capri, poses } = window.dev;
+    poses?.release?.();
+    let at = this.nearest(capri, d.x, d.y);
+    if (!at) {
+      const s = capri.scale || 1;
+      capri.pos = { x: d.x, y: Math.min(capri.floor, d.y + 270 * s) };
+      capri.place();
+      at = this.nearest(capri, d.x, d.y) || capri.head();
+    }
+    d.at = at;
+    d.off = { x: at.x - d.x, y: at.y - d.y };
+    d.target = capri.canvas;
   }
 
   // Her body itself, not her whole drawing's square: that square is much bigger than her (room for

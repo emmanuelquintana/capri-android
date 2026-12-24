@@ -1,0 +1,57 @@
+name: Prueba de toques
+
+# Dedos de verdad (adb) sobre Capri flotando en un emulador: mantenerla, acariciarla y arrastrarla. Corre cuando cambia algo de sus
+# toques, y a mano.
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'app/src/main/assets/android/touch*.js'
+      - 'app/src/main/assets/android/petting.js'
+      - 'app/src/main/java/io/github/emmanuelquintana/capri/Overlay.kt'
+      - 'tools/ci/touch-test.mjs'
+      - '.github/workflows/touch-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  toques:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [esta, antes]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: cp tools/ci/touch-test.mjs /tmp/ && if [ "${{ matrix.app }}" = antes ]; then git checkout -q 4eac747; fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew --no-daemon assembleGithubDebug
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          ram-size: 4096M
+          heap-size: 576M
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
+          script: node /tmp/touch-test.mjs app/build/outputs/apk/github/debug/app-github-debug.apk

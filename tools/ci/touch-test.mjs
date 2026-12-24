@@ -1,0 +1,103 @@
+// Her touches on a real Android (CI, touch-test.yml): fingers from adb go through the windows under them (Overlay.kt,
+// TouchPads) to her page, and her page says what they did (its devtools socket). What tools/preview/gestures.mjs can't see.
+//
+//   node tools/ci/touch-test.mjs app.apk
+
+import { execFileSync } from 'node:child_process';
+
+const PKG = 'io.github.emmanuelquintana.capri';
+const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', timeout: 90000 });
+const sh = (cmd) => adb('shell', cmd);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+adb('install', '-r', process.argv[2]);
+sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS || true`);
+sh(`appops set ${PKG} SYSTEM_ALERT_WINDOW allow`);
+sh('input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; input keyevent KEYCODE_HOME');
+sh(`am start-foreground-service -n ${PKG}/.CapriService -a capri.MENU`);
+
+let ws, id = 0;
+const calls = new Map();
+const connect = async () => {
+  for (let i = 0; i < 40; i++) {
+    await wait(3000);
+    try {
+      const pid = sh(`pidof ${PKG}`).trim().split(' ')[0];
+      adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`);
+      const pages = await (await fetch('http://127.0.0.1:9333/json')).json();
+      const page = pages.find((p) => p.url.includes('/capri/src/renderer/'));
+      if (!page) continue;
+      ws = new WebSocket(page.webSocketDebuggerUrl);
+      await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
+      ws.onmessage = (m) => { const r = JSON.parse(m.data); calls.get(r.id)?.(r); calls.delete(r.id); };
+      return;
+    } catch (err) { if (i % 5 === 0) console.log('waiting for her page:', err.message?.split('\n')[0]); }
+  }
+  throw new Error('her page never came up');
+};
+const ev = (expression) => new Promise((ok, no) => {
+  const n = ++id;
+  calls.set(n, (r) => (r.result?.exceptionDetails ? no(new Error(r.result.exceptionDetails.exception?.description || 'error')) : ok(r.result?.result?.value)));
+  ws.send(JSON.stringify({ id: n, method: 'Runtime.evaluate', params: { expression: `(async () => { ${expression} })()`, awaitPromise: true, returnByValue: true } }));
+});
+
+await connect();
+for (let i = 0; i < 40; i++) {
+  if (await ev('const c = window.dev?.capri; return Boolean(window.dev?.poses && c && !c.hidden && c.p.alpha === 1 && !c.busy)').catch(() => false)) break;
+  await wait(2000);
+}
+console.log('screen', await ev('return [innerWidth, innerHeight, devicePixelRatio].join(" ")'), '·', sh('getprop ro.build.version.release').trim());
+
+const reset = () => ev(`
+  const { capri, panel, poses, guide, chat } = window.dev;
+  document.querySelector('.qmenu-shade')?.click();
+  poses.end();
+  try { guide.stop?.(); } catch {}
+  try { chat.close?.(); } catch {}
+  panel.hide?.();
+  await new Promise((r) => setTimeout(r, 500));
+  capri.wander = false; capri.busy = false; capri.petRefuseUntil = 0; capri.refuseUntil = 0;
+  capri.endAct?.(false);
+  capri.setStance('stand');
+  capri.fall = () => {};
+  capri.throwHer = () => capri.setStance('stand');
+  capri.pos = { x: innerWidth / 2, y: innerHeight * 0.7 };
+  capri.place();
+  if (!capri.__spied) {
+    capri.__spied = true;
+    const pet = capri.onPet; capri.onPet = (p, ...a) => { if (p === 'start') window.__g.pets += 1; return pet?.call(capri, p, ...a); };
+    const up = capri.pickUp.bind(capri); capri.pickUp = (...a) => { window.__g.grabs += 1; return up(...a); };
+    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, () => window.__g.touch.push(t.slice(5)), true);
+  }
+  window.__g = { pets: 0, grabs: 0, touch: [] };
+  await new Promise((r) => setTimeout(r, 1500));
+  const h = capri.head(), s = capri.scale, k = devicePixelRatio;
+  let legs = null;
+  for (let d = 0; d < 40 && !legs; d += 2) for (const m of [1, -1]) if (!legs && capri.hit(capri.pos.x + m * d, capri.pos.y - 60 * s)) legs = [capri.pos.x + m * d, capri.pos.y - 60 * s];
+  return { head: [h.x * k, h.y * k].map(Math.round), legs: legs.map((v) => Math.round(v * k)), k };
+`);
+const got = () => ev('return { ...window.__g, menu: !document.querySelector(".qmenu").hidden, x: Math.round(window.dev.capri.pos.x - innerWidth / 2) }');
+const hold = ([x, y]) => sh(`input swipe ${x} ${y} ${x} ${y} 1300`);
+const drag = ([x, y]) => sh(`input swipe ${x} ${y} ${x + 250} ${y - 300} 900`);
+const rub = ([x, y], k) => {
+  const d = Math.round(20 * k);
+  sh([`input motionevent DOWN ${x} ${y}`, ...Array.from({ length: 12 }, (_, i) => `input motionevent MOVE ${x + (i % 2 ? -d : d)} ${y}`), `input motionevent UP ${x} ${y}`].join('; '));
+};
+
+let bad = 0;
+const check = async (name, run, ok) => {
+  const at = await reset();
+  await run(at);
+  await wait(1000);
+  const g = await got();
+  if (!ok(g)) bad += 1;
+  console.log(`${ok(g) ? 'ok  ' : 'FAIL'} ${name}  ${JSON.stringify(g)}`);
+};
+await check('held by the head: her menu', (p) => hold(p.head), (g) => g.menu);
+await check('held by the legs: her menu', (p) => hold(p.legs), (g) => g.menu);
+await check('held while she floats: her menu', async (p) => { await ev('return window.dev.poses.play("float", { hold: 0, now: true, chat: true })'); await wait(1500); hold(p.head); }, (g) => g.menu);
+await check('a finger back and forth on her head: petted', (p) => rub(p.head, p.k), (g) => g.pets === 1 && !g.grabs);
+await check('dragged by the head', (p) => drag(p.head), (g) => g.grabs === 1 && g.x > 40);
+await check('dragged by the legs', (p) => drag(p.legs), (g) => g.grabs === 1 && g.x > 40);
+console.log(bad ? `${bad} failed` : 'all passed');
+process.exit(bad ? 1 : 0);
