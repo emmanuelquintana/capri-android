@@ -215,6 +215,22 @@ for (const stuck of [250, 450, 700]) {
     if (process.env.HEARD) console.log(JSON.stringify(await page.evaluate(() => window.__heard)));
   }, (g) => g.pets === 1 && !g.grabs);
 }
+await check('petted, with half a second in which nothing is heard of the finger', async (p) => {
+  const [x, y] = p.head;
+  await send('touchStart', [x, y]);
+  for (const [dx, ms] of [[9, 30], [17, 600], [-22, 30], [-17, 500], [22, 60], [18, 60], [-20, 60], [0, 30]]) { await send('touchMove', [x + dx, y]); await wait(ms); }
+  await send('touchEnd');
+  await wait(300);
+}, (g) => g.pets === 1 && !g.grabs);
+await check('moved a little on her head and stopped: picked up all the same', async (p) => {
+  const [x, y] = p.head;
+  await send('touchStart', [x, y]);
+  for (let i = 1; i <= 5; i++) { await send('touchMove', [x + i * 6, y]); await wait(16); }
+  await wait(1500);
+  await page.evaluate(() => { window.__g.before = window.__g.grabs; });
+  await send('touchEnd');
+  await wait(300);
+}, (g) => g.before === 1 && !g.pets);
 await check('held and then dragged: moved, no menu', (p) => drag(p.head, [300, 300], 520), (g) => g.grabs === 1 && !g.menu);
 await check('dragged out of one of her drawings', async (p) => { await inPose(); await drag(p.head, [300, 300]); }, (g) => g.grabs === 1 && Math.abs(g.pos.x - 200) > 50);
 if (errors.length) console.log('errors:', [...new Set(errors)].join(' | '));
