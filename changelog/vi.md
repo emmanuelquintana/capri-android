@@ -2,6 +2,13 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.17.1
+
+- **🛠 Đã sửa lỗi**
+- **Giọng nói không còn lỗi «error 416»:** khi tải hoặc cập nhật các câu đã thu âm của cô ấy, quá trình tải có thể bị kẹt. Giờ nó tự phục hồi và tiếp tục từ chỗ đã dừng.
+- **Capri tự phục hồi nếu một hoạt ảnh bị lỗi:** nếu có gì đó hỏng khi vẽ hoạt ảnh hoặc khi di chuyển từ nơi này sang nơi khác, cô ấy có thể bị vô hình hoặc hoạt ảnh bị hỏng. Giờ cô ấy tự phục hồi.
+- **AI miễn phí không bắt bạn chờ quá lâu nữa:** nếu mọi mô hình của nó đều bị treo, cuộc trò chuyện có thể mất rất lâu. Giờ nó báo là đang quá bận trong chưa đầy một phút.
+
 ## 1.17.0
 
 - **✨ Có gì mới**

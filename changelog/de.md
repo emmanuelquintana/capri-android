@@ -2,6 +2,13 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.17.1
+
+- **🛠 Behobene Fehler**
+- **Die Stimmen scheitern nicht mehr mit „Fehler 416“:** Beim Laden oder Aktualisieren ihrer aufgenommenen Sätze konnte der Download hängen bleiben. Jetzt erholt er sich von selbst und macht dort weiter, wo er aufgehört hat.
+- **Capri erholt sich, wenn eine Animation fehlschlägt:** Ging beim Zeichnen einer Animation oder beim Wechsel von einem Ort zum anderen etwas schief, konnte sie unsichtbar werden oder eine kaputte Animation zeigen. Jetzt erholt sie sich von selbst.
+- **Die kostenlose KI lässt dich nicht mehr zu lange warten:** Hingen alle ihre Modelle, konnte der Chat ewig brauchen. Jetzt sagt sie in unter einer Minute, dass sie zu beschäftigt ist.
+
 ## 1.17.0
 
 - **✨ Neu**

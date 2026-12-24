@@ -2,6 +2,13 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.17.1
+
+- **🛠 Errori corretti**
+- **Le voci non falliscono più con «errore 416»:** scaricando o aggiornando le sue frasi registrate, il download poteva bloccarsi. Ora si riprende da solo e continua da dove si era fermato.
+- **Capri si riprende se un’animazione fallisce:** se qualcosa andava storto nel disegnare un’animazione o nello spostarsi da un posto all’altro, poteva restare invisibile o con l’animazione rotta. Ora si riprende da sola.
+- **L’IA gratuita non ti fa più aspettare troppo:** se tutti i suoi modelli erano bloccati, la chat poteva impiegare un’eternità. Ora dice che è troppo occupata in meno di un minuto.
+
 ## 1.17.0
 
 - **✨ Novità**

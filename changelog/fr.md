@@ -2,6 +2,13 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.17.1
+
+- **🛠 Bugs corrigés**
+- **Les voix n’échouent plus avec « erreur 416 » :** en téléchargeant ou en mettant à jour ses phrases enregistrées, le téléchargement pouvait rester bloqué. Maintenant il se rétablit tout seul et reprend là où il s’était arrêté.
+- **Capri se rétablit si une animation échoue :** si quelque chose se passait mal en dessinant une animation ou en passant d’un endroit à un autre, elle pouvait devenir invisible ou avec une animation cassée. Maintenant elle se rétablit toute seule.
+- **L’IA gratuite ne vous fait plus attendre trop longtemps :** si tous ses modèles étaient bloqués, le chat pouvait mettre une éternité. Maintenant elle dit qu’elle est trop occupée en moins d’une minute.
+
 ## 1.17.0
 
 - **✨ Nouveautés**
