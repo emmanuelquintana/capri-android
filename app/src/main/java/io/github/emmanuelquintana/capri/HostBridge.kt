@@ -204,7 +204,7 @@ class HostBridge(private val service: CapriService) {
         "log" -> log.add(obj(args).optString("level", "E"), obj(args).optString("text"))
         "overlay:focus" -> service.overlay?.setFocusable(obj(args).optBoolean("on"))
         "overlay:blur" -> service.overlay?.setBlur(obj(args).optBoolean("on"))
-        "overlay:haptic" -> service.overlay?.haptic()
+        "overlay:haptic" -> service.overlay?.haptic(obj(args).optBoolean("soft"))
         "battery:now" -> service.batteryNow()
         "touch:regions" -> service.overlay?.setRegions(obj(args).optJSONArray("rects") ?: JSONArray(), obj(args).optDouble("dpr", 1.0))
         "notify:update" -> service.refreshNotification()

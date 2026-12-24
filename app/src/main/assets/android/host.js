@@ -63,6 +63,7 @@ import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… b
 import * as imageCore from './image-core.js'; // (1.17.0) pictures from chat (image.js)
 import { minecraft } from './minecraft.js'; // (1.14.0) a Minecraft addon, made from a sentence (minecraft-core.js)
 import { textureMaker } from './texture.js'; // (1.17.x) a Minecraft texture, drawn as PNG (texture-core.js); the addons use it too
+import { petting } from './petting.js'; // (1.17) petted: one finger on her head, two, or two taps
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
 import { feelings } from './feelings.js'; // (1.14.0) her moods from what you do: joy, anger, sadness, boredom (feelings-core.js)
 import { keepAsking } from './away.js';
@@ -2035,6 +2036,7 @@ window.host = {
   hooksStatus: after(() => hooksStatus()),
   demoWindow: async () => false, // no little terminal for her to sit on: no windows to sit on here
   openMenu: () => openMenu(touch.lastPoint()),
+  closeMenu: () => quick.close(),
   installHooks: after(() => runHooks('install', { quiet: true })),
   claudeFound: async () => true, // Claude Code may well be in Termux, or on your PC: she offers to plug in
   openClaudeHelp: () => send('open:url', { url: activeAssistant().help }),
@@ -2590,6 +2592,7 @@ ready.then(() => {
     window.dev.wardrobe = closet;
     window.dev.notes = notes; // (her wardrobe sheet joins its cards as a ledge for her)
     window.dev.poses = poses({ cfg: () => cfg, wardrobe: closet });
+    window.dev.petting = petting({ onStart: () => send('recap:bump', { k: 'pets' }) }); // (1.17; Tu recap: a pat)
     window.dev.wedding = wedding({ cfg: () => cfg, setConfig: updateConfig, wardrobe: closet });
     reactions({ cfg: () => cfg }); // her reactions to your music, videos, games (react.js)
     window.dev.hearing = hearing(); // she's listening: her sign while you talk to her
