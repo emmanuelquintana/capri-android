@@ -9,82 +9,94 @@
   "id": "v117-es-02-espera",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Lo primero: nunca parezco trabada. Te digo qué está pasando, te dejo cancelar, y si algo falla, pongo ahí mismo el botón que lo arregla."
+  "text": "Nunca parezco trabada: te digo qué pasa, te dejo cancelar, y si algo falla pongo el botón que lo arregla."
  },
  {
   "id": "v117-es-03-deshacer",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Y si te entendí mal, di deshacer. Un gasto, una lista, un recordatorio: todo vuelve a como estaba."
+  "text": "Y si te entendí mal, di deshacer."
  },
  {
   "id": "v117-es-04-caricias",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Mantén el dedo sobre mí y se abre mi menú rápido. Acaríciame la cabeza y ronroneo, con corazoncitos."
+  "text": "Mantén el dedo sobre mí para mi menú rápido, o acaríciame y ronroneo."
  },
  {
   "id": "v117-es-05-gastos",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Apunta tus gastos hablando, o con una foto del ticket. Pagos fijos con aviso, presupuestos por categoría, y todo se queda en tu teléfono."
+  "text": "Gastos por voz o con foto del ticket, pagos fijos y presupuestos, todo en tu teléfono."
  },
  {
   "id": "v117-es-06-agenda",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Ahora llevo tu agenda completa. Dime dentista el jueves a las cinco, y te aviso. Hábitos con rachas, la lista del súper, y dónde dejaste tus cosas."
+  "text": "Agenda, hábitos, listas y dónde dejaste tus cosas, con solo decírmelo."
  },
  {
   "id": "v117-es-07-correos",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Pregúntame qué correos tengo, o qué te perdiste mientras jugabas. Te aviso cuando te llaman, y te ayudo a contestar, siempre con tu permiso."
+  "text": "Pregúntame qué correos tienes o qué te perdiste. Te aviso cuando te llaman y te ayudo a contestar, siempre con tu permiso."
  },
  {
   "id": "v117-es-08-llamada",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Modo llamada: di Capri, llámame, y hablamos como en una llamada de verdad. Se cuelga con adiós."
+  "text": "Modo llamada: di Capri, llámame, y hablamos como en una llamada de verdad."
  },
  {
   "id": "v117-es-09-privacidad",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Tu cuenta ahora puede ser privada: claves y chat cifrados, con huella o PIN. Ni yo puedo leerlos."
+  "text": "Tu cuenta puede ser privada: claves y chat cifrados, con huella o PIN."
  },
  {
   "id": "v117-es-10-enlace",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Conecta tu celular con tu compu y pásame fotos, enlaces y archivos por tu Wi-Fi, sin servidores."
+  "text": "Conecta tu celular y tu compu por Wi-Fi y pásame fotos, enlaces y archivos."
  },
  {
   "id": "v117-es-11-crear",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Creo imágenes y archivos para ibisPaint, y texturas de verdad para tus addons de Minecraft."
+  "text": "Creo imágenes para ibisPaint y texturas de verdad para Minecraft."
  },
  {
   "id": "v117-es-12-cobalto",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Nuevo juego: Cobalto, un RPG cyberpunk de cinco pisos. Y más animaciones hechas por la comunidad."
+  "text": "Nuevo juego: Cobalto, un RPG cyberpunk de cinco pisos."
  },
  {
-  "id": "v117-es-13-rapida",
+  "id": "v117-es-13-orden",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Contesto mucho más rápido, eliges tu micrófono, y con Capri, revísate, arreglo yo misma lo que falle."
+  "text": "Acomodamos toda la interfaz, hay más guías con voz, y un modo de pruebas: di Capri, revísate, y te digo qué te falta configurar."
  },
  {
-  "id": "v117-es-14-cta",
+  "id": "v117-es-14-animaciones",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Y ahora puedes subir tus propias animaciones en la web. Emma las aprueba, y las descargas en la tienda de la comunidad."
+ },
+ {
+  "id": "v117-es-15-rapida",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Además contesto mucho más rápido, y eliges tu micrófono."
+ },
+ {
+  "id": "v117-es-16-cta",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
   "text": "Actualiza ya. Es gratis, y lo encuentras en la web de Capri."
  },
  {
-  "id": "v117-es-15-follow",
+  "id": "v117-es-17-follow",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
   "text": "Sígueme para no perderte nada. ¡Nos vemos en Night City!"
@@ -99,82 +111,94 @@
   "id": "v117-en-02-espera",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "First: I never look stuck. I tell you what's happening, let you cancel, and if something fails, I put the fix button right there."
+  "text": "I never look stuck: I tell you what's happening, let you cancel, and if something fails I put the fix button right there."
  },
  {
   "id": "v117-en-03-deshacer",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "And if I got it wrong, just say undo. An expense, a list, a reminder: everything goes back the way it was."
+  "text": "And if I got it wrong, just say undo."
  },
  {
   "id": "v117-en-04-caricias",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Hold your finger on me and my quick menu opens. Pet my head and I purr, with little hearts."
+  "text": "Hold your finger on me for my quick menu, or pet me and I purr."
  },
  {
   "id": "v117-en-05-gastos",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Log your expenses by voice, or with a photo of the receipt. Fixed payments with alerts, budgets by category, and everything stays on your phone."
+  "text": "Expenses by voice or receipt photo, fixed payments and budgets, all on your phone."
  },
  {
   "id": "v117-en-06-agenda",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Now I keep your full agenda. Tell me dentist Thursday at five, and I'll remind you. Habits with streaks, the grocery list, and where you left your things."
+  "text": "Agenda, habits, lists and where you left your things, just by telling me."
  },
  {
   "id": "v117-en-07-correos",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Ask me what emails you have, or what you missed while you were gaming. I tell you when someone calls, and help you reply, always with your permission."
+  "text": "Ask me what emails you have or what you missed. I tell you when someone calls and help you reply, always with your permission."
  },
  {
   "id": "v117-en-08-llamada",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Call mode: say Capri, call me, and we talk like a real phone call. Say goodbye to hang up."
+  "text": "Call mode: say Capri, call me, and we talk like a real phone call."
  },
  {
   "id": "v117-en-09-privacidad",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Your account can now be private: keys and chat encrypted, with fingerprint or PIN. Not even I can read them."
+  "text": "Your account can be private: keys and chat encrypted, with fingerprint or PIN."
  },
  {
   "id": "v117-en-10-enlace",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Link your phone with your computer and send me photos, links and files over your Wi-Fi, no servers."
+  "text": "Link your phone and your computer over Wi-Fi and send me photos, links and files."
  },
  {
   "id": "v117-en-11-crear",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "I make images and files for ibisPaint, and real textures for your Minecraft addons."
+  "text": "I make images for ibisPaint and real textures for Minecraft."
  },
  {
   "id": "v117-en-12-cobalto",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "New game: Cobalt, a five-floor cyberpunk RPG. Plus more animations made by the community."
+  "text": "New game: Cobalt, a five-floor cyberpunk RPG."
  },
  {
-  "id": "v117-en-13-rapida",
+  "id": "v117-en-13-orden",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "I answer much faster, you pick your microphone, and with Capri, check yourself, I fix what breaks on my own."
+  "text": "We tidied up the whole interface, added more voice guides, and a test mode: say Capri, check yourself, and I'll tell you what's left to set up."
  },
  {
-  "id": "v117-en-14-cta",
+  "id": "v117-en-14-animaciones",
+  "lang": "en",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "And now you can upload your own animations on the website. Emma approves them, and you download them in the community store."
+ },
+ {
+  "id": "v117-en-15-rapida",
+  "lang": "en",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Plus I answer much faster, and you pick your microphone."
+ },
+ {
+  "id": "v117-en-16-cta",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
   "text": "Update now. It's free, and you'll find it on the Capri website."
  },
  {
-  "id": "v117-en-15-follow",
+  "id": "v117-en-17-follow",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
   "text": "Follow me so you don't miss anything. See you in Night City!"
