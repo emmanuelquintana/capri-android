@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Non sembra mai bloccata:** mentre aspetta l’IA, Capri dice cosa succede («sto pensando», «l’IA è occupata, ne provo un’altra») e puoi annullare. Se qualcosa fallisce (chiave, internet, microfono), lo dice in una frase con il pulsante che lo risolve.
 - **Spese e pagamenti detti al contrario:** «non ho pagato l’affitto» o «non ho speso 200» non vengono più registrati, e «non mettere…» non è più scambiato per «metti…». E «correggi l’ultima spesa a 300» cambia l’importo senza crearne un’altra.
 - **Promemoria, sveglie e abitudini più fedeli:** «ricordami venerdì alle 3» è quel venerdì (non oggi), «tra 2 giorni» funziona, la sveglia «nei giorni feriali» si ripete, e «oggi non ho fatto sport» non conta più come fatto.
 - **«Che mail ho?»:** chiedilo e ti dice chi ha scritto e l'oggetto delle ultime (mai il testo; quelle sensibili vengono solo contate). Usa gli avvisi che già vede con «Rispondi alle mail» attivo, senza nuovi permessi.

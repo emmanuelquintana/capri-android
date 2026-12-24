@@ -66,6 +66,7 @@ import { community } from './community.js'; // (1.13.0) pronouns, personalities,
 import { feelings } from './feelings.js'; // (1.14.0) her moods from what you do: joy, anger, sadness, boredom (feelings-core.js)
 import { keepAsking } from './away.js';
 import { chatLog } from './chatlog.js';
+import { waiting } from './waiting.js';
 import { shaking } from './shake.js';
 import { chatVoice } from './chatvoice.js'; // (1.11.7) her chat answers out loud
 import { chatAsks } from './asks.js';
@@ -706,6 +707,7 @@ const keyNoticeAt = new Map(); // provider -> ms of the last key notice
 function announceFallback(provider, badKey = false) {
   const lang = resolveLang(cfg.lang);
   const name = llm.PROVIDERS[provider]?.label || provider;
+  emit('chat:fell', { name });
   if (badKey) {
     const now = Date.now();
     const last = keyNoticeAt.get(provider);
@@ -2598,6 +2600,7 @@ ready.then(() => {
     // 1.10.0
     keepAsking({ lang: () => resolveLang(cfg.lang) }); // her chat closed while she thinks: she answers anyway
     chatLog(); // your chat history, kept on the phone (the app shows it)
+    waiting({ lang: () => resolveLang(cfg.lang) }); // (1.17.x) her chat says what she's waiting for, with a cancel button, and a failed answer comes with the button that fixes it
     shaking({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.12.0) you shake the phone: she reacts
     window.dev.chatVoice = chatVoice({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.11.7) her chat answers out loud
     window.dev.reading = reading(window.dev); // (1.12.0) the book you're reading: recaps without spoilers

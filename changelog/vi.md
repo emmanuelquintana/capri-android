@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Không bao giờ trông như bị treo:** khi chờ AI, Capri nói đang làm gì («đang nghĩ», «AI đang bận, mình thử cái khác») và bạn có thể hủy. Nếu có lỗi (khóa, internet, micro), cô ấy nói trong một câu và đưa ngay nút để sửa.
 - **Chi tiêu và thanh toán nói ngược:** «chưa trả tiền điện» hay «không tiêu 200» không còn bị ghi lại, và «đừng bật…» không bị hiểu thành «bật…». Còn «sửa khoản chi cuối thành 300» đổi số tiền mà không tạo khoản mới.
 - **Nhắc nhở, báo thức và thói quen chính xác hơn:** «nhắc tôi thứ Sáu lúc 3 giờ» là đúng thứ Sáu đó (không phải hôm nay), «sau 2 ngày» dùng được, báo thức «các ngày trong tuần» lặp lại, và «hôm nay tôi không tập» không còn tính là đã làm.
 - **«Tôi có email nào?»:** hỏi là cô ấy cho biết ai gửi và tiêu đề của các email gần nhất (không bao giờ đọc nội dung; email nhạy cảm chỉ đếm). Dùng các thông báo cô ấy đã thấy khi bật «Trả lời email», không cần quyền mới.

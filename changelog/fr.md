@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.17.0
 
 - **✨ Nouveautés**
+- **Elle ne semble jamais bloquée :** pendant l’attente de l’IA, Capri dit ce qui se passe (« je réfléchis », « l’IA est occupée, j’en essaie une autre ») et tu peux annuler. Si quelque chose échoue (clé, internet, micro), elle le dit en une phrase avec le bouton qui répare.
 - **Dépenses et paiements dits à l’envers :** « je n’ai pas payé le loyer » ou « je n’ai pas dépensé 200 » ne sont plus notés, et « ne mets pas… » n’est plus compris comme « mets… ». Et « corrige la dernière dépense à 300 » change le montant sans en ajouter une autre.
 - **Rappels, alarmes et habitudes plus fidèles :** « rappelle-moi vendredi à 15 h » est ce vendredi (pas aujourd'hui), « dans 2 jours » marche, « tous les lundis et jeudis… » ne laisse plus de mots perdus, l'alarme « en semaine » se répète, et « je n'ai pas fait de sport » ne compte plus comme fait.
 - **« Quels mails ai-je ? » :** demande-lui et elle te dit qui a écrit et l'objet des derniers (jamais le texte ; les sensibles sont seulement comptés). Elle utilise les notifications déjà visibles avec « Répondre aux mails », sans nouvelle permission.
