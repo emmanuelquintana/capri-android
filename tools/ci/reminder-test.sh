@@ -78,11 +78,16 @@ echo "=== D) mañana, adelantando el reloj (no bloquea)"
 if [ "$(adb shell id -u | tr -d '\r')" = 0 ]; then
   tomorrow=$(( ($(sh date +%s) + 86400) * 1000 ))
   reminder d "PRUEBA-D-manana" $tomorrow
-  sh settings put global auto_time 0
-  target=$(( $(sh date +%s) + 86400 - 40 ))
-  adb shell "date @$target" >/dev/null 2>&1 || adb shell "toybox date -s @$target" >/dev/null 2>&1
+  echo "D: alarma de Capri antes de mover el reloj:"; sh dumpsys alarm | grep -A3 "Alarm{.*$pkg" | grep -E "origWhen|tag=" | head -6
+  sh settings put global auto_time 0; sh settings put global auto_time_zone 0
+  echo "D: hora antes: $(sh date) ($(sh date +%s))"
+  target=$(( tomorrow / 1000 - 45 ))
+  sh date @$target || sh toybox date -D %s $target || sh date -s @$target
+  echo "D: hora después: $(sh date) ($(sh date +%s)); esperaba epoch $target"
   sh am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1
-  rang "PRUEBA-D-manana" 150 || echo "D no sonó (informativo)"
+  sleep 20
+  echo "D: alarma de Capri tras mover el reloj:"; sh dumpsys alarm | grep -A3 "Alarm{.*$pkg" | grep -E "origWhen|tag=" | head -6
+  rang "PRUEBA-D-manana" 240 || { echo "D no sonó (informativo)"; adb logcat -d | grep -iE "agenda:|reminders:|capri.*Fire" | tail -8; }
 else
   echo "D omitido: este emulador no deja adb root"
 fi
