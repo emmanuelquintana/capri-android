@@ -140,7 +140,9 @@ export class Touch {
       const h = this.handle();
       const inHandle = h && p.x >= h.rect[0] && p.x <= h.rect[2] && p.y >= h.rect[1] && p.y <= h.rect[3];
       // one of her drawings under the finger: it's her
-      const pose = Boolean(e.target.closest?.('.capri-pose'));
+      // (or about to be: while it comes in it lets touches through, to her own self, hidden by then)
+      const herself = Boolean(e.target.closest?.('#capri'));
+      const pose = Boolean(e.target.closest?.('.capri-pose') || (herself && window.dev?.poses?.on?.(p.x, p.y, NEAR)));
       if (pose) this.follow(e.target);
       // (her biochip, or her mask while she sleeps: held, her menu too)
       const chip = [window.dev?.chip, window.dev?.mask].some((c) => c?.visible && c.contains(p.x, p.y, 6));
@@ -148,7 +150,7 @@ export class Touch {
       let near = null;
       try {
         const el = e.target;
-        const bare = !el.closest || el === document.documentElement || el === document.body || el.tagName === 'CANVAS';
+        const bare = !el.closest || el === document.documentElement || el === document.body || el.tagName === 'CANVAS' || herself;
         if (!inHandle && !pose && !chip && bare && capri && !capri.hidden) near = nearest(capri, p.x, p.y);
       } catch {}
       const off = inHandle ? { x: h.x - p.x, y: h.y - p.y } : near ? { x: near.x - p.x, y: near.y - p.y } : { x: 0, y: 0 };

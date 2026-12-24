@@ -466,6 +466,11 @@ export function poses({ cfg, wardrobe, community = null }) {
     has,
     ready,
     get active() { return now?.name || null; },
+    // (1.17) is (x, y) on the drawing she's in? (or `by` px beside it)
+    on: (x, y, by = 0) => {
+      const r = now?.el.getBoundingClientRect();
+      return Boolean(r && x >= r.left - by && x <= r.right + by && y >= r.top - by && y <= r.bottom + by);
+    },
     // (1.17) she carries out what you asked on your phone: giving orders to the screen (or tapping her phone), then a thumbs up
     order: () => {
       const list = [...(has('command') ? ['command', 'command'] : []), ...['phone-control', 'hack'].filter(has)];

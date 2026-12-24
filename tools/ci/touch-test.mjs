@@ -123,10 +123,11 @@ let bad = 0;
 // `lasts`: ms the finger is down. This emulator sometimes stops for a second and hands the whole gesture over at once:
 // a rub or a hold that reached her page in a fraction of its time says nothing, so it's done again (and it says so).
 const check = async (name, run, ok, lasts = 0) => {
-  let g, at;
+  let g, at, began;
   for (let i = 0; i < 6; i++) {
     at = await reset();
     sh('logcat -c');
+    began = sh('date +%T.%N').trim();
     await run(at);
     for (let k = 0; k < 20 && !await ev('return window.__g.touch.some((t) => /^(end|cancel)/.test(t))'); k++) await wait(500); // (it can be seconds late here)
     await wait(1000);
@@ -139,8 +140,9 @@ const check = async (name, run, ok, lasts = 0) => {
     bad += 1;
     console.log(JSON.stringify(at));
     console.log('moves heard (at, made, x):', await ev('return window.__g.heard.join(" · ")'));
-    console.log('under the finger:', await ev('return window.__g.on'));
-    console.log(sh('dumpsys window | grep -E "mCurrentFocus|Not Responding|mInputMethodTarget" | head -5; logcat -d -v time | grep -E "ANR in|Skipped|E/AndroidRuntime" | tail -5; true'));
+    console.log('began', began, '· under the finger:', await ev('return window.__g.on'));
+    console.log(sh('dumpsys window | grep -E "mCurrentFocus|Not Responding|mInputMethodTarget" | head -5; logcat -d -v time | grep -E "ANR in|E/AndroidRuntime|InputDispatcher|InputReader|WindowManager" | tail -12; date +%T.%N; true'));
+    console.log('her windows:', sh(`dumpsys input | grep -E "name=.*${PKG}" | grep -oE "name='[^']*'|flags=[A-Z_| ]*|frame=[^ ]*|touchableRegion=[^ ]*|inputConfig=[A-Z_| ]*|visible=[a-z]*" | head -60; true`).replace(/\n(?!name)/g, ' '));
     console.log(sh('logcat -d -v time capri:D *:S').split('\n').slice(-8).join('\n'));
   }
   console.log(`${ok(g) ? 'ok  ' : 'FAIL'} ${name}  ${JSON.stringify(g)}`);

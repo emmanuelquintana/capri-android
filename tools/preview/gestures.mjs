@@ -144,6 +144,11 @@ await check('her menu opens with the finger still down', async (p) => {
   await page.evaluate((o) => { window.__g.early = o; }, open);
 }, (g) => g.early && g.menu);
 await check('one finger back and forth on her head: petted, not picked up', (p) => rub(p.head), (g) => g.pets === 1 && !g.grabs && !g.menu);
+await check('held just as one of her drawings comes in: her menu', async (p) => {
+  await inPose('music');
+  await page.evaluate(() => document.querySelector('.capri-pose').classList.remove('is-in')); // (as it is on its first frame)
+  await hold(p.legs);
+}, (g) => g.menu);
 await check('petted in one of her drawings', async (p) => { await inPose(); await rub(p.head); }, (g) => g.pets === 1 && !g.grabs);
 await check('two fingers: petted', (p) => rub(p.head, { two: true }), (g) => g.pets === 1 && !g.grabs);
 await check('two taps: petted', async (p) => { await tap(p.head); await wait(140); await tap(p.head); await wait(2400); }, (g) => g.pets === 1);
