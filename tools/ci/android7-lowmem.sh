@@ -162,12 +162,21 @@ tap "siguiente"; sleep 3
 tap "siguiente"; sleep 3
 tap "iniciar"; sleep 5
 # la tarjeta «WebView demasiado viejo» está en la pantalla principal: se mira aquí, y se guarda para el paso 1b
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1
+card=0
+for _ in 1 2 3 4 5 6; do
+  sleep 4
+  if dump; then
+    # (el texto puede salir en mayúsculas o con otras comillas: sin distinguir)
+    if grep -qiE "Actualiza .{1,3}Android System WebView" /tmp/ui.xml; then card=1; break; fi
+    # el aviso «Ajustes para tu teléfono» (recomienda Ultra ligero) tapa la pantalla: se aplica, como haría ella
+    if grep -qE 'text="APLICAR"' /tmp/ui.xml; then echo "aplicando los ajustes recomendados"; tap "aplicar"; sleep 3; fi
+  else
+    card=dump
+  fi
+done
 adb exec-out screencap -p > shot-webview.png 2>/dev/null
-if dump; then
-  grep -qF "Actualiza «Android System WebView»" /tmp/ui.xml && card=1 || card=0
-else
-  card=dump
-fi
+if [ "$card" != 1 ]; then echo "textos en la pantalla principal:"; grep -o 'text="[^"]\+"' /tmp/ui.xml 2>/dev/null | head -40; fi
 
 echo "=== 1) arrancar su servicio y verla"
 svc
