@@ -279,3 +279,4 @@ echo "--- todo lo que dice el sistema de Capri (proceso muerto, servicio, memori
 grep -aiE "emmanuelquintana|capri|am_proc|am_kill|am_crash|Process .* has died|Force finishing|lowmemorykiller|lmkd" capri-logcat-$TAG.txt | grep -avE "RilRequest|uiautomator|Unknown permission|PackageParser|PackageManager|am_proc_bound|am_proc_start: \[0,[0-9]+,10[0-9]+,com\.(android|svox)|dexopt" | tail -120
 exit $fail
 # (relanzada sobre la candidata con el arreglo de SizePicker)
+# candidata 11: 1798089740
