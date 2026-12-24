@@ -114,3 +114,4 @@ exit $fail
 # (relanzada sobre la candidata con el arreglo de SizePicker)
 # (otra vez, sobre la cabeza con el chequeo corregido de Android 7)
 # candidata 11: 1798089740
+# candidata 11c: 1798095638

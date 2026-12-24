@@ -281,3 +281,4 @@ exit $fail
 # (relanzada sobre la candidata con el arreglo de SizePicker)
 # candidata 11: 1798089740
 # candidata 11b: 1798092406
+# candidata 11c: 1798095638
