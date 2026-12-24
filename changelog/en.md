@@ -10,6 +10,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **“What e-mails do I have?”:** ask and she tells you who wrote and the subject of the latest ones (never the text; sensitive ones are only counted). It uses the notices she already sees with “Reply to e-mails” on, with no new permissions.
 - **Fewer misheard orders:** “when is my next class?” no longer skips the song, “remind me to pay the light bill” no longer moves your home lights, and “what bills do I have this month” now answers.
 - **Real textures in Minecraft addons:** every item, block and creature comes out with its own pixel-art texture, not a flat square. Ask for one alone ("make a texture of a fire sword"), see it in the chat and change it with “more red”, “darker” or “another version”.
+- **Quicker voice answers:** the answer shows up while it's being written, without waiting for the end. If an AI is busy, she moves on to the next one sooner.
 - **Permissions that never go silent:** if you already refused the microphone or notifications twice, the “Grant” button takes you to Capri's settings; and her recorded phrases retry on their own if there was no internet at the start.
 - **Pick your microphone:** in Settings › Capri's ears you now see the connected microphones (headset, USB, Bluetooth) and pick one. If it's gone, she uses the automatic one.
 - **Better performance on powerful phones:** Capri no longer switches on “Light mode” by mistake on phones with many cores, and changing the microphone in Settings now applies right away.

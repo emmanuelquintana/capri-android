@@ -10,6 +10,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **«Tôi có email nào?»:** hỏi là cô ấy cho biết ai gửi và tiêu đề của các email gần nhất (không bao giờ đọc nội dung; email nhạy cảm chỉ đếm). Dùng các thông báo cô ấy đã thấy khi bật «Trả lời email», không cần quyền mới.
 - **Ít hiểu nhầm lệnh hơn:** «buổi học tiếp theo khi nào?» không còn chuyển bài, «nhắc tôi trả tiền điện» không còn đụng đèn trong nhà, và «tháng này có khoản thanh toán nào» đã trả lời được.
 - **Texture thật cho addon Minecraft:** mỗi vật phẩm, khối và sinh vật đều có texture pixel art riêng, không còn là ô vuông trơn. Có thể nhờ riêng một texture (“làm texture một thanh kiếm lửa”), xem trong chat và đổi bằng “đỏ hơn”, “tối hơn” hoặc “phiên bản khác”.
+- **Trả lời bằng giọng nói nhanh hơn:** câu trả lời hiện ra ngay khi đang được viết, không cần chờ hết. Nếu một AI đang bận, cô ấy chuyển sang AI tiếp theo sớm hơn.
 - **Quyền không còn im lặng:** nếu bạn đã từ chối micro hoặc thông báo hai lần, nút «Cấp quyền» sẽ mở cài đặt của Capri; các câu ghi âm tự tải lại nếu lúc đầu không có mạng.
 - **Chọn micro của bạn:** trong Cài đặt › Đôi tai của Capri, bạn thấy các micro đang kết nối (tai nghe, USB, Bluetooth) và chọn một. Nếu nó biến mất, cô ấy dùng micro tự động.
 - **Chạy tốt hơn trên điện thoại mạnh:** Capri không còn bật nhầm «Chế độ nhẹ» trên điện thoại nhiều nhân, và đổi micro trong Cài đặt có hiệu lực ngay.
