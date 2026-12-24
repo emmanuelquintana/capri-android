@@ -34,9 +34,10 @@ const connect = async () => {
       if (pid !== app) {
         // Android takes her down with Google Play services when those restart on their own, as they do on a new emulator:
         // all of it again, once. Any other reason is hers, and a failure.
-        const why = sh(`logcat -d | grep -E "Killing ${app}:${PKG}" | tail -1; true`).trim();
+        const why = sh(`dumpsys activity exit-info ${PKG} | grep -E "pid=${app} |reason=|description=|trace=" | head -6; true`).trim();
         console.log('     (her app went down)', why);
-        if (/in dying proc com\.google\.android\.gms/.test(why) && !process.env.AGAIN) {
+        console.log(sh('logcat -d -v time | grep -E "F/DEBUG|E/AndroidRuntime|F/libc|lowmemorykiller|has died|Killing" | tail -60; logcat -b crash -d -v time | tail -40; free -m; true'));
+        if (/reason=12 |DEPENDENCY DIED/.test(why) && !process.env.AGAIN) {
           process.exit(spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit', env: { ...process.env, AGAIN: '1' } }).status ?? 1);
         }
         throw Object.assign(new Error('her app went down and came back'), { fatal: true });
