@@ -46,30 +46,16 @@ export class Finger {
     this.reach = reach;
     this.held = false;
     this.is = null; // 'pet' | 'drag', once it's known
-    this.path = []; // { x, y, t }, in the order the finger made them
-    this.begin();
-  }
-
-  begin() {
     this.moving = 0; // when it began to move
-    this.at = 0;
-    this.strokes = new Strokes(this.x, this.y);
+    this.at = 0; // the last heard of it
+    this.strokes = new Strokes(x, y);
   }
 
-  // A phone that falls behind may tell of a move after a later one: put where it goes, and all of it looked at again.
-  move(x, y, t) {
+  // Moves come in the order the finger made them, but on a slow phone the WebView joins several in one and gives it
+  // the time of the first: a time before the last one means nothing.
+  move(x, y, time) {
     if (this.is) return this.is;
-    const p = { x, y, t };
-    let i = this.path.length;
-    while (i > 0 && this.path[i - 1].t > t) i -= 1;
-    this.path.splice(i, 0, p);
-    if (i === this.path.length - 1) return this.step(p);
-    this.begin();
-    for (const q of this.path) if (this.step(q)) break;
-    return this.is;
-  }
-
-  step({ x, y, t }) {
+    const t = Math.max(time, this.at);
     // (time nobody heard anything of doesn't count: touch.js looks after a finger that stops)
     if (this.moving && t - this.at > GAP_MS) this.moving += t - this.at;
     this.at = t;

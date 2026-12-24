@@ -71,14 +71,18 @@ test('held, but it was wide strokes heard late (a slow phone): petting', () => {
   assert.equal(run(f, rub(22, 6)), 'pet');
 });
 
-// a slow phone hands her page the moves out of order: from the emulator, 24-12
-test('moves heard out of order: still petting', () => {
-  const f = new Finger({ x: 199, y: 100, reach: 60 });
-  const all = [];
-  for (let i = 1; i <= 60; i++) all.push([199 + Math.sin((i / 8) * Math.PI) * 24, 100, 61840 + i * 30]);
-  let is = null;
-  for (let i = 0; i < all.length && !is; i += 12) for (const m of all.slice(i, i + 12).reverse()) is ||= f.move(...m);
-  assert.equal(is, 'pet');
+// from the emulator (24-12): the moves as her page heard them, some with the time of an earlier one
+test('moves joined by a slow phone, with times that go back: still petting', () => {
+  const heard = {
+    a: [[51079, 214], [51473, 177], [51111, 182], [51545, 196], [51772, 216], [51580, 209], [51965, 175], [51806, 176], [51998, 177], [51998, 182], [52342, 208]],
+    b: [[62871, 177], [61898, 179], [63273, 208], [62902, 199], [63401, 182], [63523, 177], [63462, 182], [63709, 208], [63632, 215], [63838, 221], [63806, 223]],
+  };
+  for (const all of Object.values(heard)) {
+    const f = new Finger({ x: 199, y: 100, reach: 60 });
+    let is = null;
+    for (const [t, x] of all) is ||= f.move(x, 100, t);
+    assert.equal(is, 'pet');
+  }
 });
 
 test('a gap in what is heard is not time spent going one way', () => {
