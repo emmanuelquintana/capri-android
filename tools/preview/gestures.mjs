@@ -165,6 +165,15 @@ await check('held while the phone is stuck, heard all at once: her menu', async 
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [], timestamp: t + 1.3 });
   await wait(400);
 }, (g) => g.menu && !g.says);
+await check('petted on a phone that hears of it late', async (p) => {
+  const [x, y] = p.head;
+  const t = Date.now() / 1000 - 0.8;
+  const touch = (type, i, dx) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: x + dx, y }], timestamp: t + i * 0.02 });
+  await touch('touchStart', 0, 0);
+  for (let i = 1; i <= 60; i++) { await touch('touchMove', i, Math.sin((i / 10) * Math.PI) * 22); await wait(20); }
+  await touch('touchEnd', 61, 0);
+  await wait(300);
+}, (g) => g.pets === 1 && !g.grabs);
 await check('held and then dragged: moved, no menu', (p) => drag(p.head, [300, 300], 520), (g) => g.grabs === 1 && !g.menu);
 await check('dragged out of one of her drawings', async (p) => { await inPose(); await drag(p.head, [300, 300]); }, (g) => g.grabs === 1 && Math.abs(g.pos.x - 200) > 50);
 if (errors.length) console.log('errors:', [...new Set(errors)].join(' | '));

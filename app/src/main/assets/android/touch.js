@@ -214,6 +214,7 @@ export class Touch {
         window.dev?.petting?.stroke(p);
       } else if (!d.started) {
         const is = d.finger.move(p.x, p.y, e.timeStamp);
+        d.lag = performance.now() - e.timeStamp; // (how late her page hears of the finger: on a slow phone, a lot)
         if (d.finger.moving) clearTimeout(this.holdTimer);
         if (is === 'pet') {
           clearTimeout(this.lateTimer);
@@ -315,7 +316,7 @@ export class Touch {
     clearTimeout(this.lateTimer);
     this.lateTimer = setTimeout(() => {
       if (this.drag !== d || d.started || d.petting) return;
-      if (d.finger.late(performance.now()) !== 'drag') return this.wait(d);
+      if (d.finger.late(performance.now() - (d.lag || 0)) !== 'drag') return this.wait(d);
       this.grab(d);
       this.mouse('mousemove', this.last.x + d.off.x, this.last.y + d.off.y, null, 1);
     }, 120);

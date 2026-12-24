@@ -117,6 +117,7 @@ const check = async (name, run, ok, lasts = 0) => {
     at = await reset();
     sh('logcat -c');
     await run(at);
+    for (let k = 0; k < 20 && !await ev('return window.__g.touch.some((t) => /^(end|cancel)/.test(t))'); k++) await wait(500); // (it can be seconds late here)
     await wait(1000);
     g = await got();
     const [from, to] = [g.touch[0], g.touch.at(-1)].map((t) => Number(t?.split('@')[1].split(' ')[0]));
@@ -125,7 +126,7 @@ const check = async (name, run, ok, lasts = 0) => {
   }
   if (!ok(g)) {
     bad += 1;
-    console.log(JSON.stringify(at), sh('dumpsys input').split('\n').filter((l) => /capri|frame=.*touchableRegion|Notification|name=/.test(l) && /name=/.test(l)).slice(0, 14).map((l) => l.trim().slice(0, 330)).join('\n'));
+    console.log(JSON.stringify(at));
     console.log(sh('logcat -d -v time capri:D *:S').split('\n').slice(-8).join('\n'));
   }
   console.log(`${ok(g) ? 'ok  ' : 'FAIL'} ${name}  ${JSON.stringify(g)}`);
