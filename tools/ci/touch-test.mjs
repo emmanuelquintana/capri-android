@@ -46,7 +46,7 @@ for (let i = 0; i < 40; i++) {
   if (await ev('const c = window.dev?.capri; return Boolean(window.dev?.poses && c && !c.hidden && c.p.alpha === 1 && !c.busy)').catch(() => false)) break;
   await wait(2000);
 }
-console.log('screen', await ev('return [innerWidth, innerHeight, devicePixelRatio].join(" ")'), '·', sh('getprop ro.build.version.release').trim());
+console.log('screen', await ev('return [innerWidth, innerHeight, window.screenDpr?.() || devicePixelRatio].join(" ")'), '·', sh('getprop ro.build.version.release').trim());
 
 const reset = () => ev(`
   const { capri, panel, poses, guide, chat } = window.dev;
@@ -71,7 +71,7 @@ const reset = () => ev(`
   }
   window.__g = { pets: 0, grabs: 0, touch: [] };
   await new Promise((r) => setTimeout(r, 1500));
-  const h = capri.head(), s = capri.scale, k = devicePixelRatio;
+  const h = capri.head(), s = capri.scale, k = window.screenDpr?.() || devicePixelRatio;
   let legs = null;
   for (let d = 0; d < 40 && !legs; d += 2) for (const m of [1, -1]) if (!legs && capri.hit(capri.pos.x + m * d, capri.pos.y - 60 * s)) legs = [capri.pos.x + m * d, capri.pos.y - 60 * s];
   return { head: [h.x * k, h.y * k].map(Math.round), legs: legs.map((v) => Math.round(v * k)), k };

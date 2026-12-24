@@ -70,3 +70,28 @@ export class Finger {
     return t - this.moving >= (this.strokes.turns ? NEXT_MS : FIRST_MS) ? (this.is = 'drag') : null;
   }
 }
+
+export const NEAR = 22; // px beside her that still count as her: a fingertip is wider than her arm
+
+// The point of her nearest to (x, y), a fingertip away at most, or null.
+export function nearest(capri, x, y) {
+  if (capri.hit(x, y)) return { x, y };
+  for (let r = 5; r <= NEAR; r += 5) {
+    for (let i = 0; i < 12; i++) {
+      const px = x + r * Math.cos((i * Math.PI) / 6), py = y + r * Math.sin((i * Math.PI) / 6);
+      if (capri.hit(px, py)) return { x: px, y: py };
+    }
+  }
+  return null;
+}
+
+// Moved while in one of her drawings (poses.js): it goes and she's back where she really stands, or under
+// (x, y) if the drawing was somewhere else (on top of the screen, against its edge). Where to press her.
+export function outOfDrawing(capri, poses, x, y) {
+  poses?.release?.();
+  const at = nearest(capri, x, y);
+  if (at) return at;
+  capri.pos = { x, y: Math.min(capri.floor, y + 270 * (capri.scale || 1)) };
+  capri.place();
+  return nearest(capri, x, y) || capri.head();
+}

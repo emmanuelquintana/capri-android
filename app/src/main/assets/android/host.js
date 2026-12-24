@@ -2586,7 +2586,7 @@ ready.then(() => {
     window.dev.wardrobe = closet;
     window.dev.notes = notes; // (her wardrobe sheet joins its cards as a ledge for her)
     window.dev.poses = poses({ cfg: () => cfg, wardrobe: closet });
-    window.dev.petting = petting(); // (1.17)
+    window.dev.petting = petting({ onStart: () => send('recap:bump', { k: 'pets' }) }); // (1.17; Tu recap: a pat)
     window.dev.wedding = wedding({ cfg: () => cfg, setConfig: updateConfig, wardrobe: closet });
     reactions({ cfg: () => cfg }); // her reactions to your music, videos, games (react.js)
     window.dev.hearing = hearing(); // she's listening: her sign while you talk to her

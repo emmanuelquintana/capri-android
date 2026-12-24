@@ -3,7 +3,6 @@
 // else her own move), purrs, little hearts come up where your finger is, and your bond grows (app.js:
 // capri.onPet). Nonstop for a while and she's had enough, as with a pointer (capri.js: stroke).
 
-import { send } from './native.js';
 import { reducedMotion } from '../capri/src/renderer/js/util.js';
 
 const ENOUGH_MS = 8000;
@@ -12,7 +11,7 @@ const PURR_MS = 1500;
 const HEART_MS = 260;
 const DRAWING = 'ghost-pet';
 
-export function petting() {
+export function petting({ onStart = null } = {}) {
   const dev = window.dev;
   const { capri } = dev;
   let on = null; // { since, purred, heart, timer }
@@ -47,7 +46,7 @@ export function petting() {
       return false;
     }
     on = { since: now, purred: now, heart: now };
-    send('recap:bump', { k: 'pets' }); // (1.16.0) Tu recap: a pat
+    onStart?.();
     dev.panel?.hide?.();
     try { capri.voice?.play('purr'); } catch {}
     act(hold);

@@ -18,13 +18,12 @@
 // gamer mode) touches go through her, all but her face: a handle to move her or open her menu.
 
 import { send } from './native.js';
-import { Finger, Strokes, TURNS } from './touch-core.js';
+import { Finger, Strokes, TURNS, NEAR, nearest, outOfDrawing } from './touch-core.js';
 
 const RECENT_MS = 4000; // a touch this recent still counts as "the pointer is here"
 const HOLD_MS = 420; // held still this long: let go for her menu
 const MENU_MS = 750; // …or keep holding: it opens by itself
 const MENU_SLOP = 36; // her menu open and the finger still down: this far and it meant to move her
-const NEAR = 22; // px beside her that still count as her: a fingertip is wider than her arm
 const HANDLE = 34; // half the side of her face's handle as a ghost, in px
 
 export class Touch {
@@ -84,18 +83,6 @@ export class Touch {
     el.classList.remove('is-on');
     void el.offsetWidth; // the animation again
     el.classList.add('is-on');
-  }
-
-  // The point of her nearest to (x, y), a fingertip away at most, or null.
-  nearest(capri, x, y) {
-    if (capri.hit(x, y)) return { x, y };
-    for (let r = 5; r <= NEAR; r += 5) {
-      for (let i = 0; i < 12; i++) {
-        const px = x + r * Math.cos((i * Math.PI) / 6), py = y + r * Math.sin((i * Math.PI) / 6);
-        if (capri.hit(px, py)) return { x: px, y: py };
-      }
-    }
-    return null;
   }
 
   // How far a finger that came down at `at` can go back and forth and still be petting her: a bit
@@ -158,7 +145,7 @@ export class Touch {
       try {
         const el = e.target;
         const bare = !el.closest || el === document.documentElement || el === document.body || el.tagName === 'CANVAS';
-        if (!inHandle && !pose && !chip && bare && capri && !capri.hidden) near = this.nearest(capri, p.x, p.y);
+        if (!inHandle && !pose && !chip && bare && capri && !capri.hidden) near = nearest(capri, p.x, p.y);
       } catch {}
       const off = inHandle ? { x: h.x - p.x, y: h.y - p.y } : near ? { x: near.x - p.x, y: near.y - p.y } : { x: 0, y: 0 };
       const at = { x: p.x + off.x, y: p.y + off.y };
@@ -331,22 +318,14 @@ export class Touch {
     clearTimeout(this.holdTimer);
     clearTimeout(this.lateTimer);
     this.unring();
+    window.dev?.petting?.end(); // (from two taps a moment ago)
     if (d.pose) this.outOfPose(d);
     this.mouse('mousedown', d.at.x, d.at.y, d.target, 1);
   }
 
-  // Her drawing gone, she's back where she really stands: under the finger, if the drawing was
-  // somewhere else (on top of the screen, against its edge).
   outOfPose(d) {
     const { capri, poses } = window.dev;
-    poses?.release?.();
-    let at = this.nearest(capri, d.x, d.y);
-    if (!at) {
-      const s = capri.scale || 1;
-      capri.pos = { x: d.x, y: Math.min(capri.floor, d.y + 270 * s) };
-      capri.place();
-      at = this.nearest(capri, d.x, d.y) || capri.head();
-    }
+    const at = outOfDrawing(capri, poses, d.x, d.y);
     d.at = at;
     d.off = { x: at.x - d.x, y: at.y - d.y };
     d.target = capri.canvas;
