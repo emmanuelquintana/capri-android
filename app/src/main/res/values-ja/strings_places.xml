@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="places_title">置いた場所</string>
+    <string name="p_places_how">どこに何を置いたか、話してくれたこと。このスマホにだけ残るよ。</string>
+</resources>

@@ -26,6 +26,17 @@ const BANK = [
   // ---- casa
   ['es', 'apaga las luces', 'home'], ['es', 'ya apaga la luz de la sala', 'home'], ['es', 'prende el ventilador', 'home'], ['es', 'enciende la luz del cuarto', 'home'], ['es', 'pon el aire a 22 grados', 'home'], ['es', 'abre las persianas', 'home'],
   ['es', 'apaja las luces', 'home'], ['es', 'ensiende la luz', 'home'], ['es', 'sube la luz', 'home'], ['es', 'pon la luz roja', 'home'], ['es', 'apaga la tele', 'home'],
+  // ---- resumen del día (1.17.0)
+  ['es', 'mi resumen del día', 'brief'], ['es', 'dame mi resumen del día', 'brief'], ['es', 'resumen del dia', 'brief'], ['es', 'resumen de hoy', 'brief'], ['es', 'qué tengo hoy', 'agenda'],
+  ['es', 'cómo viene mi día', 'brief'], ['es', 'ponme al día', 'brief'], ['es', 'buenos días capri', 'brief'], ['es', 'el resumen del día', 'brief'],
+  ['en', 'my daily brief', 'brief'], ['en', 'give me my morning briefing', 'brief'], ['en', 'what does my day look like', 'agenda'], ['en', 'catch me up', 'brief'],
+  ['fr', 'mon point du jour', 'brief'], ['fr', 'résumé de ma journée', 'brief'], ['pt', 'resumo do dia', 'brief'], ['pt', 'o que tenho hoje', 'agenda'],
+  ['de', 'meine tagesübersicht', 'brief'], ['de', 'was steht heute an', 'agenda'], ['it', 'riassunto di oggi', 'brief'], ['it', 'cosa ho oggi', 'agenda'],
+  ['ru', 'сводка дня', 'brief'], ['ru', 'что у меня на сегодня', 'agenda'], ['vi', 'tóm tắt ngày', 'brief'], ['ja', '今日のまとめ', 'brief'],
+  // ---- otras formas de decirlo (1.17.0)
+  ['es', 'sube más el volumen', 'media:volup'], ['es', 'bájale a la música', 'media:voldown'], ['es', 'baja más el volumen', 'media:voldown'], ['es', 'cambia de canción', 'media:next'],
+  ['es', 'otra canción', 'media:next'], ['es', 'regresa la canción', 'media:previous'], ['es', 'quita el sonido', 'media:mute'], ['es', 'pon un cronómetro de tres minutos', 'clock'],
+  ['en', 'whats the whether', 'weather'],
   // ---- English
   ['en', 'play dulce soledad', 'play'], ['en', 'play some bad bunny', 'play'], ['en', 'plei bad bunny', 'play'], ['en', 'can you play hotel california', 'play'], ['en', 'put on some queen', 'play'], ['en', 'so play shape of you', 'play'],
   ['en', 'pause the music', 'media:pause'], ['en', 'pause', 'media:pause'], ['en', 'next song', 'media:next'], ['en', 'skip', 'media:next'], ['en', 'previous song', 'media:previous'], ['en', 'resume', 'media:play'],

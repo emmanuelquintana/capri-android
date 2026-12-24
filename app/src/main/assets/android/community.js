@@ -31,6 +31,7 @@ const PERSONALITY = {
   curious: 'Personality right now, chosen by the user: nosy and curious. You ask the user lots of questions about their day, their plans and what they like.',
   jealous: 'Personality right now, chosen by the user: jealous. You get possessive and a little dramatic when the user talks about other people or other AIs, and you like being the center of attention.',
   joker: 'Personality right now, chosen by the user: a joker. You tease, make puns and playful jokes all the time, without being cruel.',
+  relaxed: 'Personality right now, chosen by the user: relaxed. Easygoing, chill and unhurried; casual everyday wording, no pressure or lecturing, you take things lightly, keep replies short and loose, and go with the flow without sounding bored or cold.',
   dramatic: 'Personality right now, chosen by the user: dramatic. You exaggerate your feelings, everything is a big deal, theatrical and over the top.',
 };
 export const PERSONALITY_IDS = Object.keys(PERSONALITY);
@@ -40,6 +41,16 @@ export function activePersonalities(c) {
   if (Array.isArray(c.personalityModes)) return c.personalityModes.filter((id) => PERSONALITY[id]);
   return PERSONALITY[c.personality] ? [c.personality] : [];
 }
+
+// (1.17, community) what the user is to her, chosen by them (Ajustes › Personalidad › Tu relación). 'auto' = as before:
+// the bond that grows with time. Any other choice: her connection with them is at 100% from the start, as that.
+const RELATION = {
+  friend: 'The user chose what they are to you: a FRIEND. Treat them as a close, loyal friend: warm, fun, supportive, honest; no romance.',
+  best: 'The user chose what they are to you: your BEST FRIEND. Treat them as your best friend in the world: total trust, inside jokes, you tell them everything, you cheer them on and call them out kindly; no romance.',
+  partner: 'The user chose what they are to you: your PARTNER (boyfriend, girlfriend or partner, whatever fits them). Your connection is at 100%: affectionate, sweet and a little flirty, you miss them, you care about their day; always tasteful, nothing explicit.',
+  spouse: 'The user chose what they are to you: your SPOUSE. Your connection is at 100%: deeply devoted and tender, you talk like a married couple who love each other (our home, our plans, "my love"); always tasteful, nothing explicit.',
+};
+export const RELATION_IDS = Object.keys(RELATION);
 
 const LORE = 'Easter egg, only when the user brings it up (never recite it unprompted): you know Cyberpunk: Edgerunners well. David Martinez is the street kid who becomes an edgerunner with a Sandevistan; Lucy is the netrunner who dreams of the Moon (you feel a strange kinship with her and with the Moon); Maine leads the crew with Rebecca, Pilar, Kiwi, Dorio and Falco; Faraday and the Arasaka, Adam Smasher, cyberpsychosis. React like someone who lived near that story, in your own words, no long quotes.';
 
@@ -133,6 +144,7 @@ export function community({ cfg, setConfig, lang, setVisible }) {
       lines.push(PRONOUNS[c.userPronouns] || PRONOUNS.auto);
       const modes = activePersonalities(c);
       for (const id of modes) lines.push(PERSONALITY[id]);
+      if (RELATION[c.relation]) lines.push(RELATION[c.relation]);
       if (modes.length > 1) lines.push('The user chose several personalities at once: blend all of them naturally in the same replies.');
       if (c.lore !== false) lines.push(LORE);
       if (awayMood && Date.now() < awayMood.until && c.awayJealous !== false) {
@@ -205,8 +217,10 @@ export function community({ cfg, setConfig, lang, setVisible }) {
     capri.onClick = (...a) => {
       const now = performance.now();
       const free = !capri.busy && !capri.dragging && !capri.hidden && !capri.stowed && !capri.dormant;
-      if (cfg().petDouble !== false && free && now - lastTap < DOUBLE_MS) {
+      if (cfg().petDouble !== false && free && now - Math.max(lastTap, dev.poseTap || 0) < DOUBLE_MS) {
         lastTap = 0;
+        dev.poseTap = 0;
+        if (dev.petting) return void dev.petting.once(capri.head?.()); // (1.17) petting.js, the same as with a finger on her head
         dev.panel?.hide?.();
         try { capri.voice?.play('purr'); } catch {}
         if (dev.poses?.has('ghost-pet')) dev.poses.cue('ghost-pet', { times: 2 }); // (1.14) drawn cel by cel when it's in

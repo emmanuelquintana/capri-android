@@ -1,7 +1,6 @@
 package io.github.emmanuelquintana.capri
 
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -18,11 +17,10 @@ object DownloadNote {
     private var last = -2
 
     private fun nm(c: Context): NotificationManager? = c.getSystemService(NotificationManager::class.java)?.also {
-        if (it.getNotificationChannel(CHANNEL) == null)
-            it.createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.dl_channel), NotificationManager.IMPORTANCE_LOW))
+        Compat.ensureChannel(it, CHANNEL, c.getString(R.string.dl_channel), NotificationManager.IMPORTANCE_LOW)
     }
 
-    private fun base(c: Context, title: String) = Notification.Builder(c, CHANNEL)
+    private fun base(c: Context, title: String) = Compat.builder(c, CHANNEL, NotificationManager.IMPORTANCE_LOW)
         .setSmallIcon(R.drawable.ic_notify)
         .setColor(Hud.YELLOW)
         .setContentTitle(title)

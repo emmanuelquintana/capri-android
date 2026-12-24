@@ -1,4 +1,5 @@
 import { musicLink } from './music-link.js';
+import { callOnly } from './call-only.js'; // (1.17) she only shows up when you call her
 import { chooseMusic } from '../capri/src/renderer/js/music-choice.js';
 // window.host for Android: what preload.js + main.js give her renderer on the desktop, here.
 //
@@ -29,11 +30,20 @@ import './setup.js'; // her setup without a terminal (before app.js builds it)
 import { Notes } from './notes.js';
 import './wink.js'; // what she says, also in her notification
 import { followTurns } from './turn.js';
-import { listen, callFromText, clockFromText } from './listen.js';
+import { listen, callFromText, clockFromText, routineStep, routineKnows } from './listen.js';
+import { routines } from './routines.js'; // (1.17.0) your own routines by name
+import { habits } from './habits.js'; // (1.17.0) your habits with streaks: «tomé un vaso de agua» (kept on this phone)
+import { initLists, restoreRaw as restoreListsRaw } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
+import { bills, saveBills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
+import { addFixed } from './expenses.js'; // (1.17.0) a fixed payment that charged goes into the expense book (once)
+import { calendarMode, restoreRaw as restoreCalendarRaw } from './calendar.js';
+import { createUndo } from './undo.js'; // (1.17 «Deshacer») takes back what she saved (expenses, lists, agenda, payments, habits, places, routines, reminders) // (1.17.0) «ponme dentista el jueves a las 5», «planea mi día», «Mi agenda»: tu agenda, solo en este aparato
 import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
 import { longMemory } from './memory.js';
+import { initiative } from './initiative.js'; // (1.17) she asks about real things in your life
+import { forgetPatch, addPatch, editPatch } from './memory-core.js'; // (1.17) editing what she remembers
 import { phoneCare } from './phone-care.js';
 import { moods, cutin } from './moods.js';
 import { useNewsPrefs, cleanNewsPrefs } from './news.js'; // (1.16.0) Ajustes › Noticias: your topics and sources
@@ -50,11 +60,15 @@ import { streaming } from './stream.js';
 import { birthday } from './birthday.js';
 import { reading } from './reading.js';
 import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… by voice (Home Assistant)
+import * as imageCore from './image-core.js'; // (1.17.0) pictures from chat (image.js)
 import { minecraft } from './minecraft.js'; // (1.14.0) a Minecraft addon, made from a sentence (minecraft-core.js)
+import { textureMaker } from './texture.js'; // (1.17.x) a Minecraft texture, drawn as PNG (texture-core.js); the addons use it too
+import { petting } from './petting.js'; // (1.17) petted: one finger on her head, two, or two taps
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
 import { feelings } from './feelings.js'; // (1.14.0) her moods from what you do: joy, anger, sadness, boredom (feelings-core.js)
 import { keepAsking } from './away.js';
 import { chatLog } from './chatlog.js';
+import { waiting } from './waiting.js';
 import { shaking } from './shake.js';
 import { chatVoice } from './chatvoice.js'; // (1.11.7) her chat answers out loud
 import { chatAsks } from './asks.js';
@@ -65,7 +79,12 @@ import { iconFaces } from './icon-faces.js';
 import { checkIn } from './checkin.js';
 import { typing } from './typing.js';
 import { appChat } from './appchat.js';
+import { callMode } from './callmode.js'; // (1.17) modo llamada
 import { sleepMode } from './sleep.js';
+import { words as remindWords, labelOf as remindLabel, INSIST_DEFAULT } from './reminders-plus-core.js'; // (1.17) repeating and insisting reminders
+import { missedMode } from './missed.js';
+import { mailReplyMode } from './mail-reply.js'; // (1.17.0) «contesta ese correo»: a draft in your mail app, sent only with your yes
+import { dictateMode } from './dictate.js'; // (1.17.0) «dicta un mensaje»: she gives it back well written
 import { zenMode } from './zen.js';
 import { reactMode } from './reactmode.js';
 import { neuroDances } from './neuro.js';
@@ -107,8 +126,8 @@ const DEFAULTS = {
   welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {}, aiFallback: true,
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
-  jealous: true, closePages: true, reminders: [], snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
-  spontaneous: false, spontaneousEvery: 30, location: '',
+  jealous: true, closePages: true, reminders: [], remindQuiet: 'wait', snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
+  spontaneous: false, spontaneousEvery: 30, talk: 'normal', location: '',
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
   hooksCopied: false,            // the Termux command to plug her in was handed to you
@@ -310,7 +329,7 @@ async function loadMemory() {
 }
 function forgetChats() {
   llm.resetClaude();
-  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], phrases: [], feeling: null, last: null, seen: null });
+  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], mine: [], gone: [], phrases: [], feeling: null, last: null, seen: null });
   sendCommand('forget');
 }
 
@@ -498,21 +517,94 @@ const LAST_RESORT = {
   openrouter: ['openrouter/auto'],
   pollinations: ['openai-fast', 'openai'],
 };
+// (a list older than that no longer holds her message up: it's used at once and asked again behind it)
+const listKey = () => JSON.stringify([cfg.provider, cfg.apiKeys?.[cfg.provider] || '', cfg.customUrl || '', cfg.ollamaHost || '']);
+let listing = null; // { key, promise }: one refresh behind her at a time
+let refusedList = ''; // the key whose list was turned down: asked again before anything, as before
+// the last list of each service, for the next start (the sealed key only as a hash)
+const LISTS = 'capri.modelLists';
+const hashOf = (text) => [...text].reduce((h, ch) => Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0, 2166136261).toString(36);
+const savedLists = () => {
+  try { return JSON.parse(localStorage.getItem(LISTS)) || {}; } catch { return {}; }
+};
+function saveList(key, list) {
+  if (cfg.provider === 'ollama') return; // (what's on your own machine is asked)
+  const all = savedLists();
+  if (list) all[cfg.provider] = { h: hashOf(key), list };
+  else delete all[cfg.provider];
+  try { localStorage.setItem(LISTS, JSON.stringify(all)); } catch {}
+}
+const lastResort = () => {
+  const usual = LAST_RESORT[cfg.provider];
+  if (!usual) return null;
+  const open = usual.filter((m) => !retired.has(m));
+  return open.length ? open : usual;
+};
+// a list to talk with right now, without the network (null: it has to be asked)
+function knownList(key) {
+  // (Ollama is on your own machine, and may have been switched off: an old list of it is asked again first)
+  if (modelsFor?.key === key && (cfg.provider !== 'ollama' || Date.now() - modelsFor.at < KEEP_MODELS)) return modelsFor.list;
+  if (cfg.provider === 'ollama') return null;
+  const saved = savedLists()[cfg.provider];
+  if (saved?.h === hashOf(key) && saved.list?.length) return saved.list;
+  // (your own key, first time: its real list is waited for, or the model you picked could be missing from it)
+  return cfg.provider === 'pollinations' ? lastResort() : null;
+}
 async function refreshModels({ fresh = false } = {}) {
-  const key = JSON.stringify([cfg.provider, cfg.apiKeys?.[cfg.provider] || '', cfg.customUrl || '', cfg.ollamaHost || '']);
-  if (!fresh && modelsFor?.key === key && Date.now() - modelsFor.at < KEEP_MODELS) {
-    chatModels = modelsFor.list;
-    return chatModels;
+  const key = listKey();
+  if (!fresh && key !== refusedList) {
+    const list = knownList(key);
+    if (list) {
+      chatModels = list;
+      chatError = null;
+      chatErrorCode = null;
+      if (modelsFor?.key !== key || Date.now() - modelsFor.at >= KEEP_MODELS) {
+        if (listing?.key !== key) {
+          const run = { key, promise: fetchModels(key, true).catch(noop).finally(() => { if (listing === run) listing = null; }) };
+          listing = run;
+        }
+      }
+      return chatModels;
+    }
   }
-  chatError = null;
-  chatErrorCode = null;
+  return fetchModels(key, false);
+}
+// asks the service. `behind`: her message isn't waiting, so only good news (or a refused key) changes anything
+async function fetchModels(key, behind) {
+  if (!behind) {
+    chatError = null;
+    chatErrorCode = null;
+  }
+  let error = '';
+  let code = null;
   let listStatus = 0;
-  const list = await llm.models(cfg.provider, await llmConfig()).catch((err) => {
-    chatError = err.message;
-    chatErrorCode = err.code || null;
+  const provider = cfg.provider;
+  const list = await llm.models(provider, await llmConfig()).catch((err) => {
+    error = err.message;
+    code = err.code || null;
     listStatus = Number(err.status) || 0;
     return null;
   });
+  const authProblem = code === 'nokey' || code === 'nourl' || listStatus === 401 || listStatus === 403 || /40[13]|invalid|unauthor|no api key/i.test(error);
+  // (you changed service or key meanwhile: this answer isn't about the one she has now)
+  if (listKey() !== key) return chatModels;
+  if (authProblem) {
+    refusedList = key;
+    if (modelsFor?.key === key) modelsFor = null;
+    saveList(key, null);
+  } else if (list) refusedList = '';
+  const usable = list && provider === 'nvidia' ? nvidiaModels(list) : list;
+  if (behind) {
+    if (usable?.length) {
+      chatModels = usable;
+      modelsFor = { key, at: Date.now(), list: usable };
+      saveList(key, usable);
+      if (provider === 'ollama') refreshCloud();
+    }
+    return chatModels;
+  }
+  chatError = error || null;
+  chatErrorCode = code;
   // a slow answer once (timed out): the list from a little while ago still holds
   if (!list && modelsFor?.key === key && Date.now() - modelsFor.at < 6 * KEEP_MODELS && !/40[13]|invalid|unauthor/i.test(chatError || '')) {
     chatModels = modelsFor.list;
@@ -521,15 +613,16 @@ async function refreshModels({ fresh = false } = {}) {
   // (1.16.7, «le pongo la clave y no responde») el servicio no dejó ver su lista (tardó más de 5 s, un 5xx, 429…) pero la clave
   // está puesta y no la rechazó: se prueba con sus modelos de siempre, en vez de mandarte otra vez a pedir la clave.
   // El mensaje real, si falla, lo dice el chat. Una clave mala (401/403) o sin poner sí sigue a su configuración.
-  const authProblem = chatErrorCode === 'nokey' || chatErrorCode === 'nourl' || listStatus === 401 || listStatus === 403 || /40[13]|invalid|unauthor|no api key/i.test(chatError || '');
-  if ((!list || (cfg.provider === 'gemini' && !list.length)) && LAST_RESORT[cfg.provider] && !authProblem) {
-    chatModels = LAST_RESORT[cfg.provider].filter((m) => !retired.has(m));
-    if (!chatModels.length) chatModels = LAST_RESORT[cfg.provider];
+  if ((!list || (provider === 'gemini' && !list.length)) && LAST_RESORT[provider] && !authProblem) {
+    chatModels = lastResort();
     return chatModels;
   }
-  chatModels = list && cfg.provider === 'nvidia' ? nvidiaModels(list) : list;
-  if (chatModels?.length) modelsFor = { key, at: Date.now(), list: chatModels };
-  if (cfg.provider === 'ollama' && chatModels) refreshCloud();
+  chatModels = usable;
+  if (chatModels?.length) {
+    modelsFor = { key, at: Date.now(), list: chatModels };
+    saveList(key, chatModels);
+  }
+  if (provider === 'ollama' && chatModels) refreshCloud();
   return chatModels;
 }
 
@@ -616,6 +709,7 @@ const keyNoticeAt = new Map(); // provider -> ms of the last key notice
 function announceFallback(provider, badKey = false) {
   const lang = resolveLang(cfg.lang);
   const name = llm.PROVIDERS[provider]?.label || provider;
+  emit('chat:fell', { name });
   if (badKey) {
     const now = Date.now();
     const last = keyNoticeAt.get(provider);
@@ -699,8 +793,8 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
     const fresh = rankModels(chatModels || []).find((m) => !isTired(m));
     if (fresh) model = fresh;
   }
-  let busy = 0;
-  let transientRetries = 0;
+  let retried = false; // one short retry per model, never more
+  let waited = false; // a 429 waited out: once
   const watched = c.provider !== 'ollama' && c.provider !== 'claude';
   for (;;) {
     const inner = new AbortController();
@@ -724,12 +818,15 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       if (!ladder && model !== pickModel(c) && !isTired(pickModel(c))) updateConfig({ chatModel: model }); // (1.16.6: Gemini's tiers change per question, not kept)
       return text;
     } catch (err) {
-      // A 429/5xx is usually a short outage. Retry this model at most twice with jitter,
-      // then let the existing model/provider fallback take over.
-      if (cfg.aiFallback !== false && !stuck && !signal.aborted && !streamed() && transientError(err) && transientRetries < 2) {
-        const delay = Math.min(1800, 350 * (2 ** transientRetries)) + Math.floor(Math.random() * 250);
-        transientRetries++;
-        await waitAbortable(delay, signal);
+      // a spent quota or a 429 isn't back in a moment (the next key or model at once); a 5xx may be
+      const spent = Number(err?.status) === 429 || /quota|exhausted|billing|rate.?limit|too many requests/i.test(String(err?.message || ''));
+      // too many asks a second (Mistral's free key takes one), with quota left: the same model again in a second, so the
+      // one you picked still answers. Not when the service says to wait longer than that
+      const msg = String(err?.message || '');
+      const longer = Number(/retry(?:[ _-]?delay|[ _-]?after| in)["'\s:]*([\d.]+)\s*s/i.exec(msg)?.[1]) > 2;
+      if (cfg.aiFallback !== false && spent && !waited && !longer && !/quota|exhausted|billing/i.test(msg) && !stuck && !signal.aborted && !streamed()) {
+        waited = true;
+        await waitAbortable(1000, signal);
         if (!signal.aborted) continue;
       }
       if (transientError(err) && !err.code) err.code = 'busy';
@@ -748,18 +845,15 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
         if (instead && !tried.has(instead) && !signal.aborted && !streamed()) {
           tried.add(model);
           model = instead;
+          retried = false;
           continue;
         }
       }
       // (1.16.2) the free AI no longer waits out 45 s here: free-ai.js already tried its other AIs
       if (stuck && !signal.aborted) err = Object.assign(new Error('timeout'), { code: 'busy' });
-      if (stuck && !signal.aborted) busy = 1; // straight to another model
       if (signal.aborted || streamed() || !['busy', 'gone', 'signin'].includes(err.code)) throw err;
-      // (a spent quota isn't back in 1.5 s: the next model at once)
-      if (err.code === 'busy' && !/quota|exhausted|billing/i.test(err.message || '') && busy++ === 0) {
-        await new Promise((r) => setTimeout(r, 1500));
-        continue;
-      }
+      const again = async () => { retried = true; await waitAbortable(350, signal); if (signal.aborted) throw err; return true; };
+      if (err.code === 'busy' && !stuck && !spent && !retried && await again()) continue;
       if (err.code === 'busy' && !stuck) rest(model, err);
       tried.add(model);
       const ranked = c.provider === 'ollama' ? chatModels || [] : ladder || rankModels(chatModels || []);
@@ -767,9 +861,19 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       const next = ranked.find((m) => fresh(m) && !ollama.isCloud(m)) || ranked.find(fresh);
       // (1.16.3, Emma: «tengo mi Gemini y dice IA gratis saturada») with your own key, up to 4 of its models
       // when they're out of quota (each Gemini model has its own), before another AI; a slow one, 2 as before
-      if (!next || tried.size >= (c.provider !== 'pollinations' && !stuck ? 4 : 2)) throw err;
+      if (!next || tried.size >= (c.provider !== 'pollinations' && !stuck ? 4 : 2)) {
+        // (the free AI has no other model or AI behind it: one short retry)
+        if (spent && c.provider === 'pollinations' && !stuck && !waited) {
+          waited = true;
+          await waitAbortable(350, signal);
+          if (signal.aborted) throw err;
+          tried.delete(model);
+          continue;
+        }
+        throw err;
+      }
       model = next;
-      busy = 0;
+      retried = false;
     } finally {
       clearTimeout(timer);
       signal.removeEventListener('abort', stop);
@@ -809,7 +913,7 @@ async function pullModel(name, onProgress, signal) {
 async function fetchModel(name, onProgress, signal) {
   await pullModel(name, onProgress, signal);
   updateConfig({ provider: 'ollama' });
-  await refreshModels();
+  await refreshModels({ fresh: true });
   const model = chatModels?.find((m) => m === name || m.startsWith(`${name}:`));
   if (model) updateConfig({ chatModel: model });
   return model;
@@ -817,7 +921,7 @@ async function fetchModel(name, onProgress, signal) {
 
 async function pickProvider(provider) {
   updateConfig({ provider });
-  await refreshModels();
+  await refreshModels({ fresh: true });
   if (chatErrorCode) sendCommand('setupKey');
 }
 
@@ -834,10 +938,10 @@ const FRIENDLY = {
     [/^not allowed/i, 'no me diste permiso de ver tu pantalla'],
     [/screen off/i, 'la pantalla está apagada'],
     [/no picture|picture is gone/i, 'no me llegó la imagen, intenta otra vez'],
-    [/40[13]|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'la clave de la IA no funciona; revísala en Ajustes'],
+    [/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'la clave de la IA no funciona; revísala en Ajustes'],
     [/quota|per ?day|exhausted/i, 'la IA llegó a su límite gratis por ahora; prueba más tarde o elige otro modelo en Ajustes'],
-    [/402|429|rate|limit|quota|too many/i, 'la IA está saturada, espera un momentito'],
-    [/50\d|unavailable|overloaded|high demand|bad gateway/i, 'el servicio de la IA está caído, intenta en un rato'],
+    [/\b(?:402|429)\b|\brate\b|rate.?limit|limit|quota|too many/i, 'la IA está saturada, espera un momentito'],
+    [/\b50\d\b|unavailable|overloaded|high demand|bad gateway/i, 'el servicio de la IA está caído, intenta en un rato'],
     [/timeout|timed out|tardó/i, 'la IA tardó demasiado en contestar'],
     [/abort|signal|cancel/i, 'se cortó la conexión, intenta otra vez'],
     [/network|fetch|resolve|offline|connect|socket|host/i, 'no hay internet o el servicio no responde'],
@@ -848,10 +952,10 @@ const FRIENDLY = {
     [/^not allowed/i, 'you didn’t let me see your screen'],
     [/screen off/i, 'the screen is off'],
     [/no picture|picture is gone/i, 'the picture didn’t reach me, try again'],
-    [/40[13]|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'the AI key doesn’t work; check it in Settings'],
+    [/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'the AI key doesn’t work; check it in Settings'],
     [/quota|per ?day|exhausted/i, 'the AI hit its free limit for now; try later or pick another model in Settings'],
-    [/402|429|rate|limit|quota|too many/i, 'the AI is busy, give it a moment'],
-    [/50\d|unavailable|overloaded|high demand|bad gateway/i, 'the AI service is down, try again later'],
+    [/\b(?:402|429)\b|\brate\b|rate.?limit|limit|quota|too many/i, 'the AI is busy, give it a moment'],
+    [/\b50\d\b|unavailable|overloaded|high demand|bad gateway/i, 'the AI service is down, try again later'],
     [/timeout|timed out/i, 'the AI took too long to answer'],
     [/abort|signal|cancel/i, 'the connection dropped, try again'],
     [/network|fetch|resolve|offline|connect|socket|host/i, 'no internet, or the service isn’t answering'],
@@ -862,10 +966,10 @@ const FRIENDLY = {
     [/^not allowed/i, 'tu ne m’as pas laissée voir ton écran'],
     [/screen off/i, 'l’écran est éteint'],
     [/no picture|picture is gone/i, 'l’image ne m’est pas arrivée, réessaie'],
-    [/40[13]|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'la clé de l’IA ne marche pas ; vérifie-la dans Réglages'],
+    [/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'la clé de l’IA ne marche pas ; vérifie-la dans Réglages'],
     [/quota|per ?day|exhausted/i, 'l’IA a atteint sa limite gratuite pour l’instant ; réessaie plus tard ou choisis un autre modèle dans Réglages'],
-    [/402|429|rate|limit|quota|too many/i, 'l’IA est saturée, attends un petit moment'],
-    [/50\d|unavailable|overloaded|high demand|bad gateway/i, 'le service de l’IA est en panne, réessaie plus tard'],
+    [/\b(?:402|429)\b|\brate\b|rate.?limit|limit|quota|too many/i, 'l’IA est saturée, attends un petit moment'],
+    [/\b50\d\b|unavailable|overloaded|high demand|bad gateway/i, 'le service de l’IA est en panne, réessaie plus tard'],
     [/timeout|timed out/i, 'l’IA a mis trop de temps à répondre'],
     [/abort|signal|cancel/i, 'la connexion a coupé, réessaie'],
     [/network|fetch|resolve|offline|connect|socket|host/i, 'pas d’internet, ou le service ne répond pas'],
@@ -876,10 +980,10 @@ const FRIENDLY = {
     [/^not allowed/i, 'você não me deixou ver sua tela'],
     [/screen off/i, 'a tela está desligada'],
     [/no picture|picture is gone/i, 'a imagem não chegou, tenta de novo'],
-    [/40[13]|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'a chave da IA não funciona; confira em Ajustes'],
+    [/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'a chave da IA não funciona; confira em Ajustes'],
     [/quota|per ?day|exhausted/i, 'a IA chegou ao limite grátis por agora; tente mais tarde ou escolha outro modelo em Ajustes'],
-    [/402|429|rate|limit|quota|too many/i, 'a IA está lotada, espera um pouquinho'],
-    [/50\d|unavailable|overloaded|high demand|bad gateway/i, 'o serviço da IA caiu, tenta daqui a pouco'],
+    [/\b(?:402|429)\b|\brate\b|rate.?limit|limit|quota|too many/i, 'a IA está lotada, espera um pouquinho'],
+    [/\b50\d\b|unavailable|overloaded|high demand|bad gateway/i, 'o serviço da IA caiu, tenta daqui a pouco'],
     [/timeout|timed out/i, 'a IA demorou demais para responder'],
     [/abort|signal|cancel/i, 'a conexão caiu, tenta de novo'],
     [/network|fetch|resolve|offline|connect|socket|host/i, 'sem internet, ou o serviço não responde'],
@@ -890,10 +994,10 @@ const FRIENDLY = {
     [/^not allowed/i, 'ты не разрешил мне видеть экран'],
     [/screen off/i, 'экран выключен'],
     [/no picture|picture is gone/i, 'картинка до меня не дошла, попробуй ещё раз'],
-    [/40[13]|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'ключ ИИ не работает; проверь его в Настройках'],
+    [/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'ключ ИИ не работает; проверь его в Настройках'],
     [/quota|per ?day|exhausted/i, 'ИИ пока исчерпал бесплатный лимит; попробуй позже или выбери другую модель в настройках'],
-    [/402|429|rate|limit|quota|too many/i, 'ИИ перегружен, подожди немного'],
-    [/50\d|unavailable|overloaded|high demand|bad gateway/i, 'сервис ИИ не работает, попробуй позже'],
+    [/\b(?:402|429)\b|\brate\b|rate.?limit|limit|quota|too many/i, 'ИИ перегружен, подожди немного'],
+    [/\b50\d\b|unavailable|overloaded|high demand|bad gateway/i, 'сервис ИИ не работает, попробуй позже'],
     [/timeout|timed out/i, 'ИИ слишком долго отвечал'],
     [/abort|signal|cancel/i, 'соединение оборвалось, попробуй ещё раз'],
     [/network|fetch|resolve|offline|connect|socket|host/i, 'нет интернета, или сервис не отвечает'],
@@ -904,10 +1008,10 @@ const FRIENDLY = {
     [/^not allowed/i, 'bạn chưa cho mình xem màn hình'],
     [/screen off/i, 'màn hình đang tắt'],
     [/no picture|picture is gone/i, 'ảnh không đến được chỗ mình, thử lại nhé'],
-    [/40[13]|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'khóa AI không hoạt động; kiểm tra trong Cài đặt'],
+    [/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'khóa AI không hoạt động; kiểm tra trong Cài đặt'],
     [/quota|per ?day|exhausted/i, 'AI đã hết giới hạn miễn phí; thử lại sau hoặc chọn mô hình khác trong Cài đặt'],
-    [/402|429|rate|limit|quota|too many/i, 'AI đang bận, chờ chút nhé'],
-    [/50\d|unavailable|overloaded|high demand|bad gateway/i, 'dịch vụ AI đang gặp sự cố, thử lại sau'],
+    [/\b(?:402|429)\b|\brate\b|rate.?limit|limit|quota|too many/i, 'AI đang bận, chờ chút nhé'],
+    [/\b50\d\b|unavailable|overloaded|high demand|bad gateway/i, 'dịch vụ AI đang gặp sự cố, thử lại sau'],
     [/timeout|timed out/i, 'AI trả lời lâu quá'],
     [/abort|signal|cancel/i, 'kết nối bị ngắt, thử lại nhé'],
     [/network|fetch|resolve|offline|connect|socket|host/i, 'không có internet, hoặc dịch vụ không phản hồi'],
@@ -918,10 +1022,10 @@ const FRIENDLY = {
     [/^not allowed/i, '画面を見る許可をもらってないよ'],
     [/screen off/i, '画面がオフだよ'],
     [/no picture|picture is gone/i, '画像が届かなかった、もう一度試して'],
-    [/40[13]|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'AIのキーが使えないよ。設定で確認して'],
+    [/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'AIのキーが使えないよ。設定で確認して'],
     [/quota|per ?day|exhausted/i, 'AIの無料枠を使い切ったみたい。後で試すか、設定で別のモデルを選んで'],
-    [/402|429|rate|limit|quota|too many/i, 'AIが混んでるの、ちょっと待って'],
-    [/50\d|unavailable|overloaded|high demand|bad gateway/i, 'AIサービスが落ちてるみたい、後でもう一度'],
+    [/\b(?:402|429)\b|\brate\b|rate.?limit|limit|quota|too many/i, 'AIが混んでるの、ちょっと待って'],
+    [/\b50\d\b|unavailable|overloaded|high demand|bad gateway/i, 'AIサービスが落ちてるみたい、後でもう一度'],
     [/timeout|timed out/i, 'AIの返事に時間がかかりすぎた'],
     [/abort|signal|cancel/i, '接続が切れちゃった、もう一度試して'],
     [/network|fetch|resolve|offline|connect|socket|host/i, 'インターネットがないか、サービスが応答してないよ'],
@@ -932,10 +1036,10 @@ const FRIENDLY = {
     [/^not allowed/i, 'du hast mich deinen Bildschirm nicht sehen lassen'],
     [/screen off/i, 'der Bildschirm ist aus'],
     [/no picture|picture is gone/i, 'das Bild ist nicht angekommen, versuch’s nochmal'],
-    [/40[13]|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'der KI-Schlüssel funktioniert nicht; prüf ihn in den Einstellungen'],
+    [/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'der KI-Schlüssel funktioniert nicht; prüf ihn in den Einstellungen'],
     [/quota|per ?day|exhausted/i, 'die KI hat ihr Gratis-Limit erreicht; versuch es später oder wähl ein anderes Modell in den Einstellungen'],
-    [/402|429|rate|limit|quota|too many/i, 'die KI ist beschäftigt, gib ihr einen Moment'],
-    [/50\d|unavailable|overloaded|high demand|bad gateway/i, 'der KI-Dienst ist ausgefallen, versuch es später'],
+    [/\b(?:402|429)\b|\brate\b|rate.?limit|limit|quota|too many/i, 'die KI ist beschäftigt, gib ihr einen Moment'],
+    [/\b50\d\b|unavailable|overloaded|high demand|bad gateway/i, 'der KI-Dienst ist ausgefallen, versuch es später'],
     [/timeout|timed out/i, 'die KI hat zu lange gebraucht'],
     [/abort|signal|cancel/i, 'die Verbindung ist abgebrochen, versuch’s nochmal'],
     [/network|fetch|resolve|offline|connect|socket|host/i, 'kein Internet, oder der Dienst antwortet nicht'],
@@ -946,10 +1050,10 @@ const FRIENDLY = {
     [/^not allowed/i, 'non mi hai fatto vedere lo schermo'],
     [/screen off/i, 'lo schermo è spento'],
     [/no picture|picture is gone/i, 'l’immagine non mi è arrivata, riprova'],
-    [/40[13]|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'la chiave dell’IA non funziona; controllala nelle Impostazioni'],
+    [/\b40[13]\b|invalid.*key|api key|unauthori[sz]ed|incorrect/i, 'la chiave dell’IA non funziona; controllala nelle Impostazioni'],
     [/quota|per ?day|exhausted/i, 'l’IA ha raggiunto il limite gratuito; riprova più tardi o scegli un altro modello nelle Impostazioni'],
-    [/402|429|rate|limit|quota|too many/i, 'l’IA è occupata, dalle un momento'],
-    [/50\d|unavailable|overloaded|high demand|bad gateway/i, 'il servizio IA non funziona, riprova più tardi'],
+    [/\b(?:402|429)\b|\brate\b|rate.?limit|limit|quota|too many/i, 'l’IA è occupata, dalle un momento'],
+    [/\b50\d\b|unavailable|overloaded|high demand|bad gateway/i, 'il servizio IA non funziona, riprova più tardi'],
     [/timeout|timed out/i, 'l’IA ci ha messo troppo a rispondere'],
     [/abort|signal|cancel/i, 'la connessione è caduta, riprova'],
     [/network|fetch|resolve|offline|connect|socket|host/i, 'niente internet, o il servizio non risponde'],
@@ -1141,7 +1245,8 @@ async function hideSelf(b64, rects) {
 // opening something on your phone for you: a moment of her netrunning (poses.js), when it's drawn
 function hack() {
   const p = window.dev?.poses;
-  if (p?.has('phone-control')) p.cue('phone-control', { times: 2 }); // (1.14) her phone, tapping it for you
+  if (p?.order) p.order(); // (1.17) giving orders to the screen, then a thumbs up, when they're drawn (else her phone, below)
+  else if (p?.has('phone-control')) p.cue('phone-control', { times: 2 }); // (1.14) her phone, tapping it for you
   else p?.cue('hack', { times: 2 });
   return true;
 }
@@ -1481,6 +1586,10 @@ function menuTemplate() {
     return new Intl.DateTimeFormat(resolveLang(cfg.lang), sameDay ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
   };
   const cancelReminder = (id) => updateConfig({ reminders: (cfg.reminders || []).filter((r) => r.id !== id) });
+  // (1.17) insist until «ya lo hice» on or off, from her menu
+  const toggleInsist = (id) => updateConfig({ reminders: (cfg.reminders || []).map((r) => (r.id !== id ? r : { ...r, insist: r.insist ? null : { ...INSIST_DEFAULT }, nags: 0 })) });
+  const rw = remindWords(resolveLang(cfg.lang));
+  const timeOf = (ms) => new Intl.DateTimeFormat(resolveLang(cfg.lang), { hour: '2-digit', minute: '2-digit' }).format(new Date(ms));
   const setSnooze = (minutes) => {
     const value = Math.round(Number(minutes));
     if (Number.isFinite(value) && value >= 1 && value <= 24 * 60) updateConfig({ snoozeMinutes: value });
@@ -1498,7 +1607,7 @@ function menuTemplate() {
       const models = current && chatModels?.length
         ? chatModels.map((name) => ({
           label: (cloud.free.includes(name) ? `${short(name)} · ${t.cloudFree}` : short(name)) + eye(name),
-          type: 'radio', checked: name === pickModel(cfg), click: () => updateConfig({ chatModel: name }),
+          type: 'radio', checked: name === pickModel(cfg), click: () => updateConfig({ chatModel: name, ...(provider === 'gemini' && { models: { ...cfg.models, gemini: name } }) }), // (Gemini picked here: that one answers, not the one for each question)
         }))
         : [{ label: current && chatError ? chatError.slice(0, 80) : t.noModels, enabled: false }];
       const sees = SERVICE_SEES.has(provider) ? ' 👁' : '';
@@ -1548,11 +1657,21 @@ function menuTemplate() {
     {
       label: t.reminders,
       submenu: reminders.length
-        ? reminders.map((r) => ({
-          label: `${when(r.at)} · ${(r.text || '…').slice(0, 50)}`,
-          submenu: [{ label: t.cancelReminder, click: () => cancelReminder(r.id) }],
-        }))
-        : [{ label: t.noReminders, enabled: false }],
+        ? [
+          ...reminders.map((r) => ({
+            label: `${when(r.at)} · ${(r.text || '…').slice(0, 50)}${r.rep ? ' ↻' : ''}${r.insist ? ' ❗' : ''}`,
+            submenu: [
+              ...(r.rep || r.insist ? [{ label: remindLabel(r, resolveLang(cfg.lang), timeOf), enabled: false }] : []),
+              { label: r.insist ? rw.insistOff : rw.insistOn, click: () => toggleInsist(r.id) },
+              { label: r.rep ? rw.cancelAll : t.cancelReminder, click: () => cancelReminder(r.id) },
+            ],
+          })),
+          { type: 'separator' },
+          { label: rw.quietLabel, type: 'checkbox', checked: cfg.remindQuiet === 'always', click: (item) => updateConfig({ remindQuiet: item.checked ? 'always' : 'wait' }) },
+          { label: rw.quietNote, enabled: false },
+          { label: `${rw.noteTitle}: ${rw.note}`, enabled: false },
+        ]
+        : [{ label: t.noReminders, enabled: false }, { type: 'separator' }, { label: `${rw.noteTitle}: ${rw.note}`, enabled: false }],
     },
     { label: bondText.on, type: 'checkbox', checked: cfg.bondEnabled !== false, click: (item) => {
       updateConfig({ bondEnabled: item.checked });
@@ -1751,22 +1870,111 @@ function imagePrompt(value) {
   if (!prompt || IMAGE_BLOCKED.test(prompt)) return { ok: false, code: 'unsafe' };
   return { ok: true, prompt };
 }
+// (1.17.0) elaborate pictures: the picture AI of the key she gave (Gemini, then OpenAI), her own picture server if she set
+// one, and Pollinations (no key) last. The answer is the picture's bytes as base64 (image.js saves it for ibisPaint and the
+// gallery), never a link, so the file is hers and opens without a connection.
+const IMAGE_MODELS = ['gemini-2.5-flash-image', 'gemini-2.0-flash-preview-image-generation', 'gemini-2.5-flash-image-preview'];
+const imageRest = new Map();
+const b64Of = (bytes) => imageCore.toBase64(bytes);
 async function generateImage(value) {
   const clean = imagePrompt(value);
   if (!clean.ok) return clean;
+  const conf = await llmConfig();
+  const tried = [];
+  const done = (bytes, provider) => {
+    const kind = imageCore.sniff(bytes);
+    return kind ? { ok: true, b64: b64Of(bytes), kind, provider } : null;
+  };
+  // 1. Gemini (its free keys have no quota for pictures: the answer says so and the next way goes on)
+  const gem = conf.apiKeys?.gemini;
+  if (gem) {
+    for (const model of IMAGE_MODELS) {
+      if ((imageRest.get(model) || 0) > Date.now()) continue;
+      try {
+        const res = await nativeFetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': gem },
+          body: JSON.stringify({ contents: [{ parts: [{ text: clean.prompt }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } }),
+          signal: AbortSignal.timeout(90000),
+        });
+        if (!res.ok) {
+          tried.push(`gemini ${res.status}`);
+          if (res.status === 429) imageRest.set(model, Date.now() + 10 * 60 * 1000); // no quota for pictures (free keys): not again for a while
+          if (res.status === 404 || res.status === 410) imageRest.set(model, Date.now() + 60 * 60 * 1000);
+          await res.text().catch(noop);
+          if (res.status === 400 || res.status === 401 || res.status === 403) break; // the key, not the model
+          continue;
+        }
+        const parts = (await res.json())?.candidates?.[0]?.content?.parts || [];
+        const hit = parts.find((p) => (p.inlineData || p.inline_data)?.data);
+        const bytes = hit ? imageCore.fromBase64((hit.inlineData || hit.inline_data).data) : null;
+        const out = bytes && done(bytes, 'gemini');
+        if (out) return out;
+        tried.push('gemini empty');
+      } catch (err) {
+        tried.push(`gemini ${err.message}`);
+      }
+    }
+  }
+  // 2. OpenAI's picture model, with her OpenAI key
+  const oa = conf.apiKeys?.openai;
+  if (oa) {
+    try {
+      const res = await nativeFetch('https://api.openai.com/v1/images/generations', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${oa}` },
+        body: JSON.stringify({ model: 'gpt-image-1', prompt: clean.prompt, n: 1, size: '1024x1024' }),
+        signal: AbortSignal.timeout(120000),
+      });
+      if (res.ok) {
+        const item = (await res.json())?.data?.[0];
+        const out = item?.b64_json ? done(imageCore.fromBase64(item.b64_json), 'openai') : null;
+        if (out) return out;
+      } else {
+        tried.push(`openai ${res.status}`);
+        await res.text().catch(noop);
+      }
+    } catch (err) {
+      tried.push(`openai ${err.message}`);
+    }
+  }
+  // 3. her own OpenAI-compatible picture server (Ajustes › config imageUrl)
   const configured = String(cfg.imageUrl || '').trim();
   if (configured) {
-    const endpoint = `${configured.replace(/\/$/, '')}/images/generations`;
-    const headers = { 'content-type': 'application/json' };
-    const key = String(cfg.imageApiKey || '').trim();
-    if (key) headers.authorization = `Bearer ${key}`;
-    const res = await nativeFetch(endpoint, { method: 'POST', headers, body: JSON.stringify({ prompt: clean.prompt, n: 1, size: '1024x1024' }), signal: AbortSignal.timeout(90000) });
-    if (!res.ok) return { ok: false, code: 'server', status: res.status };
-    const item = (await res.json())?.data?.[0];
-    const url = item?.url || (item?.b64_json ? `data:image/png;base64,${item.b64_json}` : '');
-    return url ? { ok: true, url, provider: 'custom' } : { ok: false, code: 'empty' };
+    try {
+      const headers = { 'content-type': 'application/json' };
+      const key = String(cfg.imageApiKey || '').trim();
+      if (key) headers.authorization = `Bearer ${key}`;
+      const res = await nativeFetch(`${configured.replace(/\/$/, '')}/images/generations`, { method: 'POST', headers, body: JSON.stringify({ prompt: clean.prompt, n: 1, size: '1024x1024' }), signal: AbortSignal.timeout(90000) });
+      if (res.ok) {
+        const item = (await res.json())?.data?.[0];
+        let bytes = item?.b64_json ? imageCore.fromBase64(item.b64_json) : null;
+        if (!bytes && /^https:\/\//i.test(item?.url || '')) bytes = new Uint8Array(await (await nativeFetch(item.url, { signal: AbortSignal.timeout(60000) })).arrayBuffer());
+        const out = bytes && done(bytes, 'custom');
+        if (out) return out;
+      } else {
+        tried.push(`custom ${res.status}`);
+        await res.text().catch(noop);
+      }
+    } catch (err) {
+      tried.push(`custom ${err.message}`);
+    }
   }
-  return { ok: true, provider: 'pollinations', url: `https://image.pollinations.ai/prompt/${encodeURIComponent(clean.prompt)}?nologo=true&width=1024&height=1024` };
+  // 4. Pollinations, no key: simple and sometimes busy
+  try {
+    const res = await nativeFetch(`https://image.pollinations.ai/prompt/${encodeURIComponent(clean.prompt)}?nologo=true&width=1024&height=1024`, { signal: AbortSignal.timeout(75000) });
+    if (res.ok) {
+      const out = done(new Uint8Array(await res.arrayBuffer()), 'pollinations');
+      if (out) return out;
+    } else {
+      tried.push(`pollinations ${res.status}`);
+      await res.text().catch(noop);
+    }
+  } catch (err) {
+    tried.push(`pollinations ${err.message}`);
+  }
+  console.warn('[capri] image: no way worked', tried.join('; '));
+  return { ok: false, code: 'server', needKey: !gem && !oa };
 }
 
 const after = (fn) => (...args) => ready.then(() => fn(...args));
@@ -1793,6 +2001,9 @@ on('claude:event', (evt) => {
 on('capri:command', (cmd) => {
   if (cmd?.name === 'menu') return openMenu();
   if (cmd?.name === 'toggle' || cmd?.name === 'summon') return summon();
+  // (1.17.0) the app's test window asks her to step aside while it is open, and back after it
+  if (cmd?.name === 'stow') return cfg.visible !== false ? toggleVisible(false) : undefined;
+  if (cmd?.name === 'unstow') return cfg.visible === false ? toggleVisible(true) : undefined;
   if (cmd?.name === 'demo') return playDemo();
   // the app's Settings (its wardrobe card): out if she's put away, then her wardrobe on her
   if (cmd?.name === 'wardrobe') {
@@ -1825,6 +2036,7 @@ window.host = {
   hooksStatus: after(() => hooksStatus()),
   demoWindow: async () => false, // no little terminal for her to sit on: no windows to sit on here
   openMenu: () => openMenu(touch.lastPoint()),
+  closeMenu: () => quick.close(),
   installHooks: after(() => runHooks('install', { quiet: true })),
   claudeFound: async () => true, // Claude Code may well be in Termux, or on your PC: she offers to plug in
   openClaudeHelp: () => send('open:url', { url: activeAssistant().help }),
@@ -1894,6 +2106,11 @@ window.host = {
       linkUsed.set(cfg.provider, Date.now());
     }
   }),
+  // (1.17.x) is there a picture key of yours (Gemini, OpenAI or your own picture server)? texture.js asks the picture AI only then
+  imageKeyOn: after(async () => {
+    const conf = await llmConfig();
+    return Boolean(conf.apiKeys?.gemini || conf.apiKeys?.openai || String(cfg.imageUrl || '').trim());
+  }),
   imageGenerate: after((prompt) => generateImage(prompt)),
   chatStop: (id) => chats.get(id)?.abort(),
   chatMemory: after(() => histOf(convId)),
@@ -1932,6 +2149,9 @@ window.host = {
   hearRecord: (seconds, source = 'mic', frame = false) => call('audio:record', { seconds: Math.min(60, Math.max(3, Number(seconds) || 10)), source, frame: !!frame }).catch(() => null),
   // until when every model she looks with is resting (ran out): her live looks wait till then
   lookResting: () => aiResting(lookModels()),
+  // (1.17 audit) Android only: can she ring a reminder on the exact minute? and the phone's screen to allow it
+  exactAlarm: () => call('alarm:exact').catch(() => true),
+  exactOpen: () => call('alarm:askExact').catch(() => false),
   lookWhere: after(() => {
     const model = ['ollama', 'pollinations', 'custom'].includes(cfg.provider) ? pickModel(cfg) : lookModel() || pickModel(cfg);
     const provider = cfg.provider === 'ollama' && ollama.isCloud(model) ? 'Ollama' : llm.PROVIDERS[cfg.provider]?.label || cfg.provider;
@@ -1974,7 +2194,7 @@ window.host = {
   installOllama: ask('ollama:install', (err) => ({ ok: false, error: err.message })),
   startOllama: after(async () => {
     const res = await call('ollama:start').catch((err) => ({ ok: false, error: err.message }));
-    await refreshModels();
+    await refreshModels({ fresh: true });
     return res;
   }),
   pullModel: after(async (name) => {
@@ -2132,13 +2352,13 @@ function gamerMode(on) {
   if (on) {
     dev.chat?.close?.();
     setTimeout(() => cutin('gamer'), 300);
-    // in her corner, sitting down to watch you play
-    if (!capri.hidden && !capri.busy) {
+    // in her corner, sitting down to watch you play (1.17: without gravity she stays right where you put her)
+    if (!cfg.float && !capri.hidden && !capri.busy) {
       Promise.resolve(capri.teleport(capri.spot('post'))).then(() => {
         setTimeout(() => cfg.gamer && !capri.busy && capri.perform?.('plop', capri.towardCenter?.() || 1), 600);
       }).catch(noop);
     }
-  } else if (!capri.hidden && !capri.busy) capri.teleport(capri.spot('random'));
+  } else if (!cfg.float && !capri.hidden && !capri.busy) capri.teleport(capri.spot('random'));
   dev.panel?.say({ kind: 'info', face: on ? 'smug' : 'laugh', line: pick(on ? lines.on : lines.off), hold: 3500 });
 }
 
@@ -2165,6 +2385,12 @@ on('settings:apply', async (p = {}) => {
   if ('quietApp' in p) updateConfig({ quietApp: Boolean(p.quietApp) });
   if (typeof p.lang === 'string') updateConfig({ lang: p.lang }); // Ajustes › Idioma (Lang.kt)
   if ('float' in p) updateConfig({ float: Boolean(p.float) });
+  if ('gamerBubbles' in p) updateConfig({ gamerBubbles: Boolean(p.gamerBubbles) });
+  // (1.17) hidden until you call her ('hide') or only her eyes ('eyes'): call-only.js
+  if (['off', 'hide', 'eyes'].includes(p.callOnly)) updateConfig({ callOnly: p.callOnly });
+  if ('chatHide' in p) updateConfig({ chatHide: Boolean(p.chatHide) }); // (1.17) «Sin Capri en el chat»: the app reads it; her page keeps it when it saves
+  // (1.17) what you are to her: she acts accordingly (community.js)
+  if (['auto', 'friend', 'best', 'partner', 'spouse'].includes(p.relation)) updateConfig({ relation: p.relation });
   if ('longMemory' in p) updateConfig({ longMemory: Boolean(p.longMemory) });
   // (1.13.0) community.js
   for (const key of ['musicPkg', 'videoPkg']) if (typeof p[key] === 'string' && /^[\w.]{0,200}$/.test(p[key])) updateConfig({ [key]: p[key] }); // the apps you chose for music and video (Actions.kt)
@@ -2172,12 +2398,13 @@ on('settings:apply', async (p = {}) => {
   if (['default', 'tender', 'tsundere', 'calm', 'playful'].includes(p.personality)) updateConfig({ personality: p.personality });
   // (1.15.3) several personalities at once (Ajustes › Personalidad de Capri); `personality` keeps the first one for older readers
   if (Array.isArray(p.personalityModes)) {
-    const ids = ['tender', 'tsundere', 'calm', 'playful', 'bossy', 'curious', 'jealous', 'joker', 'dramatic'];
+    const ids = ['tender', 'tsundere', 'calm', 'playful', 'bossy', 'curious', 'jealous', 'joker', 'dramatic', 'relaxed'];
     const modes = [...new Set(p.personalityModes.filter((id) => ids.includes(id)))];
     updateConfig({ personalityModes: modes, personality: ['tender', 'tsundere', 'calm', 'playful'].find((id) => modes.includes(id)) || 'default' });
   }
   if ('bondEnabled' in p) { updateConfig({ bondEnabled: Boolean(p.bondEnabled) }); window.dev?.bond?.setEnabled?.(Boolean(p.bondEnabled)); }
   if ('spontaneous' in p) updateConfig({ spontaneous: Boolean(p.spontaneous) });
+  if (['off', 'low', 'normal', 'high'].includes(p.initiative)) updateConfig({ initiative: p.initiative }); // (1.17) how often she asks about your life (initiative.js)
   for (const key of ['petDouble', 'awayJealous', 'lore', 'feelings', 'realMode']) if (key in p) updateConfig({ [key]: Boolean(p[key]) }); // realMode (1.16.0): talks as if she were real
   if (typeof p.pauseMinutes === 'number') window.dev?.community?.pause(Math.min(240, Math.max(1, Math.round(p.pauseMinutes))));
   // her battery alerts and breaks (the app's Settings)
@@ -2192,11 +2419,16 @@ on('settings:apply', async (p = {}) => {
   if (typeof p.batteryLow === 'number') updateConfig({ batteryLow: Math.min(50, Math.max(5, Math.round(p.batteryLow))) });
   if (typeof p.breakHours === 'number') updateConfig({ breakHours: Math.min(6, Math.max(0.5, p.breakHours)) });
   // the app's Settings: one thing she remembers about you, or all of it, forgotten
-  if (typeof p.forgetFact === 'string') saveMemory({ facts: (readMemory().facts || []).filter((f) => f !== p.forgetFact) });
+  // (1.17) what you forget never comes back from her AI (memory-core.js: `gone`), and what you write or correct stays as you wrote it (`mine`)
+  if (typeof p.forgetFact === 'string') saveMemory(forgetPatch(readMemory(), p.forgetFact));
+  if (typeof p.addFact === 'string') { const patch = addPatch(readMemory(), p.addFact); if (patch) saveMemory(patch); }
+  if (p.editFact && typeof p.editFact.from === 'string' && typeof p.editFact.to === 'string') { const patch = editPatch(readMemory(), p.editFact.from, p.editFact.to); if (patch) saveMemory(patch); }
   if (p.forgetFacts) {
     // and what you'd talked about so far isn't noted down again
     const said = (readMemory().history || []).at(-1)?.content;
-    saveMemory({ facts: [], phrases: [], feeling: null, last: null, seen: said ? String(said).slice(0, 200) : null });
+    let gone = readMemory().gone || [];
+    for (const f of readMemory().facts || []) gone = forgetPatch({ gone }, f).gone;
+    saveMemory({ facts: [], mine: [], gone, phrases: [], feeling: null, last: null, seen: said ? String(said).slice(0, 200) : null });
   }
   if ('icon' in p) updateConfig({ icon: Boolean(p.icon), ...(p.icon && { visible: true }) });
   // the app's own Vestuario screen (ClosetActivity): what you picked there, on her now
@@ -2225,6 +2457,14 @@ on('settings:apply', async (p = {}) => {
     delete apiKeys[p.forgetKey];
     updateConfig({ apiKeys, ...(cfg.provider === p.forgetKey ? { provider: 'pollinations' } : {}) });
   }
+  // (1.17) keys brought back from the account's vault (Vault.kt): sealed to this phone already, only for the services that had none
+  if (p.restoreKeys && typeof p.restoreKeys === 'object') {
+    const apiKeys = { ...cfg.apiKeys };
+    for (const [id, v] of Object.entries(p.restoreKeys)) if (/^[a-z0-9_-]{1,40}$/.test(id) && typeof v === 'string' && v) apiKeys[id] = v;
+    updateConfig({ apiKeys });
+  }
+  // (1.17) how much she talks (voicelines-core.js): 'low' | 'normal' | 'high'
+  if (['low', 'normal', 'high'].includes(p.talk)) updateConfig({ talk: p.talk });
   if ('voiceCloud' in p) updateConfig({ voiceCloud: Boolean(p.voiceCloud) }); // (1.12.0) her voice in the cloud (Fish) or local (CapriVoice.answerEngine)
   if ('speakChat' in p) updateConfig({ speakChat: Boolean(p.speakChat) }); // (1.11.7) her chat answers out loud (chatvoice.js)
   // (1.11.0) Capri Voice V8 (CapriVoice.kt, voicelines.js): her recorded phrases, what says her new answers,
@@ -2330,9 +2570,21 @@ ready.then(() => {
     iconMode({ cfg: () => cfg, onConfig: (fn) => listeners.config.add(fn), setConfig: updateConfig });
     iconFaces({ cfg: () => cfg }); // (1.10.0) her icon, with more feelings
     floatMode({ cfg: () => cfg, setConfig: updateConfig });
+    window.dev.callOnly = callOnly({ cfg: () => cfg, setConfig: updateConfig, toggleVisible, onConfig: (fn) => listeners.config.add(fn) });
+    // (1.17, community) gamer mode with her bubbles off: she's only heard (never an answer's, a prompt's or a chat's own panel)
+    window.dev.panel.quiet = (msg) => cfg.gamer === true && cfg.gamerBubbles === false && !(msg.chat || msg.actions?.length || msg.report || msg.guide || msg.progress !== undefined);
     longMemory({ cfg: () => cfg, readMemory, saveMemory });
     phoneCare({ cfg: () => cfg });
     window.dev.focus = focusMode(); // (Agenda.kt) her quiet while a focus block runs (moods.js, voicelines.js, spontaneous)
+    // (1.17) her sleep mode, her zen mode or a focus block: a reminder that insists waits for them to end (unless the person chose otherwise)
+    {
+      let quietNow = false;
+      const askQuiet = () => Promise.all([call('sleep:state').catch(() => null), call('zen:state').catch(() => null)])
+        .then(([sl, zn]) => { quietNow = Boolean(sl?.on || zn?.on); }).catch(() => {});
+      askQuiet();
+      setInterval(askQuiet, 30000);
+      window.dev.quietNow = () => quietNow || Boolean(window.dev.focus?.on?.());
+    }
     useNewsPrefs(() => cfg.news); // (1.16.0) her news follow Ajustes › Noticias (news.js)
     moods({ cfg: () => cfg });
     window.dev.voicelines = voiceLines({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (after moods: her phrase gets its face too)
@@ -2340,9 +2592,11 @@ ready.then(() => {
     window.dev.wardrobe = closet;
     window.dev.notes = notes; // (her wardrobe sheet joins its cards as a ledge for her)
     window.dev.poses = poses({ cfg: () => cfg, wardrobe: closet });
+    window.dev.petting = petting({ onStart: () => send('recap:bump', { k: 'pets' }) }); // (1.17; Tu recap: a pat)
     window.dev.wedding = wedding({ cfg: () => cfg, setConfig: updateConfig, wardrobe: closet });
     reactions({ cfg: () => cfg }); // her reactions to your music, videos, games (react.js)
     window.dev.hearing = hearing(); // she's listening: her sign while you talk to her
+    window.dev.callmode = callMode({ lang: () => resolveLang(cfg.lang) }); // (1.17) modo llamada: initiative, no repeats, hang up
     window.dev.agenda = agenda(); // your classes and your calendar: she says her reminder too (Agenda.kt)
     window.dev.circle = () => call('look:circle').catch(() => null); // (1.13.0) «círculo para buscar»: community.js's button
     window.dev.share = sharing(); // pictures, videos, documents and sounds shared with her from other apps (share.js)
@@ -2353,11 +2607,13 @@ ready.then(() => {
     // 1.10.0
     keepAsking({ lang: () => resolveLang(cfg.lang) }); // her chat closed while she thinks: she answers anyway
     chatLog(); // your chat history, kept on the phone (the app shows it)
+    waiting({ lang: () => resolveLang(cfg.lang) }); // (1.17.x) her chat says what she's waiting for, with a cancel button, and a failed answer comes with the button that fixes it
     shaking({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.12.0) you shake the phone: she reacts
     window.dev.chatVoice = chatVoice({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.11.7) her chat answers out loud
     window.dev.reading = reading(window.dev); // (1.12.0) the book you're reading: recaps without spoilers
     window.dev.home = home(window.dev); // (1.14.0) "apaga las luces": Home Assistant, so Alexa, Google Home, Hue… too
     window.dev.minecraft = minecraft(window.dev); // (1.14.0) "hazme un addon de Minecraft": the addon, saved and opened for Minecraft
+    window.dev.texture = textureMaker(window.dev); // (1.17.x) "hazme una textura de espada de fuego": a PNG, and "más roja" for it
     window.dev.clockFromText = clockFromText; // (1.14.0) an alarm or a timer typed in her chat
     window.dev.callFromText = callFromText; // (1.14.0) "llama a mamá" typed in her chat
     window.dev.community = community({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), setVisible: (v) => toggleVisible(v) }); // (1.13.0)
@@ -2365,6 +2621,7 @@ ready.then(() => {
     chatAsks({ lang: () => resolveLang(cfg.lang) }); // games, history, a message by WhatsApp: done, not asked to her AI
     laser({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // an app uninstalled: her beam
     window.dev.autoDress = autoDress({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she dresses herself
+    window.dev.initiative = initiative({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory }); // (1.17) «¿cómo te fue en el examen?», once per thing
     window.dev.checkIn = checkIn({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory }); // she asks how you are
     typing({ cfg: () => cfg }); // you type: she lies on top of the keyboard (in a game: on her phone)
     window.dev.twin = twins({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // two of her (two fingers pulled apart)
@@ -2372,7 +2629,31 @@ ready.then(() => {
     // 1.11.0
     appChat({ lang: () => resolveLang(cfg.lang) }); // her chat inside the app (its Chat tab)
     window.dev.sleep = sleepMode({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // she sleeps with you (Sleep.kt)
+    window.dev.dictate = dictateMode({ lang: () => resolveLang(cfg.lang) }); // «Dictar y pulir» (1.17)
+    window.dev.missed = missedMode({ lang: () => resolveLang(cfg.lang) }); // «¿qué me perdí?» (1.17, optional)
+    window.dev.mailReply = mailReplyMode({ lang: () => resolveLang(cfg.lang) }); // «Contestar correos» (1.17, optional: Ajustes › Notificaciones)
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
+    window.dev.routines = routines({ lang: () => resolveLang(cfg.lang), run: routineStep, knows: routineKnows, openPage: () => send('page:open', { page: 'routines' }) }); // (1.17.0) «Capri, modo estudio»: your steps, one after another
+    window.dev.habits = habits({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) your habits and streaks (habits.html)
+    window.dev.lists = initLists({ readMemory, saveMemory, lang: () => resolveLang(cfg.lang), call, on, openPage: () => send('page:open', { page: 'lists' }) }); // (1.17) your lists: window.dev.lists.openItems() is sync
+    window.dev.bills = bills({
+      lang: () => resolveLang(cfg.lang), notifyHere: false, sync: (list) => send('bills:sync', { list }),
+      say: (line, face) => window.dev.panel?.say({ kind: 'info', face: face || 'smug', line, hold: 6000 }), addExpense: addFixed,
+      openPage: () => send('page:open', { page: 'bills' }),
+    }); // (1.17.0) your fixed payments: she warns a day before (Agenda.kt rings it) and notes each charge in your book
+    window.dev.bills.mirrorNow(); // the phone keeps its copy for the warnings while the app is closed
+    {
+      const billsCheck = () => window.dev.bills.reconcile(Date.now()); // the charges that came due, once each
+      billsCheck();
+      setInterval(billsCheck, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) billsCheck(); });
+    }
+    window.dev.calendar = calendarMode({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) tu agenda: los recordatorios de tus eventos con hora, «qué tengo mañana» (calendar.js)
+    // (1.17) «Deshacer»: what she saved by voice or in her chat, taken back once (undo.js); each store is written through its module
+    window.dev.undo = createUndo({
+      lang: () => resolveLang(cfg.lang),
+      restore: { 'capri.lists': (raw) => restoreListsRaw(raw), 'capri.bills': (raw) => saveBills(raw), 'capri.calendar': (raw) => restoreCalendarRaw(raw), after: () => {} },
+    });
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

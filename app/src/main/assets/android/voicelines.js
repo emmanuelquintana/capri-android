@@ -11,6 +11,8 @@
 
 import { call, send, on } from './native.js';
 import { cutin } from './moods.js';
+import { talkLevel, talkFactors, tuned, greetingFits, isBirthdayGreeting, hiLine } from './voicelines-core.js';
+export { talkLevel, talkFactors, tuned };
 
 const LOCALES = { es: 'es-MX', en: 'en-US' };
 
@@ -56,6 +58,11 @@ const MOMENTS = {
   focusStart: { events: ['focus.start'], chance: 1, every: 60e3, anywhere: true },
   focusDone: { events: ['focus.done'], chance: 1, every: 60e3, anywhere: true },
   focusBreak: { events: ['focus.break'], chance: 1, every: 60e3, anywhere: true },
+  // (1.17, «Capri te avisa cuando te llaman») her recorded call lines (call.* in the 9.10.0 pack); the Kotlin side plays them
+  callIn: { events: ['call'], chance: 1, every: 0, first: true, anywhere: true },
+  // (1.17.x, «saluda por su nombre») now and then «Buenos días, Ana.»: her greeting of the hour (hi.* in her pack) and her
+  // recorded name, said only, the bubble shows the same words. Only when her pack has her name; made by hiTick below.
+  hiName: { events: ['hi'], chance: 0.5, every: 20 * 60e3, first: true, anywhere: false },
 };
 // (1.16.0) the moment for a tone of her face (scared, sad, happy, bored), or null for anything else
 const TONE_MOMENT = { scared: 'lookScared', sad: 'lookSad', happy: 'lookHappy', bored: 'lookBored' };
@@ -78,10 +85,23 @@ const POOLS = {
   reminder: ['remind.nowBare'],
   done: ['remind.doneLine'],
 };
-const GAP = 12e3; // never two of her phrases closer than this (she isn't a talking toy)
+// never two of her phrases closer than the level's gap (9 s by default; 20 s when she talks less, 7 s when more)
 // (Agenda.kt) the ones she says on her own: quiet while a focus block runs (focus.js). Her answers to you (a pat, a
 // chat, a reminder of yours) still come.
-const ON_HER_OWN = ['idle', 'morning', 'offline', 'game', 'gameBack', 'message', 'notice', 'news'];
+const ON_HER_OWN = ['idle', 'morning', 'offline', 'game', 'gameBack', 'message', 'notice', 'news', 'hiName'];
+// (1.17) a call ringing (Kotlin: call:incoming / call:ended, from CapriNotifications) counts as quiet for a while, at most 3 min
+let ringingAt = 0;
+// (1.17) her phone's «No molestar» (voice:quiet, asked at most every 30 s)
+let phoneQuietAt = 0;
+let phoneQuietOn = false;
+const phoneQuiet = () => {
+  const now = Date.now();
+  if (now - phoneQuietAt > 30e3) {
+    phoneQuietAt = now;
+    call('voice:quiet').then((v) => { phoneQuietOn = v === true; }).catch(() => {});
+  }
+  return phoneQuietOn;
+};
 
 export function voiceLines({ cfg, lang }) {
   const dev = window.dev;
@@ -98,27 +118,37 @@ export function voiceLines({ cfg, lang }) {
   let seq = 0;
 
   const locale = () => LOCALES[lang()] || null;
-  const allowed = (inChat = false, anywhere = false) => {
+  // (1.17) she says these on her own (ON_HER_OWN) only when she is awake, no call is on, the phone isn't on «No molestar»
+  // and she isn't hidden (the words of an answer to you still come)
+  const quiet = () => Boolean(dev.capri?.dormant || dev.callmode?.active || (ringingAt && Date.now() - ringingAt < 180e3) || phoneQuiet());
+  const allowed = (inChat = false, anywhere = false, own = false) => {
     const c = cfg();
-    return c.speak !== false && c.voiceClips !== false && !c.gamer && (inChat || !dev.chat?.open) && (anywhere || !dev.capri?.hidden);
+    return c.speak !== false && c.voiceClips !== false && !c.gamer && (inChat || !dev.chat?.open)
+      && (own ? !dev.capri?.hidden && !quiet() : anywhere || !dev.capri?.hidden);
   };
   // (1.12.0) her catalog in her log once it's here (how many phrases per language)
   const counted = () => Object.entries(catalog).map(([k, v]) => `${k} ${v?.length || 0}`).join(', ') || 'none';
   setTimeout(() => send('log', { level: 'I', text: `voice: her phrases ${counted()}` }), 4000);
 
   // one phrase for that moment, if her pack for this language has one (and now is a good time)
-  const phrase = (moment, force = false) => {
-    const rule = MOMENTS[moment];
+  // (1.17.x) pick: an optional filter on the clips that fit (hiName: the greeting of this hour)
+  const phrase = (moment, force = false, pick = null) => {
+    const base = MOMENTS[moment];
     const loc = locale();
     const list = loc && catalog[loc];
-    if (!rule || !list?.length || !allowed(rule.chat, rule.anywhere)) return null;
-    if (ON_HER_OWN.includes(moment) && dev.focus?.on()) return null;
+    if (!base || !list?.length) return null;
+    const own = ON_HER_OWN.includes(moment);
+    if (!allowed(base.chat, base.anywhere, own)) return null;
+    if (own && dev.focus?.on()) return null;
+    // (1.17) how often she talks: the setting's level (Poco / Normal / Mucho)
+    const rule = tuned(base, cfg().talk);
+    const gap = talkFactors(cfg().talk).gap;
     const now = Date.now();
     const firstTime = rule.first && !last[moment];
-    if (!force && !firstTime && (now - lastAny < GAP || now - (last[moment] || 0) < rule.every || Math.random() > rule.chance)) return null;
+    if (!force && !firstTime && (now - lastAny < gap || now - (last[moment] || 0) < rule.every || Math.random() > rule.chance)) return null;
     // (1.13.0) with Christmas mode on, now and then a pat gets her Christmas one
     const events = moment === 'pet' && cfg().xmas && Math.random() < 0.4 ? ['xmas.pet'] : rule.events;
-    const fits = list.filter((c) => events.some((e) => c.eventId === e || c.eventId.startsWith(`${e}.`)));
+    const fits = list.filter((c) => events.some((e) => c.eventId === e || c.eventId.startsWith(`${e}.`)) && (!pick || pick(c)));
     const fresh = fits.filter((c) => c.id !== lastClip[moment]);
     const pool = fresh.length ? fresh : fits;
     if (!pool.length) return null;
@@ -235,6 +265,46 @@ export function voiceLines({ cfg, lang }) {
   // her Christmas greeting is said once, before the question that offers the mode (MainActivity.xmasAskOnce, her recorded
   // «Feliz Navidad, chum»); turning the mode on says its own phrase
   on('xmas:set', ({ on: is } = {}) => { xmasSay(is ? 'on' : 'off', is ? 'happy' : 'look'); });
+  // (1.17) a call is ringing (CapriNotifications.kt): she keeps quiet until it's over (call:ended)
+  on('call:incoming', () => { ringingAt = Date.now(); });
+  on('call:ended', () => { ringingAt = 0; });
+
+  // (1.17.x, «saluda por su nombre») her name's recorded clip, asked of the phone (voice:hasName) once per name and language:
+  // the name is never written anywhere but there
+  let nameSeen = { key: '', ok: false };
+  const hasName = async (name) => {
+    const loc = locale();
+    if (!loc || !name) return false;
+    const key = `${loc}|${name}`;
+    if (nameSeen.key !== key) nameSeen = { key, ok: (await call('voice:hasName', { name, lang: loc }).catch(() => false)) === true };
+    return nameSeen.ok;
+  };
+  const greetingsOf = () => (locale() && catalog[locale()] || []).filter((c) => c.eventId.startsWith('hi.'));
+  const myName = () => String(cfg().userName || '').trim().slice(0, 40);
+  // her greeting and the name, said by voice:say (kind 'event' for her own moments, 'answer' for the birthday, which speaks even on
+  // silent as its old line did); Ears.kt plays the two recordings one after the other, never another voice for them
+  const voiceHi = (greeting, name, kind = 'event') => {
+    const text = hiLine(greeting, name);
+    if (!text) return false;
+    const id = `hi-${++seq}`;
+    send('log', { level: 'I', text: 'voice: her greeting with a name' }); // (the name itself is never logged)
+    send('voice:say', { id, text, lang: locale(), kind });
+    return true;
+  };
+  // now and then (the greeting of this hour): shown and said
+  const hiTick = async () => {
+    setTimeout(hiTick, (4 + Math.random() * 4) * 60e3);
+    const name = myName();
+    if (!name || cfg().speak === false || dev.voiceTalking || !greetingsOf().length) return;
+    if (!(await hasName(name))) return;
+    const hour = new Date().getHours();
+    const clip = phrase('hiName', false, (c) => greetingFits(c.text, hour));
+    if (!clip || dev.voiceTalking) return;
+    const line = hiLine(clip.text, name);
+    if (!voiceHi(clip.text, name)) return;
+    say({ kind: 'info', face: 'happy', line, hold: clip.ms + 2500 });
+  };
+  setTimeout(hiTick, (6 + Math.random() * 6) * 60e3);
 
   const dayKey = () => new Date().toISOString().slice(0, 10);
   const todayKind = () => {
@@ -247,7 +317,7 @@ export function voiceLines({ cfg, lang }) {
   const xmasTick = () => {
     setTimeout(xmasTick, (8 + Math.random() * 8) * 60e3);
     const c = cfg();
-    if (!c.xmas || c.speak === false || !allowed(false, false) || Date.now() - lastAny < GAP || dev.focus?.on()) return;
+    if (!c.xmas || c.speak === false || !allowed(false, false, true) || Date.now() - lastAny < talkFactors(c.talk).gap || dev.focus?.on()) return;
     const special = todayKind();
     let kind = null;
     if (special) {
@@ -318,6 +388,14 @@ export function voiceLines({ cfg, lang }) {
       if (!clip) return false;
       speak(clip);
       return true;
+    },
+    /** (1.17.x, birthday.js) «Feliz cumpleaños, Ana.» said only, when her pack has that greeting and her name's clip. False when it
+     *  doesn't (birthday.js then says its usual party line); the card keeps the party words either way. */
+    async birthday(name) {
+      const who = String(name || '').trim().slice(0, 40);
+      const greeting = greetingsOf().find((c) => isBirthdayGreeting(c.text));
+      if (!greeting || !(await hasName(who))) return false;
+      return voiceHi(greeting.text, who, 'answer');
     },
     /** What she's saying stops (a newer request, she was hidden). */
     stop: () => send('voice:stop', {}),

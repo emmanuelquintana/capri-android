@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mycapri">Meu Capri</string>
+    <string name="tab_fun">Lazer</string>
+    <string name="home_perm_btn">Dar permissão</string>
+    <string name="discover_title">Descubra</string>
+    <string name="discover_more">Ver todas as 8</string>
+    <string name="discover_less">Ver menos</string>
+    <string name="community_how_short">Discord, TikTok, X e formas de apoiar a Capri.</string>
+    <string name="d_voice">Fale com ela sem tocar em nada</string>
+    <string name="d_voice_how">Diga o nome dela e peça o que quiser.</string>
+    <string name="d_ai">Escolha a IA e a voz dela</string>
+    <string name="d_ai_how">IA grátis ou com a sua própria chave: você decide.</string>
+    <string name="d_account">Sua conta e suas cópias</string>
+    <string name="d_account_how">Guarde seu progresso e leve para outro celular.</string>
+    <string name="d_news">Notícias do seu jeito</string>
+    <string name="d_news_how">Escolha temas e fontes; ela conta para você.</string>
+    <string name="d_style">Troque a roupa dela</string>
+    <string name="d_style_how">Guarda-roupa, skins da comunidade e a loja dela.</string>
+    <string name="d_cmds">Tudo o que você pode pedir a ela</string>
+    <string name="d_cmds_how">Abrir apps, música, timers, sua casa e mais.</string>
+    <string name="d_games">Jogue com ela</string>
+    <string name="d_games_how">Mais de 20 jogos, sem internet.</string>
+    <string name="d_home">Controle sua casa</string>
+    <string name="d_home_how">Luzes, ar-condicionado e mais com o Home Assistant.</string>
+    <string name="set_sec_you">Você</string>
+    <string name="set_sec_voice">Voz e ouvidos</string>
+    <string name="set_sec_ai">Idioma, IA e personalidade</string>
+    <string name="set_sec_screen">Capri na tela</string>
+    <string name="set_sec_phone">Celular e permissões</string>
+    <string name="set_sec_connect">Conexões</string>
+    <string name="set_sec_help">Ajuda</string>
+    <string name="set_intro_short">Tudo, agrupado pelo que você quer fazer. Dica: pesquise acima.</string>
+    <string name="set_state_ok">Tudo certo</string>
+    <string name="set_state_missing">Falta uma permissão</string>
+    <string name="todo_title">Falta fazer</string>
+    <string name="todo_ears">Ative «Oye Capri»</string>
+    <string name="todo_ears_how">Para falar com ela sem tocar no celular.</string>
+    <string name="todo_ai">Dê a ela sua própria IA</string>
+    <string name="todo_ai_how">Agora usa a grátis. Com sua chave ela responde mais rápido e melhor.</string>
+    <string name="hint_section">Duas telas aqui: %1$s e %2$s. Troque no seletor de cima.</string>
+    <string name="set_quick">Mais usados</string>
+    <string name="todo_account">Guarde sua conta</string>
+    <string name="todo_account_how">Entre para que sua Capri, seus chats e looks fiquem salvos e te sigam em outros celulares.</string>
+    <string name="chat_more">Mais opções</string>
+    <string name="ui17_more">Mais opções</string>
+</resources>

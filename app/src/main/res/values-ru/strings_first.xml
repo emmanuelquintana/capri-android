@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob_done_ai">Моя ИИ или свой ключ</string>
+    <string name="ob_try">Попробуй что-нибудь сейчас</string>
+    <string name="ob_try1">Что ты умеешь?</string>
+    <string name="ob_try2">Напомни через 10 минут</string>
+    <string name="ob_try3">Расскажи анекдот</string>
+    <string name="ob_lang">ЯЗЫК</string>
+</resources>

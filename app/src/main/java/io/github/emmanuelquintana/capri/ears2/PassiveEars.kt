@@ -45,8 +45,9 @@ class PassiveEarsRouter(private val v1: PassiveEars, private val v2: PassiveEars
         }
 
     override fun start(lang: String): Boolean {
+        // Playback callbacks can ask to start again during a pending request.
+        if (active.on) return true
         if (v2 != null && v2.start(lang)) {
-            v1.stop()
             active = v2
             return true
         }

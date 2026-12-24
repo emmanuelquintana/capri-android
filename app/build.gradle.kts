@@ -9,12 +9,13 @@ android {
 
     defaultConfig {
         applicationId = "io.github.emmanuelquintana.capri"
-        minSdk = 26
+        // Android 7.0 (API 24): los «paquete no válido» de los teléfonos viejos eran por minSdk 26
+        minSdk = 24
         targetSdk = 35
         // Capri Android's own numbering (MAJOR.MINOR.PATCH), not the desktop's;
         // versionCode = MAJOR*10000 + MINOR*100 + PATCH, always above the old 5xx builds
-        versionCode = 11609
-        versionName = "1.16.9"
+        versionCode = 11700
+        versionName = "1.17.0"
         // Emma's beta channel (.github/workflows/beta.yml, Beta.kt): -PcapriBeta=N makes "<version>-beta.N",
         // same versionCode, so the release of that version later installs over it
         (project.findProperty("capriBeta") as String?)?.let { versionName += "-beta.$it" }
@@ -34,6 +35,7 @@ android {
             dimension = "store"
             buildConfigField("boolean", "SELF_UPDATE", "true")
             buildConfigField("boolean", "PEEK", "true")
+            buildConfigField("boolean", "PILOT", "true")
             buildConfigField("boolean", "DONATE", "true")
         }
         create("play") {
@@ -41,6 +43,7 @@ android {
             targetSdk = 36
             buildConfigField("boolean", "SELF_UPDATE", "false")
             buildConfigField("boolean", "PEEK", "false")
+            buildConfigField("boolean", "PILOT", "false")
             buildConfigField("boolean", "DONATE", "false")
         }
     }
@@ -87,6 +90,9 @@ android {
     lint {
         // the report is kept as a CI artifact; a warning doesn't stop the APK
         abortOnError = false
+        // el informe en XML: android.yml busca ahí las APIs que Android 7 no tiene (NewApi) sin comprobar la versión
+        xmlReport = true
+        enable += listOf("NewApi")
     }
 
     packaging {
@@ -134,6 +140,7 @@ dependencies {
     implementation("com.alphacephei:vosk-android:0.3.75@aar")
     implementation("net.java.dev.jna:jna:5.18.1@aar")
     // (1.16) BankGuard: Shizuku lets her give herself the one permission that steps her aside from banks, with no computer
+    implementation("androidx.core:core-ktx:1.13.1") // (1.17) ResourcesCompat: her fonts on Android 7
     implementation("dev.rikka.shizuku:api:13.1.5")
     implementation("dev.rikka.shizuku:provider:13.1.5")
     implementation("com.squareup.okhttp3:okhttp:4.12.0") // GPT Live (GptLive.kt): the Realtime API speaks WebSocket
@@ -141,4 +148,6 @@ dependencies {
     implementation("androidx.credentials:credentials:1.3.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
+    // (1.17.0) «foto del ticket» (Receipt.kt): the text reader of Google Play services (unbundled: the model is not in the app)
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
 }

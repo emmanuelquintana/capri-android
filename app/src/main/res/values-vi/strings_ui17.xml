@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mycapri">Capri của tôi</string>
+    <string name="tab_fun">Giải trí</string>
+    <string name="home_perm_btn">Cấp quyền</string>
+    <string name="discover_title">Khám phá</string>
+    <string name="discover_more">Xem cả 8</string>
+    <string name="discover_less">Thu gọn</string>
+    <string name="community_how_short">Discord, TikTok, X và các cách ủng hộ Capri.</string>
+    <string name="d_voice">Nói chuyện với cô ấy mà không cần chạm</string>
+    <string name="d_voice_how">Gọi tên cô ấy và nhờ bất cứ việc gì bạn muốn.</string>
+    <string name="d_ai">Chọn AI và giọng nói của cô ấy</string>
+    <string name="d_ai_how">AI miễn phí hoặc khóa riêng của bạn: bạn quyết định.</string>
+    <string name="d_account">Tài khoản và bản sao lưu</string>
+    <string name="d_account_how">Lưu tiến trình và chuyển sang điện thoại khác.</string>
+    <string name="d_news">Tin tức theo ý bạn</string>
+    <string name="d_news_how">Chọn chủ đề và nguồn; cô ấy sẽ kể cho bạn nghe.</string>
+    <string name="d_style">Thay trang phục cho cô ấy</string>
+    <string name="d_style_how">Tủ đồ, skin của cộng đồng và cửa hàng của cô ấy.</string>
+    <string name="d_cmds">Mọi thứ bạn có thể nhờ cô ấy</string>
+    <string name="d_cmds_how">Mở ứng dụng, nhạc, hẹn giờ, nhà của bạn và nhiều hơn.</string>
+    <string name="d_games">Chơi cùng cô ấy</string>
+    <string name="d_games_how">Hơn 20 trò chơi, không cần internet.</string>
+    <string name="d_home">Điều khiển ngôi nhà</string>
+    <string name="d_home_how">Đèn, điều hòa và nhiều thứ khác với Home Assistant.</string>
+    <string name="set_sec_you">Bạn</string>
+    <string name="set_sec_voice">Giọng nói &amp; thính giác</string>
+    <string name="set_sec_ai">Ngôn ngữ, AI &amp; tính cách</string>
+    <string name="set_sec_screen">Capri trên màn hình</string>
+    <string name="set_sec_phone">Điện thoại &amp; quyền</string>
+    <string name="set_sec_connect">Kết nối</string>
+    <string name="set_sec_help">Trợ giúp</string>
+    <string name="set_intro_short">Mọi thứ, nhóm theo điều bạn muốn làm. Mẹo: tìm kiếm ở trên.</string>
+    <string name="set_state_ok">Đã sẵn sàng</string>
+    <string name="set_state_missing">Thiếu một quyền</string>
+    <string name="todo_title">Còn thiếu</string>
+    <string name="todo_ears">Bật «Oye Capri»</string>
+    <string name="todo_ears_how">Để nói chuyện mà không chạm vào điện thoại.</string>
+    <string name="todo_ai">Cho cô ấy AI của riêng bạn</string>
+    <string name="todo_ai_how">Hiện đang dùng AI miễn phí. Có khóa của bạn, cô ấy trả lời nhanh và tốt hơn.</string>
+    <string name="hint_section">Có hai màn hình: %1$s và %2$s. Chuyển bằng nút gạt ở trên.</string>
+    <string name="set_quick">Hay dùng nhất</string>
+    <string name="todo_account">Lưu tài khoản</string>
+    <string name="todo_account_how">Đăng nhập để Capri, cuộc trò chuyện và trang phục được sao lưu và theo bạn sang điện thoại khác.</string>
+    <string name="chat_more">Thêm</string>
+    <string name="ui17_more">Thêm tùy chọn</string>
+</resources>

@@ -7,6 +7,7 @@ import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -52,6 +53,8 @@ class CapriNotifications : NotificationListenerService() {
     }
 
     override fun onListenerDisconnected() {
+        clearMissed()
+        clearMailBox()
         sessions?.removeOnActiveSessionsChangedListener(changed)
         synchronized(lock) {
             controllers.forEach { it.unregisterCallback(callback) }
@@ -207,7 +210,14 @@ class CapriNotifications : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         val n = sbn.notification
-        if (sbn.packageName == packageName || sbn.isOngoing || n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
+        if (sbn.packageName == packageName) return
+        // (1.17, «Capri te avisa cuando te llaman») an incoming call is ringing: said once (it is ongoing, so it's checked first)
+        if (CallAlert.isIncoming(n.category, n.extras.getInt(CallAlert.EXTRA_CALL_TYPE, -1), Build.VERSION.SDK_INT,
+                n.fullScreenIntent != null, sbn.isOngoing, n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER))) {
+            onIncomingCall(sbn)
+            return
+        }
+        if (sbn.isOngoing || n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
         if (n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) return // the music: its own card
         if (n.category in QUIET) return
         // only what would make a sound or pop up: no silent ones, no updates of the same notice
@@ -218,6 +228,8 @@ class CapriNotifications : NotificationListenerService() {
         if (seen.size > 200) seen.remove(seen.first())
         posted[sbn.key] = sbn
         if (posted.size > 100) posted.remove(posted.keys.first())
+        keepForMissed(sbn)
+        if (mailAlert(sbn)) return
         // Do not forward the title or trigger a spoken line for filtered notifications.
         // Retaining the notification above keeps an explicitly requested reply working.
         if (!NoticePolicy(this).permits(sbn.packageName)) return
@@ -232,7 +244,112 @@ class CapriNotifications : NotificationListenerService() {
         speak(sbn, label(sbn.packageName), title?.toString().orEmpty())
     }
 
+    // ---- (1.17, «Capri, ¿qué me perdí?») what came in, for a summary you ask for. Only in memory, only if you turned it on ----
+
+    private val missedLog = ArrayList<JSONObject>()
+
+    /** Keeps one notice for the summary: never a bank's, never one that hides its content, text cut short. */
+    private fun keepForMissed(sbn: StatusBarNotification) {
+        if (!NoticePolicy(this).missed) return
+        if (GameWatch.looksLikeBank(this, sbn.packageName)) return
+        val n = sbn.notification
+        val hidden = n.visibility == Notification.VISIBILITY_SECRET
+        val title = (n.extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) ?: n.extras.getCharSequence(Notification.EXTRA_TITLE))?.toString().orEmpty()
+        val text = if (hidden) "" else n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.replace(Regex("\\s+"), " ")?.take(200).orEmpty()
+        val item = JSONObject()
+            .put("key", sbn.key)
+            .put("app", label(sbn.packageName))
+            .put("pkg", sbn.packageName)
+            .put("title", if (hidden) "" else title.take(80))
+            .put("text", text)
+            .put("category", n.category ?: "")
+            .put("at", System.currentTimeMillis())
+        synchronized(missedLog) {
+            missedLog.removeAll { it.optString("key") == sbn.key }
+            missedLog.add(item)
+            while (missedLog.size > 80) missedLog.removeAt(0)
+        }
+    }
+
+    /** What was kept after [since] (ms since 1970), oldest first. */
+    fun missed(since: Long): org.json.JSONArray {
+        val out = org.json.JSONArray()
+        synchronized(missedLog) { missedLog.filter { it.optLong("at") >= since }.forEach { out.put(it) } }
+        return out
+    }
+
+    fun clearMissed() = synchronized(missedLog) { missedLog.clear() }
+
+    // ---- (1.17, «Responder correos») the last mail notices, so she can draft a reply you ask for. Only in memory, 5 at most, gone after 6 hours ----
+
+    private val mailLog = ArrayList<JSONObject>()
+
+    /** Keeps one mail notice for a reply: never a bank's, and no text when the phone hides it on the lock screen. */
+    private fun keepForMailReply(sbn: StatusBarNotification, sender: String, subject: String) {
+        val policy = NoticePolicy(this)
+        if (!policy.mail || !policy.mailReply) return
+        if (GameWatch.looksLikeBank(this, sbn.packageName) || MailImportance.looksBanky(sender, subject)) return
+        val n = sbn.notification
+        val hidden = n.visibility == Notification.VISIBILITY_SECRET
+        val preview = (n.extras.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: n.extras.getCharSequence(Notification.EXTRA_TEXT))
+            ?.toString()?.replace(Regex("\\s+"), " ")?.take(300).orEmpty()
+        val item = JSONObject()
+            .put("key", sbn.key)
+            .put("app", label(sbn.packageName))
+            .put("pkg", sbn.packageName)
+            .put("sender", sender)
+            .put("subject", subject)
+            .put("text", if (hidden) "" else preview)
+            .put("at", System.currentTimeMillis())
+        synchronized(mailLog) {
+            mailLog.removeAll { it.optString("key") == sbn.key }
+            mailLog.add(item)
+            while (mailLog.size > MAIL_MAX) mailLog.removeAt(0)
+        }
+    }
+
+    /** The mail notices kept for a reply (oldest first), those from the last 6 hours only; [] when the setting is off. */
+    fun mailBox(): org.json.JSONArray {
+        val out = org.json.JSONArray()
+        val policy = NoticePolicy(this)
+        val since = System.currentTimeMillis() - MAIL_TTL
+        synchronized(mailLog) {
+            if (!policy.mail || !policy.mailReply) mailLog.clear()
+            mailLog.removeAll { it.optLong("at") < since }
+            mailLog.forEach { out.put(it) }
+        }
+        return out
+    }
+
+    fun clearMailBox() = synchronized(mailLog) { mailLog.clear() }
+
     private var spokeAt = 0L
+    private var mailAt = 0L
+
+    /**
+     * (1.17, Emma: "que Capri avise de los correos importantes") With "Avisos de correo" on (off by default): a notice from
+     * a mail app (Gmail…) whose sender or subject sounds important is announced, not more than one every 20 s, never in
+     * Do not disturb. Reads only the notice (no Google permission, no mailbox access, nothing sent); never sends or answers mail.
+     * Returns true when it took the notice.
+     */
+    private fun mailAlert(sbn: StatusBarNotification): Boolean {
+        val policy = NoticePolicy(this)
+        if (!policy.mail || sbn.packageName !in MailImportance.MAIL_APPS) return false
+        val n = sbn.notification
+        val sender = (n.extras.getCharSequence(Notification.EXTRA_TITLE) ?: "").toString().take(80)
+        val subject = (n.extras.getCharSequence(Notification.EXTRA_TEXT) ?: "").toString().replace(Regex("\\s+"), " ").take(120)
+        // (1.17, «Responder correos») kept before the importance check, so any mail that came in can be answered
+        keepForMailReply(sbn, sender, subject)
+        if (policy.quiet || !MailImportance.isImportant(sender, subject)) return false
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - mailAt < 20_000) return true
+        mailAt = now
+        val line = if (n.visibility == Notification.VISIBILITY_SECRET || subject.isBlank())
+            getString(R.string.mail_alert_who, sender.ifBlank { label(sbn.packageName) })
+        else getString(R.string.mail_alert_full, sender.ifBlank { label(sbn.packageName) }, subject)
+        CapriService.current?.ears?.say(line, Lang.current(this), JSONObject().put("id", "mail-$now").put("kind", "answer"))
+        return true
+    }
 
     /**
      * (1.13.0, Emma: "que Capri lea tus notificaciones") with "Leer en voz alta" on (Ajustes): she says who it is from
@@ -258,6 +375,106 @@ class CapriNotifications : NotificationListenerService() {
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
         posted.remove(sbn.key)
         CapriService.current?.overlay?.emit("note:removed", JSONObject().put("key", sbn.key).toString())
+        // (1.17) the call is over (answered, missed or declined): she stops counting it as ringing
+        if (calls.remove(sbn.key) != null) CapriService.current?.overlay?.emit("call:ended", JSONObject().put("key", sbn.key).toString())
+    }
+
+    // ---- (1.17, «Capri te avisa cuando te llaman») an incoming call: one line from her call pack (or the phone's voice when
+    // the pack has none), the name said after it when you want. Once per call, at most twice (the second, 12 s later, short).
+    // Nothing is asked beyond the notification access; never in Do not disturb, asleep, hidden, or in focus. ----
+
+    /** Calls alerted, by their notice's key: how many times she said it (2 at most). 20 at most, oldest out first. */
+    private val calls = LinkedHashMap<String, Int>()
+
+    private fun onIncomingCall(sbn: StatusBarNotification) {
+        val key = sbn.key
+        if (calls.containsKey(key)) return
+        calls[key] = 0
+        if (calls.size > 20) calls.remove(calls.keys.first())
+        val n = sbn.notification
+        val title = n.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
+        val secret = n.visibility == Notification.VISIBILITY_SECRET
+        val who = CallAlert.callWho(title, secret)
+        // her page knows the call is ringing (call-alert-core.js, voicelines.js) whatever the settings say
+        CapriService.current?.overlay?.emit("call:incoming", JSONObject().put("key", key).put("name", who).toString())
+        val policy = NoticePolicy(this)
+        if (policy.callPc) sendCallToPc(who)
+        if (!policy.call || callQuiet()) return
+        sayCall(key, title, secret, withName = policy.callName)
+        main.postDelayed({ repeatCall(key) }, 12_000L)
+    }
+
+    /** No alert now: Do not disturb, asleep, in focus, or she is hidden (or not running). */
+    private fun callQuiet(): Boolean {
+        val nm = getSystemService(android.app.NotificationManager::class.java)
+        val dnd = nm != null && nm.currentInterruptionFilter != android.app.NotificationManager.INTERRUPTION_FILTER_ALL
+        val c = CapriService.current
+        return dnd || Sleep.on(this) || Agenda.focusing(this) || c == null || c.ears == null || !c.onScreen
+    }
+
+    /** Her recorded call lines that are on this phone's pack for [lang] (text → clip), in order. */
+    private fun packLines(lang: String): List<Pair<String, Long>> {
+        val lines = CallAlert.PACK[lang] ?: return emptyList()
+        return lines.mapNotNull { t ->
+            runCatching { CapriVoice.clipFor(this, lang, "", t) }.getOrNull()?.let { t to it.second.durationMs.toLong() }
+        }
+    }
+
+    private var lastCallLine = ""
+
+    private fun sayCall(key: String, title: String, secret: Boolean, withName: Boolean) {
+        val ears = CapriService.current?.ears ?: return
+        val lang = Lang.current(this)
+        val playable = packLines(lang)
+        val said = calls[key] ?: 0
+        calls[key] = said + 1
+        val who = CallAlert.callWho(title, secret)
+        if (playable.isNotEmpty()) {
+            // her recorded line (kind "event": Ears plays it by its words, or says nothing); the name after it, once it ends
+            val line = CallAlert.pickCallLine(playable.map { it.first }, lastCallLine)
+            lastCallLine = line
+            val ms = playable.firstOrNull { it.first == line }?.second ?: 2_000L
+            ears.say(line, lang, JSONObject().put("id", "call-$said-${key.hashCode()}").put("kind", "event"))
+            if (withName && said == 0) {
+                val name = CallAlert.nameSpeech(title, secret) { CapriVoice.nameClip(this, lang, it) != null }
+                if (name != null && name.recorded) {
+                    // (1.17.x) her recorded clip of the name, only the name, right after her line (a short breath after its end);
+                    // the clip's own id goes along so the phrase is found by it (the name is never logged)
+                    val clip = CapriVoice.nameClip(this, lang, name.word)
+                    if (clip != null) main.postDelayed({ ears.say(name.word, lang, JSONObject().put("id", "call-name-${key.hashCode()}").put("kind", "event").put("clip", clip.id)) }, ms + 120L)
+                } else if (who.isNotEmpty()) {
+                    // no clip for this name: the phone's voice says «Es …» with the whole name, as before
+                    main.postDelayed({ ears.say(getString(R.string.call_who, who), lang, JSONObject().put("id", "call-name-${key.hashCode()}").put("kind", "answer")) }, ms + 400L)
+                }
+            }
+            return
+        }
+        // no pack for this language (or it isn't on the phone): her short line in the phone's voice, the name in the same breath
+        val fallback = listOf(R.string.call_incoming_1, R.string.call_incoming_2, R.string.call_incoming_3, R.string.call_incoming_4).map { getString(it) }
+        val line = CallAlert.pickCallLine(fallback, lastCallLine)
+        lastCallLine = line
+        val text = if (withName && who.isNotEmpty() && said == 0) "$line ${getString(R.string.call_who, who)}" else line
+        ears.say(text, lang, JSONObject().put("id", "call-$said-${key.hashCode()}").put("kind", "answer"))
+    }
+
+    /** The second time, 12 s later, if the call still rings: the short line only, never twice more. */
+    private fun repeatCall(key: String) {
+        val said = calls[key] ?: return
+        if (!CallAlert.shouldRepeat(said, isRinging(key)) || callQuiet()) return
+        sayCall(key, "", secret = true, withName = false)
+    }
+
+    private fun isRinging(key: String): Boolean = runCatching { activeNotifications?.any { it.key == key } == true }.getOrDefault(false)
+
+    /**
+     * (1.17, «Avisar también en la PC», off unless you choose) the call goes to your PC over the link you already made.
+     * Protocol: kind "call", the name as the name (blank when hidden), the data the name too, or "-" when it's blank.
+     * Nothing comes back from the PC for it; the phone ignores a "call" it receives (Link.kt).
+     */
+    private fun sendCallToPc(who: String) {
+        if (!Link.paired(this)) return
+        val app = applicationContext
+        Thread { runCatching { Link.send(app, "call", who, who.ifEmpty { "-" }.toByteArray()) } }.start()
     }
 
     /**
@@ -319,6 +536,10 @@ class CapriNotifications : NotificationListenerService() {
             Notification.CATEGORY_SERVICE, Notification.CATEGORY_PROGRESS, Notification.CATEGORY_SYSTEM,
             Notification.CATEGORY_STATUS, Notification.CATEGORY_TRANSPORT,
         )
+
+        /** (1.17, «Responder correos») how many mail notices are kept, and for how long (6 hours). */
+        private const val MAIL_MAX = 5
+        private const val MAIL_TTL = 6L * 60 * 60 * 1000
 
         /** Has Capri been given notification access (Settings › Notification access)? */
         fun allowed(context: Context): Boolean {

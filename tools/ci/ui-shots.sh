@@ -73,12 +73,16 @@ shot() {
     exit 3
   fi
   adb exec-out screencap -p > "shots/$1.png"
+  # (1.17) an empty file (the screen was changing): once more, up to three times
+  for _ in 1 2 3; do [ -s "shots/$1.png" ] && break; sleep 2; adb exec-out screencap -p > "shots/$1.png"; done
   convert "shots/$1.png" -resize 400x "shots/$1.small.png" 2>/dev/null || cp "shots/$1.png" "shots/$1.small.png"
   echo "===SHOT $1==="; base64 -w0 "shots/$1.small.png"; echo; echo "===END $1==="
 }
 
 echo "Android $(adb shell getprop ro.build.version.release) · WebView: $(adb shell dumpsys webviewupdate | grep -m1 -o 'Current WebView package.*')"
 adb shell am start -n $PKG/.MainActivity >/dev/null
+# the emulator's launcher sometimes says it isn't responding and covers the app: keep waiting for it
+sleep 6; tap "wait"
 shot 01-boot-early 2
 shot 02-boot 7
 tap "empezar"
@@ -86,17 +90,26 @@ shot 03-name 3
 adb shell input text "Emma"
 shot 04-name-typed 1
 tap "siguiente"
+# (1.17) the welcome is now: name, size, voice, permissions, ready (the AI page only opens from «Poner mi propia IA» on the last one)
+shot 09-size 3
+tap "grande"
+shot 09b-size-large 2
+tap "normal"
+tap "siguiente"
+shot 07b-voice 3
+tap "omitir"
+shot 08-perms 5
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+tap "siguiente"
+shot 10-done 3
+tap "poner mi propia ia"
 shot 05-ai 3
 tap "con una clave"
 shot 06-ai-key 2
 tap "ollama"
 shot 07-ai-pc 2
-tap "gratis"
-tap "siguiente"
-shot 08-perms 5
-adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
-tap "siguiente"
-shot 10-done 3
+adb shell input keyevent KEYCODE_BACK # back from the AI page goes to the last page, never out of the welcome
+shot 10b-done-again 2
 # before she starts (her page animates forever, and the hierarchy dump waits for stillness):
 # where the pill bar's tabs are, from the main screen
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
@@ -106,6 +119,54 @@ shot 11-main 3
 shot 11b-voice-offer 1
 tap "ahora no"
 sleep 1
+# 1.17: the redesigned tabs, straight by intent (tab numbers: 1 Inicio, 2 Juegos, 3 Funciones, 4 Personalizar, 5 Música, 6 Ajustes, 7 Comandos)
+# (1.17) the «Ajustes para tu teléfono» card asks once after the first opening: leave things as they are, so it doesn't cover every shot below
+# (1.17) the same popup also asks her size once (people who update): the new-user flow above already marked it as asked,
+# so this shot is the popup as it looks to them; the small-screen version is shot at the very end of this script
+shot 11e-update-popup 1
+tap "dejar como está"
+sleep 1
+for n in 1 3 4 5 2 6 7; do
+  adb shell am start -n $PKG/.MainActivity --ei tab $n >/dev/null
+  shot 17-tab-$n 3
+  for d in 1 2 3; do
+    adb shell input swipe 500 1700 500 600 500
+    shot 17-tab-$n-d$d 1
+  done
+done
+# 1.17.0: «Probar mi configuración» with Capri OFF (her service stopped): the bars must fill in the app's own window, and she must not start
+adb shell pm grant $PKG android.permission.RECORD_AUDIO 2>/dev/null
+adb shell am force-stop $PKG
+sleep 2
+adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null
+sleep 3
+tapdown "probar mi configuración" 14
+shot 18-selftest-ask 1
+shot 18-selftest-mic 1
+sleep 1
+shot 18-selftest-mic2 1
+sleep 3
+shot 18-selftest-ai 1
+sleep 8
+shot 18-selftest-done 2
+adb shell dumpsys activity services $PKG | grep -c "CapriService" | sed 's/^/capri service lines after the test (0 = she stayed off): /'
+tap "cerrar"
+for sub in voice ai personal perms her phone persona screen modes player news home guides report; do
+  adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub $sub >/dev/null
+  shot 17-sub-$sub 3
+  adb shell input swipe 500 1700 500 700 500
+  shot 17-sub-$sub-d1 1
+done
+# (1.17) a guide open on its first step (the Guías page itself is shot above, with its scroll)
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub guides --es guide ia >/dev/null
+shot 17-guide-open 4
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub guides >/dev/null
+# (1.17) Ajustes with «Avanzado» open (the card folded by default): its rows, and the one below
+adb shell am start -n $PKG/.MainActivity --ei tab 6 >/dev/null
+tapdown "más ajustes" 6
+shot 17-advanced-open 2
+adb shell input swipe 500 1700 500 900 500
+shot 17-advanced-open-d1 1
 # 1.11.0: the guided tour of what's new (tour.json), from Novedades › «Ver lo nuevo» (after an update it asks by itself)
 tap "novedades"
 tapdown "ver lo nuevo (recorrido)" 6
@@ -129,19 +190,23 @@ tap "comandos"
 shot 12c-commands-tab 2
 tap "ajustes"
 shot 12d-settings-menu 2
-# 1.11.0 (Emma: "en ajustes otro menú con los ajustes agrupados en pantallas, clicables"): each group, then back
-for g in "permisos:12e-set-perms" "idioma y su ia:12f-set-ai" "pantalla y modos:12g-set-modes" "rendimiento y teléfono:12h-set-phone" "reportar un fallo:12i-set-report"; do
-  tap "${g%%:*}"
-  shot "${g##*:}" 2
-  adb shell input keyevent KEYCODE_BACK
-  sleep 1
+# 1.17: every screen of Ajustes by intent (the old taps looked for rows that moved), then the folded parts inside voice and account
+for k in perms ai persona screen modes phone news home player report; do
+  adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub $k >/dev/null
+  shot "12-set-$k" 2
 done
-tap "ajustes de voz"
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub voice >/dev/null
 shot 12j-set-voice 2
-adb shell input keyevent KEYCODE_BACK
+adb shell input swipe 500 1800 500 900 300
 sleep 1
-tap "ajustes personales"
+tap "sus oídos"
+shot 12k-voice-ears 2
+adb shell input swipe 500 1800 500 700 300
+shot 12k2-voice-ears-down 2
+adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub personal >/dev/null
 shot 13-you-tab 2
+tap "cuenta"
+shot 13-account 2
 adb shell input swipe 500 1800 500 700 300
 shot 13a-you-more 2
 tap "personalizar"
@@ -347,6 +412,31 @@ adb shell dumpsys window windows | grep -E "Window #|mFrame=|mAttrs=.*ty=" | gre
 adb shell wm size; adb shell wm density
 adb logcat -d -s capri capri-js chromium | grep -v "regions" | tail -80
 adb logcat -d -s capri | grep -E "keyboard|size|regions" | tail -30
+# (1.17) the chat's header with its three round buttons (call, search, campanita): at this width, then on a narrow screen (320 dp) in German
+# (the longest words), the call button and the title and «Dormida · escríbele para despertarla» must not crowd each other
+chatopen() { # $1: extra args; a fresh process, straight on her chat, given time to settle
+  adb shell am force-stop $PKG
+  sleep 2
+  adb shell am start -n $PKG/.MainActivity --ei tab 0 $1 >/dev/null
+  sleep 3
+}
+chatopen "--ez chatHide false"
+shot 19-chat-header 2
+adb shell cmd locale set-app-locales $PKG --locales de-DE
+adb shell wm size 640x1138; adb shell wm density 320
+chatopen "--ez chatHide false"
+shot 19-chat-header-de-narrow 2
+adb shell wm size reset; adb shell wm density reset
+adb shell cmd locale set-app-locales $PKG --locales es-ES
+# «Sin Capri en el chat» on: no Capri sitting by the line to write in
+chatopen "--ez chatHide false"
+shot 19-chat-sit-visible 2
+chatopen "--ez chatHide true"
+shot 19-chat-sit-hidden 2
+# the setting must stay after closing and opening the app: a fresh process, no extra, still without her
+chatopen ""
+shot 19-chat-sit-hidden-after-restart 2
+chatopen "--ez chatHide false"
 # her memory: idle on the home screen for a while, then what Android says she uses (PSS, MB)
 adb shell input keyevent KEYCODE_HOME
 sleep 45
@@ -370,3 +460,62 @@ sleep 20
 echo "frames drawn in 20 s idle:"; adb shell dumpsys gfxinfo $PKG | grep -E "Total frames" | head -2
 adb shell top -b -n 1 -H -p $app | head -20
 echo "===END MEMINFO==="
+# (1.17) the welcome's size page and the update popup on a SMALL screen (720x1280 at 240 dpi): fresh data, same walk as above
+adb shell wm size 720x1280; adb shell wm density 240
+adb shell pm clear $PKG >/dev/null
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null
+adb shell cmd locale set-app-locales $PKG --locales es-ES
+adb shell am start -n $PKG/.MainActivity >/dev/null
+sleep 8; tap "wait"
+tap "empezar"
+adb shell input text "Emma"
+tap "siguiente"
+shot 19-small-size 3
+tap "mini"
+shot 19b-small-size-mini 2
+tap "siguiente"
+tap "omitir"
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+tap "siguiente"
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
+tap "iniciar"
+shot 19c-small-main 3
+tap "ahora no"
+tap "dejar como está"
+# as for someone who UPDATES: she has never been asked her size (the app is stopped first: prefs are cached while it runs)
+adb shell am force-stop $PKG
+adb shell run-as $PKG sed -i '/sizeAsked/d' shared_prefs/app.xml
+adb shell am start -n $PKG/.MainActivity >/dev/null
+sleep 8
+shot 19d-small-popup 2
+adb shell input swipe 360 900 360 500 300
+shot 19e-small-popup-down 1
+adb shell wm size reset; adb shell wm density reset
+# (1.17) the whole welcome in German and Russian (the longest texts) on the small screen, fresh data each time
+for loc in de-DE ru-RU; do
+  case $loc in
+    de-DE) START="los"; NEXT="weiter";;
+    ru-RU) START="начать"; NEXT="далее";;
+  esac
+  adb shell wm size 720x1280; adb shell wm density 240
+  adb shell pm clear $PKG >/dev/null
+  adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null
+  adb shell cmd locale set-app-locales $PKG --locales $loc
+  adb shell am start -n $PKG/.MainActivity >/dev/null
+  sleep 8; tap "wait"
+  shot "20-$loc-boot" 8
+  tap "$START"
+  shot "20-$loc-name" 5
+  tap "$NEXT"
+  shot "20-$loc-size" 4
+  tap "$NEXT"
+  shot "20-$loc-voice" 4
+  tap "$NEXT"
+  shot "20-$loc-perms" 4
+  adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+  tap "$NEXT"
+  shot "20-$loc-done" 5
+  adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
+done
+adb shell wm size reset; adb shell wm density reset
+adb shell cmd locale set-app-locales $PKG --locales es-ES

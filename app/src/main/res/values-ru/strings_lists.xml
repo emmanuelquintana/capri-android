@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lists_title">Списки</string>
+    <string name="p_lists_how">Голосовые списки: скажи «добавь молоко в список покупок», и она их сохранит, на телефоне и на ПК.</string>
+</resources>

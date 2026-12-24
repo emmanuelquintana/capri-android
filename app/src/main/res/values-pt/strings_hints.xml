@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_label">DICA</string>
+    <string name="hint_ok">Entendi</string>
+    <string name="hint_menu">Segure em mim para abrir meu menu.</string>
+    <string name="hint_size">Acho que estou grande ou pequena demais pra você? Dá pra mudar meu tamanho nas Configurações.</string>
+    <string name="hint_size_do">Mudar tamanho</string>
+    <string name="hint_ears">Se quiser, diga «Oi Capri» sem tocar no celular. Fica em Configurações › Voz.</string>
+    <string name="hint_ears_do">Ativar meus ouvidos</string>
+    <string name="hint_notify">Permita meus avisos para eu poder te lembrar das coisas na hora certa.</string>
+    <string name="hint_notify_do">Permitir avisos</string>
+    <string name="hint_search">Com a lupa você encontra qualquer coisa do Capri.</string>
+</resources>

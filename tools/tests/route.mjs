@@ -5,7 +5,9 @@ import { snap } from '../../app/src/main/assets/capri/src/renderer/js/command-sn
 import { tidy } from '../../app/src/main/assets/capri/src/renderer/js/speech-clean.js';
 import { parseCall } from '../../app/src/main/assets/android/call-core.js';
 import { parseClock } from '../../app/src/main/assets/android/clock-core.js';
+import { BRIEF_ASK } from '../../app/src/main/assets/android/briefing-core.js';
 import { parse as parseHome } from '../../app/src/main/assets/android/home-core.js';
+import { parse as parseAgenda } from '../../app/src/main/assets/android/calendar-core.js';
 
 const at = (p) => readFileSync(new URL(`../../app/src/main/assets/${p}`, import.meta.url), 'utf8');
 const listen = at('android/listen.js'), chat = at('capri/src/renderer/js/chat.js'), news = at('android/news.js'), weather = at('android/weather.js');
@@ -17,6 +19,7 @@ const P = {
   spotify: rx(chat, 'SPOTIFY_ASK'), youtube: rx(chat, 'YOUTUBE_ASK'),
 };
 const MEDIA = arr(chat, 'MEDIA_ASK');
+const NOT_A_SONG = rx(chat, 'NOT_A_SONG'), MUSIC_WORD = rx(chat, 'MUSIC_WORD');
 
 /** Where a request ends up, in the order listen.js and chat.js try them. */
 /** As listen.js decides it: the text as written first; a nearby closed command only when that isn't understood. */
@@ -38,11 +41,14 @@ function routeAsWritten(said, lang) {
   if (P.time.test(t) && words <= 8) return 'time';
   if (P.date.test(t) && words <= 8) return 'date';
   if (P.torch.test(t)) return 'torch';
+  // (1.17.0) tu agenda: listen.js llama a extraAsk (calendar.js) antes del clima y del resumen del día
+  if (words <= 12 && parseAgenda(t)) return 'agenda';
   if (P.weather.test(t)) return 'weather';
+  if (BRIEF_ASK.test(t) && words <= 8) return 'brief';
   if (P.news.test(t)) return 'news';
   if (parseCall(t)) return 'call';
   if (P.volume.test(t) && words <= 10 && /\d/.test(t) && !/musi|canci|song/iu.test(t)) return 'volume';
-  const media = MEDIA.find(([, re]) => re.test(t))?.[0];
+  const media = MEDIA.find(([name, re]) => re.test(t) && !(['next', 'previous'].includes(name) && NOT_A_SONG.test(t) && !MUSIC_WORD.test(t)))?.[0];
   if (media && words <= 5) return `media:${media}`;
   const m = P.play.exec(t);
   if (m && !P.vague.test(m[1]) && !P.herPick.test(m[1])) return 'play';

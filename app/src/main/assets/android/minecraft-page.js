@@ -15,15 +15,15 @@ const I18N = {
 };
 const W = I18N[lang] || I18N.es;
 const examples = {
-  es:['Una espada de obsidiana con daño alto','Un bloque luminoso que se pueda colocar','Un animal compañero con textura neón'],
-  en:['An obsidian sword with high damage','A placeable glowing block','A companion animal with a neon texture'],
-  fr:['Une épée en obsidienne très puissante','Un bloc lumineux à placer','Un animal compagnon à texture néon'],
-  pt:['Uma espada de obsidiana com dano alto','Um bloco luminoso para colocar','Um animal companheiro com textura neon'],
-  ru:['Сильный обсидиановый меч','Светящийся блок для установки','Животное-компаньон с неоновой текстурой'],
-  vi:['Một thanh kiếm obsidian sát thương cao','Một khối phát sáng để đặt','Một thú cưng có họa tiết neon'],
-  ja:['攻撃力の高い黒曜石の剣','設置できる発光ブロック','ネオン模様の仲間モブ'],
-  de:['Ein Obsidian-Schwert mit hohem Schaden','Ein platzierbarer Leuchtblock','Ein Begleittier mit Neontextur'],
-  it:['Una spada di ossidiana molto potente','Un blocco luminoso da piazzare','Un animale compagno con texture neon'],
+  es:['Una espada de obsidiana con daño alto','Un bloque luminoso que se pueda colocar','Un animal compañero con textura neón','Hazme una textura de espada de fuego','Hazme una textura de bloque de rubí','Hazme una textura de gema azul'],
+  en:['An obsidian sword with high damage','A placeable glowing block','A companion animal with a neon texture','Make a texture of a fire sword','Make a texture of a ruby block','Make a texture of a blue gem'],
+  fr:['Une épée en obsidienne très puissante','Un bloc lumineux à placer','Un animal compagnon à texture néon','Fais-moi une texture d’épée de feu','Fais-moi une texture de bloc de rubis','Fais-moi une texture de gemme bleue'],
+  pt:['Uma espada de obsidiana com dano alto','Um bloco luminoso para colocar','Um animal companheiro com textura neon','Faz uma textura de espada de fogo','Faz uma textura de bloco de rubi','Faz uma textura de gema azul'],
+  ru:['Сильный обсидиановый меч','Светящийся блок для установки','Животное-компаньон с неоновой текстурой','Сделай текстуру огненного меча','Сделай текстуру рубинового блока','Сделай текстуру синего самоцвета'],
+  vi:['Một thanh kiếm obsidian sát thương cao','Một khối phát sáng để đặt','Một thú cưng có họa tiết neon','Làm texture một thanh kiếm lửa','Làm texture một khối ruby','Làm texture một viên đá quý xanh'],
+  ja:['攻撃力の高い黒曜石の剣','設置できる発光ブロック','ネオン模様の仲間モブ','ファイアソードのテクスチャを作って','ルビーブロックのテクスチャを作って','青い宝石のテクスチャを作って'],
+  de:['Ein Obsidian-Schwert mit hohem Schaden','Ein platzierbarer Leuchtblock','Ein Begleittier mit Neontextur','Mach eine Textur für ein Feuerschwert','Mach eine Textur für einen Rubinblock','Mach eine Textur für einen blauen Edelstein'],
+  it:['Una spada di ossidiana molto potente','Un blocco luminoso da piazzare','Un animale compagno con texture neon','Crea una texture di una spada di fuoco','Crea una texture di un blocco di rubino','Crea una texture di una gemma blu'],
 };
 const $ = s => document.querySelector(s);
 $('#kicker').textContent=W.kicker; $('#intro').textContent=W.intro; $('#limits').textContent=W.limits; $('#examplesTitle').textContent=W.examples; $('#historyTitle').textContent=W.history; $('#chat').textContent=W.chat; $('#open').textContent=W.open;

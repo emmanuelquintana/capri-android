@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ears_route_devices">Ou choisis un micro connecté</string>
+    <string name="ears_route_devices_none">Aucun autre micro n’est connecté pour l’instant. Branche un casque et il apparaît ici.</string>
+</resources>

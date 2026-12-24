@@ -7,7 +7,7 @@
 import { norm } from './home-core.js';
 
 const ALARM = /(?:alarma|despiert|despert|wake me|wake up|alarm|reveil|reveille|acorda|desperta|alarme|будильник|разбуди|bao thuc|danh thuc|goi toi day|アラーム|起こして|目覚まし|wecker|weck|wach|sveglia|svegli)/u;
-const TIMER = /(?:temporizador|timer|minuteur|minuterie|таймер|dat gio|hen gio|bam gio|タイマー|kurzzeitwecker|cuenta atras|countdown|conto alla rovescia|compte a rebours|contagem regressiva)/u;
+const TIMER = /(?:temporizador|cron[oó]metro|timer|minuteur|minuterie|таймер|dat gio|hen gio|bam gio|タイマー|kurzzeitwecker|cuenta atras|countdown|conto alla rovescia|compte a rebours|contagem regressiva)/u;
 const VERB_SET = /(?:pon|ponme|poner|programa|programame|activa|crea|configura|set|put|create|start|make|mets|mettre|programme|lance|metti|imposta|avvia|stell|stelle|starte|setz|coloca|coloque|define|inicia|ligue|ajuste|поставь|установи|запусти|включи|đặt|hẹn|cài|bat|セット|設定|かけて|して|ちょうだい)/u;
 
 // number words (0-60 where it matters) per language, to digits
@@ -128,7 +128,18 @@ export function parseClock(text) {
   if (/(?:apaga|cancela|quita|borra|elimina|desactiva|turn off|cancel|delete|remove|stop|annule|supprime|desliga|cancele|apague|отмени|удали|выключи|hủy|tắt|消して|キャンセル|löschen|loesche|abbrechen|cancella|spegni|elimina)/u.test(t)) return null;
   if (!(TIME_CUE.test(t) || /\d/.test(t))) return null;
   const time = clockTime(t);
-  return time ? { kind: 'alarm', ...time } : null;
+  if (!time) return null;
+  const days = alarmDays(t);
+  return days ? { kind: 'alarm', ...time, days } : { kind: 'alarm', ...time };
+}
+
+// (1.17 audit) «alarma a las 7 de lunes a viernes» / «todos los días»: the phone's alarm repeats (0 = domingo … 6 = sábado). Text already normalized (no accents).
+const WEEKDAYS_RX = /(?:de lunes a viernes|lunes a viernes|entre semana|en semana|weekdays|every weekday|monday to friday|monday through friday|en semaine|du lundi au vendredi|dias uteis|de segunda a sexta|segunda a sexta|werktags|montags? bis freitags?|von montag bis freitag|nei giorni feriali|dal lunedi al venerdi|по будням|в будни|平日)/u;
+const EVERYDAY_RX = /(?:todos los dias|cada dia|diario|diariamente|every day|daily|everyday|tous les jours|chaque jour|todos os dias|todo dia|jeden tag|taglich|ogni giorno|tutti i giorni|каждый день|ежедневно|毎日|moi ngay)/u;
+function alarmDays(t) {
+  if (WEEKDAYS_RX.test(t)) return [1, 2, 3, 4, 5];
+  if (EVERYDAY_RX.test(t)) return [0, 1, 2, 3, 4, 5, 6];
+  return null;
 }
 
 /** "7:30" for her answer (the phone's own format). */

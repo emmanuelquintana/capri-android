@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ears_route_devices">Ou escolha um microfone conectado</string>
+    <string name="ears_route_devices_none">Nenhum outro microfone conectado agora. Conecte um fone e ele aparece aqui.</string>
+</resources>

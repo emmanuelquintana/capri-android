@@ -4,6 +4,7 @@
 
 import { call } from './native.js';
 import { parse, promptFor, repairPrompt, extract, validate, build, toBase64 } from './minecraft-core.js';
+import { addonTextures, textureLine } from './texture.js'; // (1.17.x) real pixel-art textures for the addon's items and blocks; none if it fails
 
 const TIMEOUT_MS = 90 * 1000; // the AI takes 20-60 s; past this it is a failure, not a wait
 const PENDING_MS = 25 * 1000; // after "what addon?", the next thing you say is the idea
@@ -174,13 +175,26 @@ export function minecraft(dev) {
       if (!v.ok) return { line: fill(t.fail, { why: v.errors.slice(0, 2).join('; ') }), face: 'wide' };
     }
 
-    const b = build(v.spec, { idea: parsed.idea });
+    // (1.17.x) the addon's textures: one batch to her AI, with a time limit. Nothing made, or a build that fails with
+    // them: the addon is built exactly as before (the same spec, the same line)
+    const tex = await addonTextures(v.spec, { idea: parsed.idea, lang: lang() }).catch(() => null);
+    let b = build(tex?.made ? tex.spec : v.spec, { idea: parsed.idea });
+    let textured = Boolean(tex?.made) && Boolean(b?.ok);
+    if (!b?.ok && tex?.made) b = build(v.spec, { idea: parsed.idea });
     if (!b?.ok) return { line: t.tooBig, face: 'wide' };
     const saved = await call('addon:save', { name: b.file, b64: toBase64(b.bytes) }).catch(() => null);
     await call('addon:open', { name: b.file, path: saved?.path }).catch(() => null); // Android's "open with" (name); the PC opens the saved path
     dev.capri?.pulse?.();
     const path = saved?.saved ? saved.path : t.kept;
-    return { line: `${fill(t.done, { name: b.name, count: b.count, path })} ${t.how}`, face: 'smug' };
+    let extra = '';
+    let picture = {};
+    if (textured) {
+      // so «hazla más roja» or «otra versión de las texturas» changes these textures (texture.js), and a sheet to look at
+      dev.texture?.remember?.({ base: v.spec, spec: tex.spec, paths: tex.paths, idea: parsed.idea });
+      extra = ` ${textureLine(lang(), 'addonMade', { made: tex.made })}`;
+      if (tex.sheet) picture = (await dev.texture?.picture?.(`capri-addon-${Date.now().toString(36)}.png`, tex.sheet).catch(() => null)) ?? {};
+    }
+    return { line: `${fill(t.done, { name: b.name, count: b.count, path })} ${t.how}${extra}`, face: 'smug', ...picture };
   }
 
   return { asked, run };

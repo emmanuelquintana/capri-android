@@ -1,0 +1,1231 @@
+{
+  "_como": "Guías de configuración con voz (Capri 1.17). Lo lee guides.kt/guides.js. Cada paso: target = clave de Tour.kt (Android); pc = id de pestaña/ajuste de la web (skip = no existe ahí); go = grupo de Ajustes que abre «Abrir ahora». say = frase hablada (es/en, <=90 caracteres) que se graba como guide.<id>.sN. Textos en los 9 idiomas (es/en/fr/pt/ru/vi/ja/de/it).",
+  "version": 1,
+  "guides": [
+    {
+      "id": "primeros",
+      "icon": "spark",
+      "color": "YELLOW",
+      "time": 5,
+      "title": {
+        "es": "Primeros pasos",
+        "en": "First steps",
+        "fr": "Premiers pas",
+        "pt": "Primeiros passos",
+        "ru": "Первые шаги",
+        "vi": "Bắt đầu",
+        "ja": "はじめの一歩",
+        "de": "Erste Schritte",
+        "it": "Primi passi"
+      },
+      "how": {
+        "es": "Cinco pasos para que Capri te conozca y empiece a hablar contigo.",
+        "en": "Five steps so Capri can get to know you and start talking.",
+        "fr": "Cinq étapes pour que Capri fasse connaissance avec toi et commence à te parler.",
+        "pt": "Cinco passos para a Capri conhecer você e começar a conversar.",
+        "ru": "Пять шагов, чтобы Capri тебя узнала и начала говорить с тобой.",
+        "vi": "Năm bước để Capri làm quen với bạn và bắt đầu trò chuyện.",
+        "ja": "Capriがあなたを知って、話しかけられるようになる5つのステップです。",
+        "de": "Fünf Schritte, damit Capri dich kennenlernt und mit dir spricht.",
+        "it": "Cinque passi perché Capri ti conosca e cominci a parlarti."
+      },
+      "steps": [
+        {
+          "target": "settings:ai",
+          "pc": "settings:setai",
+          "go": "ai",
+          "title": {
+            "es": "Elige su IA",
+            "en": "Pick her AI",
+            "fr": "Choisis son IA",
+            "pt": "Escolha a IA dela",
+            "ru": "Выбери её ИИ",
+            "vi": "Chọn AI của cô ấy",
+            "ja": "彼女のAIを選ぶ",
+            "de": "Wähle ihre KI",
+            "it": "Scegli la sua IA"
+          },
+          "text": {
+            "es": "Aquí eliges qué IA le contesta. La gratis no pide cuenta ni clave: con un toque ya funciona.",
+            "en": "Here you choose which AI answers. The free one needs no account or key: one tap and it works.",
+            "fr": "Ici tu choisis quelle IA lui répond. La gratuite ne demande ni compte ni clé : un toque suffit.",
+            "pt": "Aqui você escolhe qual IA responde. A grátis não pede conta nem chave: um toque e já funciona.",
+            "ru": "Здесь выбирается, какой ИИ отвечает. Бесплатный не требует аккаунта и ключа: одного касания достаточно.",
+            "vi": "Ở đây bạn chọn AI nào trả lời. Bản miễn phí không cần tài khoản hay khóa: chạm một cái là dùng được.",
+            "ja": "ここでどのAIが返事をするか選びます。無料のAIはアカウントもキーも不要で、タップするだけで使えます。",
+            "de": "Hier wählst du, welche KI ihr antwortet. Die kostenlose braucht kein Konto und keinen Schlüssel: ein Tipp genügt.",
+            "it": "Qui scegli quale IA le risponde. Quella gratuita non chiede account né chiave: basta un tocco."
+          },
+          "say": {
+            "es": "Primero elige su IA. La gratis funciona sin configurar nada.",
+            "en": "First, pick her AI. The free one works with no setup."
+          }
+        },
+        {
+          "target": "settings:voice",
+          "pc": "settings:voice",
+          "go": "voice",
+          "title": {
+            "es": "Ponle su voz",
+            "en": "Give her a voice",
+            "fr": "Donne-lui une voix",
+            "pt": "Dê a voz dela",
+            "ru": "Дай ей голос",
+            "vi": "Cho cô ấy giọng nói",
+            "ja": "彼女に声をつける",
+            "de": "Gib ihr eine Stimme",
+            "it": "Dalle una voce"
+          },
+          "text": {
+            "es": "Descarga su voz una vez y ella dirá sus frases con esa voz. Es opcional: sin ella, todo funciona con la voz de tu teléfono.",
+            "en": "Download her voice once and she says her phrases in that voice. It is optional: without it, everything works with your phone's voice.",
+            "fr": "Télécharge sa voix une fois et elle dira ses phrases avec. C'est facultatif : sans elle, tout marche avec la voix de ton téléphone.",
+            "pt": "Baixe a voz dela uma vez e ela dirá as frases com essa voz. É opcional: sem ela, tudo funciona com a voz do celular.",
+            "ru": "Скачай её голос один раз, и она будет говорить свои фразы им. Это по желанию: без него всё работает с голосом телефона.",
+            "vi": "Tải giọng của cô ấy một lần, cô ấy sẽ nói các câu bằng giọng đó. Không bắt buộc: không có giọng thì mọi thứ vẫn chạy bằng giọng điện thoại.",
+            "ja": "彼女の声を一度ダウンロードすると、フレーズをその声で話します。任意です。なくても、スマホの声ですべて動きます。",
+            "de": "Lade ihre Stimme einmal herunter, dann spricht sie ihre Sätze damit. Optional: ohne sie funktioniert alles mit der Telefonstimme.",
+            "it": "Scarica la sua voce una volta e lei dirà le frasi con quella voce. È facoltativo: senza, tutto funziona con la voce del telefono."
+          },
+          "say": {
+            "es": "Ahora ponle su voz. Es opcional, y todo funciona igual sin ella.",
+            "en": "Now give her a voice. It is optional, and everything works without it."
+          }
+        },
+        {
+          "target": "settings:perms",
+          "pc": "skip",
+          "go": "perms",
+          "title": {
+            "es": "Dale permisos",
+            "en": "Give permissions",
+            "fr": "Donne les autorisations",
+            "pt": "Dê as permissões",
+            "ru": "Дай разрешения",
+            "vi": "Cấp quyền",
+            "ja": "許可を出す",
+            "de": "Erteile Berechtigungen",
+            "it": "Dai i permessi"
+          },
+          "text": {
+            "es": "Solo dos son necesarios: mostrarse sobre otras apps y su notificación fija. Todo lo demás es opcional, tú decides.",
+            "en": "Only two are required: showing over other apps and her pinned notification. Everything else is optional, your call.",
+            "fr": "Seules deux sont nécessaires : s'afficher sur les autres applis et sa notification fixe. Le reste est facultatif, c'est toi qui décides.",
+            "pt": "Só duas são necessárias: aparecer sobre outros apps e a notificação fixa dela. O resto é opcional, você decide.",
+            "ru": "Необходимы только два: показ поверх других приложений и её закреплённое уведомление. Всё остальное по желанию, решаешь ты.",
+            "vi": "Chỉ hai quyền là bắt buộc: hiện trên các ứng dụng khác và thông báo cố định của cô ấy. Còn lại là tùy chọn, bạn quyết định.",
+            "ja": "必要なのは2つだけです：他のアプリの上に表示することと、彼女の固定通知。ほかはすべて任意で、決めるのはあなたです。",
+            "de": "Nur zwei sind nötig: über anderen Apps anzeigen und ihre feste Benachrichtigung. Alles andere ist optional, du entscheidest.",
+            "it": "Solo due sono necessari: mostrarsi sopra altre app e la sua notifica fissa. Tutto il resto è facoltativo, decidi tu."
+          },
+          "say": {
+            "es": "Dale permisos: solo dos son necesarios, lo demás es opcional.",
+            "en": "Give her permissions: only two are required, the rest is optional."
+          }
+        },
+        {
+          "target": "settings:personal",
+          "pc": "settings:you",
+          "go": "personal",
+          "title": {
+            "es": "Entra a tu cuenta",
+            "en": "Sign in",
+            "fr": "Connecte-toi",
+            "pt": "Entre na sua conta",
+            "ru": "Войди в аккаунт",
+            "vi": "Đăng nhập",
+            "ja": "ログインする",
+            "de": "Melde dich an",
+            "it": "Accedi"
+          },
+          "text": {
+            "es": "Entra para guardar tu memoria, tus ajustes, tus clases y tu chat en la nube. En un teléfono nuevo, te sigue recordando.",
+            "en": "Sign in to keep your memory, settings, classes and chat in the cloud. On a new phone, she still remembers you.",
+            "fr": "Connecte-toi pour garder ta mémoire, tes réglages, tes cours et ton chat dans le cloud. Sur un nouveau téléphone, elle se souvient encore de toi.",
+            "pt": "Entre para guardar sua memória, ajustes, aulas e chat na nuvem. Num celular novo, ela continua lembrando de você.",
+            "ru": "Войди, чтобы сохранить её память, настройки, занятия и чат в облаке. На новом телефоне она всё так же тебя помнит.",
+            "vi": "Đăng nhập để lưu trí nhớ, cài đặt, lớp học và chat lên đám mây. Trên điện thoại mới, cô ấy vẫn nhớ bạn.",
+            "ja": "ログインすると、記憶、設定、クラス、チャットをクラウドに保存できます。新しいスマホでも彼女はあなたを覚えています。",
+            "de": "Melde dich an, damit Gedächtnis, Einstellungen, Kurse und Chat in der Cloud bleiben. Auf einem neuen Handy erinnert sie sich weiter an dich.",
+            "it": "Accedi per salvare in cloud memoria, impostazioni, lezioni e chat. Su un telefono nuovo ti ricorda ancora."
+          },
+          "say": {
+            "es": "Entra a tu cuenta para guardar todo en la nube.",
+            "en": "Sign in to keep everything in the cloud."
+          }
+        },
+        {
+          "target": "tab:chat",
+          "pc": "tab:chat",
+          "title": {
+            "es": "Ya está, habla conmigo",
+            "en": "All set, talk to me",
+            "fr": "C'est fait, parle-moi",
+            "pt": "Pronto, fale comigo",
+            "ru": "Готово, говори со мной",
+            "vi": "Xong rồi, nói chuyện với tôi",
+            "ja": "できた、話しかけて",
+            "de": "Fertig, sprich mit mir",
+            "it": "Fatto, parla con me"
+          },
+          "text": {
+            "es": "Escríbele o háblale desde aquí. Cuando quieras saber qué sabe hacer, pregúntale «¿qué puedes hacer?».",
+            "en": "Write to her or talk to her here. Any time you want to know what she can do, ask «what can you do?».",
+            "fr": "Écris-lui ou parle-lui ici. Pour savoir ce qu'elle sait faire, demande « que peux-tu faire ? ».",
+            "pt": "Escreva ou fale com ela aqui. Para saber o que ela faz, pergunte «o que você pode fazer?».",
+            "ru": "Пиши ей или говори здесь. Чтобы узнать, что она умеет, спроси «что ты можешь?».",
+            "vi": "Nhắn hoặc nói chuyện với cô ấy ngay đây. Muốn biết cô ấy làm được gì, hãy hỏi «bạn làm được gì?».",
+            "ja": "ここで文字でも話しかけても大丈夫です。何ができるか知りたいときは「何ができる？」と聞いてみてください。",
+            "de": "Schreib oder sprich hier mit ihr. Wenn du wissen willst, was sie kann, frag «was kannst du?».",
+            "it": "Scrivile o parlale qui. Per sapere cosa sa fare, chiedile «cosa sai fare?»."
+          },
+          "say": {
+            "es": "Ya está. Habla conmigo cuando quieras.",
+            "en": "All set. Talk to me whenever you like."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ia",
+      "icon": "globe",
+      "color": "CYAN",
+      "time": 3,
+      "title": {
+        "es": "Conecta una IA",
+        "en": "Connect an AI",
+        "fr": "Connecte une IA",
+        "pt": "Conecte uma IA",
+        "ru": "Подключи ИИ",
+        "vi": "Kết nối một AI",
+        "ja": "AIを接続する",
+        "de": "Verbinde eine KI",
+        "it": "Collega un'IA"
+      },
+      "how": {
+        "es": "Elige quién contesta: gratis y sin cuenta, o con tu propia clave.",
+        "en": "Choose who answers: free with no account, or with your own key.",
+        "fr": "Choisis qui répond : gratuit sans compte, ou avec ta propre clé.",
+        "pt": "Escolha quem responde: grátis sem conta, ou com sua própria chave.",
+        "ru": "Выбери, кто отвечает: бесплатно без аккаунта или со своим ключом.",
+        "vi": "Chọn ai trả lời: miễn phí không cần tài khoản, hoặc dùng khóa riêng.",
+        "ja": "誰が返事をするか選びます。アカウント不要の無料版か、自分のキーを使う方法があります。",
+        "de": "Wähle, wer antwortet: kostenlos ohne Konto oder mit deinem eigenen Schlüssel.",
+        "it": "Scegli chi risponde: gratis senza account, o con la tua chiave."
+      },
+      "steps": [
+        {
+          "target": "settings:ai",
+          "pc": "settings:setai",
+          "go": "ai",
+          "title": {
+            "es": "Elige quién contesta",
+            "en": "Choose who answers",
+            "fr": "Choisis qui répond",
+            "pt": "Escolha quem responde",
+            "ru": "Выбери, кто отвечает",
+            "vi": "Chọn ai trả lời",
+            "ja": "返事をするAIを選ぶ",
+            "de": "Wähle, wer antwortet",
+            "it": "Scegli chi risponde"
+          },
+          "text": {
+            "es": "En Idioma y su IA eliges quién contesta. El símbolo del ojo marca las que pueden ver tu pantalla.",
+            "en": "In Language and her AI you choose who answers. The eye symbol marks the ones that can see your screen.",
+            "fr": "Dans Langue et son IA, tu choisis qui répond. Le symbole de l'œil indique celles qui peuvent voir ton écran.",
+            "pt": "Em Idioma e a IA dela você escolhe quem responde. O símbolo do olho marca as que podem ver sua tela.",
+            "ru": "В разделе «Язык и её ИИ» выбери, кто отвечает. Символ глаза отмечает тех, кто видит твой экран.",
+            "vi": "Trong Ngôn ngữ và AI của cô ấy, bạn chọn ai trả lời. Biểu tượng con mắt đánh dấu AI có thể xem màn hình của bạn.",
+            "ja": "「言語とAI」で、誰が返事をするか選べます。目のマークは、あなたの画面を見られるAIです。",
+            "de": "Unter Sprache und ihre KI wählst du, wer antwortet. Das Auge-Symbol markiert die, die deinen Bildschirm sehen können.",
+            "it": "In Lingua e la sua IA scegli chi risponde. L'icona dell'occhio segna quelle che possono vedere il tuo schermo."
+          },
+          "say": {
+            "es": "Aquí eliges quién le contesta. El ojo marca las IA que ven tu pantalla.",
+            "en": "Here you pick who answers her. The eye marks AIs that can see your screen."
+          }
+        },
+        {
+          "target": "settings:ai",
+          "pc": "settings:setai",
+          "go": "ai",
+          "title": {
+            "es": "IA gratis",
+            "en": "Free AI",
+            "fr": "IA gratuite",
+            "pt": "IA grátis",
+            "ru": "Бесплатный ИИ",
+            "vi": "AI miễn phí",
+            "ja": "無料のAI",
+            "de": "Kostenlose KI",
+            "it": "IA gratuita"
+          },
+          "text": {
+            "es": "Toca «Gratis, sin cuenta» y ya puedes hablar con ella. No pide ninguna clave y va por internet.",
+            "en": "Tap «Free, no account» and you can talk to her right away. It asks for no key and goes over the internet.",
+            "fr": "Touche « Gratuit, sans compte » et tu peux lui parler tout de suite. Aucune clé demandée, ça passe par internet.",
+            "pt": "Toque em «Grátis, sem conta» e já pode falar com ela. Não pede nenhuma chave e funciona pela internet.",
+            "ru": "Нажми «Бесплатно, без аккаунта» и сразу можно говорить с ней. Ключ не нужен, работает через интернет.",
+            "vi": "Chạm «Miễn phí, không cần tài khoản» là bạn có thể nói chuyện ngay. Không cần khóa và chạy qua internet.",
+            "ja": "「無料・アカウントなし」をタップすれば、すぐ話せます。キーは不要で、インターネット経由で動きます。",
+            "de": "Tippe auf «Kostenlos, ohne Konto» und du kannst sofort mit ihr reden. Kein Schlüssel nötig, läuft über das Internet.",
+            "it": "Tocca «Gratis, senza account» e puoi parlarle subito. Non chiede chiavi e passa per internet."
+          },
+          "say": {
+            "es": "Toca la IA gratis y ya puedes hablar con ella.",
+            "en": "Tap the free AI and you can start talking to her."
+          }
+        },
+        {
+          "target": "settings:ai",
+          "pc": "settings:setai",
+          "go": "ai",
+          "title": {
+            "es": "Con tu propia clave",
+            "en": "With your own key",
+            "fr": "Avec ta propre clé",
+            "pt": "Com a sua própria chave",
+            "ru": "Со своим ключом",
+            "vi": "Với khóa riêng",
+            "ja": "自分のキーで",
+            "de": "Mit eigenem Schlüssel",
+            "it": "Con la tua chiave"
+          },
+          "text": {
+            "es": "Groq, Gemini y NVIDIA son gratis. Crea la clave en su página, cópiala y toca «Pegar clave» aquí. La clave se queda en este teléfono.",
+            "en": "Groq, Gemini and NVIDIA are free. Create the key on their site, copy it and tap «Paste key» here. The key stays on this phone.",
+            "fr": "Groq, Gemini et NVIDIA sont gratuits. Crée la clé sur leur site, copie-la et touche « Coller la clé » ici. La clé reste sur ce téléphone.",
+            "pt": "Groq, Gemini e NVIDIA são grátis. Crie a chave no site deles, copie e toque em «Colar chave» aqui. A chave fica neste celular.",
+            "ru": "Groq, Gemini и NVIDIA бесплатны. Создай ключ на их сайте, скопируй и нажми «Вставить ключ» здесь. Ключ остаётся на этом телефоне.",
+            "vi": "Groq, Gemini và NVIDIA miễn phí. Tạo khóa trên trang của họ, sao chép và chạm «Dán khóa» ở đây. Khóa chỉ nằm trên điện thoại này.",
+            "ja": "Groq、Gemini、NVIDIAは無料です。公式サイトでキーを作り、コピーして「キーを貼り付け」をタップします。キーはこのスマホに残ります。",
+            "de": "Groq, Gemini und NVIDIA sind kostenlos. Erstelle den Schlüssel auf deren Seite, kopiere ihn und tippe hier auf «Schlüssel einfügen». Der Schlüssel bleibt auf diesem Handy.",
+            "it": "Groq, Gemini e NVIDIA sono gratis. Crea la chiave sul loro sito, copiala e tocca «Incolla chiave» qui. La chiave resta su questo telefono."
+          },
+          "say": {
+            "es": "Pega tu propia clave y se queda solo en este teléfono.",
+            "en": "Paste your own key and it stays only on this phone."
+          }
+        }
+      ]
+    },
+    {
+      "id": "voz",
+      "icon": "mic",
+      "color": "MANE",
+      "time": 4,
+      "title": {
+        "es": "Ponle su voz",
+        "en": "Give her a voice",
+        "fr": "Donne-lui sa voix",
+        "pt": "Dê a voz dela",
+        "ru": "Дай ей голос",
+        "vi": "Cho cô ấy giọng nói",
+        "ja": "彼女の声を設定する",
+        "de": "Gib ihr eine Stimme",
+        "it": "Dalle la sua voce"
+      },
+      "how": {
+        "es": "Descarga su voz, escúchala y elige cómo responde. Todo es opcional.",
+        "en": "Download her voice, listen to it and choose how she replies. All optional.",
+        "fr": "Télécharge sa voix, écoute-la et choisis comment elle répond. Tout est facultatif.",
+        "pt": "Baixe a voz dela, ouça e escolha como ela responde. Tudo é opcional.",
+        "ru": "Скачай её голос, послушай и выбери, как она отвечает. Всё по желанию.",
+        "vi": "Tải giọng cô ấy, nghe thử và chọn cách cô ấy trả lời. Tất cả đều tùy chọn.",
+        "ja": "声をダウンロードし、聞いてみて、返事の仕方を選びます。すべて任意です。",
+        "de": "Lade ihre Stimme, hör sie dir an und wähle, wie sie antwortet. Alles optional.",
+        "it": "Scarica la sua voce, ascoltala e scegli come risponde. Tutto facoltativo."
+      },
+      "steps": [
+        {
+          "target": "settings:voice",
+          "pc": "settings:voice",
+          "title": {
+            "es": "1 · Ajustes de voz",
+            "en": "1 · Voice settings",
+            "fr": "1 · Réglages de la voix",
+            "pt": "1 · Ajustes de voz",
+            "ru": "1 · Настройки голоса",
+            "vi": "1 · Cài đặt giọng nói",
+            "ja": "1 · 音声設定",
+            "de": "1 · Spracheinstellungen",
+            "it": "1 · Impostazioni voce"
+          },
+          "text": {
+            "es": "Todo lo de su voz está aquí: Ajustes › Ajustes de voz.",
+            "en": "Everything about her voice is here: Settings › Voice settings.",
+            "fr": "Tout ce qui touche à sa voix est ici : Réglages › Réglages de la voix.",
+            "pt": "Tudo sobre a voz dela está aqui: Ajustes › Ajustes de voz.",
+            "ru": "Всё о её голосе здесь: Настройки › Настройки голоса.",
+            "vi": "Mọi thứ về giọng cô ấy ở đây: Cài đặt › Cài đặt giọng nói.",
+            "ja": "声のことは全部ここ：設定 › 音声設定。",
+            "de": "Alles zu ihrer Stimme ist hier: Einstellungen › Spracheinstellungen.",
+            "it": "Tutto sulla sua voce è qui: Impostazioni › Impostazioni voce."
+          },
+          "say": {
+            "es": "Todo lo de su voz está en Ajustes de voz.",
+            "en": "Everything about her voice is in Voice settings."
+          }
+        },
+        {
+          "target": "voice:get",
+          "pc": "skip",
+          "title": {
+            "es": "2 · Bájala (8 MB)",
+            "en": "2 · Download it (8 MB)",
+            "fr": "2 · Télécharge-la (8 Mo)",
+            "pt": "2 · Baixe (8 MB)",
+            "ru": "2 · Скачай (8 МБ)",
+            "vi": "2 · Tải về (8 MB)",
+            "ja": "2 · ダウンロード（8 MB）",
+            "de": "2 · Herunterladen (8 MB)",
+            "it": "2 · Scaricala (8 MB)"
+          },
+          "text": {
+            "es": "Toca «Bajar su voz». Bajan sus 202 frases y su perfil; ves el avance aquí y en la notificación. Funciona desde Android 8.",
+            "en": "Tap «Download her voice». Her 202 phrases and her profile come down; you see the progress here and in the notification. Works from Android 8.",
+            "fr": "Touche « Télécharger sa voix ». Ses 202 phrases et son profil arrivent ; l'avancement s'affiche ici et dans la notification. Dès Android 8.",
+            "pt": "Toque em «Baixar a voz dela». As 202 frases e o perfil são baixados; o progresso aparece aqui e na notificação. Funciona desde o Android 8.",
+            "ru": "Нажми «Скачать её голос». Скачаются её 202 фразы и профиль; ход загрузки виден здесь и в уведомлении. Работает с Android 8.",
+            "vi": "Chạm «Tải giọng cô ấy». 202 câu nói và hồ sơ giọng được tải; tiến độ hiện ở đây và trong thông báo. Chạy từ Android 8.",
+            "ja": "「彼女の声をダウンロード」をタップ。202のフレーズと声のプロフィールが届きます。進み具合はここと通知で見られます。Android 8以上。",
+            "de": "Tippe auf «Ihre Stimme herunterladen». Ihre 202 Sätze und ihr Profil werden geladen; der Fortschritt steht hier und in der Benachrichtigung. Ab Android 8.",
+            "it": "Tocca «Scarica la sua voce». Arrivano le sue 202 frasi e il profilo; l'avanzamento è qui e nella notifica. Funziona da Android 8."
+          },
+          "say": {
+            "es": "Toca «Bajar su voz» y ella ya dice sus frases con su voz.",
+            "en": "Tap «Download her voice» and she already says her phrases in it."
+          }
+        },
+        {
+          "target": "voice:test",
+          "pc": "skip",
+          "title": {
+            "es": "3 · Escúchala",
+            "en": "3 · Hear her",
+            "fr": "3 · Écoute-la",
+            "pt": "3 · Ouça",
+            "ru": "3 · Послушай",
+            "vi": "3 · Nghe cô ấy",
+            "ja": "3 · 聞いてみる",
+            "de": "3 · Hör sie dir an",
+            "it": "3 · Ascoltala"
+          },
+          "text": {
+            "es": "Sube el volumen multimedia (el de la música) y toca «Probar su voz». Si no suena, la app te dice por qué.",
+            "en": "Turn up the media volume (the music one) and tap «Hear her voice». If nothing plays, the app tells you why.",
+            "fr": "Monte le volume multimédia (celui de la musique) et touche « Écouter sa voix ». Si rien ne sort, l’app te dit pourquoi.",
+            "pt": "Aumente o volume de mídia (o da música) e toque em «Ouvir a voz dela». Se não tocar, o app diz o porquê.",
+            "ru": "Прибавь громкость мультимедиа (как для музыки) и нажми «Послушать её голос». Если не звучит, приложение скажет почему.",
+            "vi": "Tăng âm lượng phương tiện (âm lượng nhạc) và chạm «Nghe giọng cô ấy». Nếu không có tiếng, ứng dụng sẽ nói lý do.",
+            "ja": "メディアの音量（音楽の音量）を上げて「彼女の声を聞く」をタップ。鳴らないときは、アプリが理由を教えてくれます。",
+            "de": "Dreh die Medienlautstärke auf (die für Musik) und tippe auf «Ihre Stimme hören». Wenn nichts zu hören ist, sagt dir die App, warum.",
+            "it": "Alza il volume multimediale (quello della musica) e tocca «Ascolta la sua voce». Se non si sente niente, l’app ti dice perché."
+          },
+          "say": {
+            "es": "Sube el volumen de la música y toca «Probar su voz».",
+            "en": "Turn up the music volume and tap «Hear her voice»."
+          }
+        },
+        {
+          "target": "voice:engines",
+          "pc": "skip",
+          "title": {
+            "es": "4 · Todas sus respuestas (opcional)",
+            "en": "4 · All her answers (optional)",
+            "fr": "4 · Toutes ses réponses (optionnel)",
+            "pt": "4 · Todas as respostas (opcional)",
+            "ru": "4 · Все её ответы (необязательно)",
+            "vi": "4 · Mọi câu trả lời (tùy chọn)",
+            "ja": "4 · すべての返事（任意）",
+            "de": "4 · Alle ihre Antworten (optional)",
+            "it": "4 · Tutte le sue risposte (facoltativo)"
+          },
+          "text": {
+            "es": "Sus frases ya suenan con su voz. Para que sus respuestas nuevas también suenen así, añade un motor. Pide Android 10 y 3 GB de RAM.",
+            "en": "Her phrases already sound like her. To make her new replies sound like her too, add an engine. Needs Android 10 and 3 GB of RAM.",
+            "fr": "Ses phrases ont déjà sa voix. Pour que ses réponses aussi l'aient, ajoute un moteur. Demande Android 10 et 3 Go de RAM.",
+            "pt": "As frases dela já têm a voz dela. Para as respostas também terem, adicione um motor. Precisa de Android 10 e 3 GB de RAM.",
+            "ru": "Её фразы уже звучат её голосом. Чтобы и новые ответы так звучали, добавь движок. Нужен Android 10 и 3 ГБ ОЗУ.",
+            "vi": "Câu nói của cô ấy đã bằng giọng thật. Để câu trả lời cũng vậy, thêm một công cụ. Cần Android 10 và RAM 3 GB.",
+            "ja": "フレーズはもう彼女の声です。返事も彼女の声にするならエンジンを追加します。Android 10以上、RAM 3 GBが必要です。",
+            "de": "Ihre Sätze klingen schon nach ihr. Damit auch ihre neuen Antworten so klingen, füge einen Motor hinzu. Braucht Android 10 und 3 GB RAM.",
+            "it": "Le sue frasi suonano già con la sua voce. Per farlo anche con le risposte nuove, aggiungi un motore. Serve Android 10 e 3 GB di RAM."
+          },
+          "say": {
+            "es": "Para que sus respuestas también suenen así, añade un motor.",
+            "en": "To make her replies sound like that too, add an engine."
+          }
+        },
+        {
+          "target": "voice:answers",
+          "pc": "skip",
+          "title": {
+            "es": "5 · Elige «Su voz»",
+            "en": "5 · Pick «Her voice»",
+            "fr": "5 · Choisis « Sa voix »",
+            "pt": "5 · Escolha «Voz dela»",
+            "ru": "5 · Выбери «Её голос»",
+            "vi": "5 · Chọn «Giọng của cô ấy»",
+            "ja": "5 · 「彼女の声」を選ぶ",
+            "de": "5 · «Ihre Stimme» wählen",
+            "it": "5 · Scegli «La sua voce»"
+          },
+          "text": {
+            "es": "Con el motor instalado, en «Sus respuestas nuevas» elige «Su voz». Si no, sus respuestas usan la voz del teléfono. Listo: inicia a Capri y háblale.",
+            "en": "With the engine installed, under «Her new answers» pick «Her voice». Otherwise her answers use the phone's voice. Done: start Capri and talk to her.",
+            "fr": "Avec le moteur installé, dans « Ses nouvelles réponses », choisis « Sa voix ». Sinon ses réponses utilisent la voix du téléphone. C’est tout : lance Capri et parle-lui.",
+            "pt": "Com o motor instalado, em «As respostas novas dela» escolha «Voz dela». Se não, as respostas usam a voz do celular. Pronto: inicie a Capri e fale com ela.",
+            "ru": "Когда движок установлен, в «Её новые ответы» выбери «Её голос». Иначе ответы звучат голосом телефона. Готово: запусти Capri и поговори с ней.",
+            "vi": "Khi đã cài công cụ, ở «Câu trả lời mới của cô ấy» hãy chọn «Giọng của cô ấy». Nếu không, câu trả lời dùng giọng của điện thoại. Xong: khởi động Capri và nói chuyện với cô ấy.",
+            "ja": "エンジンを入れたら、「新しい返事」で「彼女の声」を選んで。選ばないと返事はスマホの音声になります。完了：カプリを起動して話しかけてみて。",
+            "de": "Mit installierter Engine wähle unter «Ihre neuen Antworten» «Ihre Stimme». Sonst nutzen ihre Antworten die Stimme des Handys. Fertig: Starte Capri und rede mit ihr.",
+            "it": "Con il motore installato, in «Le sue nuove risposte» scegli «La sua voce». Altrimenti le risposte usano la voce del telefono. Fatto: avvia Capri e parlale."
+          },
+          "say": {
+            "es": "En sus respuestas nuevas, elige «Su voz».",
+            "en": "Under her new replies, choose «Her voice»."
+          }
+        },
+        {
+          "target": "settings:voice",
+          "pc": "settings:voice",
+          "title": {
+            "es": "Su voz en la nube",
+            "en": "Her voice in the cloud",
+            "fr": "Sa voix dans le cloud",
+            "pt": "A voz dela na nuvem",
+            "ru": "Её голос в облаке",
+            "vi": "Giọng của cô ấy trên đám mây",
+            "ja": "クラウドの彼女の声",
+            "de": "Ihre Stimme in der Cloud",
+            "it": "La sua voce in cloud"
+          },
+          "text": {
+            "es": "Con tu clave de Fish Audio, sus respuestas suenan con su voz en tiempo real. La clave se guarda solo en este teléfono. Sin ella, usa la voz del teléfono.",
+            "en": "With your Fish Audio key, her replies sound in her voice in real time. The key is saved only on this phone. Without it, she uses the phone's voice.",
+            "fr": "Avec ta clé Fish Audio, ses réponses sonnent avec sa voix en temps réel. La clé reste uniquement sur ce téléphone. Sans elle, elle utilise la voix du téléphone.",
+            "pt": "Com sua chave do Fish Audio, as respostas dela soam com a voz dela em tempo real. A chave fica só neste celular. Sem ela, usa a voz do celular.",
+            "ru": "С твоим ключом Fish Audio её ответы звучат её голосом в реальном времени. Ключ хранится только на этом телефоне. Без него используется голос телефона.",
+            "vi": "Với khóa Fish Audio của bạn, câu trả lời của cô ấy vang lên bằng giọng thật theo thời gian thực. Khóa chỉ lưu trên điện thoại này. Không có khóa thì dùng giọng điện thoại.",
+            "ja": "あなたのFish Audioキーがあれば、返事がリアルタイムで彼女の声になります。キーはこのスマホだけに保存されます。なければスマホの声を使います。",
+            "de": "Mit deinem Fish-Audio-Schlüssel sprechen ihre Antworten in Echtzeit mit ihrer Stimme. Der Schlüssel bleibt nur auf diesem Handy. Ohne ihn nimmt sie die Telefonstimme.",
+            "it": "Con la tua chiave di Fish Audio le sue risposte suonano con la sua voce in tempo reale. La chiave resta solo su questo telefono. Senza, usa la voce del telefono."
+          },
+          "say": {
+            "es": "Con tu clave de Fish Audio, sus respuestas suenan con su voz.",
+            "en": "With your Fish Audio key, her replies sound in her voice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "oidos",
+      "icon": "mic",
+      "color": "GREEN",
+      "time": 3,
+      "title": {
+        "es": "Oye Capri, manos libres",
+        "en": "Hey Capri, hands-free",
+        "fr": "« Hé Capri », mains libres",
+        "pt": "« Oi Capri », mãos livres",
+        "ru": "«Окей, Capri», без рук",
+        "vi": "«Ê Capri», rảnh tay",
+        "ja": "「ねえCapri」でハンズフリー",
+        "de": "«Hey Capri», freihändig",
+        "it": "«Ehi Capri», a mani libere"
+      },
+      "how": {
+        "es": "Ella te escucha sin que toques nada. Es opcional y se activa en Ajustes de voz.",
+        "en": "She listens without you touching anything. Optional, turned on in Voice settings.",
+        "fr": "Elle t'écoute sans que tu touches à rien. Facultatif, s'active dans les réglages de la voix.",
+        "pt": "Ela ouve sem você tocar em nada. Opcional, ativado nos Ajustes de voz.",
+        "ru": "Она слушает, а ты ничего не трогаешь. По желанию, включается в настройках голоса.",
+        "vi": "Cô ấy lắng nghe mà bạn không cần chạm gì. Tùy chọn, bật trong Cài đặt giọng nói.",
+        "ja": "触らなくても彼女が聞き取ります。任意で、音声設定から有効にします。",
+        "de": "Sie hört zu, ohne dass du etwas berührst. Optional, einschaltbar in den Spracheinstellungen.",
+        "it": "Ti ascolta senza che tocchi nulla. Facoltativo, si attiva nelle impostazioni voce."
+      },
+      "steps": [
+        {
+          "target": "settings:voice",
+          "pc": "settings:voice",
+          "go": "voice",
+          "title": {
+            "es": "Escucha pasiva",
+            "en": "Passive listening",
+            "fr": "Écoute passive",
+            "pt": "Escuta passiva",
+            "ru": "Пассивное прослушивание",
+            "vi": "Nghe thụ động",
+            "ja": "パッシブリスニング",
+            "de": "Passives Zuhören",
+            "it": "Ascolto passivo"
+          },
+          "text": {
+            "es": "En Ajustes de voz activa la «Escucha pasiva (Oye Capri)». Un modelo pequeño en tu teléfono escucha solo su nombre, sin pitidos.",
+            "en": "In Voice settings, turn on «Passive listening (Hey Capri)». A small model on your phone listens only for her name, with no beeps.",
+            "fr": "Dans les réglages de la voix, active « Écoute passive (Hé Capri) ». Un petit modèle sur ton téléphone n'écoute que son prénom, sans bip.",
+            "pt": "Nos Ajustes de voz, ative a «Escuta passiva (Oi Capri)». Um modelo pequeno no celular ouve só o nome dela, sem bipes.",
+            "ru": "В настройках голоса включи «Пассивное прослушивание («Окей, Capri»)». Маленькая модель на телефоне слышит только её имя, без сигналов.",
+            "vi": "Trong Cài đặt giọng nói, bật «Nghe thụ động («Ê Capri»)». Một mô hình nhỏ trên điện thoại chỉ nghe tên cô ấy, không có tiếng bíp.",
+            "ja": "音声設定で「パッシブリスニング（ねえCapri）」をオンにします。スマホ内の小さなモデルが彼女の名前だけを聞き、ピッ音はありません。",
+            "de": "Schalte in den Spracheinstellungen «Passives Zuhören (Hey Capri)» ein. Ein kleines Modell auf dem Handy hört nur ihren Namen, ohne Pieptöne.",
+            "it": "Nelle impostazioni voce attiva «Ascolto passivo (Ehi Capri)». Un piccolo modello sul telefono ascolta solo il suo nome, senza bip."
+          },
+          "say": {
+            "es": "Activa la escucha pasiva: solo escucha su nombre, «Oye Capri».",
+            "en": "Turn on passive listening: it only hears her name, «Hey Capri»."
+          }
+        },
+        {
+          "target": "settings:voice",
+          "pc": "settings:voice",
+          "go": "voice",
+          "title": {
+            "es": "Descarga el oído",
+            "en": "Download the ear",
+            "fr": "Télécharge l'oreille",
+            "pt": "Baixe o ouvido",
+            "ru": "Скачай слух",
+            "vi": "Tải thính giác",
+            "ja": "聞く機能をダウンロード",
+            "de": "Lade das Gehör herunter",
+            "it": "Scarica l'udito"
+          },
+          "text": {
+            "es": "La primera vez se baja un modelo de unos 40 MB, una vez por idioma. Se descarga con Wi-Fi, así que conviene conectarse antes.",
+            "en": "The first time, a model of about 40 MB downloads, once per language. It downloads over Wi-Fi, so connect to Wi-Fi first.",
+            "fr": "La première fois, un modèle d'environ 40 Mo se télécharge, une fois par langue. Il passe par le Wi-Fi, alors connecte-toi d'abord.",
+            "pt": "Na primeira vez, baixa um modelo de uns 40 MB, uma vez por idioma. O download é pelo Wi-Fi, então conecte-se antes.",
+            "ru": "При первом включении скачивается модель около 40 МБ, по одной на язык. Загрузка идёт по Wi-Fi, так что сначала подключись к нему.",
+            "vi": "Lần đầu, một mô hình khoảng 40 MB sẽ được tải, mỗi ngôn ngữ một lần. Tải qua Wi-Fi, nên hãy kết nối Wi-Fi trước.",
+            "ja": "初回は約40 MBのモデルを言語ごとに1回ダウンロードします。Wi-Fiで取得するので、先に接続しておくと安心です。",
+            "de": "Beim ersten Mal lädt ein Modell von etwa 40 MB, einmal pro Sprache. Der Download läuft über WLAN, also vorher verbinden.",
+            "it": "La prima volta scarica un modello da circa 40 MB, una volta per lingua. Il download va via Wi-Fi, quindi collegati prima."
+          },
+          "say": {
+            "es": "El oído se baja una vez por idioma, unos 40 MB, con Wi-Fi.",
+            "en": "The ear downloads once per language, about 40 MB, over Wi-Fi."
+          }
+        },
+        {
+          "target": "settings:voice",
+          "pc": "settings:voice",
+          "go": "voice",
+          "title": {
+            "es": "Pruébalo",
+            "en": "Try it",
+            "fr": "Essaie",
+            "pt": "Experimente",
+            "ru": "Попробуй",
+            "vi": "Thử đi",
+            "ja": "試してみる",
+            "de": "Probier es aus",
+            "it": "Provalo"
+          },
+          "text": {
+            "es": "Di «Oye Capri» y luego lo que quieras, como «qué hora es». Si no te oye, revisa que el micrófono tenga permiso en Permisos.",
+            "en": "Say «Hey Capri» and then anything, like «what time is it». If she does not hear you, check the microphone permission under Permissions.",
+            "fr": "Dis « Hé Capri » puis ce que tu veux, comme « quelle heure est-il ». Si elle ne t'entend pas, vérifie l'autorisation du micro dans Autorisations.",
+            "pt": "Diga «Oi Capri» e depois o que quiser, como «que horas são». Se ela não ouvir, confira a permissão do microfone em Permissões.",
+            "ru": "Скажи «Окей, Capri», а потом что угодно, например «который час». Если не слышит, проверь разрешение на микрофон в разделе «Разрешения».",
+            "vi": "Nói «Ê Capri» rồi nói điều bạn muốn, như «mấy giờ rồi». Nếu cô ấy không nghe, hãy kiểm tra quyền micro trong Quyền.",
+            "ja": "「ねえCapri」と言ってから、「今何時？」など好きなことを話してみてください。聞こえなければ、許可のマイク権限を確認してください。",
+            "de": "Sag «Hey Capri» und dann was du willst, z. B. «wie spät ist es». Hört sie dich nicht, prüfe die Mikrofon-Berechtigung unter Berechtigungen.",
+            "it": "Di «Ehi Capri» e poi quello che vuoi, come «che ore sono». Se non ti sente, controlla il permesso del microfono in Permessi."
+          },
+          "say": {
+            "es": "Di «Oye Capri» y luego lo que quieras. Ella te contesta.",
+            "en": "Say «Hey Capri» and then anything. She will answer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "permisos",
+      "icon": "shield",
+      "color": "GREEN",
+      "time": 3,
+      "platforms": [
+        "android"
+      ],
+      "title": {
+        "es": "Dale permisos",
+        "en": "Give permissions",
+        "fr": "Autorisations",
+        "pt": "Permissões",
+        "ru": "Разрешения",
+        "vi": "Quyền truy cập",
+        "ja": "許可",
+        "de": "Berechtigungen",
+        "it": "Permessi"
+      },
+      "how": {
+        "es": "Qué puede hacer en tu teléfono, qué es obligatorio y qué no.",
+        "en": "What she can do on your phone, what is required and what is not.",
+        "fr": "Ce qu'elle peut faire sur ton téléphone, ce qui est obligatoire et ce qui ne l'est pas.",
+        "pt": "O que ela pode fazer no celular, o que é obrigatório e o que não é.",
+        "ru": "Что она может делать на телефоне, что обязательно, а что нет.",
+        "vi": "Cô ấy có thể làm gì trên điện thoại, cái nào bắt buộc và cái nào không.",
+        "ja": "スマホで何ができるか、何が必須で何が任意か。",
+        "de": "Was sie auf deinem Handy darf, was Pflicht ist und was nicht.",
+        "it": "Cosa può fare sul telefono, cosa è obbligatorio e cosa no."
+      },
+      "steps": [
+        {
+          "target": "settings:perms",
+          "pc": "skip",
+          "go": "perms",
+          "title": {
+            "es": "Los dos necesarios",
+            "en": "The two required ones",
+            "fr": "Les deux obligatoires",
+            "pt": "As duas obrigatórias",
+            "ru": "Два обязательных",
+            "vi": "Hai quyền bắt buộc",
+            "ja": "必須の2つ",
+            "de": "Die zwei Pflichtfelder",
+            "it": "Le due obbligatorie"
+          },
+          "text": {
+            "es": "Mostrarse sobre otras apps le deja aparecer encima de todo. Su notificación fija es su panel: menú, guardarla y salir.",
+            "en": "Showing over other apps lets her appear on top of everything. Her pinned notification is her panel: menu, put away and quit.",
+            "fr": "S'afficher sur les autres applis lui permet d'apparaître par-dessus tout. Sa notification fixe est son panneau : menu, la ranger et quitter.",
+            "pt": "Aparecer sobre outros apps deixa ela ficar por cima de tudo. A notificação fixa é o painel dela: menu, guardar e sair.",
+            "ru": "Показ поверх других приложений позволяет ей быть над всем. Её закреплённое уведомление — панель: меню, убрать и выйти.",
+            "vi": "Hiện trên các ứng dụng khác giúp cô ấy nằm trên mọi thứ. Thông báo cố định là bảng điều khiển: menu, cất đi và thoát.",
+            "ja": "他のアプリの上に表示すると、彼女はすべての上に出られます。固定通知は彼女のパネルで、メニュー、しまう、終了があります。",
+            "de": "Über anderen Apps anzeigen lässt sie über allem erscheinen. Ihre feste Benachrichtigung ist ihr Panel: Menü, weglegen und beenden.",
+            "it": "Mostrarsi sopra altre app le fa stare sopra a tutto. La sua notifica fissa è il suo pannello: menu, mettila da parte ed esci."
+          },
+          "say": {
+            "es": "Solo dos permisos son necesarios: mostrarse encima y su notificación.",
+            "en": "Only two permissions are required: showing on top and her notification."
+          }
+        },
+        {
+          "target": "settings:perms",
+          "pc": "skip",
+          "go": "perms",
+          "title": {
+            "es": "Los opcionales",
+            "en": "The optional ones",
+            "fr": "Les facultatifs",
+            "pt": "Os opcionais",
+            "ru": "Необязательные",
+            "vi": "Các quyền tùy chọn",
+            "ja": "任意の許可",
+            "de": "Die optionalen",
+            "it": "I facoltativi"
+          },
+          "text": {
+            "es": "Micrófono, para oírte decir «Capri». Ver tus notificaciones, para subirte a tu música. Tus contactos, para «Capri, llama a mamá». Cada uno se quita cuando quieras.",
+            "en": "Microphone, so she hears you say «Capri». See your notifications, to ride on your music. Contacts, for «Capri, call mom». Each one can be removed anytime.",
+            "fr": "Micro, pour t'entendre dire « Capri ». Voir tes notifications, pour rester sur ta musique. Contacts, pour « Capri, appelle maman ». Tu peux retirer chacun à tout moment.",
+            "pt": "Microfone, para ouvi-la quando você disser «Capri». Ver suas notificações, para ficar sobre sua música. Contatos, para «Capri, liga para a mamãe». Cada um pode ser retirado quando quiser.",
+            "ru": "Микрофон, чтобы слышать «Capri». Уведомления, чтобы быть рядом с музыкой. Контакты, для «Capri, позвони маме». Каждое можно отключить в любой момент.",
+            "vi": "Micro, để cô ấy nghe khi bạn nói «Capri». Xem thông báo, để đi cùng nhạc của bạn. Danh bạ, cho «Capri, gọi mẹ». Quyền nào cũng có thể tắt bất cứ lúc nào.",
+            "ja": "マイクは「Capri」と言ったときに聞くため。通知を見る権限は音楽の操作のため。連絡先は「Capri、ママに電話」のため。どれもいつでも取り消せます。",
+            "de": "Mikrofon, damit sie dich «Capri» sagen hört. Benachrichtigungen lesen, für deine Musik. Kontakte, für «Capri, ruf Mama an». Jede lässt sich jederzeit entziehen.",
+            "it": "Microfono, per sentirti dire «Capri». Vedere le notifiche, per la tua musica. Contatti, per «Capri, chiama mamma». Ognuno si può togliere quando vuoi."
+          },
+          "say": {
+            "es": "Micrófono, notificaciones y contactos son opcionales: tú decides.",
+            "en": "Microphone, notifications and contacts are optional: you decide."
+          }
+        },
+        {
+          "target": "settings:perms",
+          "pc": "skip",
+          "go": "perms",
+          "title": {
+            "es": "Si tu banco se queja",
+            "en": "If your bank complains",
+            "fr": "Si ta banque se plaint",
+            "pt": "Se seu banco reclamar",
+            "ru": "Если банк жалуется",
+            "vi": "Nếu ngân hàng phàn nàn",
+            "ja": "銀行アプリが文句を言ったら",
+            "de": "Wenn deine Bank meckert",
+            "it": "Se la tua banca si lamenta"
+          },
+          "text": {
+            "es": "Algunas apps de banco, como Nu, bloquean si otra app se muestra encima o ve notificaciones. Quita «Ver tus notificaciones» antes de abrirla. Yo no leo nada de tu banco.",
+            "en": "Some bank apps, like Nu, block access when another app is shown on top or can see notifications. Remove the notifications permission before opening it. I never read anything from your bank.",
+            "fr": "Certaines applis bancaires, comme Nu, bloquent si une autre appli s'affiche par-dessus ou voit les notifications. Retire l'autorisation des notifications avant de l'ouvrir. Je ne lis rien de ta banque.",
+            "pt": "Alguns apps de banco, como o Nu, bloqueiam se outro app aparece por cima ou vê notificações. Tire a permissão de notificações antes de abrir. Eu não leio nada do seu banco.",
+            "ru": "Некоторые банковские приложения, например Nu, блокируются, если поверх показывается другое приложение или оно видит уведомления. Отключи доступ к уведомлениям перед открытием. Я ничего из банка не читаю.",
+            "vi": "Một số ứng dụng ngân hàng, như Nu, chặn nếu có app khác hiện trên cùng hoặc xem được thông báo. Hãy tắt quyền xem thông báo trước khi mở. Tôi không đọc gì từ ngân hàng của bạn.",
+            "ja": "Nuなど一部の銀行アプリは、別のアプリが上に表示されていたり通知を見られたりすると止まります。開く前に通知の閲覧許可を外してください。銀行の内容は一切読みません。",
+            "de": "Manche Banking-Apps, etwa Nu, blockieren, wenn eine andere App darüber liegt oder Benachrichtigungen sieht. Entziehe vor dem Öffnen die Benachrichtigungs-Berechtigung. Ich lese nichts von deiner Bank.",
+            "it": "Alcune app bancarie, come Nu, si bloccano se un'altra app è sopra o vede le notifiche. Togli il permesso notifiche prima di aprirla. Non leggo nulla della tua banca."
+          },
+          "say": {
+            "es": "Si tu banco se queja, quita «Ver tus notificaciones» antes de abrirlo.",
+            "en": "If your bank complains, remove «See your notifications» before opening it."
+          }
+        },
+        {
+          "target": "settings:perms",
+          "pc": "skip",
+          "go": "perms",
+          "title": {
+            "es": "La batería",
+            "en": "Battery",
+            "fr": "La batterie",
+            "pt": "A bateria",
+            "ru": "Батарея",
+            "vi": "Pin",
+            "ja": "バッテリー",
+            "de": "Akku",
+            "it": "Batteria"
+          },
+          "text": {
+            "es": "En algunos teléfonos, como Huawei, hay un botón para quitarle a Capri la restricción de batería. Así sigue activa en segundo plano.",
+            "en": "On some phones, like Huawei, there is a button to lift the battery restriction on Capri. That keeps her active in the background.",
+            "fr": "Sur certains téléphones, comme Huawei, un bouton permet de lever la restriction de batterie pour Capri. Elle reste active en arrière-plan.",
+            "pt": "Em alguns celulares, como Huawei, há um botão para tirar a restrição de bateria da Capri. Assim ela continua ativa em segundo plano.",
+            "ru": "На некоторых телефонах, например Huawei, есть кнопка, чтобы снять ограничение батареи для Capri. Так она работает в фоне.",
+            "vi": "Trên một số điện thoại, như Huawei, có nút để gỡ hạn chế pin cho Capri. Nhờ vậy cô ấy vẫn chạy ở nền.",
+            "ja": "Huaweiなど一部のスマホには、Capriのバッテリー制限を外すボタンがあります。バックグラウンドでも動き続けます。",
+            "de": "Bei manchen Handys, etwa Huawei, gibt es einen Knopf, um Capri die Akku-Beschränkung zu nehmen. So bleibt sie im Hintergrund aktiv.",
+            "it": "Su alcuni telefoni, come Huawei, c'è un pulsante per togliere a Capri la limitazione della batteria. Così resta attiva in background."
+          },
+          "say": {
+            "es": "Si tienes Huawei, quítale a Capri la restricción de batería.",
+            "en": "If you have a Huawei, lift Capri's battery restriction."
+          }
+        }
+      ]
+    },
+    {
+      "id": "musica",
+      "icon": "music",
+      "color": "CYAN",
+      "time": 2,
+      "title": {
+        "es": "Conecta tu música",
+        "en": "Connect your music",
+        "fr": "Connecte ta musique",
+        "pt": "Conecte sua música",
+        "ru": "Подключи музыку",
+        "vi": "Kết nối nhạc của bạn",
+        "ja": "音楽を接続する",
+        "de": "Verbinde deine Musik",
+        "it": "Collega la tua musica"
+      },
+      "how": {
+        "es": "Elige tu app de música y pídele canciones con tu voz.",
+        "en": "Pick your music app and ask for songs by voice.",
+        "fr": "Choisis ton appli de musique et demande-lui des chansons à la voix.",
+        "pt": "Escolha seu app de música e peça músicas por voz.",
+        "ru": "Выбери музыкальное приложение и проси песни голосом.",
+        "vi": "Chọn ứng dụng nhạc và yêu cầu bài hát bằng giọng nói.",
+        "ja": "音楽アプリを選んで、声で曲をリクエストします。",
+        "de": "Wähle deine Musik-App und bitte per Stimme um Lieder.",
+        "it": "Scegli la tua app musicale e chiedi canzoni a voce."
+      },
+      "steps": [
+        {
+          "target": "settings:player",
+          "pc": "skip",
+          "go": "player",
+          "title": {
+            "es": "Elige tu app de música",
+            "en": "Pick your music app",
+            "fr": "Choisis ton appli de musique",
+            "pt": "Escolha seu app de música",
+            "ru": "Выбери музыкальное приложение",
+            "vi": "Chọn ứng dụng nhạc",
+            "ja": "音楽アプリを選ぶ",
+            "de": "Wähle deine Musik-App",
+            "it": "Scegli la tua app musicale"
+          },
+          "text": {
+            "es": "En Reproductor conecta Spotify y elige cómo suena la música. YouTube Music y Apple Music también funcionan; si no están instalados, se abre en la web.",
+            "en": "In Player, connect Spotify and choose how the music sounds. YouTube Music and Apple Music work too; if they are not installed, it opens in the web.",
+            "fr": "Dans Lecteur, connecte Spotify et choisis le son de la musique. YouTube Music et Apple Music marchent aussi ; sinon, ça s'ouvre sur le web.",
+            "pt": "Em Reprodutor, conecte o Spotify e escolha como a música soa. YouTube Music e Apple Music também funcionam; se não estiverem instalados, abre na web.",
+            "ru": "В разделе «Проигрыватель» подключи Spotify и выбери звучание. YouTube Music и Apple Music тоже работают; если их нет, откроется сайт.",
+            "vi": "Trong Trình phát, kết nối Spotify và chọn cách phát nhạc. YouTube Music và Apple Music cũng được; nếu chưa cài, sẽ mở trên web.",
+            "ja": "プレーヤーでSpotifyを接続し、音の出し方を選びます。YouTube MusicとApple Musicも使えます。未インストールならウェブで開きます。",
+            "de": "Verbinde im Player Spotify und wähle den Klang. YouTube Music und Apple Music funktionieren auch; ist die App nicht installiert, öffnet sich die Webseite.",
+            "it": "In Player collega Spotify e scegli come suona la musica. Vanno bene anche YouTube Music e Apple Music; se non sono installate, si apre il web."
+          },
+          "say": {
+            "es": "Conecta Spotify en Reproductor y elige cómo suena la música.",
+            "en": "Connect Spotify in Player and choose how the music sounds."
+          }
+        },
+        {
+          "target": "tab:music",
+          "pc": "tab:music",
+          "title": {
+            "es": "Pídele música",
+            "en": "Ask her for music",
+            "fr": "Demande-lui de la musique",
+            "pt": "Peça música a ela",
+            "ru": "Попроси музыку",
+            "vi": "Nhờ cô ấy bật nhạc",
+            "ja": "曲をリクエスト",
+            "de": "Bitte sie um Musik",
+            "it": "Chiedile musica"
+          },
+          "text": {
+            "es": "En Ocio está la música. Y por voz puedes decir «Capri, abre Spotify» o «Capri, siguiente canción».",
+            "en": "Music lives in Ocio. By voice you can say «Capri, open Spotify» or «Capri, next song».",
+            "fr": "La musique est dans Ocio. À la voix, dis « Capri, ouvre Spotify » ou « Capri, chanson suivante ».",
+            "pt": "A música fica em Ocio. Por voz, diga «Capri, abre o Spotify» ou «Capri, próxima música».",
+            "ru": "Музыка находится в «Ocio». Голосом можно сказать «Capri, открой Spotify» или «Capri, следующая песня».",
+            "vi": "Nhạc nằm trong Ocio. Bằng giọng nói, bạn có thể nói «Capri, mở Spotify» hoặc «Capri, bài tiếp theo».",
+            "ja": "音楽はOcioにあります。声で「Capri、Spotifyを開いて」や「Capri、次の曲」と言えます。",
+            "de": "Musik findest du unter Ocio. Per Stimme sagst du «Capri, öffne Spotify» oder «Capri, nächster Song».",
+            "it": "La musica sta in Ocio. A voce puoi dire «Capri, apri Spotify» o «Capri, prossima canzone»."
+          },
+          "say": {
+            "es": "Pídele música: «Capri, abre Spotify» o «siguiente canción».",
+            "en": "Ask her for music: «Capri, open Spotify» or «next song»."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuenta",
+      "icon": "person",
+      "color": "YELLOW",
+      "time": 4,
+      "title": {
+        "es": "Cuenta y copia",
+        "en": "Account and backup",
+        "fr": "Compte et sauvegarde",
+        "pt": "Conta e cópia",
+        "ru": "Аккаунт и копия",
+        "vi": "Tài khoản và sao lưu",
+        "ja": "アカウントとバックアップ",
+        "de": "Konto und Sicherung",
+        "it": "Account e copia"
+      },
+      "how": {
+        "es": "Qué se guarda, cómo entrar y cómo proteger tu copia.",
+        "en": "What is saved, how to sign in and how to protect your copy.",
+        "fr": "Ce qui est sauvegardé, comment te connecter et protéger ta copie.",
+        "pt": "O que é salvo, como entrar e como proteger sua cópia.",
+        "ru": "Что сохраняется, как войти и как защитить копию.",
+        "vi": "Những gì được lưu, cách đăng nhập và bảo vệ bản sao.",
+        "ja": "保存される内容、ログイン方法、コピーの守り方。",
+        "de": "Was gespeichert wird, wie du dich anmeldest und wie du die Kopie schützt.",
+        "it": "Cosa viene salvato, come accedere e come proteggere la copia."
+      },
+      "steps": [
+        {
+          "target": "settings:personal",
+          "pc": "settings:you",
+          "go": "personal",
+          "title": {
+            "es": "Entra",
+            "en": "Sign in",
+            "fr": "Connexion",
+            "pt": "Entrar",
+            "ru": "Вход",
+            "vi": "Đăng nhập",
+            "ja": "ログイン",
+            "de": "Anmelden",
+            "it": "Accedi"
+          },
+          "text": {
+            "es": "Entra para guardar tu copia en la nube. Al reinstalar o usar un teléfono nuevo, te sigue recordando.",
+            "en": "Sign in to save your copy in the cloud. When you reinstall or use a new phone, she still remembers you.",
+            "fr": "Connecte-toi pour sauvegarder ta copie dans le cloud. En réinstallant ou sur un nouveau téléphone, elle se souvient encore de toi.",
+            "pt": "Entre para salvar sua cópia na nuvem. Ao reinstalar ou usar um celular novo, ela continua lembrando de você.",
+            "ru": "Войди, чтобы сохранить копию в облаке. При переустановке или на новом телефоне она по-прежнему тебя помнит.",
+            "vi": "Đăng nhập để lưu bản sao lên đám mây. Khi cài lại hoặc dùng điện thoại mới, cô ấy vẫn nhớ bạn.",
+            "ja": "ログインすると、コピーをクラウドに保存できます。再インストールや新しいスマホでも、彼女はあなたを覚えています。",
+            "de": "Melde dich an, um deine Kopie in der Cloud zu speichern. Nach einer Neuinstallation oder auf einem neuen Handy erinnert sie sich weiter an dich.",
+            "it": "Accedi per salvare la tua copia nel cloud. Reinstallando o su un telefono nuovo, ti ricorda ancora."
+          },
+          "say": {
+            "es": "Entra para guardar tu copia en la nube.",
+            "en": "Sign in to save your copy in the cloud."
+          }
+        },
+        {
+          "target": "settings:personal",
+          "pc": "settings:you",
+          "go": "personal",
+          "title": {
+            "es": "Qué se guarda",
+            "en": "What is saved",
+            "fr": "Ce qui est sauvegardé",
+            "pt": "O que é salvo",
+            "ru": "Что сохраняется",
+            "vi": "Những gì được lưu",
+            "ja": "保存される内容",
+            "de": "Was gespeichert wird",
+            "it": "Cosa viene salvato"
+          },
+          "text": {
+            "es": "Se guardan lo que recuerda de ti, tus ajustes, tus clases y tu chat. Tus claves de IA nunca salen de este teléfono.",
+            "en": "What she remembers about you, your settings, classes and chat are saved. Your AI keys never leave this phone.",
+            "fr": "Ce qu'elle retient de toi, tes réglages, tes cours et ton chat sont sauvegardés. Tes clés d'IA ne quittent jamais ce téléphone.",
+            "pt": "O que ela lembra de você, seus ajustes, aulas e chat são salvos. Suas chaves de IA nunca saem deste celular.",
+            "ru": "Сохраняется то, что она помнит о тебе, настройки, занятия и чат. Твои ключи ИИ никогда не покидают этот телефон.",
+            "vi": "Những gì cô ấy nhớ về bạn, cài đặt, lớp học và chat được lưu. Khóa AI của bạn không bao giờ rời khỏi điện thoại này.",
+            "ja": "彼女があなたについて覚えたこと、設定、クラス、チャットが保存されます。AIのキーがこのスマホの外に出ることはありません。",
+            "de": "Gespeichert werden, was sie sich über dich merkt, deine Einstellungen, Kurse und dein Chat. Deine KI-Schlüssel verlassen dieses Handy nie.",
+            "it": "Si salvano ciò che ricorda di te, le impostazioni, le lezioni e la chat. Le tue chiavi IA non lasciano mai questo telefono."
+          },
+          "say": {
+            "es": "Tus claves de IA nunca salen de este teléfono.",
+            "en": "Your AI keys never leave this phone."
+          }
+        },
+        {
+          "target": "settings:personal",
+          "pc": "settings:you",
+          "go": "personal",
+          "title": {
+            "es": "Cuenta privada",
+            "en": "Private account",
+            "fr": "Compte privé",
+            "pt": "Conta privada",
+            "ru": "Приватный аккаунт",
+            "vi": "Tài khoản riêng tư",
+            "ja": "プライベートアカウント",
+            "de": "Privates Konto",
+            "it": "Account privato"
+          },
+          "text": {
+            "es": "Opcional: la cuenta privada cifra tu copia en la nube con un secreto que solo tú conoces. Si lo pierdes, la copia no se puede abrir: guárdalo bien.",
+            "en": "Optional: a private account encrypts your cloud copy with a secret only you know. If you lose it, the copy cannot be opened, so keep it safe.",
+            "fr": "Facultatif : le compte privé chiffre ta copie dans le cloud avec un secret que toi seul connais. Si tu le perds, la copie reste illisible : garde-le bien.",
+            "pt": "Opcional: a conta privada cifra sua cópia na nuvem com um segredo só seu. Se perdê-lo, a cópia não abre: guarde bem.",
+            "ru": "По желанию: приватный аккаунт шифрует копию в облаке секретом, который знаешь только ты. Если его потерять, копию не открыть, так что храни его надёжно.",
+            "vi": "Tùy chọn: tài khoản riêng tư mã hóa bản sao trên đám mây bằng một bí mật chỉ bạn biết. Nếu mất bí mật, không thể mở bản sao, hãy giữ cẩn thận.",
+            "ja": "任意です。プライベートアカウントは、あなただけが知る秘密の言葉でクラウドのコピーを暗号化します。失くすとコピーは開けないので、大切に保管してください。",
+            "de": "Optional: Das private Konto verschlüsselt deine Cloud-Kopie mit einem Geheimnis, das nur du kennst. Verlierst du es, lässt sich die Kopie nicht öffnen. Bewahre es gut auf.",
+            "it": "Facoltativo: l'account privato cifra la copia nel cloud con un segreto che conosci solo tu. Se lo perdi, la copia non si apre: conservalo bene."
+          },
+          "say": {
+            "es": "La cuenta privada cifra tu copia: guarda bien tu secreto.",
+            "en": "A private account encrypts your copy: keep your secret safe."
+          }
+        },
+        {
+          "target": "settings:personal",
+          "pc": "settings:you",
+          "go": "personal",
+          "title": {
+            "es": "Bloqueo con huella o PIN",
+            "en": "Lock with fingerprint or PIN",
+            "fr": "Verrouillage par empreinte ou PIN",
+            "pt": "Bloqueio com digital ou PIN",
+            "ru": "Блокировка отпечатком или PIN",
+            "vi": "Khóa bằng vân tay hoặc PIN",
+            "ja": "指紋かPINでロック",
+            "de": "Sperre mit Fingerabdruck oder PIN",
+            "it": "Blocco con impronta o PIN"
+          },
+          "text": {
+            "es": "Opcional: tu chat, tus gastos y tus claves piden tu huella, tu cara o el PIN del teléfono. Hace falta un PIN, patrón o huella puestos.",
+            "en": "Optional: your chat, expenses and keys ask for your fingerprint, face or phone PIN. You need a PIN, pattern or fingerprint set on your phone.",
+            "fr": "Facultatif : ton chat, tes dépenses et tes clés demandent ton empreinte, ton visage ou le PIN du téléphone. Il faut un PIN, un schéma ou une empreinte activés.",
+            "pt": "Opcional: seu chat, gastos e chaves pedem digital, rosto ou PIN do celular. É preciso ter PIN, padrão ou digital configurados.",
+            "ru": "По желанию: чат, расходы и ключи запрашивают отпечаток, лицо или PIN телефона. Нужен PIN, графический ключ или отпечаток на телефоне.",
+            "vi": "Tùy chọn: chat, chi tiêu và khóa của bạn sẽ yêu cầu vân tay, khuôn mặt hoặc PIN điện thoại. Cần đặt sẵn PIN, hình mở khóa hoặc vân tay.",
+            "ja": "任意です。チャット、支出、キーは指紋、顔、またはスマホのPINを求めます。スマホにPIN、パターン、指紋の設定が必要です。",
+            "de": "Optional: Chat, Ausgaben und Schlüssel fragen nach Fingerabdruck, Gesicht oder PIN des Handys. Dafür muss auf dem Handy ein PIN, Muster oder Fingerabdruck eingerichtet sein.",
+            "it": "Facoltativo: chat, spese e chiavi chiedono impronta, volto o PIN del telefono. Serve un PIN, sagoma o impronta impostati sul telefono."
+          },
+          "say": {
+            "es": "Bloquea tu chat, tus gastos y tus claves con huella o PIN.",
+            "en": "Lock your chat, expenses and keys with fingerprint or PIN."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pantalla",
+      "icon": "eye",
+      "color": "RED",
+      "time": 5,
+      "title": {
+        "es": "Su aspecto y sus modos",
+        "en": "Her look and modes",
+        "fr": "Son look et ses modes",
+        "pt": "O visual e os modos dela",
+        "ru": "Её внешность и режимы",
+        "vi": "Diện mạo và chế độ của cô ấy",
+        "ja": "彼女の見た目とモード",
+        "de": "Ihr Look und ihre Modi",
+        "it": "Il suo aspetto e le sue modalità"
+      },
+      "how": {
+        "es": "Cómo se ve, cuánto ocupa tu pantalla y cuándo se hace a un lado.",
+        "en": "How she looks, how much of your screen she takes and when she steps aside.",
+        "fr": "Comment elle est, combien elle prend de ton écran et quand elle s'efface.",
+        "pt": "Como ela fica, quanto ocupa sua tela e quando sai de lado.",
+        "ru": "Как она выглядит, сколько занимает экрана и когда отходит в сторону.",
+        "vi": "Cô ấy trông thế nào, chiếm bao nhiêu màn hình và khi nào thì lùi ra.",
+        "ja": "見た目、画面をどれくらい使うか、いつ脇に下がるか。",
+        "de": "Wie sie aussieht, wie viel Platz sie auf dem Bildschirm nimmt und wann sie zur Seite tritt.",
+        "it": "Come si presenta, quanto occupa lo schermo e quando si fa da parte."
+      },
+      "steps": [
+        {
+          "target": "tab:style",
+          "pc": "tab:style",
+          "title": {
+            "es": "Su ropa",
+            "en": "Her clothes",
+            "fr": "Ses vêtements",
+            "pt": "A roupa dela",
+            "ru": "Её одежда",
+            "vi": "Quần áo của cô ấy",
+            "ja": "彼女の服",
+            "de": "Ihre Kleidung",
+            "it": "I suoi vestiti"
+          },
+          "text": {
+            "es": "En Mi Capri cambias su ropa y pruebas sus skins. También hay una tienda de la comunidad con más estilos.",
+            "en": "In Mi Capri you change her clothes and try her skins. There is also a community store with more styles.",
+            "fr": "Dans Mi Capri, tu changes ses vêtements et testes ses skins. Il y a aussi une boutique communautaire pour plus de styles.",
+            "pt": "Em Mi Capri você troca a roupa dela e testa as skins. Também há uma loja da comunidade com mais estilos.",
+            "ru": "В «Mi Capri» меняй её одежду и пробуй скины. Есть также магазин сообщества с новыми стилями.",
+            "vi": "Trong Mi Capri, bạn đổi quần áo và thử skin của cô ấy. Còn có cửa hàng cộng đồng với nhiều kiểu hơn.",
+            "ja": "Mi Capriでは服を変えたり、スキンを試したりできます。コミュニティストアには他のスタイルもあります。",
+            "de": "In Mi Capri wechselst du ihre Kleidung und probierst Skins aus. Außerdem gibt es einen Community-Store mit mehr Stilen.",
+            "it": "In Mi Capri cambi i suoi vestiti e provi le sue skin. C'è anche un negozio della comunità con più stili."
+          },
+          "say": {
+            "es": "En Mi Capri cambias su ropa y pruebas sus skins.",
+            "en": "In Mi Capri you change her clothes and try her skins."
+          }
+        },
+        {
+          "target": "settings:her",
+          "pc": "settings:setscreen",
+          "go": "her",
+          "title": {
+            "es": "Su tamaño",
+            "en": "Her size",
+            "fr": "Sa taille",
+            "pt": "O tamanho dela",
+            "ru": "Её размер",
+            "vi": "Kích thước của cô ấy",
+            "ja": "彼女のサイズ",
+            "de": "Ihre Größe",
+            "it": "La sua dimensione"
+          },
+          "text": {
+            "es": "En Capri en tu pantalla eliges su tamaño y cómo se mueve. Con el modo ícono queda solo su máscara, para que te estorbe menos.",
+            "en": "In Capri on your screen you choose her size and how she moves. Icon mode leaves only her mask, so she gets in your way less.",
+            "fr": "Dans Capri à l'écran, tu choisis sa taille et sa façon de bouger. Le mode icône ne garde que son masque, pour te gêner moins.",
+            "pt": "Em Capri na sua tela você escolhe o tamanho dela e como ela se move. O modo ícone deixa só a máscara, para atrapalhar menos.",
+            "ru": "В разделе «Capri на экране» выбери её размер и движение. Режим значка оставляет только маску, чтобы не мешать.",
+            "vi": "Trong Capri trên màn hình, bạn chọn kích thước và cách cô ấy di chuyển. Chế độ biểu tượng chỉ giữ mặt nạ, đỡ vướng hơn.",
+            "ja": "「画面のCapri」で大きさと動き方を選びます。アイコンモードではマスクだけが残り、邪魔になりにくくなります。",
+            "de": "Unter Capri auf dem Bildschirm wählst du Größe und Bewegung. Der Symbolmodus zeigt nur ihre Maske und stört weniger.",
+            "it": "In Capri sullo schermo scegli la sua dimensione e come si muove. La modalità icona lascia solo la maschera, così dà meno fastidio."
+          },
+          "say": {
+            "es": "Elige su tamaño y cómo se mueve en Capri en tu pantalla.",
+            "en": "Choose her size and how she moves in Capri on your screen."
+          }
+        },
+        {
+          "target": "settings:her",
+          "pc": "settings:setscreen",
+          "go": "her",
+          "title": {
+            "es": "Modo fantasma",
+            "en": "Ghost mode",
+            "fr": "Mode fantôme",
+            "pt": "Modo fantasma",
+            "ru": "Режим призрака",
+            "vi": "Chế độ ma",
+            "ja": "ゴーストモード",
+            "de": "Geistermodus",
+            "it": "Modalità fantasma"
+          },
+          "text": {
+            "es": "En modo fantasma se queda en tu pantalla, pero tus toques la atraviesan y llegan a tus apps. Para esconderla por voz, di «Capri, escóndete».",
+            "en": "In ghost mode she stays on your screen, but your taps pass through her to your apps. To hide her by voice, say «Capri, hide».",
+            "fr": "En mode fantôme, elle reste à l'écran, mais tes touches la traversent et atteignent tes applis. Pour la cacher à la voix, dis « Capri, cache-toi ».",
+            "pt": "No modo fantasma ela fica na tela, mas seus toques a atravessam e chegam aos seus apps. Para escondê-la por voz, diga «Capri, esconda-se».",
+            "ru": "В режиме призрака она остаётся на экране, но касания проходят сквозь неё к приложениям. Чтобы спрятать голосом, скажи «Capri, спрячься».",
+            "vi": "Ở chế độ ma, cô ấy vẫn nằm trên màn hình nhưng chạm sẽ xuyên qua tới ứng dụng. Để ẩn bằng giọng nói, nói «Capri, trốn đi».",
+            "ja": "ゴーストモードでは画面に残りますが、タップは彼女を通り抜けてアプリに届きます。声で隠すには「Capri、隠れて」と言います。",
+            "de": "Im Geistermodus bleibt sie auf dem Bildschirm, aber deine Taps gehen durch sie hindurch zu den Apps. Zum Verstecken per Stimme sag «Capri, versteck dich».",
+            "it": "In modalità fantasma resta sullo schermo, ma i tuoi tocchi la attraversano e arrivano alle app. Per nasconderla a voce di' «Capri, nascondati»."
+          },
+          "say": {
+            "es": "Con el modo fantasma, tus toques pasan a través de ella.",
+            "en": "With ghost mode, your taps pass right through her."
+          }
+        },
+        {
+          "target": "tab:funcs",
+          "pc": "tab:funcs",
+          "title": {
+            "es": "Sueño, zen y escáner",
+            "en": "Sleep, zen and scanner",
+            "fr": "Sommeil, zen et scanner",
+            "pt": "Sono, zen e scanner",
+            "ru": "Сон, дзен и сканер",
+            "vi": "Ngủ, thiền và máy quét",
+            "ja": "おやすみ・禅・スキャナー",
+            "de": "Schlaf, Zen und Scanner",
+            "it": "Sonno, zen e scanner"
+          },
+          "text": {
+            "es": "En Funciones están el modo sueño, el zen para concentrarte y el escáner de seguridad, que revisa tus apps sin pedir permisos peligrosos.",
+            "en": "In Functions you have sleep mode, zen to focus, and the security scanner, which checks your apps without asking for dangerous permissions.",
+            "fr": "Dans Fonctions : le mode sommeil, le zen pour te concentrer et le scanner de sécurité, qui vérifie tes applis sans demander de permissions dangereuses.",
+            "pt": "Em Funções ficam o modo sono, o zen para se concentrar e o scanner de segurança, que revisa seus apps sem pedir permissões perigosas.",
+            "ru": "В «Функциях» есть режим сна, дзен для концентрации и сканер безопасности: он проверяет приложения без опасных разрешений.",
+            "vi": "Trong Tính năng có chế độ ngủ, thiền để tập trung và máy quét bảo mật, kiểm tra ứng dụng mà không xin quyền nguy hiểm.",
+            "ja": "「機能」にはおやすみモード、集中のための禅、セキュリティスキャナーがあります。スキャナーは危険な許可を求めずにアプリを確認します。",
+            "de": "Unter Funktionen gibt es den Schlafmodus, Zen zum Konzentrieren und den Sicherheitsscanner, der Apps ohne gefährliche Berechtigungen prüft.",
+            "it": "In Funzioni ci sono la modalità sonno, lo zen per concentrarti e lo scanner di sicurezza, che controlla le app senza chiedere permessi pericolosi."
+          },
+          "say": {
+            "es": "En Funciones tienes el modo sueño, el zen y el escáner.",
+            "en": "In Functions you have sleep mode, zen and the scanner."
+          }
+        },
+        {
+          "target": "settings:modes",
+          "pc": "settings:setmodes",
+          "go": "modes",
+          "title": {
+            "es": "Modos",
+            "en": "Modes",
+            "fr": "Modes",
+            "pt": "Modos",
+            "ru": "Режимы",
+            "vi": "Chế độ",
+            "ja": "モード",
+            "de": "Modi",
+            "it": "Modalità"
+          },
+          "text": {
+            "es": "En Modos, el modo gamer la deja pequeña en una esquina mientras juegas. El modo streaming lee los comentarios de tu transmisión en vivo.",
+            "en": "In Modes, gamer mode shrinks her into a corner while you play. Streaming mode reads your live chat comments.",
+            "fr": "Dans Modes, le mode gamer la réduit dans un coin pendant que tu joues. Le mode streaming lit les commentaires de ton direct.",
+            "pt": "Em Modos, o modo gamer a deixa pequena num canto enquanto você joga. O modo streaming lê os comentários da sua live.",
+            "ru": "В «Режимах» игровой режим уменьшает её в углу, пока ты играешь. Режим стриминга читает комментарии в твоём эфире.",
+            "vi": "Trong Chế độ, chế độ gamer thu nhỏ cô ấy ở góc khi bạn chơi. Chế độ streaming đọc bình luận trong buổi live của bạn.",
+            "ja": "モードでは、ゲーマーモードはプレイ中に彼女を隅に小さくします。ストリーミングモードは配信のコメントを読みます。",
+            "de": "Unter Modi macht der Gamer-Modus sie beim Spielen klein in einer Ecke. Der Streaming-Modus liest die Kommentare deines Livestreams.",
+            "it": "In Modalità, la modalità gamer la rimpicciolisce in un angolo mentre giochi. La modalità streaming legge i commenti della tua diretta."
+          },
+          "say": {
+            "es": "El modo gamer y el modo streaming están en Modos.",
+            "en": "Gamer mode and streaming mode are under Modes."
+          }
+        }
+      ]
+    }
+  ]
+}

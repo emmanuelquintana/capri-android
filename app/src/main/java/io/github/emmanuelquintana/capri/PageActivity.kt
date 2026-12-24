@@ -5,7 +5,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
-import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Bundle
@@ -31,6 +30,12 @@ import org.json.JSONObject
  * - "chatlog": your chat history with her (ChatLog.kt), to read again or empty.
  * - "games": games with her (assets/android/games.html): chess, minesweeper, 21, tic-tac-toe, ping pong, rock-paper-scissors.
  * - "neuro": her neurodanzas (1.11.0, Neuro.kt, assets/android/neuro.html), to watch and rate.
+ * - "routines": your own routines by name (1.17.0, assets/android/routines.html), kept in localStorage capri.routines.
+ * - "places": where you left things, as you told her (1.17.0, assets/android/places.html), kept in localStorage capri.places.
+ * - "habits": your habits with streaks (1.17.0, assets/android/habits.html), kept in localStorage capri.habits.
+ * - "lists": your voice lists (1.17.0, assets/android/lists.html), kept in localStorage capri.lists.
+ * - "bills": your fixed payments and budgets (1.17.0, assets/android/bills.html), kept in localStorage capri.bills and capri.expenses.
+ * - "calendar": Mi agenda (1.17.0, assets/android/calendar.html): tus eventos, el calendario del teléfono (solo lectura) y el plan del día.
  * - "recap": Tu recap (1.16.0, Recap.kt, assets/android/recap.html), your year with her in slides to share.
  * Only her own files are served; nothing here goes on the internet.
  */
@@ -62,6 +67,7 @@ class PageActivity : Activity() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
 
                 // its page crashed or was killed for memory: this screen closes, not the whole app
+                @android.annotation.TargetApi(26) // Android only calls this on 26+ (RenderProcessGoneDetail is an Android 8 class)
                 override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
                     Diag.add("W", "$page: page gone (crash: ${detail.didCrash()})")
                     if (web === view) web = null
@@ -87,9 +93,25 @@ class PageActivity : Activity() {
 
     // (1.11.0, Emma: "cuando juegues en la app debe desaparecer la capri de encima, como opcional"): while
     // the games are in front, her floating self steps aside (Juegos › «Capri flotante mientras juegas»)
+    private var gameFrom = 0L
+
+    // (1.17) the pages that show what you said to her or your year with her ask for the lock like the app does
+    private val sensitive get() = page in setOf("chatlog", "recap", "places", "habits", "lists", "bills", "calendar")
+    private var counted = false
+    override fun onStart() {
+        super.onStart()
+        if (sensitive) { counted = true; AppLock.secure(window, this); AppLock.onStart(this) }
+    }
+
+    override fun onStop() {
+        if (counted) { counted = false; AppLock.onStop(this) }
+        super.onStop()
+    }
+
     override fun onResume() {
         super.onResume()
         if (page == "games" && hideWhilePlaying(this)) CapriService.current?.overlay?.shy(true, "games")
+        if (page == "games") gameFrom = android.os.SystemClock.elapsedRealtime()
         resumed = true // (1.16.2) the recap's music goes on again when you come back
         bedSync()
     }
@@ -97,6 +119,11 @@ class PageActivity : Activity() {
     override fun onPause() {
         super.onPause()
         CapriService.current?.overlay?.shy(false, "games")
+        // (1.17) «¿qué me perdí?»: leaving the games, her overlay may offer the summary (missed.js; nothing if you left it off)
+        if (page == "games" && gameFrom > 0L) {
+            CapriService.current?.overlay?.emit("missed:offer", org.json.JSONObject().put("kind", "game").put("ms", android.os.SystemClock.elapsedRealtime() - gameFrom).toString())
+            gameFrom = 0L
+        }
         resumed = false // (1.16.2) the recap's music pauses and her phrase stops when you leave
         recapStopPhrase()
         bedSync()
@@ -126,7 +153,7 @@ class PageActivity : Activity() {
 
     // ---- (1.16.2, Tu recap) her recorded phrases, played here on the UI thread (a player per phrase, as the app's voice)
     private var recapPhrase: CapriVoiceClipPlayer? = null
-    private var recapFocus: AudioFocusRequest? = null
+    private var recapFocus: Compat.Focus? = null
     private var phraseSounding = false // her phrase is being said: the recap's music goes lower meanwhile
     // (1.16.3) your name, said right after her phrase (the intro's order): it waits for the phrase's end, 15 s at most
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -207,21 +234,19 @@ class PageActivity : Activity() {
     private fun recapTakeFocus() {
         val audio = getSystemService(AudioManager::class.java) ?: return
         recapDropFocus()
-        val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
-            .setOnAudioFocusChangeListener({ change ->
+        val req = Compat.Focus(audio, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK,
+            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(), Handler(Looper.getMainLooper()), AudioManager.OnAudioFocusChangeListener { change ->
                 if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) recapStopPhrase()
-            }, Handler(Looper.getMainLooper()))
-            .build()
+            })
         recapFocus = req
-        audio.requestAudioFocus(req)
+        req.request()
     }
 
     private fun recapDropFocus() {
         val req = recapFocus ?: return
         recapFocus = null
-        getSystemService(AudioManager::class.java)?.abandonAudioFocusRequest(req)
+        req.abandon()
     }
 
     // ---- (1.16.2, Tu recap) the music under the slides: assets android/recap-bed.m4a, looping, lower while she talks.
@@ -303,6 +328,10 @@ class PageActivity : Activity() {
 
         @JavascriptInterface
         fun clearChatlog() = ChatLog.clear(this@PageActivity).let { }
+
+        /** (1.17.0) Your fixed payments, as the page keeps them (JSON array): the phone's own copy for her warnings (Bills.kt). */
+        @JavascriptInterface
+        fun billsSync(json: String) = Bills.sync(this@PageActivity, json)
 
         /** «Reportar» on one of her answers (Google Play's rule for AI-made content): what you said and
          *  what she answered go to Emma, like a bug report but without the app's log. Answers "ok",
@@ -394,6 +423,14 @@ class PageActivity : Activity() {
 
         @JavascriptInterface
         fun done() = runOnUiThread { finish() }
+
+        /** (1.17.0) Mi agenda: el calendario del teléfono entre dos horas, solo para leer ("[]" salvo que lo hayas encendido). */
+        @JavascriptInterface
+        fun calendarBetween(from: Double, to: Double): String = Agenda.eventsBetween(this@PageActivity, from.toLong(), to.toLong()).toString()
+
+        /** (1.17.0) si el interruptor del calendario está encendido (Ajustes › Agenda). */
+        @JavascriptInterface
+        fun calendarOn(): Boolean = Agenda.calendarOn(this@PageActivity)
 
         /** (1.16.0) Tu recap (recap.js): your numbers, the ones of this phone, and your name (for the slides). */
         @JavascriptInterface
@@ -526,7 +563,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "places", "habits", "lists", "bills", "calendar")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null

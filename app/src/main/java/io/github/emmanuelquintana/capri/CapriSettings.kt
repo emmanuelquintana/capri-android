@@ -166,6 +166,16 @@ object CapriSettings {
         return null
     }
 
+    /** (1.17) Keys brought back from your account (Vault.kt), already sealed to this phone: to her page if she's on, and into config.json. */
+    fun restoreKeys(context: Context, sealed: Map<String, String>) {
+        if (sealed.isEmpty()) return
+        val live = JSONObject().put("restoreKeys", JSONObject().also { o -> sealed.forEach { (k, v) -> o.put(k, v) } })
+        apply(context, live) { cfg ->
+            val keys = cfg.optJSONObject("apiKeys") ?: JSONObject().also { cfg.put("apiKeys", it) }
+            sealed.forEach { (k, v) -> keys.put(k, v) }
+        }
+    }
+
     /** One of her settings (size, ghost, lively): to her page if she's on, else into config.json. */
     fun set(context: Context, key: String, value: Any) {
         apply(context, JSONObject().put(key, value)) { it.put(key, value) }
@@ -204,6 +214,12 @@ object CapriSettings {
         val left = org.json.JSONArray()
         if (fact != null) facts(context).filter { it != fact }.forEach { left.put(it) }
         mem.put("facts", left)
+        // (1.17) what you forget doesn't come back from her AI: it goes on the list of what's not true any more
+        val gone = mem.optJSONArray("gone")?.let { g -> (0 until g.length()).mapNotNull { g.optString(it).ifEmpty { null } } } ?: emptyList()
+        val forgotten = if (fact != null) listOf(fact) else facts(context)
+        mem.put("gone", org.json.JSONArray((gone + forgotten).takeLast(40)))
+        val mine = mem.optJSONArray("mine")?.let { m -> (0 until m.length()).mapNotNull { m.optString(it).ifEmpty { null } } } ?: emptyList()
+        mem.put("mine", org.json.JSONArray(if (fact == null) emptyList<String>() else mine.filter { it != fact }))
         if (fact == null) {
             mem.remove("last")
             // what you'd talked about so far isn't noted down again
@@ -211,6 +227,27 @@ object CapriSettings {
             val said = history?.optJSONObject(history.length() - 1)?.optString("content").orEmpty()
             if (said.isNotEmpty()) mem.put("seen", said.take(200))
         }
+        store.write(Store.MEMORY, mem.toString())
+    }
+
+    /** (1.17) A note you wrote by hand, or one of hers you corrected: kept as you wrote it, and the old one never comes back. */
+    fun editFact(context: Context, old: String?, text: String) {
+        val line = text.replace(Regex("\\s+"), " ").trim().take(160)
+        if (line.length < 3 || line == old) return
+        val service = CapriService.current
+        if (service != null && service.pageReady) {
+            val live = if (old == null) JSONObject().put("addFact", line) else JSONObject().put("editFact", JSONObject().put("from", old).put("to", line))
+            service.overlay?.emit("settings:apply", live.toString())
+            return
+        }
+        val store = Store(context)
+        val mem = runCatching { JSONObject(store.read(Store.MEMORY) ?: "{}") }.getOrElse { JSONObject() }
+        fun list(key: String) = mem.optJSONArray(key)?.let { a -> (0 until a.length()).mapNotNull { a.optString(it).ifEmpty { null } } } ?: emptyList()
+        fun arr(items: List<String>) = org.json.JSONArray().also { a -> items.forEach { a.put(it) } }
+        val facts = listOf(line) + list("facts").filter { it != old && it != line }
+        mem.put("facts", arr(facts.take(60)))
+        mem.put("mine", arr((listOf(line) + list("mine").filter { it != old && it != line }).take(60)))
+        mem.put("gone", arr((list("gone").filter { it != line } + listOfNotNull(old)).takeLast(40)))
         store.write(Store.MEMORY, mem.toString())
     }
 

@@ -1,7 +1,6 @@
 package io.github.emmanuelquintana.capri
 
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -51,14 +50,14 @@ object NewsWatch {
 
     private fun notifyNew(context: Context, items: List<NewsFeed.Item>) {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.news_channel), NotificationManager.IMPORTANCE_DEFAULT))
+        Compat.channel(nm, CHANNEL, context.getString(R.string.news_channel), NotificationManager.IMPORTANCE_DEFAULT)
         val open = PendingIntent.getActivity(
             context, 11, Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_BELL, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val first = items.first()
         val more = items.drop(1).joinToString("\n") { "• " + it.title }
-        val n = Notification.Builder(context, CHANNEL)
+        val n = Compat.builder(context, CHANNEL, NotificationManager.IMPORTANCE_DEFAULT)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(context.getString(R.string.news_notify_title))
             .setContentText(first.title)
