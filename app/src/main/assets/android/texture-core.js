@@ -5,7 +5,7 @@
 // minecraft-core.js), so it runs the same in the WebView and in node --test (see tools/tests/texture-core.test.mjs).
 // Everything here is additive: when a texture is missing or invalid, the caller keeps the shape that polish() draws.
 
-import { extract, renderPng, pngChunk, zlibStored, concat } from './minecraft-core.js';
+import { extract, renderPng, pngChunk, zlibStored, concat, SHAPES, drawShape, shapeFor } from './minecraft-core.js';
 
 export const MAX_BATCH = 8;
 
@@ -255,6 +255,38 @@ export function extractTexture(raw) {
   if (!obj) return null;
   if (obj.textures && typeof obj.textures === 'object' && !Array.isArray(obj.textures)) return null; // a batch answer
   return normalizeTexture(obj);
+}
+
+
+/**
+ * Free AIs count badly: rows of 15 or 19 characters, 14 or 18 rows, a letter missing from the palette. Instead of throwing the
+ * drawing away, fit it to size x size by nearest-neighbor (only when it is within 40% of the size), and turn a character that
+ * is not in the palette into its neighbor's (or transparent). A grid that is already right comes back unchanged.
+ */
+export function repairGrid(input, size = 16) {
+  const t = normalizeTexture(input);
+  if (!t || !t.rows.length) return t;
+  const n = t.rows.length;
+  const w = Math.max(...t.rows.map((r) => r.length));
+  const near = (v) => v >= size * 0.6 && v <= size * 1.4;
+  if (!near(n) || !near(w)) return t;
+  const palette = { ...t.palette };
+  let rows = t.rows;
+  if (n !== size || rows.some((r) => r.length !== size)) {
+    rows = Array.from({ length: size }, (_, y) => {
+      const src = rows[Math.min(n - 1, Math.floor(((y + 0.5) * n) / size))];
+      return Array.from({ length: size }, (_, x) => src[Math.min(w - 1, Math.floor(((x + 0.5) * w) / size))] ?? '.').join('');
+    });
+  }
+  const fixed = rows.map((r, y) => [...r].map((ch, x) => {
+    if (ch === '.' || Object.hasOwn(palette, ch)) return ch;
+    for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+      const c = rows[y + dy]?.[x + dx];
+      if (c && c !== '.' && Object.hasOwn(palette, c)) return c;
+    }
+    return '.';
+  }).join(''));
+  return { palette, rows: fixed };
 }
 
 const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -612,6 +644,602 @@ export function sheetPngBytes(items, { scale = 6, cols } = {}) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// ---------------------------------------------------------------------------------------------------------------
+// v2: the AI picks a kind and colors ("sword", "#ff6a13"), and Capri draws it. Objects are tone templates (h light,
+// b base, s shade, k dark detail, g accent, G accent shade, a accent light, w/W wood) with a 1-pixel outline added;
+// blocks fill the square with a pattern that depends only on the seed. Everything is deterministic.
+
+const WOOD_L = '#8b5a2b';
+const WOOD_D = '#5c3a1c';
+const OKHEX = /^#[0-9a-fA-F]{6}$/;
+const okHex = (c) => (typeof c === 'string' && OKHEX.test(c.trim()) ? c.trim().toLowerCase() : null);
+const tint = (hex, to, k) => rgbHex(hexRgb(hex).map((v) => v + (to - v) * k));
+const lightC = (hex, k = 0.4) => tint(hex, 255, k);
+const darkC = (hex, k = 0.4) => tint(hex, 0, k);
+const fit16 = (r) => String(r ?? '').padEnd(16, '.').slice(0, 16);
+
+function toPalette(base, accent) {
+  return {
+    b: base, h: lightC(base, 0.45), s: darkC(base, 0.35), k: darkC(base, 0.6), o: darkC(base, 0.8),
+    g: accent, G: darkC(accent, 0.3), a: lightC(accent, 0.45), w: WOOD_L, W: WOOD_D,
+  };
+}
+
+// a tone canvas for the drawings made with code
+function canvas() {
+  const g = Array.from({ length: 16 }, () => Array(16).fill('.'));
+  const put = (x, y, t) => { if (x >= 0 && x < 16 && y >= 0 && y < 16) g[y][x] = t; };
+  const each = (fn) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const t = fn(x, y); if (t) put(x, y, t); } };
+  return { put, each, rows: () => g.map((r) => r.join('')) };
+}
+
+const tpl = (rows) => () => rows;
+
+// deterministic 0..1 from a position and a seed (no Math.random: the tests and the "again" variants stay stable)
+function hash(x, y, seed) {
+  let h = Math.imul(x + 0x9e37, 0x85ebca6b) ^ Math.imul(y + 0x7f4a, 0xc2b2ae35) ^ Math.imul(seed + 0x27d4, 0x165667b1);
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);
+  h = Math.imul(h ^ (h >>> 12), 0x297a2d39);
+  return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
+}
+
+// object drawings: a helmet is tones; the rest are drawn by formula. Each returns 16 rows of tones (no outline).
+const OBJECT_ART = {
+  helmet: tpl([
+    '................', '......hhhh......', '....hhhbbbbs....', '...hbbbbbbbbs...', '..hbbbbbbbbbbs..',
+    '..hbbbbbbbbbbs..', '..hbbbbbbbbbbs..', '..bkkkkkkkkkks..', '..bbbbbbbbbbbs..', '..bbbbgbbgbbbs..',
+    '..bbbbbbbbbbss..', '...bbbbbbbbss...', '....ssssssss....', '................', '................', '................',
+  ]),
+  chestplate: tpl([
+    '................', '..hhhh....hhhh..', '.hbbbbb..bbbbbs.', '.hbbbbbbbbbbbbs.', '.hbbbbbbggbbbbs.',
+    '.hbbbbbbggbbbbs.', '.hbbbbbbbbbbbbs.', '.hbbbbbbbbbbbbs.', '.hbbbbbbbbbbbbs.', '.hbbbbbbbbbbbbs.',
+    '.hbbbbbbbbbbbbs.', '..bbbbbbbbbbbs..', '..gggggggggggg..', '...sssssssssss..', '................', '................',
+  ]),
+  leggings: tpl([
+    '................', '..gggggggggggg..', '..bbbbbbbbbbbs..', '..bbbbbbbbbbbs..', '..bbbbb..bbbbs..',
+    '..bbbbb..bbbbs..', '..bbbbb..bbbbs..', '..bbbbb..bbbbs..', '..bbbbb..bbbbs..', '..bbbbb..bbbbs..',
+    '..bbbbb..bbbbs..', '..bbbbb..bbbbs..', '..sssss..sssss..', '................', '................', '................',
+  ]),
+  boots: tpl([
+    '................', '................', '..hhhh....hhhh..', '..bbbb....bbbb..', '..bbbb....bbbb..',
+    '..bbbb....bbbb..', '..bbbb....bbbb..', '..bbbb....bbbb..', '.bbbbbb..bbbbbb.', '.bbbbbb..bbbbbb.',
+    '.ssssss..ssssss.', '................', '................', '................', '................', '................',
+  ]),
+  book: tpl([
+    '................', '..bbbbbbbbbbbb..', '..bhhhhhhhhhhs..', '..bhbbbbbbbbbs..', '..bhbbbbggbbbs..',
+    '..bhbbbbggbbbs..', '..bhbbbbbbbbbs..', '..bhbbbbbbbbbs..', '..bhbbbbbbbbbs..', '..bhbbbbbbbbbs..',
+    '..bbbbbbbbbbbs..', '..aaaaaaaaaaas..', '...ssssssssss...', '................', '................', '................',
+  ]),
+  key: tpl([
+    '.....gggg.......', '....gg..gg......', '....gg..gg......', '.....gggg.......', '.......gg.......',
+    '.......gg.......', '.......gg.......', '.......ggg......', '.......gg.......', '.......ggg......',
+    '.......gg.......', '................', '................', '................', '................', '................',
+  ]),
+  feather: () => {
+    // a quill from the bottom left to the top right, with a vane that swells in the middle and tapers at both ends
+    const c = canvas();
+    const dx = 12;
+    const dy = -12;
+    const len2 = dx * dx + dy * dy;
+    c.each((x, y) => {
+      const px = x - 1;
+      const py = y - 14;
+      const t = (px * dx + py * dy) / len2;
+      if (t < -0.05 || t > 1.05) return null;
+      const cross = (px * dy - py * dx) / Math.sqrt(len2);
+      const perp = Math.abs(cross);
+      if (perp <= 0.6 && t >= 0 && t <= 1) return 'w';
+      const width = 4.4 * Math.sin(Math.PI * Math.min(1, Math.max(0, t * 0.94 + 0.03))) ** 0.6;
+      if (perp > width) return null;
+      if (cross > 0) return perp < width * 0.5 ? 'h' : 'b';
+      return perp < width * 0.45 ? 'b' : 's';
+    });
+    return c.rows();
+  },
+  egg: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      const u = (x - 7.5) / 5.2;
+      const v = (y - 8.5) / 6.6;
+      if (u * u + v * v > 1) return null;
+      if ([[6, 6], [10, 10], [5, 11], [11, 5]].some(([sx, sy]) => (x - sx) ** 2 + (y - sy) ** 2 <= 1)) return 'g';
+      if (u + v > 0.85) return 's';
+      if (u < -0.25 && v < -0.2 && u * u + v * v > 0.2) return 'h';
+      return 'b';
+    });
+    return c.rows();
+  },
+  coin: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      const d = Math.hypot(x - 7.5, y - 7.5);
+      if (d > 6.4) return null;
+      if (d > 5.2) return 's';
+      if (Math.abs(x - 7.5) <= 0.6 && Math.abs(y - 7.5) <= 2.4 || Math.abs(y - 7.5) <= 0.6 && Math.abs(x - 7.5) <= 2.4) return 'g';
+      if (x + y < 9 && d > 3.5) return 'h';
+      return 'b';
+    });
+    return c.rows();
+  },
+  heart: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      const u = (x - 7.5) / 6.3;
+      const v = (7.6 - y) / 6.3;
+      const f = (u * u + v * v - 1) ** 3 - u * u * v * v * v;
+      if (f > 0) return null;
+      if (u < -0.35 && v > 0.1 && f > -0.25) return 'h';
+      if (u > 0.2 && v < -0.2) return 's';
+      return 'b';
+    });
+    return c.rows();
+  },
+  mushroom: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      if (y <= 8 && ((x - 7.5) / 6.8) ** 2 + ((y - 8) / 6) ** 2 <= 1) {
+        if ([[5, 4], [10, 5], [8, 3], [12, 7]].some(([sx, sy]) => (x - sx) ** 2 + (y - sy) ** 2 <= 1)) return 'g';
+        if (y <= 4 && x <= 7) return 'h';
+        return x >= 10 ? 's' : 'b';
+      }
+      if (y > 8 && y <= 14 && x >= 5 && x <= 10) return x <= 6 ? 'G' : x >= 9 ? 'a' : 'g';
+      return null;
+    });
+    return c.rows();
+  },
+  shield: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      if (y < 1 || y > 14) return null;
+      const half = y <= 8 ? 6.2 : 6.2 * (14 - y) / 6;
+      if (Math.abs(x - 7.5) > half) return null;
+      if (Math.hypot(x - 7.5, y - 7) <= 1.6) return 'g';
+      if (Math.abs(x - 7.5) >= half - 1) return 'G';
+      if (x < 6 && y < 8) return 'h';
+      return x > 9 ? 's' : 'b';
+    });
+    return c.rows();
+  },
+  crown: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      if (y >= 9 && y <= 12 && x >= 2 && x <= 13) return y === 9 ? 'h' : y === 12 ? 's' : 'b';
+      for (const px of [3, 7.5, 12]) {
+        if (y >= 4 && y <= 8 && Math.abs(x - px) <= (y - 4) * 0.7 + 0.3) return y === 4 ? 'g' : 'b';
+      }
+      return null;
+    });
+    return c.rows();
+  },
+  ring: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      const d = Math.hypot(x - 7.5, y - 9.5);
+      if (d < 3.6 || d > 5.8) {
+        if (Math.abs(x - 7.5) + Math.abs(y - 2.5) <= 2.2) return (x - 7.5) + (y - 2.5) < 0 ? 'a' : 'g';
+        return null;
+      }
+      if ((x - 7.5) + (y - 9.5) > 3) return 's';
+      return (x - 7.5) + (y - 9.5) < -3 ? 'h' : 'b';
+    });
+    return c.rows();
+  },
+  crystal: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      if (y < 1 || y > 14) return null;
+      const half = y <= 7 ? 4.5 * (y - 1) / 6 : 4.5 * (14 - y) / 7;
+      if (Math.abs(x - 7.5) > half + 0.5) return null;
+      if (x === 7 || x === 8) return y < 8 ? 'a' : 'b';
+      return x < 7 ? (x <= 5 ? 'h' : 'b') : 's';
+    });
+    return c.rows();
+  },
+  arrow: () => {
+    const c = canvas();
+    for (let i = 0; i <= 9; i++) c.put(Math.round(1 + i), Math.round(14 - i), 'w');
+    for (const [x, y, t] of [[14, 1, 'h'], [13, 1, 'b'], [13, 2, 'b'], [12, 2, 'h'], [12, 3, 'b'], [11, 3, 'b'], [14, 2, 's'], [13, 3, 's'], [12, 4, 's'], [11, 4, 'b'], [10, 3, 'h']]) c.put(x, y, t);
+    for (const [x, y, t] of [[0, 12, 'g'], [0, 13, 'g'], [0, 14, 'G'], [1, 14, 'g'], [2, 14, 'G']]) c.put(x, y, t);
+    return c.rows();
+  },
+  bucket: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      if (y < 3 || y > 14) return null;
+      const t = (y - 3) * (2 / 11);
+      if (x < 2 + t || x > 13 - t) return null;
+      if (y === 3) return 'h';
+      if (y === 4 && x > 2 + t && x < 13 - t) return 'g';
+      if (x <= 2 + t + 1) return 'h';
+      if (x >= 13 - t - 1) return 's';
+      return 'b';
+    });
+    for (const [x, y] of [[2, 2], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1], [9, 1], [10, 1], [11, 1], [12, 1], [13, 2]]) c.put(x, y, 's');
+    return c.rows();
+  },
+  fish: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      const u = (x - 7) / 5.2;
+      const v = (y - 8) / 3.4;
+      if (u * u + v * v <= 1) {
+        if (Math.hypot(x - 4, y - 7) < 0.8) return 'k';
+        if (x <= 7 && y <= 7) return 'h';
+        if (y >= 9) return 's';
+        return 'b';
+      }
+      if (x >= 12 && Math.abs(y - 8) <= (x - 11) * 1.2) return 'G';
+      if (x >= 6 && x <= 8 && y <= 5 && y >= 4) return 'g';
+      return null;
+    });
+    return c.rows();
+  },
+  scroll: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      if (x >= 2 && x <= 3 && y >= 3 && y <= 12) return 'g';
+      if (x >= 12 && x <= 13 && y >= 3 && y <= 12) return 'g';
+      if (x >= 4 && x <= 11 && y >= 4 && y <= 11) {
+        if ((y === 6 || y === 8 || y === 10) && x >= 5 && x <= 10) return 'G';
+        return y === 4 || y === 11 ? 's' : 'b';
+      }
+      return null;
+    });
+    return c.rows();
+  },
+  bone: () => {
+    const c = canvas();
+    c.each((x, y) => {
+      if (x >= 4 && x <= 11 && (y === 7 || y === 8)) return y === 7 ? 'h' : 'b';
+      for (const [cx, cy] of [[3, 5], [3, 10], [12, 5], [12, 10]]) {
+        if ((x - cx) ** 2 + (y - cy) ** 2 <= 4.5) return (x - cx) + (y - cy) < 0 ? 'h' : 'b';
+      }
+      return null;
+    });
+    return c.rows();
+  },
+};
+
+// the default colors a kind gets when the AI (or the words) gave none: [base, accent]
+const OBJECT_DEFAULTS = {
+  helmet: ['#cfd4da', '#e7c35a'], chestplate: ['#cfd4da', '#e7c35a'], leggings: ['#cfd4da', '#e7c35a'], boots: ['#cfd4da', '#e7c35a'],
+  book: ['#8b5a2b', '#e7c35a'], key: ['#f5c518', '#fff3b0'], feather: ['#f2f2f2', '#8b5a2b'], egg: ['#efe6cf', '#e7c35a'],
+  coin: ['#f5c518', '#e0a800'], heart: ['#e11d48', '#fb7185'], mushroom: ['#e0433a', '#f2f2f2'], shield: ['#8b5a2b', '#cfd4da'],
+  crown: ['#f5c518', '#5ce1e6'], ring: ['#f5c518', '#5ce1e6'], crystal: ['#5ce1e6', '#f2fbff'], arrow: ['#cfd4da', '#e7c35a'],
+  bucket: ['#cfd4da', '#5b8def'], fish: ['#4f9bd9', '#f5c518'], scroll: ['#f4e4bc', '#8b5a2b'], bone: ['#efe6cf', '#8d8d8d'],
+};
+
+// block patterns: 16 rows of tones, from the seed alone. main/accent come from BLOCK_DEFAULTS and the colors.
+const cells = (x, y, seed, n = 2) => hash(Math.floor(x / n), Math.floor(y / n), seed);
+const grid = (fn) => Array.from({ length: 16 }, (_, y) => Array.from({ length: 16 }, (_, x) => fn(x, y)).join(''));
+const BLOCK_ART = {
+  ore: (seed) => {
+    const veins = Array.from({ length: 6 }, (_, i) => [hash(i, 0, seed + 101) * 13 + 1, hash(i, 1, seed + 101) * 13 + 1]);
+    return grid((x, y) => {
+      for (const [cx, cy] of veins) if ((x - cx) ** 2 + (y - cy) ** 2 <= 2.4) return (x - cx) + (y - cy) < 0 ? 'a' : 'g';
+      const v = cells(x, y, seed);
+      return v < 0.2 ? 'h' : v < 0.75 ? 'b' : 's';
+    });
+  },
+  stone_bricks: (seed) => grid((x, y) => {
+    if (y % 4 === 0) return 's';
+    const row = Math.floor(y / 4);
+    const off = (row % 2) * 4;
+    if ((x + off) % 8 === 0) return 's';
+    const v = hash(Math.floor((x + off) / 8), row, seed);
+    return v < 0.22 ? 'h' : v > 0.82 ? 's' : 'b';
+  }),
+  planks: (seed) => grid((x, y) => {
+    const board = Math.floor(y / 4);
+    if (y % 4 === 0) return 's';
+    const seam = Math.floor(hash(board, 0, seed) * 16);
+    if (x === seam || x === (seam + 8) % 16) return 's';
+    const grain = (x * 3 + board * 5 + Math.floor(hash(board, x, seed) * 2)) % 9;
+    return grain === 0 ? 'h' : grain === 4 ? 's' : 'b';
+  }),
+  dirt: (seed) => grid((x, y) => {
+    const v = cells(x, y, seed);
+    return v < 0.22 ? 'h' : v < 0.7 ? 'b' : 's';
+  }),
+  grass_top: (seed) => grid((x, y) => {
+    const v = cells(x, y, seed);
+    return v < 0.3 ? 'h' : v < 0.8 ? 'b' : 's';
+  }),
+  grass_side: (seed) => grid((x, y) => {
+    const edge = 3 + Math.floor(hash(x, 0, seed) * 3);
+    if (y < edge) {
+      const v = cells(x, y, seed);
+      return v < 0.3 ? 'h' : v < 0.8 ? 'b' : 's';
+    }
+    const v = hash(x, y, seed + 7);
+    return v < 0.1 ? 'G' : v < 0.2 ? 'a' : 'g';
+  }),
+  lava: (seed) => grid((x, y) => {
+    const v = (x * 2 + y + Math.floor(cells(x, y, seed) * 3)) % 7;
+    return v === 0 ? 'g' : v <= 2 ? 'b' : v <= 4 ? 'h' : v === 5 ? 's' : 'G';
+  }),
+  water: (seed) => grid((x, y) => {
+    const wave = (y + (x >> 2) + Math.floor(hash(x >> 3, y >> 2, seed) * 2)) % 4;
+    if (wave === 0 && (x + (y >> 1)) % 6 < 3) return 'h';
+    if (wave === 2 && (x * 7 + y * 3 + seed) % 11 === 0) return 'a';
+    return wave === 3 ? 's' : 'b';
+  }),
+  glowing: (seed) => grid((x, y) => {
+    if (x === 0 || y === 0 || x === 15 || y === 15) return 'G';
+    if (x % 4 === 2 && y % 4 === 2) return 'h';
+    const v = cells(x, y, seed);
+    return v < 0.25 ? 's' : 'b';
+  }),
+  metal_block: () => grid((x, y) => {
+    if (x === 0 || y === 0) return 'h';
+    if (x === 15 || y === 15) return 's';
+    if ((x === 2 || x === 13) && (y === 2 || y === 13)) return 'k';
+    if (x === 7 || x === 8 || y === 7 || y === 8) return 's';
+    return 'b';
+  }),
+  crystal_block: (seed) => grid((x, y) => {
+    if (hash(x, y, seed) < 0.035) return 'a';
+    const d = (x + y + (hash(x >> 2, y >> 2, seed) > 0.5 ? 1 : 0)) % 6;
+    return d < 2 ? 'h' : d < 4 ? 'b' : 's';
+  }),
+  wool: (seed) => grid((x, y) => {
+    const v = cells(x, y, seed);
+    return v < 0.25 ? 'h' : v < 0.75 ? 'b' : 's';
+  }),
+  obsidian: (seed) => grid((x, y) => {
+    const v = cells(x, y, seed);
+    return v < 0.1 ? 'a' : v < 0.3 ? 'h' : v < 0.8 ? 'b' : 'k';
+  }),
+};
+const BLOCK_DEFAULTS = {
+  ore: { main: '#8d8d8d', accent: '#e7c35a' }, stone_bricks: { main: '#8d8d8d', accent: '#5c5c5c' },
+  planks: { main: '#a8743a', accent: '#5c3a1c' }, dirt: { main: '#8b5a2b', accent: '#5c3a1c' },
+  grass_top: { main: '#5fb335', accent: '#3d7a22' }, grass_side: { main: '#5fb335', accent: '#8b5a2b' },
+  lava: { main: '#ff6a13', accent: '#ffd23f' }, water: { main: '#2f6fe0', accent: '#9fd8ff' },
+  glowing: { main: '#ffd23f', accent: '#fff3b0' }, metal_block: { main: '#cfd4da', accent: '#8d8d8d' },
+  crystal_block: { main: '#5ce1e6', accent: '#f2fbff' }, wool: { main: '#f2f2f2', accent: '#8d8d8d' },
+  obsidian: { main: '#2a1f3d', accent: '#b57edc' },
+};
+
+/** Kinds made of objects (armor, tools without a shape of their own, small items). */
+export const EXTRA_KINDS = [...Object.keys(OBJECT_ART), ...Object.keys(BLOCK_ART)];
+/** Kinds that fill the square (no transparency). */
+export const BLOCK_KINDS = [...Object.keys(BLOCK_ART), 'block'];
+/** Every kind the AI may pick: the shapes of minecraft-core first, then EXTRA_KINDS. */
+export const KINDS_ALL = [...SHAPES, ...EXTRA_KINDS];
+const isBlockKind = (k) => BLOCK_KINDS.includes(k);
+
+const upscale2 = ({ palette, rows }) => ({
+  palette,
+  rows: rows.flatMap((r) => { const s = [...r].map((c) => c + c).join(''); return [s, s]; }),
+});
+
+function paintObject(tones, base, accent) {
+  const palette = toPalette(base, accent);
+  const g = tones.map((r) => [...fit16(r)]);
+  const out = g.map((r) => r.slice());
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    if (g[y][x] !== '.') continue;
+    let edge = false;
+    for (let dy = -1; dy <= 1 && !edge; dy++) for (let dx = -1; dx <= 1 && !edge; dx++) {
+      const c = g[y + dy]?.[x + dx];
+      if (c && c !== '.') edge = true;
+    }
+    if (edge) out[y][x] = 'o';
+  }
+  return { palette, rows: out.map((r) => r.join('')) };
+}
+
+/**
+ * A texture for a kind and colors ({palette, rows}, 16x16 or 32x32 with size). Objects get an outline; blocks have no
+ * transparency and change with the seed. SHAPES (sword, bow...) are drawn by minecraft-core. null for an unknown kind.
+ */
+export function drawKind(kind, colors, { size = 16, seed = 0 } = {}) {
+  const k = String(kind ?? '');
+  const cs = Array.isArray(colors) ? colors.map(okHex).filter(Boolean) : [];
+  let out = null;
+  if (BLOCK_ART[k]) {
+    const d = BLOCK_DEFAULTS[k];
+    const main = k === 'ore' ? d.main : cs[0] ?? d.main;
+    const accent = k === 'ore' ? cs[0] ?? d.accent : cs[1] ?? d.accent;
+    out = { palette: toPalette(main, accent), rows: BLOCK_ART[k](Number(seed) || 0) };
+  } else if (OBJECT_ART[k]) {
+    const d = OBJECT_DEFAULTS[k] ?? ['#9aa0a6', '#e7c35a'];
+    out = paintObject(OBJECT_ART[k](), cs[0] ?? d[0], cs[1] ?? d[1]);
+  } else if (SHAPES.includes(k)) {
+    out = drawShape(k, cs);
+  } else {
+    return null;
+  }
+  return size === 32 ? upscale2(out) : out;
+}
+
+/** The same hue turned by `deg` (variants: "otra versión" keeps the kind and turns the colors a little). */
+export function shiftHue(hex, deg) {
+  const c = okHex(hex);
+  if (!c) return hex;
+  const [h, s, l] = toHsl(hexRgb(c));
+  if (s < 0.08) return c;
+  return rgbHex(fromHsl(h + deg, s, l));
+}
+
+const KIND_HELP = {
+  sword: 'a sword', axe: 'an axe', pickaxe: 'a pickaxe', shovel: 'a shovel', hoe: 'a hoe', bow: 'a bow',
+  wand: 'a magic wand or staff', gem: 'a cut gem or diamond', ingot: 'a metal ingot bar', apple: 'an apple or fruit',
+  potion: 'a potion bottle or a liquid in a bottle', orb: 'a glowing orb or pearl', block: 'a plain solid block',
+  helmet: 'a helmet (armor for the head)', chestplate: 'chest armor (a tunic)', leggings: 'leg armor (pants)', boots: 'boots',
+  egg: 'an egg (dragon egg too)', book: 'a book or spellbook', key: 'a key', feather: 'a feather', bone: 'a bone',
+  crown: 'a crown', shield: 'a shield', arrow: 'an arrow', ring: 'a ring', crystal: 'a pointed crystal',
+  mushroom: 'a mushroom', coin: 'a coin', bucket: 'a bucket', fish: 'a fish', scroll: 'a scroll or parchment', heart: 'a heart',
+  ore: 'a stone block with colored ore veins (any mineral)', stone_bricks: 'a stone bricks block', planks: 'a wood planks block',
+  dirt: 'a dirt block', grass_top: 'a grass top block', grass_side: 'a grass block (green top, dirt side)', lava: 'a lava block',
+  water: 'a water block', glowing: 'a glowing light block', metal_block: 'a polished metal block', crystal_block: 'a crystal block',
+  wool: 'a wool block', obsidian: 'an obsidian block',
+};
+
+// the answers the AI sometimes gives instead of a kind name
+const KIND_SYNONYMS = {
+  armor: 'chestplate', shirt: 'chestplate', pants: 'leggings', trousers: 'leggings', shoes: 'boots', hat: 'helmet',
+  spellbook: 'book', sphere: 'orb', pearl: 'orb', ball: 'orb', bottle: 'potion', liquid: 'water', magma: 'lava', fire: 'lava',
+  diamond: 'gem', emerald: 'gem', ruby: 'gem', brick: 'stone_bricks', bricks: 'stone_bricks', wood: 'planks', log: 'planks',
+  grass: 'grass_side', dragon_egg: 'egg', pick: 'pickaxe', staff: 'wand', dagger: 'sword', blade: 'sword', food: 'apple',
+  fruit: 'apple', paper: 'scroll', map: 'scroll', metal: 'metal_block', iron_block: 'metal_block', glass: 'crystal_block',
+  mineral: 'ore', stone: 'block', glow: 'glowing', sheep_wool: 'wool', fishing: 'fish', pen: 'feather', heart_shape: 'heart',
+};
+
+const resolveKind = (raw) => {
+  const n = String(raw ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+  if (KINDS_ALL.includes(n)) return n;
+  return KIND_SYNONYMS[n] ?? null;
+};
+
+/**
+ * Chat messages asking the AI for the kind and colors of `idea`. Answer: {"kind":"<one>","colors":["#main","#accent"]}.
+ * `block` says the idea is a block; `variant` asks for another pick than before.
+ */
+export function kindPrompt(idea, { lang = 'en', block = false, variant = 0 } = {}) {
+  const list = KINDS_ALL.map((k) => `- ${k}: ${KIND_HELP[k] ?? k}`).join('\n');
+  const system = 'Choose how to draw this Minecraft texture. Answer ONLY JSON {"kind":"<one kind from the list>","colors":["#main","#accent"]}.\n'
+    + `Kinds:\n${list}\n`
+    + 'Pick the CLOSEST kind. Colors must match the idea: fire → orange and yellow, ice → light blue, ruby → red, obsidian → very dark purple. '
+    + 'Example: {"kind":"sword","colors":["#ff6a13","#ffd23f"]}';
+  const user = `Texture: ${String(idea ?? '').trim() || 'a small simple item'}.`
+    + (block ? ' It is a block.' : '')
+    + (variant ? ` Pick a different kind or other colors than before (variation ${variant}).` : '')
+    + (lang && lang !== 'en' ? ` The player writes in ${lang}.` : '');
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
+}
+
+/** {kind, colors} from the AI's answer (text around it is fine). Bad colors are dropped; null when no kind is there. */
+export function kindFromAnswer(raw) {
+  let obj = extract(raw);
+  if (!obj && typeof raw === 'string') obj = extract(raw.replace(/'/g, '"'));
+  if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+    const kind = resolveKind(obj.kind);
+    if (!kind) return null;
+    const colors = Array.isArray(obj.colors) ? obj.colors.map(okHex).filter(Boolean).slice(0, 3) : [];
+    return { kind, colors };
+  }
+  if (typeof raw !== 'string') return null;
+  for (const word of raw.toLowerCase().match(/[a-z_]+/g) ?? []) {
+    const kind = resolveKind(word);
+    if (kind) return { kind, colors: [] };
+  }
+  return null;
+}
+
+// ---- words, in the 9 languages, for what a name is (kind) and what color it has
+const OBJECT_WORDS = [
+  ['helmet', ['helmet*', 'helm', 'casco*', 'casque*', 'capacete*', 'шлем', 'mũ bảo hiểm', 'ヘルメット', 'elmo*']],
+  ['chestplate', ['chestplate*', 'peto', 'plastron*', 'peitoral*', 'нагрудник', 'áo giáp', 'チェストプレート', 'brustpanzer', 'corazza*']],
+  ['leggings', ['leggings', 'legging', 'polainas', 'calças', 'pantalones', 'pantalón', 'поножи', 'quần giáp', 'レギンス', 'beinschutz', 'gambali', 'hosen']],
+  ['boots', ['boots', 'boot', 'botas', 'bota', 'bottes', 'botte*', 'stiefel', 'stivali', 'ботинк*', 'сапог*', 'giày', 'ブーツ']],
+  ['egg', ['egg', 'eggs', 'huevo*', 'œuf*', 'ovo', 'ovos', 'яйц*', 'trứng', '卵', 'uovo*', 'Ei']],
+  ['book', ['book', 'books', 'libro*', 'livre*', 'livro*', 'книг*', 'sách', '本', 'buch', 'libro']],
+  ['key', ['key', 'keys', 'llave*', 'clé*', 'clef*', 'chave*', 'ключ*', 'chìa khóa', '鍵', 'schlüssel', 'chiave*']],
+  ['feather', ['feather*', 'pluma*', 'plume*', 'pena', 'pena', 'перо', 'lông vũ', '羽', 'feder*', 'piuma*']],
+  ['bone', ['bone', 'bones', 'hueso*', 'osso', 'кост*', 'xương', '骨', 'knochen', 'ossa']],
+  ['crown', ['crown*', 'corona*', 'couronne*', 'coroa*', 'корона', 'vương miện', '王冠', 'krone*']],
+  ['shield', ['shield*', 'escudo*', 'bouclier*', 'scudo*', 'щит', 'khiên', 'シールド', 'schild*']],
+  ['arrow', ['arrow*', 'flecha*', 'flèche*', 'freccia*', 'стрел*', 'mũi tên', '矢', 'pfeil*']],
+  ['ring', ['ring', 'rings', 'anillo*', 'anneau*', 'anel', 'anel*', 'кольц*', 'nhẫn', '指輪', 'anello*', 'ringe']],
+  ['crystal', ['crystal', 'crystals', 'cristal*', 'kristall*', 'cristallo*', 'кристалл*', 'pha lê', 'クリスタル']],
+  ['mushroom', ['mushroom*', 'champiñ*', 'hongo*', 'champignon*', 'cogumelo*', 'гриб*', 'nấm', 'キノコ', 'pilz*', 'fungo*']],
+  ['coin', ['coin', 'coins', 'moneda*', 'pièce*', 'moeda*', 'монет*', 'đồng xu', 'コイン', 'münze*', 'moneta*']],
+  ['bucket', ['bucket*', 'cubeta*', 'balde*', 'seau*', 'ведр*', 'xô', 'バケツ', 'eimer', 'secchio*']],
+  ['fish', ['fish', 'fishes', 'pez', 'peces', 'poisson*', 'peixe*', 'рыб*', 'cá', '魚', 'fisch*', 'pesce*']],
+  ['scroll', ['scroll*', 'pergamino*', 'parchemin*', 'pergaminho*', 'свиток', 'cuộn', '巻物', 'schriftrolle', 'pergamena*']],
+  ['heart', ['heart', 'hearts', 'corazón', 'corazon', 'cœur', 'coração', 'сердц*', 'trái tim', 'ハート', 'herz*', 'cuore']],
+];
+const ORE_WORDS = ['ore', 'ores', 'mineral*', 'minerai*', 'minério*', 'руда', 'руд*', 'quặng', '鉱石', 'erz*', 'minerale*'];
+const BLOCK_WORDS = ['block', 'blocks', 'bloque*', 'bloc', 'bloco*', 'блок*', 'khối', 'ブロック', 'blocco*'];
+const MATERIAL_WORDS = [
+  ['obsidian', ['obsidian*', 'obsidiana*', 'obsidienne', 'обсидиан*', '黒曜石', 'ossidiana']],
+  ['lava', ['lava', 'lave', 'лава', 'dung nham', '溶岩', 'magma']],
+  ['glowing', ['glow*', 'luminous*', 'lumineux*', 'luminoso*', 'brilhante*', 'светящ*', 'phát sáng', '発光', 'leucht*', 'lámpara*', 'lampe*', 'lâmpada*', 'lampada*']],
+  ['wool', ['wool*', 'lana*', 'laine*', 'lã', 'шерст*', 'len', 'ウール', 'wolle*']],
+  ['grass_side', ['grass*', 'pasto*', 'césped*', 'herbe*', 'grama', 'трав*', 'cỏ', '草', 'gras', 'erba*']],
+  ['dirt', ['dirt', 'tierra*', 'terre*', 'terra', 'земл*', 'đất', '土', 'erde*']],
+  ['planks', ['plank*', 'planche*', 'tablón', 'tablones', 'tabla*', 'madera*', 'wood', 'wooden', 'bois', 'madeira*', 'tábua', 'доск*', 'gỗ', '木板', 'holz*', 'legno', 'assi', 'tavol*']],
+  ['stone_bricks', ['brick*', 'ladrillo*', 'brique*', 'tijolo*', 'кирпич*', 'gạch', 'レンガ', 'ziegel*', 'mattone*']],
+  ['water', ['water', 'agua*', 'eau*', 'água*', 'wasser', 'acqua*', 'вода*', 'nước', '水']],
+  ['metal_block', ['metal*', 'iron', 'hierro*', 'fer', 'ferro', 'eisen', 'железн*', 'sắt', '鉄', 'steel', 'acero*', 'acier*', 'aço']],
+];
+const COLOR_WORDS = [
+  ['#2a1f3d', ['obsidian*', 'obsidiana*', 'obsidienne', 'обсидиан*', '黒曜石', 'ossidiana']],
+  ['#e11d48', ['ruby*', 'rubí*', 'rubi', 'rubin*', 'рубин*', 'ルビー', 'rubino']],
+  ['#22c55e', ['emerald*', 'esmeralda*', 'émeraude', 'smaragd*', 'smeraldo', 'изумруд*', 'エメラルド', 'ngọc lục bảo']],
+  ['#2563eb', ['sapphire*', 'zafiro*', 'saphir', 'safira', 'zaffiro', 'сапфир*', 'サファイア']],
+  ['#5ce1e6', ['diamond*', 'diamante*', 'diamant', 'алмаз*', 'ダイヤ*', 'kim cương']],
+  ['#ff6a13', ['fire*', 'fuego', 'feu', 'fogo', 'feuer', 'fuoco', 'огон*', 'огн*', '火', '炎', 'lửa', 'flame*', 'llama*', 'blaze*', 'lava', 'лава']],
+  ['#7dd3fc', ['ice*', 'hielo*', 'glace*', 'gelo', 'eis', 'ghiaccio', 'лёд', 'лед', '氷', 'băng', 'frost*', 'escarcha*']],
+  ['#f5c518', ['gold*', 'oro', 'ouro', 'dorad*', 'doré*', 'золот*', '金', 'vàng', 'golden*']],
+  ['#a855f7', ['magic*', 'mágic*', 'magia', 'magique', 'magico', 'магич*', '魔法', 'phép thuật', 'magie', 'zauber*']],
+  ['#8b3fd9', ['purple*', 'morad*', 'violet*', 'púrpura', 'purpura', 'roxo', 'lila', 'viola', 'фиолет*', '紫', 'tím']],
+  ['#3b2350', ['dragon*', 'dragón*', 'drache*', 'drago*', 'дракон*', 'rồng', 'ドラゴン']],
+  ['#dc2626', ['red*', 'rojo*', 'roja*', 'rouge*', 'vermelh*', 'rot', 'rosso', 'красн*', '赤', 'đỏ']],
+  ['#ff8c1a', ['orange*', 'naranja*', 'laranja*', 'orangen', 'arancion*', 'оранж*', 'オレンジ', 'cam']],
+  ['#ffd23f', ['yellow*', 'amarill*', 'jaune*', 'amarelo*', 'gelb', 'giallo', 'жёлт*', 'желт*', '黄']],
+  ['#4caf50', ['green*', 'verde*', 'vert*', 'grün*', 'зелен*', '緑', 'xanh lá']],
+  ['#2f6fe0', ['blue*', 'azul*', 'bleu*', 'blau', 'blu', 'синий', 'синего', '青', 'xanh dương']],
+  ['#ff7ac8', ['pink*', 'rosa*', 'rose*', 'rosado*', 'розов*', 'ピンク', 'hồng']],
+  ['#f2f2f2', ['white*', 'blanc*', 'blanco*', 'branco*', 'weiß', 'weiss', 'bianco*', 'бел*', '白', 'trắng']],
+  ['#2d2a3a', ['black*', 'negr*', 'noir*', 'preto*', 'schwarz', 'nero', 'чёрн*', 'черн*', '黒', 'đen']],
+  ['#8d8d8d', ['gray*', 'grey*', 'gris*', 'grau', 'grigio', 'сер*', '灰', 'xám']],
+  ['#7a4a22', ['brown*', 'marrón', 'marron', 'marrom*', 'braun', 'marrone', 'коричн*', '茶', 'nâu']],
+  ['#3ee0d0', ['cyan*', 'cian*', 'turquesa*', 'turquoise', 'türkis', 'бирюз*', 'lục lam']],
+];
+const OBJECT_RX = OBJECT_WORDS.map(([kind, words]) => [kind, rxWords(words, { end: true })]);
+const ORE_RX = rxWords(ORE_WORDS, { end: true });
+const BLOCK_RX = rxWords(BLOCK_WORDS, { end: true });
+const MATERIAL_RX = MATERIAL_WORDS.map(([kind, words]) => [kind, rxWords(words, { end: true })]);
+const COLOR_RX = COLOR_WORDS.map(([hex, words]) => [hex, rxWords(words, { end: true })]);
+
+/** The colors a name says (up to two, in the order they are said): "fire sword" → [orange]. Empty when none. */
+function colorsIn(s) {
+  const found = [];
+  for (const [hex, re] of COLOR_RX) {
+    const m = re.exec(s);
+    if (m && !found.some((f) => f.hex === hex)) found.push({ at: m.index, hex });
+  }
+  return found.sort((a, b) => a.at - b.at).map((f) => f.hex).slice(0, 2);
+}
+
+/**
+ * The kind a name asks for, with no AI: { kind, colors } where colors is what the name says ([] when it says none),
+ * or null when no kind is in it. Works in the 9 languages ("espada de fuego", "mineral de rubí", "casco de obsidiana").
+ */
+export function localKind(idea) {
+  const s = String(idea ?? '').trim();
+  if (!s) return null;
+  const blockWord = BLOCK_RX.test(s);
+  let kind = null;
+  if (ORE_RX.test(s)) kind = 'ore';
+  if (!kind) for (const [k, re] of OBJECT_RX) if (re.test(s)) { kind = k; break; }
+  if (!kind) {
+    const shape = shapeFor(s);
+    if (shape) kind = shape;
+  }
+  if (!kind) for (const [k, re] of MATERIAL_RX) if (re.test(s)) { kind = k; break; }
+  if (!kind && blockWord) kind = 'block';
+  if (!kind) return null;
+  if (blockWord && (kind === 'gem' || kind === 'crystal')) kind = 'crystal_block';
+  if (blockWord && kind === 'ingot') kind = 'metal_block';
+  return { kind, colors: colorsIn(s) };
+}
+
+/**
+ * A texture drawn from a kind and colors, checked with validateTexture: {palette, rows} or null. `seed` changes the
+ * pattern of a block (the "otra versión" of a block); `idea` is only for the error text.
+ */
+export function draftTexture(idea, { kind, colors = [], seed = 0, size = 16 } = {}) {
+  const d = drawKind(kind, colors, { size: size === 32 ? 32 : 16, seed });
+  if (!d) return null;
+  const checked = validateTexture(d, { kind: isBlockKind(kind) ? 'block' : 'item' });
+  return checked.ok ? checked.texture : null;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // The textures of an addon: which of its PNG files are not pixel art yet, one batch for the AI, and back in
 
 const LANG_TITLES = (files) => {
@@ -677,16 +1305,15 @@ export function textureTargets(spec) {
 }
 
 /** One message asking the AI to draw all the targets (the first MAX_BATCH). Answer: {"textures":{"<path>":{palette,rows}}}. */
-export function batchPrompt(targets, idea, { lang = 'en', size = 16, variant = 0 } = {}) {
+export function batchPrompt(targets, idea, { lang = 'en', variant = 0 } = {}) {
   const list = (targets ?? []).slice(0, MAX_BATCH);
-  const n = size === 32 ? 32 : 16;
-  const lines = list.map((t) => `- "${t.path}": ${t.kind}, "${t.label}"`).join('\n');
-  const system = `${RULES_TEXTURE.replace(/\bN\b/g, String(n))}\n`
-    + 'You draw several textures for one addon at once. Answer with ONE JSON object and nothing else: '
-    + '{"textures":{"<path>":{"palette":{"a":"#rrggbb"},"rows":[N strings of N characters]}}} with one entry for each path listed. '
-    + 'Each texture is a different picture of its own item or block; the whole set must look like one pack (the same style and palette family).';
-  const user = `Addon: ${String(idea ?? '').trim() || 'a small addon'}. Size ${n}x${n} for every texture.\n${lines}`
-    + (variant ? `\nMake different designs than before (variation ${variant}), same subjects.` : '')
+  const lines = list.map((t) => `- "${t.path}": ${isBlockKind(t.kind) || t.kind === 'block' ? 'block' : 'item'}, "${t.label}"`).join('\n');
+  const system = 'You choose how each of several textures of one Minecraft addon is drawn, all at once. Answer with ONE JSON object and nothing else: '
+    + '{"textures":{"<path>":{"kind":"<one kind>","colors":["#main","#accent"]}}} with one entry for each path listed. '
+    + `Kinds: ${KINDS_ALL.join(', ')}. Pick the CLOSEST kind for each name (blocks: ${BLOCK_KINDS.join(', ')}). `
+    + 'Colors match the name (fire → orange and yellow, ice → light blue, ruby → red). The set should look like one pack.';
+  const user = `Addon: ${String(idea ?? '').trim() || 'a small addon'}.\n${lines}`
+    + (variant ? `\nPick different kinds or other colors than before (variation ${variant}).` : '')
     + (lang && lang !== 'en' ? `\n(The player writes in ${lang}; the pictures have no text.)` : '');
   return [{ role: 'system', content: system }, { role: 'user', content: user }];
 }
@@ -703,12 +1330,20 @@ export function parseBatch(raw, targets) {
   if (!map) return out;
   for (const t of (targets ?? []).slice(0, MAX_BATCH)) {
     const entry = map[t.path];
-    if (!entry) continue;
-    const kind = t.kind === 'block' ? 'block' : 'item';
-    const checked = validateTexture(normalizeTexture(entry), { kind });
+    if (!entry || typeof entry !== 'object') continue;
+    // a kind and colors: drawn here; rows (an explicit free drawing): checked, repaired, cleaned up as before
+    const kind = resolveKind(entry.kind);
+    if (kind) {
+      const colors = Array.isArray(entry.colors) ? entry.colors.map(okHex).filter(Boolean).slice(0, 3) : [];
+      const tex = draftTexture(t.label ?? '', { kind, colors });
+      if (tex) out[t.path] = tex;
+      continue;
+    }
+    const kindOfPath = t.kind === 'block' ? 'block' : 'item';
+    const checked = validateTexture(repairGrid(entry, 16), { kind: kindOfPath });
     if (!checked.ok) continue;
-    const done = finish(checked.texture, { kind });
-    const again = validateTexture(done, { kind });
+    const done = finish(checked.texture, { kind: kindOfPath });
+    const again = validateTexture(done, { kind: kindOfPath });
     if (again.ok) out[t.path] = again.texture;
   }
   return out;

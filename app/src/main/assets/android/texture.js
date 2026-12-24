@@ -6,10 +6,11 @@
 
 import { call } from './native.js';
 import * as core from './texture-core.js';
-import { polish, validate, build, shapeFor, colorFor, drawShape, toBase64 } from './minecraft-core.js';
+import { polish, validate, build, colorFor, toBase64, SHAPES } from './minecraft-core.js';
 
 const AI_MS = 90 * 1000; // one texture: the AI takes a while; past this it is a failure
 const ADDON_MS = 60 * 1000; // the addon's textures: after the addon itself, so less time (then the addon has none)
+const COLOR_MS = 30 * 1000; // only the colors of a name that has a kind but no color: a short question
 const PENDING_MS = 25 * 1000; // after "¿qué textura?", the next thing you say is the idea
 const FRESH_MS = 10 * 60 * 1000; // "más roja" means the texture on the table, for ten minutes
 const FREE_MS = 3 * 60 * 1000; // a free change ("ponle una gema") only right after a texture, and only when it is short
@@ -207,24 +208,20 @@ async function aiConnected() {
 function checkTexture(input) {
   const t = typeof input === 'string' ? core.extractTexture(input) : input;
   if (!t) return { ok: false, errors: ['the answer was not the texture JSON'], texture: null };
-  const v = core.validateTexture(t, { kind: 'item' });
+  const v = core.validateTexture(core.repairGrid(t, t.rows?.length > 24 ? 32 : 16), { kind: 'item' });
   if (!v.ok) return v;
   return core.validateTexture(core.finish(v.texture, { kind: 'item' }), { kind: 'item' });
 }
 
-// the AI draws it; one repair round when its answer breaks a rule (the rules go back to it)
+// the AI picks the kind and colors, and Capri draws it; a free drawing as rows is still taken when it checks out
 async function drawWithAi(idea, size, variant, lang) {
-  const msgs = core.texturePrompt(idea, { size, lang, variant });
-  let raw = await askAi(msgs);
+  const raw = await askAi(core.kindPrompt(idea, { lang, variant }));
   if (raw == null) return null;
-  let v = checkTexture(raw);
-  if (!v.ok) {
-    raw = await askAi([...msgs, { role: 'assistant', content: raw },
-      { role: 'user', content: `That is not usable: ${v.errors.slice(0, 3).join('; ')}. Reply with the corrected JSON object only.` }]);
-    if (raw == null) return null;
-    v = checkTexture(raw);
-  }
-  return v.ok ? v.texture : null;
+  const pick = core.kindFromAnswer(raw);
+  const tex = pick ? core.draftTexture(idea, { kind: pick.kind, colors: pick.colors, seed: variant, size }) : null;
+  if (tex) return { texture: tex, kind: pick.kind };
+  const v = checkTexture(raw);
+  return v.ok ? { texture: v.texture, kind: null } : null;
 }
 
 // a picture from the image AI as pixels (the same way image.js reads it); null when this WebView cannot
@@ -258,20 +255,29 @@ async function drawWithImage(idea, size) {
   return v.ok ? v.texture : null;
 }
 
-// AI, then the picture AI, then the shape she already draws (what the addon had before). Null when none of them works.
-async function drawNew(idea, size, { variant = 0, aiOn = true, shape = true, lang = 'en' } = {}) {
+/**
+ * The texture of an idea, by the first that works: the words of the name (no AI at all), then the AI (a kind and
+ * colors, or a free drawing), then the picture AI (with a key of yours), and last a gem in the color of the name.
+ * `variant` (the "otra versión") turns the colors a little, or changes the pattern of a block.
+ */
+async function drawNew(idea, size, { variant = 0, aiOn = true, lang = 'en' } = {}) {
+  const local = core.localKind(idea);
+  if (local) {
+    let colors = local.colors;
+    if (!colors.length && aiOn) colors = core.kindFromAnswer(await askAi(core.kindPrompt(idea, { lang }), COLOR_MS))?.colors ?? [];
+    if (!colors.length && SHAPES.includes(local.kind)) colors = [colorFor(idea)];
+    if (variant) colors = colors.map((c) => core.shiftHue(c, 40 * variant));
+    const tex = core.draftTexture(idea, { kind: local.kind, colors, seed: variant, size });
+    if (tex) return { texture: tex, via: 'local', kind: local.kind };
+  }
   if (aiOn) {
-    const tex = await drawWithAi(idea, size, variant, lang);
-    if (tex) return { texture: tex, via: 'ai' };
+    const ai = await drawWithAi(idea, size, variant, lang);
+    if (ai) return { texture: ai.texture, via: 'ai', kind: ai.kind };
   }
   const img = await drawWithImage(idea, size).catch(() => null);
   if (img) return { texture: img, via: 'image' };
-  const kind = shape ? shapeFor(idea) : null;
-  if (kind) {
-    const d = drawShape(kind, [colorFor(idea)]);
-    return { texture: { palette: d.palette, rows: d.rows }, via: 'shape' };
-  }
-  return null;
+  const gem = core.draftTexture(idea, { kind: 'gem', colors: [colorFor(idea)], seed: variant, size });
+  return gem ? { texture: gem, via: 'gem' } : null;
 }
 
 async function keepPicture(name, bytes) {
@@ -306,12 +312,25 @@ export async function addonTextures(spec, { idea = '', lang = 'en', variant = 0 
   const none = { spec, sheet: null, made: 0, total: 0, paths: [] };
   try {
     if (!spec || typeof spec !== 'object') return none;
-    const p = polish(spec, { idea }).spec; // the shapes it would draw anyway, so the AI sees every PNG
+    const p = polish(spec, { idea }).spec; // the shapes it would draw anyway, so every PNG is known
     const targets = core.textureTargets(p);
     if (!targets.length) return none;
-    const raw = await askAi(core.batchPrompt(targets, idea, { lang, size: 16, variant }), ADDON_MS);
-    if (raw == null) return none;
-    const map = core.parseBatch(raw, targets);
+    // a name that says its kind (the file's item, from its title) is drawn here at once; the AI gets only the rest
+    const map = {};
+    const rest = [];
+    for (const t of targets) {
+      const local = core.localKind(t.label);
+      let colors = local?.colors ?? [];
+      if (local && !colors.length && SHAPES.includes(local.kind)) colors = [colorFor(t.label)];
+      if (variant) colors = colors.map((c) => core.shiftHue(c, 40 * variant));
+      const tex = local ? core.draftTexture(t.label, { kind: local.kind, colors, seed: variant }) : null;
+      if (tex) map[t.path] = tex;
+      else rest.push(t);
+    }
+    if (rest.length) {
+      const raw = await askAi(core.batchPrompt(rest, idea, { lang, variant }), ADDON_MS);
+      if (raw != null) Object.assign(map, core.parseBatch(raw, rest));
+    }
     const paths = Object.keys(map);
     if (!paths.length) return none;
     // polish() adds RP/texts/languages.json as a plain list, which validate() does not take as a file; build() adds it
@@ -321,7 +340,7 @@ export async function addonTextures(spec, { idea = '', lang = 'en', variant = 0 
     const next = { ...p, files };
     if (!validate(next).ok) return none;
     const sheet = core.sheetPngBytes(paths.map((k) => map[k]));
-    return { spec: next, sheet, made: paths.length, total: Math.min(targets.length, core.MAX_BATCH), paths };
+    return { spec: next, sheet, made: paths.length, total: targets.length, paths };
   } catch {
     return none;
   }
@@ -380,7 +399,8 @@ export function textureMaker(dev, { preview = false } = {}) {
       texture = c.ok ? c.texture : null;
     } else if (tweak.kind === 'again') {
       variant = work.variant + 1;
-      texture = (await drawNew(work.idea, work.size, { variant, aiOn: await aiConnected(), shape: false, lang: lang() }))?.texture ?? null;
+      const d = await drawNew(work.idea, work.size, { variant, aiOn: await aiConnected(), lang: lang() });
+      texture = d && d.via !== 'gem' ? d.texture : null; // the gem is the last resort, not another version
     } else if (tweak.kind === 'free') {
       const raw = await askAi(core.textureEditPrompt(work.texture, tweak.text, { lang: lang() }));
       const c = raw == null ? null : checkTexture(raw);
@@ -443,7 +463,7 @@ export function textureMaker(dev, { preview = false } = {}) {
     const d = await drawNew(parsed.idea, size, { aiOn, lang: lang() });
     if (!d) return { line: aiOn ? w.fail : w.noAi, face: 'wide' };
     const out = await present(d.texture, parsed.idea, null);
-    const head = d.via === 'shape' ? w.shape : fill(w.drew, { idea: parsed.idea });
+    const head = d.via === 'gem' ? (aiOn ? w.shape : w.noAi) : fill(w.drew, { idea: parsed.idea });
     return finishLine(out, `${head} ${out.path ? fill(w.saved, { path: out.path }) : w.kept} ${w.like}`, 'laugh');
   }
 

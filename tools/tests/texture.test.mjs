@@ -81,6 +81,13 @@ const addon = () => ({
   },
 });
 
+// the same addon with an item whose name says no kind (the words of the title are not a sword, a helmet or a color):
+// the AI is the only one that can draw its texture, so the batch and no-regression tests use this one
+const oddAddon = () => {
+  const text = JSON.stringify(addon()).replaceAll('fire_sword', 'xyzzy_thing').replace('name=Fire Sword', 'name=Xyzzy Thing');
+  return JSON.parse(text);
+};
+
 // the AI answers a batch (the addon's textures) or the addon itself
 const batchAnswer = (paths) => (messages) => (messages[0].content.includes('several textures')
   ? JSON.stringify({ textures: Object.fromEntries(paths.map((p) => [p, JSON.parse(GEM)])) })
@@ -115,25 +122,46 @@ test('a texture alone: the PNG and its enlarged picture are saved, and the chat 
   assert.equal(r.preview, undefined, 'the phone shows the file, not a data: URL');
 });
 
-test('when the AI cannot draw it, the shape she already draws is the texture (the repair round is asked once)', async () => {
+test('a name with no kind: the AI is asked for a kind (one question, no repair round) and its answer is drawn', async () => {
+  reset();
+  aiAnswer = () => '{"kind":"sword","colors":["#ff6a13"]}';
+  const m = textureMaker({ brain: { lang: 'es' } });
+  const r = await m.run(m.asked('hazme una textura de cosa rara'));
+  assert.equal(aiLog.length, 1, 'one question: the kind and colors');
+  assert.match(aiLog[0][0].content, /Choose how to draw this Minecraft texture/);
+  assert.match(r.line, /Listo, dibujé/);
+  assert.equal(pngWidth(savedPngs()[0].args.b64), 16);
+});
+
+test('when the AI cannot pick a kind, the texture is a gem in the color of the name (the shape she already draws)', async () => {
   reset();
   aiAnswer = () => 'no sé dibujarlo, lo siento';
   const m = textureMaker({ brain: { lang: 'es' } });
-  const r = await m.run(m.asked('hazme una textura de espada de fuego'));
-  assert.equal(aiLog.length, 2, 'one repair round, not more');
+  const r = await m.run(m.asked('hazme una textura de cosa rara'));
+  assert.equal(aiLog.length, 1, 'no repair round for a kind');
   assert.match(r.line, /forma sencilla/);
   assert.ok(r.image?.startsWith('file:'));
   assert.equal(pngWidth(savedPngs()[0].args.b64), 16);
 });
 
-test('no AI and no shape for the idea: a plain failure, nothing saved', async () => {
+test('no AI and no kind for the idea: a gem is still drawn and saved, with the line that says the AI is needed', async () => {
   reset();
   aiStatus = false;
   const m = textureMaker({ brain: { lang: 'en' } });
   const r = await m.run(m.asked('make a texture of xyzzy plugh'));
-  assert.equal(savedPngs().length, 0);
-  assert.equal(r.image, undefined);
-  assert.equal(r.line, textureLine('en', 'noAi'));
+  assert.equal(savedPngs().length, 2, 'the texture and its enlarged picture');
+  assert.ok(r.image?.startsWith('file:'));
+  assert.equal(r.line.startsWith(textureLine('en', 'noAi')), true);
+});
+
+test('a texture whose name says the kind and color is drawn at once: the AI is never asked', async () => {
+  reset();
+  aiAnswer = () => 'lo siento';
+  const m = textureMaker({ brain: { lang: 'es' } });
+  const r = await m.run(m.asked('hazme una textura de espada de fuego'));
+  assert.equal(aiLog.length, 0);
+  assert.match(r.line, /Listo, dibujé «espada de fuego»/);
+  assert.equal(pngWidth(savedPngs()[0].args.b64), 16);
 });
 
 test('the picture AI is asked when the text AI fails and you have a picture key, and the shape is the last resort', async () => {
@@ -141,7 +169,7 @@ test('the picture AI is asked when the text AI fails and you have a picture key,
   aiAnswer = () => null;
   window.host.imageKeyOn = async () => true;
   const m = textureMaker({ brain: { lang: 'en' } });
-  const r = await m.run(m.asked('make a texture of a fire sword'));
+  const r = await m.run(m.asked('make a texture of a strange thing'));
   delete window.host.imageKeyOn;
   assert.equal(imageLog.length, 1);
   assert.match(imageLog[0], /pixel art Minecraft texture of .*flat, centered, no background/);
@@ -153,7 +181,7 @@ test('without a picture key of yours the picture service is never asked (the sha
   aiAnswer = () => null;
   window.host.imageKeyOn = async () => false;
   const m = textureMaker({ brain: { lang: 'en' } });
-  const r = await m.run(m.asked('make a texture of a fire sword'));
+  const r = await m.run(m.asked('make a texture of a strange thing'));
   delete window.host.imageKeyOn;
   assert.equal(imageLog.length, 0);
   assert.match(r.line, /simple shape/);
@@ -202,19 +230,31 @@ test('a free change only right after a texture, short, and never for a question'
   assert.equal(m.asked('ponle una gema brillante a la punta del mango'), null, 'more than six words is not a change');
 });
 
-test('«otra versión» asks the AI for another design (variation 1), and keeps the old one if it fails', async () => {
+test('«otra versión» of a named kind is another version with no AI (other colors, or another pattern for a block)', async () => {
   reset();
-  aiAnswer = () => GEM;
+  aiAnswer = () => null;
   const m = textureMaker({ brain: { lang: 'es' } });
   await m.run(m.asked('hazme una textura de espada de fuego'));
+  const before = savedPngs().length;
+  const again = await m.run(m.asked('otra versión'));
+  assert.equal(aiLog.length, 0);
+  assert.match(again.line, /Aquí va otra versión/);
+  assert.equal(savedPngs().length, before + 2, 'the texture and its enlarged picture');
+});
+
+test('«otra versión» of a texture the AI drew asks the AI for another design (variation 1), and keeps the old one if it fails', async () => {
+  reset();
+  aiAnswer = () => '{"kind":"gem","colors":["#e11d48"]}';
+  const m = textureMaker({ brain: { lang: 'es' } });
+  await m.run(m.asked('hazme una textura de cosa rara'));
   await m.run(m.asked('otra versión'));
   const last = aiLog.at(-1);
   assert.match(last[1].content, /variation 1/);
   reset();
   aiAnswer = () => null;
   const m2 = textureMaker({ brain: { lang: 'es' } });
-  aiAnswer = () => GEM;
-  await m2.run(m2.asked('hazme una textura de espada de fuego'));
+  aiAnswer = () => '{"kind":"gem","colors":["#e11d48"]}';
+  await m2.run(m2.asked('hazme una textura de cosa rara'));
   aiAnswer = () => null;
   const failed = await m2.run(m2.asked('otra versión'));
   assert.match(failed.line, /Te dejo la anterior/);
@@ -233,7 +273,7 @@ test('preview mode (the PC): the picture is a data: URL and only the texture is 
 
 test('the addon textures: an answer that is garbage gives the same spec, made 0, and the same bytes as before', async () => {
   reset();
-  const v = mc.validate(addon());
+  const v = mc.validate(oddAddon());
   assert.ok(v.ok, v.errors.join('; '));
   aiAnswer = () => 'lo siento, no puedo';
   const t = await addonTextures(v.spec, { idea: 'fire sword', lang: 'en' });
@@ -253,14 +293,14 @@ test('the addon textures: an answer that is garbage gives the same spec, made 0,
 
 test('the addon textures: a good batch replaces the shape, the spec still validates and builds, and nothing is missing', async () => {
   reset();
-  const v = mc.validate(addon());
-  aiAnswer = batchAnswer(['RP/textures/items/fire_sword.png']);
+  const v = mc.validate(oddAddon());
+  aiAnswer = batchAnswer(['RP/textures/items/xyzzy_thing.png']);
   const t = await addonTextures(v.spec, { idea: 'fire sword', lang: 'en' });
   assert.equal(t.made, 1);
   assert.equal(t.total, 1);
-  assert.deepEqual(t.paths, ['RP/textures/items/fire_sword.png']);
+  assert.deepEqual(t.paths, ['RP/textures/items/xyzzy_thing.png']);
   assert.ok(isPng(t.sheet));
-  const drawn = t.spec.files['RP/textures/items/fire_sword.png'].png;
+  const drawn = t.spec.files['RP/textures/items/xyzzy_thing.png'].png;
   assert.equal(drawn.rows.length, 16, 'the AI texture replaced the shape (finish may touch its edge)');
   assert.ok(Object.values(drawn.palette).includes('#e11d48'));
   assert.ok(mc.validate(t.spec).ok, mc.validate(t.spec).errors.join('; '));
@@ -298,7 +338,7 @@ test('minecraft.js: with a garbage texture answer the addon line is exactly the 
   reset();
   const dev = { brain: { lang: 'en' } };
   dev.texture = textureMaker(dev);
-  const addonJson = JSON.stringify(addon());
+  const addonJson = JSON.stringify(oddAddon());
   aiAnswer = (messages) => (messages[0].content.includes('several textures') ? 'nope' : addonJson);
   const mine = minecraft(dev);
   const r = await mine.run(mine.asked('make a minecraft addon with a fire sword'));
@@ -310,6 +350,20 @@ test('minecraft.js: with a garbage texture answer the addon line is exactly the 
   assert.equal(dev.texture.asked('hazla más roja'), null, 'nothing to change: no textures were made');
 });
 
+
+test('an addon whose item says its kind and color gets the texture from the words: the AI is not asked for it', async () => {
+  reset();
+  aiAnswer = () => 'lo siento';
+  const v = mc.validate(addon());
+  assert.ok(v.ok, v.errors.join('; '));
+  const t = await addonTextures(v.spec, { idea: 'fire sword', lang: 'en' });
+  assert.equal(t.made, 1);
+  assert.equal(aiLog.length, 0, 'the title says sword and fire: nothing to ask');
+  assert.ok(mc.validate(t.spec).ok, mc.validate(t.spec).errors.join('; '));
+  assert.deepEqual(mc.crossChecks(t.spec), []);
+  const drawn = t.spec.files['RP/textures/items/fire_sword.png'].png;
+  assert.ok(Object.values(drawn.palette).includes('#ff6a13'), 'the fire color is in the texture');
+});
 
 // the routes: the bubble (listen.js), the app's Chat tab (appchat.js) and the registration (host.js) use texture.js the
 // same way they use minecraft.js and image.js (read as text, like tools/ci/test-image-generation.mjs does)
