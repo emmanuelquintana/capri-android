@@ -39,6 +39,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
     private lateinit var convChip: TextView
     private var waiting: String? = null // the id of the message she's answering
     private var typingBubble: TextView? = null
+    private var undoRow: View? = null // (1.17) the «Deshacer» row under her last answer: only the last one has it
     private val dots = object : Runnable {
         override fun run() {
             val t = typingBubble ?: return
@@ -266,6 +267,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         }
         AppChat.listener = { answered(it) }
         AppChat.partialListener = { id, text -> partial(id, text) }
+        AppChat.undoneListener = { _, text, face -> if (text.isNotBlank()) { bubble(text, false, face); toEnd() } }
         Ears.voiceListener = { onVoice(it) }
         status()
         showAi()
@@ -833,6 +835,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
         field.setText("")
         // Keep the full value for AppChat, but make a large paste readable as an attachment chip.
         val shown = if (text.length > 2000) "📎 pegado.txt\n${text.take(700)}${if (text.length > 700) "…" else ""}" else text
+        dropUndo()
         bubble(shown, true, null)
         Conversations.autoName(a, Conversations.active(a), text)
         showConv()
@@ -882,6 +885,7 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
             if (r.image.isNotBlank()) showGeneratedImage(r.image, tb.parent as? LinearLayout)
             // (1.11.8) her voice's line under it (hidden until her voice says how it goes)
             val row = tb.parent as? View
+            var below: View? = row // (1.17) the undo row goes under this, after the voice line when there is one
             if (r.ok && row != null) {
                 val id = "app-${r.id}"
                 val line = ui.text("", 11f, Hud.GREEN, ui.mono).apply {
@@ -890,15 +894,35 @@ class ChatTab(private val a: Activity, private val ui: Ui, private val help: () 
                     setPadding(ui.dpi(36), 0, 0, 0)
                 }
                 list.addView(line, list.indexOfChild(row) + 1, ui.block(2))
+                below = line
                 voiceLines.keys.retainAll { it == id || voiceLines[it]?.visibility == View.VISIBLE }
                 voiceLines[id] = line
                 voiceLast[id]?.let { showVoice(line, it) }
+            }
+            // (1.17) «Deshacer» under her answer, when she just saved a change (appchat.js: undo, undoId); one tap takes it back
+            if (r.ok && r.undo.isNotBlank() && row != null && below != null) {
+                dropUndo()
+                val holder = ui.row().apply { setPadding(ui.dpi(36), 0, 0, 0) }
+                val undoBtn = ui.button(r.undo, Ui.Kind.LINE) {
+                    list.removeView(holder)
+                    if (undoRow === holder) undoRow = null
+                    AppChat.undo(a, r.undoId)
+                }.apply { alpha = 0.9f }
+                holder.addView(undoBtn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+                list.addView(holder, list.indexOfChild(below) + 1, ui.block(2))
+                undoRow = holder
             }
         }
         typingBubble = null
         ui.face(r.face)?.let { headFace.setImageBitmap(it) }
         status()
         toEnd()
+    }
+
+    /** (1.17) The «Deshacer» row of the last answer leaves the list (a new message, or a newer answer with its own). */
+    private fun dropUndo() {
+        undoRow?.let { list.removeView(it) }
+        undoRow = null
     }
 
     /** Pollinations/custom image results are downloaded off the UI thread. Tapping opens the

@@ -517,6 +517,23 @@ body {
   to { opacity: 1; transform: scale(1); }
 }
 
+/* petted (petting.js): a little heart where the finger is */
+.pet-heart {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background: #ff2d6f;
+  clip-path: polygon(14% 0, 43% 0, 43% 14%, 57% 14%, 57% 0, 86% 0, 86% 14%, 100% 14%, 100% 50%, 86% 50%, 86% 64%, 71% 64%, 71% 79%, 57% 79%, 57% 93%, 43% 93%, 43% 79%, 29% 79%, 29% 64%, 14% 64%, 14% 50%, 0 50%, 0 14%, 14% 14%);
+  pointer-events: none;
+  z-index: 60;
+  animation: pet-heart 850ms steps(9, end) forwards;
+}
+@keyframes pet-heart {
+  from { opacity: 1; transform: translateY(0) scale(0.7); }
+  to { opacity: 0; transform: translateY(-52px) scale(1.15); }
+}
+
 /* ---------- her wardrobe (wardrobe.js): a sheet from the bottom, four tabs, tiles ---------- */
 
 /* while you dress her she stands on the sheet, over its shade (and behind the sheet itself, so a
@@ -722,6 +739,8 @@ body.is-dressing .fx { z-index: 41; }
   transition: opacity 180ms steps(3, end);
 }
 .capri-pose.is-in { opacity: var(--pose-alpha, 1); }
+/* on its way out: a finger there is already on her */
+.capri-pose:not(.is-in) { pointer-events: none; }
 
 /* she's listening (hearing.js): little sound bars by her head */
 .capri-ears {

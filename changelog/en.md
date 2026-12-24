@@ -5,8 +5,13 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.17.0
 
 - **✨ What's new**
+- **Reminders: a heads-up if they may be late:** if your phone doesn’t let Capri ring on the exact minute, she tells you once when you set a reminder and offers to open “Alarms & reminders”. If you say no, it is saved anyway and she doesn’t ask again.
+- **She never looks stuck:** while waiting for the AI, Capri says what is happening (“thinking”, “the AI is busy, trying another”) and lets you cancel. If something fails (key, internet, microphone), she says it in one sentence and puts the fixing button right there.
+- **“Undo” after every action:** if she misheard an expense, list, reminder, fixed payment, habit or agenda item, say “undo” or tap the button that appears, and the last thing goes back as it was. What can’t be taken back (a sent email, message or call) she tells you.
+- **Holding and petting her, now for real:** keep your finger on Capri and her quick menu opens, no need to let go. To pet her, move a finger back and forth on her head, use two fingers or tap her twice: she purrs and little hearts come up. It works anywhere on her, and also while she floats, sits or is doing something else.
 - **Expenses and payments said backwards:** “I didn’t pay the rent” or “I didn’t spend 200” are no longer logged, and “don’t put…” is no longer taken as “put…”. And “change the last expense to 300” fixes the amount without adding another.
 - **More faithful reminders, alarms and habits:** “remind me on Friday at 3” is that Friday (not today), “in 2 days” works, “every Monday and Thursday…” no longer leaves stray words, the “weekdays” alarm repeats, and “I didn't work out today” no longer counts as done (“I didn't drink that glass” undoes the last one).
+- **The free AI answers much sooner in the chat:** replies to simple messages start in about a second instead of around fifteen; hard questions still go to the big model.
 - **“What e-mails do I have?”:** ask and she tells you who wrote and the subject of the latest ones (never the text; sensitive ones are only counted). It uses the notices she already sees with “Reply to e-mails” on, with no new permissions.
 - **Fewer misheard orders:** “when is my next class?” no longer skips the song, “remind me to pay the light bill” no longer moves your home lights, and “what bills do I have this month” now answers.
 - **Real textures in Minecraft addons:** every item, block and creature comes out with its own pixel-art texture, not a flat square. Ask for one alone ("make a texture of a fire sword"), see it in the chat and change it with “more red”, “darker” or “another version”.

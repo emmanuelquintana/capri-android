@@ -217,8 +217,10 @@ export function community({ cfg, setConfig, lang, setVisible }) {
     capri.onClick = (...a) => {
       const now = performance.now();
       const free = !capri.busy && !capri.dragging && !capri.hidden && !capri.stowed && !capri.dormant;
-      if (cfg().petDouble !== false && free && now - lastTap < DOUBLE_MS) {
+      if (cfg().petDouble !== false && free && now - Math.max(lastTap, dev.poseTap || 0) < DOUBLE_MS) {
         lastTap = 0;
+        dev.poseTap = 0;
+        if (dev.petting) return void dev.petting.once(capri.head?.()); // (1.17) petting.js, the same as with a finger on her head
         dev.panel?.hide?.();
         try { capri.voice?.play('purr'); } catch {}
         if (dev.poses?.has('ghost-pet')) dev.poses.cue('ghost-pet', { times: 2 }); // (1.14) drawn cel by cel when it's in

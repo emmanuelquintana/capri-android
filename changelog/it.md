@@ -5,8 +5,13 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.17.0
 
 - **✨ Novità**
+- **Promemoria: avviso se possono arrivare in ritardo:** se il telefono non lascia suonare Capri al minuto esatto, te lo dice una sola volta quando crei un promemoria e propone di aprire «Sveglie e promemoria». Se rifiuti, viene salvato lo stesso e non lo richiede.
+- **Non sembra mai bloccata:** mentre aspetta l’IA, Capri dice cosa succede («sto pensando», «l’IA è occupata, ne provo un’altra») e puoi annullare. Se qualcosa fallisce (chiave, internet, microfono), lo dice in una frase con il pulsante che lo risolve.
+- **«Annulla» dopo ogni azione:** se ha capito male una spesa, una lista, un promemoria, un pagamento fisso, un’abitudine o un impegno, di’ «annulla» o tocca il pulsante che appare, e l’ultima cosa torna com’era. Quello che non si può annullare (un’e-mail, un messaggio o una chiamata già inviati) te lo dice.
+- **Tenerla premuta e accarezzarla, ora davvero:** tieni il dito su Capri e si apre il suo menu rapido, senza doverlo sollevare. Per accarezzarla, passa un dito avanti e indietro sulla sua testa, usa due dita o toccala due volte: fa le fusa e spuntano dei cuoricini. Funziona in ogni punto di lei e anche mentre fluttua, è seduta o fa altro.
 - **Spese e pagamenti detti al contrario:** «non ho pagato l’affitto» o «non ho speso 200» non vengono più registrati, e «non mettere…» non è più scambiato per «metti…». E «correggi l’ultima spesa a 300» cambia l’importo senza crearne un’altra.
 - **Promemoria, sveglie e abitudini più fedeli:** «ricordami venerdì alle 3» è quel venerdì (non oggi), «tra 2 giorni» funziona, la sveglia «nei giorni feriali» si ripete, e «oggi non ho fatto sport» non conta più come fatto.
+- **L'IA gratuita risponde molto prima in chat:** le risposte ai messaggi semplici iniziano in circa un secondo invece che in una quindicina; le domande difficili vanno ancora al modello grande.
 - **«Che mail ho?»:** chiedilo e ti dice chi ha scritto e l'oggetto delle ultime (mai il testo; quelle sensibili vengono solo contate). Usa gli avvisi che già vede con «Rispondi alle mail» attivo, senza nuovi permessi.
 - **Meno ordini fraintesi:** «quando è la mia prossima lezione?» non salta più la canzone, «ricordami di pagare la luce» non muove più le luci di casa e «che pagamenti ho questo mese» ora risponde.
 - **Texture vere negli addon di Minecraft:** ogni oggetto, blocco e creatura esce con la sua texture in pixel art, non con un quadrato piatto. Chiedine una da sola («crea una texture di una spada di fuoco»), guardala in chat e cambiala con «più rossa», «più scura» o «un’altra versione».

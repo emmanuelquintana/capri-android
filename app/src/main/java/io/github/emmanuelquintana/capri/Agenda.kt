@@ -669,7 +669,11 @@ object Agenda {
         val pi = PendingIntent.getBroadcast(c, 0, Intent(c, Fire::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         if (lessons(c).isEmpty() && !calendarOn(c) && !rushing(c) && !hasReminders(c) && !hasBills(c)) return am.cancel(pi) // (1.17) chat reminders too: they were left without an alarm when there were no classes
         val at = minOf(next ?: Long.MAX_VALUE, now + LOOK_AGAIN).coerceAtLeast(now + 60_000)
-        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+        // (1.17 audit) a reminder said for 9:00 rings at 9:00, not minutes late in Doze: exact when Android lets her app (Ajustes › Alarmas y recordatorios), else as before
+        val exact = android.os.Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()
+        runCatching {
+            if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi) else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+        }.onFailure { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi) }
     }
 
     /** «Ya lo hice» on a reminder's notification (1.17): it goes away, or a repeating one sets its next round (as

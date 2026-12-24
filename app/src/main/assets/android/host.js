@@ -33,10 +33,11 @@ import { followTurns } from './turn.js';
 import { listen, callFromText, clockFromText, routineStep, routineKnows } from './listen.js';
 import { routines } from './routines.js'; // (1.17.0) your own routines by name
 import { habits } from './habits.js'; // (1.17.0) your habits with streaks: «tomé un vaso de agua» (kept on this phone)
-import { initLists } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
-import { bills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
+import { initLists, restoreRaw as restoreListsRaw } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
+import { bills, saveBills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
 import { addFixed } from './expenses.js'; // (1.17.0) a fixed payment that charged goes into the expense book (once)
-import { calendarMode } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «planea mi día», «Mi agenda»: tu agenda, solo en este aparato
+import { calendarMode, restoreRaw as restoreCalendarRaw } from './calendar.js';
+import { createUndo } from './undo.js'; // (1.17 «Deshacer») takes back what she saved (expenses, lists, agenda, payments, habits, places, routines, reminders) // (1.17.0) «ponme dentista el jueves a las 5», «planea mi día», «Mi agenda»: tu agenda, solo en este aparato
 import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
@@ -62,10 +63,12 @@ import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… b
 import * as imageCore from './image-core.js'; // (1.17.0) pictures from chat (image.js)
 import { minecraft } from './minecraft.js'; // (1.14.0) a Minecraft addon, made from a sentence (minecraft-core.js)
 import { textureMaker } from './texture.js'; // (1.17.x) a Minecraft texture, drawn as PNG (texture-core.js); the addons use it too
+import { petting } from './petting.js'; // (1.17) petted: one finger on her head, two, or two taps
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
 import { feelings } from './feelings.js'; // (1.14.0) her moods from what you do: joy, anger, sadness, boredom (feelings-core.js)
 import { keepAsking } from './away.js';
 import { chatLog } from './chatlog.js';
+import { waiting } from './waiting.js';
 import { shaking } from './shake.js';
 import { chatVoice } from './chatvoice.js'; // (1.11.7) her chat answers out loud
 import { chatAsks } from './asks.js';
@@ -706,6 +709,7 @@ const keyNoticeAt = new Map(); // provider -> ms of the last key notice
 function announceFallback(provider, badKey = false) {
   const lang = resolveLang(cfg.lang);
   const name = llm.PROVIDERS[provider]?.label || provider;
+  emit('chat:fell', { name });
   if (badKey) {
     const now = Date.now();
     const last = keyNoticeAt.get(provider);
@@ -1603,7 +1607,7 @@ function menuTemplate() {
       const models = current && chatModels?.length
         ? chatModels.map((name) => ({
           label: (cloud.free.includes(name) ? `${short(name)} · ${t.cloudFree}` : short(name)) + eye(name),
-          type: 'radio', checked: name === pickModel(cfg), click: () => updateConfig({ chatModel: name }),
+          type: 'radio', checked: name === pickModel(cfg), click: () => updateConfig({ chatModel: name, ...(provider === 'gemini' && { models: { ...cfg.models, gemini: name } }) }), // (Gemini picked here: that one answers, not the one for each question)
         }))
         : [{ label: current && chatError ? chatError.slice(0, 80) : t.noModels, enabled: false }];
       const sees = SERVICE_SEES.has(provider) ? ' 👁' : '';
@@ -2032,6 +2036,7 @@ window.host = {
   hooksStatus: after(() => hooksStatus()),
   demoWindow: async () => false, // no little terminal for her to sit on: no windows to sit on here
   openMenu: () => openMenu(touch.lastPoint()),
+  closeMenu: () => quick.close(),
   installHooks: after(() => runHooks('install', { quiet: true })),
   claudeFound: async () => true, // Claude Code may well be in Termux, or on your PC: she offers to plug in
   openClaudeHelp: () => send('open:url', { url: activeAssistant().help }),
@@ -2144,6 +2149,9 @@ window.host = {
   hearRecord: (seconds, source = 'mic', frame = false) => call('audio:record', { seconds: Math.min(60, Math.max(3, Number(seconds) || 10)), source, frame: !!frame }).catch(() => null),
   // until when every model she looks with is resting (ran out): her live looks wait till then
   lookResting: () => aiResting(lookModels()),
+  // (1.17 audit) Android only: can she ring a reminder on the exact minute? and the phone's screen to allow it
+  exactAlarm: () => call('alarm:exact').catch(() => true),
+  exactOpen: () => call('alarm:askExact').catch(() => false),
   lookWhere: after(() => {
     const model = ['ollama', 'pollinations', 'custom'].includes(cfg.provider) ? pickModel(cfg) : lookModel() || pickModel(cfg);
     const provider = cfg.provider === 'ollama' && ollama.isCloud(model) ? 'Ollama' : llm.PROVIDERS[cfg.provider]?.label || cfg.provider;
@@ -2584,6 +2592,7 @@ ready.then(() => {
     window.dev.wardrobe = closet;
     window.dev.notes = notes; // (her wardrobe sheet joins its cards as a ledge for her)
     window.dev.poses = poses({ cfg: () => cfg, wardrobe: closet });
+    window.dev.petting = petting({ onStart: () => send('recap:bump', { k: 'pets' }) }); // (1.17; Tu recap: a pat)
     window.dev.wedding = wedding({ cfg: () => cfg, setConfig: updateConfig, wardrobe: closet });
     reactions({ cfg: () => cfg }); // her reactions to your music, videos, games (react.js)
     window.dev.hearing = hearing(); // she's listening: her sign while you talk to her
@@ -2598,6 +2607,7 @@ ready.then(() => {
     // 1.10.0
     keepAsking({ lang: () => resolveLang(cfg.lang) }); // her chat closed while she thinks: she answers anyway
     chatLog(); // your chat history, kept on the phone (the app shows it)
+    waiting({ lang: () => resolveLang(cfg.lang) }); // (1.17.x) her chat says what she's waiting for, with a cancel button, and a failed answer comes with the button that fixes it
     shaking({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.12.0) you shake the phone: she reacts
     window.dev.chatVoice = chatVoice({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.11.7) her chat answers out loud
     window.dev.reading = reading(window.dev); // (1.12.0) the book you're reading: recaps without spoilers
@@ -2639,6 +2649,11 @@ ready.then(() => {
       document.addEventListener('visibilitychange', () => { if (!document.hidden) billsCheck(); });
     }
     window.dev.calendar = calendarMode({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) tu agenda: los recordatorios de tus eventos con hora, «qué tengo mañana» (calendar.js)
+    // (1.17) «Deshacer»: what she saved by voice or in her chat, taken back once (undo.js); each store is written through its module
+    window.dev.undo = createUndo({
+      lang: () => resolveLang(cfg.lang),
+      restore: { 'capri.lists': (raw) => restoreListsRaw(raw), 'capri.bills': (raw) => saveBills(raw), 'capri.calendar': (raw) => restoreCalendarRaw(raw), after: () => {} },
+    });
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

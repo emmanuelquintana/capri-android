@@ -44,6 +44,8 @@ class OnboardingActivity : Activity() {
     private var at = 0
     private var name = ""
     private var only = -1 // just one page (Settings: her AI), then back
+    private val flow = OnboardingFlow.flow // (1.17) the pages you meet, in order (the AI page is off the line)
+    private var aiDetour = false // (1.17) her AI was opened from the ready page: its Back and its end go back there
 
     // her AI page
     private var aiChoice = "pollinations"
@@ -81,7 +83,7 @@ class OnboardingActivity : Activity() {
         // where you are: six segments and 01/06
         val top = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(20), ui.dpi(20), ui.dpi(4)) }
         steps = ui.row()
-        for (i in 0 until PAGES) steps.addView(View(this), LinearLayout.LayoutParams(0, ui.dpi(4), 1f).apply { rightMargin = ui.dpi(4) })
+        for (i in flow.indices) steps.addView(View(this), LinearLayout.LayoutParams(0, ui.dpi(4), 1f).apply { rightMargin = ui.dpi(4) })
         top.addView(steps, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         count = ui.text("", 11f, Hud.PAPER_3, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) }
         top.addView(count)
@@ -92,7 +94,7 @@ class OnboardingActivity : Activity() {
         frame.addView(scroll, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
 
         nav = ui.row().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), ui.dpi(20)) }
-        back = ui.button(getString(R.string.ob_back), Ui.Kind.LINE) { go(at - 1) }
+        back = ui.button(getString(R.string.ob_back), Ui.Kind.LINE) { go(before(at)) }
         next = ui.button(getString(R.string.ob_next)) { onNext() }
         nav.addView(back, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = ui.dpi(12) })
         nav.addView(next, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
@@ -103,7 +105,7 @@ class OnboardingActivity : Activity() {
         setContentView(root)
         only = intent.getIntExtra(EXTRA_ONLY, -1)
         if (only >= 0) top.visibility = View.GONE
-        go(if (only >= 0) only else 0)
+        go(if (only >= 0) only else intent.getIntExtra("resumeAt", 0).takeIf { it in flow } ?: 0) // (1.17) after changing the language here, the welcome comes back to the same page
     }
 
     override fun onResume() {
@@ -123,7 +125,7 @@ class OnboardingActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (at > 0 && only < 0) go(at - 1) else super.onBackPressed()
+        if (at > 0 && only < 0) go(before(at)) else super.onBackPressed()
     }
 
     private val callMe get() = name.ifBlank { getString(R.string.choom) }
@@ -141,11 +143,12 @@ class OnboardingActivity : Activity() {
         at = to
         page.removeAllViews()
         permRows.clear()
-        for (i in 0 until PAGES) steps.getChildAt(i).background = Hud.Plate(if (i <= at) Hud.YELLOW else Hud.LINE_STRONG, 0, cut = 0f, stroke = 0f, offset = 0f)
-        count.text = "%02d/%02d".format(at + 1, PAGES)
+        val pos = OnboardingFlow.position(at, aiDetour) // (1.17) the bar and the 01/06 count show the pages you meet
+        for (i in flow.indices) steps.getChildAt(i).background = Hud.Plate(if (i <= pos) Hud.YELLOW else Hud.LINE_STRONG, 0, cut = 0f, stroke = 0f, offset = 0f)
+        count.text = "%02d/%02d".format(pos + 1, flow.size)
         nav.visibility = if (at == 0) View.GONE else View.VISIBLE
         back.visibility = if (at > 0) View.VISIBLE else View.GONE
-        next.text = getString(if (at == PAGES - 1) R.string.main_start else if (only >= 0) R.string.ai_use else R.string.ob_next).uppercase()
+        next.text = getString(if (only < 0 && at == flow.last()) R.string.main_start else if (only >= 0) R.string.ai_use else R.string.ob_next).uppercase()
         scroll.scrollTo(0, 0)
         if (at > 0 && ui.motionLevel > 0) { // (1.17) each page glides in from the right, not a hard cut
             page.alpha = 0f; page.translationX = ui.dp(20f)
@@ -170,16 +173,21 @@ class OnboardingActivity : Activity() {
                     name = typed
                     CapriSettings.setName(this, typed)
                 }
-                go(2)
+                go(after(1))
             }
             2 -> useAi()
-            3 -> saveFishKey { go(4) } // (1.17) her voice: a typed key is checked and kept; blank, it just goes on
-            4 -> if (Settings.canDrawOverlays(this)) go(5) else Toast.makeText(this, R.string.ob_need_overlay, Toast.LENGTH_LONG).show()
-            5 -> go(6)
+            3 -> saveFishKey { go(after(3)) } // (1.17) her voice: a typed key is checked and kept; blank, it just goes on
+            4 -> if (Settings.canDrawOverlays(this)) go(after(4)) else Toast.makeText(this, R.string.ob_need_overlay, Toast.LENGTH_LONG).show()
+            5 -> go(after(5))
             6 -> finishAndStart()
-            else -> go(at + 1)
+            else -> go(after(at))
         }
     }
+
+    // (1.17) the line of pages (OnboardingFlow): the next and the back of each page, and where her AI leads
+    private fun after(i: Int) = OnboardingFlow.after(i)
+    private fun before(i: Int) = OnboardingFlow.before(i, aiDetour)
+    private fun afterAi() = OnboardingFlow.afterAi(aiDetour)
 
     // ---------- her line on each page: her face, what she says typed out ----------
 
@@ -201,7 +209,7 @@ class OnboardingActivity : Activity() {
         row.addView(words, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         page.addView(row)
         ui.glitchIn(row)
-        ui.type(said, line)
+        typeReserved(said, line)
         if (quote != null) {
             val q = ui.text(quote, 15f, Hud.PAPER_2, ui.body).apply {
                 setLineSpacing(0f, 1.2f)
@@ -211,6 +219,30 @@ class OnboardingActivity : Activity() {
             page.addView(q, ui.block(16))
             ui.glitchIn(q, 250)
         }
+    }
+
+    /**
+     * (1.17) Her line typed out, with its whole height kept from the first letter: the rest is drawn transparent, so the
+     * title never grows (or reads cut: «¿Cómo quieres que te») while it is still being typed, in any language.
+     */
+    private fun typeReserved(view: TextView, line: String) {
+        view.tag = line
+        var i = 0
+        fun paint() {
+            val sp = android.text.SpannableString(line)
+            if (i < line.length) sp.setSpan(android.text.style.ForegroundColorSpan(android.graphics.Color.TRANSPARENT), i, line.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            view.text = sp
+        }
+        paint()
+        val tick = object : Runnable {
+            override fun run() {
+                if (view.tag !== line || isFinishing) return
+                i = minOf(line.length, i + 1)
+                paint()
+                if (i < line.length) view.postDelayed(this, 22L)
+            }
+        }
+        view.postDelayed(tick, 22L)
     }
 
     /** The cyan rule down the left of her quotes. */
@@ -341,6 +373,24 @@ class OnboardingActivity : Activity() {
         }
         page.addView(chips, ui.block(14))
         ui.glitchIn(chips, 550)
+        // (1.17) the language: the phone's by default, changed right here (three rows of the nine, each in its own words)
+        page.addView(ui.text(getString(R.string.ob_lang), 12f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }, ui.block(22))
+        val now = Lang.current(this)
+        val langs = Lang.LANGS
+        for (rowCodes in langs.chunked(3)) {
+            val row = ui.row()
+            for (code in rowCodes) {
+                row.addView(ui.button(Lang.name(code), if (code == now) Ui.Kind.GREEN else Ui.Kind.LINE) {
+                    if (code == now) return@button
+                    val typed = (page.findViewWithTag<EditText>("name"))?.text?.toString()?.trim().orEmpty()
+                    if (typed.isNotEmpty()) { name = typed; CapriSettings.setName(this, typed) }
+                    Lang.set(this, code)
+                    intent.putExtra("resumeAt", 1)
+                    recreate()
+                }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = ui.dpi(6); bottomMargin = ui.dpi(6) })
+            }
+            page.addView(row, ui.block(6))
+        }
     }
 
     // ---------- 03: her AI ----------
@@ -379,7 +429,7 @@ class OnboardingActivity : Activity() {
             minimumHeight = ui.dpi(48) // (1.17) thumb-sized
             setPadding(0, ui.dpi(8), 0, ui.dpi(8))
             isClickable = true
-            setOnClickListener { go(3) }
+            setOnClickListener { go(afterAi()) }
         }
         page.addView(skip)
     }
@@ -401,16 +451,16 @@ class OnboardingActivity : Activity() {
             runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FISH_KEYS))) }
         }, ui.block(12))
         val f = ui.field(getString(R.string.fish_key_hint), secret = true).apply {
-            setOnEditorActionListener { _, _, _ -> saveFishKey { go(4) }; true }
+            setOnEditorActionListener { _, _, _ -> saveFishKey { go(after(3)) }; true }
         }
         fishField = f
         page.addView(ui.withPaste(f), ui.block(12))
         val status = ui.text(if (FishVoice.hasKey(this)) getString(R.string.ob_voice_have) else "", 14f, Hud.GREEN, ui.mono).apply { setLineSpacing(0f, 1.15f) }
         fishStatus = status
         page.addView(status, ui.block(8))
-        page.addView(ui.button(getString(R.string.ob_voice_save), Ui.Kind.GREEN) { saveFishKey { go(4) } }, ui.block(10))
+        page.addView(ui.button(getString(R.string.ob_voice_save), Ui.Kind.GREEN) { saveFishKey { go(after(3)) } }, ui.block(10))
         // the way out, as big as the next button: no key is fine
-        page.addView(ui.button(getString(R.string.ob_voice_skip)) { go(4) }, ui.block(18))
+        page.addView(ui.button(getString(R.string.ob_voice_skip)) { go(after(3)) }, ui.block(18))
     }
 
     /**
@@ -624,7 +674,7 @@ class OnboardingActivity : Activity() {
             CapriSettings.useSaved(this, provider)
             aiStatus?.setTextColor(Hud.GREEN)
             aiStatus?.text = getString(R.string.ai_ok, aiName(provider))
-            aiStatus?.postDelayed({ if (at == 2) go(3) }, 700)
+            aiStatus?.postDelayed({ if (at == 2) go(afterAi()) }, 700)
             return
         }
         checking = true
@@ -636,7 +686,7 @@ class OnboardingActivity : Activity() {
                 checking = false
                 if (why == null) {
                     aiStatus?.text = getString(R.string.ai_ok, aiName(provider))
-                    aiStatus?.postDelayed({ if (at == 2) go(3) }, 900)
+                    aiStatus?.postDelayed({ if (at == 2) go(afterAi()) }, 900)
                 } else {
                     aiStatus?.setTextColor(Hud.RED)
                     aiStatus?.text = if (why == "badkey" || why == "?") getString(R.string.ai_bad_key) else getString(R.string.ai_fail, why)
@@ -658,8 +708,9 @@ class OnboardingActivity : Activity() {
         says("wide", getString(R.string.ob_perm_line), getString(R.string.ob_perm_how))
         listen("guide.ob.s3", "${getString(R.string.ob_perm_line)} ${getString(R.string.ob_perm_how)}")
         val all = Permissions.all(this)
-        val must = all.filter { it.required }
-        val extra = all.filter { !it.required }
+        // (1.17) only the overlay is asked here; the rest fold under «más» and are asked later, in context
+        val must = all.filter { it.title == R.string.perm_overlay_title }
+        val extra = all.filter { it.title != R.string.perm_overlay_title }
         for ((i, p) in must.withIndex()) {
             val (view, refresh) = Permissions.row(this, ui, p)
             page.addView(view, ui.block(if (i == 0) 20 else 12))
@@ -670,7 +721,7 @@ class OnboardingActivity : Activity() {
         if (extra.isNotEmpty()) {
             val box = ui.col().apply { visibility = View.GONE }
             for (p in extra) {
-                val (view, refresh) = Permissions.row(this, ui, p)
+                val (view, refresh) = Permissions.row(this, ui, p, softened = true)
                 box.addView(view, ui.block(12))
                 permRows.add(refresh)
             }
@@ -701,14 +752,25 @@ class OnboardingActivity : Activity() {
     // ---------- 07: ready ----------
 
     private fun donePage() {
+        aiDetour = false // (1.17) back here, the detour to her AI is over
         page.gravity = Gravity.TOP
         says("laugh", getString(R.string.ob_done_line, callMe), getString(R.string.ob_done_how))
+        // (1.17) «Prueba algo ya»: one question, typed in her chat when she opens; you only press send
+        page.addView(ui.text(getString(R.string.ob_try).uppercase(), 11f, Hud.GREEN, ui.mono).apply { letterSpacing = 0.12f }, ui.block(22))
+        for (q in listOf(R.string.ob_try1, R.string.ob_try2, R.string.ob_try3)) {
+            page.addView(ui.button(getString(q), Ui.Kind.LINE) { finishAndStart(ask = getString(q)) }, ui.block(10))
+        }
+        // (1.17) her AI or your own key: from here, and Back brings you back to this page
+        page.addView(ui.button(getString(R.string.ob_done_ai), Ui.Kind.LINE) { aiDetour = true; go(2) }, ui.block(18))
     }
 
-    private fun finishAndStart() {
+    /** [ask]: a question from «Prueba algo ya», sent to her chat as the first thing to type (MainActivity: firstAsk). */
+    private fun finishAndStart(ask: String? = null) {
         done(this)
         if (Settings.canDrawOverlays(this) && !CapriService.running) CapriService.start(this)
-        startActivity(Intent(this, MainActivity::class.java))
+        val intent = Intent(this, MainActivity::class.java)
+        if (ask != null) intent.putExtra(MainActivity.EXTRA_TAB, MainActivity.TAB_CHAT).putExtra("firstAsk", ask)
+        startActivity(intent)
         finish()
     }
 
@@ -718,7 +780,7 @@ class OnboardingActivity : Activity() {
     }
 
     companion object {
-        private const val PAGES = 7 // (1.17) her voice page is the 4th; her size page (SizePicker) is the 6th, before ready
+        private const val PAGES = 7 // (1.17) the page numbers 0..6; the line you meet is OnboardingFlow.flow (her AI, 2, is off it)
         const val EXTRA_ONLY = "only"
         const val PAGE_AI = 2
         private const val PREFS = "app"
@@ -787,13 +849,14 @@ object Permissions {
     const val CALENDAR = 3 // (1.9.0: only from «Tú», if you want her to read your calendar)
 
     /** Its card (tag, title, why, and a GRANT plate or a mark) and how to redraw it. */
-    fun row(a: Activity, ui: Ui, p: Perm): Pair<View, () -> Unit> {
+    fun row(a: Activity, ui: Ui, p: Perm, softened: Boolean = false): Pair<View, () -> Unit> {
+        val req = p.required && !softened // (1.17) the welcome's folded ones read «opcional» even if the Permissions tab calls them required
         val card = ui.card()
         val top = ui.row()
-        val tag = ui.text(a.getString(if (p.required) R.string.perm_required else R.string.perm_optional), 10f, Hud.INK, ui.mono).apply {
+        val tag = ui.text(a.getString(if (req) R.string.perm_required else R.string.perm_optional), 10f, Hud.INK, ui.mono).apply {
             letterSpacing = 0.12f
             setPadding(ui.dpi(6), ui.dpi(2), ui.dpi(6), ui.dpi(2))
-            background = Hud.Plate(if (p.required) Hud.YELLOW else Hud.PAPER_3, 0, cut = 0f, stroke = 0f, offset = 0f)
+            background = Hud.Plate(if (req) Hud.YELLOW else Hud.PAPER_3, 0, cut = 0f, stroke = 0f, offset = 0f)
         }
         top.addView(tag)
         top.addView(View(a), LinearLayout.LayoutParams(0, 1, 1f))
@@ -809,7 +872,7 @@ object Permissions {
             val ok = p.granted()
             mark.text = if (ok) "✓ " + a.getString(R.string.main_granted) else ""
             grant.visibility = if (ok) View.GONE else View.VISIBLE
-            card.background = ui.plate(if (ok) Hud.LINE_STRONG else if (p.required) Hud.YELLOW else Hud.LINE_STRONG)
+            card.background = ui.plate(if (ok) Hud.LINE_STRONG else if (req) Hud.YELLOW else Hud.LINE_STRONG)
         }
         refresh()
         return card to refresh

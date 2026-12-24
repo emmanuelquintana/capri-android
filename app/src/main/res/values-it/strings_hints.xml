@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_label">CONSIGLIO</string>
+    <string name="hint_ok">Capito</string>
+    <string name="hint_menu">Tieniti premuto su di me per aprire il mio menu.</string>
+    <string name="hint_size">Ti sembro troppo grande o troppo piccola? Puoi cambiare la mia dimensione nelle Impostazioni.</string>
+    <string name="hint_size_do">Cambia dimensione</string>
+    <string name="hint_ears">Se vuoi, dimmi «Ehi Capri» senza toccare il telefono. Si attiva in Impostazioni › Voce.</string>
+    <string name="hint_ears_do">Attiva il mio udito</string>
+    <string name="hint_notify">Consenti le mie notifiche così posso ricordarti le cose in tempo.</string>
+    <string name="hint_notify_do">Consenti notifiche</string>
+    <string name="hint_search">Con la lente trovi qualsiasi cosa di Capri.</string>
+</resources>
