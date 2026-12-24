@@ -3,7 +3,7 @@
 //
 //   node tools/ci/touch-test.mjs app.apk
 
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 const PKG = 'io.github.emmanuelquintana.capri';
@@ -31,7 +31,16 @@ const connect = async () => {
       ws = new WebSocket(page.webSocketDebuggerUrl);
       await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = ws.onclose = () => no(new Error('no line to her page')); setTimeout(ws.onclose, 10000); });
       app ||= pid;
-      if (pid !== app) throw Object.assign(new Error('her app went down and came back'), { fatal: true });
+      if (pid !== app) {
+        // Android takes her down with Google Play services when those restart on their own, as they do on a new emulator:
+        // all of it again, once. Any other reason is hers, and a failure.
+        const why = sh(`logcat -d | grep -E "Killing ${app}:${PKG}" | tail -1; true`).trim();
+        console.log('     (her app went down)', why);
+        if (/in dying proc com\.google\.android\.gms/.test(why) && !process.env.AGAIN) {
+          process.exit(spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit', env: { ...process.env, AGAIN: '1' } }).status ?? 1);
+        }
+        throw Object.assign(new Error('her app went down and came back'), { fatal: true });
+      }
       ws.onclose = () => { // (the line to her page, cut: what was going on, and what was asked fails)
         lost += 1;
         console.log('     (the line to her page was cut)');
