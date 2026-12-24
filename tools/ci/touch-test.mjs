@@ -67,7 +67,7 @@ const reset = () => ev(`
     capri.__spied = true;
     const pet = capri.onPet; capri.onPet = (p, ...a) => { if (p === 'start') window.__g.pets += 1; return pet?.call(capri, p, ...a); };
     const up = capri.pickUp.bind(capri); capri.pickUp = (...a) => { window.__g.grabs += 1; return up(...a); };
-    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, () => window.__g.touch.push(`${t.slice(5)}@${Math.round(performance.now())}`), true);
+    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, () => window.__g.touch.push(t.slice(5) + '@' + Math.round(performance.now())), true);
   }
   window.__g = { pets: 0, grabs: 0, touch: [] };
   await new Promise((r) => setTimeout(r, 1500));
