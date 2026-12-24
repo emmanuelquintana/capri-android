@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_label">ヒント</string>
+    <string name="hint_ok">わかった</string>
+    <string name="hint_menu">私を長押しすると、メニューが開きます。</string>
+    <string name="hint_size">私の大きさは合っていますか？設定で大きさを変えられます。</string>
+    <string name="hint_size_do">大きさを変える</string>
+    <string name="hint_ears">よければ、スマホに触れずに「ねえCapri」と話しかけてください。設定 › 音声 で有効にできます。</string>
+    <string name="hint_ears_do">耳をオンにする</string>
+    <string name="hint_notify">通知を許可すると、大事なことを時間どおりお知らせできます。</string>
+    <string name="hint_notify_do">通知を許可</string>
+    <string name="hint_search">ルーペで Capri の中の何でも探せます。</string>
+</resources>

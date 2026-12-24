@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_label">СОВЕТ</string>
+    <string name="hint_ok">Понятно</string>
+    <string name="hint_menu">Зажми меня, чтобы открыть моё меню.</string>
+    <string name="hint_size">Я слишком большая или слишком маленькая для тебя? Размер можно поменять в Настройках.</string>
+    <string name="hint_size_do">Сменить размер</string>
+    <string name="hint_ears">Если хочешь, скажи «Окей, Capri», не трогая телефон. Включается в Настройках › Голос.</string>
+    <string name="hint_ears_do">Включить мой слух</string>
+    <string name="hint_notify">Разреши мои уведомления, чтобы я мог вовремя напоминать тебе о делах.</string>
+    <string name="hint_notify_do">Разрешить уведомления</string>
+    <string name="hint_search">С помощью лупы можно найти что угодно в Capri.</string>
+</resources>

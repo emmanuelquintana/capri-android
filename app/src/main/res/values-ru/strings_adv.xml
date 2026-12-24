@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_adv">Дополнительно</string>
+    <string name="set_adv_title">Другие настройки</string>
+    <string name="set_adv_how">То, чем вы будете пользоваться редко: её характер, режимы, телефон, плеер, новости и дом. Ничего не удалено, поиск найдёт всё.</string>
+</resources>
