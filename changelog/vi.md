@@ -7,6 +7,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **✨ Có gì mới**
 - **Chi tiêu và thanh toán nói ngược:** «chưa trả tiền điện» hay «không tiêu 200» không còn bị ghi lại, và «đừng bật…» không bị hiểu thành «bật…». Còn «sửa khoản chi cuối thành 300» đổi số tiền mà không tạo khoản mới.
 - **Nhắc nhở, báo thức và thói quen chính xác hơn:** «nhắc tôi thứ Sáu lúc 3 giờ» là đúng thứ Sáu đó (không phải hôm nay), «sau 2 ngày» dùng được, báo thức «các ngày trong tuần» lặp lại, và «hôm nay tôi không tập» không còn tính là đã làm.
+- **AI miễn phí trả lời trong khung chat nhanh hơn nhiều:** tin nhắn đơn giản bắt đầu được trả lời sau khoảng một giây thay vì khoảng mười lăm giây; câu hỏi khó vẫn dùng mô hình lớn.
 - **«Tôi có email nào?»:** hỏi là cô ấy cho biết ai gửi và tiêu đề của các email gần nhất (không bao giờ đọc nội dung; email nhạy cảm chỉ đếm). Dùng các thông báo cô ấy đã thấy khi bật «Trả lời email», không cần quyền mới.
 - **Ít hiểu nhầm lệnh hơn:** «buổi học tiếp theo khi nào?» không còn chuyển bài, «nhắc tôi trả tiền điện» không còn đụng đèn trong nhà, và «tháng này có khoản thanh toán nào» đã trả lời được.
 - **Texture thật cho addon Minecraft:** mỗi vật phẩm, khối và sinh vật đều có texture pixel art riêng, không còn là ô vuông trơn. Có thể nhờ riêng một texture (“làm texture một thanh kiếm lửa”), xem trong chat và đổi bằng “đỏ hơn”, “tối hơn” hoặc “phiên bản khác”.

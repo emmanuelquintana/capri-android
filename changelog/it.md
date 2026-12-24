@@ -7,6 +7,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **✨ Novità**
 - **Spese e pagamenti detti al contrario:** «non ho pagato l’affitto» o «non ho speso 200» non vengono più registrati, e «non mettere…» non è più scambiato per «metti…». E «correggi l’ultima spesa a 300» cambia l’importo senza crearne un’altra.
 - **Promemoria, sveglie e abitudini più fedeli:** «ricordami venerdì alle 3» è quel venerdì (non oggi), «tra 2 giorni» funziona, la sveglia «nei giorni feriali» si ripete, e «oggi non ho fatto sport» non conta più come fatto.
+- **L'IA gratuita risponde molto prima in chat:** le risposte ai messaggi semplici iniziano in circa un secondo invece che in una quindicina; le domande difficili vanno ancora al modello grande.
 - **«Che mail ho?»:** chiedilo e ti dice chi ha scritto e l'oggetto delle ultime (mai il testo; quelle sensibili vengono solo contate). Usa gli avvisi che già vede con «Rispondi alle mail» attivo, senza nuovi permessi.
 - **Meno ordini fraintesi:** «quando è la mia prossima lezione?» non salta più la canzone, «ricordami di pagare la luce» non muove più le luci di casa e «che pagamenti ho questo mese» ora risponde.
 - **Texture vere negli addon di Minecraft:** ogni oggetto, blocco e creatura esce con la sua texture in pixel art, non con un quadrato piatto. Chiedine una da sola («crea una texture di una spada di fuoco»), guardala in chat e cambiala con «più rossa», «più scura» o «un’altra versione».

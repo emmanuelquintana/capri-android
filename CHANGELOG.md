@@ -8,6 +8,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **✨ Novedades**
 - **Gastos y pagos al revés:** «no pagué la luz» o «no gasté 200» ya no se anotan; «no pongas…» no se confunde con «pon…». Y «corrige el último gasto a 300» cambia el importe sin crear otro.
 - **Recordatorios, alarmas y hábitos más fieles:** «recuérdame el viernes a las 3» es ese viernes (no hoy), «en 2 días» funciona, «todos los lunes y jueves…» ya no deja palabras sueltas, la alarma «de lunes a viernes» se repite, y «no hice ejercicio hoy» ya no cuenta como hecho (con «no tomé ese vaso» deshace el último).
+- **La IA gratis contesta mucho antes en el chat:** los mensajes sencillos empiezan a responderse en alrededor de un segundo en vez de unos quince; las preguntas difíciles siguen yendo al modelo grande.
 - **«¿Qué correos tengo?»:** pregúntaselo y te dice quién te escribió y el asunto de los últimos (nunca el texto; los sensibles solo los cuenta). Usa los avisos que ya ve con «Responder correos» encendido, sin permisos nuevos.
 - **Menos órdenes mal entendidas:** «¿cuándo es mi próxima clase?» ya no salta la canción, «recuérdame pagar la luz» ya no mueve las luces de casa y «qué pagos tengo este mes» ya responde.
 - **Texturas de verdad en los addons de Minecraft:** cada objeto, bloque y criatura sale con su textura en pixel art, no con un cuadro liso. Pídela sola («hazme una textura de espada de fuego»), mírala en el chat y cámbiala con «más roja», «más oscura» o «otra versión».
