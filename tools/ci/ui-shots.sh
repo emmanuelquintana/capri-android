@@ -108,7 +108,7 @@ tap "con una clave"
 shot 06-ai-key 2
 tap "ollama"
 shot 07-ai-pc 2
-tap "ahora no"
+adb shell input keyevent KEYCODE_BACK # back from the AI page goes to the last page, never out of the welcome
 shot 10b-done-again 2
 # before she starts (her page animates forever, and the hierarchy dump waits for stillness):
 # where the pill bar's tabs are, from the main screen
@@ -494,8 +494,8 @@ adb shell wm size reset; adb shell wm density reset
 # (1.17) the whole welcome in German and Russian (the longest texts) on the small screen, fresh data each time
 for loc in de-DE ru-RU; do
   case $loc in
-    de-DE) START="los"; NEXT="weiter"; SKIP="überspringen";;
-    ru-RU) START="начать"; NEXT="далее"; SKIP="пропустить";;
+    de-DE) START="los"; NEXT="weiter";;
+    ru-RU) START="начать"; NEXT="далее";;
   esac
   adb shell wm size 720x1280; adb shell wm density 240
   adb shell pm clear $PKG >/dev/null
@@ -510,7 +510,7 @@ for loc in de-DE ru-RU; do
   shot "20-$loc-size" 4
   tap "$NEXT"
   shot "20-$loc-voice" 4
-  tap "$SKIP"
+  tap "$NEXT"
   shot "20-$loc-perms" 4
   adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
   tap "$NEXT"
