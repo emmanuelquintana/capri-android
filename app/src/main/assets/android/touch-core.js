@@ -10,6 +10,7 @@ export const HELD_RUN = 16; // the same once she's held: more than a finger that
 export const TURNS = 2; // times it turns back before it's petting
 export const FIRST_MS = 320; // one way only for this long: moving her, slowly
 export const NEXT_MS = 700; // after a stroke, this long for the next one
+export const GAP_MS = 150; // a finger that moves is heard more often than this: more, and what it did in between was lost
 
 // Strokes: how many times a finger turned back, whichever way it goes (across her hair, or down it).
 export class Strokes {
@@ -44,13 +45,20 @@ export class Finger {
     this.y = y;
     this.reach = reach;
     this.held = false;
-    this.moving = 0; // when it began to move
-    this.strokes = new Strokes(x, y);
     this.is = null; // 'pet' | 'drag', once it's known
+    this.moving = 0; // when it began to move
+    this.at = 0; // the last heard of it
+    this.strokes = new Strokes(x, y);
   }
 
-  move(x, y, t) {
+  // Moves come in the order the finger made them, but on a slow phone the WebView joins several in one and gives it
+  // the time of the first: a time before the last one means nothing.
+  move(x, y, time) {
     if (this.is) return this.is;
+    const t = Math.max(time, this.at);
+    // (time nobody heard anything of doesn't count: touch.js looks after a finger that stops)
+    if (this.moving && t - this.at > GAP_MS) this.moving += t - this.at;
+    this.at = t;
     const d = Math.hypot(x - this.x, y - this.y);
     if (this.held) {
       // (wide strokes after all: petting that her page heard late, on a slow phone)

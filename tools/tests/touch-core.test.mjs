@@ -70,3 +70,25 @@ test('held, but it was wide strokes heard late (a slow phone): petting', () => {
   f.held = true;
   assert.equal(run(f, rub(22, 6)), 'pet');
 });
+
+// from the emulator (24-12): the moves as her page heard them, some with the time of an earlier one
+test('moves joined by a slow phone, with times that go back: still petting', () => {
+  const heard = {
+    a: [[51079, 214], [51473, 177], [51111, 182], [51545, 196], [51772, 216], [51580, 209], [51965, 175], [51806, 176], [51998, 177], [51998, 182], [52342, 208]],
+    b: [[62871, 177], [61898, 179], [63273, 208], [62902, 199], [63401, 182], [63523, 177], [63462, 182], [63709, 208], [63632, 215], [63838, 221], [63806, 223]],
+  };
+  for (const all of Object.values(heard)) {
+    const f = new Finger({ x: 199, y: 100, reach: 60 });
+    let is = null;
+    for (const [t, x] of all) is ||= f.move(x, 100, t);
+    assert.equal(is, 'pet');
+  }
+});
+
+test('a gap in what is heard is not time spent going one way', () => {
+  const f = new Finger({ x: 199, y: 100, reach: 60 });
+  assert.equal(f.move(179, 100, 60), null);
+  assert.equal(f.move(177, 100, 1031), null);
+  assert.equal(f.move(208, 100, 1430), null);
+  assert.equal(f.move(182, 100, 1560), 'pet');
+});

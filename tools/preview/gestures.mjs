@@ -144,6 +144,11 @@ await check('her menu opens with the finger still down', async (p) => {
   await page.evaluate((o) => { window.__g.early = o; }, open);
 }, (g) => g.early && g.menu);
 await check('one finger back and forth on her head: petted, not picked up', (p) => rub(p.head), (g) => g.pets === 1 && !g.grabs && !g.menu);
+await check('held just as one of her drawings comes in: her menu', async (p) => {
+  await inPose('music');
+  await page.evaluate(() => document.querySelector('.capri-pose').classList.remove('is-in')); // (as it is on its first frame)
+  await hold(p.legs);
+}, (g) => g.menu);
 await check('petted in one of her drawings', async (p) => { await inPose(); await rub(p.head); }, (g) => g.pets === 1 && !g.grabs);
 await check('two fingers: petted', (p) => rub(p.head, { two: true }), (g) => g.pets === 1 && !g.grabs);
 await check('two taps: petted', async (p) => { await tap(p.head); await wait(140); await tap(p.head); await wait(2400); }, (g) => g.pets === 1);
@@ -158,6 +163,19 @@ await check('dragged so fast that only the lift is heard', async (p) => page.eva
   go('touchstart', [t(x, y)], [t(x, y)]);
   go('touchend', [], [t(x + 90, y - 110)]);
 }, p.legs), (g) => g.grabs === 1 && Math.abs(g.pos.x - 200) > 50);
+for (const ms of [550, 1000]) {
+  await check(`dragged, but only the lift is heard, ${ms} ms later: moved, no menu`, async (p) => {
+    await page.evaluate(async ([x, y, still]) => {
+      const el = document.elementFromPoint(x, y);
+      const t = (cx, cy) => new Touch({ identifier: 7, target: el, clientX: cx, clientY: cy });
+      const go = (type, on, ch) => el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: on, changedTouches: ch }));
+      go('touchstart', [t(x, y)], [t(x, y)]);
+      await new Promise((r) => setTimeout(r, still));
+      go('touchend', [], [t(x + 90, y - 110)]);
+    }, [...p.head, ms]);
+    await wait(400);
+  }, (g) => g.grabs === 1 && !g.menu && Math.abs(g.pos.x - 200) > 50);
+}
 await check('held while the phone is stuck, heard all at once: her menu', async (p) => {
   const t = Date.now() / 1000;
   const [x, y] = p.head;
@@ -174,6 +192,29 @@ await check('petted on a phone that hears of it late', async (p) => {
   await touch('touchEnd', 61, 0);
   await wait(300);
 }, (g) => g.pets === 1 && !g.grabs);
+// (her page stuck now and then while the finger goes on: what it missed comes as one move, or late, all of a sudden)
+for (const stuck of [250, 450, 700]) {
+  await check(`petted while her page gets stuck ${stuck} ms at a time`, async (p) => {
+    const [x, y] = p.head;
+    await page.evaluate((ms) => {
+      window.__heard = [];
+      window.addEventListener('touchmove', (e) => window.__heard.push([Math.round(e.timeStamp), Math.round(performance.now() - e.timeStamp), Math.round(e.touches[0].clientX)]), true);
+      let left = Math.ceil(1900 / (ms + 40));
+      const block = () => { const t = performance.now(); while (performance.now() - t < ms); if (--left > 0) setTimeout(block, 40); };
+      setTimeout(block, 60);
+    }, stuck);
+    const sent = [send('touchStart', [x, y])];
+    const t = Date.now();
+    for (let i = 1; i <= 60; i++) {
+      await new Promise((r) => setTimeout(r, t + i * 30 - Date.now()));
+      sent.push(send('touchMove', [x + Math.sin((i / 8) * Math.PI) * 24, y]));
+    }
+    sent.push(send('touchEnd'));
+    await Promise.all(sent);
+    await wait(400);
+    if (process.env.HEARD) console.log(JSON.stringify(await page.evaluate(() => window.__heard)));
+  }, (g) => g.pets === 1 && !g.grabs);
+}
 await check('held and then dragged: moved, no menu', (p) => drag(p.head, [300, 300], 520), (g) => g.grabs === 1 && !g.menu);
 await check('dragged out of one of her drawings', async (p) => { await inPose(); await drag(p.head, [300, 300]); }, (g) => g.grabs === 1 && Math.abs(g.pos.x - 200) > 50);
 if (errors.length) console.log('errors:', [...new Set(errors)].join(' | '));
