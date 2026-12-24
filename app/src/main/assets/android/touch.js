@@ -24,6 +24,9 @@ const RECENT_MS = 4000; // a touch this recent still counts as "the pointer is h
 const HOLD_MS = 420; // held still this long: let go for her menu
 const MENU_MS = 750; // …or keep holding: it opens by itself
 const MENU_SLOP = 36; // her menu open and the finger still down: this far and it meant to move her
+const QUIET_MS = 120; // how often a finger that began to move and stopped is looked at…
+const QUIETS = 3; // …and how many times in a row with nothing new from it, before time alone says it's moving her
+const LATE_MS = 60; // a timer this late: her page was stuck, and what the finger did meanwhile is still on its way
 const HANDLE = 34; // half the side of her face's handle as a ghost, in px
 
 export class Touch {
@@ -125,6 +128,7 @@ export class Touch {
       }
       this.pet = null;
       this.ours = 0;
+      this.path = [];
       // on her panel or her menu, the finger scrolls and taps them as any page: nothing to make up
       if (e.target.closest?.('#panel, .cmenu, .cmenu-shade, .anote, .wardrobe, .capri-twin, .twin-say')) {
         this.drag = null;
@@ -163,8 +167,13 @@ export class Touch {
       this.drag = d;
       if (!onHer && !chip) return;
       this.ours = performance.now();
-      this.holdTimer = setTimeout(() => {
+      const due = performance.now() + HOLD_MS;
+      const held = (again) => {
         if (this.drag !== d || d.started || d.petting || d.finger.moving) return;
+        if (!again && performance.now() - due > LATE_MS) {
+          this.holdTimer = setTimeout(held, LATE_MS, true); // (stuck: was it really still? its moves first)
+          return;
+        }
         d.finger.held = true;
         this.ring(this.last || p);
         send('overlay:haptic');
@@ -173,8 +182,17 @@ export class Touch {
           this.unring();
           this.menu(d);
         }, MENU_MS - HOLD_MS);
-      }, HOLD_MS);
+      };
+      this.holdTimer = setTimeout(held, HOLD_MS);
     }, { passive: true });
+
+    // A page that falls behind hears only where the finger is by then, one move for many: the way it went, strokes
+    // and all, is only in the pointer events that come just before.
+    this.path = [];
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'touch' || !e.isPrimary || !this.drag || this.drag.started || this.drag.petting) return;
+      for (const q of e.getCoalescedEvents?.() || []) this.path.push({ x: q.clientX, y: q.clientY, t: q.timeStamp });
+    }, true);
 
     const move = (e) => {
       const p = point(e.touches[0]);
@@ -213,7 +231,9 @@ export class Touch {
       } else if (d.petting) {
         window.dev?.petting?.stroke(p);
       } else if (!d.started) {
-        const is = d.finger.move(p.x, p.y, e.timeStamp);
+        let is = null;
+        for (const q of this.path.splice(0)) if (!is && q.t < e.timeStamp) is = d.finger.move(q.x, q.y, q.t);
+        is ||= d.finger.move(p.x, p.y, e.timeStamp);
         d.lag = performance.now() - e.timeStamp; // (how late her page hears of the finger: on a slow phone, a lot)
         if (d.finger.moving) clearTimeout(this.holdTimer);
         if (is === 'pet') {
@@ -313,15 +333,16 @@ export class Touch {
     return true;
   }
 
-  // One way on her head and then still: she's being moved, slowly. Nothing says so but time.
-  wait(d) {
+  // One way on her head and then still: she's being moved, slowly. Nothing says so but time, and only once the
+  // finger has been quiet a while: on a slow phone, what it did next may still be on its way.
+  wait(d, quiet = 1) {
     clearTimeout(this.lateTimer);
     this.lateTimer = setTimeout(() => {
       if (this.drag !== d || d.started || d.petting) return;
-      if (d.finger.late(performance.now() - (d.lag || 0)) !== 'drag') return this.wait(d);
+      if (quiet < QUIETS || d.finger.late(performance.now() - (d.lag || 0)) !== 'drag') return this.wait(d, quiet + 1);
       this.grab(d);
       this.mouse('mousemove', this.last.x + d.off.x, this.last.y + d.off.y, null, 1);
-    }, 120);
+    }, QUIET_MS);
   }
 
   // The finger moves her: pressed where it came down. Out of a drawing first, when she's in one.

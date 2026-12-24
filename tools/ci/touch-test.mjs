@@ -77,8 +77,9 @@ const place = () => ev(`
     const pet = capri.onPet; capri.onPet = (p, ...a) => { if (p === 'start') window.__g.pets += 1; return pet?.call(capri, p, ...a); };
     const up = capri.pickUp.bind(capri); capri.pickUp = (...a) => { window.__g.grabs += 1; return up(...a); };
     for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, (e) => window.__g.touch.push(t.slice(5) + '@' + Math.round(performance.now()) + ' ' + Math.round(e.timeStamp)), true);
+    window.addEventListener('touchmove', (e) => window.__g.heard.push([Math.round(performance.now()), Math.round(e.timeStamp), Math.round(e.touches[0].clientX)].join(' ')), true);
   }
-  window.__g = { pets: 0, grabs: 0, touch: [] };
+  window.__g = { pets: 0, grabs: 0, touch: [], heard: [] };
   await new Promise((r) => setTimeout(r, 1500));
   const h = capri.head(), s = capri.scale, k = window.screenDpr?.() || devicePixelRatio;
   let legs = null;
@@ -93,7 +94,7 @@ const reset = async () => {
   }
   throw new Error('she never stood still');
 };
-const got = () => ev('return { ...window.__g, menu: !document.querySelector(".qmenu").hidden, x: Math.round(window.dev.capri.pos.x - innerWidth / 2) }');
+const got = () => ev('return { ...window.__g, heard: undefined, menu: !document.querySelector(".qmenu").hidden, x: Math.round(window.dev.capri.pos.x - innerWidth / 2) }');
 const hold = ([x, y]) => sh(`input swipe ${x} ${y} ${x} ${y} 1300`);
 const drag = ([x, y]) => sh(`input swipe ${x} ${y} ${x + 250} ${y - 300} 900`);
 // (a move per `input` command takes too long here: one script, replayed at its own pace)
@@ -127,6 +128,7 @@ const check = async (name, run, ok, lasts = 0) => {
   if (!ok(g)) {
     bad += 1;
     console.log(JSON.stringify(at));
+    console.log('moves heard (at, made, x):', await ev('return window.__g.heard.join(" · ")'));
     console.log(sh('logcat -d -v time capri:D *:S').split('\n').slice(-8).join('\n'));
   }
   console.log(`${ok(g) ? 'ok  ' : 'FAIL'} ${name}  ${JSON.stringify(g)}`);

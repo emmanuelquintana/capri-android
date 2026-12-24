@@ -577,10 +577,34 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
             val at = IntArray(2)
             web.getLocationOnScreen(at)
             val copy = finger(ev) ?: return true
+            missed(ev, ev.rawX - ev.x - at[0], ev.rawY - ev.y - at[1], web)
             copy.offsetLocation(ev.rawX - ev.x - at[0], ev.rawY - ev.y - at[1])
             web.dispatchTouchEvent(copy)
             copy.recycle()
             return true
+        }
+
+        // (1.17) A phone short of breath hands over many moves as one, and the WebView tells her page only the last: a finger
+        // going back and forth on her looked like one that went somewhere. The ones before, one by one (none on a phone that keeps up).
+        private fun missed(ev: MotionEvent, dx: Float, dy: Float, web: WebView) {
+            val h = ev.historySize
+            if (ev.actionMasked != MotionEvent.ACTION_MOVE || h == 0 || ev.eventTime - ev.getHistoricalEventTime(0) < 32) return
+            val n = ev.pointerCount
+            val props = Array(n) { i -> MotionEvent.PointerProperties().also { ev.getPointerProperties(i, it); it.toolType = MotionEvent.TOOL_TYPE_FINGER } }
+            var last = 0L
+            for (k in 0 until h) {
+                val t = ev.getHistoricalEventTime(k)
+                if (t - last < 16) continue
+                last = t
+                val coords = Array(n) { i -> MotionEvent.PointerCoords().also { ev.getHistoricalPointerCoords(i, k, it) } }
+                val one = MotionEvent.obtain(
+                    ev.downTime, t, ev.action, n, props, coords, ev.metaState, 0,
+                    ev.xPrecision, ev.yPrecision, ev.deviceId, ev.edgeFlags, android.view.InputDevice.SOURCE_TOUCHSCREEN, ev.flags,
+                )
+                one.offsetLocation(dx, dy)
+                web.dispatchTouchEvent(one)
+                one.recycle()
+            }
         }
 
         // (1.9.1) "não consigo clicar na capri com o mouse": a mouse (or a phone used with keyboard and
