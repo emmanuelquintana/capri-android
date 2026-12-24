@@ -6,9 +6,9 @@ import { createHash } from 'node:crypto';
 import {
   parseTexture, parseTweak, texturePrompt, textureEditPrompt, extractTexture, validateTexture, finish, recolor, shade,
   fromRgba, texturePngBytes, previewPngBytes, sheetPngBytes, encodeRgba, textureTargets, batchPrompt, parseBatch, applyTextures,
-  MAX_BATCH,
+  MAX_BATCH, EXTRA_KINDS, BLOCK_KINDS, KINDS_ALL, drawKind, shiftHue, kindPrompt, kindFromAnswer, localKind, draftTexture,
 } from '../../app/src/main/assets/android/texture-core.js';
-import { build, validate, crossChecks, unzipList, extract } from '../../app/src/main/assets/android/minecraft-core.js';
+import { build, validate, crossChecks, unzipList, extract, SHAPES } from '../../app/src/main/assets/android/minecraft-core.js';
 
 // ---- helpers
 
@@ -607,5 +607,191 @@ test('batchPrompt with a variant asks for another design, and without one does n
   const plain = batchPrompt(targets, 'gems', { lang: 'en' })[1].content;
   const again = batchPrompt(targets, 'gems', { lang: 'en', variant: 2 })[1].content;
   assert.doesNotMatch(plain, /variation/);
-  assert.match(again, /different designs than before \(variation 2\)/);
+  assert.match(again, /other colors than before \(variation 2\)/);
+});
+
+// ---- v2: kinds drawn by code, the words that pick them, and the answers the AI gives
+
+const PALETTE_HEX = /^#[0-9a-f]{6}$/;
+
+test('every kind (the shapes and the new ones) draws a valid 16x16 texture, the same every time', () => {
+  assert.equal(EXTRA_KINDS.length, 33);
+  for (const kind of KINDS_ALL) {
+    const d = drawKind(kind, ['#ff6a13', '#ffd23f']);
+    assert.ok(d, `${kind} is drawn`);
+    assert.equal(d.rows.length, 16, `${kind} has 16 rows`);
+    assert.ok(d.rows.every((r) => r.length === 16), `${kind} has 16 columns`);
+    const v = validateTexture(d, { kind: BLOCK_KINDS.includes(kind) ? 'block' : 'item' });
+    assert.ok(v.ok, `${kind}: ${v.errors.join('; ')}`);
+    assert.deepEqual(drawKind(kind, ['#ff6a13', '#ffd23f']), d, `${kind} is deterministic`);
+  }
+  assert.equal(drawKind('no_such_kind', []), null);
+});
+
+test('object kinds have a dark outline and blocks have no transparency', () => {
+  for (const kind of EXTRA_KINDS.filter((k) => !BLOCK_KINDS.includes(k))) {
+    const d = drawKind(kind, []);
+    const edge = d.rows.flatMap((r, y) => [...r].map((ch, x) => ({ ch, x, y })))
+      .filter(({ ch, x, y }) => ch !== '.' && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (d.rows[y + dy]?.[x + dx] ?? '.') === '.'));
+    const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).reduce((a, b) => a + b, 0);
+    const outlined = edge.filter(({ ch }) => lum(d.palette[ch]) < 200).length;
+    assert.ok(outlined >= edge.length * 0.5, `${kind} has a dark outline`);
+  }
+  for (const kind of BLOCK_KINDS) {
+    const d = drawKind(kind, []);
+    assert.ok(d.rows.every((r) => !r.includes('.')), `${kind} fills the square`);
+  }
+});
+
+test('block patterns change with the seed, object kinds do not need one', () => {
+  for (const kind of ['ore', 'planks', 'lava', 'dirt', 'wool']) {
+    const a = drawKind(kind, [], { seed: 0 });
+    const b = drawKind(kind, [], { seed: 5 });
+    assert.notDeepEqual(a.rows, b.rows, `${kind}: another seed, another pattern`);
+    assert.deepEqual(drawKind(kind, [], { seed: 5 }), b);
+  }
+  assert.deepEqual(drawKind('helmet', [], { seed: 0 }), drawKind('helmet', [], { seed: 9 }));
+});
+
+test('drawKind with size 32 gives a 32x32 texture that still validates', () => {
+  const d = drawKind('crown', ['#f5c518'], { size: 32 });
+  assert.equal(d.rows.length, 32);
+  assert.ok(validateTexture(d).ok);
+});
+
+test('the colors of a kind are the ones given: the base color is in the palette, bad colors are ignored', () => {
+  const d = drawKind('helmet', ['#00ff00', '#ff00ff']);
+  assert.ok(Object.values(d.palette).includes('#00ff00'));
+  const bad = drawKind('helmet', ['green', '#zz0000']);
+  assert.ok(validateTexture(bad).ok);
+  assert.ok(Object.values(bad.palette).every((c) => PALETTE_HEX.test(c)));
+});
+
+test('shiftHue turns a color; a gray stays gray', () => {
+  assert.notEqual(shiftHue('#ff0000', 120), '#ff0000');
+  assert.equal(shiftHue('#808080', 120), '#808080');
+  assert.equal(shiftHue('not a color', 40), 'not a color');
+});
+
+test('draftTexture draws a kind that passes validateTexture, and null for an unknown kind', () => {
+  const t = draftTexture('fire sword', { kind: 'sword', colors: ['#ff6a13'] });
+  assert.ok(validateTexture(t).ok);
+  assert.equal(draftTexture('x', { kind: 'nope' }), null);
+  assert.equal(draftTexture('x', { kind: 'lava', size: 32 }).rows.length, 32);
+});
+
+const LOCAL = {
+  es: ['hazme una espada de fuego', 'casco de obsidiana', 'mineral de rubí', 'bloque de lava', 'huevo de dragón'],
+  en: ['a fire sword', 'obsidian helmet', 'ruby ore block', 'lava block', 'dragon egg'],
+  fr: ['une épée de feu', 'casque en obsidienne', 'minerai de rubis', 'bloc de lave', 'œuf de dragon'],
+  pt: ['uma espada de fogo', 'capacete de obsidiana', 'minério de rubi', 'bloco de lava', 'ovo de dragão'],
+  ru: ['огненный меч', 'обсидиановый шлем', 'руда рубина', 'блок лавы', 'драконье яйцо'],
+  vi: ['kiếm lửa', 'mũ bảo hiểm obsidian', 'quặng ruby', 'khối dung nham', 'trứng rồng'],
+  ja: ['火の剣', 'オブシディアンのヘルメット', 'ルビー鉱石', '溶岩ブロック', 'ドラゴンの卵'],
+  de: ['ein Feuer-Schwert', 'Obsidian-Helm', 'Erz aus Rubin', 'Lava-Block', 'Drachen-Ei'],
+  it: ['una spada di fuoco', 'elmo di ossidiana', 'minerale di rubino', 'blocco di lava', 'uovo di drago'],
+};
+
+test('localKind reads a kind in the 9 languages, with the colors the name says', () => {
+  assert.equal(localKind('espada de fuego').kind, 'sword');
+  assert.deepEqual(localKind('espada de fuego').colors, ['#ff6a13']);
+  assert.equal(localKind('mineral de rubí').kind, 'ore');
+  assert.deepEqual(localKind('mineral de rubí').colors, ['#e11d48']);
+  assert.equal(localKind('casco de obsidiana').kind, 'helmet');
+  assert.equal(localKind('bloque de lava').kind, 'lava');
+  assert.equal(localKind('huevo de dragón').kind, 'egg');
+  assert.deepEqual(localKind('huevo de dragón').colors, ['#3b2350']);
+  assert.equal(localKind('ruby ore block').kind, 'ore', 'ore beats the gem word');
+  assert.equal(localKind('grass block').kind, 'grass_side');
+  assert.equal(localKind('purple magic wand').kind, 'wand');
+  assert.deepEqual(localKind('purple magic wand').colors, ['#8b3fd9', '#a855f7']);
+  assert.equal(localKind('diamond block').kind, 'crystal_block');
+  for (const [lang, phrases] of Object.entries(LOCAL)) {
+    for (const phrase of phrases) {
+      const got = localKind(phrase);
+      assert.ok(got && KINDS_ALL.includes(got.kind), `${lang}: "${phrase}" gives a kind`);
+    }
+  }
+});
+
+test('localKind says nothing for small talk, and gives no kind for words that are not textures', () => {
+  assert.equal(localKind('quiero jugar'), null);
+  assert.equal(localKind('hola, ¿cómo estás?'), null);
+  assert.equal(localKind(''), null);
+  assert.equal(localKind(null), null);
+  assert.equal(localKind('the weather is nice today'), null);
+});
+
+test('kindFromAnswer reads the kind and the valid colors out of noisy answers', () => {
+  assert.deepEqual(kindFromAnswer('Sure! {"kind":"sword","colors":["#FF6A13","#ffd23f"]} hope it helps'), { kind: 'sword', colors: ['#ff6a13', '#ffd23f'] });
+  assert.deepEqual(kindFromAnswer('```json\n{"kind": "helmet", "colors": ["green", "#00ff00"]}\n```'), { kind: 'helmet', colors: ['#00ff00'] });
+  assert.deepEqual(kindFromAnswer("{'kind': 'ore', 'colors': ['#e11d48']}"), { kind: 'ore', colors: ['#e11d48'] });
+  assert.deepEqual(kindFromAnswer('{"kind":"armor"}'), { kind: 'chestplate', colors: [] }, 'a synonym maps to a kind');
+  assert.deepEqual(kindFromAnswer('I think it is a sword'), { kind: 'sword', colors: [] });
+  assert.equal(kindFromAnswer('{"kind":"spaceship"}'), null);
+  assert.equal(kindFromAnswer('lo siento, no puedo'), null);
+  assert.equal(kindFromAnswer(null), null);
+  assert.equal(kindFromAnswer('{"palette":{"a":"#ff0000"},"rows":["a"]}'), null, 'rows without a kind are not a kind');
+});
+
+test('kindPrompt lists every kind, asks for JSON only, and asks for another pick with a variant', () => {
+  const [sys, user] = kindPrompt('fire sword', { lang: 'fr' });
+  for (const k of KINDS_ALL) assert.ok(sys.content.includes(`- ${k}:`), `${k} is listed`);
+  assert.match(sys.content, /Answer ONLY JSON/);
+  assert.match(user.content, /fire sword/);
+  assert.doesNotMatch(user.content, /variation/);
+  assert.match(kindPrompt('gem', { variant: 3 })[1].content, /variation 3/);
+});
+
+test('batchPrompt asks for a kind and colors per path, and the answer can mix kinds, rows and junk', () => {
+  const targets = [
+    { path: 'RP/textures/items/a.png', kind: 'item', label: 'Fire Sword' },
+    { path: 'RP/textures/blocks/b.png', kind: 'block', label: 'Ore' },
+    { path: 'RP/textures/items/c.png', kind: 'item', label: 'Thing' },
+    { path: 'RP/textures/items/d.png', kind: 'item', label: 'Rows' },
+  ];
+  const msgs = batchPrompt(targets, 'addon', { lang: 'en' });
+  assert.match(msgs[0].content, /"kind"/);
+  assert.match(msgs[0].content, /helmet/);
+  assert.match(msgs[1].content, /RP\/textures\/blocks\/b\.png": block/);
+  const rowsDrawing = { palette: { a: '#ff0000', b: '#00ff00' }, rows: Array.from({ length: 16 }, (_, y) => (y % 2 ? 'a'.repeat(16) : 'b'.repeat(16))) };
+  const raw = JSON.stringify({ textures: {
+    'RP/textures/items/a.png': { kind: 'sword', colors: ['#ff6a13'] },
+    'RP/textures/blocks/b.png': { kind: 'ore', colors: ['#e11d48'] },
+    'RP/textures/items/c.png': { kind: 'spaceship' },
+    'RP/textures/items/d.png': rowsDrawing,
+  } });
+  const got = parseBatch(raw, targets);
+  assert.deepEqual(Object.keys(got).sort(), ['RP/textures/blocks/b.png', 'RP/textures/items/a.png', 'RP/textures/items/d.png']);
+  assert.ok(validateTexture(got['RP/textures/blocks/b.png'], { kind: 'block' }).ok);
+  assert.ok(got['RP/textures/items/a.png'].rows.every((r) => r.length === 16));
+  assert.deepEqual(parseBatch('{"textures":{"RP/textures/items/a.png":"sword"}}', targets), {}, 'a bare word is not a path entry');
+});
+
+test('applyTextures and build with kind-drawn textures: no png is missing, the addon still checks', () => {
+  const spec = {
+    name: 'Ruby',
+    description: 'a ruby',
+    rp: true,
+    files: {
+      'BP/items/ruby.json': { format_version: '1.21.0', 'minecraft:item': { description: { identifier: 'capri:ruby' }, components: { 'minecraft:icon': 'ruby', 'minecraft:max_stack_size': 64 } } },
+      'RP/textures/item_texture.json': { format_version: '1.10.0', texture_data: { ruby: { textures: 'textures/items/ruby' } } },
+      'RP/textures/items/ruby.png': { png: { shape: 'gem', colors: ['#e11d48'] } },
+      'RP/texts/en_US.lang': 'item.capri:ruby.name=Ruby\n',
+    },
+  };
+  const v = validate(spec);
+  assert.ok(v.ok, v.errors.join('; '));
+  const d = draftTexture('ruby', { kind: 'gem', colors: ['#e11d48'] });
+  const next = applyTextures(v.spec, { 'RP/textures/items/ruby.png': d });
+  assert.ok(validate(next).ok);
+  assert.deepEqual(crossChecks(next), []);
+  const b = build(next, { rand: () => 0.5, now: Date.UTC(2026, 0, 1) });
+  assert.ok(b.ok);
+  const names = unzipList(b.bytes).map((e) => e.name);
+  for (const path of Object.keys(next.files).filter((p) => p.endsWith('.png'))) assert.ok(names.some((n) => n.endsWith(path)));
+});
+
+test('SHAPES are exported from minecraft-core and KINDS_ALL starts with them', () => {
+  assert.deepEqual(KINDS_ALL.slice(0, SHAPES.length), SHAPES);
 });
