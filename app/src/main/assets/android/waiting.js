@@ -4,8 +4,8 @@
 // asks (docsum, initiative, dictation…) pass through untouched. The words are in waiting-core.js; the fixes are
 // selfcheck.js's run() (the same as «revísate»). Never throws into chat.js: the real result always comes back.
 
-import { on } from './native.js';
-import { stageOf, waitLine, cancelLabel, cancelledLine, fixLabel, failLine, planFor, planFromProblem } from './waiting-core.js';
+import { on, call, send } from './native.js';
+import { stageOf, waitLine, cancelLabel, cancelledLine, fixLabel, failLine, planFor, planFromProblem, isCancelSay, micKind } from './waiting-core.js';
 import { look, run } from './selfcheck.js';
 
 const SYSTEM_PAGES = ['wifi', 'mic', 'overlay', 'battery', 'notify'];
@@ -123,7 +123,117 @@ async function afterFailure(res, lang, args, text) {
   } catch {}
 }
 
+// (1.17) her voice ask while she thinks: the same Cancel as the chat, and «cancela» said aloud
+let voiceWait = null; // { id, gotWord }: her ask by voice, until its first word
+let langOf = () => 'en';
+const micSeen = new Map(); // kind:fix -> when she last told it (once per 30 minutes)
+let micTimer = null;
+
+function cancelVoice() {
+  try {
+    if (window.dev?.cancelAsking?.()) {
+      window.dev.panel?.say({ kind: 'info', face: 'smug', line: cancelledLine(langOf()), quote: '', hold: 2500 });
+      return true;
+    }
+  } catch {}
+  return false;
+}
+
+async function waitedForVoice(args, lang, original) {
+  const start = Date.now();
+  const w = { id: args.id, gotWord: false };
+  let fell = '';
+  let shownFell = false;
+  voiceWait = w;
+  const offDelta = on('chat:delta', (msg) => {
+    if (msg?.id === args.id) w.gotWord = true;
+  });
+  const offFell = on('chat:fell', (msg) => {
+    fell = msg?.name || '—';
+  });
+  const tick = setInterval(() => {
+    try {
+      if (w.gotWord || voiceWait !== w) return;
+      const p = window.dev?.panel;
+      if (!p) return;
+      if (fell && !shownFell) {
+        shownFell = true;
+        p.say({
+          kind: 'info', face: 'aside', line: waitLine(lang(), 'thinking', { fell, name: fell }), quote: '', hold: null,
+          actions: [{ id: 'cancel', label: cancelLabel(lang()) }], onAction: () => cancelVoice(),
+        });
+        return;
+      }
+      // (her other spoken wait lines replace the panel and drop the button: this puts it back)
+      if ((Date.now() - start) / 1000 >= 2 && !p.current?.actions?.some((a) => a.id === 'cancel')) {
+        p.setActions([{ id: 'cancel', label: cancelLabel(lang()) }], () => cancelVoice());
+      }
+    } catch {}
+  }, 1000);
+
+  let res;
+  try {
+    res = await original(args);
+  } finally {
+    clearInterval(tick);
+    offDelta();
+    offFell();
+    if (voiceWait === w) voiceWait = null;
+    try {
+      if (window.dev?.panel?.current?.actions?.some((a) => a.id === 'cancel')) window.dev.panel.setActions([]);
+    } catch {}
+  }
+  return res; // never replaced: listen.js drops a cancelled answer itself (current())
+}
+
+// (1.17) Android only: a microphone or ears problem is told outside the chat too, with the button that fixes it
+async function micWatch() {
+  try {
+    const dev = window.dev;
+    if (document.hidden || dev?.chat?.open || dev?.asking?.()) return;
+    const facts = await call('doctor:facts').catch(() => null);
+    const plan = micKind(facts);
+    if (!plan) return;
+    const key = `${plan.kind}:${plan.fix}`;
+    if (Date.now() - (micSeen.get(key) || 0) < 30 * 60 * 1000) return;
+    micSeen.set(key, Date.now());
+    const line = failLine(langOf(), plan.kind);
+    const c = dev?.capri;
+    if (c && (c.hidden || c.stowed || c.dormant)) {
+      send('notify:wink', { line, face: 'aside' });
+      return;
+    }
+    dev?.panel?.say({
+      kind: 'info', face: 'aside', line, quote: '', hold: 14000,
+      actions: [{ id: plan.fix, label: fixLabel(langOf(), plan.fix), primary: true }],
+      onAction: (fix) => {
+        window.dev?.panel?.setActions([]);
+        run(fix).catch(() => {});
+      },
+    });
+  } catch {}
+}
+
 export function waiting({ lang }) {
+  langOf = lang;
+  if (window.dev) {
+    window.dev.waiting = {
+      heard(text) {
+        if (!voiceWait || voiceWait.gotWord) return false;
+        if (!isCancelSay(text)) return false;
+        cancelVoice();
+        return true;
+      },
+    };
+  }
+  if (!window.capriDesktop && !micTimer) {
+    try {
+      micTimer = setTimeout(() => {
+        micWatch();
+        micTimer = setInterval(micWatch, 45000);
+      }, 25000);
+    } catch {}
+  }
   if (!window.dev?.chat || !window.host?.chatSend) return;
   if (window.host.chatSend.waiting) return;
   const original = window.host.chatSend;
@@ -132,6 +242,8 @@ export function waiting({ lang }) {
       const chat = window.dev?.chat;
       const chatTurn = !args?.background && chat?.open && chat.turn === args?.id;
       if (chatTurn) return waitedFor(args, lang, original);
+      const voiceTurn = !args?.background && !chat?.open && window.dev?.asking?.()?.id === args?.id;
+      if (voiceTurn) return waitedForVoice(args, lang, original);
     } catch {}
     return original(args);
   };

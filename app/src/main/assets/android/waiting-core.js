@@ -146,3 +146,41 @@ export function planFromProblem(problem) {
   const kind = kinds[problem?.id];
   return kind ? { kind, fix } : null;
 }
+
+// (1.17) «cancela» while she is still thinking: the whole utterance is one cancel phrase (her name or oye/hey/ok before it is fine)
+const CANCEL_WORDS = [
+  'cancela', 'cancelar', 'cancélalo', 'déjalo', 'olvídalo', 'no importa', 'ya no', 'para', 'detente',
+  'cancel', 'cancel that', 'never mind', 'forget it', 'stop', 'stop it',
+  'annule', 'laisse tomber', 'oublie', 'arrête',
+  'deixa pra lá', 'esquece',
+  'отмена', 'отмени', 'забудь', 'стоп', 'хватит',
+  'hủy', 'thôi', 'bỏ qua', 'dừng lại',
+  'キャンセル', 'やめて', 'いいよ', 'ストップ',
+  'abbrechen', 'abbrechen bitte', 'vergiss es', 'stopp',
+  'annulla', 'lascia stare', 'lascia perdere', 'ferma',
+];
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
+const CANCEL_ALT = [...new Set(CANCEL_WORDS)].sort((a, b) => b.length - a.length).map(escapeRe).join('|');
+const CANCEL_SAY = new RegExp(
+  `^(?:(?:oye|hey|ok)[\\s,.!?]+)?(?:(?:capri|kapri|capi|капри|カプリ)[\\s,.!?:、。！？]*)?(?:${CANCEL_ALT})[\\s.!?¡¿…,;:。、！？]*$`,
+  'iu',
+);
+
+/** True when the utterance is only a cancel word (max 5 words), e.g. «cancela», «Capri, cancela», «never mind». */
+export function isCancelSay(text) {
+  const said = String(text || '').trim();
+  if (!said || said.split(/\s+/).length > 5) return false;
+  return CANCEL_SAY.test(said);
+}
+
+/**
+ * Doctor.kt's facts ({ mic, voiceOn, ears, busy }) as the problem to tell her about and its fix, or null.
+ * Nothing when voice is off on purpose (never nag) or a call is on.
+ */
+export function micKind(facts) {
+  if (facts?.voiceOn !== true || facts.busy) return null;
+  if (facts.mic === false) return { kind: 'mic', fix: 'mic' };
+  if (facts.ears === 'silenced') return { kind: 'mic', fix: 'mic' };
+  if (/^error/.test(String(facts.ears || ''))) return { kind: 'ears', fix: 'voice_on' };
+  return null;
+}
