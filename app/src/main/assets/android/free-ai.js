@@ -100,14 +100,14 @@ export function freeRestingUntil(picture = false) {
   return Math.min(...routes.map((r) => Math.max(resting.get(r.host) || 0, resting.get(`${r.host}|${r.model}`) || 0)));
 }
 
-function order(picture, weight = LIGHT) {
+function order(picture, weight = LIGHT, counts = false) {
   const list = ROUTES.filter((r) => (!picture || r.sees) && usable(r) && !(r.single && singleBusy));
   // within a service, the quickest lately first; services keep their order
   const rank = new Map(ROUTES.map((r, i) => [r, i]));
   const ms = (r) => speed.get(`${r.host}|${r.model}`) ?? 4000;
   // (1.16.6) a question that needs thought: the big models of a service first; a quick chat: the one that doesn't think, then the quickest
   return list.sort((a, b) => (a.host === b.host
-    ? (weight > LIGHT ? (b.big ? 1 : 0) - (a.big ? 1 : 0) : 0) || (b.quick ? 1 : 0) - (a.quick ? 1 : 0) || ms(a) - ms(b) || rank.get(a) - rank.get(b)
+    ? (weight > LIGHT ? (b.big ? 1 : 0) - (a.big ? 1 : 0) : 0) || ((b.quick ? 1 : 0) - (a.quick ? 1 : 0)) * (counts ? -1 : 1) || ms(a) - ms(b) || rank.get(a) - rank.get(b)
     : rank.get(a) - rank.get(b)));
 }
 
@@ -172,6 +172,7 @@ function turns(fetch, messages, onDelta, signal, log) {
   const picture = hasPicture(messages);
   // (with her house or the computer's controls in her prompt, the big one first: «tengo frío» may be an order)
   const weight = Math.max(askWeight(messages), messages.some((m) => m.role === 'system' && /\[\[(?:home|do):/.test(m.content)) ? THINK : LIGHT);
+  const counts = asksDates(messages); // counting days: the quick one last, even with the big one full
   const tried = [];
   const running = new Set(); // one, or two while hedged
   let winner = null; // the one whose words reach her bubble
@@ -200,13 +201,13 @@ function turns(fetch, messages, onDelta, signal, log) {
       for (const one of [...running]) if (one !== winner) drop(one);
       if (err) reject(err); else resolve(text);
     };
-    const next = (extra = false) => (tried.length >= MAX_TRIES ? null : order(picture, weight).find((r) => !tried.includes(r)
+    const next = (extra = false) => (tried.length >= MAX_TRIES ? null : order(picture, weight, counts).find((r) => !tried.includes(r)
       && !(extra && (r.single || (r.host === 'blockrun' && !blockrunRoom())))));
     const giveUp = () => finish(lastErr || Object.assign(new Error(picture ? 'no free AI can see right now' : 'every free AI is busy'), { code: picture ? 'novision' : 'busy' }));
 
     async function ask(route) {
       tried.push(route);
-      const left = order(picture, weight).filter((r) => !tried.includes(r)).length;
+      const left = order(picture, weight, counts).filter((r) => !tried.includes(r)).length;
       const me = { route, inner: new AbortController(), at: Date.now(), lost: false, started: false, stuck: false, timer: null };
       running.add(me);
       me.timer = setTimeout(() => { if (!me.started) { me.stuck = true; me.inner.abort(); } }, left ? (route.quick ? FIRST_WORD_MS : FIRST_WORD_THINKS_MS) : FIRST_WORD_LAST_MS);
@@ -284,7 +285,7 @@ function turns(fetch, messages, onDelta, signal, log) {
           hedged = true;
           log?.(`free: ${route.model} is slow to start, asking ${second.model} too`);
           ask(second).catch(finish);
-        }, !route.big || weight === LIGHT ? HEDGE_MS : weight === HEAVY || asksDates(messages) ? HEDGE_HEAVY_MS : HEDGE_THINK_MS);
+        }, !route.big || weight === LIGHT ? HEDGE_MS : weight === HEAVY || counts ? HEDGE_HEAVY_MS : HEDGE_THINK_MS);
       }
     }
 

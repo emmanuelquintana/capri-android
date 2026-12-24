@@ -158,3 +158,9 @@ test('cancelled with both asked: neither answers, and no other is asked', async 
   assert.deepEqual(r.pieces, []);
   assert.equal(r.result().error.name, 'AbortError');
 });
+
+test('counting days with the big one full: another that thinks, not the quick one', async (t) => {
+  const r = await run(t, (n, model) => (model === BIG ? { status: 503 } : { first: 300 }), 2000, undefined, '¿cuántos días faltan para año nuevo?');
+  assert.equal(r.asks.length, 2);
+  assert.notEqual(r.asks[1].model, QUICK);
+});
