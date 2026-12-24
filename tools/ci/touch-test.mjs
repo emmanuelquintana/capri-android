@@ -77,6 +77,10 @@ console.log('screen', await ev('return [innerWidth, innerHeight, window.screenDp
 
 const place = () => ev(`
   const { capri, panel, poses, guide, chat } = window.dev;
+  if (!capri.__still && (capri.p.alpha !== 1 || (capri.busy && !poses.active))) { // (still coming in: nothing of hers is stopped halfway)
+    await new Promise((r) => setTimeout(r, 2000));
+    return { not: { arriving: true, alpha: capri.p.alpha, busy: capri.busy, stance: capri.stance } };
+  }
   document.querySelector('.qmenu-shade')?.click();
   poses.end();
   try { guide.stop?.(); } catch {}
