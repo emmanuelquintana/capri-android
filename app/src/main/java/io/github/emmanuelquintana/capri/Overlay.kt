@@ -528,16 +528,27 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
                     p.x = r[0]; p.y = r[1]; p.width = r[2]; p.height = r[3]
                     p.flags = p.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
                     v.visibility = View.VISIBLE
+                    v.tag = null
                     if (i < rects.size) rects[i] = r else rects.add(r)
                 } else {
-                    if (v.visibility == View.GONE) continue
+                    val now = shyNow || typing
+                    if (v.visibility == View.GONE || (v.tag == PARKED && !now)) continue
                     p.flags = p.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
                     p.width = 1; p.height = 1
-                    v.visibility = View.GONE
+                    // (1.17) a moment without taking touches before its window goes: a finger may be landing on it right now,
+                    // and Android cancels the touch of a window that goes
+                    if (now) v.visibility = View.GONE else { v.tag = PARKED; v.postDelayed({ retire(v) }, 500) }
                     if (i < rects.size) rects[i] = IntArray(4)
                 }
                 try { wm.updateViewLayout(v, p) } catch (_: Exception) {}
             }
+        }
+
+        private fun retire(v: View) {
+            if (v.tag != PARKED || v !in views) return
+            if (fingerDown) { v.postDelayed({ retire(v) }, 500); return }
+            v.visibility = View.GONE
+            try { wm.updateViewLayout(v, v.layoutParams) } catch (_: Exception) {}
         }
 
         private fun add() {
@@ -632,6 +643,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         // the host Android reserves for an app's own files in a WebView (never a real site)
         const val HOST = "appassets.androidplatform.net"
         private const val MAX_PADS = 10
+        private const val PARKED = "parked" // a touch pad on its way out (TouchPads.retire)
         private const val MAX_PASSTHROUGH_ALPHA = 0.8f
     }
 }
