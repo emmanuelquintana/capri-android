@@ -17,7 +17,7 @@ sh(`appops set ${PKG} SYSTEM_ALERT_WINDOW allow`);
 sh('input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; input keyevent KEYCODE_HOME');
 sh(`am start-foreground-service -n ${PKG}/.CapriService -a capri.MENU`);
 
-let ws, id = 0;
+let ws, id = 0, app = 0, lost = 0;
 const calls = new Map();
 const connect = async () => {
   for (let i = 0; i < 40; i++) {
@@ -30,22 +30,36 @@ const connect = async () => {
       if (!page) continue;
       ws = new WebSocket(page.webSocketDebuggerUrl);
       await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
-      ws.onclose = () => { // (her page is gone: why, before giving up)
-        console.log('her page went away');
-        try { console.log(sh('logcat -d -v time').split('\n').filter((l) => /AndroidRuntime|DEBUG  |ActivityManager: (Process|Killing)|ANR|chromium|D\/capri|lowmemory/.test(l)).slice(-50).join('\n')); } catch {}
-        process.exit(1);
+      app ||= pid;
+      if (pid !== app) throw Object.assign(new Error('her app went down and came back'), { fatal: true });
+      ws.onclose = () => { // (the line to her page, cut: what was going on, and what was asked fails)
+        lost += 1;
+        console.log('     (the line to her page was cut)');
+        try { console.log(sh('logcat -d -v time | grep -E "AndroidRuntime|F/DEBUG|libc +\\(|Killing|has died|renderer|Render|capri|adbd" | tail -40; true')); } catch (err) { console.log(err.message?.slice(0, 300)); }
+        ws = null;
+        for (const [n, fn] of calls) { calls.delete(n); fn(null); }
       };
       ws.onmessage = (m) => { const r = JSON.parse(m.data); calls.get(r.id)?.(r); calls.delete(r.id); };
       return;
-    } catch (err) { if (i % 5 === 0) console.log('waiting for her page:', err.message?.split('\n')[0]); }
+    } catch (err) { if (err.fatal) throw err; if (i % 5 === 0) console.log('waiting for her page:', err.message?.split('\n')[0]); }
   }
   throw new Error('her page never came up');
 };
-const ev = (expression) => new Promise((ok, no) => {
+const ask = (expression) => new Promise((ok, no) => {
   const n = ++id;
-  calls.set(n, (r) => (r.result?.exceptionDetails ? no(new Error(r.result.exceptionDetails.exception?.description || 'error')) : ok(r.result?.result?.value)));
+  calls.set(n, (r) => (!r || r.result?.exceptionDetails ? no(new Error(r?.result.exceptionDetails.exception?.description || (r ? 'error' : 'cut'))) : ok(r.result?.result?.value)));
   ws.send(JSON.stringify({ id: n, method: 'Runtime.evaluate', params: { expression: `(async () => { ${expression} })()`, awaitPromise: true, returnByValue: true } }));
 });
+// adb drops its lines now and then: asked again on a new one, twice at most, and never if her app went down
+const ev = async (expression) => {
+  for (;;) {
+    if (!ws) {
+      if (lost > 2) throw new Error('her page went away again and again');
+      await connect();
+    }
+    try { return await ask(expression); } catch (err) { if (err.message !== 'cut') throw err; }
+  }
+};
 
 await connect();
 const up = async () => {
