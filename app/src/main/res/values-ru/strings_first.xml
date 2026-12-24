@@ -5,4 +5,5 @@
     <string name="ob_try1">Что ты умеешь?</string>
     <string name="ob_try2">Напомни через 10 минут</string>
     <string name="ob_try3">Расскажи анекдот</string>
+    <string name="ob_lang">ЯЗЫК</string>
 </resources>

@@ -5,4 +5,5 @@
     <string name="ob_try1">¿Qué sabes hacer?</string>
     <string name="ob_try2">Ponme un recordatorio en 10 minutos</string>
     <string name="ob_try3">Cuéntame un chiste</string>
+    <string name="ob_lang">IDIOMA</string>
 </resources>

@@ -105,7 +105,7 @@ class OnboardingActivity : Activity() {
         setContentView(root)
         only = intent.getIntExtra(EXTRA_ONLY, -1)
         if (only >= 0) top.visibility = View.GONE
-        go(if (only >= 0) only else 0)
+        go(if (only >= 0) only else intent.getIntExtra("resumeAt", 0).takeIf { it in flow } ?: 0) // (1.17) after changing the language here, the welcome comes back to the same page
     }
 
     override fun onResume() {
@@ -349,6 +349,24 @@ class OnboardingActivity : Activity() {
         }
         page.addView(chips, ui.block(14))
         ui.glitchIn(chips, 550)
+        // (1.17) the language: the phone's by default, changed right here (three rows of the nine, each in its own words)
+        page.addView(ui.text(getString(R.string.ob_lang), 12f, Hud.PAPER_3, ui.mono).apply { letterSpacing = 0.08f }, ui.block(22))
+        val now = Lang.current(this)
+        val langs = Lang.LANGS
+        for (rowCodes in langs.chunked(3)) {
+            val row = ui.row()
+            for (code in rowCodes) {
+                row.addView(ui.button(Lang.name(code), if (code == now) Ui.Kind.GREEN else Ui.Kind.LINE) {
+                    if (code == now) return@button
+                    val typed = (page.findViewWithTag<EditText>("name"))?.text?.toString()?.trim().orEmpty()
+                    if (typed.isNotEmpty()) { name = typed; CapriSettings.setName(this, typed) }
+                    Lang.set(this, code)
+                    intent.putExtra("resumeAt", 1)
+                    recreate()
+                }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = ui.dpi(6); bottomMargin = ui.dpi(6) })
+            }
+            page.addView(row, ui.block(6))
+        }
     }
 
     // ---------- 03: her AI ----------
