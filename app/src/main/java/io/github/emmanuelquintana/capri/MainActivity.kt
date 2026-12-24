@@ -1281,10 +1281,12 @@ class MainActivity : Activity() {
         }), ui.block(14))
         // (Emma: «saca el botón de donar, es importante») Donar always in sight, outside the folded card
         // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
-        if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
+        // (1.17) as a green outline, not a filled block: it stays in sight, but «Iniciar Capri» is the one loud button of the screen
+        if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.LINE) { showSupport(asked = true) }.apply {
             // the heart is a drawn icon on the button's left, not a glyph in its text
+            setTextColor(Hud.GREEN)
             compoundDrawablePadding = ui.dpi(8)
-            setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
+            setCompoundDrawablesRelative(ui.glyph("heart", Hud.GREEN, 16f), null, null, null)
         }, ui.block(10))
         // status and Start
         val status = ui.card()
@@ -3768,7 +3770,8 @@ class MainActivity : Activity() {
             fun switchLine(title: Int, how: Int, key: String, top: Int) {
                 addView(ui.row().apply {
                     minimumHeight = ui.dpi(48)
-                    addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    // (1.17) a long title (other languages too) keeps a gap before the ACTIVADO label instead of touching it
+                    addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(14) })
                     addView(switchRow(true, false, { store.configFlag(key, true) }) { CapriSettings.set(this@MainActivity, key, it) }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
                 }, ui.block(top))
                 addView(ui.text(getString(how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f); maxLines = 3 }, ui.block(0))
