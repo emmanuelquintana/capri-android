@@ -190,7 +190,7 @@ class MusicService : Service() {
     private fun seek(ms: Long) {
         if (!prepared) return
         val p = player ?: return
-        runCatching { p.seekTo(ms.coerceIn(0, p.duration.toLong()), MediaPlayer.SEEK_CLOSEST) }
+        runCatching { Compat.seekTo(p, ms.coerceIn(0, p.duration.toLong())) }
         snapshot()
     }
 

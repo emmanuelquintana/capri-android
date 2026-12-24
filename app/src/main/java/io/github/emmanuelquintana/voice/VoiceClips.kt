@@ -284,7 +284,7 @@ class CapriVoiceClipPlayer(private val library: VoiceClipLibrary) : AutoCloseabl
             player.setOnPreparedListener {
                 if (active === it) {
                     if (it.duration > LEAD_SKIP_MS + 600) {
-                        runCatching { it.seekTo(LEAD_SKIP_MS.toLong(), MediaPlayer.SEEK_CLOSEST) }.onFailure { _ -> begin(it) }
+                        runCatching { io.github.emmanuelquintana.capri.Compat.seekTo(it, LEAD_SKIP_MS.toLong()) }.onFailure { _ -> begin(it) }
                     } else begin(it)
                 }
             }

@@ -88,13 +88,25 @@ object Compat {
         @Suppress("DEPRECATION")
         fun request(): Int {
             val r = req
-            return if (r != null) am.requestAudioFocus(r) else am.requestAudioFocus(listener, AudioManager.STREAM_MUSIC, gain)
+            return if (r != null) requestOreo(r) else am.requestAudioFocus(listener, AudioManager.STREAM_MUSIC, gain)
         }
 
         @Suppress("DEPRECATION")
         fun abandon() {
             val r = req
-            if (r != null) am.abandonAudioFocusRequest(r) else am.abandonAudioFocus(listener)
+            if (r != null) abandonOreo(r) else am.abandonAudioFocus(listener)
         }
+
+        // req is only ever non-null on 26+ (see above), so these two calls never run on 24/25
+        @android.annotation.TargetApi(26)
+        private fun requestOreo(r: AudioFocusRequest): Int = am.requestAudioFocus(r)
+
+        @android.annotation.TargetApi(26)
+        private fun abandonOreo(r: AudioFocusRequest) { am.abandonAudioFocusRequest(r) }
+    }
+
+    /** MediaPlayer.seekTo with SEEK_CLOSEST (26+); on 7.x the plain seekTo(ms) it has always had. */
+    fun seekTo(p: android.media.MediaPlayer, ms: Long) {
+        if (Build.VERSION.SDK_INT >= 26) p.seekTo(ms, android.media.MediaPlayer.SEEK_CLOSEST) else p.seekTo(ms.toInt())
     }
 }

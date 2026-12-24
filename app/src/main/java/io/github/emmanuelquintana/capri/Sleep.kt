@@ -138,15 +138,21 @@ object Sleep {
 
     /** Her alarm going off: the loud notification, her over the lock screen, and her awake on your screen. */
     class Ring : BroadcastReceiver() {
+        // Only ever run from Compat.ensureChannel, which calls its configure lambda on 26+ only (channel setters are Android 8 API).
+        @android.annotation.TargetApi(26)
+        private fun alarmChannel(ch: android.app.NotificationChannel, sound: android.net.Uri?) {
+            ch.setSound(sound, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+            ch.enableVibration(true)
+            ch.vibrationPattern = longArrayOf(0, 600, 400, 600, 400, 600)
+            ch.setBypassDnd(true)
+        }
+
         override fun onReceive(c: Context, intent: Intent) {
             if (!on(c)) return
             val nm = c.getSystemService(NotificationManager::class.java) ?: return
             val sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
             Compat.ensureChannel(nm, CHANNEL, c.getString(R.string.sleep_channel), NotificationManager.IMPORTANCE_HIGH) {
-                setSound(sound, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
-                enableVibration(true)
-                vibrationPattern = longArrayOf(0, 600, 400, 600, 400, 600)
-                setBypassDnd(true)
+                alarmChannel(this, sound)
             }
             val wake = PendingIntent.getActivity(c, 72, Intent(c, WakeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val off = PendingIntent.getBroadcast(c, 73, Intent(c, Act::class.java).setAction("off"), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)

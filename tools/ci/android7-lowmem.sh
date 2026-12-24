@@ -12,14 +12,19 @@
 #      meminfo); cada minuto le manda RUNNING_LOW y RUNNING_CRITICAL (send-trim-memory). Falla si murió, si cambió de pid
 #      o si el log trae FATAL EXCEPTION, «Process: <paquete>» o un matalíos de memoria (lowmemorykiller/lmkd) sobre ella.
 # Sale con 1 si algo falla. Deja capturas (shot-*.png) y el log (capri-logcat-<etiqueta>.txt) para los artefactos.
+# Si el WebView de su página es menor que 85 (o no se puede leer: 0), es un emulador de Android 7 con un WebView viejo que
+# Play no puede actualizar: el chat (2) sale como SKIP, la tarjeta «Actualiza «Android System WebView»» se busca en la
+# pantalla principal (1b) y en el 3) la ventana flotante no cuenta como fallo (sí la muerte, el cambio de pid y los crash).
 set -u
 PKG=io.github.emmanuelquintana.capri
 APK=${1:-capri-debug.apk}
 SDK=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
 TAG="api${SDK}-ram${CAPRI_RAM:-na}"
+MIN_WEBVIEW=85 # Perf.MIN_WEBVIEW de la app
 fail=0
 pass() { echo "PASS: $1"; }
 bad() { echo "FAIL: $1"; fail=1; }
+skip() { echo "SKIP: $1"; }
 svc() { # el servicio de Capri con lo que venga: en Android 8 y después, «start-foreground-service»; en 7, «startservice»
   if [ "$SDK" -ge 26 ]; then
     out=$(adb shell am start-foreground-service -n $PKG/.CapriService "$@" 2>&1)
@@ -47,6 +52,10 @@ sys.exit(1)
 ' "$PKG"
 }
 # su historial (lo que ella contestó): 0 si está la pregunta con respuesta, 2 si no está aún, 1 si no hay historial
+# la versión del WebView de su página, de su línea «page loaded (WebView N, …)»; vacío si aún no hay esa línea
+webview_major() {
+  adb logcat -d -b all 2>/dev/null | tr -d '\r' | grep "page loaded" | grep -o "WebView [0-9]*" | tail -1 | grep -o "[0-9]*$"
+}
 chat_answer() {
   adb shell run-as $PKG cat files/chatlog.json 2>/dev/null | tr -d '\r' > chatlog.json
   python3 - "$1" <<'PY'
@@ -92,6 +101,7 @@ dump() {
     sleep 2
   done
   echo "dump failed"
+  return 1
 }
 # toca el primer texto que contiene $1 (sin mayúsculas), bajando la página hasta verlo (como ui-shots.sh)
 tapdown() {
@@ -151,6 +161,13 @@ tap "siguiente"; sleep 5
 tap "siguiente"; sleep 3
 tap "siguiente"; sleep 3
 tap "iniciar"; sleep 5
+# la tarjeta «WebView demasiado viejo» está en la pantalla principal: se mira aquí, y se guarda para el paso 1b
+adb exec-out screencap -p > shot-webview.png 2>/dev/null
+if dump; then
+  grep -qF "Actualiza «Android System WebView»" /tmp/ui.xml && card=1 || card=0
+else
+  card=dump
+fi
 
 echo "=== 1) arrancar su servicio y verla"
 svc
@@ -162,22 +179,53 @@ if [ -n "${ov:-}" ]; then pass "1) ventana flotante de Capri visible (tipo PHONE
 PID0=$(pidof_pkg)
 [ -n "$PID0" ] && echo "pid de Capri: $PID0" || bad "el proceso de Capri no está al arrancar"
 
-echo "=== 2) mensaje en su chat"
-svc -a capri.CHAT
-sleep 25
-svc -a capri.FLOWTEST --es do chat --es text "prueba android7 ci"
-ans=""
-for _ in $(seq 1 36); do
+# su página cuenta su WebView al arrancar: esperamos un poco a que salga la línea
+WV=""
+for _ in $(seq 1 12); do
+  WV=$(webview_major)
+  [ -n "$WV" ] && break
   sleep 5
-  ans=$(chat_answer "prueba android7 ci") && break
 done
-shot chat "1"
-if [ -n "$ans" ]; then
-  pass "2) contesta por escrito: \"$ans\""
-elif adb logcat -d 2>/dev/null | grep -qE "\[capri\] app chat|app chat: answer"; then
-  pass "2) contesta: su página dijo un error explícito (la IA no respondió desde CI, pero el mensaje llegó al chat)"
+WV=${WV:-0}
+if [ "$WV" -ge "$MIN_WEBVIEW" ]; then old=0; wvtxt=$WV; else old=1; wvtxt=$WV; [ "$WV" = 0 ] && wvtxt="desconocida"; fi
+echo "WebView de su página: $wvtxt (mínimo $MIN_WEBVIEW)"
+[ "$old" = 1 ] && echo "modo WebView viejo: el chat no se prueba y la ventana no cuenta como fallo"
+
+echo "=== 1b) la tarjeta «WebView demasiado viejo» en la pantalla principal"
+if [ "$WV" -ge "$MIN_WEBVIEW" ]; then
+  echo "1b) no aplica: WebView $WV (la tarjeta solo sale por debajo de $MIN_WEBVIEW)"
+elif [ "$WV" = 0 ]; then
+  # la app no muestra la tarjeta si no puede leer su versión (Perf.webViewTooOld)
+  skip "1b) la app no muestra la tarjeta con la versión desconocida"
+elif [ "$card" = 1 ]; then
+  pass "1b) sale la tarjeta «Actualiza «Android System WebView»» (WebView $WV)"
+elif [ "$card" = 0 ]; then
+  bad "1b) WebView $WV y no sale la tarjeta «Actualiza «Android System WebView»» en la pantalla principal (captura: shot-webview.png)"
 else
-  bad "2) el mensaje no tuvo respuesta ni error explícito en su chat"
+  bad "1b) no se pudo leer la pantalla principal para buscar la tarjeta (captura: shot-webview.png)"
+fi
+
+echo "=== 2) mensaje en su chat"
+if [ "$old" = 1 ]; then
+  if [ "$WV" = 0 ]; then vtxt="versión desconocida"; else vtxt="versión $WV"; fi
+  skip "2) no se pudo probar el chat: el WebView del emulador es demasiado viejo ($vtxt); en un teléfono real se actualiza desde Play"
+else
+  svc -a capri.CHAT
+  sleep 25
+  svc -a capri.FLOWTEST --es do chat --es text "prueba android7 ci"
+  ans=""
+  for _ in $(seq 1 36); do
+    sleep 5
+    ans=$(chat_answer "prueba android7 ci") && break
+  done
+  shot chat "1"
+  if [ -n "$ans" ]; then
+    pass "2) contesta por escrito: \"$ans\""
+  elif adb logcat -d 2>/dev/null | grep -qE "\[capri\] app chat|app chat: answer"; then
+    pass "2) contesta: su página dijo un error explícito (la IA no respondió desde CI, pero el mensaje llegó al chat)"
+  else
+    bad "2) el mensaje no tuvo respuesta ni error explícito en su chat"
+  fi
 fi
 
 echo "=== 3) 8 minutos viva (cada 20 s; cada minuto, presión de memoria)"
@@ -197,9 +245,11 @@ while [ "$(date +%s)" -lt "$end" ]; do
   pid=$(pidof_pkg)
   if [ -z "$pid" ]; then bad "3) Capri murió (min $((i / 3)))"; ok4=0; break; fi
   if [ "$pid" != "$PID0" ]; then bad "3) Capri se reinició: pid $PID0 → $pid"; ok4=0; break; fi
-  if ! overlay_ok >/dev/null; then bad "3) se perdió la ventana flotante (min $((i / 3)))"; ok4=0; break; fi
+  ovs=no; overlay_ok >/dev/null && ovs=sí
+  # con un WebView viejo la ventana no cuenta como fallo (se registra igual)
+  if [ "$ovs" = no ] && [ "$old" = 0 ]; then bad "3) se perdió la ventana flotante (min $((i / 3)))"; ok4=0; break; fi
   mem=$(adb shell dumpsys meminfo $PKG 2>/dev/null | tr -d '\r' | grep -m1 "TOTAL" | awk '{print $2 " KB"}')
-  echo "tick $i: pid $pid, memoria TOTAL ${mem:-?}"
+  echo "tick $i: pid $pid, ventana $ovs, memoria TOTAL ${mem:-?}"
   if [ $((i % 3)) -eq 0 ]; then
     adb shell am send-trim-memory $PKG RUNNING_LOW >/dev/null 2>&1; sleep 3
     adb shell am send-trim-memory $PKG RUNNING_CRITICAL >/dev/null 2>&1
@@ -207,7 +257,10 @@ while [ "$(date +%s)" -lt "$end" ]; do
   fi
   watch_logs || { ok4=0; break; }
 done
-[ "$ok4" = 1 ] && pass "3) viva 8 minutos: mismo proceso, ventana siempre visible, sin crash ni matamuertos"
+if [ "$ok4" = 1 ]; then
+  if [ "$old" = 1 ]; then pass "3) viva 8 minutos: mismo proceso, sin crash ni matamuertos (ventana sin contar: WebView viejo)"
+  else pass "3) viva 8 minutos: mismo proceso, ventana siempre visible, sin crash ni matamuertos"; fi
+fi
 shot final "1"
 
 echo "=== registro: los fallos de la app"

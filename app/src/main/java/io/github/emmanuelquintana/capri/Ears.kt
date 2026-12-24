@@ -204,7 +204,10 @@ class Ears(private val service: CapriService) {
     // (1.9.0) "pongo el video en pausa para hablar con Capri y no me escucha o solo la mitad": she waited
     // for the sound to stop by checking every 3 s. Android now tells her the moment a player stops, and
     // she starts listening right then.
-    private val players = object : AudioManager.AudioPlaybackCallback() {
+    // AudioPlaybackCallback is an Android 8 class: it is only created on 26+ (never loaded on 7.x), see watchPlayers
+    private var players: AudioManager.AudioPlaybackCallback? = null
+    @android.annotation.TargetApi(26)
+    private fun newPlayersCallback(): AudioManager.AudioPlaybackCallback = object : AudioManager.AudioPlaybackCallback() {
         override fun onPlaybackConfigChanged(configs: MutableList<android.media.AudioPlaybackConfiguration>?) {
             if (!wanted || listening || speaking) return
             main.removeCallbacks(quietNow)
@@ -221,11 +224,14 @@ class Ears(private val service: CapriService) {
         if (wanted && !listening && !speaking && !audio.isMusicActive) next(0)
     }
     private var watchingPlayers = false
+    @android.annotation.TargetApi(26)
     private fun watchPlayers(on: Boolean) {
         if (on == watchingPlayers) return
+        if (android.os.Build.VERSION.SDK_INT < 26) return // no playback callbacks below Android 8: the feature just stays off there
         val audio = service.getSystemService(AudioManager::class.java) ?: return
         watchingPlayers = on
-        runCatching { if (on) audio.registerAudioPlaybackCallback(players, main) else audio.unregisterAudioPlaybackCallback(players) }
+        val cb = players ?: newPlayersCallback().also { players = it }
+        runCatching { if (on) audio.registerAudioPlaybackCallback(cb, main) else audio.unregisterAudioPlaybackCallback(cb) }
     }
 
     private var watchingDevices = false
