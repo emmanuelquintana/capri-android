@@ -1,6 +1,16 @@
+- **✨ Novedades**
+- **Elige tu micrófono:** en Ajustes › Voz › Oídos ves los micrófonos conectados (audífonos, Bluetooth, USB) y eliges uno. Si ya no está, usa el automático.
+- **Te sigue oyendo:** después de una llamada, de Siri, o al conectar o quitar audífonos, «Oye Capri» vuelve a escuchar sola. Y si falta el permiso del micrófono, te lo dice y te lleva a Ajustes.
+- **Voz y frases grabadas:** las frases con su voz se bajan solas en segundo plano con la actualización, y ahora son muchas más (más de mil por idioma).
+- **«Deshacer» después de cada acción:** si entendió mal un gasto, una lista, un recordatorio o algo de tu agenda, toca el botón que aparece bajo su respuesta y lo último se revierte.
+- **Guías con voz y prueba de configuración:** Capri te explica paso a paso cómo ponerle voz y tu clave de IA (opcionales), y «Capri, revísate» te dice qué te falta.
+- **Apunta tus gastos con una foto del ticket:** el ticket se lee en tu iPhone, sin mandarlo a ningún lado.
+- **Agenda y planear el día:** si le das permiso, Capri lee tu calendario para planear tu día y avisarte de tus eventos.
+- **Lee un enlace y te lo resume**, y copia al portapapeles lo que le pidas.
+- **Imágenes y archivos:** guarda y comparte lo que Capri crea desde el chat.
+- **La IA gratis contesta mucho antes** y, si una está ocupada, pasa a la siguiente; los mensajes sencillos empiezan a responderse en alrededor de un segundo.
+- **Una app más clara:** inicio nuevo, Ajustes en secciones y vista guiada nueva.
+- **Más formas de apoyar:** Buy Me a Coffee y Patreon, además de PayPal.
 - **🛠️ Errores corregidos**
-- **Respuestas más rápidas:** la IA gratis ahora contesta aún más rápido (si una tarda, pasa a la siguiente en 7 segundos), y las preguntas que piden pensar van a los modelos más grandes.
-- **Gemini:** las preguntas sencillas las contesta Flash-Lite, las que piden pensar un modelo Flash y las difíciles el mejor modelo que tu clave tenga (Pro), con los demás de respaldo.
-- **Te entiende mejor por voz:** órdenes que el reconocedor escribía mal («para la música», «más volumen», «abre la cámara», «dime la hora»…) ahora las entiende sin pasar por la IA, y funcionan también «quita la música», «apaga la música», «sigue la música» y «volumen arriba/abajo».
-- **«Recupera…» ya no se vuelve «recuérdame…»:** palabras parecidas a una orden pero que significan otra cosa (recupera, repara, recoge…) se dejan como las dijiste.
-- **Te pedía la clave otra vez:** si tu servicio de IA tardaba en dar su lista de modelos, Capri te mandaba a poner la clave aunque ya la tenías. Ahora la usa y, si de verdad falla, te dice por qué.
+- **Discord:** la invitación de la comunidad ya es la nueva.
+- **Buscar actualización:** ahora siempre encuentra la versión de iPhone, aunque se publiquen varias de Android seguidas.

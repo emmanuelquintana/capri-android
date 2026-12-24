@@ -67,8 +67,18 @@ func registerDoctorHandlers(_ bridge: CapriBridge) {
     // Los avisos de iOS salen por notificación, sin el permiso de «alarma exacta» de Android: siempre «a la hora».
     bridge.register("alarm:exact") { _ in true }
     bridge.register("alarm:askExact") { _ in false }
-    // Lo que «Deshacer» deshizo: el chat nativo aún no lo muestra bajo la respuesta (pendiente), se acepta sin error.
-    bridge.register("appchat:undone") { _ in NSNull() }
+    // (1.17) Lo que «Deshacer» deshizo: ella lo dice como una línea más en el chat nativo (AppChatCenter.deliverUndone).
+    bridge.register("appchat:undone") { args in
+        let id = BridgeArgs.string(args, "id")
+        let text = BridgeArgs.string(args, "text")
+        let face = BridgeArgs.string(args, "face")
+        if !text.isEmpty {
+            await MainActor.run {
+                AppChatCenter.shared.deliverUndone(id: id, text: text, face: face.isEmpty ? "aside" : face)
+            }
+        }
+        return NSNull()
+    }
     // Sin clip grabado de su nombre en iPhone todavía: no saluda por nombre (la página lo salta). Y iOS no deja leer «No molestar».
     bridge.register("voice:hasName") { _ in false }
     bridge.register("voice:quiet") { _ in false }

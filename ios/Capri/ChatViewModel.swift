@@ -16,6 +16,8 @@ final class ChatViewModel: ObservableObject {
     @Published private(set) var partialSpeech = ""
     /// Aviso local de una línea (p. ej. el canal beta activado). No se guarda en el historial.
     @Published var notice: String?
+    /// (1.17) «Deshacer» bajo la última respuesta: el texto del botón y el id del cambio. Solo la última lo tiene.
+    @Published var undo: (label: String, id: String)?
 
     /// Lo que se muestra si no llega respuesta en este tiempo.
     private static let timeoutSeconds: UInt64 = 90
@@ -31,6 +33,8 @@ final class ChatViewModel: ObservableObject {
     private var pendingId: String?
     private var placeholderIndex: Int?
     private var timeoutTask: Task<Void, Never>?
+    /// (1.17) El id de la última respuesta buena: a esa, y solo a esa, se le puede poner «Deshacer».
+    private var answeredId: String?
 
     /// Se llama al aparecer la vista (cada vez): enlaza los oyentes de AppChatCenter y, si no hay una petición en
     /// curso, carga los mensajes desde chatlog.json.
@@ -41,6 +45,12 @@ final class ChatViewModel: ObservableObject {
         }
         center.onReply = { [weak self] id, text, ok in
             self?.receiveReply(id: id, text: text, ok: ok)
+        }
+        center.onReplyUndo = { [weak self] id, label, undoId in
+            self?.receiveUndoOffer(id: id, label: label, undoId: undoId)
+        }
+        center.onUndone = { [weak self] id, text, _ in
+            self?.receiveUndone(id: id, text: text)
         }
         if pendingId == nil {
             messages = Self.messagesFromLog()
@@ -82,6 +92,7 @@ final class ChatViewModel: ObservableObject {
         notice = nil
         // Una respuesta anterior que se canceló y aún no llegó: su globo vacío se quita (si llega, el historial la trae).
         dropStalePlaceholder()
+        undo = nil
         draft = ""
         errorText = nil
         // Lo primero que escribes le pone nombre a una conversación sin nombre (como ChatTab.send en Android).
@@ -138,6 +149,9 @@ final class ChatViewModel: ObservableObject {
         guard pendingId == nil else { return }
         messages = Self.messagesFromLog()
         errorText = nil
+        // (1.17) «Deshacer» es de la conversación en la que se guardó el cambio: al cambiar, se quita.
+        undo = nil
+        answeredId = nil
     }
 
     /// Solo para el botón de parar: quita el indicador de escritura. Si la respuesta llega después, aún se muestra.
@@ -164,6 +178,8 @@ final class ChatViewModel: ObservableObject {
         isStreaming = false
         messages = []
         errorText = nil
+        undo = nil
+        answeredId = nil
         try? BridgeStorage.clearChat()
     }
 
@@ -204,6 +220,7 @@ final class ChatViewModel: ObservableObject {
         guard !isStreaming else { return }
         notice = nil
         dropStalePlaceholder()
+        undo = nil
         let note = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         draft = ""
         errorText = nil
@@ -287,13 +304,41 @@ final class ChatViewModel: ObservableObject {
         pendingId = nil
         placeholderIndex = nil
         isStreaming = false
+        // (1.17) Solo la última respuesta tiene «Deshacer»: una respuesta nueva sin él lo quita.
+        undo = nil
+        answeredId = nil
         let shown = text.isEmpty ? "…" : text
         messages[index] = ChatMessage(role: "assistant", content: shown)
         guard ok else { return }
+        answeredId = id
         let fresh = Self.messagesFromLog()
         if fresh.last == ChatMessage(role: "assistant", content: shown) {
             messages = fresh
         }
+    }
+
+    /// (1.17) La respuesta buena trae «Deshacer» (llega justo después de receiveReply, con el mismo id).
+    private func receiveUndoOffer(id: String, label: String, undoId: String) {
+        guard id == answeredId, !label.isEmpty, !undoId.isEmpty else { return }
+        undo = (label: label, id: undoId)
+    }
+
+    /// (1.17) «Deshacer» se tocó (o la página lo deshizo): ella dice lo suyo como una respuesta más, bajo el cambio.
+    /// Si el botón era de ese cambio, se quita.
+    private func receiveUndone(id: String, text: String) {
+        if undo?.id == id {
+            undo = nil
+        }
+        let said = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !said.isEmpty else { return }
+        messages.append(ChatMessage(role: "assistant", content: said))
+    }
+
+    /// (1.17) Toca «Deshacer»: la página lo deshace si sigue siendo el último cambio (AppChatCenter.undo, app:undo).
+    func performUndo() {
+        guard let current = undo else { return }
+        undo = nil
+        AppChatCenter.shared.undo(id: current.id)
     }
 
     /// Si no llega respuesta a tiempo, el globo se cambia por la línea de error y se deja de escribir.
