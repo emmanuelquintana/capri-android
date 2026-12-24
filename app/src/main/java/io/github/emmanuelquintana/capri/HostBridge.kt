@@ -136,6 +136,9 @@ class HostBridge(private val service: CapriService) {
         }.isSuccess
         "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "places" || it == "habits" || it == "lists" || it == "bills" || it == "calendar") PageActivity.open(service, it) }
         // (1.11.0) her sleep mode (Sleep.kt): "Capri, modo sueño / despiértame a las 7", and its state
+        // (1.17 audit) whether Android lets her ring a reminder on the exact minute («Alarmas y recordatorios»), and the screen to turn it on
+        "alarm:exact" -> Sleep.exact(service)
+        "alarm:askExact" -> { Sleep.askExact(service); true }
         "sleep:start" -> Sleep.start(service, obj(args).optLong("alarm", 0L)).let { true }
         "sleep:stop" -> Sleep.stop(service) ?: JSONObject.NULL
         "sleep:state" -> JSONObject().put("on", Sleep.on(service)).put("start", Sleep.startedAt(service)).put("alarm", Sleep.alarmAt(service)).put("times", Sleep.wakes(service).length())
@@ -154,6 +157,7 @@ class HostBridge(private val service: CapriService) {
         "appchat:spoken" -> AppChat.spoken(obj(args))
         "appchat:reply" -> AppChat.deliver(obj(args)) // (1.11.0) her answer for the app's Chat tab
         "appchat:partial" -> AppChat.partial(obj(args)) // (1.11.8) her answer as her AI writes it
+        "appchat:undone" -> AppChat.undone(obj(args)) // (1.17) what the Chat tab's «Deshacer» took back, said under the answer
         "chatlog:add" -> obj(args).let { ChatLog.add(service, it.optString("q"), it.optString("a"), it.optLong("at", System.currentTimeMillis()), it.optString("c"), it.optBoolean("p", false)) }
         // (1.16.0) Tu recap: a counter her page saw happen (voice commands, pats, songs); only the known ones (Recap.COUNTERS)
         "recap:bump" -> obj(args).let { Recap.count(service, it.optString("k")) }
@@ -200,7 +204,7 @@ class HostBridge(private val service: CapriService) {
         "log" -> log.add(obj(args).optString("level", "E"), obj(args).optString("text"))
         "overlay:focus" -> service.overlay?.setFocusable(obj(args).optBoolean("on"))
         "overlay:blur" -> service.overlay?.setBlur(obj(args).optBoolean("on"))
-        "overlay:haptic" -> service.overlay?.haptic()
+        "overlay:haptic" -> service.overlay?.haptic(obj(args).optBoolean("soft"))
         "battery:now" -> service.batteryNow()
         "touch:regions" -> service.overlay?.setRegions(obj(args).optJSONArray("rects") ?: JSONArray(), obj(args).optDouble("dpr", 1.0))
         "notify:update" -> service.refreshNotification()

@@ -163,8 +163,22 @@ let liveKey = false;
 const liveCheck = () => (window.capriDesktop ? Promise.resolve(!!window.gptLive?.hasKey()) : call('live:status').then(r => !!r?.hasKey)).then(k => { liveKey = k; }).catch(() => {});
 liveCheck();
 
-/** What she does for this, or null: { line, face }. */
+/** What she does for this, or null: { line, face }. The changes it makes are recorded for «deshacer» (undo.js). */
 export function extraAsk(text, lang) {
+  const u = window.dev?.undo;
+  if (!u) return extraAskInner(text, lang);
+  let token = null;
+  try { token = u.begin(); } catch { token = null; }
+  const did = extraAskInner(text, lang);
+  if (!did) return did;
+  const close = () => { try { u.end(token); } catch { /* an undo that can't be kept: the answer stands */ } };
+  if (typeof did.later?.then === 'function') {
+    did.later = did.later.then((r) => { close(); return r; }, (e) => { close(); throw e; });
+  } else close();
+  return did;
+}
+
+function extraAskInner(text, lang) {
   const t = T[lang] || T.en;
   const said = String(text || '').trim();
   if (!said) return null;
@@ -180,6 +194,9 @@ export function extraAsk(text, lang) {
   // (1.17.0) a receipt photo waits for your «sí», or a fix («son 115», «es de comida», «fue ayer»), or you ask how to send one
   const receipt = receiptAsk(said, lang);
   if (receipt) return receipt;
+  // (1.17.0 «Deshacer») the bare «deshacer» / «undo»: takes back the last thing she saved (undo.js), before the modules that save
+  const undone = window.dev?.undo?.ask(said);
+  if (undone) return undone;
   // (1.17.0) «Netflix cobra 199 cada mes el día 5», «qué pagos fijos tengo»: fixed payments (bills.js), before the expenses: they answer only what is theirs
   const fixed = window.dev?.bills?.ask(said);
   if (fixed) return fixed;
@@ -339,6 +356,8 @@ export function chatAsks({ lang }) {
     if (did.private) { // (1.17.0) expenses: shown here and kept in this device's history only; never her AI's context nor the account copy
       this.panel.chatTurn?.({ quote: text, face: did.face });
       this.panel.stream(did.line, { done: true });
+      const offer = window.dev?.undo?.takeFresh(); // (1.17 «Deshacer») the button for what was just saved, for 4 s
+      if (offer) this.panel.setActions(offer.actions, offer.onAction);
       this.panel.setFace(did.face);
       send('chatlog:add', { q: text, a: did.line, at: Date.now(), c: window.capriConv, p: true });
       return undefined;
@@ -346,6 +365,8 @@ export function chatAsks({ lang }) {
     this.history.push({ role: 'user', content: text });
     this.panel.chatTurn?.({ quote: text, face: did.face });
     this.panel.stream(did.line, { done: true });
+    const offer = window.dev?.undo?.takeFresh(); // (1.17 «Deshacer») the button for what was just saved, for 4 s
+    if (offer) this.panel.setActions(offer.actions, offer.onAction);
     this.panel.setFace(did.face);
     this.remember({ role: 'assistant', content: did.line });
     return undefined;

@@ -658,6 +658,9 @@ class MainActivity : Activity() {
         val fromSpotify = intent?.let { spotifyBack(it) } == true
         show(savedInstanceState?.getInt("tab")?.takeIf { it in 0 until TABS } ?: (if (fromSpotify) TAB_MUSIC else null) ?: tabAsked(intent) ?: TAB_NEWS, animate = false) // (1.12.0, Emma: "que esa pestaña de novedades sea la principal")
         if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing && !recommendedOnce() && !selfTestOnce() && !tourOnce() && !offerVoiceOnce() && !xmasAskOnce() && !android7Once() && !recapOnce()) inviteOnce() }, 1500)
+        intent?.getStringExtra("firstAsk")?.takeIf { it.isNotBlank() && savedInstanceState == null }?.let { ask -> root.postDelayed({ if (!isFinishing) chat.prefill(ask) }, 400) } // (1.17) the welcome's «prueba algo ya»: the question is typed in her chat, you only press send
+        // (1.17) one small tip at a time, once each, a day apart
+        if (savedInstanceState == null && tabAsked(intent) == null) root.postDelayed({ if (!isFinishing) hintOnce() }, 6000)
         // a screen of Ajustes to open on ("sub": a Group key): the emulator's screenshots ask for one
         intent?.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page, animate = false) } }
         // (emulator screenshots) a guide to open on top of its screen: --es guide <id>
@@ -768,6 +771,8 @@ class MainActivity : Activity() {
         // 1.9.0 ("cuando cambio entre pestañas se traba un poco"): a short smooth slide on the GPU, and
         // the page brought up to date once it's in, not in the middle of it
         if (i == TAB_SETTINGS) (tabs[i].page as? ScrollView)?.scrollTo(0, 0)
+        // (1.17) the tip that belongs to this moment, once: her settings have the search above them
+        if (i == TAB_SETTINGS && animate && !OnboardingActivity.needed(this)) tabs[i].page.postDelayed({ if (current == TAB_SETTINGS && !isFinishing) hintOnce("search") }, 1200)
         if (i == TAB_CHAT) chat.onShow()
         if (i == TAB_MUSIC) music.onShow()
         // (1.16) the indicator goes to the tab once the labels have settled (the bar's layout); the bolt and the page come in
@@ -1037,6 +1042,7 @@ class MainActivity : Activity() {
         AppChat.listener = null
         AppChat.spokenListener = null
         AppChat.partialListener = null
+        AppChat.undoneListener = null
         Ears.voiceListener = null
         super.onDestroy()
     }
@@ -1281,10 +1287,12 @@ class MainActivity : Activity() {
         }), ui.block(14))
         // (Emma: «saca el botón de donar, es importante») Donar always in sight, outside the folded card
         // (no en la versión de Play: Google pide su propio sistema de pagos para donaciones)
-        if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.GREEN) { showSupport(asked = true) }.apply {
+        // (1.17) as a green outline, not a filled block: it stays in sight, but «Iniciar Capri» is the one loud button of the screen
+        if (BuildConfig.DONATE) addView(ui.button(getString(R.string.main_donate), Ui.Kind.LINE) { showSupport(asked = true) }.apply {
             // the heart is a drawn icon on the button's left, not a glyph in its text
+            setTextColor(Hud.GREEN)
             compoundDrawablePadding = ui.dpi(8)
-            setCompoundDrawablesRelative(ui.glyph("heart", currentTextColor, 16f), null, null, null)
+            setCompoundDrawablesRelative(ui.glyph("heart", Hud.GREEN, 16f), null, null, null)
         }, ui.block(10))
         // status and Start
         val status = ui.card()
@@ -1395,6 +1403,74 @@ class MainActivity : Activity() {
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
         dialog.show()
         return true
+    }
+
+    /**
+     * (1.17) One small tip, once ever, a day apart (Hints picks it). A small card low on the screen that does not block
+     * anything: it goes away by itself after 12 s, and «Entendido» or its button closes it too. Never throws.
+     */
+    private fun hintOnce(moment: String? = null) {
+        if (wantsUpdate || OnboardingActivity.needed(this) || !window.decorView.hasWindowFocus()) return
+        runCatching {
+            val c = Hints.Ctx(
+                menuOk = Settings.canDrawOverlays(this),
+                sizeAsked = SizePicker.asked(this),
+                earsOn = Ears.enabled(this),
+                notifyMissing = Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED,
+                searchSeen = false
+            )
+            val id = (if (moment != null) moment.takeIf { Hints.moment(this, it) } else Hints.next(this, c)) ?: return@runCatching
+            Hints.markShown(this, id)
+            val action = Hints.actionOf(id)
+            val dialog = android.app.Dialog(this)
+            val card = ui.card(Hud.CYAN, Hud.MANE).apply {
+                addView(ui.label(getString(R.string.hint_label), Hud.CYAN))
+                addView(ui.text(getString(Hints.textOf(id)), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
+                val buttons = ui.row()
+                if (action != null) {
+                    buttons.addView(ui.button(getString(action), Ui.Kind.MAIN) {
+                        dialog.dismiss()
+                        hintDo(id)
+                    }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(8) })
+                }
+                buttons.addView(ui.button(getString(R.string.hint_ok), Ui.Kind.LINE) { dialog.dismiss() }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(buttons, ui.block(10))
+            }
+            val pad = FrameLayout(this).apply { setPadding(ui.dpi(4), ui.dpi(4), ui.dpi(10), ui.dpi(10)); addView(card) }
+            dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+            dialog.setContentView(pad)
+            dialog.setCancelable(true)
+            dialog.window?.apply {
+                setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+                // no dim, and touches outside the card still reach the screen; it sits above the bottom bar
+                clearFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+                addFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL)
+                attributes = attributes.apply {
+                    gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+                    y = ui.dpi(90)
+                }
+            }
+            dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
+            dialog.show()
+            card.postDelayed({ if (dialog.isShowing && !isFinishing) dialog.dismiss() }, 12000L)
+        }
+    }
+
+    /** (1.17) The button of a tip: the screen it talks about, or the permission it asks for. */
+    private fun hintDo(id: String) {
+        when (id) {
+            "size" -> {
+                show(TAB_SETTINGS)
+                openGroup("screen")
+            }
+            "ears" -> {
+                show(TAB_SETTINGS)
+                openGroup("voice")
+            }
+            "notify" -> {
+                if (Build.VERSION.SDK_INT >= 33) Permissions.ask(this, android.Manifest.permission.POST_NOTIFICATIONS, 1)
+            }
+        }
     }
 
     /**
@@ -3768,7 +3844,8 @@ class MainActivity : Activity() {
             fun switchLine(title: Int, how: Int, key: String, top: Int) {
                 addView(ui.row().apply {
                     minimumHeight = ui.dpi(48)
-                    addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                    // (1.17) a long title (other languages too) keeps a gap before the ACTIVADO label instead of touching it
+                    addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(14) })
                     addView(switchRow(true, false, { store.configFlag(key, true) }) { CapriSettings.set(this@MainActivity, key, it) }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
                 }, ui.block(top))
                 addView(ui.text(getString(how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f); maxLines = 3 }, ui.block(0))
@@ -4527,7 +4604,11 @@ class MainActivity : Activity() {
             // (1.13.0) a card or button of a tab: news:cmds, news:store, funcs:scan, style:store, search
             "news", "funcs", "style" -> { show(tab.indexOf(kind), animate = false); spots[key] }
             "search" -> { show(TAB_NEWS, animate = false); searchBar }
-            "settings" -> { show(TAB_SETTINGS, animate = false); entries[name] }
+            "settings" -> {
+                show(TAB_SETTINGS, animate = false)
+                // (1.17.x) a row of «Avanzado» sits in a folded body: open it before the tour points at the row
+                entries[name]?.also { v -> var up: android.view.ViewParent? = v.parent; while (up != null) { ((up as? View)?.tag as? Fold)?.open?.invoke(); up = up.parent } }
+            }
             "voice" -> {
                 val pg = spotPage[name] ?: voice
                 if (sub !== pg) openSub(pg, animate = false)
@@ -5029,20 +5110,20 @@ class MainActivity : Activity() {
         settingHeading(R.string.set_sec_you, 14)
         addView(profileCard().also { entries["personal"] = it }, ui.block(10))
         settingHeading(R.string.set_sec_voice)
-        settingCard(listOf("voice"))
+        settingCard(SettingsLayout.common[0])
         settingHeading(R.string.set_sec_ai)
-        settingCard(listOf("ai", "persona"))
+        settingCard(SettingsLayout.common[1])
         settingHeading(R.string.set_sec_screen)
-        settingCard(listOf("her", "screen", "modes"))
+        settingCard(SettingsLayout.common[2])
         settingHeading(R.string.set_sec_phone)
-        settingCard(listOf("perms", "phone"))
-        settingHeading(R.string.set_sec_connect)
-        settingCard(listOf("player", "news", "home"))
+        settingCard(SettingsLayout.common[3])
+        // (1.17.x) the rarely used rows, folded under «Avanzado» (nothing removed; search and the tour open them)
+        settingAdvanced(SettingsLayout.advanced)
         settingHeading(R.string.set_sec_help)
         // (1.16.x, Emma: «un botón de tutoriales») her tutorials on TikTok, now under Help
         addView(ui.text(getString(R.string.ui16_tutorials_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(0))
         addView(ui.button(getString(R.string.ui16_tutorials) + " ↗", Ui.Kind.LINE) { openTutorials() }, ui.block(8))
-        settingCard(listOf("guides", "report"))
+        settingCard(SettingsLayout.help)
     }
 
     /** (1.17) A section heading: a small mono label in cyan, uppercase. */
@@ -5059,6 +5140,47 @@ class MainActivity : Activity() {
             panel.addView(settingRow(g).also { entries[g.key] = it })
         }
         addView(panel, ui.block(0))
+    }
+
+    /**
+     * (1.17.x) «Avanzado»: the rows you rarely need, folded under one card. The rows are the same settingRow()s;
+     * open or closed is kept in prefs ("app", setAdvOpen). The body is tagged Fold so search and the tour can open it.
+     */
+    private fun LinearLayout.settingAdvanced(keys: List<String>) {
+        settingHeading(R.string.set_sec_adv)
+        addView(ui.text(getString(R.string.set_adv_how), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val card = ui.card(Hud.LINE_STRONG)
+        val prefs = getSharedPreferences("app", MODE_PRIVATE)
+        val openNow = prefs.getBoolean("setAdvOpen", false)
+        val arrow = ui.text(if (openNow) "▾" else "▸", 16f, Hud.YELLOW, ui.mono).apply { setPadding(ui.dpi(10), 0, 0, 0) }
+        val header = ui.row().apply {
+            isClickable = true
+            minimumHeight = ui.dpi(48)
+            addView(ui.text(getString(R.string.set_adv_title), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(arrow)
+        }
+        val body = ui.col()
+        val rows = keys.mapNotNull { k -> groups.firstOrNull { it.key == k } }
+        rows.forEachIndexed { i, g ->
+            if (i > 0) body.addView(View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
+            body.addView(settingRow(g).also { entries[g.key] = it })
+        }
+        fun set(on: Boolean) {
+            body.visibility = if (on) View.VISIBLE else View.GONE
+            arrow.text = if (on) "▾" else "▸"
+        }
+        set(openNow)
+        body.tag = Fold { set(true) }
+        header.setOnClickListener {
+            glide(card)
+            val on = body.visibility != View.VISIBLE
+            set(on)
+            prefs.edit().putBoolean("setAdvOpen", on).apply()
+        }
+        ui.pressRow(header)
+        card.addView(header)
+        card.addView(body, ui.block(8))
+        addView(card, ui.block(0))
     }
 
     /** (1.17) A compact menu row: the group's icon, its name, its status or how (one or two lines) and a chevron. */

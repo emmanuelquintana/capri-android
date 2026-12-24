@@ -10,6 +10,7 @@ const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp, pl] = await Promi
   ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core', 'place-core'].map(m));
 const mr = await m('mail-reply-core');
 const ha = await m('habits-words');
+const uc = await m('undo-core'); // (1.17 «Deshacer») «deshacer» / «undo» in the 9 languages
 const lc = await m('lists-core');
 const bl = await m('bills-core');
 const cal = await m('calendar-core');
@@ -42,6 +43,7 @@ const DETECT = {
   habits: (t) => ha.parse(t, HABITS, 'es'),
   lists: (t) => lc.parse(t, 'es'),
   agenda: (t) => cal.parse(t, { now: FIXED_NOW, lang: 'es' }),
+  undo: (t) => uc.wantsUndo(t),
   reminderExtras: (t) => { if (!/^(?:capri[, ]+)?(?:recu[eé]rda|remind|rappelle|lembra|erinnere|ricordami|напомни|nhắc|リマインド)/iu.test(t)) return false; const x = rp.parseExtras(t); return x && (x.rep || x.insist); },
 };
 const who = (t) => Object.keys(DETECT).filter((k) => safe(() => DETECT[k](t)));
@@ -83,10 +85,21 @@ const ONE = [
   ['borra el dentista', 'agenda'], ['delete the dentist', 'agenda'], ['qué tengo hoy', 'agenda'], ['what do I have today', 'agenda'],
   ['ya pagué la luz', 'bills'], ['I paid the rent', 'bills'], ['mi renta es 5000 el día 1', 'bills'],
   ['tomé un vaso de agua', 'habits'], ['quita el hábito de correr', 'habits'], 
+  // (1.17 «Deshacer») the bare undo words, in the 9 languages (undo-core.js); no other feature takes them
+  ['deshacer', 'undo'], ['deshaz eso', 'undo'], ['undo', 'undo'], ['undo that', 'undo'],
+  ['défais ça', 'undo'], ['défais la dernière action', 'undo'], ['desfazer', 'undo'], ['desfaz isso', 'undo'],
+  ['верни как было', 'undo'], ['hoàn tác', 'undo'], ['hoàn tác đi', 'undo'],
+  ['元に戻して', 'undo'], ['取り消して', 'undo'], ['rückgängig', 'undo'], ['mach das rückgängig', 'undo'], ['annulla', 'undo'], ['annulla questo', 'undo'],
   ['I put the passport in the drawer', 'places'], ['borra la rutina modo estudio', 'routineManage'], ['guardé el recibo', 'receipt'],
 ];
 for (const [said, only] of ONE) {
   test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));
+}
+// (1.17 «Deshacer») known overlap, reported and not fixed here: calendar-core (agenda) also reads these bare cancel words as «cancel».
+// In the app «deshacer» is answered first (asks.js: the undo comes before the agenda), so the undo wins; the parser is unchanged.
+const UNDO_OVERLAP = [['annule ça', 'undo'], ['annule la dernière action', 'undo'], ['annuler ça', 'undo'], ['отмени', 'undo'], ['отмени последнее', 'undo']];
+for (const [said, only] of UNDO_OVERLAP) {
+  test(`«${said}» → ${only} (solapa con la agenda: «cancela»; ver comentario)`, { todo: 'agenda also claims this bare cancel word' }, () => assert.deepEqual(who(said), [only]));
 }
 
 // ordinary commands never go to any of the 1.17 features

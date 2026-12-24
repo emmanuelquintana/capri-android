@@ -75,6 +75,12 @@ function openTasks() {
   } catch { return []; }
 }
 
+/** «Deshacer» (undo.js): the agenda as it was (localStorage «capri.calendar»), then its reminders are put back in step. */
+export function restoreRaw(raw) {
+  try { if (raw == null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, raw); } catch { /* blocked: nothing kept */ }
+  try { reconcile(); } catch { /* no reminders yet: they follow on their own */ }
+}
+
 /**
  * Mantiene un recordatorio por cada evento propio con hora (reminders.js). Lo llaman al cambiar la agenda, al arrancar y cada
  * minuto (así también cuentan los cambios hechos en «Mi agenda»). Si reminders.js aún no cargó, no hace nada.

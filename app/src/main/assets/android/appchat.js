@@ -41,6 +41,13 @@ export function appChat({ lang }) {
     waiting++;
     line = line.then(() => guarded(msg)).finally(() => { waiting--; });
   });
+  // (1.17) the «Deshacer» button of the native Chat tab: undoes the change only if it is still the last one (undo.js undoById)
+  on('app:undo', (msg = {}) => {
+    const id = String(msg.id || '');
+    const did = window.dev?.undo?.undoById?.(id);
+    send('appchat:undone', { id, text: did?.line || '', face: did?.face || 'aside' });
+    if (did && window.dev?.chatVoice) window.dev.chatVoice.say?.(did.line, 'app-undo-' + id);
+  });
   // (1.12.0) a file given from the Chat tab's 📎 (share.js): answered here, in the Chat tab
   window.capriAppAnswer = (msg = {}) => {
     waiting++;
@@ -73,7 +80,9 @@ export function appChat({ lang }) {
     let lead = '';
     const reply = (line, face = 'smug', ok = true) => {
       if (lead && ok && line) { line = lead + line; lead = ''; }
-      send('appchat:reply', { id, text: String(line || '…'), face, ok });
+      // (1.17) a change she just saved: the native Chat tab shows its «Deshacer» under the answer (undo.js takeFresh, 4 s)
+      const offer = ok && line ? dev?.undo?.takeFresh?.() : null;
+      send('appchat:reply', { id, text: String(line || '…'), face, ok, ...(offer ? { undo: offer.actions[0].label, undoId: String(offer.entry.id) } : {}) });
       // (1.12.0) an answer that failed after her voice began its first sentences: her voice ends there
       if (!ok || !line) dev?.chatVoice?.end?.(`app-${id}`);
       // (1.11.8) with the id of your message: the Chat tab shows its voice's percentage under her answer

@@ -5,8 +5,13 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.17.0
 
 - **✨ Có gì mới**
+- **Nhắc nhở: báo trước nếu có thể trễ:** nếu điện thoại không cho Capri vang đúng phút, cô ấy chỉ nói một lần khi bạn tạo lời nhắc và đề nghị mở «Báo thức và lời nhắc». Nếu bạn từ chối, lời nhắc vẫn được lưu và cô ấy không hỏi lại.
+- **Không bao giờ trông như bị treo:** khi chờ AI, Capri nói đang làm gì («đang nghĩ», «AI đang bận, mình thử cái khác») và bạn có thể hủy. Nếu có lỗi (khóa, internet, micro), cô ấy nói trong một câu và đưa ngay nút để sửa.
+- **«Hoàn tác» sau mỗi hành động:** nếu Capri hiểu sai một khoản chi, danh sách, lời nhắc, khoản thanh toán cố định, thói quen hay lịch, hãy nói «hoàn tác» hoặc chạm nút hiện ra, việc vừa rồi sẽ trở lại như cũ. Việc không thể hoàn tác (email, tin nhắn hay cuộc gọi đã gửi) Capri sẽ nói cho bạn.
+- **Giữ và vuốt ve cô ấy, giờ đã hoạt động:** giữ ngón tay trên Capri là menu nhanh mở ra, không cần nhả tay. Để vuốt ve, đưa một ngón tay qua lại trên đầu cô ấy, dùng hai ngón hoặc chạm hai lần: cô ấy kêu gừ gừ và trái tim nhỏ hiện lên. Dùng được ở mọi chỗ trên người cô ấy, cả khi cô ấy đang lơ lửng, ngồi hay làm việc khác.
 - **Chi tiêu và thanh toán nói ngược:** «chưa trả tiền điện» hay «không tiêu 200» không còn bị ghi lại, và «đừng bật…» không bị hiểu thành «bật…». Còn «sửa khoản chi cuối thành 300» đổi số tiền mà không tạo khoản mới.
 - **Nhắc nhở, báo thức và thói quen chính xác hơn:** «nhắc tôi thứ Sáu lúc 3 giờ» là đúng thứ Sáu đó (không phải hôm nay), «sau 2 ngày» dùng được, báo thức «các ngày trong tuần» lặp lại, và «hôm nay tôi không tập» không còn tính là đã làm.
+- **AI miễn phí trả lời trong khung chat nhanh hơn nhiều:** tin nhắn đơn giản bắt đầu được trả lời sau khoảng một giây thay vì khoảng mười lăm giây; câu hỏi khó vẫn dùng mô hình lớn.
 - **«Tôi có email nào?»:** hỏi là cô ấy cho biết ai gửi và tiêu đề của các email gần nhất (không bao giờ đọc nội dung; email nhạy cảm chỉ đếm). Dùng các thông báo cô ấy đã thấy khi bật «Trả lời email», không cần quyền mới.
 - **Ít hiểu nhầm lệnh hơn:** «buổi học tiếp theo khi nào?» không còn chuyển bài, «nhắc tôi trả tiền điện» không còn đụng đèn trong nhà, và «tháng này có khoản thanh toán nào» đã trả lời được.
 - **Texture thật cho addon Minecraft:** mỗi vật phẩm, khối và sinh vật đều có texture pixel art riêng, không còn là ô vuông trơn. Có thể nhờ riêng một texture (“làm texture một thanh kiếm lửa”), xem trong chat và đổi bằng “đỏ hơn”, “tối hơn” hoặc “phiên bản khác”.

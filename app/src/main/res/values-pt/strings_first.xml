@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob_done_ai">Colocar minha própria IA ou chave</string>
+    <string name="ob_try">Experimente algo agora</string>
+    <string name="ob_try1">O que você sabe fazer?</string>
+    <string name="ob_try2">Me lembre daqui a 10 minutos</string>
+    <string name="ob_try3">Me conta uma piada</string>
+    <string name="ob_lang">IDIOMA</string>
+</resources>

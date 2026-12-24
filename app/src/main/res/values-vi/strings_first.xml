@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob_done_ai">Dùng AI hoặc khóa của tôi</string>
+    <string name="ob_try">Thử ngay một việc</string>
+    <string name="ob_try1">Bạn biết làm gì?</string>
+    <string name="ob_try2">Nhắc tôi sau 10 phút</string>
+    <string name="ob_try3">Kể cho tôi một câu chuyện cười</string>
+    <string name="ob_lang">NGÔN NGỮ</string>
+</resources>

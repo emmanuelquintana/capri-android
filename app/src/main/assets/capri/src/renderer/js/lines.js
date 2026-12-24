@@ -338,7 +338,7 @@ export const LINES = {
       done: 'C’est fait', snooze: 'Dans 10 min',
       doneLine: ['Bien joué.', 'Parfait. Je raye ça.', 'Noté.'],
       snoozed: 'Ok, je reviens dans 10 minutes.',
-      set: 'Rappel pour {time} : {text}.', setBare: 'Rappel pour {time}.',
+      set: 'Rappel pour {time} : {text}.', setBare: 'Rappel pour {time}.', exactLate: 'Sur ce téléphone, il peut arriver avec quelques minutes de retard. J’ouvre « Alarmes et rappels » pour qu’il sonne à l’heure ?', exactOpen: 'Ouvrir', exactSkip: 'Non merci',
       cancel: 'Annuler', cancelled: 'Rappel annulé.',
     },
     // son lien avec toi (bond.js) : il grandit avec le temps passé ensemble
@@ -719,7 +719,7 @@ export const LINES = {
       done: 'Done', snooze: '10 more min',
       doneLine: ['Nice.', 'Good. Crossing it off.', 'Noted.'],
       snoozed: 'Okay, back in 10 minutes.',
-      set: 'Reminder for {time}: {text}.', setBare: 'Reminder for {time}.',
+      set: 'Reminder for {time}: {text}.', setBare: 'Reminder for {time}.', exactLate: 'On this phone it may arrive a few minutes late. Want me to open “Alarms & reminders” so it rings on time?', exactOpen: 'Open it', exactSkip: 'Not now',
       cancel: 'Cancel', cancelled: 'Reminder cancelled.',
     },
     // how close she is to you (bond.js): it grows with the time you spend together
@@ -1094,7 +1094,7 @@ export const LINES = {
       done: 'Hecho', snooze: 'En 10 min',
       doneLine: ['Bien hecho.', 'Perfecto. Lo tacho.', 'Anotado.'],
       snoozed: 'Vale, vuelvo en 10 minutos.',
-      set: 'Recordatorio ({time}): {text}.', setBare: 'Recordatorio ({time}).',
+      set: 'Recordatorio ({time}): {text}.', setBare: 'Recordatorio ({time}).', exactLate: 'En este teléfono puede llegar unos minutos tarde. ¿Abro «Alarmas y recordatorios» para que suene a la hora?', exactOpen: 'Abrir', exactSkip: 'Ahora no',
       cancel: 'Cancelar', cancelled: 'Recordatorio cancelado.',
     },
     // su vínculo contigo (bond.js): crece con el tiempo que pasáis juntos
@@ -1471,7 +1471,7 @@ export const LINES = {
       done: 'Feito', snooze: 'Daqui a 10 min',
       doneLine: ['Boa.', 'Perfeito. Riscado.', 'Anotado.'],
       snoozed: 'Beleza, volto em 10 minutos.',
-      set: 'Lembrete pra {time}: {text}.', setBare: 'Lembrete pra {time}.',
+      set: 'Lembrete pra {time}: {text}.', setBare: 'Lembrete pra {time}.', exactLate: 'Neste celular ele pode chegar alguns minutos atrasado. Abro «Alarmes e lembretes» para tocar na hora?', exactOpen: 'Abrir', exactSkip: 'Agora não',
       cancel: 'Cancelar', cancelled: 'Lembrete cancelado.',
     },
     // o vínculo dela com você (bond.js): cresce com o tempo que vocês passam juntos
@@ -1850,7 +1850,7 @@ export const LINES = {
       done: 'Сделано', snooze: 'Через 10 мин',
       doneLine: ['Молодец.', 'Отлично. Вычёркиваю.', 'Принято.'],
       snoozed: 'Ладно, вернусь через 10 минут.',
-      set: 'Напоминание на {time}: {text}.', setBare: 'Напоминание на {time}.',
+      set: 'Напоминание на {time}: {text}.', setBare: 'Напоминание на {time}.', exactLate: 'На этом телефоне оно может прийти на несколько минут позже. Открыть «Будильники и напоминания», чтобы звучало вовремя?', exactOpen: 'Открыть', exactSkip: 'Не сейчас',
       cancel: 'Отменить', cancelled: 'Напоминание отменено.',
     },
     // её связь с тобой (bond.js): растёт со временем, проведённым вместе
@@ -1984,7 +1984,7 @@ const MORE = {
       asked: 'Đã đặt lúc {time}.', done: 'Xong', snooze: 'Thêm 10 phút',
       doneLine: ['Tốt.', 'Tốt. Gạch đi nhé.', 'Đã ghi nhận.'],
       snoozed: 'Được, 10 phút nữa mình nhắc lại.',
-      set: 'Nhắc lúc {time}: {text}.', setBare: 'Nhắc lúc {time}.',
+      set: 'Nhắc lúc {time}: {text}.', setBare: 'Nhắc lúc {time}.', exactLate: 'Trên điện thoại này, lời nhắc có thể đến trễ vài phút. Mình mở «Báo thức và lời nhắc» để nó vang đúng giờ nhé?', exactOpen: 'Mở', exactSkip: 'Để sau',
       cancel: 'Hủy', cancelled: 'Đã hủy nhắc nhở.',
     },
     bond: {
@@ -2088,7 +2088,7 @@ const MORE = {
       asked: '{time}にセットしたよ。', done: '完了', snooze: 'あと10分',
       doneLine: ['えらい。', 'よし。チェック。', '了解。'],
       snoozed: 'わかった、10分後にまた言うね。',
-      set: '{time}にリマインド：{text}。', setBare: '{time}にリマインド。',
+      set: '{time}にリマインド：{text}。', setBare: '{time}にリマインド。', exactLate: 'このスマホだと数分遅れることがあるよ。「アラームとリマインダー」を開いて、時間ぴったりに鳴るようにする？', exactOpen: '開く', exactSkip: '今はいい',
       cancel: 'キャンセル', cancelled: 'リマインダーを取り消したよ。',
     },
     bond: {
@@ -2192,7 +2192,7 @@ const MORE = {
       asked: 'Gestellt für {time}.', done: 'Erledigt', snooze: 'Noch 10 min',
       doneLine: ['Gut.', 'Gut. Abgehakt.', 'Notiert.'],
       snoozed: 'Okay, in 10 Minuten wieder.',
-      set: 'Erinnerung um {time}: {text}.', setBare: 'Erinnerung um {time}.',
+      set: 'Erinnerung um {time}: {text}.', setBare: 'Erinnerung um {time}.', exactLate: 'Auf diesem Handy kann sie ein paar Minuten zu spät kommen. Soll ich „Wecker und Erinnerungen“ öffnen, damit sie pünktlich klingelt?', exactOpen: 'Öffnen', exactSkip: 'Jetzt nicht',
       cancel: 'Absagen', cancelled: 'Erinnerung abgesagt.',
     },
     bond: {
@@ -2296,7 +2296,7 @@ const MORE = {
       asked: 'Impostato per le {time}.', done: 'Fatto', snooze: 'Altri 10 min',
       doneLine: ['Ottimo.', 'Bene. Lo spunto.', 'Annotato.'],
       snoozed: 'Ok, ci risentiamo tra 10 minuti.',
-      set: 'Promemoria alle {time}: {text}.', setBare: 'Promemoria alle {time}.',
+      set: 'Promemoria alle {time}: {text}.', setBare: 'Promemoria alle {time}.', exactLate: 'Su questo telefono può arrivare con qualche minuto di ritardo. Apro «Sveglie e promemoria» così suona in orario?', exactOpen: 'Apri', exactSkip: 'Non ora',
       cancel: 'Annulla', cancelled: 'Promemoria annullato.',
     },
     bond: {
