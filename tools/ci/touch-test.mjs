@@ -177,6 +177,18 @@ const check = async (name, run, ok, lasts = 0) => {
   }
   console.log(`${ok(g) ? 'ok  ' : 'FAIL'} ${name}  ${JSON.stringify(g)}`);
 };
+// Just started, Android is still opening and closing things of its own for a while, and a touch can go to them: nothing is
+// tried until one tap has reached her. Said out loud, and only here: after this, a touch that doesn't reach her is a failure.
+for (let i = 1; ; i++) {
+  const at = await reset();
+  sh(`input tap ${at.legs[0]} ${at.legs[1]}`);
+  let heard = false;
+  for (let k = 0; k < 16 && !heard; k++) { await wait(500); heard = await ev('return window.__g.touch.some((t) => t.startsWith("end"))'); }
+  if (heard) { console.log(`ready: tap ${i} reached her`); break; }
+  if (i === 5) throw new Error('five taps and none reached her');
+}
+await wait(3000); // (what she says to a tap)
+
 await check('held by the head: her menu', (p) => hold(p.head), (g) => g.menu, 1300);
 await check('held by the legs: her menu', (p) => hold(p.legs), (g) => g.menu, 1300);
 await check('held while she floats: her menu', async (p) => { await ev('return window.dev.poses.play("float", { hold: 0, now: true, chat: true })'); await wait(1500); if (!await covered(p.head)) throw new Error('no touch window on her drawing'); hold(p.head); }, (g) => g.menu, 1300);

@@ -25,7 +25,8 @@ const HOLD_MS = 420; // held still this long: let go for her menu
 const MENU_MS = 750; // …or keep holding: it opens by itself
 const MENU_SLOP = 36; // her menu open and the finger still down: this far and it meant to move her
 const QUIET_MS = 120; // how often a finger that began to move and stopped is looked at…
-const QUIETS = 3; // …and how many times in a row with nothing new from it, before time alone says it's moving her
+const QUIETS = 8; // …and how many times in a row with nothing new from it, before time alone says it's moving her (a slow
+// phone goes half a second without a word of a finger that is petting her; one that moves on, or away, is known at once)
 const LATE_MS = 60; // a timer this late: her page was stuck, and what the finger did meanwhile is still on its way
 const HANDLE = 34; // half the side of her face's handle as a ghost, in px
 
