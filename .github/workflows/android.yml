@@ -203,9 +203,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=${{ steps.apk.outputs.version }}
-          gh release delete "play-$v" --cleanup-tag --yes 2>/dev/null || true
-          gh release create "play-$v" "Capri-Play-$v.aab" --target "${{ github.sha }}" --prerelease --latest=false \
-            --title "Google Play $v (solo para subir a Play Console)" --notes "Archivo para Google Play. No es una actualización de la app."
+          # borrador: no lleva etiqueta y solo lo ve quien puede escribir en el repo (nunca una versión pública)
+          gh release list --json tagName,isDraft,name --jq '.[]|select(.isDraft and (.name|startswith("Google Play '"$v"'")))|.tagName' | while read -r t; do gh release delete "$t" --yes 2>/dev/null || true; done
+          gh release create "play-$v" "Capri-Play-$v.aab" --draft --target "${{ github.sha }}" --latest=false \
+            --title "Google Play $v (borrador, solo para subir a Play Console)" --notes "Archivo para Google Play. No es una actualización de la app."
 
       - uses: actions/upload-artifact@v4
         if: always()
