@@ -113,6 +113,7 @@ export function mailReplyMode({ lang }) {
     const wasOpen = Boolean(chat?.open);
     if (wasOpen) setTimeout(() => { try { chat.close(); } catch { /* closed already */ } }, 900);
     setTimeout(() => send('control:do', { what: 'send', text: '', mail: true }), wasOpen ? 1700 : 600);
+    try { window.dev?.undo?.final?.('mail'); } catch { /* the undo log is optional */ } // (1.17 «Deshacer») a sent mail can't be taken back
     return { line: t().sent, face: 'laugh', private: true };
   }
 

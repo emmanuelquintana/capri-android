@@ -42,6 +42,10 @@ export function save(book, { send = true } = {}) {
   try { deps?.saveMemory?.({ lists: clean }); } catch { /* memory not read yet: it's written after it is */ }
   if (send) localChanged();
 }
+/** «Deshacer» (undo.js): the book as it was before a change, written the same way (screen, account copy, the other device). */
+export function restoreRaw(raw) {
+  save(readBook(raw));
+}
 /** This device changed the book: it's dirty until the link takes it; on the PC the phone has to confirm it. */
 function localChanged() {
   flag(DIRTY_KEY, true);

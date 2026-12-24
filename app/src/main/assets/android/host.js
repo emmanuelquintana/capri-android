@@ -33,10 +33,11 @@ import { followTurns } from './turn.js';
 import { listen, callFromText, clockFromText, routineStep, routineKnows } from './listen.js';
 import { routines } from './routines.js'; // (1.17.0) your own routines by name
 import { habits } from './habits.js'; // (1.17.0) your habits with streaks: «tomé un vaso de agua» (kept on this phone)
-import { initLists } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
-import { bills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
+import { initLists, restoreRaw as restoreListsRaw } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
+import { bills, saveBills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
 import { addFixed } from './expenses.js'; // (1.17.0) a fixed payment that charged goes into the expense book (once)
-import { calendarMode } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «planea mi día», «Mi agenda»: tu agenda, solo en este aparato
+import { calendarMode, restoreRaw as restoreCalendarRaw } from './calendar.js';
+import { createUndo } from './undo.js'; // (1.17 «Deshacer») takes back what she saved (expenses, lists, agenda, payments, habits, places, routines, reminders) // (1.17.0) «ponme dentista el jueves a las 5», «planea mi día», «Mi agenda»: tu agenda, solo en este aparato
 import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
@@ -2639,6 +2640,11 @@ ready.then(() => {
       document.addEventListener('visibilitychange', () => { if (!document.hidden) billsCheck(); });
     }
     window.dev.calendar = calendarMode({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) tu agenda: los recordatorios de tus eventos con hora, «qué tengo mañana» (calendar.js)
+    // (1.17) «Deshacer»: what she saved by voice or in her chat, taken back once (undo.js); each store is written through its module
+    window.dev.undo = createUndo({
+      lang: () => resolveLang(cfg.lang),
+      restore: { 'capri.lists': (raw) => restoreListsRaw(raw), 'capri.bills': (raw) => saveBills(raw), 'capri.calendar': (raw) => restoreCalendarRaw(raw), after: () => {} },
+    });
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

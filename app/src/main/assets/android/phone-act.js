@@ -226,6 +226,7 @@ export function confirmAsk(said, lang) {
   const chat = window.dev?.chat;
   const wasOpen = Boolean(chat?.open);
   if (wasOpen) setTimeout(() => { try { chat.close(); } catch { /* closed already */ } }, 900);
+  try { window.dev?.undo?.final?.('message'); } catch { /* the undo log is optional */ } // (1.17 «Deshacer») a sent message can't be taken back
   setTimeout(() => send('control:do', { what: 'send', text: '' }), wasOpen ? 1700 : 600);
   return { line: t.sent, face: 'laugh' };
 }

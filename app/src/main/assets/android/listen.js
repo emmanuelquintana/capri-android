@@ -526,6 +526,7 @@ async function dial(calling, t) {
   if (calling.number) {
     const ok = await call('call:dial', { number: calling.number }).catch(() => null);
     if (ok === null) return { line: t.cant, face: 'aside' }; // a PC has no phone
+    if (ok) { try { window.dev?.undo?.final?.('call'); } catch { /* the undo log is optional */ } } // (1.17 «Deshacer») a call placed can't be taken back
     if (!ok) send('open:url', { url: `tel:${calling.number}` });
     return { line: fill(t.callTo, { who: calling.number }), face: 'smug' };
   }
@@ -542,6 +543,7 @@ async function dial(calling, t) {
   const found = decide(calling, await call('contacts:list').catch(() => []));
   if (found.status === 'one') {
     const ok = await call('call:dial', { number: found.number }).catch(() => false);
+    if (ok) { try { window.dev?.undo?.final?.('call'); } catch { /* the undo log is optional */ } } // (1.17 «Deshacer») a call placed can't be taken back
     if (!ok) send('open:url', { url: `tel:${found.number}` });
     return { line: fill(t.callTo, { who: found.name }), face: 'smug' };
   }
@@ -730,16 +732,19 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
     // a spoken moment of hers (a goodbye, she's back): her recorded phrase for it, when she has one
     const own = moment && aloud ? dev.voicelines?.moment(moment, line) : null;
     if (own?.spoken) line = own.line;
-    const hold = Math.max(5000 + line.length * 45, (own?.ms || 0) + 1500);
+    // (1.17 «Deshacer») what was just saved: a button to take it back, for 4 s (undo.js); the answer stays a little longer for it
+    const offer = window.dev?.undo?.takeFresh() ?? null;
+    const hold = Math.max(5000 + line.length * 45, (own?.ms || 0) + 1500, offer ? 9000 : 0);
     if (!chat.open) {
       // already on screen as it was written: finished in place, not typed out again
       if (shown && panel.current === shown) {
         write(line);
         panel.setFace(face);
+        if (offer) panel.setActions(offer.actions, offer.onAction);
         clearTimeout(panel.hideTimer);
         panel.hideTimer = setTimeout(() => panel.hide(), hold);
-      } else panel.say({ kind: 'info', face, line, quote: quote || '', hold });
-    }
+      } else panel.say({ kind: 'info', face, line, quote: quote || '', hold, actions: offer?.actions, onAction: offer?.onAction });
+    } else if (offer) panel.setActions(offer.actions, offer.onAction);
     if (!aloud || own?.spoken) return;
     if (voice.via) voice.via(spoken(say || line));
     else send('voice:say', { id: voice.id || `answer-${turn}`, kind: 'answer', text: spoken(say || line), lang: locale });
