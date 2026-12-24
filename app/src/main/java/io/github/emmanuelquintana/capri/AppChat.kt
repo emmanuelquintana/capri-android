@@ -12,7 +12,7 @@ import org.json.JSONObject
  * waits for her page.
  */
 object AppChat {
-    class Reply(val id: String, val text: String, val face: String, val ok: Boolean, val image: String = "")
+    class Reply(val id: String, val text: String, val face: String, val ok: Boolean, val image: String = "", val undo: String = "", val undoId: String = "")
 
     private val main = Handler(Looper.getMainLooper())
     private val pending = mutableListOf<String>()
@@ -54,7 +54,22 @@ object AppChat {
     }
 
     fun deliver(json: JSONObject) {
-        val r = Reply(json.optString("id"), json.optString("text"), json.optString("face", "smug"), json.optBoolean("ok", true), json.optString("image"))
+        val r = Reply(json.optString("id"), json.optString("text"), json.optString("face", "smug"), json.optBoolean("ok", true), json.optString("image"),
+            json.optString("undo"), json.optString("undoId"))
         main.post { listener?.invoke(r) }
+    }
+
+    /** (1.17) The Chat tab's «Deshacer» was taken: what she says about it, under the answer it undoes (id, text, face). */
+    @Volatile var undoneListener: ((String, String, String) -> Unit)? = null
+
+    fun undone(json: JSONObject) {
+        val text = json.optString("text")
+        main.post { undoneListener?.invoke(json.optString("id"), text, json.optString("face", "aside")) }
+    }
+
+    /** (1.17) The button under her answer, tapped: her page undoes that change if it is still the last one. */
+    fun undo(context: Context, id: String) {
+        val svc = CapriService.current
+        if (svc != null && svc.pageReady) svc.overlay?.emit("app:undo", JSONObject().put("id", id).toString())
     }
 }

@@ -750,7 +750,14 @@ export class Chat {
   }
 
   // Doing it now. Resolves with her line about it ({ line, face }), or null if there was nothing to do.
+  // (1.17 «Deshacer») what it changes (a reminder set, a habit…) is recorded for undo.js; the work itself is doNowInner
   async doNow(asked) {
+    const u = globalThis.window?.dev?.undo;
+    const t = u?.begin?.();
+    try { return await this.doNowInner(asked); } finally { try { u?.end?.(t); } catch { /* the undo log is optional */ } }
+  }
+
+  async doNowInner(asked) {
     if (asked.kind === 'pc') return this.pcNow(asked);
     if (asked.kind === 'home') return window.dev.home.run(asked);
     if (asked.kind === 'minecraft') return window.dev.minecraft.run(asked); // (1.14.0) minecraft.js
