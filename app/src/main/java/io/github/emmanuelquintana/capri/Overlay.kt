@@ -131,6 +131,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
                 bridge.log.add("I", "page loaded (WebView ${Perf.webView()}${if (Perf.lite(context)) ", modo ligero" else ""})")
             }
 
+            @android.annotation.TargetApi(26) // Android only calls this on 26+ (RenderProcessGoneDetail is an Android 8 class)
             override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
                 // her page crashed or was killed for memory: a fresh one, not the whole app going down
                 restart("renderer gone (crash: ${detail.didCrash()})")

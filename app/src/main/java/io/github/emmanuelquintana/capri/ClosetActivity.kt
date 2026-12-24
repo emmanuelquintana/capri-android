@@ -64,6 +64,7 @@ class ClosetActivity : Activity() {
 
                 // (1.9.0) its page crashed or was killed for memory: this screen closes, not the whole app
                 // (without this, Android takes the app down with the page)
+                @android.annotation.TargetApi(26) // Android only calls this on 26+ (RenderProcessGoneDetail is an Android 8 class)
                 override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
                     Diag.add("W", "closet: page gone (crash: ${detail.didCrash()})")
                     if (web === view) web = null

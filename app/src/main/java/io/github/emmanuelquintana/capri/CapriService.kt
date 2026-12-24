@@ -397,9 +397,15 @@ class CapriService : Service() {
     private fun createChannel() {
         val nm = getSystemService(NotificationManager::class.java)!!
         Compat.channel(nm, CHANNEL, getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW) {
-            description = getString(R.string.channel_desc)
-            setShowBadge(false)
+            configureChannel(this)
         }
+    }
+
+    /** Only run from Compat.channel, which calls its configure lambda on 26+ only (NotificationChannel setters are Android 8 API). */
+    @android.annotation.TargetApi(26)
+    private fun configureChannel(ch: android.app.NotificationChannel) {
+        ch.description = getString(R.string.channel_desc)
+        ch.setShowBadge(false)
     }
 
     /** (1.13.0, community: "la app se cierra sola") Android may refuse a foreground start (a restart from the background,
@@ -524,7 +530,7 @@ class CapriService : Service() {
             // her colours: the shade shows her plate in ink, with her yellow (not as a live update:
             // Android 16 only promotes notifications that aren't colorized)
             .setColor(Hud.INK)
-            .setColorized(!LiveBar.wanted(this))
+            .also { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) it.setColorized(!LiveBar.wanted(this)) } // Android 8+ only
             .setContentIntent(pending(ACTION_MENU, 1)) // a tap on it is a click on her tray icon: her menu
             .setOngoing(true)
             .setOnlyAlertOnce(true)

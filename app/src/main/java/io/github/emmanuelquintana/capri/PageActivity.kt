@@ -67,6 +67,7 @@ class PageActivity : Activity() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
 
                 // its page crashed or was killed for memory: this screen closes, not the whole app
+                @android.annotation.TargetApi(26) // Android only calls this on 26+ (RenderProcessGoneDetail is an Android 8 class)
                 override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
                     Diag.add("W", "$page: page gone (crash: ${detail.didCrash()})")
                     if (web === view) web = null

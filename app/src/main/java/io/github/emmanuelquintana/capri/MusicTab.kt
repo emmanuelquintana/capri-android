@@ -128,6 +128,7 @@ class MusicTab(private val activity: Activity) {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
 
                 // its page crashed or was killed for memory: the tab makes a new one the next time, not the whole app
+                @android.annotation.TargetApi(26) // Android only calls this on 26+ (RenderProcessGoneDetail is an Android 8 class)
                 override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                     Diag.add("W", "music: page gone (crash: ${detail.didCrash()})")
                     if (web === view) web = null

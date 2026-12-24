@@ -33,13 +33,19 @@ class ControlService : AccessibilityService() {
         super.onServiceConnected()
         instance = this
         tell("control:state", JSONObject().put("on", true))
-        // Android's accessibility button (or its floating button): Capri out of nowhere, over any app
+        // Android's accessibility button (or its floating button): Capri out of nowhere, over any app (Android 8+ only)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) registerButton()
+        Diag.add("I", "control: on")
+    }
+
+    // Kept in its own function so the button classes (API 26) are never touched on Android 7.
+    @android.annotation.TargetApi(26)
+    private fun registerButton() {
         runCatching {
             accessibilityButtonController.registerAccessibilityButtonCallback(object : android.accessibilityservice.AccessibilityButtonController.AccessibilityButtonCallback() {
                 override fun onClicked(controller: android.accessibilityservice.AccessibilityButtonController) = summon()
             })
         }
-        Diag.add("I", "control: on")
     }
 
     override fun onUnbind(intent: android.content.Intent?): Boolean {

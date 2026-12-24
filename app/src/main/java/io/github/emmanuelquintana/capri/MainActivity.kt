@@ -149,7 +149,8 @@ class MainActivity : Activity() {
                 // one line, equally tall: a long word («AUTOMÁTICO») shrinks instead of breaking in two
                 maxLines = 1
                 ellipsize = null
-                setAutoSizeTextTypeUniformWithConfiguration(8, 11, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+                // TextViewCompat: the real autosize on 26+; on 7.x the fixed 11 sp the label already has
+                androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 8, 11, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
                 minHeight = ui.dpi(40)
                 isClickable = true
                 setPadding(ui.dpi(4), ui.dpi(10), ui.dpi(4), ui.dpi(10))

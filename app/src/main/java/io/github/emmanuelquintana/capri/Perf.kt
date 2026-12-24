@@ -89,12 +89,18 @@ object Perf {
     /** Her picture in 2D, no WebGL: modo ligero, or a phone whose GPU kept losing it ("full" never). */
     fun flat(context: Context, mode: String = mode(context)): Boolean = mode != "full" && (lite(context, mode) || gpuShaky(context))
 
-    /** The WebView's major version (Chrome's), 0 if Android won't say. */
-    fun webView(): Int = runCatching {
-        WebView.getCurrentWebViewPackage()?.versionName?.substringBefore('.')?.toIntOrNull() ?: 0
+    /** The WebView's major version (Chrome's), 0 if Android won't say (always 0 below Android 8: getCurrentWebViewPackage is 26+). */
+    fun webView(): Int = if (Build.VERSION.SDK_INT < 26) 0 else runCatching {
+        currentWebViewInfo()?.versionName?.substringBefore('.')?.toIntOrNull() ?: 0
     }.getOrDefault(0)
 
-    fun webViewPackage(): String = runCatching { WebView.getCurrentWebViewPackage()?.packageName }.getOrNull() ?: "com.google.android.webview"
+    /** The WebView's package name; the usual Google one below Android 8, where Android can't say. */
+    fun webViewPackage(): String =
+        (if (Build.VERSION.SDK_INT < 26) null else runCatching { currentWebViewInfo()?.packageName }.getOrNull()) ?: "com.google.android.webview"
+
+    // WebView.getCurrentWebViewPackage is an Android 8 API: only called from the SDK-guarded functions above.
+    @android.annotation.TargetApi(26)
+    private fun currentWebViewInfo(): android.content.pm.PackageInfo? = WebView.getCurrentWebViewPackage()
 
     /** Too old for her page: it has to be updated from the Play Store. */
     fun webViewTooOld(): Boolean = webView().let { it in 1 until MIN_WEBVIEW }

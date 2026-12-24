@@ -737,6 +737,12 @@ object Agenda {
 
     // ---------- her notification ----------
 
+    // Only ever run from Compat.channel, which calls its configure lambda on 26+ only (NotificationChannel is an Android 8 class).
+    @android.annotation.TargetApi(26)
+    private fun describeChannel(ch: android.app.NotificationChannel, c: Context) {
+        ch.description = c.getString(R.string.agenda_channel_how)
+    }
+
     private fun face(c: Context): Bitmap? = runCatching {
         c.assets.open("capri/assets/capri/capri-face.png").use { BitmapFactory.decodeStream(it) }?.let { Bitmap.createScaledBitmap(it, 144, 144, true) }
     }.getOrNull()
@@ -744,7 +750,7 @@ object Agenda {
     private fun notify(c: Context, d: Due) {
         val nm = c.getSystemService(NotificationManager::class.java) ?: return
         Compat.channel(nm, CHANNEL, c.getString(R.string.agenda_channel), NotificationManager.IMPORTANCE_HIGH) {
-            description = c.getString(R.string.agenda_channel_how)
+            describeChannel(this, c)
         }
         val open = if (d.event > 0) Intent(Intent.ACTION_VIEW, ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, d.event))
         else Intent(c, MainActivity::class.java)
