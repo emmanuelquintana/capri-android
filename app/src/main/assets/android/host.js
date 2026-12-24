@@ -789,7 +789,7 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
     if (fresh) model = fresh;
   }
   let retried = false; // one short retry per model, never more
-  let waited = false; // a 429 with no other model left: once
+  let waited = false; // a 429 waited out: once
   const watched = c.provider !== 'ollama' && c.provider !== 'claude';
   for (;;) {
     const inner = new AbortController();
@@ -815,6 +815,15 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
     } catch (err) {
       // a spent quota or a 429 isn't back in a moment (the next key or model at once); a 5xx may be
       const spent = Number(err?.status) === 429 || /quota|exhausted|billing|rate.?limit|too many requests/i.test(String(err?.message || ''));
+      // too many asks a second (Mistral's free key takes one), with quota left: the same model again in a second, so the
+      // one you picked still answers. Not when the service says to wait longer than that
+      const msg = String(err?.message || '');
+      const longer = Number(/retry(?:[ _-]?delay|[ _-]?after| in)["'\s:]*([\d.]+)\s*s/i.exec(msg)?.[1]) > 2;
+      if (cfg.aiFallback !== false && spent && !waited && !longer && !/quota|exhausted|billing/i.test(msg) && !stuck && !signal.aborted && !streamed()) {
+        waited = true;
+        await waitAbortable(1000, signal);
+        if (!signal.aborted) continue;
+      }
       if (transientError(err) && !err.code) err.code = 'busy';
       if (cfg.aiFallback === false && transientError(err)) throw err;
       // a model the service retired, still on its list (NVIDIA says 410 Gone): the next one
@@ -848,12 +857,10 @@ async function chatOnce(c, messages, sendDelta, signal, streamed) {
       // (1.16.3, Emma: «tengo mi Gemini y dice IA gratis saturada») with your own key, up to 4 of its models
       // when they're out of quota (each Gemini model has its own), before another AI; a slow one, 2 as before
       if (!next || tried.size >= (c.provider !== 'pollinations' && !stuck ? 4 : 2)) {
-        // (a 429 with no other model left: a service that takes one ask a second, like Mistral's free key, is back in a
-        // moment, and so may be the free AI. Not a spent quota, and only your own AI, not the ones behind it)
-        const back = c.provider === 'pollinations' || !/quota|exhausted|billing/i.test(String(err.message || ''));
-        if (spent && back && c.provider === cfg.provider && !stuck && !waited) {
+        // (the free AI has no other model or AI behind it: one short retry)
+        if (spent && c.provider === 'pollinations' && !stuck && !waited) {
           waited = true;
-          await waitAbortable(c.provider === 'pollinations' ? 350 : 1000, signal);
+          await waitAbortable(350, signal);
           if (signal.aborted) throw err;
           tried.delete(model);
           continue;
