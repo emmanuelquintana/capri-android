@@ -117,7 +117,7 @@ struct PersonaSettingsView: View {
             SettingsTitle(text: title)
             SettingsBody(text: how)
             SettingsChoice(
-                options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
+                options: [(label: Ui17Text.text(.off), value: false), (label: Ui17Text.text(.on), value: true)],
                 selection: AppConfig.shared.binding(key, default: def)
             )
         }

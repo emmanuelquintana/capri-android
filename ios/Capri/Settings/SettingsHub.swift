@@ -309,10 +309,10 @@ struct HudSettingsToggle: View {
                     .foregroundStyle(Hud.paper)
             }
             HStack(spacing: 8) {
-                HudOnOffButton(label: "DESACTIVADO", selected: !isOn.wrappedValue) {
+                HudOnOffButton(label: Ui17Text.text(.off).uppercased(), selected: !isOn.wrappedValue) {
                     isOn.wrappedValue = false
                 }
-                HudOnOffButton(label: "ACTIVADO", selected: isOn.wrappedValue) {
+                HudOnOffButton(label: Ui17Text.text(.on).uppercased(), selected: isOn.wrappedValue) {
                     isOn.wrappedValue = true
                 }
             }

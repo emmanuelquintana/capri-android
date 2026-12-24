@@ -14,12 +14,12 @@ struct FunctionsSettingsView: View {
     private static let lowLevels: [(String, Double)] = [
         ("5%", 5), ("10%", 10), ("15%", 15), ("20%", 20), ("30%", 30),
     ]
-    private static let saverLevels: [(String, Double)] = [
-        ("Desactivado", 0), ("15%", 15), ("20%", 20), ("30%", 30),
-    ]
-    private static let breakLevels: [(String, Double)] = [
-        ("Desactivado", 0), ("1 h", 1), ("2 h", 2), ("3 h", 3),
-    ]
+    private static var saverLevels: [(String, Double)] { [
+        (Ui17Text.text(.off), 0), ("15%", 15), ("20%", 20), ("30%", 30),
+    ] }
+    private static var breakLevels: [(String, Double)] { [
+        (Ui17Text.text(.off), 0), ("1 h", 1), ("2 h", 2), ("3 h", 3),
+    ] }
 
     var body: some View {
         HudScreen {

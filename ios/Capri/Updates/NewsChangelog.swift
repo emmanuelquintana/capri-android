@@ -31,7 +31,7 @@ enum NewsChangelog {
               let text = try? String(contentsOf: url, encoding: .utf8) else {
             return []
         }
-        return Array(parse(text).prefix(8)).map(onlyWhatIPhoneHas)
+        return Array(([iPhonePatch(lang: lang)] + parse(text)).prefix(8)).map(onlyWhatIPhoneHas)
     }
 
     /// (1.17) Los cambios de la 1.17.0 que iPhone sí tiene, por su posición en el registro (es igual en los 9 idiomas:
@@ -40,6 +40,31 @@ enum NewsChangelog {
     static let iPhone117: Set<Int> = [
         0, 2, 3, 5, 6, 7, 9, 11, 13, 17, 24, 26, 28, 32, 33, 35, 36, 38, 42, 46, 47, 48, 50, 56, 57, 59, 60, 64, 65, 66, 68, 69,
     ]
+
+    /// (1.17.1) Notas de la versión de iPhone que Android no tiene (el parche es solo de iPhone), en los 9 idiomas.
+    static func iPhonePatch(lang: String) -> NewsRelease {
+        let heads = [
+            "es": "🛠️ Errores corregidos", "en": "🛠️ Bug fixes", "fr": "🛠️ Corrections", "pt": "🛠️ Erros corrigidos",
+            "ru": "🛠️ Исправления", "vi": "🛠️ Sửa lỗi", "ja": "🛠️ 修正", "de": "🛠️ Fehlerbehebungen", "it": "🛠️ Correzioni",
+        ]
+        let items = [
+            "es": "**Activado y Desactivado en tu idioma:** los interruptores de Ajustes y de los ajustes recomendados ya salen en el idioma de la app, no siempre en español.",
+            "en": "**On and Off in your language:** the switches in Settings and in the recommended settings now show in the app's language, not always in Spanish.",
+            "fr": "**Activé et Désactivé dans ta langue :** les interrupteurs des Réglages et des réglages recommandés s'affichent dans la langue de l'app, plus toujours en espagnol.",
+            "pt": "**Ligado e Desligado no seu idioma:** os interruptores dos Ajustes e dos ajustes recomendados agora aparecem no idioma do app, não sempre em espanhol.",
+            "ru": "**«Вкл.» и «Выкл.» на твоём языке:** переключатели в настройках и в рекомендуемых настройках теперь на языке приложения, а не всегда на испанском.",
+            "vi": "**Bật và Tắt theo ngôn ngữ của bạn:** các công tắc trong Cài đặt và cài đặt đề xuất giờ hiện theo ngôn ngữ của ứng dụng, không còn luôn bằng tiếng Tây Ban Nha.",
+            "ja": "**オン・オフがあなたの言語で表示されます:** 設定とおすすめ設定のスイッチが、いつもスペイン語ではなくアプリの言語で表示されます。",
+            "de": "**An und Aus in deiner Sprache:** Die Schalter in den Einstellungen und in den empfohlenen Einstellungen erscheinen jetzt in der Sprache der App, nicht mehr immer auf Spanisch.",
+            "it": "**Attivo e Spento nella tua lingua:** gli interruttori delle Impostazioni e delle impostazioni consigliate ora compaiono nella lingua dell'app, non sempre in spagnolo.",
+        ]
+        let head = heads[lang] ?? heads["en"] ?? ""
+        let item = items[lang] ?? items["en"] ?? ""
+        return NewsRelease(id: "1.17.1", lines: [
+            NewsChange(id: 0, text: "**\(head)**", isHeading: true),
+            NewsChange(id: 1, text: item, isHeading: false),
+        ])
+    }
 
     static func onlyWhatIPhoneHas(_ release: NewsRelease) -> NewsRelease {
         guard release.id == "1.17.0", release.lines.count == 75 else { return release }

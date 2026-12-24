@@ -34,10 +34,10 @@ struct VoiceOption<Value: Hashable> {
 
 /// Las opciones de cada ajuste, con los mismos valores que Android.
 enum VoiceOptions {
-    static let onOff: [VoiceOption<Bool>] = [
-        VoiceOption(value: false, title: "Desactivado"),
-        VoiceOption(value: true, title: "Activado"),
-    ]
+    static var onOff: [VoiceOption<Bool>] { [
+        VoiceOption(value: false, title: Ui17Text.text(.off)),
+        VoiceOption(value: true, title: Ui17Text.text(.on)),
+    ] }
 
     static let modes: [VoiceOption<String>] = [
         VoiceOption(value: "automatic", title: "Automático"),

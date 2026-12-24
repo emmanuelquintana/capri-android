@@ -170,7 +170,7 @@ private struct AutoDressCard: View {
             SettingsBody(text: "De vez en cuando escoge otro de sus atuendos y te lo presume. Cada uno le dura un buen rato, nunca cada pocos minutos. Sus colores nunca cambian.")
             SettingsChoice(
                 options: [
-                    (label: "Desactivado", value: 0),
+                    (label: Ui17Text.text(.off), value: 0),
                     (label: "6 h", value: 6),
                     (label: "12 h", value: 12),
                     (label: "1 día", value: 24),

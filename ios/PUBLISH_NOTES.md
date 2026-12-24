@@ -1,16 +1,2 @@
-- **✨ Novedades**
-- **Elige tu micrófono:** en Ajustes › Voz › Oídos ves los micrófonos conectados (audífonos, Bluetooth, USB) y eliges uno. Si ya no está, usa el automático.
-- **Te sigue oyendo:** después de una llamada, de Siri, o al conectar o quitar audífonos, «Oye Capri» vuelve a escuchar sola. Y si falta el permiso del micrófono, te lo dice y te lleva a Ajustes.
-- **Voz y frases grabadas:** las frases con su voz se bajan solas en segundo plano con la actualización, y ahora son muchas más (más de mil por idioma).
-- **«Deshacer» después de cada acción:** si entendió mal un gasto, una lista, un recordatorio o algo de tu agenda, toca el botón que aparece bajo su respuesta y lo último se revierte.
-- **Guías con voz y prueba de configuración:** Capri te explica paso a paso cómo ponerle voz y tu clave de IA (opcionales), y «Capri, revísate» te dice qué te falta.
-- **Apunta tus gastos con una foto del ticket:** el ticket se lee en tu iPhone, sin mandarlo a ningún lado.
-- **Agenda y planear el día:** si le das permiso, Capri lee tu calendario para planear tu día y avisarte de tus eventos.
-- **Lee un enlace y te lo resume**, y copia al portapapeles lo que le pidas.
-- **Imágenes y archivos:** guarda y comparte lo que Capri crea desde el chat.
-- **La IA gratis contesta mucho antes** y, si una está ocupada, pasa a la siguiente; los mensajes sencillos empiezan a responderse en alrededor de un segundo.
-- **Una app más clara:** un Inicio nuevo con consejos del día y la comunidad a mano.
-- **Más formas de apoyar:** Buy Me a Coffee y Patreon, además de PayPal.
 - **🛠️ Errores corregidos**
-- **Discord:** la invitación de la comunidad ya es la nueva.
-- **Buscar actualización:** ahora siempre encuentra la versión de iPhone, aunque se publiquen varias de Android seguidas.
+- **Activado y Desactivado en tu idioma:** los interruptores de Ajustes y de los ajustes recomendados ya salen en el idioma de la app, no siempre en español.

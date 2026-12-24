@@ -323,7 +323,7 @@ private struct MemorySettingsPage: View {
                 SettingsTitle(text: "Lo que recuerda de ti")
                 SettingsBody(text: "Después de una charla, Capri apunta lo importante (lo que te gusta, la gente de la que hablas, lo que te pasa) para acordarse la próxima vez. Se queda solo en este teléfono; para apuntarlo le pregunta a su IA una vez por charla.")
                 SettingsChoice(
-                    options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
+                    options: [(label: Ui17Text.text(.off), value: false), (label: Ui17Text.text(.on), value: true)],
                     selection: AppConfig.shared.binding("longMemory", default: true)
                 )
             }
@@ -502,7 +502,7 @@ private struct TreatSettingsPage: View {
                 SettingsTitle(text: "Doble toque para acariciarla")
                 SettingsBody(text: "Tócala dos veces rápido y se recarga en tu mano.")
                 SettingsChoice(
-                    options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
+                    options: [(label: Ui17Text.text(.off), value: false), (label: Ui17Text.text(.on), value: true)],
                     selection: AppConfig.shared.binding("petDouble", default: true)
                 )
             }
@@ -511,7 +511,7 @@ private struct TreatSettingsPage: View {
                 SettingsTitle(text: "Lore de Edgerunners")
                 SettingsBody(text: "Conoce la serie y sus personajes, y solo los menciona si tú lo haces.")
                 SettingsChoice(
-                    options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
+                    options: [(label: Ui17Text.text(.off), value: false), (label: Ui17Text.text(.on), value: true)],
                     selection: AppConfig.shared.binding("lore", default: true)
                 )
             }
@@ -545,7 +545,7 @@ private struct AgendaSettingsPage: View {
                 SettingsTitle(text: "Tu calendario", color: Hud.paper)
                 SettingsBody(text: "Si quieres, leo tu calendario para recordarte lo que se acerca. Solo lo leo, nunca cambio nada, y nada sale de tu teléfono.")
                 SettingsChoice(
-                    options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
+                    options: [(label: Ui17Text.text(.off), value: false), (label: Ui17Text.text(.on), value: true)],
                     selection: Binding(
                         get: { AppConfig.shared.flag("calendar", false) && calendarAllowed },
                         set: { setCalendar($0) }
