@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="automations_title">Tự động hoá</string>
+    <string name="p_automations_how">Khi có việc xảy ra (tai nghe, sạc, pin, một giờ), Capri làm điều bạn chọn.</string>
+</resources>

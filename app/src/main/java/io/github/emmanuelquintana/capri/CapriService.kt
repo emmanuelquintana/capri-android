@@ -32,6 +32,7 @@ class CapriService : Service() {
     var ears: Ears? = null
         private set
     private var games: GameWatch? = null // gamer mode on its own, when you open a game (GameWatch.kt)
+    private var audioWatch: AudioWatch? = null // headphones plugged in or out, told to her page (AudioWatch.kt)
     val eyes by lazy { eyesMade = true; Eyes(this) } // her look at your screen, only when you ask (Eyes.kt)
     private var eyesMade = false
 
@@ -245,6 +246,8 @@ class CapriService : Service() {
         val gone = IntentFilter(Intent.ACTION_PACKAGE_REMOVED).apply { addDataScheme("package") }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) registerReceiver(removed, gone, RECEIVER_EXPORTED)
         else registerReceiver(removed, gone)
+        // (AudioWatch.kt) headphones plugged in or out: her page is told; nothing is said for those already there at start
+        audioWatch = AudioWatch(this) { json -> overlay?.emit("audio:headphones", json) }.also { it.start() }
         rebindNotes()
     }
 
@@ -385,6 +388,8 @@ class CapriService : Service() {
             getSystemService(android.os.PowerManager::class.java)!!.removeThermalStatusListener(thermalListener as android.os.PowerManager.OnThermalStatusChangedListener)
         }
         try { unregisterReceiver(removed) } catch (_: Exception) {}
+        runCatching { audioWatch?.stop() }
+        audioWatch = null
         runCatching { hooks?.stop() }
         GptLive.stopFor(this)
         runCatching { CarMode.detach(this) }

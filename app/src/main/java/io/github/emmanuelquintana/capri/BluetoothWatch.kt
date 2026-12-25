@@ -29,6 +29,7 @@ object BluetoothWatch {
     // Nothing Android is made when this object loads: the helpers above are tested on the JVM
     private val main by lazy { Handler(Looper.getMainLooper()) }
     private val listeners = LinkedHashMap<String, (key: String, name: String, connected: Boolean) -> Unit>()
+    private val raw = LinkedHashMap<String, () -> Unit>() // (1.18) the headphones watch (AudioWatch.kt) shares this one callback: told of any device change
     private var callback: AudioDeviceCallback? = null
     private var appCtx: Context? = null
 
@@ -86,7 +87,23 @@ object BluetoothWatch {
     fun removeListener(id: String) {
         val none = synchronized(listeners) {
             listeners.remove(id)
-            listeners.isEmpty()
+            listeners.isEmpty() && raw.isEmpty()
+        }
+        if (none) unregister()
+    }
+
+    /** (1.18) Told of ANY audio device change (wired, USB, Bluetooth), with no key: the single callback is shared, not a second one. */
+    fun addRawListener(ctx: Context, id: String, fn: () -> Unit) {
+        val app = ctx.applicationContext
+        appCtx = app
+        synchronized(listeners) { raw[id] = fn }
+        ensureRegistered(app)
+    }
+
+    fun removeRawListener(id: String) {
+        val none = synchronized(listeners) {
+            raw.remove(id)
+            listeners.isEmpty() && raw.isEmpty()
         }
         if (none) unregister()
     }
@@ -95,8 +112,8 @@ object BluetoothWatch {
         if (callback != null) return
         val audio = app.getSystemService(AudioManager::class.java) ?: return
         val cb = object : AudioDeviceCallback() {
-            override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) = changed(addedDevices, true)
-            override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) = changed(removedDevices, false)
+            override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) { fireRaw(); changed(addedDevices, true) }
+            override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) { fireRaw(); changed(removedDevices, false) }
         }
         if (runCatching { audio.registerAudioDeviceCallback(cb, main) }.isSuccess) callback = cb
     }
@@ -106,6 +123,11 @@ object BluetoothWatch {
         callback = null
         val audio = appCtx?.getSystemService(AudioManager::class.java) ?: return
         runCatching { audio.unregisterAudioDeviceCallback(cb) }
+    }
+
+    private fun fireRaw() {
+        val fns = synchronized(listeners) { raw.values.toList() }
+        for (fn in fns) runCatching { fn() }
     }
 
     private fun changed(devices: Array<out AudioDeviceInfo>, connected: Boolean) {
