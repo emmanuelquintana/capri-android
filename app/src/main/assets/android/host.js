@@ -80,6 +80,7 @@ import { checkIn } from './checkin.js';
 import { typing } from './typing.js';
 import { appChat } from './appchat.js';
 import { callMode } from './callmode.js'; // (1.17) modo llamada
+import { followUp } from './followup.js'; // (1.18) conversación seguida: «Te sigo escuchando» while her ears wait for your next words
 import { sleepMode } from './sleep.js';
 import { words as remindWords, labelOf as remindLabel, INSIST_DEFAULT } from './reminders-plus-core.js'; // (1.17) repeating and insisting reminders
 import { missedMode } from './missed.js';
@@ -2435,6 +2436,9 @@ on('settings:apply', async (p = {}) => {
   if (p.wardrobeLook && typeof p.wardrobeLook === 'object') { updateConfig({ look: { ...p.wardrobeLook, mane: 'default', mask: 'default' } }); closet?.apply(); }
   // her voice and ears (the app's Settings › Talk to her; Ears.kt reads them from config.json each time)
   for (const key of ['voiceFilter', 'voicePace']) if (typeof p[key] === 'string') updateConfig({ [key]: p[key] });
+  // (1.18) conversación seguida (how long her ears wait for your next words) and interrumpirla hablando (Ears.kt reads both)
+  if (['off', 'short', 'normal', 'long'].includes(p.followUp)) updateConfig({ followUp: p.followUp });
+  if ('bargeIn' in p) updateConfig({ bargeIn: Boolean(p.bargeIn) });
   if ('cloudEars' in p) updateConfig({ cloudEars: Boolean(p.cloudEars) }); // (1.14.0) Whisper in the cloud with your own key (CloudEar.kt)
   if ('ears2' in p) updateConfig({ ears2: Boolean(p.ears2) }); // (1.14) the optional neural ears (ears2/WakeWordV2.kt), off until you turn them on
   // her accent in each language (Ears.kt: the voice and the ears for it)
@@ -2597,6 +2601,7 @@ ready.then(() => {
     reactions({ cfg: () => cfg }); // her reactions to your music, videos, games (react.js)
     window.dev.hearing = hearing(); // she's listening: her sign while you talk to her
     window.dev.callmode = callMode({ lang: () => resolveLang(cfg.lang) }); // (1.17) modo llamada: initiative, no repeats, hang up
+    window.dev.followup = followUp({ lang: () => resolveLang(cfg.lang) }); // (1.18) the follow-up window's pill
     window.dev.agenda = agenda(); // your classes and your calendar: she says her reminder too (Agenda.kt)
     window.dev.circle = () => call('look:circle').catch(() => null); // (1.13.0) «círculo para buscar»: community.js's button
     window.dev.share = sharing(); // pictures, videos, documents and sounds shared with her from other apps (share.js)

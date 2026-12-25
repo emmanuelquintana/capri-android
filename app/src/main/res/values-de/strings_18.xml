@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="followup_title">Gespräch weiterführen</string>
+    <string name="followup_how">Nachdem sie auf etwas geantwortet hat, das du laut gesagt hast, hört sie ein paar Sekunden weiter zu, damit du das Nächste ohne ihren Namen sagen kannst. „Danke“ oder „nichts“ beendet das.</string>
+    <string name="followup_short">Kurz</string>
+    <string name="followup_normal">Normal</string>
+    <string name="followup_long">Lang</string>
+    <string name="bargein_title">Mitten im Satz unterbrechen</string>
+    <string name="bargein_how">Während sie spricht, sag „stopp“, „warte“ oder „vergiss es“, und sie hört auf. Das klappt, wenn das Telefon ihre eigene Stimme unterdrücken kann; sonst hört sie zu, wenn sie fertig ist.</string>
+</resources>
