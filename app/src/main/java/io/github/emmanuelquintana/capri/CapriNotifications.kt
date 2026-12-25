@@ -55,6 +55,7 @@ class CapriNotifications : NotificationListenerService() {
     override fun onListenerDisconnected() {
         clearMissed()
         clearMailBox()
+        CarMode.clearInbox()
         sessions?.removeOnActiveSessionsChangedListener(changed)
         synchronized(lock) {
             controllers.forEach { it.unregisterCallback(callback) }
@@ -230,6 +231,8 @@ class CapriNotifications : NotificationListenerService() {
         if (posted.size > 100) posted.remove(posted.keys.first())
         keepForMissed(sbn)
         if (mailAlert(sbn)) return
+        // (1.18, «Modo coche») in the car a new message is kept, read aloud, and the mic stays open for the answer
+        if (carMessage(sbn)) return
         // Do not forward the title or trigger a spoken line for filtered notifications.
         // Retaining the notification above keeps an explicitly requested reply working.
         if (!NoticePolicy(this).permits(sbn.packageName)) return
@@ -323,6 +326,42 @@ class CapriNotifications : NotificationListenerService() {
 
     fun clearMailBox() = synchronized(mailLog) { mailLog.clear() }
 
+    /**
+     * (1.18, «Modo coche») with car mode on (CarMode.active): a message (a messaging app's, never a bank's) is kept for «léeme los
+     * mensajes», said aloud by her page («car:message»), and the mic stays open ~30 s for the answer. Nothing is said by the
+     * generic reader after it. Returns true when it took the notice.
+     */
+    private fun carMessage(sbn: StatusBarNotification): Boolean {
+        if (!CarMode.active) return false
+        val n = sbn.notification
+        val hasReply = n.actions?.any { a -> a.remoteInputs?.any { it.allowFreeFormInput } == true } == true
+        val isMessage = CarModeRules.isMessage(
+            n.category, hasReply, GameWatch.looksLikeBank(this, sbn.packageName), sbn.isOngoing,
+            n.flags and Notification.FLAG_GROUP_SUMMARY != 0, n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION),
+            sbn.packageName, packageName,
+        )
+        if (!isMessage) return false
+        val hidden = n.visibility == Notification.VISIBILITY_SECRET
+        val who = (n.extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) ?: n.extras.getCharSequence(Notification.EXTRA_TITLE))
+            ?.toString()?.replace(Regex("\\s+"), " ")?.trim()?.take(60).orEmpty()
+        val text = if (hidden || !CarMode.full(this)) ""
+        else n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.replace(Regex("\\s+"), " ")?.trim()?.take(300).orEmpty()
+        val item = JSONObject()
+            .put("key", sbn.key)
+            .put("who", who)
+            .put("app", label(sbn.packageName))
+            .put("pkg", sbn.packageName)
+            .put("text", text)
+            .put("canReply", hasReply)
+            .put("at", System.currentTimeMillis())
+        CarMode.keep(item)
+        // not said when she is quiet (Do not disturb of Capri, or this app is not one she announces): kept only
+        if (!NoticePolicy(this).permits(sbn.packageName)) return true
+        CapriService.current?.overlay?.emit("car:message", item.toString())
+        CarMode.listenFor(this, 30_000L)
+        return true
+    }
+
     private var spokeAt = 0L
     private var mailAt = 0L
 
@@ -407,7 +446,8 @@ class CapriNotifications : NotificationListenerService() {
     /** No alert now: Do not disturb, asleep, in focus, or she is hidden (or not running). */
     private fun callQuiet(): Boolean {
         val nm = getSystemService(android.app.NotificationManager::class.java)
-        val dnd = nm != null && nm.currentInterruptionFilter != android.app.NotificationManager.INTERRUPTION_FILTER_ALL
+        // (1.18) in car mode the calls ignore Do not disturb (Android's «driving» one would mute them)
+        val dnd = nm != null && nm.currentInterruptionFilter != android.app.NotificationManager.INTERRUPTION_FILTER_ALL && !CarMode.active
         val c = CapriService.current
         return dnd || Sleep.on(this) || Agenda.focusing(this) || c == null || c.ears == null || !c.onScreen
     }
