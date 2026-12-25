@@ -114,6 +114,8 @@ targets:
         buildPhase: resources
       # el estado compartido se compila también aquí (lo escribe la app, lo lee el widget)
       - path: Capri/Widgets/WidgetShared.swift
+      - path: Capri/Widgets/CustomDesignStore.swift
+      - path: Capri/Widgets/CustomDesignIntents.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.emmanuelquintana.capri.ios.widgets

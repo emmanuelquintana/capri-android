@@ -2254,6 +2254,28 @@
 "ru": "Драматичная",
 "vi": "Kịch tính"
 },
+"Dónde dejas las cosas, como me lo dijiste. Se queda en este teléfono.": {
+"de": "Wo du Sachen hinlegst, wie du es mir gesagt hast. Bleibt auf diesem Handy.",
+"en": "Where you left things, as you told me. It stays on this phone.",
+"es": "Dónde dejas las cosas, como me lo dijiste. Se queda en este teléfono.",
+"fr": "Où tu ranges tes affaires, comme tu me l’as dit. Ça reste sur ce téléphone.",
+"it": "Dove lasci le cose, come me l’hai detto. Resta su questo telefono.",
+"ja": "どこに何を置いたか、話してくれたこと。このスマホにだけ残るよ。",
+"pt": "Onde você deixa as coisas, como você me disse. Fica neste celular.",
+"ru": "Где что лежит, как ты мне сказал(а). Хранится только на этом телефоне.",
+"vi": "Chỗ bạn để đồ, như bạn đã nói với mình. Chỉ lưu trên điện thoại này."
+},
+"Dónde dejé mis cosas": {
+"de": "Wo ich Sachen hinlege",
+"en": "Where I left things",
+"es": "Dónde dejé mis cosas",
+"fr": "Où j’ai mis mes affaires",
+"it": "Dove ho messo le cose",
+"ja": "置いた場所",
+"pt": "Onde deixei minhas coisas",
+"ru": "Где что лежит",
+"vi": "Mình để đồ ở đâu"
+},
 "EDITAR PERFIL ›": {
 "de": "PROFIL BEARBEITEN ›",
 "en": "EDIT PROFILE ›",
@@ -2759,6 +2781,17 @@
 "pt": "Enviado. Valeu, choom: a Emma vai olhar.",
 "ru": "Отправлено. Спасибо, чум: Эмма посмотрит.",
 "vi": "Đã gửi. Cảm ơn choom: Emma sẽ xem."
+},
+"Enviando…": {
+"de": "Wird gesendet…",
+"en": "Sending…",
+"es": "Enviando…",
+"fr": "Envoi…",
+"it": "Invio…",
+"ja": "送信中…",
+"pt": "Enviando…",
+"ru": "Отправляю…",
+"vi": "Đang gửi…"
 },
 "Enviar mi diseño ↗": {
 "de": "Meinen Entwurf senden ↗",
@@ -3552,6 +3585,17 @@
 "ru": "Время и дата",
 "vi": "Giờ và ngày"
 },
+"Hábitos": {
+"de": "Gewohnheiten",
+"en": "Habits",
+"es": "Hábitos",
+"fr": "Habitudes",
+"it": "Abitudini",
+"ja": "習慣",
+"pt": "Hábitos",
+"ru": "Привычки",
+"vi": "Thói quen"
+},
 "Háblale": {
 "de": "Mit ihr reden",
 "en": "Talk to her",
@@ -3882,6 +3926,17 @@
 "ru": "Лёгкий: модели не загружаются. Её фразы (без модели) и голос телефона.",
 "vi": "Nhẹ: không bao giờ tải mô hình. Câu nói của cô ấy (không mô hình) và giọng điện thoại."
 },
+"Listas": {
+"de": "Listen",
+"en": "Lists",
+"es": "Listas",
+"fr": "Listes",
+"it": "Liste",
+"ja": "リスト",
+"pt": "Listas",
+"ru": "Списки",
+"vi": "Danh sách"
+},
 "Listo, mi casa está conectada.": {
 "de": "Erledigt, mein Zuhause ist verbunden.",
 "en": "Done, my home is connected.",
@@ -4002,6 +4057,17 @@
 "pt": "O que a Capri sabe de você: como te chama, seu aniversário, o que ela lembra e como cuida de você.",
 "ru": "Что Капри знает о тебе: как тебя называет, твой день рождения, что помнит и как заботится о тебе.",
 "vi": "Những gì Capri biết về bạn: cô ấy gọi bạn là gì, sinh nhật của bạn, những gì cô ấy nhớ và cách cô ấy chăm sóc bạn."
+},
+"Lo que ella guarda": {
+"de": "Was sie sich merkt",
+"en": "What she keeps",
+"es": "Lo que ella guarda",
+"fr": "Ce qu’elle garde",
+"it": "Cosa tiene a mente",
+"ja": "彼女が覚えていること",
+"pt": "O que ela guarda",
+"ru": "Что она хранит",
+"vi": "Những gì cô ấy giữ"
 },
 "Lo que hace por ti cada día: duerme contigo, te recuerda tus clases y te cuida.": {
 "de": "Was sie jeden Tag für dich tut: sie schläft mit dir, erinnert dich an Kurse und kümmert sich um dich.",
@@ -4135,6 +4201,17 @@
 "ru": "Лор «Бегущих по краю»",
 "vi": "Lore Edgerunners"
 },
+"Los momentos que guardas con ella.": {
+"de": "Die Momente, die du mit ihr festhältst.",
+"en": "The moments you keep with her.",
+"es": "Los momentos que guardas con ella.",
+"fr": "Les moments que tu gardes avec elle.",
+"it": "I momenti che tieni con lei.",
+"ja": "彼女と残した思い出だよ。",
+"pt": "Os momentos que você guarda com ela.",
+"ru": "Моменты, которые ты сохраняешь с ней.",
+"vi": "Những khoảnh khắc bạn giữ lại cùng cô ấy."
+},
 "Los permisos de superposición, de accesibilidad, de acceso a las notificaciones de otras apps y de uso de apps son de Android. iPhone no deja a una app hacer eso, así que Capri no los pide.": {
 "de": "Die Berechtigungen für Überlagerung, Bedienungshilfen, Zugriff auf Benachrichtigungen anderer Apps und Nutzungsdaten gibt es nur bei Android. Das iPhone erlaubt einer App das nicht, daher fragt Capri sie nicht ab.",
 "en": "Overlay, accessibility, access to other apps' notifications and app usage permissions are Android-only. iPhone doesn't let an app do that, so Capri doesn't ask for them.",
@@ -4145,6 +4222,17 @@
 "pt": "As permissões de sobreposição, de acessibilidade, de acesso às notificações de outros apps e de uso de apps são do Android. O iPhone não deixa um app fazer isso, então a Capri não as pede.",
 "ru": "Разрешения на наложение поверх окон, специальные возможности, доступ к уведомлениям других приложений и использование приложений есть только в Android. iPhone не позволяет приложению делать это, поэтому Capri их не запрашивает.",
 "vi": "Quyền hiển thị trên ứng dụng khác, trợ năng, truy cập thông báo của ứng dụng khác và quyền sử dụng ứng dụng chỉ có trên Android. iPhone không cho ứng dụng làm việc này, nên Capri không yêu cầu chúng."
+},
+"Los widgets de Capri para tu pantalla.": {
+"de": "Die Capri-Widgets für deinen Bildschirm.",
+"en": "Capri’s widgets for your screen.",
+"es": "Los widgets de Capri para tu pantalla.",
+"fr": "Les widgets de Capri pour ton écran.",
+"it": "I widget di Capri per il tuo schermo.",
+"ja": "Capriのウィジェットだよ。",
+"pt": "Os widgets da Capri para a sua tela.",
+"ru": "Виджеты Capri для твоего экрана.",
+"vi": "Widget của Capri cho màn hình của bạn."
 },
 "Luces, aire y tele con tu voz": {
 "de": "Licht, Klima und Fernseher mit deiner Stimme",
@@ -4256,6 +4344,28 @@
 "ru": "Мемори",
 "vi": "Trí nhớ"
 },
+"Memoria:": {
+"de": "Speicher:",
+"en": "Memory:",
+"es": "Memoria:",
+"fr": "Mémoire :",
+"it": "Memoria:",
+"ja": "メモリ:",
+"pt": "Memória:",
+"ru": "Память:",
+"vi": "Bộ nhớ:"
+},
+"Mi agenda": {
+"de": "Meine Agenda",
+"en": "My agenda",
+"es": "Mi agenda",
+"fr": "Mon agenda",
+"it": "La mia agenda",
+"ja": "マイアジェンダ",
+"pt": "Minha agenda",
+"ru": "Моя агенда",
+"vi": "Lịch của tôi"
+},
 "Mi contraseña": {
 "de": "Mein Passwort",
 "en": "My password",
@@ -4321,6 +4431,28 @@
 "pt": "Mini",
 "ru": "Мини",
 "vi": "Mini"
+},
+"Mis oídos:": {
+"de": "Meine Ohren:",
+"en": "My ears:",
+"es": "Mis oídos:",
+"fr": "Mes oreilles :",
+"it": "Le mie orecchie:",
+"ja": "耳:",
+"pt": "Meus ouvidos:",
+"ru": "Мои уши:",
+"vi": "Tai của mình:"
+},
+"Mis widgets": {
+"de": "Meine Widgets",
+"en": "My widgets",
+"es": "Mis widgets",
+"fr": "Mes widgets",
+"it": "I miei widget",
+"ja": "マイウィジェット",
+"pt": "Meus widgets",
+"ru": "Мои виджеты",
+"vi": "Widget của tôi"
 },
 "Mistral": {
 "de": "Mistral",
@@ -4442,6 +4574,17 @@
 "pt": "Modos",
 "ru": "Режимы",
 "vi": "Chế độ"
+},
+"Momentos": {
+"de": "Momente",
+"en": "Moments",
+"es": "Momentos",
+"fr": "Moments",
+"it": "Momenti",
+"ja": "モーメント",
+"pt": "Momentos",
+"ru": "Моменты",
+"vi": "Khoảnh khắc"
 },
 "Movimiento": {
 "de": "Bewegung",
@@ -4695,6 +4838,17 @@
 "pt": "Não há nada para mandar.",
 "ru": "Нечего отправлять.",
 "vi": "Không có gì để gửi."
+},
+"No incluye tus chats, tus claves, tu nombre ni tu correo.": {
+"de": "Er enthält nicht deine Chats, deine Schlüssel, deinen Namen oder deine E-Mail.",
+"en": "It doesn’t include your chats, your keys, your name or your e-mail.",
+"es": "No incluye tus chats, tus claves, tu nombre ni tu correo.",
+"fr": "Il ne contient ni tes discussions, ni tes clés, ni ton nom, ni ton e-mail.",
+"it": "Non include le tue chat, le tue chiavi, il tuo nome né la tua e-mail.",
+"ja": "チャット、キー、名前、メールアドレスは含みません。",
+"pt": "Não inclui suas conversas, suas chaves, seu nome nem seu e-mail.",
+"ru": "Не включает твои чаты, ключи, имя и почту.",
+"vi": "Không có đoạn chat, khóa, tên và email của bạn."
 },
 "No pude comprobar la copia privada, así que no cambié nada. Intenta de nuevo.": {
 "de": "Ich konnte die private Kopie nicht prüfen, deshalb wurde nichts geändert. Versuche es erneut.",
@@ -5025,6 +5179,17 @@
 "pt": "TESTAR E USAR",
 "ru": "ПРОВЕРИТЬ И ИСПОЛЬЗОВАТЬ",
 "vi": "THỬ VÀ DÙNG"
+},
+"Pagos y presupuesto": {
+"de": "Zahlungen und Budget",
+"en": "Bills and budget",
+"es": "Pagos y presupuesto",
+"fr": "Paiements et budget",
+"it": "Pagamenti e budget",
+"ja": "支払いと予算",
+"pt": "Contas e orçamento",
+"ru": "Платежи и бюджет",
+"vi": "Thanh toán và ngân sách"
 },
 "Pantalla": {
 "de": "Bildschirm",
@@ -5565,6 +5730,17 @@
 "ru": "Производительность и телефон",
 "vi": "Hiệu năng và điện thoại"
 },
+"Reportar con un toque ›": {
+"de": "Mit einem Tipp melden ›",
+"en": "Report with one tap ›",
+"es": "Reportar con un toque ›",
+"fr": "Signaler en un geste ›",
+"it": "Segnala con un tocco ›",
+"ja": "ワンタッチで報告 ›",
+"pt": "Reportar com um toque ›",
+"ru": "Сообщить в одно касание ›",
+"vi": "Báo lỗi bằng một chạm ›"
+},
 "Reportar un fallo": {
 "de": "Fehler melden",
 "en": "Report a bug",
@@ -5575,6 +5751,17 @@
 "pt": "Reportar um erro",
 "ru": "Сообщить об ошибке",
 "vi": "Báo lỗi"
+},
+"Reporte para Emma": {
+"de": "Bericht für Emma",
+"en": "Report for Emma",
+"es": "Reporte para Emma",
+"fr": "Rapport pour Emma",
+"it": "Segnalazione per Emma",
+"ja": "Emmaへの報告",
+"pt": "Relatório para a Emma",
+"ru": "Отчёт для Эммы",
+"vi": "Báo cáo cho Emma"
 },
 "Reproductor": {
 "de": "Player",
@@ -5597,6 +5784,17 @@
 "pt": "Verifica seus apps e arquivos em busca de sinais de alerta.",
 "ru": "Проверяет твои приложения и файлы на признаки тревоги.",
 "vi": "Kiểm tra ứng dụng và tệp của bạn để tìm dấu hiệu cảnh báo."
+},
+"Rutinas": {
+"de": "Routinen",
+"en": "Routines",
+"es": "Rutinas",
+"fr": "Routines",
+"it": "Routine",
+"ja": "ルーティン",
+"pt": "Rotinas",
+"ru": "Рутины",
+"vi": "Quy trình"
 },
 "Rápido": {
 "de": "Schnell",
@@ -6896,6 +7094,17 @@
 "ru": "Ваш код восстановления",
 "vi": "Mã khôi phục của bạn"
 },
+"Tu día": {
+"de": "Dein Tag",
+"en": "Your day",
+"es": "Tu día",
+"fr": "Ta journée",
+"it": "La tua giornata",
+"ja": "あなたの一日",
+"pt": "Seu dia",
+"ru": "Твой день",
+"vi": "Ngày của bạn"
+},
 "Tu huella de voz (solo una lista de números, nunca grabaciones) se guarda con tu cuenta. Apagado por defecto.": {
 "de": "Dein Stimmabdruck (nur eine Zahlenliste, nie Aufnahmen) wird mit deinem Konto gespeichert. Standardmäßig aus.",
 "en": "Your voice fingerprint (just a list of numbers, never recordings) is saved with your account. Off by default.",
@@ -7094,6 +7303,50 @@
 "ru": "Твои контакты",
 "vi": "Danh bạ của bạn"
 },
+"Tus eventos y tu calendario por día, y planea tu día.": {
+"de": "Deine Termine und dein Kalender nach Tag, und plane deinen Tag.",
+"en": "Your events and your calendar by day, and plan your day.",
+"es": "Tus eventos y tu calendario por día, y planea tu día.",
+"fr": "Tes événements et ton agenda par jour, et planifie ta journée.",
+"it": "Eventi e calendario per giorno, e pianifica la tua giornata.",
+"ja": "自分の予定とカレンダーを日ごとに。今日の組み立てもできるよ。",
+"pt": "Seus eventos e seu calendário por dia, e planeje seu dia.",
+"ru": "Твои события и календарь по дням, и спланируй свой день.",
+"vi": "Việc của bạn và lịch theo ngày, và lên kế hoạch cho ngày của bạn."
+},
+"Tus hábitos con racha: cuenta lo que haces cada día (agua, ejercicio, lectura…) y di «Capri, tomé un vaso de agua».": {
+"de": "Deine Gewohnheiten mit Serie: zähl jeden Tag, was du tust (Wasser, Sport, Lesen…), und sag „Capri, ich habe ein Glas Wasser getrunken“.",
+"en": "Your habits with streaks: count what you do each day (water, exercise, reading…) and say “Capri, I drank a glass of water”.",
+"es": "Tus hábitos con racha: cuenta lo que haces cada día (agua, ejercicio, lectura…) y di «Capri, tomé un vaso de agua».",
+"fr": "Tes habitudes avec série : compte chaque jour ce que tu fais (eau, sport, lecture…) et dis « Capri, j’ai bu un verre d’eau ».",
+"it": "Le tue abitudini con la serie: conta ogni giorno ciò che fai (acqua, sport, lettura…) e di’ «Capri, ho bevuto un bicchiere d’acqua».",
+"ja": "ストリーク付きの習慣。水・運動・読書などを毎日数えて、「Capri、水を一杯飲んだよ」と言ってね。",
+"pt": "Seus hábitos com sequência: conte todo dia o que você faz (água, exercício, leitura…) e diga «Capri, tomei um copo de água».",
+"ru": "Твои привычки и серии: считай каждый день то, что делаешь (вода, спорт, чтение…), и скажи «Капри, я выпил(а) стакан воды».",
+"vi": "Thói quen kèm chuỗi ngày: đếm mỗi ngày những việc bạn làm (nước, tập thể dục, đọc sách…) và nói «Capri, mình đã uống một ly nước»."
+},
+"Tus listas por voz: di «agrega leche al súper» y ella las guarda, en tu celular y en tu PC.": {
+"de": "Deine Sprachlisten: sag „Milch auf die Einkaufsliste“, und sie merkt sie sich, auf dem Handy und am PC.",
+"en": "Your voice lists: say “add milk to the shopping list” and she keeps them, on your phone and on your PC.",
+"es": "Tus listas por voz: di «agrega leche al súper» y ella las guarda, en tu celular y en tu PC.",
+"fr": "Tes listes à la voix : dis « ajoute du lait à la liste de courses » et elle les garde, sur ton téléphone et sur ton PC.",
+"it": "Le tue liste a voce: di’ «aggiungi latte alla lista della spesa» e lei le tiene, sul telefono e sul PC.",
+"ja": "声で作るリスト：「牛乳を買い物リストに追加して」と言えば、スマホとPCで覚えておくよ。",
+"pt": "Suas listas por voz: diga «adiciona leite na lista do mercado» e ela guarda, no seu celular e no seu PC.",
+"ru": "Голосовые списки: скажи «добавь молоко в список покупок», и она их сохранит, на телефоне и на ПК.",
+"vi": "Danh sách bằng giọng nói: nói «thêm sữa vào danh sách mua sắm», cô ấy sẽ giữ, trên điện thoại và trên PC."
+},
+"Tus pagos fijos y tu presupuesto por categoría.": {
+"de": "Deine festen Zahlungen und dein Budget pro Kategorie.",
+"en": "Your fixed payments and your budget by category.",
+"es": "Tus pagos fijos y tu presupuesto por categoría.",
+"fr": "Tes paiements fixes et ton budget par catégorie.",
+"it": "I tuoi pagamenti fissi e il budget per categoria.",
+"ja": "毎月の固定の支払いと、カテゴリごとの予算だよ。",
+"pt": "Seus pagamentos fixos e seu orçamento por categoria.",
+"ru": "Твои постоянные платежи и бюджет по категориям.",
+"vi": "Các khoản thanh toán cố định và ngân sách theo danh mục."
+},
 "Tus pronombres": {
 "de": "Deine Pronomen",
 "en": "Your pronouns",
@@ -7115,6 +7368,17 @@
 "pt": "Seus pronomes e alguns detalhes",
 "ru": "Твои местоимения и мелочи",
 "vi": "Đại từ của bạn và vài chi tiết nhỏ"
+},
+"Tus propias rutinas: dices un nombre y ella hace varias cosas seguidas.": {
+"de": "Deine eigenen Routinen: Du sagst einen Namen und sie macht mehrere Dinge nacheinander.",
+"en": "Your own routines: say a name and she does several things in a row.",
+"es": "Tus propias rutinas: dices un nombre y ella hace varias cosas seguidas.",
+"fr": "Tes propres routines : tu dis un nom et elle enchaîne plusieurs actions.",
+"it": "Le tue routine: dici un nome e lei fa più cose di seguito.",
+"ja": "自分だけのルーティン：名前を言うと、いくつかのことを続けてやるよ。",
+"pt": "Suas próprias rotinas: você diz um nome e ela faz várias coisas em sequência.",
+"ru": "Твои рутины: называешь имя, и она делает несколько действий подряд.",
+"vi": "Quy trình của riêng bạn: nói một cái tên và cô ấy làm nhiều việc liên tiếp."
 },
 "Tutoriales": {
 "de": "Tutorials",
@@ -7236,6 +7500,17 @@
 "pt": "Use o mesmo segredo da sua cópia privada.",
 "ru": "Используйте тот же секрет, что и для личной копии.",
 "vi": "Hãy dùng cùng bí mật với bản sao riêng tư."
+},
+"Va esto en el reporte:": {
+"de": "Das kommt in den Bericht:",
+"en": "What goes in the report:",
+"es": "Va esto en el reporte:",
+"fr": "Ce qui part dans le rapport :",
+"it": "Nella segnalazione va:",
+"ja": "報告に入るもの:",
+"pt": "Vai isto no relatório:",
+"ru": "В отчёт попадёт:",
+"vi": "Trong báo cáo sẽ có:"
 },
 "Velocidad de sus frases": {
 "de": "Tempo ihrer Sätze",
@@ -7489,6 +7764,28 @@
 "pt": "YouTube Music ↗",
 "ru": "YouTube Music ↗",
 "vi": "YouTube Music ↗"
+},
+"apagados": {
+"de": "aus",
+"en": "off",
+"es": "apagados",
+"fr": "éteintes",
+"it": "spente",
+"ja": "オフ",
+"pt": "desligados",
+"ru": "выключены",
+"vi": "đang tắt"
+},
+"encendidos": {
+"de": "an",
+"en": "on",
+"es": "encendidos",
+"fr": "allumées",
+"it": "accese",
+"ja": "オン",
+"pt": "ligados",
+"ru": "включены",
+"vi": "đang bật"
 },
 "iPhone solo recoge lo que mandes desde la PC mientras Capri está abierta y hay Wi-Fi: iOS no deja que una app siga despierta en segundo plano.": {
 "de": "Das iPhone holt nur ab, was du vom PC schickst, solange Capri offen ist und WLAN besteht: iOS erlaubt es einer App nicht, im Hintergrund wach zu bleiben.",
@@ -8116,6 +8413,17 @@
 "pt": "Humor próprio",
 "ru": "Настроение",
 "vi": "Tâm trạng"
+},
+"Últimas líneas del registro de Capri:": {
+"de": "Letzte Zeilen von Capris Protokoll:",
+"en": "Last lines of Capri’s log:",
+"es": "Últimas líneas del registro de Capri:",
+"fr": "Dernières lignes du journal de Capri :",
+"it": "Ultime righe del registro di Capri:",
+"ja": "Capriのログの最後の行:",
+"pt": "Últimas linhas do registro da Capri:",
+"ru": "Последние строки журнала Capri:",
+"vi": "Những dòng cuối trong nhật ký của Capri:"
 },
 "Último guardado": {
 "de": "Zuletzt gespeichert",

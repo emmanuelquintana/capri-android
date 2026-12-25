@@ -222,12 +222,31 @@ struct YouSettingsView: View {
             }
             .buttonStyle(.plain)
 
+            // Como youPage de Android: «Tu día» (agenda, listas, pagos, hábitos, rutinas) y «Lo que ella guarda».
+            HudLabel(T("Tu día"), color: Hud.paper2)
+            ToolPageEntry(page: "calendar", title: T("Mi agenda"), how: T("Tus eventos y tu calendario por día, y planea tu día."))
+            ToolPageEntry(page: "lists", title: T("Listas"), how: T("Tus listas por voz: di «agrega leche al súper» y ella las guarda, en tu celular y en tu PC."))
+            ToolPageEntry(page: "bills", title: T("Pagos y presupuesto"), how: T("Tus pagos fijos y tu presupuesto por categoría."))
+            ToolPageEntry(page: "habits", title: T("Hábitos"), how: T("Tus hábitos con racha: cuenta lo que haces cada día (agua, ejercicio, lectura…) y di «Capri, tomé un vaso de agua»."))
+            ToolPageEntry(page: "routines", title: T("Rutinas"), how: T("Tus propias rutinas: dices un nombre y ella hace varias cosas seguidas."))
+
+            HudLabel(T("Lo que ella guarda"), color: Hud.paper2)
+            ToolPageEntry(page: "places", title: T("Dónde dejé mis cosas"), how: T("Dónde dejas las cosas, como me lo dijiste. Se queda en este teléfono."))
+            // (1.18) Momentos y Mis widgets llegan con la unión de la 1.18: solo se muestran si su página está en el bundle.
+            if ToolPages.isBundled("moments") {
+                ToolPageEntry(page: "moments", title: T("Momentos"), how: T("Los momentos que guardas con ella."))
+            }
+
             NavigationLink {
                 NeuroSettingsPage()
             } label: {
                 SettingsEntryLabel(title: T("Neurodanzas"), how: T("Las neurodanzas que graba para ti."))
             }
             .buttonStyle(.plain)
+
+            if ToolPages.isBundled("widgets") {
+                ToolPageEntry(page: "widgets", title: T("Mis widgets"), how: T("Los widgets de Capri para tu pantalla."))
+            }
 
             NavigationLink {
                 BirthdaySettingsPage()
@@ -264,6 +283,22 @@ struct YouSettingsView: View {
             }
             .buttonStyle(.plain)
         }
+    }
+}
+
+/// Fila de una página propia de Android (ToolPages): abre su hoja por nombre, como el Intent de Android.
+private struct ToolPageEntry: View {
+    let page: String
+    let title: String
+    let how: String
+
+    var body: some View {
+        Button {
+            SettingsKit.open(page)
+        } label: {
+            SettingsEntryLabel(title: title, how: how)
+        }
+        .buttonStyle(.plain)
     }
 }
 

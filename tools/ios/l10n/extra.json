@@ -4178,5 +4178,285 @@
 "pt": "Não deu certo. Tente de novo.",
 "ru": "Не получилось. Попробуй ещё раз.",
 "vi": "Không thành công. Hãy thử lại."
+},
+"Tu día": {
+"en": "Your day",
+"fr": "Ta journée",
+"pt": "Seu dia",
+"ru": "Твой день",
+"vi": "Ngày của bạn",
+"ja": "あなたの一日",
+"de": "Dein Tag",
+"it": "La tua giornata"
+},
+"Lo que ella guarda": {
+"en": "What she keeps",
+"fr": "Ce qu’elle garde",
+"pt": "O que ela guarda",
+"ru": "Что она хранит",
+"vi": "Những gì cô ấy giữ",
+"ja": "彼女が覚えていること",
+"de": "Was sie sich merkt",
+"it": "Cosa tiene a mente"
+},
+"Mi agenda": {
+"en": "My agenda",
+"fr": "Mon agenda",
+"pt": "Minha agenda",
+"ru": "Моя агенда",
+"vi": "Lịch của tôi",
+"ja": "マイアジェンダ",
+"de": "Meine Agenda",
+"it": "La mia agenda"
+},
+"Listas": {
+"en": "Lists",
+"fr": "Listes",
+"pt": "Listas",
+"ru": "Списки",
+"vi": "Danh sách",
+"ja": "リスト",
+"de": "Listen",
+"it": "Liste"
+},
+"Pagos y presupuesto": {
+"en": "Bills and budget",
+"fr": "Paiements et budget",
+"pt": "Contas e orçamento",
+"ru": "Платежи и бюджет",
+"vi": "Thanh toán và ngân sách",
+"ja": "支払いと予算",
+"de": "Zahlungen und Budget",
+"it": "Pagamenti e budget"
+},
+"Hábitos": {
+"en": "Habits",
+"fr": "Habitudes",
+"pt": "Hábitos",
+"ru": "Привычки",
+"vi": "Thói quen",
+"ja": "習慣",
+"de": "Gewohnheiten",
+"it": "Abitudini"
+},
+"Rutinas": {
+"en": "Routines",
+"fr": "Routines",
+"pt": "Rotinas",
+"ru": "Рутины",
+"vi": "Quy trình",
+"ja": "ルーティン",
+"de": "Routinen",
+"it": "Routine"
+},
+"Dónde dejé mis cosas": {
+"en": "Where I left things",
+"fr": "Où j’ai mis mes affaires",
+"pt": "Onde deixei minhas coisas",
+"ru": "Где что лежит",
+"vi": "Mình để đồ ở đâu",
+"ja": "置いた場所",
+"de": "Wo ich Sachen hinlege",
+"it": "Dove ho messo le cose"
+},
+"Momentos": {
+"en": "Moments",
+"fr": "Moments",
+"pt": "Momentos",
+"ru": "Моменты",
+"vi": "Khoảnh khắc",
+"ja": "モーメント",
+"de": "Momente",
+"it": "Momenti"
+},
+"Mis widgets": {
+"en": "My widgets",
+"fr": "Mes widgets",
+"pt": "Meus widgets",
+"ru": "Мои виджеты",
+"vi": "Widget của tôi",
+"ja": "マイウィジェット",
+"de": "Meine Widgets",
+"it": "I miei widget"
+},
+"Tus eventos y tu calendario por día, y planea tu día.": {
+"en": "Your events and your calendar by day, and plan your day.",
+"fr": "Tes événements et ton agenda par jour, et planifie ta journée.",
+"pt": "Seus eventos e seu calendário por dia, e planeje seu dia.",
+"ru": "Твои события и календарь по дням, и спланируй свой день.",
+"vi": "Việc của bạn và lịch theo ngày, và lên kế hoạch cho ngày của bạn.",
+"ja": "自分の予定とカレンダーを日ごとに。今日の組み立てもできるよ。",
+"de": "Deine Termine und dein Kalender nach Tag, und plane deinen Tag.",
+"it": "Eventi e calendario per giorno, e pianifica la tua giornata."
+},
+"Tus listas por voz: di «agrega leche al súper» y ella las guarda, en tu celular y en tu PC.": {
+"en": "Your voice lists: say “add milk to the shopping list” and she keeps them, on your phone and on your PC.",
+"fr": "Tes listes à la voix : dis « ajoute du lait à la liste de courses » et elle les garde, sur ton téléphone et sur ton PC.",
+"pt": "Suas listas por voz: diga «adiciona leite na lista do mercado» e ela guarda, no seu celular e no seu PC.",
+"ru": "Голосовые списки: скажи «добавь молоко в список покупок», и она их сохранит, на телефоне и на ПК.",
+"vi": "Danh sách bằng giọng nói: nói «thêm sữa vào danh sách mua sắm», cô ấy sẽ giữ, trên điện thoại và trên PC.",
+"ja": "声で作るリスト：「牛乳を買い物リストに追加して」と言えば、スマホとPCで覚えておくよ。",
+"de": "Deine Sprachlisten: sag „Milch auf die Einkaufsliste“, und sie merkt sie sich, auf dem Handy und am PC.",
+"it": "Le tue liste a voce: di’ «aggiungi latte alla lista della spesa» e lei le tiene, sul telefono e sul PC."
+},
+"Tus pagos fijos y tu presupuesto por categoría.": {
+"en": "Your fixed payments and your budget by category.",
+"fr": "Tes paiements fixes et ton budget par catégorie.",
+"pt": "Seus pagamentos fixos e seu orçamento por categoria.",
+"ru": "Твои постоянные платежи и бюджет по категориям.",
+"vi": "Các khoản thanh toán cố định và ngân sách theo danh mục.",
+"ja": "毎月の固定の支払いと、カテゴリごとの予算だよ。",
+"de": "Deine festen Zahlungen und dein Budget pro Kategorie.",
+"it": "I tuoi pagamenti fissi e il budget per categoria."
+},
+"Tus hábitos con racha: cuenta lo que haces cada día (agua, ejercicio, lectura…) y di «Capri, tomé un vaso de agua».": {
+"en": "Your habits with streaks: count what you do each day (water, exercise, reading…) and say “Capri, I drank a glass of water”.",
+"fr": "Tes habitudes avec série : compte chaque jour ce que tu fais (eau, sport, lecture…) et dis « Capri, j’ai bu un verre d’eau ».",
+"pt": "Seus hábitos com sequência: conte todo dia o que você faz (água, exercício, leitura…) e diga «Capri, tomei um copo de água».",
+"ru": "Твои привычки и серии: считай каждый день то, что делаешь (вода, спорт, чтение…), и скажи «Капри, я выпил(а) стакан воды».",
+"vi": "Thói quen kèm chuỗi ngày: đếm mỗi ngày những việc bạn làm (nước, tập thể dục, đọc sách…) và nói «Capri, mình đã uống một ly nước».",
+"ja": "ストリーク付きの習慣。水・運動・読書などを毎日数えて、「Capri、水を一杯飲んだよ」と言ってね。",
+"de": "Deine Gewohnheiten mit Serie: zähl jeden Tag, was du tust (Wasser, Sport, Lesen…), und sag „Capri, ich habe ein Glas Wasser getrunken“.",
+"it": "Le tue abitudini con la serie: conta ogni giorno ciò che fai (acqua, sport, lettura…) e di’ «Capri, ho bevuto un bicchiere d’acqua»."
+},
+"Tus propias rutinas: dices un nombre y ella hace varias cosas seguidas.": {
+"en": "Your own routines: say a name and she does several things in a row.",
+"fr": "Tes propres routines : tu dis un nom et elle enchaîne plusieurs actions.",
+"pt": "Suas próprias rotinas: você diz um nome e ela faz várias coisas em sequência.",
+"ru": "Твои рутины: называешь имя, и она делает несколько действий подряд.",
+"vi": "Quy trình của riêng bạn: nói một cái tên và cô ấy làm nhiều việc liên tiếp.",
+"ja": "自分だけのルーティン：名前を言うと、いくつかのことを続けてやるよ。",
+"de": "Deine eigenen Routinen: Du sagst einen Namen und sie macht mehrere Dinge nacheinander.",
+"it": "Le tue routine: dici un nome e lei fa più cose di seguito."
+},
+"Dónde dejas las cosas, como me lo dijiste. Se queda en este teléfono.": {
+"en": "Where you left things, as you told me. It stays on this phone.",
+"fr": "Où tu ranges tes affaires, comme tu me l’as dit. Ça reste sur ce téléphone.",
+"pt": "Onde você deixa as coisas, como você me disse. Fica neste celular.",
+"ru": "Где что лежит, как ты мне сказал(а). Хранится только на этом телефоне.",
+"vi": "Chỗ bạn để đồ, như bạn đã nói với mình. Chỉ lưu trên điện thoại này.",
+"ja": "どこに何を置いたか、話してくれたこと。このスマホにだけ残るよ。",
+"de": "Wo du Sachen hinlegst, wie du es mir gesagt hast. Bleibt auf diesem Handy.",
+"it": "Dove lasci le cose, come me l’hai detto. Resta su questo telefono."
+},
+"Los momentos que guardas con ella.": {
+"en": "The moments you keep with her.",
+"fr": "Les moments que tu gardes avec elle.",
+"pt": "Os momentos que você guarda com ela.",
+"ru": "Моменты, которые ты сохраняешь с ней.",
+"vi": "Những khoảnh khắc bạn giữ lại cùng cô ấy.",
+"ja": "彼女と残した思い出だよ。",
+"de": "Die Momente, die du mit ihr festhältst.",
+"it": "I momenti che tieni con lei."
+},
+"Los widgets de Capri para tu pantalla.": {
+"en": "Capri’s widgets for your screen.",
+"fr": "Les widgets de Capri pour ton écran.",
+"pt": "Os widgets da Capri para a sua tela.",
+"ru": "Виджеты Capri для твоего экрана.",
+"vi": "Widget của Capri cho màn hình của bạn.",
+"ja": "Capriのウィジェットだよ。",
+"de": "Die Capri-Widgets für deinen Bildschirm.",
+"it": "I widget di Capri per il tuo schermo."
+},
+"Reportar con un toque ›": {
+"de": "Mit einem Tipp melden ›",
+"en": "Report with one tap ›",
+"fr": "Signaler en un geste ›",
+"pt": "Reportar com um toque ›",
+"ru": "Сообщить в одно касание ›",
+"vi": "Báo lỗi bằng một chạm ›",
+"ja": "ワンタッチで報告 ›",
+"it": "Segnala con un tocco ›"
+},
+"Reporte para Emma": {
+"de": "Bericht für Emma",
+"en": "Report for Emma",
+"fr": "Rapport pour Emma",
+"pt": "Relatório para a Emma",
+"ru": "Отчёт для Эммы",
+"vi": "Báo cáo cho Emma",
+"ja": "Emmaへの報告",
+"it": "Segnalazione per Emma"
+},
+"Va esto en el reporte:": {
+"de": "Das kommt in den Bericht:",
+"en": "What goes in the report:",
+"fr": "Ce qui part dans le rapport :",
+"pt": "Vai isto no relatório:",
+"ru": "В отчёт попадёт:",
+"vi": "Trong báo cáo sẽ có:",
+"ja": "報告に入るもの:",
+"it": "Nella segnalazione va:"
+},
+"Memoria:": {
+"de": "Speicher:",
+"en": "Memory:",
+"fr": "Mémoire :",
+"pt": "Memória:",
+"ru": "Память:",
+"vi": "Bộ nhớ:",
+"ja": "メモリ:",
+"it": "Memoria:"
+},
+"Mis oídos:": {
+"de": "Meine Ohren:",
+"en": "My ears:",
+"fr": "Mes oreilles :",
+"pt": "Meus ouvidos:",
+"ru": "Мои уши:",
+"vi": "Tai của mình:",
+"ja": "耳:",
+"it": "Le mie orecchie:"
+},
+"encendidos": {
+"de": "an",
+"en": "on",
+"fr": "allumées",
+"pt": "ligados",
+"ru": "включены",
+"vi": "đang bật",
+"ja": "オン",
+"it": "accese"
+},
+"apagados": {
+"de": "aus",
+"en": "off",
+"fr": "éteintes",
+"pt": "desligados",
+"ru": "выключены",
+"vi": "đang tắt",
+"ja": "オフ",
+"it": "spente"
+},
+"Últimas líneas del registro de Capri:": {
+"de": "Letzte Zeilen von Capris Protokoll:",
+"en": "Last lines of Capri’s log:",
+"fr": "Dernières lignes du journal de Capri :",
+"pt": "Últimas linhas do registro da Capri:",
+"ru": "Последние строки журнала Capri:",
+"vi": "Những dòng cuối trong nhật ký của Capri:",
+"ja": "Capriのログの最後の行:",
+"it": "Ultime righe del registro di Capri:"
+},
+"No incluye tus chats, tus claves, tu nombre ni tu correo.": {
+"de": "Er enthält nicht deine Chats, deine Schlüssel, deinen Namen oder deine E-Mail.",
+"en": "It doesn’t include your chats, your keys, your name or your e-mail.",
+"fr": "Il ne contient ni tes discussions, ni tes clés, ni ton nom, ni ton e-mail.",
+"pt": "Não inclui suas conversas, suas chaves, seu nome nem seu e-mail.",
+"ru": "Не включает твои чаты, ключи, имя и почту.",
+"vi": "Không có đoạn chat, khóa, tên và email của bạn.",
+"ja": "チャット、キー、名前、メールアドレスは含みません。",
+"it": "Non include le tue chat, le tue chiavi, il tuo nome né la tua e-mail."
+},
+"Enviando…": {
+"de": "Wird gesendet…",
+"en": "Sending…",
+"fr": "Envoi…",
+"pt": "Enviando…",
+"ru": "Отправляю…",
+"vi": "Đang gửi…",
+"ja": "送信中…",
+"it": "Invio…"
 }
 }

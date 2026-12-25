@@ -231,6 +231,9 @@ struct RootView: View {
         .onAppear { motionLevel = HudMotion.level(reduceMotion: reduceMotion) }
         .onChange(of: scenePhase) { old, phase in
             if phase == .active { motionLevel = HudMotion.level(reduceMotion: reduceMotion) }
+            // (1.18) «Reportar con un toque»: la marca de sesión, para notar un cierre inesperado (Report/QuickReport.swift)
+            if phase == .active { QuickReport.shared.opened() }
+            if phase == .background { QuickReport.shared.leftApp() }
             guard phase == .active else { return }
             Task {
                 await ActivityStore.shared.refresh()
@@ -238,6 +241,7 @@ struct RootView: View {
             }
         }
         .task {
+            QuickReport.shared.start() // (1.18) ¿la sesión anterior terminó mal? (una pregunta, tras unos segundos tranquilos)
             // al abrir la app: lo que terminó, el foco y el modo zen (si la sesión ya acabó)
             await ActivityStore.shared.refresh()
             await ZenStore.shared.didBecomeActive(fromBackground: false)
@@ -325,6 +329,8 @@ struct RootView: View {
             TourView(onClose: { AppNavigator.shared.sheet = nil })
         case .recommended:
             RecommendedView(onClose: { AppNavigator.shared.sheet = nil })
+        case .quickReport:
+            QuickReportSheet()
         }
     }
 

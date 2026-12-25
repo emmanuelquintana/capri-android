@@ -156,6 +156,8 @@ final class PageSession: ObservableObject {
             MusicPage.setUp(session)
         case .recap:
             RecapPage.setUp(session)
+        case .tool(let name):
+            ToolPages.setUp(session, name: name)
         }
         return session
     }

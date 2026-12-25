@@ -147,6 +147,9 @@ enum UnsupportedHandlers {
             && !DataHandlers.handled.contains(entry.key)
             && !DoctorHandlers.handled.contains(entry.key)
             && !LinkHandlers.handled.contains(entry.key)
+            && !PageOpenHandlers.handled.contains(entry.key)
+            && !QuickReportHandlers.handled.contains(entry.key)
+            && !CustomWidgetHandlers.handled.contains(entry.key)
     }
 }
 

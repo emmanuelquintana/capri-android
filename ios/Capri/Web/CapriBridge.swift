@@ -40,6 +40,9 @@ final class CapriBridge: NSObject, WKScriptMessageHandler {
         registerDataHandlers(bridge)    // (1.17) portapapeles, leer enlaces, OCR de tickets, agenda, imágenes
         registerAppChatHandlers(bridge)
         registerShareHandlers(bridge)
+        registerPageOpenHandlers(bridge)      // (1.18) abrir las páginas de Tú
+        registerQuickReportHandlers(bridge)   // (1.18) reportar con un toque
+        registerCustomWidgetHandlers(bridge)  // (1.18) widgets a tu medida
         RecapPage.registerBridge(bridge) // (1.16.0) Tu recap: «recap:bump» antes de los no soportados
         registerUnsupportedHandlers(bridge)
         return bridge

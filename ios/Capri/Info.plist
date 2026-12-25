@@ -81,5 +81,11 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<!-- (1.18) App Group de los widgets. SideStore/AltStore lo cambian al firmar y lo avisan aquí (WidgetShared.resolvedSuite).
+	     Sin App Group compartido, los widgets muestran su estado neutro. -->
+	<key>ALTAppGroups</key>
+	<array>
+		<string>group.io.github.emmanuelquintana.capri.ios</string>
+	</array>
 </dict>
 </plist>
