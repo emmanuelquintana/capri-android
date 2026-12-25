@@ -659,6 +659,17 @@
 "ru": "Authorization",
 "vi": "Authorization"
 },
+"Automatizaciones": {
+"de": "Automatisierungen",
+"en": "Automations",
+"es": "Automatizaciones",
+"fr": "Automatisations",
+"it": "Automazioni",
+"ja": "オートメーション",
+"pt": "Automações",
+"ru": "Автоматизации",
+"vi": "Tự động hóa"
+},
 "Automático": {
 "de": "Automatisch",
 "en": "Automatic",
@@ -1792,6 +1803,17 @@
 "ru": "Когда ты просишь песню, она играет здесь (Spotify — только если он установлен; иначе откроется в браузере).",
 "vi": "Khi bạn yêu cầu một bài hát, bài đó sẽ phát ở đây (Spotify chỉ khi bạn đã cài đặt; nếu không, nó sẽ mở trên web)."
 },
+"Cuando pase algo, Capri hace lo que elijas. En iPhone solo mientras Capri esté abierta.": {
+"de": "Wenn etwas passiert, macht Capri, was du wählst. Auf dem iPhone nur, solange Capri geöffnet ist.",
+"en": "When something happens, Capri does what you choose. On iPhone only while Capri is open.",
+"es": "Cuando pase algo, Capri hace lo que elijas. En iPhone solo mientras Capri esté abierta.",
+"fr": "Quand quelque chose se passe, Capri fait ce que tu choisis. Sur iPhone, seulement pendant que Capri est ouverte.",
+"it": "Quando succede qualcosa, Capri fa quello che scegli. Su iPhone solo mentre Capri è aperta.",
+"ja": "何かが起きたら、Capriが選んだことをします。iPhoneではCapriを開いている間だけです。",
+"pt": "Quando algo acontece, a Capri faz o que você escolher. No iPhone, só com a Capri aberta.",
+"ru": "Когда что-то происходит, Capri делает то, что ты выбрал. На iPhone только пока Capri открыта.",
+"vi": "Khi có việc xảy ra, Capri làm điều bạn chọn. Trên iPhone chỉ khi Capri đang mở."
+},
 "Cuando quieras, pregúntale a Capri si sigue conectada.": {
 "de": "Frag Capri jederzeit, ob der PC noch verbunden ist.",
 "en": "Whenever you like, ask Capri if it's still connected.",
@@ -2584,6 +2606,17 @@
 "ru": "На iPhone сегодня она произносит свои записанные фразы, говорит голосом из облака, если ты его включил, или голосом телефона.",
 "vi": "Trên iPhone hôm nay, cô ấy nói các câu đã ghi âm, nói bằng giọng đám mây nếu bạn đã cài, hoặc bằng giọng của điện thoại."
 },
+"En iPhone las reglas solo funcionan con Capri abierta": {
+"de": "Auf dem iPhone funktionieren die Regeln nur, wenn Capri geöffnet ist",
+"en": "On iPhone the rules only work while Capri is open",
+"es": "En iPhone las reglas solo funcionan con Capri abierta",
+"fr": "Sur iPhone, les règles ne fonctionnent que si Capri est ouverte",
+"it": "Su iPhone le regole funzionano solo con Capri aperta",
+"ja": "iPhoneでは、Capriを開いている間だけルールが動きます",
+"pt": "No iPhone as regras só funcionam com a Capri aberta",
+"ru": "На iPhone правила работают только при открытой Capri",
+"vi": "Trên iPhone, các quy tắc chỉ chạy khi Capri đang mở"
+},
 "En iPhone solo funciona con la app abierta y «Oye Capri» encendido. Viene apagado: pruébalo en tu teléfono, porque depende del modelo.": {
 "de": "Auf dem iPhone funktioniert das nur mit geöffneter App und eingeschaltetem „Hey Capri“. Standardmäßig aus: probier es auf deinem Telefon aus, das hängt vom Modell ab.",
 "en": "On iPhone it only works with the app open and “Hey Capri” on. It is off by default: try it on your phone, since it depends on the model.",
@@ -2671,6 +2704,17 @@
 "pt": "No modo gamer, com o olhar ao vivo ligado (ela está vendo sua tela), a cada poucos minutos ela te dá uma dica pro jogo aberto. Também dá pra pedir quando quiser: “Capri, me dá uma dica”, “o que eu faço aqui?”. A IA dela precisa conseguir ver imagens.",
 "ru": "В игровом режиме, когда включён её живой взгляд (она видит твой экран), каждые несколько минут она даёт совет по игре. Можно и просто попросить: «Капри, дай совет», «что мне делать?». Её ИИ должен уметь видеть картинки.",
 "vi": "Ở chế độ chơi game, khi cô ấy đang xem trực tiếp màn hình, cứ vài phút cô ấy cho bạn một mẹo cho trò bạn đang chơi. Bạn cũng có thể hỏi bất cứ lúc nào: “Capri, cho mình một mẹo”, “ở đây làm gì?”. AI của cô ấy phải nhìn được hình."
+},
+"En pausa": {
+"de": "Pausiert",
+"en": "Paused",
+"es": "En pausa",
+"fr": "En pause",
+"it": "In pausa",
+"ja": "一時停止中",
+"pt": "Em pausa",
+"ru": "Пауза",
+"vi": "Tạm dừng"
 },
 "En tu PC: abre Ollama, en sus ajustes activa «Expose Ollama to the network», y escribe aquí la IP del PC. Los dos en el mismo Wi-Fi. La IP sale en el PC en Configuración › Red. Algo como 192.168.1.20.": {
 "de": "Auf deinem PC: Öffne Ollama, aktiviere in den Einstellungen «Expose Ollama to the network» und gib hier die IP des PCs ein. Beide im selben WLAN. Die IP steht am PC unter Einstellungen › Netzwerk. Etwa so: 192.168.1.20.",
@@ -3430,6 +3474,17 @@
 "pt": "Gemini",
 "ru": "Gemini",
 "vi": "Gemini"
+},
+"Grabando": {
+"de": "Aufnahme",
+"en": "Recording",
+"es": "Grabando",
+"fr": "Enregistrement",
+"it": "Registrazione",
+"ja": "録音中",
+"pt": "Gravando",
+"ru": "Запись",
+"vi": "Đang ghi"
 },
 "Grande": {
 "de": "Groß",
@@ -5059,6 +5114,17 @@
 "ru": "Обычное (8 с)",
 "vi": "Thường (8 giây)"
 },
+"Notas de clase y reuniones": {
+"de": "Unterrichts- und Besprechungsnotizen",
+"en": "Class and meeting notes",
+"es": "Notas de clase y reuniones",
+"fr": "Notes de cours et réunions",
+"it": "Appunti di lezione e riunioni",
+"ja": "授業と会議のメモ",
+"pt": "Notas de aula e reuniões",
+"ru": "Заметки уроков и встреч",
+"vi": "Ghi chú lớp học và cuộc họp"
+},
 "Noticias": {
 "de": "Nachrichten",
 "en": "News",
@@ -5323,6 +5389,17 @@
 "ru": "Чтобы работало, включите «Oye Capri» выше.",
 "vi": "Để hoạt động, hãy bật «Oye Capri» ở trên."
 },
+"Parar": {
+"de": "Stopp",
+"en": "Stop",
+"es": "Parar",
+"fr": "Arrêter",
+"it": "Ferma",
+"ja": "停止",
+"pt": "Parar",
+"ru": "Стоп",
+"vi": "Dừng"
+},
 "Pausado": {
 "de": "Langsam",
 "en": "Slow",
@@ -5333,6 +5410,17 @@
 "pt": "Pausado",
 "ru": "Медленно",
 "vi": "Chậm"
+},
+"Pausar": {
+"de": "Pause",
+"en": "Pause",
+"es": "Pausar",
+"fr": "Pause",
+"it": "Pausa",
+"ja": "一時停止",
+"pt": "Pausar",
+"ru": "Пауза",
+"vi": "Tạm dừng"
 },
 "Pedirlo al volver": {
 "de": "Beim Zurückkehren fragen",
@@ -5994,6 +6082,17 @@
 "ru": "Копия в облаке, сохранённые ключи и аккаунт будут удалены. Всё, что на этом iPhone, останется.",
 "vi": "Bản sao trên đám mây, các khóa đã lưu và tài khoản sẽ bị xóa. Những gì trên iPhone này vẫn giữ nguyên."
 },
+"Se interrumpió la grabación (una llamada, Siri u otra app). Toca Seguir para continuar.": {
+"de": "Die Aufnahme wurde unterbrochen (ein Anruf, Siri oder eine andere App). Tippe auf Weiter, um fortzufahren.",
+"en": "The recording was interrupted (a call, Siri or another app). Tap Resume to continue.",
+"es": "Se interrumpió la grabación (una llamada, Siri u otra app). Toca Seguir para continuar.",
+"fr": "L'enregistrement a été interrompu (un appel, Siri ou une autre appli). Touche Reprendre pour continuer.",
+"it": "La registrazione è stata interrotta (una chiamata, Siri o un'altra app). Tocca Riprendi per continuare.",
+"ja": "録音が中断されました（通話、Siri、ほかのアプリなど）。再開を押すと続けられます。",
+"pt": "A gravação foi interrompida (uma chamada, a Siri ou outro app). Toque em Continuar para seguir.",
+"ru": "Запись прервана (звонок, Siri или другое приложение). Нажми «Продолжить», чтобы продолжить.",
+"vi": "Ghi âm đã bị gián đoạn (cuộc gọi, Siri hoặc ứng dụng khác). Chạm Tiếp tục để ghi tiếp."
+},
 "Se muestra UNA sola vez. Cópialo y guárdalo en un lugar seguro: sin él no se abre tu copia privada ni tus claves guardadas en otro teléfono.": {
 "de": "Er wird nur EINMAL angezeigt. Kopiere ihn und bewahre ihn an einem sicheren Ort auf: ohne ihn lassen sich deine Privatkopie und deine gespeicherten Schlüssel auf einem anderen Telefon nicht öffnen.",
 "en": "It's shown only ONCE. Copy it and keep it somewhere safe: without it, your private copy and your saved keys can't be opened on another phone.",
@@ -6081,6 +6180,17 @@
 "pt": "Seguidores",
 "ru": "Фолловеры",
 "vi": "Người theo dõi"
+},
+"Seguir": {
+"de": "Weiter",
+"en": "Resume",
+"es": "Seguir",
+"fr": "Reprendre",
+"it": "Riprendi",
+"ja": "再開",
+"pt": "Continuar",
+"ru": "Продолжить",
+"vi": "Tiếp tục"
 },
 "Seguir en TikTok ↗": {
 "de": "Auf TikTok folgen ↗",
@@ -7456,6 +7566,17 @@
 "pt": "Suas listas por voz: diga «adiciona leite na lista do mercado» e ela guarda, no seu celular e no seu PC.",
 "ru": "Голосовые списки: скажи «добавь молоко в список покупок», и она их сохранит, на телефоне и на ПК.",
 "vi": "Danh sách bằng giọng nói: nói «thêm sữa vào danh sách mua sắm», cô ấy sẽ giữ, trên điện thoại và trên PC."
+},
+"Tus notas de clase y reuniones: di «Capri, toma notas de la clase» y las escribo en este aparato, con los pendientes al final. Nada sale de tu aparato.": {
+"de": "Deine Unterrichts- und Besprechungsnotizen: Sag „Capri, mach Notizen zum Unterricht“, und ich schreibe sie auf diesem Gerät mit, die Aufgaben am Ende. Nichts verlässt dein Gerät.",
+"en": "Your class and meeting notes: say “Capri, take notes of the class” and I write them down on this device, with the to-dos at the end. Nothing leaves your device.",
+"es": "Tus notas de clase y reuniones: di «Capri, toma notas de la clase» y las escribo en este aparato, con los pendientes al final. Nada sale de tu aparato.",
+"fr": "Tes notes de cours et de réunions : dis « Capri, prends des notes du cours » et je les écris sur cet appareil, avec les points à faire à la fin. Rien ne sort de ton appareil.",
+"it": "I tuoi appunti di lezione e riunioni: di’ «Capri, prendi appunti della lezione» e li scrivo su questo dispositivo, con le cose da fare alla fine. Niente lascia il dispositivo.",
+"ja": "授業や会議のメモ：「Capri、授業のメモを取って」と言ってね。この端末に書いて、やることは最後にまとめるよ。何も端末の外に出ないよ。",
+"pt": "Suas notas de aula e reuniões: diga «Capri, toma notas da aula» e eu escrevo neste aparelho, com os pendentes no fim. Nada sai do seu aparelho.",
+"ru": "Заметки с уроков и встреч: скажи «Капри, веди заметки урока», и я запишу их на этом устройстве, а дела будут в конце. Ничего не уходит с устройства.",
+"vi": "Ghi chú lớp học và cuộc họp: nói «Capri, ghi chú lớp học», mình sẽ ghi trên thiết bị này, việc cần làm ở cuối. Không gì rời khỏi thiết bị."
 },
 "Tus pagos fijos y tu presupuesto por categoría.": {
 "de": "Deine festen Zahlungen und dein Budget pro Kategorie.",

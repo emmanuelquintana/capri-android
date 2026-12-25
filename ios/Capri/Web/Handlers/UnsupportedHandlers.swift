@@ -150,6 +150,7 @@ enum UnsupportedHandlers {
             && !PageOpenHandlers.handled.contains(entry.key)
             && !QuickReportHandlers.handled.contains(entry.key)
             && !CustomWidgetHandlers.handled.contains(entry.key)
+            && !MeetingHandlers.handled.contains(entry.key)
     }
 }
 

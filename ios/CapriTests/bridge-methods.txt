@@ -51,6 +51,11 @@ look:snap
 media:control
 media:now
 media:open
+meeting:pause
+meeting:start
+meeting:state
+meeting:stop
+meeting:take
 memory:load
 memory:save
 msg:compose

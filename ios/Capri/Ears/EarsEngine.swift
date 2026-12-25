@@ -293,19 +293,25 @@ final class EarsEngine {
             keywordsFile: keywordsURL.path, keywordsScore: 2.0, keywordsThreshold: 0.05)
         spotter = SherpaOnnxKeywordSpotterWrapper(config: &kwsConfig)
 
-        if useParakeet, EarsPacks.installed(.parakeet) {
-            var asr = sherpaOnnxOfflineRecognizerConfig(
-                featConfig: sherpaOnnxFeatureConfig(sampleRate: Self.rate, featureDim: 80),
-                modelConfig: sherpaOnnxOfflineModelConfig(
-                    tokens: EarsPacks.path(.parakeet, "tokens.txt"),
-                    transducer: sherpaOnnxOfflineTransducerModelConfig(
-                        encoder: EarsPacks.path(.parakeet, "encoder.int8.onnx"),
-                        decoder: EarsPacks.path(.parakeet, "decoder.int8.onnx"),
-                        joiner: EarsPacks.path(.parakeet, "joiner.int8.onnx")),
-                    numThreads: 2, provider: "cpu", debug: 0, modelType: "nemo_transducer"),
-                decodingMethod: "greedy_search")
-            parakeet = SherpaOnnxOfflineRecognizer(config: &asr)
+        if useParakeet {
+            parakeet = Self.makeParakeet()
         }
+    }
+
+    /// El reconocedor Parakeet, si está bajado. Lo usan el oído y las notas de clase (MeetingTranscriber): un solo sitio.
+    static func makeParakeet() -> SherpaOnnxOfflineRecognizer? {
+        guard EarsPacks.installed(.parakeet) else { return nil }
+        var asr = sherpaOnnxOfflineRecognizerConfig(
+            featConfig: sherpaOnnxFeatureConfig(sampleRate: rate, featureDim: 80),
+            modelConfig: sherpaOnnxOfflineModelConfig(
+                tokens: EarsPacks.path(.parakeet, "tokens.txt"),
+                transducer: sherpaOnnxOfflineTransducerModelConfig(
+                    encoder: EarsPacks.path(.parakeet, "encoder.int8.onnx"),
+                    decoder: EarsPacks.path(.parakeet, "decoder.int8.onnx"),
+                    joiner: EarsPacks.path(.parakeet, "joiner.int8.onnx")),
+                numThreads: 2, provider: "cpu", debug: 0, modelType: "nemo_transducer"),
+            decodingMethod: "greedy_search")
+        return SherpaOnnxOfflineRecognizer(config: &asr)
     }
 
     /// Las palabras de activación (los mismos que en Android: assets/ears2/keywords-*.txt).
@@ -515,10 +521,12 @@ final class EarsEngine {
 
     // MARK: - Reconocimiento de Apple (teléfonos con poca memoria)
 
-    private static func appleTranscribe(_ samples: [Float], lang: String) async -> String {
+    /// `onDeviceOnly` (notas de clase): si el teléfono no lo hace en su propio reconocedor, no se manda nada a Apple: "".
+    static func appleTranscribe(_ samples: [Float], lang: String, onDeviceOnly: Bool = false) async -> String {
         guard await AppleSpeechRecognizer.requestSpeechAuthorization(),
               let recognizer = SFSpeechRecognizer(locale: Locale(identifier: lang == "en" ? "en-US" : "es-MX")),
               recognizer.isAvailable,
+              !onDeviceOnly || recognizer.supportsOnDeviceRecognition,
               let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(rate), channels: 1, interleaved: false),
               let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)),
               let channel = buffer.floatChannelData?[0] else { return "" }

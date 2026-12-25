@@ -13,6 +13,8 @@ struct ChatView: View {
     @ObservedObject private var ears = EarsController.shared
     /// (1.18) La llamada («En llamada» y «Colgar» sobre la barra de entrada; «Llamar» en la cabecera).
     @ObservedObject private var call = CallModeController.shared
+    /// (1.18, notas de clase) La barra roja «● Grabando · mm:ss · Pausar · Parar» mientras Capri toma notas (MeetingBar.swift).
+    @ObservedObject private var meeting = MeetingRecorder.shared
     /// (Siri) Lo que piden Siri o los Atajos («Hablar con Capri», «Preguntarle a Capri»), SiriInbox.swift.
     @ObservedObject private var siri = SiriInbox.shared
     @Environment(\.scenePhase) private var scenePhase
@@ -61,6 +63,9 @@ struct ChatView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)
                     .padding(.top, 6)
+            }
+            if meeting.active {
+                MeetingBar()
             }
             if call.on {
                 callPill

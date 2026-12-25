@@ -16,7 +16,7 @@ enum PageOpenHandlers {
             return .chatlog
         case "neuro":
             return .neuro
-        case "calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets":
+        case "calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets", "automations", "meetings":
             return ToolPages.isBundled(name) ? .tool(name) : nil
         default:
             return nil

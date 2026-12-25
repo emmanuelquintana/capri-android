@@ -303,8 +303,21 @@ final class EarsController: ObservableObject {
         onConversationEnded?()
     }
 
+    /// (1.18, notas de clase) Mientras Capri toma notas, el oído está parado del todo: el micro es de la grabación, y lo
+    /// que se oye no es orden (ni «Capri, …», ni modo llamada). MeetingRecorder lo enciende y lo apaga.
+    private(set) var meetingHeld = false
+
+    func setMeetingHold(_ on: Bool) {
+        meetingHeld = on
+        if on {
+            stopEngine()
+        } else {
+            refresh()
+        }
+    }
+
     private func refresh() {
-        if enabled, chatVisible, ready, langSupported, engine == nil {
+        if enabled, chatVisible, ready, langSupported, engine == nil, !meetingHeld {
             startEngine()
         } else if (!enabled || !chatVisible), engine != nil {
             stopEngine()

@@ -20,7 +20,8 @@ enum WebPage: Equatable {
     /// Tu recap (recap.html, 1.16): sus diapositivas y su tarjeta. Objeto: window.CapriPage (info, recapSnapshot, recapSay…).
     case recap
     /// Las páginas propias de Android (android/<nombre>.html): Mi agenda (calendar), listas, pagos y presupuesto (bills),
-    /// hábitos, rutinas, «Dónde dejé…» (places), y Momentos y Mis widgets (moments, widgets, con la 1.18). Objeto: window.CapriPage.
+    /// hábitos, rutinas, «Dónde dejé…» (places), Momentos y Mis widgets (moments, widgets, con la 1.18) y Automatizaciones
+    /// (automations, con la 1.18: solo mientras Capri esté abierta). Objeto: window.CapriPage.
     /// Lista y reglas en ToolPages.swift.
     case tool(String)
 

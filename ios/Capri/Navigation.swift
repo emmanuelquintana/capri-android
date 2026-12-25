@@ -61,7 +61,7 @@ final class AppNavigator: ObservableObject {
             // Ajustes › Idioma y su IA: igual que Ajustes › Voz, la pestaña de Ajustes y encima la pantalla.
             requestedTab = .settings
             sheet = .ai
-        case "calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets":
+        case "calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets", "automations", "meetings":
             // Las páginas propias de Android (ToolPages): Momentos y Mis widgets solo si su archivo está en el bundle.
             if ToolPages.isBundled(screen) {
                 sheet = .page(.tool(screen))

@@ -229,6 +229,15 @@ struct YouSettingsView: View {
             ToolPageEntry(page: "bills", title: T("Pagos y presupuesto"), how: T("Tus pagos fijos y tu presupuesto por categoría."))
             ToolPageEntry(page: "habits", title: T("Hábitos"), how: T("Tus hábitos con racha: cuenta lo que haces cada día (agua, ejercicio, lectura…) y di «Capri, tomé un vaso de agua»."))
             ToolPageEntry(page: "routines", title: T("Rutinas"), how: T("Tus propias rutinas: dices un nombre y ella hace varias cosas seguidas."))
+            // (1.18) Automatizaciones: solo se muestra si su página está en el bundle (como Momentos y Mis widgets).
+            if ToolPages.isBundled("automations") {
+                ToolPageEntry(page: "automations", title: T("Automatizaciones"), how: T("Cuando pase algo, Capri hace lo que elijas. En iPhone solo mientras Capri esté abierta."))
+            }
+
+            // (1.18) Notas de clase y reuniones: solo si su página está en el bundle.
+            if ToolPages.isBundled("meetings") {
+                ToolPageEntry(page: "meetings", title: T("Notas de clase y reuniones"), how: T("Tus notas de clase y reuniones: di «Capri, toma notas de la clase» y las escribo en este aparato, con los pendientes al final. Nada sale de tu aparato."))
+            }
 
             HudLabel(T("Lo que ella guarda"), color: Hud.paper2)
             ToolPageEntry(page: "places", title: T("Dónde dejé mis cosas"), how: T("Dónde dejas las cosas, como me lo dijiste. Se queda en este teléfono."))

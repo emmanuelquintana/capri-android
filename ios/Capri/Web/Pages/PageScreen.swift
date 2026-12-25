@@ -13,11 +13,30 @@ struct PageScreen: View {
 
     var body: some View {
         CapriWebView(page: page, bridge: session.bridge, session: session)
+            // (1.18) Automatizaciones: en iPhone las reglas corren solo con Capri abierta. Aviso nativo: la página es la de Android.
+            .safeAreaInset(edge: .top) {
+                if page == .tool("automations") {
+                    AutomationsNotice()
+                }
+            }
             .onAppear {
                 // La pestaña de Música se pone al día al volver a ella (como capriMusicShown en Android).
                 if page == .music {
                     session.run("window.capriMusicShown && capriMusicShown()")
                 }
             }
+    }
+}
+
+/// (1.18) El aviso de Automatizaciones en iPhone: sus reglas corren solo mientras Capri está abierta.
+private struct AutomationsNotice: View {
+    var body: some View {
+        Text(T("En iPhone las reglas solo funcionan con Capri abierta"))
+            .font(HudFont.mono(12))
+            .foregroundStyle(Hud.yellow)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(Hud.ink)
     }
 }

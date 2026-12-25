@@ -7,7 +7,7 @@ import Foundation
 /// si su archivo está en el bundle (isBundled).
 enum ToolPages {
     /// Los nombres que WebPage.tool acepta (los archivos android/<nombre>.html).
-    static let names: Set<String> = ["calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets"]
+    static let names: Set<String> = ["calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets", "automations", "meetings"]
 
     /// Si la página existe en este bundle (assets/android). Momentos y Mis widgets, hasta unir la 1.18.
     static func isBundled(_ name: String) -> Bool {
