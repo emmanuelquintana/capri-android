@@ -3542,6 +3542,20 @@ class MainActivity : Activity() {
                 Ears.setConversation(this@MainActivity, on)
                 if (on && !Ears.conversation) Toast.makeText(this@MainActivity, R.string.talk_need, Toast.LENGTH_LONG).show()
             }, ui.block(6))
+            // (1.18) conversación seguida: after a voice answer, her ears stay awake a few seconds (FollowUp.kt)
+            addView(secHead(getString(R.string.followup_title)), ui.block(16))
+            addView(ui.text(getString(R.string.followup_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to "off", R.string.followup_short to "short", R.string.followup_normal to "normal", R.string.followup_long to "long"),
+                { Store(this@MainActivity).configString("followUp") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "followUp", it) }, ui.block(6))
+            // (1.18) interrumpirla hablando: a STOP or CHANGE phrase of yours while she talks (BargeIn.kt; needs the echo cancellation)
+            addView(ui.row().apply {
+                minimumHeight = ui.dpi(48)
+                addView(ui.text(getString(R.string.bargein_title), 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(switchRow(true, false, { Store(this@MainActivity).configFlag("bargeIn", true) }) { on ->
+                    CapriSettings.set(this@MainActivity, "bargeIn", on)
+                }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            }, ui.block(14))
+            addView(ui.text(getString(R.string.bargein_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(0))
 
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)
@@ -3552,6 +3566,8 @@ class MainActivity : Activity() {
                 { store.configString("voiceFilter") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voiceFilter", it) }, ui.block(6))
             addView(ui.button(getString(R.string.voice_restore_recommended), Ui.Kind.LINE) {
                 CapriSettings.set(this@MainActivity, "voiceFilter", "normal")
+                CapriSettings.set(this@MainActivity, "followUp", "normal") // (1.18)
+                CapriSettings.set(this@MainActivity, "bargeIn", true)
                 VoiceId.setEnabled(this@MainActivity, false)
                 showOnly()
                 choices.forEach { it() }
