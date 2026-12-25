@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- (1.18) Widgets a tu medida (CustomWidgets.kt, WidgetPickActivity.kt) and Mi Capri › Mis widgets -->
+    <string name="widget_custom_s_label">Виджет по вкусу · маленький</string>
+    <string name="widget_custom_m_label">Виджет по вкусу · средний</string>
+    <string name="widget_custom_l_label">Виджет по вкусу · большой</string>
+    <string name="widget_custom_desc">Виджет по твоему вкусу: опиши его Капри, и она его соберёт.</string>
+    <string name="widget_custom_empty">Скажи Капри: сделай мне виджет…</string>
+    <string name="widget_custom_deleted">Дизайн удалён, нажми, чтобы выбрать</string>
+    <string name="widget_custom_pick">Выбери дизайн</string>
+    <string name="widgets_title">Мои виджеты</string>
+    <string name="p_widgets_how">Опиши их Капри, и она их соберёт</string>
+</resources>
