@@ -42,6 +42,7 @@ import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
 import { longMemory } from './memory.js';
+import { moments } from './moments.js'; // (1.18) plans you mention in chat: remembered, wished luck, asked how it went
 import { initiative } from './initiative.js'; // (1.17) she asks about real things in your life
 import { forgetPatch, addPatch, editPatch } from './memory-core.js'; // (1.17) editing what she remembers
 import { phoneCare } from './phone-care.js';
@@ -329,7 +330,7 @@ async function loadMemory() {
 }
 function forgetChats() {
   llm.resetClaude();
-  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], mine: [], gone: [], phrases: [], feeling: null, last: null, seen: null });
+  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], mine: [], gone: [], phrases: [], feeling: null, last: null, seen: null, soon: [] });
   sendCommand('forget');
 }
 
@@ -2428,7 +2429,7 @@ on('settings:apply', async (p = {}) => {
     const said = (readMemory().history || []).at(-1)?.content;
     let gone = readMemory().gone || [];
     for (const f of readMemory().facts || []) gone = forgetPatch({ gone }, f).gone;
-    saveMemory({ facts: [], mine: [], gone, phrases: [], feeling: null, last: null, seen: said ? String(said).slice(0, 200) : null });
+    saveMemory({ facts: [], mine: [], gone, phrases: [], feeling: null, last: null, soon: [], seen: said ? String(said).slice(0, 200) : null });
   }
   if ('icon' in p) updateConfig({ icon: Boolean(p.icon), ...(p.icon && { visible: true }) });
   // the app's own Vestuario screen (ClosetActivity): what you picked there, on her now
@@ -2574,6 +2575,7 @@ ready.then(() => {
     // (1.17, community) gamer mode with her bubbles off: she's only heard (never an answer's, a prompt's or a chat's own panel)
     window.dev.panel.quiet = (msg) => cfg.gamer === true && cfg.gamerBubbles === false && !(msg.chat || msg.actions?.length || msg.report || msg.guide || msg.progress !== undefined);
     longMemory({ cfg: () => cfg, readMemory, saveMemory });
+    const mom = moments({ cfg: () => cfg, readMemory, saveMemory }); // (1.18) the plans you mentioned (memory.json's soon)
     phoneCare({ cfg: () => cfg });
     window.dev.focus = focusMode(); // (Agenda.kt) her quiet while a focus block runs (moods.js, voicelines.js, spontaneous)
     // (1.17) her sleep mode, her zen mode or a focus block: a reminder that insists waits for them to end (unless the person chose otherwise)
@@ -2621,7 +2623,7 @@ ready.then(() => {
     chatAsks({ lang: () => resolveLang(cfg.lang) }); // games, history, a message by WhatsApp: done, not asked to her AI
     laser({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // an app uninstalled: her beam
     window.dev.autoDress = autoDress({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she dresses herself
-    window.dev.initiative = initiative({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory }); // (1.17) «¿cómo te fue en el examen?», once per thing
+    window.dev.initiative = initiative({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory, soonList: () => (mom ? mom.list() : []) }); // (1.17) «¿cómo te fue en el examen?», once per thing
     window.dev.checkIn = checkIn({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory }); // she asks how you are
     typing({ cfg: () => cfg }); // you type: she lies on top of the keyboard (in a game: on her phone)
     window.dev.twin = twins({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // two of her (two fingers pulled apart)
