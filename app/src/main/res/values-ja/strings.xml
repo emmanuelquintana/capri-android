@@ -1476,4 +1476,13 @@
     <string name="chat_call_starting">通話のためにCapriを起動中…</string>
     <string name="chat_hide_title">チャットにCapriを出さない</string>
     <string name="chat_hide_how">チャットを使っている間、彼女は画面に出ません（入力欄の横に座ることも、全画面になることもありません）。返事は文字で、声がオンなら声でも返します。チャット以外はいつも通りです。</string>
+    <!-- (1.18) «Reportar con un toque» -->
+    <string name="quick_report_button">ワンタッチで報告</string>
+    <string name="quick_report_title">Emmaへの報告</string>
+    <string name="quick_report_includes">報告に入るもの:\n• Capri %1$s\n• 端末 %2$s、Android %3$s\n• メモリ: %4$s\n• 耳: %5$s\n• Capriのログの最後の行:\n%6$s</string>
+    <string name="quick_report_excludes">チャット、キー、名前、メールアドレスは含みません。</string>
+    <string name="quick_report_send">送信</string>
+    <string name="quick_report_sending">送信中…</string>
+    <string name="quick_report_ears_on">オン</string>
+    <string name="quick_report_ears_off">オフ</string>
 </resources>

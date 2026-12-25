@@ -164,3 +164,11 @@ test('counting days with the big one full: another that thinks, not the quick on
   assert.equal(r.asks.length, 2);
   assert.notEqual(r.asks[1].model, QUICK);
 });
+
+// (1.17.1, «Capri tarda una eternidad en contestar») every free AI hangs without a word: she says «muy ocupada» in under
+// a minute, not after one 20 s turn per model (5 tries) and then another round after the wait.
+test('every one hangs: the busy error comes within 50 s, once', async (t) => {
+  const r = await run(t, () => ({ never: true }), 50000, undefined, 'explícame cómo funciona la fotosíntesis a detalle');
+  assert.equal(r.result()?.error?.code, 'busy');
+  assert.ok(r.asks.length <= 5);
+});

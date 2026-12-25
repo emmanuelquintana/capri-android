@@ -134,7 +134,12 @@ class HostBridge(private val service: CapriService) {
         "control:settings" -> runCatching {
             service.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess
-        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "places" || it == "habits" || it == "lists" || it == "bills" || it == "calendar") PageActivity.open(service, it) }
+        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "places" || it == "habits" || it == "moments" || it == "lists" || it == "bills" || it == "calendar" || it == "widgets") PageActivity.open(service, it) }
+        // (1.18, «Widgets a tu medida») the designs she drew for the home screen (CustomWidgets.kt): kept here to draw without the page
+        "widget:sync" -> CustomWidgets.sync(service, obj(args).optJSONArray("designs")?.toString() ?: "[]").let { true }
+        "widget:pin" -> CustomWidgets.pin(service, obj(args).optString("id"))
+        "widget:placed" -> CustomWidgets.placed(service)
+        "widget:remove" -> CustomWidgets.remove(service, obj(args).optString("id")).let { true }
         // (1.11.0) her sleep mode (Sleep.kt): "Capri, modo sueño / despiértame a las 7", and its state
         // (1.17 audit) whether Android lets her ring a reminder on the exact minute («Alarmas y recordatorios»), and the screen to turn it on
         "alarm:exact" -> Sleep.exact(service)
@@ -187,6 +192,12 @@ class HostBridge(private val service: CapriService) {
         "doctor:fish" -> Doctor.fish(service) // (1.17.0) «prueba mi configuración»: your Fish key tried with one word
         "selftest:result" -> Doctor.deliver(obj(args)).let { true }
         "doctor:fix" -> Doctor.fix(service, obj(args).optString("id"))
+        // (1.18) «Reportar con un toque» after a failed answer or an ears problem: the report dialog opens in MainActivity
+        "report:quick" -> {
+            val a = obj(args)
+            QuickReport.open(service, a.optString("kind"), a.optString("code"))
+            true
+        }
 
         // her window
         "overlay:ready" -> { service.overlay?.ready(); service.onPageReady() }

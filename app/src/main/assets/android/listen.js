@@ -20,6 +20,7 @@ import { askedPhone, phoneLine, splitPhoneChain } from './phone-orders-core.js';
 import { sizeResult, sizeLine } from './size-order-core.js'; // (1.17) «hazte más grande»: her own size, set by the same setConfig Settings uses
 import { parseClock, timeLabel, durationLabel } from './clock-core.js'; // (1.14.0) alarms and timers // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
+import { offlineGate } from './offline-core.js'; // (1.18) «modo sin internet»: said out loud when there is no internet and no local AI
 // (1.12.0) answering a chat from its notification, without opening the app
 const REPLY_ASK = /^(?:resp[oó]nde(?:le)?|contesta(?:le)?|reply|answer|r[ée]ponds|responda|responde|ответь|trả lời|返信して|antworte|rispondi)\s+(?:a |à |to |para |an |ae? )?(.{1,40}?)\s*(?:que |that |qu['’]|:|,)\s*(.+)$/iu;
 const REPLIED = {
@@ -693,7 +694,7 @@ function pickHeard(heard) {
   const score = (t) => {
     if (!t) return 0;
     try {
-      if (parseClock(t) || parseCall(t) || askedPhone(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
+      if (parseClock(t) || parseCall(t) || askedPhone(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.widgets?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
       if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t) || BRIEF_ASK.test(t) || SELF_ASK.test(t) || TEST_ASK.test(t)) return 3; // (1.14.0) her own quick answers
       if (t.split(/\s+/).length <= 12 && parseAgenda(t)) return 3; // (1.17.0) tu agenda («ponme dentista el jueves a las 5», «qué tengo mañana»): calendar-core.js
       return repair(t).verb ? 1 : 0;
@@ -848,6 +849,12 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
     const made = await dev.minecraft.run(mc).catch(() => null);
     if (made?.line) return answer(made.line, made.face);
   }
+  // (1.18) "hazme un widget con la hora en rosa", "ponlo en mi pantalla" (widgets.js)
+  const wd = dev.widgets?.asked?.(text);
+  if (wd) {
+    const widget = await dev.widgets.run(wd).catch(() => null);
+    if (widget?.line) return answer(widget.line, widget.face);
+  }
   if (TORCH.test(text)) {
     const want = OFF.test(text) ? false : ON.test(text) ? true : null;
     const res = await Promise.race([call('voice:torch', { on: want }), new Promise((r) => setTimeout(() => r(null), 4000))]).catch(() => null);
@@ -995,6 +1002,9 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   // anything else: a question for her AI, answered short, to be said out loud
   const status = await window.host.chatStatus().catch(() => ({ ok: false }));
   if (!current()) return;
+  // (1.18) no internet and no local AI: said out loud, what she can't do now and what still works (offline-core.js)
+  const gate = offlineGate({ text, lang, local: status.local });
+  if (gate) return answer(gate.line, 'aside');
   if (!status.ok) return chat.start(); // nothing to talk with yet: her setup
   panel.say({ kind: 'info', face: 'aside', line: t.thinking, quote: text, hold: null });
   const id = Date.now();

@@ -2,6 +2,23 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.18.0
+
+- **✨ What's new**
+- **Special moments:** tell Capri “note a special date: Mom’s birthday is May 3” and she celebrates it with you that day. Your anniversary with her is celebrated too (at 7, 30 and 100 days, and every year), and “save this moment: I passed the exam” fills your album of memories. Say “my album” to see it. Everything stays on your phone.
+- **No internet, no worries:** if you lose your connection, Capri tells you what she can’t do right now and what she still can (reminders, lists, expenses, agenda, habits, talking with her). Ask “what can you do without internet?”.
+- **One-tap report:** if Capri fails or closes by herself, a button appears to let us know. You see exactly what is sent and it only goes if you tap “Send”; never your conversations. It is also in Settings.
+- **Capri remembers your plans:** tell her “tomorrow I have an exam at 9” and she wishes you luck that day, then asks how it went. It turns off with the long memory in Settings.
+- **Widgets made for you:** describe the widget you want (“big clock in pink with the battery”) and Capri builds it for your home screen.
+- **Capri on your watch:** with any paired watch, Capri alerts you on your wrist and you can answer her from there. Turn it on in Settings › Advanced › Watch.
+
+## 1.17.1
+
+- **🛠 Bugs fixed**
+- **Voices no longer fail with “error 416”:** when downloading or updating her recorded phrases, the download could get stuck. Now it recovers by itself and picks up where it left off.
+- **Capri recovers if an animation fails:** if something went wrong drawing an animation or moving from one place to another, she could end up invisible or with a broken animation. Now she recovers by herself.
+- **The free AI no longer makes you wait too long:** if all its models were hanging, the chat could take forever. Now it tells you it is too busy in under a minute.
+
 ## 1.17.0
 
 - **✨ What's new**

@@ -2,6 +2,23 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.18.0
+
+- **✨ Novidades**
+- **Momentos especiais:** diga à Capri «anote uma data especial: o aniversário da mamãe é 3 de maio» e ela comemora esse dia com você. O aniversário de vocês também é comemorado (aos 7, 30 e 100 dias, e todo ano), e «guarda este momento: passei na prova» enche seu álbum de lembranças. Diga «meu álbum» para vê-lo. Tudo fica no seu celular.
+- **Sem internet, sem susto:** se você ficar sem conexão, a Capri diz o que ela não consegue fazer naquele momento e o que ainda consegue (lembretes, listas, gastos, agenda, hábitos, conversar com ela). Pergunte «o que você faz sem internet?».
+- **Relatório com um toque:** se a Capri falhar ou fechar sozinha, aparece um botão para nos avisar. Você vê exatamente o que é enviado e só vai se você tocar em «Enviar»; nunca as suas conversas. Também está em Ajustes.
+- **A Capri lembra dos seus planos:** conte «amanhã tenho prova às 9» e ela te deseja sorte nesse dia e depois pergunta como foi. Desliga com a memória longa em Ajustes.
+- **Widgets sob medida:** descreva o widget que você quer («a hora grande em rosa com a bateria») e a Capri o monta para a sua tela inicial.
+- **A Capri no seu relógio:** com qualquer relógio pareado, a Capri avisa no seu pulso e você pode responder de lá. Ative em Ajustes › Avançado › Relógio.
+
+## 1.17.1
+
+- **🛠 Erros corrigidos**
+- **As vozes não falham mais com «erro 416»:** ao baixar ou atualizar suas frases gravadas, o download podia travar. Agora ele se recupera sozinho e continua de onde parou.
+- **A Capri se recupera se uma animação falhar:** se algo desse errado ao desenhar uma animação ou ao ir de um lugar a outro, ela podia ficar invisível ou com a animação quebrada. Agora ela se recupera sozinha.
+- **A IA grátis não faz mais você esperar demais:** se todos os seus modelos estivessem travados, o chat podia demorar uma eternidade. Agora ela avisa que está ocupada em menos de um minuto.
+
 ## 1.17.0
 
 - **✨ Novidades**
