@@ -1,3 +1,4 @@
+import CapriCore
 import SwiftUI
 
 /// Pestañas en píldora (ver docs/ios/ESTETICA.md), en el orden de MainActivity.kt: Chat, Novedades, Juegos, Sueño,
@@ -209,8 +210,13 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
-        // iOS: capri://… lo mandan los botones de los widgets (WidgetLinks.swift); no hay otro esquema de la app
+        // iOS: capri://… lo mandan los botones de los widgets (WidgetLinks.swift). capri://talk y capri://ask?text=…
+        // los usan Siri y los Atajos (SiriRequest.swift, Siri/CapriIntents.swift); no hay otro esquema de la app.
         .onOpenURL { url in
+            if let request = SiriRequest.parse(url) {
+                SiriInbox.shared.post(request)
+                return
+            }
             WidgetLinks.handle(url) { text in
                 showWidgetNotice(text)
             }
