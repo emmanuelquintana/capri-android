@@ -8,6 +8,7 @@ import { parseClock } from '../../app/src/main/assets/android/clock-core.js';
 import { BRIEF_ASK } from '../../app/src/main/assets/android/briefing-core.js';
 import { parse as parseHome } from '../../app/src/main/assets/android/home-core.js';
 import { parse as parseAgenda } from '../../app/src/main/assets/android/calendar-core.js';
+import { ERRAND_ASK } from '../../app/src/main/assets/android/errand-core.js';
 
 const at = (p) => readFileSync(new URL(`../../app/src/main/assets/${p}`, import.meta.url), 'utf8');
 const listen = at('android/listen.js'), chat = at('capri/src/renderer/js/chat.js'), news = at('android/news.js'), weather = at('android/weather.js');
@@ -43,6 +44,8 @@ function routeAsWritten(said, lang) {
   if (P.torch.test(t)) return 'torch';
   // (1.17.0) tu agenda: listen.js llama a extraAsk (calendar.js) antes del clima y del resumen del día
   if (words <= 12 && parseAgenda(t)) return 'agenda';
+  // (1.18) «prepárame para mañana»: errand.js (after the agenda, before the weather and the day's brief)
+  if (words <= 12 && ERRAND_ASK.test(t)) return 'errand';
   if (P.weather.test(t)) return 'weather';
   if (BRIEF_ASK.test(t) && words <= 8) return 'brief';
   if (P.news.test(t)) return 'news';
