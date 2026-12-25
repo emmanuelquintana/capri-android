@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meeting_channel">Notas de aula e reuniões</string>
+    <string name="meeting_notify_title">A Capri está gravando uma nota</string>
+    <string name="meeting_notify_text">Escrita só neste celular. O áudio não é salvo.</string>
+    <string name="meeting_notify_paused">Em pausa: nada está sendo ouvido.</string>
+    <string name="meeting_notify_stop">Parar</string>
+</resources>

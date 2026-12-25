@@ -24,6 +24,8 @@ class HostBridge(private val service: CapriService) {
     // keys and chat answers never queue behind them
     private val media = Executors.newSingleThreadExecutor(Threads.factory)
     private val reading = Executors.newSingleThreadExecutor(Threads.factory) // (1.17.0) links and voice notes (page.js, note.js)
+    // (1.18) class and meeting notes: one session at a time, and a stop waits for the last window to be written down
+    private val meeting = Executors.newSingleThreadExecutor(Threads.factory)
 
     @JavascriptInterface
     fun invoke(id: String, method: String, argsJson: String) {
@@ -32,6 +34,7 @@ class HostBridge(private val service: CapriService) {
             method.startsWith("look:") || method == "audio:record" || method == "doctor:fish" -> slow
             // (1.17.0) a page being read and a voice note being written down take their time: on their own thread too
             method.startsWith("voicenote:") || method == "page:read" -> reading
+            method.startsWith("meeting:") -> meeting
             method.startsWith("music:") || method == "home:request" || method.startsWith("link:") -> media
             else -> worker
         }
@@ -197,6 +200,13 @@ class HostBridge(private val service: CapriService) {
         "voicenote:read" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else VoiceNote.read(service, obj(args).optBoolean("rough"))
         "voicenote:wav" -> VoiceNote.wav()
         "voicenote:drop" -> VoiceNote.drop()
+        // (1.18, «Capri, toma notas de la clase / de la reunión») her ears write it down, in RAM only (MeetingRecorder.kt).
+        // Start, stop and take hand over what is heard, so they wait for the app lock like the voice notes do.
+        "meeting:start" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else MeetingRecorder.start(service)
+        "meeting:pause" -> MeetingRecorder.pause(obj(args).optBoolean("on"))
+        "meeting:stop" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else MeetingRecorder.stop()
+        "meeting:take" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else MeetingRecorder.take()
+        "meeting:state" -> MeetingRecorder.state()
         // (1.17.0) «foto del ticket»: the words of a receipt photo, read on the phone (Receipt.kt, receipt.js)
         "receipt:ocr" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "error") else Receipt.read(obj(args).optString("image"))
         "overlay:restart" -> service.overlay?.restart(obj(args).optString("why", "her page asked"))
@@ -376,5 +386,6 @@ class HostBridge(private val service: CapriService) {
         slow.shutdownNow()
         media.shutdownNow()
         reading.shutdownNow()
+        meeting.shutdownNow()
     }
 }

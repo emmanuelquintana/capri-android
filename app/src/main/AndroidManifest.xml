@@ -265,6 +265,12 @@
                 android:value="Desktop companion character drawn over other apps; listens on 127.0.0.1 for coding-assistant hook events." />
         </service>
 
+        <!-- (1.18) «toma notas de la clase / de la reunión»: the mic while a note is written down (MeetingRecorder.kt); not exported -->
+        <service
+            android:name=".MeetingRecorder"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
         <service
             android:name=".CapriNotifications"
             android:exported="true"

@@ -191,6 +191,8 @@ function extraAskInner(text, lang) {
   // (1.17.0) «dicta un mensaje» / «dicta: …»: she writes it well (dictate.js); what you dictate is never a command nor her memory
   const dictated = window.dev?.dictate?.ask(said);
   if (dictated) return dictated;
+  const noted = window.dev?.meeting?.ask(said); // (1.18) «toma notas de la clase»
+  if (noted) return noted;
   // (1.17.0) a receipt photo waits for your «sí», or a fix («son 115», «es de comida», «fue ayer»), or you ask how to send one
   const receipt = receiptAsk(said, lang);
   if (receipt) return receipt;
