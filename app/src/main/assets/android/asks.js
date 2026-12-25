@@ -216,6 +216,10 @@ function extraAskInner(text, lang) {
   // (calendar.js; el mismo archivo en la PC). Va antes que las rutinas; la casa, la hora y la linterna se preguntan antes (listen.js)
   const agenda = calendarAsk(said, lang);
   if (agenda) return agenda;
+  // (1.18) «prepárame para mañana»: she gathers your day, proposes the steps and waits for your «sí» (errand.js); its yes/no is read
+  // before the routines (below), so «sí» is never taken by them
+  const errand = window.dev?.errands?.ask(said);
+  if (errand) return errand;
   // (1.17.0) "guardé el pasaporte en el cajón", "¿dónde dejé el pasaporte?": where things are (place.js), before her memory's "recuerda que…" (memory.js)
   const placed = placeAsk(said, lang);
   if (placed) return placed;
