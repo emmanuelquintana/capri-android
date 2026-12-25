@@ -2,6 +2,11 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.18.0
+
+- **✨ What's new**
+- **Special moments:** tell Capri “note a special date: Mom’s birthday is May 3” and she celebrates it with you that day. Your anniversary with her is celebrated too (at 7, 30 and 100 days, and every year), and “save this moment: I passed the exam” fills your album of memories. Say “my album” to see it. Everything stays on your phone.
+
 ## 1.17.1
 
 - **🛠 Bugs fixed**

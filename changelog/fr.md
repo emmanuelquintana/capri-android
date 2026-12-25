@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.18.0
+
+- **✨ Nouveautés**
+- **Moments spéciaux :** dis à Capri « note une date spéciale : l’anniversaire de maman est le 3 mai », et elle la fête avec toi ce jour-là. Votre anniversaire est aussi célébré (à 7, 30 et 100 jours, puis chaque année), et « garde ce moment : j’ai réussi l’examen » remplit ton album de souvenirs. Dis « mon album » pour le voir. Tout reste sur ton téléphone.
+
 ## 1.17.1
 
 - **🛠 Bugs corrigés**

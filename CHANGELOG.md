@@ -3,6 +3,11 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.18.0
+
+- **✨ Novedades**
+- **Momentos especiales:** dile a Capri «apunta una fecha especial: el cumpleaños de mamá es el 3 de mayo» y la celebra contigo ese día. Tu aniversario con ella también se celebra (a los 7, 30 y 100 días, y cada año), y «guarda este momento: aprobé el examen» llena tu álbum de recuerdos. Di «mi álbum» para verlo. Todo se queda en tu teléfono.
+
 ## 1.17.1
 
 - **🛠️ Errores corregidos**
