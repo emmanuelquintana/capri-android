@@ -13,6 +13,8 @@ struct ChatView: View {
     @ObservedObject private var ears = EarsController.shared
     /// (1.18) La llamada («En llamada» y «Colgar» sobre la barra de entrada; «Llamar» en la cabecera).
     @ObservedObject private var call = CallModeController.shared
+    /// (Siri) Lo que piden Siri o los Atajos («Hablar con Capri», «Preguntarle a Capri»), SiriInbox.swift.
+    @ObservedObject private var siri = SiriInbox.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var showCommands = false
     /// 📷: la hoja «Cámara» / «Fotos»; luego la cámara, Fotos o el selector de archivos (📎).
@@ -72,6 +74,7 @@ struct ChatView: View {
             ears.setAppLanguage(model.settings.language)
             ears.onHeard = { [weak vm] text in vm?.heard(text) }
             ears.setChatVisible(scenePhase == .active)
+            consumeSiri()
         }
         .onDisappear {
             vm.stopListening()
@@ -80,6 +83,11 @@ struct ChatView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             ears.setChatVisible(phase == .active)
+        }
+        .onChange(of: siri.pending) { _, new in
+            if new != nil {
+                consumeSiri()
+            }
         }
         .onChange(of: vm.isStreaming || vm.isListening) { _, busy in
             ears.setChatBusy(busy)
@@ -306,6 +314,16 @@ struct ChatView: View {
         Task {
             try? await Task.sleep(nanoseconds: 350_000_000)
             open()
+        }
+    }
+
+    /// Toma la petición de Siri o de un atajo (si hay) y la atiende: escuchar o preguntar (ChatViewModel.handleSiri).
+    private func consumeSiri() {
+        guard let request = siri.take() else {
+            return
+        }
+        Task {
+            await vm.handleSiri(request, language: model.settings.language)
         }
     }
 

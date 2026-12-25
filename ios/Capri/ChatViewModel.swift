@@ -310,6 +310,28 @@ final class ChatViewModel: ObservableObject {
         }
     }
 
+    /// Lo que pide Siri, un atajo o el botón de acción (SiriInbox). «Escúchame» abre el dictado; «pregúntale» espera a
+    /// que la página esté lista y manda el texto como si lo hubieras escrito.
+    func handleSiri(_ request: SiriRequest, language: String) async {
+        switch request {
+        case .listen:
+            if !isListening {
+                toggleDictation(language: language)
+            }
+        case .ask(let text):
+            await SiriInbox.waitForBrain()
+            if isStreaming {
+                showNotice("Espera su respuesta primero.")
+                return
+            }
+            if isListening {
+                stopListening()
+            }
+            draft = text
+            send()
+        }
+    }
+
     // MARK: - Respuestas de la página
 
     /// Lo que va escribiendo ella: el globo de la petición se actualiza y el plazo vuelve a contar.
