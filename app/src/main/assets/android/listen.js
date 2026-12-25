@@ -782,6 +782,8 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   // (1.17.0) «Capri, revísate» and your «sí» to her offer to fix what she found (selfcheck.js)
   const checked = await selfAsk(text, lang);
   if (checked) return answer(checked.line, checked.face);
+  const car = await dev.car?.heard?.(text, lang); // (1.18) modo coche: a message's reply, «sí» to send it (carmode.js); null otherwise
+  if (car) return answer(car.line, car.face);
   const held = lockedLine(); // (1.17) the app is locked: no expenses, memory, notices, messages, calls, clipboard, screen or AI until it's opened
   const dozing = Boolean(capri.dormant);
   capri.wake?.();

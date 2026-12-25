@@ -3273,6 +3273,68 @@ class MainActivity : Activity() {
             }
             callGate()
             choices.add(callGate)
+            // (1.18, «Modo coche») she reads your messages and you answer by voice while the car's Bluetooth is connected (CarMode.kt);
+            // the car's Bluetooth is picked here, from the devices seen connected. Greyed out until the notification access above is given.
+            addView(ui.text(getString(R.string.car_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.car_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carHint = ui.text(getString(R.string.car_need_access), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+            addView(carHint, ui.block(4))
+            val carRow = switchRow(true, false, { CarMode.enabled(this@MainActivity) }) { CarMode.setEnabled(this@MainActivity, it) }
+            addView(carRow, ui.block(6))
+            addView(ui.text(getString(R.string.car_devices), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.car_pick_hint), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carChosen = ui.text("", 13f, Hud.PAPER, ui.mono)
+            addView(carChosen, ui.block(4))
+            fun carShow() {
+                val names = (BluetoothWatch.connected(this@MainActivity) + BluetoothWatch.seen(this@MainActivity)).toMap()
+                val keys = CarMode.devices(this@MainActivity)
+                carChosen.text = if (keys.isEmpty()) getString(R.string.car_devices_none)
+                else keys.joinToString(", ") { names[it] ?: it.removePrefix("bt:") }
+            }
+            carShow()
+            val carPick = ui.button(getString(R.string.car_pick), Ui.Kind.LINE) {}
+            carPick.setOnClickListener {
+                val options = (BluetoothWatch.connected(this@MainActivity) + BluetoothWatch.seen(this@MainActivity))
+                    .distinctBy { it.first }.sortedBy { it.second.lowercase() }
+                if (options.isEmpty()) {
+                    android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.car_pick_title).setMessage(R.string.car_pick_hint)
+                        .setPositiveButton(android.R.string.ok, null).show()
+                    return@setOnClickListener
+                }
+                val chosen = CarMode.devices(this@MainActivity).toMutableSet()
+                val checked = options.map { it.first in chosen }.toBooleanArray()
+                android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.car_pick_title)
+                    .setMultiChoiceItems(options.map { it.second }.toTypedArray(), checked) { _, i, on ->
+                        if (on) chosen.add(options[i].first) else chosen.remove(options[i].first)
+                    }.setPositiveButton(android.R.string.ok) { _, _ -> CarMode.setDevices(this@MainActivity, chosen); carShow() }
+                    .setNegativeButton(android.R.string.cancel, null).show()
+            }
+            addView(carPick, ui.block(8))
+            addView(ui.text(getString(R.string.car_full), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.car_full_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carFullRow = switchRow(true, false, { CarMode.full(this@MainActivity) }) { CarMode.setFull(this@MainActivity, it) }
+            addView(carFullRow, ui.block(6))
+            // (a test without the car) turns the mode on by hand, until it is pressed again
+            addView(ui.text(getString(R.string.car_now), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.car_now_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carNow = ui.button("", Ui.Kind.LINE) {}
+            fun carNowDraw() { carNow.text = getString(if (CarMode.manual) R.string.car_now_stop else R.string.car_now).uppercase() }
+            carNowDraw()
+            carNow.setOnClickListener {
+                CarMode.setManual(this@MainActivity, !CarMode.manual)
+                carNowDraw()
+            }
+            addView(carNow, ui.block(6))
+            val carGate = {
+                val access = CapriNotifications.allowed(this@MainActivity)
+                for (row in listOf(carRow, carFullRow, carPick, carNow)) {
+                    row.isEnabled = access
+                    row.alpha = if (access) 1f else 0.4f
+                }
+                carHint.visibility = if (access) View.GONE else View.VISIBLE
+            }
+            carGate()
+            choices.add(carGate)
             // (1.17) «Capri, ¿qué me perdí?»: sums up what came in while you played, studied or slept. Off unless you choose; banks never kept
             addView(ui.text(getString(R.string.missed_title), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.missed_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
