@@ -2,6 +2,11 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.18.0
+
+- **✨ Novidades**
+- **Momentos especiais:** diga à Capri «anote uma data especial: o aniversário da mamãe é 3 de maio» e ela comemora esse dia com você. O aniversário de vocês também é comemorado (aos 7, 30 e 100 dias, e todo ano), e «guarda este momento: passei na prova» enche seu álbum de lembranças. Diga «meu álbum» para vê-lo. Tudo fica no seu celular.
+
 ## 1.17.1
 
 - **🛠 Erros corrigidos**

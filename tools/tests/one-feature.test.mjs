@@ -6,10 +6,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const A = '../../app/src/main/assets/android/';
 const m = (n) => import(A + n + '.js');
+globalThis.window ??= {}; // (1.18) moments-words reads birthday.js, which reads window when it loads
 const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp, pl] = await Promise.all(
   ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core', 'place-core'].map(m));
 const mr = await m('mail-reply-core');
 const ha = await m('habits-words');
+const mw = await m('moments-words'); // (1.18) fechas especiales, momentos del álbum, «mis recuerdos», «¿cuándo es nuestro aniversario?»
 const uc = await m('undo-core'); // (1.17 «Deshacer») «deshacer» / «undo» in the 9 languages
 const lc = await m('lists-core');
 const bl = await m('bills-core');
@@ -41,6 +43,7 @@ const DETECT = {
   pageLink: (t) => pg.wantsLink(t),
   mailReply: (t) => mr.MAIL_REPLY_ASK.test(t),
   habits: (t) => ha.parse(t, HABITS, 'es'),
+  moments: (t) => mw.parse(t, { dates: [] }, 'es'),
   lists: (t) => lc.parse(t, 'es'),
   agenda: (t) => cal.parse(t, { now: FIXED_NOW, lang: 'es' }),
   undo: (t) => uc.wantsUndo(t),
@@ -85,6 +88,9 @@ const ONE = [
   ['borra el dentista', 'agenda'], ['delete the dentist', 'agenda'], ['qué tengo hoy', 'agenda'], ['what do I have today', 'agenda'],
   ['ya pagué la luz', 'bills'], ['I paid the rent', 'bills'], ['mi renta es 5000 el día 1', 'bills'],
   ['tomé un vaso de agua', 'habits'], ['quita el hábito de correr', 'habits'], 
+  // (1.18) momentos y recuerdos: fechas especiales, el álbum, los días juntas (moments-words.js)
+  ['guarda este momento: aprobé el examen', 'moments'], ['apunta una fecha especial: el cumpleaños de mamá es el 3 de mayo', 'moments'], ['save this moment: I passed the exam', 'moments'],
+  ['abre mi álbum', 'moments'], ['mis recuerdos', 'moments'], ['¿cuándo es nuestro aniversario?', 'moments'], ['how many days have we been together?', 'moments'], ['quita la fecha del cumpleaños de mamá', 'moments'],
   // (1.17 «Deshacer») the bare undo words, in the 9 languages (undo-core.js); no other feature takes them
   ['deshacer', 'undo'], ['deshaz eso', 'undo'], ['undo', 'undo'], ['undo that', 'undo'],
   ['défais ça', 'undo'], ['défais la dernière action', 'undo'], ['desfazer', 'undo'], ['desfaz isso', 'undo'],
@@ -105,7 +111,7 @@ for (const [said, only] of UNDO_OVERLAP) {
 // ordinary commands never go to any of the 1.17 features
 const NONE = ['pon dulce soledad', 'qué hora es', 'llama a mamá', 'pon una alarma a las 7', 'apaga las luces', 'abre spotify', 'qué clima hace', 'dame las noticias',
   'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody', 'ya lo hice', 'listo',
-  'recuérdame comprar leche', 'pon música en la lista de reproducción', 'apunta 120 en comida', 'me falta tiempo', 'quita la alarma', 'agrega una alarma a las 7', 'borra mi memoria de ayer', 'agrega dentista el jueves', 'agrega correr a mis hábitos']; // (they go to her AI, never to a list)
+  'recuérdame comprar leche', 'pon música en la lista de reproducción', 'apunta 120 en comida', 'me falta tiempo', 'quita la alarma', 'agrega una alarma a las 7', 'borra mi memoria de ayer', 'agrega dentista el jueves', 'agrega correr a mis hábitos', 'mi cumpleaños es el 3 de mayo', 'recuerda que me gusta el té', 'guarda esto en una lista']; // (they go to her AI, never to a list)
 for (const said of NONE) {
   test(`«${said}» no es de ninguna función nueva`, () => assert.deepEqual(who(said), []));
 }

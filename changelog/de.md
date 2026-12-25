@@ -2,6 +2,11 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.18.0
+
+- **✨ Neu**
+- **Besondere Momente:** Sag Capri „Notiere ein besonderes Datum: Mamas Geburtstag ist der 3. Mai“, und sie feiert diesen Tag mit dir. Euer Jahrestag wird ebenfalls gefeiert (nach 7, 30 und 100 Tagen und jedes Jahr), und „Merk dir diesen Moment: ich habe die Prüfung bestanden“ füllt dein Erinnerungsalbum. Sag „mein Album“, um es zu sehen. Alles bleibt auf deinem Handy.
+
 ## 1.17.1
 
 - **🛠 Behobene Fehler**
