@@ -1,149 +1,248 @@
-// Moments (1.18): plans you mention in passing ("mañana tengo examen de química a las 9"). Capri remembers them
-// and, later, wishes you luck or asks how it went. The pure part, with no screen and no localStorage: tested with
-// node alone (tools/tests/moments-core.test.mjs). The wording lives in the page that uses it, not here.
-//   spot(text, now)            -> { title, at, timed, key } or null (what the user said, if it is a plan worth keeping)
-//   add / prune                -> the list kept (pruned, deduplicated, sorted by `at`, at most MAX)
-//   luckDue / howDue           -> is it the moment to wish luck / to ask how it went
-//   pick(list, done, now)      -> { kind:'luck'|'how', m, key } or null
-//   pickBook(events, done, now)-> the same, for Capri's own agenda events
-//   lines(list, now)           -> what is coming up, for her AI: [{ title, when }]
+// Momentos y recuerdos (1.18, Emma: «celebrar momentos especiales con Capri»): your special dates, your days together with
+// Capri and an album of memories, all on this phone (localStorage `capri.moments`, never the account, never the AI). Pure: no
+// window, no DOM, so it runs in Node too (tools/tests/moments-core.test.mjs). moments.js keeps the book and talks;
+// moments-words.js understands what you say. Your birthday is NOT kept here: birthday.js records it (recordBirthday).
+//   makeBook():                          the empty book { v:1, first:0, dates:[], album:[], done:{} }
+//   normalize(raw):                      a clean book from whatever was stored (text or object), never throws
+//   withFirst(book, now, hostFirst?):    `first` = the earliest of her own and the host's (ms), else now
+//   addDate(book, {name,m,d,y}, now):    { book, item, error }  error: null | 'name' | 'day' | 'dup' | 'full'
+//   removeDate(book, id) / removeAlbum(book, id)
+//   addMemory(book, {title,note}, now):  { book, item, error }  error: null | 'title' | 'full'
+//   addAuto(book, {kind,title,key,now}): an album entry once per key (also marks the key done)
+//   markDone(book, item, now):           marks a key done without an album entry (heads-up)
+//   dueToday(book, now) / dueTomorrow(book, now):  what to celebrate today / to mention tomorrow (not done yet)
+//   nextUp(book, now, limit):            the next 60 days, sorted: { kind, key, name?, n?, years?, inDays, m, d }
+//   daysTogether(book, now), albumSorted(book), dayNum(now), civil(now)
 
-import { whenIn } from './calendar-core.js';
-import { EVENT, sensitive, keyOf, norm } from './initiative-core.js';
+export const MAX_DATES = 12;
+export const MAX_ALBUM = 200;
+export const MAX_NAME = 40;
+export const MAX_NOTE = 140;
+export const MILESTONES = [7, 30, 100, 200, 365, 500, 1000];
+export const KINDS = ['birthday', 'anniv', 'milestone', 'date', 'memory'];
+const AUTO_KINDS = ['birthday', 'anniv', 'milestone', 'date'];
+const MAX_DONE = 400;
+const DAY = 86400000;
+const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
-export const MAX = 12;
-export const HOUR = 3600000;
-const DAY = 24 * HOUR;
-const MIN = 60000;
-const SPOT_CHARS = 400;
-const TITLE_MAX = 50;
-const MAX_DAYS_AHEAD = 45;
-
-// the cues that say "I have …" in the 9 languages, longest first so that «tengo que» wins over «tengo»
-const CUES = [
-  'tengo que', 'voy a tener', 'tengo', 'tiene', 'tenemos', 'i have a', 'i have', "i've got", 'i am having',
-  "j['’]ai", 'je passe', 'tenho', 'у меня есть', 'ich habe', 'ho', 'tôi có', '私は',
-].sort((a, b) => b.length - a.length);
-const ARTICLES = ['un', 'una', 'mi', 'el', 'la', 'a', 'an', 'my', 'the', 'mon', 'ma', 'um', 'uma', 'meu', 'minha', 'ein', 'eine', 'mein', 'il', 'lo', 'una'];
-const CUE_RE = new RegExp(
-  `^\\s*(?:${CUES.join('|')})(?!\\p{Script=Latin})\\s*(?:(?:${ARTICLES.join('|')})(?![\\p{L}])\\s*)?`,
-  'iu',
-);
-const QUESTION = /[?¿？]/;
-const PUNCT_EDGE = /^[\s\p{P}\p{S}]+|[\s\p{P}\p{S}]+$/gu;
-
-/** The number of the local calendar day of `ms` (days since 1970, so two days can be subtracted exactly). */
-function dayNum(ms) {
-  const d = new Date(ms);
-  return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY);
+const toMs = (now) => (now instanceof Date ? now.getTime() : Number(now) || 0);
+export function makeBook() {
+  return { v: 1, first: 0, dates: [], album: [], done: {} };
 }
 
-/** The start (00:00 local) of the calendar day of `ms`. */
-function startOfDay(ms) {
-  const d = new Date(ms);
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+// ---------- calendar (local days, never UTC) ----------
+/** { y, m, d } of a moment in the phone's own time zone. */
+export function civil(now = Date.now()) {
+  const x = new Date(toMs(now));
+  return { y: x.getFullYear(), m: x.getMonth() + 1, d: x.getDate() };
+}
+const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const daysIn = (m, y) => (m === 2 ? (y == null || isLeap(y) ? 29 : 28) : MONTH_DAYS[m - 1]);
+/** A real calendar day: Feb 29 needs a leap year when a year is given (without one, it is allowed: the day is kept). */
+export function validDate(m, d, y = null) {
+  if (!Number.isInteger(m) || m < 1 || m > 12) return false;
+  if (!Number.isInteger(d) || d < 1 || d > daysIn(m, y)) return false;
+  if (y != null && (!Number.isInteger(y) || y < 1900 || y > 2100)) return false;
+  return true;
+}
+/** Whole days since the epoch of a civil day (DST-safe: no milliseconds involved). */
+const ordinal = (c) => Math.round(Date.UTC(c.y, c.m - 1, c.d) / DAY);
+export const dayNum = (now = Date.now()) => ordinal(civil(now));
+/** The civil day `k` days after `c` (k may be negative). */
+const plusDays = (c, k) => {
+  const x = new Date(c.y, c.m - 1, c.d + k);
+  return { y: x.getFullYear(), m: x.getMonth() + 1, d: x.getDate() };
+};
+/** A stored (m, d) falls on this day. Feb 29 is kept for Feb 28 in a year without a Feb 29. */
+function onDay(m, d, c) {
+  if (m === c.m && d === c.d) return true;
+  return m === 2 && d === 29 && c.m === 2 && c.d === 28 && !isLeap(c.y);
 }
 
-/** A plan with its title, its moment and its key; null when the text is not a plan worth keeping. */
-export function spot(text, now = Date.now()) {
-  const full = String(text || '').slice(0, SPOT_CHARS);
-  if (!full.trim() || QUESTION.test(full)) return null;
-  // one line only: the rest of the message is not about this plan
-  const line = full.split(/\r?\n/)[0];
-  const w = whenIn(line, now);
-  if (!w) return null;
-  const days = dayNum(w.day) - dayNum(now);
-  if (days < 0 || days > MAX_DAYS_AHEAD) return null;
-  const rest = w.rest || '';
-  if (!EVENT.test(rest) || sensitive(full)) return null;
+// ---------- cleaning ----------
+const clean = (s, max) => Array.from(
+  String(s ?? '').replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\uFEFF]/gu, ' ').replace(/\s+/g, ' ').trim(),
+).slice(0, max).join('').trim();
+const newId = (now, p) => `${p}${Math.floor(toMs(now)).toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+const yearOrNull = (y) => (y == null || y === '' ? null : Number(y));
 
-  let title = rest.split(/[.!;\n]/)[0].replace(CUE_RE, '').replace(/\s+/g, ' ').replace(PUNCT_EDGE, '').slice(0, TITLE_MAX).trim();
-  if (Array.from(title).length < 3) title = rest.match(EVENT)[0];
-
-  const timed = w.h !== null;
-  const at = w.day + (timed ? (w.h * 60 + (w.m || 0)) * MIN : 12 * HOUR);
-  if (timed && at < now - 10 * MIN) return null;
-  return { title, at, timed, key: 'm:' + keyOf(title) + ':' + new Date(w.day).toISOString().slice(0, 10) };
-}
-
-/** The list without the entries that are more than 4 days old. Never changes the list it is given. */
-export function prune(list, now = Date.now()) {
-  const cut = now - 4 * DAY;
-  return (Array.isArray(list) ? list : []).filter((m) => m && m.at >= cut);
-}
-
-/** The list with `m` added (replacing an entry with the same key), pruned, sorted by `at`, at most MAX (the latest). */
-export function add(list, m, now = Date.now()) {
-  const base = prune(list, now).filter((x) => x.key !== m.key);
-  const next = [...base, { title: m.title, at: m.at, timed: m.timed, key: m.key }];
-  next.sort((a, b) => a.at - b.at);
-  return next.slice(-MAX);
-}
-
-/** Is it the moment to wish her luck: a timed plan 4 hours to 15 minutes before it, or an untimed one on its day, 7:00 to 17:59. */
-export function luckDue(m, now = Date.now()) {
-  if (m.timed) return now >= m.at - 4 * HOUR && now <= m.at - 15 * MIN;
-  const hour = new Date(now).getHours();
-  return dayNum(now) === dayNum(m.at) && hour >= 7 && hour <= 17;
-}
-
-/** Is it the moment to ask how it went: a timed plan 2 to 30 hours after it began, or an untimed one the day after, 20:00 to 20:00+24h. */
-export function howDue(m, now = Date.now()) {
-  if (m.timed) return now >= m.at + 2 * HOUR && now <= m.at + 30 * HOUR;
-  const start = startOfDay(m.at);
-  return now >= start + 20 * HOUR && now <= start + 44 * HOUR;
-}
-
-/** The one thing to say now: a wish of luck first (the earliest), then a question about how it went (the latest). */
-export function pick(list, done = [], now = Date.now()) {
-  const seen = new Set(done || []);
-  const safe = (Array.isArray(list) ? list : []).filter((m) => m && !sensitive(m.title));
-  const luck = safe
-    .filter((m) => luckDue(m, now) && !seen.has('luck:' + m.key))
-    .sort((a, b) => a.at - b.at)[0];
-  if (luck) return { kind: 'luck', m: luck, key: 'luck:' + luck.key };
-  const how = safe
-    .filter((m) => howDue(m, now) && !seen.has(m.key))
-    .sort((a, b) => b.at - a.at)[0];
-  if (how) return { kind: 'how', m: how, key: how.key };
-  return null;
-}
-
-/** The same for Capri's own agenda events {id, title, at, end, allDay}: only events with a title that is an event. */
-export function pickBook(events, done = [], now = Date.now()) {
-  const seen = new Set(done || []);
-  const ok = (e) => e && !e.allDay && typeof e.title === 'string' && EVENT.test(e.title) && !sensitive(e.title);
-  const dayIso = (e) => new Date(e.at).toISOString().slice(0, 10);
-  const list = (Array.isArray(events) ? events : []).filter(ok);
-  const luck = list
-    .filter((e) => now >= e.at - 4 * HOUR && now <= e.at - 15 * MIN)
-    .filter((e) => !seen.has(`luck:cal:${e.id}:${dayIso(e)}`))
-    .sort((a, b) => a.at - b.at)[0];
-  if (luck) return { kind: 'luck', m: { title: luck.title }, key: `luck:cal:${luck.id}:${dayIso(luck)}` };
-  const how = list
-    .filter((e) => e.end >= now - 30 * HOUR && e.end <= now - HOUR)
-    .filter((e) => !seen.has(`cal:${e.id}:${dayIso(e)}`))
-    .sort((a, b) => b.end - a.end)[0];
-  if (how) return { kind: 'how', m: { title: how.title }, key: `cal:${how.id}:${dayIso(how)}` };
-  return null;
-}
-
-/** What is coming up, for her AI: yesterday, today, tomorrow, or in 2 to 7 days. At most 5, the earliest first. */
-export function lines(list, now = Date.now()) {
-  const today = dayNum(now);
-  const out = [];
-  const sorted = (Array.isArray(list) ? list : []).filter(Boolean).sort((a, b) => a.at - b.at);
-  for (const m of sorted) {
-    if (sensitive(m.title)) continue;
-    const diff = dayNum(m.at) - today;
-    let when = null;
-    if (diff === -1) when = 'yesterday';
-    else if (diff === 0) when = 'today';
-    else if (diff === 1) when = 'tomorrow';
-    else if (diff >= 2 && diff <= 7) when = `in ${diff} days`;
-    if (!when) continue;
-    out.push({ title: m.title, when });
-    if (out.length >= 5) break;
+function trimAlbum(album) {
+  const out = [...album];
+  while (out.length > MAX_ALBUM) {
+    const i = out.findIndex((e) => e.kind !== 'memory'); // the oldest automatic one goes first; a manual memory never does
+    if (i < 0) break;
+    out.splice(i, 1);
   }
   return out;
+}
+const pruneDone = (done) => {
+  const keys = Object.keys(done);
+  if (keys.length <= MAX_DONE) return done;
+  const out = {};
+  for (const k of keys.slice(keys.length - MAX_DONE)) out[k] = done[k];
+  return out;
+};
+
+/** The book from its stored text (or an object). Bad entries are dropped; caps are kept (12 dates, 200 album entries). */
+export function normalize(raw) {
+  let data = raw;
+  if (typeof raw === 'string') {
+    try { data = JSON.parse(raw); } catch { return makeBook(); }
+  }
+  if (!data || typeof data !== 'object') return makeBook();
+  const book = makeBook();
+  const first = Number(data.first);
+  book.first = Number.isFinite(first) && first > 0 ? first : 0;
+
+  const seenD = new Set();
+  for (const x of Array.isArray(data.dates) ? data.dates : []) {
+    if (!x || typeof x !== 'object') continue;
+    const name = clean(x.name, MAX_NAME);
+    const m = Number(x.m);
+    const d = Number(x.d);
+    const y = yearOrNull(x.y);
+    const id = typeof x.id === 'string' && x.id ? x.id.slice(0, 40) : '';
+    if (!name || !id || seenD.has(id) || !validDate(m, d, y)) continue;
+    seenD.add(id);
+    book.dates.push({ id, name, m, d, ...(y != null ? { y } : {}) });
+    if (book.dates.length >= MAX_DATES) break;
+  }
+
+  const seenA = new Set();
+  for (const x of Array.isArray(data.album) ? data.album : []) {
+    if (!x || typeof x !== 'object' || !KINDS.includes(x.kind)) continue;
+    const title = clean(x.title, MAX_NAME);
+    const ts = Number(x.ts);
+    const id = typeof x.id === 'string' && x.id ? x.id.slice(0, 40) : '';
+    if (!title || !id || seenA.has(id) || !Number.isFinite(ts) || ts <= 0) continue;
+    seenA.add(id);
+    const note = clean(x.note, MAX_NOTE);
+    const y = yearOrNull(x.y);
+    book.album.push({ id, ts, kind: x.kind, title, ...(note ? { note } : {}), ...(y != null && Number.isInteger(y) ? { y } : {}) });
+  }
+  book.album = trimAlbum(book.album);
+
+  const done = {};
+  if (data.done && typeof data.done === 'object') {
+    for (const [k, v] of Object.entries(data.done)) {
+      const n = Number(v);
+      if (k.length <= 80 && Number.isFinite(n)) done[k] = n;
+    }
+  }
+  book.done = pruneDone(done);
+  return book;
+}
+
+/** `first` = the earliest of her own and the host's (ms, when given); with neither, now. */
+export function withFirst(book, now = Date.now(), hostFirst = 0) {
+  const cands = [book?.first, hostFirst].map(Number).filter((v) => Number.isFinite(v) && v > 0);
+  const first = cands.length ? Math.min(...cands) : toMs(now);
+  return { ...book, first };
+}
+
+// ---------- special dates ----------
+/** Adds a special date. error: 'name' (empty), 'day' (not a real day), 'dup' (same name and day), 'full' (12 kept). */
+export function addDate(book, { name, m, d, y } = {}, now = Date.now()) {
+  const nm = clean(name, MAX_NAME);
+  if (!nm) return { book, item: null, error: 'name' };
+  const mm = Number(m);
+  const dd = Number(d);
+  const yy = yearOrNull(y);
+  if (!validDate(mm, dd, yy)) return { book, item: null, error: 'day' };
+  const same = (x) => x.m === mm && x.d === dd && x.name.toLowerCase() === nm.toLowerCase();
+  if (book.dates.some(same)) return { book, item: null, error: 'dup' };
+  if (book.dates.length >= MAX_DATES) return { book, item: null, error: 'full' };
+  const item = { id: newId(now, 'd'), name: nm, m: mm, d: dd, ...(yy != null ? { y: yy } : {}) };
+  return { book: { ...book, dates: [...book.dates, item] }, item, error: null };
+}
+export function removeDate(book, id) {
+  return { ...book, dates: book.dates.filter((x) => x.id !== id) };
+}
+
+// ---------- the album ----------
+/** A memory you wrote. error: 'title' (empty), 'full' (200 manual or automatic entries and none is automatic). */
+export function addMemory(book, { title, note } = {}, now = Date.now()) {
+  const t = clean(title, MAX_NAME);
+  if (!t) return { book, item: null, error: 'title' };
+  const n = clean(note, MAX_NOTE);
+  if (book.album.length >= MAX_ALBUM && !book.album.some((e) => e.kind !== 'memory')) return { book, item: null, error: 'full' };
+  const item = { id: newId(now, 'm'), ts: toMs(now), kind: 'memory', title: t, ...(n ? { note: n } : {}) };
+  return { book: { ...book, album: trimAlbum([...book.album, item]) }, item, error: null };
+}
+export function removeAlbum(book, id) {
+  return { ...book, album: book.album.filter((e) => e.id !== id) };
+}
+/** The value kept in `done`: a day number for milestones and heads-ups, else the year. */
+const doneValue = (key, now) => (key.startsWith('milestone-') || key.startsWith('soon:') ? dayNum(now) : civil(now).y);
+export function markDone(book, item, now = Date.now()) {
+  if (!item?.key) return book;
+  return { ...book, done: pruneDone({ ...book.done, [item.key]: doneValue(item.key, now) }) };
+}
+/** An automatic album entry (birthday, anniversary, milestone, special date), once per key. */
+export function addAuto(book, { kind, title, key, now = Date.now() } = {}) {
+  if (!key || !AUTO_KINDS.includes(kind) || book.done[key] !== undefined) return book;
+  const t = clean(title, MAX_NAME);
+  if (!t) return book;
+  const entry = { id: newId(now, 'a'), ts: toMs(now), kind, title: t };
+  return markDone({ ...book, album: trimAlbum([...book.album, entry]) }, { key }, now);
+}
+/** Newest first. */
+export function albumSorted(book) {
+  return [...(book?.album || [])].sort((a, b) => b.ts - a.ts);
+}
+
+// ---------- days together ----------
+/** How many days she has been with you, the first day counting as 1 (0 when unknown). */
+export function daysTogether(book, now = Date.now()) {
+  if (!book?.first) return 0;
+  return Math.max(0, dayNum(now) - ordinal(civil(book.first)) + 1);
+}
+
+/** Everything that falls on the civil day c (anniversary, special dates, milestones), before the done check. */
+function occurrences(book, c, { milestones = true } = {}) {
+  const out = [];
+  if (book.first) {
+    const f = civil(book.first);
+    if (onDay(f.m, f.d, c) && c.y - f.y >= 1) out.push({ kind: 'anniv', key: `anniv-${c.y}`, m: f.m, d: f.d, n: c.y - f.y });
+  }
+  for (const x of book.dates) {
+    if (!onDay(x.m, x.d, c)) continue;
+    const years = x.y && c.y - x.y >= 1 ? c.y - x.y : null;
+    out.push({ kind: 'date', key: `date-${x.id}-${c.y}`, id: x.id, name: x.name, m: x.m, d: x.d, years, n: years });
+  }
+  if (milestones && book.first) {
+    const days = ordinal(c) - ordinal(civil(book.first)) + 1;
+    if (MILESTONES.includes(days)) out.push({ kind: 'milestone', key: `milestone-${days}`, n: days });
+  }
+  return out;
+}
+const isDone = (book, key) => book.done[key] !== undefined;
+const order = { anniv: 0, date: 1, milestone: 2 };
+
+/** What to celebrate today, not yet celebrated: the anniversary, special dates, then a milestone. At most these, no duplicates. */
+export function dueToday(book, now = Date.now()) {
+  return occurrences(book, civil(now))
+    .filter((i) => !isDone(book, i.key))
+    .sort((a, b) => order[a.kind] - order[b.kind]);
+}
+
+/** Tomorrow's special dates and anniversary, for one gentle heads-up (keys 'soon:…'). */
+export function dueTomorrow(book, now = Date.now()) {
+  return occurrences(book, plusDays(civil(now), 1), { milestones: false })
+    .map((i) => ({ ...i, soon: true, key: `soon:${i.key}` }))
+    .filter((i) => !isDone(book, i.key))
+    .sort((a, b) => order[a.kind] - order[b.kind]);
+}
+
+/** The next 60 days: anniversary, special dates and milestones, soonest first. */
+export function nextUp(book, now = Date.now(), limit = 5) {
+  const out = [];
+  for (let k = 0; k <= 60; k++) {
+    const c = plusDays(civil(now), k);
+    for (const i of occurrences(book, c)) {
+      if (isDone(book, i.key)) continue;
+      out.push({ ...i, inDays: k, m: c.m, d: c.d });
+    }
+  }
+  return out.sort((a, b) => a.inDays - b.inDays || order[a.kind] - order[b.kind]).slice(0, Math.max(0, limit));
 }

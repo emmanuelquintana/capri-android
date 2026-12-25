@@ -249,6 +249,11 @@ function extraAskInner(text, lang) {
     const habit = window.dev?.habits?.ask(said);
     if (habit) return habit;
   }
+  // (1.18) «guarda este momento», «apunta una fecha especial», «mi álbum», «¿cuándo es nuestro aniversario?» (moments.js, private)
+  if (words <= 30) {
+    const moment = window.dev?.moments?.ask(said);
+    if (moment) return moment;
+  }
   // (1.10.0) "Capri, divídete" / "júntense": two of her, or one again (twin.js)
   const twin = window.dev?.twin;
   if (twin && words <= 8 && SPLIT_ASK.test(said)) {

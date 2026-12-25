@@ -134,7 +134,7 @@ class HostBridge(private val service: CapriService) {
         "control:settings" -> runCatching {
             service.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess
-        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "places" || it == "habits" || it == "lists" || it == "bills" || it == "calendar") PageActivity.open(service, it) }
+        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "places" || it == "habits" || it == "moments" || it == "lists" || it == "bills" || it == "calendar") PageActivity.open(service, it) }
         // (1.11.0) her sleep mode (Sleep.kt): "Capri, modo sueño / despiértame a las 7", and its state
         // (1.17 audit) whether Android lets her ring a reminder on the exact minute («Alarmas y recordatorios»), and the screen to turn it on
         "alarm:exact" -> Sleep.exact(service)

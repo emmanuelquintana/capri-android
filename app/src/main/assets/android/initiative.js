@@ -11,7 +11,7 @@
 import { call } from './native.js';
 import * as K from './initiative-core.js';
 import { lockedLine } from './lock.js'; // (1.17) the app lock
-import * as M from './moments-core.js'; // (1.18) plans you mention in chat: luck the day of, how it went after
+import * as M from './plans-core.js'; // (1.18) plans you mention in chat: luck the day of, how it went after
 import { readBook } from './calendar-core.js';
 
 const HOUR = 3600 * 1000;
@@ -60,7 +60,7 @@ export function initiative({ cfg, setConfig, lang, readMemory, saveMemory, soonL
     });
   };
 
-  // (1.18) the plans you mentioned (moments.js) and the events of your own agenda; never throws
+  // (1.18) the plans you mentioned (plans.js) and the events of your own agenda; never throws
   const soon = () => {
     try {
       const list = soonList();
