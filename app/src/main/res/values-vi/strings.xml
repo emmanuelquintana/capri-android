@@ -1476,4 +1476,13 @@
     <string name="chat_call_starting">Đang bật Capri cho cuộc gọi…</string>
     <string name="chat_hide_title">Không có Capri trong chat</string>
     <string name="chat_hide_how">Khi bạn dùng chat, cô ấy không hiện trên màn hình (không ngồi cạnh ô nhập, không toàn màn hình). Cô ấy vẫn trả lời bằng chữ, và bằng giọng nói nếu đã bật. Ngoài chat mọi thứ vẫn như cũ.</string>
+    <!-- (1.18) «Reportar con un toque» -->
+    <string name="quick_report_button">Báo lỗi bằng một chạm</string>
+    <string name="quick_report_title">Báo cáo cho Emma</string>
+    <string name="quick_report_includes">Trong báo cáo sẽ có:\n• Capri %1$s\n• Điện thoại %2$s, Android %3$s\n• Bộ nhớ: %4$s\n• Tai của mình: %5$s\n• Những dòng cuối trong nhật ký của Capri:\n%6$s</string>
+    <string name="quick_report_excludes">Không có đoạn chat, khóa, tên và email của bạn.</string>
+    <string name="quick_report_send">Gửi</string>
+    <string name="quick_report_sending">Đang gửi…</string>
+    <string name="quick_report_ears_on">đang bật</string>
+    <string name="quick_report_ears_off">đang tắt</string>
 </resources>

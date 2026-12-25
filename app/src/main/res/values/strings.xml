@@ -1502,4 +1502,13 @@
     <string name="chat_call_starting">Starting Capri for the call…</string>
     <string name="chat_hide_title">No Capri in the chat</string>
     <string name="chat_hide_how">While you use the chat she doesn\'t appear on screen (not sitting by the text box, not full screen). She still answers in writing, and out loud if her voice is on. Everywhere else she\'s as ever.</string>
+    <!-- (1.18) «Reportar con un toque» -->
+    <string name="quick_report_button">Report with one tap</string>
+    <string name="quick_report_title">Report for Emma</string>
+    <string name="quick_report_includes">What goes in the report:\n• Capri %1$s\n• Phone %2$s, Android %3$s\n• Memory: %4$s\n• My ears: %5$s\n• Last lines of Capri’s log:\n%6$s</string>
+    <string name="quick_report_excludes">It doesn’t include your chats, your keys, your name or your e-mail.</string>
+    <string name="quick_report_send">Send</string>
+    <string name="quick_report_sending">Sending…</string>
+    <string name="quick_report_ears_on">on</string>
+    <string name="quick_report_ears_off">off</string>
 </resources>
