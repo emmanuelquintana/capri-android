@@ -12,6 +12,7 @@ const mr = await m('mail-reply-core');
 const ha = await m('habits-words');
 const uc = await m('undo-core'); // (1.17 «Deshacer») «deshacer» / «undo» in the 9 languages
 const lc = await m('lists-core');
+const wg = await m('widgets-core'); // (1.18) «hazme un widget con la hora en rosa»: your own widgets (widgets.js)
 const bl = await m('bills-core');
 const cal = await m('calendar-core');
 const FIXED_NOW = new Date(2026, 11, 23, 10, 0).getTime();
@@ -44,6 +45,7 @@ const DETECT = {
   lists: (t) => lc.parse(t, 'es'),
   agenda: (t) => cal.parse(t, { now: FIXED_NOW, lang: 'es' }),
   undo: (t) => uc.wantsUndo(t),
+  widgets: (t) => wg.parse(t, 'es', { recent: false }), // (1.18) only with the word «widget» (or a widget just made, which a test can't have)
   reminderExtras: (t) => { if (!/^(?:capri[, ]+)?(?:recu[eé]rda|remind|rappelle|lembra|erinnere|ricordami|напомни|nhắc|リマインド)/iu.test(t)) return false; const x = rp.parseExtras(t); return x && (x.rep || x.insist); },
 };
 const who = (t) => Object.keys(DETECT).filter((k) => safe(() => DETECT[k](t)));
@@ -90,6 +92,10 @@ const ONE = [
   ['défais ça', 'undo'], ['défais la dernière action', 'undo'], ['desfazer', 'undo'], ['desfaz isso', 'undo'],
   ['верни как было', 'undo'], ['hoàn tác', 'undo'], ['hoàn tác đi', 'undo'],
   ['元に戻して', 'undo'], ['取り消して', 'undo'], ['rückgängig', 'undo'], ['mach das rückgängig', 'undo'], ['annulla', 'undo'], ['annulla questo', 'undo'],
+  // (1.18) «Widgets a tu medida»: the word «widget» goes to the widgets only
+  ['hazme un widget con la hora y la batería en rosa', 'widgets'], ['crea un widget de la fecha', 'widgets'], ['quiero un widget', 'widgets'],
+  ['make me a widget with the clock in pink', 'widgets'],
+  ['abre mis widgets', 'widgets'], ['pon el widget en mi pantalla', 'widgets'], ['muéstrame mis widgets', 'widgets'],
   ['I put the passport in the drawer', 'places'], ['borra la rutina modo estudio', 'routineManage'], ['guardé el recibo', 'receipt'],
 ];
 for (const [said, only] of ONE) {
@@ -97,6 +103,12 @@ for (const [said, only] of ONE) {
 }
 // (1.17 «Deshacer») known overlap, reported and not fixed here: calendar-core (agenda) also reads these bare cancel words as «cancel».
 // In the app «deshacer» is answered first (asks.js: the undo comes before the agenda), so the undo wins; the parser is unchanged.
+// (1.18) calendar-core ignores sentences that name a widget (NOT_AGENDA), so a bare «borra»/«elimina» there is not the agenda's.
+// asks.js answers the widgets first (before the agenda), and listen.js/chat.js ask widgets.asked before anything else, so the widget wins.
+const WIDGET_OVERLAP = [['borra mi widget Mi día', 'widgets'], ['elimina el widget Cumple', 'widgets']];
+for (const [said, only] of WIDGET_OVERLAP) {
+  test(`«${said}» → ${only}`, () => assert.deepEqual(who(said), [only]));
+}
 const UNDO_OVERLAP = [['annule ça', 'undo'], ['annule la dernière action', 'undo'], ['annuler ça', 'undo'], ['отмени', 'undo'], ['отмени последнее', 'undo']];
 for (const [said, only] of UNDO_OVERLAP) {
   test(`«${said}» → ${only} (solapa con la agenda: «cancela»; ver comentario)`, { todo: 'agenda also claims this bare cancel word' }, () => assert.deepEqual(who(said), [only]));
@@ -105,7 +117,8 @@ for (const [said, only] of UNDO_OVERLAP) {
 // ordinary commands never go to any of the 1.17 features
 const NONE = ['pon dulce soledad', 'qué hora es', 'llama a mamá', 'pon una alarma a las 7', 'apaga las luces', 'abre spotify', 'qué clima hace', 'dame las noticias',
   'sube el volumen', 'pausa', 'hola capri', 'cuéntame un chiste', 'what time is it', 'call mom', 'turn off the lights', 'play bohemian rhapsody', 'ya lo hice', 'listo',
-  'recuérdame comprar leche', 'pon música en la lista de reproducción', 'apunta 120 en comida', 'me falta tiempo', 'quita la alarma', 'agrega una alarma a las 7', 'borra mi memoria de ayer', 'agrega dentista el jueves', 'agrega correr a mis hábitos']; // (they go to her AI, never to a list)
+  'recuérdame comprar leche', 'pon música en la lista de reproducción', 'apunta 120 en comida', 'me falta tiempo', 'quita la alarma', 'agrega una alarma a las 7', 'borra mi memoria de ayer', 'agrega dentista el jueves', 'agrega correr a mis hábitos',
+  'ponle rosa', 'sí', 'no', 'pon música en la pantalla', 'pon la hora en la pantalla', 'quítale la batería']; // (they go to her AI, never to a list)
 for (const said of NONE) {
   test(`«${said}» no es de ninguna función nueva`, () => assert.deepEqual(who(said), []));
 }

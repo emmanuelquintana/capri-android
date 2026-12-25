@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- (1.18) Widgets a tu medida (CustomWidgets.kt, WidgetPickActivity.kt) and Mi Capri › Mis widgets -->
+    <string name="widget_custom_s_label">Widget su misura · piccolo</string>
+    <string name="widget_custom_m_label">Widget su misura · medio</string>
+    <string name="widget_custom_l_label">Widget su misura · grande</string>
+    <string name="widget_custom_desc">Un widget a tuo gusto: lo descrivi a Capri e lei lo costruisce.</string>
+    <string name="widget_custom_empty">Dì a Capri: fammi un widget…</string>
+    <string name="widget_custom_deleted">Design eliminato, tocca per sceglierne un altro</string>
+    <string name="widget_custom_pick">Scegli un design</string>
+    <string name="widgets_title">I miei widget</string>
+    <string name="p_widgets_how">Descrivili a Capri e lei li costruisce</string>
+</resources>
