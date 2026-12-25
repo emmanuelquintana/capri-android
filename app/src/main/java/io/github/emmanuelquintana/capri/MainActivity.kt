@@ -2055,6 +2055,7 @@ class MainActivity : Activity() {
             addView(entry("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how) { PageActivity.open(this@MainActivity, "bills") }, ui.block(10)) // (1.17.0) fixed payments and budgets
             addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks
             addView(entry("spark", Hud.GREEN, R.string.routines_title, R.string.p_routines_how) { PageActivity.open(this@MainActivity, "routines") }, ui.block(10)) // (1.17.0) your own routines by name
+            addView(entry("spark", Hud.GREEN, R.string.automations_title, R.string.p_automations_how) { PageActivity.open(this@MainActivity, "automations") }, ui.block(10)) // (1.18.0) «cuando X, haz Y»
             addView(ui.label(getString(R.string.you_g_things)), ui.block(6))
             addView(entry("eye", Hud.CYAN, R.string.places_title, R.string.p_places_how) { PageActivity.open(this@MainActivity, "places") }, ui.block(10)) // (1.17.0) where you left things
             addView(entry("spark", Hud.MANE, R.string.neuro_title, R.string.p_neuro_how) { openSub(neuroPage) }, ui.block(10))

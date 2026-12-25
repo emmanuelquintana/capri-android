@@ -233,6 +233,11 @@ function extraAskInner(text, lang) {
   if (slow) return slow;
   const doc = docAsk(said, lang);
   if (doc) return doc;
+  // (1.18.0, Emma: «automatizaciones con tu voz») «cuando conecte los audífonos, pon mi música»: a rule (automations.js), before routines
+  if (words <= 40) {
+    const auto = window.dev?.automations?.ask(said);
+    if (auto) return auto;
+  }
   // (1.17.0) your own routines by name: "crea la rutina modo estudio: …", "modo estudio", "mis rutinas", "para" (routines.js)
   if (words <= 40) {
     const routine = window.dev?.routines?.ask(said);

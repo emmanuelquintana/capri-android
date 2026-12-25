@@ -89,6 +89,14 @@ export function routines({ lang, run, knows, openPage }) {
     return store(made.name, made.steps);
   }
 
+  /** Starts a routine's steps one after another (only when nothing runs). Used by ask() and by the automations (1.18.0). */
+  function startJob(r) {
+    const job = { r, i: 0, fails: [], ok: new Set(), stop: false };
+    running = job;
+    go(job);
+    return job;
+  }
+
   function answerPending(text) {
     const T = t();
     const p = pending;
@@ -114,6 +122,22 @@ export function routines({ lang, run, knows, openPage }) {
 
   return {
     get running() { return running ? running.r.name : null; },
+    /** (1.18.0) An automation runs the routine with this name (nameKey): true when started, false when none, empty or busy. */
+    runByKey(key) {
+      if (running) return false;
+      const found = loadRoutines().find((r) => nameKey(r.name) === key);
+      if (!found || !found.steps.length) return false;
+      startJob(found);
+      return true;
+    },
+    /** (1.18.0) An automation's own steps, run like a routine named label: true when started, false when busy or no steps. */
+    runSteps(steps, label) {
+      if (running) return false;
+      const clean = (Array.isArray(steps) ? steps : []).map((s) => String(s).trim()).filter(Boolean).slice(0, MAX_STEPS);
+      if (!clean.length) return false;
+      startJob({ id: 'auto', name: String(label || '').slice(0, MAX_NAME), steps: clean, at: Date.now() });
+      return true;
+    },
     /** What she does for this, or null: { line, face }. Called first by asks.js (voice and chat). */
     ask(said) {
       if (inStep) return null;
@@ -166,9 +190,7 @@ export function routines({ lang, run, knows, openPage }) {
       if (found) {
         if (running) return { line: fill(T.busy, { name: running.r.name }), face: 'aside' };
         if (!found.steps.length) return { line: fill(T.noSteps, { name: found.name }), face: 'aside' };
-        const job = { r: found, i: 0, fails: [], ok: new Set(), stop: false };
-        running = job;
-        go(job);
+        startJob(found);
         return { line: fill(T.run, { name: found.name, n: found.steps.length }), face: 'smug' };
       }
       return null;
