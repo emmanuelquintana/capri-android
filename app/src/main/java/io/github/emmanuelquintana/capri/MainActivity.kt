@@ -669,6 +669,20 @@ class MainActivity : Activity() {
         intent?.getStringExtra("guide")?.let { g -> root.postDelayed({ if (!isFinishing) guideTour(g) }, 600) }
         // (Weekly.kt) the Sunday note's tap: Funciones, «Tu semana» open
         if (intent?.getBooleanExtra(EXTRA_WEEKLY, false) == true) root.postDelayed({ if (!isFinishing) openWeekly() }, 400)
+        // (1.18) «Reportar con un toque» from a failed answer or the ears (HostBridge report:quick)
+        quickReportAsked(intent)
+        // (1.18) the app closed unexpectedly since last time: asked once per crash, once the screen is quiet (no other popup has the focus)
+        root.postDelayed({ if (!isFinishing && !wantsUpdate && window.decorView.hasWindowFocus()) QuickReport.askCrash(this) }, 9000)
+    }
+
+    /** (1.18) The report dialog, opened from the page's «Reportar con un toque» (QuickReport.open): once per intent. */
+    private fun quickReportAsked(intent: Intent?) {
+        val i = intent ?: return
+        val kind = i.getStringExtra(QuickReport.EXTRA_KIND) ?: return
+        val code = i.getStringExtra(QuickReport.EXTRA_CODE).orEmpty()
+        i.removeExtra(QuickReport.EXTRA_KIND)
+        i.removeExtra(QuickReport.EXTRA_CODE)
+        window.decorView.postDelayed({ if (!isFinishing) QuickReport.show(this, kind, code) }, 500)
     }
 
     /** Spotify's or TIDAL's page sent you back here with its code: hand it on (the tab then shows it connecting). */
@@ -1185,6 +1199,7 @@ class MainActivity : Activity() {
         } else tabAsked(intent)?.let { if (::ui.isInitialized) show(it) }
         if (::ui.isInitialized) intent.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page) } }
         if (::ui.isInitialized && intent.getBooleanExtra(EXTRA_WEEKLY, false)) openWeekly() // (Weekly.kt) the Sunday note's tap
+        quickReportAsked(intent) // (1.18) «Reportar con un toque» while the app was already open
     }
 
     private fun toggleVoice() {
@@ -6383,6 +6398,8 @@ class MainActivity : Activity() {
     private fun reportCard() = ui.card(Hud.RED).apply {
         addView(ui.label(getString(R.string.settings_report), Hud.RED))
         addView(ui.text(getString(R.string.settings_report_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        // (1.18) one tap: QuickReport's popup shows exactly what goes, and sends it only when you press Enviar
+        addView(ui.button(getString(R.string.quick_report_button) + " ›", Ui.Kind.GREEN) { QuickReport.show(this@MainActivity, "manual") }, ui.block(10))
         val field = ui.field(getString(R.string.settings_report_hint)).apply {
             filters = arrayOf(android.text.InputFilter.LengthFilter(Report.MAX_TEXT))
             minLines = 3

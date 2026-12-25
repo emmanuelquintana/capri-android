@@ -187,6 +187,12 @@ class HostBridge(private val service: CapriService) {
         "doctor:fish" -> Doctor.fish(service) // (1.17.0) «prueba mi configuración»: your Fish key tried with one word
         "selftest:result" -> Doctor.deliver(obj(args)).let { true }
         "doctor:fix" -> Doctor.fix(service, obj(args).optString("id"))
+        // (1.18) «Reportar con un toque» after a failed answer or an ears problem: the report dialog opens in MainActivity
+        "report:quick" -> {
+            val a = obj(args)
+            QuickReport.open(service, a.optString("kind"), a.optString("code"))
+            true
+        }
 
         // her window
         "overlay:ready" -> { service.overlay?.ready(); service.onPageReady() }

@@ -1480,4 +1480,13 @@
     <string name="chat_call_starting">Capri wird für den Anruf gestartet…</string>
     <string name="chat_hide_title">Keine Capri im Chat</string>
     <string name="chat_hide_how">Solange du den Chat benutzt, erscheint sie nicht auf dem Bildschirm (weder neben dem Textfeld sitzend noch im Vollbild). Sie antwortet schriftlich und, wenn ihre Stimme an ist, auch laut. Außerhalb des Chats bleibt alles wie gewohnt.</string>
+    <!-- (1.18) «Reportar con un toque» -->
+    <string name="quick_report_button">Mit einem Tipp melden</string>
+    <string name="quick_report_title">Bericht für Emma</string>
+    <string name="quick_report_includes">Das kommt in den Bericht:\n• Capri %1$s\n• Telefon %2$s, Android %3$s\n• Speicher: %4$s\n• Meine Ohren: %5$s\n• Letzte Zeilen von Capris Protokoll:\n%6$s</string>
+    <string name="quick_report_excludes">Er enthält nicht deine Chats, deine Schlüssel, deinen Namen oder deine E-Mail.</string>
+    <string name="quick_report_send">Senden</string>
+    <string name="quick_report_sending">Wird gesendet…</string>
+    <string name="quick_report_ears_on">an</string>
+    <string name="quick_report_ears_off">aus</string>
 </resources>
