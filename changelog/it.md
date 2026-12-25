@@ -11,6 +11,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Capri ricorda i tuoi piani:** dille «domani ho un esame alle 9» e quel giorno ti augura buona fortuna, poi ti chiede com’è andata. Si spegne con la memoria lunga nelle Impostazioni.
 - **Widget su misura:** descrivi il widget che vuoi («ora grande in rosa con la batteria») e Capri lo crea per la tua schermata Home.
 - **Capri sul tuo orologio:** con qualsiasi orologio abbinato, Capri ti avvisa al polso e puoi risponderle da lì. Si attiva in Impostazioni › Avanzate › Orologio.
+- **Modalità auto:** scegli il Bluetooth della tua auto in Impostazioni › Notifiche. Quando ti connetti, Capri legge i nuovi messaggi e ti ascolta senza che tu dica «Ehi Capri»; rispondi a voce («dille che sto arrivando») e viene inviato solo quando dici «sì».
 
 ## 1.17.1
 

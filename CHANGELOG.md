@@ -12,6 +12,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Capri se acuerda de tus planes:** si le cuentas «mañana tengo examen a las 9», te desea suerte ese día y después te pregunta cómo te fue. Se apaga con la memoria larga en Ajustes.
 - **Widgets a tu medida:** descríbele el widget que quieres («la hora grande en rosa con la batería») y Capri lo arma para tu pantalla de inicio.
 - **Capri en tu reloj:** con cualquier reloj emparejado, Capri te avisa en la muñeca y puedes contestarle desde ahí. Se activa en Ajustes › Avanzado › Reloj.
+- **Modo coche:** elige el Bluetooth de tu coche en Ajustes › Notificaciones. Al conectarte, Capri te lee los mensajes nuevos y te escucha sin que digas «Oye Capri»; contestas hablando («dile que ya voy») y solo se envía cuando tú dices «sí».
 
 ## 1.17.1
 

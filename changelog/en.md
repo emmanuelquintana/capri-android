@@ -11,6 +11,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Capri remembers your plans:** tell her “tomorrow I have an exam at 9” and she wishes you luck that day, then asks how it went. It turns off with the long memory in Settings.
 - **Widgets made for you:** describe the widget you want (“big clock in pink with the battery”) and Capri builds it for your home screen.
 - **Capri on your watch:** with any paired watch, Capri alerts you on your wrist and you can answer her from there. Turn it on in Settings › Advanced › Watch.
+- **Car mode:** pick your car’s Bluetooth in Settings › Notifications. When you connect, Capri reads your new messages and listens without you saying “Hey Capri”; you answer by voice (“tell her I’m on my way”) and it only sends when you say “yes”.
 
 ## 1.17.1
 

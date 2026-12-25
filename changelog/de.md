@@ -11,6 +11,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Capri merkt sich deine Pläne:** Sag ihr „morgen habe ich um 9 eine Prüfung“, und sie wünscht dir an dem Tag Glück und fragt danach, wie es lief. Wird mit dem Langzeitgedächtnis in den Einstellungen abgeschaltet.
 - **Widgets nach Maß:** Beschreibe das gewünschte Widget („große Uhr in Pink mit Akku“), und Capri baut es für deinen Startbildschirm.
 - **Capri auf deiner Uhr:** Mit jeder gekoppelten Uhr meldet sich Capri am Handgelenk und du kannst von dort antworten. Einschalten unter Einstellungen › Erweitert › Uhr.
+- **Automodus:** Wähle in Einstellungen › Benachrichtigungen das Bluetooth deines Autos. Sobald du verbunden bist, liest Capri neue Nachrichten vor und hört zu, ohne dass du „Hey Capri“ sagst; du antwortest per Sprache („sag ihr, ich bin gleich da“) und gesendet wird erst, wenn du „ja“ sagst.
 
 ## 1.17.1
 

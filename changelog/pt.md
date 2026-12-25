@@ -11,6 +11,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **A Capri lembra dos seus planos:** conte «amanhã tenho prova às 9» e ela te deseja sorte nesse dia e depois pergunta como foi. Desliga com a memória longa em Ajustes.
 - **Widgets sob medida:** descreva o widget que você quer («a hora grande em rosa com a bateria») e a Capri o monta para a sua tela inicial.
 - **A Capri no seu relógio:** com qualquer relógio pareado, a Capri avisa no seu pulso e você pode responder de lá. Ative em Ajustes › Avançado › Relógio.
+- **Modo carro:** escolha o Bluetooth do seu carro em Ajustes › Notificações. Ao conectar, a Capri lê as mensagens novas e te escuta sem você dizer «Ei Capri»; você responde falando («diz que já estou indo») e só é enviado quando você disser «sim».
 
 ## 1.17.1
 

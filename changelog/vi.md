@@ -11,6 +11,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Capri nhớ kế hoạch của bạn:** hãy nói «mai tôi có bài thi lúc 9 giờ», cô ấy sẽ chúc bạn may mắn vào ngày đó rồi hỏi bạn làm bài thế nào. Tắt cùng với trí nhớ dài trong Cài đặt.
 - **Widget theo ý bạn:** hãy mô tả widget bạn muốn («đồng hồ lớn màu hồng kèm pin») và Capri sẽ tạo nó cho màn hình chính của bạn.
 - **Capri trên đồng hồ của bạn:** với bất kỳ đồng hồ nào đã ghép đôi, Capri báo ngay trên cổ tay và bạn có thể trả lời từ đó. Bật trong Cài đặt › Nâng cao › Đồng hồ.
+- **Chế độ xe hơi:** chọn Bluetooth của xe trong Cài đặt › Thông báo. Khi kết nối, Capri đọc tin nhắn mới và lắng nghe mà bạn không cần nói «Này Capri»; bạn trả lời bằng giọng nói («nhắn là tôi đang đến») và chỉ gửi khi bạn nói «có».
 
 ## 1.17.1
 
