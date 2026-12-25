@@ -404,6 +404,7 @@ class MainActivity : Activity() {
         }
         UpdateJob.schedule(this)
         Agenda.plan(this)
+        Threads.make { WatchTalk.refresh(applicationContext) }.start() // (1.18) her ongoing «Habla con Capri» for the watch, if you turned it on
         Weekly.plan(this) // (Weekly.kt) the Sunday note's alarm, set again
         wantsUpdate = intent?.getBooleanExtra(EXTRA_UPDATE, false) == true
         wantsBell = intent?.getBooleanExtra(EXTRA_BELL, false) == true
@@ -459,6 +460,7 @@ class MainActivity : Activity() {
         groups += Group("news", "globe", Hud.YELLOW, R.string.g_news, R.string.g_news_how, foldAll(newsPrefsPage())) // (1.16.0) the topics and sources of her news
         groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, foldAll(phonePage()))
         groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, foldAll(homePage())) // (1.14.0) Home Assistant: her house, by voice
+        groups += Group("watch", "bell", Hud.CYAN, R.string.g_watch, R.string.g_watch_short, foldAll(watchPage())) // (1.18) her notifications and a chat from any paired watch (WatchTalk.kt)
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, foldAll(reportPage()))
         groups += Group("guides", "spark", Hud.CYAN, R.string.guides_row, R.string.guides_row_how, guidesPage()) // (1.17) Ayuda: the setup guides, started by a tap only
         music = MusicTab(this)
@@ -1064,6 +1066,8 @@ class MainActivity : Activity() {
             wantVoice = false
             wantChat = false
         }
+        // (1.18) the notification permission just allowed from Ajustes › Reloj: her notification for the watch goes up
+        if (requestCode == WatchTalk.ASK) Threads.make { WatchTalk.refresh(applicationContext) }.start()
         // your calendar just allowed from «Tú»: her reminders from it go on with it
         if (requestCode == Permissions.CALENDAR) {
             Agenda.setCalendar(this, Agenda.calendarAllowed(this))
@@ -6277,6 +6281,29 @@ class MainActivity : Activity() {
             addView(ui.label(getString(R.string.home_say_title)))
             addView(ui.text(getString(R.string.home_say), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.2f) }, ui.block(6))
         }, ui.block(16))
+    }
+
+    // (1.18, Emma: «que funcione con cualquier reloj») Capri en tu reloj: her notifications and a chat from any watch paired
+    // to the phone, off until you turn it on (WatchTalk.kt)
+    private fun watchPage() = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.g_watch)))
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = ui.dpi(48)
+                addView(ui.text(getString(R.string.watch_switch), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(switchRow(true, false, { WatchTalk.enabled(this@MainActivity) }) { on ->
+                    WatchTalk.setEnabled(this@MainActivity, on)
+                    if (on && Build.VERSION.SDK_INT >= 33) Permissions.ask(this@MainActivity, android.Manifest.permission.POST_NOTIFICATIONS, WatchTalk.ASK)
+                }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            })
+            addView(ui.text(getString(R.string.watch_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            addView(ui.button(getString(R.string.watch_test_btn) + " ▶", Ui.Kind.LINE) {
+                Threads.make { WatchTalk.test(this@MainActivity.applicationContext) }.start()
+                Toast.makeText(this@MainActivity, R.string.watch_test_ok, Toast.LENGTH_LONG).show()
+            }, ui.block(10))
+        }, ui.block(8))
     }
 
     private fun phonePage() = page {

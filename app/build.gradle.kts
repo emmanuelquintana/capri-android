@@ -150,4 +150,6 @@ dependencies {
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     // (1.17.0) «foto del ticket» (Receipt.kt): the text reader of Google Play services (unbundled: the model is not in the app)
     implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
+    // (1.18, layer 2) the watch app (module :wear) talks to the phone over the Data Layer (WearBridge.kt)
+    implementation("com.google.android.gms:play-services-wearable:18.2.0")
 }

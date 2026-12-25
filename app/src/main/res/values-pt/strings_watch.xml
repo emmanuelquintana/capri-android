@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_watch">Relógio</string>
+    <string name="g_watch_short">Avisos e conversa com a Capri no seu relógio</string>
+    <string name="watch_switch">Avisos e conversa no seu relógio</string>
+    <string name="watch_how">Funciona com qualquer relógio pareado ao celular: o Android espelha as notificações do celular no relógio. O app não precisa estar instalado no relógio. A Capri mantém uma notificação fixa «Fale com a Capri» com botão de resposta: sua resposta vai como notificação, o que você disser vai para o chat da Capri, e a resposta dela volta ao relógio. Com o bloqueio do app ligado, o texto fica oculto na tela bloqueada.</string>
+    <string name="watch_test_btn">Testar</string>
+    <string name="watch_test_ok">Olhe o relógio ou o painel de notificações</string>
+    <string name="watch_channel">Capri no seu relógio</string>
+    <string name="watch_reply_channel">Respostas da Capri no seu relógio</string>
+    <string name="watch_title">Fale com a Capri</string>
+    <string name="watch_text">Responda a ela pelo relógio</string>
+    <string name="watch_action">Diga algo à Capri</string>
+    <string name="watch_reply_action">Responder</string>
+    <string name="watch_reply_title">Capri</string>
+    <string name="watch_hidden">A Capri respondeu</string>
+    <string name="watch_test_text">Oi, sou a Capri no seu pulso</string>
+</resources>

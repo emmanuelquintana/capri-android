@@ -847,6 +847,7 @@ object Permissions {
     const val MIC = 2
     const val CONTACTS = 5 // (1.14.0: only if you want to say «llama a mamá»)
     const val CALENDAR = 3 // (1.9.0: only from «Tú», if you want her to read your calendar)
+    const val WATCH = 6 // (1.18: only from Ajustes › Reloj, for her notifications on your watch)
 
     /** Its card (tag, title, why, and a GRANT plate or a mark) and how to redraw it. */
     fun row(a: Activity, ui: Ui, p: Perm, softened: Boolean = false): Pair<View, () -> Unit> {
