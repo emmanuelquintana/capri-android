@@ -62,6 +62,8 @@ struct ChatView: View {
             }
             if call.on {
                 callPill
+            } else if ears.followUpOpen {
+                followUpPill
             }
             inputBar
         }
@@ -234,6 +236,23 @@ struct ChatView: View {
     }
 
     /// (1.18) «En llamada 02:13» y «Colgar», mientras la llamada está puesta (la pastilla de Android).
+    /// (1.18, conversación seguida) «Te sigo escuchando»: mientras la ventana está abierta, lo que digas va para ella sin su
+    /// nombre. Solo se ve; no se guarda en el chat. Su look es el de la pastilla de la llamada.
+    private var followUpPill: some View {
+        HStack(spacing: 10) {
+            Circle()
+                .fill(Hud.cyan)
+                .frame(width: 8, height: 8)
+            Text(verbatim: T("Te sigo escuchando"))
+                .font(HudFont.mono(12))
+                .foregroundStyle(Hud.paper)
+            Spacer(minLength: 8)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
+    }
+
     private var callPill: some View {
         HStack(spacing: 10) {
             Circle()

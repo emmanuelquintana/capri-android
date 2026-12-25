@@ -1,6 +1,7 @@
 import CapriCore
 import Foundation
 import SwiftUI
+import UIKit
 
 /// Manda sobre el oído neuronal en iPhone: el ajuste (encendido o no), la bajada de los modelos, la oferta del
 /// arranque y el motor mientras el chat está al frente. Los modelos nunca vienen en la app: se bajan si el usuario quiere.
@@ -19,6 +20,10 @@ final class EarsController: ObservableObject {
     @Published private(set) var revision = 0
     /// (1.18, modo llamada) Lo que digas se atiende sin su nombre, tras hablar ella. Se apaga solo a los 3 min sin voz.
     @Published private(set) var conversation = false
+    /// (1.18, conversación seguida) La ventana está abierta: lo que digas sin su nombre va para ella (ChatView muestra «Te sigo escuchando»).
+    @Published private(set) var followUpOpen = false
+    /// (1.18, interrumpirla) Aviso del ajuste cuando el teléfono no puede cancelar su propia voz y se apaga solo. Nil = nada que decir.
+    @Published private(set) var bargeInNote: String?
     /// (1.17) La red cuesta (datos del celular): se pregunta antes de bajar los modelos (RootView muestra el aviso).
     @Published var confirmCellular = false
     /// La bajada en curso la pidió «Activar»: dice sus frases (setup.s4 al empezar, s5 al terminar, s6 si falla).
@@ -44,6 +49,19 @@ final class EarsController: ObservableObject {
     private static let conversationIdleNanos: UInt64 = 180_000_000_000
     /// (1.18) Avisa a CallModeController cuando el modo conversación se apaga solo (silencio, chat cerrado o error del oído).
     var onConversationEnded: (() -> Void)?
+    /// (1.18, conversación seguida) La ventana que sigue a su respuesta hablada (se cierra sola o con la petición).
+    private var followUpTask: Task<Void, Never>?
+    /// Cuándo se tomó la última petición tuya en voz: su respuesta hablada puede abrir la ventana (2 min como mucho).
+    private var askedByVoiceAt = Date.distantPast
+    /// La respuesta que está sonando se pidió en voz, y su tipo («answer» u otra frase suya).
+    private var sayHeardByVoice = false
+    private var sayKind = ""
+    /// Lo que dice ahora (para que no se oiga a sí misma, y para el signo «?»).
+    private var spokenText = ""
+    /// (1.18, interrumpirla) Ella está hablando ahora (lo dice VoiceSpeaker), y el oído escucha frases de parar.
+    private var herSpeaking = false
+    private var herStartedAt = Date.distantPast
+    private var bargeActive = false
 
     private init() {
         enabled = UserDefaults.standard.bool(forKey: Self.onKey)
@@ -233,7 +251,12 @@ final class EarsController: ObservableObject {
     }
 
     private func applyPause() {
-        engine?.setPaused(chatBusy || Date() < holdUntil)
+        // (1.18) mientras ella habla con «interrumpirla» activo, el oído escucha; si no, no se oye a sí misma (y en la llamada,
+        // la pausa sigue como antes). La espera de 6 s no corta una ventana abierta.
+        let barging = bargeActive && herSpeaking
+        let heldByHer = herSpeaking && !conversation
+        let hold = Date() < holdUntil && !followUpOpen
+        engine?.setPaused(!barging && (chatBusy || heldByHer || hold))
     }
 
     // MARK: - Modo conversación (1.18, modo llamada)
@@ -247,11 +270,17 @@ final class EarsController: ObservableObject {
         }
         if conversation { return true }
         refresh()
-        guard let engine else { return false }
-        engine.setConversation(true)
+        guard engine != nil else { return false }
+        closeFollowUp() // (1.18) en la llamada no hay ventana: lo que digas se atiende siempre
         conversation = true
+        syncConversation()
         armIdle()
         return true
+    }
+
+    /// (1.18) El oído atiende sin su nombre mientras dura el modo conversación (la llamada) o la ventana de conversación seguida.
+    private func syncConversation() {
+        engine?.setConversation(conversation || followUpOpen)
     }
 
     /// Cada voz (la de ella o la tuya) lo mantiene vivo: si nadie habla 3 min, se apaga.
@@ -270,7 +299,7 @@ final class EarsController: ObservableObject {
         conversation = false
         idleTask?.cancel()
         idleTask = nil
-        engine?.setConversation(false)
+        syncConversation()
         onConversationEnded?()
     }
 
@@ -299,8 +328,15 @@ final class EarsController: ObservableObject {
                 guard let self else { return }
                 self.awake = false
                 if self.conversation { self.armIdle() }
-                self.onHeard?(text)
+                // (1.18) la ventana de conversación seguida: una petición sin su nombre, o «gracias» que la cierra en silencio
+                guard let heard = self.throughFollowUp(text) else { return }
+                if !heard.isEmpty { self.askedByVoiceAt = Date() }
+                self.onHeard?(heard)
             }
+        }
+        // (1.18, interrumpirla) lo que se oye mientras ella habla: parar o cambiar de tema (bargeHeard)
+        engine.onBarge = { [weak self] text in
+            Task { @MainActor in self?.bargeHeard(text) }
         }
         engine.onSpeech = { [weak self] in
             Task { @MainActor in
@@ -316,6 +352,8 @@ final class EarsController: ObservableObject {
                 self.lastError = message
                 self.engine = nil
                 self.dropConversation()
+                self.closeFollowUp()
+                self.bargeActive = false
             }
         }
         self.engine = engine
@@ -334,6 +372,8 @@ final class EarsController: ObservableObject {
                     self.defaults.set(false, forKey: Self.loadingKey)
                     self.engine = nil
                     self.dropConversation()
+                    self.closeFollowUp()
+                    self.bargeActive = false
                     self.listening = false
                     self.lastError = error.localizedDescription
                 }
@@ -343,10 +383,140 @@ final class EarsController: ObservableObject {
 
     private func stopEngine() {
         dropConversation()
+        closeFollowUp()
+        bargeActive = false
         engine?.stop()
         engine = nil
         listening = false
         awake = false
+    }
+
+    // MARK: - Conversación seguida y interrumpirla (1.18: FollowUp.swift, BargeIn.swift)
+
+    /// Ajuste «Interrumpirla hablando» (bargeIn). Apagado por defecto en iPhone: hay que probarlo en un teléfono real.
+    private var bargeOn: Bool { AppConfig.shared.flag("bargeIn", false) }
+
+    /// La pantalla encendida, aproximado a «la app está al frente» (con el chat abierto, el oído solo escucha así).
+    private var screenOn: Bool { UIApplication.shared.applicationState == .active }
+
+    /// Lo que se oyó (ya sin su nombre si la ventana está abierta): parar la ventana si llegó una petición, o cerrarla en
+    /// silencio con «gracias»/«nada». Lo que no parece para ella se descarta y la ventana sigue. Devuelve lo que va al chat, o nil.
+    private func throughFollowUp(_ text: String) -> String? {
+        guard followUpOpen, !conversation, !text.isEmpty else { return text }
+        // su nombre: es una orden, como siempre (no pasa por el filtro de la ventana)
+        if text.lowercased().contains("capri") {
+            closeFollowUp()
+            return text
+        }
+        if FollowUp.isDismiss(text) {
+            closeFollowUp()
+            DiagLog.append(level: "I", text: "ears: follow-up closed") // (nunca las palabras)
+            return nil
+        }
+        guard FollowUp.accepts(text, ownSpoken: spokenText) else { return nil }
+        closeFollowUp()
+        return text
+    }
+
+    /// Abre la ventana: lo siguiente que digas, sin su nombre, durante `ms`. Solo si el oído está escuchando.
+    private func openFollowUp(_ ms: Int) {
+        guard engine != nil else { return }
+        followUpTask?.cancel()
+        followUpOpen = true
+        DiagLog.append(level: "I", text: "ears: follow-up window open (\(ms) ms)") // (nunca las palabras)
+        syncConversation()
+        applyPause()
+        followUpTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(ms) * 1_000_000)
+            guard !Task.isCancelled else { return }
+            self?.closeFollowUp()
+        }
+    }
+
+    /// La ventana se cierra: llegó su petición, se acabó el tiempo, o el oído se para (pantalla, chat, llamada).
+    private func closeFollowUp() {
+        followUpTask?.cancel()
+        followUpTask = nil
+        guard followUpOpen else { return }
+        followUpOpen = false
+        syncConversation()
+        applyPause()
+    }
+
+    /// (1.18) VoiceSpeaker avisa de su voz: empieza («VOICE_STARTED»), acaba («VOICE_FINISHED») o se corta (las demás).
+    /// Así sabe si de verdad habló, en vez de inferirlo por el tiempo: la ventana solo sigue a una respuesta hablada.
+    func herVoice(state: String, kind: String, text: String) {
+        switch state {
+        case "VOICE_STARTED":
+            herSpeaking = true
+            herStartedAt = Date()
+            spokenText = text
+            sayKind = kind
+            // una respuesta a una petición hecha en voz hace 2 min como mucho
+            sayHeardByVoice = kind == "answer" && Date().timeIntervalSince(askedByVoiceAt) < 120
+            if kind == "answer" { askedByVoiceAt = .distantPast }
+            if bargeOn && !conversation && listening { startBarge() }
+        case "VOICE_FINISHED":
+            herSpeaking = false
+            endBarge()
+            let byVoice = sayHeardByVoice
+            sayHeardByVoice = false
+            let ms = FollowUp.answerMs(setting: AppConfig.shared.string("followUp"), lastSpoken: spokenText,
+                                       answer: sayKind == "answer", askedByVoice: byVoice,
+                                       live: conversation, screenOn: screenOn, restricted: false)
+            if ms > 0 { openFollowUp(ms) }
+        default:
+            // cortada o con error: no hay ventana
+            herSpeaking = false
+            sayHeardByVoice = false
+            endBarge()
+        }
+        applyPause()
+    }
+
+    /// Mientras ella habla: el oído escucha frases de parar (sin pausa), con la cancelación de eco del micro encendida.
+    private func startBarge() {
+        guard let engine, listening else { return }
+        bargeActive = true
+        engine.setBarge(true) { [weak self] ok in
+            guard let self, !ok else { return }
+            self.bargeUnavailable()
+        }
+    }
+
+    private func endBarge() {
+        guard bargeActive else { return }
+        bargeActive = false
+        engine?.setBarge(false) { _ in }
+    }
+
+    /// El teléfono no puede cancelar su propia voz: «interrumpirla» se apaga y el ajuste lo dice.
+    private func bargeUnavailable() {
+        AppConfig.shared.set("bargeIn", false)
+        bargeInNote = T("Este teléfono no puede cancelar su propia voz, así que «Interrumpirla hablando» se quedó apagado.")
+        endBarge()
+    }
+
+    /// Lo oído mientras ella habla: «para»-estilo la calla; «mejor otra cosa»-estilo la calla y abre la ventana.
+    private func bargeHeard(_ text: String) {
+        guard herSpeaking, bargeActive else { return }
+        let elapsed = Int(Date().timeIntervalSince(herStartedAt) * 1000)
+        let kind = BargeIn.classify(text, spoken: spokenText, elapsedMs: elapsed)
+        if kind == .none { return }
+        let word = kind == .change ? "change" : "stop"
+        DiagLog.append(level: "I", text: "ears: she was interrupted (\(word))") // (nunca las palabras)
+        VoiceHandlers.speaker.stopCurrent()
+        if kind == .change {
+            let ms = FollowUp.changeMs(setting: AppConfig.shared.string("followUp"), lastSpoken: spokenText,
+                                       live: conversation, screenOn: screenOn, restricted: false)
+            if ms > 0 { openFollowUp(ms) }
+        }
+    }
+
+    /// Lo que pone el ajuste «Interrumpirla hablando» (Ajustes › Voz › Sus oídos): quita el aviso de antes.
+    func setBargeIn(_ on: Bool) {
+        bargeInNote = nil
+        AppConfig.shared.set("bargeIn", on)
     }
 
     // MARK: - Oferta del arranque

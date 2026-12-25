@@ -1572,6 +1572,17 @@
 "ru": "Непрерывный разговор (эксперимент)",
 "vi": "Trò chuyện liên tục (thử nghiệm)"
 },
+"Conversación seguida": {
+"de": "Gespräch weiterführen",
+"en": "Follow-up conversation",
+"es": "Conversación seguida",
+"fr": "Conversation suivie",
+"it": "Conversazione continuata",
+"ja": "会話の続き",
+"pt": "Conversa seguida",
+"ru": "Продолжение разговора",
+"vi": "Tiếp tục trò chuyện"
+},
 "Convierte tu voz en texto para escribir en el chat. Si el dispositivo lo permite, el reconocimiento se hace en el propio iPhone.": {
 "de": "Wandelt deine Stimme in Text um, um im Chat zu schreiben. Wenn das Gerät es erlaubt, erfolgt die Erkennung direkt auf dem iPhone.",
 "en": "Turns your voice into text to write in the chat. If the device allows it, recognition happens on the iPhone itself.",
@@ -1692,6 +1703,17 @@
 "pt": "E-mail ou senha incorretos.",
 "ru": "Неверная почта или пароль.",
 "vi": "Sai email hoặc mật khẩu."
+},
+"Corta (5 s)": {
+"de": "Kurz (5 s)",
+"en": "Short (5 s)",
+"es": "Corta (5 s)",
+"fr": "Courte (5 s)",
+"it": "Corta (5 s)",
+"ja": "短い（5秒）",
+"pt": "Curta (5 s)",
+"ru": "Короткое (5 с)",
+"vi": "Ngắn (5 giây)"
 },
 "Crea tu propia Capri": {
 "de": "Erstelle deine eigene Capri",
@@ -2144,6 +2166,17 @@
 "ru": "Если столько времени не выпускать телефон из рук, она предложит дать глазам отдых. Выключенный на пять минут экран считается перерывом.",
 "vi": "Sau ngần ấy thời gian dùng điện thoại liên tục, cô ấy nhắc bạn cho mắt nghỉ. Tắt màn hình năm phút được tính là nghỉ."
 },
+"Después de que te conteste algo que le dijiste en voz alta, sigue escuchando unos segundos, para que digas lo siguiente sin decir su nombre. Decir «gracias» o «nada» lo cierra.": {
+"de": "Nachdem sie auf etwas geantwortet hat, das du laut gesagt hast, hört sie ein paar Sekunden weiter zu, damit du das Nächste ohne ihren Namen sagen kannst. „Danke“ oder „nichts“ beendet das.",
+"en": "After she answers something you said out loud, she keeps listening for a few seconds, so you can say the next thing without her name. Saying thanks or nothing closes it.",
+"es": "Después de que te conteste algo que le dijiste en voz alta, sigue escuchando unos segundos, para que digas lo siguiente sin decir su nombre. Decir «gracias» o «nada» lo cierra.",
+"fr": "Après qu’elle a répondu à ce que vous avez dit à voix haute, elle continue d’écouter quelques secondes, pour que vous disiez la suite sans son nom. «Merci» ou «rien» la ferment.",
+"it": "Dopo che ti ha risposto su qualcosa che hai detto ad alta voce, continua ad ascoltare per qualche secondo, così puoi dire la cosa successiva senza il suo nome. «Grazie» o «niente» la chiudono.",
+"ja": "声に出して頼んだことに彼女が答えた後、数秒間は聞き続けるので、名前を呼ばずに次のことを言えます。「ありがとう」や「なんでもない」で終わります。",
+"pt": "Depois que ela responde ao que você disse em voz alta, continua ouvindo por alguns segundos, para você dizer a próxima coisa sem o nome dela. «Obrigado» ou «nada» fecha.",
+"ru": "После того как она ответит на то, что вы сказали вслух, она ещё несколько секунд слушает, так что следующую фразу можно сказать без её имени. «Спасибо» или «ничего» закрывают это.",
+"vi": "Sau khi cô ấy trả lời điều bạn nói thành tiếng, cô ấy tiếp tục lắng nghe vài giây, để bạn nói câu tiếp theo mà không cần gọi tên. Nói «cảm ơn» hoặc «không có gì» sẽ đóng lại."
+},
 "Después de una charla, Capri apunta lo importante (lo que te gusta, la gente de la que hablas, lo que te pasa) para acordarse la próxima vez. Se queda solo en este teléfono; para apuntarlo le pregunta a su IA una vez por charla.": {
 "de": "Nach einem Chat notiert Capri, was wichtig ist (was du magst, die Leute, von denen du erzählst, was bei dir los ist), damit sie es beim nächsten Mal weiß. Es bleibt nur auf diesem Handy; zum Notieren fragt sie ihre KI einmal pro Chat.",
 "en": "After a chat, Capri notes down what matters (what you like, the people you talk about, what’s going on with you) so she remembers it next time. It stays only on this phone; to note it down she asks her AI once per chat.",
@@ -2550,6 +2583,17 @@
 "pt": "No iPhone, hoje ela fala as frases gravadas, usa a voz da nuvem se você a configurar, ou a voz do celular.",
 "ru": "На iPhone сегодня она произносит свои записанные фразы, говорит голосом из облака, если ты его включил, или голосом телефона.",
 "vi": "Trên iPhone hôm nay, cô ấy nói các câu đã ghi âm, nói bằng giọng đám mây nếu bạn đã cài, hoặc bằng giọng của điện thoại."
+},
+"En iPhone solo funciona con la app abierta y «Oye Capri» encendido. Viene apagado: pruébalo en tu teléfono, porque depende del modelo.": {
+"de": "Auf dem iPhone funktioniert das nur mit geöffneter App und eingeschaltetem „Hey Capri“. Standardmäßig aus: probier es auf deinem Telefon aus, das hängt vom Modell ab.",
+"en": "On iPhone it only works with the app open and “Hey Capri” on. It is off by default: try it on your phone, since it depends on the model.",
+"es": "En iPhone solo funciona con la app abierta y «Oye Capri» encendido. Viene apagado: pruébalo en tu teléfono, porque depende del modelo.",
+"fr": "Sur iPhone, cela ne marche qu’avec l’app ouverte et «Oye Capri» activé. Désactivé par défaut : essayez-le sur votre téléphone, cela dépend du modèle.",
+"it": "Su iPhone funziona solo con l’app aperta e «Oye Capri» acceso. È spento di default: provalo sul tuo telefono, dipende dal modello.",
+"ja": "iPhoneではアプリを開いて「Oye Capri」をオンにしている時だけ働きます。初期値はオフです。機種によって違うので、お使いの電話で試してください。",
+"pt": "No iPhone só funciona com o app aberto e o «Oye Capri» ligado. Vem desligado: teste no seu telefone, porque depende do modelo.",
+"ru": "На iPhone работает, только когда приложение открыто и «Oye Capri» включён. По умолчанию выключено: попробуйте на своём телефоне, это зависит от модели.",
+"vi": "Trên iPhone chỉ hoạt động khi mở ứng dụng và bật «Oye Capri». Mặc định đang tắt: hãy thử trên điện thoại của bạn, vì tùy từng máy."
 },
 "En iPhone y iPad Capri no puede ver ni capturar otras apps, así que «Que vea tu pantalla» y su píldora solo existen en la versión de Android.": {
 "de": "Auf iPhone und iPad kann Capri andere Apps weder sehen noch aufnehmen. Deshalb gibt es „Sieh dir meinen Bildschirm an“ und ihre Pille nur in der Android-Version.",
@@ -3211,6 +3255,17 @@
 "ru": "Этот iPhone помнит ваш секрет, поэтому копия сохраняется сама.",
 "vi": "iPhone này ghi nhớ bí mật của bạn, nên bản sao tự được lưu."
 },
+"Este teléfono no puede cancelar su propia voz, así que «Interrumpirla hablando» se quedó apagado.": {
+"de": "Dieses Telefon kann ihre eigene Stimme nicht unterdrücken, deshalb wurde „Mitten im Satz unterbrechen“ ausgeschaltet.",
+"en": "This phone can’t cancel its own voice, so “Interrupt her while she talks” was turned off.",
+"es": "Este teléfono no puede cancelar su propia voz, así que «Interrumpirla hablando» se quedó apagado.",
+"fr": "Ce téléphone ne peut pas annuler sa propre voix : « L’interrompre en parlant » a donc été désactivé.",
+"it": "Questo telefono non può annullare la sua stessa voce, quindi «Interromperla mentre parla» è stato spento.",
+"ja": "この電話は彼女自身の声を消せないため、「話している途中で止める」はオフのままです。",
+"pt": "Este telefone não consegue cancelar a própria voz dela, então «Interrompê-la enquanto fala» ficou desligado.",
+"ru": "Этот телефон не умеет гасить её голос, поэтому «Перебивать её голосом» выключено.",
+"vi": "Điện thoại này không thể khử tiếng của chính cô ấy, nên «Ngắt lời cô ấy khi cô ấy nói» đã được tắt."
+},
 "Estricto": {
 "de": "Streng",
 "en": "Strict",
@@ -3695,6 +3750,17 @@
 "ru": "Установить Home Assistant ↗",
 "vi": "Cài đặt Home Assistant ↗"
 },
+"Interrumpirla hablando": {
+"de": "Mitten im Satz unterbrechen",
+"en": "Interrupt her while she talks",
+"es": "Interrumpirla hablando",
+"fr": "L’interrompre en parlant",
+"it": "Interromperla mentre parla",
+"ja": "話している途中で止める",
+"pt": "Interrompê-la enquanto fala",
+"ru": "Перебивать её голосом",
+"vi": "Ngắt lời cô ấy khi cô ấy nói"
+},
 "Intervalo de pantalla": {
 "de": "Bildschirmintervall",
 "en": "Screen interval",
@@ -3815,6 +3881,17 @@
 "pt": "Na primeira vez que a Capri procurar seu PC, o iOS pergunta se ela pode buscar dispositivos na rede local. Aceite: sem isso ela não encontra o PC.",
 "ru": "Когда Capri впервые ищет твой ПК, iOS спросит, можно ли искать устройства в локальной сети. Разреши: без этого она не найдёт ПК.",
 "vi": "Lần đầu Capri tìm PC của bạn, iOS sẽ hỏi có được tìm thiết bị trong mạng cục bộ không. Hãy cho phép: nếu không, Capri không tìm thấy PC."
+},
+"Larga (12 s)": {
+"de": "Lang (12 s)",
+"en": "Long (12 s)",
+"es": "Larga (12 s)",
+"fr": "Longue (12 s)",
+"it": "Lunga (12 s)",
+"ja": "長い（12秒）",
+"pt": "Longa (12 s)",
+"ru": "Долгое (12 с)",
+"vi": "Dài (12 giây)"
 },
 "Las canciones que le pidas": {
 "de": "Lieder, die du dir wünschst",
@@ -4399,6 +4476,17 @@
 "ru": "Пока это включено, Capri слушает, не дожидаясь своего имени. Может срабатывать от её собственного голоса или от шума. Выключи, когда закончишь.",
 "vi": "Khi đang bật, Capri lắng nghe mà không cần chờ tên cô ấy. Có thể kích hoạt bởi chính giọng của cô ấy hoặc tiếng ồn. Tắt khi bạn dùng xong."
 },
+"Mientras habla, di «para», «espera» u «olvídalo» y se calla. Funciona si el teléfono puede cancelar su propia voz; si no, te escucha cuando termina.": {
+"de": "Während sie spricht, sag „stopp“, „warte“ oder „vergiss es“, und sie hört auf. Das klappt, wenn das Telefon ihre eigene Stimme unterdrücken kann; sonst hört sie zu, wenn sie fertig ist.",
+"en": "While she talks, say “stop”, “wait” or “never mind” and she stops. It works when the phone can cancel her own voice; otherwise she listens once she has finished.",
+"es": "Mientras habla, di «para», «espera» u «olvídalo» y se calla. Funciona si el teléfono puede cancelar su propia voz; si no, te escucha cuando termina.",
+"fr": "Pendant qu’elle parle, dites «arrête», «attends» ou «laisse tomber» et elle s’arrête. Cela marche si le téléphone peut annuler sa propre voix ; sinon elle vous écoute quand elle a fini.",
+"it": "Mentre parla, di’ «basta», «aspetta» o «lascia stare» e si ferma. Funziona se il telefono può annullare la sua stessa voce; altrimenti ascolta quando ha finito.",
+"ja": "彼女が話している間に「やめて」「ちょっと待って」「もういい」と言うと止まります。電話が彼女自身の声を消せる場合に働きます。そうでなければ話し終えてから聞きます。",
+"pt": "Enquanto ela fala, diga «para», «espera» ou «esquece» e ela para. Funciona se o telefone puder cancelar a própria voz dela; senão, ela ouve quando terminar.",
+"ru": "Пока она говорит, скажите «стоп», «подожди» или «забудь», и она замолчит. Работает, если телефон умеет гасить её голос; иначе она слушает, когда закончит.",
+"vi": "Khi cô ấy đang nói, bạn nói «dừng lại», «đợi đã» hoặc «thôi» và cô ấy sẽ dừng. Hoạt động nếu điện thoại có thể khử tiếng của chính cô ấy; nếu không, cô ấy nghe khi nói xong."
+},
 "Mientras juegas aquí, la Capri que flota sobre tu pantalla puede apartarse para no tapar el juego. Igual te mira desde la esquina del juego.": {
 "de": "Während du hier spielst, kann ihre schwebende Version über deinem Bildschirm zur Seite gehen, damit sie das Spiel nicht verdeckt. Sie schaut trotzdem aus der Ecke des Spiels zu.",
 "en": "While you play here, her floating self over your screen can step aside so it doesn’t cover the game. She still watches from the corner of the game.",
@@ -4960,6 +5048,17 @@
 "ru": "Обычная",
 "vi": "Bình thường"
 },
+"Normal (8 s)": {
+"de": "Normal (8 s)",
+"en": "Normal (8 s)",
+"es": "Normal (8 s)",
+"fr": "Normale (8 s)",
+"it": "Normale (8 s)",
+"ja": "普通（8秒）",
+"pt": "Normal (8 s)",
+"ru": "Обычное (8 с)",
+"vi": "Thường (8 giây)"
+},
 "Noticias": {
 "de": "Nachrichten",
 "en": "News",
@@ -5212,6 +5311,17 @@
 "pt": "Para que ela diga tudo com a voz dela, também as respostas da IA dela, sem internet. São baixados do Hugging Face e verificados por SHA-256.",
 "ru": "Чтобы она всё произносила своим голосом, включая ответы своего ИИ, без интернета. Скачиваются с Hugging Face и проверяются по SHA-256.",
 "vi": "Để cô ấy nói mọi thứ bằng giọng của mình, kể cả câu trả lời của AI, không cần internet. Được tải từ Hugging Face và kiểm tra bằng SHA-256."
+},
+"Para que funcione, enciende «Oye Capri» arriba.": {
+"de": "Damit es funktioniert, schalte oben „Hey Capri“ ein.",
+"en": "To make it work, turn on “Hey Capri” above.",
+"es": "Para que funcione, enciende «Oye Capri» arriba.",
+"fr": "Pour que ça marche, activez «Oye Capri» ci-dessus.",
+"it": "Per funzionare, accendi «Oye Capri» qui sopra.",
+"ja": "動かすには、上の「Oye Capri」をオンにしてください。",
+"pt": "Para funcionar, ligue o «Oye Capri» acima.",
+"ru": "Чтобы работало, включите «Oye Capri» выше.",
+"vi": "Để hoạt động, hãy bật «Oye Capri» ở trên."
 },
 "Pausado": {
 "de": "Langsam",
@@ -6631,6 +6741,17 @@
 "pt": "Mandamos um e-mail para criar uma senha nova. Confira também a pasta de spam.",
 "ru": "Мы отправили письмо для нового пароля. Проверьте также папку «Спам».",
 "vi": "Chúng tôi đã gửi email để đặt mật khẩu mới. Hãy kiểm tra cả thư mục spam."
+},
+"Te sigo escuchando": {
+"de": "Ich höre noch zu",
+"en": "Still listening",
+"es": "Te sigo escuchando",
+"fr": "Je continue d’écouter",
+"it": "Ti ascolto ancora",
+"ja": "聞いています",
+"pt": "Ainda te escuto",
+"ru": "Слушаю тебя",
+"vi": "Vẫn đang nghe bạn"
 },
 "Teléfono": {
 "de": "Telefon",

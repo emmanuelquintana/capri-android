@@ -55,8 +55,14 @@ final class EarsEngine {
     private var conversation = false
     /// Solo en `queue`: si la captura en curso la pidió su nombre (así se pone «Capri, » a lo que no lo trae).
     private var captureNamed = true
+    /// (1.18, interrumpirla) Solo en `queue`: mientras ella habla, el oído no busca su nombre; solo recoge frases (onBarge).
+    private var bargeOnly = false
+    /// Solo en `queue`: la captura en curso es de interrupción (se transcribe y va a onBarge, no al chat).
+    private var captureBarge = false
     /// Alguien empieza a hablar en el modo conversación (EarsController cuenta ahí los 3 min de silencio). En el hilo principal.
     var onSpeech: (() -> Void)?
+    /// (1.18, interrumpirla) Lo que se oyó mientras ella habla (setBarge): sin nombre, tal cual. En el hilo principal.
+    var onBarge: ((String) -> Void)?
 
     private static let rate = 16_000
     private static let frame = 512
@@ -99,6 +105,8 @@ final class EarsEngine {
         removeObservers()
         audio.inputNode.removeTap(onBus: 0)
         audio.stop()
+        // (1.18) la cancelación de eco solo vive mientras ella habla: al parar el motor, se quita
+        if audio.inputNode.isVoiceProcessingEnabled { try? audio.inputNode.setVoiceProcessingEnabled(false) }
         EarsSession.active = false
         // el audio de la app vuelve a ser el de antes (solo sonar, mezclándose con lo demás)
         try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
@@ -223,6 +231,44 @@ final class EarsEngine {
         }
     }
 
+    /// (1.18, interrumpirla hablando) Mientras ella habla: el oído solo recoge frases tuyas (onBarge), sin buscar su nombre,
+    /// y la cancelación de eco del micro (procesamiento de voz de AVAudioEngine) se enciende solo entonces. `done` dice, en el
+    /// hilo principal, si el teléfono pudo; si no, el oído sigue como antes (sin interrumpir).
+    func setBarge(_ on: Bool, done: @escaping (Bool) -> Void) {
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.bargeOnly = on
+            self.resetState()
+            let ok = self.setVoiceProcessing(on)
+            DispatchQueue.main.async { done(ok) }
+        }
+    }
+
+    /// Solo en `queue`. Reabre el micro con o sin el procesamiento de voz (hay que parar el motor para cambiarlo).
+    /// Falso si el teléfono no lo da: entonces el micro queda como antes, sin cancelar eco.
+    private func setVoiceProcessing(_ on: Bool) -> Bool {
+        guard running else { return false }
+        if audio.inputNode.isVoiceProcessingEnabled == on { return true }
+        audio.inputNode.removeTap(onBus: 0)
+        audio.stop()
+        var ok = true
+        do {
+            try EarsSession.configure()
+            try audio.inputNode.setVoiceProcessingEnabled(on)
+        } catch {
+            ok = false
+            try? audio.inputNode.setVoiceProcessingEnabled(false)
+        }
+        do {
+            try installTap()
+        } catch {
+            // el micro no volvió a abrir: se reintenta como cuando iOS lo cierra
+            recover()
+            return false
+        }
+        return ok
+    }
+
     // MARK: - Modelos
 
     private func loadModels(kws: EarsPackID) throws {
@@ -311,6 +357,7 @@ final class EarsEngine {
         history.removeAll(keepingCapacity: true)
         capture.removeAll(keepingCapacity: true)
         capturing = false
+        captureBarge = false
         sawSpeech = false
         silentFrames = 0
         vad?.reset()
@@ -355,6 +402,19 @@ final class EarsEngine {
         if history.count > keep { history.removeFirst(history.count - keep) }
         if frameCount < quietUntilFrame { return }
 
+        // (1.18, interrumpirla) ella habla: solo se recoge lo que empiece a decirse (no su nombre ni su propia voz como orden)
+        if bargeOnly {
+            if speaking {
+                capturing = true
+                captureStartedAt = frameCount
+                sawSpeech = true
+                silentFrames = 0
+                captureBarge = true
+                capture = history
+            }
+            return
+        }
+
         // (1.18, modo conversación) se empieza a hablar sin su nombre: la petición arranca con lo que se acaba de oír
         if conversation, speaking {
             capturing = true
@@ -393,6 +453,8 @@ final class EarsEngine {
 
     private func finishCapture(nameOnly: Bool) {
         let samples = capture
+        let barge = captureBarge
+        captureBarge = false
         capturing = false
         capture.removeAll(keepingCapacity: true)
         history.removeAll(keepingCapacity: true)
@@ -400,11 +462,23 @@ final class EarsEngine {
         spotter?.reset()
         quietUntilFrame = frameCount + 60 // ~2 s sin oír de nuevo, para no repetirse
         if nameOnly {
-            DispatchQueue.main.async { [weak self] in self?.onHeard?("") }
+            if !barge { DispatchQueue.main.async { [weak self] in self?.onHeard?("") } }
             return
         }
         let lang = self.lang
         let addName = captureNamed
+        if barge {
+            if let parakeet {
+                let text = parakeet.decode(samples: samples, sampleRate: Self.rate).text.trimmingCharacters(in: .whitespacesAndNewlines)
+                deliverBarge(text)
+            } else {
+                Task { [weak self] in
+                    let text = await EarsEngine.appleTranscribe(samples, lang: lang)
+                    self?.queue.async { self?.deliverBarge(text) }
+                }
+            }
+            return
+        }
         if let parakeet {
             let text = parakeet.decode(samples: samples, sampleRate: Self.rate).text.trimmingCharacters(in: .whitespacesAndNewlines)
             deliver(text, addName: addName)
@@ -421,6 +495,13 @@ final class EarsEngine {
         queue.async { [weak self] in
             self?.conversation = on
         }
+    }
+
+    /// (1.18, interrumpirla) Lo oído mientras ella habla, sin nombre añadido: EarsController decide si es parar o cambiar.
+    private func deliverBarge(_ text: String) {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { return }
+        DispatchQueue.main.async { [weak self] in self?.onBarge?(clean) }
     }
 
     private func deliver(_ text: String, addName: Bool = true) {

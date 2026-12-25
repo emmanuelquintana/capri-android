@@ -351,6 +351,7 @@ struct VoiceSettingsView: View {
             VoiceCard(accent: Hud.green) {
                 VoiceHow(VoiceText.earsNote)
                 EarsControlsBlock(language: language)
+                FollowUpSettingsBlock()
                 VoiceSoonBlock(T("Solo mi voz"), T("Al activarlo aprende tu voz: dile «Capri, hola» 3 veces, cerca del teléfono y sin tele ni videos sonando. Hasta que te conozca, ignora a todos. Se queda en tu teléfono.")) {
                     EmptyView()
                 }
