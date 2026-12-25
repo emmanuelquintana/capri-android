@@ -1,3 +1,4 @@
+import CapriCore
 import SwiftUI
 
 /// Pestañas en píldora (ver docs/ios/ESTETICA.md), en el orden de MainActivity.kt: Chat, Novedades, Juegos, Sueño,
