@@ -15,6 +15,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Talk without repeating her name:** when she answers out loud, Capri keeps listening for a few seconds and what you say goes to her; adjust it in Settings › Voice › Follow-up conversation. And you can interrupt her while she talks with “stop” or “never mind”.
 - **Voice automations:** say “when I plug in my headphones, play my music” or “when I charge at night, turn on do not disturb”. See, pause and delete them in My Capri › Automations. Anything that sends, calls or pays always asks for a “yes”.
 - **Class and meeting notes:** say “take notes of the class” and Capri records with a visible notice, transcribes on your device, never keeps the audio, and at the end gives you the summary, the decisions and the to-dos.
+- **Whole errands:** say “get me ready for tomorrow” and Capri checks your agenda, the weather, your payments and your alarms, proposes a plan and only does it when you say “yes”.
 
 ## 1.17.1
 

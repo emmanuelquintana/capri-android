@@ -15,6 +15,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Sprechen, ohne ihren Namen zu wiederholen:** Wenn sie laut antwortet, hört Capri noch ein paar Sekunden zu und was du sagst, geht an sie; einstellbar unter Einstellungen › Stimme › Dauergespräch. Und du kannst sie beim Sprechen mit „stopp“ oder „vergiss es“ unterbrechen.
 - **Automatisierungen per Stimme:** Sag „wenn ich die Kopfhörer anschließe, spiel meine Musik“ oder „wenn ich nachts lade, schalte Nicht stören ein“. Du siehst, pausierst und löschst sie unter Mein Capri › Automatisierungen. Was sendet, anruft oder bezahlt, fragt immer nach einem „ja“.
 - **Notizen für Unterricht und Meetings:** Sag „mach Notizen vom Unterricht“ und Capri nimmt mit sichtbarem Hinweis auf, transkribiert auf deinem Gerät, speichert das Audio nie und gibt dir am Ende Zusammenfassung, Entscheidungen und Aufgaben.
+- **Komplette Aufträge:** Sag „bereite mich auf morgen vor“ und Capri prüft Kalender, Wetter, Zahlungen und Wecker, schlägt dir einen Plan vor und führt ihn nur aus, wenn du „ja“ sagst.
 
 ## 1.17.1
 

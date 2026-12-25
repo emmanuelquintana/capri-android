@@ -15,6 +15,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Falar sem repetir o nome dela:** quando ela responde em voz alta, a Capri fica ouvindo por alguns segundos e o que você disser vai para ela; ajuste em Ajustes › Voz › Conversa contínua. E você pode interrompê-la enquanto fala com «para» ou «deixa pra lá».
 - **Automações com a sua voz:** diga «quando eu conectar os fones, toque minha música» ou «quando eu carregar à noite, ative não perturbe». Você as vê, pausa e apaga em Minha Capri › Automações. O que envia, liga ou paga sempre pede um «sim».
 - **Anotações de aulas e reuniões:** diga «anota a aula» e a Capri grava com um aviso visível, transcreve no seu aparelho, nunca guarda o áudio e, ao terminar, entrega o resumo, as decisões e as pendências.
+- **Tarefas completas:** diga «me prepare para amanhã» e a Capri confere sua agenda, o clima, seus pagamentos e seus alarmes, propõe um plano e só o faz quando você disser «sim».
 
 ## 1.17.1
 

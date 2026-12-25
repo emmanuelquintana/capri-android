@@ -15,6 +15,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Nói chuyện không cần gọi tên cô ấy:** khi trả lời bằng giọng nói, Capri tiếp tục lắng nghe vài giây và những gì bạn nói là dành cho cô ấy; chỉnh trong Cài đặt › Giọng nói › Trò chuyện liên tục. Bạn cũng có thể ngắt lời cô ấy khi đang nói bằng «dừng lại» hoặc «thôi bỏ đi».
 - **Tự động hóa bằng giọng nói:** hãy nói «khi tôi cắm tai nghe, phát nhạc của tôi» hoặc «khi tôi sạc vào ban đêm, bật không làm phiền». Bạn xem, tạm dừng và xóa chúng trong Capri của tôi › Tự động hóa. Việc gì gửi, gọi hay thanh toán đều luôn hỏi bạn «có».
 - **Ghi chú buổi học và cuộc họp:** hãy nói «ghi chú buổi học» và Capri ghi âm với thông báo hiển thị rõ, chép lời ngay trên thiết bị của bạn, không lưu âm thanh và khi kết thúc đưa cho bạn bản tóm tắt, các quyết định và việc cần làm.
+- **Giao việc trọn gói:** hãy nói «chuẩn bị cho tôi ngày mai», Capri sẽ xem lịch, thời tiết, các khoản thanh toán và báo thức của bạn, đề xuất một kế hoạch và chỉ làm khi bạn nói «có».
 
 ## 1.17.1
 

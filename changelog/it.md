@@ -15,6 +15,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Parlare senza ripetere il suo nome:** quando risponde a voce, Capri resta in ascolto per qualche secondo e ciò che dici è per lei; si regola in Impostazioni › Voce › Conversazione continua. E puoi interromperla mentre parla con «basta» o «lascia stare».
 - **Automazioni con la voce:** di’ «quando collego le cuffie, metti la mia musica» o «quando carico di notte, attiva non disturbare». Le vedi, metti in pausa ed elimini in Il mio Capri › Automazioni. Ciò che invia, chiama o paga chiede sempre un «sì».
 - **Appunti di lezioni e riunioni:** di’ «prendi appunti della lezione» e Capri registra con un avviso visibile, trascrive sul tuo dispositivo, non conserva mai l’audio e alla fine ti dà il riassunto, le decisioni e le cose da fare.
+- **Incarichi completi:** di’ «preparami per domani» e Capri controlla agenda, meteo, pagamenti e sveglie, ti propone un piano e lo esegue solo quando dici «sì».
 
 ## 1.17.1
 
