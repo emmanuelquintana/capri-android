@@ -64,6 +64,7 @@ import { reading } from './reading.js';
 import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… by voice (Home Assistant)
 import * as imageCore from './image-core.js'; // (1.17.0) pictures from chat (image.js)
 import { minecraft } from './minecraft.js'; // (1.14.0) a Minecraft addon, made from a sentence (minecraft-core.js)
+import { widgets } from './widgets.js'; // (1.18) «Widgets a tu medida»: a widget made from a sentence (widgets-core.js), kept in your account copy
 import { textureMaker } from './texture.js'; // (1.17.x) a Minecraft texture, drawn as PNG (texture-core.js); the addons use it too
 import { petting } from './petting.js'; // (1.17) petted: one finger on her head, two, or two taps
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
@@ -2616,6 +2617,7 @@ ready.then(() => {
     window.dev.reading = reading(window.dev); // (1.12.0) the book you're reading: recaps without spoilers
     window.dev.home = home(window.dev); // (1.14.0) "apaga las luces": Home Assistant, so Alexa, Google Home, Hue… too
     window.dev.minecraft = minecraft(window.dev); // (1.14.0) "hazme un addon de Minecraft": the addon, saved and opened for Minecraft
+    window.dev.widgets = widgets(window.dev, { readMemory, saveMemory }); // (1.18) "hazme un widget con la hora en rosa": your own widgets (widgets.js), synced to the Home screen
     window.dev.texture = textureMaker(window.dev); // (1.17.x) "hazme una textura de espada de fuego": a PNG, and "más roja" for it
     window.dev.clockFromText = clockFromText; // (1.14.0) an alarm or a timer typed in her chat
     window.dev.callFromText = callFromText; // (1.14.0) "llama a mamá" typed in her chat

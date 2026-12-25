@@ -2071,6 +2071,7 @@ class MainActivity : Activity() {
             addView(ui.label(getString(R.string.you_g_day)), ui.block(6))
             addView(entry("spark", Hud.CYAN, R.string.calendar_title, R.string.p_calendar_how) { PageActivity.open(this@MainActivity, "calendar") }, ui.block(10)) // (1.17.0) Mi agenda: tus eventos y tu calendario por día
             addView(entry("chat", Hud.CYAN, R.string.lists_title, R.string.p_lists_how) { PageActivity.open(this@MainActivity, "lists") }, ui.block(10)) // (1.17.0) your voice lists
+            addView(entry("chat", Hud.CYAN, R.string.widgets_title, R.string.p_widgets_how) { PageActivity.open(this@MainActivity, "widgets") }, ui.block(10)) // (1.18) Mis widgets: the ones you described to Capri
             addView(entry("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how) { PageActivity.open(this@MainActivity, "bills") }, ui.block(10)) // (1.17.0) fixed payments and budgets
             addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks
             addView(entry("spark", Hud.RED, R.string.moments_title, R.string.p_moments_how) { PageActivity.open(this@MainActivity, "moments") }, ui.block(10)) // (1.18.0) special dates and the album of memories

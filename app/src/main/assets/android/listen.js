@@ -694,7 +694,7 @@ function pickHeard(heard) {
   const score = (t) => {
     if (!t) return 0;
     try {
-      if (parseClock(t) || parseCall(t) || askedPhone(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
+      if (parseClock(t) || parseCall(t) || askedPhone(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.widgets?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
       if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t) || BRIEF_ASK.test(t) || SELF_ASK.test(t) || TEST_ASK.test(t)) return 3; // (1.14.0) her own quick answers
       if (t.split(/\s+/).length <= 12 && parseAgenda(t)) return 3; // (1.17.0) tu agenda («ponme dentista el jueves a las 5», «qué tengo mañana»): calendar-core.js
       return repair(t).verb ? 1 : 0;
@@ -848,6 +848,12 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   if (mc) {
     const made = await dev.minecraft.run(mc).catch(() => null);
     if (made?.line) return answer(made.line, made.face);
+  }
+  // (1.18) "hazme un widget con la hora en rosa", "ponlo en mi pantalla" (widgets.js)
+  const wd = dev.widgets?.asked?.(text);
+  if (wd) {
+    const widget = await dev.widgets.run(wd).catch(() => null);
+    if (widget?.line) return answer(widget.line, widget.face);
   }
   if (TORCH.test(text)) {
     const want = OFF.test(text) ? false : ON.test(text) ? true : null;

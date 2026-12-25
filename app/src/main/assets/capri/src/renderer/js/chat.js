@@ -566,6 +566,9 @@ export class Chat {
     // (1.14.0) "hazme un addon de Minecraft con una espada de fuego": she builds it with your AI (minecraft.js)
     const mc = window.dev?.minecraft?.asked?.(text);
     if (mc) return mc;
+    // (1.18) "hazme un widget con la hora en rosa", "ponlo en mi pantalla" (widgets.js)
+    const wd = window.dev?.widgets?.asked?.(text);
+    if (wd) return wd;
     // (1.14.0) "llama a mamá", typed: the same as said (listen.js placeCall)
     if (window.dev?.callFromText && count <= 10 && parseCall(text)) return { kind: 'call', text };
     // (1.14.0) an alarm or a timer, typed: the phone's clock app (listen.js placeClock)
@@ -791,6 +794,7 @@ export class Chat {
     if (asked.kind === 'pc') return this.pcNow(asked);
     if (asked.kind === 'home') return window.dev.home.run(asked);
     if (asked.kind === 'minecraft') return window.dev.minecraft.run(asked); // (1.14.0) minecraft.js
+    if (asked.kind === 'widgets') return window.dev.widgets.run(asked); // (1.18) widgets.js
     if (asked.kind === 'call') return window.dev.callFromText(asked.text, this.brain.lang);
     if (asked.kind === 'clock') return window.dev.clockFromText(asked.text, this.brain.lang);
     const { t } = this;

@@ -187,6 +187,9 @@ function extraAskInner(text, lang) {
   // (1.14.0) "sí" / "no" to "¿Lo envío?" (phone-act.js): first, so a yes is never read as anything else
   const confirmed = pilotAsk(said, lang) || confirmCall(said, lang) || confirmAsk(said, lang);
   if (confirmed) return confirmed;
+  // (1.18) before the agenda, which also reads a bare «borra»: «hazme un widget con la hora en rosa», «ponlo en mi pantalla», «sí» to that: your own widgets (widgets.js; the caller waits for `later`)
+  const widget = window.dev?.widgets?.ask(said);
+  if (widget) return widget;
   // (1.18) «¿qué puedes hacer sin internet?», «modo sin internet»: what works with no internet, and what needs it (offline-core.js)
   if (askedOffline(said)) return { line: capabilitiesLine(lang, isOffline()), face: 'smug' };
   // (1.17.0) «contesta ese correo»: your «sí» / «no» / «más corto» / «cámbialo: …» after her draft (mail-reply.js); null otherwise

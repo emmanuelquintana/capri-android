@@ -406,6 +406,47 @@
         <receiver
             android:name=".PomodoroWidget$Tap"
             android:exported="false" />
+        <!-- (1.18, «Widgets a tu medida») the widgets you describe to Capri: 2x2, 4x2, 4x4; their taps are CapriWidget$Tap's -->
+        <receiver
+            android:name=".CapriCustomS"
+            android:exported="true"
+            android:label="@string/widget_custom_s_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/capri_widget_custom_s" />
+        </receiver>
+        <receiver
+            android:name=".CapriCustomM"
+            android:exported="true"
+            android:label="@string/widget_custom_m_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/capri_widget_custom_m" />
+        </receiver>
+        <receiver
+            android:name=".CapriCustomL"
+            android:exported="true"
+            android:label="@string/widget_custom_l_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/capri_widget_custom_l" />
+        </receiver>
+        <!-- (1.18) the configure screen of those widgets: which design this one shows. The launcher starts it, so it is exported;
+             it only binds a widget of yours to one of your designs -->
+        <activity
+            android:name=".WidgetPickActivity"
+            android:exported="true"
+            android:label="@string/widget_custom_pick"
+            android:theme="@android:style/Theme.DeviceDefault.Dialog" />
 
         <!-- her class and calendar reminders: her own alarm only (Agenda.kt) -->
         <receiver
