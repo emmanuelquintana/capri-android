@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_watch">Uhr</string>
+    <string name="g_watch_short">Hinweise und Chat mit Capri auf deiner Uhr</string>
+    <string name="watch_switch">Hinweise und Chat auf deiner Uhr</string>
+    <string name="watch_how">Funktioniert mit jeder Uhr, die mit dem Telefon verbunden ist: Android spiegelt die Benachrichtigungen des Telefons auf die Uhr. Auf der Uhr muss die App nicht installiert sein. Capri hält eine feste Benachrichtigung „Mit Capri sprechen“ mit einer Antworttaste bereit: deine Antwort läuft als Benachrichtigung, was du sagst, geht in Capris Chat, und ihre Antwort kommt zurück auf die Uhr. Mit eingeschalteter App-Sperre ist der Text auf dem Sperrbildschirm verborgen.</string>
+    <string name="watch_test_btn">Testen</string>
+    <string name="watch_test_ok">Schau auf deine Uhr oder in die Benachrichtigungen</string>
+    <string name="watch_channel">Capri auf deiner Uhr</string>
+    <string name="watch_reply_channel">Capris Antworten auf deiner Uhr</string>
+    <string name="watch_title">Mit Capri sprechen</string>
+    <string name="watch_text">Antworte ihr von deiner Uhr aus</string>
+    <string name="watch_action">Sag Capri etwas</string>
+    <string name="watch_reply_action">Antworten</string>
+    <string name="watch_reply_title">Capri</string>
+    <string name="watch_hidden">Capri hat dir geantwortet</string>
+    <string name="watch_test_text">Hallo, ich bin Capri an deinem Handgelenk</string>
+</resources>

@@ -415,6 +415,10 @@
         <receiver
             android:name=".Agenda$Done"
             android:exported="false" />
+        <!-- (1.18) «Capri en tu reloj»: the reply typed on the watch comes back here (WatchTalk.kt) -->
+        <receiver
+            android:name=".WatchReply"
+            android:exported="false" />
 
         <!-- (1.11.0) her sleep mode: her alarm and its buttons, her screen over the lock screen -->
         <receiver
