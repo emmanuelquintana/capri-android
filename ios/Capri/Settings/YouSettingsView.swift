@@ -296,20 +296,10 @@ private struct NameCard: View {
     }
 }
 
-/// Tú › Tu cuenta. La cuenta (Account.kt) depende del inicio de sesión de Android: en iPhone se ve, pero no funciona.
+/// Tú › Tu cuenta: la pantalla completa (cuenta, copia privada, claves y bloqueo) está en Account/AccountSettingsView.swift.
 private struct AccountSettingsPage: View {
     var body: some View {
-        SettingsScreen(title: T("Tu cuenta")) {
-            SettingsCard(frame: Hud.cyan) {
-                SettingsTitle(text: T("Tu cuenta"), color: Hud.cyan)
-                SettingsBody(text: T("Entra y su memoria de ti, tus ajustes, tus clases y tu chat se guardan en la nube: en un teléfono nuevo o al reinstalar, te sigue recordando. Tus claves de IA nunca salen de este teléfono."))
-                SettingsBody(text: T("Sin cuenta"), color: Hud.paper, size: 14)
-                SettingsUnavailable(text: T("La cuenta todavía no está en iPhone. Por ahora tu memoria, tus ajustes y tus clases se quedan en este teléfono."))
-            }
-
-            // (sin cuenta: la copia en ZIP funciona aquí aunque la cuenta no esté)
-            CopyBackupCard()
-        }
+        AccountSettingsView()
     }
 }
 

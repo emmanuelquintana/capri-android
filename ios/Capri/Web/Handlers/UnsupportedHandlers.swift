@@ -146,6 +146,7 @@ enum UnsupportedHandlers {
             && !MoreHandlers.handled.contains(entry.key)
             && !DataHandlers.handled.contains(entry.key)
             && !DoctorHandlers.handled.contains(entry.key)
+            && !LinkHandlers.handled.contains(entry.key)
     }
 }
 

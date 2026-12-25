@@ -14,7 +14,7 @@ struct CapriApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            RootView().appLockGate()
                 .environmentObject(model)
         }
     }

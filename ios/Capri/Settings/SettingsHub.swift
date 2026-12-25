@@ -57,6 +57,9 @@ struct SettingsView: View {
                         row(T("Permisos"),
                             status: T("Lo que puede hacer en tu teléfono"),
                             icon: "checkmark.shield", color: Hud.green, to: PermissionsSettingsView())
+                        row(T("Celular ↔ PC"),
+                            status: T("Manda fotos, enlaces y textos a tu PC por tu Wi-Fi"),
+                            icon: "desktopcomputer", color: Hud.cyan, to: LinkSettingsView())
                         row(T("Rendimiento y teléfono"),
                             status: T("Modo ligero, estadísticas y la bienvenida"),
                             icon: "iphone", color: Hud.yellow, to: PhoneSettingsView())

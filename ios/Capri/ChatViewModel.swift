@@ -80,6 +80,8 @@ final class ChatViewModel: ObservableObject {
 
     /// Lo que oyó el oído neuronal («Capri, …»): se manda como si lo hubieras escrito. Vacío = solo dijo su nombre.
     func heard(_ text: String) {
+        // (1.18, modo llamada) «cuelga» y «llámame» se atienden aquí, antes que la IA (como listen.js en Android).
+        if CallModeController.shared.heard(text) { return }
         guard !isStreaming, !isListening else { return }
         let said = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !said.isEmpty else { return }

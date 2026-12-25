@@ -51,6 +51,12 @@ final class EarsEngine {
     private var silentFrames = 0
     private var frameCount = 0
     private var quietUntilFrame = 0
+    /// (1.18, modo llamada) Tras hablar Capri, lo que digas se atiende SIN su nombre. Solo en `queue`.
+    private var conversation = false
+    /// Solo en `queue`: si la captura en curso la pidió su nombre (así se pone «Capri, » a lo que no lo trae).
+    private var captureNamed = true
+    /// Alguien empieza a hablar en el modo conversación (EarsController cuenta ahí los 3 min de silencio). En el hilo principal.
+    var onSpeech: (() -> Void)?
 
     private static let rate = 16_000
     private static let frame = 512
@@ -349,6 +355,18 @@ final class EarsEngine {
         if history.count > keep { history.removeFirst(history.count - keep) }
         if frameCount < quietUntilFrame { return }
 
+        // (1.18, modo conversación) se empieza a hablar sin su nombre: la petición arranca con lo que se acaba de oír
+        if conversation, speaking {
+            capturing = true
+            captureStartedAt = frameCount
+            sawSpeech = true
+            silentFrames = 0
+            captureNamed = false
+            capture = history
+            DispatchQueue.main.async { [weak self] in self?.onSpeech?() }
+            return
+        }
+
         spotter.acceptWaveform(samples: frame)
         var hit = ""
         while spotter.isReady() {
@@ -368,6 +386,7 @@ final class EarsEngine {
         captureStartedAt = frameCount
         sawSpeech = speaking
         silentFrames = 0
+        captureNamed = true
         capture = history
         DispatchQueue.main.async { [weak self] in self?.onWake?() }
     }
@@ -385,23 +404,31 @@ final class EarsEngine {
             return
         }
         let lang = self.lang
+        let addName = captureNamed
         if let parakeet {
             let text = parakeet.decode(samples: samples, sampleRate: Self.rate).text.trimmingCharacters(in: .whitespacesAndNewlines)
-            deliver(text)
+            deliver(text, addName: addName)
         } else {
             Task { [weak self] in
                 let text = await EarsEngine.appleTranscribe(samples, lang: lang)
-                self?.queue.async { self?.deliver(text) }
+                self?.queue.async { self?.deliver(text, addName: addName) }
             }
         }
     }
 
-    private func deliver(_ text: String) {
+    /// (1.18) Modo conversación encendido o apagado (en `queue`). Apagado, lo siguiente vuelve a pedir su nombre.
+    func setConversation(_ on: Bool) {
+        queue.async { [weak self] in
+            self?.conversation = on
+        }
+    }
+
+    private func deliver(_ text: String, addName: Bool = true) {
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !clean.isEmpty else { return }
-        // si el texto no trae su nombre, se le pone (el detector ya oyó que la llamaste)
+        // si el texto no trae su nombre, se le pone (el detector ya oyó que la llamaste); en el modo conversación no hace falta
         let named = clean.lowercased().contains("capri")
-        let heard = named ? clean : "Capri, \(clean)"
+        let heard = (named || !addName) ? clean : "Capri, \(clean)"
         DispatchQueue.main.async { [weak self] in self?.onHeard?(heard) }
     }
 

@@ -46,8 +46,10 @@
 	<string>Capri lee tu calendario para recordarte tus clases y eventos.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Para sacarle una foto a algo y mandársela a Capri.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Capri usa Face ID para abrir la app si activas el bloqueo en Ajustes. Capri nunca ve ni guarda tu cara.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Capri se conecta a Ollama en tu PC o a tu casa inteligente (Home Assistant) por tu Wi-Fi, solo para hablar contigo y controlar lo que le pidas.</string>
+	<string>Capri se conecta a Ollama en tu PC, a tu casa inteligente (Home Assistant) o a tu PC con Capri por tu Wi-Fi, solo para hablar contigo y mandarte lo que le pidas.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Capri usa el micrófono solo mientras mantienes pulsado el botón de dictado del chat.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

@@ -2238,5 +2238,1945 @@
 "pt": "• «Capri, apague as luzes» / «acenda a luz da sala»\\n• «coloque a luz em 40 %» / «deixe ela vermelha» / «mais luz»\\n• «coloque o ar-condicionado em 22 graus»\\n• «apague a TV» / «abra as persianas»\\n• «ative a cena cinema»\\n• «a luz do quarto está acesa?»\\nOs nomes dos cômodos são os que você tem no Home Assistant.",
 "ru": "• «Capri, выключи свет» / «включи свет в гостиной»\\n• «сделай свет на 40 %» / «сделай его красным» / «больше света»\\n• «поставь кондиционер на 22 градуса»\\n• «выключи телевизор» / «открой жалюзи»\\n• «активируй сцену Кино»\\n• «свет в спальне включён?»\\nНазвания комнат такие же, как в Home Assistant.",
 "vi": "• «Capri, tắt đèn» / «bật đèn phòng khách»\\n• «chỉnh đèn 40 %» / «đổi đèn sang màu đỏ» / «sáng hơn»\\n• «chỉnh điều hòa 22 độ»\\n• «tắt tivi» / «mở rèm»\\n• «kích hoạt cảnh rạp phim»\\n• «đèn phòng ngủ có đang bật không?»\\nTên các phòng là tên bạn đã đặt trong Home Assistant."
+},
+"En llamada": {
+"de": "Im Anruf",
+"en": "On a call",
+"fr": "En appel",
+"it": "In chiamata",
+"ja": "通話中",
+"pt": "Em chamada",
+"ru": "Звонок",
+"vi": "Đang gọi"
+},
+"Colgar": {
+"de": "Auflegen",
+"en": "Hang up",
+"fr": "Raccrocher",
+"it": "Riattacca",
+"ja": "切る",
+"pt": "Desligar",
+"ru": "Положить трубку",
+"vi": "Cúp máy"
+},
+"Llamar": {
+"de": "Anrufen",
+"en": "Call",
+"fr": "Appeler",
+"it": "Chiama",
+"ja": "通話",
+"pt": "Ligar",
+"ru": "Позвонить",
+"vi": "Gọi"
+},
+"Ahorita no puedo abrir la llamada: activa su oído en Ajustes.": {
+"de": "Ich kann den Anruf gerade nicht starten: schalte ihr Gehör in den Einstellungen ein.",
+"en": "I can't start the call right now: turn her hearing on in Settings.",
+"fr": "Je ne peux pas lancer l'appel maintenant : active son écoute dans Réglages.",
+"it": "Ora non posso avviare la chiamata: attiva il suo ascolto nelle Impostazioni.",
+"ja": "今は通話を始められません。設定で聞き取りをオンにしてください。",
+"pt": "Agora não consigo abrir a ligação: ative a escuta dela em Ajustes.",
+"ru": "Сейчас не могу начать звонок: включи её слух в настройках.",
+"vi": "Bây giờ mình chưa mở được cuộc gọi: bật chức năng nghe của mình trong Cài đặt."
+},
+"Tu cuenta": {
+"de": "Dein Konto",
+"en": "Your account",
+"fr": "Ton compte",
+"it": "Il tuo account",
+"ja": "あなたのアカウント",
+"pt": "Sua conta",
+"ru": "Твой аккаунт",
+"vi": "Tài khoản của bạn"
+},
+"Tu memoria, tus ajustes y tu chat, guardados en la nube: en un teléfono nuevo o al reinstalar, Capri te sigue recordando. Tus claves de IA no salen de este iPhone, salvo que tú las guardes cifradas.": {
+"de": "Dein Gedächtnis, deine Einstellungen und dein Chat, in der Cloud gespeichert: auf einem neuen Telefon oder nach einer Neuinstallation erinnert sich Capri weiter an dich. Deine KI-Schlüssel verlassen dieses iPhone nicht, außer du speicherst sie verschlüsselt.",
+"en": "Your memory, your settings and your chat, saved in the cloud: on a new phone or after reinstalling, Capri still remembers you. Your AI keys don't leave this iPhone unless you save them encrypted.",
+"fr": "Ta mémoire, tes réglages et ton chat, sauvegardés dans le cloud : sur un nouveau téléphone ou après une réinstallation, Capri se souvient toujours de toi. Tes clés d'IA ne quittent pas cet iPhone, sauf si tu les enregistres chiffrées.",
+"it": "La tua memoria, le tue impostazioni e la tua chat, salvate nel cloud: su un telefono nuovo o dopo una reinstallazione, Capri continua a ricordarti. Le tue chiavi IA non lasciano questo iPhone, a meno che tu non le salvi cifrate.",
+"ja": "メモリー、設定、チャットをクラウドに保存します。新しい端末や再インストール後も、Capriはあなたのことを覚えています。AIのキーは、暗号化して保存しない限りこのiPhoneから出ません。",
+"pt": "Sua memória, seus ajustes e seu chat, guardados na nuvem: num celular novo ou ao reinstalar, a Capri continua lembrando de você. Suas chaves de IA não saem deste iPhone, a menos que você as guarde cifradas.",
+"ru": "Память, настройки и чат сохраняются в облаке: на новом телефоне или после переустановки Capri вас помнит. Ключи ИИ не покидают этот iPhone, если вы сами не сохраните их в зашифрованном виде.",
+"vi": "Trí nhớ, cài đặt và cuộc trò chuyện của bạn được lưu trên đám mây: trên điện thoại mới hoặc sau khi cài lại, Capri vẫn nhớ bạn. Khóa AI không rời khỏi iPhone này, trừ khi bạn tự lưu chúng dưới dạng đã mã hóa."
+},
+"Cancelar": {
+"de": "Abbrechen",
+"en": "Cancel",
+"fr": "Annuler",
+"it": "Annulla",
+"ja": "キャンセル",
+"pt": "Cancelar",
+"ru": "Отмена",
+"vi": "Hủy"
+},
+"Último guardado": {
+"de": "Zuletzt gespeichert",
+"en": "Last saved",
+"fr": "Dernière sauvegarde",
+"it": "Ultimo salvataggio",
+"ja": "最後の保存",
+"pt": "Último salvamento",
+"ru": "Последнее сохранение",
+"vi": "Lần lưu gần nhất"
+},
+"Con la cuenta, tu copia se guarda sola cuando hay silencio, como mucho cada 2 horas. «Guardar ahora» la guarda al momento.": {
+"de": "Mit dem Konto speichert sich deine Kopie von selbst, wenn es ruhig ist, höchstens alle 2 Stunden. «Jetzt speichern» speichert sie sofort.",
+"en": "With the account, your copy saves itself when things are quiet, at most every 2 hours. «Save now» saves it right away.",
+"fr": "Avec le compte, ta copie s'enregistre toute seule quand il n'y a plus d'activité, au plus toutes les 2 heures. « Enregistrer maintenant » l'enregistre tout de suite.",
+"it": "Con l'account, la tua copia si salva da sola quando non ci sono modifiche, al massimo ogni 2 ore. «Salva ora» la salva subito.",
+"ja": "アカウントがあると、操作が止まったときに自動で保存されます（最大2時間に1回）。「今すぐ保存」で直ちに保存します。",
+"pt": "Com a conta, sua cópia se salva sozinha quando fica um tempo sem mudanças, no máximo a cada 2 horas. «Salvar agora» salva na hora.",
+"ru": "С аккаунтом копия сохраняется сама, когда есть пауза, не чаще раза в 2 часа. «Сохранить сейчас» сохраняет сразу.",
+"vi": "Khi có tài khoản, bản sao tự lưu khi không có thay đổi trong một lúc, tối đa 2 giờ một lần. «Lưu ngay» sẽ lưu tức thì."
+},
+"Guardar ahora": {
+"de": "Jetzt speichern",
+"en": "Save now",
+"fr": "Sauvegarder",
+"it": "Salva ora",
+"ja": "今すぐ保存",
+"pt": "Salvar agora",
+"ru": "Сохранить сейчас",
+"vi": "Lưu ngay"
+},
+"Traer mi copia": {
+"de": "Meine Kopie holen",
+"en": "Bring back my copy",
+"fr": "Récupérer ma copie",
+"it": "Riprendi la mia copia",
+"ja": "コピーを戻す",
+"pt": "Trazer minha cópia",
+"ru": "Вернуть мою копию",
+"vi": "Lấy lại bản sao"
+},
+"Cerrar sesión": {
+"de": "Abmelden",
+"en": "Sign out",
+"fr": "Se déconnecter",
+"it": "Esci",
+"ja": "ログアウト",
+"pt": "Sair da conta",
+"ru": "Выйти",
+"vi": "Đăng xuất"
+},
+"Borrar cuenta": {
+"de": "Konto löschen",
+"en": "Delete account",
+"fr": "Supprimer le compte",
+"it": "Elimina account",
+"ja": "アカウントを削除",
+"pt": "Excluir conta",
+"ru": "Удалить аккаунт",
+"vi": "Xóa tài khoản"
+},
+"Sin cuenta. Entra con tu correo y tu contraseña, o crea una cuenta nueva.": {
+"de": "Kein Konto. Melde dich mit deiner E-Mail und deinem Passwort an oder erstelle ein neues Konto.",
+"en": "No account. Sign in with your email and password, or create a new account.",
+"fr": "Pas de compte. Connecte-toi avec ton e-mail et ton mot de passe, ou crées-en un nouveau.",
+"it": "Nessun account. Accedi con la tua email e la tua password, o creane uno nuovo.",
+"ja": "アカウントはありません。メールアドレスとパスワードでログインするか、新しく作成してください。",
+"pt": "Sem conta. Entre com seu e-mail e sua senha, ou crie uma conta nova.",
+"ru": "Аккаунта нет. Войдите по почте и паролю или создайте новый аккаунт.",
+"vi": "Chưa có tài khoản. Hãy đăng nhập bằng email và mật khẩu, hoặc tạo tài khoản mới."
+},
+"Correo": {
+"de": "E-Mail",
+"en": "Email",
+"fr": "E-mail",
+"it": "Email",
+"ja": "メール",
+"pt": "E-mail",
+"ru": "Почта",
+"vi": "Email"
+},
+"Contraseña": {
+"de": "Passwort",
+"en": "Password",
+"fr": "Mot de passe",
+"it": "Password",
+"ja": "パスワード",
+"pt": "Senha",
+"ru": "Пароль",
+"vi": "Mật khẩu"
+},
+"Entrar": {
+"de": "Anmelden",
+"en": "Sign in",
+"fr": "Se connecter",
+"it": "Accedi",
+"ja": "ログイン",
+"pt": "Entrar",
+"ru": "Войти",
+"vi": "Đăng nhập"
+},
+"Crear cuenta": {
+"de": "Konto erstellen",
+"en": "Create account",
+"fr": "Créer un compte",
+"it": "Crea account",
+"ja": "アカウント作成",
+"pt": "Criar conta",
+"ru": "Создать аккаунт",
+"vi": "Tạo tài khoản"
+},
+"Olvidé mi contraseña": {
+"de": "Passwort vergessen",
+"en": "Forgot my password",
+"fr": "Mot de passe oublié",
+"it": "Password dimenticata",
+"ja": "パスワードを忘れた",
+"pt": "Esqueci minha senha",
+"ru": "Забыл пароль",
+"vi": "Quên mật khẩu"
+},
+"Si entraste con Google en Android, usa «Olvidé mi contraseña» con ese mismo correo para ponerle contraseña y entrar aquí. Entrar con Google todavía no está en iPhone.": {
+"de": "Wenn du dich auf Android mit Google angemeldet hast, nutze «Passwort vergessen» mit derselben E-Mail, um ein Passwort zu setzen und dich hier anzumelden. Die Anmeldung mit Google gibt es auf dem iPhone noch nicht.",
+"en": "If you signed in with Google on Android, use «Forgot my password» with that same email to set a password and sign in here. Signing in with Google isn't on iPhone yet.",
+"fr": "Si tu t'es connecté avec Google sur Android, utilise « Mot de passe oublié » avec ce même e-mail pour définir un mot de passe et te connecter ici. La connexion avec Google n'est pas encore disponible sur iPhone.",
+"it": "Se hai effettuato l'accesso con Google su Android, usa «Password dimenticata» con la stessa email per impostare una password e accedere qui. L'accesso con Google non è ancora disponibile su iPhone.",
+"ja": "Androidでグーグルでログインした場合は、同じメールアドレスで「パスワードを忘れた」を使ってパスワードを設定すると、ここからログインできます。iPhoneでのグーグルログインはまだ対応していません。",
+"pt": "Se você entrou com o Google no Android, use «Esqueci minha senha» com esse mesmo e-mail para criar uma senha e entrar aqui. Entrar com o Google ainda não está no iPhone.",
+"ru": "Если вы входили через Google на Android, используйте «Забыл пароль» с той же почтой, чтобы задать пароль и войти здесь. Вход через Google на iPhone пока недоступен.",
+"vi": "Nếu bạn đã đăng nhập bằng Google trên Android, hãy dùng «Quên mật khẩu» với cùng email đó để đặt mật khẩu và đăng nhập tại đây. Đăng nhập bằng Google chưa có trên iPhone."
+},
+"todavía no": {
+"de": "noch nicht",
+"en": "not yet",
+"fr": "pas encore",
+"it": "non ancora",
+"ja": "まだ",
+"pt": "ainda não",
+"ru": "пока нет",
+"vi": "chưa có"
+},
+"Copia privada cifrada": {
+"de": "Verschlüsselte Privatkopie",
+"en": "Encrypted private copy",
+"fr": "Copie privée chiffrée",
+"it": "Copia privata cifrata",
+"ja": "暗号化された非公開コピー",
+"pt": "Cópia privada cifrada",
+"ru": "Зашифрованная личная копия",
+"vi": "Bản sao riêng tư được mã hóa"
+},
+"Entra en tu cuenta para activarla.": {
+"de": "Melde dich bei deinem Konto an, um sie zu aktivieren.",
+"en": "Sign in to your account to turn it on.",
+"fr": "Connecte-toi à ton compte pour l'activer.",
+"it": "Accedi al tuo account per attivarla.",
+"ja": "有効にするにはアカウントにログインしてください。",
+"pt": "Entre na sua conta para ativá-la.",
+"ru": "Войдите в аккаунт, чтобы её включить.",
+"vi": "Hãy đăng nhập tài khoản để bật."
+},
+"Tu copia de la nube va cifrada con tu secreto. Ni Capri puede leerla. Sin el secreto no se abre.": {
+"de": "Deine Kopie in der Cloud ist mit deinem Geheimnis verschlüsselt. Nicht einmal Capri kann sie lesen. Ohne das Geheimnis lässt sie sich nicht öffnen.",
+"en": "Your cloud copy is encrypted with your secret. Not even Capri can read it. Without the secret, it can't be opened.",
+"fr": "Ta copie dans le cloud est chiffrée avec ton secret. Même Capri ne peut pas la lire. Sans le secret, elle ne s'ouvre pas.",
+"it": "La tua copia nel cloud è cifrata con il tuo segreto. Nemmeno Capri può leggerla. Senza il segreto non si apre.",
+"ja": "クラウドのコピーはあなたの秘密の言葉で暗号化されています。Capriでも読めません。秘密の言葉がないと開けません。",
+"pt": "Sua cópia na nuvem é cifrada com o seu segredo. Nem a Capri consegue lê-la. Sem o segredo, ela não abre.",
+"ru": "Копия в облаке зашифрована вашим секретом. Даже Capri не может её прочитать. Без секрета её не открыть.",
+"vi": "Bản sao trên đám mây được mã hóa bằng bí mật của bạn. Ngay cả Capri cũng không đọc được. Không có bí mật thì không mở được."
+},
+"Este iPhone recuerda tu secreto, así que la copia se guarda sola.": {
+"de": "Dieses iPhone merkt sich dein Geheimnis, deshalb wird die Kopie von selbst gespeichert.",
+"en": "This iPhone remembers your secret, so the copy saves itself.",
+"fr": "Cet iPhone garde ton secret en mémoire, donc la copie s'enregistre toute seule.",
+"it": "Questo iPhone ricorda il tuo segreto, quindi la copia si salva da sola.",
+"ja": "このiPhoneは秘密の言葉を覚えているので、コピーは自動で保存されます。",
+"pt": "Este iPhone lembra seu segredo, então a cópia se salva sozinha.",
+"ru": "Этот iPhone помнит ваш секрет, поэтому копия сохраняется сама.",
+"vi": "iPhone này ghi nhớ bí mật của bạn, nên bản sao tự được lưu."
+},
+"Escribe el nuevo secreto: un código de recuperación nuevo, o tu contraseña de 10 caracteres o más.": {
+"de": "Gib das neue Geheimnis ein: einen neuen Wiederherstellungscode oder dein eigenes Passwort mit mindestens 10 Zeichen.",
+"en": "Type the new secret: a new recovery code, or your own password of 10 characters or more.",
+"fr": "Saisis le nouveau secret : un nouveau code de récupération, ou ton propre mot de passe d'au moins 10 caractères.",
+"it": "Scrivi il nuovo segreto: un nuovo codice di recupero, o una tua password di almeno 10 caratteri.",
+"ja": "新しい秘密の言葉を入力してください。新しい復旧コード、または10文字以上の自分のパスワードです。",
+"pt": "Digite o novo segredo: um código de recuperação novo, ou sua própria senha de 10 caracteres ou mais.",
+"ru": "Введите новый секрет: новый код восстановления или свой пароль из 10 и более символов.",
+"vi": "Nhập bí mật mới: mã khôi phục mới, hoặc mật khẩu riêng từ 10 ký tự trở lên."
+},
+"Nueva contraseña": {
+"de": "Neues Passwort",
+"en": "New password",
+"fr": "Nouveau mot de passe",
+"it": "Nuova password",
+"ja": "新しいパスワード",
+"pt": "Nova senha",
+"ru": "Новый пароль",
+"vi": "Mật khẩu mới"
+},
+"Guardar nuevo secreto": {
+"de": "Neues Geheimnis speichern",
+"en": "Save new secret",
+"fr": "Enregistrer le nouveau secret",
+"it": "Salva nuovo segreto",
+"ja": "新しい秘密の言葉を保存",
+"pt": "Salvar novo segredo",
+"ru": "Сохранить новый секрет",
+"vi": "Lưu bí mật mới"
+},
+"No cambiarlo": {
+"de": "Nicht ändern",
+"en": "Don't change it",
+"fr": "Ne pas le changer",
+"it": "Non cambiarlo",
+"ja": "変更しない",
+"pt": "Não mudar",
+"ru": "Не менять",
+"vi": "Không đổi"
+},
+"Cambiar secreto": {
+"de": "Geheimnis ändern",
+"en": "Change secret",
+"fr": "Changer le secret",
+"it": "Cambia segreto",
+"ja": "秘密の言葉を変更",
+"pt": "Trocar segredo",
+"ru": "Сменить секрет",
+"vi": "Đổi bí mật"
+},
+"Este iPhone no tiene tu secreto. Escríbelo para abrir tu copia privada.": {
+"de": "Dieses iPhone hat dein Geheimnis nicht. Gib es ein, um deine Privatkopie zu öffnen.",
+"en": "This iPhone doesn't have your secret. Type it to open your private copy.",
+"fr": "Cet iPhone n'a pas ton secret. Saisis-le pour ouvrir ta copie privée.",
+"it": "Questo iPhone non ha il tuo segreto. Scrivilo per aprire la tua copia privata.",
+"ja": "このiPhoneには秘密の言葉がありません。非公開コピーを開くには入力してください。",
+"pt": "Este iPhone não tem o seu segredo. Digite-o para abrir sua cópia privada.",
+"ru": "На этом iPhone нет вашего секрета. Введите его, чтобы открыть личную копию.",
+"vi": "iPhone này không có bí mật của bạn. Hãy nhập để mở bản sao riêng tư."
+},
+"Tu secreto": {
+"de": "Dein Geheimnis",
+"en": "Your secret",
+"fr": "Ton secret",
+"it": "Il tuo segreto",
+"ja": "秘密の言葉",
+"pt": "Seu segredo",
+"ru": "Ваш секрет",
+"vi": "Bí mật của bạn"
+},
+"Abrir mi copia privada": {
+"de": "Meine private Kopie öffnen",
+"en": "Open my private copy",
+"fr": "Ouvrir ma copie privée",
+"it": "Apri la mia copia privata",
+"ja": "プライベートコピーを開く",
+"pt": "Abrir minha cópia privada",
+"ru": "Открыть мою приватную копию",
+"vi": "Mở bản sao riêng tư của tôi"
+},
+"Desactivar copia privada": {
+"de": "Privatkopie ausschalten",
+"en": "Turn off private copy",
+"fr": "Désactiver la copie privée",
+"it": "Disattiva copia privata",
+"ja": "非公開コピーをオフ",
+"pt": "Desativar cópia privada",
+"ru": "Выключить личную копию",
+"vi": "Tắt bản sao riêng tư"
+},
+"Perdí mi secreto": {
+"de": "Ich habe mein Geheimnis verloren",
+"en": "I lost my secret",
+"fr": "J'ai perdu mon secret",
+"it": "Ho perso il mio segreto",
+"ja": "秘密をなくした",
+"pt": "Perdi meu segredo",
+"ru": "Я потерял(а) секрет",
+"vi": "Tôi mất bí mật"
+},
+"Tu copia de la nube se cifra con un secreto que solo tú tienes. Elige un código de recuperación de 26 letras (se muestra UNA vez: cópialo y guárdalo), o tu propia contraseña de 10 caracteres o más. Sin el secreto, la copia no se abre.": {
+"de": "Deine Kopie in der Cloud wird mit einem Geheimnis verschlüsselt, das nur du hast. Wähle einen 26-stelligen Wiederherstellungscode (er wird EINMAL angezeigt: kopiere ihn und bewahre ihn sicher auf) oder dein eigenes Passwort mit mindestens 10 Zeichen. Ohne das Geheimnis lässt sich die Kopie nicht öffnen.",
+"en": "Your cloud copy is encrypted with a secret only you have. Choose a 26-letter recovery code (it's shown ONCE: copy it and keep it safe), or your own password of 10 characters or more. Without the secret, the copy can't be opened.",
+"fr": "Ta copie dans le cloud est chiffrée avec un secret que toi seul possèdes. Choisis un code de récupération de 26 lettres (il s'affiche UNE fois : copie-le et garde-le en lieu sûr), ou ton propre mot de passe d'au moins 10 caractères. Sans le secret, la copie ne s'ouvre pas.",
+"it": "La tua copia nel cloud è cifrata con un segreto che solo tu hai. Scegli un codice di recupero di 26 lettere (viene mostrato UNA volta: copialo e conservalo), o una tua password di almeno 10 caratteri. Senza il segreto, la copia non si apre.",
+"ja": "クラウドのコピーは、あなただけが持つ秘密の言葉で暗号化されます。26文字の復旧コード（一度だけ表示されるので、コピーして安全に保管してください）か、10文字以上の自分のパスワードを選んでください。秘密の言葉がないとコピーは開けません。",
+"pt": "Sua cópia na nuvem é cifrada com um segredo que só você tem. Escolha um código de recuperação de 26 letras (ele aparece UMA vez: copie e guarde bem), ou sua própria senha de 10 caracteres ou mais. Sem o segredo, a cópia não abre.",
+"ru": "Копия в облаке шифруется секретом, который есть только у вас. Выберите код восстановления из 26 букв (он показывается ОДИН раз: скопируйте и храните в надёжном месте) или свой пароль из 10 и более символов. Без секрета копию не открыть.",
+"vi": "Bản sao trên đám mây được mã hóa bằng một bí mật chỉ bạn có. Hãy chọn mã khôi phục 26 chữ cái (chỉ hiện MỘT lần: hãy sao chép và cất kỹ), hoặc mật khẩu riêng từ 10 ký tự trở lên. Không có bí mật thì không mở được bản sao."
+},
+"Tu contraseña (10 caracteres o más)": {
+"de": "Dein Passwort (mindestens 10 Zeichen)",
+"en": "Your password (10 characters or more)",
+"fr": "Ton mot de passe (10 caractères ou plus)",
+"it": "La tua password (10 caratteri o più)",
+"ja": "パスワード（10文字以上）",
+"pt": "Sua senha (10 caracteres ou mais)",
+"ru": "Ваш пароль (10 символов и более)",
+"vi": "Mật khẩu của bạn (từ 10 ký tự trở lên)"
+},
+"Activar copia privada": {
+"de": "Privatkopie einschalten",
+"en": "Turn on private copy",
+"fr": "Activer la copie privée",
+"it": "Attiva copia privata",
+"ja": "非公開コピーをオン",
+"pt": "Ativar cópia privada",
+"ru": "Включить личную копию",
+"vi": "Bật bản sao riêng tư"
+},
+"Código de recuperación": {
+"de": "Wiederherstellungscode",
+"en": "Recovery code",
+"fr": "Code de récupération",
+"it": "Codice di recupero",
+"ja": "復旧コード",
+"pt": "Código de recuperação",
+"ru": "Код восстановления",
+"vi": "Mã khôi phục"
+},
+"Mi contraseña": {
+"de": "Mein Passwort",
+"en": "My password",
+"fr": "Mon mot de passe",
+"it": "La mia password",
+"ja": "自分のパスワード",
+"pt": "Minha senha",
+"ru": "Мой пароль",
+"vi": "Mật khẩu của tôi"
+},
+"Tu código de recuperación": {
+"de": "Dein Wiederherstellungscode",
+"en": "Your recovery code",
+"fr": "Ton code de récupération",
+"it": "Il tuo codice di recupero",
+"ja": "あなたの復旧コード",
+"pt": "Seu código de recuperação",
+"ru": "Ваш код восстановления",
+"vi": "Mã khôi phục của bạn"
+},
+"Se muestra UNA sola vez. Cópialo y guárdalo en un lugar seguro: sin él no se abre tu copia privada ni tus claves guardadas en otro teléfono.": {
+"de": "Er wird nur EINMAL angezeigt. Kopiere ihn und bewahre ihn an einem sicheren Ort auf: ohne ihn lassen sich deine Privatkopie und deine gespeicherten Schlüssel auf einem anderen Telefon nicht öffnen.",
+"en": "It's shown only ONCE. Copy it and keep it somewhere safe: without it, your private copy and your saved keys can't be opened on another phone.",
+"fr": "Il ne s'affiche qu'UNE fois. Copie-le et garde-le en lieu sûr : sans lui, ta copie privée et tes clés enregistrées ne peuvent pas s'ouvrir sur un autre téléphone.",
+"it": "Viene mostrato solo UNA volta. Copialo e conservalo in un posto sicuro: senza di lui la tua copia privata e le chiavi salvate non si aprono su un altro telefono.",
+"ja": "表示は一度だけです。コピーして安全な場所に保管してください。これがないと、別の端末で非公開コピーと保存したキーを開けません。",
+"pt": "Ele aparece só UMA vez. Copie e guarde num lugar seguro: sem ele, sua cópia privada e suas chaves guardadas não abrem em outro celular.",
+"ru": "Он показывается только ОДИН раз. Скопируйте и храните в надёжном месте: без него личную копию и сохранённые ключи не откроешь на другом телефоне.",
+"vi": "Mã chỉ hiện MỘT lần. Hãy sao chép và cất ở nơi an toàn: không có mã, bạn không mở được bản sao riêng tư và các khóa đã lưu trên điện thoại khác."
+},
+"Copiar código": {
+"de": "Code kopieren",
+"en": "Copy code",
+"fr": "Copier le code",
+"it": "Copia codice",
+"ja": "コードをコピー",
+"pt": "Copiar código",
+"ru": "Копировать код",
+"vi": "Sao chép mã"
+},
+"Ya lo guardé": {
+"de": "Ich habe ihn gespeichert",
+"en": "I've saved it",
+"fr": "Je l'ai gardé",
+"it": "L'ho salvato",
+"ja": "保存しました",
+"pt": "Já guardei",
+"ru": "Я сохранил",
+"vi": "Tôi đã lưu rồi"
+},
+"Claves en la cuenta": {
+"de": "Schlüssel im Konto",
+"en": "Keys in the account",
+"fr": "Clés dans le compte",
+"it": "Chiavi nell'account",
+"ja": "アカウント内のキー",
+"pt": "Chaves na conta",
+"ru": "Ключи в аккаунте",
+"vi": "Khóa trong tài khoản"
+},
+"Puedes guardar tus claves de IA y de voz en la cuenta, cifradas con tu secreto. Solo se guardan cuando tú lo pides. Al traerlas, este iPhone solo añade las que no tiene.": {
+"de": "Du kannst deine KI- und Sprachschlüssel im Konto speichern, verschlüsselt mit deinem Geheimnis. Gespeichert werden sie nur, wenn du es verlangst. Beim Holen fügt dieses iPhone nur die hinzu, die es nicht hat.",
+"en": "You can save your AI and voice keys in the account, encrypted with your secret. They're only saved when you ask. When you bring them back, this iPhone only adds the ones it doesn't have.",
+"fr": "Tu peux enregistrer tes clés d'IA et de voix dans le compte, chiffrées avec ton secret. Elles ne sont enregistrées que si tu le demandes. Quand tu les récupères, cet iPhone n'ajoute que celles qui lui manquent.",
+"it": "Puoi salvare le tue chiavi IA e vocali nell'account, cifrate con il tuo segreto. Vengono salvate solo quando lo chiedi. Quando le riporti, questo iPhone aggiunge solo quelle che non ha.",
+"ja": "AIと音声のキーを、秘密の言葉で暗号化してアカウントに保存できます。保存は、あなたが頼んだときだけです。戻すときは、このiPhoneにないキーだけが追加されます。",
+"pt": "Você pode guardar suas chaves de IA e de voz na conta, cifradas com o seu segredo. Só são guardadas quando você pede. Ao trazê-las, este iPhone só acrescenta as que não tem.",
+"ru": "Ключи ИИ и голоса можно сохранить в аккаунте, зашифровав вашим секретом. Сохраняются они только по вашему запросу. При загрузке на этот iPhone добавляются только те, которых нет.",
+"vi": "Bạn có thể lưu khóa AI và giọng nói trong tài khoản, được mã hóa bằng bí mật của bạn. Chỉ lưu khi bạn yêu cầu. Khi lấy về, iPhone này chỉ thêm những khóa còn thiếu."
+},
+"Entra en tu cuenta para guardar las claves.": {
+"de": "Melde dich an, um die Schlüssel zu speichern.",
+"en": "Sign in to your account to save the keys.",
+"fr": "Connecte-toi à ton compte pour enregistrer les clés.",
+"it": "Accedi al tuo account per salvare le chiavi.",
+"ja": "キーを保存するにはアカウントにログインしてください。",
+"pt": "Entre na sua conta para guardar as chaves.",
+"ru": "Войдите в аккаунт, чтобы сохранить ключи.",
+"vi": "Hãy đăng nhập tài khoản để lưu khóa."
+},
+"Escribe tu secreto para traer las claves. Para guardarlas, deja el campo vacío y elige «Código de recuperación» para hacer uno nuevo.": {
+"de": "Gib dein Geheimnis ein, um die Schlüssel zu holen. Zum Speichern lass das Feld leer und wähle «Wiederherstellungscode», um einen neuen zu erstellen.",
+"en": "Type your secret to bring the keys back. To save them, leave the field empty and choose «Recovery code» to make a new one.",
+"fr": "Saisis ton secret pour récupérer les clés. Pour les enregistrer, laisse le champ vide et choisis « Code de récupération » pour en créer un nouveau.",
+"it": "Scrivi il tuo segreto per riportare le chiavi. Per salvarle, lascia il campo vuoto e scegli «Codice di recupero» per crearne uno nuovo.",
+"ja": "キーを戻すには秘密の言葉を入力してください。保存するには欄を空にして「復旧コード」を選ぶと、新しいコードを作れます。",
+"pt": "Digite seu segredo para trazer as chaves. Para guardá-las, deixe o campo vazio e escolha «Código de recuperação» para criar um novo.",
+"ru": "Введите секрет, чтобы загрузить ключи. Чтобы сохранить, оставьте поле пустым и выберите «Код восстановления», чтобы создать новый.",
+"vi": "Nhập bí mật để lấy lại khóa. Để lưu, hãy để trống ô và chọn «Mã khôi phục» để tạo mã mới."
+},
+"Tu secreto (si ya lo tienes)": {
+"de": "Dein Geheimnis (falls du es schon hast)",
+"en": "Your secret (if you have it)",
+"fr": "Ton secret (si tu l'as déjà)",
+"it": "Il tuo segreto (se ce l'hai già)",
+"ja": "秘密の言葉（お持ちの場合）",
+"pt": "Seu segredo (se já tiver)",
+"ru": "Ваш секрет (если уже есть)",
+"vi": "Bí mật của bạn (nếu đã có)"
+},
+"Guardar mis claves en la cuenta": {
+"de": "Meine Schlüssel im Konto speichern",
+"en": "Save my keys to the account",
+"fr": "Enregistrer mes clés dans le compte",
+"it": "Salva le mie chiavi nell'account",
+"ja": "キーをアカウントに保存",
+"pt": "Guardar minhas chaves na conta",
+"ru": "Сохранить ключи в аккаунте",
+"vi": "Lưu khóa vào tài khoản"
+},
+"Traer mis claves": {
+"de": "Meine Schlüssel holen",
+"en": "Bring my keys back",
+"fr": "Récupérer mes clés",
+"it": "Riporta le mie chiavi",
+"ja": "キーを戻す",
+"pt": "Trazer minhas chaves",
+"ru": "Загрузить мои ключи",
+"vi": "Lấy lại khóa của tôi"
+},
+"Borrar claves de la cuenta": {
+"de": "Schlüssel aus dem Konto löschen",
+"en": "Erase keys from the account",
+"fr": "Effacer les clés du compte",
+"it": "Cancella chiavi dall'account",
+"ja": "アカウントからキーを削除",
+"pt": "Apagar chaves da conta",
+"ru": "Удалить ключи из аккаунта",
+"vi": "Xóa khóa khỏi tài khoản"
+},
+"Bloqueo": {
+"de": "Sperre",
+"en": "Lock",
+"fr": "Verrouillage",
+"it": "Blocco",
+"ja": "ロック",
+"pt": "Bloqueio",
+"ru": "Блокировка",
+"vi": "Khóa"
+},
+"Opcional. Capri te pide tu huella, tu cara o el código del iPhone. Capri no ve ni guarda nada de eso: usa el bloqueo del propio iPhone. Con el bloqueo puesto, la app no se ve en el selector de apps.": {
+"de": "Optional. Capri fragt nach deinem Fingerabdruck, deinem Gesicht oder dem Code des iPhones. Capri sieht und speichert davon nichts: es wird die Sperre des iPhones selbst genutzt. Mit eingeschalteter Sperre ist die App im App-Umschalter nicht zu sehen.",
+"en": "Optional. Capri asks for your fingerprint, your face or the iPhone's passcode. Capri never sees or keeps any of that: it uses the iPhone's own lock. With the lock on, the app doesn't show in the app switcher.",
+"fr": "Facultatif. Capri te demande ton empreinte, ton visage ou le code de l'iPhone. Capri ne voit ni ne garde rien de tout cela : il utilise le verrouillage de l'iPhone lui-même. Avec le verrouillage activé, l'app n'apparaît pas dans le sélecteur d'apps.",
+"it": "Facoltativo. Capri chiede la tua impronta, il tuo volto o il codice dell'iPhone. Capri non vede né conserva nulla di tutto questo: usa il blocco dello stesso iPhone. Con il blocco attivo, l'app non si vede nel selettore delle app.",
+"ja": "任意です。Capriは指紋、顔、またはiPhoneのパスコードを求めます。これらをCapriが見たり保存したりすることはありません。iPhone自身のロックを使います。ロックをオンにすると、アプリはApp切り替えの画面に表示されません。",
+"pt": "Opcional. A Capri pede sua digital, seu rosto ou o código do iPhone. A Capri não vê nem guarda nada disso: usa o bloqueio do próprio iPhone. Com o bloqueio ligado, o app não aparece no seletor de apps.",
+"ru": "Необязательно. Capri запрашивает отпечаток пальца, лицо или код iPhone. Capri ничего этого не видит и не хранит: используется собственная блокировка iPhone. С включённой блокировкой приложение не видно в переключателе приложений.",
+"vi": "Không bắt buộc. Capri yêu cầu vân tay, khuôn mặt hoặc mật mã của iPhone. Capri không thấy và không lưu bất kỳ thứ gì trong đó: nó dùng chính khóa của iPhone. Khi bật khóa, ứng dụng không hiện trong trình chuyển ứng dụng."
+},
+"Apagado": {
+"de": "Aus",
+"en": "Off",
+"fr": "Désactivé",
+"it": "Spento",
+"ja": "オフ",
+"pt": "Desligado",
+"ru": "Выкл.",
+"vi": "Tắt"
+},
+"Activado": {
+"de": "An",
+"en": "On",
+"fr": "Activé",
+"it": "Attivo",
+"ja": "オン",
+"pt": "Ligado",
+"ru": "Вкл.",
+"vi": "Bật"
+},
+"Pedirlo al volver": {
+"de": "Beim Zurückkehren fragen",
+"en": "Ask when coming back",
+"fr": "Demander au retour",
+"it": "Chiedi al ritorno",
+"ja": "戻ったときに確認",
+"pt": "Pedir ao voltar",
+"ru": "Запрашивать при возврате",
+"vi": "Hỏi khi quay lại"
+},
+"Al salir": {
+"de": "sofort",
+"en": "right away",
+"fr": "tout de suite",
+"it": "subito",
+"ja": "すぐ",
+"pt": "ao sair",
+"ru": "сразу",
+"vi": "ngay lập tức"
+},
+"Tras 1 minuto": {
+"de": "nach 1 Minute",
+"en": "after 1 minute",
+"fr": "après 1 minute",
+"it": "dopo 1 minuto",
+"ja": "1分後",
+"pt": "após 1 minuto",
+"ru": "через 1 минуту",
+"vi": "sau 1 phút"
+},
+"Tras 5 minutos": {
+"de": "nach 5 Minuten",
+"en": "after 5 minutes",
+"fr": "après 5 minutes",
+"it": "dopo 5 minuti",
+"ja": "5分後",
+"pt": "após 5 minutos",
+"ru": "через 5 минут",
+"vi": "sau 5 phút"
+},
+"Tras 15 minutos": {
+"de": "nach 15 Minuten",
+"en": "after 15 minutes",
+"fr": "après 15 minutes",
+"it": "dopo 15 minuti",
+"ja": "15分後",
+"pt": "após 15 minutos",
+"ru": "через 15 минут",
+"vi": "sau 15 phút"
+},
+"¿Borrar tu cuenta?": {
+"de": "Konto löschen?",
+"en": "Delete your account?",
+"fr": "Supprimer ton compte ?",
+"it": "Eliminare l'account?",
+"ja": "アカウントを削除しますか？",
+"pt": "Excluir sua conta?",
+"ru": "Удалить аккаунт?",
+"vi": "Xóa tài khoản của bạn?"
+},
+"Se borran tu copia de la nube, tus claves guardadas y tu cuenta. Lo de este iPhone se queda.": {
+"de": "Deine Kopie in der Cloud, deine gespeicherten Schlüssel und dein Konto werden gelöscht. Was auf diesem iPhone ist, bleibt.",
+"en": "Your cloud copy, your saved keys and your account will be deleted. What's on this iPhone stays.",
+"fr": "Ta copie dans le cloud, tes clés enregistrées et ton compte seront supprimés. Ce qui est sur cet iPhone reste.",
+"it": "Verranno cancellati la tua copia nel cloud, le chiavi salvate e il tuo account. Ciò che è su questo iPhone resta.",
+"ja": "クラウドのコピー、保存したキー、アカウントが削除されます。このiPhoneの内容はそのまま残ります。",
+"pt": "Sua cópia na nuvem, suas chaves guardadas e sua conta serão apagadas. O que está neste iPhone fica.",
+"ru": "Копия в облаке, сохранённые ключи и аккаунт будут удалены. Всё, что на этом iPhone, останется.",
+"vi": "Bản sao trên đám mây, các khóa đã lưu và tài khoản sẽ bị xóa. Những gì trên iPhone này vẫn giữ nguyên."
+},
+"¿Desactivar la copia privada?": {
+"de": "Privatkopie ausschalten?",
+"en": "Turn off private copy?",
+"fr": "Désactiver la copie privée ?",
+"it": "Disattivare la copia privata?",
+"ja": "非公開コピーをオフにしますか？",
+"pt": "Desativar a cópia privada?",
+"ru": "Выключить личную копию?",
+"vi": "Tắt bản sao riêng tư?"
+},
+"La copia vuelve a la nube sin cifrar, unida con lo que tiene este iPhone.": {
+"de": "Die Kopie kommt unverschlüsselt in die Cloud zurück, zusammengeführt mit dem, was auf diesem iPhone ist.",
+"en": "The copy goes back to the cloud unencrypted, merged with what this iPhone has.",
+"fr": "La copie repart dans le cloud sans chiffrement, fusionnée avec ce que contient cet iPhone.",
+"it": "La copia torna nel cloud senza cifratura, unita a ciò che c'è su questo iPhone.",
+"ja": "コピーは暗号化されない状態でクラウドに戻り、このiPhoneの内容と統合されます。",
+"pt": "A cópia volta para a nuvem sem cifra, unida ao que este iPhone tem.",
+"ru": "Копия вернётся в облако без шифрования, объединённая с тем, что есть на этом iPhone.",
+"vi": "Bản sao sẽ quay về đám mây không mã hóa, gộp với những gì có trên iPhone này."
+},
+"Desactivar": {
+"de": "Ausschalten",
+"en": "Turn off",
+"fr": "Désactiver",
+"it": "Disattiva",
+"ja": "オフにする",
+"pt": "Desligar",
+"ru": "Выключить",
+"vi": "Tắt"
+},
+"¿Perdiste tu secreto?": {
+"de": "Hast du dein Geheimnis verloren?",
+"en": "Did you lose your secret?",
+"fr": "Tu as perdu ton secret ?",
+"it": "Hai perso il tuo segreto?",
+"ja": "秘密の言葉を失くしましたか？",
+"pt": "Perdeu seu segredo?",
+"ru": "Вы потеряли секрет?",
+"vi": "Bạn đã mất bí mật?"
+},
+"La copia privada se borra y la copia normal se rehace solo con lo de este iPhone. Lo que solo estaba en la nube se pierde.": {
+"de": "Die Privatkopie wird gelöscht, und die normale Kopie wird nur aus den Daten dieses iPhones neu erstellt. Was nur in der Cloud war, geht verloren.",
+"en": "The private copy is deleted and the normal copy is rebuilt only from this iPhone's data. Anything that was only in the cloud is lost.",
+"fr": "La copie privée est supprimée et la copie normale est recréée uniquement à partir de cet iPhone. Ce qui n'existait que dans le cloud est perdu.",
+"it": "La copia privata viene cancellata e la copia normale viene ricreata solo con i dati di questo iPhone. Ciò che era solo nel cloud va perso.",
+"ja": "非公開コピーを削除し、通常のコピーをこのiPhoneのデータだけで作り直します。クラウドにしかなかったものは失われます。",
+"pt": "A cópia privada é apagada e a cópia normal é refeita só com o que está neste iPhone. O que estava só na nuvem se perde.",
+"ru": "Личная копия будет удалена, а обычная пересоздана только из данных этого iPhone. То, что было только в облаке, будет потеряно.",
+"vi": "Bản sao riêng tư sẽ bị xóa và bản sao thường chỉ được tạo lại từ dữ liệu trên iPhone này. Những gì chỉ có trên đám mây sẽ mất."
+},
+"¿Borrar las claves de la cuenta?": {
+"de": "Schlüssel aus dem Konto löschen?",
+"en": "Delete the keys from the account?",
+"fr": "Supprimer les clés du compte ?",
+"it": "Eliminare le chiavi dall'account?",
+"ja": "アカウントのキーを削除しますか？",
+"pt": "Excluir as chaves da conta?",
+"ru": "Удалить ключи из аккаунта?",
+"vi": "Xóa khóa khỏi tài khoản?"
+},
+"Las claves guardadas en la nube se borran. Las de este iPhone siguen aquí.": {
+"de": "Die in der Cloud gespeicherten Schlüssel werden gelöscht. Die Schlüssel dieses iPhones bleiben hier.",
+"en": "The keys saved in the cloud are deleted. This iPhone's keys stay here.",
+"fr": "Les clés enregistrées dans le cloud sont supprimées. Celles de cet iPhone restent ici.",
+"it": "Le chiavi salvate nel cloud vengono cancellate. Quelle di questo iPhone restano qui.",
+"ja": "クラウドに保存されたキーは削除されます。このiPhoneのキーはそのまま残ります。",
+"pt": "As chaves guardadas na nuvem são apagadas. As deste iPhone continuam aqui.",
+"ru": "Ключи, сохранённые в облаке, будут удалены. Ключи на этом iPhone останутся.",
+"vi": "Các khóa lưu trên đám mây sẽ bị xóa. Khóa trên iPhone này vẫn ở đây."
+},
+"Borrar claves": {
+"de": "Schlüssel löschen",
+"en": "Delete keys",
+"fr": "Supprimer les clés",
+"it": "Elimina chiavi",
+"ja": "キーを削除",
+"pt": "Excluir chaves",
+"ru": "Удалить ключи",
+"vi": "Xóa khóa"
+},
+"Capri está bloqueada": {
+"de": "Capri ist gesperrt",
+"en": "Capri is locked",
+"fr": "Capri est verrouillée",
+"it": "Capri è bloccata",
+"ja": "Capriはロックされています",
+"pt": "A Capri está bloqueada",
+"ru": "Capri заблокирована",
+"vi": "Capri đang bị khóa"
+},
+"Desbloquea con tu huella, tu cara o el código del iPhone.": {
+"de": "Entsperre mit deinem Fingerabdruck, deinem Gesicht oder dem Code des iPhones.",
+"en": "Unlock with your fingerprint, your face or the iPhone's passcode.",
+"fr": "Déverrouille avec ton empreinte, ton visage ou le code de l'iPhone.",
+"it": "Sblocca con la tua impronta, il tuo volto o il codice dell'iPhone.",
+"ja": "指紋、顔、またはiPhoneのパスコードで解除してください。",
+"pt": "Desbloqueie com sua digital, seu rosto ou o código do iPhone.",
+"ru": "Разблокируйте отпечатком, лицом или кодом iPhone.",
+"vi": "Mở khóa bằng vân tay, khuôn mặt hoặc mật mã iPhone."
+},
+"Desbloquear": {
+"de": "Entsperren",
+"en": "Unlock",
+"fr": "Déverrouiller",
+"it": "Sblocca",
+"ja": "ロック解除",
+"pt": "Desbloquear",
+"ru": "Разблокировать",
+"vi": "Mở khóa"
+},
+"Te mandamos un correo para poner una contraseña nueva. Revisa también la carpeta de spam.": {
+"de": "Wir haben dir eine E-Mail geschickt, um ein neues Passwort festzulegen. Schau auch im Spam-Ordner nach.",
+"en": "We sent you an email to set a new password. Check your spam folder too.",
+"fr": "Nous t'avons envoyé un e-mail pour définir un nouveau mot de passe. Pense aussi à vérifier tes spams.",
+"it": "Ti abbiamo inviato un'email per impostare una nuova password. Controlla anche la cartella dello spam.",
+"ja": "新しいパスワードを設定するためのメールを送りました。迷惑メールフォルダもご確認ください。",
+"pt": "Mandamos um e-mail para criar uma senha nova. Confira também a pasta de spam.",
+"ru": "Мы отправили письмо для нового пароля. Проверьте также папку «Спам».",
+"vi": "Chúng tôi đã gửi email để đặt mật khẩu mới. Hãy kiểm tra cả thư mục spam."
+},
+"Cerraste tu sesión. Lo de este iPhone sigue aquí.": {
+"de": "Du hast dich abgemeldet. Was auf diesem iPhone ist, bleibt hier.",
+"en": "You signed out. What's on this iPhone stays here.",
+"fr": "Tu t'es déconnecté. Ce qui est sur cet iPhone reste ici.",
+"it": "Hai effettuato l'uscita. Ciò che è su questo iPhone resta qui.",
+"ja": "ログアウトしました。このiPhoneの内容はそのまま残ります。",
+"pt": "Você saiu da conta. O que está neste iPhone continua aqui.",
+"ru": "Вы вышли из аккаунта. Всё, что на этом iPhone, осталось здесь.",
+"vi": "Bạn đã đăng xuất. Những gì trên iPhone này vẫn ở đây."
+},
+"Tu cuenta y su copia en la nube se borraron. Lo de este iPhone sigue aquí.": {
+"de": "Dein Konto und seine Kopie in der Cloud wurden gelöscht. Was auf diesem iPhone ist, bleibt hier.",
+"en": "Your account and its cloud copy were deleted. What's on this iPhone stays here.",
+"fr": "Ton compte et sa copie dans le cloud ont été supprimés. Ce qui est sur cet iPhone reste ici.",
+"it": "Il tuo account e la sua copia nel cloud sono stati eliminati. Ciò che è su questo iPhone resta qui.",
+"ja": "アカウントとクラウドのコピーを削除しました。このiPhoneの内容はそのまま残ります。",
+"pt": "Sua conta e a cópia na nuvem foram apagadas. O que está neste iPhone continua aqui.",
+"ru": "Аккаунт и его копия в облаке удалены. Всё, что на этом iPhone, осталось здесь.",
+"vi": "Tài khoản và bản sao trên đám mây đã bị xóa. Những gì trên iPhone này vẫn ở đây."
+},
+"Cuenta lista. Guardé en la nube la copia de este iPhone.": {
+"de": "Konto bereit. Ich habe die Kopie dieses iPhones in der Cloud gespeichert.",
+"en": "Account ready. I saved this iPhone's copy to the cloud.",
+"fr": "Compte prêt. J'ai enregistré dans le cloud la copie de cet iPhone.",
+"it": "Account pronto. Ho salvato nel cloud la copia di questo iPhone.",
+"ja": "アカウントの準備ができました。このiPhoneのコピーをクラウドに保存しました。",
+"pt": "Conta pronta. Salvei na nuvem a cópia deste iPhone.",
+"ru": "Аккаунт готов. Копия этого iPhone сохранена в облаке.",
+"vi": "Tài khoản đã sẵn sàng. Tôi đã lưu bản sao của iPhone này lên đám mây."
+},
+"Tu cuenta tiene copia privada. Escribe tu secreto abajo para abrirla.": {
+"de": "Dein Konto hat eine Privatkopie. Gib unten dein Geheimnis ein, um sie zu öffnen.",
+"en": "Your account has a private copy. Type your secret below to open it.",
+"fr": "Ton compte a une copie privée. Saisis ton secret ci-dessous pour l'ouvrir.",
+"it": "Il tuo account ha una copia privata. Scrivi il tuo segreto qui sotto per aprirla.",
+"ja": "アカウントには非公開コピーがあります。開くには下に秘密の言葉を入力してください。",
+"pt": "Sua conta tem uma cópia privada. Digite seu segredo abaixo para abri-la.",
+"ru": "В вашем аккаунте есть личная копия. Введите секрет ниже, чтобы открыть её.",
+"vi": "Tài khoản của bạn có bản sao riêng tư. Nhập bí mật bên dưới để mở."
+},
+"Ya hay una copia en tu cuenta. «Traer mi copia» la pone en este iPhone; «Guardar ahora» guarda lo de aquí y une el chat con la nube.": {
+"de": "In deinem Konto gibt es schon eine Kopie. «Meine Kopie holen» legt sie auf dieses iPhone; «Jetzt speichern» speichert das, was hier ist, und führt den Chat mit der Cloud zusammen.",
+"en": "There's already a copy in your account. «Bring my copy» puts it on this iPhone; «Save now» saves what's here and merges the chat with the cloud.",
+"fr": "Il existe déjà une copie dans ton compte. « Récupérer ma copie » la met sur cet iPhone ; « Enregistrer maintenant » enregistre ce qui est ici et fusionne le chat avec le cloud.",
+"it": "C'è già una copia nel tuo account. «Riporta la mia copia» la mette su questo iPhone; «Salva ora» salva ciò che c'è qui e unisce la chat con il cloud.",
+"ja": "アカウントにはすでにコピーがあります。「コピーを戻す」でこのiPhoneに反映、「今すぐ保存」でこのiPhoneの内容を保存し、チャットをクラウドと統合します。",
+"pt": "Já existe uma cópia na sua conta. «Trazer minha cópia» a põe neste iPhone; «Salvar agora» salva o que está aqui e une o chat com a nuvem.",
+"ru": "В аккаунте уже есть копия. «Загрузить мою копию» перенесёт её на этот iPhone; «Сохранить сейчас» сохранит данные отсюда и объединит чат с облаком.",
+"vi": "Tài khoản đã có bản sao. «Lấy bản sao của tôi» sẽ đưa bản đó về iPhone này; «Lưu ngay» sẽ lưu những gì có ở đây và gộp trò chuyện với đám mây."
+},
+"Guardado en tu cuenta.": {
+"de": "In deinem Konto gespeichert.",
+"en": "Saved to your account.",
+"fr": "Enregistré dans ton compte.",
+"it": "Salvato nel tuo account.",
+"ja": "アカウントに保存しました。",
+"pt": "Salvo na sua conta.",
+"ru": "Сохранено в аккаунте.",
+"vi": "Đã lưu vào tài khoản của bạn."
+},
+"Copia traída. Cierra y vuelve a abrir Capri para verlo todo.": {
+"de": "Kopie geholt. Schließe Capri und öffne es erneut, um alles zu sehen.",
+"en": "Copy brought over. Close and reopen Capri to see everything.",
+"fr": "Copie récupérée. Ferme et rouvre Capri pour tout voir.",
+"it": "Copia riportata. Chiudi e riapri Capri per vedere tutto.",
+"ja": "コピーを取り込みました。Capriを閉じて開き直すと全部反映されます。",
+"pt": "Cópia trazida. Feche e abra a Capri de novo para ver tudo.",
+"ru": "Копия загружена. Закройте и снова откройте Capri, чтобы увидеть всё.",
+"vi": "Đã lấy bản sao về. Hãy đóng rồi mở lại Capri để xem đầy đủ."
+},
+"Copia privada abierta. Cierra y vuelve a abrir Capri para verlo todo.": {
+"de": "Privatkopie geöffnet. Schließe Capri und öffne es erneut, um alles zu sehen.",
+"en": "Private copy opened. Close and reopen Capri to see everything.",
+"fr": "Copie privée ouverte. Ferme et rouvre Capri pour tout voir.",
+"it": "Copia privata aperta. Chiudi e riapri Capri per vedere tutto.",
+"ja": "非公開コピーを開きました。Capriを閉じて開き直すと全部反映されます。",
+"pt": "Cópia privada aberta. Feche e abra a Capri de novo para ver tudo.",
+"ru": "Личная копия открыта. Закройте и снова откройте Capri, чтобы увидеть всё.",
+"vi": "Đã mở bản sao riêng tư. Hãy đóng rồi mở lại Capri để xem đầy đủ."
+},
+"Copia privada activada. Tu copia en la nube ya va cifrada.": {
+"de": "Privatkopie eingeschaltet. Deine Kopie in der Cloud ist jetzt verschlüsselt.",
+"en": "Private copy turned on. Your cloud copy is now encrypted.",
+"fr": "Copie privée activée. Ta copie dans le cloud est maintenant chiffrée.",
+"it": "Copia privata attivata. La tua copia nel cloud ora è cifrata.",
+"ja": "非公開コピーをオンにしました。クラウドのコピーは暗号化されています。",
+"pt": "Cópia privada ativada. Sua cópia na nuvem agora está cifrada.",
+"ru": "Личная копия включена. Копия в облаке теперь зашифрована.",
+"vi": "Đã bật bản sao riêng tư. Bản sao trên đám mây giờ đã được mã hóa."
+},
+"Copia privada desactivada. Tu copia normal está otra vez en la nube.": {
+"de": "Privatkopie ausgeschaltet. Deine normale Kopie ist wieder in der Cloud.",
+"en": "Private copy turned off. Your normal copy is back in the cloud.",
+"fr": "Copie privée désactivée. Ta copie normale est de nouveau dans le cloud.",
+"it": "Copia privata disattivata. La tua copia normale è di nuovo nel cloud.",
+"ja": "非公開コピーをオフにしました。通常のコピーがクラウドに戻りました。",
+"pt": "Cópia privada desativada. Sua cópia normal voltou para a nuvem.",
+"ru": "Личная копия выключена. Обычная копия снова в облаке.",
+"vi": "Đã tắt bản sao riêng tư. Bản sao thường đã trở lại đám mây."
+},
+"Secreto cambiado. Guárdalo: sin él no se abren tus copias.": {
+"de": "Geheimnis geändert. Bewahre es gut auf: ohne es lassen sich deine Kopien nicht öffnen.",
+"en": "Secret changed. Keep it safe: without it, your copies can't be opened.",
+"fr": "Secret modifié. Garde-le précieusement : sans lui, tes copies ne s'ouvrent pas.",
+"it": "Segreto cambiato. Conservalo: senza di lui le tue copie non si aprono.",
+"ja": "秘密の言葉を変更しました。大切に保管してください。これがないとコピーは開けません。",
+"pt": "Segredo trocado. Guarde-o: sem ele, suas cópias não abrem.",
+"ru": "Секрет изменён. Сохраните его: без него копии не открыть.",
+"vi": "Đã đổi bí mật. Hãy cất kỹ: không có nó thì không mở được bản sao."
+},
+"Claves guardadas en tu cuenta.": {
+"de": "Schlüssel in deinem Konto gespeichert.",
+"en": "Keys saved to your account.",
+"fr": "Clés enregistrées dans ton compte.",
+"it": "Chiavi salvate nel tuo account.",
+"ja": "キーをアカウントに保存しました。",
+"pt": "Chaves salvas na sua conta.",
+"ru": "Ключи сохранены в аккаунте.",
+"vi": "Đã lưu khóa vào tài khoản."
+},
+"Ya tenías esas claves en este iPhone.": {
+"de": "Diese Schlüssel waren auf diesem iPhone schon vorhanden.",
+"en": "This iPhone already had those keys.",
+"fr": "Cet iPhone avait déjà ces clés.",
+"it": "Questo iPhone aveva già quelle chiavi.",
+"ja": "このiPhoneにはそのキーがすでにありました。",
+"pt": "Este iPhone já tinha essas chaves.",
+"ru": "Эти ключи уже были на этом iPhone.",
+"vi": "iPhone này đã có những khóa đó rồi."
+},
+"Claves traídas a este iPhone.": {
+"de": "Schlüssel auf dieses iPhone geholt.",
+"en": "Keys brought to this iPhone.",
+"fr": "Clés récupérées sur cet iPhone.",
+"it": "Chiavi riportate su questo iPhone.",
+"ja": "キーをこのiPhoneに取り込みました。",
+"pt": "Chaves trazidas para este iPhone.",
+"ru": "Ключи загружены на этот iPhone.",
+"vi": "Đã lấy khóa về iPhone này."
+},
+"Las claves se borraron de tu cuenta. Las de este iPhone siguen aquí.": {
+"de": "Die Schlüssel wurden aus deinem Konto gelöscht. Die Schlüssel dieses iPhones bleiben hier.",
+"en": "The keys were deleted from your account. This iPhone's keys stay here.",
+"fr": "Les clés ont été supprimées de ton compte. Celles de cet iPhone restent ici.",
+"it": "Le chiavi sono state eliminate dal tuo account. Quelle di questo iPhone restano qui.",
+"ja": "アカウントからキーを削除しました。このiPhoneのキーはそのまま残ります。",
+"pt": "As chaves foram apagadas da sua conta. As deste iPhone continuam aqui.",
+"ru": "Ключи удалены из аккаунта. Ключи на этом iPhone остались.",
+"vi": "Các khóa đã bị xóa khỏi tài khoản. Khóa trên iPhone này vẫn còn đây."
+},
+"Algo falló. Inténtalo de nuevo.": {
+"de": "Etwas ist schiefgelaufen. Versuch es nochmal.",
+"en": "Something went wrong. Try again.",
+"fr": "Un problème est survenu. Réessaie.",
+"it": "Qualcosa è andato storto. Riprova.",
+"ja": "うまくいきませんでした。もう一度試してね。",
+"pt": "Algo deu errado. Tente de novo.",
+"ru": "Что-то пошло не так. Попробуй ещё раз.",
+"vi": "Có lỗi xảy ra. Thử lại."
+},
+"Entra en tu cuenta para hacer esto.": {
+"de": "Melde dich an, um das zu tun.",
+"en": "Sign in to your account to do this.",
+"fr": "Connecte-toi à ton compte pour faire ça.",
+"it": "Accedi al tuo account per farlo.",
+"ja": "これを行うにはアカウントにログインしてください。",
+"pt": "Entre na sua conta para fazer isso.",
+"ru": "Войдите в аккаунт, чтобы это сделать.",
+"vi": "Hãy đăng nhập tài khoản để thực hiện."
+},
+"Escribe tu secreto para seguir. Sin él no se abre tu copia privada.": {
+"de": "Gib dein Geheimnis ein, um fortzufahren. Ohne es lässt sich deine Privatkopie nicht öffnen.",
+"en": "Type your secret to continue. Without it, your private copy can't be opened.",
+"fr": "Saisis ton secret pour continuer. Sans lui, ta copie privée ne s'ouvre pas.",
+"it": "Scrivi il tuo segreto per continuare. Senza di lui la tua copia privata non si apre.",
+"ja": "続けるには秘密の言葉を入力してください。ないと非公開コピーは開けません。",
+"pt": "Digite seu segredo para continuar. Sem ele, sua cópia privada não abre.",
+"ru": "Введите секрет, чтобы продолжить. Без него личную копию не открыть.",
+"vi": "Nhập bí mật để tiếp tục. Không có nó thì không mở được bản sao riêng tư."
+},
+"Ese secreto no abre tu copia privada.": {
+"de": "Dieses Geheimnis öffnet deine private Kopie nicht.",
+"en": "That secret doesn't open your private copy.",
+"fr": "Ce secret n'ouvre pas ta copie privée.",
+"it": "Quel segreto non apre la tua copia privata.",
+"ja": "その秘密ではプライベートコピーを開けません。",
+"pt": "Esse segredo não abre sua cópia privada.",
+"ru": "Этот секрет не открывает приватную копию.",
+"vi": "Bí mật đó không mở được bản sao riêng tư của bạn."
+},
+"Tu copia privada es de una versión más nueva de Capri. Actualiza la app para abrirla.": {
+"de": "Deine private Kopie stammt von einer neueren Capri-Version. Aktualisiere die App, um sie zu öffnen.",
+"en": "Your private copy comes from a newer Capri. Update the app to open it.",
+"fr": "Ta copie privée vient d'une version plus récente de Capri. Mets l'appli à jour pour l'ouvrir.",
+"it": "La tua copia privata viene da una versione più recente di Capri. Aggiorna l'app per aprirla.",
+"ja": "プライベートコピーはより新しいCapriのものです。アプリを更新して開いてください。",
+"pt": "Sua cópia privada é de uma versão mais nova da Capri. Atualize o app para abri-la.",
+"ru": "Приватная копия создана более новой версией Capri. Обнови приложение, чтобы открыть её.",
+"vi": "Bản sao riêng tư của bạn đến từ phiên bản Capri mới hơn. Hãy cập nhật ứng dụng để mở."
+},
+"La contraseña debe tener al menos 10 caracteres.": {
+"de": "Das Passwort muss mindestens 10 Zeichen haben.",
+"en": "The password must be at least 10 characters.",
+"fr": "Le mot de passe doit faire au moins 10 caractères.",
+"it": "La password deve avere almeno 10 caratteri.",
+"ja": "パスワードは10文字以上にしてください。",
+"pt": "A senha precisa ter pelo menos 10 caracteres.",
+"ru": "Пароль должен быть не короче 10 символов.",
+"vi": "Mật khẩu phải có ít nhất 10 ký tự."
+},
+"Usa el mismo secreto que tu copia privada.": {
+"de": "Verwende dasselbe Geheimnis wie deine Privatkopie.",
+"en": "Use the same secret as your private copy.",
+"fr": "Utilise le même secret que ta copie privée.",
+"it": "Usa lo stesso segreto della tua copia privata.",
+"ja": "非公開コピーと同じ秘密の言葉を使ってください。",
+"pt": "Use o mesmo segredo da sua cópia privada.",
+"ru": "Используйте тот же секрет, что и для личной копии.",
+"vi": "Hãy dùng cùng bí mật với bản sao riêng tư."
+},
+"No pude comprobar la copia privada, así que no cambié nada. Intenta de nuevo.": {
+"de": "Ich konnte die private Kopie nicht prüfen, deshalb wurde nichts geändert. Versuche es erneut.",
+"en": "I couldn't check the private copy, so nothing was changed. Try again.",
+"fr": "Je n'ai pas pu vérifier la copie privée, donc rien n'a changé. Réessaie.",
+"it": "Non sono riuscita a verificare la copia privata, quindi non ho cambiato nulla. Riprova.",
+"ja": "プライベートコピーを確認できなかったため、何も変更していません。もう一度お試しください。",
+"pt": "Não consegui verificar a cópia privada, então nada mudou. Tente de novo.",
+"ru": "Не удалось проверить приватную копию, поэтому ничего не изменилось. Попробуй ещё раз.",
+"vi": "Không kiểm tra được bản sao riêng tư nên chưa thay đổi gì. Hãy thử lại."
+},
+"Tu memoria es demasiado grande para la nube.": {
+"de": "Dein Gedächtnis ist zu groß für die Cloud.",
+"en": "Your memory is too big for the cloud.",
+"fr": "Ta mémoire est trop grande pour le cloud.",
+"it": "La tua memoria è troppo grande per il cloud.",
+"ja": "メモリーがクラウドには大きすぎます。",
+"pt": "Sua memória é grande demais para a nuvem.",
+"ru": "Память слишком велика для облака.",
+"vi": "Trí nhớ của bạn quá lớn cho đám mây."
+},
+"Tu cuenta aún no tiene copia.": {
+"de": "Dein Konto hat noch keine Kopie.",
+"en": "Your account has no copy yet.",
+"fr": "Ton compte n'a pas encore de copie.",
+"it": "Il tuo account non ha ancora una copia.",
+"ja": "まだコピーがありません。",
+"pt": "Sua conta ainda não tem cópia.",
+"ru": "В аккаунте ещё нет копии.",
+"vi": "Tài khoản chưa có bản sao."
+},
+"No hay claves guardadas en tu cuenta.": {
+"de": "In deinem Konto sind keine Schlüssel gespeichert.",
+"en": "There are no saved keys in your account.",
+"fr": "Il n'y a aucune clé sauvegardée dans ton compte.",
+"it": "Nel tuo account non ci sono chiavi salvate.",
+"ja": "アカウントに保存されたキーはありません。",
+"pt": "Não há chaves salvas na sua conta.",
+"ru": "В твоём аккаунте нет сохранённых ключей.",
+"vi": "Tài khoản của bạn chưa có khóa nào được lưu."
+},
+"Ese código o contraseña no abre tus claves guardadas.": {
+"de": "Dieser Code oder dieses Passwort öffnet deine gespeicherten Schlüssel nicht.",
+"en": "That code or password doesn't open your saved keys.",
+"fr": "Ce code ou mot de passe n'ouvre pas tes clés sauvegardées.",
+"it": "Quel codice o quella password non aprono le tue chiavi salvate.",
+"ja": "そのコードまたはパスワードでは、保存したキーを開けません。",
+"pt": "Esse código ou senha não abre suas chaves salvas.",
+"ru": "Этот код или пароль не открывает твои сохранённые ключи.",
+"vi": "Mã hoặc mật khẩu này không mở được các khóa đã lưu của bạn."
+},
+"Esas claves las guardó una versión más nueva de Capri: actualiza la app.": {
+"de": "Diese Schlüssel wurden von einer neueren Capri-Version gespeichert: aktualisiere die App.",
+"en": "Those keys were saved by a newer Capri: update the app.",
+"fr": "Ces clés ont été sauvegardées par une version plus récente de Capri : mets l'app à jour.",
+"it": "Quelle chiavi sono state salvate da una versione più recente di Capri: aggiorna l'app.",
+"ja": "これらのキーは、より新しいCapriで保存されています。アプリを更新してください。",
+"pt": "Essas chaves foram salvas por uma Capri mais nova: atualize o app.",
+"ru": "Эти ключи сохранила более новая версия Capri: обнови приложение.",
+"vi": "Các khóa này được lưu bởi phiên bản Capri mới hơn: hãy cập nhật ứng dụng."
+},
+"Este iPhone no tiene claves que guardar.": {
+"de": "Auf diesem iPhone gibt es keine Schlüssel zum Speichern.",
+"en": "This iPhone has no keys to save.",
+"fr": "Cet iPhone n'a pas de clés à enregistrer.",
+"it": "Questo iPhone non ha chiavi da salvare.",
+"ja": "このiPhoneには保存するキーがありません。",
+"pt": "Este iPhone não tem chaves para guardar.",
+"ru": "На этом iPhone нет ключей для сохранения.",
+"vi": "iPhone này không có khóa nào để lưu."
+},
+"El servidor de cuentas llegó a su límite de hoy. Tu copia está a salvo en el teléfono; Capri lo reintentará más tarde.": {
+"de": "Der Kontenserver hat sein Tageslimit erreicht. Deine Kopie ist sicher auf dem Telefon; Capri versucht es später erneut.",
+"en": "The account server has reached its limit for today. Your copy is safe on the phone; Capri will try again later.",
+"fr": "Le serveur de comptes a atteint sa limite du jour. Votre copie est en sécurité sur le téléphone ; Capri réessaiera plus tard.",
+"it": "Il server degli account ha raggiunto il limite di oggi. La tua copia è al sicuro sul telefono; Capri riproverà più tardi.",
+"ja": "アカウントのサーバーが本日の上限に達しました。コピーはスマホに安全に保存されています。Capriは後で再試行します。",
+"pt": "O servidor de contas atingiu o limite de hoje. Sua cópia está segura no celular; a Capri tentará de novo mais tarde.",
+"ru": "Сервер аккаунтов достиг дневного лимита. Ваша копия в безопасности на телефоне; Capri повторит попытку позже.",
+"vi": "Máy chủ tài khoản đã đạt giới hạn trong ngày. Bản sao của bạn an toàn trên điện thoại; Capri sẽ thử lại sau."
+},
+"Ese correo ya tiene cuenta: mejor entra.": {
+"de": "Diese E-Mail hat schon ein Konto: melde dich an.",
+"en": "That email already has an account: sign in instead.",
+"fr": "Cet e-mail a déjà un compte : connecte-toi.",
+"it": "Questa email ha già un account: accedi.",
+"ja": "このメールはもう登録済み。ログインしてね。",
+"pt": "Esse e-mail já tem conta: é só entrar.",
+"ru": "У этой почты уже есть аккаунт: просто войди.",
+"vi": "Email này đã có tài khoản: hãy đăng nhập."
+},
+"La contraseña necesita al menos 6 caracteres.": {
+"de": "Das Passwort braucht mindestens 6 Zeichen.",
+"en": "The password needs at least 6 characters.",
+"fr": "Le mot de passe doit avoir au moins 6 caractères.",
+"it": "La password deve avere almeno 6 caratteri.",
+"ja": "パスワードは6文字以上必要です。",
+"pt": "A senha precisa de pelo menos 6 caracteres.",
+"ru": "Пароль должен быть не короче 6 символов.",
+"vi": "Mật khẩu cần ít nhất 6 ký tự."
+},
+"Ese correo no se ve bien.": {
+"de": "Diese E-Mail sieht nicht richtig aus.",
+"en": "That email doesn't look right.",
+"fr": "Cet e-mail n'a pas l'air correct.",
+"it": "Questa email non sembra corretta.",
+"ja": "メールアドレスが正しくないみたい。",
+"pt": "Esse e-mail não parece certo.",
+"ru": "Почта выглядит неверно.",
+"vi": "Email có vẻ không đúng."
+},
+"Demasiados intentos. Espera unos minutos.": {
+"de": "Zu viele Versuche. Warte ein paar Minuten.",
+"en": "Too many tries. Wait a few minutes.",
+"fr": "Trop d'essais. Attends quelques minutes.",
+"it": "Troppi tentativi. Aspetta qualche minuto.",
+"ja": "試行が多すぎます。数分待ってね。",
+"pt": "Tentativas demais. Espere alguns minutos.",
+"ru": "Слишком много попыток. Подожди несколько минут.",
+"vi": "Thử quá nhiều lần. Đợi vài phút."
+},
+"Correo o contraseña incorrectos.": {
+"de": "E-Mail oder Passwort falsch.",
+"en": "Wrong email or password.",
+"fr": "E-mail ou mot de passe incorrect.",
+"it": "Email o password errate.",
+"ja": "メールかパスワードが違います。",
+"pt": "E-mail ou senha incorretos.",
+"ru": "Неверная почта или пароль.",
+"vi": "Sai email hoặc mật khẩu."
+},
+"Tu sesión terminó: vuelve a entrar.": {
+"de": "Deine Sitzung ist abgelaufen: melde dich neu an.",
+"en": "Your session ended: sign in again.",
+"fr": "Ta session a expiré : reconnecte-toi.",
+"it": "La sessione è scaduta: accedi di nuovo.",
+"ja": "セッションが切れました。もう一度ログインしてね。",
+"pt": "Sua sessão acabou: entre de novo.",
+"ru": "Сессия закончилась: войди снова.",
+"vi": "Phiên đã hết: đăng nhập lại."
+},
+"Sin conexión. Inténtalo en un momento.": {
+"de": "Keine Verbindung. Versuch es gleich nochmal.",
+"en": "No connection. Try again in a moment.",
+"fr": "Pas de connexion. Réessaie dans un moment.",
+"it": "Nessuna connessione. Riprova tra poco.",
+"ja": "接続がありません。少しして試してね。",
+"pt": "Sem conexão. Tente de novo daqui a pouco.",
+"ru": "Нет связи. Попробуй чуть позже.",
+"vi": "Không có kết nối. Thử lại sau."
+},
+"Desbloquear Capri": {
+"de": "Capri entsperren",
+"en": "Unlock Capri",
+"fr": "Déverrouiller Capri",
+"it": "Sblocca Capri",
+"ja": "Capriのロックを解除",
+"pt": "Desbloquear a Capri",
+"ru": "Разблокировать Capri",
+"vi": "Mở khóa Capri"
+},
+"Primero pon un código en tu iPhone (Ajustes › Face ID y código, o Touch ID y código).": {
+"de": "Lege zuerst einen Code auf deinem iPhone fest (Einstellungen › Face ID & Code oder Touch ID & Code).",
+"en": "First set a passcode on your iPhone (Settings › Face ID & Passcode, or Touch ID & Passcode).",
+"fr": "Définis d'abord un code sur ton iPhone (Réglages › Face ID et code, ou Touch ID et code).",
+"it": "Prima imposta un codice sul tuo iPhone (Impostazioni › Face ID e codice, o Touch ID e codice).",
+"ja": "まずiPhoneにパスコードを設定してください（設定 › Face IDとパスコード、またはTouch IDとパスコード）。",
+"pt": "Primeiro defina um código no seu iPhone (Ajustes › Face ID e código, ou Touch ID e código).",
+"ru": "Сначала задайте код на iPhone (Настройки › Face ID и код или Touch ID и код).",
+"vi": "Trước tiên hãy đặt mật mã cho iPhone (Cài đặt › Face ID và mật mã, hoặc Touch ID và mật mã)."
+},
+"Activar el bloqueo de Capri": {
+"de": "Capri-Sperre einschalten",
+"en": "Turn on Capri's lock",
+"fr": "Activer le verrouillage de Capri",
+"it": "Attiva il blocco di Capri",
+"ja": "Capriのロックをオンにする",
+"pt": "Ativar o bloqueio da Capri",
+"ru": "Включить блокировку Capri",
+"vi": "Bật khóa Capri"
+},
+"Quitar el bloqueo de Capri": {
+"de": "Capri-Sperre ausschalten",
+"en": "Turn off Capri's lock",
+"fr": "Désactiver le verrouillage de Capri",
+"it": "Disattiva il blocco di Capri",
+"ja": "Capriのロックをオフにする",
+"pt": "Desativar o bloqueio da Capri",
+"ru": "Выключить блокировку Capri",
+"vi": "Tắt khóa Capri"
+},
+"Bloqueo activado.": {
+"de": "Sperre aktiviert.",
+"en": "Lock is on.",
+"fr": "Verrouillage activé.",
+"it": "Blocco attivato.",
+"ja": "ロックをオンにしました。",
+"pt": "Bloqueio ativado.",
+"ru": "Блокировка включена.",
+"vi": "Đã bật khóa."
+},
+"Tu iPhone ya no tiene código ni Face ID, así que el bloqueo de Capri se apagó.": {
+"de": "Dein iPhone hat keinen Code und kein Face ID mehr, daher wurde die Sperre von Capri ausgeschaltet.",
+"en": "Your iPhone no longer has a passcode or Face ID, so Capri's lock was turned off.",
+"fr": "Ton iPhone n'a plus de code ni de Face ID, donc le verrouillage de Capri a été désactivé.",
+"it": "Il tuo iPhone non ha più codice né Face ID, quindi il blocco di Capri è stato disattivato.",
+"ja": "iPhoneにパスコードもFace IDもなくなったため、Capriのロックはオフになりました。",
+"pt": "Seu iPhone não tem mais código nem Face ID, então o bloqueio da Capri foi desativado.",
+"ru": "На iPhone больше нет кода и Face ID, поэтому блокировка Capri выключена.",
+"vi": "iPhone của bạn không còn mật mã hoặc Face ID nên khóa Capri đã bị tắt."
+},
+"Lo que Capri sabe de ti: cómo te llama, tu cumpleaños, lo que recuerda y cómo te cuida.": {
+"de": "Was Capri über dich weiß: wie sie dich nennt, dein Geburtstag, woran sie sich erinnert und wie sie auf dich aufpasst.",
+"en": "What Capri knows about you: what she calls you, your birthday, what she remembers and how she looks after you.",
+"fr": "Ce que Capri sait de toi : comment elle t’appelle, ton anniversaire, ce dont elle se souvient et comment elle prend soin de toi.",
+"it": "Cosa sa Capri di te: come ti chiama, il tuo compleanno, cosa ricorda e come si prende cura di te.",
+"ja": "カプリがあなたについて知っていること：呼び名、誕生日、覚えていること、気づかい方。",
+"pt": "O que a Capri sabe de você: como te chama, seu aniversário, o que ela lembra e como cuida de você.",
+"ru": "Что Капри знает о тебе: как тебя называет, твой день рождения, что помнит и как заботится о тебе.",
+"vi": "Những gì Capri biết về bạn: cô ấy gọi bạn là gì, sinh nhật của bạn, những gì cô ấy nhớ và cách cô ấy chăm sóc bạn."
+},
+"Tu memoria y tus ajustes guardados en la nube.": {
+"de": "Dein Gedächtnis und deine Einstellungen in der Cloud.",
+"en": "Your memory and settings saved in the cloud.",
+"fr": "Ta mémoire et tes réglages sauvegardés dans le cloud.",
+"it": "La tua memoria e le tue impostazioni salvate nel cloud.",
+"ja": "クラウドに保存したあなたの記憶と設定。",
+"pt": "Sua memória e seus ajustes salvos na nuvem.",
+"ru": "Твоя память и настройки в облаке.",
+"vi": "Bộ nhớ và cài đặt của bạn lưu trên đám mây."
+},
+"Lo que recuerda de ti": {
+"de": "Was sie über dich weiß",
+"en": "What she remembers about you",
+"fr": "Ce qu’elle retient de toi",
+"it": "Cosa ricorda di te",
+"ja": "あなたについて覚えていること",
+"pt": "O que ela lembra de você",
+"ru": "Что она помнит о тебе",
+"vi": "Những gì cô ấy nhớ về bạn"
+},
+"Lo que recuerda de ti y lo que quieres que olvide.": {
+"de": "Was sie sich über dich merkt und was sie vergessen soll.",
+"en": "What she remembers about you, and what to forget.",
+"fr": "Ce qu’elle retient de toi, et quoi oublier.",
+"it": "Cosa ricorda di te e cosa dimenticare.",
+"ja": "彼女が覚えていること、忘れてほしいこと。",
+"pt": "O que ela lembra de você e o que esquecer.",
+"ru": "Что она помнит о тебе и что забыть.",
+"vi": "Những gì cô ấy nhớ về bạn, và điều cần quên."
+},
+"Historial de chat": {
+"de": "Chatverlauf",
+"en": "Chat history",
+"fr": "Historique du chat",
+"it": "Cronologia chat",
+"ja": "チャット履歴",
+"pt": "Histórico do chat",
+"ru": "История чата",
+"vi": "Lịch sử chat"
+},
+"Todas tus pláticas con ella.": {
+"de": "Alle deine Chats mit ihr.",
+"en": "All your chats with her.",
+"fr": "Toutes tes discussions avec elle.",
+"it": "Tutte le tue chat con lei.",
+"ja": "彼女とのすべての会話。",
+"pt": "Todas as suas conversas com ela.",
+"ru": "Все твои разговоры с ней.",
+"vi": "Tất cả cuộc trò chuyện với cô ấy."
+},
+"Neurodanzas": {
+"de": "Neurotänze",
+"en": "Neurodances",
+"fr": "Neurodanses",
+"it": "Neurodanze",
+"ja": "ニューロダンス",
+"pt": "Neurodanças",
+"ru": "Нейротанцы",
+"vi": "Neurodance"
+},
+"Las neurodanzas que graba para ti.": {
+"de": "Die Braindances, die sie für dich aufnimmt.",
+"en": "The braindances she records for you.",
+"fr": "Les braindances qu’elle enregistre pour toi.",
+"it": "Le braindance che registra per te.",
+"ja": "彼女があなたのために録るブレインダンス。",
+"pt": "As braindances que ela grava pra você.",
+"ru": "Брейнданс-записи, которые она делает для тебя.",
+"vi": "Những braindance cô ấy ghi cho bạn."
+},
+"Tu cumpleaños": {
+"de": "Dein Geburtstag",
+"en": "Your birthday",
+"fr": "Ton anniversaire",
+"it": "Il tuo compleanno",
+"ja": "あなたの誕生日",
+"pt": "Seu aniversário",
+"ru": "Твой день рождения",
+"vi": "Sinh nhật của bạn"
+},
+"Ese día te celebra.": {
+"de": "An dem Tag feiert sie dich.",
+"en": "She celebrates you that day.",
+"fr": "Ce jour-là, elle te fête.",
+"it": "Quel giorno ti festeggia.",
+"ja": "その日にお祝いしてくれる。",
+"pt": "Nesse dia ela te celebra.",
+"ru": "В этот день она тебя поздравит.",
+"vi": "Hôm đó cô ấy chúc mừng bạn."
+},
+"Cómo te trata": {
+"de": "Wie sie dich behandelt",
+"en": "How she treats you",
+"fr": "Comment elle te traite",
+"it": "Come ti tratta",
+"ja": "彼女の接し方",
+"pt": "Como ela te trata",
+"ru": "Как она к тебе относится",
+"vi": "Cách cô ấy đối xử với bạn"
+},
+"Tus pronombres y algunos detalles.": {
+"de": "Deine Pronomen und ein paar Kleinigkeiten",
+"en": "Your pronouns and a few little things",
+"fr": "Tes pronoms et quelques petits détails",
+"it": "I tuoi pronomi e qualche dettaglio",
+"ja": "あなたの代名詞とちょっとした設定",
+"pt": "Seus pronomes e alguns detalhes",
+"ru": "Твои местоимения и мелочи",
+"vi": "Đại từ của bạn và vài chi tiết nhỏ"
+},
+"Modo sueño": {
+"de": "Schlafmodus",
+"en": "Sleep mode",
+"fr": "Mode sommeil",
+"it": "Modalità sonno",
+"ja": "スリープモード",
+"pt": "Modo sono",
+"ru": "Режим сна",
+"vi": "Chế độ ngủ"
+},
+"Escáner de seguridad": {
+"de": "Sicherheitsscanner",
+"en": "Security scanner",
+"fr": "Scanner de sécurité",
+"it": "Scanner di sicurezza",
+"ja": "セキュリティスキャナー",
+"pt": "Scanner de segurança",
+"ru": "Сканер безопасности",
+"vi": "Trình quét bảo mật"
+},
+"Cómo te llama": {
+"de": "Wie sie dich nennt",
+"en": "What she calls you",
+"fr": "Comment elle t’appelle",
+"it": "Come ti chiama",
+"ja": "あなたの呼び名",
+"pt": "Como ela te chama",
+"ru": "Как она тебя зовёт",
+"vi": "Cô ấy gọi bạn là gì"
+},
+"Tu nombre o apodo": {
+"de": "Dein Name oder Spitzname",
+"en": "Your name or nickname",
+"fr": "Ton prénom ou surnom",
+"it": "Il tuo nome o soprannome",
+"ja": "名前かニックネーム",
+"pt": "Seu nome ou apelido",
+"ru": "Имя или прозвище",
+"vi": "Tên hoặc biệt danh của bạn"
+},
+"Después de una charla, Capri apunta lo importante (lo que te gusta, la gente de la que hablas, lo que te pasa) para acordarse la próxima vez. Se queda solo en este teléfono; para apuntarlo le pregunta a su IA una vez por charla.": {
+"de": "Nach einem Chat notiert Capri, was wichtig ist (was du magst, die Leute, von denen du erzählst, was bei dir los ist), damit sie es beim nächsten Mal weiß. Es bleibt nur auf diesem Handy; zum Notieren fragt sie ihre KI einmal pro Chat.",
+"en": "After a chat, Capri notes down what matters (what you like, the people you talk about, what’s going on with you) so she remembers it next time. It stays only on this phone; to note it down she asks her AI once per chat.",
+"fr": "Après une discussion, Capri note ce qui compte (ce que tu aimes, les gens dont tu parles, ce qui t’arrive) pour s’en souvenir la prochaine fois. Ça reste seulement sur ce téléphone ; pour le noter, elle demande à son IA une fois par discussion.",
+"it": "Dopo una chat, Capri annota ciò che conta (cosa ti piace, le persone di cui parli, cosa ti succede) per ricordarlo la volta dopo. Resta solo su questo telefono; per annotarlo chiede alla sua IA una volta per chat.",
+"ja": "チャットのあと、カプリは大事なこと（好きなもの、話に出てくる人、あなたの近況）をメモして次回に覚えています。このスマホにだけ保存され、メモするためにチャットごとに一度AIに尋ねます。",
+"pt": "Depois de uma conversa, a Capri anota o que importa (do que você gosta, as pessoas de quem você fala, o que está acontecendo com você) para lembrar da próxima vez. Fica só neste celular; para anotar, ela pergunta para a IA dela uma vez por conversa.",
+"ru": "После разговора Капри записывает важное (что тебе нравится, о ком ты рассказываешь, что у тебя происходит), чтобы помнить это в следующий раз. Это остаётся только на этом телефоне; чтобы записать, она один раз за разговор спрашивает свой ИИ.",
+"vi": "Sau mỗi lần chat, Capri ghi lại điều quan trọng (bạn thích gì, những người bạn nhắc đến, chuyện của bạn) để lần sau còn nhớ. Mọi thứ chỉ ở trên điện thoại này; để ghi lại, cô ấy hỏi AI của mình một lần mỗi cuộc chat."
+},
+"Neurodanzas: recuerdos suyos, grabados para ti. Dale mucho cariño (acaríciala, platica con ella) y de vez en cuando te graba una para que la veas. Luego te dice qué opina. También se la puedes pedir: «Capri, dame una neurodanza».": {
+"de": "Braindances: ihre Erinnerungen, für dich aufgenommen. Gib ihr viel Liebe (streichle sie, rede mit ihr), und ab und zu nimmt sie einen für dich auf. Danach sagt sie dir, was sie denkt. Du kannst sie auch fragen: „Capri, gib mir einen Braindance“.",
+"en": "Braindances: her memories, recorded for you. Give her a lot of love (pet her, talk to her) and every so often she records one for you to watch. Then she tells you what she thinks. You can also ask her: “Capri, give me a braindance”.",
+"fr": "Neurodanses : ses souvenirs, enregistrés pour toi. Donne-lui beaucoup d’affection (caresse-la, parle-lui) et de temps en temps elle t’en enregistre une à regarder. Ensuite, elle te dit ce qu’elle en pense. Tu peux aussi lui demander : « Capri, donne-moi une neurodanse ».",
+"it": "Braindance: i suoi ricordi, registrati per te. Dalle tanto affetto (accarezzala, parlale) e ogni tanto ne registra uno da farti vedere. Poi ti dice cosa ne pensa. Puoi anche chiederglielo: “Capri, dammi una braindance”.",
+"ja": "ブレインダンス：あなたのために記録された彼女の記憶。たくさん愛情をあげると（なでる、話す）、ときどきひとつ記録してくれます。見たあとは感想も教えてくれます。「カプリ、ブレインダンスちょうだい」と頼むこともできます。",
+"pt": "Neurodanças: lembranças dela, gravadas pra você. Dê muito carinho (faça carinho, converse com ela) e de vez em quando ela grava uma pra você assistir. Depois ela diz o que achou. Você também pode pedir: «Capri, me dá uma neurodança».",
+"ru": "Нейротанцы: её воспоминания, записанные для тебя. Дай ей много ласки (гладь её, говори с ней), и время от времени она будет записывать тебе один. Потом она скажет, что о нём думает. Можно и попросить: «Капри, дай мне нейротанец».",
+"vi": "Braindance: ký ức của cô ấy, được ghi lại cho bạn. Hãy yêu thương cô ấy thật nhiều (vuốt ve, trò chuyện) và thỉnh thoảng cô ấy sẽ ghi một cái cho bạn xem. Sau đó cô ấy kể bạn nghe cô ấy nghĩ gì. Bạn cũng có thể hỏi: “Capri, cho mình một braindance”."
+},
+"Ese día te festeja: confeti, te felicita en voz alta y hace su fiesta. También te lo puede preguntar en su chat.": {
+"de": "An dem Tag feiert sie dich: Konfetti, sie gratuliert dir laut und schmeißt ihre Party. Sie kann dich auch in ihrem Chat danach fragen.",
+"en": "On that day she celebrates you: confetti, she wishes you a happy birthday out loud and throws her party. She can also ask you about it in her chat.",
+"fr": "Ce jour-là, elle te fête : confettis, elle te le souhaite à voix haute et fait sa fête. Elle peut aussi te le demander dans son chat.",
+"it": "Quel giorno ti festeggia: coriandoli, ti fa gli auguri ad alta voce e fa la sua festa. Può anche chiedertelo nella sua chat.",
+"ja": "その日はお祝い：紙吹雪、声でお誕生日おめでとう、そしてパーティー。チャットで聞いてくることもあります。",
+"pt": "Nesse dia ela te comemora: confete, te dá parabéns em voz alta e faz a festa dela. Ela também pode perguntar no chat.",
+"ru": "В этот день она тебя поздравит: конфетти, поздравление вслух и её вечеринка. Она может спросить и в чате.",
+"vi": "Vào ngày đó cô ấy chúc mừng bạn: pháo giấy, chúc sinh nhật thành tiếng và tổ chức tiệc. Cô ấy cũng có thể hỏi bạn trong chat."
+},
+"Cerrar": {
+"de": "Schließen",
+"en": "Close",
+"fr": "Fermer",
+"it": "Chiudi",
+"ja": "閉じる",
+"pt": "Fechar",
+"ru": "Закрыть",
+"vi": "Đóng"
+},
+"Quitar": {
+"de": "Entfernen",
+"en": "Remove",
+"fr": "Retirer",
+"it": "Rimuovi",
+"ja": "削除",
+"pt": "Tirar",
+"ru": "Убрать",
+"vi": "Xóa"
+},
+"Todavía sin fecha": {
+"de": "Noch nicht festgelegt",
+"en": "Not set yet",
+"fr": "Pas encore de date",
+"it": "Non ancora impostato",
+"ja": "未設定",
+"pt": "Ainda sem data",
+"ru": "Дата пока не указана",
+"vi": "Chưa đặt"
+},
+"Tus pronombres": {
+"de": "Deine Pronomen",
+"en": "Your pronouns",
+"fr": "Tes pronoms",
+"it": "I tuoi pronomi",
+"ja": "あなたの代名詞",
+"pt": "Seus pronomes",
+"ru": "Твои местоимения",
+"vi": "Đại từ của bạn"
+},
+"Cómo se refiere a ti. «No suponer» evita adivinar por tu nombre o tu voz.": {
+"de": "Wie sie über dich spricht. „Nicht annehmen“ vermeidet Raten nach Name oder Stimme.",
+"en": "How she refers to you. \"Don't assume\" avoids guessing from your name or voice.",
+"fr": "Comment elle parle de toi. « Ne pas supposer » évite de deviner d'après ton prénom ou ta voix.",
+"it": "Come si rivolge a te. «Non supporre» evita di indovinare dal tuo nome o dalla voce.",
+"ja": "彼女があなたをどう呼ぶか。「決めつけない」は名前や声から推測しません。",
+"pt": "Como ela se refere a você. «Não supor» evita adivinhar pelo seu nome ou voz.",
+"ru": "Как она говорит о тебе. «Не предполагать» — не гадать по имени или голосу.",
+"vi": "Cách cô ấy gọi bạn. «Không đoán» tránh đoán theo tên hay giọng của bạn."
+},
+"No suponer": {
+"de": "Nicht annehmen",
+"en": "Don't assume",
+"fr": "Ne pas supposer",
+"it": "Non supporre",
+"ja": "決めつけない",
+"pt": "Não supor",
+"ru": "Не предполагать",
+"vi": "Không đoán"
+},
+"Ella": {
+"de": "Sie",
+"en": "She / her",
+"fr": "Elle",
+"it": "Lei",
+"ja": "彼女 / she",
+"pt": "Ela",
+"ru": "Она",
+"vi": "Cô ấy"
+},
+"Elle": {
+"de": "Dey / neutral",
+"en": "They / elle",
+"fr": "Iel",
+"it": "Loro / neutro",
+"ja": "ノンバイナリー / they",
+"pt": "Elu",
+"ru": "Они / нейтрально",
+"vi": "Họ / trung tính"
+},
+"Solo mi nombre": {
+"de": "Nur mein Name",
+"en": "Name only",
+"fr": "Prénom seulement",
+"it": "Solo il mio nome",
+"ja": "名前だけ",
+"pt": "Só o meu nome",
+"ru": "Только имя",
+"vi": "Chỉ tên"
+},
+"Doble toque para acariciarla": {
+"de": "Doppeltippen zum Streicheln",
+"en": "Double tap to pet her",
+"fr": "Double toucher pour la caresser",
+"it": "Doppio tocco per coccolarla",
+"ja": "ダブルタップでなでる",
+"pt": "Toque duplo para fazer carinho",
+"ru": "Двойное касание — погладить",
+"vi": "Chạm hai lần để vuốt ve"
+},
+"Tócala dos veces rápido y se recarga en tu mano.": {
+"de": "Tipp sie zweimal schnell an und sie schmiegt sich in deine Hand.",
+"en": "Tap her twice quickly and she leans into your hand.",
+"fr": "Touche-la deux fois vite et elle se blottit dans ta main.",
+"it": "Toccala due volte veloce e si appoggia alla tua mano.",
+"ja": "すばやく2回タップすると、手に身をあずけます。",
+"pt": "Toque nela duas vezes rápido e ela se encosta na sua mão.",
+"ru": "Коснись её дважды быстро, и она прильнёт к твоей руке.",
+"vi": "Chạm hai lần nhanh và cô ấy sẽ dựa vào tay bạn."
+},
+"Lore de Edgerunners": {
+"de": "Edgerunners-Lore",
+"en": "Edgerunners lore",
+"fr": "Lore d'Edgerunners",
+"it": "Lore di Edgerunners",
+"ja": "エッジランナーズの設定",
+"pt": "Lore de Edgerunners",
+"ru": "Лор «Бегущих по краю»",
+"vi": "Lore Edgerunners"
+},
+"Conoce la serie y sus personajes, y solo los menciona si tú lo haces.": {
+"de": "Sie kennt die Serie und ihre Figuren und erwähnt sie nur, wenn du es tust.",
+"en": "She knows the series and its characters, and only brings them up if you do.",
+"fr": "Elle connaît la série et ses personnages, et n'en parle que si tu le fais.",
+"it": "Conosce la serie e i personaggi, e ne parla solo se lo fai tu.",
+"ja": "作品とキャラを知っていて、あなたが話したときだけ触れます。",
+"pt": "Ela conhece a série e os personagens, e só fala deles se você falar.",
+"ru": "Она знает сериал и героев, но упоминает их, только если ты начнёшь.",
+"vi": "Cô ấy biết bộ phim và các nhân vật, chỉ nhắc đến khi bạn nhắc trước."
+},
+"Tus actividades": {
+"de": "Deine Aktivitäten",
+"en": "Your activities",
+"fr": "Tes activités",
+"it": "Le tue attività",
+"ja": "あなたの予定",
+"pt": "Suas atividades",
+"ru": "Твои занятия",
+"vi": "Hoạt động của bạn"
+},
+"Tu calendario": {
+"de": "Dein Kalender",
+"en": "Your calendar",
+"fr": "Ton agenda",
+"it": "Il tuo calendario",
+"ja": "あなたのカレンダー",
+"pt": "Sua agenda",
+"ru": "Твой календарь",
+"vi": "Lịch của bạn"
+},
+"Tus contactos": {
+"de": "Deine Kontakte",
+"en": "Your contacts",
+"fr": "Tes contacts",
+"it": "I tuoi contatti",
+"ja": "連絡先",
+"pt": "Seus contatos",
+"ru": "Твои контакты",
+"vi": "Danh bạ của bạn"
+},
+"Capri duerme contigo: se acurruca en tu pantalla, cuenta cuántas veces la prendes en la noche y, si quieres, te despierta con su alarma (y no para hasta que la apagues). Tus noches se quedan solo en este teléfono.": {
+"de": "Capri schläft mit dir: Sie rollt sich auf deinem Bildschirm zusammen, zählt, wie oft du ihn nachts einschaltest, und weckt dich, wenn du willst, mit ihrem Wecker (und hört nicht auf, bis du ihn ausmachst). Deine Nächte bleiben nur auf diesem Handy.",
+"en": "Capri sleeps with you: she curls up on your screen, counts how many times you turn it on during the night and, if you want, wakes you up with her alarm (and doesn’t stop until you turn it off). Your nights stay on this phone only.",
+"fr": "Capri dort avec toi : elle se blottit sur ton écran, compte combien de fois tu l’allumes la nuit et, si tu veux, te réveille avec son réveil (qui ne s’arrête pas tant que tu ne l’éteins pas). Tes nuits restent sur ce téléphone.",
+"it": "Capri dorme con te: si raggomitola sullo schermo, conta quante volte lo accendi durante la notte e, se vuoi, ti sveglia con la sua sveglia (e non smette finché non la spegni). Le tue notti restano solo su questo telefono.",
+"ja": "カプリが一緒に寝ます：画面の上で丸くなって、夜中に画面をつけた回数を数え、希望ならアラームで起こします（止めるまで鳴りやみません）。夜の記録はこのスマホにだけ残ります。",
+"pt": "A Capri dorme com você: se aconchega na sua tela, conta quantas vezes você liga a tela de noite e, se quiser, te acorda com o alarme dela (que não para até você desligar). Suas noites ficam só neste celular.",
+"ru": "Капри спит с тобой: сворачивается на экране, считает, сколько раз ты включаешь его ночью, и, если хочешь, будит своим будильником (и не замолкает, пока не выключишь). Твои ночи остаются только на этом телефоне.",
+"vi": "Capri ngủ cùng bạn: cô ấy cuộn tròn trên màn hình, đếm số lần bạn bật màn hình trong đêm và, nếu bạn muốn, đánh thức bạn bằng báo thức của cô ấy (và không dừng cho đến khi bạn tắt). Các đêm của bạn chỉ lưu trên điện thoại này."
+},
+"Sin alarma": {
+"de": "Kein Wecker",
+"en": "No alarm",
+"fr": "Sans réveil",
+"it": "Nessuna sveglia",
+"ja": "アラームなし",
+"pt": "Sem alarme",
+"ru": "Без будильника",
+"vi": "Không báo thức"
+},
+"Ya desperté": {
+"de": "Ich bin wach",
+"en": "I’m awake",
+"fr": "Je suis réveillé·e",
+"it": "Sono sveglio",
+"ja": "起きた",
+"pt": "Já acordei",
+"ru": "Я проснулся(ась)",
+"vi": "Mình dậy rồi"
+},
+"Dormir con Capri": {
+"de": "Mit Capri schlafen",
+"en": "Sleep with Capri",
+"fr": "Dormir avec Capri",
+"it": "Dormi con Capri",
+"ja": "カプリと寝る",
+"pt": "Dormir com a Capri",
+"ru": "Спать с Капри",
+"vi": "Ngủ cùng Capri"
+},
+"Celular ↔ PC": {
+"de": "Handy ↔ PC",
+"en": "Phone ↔ PC",
+"fr": "Téléphone ↔ PC",
+"it": "Telefono ↔ PC",
+"ja": "スマホ ↔ PC",
+"pt": "Celular ↔ PC",
+"ru": "Телефон ↔ ПК",
+"vi": "Điện thoại ↔ PC"
+},
+"Manda fotos, enlaces y textos a tu PC por tu Wi-Fi": {
+"de": "Sende Fotos, Links und Texte an deinen PC über dein WLAN",
+"en": "Send photos, links and texts to your PC over Wi-Fi",
+"fr": "Envoie photos, liens et textes à ton PC par ton Wi-Fi",
+"it": "Manda foto, link e testi al tuo PC tramite il Wi-Fi",
+"ja": "写真、リンク、テキストを同じWi-FiのPCに送ります",
+"pt": "Manda fotos, links e textos para o seu PC pelo Wi-Fi",
+"ru": "Отправляй фото, ссылки и тексты на ПК по Wi-Fi",
+"vi": "Gửi ảnh, liên kết và văn bản tới PC qua Wi-Fi"
+},
+"Manda fotos, enlaces, textos y archivos entre tu iPhone y tu PC por tu Wi-Fi, sin servidor de por medio.": {
+"de": "Sende Fotos, Links, Texte und Dateien zwischen deinem iPhone und deinem PC über dein WLAN, ohne Server dazwischen.",
+"en": "Send photos, links, texts and files between your iPhone and your PC over your Wi-Fi, with no server in between.",
+"fr": "Envoie photos, liens, textes et fichiers entre ton iPhone et ton PC par ton Wi-Fi, sans serveur intermédiaire.",
+"it": "Manda foto, link, testi e file tra il tuo iPhone e il tuo PC tramite il tuo Wi-Fi, senza server di mezzo.",
+"ja": "写真、リンク、テキスト、ファイルを、iPhoneとPCの間で同じWi-Fi経由で送ります。サーバーは使いません。",
+"pt": "Manda fotos, links, textos e arquivos entre seu iPhone e seu PC pelo Wi-Fi, sem servidor no meio.",
+"ru": "Отправляй фото, ссылки, тексты и файлы между iPhone и ПК по Wi-Fi, без промежуточного сервера.",
+"vi": "Gửi ảnh, liên kết, văn bản và tệp giữa iPhone và PC qua Wi-Fi, không cần máy chủ trung gian."
+},
+"Estado": {
+"de": "Status",
+"en": "Status",
+"fr": "État",
+"it": "Stato",
+"ja": "状態",
+"pt": "Estado",
+"ru": "Состояние",
+"vi": "Trạng thái"
+},
+"Vinculada con": {
+"de": "Verknüpft mit",
+"en": "Linked with",
+"fr": "Liée à",
+"it": "Collegato a",
+"ja": "連携先",
+"pt": "Vinculada com",
+"ru": "Связано с",
+"vi": "Đã liên kết với"
+},
+"Cuando quieras, pregúntale a Capri si sigue conectada.": {
+"de": "Frag Capri jederzeit, ob der PC noch verbunden ist.",
+"en": "Whenever you like, ask Capri if it's still connected.",
+"fr": "Quand tu veux, demande à Capri si le PC est toujours connecté.",
+"it": "Quando vuoi, chiedi a Capri se è ancora collegato.",
+"ja": "いつでも、PCがまだ接続されているかCapriに聞いてみてください。",
+"pt": "Quando quiser, pergunte à Capri se ele continua conectado.",
+"ru": "Когда захочешь, спроси Capri, всё ли ещё подключено.",
+"vi": "Bất cứ lúc nào, hãy hỏi Capri xem PC còn kết nối không."
+},
+"Todavía no hay una PC vinculada.": {
+"de": "Noch kein PC verknüpft.",
+"en": "There's no linked PC yet.",
+"fr": "Aucun PC lié pour l'instant.",
+"it": "Ancora nessun PC collegato.",
+"ja": "まだ連携したPCはありません。",
+"pt": "Ainda não há um PC vinculado.",
+"ru": "Пока нет связанного ПК.",
+"vi": "Chưa có PC nào được liên kết."
+},
+"Comprobar la conexión": {
+"de": "Verbindung prüfen",
+"en": "Check the connection",
+"fr": "Vérifier la connexion",
+"it": "Controlla la connessione",
+"ja": "接続を確認",
+"pt": "Verificar a conexão",
+"ru": "Проверить подключение",
+"vi": "Kiểm tra kết nối"
+},
+"Vincular una PC": {
+"de": "Einen PC verknüpfen",
+"en": "Link a PC",
+"fr": "Lier un PC",
+"it": "Collega un PC",
+"ja": "PCを連携",
+"pt": "Vincular um PC",
+"ru": "Связать с ПК",
+"vi": "Liên kết một PC"
+},
+"En la PC: Ajustes › Celular › «Vincular un celular». Escribe aquí el código de 24 letras que muestra. Vale 3 minutos y solo una vez.": {
+"de": "Am PC: Einstellungen › Handy › «Ein Handy verknüpfen». Gib hier den 24-stelligen Code ein, den er anzeigt. Er gilt 3 Minuten und nur einmal.",
+"en": "On the PC: Settings › Phone › «Link a phone». Type the 24-letter code it shows here. It's valid for 3 minutes and only works once.",
+"fr": "Sur le PC : Réglages › Téléphone › «Lier un téléphone». Saisis ici le code de 24 lettres affiché. Il est valable 3 minutes et une seule fois.",
+"it": "Sul PC: Impostazioni › Telefono › «Collega un telefono». Scrivi qui il codice di 24 lettere che mostra. Vale 3 minuti e una sola volta.",
+"ja": "PCで「設定 › スマホ › スマホを連携」を開き、表示される24文字のコードをここに入力してください。有効なのは3分間、1回だけです。",
+"pt": "No PC: Configurações › Celular › «Vincular um celular». Digite aqui o código de 24 letras que ele mostra. Vale 3 minutos e só uma vez.",
+"ru": "На ПК: Настройки › Телефон › «Привязать телефон». Введи здесь 24-буквенный код, который он показывает. Он действует 3 минуты и только один раз.",
+"vi": "Trên PC: Cài đặt › Điện thoại › «Liên kết điện thoại». Nhập tại đây mã 24 chữ cái PC hiển thị. Mã có hiệu lực trong 3 phút và chỉ dùng một lần."
+},
+"Código de 24 letras": {
+"de": "Code mit 24 Buchstaben",
+"en": "24-letter code",
+"fr": "Code de 24 lettres",
+"it": "Codice di 24 lettere",
+"ja": "24文字のコード",
+"pt": "Código de 24 letras",
+"ru": "Код из 24 букв",
+"vi": "Mã 24 chữ cái"
+},
+"Vincular": {
+"de": "Verknüpfen",
+"en": "Link",
+"fr": "Lier",
+"it": "Collega",
+"ja": "連携",
+"pt": "Vincular",
+"ru": "Связать",
+"vi": "Liên kết"
+},
+"Olvidar esta PC": {
+"de": "Diesen PC vergessen",
+"en": "Forget this PC",
+"fr": "Oublier ce PC",
+"it": "Dimentica questo PC",
+"ja": "このPCの連携を解除",
+"pt": "Esquecer este PC",
+"ru": "Забыть этот ПК",
+"vi": "Quên PC này"
+},
+"Se avisa a la PC si está en tu Wi-Fi, y aquí se borra la llave. Lo que ya llegó se queda en Documentos › Capri.": {
+"de": "Der PC wird benachrichtigt, wenn er in deinem WLAN ist, und hier wird der Schlüssel gelöscht. Was schon angekommen ist, bleibt in Dokumente › Capri.",
+"en": "The PC is notified if it's on your Wi-Fi, and the key is erased here. What has already arrived stays in Documents › Capri.",
+"fr": "Le PC est prévenu s'il est sur ton Wi-Fi, et la clé est effacée ici. Ce qui est déjà arrivé reste dans Documents › Capri.",
+"it": "Il PC viene avvisato se è sul tuo Wi-Fi, e qui la chiave viene cancellata. Ciò che è già arrivato resta in Documenti › Capri.",
+"ja": "PCが同じWi-Fiにいれば通知され、ここの鍵は消去されます。すでに届いたものは「書類 › Capri」に残ります。",
+"pt": "O PC é avisado se estiver no seu Wi-Fi, e aqui a chave é apagada. O que já chegou fica em Documentos › Capri.",
+"ru": "ПК получит уведомление, если он в твоей Wi-Fi сети, а здесь ключ будет стёрт. Полученное останется в Документы › Capri.",
+"vi": "PC sẽ được báo nếu đang trên Wi-Fi của bạn, và khóa ở đây sẽ bị xóa. Những gì đã nhận vẫn còn trong Tài liệu › Capri."
+},
+"Lo que llegó": {
+"de": "Was angekommen ist",
+"en": "What arrived",
+"fr": "Ce qui est arrivé",
+"it": "Ciò che è arrivato",
+"ja": "届いたもの",
+"pt": "O que chegou",
+"ru": "Полученное",
+"vi": "Những gì đã nhận"
+},
+"Nada todavía. Lo que mandes desde la PC aparece aquí.": {
+"de": "Noch nichts. Was du vom PC schickst, erscheint hier.",
+"en": "Nothing yet. What you send from the PC appears here.",
+"fr": "Rien pour l'instant. Ce que tu envoies depuis le PC apparaît ici.",
+"it": "Ancora niente. Quello che mandi dal PC appare qui.",
+"ja": "まだ何もありません。PCから送ったものはここに表示されます。",
+"pt": "Nada ainda. O que você mandar do PC aparece aqui.",
+"ru": "Пока пусто. То, что ты отправишь с ПК, появится здесь.",
+"vi": "Chưa có gì. Những gì bạn gửi từ PC sẽ hiện ở đây."
+},
+"Cómo funciona": {
+"de": "So funktioniert's",
+"en": "How it works",
+"fr": "Comment ça marche",
+"it": "Come funziona",
+"ja": "仕組み",
+"pt": "Como funciona",
+"ru": "Как это работает",
+"vi": "Cách hoạt động"
+},
+"iPhone solo recoge lo que mandes desde la PC mientras Capri está abierta y hay Wi-Fi: iOS no deja que una app siga despierta en segundo plano.": {
+"de": "Das iPhone holt nur ab, was du vom PC schickst, solange Capri offen ist und WLAN besteht: iOS erlaubt es einer App nicht, im Hintergrund wach zu bleiben.",
+"en": "iPhone only picks up what you send from the PC while Capri is open and there's Wi-Fi: iOS doesn't let an app stay awake in the background.",
+"fr": "L'iPhone ne récupère ce que tu envoies depuis le PC que pendant que Capri est ouverte et qu'il y a du Wi-Fi : iOS ne laisse pas une app rester active en arrière-plan.",
+"it": "L'iPhone riceve quello che mandi dal PC solo mentre Capri è aperta e c'è Wi-Fi: iOS non permette a un'app di restare attiva in background.",
+"ja": "iPhoneがPCから受け取れるのは、Capriを開いていてWi-Fiに接続しているときだけです。iOSでは、アプリがバックグラウンドで動き続けることはできません。",
+"pt": "O iPhone só recebe o que você mandar do PC enquanto a Capri estiver aberta e houver Wi-Fi: o iOS não deixa um app continuar ativo em segundo plano.",
+"ru": "iPhone забирает то, что ты отправляешь с ПК, только пока Capri открыта и есть Wi-Fi: iOS не позволяет приложению работать в фоне.",
+"vi": "iPhone chỉ nhận những gì bạn gửi từ PC khi Capri đang mở và có Wi-Fi: iOS không cho ứng dụng chạy ngầm."
+},
+"La primera vez que Capri busca tu PC, iOS pregunta si puede buscar dispositivos en la red local. Acéptalo: sin eso no la encuentra.": {
+"de": "Wenn Capri zum ersten Mal deinen PC sucht, fragt iOS, ob sie Geräte im lokalen Netzwerk suchen darf. Erlaube es: ohne das findet sie ihn nicht.",
+"en": "The first time Capri looks for your PC, iOS asks if it can look for devices on the local network. Allow it: without that, it can't find it.",
+"fr": "La première fois que Capri cherche ton PC, iOS demande si elle peut chercher des appareils sur le réseau local. Accepte : sans ça, elle ne le trouve pas.",
+"it": "La prima volta che Capri cerca il tuo PC, iOS chiede se può cercare dispositivi nella rete locale. Consentilo: senza, non lo trova.",
+"ja": "Capriが初めてPCを探すとき、iOSはローカルネットワーク上の機器を探してよいか尋ねます。許可してください。許可しないと見つかりません。",
+"pt": "Na primeira vez que a Capri procurar seu PC, o iOS pergunta se ela pode buscar dispositivos na rede local. Aceite: sem isso ela não encontra o PC.",
+"ru": "Когда Capri впервые ищет твой ПК, iOS спросит, можно ли искать устройства в локальной сети. Разреши: без этого она не найдёт ПК.",
+"vi": "Lần đầu Capri tìm PC của bạn, iOS sẽ hỏi có được tìm thiết bị trong mạng cục bộ không. Hãy cho phép: nếu không, Capri không tìm thấy PC."
+},
+"Nada se abre ni se ejecuta solo. Los enlaces se abren al tocarlos; los textos se copian al tocarlos.": {
+"de": "Nichts öffnet oder startet sich von selbst. Links öffnen sich, wenn du sie antippst; Texte werden beim Antippen kopiert.",
+"en": "Nothing opens or runs on its own. Links open when you tap them; texts are copied when you tap them.",
+"fr": "Rien ne s'ouvre ni ne se lance tout seul. Les liens s'ouvrent quand tu les touches ; les textes sont copiés quand tu les touches.",
+"it": "Niente si apre o si esegue da solo. I link si aprono quando li tocchi; i testi si copiano quando li tocchi.",
+"ja": "何も自動で開いたり実行されたりはしません。リンクはタップすると開き、テキストはタップするとコピーされます。",
+"pt": "Nada abre ou executa sozinho. Os links abrem quando você toca neles; os textos são copiados quando você toca.",
+"ru": "Ничего не открывается и не запускается само. Ссылки открываются по нажатию, тексты копируются по нажатию.",
+"vi": "Không có gì tự mở hay tự chạy. Liên kết sẽ mở khi bạn chạm vào; văn bản sẽ được sao chép khi bạn chạm vào."
+},
+"ARCHIVO": {
+"de": "DATEI",
+"en": "FILE",
+"fr": "FICHIER",
+"it": "FILE",
+"ja": "ファイル",
+"pt": "ARQUIVO",
+"ru": "ФАЙЛ",
+"vi": "TỆP"
+},
+"ENLACE": {
+"de": "LINK",
+"en": "LINK",
+"fr": "LIEN",
+"it": "LINK",
+"ja": "リンク",
+"pt": "LINK",
+"ru": "ССЫЛКА",
+"vi": "LIÊN KẾT"
+},
+"TEXTO": {
+"de": "TEXT",
+"en": "TEXT",
+"fr": "TEXTE",
+"it": "TESTO",
+"ja": "テキスト",
+"pt": "TEXTO",
+"ru": "ТЕКСТ",
+"vi": "VĂN BẢN"
+},
+"Ese archivo ya no está en Documentos › Capri.": {
+"de": "Diese Datei ist nicht mehr in Dokumente › Capri.",
+"en": "That file is no longer in Documents › Capri.",
+"fr": "Ce fichier n'est plus dans Documents › Capri.",
+"it": "Quel file non è più in Documenti › Capri.",
+"ja": "そのファイルはもう「書類 › Capri」にありません。",
+"pt": "Esse arquivo não está mais em Documentos › Capri.",
+"ru": "Этого файла больше нет в Документы › Capri.",
+"vi": "Tệp đó không còn trong Tài liệu › Capri."
+},
+"Ese enlace no es una página web, así que no lo abro.": {
+"de": "Dieser Link ist keine Webseite, daher öffne ich ihn nicht.",
+"en": "That link isn't a web page, so I won't open it.",
+"fr": "Ce lien n'est pas une page web, donc je ne l'ouvre pas.",
+"it": "Quel link non è una pagina web, quindi non lo apro.",
+"ja": "そのリンクはWebページではないので開きません。",
+"pt": "Esse link não é uma página web, então não vou abri-lo.",
+"ru": "Это не веб-страница, поэтому я её не открою.",
+"vi": "Liên kết đó không phải trang web nên mình không mở."
+},
+"Texto copiado.": {
+"de": "Text kopiert.",
+"en": "Text copied.",
+"fr": "Texte copié.",
+"it": "Testo copiato.",
+"ja": "テキストをコピーしました。",
+"pt": "Texto copiado.",
+"ru": "Текст скопирован.",
+"vi": "Đã sao chép văn bản."
+},
+"Buscando tu PC en el Wi-Fi…": {
+"de": "Suche deinen PC im WLAN…",
+"en": "Looking for your PC on the Wi-Fi…",
+"fr": "Recherche de ton PC sur le Wi-Fi…",
+"it": "Cerco il tuo PC sul Wi-Fi…",
+"ja": "Wi-Fiでお使いのPCを探しています…",
+"pt": "Procurando seu PC no Wi-Fi…",
+"ru": "Ищу твой ПК в Wi-Fi…",
+"vi": "Đang tìm PC của bạn trên Wi-Fi…"
+},
+"Tu PC está en este Wi-Fi.": {
+"de": "Dein PC ist in diesem WLAN.",
+"en": "Your PC is on this Wi-Fi.",
+"fr": "Ton PC est sur ce Wi-Fi.",
+"it": "Il tuo PC è su questo Wi-Fi.",
+"ja": "PCはこのWi-Fiにあります。",
+"pt": "Seu PC está neste Wi-Fi.",
+"ru": "Твой ПК в этой Wi-Fi сети.",
+"vi": "PC của bạn đang ở trên Wi-Fi này."
+},
+"Listo: esta PC ya no está vinculada.": {
+"de": "Fertig: Dieser PC ist nicht mehr verknüpft.",
+"en": "Done: this PC is no longer linked.",
+"fr": "C'est fait : ce PC n'est plus lié.",
+"it": "Fatto: questo PC non è più collegato.",
+"ja": "完了：このPCの連携を解除しました。",
+"pt": "Pronto: este PC não está mais vinculado.",
+"ru": "Готово: этот ПК больше не связан.",
+"vi": "Xong: PC này không còn được liên kết nữa."
+},
+"Ese código no sirve. Son 24 letras, y vale 3 minutos.": {
+"de": "Dieser Code funktioniert nicht. Es sind 24 Buchstaben, und er gilt 3 Minuten.",
+"en": "That code doesn't work. It's 24 letters, and it's valid for 3 minutes.",
+"fr": "Ce code ne marche pas. Il fait 24 lettres et il est valable 3 minutes.",
+"it": "Questo codice non va. Sono 24 lettere e vale 3 minuti.",
+"ja": "そのコードは使えません。24文字で、有効なのは3分間です。",
+"pt": "Esse código não serve. São 24 letras, e ele vale 3 minutos.",
+"ru": "Этот код не подходит. Нужно 24 буквы, и он действует 3 минуты.",
+"vi": "Mã đó không dùng được. Mã gồm 24 chữ cái và chỉ có hiệu lực trong 3 phút."
+},
+"No encuentro tu PC en el Wi-Fi. Revisa que esté encendida, con Capri abierta y en esta misma red.": {
+"de": "Ich finde deinen PC nicht im WLAN. Prüfe, ob er eingeschaltet ist, Capri offen ist und er im selben Netzwerk hängt.",
+"en": "I can't find your PC on the Wi-Fi. Check that it's on, with Capri open, and on this same network.",
+"fr": "Je ne trouve pas ton PC sur le Wi-Fi. Vérifie qu'il est allumé, que Capri est ouverte et qu'il est sur ce même réseau.",
+"it": "Non trovo il tuo PC sul Wi-Fi. Controlla che sia acceso, con Capri aperta e sulla stessa rete.",
+"ja": "Wi-Fiでお使いのPCが見つかりません。電源が入っていて、Capriが開いていて、同じネットワークにあるか確認してください。",
+"pt": "Não encontro seu PC no Wi-Fi. Veja se ele está ligado, com a Capri aberta e nesta mesma rede.",
+"ru": "Не могу найти твой ПК в Wi-Fi. Проверь, что он включён, Capri открыта и он в этой же сети.",
+"vi": "Mình không tìm thấy PC của bạn trên Wi-Fi. Hãy kiểm tra PC đã bật, Capri đang mở và cùng mạng này chưa."
+},
+"Tu PC ya tiene demasiados celulares vinculados.": {
+"de": "Dein PC hat schon zu viele verknüpfte Handys.",
+"en": "Your PC already has too many linked phones.",
+"fr": "Ton PC a déjà trop de téléphones liés.",
+"it": "Il tuo PC ha già troppi telefoni collegati.",
+"ja": "PCにはすでに連携したスマホが多すぎます。",
+"pt": "Seu PC já tem celulares vinculados demais.",
+"ru": "К твоему ПК уже привязано слишком много телефонов.",
+"vi": "PC của bạn đã liên kết quá nhiều điện thoại."
+},
+"Es más de 25 MB: no se puede mandar.": {
+"de": "Es ist mehr als 25 MB: Das lässt sich nicht senden.",
+"en": "It's over 25 MB: it can't be sent.",
+"fr": "Il dépasse 25 Mo : impossible à envoyer.",
+"it": "Supera i 25 MB: non si può mandare.",
+"ja": "25MBを超えているため送れません。",
+"pt": "Tem mais de 25 MB: não dá para mandar.",
+"ru": "Больше 25 МБ: отправить нельзя.",
+"vi": "Vượt quá 25 MB: không thể gửi."
+},
+"El texto es demasiado largo para mandarlo.": {
+"de": "Der Text ist zu lang zum Senden.",
+"en": "The text is too long to send.",
+"fr": "Le texte est trop long pour être envoyé.",
+"it": "Il testo è troppo lungo per essere mandato.",
+"ja": "テキストが長すぎて送れません。",
+"pt": "O texto é longo demais para mandar.",
+"ru": "Текст слишком длинный, чтобы отправить.",
+"vi": "Văn bản quá dài để gửi."
+},
+"No hay nada que mandar.": {
+"de": "Es gibt nichts zu senden.",
+"en": "There's nothing to send.",
+"fr": "Il n'y a rien à envoyer.",
+"it": "Non c'è niente da mandare.",
+"ja": "送るものがありません。",
+"pt": "Não há nada para mandar.",
+"ru": "Нечего отправлять.",
+"vi": "Không có gì để gửi."
+},
+"Primero vincula tu PC.": {
+"de": "Verknüpfe zuerst deinen PC.",
+"en": "Link your PC first.",
+"fr": "Lie d'abord ton PC.",
+"it": "Prima collega il tuo PC.",
+"ja": "先にPCを連携してください。",
+"pt": "Primeiro vincule seu PC.",
+"ru": "Сначала свяжи ПК.",
+"vi": "Hãy liên kết PC của bạn trước."
+},
+"No se pudo. Inténtalo de nuevo.": {
+"de": "Hat nicht geklappt. Versuch es noch einmal.",
+"en": "It didn't work. Try again.",
+"fr": "Ça n'a pas marché. Réessaie.",
+"it": "Non ha funzionato. Riprova.",
+"ja": "うまくいきませんでした。もう一度お試しください。",
+"pt": "Não deu certo. Tente de novo.",
+"ru": "Не получилось. Попробуй ещё раз.",
+"vi": "Không thành công. Hãy thử lại."
 }
 }

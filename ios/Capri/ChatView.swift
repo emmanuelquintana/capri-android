@@ -11,6 +11,8 @@ struct ChatView: View {
     /// Para que el chip se actualice si cambia el proveedor en Ajustes.
     @ObservedObject private var config = AppConfig.shared
     @ObservedObject private var ears = EarsController.shared
+    /// (1.18) La llamada («En llamada» y «Colgar» sobre la barra de entrada; «Llamar» en la cabecera).
+    @ObservedObject private var call = CallModeController.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var showCommands = false
     /// 📷: la hoja «Cámara» / «Fotos»; luego la cámara, Fotos o el selector de archivos (📎).
@@ -57,6 +59,9 @@ struct ChatView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)
                     .padding(.top, 6)
+            }
+            if call.on {
+                callPill
             }
             inputBar
         }
@@ -206,11 +211,61 @@ struct ChatView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Comandos")
+
+                // (1.18, modo llamada) «Llamar»: abre la llamada (como el botón de llamada de ChatTab.kt).
+                if !call.on {
+                    Button {
+                        if !call.start() {
+                            vm.showNotice(T("Ahorita no puedo abrir la llamada: activa su oído en Ajustes."))
+                        }
+                    } label: {
+                        squareBox(Image(systemName: "phone")
+                            .font(.system(size: 15, weight: .regular))
+                            .foregroundStyle(Hud.yellow))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(T("Llamar"))
+                }
             }
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)
         .padding(.bottom, 10)
+    }
+
+    /// (1.18) «En llamada 02:13» y «Colgar», mientras la llamada está puesta (la pastilla de Android).
+    private var callPill: some View {
+        HStack(spacing: 10) {
+            Circle()
+                .fill(Hud.green)
+                .frame(width: 8, height: 8)
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                Text(verbatim: "\(T("En llamada")) \(Self.clock(since: call.startedAt, now: context.date))")
+                    .font(HudFont.mono(12))
+                    .foregroundStyle(Hud.paper)
+            }
+            Spacer(minLength: 8)
+            Button {
+                call.hangUp(goodbye: false)
+            } label: {
+                Text(verbatim: T("Colgar"))
+                    .font(HudFont.mono(12))
+                    .foregroundStyle(Hud.ink)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .hudPlate(frame: Hud.red, fill: Hud.red, echo: nil, cut: 6, stroke: 0)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(T("Colgar"))
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+    }
+
+    /// Mm:ss desde que empezó la llamada.
+    private static func clock(since start: Date, now: Date) -> String {
+        let s = max(0, Int(now.timeIntervalSince(start)))
+        return String(format: "%02d:%02d", s / 60, s % 60)
     }
 
     private var faceAvatar: some View {

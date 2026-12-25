@@ -17,6 +17,8 @@ final class EarsController: ObservableObject {
     @Published private(set) var awake = false
     /// Cambia al bajar o borrar modelos: para que las vistas se repinten.
     @Published private(set) var revision = 0
+    /// (1.18, modo llamada) Lo que digas se atiende sin su nombre, tras hablar ella. Se apaga solo a los 3 min sin voz.
+    @Published private(set) var conversation = false
     /// (1.17) La red cuesta (datos del celular): se pregunta antes de bajar los modelos (RootView muestra el aviso).
     @Published var confirmCellular = false
     /// La bajada en curso la pidió «Activar»: dice sus frases (setup.s4 al empezar, s5 al terminar, s6 si falla).
@@ -37,6 +39,11 @@ final class EarsController: ObservableObject {
     /// Lo que hace el chat con lo que se oyó.
     var onHeard: ((String) -> Void)?
     private var appLang = "es"
+    /// (1.18) Cuenta los 3 min sin que nadie hable en el modo conversación.
+    private var idleTask: Task<Void, Never>?
+    private static let conversationIdleNanos: UInt64 = 180_000_000_000
+    /// (1.18) Avisa a CallModeController cuando el modo conversación se apaga solo (silencio, chat cerrado o error del oído).
+    var onConversationEnded: (() -> Void)?
 
     private init() {
         enabled = UserDefaults.standard.bool(forKey: Self.onKey)
@@ -229,6 +236,44 @@ final class EarsController: ObservableObject {
         engine?.setPaused(chatBusy || Date() < holdUntil)
     }
 
+    // MARK: - Modo conversación (1.18, modo llamada)
+
+    /// Enciende el modo conversación: lo siguiente que digas se atiende sin su nombre. Devuelve false si el oído no está
+    /// activado y listo (o el chat no está al frente), para que la página lo diga.
+    func setConversation(_ on: Bool) -> Bool {
+        guard on else {
+            dropConversation()
+            return false
+        }
+        if conversation { return true }
+        refresh()
+        guard let engine else { return false }
+        engine.setConversation(true)
+        conversation = true
+        armIdle()
+        return true
+    }
+
+    /// Cada voz (la de ella o la tuya) lo mantiene vivo: si nadie habla 3 min, se apaga.
+    private func armIdle() {
+        idleTask?.cancel()
+        idleTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: Self.conversationIdleNanos)
+            guard !Task.isCancelled else { return }
+            self?.dropConversation()
+        }
+    }
+
+    /// Apaga el modo conversación (el oído sigue escuchando con su nombre) y avisa a CallModeController.
+    private func dropConversation() {
+        guard conversation else { return }
+        conversation = false
+        idleTask?.cancel()
+        idleTask = nil
+        engine?.setConversation(false)
+        onConversationEnded?()
+    }
+
     private func refresh() {
         if enabled, chatVisible, ready, langSupported, engine == nil {
             startEngine()
@@ -253,7 +298,14 @@ final class EarsController: ObservableObject {
             Task { @MainActor in
                 guard let self else { return }
                 self.awake = false
+                if self.conversation { self.armIdle() }
                 self.onHeard?(text)
+            }
+        }
+        engine.onSpeech = { [weak self] in
+            Task { @MainActor in
+                guard let self, self.conversation else { return }
+                self.armIdle()
             }
         }
         engine.onFailed = { [weak self, weak engine] message in
@@ -263,6 +315,7 @@ final class EarsController: ObservableObject {
                 self.awake = false
                 self.lastError = message
                 self.engine = nil
+                self.dropConversation()
             }
         }
         self.engine = engine
@@ -280,6 +333,7 @@ final class EarsController: ObservableObject {
                     guard let self else { return }
                     self.defaults.set(false, forKey: Self.loadingKey)
                     self.engine = nil
+                    self.dropConversation()
                     self.listening = false
                     self.lastError = error.localizedDescription
                 }
@@ -288,6 +342,7 @@ final class EarsController: ObservableObject {
     }
 
     private func stopEngine() {
+        dropConversation()
         engine?.stop()
         engine = nil
         listening = false

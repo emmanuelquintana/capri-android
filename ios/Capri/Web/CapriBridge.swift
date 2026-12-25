@@ -34,6 +34,8 @@ final class CapriBridge: NSObject, WKScriptMessageHandler {
         registerFetchHandler(bridge)
         registerVoiceHandlers(bridge)
         registerMoreHandlers(bridge)
+        registerCallModeHandlers(bridge) // (1.18) modo llamada
+        registerLinkHandlers(bridge)     // (1.18) enlace con la PC
         registerDoctorHandlers(bridge)  // (1.17) revísate, prueba de configuración, estados
         registerDataHandlers(bridge)    // (1.17) portapapeles, leer enlaces, OCR de tickets, agenda, imágenes
         registerAppChatHandlers(bridge)

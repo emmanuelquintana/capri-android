@@ -32,11 +32,13 @@ func registerDataHandlers(_ bridge: CapriBridge) {
 
     // «Resume este enlace» (reader.js): la página recibe { ok, status, url, type, html, cut, title, text }.
     bridge.register("page:read") { args in
-        try await PageFetch.read(BridgeArgs.string(args, "url"))
+        if AppLock.shared.isLocked { return ["ok": false, "code": "locked"] as [String: Any] }
+        return try await PageFetch.read(BridgeArgs.string(args, "url"))
     }
 
     // «Foto del ticket» (receipt.js): { ok, boxes: [{ text, left, top, right, bottom }] }, como Receipt.kt.
     bridge.register("receipt:ocr") { args in
+        if AppLock.shared.isLocked { return ["ok": false, "code": "error"] as [String: Any] }
         let image = BridgeArgs.string(args, "image")
         do {
             let boxes = try await ReceiptReader.read(base64: image)

@@ -73,6 +73,7 @@ enum BridgeStorage {
     static func writeConfig(_ object: [String: Any]) throws {
         let data = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])
         try writeData(data, configFile)
+        AccountService.noteChange() // (1.18) la cuenta guarda sola cuando hay silencio
     }
 
     // MARK: - memory.json
@@ -98,6 +99,7 @@ enum BridgeStorage {
             try? old.write(to: url(memoryPrevFile), options: .atomic)
         }
         try data.write(to: current, options: .atomic)
+        AccountService.noteChange() // (1.18) la cuenta guarda sola cuando hay silencio
     }
 
     // MARK: - chatlog.json
@@ -116,6 +118,7 @@ enum BridgeStorage {
         }
         let data = try JSONSerialization.data(withJSONObject: list, options: [])
         try data.write(to: url(chatLogFile), options: .atomic)
+        AccountService.noteChange() // (1.18) la cuenta guarda sola cuando hay silencio
     }
 
     static func chatLog() -> [[String: Any]] {
