@@ -8,6 +8,7 @@
 import { parseCall } from '../../../../android/call-core.js';
 import { parseClock } from '../../../../android/clock-core.js';
 import { whenOf } from '../../../../android/file-when-core.js'; // (1.17) «el PDF de la factura de octubre», «el último»
+import { offlineGate, offlineLine } from '../../../../android/offline-core.js'; // (1.18) «modo sin internet»: no internet and no local AI, she says so
 import { tidy } from './speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { REAL_HONESTY, REAL_IDENTITY, realPlaceLines } from './real-mode.js'; // (1.16.0) realMode: talks as if she were real
 import { stripTone } from './tone.js'; // (1.16.0) her tone tag, taken out of anything she says
@@ -301,6 +302,22 @@ export class Chat {
     }
     capri.wake();
     const status = await host.chatStatus();
+    this.localAi = Boolean(status.local); // (1.18) a model on this PC answers: no «modo sin internet»
+    // (1.18) no internet and no local AI: she says so here, instead of the setup that would need the net
+    const gate = offlineGate({ text: '', lang: this.brain.lang, local: this.localAi });
+    if (!status.ok && gate) {
+      this.panel.say({
+        kind: 'info',
+        face: 'aside',
+        guide: true,
+        line: offlineLine(this.brain.lang, 'ai'),
+        quote: '',
+        actions: [{ id: 'ok', label: t.ok, primary: true }],
+        onAction: () => this.panel.hide(),
+        hold: null,
+      });
+      return;
+    }
     if (!status.ok && this.onSetup) {
       this.onSetup(status); // nothing to talk with yet: she sets it up with you, with buttons (setup.js)
       return;
@@ -423,6 +440,17 @@ export class Chat {
     const slow = wait && setTimeout(() => {
       if (this.turn === id && !this.answer) this.panel.stream(wait);
     }, LOADING_AFTER_MS);
+    // (1.18) no internet and no local AI: what she can't do now, and what still works (offline-core.js); online, nothing changes
+    const gate = offlineGate({ text, lang: this.brain.lang, local: this.localAi });
+    if (gate) {
+      clearTimeout(slow);
+      this.history.pop();
+      this.turn = 0;
+      this.panel.stream(gate.line, { done: true });
+      this.panel.setFace('aside');
+      this.panel.setChatBusy(false);
+      return;
+    }
     const res = await this.host.chatSend({ id, messages });
     clearTimeout(slow);
     if (this.turn !== id) {

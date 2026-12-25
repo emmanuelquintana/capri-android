@@ -21,13 +21,15 @@ import { listAsk } from './lists.js'; // (1.17) «agrega leche al súper», «¿
 import { calendarAsk } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana», «planea mi día»: tu agenda, solo en este aparato
 import { askedFolder, folderLine } from './folders-core.js'; // (1.17.0) «abre mis descargas / fotos / archivos»
 import { lookupAsk } from './lookup.js'; // (1.17.0) «busca en Wikipedia…»: reads the answer
+import { askedLookup } from './lookup-core.js'; // (1.18) the offline check before the lookup: «busca en Wikipedia…» needs the net
+import { askedOffline, capabilitiesLine, offlineLine, isOffline } from './offline-core.js'; // (1.18) «modo sin internet»: what works with no internet
 import { quick } from './utility-core.js'; // (1.17.0) cuentas, conversiones, dado y moneda al momento
 import { slowAsk } from './slow.js'; // (1.17.0) «¿por qué va lenta mi compu / mi celular?»
 import { docAsk } from './docsum.js'; // (1.17.0) «resume el último PDF que bajé» (PC)
 import './selection.js'; // (1.17.0) texto seleccionado en cualquier programa: corregir, traducir, resumir, contestar
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
-import { parseMessage } from './phone-act-core.js';
+import { parseMessage, searchParse } from './phone-act-core.js';
 
 const GAMES_ASK = /juguemos|jugar (?:algo|contigo|conmigo|ajedrez|buscaminas|cartas|al? (?:21|gato|ajedrez|buscaminas|blackjack|tres en raya|ping ?pong|piedra,? papel))|jugar (?:ping ?pong|piedra,? papel)|juega(?:s)? conmigo|quiero jugar (?:contigo|algo|ajedrez|buscaminas|cartas)|tus juegos|let'?s play|play (?:a game|with me|chess|minesweeper|cards|blackjack|tic.?tac.?toe|ping ?pong|rock,? paper)|your games|jouons|on joue|joue avec moi|jouer aux? (?:échecs|cartes|démineur|morpion)|vamos jogar|bora jogar|joga comigo|jogar (?:xadrez|cartas|campo minado|jogo da velha)|давай (?:сыграем|поиграем)|поиграй со мной|сыграем в/iu;
 const HISTORY_ASK = /(?:mi|el|nuestro|tu) historial|historial (?:de|del) chat|chat history|our (?:chat|history)|historique|hist[oó]rico (?:do|de) chat|meu hist[oó]rico|история (?:чата|переписки)/iu;
@@ -185,6 +187,8 @@ function extraAskInner(text, lang) {
   // (1.14.0) "sí" / "no" to "¿Lo envío?" (phone-act.js): first, so a yes is never read as anything else
   const confirmed = pilotAsk(said, lang) || confirmCall(said, lang) || confirmAsk(said, lang);
   if (confirmed) return confirmed;
+  // (1.18) «¿qué puedes hacer sin internet?», «modo sin internet»: what works with no internet, and what needs it (offline-core.js)
+  if (askedOffline(said)) return { line: capabilitiesLine(lang, isOffline()), face: 'smug' };
   // (1.17.0) «contesta ese correo»: your «sí» / «no» / «más corto» / «cámbialo: …» after her draft (mail-reply.js); null otherwise
   const replied = window.dev?.mailReply?.answer(said);
   if (replied) return replied;
@@ -225,6 +229,8 @@ function extraAskInner(text, lang) {
       .catch(() => window.dev?.panel?.say({ kind: 'info', face: 'aside', line: folderLine(lang, false), hold: 6000 }));
     return { line: folderLine(lang, true), face: 'smug' };
   }
+  // (1.18) offline: the lookup needs the net, so she says so (and what she can do) instead of trying
+  if (isOffline() && askedLookup(said)) return { line: offlineLine(lang, 'web'), face: 'aside' };
   const looked = lookupAsk(said, lang);
   if (looked) return looked;
   const fast = quick(said, lang);
@@ -292,6 +298,8 @@ function extraAskInner(text, lang) {
   const acted = controlAsk(said, lang);
   if (acted) return acted;
   // (1.14.0) "busca zapatos en Amazon", "cómo llego a…": the phone's own search engines (phone-act.js)
+  // (1.18) offline: opening a search engine needs the net; searchParse is the same pure parser searchAsk uses
+  if (isOffline() && searchParse(said)) return { line: offlineLine(lang, 'web'), face: 'aside' };
   const searched = searchAsk(said, lang);
   if (searched) return searched;
   if (LIVE_ASK.test(said) && words <= 8) {
