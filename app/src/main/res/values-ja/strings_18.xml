@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="followup_title">会話の続き</string>
+    <string name="followup_how">声に出して頼んだことに彼女が答えた後、数秒間は聞き続けるので、名前を呼ばずに次のことを言えます。「ありがとう」や「なんでもない」で終わります。</string>
+    <string name="followup_short">短い</string>
+    <string name="followup_normal">普通</string>
+    <string name="followup_long">長い</string>
+    <string name="bargein_title">話している途中で止める</string>
+    <string name="bargein_how">彼女が話している間に「やめて」「ちょっと待って」「もういい」と言うと止まります。電話が彼女自身の声を消せる場合に働きます。そうでなければ話し終えてから聞きます。</string>
+</resources>
