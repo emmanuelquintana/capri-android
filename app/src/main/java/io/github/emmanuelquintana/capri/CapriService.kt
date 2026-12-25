@@ -218,6 +218,11 @@ class CapriService : Service() {
             null
         }
         ears = Ears(this).also { it.update() }
+        // (1.18, «Modo coche») the car's Bluetooth: a chosen device connects → car mode (BluetoothWatch.kt, CarMode.kt)
+        runCatching {
+            BluetoothWatch.start(this) { _, _, _ -> CarMode.refresh(this) }
+            CarMode.attach(this)
+        }.onFailure { Diag.add("W", "car: ${it.message}") }
         // (1.12.0) a shake of the phone: she reacts (shake.js)
         shake = Shake(this) { overlay?.emit("phone:shaken", "{}") }.also { it.set(true) }
         games = GameWatch(this).also { it.start() }
@@ -382,6 +387,8 @@ class CapriService : Service() {
         try { unregisterReceiver(removed) } catch (_: Exception) {}
         runCatching { hooks?.stop() }
         GptLive.stopFor(this)
+        runCatching { CarMode.detach(this) }
+        runCatching { BluetoothWatch.stop(this) }
         runCatching { ears?.destroy() }
         ears = null
         runCatching { shake?.set(false) }
