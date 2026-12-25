@@ -8,7 +8,7 @@
 import { parseCall } from '../../../../android/call-core.js';
 import { parseClock } from '../../../../android/clock-core.js';
 import { whenOf } from '../../../../android/file-when-core.js'; // (1.17) «el PDF de la factura de octubre», «el último»
-import { offlineGate, offlineLine } from '../../../../android/offline-core.js'; // (1.18) «modo sin internet»: no internet and no local AI, she says so
+import { offlineGate, offlineLine, askedOffline, capabilitiesLine, isOffline } from '../../../../android/offline-core.js'; // (1.18) «modo sin internet»: no internet and no local AI, she says so
 import { tidy } from './speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { REAL_HONESTY, REAL_IDENTITY, realPlaceLines } from './real-mode.js'; // (1.16.0) realMode: talks as if she were real
 import { stripTone } from './tone.js'; // (1.16.0) her tone tag, taken out of anything she says
@@ -441,7 +441,9 @@ export class Chat {
       if (this.turn === id && !this.answer) this.panel.stream(wait);
     }, LOADING_AFTER_MS);
     // (1.18) no internet and no local AI: what she can't do now, and what still works (offline-core.js); online, nothing changes
-    const gate = offlineGate({ text, lang: this.brain.lang, local: this.localAi });
+    // (1.18) «¿qué puedes hacer sin internet?»: the full answer here too (on Android extraAsk answers it first), online or not
+    const capsAsked = askedOffline(text);
+    const gate = capsAsked ? { line: capabilitiesLine(this.brain.lang, isOffline()) } : offlineGate({ text, lang: this.brain.lang, local: this.localAi });
     if (gate) {
       clearTimeout(slow);
       this.history.pop();
