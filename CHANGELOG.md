@@ -12,6 +12,11 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Capri se acuerda de tus planes:** si le cuentas «mañana tengo examen a las 9», te desea suerte ese día y después te pregunta cómo te fue. Se apaga con la memoria larga en Ajustes.
 - **Widgets a tu medida:** descríbele el widget que quieres («la hora grande en rosa con la batería») y Capri lo arma para tu pantalla de inicio.
 - **Capri en tu reloj:** con cualquier reloj emparejado, Capri te avisa en la muñeca y puedes contestarle desde ahí. Se activa en Ajustes › Avanzado › Reloj.
+- **Modo coche:** elige el Bluetooth de tu coche en Ajustes › Notificaciones. Al conectarte, Capri te lee los mensajes nuevos y te escucha sin que digas «Oye Capri»; contestas hablando («dile que ya voy») y solo se envía cuando tú dices «sí».
+- **Hablar sin repetir su nombre:** cuando te contesta en voz alta, Capri se queda escuchando unos segundos y lo que digas va para ella; se ajusta en Ajustes › Voz › Conversación seguida. Y puedes interrumpirla mientras habla con «para» o «mejor otra cosa».
+- **Automatizaciones con tu voz:** di «cuando conecte los audífonos, pon mi música» o «cuando cargue de noche, activa no molestar». Las ves, pausas y borras en Mi Capri › Automatizaciones. Lo que envía, llama o paga siempre te pide un «sí».
+- **Notas de clases y reuniones:** di «toma notas de la clase» y Capri graba con un aviso visible, transcribe en tu aparato, no guarda el audio y al terminar te da el resumen, las decisiones y los pendientes.
+- **Encargos completos:** di «prepárame para mañana» y Capri revisa tu agenda, el clima, tus pagos y tus alarmas, te propone un plan y solo lo hace cuando le dices «sí».
 
 ## 1.17.1
 

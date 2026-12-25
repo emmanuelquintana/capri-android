@@ -13,6 +13,7 @@ import { holdCall, confirmCallsOn } from './call-confirm.js'; // (1.17.0) «¿Ll
 import { SELF_ASK, TEST_ASK, selfAsk } from './selfcheck.js'; // (1.17.0) «revísate»: her mic, ears, permissions, internet and AI, with a fix on your «sí»
 import { BRIEF_ASK, briefLine } from './briefing.js'; // (1.17.0) «mi resumen del día»: greeting, date, weather and two headlines
 import { parse as parseAgenda } from './calendar-core.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana»: tu agenda (calendar.js)
+import { ERRAND_ASK } from './errand-core.js'; // (1.18) «prepárame para mañana»: a whole errand (errand.js)
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
 import { parseCall, decide } from './call-core.js';
@@ -493,6 +494,7 @@ export function listen({ toggleVisible, visible }) {
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
     // (1.17) «Dictar y pulir»: while she's taking a dictation, what the mic hears is the message (or its edit words), never an order nor memory
     if (window.dev.dictate?.heard(heard.text)) return;
+    if (window.dev.meeting?.heard(heard.text)) return; // (1.18) while she takes notes, only the exact stop/pause phrases count
     if (window.dev.waiting?.heard(heard.text)) return; // (1.17) «cancela» while she is still thinking
     // (1.17) modo llamada: «llámame» starts it; in a call, «cuelga» ends it (she says bye)
     const cm = window.dev.callmode;
@@ -697,6 +699,7 @@ function pickHeard(heard) {
       if (parseClock(t) || parseCall(t) || askedPhone(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.widgets?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
       if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t) || BRIEF_ASK.test(t) || SELF_ASK.test(t) || TEST_ASK.test(t)) return 3; // (1.14.0) her own quick answers
       if (t.split(/\s+/).length <= 12 && parseAgenda(t)) return 3; // (1.17.0) tu agenda («ponme dentista el jueves a las 5», «qué tengo mañana»): calendar-core.js
+      if (t.split(/\s+/).length <= 12 && ERRAND_ASK.test(t)) return 3; // (1.18) «prepárame para mañana»: errand-core.js
       return repair(t).verb ? 1 : 0;
     } catch { return 0; }
   };
@@ -783,6 +786,8 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   // (1.17.0) «Capri, revísate» and your «sí» to her offer to fix what she found (selfcheck.js)
   const checked = await selfAsk(text, lang);
   if (checked) return answer(checked.line, checked.face);
+  const car = await dev.car?.heard?.(text, lang); // (1.18) modo coche: a message's reply, «sí» to send it (carmode.js); null otherwise
+  if (car) return answer(car.line, car.face);
   const held = lockedLine(); // (1.17) the app is locked: no expenses, memory, notices, messages, calls, clipboard, screen or AI until it's opened
   const dozing = Boolean(capri.dormant);
   capri.wake?.();

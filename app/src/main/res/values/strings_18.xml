@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="followup_title">Follow-up conversation</string>
+    <string name="followup_how">After she answers something you said out loud, she keeps listening for a few seconds, so you can say the next thing without her name. Saying thanks or nothing closes it.</string>
+    <string name="followup_short">Short</string>
+    <string name="followup_normal">Normal</string>
+    <string name="followup_long">Long</string>
+    <string name="bargein_title">Interrupt her while she talks</string>
+    <string name="bargein_how">While she talks, say “stop”, “wait” or “never mind” and she stops. It works when the phone can cancel her own voice; otherwise she listens once she has finished.</string>
+</resources>

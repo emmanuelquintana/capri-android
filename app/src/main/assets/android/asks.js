@@ -198,6 +198,8 @@ function extraAskInner(text, lang) {
   // (1.17.0) «dicta un mensaje» / «dicta: …»: she writes it well (dictate.js); what you dictate is never a command nor her memory
   const dictated = window.dev?.dictate?.ask(said);
   if (dictated) return dictated;
+  const noted = window.dev?.meeting?.ask(said); // (1.18) «toma notas de la clase»
+  if (noted) return noted;
   // (1.17.0) a receipt photo waits for your «sí», or a fix («son 115», «es de comida», «fue ayer»), or you ask how to send one
   const receipt = receiptAsk(said, lang);
   if (receipt) return receipt;
@@ -214,6 +216,10 @@ function extraAskInner(text, lang) {
   // (calendar.js; el mismo archivo en la PC). Va antes que las rutinas; la casa, la hora y la linterna se preguntan antes (listen.js)
   const agenda = calendarAsk(said, lang);
   if (agenda) return agenda;
+  // (1.18) «prepárame para mañana»: she gathers your day, proposes the steps and waits for your «sí» (errand.js); its yes/no is read
+  // before the routines (below), so «sí» is never taken by them
+  const errand = window.dev?.errands?.ask(said);
+  if (errand) return errand;
   // (1.17.0) "guardé el pasaporte en el cajón", "¿dónde dejé el pasaporte?": where things are (place.js), before her memory's "recuerda que…" (memory.js)
   const placed = placeAsk(said, lang);
   if (placed) return placed;
@@ -242,6 +248,11 @@ function extraAskInner(text, lang) {
   if (slow) return slow;
   const doc = docAsk(said, lang);
   if (doc) return doc;
+  // (1.18.0, Emma: «automatizaciones con tu voz») «cuando conecte los audífonos, pon mi música»: a rule (automations.js), before routines
+  if (words <= 40) {
+    const auto = window.dev?.automations?.ask(said);
+    if (auto) return auto;
+  }
   // (1.17.0) your own routines by name: "crea la rutina modo estudio: …", "modo estudio", "mis rutinas", "para" (routines.js)
   if (words <= 40) {
     const routine = window.dev?.routines?.ask(said);

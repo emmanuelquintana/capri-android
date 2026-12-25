@@ -2072,10 +2072,12 @@ class MainActivity : Activity() {
             addView(entry("spark", Hud.CYAN, R.string.calendar_title, R.string.p_calendar_how) { PageActivity.open(this@MainActivity, "calendar") }, ui.block(10)) // (1.17.0) Mi agenda: tus eventos y tu calendario por día
             addView(entry("chat", Hud.CYAN, R.string.lists_title, R.string.p_lists_how) { PageActivity.open(this@MainActivity, "lists") }, ui.block(10)) // (1.17.0) your voice lists
             addView(entry("chat", Hud.CYAN, R.string.widgets_title, R.string.p_widgets_how) { PageActivity.open(this@MainActivity, "widgets") }, ui.block(10)) // (1.18) Mis widgets: the ones you described to Capri
+            addView(entry("chat", Hud.GREEN, R.string.meetings_title, R.string.p_meetings_how) { PageActivity.open(this@MainActivity, "meetings") }, ui.block(10)) // (1.18) your class and meeting notes (meetings.html)
             addView(entry("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how) { PageActivity.open(this@MainActivity, "bills") }, ui.block(10)) // (1.17.0) fixed payments and budgets
             addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks
             addView(entry("spark", Hud.RED, R.string.moments_title, R.string.p_moments_how) { PageActivity.open(this@MainActivity, "moments") }, ui.block(10)) // (1.18.0) special dates and the album of memories
             addView(entry("spark", Hud.GREEN, R.string.routines_title, R.string.p_routines_how) { PageActivity.open(this@MainActivity, "routines") }, ui.block(10)) // (1.17.0) your own routines by name
+            addView(entry("spark", Hud.GREEN, R.string.automations_title, R.string.p_automations_how) { PageActivity.open(this@MainActivity, "automations") }, ui.block(10)) // (1.18.0) «cuando X, haz Y»
             addView(ui.label(getString(R.string.you_g_things)), ui.block(6))
             addView(entry("eye", Hud.CYAN, R.string.places_title, R.string.p_places_how) { PageActivity.open(this@MainActivity, "places") }, ui.block(10)) // (1.17.0) where you left things
             addView(entry("spark", Hud.MANE, R.string.neuro_title, R.string.p_neuro_how) { openSub(neuroPage) }, ui.block(10))
@@ -3294,6 +3296,68 @@ class MainActivity : Activity() {
             }
             callGate()
             choices.add(callGate)
+            // (1.18, «Modo coche») she reads your messages and you answer by voice while the car's Bluetooth is connected (CarMode.kt);
+            // the car's Bluetooth is picked here, from the devices seen connected. Greyed out until the notification access above is given.
+            addView(ui.text(getString(R.string.car_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.car_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carHint = ui.text(getString(R.string.car_need_access), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+            addView(carHint, ui.block(4))
+            val carRow = switchRow(true, false, { CarMode.enabled(this@MainActivity) }) { CarMode.setEnabled(this@MainActivity, it) }
+            addView(carRow, ui.block(6))
+            addView(ui.text(getString(R.string.car_devices), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.car_pick_hint), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carChosen = ui.text("", 13f, Hud.PAPER, ui.mono)
+            addView(carChosen, ui.block(4))
+            fun carShow() {
+                val names = (BluetoothWatch.connected(this@MainActivity) + BluetoothWatch.seen(this@MainActivity)).toMap()
+                val keys = CarMode.devices(this@MainActivity)
+                carChosen.text = if (keys.isEmpty()) getString(R.string.car_devices_none)
+                else keys.joinToString(", ") { names[it] ?: it.removePrefix("bt:") }
+            }
+            carShow()
+            val carPick = ui.button(getString(R.string.car_pick), Ui.Kind.LINE) {}
+            carPick.setOnClickListener {
+                val options = (BluetoothWatch.connected(this@MainActivity) + BluetoothWatch.seen(this@MainActivity))
+                    .distinctBy { it.first }.sortedBy { it.second.lowercase() }
+                if (options.isEmpty()) {
+                    android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.car_pick_title).setMessage(R.string.car_pick_hint)
+                        .setPositiveButton(android.R.string.ok, null).show()
+                    return@setOnClickListener
+                }
+                val chosen = CarMode.devices(this@MainActivity).toMutableSet()
+                val checked = options.map { it.first in chosen }.toBooleanArray()
+                android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.car_pick_title)
+                    .setMultiChoiceItems(options.map { it.second }.toTypedArray(), checked) { _, i, on ->
+                        if (on) chosen.add(options[i].first) else chosen.remove(options[i].first)
+                    }.setPositiveButton(android.R.string.ok) { _, _ -> CarMode.setDevices(this@MainActivity, chosen); carShow() }
+                    .setNegativeButton(android.R.string.cancel, null).show()
+            }
+            addView(carPick, ui.block(8))
+            addView(ui.text(getString(R.string.car_full), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.car_full_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carFullRow = switchRow(true, false, { CarMode.full(this@MainActivity) }) { CarMode.setFull(this@MainActivity, it) }
+            addView(carFullRow, ui.block(6))
+            // (a test without the car) turns the mode on by hand, until it is pressed again
+            addView(ui.text(getString(R.string.car_now), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.car_now_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carNow = ui.button("", Ui.Kind.LINE) {}
+            fun carNowDraw() { carNow.text = getString(if (CarMode.manual) R.string.car_now_stop else R.string.car_now).uppercase() }
+            carNowDraw()
+            carNow.setOnClickListener {
+                CarMode.setManual(this@MainActivity, !CarMode.manual)
+                carNowDraw()
+            }
+            addView(carNow, ui.block(6))
+            val carGate = {
+                val access = CapriNotifications.allowed(this@MainActivity)
+                for (row in listOf(carRow, carFullRow, carPick, carNow)) {
+                    row.isEnabled = access
+                    row.alpha = if (access) 1f else 0.4f
+                }
+                carHint.visibility = if (access) View.GONE else View.VISIBLE
+            }
+            carGate()
+            choices.add(carGate)
             // (1.17) «Capri, ¿qué me perdí?»: sums up what came in while you played, studied or slept. Off unless you choose; banks never kept
             addView(ui.text(getString(R.string.missed_title), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.missed_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
@@ -3563,6 +3627,20 @@ class MainActivity : Activity() {
                 Ears.setConversation(this@MainActivity, on)
                 if (on && !Ears.conversation) Toast.makeText(this@MainActivity, R.string.talk_need, Toast.LENGTH_LONG).show()
             }, ui.block(6))
+            // (1.18) conversación seguida: after a voice answer, her ears stay awake a few seconds (FollowUp.kt)
+            addView(secHead(getString(R.string.followup_title)), ui.block(16))
+            addView(ui.text(getString(R.string.followup_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to "off", R.string.followup_short to "short", R.string.followup_normal to "normal", R.string.followup_long to "long"),
+                { Store(this@MainActivity).configString("followUp") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "followUp", it) }, ui.block(6))
+            // (1.18) interrumpirla hablando: a STOP or CHANGE phrase of yours while she talks (BargeIn.kt; needs the echo cancellation)
+            addView(ui.row().apply {
+                minimumHeight = ui.dpi(48)
+                addView(ui.text(getString(R.string.bargein_title), 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(switchRow(true, false, { Store(this@MainActivity).configFlag("bargeIn", true) }) { on ->
+                    CapriSettings.set(this@MainActivity, "bargeIn", on)
+                }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            }, ui.block(14))
+            addView(ui.text(getString(R.string.bargein_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(0))
 
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)
@@ -3573,6 +3651,8 @@ class MainActivity : Activity() {
                 { store.configString("voiceFilter") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voiceFilter", it) }, ui.block(6))
             addView(ui.button(getString(R.string.voice_restore_recommended), Ui.Kind.LINE) {
                 CapriSettings.set(this@MainActivity, "voiceFilter", "normal")
+                CapriSettings.set(this@MainActivity, "followUp", "normal") // (1.18)
+                CapriSettings.set(this@MainActivity, "bargeIn", true)
                 VoiceId.setEnabled(this@MainActivity, false)
                 showOnly()
                 choices.forEach { it() }

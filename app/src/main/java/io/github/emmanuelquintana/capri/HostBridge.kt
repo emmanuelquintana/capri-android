@@ -24,6 +24,8 @@ class HostBridge(private val service: CapriService) {
     // keys and chat answers never queue behind them
     private val media = Executors.newSingleThreadExecutor(Threads.factory)
     private val reading = Executors.newSingleThreadExecutor(Threads.factory) // (1.17.0) links and voice notes (page.js, note.js)
+    // (1.18) class and meeting notes: one session at a time, and a stop waits for the last window to be written down
+    private val meeting = Executors.newSingleThreadExecutor(Threads.factory)
 
     @JavascriptInterface
     fun invoke(id: String, method: String, argsJson: String) {
@@ -32,6 +34,7 @@ class HostBridge(private val service: CapriService) {
             method.startsWith("look:") || method == "audio:record" || method == "doctor:fish" -> slow
             // (1.17.0) a page being read and a voice note being written down take their time: on their own thread too
             method.startsWith("voicenote:") || method == "page:read" -> reading
+            method.startsWith("meeting:") -> meeting
             method.startsWith("music:") || method == "home:request" || method.startsWith("link:") -> media
             else -> worker
         }
@@ -134,7 +137,7 @@ class HostBridge(private val service: CapriService) {
         "control:settings" -> runCatching {
             service.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess
-        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "places" || it == "habits" || it == "moments" || it == "lists" || it == "bills" || it == "calendar" || it == "widgets") PageActivity.open(service, it) }
+        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "automations" || it == "places" || it == "habits" || it == "moments" || it == "lists" || it == "bills" || it == "calendar" || it == "widgets") PageActivity.open(service, it) }
         // (1.18, «Widgets a tu medida») the designs she drew for the home screen (CustomWidgets.kt): kept here to draw without the page
         "widget:sync" -> CustomWidgets.sync(service, obj(args).optJSONArray("designs")?.toString() ?: "[]").let { true }
         "widget:pin" -> CustomWidgets.pin(service, obj(args).optString("id"))
@@ -208,6 +211,13 @@ class HostBridge(private val service: CapriService) {
         "voicenote:read" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else VoiceNote.read(service, obj(args).optBoolean("rough"))
         "voicenote:wav" -> VoiceNote.wav()
         "voicenote:drop" -> VoiceNote.drop()
+        // (1.18, «Capri, toma notas de la clase / de la reunión») her ears write it down, in RAM only (MeetingRecorder.kt).
+        // Start, stop and take hand over what is heard, so they wait for the app lock like the voice notes do.
+        "meeting:start" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else MeetingRecorder.start(service)
+        "meeting:pause" -> MeetingRecorder.pause(obj(args).optBoolean("on"))
+        "meeting:stop" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else MeetingRecorder.stop()
+        "meeting:take" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else MeetingRecorder.take()
+        "meeting:state" -> MeetingRecorder.state()
         // (1.17.0) «foto del ticket»: the words of a receipt photo, read on the phone (Receipt.kt, receipt.js)
         "receipt:ocr" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "error") else Receipt.read(obj(args).optString("image"))
         "overlay:restart" -> service.overlay?.restart(obj(args).optString("why", "her page asked"))
@@ -365,6 +375,19 @@ class HostBridge(private val service: CapriService) {
         }
         "note:open" -> CapriNotifications.instance?.open(obj(args).optString("key")) ?: false
         "note:reply" -> obj(args).let { a -> CapriNotifications.instance?.reply(a.optString("who"), a.optString("text").take(1000)) } ?: JSONObject.NULL // (1.12.0)
+        // (1.18, «Modo coche») the car: her settings and the Bluetooth devices (CarMode.kt, BluetoothWatch.kt); what she kept to read
+        "car:status" -> CarMode.status(service)
+        "car:set" -> obj(args).let { a ->
+            if (a.has("enabled")) CarMode.setEnabled(service, a.optBoolean("enabled"))
+            if (a.has("full")) CarMode.setFull(service, a.optBoolean("full"))
+            a.optJSONArray("devices")?.let { arr ->
+                CarMode.setDevices(service, (0 until arr.length()).map { arr.optString(it) }.filter { it.isNotBlank() }.toSet())
+            }
+            if (a.has("now")) CarMode.setManual(service, a.optBoolean("now"))
+            CarMode.status(service)
+        }
+        "car:inbox" -> if (AppLock.isLocked(service)) JSONArray() else CarMode.inbox(service)
+        "car:listen" -> obj(args).let { a -> CarMode.listenFor(service, a.optLong("ms", 0L).coerceIn(0L, 60_000L)); true }
 
         // Android never lets an app close another one: her "close Discord" answers with this
         "apps:list" -> JSONArray()
@@ -387,5 +410,6 @@ class HostBridge(private val service: CapriService) {
         slow.shutdownNow()
         media.shutdownNow()
         reading.shutdownNow()
+        meeting.shutdownNow()
     }
 }

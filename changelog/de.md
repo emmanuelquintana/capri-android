@@ -11,6 +11,11 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Capri merkt sich deine Pläne:** Sag ihr „morgen habe ich um 9 eine Prüfung“, und sie wünscht dir an dem Tag Glück und fragt danach, wie es lief. Wird mit dem Langzeitgedächtnis in den Einstellungen abgeschaltet.
 - **Widgets nach Maß:** Beschreibe das gewünschte Widget („große Uhr in Pink mit Akku“), und Capri baut es für deinen Startbildschirm.
 - **Capri auf deiner Uhr:** Mit jeder gekoppelten Uhr meldet sich Capri am Handgelenk und du kannst von dort antworten. Einschalten unter Einstellungen › Erweitert › Uhr.
+- **Automodus:** Wähle in Einstellungen › Benachrichtigungen das Bluetooth deines Autos. Sobald du verbunden bist, liest Capri neue Nachrichten vor und hört zu, ohne dass du „Hey Capri“ sagst; du antwortest per Sprache („sag ihr, ich bin gleich da“) und gesendet wird erst, wenn du „ja“ sagst.
+- **Sprechen, ohne ihren Namen zu wiederholen:** Wenn sie laut antwortet, hört Capri noch ein paar Sekunden zu und was du sagst, geht an sie; einstellbar unter Einstellungen › Stimme › Dauergespräch. Und du kannst sie beim Sprechen mit „stopp“ oder „vergiss es“ unterbrechen.
+- **Automatisierungen per Stimme:** Sag „wenn ich die Kopfhörer anschließe, spiel meine Musik“ oder „wenn ich nachts lade, schalte Nicht stören ein“. Du siehst, pausierst und löschst sie unter Mein Capri › Automatisierungen. Was sendet, anruft oder bezahlt, fragt immer nach einem „ja“.
+- **Notizen für Unterricht und Meetings:** Sag „mach Notizen vom Unterricht“ und Capri nimmt mit sichtbarem Hinweis auf, transkribiert auf deinem Gerät, speichert das Audio nie und gibt dir am Ende Zusammenfassung, Entscheidungen und Aufgaben.
+- **Komplette Aufträge:** Sag „bereite mich auf morgen vor“ und Capri prüft Kalender, Wetter, Zahlungen und Wecker, schlägt dir einen Plan vor und führt ihn nur aus, wenn du „ja“ sagst.
 
 ## 1.17.1
 

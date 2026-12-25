@@ -11,6 +11,11 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Capri remembers your plans:** tell her “tomorrow I have an exam at 9” and she wishes you luck that day, then asks how it went. It turns off with the long memory in Settings.
 - **Widgets made for you:** describe the widget you want (“big clock in pink with the battery”) and Capri builds it for your home screen.
 - **Capri on your watch:** with any paired watch, Capri alerts you on your wrist and you can answer her from there. Turn it on in Settings › Advanced › Watch.
+- **Car mode:** pick your car’s Bluetooth in Settings › Notifications. When you connect, Capri reads your new messages and listens without you saying “Hey Capri”; you answer by voice (“tell her I’m on my way”) and it only sends when you say “yes”.
+- **Talk without repeating her name:** when she answers out loud, Capri keeps listening for a few seconds and what you say goes to her; adjust it in Settings › Voice › Follow-up conversation. And you can interrupt her while she talks with “stop” or “never mind”.
+- **Voice automations:** say “when I plug in my headphones, play my music” or “when I charge at night, turn on do not disturb”. See, pause and delete them in My Capri › Automations. Anything that sends, calls or pays always asks for a “yes”.
+- **Class and meeting notes:** say “take notes of the class” and Capri records with a visible notice, transcribes on your device, never keeps the audio, and at the end gives you the summary, the decisions and the to-dos.
+- **Whole errands:** say “get me ready for tomorrow” and Capri checks your agenda, the weather, your payments and your alarms, proposes a plan and only does it when you say “yes”.
 
 ## 1.17.1
 
