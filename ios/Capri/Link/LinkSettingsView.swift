@@ -1,6 +1,7 @@
 import CapriCore
 import SwiftUI
 import UIKit
+import QuickLook
 
 /// Ajustes › Celular ↔ PC (Android: la pantalla de enlace de MainActivity.kt). Vincular con el código de 24 letras que
 /// muestra la PC, olvidarla, y lo que llegó. Nada de lo recibido se abre solo: se abre, se copia o se quita al tocarlo.
