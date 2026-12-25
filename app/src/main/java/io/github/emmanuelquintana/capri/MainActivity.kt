@@ -2052,6 +2052,7 @@ class MainActivity : Activity() {
             addView(ui.label(getString(R.string.you_g_day)), ui.block(6))
             addView(entry("spark", Hud.CYAN, R.string.calendar_title, R.string.p_calendar_how) { PageActivity.open(this@MainActivity, "calendar") }, ui.block(10)) // (1.17.0) Mi agenda: tus eventos y tu calendario por día
             addView(entry("chat", Hud.CYAN, R.string.lists_title, R.string.p_lists_how) { PageActivity.open(this@MainActivity, "lists") }, ui.block(10)) // (1.17.0) your voice lists
+            addView(entry("chat", Hud.GREEN, R.string.meetings_title, R.string.p_meetings_how) { PageActivity.open(this@MainActivity, "meetings") }, ui.block(10)) // (1.18) your class and meeting notes (meetings.html)
             addView(entry("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how) { PageActivity.open(this@MainActivity, "bills") }, ui.block(10)) // (1.17.0) fixed payments and budgets
             addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks
             addView(entry("spark", Hud.GREEN, R.string.routines_title, R.string.p_routines_how) { PageActivity.open(this@MainActivity, "routines") }, ui.block(10)) // (1.17.0) your own routines by name

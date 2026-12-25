@@ -492,6 +492,7 @@ export function listen({ toggleVisible, visible }) {
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
     // (1.17) «Dictar y pulir»: while she's taking a dictation, what the mic hears is the message (or its edit words), never an order nor memory
     if (window.dev.dictate?.heard(heard.text)) return;
+    if (window.dev.meeting?.heard(heard.text)) return; // (1.18) while she takes notes, only the exact stop/pause phrases count
     if (window.dev.waiting?.heard(heard.text)) return; // (1.17) «cancela» while she is still thinking
     // (1.17) modo llamada: «llámame» starts it; in a call, «cuelga» ends it (she says bye)
     const cm = window.dev.callmode;
