@@ -76,6 +76,11 @@ enum UnsupportedHandlers {
         "look:circle": .null,
         "look:live": .bool(false),
         "look:snap": .null,
+        // (1.18) Modo coche (Bluetooth del auto, mensajes de otras apps): no existe en iPhone, la página lo ve apagado
+        "car:inbox": .list,
+        "car:listen": .bool(false),
+        "car:set": .bool(false),
+        "car:status": .dict(["on": false, "supported": false]),
         "mail:compose": .text("none"),
         "mail:last": .list,
         "mail:state": .dict(["supported": false]),

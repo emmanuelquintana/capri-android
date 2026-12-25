@@ -14,6 +14,10 @@ battery:now
 boot:set
 bridge:lan
 call:dial
+car:inbox
+car:listen
+car:set
+car:status
 chatlog:add
 clipboard:read
 clock:set
