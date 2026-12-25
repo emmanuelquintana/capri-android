@@ -104,3 +104,23 @@ export async function weatherLine(text, lang) {
     return { ok: false, line: s.none };
   }
 }
+
+/**
+ * (1.18) The chance of rain on a day ahead (0 today, 1 tomorrow, 2 the day after), for «prepárame para mañana» (errand.js):
+ * { p, max, min, city } or null on any failure (no connection, no place, no day). Same Open-Meteo host as weatherLine; no key.
+ */
+export async function rainChance(dayOffset = 0, lang = 'en') {
+  try {
+    const d = Math.max(0, Math.min(2, Math.round(Number(dayOffset) || 0)));
+    const place = await whereAmI(lang);
+    if (!place) return null;
+    const w = await json(`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3`);
+    const p = w?.daily?.precipitation_probability_max?.[d];
+    const max = w?.daily?.temperature_2m_max?.[d];
+    const min = w?.daily?.temperature_2m_min?.[d];
+    if (![p, max, min].every(Number.isFinite)) return null;
+    return { p: Math.round(p), max: Math.round(max), min: Math.round(min), city: place.name || '' };
+  } catch {
+    return null;
+  }
+}

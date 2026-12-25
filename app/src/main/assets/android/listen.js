@@ -13,6 +13,7 @@ import { holdCall, confirmCallsOn } from './call-confirm.js'; // (1.17.0) «¿Ll
 import { SELF_ASK, TEST_ASK, selfAsk } from './selfcheck.js'; // (1.17.0) «revísate»: her mic, ears, permissions, internet and AI, with a fix on your «sí»
 import { BRIEF_ASK, briefLine } from './briefing.js'; // (1.17.0) «mi resumen del día»: greeting, date, weather and two headlines
 import { parse as parseAgenda } from './calendar-core.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana»: tu agenda (calendar.js)
+import { ERRAND_ASK } from './errand-core.js'; // (1.18) «prepárame para mañana»: a whole errand (errand.js)
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
 import { parseCall, decide } from './call-core.js';
@@ -696,6 +697,7 @@ function pickHeard(heard) {
       if (parseClock(t) || parseCall(t) || askedPhone(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
       if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t) || BRIEF_ASK.test(t) || SELF_ASK.test(t) || TEST_ASK.test(t)) return 3; // (1.14.0) her own quick answers
       if (t.split(/\s+/).length <= 12 && parseAgenda(t)) return 3; // (1.17.0) tu agenda («ponme dentista el jueves a las 5», «qué tengo mañana»): calendar-core.js
+      if (t.split(/\s+/).length <= 12 && ERRAND_ASK.test(t)) return 3; // (1.18) «prepárame para mañana»: errand-core.js
       return repair(t).verb ? 1 : 0;
     } catch { return 0; }
   };
