@@ -31,7 +31,7 @@ enum NewsChangelog {
               let text = try? String(contentsOf: url, encoding: .utf8) else {
             return []
         }
-        return Array(([iPhonePatch(lang: lang)] + parse(text)).prefix(8)).map(onlyWhatIPhoneHas)
+        return Array(([iPhonePatch(lang: lang)] + parse(text)).prefix(8)).map { onlyWhatIPhoneHas($0, lang: lang) }
     }
 
     /// (1.17) Los cambios de la 1.17.0 que iPhone sí tiene, por su posición en el registro (es igual en los 9 idiomas:
@@ -79,7 +79,36 @@ enum NewsChangelog {
         ])
     }
 
-    static func onlyWhatIPhoneHas(_ release: NewsRelease) -> NewsRelease {
+    /// (1.18) Los cambios de la 1.18.0 que iPhone sí tiene, por su posición en el registro (12 líneas en los 9 idiomas):
+    /// sin el reloj (Wear OS) ni el modo coche. Se agregan las novedades que solo existen en iPhone o que ya estaban en Android.
+    static let iPhone118: Set<Int> = [0, 1, 2, 3, 4, 5, 8, 9, 10, 11]
+
+    /// (1.18) Lo nuevo de iPhone en la 1.18.0 (modo llamada, enlace con la PC, cuenta cifrada y Siri), en los 9 idiomas.
+    static let iPhone118Extra: [String: [String]] = [
+            "es": ["**Modo llamada:** di «llámame» y habla seguido sin repetir «Capri»; si te callas, ella toma la iniciativa, y cuelgas con «cuelga». Solo con la app abierta.", "**Enlace con tu PC:** vincula tu PC con un código y manda fotos, enlaces y textos por tu Wi-Fi (Ajustes › Celular ↔ PC). Solo recoge lo que mande la PC mientras Capri esté abierta.", "**Cuenta con copia cifrada:** entra con tu correo, guarda tu memoria y tus ajustes en la nube y, si quieres, cífralos con un código solo tuyo (también tus claves de IA). Bloquea la app con Face ID o tu código.", "**Capri con Siri:** di «Oye Siri, habla con Capri» o ponla en el botón de acción o en Atajos."],
+            "en": ["**Call mode:** say “call me” and talk on without repeating “Capri”; if you go quiet she takes the initiative, and you hang up with “hang up”. Only while the app is open.", "**PC link:** link your PC with a code and send photos, links and texts over your Wi-Fi (Settings › Phone ↔ PC). It only picks up what the PC sends while Capri is open.", "**Account with an encrypted copy:** sign in with your email, save your memory and settings in the cloud and, if you want, encrypt them with a code only you have (your AI keys too). Lock the app with Face ID or your passcode.", "**Capri with Siri:** say “Hey Siri, talk to Capri” or put her on the Action button or in Shortcuts."],
+            "fr": ["**Mode appel :** dis « appelle-moi » et parle sans répéter « Capri » ; si tu te tais, elle prend l’initiative, et tu raccroches avec « raccroche ». Seulement quand l’app est ouverte.", "**Lien avec ton PC :** associe ton PC avec un code et envoie photos, liens et textes par ton Wi-Fi (Réglages › Téléphone ↔ PC). Elle ne récupère que ce que le PC envoie quand Capri est ouverte.", "**Compte avec copie chiffrée :** connecte-toi avec ton e-mail, sauvegarde ta mémoire et tes réglages dans le cloud et, si tu veux, chiffre-les avec un code que toi seul as (tes clés d’IA aussi). Verrouille l’app avec Face ID ou ton code.", "**Capri avec Siri :** dis « Dis Siri, parle à Capri » ou mets-la sur le bouton Action ou dans Raccourcis."],
+            "pt": ["**Modo chamada:** diga «me liga» e fale direto sem repetir «Capri»; se você ficar quieto, ela toma a iniciativa, e você desliga com «desliga». Só com o app aberto.", "**Vínculo com seu PC:** vincule seu PC com um código e envie fotos, links e textos pelo seu Wi-Fi (Ajustes › Celular ↔ PC). Só recebe o que o PC enviar enquanto a Capri estiver aberta.", "**Conta com cópia criptografada:** entre com seu e-mail, guarde sua memória e seus ajustes na nuvem e, se quiser, criptografe-os com um código só seu (suas chaves de IA também). Bloqueie o app com Face ID ou seu código.", "**Capri com a Siri:** diga «E aí Siri, fale com a Capri» ou coloque-a no botão de Ação ou nos Atalhos."],
+            "ru": ["**Режим звонка:** скажи «позвони мне» и говори без повторения «Капри»; если замолчишь, она проявит инициативу, а закончить можно словом «положи трубку». Только при открытом приложении.", "**Связь с ПК:** свяжи свой ПК кодом и отправляй фото, ссылки и тексты по Wi-Fi (Настройки › Телефон ↔ ПК). Принимает только то, что ПК отправит, пока Капри открыта.", "**Аккаунт с зашифрованной копией:** войди по почте, сохрани память и настройки в облаке и, если хочешь, зашифруй их кодом, который знаешь только ты (ключи ИИ тоже). Блокируй приложение через Face ID или код-пароль.", "**Капри с Siri:** скажи «Привет, Siri, поговори с Капри» или поставь её на кнопку действия или в Быстрые команды."],
+            "vi": ["**Chế độ gọi:** nói «gọi cho tôi» và cứ nói tiếp mà không cần lặp lại «Capri»; nếu bạn im lặng, cô ấy sẽ chủ động, và bạn dập máy bằng «cúp máy». Chỉ khi ứng dụng đang mở.", "**Liên kết với PC:** liên kết PC bằng một mã và gửi ảnh, liên kết, văn bản qua Wi-Fi (Cài đặt › Điện thoại ↔ PC). Chỉ nhận những gì PC gửi khi Capri đang mở.", "**Tài khoản có bản sao mã hóa:** đăng nhập bằng email, lưu bộ nhớ và cài đặt lên đám mây và, nếu muốn, mã hóa bằng mã chỉ mình bạn có (cả khóa AI). Khóa ứng dụng bằng Face ID hoặc mật mã.", "**Capri với Siri:** nói «Hey Siri, nói chuyện với Capri» hoặc đặt cô ấy vào nút Tác vụ hoặc Phím tắt."],
+            "ja": ["**通話モード:** 「電話して」と言えば、「Capri」と繰り返さずに話し続けられます。黙るとCapriから話しかけ、「切って」で終わります。アプリを開いている間だけ。", "**PCとのリンク:** コードでPCをリンクして、Wi-Fiで写真・リンク・テキストを送れます（設定 › スマホ ↔ PC）。Capriを開いている間にPCが送ったものだけ受け取ります。", "**暗号化コピー付きアカウント:** メールでログインし、記憶と設定をクラウドに保存。希望すれば、あなただけのコードで暗号化できます（AIのキーも）。Face IDかパスコードでアプリをロックできます。", "**CapriとSiri:** 「Hey Siri、Capriと話して」と言うか、アクションボタンやショートカットに設定できます。"],
+            "de": ["**Anrufmodus:** sag „ruf mich an“ und sprich weiter, ohne „Capri“ zu wiederholen; wenn du still bist, ergreift sie die Initiative, und mit „auflegen“ beendest du das Gespräch. Nur bei geöffneter App.", "**PC-Verbindung:** verbinde deinen PC mit einem Code und sende Fotos, Links und Texte über dein WLAN (Einstellungen › Handy ↔ PC). Es kommt nur an, was der PC sendet, solange Capri geöffnet ist.", "**Konto mit verschlüsselter Kopie:** melde dich mit deiner E-Mail an, speichere Gedächtnis und Einstellungen in der Cloud und verschlüssele sie auf Wunsch mit einem Code, den nur du hast (auch deine KI-Schlüssel). Sperre die App mit Face ID oder deinem Code.", "**Capri mit Siri:** sag „Hey Siri, sprich mit Capri“ oder lege sie auf die Aktionstaste oder in die Kurzbefehle."],
+            "it": ["**Modalità chiamata:** di’ «chiamami» e parla di seguito senza ripetere «Capri»; se taci, prende lei l’iniziativa, e chiudi con «riaggancia». Solo con l’app aperta.", "**Collegamento con il PC:** collega il tuo PC con un codice e invia foto, link e testi tramite il Wi-Fi (Impostazioni › Cellulare ↔ PC). Riceve solo ciò che il PC invia mentre Capri è aperta.", "**Account con copia cifrata:** accedi con la tua e-mail, salva memoria e impostazioni nel cloud e, se vuoi, cifrale con un codice solo tuo (anche le chiavi dell’IA). Blocca l’app con Face ID o il tuo codice.", "**Capri con Siri:** di’ «Ehi Siri, parla con Capri» oppure mettila sul tasto Azione o nei Comandi rapidi."],
+    ]
+
+    static func onlyWhatIPhoneHas(_ release: NewsRelease, lang: String = "es") -> NewsRelease {
+        if release.id == "1.18.0", release.lines.count == 12 {
+            let kept = release.lines.enumerated().filter { iPhone118.contains($0.offset) }.map(\.element)
+            let extra = iPhone118Extra[lang] ?? iPhone118Extra["en"] ?? []
+            var out: [NewsChange] = []
+            for (index, change) in kept.enumerated() {
+                out.append(NewsChange(id: out.count, text: change.text, isHeading: change.isHeading))
+                if index == 0 {
+                    for text in extra { out.append(NewsChange(id: out.count, text: text, isHeading: false)) }
+                }
+            }
+            return NewsRelease(id: release.id, lines: out)
+        }
         guard release.id == "1.17.0", release.lines.count == 75 else { return release }
         let kept = release.lines.enumerated().filter { iPhone117.contains($0.offset) }.map(\.element)
         return NewsRelease(id: release.id, lines: kept)
