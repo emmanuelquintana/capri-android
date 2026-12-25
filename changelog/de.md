@@ -6,6 +6,11 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 
 - **✨ Neu**
 - **Besondere Momente:** Sag Capri „Notiere ein besonderes Datum: Mamas Geburtstag ist der 3. Mai“, und sie feiert diesen Tag mit dir. Euer Jahrestag wird ebenfalls gefeiert (nach 7, 30 und 100 Tagen und jedes Jahr), und „Merk dir diesen Moment: ich habe die Prüfung bestanden“ füllt dein Erinnerungsalbum. Sag „mein Album“, um es zu sehen. Alles bleibt auf deinem Handy.
+- **Ohne Internet kein Problem:** Wenn die Verbindung weg ist, sagt Capri dir, was sie gerade nicht kann und was weiterhin geht (Erinnerungen, Listen, Ausgaben, Kalender, Gewohnheiten, mit ihr reden). Frag sie: „Was kannst du ohne Internet?“.
+- **Meldung mit einem Tipp:** Wenn Capri abstürzt oder sich von selbst schließt, erscheint ein Button, um uns Bescheid zu geben. Du siehst genau, was gesendet wird, und es geht nur raus, wenn du auf „Senden“ tippst; nie deine Gespräche. Es gibt ihn auch in den Einstellungen.
+- **Capri merkt sich deine Pläne:** Sag ihr „morgen habe ich um 9 eine Prüfung“, und sie wünscht dir an dem Tag Glück und fragt danach, wie es lief. Wird mit dem Langzeitgedächtnis in den Einstellungen abgeschaltet.
+- **Widgets nach Maß:** Beschreibe das gewünschte Widget („große Uhr in Pink mit Akku“), und Capri baut es für deinen Startbildschirm.
+- **Capri auf deiner Uhr:** Mit jeder gekoppelten Uhr meldet sich Capri am Handgelenk und du kannst von dort antworten. Einschalten unter Einstellungen › Erweitert › Uhr.
 
 ## 1.17.1
 

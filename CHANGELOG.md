@@ -7,6 +7,11 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 
 - **✨ Novedades**
 - **Momentos especiales:** dile a Capri «apunta una fecha especial: el cumpleaños de mamá es el 3 de mayo» y la celebra contigo ese día. Tu aniversario con ella también se celebra (a los 7, 30 y 100 días, y cada año), y «guarda este momento: aprobé el examen» llena tu álbum de recuerdos. Di «mi álbum» para verlo. Todo se queda en tu teléfono.
+- **Sin internet, sin sustos:** si te quedas sin conexión, Capri te dice qué no puede hacer en ese momento y qué sí (recordatorios, listas, gastos, agenda, hábitos, hablar con ella). Pregúntale «¿qué puedes hacer sin internet?».
+- **Reporte con un toque:** si Capri falla o se cierra sola, aparece un botón para avisarnos. Ves exactamente qué se manda y solo se envía si tocas «Enviar»; nunca tus conversaciones. También está en Ajustes.
+- **Capri se acuerda de tus planes:** si le cuentas «mañana tengo examen a las 9», te desea suerte ese día y después te pregunta cómo te fue. Se apaga con la memoria larga en Ajustes.
+- **Widgets a tu medida:** descríbele el widget que quieres («la hora grande en rosa con la batería») y Capri lo arma para tu pantalla de inicio.
+- **Capri en tu reloj:** con cualquier reloj emparejado, Capri te avisa en la muñeca y puedes contestarle desde ahí. Se activa en Ajustes › Avanzado › Reloj.
 
 ## 1.17.1
 

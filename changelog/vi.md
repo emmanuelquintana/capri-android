@@ -6,6 +6,11 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 
 - **✨ Có gì mới**
 - **Khoảnh khắc đặc biệt:** nói với Capri «ghi một ngày đặc biệt: sinh nhật mẹ là ngày 3 tháng 5», và cô ấy sẽ cùng bạn kỷ niệm ngày đó. Ngày kỷ niệm của hai bạn cũng được đón mừng (vào 7, 30, 100 ngày và mỗi năm), còn «lưu khoảnh khắc này: mình đã đậu kỳ thi» sẽ lấp đầy album kỷ niệm của bạn. Nói «album của tôi» để xem. Tất cả chỉ nằm trên điện thoại của bạn.
+- **Không có mạng cũng không lo:** nếu mất kết nối, Capri cho bạn biết lúc đó cô ấy không làm được gì và vẫn làm được gì (nhắc việc, danh sách, chi tiêu, lịch, thói quen, trò chuyện với cô ấy). Hãy hỏi «không có internet bạn làm được gì?».
+- **Báo lỗi bằng một chạm:** nếu Capri gặp lỗi hoặc tự đóng, sẽ có nút để báo cho chúng tôi. Bạn thấy chính xác nội dung được gửi và chỉ gửi khi bạn chạm «Gửi»; không bao giờ gửi cuộc trò chuyện của bạn. Nút này cũng có trong Cài đặt.
+- **Capri nhớ kế hoạch của bạn:** hãy nói «mai tôi có bài thi lúc 9 giờ», cô ấy sẽ chúc bạn may mắn vào ngày đó rồi hỏi bạn làm bài thế nào. Tắt cùng với trí nhớ dài trong Cài đặt.
+- **Widget theo ý bạn:** hãy mô tả widget bạn muốn («đồng hồ lớn màu hồng kèm pin») và Capri sẽ tạo nó cho màn hình chính của bạn.
+- **Capri trên đồng hồ của bạn:** với bất kỳ đồng hồ nào đã ghép đôi, Capri báo ngay trên cổ tay và bạn có thể trả lời từ đó. Bật trong Cài đặt › Nâng cao › Đồng hồ.
 
 ## 1.17.1
 

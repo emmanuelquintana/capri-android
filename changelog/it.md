@@ -6,6 +6,11 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 
 - **✨ Novità**
 - **Momenti speciali:** di’ a Capri «segna una data speciale: il compleanno di mamma è il 3 maggio» e lei la festeggia con te quel giorno. Anche il vostro anniversario viene festeggiato (a 7, 30 e 100 giorni, e ogni anno), e «salva questo momento: ho superato l’esame» riempie il tuo album di ricordi. Di’ «il mio album» per vederlo. Tutto resta sul tuo telefono.
+- **Niente internet, niente paura:** se perdi la connessione, Capri ti dice cosa non può fare in quel momento e cosa può ancora fare (promemoria, liste, spese, agenda, abitudini, parlare con lei). Chiedile «cosa puoi fare senza internet?».
+- **Segnalazione con un tocco:** se Capri si blocca o si chiude da sola, compare un pulsante per avvisarci. Vedi esattamente cosa viene inviato e parte solo se tocchi «Invia»; mai le tue conversazioni. C’è anche nelle Impostazioni.
+- **Capri ricorda i tuoi piani:** dille «domani ho un esame alle 9» e quel giorno ti augura buona fortuna, poi ti chiede com’è andata. Si spegne con la memoria lunga nelle Impostazioni.
+- **Widget su misura:** descrivi il widget che vuoi («ora grande in rosa con la batteria») e Capri lo crea per la tua schermata Home.
+- **Capri sul tuo orologio:** con qualsiasi orologio abbinato, Capri ti avvisa al polso e puoi risponderle da lì. Si attiva in Impostazioni › Avanzate › Orologio.
 
 ## 1.17.1
 
