@@ -37,6 +37,9 @@ object WatchTalk {
     /** The ids of the questions that came from a watch and are not answered yet. */
     private val asked = LinkedHashSet<String>()
 
+    /** (1.18, layer 2) Questions sent by the watch app (WearBridge): id → the phone node that asked, to answer it there. */
+    private val fromWatchApp = BoundedNodes(REMEMBER_MAX)
+
     fun enabled(c: Context): Boolean = Store(c).configFlag("watch_on", false)
 
     /** The switch in Ajustes › Reloj: saved (as her other settings), then the ongoing notification follows it. */
@@ -85,10 +88,20 @@ object WatchTalk {
         }
     }
 
+    /** (layer 2) The question came from the watch app: its answer goes back to that node, not as a notification. */
+    fun rememberNode(id: String, nodeId: String) = fromWatchApp.put(id, nodeId)
+
     /** Her answer (AppChat.deliver): a question from the watch gets it as a notification; anything else is left alone. */
     fun onReply(c: Context, r: AppChat.Reply) {
+        val node = fromWatchApp.take(r.id)
         val ours = synchronized(asked) { asked.remove(r.id) }
-        if (!ours || !enabled(c) || !allowed(c)) return
+        if (!enabled(c)) return
+        if (node != null) { // the watch app shows it: no notification for the same answer
+            val text = WatchText.shorten(r.text, 400)
+            if (text.isNotEmpty()) WearBridge.sendReply(c, node, text)
+            return
+        }
+        if (!ours || !allowed(c)) return
         val text = WatchText.shorten(r.text)
         if (text.isEmpty()) return
         postReply(c, ("watch-reply:" + r.id).hashCode(), text)
@@ -171,4 +184,20 @@ class WatchReply : BroadcastReceiver() {
             }
         }.start()
     }
+}
+
+/**
+ * (1.18, layer 2) A small bounded map: question id → the phone node (watch) that asked it. The oldest entries go first.
+ * Pure Kotlin, so it is tested on the JVM (BoundedNodesTest).
+ */
+class BoundedNodes(private val max: Int) {
+    private val nodes = LinkedHashMap<String, String>()
+
+    @Synchronized fun put(id: String, node: String) {
+        nodes[id] = node
+        while (nodes.size > max) nodes.remove(nodes.keys.first())
+    }
+
+    /** The node that asked [id], forgotten now; null when it is not remembered (or was dropped). */
+    @Synchronized fun take(id: String): String? = nodes.remove(id)
 }

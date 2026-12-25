@@ -419,6 +419,16 @@
         <receiver
             android:name=".WatchReply"
             android:exported="false" />
+        <!-- (1.18, layer 2) the watch app (module :wear) talks to the phone over the Wearable Data Layer (WearBridge.kt).
+             GMS needs exported for it; WearBridge ignores everything while «Capri en tu reloj» is off -->
+        <service
+            android:name=".WearBridge"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/capri/" />
+            </intent-filter>
+        </service>
 
         <!-- (1.11.0) her sleep mode: her alarm and its buttons, her screen over the lock screen -->
         <receiver
