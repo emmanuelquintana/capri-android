@@ -15,7 +15,7 @@ object SettingsLayout {
     )
 
     /** The rows under the folded «Avanzado» card, in this order. */
-    val advanced: List<String> = listOf("persona", "modes", "phone", "player", "news", "home")
+    val advanced: List<String> = listOf("persona", "modes", "phone", "player", "news", "home", "watch")
 
     /** Ayuda: the setup guides and the report. */
     val help: List<String> = listOf("guides", "report")

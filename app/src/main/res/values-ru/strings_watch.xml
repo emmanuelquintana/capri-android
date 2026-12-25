@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_watch">Часы</string>
+    <string name="g_watch_short">Уведомления и чат с Капри на часах</string>
+    <string name="watch_switch">Уведомления и чат на часах</string>
+    <string name="watch_how">Работает с любыми часами, подключёнными к телефону: Android передаёт на часы уведомления телефона. Приложение на часах устанавливать не нужно. Капри держит закреплённое уведомление «Поговорить с Капри» с кнопкой ответа: ваш ответ приходит как уведомление, то, что вы скажете, уходит в чат Капри, а её ответ возвращается на часы. Если включена блокировка приложения, текст скрыт на заблокированном экране.</string>
+    <string name="watch_test_btn">Проверить</string>
+    <string name="watch_test_ok">Посмотрите на часы или в панель уведомлений</string>
+    <string name="watch_channel">Капри на часах</string>
+    <string name="watch_reply_channel">Ответы Капри на часах</string>
+    <string name="watch_title">Поговорить с Капри</string>
+    <string name="watch_text">Ответьте ей с часов</string>
+    <string name="watch_action">Скажите Капри что-нибудь</string>
+    <string name="watch_reply_action">Ответить</string>
+    <string name="watch_reply_title">Капри</string>
+    <string name="watch_hidden">Капри ответила вам</string>
+    <string name="watch_test_text">Привет, это Капри на вашем запястье</string>
+</resources>

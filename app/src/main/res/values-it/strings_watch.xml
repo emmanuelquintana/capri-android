@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_watch">Orologio</string>
+    <string name="g_watch_short">Avvisi e chat con Capri sull\'orologio</string>
+    <string name="watch_switch">Avvisi e chat sull\'orologio</string>
+    <string name="watch_how">Funziona con qualsiasi orologio collegato al telefono: Android invia all\'orologio le notifiche del telefono. Non serve installare l\'app sull\'orologio. Capri tiene una notifica fissa «Parla con Capri» con un pulsante di risposta: la tua risposta viaggia come notifica, quello che dici va nella chat di Capri e la sua risposta torna sull\'orologio. Con il blocco dell\'app attivo, il testo è nascosto sulla schermata di blocco.</string>
+    <string name="watch_test_btn">Prova</string>
+    <string name="watch_test_ok">Guarda l\'orologio o il pannello delle notifiche</string>
+    <string name="watch_channel">Capri sul tuo orologio</string>
+    <string name="watch_reply_channel">Risposte di Capri sul tuo orologio</string>
+    <string name="watch_title">Parla con Capri</string>
+    <string name="watch_text">Rispondile dall\'orologio</string>
+    <string name="watch_action">Dì qualcosa a Capri</string>
+    <string name="watch_reply_action">Rispondi</string>
+    <string name="watch_reply_title">Capri</string>
+    <string name="watch_hidden">Capri ti ha risposto</string>
+    <string name="watch_test_text">Ciao, sono Capri al tuo polso</string>
+</resources>

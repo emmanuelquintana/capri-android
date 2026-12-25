@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_watch">Montre</string>
+    <string name="g_watch_short">Alertes et discussion avec Capri sur ta montre</string>
+    <string name="watch_switch">Alertes et discussion sur ta montre</string>
+    <string name="watch_how">Ça marche avec n\'importe quelle montre associée au téléphone : Android envoie les notifications du téléphone à la montre. L\'app n\'a pas besoin d\'être installée sur la montre. Capri garde une notification fixe « Parler à Capri » avec un bouton de réponse : ta réponse passe comme notification, ce que tu dis va dans le chat de Capri, et sa réponse revient sur la montre. Avec le verrouillage de l\'app activé, le texte est masqué sur l\'écran verrouillé.</string>
+    <string name="watch_test_btn">Tester</string>
+    <string name="watch_test_ok">Regarde ta montre ou le panneau des notifications</string>
+    <string name="watch_channel">Capri sur ta montre</string>
+    <string name="watch_reply_channel">Réponses de Capri sur ta montre</string>
+    <string name="watch_title">Parler à Capri</string>
+    <string name="watch_text">Réponds-lui depuis ta montre</string>
+    <string name="watch_action">Dis quelque chose à Capri</string>
+    <string name="watch_reply_action">Répondre</string>
+    <string name="watch_reply_title">Capri</string>
+    <string name="watch_hidden">Capri t\'a répondu</string>
+    <string name="watch_test_text">Salut, c\'est Capri à ton poignet</string>
+</resources>
