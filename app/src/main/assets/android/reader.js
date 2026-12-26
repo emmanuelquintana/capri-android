@@ -12,6 +12,7 @@ import { firstLink, allowedUrl, verdict, frame as pageFrame, notice as pageNotic
 import { frame as noteFrame, notice as noteNotice, footer, SAID as NOTE_SAID, LISTENING } from './note-core.js';
 import { videoLink } from './video-core.js';
 import { fitHistory } from './longtext.js';
+import * as Scam from './scam-core.js'; // (1.18) «¿esto es estafa?»: signs of a scam, never a promise that something is safe
 
 const fmt = (line, vars) => String(line || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 const HISTORY_KEEP = 8000; // characters of the page or the note kept in the conversation, so «dime más» or «escríbela completa» work
@@ -39,7 +40,7 @@ export function reader({ done }) {
 
   // her AI answers `prompt` (what was read or heard is in it, between marks); `quote` is what the person sees as theirs, `keep` what the
   // conversation remembers of it. `footer`: a line under her answer. `hear`: { audio, format } when Gemini hears the sound itself.
-  async function ask({ app, quote, keep, prompt, footerLine = '', hear = null, shown = false }) {
+  async function ask({ app, quote, keep, prompt, footerLine = '', hear = null, shown = false, post = null, fallback = '' }) {
     const { chat, panel, brain } = dev();
     const id = Date.now();
     chat.turn = id;
@@ -59,11 +60,13 @@ export function reader({ done }) {
     if (!res?.ok) {
       chat.history.pop();
       if (hear && res?.code === 'noear') return res; // (no Gemini key: the caller goes on)
+      if (fallback) { say(app, fallback); return res; } // (1.18: no AI: what her own checks found, said as it is)
       done(app, fmt(brain.t.look.failed, { error: res?.busyText || res?.error || '…' }), false);
       return res;
     }
     // (never her action marks, never her thinking: said as plain words; nothing here is ever run)
     let answer = String(res.text || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\[\[[^\]]*(\]\]|$)/g, '').trim() || '…';
+    if (post) answer = post(answer);
     if (footerLine) answer = `${answer}\n\n${footerLine}`;
     if (app) dev().chatVoiceSkip = true;
     chat.remember({ role: 'assistant', content: answer });
@@ -138,5 +141,45 @@ export function reader({ done }) {
     }
   }
 
-  return { link, voiceNote };
+  /**
+   * (1.18) «¿Esto es estafa?». `text`: what was pasted or shared (may hold the question too); `image`: a screenshot or photo.
+   * Nothing is opened: only the words and how the addresses look are judged. Her own checks (scam-core.js) go to her AI as hints and
+   * are put back in her answer if it says "it's safe"; without an AI they are the answer. Long numbers and passwords are
+   * hidden before anything leaves the device.
+   * @returns true when taken.
+   */
+  async function scam({ text = '', image = '' } = {}, app = '') {
+    const { chat } = dev();
+    const l = Scam.LANGS.includes(dev().brain?.lang) ? dev().brain.lang : 'en';
+    const said = String(text || '').trim();
+    if (!image && Scam.bareAsk(said)) { Scam.arm(); say(app, Scam.ARM_LINE[l]); return true; }
+    Scam.disarm();
+    const quote = `${Scam.SAID[l]}${image ? ' 🖼️' : ''}`;
+    const found = Scam.signals(said);
+    working(app, Scam.WORKING[l], quote);
+    const base = { app, quote, shown: !app, fallback: Scam.localAnswer(found, l), post: (a) => Scam.reconcile(a, found, l) };
+    if (!image) {
+      await ask({ ...base, keep: `${quote}\n"""\n${Scam.redact(said).slice(0, 1500)}\n"""`, prompt: Scam.frame({ said, content: said, found, language: chat.languageNote() }) });
+      return true;
+    }
+    const id = Date.now();
+    chat.turn = id;
+    if (!app) { dev().panel.setActions?.([]); dev().panel.chatTurn({ quote, face: 'surprised' }); dev().panel.setChatBusy(true); }
+    const res = await window.host.lookSay({
+      id: window.host.lookPut(image), persona: chat.lookPersona(), history: [],
+      prompt: Scam.frame({ said, content: '', found: [], language: chat.languageNote(), image: true }),
+    }).catch((err) => ({ ok: false, error: err.message }));
+    if (chat.turn !== id) return true;
+    chat.turn = 0;
+    if (!res?.ok) { const tl = dev().brain.t.look; say(app, res?.code === 'novision' ? fmt(tl.noVision, { model: String(res?.model || '…').replace(/:latest$/, '') }) : res?.code === 'noai' ? tl.noAI : fmt(tl.failed, { error: res?.error || '…' })); return true; }
+    let answer = String(res.text || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\[\[[^\]]*(\]\]|$)/g, '').trim() || '…';
+    answer = Scam.reconcile(answer, [], l);
+    if (app) dev().chatVoiceSkip = true;
+    chat.remember({ role: 'assistant', content: answer });
+    dev().chatVoiceSkip = false;
+    done(app, answer, true);
+    return true;
+  }
+
+  return { link, voiceNote, scam };
 }

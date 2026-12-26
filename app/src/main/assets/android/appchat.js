@@ -7,6 +7,7 @@
 import { on, send } from './native.js';
 import { extraAsk } from './asks.js';
 import { clean as cleanMarks, mood } from '../capri/src/renderer/js/chat.js';
+import { wants as scamWants } from './scam-core.js'; // (1.18) «¿esto es estafa?»: she looks for signs in what you paste, never opens it
 import { wantsLink } from './page-core.js'; // (1.17.0) a link pasted in the Chat tab: the phone opens the page and she tells it (reader.js)
 import { videoLink } from './video-core.js';
 import { LIMITS, storedText, fitHistory, parsePart, PartBuffer, RECEIVED, TOO_BIG, cleanKeepingCode } from './longtext.js';
@@ -117,6 +118,10 @@ export function appChat({ lang }) {
     const short = !attach && text.length <= 400;
     // (1.17.0) a link alone, with a few words, or «resume esto: <link>»: the phone opens the page and she tells it in a few lines
     // (reader.js; a video's link goes on as before). Her AI is asked from there: nothing in the page can make her do anything
+    if (!attach && scamWants(text)) {
+      const taken = await Promise.resolve(dev?.share?.scam(text, id)).catch(() => false);
+      if (taken) return;
+    }
     if (!attach && wantsLink(text) && !videoLink(text)) {
       const taken = await Promise.resolve(dev?.share?.link(text, id)).catch(() => false);
       if (taken) return;

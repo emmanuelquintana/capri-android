@@ -18,6 +18,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Notas de clases y reuniones:** di «toma notas de la clase» y Capri graba con un aviso visible, transcribe en tu aparato, no guarda el audio y al terminar te da el resumen, las decisiones y los pendientes.
 - **Encargos completos:** di «prepárame para mañana» y Capri revisa tu agenda, el clima, tus pagos y tus alarmas, te propone un plan y solo lo hace cuando le dices «sí».
 - **Personas importantes:** di «avísame solo si escribe mi mamá» y Capri solo te avisa de los mensajes de quien elijas; lo demás lo guarda en la memoria del teléfono y lo oyes con «qué me perdí». Se cambia en Ajustes › Notificaciones.
+- **¿Esto es estafa?:** compárteme un mensaje, pégalo en el chat o mándame una captura y pregúntame «¿esto es estafa?». Capri te dice qué señales sospechosas ve (prisa, que te pidan un código o dinero, enlaces que imitan a un banco) y qué hacer. No abre enlaces, oculta números largos y contraseñas antes de consultar y nunca te asegura que algo es seguro: solo señala indicios. Sin internet también te marca lo que ve en el texto.
 
 ## 1.17.1
 

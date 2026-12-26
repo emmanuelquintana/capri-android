@@ -12,6 +12,7 @@ import { wantsReceipt } from './receipt-core.js';
 import { LIMITS, clip, decodeText } from './longtext.js'; // (1.16.x) a text file's bytes, decoded; a long one kept to DOC_MAX
 import { reader } from './reader.js'; // (1.17.0) a link's page and a voice note, read and told in a few lines
 import { sharedLink } from './page-core.js';
+import { wants as scamWants, armed as scamArmed, asksScam } from './scam-core.js'; // (1.18) «¿esto es estafa?»
 import { lockedLine } from './lock.js'; // (1.17) the app lock
 
 const SAID = {
@@ -200,12 +201,16 @@ export function sharing() {
       // (1.14.0) a link to a video: she can't open it, so she says how to get her to hear it
       const platform = text ? videoLink(text) : '';
       // (1.17.0) a link to an article or a page: the phone opens it and she tells it in a few lines (a video's link goes on below)
+      // (1.18) she was asked «¿esto es estafa?» (or it is said with the text): she looks for signs, never opens it
+      if (got.kind === 'text' && text && scamWants(text)?.check && await read.scam({ text }, app)) return;
       if (got.kind === 'text' && !platform && sharedLink(text) && await read.link(text, app)) return;
       if (platform) say(`${text}\n\n(Note for you, never repeat it: this message holds a link to a video on ${platform === 'other' ? 'a video site' : platform}. You cannot open links or download videos from platforms. React like a friend and tell them in one short line that if they open it, play it and say "escucha este video", you will listen to its audio. ${chat.languageNote()})`);
       else if (text) say(text);
       else if (app) send('appchat:reply', { id: app, text: '…', face: 'aside', ok: false });
       return;
     }
+    // (1.18) a screenshot or photo, after «¿esto es estafa?» (or asked with it): she reads it for signs of a scam
+    if (got.kind === 'image' && got.image && (scamArmed() || asksScam(text))) return void await read.scam({ text, image: got.image }, app);
     // (1.17.0) a receipt: the photo is read on the device and she proposes the expense; nothing is saved without your yes, and the
     // photo goes nowhere (unless her AI must read it and you say so, each time). All of it stays private (not her AI's context, not the account copy)
     if (got.kind === 'image' && got.image && wantsReceipt(text)) {
@@ -331,5 +336,5 @@ export function sharing() {
     }
     return hear({ audio: rec.audio, format: 'wav', quote: `🎧 ${quote}`, text: quote, image: rec.image || '', video });
   }
-  return { hear, song, video: (quote) => song(quote, 'system'), link: (text, app) => read.link(text, app) };
+  return { hear, song, video: (quote) => song(quote, 'system'), link: (text, app) => read.link(text, app), scam: (text, app) => read.scam({ text }, app) };
 }
