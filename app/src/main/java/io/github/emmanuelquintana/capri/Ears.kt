@@ -1403,6 +1403,7 @@ class Ears(private val service: CapriService) {
     }
 
     private fun language(): String {
+        interpTag?.let { return it } // (1.18, «Modo intérprete») the language of the turn while she interprets
         val lang = Lang.get(service).takeIf { it != "auto" } ?: Locale.getDefault().language
         return when (lang.substringBefore('-')) {
             "es" -> accent("es-MX")
@@ -1492,6 +1493,21 @@ class Ears(private val service: CapriService) {
         /** Session-only: never restored automatically after the service ends. */
         @Volatile var conversation = false
             private set
+        /** (1.18, «Modo intérprete») the language her ears listen in right now (BCP47), or null for the usual one. */
+        @Volatile var interpTag: String? = null
+            private set
+        private var interpOwnsConversation = false
+
+        /** (1.18) her interpreter's turn: a tag listens in that language (opening the conversation if it is shut); null or blank ends it. */
+        fun setInterpreter(context: Context, tag: String?) {
+            if (tag.isNullOrBlank()) {
+                interpTag = null
+                if (interpOwnsConversation) { interpOwnsConversation = false; setConversation(context, false) }
+                return
+            }
+            interpTag = tag
+            if (!conversation) { setConversation(context, true); interpOwnsConversation = conversation }
+        }
         fun setConversation(context: Context, on: Boolean) {
             val svc = CapriService.current
             val active = on && allowed(context) && svc?.ears?.held == false && !GptLive.running &&
