@@ -3337,6 +3337,11 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.car_full_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             val carFullRow = switchRow(true, false, { CarMode.full(this@MainActivity) }) { CarMode.setFull(this@MainActivity, it) }
             addView(carFullRow, ui.block(6))
+            // (1.18, «Contestar hablando») the same reading and answering by voice, any time, without the car's Bluetooth
+            addView(ui.text(getString(R.string.anywhere_title), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.anywhere_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val anywhereRow = switchRow(true, false, { CarMode.anywhere(this@MainActivity) }) { CarMode.setAnywhere(this@MainActivity, it) }
+            addView(anywhereRow, ui.block(6))
             // (a test without the car) turns the mode on by hand, until it is pressed again
             addView(ui.text(getString(R.string.car_now), 14f, Hud.PAPER, ui.head), ui.block(10))
             addView(ui.text(getString(R.string.car_now_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
@@ -3350,7 +3355,7 @@ class MainActivity : Activity() {
             addView(carNow, ui.block(6))
             val carGate = {
                 val access = CapriNotifications.allowed(this@MainActivity)
-                for (row in listOf(carRow, carFullRow, carPick, carNow)) {
+                for (row in listOf(carRow, carFullRow, carPick, carNow, anywhereRow)) {
                     row.isEnabled = access
                     row.alpha = if (access) 1f else 0.4f
                 }

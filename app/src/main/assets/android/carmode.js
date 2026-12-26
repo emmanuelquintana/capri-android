@@ -11,6 +11,7 @@ const LOCALES = { es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU
 export function carMode({ lang }) {
   let flow = K.idle(); // where the conversation about a message is: idle, offered, dictating, confirming
   let carOn = false;
+  let anywhere = false; // «Contestar hablando»: the same flow outside the car
   let timer = 0;
   const L = () => (LOCALES[lang()] ? lang() : 'en');
   const dev = () => window.dev;
@@ -61,19 +62,20 @@ export function carMode({ lang }) {
   on('car:message', (item = {}) => {
     if (!item || typeof item !== 'object') return;
     const lg = L();
+    anywhere = true; // a message only arrives here when the car or «Contestar hablando» is on
     const out = K.next(flow, { type: 'message', item, locked: Boolean(lockedLine()), lang: lg }, Date.now());
     move(out);
     show(out.say, out.face);
   });
 
   // the app's status, once: she may be in car mode already when this page loads
-  call('car:status').then((s) => { carOn = Boolean(s?.on); }).catch(() => {});
+  call('car:status').then((s) => { carOn = Boolean(s?.on); anywhere = Boolean(s?.anywhere); }).catch(() => {});
 
   return {
     get on() { return carOn; },
     /** listen.js: what you said. { line, face } when it is part of a car-mode conversation, else null (nothing changes). */
     async heard(text, lg = 'en') {
-      const out = K.next(flow, { type: 'heard', said: text, lang: lg, carOn }, Date.now());
+      const out = K.next(flow, { type: 'heard', said: text, lang: lg, carOn: carOn || anywhere }, Date.now());
       if (out.ignored && !out.expired) return null;
       move(out);
       if (out.read) return { line: await readBack(lg), face: 'smug' };

@@ -1386,6 +1386,8 @@
     <string name="car_now">Thử ngay</string>
     <string name="car_now_stop">Dừng thử</string>
     <string name="car_now_how">Bật chế độ xe hơi ngay, để thử mà không cần ở trong xe. Nhấn nút lần nữa để tắt.</string>
+    <string name="anywhere_title">Trả lời bằng giọng nói</string>
+    <string name="anywhere_how">Capri đọc các tin nhắn mới đến và bạn trả lời bằng giọng nói, lúc nào cũng được, không chỉ trên xe. Capri luôn nhắc lại câu trả lời và hỏi trước khi gửi: không có gì được gửi nếu bạn chưa nói có. Cần quyền truy cập thông báo ở trên. Mặc định tắt.</string>
     <string name="missed_title">Mình đã bỏ lỡ gì?</string>
     <string name="missed_how">Capri giữ các thông báo đến (chỉ trong bộ nhớ, không bao giờ lên ổ đĩa, không bao giờ của ngân hàng) để bạn nói «mình đã bỏ lỡ gì?» hoặc nghe tóm tắt khi rời trò chơi, bài kiểm tra hay giấc ngủ. Cô viết ngay trên điện thoại và nói cái nào quan trọng. Cần quyền truy cập thông báo.</string>
     <string name="missed_ai">Để AI viết tóm tắt</string>

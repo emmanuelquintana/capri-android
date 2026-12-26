@@ -17,6 +17,13 @@ class CarModeTest {
         assertFalse(CarModeRules.shouldStart(true, setOf("bt:Car"), emptySet()))
     }
 
+    @Test fun messagesAreReadInTheCarOrWhenAnsweringAnywhereIsOn() {
+        assertTrue(CarModeRules.readsMessages(true, false))
+        assertTrue(CarModeRules.readsMessages(false, true))
+        assertTrue(CarModeRules.readsMessages(true, true))
+        assertFalse(CarModeRules.readsMessages(false, false))
+    }
+
     @Test fun messagesFromAppsAreRead() {
         assertTrue(CarModeRules.isMessage("msg", false, false, false, false, false, "com.whatsapp", own))
         assertTrue(CarModeRules.isMessage(null, true, false, false, false, false, "org.telegram.messenger", own))

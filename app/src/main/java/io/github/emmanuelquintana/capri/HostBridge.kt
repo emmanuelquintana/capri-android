@@ -380,6 +380,7 @@ class HostBridge(private val service: CapriService) {
         "car:set" -> obj(args).let { a ->
             if (a.has("enabled")) CarMode.setEnabled(service, a.optBoolean("enabled"))
             if (a.has("full")) CarMode.setFull(service, a.optBoolean("full"))
+            if (a.has("anywhere")) CarMode.setAnywhere(service, a.optBoolean("anywhere"))
             a.optJSONArray("devices")?.let { arr ->
                 CarMode.setDevices(service, (0 until arr.length()).map { arr.optString(it) }.filter { it.isNotBlank() }.toSet())
             }

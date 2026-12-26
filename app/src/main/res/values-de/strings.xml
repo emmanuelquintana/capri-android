@@ -1390,6 +1390,8 @@
     <string name="car_now">Jetzt testen</string>
     <string name="car_now_stop">Test beenden</string>
     <string name="car_now_how">Schaltet den Automodus sofort ein, damit du ihn ohne Auto ausprobieren kannst. Tippe noch einmal, um ihn auszuschalten.</string>
+    <string name="anywhere_title">Per Sprache antworten</string>
+    <string name="anywhere_how">Capri liest eingehende Nachrichten vor und du antwortest laut, jederzeit und nicht nur im Auto. Sie wiederholt deine Antwort immer und fragt vor dem Senden: ohne dein Ja wird nichts gesendet. Braucht den Benachrichtigungszugriff oben. Standardmäßig aus.</string>
     <string name="missed_title">Was habe ich verpasst?</string>
     <string name="missed_how">Capri behält eingehende Meldungen (nur im Speicher, nie auf dem Datenträger, nie von Banken), damit du „Was habe ich verpasst?“ sagen kannst oder nach einem Spiel, der Prüfung oder dem Schlaf eine Zusammenfassung bekommst. Sie entsteht auf deinem Handy und sagt, welche wichtig sind. Braucht Zugriff auf Benachrichtigungen.</string>
     <string name="missed_ai">Eine KI formulieren lassen</string>

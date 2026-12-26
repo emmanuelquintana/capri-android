@@ -332,7 +332,7 @@ class CapriNotifications : NotificationListenerService() {
      * generic reader after it. Returns true when it took the notice.
      */
     private fun carMessage(sbn: StatusBarNotification): Boolean {
-        if (!CarMode.active) return false
+        if (!CarModeRules.readsMessages(CarMode.active, CarMode.anywhere(this))) return false
         val n = sbn.notification
         val hasReply = n.actions?.any { a -> a.remoteInputs?.any { it.allowFreeFormInput } == true } == true
         val isMessage = CarModeRules.isMessage(
