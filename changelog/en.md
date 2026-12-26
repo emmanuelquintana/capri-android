@@ -31,6 +31,13 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Her room, the weather and what opens with time:** Capri has her own room (My Capri › Her room, or say “show me your room”): decorate it with posters, rugs, lamps, shelves and window views, and watch her do what fits the hour (sleep at night, wave in the morning). New things open as the days together add up and she tells you; what you already had is never locked. If you turn it on, she checks your city’s weather: the window shows it and she puts on a coat when it is cold or rainy, then goes back to her clothes. It starts off and only your city’s name goes out.
 - **Discover Capri:** every week, on Home, Capri shows you one thing she can do that you haven’t tried yet, with a button to open it. No alerts or notifications: you decide whether to try it or tap “I already use it”.
 - **Easy mode:** bigger letters and only the buttons you need (Talk to Capri, Help and Settings). Turn it on in Settings and everything is still there when you switch it off.
+- **Savings, subscriptions and warranties:** in My Capri › Money care, note your savings goals, your subscriptions and when the warranty of what you buy runs out. Capri warns you before anything expires.
+- **Diary, mood, breathing and stories:** say “dear diary, today I felt good” and it is kept only on this device; mark how you feel each day, breathe together with a rhythm you can see, and ask for a calm bedtime story.
+- **Cook together:** say “Capri, let’s cook tacos” or “what can I cook?” and she reads you each step hands-free, without her name between steps, and keeps the times.
+- **Ideas for your videos:** ask for ideas, a one-minute script, a title or a description in your channel’s style; everything stays on this device.
+- **Friends:** your friends’ Capris visit you for a while and you can challenge them to mini-games with a short code you send through any chat. No server.
+- **Capri in your photo, and stickers:** take or pick a photo and Capri appears in it; and make Capri stickers with phrases in your language for your chats.
+- **Interpreter mode:** say “Capri, be my interpreter from Spanish to English” and she listens to each person, translates and says it out loud.
 
 ## 1.17.1
 

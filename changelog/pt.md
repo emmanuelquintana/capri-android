@@ -31,6 +31,13 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **O quarto dela, o clima e o que se abre com o tempo:** a Capri tem seu próprio quarto (Minha Capri › O quarto dela, ou diga «me mostra o seu quarto»): decore com pôsteres, tapetes, luminárias, estantes e vistas da janela, e veja o que ela faz em cada hora (dormir à noite, acenar de manhã). Coisas novas se abrem com os dias juntas e ela avisa; o que você já tinha nunca é bloqueado. Se ligar, ela olha o clima da sua cidade: a janela mostra e ela veste um casaco se estiver frio ou chovendo, depois volta à roupa dela. Vem desligado e só sai o nome da sua cidade.
 - **Descubra a Capri:** toda semana, no Início, a Capri mostra uma coisa que ela sabe fazer e que você ainda não experimentou, com um botão para abrir. Sem avisos nem notificações: você decide se experimenta ou toca em “Eu já uso”.
 - **Modo fácil:** letras maiores e só os botões de que você precisa (Falar com a Capri, Ajuda e Ajustes). Liga-se em Ajustes e tudo continua lá quando você desliga.
+- **Economias, assinaturas e garantias:** em Meu Capri › Dinheiro, anote suas metas de economia, suas assinaturas e quando vence a garantia do que você compra. A Capri avisa antes de algo vencer.
+- **Diário, humor, respirar e histórias:** diga «querido diário, hoje me senti bem» e fica guardado só neste dispositivo; marque como se sente a cada dia, respirem juntas com um ritmo visível e peça uma história tranquila para dormir.
+- **Cozinhar juntas:** diga «Capri, vamos cozinhar tacos» ou «o que eu cozinho?» e ela lê cada passo com as mãos livres, sem dizer o nome dela entre os passos, e cuida dos tempos.
+- **Ideias para seus vídeos:** peça ideias, um roteiro de um minuto, um título ou uma descrição no estilo do seu canal; tudo fica neste dispositivo.
+- **Amigos:** as Capris dos seus amigos te visitam por um tempo e você pode desafiá-los em minijogos com um código curto enviado por qualquer chat. Sem servidor.
+- **Capri na sua foto e figurinhas:** tire ou escolha uma foto e a Capri aparece nela; e crie figurinhas da Capri com frases no seu idioma para seus chats.
+- **Modo intérprete:** diga «Capri, seja minha intérprete de espanhol para inglês» e ela escuta cada pessoa, traduz e fala em voz alta.
 
 ## 1.17.1
 

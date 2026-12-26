@@ -31,6 +31,13 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Ihr Zimmer, das Wetter und was sich mit der Zeit öffnet:** Capri hat ihr eigenes Zimmer (Mein Capri › Ihr Zimmer, oder sag „zeig mir dein Zimmer“): richte es mit Postern, Teppichen, Lampen, Regalen und Fensterblicken ein und sieh, was sie zur jeweiligen Uhrzeit tut (nachts schlafen, morgens winken). Mit den gemeinsamen Tagen öffnen sich neue Dinge und sie sagt es dir; was du schon hattest, wird nie gesperrt. Wenn du es einschaltest, schaut sie nach dem Wetter deiner Stadt: das Fenster zeigt es und sie zieht bei Kälte oder Regen etwas Warmes an, danach wieder ihre Sachen. Standardmäßig aus; es geht nur der Name deiner Stadt raus.
 - **Entdecke Capri:** Jede Woche zeigt dir Capri auf der Startseite eine Sache, die sie kann und die du noch nicht probiert hast, mit einer Taste zum Öffnen. Ohne Benachrichtigungen: Du entscheidest, ob du es probierst oder „Nutze ich schon“ tippst.
 - **Einfacher Modus:** größere Schrift und nur die Tasten, die du brauchst (Mit Capri sprechen, Hilfe und Einstellungen). In den Einstellungen einschalten; wenn du ihn ausschaltest, ist alles wieder da.
+- **Sparziele, Abos und Garantien:** Unter Mein Capri › Geld notierst du Sparziele, Abos und wann die Garantie deiner Käufe abläuft. Capri warnt dich, bevor etwas abläuft.
+- **Tagebuch, Stimmung, Atmen und Geschichten:** Sag „liebes Tagebuch, heute ging es mir gut“ und es bleibt nur auf diesem Gerät; markiere jeden Tag, wie du dich fühlst, atmet zusammen in einem sichtbaren Rhythmus und bitte um eine ruhige Gutenachtgeschichte.
+- **Zusammen kochen:** Sag „Capri, lass uns Tacos kochen“ oder „was kann ich kochen?“ und sie liest dir jeden Schritt freihändig vor, ohne dass du zwischen den Schritten ihren Namen sagen musst, und behält die Zeiten im Blick.
+- **Ideen für deine Videos:** Bitte um Ideen, ein Ein-Minuten-Skript, einen Titel oder eine Beschreibung im Stil deines Kanals; alles bleibt auf diesem Gerät.
+- **Freunde:** Die Capris deiner Freunde besuchen dich eine Weile und du kannst sie mit einem kurzen Code, den du über jeden Chat schickst, zu Minispielen herausfordern. Ohne Server.
+- **Capri in deinem Foto und Sticker:** Mach ein Foto oder wähle eins und Capri erscheint darin; außerdem kannst du Capri-Sticker mit Sprüchen in deiner Sprache für deine Chats erstellen.
+- **Dolmetscher-Modus:** Sag „Capri, sei meine Dolmetscherin von Spanisch auf Englisch“ und sie hört jeder Person zu, übersetzt und sagt es laut.
 
 ## 1.17.1
 

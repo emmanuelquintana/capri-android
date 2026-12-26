@@ -31,6 +31,13 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **La sua stanza, il meteo e ciò che si apre con il tempo:** Capri ha la sua stanza (Il mio Capri › La sua stanza, oppure di’ «mostrami la tua stanza»): arredala con poster, tappeti, lampade, scaffali e viste dalla finestra e guarda cosa fa a ogni ora (dorme di notte, saluta al mattino). Con i giorni insieme si aprono cose nuove e te lo dice; ciò che avevi non viene mai bloccato. Se lo attivi, guarda il meteo della tua città: la finestra lo mostra e lei mette il cappotto con freddo o pioggia, poi torna ai suoi vestiti. Disattivato all’inizio, esce solo il nome della città.
 - **Scopri Capri:** ogni settimana, nella Home, Capri ti mostra una cosa che sa fare e che non hai ancora provato, con un pulsante per aprirla. Senza avvisi né notifiche: decidi tu se provarla o toccare «La uso già».
 - **Modalità facile:** lettere più grandi e solo i pulsanti che ti servono (Parla con Capri, Aiuto e Impostazioni). Si attiva in Impostazioni e tutto resta lì quando la spegni.
+- **Risparmi, abbonamenti e garanzie:** in Il mio Capri › Soldi annota i tuoi obiettivi di risparmio, i tuoi abbonamenti e quando scade la garanzia di ciò che compri. Capri ti avvisa prima che qualcosa scada.
+- **Diario, umore, respiro e storie:** di’ «caro diario, oggi mi sono sentita bene» e resta solo su questo dispositivo; segna come stai ogni giorno, respirate insieme con un ritmo visibile e chiedi una storia tranquilla per dormire.
+- **Cucinare insieme:** di’ «Capri, cuciniamo dei tacos» o «cosa cucino?» e lei ti legge ogni passaggio a mani libere, senza dire il suo nome tra un passaggio e l’altro, e tiene i tempi.
+- **Idee per i tuoi video:** chiedi idee, uno script di un minuto, un titolo o una descrizione nello stile del tuo canale; tutto resta su questo dispositivo.
+- **Amici:** le Capri dei tuoi amici vengono a trovarti per un po’ e puoi sfidarle a minigiochi con un breve codice inviato da qualsiasi chat. Senza server.
+- **Capri nella tua foto e sticker:** scatta o scegli una foto e Capri compare al suo interno; crea anche sticker di Capri con frasi nella tua lingua per le tue chat.
+- **Modalità interprete:** di’ «Capri, fai da interprete dallo spagnolo all’inglese» e lei ascolta ogni persona, traduce e lo dice ad alta voce.
 
 ## 1.17.1
 

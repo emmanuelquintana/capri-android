@@ -31,6 +31,13 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Phòng của cô ấy, thời tiết và những gì mở ra theo thời gian:** Capri có phòng riêng (Capri của tôi › Phòng của cô ấy, hoặc nói «cho mình xem phòng của bạn»): trang trí bằng áp phích, thảm, đèn, kệ và cảnh ngoài cửa sổ, rồi xem cô ấy làm đúng việc theo giờ (ngủ ban đêm, vẫy chào buổi sáng). Càng nhiều ngày bên nhau càng mở ra đồ mới và cô ấy sẽ báo; thứ bạn đã có không bao giờ bị khoá. Nếu bật, cô ấy xem thời tiết thành phố bạn: cửa sổ hiển thị và cô ấy mặc áo ấm khi lạnh hoặc mưa, rồi mặc lại đồ cũ. Mặc định tắt và chỉ gửi tên thành phố.
 - **Khám phá Capri:** mỗi tuần, ở màn hình chính, Capri giới thiệu một điều cô ấy làm được mà bạn chưa thử, kèm nút để mở. Không có thông báo: bạn tự quyết định thử hay chạm “Tôi đã dùng rồi”.
 - **Chế độ dễ dùng:** chữ to hơn và chỉ có những nút bạn cần (Nói chuyện với Capri, Trợ giúp và Cài đặt). Bật trong Cài đặt, và mọi thứ vẫn còn đó khi bạn tắt đi.
+- **Tiết kiệm, gói đăng ký và bảo hành:** trong Capri của tôi › Tiền, ghi mục tiêu tiết kiệm, các gói đăng ký và ngày hết bảo hành của đồ bạn mua. Capri báo trước khi có gì hết hạn.
+- **Nhật ký, tâm trạng, hít thở và truyện:** nói «nhật ký ơi, hôm nay mình thấy vui» và nó chỉ được lưu trên thiết bị này; đánh dấu tâm trạng mỗi ngày, cùng hít thở theo nhịp nhìn thấy được, và nhờ kể một câu chuyện nhẹ nhàng trước khi ngủ.
+- **Nấu ăn cùng nhau:** nói «Capri, mình nấu taco nhé» hoặc «nấu gì đây?» và cô ấy đọc từng bước rảnh tay, không cần gọi tên giữa các bước, và canh giờ giúp bạn.
+- **Ý tưởng cho video của bạn:** nhờ ý tưởng, kịch bản một phút, tiêu đề hay mô tả theo phong cách kênh của bạn; mọi thứ ở lại trên thiết bị này.
+- **Bạn bè:** Capri của bạn bè đến chơi một lúc và bạn có thể thách đấu họ ở các trò chơi nhỏ bằng một mã ngắn gửi qua bất kỳ cuộc trò chuyện nào. Không cần máy chủ.
+- **Capri trong ảnh của bạn và nhãn dán:** chụp hoặc chọn một ảnh và Capri xuất hiện trong đó; cũng có thể tạo nhãn dán Capri với câu nói bằng ngôn ngữ của bạn cho các cuộc trò chuyện.
+- **Chế độ thông dịch:** nói «Capri, làm thông dịch viên của mình từ tiếng Tây Ban Nha sang tiếng Anh» và cô ấy nghe từng người, dịch rồi nói to lên.
 
 ## 1.17.1
 

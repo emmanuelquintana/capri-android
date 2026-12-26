@@ -31,6 +31,13 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Sa chambre, la météo et ce qui s’ouvre avec le temps :** Capri a sa propre chambre (Mon Capri › Sa chambre, ou dis « montre-moi ta chambre ») : décore-la avec des affiches, tapis, lampes, étagères et vues de fenêtre, et regarde-la faire ce qui convient à l’heure (dormir la nuit, saluer le matin). De nouvelles choses s’ouvrent avec les jours ensemble et elle te prévient ; ce que tu avais n’est jamais bloqué. Si tu l’actives, elle regarde la météo de ta ville : la fenêtre l’affiche et elle met un manteau s’il fait froid ou pleut, puis remet ses vêtements. Désactivé au départ, seul le nom de ta ville sort.
 - **Découvre Capri :** chaque semaine, sur l’accueil, Capri te montre une chose qu’elle sait faire et que tu n’as pas encore essayée, avec un bouton pour l’ouvrir. Sans alertes ni notifications : c’est toi qui décides de l’essayer ou de toucher « Je l’utilise déjà ».
 - **Mode facile :** des lettres plus grandes et seulement les boutons dont tu as besoin (Parler à Capri, Aide et Réglages). Il s’active dans les Réglages et tout est toujours là quand tu le désactives.
+- **Économies, abonnements et garanties :** dans Mon Capri › Argent, note tes objectifs d’épargne, tes abonnements et la fin de garantie de tes achats. Capri te prévient avant que quelque chose n’expire.
+- **Journal, humeur, respiration et histoires :** dis « cher journal, aujourd’hui je me sentais bien » et c’est gardé uniquement sur cet appareil ; note ton humeur chaque jour, respirez ensemble avec un rythme visible, et demande une histoire douce pour dormir.
+- **Cuisiner ensemble :** dis « Capri, cuisinons des tacos » ou « que cuisiner ? » et elle te lit chaque étape mains libres, sans dire son nom entre deux étapes, et surveille les temps.
+- **Idées pour tes vidéos :** demande des idées, un script d’une minute, un titre ou une description dans le style de ta chaîne ; tout reste sur cet appareil.
+- **Amis :** les Capri de tes amis te rendent visite un moment et tu peux les défier à des mini-jeux avec un court code envoyé par n’importe quelle messagerie. Sans serveur.
+- **Capri dans ta photo, et stickers :** prends ou choisis une photo et Capri y apparaît ; crée aussi des stickers de Capri avec des phrases dans ta langue pour tes discussions.
+- **Mode interprète :** dis « Capri, sois mon interprète de l’espagnol à l’anglais » et elle écoute chaque personne, traduit et le dit à voix haute.
 
 ## 1.17.1
 
