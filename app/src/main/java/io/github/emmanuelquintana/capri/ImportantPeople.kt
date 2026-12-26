@@ -15,13 +15,13 @@ internal object ImportantRules {
         "mi", "mis", "my", "ma", "mon", "mes", "meu", "minha", "meus", "meine", "mein", "mio", "mia",
         "моя", "мой",
     )
-    private val LEADING_MULTI = listOf("il mio", "il mia", "của tôi")
+    private val LEADING_MULTI = listOf("il mio", "il mia", "cua toi")
     private val ARTICLES = setOf("a", "to", "de")
 
     /** Words that name the same person in other languages (already normalized: no accents, lowercase). */
     private val GROUPS: List<Set<String>> = listOf(
         setOf("mama", "mami", "mommy", "mom", "mum", "mother", "madre", "mae", "maman", "mutter", "mamma", "mamy",
-            "мама", "мамa", "母", "ママ", "お母さん"),
+            "мама", "母", "ママ", "お母さん"),
         setOf("papa", "pap", "dad", "daddy", "father", "padre", "pai", "pere", "vater", "papa", "папа", "父", "パパ", "お父さん"),
         setOf("hermano", "brother", "irmao", "frere", "bruder", "fratello", "брат", "兄", "弟"),
         setOf("hermana", "sister", "irma", "soeur", "schwester", "sorella", "сестра", "姉", "妹"),
