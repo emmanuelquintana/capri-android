@@ -16,10 +16,10 @@ final class NewsChangelog118Tests: XCTestCase {
     }
 
     func testDropsWatchAndCarModeAndAddsIPhoneLines() {
-        let out = NewsChangelog.onlyWhatIPhoneHas(release(lines: 12), lang: "es")
-        // 1 encabezado + 4 de iPhone + 9 cambios de Android que iPhone tiene
-        XCTAssertEqual(out.lines.count, 14)
-        XCTAssertFalse(out.lines.contains { $0.text == "cambio 6" || $0.text == "cambio 7" })
+        let out = NewsChangelog.onlyWhatIPhoneHas(release(lines: 19), lang: "es")
+        // 1 encabezado + 4 de iPhone + 11 cambios de Android que iPhone tiene
+        XCTAssertEqual(out.lines.count, 16)
+        XCTAssertFalse(out.lines.contains { $0.text == "cambio 6" || $0.text == "cambio 7" || $0.text == "cambio 12" })
         XCTAssertTrue(out.lines[1].text.contains("llámame"))
     }
 

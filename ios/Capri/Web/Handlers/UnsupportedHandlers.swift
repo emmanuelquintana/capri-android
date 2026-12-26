@@ -81,6 +81,13 @@ enum UnsupportedHandlers {
         "car:listen": .bool(false),
         "car:set": .bool(false),
         "car:status": .dict(["on": false, "supported": false]),
+        // (1.18) Leen avisos de otras apps o el Wi-Fi de casa en segundo plano: iOS no lo permite, las páginas lo ven apagado
+        "arrive:set": .bool(false),
+        "arrive:status": .dict(["on": false, "supported": false]),
+        "parcels:state": .dict(["on": false, "allowed": false, "supported": false]),
+        "vip:clear": .bool(false),
+        "vip:set": .bool(false),
+        "vip:state": .dict(["supported": false]),
         "mail:compose": .text("none"),
         "mail:last": .list,
         "mail:state": .dict(["supported": false]),

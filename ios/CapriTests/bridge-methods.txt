@@ -9,6 +9,8 @@ apps:launch
 apps:launchables
 apps:music-default
 apps:review
+arrive:set
+arrive:status
 audio:record
 battery:now
 boot:set
@@ -85,6 +87,7 @@ overlay:haptic
 overlay:ready
 overlay:restart
 page:open
+parcels:state
 pc:do
 pick
 play
@@ -113,6 +116,9 @@ spotify-tracks
 spotify-transfer
 touch:regions
 turn_on
+vip:clear
+vip:set
+vip:state
 voice:off
 voice:packs
 voice:say
