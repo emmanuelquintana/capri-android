@@ -2466,6 +2466,122 @@ class MainActivity : Activity() {
         draw()
     }
 
+    // ---------- (1.18) Foto con Capri (PhotoCapri.kt) and her stickers for WhatsApp (StickerPack.kt) ----------
+
+    private fun photoCapriCard() = ui.card(Hud.MANE).apply {
+        addView(ui.label(getString(R.string.photo_title), Hud.MANE))
+        addView(ui.text(getString(R.string.photo_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        addView(ui.button(getString(R.string.photo_take), Ui.Kind.GREEN) { takeWithCapri() }, ui.block(10))
+        addView(ui.button(getString(R.string.photo_pick), Ui.Kind.LINE) {
+            runCatching {
+                @Suppress("DEPRECATION")
+                startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), PHOTO_PICK)
+            }.onFailure { say(R.string.photo_fail) }
+        }, ui.block(8))
+        addView(ui.text(getString(R.string.photo_skin_note), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+    }
+
+    /** The phone's own camera app takes the picture into our private provider: no camera permission is asked. */
+    private fun takeWithCapri() {
+        runCatching {
+            val uri = ApkProvider.photo(this)
+            java.io.File(java.io.File(cacheDir, "inbox"), "photo.jpg").delete()
+            val shot = Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)
+                .putExtra(android.provider.MediaStore.EXTRA_OUTPUT, uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            shot.clipData = android.content.ClipData.newRawUri("", uri)
+            @Suppress("DEPRECATION")
+            startActivityForResult(shot, PHOTO_SHOT)
+        }.onFailure { say(R.string.photo_fail) }
+    }
+
+    /** The photo with her in it, to place (left, center, right; smaller, bigger; mirrored), then share or save. */
+    private fun openPhotoEditor(uri: android.net.Uri) {
+        Threads.make {
+            val photo = PhotoCapri.load(this, uri)
+            runOnUiThread {
+                if (isFinishing) return@runOnUiThread
+                if (photo == null) { say(R.string.photo_fail); return@runOnUiThread }
+                var pos = 2
+                var size = 2
+                var flip = false
+                val preview = ImageView(this).apply { adjustViewBounds = true; scaleType = ImageView.ScaleType.FIT_CENTER }
+                val small = android.graphics.Bitmap.createScaledBitmap(photo, 720, maxOf(1, photo.height * 720 / photo.width), true)
+                fun redraw() {
+                    val b = PhotoCapri.compose(this, small, pos, size, flip)
+                    preview.setImageBitmap(b)
+                }
+                val box = ui.col(16).apply { setBackgroundColor(Hud.INK) }
+                box.addView(preview, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, ui.dpi(360)))
+                fun pair(a: Int, aTap: () -> Unit, b: Int, bTap: () -> Unit, c: Int, cTap: () -> Unit) {
+                    val r = ui.row()
+                    for ((t, f) in listOf(a to aTap, b to bTap, c to cTap)) {
+                        r.addView(ui.button(getString(t), Ui.Kind.LINE) { f(); redraw() }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = ui.dpi(6) })
+                    }
+                    box.addView(r, ui.block(10))
+                }
+                pair(R.string.photo_left, { pos = 0 }, R.string.photo_center, { pos = 1 }, R.string.photo_right, { pos = 2 })
+                pair(R.string.photo_smaller, { size = maxOf(0, size - 1) }, R.string.photo_bigger, { size = minOf(PhotoLayout.SIZES - 1, size + 1) }, R.string.photo_flip, { flip = !flip })
+                if (CapriArt.body(this).community) box.addView(ui.text(getString(R.string.photo_community_used), 12f, Hud.YELLOW, ui.body), ui.block(8))
+                val dlg = android.app.AlertDialog.Builder(this).setView(ScrollView(this).apply { setBackgroundColor(Hud.INK); addView(box) }).create()
+                fun full(then: (android.graphics.Bitmap) -> Boolean, done: (Boolean) -> Unit) = weekWork({
+                    val b = PhotoCapri.compose(this, photo, pos, size, flip)
+                    try { then(b) } finally { b.recycle() }
+                }, done)
+                box.addView(ui.button(getString(R.string.photo_share), Ui.Kind.GREEN) {
+                    full({ Recap.share(this, "more", imageBytes(it, false), getString(R.string.photo_text)) }) { ok -> if (!ok) say(R.string.photo_fail) }
+                }, ui.block(12))
+                box.addView(ui.button(getString(R.string.photo_save), Ui.Kind.LINE) {
+                    full({ Recap.saveImage(this, imageBytes(it, false), "capri-foto-" + System.currentTimeMillis() + ".png") }) { ok -> say(if (ok) R.string.photo_saved else R.string.photo_fail) }
+                }, ui.block(8))
+                redraw()
+                dlg.show()
+            }
+        }.start()
+    }
+
+    private fun imageBytes(b: android.graphics.Bitmap, jpeg: Boolean): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        b.compress(if (jpeg) android.graphics.Bitmap.CompressFormat.JPEG else android.graphics.Bitmap.CompressFormat.PNG, if (jpeg) 92 else 100, out)
+        return out.toByteArray()
+    }
+
+    private fun stickersCard() = ui.card(Hud.GREEN).apply {
+        addView(ui.label(getString(R.string.sticker_title), Hud.GREEN))
+        addView(ui.text(getString(R.string.sticker_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val preview = ui.row()
+        addView(preview, ui.block(10))
+        addView(ui.text(getString(R.string.photo_skin_note), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+        addView(ui.button(getString(R.string.sticker_add), Ui.Kind.GREEN) {
+            weekWork({ StickerPack.build(this@MainActivity) }) { ok ->
+                if (!ok) { say(R.string.sticker_fail); return@weekWork }
+                val intent = Intent("com.whatsapp.intent.action.ENABLE_STICKER_PACK")
+                    .putExtra("sticker_pack_id", StickerSpec.PACK_ID)
+                    .putExtra("sticker_pack_authority", StickerProvider.authority(this@MainActivity))
+                    .putExtra("sticker_pack_name", getString(R.string.sticker_pack_name))
+                val sent = listOf("com.whatsapp", "com.whatsapp.w4b").any { pkg ->
+                    runCatching {
+                        @Suppress("DEPRECATION")
+                        startActivityForResult(Intent(intent).setPackage(pkg), STICKERS_ADD)
+                    }.isSuccess
+                }
+                if (!sent) say(R.string.sticker_no_wa)
+            }
+        }, ui.block(10))
+        // a few of them, so you see what you're adding
+        Threads.make {
+            val c = this@MainActivity
+            val shots = runCatching {
+                val body = CapriArt.body(c).bitmap
+                StickerSpec.ITEMS.take(4).map { StickerPack.render(c, body, it).let { b -> android.graphics.Bitmap.createScaledBitmap(b, 160, 160, true).also { b.recycle() } } }
+            }.getOrNull()
+            runOnUiThread {
+                if (isFinishing || shots == null) return@runOnUiThread
+                for (b in shots) preview.addView(ImageView(c).apply { setImageBitmap(b) }, LinearLayout.LayoutParams(0, ui.dpi(72), 1f))
+            }
+        }.start()
+    }
+
     /** (1.17) the weekly picture's work (drawing, saving, sharing) off the main thread; [then] runs back on it with the result. */
     private fun weekWork(work: () -> Boolean, then: (Boolean) -> Unit) {
         Threads.make {
@@ -4379,6 +4495,8 @@ class MainActivity : Activity() {
                 .putExtra(Intent.EXTRA_STREAM, photo).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
             return
         }
+        if (requestCode == PHOTO_SHOT) { openPhotoEditor(ApkProvider.photo(this)); return }
+        if (requestCode == PHOTO_PICK) { data?.data?.let { openPhotoEditor(it) }; return }
         val uri = data?.data ?: return
         when (requestCode) {
             PICK_SCAN -> scanPicked(uri)
@@ -7136,6 +7254,11 @@ class MainActivity : Activity() {
             addView(foldCalm(zenCard(), Hud.GREEN, icon = "heart")) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone
             addView(foldCalm(agendaCard(), Hud.CYAN, icon = "pin"))
         }, ui.block(6))
+        addView(groupTitle(getString(R.string.photo_group)), ui.block(22))
+        addView(groupPanel {
+            addView(foldCalm(photoCapriCard(), Hud.MANE, icon = "spark").also { spots["funcs:photo"] = it }) // (PhotoCapri.kt) Foto con Capri
+            addView(foldCalm(stickersCard(), Hud.GREEN, icon = "heart").also { spots["funcs:stickers"] = it }) // (StickerPack.kt) stickers
+        }, ui.block(6))
         addView(groupTitle(getString(R.string.funcs_group_care)), ui.block(22))
         addView(groupPanel {
             addView(foldCalm(scanCard(), Hud.GREEN, icon = "shield").also { spots["funcs:scan"] = it })
@@ -7325,6 +7448,9 @@ class MainActivity : Activity() {
         private const val SAVE_TEMPLATE = 4716 // (1.12.0) her skin template, saved where you choose
         private const val PICK_SKIN = 4715 // (1.12.0) a community skin, to Emma
         private const val PICK_PHOTO = 4719 // (a picture taken for her; it was 4715, the same as PICK_SKIN)
+        private const val PHOTO_SHOT = 4740 // (1.18) «Foto con Capri»: the phone's camera app took it
+        private const val PHOTO_PICK = 4741 // (1.18) «Foto con Capri»: one from your gallery
+        private const val STICKERS_ADD = 4742 // (1.18) the stickers handed to WhatsApp
         private const val PICK_SCAN = 4720 // (1.13.0) a file for the scanner
         private const val PICK_FOR_HER = 4714 // (1.12.0) a file for her, from the Chat tab
         private const val ZIP_SAVE = 4721 // (1.16.2) Tu cuenta: the copy saved as a ZIP, where you choose
