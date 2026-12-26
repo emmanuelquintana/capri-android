@@ -276,6 +276,7 @@ function extraAskInner(text, lang) {
   if (words <= 40) {
     const care = window.dev?.mood?.ask(said) || window.dev?.journal?.ask(said) || window.dev?.breathe?.ask(said) || window.dev?.stories?.ask(said);
     if (care) return care;
+  }
   // (1.18) «cocinemos tacos», «¿qué cocino?», and the cooking words while she cooks with you (cook.js; the caller waits for `later`)
   if (words <= 40) {
     const cooked = window.dev?.cook?.ask(said);

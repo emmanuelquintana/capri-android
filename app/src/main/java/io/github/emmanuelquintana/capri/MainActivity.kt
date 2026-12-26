@@ -1420,6 +1420,12 @@ class MainActivity : Activity() {
         "moments" -> DiscItem(R.string.moments_title, R.string.p_moments_how, "spark", Hud.RED) { PageActivity.open(this, "moments") }
         "selfcheck" -> DiscItem(R.string.selfcheck_button, R.string.disc_selfcheck_how, "shield", Hud.GREEN) { runSelfTest() }
         "easy" -> DiscItem(R.string.easy_title, R.string.easy_how, "person", Hud.MANE) { Easy.set(this, true); recreate() }
+        "cook" -> DiscItem(R.string.cook_title, R.string.p_cook_how, "spark", Hud.YELLOW) { PageActivity.open(this, "cook") }
+        "mood" -> DiscItem(R.string.mood_title, R.string.p_mood_how, "spark", Hud.GREEN) { PageActivity.open(this, "mood") }
+        "journal" -> DiscItem(R.string.journal_title, R.string.p_journal_how, "spark", Hud.CYAN) { PageActivity.open(this, "journal") }
+        "breathe" -> DiscItem(R.string.breathe_title, R.string.p_breathe_how, "spark", Hud.GREEN) { PageActivity.open(this, "breathe") }
+        "stories" -> DiscItem(R.string.stories_title, R.string.p_stories_how, "spark", Hud.MANE) { PageActivity.open(this, "stories") }
+        "room" -> DiscItem(R.string.room_title, R.string.p_room_how, "spark", Hud.CYAN) { PageActivity.open(this, "room") }
         "recap" -> DiscItem(R.string.disc_recap, R.string.disc_recap_how, "spark", Hud.MANE) { PageActivity.open(this, "recap") }
         else -> null
     }

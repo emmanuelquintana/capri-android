@@ -14,7 +14,7 @@ import android.content.Context
  */
 object Discover {
     /** The ids, in the order they are offered. */
-    val ORDER: List<String> = listOf("agenda", "lists", "habits", "bills", "routines", "automations", "widgets", "meetings", "places", "moments", "selfcheck", "easy", "recap")
+    val ORDER: List<String> = listOf("agenda", "lists", "habits", "bills", "routines", "automations", "widgets", "meetings", "places", "moments", "selfcheck", "cook", "mood", "journal", "breathe", "stories", "room", "easy", "recap")
 
     const val WEEK_MS: Long = 7L * 24L * 3600L * 1000L
 
