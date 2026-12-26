@@ -77,10 +77,11 @@ private struct ManifestClip: Decodable {
 
 /// Un pack de frases ya validado en disco: manifest.json + clips.
 public final class VoiceClipLibrary: Sendable {
-    private static let maxManifestBytes = 1024 * 1024
+    // (1.17.3) 1 MiB y 900 frases quedaron cortos: los paquetes 9.13.0 traen 1141 y 1143 frases y su manifest pesa ~840 KB
+    private static let maxManifestBytes = 4 * 1024 * 1024
     private static let maxClipBytes = 20_000_000
     private static let maxPackBytes = 75 * 1024 * 1024
-    private static let maxClipsPerPack = 900
+    private static let maxClipsPerPack = 4000
     private static let maxDurationMs = 40_000
     private static let languages: Set<String> = ["es-MX", "en-US"]
     private static let scopes: Set<String> = ["demo", "production", "private-pilot", "private-production"]
