@@ -1405,6 +1405,8 @@
     <string name="missed_how">A Capri guarda os avisos que chegam (só na memória, nunca no disco, nunca os de bancos) para você dizer «o que perdi?» ou ouvir um resumo ao sair de um jogo, da prova ou do sono. Ela escreve no seu celular e diz quais importam. Precisa do acesso às notificações.</string>
     <string name="missed_ai">Deixar uma IA redigir</string>
     <string name="missed_ai_how">Só se você ativar, uma cópia limpa (app, quem escreve e um texto curto sem números longos) vai para a IA que você já usa. Desligado: nada sai do seu celular.</string>
+    <string name="parcels_title">Acompanhar meus pacotes</string>
+    <string name="parcels_how">A Capri lê só os avisos de envio que chegam (os apps das transportadoras e lojas, e os e-mails que falam de um pedido), guarda uma lista curta de status no celular (nunca o código de rastreio, nunca seu endereço) e diz qual pacote chega hoje quando você pergunta. Nada sai do seu celular. Precisa do acesso às notificações.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Link com seu PC</string>
     <string name="link_got_file">%1$s te mandou um arquivo</string>

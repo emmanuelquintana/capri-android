@@ -3370,6 +3370,11 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.missed_ai_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { NoticePolicy(this@MainActivity).missedAi }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).missedAi = it }, ui.block(6))
+            // (1.18) «Seguir mis paquetes»: the shipping notices kept on the phone as a status list. Off unless you choose
+            addView(ui.text(getString(R.string.parcels_title), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.parcels_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { NoticePolicy(this@MainActivity).parcels }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).parcels = it }, ui.block(6))
         }, ui.block(16))
 
         // peeking in your notification panel (1.9.0, PeekService.kt): only with Android's Accessibility,

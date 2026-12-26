@@ -1394,6 +1394,8 @@
     <string name="missed_how">Capri conserva le notifiche in arrivo (solo in memoria, mai su disco, mai quelle delle banche) per farti dire «cosa mi sono persa?» o darti un riassunto quando esci da un gioco, dall’esame o dal sonno. Lo scrive sul telefono e dice quali contano. Serve l’accesso alle notifiche.</string>
     <string name="missed_ai">Fallo scrivere a un’IA</string>
     <string name="missed_ai_how">Solo se lo attivi, una copia ripulita (app, mittente e breve testo senza numeri lunghi) va all’IA che già usi. Spento: niente lascia il telefono.</string>
+    <string name="parcels_title">Seguire i miei pacchi</string>
+    <string name="parcels_how">Capri legge solo gli avvisi di spedizione che arrivano (le app dei tuoi corrieri e negozi, e le mail che parlano di un ordine), tiene un breve elenco di stato sul telefono (mai il numero di tracciamento, mai il tuo indirizzo) e ti dice quale pacco arriva oggi quando lo chiedi. Niente lascia il telefono. Serve l’accesso alle notifiche.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Collegamento con il PC</string>
     <string name="link_got_file">%1$s ti ha mandato un file</string>

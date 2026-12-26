@@ -1390,6 +1390,8 @@
     <string name="missed_how">Capriは届いた通知を（メモリ内のみ、ディスクには保存せず、銀行のものは除いて）覚えておき、「何を見逃した？」と聞くと、またはゲーム・試験・睡眠のあとに要約を教えるよ。要約は端末内で作り、大事なものを伝えるよ。通知へのアクセスが必要。</string>
     <string name="missed_ai">AIに要約させる</string>
     <string name="missed_ai_how">オンにした場合のみ、整えたコピー（アプリ、送信者、長い数字を除いた短い本文）をいつものAIに送るよ。オフなら何も端末の外に出ない。</string>
+    <string name="parcels_title">荷物を追跡する</string>
+    <string name="parcels_how">Capriは届く配送の通知だけを読むよ（配送会社やショップのアプリ、注文について書いてあるメール）。追跡番号も住所も残さず、端末に短い状況の一覧を保存して、聞かれたら今日届く荷物を教えるよ。何も端末の外に出ない。通知へのアクセスが必要。</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">PCとのリンク</string>
     <string name="link_got_file">%1$sからファイルが届いたよ</string>

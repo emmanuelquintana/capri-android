@@ -308,6 +308,11 @@ function extraAskInner(text, lang) {
     const missed = window.dev?.missed?.ask(said);
     if (missed) return missed;
   }
+  // (1.18) "¿qué paquetes me llegan?": the shipping notices kept on the phone, as a status list (parcels.js; the caller waits for `later`)
+  if (words <= 12) {
+    const parcels = window.dev?.parcels?.ask(said);
+    if (parcels) return parcels;
+  }
   // (1.17.0) "contesta ese correo", "responde al correo de Ana que sí": she drafts it and leaves it in your mail app (mail-reply.js; the caller waits for `later`)
   if (words <= 14) {
     const mailAsk = window.dev?.mailReply?.ask(said);
