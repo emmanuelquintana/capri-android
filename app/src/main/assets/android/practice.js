@@ -255,7 +255,7 @@ export function practice({ lang, now = () => Date.now(), deps = {} } = {}) {
     return { line: reply.say, face: 'smug', private: true, quiet: true };
   }
 
-  return {
+  const api = {
     get active() { return Boolean(session); },
     get target() { return session?.target || null; },
 
@@ -308,4 +308,13 @@ export function practice({ lang, now = () => Date.now(), deps = {} } = {}) {
       return turn(s, t, code);
     },
   };
+
+  // iPhone (1.18): what is heard doesn't go through listen.js; the native bridge says it with practice:heard {text, lang}.
+  // The line goes to her panel just as listen.js shows it (quiet: practice.js already said it).
+  on('practice:heard', async (e = {}) => {
+    const out = await api.heard(e.text).catch(() => null);
+    const d = window.dev;
+    if (out?.line && d && !d.chat?.open) d.panel?.say({ kind: 'info', face: out.face || 'smug', line: out.line, quote: '', hold: Math.max(5000, out.line.length * 55) });
+  });
+  return api;
 }
