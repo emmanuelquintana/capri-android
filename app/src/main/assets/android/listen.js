@@ -4,6 +4,7 @@
 // (music, volume, an app, a timer, a reminder, the battery…), and anything else is a question for
 // her AI. She shows her answer in her panel and says it out loud.
 
+import { asksScam, arm, ARM_LINE } from './scam-core.js'; // (1.18)
 import { extraAsk } from './asks.js';
 import { lockedLine } from './lock.js'; // (1.17) the app lock: what hands something of yours over waits for it
 import { ZEN_ASK } from './zen.js'; // (1.17.0) routines: «modo zen» as a step
@@ -907,6 +908,8 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
     return answer(ok ? say[vibrate ? 0 : 1] : say[2], ok ? 'smug' : 'aside');
   }
   if (SING_ASK.test(text) && words <= 5) { const set = SING[lang] || SING.en; return answer(set[Math.floor(Math.random() * set.length)], 'laugh'); }
+  // (1.18) «¿esto es estafa?» said alone: she waits for what you share or paste, and looks for signs in it (scam-core.js)
+  if (words <= 10 && asksScam(text)) { arm(); return answer(ARM_LINE[lang] || ARM_LINE.en, 'smug'); }
   if (VIDEO_ASK.test(text) && words <= 14 && dev.share?.video) return dev.share.video(text);
   if (SONG_ASK.test(text) && words <= 10 && dev.share?.song) return dev.share.song(text);
   // (1.17.0) «mi resumen del día»: the greeting, the date, the weather and two headlines, said in one go (briefing.js)

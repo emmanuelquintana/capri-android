@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.18.0
 
 - **✨ What's new**
+- **Is this a scam?:** share a message, paste it in the chat or send a screenshot and ask “is this a scam?”. Capri tells you which suspicious signs she sees (rush, being asked for a code or money, links imitating a bank) and what to do. She never opens links, hides long numbers and passwords before asking, and never tells you something is safe: she only points out signs. Without internet she still flags what she sees in the text.
 - **Special moments:** tell Capri “note a special date: Mom’s birthday is May 3” and she celebrates it with you that day. Your anniversary with her is celebrated too (at 7, 30 and 100 days, and every year), and “save this moment: I passed the exam” fills your album of memories. Say “my album” to see it. Everything stays on your phone.
 - **No internet, no worries:** if you lose your connection, Capri tells you what she can’t do right now and what she still can (reminders, lists, expenses, agenda, habits, talking with her). Ask “what can you do without internet?”.
 - **One-tap report:** if Capri fails or closes by herself, a button appears to let us know. You see exactly what is sent and it only goes if you tap “Send”; never your conversations. It is also in Settings.
