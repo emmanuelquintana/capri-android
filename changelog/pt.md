@@ -2,6 +2,12 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.17.2
+
+- **🛠 Erros corrigidos**
+- **Baixar a voz dela funciona:** para algumas pessoas o download das frases gravadas terminava em «fail requirements» e elas não eram instaladas. Agora todas são instaladas.
+- **Sem falsos erros:** se você já tem a voz mais recente, o aviso de download não diz mais «Não foi possível». E o texto «Baixar a voz dela» não mostra mais um número antigo de frases.
+
 ## 1.17.1
 
 - **🛠 Erros corrigidos**

@@ -2,6 +2,12 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.17.2
+
+- **🛠 Errori corretti**
+- **Scaricare la sua voce funziona:** per alcune persone il download delle sue frasi registrate finiva con «fail requirements» e non venivano installate. Ora si installano tutte.
+- **Niente falsi errori:** se hai già la voce più recente, l’avviso di download non dice più «Non riuscito». E il testo «Scarica la sua voce» non mostra più un vecchio numero di frasi.
+
 ## 1.17.1
 
 - **🛠 Errori corretti**

@@ -2,6 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.17.2
+
+- **🛠 Bugs fixed**
+- **Downloading her voice works now:** for some people the download of her recorded phrases ended in “fail requirements” and they were not installed. Now all of them install.
+- **No false errors:** if you already have the latest voice, the download notice no longer says “Couldn’t”. And the “Download her voice” text no longer shows an old number of phrases.
+
 ## 1.17.1
 
 - **🛠 Bugs fixed**

@@ -2,6 +2,12 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.17.2
+
+- **🛠 Lỗi đã sửa**
+- **Tải giọng cô ấy đã chạy được:** với một số người, việc tải các câu thu âm kết thúc bằng «fail requirements» và không được cài đặt. Giờ tất cả đều được cài.
+- **Hết báo lỗi giả:** nếu bạn đã có giọng mới nhất, thông báo tải không còn ghi «Không thực hiện được». Và dòng chữ «Tải giọng cô ấy» không còn hiện số câu cũ.
+
 ## 1.17.1
 
 - **🛠 Đã sửa lỗi**

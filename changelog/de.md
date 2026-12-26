@@ -2,6 +2,12 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
+## 1.17.2
+
+- **🛠 Behobene Fehler**
+- **Ihre Stimme herunterladen funktioniert:** Bei manchen Leuten endete der Download ihrer aufgenommenen Sätze mit «fail requirements» und sie wurden nicht installiert. Jetzt werden alle installiert.
+- **Keine falschen Fehler:** Wenn du schon die neueste Stimme hast, steht in der Download-Meldung nicht mehr «Fehlgeschlagen». Und der Text «Ihre Stimme herunterladen» zeigt keine alte Satzzahl mehr.
+
 ## 1.17.1
 
 - **🛠 Behobene Fehler**

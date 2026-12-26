@@ -706,7 +706,7 @@
     <string name="cv_neural_download_profile">Profile herunterladen</string>
     <string name="cv_get_title">Ihre Stimme</string>
     <string name="cv_get">Ihre Stimme herunterladen (8 MB)</string>
-    <string name="cv_get_how">Ihre 202 aufgenommenen Sätze (Spanisch und Englisch) und ihr Stimmprofil, aus Capris Kanal auf GitHub, Byte für Byte geprüft. Optional: Ohne sie spricht sie mit der Stimme des Handys. Für ihre neuen Antworten mit ihrer Stimme füge unten eine ihrer Engines hinzu.</string>
+    <string name="cv_get_how">Ihre aufgenommenen Sätze (Spanisch und Englisch) und ihr Stimmprofil, aus Capris Kanal auf GitHub, Byte für Byte geprüft. Optional: Ohne sie spricht sie mit der Stimme des Handys. Für ihre neuen Antworten mit ihrer Stimme füge unten eine ihrer Engines hinzu.</string>
     <string name="cv_get_state">Sätze: %1$d von %2$d Sprachen · Profil: %3$s · Engine für neue Antworten: %4$s</string>
     <string name="cv_get_yes">ja</string>
     <string name="cv_get_no">nein</string>
