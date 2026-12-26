@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.18.0
 
 - **✨ Có gì mới**
+- **Học và chuẩn bị bài:** “làm thẻ từ ghi chú của mình” rồi ôn bằng giọng nói (thẻ sai sẽ quay lại sớm hơn), “làm gia sư của mình” hướng dẫn từng bước mà không đưa đáp án (cả với ảnh bài tập), “luyện bài thuyết trình” cho bạn biết thời gian, nhịp độ và từ đệm, “phỏng vấn thử” và “chia dự án đến ngày 20 tháng 1” tạo các bước có ngày, chỉ vào lịch khi bạn nói có. Mọi thứ nằm trên điện thoại; xem ở Bạn › Học tập.
 - **Đây có phải lừa đảo không?** hãy chia sẻ tin nhắn, dán vào khung chat hoặc gửi ảnh chụp màn hình rồi hỏi «đây có phải lừa đảo không?». Capri sẽ nói những dấu hiệu đáng ngờ cô ấy thấy (thúc giục, đòi mã hoặc tiền, liên kết giả ngân hàng) và nên làm gì. Cô ấy không bao giờ mở liên kết, ẩn số dài và mật khẩu trước khi hỏi, và không bao giờ nói điều gì đó là an toàn: chỉ chỉ ra các dấu hiệu. Khi không có mạng, cô ấy vẫn đánh dấu những gì thấy trong văn bản.
 - **Khoảnh khắc đặc biệt:** nói với Capri «ghi một ngày đặc biệt: sinh nhật mẹ là ngày 3 tháng 5», và cô ấy sẽ cùng bạn kỷ niệm ngày đó. Ngày kỷ niệm của hai bạn cũng được đón mừng (vào 7, 30, 100 ngày và mỗi năm), còn «lưu khoảnh khắc này: mình đã đậu kỳ thi» sẽ lấp đầy album kỷ niệm của bạn. Nói «album của tôi» để xem. Tất cả chỉ nằm trên điện thoại của bạn.
 - **Không có mạng cũng không lo:** nếu mất kết nối, Capri cho bạn biết lúc đó cô ấy không làm được gì và vẫn làm được gì (nhắc việc, danh sách, chi tiêu, lịch, thói quen, trò chuyện với cô ấy). Hãy hỏi «không có internet bạn làm được gì?».

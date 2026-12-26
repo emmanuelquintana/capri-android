@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.18.0
 
 - **✨ Novidades**
+- **Estudar e preparar trabalhos:** “faz cartões das minhas notas” e revise por voz (os que você erra voltam antes), “seja minha tutora” guia passo a passo sem dar a resposta (também com a foto do exercício), “vamos ensaiar minha apresentação” mostra tempo, ritmo e muletas, “faz uma entrevista de treino” e “divide meu projeto para 20 de janeiro” cria passos com data que vão para sua agenda só se você disser sim. Tudo fica no seu celular; está em Você › Escola.
 - **Isso é golpe?** compartilhe uma mensagem, cole no chat ou envie uma captura e pergunte «isso é golpe?». A Capri diz quais sinais suspeitos ela vê (pressa, pedido de código ou dinheiro, links que imitam um banco) e o que fazer. Ela nunca abre links, esconde números longos e senhas antes de consultar e nunca diz que algo é seguro: só aponta indícios. Sem internet, ela ainda marca o que vê no texto.
 - **Momentos especiais:** diga à Capri «anote uma data especial: o aniversário da mamãe é 3 de maio» e ela comemora esse dia com você. O aniversário de vocês também é comemorado (aos 7, 30 e 100 dias, e todo ano), e «guarda este momento: passei na prova» enche seu álbum de lembranças. Diga «meu álbum» para vê-lo. Tudo fica no seu celular.
 - **Sem internet, sem susto:** se você ficar sem conexão, a Capri diz o que ela não consegue fazer naquele momento e o que ainda consegue (lembretes, listas, gastos, agenda, hábitos, conversar com ela). Pergunte «o que você faz sem internet?».

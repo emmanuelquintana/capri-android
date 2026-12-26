@@ -2133,6 +2133,7 @@ class MainActivity : Activity() {
             addView(entry("chat", Hud.CYAN, R.string.widgets_title, R.string.p_widgets_how) { PageActivity.open(this@MainActivity, "widgets") }, ui.block(10)) // (1.18) Mis widgets: the ones you described to Capri
             addView(entry("chat", Hud.GREEN, R.string.meetings_title, R.string.p_meetings_how) { PageActivity.open(this@MainActivity, "meetings") }, ui.block(10)) // (1.18) your class and meeting notes (meetings.html)
             addView(entry("spark", Hud.YELLOW, R.string.cook_title, R.string.p_cook_how) { PageActivity.open(this@MainActivity, "cook") }, ui.block(10)) // (1.18) cook together, «¿qué cocino?» (cook.html)
+            addView(entry("spark", Hud.CYAN, R.string.school_title, R.string.p_school_how) { PageActivity.open(this@MainActivity, "school") }, ui.block(10)) // (1.18) Escuela: tarjetas, ensayos, entrevista y proyectos (school.html)
             addView(entry("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how) { PageActivity.open(this@MainActivity, "bills") }, ui.block(10)) // (1.17.0) fixed payments and budgets
             addView(entry("spark", Hud.GREEN, R.string.money_care_title, R.string.p_money_care_how) { PageActivity.open(this@MainActivity, "care") }, ui.block(10)) // (1.18) savings goals, warranties and subscriptions (care.html)
             addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks

@@ -227,6 +227,9 @@ function extraAskInner(text, lang) {
   // (1.18) «Capri, practiquemos inglés»: a practice session (practice.js); its lines are shown by listen.js (quiet)
   const practiced = window.dev?.practice?.ask(said);
   if (practiced) return practiced;
+  // (1.18) «hazme tarjetas de mis apuntes», «ensayemos mi exposición», «entrevista de práctica», «divide mi proyecto…» (school.js; quiet)
+  const schooled = window.dev?.school?.ask(said);
+  if (schooled) return schooled;
   const errand = window.dev?.errands?.ask(said);
   if (errand) return errand;
   // (1.17.0) "guardé el pasaporte en el cajón", "¿dónde dejé el pasaporte?": where things are (place.js), before her memory's "recuerda que…" (memory.js)

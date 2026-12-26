@@ -269,7 +269,7 @@ export function sharing() {
       id: window.host.lookPut(got.image),
       persona: chat.lookPersona(),
       history: chat.history.slice(-12, -1),
-      prompt: `${text || '(no message, just this)'}\n\n(Note for you, never repeat it: the user just shared ${what} with you from another app, like sending it to a friend. React to what's in it as yourself, in a few sentences: what it is, what you think, a joke if it fits; if they asked something about it, answer that. ${chat.languageNote()})${ear}`,
+      prompt: `${text || '(no message, just this)'}\n\n(Note for you, never repeat it: the user just shared ${what} with you from another app, like sending it to a friend. React to what's in it as yourself, in a few sentences: what it is, what you think, a joke if it fits; if they asked something about it, answer that. ${chat.languageNote()})${dev.school?.tutor?.(text, { image: true }) ? ` (Note for you, never repeat it, it replaces the instruction to just react: ${dev.school.tutor(text, { image: true })})` : ''}${ear}`,
     });
     if (chat.turn !== id) return;
     chat.turn = 0;

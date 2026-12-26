@@ -16,6 +16,7 @@ import { BRIEF_ASK, briefLine } from './briefing.js'; // (1.17.0) «mi resumen d
 import { parse as parseAgenda } from './calendar-core.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana»: tu agenda (calendar.js)
 import { ERRAND_ASK } from './errand-core.js'; // (1.18) «prepárame para mañana»: a whole errand (errand.js)
 import { PRACTICE_ASK } from './practice-core.js'; // (1.18) «practiquemos inglés»: a practice session (practice.js)
+import { SCHOOL_ASK } from './school-core.js'; // (1.18) tarjetas, ensayos, entrevista, proyectos (school.js)
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
 import { parseCall, decide } from './call-core.js';
@@ -407,7 +408,7 @@ const LOCALES = { es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU
 // Russian). \b doesn't see Cyrillic or accents: (?![\p{L}]) does
 const TIME_ASK = /qu[eé] hora|la hora|what time|the time|quelle heure|que horas|котор(?:ый|ого) час|сколько времени|mấy giờ|giờ là|何時|wie spät|wie viel uhr|che ore|che ora/iu;
 const DATE_ASK = /qu[eé] d[ií]a|qu[eé] fecha|la fecha|what day|the date|what's the date|quel jour|quelle date|que dia|qual (?:é )?a data|какое (?:сегодня )?число|какой (?:сегодня )?день|ngày mấy|hôm nay là ngày|何日|何曜日|welcher tag|welches datum|der wievielte|che giorno|che data/iu;
-const TORCH = /linterna|l[aá]mpara|flash|torch|flashlight|lampe|torche|lanterna|фонар|đèn pin|ライト|懐中電灯|taschenlampe|torcia/iu;
+const TORCH = /linterna|l[aá]mpara|flash(?!\s?cards?)|torch|flashlight|lampe|torche|lanterna|фонар|đèn pin|ライト|懐中電灯|taschenlampe|torcia/iu;
 const OFF = /apaga|desactiva|quita|turn off|switch off|\boff\b|[ée]teins|d[ée]sactive|desliga|выключи|погаси|tắt|消して|オフ|(?<![\p{L}])aus(?:schalten|machen)?(?![\p{L}])|spegni/iu;
 const ON = /enciende|prende|activa|pon|turn on|switch on|\bon\b|allume|active|liga|acende|включи|bật|つけて|オン|(?<![\p{L}])an(?:schalten|machen)?(?![\p{L}])|(?<![\p{L}])ein(?:schalten)?(?![\p{L}])|accendi/iu;
 const HIDE_ASK = /^(?:esc[oó]ndete|vete|desaparece|ocúltate|ocultate|hide|go away|get lost|cache-toi|va-t[’']en|dispara[iî]s|(?:se )?esconde|some daqui|спрячься|уйди|исчезни|trốn đi|biến đi|隠れて|消えて|versteck dich|geh weg|verschwinde|nasconditi|vattene|sparisci)(?![\p{L}])/iu;
@@ -704,6 +705,7 @@ function pickHeard(heard) {
       if (t.split(/\s+/).length <= 12 && parseAgenda(t)) return 3; // (1.17.0) tu agenda («ponme dentista el jueves a las 5», «qué tengo mañana»): calendar-core.js
       if (t.split(/\s+/).length <= 12 && ERRAND_ASK.test(t)) return 3; // (1.18) «prepárame para mañana»: errand-core.js
       if (t.split(/\s+/).length <= 14 && PRACTICE_ASK.test(t)) return 3; // (1.18) «practiquemos inglés»: practice-core.js
+      if (t.split(/\s+/).length <= 16 && SCHOOL_ASK.test(t) && window.dev?.school?.wants?.(t)) return 3; // (1.18) tarjetas, ensayos, entrevista, proyectos: school-core.js
       return repair(t).verb ? 1 : 0;
     } catch { return 0; }
   };
@@ -795,6 +797,9 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   // (1.18) «practiquemos inglés»: while a practice session runs, what you say is hers (practice.js; quiet: shown here, said there)
   const prac = await dev.practice?.heard?.(text, lang);
   if (prac) { if (prac.line && !dev.chat?.open) dev.panel?.say({ kind: 'info', face: prac.face || 'smug', line: prac.line, quote: '', hold: Math.max(5000, prac.line.length * 55) }); return; }
+  // (1.18) tarjetas, ensayo o entrevista en curso: lo que dices es suyo (school.js; quiet)
+  const schooling = await dev.school?.heard?.(text, lang);
+  if (schooling) { if (schooling.line && !dev.chat?.open) dev.panel?.say({ kind: 'info', face: schooling.face || 'smug', line: schooling.line, quote: '', hold: Math.max(5000, schooling.line.length * 55) }); return; }
   const held = lockedLine(); // (1.17) the app is locked: no expenses, memory, notices, messages, calls, clipboard, screen or AI until it's opened
   const dozing = Boolean(capri.dormant);
   capri.wake?.();
