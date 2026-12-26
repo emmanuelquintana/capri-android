@@ -1401,6 +1401,8 @@
     <string name="car_now">Testar agora</string>
     <string name="car_now_stop">Parar o teste</string>
     <string name="car_now_how">Liga o modo carro na hora, para testar sem estar no carro. Toque no botão de novo para desligar.</string>
+    <string name="anywhere_title">Responder falando</string>
+    <string name="anywhere_how">A Capri lê as mensagens que chegam e você responde falando, a qualquer hora, não só no carro. Ela sempre repete sua resposta e pergunta antes de enviar: nada sai sem o seu sim. Precisa do acesso às notificações acima. Vem desligado.</string>
     <string name="missed_title">O que perdi?</string>
     <string name="missed_how">A Capri guarda os avisos que chegam (só na memória, nunca no disco, nunca os de bancos) para você dizer «o que perdi?» ou ouvir um resumo ao sair de um jogo, da prova ou do sono. Ela escreve no seu celular e diz quais importam. Precisa do acesso às notificações.</string>
     <string name="missed_ai">Deixar uma IA redigir</string>

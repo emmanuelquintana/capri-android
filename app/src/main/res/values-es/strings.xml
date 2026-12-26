@@ -1411,6 +1411,8 @@
     <string name="car_now">Probar ahora</string>
     <string name="car_now_stop">Dejar de probar</string>
     <string name="car_now_how">Activa el modo coche al momento, para probarlo sin estar en el coche. Vuelve a tocar el botón para apagarlo.</string>
+    <string name="anywhere_title">Contestar hablando</string>
+    <string name="anywhere_how">Capri te lee los mensajes que llegan y los contestas hablando, en cualquier momento y no solo en el coche. Siempre repite tu respuesta y pregunta antes de enviar: nada sale sin tu sí. Necesita el acceso a notificaciones de arriba. Viene apagado.</string>
     <string name="missed_title">¿Qué me perdí?</string>
     <string name="missed_how">Capri guarda los avisos que llegan (solo en memoria, nunca en disco, nunca los de bancos) para que digas «¿qué me perdí?» o te ofrezca un resumen al salir de un juego, del examen o de dormir. Lo redacta en tu teléfono y te dice cuáles importan. Necesita el acceso a notificaciones.</string>
     <string name="missed_ai">Que una IA lo redacte</string>

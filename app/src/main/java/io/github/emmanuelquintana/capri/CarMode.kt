@@ -14,6 +14,12 @@ internal object CarModeRules {
     const val CATEGORY_MESSAGE = "msg"
     const val TWO_HOURS_MS = 2L * 60 * 60 * 1000
 
+    /**
+     * Messages are read aloud and answered by voice when car mode is on, or when «Contestar hablando» (anywhere) is on. The second
+     * is off by default and needs no Bluetooth.
+     */
+    fun readsMessages(carActive: Boolean, anywhere: Boolean): Boolean = carActive || anywhere
+
     /** Car mode is on when it is enabled and one of the chosen devices is connected now. No devices chosen: never by itself. */
     fun shouldStart(enabled: Boolean, selected: Set<String>, connectedKeys: Set<String>): Boolean =
         enabled && selected.isNotEmpty() && selected.any { it in connectedKeys }
@@ -89,6 +95,18 @@ internal object CarMode {
 
     fun setFull(ctx: Context, on: Boolean) {
         prefs(ctx).edit().putBoolean("full", on).apply()
+    }
+
+    /** «Contestar hablando» (1.18): read new messages and answer by voice at any time, not only in the car. Off by default. */
+    fun anywhere(ctx: Context): Boolean = prefs(ctx).getBoolean("anywhere", false)
+
+    fun setAnywhere(ctx: Context, on: Boolean) {
+        prefs(ctx).edit().putBoolean("anywhere", on).apply()
+        if (!on) {
+            // nothing kept for the car stays when the switch goes off outside the car
+            if (!active) clearInbox()
+            release(ctx)
+        }
     }
 
     fun setManual(ctx: Context, on: Boolean) {
@@ -174,6 +192,7 @@ internal object CarMode {
             .put("manual", manualOn)
             .put("device", connected.firstOrNull { it.first in selected }?.second.orEmpty())
             .put("full", full(app))
+            .put("anywhere", anywhere(app))
             .put("selected", JSONArray(selected.sorted()))
             .put("connected", pairs(connected))
             .put("seen", pairs(BluetoothWatch.seen(app)))

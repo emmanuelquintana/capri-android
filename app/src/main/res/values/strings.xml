@@ -1412,6 +1412,8 @@
     <string name="car_now">Try it now</string>
     <string name="car_now_stop">Stop trying</string>
     <string name="car_now_how">Turns car mode on right away, so you can try it without the car. Press the button again to turn it off.</string>
+    <string name="anywhere_title">Answer by voice</string>
+    <string name="anywhere_how">Capri reads the messages that arrive and you answer out loud, any time, not only in the car. She always repeats your reply and asks before sending: nothing goes out without your yes. Needs the notification access above. Off by default.</string>
     <string name="missed_title">What did I miss?</string>
     <string name="missed_how">Capri keeps the notices that arrive (only in memory, never on disk, never from banks) so you can say “what did I miss?” or hear a summary when you leave a game, the exam or sleep. She writes it on your phone and tells you which ones matter. Needs notification access.</string>
     <string name="missed_ai">Let an AI write it</string>

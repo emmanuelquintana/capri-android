@@ -1386,6 +1386,8 @@
     <string name="car_now">今すぐ試す</string>
     <string name="car_now_stop">試すのをやめる</string>
     <string name="car_now_how">車がなくても試せるよう、すぐに車モードをオンにします。もう一度押すとオフになります。</string>
+    <string name="anywhere_title">声で返信</string>
+    <string name="anywhere_how">届いたメッセージをCapriが読み上げて、車の中だけでなくいつでも声で返信できるよ。返信は必ず復唱して、送る前に確認するから、「はい」と言わない限り何も送らない。上の通知アクセスが必要。初期設定はオフ。</string>
     <string name="missed_title">何を見逃した？</string>
     <string name="missed_how">Capriは届いた通知を（メモリ内のみ、ディスクには保存せず、銀行のものは除いて）覚えておき、「何を見逃した？」と聞くと、またはゲーム・試験・睡眠のあとに要約を教えるよ。要約は端末内で作り、大事なものを伝えるよ。通知へのアクセスが必要。</string>
     <string name="missed_ai">AIに要約させる</string>
