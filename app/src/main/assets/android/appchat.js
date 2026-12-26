@@ -122,6 +122,11 @@ export function appChat({ lang }) {
       const taken = await Promise.resolve(dev?.share?.scam(text, id)).catch(() => false);
       if (taken) return;
     }
+    // (1.18) «cocinemos tacos», «¿qué cocino?», a recipe or its link while she waits for it, «siguiente» while she cooks (cook.js)
+    if (!attach && dev?.cook?.wants?.(text)) {
+      const cooked = await Promise.resolve(dev.cook.fromChat(text)).catch(() => null);
+      if (cooked?.line) return reply(cooked.line, cooked.face || 'smug', true);
+    }
     if (!attach && wantsLink(text) && !videoLink(text)) {
       const taken = await Promise.resolve(dev?.share?.link(text, id)).catch(() => false);
       if (taken) return;

@@ -91,6 +91,7 @@ class PageActivity : Activity() {
         }
         web = view
         setContentView(Hud.clearOfBars(this, view))
+        if (page == "cook") window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) // (1.18) the kitchen page: the screen stays on while you cook
         view.loadUrl("https://$HOST/android/$page.html")
         if (page == "recap") Recap.markSeen(this) // (1.16.0) the campanita's card goes away once you've opened it
     }
@@ -574,7 +575,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "automations", "places", "habits", "moments", "lists", "bills", "calendar", "widgets", "meetings", "room", "care", "journal", "mood", "breathe", "stories")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "automations", "places", "habits", "moments", "lists", "bills", "calendar", "widgets", "meetings", "room", "care", "journal", "mood", "breathe", "stories", "cook")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null
