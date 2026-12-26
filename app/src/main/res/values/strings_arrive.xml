@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_title">Arrived safe</string>
+    <string name="arrive_how">When you get back to your home Wi-Fi after being away, Capri asks whether to tell someone you arrived. It uses no location and no new permission, and she never sends anything without your yes. Connect to your home Wi-Fi and tap «Save this Wi-Fi as home».</string>
+    <string name="arrive_home_saved">Home Wi-Fi: saved</string>
+    <string name="arrive_home_none">Home Wi-Fi: not saved yet</string>
+    <string name="arrive_who_none">nobody yet</string>
+    <string name="arrive_who_is">Tell: %1$s</string>
+    <string name="arrive_save_home">Save this Wi-Fi as home</string>
+    <string name="arrive_saved">Saved. I will notice when you get back to this Wi-Fi.</string>
+    <string name="arrive_no_wifi">I could not tell this network apart. Connect to your home Wi-Fi first.</string>
+    <string name="arrive_pick_who">Who should I tell?</string>
+    <string name="arrive_who_hint">Name in your contacts, like Mom</string>
+    <string name="arrive_forget">Forget home Wi-Fi</string>
+</resources>
