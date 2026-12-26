@@ -2,6 +2,12 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.17.2
+
+- **🛠 Erreurs corrigées**
+- **Télécharger sa voix fonctionne :** pour certaines personnes, le téléchargement de ses phrases enregistrées se terminait par « fail requirements » et elles ne s’installaient pas. Maintenant elles s’installent toutes.
+- **Plus de fausses erreurs :** si tu as déjà la voix la plus récente, l’avis de téléchargement ne dit plus « Échec ». Et le texte « Télécharger sa voix » n’affiche plus un ancien nombre de phrases.
+
 ## 1.17.1
 
 - **🛠 Bugs corrigés**

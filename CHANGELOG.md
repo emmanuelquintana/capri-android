@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.17.2
+
+- **🛠️ Errores corregidos**
+- **Bajar su voz ya funciona:** a algunas personas la descarga de sus frases grabadas terminaba en «fail requirements» y no se instalaban. Ahora se instalan todas.
+- **Sin falsos errores:** si ya tienes la voz más reciente, el aviso de descarga ya no dice «No se pudo». Y el texto de «Bajar su voz» ya no cuenta un número viejo de frases.
+
 ## 1.17.1
 
 - **🛠️ Errores corregidos**
