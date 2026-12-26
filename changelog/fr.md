@@ -23,6 +23,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Suivre mes colis :** Capri lit les avis de tes envois, ne garde sur le téléphone qu’une liste d’états et répond à « quels colis j’attends ? » ou « quelque chose arrive aujourd’hui ? ». À activer dans Réglages › Notifications.
 - **Regarder ensemble :** pendant que tu regardes une vidéo avec elle, Capri entend aussi ce qui se dit et réagit. Choisis à quelle fréquence elle commente (« commente plus souvent », « tais-toi un moment »).
 - **S’entraîner aux langues :** dis « pratiquons l’anglais » et vous parlez à voix haute à ton niveau ; elle corrige une chose par tour, calmement, et retient tes points faibles pour y revenir.
+- **Sa chambre, la météo et ce qui s’ouvre avec le temps :** Capri a sa propre chambre (Mon Capri › Sa chambre, ou dis « montre-moi ta chambre ») : décore-la avec des affiches, tapis, lampes, étagères et vues de fenêtre, et regarde-la faire ce qui convient à l’heure (dormir la nuit, saluer le matin). De nouvelles choses s’ouvrent avec les jours ensemble et elle te prévient ; ce que tu avais n’est jamais bloqué. Si tu l’actives, elle regarde la météo de ta ville : la fenêtre l’affiche et elle met un manteau s’il fait froid ou pleut, puis remet ses vêtements. Désactivé au départ, seul le nom de ta ville sort.
 
 ## 1.17.1
 

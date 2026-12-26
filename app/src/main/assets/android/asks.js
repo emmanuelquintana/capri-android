@@ -271,6 +271,11 @@ function extraAskInner(text, lang) {
     const moment = window.dev?.moments?.ask(said);
     if (moment) return moment;
   }
+  // (1.18) «muéstrame tu cuarto», «¿qué me falta por desbloquear?», «vístete según el clima» (room.js)
+  if (words <= 18) {
+    const roomAsk = window.dev?.room?.ask(said);
+    if (roomAsk) return roomAsk;
+  }
   // (1.10.0) "Capri, divídete" / "júntense": two of her, or one again (twin.js)
   const twin = window.dev?.twin;
   if (twin && words <= 8 && SPLIT_ASK.test(said)) {
