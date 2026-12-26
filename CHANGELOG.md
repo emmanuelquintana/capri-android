@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.18.0
 
 - **✨ Novedades**
+- **Estudiar y preparar trabajos:** «hazme tarjetas de mis apuntes» y las repasas por voz (vuelven más tarde las que fallas), «sé mi tutora» te guía paso a paso sin darte la respuesta (también con la foto del ejercicio), «ensayemos mi exposición» te dice tiempo, ritmo y muletillas, «hazme una entrevista de práctica» y «divide mi proyecto para el 20 de enero» arma pasos con fecha que van a tu agenda solo si dices que sí. Todo queda en tu teléfono; está en la pestaña Tú › Escuela.
 - **Momentos especiales:** dile a Capri «apunta una fecha especial: el cumpleaños de mamá es el 3 de mayo» y la celebra contigo ese día. Tu aniversario con ella también se celebra (a los 7, 30 y 100 días, y cada año), y «guarda este momento: aprobé el examen» llena tu álbum de recuerdos. Di «mi álbum» para verlo. Todo se queda en tu teléfono.
 - **Sin internet, sin sustos:** si te quedas sin conexión, Capri te dice qué no puede hacer en ese momento y qué sí (recordatorios, listas, gastos, agenda, hábitos, hablar con ella). Pregúntale «¿qué puedes hacer sin internet?».
 - **Reporte con un toque:** si Capri falla o se cierra sola, aparece un botón para avisarnos. Ves exactamente qué se manda y solo se envía si tocas «Enviar»; nunca tus conversaciones. También está en Ajustes.

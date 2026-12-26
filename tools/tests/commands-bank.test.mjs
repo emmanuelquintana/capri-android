@@ -37,6 +37,11 @@ const BANK = [
   ['es', 'sube más el volumen', 'media:volup'], ['es', 'bájale a la música', 'media:voldown'], ['es', 'baja más el volumen', 'media:voldown'], ['es', 'cambia de canción', 'media:next'],
   ['es', 'otra canción', 'media:next'], ['es', 'regresa la canción', 'media:previous'], ['es', 'quita el sonido', 'media:mute'], ['es', 'pon un cronómetro de tres minutos', 'clock'],
   ['en', 'whats the whether', 'weather'],
+  // ---- estudiar y preparar trabajos (1.18)
+  ['es', 'hazme tarjetas de mis apuntes', 'school'], ['es', 'repasa mis tarjetas', 'school'], ['es', 'ensayemos mi exposición', 'school'], ['es', 'hazme una entrevista de práctica', 'school'], ['es', 'divide mi proyecto de historia para el viernes', 'school'], ['es', 'ayúdame con mi tarea paso a paso', 'school'],
+  ['en', 'review my flashcards', 'school'], ['en', 'rehearse my presentation', 'school'], ['en', 'practice interview for a nurse', 'school'], ['en', 'break down my thesis project for friday', 'school'],
+  ['fr', 'fais des fiches de mes notes', 'school'], ['de', 'erstelle karteikarten aus meinen notizen', 'school'], ['pt', 'ensaiar minha apresentação', 'school'],
+  ['es', 'paga con tarjeta de crédito', 'ai'], ['es', 'toca la canción del proyecto', 'play'],
   // ---- English
   ['en', 'play dulce soledad', 'play'], ['en', 'play some bad bunny', 'play'], ['en', 'plei bad bunny', 'play'], ['en', 'can you play hotel california', 'play'], ['en', 'put on some queen', 'play'], ['en', 'so play shape of you', 'play'],
   ['en', 'pause the music', 'media:pause'], ['en', 'pause', 'media:pause'], ['en', 'next song', 'media:next'], ['en', 'skip', 'media:next'], ['en', 'previous song', 'media:previous'], ['en', 'resume', 'media:play'],
