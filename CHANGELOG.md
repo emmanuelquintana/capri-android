@@ -17,6 +17,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Automatizaciones con tu voz:** di «cuando conecte los audífonos, pon mi música» o «cuando cargue de noche, activa no molestar». Las ves, pausas y borras en Mi Capri › Automatizaciones. Lo que envía, llama o paga siempre te pide un «sí».
 - **Notas de clases y reuniones:** di «toma notas de la clase» y Capri graba con un aviso visible, transcribe en tu aparato, no guarda el audio y al terminar te da el resumen, las decisiones y los pendientes.
 - **Encargos completos:** di «prepárame para mañana» y Capri revisa tu agenda, el clima, tus pagos y tus alarmas, te propone un plan y solo lo hace cuando le dices «sí».
+- **Personas importantes:** di «avísame solo si escribe mi mamá» y Capri solo te avisa de los mensajes de quien elijas; lo demás lo guarda en la memoria del teléfono y lo oyes con «qué me perdí». Se cambia en Ajustes › Notificaciones.
 
 ## 1.17.1
 

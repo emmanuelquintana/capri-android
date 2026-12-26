@@ -3370,6 +3370,46 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.missed_ai_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { NoticePolicy(this@MainActivity).missedAi }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).missedAi = it }, ui.block(6))
+            // (1.18, «Personas importantes») with it on she announces only the messages of the people you choose; the others are held
+            // for «qué me perdí». Off unless you choose; needs the notification access above.
+            addView(ui.text(getString(R.string.vip_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.vip_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val vipHint = ui.text(getString(R.string.vip_needs_access), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+            addView(vipHint, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { ImportantPeople.on(this@MainActivity) }, { a, b -> a == b }) {
+                ImportantPeople.setOn(this@MainActivity, it)
+                if (!it) {
+                    ImportantPeople.clearHeld()
+                    if (!NoticePolicy(this@MainActivity).missed) CapriNotifications.instance?.clearMissed()
+                }
+            }, ui.block(6))
+            val vipPeople = ui.text("", 13f, Hud.PAPER, ui.mono)
+            addView(vipPeople, ui.block(6))
+            fun vipShow() {
+                val names = ImportantPeople.names(this@MainActivity)
+                vipPeople.text = getString(R.string.vip_people, if (names.isEmpty()) getString(R.string.vip_none) else names.joinToString(", "))
+            }
+            vipShow()
+            val vipEdit = ui.button(getString(R.string.vip_edit), Ui.Kind.LINE) {}
+            vipEdit.setOnClickListener {
+                val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+                val field = ui.field(getString(R.string.vip_hint))
+                field.setText(ImportantPeople.names(this@MainActivity).joinToString(", "))
+                box.addView(field, ui.block(8))
+                android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.vip_edit).setView(box)
+                    .setPositiveButton(android.R.string.ok) { _, _ ->
+                        ImportantPeople.setNames(this@MainActivity, field.text.toString().split(','))
+                        vipShow()
+                    }
+                    .setNegativeButton(android.R.string.cancel, null).show()
+            }
+            addView(vipEdit, ui.block(6))
+            val vipGate = {
+                vipHint.visibility = if (CapriNotifications.allowed(this@MainActivity)) View.GONE else View.VISIBLE
+            }
+            vipGate()
+            choices.add(vipGate)
         }, ui.block(16))
 
         // peeking in your notification panel (1.9.0, PeekService.kt): only with Android's Accessibility,

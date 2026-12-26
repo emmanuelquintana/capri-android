@@ -1405,6 +1405,14 @@
     <string name="missed_how">A Capri guarda os avisos que chegam (só na memória, nunca no disco, nunca os de bancos) para você dizer «o que perdi?» ou ouvir um resumo ao sair de um jogo, da prova ou do sono. Ela escreve no seu celular e diz quais importam. Precisa do acesso às notificações.</string>
     <string name="missed_ai">Deixar uma IA redigir</string>
     <string name="missed_ai_how">Só se você ativar, uma cópia limpa (app, quem escreve e um texto curto sem números longos) vai para a IA que você já usa. Desligado: nada sai do seu celular.</string>
+    <string name="vip_title">Pessoas importantes</string>
+    <string name="vip_how">Com isto ligado, a Capri só avisa sobre as mensagens das pessoas que você escolher. As dos outros ficam guardadas só na memória, nunca no disco, nunca as de bancos, e você as ouve com «o que perdi?». Ela nunca lê o texto da mensagem, a não ser que você escolha. Precisa do acesso às notificações.</string>
+    <string name="vip_people">Pessoas: %1$s</string>
+    <string name="vip_none">ninguém ainda</string>
+    <string name="vip_edit">Escolher pessoas</string>
+    <string name="vip_hint">Mãe, Juan, Ana</string>
+    <string name="vip_needs_access">Isto precisa do acesso às notificações acima.</string>
+    <string name="notice_vip">%1$s escreveu para você pelo %2$s.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Link com seu PC</string>
     <string name="link_got_file">%1$s te mandou um arquivo</string>

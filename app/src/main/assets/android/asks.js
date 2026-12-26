@@ -308,6 +308,11 @@ function extraAskInner(text, lang) {
     const missed = window.dev?.missed?.ask(said);
     if (missed) return missed;
   }
+  // (1.18) "avísame solo si escribe mi mamá", "quiénes son mis personas importantes": the people whose messages she announces (vip.js; the caller waits for `later`)
+  if (words <= 16) {
+    const vip = window.dev?.vip?.ask(said);
+    if (vip) return vip;
+  }
   // (1.17.0) "contesta ese correo", "responde al correo de Ana que sí": she drafts it and leaves it in your mail app (mail-reply.js; the caller waits for `later`)
   if (words <= 14) {
     const mailAsk = window.dev?.mailReply?.ask(said);

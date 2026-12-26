@@ -16,6 +16,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Automações com a sua voz:** diga «quando eu conectar os fones, toque minha música» ou «quando eu carregar à noite, ative não perturbe». Você as vê, pausa e apaga em Minha Capri › Automações. O que envia, liga ou paga sempre pede um «sim».
 - **Anotações de aulas e reuniões:** diga «anota a aula» e a Capri grava com um aviso visível, transcreve no seu aparelho, nunca guarda o áudio e, ao terminar, entrega o resumo, as decisões e as pendências.
 - **Tarefas completas:** diga «me prepare para amanhã» e a Capri confere sua agenda, o clima, seus pagamentos e seus alarmes, propõe um plano e só o faz quando você disser «sim».
+- **Pessoas importantes:** diga «só me avise se minha mãe escrever» e a Capri só avisa das mensagens de quem você escolher; o resto fica na memória do celular e você ouve com «o que perdi». Ajuste em Ajustes › Notificações.
 
 ## 1.17.1
 

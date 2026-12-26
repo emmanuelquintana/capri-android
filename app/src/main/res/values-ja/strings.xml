@@ -1390,6 +1390,14 @@
     <string name="missed_how">Capriは届いた通知を（メモリ内のみ、ディスクには保存せず、銀行のものは除いて）覚えておき、「何を見逃した？」と聞くと、またはゲーム・試験・睡眠のあとに要約を教えるよ。要約は端末内で作り、大事なものを伝えるよ。通知へのアクセスが必要。</string>
     <string name="missed_ai">AIに要約させる</string>
     <string name="missed_ai_how">オンにした場合のみ、整えたコピー（アプリ、送信者、長い数字を除いた短い本文）をいつものAIに送るよ。オフなら何も端末の外に出ない。</string>
+    <string name="vip_title">大事な人</string>
+    <string name="vip_how">オンにすると、Capriは選んだ人からのメッセージだけを知らせるよ。ほかの人のメッセージはメモリにだけ残し、ディスクには保存せず、銀行のものも除くよ。「何を見逃した？」と言えば聞けるよ。あなたが選んだ場合を除き、本文は読まないよ。通知へのアクセスが必要。</string>
+    <string name="vip_people">人: %1$s</string>
+    <string name="vip_none">まだいないよ</string>
+    <string name="vip_edit">人を選ぶ</string>
+    <string name="vip_hint">お母さん、フアン、アナ</string>
+    <string name="vip_needs_access">これには上の通知へのアクセスが必要だよ。</string>
+    <string name="notice_vip">%1$sから%2$sでメッセージが来たよ。</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">PCとのリンク</string>
     <string name="link_got_file">%1$sからファイルが届いたよ</string>

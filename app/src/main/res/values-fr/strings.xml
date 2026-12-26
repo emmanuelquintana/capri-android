@@ -1405,6 +1405,14 @@
     <string name="missed_how">Capri garde les notifications reçues (en mémoire seulement, jamais sur disque, jamais celles des banques) pour que tu dises « qu’ai-je raté ? » ou entendes un résumé en quittant un jeu, l’examen ou le sommeil. Elle le rédige sur ton téléphone et dit lesquelles comptent. Nécessite l’accès aux notifications.</string>
     <string name="missed_ai">Laisser une IA le rédiger</string>
     <string name="missed_ai_how">Seulement si tu l’actives, une copie nettoyée (appli, expéditeur et court texte sans longs nombres) part vers l’IA que tu utilises déjà. Désactivé : rien ne quitte ton téléphone.</string>
+    <string name="vip_title">Personnes importantes</string>
+    <string name="vip_how">Quand c’est activé, Capri ne t’avertit que des messages des personnes que tu choisis. Ceux des autres ne sont gardés qu’en mémoire, jamais sur disque, jamais ceux des banques, et tu les entends avec « qu’ai-je raté ? ». Elle ne lit jamais le texte du message sauf si tu le choisis. Nécessite l’accès aux notifications.</string>
+    <string name="vip_people">Personnes : %1$s</string>
+    <string name="vip_none">personne pour l’instant</string>
+    <string name="vip_edit">Choisir les personnes</string>
+    <string name="vip_hint">Maman, Juan, Ana</string>
+    <string name="vip_needs_access">Ceci nécessite l’accès aux notifications ci-dessus.</string>
+    <string name="notice_vip">%1$s t’a écrit sur %2$s.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Lien avec ton PC</string>
     <string name="link_got_file">%1$s t’a envoyé un fichier</string>

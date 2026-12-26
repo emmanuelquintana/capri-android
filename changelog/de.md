@@ -16,6 +16,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Automatisierungen per Stimme:** Sag „wenn ich die Kopfhörer anschließe, spiel meine Musik“ oder „wenn ich nachts lade, schalte Nicht stören ein“. Du siehst, pausierst und löschst sie unter Mein Capri › Automatisierungen. Was sendet, anruft oder bezahlt, fragt immer nach einem „ja“.
 - **Notizen für Unterricht und Meetings:** Sag „mach Notizen vom Unterricht“ und Capri nimmt mit sichtbarem Hinweis auf, transkribiert auf deinem Gerät, speichert das Audio nie und gibt dir am Ende Zusammenfassung, Entscheidungen und Aufgaben.
 - **Komplette Aufträge:** Sag „bereite mich auf morgen vor“ und Capri prüft Kalender, Wetter, Zahlungen und Wecker, schlägt dir einen Plan vor und führt ihn nur aus, wenn du „ja“ sagst.
+- **Wichtige Personen:** Sag „sag mir nur Bescheid, wenn Mama schreibt“ und Capri meldet nur Nachrichten der Personen, die du wählst; der Rest bleibt im Speicher des Handys und du hörst ihn mit „was habe ich verpasst“. Einstellbar unter Einstellungen › Benachrichtigungen.
 
 ## 1.17.1
 

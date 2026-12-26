@@ -16,6 +16,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Automazioni con la voce:** di’ «quando collego le cuffie, metti la mia musica» o «quando carico di notte, attiva non disturbare». Le vedi, metti in pausa ed elimini in Il mio Capri › Automazioni. Ciò che invia, chiama o paga chiede sempre un «sì».
 - **Appunti di lezioni e riunioni:** di’ «prendi appunti della lezione» e Capri registra con un avviso visibile, trascrive sul tuo dispositivo, non conserva mai l’audio e alla fine ti dà il riassunto, le decisioni e le cose da fare.
 - **Incarichi completi:** di’ «preparami per domani» e Capri controlla agenda, meteo, pagamenti e sveglie, ti propone un piano e lo esegue solo quando dici «sì».
+- **Persone importanti:** di’ «avvisami solo se scrive mia madre» e Capri ti avvisa solo dei messaggi delle persone che scegli; il resto resta nella memoria del telefono e lo senti con «cosa mi sono perso». Si cambia in Impostazioni › Notifiche.
 
 ## 1.17.1
 

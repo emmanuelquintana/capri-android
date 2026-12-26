@@ -1394,6 +1394,14 @@
     <string name="missed_how">Capri behält eingehende Meldungen (nur im Speicher, nie auf dem Datenträger, nie von Banken), damit du „Was habe ich verpasst?“ sagen kannst oder nach einem Spiel, der Prüfung oder dem Schlaf eine Zusammenfassung bekommst. Sie entsteht auf deinem Handy und sagt, welche wichtig sind. Braucht Zugriff auf Benachrichtigungen.</string>
     <string name="missed_ai">Eine KI formulieren lassen</string>
     <string name="missed_ai_how">Nur wenn du das einschaltest, geht eine bereinigte Kopie (App, Absender und kurzer Text ohne lange Zahlen) an die KI, die du schon nutzt. Aus: nichts verlässt dein Handy.</string>
+    <string name="vip_title">Wichtige Personen</string>
+    <string name="vip_how">Wenn das an ist, sagt Capri dir nur etwas zu Nachrichten von den Personen, die du auswählst. Die Nachrichten der anderen bleiben nur im Speicher, nie auf dem Datenträger, nie von Banken, und du hörst sie mit „Was habe ich verpasst?“. Den Nachrichtentext liest sie nie, außer du wählst das. Braucht Zugriff auf Benachrichtigungen.</string>
+    <string name="vip_people">Personen: %1$s</string>
+    <string name="vip_none">noch niemand</string>
+    <string name="vip_edit">Personen wählen</string>
+    <string name="vip_hint">Mama, Juan, Ana</string>
+    <string name="vip_needs_access">Dafür brauchst du den Zugriff auf Benachrichtigungen oben.</string>
+    <string name="notice_vip">%1$s hat dir über %2$s geschrieben.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Verbindung zum PC</string>
     <string name="link_got_file">%1$s hat dir eine Datei geschickt</string>
