@@ -706,7 +706,7 @@
     <string name="cv_neural_download_profile">Scarica i profili</string>
     <string name="cv_get_title">La sua voce</string>
     <string name="cv_get">Scarica la sua voce (8 MB)</string>
-    <string name="cv_get_how">Le sue 202 frasi registrate (spagnolo e inglese) e il suo profilo vocale, dal canale di Capri su GitHub, verificati byte per byte. Facoltativo: senza, parla con la voce del telefono. Per le sue nuove risposte con la sua voce, aggiungi uno dei suoi motori qui sotto.</string>
+    <string name="cv_get_how">Le sue frasi registrate (spagnolo e inglese) e il suo profilo vocale, dal canale di Capri su GitHub, verificati byte per byte. Facoltativo: senza, parla con la voce del telefono. Per le sue nuove risposte con la sua voce, aggiungi uno dei suoi motori qui sotto.</string>
     <string name="cv_get_state">Frasi: %1$d di %2$d lingue · profilo: %3$s · motore per le nuove risposte: %4$s</string>
     <string name="cv_get_yes">sì</string>
     <string name="cv_get_no">no</string>
