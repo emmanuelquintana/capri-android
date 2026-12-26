@@ -23,6 +23,8 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Meine Pakete verfolgen:** Capri liest deine Versandbenachrichtigungen, speichert auf dem Handy nur eine Statusliste und antwortet auf „welche Pakete kommen?“ oder „kommt heute etwas an?“. Einschalten unter Einstellungen › Benachrichtigungen.
 - **Zusammen schauen:** Während du mit ihr ein Video schaust, hört Capri auch, was gesagt wird, und reagiert. Wähle, wie oft sie kommentiert („kommentiere öfter“, „sei kurz still“).
 - **Sprachen üben:** Sag „lass uns Englisch üben“ und ihr sprecht auf dem gewählten Niveau; sie korrigiert pro Runde nur eine Sache, ruhig, und merkt sich deine Schwächen, um darauf zurückzukommen.
+- **Entdecke Capri:** Jede Woche zeigt dir Capri auf der Startseite eine Sache, die sie kann und die du noch nicht probiert hast, mit einer Taste zum Öffnen. Ohne Benachrichtigungen: Du entscheidest, ob du es probierst oder „Nutze ich schon“ tippst.
+- **Einfacher Modus:** größere Schrift und nur die Tasten, die du brauchst (Mit Capri sprechen, Hilfe und Einstellungen). In den Einstellungen einschalten; wenn du ihn ausschaltest, ist alles wieder da.
 
 ## 1.17.1
 

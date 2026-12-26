@@ -23,6 +23,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Acompanhar meus pacotes:** a Capri lê os avisos das suas entregas, guarda no celular só uma lista de status e responde «quais pacotes estão chegando?» ou «chega algo hoje?». Ative em Ajustes › Notificações.
 - **Assistir juntos:** enquanto você assiste a um vídeo com ela, a Capri também ouve o que é dito e reage. Escolha a frequência dos comentários («comenta mais seguido», «fica quieta um tempo»).
 - **Praticar idiomas:** diga «vamos praticar inglês» e vocês conversam por voz no nível que você escolher; ela corrige uma coisa por vez, com calma, e lembra onde você erra para retomar.
+- **Descubra a Capri:** toda semana, no Início, a Capri mostra uma coisa que ela sabe fazer e que você ainda não experimentou, com um botão para abrir. Sem avisos nem notificações: você decide se experimenta ou toca em “Eu já uso”.
+- **Modo fácil:** letras maiores e só os botões de que você precisa (Falar com a Capri, Ajuda e Ajustes). Liga-se em Ajustes e tudo continua lá quando você desliga.
 
 ## 1.17.1
 

@@ -23,6 +23,8 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Theo dõi bưu kiện:** Capri đọc các thông báo vận chuyển, chỉ lưu trên điện thoại một danh sách trạng thái và trả lời «bưu kiện nào sắp đến?» hoặc «hôm nay có gì đến không?». Bật trong Cài đặt › Thông báo.
 - **Xem cùng nhau:** khi bạn xem video cùng cô ấy, Capri cũng nghe những gì được nói và phản ứng. Chọn mức độ bình luận («bình luận thường xuyên hơn», «im lặng một lúc»).
 - **Luyện ngoại ngữ:** hãy nói «mình luyện tiếng Anh nhé» và hai bạn trò chuyện bằng giọng nói ở trình độ bạn chọn; cô ấy sửa mỗi lượt một điều, nhẹ nhàng, và nhớ bạn hay sai ở đâu để quay lại.
+- **Khám phá Capri:** mỗi tuần, ở màn hình chính, Capri giới thiệu một điều cô ấy làm được mà bạn chưa thử, kèm nút để mở. Không có thông báo: bạn tự quyết định thử hay chạm “Tôi đã dùng rồi”.
+- **Chế độ dễ dùng:** chữ to hơn và chỉ có những nút bạn cần (Nói chuyện với Capri, Trợ giúp và Cài đặt). Bật trong Cài đặt, và mọi thứ vẫn còn đó khi bạn tắt đi.
 
 ## 1.17.1
 

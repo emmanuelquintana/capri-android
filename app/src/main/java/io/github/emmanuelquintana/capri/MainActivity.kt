@@ -520,6 +520,7 @@ class MainActivity : Activity() {
                 gravity = Gravity.CENTER_HORIZONTAL
             })
             bar.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            if (i !in Easy.barSlots(ui.easy)) btn.visibility = View.GONE // (1.18) «Modo fácil»: only Chat, Inicio and Ajustes
             barBtns.add(BarBtn(icon, text, btn))
         }
         for (page in pages) {
@@ -910,6 +911,7 @@ class MainActivity : Activity() {
         var bestD = Float.MAX_VALUE
         for (k in 0 until bar.childCount) {
             val b = bar.getChildAt(k)
+            if (b.visibility == View.GONE) continue // (1.18) a button hidden by «Modo fácil» has no place under the finger
             val d = if (x < b.left) b.left - x else if (x > b.right) x - b.right else 0f
             if (d < bestD) { bestD = d; best = b }
         }
@@ -1297,7 +1299,7 @@ class MainActivity : Activity() {
         }, ui.block(16))
 
         // (1.17) the community in ONE folded card, at the very top (Emma: «súbelo al principio»): Discord, Donar, TikTok, X
-        addView(fold(ui.card(Hud.RED).apply {
+        if (Easy.homeKeeps("community", ui.easy)) addView(fold(ui.card(Hud.RED).apply {
             addView(ui.label(getString(R.string.community_title), Hud.RED))
             addView(ui.text(getString(R.string.community_how_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
@@ -1340,18 +1342,20 @@ class MainActivity : Activity() {
         addView(startBtn, ui.block(14))
         // (1.17) Tu recap, right under the Start button
         // (one main button per screen: Iniciar is it; her recap is the second voice, an outline)
-        addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.LINE) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
+        if (Easy.homeKeeps("recap", ui.easy)) addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.LINE) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
         // (1.17) Te falta: what is still not set up (her ears, her own AI), each one a tap away; gone when there is nothing
         todoBox = ui.card(Hud.YELLOW)
-        addView(todoBox, ui.block(14))
-        drawTodo()
+        if (Easy.homeKeeps("todo", ui.easy)) addView(todoBox, ui.block(14))
+        if (Easy.homeKeeps("todo", ui.easy)) drawTodo()
         // (1.17) Descubre: the things she can do, so people find the options they already have
-        addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
+        if (Easy.homeKeeps("discover", ui.easy)) addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
+        // (1.18) «Modo fácil»: three big buttons instead of all of the above
+        if (ui.easy) easyHome()
 
         // (1.17.0) «Capri, revísate»: she looks at her mic, ears, permissions, internet and AI, says what fails and offers the fix
-        addView(ui.button(getString(R.string.selfcheck_button), Ui.Kind.LINE) { runSelfTest() }, ui.block(14))
+        if (Easy.homeKeeps("selfcheck", ui.easy)) addView(ui.button(getString(R.string.selfcheck_button), Ui.Kind.LINE) { runSelfTest() }, ui.block(14))
         // (1.17) Comandos and the voice tutorial: one row of two quiet buttons instead of a card and a paragraph
-        addView(ui.row().apply {
+        if (Easy.homeKeeps("commands", ui.easy)) addView(ui.row().apply {
             addView(ui.button(getString(R.string.tab_cmds) + " ›", Ui.Kind.LINE) { show(TAB_CMDS) }.also { spots["news:cmds"] = it },
                 LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(6) })
             addView(ui.button(getString(R.string.vt_open_short), Ui.Kind.LINE) { voiceTutorial() },
@@ -1392,10 +1396,59 @@ class MainActivity : Activity() {
         }
         return ui.card(Hud.CYAN).apply {
             addView(ui.label(getString(R.string.discover_title), Hud.CYAN))
+            addView(weekBlock(), ui.block(8)) // (1.18) the one thing of the week
             addView(tipList, ui.block(6))
             toggle = ui.button(getString(R.string.discover_more), Ui.Kind.LINE) { showAll = !showAll; redraw() }
             addView(toggle, ui.block(8))
         }.also { redraw() }
+    }
+
+    /** (1.18) One thing Capri can do, for «Descubre a Capri»: its title, one line, icon, colour and what opens. */
+    private class DiscItem(val title: Int, val how: Int, val icon: String, val color: Int, val go: () -> Unit)
+
+    /** (1.18) The catalog of «Descubre a Capri» (ids in Discover.ORDER). A new feature = its id there + a case here. */
+    private fun discoverItem(id: String): DiscItem? = when (id) {
+        "agenda" -> DiscItem(R.string.calendar_title, R.string.p_calendar_how, "spark", Hud.CYAN) { PageActivity.open(this, "calendar") }
+        "lists" -> DiscItem(R.string.lists_title, R.string.p_lists_how, "chat", Hud.CYAN) { PageActivity.open(this, "lists") }
+        "habits" -> DiscItem(R.string.habits_title, R.string.p_habits_how, "spark", Hud.GREEN) { PageActivity.open(this, "habits") }
+        "bills" -> DiscItem(R.string.bills_title, R.string.p_bills_how, "spark", Hud.YELLOW) { PageActivity.open(this, "bills") }
+        "routines" -> DiscItem(R.string.routines_title, R.string.p_routines_how, "spark", Hud.GREEN) { PageActivity.open(this, "routines") }
+        "automations" -> DiscItem(R.string.automations_title, R.string.p_automations_how, "spark", Hud.GREEN) { PageActivity.open(this, "automations") }
+        "widgets" -> DiscItem(R.string.widgets_title, R.string.p_widgets_how, "chat", Hud.CYAN) { PageActivity.open(this, "widgets") }
+        "meetings" -> DiscItem(R.string.meetings_title, R.string.p_meetings_how, "chat", Hud.GREEN) { PageActivity.open(this, "meetings") }
+        "places" -> DiscItem(R.string.places_title, R.string.p_places_how, "spark", Hud.YELLOW) { PageActivity.open(this, "places") }
+        "moments" -> DiscItem(R.string.moments_title, R.string.p_moments_how, "spark", Hud.RED) { PageActivity.open(this, "moments") }
+        "selfcheck" -> DiscItem(R.string.selfcheck_button, R.string.disc_selfcheck_how, "shield", Hud.GREEN) { runSelfTest() }
+        "easy" -> DiscItem(R.string.easy_title, R.string.easy_how, "person", Hud.MANE) { Easy.set(this, true); recreate() }
+        "recap" -> DiscItem(R.string.disc_recap, R.string.disc_recap_how, "spark", Hud.MANE) { PageActivity.open(this, "recap") }
+        else -> null
+    }
+
+    /** (1.18) «Descubre a Capri»: this week's one thing, with a button that opens it and «Ya la uso». Never a notification. */
+    private fun weekBlock(): LinearLayout {
+        val box = ui.col()
+        fun redraw() {
+            box.removeAllViews()
+            val id = Discover.current(this@MainActivity, { it != "easy" || !Easy.on(this@MainActivity) })
+            val item = id?.let { discoverItem(it) }
+            if (id == null || item == null) {
+                if (Discover.tried(this@MainActivity).isNotEmpty()) box.addView(ui.text(getString(R.string.disc_done), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) })
+                return
+            }
+            box.addView(ui.text(getString(R.string.disc_week).uppercase(), 11f, Hud.YELLOW, ui.mono).apply { letterSpacing = 0.12f })
+            box.addView(discoverRow(item.title, item.how, { Discover.markTried(this@MainActivity, id); item.go(); redraw() }, icon = item.icon, color = item.color), ui.block(4))
+            box.addView(ui.button(getString(R.string.disc_known), Ui.Kind.LINE) { Discover.markTried(this@MainActivity, id); redraw() }, ui.block(6))
+            box.addView(ui.text(getString(R.string.disc_count, Discover.triedCount(Discover.tried(this@MainActivity)), Discover.ORDER.size), 11f, Hud.PAPER_3, ui.mono), ui.block(6))
+        }
+        redraw()
+        return box
+    }
+
+    /** (1.18) «Modo fácil»: Inicio keeps «Iniciar», the update card and these three big buttons. */
+    private fun LinearLayout.easyHome() {
+        addView(ui.button(getString(R.string.easy_talk), Ui.Kind.MAIN) { show(TAB_CHAT) }, ui.block(14))
+        addView(ui.button(getString(R.string.easy_help), Ui.Kind.LINE) { openGroup("guides") }, ui.block(14))
+        addView(ui.button(getString(R.string.easy_off), Ui.Kind.LINE) { Easy.set(this@MainActivity, false); recreate() }, ui.block(14))
     }
 
     private lateinit var todoBox: LinearLayout
@@ -5307,6 +5360,11 @@ class MainActivity : Activity() {
         quick.addView(View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
         quick.addView(quickSwitch(getString(R.string.voice_speak), switchRow(true, false, { Store(this@MainActivity).configFlag("speak", true) }) {
             CapriSettings.set(this@MainActivity, "speak", it)
+        }))
+        quick.addView(View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
+        // (1.18) «Modo fácil»: bigger letters and only the buttons you need; the screen restarts to apply it
+        quick.addView(quickSwitch(getString(R.string.easy_title), switchRow(true, false, { Easy.on(this@MainActivity) }) { want ->
+            if (want != Easy.on(this@MainActivity)) { Easy.set(this@MainActivity, want); recreate() }
         }))
         addView(quick, ui.block(12))
         // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")

@@ -24,6 +24,8 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Seguir mis paquetes:** Capri lee los avisos de tus envíos, guarda en el teléfono solo una lista de estados y te responde «¿qué paquetes me llegan?» o «¿llega algo hoy?». Se enciende en Ajustes › Notificaciones.
 - **Ver juntos:** mientras ves un video con ella, Capri también oye lo que se dice y reacciona. Elige qué tan seguido comenta («comenta más seguido», «cállate un rato»).
 - **Practicar idiomas:** di «practiquemos inglés» y conversan por voz al nivel que tú elijas; te corrige una cosa por turno, con calma, y recuerda en qué fallas para retomarlo.
+- **Descubre a Capri:** cada semana, en Inicio, Capri te enseña una cosa que puede hacer y que aún no has probado, con un botón para abrirla. Sin avisos ni notificaciones: tú decides si la pruebas o tocas «Ya la uso».
+- **Modo fácil:** letra más grande y solo los botones que necesitas (Hablar con Capri, Ayuda y Ajustes). Se enciende en Ajustes y todo sigue ahí cuando lo apagas.
 
 ## 1.17.1
 

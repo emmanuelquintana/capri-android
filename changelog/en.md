@@ -23,6 +23,8 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Follow my parcels:** Capri reads your shipping notices, keeps only a list of statuses on the phone and answers “which parcels are coming?” or “does anything arrive today?”. Turn it on in Settings › Notifications.
 - **Watch together:** while you watch a video with her, Capri also hears what is said and reacts. Choose how often she comments (“comment more often”, “be quiet for a while”).
 - **Practice languages:** say “let’s practice English” and you talk by voice at the level you choose; she corrects one thing per turn, calmly, and remembers where you slip to come back to it.
+- **Discover Capri:** every week, on Home, Capri shows you one thing she can do that you haven’t tried yet, with a button to open it. No alerts or notifications: you decide whether to try it or tap “I already use it”.
+- **Easy mode:** bigger letters and only the buttons you need (Talk to Capri, Help and Settings). Turn it on in Settings and everything is still there when you switch it off.
 
 ## 1.17.1
 

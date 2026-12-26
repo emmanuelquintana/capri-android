@@ -23,6 +23,8 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Seguire i miei pacchi:** Capri legge gli avvisi delle spedizioni, conserva sul telefono solo un elenco di stati e risponde a «quali pacchi arrivano?» o «arriva qualcosa oggi?». Si attiva in Impostazioni › Notifiche.
 - **Guardare insieme:** mentre guardi un video con lei, Capri ascolta anche ciò che viene detto e reagisce. Scegli quanto spesso commenta («commenta più spesso», «stai zitta un po’»).
 - **Praticare le lingue:** di’ «pratichiamo l’inglese» e parlate a voce al livello che scegli; lei corregge una cosa per volta, con calma, e ricorda dove sbagli per riprenderlo.
+- **Scopri Capri:** ogni settimana, nella Home, Capri ti mostra una cosa che sa fare e che non hai ancora provato, con un pulsante per aprirla. Senza avvisi né notifiche: decidi tu se provarla o toccare «La uso già».
+- **Modalità facile:** lettere più grandi e solo i pulsanti che ti servono (Parla con Capri, Aiuto e Impostazioni). Si attiva in Impostazioni e tutto resta lì quando la spegni.
 
 ## 1.17.1
 
