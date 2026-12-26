@@ -122,6 +122,11 @@ export function appChat({ lang }) {
       const taken = await Promise.resolve(dev?.share?.scam(text, id)).catch(() => false);
       if (taken) return;
     }
+    // (1.18) «cocinemos tacos», «¿qué cocino?», a recipe or its link while she waits for it, «siguiente» while she cooks (cook.js)
+    if (!attach && dev?.cook?.wants?.(text)) {
+      const cooked = await Promise.resolve(dev.cook.fromChat(text)).catch(() => null);
+      if (cooked?.line) return reply(cooked.line, cooked.face || 'smug', true);
+    }
     if (!attach && wantsLink(text) && !videoLink(text)) {
       const taken = await Promise.resolve(dev?.share?.link(text, id)).catch(() => false);
       if (taken) return;
@@ -155,6 +160,13 @@ export function appChat({ lang }) {
       if (checked) return reply(checked.line, checked.face);
       const did = short ? extraAsk(text, lang()) : null;
       if (did?.later) { did.line = await did.later; delete did.later; did.private = true; } // «¿qué me perdí?»: never in the account copy
+      if (did?.quiet) {
+        // (1.18) school.js / practice.js say it themselves: shown here, kept out of the chat's voice
+        send('chatlog:add', { q: text, a: did.line, at: Date.now(), c: window.capriConv, p: true });
+        send('appchat:reply', { id, text: String(did.line || '…'), face: did.face || 'smug', ok: true });
+        dev?.chatVoice?.end?.(`app-${id}`);
+        return;
+      }
       if (did?.private) {
         // (1.17.0) expenses: in this phone's history (to read again), but never in the account copy
         send('chatlog:add', { q: text, a: did.line, at: Date.now(), c: window.capriConv, p: true });
@@ -185,7 +197,7 @@ export function appChat({ lang }) {
         { role: 'system', content: chat.persona() },
         // (1.16.x) the newest of the conversation that fit in her room (a long earlier message doesn't push the rest out)
         ...fitHistory(chat.history.slice(-30)),
-        { role: 'user', content: `${attachment ? `[Adjunto ${attachment.name}${attachment.kind && attachment.kind !== 'text' ? ` (${attachment.kind})` : ''}, ${attachment.chars} caracteres. Lee todo el contenido.]\n` : ''}${text}\n\n(Note for you, never repeat it: ${chat.languageNote()})` },
+        { role: 'user', content: `${attachment ? `[Adjunto ${attachment.name}${attachment.kind && attachment.kind !== 'text' ? ` (${attachment.kind})` : ''}, ${attachment.chars} caracteres. Lee todo el contenido.]\n` : ''}${text}\n\n(Note for you, never repeat it: ${chat.languageNote()})${dev?.school?.tutor?.(text) ? `\n(Note for you, never repeat it: ${dev.school.tutor(text)})` : ''}` },
       ];
       // (1.11.8) her voice starts on her answer's first sentence, while her AI is still writing the rest
       const sendId = Date.now();

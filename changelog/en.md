@@ -5,6 +5,11 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.18.0
 
 - **✨ What's new**
+- **Study and prepare your work:** “make flashcards from my notes” and review them by voice (the ones you miss come back sooner), “be my tutor” guides you step by step without giving the answer (also with a photo of the exercise), “let’s rehearse my talk” tells you time, pace and filler words, “give me a practice interview”, and “break down my project for January 20” makes steps with dates that go to your calendar only if you say yes. Everything stays on your phone; find it in You › School.
+- **Medicines:** say “add my medicine ibuprofen at 8 and 20, I have 30 pills” and Capri reminds you of every dose (she keeps nudging until you say “done”), counts how many pills are left and tells you when to buy more. Say “I took my pill” to log it. She only reminds and counts: no doses or medical advice, and it is not a medical device. Everything stays on your phone.
+- **Time to leave:** tell her how long a trip takes (“from here to school is 40 minutes”) and ask “when do I have to leave?”; Capri tells you in time for your appointments. It is a calculation from your own times (plus a rush-hour extra): she cannot see live traffic and always says so.
+- **Active breaks:** turn them on in My Capri › Active breaks or say “turn on active breaks”. Every so often she suggests stretching, drinking water, resting your eyes or straightening up, without bothering you on a call, in a game or while focusing.
+- **Routine store:** in My Capri › Routines open “Community store” and add routines people made and Emma reviewed (study mode, rest, gamer routines…). You see every step before adding, they never run on their own, and there are no steps that send, call, delete, buy or pay. You can also share yours from its card with “Share in the store”.
 - **Is this a scam?:** share a message, paste it in the chat or send a screenshot and ask “is this a scam?”. Capri tells you which suspicious signs she sees (rush, being asked for a code or money, links imitating a bank) and what to do. She never opens links, hides long numbers and passwords before asking, and never tells you something is safe: she only points out signs. Without internet she still flags what she sees in the text.
 - **Special moments:** tell Capri “note a special date: Mom’s birthday is May 3” and she celebrates it with you that day. Your anniversary with her is celebrated too (at 7, 30 and 100 days, and every year), and “save this moment: I passed the exam” fills your album of memories. Say “my album” to see it. Everything stays on your phone.
 - **No internet, no worries:** if you lose your connection, Capri tells you what she can’t do right now and what she still can (reminders, lists, expenses, agenda, habits, talking with her). Ask “what can you do without internet?”.
@@ -23,6 +28,16 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Follow my parcels:** Capri reads your shipping notices, keeps only a list of statuses on the phone and answers “which parcels are coming?” or “does anything arrive today?”. Turn it on in Settings › Notifications.
 - **Watch together:** while you watch a video with her, Capri also hears what is said and reacts. Choose how often she comments (“comment more often”, “be quiet for a while”).
 - **Practice languages:** say “let’s practice English” and you talk by voice at the level you choose; she corrects one thing per turn, calmly, and remembers where you slip to come back to it.
+- **Her room, the weather and what opens with time:** Capri has her own room (My Capri › Her room, or say “show me your room”): decorate it with posters, rugs, lamps, shelves and window views, and watch her do what fits the hour (sleep at night, wave in the morning). New things open as the days together add up and she tells you; what you already had is never locked. If you turn it on, she checks your city’s weather: the window shows it and she puts on a coat when it is cold or rainy, then goes back to her clothes. It starts off and only your city’s name goes out.
+- **Discover Capri:** every week, on Home, Capri shows you one thing she can do that you haven’t tried yet, with a button to open it. No alerts or notifications: you decide whether to try it or tap “I already use it”.
+- **Easy mode:** bigger letters and only the buttons you need (Talk to Capri, Help and Settings). Turn it on in Settings and everything is still there when you switch it off.
+- **Savings, subscriptions and warranties:** in My Capri › Money care, note your savings goals, your subscriptions and when the warranty of what you buy runs out. Capri warns you before anything expires.
+- **Diary, mood, breathing and stories:** say “dear diary, today I felt good” and it is kept only on this device; mark how you feel each day, breathe together with a rhythm you can see, and ask for a calm bedtime story.
+- **Cook together:** say “Capri, let’s cook tacos” or “what can I cook?” and she reads you each step hands-free, without her name between steps, and keeps the times.
+- **Ideas for your videos:** ask for ideas, a one-minute script, a title or a description in your channel’s style; everything stays on this device.
+- **Friends:** your friends’ Capris visit you for a while and you can challenge them to mini-games with a short code you send through any chat. No server.
+- **Capri in your photo, and stickers:** take or pick a photo and Capri appears in it; and make Capri stickers with phrases in your language for your chats.
+- **Interpreter mode:** say “Capri, be my interpreter from Spanish to English” and she listens to each person, translates and says it out loud.
 
 ## 1.17.1
 

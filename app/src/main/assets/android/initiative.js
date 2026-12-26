@@ -38,7 +38,7 @@ export function initiative({ cfg, setConfig, lang, readMemory, saveMemory, soonL
 
   const free = () => !capri.hidden && !capri.stowed && !capri.dormant && !capri.busy && !chat.open && !chat.turn && !panel.current
     && !dev.wardrobe?.isOpen && !cfg().gamer && !cfg().streaming && cfg().perfMode !== 'lite' && !window.capriSaving
-    && !dev.focus?.on() && !dev.callmode?.active && !window.capriPracticing // (1.18) no nags while she practices with you
+    && !dev.focus?.on() && !dev.callmode?.active && !window.capriCooking // (1.18) no nags while she cooks with you && !window.capriPracticing // (1.18) no nags while she practices with you
     && !lockedLine(); // (1.17) locked: she asks nothing from your memory or calendar
 
   const ask = (line, key) => {

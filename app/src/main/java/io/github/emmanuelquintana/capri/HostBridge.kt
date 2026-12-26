@@ -151,7 +151,7 @@ class HostBridge(private val service: CapriService) {
         "control:settings" -> runCatching {
             service.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess
-        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "automations" || it == "places" || it == "habits" || it == "moments" || it == "lists" || it == "bills" || it == "calendar" || it == "widgets") PageActivity.open(service, it) }
+        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "automations" || it == "places" || it == "habits" || it == "moments" || it == "room" || it == "lists" || it == "bills" || it == "calendar" || it == "widgets" || it == "care" || it == "journal" || it == "mood" || it == "breathe" || it == "stories" || it == "friends" || it == "meds" || it == "leave" || it == "breaks") PageActivity.open(service, it) }
         // (1.18, «Widgets a tu medida») the designs she drew for the home screen (CustomWidgets.kt): kept here to draw without the page
         "widget:sync" -> CustomWidgets.sync(service, obj(args).optJSONArray("designs")?.toString() ?: "[]").let { true }
         "widget:pin" -> CustomWidgets.pin(service, obj(args).optString("id"))
@@ -395,6 +395,15 @@ class HostBridge(private val service: CapriService) {
         }
         "vip:clear" -> { clearHeldPeople(); true }
         // (1.18, «Seguir mis paquetes») on/off and the notice access; the notices themselves come as «parcel:notice» (CapriNotifications)
+        // (1.18, «Resumen de partida») the phone's own temperature, battery and thermal state while you play (GameWatch.vitals); no FPS: Android doesn't give them
+        "game:vitals" -> service.games?.vitals() ?: JSONObject()
+        // (1.18, «Subtítulos») the video you pick: its sound cut in 60 s pieces (SubsAudio.kt); the answer to «subs:pick» comes as the event «subs:ready»
+        "subs:pick" -> {
+            service.startActivity(android.content.Intent(service, SubsPickActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+            JSONObject().put("started", true)
+        }
+        "subs:chunk" -> SubsAudio.chunk(service, obj(args).optInt("i", -1)) ?: JSONObject.NULL
+        "subs:clear" -> { SubsAudio.clear(service); true }
         "parcels:state" -> NoticePolicy(service).let { JSONObject().put("on", it.parcels).put("allowed", CapriNotifications.allowed(service)) }
         // (1.17, «Responder correos») the last mail notices (kept in memory, never a bank's) and the draft in the mail app (Actions.composeMail)
         "mail:state" -> NoticePolicy(service).let { JSONObject().put("supported", true).put("on", it.mail).put("reply", it.mailReply).put("ai", it.mailReply && it.mailReplyAi).put("allowed", CapriNotifications.allowed(service)).put("control", ControlService.instance != null) }
@@ -431,6 +440,8 @@ class HostBridge(private val service: CapriService) {
         "practice:listen" -> obj(args).let { a ->
             if (AppLock.isLocked(service) && a.optLong("ms", 0L) > 0L) false else { PracticeMic.listenFor(service, a.optLong("ms", 0L).coerceIn(0L, 60_000L), a.optString("lang")); true }
         }
+        // (1.18, «Modo intérprete») the language her ears listen in on each turn ('' ends it); the app lock ends it, like car:inbox
+        "interp:lang" -> if (AppLock.isLocked(service)) { Ears.setInterpreter(service, null); false } else obj(args).let { a -> Ears.setInterpreter(service, a.optString("tag").takeIf { it.isNotBlank() }); true }
 
         // Android never lets an app close another one: her "close Discord" answers with this
         "apps:list" -> JSONArray()

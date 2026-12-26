@@ -1,0 +1,121 @@
+<!doctype html>
+<html data-a11y-motion lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cuentos para dormir</title>
+  <link rel="stylesheet" href="../capri/src/renderer/styles/capri.css">
+  <style>
+    :root { --s-green:#36ff7a; --s-cyan:#00f0ff; --s-pink:#ff2052; --s-gold:#ffcf40; --s-ink:#07060a; --s-panel:rgba(17,16,22,.94); --s-mute:#c4c3bb; --s-line:rgba(0,240,255,.35); }
+    *,*::before,*::after { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--s-ink); color:var(--paper); }
+    body { padding:18px 14px 96px; font-family:var(--font-display); background:repeating-linear-gradient(0deg,rgba(242,241,232,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 70% at 50% 0,rgba(0,240,255,.07),transparent 60%); }
+    main { max-width:560px; margin:0 auto; }
+    button { font:inherit; color:inherit; cursor:pointer; }
+    h1,h2,p { margin:0; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    header h1 { flex:1; color:var(--s-cyan); font:700 20px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; }
+    .tag { color:var(--s-cyan); font:600 11px var(--font-mono); letter-spacing:.16em; text-transform:uppercase; }
+    .muted { color:var(--s-mute); line-height:1.45; }
+    .lead,.panel { position:relative; background:var(--s-panel); border:1px solid var(--s-line); padding:16px; margin:0 0 14px; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
+    .lead p { margin-top:8px; }
+    .note { margin-top:10px; padding-top:10px; border-top:1px dashed var(--s-line); color:var(--s-mute); font-size:13px; line-height:1.45; }
+    /* buttons: at least 44px tall and wide; their own class (capri.css has a global .chip) */
+    .sbtn { min-height:44px; min-width:44px; border:1px solid var(--s-cyan); background:var(--s-panel); padding:10px 14px; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+    .sbtn.primary { color:var(--s-ink); border-color:var(--s-green); background:var(--s-green); font-weight:700; }
+    .sbtn.danger { border-color:var(--s-pink); color:var(--s-pink); }
+    .sbtn[aria-pressed="true"] { border-color:var(--s-green); color:var(--s-green); background:rgba(54,255,122,.12); }
+    .sbtn:disabled { opacity:.5; cursor:default; }
+    .sbtn.big { width:100%; min-height:56px; font:700 17px var(--font-mono); letter-spacing:.06em; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .group { display:flex; gap:8px; flex-wrap:wrap; }
+    .group .sbtn { flex:1 1 auto; }
+    label,.label { display:block; margin:14px 0 6px; color:var(--s-cyan); font:600 11px var(--font-mono); letter-spacing:.12em; text-transform:uppercase; }
+    #notice { min-height:1.4em; margin:0 0 12px; color:var(--s-green); line-height:1.4; }
+    .warn { color:var(--s-gold); font-size:13px; line-height:1.4; min-height:1.2em; }
+    /* the reading view: dim, large, the current sentence lit */
+    .status { font:600 13px var(--font-mono); letter-spacing:.06em; color:var(--s-mute); }
+    .status b { color:var(--s-green); font-weight:700; }
+    .reader { margin-top:12px; padding:14px; max-height:46vh; overflow-y:auto; border:1px solid rgba(0,240,255,.2); background:#0a0910; font:400 19px/1.6 var(--font-display); color:rgba(242,241,232,.42); }
+    .reader p { margin:0 0 14px; }
+    .reader span { transition:color .18s ease-out; }
+    .reader span.on { color:var(--paper); }
+    .reader .title { display:block; margin-bottom:12px; font:700 15px var(--font-mono); color:var(--s-green); letter-spacing:.06em; }
+    .play { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .play .sbtn { flex:1 1 auto; }
+    /* the dark screen: near-black over everything; reading goes on below */
+    #dim { position:fixed; inset:0; z-index:50; background:#000; color:#2a2a2a; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; border:0; font:600 14px var(--font-mono); letter-spacing:.06em; }
+    #dim[hidden] { display:none; }
+    #dim .hint { max-width:36ch; line-height:1.5; }
+    .list { list-style:none; margin:0; padding:0; }
+    .list li { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 0; border-top:1px dashed var(--s-line); }
+    .list li:first-child { border-top:0; }
+    .list .name { flex:1 1 140px; min-width:0; overflow-wrap:anywhere; font:600 16px var(--font-display); }
+    .list .meta { color:var(--s-mute); font:600 11px var(--font-mono); letter-spacing:.06em; text-transform:uppercase; }
+    .empty { text-align:center; padding:22px 16px; }
+    .empty p { margin-top:8px; }
+    .foot { margin-top:22px; color:var(--s-mute); font-size:13px; line-height:1.45; }
+    [hidden] { display:none !important; }
+    .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    :focus-visible { outline:2px solid var(--s-green); outline-offset:2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+    }
+    html[data-a11y-motion] *,html[data-a11y-motion] *::before,html[data-a11y-motion] *::after { animation:none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><button id="back" class="sbtn" type="button">‹</button><h1 id="title">Cuentos para dormir</h1></header>
+    <section class="lead" aria-labelledby="title">
+      <div class="tag" id="kicker"></div>
+      <p id="intro"></p>
+      <p class="muted" id="how"></p>
+      <p class="note" id="disclaimer" role="note"></p>
+    </section>
+    <div id="notice" role="status" aria-live="polite"></div>
+
+    <section class="panel" id="pickBox" aria-labelledby="themeLabel">
+      <div class="label" id="themeLabel"></div>
+      <div class="group" id="themes" role="group" aria-labelledby="themeLabel"></div>
+      <div class="label" id="lengthLabel"></div>
+      <div class="group" id="lengths" role="group" aria-labelledby="lengthLabel"></div>
+      <div class="label" id="timerLabel"></div>
+      <div class="group" id="timers" role="group" aria-labelledby="timerLabel"></div>
+      <div class="actions">
+        <button id="go" class="sbtn primary big" type="button"></button>
+      </div>
+      <p class="warn" id="aiNote" role="note"></p>
+    </section>
+
+    <section class="panel" id="playBox" aria-labelledby="playTitle" hidden>
+      <div class="tag" id="playTitle"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="reader" id="reader" aria-label="" tabindex="0"></div>
+      <div class="play">
+        <button id="toggle" class="sbtn primary" type="button"></button>
+        <button id="stop" class="sbtn danger" type="button"></button>
+        <button id="dimOn" class="sbtn" type="button"></button>
+      </div>
+      <div class="actions">
+        <button id="save" class="sbtn" type="button"></button>
+      </div>
+    </section>
+
+    <section class="panel" id="savedBox" aria-labelledby="savedTitle">
+      <div class="tag" id="savedTitle"></div>
+      <ul class="list" id="savedList"></ul>
+      <div class="empty" id="savedEmpty" hidden></div>
+    </section>
+
+    <p class="foot" id="footer"></p>
+  </main>
+
+  <div id="dim" hidden role="dialog" aria-modal="true" aria-labelledby="dimHint">
+    <div class="hint" id="dimHint"></div>
+  </div>
+
+  <script src="a11y.js"></script>
+  <script type="module" src="stories-page.js"></script>
+</body>
+</html>

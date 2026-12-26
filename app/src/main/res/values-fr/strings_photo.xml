@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_group">Photos et stickers</string>
+    <string name="photo_title">Photo avec Capri</string>
+    <string name="photo_how">Prends une photo, ou choisis-en une dans ta galerie, et Capri apparaît dedans. L\'appareil photo est celui de ton téléphone, donc Capri ne demande aucune autorisation. Rien ne quitte ton téléphone tant que tu ne partages pas.</string>
+    <string name="photo_take">Prendre une photo</string>
+    <string name="photo_pick">Choisir une photo</string>
+    <string name="photo_skin_note">Seules ses propres tenues vont dans les images que tu partages : un skin de la communauté a été dessiné par quelqu\'un d\'autre, alors son look habituel le remplace.</string>
+    <string name="photo_left">Gauche</string>
+    <string name="photo_center">Centre</string>
+    <string name="photo_right">Droite</string>
+    <string name="photo_smaller">Plus petite</string>
+    <string name="photo_bigger">Plus grande</string>
+    <string name="photo_flip">Retourner</string>
+    <string name="photo_share">Partager</string>
+    <string name="photo_save">Enregistrer l\'image</string>
+    <string name="photo_saved">Enregistrée dans Téléchargements/Capri</string>
+    <string name="photo_fail">Impossible de créer l\'image</string>
+    <string name="photo_text">Moi et Capri</string>
+    <string name="photo_community_used">Tu portes un skin de la communauté : sur cette image, elle porte son look habituel.</string>
+    <string name="sticker_title">Stickers pour WhatsApp</string>
+    <string name="sticker_how">Huit stickers de Capri dans la tenue qu\'elle porte maintenant, avec des phrases dans ta langue. Ils sont faits sur ton téléphone et remis à WhatsApp.</string>
+    <string name="sticker_add">Ajouter à WhatsApp</string>
+    <string name="sticker_fail">Impossible de créer les stickers</string>
+    <string name="sticker_no_wa">WhatsApp n\'est pas installé sur ce téléphone</string>
+    <string name="sticker_pack_name">Capri</string>
+    <string name="sticker_alt">Sticker Capri : %1$s</string>
+    <string name="sticker_t1">Salut !</string>
+    <string name="sticker_t2">Merci</string>
+    <string name="sticker_t3">Hahaha</string>
+    <string name="sticker_t4">Je t\'aime</string>
+    <string name="sticker_t5">Ok</string>
+    <string name="sticker_t6">Bonne nuit</string>
+    <string name="sticker_t7">J\'arrive</string>
+    <string name="sticker_t8">Tu peux le faire !</string>
+</resources>

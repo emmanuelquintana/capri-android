@@ -124,3 +124,19 @@ export async function rainChance(dayOffset = 0, lang = 'en') {
     return null;
   }
 }
+
+/**
+ * (1.18, «Su cuarto») What the weather is like right now where you are, for Capri's clothes and her window:
+ * { code, t, a, p, city } or null on any failure. Same Open-Meteo host and the same place as weatherLine; nothing else leaves.
+ */
+export async function currentWeather(lang = 'en') {
+  try {
+    const place = await whereAmI(lang);
+    if (!place) return null;
+    const w = await json(`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,apparent_temperature,weather_code&daily=precipitation_probability_max&timezone=auto&forecast_days=1`);
+    const out = { code: Number(w?.current?.weather_code), t: Number(w?.current?.temperature_2m), a: Number(w?.current?.apparent_temperature), p: Number(w?.daily?.precipitation_probability_max?.[0] ?? 0), city: place.name || '' };
+    return [out.code, out.t, out.a].every(Number.isFinite) ? out : null;
+  } catch {
+    return null;
+  }
+}

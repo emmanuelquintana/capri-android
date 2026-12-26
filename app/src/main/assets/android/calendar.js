@@ -196,7 +196,7 @@ async function run(want, lang, locale) {
     const dev = await deviceEvents(from, to);
     const rem = reminders();
     const list = rem ? rem.list : loadSnap();
-    const reminderList = list.filter((r) => r && !r.timer && !r.ev && r.at >= from && r.at < to);
+    const reminderList = list.filter((r) => r && !r.timer && !r.ev && !r.leave && r.at >= from && r.at < to);
     const p = plan({ now, day: from, events: [...own, ...dev], reminders: reminderList, tasks: openTasks() });
     const chat = planLines(lang, locale, p, { today: startOfDay(now) === from });
     return { chat: chat + (await hintOnce(lang)), say: planSpeech(lang, locale, p) };

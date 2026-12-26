@@ -6,6 +6,11 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.18.0
 
 - **✨ Novedades**
+- **Estudiar y preparar trabajos:** «hazme tarjetas de mis apuntes» y las repasas por voz (vuelven más tarde las que fallas), «sé mi tutora» te guía paso a paso sin darte la respuesta (también con la foto del ejercicio), «ensayemos mi exposición» te dice tiempo, ritmo y muletillas, «hazme una entrevista de práctica» y «divide mi proyecto para el 20 de enero» arma pasos con fecha que van a tu agenda solo si dices que sí. Todo queda en tu teléfono; está en la pestaña Tú › Escuela.
+- **Medicinas:** dile «agrega mi medicina ibuprofeno a las 8 y a las 20, tengo 30 pastillas» y Capri te recuerda cada toma (insiste hasta que dices «ya lo hice»), cuenta cuántas pastillas te quedan y te avisa cuándo comprar más. Di «tomé mi pastilla» para anotarla. Solo recuerda y cuenta: no da dosis ni consejos médicos, y no es un dispositivo médico. Todo se queda en tu teléfono.
+- **Hora de salir:** dile cuánto tardas («de aquí a la escuela son 40 minutos») y pregunta «¿a qué hora tengo que salir?»; Capri te avisa a tiempo para tus citas. Es un cálculo con tus tiempos (con un extra en hora pico): no ve el tráfico en vivo y siempre lo dice.
+- **Pausas activas:** actívalas en Mi Capri › Pausas activas o di «activa las pausas activas». Cada rato te propone estirarte, tomar agua, descansar la vista o enderezarte, sin molestar si estás en una llamada, jugando o en foco.
+- **Tienda de rutinas:** en Mi Capri › Rutinas abre «Tienda de la comunidad» y añade las rutinas que hizo la gente y Emma revisó (modo estudio, descanso, rutinas gamer…). Ves todos los pasos antes de añadir, nunca se hacen solas, y no hay pasos que envíen, llamen, borren, compren o paguen. También puedes compartir las tuyas desde su tarjeta con «Compartir en la tienda».
 - **Momentos especiales:** dile a Capri «apunta una fecha especial: el cumpleaños de mamá es el 3 de mayo» y la celebra contigo ese día. Tu aniversario con ella también se celebra (a los 7, 30 y 100 días, y cada año), y «guarda este momento: aprobé el examen» llena tu álbum de recuerdos. Di «mi álbum» para verlo. Todo se queda en tu teléfono.
 - **Sin internet, sin sustos:** si te quedas sin conexión, Capri te dice qué no puede hacer en ese momento y qué sí (recordatorios, listas, gastos, agenda, hábitos, hablar con ella). Pregúntale «¿qué puedes hacer sin internet?».
 - **Reporte con un toque:** si Capri falla o se cierra sola, aparece un botón para avisarnos. Ves exactamente qué se manda y solo se envía si tocas «Enviar»; nunca tus conversaciones. También está en Ajustes.
@@ -24,6 +29,16 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Seguir mis paquetes:** Capri lee los avisos de tus envíos, guarda en el teléfono solo una lista de estados y te responde «¿qué paquetes me llegan?» o «¿llega algo hoy?». Se enciende en Ajustes › Notificaciones.
 - **Ver juntos:** mientras ves un video con ella, Capri también oye lo que se dice y reacciona. Elige qué tan seguido comenta («comenta más seguido», «cállate un rato»).
 - **Practicar idiomas:** di «practiquemos inglés» y conversan por voz al nivel que tú elijas; te corrige una cosa por turno, con calma, y recuerda en qué fallas para retomarlo.
+- **Su cuarto, el clima y lo que se abre con el tiempo:** Capri tiene su propio cuarto (Mi Capri › Su cuarto, o di «muéstrame tu cuarto»): lo decoras con pósters, alfombras, lámparas, estantes y vistas de la ventana, y la ves hacer lo que toca a esa hora (dormir de noche, saludar en la mañana). Con los días juntas se abren cosas nuevas y te avisa; lo que ya tenías nunca se bloquea. Si lo prendes, mira el clima de tu ciudad: la ventana lo muestra y se pone abrigo si hace frío o llueve, y vuelve a su ropa cuando pasa. Viene apagado y solo sale el nombre de tu ciudad.
+- **Descubre a Capri:** cada semana, en Inicio, Capri te enseña una cosa que puede hacer y que aún no has probado, con un botón para abrirla. Sin avisos ni notificaciones: tú decides si la pruebas o tocas «Ya la uso».
+- **Modo fácil:** letra más grande y solo los botones que necesitas (Hablar con Capri, Ayuda y Ajustes). Se enciende en Ajustes y todo sigue ahí cuando lo apagas.
+- **Ahorros, suscripciones y garantías:** en Mi Capri › Dinero cuidado anota tus metas de ahorro, tus suscripciones y cuándo vence la garantía de lo que compras. Capri te avisa antes de que venza algo.
+- **Diario, ánimo, respirar y cuentos:** di «querida diaria, hoy me sentí bien» y queda guardado solo en este dispositivo; marca cómo te sientes cada día, respiren juntas con un ritmo que se ve, y pídele un cuento tranquilo para dormir.
+- **Cocinar juntas:** di «Capri, cocinemos tacos» o «¿qué cocino?» y te lee cada paso con las manos libres, sin decir su nombre entre paso y paso, y te cuida los tiempos.
+- **Ideas para tus videos:** pídele ideas, un guion de un minuto, un título o una descripción con el estilo de tu canal; todo queda en este dispositivo.
+- **Amigos:** las Capris de tus amigos te visitan un rato y puedes retarlos a minijuegos con un código corto que mandas por cualquier chat. Sin servidor.
+- **Capri en tu foto y stickers:** toma una foto o elige una y Capri aparece en ella; y crea stickers de Capri con frases en tu idioma para tus chats.
+- **Modo intérprete:** di «Capri, sé mi intérprete de español a inglés» y ella escucha a cada persona, traduce y lo dice en voz alta.
 
 ## 1.17.1
 

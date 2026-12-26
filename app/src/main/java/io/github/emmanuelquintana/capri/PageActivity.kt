@@ -34,6 +34,9 @@ import org.json.JSONObject
  * - "places": where you left things, as you told her (1.17.0, assets/android/places.html), kept in localStorage capri.places.
  * - "habits": your habits with streaks (1.17.0, assets/android/habits.html), kept in localStorage capri.habits.
  * - "moments": special dates, days together and your album of memories (1.18.0, assets/android/moments.html), kept in localStorage capri.moments.
+ * - "room": her room (1.18.0, assets/android/room.html): decoration, weather clothes and what the days together open, kept in localStorage capri.room.
+ * - "journal", "mood", "breathe", "stories": diary, mood, breathing and bedtime stories (1.18, assets/android/<id>.html); diary and mood are kept in localStorage capri.journal / capri.mood and ask for the lock.
+ * - "friends": visits and challenges with friends (1.18, assets/android/friends.html), codes sent through any chat, kept in localStorage capri.friends.
  * - "lists": your voice lists (1.17.0, assets/android/lists.html), kept in localStorage capri.lists.
  * - "bills": your fixed payments and budgets (1.17.0, assets/android/bills.html), kept in localStorage capri.bills and capri.expenses.
  * - "calendar": Mi agenda (1.17.0, assets/android/calendar.html): tus eventos, el calendario del teléfono (solo lectura) y el plan del día.
@@ -89,6 +92,7 @@ class PageActivity : Activity() {
         }
         web = view
         setContentView(Hud.clearOfBars(this, view))
+        if (page == "cook") window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) // (1.18) the kitchen page: the screen stays on while you cook
         view.loadUrl("https://$HOST/android/$page.html")
         if (page == "recap") Recap.markSeen(this) // (1.16.0) the campanita's card goes away once you've opened it
     }
@@ -98,7 +102,7 @@ class PageActivity : Activity() {
     private var gameFrom = 0L
 
     // (1.17) the pages that show what you said to her or your year with her ask for the lock like the app does
-    private val sensitive get() = page in setOf("chatlog", "recap", "places", "habits", "moments", "lists", "bills", "calendar", "meetings")
+    private val sensitive get() = page in setOf("chatlog", "recap", "places", "habits", "moments", "lists", "bills", "calendar", "meetings", "care", "journal", "mood", "school", "friends", "meds")
     private var counted = false
     override fun onStart() {
         super.onStart()
@@ -315,6 +319,17 @@ class PageActivity : Activity() {
     }
 
     private inner class Bridge {
+        /**
+         * (1.18) «Compartir en la tienda» (routines.html): her own website opened in the browser, with the routine written into the form
+         * (the text only; she reads it and sends it herself). Only https://capri-web-sdkn.vercel.app/…, nothing else.
+         */
+        @JavascriptInterface
+        fun openUrl(url: String): Boolean {
+            if (!url.startsWith("https://capri-web-sdkn.vercel.app/")) return false
+            runOnUiThread { runCatching { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))) } }
+            return true
+        }
+
         /** (1.18) «Ponerlo en mi pantalla» on Mis widgets: asks the launcher to pin that design; false when it can't (the page then shows the manual steps). */
         @JavascriptInterface
         fun widgetPin(id: String): Boolean = runCatching {
@@ -327,6 +342,7 @@ class PageActivity : Activity() {
             .put("lang", Lang.current(this@PageActivity))
             .put("motion", Store(this@PageActivity).configString("motion") ?: "auto")
             .put("name", CapriSettings.name(this@PageActivity))
+            .put("easy", Easy.on(this@PageActivity)) // (1.18) «Modo fácil»: a11y.js zooms the page in
             .put("game", intent.getStringExtra(EXTRA_GAME) ?: "")
             .toString()
 
@@ -538,6 +554,25 @@ class PageActivity : Activity() {
             return true
         }
 
+        /** (1.18) Amigos: a visit or challenge message (it carries a code) to the share sheet, so you send it through any chat. false when there is none. */
+        @JavascriptInterface
+        fun friendsShare(text: String): Boolean = runCatching {
+            val msg = text.take(1000)
+            if (msg.contains("CAPRI-AMIGOS-")) { // only what this screen makes
+                runOnUiThread {
+                    getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Capri", msg))
+                    startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg), null))
+                }
+                true
+            } else false
+        }.getOrDefault(false)
+
+        /** (1.18) Amigos: what you copied (the page is in front, so Android lets it read the clipboard). Only text, at most 1000 characters. */
+        @JavascriptInterface
+        fun friendsPaste(): String = runCatching {
+            getSystemService(android.content.ClipboardManager::class.java)?.primaryClip?.getItemAt(0)?.coerceToText(this@PageActivity)?.toString()?.take(1000).orEmpty()
+        }.getOrDefault("")
+
         /** (1.16.0) The text of the share to the clipboard (the «Copiar @» button and the caption). */
         @JavascriptInterface
         fun recapCopy(text: String): Boolean = runCatching {
@@ -571,7 +606,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "automations", "places", "habits", "moments", "lists", "bills", "calendar", "widgets", "meetings")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "automations", "places", "habits", "moments", "lists", "bills", "calendar", "widgets", "meetings", "room", "care", "journal", "mood", "breathe", "stories", "cook", "school", "friends", "meds", "leave", "breaks")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null

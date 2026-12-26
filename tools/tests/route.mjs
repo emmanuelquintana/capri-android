@@ -8,6 +8,7 @@ import { parseClock } from '../../app/src/main/assets/android/clock-core.js';
 import { BRIEF_ASK } from '../../app/src/main/assets/android/briefing-core.js';
 import { parse as parseHome } from '../../app/src/main/assets/android/home-core.js';
 import { parse as parseAgenda } from '../../app/src/main/assets/android/calendar-core.js';
+import { SCHOOL_ASK, schoolWants } from '../../app/src/main/assets/android/school-core.js';
 import { ERRAND_ASK } from '../../app/src/main/assets/android/errand-core.js';
 
 const at = (p) => readFileSync(new URL(`../../app/src/main/assets/${p}`, import.meta.url), 'utf8');
@@ -46,6 +47,8 @@ function routeAsWritten(said, lang) {
   if (words <= 12 && parseAgenda(t)) return 'agenda';
   // (1.18) «prepárame para mañana»: errand.js (after the agenda, before the weather and the day's brief)
   if (words <= 12 && ERRAND_ASK.test(t)) return 'errand';
+  // (1.18) tarjetas, ensayos, entrevista, proyectos: school.js (after the errands)
+  if (words <= 16 && SCHOOL_ASK.test(t) && schoolWants(t)) return 'school';
   if (P.weather.test(t)) return 'weather';
   if (BRIEF_ASK.test(t) && words <= 8) return 'brief';
   if (P.news.test(t)) return 'news';
