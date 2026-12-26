@@ -15,6 +15,7 @@ import { SELF_ASK, TEST_ASK, selfAsk } from './selfcheck.js'; // (1.17.0) «rev�
 import { BRIEF_ASK, briefLine } from './briefing.js'; // (1.17.0) «mi resumen del día»: greeting, date, weather and two headlines
 import { parse as parseAgenda } from './calendar-core.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana»: tu agenda (calendar.js)
 import { ERRAND_ASK } from './errand-core.js'; // (1.18) «prepárame para mañana»: a whole errand (errand.js)
+import { PRACTICE_ASK } from './practice-core.js'; // (1.18) «practiquemos inglés»: a practice session (practice.js)
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
 import { parseCall, decide } from './call-core.js';
@@ -701,6 +702,7 @@ function pickHeard(heard) {
       if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t) || BRIEF_ASK.test(t) || SELF_ASK.test(t) || TEST_ASK.test(t)) return 3; // (1.14.0) her own quick answers
       if (t.split(/\s+/).length <= 12 && parseAgenda(t)) return 3; // (1.17.0) tu agenda («ponme dentista el jueves a las 5», «qué tengo mañana»): calendar-core.js
       if (t.split(/\s+/).length <= 12 && ERRAND_ASK.test(t)) return 3; // (1.18) «prepárame para mañana»: errand-core.js
+      if (t.split(/\s+/).length <= 14 && PRACTICE_ASK.test(t)) return 3; // (1.18) «practiquemos inglés»: practice-core.js
       return repair(t).verb ? 1 : 0;
     } catch { return 0; }
   };
@@ -789,6 +791,9 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   if (checked) return answer(checked.line, checked.face);
   const car = await dev.car?.heard?.(text, lang); // (1.18) modo coche: a message's reply, «sí» to send it (carmode.js); null otherwise
   if (car) return answer(car.line, car.face);
+  // (1.18) «practiquemos inglés»: while a practice session runs, what you say is hers (practice.js; quiet: shown here, said there)
+  const prac = await dev.practice?.heard?.(text, lang);
+  if (prac) { if (prac.line && !dev.chat?.open) dev.panel?.say({ kind: 'info', face: prac.face || 'smug', line: prac.line, quote: '', hold: Math.max(5000, prac.line.length * 55) }); return; }
   const held = lockedLine(); // (1.17) the app is locked: no expenses, memory, notices, messages, calls, clipboard, screen or AI until it's opened
   const dozing = Boolean(capri.dormant);
   capri.wake?.();
@@ -870,6 +875,8 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   }
   // (1.10.0) games, your chat history, a message by WhatsApp… (asks.js)
   const did = held ? null : extraAsk(text, lang);
+  // (1.18) quiet: practice.js says it itself, in its language, and keeps it out of the chat (shown here only)
+  if (did?.quiet) { const line = did.later ? await did.later : did.line; if (line && !dev.chat?.open) dev.panel?.say({ kind: 'info', face: did.face, line, quote: '', hold: Math.max(5000, line.length * 55) }); return; }
   if (did) return answer(did.later ? await did.later : did.line, did.face, text, true, null, did.say ? await did.say : null);
   if (!held && CHAT_ASK.test(text)) return chat.start();
   if (HELP_ASK.test(text)) return answer(t.help, 'smug');

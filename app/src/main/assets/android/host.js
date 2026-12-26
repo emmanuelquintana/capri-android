@@ -40,6 +40,7 @@ import { initLists, restoreRaw as restoreListsRaw } from './lists.js'; // (1.17)
 import { bills, saveBills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
 import { addFixed } from './expenses.js'; // (1.17.0) a fixed payment that charged goes into the expense book (once)
 import { calendarMode, restoreRaw as restoreCalendarRaw } from './calendar.js';
+import { practice } from './practice.js'; // (1.18) «practiquemos inglés»: a practice session with her, in the language you learn (practice.js)
 import { errands } from './errand.js'; // (1.18) «prepárame para mañana»: your day gathered, the steps proposed, done after your «sí» (errand.js)
 import { createUndo } from './undo.js'; // (1.17 «Deshacer») takes back what she saved (expenses, lists, agenda, payments, habits, places, routines, reminders) // (1.17.0) «ponme dentista el jueves a las 5», «planea mi día», «Mi agenda»: tu agenda, solo en este aparato
 import { tweak } from './phone-tweaks.js';
@@ -2687,6 +2688,7 @@ ready.then(() => {
     });
     // (1.18) «prepárame para mañana»: after the undo (each step is one of her commands, run through routineStep)
     window.dev.errands = errands({ lang: () => resolveLang(cfg.lang), run: routineStep, now: () => Date.now() });
+    window.dev.practice = practice({ lang: () => resolveLang(cfg.lang) }); // (1.18) «practiquemos inglés» (practice.js)
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);
