@@ -8,17 +8,20 @@ export const CODES = ['es', 'en', 'fr', 'pt', 'ru', 'vi', 'ja', 'de', 'it'];
 export const LOCALES = { es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU', vi: 'vi-VN', ja: 'ja-JP', de: 'de-DE', it: 'it-IT' };
 
 // NAMES[ui][code]: the language name as said in the ui language
-export const NAMES = {
-  es: { es: 'español', en: 'inglés', fr: 'francés', pt: 'portugués', ru: 'ruso', vi: 'vietnamita', ja: 'japonés', de: 'alemán', it: 'italiano' },
-  en: { es: 'Spanish', en: 'English', fr: 'French', pt: 'Portuguese', ru: 'Russian', vi: 'Vietnamese', ja: 'Japanese', de: 'German', it: 'Italian' },
-  fr: { es: 'espagnol', en: 'anglais', fr: 'français', pt: 'portugais', ru: 'russe', vi: 'vietnamien', ja: 'japonais', de: 'allemand', it: 'italien' },
-  pt: { es: 'espanhol', en: 'inglês', fr: 'francês', pt: 'português', ru: 'russo', vi: 'vietnamita', ja: 'japonês', de: 'alemão', it: 'italiano' },
-  ru: { es: 'испанский', en: 'английский', fr: 'французский', pt: 'португальский', ru: 'русский', vi: 'вьетнамский', ja: 'японский', de: 'немецкий', it: 'итальянский' },
-  vi: { es: 'tiếng Tây Ban Nha', en: 'tiếng Anh', fr: 'tiếng Pháp', pt: 'tiếng Bồ Đào Nha', ru: 'tiếng Nga', vi: 'tiếng Việt', ja: 'tiếng Nhật', de: 'tiếng Đức', it: 'tiếng Ý' },
-  ja: { es: 'スペイン語', en: '英語', fr: 'フランス語', pt: 'ポルトガル語', ru: 'ロシア語', vi: 'ベトナム語', ja: '日本語', de: 'ドイツ語', it: 'イタリア語' },
-  de: { es: 'Spanisch', en: 'Englisch', fr: 'Französisch', pt: 'Portugiesisch', ru: 'Russisch', vi: 'Vietnamesisch', ja: 'Japanisch', de: 'Deutsch', it: 'Italienisch' },
-  it: { es: 'spagnolo', en: 'inglese', fr: 'francese', pt: 'portoghese', ru: 'russo', vi: 'vietnamita', ja: 'giapponese', de: 'tedesco', it: 'italiano' },
+// the name of each language, said in each ui language: ROWS[code][i] is it in CODES[i] (order: es en fr pt ru vi ja de it)
+const ROWS = {
+  es: ['español', 'Spanish', 'espagnol', 'espanhol', 'испанский', 'tiếng Tây Ban Nha', 'スペイン語', 'Spanisch', 'spagnolo'],
+  en: ['inglés', 'English', 'anglais', 'inglês', 'английский', 'tiếng Anh', '英語', 'Englisch', 'inglese'],
+  fr: ['francés', 'French', 'français', 'francês', 'французский', 'tiếng Pháp', 'フランス語', 'Französisch', 'francese'],
+  pt: ['portugués', 'Portuguese', 'portugais', 'português', 'португальский', 'tiếng Bồ Đào Nha', 'ポルトガル語', 'Portugiesisch', 'portoghese'],
+  ru: ['ruso', 'Russian', 'russe', 'russo', 'русский', 'tiếng Nga', 'ロシア語', 'Russisch', 'russo'],
+  vi: ['vietnamita', 'Vietnamese', 'vietnamien', 'vietnamita', 'вьетнамский', 'tiếng Việt', 'ベトナム語', 'Vietnamesisch', 'vietnamita'],
+  ja: ['japonés', 'Japanese', 'japonais', 'japonês', 'японский', 'tiếng Nhật', '日本語', 'Japanisch', 'giapponese'],
+  de: ['alemán', 'German', 'allemand', 'alemão', 'немецкий', 'tiếng Đức', 'ドイツ語', 'Deutsch', 'tedesco'],
+  it: ['italiano', 'Italian', 'italien', 'italiano', 'итальянский', 'tiếng Ý', 'イタリア語', 'Italienisch', 'italiano'],
 };
+export const NAMES = Object.fromEntries(CODES.map((ui, i) => [ui, Object.fromEntries(CODES.map((c) => [c, ROWS[c][i]]))]));
+
 
 export const LEVELS = ['beginner', 'intermediate', 'advanced'];
 export const TAGS = ['tense', 'agreement', 'article', 'preposition', 'word-order', 'vocabulary', 'spelling', 'other'];
