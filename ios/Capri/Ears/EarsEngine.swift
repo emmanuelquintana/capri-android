@@ -59,6 +59,9 @@ final class EarsEngine {
     private var bargeOnly = false
     /// Solo en `queue`: la captura en curso es de interrupción (se transcribe y va a onBarge, no al chat).
     private var captureBarge = false
+    /// (1.18, practicar idiomas) Solo en `queue`: el locale que se practica (nil = no). Lo que se oye se transcribe con el
+    /// reconocimiento de Apple en el aparato en ese locale, nunca con Parakeet.
+    private var practiceLocale: String?
     /// Alguien empieza a hablar en el modo conversación (EarsController cuenta ahí los 3 min de silencio). En el hilo principal.
     var onSpeech: (() -> Void)?
     /// (1.18, interrumpirla) Lo que se oyó mientras ella habla (setBarge): sin nombre, tal cual. En el hilo principal.
@@ -473,6 +476,14 @@ final class EarsEngine {
         }
         let lang = self.lang
         let addName = captureNamed
+        // (1.18, practicar idiomas) lo que se practica: Apple en el aparato, en su locale (el audio no sale del teléfono)
+        if let locale = practiceLocale {
+            Task { [weak self] in
+                let text = await EarsEngine.appleTranscribe(samples, lang: lang, onDeviceOnly: true, localeId: locale)
+                self?.queue.async { self?.practiceHeard(text, barge: barge) }
+            }
+            return
+        }
         if barge {
             if let parakeet {
                 let text = parakeet.decode(samples: samples, sampleRate: Self.rate).text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -503,6 +514,25 @@ final class EarsEngine {
         }
     }
 
+    /// (1.18, practicar idiomas) El locale que se practica (nil = se acabó). Lo que se oye después va a `onHeard` tal cual,
+    /// sin «Capri, », y se transcribe en ese locale (en `queue`).
+    func setPractice(_ locale: String?) {
+        queue.async { [weak self] in
+            guard let self, self.practiceLocale != locale else { return }
+            self.practiceLocale = locale
+            self.resetState()
+        }
+    }
+
+    /// (1.18, practicar idiomas) Lo transcrito en la práctica (en `queue`): con barge, es una interrupción; si no, lo que dijiste.
+    private func practiceHeard(_ text: String, barge: Bool) {
+        if barge {
+            deliverBarge(text)
+        } else {
+            deliver(text, addName: false)
+        }
+    }
+
     /// (1.18, interrumpirla) Lo oído mientras ella habla, sin nombre añadido: EarsController decide si es parar o cambiar.
     private func deliverBarge(_ text: String) {
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -521,10 +551,19 @@ final class EarsEngine {
 
     // MARK: - Reconocimiento de Apple (teléfonos con poca memoria)
 
-    /// `onDeviceOnly` (notas de clase): si el teléfono no lo hace en su propio reconocedor, no se manda nada a Apple: "".
-    static func appleTranscribe(_ samples: [Float], lang: String, onDeviceOnly: Bool = false) async -> String {
+    /// (1.18, practicar idiomas) Si el teléfono reconoce `localeId` en el aparato, sin mandar el audio a Apple, y si el
+    /// permiso de voz no está negado. Sin esto la práctica no empieza: el audio no debe salir del teléfono.
+    static func practiceOnDevice(_ localeId: String) -> Bool {
+        guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: localeId)) else { return false }
+        let status = SFSpeechRecognizer.authorizationStatus()
+        return recognizer.supportsOnDeviceRecognition && status != .denied && status != .restricted
+    }
+
+    /// `onDeviceOnly` (notas de clase, práctica): si el teléfono no lo hace en su propio reconocedor, no se manda nada a Apple: "".
+    /// `localeId` (práctica) elige el idioma; si no, el de `lang`.
+    static func appleTranscribe(_ samples: [Float], lang: String, onDeviceOnly: Bool = false, localeId: String? = nil) async -> String {
         guard await AppleSpeechRecognizer.requestSpeechAuthorization(),
-              let recognizer = SFSpeechRecognizer(locale: Locale(identifier: lang == "en" ? "en-US" : "es-MX")),
+              let recognizer = SFSpeechRecognizer(locale: Locale(identifier: localeId ?? (lang == "en" ? "en-US" : "es-MX"))),
               recognizer.isAvailable,
               !onDeviceOnly || recognizer.supportsOnDeviceRecognition,
               let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(rate), channels: 1, interleaved: false),

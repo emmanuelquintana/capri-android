@@ -22,6 +22,8 @@ final class EarsController: ObservableObject {
     @Published private(set) var conversation = false
     /// (1.18, conversación seguida) La ventana está abierta: lo que digas sin su nombre va para ella (ChatView muestra «Te sigo escuchando»).
     @Published private(set) var followUpOpen = false
+    /// (1.18, practicar idiomas) El idioma que se practica mientras la práctica tiene el micro (nil = no). Lo oído va a la página.
+    private(set) var practiceLocale: String?
     /// (1.18, interrumpirla) Aviso del ajuste cuando el teléfono no puede cancelar su propia voz y se apaga solo. Nil = nada que decir.
     @Published private(set) var bargeInNote: String?
     /// (1.17) La red cuesta (datos del celular): se pregunta antes de bajar los modelos (RootView muestra el aviso).
@@ -49,6 +51,10 @@ final class EarsController: ObservableObject {
     private static let conversationIdleNanos: UInt64 = 180_000_000_000
     /// (1.18) Avisa a CallModeController cuando el modo conversación se apaga solo (silencio, chat cerrado o error del oído).
     var onConversationEnded: (() -> Void)?
+    /// (1.18, practicar idiomas) Lo que se oye durante la práctica (texto y locale): lo manda la página ("practice:heard"), no el chat.
+    var onPracticeHeard: ((String, String) -> Void)?
+    /// (1.18, practicar idiomas) Cuenta los milisegundos del micro de la práctica (practice:listen).
+    private var practiceTask: Task<Void, Never>?
     /// (1.18, conversación seguida) La ventana que sigue a su respuesta hablada (se cierra sola o con la petición).
     private var followUpTask: Task<Void, Never>?
     /// Cuándo se tomó la última petición tuya en voz: su respuesta hablada puede abrir la ventana (2 min como mucho).
@@ -271,6 +277,7 @@ final class EarsController: ObservableObject {
         if conversation { return true }
         refresh()
         guard engine != nil else { return false }
+        endPractice() // (1.18) la llamada toma el micro: la práctica lo suelta
         closeFollowUp() // (1.18) en la llamada no hay ventana: lo que digas se atiende siempre
         conversation = true
         syncConversation()
@@ -278,9 +285,40 @@ final class EarsController: ObservableObject {
         return true
     }
 
-    /// (1.18) El oído atiende sin su nombre mientras dura el modo conversación (la llamada) o la ventana de conversación seguida.
+    /// (1.18) El oído atiende sin su nombre mientras dura el modo conversación (la llamada), la ventana de conversación seguida
+    /// o la práctica de idiomas.
     private func syncConversation() {
-        engine?.setConversation(conversation || followUpOpen)
+        engine?.setConversation(conversation || followUpOpen || practiceLocale != nil)
+    }
+
+    // MARK: - Práctica de idiomas (1.18: PracticeHandlers.swift)
+
+    /// Abre el micro para practicar `locale` durante `ms` (lo pide practice:listen). False si el oído no está listo.
+    /// Si la llamada ya tiene el micro, no se toma: se atiende como siempre y la práctica no cambia nada.
+    func startPractice(locale: String, ms: Int) -> Bool {
+        if conversation { return true }
+        refresh()
+        guard engine != nil else { return false }
+        practiceLocale = locale
+        engine?.setPractice(locale)
+        syncConversation()
+        practiceTask?.cancel()
+        practiceTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(ms) * 1_000_000)
+            guard !Task.isCancelled else { return }
+            self?.endPractice()
+        }
+        return true
+    }
+
+    /// Suelta el micro de la práctica (ms = 0, o se acabó el tiempo): el oído vuelve a como estaba.
+    func endPractice() {
+        practiceTask?.cancel()
+        practiceTask = nil
+        guard practiceLocale != nil else { return }
+        practiceLocale = nil
+        engine?.setPractice(nil)
+        syncConversation()
     }
 
     /// Cada voz (la de ella o la tuya) lo mantiene vivo: si nadie habla 3 min, se apaga.
@@ -291,6 +329,13 @@ final class EarsController: ObservableObject {
             guard !Task.isCancelled else { return }
             self?.dropConversation()
         }
+    }
+
+    /// (1.18, practicar idiomas) Sin oído no hay práctica: el micro y el idioma se sueltan sin avisar a nadie.
+    private func dropPractice() {
+        practiceTask?.cancel()
+        practiceTask = nil
+        practiceLocale = nil
     }
 
     /// Apaga el modo conversación (el oído sigue escuchando con su nombre) y avisa a CallModeController.
@@ -341,6 +386,11 @@ final class EarsController: ObservableObject {
                 guard let self else { return }
                 self.awake = false
                 if self.conversation { self.armIdle() }
+                // (1.18, practicar idiomas) lo que se practica es de la página: no pasa por el chat ni por la ventana
+                if let locale = self.practiceLocale {
+                    if !text.isEmpty { self.onPracticeHeard?(text, locale) }
+                    return
+                }
                 // (1.18) la ventana de conversación seguida: una petición sin su nombre, o «gracias» que la cierra en silencio
                 guard let heard = self.throughFollowUp(text) else { return }
                 if !heard.isEmpty { self.askedByVoiceAt = Date() }
@@ -364,6 +414,7 @@ final class EarsController: ObservableObject {
                 self.awake = false
                 self.lastError = message
                 self.engine = nil
+                self.dropPractice()
                 self.dropConversation()
                 self.closeFollowUp()
                 self.bargeActive = false
@@ -384,6 +435,7 @@ final class EarsController: ObservableObject {
                     guard let self else { return }
                     self.defaults.set(false, forKey: Self.loadingKey)
                     self.engine = nil
+                    self.dropPractice()
                     self.dropConversation()
                     self.closeFollowUp()
                     self.bargeActive = false
@@ -395,6 +447,7 @@ final class EarsController: ObservableObject {
     }
 
     private func stopEngine() {
+        dropPractice()
         dropConversation()
         closeFollowUp()
         bargeActive = false
@@ -474,7 +527,8 @@ final class EarsController: ObservableObject {
             endBarge()
             let byVoice = sayHeardByVoice
             sayHeardByVoice = false
-            let ms = FollowUp.answerMs(setting: AppConfig.shared.string("followUp"), lastSpoken: spokenText,
+            // (1.18, practicar idiomas) durante la práctica no se abre la ventana: el micro ya es suyo
+            let ms = practiceLocale != nil ? 0 : FollowUp.answerMs(setting: AppConfig.shared.string("followUp"), lastSpoken: spokenText,
                                        answer: sayKind == "answer", askedByVoice: byVoice,
                                        live: conversation, screenOn: screenOn, restricted: false)
             if ms > 0 { openFollowUp(ms) }
