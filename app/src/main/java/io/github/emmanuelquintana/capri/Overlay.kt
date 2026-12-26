@@ -91,6 +91,9 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         webView = web
         if (Skins.newBuild(context, "overlay", false)) web.clearCache(true) // (1.13.11) a new build: no old page kept from the last one
         web.setBackgroundColor(Color.TRANSPARENT)
+        // (1.17, accesibilidad) her floating page is a picture over other apps: a screen reader skips it (it would otherwise
+        // read her sprite's page over every app); it listens again only while she takes the keyboard (setFocusable)
+        web.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         // (1.9.0) no layer of its own: on a screen-sized window that was a whole extra copy of the screen
         // in the GPU's memory, redrawn at every frame of hers. Short of that memory, some phones stopped
         // drawing parts of her page (grey boxes where her panel and she were) and its renderer was
@@ -125,9 +128,11 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = request.url.host != HOST
 
             override fun onPageFinished(view: WebView, url: String) {
+                Perf.noteWebView(context) // (1.17) Android 7: the WebView's version for this log
                 bridge.log.add("I", "page loaded (WebView ${Perf.webView()}${if (Perf.lite(context)) ", modo ligero" else ""})")
             }
 
+            @android.annotation.TargetApi(26) // Android only calls this on 26+ (RenderProcessGoneDetail is an Android 8 class)
             override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
                 // her page crashed or was killed for memory: a fresh one, not the whole app going down
                 restart("renderer gone (crash: ${detail.didCrash()})")
@@ -166,7 +171,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         // shown from the start: a hidden WebView gets no animation frames, and her page waits on them
         wm.addView(web, p)
         watchKeyboard(web)
-        web.loadUrl("https://$HOST/capri/src/renderer/index.html")
+        web.loadUrl("https://$HOST/capri/src/renderer/index.html" + if (quietIntro) "?quiet=1" else "")
         // (1.9.0) her page never came up (stuck on start): once more, fresh
         up = false
         val page = web
@@ -192,6 +197,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
 
     fun ready() {
         up = true
+        quietIntro = false
         aliveAt = System.currentTimeMillis()
         main.removeCallbacks(heartbeat)
         main.postDelayed(heartbeat, 10_000)
@@ -199,6 +205,8 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         // (1.12.0, Emma's screenshot: her, glitching, over Conecta 4) a fresh page (hers crashed or stopped
         // answering) came up shown, even while she was stepping aside for a game or a bank: it goes too,
         // once it's up (a hidden page gets no frames to come up with)
+        // (1.17) her chat with «Sin Capri en el chat» on: a page that comes up while it's in front stays out of sight too
+        if (chatShy) shy(true, "chat")
         main.post { if (shyNow) webView?.visibility = View.GONE }
     }
 
@@ -293,6 +301,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         val alt = WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM
         p.flags = if (on) p.flags and touch.inv() and focus.inv() and alt.inv() else p.flags or touch or focus or alt
         typing = on
+        web.importantForAccessibility = if (on) View.IMPORTANT_FOR_ACCESSIBILITY_AUTO else View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         wm.updateViewLayout(web, p)
         pads.reapply()
         if (on) web.requestFocus()
@@ -303,10 +312,10 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
      * Her menus up: the screen behind them blurred, where the phone can (Android 12 and later, with
      * window blur on: not in battery saver, not on every phone). Her page dims it either way.
      */
-    /** A little buzz under the finger (holding her long enough for her menu). No permission needed. */
-    fun haptic() = main.post {
+    /** A little buzz under the finger (holding her long enough for her menu; `soft`: petting her). No permission needed. */
+    fun haptic(soft: Boolean = false) = main.post {
         webView?.performHapticFeedback(
-            android.view.HapticFeedbackConstants.LONG_PRESS,
+            if (soft) android.view.HapticFeedbackConstants.KEYBOARD_TAP else android.view.HapticFeedbackConstants.LONG_PRESS,
             android.view.HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING,
         )
     }
@@ -416,7 +425,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
 
     private fun baseParams(w: Int, h: Int) = WindowManager.LayoutParams(
         w, h,
-        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+        Compat.overlayType(),
         WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
             WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED or
@@ -483,12 +492,18 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
 
         private var last: JSONArray = JSONArray()
 
+        // (1.17) a finger is down on one of the pads: they stay as they are until it's up. While she's touched
+        // her page asks for one pad instead of three (mane, waist, legs), and the other two went away: Android
+        // cancels a touch whose window goes, so holding or moving her by the waist or the legs did nothing.
+        private var fingerDown = false
+
         fun reapply() = update(last, lastDpr)
 
         fun update(given: JSONArray, dpr: Double) {
             last = given
             lastDpr = dpr
             lastRegions = given
+            if (fingerDown && !shyNow && !typing) return
             val list = if (shyNow) JSONArray() else given // (1.10.0) out of a bank's way: nothing of hers
             // the keyboard's top, in screen px: nothing of hers is touchable below it
             val floor = if (ime > 0) maxOf(context.resources.displayMetrics.heightPixels, webView?.height ?: 0) - ime else Int.MAX_VALUE
@@ -513,21 +528,33 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
                     p.x = r[0]; p.y = r[1]; p.width = r[2]; p.height = r[3]
                     p.flags = p.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
                     v.visibility = View.VISIBLE
+                    v.tag = null
                     if (i < rects.size) rects[i] = r else rects.add(r)
                 } else {
-                    if (v.visibility == View.GONE) continue
+                    val now = shyNow || typing
+                    if (v.visibility == View.GONE || (v.tag == PARKED && !now)) continue
                     p.flags = p.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
                     p.width = 1; p.height = 1
-                    v.visibility = View.GONE
+                    // (1.17) a moment without taking touches before its window goes: a finger may be landing on it right now,
+                    // and Android cancels the touch of a window that goes
+                    if (now) v.visibility = View.GONE else { v.tag = PARKED; v.postDelayed({ retire(v) }, 500) }
                     if (i < rects.size) rects[i] = IntArray(4)
                 }
                 try { wm.updateViewLayout(v, p) } catch (_: Exception) {}
             }
         }
 
+        private fun retire(v: View) {
+            if (v.tag != PARKED || v !in views) return
+            if (fingerDown) { v.postDelayed({ retire(v) }, 500); return }
+            v.visibility = View.GONE
+            try { wm.updateViewLayout(v, v.layoutParams) } catch (_: Exception) {}
+        }
+
         private fun add() {
             val v = View(context)
             v.setOnTouchListener { pad, ev -> forward(pad, ev) }
+            v.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO // (1.17) touch pads, nothing for a screen reader to land on
             val p = baseParams(1, 1).apply {
                 flags = flags or WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
             }
@@ -539,14 +566,45 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         // The finger on a pad, handed to her page at the same place on screen. Placed from the
         // event's raw position, so a pad that moves under the finger mid-drag changes nothing.
         private fun forward(pad: View, ev: MotionEvent): Boolean {
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_DOWN -> fingerDown = true
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    fingerDown = false
+                    pad.post { reapply() } // where she is now (after her page got this one)
+                }
+            }
             val web = webView ?: return false
             val at = IntArray(2)
             web.getLocationOnScreen(at)
             val copy = finger(ev) ?: return true
+            missed(ev, ev.rawX - ev.x - at[0], ev.rawY - ev.y - at[1], web)
             copy.offsetLocation(ev.rawX - ev.x - at[0], ev.rawY - ev.y - at[1])
             web.dispatchTouchEvent(copy)
             copy.recycle()
             return true
+        }
+
+        // (1.17) A phone short of breath hands over many moves as one, and the WebView tells her page only the last: a finger
+        // going back and forth on her looked like one that went somewhere. The ones before, one by one (none on a phone that keeps up).
+        private fun missed(ev: MotionEvent, dx: Float, dy: Float, web: WebView) {
+            val h = ev.historySize
+            if (ev.actionMasked != MotionEvent.ACTION_MOVE || h == 0 || ev.eventTime - ev.getHistoricalEventTime(0) < 32) return
+            val n = ev.pointerCount
+            val props = Array(n) { i -> MotionEvent.PointerProperties().also { ev.getPointerProperties(i, it); it.toolType = MotionEvent.TOOL_TYPE_FINGER } }
+            var last = 0L
+            for (k in 0 until h) {
+                val t = ev.getHistoricalEventTime(k)
+                if (t - last < 16) continue
+                last = t
+                val coords = Array(n) { i -> MotionEvent.PointerCoords().also { ev.getHistoricalPointerCoords(i, k, it) } }
+                val one = MotionEvent.obtain(
+                    ev.downTime, t, ev.action, n, props, coords, ev.metaState, 0,
+                    ev.xPrecision, ev.yPrecision, ev.deviceId, ev.edgeFlags, android.view.InputDevice.SOURCE_TOUCHSCREEN, ev.flags,
+                )
+                one.offsetLocation(dx, dy)
+                web.dispatchTouchEvent(one)
+                one.recycle()
+            }
         }
 
         // (1.9.1) "não consigo clicar na capri com o mouse": a mouse (or a phone used with keyboard and
@@ -573,10 +631,17 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
             for (v in views) try { wm.removeView(v) } catch (_: Exception) {}
             views.clear()
             rects.clear()
+            fingerDown = false
         }
     }
 
     companion object {
+        /** (1.17) The app's Chat tab is in front with «Sin Capri en el chat» on (MainActivity.syncChatShy). */
+        @Volatile var chatShy = false
+
+        /** (1.17) She starts because you wrote to her in the app's chat: no giant intro over your messages (the page gets ?quiet=1). */
+        @Volatile var quietIntro = false
+
         /** (1.12.2) her page's scale on a DeX monitor (her own Tamaño setting still applies on top). */
         private const val DEX_ZOOM = 0.6
 
@@ -602,6 +667,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
         // the host Android reserves for an app's own files in a WebView (never a real site)
         const val HOST = "appassets.androidplatform.net"
         private const val MAX_PADS = 10
+        private const val PARKED = "parked" // a touch pad on its way out (TouchPads.retire)
         private const val MAX_PASSTHROUGH_ALPHA = 0.8f
     }
 }

@@ -20,7 +20,7 @@ struct VoiceSettingsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     if page != .root {
-                        VoiceBackRow(title: "Ajustes de voz") {
+                        VoiceBackRow(title: T("Ajustes de voz")) {
                             note = ""
                             page = .root
                         }
@@ -76,9 +76,9 @@ struct VoiceSettingsView: View {
 
     private var whereText: String {
         if cloud && !hasKey {
-            return "Elegiste la nube, pero falta tu clave: ponla en «Voz en la nube»."
+            return T("Elegiste la nube, pero falta tu clave: ponla en «Voz en la nube».")
         }
-        return cloud ? "Sus respuestas: en la nube (Fish Audio)." : "Sus respuestas: local, en este teléfono."
+        return cloud ? T("Sus respuestas: en la nube (Fish Audio).") : T("Sus respuestas: local, en este teléfono.")
     }
 
     private var accents: [VoiceOption<String>] {
@@ -92,22 +92,22 @@ struct VoiceSettingsView: View {
     private var modeWhy: String {
         switch vm.text("voiceMode", "automatic") {
         case "fidelity":
-            return "Máxima fidelidad: solo su voz. Las respuestas nuevas con su voz si tienes uno de sus motores; si no, por escrito.\n" + VoiceText.fidelityNote
+            return T("Máxima fidelidad: solo su voz. Las respuestas nuevas con su voz si tienes uno de sus motores; si no, por escrito.\n") + VoiceText.fidelityNote
         case "custom":
-            return "Personalizado: tú eliges el motor abajo.\n" + VoiceText.answerNote
+            return T("Personalizado: tú eliges el motor abajo.\n") + VoiceText.answerNote
         case "light":
-            return "Ligero: nunca se carga un modelo. Sus frases (sin modelo) y la voz del teléfono."
+            return T("Ligero: nunca se carga un modelo. Sus frases (sin modelo) y la voz del teléfono.")
         default:
-            return "Automático/Equilibrado: sus frases para sus momentos; las respuestas nuevas con la voz de la nube si la tienes puesta, si no con la voz del teléfono.\n" + VoiceText.answerNote
+            return T("Automático/Equilibrado: sus frases para sus momentos; las respuestas nuevas con la voz de la nube si la tienes puesta, si no con la voz del teléfono.\n") + VoiceText.answerNote
         }
     }
 
     /// Los motores de respuesta: el neuronal aún no existe en iPhone.
     private var engineOptions: [VoiceOption<String>] {
         [
-            VoiceOption(value: "system", title: "Voz del teléfono"),
-            VoiceOption(value: "neural", title: "Su voz (próximamente en iPhone)", enabled: false),
-            VoiceOption(value: "text", title: "Solo texto"),
+            VoiceOption(value: "system", title: T("Voz del teléfono")),
+            VoiceOption(value: "neural", title: T("Su voz (próximamente en iPhone)"), enabled: false),
+            VoiceOption(value: "text", title: T("Solo texto")),
         ]
     }
 
@@ -132,26 +132,26 @@ struct VoiceSettingsView: View {
     private func testClip() {
         note = ""
         guard vm.bool("voiceClips", true) else {
-            note = "«Frases con su voz» está apagado: préndelo para oírla."
+            note = T("«Frases con su voz» está apagado: préndelo para oírla.")
             return
         }
         guard vm.bool("speak", true) else {
-            note = "Su voz está apagada (Su voz › Activado)."
+            note = T("Su voz está apagada (Su voz › Activado).")
             return
         }
         guard AVAudioSession.sharedInstance().outputVolume > 0 else {
-            note = "Tu volumen multimedia está en 0: súbelo y prueba otra vez."
+            note = T("Tu volumen multimedia está en 0: súbelo y prueba otra vez.")
             return
         }
         let tag = VoiceService.voiceLanguage(for: language) ?? "es-MX"
         guard let library = model.voice.libraries.values.first(where: { $0.language == tag }) else {
-            note = "Aún no están sus frases: primero toca «Bajar su voz»."
+            note = T("Aún no están sus frases: primero toca «Bajar su voz».")
             return
         }
         let greetings = library.clips.filter { $0.eventId.hasPrefix("greeting") }
         let pool = greetings.isEmpty ? library.clips : greetings
         guard let clip = pool.randomElement() else {
-            note = "Aún no están sus frases: primero toca «Bajar su voz»."
+            note = T("Aún no están sus frases: primero toca «Bajar su voz».")
             return
         }
         let lang = language
@@ -182,39 +182,39 @@ struct VoiceSettingsView: View {
 
     private var rootPage: some View {
         VStack(alignment: .leading, spacing: 18) {
-            HudLabel("Ajustes de voz")
-            VoiceHow("Su voz: bajarla, sus motores para respuestas nuevas, sus frases, sus oídos y la voz del teléfono.")
+            HudLabel(T("Ajustes de voz"))
+            VoiceHow(T("Su voz: bajarla, sus motores para respuestas nuevas, sus frases, sus oídos y la voz del teléfono."))
 
             // Igual que el botón «¿CÓMO LE PONGO SU VOZ?» de Android: lleva a la pantalla de bajar su voz.
             Button {
                 page = .get
             } label: {
-                Text("¿Cómo le pongo su voz?")
+                Text(T("¿Cómo le pongo su voz?"))
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(HudButtonStyle(.line))
 
             VoiceCard {
-                HudLabel("Su voz")
-                VoiceTitle("Su voz")
-                VoiceHow("Apagada: te sigue escuchando y respondiendo, pero solo por escrito.")
+                HudLabel(T("Su voz"))
+                VoiceTitle(T("Su voz"))
+                VoiceHow(T("Apagada: te sigue escuchando y respondiendo, pero solo por escrito."))
                 VoiceChoice(options: VoiceOptions.onOff, selected: vm.bool("speak", true)) { value in
                     vm.setBool("speak", value)
                 }
-                VoiceTitle("Leer en voz alta lo que responde en el chat")
-                VoiceHow("Lo que te contesta en su chat (su burbuja y la pestaña Chat) también lo dice en voz alta, no solo cuando le hablas. Si la respuesta es larga, dice sus primeras frases.")
+                VoiceTitle(T("Leer en voz alta lo que responde en el chat"))
+                VoiceHow(T("Lo que te contesta en su chat (su burbuja y la pestaña Chat) también lo dice en voz alta, no solo cuando le hablas. Si la respuesta es larga, dice sus primeras frases."))
                 VoiceChoice(options: VoiceOptions.onOff, selected: vm.bool("speakChat", true)) { value in
                     vm.setBool("speakChat", value)
                 }
             }
 
             VoiceCard(accent: Hud.yellow) {
-                VoiceTitle("Voz: en la nube o local")
-                VoiceHow("En la nube responde con Fish Audio (tu clave, necesita internet). Local usa su voz en este teléfono. Sin internet siempre usa la local.")
+                VoiceTitle(T("Voz: en la nube o local"))
+                VoiceHow(T("En la nube responde con Fish Audio (tu clave, necesita internet). Local usa su voz en este teléfono. Sin internet siempre usa la local."))
                 VoiceChoice(
                     options: [
-                        VoiceOption<Bool>(value: false, title: "Local"),
-                        VoiceOption<Bool>(value: true, title: "En la nube"),
+                        VoiceOption<Bool>(value: false, title: T("Local")),
+                        VoiceOption<Bool>(value: true, title: T("En la nube")),
                     ],
                     selected: cloud
                 ) { value in
@@ -227,37 +227,37 @@ struct VoiceSettingsView: View {
             }
 
             VoiceEntry(
-                title: "Bajar su voz",
-                how: "Sus frases grabadas y su voz en el teléfono, se bajan una vez.",
+                title: T("Bajar su voz"),
+                how: T("Sus frases grabadas y su voz en el teléfono, se bajan una vez."),
                 accent: Hud.yellow
             ) {
                 page = .get
             }
             VoiceEntry(
-                title: "Voz en la nube: ElevenLabs o Fish Audio (clave API)",
-                how: "Tu clave de ElevenLabs o Fish Audio: una voz natural en cada respuesta.",
+                title: T("Voz en la nube: ElevenLabs o Fish Audio (clave API)"),
+                how: T("Tu clave de ElevenLabs o Fish Audio: una voz natural en cada respuesta."),
                 accent: Hud.cyan
             ) {
                 page = .cloud
             }
             VoiceEntry(
-                title: "GPT Live (voz en tiempo real)",
-                how: "Habla en tiempo real con OpenAI, con tu propia clave.",
+                title: T("GPT Live (voz en tiempo real)"),
+                how: T("Habla en tiempo real con OpenAI, con tu propia clave."),
                 accent: Hud.yellow,
                 soon: true
             ) {
                 page = .live
             }
             VoiceEntry(
-                title: "Cómo suena",
-                how: "Tono, velocidad, acento y la voz del teléfono.",
+                title: T("Cómo suena"),
+                how: T("Tono, velocidad, acento y la voz del teléfono."),
                 accent: Hud.mane
             ) {
                 page = .sound
             }
             VoiceEntry(
-                title: "Sus oídos",
-                how: "«Capri, …», solo tu voz y el ruido de tu alrededor.",
+                title: T("Sus oídos"),
+                how: T("«Capri, …», solo tu voz y el ruido de tu alrededor."),
                 accent: Hud.green,
                 soon: true
             ) {
@@ -265,8 +265,8 @@ struct VoiceSettingsView: View {
             }
             if !cloud {
                 VoiceEntry(
-                    title: "Ajustes avanzados",
-                    how: "Su voz local: frases, modos, motores y paquetes.",
+                    title: T("Ajustes avanzados"),
+                    how: T("Su voz local: frases, modos, motores y paquetes."),
                     accent: Hud.mane
                 ) {
                     page = .advanced
@@ -279,7 +279,7 @@ struct VoiceSettingsView: View {
 
     private var getPage: some View {
         VStack(alignment: .leading, spacing: 18) {
-            pageHeader("Bajar su voz", "Sus frases grabadas y su voz en el teléfono, se bajan una vez.")
+            pageHeader(T("Bajar su voz"), T("Sus frases grabadas y su voz en el teléfono, se bajan una vez."))
             VoicePacksCard(voice: model.voice)
         }
     }
@@ -288,7 +288,7 @@ struct VoiceSettingsView: View {
 
     private var cloudPage: some View {
         VStack(alignment: .leading, spacing: 18) {
-            pageHeader("Voz en la nube: ElevenLabs o Fish Audio (clave API)", "Tu clave de ElevenLabs o Fish Audio: una voz natural en cada respuesta.")
+            pageHeader(T("Voz en la nube: ElevenLabs o Fish Audio (clave API)"), T("Tu clave de ElevenLabs o Fish Audio: una voz natural en cada respuesta."))
             VoiceCloudCard(vm: vm, language: language)
         }
     }
@@ -297,7 +297,7 @@ struct VoiceSettingsView: View {
 
     private var livePage: some View {
         VStack(alignment: .leading, spacing: 18) {
-            pageHeader("GPT Live (voz en tiempo real)", "Habla con ella en voz alta y en tiempo real (API Realtime de OpenAI) y interrúmpela cuando quieras. Usa tu propia clave de OpenAI.")
+            pageHeader(T("GPT Live (voz en tiempo real)"), T("Habla con ella en voz alta y en tiempo real (API Realtime de OpenAI) y interrúmpela cuando quieras. Usa tu propia clave de OpenAI."))
             VoiceCard(accent: Hud.yellow) {
                 VoiceSoonTag()
             }
@@ -310,29 +310,29 @@ struct VoiceSettingsView: View {
 
     private var soundPage: some View {
         VStack(alignment: .leading, spacing: 18) {
-            pageHeader("Cómo suena", "Tono, velocidad, acento y la voz del teléfono.")
+            pageHeader(T("Cómo suena"), T("Tono, velocidad, acento y la voz del teléfono."))
             VoiceCard {
-                VoiceTitle("Su voz")
+                VoiceTitle(T("Su voz"))
                 VoiceChoice(options: VoiceOptions.pitches, selected: vm.number("voicePitch", 1.0)) { value in
                     vm.setNumber("voicePitch", value)
                 }
-                VoiceTitle("Qué tan rápido habla")
+                VoiceTitle(T("Qué tan rápido habla"))
                 VoiceChoice(options: VoiceOptions.rates, selected: vm.number("voiceRate", 1.0)) { value in
                     vm.setNumber("voiceRate", value)
                 }
                 if !accents.isEmpty {
-                    VoiceTitle("Su acento")
-                    VoiceHow("Cómo suena en este idioma, como se habla en cada lugar (también le ayuda a entenderte). Si tu teléfono no tiene voz para alguno, usa la de siempre de ese idioma; el motor de voz de Google tiene casi todos.")
+                    VoiceTitle(T("Su acento"))
+                    VoiceHow(T("Cómo suena en este idioma, como se habla en cada lugar (también le ayuda a entenderte). Si tu teléfono no tiene voz para alguno, usa la de siempre de ese idioma; el motor de voz de Google tiene casi todos."))
                     VoiceChoice(options: accents, selected: vm.text("voiceAccent_\(base)", accentDefault)) { value in
                         vm.setText("voiceAccent_\(base)", value)
                     }
                 }
-                VoiceTitle("Voz del teléfono")
-                VoiceHow("Cuando habla con la voz del teléfono (su voz no está instalada, u otro idioma), elige la que más se le parezca.")
+                VoiceTitle(T("Voz del teléfono"))
+                VoiceHow(T("Cuando habla con la voz del teléfono (su voz no está instalada, u otro idioma), elige la que más se le parezca."))
                 Button {
                     showPhoneVoices = true
                 } label: {
-                    Text(verbatim: "Escuchar y elegir ›")
+                    Text(verbatim: T("Escuchar y elegir ›"))
                 }
                 .buttonStyle(HudButtonStyle(.line))
             }
@@ -346,38 +346,36 @@ struct VoiceSettingsView: View {
 
     private var earsPage: some View {
         VStack(alignment: .leading, spacing: 18) {
-            pageHeader("Sus oídos", "«Capri, …», solo tu voz y el ruido de tu alrededor.")
+            pageHeader(T("Sus oídos"), T("«Capri, …», solo tu voz y el ruido de tu alrededor."))
+            MicInputCard()
             VoiceCard(accent: Hud.green) {
                 VoiceHow(VoiceText.earsNote)
                 EarsControlsBlock(language: language)
-                VoiceSoonBlock("Solo mi voz", "Al activarlo aprende tu voz: dile «Capri, hola» 3 veces, cerca del teléfono y sin tele ni videos sonando. Hasta que te conozca, ignora a todos. Se queda en tu teléfono.") {
+                VoiceSoonBlock(T("Solo mi voz"), T("Al activarlo aprende tu voz: dile «Capri, hola» 3 veces, cerca del teléfono y sin tele ni videos sonando. Hasta que te conozca, ignora a todos. Se queda en tu teléfono.")) {
                     EmptyView()
                 }
-                VoiceSoonBlock("Recordar mi voz en mis otros teléfonos", "Tu huella de voz (solo una lista de números, nunca grabaciones) se guarda con tu cuenta. Apagado por defecto.") {
+                VoiceSoonBlock(T("Recordar mi voz en mis otros teléfonos"), T("Tu huella de voz (solo una lista de números, nunca grabaciones) se guarda con tu cuenta. Apagado por defecto.")) {
                     VoiceChoice(options: VoiceOptions.onOff, selected: false) { _ in }
                 }
-                VoiceSoonBlock("Micrófono", "Qué micrófono usan sus oídos. Automático usa los audífonos si hay unos conectados.") {
+                VoiceSoonBlock(T("Salida de su voz"), T("Por dónde suena su voz: automático (lo decide el sistema), la bocina del teléfono o los audífonos.")) {
                     VoiceChoice(options: VoiceOptions.routes, selected: "auto") { _ in }
                 }
-                VoiceSoonBlock("Salida de su voz", "Por dónde suena su voz: automático (lo decide el sistema), la bocina del teléfono o los audífonos.") {
-                    VoiceChoice(options: VoiceOptions.routes, selected: "auto") { _ in }
-                }
-                VoiceSoonBlock("Conversación continua (experimental)", "Mientras esté activa, Capri escucha sin esperar su nombre. Puede haber activaciones por su propia voz o por ruido. Apágala cuando termines.") {
+                VoiceSoonBlock(T("Conversación continua (experimental)"), T("Mientras esté activa, Capri escucha sin esperar su nombre. Puede haber activaciones por su propia voz o por ruido. Apágala cuando termines.")) {
                     VoiceChoice(options: VoiceOptions.onOff, selected: false) { _ in }
                 }
-                VoiceSoonBlock("Proyectar a otra pantalla", "Su cara, en grande: con cable HDMI/USB-C o pantalla inalámbrica va a esa pantalla; si tu tele solo duplica el teléfono (Smart View, Chromecast), ocupa la pantalla del teléfono y la tele la muestra. Capri tiene que estar encendida.") {
+                VoiceSoonBlock(T("Proyectar a otra pantalla"), T("Su cara, en grande: con cable HDMI/USB-C o pantalla inalámbrica va a esa pantalla; si tu tele solo duplica el teléfono (Smart View, Chromecast), ocupa la pantalla del teléfono y la tele la muestra. Capri tiene que estar encendida.")) {
                     EmptyView()
                 }
-                VoiceSoonBlock("Filtro de ruido", "Con gente o la tele de fondo, puede creer que oyó su nombre. Más estricto: solo te contesta si «Capri» es lo primero que dices y se oye claro. En estricto tampoco cuenta lo que oye mientras mueves el teléfono.") {
+                VoiceSoonBlock(T("Filtro de ruido"), T("Con gente o la tele de fondo, puede creer que oyó su nombre. Más estricto: solo te contesta si «Capri» es lo primero que dices y se oye claro. En estricto tampoco cuenta lo que oye mientras mueves el teléfono.")) {
                     VoiceChoice(options: VoiceOptions.filters, selected: vm.text("voiceFilter", "normal")) { _ in }
                 }
-                VoiceSoonBlock("Cómo hablas", "El ritmo con el que hablas, para que sus oídos te entiendan mejor.") {
+                VoiceSoonBlock(T("Cómo hablas"), T("El ritmo con el que hablas, para que sus oídos te entiendan mejor.")) {
                     VoiceChoice(options: VoiceOptions.paces, selected: vm.text("voicePace", "normal")) { _ in }
                 }
-                VoiceSoonBlock("Oído más fino con tu propia clave", "Después de decir su nombre, lo que le pides lo escribe un modelo Whisper en la nube, con tu clave de Groq (gratis) o de OpenAI. Solo se envía el sonido de esa petición, y solo después de su nombre.") {
+                VoiceSoonBlock(T("Oído más fino con tu propia clave"), T("Después de decir su nombre, lo que le pides lo escribe un modelo Whisper en la nube, con tu clave de Groq (gratis) o de OpenAI. Solo se envía el sonido de esa petición, y solo después de su nombre.")) {
                     VoiceChoice(options: VoiceOptions.onOff, selected: vm.bool("cloudEars", false)) { _ in }
                 }
-                VoiceSoonBlock("Oído neuronal opcional", "El modelo pequeño de sus oídos, que escucha su nombre sin conexión. Se baja una vez por idioma, si lo quieres.") {
+                VoiceSoonBlock(T("Oído neuronal opcional"), T("El modelo pequeño de sus oídos, que escucha su nombre sin conexión. Se baja una vez por idioma, si lo quieres.")) {
                     EmptyView()
                 }
             }
@@ -388,35 +386,35 @@ struct VoiceSettingsView: View {
 
     private var advancedPage: some View {
         VStack(alignment: .leading, spacing: 18) {
-            pageHeader("Ajustes avanzados", "Su voz local: frases, modos, motores y paquetes.")
+            pageHeader(T("Ajustes avanzados"), T("Su voz local: frases, modos, motores y paquetes."))
             VoiceCard {
-                VoiceTitle("Frases con su voz")
+                VoiceTitle(T("Frases con su voz"))
                 VoiceChoice(options: VoiceOptions.onOff, selected: vm.bool("voiceClips", true)) { value in
                     vm.setBool("voiceClips", value)
                 }
-                VoiceTitle("Rendimiento")
+                VoiceTitle(T("Rendimiento"))
                 VoiceChoice(options: VoiceOptions.modes, selected: vm.text("voiceMode", "automatic")) { mode in
                     setMode(mode)
                 }
                 VoiceNote(modeWhy, color: Hud.paper2)
-                VoiceTitle("Sus respuestas nuevas")
-                VoiceHow("Las respuestas de su IA (Gemini, Grok…) siempre se dicen tal cual: con la voz del teléfono o solo por escrito.")
+                VoiceTitle(T("Sus respuestas nuevas"))
+                VoiceHow(T("Las respuestas de su IA (Gemini, Grok…) siempre se dicen tal cual: con la voz del teléfono o solo por escrito."))
                 VoiceChoice(options: engineOptions, selected: vm.text("voiceEngine", "system")) { engine in
                     pickEngine(engine)
                 }
-                VoiceTitle("Volumen de sus frases")
+                VoiceTitle(T("Volumen de sus frases"))
                 VoiceChoice(options: VoiceOptions.clipVolumes, selected: vm.number("voiceClipVolume", 1.0)) { value in
                     vm.setNumber("voiceClipVolume", value)
                 }
-                VoiceTitle("Velocidad de sus frases")
+                VoiceTitle(T("Velocidad de sus frases"))
                 VoiceChoice(options: VoiceOptions.clipSpeeds, selected: vm.number("voiceClipSpeed", 1.0)) { value in
                     vm.setNumber("voiceClipSpeed", value)
                 }
-                VoiceHow("Acabado SIGNATURE V7.2: ya viene dentro de sus frases en español (nunca se aplica dos veces). En inglés va sin efecto, como se aprobó.")
+                VoiceHow(T("Acabado SIGNATURE V7.2: ya viene dentro de sus frases en español (nunca se aplica dos veces). En inglés va sin efecto, como se aprobó."))
                 Button {
                     testClip()
                 } label: {
-                    Text(verbatim: "Probar su voz")
+                    Text(verbatim: T("Probar su voz"))
                 }
                 .buttonStyle(HudButtonStyle(.line))
                 if !note.isEmpty {
@@ -424,7 +422,7 @@ struct VoiceSettingsView: View {
                 }
             }
             VoiceCard(accent: Hud.yellow) {
-                VoiceSoonBlock("Sus motores (voz neuronal)", "Para que diga todo con su voz, también las respuestas de su IA, sin internet. Se bajan de Hugging Face y se comprueban por SHA-256.") {
+                VoiceSoonBlock(T("Sus motores (voz neuronal)"), T("Para que diga todo con su voz, también las respuestas de su IA, sin internet. Se bajan de Hugging Face y se comprueban por SHA-256.")) {
                     EmptyView()
                 }
             }

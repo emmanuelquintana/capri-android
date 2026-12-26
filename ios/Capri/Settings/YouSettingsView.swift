@@ -125,7 +125,7 @@ struct SettingsUnavailable: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("NO DISPONIBLE EN IPHONE")
+            Text(T("NO DISPONIBLE EN IPHONE"))
                 .font(HudFont.mono(12))
                 .tracking(1.2)
                 .foregroundStyle(Hud.yellow)
@@ -197,70 +197,70 @@ struct YouSettingsView: View {
     var body: some View {
         SettingsScreen(
             title: "Tú",
-            intro: "Lo que Capri sabe de ti: cómo te llama, tu cumpleaños, lo que recuerda y cómo te cuida."
+            intro: T("Lo que Capri sabe de ti: cómo te llama, tu cumpleaños, lo que recuerda y cómo te cuida.")
         ) {
             NameCard()
 
             NavigationLink {
                 AccountSettingsPage()
             } label: {
-                SettingsEntryLabel(title: "Tu cuenta", how: "Tu memoria y tus ajustes guardados en la nube.")
+                SettingsEntryLabel(title: T("Tu cuenta"), how: T("Tu memoria y tus ajustes guardados en la nube."))
             }
             .buttonStyle(.plain)
 
             NavigationLink {
                 MemorySettingsPage()
             } label: {
-                SettingsEntryLabel(title: "Lo que recuerda de ti", how: "Lo que recuerda de ti y lo que quieres que olvide.")
+                SettingsEntryLabel(title: T("Lo que recuerda de ti"), how: T("Lo que recuerda de ti y lo que quieres que olvide."))
             }
             .buttonStyle(.plain)
 
             Button {
                 SettingsKit.open("chatlog")
             } label: {
-                SettingsEntryLabel(title: "Historial de chat", how: "Todas tus pláticas con ella.")
+                SettingsEntryLabel(title: T("Historial de chat"), how: T("Todas tus pláticas con ella."))
             }
             .buttonStyle(.plain)
 
             NavigationLink {
                 NeuroSettingsPage()
             } label: {
-                SettingsEntryLabel(title: "Neurodanzas", how: "Las neurodanzas que graba para ti.")
+                SettingsEntryLabel(title: T("Neurodanzas"), how: T("Las neurodanzas que graba para ti."))
             }
             .buttonStyle(.plain)
 
             NavigationLink {
                 BirthdaySettingsPage()
             } label: {
-                SettingsEntryLabel(title: "Tu cumpleaños", how: "Ese día te celebra.")
+                SettingsEntryLabel(title: T("Tu cumpleaños"), how: T("Ese día te celebra."))
             }
             .buttonStyle(.plain)
 
             NavigationLink {
                 TreatSettingsPage()
             } label: {
-                SettingsEntryLabel(title: "Cómo te trata", how: "Tus pronombres y algunos detalles.")
+                SettingsEntryLabel(title: T("Cómo te trata"), how: T("Tus pronombres y algunos detalles."))
             }
             .buttonStyle(.plain)
 
             NavigationLink {
                 AgendaSettingsPage()
             } label: {
-                SettingsEntryLabel(title: "Tus clases y tu calendario", how: "Tus clases y, si quieres, tu calendario.")
+                SettingsEntryLabel(title: T("Tus clases y tu calendario"), how: T("Tus clases y, si quieres, tu calendario."))
             }
             .buttonStyle(.plain)
 
             NavigationLink {
                 SleepSettingsPage()
             } label: {
-                SettingsEntryLabel(title: "Modo sueño", how: "Capri duerme contigo y, si quieres, te despierta.")
+                SettingsEntryLabel(title: T("Modo sueño"), how: T("Capri duerme contigo y, si quieres, te despierta."))
             }
             .buttonStyle(.plain)
 
             NavigationLink {
                 ScanSettingsPage()
             } label: {
-                SettingsEntryLabel(title: "Escáner de seguridad", how: "Revisa tus apps y archivos buscando señales de alerta.")
+                SettingsEntryLabel(title: T("Escáner de seguridad"), how: T("Revisa tus apps y archivos buscando señales de alerta."))
             }
             .buttonStyle(.plain)
         }
@@ -281,8 +281,8 @@ private struct NameCard: View {
 
     var body: some View {
         SettingsCard {
-            SettingsTitle(text: "Cómo te llama")
-            TextField("Tu nombre o apodo", text: name)
+            SettingsTitle(text: T("Cómo te llama"))
+            TextField(T("Tu nombre o apodo"), text: name)
                 .font(HudFont.body(17))
                 .foregroundStyle(Hud.paper)
                 .tint(Hud.yellow)
@@ -299,12 +299,12 @@ private struct NameCard: View {
 /// Tú › Tu cuenta. La cuenta (Account.kt) depende del inicio de sesión de Android: en iPhone se ve, pero no funciona.
 private struct AccountSettingsPage: View {
     var body: some View {
-        SettingsScreen(title: "Tu cuenta") {
+        SettingsScreen(title: T("Tu cuenta")) {
             SettingsCard(frame: Hud.cyan) {
-                SettingsTitle(text: "Tu cuenta", color: Hud.cyan)
-                SettingsBody(text: "Entra y su memoria de ti, tus ajustes, tus clases y tu chat se guardan en la nube: en un teléfono nuevo o al reinstalar, te sigue recordando. Tus claves de IA nunca salen de este teléfono.")
-                SettingsBody(text: "Sin cuenta", color: Hud.paper, size: 14)
-                SettingsUnavailable(text: "La cuenta todavía no está en iPhone. Por ahora tu memoria, tus ajustes y tus clases se quedan en este teléfono.")
+                SettingsTitle(text: T("Tu cuenta"), color: Hud.cyan)
+                SettingsBody(text: T("Entra y su memoria de ti, tus ajustes, tus clases y tu chat se guardan en la nube: en un teléfono nuevo o al reinstalar, te sigue recordando. Tus claves de IA nunca salen de este teléfono."))
+                SettingsBody(text: T("Sin cuenta"), color: Hud.paper, size: 14)
+                SettingsUnavailable(text: T("La cuenta todavía no está en iPhone. Por ahora tu memoria, tus ajustes y tus clases se quedan en este teléfono."))
             }
 
             // (sin cuenta: la copia en ZIP funciona aquí aunque la cuenta no esté)
@@ -318,12 +318,12 @@ private struct MemorySettingsPage: View {
     @ObservedObject private var config = AppConfig.shared
 
     var body: some View {
-        SettingsScreen(title: "Lo que recuerda de ti") {
+        SettingsScreen(title: T("Lo que recuerda de ti")) {
             SettingsCard(frame: Hud.mane) {
-                SettingsTitle(text: "Lo que recuerda de ti")
-                SettingsBody(text: "Después de una charla, Capri apunta lo importante (lo que te gusta, la gente de la que hablas, lo que te pasa) para acordarse la próxima vez. Se queda solo en este teléfono; para apuntarlo le pregunta a su IA una vez por charla.")
+                SettingsTitle(text: T("Lo que recuerda de ti"))
+                SettingsBody(text: T("Después de una charla, Capri apunta lo importante (lo que te gusta, la gente de la que hablas, lo que te pasa) para acordarse la próxima vez. Se queda solo en este teléfono; para apuntarlo le pregunta a su IA una vez por charla."))
                 SettingsChoice(
-                    options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
+                    options: [(label: Ui17Text.text(.off), value: false), (label: Ui17Text.text(.on), value: true)],
                     selection: AppConfig.shared.binding("longMemory", default: true)
                 )
             }
@@ -334,14 +334,14 @@ private struct MemorySettingsPage: View {
 /// Tú › Neurodanzas: cuántas hay guardadas (neuro.json) y el acceso a la página.
 private struct NeuroSettingsPage: View {
     var body: some View {
-        SettingsScreen(title: "Neurodanzas") {
+        SettingsScreen(title: T("Neurodanzas")) {
             SettingsCard(frame: Hud.mane, echo: Hud.cyan) {
-                SettingsTitle(text: "Neurodanzas", color: Hud.mane)
-                SettingsBody(text: "Neurodanzas: recuerdos suyos, grabados para ti. Dale mucho cariño (acaríciala, platica con ella) y de vez en cuando te graba una para que la veas. Luego te dice qué opina. También se la puedes pedir: «Capri, dame una neurodanza».")
+                SettingsTitle(text: T("Neurodanzas"), color: Hud.mane)
+                SettingsBody(text: T("Neurodanzas: recuerdos suyos, grabados para ti. Dale mucho cariño (acaríciala, platica con ella) y de vez en cuando te graba una para que la veas. Luego te dice qué opina. También se la puedes pedir: «Capri, dame una neurodanza»."))
                 Text(countText)
                     .font(HudFont.body(14))
                     .foregroundStyle(Hud.paper)
-                Button("Ver sus neurodanzas ›") {
+                Button(T("Ver sus neurodanzas ›")) {
                     SettingsKit.open("neuro")
                 }
                 .buttonStyle(HudButtonStyle(.line))
@@ -418,15 +418,15 @@ private struct BirthdaySettingsPage: View {
     @State private var picking = false
 
     var body: some View {
-        SettingsScreen(title: "Tu cumpleaños") {
+        SettingsScreen(title: T("Tu cumpleaños")) {
             SettingsCard(frame: Hud.red) {
-                SettingsTitle(text: "Tu cumpleaños", color: Hud.red)
-                SettingsBody(text: "Ese día te festeja: confeti, te felicita en voz alta y hace su fiesta. También te lo puede preguntar en su chat.")
+                SettingsTitle(text: T("Tu cumpleaños"), color: Hud.red)
+                SettingsBody(text: T("Ese día te festeja: confeti, te felicita en voz alta y hace su fiesta. También te lo puede preguntar en su chat."))
                 Text(shownText)
                     .font(HudFont.head(17))
                     .foregroundStyle(Hud.paper)
 
-                Button(picking ? "Cerrar" : "Elegir la fecha ›") {
+                Button(picking ? T("Cerrar") : T("Elegir la fecha ›")) {
                     if !picking, let saved = saved {
                         picked = YouData.date(month: saved.month, day: saved.day)
                     }
@@ -435,18 +435,18 @@ private struct BirthdaySettingsPage: View {
                 .buttonStyle(HudButtonStyle(.green))
 
                 if picking {
-                    DatePicker("Fecha", selection: $picked, displayedComponents: .date)
+                    DatePicker(T("Fecha"), selection: $picked, displayedComponents: .date)
                         .labelsHidden()
                         .colorScheme(.dark)
                         .tint(Hud.yellow)
-                    Button("Guardar fecha") {
+                    Button(T("Guardar fecha")) {
                         save()
                     }
                     .buttonStyle(HudButtonStyle(.main))
                 }
 
                 if saved != nil {
-                    Button("Quitar") {
+                    Button(T("Quitar")) {
                         clear()
                     }
                     .buttonStyle(HudButtonStyle(.line))
@@ -456,7 +456,7 @@ private struct BirthdaySettingsPage: View {
     }
 
     private var shownText: String {
-        guard let saved = saved else { return "Todavía sin fecha" }
+        guard let saved = saved else { return T("Todavía sin fecha") }
         return YouData.date(month: saved.month, day: saved.day)
             .formatted(.dateTime.day().month(.wide))
     }
@@ -482,36 +482,36 @@ private struct TreatSettingsPage: View {
     @ObservedObject private var config = AppConfig.shared
 
     var body: some View {
-        SettingsScreen(title: "Cómo te trata") {
+        SettingsScreen(title: T("Cómo te trata")) {
             SettingsCard(frame: Hud.cyan) {
-                SettingsTitle(text: "Tus pronombres", color: Hud.cyan)
-                SettingsBody(text: "Cómo se refiere a ti. «No suponer» evita adivinar por tu nombre o tu voz.")
+                SettingsTitle(text: T("Tus pronombres"), color: Hud.cyan)
+                SettingsBody(text: T("Cómo se refiere a ti. «No suponer» evita adivinar por tu nombre o tu voz."))
                 SettingsChoice(
                     options: [
-                        (label: "No suponer", value: "auto"),
-                        (label: "Ella", value: "she"),
+                        (label: T("No suponer"), value: "auto"),
+                        (label: T("Ella"), value: "she"),
                         (label: "Él", value: "he"),
-                        (label: "Elle", value: "they"),
-                        (label: "Solo mi nombre", value: "none"),
+                        (label: T("Elle"), value: "they"),
+                        (label: T("Solo mi nombre"), value: "none"),
                     ],
                     selection: AppConfig.shared.stringBinding("userPronouns", default: "auto")
                 )
             }
 
             SettingsCard(frame: Hud.mane) {
-                SettingsTitle(text: "Doble toque para acariciarla")
-                SettingsBody(text: "Tócala dos veces rápido y se recarga en tu mano.")
+                SettingsTitle(text: T("Doble toque para acariciarla"))
+                SettingsBody(text: T("Tócala dos veces rápido y se recarga en tu mano."))
                 SettingsChoice(
-                    options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
+                    options: [(label: Ui17Text.text(.off), value: false), (label: Ui17Text.text(.on), value: true)],
                     selection: AppConfig.shared.binding("petDouble", default: true)
                 )
             }
 
             SettingsCard(frame: Hud.mane) {
-                SettingsTitle(text: "Lore de Edgerunners")
-                SettingsBody(text: "Conoce la serie y sus personajes, y solo los menciona si tú lo haces.")
+                SettingsTitle(text: T("Lore de Edgerunners"))
+                SettingsBody(text: T("Conoce la serie y sus personajes, y solo los menciona si tú lo haces."))
                 SettingsChoice(
-                    options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
+                    options: [(label: Ui17Text.text(.off), value: false), (label: Ui17Text.text(.on), value: true)],
                     selection: AppConfig.shared.binding("lore", default: true)
                 )
             }
@@ -529,23 +529,23 @@ private struct AgendaSettingsPage: View {
     @ObservedObject private var config = AppConfig.shared
 
     var body: some View {
-        SettingsScreen(title: "Tus clases y tu calendario") {
+        SettingsScreen(title: T("Tus clases y tu calendario")) {
             SettingsCard(frame: Hud.cyan) {
-                SettingsTitle(text: "Tus actividades", color: Hud.cyan)
-                SettingsBody(text: "Dime qué días tienes clase y a qué hora: una hora antes te llega mi aviso. También puedes anotar estudio, trabajo, gym o concentración. Todo se queda en tu teléfono.")
+                SettingsTitle(text: T("Tus actividades"), color: Hud.cyan)
+                SettingsBody(text: T("Dime qué días tienes clase y a qué hora: una hora antes te llega mi aviso. También puedes anotar estudio, trabajo, gym o concentración. Todo se queda en tu teléfono."))
                 NavigationLink {
                     ActivitiesView()
                 } label: {
-                    SettingsEntryLabel(title: "Abrir tus actividades", how: "Añadir, editar o quitar, y Empezar ahora.")
+                    SettingsEntryLabel(title: T("Abrir tus actividades"), how: T("Añadir, editar o quitar, y Empezar ahora."))
                 }
                 .buttonStyle(.plain)
             }
 
             SettingsCard(frame: Hud.cyan) {
-                SettingsTitle(text: "Tu calendario", color: Hud.paper)
-                SettingsBody(text: "Si quieres, leo tu calendario para recordarte lo que se acerca. Solo lo leo, nunca cambio nada, y nada sale de tu teléfono.")
+                SettingsTitle(text: T("Tu calendario"), color: Hud.paper)
+                SettingsBody(text: T("Si quieres, leo tu calendario para recordarte lo que se acerca. Solo lo leo, nunca cambio nada, y nada sale de tu teléfono."))
                 SettingsChoice(
-                    options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
+                    options: [(label: Ui17Text.text(.off), value: false), (label: Ui17Text.text(.on), value: true)],
                     selection: Binding(
                         get: { AppConfig.shared.flag("calendar", false) && calendarAllowed },
                         set: { setCalendar($0) }
@@ -557,8 +557,8 @@ private struct AgendaSettingsPage: View {
             }
 
             SettingsCard(frame: Hud.lineStrong) {
-                SettingsTitle(text: "Tus contactos")
-                SettingsUnavailable(text: "«Capri, llama a mamá» busca el nombre en tus contactos de Android y abre el teléfono con el número listo. En iPhone no está disponible.")
+                SettingsTitle(text: T("Tus contactos"))
+                SettingsUnavailable(text: T("«Capri, llama a mamá» busca el nombre en tus contactos de Android y abre el teléfono con el número listo. En iPhone no está disponible."))
             }
         }
     }
@@ -571,14 +571,14 @@ private struct AgendaSettingsPage: View {
             return
         }
         guard Bundle.main.object(forInfoDictionaryKey: "NSCalendarsFullAccessUsageDescription") != nil else {
-            calendarNote = "El permiso de calendario todavía no está disponible en esta versión de la app."
+            calendarNote = T("El permiso de calendario todavía no está disponible en esta versión de la app.")
             return
         }
         Task {
             let granted = (try? await EKEventStore().requestFullAccessToEvents()) ?? false
             calendarAllowed = granted
             AppConfig.shared.set("calendar", granted)
-            calendarNote = granted ? nil : "Sin permiso no puedo leer tu calendario. Puedes darlo en Ajustes del iPhone."
+            calendarNote = granted ? nil : T("Sin permiso no puedo leer tu calendario. Puedes darlo en Ajustes del iPhone.")
         }
     }
 }
@@ -616,27 +616,27 @@ private struct SleepSettingsPage: View {
     }
 
     var body: some View {
-        SettingsScreen(title: "Modo sueño") {
+        SettingsScreen(title: T("Modo sueño")) {
             SettingsCard(frame: Hud.cyan, echo: Hud.mane) {
-                SettingsTitle(text: "Modo sueño", color: Hud.cyan)
-                SettingsBody(text: "Capri duerme contigo: se acurruca en tu pantalla, cuenta cuántas veces la prendes en la noche y, si quieres, te despierta con su alarma (y no para hasta que la apagues). Tus noches se quedan solo en este teléfono.")
+                SettingsTitle(text: T("Modo sueño"), color: Hud.cyan)
+                SettingsBody(text: T("Capri duerme contigo: se acurruca en tu pantalla, cuenta cuántas veces la prendes en la noche y, si quieres, te despierta con su alarma (y no para hasta que la apagues). Tus noches se quedan solo en este teléfono."))
 
                 if on {
                     SettingsBody(text: "Durmiendo desde las \(Date(timeIntervalSince1970: startedAt / 1000).formatted(date: .omitted, time: .shortened))", color: Hud.paper, size: 14)
                 }
 
                 SettingsChoice(
-                    options: [(label: "Sin alarma", value: false), (label: "Con alarma", value: true)],
+                    options: [(label: T("Sin alarma"), value: false), (label: T("Con alarma"), value: true)],
                     selection: alarmOn
                 )
                 if alarmMinutes.wrappedValue >= 0 {
-                    DatePicker("Alarma", selection: alarmTime, displayedComponents: .hourAndMinute)
+                    DatePicker(T("Alarma"), selection: alarmTime, displayedComponents: .hourAndMinute)
                         .labelsHidden()
                         .colorScheme(.dark)
                         .tint(Hud.yellow)
                 }
 
-                Button(on ? "Ya desperté" : "Dormir con Capri") {
+                Button(on ? T("Ya desperté") : T("Dormir con Capri")) {
                     toggleSleep()
                 }
                 .buttonStyle(HudButtonStyle(.main))
@@ -666,10 +666,10 @@ private struct SleepSettingsPage: View {
 /// Tú › Escáner de seguridad (scanCard de Android). Escanea las apps instaladas y sus permisos: iPhone no lo permite.
 private struct ScanSettingsPage: View {
     var body: some View {
-        SettingsScreen(title: "Escáner de seguridad") {
+        SettingsScreen(title: T("Escáner de seguridad")) {
             SettingsCard(frame: Hud.green) {
-                SettingsTitle(text: "Escáner de seguridad", color: Hud.green)
-                SettingsUnavailable(text: "El escáner revisa las apps instaladas y sus permisos de Android. iPhone no deja a una app ver las demás apps ni sus permisos, así que aquí no hay nada que escanear.")
+                SettingsTitle(text: T("Escáner de seguridad"), color: Hud.green)
+                SettingsUnavailable(text: T("El escáner revisa las apps instaladas y sus permisos de Android. iPhone no deja a una app ver las demás apps ni sus permisos, así que aquí no hay nada que escanear."))
             }
         }
     }

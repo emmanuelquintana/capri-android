@@ -6,7 +6,7 @@ on:
   # Publicación pedida con un empujón: el archivo ios/PUBLISH_VERSION lleva la versión (X.Y.Z). Solo en esta rama
   # mientras el flujo no esté en la rama principal (allí no se puede lanzar a mano).
   push:
-    branches: [claude/project-thread-9rtfpl, claude/project-thread-1eqif1-ios]
+    branches: [claude/project-thread-9rtfpl, claude/project-thread-1eqif1-ios, claude/project-thread-wclnie]
     paths: ['ios/PUBLISH_VERSION']
   workflow_dispatch:
     inputs:

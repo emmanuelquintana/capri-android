@@ -68,10 +68,13 @@ class Actions(private val context: Context, private val store: Store) {
                 val h = req.optInt("hour", -1)
                 val m = req.optInt("minute", -1)
                 if (h !in 0..23 || m !in 0..59) return false
+                // (1.17 audit) «de lunes a viernes» / «todos los días»: 0 = domingo … 6 = sábado → Calendar.SUNDAY (1) … SATURDAY (7)
+                val days = req.optJSONArray("days")?.let { a -> ArrayList<Int>().apply { for (i in 0 until a.length()) { val d = a.optInt(i, -1); if (d in 0..6) add(d + 1) } } }
                 Intent(android.provider.AlarmClock.ACTION_SET_ALARM)
                     .putExtra(android.provider.AlarmClock.EXTRA_HOUR, h)
                     .putExtra(android.provider.AlarmClock.EXTRA_MINUTES, m)
                     .putExtra(android.provider.AlarmClock.EXTRA_MESSAGE, "Capri")
+                    .apply { if (!days.isNullOrEmpty()) putIntegerArrayListExtra(android.provider.AlarmClock.EXTRA_DAYS, days) }
             }
             "timer" -> {
                 val sec = req.optInt("seconds", 0)
@@ -217,6 +220,35 @@ class Actions(private val context: Context, private val store: Store) {
             }
         }
         return if (shareMessage(app, pkg, text)) "share" else "none"
+    }
+
+    /**
+     * (1.17, «Responder correos») the reply written in a mail app: the recipient, the subject and the body (cut to 1500
+     * characters) filled in, and the body also on your clipboard. Nothing is sent here: you see it and press Send, or say
+     * yes to her "¿Lo envío?" (ControlService, "send" with mail). "direct": opened with the recipient filled; "open": opened
+     * without one; "none": no app took it. The mail app she names is tried first, then any mail app.
+     */
+    fun composeMail(to: String, subject: String, body: String, pkg: String?): String {
+        // a plain address, or a contact's name looked up in her contacts (Contacts.emailFor: exact, unique, only if allowed)
+        val typed = to.trim()
+        val address = when {
+            EMAIL.matches(typed) -> typed
+            typed.isNotEmpty() -> Contacts.emailFor(context, typed).orEmpty().takeIf { EMAIL.matches(it) }.orEmpty()
+            else -> ""
+        }
+        val text = body.take(1500)
+        val uri = Uri.parse(
+            "mailto:$address?subject=${Uri.encode(subject.take(200))}&body=${Uri.encode(text)}",
+        )
+        runCatching {
+            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Capri", text))
+        }.onFailure { Diag.add("W", "mail: clipboard ${it.message}") }
+        fun open(i: Intent) = runCatching { context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+        val intent = Intent(Intent.ACTION_SENDTO, uri)
+        val inApp = if (!pkg.isNullOrEmpty() && pkg in MailImportance.MAIL_APPS) Intent(intent).setPackage(pkg) else null
+        val opened = (inApp != null && open(inApp)) || open(Intent(intent))
+        if (!opened) return "none"
+        return if (address.isEmpty()) "open" else "direct"
     }
 
     /** A phone number as an international one ("+52 55 1234 5678", "0052…"): "+" and 8 to 15 digits, or null. */
@@ -446,6 +478,16 @@ class Actions(private val context: Context, private val store: Store) {
             audio.ringerMode = if (req.optString("mode") == "vibrate") AudioManager.RINGER_MODE_VIBRATE else AudioManager.RINGER_MODE_NORMAL
             true
         }.getOrDefault(false)
+        // (1.17.0) "abre mis descargas / mis fotos / mis archivos": the phone's own apps for them (no storage permission needed)
+        "folder" -> runCatching {
+            val intent = when (req.optString("name")) {
+                "downloads" -> Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS)
+                "pictures" -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_GALLERY)
+                "documents" -> Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE)
+                else -> null
+            }
+            if (intent == null) false else { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true }
+        }.getOrDefault(false)
         // no snipping tool, no windows to sweep aside or arrange, no theme or power switch for an app
         "snip", "tidy", "theme", "power" -> false
         "arrange" -> JSONObject().put("found", false)
@@ -535,5 +577,7 @@ class Actions(private val context: Context, private val store: Store) {
         const val SPOTIFY = "com.spotify.music"
         const val TERMUX = "com.termux"
         private val SOUND_EXT = Regex("\\.(mp3|wav|ogg|m4a)$", RegexOption.IGNORE_CASE)
+        /** (1.17) a plain e-mail address, the only recipient she writes in a mail app */
+        private val EMAIL = Regex("[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}")
     }
 }

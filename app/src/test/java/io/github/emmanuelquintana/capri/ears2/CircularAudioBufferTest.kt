@@ -7,6 +7,15 @@ class CircularAudioBufferTest {
 
     private fun shorts(vararg values: Int) = ShortArray(values.size) { values[it].toShort() }
 
+    @Test fun utteranceDoesNotReplayThePreviousOrderOrReadTheNextOne() {
+        val buf = CircularAudioBuffer(8)
+        buf.write(shorts(1, 2, 3, 4, 5, 6, 7, 8), 8)
+        assertArrayEquals(shorts(3, 4, 5, 6), buf.utterance(2, 6, 8, 2))
+        assertArrayEquals(shorts(5, 6), buf.utterance(2, 6, 0, 2))
+        buf.write(shorts(9, 10, 11, 12), 4)
+        assertTrue(buf.utterance(2, 6, 8, 2).isEmpty())
+    }
+
     @Test fun wrapAroundKeepsOnlyTheNewestSamples() {
         val buf = CircularAudioBuffer(4)
         buf.write(shorts(1, 2, 3), 3)

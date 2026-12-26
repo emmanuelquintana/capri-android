@@ -30,51 +30,51 @@ struct SettingsView: View {
 
                     // (1.17) Los siete grupos de Android, en su orden. Cada grupo es una sola placa con filas compactas.
                     group(.secVoice) {
-                        row("Ajustes de voz",
-                            status: "Su voz, sus oídos y sus motores de voz",
+                        row(T("Ajustes de voz"),
+                            status: T("Su voz, sus oídos y sus motores de voz"),
                             icon: "mic", color: Hud.mane, to: VoiceSettingsView())
                     }
                     group(.secAI) {
-                        row("Idioma y su IA",
-                            status: "El idioma de la app, su IA y tus claves",
+                        row(T("Idioma y su IA"),
+                            status: T("El idioma de la app, su IA y tus claves"),
                             icon: "globe", color: Hud.cyan, to: AILanguageSettingsView())
-                        row("Personalidad de Capri",
-                            status: "Sus personalidades, su ánimo y qué tan unidos están",
+                        row(T("Personalidad de Capri"),
+                            status: T("Sus personalidades, su ánimo y qué tan unidos están"),
                             icon: "sparkles", color: Hud.red, to: PersonaSettingsView())
                     }
                     group(.secScreen) {
-                        row("Capri en tu pantalla",
-                            status: "Tamaño, modo fantasma y cuándo se asoma",
+                        row(T("Capri en tu pantalla"),
+                            status: T("Tamaño, modo fantasma y cuándo se asoma"),
                             icon: "face.smiling", color: Hud.mane, to: HerSettingsView())
-                        row("Pantalla",
-                            status: "Lo que ve en tu pantalla y su píldora",
+                        row(T("Pantalla"),
+                            status: T("Lo que ve en tu pantalla y su píldora"),
                             icon: "eye", color: Hud.green, to: ScreenSettingsView())
-                        row("Modos",
-                            status: "Gamer, consejos mientras juegas y streaming",
+                        row(T("Modos"),
+                            status: T("Gamer, consejos mientras juegas y streaming"),
                             icon: "gamecontroller", color: Hud.green, to: ModesSettingsView())
                     }
                     group(.secPhone) {
-                        row("Permisos",
-                            status: "Lo que puede hacer en tu teléfono",
+                        row(T("Permisos"),
+                            status: T("Lo que puede hacer en tu teléfono"),
                             icon: "checkmark.shield", color: Hud.green, to: PermissionsSettingsView())
-                        row("Rendimiento y teléfono",
-                            status: "Modo ligero, estadísticas y la bienvenida",
+                        row(T("Rendimiento y teléfono"),
+                            status: T("Modo ligero, estadísticas y la bienvenida"),
                             icon: "iphone", color: Hud.yellow, to: PhoneSettingsView())
                     }
                     group(.secConnect) {
-                        row("Reproductor",
-                            status: "Spotify y cómo suena la música",
+                        row(T("Reproductor"),
+                            status: T("Spotify y cómo suena la música"),
                             icon: "music.note", color: Hud.cyan, to: PlayerSettingsView())
-                        row("Noticias",
-                            status: "Temas y fuentes de lo que te cuenta",
+                        row(T("Noticias"),
+                            status: T("Temas y fuentes de lo que te cuenta"),
                             icon: "newspaper", color: Hud.yellow, to: NewsSettingsView())
-                        row("Casa inteligente",
-                            status: "Luces, aire y tele con tu voz",
+                        row(T("Casa inteligente"),
+                            status: T("Luces, aire y tele con tu voz"),
                             icon: "house", color: Hud.cyan, to: HomeSettingsView())
                     }
                     group(.secHelp) {
-                        actionRow("Tutoriales",
-                                  status: "Tutoriales de Capri en TikTok",
+                        actionRow(T("Tutoriales"),
+                                  status: T("Tutoriales de Capri en TikTok"),
                                   icon: "movieclapper", color: Hud.red) {
                             openURL(Tutorials.url)
                         }
@@ -83,11 +83,11 @@ struct SettingsView: View {
                                   icon: "list.bullet.rectangle", color: Hud.yellow) {
                             AppNavigator.shared.sheet = .tour
                         }
-                        row("Comunidad",
-                            status: "Discord, TikTok y las novedades antes que nadie",
+                        row(T("Comunidad"),
+                            status: T("Discord, TikTok y las novedades antes que nadie"),
                             icon: "person.3", color: Hud.red, to: CommunitySettingsView())
-                        row("Reportar un fallo",
-                            status: "Cuéntale a Emma qué pasó, directo a Discord",
+                        row(T("Reportar un fallo"),
+                            status: T("Cuéntale a Emma qué pasó, directo a Discord"),
                             icon: "exclamationmark.triangle", color: Hud.red, to: ReportSettingsView())
                     }
 
@@ -105,7 +105,7 @@ struct SettingsView: View {
             }
             .scrollIndicators(.hidden)
         }
-        .navigationTitle("Ajustes")
+        .navigationTitle(T("Ajustes"))
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -126,7 +126,7 @@ struct SettingsView: View {
                     .foregroundStyle(Hud.paper)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
-                Text("EDITAR PERFIL ›")
+                Text(T("EDITAR PERFIL ›"))
                     .font(HudFont.mono(12))
                     .foregroundStyle(Hud.yellow)
                     .tracking(1.2)
@@ -136,7 +136,7 @@ struct SettingsView: View {
             .hudPlate(frame: Hud.yellow, echo: Hud.mane)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Ajustes personales")
+        .accessibilityLabel(T("Ajustes personales"))
     }
 
     /// (1.17) Un encabezado de sección: «// TÚ», «// VOZ Y OÍDOS»… en cian, en mayúsculas.
@@ -200,11 +200,11 @@ struct SettingsView: View {
                 Text(verbatim: title)
                     .font(HudFont.head(15))
                     .foregroundStyle(Hud.paper)
-                    .lineLimit(1)
+                    .lineLimit(2)
                 Text(verbatim: status)
                     .font(HudFont.body(12))
                     .foregroundStyle(Hud.paper2)
-                    .lineLimit(1)
+                    .lineLimit(2)
             }
             Spacer(minLength: 8)
             Text("›")
@@ -309,10 +309,10 @@ struct HudSettingsToggle: View {
                     .foregroundStyle(Hud.paper)
             }
             HStack(spacing: 8) {
-                HudOnOffButton(label: "DESACTIVADO", selected: !isOn.wrappedValue) {
+                HudOnOffButton(label: Ui17Text.text(.off).uppercased(), selected: !isOn.wrappedValue) {
                     isOn.wrappedValue = false
                 }
-                HudOnOffButton(label: "ACTIVADO", selected: isOn.wrappedValue) {
+                HudOnOffButton(label: Ui17Text.text(.on).uppercased(), selected: isOn.wrappedValue) {
                     isOn.wrappedValue = true
                 }
             }
@@ -365,7 +365,7 @@ struct HudSettingsChoice<Value: Hashable>: View {
                     onPick(options[index].1)
                 } label: {
                     Text(options[index].0)
-                        .lineLimit(1)
+                        .lineLimit(2)
                         .minimumScaleFactor(0.6)
                         .frame(maxWidth: .infinity)
                 }
@@ -429,7 +429,7 @@ struct HudAppLanguagePicker: View {
     @ObservedObject private var cfg = AppConfig.shared
 
     static let options: [(String, String)] = [
-        ("Automático", "auto"),
+        (T("Automático"), "auto"),
         ("Español", "es"),
         ("English", "en"),
         ("Français", "fr"),

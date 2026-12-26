@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob_voice_line">Maintenant, sa voix. Si tu veux que Capri parle avec une vraie voix, elle a besoin d’une clé Fish Audio.</string>
+    <string name="ob_voice_how">Suis les 3 étapes. Si tu préfères passer, ce n’est pas grave.</string>
+    <string name="ob_voice_optional">C’est optionnel : sans clé, Capri parle avec sa voix locale.</string>
+    <string name="ob_voice_steps">1. Crée un compte gratuit sur fish.audio\n2. Copie ta clé API\n3. Colle-la ici</string>
+    <string name="ob_voice_get">Obtenir ma clé</string>
+    <string name="ob_voice_save">Enregistrer la clé</string>
+    <string name="ob_voice_skip">Passer : continuer sans clé</string>
+    <string name="ob_voice_have">Tu as déjà une clé enregistrée.</string>
+    <string name="ob_ai_help">Tu ne sais pas lequel choisir ? L’IA gratuite marche sans rien ; ta propre clé est plus rapide et c’est optionnel.</string>
+    <string name="ob_ai_recommended">Recommandée pour commencer</string>
+    <string name="ob_ai_key_steps">1. Va sur %1$s et crée ta clé\n2. Copie-la en entier\n3. Colle-la ici</string>
+    <string name="ob_listen">Lire à voix haute</string>
+</resources>

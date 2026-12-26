@@ -431,6 +431,16 @@ struct ChatView: View {
                     ForEach(visibleMessages.indices, id: \.self) { index in
                         MessageBubble(message: visibleMessages[index])
                     }
+                    // (1.17) «Deshacer» bajo su última respuesta, cuando acaba de guardar un cambio (como ChatTab.kt).
+                    if let undo = vm.undo, searchQuery.isEmpty {
+                        Button {
+                            vm.performUndo()
+                        } label: {
+                            Text(verbatim: undo.label)
+                        }
+                        .buttonStyle(HudButtonStyle(.line))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                     if let error = vm.errorText {
                         Text(error)
                             .font(HudFont.mono(12))

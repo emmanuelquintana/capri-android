@@ -1,7 +1,6 @@
 package io.github.emmanuelquintana.capri
 
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -59,13 +58,11 @@ object Neuro {
 
     private fun notify(c: Context, title: String) = runCatching {
         val nm = c.getSystemService(NotificationManager::class.java) ?: return@runCatching
-        if (nm.getNotificationChannel(CHANNEL) == null) {
-            nm.createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.neuro_channel), NotificationManager.IMPORTANCE_DEFAULT))
-        }
+        Compat.ensureChannel(nm, CHANNEL, c.getString(R.string.neuro_channel), NotificationManager.IMPORTANCE_DEFAULT)
         val open = PendingIntent.getActivity(c, 75,
             Intent(c, PageActivity::class.java).putExtra(PageActivity.EXTRA_PAGE, "neuro").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        nm.notify(NOTIFICATION_ID, Notification.Builder(c, CHANNEL)
+        nm.notify(NOTIFICATION_ID, Compat.builder(c, CHANNEL, NotificationManager.IMPORTANCE_DEFAULT)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(c.getString(R.string.neuro_notify_title))
             .setContentText(c.getString(R.string.neuro_notify_text, title))

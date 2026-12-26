@@ -2,6 +2,85 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.17.0
+
+- **✨ Có gì mới**
+- **Nhắc nhở: báo trước nếu có thể trễ:** nếu điện thoại không cho Capri vang đúng phút, cô ấy chỉ nói một lần khi bạn tạo lời nhắc và đề nghị mở «Báo thức và lời nhắc». Nếu bạn từ chối, lời nhắc vẫn được lưu và cô ấy không hỏi lại.
+- **Không bao giờ trông như bị treo:** khi chờ AI, Capri nói đang làm gì («đang nghĩ», «AI đang bận, mình thử cái khác») và bạn có thể hủy. Nếu có lỗi (khóa, internet, micro), cô ấy nói trong một câu và đưa ngay nút để sửa.
+- **«Hoàn tác» sau mỗi hành động:** nếu Capri hiểu sai một khoản chi, danh sách, lời nhắc, khoản thanh toán cố định, thói quen hay lịch, hãy nói «hoàn tác» hoặc chạm nút hiện ra, việc vừa rồi sẽ trở lại như cũ. Việc không thể hoàn tác (email, tin nhắn hay cuộc gọi đã gửi) Capri sẽ nói cho bạn.
+- **Giữ và vuốt ve cô ấy, giờ đã hoạt động:** giữ ngón tay trên Capri là menu nhanh mở ra, không cần nhả tay. Để vuốt ve, đưa một ngón tay qua lại trên đầu cô ấy, dùng hai ngón hoặc chạm hai lần: cô ấy kêu gừ gừ và trái tim nhỏ hiện lên. Dùng được ở mọi chỗ trên người cô ấy, cả khi cô ấy đang lơ lửng, ngồi hay làm việc khác.
+- **Chi tiêu và thanh toán nói ngược:** «chưa trả tiền điện» hay «không tiêu 200» không còn bị ghi lại, và «đừng bật…» không bị hiểu thành «bật…». Còn «sửa khoản chi cuối thành 300» đổi số tiền mà không tạo khoản mới.
+- **Nhắc nhở, báo thức và thói quen chính xác hơn:** «nhắc tôi thứ Sáu lúc 3 giờ» là đúng thứ Sáu đó (không phải hôm nay), «sau 2 ngày» dùng được, báo thức «các ngày trong tuần» lặp lại, và «hôm nay tôi không tập» không còn tính là đã làm.
+- **AI miễn phí trả lời trong khung chat nhanh hơn nhiều:** tin nhắn đơn giản bắt đầu được trả lời sau khoảng một giây thay vì khoảng mười lăm giây; câu hỏi khó vẫn dùng mô hình lớn.
+- **«Tôi có email nào?»:** hỏi là cô ấy cho biết ai gửi và tiêu đề của các email gần nhất (không bao giờ đọc nội dung; email nhạy cảm chỉ đếm). Dùng các thông báo cô ấy đã thấy khi bật «Trả lời email», không cần quyền mới.
+- **Ít hiểu nhầm lệnh hơn:** «buổi học tiếp theo khi nào?» không còn chuyển bài, «nhắc tôi trả tiền điện» không còn đụng đèn trong nhà, và «tháng này có khoản thanh toán nào» đã trả lời được.
+- **Texture thật cho addon Minecraft:** mỗi vật phẩm, khối và sinh vật đều có texture pixel art riêng, không còn là ô vuông trơn. Có thể nhờ riêng một texture (“làm texture một thanh kiếm lửa”), xem trong chat và đổi bằng “đỏ hơn”, “tối hơn” hoặc “phiên bản khác”.
+- **Trả lời bằng giọng nói nhanh hơn:** câu trả lời hiện ra ngay khi đang được viết, không cần chờ hết. Nếu một AI đang bận, cô ấy chuyển sang AI tiếp theo sớm hơn.
+- **Quyền không còn im lặng:** nếu bạn đã từ chối micro hoặc thông báo hai lần, nút «Cấp quyền» sẽ mở cài đặt của Capri; các câu ghi âm tự tải lại nếu lúc đầu không có mạng.
+- **Chọn micro của bạn:** trong Cài đặt › Đôi tai của Capri, bạn thấy các micro đang kết nối (tai nghe, USB, Bluetooth) và chọn một. Nếu nó biến mất, cô ấy dùng micro tự động.
+- **Chạy tốt hơn trên điện thoại mạnh:** Capri không còn bật nhầm «Chế độ nhẹ» trên điện thoại nhiều nhân, và đổi micro trong Cài đặt có hiệu lực ngay.
+- **Tra cứu và kể cho bạn:** «tìm Frida Kahlo trên Wikipedia» hay «tra cứu quang hợp» và Capri đọc câu trả lời, kèm nguồn, thay vì mở trình duyệt.
+- **Mở thư mục của bạn:** «mở tải xuống», «ảnh của tôi» hay «tệp của tôi» mở ngay, trên điện thoại và máy tính.
+- **Tính toán và đổi đơn vị tức thì:** «15% của 340 là bao nhiêu», «12 nhân 8», «đổi 10 dặm sang km», «tung xúc xắc» hay «tung đồng xu», không cần AI hay mạng. Tóm tắt ngày giờ cũng đếm các khoản sắp trừ và thói quen còn thiếu.
+- **Explain this error:** with an error on screen, say "explain this error" and Capri looks at it (it asks you first) and tells you what it means and how to fix it.
+- **Find your files by date:** "find the invoice PDF from October", "yesterday's files" or "open the latest PDF I downloaded". On the PC, with the newest result or the month you say.
+- **"Why is it slow?":** ask why your computer or phone is slow and she tells you which program uses the most processor and memory, how much space is left and what to do. She closes nothing on her own: closing something asks first.
+- **Summarize your documents:** on the PC say "summarize the latest PDF I downloaded". Capri finds it in your folders, tells you first and asks your AI for the summary; the text goes out only for that.
+- **Selected text:** select text in any program and press Ctrl+Alt+T (on the phone, "Capri" in the menu when you select) to fix, translate, summarize or answer it. The text goes to your AI only when you pick an option.
+- **Example routines:** say "give me some routines" and Capri adds ready-made Study, Work and Break routines (volume and timer), so "study mode" works right away.
+- **Hướng dẫn cài đặt có giọng nói:** từng bước cho AI, giọng nói, quyền, nhạc và tài khoản.
+- **Khi bắt đầu, Capri hướng dẫn bạn nhập khóa AI và khóa Fish (không bắt buộc) để cô ấy có giọng nói:** từng bước, có đọc to, và bạn có thể bỏ qua.
+- **«Mình để … ở đâu?»:** nói «mình để hộ chiếu trong ngăn kéo», vài tháng sau hỏi «hộ chiếu của mình để ở đâu?». Chỉ lưu trên điện thoại, không gửi cho AI hay tài khoản, và khi bật khóa Capri chỉ trả lời sau khi bạn mở ứng dụng. Nói «mình đã cất gì» để xem danh sách, «quên chỗ mình để hộ chiếu» để xóa; Capri không bao giờ lưu mật khẩu hay số. Bạn cũng có thể xem và sửa trong Capri của tôi › Mình để đồ ở đâu.
+- **Khoản thanh toán cố định và ngân sách:** nói với Capri «Netflix trừ 199 mỗi tháng ngày 5», cô ấy sẽ báo trước một ngày (bạn chọn trước mấy ngày và mấy giờ); đúng ngày trừ tiền, cô ấy cũng có thể ghi vào chi tiêu của bạn. Đặt ngân sách cho từng danh mục («ngân sách ăn uống 3000») và cô ấy báo khi đạt 80% và khi vượt quá. Mọi thứ chỉ nằm trên điện thoại của bạn: Capri không đọc ngân hàng, tin nhắn hay thông báo của bạn để làm việc này.
+- **Lịch:** nói «Capri, đặt nha sĩ thứ năm lúc 5 giờ», bạn sẽ được nhắc trước 30 phút và được báo nếu hai việc trùng nhau. «Mai tôi có gì» và «mình có rảnh…?» trả lời theo lịch của bạn và lịch điện thoại (chỉ đọc, nếu bạn bật), còn «lên kế hoạch cho ngày của tôi» sắp xếp lịch, nhắc nhở và việc cần làm. Việc của bạn chỉ nằm trên điện thoại.
+- **Dễ tiếp cận hơn:** các nút có tên cho trình đọc màn hình (TalkBack), công tắc đọc tên và trạng thái bật/tắt, và các màn hình của Capri theo cỡ chữ và “xóa hoạt ảnh” của điện thoại. Danh sách widget cũng gọn hơn: Capri, Ngày của bạn và Pomodoro; widget bạn đã đặt vẫn hoạt động.
+- **Lời nhắc lặp lại và nhắc đến khi xong:** hãy nói «nhắc mình mỗi ngày lúc 8 giờ uống thuốc và nhắc đến khi mình nói xong rồi» (hoặc «mỗi 2 giờ», «thứ Hai và thứ Năm hằng tuần», «các ngày trong tuần»). Nếu bạn không trả lời, cô ấy nhắc lại sau vài phút cho đến khi bạn nói «xong rồi» hoặc chạm nút; cô ấy dừng sau một giới hạn hợp lý và chờ khi bạn đang ngủ hoặc ở chế độ zen (bạn chọn trong menu lời nhắc). Đây chỉ là công cụ giúp nhớ, không phải thiết bị y tế: Capri không đưa ra lời khuyên y tế và không đổi liều.
+- **Đọc và trau chuốt tin nhắn:** nói «Capri, đọc cho mình viết» và cứ thong thả nói (cô ấy chờ cả khi bạn ngừng lâu): cô ấy trả lại tin nhắn viết gọn, đúng ngôn ngữ và cách nói của bạn, không bịa gì thêm. Đổi bằng nút hoặc giọng nói: «nguyên văn», «trang trọng hơn», «ngắn hơn», «thân thiện hơn», «bỏ phần cuối», «nói tiếp». Sao chép, chia sẻ hoặc nói «gửi cho Ana qua WhatsApp» (cô ấy hỏi trước khi gửi). Điều bạn đọc không được lưu và không bao giờ bị coi là lệnh. Chưa nối AI thì cô ấy chỉ sắp xếp lại và cho bạn biết.
+- **Ghi chi tiêu bằng ảnh hóa đơn:** chia sẻ ảnh cho Capri, hoặc thêm bằng 📎 trong chat và viết «hóa đơn»: cô ấy đọc ảnh ngay trên điện thoại, đề xuất cửa hàng, tổng tiền, ngày và danh mục, và chỉ ghi khi bạn nói «có» hoặc sửa («là 115», «là đồ ăn», «là hôm qua»). Nếu có hai tổng, một loại tiền khác hoặc ngày không rõ, cô ấy sẽ hỏi thay vì đoán. Ảnh không được lưu và không rời khỏi điện thoại; nếu điện thoại không đọc được, cô ấy xin phép bạn (mỗi lần) trước khi gửi cho AI của bạn.
+- **Cobalt, RPG cyberpunk mới** trong Trò chơi: dẫn Capri qua 5 tầng neon, chọn đòn (chém, hack, khiên, quá tải) khi thấy địch đang chuẩn bị gì, nâng cấp Capri giữa các tầng và hạ gục ORACLE-0. Có nhạc riêng.
+- **Chế độ cuộc gọi:** nói «Capri, gọi cho tôi» và trò chuyện như một cuộc gọi thật: cô ấy nghe liên tục, chủ động khi bạn im lặng, không lặp lại cùng một câu và bạn cúp máy bằng «cúp máy» hoặc «tạm biệt».
+- **«Capri, tự kiểm tra»:** cô ấy thử micro, quyền, internet và AI, nói bằng lời đơn giản điều gì đang lỗi và sửa khi bạn nói «có». Cũng có nút «Kiểm tra Capri» ở Trang chủ. Giờ cô ấy còn **thử thật** micro, AI và giọng Fish gần như không tốn gì: nói «kiểm tra cấu hình» hoặc chạm «Kiểm tra Capri» ở Trang chủ.
+- **Hiểu nhiều cách nói hơn:** «tăng thêm âm lượng», «giảm nhạc», «đổi bài», «tắt tiếng» hay hẹn giờ 3 phút được xử lý ngay.
+- **Gọi điện có xác nhận:** trước khi gọi, Capri hỏi «Mình gọi cho mẹ nhé?» và chờ bạn nói «có». Nói «không», «hủy» hoặc «dừng» thì cô ấy không gọi.
+- **Tóm tắt ngày:** nói «Capri, tóm tắt ngày» để nghe lời chào, ngày, thời tiết và hai tin tức cùng lúc.
+- **Khóa của bạn được cất an toàn trong tài khoản (tùy chọn):** lưu khóa AI và giọng nói vào tài khoản, mã hóa bằng mã chỉ mình bạn có, rồi lấy lại trên thiết bị khác. Ngay cả Capri cũng không đọc được; mất mã thì không khôi phục được.
+- **Tài khoản riêng tư (tùy chọn):** cuộc trò chuyện, bộ nhớ và cài đặt được lưu trong tài khoản, mã hóa bằng cùng bí mật với các khóa, nên ngay cả Capri cũng không đọc được. Nếu mất bí mật, bản sao trên đám mây không thể khôi phục; dữ liệu trên điện thoại không bị động đến.
+- **Khóa bằng vân tay hoặc PIN (tùy chọn):** trò chuyện, chi tiêu và khóa của bạn yêu cầu vân tay, khuôn mặt hoặc PIN của điện thoại. Khi bật khóa, Capri vẫn lo nhạc, âm lượng và hẹn giờ, nhưng trò chuyện và mọi thứ của bạn chờ đến khi mở khóa.
+- **Capri tạo ảnh và tệp cho ibisPaint:** hãy nói «vẽ hình tròn xanh» và cô ấy tự vẽ, không cần mạng; với thứ phức tạp («tạo ảnh con rồng») cô ấy dùng AI ảnh từ khóa Gemini hoặc OpenAI của bạn. Ảnh lưu trong thư viện (thư mục Capri); nói «cho ibisPaint» hoặc «nhiều lớp» thì cô ấy làm thêm tệp .psd nhiều lớp, và chạm vào ảnh trong chat sẽ mở bằng ibisPaint.
+- **«Capri, mình đã bỏ lỡ gì?»:** sau khi chơi, học hay ngủ, cô tóm tắt các thông báo đến và nói cái nào quan trọng. Tùy chọn, mặc định tắt (Cài đặt › Thông báo), không bao giờ giữ thông báo ngân hàng và bản tóm tắt được viết ngay trên điện thoại; chỉ khi bạn bật, AI mới viết từ một bản đã làm sạch.
+- **«Capri, trả lời email đó»:** cô soạn một câu trả lời ngắn cho email vừa đến và để sẵn trong ứng dụng email. Bạn quyết định: cô chỉ gửi khi bạn nói «có». Không bắt buộc, trong Cài đặt › Thông báo.
+- **Điện thoại và máy tính kết nối với nhau:** liên kết bằng một mã rồi nói «Capri, gửi cái này sang máy tính» để chuyển ảnh, liên kết, văn bản và tệp qua Wi-Fi, có mã hóa và không cần máy chủ (cũng có ở Chia sẻ › Gửi sang máy tính). Chỉ hoạt động với thiết bị bạn liên kết và không gì nhận được tự mở.
+- **Sửa những gì cô ấy nhớ về bạn:** trong Cài đặt, chạm vào một ghi chú để sửa hoặc tự thêm; bạn cũng có thể nói («quên là…», «mình không còn làm ở đó nữa»). Điều bạn viết được giữ nguyên, điều đã quên sẽ không quay lại.
+- **Chủ động hơn:** thỉnh thoảng cô ấy hỏi về những chuyện thật trong đời bạn, như «kỳ thi thế nào rồi?», mỗi chuyện một lần và đúng lúc (chỉ dùng lịch nếu bạn cho phép). Bạn chọn mức độ trong Tính cách; cô ấy không bao giờ nhắc tới sức khỏe, mất mát, tiền bạc hay chia tay.
+- **Ứng dụng rõ ràng hơn:** thanh dưới có 5 nút kèm tên: Chat, Trang chủ, Capri của tôi, Giải trí và Cài đặt.
+- Khi bật nghe, nhận dạng giọng nói bằng mạng nơ-ron là mặc định cho tiếng Tây Ban Nha và tiếng Anh.
+- **Trang chủ mới:** nút cấp quyền trực tiếp và thẻ «Khám phá» mỗi ngày giới thiệu một điều Capri đã làm được.
+- Chọn Whisper Base hoặc Parakeet để nhận dạng giọng nói ngoại tuyến.
+- Kết nối máy chủ nhận dạng giọng nói với CapriAssistant.
+- Micrô trò chuyện dùng chung bộ nhận dạng với lệnh thoại mà không cần bật chế độ nghe liên tục.
+- **Cài đặt chia 7 mục**, trạng thái từng thứ hiện rõ.
+- **Hướng dẫn mới** giải thích giọng nói, khóa AI và tài khoản từng bước.
+- **Giọng nói dễ dùng hơn:** khi bật giọng nói, Capri tự tải mọi thứ cần thiết và chọn công cụ tốt nhất cho điện thoại của bạn. Khi cài đặt hoặc cập nhật, Capri đề xuất các cài đặt phù hợp để không bị chậm, và bạn có thể đổi ngay tại đó.
+- **Ghi chi tiêu bằng giọng nói:** nói «Capri, tôi đã tiêu 120 cho đồ ăn» là cô ấy ghi lại; hỏi «tháng này tôi đã chi bao nhiêu?» hoặc đặt hạn mức («đặt hạn mức của tôi là 3000») và cô ấy sẽ báo khi bạn gần chạm hoặc vượt. Mọi thứ chỉ được hiểu và lưu trên điện thoại của bạn: không dùng AI và không đi theo tài khoản.
+- **Chỉ khi bạn gọi:** tùy chọn mới để Capri ẩn đi (hoặc chỉ còn đôi mắt) và chỉ xuất hiện khi bạn gọi.
+- **Bạn là gì với cô ấy:** chọn bạn, bạn thân, người yêu hoặc vợ/chồng và cô ấy sẽ đối xử như vậy (tùy chọn).
+- Tính cách mới **Thoải mái**.
+- Chế độ game: có thể tắt bong bóng thoại để chỉ nghe cô ấy.
+- «Không trọng lực» giờ hoạt động cùng chế độ game: cô ấy ở yên chỗ bạn đặt.
+- **Quy trình có tên:** tạo quy trình của riêng bạn và nói tên nó: «Capri, chế độ học» giảm âm lượng, mở nhạc và hẹn giờ, lần lượt từng bước. Tạo bằng giọng nói («Capri, tạo quy trình chế độ học») hoặc trong Capri của tôi › Quy trình. Bước gửi, gọi, xoá hoặc mua luôn hỏi phép bạn.
+- **Thói quen có chuỗi ngày:** đếm mỗi ngày những việc bạn làm (nước, tập thể dục, đọc sách) và nói «Capri, mình đã uống một ly nước». Cô ấy giữ chuỗi ngày và 7 ngày gần nhất của bạn. Thói quen ở lại trên điện thoại của bạn.
+- **Tuần của bạn, để chia sẻ:** một bức ảnh về những gì hai bạn đã làm cùng nhau (tin nhắn, trò chuyện, trò chơi, nhạc, tập trung), tâm trạng và skin của cô ấy. Chia sẻ hoặc lưu trong Chức năng › Tuần của bạn; không có gì từ cuộc trò chuyện của bạn.
+- **Hoạt ảnh của cộng đồng:** tab «Hoạt ảnh» mới trong cửa hàng cộng đồng. Tự vẽ dải khung hình của Capri, gửi từ trang web và khi được duyệt, chúng sẽ được thêm vào những gì cô ấy làm. Thêm các khoảnh khắc mới: bay lơ lửng không trọng lực, ra lệnh cho màn hình, gõ lên kính và giơ ngón cái khi xong.
+- **Tóm tắt liên kết và tin nhắn thoại:** chia sẻ hoặc dán liên kết bài viết, Capri sẽ mở trang trên điện thoại của bạn (chỉ trang công khai) và kể ngắn gọn nội dung; nếu cần đăng nhập, cô ấy sẽ nói. Chia sẻ tin nhắn thoại (WhatsApp, Telegram…) và cô ấy cho biết nội dung mà bạn không cần nghe; ưu tiên dùng tai ngoại tuyến của bạn và luôn báo nếu âm thanh rời khỏi điện thoại đến một dịch vụ. Nếu không hiểu âm thanh, cô ấy sẽ nói thật thay vì bịa.
+- **Danh sách bằng giọng nói:** nói «thêm sữa vào danh sách mua sắm» hoặc «còn thiếu gì?», cô ấy sẽ giữ các danh sách của bạn (mua sắm, việc cần làm hoặc danh sách bạn tạo). Chạm để đánh dấu những gì đã có; nếu bạn ghép nối PC, danh sách sẽ giống nhau trên điện thoại và PC.
+- **Capri nói nhiều hơn (bạn chọn mức):** trong cài đặt giọng nói, chọn Ít, Bình thường hoặc Nhiều. Khi bạn ấy đang ngủ, trong cuộc gọi, bị ẩn hoặc bật Không làm phiền, những gì bạn ấy tự nói sẽ không phát.
+- **Capri báo cho bạn khi có cuộc gọi đến:** khi có cuộc gọi, bạn ấy nói to lên, và bạn có thể chọn có nói ai đang gọi hay không. Dùng quyền truy cập thông báo bạn đã cấp: không hỏi điện thoại hay danh bạ. Đây là tùy chọn, và bạn cũng có thể gửi thông báo sang PC.
+
+- **🛠️ Sửa lỗi**
+- Capri giờ đã cài đặt và chạy được trên Android 7 và 7.1 (trước đây báo «gói không hợp lệ»).
+- **Spotify cho biết lỗi ở đâu:** nếu Client ID không hợp lệ (32 chữ cái và số) Capri sẽ nói rõ, và nếu Spotify không kết nối xong Capri nhắc rằng trang nhà phát triển cần Premium.
+- **Tài khoản tiết kiệm hạn mức:** lưu tối đa mỗi giờ một lần, và một lần đọc lỗi không còn ghi đè bản sao trên đám mây.
+
 ## 1.16.9
 
 - **🛠 Đã sửa lỗi**

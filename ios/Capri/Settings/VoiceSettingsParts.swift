@@ -16,13 +16,13 @@ enum VoicePage: Hashable {
 /// Textos que se usan en más de un sitio.
 enum VoiceText {
     /// La frase de prueba de Android (voice_phone_sample).
-    static let sample = "Hola, soy yo, Capri. ¿Te gusta cómo sueno?"
-    static let soon = "próximamente en iPhone"
+    static var sample: String { T("Hola, soy yo, Capri. ¿Te gusta cómo sueno?") }
+    static var soon: String { T("próximamente en iPhone") }
     /// En iPhone aún no hay voz neuronal local: el modo de máxima fidelidad responde por escrito (VoiceSpeaker.answerEngine).
-    static let fidelityNote = "En iPhone, su voz neuronal llega pronto: por ahora este modo responde por escrito."
+    static var fidelityNote: String { T("En iPhone, su voz neuronal llega pronto: por ahora este modo responde por escrito.") }
     /// Lo que de verdad hace hoy el motor de iPhone para sus respuestas.
-    static let answerNote = "En iPhone hoy dice sus frases grabadas, habla con la voz de la nube si la pones, o con la voz del teléfono."
-    static let earsNote = "«Oye Capri» ya funciona en iPhone con el chat abierto. Lo demás de sus oídos (solo mi voz, micrófono, ruido) llega pronto y por ahora está apagado."
+    static var answerNote: String { T("En iPhone hoy dice sus frases grabadas, habla con la voz de la nube si la pones, o con la voz del teléfono.") }
+    static var earsNote: String { T("«Oye Capri» ya funciona en iPhone con el chat abierto. Lo demás de sus oídos (solo mi voz, ruido) llega pronto y por ahora está apagado.") }
 }
 
 /// Una opción de una elección en chips.
@@ -34,83 +34,83 @@ struct VoiceOption<Value: Hashable> {
 
 /// Las opciones de cada ajuste, con los mismos valores que Android.
 enum VoiceOptions {
-    static let onOff: [VoiceOption<Bool>] = [
-        VoiceOption(value: false, title: "Desactivado"),
-        VoiceOption(value: true, title: "Activado"),
-    ]
+    static var onOff: [VoiceOption<Bool>] { [
+        VoiceOption(value: false, title: Ui17Text.text(.off)),
+        VoiceOption(value: true, title: Ui17Text.text(.on)),
+    ] }
 
     static let modes: [VoiceOption<String>] = [
-        VoiceOption(value: "automatic", title: "Automático"),
-        VoiceOption(value: "light", title: "Ligero"),
-        VoiceOption(value: "balanced", title: "Equilibrado"),
-        VoiceOption(value: "fidelity", title: "Máxima fidelidad"),
-        VoiceOption(value: "custom", title: "Personalizado"),
+        VoiceOption(value: "automatic", title: T("Automático")),
+        VoiceOption(value: "light", title: T("Ligero")),
+        VoiceOption(value: "balanced", title: T("Equilibrado")),
+        VoiceOption(value: "fidelity", title: T("Máxima fidelidad")),
+        VoiceOption(value: "custom", title: T("Personalizado")),
     ]
 
     static let pitches: [VoiceOption<Double>] = [
-        VoiceOption(value: 0.8, title: "Más grave"),
-        VoiceOption(value: 1.0, title: "Normal"),
-        VoiceOption(value: 1.3, title: "Más aguda"),
+        VoiceOption(value: 0.8, title: T("Más grave")),
+        VoiceOption(value: 1.0, title: T("Normal")),
+        VoiceOption(value: 1.3, title: T("Más aguda")),
     ]
 
     static let rates: [VoiceOption<Double>] = [
-        VoiceOption(value: 0.85, title: "Más lento"),
-        VoiceOption(value: 1.0, title: "Normal"),
-        VoiceOption(value: 1.2, title: "Más rápido"),
+        VoiceOption(value: 0.85, title: T("Más lento")),
+        VoiceOption(value: 1.0, title: T("Normal")),
+        VoiceOption(value: 1.2, title: T("Más rápido")),
     ]
 
     static let clipVolumes: [VoiceOption<Double>] = [
-        VoiceOption(value: 0.5, title: "Bajo"),
-        VoiceOption(value: 0.8, title: "Medio"),
-        VoiceOption(value: 1.0, title: "Alto"),
+        VoiceOption(value: 0.5, title: T("Bajo")),
+        VoiceOption(value: 0.8, title: T("Medio")),
+        VoiceOption(value: 1.0, title: T("Alto")),
     ]
 
     static let clipSpeeds: [VoiceOption<Double>] = [
-        VoiceOption(value: 0.9, title: "Más lento"),
-        VoiceOption(value: 1.0, title: "Normal"),
-        VoiceOption(value: 1.1, title: "Más rápido"),
+        VoiceOption(value: 0.9, title: T("Más lento")),
+        VoiceOption(value: 1.0, title: T("Normal")),
+        VoiceOption(value: 1.1, title: T("Más rápido")),
     ]
 
     static let paces: [VoiceOption<String>] = [
-        VoiceOption(value: "fast", title: "Rápido"),
-        VoiceOption(value: "normal", title: "Normal"),
-        VoiceOption(value: "slow", title: "Pausado"),
+        VoiceOption(value: "fast", title: T("Rápido")),
+        VoiceOption(value: "normal", title: T("Normal")),
+        VoiceOption(value: "slow", title: T("Pausado")),
     ]
 
     static let filters: [VoiceOption<String>] = [
-        VoiceOption(value: "normal", title: "Normal"),
-        VoiceOption(value: "strict", title: "Estricto"),
-        VoiceOption(value: "strictest", title: "Muy estricto"),
+        VoiceOption(value: "normal", title: T("Normal")),
+        VoiceOption(value: "strict", title: T("Estricto")),
+        VoiceOption(value: "strictest", title: T("Muy estricto")),
     ]
 
     static let routes: [VoiceOption<String>] = [
-        VoiceOption(value: "auto", title: "Automático"),
-        VoiceOption(value: "phone", title: "Teléfono"),
-        VoiceOption(value: "headset", title: "Audífonos"),
+        VoiceOption(value: "auto", title: T("Automático")),
+        VoiceOption(value: "phone", title: T("Teléfono")),
+        VoiceOption(value: "headset", title: T("Audífonos")),
     ]
 
     /// Acentos por idioma (Ears.ACCENTS de Android). El primero es el que se usa si no se elige otro.
     static let accents: [String: [VoiceOption<String>]] = [
         "es": [
-            VoiceOption(value: "es-MX", title: "México"),
-            VoiceOption(value: "es-ES", title: "España"),
-            VoiceOption(value: "es-AR", title: "Argentina"),
-            VoiceOption(value: "es-CO", title: "Colombia"),
-            VoiceOption(value: "es-US", title: "EE. UU. latino"),
+            VoiceOption(value: "es-MX", title: T("México")),
+            VoiceOption(value: "es-ES", title: T("España")),
+            VoiceOption(value: "es-AR", title: T("Argentina")),
+            VoiceOption(value: "es-CO", title: T("Colombia")),
+            VoiceOption(value: "es-US", title: T("EE. UU. latino")),
         ],
         "en": [
-            VoiceOption(value: "en-US", title: "Estadounidense"),
-            VoiceOption(value: "en-GB", title: "Británico"),
-            VoiceOption(value: "en-AU", title: "Australiano"),
-            VoiceOption(value: "en-IN", title: "Indio"),
+            VoiceOption(value: "en-US", title: T("Estadounidense")),
+            VoiceOption(value: "en-GB", title: T("Británico")),
+            VoiceOption(value: "en-AU", title: T("Australiano")),
+            VoiceOption(value: "en-IN", title: T("Indio")),
         ],
         "pt": [
-            VoiceOption(value: "pt-BR", title: "Brasil"),
-            VoiceOption(value: "pt-PT", title: "Portugal"),
+            VoiceOption(value: "pt-BR", title: T("Brasil")),
+            VoiceOption(value: "pt-PT", title: T("Portugal")),
         ],
         "fr": [
-            VoiceOption(value: "fr-FR", title: "Francia"),
-            VoiceOption(value: "fr-CA", title: "Quebec"),
+            VoiceOption(value: "fr-FR", title: T("Francia")),
+            VoiceOption(value: "fr-CA", title: T("Quebec")),
         ],
     ]
 }
@@ -449,8 +449,8 @@ struct VoicePacksCard: View {
 
     var body: some View {
         VoiceCard(accent: Hud.yellow) {
-            VoiceTitle("Su voz")
-            VoiceHow("Sus frases grabadas y su voz en el teléfono, se bajan una vez.")
+            VoiceTitle(T("Su voz"))
+            VoiceHow(T("Sus frases grabadas y su voz en el teléfono, se bajan una vez."))
             VoiceNote("Frases: \(installedCount) de \(VoiceCatalog.packs.count) idiomas", color: Hud.paper2)
             if !missing.isEmpty {
                 Button {
@@ -470,7 +470,7 @@ struct VoicePacksCard: View {
                 HStack(spacing: 10) {
                     ProgressView()
                         .tint(Hud.yellow)
-                    VoiceNote("Bajando su voz…")
+                    VoiceNote(T("Bajando su voz…"))
                 }
             }
             ForEach(VoiceCatalog.packs, id: \.id) { pack in
@@ -480,7 +480,7 @@ struct VoicePacksCard: View {
                 VoiceNote(error, color: Hud.red)
             }
             VoiceNote("Ocupa \(voiceSizeText(installedBytes)) en el teléfono", color: Hud.paper2)
-            VoiceHow("Sus paquetes vienen del canal público de Capri en GitHub y se comprueban byte a byte antes de abrirlos.")
+            VoiceHow(T("Sus paquetes vienen del canal público de Capri en GitHub y se comprueban byte a byte antes de abrirlos."))
         }
     }
 }
@@ -515,7 +515,7 @@ private struct VoicePackLine: View {
                     Button {
                         verify(library)
                     } label: {
-                        Text(verbatim: "Verificar")
+                        Text(verbatim: T("Verificar"))
                     }
                     .buttonStyle(HudButtonStyle(.line))
                     .disabled(busy)
@@ -524,7 +524,7 @@ private struct VoicePackLine: View {
                         voice.uninstall(pack.id)
                         result = ""
                     } label: {
-                        Text(verbatim: "Eliminar")
+                        Text(verbatim: T("Eliminar"))
                     }
                     .buttonStyle(HudButtonStyle(.line))
                     .disabled(busy)
@@ -538,7 +538,7 @@ private struct VoicePackLine: View {
                         await voice.download(pack)
                     }
                 } label: {
-                    Text(verbatim: "Descargar")
+                    Text(verbatim: T("Descargar"))
                 }
                 .buttonStyle(HudButtonStyle(.green))
                 .disabled(busy)
@@ -610,11 +610,11 @@ struct PhoneVoicePicker: View {
         HudScreen {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    HudLabel("Voz del teléfono")
+                    HudLabel(T("Voz del teléfono"))
                         .padding(.top, 16)
-                    VoiceHow("Cuando habla con la voz del teléfono (su voz no está instalada, u otro idioma), elige la que más se le parezca.")
+                    VoiceHow(T("Cuando habla con la voz del teléfono (su voz no está instalada, u otro idioma), elige la que más se le parezca."))
                     if voices.isEmpty {
-                        VoiceNote("Tu teléfono no tiene voces para este idioma.")
+                        VoiceNote(T("Tu teléfono no tiene voces para este idioma."))
                     }
                     ForEach(voices, id: \.identifier) { voice in
                         HStack(spacing: 8) {
@@ -630,7 +630,7 @@ struct PhoneVoicePicker: View {
                                 preview.stop()
                                 dismiss()
                             } label: {
-                                Text(verbatim: "Elegir")
+                                Text(verbatim: T("Elegir"))
                             }
                             .buttonStyle(HudButtonStyle(.green))
                         }
@@ -639,7 +639,7 @@ struct PhoneVoicePicker: View {
                         preview.stop()
                         dismiss()
                     } label: {
-                        Text(verbatim: "Cancelar")
+                        Text(verbatim: T("Cancelar"))
                     }
                     .buttonStyle(HudButtonStyle(.line))
                     .padding(.top, 8)
@@ -651,6 +651,82 @@ struct PhoneVoicePicker: View {
         .onDisappear {
             preview.stop()
         }
+    }
+}
+
+// MARK: - Micrófono de sus oídos
+
+/// Qué micrófono escucha: Automático, o uno de los que iOS tiene conectados (con su tipo y la marca de la elección).
+struct MicInputCard: View {
+    @State private var ports: [MicPort] = []
+    @State private var saved: String? = nil
+    @State private var permission: AVAudioApplication.recordPermission = .undetermined
+    @State private var current = T("Automático")
+
+    private var selected: MicPort? {
+        MicChoice.resolve(saved: saved, available: ports)
+    }
+
+    var body: some View {
+        VoiceCard(accent: Hud.green) {
+            VoiceTitle(T("Micrófono"))
+            VoiceHow(T("Qué micrófono usan sus oídos. Automático usa los audífonos si hay unos conectados."))
+            micRow("Automático (recomendado)", kind: "", isOn: selected == nil) {
+                MicInput.choose(nil)
+            }
+            ForEach(ports, id: \.uid) { port in
+                micRow(port.name, kind: port.kind, isOn: selected == port) {
+                    MicInput.choose(port.uid)
+                }
+            }
+            VoiceNote("Ahora oye por: \(current)", color: Hud.paper2)
+            if permission == .denied {
+                VoiceNote(T("Capri no tiene permiso del micrófono. Actívalo en Ajustes de iPhone › Capri."))
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                } label: {
+                    Text(verbatim: T("Abrir Ajustes"))
+                }
+                .buttonStyle(HudButtonStyle(.line))
+            }
+        }
+        .onAppear { reload() }
+        .onReceive(NotificationCenter.default.publisher(for: MicInput.changed)) { _ in reload() }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification)) { _ in reload() }
+    }
+
+    private func reload() {
+        ports = MicInput.ports()
+        saved = MicInput.savedUID
+        permission = MicInput.permission()
+        current = MicInput.currentName()
+    }
+
+    private func micRow(_ title: String, kind: String, isOn: Bool, pick: @escaping () -> Void) -> some View {
+        Button {
+            pick()
+            reload()
+        } label: {
+            HStack(spacing: 8) {
+                Text(verbatim: isOn ? "✓" : " ")
+                    .font(HudFont.mono(13))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: title)
+                        .font(HudFont.head(14))
+                    if !kind.isEmpty {
+                        Text(verbatim: kind)
+                            .font(HudFont.mono(11))
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .buttonStyle(HudButtonStyle(isOn ? .green : .line))
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
     }
 }
 
@@ -692,41 +768,41 @@ struct VoiceCloudCard: View {
 
     private var howText: String {
         eleven
-            ? "Con tu propia clave de ElevenLabs y el ID de una voz de tu cuenta, habla con esa voz en tiempo real en cada respuesta. Necesita internet; si falla o se acaba tu crédito, vuelve a su voz del teléfono. Tu clave se queda en este teléfono."
-            : "Con tu propia clave de Fish Audio, habla con su voz en tiempo real en cada respuesta: empieza a sonar en medio segundo, mientras su IA todavía escribe. Necesita internet; sin él, o si tu clave se queda sin saldo, usa su voz del teléfono. Tu clave se guarda solo en este teléfono, cifrada."
+            ? T("Con tu propia clave de ElevenLabs y el ID de una voz de tu cuenta, habla con esa voz en tiempo real en cada respuesta. Necesita internet; si falla o se acaba tu crédito, vuelve a su voz del teléfono. Tu clave se queda en este teléfono.")
+            : T("Con tu propia clave de Fish Audio, habla con su voz en tiempo real en cada respuesta: empieza a sonar en medio segundo, mientras su IA todavía escribe. Necesita internet; sin él, o si tu clave se queda sin saldo, usa su voz del teléfono. Tu clave se guarda solo en este teléfono, cifrada.")
     }
 
     private var stateText: String {
         if !hasKey {
-            return "Sin clave: pon la tuya para usarla."
+            return T("Sin clave: pon la tuya para usarla.")
         }
         if !vm.bool("fishOn", true) {
-            return "Apagada: usa su voz del teléfono."
+            return T("Apagada: usa su voz del teléfono.")
         }
         let hasVoice = !customVoice.isEmpty || (!eleven && hasCapriVoice)
         if !hasVoice {
             return eleven
-                ? "Falta el ID de una voz de tu cuenta de ElevenLabs (botón de abajo)."
-                : "Su voz en Fish llega pronto. Mientras, puedes poner el ID de otra voz de Fish."
+                ? T("Falta el ID de una voz de tu cuenta de ElevenLabs (botón de abajo).")
+                : T("Su voz en Fish llega pronto. Mientras, puedes poner el ID de otra voz de Fish.")
         }
-        var text = "Encendida: sus respuestas suenan con su voz en la nube."
+        var text = T("Encendida: sus respuestas suenan con su voz en la nube.")
         if !customVoice.isEmpty {
-            text += " · con otra voz"
+            text += T(" · con otra voz")
         }
         if !eleven && !hasCapriVoice {
-            text += " · en este idioma usa su voz de otro idioma"
+            text += T(" · en este idioma usa su voz de otro idioma")
         }
         return text
     }
 
     var body: some View {
         VoiceCard {
-            VoiceTitle("Su voz en la nube (Fish Audio / ElevenLabs)")
+            VoiceTitle(T("Su voz en la nube (Fish Audio / ElevenLabs)"))
             VoiceHow(howText)
-            VoiceTitle("Servicio")
+            VoiceTitle(T("Servicio"))
             VoiceChoice(
                 options: [
-                    VoiceOption<String>(value: "fish", title: "Fish Audio"),
+                    VoiceOption<String>(value: "fish", title: T("Fish Audio")),
                     VoiceOption<String>(value: "eleven", title: "ElevenLabs"),
                 ],
                 selected: eleven ? "eleven" : "fish"
@@ -751,20 +827,20 @@ struct VoiceCloudCard: View {
     private var keyEntry: some View {
         VStack(alignment: .leading, spacing: 10) {
             VoiceField {
-                SecureField(eleven ? "Tu clave de API de ElevenLabs" : "Tu clave de API de Fish Audio", text: $keyDraft)
+                SecureField(eleven ? T("Tu clave de API de ElevenLabs") : T("Tu clave de API de Fish Audio"), text: $keyDraft)
             }
             HStack(spacing: 10) {
                 Button {
                     keyDraft = (UIPasteboard.general.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
                 } label: {
-                    Text(verbatim: "Pegar")
+                    Text(verbatim: T("Pegar"))
                 }
                 .buttonStyle(HudButtonStyle(.line))
 
                 Button {
                     saveKey()
                 } label: {
-                    Text(verbatim: "Guardar")
+                    Text(verbatim: T("Guardar"))
                 }
                 .buttonStyle(HudButtonStyle(.green))
                 .disabled(keyDraft.isEmpty)
@@ -774,7 +850,7 @@ struct VoiceCloudCard: View {
                     openURL(url)
                 }
             } label: {
-                Text(verbatim: "Conseguir una clave ↗")
+                Text(verbatim: T("Conseguir una clave ↗"))
             }
             .buttonStyle(HudButtonStyle(.line))
         }
@@ -786,11 +862,11 @@ struct VoiceCloudCard: View {
                 vm.setBool("fishOn", value)
             }
             if !eleven {
-                VoiceTitle("Modelo de voz")
+                VoiceTitle(T("Modelo de voz"))
                 VoiceChoice(
                     options: [
-                        VoiceOption<String>(value: "s2.1-pro-free", title: "Gratis"),
-                        VoiceOption<String>(value: "s2.1-pro", title: "Pro (usa tu saldo)"),
+                        VoiceOption<String>(value: "s2.1-pro-free", title: T("Gratis")),
+                        VoiceOption<String>(value: "s2.1-pro", title: T("Pro (usa tu saldo)")),
                     ],
                     selected: vm.text("fishModel", "s2.1-pro-free")
                 ) { value in
@@ -800,22 +876,22 @@ struct VoiceCloudCard: View {
             Button {
                 testVoice()
             } label: {
-                Text(verbatim: "Probar")
+                Text(verbatim: T("Probar"))
             }
             .buttonStyle(HudButtonStyle(.green))
 
-            VoiceTitle(eleven ? "Voz de ElevenLabs" : "Otra voz de Fish")
+            VoiceTitle(eleven ? T("Voz de ElevenLabs") : T("Otra voz de Fish"))
             VoiceHow(eleven
-                ? "Pega el ID de una voz de tu cuenta de ElevenLabs (en tu biblioteca de voces, «ID»)."
-                : "Pega el ID o el enlace de una voz de fish.audio. Vacío: su propia voz.")
+                ? T("Pega el ID de una voz de tu cuenta de ElevenLabs (en tu biblioteca de voces, «ID»).")
+                : T("Pega el ID o el enlace de una voz de fish.audio. Vacío: su propia voz."))
             VoiceField {
-                TextField(eleven ? "ID de la voz" : "ID o enlace de la voz", text: $voiceDraft)
+                TextField(eleven ? T("ID de la voz") : T("ID o enlace de la voz"), text: $voiceDraft)
             }
             HStack(spacing: 10) {
                 Button {
                     saveVoice()
                 } label: {
-                    Text(verbatim: "Guardar voz")
+                    Text(verbatim: T("Guardar voz"))
                 }
                 .buttonStyle(HudButtonStyle(.line))
 
@@ -824,7 +900,7 @@ struct VoiceCloudCard: View {
                         voiceDraft = ""
                         vm.setText("fishVoice", "")
                     } label: {
-                        Text(verbatim: "Su voz")
+                        Text(verbatim: T("Su voz"))
                     }
                     .buttonStyle(HudButtonStyle(.line))
                 }
@@ -833,7 +909,7 @@ struct VoiceCloudCard: View {
                 vm.setSealed("fishKey", "")
                 note = ""
             } label: {
-                Text(verbatim: "Quitar mi clave")
+                Text(verbatim: T("Quitar mi clave"))
             }
             .buttonStyle(HudButtonStyle(.line))
         }
@@ -843,15 +919,15 @@ struct VoiceCloudCard: View {
         let key = keyDraft.trimmingCharacters(in: .whitespacesAndNewlines)
         // Sin comprobarla en la red (no hay FishVoice en iPhone): solo que tenga forma de clave.
         guard key.count >= 8, !key.contains(where: { $0.isWhitespace }) else {
-            note = "Esa clave no funciona. Revisa que la copiaste completa."
+            note = T("Esa clave no funciona. Revisa que la copiaste completa.")
             return
         }
         guard vm.setSealed("fishKey", key) else {
-            note = "No se pudo guardar la clave en este iPhone."
+            note = T("No se pudo guardar la clave en este iPhone.")
             return
         }
         keyDraft = ""
-        note = "Listo: su voz en la nube está encendida."
+        note = T("Listo: su voz en la nube está encendida.")
     }
 
     private func saveVoice() {
@@ -862,7 +938,7 @@ struct VoiceCloudCard: View {
         let valid = id.range(of: "^[A-Za-z0-9_-]{6,64}$", options: .regularExpression) != nil
         vm.setText(voiceKey, valid ? id : "")
         voiceDraft = valid ? id : ""
-        note = (!valid && !raw.isEmpty) ? "Ese ID no parece válido." : ""
+        note = (!valid && !raw.isEmpty) ? T("Ese ID no parece válido.") : ""
     }
 
     private func testVoice() {

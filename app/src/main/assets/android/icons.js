@@ -85,6 +85,7 @@
     bricks: '<rect x="3.5" y="4" width="7" height="4" rx="1"/><rect x="13.5" y="4" width="7" height="4" rx="1"/><circle cx="12" cy="15" r="2.2"/>',
     pillars: '<path d="M5 3v7M5 14v7M19 3v5M19 13v8"/><circle cx="12" cy="12" r="1.8"/>',
     nine: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/>',
+    blade: '<path d="M19.5 4.5 9 15l-2-2L17.5 2.5zM7 13l-3 3 4 4 3-3M5.5 18.5 3 21"/>',
     cube: '<path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
   };
 

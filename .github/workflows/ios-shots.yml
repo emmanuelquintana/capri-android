@@ -1,0 +1,91 @@
+name: iOS capturas
+
+# Capturas de la app de iPhone en el simulador: el test ios/CapriUITests/ShotsTests.swift las saca y scripts/ios/print_shots.py
+# las imprime en el registro (base64, entre ===SHOT nombre=== y ===END nombre===), como ui-shots.yml en Android.
+# Solo corre a mano o cuando cambian estos archivos (no en cada empuje).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-wclnie]
+    paths:
+      - 'ios/CapriUITests/ShotsTests.swift'
+      - '.github/workflows/ios-shots.yml'
+
+# una sola tanda a la vez: un empuje nuevo cancela la anterior
+concurrency:
+  group: ios-shots
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # SwiftPM: dependencias descargadas (ZIPFoundation, swift-crypto) y resueltas
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/org.swift.swiftpm
+            ~/Library/org.swift.swiftpm
+            ios/CapriCore/.build
+          key: swiftpm-${{ runner.os }}-${{ hashFiles('ios/CapriCore/Package.swift', 'ios/CapriCore/Package.resolved', 'ios/project.yml') }}
+          restore-keys: |
+            swiftpm-${{ runner.os }}-
+
+      - name: Bajar sherpa-onnx (oído neuronal)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/ears2/fetch-sherpa-ios.sh
+
+      - name: Instalar xcodegen
+        run: brew install xcodegen
+
+      - name: Generar el proyecto de Xcode
+        working-directory: ios
+        run: xcodegen generate
+
+      # las capturas: el test corre en el simulador (sin firma) y deja las imágenes en el resultado
+      - name: Capturas en el simulador
+        working-directory: ios
+        run: |
+          # un iPhone si hay (el último de la lista); si no, el primero disponible (iPhone o iPad)
+          SIM=$(xcrun simctl list devices available | grep iPhone | tail -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}' || true)
+          if [ -z "$SIM" ]; then
+            SIM=$(xcrun simctl list devices available | grep -E 'iPhone|iPad' | tail -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}' || true)
+          fi
+          echo "Simulador: $SIM"
+          rm -rf "$RUNNER_TEMP/shots.xcresult"
+          xcodebuild test \
+            -project Capri.xcodeproj \
+            -scheme Capri-Sideload \
+            -destination "platform=iOS Simulator,id=$SIM" \
+            -only-testing:CapriUITests/ShotsTests \
+            -resultBundlePath "$RUNNER_TEMP/shots.xcresult" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+
+      # las imágenes del resultado, en una carpeta con manifest.json (nombres de cada adjunto)
+      - name: Exportar las capturas
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/shots"
+          if [ -d "$RUNNER_TEMP/shots.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/shots.xcresult" --output-path "$RUNNER_TEMP/shots" || echo "No se pudieron exportar las capturas"
+          else
+            echo "No hay resultado de pruebas (shots.xcresult): el simulador o la compilación fallaron antes"
+          fi
+
+      # cada captura en el registro, en base64
+      - name: Imprimir las capturas (base64)
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/shots" ]; then
+            python3 scripts/ios/print_shots.py "$RUNNER_TEMP/shots"
+          else
+            echo "Sin carpeta de capturas"
+          fi

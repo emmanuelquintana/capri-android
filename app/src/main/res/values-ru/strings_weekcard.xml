@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekcard_head">Моя неделя с Capri</string>
+    <string name="weekcard_sub">Что мы делали вместе · последние 7 дней</string>
+    <string name="weekcard_mood">Её настроение: %1$s</string>
+    <string name="weekcard_skin">Её скин: %1$s</string>
+    <string name="weekcard_skin_community">Скин сообщества</string>
+    <string name="weekcard_messages">сообщений</string>
+    <string name="weekcard_voice">голосовых бесед</string>
+    <string name="weekcard_games">игр</string>
+    <string name="weekcard_music">песен</string>
+    <string name="weekcard_focus">мин фокуса</string>
+    <string name="weekcard_days">активных дней</string>
+    <string name="weekcard_text">Моя неделя с Capri 💛 #Capri</string>
+    <string name="weekcard_share">Поделиться неделей</string>
+    <string name="weekcard_save">Сохранить картинку</string>
+    <string name="weekcard_saved">Картинка сохранена в Загрузки › Capri</string>
+    <string name="weekcard_fail">Не получилось сделать картинку</string>
+    <string name="weekcard_priv">На картинке только цифры, её настроение и скин: ничего из твоих чатов и данных.</string>
+    <plurals name="weekcard_streak">
+        <item quantity="one">серия: %d день</item>
+        <item quantity="few">серия: %d дня</item>
+        <item quantity="many">серия: %d дней</item>
+        <item quantity="other">серия: %d дня</item>
+    </plurals>
+</resources>

@@ -7,7 +7,7 @@ struct StyleSettingsView: View {
     @ObservedObject private var config = AppConfig.shared
 
     var body: some View {
-        SettingsScreen(title: "Personalizar", intro: "Su ropa: el vestuario, la tienda comunitaria y tu propia skin.") {
+        SettingsScreen(title: T("Personalizar"), intro: T("Su ropa: el vestuario, la tienda comunitaria y tu propia skin.")) {
             StoreCard()
             WardrobeCard()
             SkinCard()
@@ -21,7 +21,7 @@ private struct StoreCard: View {
     var body: some View {
         SettingsCard(frame: Hud.yellow, echo: Hud.mane) {
             HStack(alignment: .center) {
-                SettingsTitle(text: "Tienda comunitaria", color: Hud.cyan)
+                SettingsTitle(text: T("Tienda comunitaria"), color: Hud.cyan)
                 Spacer(minLength: 8)
                 Text("NUEVO")
                     .font(HudFont.mono(11))
@@ -31,8 +31,8 @@ private struct StoreCard: View {
                     .padding(.vertical, 3)
                     .background(Hud.green)
             }
-            SettingsBody(text: "Skins hechas por la comunidad, con el nombre de quien las dibujó. Solo se descarga la que añades.")
-            Button("Abrir la tienda ›") {
+            SettingsBody(text: T("Skins hechas por la comunidad, con el nombre de quien las dibujó. Solo se descarga la que añades."))
+            Button(T("Abrir la tienda ›")) {
                 SettingsKit.open("closet", ["store": "1"])
             }
             .buttonStyle(HudButtonStyle(.main))
@@ -54,7 +54,7 @@ private struct WardrobeCard: View {
                 .font(HudFont.mono(12))
                 .tracking(1.2)
                 .foregroundStyle(Hud.yellow)
-            SettingsTitle(text: "Vístela a tu manera", color: Hud.paper)
+            SettingsTitle(text: T("Vístela a tu manera"), color: Hud.paper)
 
             stage
 
@@ -63,15 +63,15 @@ private struct WardrobeCard: View {
                 statBox(value: animationCount, word: "animaciones")
             }
 
-            SettingsBody(text: "Conjuntos para cada ánimo, de diario, de Cyberpunk: Edgerunners, de Navidad y de la comunidad. Accesorios que se ponen sobre cualquier conjunto, auras y efectos con movimiento, y filtros por categoría para encontrar lo que buscas.")
-            SettingsBody(text: "Y ahora se mueve cuadro por cuadro, como en el anime: baila, duerme hecha bolita, te ve jugar, escucha tu música contigo, se marea si la avientas…", color: Hud.green, size: 13)
+            SettingsBody(text: T("Conjuntos para cada ánimo, de diario, de Cyberpunk: Edgerunners, de Navidad y de la comunidad. Accesorios que se ponen sobre cualquier conjunto, auras y efectos con movimiento, y filtros por categoría para encontrar lo que buscas."))
+            SettingsBody(text: T("Y ahora se mueve cuadro por cuadro, como en el anime: baila, duerme hecha bolita, te ve jugar, escucha tu música contigo, se marea si la avientas…"), color: Hud.green, size: 13)
 
-            Button("Abrir su vestuario ›") {
+            Button(T("Abrir su vestuario ›")) {
                 SettingsKit.open("closet")
             }
             .buttonStyle(HudButtonStyle(.main))
 
-            SettingsUnavailable(text: "Vestirla sobre tu pantalla necesita la superposición de Android. En iPhone se viste dentro de la app.")
+            SettingsUnavailable(text: T("Vestirla sobre tu pantalla necesita la superposición de Android. En iPhone se viste dentro de la app."))
         }
         .task {
             outfits = (try? AssetStore.shared.outfits()) ?? []
@@ -131,14 +131,14 @@ private struct WardrobeCard: View {
 private struct SkinCard: View {
     var body: some View {
         SettingsCard(frame: Hud.mane, echo: Hud.cyan) {
-            SettingsTitle(text: "Crea tu propia Capri", color: Hud.mane)
-            SettingsBody(text: "Diséñale un atuendo: baja su diseño en buena calidad, dibuja tu traje sobre ella y envía el PNG.")
-            Button("Enviar mi diseño ↗") {
+            SettingsTitle(text: T("Crea tu propia Capri"), color: Hud.mane)
+            SettingsBody(text: T("Diséñale un atuendo: baja su diseño en buena calidad, dibuja tu traje sobre ella y envía el PNG."))
+            Button(T("Enviar mi diseño ↗")) {
                 SettingsKit.openLink("https://capri-web-sdkn.vercel.app/skins/subir?lang=es")
             }
             .buttonStyle(HudButtonStyle(.line))
-            SettingsBody(text: "Cada diseño se revisa: solo llega a Capri si lo aprueban Emma y el servidor de Discord, con tu nombre.", color: Hud.yellow, size: 12)
-            SettingsUnavailable(text: "La plantilla para descargar su diseño todavía no está en la app de iPhone.")
+            SettingsBody(text: T("Cada diseño se revisa: solo llega a Capri si lo aprueban Emma y el servidor de Discord, con tu nombre."), color: Hud.yellow, size: 12)
+            SettingsUnavailable(text: T("La plantilla para descargar su diseño todavía no está en la app de iPhone."))
         }
     }
 }
@@ -166,14 +166,14 @@ private struct AutoDressCard: View {
 
     var body: some View {
         SettingsCard(frame: Hud.yellow) {
-            SettingsTitle(text: "Que se vista sola")
-            SettingsBody(text: "De vez en cuando escoge otro de sus atuendos y te lo presume. Cada uno le dura un buen rato, nunca cada pocos minutos. Sus colores nunca cambian.")
+            SettingsTitle(text: T("Que se vista sola"))
+            SettingsBody(text: T("De vez en cuando escoge otro de sus atuendos y te lo presume. Cada uno le dura un buen rato, nunca cada pocos minutos. Sus colores nunca cambian."))
             SettingsChoice(
                 options: [
-                    (label: "Desactivado", value: 0),
+                    (label: Ui17Text.text(.off), value: 0),
                     (label: "6 h", value: 6),
                     (label: "12 h", value: 12),
-                    (label: "1 día", value: 24),
+                    (label: T("1 día"), value: 24),
                 ],
                 selection: hours
             )

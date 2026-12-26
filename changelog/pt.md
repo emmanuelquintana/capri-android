@@ -2,6 +2,85 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.17.0
+
+- **✨ Novidades**
+- **Lembretes: aviso se puderem atrasar:** se o seu celular não deixa a Capri tocar na hora exata, ela avisa uma única vez ao criar um lembrete e oferece abrir «Alarmes e lembretes». Se você disser que não, ele é salvo igual e ela não pergunta de novo.
+- **Nunca parece travada:** enquanto espera a IA, a Capri diz o que está acontecendo («pensando», «a IA está ocupada, tento outra») e deixa você cancelar. Se algo falhar (chave, internet, microfone), ela diz em uma frase e põe ali o botão que resolve.
+- **«Desfazer» depois de cada ação:** se ela entendeu errado um gasto, uma lista, um lembrete, um pagamento fixo, um hábito ou algo da agenda, diga «desfaz isso» ou toque no botão que aparece, e a última coisa volta como estava. O que não dá para desfazer (um e-mail, mensagem ou chamada já enviados) ela te avisa.
+- **Segurar e fazer carinho, agora de verdade:** mantenha o dedo na Capri e o menu rápido abre, sem precisar soltar. Para fazer carinho, passe um dedo de um lado para o outro na cabeça dela, use dois dedos ou toque duas vezes: ela ronrona e aparecem coraçõezinhos. Funciona em qualquer parte dela e também enquanto ela flutua, está sentada ou faz outra coisa.
+- **Gastos e pagamentos ditos ao contrário:** «não paguei a luz» ou «não gastei 200» já não são anotados, e «não ponha…» não é confundido com «ponha…». E «corrige o último gasto para 300» muda o valor sem criar outro.
+- **Lembretes, alarmes e hábitos mais fiéis:** «lembra na sexta às 3» é aquela sexta (não hoje), «em 2 dias» funciona, «toda segunda e quinta…» não deixa palavras soltas, o alarme «de segunda a sexta» se repete, e «não fiz exercício hoje» não conta mais como feito.
+- **A IA grátis responde muito antes no chat:** as mensagens simples começam a ser respondidas em cerca de um segundo em vez de uns quinze; as perguntas difíceis continuam indo para o modelo grande.
+- **«Que e-mails tenho?»:** pergunte e ela diz quem escreveu e o assunto dos últimos (nunca o texto; os sensíveis só são contados). Usa os avisos que já vê com «Responder e-mails» ligado, sem novas permissões.
+- **Menos ordens mal entendidas:** «quando é minha próxima aula?» não pula mais a música, «lembra de pagar a luz» não mexe mais nas luzes da casa e «que pagamentos tenho este mês» agora responde.
+- **Texturas de verdade nos addons de Minecraft:** cada objeto, bloco e criatura sai com a sua textura em pixel art, e não com um quadrado liso. Peça uma sozinha (“faz uma textura de espada de fogo”), veja no chat e mude com “mais vermelha”, “mais escura” ou “outra versão”.
+- **Responde antes por voz:** a resposta aparece enquanto é escrita, sem esperar o final. Se uma IA está ocupada, ela passa antes para a próxima.
+- **Permissões que não ficam mudas:** se você já negou o microfone ou os avisos duas vezes, o botão «Conceder» leva aos ajustes da Capri; e as frases gravadas tentam de novo sozinhas se não havia internet no início.
+- **Escolha seu microfone:** em Ajustes › Ouvidos da Capri você vê os microfones conectados (fone, USB, Bluetooth) e escolhe um. Se ele sumir, ela usa o automático.
+- **Melhor desempenho em celulares potentes:** a Capri já não ativa o «Modo leve» por engano em celulares com muitos núcleos, e trocar o microfone nos Ajustes agora vale na hora.
+- **Busca e conta pra você:** «procura Frida Kahlo na Wikipédia» ou «pesquisa fotossíntese» e a Capri lê a resposta, com a fonte, em vez de abrir o navegador.
+- **Abra suas pastas:** «abre meus downloads», «minhas fotos» ou «meus arquivos» abre na hora, no celular e no PC.
+- **Contas e conversões na hora:** «quanto é 15% de 340», «12 vezes 8», «converte 10 milhas para quilômetros», «joga um dado» ou «cara ou coroa», sem IA e sem conexão. O resumo do dia também conta suas cobranças próximas e os hábitos que faltam.
+- **Explain this error:** with an error on screen, say "explain this error" and Capri looks at it (it asks you first) and tells you what it means and how to fix it.
+- **Find your files by date:** "find the invoice PDF from October", "yesterday's files" or "open the latest PDF I downloaded". On the PC, with the newest result or the month you say.
+- **"Why is it slow?":** ask why your computer or phone is slow and she tells you which program uses the most processor and memory, how much space is left and what to do. She closes nothing on her own: closing something asks first.
+- **Summarize your documents:** on the PC say "summarize the latest PDF I downloaded". Capri finds it in your folders, tells you first and asks your AI for the summary; the text goes out only for that.
+- **Selected text:** select text in any program and press Ctrl+Alt+T (on the phone, "Capri" in the menu when you select) to fix, translate, summarize or answer it. The text goes to your AI only when you pick an option.
+- **Example routines:** say "give me some routines" and Capri adds ready-made Study, Work and Break routines (volume and timer), so "study mode" works right away.
+- **Guias de configuração com voz:** passo a passo para IA, voz, permissões, música e conta.
+- **Ao começar, a Capri explica como colocar sua chave de IA e a da Fish (opcionais) para dar voz a ela:** passo a passo, lido em voz alta, e você pode pular.
+- **«Onde deixei…?»:** diga «guardei o passaporte na gaveta» e meses depois pergunte «onde deixei o passaporte?». Fica só no seu celular, nunca vai para uma IA nem para a sua conta, e com o bloqueio ativo ela só responde depois de você abrir o app. «O que eu guardei» mostra a lista, «esqueça onde deixei o passaporte» tira um; ela nunca guarda senhas nem números. Você também vê e edita em Meu Capri › Onde deixei minhas coisas.
+- **Contas fixas e orçamento:** diga à Capri «Netflix cobra 199 todo mês no dia 5» e ela avisa um dia antes (você escolhe quantos dias e a que horas); no dia da cobrança ela também pode anotar nos seus gastos. Defina um orçamento por categoria («orçamento de comida 3000») e ela avisa aos 80% e quando você passar. Tudo fica no seu celular: a Capri não lê seu banco, suas mensagens nem suas notificações para isso.
+- **Agenda:** diga «Capri, marca dentista na quinta às 5» e ela avisa 30 minutos antes, diz se duas coisas se sobrepõem, «o que tenho amanhã» e «estou livre…?» respondem com sua agenda e a do celular (só leitura, se você ativar), e «planeja meu dia» põe sua agenda, lembretes e pendências em ordem. Seus eventos ficam no seu celular.
+- **Mais acessível:** os botões têm nome para leitores de tela (TalkBack), os interruptores dizem seu nome e se estão ligados, e as telas da Capri respeitam o tamanho do texto e «remover animações» do seu celular. A lista de widgets também ficou menor: Capri, Seu dia e Pomodoro; os que você já colocou continuam funcionando.
+- **Lembretes que se repetem e insistem:** diga «me lembra todo dia às 8 de tomar meu remédio e insiste até eu dizer que já fiz» (ou «a cada 2 horas», «toda segunda e quinta», «de segunda a sexta»). Se você não responder, ela avisa de novo a cada poucos minutos até você dizer «já fiz» ou tocar no botão; desiste após um limite razoável e espera se você estiver dormindo ou no modo zen (você escolhe, no menu de lembretes). É só uma ajuda para lembrar, não um dispositivo médico: a Capri não dá conselhos médicos nem muda doses.
+- **Ditar e lapidar:** diga «Capri, dita uma mensagem» e fale com calma (ela espera nas pausas longas): ela devolve bem escrita, no seu idioma e do seu jeito de falar, sem inventar nada. Mude com botões ou com a voz: «como está», «mais formal», «mais curto», «mais amigável», «tira a última parte», «continua». Copie, compartilhe ou diga «manda pra Ana no WhatsApp» (ela pergunta antes de enviar). O que você dita não é guardado nem vira comando. Sem IA conectada, ela só organiza e avisa.
+- **Anote seus gastos com a foto do recibo:** compartilhe com a Capri, ou coloque pelo 📎 do chat e escreva «recibo»: ela lê a foto no seu celular, propõe loja, total, data e categoria, e só anota quando você diz «sim» ou corrige («são 115», «é de comida», «foi ontem»). Se houver dois totais, outra moeda ou uma data duvidosa, ela pergunta em vez de adivinhar. A foto não é guardada e não sai do celular; se o seu celular não conseguir lê-la, ela pede sua permissão (toda vez) antes de mandar para a sua IA.
+- **Cobalto, um novo RPG cyberpunk** em Jogos: guie a Capri por 5 andares de neon, escolha seus golpes (corte, hack, escudo, sobrecarga) vendo o que cada inimigo prepara, melhore a Capri entre os andares e derrote o ORÁCULO-0. Com música própria.
+- **Modo chamada:** diga «Capri, me liga» e conversem como numa chamada de verdade: ela escuta sem parar, toma a iniciativa quando você fica quieto, não repete as mesmas frases e você desliga com «desliga» ou «tchau».
+- **«Capri, verifique-se»:** ela testa o microfone, as permissões, a internet e a IA, diz em palavras simples o que falha e corrige com o seu «sim». Também há o botão «Verificar a Capri» no Início. Agora também **testa de verdade** seu microfone, sua IA e sua voz Fish quase sem gastar: diga «teste minha configuração» ou toque em «Verificar a Capri» no Início.
+- **Entende mais jeitos de falar com ela:** «aumenta mais o volume», «abaixa a música», «muda de música», «tira o som» ou um cronômetro de 3 minutos resolvem na hora.
+- **Ligações com confirmação:** antes de ligar, a Capri pergunta «Ligo para a mamãe?» e espera o seu «sim». Com «não», «cancela» ou «para», ela não liga.
+- **Resumo do dia:** diga «Capri, meu resumo do dia» e ela fala a saudação, a data, o clima e duas notícias de uma vez.
+- **Suas chaves, seguras na sua conta (opcional):** guarde suas chaves de IA e de voz na conta, cifradas com um código que só você tem, e recupere-as em outro dispositivo. Nem a Capri consegue lê-las; se perder o código, não dá para recuperá-las.
+- **Conta privada (opcional):** seu chat, sua memória e suas configurações ficam na sua conta cifrados com o mesmo segredo das suas chaves, então nem a Capri consegue ler. Se você perder o segredo, a cópia na nuvem não pode ser recuperada; o que está no seu celular nunca é tocado.
+- **Bloqueio por digital ou PIN (opcional):** seu chat, seus gastos e suas chaves pedem sua digital, seu rosto ou o PIN do celular. Com o bloqueio, a Capri continua com música, volume e timers, mas o chat dela e tudo o que é seu esperam o desbloqueio.
+- **A Capri cria imagens e arquivos para o ibisPaint:** peça «desenha um círculo azul» e ela mesma desenha, sem internet; para coisas elaboradas («cria uma imagem de um dragão») usa a IA de imagens da sua chave do Gemini ou OpenAI. Fica salva na galeria (pasta Capri); diga «para o ibisPaint» ou «com camadas» e ela também faz um arquivo .psd com camadas; tocar na imagem no chat abre no ibisPaint.
+- **«Capri, o que perdi?»:** ao sair de um jogo, do modo estudo ou do sono ela resume os avisos que chegaram e diz quais importam. Opcional e desligado por padrão (Ajustes › Notificações), nunca guarda avisos de bancos e o resumo é escrito no seu celular; só se você ativar, uma IA pode redigi-lo com uma cópia limpa.
+- **«Capri, responda esse e-mail»:** ela escreve uma resposta curta ao e-mail que acabou de chegar e deixa pronta no seu app de e-mail. Você decide: ela só envia quando você disser «sim». Opcional, em Ajustes › Notificações.
+- **Seu celular e seu PC, conectados:** vincule os dois com um código e diga «Capri, manda isso pro meu PC» para passar fotos, links, textos e arquivos pelo seu Wi-Fi, criptografado e sem servidores (também em Compartilhar › Enviar ao meu PC). Só funciona com o que você vincular e nada do que chega abre sozinho.
+- **Corrija o que ela lembra de você:** em Ajustes, toque numa nota para corrigi-la ou adicione a sua; também dá para dizer («esquece que…», «não trabalho mais lá»). O que você escreve fica como escreveu e o que esquece não volta.
+- **Mais iniciativa:** de vez em quando ela pergunta sobre coisas reais da sua vida, como «como foi a prova?», uma vez por assunto e na hora certa (com a sua agenda só se você permitiu). Você escolhe a frequência em Personalidade, e ela nunca puxa saúde, luto, dinheiro nem términos.
+- **Um app mais claro:** a barra de baixo agora tem 5 botões com nome: Chat, Início, Meu Capri, Lazer e Ajustes.
+- O reconhecimento neural é o padrão em espanhol e inglês quando a escuta está ativa.
+- **Novo Início:** um botão direto para dar a permissão e o cartão «Descubra», que mostra todo dia algo que a Capri já sabe fazer.
+- Escolha Whisper Base ou Parakeet para reconhecimento de voz offline.
+- Conecte seu servidor de reconhecimento ao CapriAssistant.
+- O microfone do chat usa o mesmo reconhecimento dos comandos de voz e funciona sem escuta contínua.
+- **Ajustes em 7 seções**, com o estado de cada coisa à vista.
+- **Novo guia** que explica a voz, as chaves de IA e sua conta, passo a passo.
+- **Voz mais fácil:** ao ativar a voz, a Capri baixa sozinha tudo o que precisa e escolhe o melhor motor para o seu celular. Ao instalar ou atualizar, ela sugere os ajustes recomendados para não ficar lenta, e você pode mudá-los ali mesmo.
+- **Anote seus gastos falando:** diga «Capri, gastei 120 em comida» e ela anota; pergunte «quanto gastei este mês?» ou defina um limite («define meu limite em 3000») e ela avisa quando você chegar perto ou passar. Tudo é entendido e guardado só no seu celular: sem IA e sem viajar com a sua conta.
+- **Só quando você chama:** nova opção para a Capri ficar escondida (ou só os olhos) e aparecer apenas quando você a chama.
+- **O que você é para ela:** escolha amigo, melhor amigo, par ou cônjuge e ela te trata assim (opcional).
+- Nova personalidade **Tranquila**.
+- Modo gamer: dá para desligar os balões de fala e só ouvi-la.
+- Sem gravidade agora funciona junto com o modo gamer: ela fica onde você a colocar.
+- **Rotinas com nome:** crie as suas e diga o nome: «Capri, modo estudo» abaixa o volume, toca música e liga um timer, um passo depois do outro. Crie por voz («Capri, crie a rotina modo estudo») ou em Meu Capri › Rotinas. Passos que enviam, ligam, apagam ou compram sempre pedem sua permissão.
+- **Hábitos com sequências:** conte todo dia o que você faz (água, exercício, leitura) e diga «Capri, tomei um copo de água». Ela guarda sua sequência e seus últimos 7 dias. Seus hábitos ficam no seu celular.
+- **Sua semana, para compartilhar:** uma imagem com o que vocês fizeram juntas (mensagens, conversas, jogos, música, foco), o humor dela e a skin. Compartilhe ou salve em Funções › Sua semana; nada dos seus chats vai nela.
+- **Animações da comunidade:** nova aba «Animações» na loja da comunidade. Desenhe suas próprias tiras da Capri, envie pelo site e, depois de aprovadas, elas se somam às que ela faz. Há também novos momentos para animar: flutuar sem gravidade, dar ordens à tela, bater no vidro e um joinha ao terminar.
+- **Resume links e áudios de voz:** compartilhe ou cole o link de um artigo e a Capri abre a página no seu celular (só páginas públicas) e conta em poucas linhas do que trata; se pedir login, ela avisa. Compartilhe um áudio de voz (WhatsApp, Telegram…) e ela diz o que ele fala, sem você ouvir; usa primeiro seus ouvidos offline e sempre avisa se o áudio saiu do celular para um serviço. Se não entender o áudio, ela diz em vez de inventar.
+- **Listas por voz:** diga «adiciona leite na lista do mercado» ou «o que me falta?» e ela guarda suas listas (do mercado, de compras, pendências ou as que você criar). Marque o que já tem com um toque; se você vincular seu PC, as listas ficam iguais no celular e no PC.
+- **A Capri fala mais (você escolhe quanto):** nas configurações de voz escolha Pouco, Normal ou Muito. E quando ela dorme, durante uma chamada, escondida ou em Não perturbe, o que ela diz por conta própria não toca.
+- **A Capri avisa quando te ligam:** quando chega uma ligação ela avisa em voz alta, e você pode escolher se ela diz quem está ligando. Usa o acesso às notificações que você já deu: não pede o seu celular nem os contatos. É opcional, e você também pode mandar o aviso para o PC.
+
+- **🛠️ Correções**
+- A Capri agora se instala e funciona no Android 7 e 7.1 (antes dizia «pacote inválido»).
+- **O Spotify diz o que falha:** se o Client ID não for válido (32 letras e números) ela avisa, e se o Spotify não terminar de conectar lembra que o painel de desenvolvedores exige Premium.
+- **Sua conta poupa a cota:** salva no máximo uma vez por hora, e uma leitura que falha já não sobrescreve sua cópia na nuvem.
+
 ## 1.16.9
 
 - **🛠 Erros corrigidos**

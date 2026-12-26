@@ -1,0 +1,81 @@
+name: Frases de voz 9.12.0
+
+# Parte de capri-voz-9.11.0 (sus clips quedan igual, mismos bytes) y REGRABA 35 nombres que Whisper no reconoció en 9.11.0
+# (14 es-MX y 21 en-US, tools/voz/nombres_9_12_0.py: varias grafías o signos por nombre, mismo id y mismo texto «Nombre.»),
+# y suma frases fijas nuevas del dictado (cmd.n1712-*). Es y en, con la voz de Fish Audio; los nombres se comprueban con
+# Whisper contra el nombre original (similitud >= 0,6). Publica la pre-release NUEVA capri-voz-9.12.0 (la 9.11.0 no se toca).
+# Usa el secreto FISH_API_KEY_2 (no el FISH_API_KEY de 9.11.0). El coste se calcula con el saldo antes y después (informe).
+# Solo lo lanza Emma a mano (workflow_dispatch; nunca con un push: un canal publicado no se vuelve a subir).
+# DESPUÉS de que corra: hay que actualizar en la app el canal y el hash de los paquetes de CapriVoice.kt
+# (CapriVoice.kt no se toca en este cambio). El saldo de Fish solo se imprime como aviso: nunca falla el trabajo.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [run/voz-9-12-0]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voz-9-12-0
+  cancel-in-progress: false
+
+jobs:
+  frases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar la tabla (sin red)
+        run: python3 -I tools/voz/frases_9_12_0.py --check
+      - name: Saldo de Fish antes de grabar (aviso, no falla)
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY_2 }}
+        run: |
+          curl -s -H "Authorization: Bearer $FISH_API_KEY" https://api.fish.audio/wallet/self/api-credit \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); print("saldo antes:", {k: v for k, v in d.items() if "credit" in k.lower()} if isinstance(d, dict) else d)' || echo "saldo antes: no se pudo leer"
+          echo
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: pip install -q faster-whisper
+      - name: Bajar 9.11.0
+        run: |
+          mkdir -p src && cd src
+          for f in capri-clips-es-MX.zip capri-clips-en-US.zip capri-voice-profiles.zip capri-voice-pc-runtime.zip SHA256SUMS; do
+            curl -sSfL -o "$f" "https://github.com/${{ github.repository }}/releases/download/capri-voz-9.11.0/$f"
+          done
+          sha256sum -c SHA256SUMS
+      - name: Frases 9.12.0
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY_2 }}
+          WHISPER: small
+        run: python3 -u tools/voz/frases_9_12_0.py src out
+      - name: Saldo de Fish después de grabar (aviso, no falla)
+        if: always()
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY_2 }}
+        run: |
+          curl -s -H "Authorization: Bearer $FISH_API_KEY" https://api.fish.audio/wallet/self/api-credit \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); print("saldo después:", {k: v for k, v in d.items() if "credit" in k.lower()} if isinstance(d, dict) else d)' || echo "saldo después: no se pudo leer"
+          echo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frases-9.12.0
+          path: out
+      - name: Publicar capri-voz-9.12.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: capri-voz-9.12.0
+        run: |
+          cp src/capri-voice-profiles.zip src/capri-voice-pc-runtime.zip out/
+          cd out
+          sha256sum capri-clips-es-MX.zip capri-clips-en-US.zip capri-voice-profiles.zip capri-voice-pc-runtime.zip > SHA256SUMS
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat packs.json informe.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+          printf 'Datos opcionales de la voz de Capri (frases 9.12.0: nombres comunes que se oían mal regrabados, y frases nuevas del dictado, en español e inglés). No es una versión de la app: Capri los baja sola desde Ajustes › Ajustes de voz.\n\nCada archivo se comprueba por SHA-256 (`SHA256SUMS`). Voz sin fines comerciales; úsala solo dentro de Capri.\n' > NOTAS.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" *.zip SHA256SUMS packs.json --clobber
+          else
+            gh release create "$TAG" *.zip SHA256SUMS packs.json --prerelease --target main \
+              --title "Datos de voz de Capri 9.12.0" --notes-file NOTAS.md
+          fi

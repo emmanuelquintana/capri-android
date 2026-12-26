@@ -269,7 +269,121 @@ object Skins {
         }.start()
     }
 
-    /** Her pages' /skins/… files: index.json, fx.json and the pictures, nothing else. */
+    // ---- (1.17) community animations: a strip of cels (PNG) + its line (anims.json). Played by poses.js in the situation (slot) they're for ----
+
+    private fun anFile(c: Context) = File(dir(c), "anims.json")
+    private val AN_ID = Regex("^an-[a-z0-9][a-z0-9-]{1,36}$")
+    private val AN_SLOT = Regex("^[a-z][a-z-]{1,19}$")
+    private const val AN_MAX = 60
+    private const val AN_BYTES = 3 * 1024 * 1024
+
+    /** The animations on this phone: [{id, name, author, authorUrl, added, desc, slot, kind, n, w, h, fps, loop, bytes, sha256}]. */
+    fun animList(c: Context): JSONArray = synchronized(lock) {
+        runCatching { JSONArray(anFile(c).readText()) }.getOrElse { JSONArray() }
+    }
+
+    private fun animWrite(c: Context, arr: JSONArray) = synchronized(lock) {
+        val f = anFile(c)
+        val tmp = File(f.parentFile, "anims.json.tmp")
+        tmp.writeText(arr.toString())
+        tmp.renameTo(f)
+    }
+
+    private fun animPng(c: Context, id: String) = File(dir(c), "anim_$id.png")
+
+    /** Downloads an animation the store listed (checked: host, size, SHA-256, a PNG of n cels of w x h) and keeps it. Returns null when it's in, or why not. */
+    fun animAdd(c: Context, meta: JSONObject): String? {
+        val id = meta.optString("id")
+        if (!AN_ID.matches(id)) return "id"
+        val slot = meta.optString("slot")
+        if (!AN_SLOT.matches(slot)) return "slot"
+        val n = meta.optInt("n", 0)
+        val w = meta.optInt("w", 0)
+        val h = meta.optInt("h", 0)
+        val fps = meta.optInt("fps", 6).coerceIn(2, 12)
+        if (n !in 2..12 || w !in 24..480 || h != 360) return "meta"
+        val url = runCatching { URL(meta.optString("image")) }.getOrNull() ?: return "url"
+        if (url.protocol != "https" || !(url.host == HOST || url.host.endsWith(".r2.dev"))) return "url"
+        val want = meta.optString("sha256").lowercase()
+        val size = meta.optInt("bytes", 0)
+        if (want.length != 64 || size <= 0 || size > AN_BYTES) return "meta"
+        val bytes = try {
+            val conn = (url.openConnection() as HttpURLConnection).apply { connectTimeout = 15_000; readTimeout = 30_000; instanceFollowRedirects = false }
+            try {
+                if (conn.responseCode != 200) return "http ${conn.responseCode}"
+                conn.inputStream.use { input ->
+                    val out = java.io.ByteArrayOutputStream(size)
+                    val buf = ByteArray(16 * 1024)
+                    while (true) {
+                        val r = input.read(buf)
+                        if (r < 0) break
+                        out.write(buf, 0, r)
+                        if (out.size() > AN_BYTES) return "big"
+                    }
+                    out.toByteArray()
+                }
+            } finally { conn.disconnect() }
+        } catch (e: Exception) { return "net" }
+        if (bytes.size != size) return "size"
+        val got = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        if (got != want) return "sha"
+        val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+        if (opts.outMimeType != "image/png" || opts.outHeight != 360 || opts.outWidth != n * w) return "png"
+        val name = short(meta.opt("name"))
+        if (name == null || (name is String && name.isEmpty())) return "name"
+        val keep = JSONObject().put("id", id).put("name", name).put("author", short(meta.opt("author")) ?: "")
+            .put("slot", slot).put("kind", meta.optString("kind").takeIf { it in setOf("stand", "sit", "lie", "curl") } ?: "stand")
+            .put("n", n).put("w", w).put("h", h).put("fps", fps).put("loop", meta.optBoolean("loop", true)).put("sha256", want)
+        short(meta.opt("desc"), 300)?.let { keep.put("desc", it) }
+        meta.optString("authorUrl").takeIf { it.startsWith("https://") && it.length <= 200 }?.let { keep.put("authorUrl", it) }
+        meta.optString("added").take(40).takeIf { it.isNotEmpty() }?.let { keep.put("added", it) }
+        synchronized(lock) {
+            val tmp = File(dir(c), "anim_$id.png.tmp")
+            tmp.writeBytes(bytes)
+            if (!tmp.renameTo(animPng(c, id))) return "disk"
+            val arr = animList(c)
+            val next = JSONArray()
+            for (i in 0 until arr.length()) arr.optJSONObject(i)?.takeIf { it.optString("id") != id }?.let { next.put(it) }
+            if (next.length() >= AN_MAX) return "max"
+            next.put(keep)
+            animWrite(c, next)
+        }
+        Diag.add("I", "animations: + $id")
+        return null
+    }
+
+    fun animDrop(c: Context, id: String) {
+        if (!AN_ID.matches(id)) return
+        synchronized(lock) {
+            val arr = animList(c)
+            val next = JSONArray()
+            for (i in 0 until arr.length()) arr.optJSONObject(i)?.takeIf { it.optString("id") != id }?.let { next.put(it) }
+            animWrite(c, next)
+            animPng(c, id).delete()
+        }
+        Diag.add("I", "animations: - $id")
+    }
+
+    /** (the account) The animations it had that aren't on this phone are asked from the store again, in the background. */
+    fun animRestore(c: Context, wanted: JSONArray) {
+        val have = (0 until animList(c).length()).mapNotNull { animList(c).optJSONObject(it)?.optString("id") }.toSet()
+        val ids = (0 until wanted.length()).mapNotNull { wanted.optJSONObject(it)?.optString("id") }.filter { AN_ID.matches(it) && it !in have }.toSet()
+        if (ids.isEmpty()) return
+        Threads.make {
+            runCatching {
+                val conn = (URL("$SITE/api/anims?sort=new&lang=en").openConnection() as HttpURLConnection).apply { connectTimeout = 15_000; readTimeout = 30_000 }
+                val body = try { conn.inputStream.use { it.readBytes().toString(Charsets.UTF_8) } } finally { conn.disconnect() }
+                val all = JSONObject(body).optJSONArray("anims") ?: return@runCatching
+                for (i in 0 until all.length()) {
+                    val meta = all.optJSONObject(i) ?: continue
+                    if (meta.optString("id") in ids) animAdd(c, meta)
+                }
+            }
+        }.start()
+    }
+
+    /** Her pages' /skins/… files: index.json, fx.json, anims.json and the pictures, nothing else. */
     fun serve(c: Context, path: String): WebResourceResponse? {
         if (!path.startsWith("/skins/")) return null
         val name = path.removePrefix("/skins/")
@@ -279,6 +393,15 @@ object Skins {
         }
         if (name == "fx.json") { // (1.15.0) the community effects' recipes
             return WebResourceResponse("application/json", "utf-8", fxList(c).toString().byteInputStream()).apply { responseHeaders = headers }
+        }
+        if (name == "anims.json") { // (1.17) the community animations' lines
+            return WebResourceResponse("application/json", "utf-8", animList(c).toString().byteInputStream()).apply { responseHeaders = headers }
+        }
+        if (name.startsWith("anim_") && name.endsWith(".png")) { // (1.17) a community animation's strip
+            val aid = name.removePrefix("anim_").removeSuffix(".png")
+            val af = animPng(c, aid)
+            if (!AN_ID.matches(aid) || !af.isFile) return WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), "".byteInputStream())
+            return WebResourceResponse("image/png", null, FileInputStream(af)).apply { responseHeaders = headers }
         }
         val id = name.removeSuffix(".png")
         val f = File(dir(c), "$id.png")

@@ -31,9 +31,12 @@ jobs:
           node-version: '22'
       - name: Check the Android page scripts parse
         run: for f in app/src/main/assets/android/*.js app/src/main/assets/android/upstream/*.js; do node --check --input-type=module < "$f" || exit 1; done
-      # her house, said out loud: what home-core.js understands in her 9 languages (120+ sentences) and which device it picks
-      - name: Check her house commands
-        run: node --test tools/tests/home-core.test.mjs tools/tests/minecraft-core.test.mjs tools/tests/call-core.test.mjs tools/tests/twitch-chat.test.mjs tools/tests/speech-clean.test.mjs tools/tests/clock-core.test.mjs tools/tests/commands-bank.test.mjs tools/tests/command-snap.test.mjs tools/tests/feelings.test.mjs tools/tests/video-core.test.mjs tools/tests/weekly-core.test.mjs
+      # every test in tools/tests (house commands, call, clock, news, games, chat…): a new *.test.mjs runs by itself
+      - name: Run all automatic tests
+        run: node --test tools/tests/*.test.mjs
+      # a text that exists in one language must exist in the 9 (es en fr pt ru vi ja de it)
+      - name: Check no text is missing in any of the 9 languages
+        run: node tools/i18n-check.mjs --strict
       # older Android WebViews drop oklch() colors (her panels lose their background): plain sRGB only
       - name: Check her colors work on older phones
         run: |
@@ -100,6 +103,29 @@ jobs:
           [ -n "$KEY_PASSWORD_SECRET" ] && export CAPRI_KEYSTORE_PASSWORD="$KEY_PASSWORD_SECRET" CAPRI_KEY_ALIAS="$KEY_ALIAS_SECRET" CAPRI_KEY_PASSWORD="$KEY_PASS_SECRET"
           ./gradlew --no-daemon assembleGithubRelease lintGithubRelease bundlePlayRelease
 
+      # Android 7 (API 24) no tiene las APIs nuevas: cada una tiene que ir tras una comprobación de Build.VERSION.SDK_INT.
+      # Lint (NewApi) las marca como Error; el build no se para por eso, aquí sí: se listan y se falla el job.
+      - name: "Lint: APIs que Android 7 no tiene (sin comprobar la versión)"
+        run: |
+          python3 - <<'PY'
+          import sys, os, xml.etree.ElementTree as ET
+          r = "app/build/reports/lint-results-githubRelease.xml"
+          if not os.path.exists(r):
+              print("::error::no hay informe de lint (%s)" % r); sys.exit(1)
+          new, inl = [], []
+          for i in ET.parse(r).getroot().iter("issue"):
+              if i.get("id") not in ("NewApi", "InlinedApi"):
+                  continue
+              loc = i.find("location")
+              line = "%s:%s %s" % ((loc.get("file") if loc is not None else "?").split("app/src/")[-1], loc.get("line") if loc is not None else "?", i.get("message"))
+              (new if i.get("id") == "NewApi" else inl).append(line)
+          out = "### Lint: APIs que Android 7 no tiene (NewApi: %d, InlinedApi: %d, estas últimas no rompen)\n```\n%s\n--- InlinedApi\n%s\n```\n" % (len(new), len(inl), "\n".join(new), "\n".join(inl))
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(out)
+          print(out)
+          if new:
+              print("::error::%d uso(s) de APIs nuevas sin comprobar la versión (NewApi): ver el resumen" % len(new)); sys.exit(1)
+          PY
+
       - name: La versión de Play sin lo que la tienda no permite
         run: |
           m=$(find app/build/intermediates -path '*playRelease*' -name AndroidManifest.xml | grep -i merged | head -1)
@@ -107,6 +133,17 @@ jobs:
           if grep -E 'REQUEST_INSTALL_PACKAGES|com\.termux|PeekService|ControlService|ApkProvider|InstallResult' "$m"; then
             echo "::error::La versión de Play todavía trae algo que Google Play no acepta"; exit 1
           fi
+
+      - name: Librerías de 64 bits alineadas a 16 kB (lo exige Google Play)
+        run: |
+          rm -rf /tmp/aab16 && mkdir /tmp/aab16 && unzip -q app/build/outputs/bundle/playRelease/app-play-release.aab 'base/lib/arm64-v8a/*' 'base/lib/x86_64/*' -d /tmp/aab16
+          bad=0
+          for f in $(find /tmp/aab16 -name '*.so'); do
+            a=$(readelf -lW "$f" | awk '$1=="LOAD"{print $NF}' | sort -u | tr '\n' ' ')
+            echo "$f: $a"
+            for x in $a; do [ $((x % 16384)) -eq 0 ] || bad=1; done
+          done
+          [ $bad -eq 0 ] || { echo "::error::Hay librerías de 64 bits sin alinear a 16 kB: Google Play rechazaría la versión"; exit 1; }
 
       - name: Name the APK
         id: apk
@@ -157,6 +194,18 @@ jobs:
         with:
           name: Capri-Play
           path: Capri-Play-*.aab
+
+      # a mano (Actions > Run workflow): deja el AAB de Play en una versión preliminar «play-<versión>» para bajarlo
+      # desde el celular. Es preliminar y no es la última, así que ni la app ni la web la toman como actualización.
+      - name: AAB de Play en una versión preliminar
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=${{ steps.apk.outputs.version }}
+          gh release delete "play-$v" --cleanup-tag --yes 2>/dev/null || true
+          gh release create "play-$v" "Capri-Play-$v.aab" --target "${{ github.sha }}" --prerelease --latest=false \
+            --title "Google Play $v (solo para subir a Play Console)" --notes "Archivo para Google Play. No es una actualización de la app."
 
       - uses: actions/upload-artifact@v4
         if: always()

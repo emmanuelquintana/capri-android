@@ -35,12 +35,16 @@ enum UnsupportedHandlers {
         "app:open": .bool(false),
         "app:quit": .null,
         "apps:close": .dict(["error": "iOS does not let apps close other apps"]),
+        "apps:find": .null,
         "apps:launch": .fails("iOS does not open other apps"),
         "apps:launchables": .list,
+        "apps:list": .list,
+        "apps:media": .bool(false),
         "apps:music-default": .text(""),
         "apps:review": .list,
         "audio:record": .null,
         "bridge:lan": .null,
+        "bills:sync": .null,
         "boot:set": .null,
         "call:dial": .bool(false),
         "clock:set": .bool(false),
@@ -60,15 +64,27 @@ enum UnsupportedHandlers {
         "home:status": .dict(["configured": false, "host": ""]),
         "hooks:copy": .dict(["ok": false, "error": "not available on iOS"]),
         "increase_speed": .bool(false),
+        "link:forget": .bool(true),
+        "link:pair": .fails("iOS does not link to a PC yet"),
+        "link:ping": .dict(["found": false]),
+        "link:pull": .dict(["got": false]),
+        "link:send": .fails("iOS does not link to a PC yet"),
+        "link:state": .dict(["on": false, "devices": [Any]()]),
         "list": .list,
         "live:status": .dict(["running": false, "status": "", "hasKey": false]),
         "live:toggle": .text("nokey"),
         "look:circle": .null,
         "look:live": .bool(false),
         "look:snap": .null,
+        "mail:compose": .text("none"),
+        "mail:last": .list,
+        "mail:state": .dict(["supported": false]),
         "media:control": .bool(false),
         "media:now": .object,
         "media:open": .bool(false),
+        "missed:clear": .bool(true),
+        "missed:get": .list,
+        "missed:state": .dict(["on": false, "ai": false, "allowed": false]),
         "msg:compose": .fails("iOS does not open a chat with a text typed in it"),
         "msg:share": .null,
         "music:app": .fails("iOS does not open other music apps"),
@@ -122,12 +138,14 @@ enum UnsupportedHandlers {
         "volume_up": .bool(false),
     ]
 
-    /// Los nombres que registra este archivo: la tabla menos lo que ya registran Core, Fetch, Voice y More.
+    /// Los nombres que registra este archivo: la tabla menos lo que ya registran Core, Fetch, Voice, More, Data y Doctor.
     static let names: [String: Empty] = table.filter { entry in
         !CoreHandlers.handled.contains(entry.key)
             && !FetchHandler.handled.contains(entry.key)
             && !VoiceHandlers.handled.contains(entry.key)
             && !MoreHandlers.handled.contains(entry.key)
+            && !DataHandlers.handled.contains(entry.key)
+            && !DoctorHandlers.handled.contains(entry.key)
     }
 }
 

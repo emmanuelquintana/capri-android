@@ -104,7 +104,7 @@ struct WeeklyView: View {
         SettingsCard(frame: Hud.lineStrong) {
             SettingsTitle(text: "Avisarme cada domingo")
             SettingsChoice(
-                options: [(label: "Desactivado", value: false), (label: "Activado", value: true)],
+                options: [(label: Ui17Text.text(.off), value: false), (label: Ui17Text.text(.on), value: true)],
                 selection: Binding(
                     get: { remind },
                     set: { value in

@@ -36,9 +36,9 @@ import android.widget.TextView
  * (typed out letter by letter, glitched in).
  */
 class Ui(private val a: Activity) {
-    val head: Typeface = a.resources.getFont(R.font.chakrapetch_bold)
-    val body: Typeface = a.resources.getFont(R.font.chakrapetch_semibold)
-    val mono: Typeface = a.resources.getFont(R.font.jetbrains_mono)
+    val head: Typeface = Compat.font(a, R.font.chakrapetch_bold, Typeface.DEFAULT_BOLD)
+    val body: Typeface = Compat.font(a, R.font.chakrapetch_semibold, Typeface.DEFAULT)
+    val mono: Typeface = Compat.font(a, R.font.jetbrains_mono, Typeface.MONOSPACE)
     private val density = a.resources.displayMetrics.density
     private val main = Handler(Looper.getMainLooper())
 
@@ -50,6 +50,9 @@ class Ui(private val a: Activity) {
         textSize = size
         setTextColor(color)
         typeface = face
+        // (1.17, accesibilidad) a row's «›» / «▸» / «▾» is decoration (the row itself is the button): a screen reader would say
+        // «right-pointing angle quotation mark» after every setting
+        if (t.length == 1 && t[0] in "›▸▾‹") importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
 
     /** A line icon as a drawable, for a text view's compound drawable or an ImageSpan (the glyphs that were icons). */
@@ -71,6 +74,12 @@ class Ui(private val a: Activity) {
      * a compound drawable with no text sits at the left edge of a fixed-size box.
      */
     class IconBox(c: Activity) : TextView(c) {
+        // (1.17, accesibilidad) an icon with no text is read as a button (its name is the contentDescription each one sets)
+        override fun onInitializeAccessibilityNodeInfo(info: android.view.accessibility.AccessibilityNodeInfo) {
+            super.onInitializeAccessibilityNodeInfo(info)
+            if (isClickable) info.className = android.widget.Button::class.java.name
+        }
+
         override fun onDraw(canvas: Canvas) {
             val icon = compoundDrawables[0] ?: return
             val w = icon.intrinsicWidth
@@ -121,6 +130,14 @@ class Ui(private val a: Activity) {
                 setTextColor(Hud.YELLOW)
                 background = Hud.Plate(Hud.INK, Hud.YELLOW, cut = dp(8f), stroke = dp(1f), offset = 0f)
                 setPadding(dpi(12), dpi(10), dpi(12), dpi(10))
+            }
+        }
+        minimumHeight = dpi(if (kind == Kind.MAIN) 52 else 44) // (1.17) a thumb-sized target, even the small outlined ones
+        // (1.17, accesibilidad) a screen reader says "button" (it is a text view that draws like one)
+        accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = android.widget.Button::class.java.name
             }
         }
         setOnClickListener { onTap() }
@@ -244,7 +261,7 @@ class Ui(private val a: Activity) {
     @Volatile var motionLevel = 2
 
     fun motionFrom(ctx: android.content.Context): Int {
-        if (!ValueAnimator.areAnimatorsEnabled()) return 0
+        if (!Compat.animatorsEnabled(ctx)) return 0
         val mode = Perf.mode(ctx)
         val motion = Store(ctx).configString("motion") ?: "auto"
         if (mode == "ultra" || motion == "off") return 0
@@ -262,21 +279,21 @@ class Ui(private val a: Activity) {
         val level = motionLevel
         if (level == 0) { rest(v); return }
         val native = v is ScrollView
-        val span = dp(if (level == 2) 28f else 12f) * (if (fromRight) 1f else -1f)
-        val curve: android.animation.TimeInterpolator = if (level == 2) SPRING_SOFT else DecelerateInterpolator(2f)
+        val span = dp(if (level == 2) 18f else 10f) * (if (fromRight) 1f else -1f) // (1.17) less travel: a page that comes in a little reads smoother than one that flies
+        val curve: android.animation.TimeInterpolator = if (level == 2) SPRING_PAGE else DecelerateInterpolator(2f)
         v.alpha = 0f
         v.translationX = span
-        if (level == 2) { v.scaleX = 0.985f; v.scaleY = 0.985f }
+        if (level == 2) { v.scaleX = 0.99f; v.scaleY = 0.99f }
         if (native) v.setLayerType(View.LAYER_TYPE_HARDWARE, null)
         val anim = ValueAnimator.ofFloat(0f, 1f).apply {
-            duration = if (level == 2) 420 else 170
+            duration = if (level == 2) 320 else 160 // (1.17) under a third of a second: the page is there when the eye arrives
             interpolator = LinearInterpolator()
             addUpdateListener { a ->
                 val t = a.animatedFraction
                 val k = curve.getInterpolation(t)
                 v.translationX = span * (1f - k)
                 v.alpha = minOf(1f, t / 0.4f) // in during the first 40%: the glide shows the page, not a ghost of it
-                if (level == 2) { val s = 0.985f + 0.015f * minOf(1f, k); v.scaleX = s; v.scaleY = s }
+                if (level == 2) { val s = 0.99f + 0.01f * minOf(1f, k); v.scaleX = s; v.scaleY = s }
             }
             addListener(object : android.animation.AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: android.animation.Animator) = leaveEnter(v)
@@ -362,6 +379,22 @@ class Ui(private val a: Activity) {
     }
 
     /**
+     * (1.17) a list row's press: a quiet 98% under the finger (no bounce, no tap), back with an ease-out when it lifts.
+     * Rows are touched a lot and in a row, so they answer fast and calm; the HUD buttons keep their springy press().
+     */
+    fun pressRow(v: View) {
+        v.setOnTouchListener { view, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> if (motionLevel > 0) view.animate().scaleX(0.98f).scaleY(0.98f).setDuration(80)
+                    .setInterpolator(DecelerateInterpolator(2f)).start()
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (motionLevel > 0) view.animate().scaleX(1f).scaleY(1f)
+                    .setDuration(160).setInterpolator(DecelerateInterpolator(2f)).start()
+            }
+            false
+        }
+    }
+
+    /**
      * (1.16) a real spring as an interpolator (a damped oscillation that ends at 1): the fluid, alive feel of the app. damping
      * under 1 overshoots a little (0.5 bouncy, 0.8 soft); omega is how fast it rings over the animation's length.
      */
@@ -375,6 +408,7 @@ class Ui(private val a: Activity) {
     }
 
     companion object {
+        val SPRING_PAGE = Spring(0.92f, 14f)   // a page coming in: lands almost without overshoot
         val SPRING_SOFT = Spring(0.78f, 12f)   // pages and blocks: settles with a hint of overshoot
         val SPRING_BOUNCY = Spring(0.5f, 13f)  // a button let go, a tab lifted: a little bounce
         val SPRING_PILL = Spring(0.62f, 12f)   // the bar's yellow capsule travelling between tabs
@@ -443,7 +477,7 @@ class Ui(private val a: Activity) {
         /** The line icons of icons-spec.md: drawn on a 24-unit grid, a thin round stroke, no fill (the help dot aside). */
         private val grid = setOf(
             "camera", "clip", "search", "clapper", "help", "send", "mic", "plus", "close", "check",
-            "pin", "edit", "trash", "folder", "heart", "sparkle", "bell")
+            "pin", "edit", "trash", "folder", "heart", "sparkle", "bell", "more", "call", "hangup")
 
         override fun draw(c: Canvas) {
             val b = RectF(bounds)
@@ -683,6 +717,11 @@ class Ui(private val a: Activity) {
                     poly(c, false, 12f, 18f, 12f, 21f)
                     poly(c, false, 9f, 21f, 15f, 21f)
                 }
+                "more" -> {
+                    p.style = Paint.Style.FILL
+                    c.drawCircle(5f, 12f, 1.7f, p); c.drawCircle(12f, 12f, 1.7f, p); c.drawCircle(19f, 12f, 1.7f, p)
+                    p.style = Paint.Style.STROKE
+                }
                 "plus" -> {
                     poly(c, false, 12f, 5f, 12f, 19f)
                     poly(c, false, 5f, 12f, 19f, 12f)
@@ -728,6 +767,19 @@ class Ui(private val a: Activity) {
                     path.moveTo(10f, 20f)
                     path.arcTo(RectF(10f, 18f, 14f, 22f), 180f, -180f, false)
                     c.drawPath(path, p)
+                }
+                "call", "hangup" -> { // (1.17) her call button: a handset; the same one laid down (hung up) while in the call
+                    if (kind == "hangup") { c.save(); c.rotate(135f, 12f, 12f) }
+                    path.reset()
+                    path.moveTo(5f, 4f); path.lineTo(8.5f, 4f); path.lineTo(10.1f, 8f); path.lineTo(7.9f, 9.4f)
+                    path.cubicTo(9.3f, 12.3f, 11.7f, 14.7f, 14.6f, 16.1f)
+                    path.lineTo(16f, 13.9f); path.lineTo(20f, 15.5f); path.lineTo(20f, 19f)
+                    path.cubicTo(20f, 20.1f, 19.1f, 21f, 18f, 21f)
+                    path.cubicTo(9.7f, 21f, 3f, 14.3f, 3f, 6f)
+                    path.cubicTo(3f, 4.9f, 3.9f, 4f, 5f, 4f)
+                    path.close()
+                    c.drawPath(path, p)
+                    if (kind == "hangup") c.restore()
                 }
             }
             c.restore()
@@ -924,7 +976,7 @@ class BoltWipe(c: Context) : View(c) {
     fun play(toRight: Boolean) {
         anim?.cancel()
         goRight = toRight
-        if (!ValueAnimator.areAnimatorsEnabled()) { // system animations off: nothing to show
+        if (!Compat.animatorsEnabled(context)) { // system animations off: nothing to show
             progress = -1f
             invalidate()
             return

@@ -14,7 +14,7 @@ enum RecapStore {
     static let links: [String: String] = [
         "tiktok": "https://www.tiktok.com/@emma180516_",
         "instagram": "https://www.instagram.com/emmanuel__torre",
-        "discord": "https://discord.gg/hmh783tfn",
+        "discord": "https://discord.gg/AeS7ccArY",
     ]
 
     private static let prefix = "capri.recap."

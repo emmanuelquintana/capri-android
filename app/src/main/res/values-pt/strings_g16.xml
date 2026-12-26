@@ -29,4 +29,6 @@
     <string name="g16_game_breakout">Quebra-muros</string>
     <string name="g16_game_flap">Voo neon</string>
     <string name="g16_game_sudoku">Sudoku mini</string>
+    <!-- 1.17: Cobalto, the cyberpunk RPG -->
+    <string name="g16_game_rpg">Cobalto</string>
 </resources>

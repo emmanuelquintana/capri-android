@@ -17,18 +17,25 @@ object ChatLog {
 
     private fun file(context: Context) = File(context.filesDir, FILE)
 
+    /** The history for the account copy: what stays on this phone ("p", 1.17.0) is left out. */
+    fun shareable(context: Context): JSONArray = JSONArray().also { out ->
+        val all = all(context)
+        for (i in 0 until all.length()) all.optJSONObject(i)?.takeIf { it.optInt("p") == 0 }?.let { out.put(it) }
+    }
+
     fun all(context: Context): JSONArray = synchronized(lock) {
         runCatching { JSONArray(file(context).readText()) }.getOrDefault(JSONArray())
     }
 
     /** [conv] is the conversation it belongs to (1.16.0, Conversations.kt); blank = the one that's open now. */
-    fun add(context: Context, q: String, a: String, at: Long, conv: String = "") = synchronized(lock) {
+    /** [private] (1.17.0, «gasté 120 en comida»): shown in this phone's history, never in the account copy (Account.snapshot skips it). */
+    fun add(context: Context, q: String, a: String, at: Long, conv: String = "", private: Boolean = false) = synchronized(lock) {
         if (a.isBlank()) return@synchronized
         Recap.bump(context, "chat") // (1.16.0) Tu recap
         val list = all(context)
         val c = conv.ifBlank { Conversations.active(context) }
         // (1.16.x) long messages and long answers (code, a file's text) are kept whole, up to 20 000 characters each
-        list.put(JSONObject().put("q", q.take(20000)).put("a", a.take(20000)).put("at", at).put("c", c))
+        list.put(JSONObject().put("q", q.take(20000)).put("a", a.take(20000)).put("at", at).put("c", c).also { if (private) it.put("p", 1) })
         Conversations.touch(context, c, at)
         val keep = JSONArray()
         for (i in maxOf(0, list.length() - MAX) until list.length()) keep.put(list.get(i))
