@@ -35,6 +35,7 @@ import { routines, loadRoutines } from './routines.js'; // (1.17.0) your own rou
 import { automations } from './automations.js'; // (1.18.0, Emma: «automatizaciones con tu voz») «cuando conecte los audífonos, pon mi música»
 import { nameKey } from './routines-core.js';
 import { habits } from './habits.js'; // (1.17.0) your habits with streaks: «tomé un vaso de agua» (kept on this phone)
+import { room } from './room.js'; // (1.18) her room: decoration, weather clothes and what the days together open (room.html)
 import { moments } from './moments.js'; // (1.18) special dates, days together and the album: «guarda este momento» (kept on this phone)
 import { initLists, restoreRaw as restoreListsRaw } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
 import { bills, saveBills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
@@ -2667,6 +2668,7 @@ ready.then(() => {
     on('audio:headphones', (e) => { if (e) window.dev.automations?.fire({ type: e.connected ? 'headphones' : 'headphones_off', name: e.name }); }); // Kotlin: on transitions only
     window.dev.habits = habits({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) your habits and streaks (habits.html)
     window.dev.moments = moments({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) special dates, days together and the album (moments.html)
+    window.dev.room = room({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) her room, the weather clothes and the unlock heads-ups
     window.dev.lists = initLists({ readMemory, saveMemory, lang: () => resolveLang(cfg.lang), call, on, openPage: () => send('page:open', { page: 'lists' }) }); // (1.17) your lists: window.dev.lists.openItems() is sync
     window.dev.bills = bills({
       lang: () => resolveLang(cfg.lang), notifyHere: false, sync: (list) => send('bills:sync', { list }),

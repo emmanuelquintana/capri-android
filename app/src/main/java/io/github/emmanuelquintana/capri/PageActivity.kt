@@ -34,6 +34,7 @@ import org.json.JSONObject
  * - "places": where you left things, as you told her (1.17.0, assets/android/places.html), kept in localStorage capri.places.
  * - "habits": your habits with streaks (1.17.0, assets/android/habits.html), kept in localStorage capri.habits.
  * - "moments": special dates, days together and your album of memories (1.18.0, assets/android/moments.html), kept in localStorage capri.moments.
+ * - "room": her room (1.18.0, assets/android/room.html): decoration, weather clothes and what the days together open, kept in localStorage capri.room.
  * - "lists": your voice lists (1.17.0, assets/android/lists.html), kept in localStorage capri.lists.
  * - "bills": your fixed payments and budgets (1.17.0, assets/android/bills.html), kept in localStorage capri.bills and capri.expenses.
  * - "calendar": Mi agenda (1.17.0, assets/android/calendar.html): tus eventos, el calendario del teléfono (solo lectura) y el plan del día.
@@ -571,7 +572,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "automations", "places", "habits", "moments", "lists", "bills", "calendar", "widgets", "meetings")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "automations", "places", "habits", "moments", "lists", "bills", "calendar", "widgets", "meetings", "room")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null

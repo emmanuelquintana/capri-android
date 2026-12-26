@@ -23,6 +23,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Follow my parcels:** Capri reads your shipping notices, keeps only a list of statuses on the phone and answers “which parcels are coming?” or “does anything arrive today?”. Turn it on in Settings › Notifications.
 - **Watch together:** while you watch a video with her, Capri also hears what is said and reacts. Choose how often she comments (“comment more often”, “be quiet for a while”).
 - **Practice languages:** say “let’s practice English” and you talk by voice at the level you choose; she corrects one thing per turn, calmly, and remembers where you slip to come back to it.
+- **Her room, the weather and what opens with time:** Capri has her own room (My Capri › Her room, or say “show me your room”): decorate it with posters, rugs, lamps, shelves and window views, and watch her do what fits the hour (sleep at night, wave in the morning). New things open as the days together add up and she tells you; what you already had is never locked. If you turn it on, she checks your city’s weather: the window shows it and she puts on a coat when it is cold or rainy, then goes back to her clothes. It starts off and only your city’s name goes out.
 
 ## 1.17.1
 

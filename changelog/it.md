@@ -23,6 +23,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Seguire i miei pacchi:** Capri legge gli avvisi delle spedizioni, conserva sul telefono solo un elenco di stati e risponde a «quali pacchi arrivano?» o «arriva qualcosa oggi?». Si attiva in Impostazioni › Notifiche.
 - **Guardare insieme:** mentre guardi un video con lei, Capri ascolta anche ciò che viene detto e reagisce. Scegli quanto spesso commenta («commenta più spesso», «stai zitta un po’»).
 - **Praticare le lingue:** di’ «pratichiamo l’inglese» e parlate a voce al livello che scegli; lei corregge una cosa per volta, con calma, e ricorda dove sbagli per riprenderlo.
+- **La sua stanza, il meteo e ciò che si apre con il tempo:** Capri ha la sua stanza (Il mio Capri › La sua stanza, oppure di’ «mostrami la tua stanza»): arredala con poster, tappeti, lampade, scaffali e viste dalla finestra e guarda cosa fa a ogni ora (dorme di notte, saluta al mattino). Con i giorni insieme si aprono cose nuove e te lo dice; ciò che avevi non viene mai bloccato. Se lo attivi, guarda il meteo della tua città: la finestra lo mostra e lei mette il cappotto con freddo o pioggia, poi torna ai suoi vestiti. Disattivato all’inizio, esce solo il nome della città.
 
 ## 1.17.1
 
