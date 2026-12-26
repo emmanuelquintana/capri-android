@@ -82,6 +82,8 @@ enum UnsupportedHandlers {
         "car:set": .bool(false),
         "car:status": .dict(["on": false, "supported": false]),
         // (1.18) Leen avisos de otras apps o el Wi-Fi de casa en segundo plano: iOS no lo permite, las páginas lo ven apagado
+        // (1.18) Las cifras de la máquina mientras juegas: en iPhone no hay un juego aparte que medir
+        "game:vitals": .object,
         "arrive:set": .bool(false),
         "arrive:status": .dict(["on": false, "supported": false]),
         "parcels:state": .dict(["on": false, "allowed": false, "supported": false]),
@@ -163,6 +165,8 @@ enum UnsupportedHandlers {
             && !QuickReportHandlers.handled.contains(entry.key)
             && !CustomWidgetHandlers.handled.contains(entry.key)
             && !MeetingHandlers.handled.contains(entry.key)
+            && !InterpreterHandlers.handled.contains(entry.key)
+            && !SubtitlesHandlers.handled.contains(entry.key)
     }
 }
 

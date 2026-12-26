@@ -39,11 +39,13 @@ decrease_speed
 device:info
 files:open
 focus:state
+game:vitals
 gpu:lost
 home:request
 home:status
 hooks:copy
 increase_speed
+interp:lang
 keys:open
 keys:seal
 lang:app
@@ -114,6 +116,9 @@ spotify-search
 spotify-status
 spotify-tracks
 spotify-transfer
+subs:chunk
+subs:clear
+subs:pick
 touch:regions
 turn_on
 vip:clear

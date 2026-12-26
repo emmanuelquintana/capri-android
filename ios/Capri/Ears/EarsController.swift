@@ -55,6 +55,13 @@ final class EarsController: ObservableObject {
     var onPracticeHeard: ((String, String) -> Void)?
     /// (1.18, practicar idiomas) Cuenta los milisegundos del micro de la práctica (practice:listen).
     private var practiceTask: Task<Void, Never>?
+    /// (1.18, modo intérprete: interp:lang) El idioma que se interpreta mientras el modo tiene el micro (nil = no). Lo oído va a la página.
+    private(set) var interpLocale: String?
+    /// (1.18, modo intérprete) Lo oído durante el modo intérprete (texto y locale): lo manda la página ("interp:heard").
+    var onInterpHeard: ((String, String) -> Void)?
+    /// (1.18, modo intérprete) Cuenta los 10 min de seguridad del modo intérprete (si nadie lo apaga, se apaga solo).
+    private var interpTask: Task<Void, Never>?
+    private static let interpreterMaxNanos: UInt64 = 600_000_000_000
     /// (1.18, conversación seguida) La ventana que sigue a su respuesta hablada (se cierra sola o con la petición).
     private var followUpTask: Task<Void, Never>?
     /// Cuándo se tomó la última petición tuya en voz: su respuesta hablada puede abrir la ventana (2 min como mucho).
@@ -278,6 +285,7 @@ final class EarsController: ObservableObject {
         refresh()
         guard engine != nil else { return false }
         endPractice() // (1.18) la llamada toma el micro: la práctica lo suelta
+        endInterpreter() // (1.18) y el modo intérprete también
         closeFollowUp() // (1.18) en la llamada no hay ventana: lo que digas se atiende siempre
         conversation = true
         syncConversation()
@@ -285,10 +293,10 @@ final class EarsController: ObservableObject {
         return true
     }
 
-    /// (1.18) El oído atiende sin su nombre mientras dura el modo conversación (la llamada), la ventana de conversación seguida
-    /// o la práctica de idiomas.
+    /// (1.18) El oído atiende sin su nombre mientras dura el modo conversación (la llamada), la ventana de conversación seguida,
+    /// la práctica de idiomas o el modo intérprete.
     private func syncConversation() {
-        engine?.setConversation(conversation || followUpOpen || practiceLocale != nil)
+        engine?.setConversation(conversation || followUpOpen || practiceLocale != nil || interpLocale != nil)
     }
 
     // MARK: - Práctica de idiomas (1.18: PracticeHandlers.swift)
@@ -297,6 +305,7 @@ final class EarsController: ObservableObject {
     /// Si la llamada ya tiene el micro, no se toma: se atiende como siempre y la práctica no cambia nada.
     func startPractice(locale: String, ms: Int) -> Bool {
         if conversation { return true }
+        endInterpreter() // (1.18) la práctica toma el micro: el intérprete lo suelta
         refresh()
         guard engine != nil else { return false }
         practiceLocale = locale
@@ -319,6 +328,44 @@ final class EarsController: ObservableObject {
         practiceLocale = nil
         engine?.setPractice(nil)
         syncConversation()
+    }
+
+    // MARK: - Modo intérprete (1.18: InterpreterHandlers.swift)
+
+    /// Abre el micro para interpretar `locale` (lo pide interp:lang). False si la llamada tiene el micro o el oído no está listo.
+    /// Usa el mismo cambio de idioma que la práctica; lo oído va a `onInterpHeard` sin su nombre. Se apaga solo a los 10 min.
+    func startInterpreter(locale: String) -> Bool {
+        if conversation { return false }
+        refresh()
+        guard engine != nil else { return false }
+        endPractice()
+        interpLocale = locale
+        engine?.setPractice(locale)
+        syncConversation()
+        interpTask?.cancel()
+        interpTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: Self.interpreterMaxNanos)
+            guard !Task.isCancelled else { return }
+            self?.endInterpreter()
+        }
+        return true
+    }
+
+    /// Suelta el micro del modo intérprete (tag vacío, se acabó el tiempo, o llamada): el oído vuelve a como estaba.
+    func endInterpreter() {
+        interpTask?.cancel()
+        interpTask = nil
+        guard interpLocale != nil else { return }
+        interpLocale = nil
+        engine?.setPractice(nil)
+        syncConversation()
+    }
+
+    /// (1.18, modo intérprete) Sin oído no hay intérprete: el locale se suelta sin avisar a nadie.
+    private func dropInterpreter() {
+        interpTask?.cancel()
+        interpTask = nil
+        interpLocale = nil
     }
 
     /// Cada voz (la de ella o la tuya) lo mantiene vivo: si nadie habla 3 min, se apaga.
@@ -391,6 +438,11 @@ final class EarsController: ObservableObject {
                     if !text.isEmpty { self.onPracticeHeard?(text, locale) }
                     return
                 }
+                // (1.18, modo intérprete) lo oído también es de la página ("interp:heard"), sin pasar por el chat
+                if let locale = self.interpLocale {
+                    if !text.isEmpty { self.onInterpHeard?(text, locale) }
+                    return
+                }
                 // (1.18) la ventana de conversación seguida: una petición sin su nombre, o «gracias» que la cierra en silencio
                 guard let heard = self.throughFollowUp(text) else { return }
                 if !heard.isEmpty { self.askedByVoiceAt = Date() }
@@ -415,6 +467,7 @@ final class EarsController: ObservableObject {
                 self.lastError = message
                 self.engine = nil
                 self.dropPractice()
+                self.dropInterpreter()
                 self.dropConversation()
                 self.closeFollowUp()
                 self.bargeActive = false
@@ -436,6 +489,7 @@ final class EarsController: ObservableObject {
                     self.defaults.set(false, forKey: Self.loadingKey)
                     self.engine = nil
                     self.dropPractice()
+                    self.dropInterpreter()
                     self.dropConversation()
                     self.closeFollowUp()
                     self.bargeActive = false
@@ -448,6 +502,7 @@ final class EarsController: ObservableObject {
 
     private func stopEngine() {
         dropPractice()
+        dropInterpreter()
         dropConversation()
         closeFollowUp()
         bargeActive = false

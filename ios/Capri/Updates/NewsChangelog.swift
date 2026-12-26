@@ -96,9 +96,9 @@ enum NewsChangelog {
         ])
     }
 
-    /// (1.18) Los cambios de la 1.18.0 que iPhone sí tiene, por su posición en el registro (19 líneas en los 9 idiomas):
+    /// (1.18) Los cambios de la 1.18.0 que iPhone sí tiene, por su posición en el registro (34 líneas en los 9 idiomas):
     /// sin el reloj (Wear OS) ni el modo coche. Se agregan las novedades que solo existen en iPhone o que ya estaban en Android.
-    static let iPhone118: Set<Int> = [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 13, 18]
+    static let iPhone118: Set<Int> = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 18, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
 
     /// (1.18) Lo nuevo de iPhone en la 1.18.0 (modo llamada, enlace con la PC, cuenta cifrada y Siri), en los 9 idiomas.
     static let iPhone118Extra: [String: [String]] = [
@@ -114,7 +114,7 @@ enum NewsChangelog {
     ]
 
     static func onlyWhatIPhoneHas(_ release: NewsRelease, lang: String = "es") -> NewsRelease {
-        if release.id == "1.18.0", release.lines.count == 19 {
+        if release.id == "1.18.0", release.lines.count == 34 {
             let kept = release.lines.enumerated().filter { iPhone118.contains($0.offset) }.map(\.element)
             let extra = iPhone118Extra[lang] ?? iPhone118Extra["en"] ?? []
             var out: [NewsChange] = []

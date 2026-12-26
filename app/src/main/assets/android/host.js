@@ -2635,6 +2635,7 @@ ready.then(() => {
     window.dev.arrive = arrive({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.18) «Llegué bien»: only offers; sends nothing alone
     window.dev.cook = initCook({ lang: () => resolveLang(cfg.lang) }); // (1.18) cocinar juntas y «¿qué cocino?» (cook.js)
     window.dev.interp = interpreter({ lang: () => resolveLang(cfg.lang) }); // (1.18) modo intérprete: your turns, her translations (listen.js asks it first)
+    on('interp:heard', (e = {}) => window.dev.interp?.heard(e.text, e.lang)); // (iPhone) the phone's own ears hand over what they heard, in the turn's language
     window.dev.followup = followUp({ lang: () => resolveLang(cfg.lang) }); // (1.18) the follow-up window's pill
     window.dev.agenda = agenda(); // your classes and your calendar: she says her reminder too (Agenda.kt)
     window.dev.circle = () => call('look:circle').catch(() => null); // (1.13.0) «círculo para buscar»: community.js's button
